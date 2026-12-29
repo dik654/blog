@@ -9075,7 +9075,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "NIST SP 800-193 · Platform Firmware Resiliency Guidelines",
       href: "https://csrc.nist.gov/pubs/sp/800/193/final",
-      note: "Platform firmware와 critical data의 protection·detection·recovery 원칙이며 특정 TEE 안전 인증은 아님",
+      note: "플랫폼 펌웨어와 중요 데이터를 보호하고 변경을 탐지해 복구하는 원칙이다. 특정 TEE의 안전성을 인증하지는 않는다.",
     },
   ],
   "tee/tee-tcb": [
@@ -9083,13 +9083,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "TCG PC Client Platform Firmware Profile 1.06",
       href: "https://trustedcomputinggroup.org/resource/pc-client-specific-platform-firmware-profile-specification/",
-      note: "TPM 2.0 PC client boot event·PCR extend·event-log 순서의 정본",
+      note: "TPM 2.0을 쓰는 PC에서 부팅 이벤트와 PCR 확장, 이벤트 기록의 순서를 정한 공식 규격이다.",
     },
     {
       kind: "공식 규격",
       label: "TCG PC Client Reference Integrity Manifest",
       href: "https://trustedcomputinggroup.org/resource/tcg-pc-client-reference-integrity-manifest-specification/",
-      note: "Boot-cycle quote와 log를 평가할 reference integrity information 정본",
+      note: "부팅 때 받은 증명 보고서와 기록을 평가할 기준 무결성 정보의 공식 규격이다.",
     },
   ],
   "tee/tee-memory": [
@@ -10205,13 +10205,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "Intel SGX Developer Guide",
       href: "https://download.01.org/intel-sgx/latest/linux-latest/docs/Intel_SGX_Developer_Guide.pdf",
-      note: "EPC·enclave lifecycle·trusted/untrusted application model의 current Intel guide이며 application·side-channel 안전 인증은 아님",
+      note: "인텔 공식 안내서에서 EPC와 인클레이브의 생성부터 제거까지, 응용 프로그램을 신뢰하는 부분과 외부에 두는 부분으로 나누는 방식을 설명한다. 응용 프로그램이나 부채널의 안전성까지 인증하지는 않는다.",
     },
     {
       kind: "공식 문서",
       label: "Intel SGX Attestation Services",
       href: "https://www.intel.com/content/www/us/en/developer/tools/software-guard-extensions/attestation-services.html",
-      note: "ECDSA DCAP quote·PCS collateral의 current official surface이며 relying-party authorization은 별도",
+      note: "공식 문서는 ECDSA 기반 DCAP 증명 보고서와 PCS가 제공하는 검증 자료를 설명한다. 결과를 이용하는 쪽의 권한 판단은 별개다.",
     },
   ],
   "tee/amd-sev": [
@@ -10219,13 +10219,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "AMD Secure Encrypted Virtualization",
       href: "https://www.amd.com/en/developer/sev.html",
-      note: "SEV·ES·SNP·TIO capability와 official specifications의 current 진입점",
+      note: "SEV와 SEV-ES, SEV-SNP와 TIO의 기능 및 공식 규격을 안내한다.",
     },
     {
       kind: "공식 규격",
       label: "AMD SEV-SNP Firmware ABI 1.58",
       href: "https://docs.amd.com/v/u/en-US/56860_PUB_1.58_SEV_SNP",
-      note: "SNP page state·guest message·attestation report의 versioned firmware ABI",
+      note: "SNP의 페이지 상태와 게스트 메시지, 증명 보고서를 버전별로 정의한 펌웨어 호출 규약(ABI)이다.",
     },
   ],
   "tee/intel-tdx": [
@@ -10233,13 +10233,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "Intel TDX Documentation",
       href: "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/documentation.html",
-      note: "2026 current baselined module architecture·ABI·source·security·attestation 문서 surface",
+      note: "2026년에 기준으로 삼은 모듈 구조와 호출 규약(ABI), 소스 코드, 보안 지침과 증명 문서를 안내한다.",
     },
     {
       kind: "공식 코드",
       label: "Intel TDX Module",
       href: "https://www.intel.com/content/www/us/en/download/738875/intel-trust-domain-extension-intel-tdx-module.html",
-      note: "SEAM-hosted module architecture와 reproducible source entry이며 deployed release manifest가 별도 필요",
+      note: "SEAM에서 실행되는 모듈의 구조와 빌드 재현에 쓸 소스 코드를 확인할 수 있다. 실제 배포 버전의 명세는 따로 필요하다.",
     },
   ],
   "tee/arm-cca": [
@@ -10281,13 +10281,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "Intel SGX sealing",
       href: "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-intel-sgx-sealing.html",
-      note: "MRENCLAVE/MRSIGNER sealing policy 공식 개요이며 rollback·migration atomicity는 별도",
+      note: "MRENCLAVE와 MRSIGNER에 따른 봉인 정책을 설명하는 공식 자료다. 과거 상태로의 복귀와 자료 이전을 한꺼번에 반영하는 문제는 따로 다룬다.",
     },
     {
       kind: "공식 규격",
       label: "NIST SP 800-38D",
       href: "https://csrc.nist.gov/pubs/sp/800/38/d/final",
-      note: "GCM AEAD·IV·tag 경계이며 TEE identity binding은 별도",
+      note: "GCM의 인증 암호화(AEAD)와 초기화 벡터(IV), 인증 태그를 다룬다. TEE 식별값과 연결하는 일은 별개다.",
     },
   ],
   "tee/tee-sidechannel": [

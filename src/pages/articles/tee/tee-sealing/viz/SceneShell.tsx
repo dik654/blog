@@ -51,7 +51,7 @@ export default function SceneShell({
             </div>
           ))}
         />
-        <StableSceneStack active={scenes.active} className="mt-4" scenes={items.map((item, index) => <div key={item.label} className="min-w-0">{render(index)}</div>)} />
+        <StableSceneStack active={scenes.active} className="mt-4" scenes={items.map((item, index) => <div key={item.label} className="min-w-0 [overflow-wrap:anywhere]">{render(index)}</div>)} />
         <StableSceneStack
           active={scenes.active}
           className="mt-4"

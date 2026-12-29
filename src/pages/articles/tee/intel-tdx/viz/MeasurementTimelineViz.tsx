@@ -5,38 +5,38 @@ import SceneShell from "./SceneShell";
  * TDX lifecycle(BUILD → FINALIZE → RUN → ATTEST)의 시간 순서 위에 놓는다.
  * 실제 TDX encoding이 아니라 글이 밝힌 공통 모형이며, digest 값은 이름(D1, D2)만 쓴다.
  */
-const STAGES = ["BUILD", "FINALIZE", "RUN", "ATTEST"] as const;
+const STAGES = ["생성", "확정", "실행", "증명"] as const;
 
 const SCENES = [
   {
-    label: "BUILD · page를 순서대로 접습니다",
+    label: "생성 · 페이지를 순서대로 측정",
     summary: "D0 → D1 → D2",
     stage: 0,
-    note: "Page를 추가할 때마다 직전 digest에 t, a, H(P)를 붙여 다시 hash합니다. 그래서 D2에는 page 내용뿐 아니라 주소와 순서도 들어갑니다.",
+    note: "페이지를 추가할 때마다 직전 해시값 뒤에 t, a, H(P)를 붙여 해시를 다시 계산한다. 그래서 D2에 페이지 내용과 주소, 순서가 함께 반영된다.",
   },
   {
-    label: "같은 page, 다른 순서",
+    label: "같은 페이지를 다른 순서로 측정",
     summary: "D2′ ≠ D2",
     stage: 0,
-    note: "Page bytes는 같아도 순서가 바뀌면 hash 입력이 달라집니다. 글의 전제(collision resistance) 아래에서 이 build는 다른 identity로 읽힙니다.",
+    note: "페이지 내용이 같아도 순서가 바뀌면 해시 함수에 넣는 값이 달라진다. 해시 함수에 충돌 저항성이 있다는 전제에서 두 빌드를 구별할 수 있다.",
   },
   {
-    label: "FINALIZE · MRTD를 닫습니다",
+    label: "확정 · MRTD 고정",
     summary: "MRTD = D2 · 고정",
     stage: 1,
-    note: "MR.FINALIZE가 construction measurement를 닫아 실행 identity를 고정합니다. 이후의 mutable runtime state와 섞지 않습니다.",
+    note: "MR.FINALIZE로 생성 단계의 측정을 끝내 실행 대상을 식별하는 값을 확정한다. 이 값과 나중에 실행 중 바뀌는 상태를 구별한다.",
   },
   {
-    label: "RUN · runtime extend register",
-    summary: "MRTD 그대로 · runtime 값만 갱신",
+    label: "실행 · RTMR 갱신",
+    summary: "MRTD 고정 · 실행 중 측정값만 갱신",
     stage: 2,
-    note: "실행 중 갱신은 runtime extend register 쪽에서 일어납니다. MRTD와는 목적과 갱신 시점이 다릅니다.",
+    note: "실행 중 측정한 값은 별도의 레지스터인 RTMR에 누적한다. MRTD와 목적과 갱신 시점이 다르다.",
   },
   {
-    label: "ATTEST · report → quote",
-    summary: "measurement · TCB · REPORTDATA",
+    label: "증명 · 보고서에 서명",
+    summary: "측정값 · TCB · REPORTDATA",
     stage: 3,
-    note: "Measurement·TCB·REPORTDATA를 DCAP collateral과 relying-party policy로 평가합니다. Application의 논리적 정답이나 device confidentiality는 자동으로 증명되지 않습니다.",
+    note: "검증자는 DCAP 보조 자료와 증명 결과를 쓸 쪽의 정책으로 측정값과 TCB, REPORTDATA를 평가한다. 응용 프로그램의 계산이 맞는지, 장치가 기밀성을 지키는지는 따로 확인한다.",
   },
 ] as const;
 
@@ -119,10 +119,10 @@ function Register({ x, y, w, title, value, sub, color, dashed }: { x: number; y:
 export default function MeasurementTimelineViz() {
   return (
     <SceneShell
-      eyebrow="Measurement가 쌓이고 닫히는 시점"
-      title="Build 순서가 MRTD에 들어가고, FINALIZE 뒤에는 runtime register만 바뀝니다"
-      description="MRTD는 build 단계의 construction measurement를 담는 register입니다. D는 누적 digest, t는 event type(code·data 등), a는 page 주소, H(P)는 page 내용의 hash입니다. 아래 식의 공통 모형이며 실제 TDX encoding이 아닙니다. page 두 장은 가정입니다."
-      ariaLabel="TDX build measurement가 page 순서대로 누적되고 FINALIZE로 고정된 뒤 runtime register와 attestation으로 이어지는 다섯 장면"
+      eyebrow="측정값을 쌓고 확정하는 시점"
+      title="생성 순서는 MRTD에 남고 확정 이후의 측정값은 RTMR에 쌓인다"
+      description="MRTD는 신뢰 도메인을 만들 때의 측정값을 담는 레지스터다. D는 누적 해시값이고 t는 코드나 데이터 같은 측정 종류, a는 페이지 주소, H(P)는 페이지 내용의 해시값이다. 아래 식을 설명하려고 페이지 두 장을 가정했다. 실제 TDX의 바이트 표현은 제품 규격을 따른다."
+      ariaLabel="TDX의 초기 측정값이 페이지 순서대로 누적되고 확정된 뒤 실행 중 측정과 증명으로 이어지는 다섯 장면"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -130,66 +130,98 @@ export default function MeasurementTimelineViz() {
         const running = scene.stage >= 2;
         const attesting = scene.stage === 3;
         return (
-          <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[480px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
-            {STAGES.map((stage, index) => {
-              const on = index === scene.stage;
-              const done = index < scene.stage;
-              return (
-                <g key={stage}>
-                  <rect x={10 + index * 86} y={4} width={80} height={22} rx={6} fill={on ? "#dbeafe" : "none"} stroke={on ? ACCENT : FAINT} strokeWidth={1} />
-                  <text x={50 + index * 86} y={19} textAnchor="middle" fontSize={10} fontWeight={700} fill={on ? ACCENT : done ? MUTED : LINE}>
-                    {index + 1}. {stage}
-                  </text>
+          <>
+            <div className="space-y-2 text-[13px] leading-5 sm:hidden">
+              <ol className="grid grid-cols-4 gap-1">
+                {STAGES.map((name, i) => (
+                  <li key={name} className={scene.stage === i ? "rounded border border-primary text-center font-bold text-primary" : "text-center"}>{name}</li>
+                ))}
+              </ol>
+              <div className="rounded-md border p-2">
+                <p className="font-semibold">빌드 A · 시작값 D0</p>
+                <p>P1 · t ‖ a1 ‖ H(P1) → D1</p>
+                <p>P2 · t ‖ a2 ‖ H(P2) → D2</p>
+              </div>
+              {active === 1 && (
+                <div className="rounded-md border p-2">
+                  <p className="font-semibold">빌드 B · 시작값 D0</p>
+                  <p>P2 · t ‖ a2 ‖ H(P2) → D1′</p>
+                  <p>P1 · t ‖ a1 ‖ H(P1) → D2′</p>
+                  <p>입력이 달라 D2′ ≠ D2</p>
+                </div>
+              )}
+              <div className="rounded-md border p-2">
+                <p>MRTD · {finalized ? "D2로 확정" : "페이지마다 갱신"}</p>
+                <p>RTMR · {running ? "실행 중 갱신" : "실행 단계에서 확인"}</p>
+              </div>
+              {attesting && (
+                <div className="rounded-md border p-2">
+                  <p className="font-semibold">TDREPORT → 서명된 보고서</p>
+                  <p>MRTD와 RTMR, TCB, REPORTDATA에 담은 일회용 값과 키를 정책과 대조한다.</p>
+                </div>
+              )}
+            </div>
+            <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto hidden h-auto w-full sm:block max-w-[480px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
+              {STAGES.map((stage, index) => {
+                const on = index === scene.stage;
+                const done = index < scene.stage;
+                return (
+                  <g key={stage}>
+                    <rect x={10 + index * 86} y={4} width={80} height={22} rx={6} fill={on ? "#dbeafe" : "none"} stroke={on ? ACCENT : FAINT} strokeWidth={1} />
+                    <text x={50 + index * 86} y={19} textAnchor="middle" fontSize={10} fontWeight={700} fill={on ? ACCENT : done ? MUTED : LINE}>
+                      {index + 1}. {stage}
+                    </text>
+                  </g>
+                );
+              })}
+
+              <text x={10} y={40} fontSize={10} fill={MUTED}>빌드 A · P1 먼저</text>
+              <Chain y={44} first={["P1", "a1"]} second={["P2", "a2"]} labels={["D1", "D2"]} color={ACCENT} />
+
+              {active === 1 && (
+                <g>
+                  <text x={10} y={88} fontSize={10} fill={MUTED}>빌드 B · 같은 페이지로 P2 먼저</text>
+                  <Chain y={92} first={["P2", "a2"]} second={["P1", "a1"]} labels={["D1′", "D2′"]} color={ALERT} />
+                  <text x={xs.d2 + DW} y={136} textAnchor="end" fontSize={10} fontWeight={700} fill={ALERT}>입력이 달라 D2′ ≠ D2</text>
                 </g>
-              );
-            })}
+              )}
 
-            <text x={10} y={40} fontSize={10} fill={MUTED}>build A · P1 먼저</text>
-            <Chain y={44} first={["P1", "a1"]} second={["P2", "a2"]} labels={["D1", "D2"]} color={ACCENT} />
+              {attesting && (
+                <g>
+                  <rect x={10} y={88} width={340} height={44} rx={8} fill="none" stroke={ACCENT} strokeWidth={1.25} />
+                  <text x={20} y={105} fontSize={10} fontWeight={700} fill={ACCENT}>TDREPORT → quote</text>
+                  <text x={20} y={122} fontSize={10} fill={MUTED}>MRTD · RTMR · TCB · REPORTDATA(일회용 값과 키) 대조</text>
+                </g>
+              )}
 
-            {active === 1 && (
-              <g>
-                <text x={10} y={88} fontSize={10} fill={MUTED}>build B · 같은 page, P2 먼저</text>
-                <Chain y={92} first={["P2", "a2"]} second={["P1", "a1"]} labels={["D1′", "D2′"]} color={ALERT} />
-                <text x={xs.d2 + DW} y={136} textAnchor="end" fontSize={10} fontWeight={700} fill={ALERT}>입력이 달라 D2′ ≠ D2</text>
-              </g>
-            )}
-
-            {attesting && (
-              <g>
-                <rect x={10} y={88} width={340} height={44} rx={8} fill="none" stroke={ACCENT} strokeWidth={1.25} />
-                <text x={20} y={105} fontSize={10} fontWeight={700} fill={ACCENT}>TDREPORT → quote</text>
-                <text x={20} y={122} fontSize={10} fill={MUTED}>MRTD · runtime 값 · TCB · REPORTDATA(nonce·key) → verifier policy</text>
-              </g>
-            )}
-
-            <Register
-              x={10}
-              y={146}
-              w={166}
-              title="MRTD (construction)"
-              value={finalized ? "= D2 · 고정" : "누적 중 …"}
-              sub={finalized ? "FINALIZE 뒤 더 extend 안 함" : "page 추가마다 갱신"}
-              color={finalized ? ACCENT : MUTED}
-              dashed={!finalized}
-            />
-            <Register
-              x={184}
-              y={146}
-              w={166}
-              title="runtime extend register"
-              value={running ? "실행 중 갱신" : "RUN 장면에서 봅니다"}
-              sub={running ? "MRTD와 갱신 시점이 다름" : "MRTD와 목적이 다름"}
-              color={running ? "#d97706" : LINE}
-              dashed={!running}
-            />
-            {attesting && (
-              <g>
-                <line x1={93} x2={93} y1={146} y2={132} stroke={LINE} strokeWidth={1} />
-                <line x1={267} x2={267} y1={146} y2={132} stroke={LINE} strokeWidth={1} />
-              </g>
-            )}
-          </svg>
+              <Register
+                x={10}
+                y={146}
+                w={166}
+                title="MRTD · 생성 단계"
+                value={finalized ? "= D2 · 고정" : "누적 중 …"}
+                sub={finalized ? "확정 이후 갱신하지 않음" : "페이지마다 갱신"}
+                color={finalized ? ACCENT : MUTED}
+                dashed={!finalized}
+              />
+              <Register
+                x={184}
+                y={146}
+                w={166}
+                title="RTMR · 실행 단계"
+                value={running ? "실행 중 갱신" : "실행 장면에서 확인"}
+                sub={running ? "MRTD와 갱신 시점이 다름" : "MRTD와 목적이 다름"}
+                color={running ? "#d97706" : LINE}
+                dashed={!running}
+              />
+              {attesting && (
+                <g>
+                  <line x1={93} x2={93} y1={146} y2={132} stroke={LINE} strokeWidth={1} />
+                  <line x1={267} x2={267} y1={146} y2={132} stroke={LINE} strokeWidth={1} />
+                </g>
+              )}
+            </svg>
+          </>
         );
       }}
     />

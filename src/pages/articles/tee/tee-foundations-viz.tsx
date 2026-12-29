@@ -38,13 +38,13 @@ export function HardwareBoundaryViz() {
   return (
     <FlatFlow
       id="hardware-security-boundary"
-      title="Payroll key를 내주기 전에 네 질문을 따로 답한다"
-      description="암호화 하나로 기밀성·무결성·freshness·복구가 모두 해결된다고 보지 않습니다."
+      title="급여 파일의 키를 주기 전에 네 가지를 확인한다"
+      description="암호화와 별개로 무결성, 최신성, 복구 절차까지 확인한다."
       steps={[
-        ["THREAT", "누구를 불신하는가", "Host OS·VMM·DRAM 관찰자는 불신하지만 workload 자체 버그와 side channel은 별도 위험입니다."],
-        ["PROTECT", "무엇을 막는가", "서명된 boot, 접근 제어, memory encryption처럼 보호할 property를 명시합니다."],
-        ["DETECT", "무엇을 관측하는가", "Measurement·event log·attestation evidence로 실제 상태를 판정합니다."],
-        ["RECOVER", "실패 뒤 무엇을 하는가", "Secret 미지급, firmware rollback 방지, known-good image 복구와 audit receipt를 준비합니다."],
+        ["위협", "누구를 믿지 않을까?", "호스트 운영체제와 가상 머신 관리자, 메모리 관찰자를 가정한다. 프로그램 오류와 부채널은 따로 본다."],
+        ["보호", "무엇을 막을까?", "부팅 때 서명을 확인하고 메모리를 암호화한다. 누가 접근할 수 있는지도 정한다."],
+        ["탐지", "무엇을 확인할까?", "측정값과 사건 기록, 원격 증명 자료로 실제 상태를 판정한다."],
+        ["복구", "실패하면 어떻게 할까?", "키를 주지 않고 이전 펌웨어로 되돌리는 일을 막는다. 정상 이미지로 복구하고 감사 기록을 남긴다."],
       ]}
     />
   );
@@ -54,13 +54,13 @@ export function MeasuredBootViz() {
   return (
     <FlatFlow
       id="measured-boot-pcr"
-      title="Event log는 설명서이고 PCR은 순서가 접힌 요약값이다"
-      description="Verifier는 quote의 PCR만 보지 않고 같은 순서로 log를 replay해 reference value와 비교합니다."
+      title="이벤트 로그에는 항목을 적고 PCR에는 순서대로 해시값을 쌓는다"
+      description="검증자는 서명된 보고서의 PCR 값과 로그로 다시 계산한 값을 대조하고 각 항목을 승인 기준과 비교한다."
       steps={[
-        ["EVENT 1", "Firmware", "Firmware bytes의 digest와 event 설명을 log에 남기고 PCR에 extend합니다."],
-        ["EVENT 2", "Bootloader", "이전 PCR과 새 digest를 함께 hash하므로 순서를 바꾸면 최종 PCR도 달라집니다."],
-        ["EVENT 3", "Kernel", "Secure Boot의 서명 허용과 별개로 실제 선택된 component를 측정합니다."],
-        ["APPRAISE", "Replay + policy", "Quote 서명·nonce·log replay·reference value·TCB status를 함께 판정합니다."],
+        ["항목 1", "펌웨어", "펌웨어의 바이트열에서 구한 해시값과 설명을 로그에 적고 PCR에 이 값을 누적한다."],
+        ["항목 2", "부트로더", "직전 PCR 값 뒤에 새 해시값을 붙여 다시 해시를 계산한다. 순서가 달라지면 최종값도 보통 달라진다."],
+        ["항목 3", "커널", "보안 부팅의 서명 허용 여부와 별개로 실제로 선택한 커널을 측정한다."],
+        ["판정", "기록과 정책 비교", "보고서의 서명과 일회용 값, 로그 재계산 결과와 기준값, 신뢰 컴퓨팅 기반(TCB)의 상태를 함께 확인한다."],
       ]}
     />
   );

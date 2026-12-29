@@ -35,82 +35,82 @@ const CONFIG: Record<VendorKey, VendorConfig> = {
   "intel-sgx": {
     key: "intel-sgx",
     label: "Intel SGX",
-    title: "Intel SGX는 process 전체가 아니라 enclave의 page·entry·identity 경계를 보호한다",
-    lead: "Payroll process에서 급여 계산과 key handling만 enclave로 옮기는 고정 사례를 따라갑니다. Host process와 OS는 scheduling·I/O·EPC 관리를 계속 맡지만 enclave plaintext와 register state를 읽어도 되는 신뢰 주체가 아닙니다.",
-    protectedUnit: "Enclave code·data와 EPC page",
+    title: "인텔 SGX는 프로그램 안에서 격리한 부분의 페이지와 진입 경로, 식별값을 보호한다",
+    lead: "급여 프로그램에서 급여를 계산하고 키를 다루는 부분만 인클레이브라는 격리된 공간으로 옮긴다. 바깥의 호스트 프로세스와 운영체제는 여전히 실행 순서와 입출력, 인클레이브 전용 메모리(EPC)를 관리한다. 이들에게 인클레이브의 평문이나 레지스터 상태를 읽을 권한까지 맡기지는 않는다.",
+    protectedUnit: "인클레이브의 코드와 데이터, EPC에 놓인 메모리 페이지",
     actors: [
-      ["UNTRUSTED APP", "Host process", "Request를 받고 ECALL parameter를 만들며 OCALL 결과를 전달합니다. Pointer와 length는 enclave 밖에서 왔으므로 신뢰하지 않습니다."],
-      ["ENCLAVE", "Trusted code", "EDL로 공개한 entry만 받고 private state를 갱신합니다. System call과 device I/O는 직접 신뢰 경계 안으로 들어오지 않습니다."],
-      ["CPU + EPCM", "Page ownership", "EPC page의 enclave identity·type·permission을 검사합니다. OS가 page를 관리한다는 사실과 page 내용을 읽을 권한은 다릅니다."],
-      ["VERIFIER", "DCAP appraisal", "Quote·collateral·TCB·measurement·report data를 평가한 뒤 payroll key 지급 여부를 결정합니다."],
+      ["외부 응용 프로그램", "호스트 프로세스", "요청을 받아 인클레이브 안으로 들어가는 호출(ECALL)의 인수를 만들고 바깥으로 나가는 호출(OCALL)의 결과를 돌려준다. 안쪽에서는 외부에서 받은 포인터와 길이를 그대로 믿지 않는다."],
+      ["인클레이브", "격리한 코드", "경계 정의 언어(EDL)로 공개한 진입점만 허용하고 내부 상태를 갱신한다. 시스템 호출과 장치 입출력은 이 경계 밖에서 처리한다."],
+      ["CPU + EPCM", "페이지 소유권", "CPU는 페이지별 관리 정보(EPCM)를 보고 해당 EPC 페이지의 인클레이브 식별값과 종류, 권한을 확인한다. 페이지를 관리하는 운영체제도 이 권한 없이는 내용을 읽지 못한다."],
+      ["검증자", "DCAP 증명 검증", "서명된 증명 보고서(quote)와 보조 검증 자료, 신뢰 컴퓨팅 기반(TCB)의 상태, 측정값, 보고서 데이터를 확인한 뒤 급여 키 지급 여부를 정한다."],
     ],
     lifecycle: [
-      ["BUILD", "ECREATE → EADD → EEXTEND", "Page 내용과 위치가 enclave measurement에 들어가며 initialization 전·후 변경 규칙을 구분합니다."],
-      ["ENTER", "ECALL", "Host가 EDL entry와 pointer·length를 제시합니다. Enclave는 복사 전에 size·range·alias·integer overflow를 검사하고, 안쪽 복사본을 다시 검사합니다."],
-      ["LEAVE", "OCALL / exit", "I/O request는 최소 message로 복사하고 enclave pointer·secret·오류 세부를 host-visible buffer에 노출하지 않습니다."],
-      ["PROVE", "Report → quote", "MRENCLAVE·attribute·TCB·fresh report data를 reference policy와 비교한 뒤 channel-bound secret을 지급합니다."],
+      ["생성", "ECREATE → EADD → EEXTEND", "페이지의 내용과 위치를 인클레이브 측정값에 반영한다. 초기화 전과 후에 각각 어떤 변경을 허용할지 구별한다."],
+      ["진입", "ECALL", "호스트는 EDL에 공개한 진입점으로 포인터와 길이를 보낸다. 인클레이브는 복사 전에 크기와 범위, 가리키는 영역이 겹치는지, 정수 범위를 넘는지 확인하고 내부에 복사한 값도 다시 검사한다."],
+      ["외부 호출", "OCALL과 복귀", "입출력 요청에 필요한 최소한의 메시지만 복사한다. 호스트가 볼 수 있는 버퍼에 인클레이브 포인터와 비밀, 상세 오류 정보가 드러나지 않게 한다."],
+      ["증명", "보고서 생성과 서명", "MRENCLAVE와 속성, TCB, 이번 요청에 해당하는 보고서 데이터를 기준 정책과 비교한다. 검증을 통과하면 해당 통신 채널에 묶어 비밀을 내준다."],
     ],
-    identity: "MRENCLAVE 중심의 초기 page measurement",
-    identityBoundary: "MRENCLAVE는 초기 enclave identity의 핵심 입력이지 runtime input·OCALL result·side-channel 안전·업무 정답을 측정하지 않습니다.",
-    claims: ["enclave measurement와 signer/attribute policy", "DCAP quote signature와 collateral status", "TCB security version과 debug 여부", "nonce·workload public key를 담은 report data"],
-    failures: [["Oversized ECALL length", "복사 전 거부하고 enclave state commit은 0회"], ["Host가 OCALL response 변조", "Response schema·operation ID 검증 실패로 rollback"], ["Old valid quote replay", "Fresh nonce 불일치로 key release 0회"], ["EPC pressure", "성능·availability 저하로 기록하되 confidentiality 성공과 분리"]],
+    identity: "초기 페이지를 측정한 값인 MRENCLAVE",
+    identityBoundary: "MRENCLAVE는 인클레이브의 초기 상태를 식별하는 핵심 값이다. 실행 중에 받은 입력과 OCALL 결과, 부채널에 대한 안전성, 급여 계산이 맞는지는 따로 확인한다.",
+    claims: ["인클레이브 측정값과 서명자 및 속성에 관한 정책", "DCAP 증명 보고서의 서명과 보조 검증 자료의 상태", "TCB 보안 버전과 디버그 모드 여부", "이번 요청의 일회용 값과 작업용 공개키를 담은 보고서 데이터"],
+    failures: [["허용 범위를 넘는 ECALL 길이", "복사 전에 거부한다. 인클레이브 내부 상태를 확정한 횟수는 0회다."], ["호스트가 돌려준 OCALL 응답이 달라진 경우", "응답 형식과 작업 ID 검증에 실패하면 이전 상태로 되돌린다."], ["예전에 유효했던 증명 보고서", "이번 요청의 일회용 값이 맞지 않아 키 지급은 0회다."], ["EPC 공간 부족", "성능과 가용성 저하를 기록한다. 평문이 노출됐는지는 따로 본다."]],
     evidence: [
-      { anchor: <span id="paper-intel-sgx-developer-guide" />, title: "Intel SGX Developer Guide", href: "https://download.01.org/intel-sgx/latest/linux-latest/docs/Intel_SGX_Developer_Guide.pdf", problem: "Enclave page·entry·SDK lifecycle을 같은 programming model로 설명해야 합니다.", contribution: "EPC에 적재되는 enclave, trusted/untrusted 분리와 개발 절차를 정의합니다.", assumptions: "링크한 current Linux SGX guide와 실제 CPU·SDK·driver revision을 고정합니다.", scope: "SGX enclave 생성·memory·application boundary의 vendor 설명입니다.", notClaim: "Application의 memory-safety, side-channel resistance, 모든 OS 경로의 안전을 인증하지 않습니다." },
-      { anchor: <span id="paper-intel-sgx-dcap" />, title: "Intel SGX Attestation Services", href: "https://www.intel.com/content/www/us/en/developer/tools/software-guard-extensions/attestation-services.html", problem: "원격 당사자가 enclave identity와 현재 TCB를 확인해야 합니다.", contribution: "ECDSA 기반 SGX DCAP quote 생성·검증과 collateral service의 current 진입점을 제공합니다.", assumptions: "DCAP·PCS collateral·TCB policy revision과 verifier clock을 고정합니다.", scope: "SGX ECDSA attestation service와 quote appraisal surface를 뒷받침합니다.", notClaim: "Quote signature 하나가 workload correctness나 secret authorization을 자동 보장하지 않습니다." },
+      { anchor: <span id="paper-intel-sgx-developer-guide" />, title: "Intel SGX Developer Guide", href: "https://download.01.org/intel-sgx/latest/linux-latest/docs/Intel_SGX_Developer_Guide.pdf", problem: "인클레이브 페이지와 진입점, SDK로 생성하고 실행하는 과정을 일관된 방식으로 설명해야 한다.", contribution: "EPC에 적재하는 인클레이브와 신뢰 범위 안팎을 구분하고 개발 절차를 정리한다.", assumptions: "링크한 리눅스 SGX 안내서와 실제 CPU, SDK, 드라이버의 버전을 고정한다.", scope: "인텔이 SGX 인클레이브 생성과 메모리, 응용 프로그램의 경계를 설명한다.", notClaim: "응용 프로그램의 메모리 안전성과 부채널 방어, 모든 운영체제 경로의 안전성까지 인증하지는 않는다." },
+      { anchor: <span id="paper-intel-sgx-dcap" />, title: "Intel SGX Attestation Services", href: "https://www.intel.com/content/www/us/en/developer/tools/software-guard-extensions/attestation-services.html", problem: "원격 검증자는 인클레이브의 식별값과 현재 TCB 상태를 확인해야 한다.", contribution: "ECDSA 서명을 쓰는 SGX DCAP 증명 보고서의 생성과 검증, 보조 검증 자료 서비스를 안내한다.", assumptions: "DCAP과 PCS 보조 자료, TCB 정책의 버전과 검증자의 시계를 고정한다.", scope: "SGX의 ECDSA 기반 증명 서비스와 보고서 검증 범위를 확인할 수 있다.", notClaim: "보고서의 서명만으로는 계산 결과가 맞는지, 비밀을 내줄 권한이 있는지 알 수 없다." },
     ],
   },
   "amd-sev": {
     key: "amd-sev",
     label: "AMD SEV-SNP",
-    title: "SEV-SNP는 VM key만이 아니라 RMP의 page ownership과 guest-visible validation을 함께 본다",
-    lead: "Payroll VM 전체를 confidential guest로 실행합니다. Hypervisor는 CPU·memory·I/O 자원을 배치하지만 guest private page를 임의로 다른 GPA나 VM에 다시 매핑해도 되는 권한은 갖지 않습니다. SEV→SEV-ES→SNP의 차이는 memory encryption, register protection, integrity·ownership을 구분해서 읽어야 선명해집니다.",
-    protectedUnit: "Confidential VM의 private page와 CPU state",
+    title: "SEV-SNP는 페이지를 누구에게 배정했는지, 게스트가 그 배정을 수락했는지 확인한다",
+    lead: "급여 계산용 가상 머신을 통째로 기밀 게스트로 실행한다. 하이퍼바이저는 CPU와 메모리, 입출력 자원을 배치한다. 이 권한만으로 게스트의 전용 페이지를 다른 게스트 물리 주소(GPA)나 가상 머신에 마음대로 연결할 수는 없다. SEV가 도입한 메모리 암호화, SEV-ES가 더한 레지스터 보호, SNP의 무결성과 소유권 확인을 구분하면 각 세대의 역할이 보인다.",
+    protectedUnit: "기밀 가상 머신의 전용 페이지와 CPU 상태",
     actors: [
-      ["GUEST", "SNP-aware VM", "Private/shared page를 선택하고 PVALIDATE·guest message·attestation report를 사용합니다."],
-      ["HYPERVISOR", "Resource manager", "Nested page table과 scheduling을 관리하지만 RMP가 허용하지 않는 owner·GPA mapping을 성립시킬 수 없습니다."],
-      ["CPU + RMP", "Reverse map check", "System physical page의 owner·GPA·validation state를 nested translation과 함께 검사합니다."],
-      ["AMD SP", "Firmware root", "Guest lifecycle command, attestation report와 signing-key chain에 참여합니다."],
+      ["게스트", "SNP를 지원하는 가상 머신", "전용 페이지와 공유 페이지를 선택하고 PVALIDATE 명령과 게스트 메시지, 증명 보고서를 사용한다."],
+      ["하이퍼바이저", "자원 관리자", "중첩 페이지 표와 실행 순서를 관리한다. 역방향 매핑 표(RMP)의 소유자와 게스트 물리 주소에 맞지 않는 연결은 허용되지 않는다."],
+      ["CPU와 RMP", "페이지 연결 확인", "주소를 두 단계로 변환할 때 시스템 물리 페이지의 소유자와 GPA, 검증 상태를 함께 확인한다."],
+      ["AMD SP", "보안 프로세서의 펌웨어", "게스트를 관리하는 명령과 증명 보고서 생성, 서명 키의 인증 경로에 관여한다."],
     ],
     lifecycle: [
-      ["LAUNCH", "Guest context + pages", "Firmware command·RMP state·launch digest를 같은 guest identity에 연결합니다."],
-      ["VALIDATE", "PVALIDATE", "Guest가 private page의 현재 mapping을 수락합니다. Hypervisor mapping과 guest validation을 한 동작으로 뭉개지 않습니다."],
-      ["SHARE", "C-bit / GHCB boundary", "Host-visible I/O bytes와 guest private bytes를 분리하고 exit protocol field를 untrusted input으로 검사합니다."],
-      ["REPORT", "SNP guest request", "REPORT_DATA·measurement·policy·reported TCB를 VCEK/VLEK collateral과 함께 평가합니다. VCEK/VLEK는 SNP firmware가 attestation report에 서명하는 key로, verifier는 AMD 인증서로 확인합니다. VCEK는 chip 고유 secret과 TCB_VERSION에서, VLEK는 AMD KDS가 관리하는 cloud provider별 seed에서 유도됩니다. TCB_VERSION은 bootloader·PSP OS·SNP firmware의 보안 버전 번호(SVN)와 microcode patch level을 담은 값입니다(Turin 계열은 FMC SVN도 포함)."],
+      ["시작", "게스트 실행 정보와 페이지", "펌웨어 명령과 RMP 상태, 시작 시점의 해시값을 같은 게스트 식별값에 연결한다."],
+      ["검증", "PVALIDATE", "게스트가 전용 페이지의 현재 주소 연결을 수락한다. 하이퍼바이저가 주소를 연결한 뒤 게스트가 별도로 검증하는 절차다."],
+      ["공유", "C 비트와 GHCB 경계", "호스트에 보이는 입출력 값과 게스트 전용 데이터를 구분한다. 게스트에서 빠져나갈 때 쓰는 통신 규약의 필드도 신뢰 범위 밖에서 온 입력으로 보고 검사한다."],
+      ["보고", "SNP 게스트의 증명 요청", "검증자는 REPORT_DATA와 측정값, 정책, 보고된 신뢰 컴퓨팅 기반(TCB)을 보조 자료와 대조한다. SNP 펌웨어의 보고서 서명 키는 AMD 인증서로 확인한다. VCEK는 칩 고유 비밀과 TCB_VERSION에서, VLEK는 AMD KDS가 관리하는 클라우드 제공자별 시드에서 파생한다. TCB_VERSION은 부트로더와 PSP OS, SNP 펌웨어의 보안 버전 번호(SVN)와 마이크로코드 패치 수준을 담는다. Turin 계열은 FMC SVN도 포함한다."],
     ],
-    identity: "Launch measurement와 RMP-backed guest page state",
-    identityBoundary: "Report measurement는 launch identity를 뒷받침하지만 이후 application data, device path, availability와 모든 firmware mitigation 적용 여부를 대신하지 않습니다.",
-    claims: ["launch measurement와 guest policy", "reported/committed TCB 및 mitigation state", "REPORT_DATA challenge·recipient binding", "VCEK/VLEK certificate·revocation·firmware compatibility"],
-    failures: [["Wrong-owner RMP mapping", "Access 또는 validation 실패, guest commit 0회"], ["Shared/private confusion", "I/O buffer class mismatch를 fail closed"], ["Old reported TCB", "Minimum policy 아래면 quote signature가 맞아도 deny"], ["RMP transition crash", "Page state receipt로 reconcile하고 추측으로 재사용하지 않음"]],
+    identity: "시작 시점의 측정값과 RMP에 기록한 게스트 페이지 상태",
+    identityBoundary: "보고서의 측정값은 시작할 때의 게스트를 식별하는 근거다. 이후 응용 프로그램 데이터와 장치 경로, 가용성, 펌웨어의 모든 완화 조치를 적용했는지는 따로 확인한다.",
+    claims: ["시작할 때의 측정값과 게스트 정책", "보고된 TCB와 확정된 TCB, 완화 조치 적용 상태", "REPORT_DATA에 묶인 요청의 확인값과 수신자", "VCEK와 VLEK의 인증서, 승인 철회 여부, 펌웨어 호환성"],
+    failures: [["RMP에 기록된 페이지 소유자가 다른 경우", "접근이나 검증에 실패한다. 게스트가 상태를 확정한 횟수는 0회다."], ["공유 페이지와 전용 페이지를 혼동한 경우", "입출력 버퍼 종류가 맞지 않으면 거부한다."], ["보고된 TCB가 오래된 경우", "최소 기준보다 낮으면 보고서 서명이 유효해도 거부한다."], ["RMP 상태를 바꾸다 멈춘 경우", "페이지 상태 기록과 대조한다. 확인 없이 페이지를 다시 쓰지 않는다."]],
     evidence: [
-      { anchor: <span id="paper-amd-sev-overview" />, title: "AMD Secure Encrypted Virtualization", href: "https://www.amd.com/en/developer/sev.html", problem: "SEV·ES·SNP·TIO의 보호 추가분을 세대별로 구분해야 합니다.", contribution: "VM별 key, encrypted register state, SNP integrity와 current official specifications를 연결합니다.", assumptions: "CPU generation·firmware·guest·hypervisor enablement를 배포 manifest에 고정합니다.", scope: "AMD SEV family의 공식 capability·documentation surface입니다.", notClaim: "모든 세대가 같은 cipher·key count·SNP feature를 제공하거나 side channel·DoS를 제거한다고 주장하지 않습니다." },
-      { anchor: <span id="paper-amd-sev-snp-abi-vendor" />, title: "AMD SEV-SNP Firmware ABI 1.59", href: "https://docs.amd.com/v/u/en-US/56860_PUB_SEV_SNP", problem: "Host·guest·firmware의 page state와 report command를 재현 가능하게 해석해야 합니다.", contribution: "SNP command, page state, guest message, attestation report와 status code를 versioned ABI로 정의합니다.", assumptions: "2026년 8월 공개된 revision 1.59와 해당 firmware feature bits·CPU family를 배포 manifest에 고정합니다.", scope: "SNP firmware ABI와 report/page lifecycle을 뒷받침합니다.", notClaim: "OS·VMM implementation correctness, workload code, relying-party policy를 인증하지 않습니다." },
+      { anchor: <span id="paper-amd-sev-overview" />, title: "AMD Secure Encrypted Virtualization", href: "https://www.amd.com/en/developer/sev.html", problem: "SEV와 SEV-ES, SNP, TIO가 각각 어떤 보호 기능을 더했는지 구별해야 한다.", contribution: "가상 머신별 키와 레지스터 상태 암호화, SNP의 무결성 보호를 설명하고 공식 규격으로 연결한다.", assumptions: "CPU 세대와 펌웨어, 게스트와 하이퍼바이저의 기능 활성화 여부를 배포 명세에 기록한다.", scope: "AMD SEV 제품군이 지원하는 기능과 공식 문서를 확인할 수 있다.", notClaim: "세대마다 암호 방식과 키 개수, SNP 기능은 다를 수 있다. 부채널 위험이나 서비스 거부(DoS)가 사라진다고 보장하지도 않는다." },
+      { anchor: <span id="paper-amd-sev-snp-abi-vendor" />, title: "AMD SEV-SNP Firmware ABI 1.59", href: "https://docs.amd.com/v/u/en-US/56860_PUB_SEV_SNP", problem: "호스트와 게스트, 펌웨어가 페이지 상태와 보고서 명령을 같은 기준으로 해석해야 한다.", contribution: "버전별 호출 규약(ABI)에 SNP 명령과 페이지 상태, 게스트 메시지, 증명 보고서와 상태 코드를 정의한다.", assumptions: "2026년 8월 공개된 규격 1.59와 해당 펌웨어의 기능 비트, CPU 계열을 배포 명세에 고정한다.", scope: "SNP 펌웨어의 호출 규약과 보고서, 페이지의 상태 변화를 확인할 수 있다.", notClaim: "운영체제와 가상 머신 관리자의 구현, 작업 코드, 증명 결과를 쓰는 쪽의 정책이 올바른지는 따로 확인한다." },
     ],
   },
   "intel-tdx": {
     key: "intel-tdx",
     label: "Intel TDX",
-    title: "Intel TDX는 TD와 host VMM 사이에 CPU-attested TDX module을 둔다",
-    lead: "Payroll OS와 application을 Trust Domain VM으로 실행합니다. VMM은 TD를 생성·schedule하고 shared I/O를 제공하지만 private memory와 saved CPU state는 TDX module과 hardware policy가 중재합니다. 그래서 ‘VM memory encryption’보다 module ABI·SEPT/PAMT·private/shared GPA·TD report를 하나의 lifecycle로 읽어야 합니다.",
-    protectedUnit: "Trust Domain VM의 private memory와 CPU state",
+    title: "인텔 TDX에서는 CPU가 확인한 모듈이 가상 머신과 호스트 사이를 중재한다",
+    lead: "급여를 처리하는 운영체제와 응용 프로그램을 함께 신뢰 도메인(TD)이라는 가상 머신 안에서 실행한다. 호스트의 가상 머신 관리자(VMM)가 TD를 만들고 실행 시간을 배정하며 공유 입출력을 맡는다. TD 전용 메모리와 저장된 CPU 상태는 TDX 모듈과 하드웨어 정책으로 보호한다. 모듈 호출 규약(ABI)부터 페이지 관리 표와 전용·공유 주소, 증명 보고서까지 급여 계산을 따라 차례로 살핀다.",
+    protectedUnit: "신뢰 도메인 가상 머신의 전용 메모리와 CPU 상태",
     actors: [
-      ["TD GUEST", "Confidential VM", "Private GPA와 shared GPA를 구분하고 TDCALL(TD guest가 module을 부르는 명령)로 module/host service를 요청합니다."],
-      ["HOST VMM", "Resource manager", "SEAMCALL(host VMM이 TDX module 함수를 부르는 CPU 명령)로 TD lifecycle을 요청하고 scheduling·I/O를 담당하지만 TD private state는 신뢰 경계 밖입니다."],
-      ["TDX MODULE", "Policy mediator", "SEAM root에서 TD construction·entry/exit·metadata·measurement policy를 집행합니다."],
-      ["CPU TABLES", "SEPT + PAMT + key", "Private translation과 physical page assignment·key selection을 결합해 cross-domain mapping을 제한합니다."],
+      ["TD 게스트", "기밀 가상 머신", "게스트 물리 주소(GPA)를 전용과 공유로 구분한다. 게스트가 모듈을 부르는 명령인 TDCALL로 모듈이나 호스트에 서비스를 요청한다."],
+      ["호스트 VMM", "자원 관리자", "호스트 VMM은 CPU 명령인 SEAMCALL로 TDX 모듈의 함수를 호출해 TD 생성과 관리를 요청한다. 실행 순서와 입출력을 맡아도 TD의 내부 상태를 읽도록 신뢰하는 대상에서는 빠진다."],
+      ["TDX 모듈", "보호 정책 집행", "SEAM 루트에서 TD를 만들고 진입하거나 빠져나갈 때 적용할 규칙을 집행한다. 관리 정보와 측정 절차도 확인한다."],
+      ["CPU 관리 표", "SEPT와 PAMT, 키", "전용 주소를 변환하는 표(SEPT)와 물리 페이지 할당을 기록한 표(PAMT), 키 선택을 함께 확인한다. 서로 다른 도메인의 메모리가 잘못 연결되지 않도록 제한한다."],
     ],
     lifecycle: [
-      ["BUILD", "TDH.MNG / MEM", "TDH.MNG.*(TD 관리)·TDH.MEM.*(메모리) 계열 SEAMCALL로 TD control structure와 private pages를 추가하고 measurement를 extend합니다."],
-      ["FINALIZE", "MR.FINALIZE", "Construction measurement를 닫아 실행 identity를 고정합니다. 이후 mutable runtime state와 혼동하지 않습니다."],
-      ["RUN", "TD entry / exit", "Module이 TD state를 save·restore하고 host-visible exit information을 최소화합니다."],
-      ["ATTEST", "TDREPORT → quote", "TDREPORT는 module이 만든 report로 같은 플랫폼 안에서만 검증되고, quote는 이를 quoting enclave가 서명해 원격 검증용으로 바꾼 것입니다. TD measurement·TCB·REPORTDATA를 DCAP collateral과 relying-party policy로 평가합니다."],
+      ["생성", "TDH.MNG / MEM", "호스트가 TD 관리용 TDH.MNG.*와 메모리 관리용 TDH.MEM.* 계열의 SEAMCALL을 사용해 TD 제어 구조와 전용 페이지를 추가하고 측정값을 누적한다."],
+      ["초기값 확정", "MR.FINALIZE", "생성 단계의 측정을 끝내고 실행할 대상의 식별값을 확정한다. 이 값은 이후 실행 중에 바뀌는 상태와 구분한다."],
+      ["실행", "TD 진입과 복귀", "모듈이 TD의 상태를 저장하고 복원한다. TD에서 빠져나올 때 호스트에 보이는 정보는 최소한으로 줄인다."],
+      ["증명", "TDREPORT와 서명된 보고서", "모듈이 만든 보고서(TDREPORT)는 같은 플랫폼에서만 검증할 수 있다. 증명용 인클레이브가 이를 바탕으로 서명한 보고서(quote)를 만들면 원격에서 검증할 수 있다. 검증자는 DCAP 보조 자료와 증명 결과를 쓸 쪽의 정책을 기준으로 TD 측정값, 신뢰 컴퓨팅 기반(TCB), REPORTDATA를 평가한다."],
     ],
-    identity: "MRTD·RTMR 계열 measurement와 TDX module/TCB identity",
-    identityBoundary: "MRTD와 runtime extend register는 목적과 갱신 시점이 다르며, report가 guest application의 논리적 정답이나 device confidentiality를 자동 증명하지 않습니다.",
-    claims: ["TD build/runtime measurement와 attribute", "TDX module·CPU TCB security version", "REPORTDATA nonce·workload key binding", "Quote collateral·revocation·platform ownership policy"],
-    failures: [["Shared GPA code fetch", "Private execution policy와 page type 검사로 거부"], ["PAMT owner mismatch", "TD lifecycle operation 실패와 typed reason"], ["Stale TDX module/TCB", "Minimum policy 아래면 key release 0회"], ["TD exit storm", "Availability·p99 저하로 별도 기록, secret exposure 성공으로 오판하지 않음"]],
+    identity: "MRTD와 RTMR의 측정값, TDX 모듈과 TCB의 식별 정보",
+    identityBoundary: "초기 측정값을 담는 MRTD와 실행 중 측정값을 누적하는 레지스터(RTMR)는 목적과 갱신 시점이 다르다. 보고서만으로 게스트 프로그램의 계산이 맞는지, 장치가 기밀성을 지키는지 확인할 수는 없다.",
+    claims: ["TD를 만들 때와 실행할 때의 측정값 및 속성", "TDX 모듈과 CPU의 TCB 보안 버전", "REPORTDATA에 묶인 요청의 일회용 값과 작업용 공개키", "보고서 보조 자료와 승인 철회 여부, 플랫폼 소유권 정책"],
+    failures: [["공유 GPA에서 실행할 코드를 읽으려는 요청", "전용 영역에서만 실행하는 정책과 페이지 종류를 확인해 거부한다."], ["PAMT의 소유자 불일치", "TD 관리 작업을 멈추고 실패 사유를 종류별로 기록한다."], ["오래된 TDX 모듈이나 TCB", "최소 기준보다 낮으면 키 지급은 0회다."], ["TD에서 빠져나오는 일이 지나치게 잦은 경우", "가용성과 처리 시간의 99백분위수(p99)가 나빠진 사실을 기록한다. 지연을 비밀 노출로 해석하지 않는다."]],
     evidence: [
-      { anchor: <span id="paper-intel-tdx-module" />, title: "Intel TDX Documentation", href: "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/documentation.html", problem: "Module architecture·ABI·migration·attestation 문서가 release마다 변하므로 정본 surface가 필요합니다.", contribution: "2026년 current baselined module architecture/ABI, source, security guidance와 attestation 문서를 연결합니다.", assumptions: "선택한 module·SEAM loader·CPU·firmware·guest revision을 manifest에 고정합니다.", scope: "Intel TDX의 current official architecture와 versioned document surface입니다.", notClaim: "Moving latest 문서가 배포 중인 module과 같거나 모든 공격을 막는다고 주장하지 않습니다." },
-      { anchor: <span id="paper-intel-tdx-attestation" />, title: "Intel TDX Module and DCAP surface", href: "https://www.intel.com/content/www/us/en/download/738875/intel-trust-domain-extension-intel-tdx-module.html", problem: "Host와 TD 사이 policy mediator와 evidence path를 식별해야 합니다.", contribution: "SEAM-hosted module, shared GPA, secure translation metadata와 TD report/quote 역할을 설명하고 source 진입점을 제공합니다.", assumptions: "해당 release source·reproducible build·DCAP libraries와 collateral을 고정합니다.", scope: "TDX module이 중재하는 architecture와 attestation primitive의 vendor 설명입니다.", notClaim: "Application correctness, side-channel resistance, deployment attestation policy를 대신하지 않습니다." },
+      { anchor: <span id="paper-intel-tdx-module" />, title: "Intel TDX Documentation", href: "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/documentation.html", problem: "버전마다 모듈 구조와 ABI, 이전 절차와 증명에 관한 문서가 달라져 공식 자료의 위치를 확인해야 한다.", contribution: "2026년에 기준으로 삼은 모듈 구조와 ABI 문서, 소스 코드, 보안 지침과 증명 문서로 연결한다.", assumptions: "선택한 모듈과 SEAM 로더, CPU, 펌웨어, 게스트의 버전을 명세에 기록한다.", scope: "인텔 TDX의 공식 구조와 버전별 문서를 확인할 수 있다.", notClaim: "수시로 바뀌는 최신 문서가 현재 배포한 모듈과 일치한다거나 모든 위협을 막을 수 있다고 단정할 수 없다." },
+      { anchor: <span id="paper-intel-tdx-attestation" />, title: "Intel TDX Module and DCAP surface", href: "https://www.intel.com/content/www/us/en/download/738875/intel-trust-domain-extension-intel-tdx-module.html", problem: "호스트와 TD 사이에서 정책을 집행하는 주체와 증거를 전달하는 경로를 확인해야 한다.", contribution: "SEAM에서 실행되는 모듈, 공유 GPA, 보호된 주소 변환 정보와 TD 보고서 및 서명된 보고서의 역할을 설명하고 소스 코드로 연결한다.", assumptions: "해당 버전의 소스와 재현 가능한 빌드, DCAP 라이브러리와 보조 검증 자료를 고정한다.", scope: "TDX 모듈이 중재하는 구조와 증명의 기본 동작에 관한 제조사 설명이다.", notClaim: "응용 프로그램이 올바르게 작동하는지와 부채널 방어, 배포 환경에 적용할 증명 정책은 따로 확인한다." },
     ],
   },
   "arm-cca": {
@@ -146,8 +146,8 @@ function VendorFlow({ config }: { config: VendorConfig }) {
   return (
     <figure data-viz={`${config.key}-boundary`} data-viz-canvas className="not-prose my-8 min-w-0 overflow-hidden rounded-xl border border-border/70 bg-card">
       <figcaption className="border-b border-border/70 p-4 sm:p-6">
-        <p className="text-sm font-semibold">{config.label} payroll workload의 네 책임 주체</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">누가 resource를 관리하는지와 누가 plaintext를 볼 수 있는지를 분리합니다.</p>
+        <p className="text-sm font-semibold">{config.label}에서 급여 계산을 나눠 맡은 네 주체</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">자원을 관리하는 쪽과 평문을 볼 수 있는 쪽을 구별한다.</p>
       </figcaption>
       <div className="grid min-w-0 gap-px bg-border/70 sm:grid-cols-2 lg:grid-cols-4">
         {config.actors.map(([tag, title, body]) => (
@@ -162,24 +162,26 @@ function VendorFlow({ config }: { config: VendorConfig }) {
   );
 }
 
-export default function VendorTeeArticle({ vendor, lifecycleViz, commitViz, measurementViz }: { vendor: VendorKey; lifecycleViz?: ReactNode; commitViz?: ReactNode; measurementViz?: ReactNode }) {
+export default function VendorTeeArticle({ vendor, overviewViz, architectureViz, lifecycleViz, commitViz, measurementViz, releaseViz }: { vendor: VendorKey; overviewViz?: ReactNode; architectureViz?: ReactNode; releaseViz?: ReactNode; lifecycleViz?: ReactNode; commitViz?: ReactNode; measurementViz?: ReactNode }) {
   const config = CONFIG[vendor];
   return (
-    <article className="space-y-14">
+    <article className="min-w-0 space-y-14 [overflow-wrap:anywhere]">
       <section id="overview" className="space-y-6">
-        <header className="space-y-3"><p className="text-sm font-semibold text-primary">{config.label} · 보호 단위부터</p><h2 className="text-3xl font-bold tracking-tight">{config.title}</h2></header>
+        <p className="text-sm font-semibold text-primary">{config.label} · 보호 단위부터</p>
+        <h2 className="text-3xl font-bold tracking-tight">{config.title}</h2>
+        {overviewViz}
         <p className="text-lg leading-8 text-foreground/90">{config.lead}</p>
-        <aside className="rounded-lg border border-border p-4 text-sm leading-6"><strong>이 글의 보호 단위:</strong> {config.protectedUnit}. 공통 threat model·TCB·memory property·RATS 역할은 위 정본을 재사용하고, 여기서는 이 제품의 page·call·measurement·release 계약만 확장합니다.</aside>
+        <aside className="rounded-lg border border-border p-4 text-sm leading-6"><strong>보호 범위에 {config.protectedUnit}까지 포함한다.</strong> 위협 모델과 신뢰 컴퓨팅 기반(TCB), 메모리 보호 조건, 원격 증명 구조(RATS)에 참여하는 주체의 역할을 바탕으로 이 장치가 페이지와 호출을 관리하고 측정값을 확인해 비밀을 내주는 과정을 살핀다.</aside>
         <VendorFlow config={config} />
         <ContentBoundary article={config.key} />
       </section>
 
       <section id="architecture" className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">01 · Architecture</p><h2 className="mt-2 text-2xl font-bold">Control plane과 protected execution을 한 주체로 뭉개지 않는다</h2></header>
+        <p className="text-sm font-semibold text-primary">01 · 역할 분담</p>
+        <h2 className="mt-2 text-2xl font-bold">자원을 관리하는 쪽과 보호된 영역에서 실행하는 쪽을 구분한다</h2>
+        {architectureViz}
         <p>
-            관리 software가 page를 할당하고 vCPU를 schedule한다고 해서 보호 대상을 읽거나 임의의 identity로 다시 연결할 권한이 있다는 뜻은 아닙니다. 각
-            access와 transition은 현재 owner·address·state·version을 다시 검사해야 합니다. 실패를 “일시 오류”로 바꿔 무조건 재시도하면 stale
-            operation이 다른 page나 workload에 적용될 수 있습니다.
+            관리 프로그램은 메모리 페이지를 할당하고 가상 CPU의 실행 순서를 정한다. 그렇다고 보호된 내용을 읽거나 임의의 식별값에 다시 연결할 권한까지 얻는 것은 아니다. 페이지에 접근하거나 상태를 바꿀 때마다 현재 소유자와 주소, 상태, 버전을 확인한다. 실패를 모두 일시적인 오류로 보고 무조건 다시 시도하면 예전 요청을 엉뚱한 페이지나 작업에 적용할 수 있다.
           </p>
         <div className="grid gap-3 md:grid-cols-2">
           {config.actors.map(([tag, title, body]) => <div key={tag} className="rounded-lg border border-border p-4"><p className="text-xs font-bold tracking-wide text-primary">{tag}</p><p className="mt-2 font-semibold">{title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p></div>)}
@@ -187,49 +189,53 @@ export default function VendorTeeArticle({ vendor, lifecycleViz, commitViz, meas
       </section>
 
       <section id="memory-lifecycle" className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">02 · Memory와 call lifecycle</p><h2 className="mt-2 text-2xl font-bold">Page state와 외부 I/O를 commit 순서로 추적한다</h2></header>
+        <p className="text-sm font-semibold text-primary">02 · 메모리와 호출 순서</p>
+        <h2 className="mt-2 text-2xl font-bold">입력을 받은 뒤 상태와 출력을 어떤 순서로 확정할까</h2>
         {lifecycleViz}
         <ol className="grid gap-3 md:grid-cols-2">
           {config.lifecycle.map(([tag, title, body], index) => <li key={tag} className="rounded-lg border border-border p-4"><p className="text-xs font-bold text-primary">{String(index + 1).padStart(2, "0")} · {tag}</p><p className="mt-2 font-semibold">{title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p></li>)}
         </ol>
         {commitViz}
-        <p>안전한 구현은 <strong>input copy → bounds/schema 검증 → protected computation → private commit → 최소 output copy</strong> 순서를 지킵니다. Timeout이나 crash가 어느 단계에서 발생했는지 operation ID·page identity·generation·result digest로 남겨야 재시작 뒤 중복 commit과 잘못된 page 재사용을 막을 수 있습니다.</p>
+        <p><strong>입력 복사 → 범위와 형식 확인 → 보호된 영역에서 계산 → 내부 상태 확정 → 필요한 출력만 복사</strong> 순서를 지킨다. 제한 시간이 지나거나 처리가 중단되면 어느 단계에서 멈췄는지 작업 ID, 페이지 식별값과 세대, 결과의 해시값과 함께 기록한다. 재시작한 뒤 이 기록으로 같은 작업을 두 번 반영하거나 엉뚱한 페이지를 다시 쓰는 일을 막는다.</p>
       </section>
 
       <section id="measurement-attestation" className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">03 · Measurement와 attestation</p><h2 className="mt-2 text-2xl font-bold">{config.identity}를 업무 authorization으로 확대하지 않는다</h2></header>
+        <p className="text-sm font-semibold text-primary">03 · 측정과 증명</p>
+        <h2 className="mt-2 text-2xl font-bold">측정값과 업무 권한을 따로 확인한다</h2>
         {measurementViz}
-        <p>{config.identityBoundary}</p>
+        <p><strong>먼저 {config.identity}부터 확인한다.</strong> {config.identityBoundary}</p>
         <ExplainedFormula
-          question="같은 page bytes라도 주소·순서·type이 달라진 build를 왜 다른 identity로 볼 수 있는가?"
-          idea={<>측정 ledger는 직전 digest에 event type·주소·page digest를 순서대로 접어 넣습니다. 아래 식은 네 제품의 실제 encoding이 아니라 measurement의 순서·주소 binding을 이해하기 위한 공통 모형입니다.</>}
+          question="페이지의 내용이 같아도 주소와 순서, 종류가 달라지면 측정값이 달라지는 이유는 뭘까?"
+          idea={<>직전 해시값 뒤에 측정 종류와 주소, 페이지의 해시값을 차례로 붙이고 전체의 해시값을 구한다. 이 식은 네 제품에서 순서와 주소가 측정에 반영되는 방식을 이해하기 위한 공통 모형이다. 실제 바이트 표현은 각 제품 규격을 따른다.</>}
           formula={String.raw`D_i=H\!\left(D_{i-1}\,\|\,t_i\,\|\,a_i\,\|\,H(P_i)\right)`}
           mobileFormula={String.raw`\begin{aligned}D_i=H\!\big(&D_{i-1}\,\|\,t_i\,\|\,a_i\\&\|\,H(P_i)\big)\end{aligned}`}
-          annotatedFormula={String.raw`D_i=H\!\left(\underbrace{D_{i-1}}_{\text{직전 ledger digest}}\,\|\,\underbrace{t_i}_{\text{event type}}\,\|\,\underbrace{a_i}_{\text{주소}}\,\|\,\underbrace{H(P_i)}_{\text{page digest}}\right)`}
+          annotatedFormula={String.raw`D_i=H\!\left(\underbrace{D_{i-1}}_{\text{직전 값}}\,\|\,\underbrace{t_i}_{\text{측정 종류}}\,\|\,\underbrace{a_i}_{\text{주소}}\,\|\,\underbrace{H(P_i)}_{\text{내용 해시}}\right)`}
           operations={[
-          { expression: String.raw`D_{i-1}`, annotation: ["직전 digest를 입력에 넣어 순서를 묶음"] },
-          { expression: String.raw`t_i\,\|\,a_i`, annotation: ["event type과 주소를 함께 접어 넣어", "같은 page bytes도 주소·type이 다르면 다른 D"] },
-          { expression: String.raw`H(P_i)`, annotation: ["page 내용 digest", "실제 vendor encoding이 아닌 공통 모형"] },
+          { expression: String.raw`D_{i-1}`, annotation: ["직전 값을 넣어 측정 순서를 반영한다"] },
+          { expression: String.raw`t_i\,\|\,a_i`, annotation: ["측정 종류와 주소를 함께 넣는다", "내용이 같아도 이 두 값에 따라 D가 달라진다"] },
+          { expression: String.raw`H(P_i)`, annotation: ["페이지 내용의 해시값", "실제 표현 방식은 제품마다 다르다"] },
         ]}
           terms={[
-            { symbol: "D_i", name: "누적 measurement", description: "i번째 measured event까지 순서대로 접은 identity digest입니다." },
-            { symbol: "t_i", name: "Event type", description: "Code·data·configuration처럼 vendor가 정의한 측정 종류입니다." },
-            { symbol: "a_i", name: "Measured address", description: "Page 위치나 index처럼 layout을 identity에 묶는 값입니다." },
-            { symbol: "P_i", name: "Measured bytes", description: "해당 event가 measurement에 반영하는 page 또는 configuration bytes입니다." },
-            { symbol: "H", name: "Hash", description: "Specification이 정한 cryptographic hash와 serialization입니다." },
+            { symbol: "D_i", name: "누적 측정값", description: "i번째 항목까지 순서대로 계산해 얻은 식별용 해시값이다." },
+            { symbol: "t_i", name: "측정 종류", description: "코드나 데이터, 설정처럼 제조사가 정한 측정 항목의 종류다." },
+            { symbol: "a_i", name: "측정 주소", description: "페이지 위치나 번호처럼 메모리 배치를 식별값에 반영하는 값이다." },
+            { symbol: "P_i", name: "측정한 바이트열", description: "이번에 측정한 페이지나 설정의 바이트열이다." },
+            { symbol: "H", name: "해시 함수", description: "규격에서 정한 방식으로 바이트열을 만들고 암호학적 해시 함수를 적용한다." },
           ]}
-          assumptions={["Vendor specification의 실제 extend order·zero padding·field encoding을 구현 정본으로 사용합니다.", "Build manifest와 verifier가 같은 binary·layout·algorithm revision을 사용합니다.", "Collision resistance는 runtime correctness·freshness·TCB status를 대신하지 않습니다."]}
-          interpretation="Page bytes가 같아도 t_i, a_i, 순서가 바뀌면 입력 ledger가 달라집니다. 반대로 같은 초기 measurement가 나와도 runtime input·external effect·side channel은 별도 evidence가 필요합니다."
+          assumptions={["실제 구현에서는 제조사 규격에 맞춰 측정 순서와 0을 채우는 방식, 각 필드의 바이트 표현을 정한다.", "빌드 명세와 검증자에 같은 실행 파일과 메모리 배치, 알고리즘 버전을 적용한다.", "해시 함수에 충돌 저항성이 있어도 실행의 정확성과 최신성, TCB 상태는 별도로 확인한다."]}
+          interpretation="페이지 내용이 같아도 측정 종류 t_i와 주소 a_i, 순서 중 하나가 달라지면 해시 함수에 넣는 값이 달라진다. 초기 측정값이 같아도 실행 중의 입력과 외부 처리 결과, 부채널 위험은 별도 근거로 확인한다."
         />
-        <div className="grid gap-3 md:grid-cols-2">{config.claims.map((claim, index) => <div key={claim} className="rounded-lg border border-border p-4 text-sm"><span className="font-semibold text-primary">CHECK {index + 1}</span><p className="mt-2 leading-6 text-muted-foreground">{claim}</p></div>)}</div>
+        <div className="grid gap-3 md:grid-cols-2">{config.claims.map((claim, index) => <div key={claim} className="rounded-lg border border-border p-4 text-sm"><span className="font-semibold text-primary">확인 {index + 1}</span><p className="mt-2 leading-6 text-muted-foreground">{claim}</p></div>)}</div>
         {config.evidence.map((item, index) => <div key={item.title}>{item.anchor}<CitationBlock source={item.title} citeKey={index + 1} href={item.href}><p><strong>문제:</strong> {item.problem}</p><p><strong>기여:</strong> {item.contribution}</p><p><strong>전제:</strong> {item.assumptions}</p><p><strong>근거 범위:</strong> {item.scope}</p><p><strong>하지 않는 주장:</strong> {item.notClaim}</p></CitationBlock></div>)}
       </section>
 
       <section id="release-gate" className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">04 · Failure와 release gate</p><h2 className="mt-2 text-2xl font-bold">실패한 실행에서 secret이 나가지 않는지 본다</h2></header>
-        <div className="overflow-hidden rounded-lg border border-border"><div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] bg-muted/40 px-4 py-3 text-xs font-semibold"><span>주입할 실패</span><span>관측할 판정</span></div>{config.failures.map(([fault, oracle]) => <div key={fault} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3 border-t border-border px-4 py-3 text-sm"><span className="font-medium">{fault}</span><span className="text-muted-foreground">{oracle}</span></div>)}</div>
-        <p>기존 버전과 후보 버전에는 같은 workload image, platform firmware, host kernel, verifier, reference manifest와 nonce 묶음을 사용합니다. 그래야 두 결과의 차이를 후보 변경에서 찾을 수 있습니다.</p>
-        <p>정상 입력과 실패 입력을 모두 다시 실행합니다. 허가되지 않은 secret 지급은 반드시 0건이어야 하며, 상태와 측정값, 실패 이유, p50·p99, 복구 시간을 함께 비교합니다. 이 안전 조건이 깨지면 성능이 좋아도 이전 binary와 policy로 되돌립니다.</p>
+        <p className="text-sm font-semibold text-primary">04 · 배포 전 시험</p>
+        <h2 className="mt-2 text-2xl font-bold">실패할 때 비밀을 내주지 않는지 확인한다</h2>
+        {releaseViz}
+        <div className="overflow-hidden rounded-lg border border-border"><div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] bg-muted/40 px-4 py-3 text-xs font-semibold"><span>시험 상황</span><span>기대하는 판정</span></div>{config.failures.map(([fault, oracle]) => <div key={fault} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3 border-t border-border px-4 py-3 text-sm"><span className="font-medium">{fault}</span><span className="text-muted-foreground">{oracle}</span></div>)}</div>
+        <p>기존 버전과 후보 버전에 같은 작업 이미지와 플랫폼 펌웨어, 호스트 커널, 검증자, 기준 명세, 일회용 값 묶음을 쓴다. 그래야 후보 버전에서 바꾼 부분이 결과에 미친 영향을 비교할 수 있다.</p>
+        <p>정상 입력과 실패해야 할 입력을 모두 다시 실행한다. 허가 없이 비밀을 내준 건수는 반드시 0건이어야 한다. 상태와 측정값, 실패 이유, 처리 시간의 중앙값(p50)과 99백분위수(p99), 복구 시간도 비교한다. 안전 조건을 어기면 성능이 좋아져도 이전 실행 파일과 정책으로 되돌린다.</p>
       </section>
     </article>
   );

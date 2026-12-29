@@ -15217,7 +15217,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Hardware-security threat-model boundary",
     definition:
-      "공격자 capability·보호 자산·confidentiality/integrity/freshness/availability property·명시적 비보장을 함께 기록해 hardware control의 보장 범위를 고정하는 경계입니다.",
+      "누가 어디까지 접근할 수 있는지, 무엇을 보호할지, 기밀성과 무결성, 최신성, 가용성 중 무엇을 지켜야 하는지 적는다. 보장하지 않는 범위도 함께 밝혀 하드웨어가 맡을 역할을 정한다.",
     canonicalHref: "/cs/tee/hw-security#threat-properties",
   },
   "root-of-trust-protect-detect-recover": {
@@ -15226,7 +15226,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Root of Trust · protect-detect-recover chain",
     definition:
-      "작고 보호된 첫 검증·측정 지점에서 다음 component로 신뢰를 전달하고 firmware·critical data의 보호·변경 탐지·known-good 복구를 함께 구성하는 resilience 계약입니다.",
+      "보호된 작은 지점에서 검증과 측정을 시작해 다음 구성 요소를 차례로 확인한다. 펌웨어와 중요 데이터를 보호하고 변경을 탐지해 정상으로 확인한 상태로 복구한다.",
     canonicalHref: "/cs/tee/hw-security#roots-resilience",
   },
   "confidentiality-integrity-freshness-separation": {
@@ -15235,7 +15235,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Confidentiality · integrity · freshness separation",
     definition:
-      "평문 관찰 방지, unauthorized modification 탐지, 과거 정상 상태 replay 방지를 서로 다른 property와 evidence로 검증하고 encryption 하나로 셋을 대신하지 않는 구분입니다.",
+      "평문을 보지 못하게 하는 일, 허가 없는 변경을 탐지하는 일, 예전 상태를 다시 받아들이지 않는 일은 따로 검증한다. 암호화만으로 세 조건을 모두 확인할 수는 없다.",
     canonicalHref: "/cs/tee/hw-security#threat-properties",
   },
   "hardware-security-release-gate": {
@@ -15244,7 +15244,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Hardware-security evidence release gate",
     definition:
-      "동일 workload·firmware·policy에서 altered image·old TCB·reused nonce·debug·malformed evidence·host pause를 주입해 unauthorized secret release와 복구 evidence를 비교하는 채택 기준입니다.",
+      "같은 작업과 펌웨어, 정책으로 이미지 변경과 오래된 TCB, 일회용 값 재사용, 디버그 모드, 잘못된 증거와 호스트 정지를 시험한다. 허가 없이 비밀을 내준 건수와 복구 기록을 비교해 도입 여부를 정한다.",
     canonicalHref: "/cs/tee/hw-security#release-gate",
   },
   "tcb-property-closure": {
@@ -15253,7 +15253,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Property-specific TCB closure",
     definition:
-      "선택한 보안 property의 결과를 바꾸거나 우회할 수 있어 정확히 동작해야 하는 hardware·firmware·software·policy component를 dependency closure로 정하는 TCB 모델입니다.",
+      "보호하려는 조건의 결과를 바꾸거나 무력하게 만들 수 있어 정확히 동작해야 하는 하드웨어와 펌웨어, 소프트웨어와 정책을 가려낸다. 이들이 의존하는 요소까지 따라가서 신뢰 컴퓨팅 기반(TCB)의 범위를 정한다.",
     canonicalHref: "/cs/tee/tee-tcb#tcb-closure",
   },
   "secure-boot-measured-boot-separation": {
@@ -15262,7 +15262,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Secure Boot · Measured Boot separation",
     definition:
-      "서명·allow/revoke policy로 다음 image 실행을 허용하는 Secure Boot와 실제 선택된 component·configuration을 순서대로 측정하는 Measured Boot를 구분하는 경계입니다.",
+      "보안 부팅은 서명과 허용·취소 정책에 따라 다음 이미지의 실행을 허가한다. 측정 부팅은 실제로 선택된 구성 요소와 설정을 순서대로 측정한다.",
     canonicalHref: "/cs/tee/tee-tcb#secure-measured-boot",
   },
   "tpm-pcr-extend-event-log": {
@@ -15271,7 +15271,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TPM PCR extend · event-log replay",
     definition:
-      "이전 PCR과 새 event digest를 순서대로 hash해 aggregate 값을 만들고, 별도 event log를 같은 규칙으로 replay해 signed PCR과 대조하는 measured-boot 방법입니다.",
+      "이전 PCR 값과 새 이벤트의 요약값을 순서대로 해시해 누적한다. 따로 남긴 이벤트 기록으로 같은 계산을 반복하고 서명된 PCR 값과 대조한다.",
     canonicalHref: "/cs/tee/tee-tcb#pcr-log-appraisal",
   },
   "reference-value-appraisal": {
@@ -15280,7 +15280,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Versioned reference-value appraisal",
     definition:
-      "측정 log와 PCR의 자기 일관성만 확인하지 않고 서명된 expected image·configuration·minimum TCB·revocation manifest 및 policy revision과 비교해 의미를 판정하는 계약입니다.",
+      "측정 기록과 PCR 값이 일치해도 신뢰 여부를 판단하려면 서명된 목록과 정책의 버전을 확인해야 한다. 기준 이미지와 설정, TCB의 최소 요건과 취소 내역을 대조한다.",
     canonicalHref: "/cs/tee/tee-tcb#pcr-log-appraisal",
   },
   "tee-private-shared-memory-boundary": {
@@ -15649,7 +15649,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SGX enclave · EPC page lifecycle",
     definition:
-      "OS가 EPC resource를 관리하더라도 CPU의 EPCM ownership·page type·permission check 아래 enclave를 생성·초기화·실행·제거하는 SGX page lifecycle입니다.",
+      "운영체제가 EPC 공간을 관리하더라도 CPU가 EPCM에서 소유자와 페이지 종류, 권한을 확인한다. 이 조건에서 SGX 인클레이브를 만들고 초기화한 뒤 실행하고 제거한다.",
     canonicalHref: "/cs/tee/intel-sgx#memory-lifecycle",
   },
   "sgx-enclave-measurement-identity": {
@@ -15658,7 +15658,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SGX enclave measurement identity",
     definition:
-      "초기 enclave page의 content·location·type을 순서대로 측정한 MRENCLAVE 계열 identity를 signer·attribute·TCB appraisal과 함께 해석하는 계약입니다.",
+      "인클레이브가 시작할 때 페이지의 내용과 위치, 종류를 순서대로 측정한 식별값 MRENCLAVE를 서명자와 속성, TCB 평가 결과와 함께 해석한다.",
     canonicalHref: "/cs/tee/intel-sgx#measurement-attestation",
   },
   "sgx-ecall-ocall-boundary": {
@@ -15667,7 +15667,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SGX ECALL · OCALL boundary",
     definition:
-      "Host→enclave ECALL과 enclave→host OCALL의 pointer·length·copy·validation·commit 순서를 EDL interface와 untrusted I/O 경계로 다루는 방법입니다.",
+      "호스트에서 인클레이브로 들어가는 ECALL과 밖으로 나가는 OCALL의 경계를 EDL로 정한다. 신뢰할 수 없는 입출력을 다룰 때에는 포인터와 길이 확인, 복사, 검증, 상태 확정 순서를 지킨다.",
     canonicalHref: "/cs/tee/intel-sgx#memory-lifecycle",
   },
   "sgx-release-gate": {
@@ -15676,7 +15676,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SGX release gate",
     definition:
-      "ECALL bounds·OCALL 변조·quote replay·TCB/collateral·EPC pressure를 같은 image와 policy에서 주입해 unauthorized key release 0과 state parity를 확인하는 채택 절차입니다.",
+      "같은 이미지와 정책에서 ECALL 범위 초과, 잘못된 OCALL 결과, 이전 증명 보고서, TCB와 검증 자료, EPC 공간 부족을 시험한다. 허가 없이 키를 내준 건수는 0건이어야 하고 정상 상태가 두 버전에서 같아야 한다.",
     canonicalHref: "/cs/tee/intel-sgx#release-gate",
   },
   "sev-snp-rmp-page-state": {
@@ -15685,7 +15685,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SEV-SNP RMP page state",
     definition:
-      "Reverse Map Table이 system physical page의 guest owner·GPA·validation state를 nested translation과 함께 확인해 malicious remap을 제한하는 SNP memory 계약입니다.",
+      "SNP는 중첩 주소 변환과 함께 역방향 매핑 표(RMP)를 확인한다. 시스템의 물리 페이지를 소유한 게스트와 게스트 물리 주소(GPA), 검증 상태를 대조해 임의로 다른 곳에 연결하지 못하게 한다.",
     canonicalHref: "/cs/tee/amd-sev#memory-lifecycle",
   },
   "sev-snp-guest-owner-boundary": {
@@ -15694,7 +15694,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SEV-SNP guest · hypervisor boundary",
     definition:
-      "Hypervisor의 resource management와 confidential guest의 private page·register state ownership을 분리하고 shared/GHCB protocol을 untrusted input으로 처리하는 경계입니다.",
+      "하이퍼바이저가 자원을 관리해도 전용 페이지와 레지스터 상태의 소유자는 기밀 게스트다. 공유 영역과 GHCB로 받은 입력은 신뢰하지 않고 검사한다.",
     canonicalHref: "/cs/tee/amd-sev#architecture",
   },
   "sev-snp-report-tcb-binding": {
@@ -15703,7 +15703,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SEV-SNP report · TCB binding",
     definition:
-      "Launch measurement·guest policy·REPORT_DATA·reported/committed TCB와 VCEK/VLEK collateral을 같은 appraisal revision에 묶는 attestation 계약입니다.",
+      "시작할 때 측정한 값과 게스트 정책, REPORT_DATA, 보고된 TCB와 확정된 TCB, VCEK와 VLEK의 보조 자료에 같은 버전의 평가 기준을 적용한다.",
     canonicalHref: "/cs/tee/amd-sev#measurement-attestation",
   },
   "sev-snp-release-gate": {
@@ -15712,7 +15712,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SEV-SNP release gate",
     definition:
-      "Wrong-owner RMP·private/shared 혼동·old TCB·page-transition crash를 재생해 page receipt·measurement·secret release parity를 확인하는 채택 절차입니다.",
+      "RMP의 소유자 불일치와 전용·공유 영역 혼동, 오래된 TCB와 페이지 전환 중단을 다시 시험한다. 페이지 상태 기록과 측정값, 비밀 지급 결과가 기존 버전과 같은지 확인한다.",
     canonicalHref: "/cs/tee/amd-sev#release-gate",
   },
   "tdx-td-module-host-boundary": {
@@ -15721,7 +15721,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TDX TD module · host boundary",
     definition:
-      "SEAM root의 CPU-attested TDX module이 untrusted host VMM과 Trust Domain 사이에서 construction·entry/exit·metadata·measurement policy를 집행하는 경계입니다.",
+      "CPU가 증명하는 TDX 모듈은 SEAM의 루트 권한으로 실행된다. 신뢰하지 않는 호스트의 가상 머신 관리자와 신뢰 도메인(TD) 사이에서 생성과 진입·복귀, 관리 정보와 측정 정책을 집행한다.",
     canonicalHref: "/cs/tee/intel-tdx#architecture",
   },
   "tdx-private-shared-gpa-contract": {
@@ -15730,7 +15730,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TDX private · shared GPA contract",
     definition:
-      "TD의 private GPA는 secure translation·page metadata·domain key로 보호하고 shared GPA는 host-visible I/O protocol로 검증하는 memory 계약입니다.",
+      "TD의 전용 게스트 물리 주소(GPA)는 보호된 주소 변환과 페이지 관리 정보, 도메인 키로 지킨다. 공유 GPA는 호스트가 볼 수 있으므로 입출력 규약에 맞게 내용을 검증한다.",
     canonicalHref: "/cs/tee/intel-tdx#memory-lifecycle",
   },
   "tdx-td-measurement-report-binding": {
@@ -15739,7 +15739,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TDX measurement · TDREPORT binding",
     definition:
-      "TD build/runtime measurement·TDX module/CPU TCB·REPORTDATA와 DCAP collateral을 같은 quote·reference policy에 결속하는 attestation 계약입니다.",
+      "TD의 초기 측정값과 실행 중 측정값, TDX 모듈과 CPU의 TCB 상태, REPORTDATA와 DCAP의 보조 검증 자료를 같은 증명 보고서와 기준 정책에 맞춰 평가한다.",
     canonicalHref: "/cs/tee/intel-tdx#measurement-attestation",
   },
   "tdx-release-gate": {
@@ -15748,7 +15748,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TDX release gate",
     definition:
-      "Shared-code fetch·page owner mismatch·stale module/TCB·exit storm을 주입해 isolation, key release, state parity와 availability를 분리 검증하는 채택 절차입니다.",
+      "공유 영역에서 코드 읽기, 페이지 소유자 불일치, 오래된 모듈과 TCB, 잦은 복귀를 시험한다. 격리와 키 지급, 같은 상태를 얻었는지와 가용성을 각각 확인한다.",
     canonicalHref: "/cs/tee/intel-tdx#release-gate",
   },
   "cca-realm-rmm-boundary": {
@@ -17694,7 +17694,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TEE sealing identity policy",
     definition:
-      "Exact enclave measurement 또는 signer·product·minimum security version 중 누가 sealed secret을 다시 열 수 있는지 고정하는 local persistence authorization 경계입니다.",
+      "봉인한 비밀을 이 장치에서 다시 열 수 있는 대상을 정한다. 인클레이브 측정값이 정확히 일치해야 하는지, 서명자와 제품, 최소 보안 버전을 확인할지 선택한다.",
     canonicalHref: "/cs/tee/tee-sealing#identity-policy",
   },
   "tee-sealing-key-context": {
@@ -17703,7 +17703,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TEE sealing key context",
     definition:
-      "Platform root에서 identity·product·security version·purpose·schema generation을 domain-separated context로 넣어 local sealing key를 파생하는 방법입니다.",
+      "플랫폼의 루트 키에서 봉인 키를 만들 때 식별값과 제품, 보안 버전과 용도, 자료 형식의 세대를 반영해 키의 사용 범위를 구분한다.",
     canonicalHref: "/cs/tee/tee-sealing#identity-policy",
   },
   "tee-sealed-aead-blob-envelope": {
@@ -17712,7 +17712,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TEE sealed AEAD blob envelope",
     definition:
-      "Nonce·ciphertext·tag와 identity policy·purpose·schema·counter를 authenticated metadata로 묶어 변조와 cross-purpose substitution을 거부하는 저장 artifact입니다.",
+      "일회용 값과 암호문, 인증 태그에 식별 정책과 용도, 형식과 카운터를 묶어 저장한다. 이 부가 정보까지 인증해 변조했거나 용도가 다른 자료를 거부한다.",
     canonicalHref: "/cs/tee/tee-sealing#blob-migration",
   },
   "tee-sealing-upgrade-release-gate": {
@@ -17721,7 +17721,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TEE sealing upgrade release gate",
     definition:
-      "Old valid blob replay·wrong signer/SVN·tag 변조·migration crash를 주입해 unseal·generation authority와 source/target upgrade receipt를 검사하는 채택 기준입니다.",
+      "예전에 유효했던 자료와 잘못된 서명자나 보안 버전, 바뀐 태그와 이전 중단을 시험한다. 누가 봉인을 풀고 어느 세대의 자료를 쓸 수 있는지 확인하고 업데이트 전후의 이전 기록을 대조한다.",
     canonicalHref: "/cs/tee/tee-sealing#release-gate",
   },
   "tee-sidechannel-observable-model": {
@@ -70347,56 +70347,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "confidentiality-integrity-freshness-separation",
     relation: "produces",
     reason:
-      "공격자와 자산을 고정해야 어떤 property를 분리해 검증할지 정할 수 있습니다.",
+      "누가 어디까지 접근할 수 있고 어떤 자산을 지킬지 정해야 각 보호 조건을 따로 검증할 수 있다.",
   },
   {
     from: "root-of-trust-protect-detect-recover",
     to: "hardware-security-threat-model-boundary",
     relation: "constrains",
     reason:
-      "Root와 resilience control이 다루는 공격자 capability와 비보장을 threat model에 명시합니다.",
+      "신뢰의 뿌리와 복구 절차가 어느 범위의 위협을 다루는지, 보장하지 않는 조건은 무엇인지 위협 모델에 적는다.",
   },
   {
     from: "confidentiality-integrity-freshness-separation",
     to: "hardware-security-release-gate",
     relation: "evaluates",
     reason:
-      "Property별 실패를 따로 주입해 secret release가 fail closed하는지 확인합니다.",
+      "보호 조건이 하나씩 맞지 않을 때마다 비밀 지급을 멈추는지 확인한다.",
   },
   {
     from: "hardware-security-threat-model-boundary",
     to: "tcb-property-closure",
     relation: "prerequisite",
     reason:
-      "선택한 property와 공격자를 알아야 결과를 바꿀 수 있는 TCB dependency를 찾을 수 있습니다.",
+      "보호할 조건과 예상하는 위협을 정한 뒤에야 결과를 바꿀 수 있는 구성 요소를 찾아 TCB의 범위를 정할 수 있다.",
   },
   {
     from: "root-of-trust-protect-detect-recover",
     to: "secure-boot-measured-boot-separation",
     relation: "extends",
     reason:
-      "Chain의 다음 image를 허용하는 동작과 실제 선택을 측정하는 동작을 구분합니다.",
+      "다음 이미지의 실행을 허가하는 일과 실제로 선택한 이미지를 측정하는 일을 구분한다.",
   },
   {
     from: "secure-boot-measured-boot-separation",
     to: "tpm-pcr-extend-event-log",
     relation: "produces",
     reason:
-      "Measured Boot가 event digest를 순서 있는 PCR과 설명 가능한 log로 남깁니다.",
+      "측정 부팅은 이벤트의 요약값을 순서대로 PCR에 누적하고 과정을 확인할 수 있도록 기록을 남긴다.",
   },
   {
     from: "tpm-pcr-extend-event-log",
     to: "reference-value-appraisal",
     relation: "prerequisite",
     reason:
-      "Signed PCR과 replay log의 일관성 위에 expected-value policy를 적용합니다.",
+      "기록으로 다시 계산한 값이 서명된 PCR 값과 일치하는지 확인한 뒤 기준값 정책을 적용한다.",
   },
   {
     from: "confidentiality-integrity-freshness-separation",
     to: "tee-private-shared-memory-boundary",
     relation: "constrains",
     reason:
-      "Private와 shared page에서 어떤 property가 유지되거나 사라지는지 구분합니다.",
+      "전용 페이지와 공유 페이지에서 각각 어떤 보호 조건이 유지되는지 확인한다.",
   },
   {
     from: "tee-private-shared-memory-boundary",
@@ -70423,7 +70423,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rats-role-artifact-separation",
     relation: "prerequisite",
     reason:
-      "Verifier는 reference value와 endorsement를 evidence에 적용해 attestation result를 만듭니다.",
+      "검증자는 제출된 증거를 기준값과 제조사 등의 보증 정보에 비춰 평가해 증명 결과를 만든다.",
   },
   {
     from: "rats-role-artifact-separation",
@@ -70451,7 +70451,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "vendor-attestation-common-appraisal",
     relation: "constrains",
     reason:
-      "TCB component와 version receipt가 vendor report의 minimum-TCB policy 입력이 됩니다.",
+      "TCB를 이루는 요소와 버전 기록은 제조사 보고서가 TCB의 최소 요건을 충족하는지 판단할 때 쓴다.",
   },
   {
     from: "prime-field-modular-arithmetic",
@@ -71004,91 +71004,91 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sgx-enclave-page-cache-lifecycle",
     relation: "extends",
     reason:
-      "공통 private/shared memory 경계를 SGX enclave와 EPC page lifecycle로 구체화합니다.",
+      "전용 메모리와 공유 메모리의 차이를 SGX 인클레이브와 EPC 페이지의 생성부터 제거까지 살핀다.",
   },
   {
     from: "sgx-enclave-page-cache-lifecycle",
     to: "sgx-ecall-ocall-boundary",
     relation: "constrains",
     reason:
-      "Enclave page와 untrusted host 사이 허용 entry·exit 및 copy 경계를 정합니다.",
+      "인클레이브 페이지와 신뢰하지 않는 호스트 사이에서 허용할 진입과 복귀 지점, 복사 범위를 정한다.",
   },
   {
     from: "reference-value-appraisal",
     to: "sgx-enclave-measurement-identity",
     relation: "prerequisite",
     reason:
-      "MRENCLAVE·signer·attribute를 versioned allowlist와 TCB policy로 평가합니다.",
+      "버전별 허용 목록과 TCB 정책에 따라 MRENCLAVE와 서명자, 속성을 평가한다.",
   },
   {
     from: "sgx-ecall-ocall-boundary",
     to: "sgx-release-gate",
     relation: "evaluates",
     reason:
-      "Bounds·alias·OCALL 변조 fixture로 state commit과 data exposure를 검사합니다.",
+      "버퍼 범위와 메모리 겹침, 잘못된 OCALL 응답을 시험해 상태 확정 여부와 데이터 노출 여부를 확인한다.",
   },
   {
     from: "tee-private-shared-memory-boundary",
     to: "sev-snp-guest-owner-boundary",
     relation: "extends",
     reason:
-      "공통 confidential-VM 경계를 SNP guest와 hypervisor의 private/shared protocol에 적용합니다.",
+      "기밀 가상 머신의 전용 영역과 공유 영역을 나누는 원칙을 SNP 게스트와 하이퍼바이저의 통신에 적용한다.",
   },
   {
     from: "sev-snp-guest-owner-boundary",
     to: "sev-snp-rmp-page-state",
     relation: "produces",
     reason:
-      "Guest ownership을 system physical page와 expected GPA에 결속합니다.",
+      "게스트의 소유권을 시스템의 물리 페이지와 예상한 게스트 물리 주소에 연결한다.",
   },
   {
     from: "vendor-attestation-common-appraisal",
     to: "sev-snp-report-tcb-binding",
     relation: "extends",
     reason:
-      "공통 vendor appraisal을 SNP report·VCEK/VLEK·TCB field에 적용합니다.",
+      "제조사별 증거를 평가하는 절차를 SNP 보고서와 VCEK, VLEK, TCB 항목에 적용한다.",
   },
   {
     from: "sev-snp-rmp-page-state",
     to: "sev-snp-release-gate",
     relation: "evaluates",
     reason:
-      "Wrong owner·GPA·transition crash에서 RMP state와 guest receipt를 검사합니다.",
+      "소유자나 게스트 물리 주소가 다르거나 전환이 중단됐을 때 RMP의 상태와 게스트의 기록을 대조한다.",
   },
   {
     from: "tcb-property-closure",
     to: "tdx-td-module-host-boundary",
     relation: "extends",
     reason:
-      "TDX module·loader·CPU·firmware·verifier를 TD property의 dependency closure로 구체화합니다.",
+      "신뢰 도메인(TD)의 보호 조건에 영향을 주는 TDX 모듈과 로더, CPU와 펌웨어, 검증자까지 의존 관계를 따라간다.",
   },
   {
     from: "tdx-td-module-host-boundary",
     to: "tdx-private-shared-gpa-contract",
     relation: "constrains",
     reason:
-      "Module과 CPU metadata가 private translation과 shared host I/O의 경계를 집행합니다.",
+      "모듈과 CPU는 관리 정보를 바탕으로 전용 주소 변환과 호스트가 볼 수 있는 공유 입출력을 구분한다.",
   },
   {
     from: "vendor-attestation-common-appraisal",
     to: "tdx-td-measurement-report-binding",
     relation: "extends",
     reason:
-      "공통 appraisal을 MRTD·RTMR·TCB·REPORTDATA·DCAP collateral에 적용합니다.",
+      "MRTD와 RTMR, TCB 상태, REPORTDATA와 DCAP 보조 자료에 같은 검증 절차를 적용한다.",
   },
   {
     from: "tdx-private-shared-gpa-contract",
     to: "tdx-release-gate",
     relation: "evaluates",
     reason:
-      "Shared-code fetch와 owner mismatch fixture로 TD isolation과 release 결과를 검사합니다.",
+      "공유 영역에서 실행할 코드를 읽거나 소유자가 맞지 않는 경우 TD를 격리하고 키 지급을 거부하는지 시험한다.",
   },
   {
     from: "tcb-property-closure",
     to: "cca-realm-rmm-boundary",
     relation: "extends",
     reason:
-      "Arm CCA의 host·Realm·RMM·EL3 dependency를 Realm property의 TCB로 구체화합니다.",
+      "Arm CCA에서 호스트와 Realm, RMM과 EL3 사이의 의존 관계를 따라가며 Realm의 보호 조건에 필요한 TCB를 정한다.",
   },
   {
     from: "cca-realm-rmm-boundary",
@@ -73067,7 +73067,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dstack-manifest-instance-identity",
     relation: "extends",
     reason:
-      "Expected image·configuration appraisal를 compose와 CVM workload identity로 구체화합니다.",
+      "기준 이미지와 설정을 대조하는 절차로 compose와 기밀 가상 머신(CVM)의 작업을 식별한다.",
   },
   {
     from: "dstack-manifest-instance-identity",
@@ -73120,14 +73120,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "tpm-pcr-extend-event-log",
     to: "keylime-ima-boot-policy-appraisal",
     relation: "prerequisite",
-    reason: "IMA와 boot log를 PCR extend 순서로 replay합니다.",
+    reason: "IMA와 부팅 기록을 PCR을 확장한 순서대로 다시 계산한다.",
   },
   {
     from: "reference-value-appraisal",
     to: "keylime-ima-boot-policy-appraisal",
     relation: "extends",
     reason:
-      "일반 reference appraisal를 Keylime runtime·boot policy에 적용합니다.",
+      "기준값과 대조하는 방법을 Keylime의 실행 중 정책과 부팅 정책에 적용한다.",
   },
   {
     from: "keylime-tpm-quote-freshness-binding",
@@ -73146,25 +73146,25 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "tee-sealing-identity-policy",
     to: "tee-sealing-key-context",
     relation: "prerequisite",
-    reason: "Identity·SVN scope가 key derivation context를 만듭니다.",
+    reason: "식별 조건과 보안 버전 번호(SVN)에 따라 키를 파생할 조건이 정해진다.",
   },
   {
     from: "tee-sealing-key-context",
     to: "tee-sealed-aead-blob-envelope",
     relation: "produces",
-    reason: "Scoped key로 secret과 authenticated metadata를 봉인합니다.",
+    reason: "정해진 범위의 키로 비밀을 봉인하고 부가 정보도 함께 인증한다.",
   },
   {
     from: "tee-memory-integrity-replay-boundary",
     to: "tee-sealed-aead-blob-envelope",
     relation: "contrasts",
-    reason: "Blob integrity와 old-valid-blob freshness는 다른 property입니다.",
+    reason: "봉인한 자료가 온전해도 최신 자료인지는 별도로 확인한다.",
   },
   {
     from: "tee-sealed-aead-blob-envelope",
     to: "tee-sealing-upgrade-release-gate",
     relation: "evaluates",
-    reason: "Blob generation·tag·identity를 failure fixture에서 역검사합니다.",
+    reason: "실패를 예상하는 시험에서 봉인한 자료의 세대와 인증 태그, 식별값을 다시 확인한다.",
   },
   {
     from: "tee-sidechannel-observable-model",

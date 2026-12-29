@@ -8,35 +8,35 @@ import HwSceneShell from "./HwSceneShell";
 const SCENES = [
   {
     label: "작고 고정된 시작점",
-    summary: "Root of Trust",
-    note: "Root of Trust(RoT)는 모든 software를 믿는다는 뜻이 아니라, 첫 검증이나 첫 측정을 수행하는 최소 시작점입니다. 여기서는 Boot ROM이나 CPU의 hardware-backed key입니다.",
+    summary: "신뢰의 뿌리",
+    note: "신뢰의 뿌리(RoT)는 맨 처음에 검증하거나 측정하는 일을 맡는다. 여기서는 부팅용 읽기 전용 메모리(Boot ROM)와 CPU가 보호하는 키가 그 예다.",
   },
   {
-    label: "RoT가 firmware를 검증",
-    summary: "RoT → firmware",
-    note: "RoT가 다음 firmware를 검증합니다. 신뢰는 검증을 통과한 다음 단계로만 넘어갑니다.",
+    label: "RoT가 펌웨어를 검증",
+    summary: "RoT → 펌웨어",
+    note: "신뢰의 뿌리에서 다음 펌웨어를 검증한다. 통과해야 그 펌웨어를 믿고 다음 확인을 맡긴다.",
   },
   {
-    label: "Firmware가 다음 단계를 검증·측정",
-    summary: "firmware → 다음 단계",
-    note: "검증을 통과한 firmware가 다시 다음 단계를 검증하거나 측정합니다. 여기까지가 boot 시점에 일어나는 확인입니다.",
+    label: "다음 단계의 검증과 측정",
+    summary: "펌웨어 → 다음 단계",
+    note: "검증을 통과한 펌웨어가 다음에 실행할 코드를 검증하거나 측정한다. 여기까지는 부팅할 때 확인한 사실이다.",
   },
   {
-    label: "부팅 뒤 runtime의 변경 (가정)",
+    label: "부팅 뒤 상태 변경(가정)",
     summary: "서명 통과 ≠ 계속 정상",
-    note: "서명 확인에 성공했어도 runtime이 계속 정상이라는 보장은 없습니다. Boot 시점에 남은 통과 표시는 이 변경을 알려 주지 않습니다.",
+    note: "부팅 뒤에 상태가 바뀌어도 부팅 때 확인한 서명에는 통과 표시가 남는다. 그 표시만으로 지금도 정상인지 알 수 없다.",
   },
   {
     label: "탐지한 뒤 정상 상태로 복구",
-    summary: "Detect → Recover",
-    note: "Boot measurement·runtime health·failed validation을 관측해 변경을 탐지하고, 독립 recovery image와 실패 receipt로 정상 상태를 되찾습니다. Firmware 보호만으로는 이 경로가 생기지 않습니다.",
+    summary: "탐지 → 복구",
+    note: "부팅 측정값과 실행 중 상태, 검증 실패 기록을 살핀다. 변경이 드러나면 따로 보관한 복구 이미지와 실패 기록을 바탕으로 원래 상태를 되찾는다.",
   },
 ] as const;
 
 const NODES = [
-  { title: "Root of Trust", sub: "Boot ROM · HW key", pass: "" },
-  { title: "Firmware", sub: "RoT가 검증", pass: "✓ 검증 통과" },
-  { title: "다음 단계", sub: "firmware가 검증·측정", pass: "✓ 검증 또는 측정" },
+  { title: "신뢰의 뿌리", sub: "부팅 ROM · 키", pass: "" },
+  { title: "펌웨어", sub: "RoT가 검증", pass: "✓ 검증 통과" },
+  { title: "다음 단계", sub: "펌웨어가 확인", pass: "✓ 검증 또는 측정" },
 ] as const;
 
 function Arrow({ on }: { on: boolean }) {
@@ -52,17 +52,17 @@ export default function TrustChainRecoveryViz() {
   return (
     <HwSceneShell
       eyebrow="신뢰의 시작점과 복구"
-      title="Boot 때 통과한 검증은 runtime을 지켜 주지 않습니다"
-      description="위 줄은 boot 시점에 신뢰가 한 단계씩 이어지는 순서, 아래 줄은 그 뒤 runtime에서 필요한 탐지와 복구입니다. ‘다음 단계’는 특정 component가 아니라 일반화한 자리입니다."
-      note="부팅 뒤 변경은 경계를 보이려는 가정 사건입니다."
-      ariaLabel="Root of Trust에서 firmware와 다음 단계로 이어지는 검증, 그리고 runtime 변경의 탐지와 복구"
+      title="부팅 뒤 달라진 상태는 다시 확인해야 한다"
+      description="위쪽은 부팅 때 신뢰가 이어지는 순서다. 아래쪽은 실행 중에 변화를 찾아 복구하는 과정이다. ‘다음 단계’에는 뒤따라 실행하는 여러 구성 요소가 들어갈 수 있다."
+      note="두 시점의 차이를 보이기 위해 부팅 뒤 상태가 바뀌었다고 가정했다."
+      ariaLabel="신뢰의 뿌리에서 펌웨어와 다음 단계로 이어지는 검증과 실행 중 변경을 찾아 복구하는 과정"
       scenes={SCENES}
       render={(active) => {
         const changed = active === 3;
         const recovered = active === 4;
         return (
           <div className="min-w-0">
-            <p className="text-[11px] font-bold text-muted-foreground">boot 시점</p>
+            <p className="text-[11px] font-bold text-muted-foreground">부팅 시점</p>
             <div className="mt-2 flex min-w-0 items-start gap-1 sm:gap-2">
               {NODES.map((node, index) => {
                 const on = active >= index;
@@ -83,7 +83,7 @@ export default function TrustChainRecoveryViz() {
                         <strong className={`block break-keep text-[11px] leading-5 sm:text-sm ${on ? "text-foreground" : "text-muted-foreground/60"}`}>{node.title}</strong>
                         <span className={`mt-0.5 block break-keep text-[10px] leading-4 sm:text-[11px] ${on ? "text-muted-foreground" : "text-muted-foreground/50"}`}>{node.sub}</span>
                       </div>
-                      <p className="mt-1 h-8 break-keep text-center sm:h-5 text-[10px] font-semibold leading-4 text-green-700 dark:text-green-400 sm:text-[11px]">
+                      <p className="mt-1 min-h-8 break-keep text-center sm:min-h-5 text-[10px] font-semibold leading-4 text-green-700 dark:text-green-400 sm:text-[11px]">
                         {index > 0 && on ? node.pass : ""}
                       </p>
                     </div>
@@ -92,18 +92,18 @@ export default function TrustChainRecoveryViz() {
               })}
             </div>
 
-            <p className="mt-1 border-t border-border pt-2 text-[11px] font-bold text-muted-foreground">runtime (부팅 뒤)</p>
-            <div className="mt-2 flex h-24 min-w-0 items-stretch gap-2 sm:h-16">
+            <p className="mt-1 border-t border-border pt-2 text-[11px] font-bold text-muted-foreground">부팅 뒤 실행 중</p>
+            <div className="mt-2 flex min-h-28 min-w-0 items-stretch gap-2 sm:min-h-20">
               {recovered ? (
                 <>
                   <div className="min-w-0 flex-1 rounded-lg border border-blue-600 px-2 py-2 text-center">
-                    <strong className="block text-xs text-blue-700 dark:text-blue-400 sm:text-sm">Detect</strong>
-                    <span className="mt-1 block break-keep text-[10px] leading-4 text-muted-foreground sm:text-[11px]">boot measurement · runtime health · failed validation 관측</span>
+                    <strong className="block text-xs text-blue-700 dark:text-blue-400 sm:text-sm">탐지</strong>
+                    <span className="mt-1 block break-keep text-[10px] leading-4 text-muted-foreground sm:text-[11px]">부팅 기록과 실행 상태, 검증 실패 확인</span>
                   </div>
                   <Arrow on />
                   <div className="min-w-0 flex-1 rounded-lg border border-green-600 px-2 py-2 text-center">
-                    <strong className="block text-xs text-green-700 dark:text-green-400 sm:text-sm">Recover</strong>
-                    <span className="mt-1 block break-keep text-[10px] leading-4 text-muted-foreground sm:text-[11px]">독립 recovery image와 실패 receipt로 정상 상태를 되찾음</span>
+                    <strong className="block text-xs text-green-700 dark:text-green-400 sm:text-sm">복구</strong>
+                    <span className="mt-1 block break-keep text-[10px] leading-4 text-muted-foreground sm:text-[11px]">복구 이미지와 실패 기록으로 복원</span>
                   </div>
                 </>
               ) : changed ? (
@@ -111,11 +111,11 @@ export default function TrustChainRecoveryViz() {
                   <div className="min-w-0 flex-[2]" />
                   <div className="min-w-0 flex-1 rounded-lg border border-dashed border-red-600 px-2 py-2 text-center">
                     <strong className="block break-keep text-xs text-red-700 dark:text-red-400 sm:text-sm">변경 발생 (가정)</strong>
-                    <span className="mt-1 block break-keep text-[10px] leading-4 text-muted-foreground sm:text-[11px]">위의 ✓ 표시는 그대로 남음</span>
+                    <span className="mt-1 block break-keep text-[10px] leading-4 text-muted-foreground sm:text-[11px]">위의 ✓ 표시는 유지</span>
                   </div>
                 </>
               ) : (
-                <p className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-border/60 text-[11px] text-muted-foreground/70">아직 runtime 사건 없음</p>
+                <p className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-border/60 text-[11px] text-muted-foreground/70">아직 상태가 바뀌지 않음</p>
               )}
             </div>
           </div>

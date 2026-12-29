@@ -131225,26 +131225,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/hw-security": {
     entryLevel: true,
     entryNote:
-      "CPU·firmware·TEE를 안다고 가정하지 않고 payroll confidential VM에 key를 지급하는 고정 사례에서 시작합니다.",
+      "기밀 가상 머신에서 급여 파일을 처리할 때 누구에게 키를 줄지부터 살핀다. CPU, 펌웨어, 신뢰 실행 환경(TEE)을 처음 접해도 따라갈 수 있다.",
     coreIdea:
-      "하드웨어 보안은 제품 이름이 아니라 공격자·자산·property·비보장을 고정하고 Root of Trust에서 보호·탐지·복구 evidence를 만든 뒤 secret release를 결정하는 경계 설계입니다.",
+      "하드웨어 보안에서는 먼저 누가 무엇을 위협하는지, 무엇을 지키고 어디까지 보장할지 정한다. 신뢰의 뿌리에서 출발해 보호와 탐지, 복구에 필요한 증거를 확인하고 키를 내줄지 결정한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "hardware-security-threat-model-boundary",
-        role: "공격자·자산·property·비보장을 고정합니다.",
+        role: "위협을 일으킬 주체와 자산, 지킬 성질과 보장 범위를 정한다.",
       },
       {
         id: "root-of-trust-protect-detect-recover",
-        role: "Root에서 시작한 보호·탐지·복구 chain을 설명합니다.",
+        role: "신뢰의 뿌리에서 시작해 보호와 탐지, 복구가 어떻게 이어지는지 본다.",
       },
       {
         id: "confidentiality-integrity-freshness-separation",
-        role: "암호화 하나로 대체할 수 없는 property를 분리합니다.",
+        role: "암호화만으로는 해결할 수 없는 조건을 구분한다.",
       },
       {
         id: "hardware-security-release-gate",
-        role: "Failure injection과 rollback을 채택 조건으로 만듭니다.",
+        role: "실패를 가정한 시험과 이전 구성으로 되돌리는 절차를 도입 조건에 넣는다.",
       },
     ],
     conceptExplanations: [
@@ -131252,66 +131252,66 @@ export const ARTICLE_LEARNING: Readonly<
         id: "hardware-security-threat-model-boundary",
         sectionId: "threat-properties",
         intuition:
-          "집의 자물쇠를 고르기 전에 누구에게서 무엇을 지킬지 적는 일입니다.",
+          "집에 달 자물쇠를 고르기 전에 누구에게서 무엇을 지킬지 적는다.",
         workedExample:
-          "Host OS·VMM·DRAM 관찰자를 불신하고 payroll key·평문을 보호하되 workload bug·side channel·host power-off는 별도 위험으로 둡니다.",
+          "호스트 운영체제와 가상 머신 관리자, DRAM 관찰자에게서 급여 파일의 키와 평문을 지킨다. 프로그램 오류와 부채널, 호스트 전원 차단은 따로 다룬다.",
         boundary:
-          "공격자 capability를 명시하지 않은 ‘hardware-grade security’는 검증 가능한 보장이 아닙니다.",
+          "누가 무엇을 할 수 있는지 밝히지 않으면 ‘하드웨어 수준의 보안’이라는 말을 검증할 수 없다.",
       },
       {
         id: "root-of-trust-protect-detect-recover",
         sectionId: "roots-resilience",
         intuition:
-          "첫 도장을 믿고 다음 문서의 도장을 확인하되, 위조를 발견한 뒤 원본으로 복구할 절차까지 준비합니다.",
+          "처음 믿은 도장으로 다음 문서의 도장을 확인하고 위조를 발견하면 원본으로 되돌릴 방법도 준비한다.",
         workedExample:
-          "Boot ROM이 firmware를 검증하고 measurement를 남기며 실패하면 signed recovery image로 돌아갑니다.",
+          "부팅 ROM이 펌웨어를 검증하고 측정값을 남긴다. 실패하면 서명한 복구 이미지로 되돌린다.",
         boundary:
-          "Immutable root도 제조·provisioning·update path가 침해되면 전체 chain을 구하지 못합니다.",
+          "시작점이 바뀌지 않아도 제조 과정이나 초기 설정, 업데이트 경로가 침해되면 그 뒤의 검증까지 믿을 수 없다.",
       },
       {
         id: "confidentiality-integrity-freshness-separation",
         sectionId: "threat-properties",
         intuition:
-          "봉투가 불투명한지, 내용이 바뀌지 않았는지, 어제 봉투를 다시 내민 것은 아닌지를 따로 봅니다.",
+          "봉투가 불투명한지, 내용이 바뀌지 않았는지, 어제 본 봉투를 다시 내민 것은 아닌지 따로 본다.",
         workedExample:
-          "Memory ciphertext는 보이지만 old valid evidence nonce를 재사용하면 freshness는 실패합니다.",
+          "메모리에는 암호문만 보여도 예전 증거와 일회용 값을 재사용하면 최신성을 확인할 수 없다.",
         boundary:
-          "Encryption은 integrity·freshness·availability를 자동 제공하지 않습니다.",
+          "암호화만으로 무결성과 최신성, 가용성까지 보장할 수 없다.",
       },
       {
         id: "hardware-security-release-gate",
         sectionId: "release-gate",
         intuition:
-          "정상 시연보다 오래된 firmware·replay·debug에서 금고가 열리지 않는지 확인합니다.",
+          "오래된 펌웨어나 증거 재사용, 디버그 설정이 있는 경우에 키 지급이 멈추는지 확인한다.",
         workedExample:
-          "Altered image·old TCB·reused nonce·malformed evidence에서 secret release count가 모두 0이어야 합니다.",
+          "변경한 이미지, 오래된 신뢰 기반, 일회용 값 재사용, 잘못된 증거 형식에서는 키 지급이 모두 0건이어야 한다.",
         boundary:
-          "Benchmark p95 개선이 unauthorized release 한 건을 상쇄하지 못합니다.",
+          "성능 시험에서 p95가 줄어도 허가 없이 키를 한 건이라도 줬다면 후보 구성을 채택할 수 없다.",
       },
     ],
     conceptStages: [
       {
-        label: "Bound",
-        relation: "공격자·자산·property를 정합니다.",
+        label: "범위",
+        relation: "위협을 일으키는 주체와 지킬 자산, 보호할 성질을 정한다.",
         concepts: [
           "hardware-security-threat-model-boundary",
           "confidentiality-integrity-freshness-separation",
         ],
       },
       {
-        label: "Root",
-        relation: "보호·탐지·복구 chain을 만듭니다.",
+        label: "신뢰의 뿌리",
+        relation: "보호와 탐지, 복구 절차를 연결한다.",
         concepts: ["root-of-trust-protect-detect-recover"],
       },
       {
-        label: "Decide",
+        label: "판단",
         relation:
-          "Memory·boot·attestation evidence를 업무 policy와 결합합니다.",
+          "메모리, 부팅, 원격 증명에서 확인한 사실에 업무 정책을 적용한다.",
         concepts: ["hardware-security-threat-model-boundary"],
       },
       {
-        label: "Verify",
-        relation: "Failure matrix와 rollback으로 채택합니다.",
+        label: "검증",
+        relation: "실패 유형별 시험 결과와 복구 가능성을 바탕으로 도입을 결정한다.",
         concepts: ["hardware-security-release-gate"],
       },
     ],
@@ -131319,12 +131319,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Payroll confidential VM의 공격자·자산·property·비보장을 각각 쓰세요.",
+          "급여를 계산하는 기밀 가상 머신에서 누구에게서 무엇을 어떻게 지켜야 할까? 보장하지 못하는 범위는 어디까지일까?",
         answerChecklist: [
-          "host/VMM/DRAM observer",
-          "payroll key/plaintext",
-          "C/I/F/A",
-          "workload bug/side channel/DoS boundary",
+          "호스트와 가상 머신 관리자(VMM), 메모리(DRAM) 관찰자를 경계한다.",
+          "급여 파일의 키와 평문을 보호한다.",
+          "기밀성(C), 무결성(I), 최신성(F), 가용성(A)을 나눠 본다.",
+          "프로그램 오류, 부채널, 서비스 거부는 별도 위험이다.",
         ],
         requiredConcepts: ["hardware-security-threat-model-boundary"],
         sectionId: "overview",
@@ -131332,45 +131332,50 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Confidentiality·integrity·freshness·availability를 각각 질문과 반례로 구분하세요.",
+          "기밀성, 무결성, 최신성, 가용성을 구별하려면 각각 어떤 질문과 반례가 필요할까?",
         answerChecklist: [
-          "read",
-          "modify",
-          "replay",
-          "stop/delay",
-          "one control not all",
+          "읽을 수 있는지 본다.",
+          "몰래 바꿀 수 있는지 본다.",
+          "과거 기록을 다시 쓸 수 있는지 본다.",
+          "실행을 멈추거나 지연시킬 수 있는지 본다.",
+          "한 가지 대책이 네 가지를 모두 보장하지는 않는다.",
         ],
         requiredConcepts: ["confidentiality-integrity-freshness-separation"],
         sectionId: "threat-properties",
       },
       {
         level: "basic",
-        question: "A=C∧I∧F∧P에서 C=1,I=1,F=0,P=1의 release를 계산하세요.",
-        answerChecklist: ["AND", "A=0", "replay", "deny/review"],
+        question: "A=C∧I∧F∧P에서 C=1, I=1, F=0, P=1이면 키를 자동으로 줄 수 있을까?",
+        answerChecklist: [
+          "네 조건의 논리곱이다.",
+          "A=0이다.",
+          "예전 증거를 다시 썼을 수 있다.",
+          "거부하거나 담당자 검토로 넘긴다.",
+        ],
         requiredConcepts: ["confidentiality-integrity-freshness-separation"],
         sectionId: "threat-properties",
       },
       {
         level: "basic",
         question:
-          "Root of Trust와 chain of trust를 payroll boot 예로 설명하세요.",
+          "급여 가상 머신을 부팅할 때 신뢰의 뿌리에서 다음 단계로 검증이 어떻게 이어질까?",
         answerChecklist: [
-          "small protected start",
-          "next-stage verify/measure",
-          "dependency",
-          "not trust everything",
+          "보호하는 시작점을 작게 둔다.",
+          "거기서 다음 단계를 검증하거나 측정한다.",
+          "다음 단계의 판단은 앞 단계에 의존한다.",
+          "모든 소프트웨어를 무조건 믿지는 않는다.",
         ],
         requiredConcepts: ["root-of-trust-protect-detect-recover"],
         sectionId: "roots-resilience",
       },
       {
         level: "basic",
-        question: "Protect·detect·recover를 firmware update 실패에 배치하세요.",
+        question: "펌웨어 업데이트가 실패할 때 보호와 탐지, 복구 절차는 각각 무엇을 할까?",
         answerChecklist: [
-          "signed update/rollback prevention",
-          "measurement/error",
-          "known-good image",
-          "receipt",
+          "서명한 업데이트만 허용하고 이전 버전으로 되돌리는 일을 막는다.",
+          "측정값과 오류를 확인한다.",
+          "정상으로 확인한 이미지로 복구한다.",
+          "실패 기록을 남긴다.",
         ],
         requiredConcepts: ["root-of-trust-protect-detect-recover"],
         sectionId: "roots-resilience",
@@ -131378,12 +131383,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Memory protection·Secure Boot·attestation이 답하는 질문을 구분하세요.",
+          "메모리 보호와 보안 부팅, 원격 증명으로 각각 어떤 사실을 확인할 수 있을까?",
         answerChecklist: [
-          "runtime private memory",
-          "execute allow/deny",
-          "remote evidence",
-          "authorization remains",
+          "실행 중 전용 메모리를 보호한다.",
+          "다음 코드의 실행을 허가하거나 거부한다.",
+          "원격 검증에 쓸 증거를 제공한다.",
+          "최종 허가 여부는 이용자가 정한 정책에 따른다.",
         ],
         requiredConcepts: ["hardware-security-threat-model-boundary"],
         sectionId: "memory-boot-attestation",
@@ -131391,12 +131396,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Old valid evidence replay가 signature 검사를 통과해도 key가 지급되지 않게 하세요.",
+          "과거 증거의 서명이 유효해도 키 지급을 막으려면 어떤 조건을 더 확인해야 할까?",
         answerChecklist: [
-          "fresh nonce/epoch",
-          "signed binding",
-          "single use",
-          "reason code",
+          "새 일회용 값이나 허용 기간을 확인한다.",
+          "서명으로 증거에 연결했는지 검증한다.",
+          "한 번만 사용한다.",
+          "거부한 이유를 코드로 남긴다.",
         ],
         requiredConcepts: [
           "confidentiality-integrity-freshness-separation",
@@ -131407,12 +131412,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Host가 service를 멈춘 상황을 confidentiality 성공과 availability 실패로 기록하세요.",
+          "호스트가 서비스를 멈추면 기밀성과 가용성에 관해 각각 어떤 결과를 남겨야 할까?",
         answerChecklist: [
-          "no secret release",
-          "service unavailable",
-          "separate status",
-          "failover/recovery",
+          "키를 내주지 않았다.",
+          "서비스는 중단됐다.",
+          "두 상태를 따로 기록한다.",
+          "예비 장치로 전환하거나 복구한다.",
         ],
         requiredConcepts: ["hardware-security-threat-model-boundary"],
         sectionId: "release-gate",
@@ -131420,13 +131425,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Reference manifest update와 firmware rollback의 operator contract를 작성하세요.",
+          "운영자는 기준 명세를 갱신하고 필요할 때 펌웨어를 되돌리기 위해 어떤 절차를 정해야 할까?",
         answerChecklist: [
-          "signed/versioned manifest",
-          "minimum TCB",
-          "canary",
-          "known-good rollback",
-          "audit",
+          "서명한 기준 명세의 버전을 관리한다.",
+          "허용할 신뢰 기반의 최소 버전을 정한다.",
+          "일부 환경에서 먼저 시험한다.",
+          "정상으로 확인한 버전으로 되돌린다.",
+          "감사 기록을 남긴다.",
         ],
         requiredConcepts: [
           "root-of-trust-protect-detect-recover",
@@ -131437,13 +131442,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Base/candidate hardware-security failure matrix와 hard rollback 조건을 설계하세요.",
+          "기존 구성과 후보 구성의 실패 유형별 시험을 어떻게 설계하고 어떤 결과에서 즉시 되돌려야 할까?",
         answerChecklist: [
-          "same image/firmware/policy",
-          "altered/old/replay/debug/malformed",
-          "false accept zero",
-          "p95/recovery",
-          "rollback artifact",
+          "실행 이미지, 펌웨어와 정책을 같게 둔다.",
+          "변경된 이미지, 구형 구성, 증거 재사용, 디버그 사용, 잘못된 형식을 시험한다.",
+          "오승인은 한 건도 허용하지 않는다.",
+          "판정 시간의 95백분위수(p95)와 복구 시간을 잰다.",
+          "되돌리는 데 쓸 자료를 보관한다.",
         ],
         requiredConcepts: ["hardware-security-release-gate"],
         sectionId: "release-gate",
@@ -131453,12 +131458,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "NIST SP 800-193 — Platform Firmware Resiliency Guidelines",
         href: "https://csrc.nist.gov/pubs/sp/800/193/final",
-        problem: "Platform firmware 공격 뒤 boot와 복구가 무너질 수 있습니다.",
-        contribution: "Protection·detection·recovery 원칙을 제시합니다.",
-        assumptions: "Platform firmware resilience 범위입니다.",
-        evidenceScope: "Firmware와 critical data resilience 지침입니다.",
+        problem: "플랫폼 펌웨어가 공격을 받으면 부팅과 복구가 모두 어려워질 수 있다.",
+        contribution: "보호와 탐지, 복구의 세 원칙을 제시한다.",
+        assumptions: "플랫폼 펌웨어를 정상으로 되돌릴 수 있는지를 다룬다.",
+        evidenceScope: "펌웨어와 중요 데이터를 보호하고 복구하는 지침이다.",
         notClaim:
-          "특정 TEE·workload의 confidentiality나 side-channel 안전을 인증하지 않습니다.",
+          "특정 TEE나 프로그램의 기밀성 또는 부채널에 대한 안전성을 인증하지 않는다.",
         sectionId: "paper-nist-sp800-193",
       },
     ],
@@ -131466,26 +131471,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/tee-tcb": {
     entryLevel: true,
     entryNote:
-      "Hash·TPM·PCR을 안다고 가정하지 않고 boot event 세 개를 순서대로 측정하는 사례에서 시작합니다.",
+      "부팅할 때 펌웨어와 부트로더, 커널을 차례로 측정하는 사례에서 시작한다. 해시나 신뢰 플랫폼 모듈(TPM), 플랫폼 구성 레지스터(PCR)를 처음 접해도 세 항목을 따라갈 수 있다.",
     coreIdea:
-      "TCB는 property를 깨뜨릴 수 있는 dependency closure이며 Secure Boot의 실행 허용과 Measured Boot의 기록을 구분하고 PCR·event log·reference policy를 함께 평가해야 합니다.",
+      "보안 목표를 지키려면 어떤 구성 요소가 제대로 동작해야 하는지 끝까지 따라가면 신뢰 컴퓨팅 기반(TCB)의 범위가 드러난다. 보안 부팅은 실행을 허가하고 측정 부팅은 선택을 기록한다. 검증자는 PCR 값과 이벤트 로그, 승인 기준을 함께 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "tcb-property-closure",
-        role: "Property별 TCB dependency를 정의합니다.",
+        role: "보안 목표별로 어떤 구성 요소까지 믿어야 하는지 정한다.",
       },
       {
         id: "secure-boot-measured-boot-separation",
-        role: "실행 허용과 측정을 구분합니다.",
+        role: "실행을 허가하는 일과 실제 선택을 기록하는 일을 구별한다.",
       },
       {
         id: "tpm-pcr-extend-event-log",
-        role: "순서 있는 PCR과 event log replay를 설명합니다.",
+        role: "측정 순서가 PCR 값에 반영되는 방식과 로그로 그 값을 다시 계산하는 과정을 설명한다.",
       },
       {
         id: "reference-value-appraisal",
-        role: "측정의 의미를 versioned reference로 판정합니다.",
+        role: "측정한 항목을 버전별 명세와 대조해 허용 여부를 판단한다.",
       },
     ],
     conceptExplanations: [
@@ -131493,61 +131498,61 @@ export const ARTICLE_LEARNING: Readonly<
         id: "tcb-property-closure",
         sectionId: "tcb-closure",
         intuition:
-          "금고를 열 수 있는 모든 열쇠·경첩·판정자를 빠짐없이 세는 일입니다.",
+          "금고를 안전하게 쓰려면 열쇠와 경첩부터 열어도 되는지 정하는 사람까지 살펴야 한다.",
         workedExample:
-          "Payroll confidentiality TCB에 CPU security logic·TEE module·attestation key·verifier policy를 넣습니다.",
+          "급여 파일을 비밀로 지키려면 CPU 보안 회로, TEE 모듈, 증명 키, 검증자의 정책까지 신뢰 범위에 넣는다.",
         boundary:
-          "Line count가 작아도 signing/provisioning dependency가 빠지면 작은 TCB 주장은 성립하지 않습니다.",
+          "코드가 짧아도 서명과 키 공급에 필요한 구성 요소를 빠뜨렸다면 TCB가 작다고 말하기 어렵다.",
       },
       {
         id: "secure-boot-measured-boot-separation",
         sectionId: "secure-measured-boot",
         intuition:
-          "경비원이 입장을 막는 일과 CCTV가 실제 입장 순서를 기록하는 일은 다릅니다.",
+          "경비원은 입장 여부를 결정하고 카메라는 사람들이 들어온 순서를 기록한다.",
         workedExample:
-          "두 signed kernel 모두 실행 가능해도 measurement는 실제 선택한 kernel digest를 구분합니다.",
-        boundary: "Measured Boot는 악성 image 실행을 스스로 차단하지 않습니다.",
+          "서명된 두 커널 모두 실행할 수 있어도 측정한 해시값은 실제로 선택한 커널에 따라 달라진다.",
+        boundary: "측정 부팅 자체에는 악성 이미지의 실행을 막는 기능이 없다.",
       },
       {
         id: "tpm-pcr-extend-event-log",
         sectionId: "pcr-log-appraisal",
         intuition:
-          "PCR은 history를 접은 봉인값이고 log는 접기 전 영수증 목록입니다.",
+          "PCR은 지금까지의 구매 순서를 반영한 누적값에, 로그는 순서대로 모은 영수증에 비유할 수 있다.",
         workedExample:
-          "Firmware→bootloader→kernel event를 replay해 quote의 PCR과 일치시킵니다.",
+          "로그에서 펌웨어와 부트로더, 커널을 차례로 읽어 다시 계산한 값을 서명된 보고서의 PCR 값과 대조한다.",
         boundary:
-          "PCR에서 원래 event를 역복원할 수 없고 log만 맞아도 event가 좋은지는 모릅니다.",
+          "PCR 값만으로 원래 항목을 복원할 수 없다. 로그와 값이 일치해도 승인 여부는 따로 확인한다.",
       },
       {
         id: "reference-value-appraisal",
         sectionId: "pcr-log-appraisal",
         intuition:
-          "영수증 합계가 맞는지 확인한 뒤 구매 목록이 승인됐는지 별도 규칙으로 봅니다.",
+          "영수증 합계를 확인한 뒤 각 구매 항목이 승인 대상인지 별도 규칙으로 살핀다.",
         workedExample:
-          "Kernel digest와 minimum TCB를 signed manifest revision에 비교합니다.",
+          "커널의 해시값과 TCB가 최소 버전을 충족하는지 확인할 때 서명된 기준 명세의 해당 버전을 참조한다.",
         boundary:
-          "Stale reference는 정상 update를 거부하거나 revoked image를 허용할 수 있습니다.",
+          "낡은 기준은 정상 업데이트를 거부하거나 승인을 철회한 이미지를 허용하는 원인이 된다.",
       },
     ],
     conceptStages: [
       {
-        label: "Close",
-        relation: "Property를 바꿀 dependency를 찾습니다.",
+        label: "신뢰 범위",
+        relation: "목표를 지키려면 어디까지 믿어야 하는지 찾는다.",
         concepts: ["tcb-property-closure"],
       },
       {
-        label: "Separate",
-        relation: "Secure와 measured boot를 구분합니다.",
+        label: "부팅 구분",
+        relation: "보안 부팅과 측정 부팅의 역할을 구분한다.",
         concepts: ["secure-boot-measured-boot-separation"],
       },
       {
-        label: "Replay",
-        relation: "PCR과 event log를 대조합니다.",
+        label: "재계산",
+        relation: "PCR 값을 이벤트 로그로 다시 계산해 대조한다.",
         concepts: ["tpm-pcr-extend-event-log"],
       },
       {
-        label: "Appraise",
-        relation: "Reference와 policy로 의미를 판정합니다.",
+        label: "평가",
+        relation: "기준값과 정책에 따라 각 항목을 승인할지 정한다.",
         concepts: ["reference-value-appraisal"],
       },
     ],
@@ -131555,24 +131560,24 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Payroll confidentiality의 TCB inside/outside/still-influential component를 분류하세요.",
+          "급여 파일의 기밀성을 위해 믿어야 할 대상과 믿지 않아도 되는 대상을 나누면, 다른 목표에 여전히 영향을 주는 요소는 무엇일까?",
         answerChecklist: [
-          "CPU/module/key/verifier",
-          "host outside confidentiality",
-          "host availability/I/O",
-          "property-specific",
+          "CPU 보안 회로와 TEE 모듈, 증명 키, 검증자 정책을 신뢰 범위에 넣는다.",
+          "기밀성에 한해 호스트가 평문을 직접 읽지 못한다고 가정한다.",
+          "호스트는 가용성과 입출력에 여전히 영향을 준다.",
+          "목표별로 신뢰할 대상을 다시 정한다.",
         ],
         requiredConcepts: ["tcb-property-closure"],
         sectionId: "tcb-closure",
       },
       {
         level: "basic",
-        question: "Secure Boot와 Measured Boot의 입력·행동·출력을 비교하세요.",
+        question: "보안 부팅과 측정 부팅은 무엇을 입력받고 어떤 일을 하며 어떤 결과를 남길까?",
         answerChecklist: [
-          "signature policy",
-          "allow/deny",
-          "digest event",
-          "PCR/log",
+          "보안 부팅은 서명과 정책을 확인한다.",
+          "실행을 허가하거나 차단한다.",
+          "측정 부팅은 선택한 항목의 해시값을 구한다.",
+          "그 값을 PCR에 누적하고 이벤트 로그에 설명을 남긴다.",
         ],
         requiredConcepts: ["secure-boot-measured-boot-separation"],
         sectionId: "secure-measured-boot",
@@ -131580,25 +131585,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PCR_i=H(PCR_{i-1}||H(e_i))의 각 항과 순서 의존성을 설명하세요.",
+          "PCR_i=H(PCR_{i-1}||H(e_i))에서 각 항은 무엇이고 순서에 따라 결과가 달라지는 이유는 뭘까?",
         answerChecklist: [
-          "previous PCR",
-          "event digest",
-          "concatenation",
-          "hash bank",
-          "reorder changes",
+          "직전 PCR 값을 쓴다.",
+          "새 항목의 해시값을 구한다.",
+          "앞의 값 뒤에 새 값을 붙인다.",
+          "해당 뱅크의 해시 함수로 전체를 계산한다.",
+          "순서가 달라지면 보통 결과도 달라진다.",
         ],
         requiredConcepts: ["tpm-pcr-extend-event-log"],
         sectionId: "secure-measured-boot",
       },
       {
         level: "basic",
-        question: "PCR과 event log가 모두 필요한 이유를 설명하세요.",
+        question: "측정 기록을 검증하려면 PCR 값과 이벤트 로그가 왜 둘 다 필요할까?",
         answerChecklist: [
-          "signed aggregate",
-          "event explanation",
-          "replay",
-          "no inversion",
+          "서명된 보고서에 PCR 누적값이 들어 있다.",
+          "로그에서 각 항목과 순서를 읽는다.",
+          "로그를 따라 다시 계산해 누적값과 대조한다.",
+          "누적값만으로 원래 항목을 복원할 수 없다.",
         ],
         requiredConcepts: ["tpm-pcr-extend-event-log"],
         sectionId: "pcr-log-appraisal",
@@ -131606,12 +131611,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Quote signature·nonce·log replay·reference appraisal의 순서를 쓰세요.",
+          "보고서 서명, 일회용 값, 로그 재계산, 기준 명세 대조를 어떤 순서로 확인할까?",
         answerChecklist: [
-          "authenticity",
-          "freshness",
-          "self-consistency",
-          "meaning",
+          "보고서의 서명과 인증 경로를 검증한다.",
+          "일회용 값으로 이번 요청의 증거인지 확인한다.",
+          "로그를 따라 계산한 값이 서명된 PCR 값과 같은지 본다.",
+          "명세와 정책으로 승인 여부를 판단한다.",
         ],
         requiredConcepts: [
           "tpm-pcr-extend-event-log",
@@ -131622,12 +131627,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "악성 image를 정직하게 측정한 PCR이 왜 trusted가 아닌지 설명하세요.",
+          "악성 이미지도 그대로 측정하면 기록이 일치하는데 왜 그 결과만으로 신뢰할 수 없을까?",
         answerChecklist: [
-          "consistent not approved",
-          "reference value",
-          "policy",
-          "deny",
+          "기록이 일치해도 승인 여부는 따로 확인한다.",
+          "측정한 항목을 기준값과 비교한다.",
+          "철회 정책과 최소 버전 조건도 적용한다.",
+          "승인되지 않은 이미지는 거부한다.",
         ],
         requiredConcepts: ["reference-value-appraisal"],
         sectionId: "pcr-log-appraisal",
@@ -131635,12 +131640,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Event reorder·omission·PCR alteration을 replay oracle로 구분하세요.",
+          "원본 기록과 로그 재계산 결과로 항목 순서 변경, 누락, PCR 값 변경을 어떻게 구별할까?",
         answerChecklist: [
-          "same initial/hash bank",
-          "ordered log",
-          "recomputed PCR",
-          "typed mismatch",
+          "측정할 때와 같은 초기값과 해시 뱅크를 쓴다.",
+          "원본 기록과 비교해 순서와 누락을 확인한다.",
+          "로그를 따라 PCR 값을 다시 계산한다.",
+          "서명된 값과 다르면 대조 결과에 따라 순서 변경, 항목 누락, 값 변경을 구별해 기록한다.",
         ],
         requiredConcepts: ["tpm-pcr-extend-event-log"],
         sectionId: "release-gate",
@@ -131648,12 +131653,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "새 정상 kernel과 revoked old kernel을 manifest version으로 처리하세요.",
+          "새로 승인한 커널과 승인을 철회한 옛 커널을 버전별 기준 명세로 어떻게 판정할까?",
         answerChecklist: [
-          "signed reference",
-          "validity window",
-          "minimum/revoke",
-          "false accept/reject",
+          "서명된 기준 명세를 확인한다.",
+          "명세가 유효한 기간인지 살핀다.",
+          "최소 버전과 승인 철회 정책을 적용한다.",
+          "새 커널을 잘못 거부하거나 승인을 철회한 옛 커널을 잘못 허용하는지 검사한다.",
         ],
         requiredConcepts: ["reference-value-appraisal"],
         sectionId: "release-gate",
@@ -131661,26 +131666,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "TCB update 중 verifier와 attestation component version skew를 다루세요.",
+          "TCB 업데이트 중 검증자와 증명 모듈의 버전이 어긋나면 어떻게 처리할까?",
         answerChecklist: [
-          "component manifest",
-          "compatibility matrix",
-          "canary",
-          "rollback",
-          "receipt",
+          "구성 요소의 버전을 명세에 기록한다.",
+          "버전 조합별 호환 여부를 표로 정리한다.",
+          "일부 환경에 먼저 적용해 검증한다.",
+          "문제가 생기면 이전 조합으로 되돌린다.",
+          "바뀐 버전과 판정 결과를 남긴다.",
         ],
         requiredConcepts: ["tcb-property-closure", "reference-value-appraisal"],
         sectionId: "release-gate",
       },
       {
         level: "advanced",
-        question: "Measured-boot base/candidate release gate를 설계하세요.",
+        question: "기존 구성과 후보 구성의 측정 부팅을 비교할 때 배포 조건을 어떻게 정할까?",
         answerChecklist: [
-          "same PCR/log corpus",
-          "valid/reorder/missing/revoked",
-          "decision/reason",
-          "false accept zero",
-          "rollback",
+          "기존 구성과 후보 구성에 같은 PCR 값과 로그 표본을 쓴다.",
+          "정상 기록과 순서 변경, 항목 누락, 승인 철회 사례를 비교한다.",
+          "판정과 사유를 모두 기록한다.",
+          "잘못 허용한 사례가 한 건도 없어야 한다.",
+          "시험에 실패하면 이전 구성으로 되돌린다.",
         ],
         requiredConcepts: [
           "tpm-pcr-extend-event-log",
@@ -131694,22 +131699,22 @@ export const ARTICLE_LEARNING: Readonly<
         title: "TCG PC Client Platform Firmware Profile",
         href: "https://trustedcomputinggroup.org/resource/pc-client-specific-platform-firmware-profile-specification/",
         problem:
-          "Firmware measurement와 TPM event log 순서를 상호운용해야 합니다.",
-        contribution: "PCR extend와 event-log 규칙을 정의합니다.",
-        assumptions: "TPM 2.0 PC client profile입니다.",
-        evidenceScope: "Boot measurement 형식·순서입니다.",
-        notClaim: "측정 event의 승인 여부를 자동 판정하지 않습니다.",
+          "펌웨어의 측정 순서와 TPM의 이벤트 로그 순서가 서로 맞아야 한다.",
+        contribution: "PCR을 확장하고 이벤트 로그에 기록하는 규칙을 정한다.",
+        assumptions: "TPM 2.0 PC 클라이언트 프로파일을 적용한다.",
+        evidenceScope: "부팅 측정값의 형식과 기록 순서를 다룬다.",
+        notClaim: "측정한 항목을 승인할지는 자동으로 결정하지 않는다.",
         sectionId: "paper-tcg-pc-client-pfp",
       },
       {
         title: "TCG PC Client Reference Integrity Manifest",
         href: "https://trustedcomputinggroup.org/resource/tcg-pc-client-reference-integrity-manifest-specification/",
         problem:
-          "Verifier가 quote와 log를 평가할 expected reference가 필요합니다.",
-        contribution: "Boot-cycle reference integrity manifest를 정의합니다.",
-        assumptions: "PC client boot measurement입니다.",
-        evidenceScope: "Reference information과 quote validation input입니다.",
-        notClaim: "Runtime·application correctness 전체를 포괄하지 않습니다.",
+          "검증자가 서명된 보고서와 로그를 평가하려면 예상 기준값이 필요하다.",
+        contribution: "부팅 주기에 쓰는 기준 무결성 명세를 정의한다.",
+        assumptions: "PC 클라이언트의 부팅 측정값을 다룬다.",
+        evidenceScope: "기준 정보가 서명된 보고서의 검증에 어떻게 쓰이는지 설명한다.",
+        notClaim: "실행 중 모든 상태와 응용 프로그램의 동작이 올바른지까지 보증하지는 않는다.",
         sectionId: "paper-tcg-rim",
       },
     ],
@@ -134651,26 +134656,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/intel-sgx": {
     entryLevel: true,
     entryNote:
-      "Enclave·EPC·ECALL·DCAP을 안다고 가정하지 않고 payroll process에서 key handling만 격리하는 한 사례로 시작합니다.",
+      "급여 프로그램에서 키를 다루는 부분을 격리하는 사례로 시작한다. 인클레이브와 전용 메모리(EPC), 안쪽으로 들어가는 호출(ECALL), 증명 검증 방식인 DCAP을 처음 접해도 따라갈 수 있다.",
     coreIdea:
-      "SGX는 process 안 enclave의 초기 page identity와 EPC 접근을 CPU가 보호하지만 host I/O·runtime correctness·side channel은 경계 밖이므로 ECALL/OCALL copy contract와 quote appraisal을 함께 설계해야 합니다.",
+      "SGX에서는 CPU가 인클레이브의 초기 페이지 식별 정보와 EPC 접근을 보호한다. 호스트 입출력과 실행 결과, 부채널 위험은 따로 확인한다. ECALL과 OCALL에서 값을 복사하는 규칙과 증명 보고서를 검증하는 절차가 모두 필요하다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "sgx-enclave-page-cache-lifecycle",
-        role: "Enclave와 EPC page의 생성·초기화·실행 lifecycle을 소유합니다.",
+        role: "인클레이브를 만들고 EPC 페이지를 추가해 초기화한 뒤 실행하는 과정을 살핀다.",
       },
       {
         id: "sgx-enclave-measurement-identity",
-        role: "MRENCLAVE 중심의 초기 identity와 appraisal 경계를 정합니다.",
+        role: "초기 측정값 MRENCLAVE로 무엇을 확인할 수 있는지 구분한다.",
       },
       {
         id: "sgx-ecall-ocall-boundary",
-        role: "Host와 enclave 사이 pointer·copy·validation·commit 순서를 정합니다.",
+        role: "호스트와 인클레이브 사이에서 포인터를 확인하고 복사와 검증을 거쳐 상태를 확정하는 순서를 정한다.",
       },
       {
         id: "sgx-release-gate",
-        role: "Bounds·OCALL 변조·quote replay·EPC pressure release gate를 소유합니다.",
+        role: "길이 초과, 잘못된 OCALL 응답, 예전 보고서, EPC 공간 부족을 배포 전에 시험한다.",
       },
     ],
     conceptExplanations: [
@@ -134678,69 +134683,69 @@ export const ARTICLE_LEARNING: Readonly<
         id: "sgx-enclave-page-cache-lifecycle",
         sectionId: "architecture",
         intuition:
-          "건물 관리자가 방을 배정해도 금고 내용을 볼 권리는 없는 것과 같습니다.",
+          "건물 관리자가 방을 배정하더라도 방 안 금고의 내용을 볼 권한까지 얻지는 않는다.",
         workedExample:
-          "OS가 4KB EPC page를 관리하지만 CPU가 enclave identity·page type·permission을 확인합니다.",
+          "운영체제는 4KB EPC 페이지를 관리하고 CPU는 인클레이브 식별값과 페이지 종류, 권한을 확인한다.",
         boundary:
-          "EPC는 무한하지 않고 paging·scheduling·availability·side channel을 자동 해결하지 않습니다.",
+          "EPC의 용량은 한정돼 있다. 페이지 교체와 실행 순서, 가용성, 부채널 위험은 별도로 관리한다.",
       },
       {
         id: "sgx-enclave-measurement-identity",
         sectionId: "measurement-attestation",
-        intuition: "초기 방 배치와 내용의 순서 있는 봉인값입니다.",
+        intuition: "처음 방을 배치한 위치와 안에 넣은 물건, 넣은 순서를 함께 기록하는 셈이다.",
         workedExample:
-          "같은 bytes도 page type·주소·extend 순서가 달라지면 measurement 입력이 달라집니다.",
+          "내용이 같은 페이지도 종류나 주소, 측정 순서가 달라지면 계산에 넣는 값이 달라진다.",
         boundary:
-          "초기 measurement는 runtime input·OCALL 결과·업무 정답을 측정하지 않습니다.",
+          "초기 측정값만으로 실행 중 입력과 OCALL 결과, 급여 계산이 맞는지 알 수 없다.",
       },
       {
         id: "sgx-ecall-ocall-boundary",
         sectionId: "memory-lifecycle",
         intuition:
-          "Enclave 문을 지날 때 pointer 자체가 아니라 검증한 복사본만 전달합니다.",
+          "인클레이브는 밖에서 온 포인터가 가리키는 내용을 복사하고 검증한 뒤 사용한다.",
         workedExample:
-          "Host length를 먼저 검증해 private buffer로 복사하고 OCALL response도 schema·operation ID를 확인한 뒤 commit합니다.",
+          "호스트가 보낸 길이를 확인해 내부 버퍼에 복사한다. OCALL 응답도 형식과 작업 ID를 대조한 뒤 상태를 확정한다.",
         boundary:
-          "EDL 생성 코드는 semantic authorization과 application invariant를 대신하지 않습니다.",
+          "EDL에서 생성한 코드 외에도 업무 권한과 프로그램에서 반드시 지켜야 할 조건을 검사해야 한다.",
       },
       {
         id: "sgx-release-gate",
         sectionId: "release-gate",
         intuition:
-          "정상 demo보다 공격 input과 오래된 quote에서 금고가 안 열리는지 확인합니다.",
+          "잘못된 입력이나 예전 보고서가 왔을 때도 비밀을 내주지 않는지 살핀다.",
         workedExample:
-          "Oversized length·변조 OCALL·reused nonce에서 key release와 private commit이 모두 0이어야 합니다.",
+          "길이가 너무 크거나 OCALL 응답이 달라졌거나 예전 일회용 값을 다시 쓴 경우 키 지급과 내부 상태 확정은 모두 0회여야 한다.",
         boundary:
-          "EPC 성능 개선이 unauthorized release 한 건을 상쇄하지 못합니다.",
+          "EPC 성능이 좋아져도 허가 없이 키를 내준 사례가 한 건이라도 있으면 배포하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 공통",
-        relation: "TEE memory·attestation 정본을 재사용합니다.",
+        relation: "TEE의 메모리 보호와 증명에 쓰는 개념을 살핀다.",
         concepts: [
           "tee-private-shared-memory-boundary",
           "rats-role-artifact-separation",
         ],
       },
       {
-        label: "01 Page",
-        relation: "Enclave와 EPC ownership을 고정합니다.",
+        label: "01 페이지",
+        relation: "인클레이브와 EPC 페이지의 소유자를 확인한다.",
         concepts: ["sgx-enclave-page-cache-lifecycle"],
       },
       {
-        label: "02 Call",
-        relation: "ECALL/OCALL copy·validation을 설계합니다.",
+        label: "02 호출",
+        relation: "ECALL과 OCALL의 복사 및 검증 순서를 정한다.",
         concepts: ["sgx-ecall-ocall-boundary"],
       },
       {
-        label: "03 Identity",
-        relation: "Measurement와 DCAP appraisal을 연결합니다.",
+        label: "03 식별값",
+        relation: "측정값을 DCAP 증명 검증에 어떻게 쓰는지 확인한다.",
         concepts: ["sgx-enclave-measurement-identity"],
       },
       {
-        label: "04 Verify",
-        relation: "Adversarial release gate를 통과합니다.",
+        label: "04 검증",
+        relation: "실패해야 할 입력을 시험해 배포 여부를 결정한다.",
         concepts: ["sgx-release-gate"],
       },
     ],
@@ -134748,13 +134753,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Payroll process에서 host app·enclave·CPU/EPCM·verifier의 책임을 나누세요.",
+          "급여 프로그램에서 호스트와 인클레이브, CPU와 EPCM, 검증자는 각각 무엇을 맡을까?",
         answerChecklist: [
-          "host untrusted I/O",
-          "enclave protected computation",
-          "CPU page checks",
-          "verifier appraisal",
-          "OS still schedules",
+          "호스트는 요청과 입출력을 맡고 인클레이브는 그 입력을 검증한다.",
+          "급여 계산과 키 처리는 인클레이브가 맡는다.",
+          "CPU는 EPCM으로 페이지의 소유자와 권한을 확인한다.",
+          "검증자가 증명 보고서를 평가한다.",
+          "운영체제는 여전히 실행 순서를 정한다.",
         ],
         requiredConcepts: ["sgx-enclave-page-cache-lifecycle"],
         sectionId: "architecture",
@@ -134762,13 +134767,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ECREATE→EADD/EEXTEND→EINIT→ECALL의 page·measurement 변화를 순서대로 설명하세요.",
+          "ECREATE → EADD와 EEXTEND → EINIT → ECALL 순서로 페이지와 측정값은 어떻게 바뀔까?",
         answerChecklist: [
-          "create metadata",
-          "add page",
-          "extend identity",
-          "initialize closes build",
-          "enter only after init",
+          "ECREATE로 인클레이브의 관리 정보를 만든다.",
+          "EADD로 페이지를 추가한다.",
+          "EEXTEND로 측정값을 누적한다.",
+          "EINIT으로 초기화를 마치면 생성 단계가 닫힌다.",
+          "초기화를 마친 뒤에만 공개한 진입점으로 들어간다.",
         ],
         requiredConcepts: [
           "sgx-enclave-page-cache-lifecycle",
@@ -134779,13 +134784,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Host pointer와 length를 ECALL에서 그대로 역참조하면 안 되는 이유와 안전한 copy 순서를 쓰세요.",
+          "ECALL에서 호스트의 포인터와 길이를 그대로 쓰면 안 되는 이유는 뭘까? 안전하게 복사하려면 어떤 순서로 검사할까?",
         answerChecklist: [
-          "untrusted pointer",
-          "bounds/overflow",
-          "copy",
-          "schema",
-          "commit after validate",
+          "외부 포인터를 신뢰하지 않는다.",
+          "복사 전에 범위와 정수 넘침을 확인한다.",
+          "검사한 입력을 안쪽 버퍼에 복사한다.",
+          "내부 복사본의 형식을 검사한다.",
+          "검증에 성공해야 상태를 확정한다.",
         ],
         requiredConcepts: ["sgx-ecall-ocall-boundary"],
         sectionId: "memory-lifecycle",
@@ -134793,13 +134798,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "OCALL이 필요한 이유와 enclave secret·pointer를 노출하지 않는 output 계약을 쓰세요.",
+          "OCALL은 언제 필요하고 내부의 비밀과 포인터를 노출하지 않으려면 무엇을 내보내야 할까?",
         answerChecklist: [
-          "I/O outside",
-          "minimal message",
-          "no enclave pointer",
-          "response validation",
-          "operation id",
+          "입출력은 인클레이브 밖에서 처리한다.",
+          "필요한 내용만 보낸다.",
+          "내부 포인터와 비밀을 내보내지 않는다.",
+          "응답을 다시 검증한다.",
+          "작업 ID가 요청과 일치해야 한다.",
         ],
         requiredConcepts: ["sgx-ecall-ocall-boundary"],
         sectionId: "memory-lifecycle",
@@ -134807,14 +134812,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "D_i 식에서 같은 page bytes의 주소·type·순서가 달라지면 identity가 달라지는 이유를 설명하세요.",
+          "D_i를 구할 때 같은 페이지의 주소와 종류, 순서가 달라지면 식별값이 왜 달라질까?",
         answerChecklist: [
-          "previous digest",
-          "event type",
-          "address",
-          "page hash",
-          "ordered extend",
-          "model not exact encoding",
+          "직전 누적 해시값을 넣는다.",
+          "측정 종류를 반영한다.",
+          "주소를 반영한다.",
+          "페이지 내용의 해시값을 넣는다.",
+          "측정 순서에 따라 누적 결과가 달라진다.",
+          "실제 인코딩은 SGX 규격을 따른다.",
         ],
         requiredConcepts: ["sgx-enclave-measurement-identity"],
         sectionId: "measurement-attestation",
@@ -134822,13 +134827,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "MRENCLAVE·signer/attribute·TCB·report data가 각각 답하는 질문을 구분하세요.",
+          "MRENCLAVE, 서명자와 속성, TCB, 보고서 데이터로 각각 무엇을 확인할까?",
         answerChecklist: [
-          "initial image",
-          "publisher/policy",
-          "platform security state",
-          "nonce/key binding",
-          "runtime correctness excluded",
+          "MRENCLAVE는 초기 이미지의 측정값이다.",
+          "서명자와 속성은 발행 주체와 허용 정책을 확인할 때 쓴다.",
+          "TCB로 플랫폼의 보안 상태를 확인한다.",
+          "보고서 데이터로 일회용 값과 작업용 공개키가 묶였는지 본다.",
+          "실행 결과가 올바른지는 따로 검증한다.",
         ],
         requiredConcepts: ["sgx-enclave-measurement-identity"],
         sectionId: "measurement-attestation",
@@ -134836,14 +134841,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Host가 ECALL length를 바꾸고 OCALL result를 duplicate하는 trace를 한 번의 state commit으로 막으세요.",
+          "ECALL 길이가 달라지거나 OCALL 응답이 중복될 때 상태를 한 번만 확정하려면 무엇을 확인할까?",
         answerChecklist: [
-          "copy-in validation",
-          "integer/range",
-          "operation id",
-          "copy-out validation",
-          "idempotent commit",
-          "failure receipt",
+          "들어오는 입력의 복사 조건을 확인한다.",
+          "길이와 정수 범위를 검사한다.",
+          "작업 ID로 중복 요청을 구별한다.",
+          "밖으로 복사할 값과 OCALL 응답을 검증한다.",
+          "같은 작업을 여러 번 받아도 상태는 한 번만 확정한다.",
+          "실패한 단계와 사유를 남긴다.",
         ],
         requiredConcepts: ["sgx-ecall-ocall-boundary", "sgx-release-gate"],
         sectionId: "release-gate",
@@ -134851,14 +134856,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "서명은 맞지만 nonce가 재사용되고 TCB가 minimum 아래인 quote의 key-release 판정을 내리세요.",
+          "서명은 맞지만 일회용 값이 예전 것이고 TCB가 최소 버전보다 낮은 보고서라면 키 지급을 어떻게 판단할까?",
         answerChecklist: [
-          "signature necessary",
-          "freshness fail",
-          "TCB fail",
-          "deny",
-          "reason code",
-          "no secret",
+          "보고서 서명은 반드시 확인한다.",
+          "일회용 값이 맞지 않아 최신성 조건을 만족하지 못한다.",
+          "TCB가 최소 버전보다 낮다.",
+          "키 지급을 거부한다.",
+          "두 사유를 각각 남긴다.",
+          "비밀을 내준 횟수는 0회다.",
         ],
         requiredConcepts: [
           "sgx-enclave-measurement-identity",
@@ -134869,13 +134874,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "EPC pressure에서 confidentiality 성공과 availability·p99 실패를 분리해 기록하세요.",
+          "EPC 공간이 부족할 때 기밀성은 지켰지만 가용성과 처리 시간의 99백분위수(p99)가 목표에 못 미친 결과를 어떻게 기록할까?",
         answerChecklist: [
-          "no plaintext exposure",
-          "paging/latency",
-          "availability separate",
-          "capacity fixture",
-          "not security bypass",
+          "평문이 노출됐는지 확인한다.",
+          "페이지 교체와 처리 지연을 기록한다.",
+          "가용성을 기밀성과 따로 평가한다.",
+          "같은 용량 조건으로 비교한다.",
+          "성능이 낮아진 사실만으로 보호 경계가 무너졌다고 판단하지 않는다.",
         ],
         requiredConcepts: [
           "sgx-enclave-page-cache-lifecycle",
@@ -134886,14 +134891,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "SDK·driver·DCAP·collateral update의 paired canary와 rollback manifest를 설계하세요.",
+          "SDK와 드라이버, DCAP과 보조 자료의 업데이트를 일부 환경에서 비교하고 이전 구성으로 돌아가기 위해 무엇을 남길까?",
         answerChecklist: [
-          "pinned binary/CPU/SDK/driver",
-          "same quote corpus",
-          "bounds/OCALL/replay faults",
-          "false accept zero",
-          "latency",
-          "prior artifacts rollback",
+          "실행 파일과 CPU, SDK, 드라이버의 비교 조건을 고정한다.",
+          "같은 보고서 표본을 쓴다.",
+          "범위 초과와 OCALL 오류, 예전 보고서를 시험한다.",
+          "잘못 허용한 사례는 0건이어야 한다.",
+          "처리 시간을 비교한다.",
+          "실패하면 이전에 검증한 구성과 자료로 복구한다.",
         ],
         requiredConcepts: ["sgx-release-gate"],
         sectionId: "release-gate",
@@ -134903,22 +134908,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Intel SGX Developer Guide",
         href: "https://download.01.org/intel-sgx/latest/linux-latest/docs/Intel_SGX_Developer_Guide.pdf",
-        problem: "Enclave page·entry·SDK lifecycle",
-        contribution: "EPC와 trusted/untrusted application model",
-        assumptions: "Current guide와 CPU·SDK·driver revision 고정",
-        evidenceScope: "SGX enclave creation·memory·application boundary",
+        problem: "인클레이브 페이지와 진입점, SDK에서 생성하고 실행하는 과정을 함께 다룬다.",
+        contribution: "EPC와 응용 프로그램의 신뢰 범위 안팎을 설명한다.",
+        assumptions: "안내서와 CPU, SDK, 드라이버의 버전을 고정한다.",
+        evidenceScope: "SGX 인클레이브 생성과 메모리, 응용 프로그램의 경계를 설명한다.",
         notClaim:
-          "Memory-safety·side-channel·application correctness 인증 아님",
+          "메모리 안전성과 부채널 방어, 응용 프로그램이 올바르게 작동하는지는 따로 확인한다.",
         sectionId: "paper-intel-sgx-developer-guide",
       },
       {
         title: "Intel SGX Attestation Services",
         href: "https://www.intel.com/content/www/us/en/developer/tools/software-guard-extensions/attestation-services.html",
-        problem: "Remote enclave identity·TCB 확인",
-        contribution: "Current ECDSA DCAP·PCS surface",
-        assumptions: "DCAP·collateral·clock·policy revision 고정",
-        evidenceScope: "SGX ECDSA quote appraisal",
-        notClaim: "Quote 하나로 authorization·workload correctness 보장 아님",
+        problem: "원격에서 인클레이브 식별값과 TCB 상태를 확인한다.",
+        contribution: "ECDSA 기반 DCAP과 PCS 자료를 안내한다.",
+        assumptions: "DCAP과 보조 자료, 정책의 버전과 검증자의 시계를 고정한다.",
+        evidenceScope: "SGX의 ECDSA 서명이 있는 증명 보고서 검증을 다룬다.",
+        notClaim: "보고서 하나로 권한과 작업의 정확성을 보장하지는 않는다.",
         sectionId: "paper-intel-sgx-dcap",
       },
     ],
@@ -134926,26 +134931,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/amd-sev": {
     entryLevel: true,
     entryNote:
-      "SEV·ES·SNP·RMP·PVALIDATE를 안다고 가정하지 않고 payroll VM 한 대의 private/shared page에서 시작합니다.",
+      "급여 가상 머신 한 대에서 전용 페이지와 공유 페이지를 구별하는 예로 시작한다. SEV와 SEV-ES, SNP, RMP, PVALIDATE를 처음 접해도 따라갈 수 있다.",
     coreIdea:
-      "SEV-SNP는 VM별 memory encryption에 register protection과 RMP-backed owner·GPA·validation integrity를 더하며, hypervisor resource control과 guest private ownership을 shared/GHCB·report contract로 분리합니다.",
+      "SEV-SNP는 가상 머신별 메모리 암호화와 레지스터 보호에 더해 역방향 매핑 표(RMP)로 소유자와 게스트 물리 주소(GPA), 검증 상태를 확인한다. 하이퍼바이저의 자원 관리와 게스트의 전용 페이지 소유권을 구별하고 공유 영역과 GHCB, 증명 보고서를 검사한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "sev-snp-rmp-page-state",
-        role: "RMP owner·GPA·validation state를 소유합니다.",
+        role: "RMP에 기록한 소유자와 GPA, 검증 상태를 살핀다.",
       },
       {
         id: "sev-snp-guest-owner-boundary",
-        role: "Guest와 hypervisor의 private/shared 책임을 정합니다.",
+        role: "전용과 공유 페이지를 다룰 때 게스트와 하이퍼바이저가 각각 맡는 일을 구분한다.",
       },
       {
         id: "sev-snp-report-tcb-binding",
-        role: "Report·TCB·VCEK/VLEK appraisal을 묶습니다.",
+        role: "보고서와 TCB 상태, 서명 키인 VCEK와 VLEK의 인증 경로를 함께 확인한다.",
       },
       {
         id: "sev-snp-release-gate",
-        role: "RMP·shared·old TCB·crash failure gate를 소유합니다.",
+        role: "RMP 불일치와 공유 페이지 오류, 오래된 TCB, 중단을 시험한다.",
       },
     ],
     conceptExplanations: [
@@ -134953,69 +134958,69 @@ export const ARTICLE_LEARNING: Readonly<
         id: "sev-snp-rmp-page-state",
         sectionId: "memory-lifecycle",
         intuition:
-          "Page마다 어느 guest의 어느 주소인지 적힌 역방향 등기부입니다.",
+          "각 페이지가 어느 게스트의 어느 주소에 속하는지 거꾸로 찾아볼 수 있는 표다.",
         workedExample:
-          "Hypervisor nested mapping이 있어도 RMP owner·GPA가 다르면 guest access가 성립하지 않습니다.",
+          "하이퍼바이저가 주소를 연결해도 RMP의 소유자나 GPA와 다르면 게스트 접근이 성립하지 않는다.",
         boundary:
-          "RMP도 firmware·initialization·cache·transition correctness와 DoS를 자동 해결하지 않습니다.",
+          "펌웨어와 초기화, 캐시와 상태 전환의 정확성, 서비스 거부 문제는 RMP 외에도 따로 확인해야 한다.",
       },
       {
         id: "sev-snp-guest-owner-boundary",
         sectionId: "architecture",
         intuition:
-          "집주인은 방을 배치하지만 세입자의 닫힌 서랍을 열 권리는 없습니다.",
+          "집주인이 방을 배정해도 세입자가 잠근 서랍까지 열 권리는 없다.",
         workedExample:
-          "Hypervisor는 vCPU·page를 배치하고 guest는 private/shared 및 PVALIDATE를 확인합니다.",
+          "하이퍼바이저는 가상 CPU와 페이지를 배정한다. 게스트는 전용과 공유를 구분하고 PVALIDATE로 전용 페이지의 연결을 확인한다.",
         boundary:
-          "Shared page와 GHCB field는 host-visible untrusted protocol입니다.",
+          "호스트가 볼 수 있는 공유 페이지와 GHCB 필드는 외부 입력으로 보고 검사한다.",
       },
       {
         id: "sev-snp-report-tcb-binding",
         sectionId: "measurement-attestation",
         intuition:
-          "집 사진, 현재 자물쇠 버전, 이번 challenge와 수령인을 한 영수증으로 묶습니다.",
+          "처음 집의 모습과 현재 자물쇠의 버전, 이번 요청의 확인값과 수신자를 한 문서에 기록하는 셈이다.",
         workedExample:
-          "Measurement가 맞아도 reported TCB가 minimum 아래거나 REPORT_DATA가 다른 key면 deny합니다.",
+          "측정값이 맞아도 보고된 TCB가 최소 기준에 못 미치거나 REPORT_DATA에 다른 키가 들어 있으면 거부한다.",
         boundary:
-          "Report는 application correctness·device path·availability를 보증하지 않습니다.",
+          "보고서만으로 응용 프로그램이 올바르게 작동하는지, 장치 경로가 안전한지, 서비스가 가능한지 알 수 없다.",
       },
       {
         id: "sev-snp-release-gate",
         sectionId: "release-gate",
         intuition:
-          "Wrong owner와 transition crash에서 page가 추측으로 재사용되지 않는지 봅니다.",
+          "소유자가 맞지 않거나 전환 중 멈추면 확인 없이 페이지를 다시 쓰지 않는지 살핀다.",
         workedExample:
-          "RMP owner mismatch·shared confusion·old TCB·crash를 넣고 key release 0과 receipt parity를 확인합니다.",
-        boundary: "Throughput 개선이 page-ownership 오류를 상쇄하지 못합니다.",
+          "RMP 소유자 불일치와 공유 영역 혼동, 오래된 TCB, 중단을 시험한다. 키 지급은 0회이고 처리 기록은 서로 맞아야 한다.",
+        boundary: "처리량이 늘어도 페이지 소유권 오류는 허용하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 공통",
-        relation: "Confidential-VM memory·attestation 정본을 재사용합니다.",
+        relation: "기밀 가상 머신의 메모리 보호와 증명 개념을 확인한다.",
         concepts: [
           "tee-private-shared-memory-boundary",
           "vendor-attestation-common-appraisal",
         ],
       },
       {
-        label: "01 Owner",
-        relation: "Guest·hypervisor 책임을 나눕니다.",
+        label: "01 소유자",
+        relation: "게스트와 하이퍼바이저의 책임을 나눈다.",
         concepts: ["sev-snp-guest-owner-boundary"],
       },
       {
-        label: "02 Page",
-        relation: "RMP·PVALIDATE lifecycle을 추적합니다.",
+        label: "02 페이지",
+        relation: "RMP와 PVALIDATE를 따라 페이지의 상태 변화를 살핀다.",
         concepts: ["sev-snp-rmp-page-state"],
       },
       {
-        label: "03 Report",
-        relation: "Measurement·TCB·recipient를 묶습니다.",
+        label: "03 보고서",
+        relation: "측정값과 TCB, 수신자를 대조한다.",
         concepts: ["sev-snp-report-tcb-binding"],
       },
       {
-        label: "04 Verify",
-        relation: "Fault·rollback gate를 통과합니다.",
+        label: "04 검증",
+        relation: "실패와 복구를 시험해 배포 여부를 정한다.",
         concepts: ["sev-snp-release-gate"],
       },
     ],
@@ -135023,13 +135028,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SEV→SEV-ES→SNP가 각각 추가한 memory·register·integrity property를 구분하세요.",
+          "SEV에서 SEV-ES, SNP로 이어지면서 메모리와 레지스터, 무결성에 어떤 보호 기능이 더해졌을까?",
         answerChecklist: [
-          "VM memory key",
-          "register state",
-          "RMP ownership/remap/replay",
-          "generation/version",
-          "not same capability",
+          "SEV는 가상 머신별 키로 메모리를 암호화한다.",
+          "SEV-ES는 레지스터 상태를 추가로 보호한다.",
+          "SNP는 RMP로 소유권과 주소 연결을 확인하고 이전 상태의 부적절한 재사용을 제한한다.",
+          "세대와 버전별로 확인한다.",
+          "모든 세대가 같은 기능을 갖는다고 가정하지 않는다.",
         ],
         requiredConcepts: ["sev-snp-guest-owner-boundary"],
         sectionId: "overview",
@@ -135037,13 +135042,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Guest·hypervisor·CPU/RMP·AMD Secure Processor의 책임을 payroll VM에 배치하세요.",
+          "급여 가상 머신의 게스트와 하이퍼바이저, CPU와 RMP, AMD 보안 프로세서는 각각 무엇을 맡을까?",
         answerChecklist: [
-          "guest private/shared",
-          "hypervisor resources",
-          "CPU RMP check",
-          "firmware lifecycle/report",
-          "host untrusted",
+          "게스트는 전용과 공유 페이지를 구분한다.",
+          "하이퍼바이저는 자원을 배치한다.",
+          "CPU는 RMP 기록과 대조한다.",
+          "AMD 보안 프로세서의 펌웨어는 게스트 관리와 보고서 생성에 관여한다.",
+          "전용 페이지의 내용을 호스트에 맡기지 않는다.",
         ],
         requiredConcepts: [
           "sev-snp-guest-owner-boundary",
@@ -135054,13 +135059,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Nested page table과 RMP가 같은 system physical page에서 각각 검사하는 것을 구분하세요.",
+          "시스템 물리 페이지 하나를 두고 중첩 페이지 표와 RMP가 각각 확인하는 내용은 무엇일까?",
         answerChecklist: [
-          "translation",
-          "owner",
-          "expected GPA",
-          "validation state",
-          "both required",
+          "중첩 페이지 표는 게스트 주소를 시스템 물리 페이지에 연결한다.",
+          "RMP는 소유자를 확인한다.",
+          "예상하는 GPA도 확인한다.",
+          "게스트의 검증 상태도 확인한다.",
+          "주소 변환과 RMP 검사를 함께 통과해야 한다.",
         ],
         requiredConcepts: ["sev-snp-rmp-page-state"],
         sectionId: "memory-lifecycle",
@@ -135068,13 +135073,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PVALIDATE와 shared/GHCB boundary를 page lifecycle 순서로 설명하세요.",
+          "페이지를 할당한 뒤 PVALIDATE로 검증하고 공유 영역이나 GHCB를 쓸 때 어떤 순서로 확인할까?",
         answerChecklist: [
-          "host supplies mapping",
-          "guest validates private",
-          "shared host-visible",
-          "field validation",
-          "commit after success",
+          "호스트가 주소 연결을 제공한다.",
+          "게스트는 PVALIDATE로 전용 페이지의 연결을 수락한다.",
+          "공유 페이지의 값은 호스트에도 보인다.",
+          "GHCB 필드를 외부 입력으로 보고 검사한다.",
+          "검사에 성공해야 상태를 확정한다.",
         ],
         requiredConcepts: [
           "sev-snp-rmp-page-state",
@@ -135085,13 +135090,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "D_i measurement 모형에서 event type·address·page 순서의 역할과 실제 ABI 경계를 설명하세요.",
+          "D_i 모형에서 측정 종류와 주소, 페이지 순서는 어떤 역할을 하고 실제 ABI 규격은 어디에 쓰일까?",
         answerChecklist: [
-          "ordered digest",
-          "type",
-          "address",
-          "page bytes",
-          "vendor encoding differs",
+          "직전 해시값으로 순서를 반영한다.",
+          "측정 종류를 넣는다.",
+          "주소를 넣는다.",
+          "페이지 내용의 해시값을 넣는다.",
+          "실제 바이트 표현은 제조사의 해당 버전 규격을 따른다.",
         ],
         requiredConcepts: ["sev-snp-report-tcb-binding"],
         sectionId: "measurement-attestation",
@@ -135099,13 +135104,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SNP report의 measurement·policy·REPORT_DATA·reported TCB·VCEK/VLEK가 답하는 질문을 구분하세요.",
+          "SNP 보고서의 측정값과 정책, REPORT_DATA, 보고된 TCB, VCEK와 VLEK로 각각 무엇을 확인할까?",
         answerChecklist: [
-          "launch identity",
-          "guest policy",
-          "challenge/key binding",
-          "security version",
-          "endorsement collateral",
+          "측정값으로 시작 당시의 게스트를 확인한다.",
+          "게스트 정책을 대조한다.",
+          "REPORT_DATA로 이번 요청의 확인값과 수신자 공개키를 대조한다.",
+          "보고된 TCB로 보안 버전을 확인한다.",
+          "보조 자료에서 VCEK와 VLEK의 인증 경로를 확인한다.",
         ],
         requiredConcepts: ["sev-snp-report-tcb-binding"],
         sectionId: "measurement-attestation",
@@ -135113,13 +135118,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Hypervisor가 같은 ciphertext page를 다른 guest/GPA에 매핑하는 trace를 RMP와 PVALIDATE로 차단하세요.",
+          "암호화한 페이지가 다른 게스트나 GPA에 연결됐을 때 RMP와 PVALIDATE로 어떤 조건을 확인해 거부할까?",
         answerChecklist: [
-          "owner mismatch",
-          "GPA mismatch",
-          "validation",
-          "access/commit denied",
-          "typed receipt",
+          "RMP의 소유자와 대조한다.",
+          "GPA가 기록과 맞는지 확인한다.",
+          "PVALIDATE로 수락한 연결인지 확인한다.",
+          "조건이 맞지 않으면 접근과 상태 확정을 허용하지 않는다.",
+          "실패 종류를 기록한다.",
         ],
         requiredConcepts: ["sev-snp-rmp-page-state", "sev-snp-release-gate"],
         sectionId: "release-gate",
@@ -135127,13 +135132,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Private→shared transition 중 crash 뒤 page를 안전하게 reconcile하세요.",
+          "전용 페이지를 공유 페이지로 바꾸다 멈췄다면 다시 사용하기 전에 어떤 기록을 대조할까?",
         answerChecklist: [
-          "operation id/generation",
-          "current RMP state",
-          "guest receipt",
-          "no guess/reuse",
-          "retry idempotency",
+          "작업 ID와 페이지 세대를 확인한다.",
+          "현재 RMP 상태와 대조한다.",
+          "게스트의 상태 전환 기록도 확인한다.",
+          "추측으로 페이지를 다시 쓰지 않는다.",
+          "다시 시도해도 같은 작업을 한 번만 반영한다.",
         ],
         requiredConcepts: ["sev-snp-rmp-page-state", "sev-snp-release-gate"],
         sectionId: "release-gate",
@@ -135141,14 +135146,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "서명은 맞지만 old reported TCB와 wrong REPORT_DATA인 report를 판정하세요.",
+          "서명은 맞지만 보고된 TCB가 오래됐고 REPORT_DATA가 다르면 키 지급을 어떻게 판단할까?",
         answerChecklist: [
-          "signature necessary",
-          "minimum TCB fail",
-          "binding fail",
-          "deny",
-          "reason",
-          "no key",
+          "먼저 서명을 확인한다.",
+          "보고된 TCB가 최소 기준보다 낮다.",
+          "REPORT_DATA가 이번 요청이나 수신자와 맞지 않는다.",
+          "지급을 거부한다.",
+          "두 사유를 따로 기록한다.",
+          "키 지급은 0회다.",
         ],
         requiredConcepts: ["sev-snp-report-tcb-binding"],
         sectionId: "release-gate",
@@ -135156,14 +135161,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Firmware·guest kernel·VMM·policy update의 paired canary와 rollback을 설계하세요.",
+          "펌웨어와 게스트 커널, 가상 머신 관리자, 정책의 업데이트를 일부 환경에서 비교하려면 시험과 복구 절차를 어떻게 정할까?",
         answerChecklist: [
-          "pinned CPU/firmware/guest/VMM",
-          "same page/report fixtures",
-          "wrong-owner/shared/TCB/crash",
-          "false accept zero",
-          "p99",
-          "prior artifacts",
+          "CPU와 펌웨어, 게스트, 가상 머신 관리자의 버전을 고정한다.",
+          "같은 페이지와 보고서 표본을 쓴다.",
+          "소유자 오류와 공유 영역 혼동, 오래된 TCB와 중단을 시험한다.",
+          "잘못 허용한 사례는 0건이어야 한다.",
+          "처리 시간의 99백분위수(p99)를 비교한다.",
+          "실패하면 이전에 확인한 구성과 자료로 되돌린다.",
         ],
         requiredConcepts: ["sev-snp-release-gate"],
         sectionId: "release-gate",
@@ -135173,21 +135178,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "AMD Secure Encrypted Virtualization",
         href: "https://www.amd.com/en/developer/sev.html",
-        problem: "SEV family capability 세대 구분",
-        contribution: "SEV·ES·SNP·TIO official documentation surface",
-        assumptions: "CPU·firmware·guest·VMM revision 고정",
-        evidenceScope: "AMD SEV family capability",
-        notClaim: "모든 세대·property·performance 동일 아님",
+        problem: "SEV 제품군이 지원하는 기능을 세대별로 구분한다.",
+        contribution: "SEV와 SEV-ES, SNP, TIO의 공식 문서를 안내한다.",
+        assumptions: "CPU와 펌웨어, 게스트, 가상 머신 관리자의 버전을 고정한다.",
+        evidenceScope: "AMD SEV 제품군의 보호 기능을 다룬다.",
+        notClaim: "모든 세대에서 보호 범위와 성능이 같다고 전제하지 않는다.",
         sectionId: "paper-amd-sev-overview",
       },
       {
         title: "AMD SEV-SNP Firmware ABI 1.58",
         href: "https://docs.amd.com/v/u/en-US/56860_PUB_1.58_SEV_SNP",
-        problem: "Page state와 report command 재현",
-        contribution: "Versioned SNP firmware ABI",
-        assumptions: "Revision 1.58·feature bits·CPU family 고정",
-        evidenceScope: "SNP page·guest message·report lifecycle",
-        notClaim: "OS/VMM/workload correctness 인증 아님",
+        problem: "페이지 상태와 보고서 명령을 같은 조건에서 해석할 수 있어야 한다.",
+        contribution: "버전별 SNP 펌웨어의 호출 규약을 정의한다.",
+        assumptions: "이 학습 자료에서는 규격 1.58과 기능 비트, CPU 계열을 고정한다. 본문에서 다루는 규격은 1.59다.",
+        evidenceScope: "SNP 페이지와 게스트 메시지, 보고서의 처리 절차를 살핀다.",
+        notClaim: "운영체제와 가상 머신 관리자, 작업 코드의 정확성까지 인증하지는 않는다.",
         sectionId: "paper-amd-sev-snp-abi-vendor",
       },
     ],
@@ -135195,72 +135200,72 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/intel-tdx": {
     entryLevel: true,
     entryNote:
-      "TD·SEAM·TDX module·SEPT·PAMT를 안다고 가정하지 않고 payroll VM 한 대의 build→run→quote로 시작합니다.",
+      "급여 가상 머신 한 대를 만들고 실행해 서명된 증명 보고서를 받는 과정을 따라간다. 신뢰 도메인(TD)과 SEAM, TDX 모듈, 주소와 페이지를 관리하는 표인 SEPT와 PAMT를 처음 봐도 읽을 수 있다.",
     coreIdea:
-      "TDX는 CPU-attested module이 host VMM과 TD 사이에서 lifecycle·secure translation·page metadata·measurement를 중재하며 private/shared GPA와 TDREPORT를 versioned module/TCB policy로 평가합니다.",
+      "TDX에서는 CPU가 확인한 모듈이 호스트 가상 머신 관리자(VMM)와 TD 사이에서 생성과 실행, 보호된 주소 변환, 페이지 관리와 측정을 중재한다. 전용 주소와 공유 주소를 구분하고 TDREPORT를 모듈과 신뢰 컴퓨팅 기반(TCB)의 버전별 정책에 따라 평가한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "tdx-td-module-host-boundary",
-        role: "TDX module·host·TD 책임을 소유합니다.",
+        role: "TDX 모듈과 호스트, TD의 역할을 구별한다.",
       },
       {
         id: "tdx-private-shared-gpa-contract",
-        role: "Private/shared GPA와 secure translation 경계를 정합니다.",
+        role: "전용 주소와 공유 주소, 보호된 주소 변환의 범위를 구분한다.",
       },
       {
         id: "tdx-td-measurement-report-binding",
-        role: "MRTD/RTMR·TCB·REPORTDATA appraisal을 묶습니다.",
+        role: "MRTD와 RTMR, TCB 상태와 REPORTDATA를 함께 평가한다.",
       },
       {
         id: "tdx-release-gate",
-        role: "Page·TCB·exit failure release gate를 소유합니다.",
+        role: "페이지 오류와 오래된 TCB, 잦은 TD 이탈을 배포 전에 시험한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "tdx-td-module-host-boundary",
         sectionId: "architecture",
-        intuition: "관리자와 금고 사이에 CPU가 검증한 중재자를 둡니다.",
+        intuition: "자원 관리자와 보호할 작업 사이에 CPU가 확인한 모듈을 둔다.",
         workedExample:
-          "VMM은 SEAMCALL로 lifecycle을 요청하고 module은 private TD state policy를 검사합니다.",
+          "VMM은 SEAMCALL로 TD 관리를 요청하고 모듈은 전용 상태에 적용할 정책을 확인한다.",
         boundary:
-          "Module도 loader·CPU·firmware·attestation·guest와 함께 property별 TCB에 포함됩니다.",
+          "보안 목표에 따라 모듈도 로더, CPU, 펌웨어, 증명 절차와 게스트처럼 TCB에 포함된다.",
       },
       {
         id: "tdx-private-shared-gpa-contract",
         sectionId: "memory-lifecycle",
         intuition:
-          "Private 주소와 host가 볼 수 있는 공유 창구를 주소 단계에서 분리합니다.",
+          "전용 메모리와 호스트가 볼 수 있는 공유 입출력 영역을 주소부터 나눈다.",
         workedExample:
-          "Private GPA는 secure translation·metadata·TD key를 사용하고 shared GPA는 host I/O bytes로 재검증합니다.",
+          "전용 GPA에는 보호된 주소 변환과 관리 정보, TD 전용 키를 쓴다. 공유 GPA에서 읽은 값은 호스트 입출력으로 보고 다시 검사한다.",
         boundary:
-          "Shared memory·device path·exit information은 자동 confidential하지 않습니다.",
+          "공유 메모리와 장치로 오가는 내용, TD에서 빠져나올 때 보이는 정보는 자동으로 보호되지 않는다.",
       },
       {
         id: "tdx-td-measurement-report-binding",
         sectionId: "measurement-attestation",
         intuition:
-          "Build identity, runtime register, module 버전, 이번 수령인을 한 quote 판단에 묶습니다.",
+          "서명된 보고서 한 건에서 생성 당시의 식별값과 실행 중 측정값, 모듈 버전과 이번 수신자를 대조한다.",
         workedExample:
-          "MRTD가 맞아도 stale module TCB나 wrong REPORTDATA이면 payroll key를 거부합니다.",
+          "MRTD가 맞아도 모듈의 TCB가 오래됐거나 REPORTDATA가 다르면 급여 키 지급을 거부한다.",
         boundary:
-          "TDREPORT는 guest logic·side channel·availability를 보증하지 않습니다.",
+          "TDREPORT는 게스트 프로그램의 논리와 부채널 방어, 가용성까지 보증하지 않는다.",
       },
       {
         id: "tdx-release-gate",
         sectionId: "release-gate",
         intuition:
-          "Host가 잘못된 page·stale module·exit storm을 만들 때 비밀과 상태가 지켜지는지 봅니다.",
+          "잘못된 페이지나 오래된 모듈을 받거나 TD에서 자주 빠져나오는 상황에서도 비밀과 상태를 지키는지 확인한다.",
         workedExample:
-          "Owner mismatch·shared code fetch·old TCB에서 key release 0을 hard gate로 둡니다.",
-        boundary: "Performance 개선으로 false accept를 허용하지 않습니다.",
+          "소유자 불일치와 공유 주소에서의 코드 읽기, 기준에 못 미치는 TCB의 경우 키 지급은 반드시 0회여야 한다.",
+        boundary: "성능이 좋아져도 잘못된 허용을 받아들이지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 공통",
-        relation: "TEE TCB·memory·attestation 정본을 재사용합니다.",
+        relation: "TEE의 신뢰 범위와 메모리, 증명 개념을 먼저 확인한다.",
         concepts: [
           "tcb-property-closure",
           "tee-private-shared-memory-boundary",
@@ -135268,23 +135273,23 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "01 Module",
-        relation: "Host·module·TD 책임을 나눕니다.",
+        label: "01 모듈",
+        relation: "호스트와 모듈, TD의 책임을 나눈다.",
         concepts: ["tdx-td-module-host-boundary"],
       },
       {
-        label: "02 Memory",
-        relation: "Private/shared GPA를 추적합니다.",
+        label: "02 메모리",
+        relation: "게스트 물리 주소(GPA)가 전용인지 공유인지 살핀다.",
         concepts: ["tdx-private-shared-gpa-contract"],
       },
       {
-        label: "03 Report",
-        relation: "Measurement·TCB·recipient를 묶습니다.",
+        label: "03 보고서",
+        relation: "측정값과 TCB 상태, 수신자를 함께 확인한다.",
         concepts: ["tdx-td-measurement-report-binding"],
       },
       {
-        label: "04 Verify",
-        relation: "Adversarial gate를 통과합니다.",
+        label: "04 검증",
+        relation: "실패 조건을 시험해 배포 여부를 정한다.",
         concepts: ["tdx-release-gate"],
       },
     ],
@@ -135292,13 +135297,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TD guest·host VMM·TDX module·CPU tables의 책임을 payroll TD에 배치하세요.",
+          "급여를 처리하는 TD에서 게스트와 호스트 VMM, TDX 모듈, CPU의 관리 표는 각각 무엇을 맡을까?",
         answerChecklist: [
-          "TD private workload",
-          "host resources/I/O",
-          "module mediation",
-          "SEPT/PAMT/key",
-          "host excluded",
+          "TD에서 급여 작업과 내부 상태를 보호한다.",
+          "호스트는 자원과 입출력을 관리한다.",
+          "TDX 모듈이 두 쪽의 요청을 중재한다.",
+          "CPU는 SEPT와 PAMT, 키를 함께 확인한다.",
+          "전용 상태를 호스트에 맡기지 않는다.",
         ],
         requiredConcepts: ["tdx-td-module-host-boundary"],
         sectionId: "architecture",
@@ -135306,13 +135311,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SEAMCALL·TDCALL·TD entry/exit가 어느 방향의 요청인지 구분하세요.",
+          "SEAMCALL과 TDCALL, TD 진입과 복귀는 각각 어느 쪽으로 가는 요청일까?",
         answerChecklist: [
-          "host to module",
-          "TD to module/service",
-          "module saves/scrubs/restores",
-          "typed ABI",
-          "not direct trust",
+          "호스트는 SEAMCALL로 모듈에 요청한다.",
+          "TD는 TDCALL로 모듈이나 호스트 서비스에 요청한다.",
+          "모듈은 상태를 저장하고 밖으로 드러나면 안 되는 값을 정리한 뒤 재진입 때 상태를 복원한다.",
+          "호출 규약에 정해진 요청과 결과의 종류를 따른다.",
+          "호스트를 그대로 신뢰하지 않는다.",
         ],
         requiredConcepts: ["tdx-td-module-host-boundary"],
         sectionId: "memory-lifecycle",
@@ -135320,13 +135325,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Private GPA와 shared GPA가 translation·key·host visibility에서 어떻게 다른지 설명하세요.",
+          "전용 GPA와 공유 GPA는 주소 변환, 키, 호스트가 볼 수 있는 내용에서 어떤 차이가 있을까?",
         answerChecklist: [
-          "secure private translation",
-          "page metadata",
-          "TD key",
-          "shared host-visible",
-          "validate protocol",
+          "전용 GPA에는 보호된 주소 변환을 적용한다.",
+          "페이지 관리 정보로 소유자를 확인한다.",
+          "TD용 키를 사용한다.",
+          "공유 GPA의 내용은 호스트가 볼 수 있다.",
+          "공유 입출력은 통신 규칙에 따라 검증한다.",
         ],
         requiredConcepts: ["tdx-private-shared-gpa-contract"],
         sectionId: "memory-lifecycle",
@@ -135334,13 +135339,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TD build→measurement finalize→run→TDREPORT lifecycle을 순서대로 쓰세요.",
+          "TD 생성부터 초기 측정값 확정과 실행을 거쳐 TDREPORT를 받기까지 어떤 단계를 거칠까?",
         answerChecklist: [
-          "add control/pages",
-          "extend",
-          "finalize",
-          "entry/exit",
-          "report/quote",
+          "제어 구조와 전용 페이지를 추가한다.",
+          "측정값을 누적한다.",
+          "MR.FINALIZE로 초기 측정값을 확정한다.",
+          "TD에 들어가 실행하고 필요할 때 빠져나온다.",
+          "TDREPORT를 만들고 원격으로 검증할 서명된 보고서를 받는다.",
         ],
         requiredConcepts: [
           "tdx-td-module-host-boundary",
@@ -135351,13 +135356,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "D_i measurement 모형에서 address·type·order가 identity에 들어가는 이유와 실제 TDX encoding 경계를 말하세요.",
+          "D_i를 구할 때 주소와 종류, 순서가 식별값에 반영되는 이유는 뭘까? 실제 TDX의 바이트 표현은 어디서 확인할까?",
         answerChecklist: [
-          "ordered ledger",
-          "type/address",
-          "page hash",
-          "layout binding",
-          "spec encoding",
+          "직전 누적값을 넣어 순서를 반영한다.",
+          "측정 종류와 주소가 입력에 들어간다.",
+          "페이지 내용의 해시값을 넣는다.",
+          "메모리 배치가 달라지면 식별값도 달라질 수 있다.",
+          "실제 바이트 표현은 해당 TDX 규격에 맞춘다.",
         ],
         requiredConcepts: ["tdx-td-measurement-report-binding"],
         sectionId: "measurement-attestation",
@@ -135365,13 +135370,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "MRTD·RTMR·TDX module/CPU TCB·REPORTDATA·collateral이 답하는 질문을 구분하세요.",
+          "MRTD와 RTMR, 모듈과 CPU의 TCB, REPORTDATA, 보조 검증 자료에서 각각 무엇을 확인할까?",
         answerChecklist: [
-          "build",
-          "runtime extension",
-          "platform/module security",
-          "challenge/key",
-          "endorsement/revocation",
+          "MRTD로 생성 단계를 확인한다.",
+          "RTMR로 실행 중 누적한 값을 확인한다.",
+          "모듈과 CPU의 보안 상태를 평가한다.",
+          "REPORTDATA로 요청의 일회용 값과 작업용 공개키를 대조한다.",
+          "보조 검증 자료로 보증과 승인 철회 여부를 확인한다.",
         ],
         requiredConcepts: ["tdx-td-measurement-report-binding"],
         sectionId: "measurement-attestation",
@@ -135379,13 +135384,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Host가 shared GPA를 executable private page처럼 쓰려는 trace를 차단하세요.",
+          "공유 GPA를 전용 실행 페이지로 취급하는 요청은 어느 단계에서 어떤 기준으로 거부할까?",
         answerChecklist: [
-          "shared bit/type",
-          "secure translation",
-          "no code fetch",
-          "deny before effect",
-          "reason receipt",
+          "공유 표시와 페이지 종류를 확인한다.",
+          "전용 페이지의 주소 변환 조건에 맞는지 검사한다.",
+          "공유 주소에서 실행할 코드를 읽지 않는다.",
+          "결과를 반영하기 전에 거부한다.",
+          "사유를 기록한다.",
         ],
         requiredConcepts: [
           "tdx-private-shared-gpa-contract",
@@ -135396,13 +135401,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "PAMT owner mismatch와 TD lifecycle retry를 generation-safe하게 처리하세요.",
+          "PAMT의 소유자가 다르면 TD 작업을 다시 시도하기 전에 페이지 세대를 어떻게 확인할까?",
         answerChecklist: [
-          "owner/state check",
-          "generation",
-          "typed failure",
-          "no blind retry",
-          "reconcile",
+          "소유자와 상태를 검사한다.",
+          "기록과 현재 세대를 비교한다.",
+          "불일치 종류를 구별해 실패로 기록한다.",
+          "같은 요청을 무조건 다시 보내지 않는다.",
+          "현재 상태와 작업 기록을 대조한 뒤 다음 처리를 정한다.",
         ],
         requiredConcepts: ["tdx-td-module-host-boundary", "tdx-release-gate"],
         sectionId: "release-gate",
@@ -135410,14 +135415,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "MRTD는 맞지만 stale module TCB·wrong REPORTDATA인 quote를 판정하세요.",
+          "MRTD는 맞지만 모듈 TCB가 오래됐고 REPORTDATA도 맞지 않다면 키 지급을 어떻게 판단할까?",
         answerChecklist: [
-          "measurement pass",
-          "TCB fail",
-          "binding fail",
-          "deny",
-          "reason",
-          "no key",
+          "MRTD 검사는 통과한다.",
+          "모듈의 TCB 버전은 최소 조건에 못 미친다.",
+          "REPORTDATA에 묶여야 할 값도 맞지 않는다.",
+          "요청을 거부한다.",
+          "두 실패 사유를 모두 기록한다.",
+          "키 지급은 0회다.",
         ],
         requiredConcepts: ["tdx-td-measurement-report-binding"],
         sectionId: "release-gate",
@@ -135425,14 +135430,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "TDX module·loader·firmware·guest·verifier update canary와 rollback을 설계하세요.",
+          "모듈과 로더, 펌웨어, 게스트, 검증자 업데이트를 일부 환경에서 비교할 때 시험과 복구 절차를 어떻게 짤까?",
         answerChecklist: [
-          "full version manifest",
-          "same image/quote/faults",
-          "page/shared/TCB/exit",
-          "false accept zero",
-          "p99",
-          "prior artifacts",
+          "모든 구성 요소의 버전을 명세에 남긴다.",
+          "같은 이미지와 보고서, 실패 조건으로 두 구성을 비교한다.",
+          "페이지와 공유 주소, TCB, 잦은 TD 이탈을 시험한다.",
+          "잘못 허용한 사례가 0건이어야 한다.",
+          "처리 시간의 99백분위수(p99)를 비교한다.",
+          "안전 조건이 깨지면 이전에 검증한 구성으로 돌아간다.",
         ],
         requiredConcepts: ["tdx-release-gate"],
         sectionId: "release-gate",
@@ -135442,22 +135447,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Intel TDX Documentation",
         href: "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/documentation.html",
-        problem: "Release별 module architecture·ABI·attestation 정본",
-        contribution: "Current baselined specs·source·security guidance 진입점",
-        assumptions: "Module·loader·CPU·firmware·guest revision 고정",
-        evidenceScope: "Intel TDX official documentation surface",
-        notClaim: "Moving latest와 deployed release 동일·모든 공격 방어 아님",
+        problem: "버전별 모듈 구조와 호출 규약, 증명에 관한 공식 문서를 확인한다.",
+        contribution: "기준으로 삼은 규격과 소스 코드, 보안 지침을 안내한다.",
+        assumptions: "모듈과 로더, CPU, 펌웨어, 게스트의 버전을 고정한다.",
+        evidenceScope: "인텔 TDX의 공식 문서 범위를 확인할 수 있다.",
+        notClaim: "최신 문서가 배포한 버전과 일치한다거나 모든 위협을 막는다고 단정할 수 없다.",
         sectionId: "paper-intel-tdx-module",
       },
       {
         title: "Intel TDX Module",
         href: "https://www.intel.com/content/www/us/en/download/738875/intel-trust-domain-extension-intel-tdx-module.html",
-        problem: "Host와 TD policy mediator 식별",
+        problem: "호스트와 TD 사이에서 정책을 집행하는 주체를 확인한다.",
         contribution:
-          "SEAM module·shared GPA·secure translation·attestation primitive 설명",
-        assumptions: "Release source·build·DCAP collateral 고정",
-        evidenceScope: "TDX module architecture와 source entry",
-        notClaim: "Application·side-channel·policy correctness 인증 아님",
+          "SEAM 모듈과 공유 GPA, 보호된 주소 변환과 증명의 기본 동작을 설명한다.",
+        assumptions: "해당 버전의 소스와 빌드, DCAP 보조 검증 자료를 고정한다.",
+        evidenceScope: "TDX 모듈의 구조와 소스 코드 위치를 안내한다.",
+        notClaim: "응용 프로그램과 부채널 방어, 정책이 올바른지까지 인증하지는 않는다.",
         sectionId: "paper-intel-tdx-attestation",
       },
     ],
@@ -140348,26 +140353,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/tee-sealing": {
     entryLevel: true,
     entryNote:
-      "재부팅 뒤 급여 서명 키를 다시 쓰는 사례에서 시작하며 enclave·KDF·AEAD를 모른다고 가정합니다.",
+      "컴퓨터를 껐다 켠 뒤 급여 서명 키를 다시 쓰는 사례로 시작한다. 인클레이브, 키 파생 함수(KDF), 추가 데이터를 인증하는 암호화 방식(AEAD)을 처음 접해도 따라갈 수 있다.",
     coreIdea:
-      "Sealing은 누구·어느 version·어느 purpose가 local secret을 다시 열지 정하고 authenticated blob과 migration receipt로 지속성을 관리합니다.",
+      "자료를 봉인할 때 어떤 프로그램의 어느 버전이 무슨 용도로 비밀을 다시 열 수 있을지 정한다. 저장한 자료를 인증하고 새 버전으로 옮긴 기록을 남겨 재부팅 뒤에도 쓸 수 있게 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "tee-sealing-identity-policy",
-        role: "MRENCLAVE/MRSIGNER 복구 범위를 고릅니다.",
+        role: "MRENCLAVE와 MRSIGNER 중 복구 범위에 맞는 정책을 고른다.",
       },
       {
         id: "tee-sealing-key-context",
-        role: "Identity·SVN·purpose·schema key scope를 만듭니다.",
+        role: "식별 조건과 보안 버전, 용도와 자료 형식으로 키의 쓰임새를 제한한다.",
       },
       {
         id: "tee-sealed-aead-blob-envelope",
-        role: "Secret과 metadata를 인증해 저장합니다.",
+        role: "비밀과 부가 정보를 함께 인증해 저장한다.",
       },
       {
         id: "tee-sealing-upgrade-release-gate",
-        role: "Replay·upgrade crash를 검증합니다.",
+        role: "예전 자료를 다시 읽거나 업데이트 도중 멈췄을 때를 시험한다.",
       },
     ],
     conceptExplanations: [
@@ -140375,59 +140380,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "tee-sealing-identity-policy",
         sectionId: "identity-policy",
         intuition:
-          "정확한 자물쇠 하나와 같은 회사의 허용 세대 열쇠 중 범위를 고릅니다.",
+          "특정 자물쇠 하나에만 맞는 열쇠와 같은 회사의 여러 세대 중 허용한 범위에 맞는 열쇠를 생각해 본다.",
         workedExample:
-          "MRENCLAVE는 exact build, MRSIGNER는 signer·product·minimum SVN을 확인합니다.",
+          "MRENCLAVE는 특정 빌드의 측정값을, MRSIGNER를 쓰는 정책은 서명자와 제품, 최소 SVN을 확인한다.",
         boundary:
-          "MRSIGNER 하나만으로 모든 signer build를 자동 승인하지 않습니다.",
+          "같은 서명자가 서명했다는 이유만으로 모든 빌드를 허용하지 않는다.",
       },
       {
         id: "tee-sealing-key-context",
         sectionId: "identity-policy",
-        intuition: "같은 뿌리에서도 용도와 세대가 다르면 다른 열쇠를 만듭니다.",
+        intuition: "같은 루트 키라도 용도와 자료 세대가 다르면 다른 키를 얻는다.",
         workedExample:
-          "Purpose나 schema generation 하나가 바뀌면 Ks가 달라집니다.",
+          "용도나 자료 형식의 세대 하나만 바뀌어도 봉인 키 Ks가 달라진다.",
         boundary:
-          "Context 직렬화 collision과 nonce lifecycle을 별도로 검증합니다.",
+          "서로 다른 조건이 같은 바이트열로 표현되지 않는지, 일회용 값을 어떻게 관리하는지 따로 점검한다.",
       },
       {
         id: "tee-sealed-aead-blob-envelope",
         sectionId: "blob-migration",
-        intuition: "내용과 라벨을 같은 봉인 테이프로 감쌉니다.",
+        intuition: "상자의 내용물과 겉에 붙인 이름표를 같은 테이프로 봉인한다.",
         workedExample:
-          "Identity policy·purpose·counter를 AAD로 인증해 cross-purpose substitution을 거부합니다.",
-        boundary: "Valid old tag는 최신 generation이라는 뜻이 아닙니다.",
+          "식별 정책과 용도, 카운터를 추가 인증 데이터(AAD)로 넣어 다른 용도의 자료를 거부한다.",
+        boundary: "예전 자료의 태그가 맞아도 최신 세대인지는 따로 확인한다.",
       },
       {
         id: "tee-sealing-upgrade-release-gate",
         sectionId: "release-gate",
         intuition:
-          "이사 중에는 이전·새 금고 중 authoritative 한쪽을 receipt로 정합니다.",
+          "금고를 옮기다 멈추면 작업 기록을 보고 두 금고 중 어느 쪽을 쓸지 정한다.",
         workedExample:
-          "New blob write 중 crash하면 old/new generation을 검사하고 blind delete하지 않습니다.",
+          "새 자료를 저장하다 멈추면 두 세대를 대조하고 확인 전에는 어느 쪽도 지우지 않는다.",
         boundary:
-          "Sealing은 remote attestation·backup·side-channel 방어가 아닙니다.",
+          "원격 증명, 백업, 부채널 방어는 봉인과 별개로 마련해야 한다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 identity",
-        relation: "복구 주체를 정합니다.",
+        label: "00 대상",
+        relation: "누가 복구할 수 있는지 정한다.",
         concepts: ["tee-sealing-identity-policy"],
       },
       {
-        label: "01 derive",
-        relation: "Scoped key를 만듭니다.",
+        label: "01 키 파생",
+        relation: "정해진 용도에 맞는 키를 만든다.",
         concepts: ["tee-sealing-key-context"],
       },
       {
-        label: "02 seal",
-        relation: "Authenticated blob을 저장합니다.",
+        label: "02 봉인",
+        relation: "인증한 자료를 한 묶음으로 저장한다.",
         concepts: ["tee-sealed-aead-blob-envelope"],
       },
       {
-        label: "03 migrate",
-        relation: "Upgrade와 failure를 검증합니다.",
+        label: "03 이전",
+        relation: "새 버전으로 옮기는 과정과 중간에 멈출 때를 시험한다.",
         concepts: ["tee-sealing-upgrade-release-gate"],
       },
     ],
@@ -140435,13 +140440,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "MRENCLAVE와 MRSIGNER의 복구 범위·upgrade trade-off를 비교하세요.",
+          "MRENCLAVE와 MRSIGNER의 복구 범위와 업데이트할 때의 차이는 무엇일까?",
         answerChecklist: [
-          "exact build",
-          "signer lineage",
-          "product",
-          "minimum SVN",
-          "upgrade",
+          "MRENCLAVE는 특정 빌드의 측정값으로 한정한다.",
+          "MRSIGNER는 허용한 서명자 계열에서 정한다.",
+          "같은 서명자의 여러 제품을 구분한다.",
+          "최소 보안 버전 번호(SVN)를 확인한다.",
+          "빌드를 고정하면 업데이트할 때 기존 자료를 열기 어려울 수 있다.",
         ],
         requiredConcepts: ["tee-sealing-identity-policy"],
         sectionId: "identity-policy",
@@ -140449,13 +140454,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "KDF 식에서 purpose만 달라질 때 sealing key 결과를 설명하세요.",
+          "키 파생 함수(KDF)에 넣는 조건 중 용도만 달라지면 봉인 키는 어떻게 달라질까?",
         answerChecklist: [
-          "different context",
-          "different key",
-          "domain separation",
-          "same root",
-          "canonical encoding",
+          "용도를 바꾸면 키 파생에 넣는 조건이 달라진다.",
+          "다른 봉인 키를 얻는다.",
+          "이렇게 용도별로 키를 나눈다.",
+          "플랫폼의 루트 키는 같다고 가정한다.",
+          "각 조건을 정해진 규칙대로 바이트열로 바꾼다.",
         ],
         requiredConcepts: ["tee-sealing-key-context"],
         sectionId: "identity-policy",
@@ -140463,13 +140468,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Sealed blob에 nonce·ciphertext·tag 외에 인증할 metadata를 쓰세요.",
+          "봉인한 자료에는 일회용 값, 암호문, 인증 태그 외에 어떤 부가 정보를 넣어 인증할까?",
         answerChecklist: [
-          "identity policy",
-          "purpose",
-          "schema",
-          "counter/generation",
-          "key ID",
+          "식별 정책을 인증한다.",
+          "급여 서명 같은 용도를 넣는다.",
+          "자료 형식을 구분한다.",
+          "카운터나 세대를 기록한다.",
+          "키 식별값을 함께 인증한다.",
         ],
         requiredConcepts: ["tee-sealed-aead-blob-envelope"],
         sectionId: "blob-migration",
@@ -140477,13 +140482,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Tag bit flip과 old-valid-blob replay 결과가 다른 이유를 설명하세요.",
+          "태그의 한 비트가 달라진 자료와 예전에 유효했던 자료는 왜 서로 다른 판정을 받을까?",
         answerChecklist: [
-          "auth failure",
-          "valid old tag",
-          "freshness",
-          "counter",
-          "different errors",
+          "태그가 달라지면 인증에 실패한다.",
+          "과거에 유효했던 자료는 태그가 맞을 수 있다.",
+          "최신 여부는 별도로 확인한다.",
+          "카운터를 정책의 기대값과 대조한다.",
+          "인증 실패와 과거 자료 거부를 구별한다.",
         ],
         requiredConcepts: ["tee-sealed-aead-blob-envelope"],
         sectionId: "blob-migration",
@@ -140491,13 +140496,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "MRSIGNER policy에서 signer·product·minimum SVN이 모두 필요한 이유를 쓰세요.",
+          "MRSIGNER 정책에서 서명자와 제품, 최소 SVN을 모두 확인하는 까닭은 뭘까?",
         answerChecklist: [
-          "signer family",
-          "product separation",
-          "downgrade",
-          "allowlist",
-          "not all builds",
+          "서명자는 허용할 계열을 정한다.",
+          "제품 식별값으로 서로 다른 제품을 구분한다.",
+          "최소 SVN으로 이전 버전을 제한한다.",
+          "허용 목록과 대조한다.",
+          "같은 서명자가 서명한 모든 빌드가 승인 대상은 아니다.",
         ],
         requiredConcepts: ["tee-sealing-identity-policy"],
         sectionId: "identity-policy",
@@ -140505,13 +140510,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Migration의 decrypt→validate→new seal 순서와 receipt를 설명하세요.",
+          "기존 자료를 열어 검증하고 다시 봉인할 때 무엇을 어떤 순서로 기록할까?",
         answerChecklist: [
-          "old authorized",
-          "validate schema",
-          "new identity",
-          "generation",
-          "atomic authority",
+          "허가받은 원본 프로그램이 기존 자료를 연다.",
+          "자료 형식과 정책, 태그를 검증한다.",
+          "새 식별값에 맞춰 다시 봉인한다.",
+          "기존 세대와 새 세대를 기록한다.",
+          "최종으로 쓸 세대를 하나로 확정한다.",
         ],
         requiredConcepts: ["tee-sealing-upgrade-release-gate"],
         sectionId: "blob-migration",
@@ -140519,14 +140524,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Wrong signer·lower SVN·tag flip·old replay matrix를 설계하세요.",
+          "다른 서명자, 낮은 SVN, 잘못된 태그, 예전 자료를 각각 어떻게 시험하고 결과를 구분할까?",
         answerChecklist: [
-          "one fault",
-          "typed outcome",
-          "plaintext zero",
-          "generation",
-          "valid control",
-          "receipt",
+          "한 번에 한 조건을 바꾼다.",
+          "서명자와 SVN, 태그, 과거 자료를 각각 다른 사유로 구별한다.",
+          "평문 노출은 0건이어야 한다.",
+          "세대도 대조한다.",
+          "정상 사례를 기준으로 삼는다.",
+          "시험과 결과를 기록한다.",
         ],
         requiredConcepts: ["tee-sealing-upgrade-release-gate"],
         sectionId: "release-gate",
@@ -140534,14 +140539,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Migration write crash 뒤 old/new authoritative generation을 reconcile하세요.",
+          "자료를 옮겨 쓰다 중단되면 기존 세대와 새 세대 중 어느 쪽을 쓸지 어떻게 정할까?",
         answerChecklist: [
-          "attempt ID",
-          "source/target",
-          "both blobs",
-          "commit marker",
-          "resume",
-          "no blind delete",
+          "이전 시도의 식별값을 찾는다.",
+          "출발점과 도착점을 확인한다.",
+          "두 세대의 자료를 모두 대조한다.",
+          "완료 표시를 확인한다.",
+          "기록을 기준으로 작업을 이어 간다.",
+          "확인 없이 삭제하지 않는다.",
         ],
         requiredConcepts: ["tee-sealing-upgrade-release-gate"],
         sectionId: "release-gate",
@@ -140549,13 +140554,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Rollback-resistant counter가 host storage만으로 충분하지 않은 반례를 설명하세요.",
+          "호스트에만 카운터를 저장하면 예전 상태로 돌아간 사실을 놓칠 수 있는 이유는 뭘까?",
         answerChecklist: [
-          "old valid pair",
-          "host rollback",
-          "external/monotonic anchor",
-          "availability",
-          "policy",
+          "예전 자료와 예전 카운터가 서로 맞을 수 있다.",
+          "호스트에 저장한 두 값만으로는 과거 상태인지 구별하기 어렵다.",
+          "외부 기준이나 줄어들지 않는 카운터와 비교한다.",
+          "그 기준을 사용할 수 있는지도 확인한다.",
+          "기준을 확인하지 못할 때의 정책을 정한다.",
         ],
         requiredConcepts: ["tee-sealed-aead-blob-envelope"],
         sectionId: "release-gate",
@@ -140563,15 +140568,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Sealing library 후보의 identity·blob·migration release gate를 작성하세요.",
+          "봉인 라이브러리의 후보 버전을 배포하기 전에 식별 조건과 저장 자료, 이전 작업을 어떻게 시험할까?",
         answerChecklist: [
-          "platform/SDK",
-          "same secret",
-          "negative matrix",
-          "plaintext zero",
-          "upgrade",
-          "latency",
-          "rollback",
+          "플랫폼과 SDK 버전을 맞춘다.",
+          "같은 비밀로 시험한다.",
+          "허가되지 않은 식별값과 잘못된 자료를 각각 시험한다.",
+          "실패 시 평문 노출은 0건이어야 한다.",
+          "업데이트와 자료 이전도 비교한다.",
+          "처리 시간을 기록한다.",
+          "조건을 어기면 이전 버전으로 되돌린다.",
         ],
         requiredConcepts: ["tee-sealing-upgrade-release-gate"],
         sectionId: "release-gate",
@@ -140582,30 +140587,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Intel SGX sealing",
         href: "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-intel-sgx-sealing.html",
         problem:
-          "재부팅 뒤 enclave secret을 어느 identity 계열이 열지 정해야 합니다.",
+          "재부팅 뒤 어느 인클레이브가 저장한 비밀을 다시 열 수 있는지 정해야 한다.",
         contribution:
-          "MRENCLAVE와 MRSIGNER sealing policy 및 SDK API 차이를 설명합니다.",
+          "MRENCLAVE와 MRSIGNER에 따른 봉인 정책과 SDK API의 차이를 설명한다.",
         assumptions:
-          "SGX platform·SDK·CPU와 migration 조건을 version receipt에 고정합니다.",
+          "SGX 플랫폼과 SDK, CPU, 자료 이전 조건을 버전 기록에 남긴다.",
         evidenceScope:
-          "Intel SGX sealing identity policy의 공식 기술 개요입니다.",
+          "인텔 SGX에서 봉인을 풀 대상을 정하는 정책의 공식 개요다.",
         notClaim:
-          "Rollback protection·backup·migration atomicity를 자동 제공한다고 주장하지 않습니다.",
+          "과거 상태로의 복귀 방지와 백업, 이전 작업을 한꺼번에 반영하는 성질은 별도로 확보해야 한다.",
         sectionId: "paper-intel-sgx-sealing",
       },
       {
         title: "NIST SP 800-38D",
         href: "https://csrc.nist.gov/pubs/sp/800/38/d/final",
         problem:
-          "저장 secret의 기밀성과 metadata 무결성을 함께 검증해야 합니다.",
+          "저장한 비밀의 기밀성과 부가 정보의 무결성을 함께 확인한다.",
         contribution:
-          "GCM authenticated encryption과 IV·tag 처리 요구를 정의합니다.",
+          "GCM 인증 암호화와 초기화 벡터(IV), 인증 태그의 처리 조건을 정한다.",
         assumptions:
-          "Approved primitive·key/nonce lifecycle·tag length을 고정합니다.",
+          "승인된 암호 연산과 키 및 일회용 값의 관리 기간, 태그 길이를 고정한다.",
         evidenceScope:
-          "GCM mode의 authenticated-encryption security contract입니다.",
+          "GCM이 기밀성과 인증을 보장하는 범위를 다룬다.",
         notClaim:
-          "TEE identity binding·rollback freshness·atomic file update를 제공하지 않습니다.",
+          "TEE 식별값과의 연결, 과거 상태로 돌아갔는지 확인하는 일, 파일 전체를 한 번에 갱신하는 일은 따로 처리한다.",
         sectionId: "paper-nist-aead",
       },
     ],
