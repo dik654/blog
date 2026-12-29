@@ -4,11 +4,11 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["네트워크 분할", "A에 쓰기", "B에서 읽기", "B가 즉시 응답", "B가 확인 대기"] as const;
 const NOTES = [
-  "A와 B는 실행 중이지만 두 노드 사이 메시지가 전달되지 않습니다. Partition tolerance는 이 실행을 모델에서 제외하지 않는다는 뜻입니다.",
-  "클라이언트 1이 A에 x=1을 쓰고 성공 응답을 받습니다. 따라서 그 이후 시작한 읽기는 linearizability를 지키려면 1 또는 더 최신 값을 봐야 합니다.",
-  "클라이언트 2가 B에 x를 묻습니다. B의 로컬 값은 0이고 A의 완료된 쓰기를 알아낼 통신 경로가 없습니다.",
-  "B가 0을 답하면 요청에는 응답했지만 완료된 쓰기 뒤에 예전 값을 반환하므로 linearizability를 잃습니다.",
-  "대안으로 B가 A를 확인할 때까지 기다리거나 오류를 반환하면 최신 값과 충돌하지 않지만, 모든 요청에 non-error 응답을 준다는 CAP의 availability는 잃습니다.",
+  "A와 B는 실행 중이지만 둘 사이에서 메시지가 전달되지 않는다. 분할 내성은 이런 실행도 모델에 포함한다는 뜻이다.",
+  "클라이언트 1이 A에 x=1을 쓰고 성공 응답을 받는다. 선형화 가능성을 지키려면 이후에 시작한 읽기에서 1이나 그보다 최신 값을 봐야 한다.",
+  "클라이언트 2가 B에 x의 값을 묻는다. B에 기록된 값은 0이다. A가 쓰기를 마쳤는지 확인할 통신 경로가 없다.",
+  "B가 0을 돌려주면 요청에는 응답한 셈이다. 하지만 쓰기가 끝난 뒤에도 예전 값을 돌려줬으므로 선형화 가능성을 잃는다.",
+  "B가 A를 확인하려고 계속 기다리거나 오류를 돌려주면 최신 값과 충돌할 일은 없다. 대신 모든 요청에 오류 없이 답한다는 CAP의 가용성을 잃는다.",
 ] as const;
 
 export default function CAPViz() {
@@ -18,9 +18,9 @@ export default function CAPViz() {
   return (
     <VizFrame
       eyebrow="CAP · 두 복제본"
-      title="분할 중 B는 완료된 쓰기를 모르므로 두 약속을 동시에 지킬 수 없습니다"
-      description="x=0에서 시작해 A의 쓰기와 B의 읽기를 실제 시간 순서로 놓습니다. 마지막 두 장면은 B가 택할 수 있는 서로 다른 두 갈래입니다."
-      note="Availability는 응답 시간이 빠르다는 뜻이 아니라 non-failing node의 모든 요청이 결국 non-error 응답을 받는다는 논문의 정의입니다."
+      title="통신이 끊겨 B가 끝난 쓰기를 모르면 두 약속을 함께 지킬 수 없다"
+      description="x=0에서 시작해 A의 쓰기와 B의 읽기를 실제 시간 순서대로 놓았다. 끝의 두 장면은 B가 선택할 수 있는 두 가지 방법을 하나씩 보여 준다."
+      note="논문에서 가용성은 정상 노드가 받은 모든 요청에 언젠가 오류가 아닌 응답을 돌려주는 성질이다. 얼마나 빨리 답하는지를 뜻하지는 않는다."
       canvasClassName="p-3 sm:p-5"
     >
       <div id={scenes.playbackId} data-viz-live-only tabIndex={0} role="group" aria-label="CAP partition 실행" onKeyDown={scenes.onKeyDown} className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">

@@ -29,8 +29,8 @@ export const DISTRIBUTED_SYSTEMS_LEARNING_NODES: readonly DistributedSystemsLear
     track: "concept",
     parentHref: "/cs/blockchain?sub=fundamentals",
     parentLabel: "블록체인 · 상태·네트워크·합의",
-    question: "같은 프로그램을 실행한 노드들이 왜 다른 상태를 보고, 그 상황에서 보장이라는 말은 무엇을 전제로 할까요?",
-    closure: "분산 프로토콜의 보장은 이름만으로 정해지지 않습니다. 메시지가 어떤 순서로 도착했는지, 어떤 지연과 고장을 허용했는지, 충돌 방지와 진행 중 무엇을 약속했는지를 함께 읽어야 합니다.",
+    question: "같은 프로그램을 실행한 노드들이 왜 서로 다른 값을 볼까? 어떤 조건에서 무엇을 보장할 수 있을까?",
+    closure: "분산 프로토콜의 이름만으로는 무엇을 보장하는지 알 수 없다. 메시지가 도착한 순서와 허용한 지연과 고장을 확인한다. 결정이 충돌하지 않는다는 약속과 결국 합의를 진행할 수 있다는 약속도 구별한다.",
   },
   {
     id: "smr",
@@ -40,8 +40,8 @@ export const DISTRIBUTED_SYSTEMS_LEARNING_NODES: readonly DistributedSystemsLear
     track: "concept",
     parentHref: "/cs/blockchain/distributed-systems#overview",
     parentLabel: "분산 시스템 · 실행과 보장",
-    question: "서로 다른 순서로 도착한 명령을 모든 복제본이 같은 순서로 실행하려면 어떤 상태를 합의해야 할까요?",
-    closure: "상태 머신 복제는 같은 초기 상태에서 같은 명령을 같은 순서로 적용해 같은 결과를 만드는 구조입니다. 네트워크 수신과 결정된 로그, 적용된 상태를 구분해야 합니다.",
+    question: "명령이 도착한 차례가 달라도 모든 복제본이 같은 순서로 실행하려면 무엇에 합의해야 할까?",
+    closure: "상태 머신 복제에서는 같은 상태에서 출발해 같은 명령을 같은 순서로 적용하면 같은 결과를 얻는다. 메시지를 받은 시점과 로그를 확정한 시점, 상태에 적용한 시점을 구분해야 한다.",
   },
   {
     id: "bft",

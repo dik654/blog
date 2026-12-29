@@ -395,4 +395,129 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "self-check" },
     ],
   },
+  "distributed-systems": {
+    scenes: [
+      { target: "overview" },
+      { target: "flp" },
+      { target: "cap" },
+      { target: "bft-theory" },
+      { target: "consensus-class" },
+    ],
+  },
+  "smr-theory": {
+    scenes: [
+      { target: "overview" },
+      { target: "total-order" },
+      { target: "log-replication" },
+      { target: "paxos" },
+    ],
+  },
+  "bft-theory": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "parts" },
+      { target: "why-parts" },
+      { target: "names" },
+      { target: "byzantine-model" },
+      { target: "faulty-threshold" },
+      { target: "timing-source" },
+      { target: "safety-liveness" },
+    ],
+  },
+  "pbft-deep": {
+    scenes: [
+      { target: "overview" },
+      { target: "normal-case" },
+      { target: "view-recovery" },
+      { target: "release" },
+    ],
+  },
+  "tendermint-bft": {
+    scenes: [
+      { target: "overview" },
+      { target: "protocol" },
+      { target: "locking" },
+      { target: "comparison" },
+    ],
+  },
+  "hotstuff-deep": {
+    scenes: [
+      { target: "overview" },
+      { target: "qc-chain" },
+      { target: "pacemaker" },
+      { target: "release" },
+    ],
+  },
+  "hotstuff2": {
+    scenes: [
+      { target: "overview" },
+      { target: "two-phase" },
+      { target: "view-sync" },
+      { target: "release" },
+    ],
+  },
+  "jolteon-ditto": {
+    scenes: [
+      { target: "overview" },
+      { target: "jolteon-path" },
+      { target: "timeout-path" },
+      { target: "ditto-fallback" },
+      { target: "release" },
+    ],
+  },
+  "node-architecture": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "parts" },
+      { target: "why-parts" },
+      { target: "payload-state" },
+      { target: "release" },
+      { target: "deeper" },
+    ],
+  },
+  "fork-id": {
+    scenes: [
+      { target: "overview" },
+      { target: "forkhash" },
+      { target: "validation" },
+      { target: "release" },
+    ],
+  },
+  "evm-fundamentals": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "parts" },
+      { target: "why-parts" },
+      { target: "names" },
+      { target: "machine-step" },
+      { target: "word-rule" },
+      { target: "reference-code" },
+      { target: "gas-state" },
+      { target: "release" },
+    ],
+  },
+  "evm-advanced": {
+    scenes: [
+      { target: "overview" },
+      { target: "call-context" },
+      { target: "memory-create" },
+      { target: "release" },
+    ],
+  },
+  "merkle-patricia-trie": {
+    scenes: [
+      { target: "overview" },
+      { target: "path-encoding" },
+      { target: "root-proof" },
+      { target: "proof-failures" },
+      { target: "state-tries" },
+      { target: "evidence" },
+    ],
+  },
 };

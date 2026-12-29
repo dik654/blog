@@ -21,10 +21,10 @@ interface SceneData {
 const ALL_UP: readonly Status[] = ["up", "up", "up", "up", "up"];
 
 const SCENES: readonly SceneData[] = [
-  { label: "절반을 넘는 최소 수", summary: `n=5 → q=2+1=${Q}`, note: "5의 절반은 2.5입니다. 내림한 2에 1을 더한 3개가 모이면 과반입니다. 3개가 vote나 ACK를 주면 election·replication이 진행됩니다.", status: ALL_UP, q1: [0, 1, 2], q2: [], groups: [] },
-  { label: "두 quorum은 반드시 겹칩니다", summary: "3 + 3 − 5 = 1", note: "Q₁={R1,R2,R3}과 Q₂={R3,R4,R5}는 R3을 공유합니다. 3개짜리 둘을 5칸에 겹치지 않게 놓으려면 6칸이 필요하므로, 어떻게 골라도 최소 1개가 겹칩니다.", status: ALL_UP, q1: [0, 1, 2], q2: [2, 3, 4], groups: [] },
-  { label: "2개가 멈춰도", summary: "남은 3개 = q", note: "R4와 R5가 crash해도(가정) R1–R3 세 개가 q=3을 채웁니다. 그래서 n=2f+1=5는 f=2개 crash를 견딥니다.", status: ["up", "up", "up", "down", "down"], q1: [0, 1, 2], q2: [], groups: [] },
-  { label: "모두 살아 있어도 멈출 수 있음", summary: "2 | 2 | 1 → 어느 쪽도 3 미만", note: "Network가 {R1,R2}, {R3,R4}, {R5}로 나뉘었다고 둡니다(가정). 다섯 개 모두 살아 있지만 어느 묶음도 3을 채우지 못해 진행(liveness)이 멈춥니다. 교집합 하나만으로 safety가 끝나지도 않으며 Raft election restriction이 따로 필요합니다.", status: ALL_UP, q1: [], q2: [], groups: [[0, 1], [2, 3], [4]] },
+  { label: "절반을 넘는 최소 수", summary: `n=5 → q=2+1=${Q}`, note: "5의 절반은 2.5다. 내림한 2에 1을 더한 3개가 과반이다. 복제본 3개가 표를 주거나 ACK를 보내면 선거나 복제가 진행된다.", status: ALL_UP, q1: [0, 1, 2], q2: [], groups: [] },
+  { label: "두 정족수에는 같은 복제본이 하나 이상 있다", summary: "3 + 3 − 5 = 1", note: "Q₁={R1,R2,R3}과 Q₂={R3,R4,R5}에 R3이 공통으로 들어 있다. 3개짜리 두 묶음이 하나도 겹치지 않으려면 6칸이 필요하다. 5칸에서 어떻게 골라도 최소 1개는 겹친다.", status: ALL_UP, q1: [0, 1, 2], q2: [2, 3, 4], groups: [] },
+  { label: "2개가 멈춰도", summary: "남은 3개 = q", note: "R4와 R5가 멈춰도(가정) R1–R3 세 개로 q=3을 채운다. 그래서 n=2f+1=5이면 f=2개가 멈춰도 견딜 수 있다.", status: ["up", "up", "up", "down", "down"], q1: [0, 1, 2], q2: [], groups: [] },
+  { label: "모두 살아 있어도 멈출 수 있음", summary: "2 | 2 | 1 → 어느 쪽도 3 미만", note: "네트워크가 {R1,R2}, {R3,R4}, {R5}로 갈라졌다고 하자(가정). 다섯 복제본이 모두 살아 있어도 어느 쪽에서도 3을 채우지 못해 진행이 멈춘다. 교집합이 있다고 해서 안전성이 보장되지도 않는다. Raft는 선거 때 후보의 로그도 확인해야 한다.", status: ALL_UP, q1: [], q2: [], groups: [[0, 1], [2, 3], [4]] },
 ];
 
 const W = 360;
@@ -50,8 +50,8 @@ export default function QuorumOverlapViz() {
   return (
     <SceneShell
       eyebrow="Majority quorum"
-      title="다섯 개 중 세 개씩 고르면 어떤 두 묶음도 한 개 이상 겹칩니다"
-      description="원 하나가 voting replica 하나입니다. Quorum은 결정을 내리는 데 필요한 최소 replica 묶음이고, 여기서는 과반입니다."
+      title="다섯 개 중 세 개씩 고르면 어떤 두 묶음도 한 개 이상 겹친다"
+      description="원 하나가 투표에 참여하는 복제본 하나다. 정족수는 결정에 필요한 최소 복제본 수이며 이 사례에서는 과반이다."
       ariaLabel="replica 5개에서 크기 3인 quorum 두 개의 겹침과 crash, network 분할"
       scenes={SCENES}
       render={(active) => {

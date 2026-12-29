@@ -121,10 +121,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "blockchain/smr-theory": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: 상태 머신 복제 (SMR) 이론",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "잔액 10에서 3을 출금한 기록을 세 복제본이 어떻게 공유하는지 따라간다. 순서와 복제, 합의는 같은 요청이 한 번만 반영됐는지 판단하는 데 모두 필요하다.",
+    "sharedGate": "세 복제본의 시작 값과 확정된 명령의 순서를 나란히 놓고 같은 출금 요청이 중복 반영됐는지 대조한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-29"
   },
   "blockchain/pos-theory": {
     "action": "keep",
@@ -2436,9 +2436,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/evm-fundamentals": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-27",
-    "rationale": "하나의 짧은 바이트코드를 읽고 스택·프로그램 위치·남은 비용을 실제 실행 함수까지 따라갑니다.",
-    "sharedGate": "60 02 60 03 01 00이 pc0→2→4→5, gas20→17→14→11, 스택 결과5로 이어지는지 고정 execution-specs 원문과 대조합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "두 컴퓨터가 2와 3을 더하는 같은 명령열을 실행한다. 앞 절의 스택과 명령 위치를 물려받아 다음 절에서 실행 비용까지 계산한다.",
+    "sharedGate": "같은 입력으로 각 명령을 실행하고 마지막 값, 남은 비용과 기록에 반영한 결과를 확인한다."
   },
   "ai/context-instruction-boundaries": {
     "action": "keep",
@@ -2480,16 +2480,16 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/bft-theory": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "같은 주문의 상충하는 두 표 묶음이 겹치는지를 세어 안전한 결정과 늦은 통신에서의 진행을 연결합니다.",
-    "sharedGate": "n4/f1/q3의정직한교집합과q2반례,2q>n+f및q≤n−f를 대조하고 시간 초과가 안전성 증거를 지우지 않는 이유를 설명합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "주문 7을 두고 서로 다른 결론이 나왔다. 열 장면 모두 같은 표 두 묶음이 어디서 겹치며 어느 결론을 기다려야 하는지 보여 준다.",
+    "sharedGate": "표의 수와 참여자별 행동을 대조한 뒤 상충하는 결정이 나올 수 있는지와 새 결정까지 얼마나 기다릴지를 구분한다."
   },
   "blockchain/node-architecture": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "송금이 든 같은 후보 블록의 자료 확보·실행 검증·체인 선택을 두 클라이언트의 원문 경계까지 따라갑니다.",
-    "sharedGate": "100−10−0.000042=89.999958 ETH에서 H101검증과 headH101/safeH99/finalizedH96을구분하며 exact Reth 원문의 SYNCING·VALID 분기를 대조합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "송금 한 건이 든 후보 블록을 두 클라이언트가 나누어 확인한다. 실행 결과를 받은 뒤 그 후보가 선택되고 확정되는 과정까지 같은 거래를 따라간다.",
+    "sharedGate": "두 클라이언트가 주고받은 후보의 번호와 실행 결과를 맞추고 후보 선택과 확정을 따로 확인한다."
   },
   "ai/activation-functions": {
     "action": "keep",
@@ -5913,7 +5913,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/prysm-sync-committee": "8eab401ee245dcf2",
   "blockchain/prysm-p2p-libp2p": "5ec9f1338c7527c2",
   "blockchain/prysm-gossipsub": "70c0aa84d6cda300",
-  "blockchain/smr-theory": "0cce57ff8e8ce79e",
+  "blockchain/smr-theory": "7bf06e95a73395b6",
   "blockchain/pos-theory": "ce8c9b1317a17d0e",
   "ai/distributional-semantics": "8649351be0ff2201",
   "blockchain/erasure-coding": "74a10aab7d1352d0",
@@ -6154,9 +6154,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/context-instruction-boundaries": "40b8cf038dda184b",
   "ai/llm-harness": "772f72d37f0bfc24",
   "ai/tool-calling-lifecycle-and-costs": "1e555f7d5ff49540",
-  "blockchain/bft-theory": "d1852fd36088cafb",
+  "blockchain/bft-theory": "1a10f9467f493acd",
   "blockchain/consensus-mechanisms": "29c853703bee3109",
-  "blockchain/node-architecture": "5aa3110ba0a711cb",
+  "blockchain/node-architecture": "69f4daa7df500b78",
   "ai/agent-control-boundaries": "6f192a55918a0152",
   "ai/agent-delegation-contracts": "34efcf5235853dcc",
   "ai/agent-loop-foundations": "240955dfd418bbdd",
@@ -6168,7 +6168,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/supervised-learning-loop": "2e157fd64c2e0a10",
   "ai/train-validation-test": "3b2f46ca696e049b",
   "blockchain/crypto-theory": "fdc2d47a72dcdff4",
-  "blockchain/evm-fundamentals": "e948f2dd4c765526",
+  "blockchain/evm-fundamentals": "a9e0e8df3152dce2",
   "crypto/discrete-log": "9e57abe2abb87a37",
   "institutions/public-budget-and-taxes": "850f4a141175777b",
   "institutions/media-attention-and-public-belief": "e19745cbafed214c",

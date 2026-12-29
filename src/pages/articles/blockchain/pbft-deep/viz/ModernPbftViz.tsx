@@ -15,44 +15,44 @@ const NORMAL_STATES: readonly {
   changed: readonly ReplicaId[];
 }[] = [
   {
-    action: "클라이언트가 타임스탬프 71을 붙인 송금 요청을 현재 주 노드 R0에 보냅니다.",
+    action: "클라이언트가 송금 요청에 타임스탬프 71을 붙여 현재 주 노드 R0에 보낸다.",
     client: "Alice → Bob · 10 · 아직 확정된 결과 없음",
-    condition: "복제본 4대 중 임의로 잘못 동작할 수 있는 복제본은 최대 1대입니다.",
+    condition: "복제본 4대 중 임의로 잘못 동작할 수 있는 복제본은 최대 1대다.",
     replicas: { r0: "view 0의 주 노드 · 요청 수신", r1: "대기", r2: "대기", r3: "응답 지연" },
     changed: ["r0"],
   },
   {
-    action: "R0가 요청을 view 0의 sequence 42에 배정하고 요청 해시 dA를 함께 보냅니다.",
+    action: "R0가 뷰 0의 42번에 요청을 놓고 요청 해시 dA도 함께 보낸다.",
     client: "REQUEST(Alice→Bob 10, t=71)",
-    condition: "백업은 서명·view·sequence·해시·watermark와 같은 자리에 다른 값이 없음을 확인합니다.",
+    condition: "백업은 서명과 뷰, 순번과 해시, 워터마크가 정한 범위를 확인한다. 같은 자리에 이미 다른 값이 있는지도 살핀다.",
     replicas: { r0: "PRE-PREPARE (0, 42, dA)", r1: "제안 승인", r2: "제안 승인", r3: "메시지 미도착" },
     changed: ["r0", "r1", "r2"],
   },
   {
-    action: "R1과 R2가 같은 (view, sequence, digest)를 봤다고 서로 알립니다.",
+    action: "R1과 R2가 같은 뷰(view)와 순번(sequence), 요약값(digest)을 봤다고 서로 알린다.",
     client: "아직 기다리는 중",
-    condition: "n=4, f=1에서는 PRE-PREPARE와 서로 다른 백업의 PREPARE 2개가 모이면 prepared입니다.",
+    condition: "n=4, f=1에서는 PRE-PREPARE와 서로 다른 백업의 PREPARE 2개를 확인하면 prepared가 된다.",
     replicas: { r0: "R1·R2 PREPARE 확인 → prepared", r1: "R1·R2 PREPARE 확인 → prepared", r2: "R1·R2 PREPARE 확인 → prepared", r3: "응답 지연" },
     changed: ["r0", "r1", "r2"],
   },
   {
-    action: "prepared 상태가 된 R0·R1·R2가 COMMIT을 보내고 같은 증거 3개를 모읍니다.",
+    action: "준비를 마친 R0·R1·R2가 COMMIT을 보내고 같은 제안에 대한 증거 3개를 모은다.",
     client: "아직 기다리는 중",
-    condition: "로컬 prepared와 서로 다른 복제본의 COMMIT 2f+1개가 함께 있어야 committed-local입니다.",
+    condition: "해당 복제본이 prepared에 이르고 서로 다른 복제본의 COMMIT 2f+1개까지 갖춰야 committed-local이 된다.",
     replicas: { r0: "COMMIT 3개 → committed-local", r1: "COMMIT 3개 → committed-local", r2: "COMMIT 3개 → committed-local", r3: "응답 지연" },
     changed: ["r0", "r1", "r2"],
   },
   {
-    action: "각 복제본은 41번까지 실행한 뒤에야 42번 송금을 상태 기계에 적용합니다.",
+    action: "각 복제본은 41번까지 실행한 다음에야 42번 송금을 상태 머신에 적용한다.",
     client: "아직 일치하는 실행 결과를 모으는 중",
-    condition: "메시지가 도착한 순서와 애플리케이션이 실행하는 순서는 다를 수 있습니다.",
+    condition: "메시지가 먼저 도착했다고 응용 프로그램이 먼저 실행하는 것은 아니다.",
     replicas: { r0: "sequence 42 실행 · Bob +10", r1: "sequence 42 실행 · Bob +10", r2: "sequence 42 실행 · Bob +10", r3: "아직 따라잡는 중" },
     changed: ["r0", "r1", "r2"],
   },
   {
-    action: "클라이언트는 같은 타임스탬프와 결과를 담은 서로 다른 응답 2개를 받은 뒤 성공으로 판단합니다.",
+    action: "클라이언트는 같은 타임스탬프와 결과를 담은 응답 2개를 서로 다른 복제본에서 받고 성공으로 판단한다.",
     client: "R0·R1의 같은 결과 2개 = f+1 · 요청 완료",
-    condition: "복제본의 committed-local과 클라이언트가 받아들이는 결과는 서로 다른 판정입니다.",
+    condition: "복제본 하나가 committed-local에 이른 때와 클라이언트가 결과를 받아들이는 때는 판정 기준이 다르다.",
     replicas: { r0: "REPLY(t=71, result=성공)", r1: "REPLY(t=71, result=성공)", r2: "REPLY(t=71, result=성공)", r3: "늦게 복구 가능" },
     changed: ["r0", "r1", "r2"],
   },
@@ -64,34 +64,34 @@ const RECOVERY_LABELS = ["주 노드 정지", "변경 요청", "새 view 구성"
 
 const RECOVERY_STATES = [
   {
-    title: "R0가 sequence 42를 제안한 뒤 멈췄습니다",
-    evidence: "R1·R2에는 (view 0, sequence 42, dA)의 prepared certificate가 남아 있습니다.",
-    decision: "실행하지 못한 복제본도 증거를 버리지 않습니다.",
+    title: "R0가 42번을 제안한 뒤 멈췄다",
+    evidence: "R1과 R2에는 뷰 0, 순번 42, 요약값 dA로 준비를 마쳤다는 인증서가 남아 있다.",
+    decision: "아직 실행하지 못한 복제본도 증거를 보존한다.",
   },
   {
-    title: "타이머가 만료된 복제본들이 view 1로 이동합니다",
-    evidence: "R1은 자기 것을 포함해 유효한 VIEW-CHANGE 3개를 모읍니다.",
-    decision: "view 1의 주 노드는 R1입니다. 타임아웃 하나만으로 이전 증거를 덮어쓰지 않습니다.",
+    title: "기다리던 복제본들이 뷰 1로 이동한다",
+    evidence: "대기 시간이 지나면 R1은 자기 것을 포함해 유효한 VIEW-CHANGE 3개를 모은다.",
+    decision: "뷰 1에서는 R1이 주 노드다. 대기 시간이 한 번 지났다고 기존 증거를 덮어쓰지 않는다.",
   },
   {
-    title: "R1이 각 sequence의 다음 값을 계산합니다",
-    evidence: "42번에는 V에 포함된 가장 높은 view의 prepared 값 dA를, 빈 43번에는 null 요청을 넣습니다.",
-    decision: "백업도 같은 V에서 O를 다시 계산해 NEW-VIEW를 검증합니다.",
+    title: "R1이 순번마다 넣을 값을 구한다",
+    evidence: "42번에는 V에 담긴 증거 중 가장 높은 뷰에서 준비를 마친 값 dA를 넣는다. 빈 43번은 null 요청으로 채운다.",
+    decision: "백업도 같은 V에서 O를 다시 계산해 NEW-VIEW를 검증한다.",
   },
   {
-    title: "복제본들이 view 1에서 같은 값을 다시 확인합니다",
-    evidence: "42번 dA와 43번 null이 새 PRE-PREPARE가 되어 PREPARE·COMMIT을 다시 거칩니다.",
-    decision: "이미 실행한 클라이언트 요청은 마지막 타임스탬프와 응답 기록으로 중복 실행하지 않습니다.",
+    title: "복제본들이 뷰 1에서 같은 값을 다시 확인한다",
+    evidence: "42번 dA와 43번 null을 새 PRE-PREPARE로 제안한 뒤 PREPARE와 COMMIT을 다시 거친다.",
+    decision: "마지막 타임스탬프와 응답 기록을 확인하므로 이미 실행한 클라이언트 요청은 되풀이하지 않는다.",
   },
   {
-    title: "sequence 100의 상태 해시 3개가 일치합니다",
-    evidence: "CHECKPOINT(100, stateDigest)를 서로 다른 복제본 3대에서 받으면 stable checkpoint가 됩니다.",
-    decision: "low watermark를 100으로 올리고 100 이하의 프로토콜 기록을 지울 수 있습니다.",
+    title: "100번의 상태 해시 3개가 일치한다",
+    evidence: "서로 다른 복제본 3대에서 같은 CHECKPOINT(100, stateDigest)를 받으면 안정된 체크포인트가 된다.",
+    decision: "낮은 워터마크(low watermark)를 100으로 올리고 100번 이하의 프로토콜 기록을 정리할 수 있다.",
   },
   {
-    title: "뒤처진 R3가 인증된 상태에서 다시 시작합니다",
-    evidence: "R3는 체크포인트 서명자에게 상태를 받고 해시를 확인한 뒤 100 이후 요청을 재생합니다.",
-    decision: "로컬 스냅샷 하나만 믿고 복구 완료로 판단하지 않습니다.",
+    title: "뒤처진 R3가 인증된 상태를 받아 다시 시작한다",
+    evidence: "R3는 체크포인트 서명자에게 상태를 받아 해시를 확인한 뒤 100번 이후의 요청을 재생한다.",
+    decision: "한 복제본이 저장해 둔 사본 하나만 믿고 복구를 마쳤다고 판단하지 않는다.",
   },
 ] as const;
 
@@ -114,8 +114,8 @@ export function PbftNormalViz() {
     <VizFrame
       eyebrow="PBFT 정상 경로 · n=4, f=1"
       title="송금 한 건이 제안에서 클라이언트 확인까지 가는 과정"
-      description="같은 요청이 어느 순번에 놓였는지, 복제본은 언제 실행할 수 있는지, 클라이언트는 언제 성공으로 받아들이는지를 나눠 봅니다."
-      note="설명용 사례입니다. 성능 수치가 아니라 OSDI 1999 §4의 판정 조건을 4개 복제본에 대입한 결과입니다."
+      description="요청을 몇 번째 자리에 놓았는지, 복제본이 언제 실행할 수 있는지, 클라이언트가 언제 성공으로 받아들이는지 차례로 살핀다."
+      note="OSDI 1999 §4의 판정 조건을 복제본 4대에 적용한 설명용 사례다. 성능을 측정한 결과와는 무관하다."
       documentFlow
       canvasClassName="p-2.5 sm:p-5"
     >
@@ -147,38 +147,38 @@ const PREDICATE_LABELS = ["제안 확인", "PREPARE 계산", "COMMIT 전송", "C
 const PREDICATE_STATES = [
   {
     code: "has_request(m) && has_preprepare(m, view, sequence)",
-    question: "요청 본문과 주 노드의 제안이 같은 자리입니까?",
+    question: "요청 본문과 주 노드의 제안이 같은 자리를 가리킬까?",
     evidence: ["요청 m", "PRE-PREPARE(0, 42, dA)", "D(m) = dA"],
     count: "개수를 세기 전 단계",
-    result: "서명·view·sequence·digest·watermark가 맞으므로 제안을 로그에 넣습니다.",
+    result: "서명과 뷰, 순번과 요약값, 워터마크 조건이 맞아 제안을 로그에 넣는다.",
   },
   {
     code: "distinct_matching_prepares(view, sequence, digest) >= 2 * f",
-    question: "서로 다른 백업이 같은 제안을 보았습니까?",
+    question: "서로 다른 백업이 같은 제안을 봤을까?",
     evidence: ["R1: PREPARE(0, 42, dA)", "R2: PREPARE(0, 42, dA)"],
     count: "2개 ≥ 2f = 2개",
-    result: "요청·PRE-PREPARE와 이 두 표가 함께 있으므로 prepared입니다.",
+    result: "요청과 PRE-PREPARE에 이 두 표까지 모였으므로 prepared가 된다.",
   },
   {
     code: "if prepared(m, view, sequence): send_commit(view, sequence, digest)",
-    question: "이 복제본이 COMMIT을 보낼 자격을 얻었습니까?",
+    question: "이 복제본은 이제 COMMIT을 보내도 될까?",
     evidence: ["로컬 prepared = 참", "아직 실행하지 않음"],
     count: "조건 통과",
-    result: "COMMIT을 보냅니다. COMMIT 전송 자체는 실행이나 사용자 성공이 아닙니다.",
+    result: "COMMIT을 보낸다. 보냈다는 사실만으로 요청을 실행했거나 사용자가 성공을 확인한 것은 아니다.",
   },
   {
     code: "prepared(...) && distinct_matching_commits(...) >= 2 * f + 1",
-    question: "같은 증거가 다음 view에도 남을 만큼 퍼졌습니까?",
+    question: "다음 뷰에도 증거가 남을 만큼 퍼졌을까?",
     evidence: ["로컬 prepared", "R0·R1·R2의 COMMIT"],
     count: "3개 ≥ 2f+1 = 3개",
-    result: "committed-local입니다. COMMIT 세 개만 있고 로컬 prepared가 없으면 실패입니다.",
+    result: "committed-local에 이른다. COMMIT 세 개를 모아도 이 복제본이 prepared에 이르지 못했다면 판정은 실패다.",
   },
   {
     code: "execute_after_all_lower_sequences(sequence)",
-    question: "지금 sequence 42를 상태 기계에 적용해도 됩니까?",
+    question: "42번 요청을 지금 상태 머신에 적용해도 될까?",
     evidence: ["committed-local(42)", "sequence 0…41 실행 완료"],
     count: "두 조건 모두 통과",
-    result: "42번 요청을 실행하고 결과를 클라이언트에게 보냅니다.",
+    result: "42번 요청을 실행한 뒤 클라이언트에게 결과를 보낸다.",
   },
 ] as const;
 
@@ -193,9 +193,9 @@ export function PbftPredicateViz() {
   return (
     <VizFrame
       eyebrow="OSDI 1999 §4.2 · 판정 의사코드"
-      title="코드는 표를 세기 전에 무엇을 함께 확인하는지부터 말합니다"
-      description="한 줄씩 실행하면서 현재 질문, 실제 증거, n=4·f=1의 계산과 판정 결과를 같은 화면에서 연결합니다."
-      note="같은 발신자의 중복 메시지는 한 번만 셉니다. 모든 PREPARE와 COMMIT은 같은 view·sequence·digest를 가리켜야 합니다."
+      title="표를 세기 전에 무엇을 함께 확인할까?"
+      description="의사코드를 한 줄씩 실행하며 지금의 질문과 실제 증거, n=4와 f=1일 때의 계산 결과와 판정을 한 화면에서 비교한다."
+      note="같은 발신자가 보낸 중복 메시지는 한 번만 센다. 모든 PREPARE와 COMMIT은 같은 뷰와 순번, 요약값을 가리켜야 한다."
       documentFlow
       canvasClassName="p-2.5 sm:p-5"
     >
@@ -240,9 +240,9 @@ export function PbftRecoveryViz() {
   return (
     <VizFrame
       eyebrow="PBFT 복구 경로 · OSDI 1999 단순화 절차"
-      title="주 노드가 멈춰도 준비된 값은 다음 view로 넘어갑니다"
-      description="뷰 변경, 빈 순번 채우기, 안정 체크포인트와 뒤처진 복제본의 상태 복구를 한 흐름으로 연결합니다."
-      note="2002년 확장판은 P·Q 집합과 VIEW-CHANGE-ACK를 추가합니다. 이 그림은 1999년 OSDI 논문 §4.3–4.4의 단순화된 절차만 설명합니다."
+      title="주 노드가 멈춰도 준비를 마친 값은 다음 뷰로 넘어간다"
+      description="뷰가 바뀐 뒤 빈 순번을 채우고 안정된 체크포인트를 정한다. 뒤처진 복제본은 그 지점부터 상태를 복구한다."
+      note="2002년 확장판에서는 P·Q 집합과 VIEW-CHANGE-ACK를 추가했다. 그림에는 1999년 OSDI 논문 §4.3–4.4에서 단순화한 절차만 담았다."
       documentFlow
       canvasClassName="p-2.5 sm:p-5"
     >

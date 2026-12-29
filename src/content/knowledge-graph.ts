@@ -9165,7 +9165,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Distributed process·message·execution model",
     definition:
-      "Local state를 가진 process, process 사이를 이동하는 message, state transition을 만드는 event와 그 순서인 execution으로 분산 계산을 표현하는 최소 모델입니다. 실제 server·container·thread와 이론 process가 반드시 일대일인 것은 아닙니다.",
+      "각자의 상태를 가진 프로세스와 그 사이를 오가는 메시지, 상태를 바꾸는 사건과 실제 사건 순서인 실행으로 분산 계산을 표현하는 최소 모델이다. 이론의 프로세스가 실제 서버나 컨테이너, 스레드와 반드시 일대일로 대응하지는 않는다.",
     canonicalHref: "/cs/blockchain/distributed-systems#overview",
   },
   "distributed-timing-model": {
@@ -9174,7 +9174,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Distributed timing model",
     definition:
-      "Process step과 message delay의 upper bound가 항상 알려졌는지, 존재하지 않는지, unknown 값 또는 unknown GST 뒤에만 성립하는지 구분하는 protocol 전제입니다. Timeout 자체는 crash의 증명이 아닙니다.",
+      "프로세스의 처리 시간과 메시지 지연의 상한을 늘 아는지, 상한이 없는지, 값이 알려지지 않았거나 모르는 시각(GST) 뒤에만 성립하는지에 관한 전제다. 대기 시간이 지났다는 사실만으로는 중단을 증명할 수 없다.",
     canonicalHref: "/cs/blockchain/distributed-systems#overview",
   },
   "distributed-failure-model": {
@@ -9183,7 +9183,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Crash·omission·Byzantine failure model",
     definition:
-      "Process가 멈추는 crash, 일부 send·receive가 빠지는 omission, equivocation을 포함해 임의 행동하는 Byzantine fault를 구분해 adversary의 능력과 protocol 보장 범위를 고정하는 모델입니다.",
+      "프로세스가 멈추는 중단과 일부 송수신이 빠지는 누락, 상대마다 다른 값을 보내는 등 임의 행동을 허용하는 비잔틴 장애를 구분한다. 이를 통해 장애를 일으키는 쪽이 할 수 있는 일과 프로토콜의 보장 범위를 정한다.",
     canonicalHref: "/cs/blockchain/distributed-systems#overview",
   },
   "consensus-safety-liveness": {
@@ -9192,7 +9192,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Consensus safety·liveness",
     definition:
-      "Safety는 서로 모순된 결정 같은 나쁜 일이 한 번도 생기지 않는 성질이고, liveness는 정해진 timing·fault 조건에서 non-faulty process가 결국 결정하는 성질입니다. 평균 latency 하나로 둘을 대신 평가할 수 없습니다.",
+      "안전성은 서로 모순되는 결정처럼 피해야 할 일이 한 번도 생기지 않는 성질이다. 진행성은 정해진 시간과 장애 조건에서 정상 프로세스가 결국 결정하는 성질이다. 평균 지연 시간만으로는 둘을 평가할 수 없다.",
     canonicalHref: "/cs/blockchain/distributed-systems#overview",
   },
   "flp-bivalence-impossibility": {
@@ -9201,7 +9201,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "FLP bivalence impossibility",
     definition:
-      "완전 비동기 deterministic binary consensus에서 process 하나가 crash 가능하면, agreement·validity를 지키면서도 termination하지 않는 admissible execution이 존재한다는 정리입니다. 모든 실제 실행이 실패하거나 합의 자체가 불가능하다는 뜻은 아닙니다.",
+      "완전 비동기 환경에서 두 값 중 하나를 결정하는 결정적 합의를 생각하자. 프로세스 하나가 멈출 수 있다면 일치와 유효성을 지키면서도 끝나지 않는 허용 실행이 존재한다는 정리다. 모든 실제 실행이 실패하거나 합의 자체가 불가능하다는 결론은 아니다.",
     canonicalHref: "/cs/blockchain/distributed-systems#flp",
   },
   "cap-partition-execution-tradeoff": {
@@ -9210,7 +9210,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CAP partition-execution trade-off",
     definition:
-      "Replica 집합 사이 메시지가 손실되는 partition execution에서 linearizability와 모든 non-failing node 요청의 eventual response를 동시에 보장할 수 없다는 결과입니다. 정상 구간 latency나 제품 전체를 CP·AP 하나로 고정 분류하는 정리가 아닙니다.",
+      "복제본 집합 사이에서 메시지가 계속 사라지는 분할 실행에서는 선형화 가능성과 모든 정상 노드가 받은 요청에 결국 응답한다는 약속을 함께 보장할 수 없다. 평소의 지연 시간이나 제품 전체를 CP와 AP 중 하나로 고정해 분류하는 정리는 아니다.",
     canonicalHref: "/cs/blockchain/distributed-systems#cap",
   },
   "partial-synchrony-gst": {
@@ -9219,7 +9219,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Partial synchrony·GST",
     definition:
-      "Message·process bound가 존재하지만 protocol이 값을 모르거나, 알려진 bound가 unknown Global Stabilization Time 이후에만 성립하는 timing model입니다. Safety는 GST 전에도 지키고 liveness는 GST 뒤 조건부로 증명하는 데 사용됩니다.",
+      "메시지 지연과 처리 시간에 상한이 있어도 프로토콜이 그 값을 모르거나 이미 아는 상한이 알 수 없는 안정화 시각(GST) 이후에만 성립하는 시간 모델이다. GST 전에도 안전성을 지키고 GST 뒤에는 조건부로 진행성을 증명하는 데 쓴다.",
     canonicalHref: "/cs/blockchain/distributed-systems#consensus-class",
   },
   "consensus-assumption-escape-hatch": {
@@ -9228,7 +9228,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Consensus assumption escape hatch",
     definition:
-      "FLP 같은 불가능성 결과의 model을 숨겨서 무시하지 않고 partial synchrony·randomization·failure detector 또는 약한 문제 정의 중 어떤 추가 가정으로 진행 가능성을 얻었는지 선언하는 설계 규칙입니다.",
+      "FLP 같은 불가능성 정리에서 어떤 모델을 가정하는지 밝힌다. 부분 동기나 무작위성, 실패 감지기, 더 약한 문제 정의 중 무엇을 더해 합의를 진행할 수 있는지 명시하는 설계 규칙이다.",
     canonicalHref: "/cs/blockchain/distributed-systems#consensus-class",
   },
   "weak-stationary-forecast-representation": {
@@ -9585,7 +9585,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "SMR deterministic transition",
     definition:
-      "같은 initial state와 같은 total-ordered command prefix를 deterministic transition에 적용해 replica가 같은 state와 result를 만들게 하는 fault-tolerant service 구성법입니다. Log agreement만으로 non-deterministic input이 사라지지는 않습니다.",
+      "같은 초기 상태에서 같은 차례로 정해진 로그 앞부분을 결정적 상태 전이 규칙에 따라 적용한다. 각 복제본이 같은 상태와 결과를 만들어 장애를 견디는 서비스를 구성한다. 로그에 합의한다고 해서 매번 달라질 수 있는 입력이 저절로 사라지지는 않는다.",
     canonicalHref: "/cs/blockchain/smr-theory#overview",
   },
   "total-order-broadcast-contract": {
@@ -9594,7 +9594,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Total-order broadcast contract",
     definition:
-      "Agreement·total order·integrity와 조건부 validity를 통해 correct process가 같은 message를 같은 상대 순서로 deliver하게 하는 계약입니다. Network arrival과 protocol delivery는 다릅니다.",
+      "일치와 전체 순서, 무결성과 조건부 유효성을 지켜 정상 프로세스가 같은 메시지를 같은 상대 순서로 전달하게 하는 약속이다. 네트워크를 거쳐 도착하는 순서와 프로토콜의 전달 순서는 다르다.",
     canonicalHref: "/cs/blockchain/smr-theory#total-order",
   },
   "replicated-log-commit-apply": {
@@ -9603,7 +9603,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Replicated-log append·commit·apply",
     definition:
-      "Entry를 local durable log에 append한 상태, quorum evidence로 committed prefix가 된 상태, deterministic state machine에 apply한 상태와 client reply를 서로 다른 transition으로 추적하는 계약입니다.",
+      "자기 저장소의 복구 가능한 로그에 항목을 추가한 단계, 정족수의 증거를 모아 로그 앞부분에 확정한 단계, 결정적 상태 머신에 적용한 단계, 클라이언트에 답한 단계를 따로 추적한다.",
     canonicalHref: "/cs/blockchain/smr-theory#log-replication",
   },
   "crash-majority-quorum": {
@@ -9612,7 +9612,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Crash-fault majority quorum",
     definition:
-      "고정된 n개 voting replica에서 floor(n/2)+1개를 quorum으로 사용해 서로 다른 두 quorum이 반드시 겹치게 하고 n=2f+1이면 f개 crash 뒤에도 한 quorum을 남기는 구성입니다.",
+      "투표하는 복제본 n개를 고정하고 정족수를 floor(n/2)+1개로 정하면 서로 다른 두 정족수가 반드시 겹친다. n=2f+1이면 f개가 멈춰도 정족수 한 묶음이 남는다.",
     canonicalHref: "/cs/blockchain/smr-theory#log-replication",
   },
   "raft-term-log-safety": {
@@ -9621,7 +9621,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Raft term·log safety",
     definition:
-      "Term으로 leader epoch를 구분하고 prevLogTerm·prevLogIndex consistency check, election restriction, current-term commit rule을 결합해 committed log prefix가 다음 leader에서도 보존되게 하는 규칙입니다.",
+      "임기(term)로 리더의 활동 시기를 구분한다. 직전 항목의 임기(prevLogTerm)와 번호(prevLogIndex)를 맞춰 보고 선거 제한과 현재 임기의 확정 규칙을 함께 적용해 다음 리더도 확정된 로그 앞부분을 보존하게 한다.",
     canonicalHref: "/cs/blockchain/smr-theory#log-replication",
   },
   "paxos-promise-chosen-invariant": {
@@ -9630,7 +9630,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Paxos promise·chosen-value invariant",
     definition:
-      "Acceptor promise가 낮은 proposal을 거절하고 새 Prepare quorum이 가장 높은 accepted proposal의 value를 이어받아, 한 slot에서 value 하나가 chosen될 수 있는 agreement invariant를 지키는 규칙입니다.",
+      "수락자는 약속한 번호보다 낮은 제안을 거절한다. 새 제안자는 준비 요청에 응답한 정족수가 수락한 제안 가운데 번호가 가장 큰 제안의 값을 이어받는다. 이렇게 하면 한 자리에 한 값만 선택된다는 일치 조건을 유지할 수 있다.",
     canonicalHref: "/cs/blockchain/smr-theory#paxos",
   },
   "smr-client-effect-boundary": {
@@ -9639,7 +9639,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "SMR client retry·external-effect boundary",
     definition:
-      "Committed command reply가 손실돼 client가 retry할 때 stable request ID로 같은 result를 반환하고, replicated log 밖 external side effect는 idempotency key·outbox·receipt·reconciliation로 별도 제어하는 경계입니다.",
+      "명령을 확정한 뒤 응답을 잃어 클라이언트가 재시도하면 같은 요청 식별자로 같은 결과를 돌려준다. 복제 로그 밖에 미치는 효과는 멱등 키와 아웃박스, 처리 증거와 결과 대조로 따로 관리한다.",
     canonicalHref: "/cs/blockchain/smr-theory#overview",
   },
   "permissionless-sybil-resource-weight": {
@@ -9720,7 +9720,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT authenticated equivocation",
     definition:
-      "Signature가 message bytes와 signer를 묶어도 signer가 recipient별 conflicting value를 보낼 수 있으며, 두 valid signature를 위반 evidence로 남길 뿐 정직함 자체를 보장하지 않는 Byzantine communication 경계입니다.",
+      "서명자는 메시지의 바이트에 서명해도 상대마다 모순되는 값을 보낼 수 있다. 유효한 서명 두 개를 위반의 증거로 남길 수 있을 뿐, 서명자가 정직하다고 보장할 수 없는 이유다.",
     canonicalHref: "/cs/blockchain/bft-theory#byzantine-model",
   },
   "bft-quorum-certificate": {
@@ -9729,7 +9729,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT quorum certificate",
     definition:
-      "같은 instance·phase·view·height·value digest에 대한 distinct valid signer 또는 voting weight를 모아 protocol state transition의 근거로 쓰는 typed evidence입니다.",
+      "같은 합의의 같은 단계와 차수, 높이, 후보 요약값에 대해 서로 다른 유효 서명자나 표의 무게를 모은다. 이렇게 형식을 정해 모은 증거를 바탕으로 프로토콜이 상태를 바꾼다.",
     canonicalHref: "/cs/blockchain/bft-theory#overview",
   },
   "bft-honest-quorum-intersection": {
@@ -9738,7 +9738,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT honest quorum intersection",
     definition:
-      "Equal-weight n=3f+1, q=2f+1에서 두 quorum의 최소 교집합 f+1이 fault bound f보다 커 honest signer를 적어도 한 명 포함하게 하는 safety 산술입니다.",
+      "표의 무게가 같고 n=3f+1, q=2f+1이면 두 정족수에 최소 f+1명이 겹친다. 장애 상한 f보다 많으므로 적어도 한 명은 정직한 서명자다.",
     canonicalHref: "/cs/blockchain/bft-theory#faulty-threshold",
   },
   "bft-lock-certificate-safety": {
@@ -9747,7 +9747,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT lock·certificate safety",
     definition:
-      "Honest replica가 protocol의 phase certificate에 따라 lock을 갱신하고 unsafe conflicting vote를 거절해 quorum의 honest overlap을 conflicting commit 방지로 연결하는 규칙입니다.",
+      "정직한 복제본이 단계별 인증서를 보고 잠금을 갱신한다. 안전하지 않은 모순된 표를 거절해야 정직한 공통 서명자 덕분에 충돌하는 확정을 막을 수 있다.",
     canonicalHref: "/cs/blockchain/bft-theory#safety-liveness",
   },
   "bft-view-change-evidence": {
@@ -9756,7 +9756,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT view-change evidence handoff",
     definition:
-      "Timeout 뒤 높은 view로 이동할 때 quorum의 strongest safe certificate·lock evidence를 새 leader에게 넘겨 stale·conflicting proposal이 safety state를 지우지 못하게 하는 전환 계약입니다.",
+      "대기 시간이 끝나고 더 높은 차수로 옮길 때 정족수에서 모은 가장 강한 안전 인증서와 잠금 증거를 새 대표에게 넘긴다. 오래됐거나 서로 충돌하는 제안으로 안전에 필요한 상태를 지우지 못하게 하는 규칙이다.",
     canonicalHref: "/cs/blockchain/bft-theory#safety-liveness",
   },
   "bft-partial-synchrony-progress": {
@@ -9765,7 +9765,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT partial-synchrony progress",
     definition:
-      "GST 전에는 halt를 허용하면서 safety를 유지하고, GST 뒤 bounded delay와 honest leader·pacemaker 조건에서 certificate와 commit이 전진하도록 하는 조건부 liveness 계약입니다.",
+      "GST 전에는 멈추더라도 안전성을 지킨다. GST 뒤에는 지연이 상한 안에 있고 리더가 정직하며 차수를 진행하는 페이스메이커가 제 역할을 할 때 인증서를 모으고 결정을 확정할 수 있어야 한다.",
     canonicalHref: "/cs/blockchain/bft-theory#byzantine-model",
   },
   "bft-weight-membership-snapshot": {
@@ -9774,7 +9774,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT weight·membership snapshot",
     definition:
-      "Certificate가 사용한 membership·voting weight·fault bound·threshold와 epoch/version을 고정해 signer count와 stake weight, membership update와 rounding을 혼동하지 않게 하는 receipt입니다.",
+      "인증서에 쓴 명단과 표의 무게, 장애 상한, 동의 기준과 시기 및 버전을 함께 남긴 기록이다. 서명자 수와 지분의 무게를 구별하고 명단 변경과 반올림 규칙을 혼동하지 않도록 한다.",
     canonicalHref: "/cs/blockchain/bft-theory#faulty-threshold",
   },
   "bft-failure-injection-release-gate": {
@@ -9783,7 +9783,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT failure-injection release gate",
     definition:
-      "같은 binary·config·membership·seed·schedule에서 equivocation·omission·delay·partition·timeout race·restart·stale replay를 주입하고 conflicting committed digest 0건과 GST 뒤 recovery를 분리 평가하는 채택 계약입니다.",
+      "같은 실행 파일과 설정, 명단, 난수 초깃값과 순서로 모순된 메시지, 누락, 지연, 분할, 대기 시간 만료의 경합, 재시작과 오래된 메시지의 재전달을 시험한다. 확정한 요약값에 충돌이 0건인지와 GST 뒤 회복 결과를 나눠 평가한다.",
     canonicalHref: "/cs/blockchain/bft-theory#safety-liveness",
   },
   "libp2p-connection-upgrade-pipeline": {
@@ -15469,7 +15469,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Tendermint height · round · step machine",
     definition:
-      "Block 위치인 height마다 proposer를 바꾸는 round를 반복하고 Propose·Prevote·Precommit·Commit step이 기다리는 typed evidence와 timeout transition을 정하는 역사적 Tendermint consensus state machine입니다.",
+      "초기 Tendermint의 합의 상태 머신은 블록의 자리인 높이마다 제안자를 바꾸며 라운드를 반복한다. 제안과 1차 투표, 2차 투표와 확정 단계에서 각각 어떤 증거를 기다리고 시간 초과 뒤 어디로 넘어갈지 정한다.",
     canonicalHref: "/cs/blockchain/tendermint-bft#overview",
   },
   "tendermint-weighted-precommit-threshold": {
@@ -15478,7 +15478,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Tendermint weighted +2/3 precommit threshold",
     definition:
-      "Historical validator snapshot에서 같은 chain·height·round·BlockID의 distinct valid precommit power W를 더해 3W>2T인지 정수로 검사하며 key count·현재 epoch·반올림 2/3와 구분하는 commit 판정입니다.",
+      "해당 높이의 검증자 명부에서 같은 체인과 높이, 라운드, 블록 ID에 유효한 2차 투표를 한 검증자들의 투표권 W를 중복 없이 더한다. 정수로 3W>2T를 확인해 확정 여부를 정한다. 키 개수나 현재 시기의 명부, 2/3를 반올림한 값을 쓰지 않는다.",
     canonicalHref: "/cs/blockchain/tendermint-bft#protocol",
   },
   "tendermint-pol-lock-transition": {
@@ -15487,7 +15487,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Tendermint PoLC · higher-round lock transition",
     definition:
-      "Block에 대한 +2/3 prevote proof인 PoLC를 본 round에 lock·precommit하고, stale proposal이나 timeout만으로 lock을 지우지 않으며 더 높은 round의 정당한 PoLC가 있을 때만 다른 block으로 relock하는 안전 규칙입니다.",
+      "한 블록에 1차 투표가 2/3를 넘긴 증거(PoLC)를 확인한 라운드에서 그 블록에 잠기고 2차 투표를 한다. 오래된 제안이나 시간 초과만으로 잠금을 지우지 않는다. 더 높은 라운드의 유효한 PoLC가 있어야 다른 블록에 다시 잠길 수 있다.",
     canonicalHref: "/cs/blockchain/tendermint-bft#locking",
   },
   "tendermint-gst-timeout-progress": {
@@ -15496,7 +15496,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Tendermint GST · timeout progress envelope",
     definition:
-      "GST 전 여러 timeout·round change와 halt를 허용하면서 lock safety를 유지하고, GST 뒤 bounded delay·valid proposal·2/3 초과 honest online power와 적절한 proposer 아래 commit이 전진하는 조건부 liveness 범위입니다.",
+      "GST 전에는 타임아웃과 라운드 변경이 이어지거나 합의가 멈출 수 있지만 잠금은 지켜야 한다. GST 뒤에 지연 상한이 생기고 정직한 온라인 검증자의 투표권이 2/3를 넘으면 적절한 제안자가 유효한 제안을 내놓을 때 합의가 진행될 수 있다.",
     canonicalHref: "/cs/blockchain/tendermint-bft#comparison",
   },
   "worker-boot-readiness-gate": {
@@ -16103,7 +16103,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum MPT canonical update · root",
     definition:
-      "Secure-key nibble path에 leaf를 insert/update/delete하고 branch·extension·leaf를 canonical하게 split/compress한 뒤 RLP bytes의 inline/hash child references를 bottom-up 재계산해 deterministic root를 얻는 상태 commitment 절차입니다.",
+      "키의 해시에서 얻은 니블 경로로 잎을 넣고 바꾸고 지운다. 규칙에 맞춰 분기와 연장, 잎을 나누거나 묶은 뒤 하위 노드의 RLP를 직접 넣거나 해시로 가리킨다. 아래에서부터 다시 계산하면 같은 상태에서 같은 루트를 얻는다.",
     canonicalHref: "/cs/blockchain/merkle-patricia-trie#root-proof",
   },
   "ethereum-mpt-encoding-proof-release-gate": {
@@ -16112,7 +16112,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum MPT encoding · proof 검증 경계",
     definition:
-      "Odd/even hex-prefix, branch value, inline/hash 32-byte 경계, canonical RLP, wrong path/value/root와 valid absence를 구분해 trusted root에서 proof를 검증하는 절차입니다.",
+      "신뢰한 루트부터 경로 길이의 홀짝과 표지, 분기의 값, 32바이트 참조 경계와 RLP 표현을 확인한다. 경로나 값, 루트가 잘못된 경우와 유효한 부재 증명을 구별한다.",
     canonicalHref: "/cs/blockchain/merkle-patricia-trie#proof-failures",
   },
   "elgamal-randomized-group-encryption": {
@@ -20407,7 +20407,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "PBFT PRE-PREPARE 승인",
     definition:
-      "주 노드의 제안에 담긴 요청, 서명, view, sequence, digest와 watermark를 검사하고 같은 순번의 충돌 여부를 확인해 복제본 로그에 한 요청만 받아들이는 절차입니다.",
+      "주 노드가 제안한 요청과 서명, 뷰와 순번, 요약값과 워터마크를 검사한다. 같은 순번에 충돌이 없는지 확인한 뒤 복제본 로그에 요청 하나만 받아들인다.",
     canonicalHref: "/cs/blockchain/pbft-deep#normal-case",
   },
   "pbft-prepared-commit-local-lifecycle": {
@@ -20416,7 +20416,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "PBFT prepared와 committed-local",
     definition:
-      "요청과 PRE-PREPARE, 서로 다른 백업의 PREPARE 2f개로 prepared를 만듭니다. 그 복제본이 prepared인 상태에서 서로 다른 복제본의 COMMIT 2f+1개를 확인하면 committed-local이 됩니다.",
+      "요청과 PRE-PREPARE, 서로 다른 백업의 PREPARE 2f개가 모이면 prepared가 된다. 이어서 같은 복제본이 서로 다른 복제본의 COMMIT 2f+1개를 확인하면 committed-local에 이른다.",
     canonicalHref: "/cs/blockchain/pbft-deep#normal-case",
   },
   "pbft-client-result-reply-certificate": {
@@ -20425,7 +20425,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "PBFT 클라이언트 결과 확인",
     definition:
-      "클라이언트가 같은 타임스탬프와 실행 결과를 담은 응답을 서로 다른 복제본 f+1곳에서 받아 적어도 하나의 정상 실행 결과가 포함됐음을 확인하는 절차입니다.",
+      "클라이언트가 서로 다른 복제본 f+1곳에서 같은 타임스탬프와 실행 결과를 담은 응답을 받는다. 적어도 하나는 정상 복제본의 실행 결과임을 확인하는 절차다.",
     canonicalHref: "/cs/blockchain/pbft-deep#release",
   },
   "pbft-stable-checkpoint-watermark": {
@@ -20434,7 +20434,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "PBFT 안정 체크포인트와 watermark",
     definition:
-      "같은 sequence와 상태 해시를 담은 CHECKPOINT 2f+1개로 기록을 정리할 기준을 인증합니다. 이 기준은 low/high watermark와 뒤처진 복제본의 상태 복구 출발점이 됩니다.",
+      "순번과 상태 해시가 같은 CHECKPOINT 2f+1개로 기록을 정리할 기준을 인증한다. 이를 바탕으로 낮은 워터마크와 높은 워터마크, 뒤처진 복제본의 복구 출발점을 정한다.",
     canonicalHref: "/cs/blockchain/pbft-deep#view-recovery",
   },
   "hotstuff-safe-node-vote-rule": {
@@ -20443,7 +20443,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff safeNode 투표 규칙",
     definition:
-      "제안이 현재 lock이 지키는 가지를 연장하거나 justify QC가 lockedQC보다 높은 view를 증명할 때만 투표해 충돌하는 낮은 QC의 가지를 막습니다.",
+      "현재 잠긴 가지를 연장하거나 제안의 근거인 QC가 lockedQC보다 높은 뷰를 증명할 때만 투표한다. 이렇게 하면 충돌하는 가지가 낮은 QC로 표를 얻는 일을 막는다.",
     canonicalHref: "/cs/blockchain/hotstuff-deep#qc-chain",
   },
   "hotstuff-three-chain-commit": {
@@ -20452,7 +20452,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff three-chain commit",
     definition:
-      "바로 앞 부모를 가리키는 QC가 세 view에 걸쳐 이어질 때 가장 오래된 블록과 그 조상을 commit하는 규칙입니다.",
+      "세 뷰에 걸쳐 바로 앞 부모를 가리키는 QC가 이어질 때 가장 오래된 블록과 그 조상을 확정하는 규칙이다.",
     canonicalHref: "/cs/blockchain/hotstuff-deep#qc-chain",
   },
   "hotstuff-threshold-qc-collector-boundary": {
@@ -20461,7 +20461,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff QC 수집",
     definition:
-      "주 노드가 같은 위원회, view와 블록을 가리키는 서로 다른 복제본 2f+1곳의 표를 검증해 하나의 QC로 묶습니다. QC는 블록 본문이나 실행 완료 증거와 다릅니다.",
+      "주 노드는 같은 위원회와 뷰, 블록을 가리키는 표를 서로 다른 복제본 2f+1곳에서 받아 검증하고 QC 하나로 묶는다. QC는 블록 본문을 담지 않으며 실행이 끝났다는 증거도 아니다.",
     canonicalHref: "/cs/blockchain/hotstuff-deep#qc-chain",
   },
   "hotstuff-pacemaker-core-separation": {
@@ -20470,7 +20470,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff pacemaker와 안전성 핵심",
     definition:
-      "타임아웃, view 이동과 주 노드 순서를 QC·lock·투표의 안전 상태와 분리합니다. 타이밍이 어긋나도 안전성 정족수를 낮추지 않습니다.",
+      "시간 초과와 뷰 이동, 주 노드의 순서를 정하는 일과 QC와 잠금, 투표로 안전성을 지키는 일을 구분한다. 시간 조절이 어긋나도 안전성을 위한 정족수를 낮추지 않는다.",
     canonicalHref: "/cs/blockchain/hotstuff-deep#pacemaker",
   },
   "hotstuff2-two-phase-double-certificate": {
@@ -20479,7 +20479,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff-2의 두 단계와 이중 인증서",
     definition:
-      "같은 view의 블록 인증서를 두 번째 정족수가 다시 인증합니다. 이중 인증서는 두 단계의 정상 경로와 다음 view의 안전한 즉시 진입을 잇습니다.",
+      "두 번째 정족수가 같은 뷰의 블록 인증서를 다시 인증한다. 이중 인증서가 있으면 정상 경로의 두 단계를 거쳐 다음 뷰를 바로 안전하게 시작할 수 있다.",
     canonicalHref: "/cs/blockchain/hotstuff2#two-phase",
   },
   "hotstuff2-lock-report-wait-boundary": {
@@ -20488,7 +20488,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff-2 잠금 보고와 시간 경계",
     definition:
-      "직전 view의 이중 인증서가 없을 때 각 복제본이 가장 높은 잠금 인증서를 주 노드에게 보냅니다. 주 노드는 GST 뒤 Ppc + Δ를 기다려 모든 정상 보고를 받은 다음 가장 높은 인증서 하나를 고릅니다.",
+      "직전 뷰의 이중 인증서가 없을 때는 각 복제본이 가장 높은 잠금 인증서를 주 노드에게 보낸다. 주 노드는 GST 뒤 Ppc + Δ 동안 기다려 모든 정상 보고를 받은 뒤 가장 높은 인증서 하나를 고른다.",
     canonicalHref: "/cs/blockchain/hotstuff2#view-sync",
   },
   "hotstuff2-responsive-or-delta-view-entry": {
@@ -20497,7 +20497,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff-2 빠른 진입과 대기 진입",
     definition:
-      "직전 view의 이중 인증서가 있으면 기다리지 않고 진행합니다. 이 증거가 없으면 GST 뒤 Ppc + Δ 동안 잠금 보고를 받아 숨은 높은 lock을 찾습니다.",
+      "직전 뷰의 이중 인증서가 있으면 바로 진행한다. 없으면 GST 뒤 Ppc + Δ 동안 잠금 보고를 받아 아직 드러나지 않은 높은 잠금을 찾는다.",
     canonicalHref: "/cs/blockchain/hotstuff2#view-sync",
   },
   "hotstuff2-pacemaker-cost-envelope": {
@@ -20506,7 +20506,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff-2의 전체 진행 비용",
     definition:
-      "정상 view의 두 단계 지연과 장애 주 노드가 이어질 때의 잠금 보고, timeout, pacemaker 통신량과 Ppc + Δ 대기를 분리해 측정합니다.",
+      "정상 뷰에서 두 단계에 걸린 시간을 잰다. 주 노드에게 잇달아 장애가 생겼을 때는 잠금 보고와 시간 초과, 페이스메이커의 통신량과 Ppc + Δ만큼의 대기를 따로 측정한다.",
     canonicalHref: "/cs/blockchain/hotstuff2#release",
   },
   "jolteon-one-lock-two-chain-commit": {
@@ -20515,7 +20515,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Jolteon one-chain lock과 two-chain 커밋",
     definition:
-      "QC를 보면 qchigh를 갱신합니다. 다음 round의 인증 블록이 그 QC의 블록을 직접 이으면 두 인증 블록 가운데 앞 블록과 그 조상을 커밋합니다.",
+      "새로 확인한 가장 높은 QC로 qchigh를 갱신한다. 다음 라운드의 인증 블록이 이 QC가 가리키는 블록을 직접 이으면 앞 블록과 그 조상을 확정한다.",
     canonicalHref: "/cs/blockchain/jolteon-ditto#jolteon-path",
   },
   "jolteon-timeout-highqc-safe-vote": {
@@ -20524,7 +20524,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Jolteon timeout certificate 투표 규칙",
     definition:
-      "장애 round의 timeout 2f+1개에 담긴 qchigh 가운데 가장 높은 QC를 찾습니다. 다음 제안이 그보다 낮은 가지를 잇지 못하도록 round와 QC를 함께 검사합니다.",
+      "장애가 난 라운드의 시간 초과 메시지 2f+1개에 담긴 qchigh 중 가장 높은 QC를 찾는다. 다음 제안이 그보다 낮은 가지를 잇지 않도록 라운드와 QC를 함께 검사한다.",
     canonicalHref: "/cs/blockchain/jolteon-ditto#timeout-path",
   },
   "ditto-state-aware-mvba-fallback": {
@@ -20533,7 +20533,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Ditto 상태 의존 MVBA fallback",
     definition:
-      "같은 view의 timeout 2f+1개 뒤 proof와 더 높은 QC를 교환합니다. 로컬 qchigh보다 낮지 않은 후보만 비동기 MVBA에 넣어 fallback 블록 하나를 결정합니다.",
+      "같은 뷰의 시간 초과 메시지 2f+1개를 모은 뒤 증거와 더 높은 QC를 교환한다. 각 복제본은 자신의 qchigh보다 낮지 않은 후보만 비동기 MVBA에 넘겨 대체 경로의 블록 하나를 결정한다.",
     canonicalHref: "/cs/blockchain/jolteon-ditto#ditto-fallback",
   },
   "ditto-sync-fallback-rejoin-envelope": {
@@ -20542,7 +20542,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Ditto fallback과 정상 경로의 재결합",
     definition:
-      "MVBA가 고른 블록과 조상을 커밋하고 결정 블록의 표를 다시 모읍니다. View와 투표 round를 맞추고 결정 블록이 인증된 뒤 정상 경로로 돌아갑니다.",
+      "MVBA가 결정한 블록과 그 조상을 확정하고 결정 블록의 표를 다시 모은다. 뷰와 투표 라운드를 맞추고 결정한 블록을 인증한 뒤 정상 경로로 돌아간다.",
     canonicalHref: "/cs/blockchain/jolteon-ditto#release",
   },
   "commonware-primitive-trait-composition": {
@@ -21001,7 +21001,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM 256-bit stack-machine step",
     definition:
-      "Program counter의 opcode가 256-bit stack words, frame-local memory와 remaining gas를 읽어 다음 machine state를 결정하는 EVM의 최소 실행 전이입니다.",
+      "명령 위치에서 읽은 명령이 스택의 256비트 값과 호출별 메모리, 남은 가스를 바탕으로 다음 실행 상태를 정한다. EVM이 한 단계에서 하는 일이다.",
     canonicalHref: "/cs/blockchain/evm-fundamentals#machine-step",
   },
   "evm-execution-environment-tuple": {
@@ -21010,7 +21010,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM execution environment tuple",
     definition:
-      "현재 address·origin·caller·value·input·code·block context·call depth·write permission을 묶어 같은 bytecode의 의미를 고정하는 frame 입력입니다.",
+      "현재 주소, 최초 송신자, 직접 호출자, 전달 금액, 입력, 코드, 블록 정보, 호출 깊이와 쓰기 허용 여부가 한 호출에서 같은 바이트 코드의 의미를 정한다.",
     canonicalHref: "/cs/blockchain/evm-fundamentals#machine-step",
   },
   "evm-gas-before-effect-accounting": {
@@ -21019,7 +21019,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM gas-before-effect accounting",
     definition:
-      "Opcode의 base·dynamic·memory 비용을 먼저 판정하고 예산이 모자라면 partial mutation 없이 exceptional halt하여 execution resource를 제한하는 규칙입니다.",
+      "명령의 기본 비용과 실행 조건에 따른 비용, 메모리 비용을 확인한다. 가스가 모자라면 예외로 끝내고 일부 변경만 남지 않도록 해 실행 자원 사용을 제한한다.",
     canonicalHref: "/cs/blockchain/evm-fundamentals#gas-state",
   },
   "evm-journaled-state-revert-boundary": {
@@ -21028,7 +21028,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM journaled-state revert boundary",
     definition:
-      "Frame별 state/substate 변경을 checkpoint 뒤 기록해 success면 parent에 반영하고 REVERT·exception이면 해당 frame 변경을 취소하는 rollback 경계입니다.",
+      "호출 시작점을 정하고 그 뒤의 상태 변화와 부수적인 변경을 기록한다. 성공하면 상위 호출에 반영하고 REVERT나 예외로 끝나면 해당 호출의 변경을 취소한다.",
     canonicalHref: "/cs/blockchain/evm-fundamentals#release",
   },
   "evm-memory-expansion-quadratic-cost": {
@@ -21037,7 +21037,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM memory expansion cost",
     definition:
-      "Frame에서 접근한 최고 memory word에 따라 선형·quadratic 누적 비용을 계산하고 이전 active memory 비용과의 차액을 부과하는 resource 규칙입니다.",
+      "한 호출이 사용한 가장 높은 메모리 묶음까지 선형 항과 이차항을 더해 누적 비용을 계산한다. 이미 낸 비용을 뺀 차액만 이번에 부과한다.",
     canonicalHref: "/cs/blockchain/evm-advanced#memory-create",
   },
   "evm-create-initcode-address-boundary": {
@@ -21046,7 +21046,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM CREATE init-code · address boundary",
     definition:
-      "CREATE 계열이 candidate address를 계산하고 child frame에서 init code를 실행한 뒤 정상 return bytes만 runtime code로 저장하며 collision·halt 시 생성을 취소하는 경계입니다.",
+      "CREATE 계열 명령은 후보 주소를 계산하고 하위 프레임에서 설치 코드를 실행한다. 정상 반환한 바이트만 실행 코드로 저장한다. 주소가 충돌하거나 설치에 실패하면 생성을 취소한다.",
     canonicalHref: "/cs/blockchain/evm-advanced#memory-create",
   },
   "evm-call-context-authority-matrix": {
@@ -21055,7 +21055,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM call-context authority matrix",
     definition:
-      "CALL·DELEGATECALL·STATICCALL마다 code owner, storage owner, sender, value와 state-write permission이 어떻게 바뀌는지 나타내는 권한표입니다.",
+      "CALL, DELEGATECALL, STATICCALL이 코드와 저장소의 주인, 호출자와 금액, 상태 쓰기 권한을 어떻게 정하는지 비교하는 표다.",
     canonicalHref: "/cs/blockchain/evm-advanced#call-context",
   },
   "evm-nested-frame-halt-revert-boundary": {
@@ -21064,7 +21064,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM nested-frame halt · revert boundary",
     definition:
-      "Child success bit·return data·gas와 journal outcome을 parent에 돌려주되 child 실패만으로 outer transaction 전체를 자동 실패시키지 않는 call-frame 종료 경계입니다.",
+      "하위 호출이 끝나면 성공 표시와 반환 데이터, 남은 가스와 변경 처리 결과를 상위 호출에 돌려준다. 하위 호출 하나가 실패해도 바깥 거래는 계속될 수 있다.",
     canonicalHref: "/cs/blockchain/evm-advanced#release",
   },
   "eip2124-forkhash-crc32-accumulator": {
@@ -21073,7 +21073,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-2124 FORK_HASH CRC32 accumulator",
     definition:
-      "Genesis hash에서 시작해 local head가 이미 지난 distinct fork block numbers의 uint64 big-endian bytes를 ascending order로 IEEE CRC32 누산해 4-byte lineage checksum을 만드는 방법입니다.",
+      "첫 블록의 해시로 IEEE CRC32 계산을 시작한다. 내 최신 블록까지의 포크 번호를 오름차순으로 한 번씩 uint64 빅 엔디언으로 넣어 이력의 4바이트 검사값을 구한다.",
     canonicalHref: "/cs/blockchain/fork-id#forkhash",
   },
   "eip2124-forknext-head-context": {
@@ -21082,7 +21082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-2124 FORK_NEXT · local-head context",
     definition:
-      "아직 지나지 않은 가장 가까운 fork block 또는 0을 알리고 local head와 비교해 같은 past hash를 가진 stale schedule을 판정하는 context입니다.",
+      "가장 가까운 다음 포크의 블록 번호를 알린다. 더 없으면 0을 쓴다. 과거의 검사값이 같으면 이 번호와 내 최신 높이를 대조해 이미 지났어야 할 변경이 남았는지 가린다.",
     canonicalHref: "/cs/blockchain/fork-id#forkhash",
   },
   "eip2124-local-remote-validation-matrix": {
@@ -21091,7 +21091,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-2124 local · remote validation matrix",
     definition:
-      "Same hash, remote past subset, remote known-future superset와 incompatible case를 local head·schedule로 교차 검증해 sync 가능성을 판단하는 handshake algorithm입니다.",
+      "연결을 맺을 때 내 최신 높이와 일정으로 상대의 이력을 확인한다. 양쪽이 같은 경우, 상대가 뒤처진 경우, 내가 아는 미래의 변경까지 상대가 반영한 경우, 서로 맞지 않는 경우로 나눠 동기화 가능성을 판단한다.",
     canonicalHref: "/cs/blockchain/fork-id#validation",
   },
   "eip2124-handshake-release-gate": {
@@ -21100,7 +21100,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Fork ID handshake release gate",
     definition:
-      "Fork 직전·경계·직후와 encoding·unknown fork·stale next·timestamp profile fixtures에서 decision reason parity를 검사해 implementation revision을 채택하는 절차입니다.",
+      "포크 직전과 경계, 직후를 시험한다. 인코딩과 모르는 포크, 시점이 지난 다음 번호, 시간 기준 설정에 대한 판정 근거를 두 구현에서 대조해 새 버전 채택 여부를 정한다.",
     canonicalHref: "/cs/blockchain/fork-id#release",
   },
   "ethereum-el-cl-engine-authority-boundary": {
@@ -21109,7 +21109,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "실행과 합의의 책임 경계",
     definition:
-      "실행 클라이언트가 거래 결과를 검증하고, 합의 클라이언트가 네트워크가 따를 기록을 선택하도록 책임을 나누는 구조입니다. 두 프로그램은 Engine API로 판단 결과를 주고받습니다.",
+      "실행 클라이언트가 거래 결과를 검증하고 합의 클라이언트가 따를 기록을 고른다. 두 프로그램은 Engine API로 각자의 판단을 주고받는다.",
     canonicalHref: "/cs/blockchain/node-architecture#overview",
   },
   "ethereum-engine-payload-status-lifecycle": {
@@ -21118,7 +21118,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Engine API의 후보 상태 변화",
     definition:
-      "새 후보의 검증, 현재 기록 갱신, 후보 제작 요청을 연결하고 VALID·INVALID·SYNCING·ACCEPTED처럼 서로 다른 처리 상태를 보존하는 흐름입니다.",
+      "새 후보 검증과 현재 기록 갱신, 후보 제작 요청을 연결한다. VALID, INVALID, SYNCING, ACCEPTED를 구분해 처리 상태를 남긴다.",
     canonicalHref: "/cs/blockchain/node-architecture#payload-state",
   },
   "ethereum-execution-node-canonical-state-boundary": {
@@ -21127,7 +21127,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "실행 결과와 현재 기록의 경계",
     definition:
-      "계산을 통과한 후보와 합의 클라이언트가 고른 현재·안전·최종 확정 지점, 실행 클라이언트가 저장한 상태를 서로 다른 완료 상태로 유지하는 경계입니다.",
+      "계산을 통과한 후보와 합의 클라이언트가 정한 현재·안전·최종 확정 지점, 실행 클라이언트가 저장한 상태를 따로 기록한다.",
     canonicalHref: "/cs/blockchain/node-architecture#payload-state",
   },
   "ethereum-node-engine-reorg-release-gate": {
@@ -21136,7 +21136,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "가지 변경과 복구 검증",
     definition:
-      "두 클라이언트의 버전·시작 블록·업그레이드 일정·Engine API 규격·인증 설정을 고정하고, 재시작이나 가지 변경 뒤에도 상태와 응답이 같은지 확인하는 절차입니다.",
+      "두 클라이언트의 버전과 시작 블록, 규칙 변경 일정과 Engine API 규격, 인증 설정을 기록한다. 다시 시작하거나 가지를 바꾼 뒤에도 상태와 응답이 일치하는지 확인한다.",
     canonicalHref: "/cs/blockchain/node-architecture#release",
   },
   "filecoin-actor-record-head-indirection": {
@@ -64932,70 +64932,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "distributed-timing-model",
     relation: "prerequisite",
     reason:
-      "어떤 event 순서가 execution을 이루는지 알아야 message delay와 process speed에 둔 timing bound를 해석할 수 있습니다.",
+      "실행을 이루는 사건의 순서를 알아야 메시지 지연과 프로세스 속도에 둔 시간 상한을 해석할 수 있다.",
   },
   {
     from: "distributed-process-message-execution",
     to: "distributed-failure-model",
     relation: "prerequisite",
     reason:
-      "Process와 send·receive event의 정상 transition을 먼저 정해야 crash·omission·Byzantine deviation을 구분할 수 있습니다.",
+      "먼저 정상적인 프로세스가 메시지를 주고받을 때 상태가 어떻게 바뀌는지 정한다. 그래야 중단과 누락, 비잔틴 장애를 구별할 수 있다.",
   },
   {
     from: "distributed-timing-model",
     to: "consensus-safety-liveness",
     relation: "constrains",
     reason:
-      "Consensus termination은 message·process timing 조건에 의존하지만 conflicting decision을 막는 safety와는 별도 증명이 필요합니다.",
+      "합의가 끝나는지는 메시지와 프로세스의 시간 조건에 달려 있다. 충돌하는 결정을 막는 안전성과는 따로 증명해야 한다.",
   },
   {
     from: "distributed-failure-model",
     to: "consensus-safety-liveness",
     relation: "constrains",
     reason:
-      "Adversary가 crash만 가능한지 equivocation도 가능한지에 따라 agreement와 termination의 threshold·certificate가 달라집니다.",
+      "장애가 난 쪽이 멈추기만 하는지 상대마다 모순되는 값까지 보낼 수 있는지에 따라 일치와 종료를 위한 문턱과 증거가 달라진다.",
   },
   {
     from: "distributed-timing-model",
     to: "flp-bivalence-impossibility",
     relation: "prerequisite",
     reason:
-      "FLP는 알려진 delay·speed bound가 없는 완전 비동기 execution을 전제로 합니다.",
+      "FLP는 메시지 지연과 처리 속도에 알려진 상한이 없는 완전 비동기 실행을 전제로 한다.",
   },
   {
     from: "consensus-safety-liveness",
     to: "flp-bivalence-impossibility",
     relation: "prerequisite",
     reason:
-      "FLP의 결론은 agreement·validity를 지키는 deterministic protocol이 모든 admissible run의 termination까지 보장하지 못한다는 구분에 달려 있습니다.",
+      "FLP의 결론을 이해하려면 일치와 유효성을 만족하는 결정적 프로토콜이라도 허용된 모든 실행의 종료까지 보장하지는 못한다는 점을 구분해야 한다.",
   },
   {
     from: "distributed-process-message-execution",
     to: "cap-partition-execution-tradeoff",
     relation: "prerequisite",
     reason:
-      "Partition 중 write와 뒤이은 read event의 real-time order를 구성해야 linearizability와 response availability의 충돌을 설명할 수 있습니다.",
+      "분할 중에 쓰기가 끝나고 읽기가 시작된 실제 시간 순서를 정해야 선형화 가능성과 응답 가용성이 충돌하는 이유를 설명할 수 있다.",
   },
   {
     from: "distributed-timing-model",
     to: "partial-synchrony-gst",
     relation: "extends",
     reason:
-      "Partial synchrony는 동기·비동기 timing model 사이에서 bound 값 또는 bound 성립 시점이 unknown인 경우를 구체화합니다.",
+      "부분 동기에서는 동기와 비동기 사이에서 상한의 값을 모르는 경우와 상한이 성립하기 시작할 때를 모르는 경우를 구분한다.",
   },
   {
     from: "flp-bivalence-impossibility",
     to: "consensus-assumption-escape-hatch",
     relation: "constrains",
     reason:
-      "불가능성 결과의 전제를 바꾸지 않은 채 universal deterministic termination을 주장하지 못하도록 추가 가정을 명시하게 합니다.",
+      "불가능성 정리의 전제를 그대로 둔 채 결정적 프로토콜이 언제나 종료한다고 주장할 수는 없다. 더한 가정을 명시해야 한다.",
   },
   {
     from: "partial-synchrony-gst",
     to: "consensus-assumption-escape-hatch",
     relation: "extends",
     reason:
-      "Partial synchrony는 GST 이후 timeout이 실제 delay를 덮는 round에서 deterministic progress를 얻는 대표 escape hatch입니다.",
+      "부분 동기는 결정적 프로토콜의 진행을 뒷받침하는 대표적인 추가 가정이다. GST 뒤 대기 시간이 실제 지연을 넘는 라운드에서 진행할 수 있다.",
   },
   {
     from: "agent-replay-idempotency",
@@ -65296,70 +65296,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "total-order-broadcast-contract",
     relation: "extends",
     reason:
-      "서로 다른 network arrival order 위에 correct process가 공유하는 protocol delivery order를 추가합니다.",
+      "네트워크에 메시지가 도착한 순서가 서로 달라도 정상 프로세스가 공유하는 전달 순서를 프로토콜에서 따로 정한다.",
   },
   {
     from: "total-order-broadcast-contract",
     to: "smr-deterministic-transition",
     relation: "prerequisite",
     reason:
-      "모든 replica가 같은 command prefix를 같은 순서로 deliver해야 deterministic transition이 같은 state를 만듭니다.",
+      "모든 복제본이 같은 명령을 앞에서부터 같은 차례로 전달해야 결정적 상태 전이로 같은 상태를 만든다.",
   },
   {
     from: "consensus-safety-liveness",
     to: "total-order-broadcast-contract",
     relation: "constrains",
     reason:
-      "Agreement·order·integrity의 safety와 correct broadcast의 conditional validity를 별도 성질로 해석합니다.",
+      "일치와 순서, 무결성에 관한 안전성과 정상적인 방송이 갖는 조건부 유효성을 다른 성질로 구별한다.",
   },
   {
     from: "smr-deterministic-transition",
     to: "replicated-log-commit-apply",
     relation: "produces",
     reason:
-      "Ordered command를 durable log에 기록하고 commit한 뒤 deterministic state machine에 차례로 apply합니다.",
+      "순서를 정한 명령을 복구 가능한 로그에 기록하고 확정한 뒤 결정적 상태 머신에 차례대로 적용한다.",
   },
   {
     from: "distributed-failure-model",
     to: "crash-majority-quorum",
     relation: "prerequisite",
     reason:
-      "Majority quorum의 f crash tolerance는 equivocation을 허용하지 않는 fixed crash-fault membership에 한정됩니다.",
+      "과반 정족수로 f개의 중단을 견딘다는 결론은 참여자가 고정되고 상대마다 모순된 값을 보낼 수 없는 중단 장애 모델에 한정한다.",
   },
   {
     from: "crash-majority-quorum",
     to: "raft-term-log-safety",
     relation: "prerequisite",
     reason:
-      "Raft election과 replication은 majority intersection 위에 term·log freshness·commit rule을 더합니다.",
+      "Raft의 선거와 복제에서는 과반 집합의 교집합에 더해 임기와 로그의 최신 여부, 확정 규칙을 살핀다.",
   },
   {
     from: "raft-term-log-safety",
     to: "replicated-log-commit-apply",
     relation: "produces",
     reason:
-      "Term·prefix consistency·commit rule로 다음 leader에서도 보존되는 committed log prefix를 만듭니다.",
+      "임기와 로그 앞부분의 일치 여부를 확인하고 확정 규칙을 적용하면 다음 리더도 이미 확정된 앞부분을 보존한다.",
   },
   {
     from: "crash-majority-quorum",
     to: "paxos-promise-chosen-invariant",
     relation: "prerequisite",
     reason:
-      "Prepare·Accept quorum의 교집합이 이전 accepted value의 증거를 새 proposer에게 전달합니다.",
+      "준비 요청과 수락 요청에 답한 두 정족수에 모두 속한 참여자가 이전에 수락한 값의 증거를 새 제안자에게 전달한다.",
   },
   {
     from: "paxos-promise-chosen-invariant",
     to: "replicated-log-commit-apply",
     relation: "produces",
     reason:
-      "각 slot의 chosen-value invariant를 연속 log position에 적용해 Multi-Paxos state-machine log를 구성합니다.",
+      "한 자리에 한 값만 선택된다는 원칙을 연속된 로그 번호에 적용해 Multi-Paxos의 상태 머신 로그를 구성한다.",
   },
   {
     from: "replicated-log-commit-apply",
     to: "smr-client-effect-boundary",
     relation: "constrains",
     reason:
-      "Commit·apply·reply crash cut을 stable request ID와 result receipt에 연결해 retry가 state-machine effect를 중복 적용하지 않게 합니다.",
+      "확정과 적용, 응답 중 어느 때 멈췄는지에 따라 바뀌지 않는 요청 식별자와 처리 결과의 증거를 확인한다. 재시도해도 상태 머신이 같은 효과를 두 번 적용하지 않게 한다.",
   },
   {
     from: "agent-replay-idempotency",
@@ -65373,14 +65373,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "permissionless-sybil-resource-weight",
     relation: "extends",
     reason:
-      "고정된 process membership 대신 누구나 identity를 만들 수 있을 때 영향력을 검증 가능한 희소 자원에 연결합니다.",
+      "참여 프로세스가 고정되지 않아 누구나 이름을 만들 수 있으면 영향력을 검증할 수 있는 희소 자원에 연결한다.",
   },
   {
     from: "distributed-failure-model",
     to: "permissionless-sybil-resource-weight",
     relation: "constrains",
     reason:
-      "Sybil identity와 Byzantine behavior를 허용하는 공개 membership에서 honest resource fraction 전제를 선언하게 합니다.",
+      "여러 이름을 가진 참여자와 비잔틴 행동이 있을 수 있는 공개 참여 모델에서는 정직한 쪽이 가진 자원의 비율을 어떻게 가정했는지 밝힌다.",
   },
   {
     from: "permissionless-sybil-resource-weight",
@@ -65429,7 +65429,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fork-choice-finality-separation",
     relation: "constrains",
     reason:
-      "Conflicting finality가 없는 safety와 network recovery 뒤 head·checkpoint가 전진하는 liveness를 분리합니다.",
+      "최종 확정된 기록이 충돌하지 않는 안전성과 네트워크가 회복된 뒤 최신 블록과 점검 지점이 앞으로 나아가는 진행성을 구별한다.",
   },
   {
     from: "permissionless-sybil-resource-weight",
@@ -65457,98 +65457,98 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bft-authenticated-equivocation",
     relation: "extends",
     reason:
-      "일반 Byzantine fault를 conflicting signed message와 accountability evidence가 있는 authenticated model로 구체화합니다.",
+      "일반 비잔틴 장애에 인증 조건을 더하면 서로 모순되는 서명 메시지로 책임을 입증하는 모델을 다룰 수 있다.",
   },
   {
     from: "bft-authenticated-equivocation",
     to: "bft-quorum-certificate",
     relation: "constrains",
     reason:
-      "Certificate가 signer uniqueness·domain·phase·value를 검증해야 equivocation과 duplicate counting을 탐지할 수 있습니다.",
+      "인증서에서 서명자가 서로 다른지와 표의 적용 범위, 단계, 값을 확인해야 모순된 행동과 중복 집계를 찾을 수 있다.",
   },
   {
     from: "distributed-failure-model",
     to: "bft-honest-quorum-intersection",
     relation: "prerequisite",
     reason:
-      "Byzantine fault bound f를 알아야 두 quorum의 overlap이 전부 faulty일 수 없는 threshold를 계산합니다.",
+      "비잔틴 장애가 최대 f개라는 조건을 알아야 두 정족수의 교집합에 정상 참여자가 반드시 남는 문턱을 계산할 수 있다.",
   },
   {
     from: "bft-honest-quorum-intersection",
     to: "bft-quorum-certificate",
     relation: "constrains",
     reason:
-      "서로 충돌할 수 있는 두 certificate signer set이 honest replica를 공유하도록 quorum 크기를 제한합니다.",
+      "충돌할 수 있는 두 인증서에 공통으로 서명한 정직한 복제본이 남도록 정족수의 크기를 정한다.",
   },
   {
     from: "bft-honest-quorum-intersection",
     to: "bft-lock-certificate-safety",
     relation: "prerequisite",
     reason:
-      "Honest overlap이 conflicting vote를 거절하는 lock rule과 결합될 때 두 commit certificate를 막습니다.",
+      "정직한 공통 서명자가 잠금 규칙에 따라 모순되는 표를 거절할 때 두 개의 충돌하는 확정 인증서를 막을 수 있다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "bft-lock-certificate-safety",
     relation: "produces",
     reason:
-      "Typed phase certificate가 replica lock을 갱신하고 후속 safe proposal의 evidence가 됩니다.",
+      "형식이 정해진 단계별 인증서로 복제본이 잠금을 갱신한다. 이 인증서는 뒤에 안전한 후보를 제안할 때도 근거가 된다.",
   },
   {
     from: "bft-lock-certificate-safety",
     to: "bft-view-change-evidence",
     relation: "constrains",
     reason:
-      "새 view가 이전 lock보다 약한 evidence로 conflicting proposal을 시작하지 못하게 합니다.",
+      "새 차수에서 이전 잠금보다 약한 증거로 충돌하는 제안을 시작할 수 없게 한다.",
   },
   {
     from: "partial-synchrony-gst",
     to: "bft-partial-synchrony-progress",
     relation: "prerequisite",
     reason:
-      "GST 뒤 message bound라는 조건이 timeout·honest leader를 통한 BFT liveness의 시간 범위를 정합니다.",
+      "GST 뒤에 메시지 지연에 상한이 생겨야 대기 시간과 정직한 리더를 바탕으로 비잔틴 합의의 진행성을 논할 수 있다.",
   },
   {
     from: "bft-view-change-evidence",
     to: "bft-partial-synchrony-progress",
     relation: "produces",
     reason:
-      "Safety evidence를 보존한 leader rotation이 GST 뒤 정직 leader를 만날 때 progress를 회복합니다.",
+      "대표가 바뀌어도 안전성을 뒷받침하는 증거를 보존하면 GST 뒤 정직한 대표를 만났을 때 진행을 회복한다.",
   },
   {
     from: "pos-stake-weighted-selection",
     to: "bft-weight-membership-snapshot",
     relation: "constrains",
     reason:
-      "Stake-weighted certificate는 key 수가 아니라 epoch에 고정된 effective weight와 threshold를 사용합니다.",
+      "지분에 따라 표를 세는 인증서에는 해당 시기에 정해 둔 유효 가중치와 문턱을 쓴다. 키의 개수로 판정하지 않는다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "bft-weight-membership-snapshot",
     relation: "constrains",
     reason:
-      "Certificate 해석에 사용한 membership·weight·fault bound·version receipt를 함께 보존합니다.",
+      "인증서를 해석하는 데 사용한 명단과 표 무게, 장애 상한과 버전을 기록으로 함께 보존한다.",
   },
   {
     from: "consensus-safety-liveness",
     to: "bft-failure-injection-release-gate",
     relation: "evaluates",
     reason:
-      "Conflicting commit 0건의 safety oracle과 GST 뒤 recovery의 liveness metric을 서로 나눕니다.",
+      "충돌하는 확정이 0건인지로 안전성을 판단한다. 진행성은 GST 뒤에 어떻게 회복되는지 따로 잰다.",
   },
   {
     from: "bft-lock-certificate-safety",
     to: "bft-failure-injection-release-gate",
     relation: "evaluates",
     reason:
-      "Equivocation·stale view·timeout race에서 lock과 certificate invariant가 유지되는지 검사합니다.",
+      "모순된 메시지를 받거나 뒤늦은 진행 차수의 기록이 오거나 대기 시간이 동시에 끝나도 잠금과 인증서가 지켜야 할 조건을 만족하는지 검사한다.",
   },
   {
     from: "bft-partial-synchrony-progress",
     to: "bft-failure-injection-release-gate",
     relation: "evaluates",
     reason:
-      "Partition 중 halt와 GST 표시 뒤 recovery time을 같은 fault trace에서 구분해 측정합니다.",
+      "같은 장애 기록에서 통신 분리 중의 정지와 GST 표시 뒤의 복구 시간을 구분해 잰다.",
   },
   {
     from: "tls13-secure-channel",
@@ -65855,14 +65855,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-consensus-application-boundary",
     relation: "extends",
     reason:
-      "CometBFT는 ordered commands를 ABCI application의 deterministic transition에 인계하는 구체적 SMR engine입니다.",
+      "CometBFT는 순서를 정한 명령을 ABCI 응용 프로그램에 넘겨 결정적으로 상태를 바꾸게 하는 SMR 엔진이다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "cometbft-consensus-application-boundary",
     relation: "prerequisite",
     reason:
-      "Application 실행 전에 validator consensus evidence가 block order를 고정합니다.",
+      "응용 프로그램이 실행되기 전에 검증자들이 모은 합의 증거로 블록 순서를 정한다.",
   },
   {
     from: "cometbft-consensus-application-boundary",
@@ -65904,7 +65904,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-external-effect-reconciliation",
     relation: "extends",
     reason:
-      "Consensus commit과 외부 API side effect 사이에는 outbox·idempotency·reconciliation이 별도로 필요합니다.",
+      "합의로 확정한 기록이 외부 API의 처리로 이어지려면 아웃박스와 멱등성, 결과 대조가 따로 필요하다.",
   },
   {
     from: "cometbft-transaction-lifecycle-trace",
@@ -65967,7 +65967,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-voting-power-commit-certificate",
     relation: "extends",
     reason:
-      "일반 BFT certificate를 CometBFT historical validator power·CommitSig validation으로 구체화합니다.",
+      "일반적인 BFT 인증서를 CometBFT에 적용할 때는 당시 검증자의 투표권과 CommitSig를 확인한다.",
   },
   {
     from: "cometbft-voting-power-commit-certificate",
@@ -65981,7 +65981,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-evidence-accountability-pipeline",
     relation: "extends",
     reason:
-      "Signed equivocation을 historical validation·gossip·block inclusion·application delivery로 이어 줍니다.",
+      "서로 모순되게 서명한 메시지를 당시 명단으로 검증한다. 이어 이를 전파하고 블록에 넣어 응용 프로그램에 전달하는 과정을 살핀다.",
   },
   {
     from: "cometbft-canonical-sign-bytes",
@@ -66016,7 +66016,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-pol-lock-transition",
     relation: "extends",
     reason:
-      "일반 lock safety를 CometBFT valid/POL round와 prevote certificate transition으로 구체화합니다.",
+      "잠금의 안전성을 CometBFT의 valid 라운드와 POL 라운드, 사전 투표 인증서에 따른 상태 변화로 설명한다.",
   },
   {
     from: "cometbft-proposal-prevote-precommit",
@@ -66029,7 +66029,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-round-timeout-stale-event",
     relation: "extends",
     reason:
-      "Partial-synchrony progress 전제를 step별 round timeout과 stale-event guard로 구현합니다.",
+      "부분 동기에서 합의를 진행하려면 라운드의 단계마다 대기 시간을 정하고 뒤늦은 사건을 걸러야 한다.",
   },
   {
     from: "cometbft-event-queue-serialization",
@@ -66071,7 +66071,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-finalize-determinism",
     relation: "extends",
     reason:
-      "Deterministic SMR transition을 FinalizeBlock request와 state-affecting response에 적용합니다.",
+      "SMR의 결정적 상태 전이 규칙을 FinalizeBlock 요청과 상태에 영향을 주는 응답에 적용한다.",
   },
   {
     from: "cometbft-candidate-committed-state",
@@ -66113,7 +66113,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-execution-client-boundary",
     relation: "extends",
     reason:
-      "Reth는 Ethereum protocol의 ordered execution payload를 EVM state transition으로 계산하는 execution-layer 구현입니다.",
+      "Reth는 이더리움 프로토콜이 순서를 정한 실행 데이터를 받아 EVM의 상태 변화를 계산하는 실행 계층 구현이다.",
   },
   {
     from: "reth-execution-client-boundary",
@@ -66498,7 +66498,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "prysm-consensus-client-boundary",
     relation: "extends",
     reason:
-      "일반적인 consensus safety·liveness를, Ethereum beacon state·fork choice·validator duty를 맡는 Prysm client의 경계로 구체화한다.",
+      "일반적인 합의의 안전성과 진행성을 이더리움의 비콘 상태와 분기 선택, 검증자 임무를 담당하는 Prysm 클라이언트에 적용한다.",
   },
   {
     from: "prysm-consensus-client-boundary",
@@ -69473,7 +69473,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rollup-deterministic-derivation-pipeline",
     relation: "constrains",
     reason:
-      "Sequencer halt·frame 누락·L1 reorg를 서로 다른 failure로 분류해야 reset과 replay 지점을 결정할 수 있습니다.",
+      "거래 순서를 정하는 시퀀서의 중단, 프레임 누락, L1 재구성을 다른 장애로 구별해야 초기화하고 다시 실행할 지점을 정할 수 있다.",
   },
   {
     from: "rollup-deterministic-derivation-pipeline",
@@ -69613,14 +69613,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "nakamoto-common-prefix-confirmation-contract",
     relation: "constrains",
     reason:
-      "Block propagation과 round timing 전제가 깨지면 정직한 chain growth와 common-prefix failure bound를 그대로 적용할 수 없습니다.",
+      "블록 전파와 라운드 시간에 관한 가정이 깨지면 정직한 체인의 성장과 공통 접두부가 깨질 확률의 상한을 그대로 적용할 수 없다.",
   },
   {
     from: "consensus-safety-liveness",
     to: "nakamoto-common-prefix-confirmation-contract",
     relation: "extends",
     reason:
-      "일반 safety·liveness 질문을 PoW ledger의 common prefix·chain growth·chain quality 성질로 구체화합니다.",
+      "합의의 안전성과 진행성에 관한 질문을 작업 증명(PoW) 장부의 공통 접두부와 체인 성장, 체인 품질에 관한 질문으로 구체화한다.",
   },
   {
     from: "nakamoto-common-prefix-confirmation-contract",
@@ -70591,28 +70591,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pbft-prepared-view-change",
     relation: "prerequisite",
     reason:
-      "PBFT prepare·commit signer sets의 honest overlap을 view-change safety evidence에 연결합니다.",
+      "PBFT의 준비와 확정 단계 모두에 참여한 정직한 서명자를 대표 교체 때 필요한 안전 증거에 연결한다.",
   },
   {
     from: "bft-view-change-evidence",
     to: "pbft-prepared-view-change",
     relation: "extends",
     reason:
-      "일반 leader-change evidence handoff를 PBFT prepared certificate·NEW-VIEW 경로로 구체화합니다.",
+      "PBFT에서는 준비 완료 인증서와 NEW-VIEW 메시지로 대표를 바꿀 때 필요한 증거를 넘긴다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "hotstuff-chained-qc-pacemaker",
     relation: "prerequisite",
     reason:
-      "Typed QC가 parent justification·lock·commit chain과 highest-QC handoff의 공통 evidence입니다.",
+      "형식이 정해진 정족수 인증서(QC)는 부모 블록의 근거와 잠금, 확정으로 이어지는 사슬과 최고 QC 인계에 공통으로 쓰인다.",
   },
   {
     from: "bft-partial-synchrony-progress",
     to: "hotstuff-chained-qc-pacemaker",
     relation: "extends",
     reason:
-      "GST 뒤 leader·message progress를 HotStuff pacemaker와 chained proposal 경로로 구체화합니다.",
+      "GST를 지난 뒤 대표가 일하고 메시지가 오가며 진행되는 과정을 HotStuff의 페이스메이커와 제안이 이어지는 경로로 살펴본다.",
   },
   {
     from: "dag-certified-data-availability",
@@ -70626,7 +70626,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "autobahn-lane-cut-recovery",
     relation: "prerequisite",
     reason:
-      "Consensus가 멈춘 blip과 bounded-delay good interval을 구분해 backlog recovery를 평가합니다.",
+      "합의가 잠시 멈춘 구간과 지연이 상한 안에 들어온 구간을 구분해 밀린 거래를 얼마나 따라잡는지 평가한다.",
   },
   {
     from: "pbft-prepared-view-change",
@@ -70654,7 +70654,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "consensus-family-assumption-matrix",
     relation: "prerequisite",
     reason:
-      "계열별 crash·Byzantine·partition·resource adversary 범위를 먼저 고정합니다.",
+      "합의 계열마다 중단과 비잔틴 장애, 분할과 자원에 관한 가정에서 상대가 할 수 있는 일을 먼저 정한다.",
   },
   {
     from: "permissionless-sybil-resource-weight",
@@ -70675,7 +70675,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "consensus-finality-semantics-boundary",
     relation: "constrains",
     reason:
-      "Finality safety와 network recovery 뒤 progress를 하나의 latency 숫자로 합치지 못하게 합니다.",
+      "최종 확정의 안전성과 통신 회복 뒤의 진행성을 지연 시간 하나로 합쳐 평가할 수는 없다.",
   },
   {
     from: "consensus-family-assumption-matrix",
@@ -70703,21 +70703,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "consensus-workload-fault-release-gate",
     relation: "evaluates",
     reason:
-      "Conflict 0 hard gate와 GST 뒤 recovery metric을 별도 oracle로 둡니다.",
+      "충돌이 0건이어야 한다는 필수 조건과 GST 뒤의 회복 지표를 별도의 기준으로 삼는다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "dag-certified-data-availability",
     relation: "extends",
     reason:
-      "Typed signer evidence를 transaction batch storage acknowledgement와 digest certificate로 확장합니다.",
+      "같은 형식의 서명 증거를 거래 묶음을 보관했다는 응답과 요약값 인증서에도 적용한다.",
   },
   {
     from: "bft-honest-quorum-intersection",
     to: "dag-parent-quorum-overlap",
     relation: "extends",
     reason:
-      "같은 2q−n set 산술을 DAG의 이전-round parent connectivity에 적용하되 commit 의미와 분리합니다.",
+      "DAG가 직전 라운드의 부모와 연결된 관계에 같은 2q−n 집합 계산을 적용하되 확정과는 구분한다.",
   },
   {
     from: "dag-certified-data-availability",
@@ -70738,7 +70738,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dag-anchor-causal-linearization",
     relation: "constrains",
     reason:
-      "동일 certified DAG를 local arrival가 아닌 deterministic order로 deliver해야 합니다.",
+      "같은 인증을 받은 DAG는 각자 받은 차례가 달라도 항상 같은 순서로 전달해야 한다.",
   },
   {
     from: "dag-certified-data-availability",
@@ -70759,70 +70759,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dag-order-execution-state-separation",
     relation: "constrains",
     reason:
-      "같은 ordered transactions도 deterministic application transition을 거쳐야 state hash가 같습니다.",
+      "거래 순서가 같아도 응용 프로그램이 결정적으로 상태를 바꿔야 상태 해시가 같다.",
   },
   {
     from: "partial-synchrony-gst",
     to: "tendermint-height-round-step-machine",
     relation: "prerequisite",
     reason:
-      "Timeout으로 round를 바꾸되 GST 전 정지를 허용하는 timing 전제를 제공합니다.",
+      "대기 시간이 끝나면 라운드를 바꾸고 GST 전에는 진행이 멈출 수 있다고 가정한다.",
   },
   {
     from: "bft-weight-membership-snapshot",
     to: "tendermint-weighted-precommit-threshold",
     relation: "prerequisite",
     reason:
-      "Commit signer를 key 수가 아니라 해당 height의 historical voting power로 셉니다.",
+      "확정에 서명한 사람의 키 개수를 세는 대신 그 높이에서 보유했던 투표권을 합친다.",
   },
   {
     from: "tendermint-height-round-step-machine",
     to: "tendermint-weighted-precommit-threshold",
     relation: "produces",
     reason:
-      "같은 height·round·BlockID의 Precommit step votes가 commit certificate 후보가 됩니다.",
+      "같은 높이와 라운드, 블록 ID를 가리키는 2차 투표가 블록을 확정할 증서의 후보가 된다.",
   },
   {
     from: "bft-lock-certificate-safety",
     to: "tendermint-pol-lock-transition",
     relation: "extends",
     reason:
-      "일반 lock safety를 +2/3 prevote PoLC와 higher-round relock 조건으로 구체화합니다.",
+      "잠금의 안전성을 +2/3 사전 투표의 잠금 변경 증거(PoLC)와 더 높은 라운드의 재잠금 조건으로 설명한다.",
   },
   {
     from: "tendermint-weighted-precommit-threshold",
     to: "tendermint-pol-lock-transition",
     relation: "constrains",
     reason:
-      "같은 weighted membership의 prevote quorum이 lock 근거이고 precommit quorum이 결정 근거입니다.",
+      "같은 검증자 명부와 투표권을 기준으로 1차 투표 정족수는 잠금의 근거가 되고 2차 투표 정족수는 결정의 근거가 된다.",
   },
   {
     from: "tendermint-pol-lock-transition",
     to: "tendermint-gst-timeout-progress",
     relation: "constrains",
     reason:
-      "Timeout·round change가 stale proposal로 기존 safety lock을 지우지 못하게 합니다.",
+      "시간이 초과되거나 라운드가 바뀌었을 때 오래된 제안으로 기존 잠금을 지우지 못하게 한다.",
   },
   {
     from: "bft-partial-synchrony-progress",
     to: "tendermint-gst-timeout-progress",
     relation: "extends",
     reason:
-      "GST 뒤 bounded delay·honest power·valid proposer 조건을 Tendermint round progress로 구체화합니다.",
+      "GST 뒤 지연 상한과 정직한 쪽의 투표권, 유효한 제안자 조건이 Tendermint 라운드의 진행으로 어떻게 이어지는지 본다.",
   },
   {
     from: "tendermint-height-round-step-machine",
     to: "cometbft-height-round-step-state",
     relation: "extends",
     reason:
-      "역사적 Tendermint state machine을 현재 CometBFT runtime owner와 연결하되 release별 구현은 별도 고정합니다.",
+      "초기 Tendermint 상태 머신을 현재 CometBFT에서 실행하는 부분과 연결한다. 실제 구현은 버전별로 구분해 확인한다.",
   },
   {
     from: "tendermint-pol-lock-transition",
     to: "cometbft-pol-lock-transition",
     relation: "extends",
     reason:
-      "역사적 PoLC lock 의미가 현재 CometBFT canonical implementation analysis로 이어집니다.",
+      "초기 설계에서 PoLC에 따라 잠금을 다룬 원리를 바탕으로 현재 CometBFT의 기준 구현을 살펴본다.",
   },
   {
     from: "worker-trust-path-boundary",
@@ -71528,56 +71528,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ethereum-mpt-canonical-update-root",
     relation: "prerequisite",
     reason:
-      "Key hashing과 node hashing은 exact typed bytes·domain·serialization을 먼저 고정해야 합니다.",
+      "키와 노드를 해시하기 전에 각각 어떤 종류의 입력에 어떤 바이트 표현과 직렬화 규칙을 쓰는지 정한다.",
   },
   {
     from: "ethereum-rlp-canonical-boundary",
     to: "ethereum-mpt-canonical-update-root",
     relation: "prerequisite",
     reason:
-      "Branch/extension/leaf logical node를 단 하나의 canonical RLP bytes로 commitment합니다.",
+      "분기, 연장, 잎은 논리적으로 같은 노드에 하나의 정규 RLP 표현만 허용한다.",
   },
   {
     from: "ethereum-mpt-secure-key-nibbles",
     to: "ethereum-mpt-canonical-update-root",
     relation: "prerequisite",
     reason:
-      "Keccak key를 64 nibbles로 나눈 exact path가 node split·traversal 위치를 정합니다.",
+      "키의 Keccak 해시를 니블 64개로 나눈 경로가 노드를 나눌 위치와 찾아갈 길을 정한다.",
   },
   {
     from: "ethereum-mpt-compressed-node-encoding",
     to: "ethereum-mpt-canonical-update-root",
     relation: "prerequisite",
     reason:
-      "Branch·extension·leaf와 compact path, inline/hash reference 규칙이 update 후 node bytes를 정합니다.",
+      "갱신 뒤의 노드 바이트는 분기와 연장, 잎의 구조와 경로 압축, 원문 또는 해시를 넣는 규칙에 따라 정해진다.",
   },
   {
     from: "ethereum-mpt-account-storage-commitment",
     to: "ethereum-mpt-canonical-update-root",
     relation: "constrains",
     reason:
-      "Storage root가 account RLP에 중첩되고 다시 global state root에 들어가는 commitment 계층을 보존합니다.",
+      "저장소 루트는 계정의 RLP에 들어간다. 이 계정 값은 다시 전체 상태 루트와 연결된다.",
   },
   {
     from: "ethereum-mpt-canonical-update-root",
     to: "ethereum-mpt-encoding-proof-release-gate",
     relation: "evaluates",
     reason:
-      "Insert/update/delete 뒤 root와 emitted node set을 pinned reference source와 비교합니다.",
+      "삽입과 갱신, 삭제가 끝난 뒤의 루트와 생성한 노드 목록을 고정한 참조 구현과 대조한다.",
   },
   {
     from: "merkle-selective-opening",
     to: "ethereum-mpt-encoding-proof-release-gate",
     relation: "extends",
     reason:
-      "Generic sibling/path opening을 variable-length MPT node chain·inline/hash references에 적용합니다.",
+      "형제 노드와 경로를 확인하는 원리를 길이가 제각기 다른 MPT 노드와 원문 또는 해시 참조에 적용한다.",
   },
   {
     from: "ethereum-mpt-absence-proof",
     to: "ethereum-mpt-encoding-proof-release-gate",
     relation: "evaluates",
     reason:
-      "Empty branch와 mismatching leaf/extension의 valid absence를 truncated/malformed proof와 구분합니다.",
+      "검증한 빈 분기나 잎과 연장 노드의 경로 차이로 확인한 부재를 잘리거나 형식이 틀린 증명과 구별한다.",
   },
   {
     from: "dlp-assumption-family-separation",
@@ -73005,7 +73005,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "oasis-consensus-runtime-separation",
     relation: "prerequisite",
     reason:
-      "Consensus가 정한 input order와 runtime이 계산한 deterministic state transition의 owner를 분리합니다.",
+      "입력 순서는 합의가 정한다. 정해진 입력으로 상태 변화를 결정적으로 계산하는 일은 실행 환경이 맡는다.",
   },
   {
     from: "oasis-consensus-runtime-separation",
@@ -74563,7 +74563,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commonware-broadcast-local-feedback-boundary",
     relation: "contrasts",
     reason:
-      "Local enqueue feedback은 replicas의 동일 순서·agreement·commit을 요구하는 total-order broadcast와 다릅니다.",
+      "자기 쪽 대기열에 들어갔다는 응답은 복제본 사이에 같은 순서와 일치, 확정을 요구하는 전체 순서 방송과 다르다.",
   },
   {
     from: "commonware-broadcast-local-feedback-boundary",
@@ -74724,7 +74724,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "avalanche-random-subsample-poll",
     relation: "constrains",
     reason:
-      "Membership·Byzantine fraction·sampling과 omission model이 한 poll의 확률 의미를 정합니다.",
+      "한 번의 표본 조사에서 나온 확률이 무엇을 뜻하는지는 참여자 구성과 비잔틴 비율, 표본을 뽑는 방식과 누락 모델에 달려 있다.",
   },
   {
     from: "avalanche-random-subsample-poll",
@@ -74787,7 +74787,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpbft-weighted-strong-quorum",
     relation: "extends",
     reason:
-      "Equal-weight 교집합 정본을 historical voting-power strict 2/3 초과 threshold로 구체화합니다.",
+      "표 무게가 같을 때의 교집합 원리를 당시 투표권에 적용하면 2/3를 엄격히 넘어야 한다.",
   },
   {
     from: "gpbft-weighted-strong-quorum",
@@ -74815,7 +74815,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpbft-partial-synchrony-rebroadcast",
     relation: "constrains",
     reason:
-      "Timeout과 rebroadcast의 liveness 주장은 GST 뒤 bounded message delay에 한정됩니다.",
+      "대기 시간 만료와 재전파를 통해 진행성을 얻는다는 주장은 GST 뒤에 메시지 지연의 상한이 있는 경우에 한정한다.",
   },
   {
     from: "filecoin-ec-weighted-head-selection",
@@ -75284,7 +75284,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bullshark-variant-liveness-envelope",
     relation: "constrains",
     reason:
-      "Standalone partial-synchrony path의 eventual commit 주장을 GST 뒤 bounded delivery 조건에 한정합니다.",
+      "별도의 부분 동기 경로에서 결국 확정할 수 있다는 주장은 GST 뒤에 전달 시간의 상한이 있을 때만 성립한다.",
   },
   {
     from: "bullshark-subdag-deterministic-flatten",
@@ -75319,7 +75319,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "autobahn-prepare-confirm-fast-view",
     relation: "constrains",
     reason:
-      "Safety threshold는 지연 중에도 유지하고 timeout·view progress는 good interval의 bounded delivery에 의존합니다.",
+      "지연이 생겨도 안전성에 필요한 문턱은 지킨다. 대기 시간이 끝나고 다음 뷰(view)로 진행하려면 통신이 원활한 구간에서 전달 시간에 상한이 있어야 한다.",
   },
   {
     from: "autobahn-prepare-confirm-fast-view",
@@ -75536,147 +75536,147 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pbft-preprepare-slot-admission",
     relation: "prerequisite",
     reason:
-      "Authenticated view·sequence·digest domain이 primary의 same-slot equivocation을 식별합니다.",
+      "인증한 진행 차수와 순번, 요약값의 적용 범위로 대표가 같은 자리에 모순된 두 제안을 보냈는지 식별한다.",
   },
   {
     from: "pbft-preprepare-slot-admission",
     to: "pbft-prepared-commit-local-lifecycle",
     relation: "produces",
     reason:
-      "승인된 하나의 slot tuple만 matching PREPARE·COMMIT evidence의 입력이 됩니다.",
+      "승인을 마친 한 자리의 뷰와 순번, 요약값을 기준으로 일치하는 PREPARE와 COMMIT 증거만 모은다.",
   },
   {
     from: "bft-honest-quorum-intersection",
     to: "pbft-prepared-commit-local-lifecycle",
     relation: "prerequisite",
     reason:
-      "Prepared와 commit quorums의 honest intersection이 conflicting prepared histories를 막습니다.",
+      "준비를 마친 정족수와 확정 정족수에 공통으로 속한 정직한 참여자가 충돌하는 준비 이력이 생기는 일을 막는다.",
   },
   {
     from: "pbft-prepared-commit-local-lifecycle",
     to: "pbft-client-result-reply-certificate",
     relation: "produces",
     reason:
-      "Committed-local requests를 sequence 순으로 실행한 결과만 client reply candidate가 됩니다.",
+      "committed-local에 이른 요청을 순번대로 실행한 결과만 클라이언트에 보낼 수 있다.",
   },
   {
     from: "pbft-prepared-view-change",
     to: "pbft-stable-checkpoint-watermark",
     relation: "constrains",
     reason:
-      "View-change reconstruction은 stable checkpoint 위 prepared slots만 안전하게 운반합니다.",
+      "뷰를 바꿀 때는 안정된 체크포인트 이후의 순번 가운데 준비를 마친 자리를 안전하게 이어받는다.",
   },
   {
     from: "pbft-stable-checkpoint-watermark",
     to: "pbft-client-result-reply-certificate",
     relation: "constrains",
     reason:
-      "Restart state transfer와 replay가 client timestamp cache·executed result를 보존해야 합니다.",
+      "재시작한 뒤 상태를 넘겨받고 로그를 재생할 때도 클라이언트의 타임스탬프 기록과 실행 결과를 보존해야 한다.",
   },
   {
     from: "bft-lock-certificate-safety",
     to: "hotstuff-safe-node-vote-rule",
     relation: "extends",
     reason:
-      "Generic lock safety를 branch extension 또는 higher justifyQC라는 HotStuff vote predicate로 구체화합니다.",
+      "잠금이 안전하려면 HotStuff의 투표 조건에서 잠근 가지를 연장하거나 더 높은 justifyQC를 제시해야 한다.",
   },
   {
     from: "hotstuff-safe-node-vote-rule",
     to: "hotstuff-threshold-qc-collector-boundary",
     relation: "produces",
     reason:
-      "Safe one-vote shares만 same-view block QC의 admissible inputs가 됩니다.",
+      "안전 규칙과 한 뷰에서 한 번만 투표하는 규칙을 지킨 표만 같은 뷰의 블록 QC를 만드는 데 쓸 수 있다.",
   },
   {
     from: "hotstuff-threshold-qc-collector-boundary",
     to: "hotstuff-three-chain-commit",
     relation: "produces",
     reason:
-      "Direct-parent chained QCs가 oldest block commit pattern을 만듭니다.",
+      "바로 앞 부모를 가리키는 QC가 차례로 이어지면 가장 오래된 블록을 확정할 조건이 생긴다.",
   },
   {
     from: "partial-synchrony-gst",
     to: "hotstuff-pacemaker-core-separation",
     relation: "constrains",
     reason:
-      "Pacemaker progress는 GST 뒤 timing condition에 의존하지만 QC·lock safety는 지연 중에도 유지됩니다.",
+      "라운드 진행을 조율하는 페이스메이커는 GST 뒤의 시간 조건에 의존하지만 정족수 인증서(QC)와 잠금에 따른 안전성은 지연 중에도 유지된다.",
   },
   {
     from: "hotstuff-safe-node-vote-rule",
     to: "hotstuff2-two-phase-double-certificate",
     relation: "prerequisite",
     reason:
-      "HotStuff-2의 두 투표 단계도 lock을 지키는 제안에만 표를 보내 이중 인증서를 만듭니다.",
+      "HotStuff-2의 두 투표 단계에서도 잠금을 지키는 제안에만 표를 보내 이중 인증서를 만든다.",
   },
   {
     from: "hotstuff2-two-phase-double-certificate",
     to: "hotstuff2-responsive-or-delta-view-entry",
     relation: "produces",
     reason:
-      "직전 view의 이중 인증서가 있으면 잠금 보고를 기다리지 않고 다음 view를 시작할 수 있습니다.",
+      "직전 뷰의 이중 인증서가 있으면 잠금 보고를 기다리지 않고 다음 뷰를 시작할 수 있다.",
   },
   {
     from: "hotstuff2-lock-report-wait-boundary",
     to: "hotstuff2-responsive-or-delta-view-entry",
     relation: "produces",
     reason:
-      "빠른 진입 증거가 없으면 Ppc + Δ 동안 정상 복제본의 잠금 보고를 받은 뒤 가장 높은 인증서가 새 제안의 부모를 정합니다.",
+      "바로 시작할 증거가 없다면 Ppc + Δ 동안 정상 복제본의 잠금 보고를 받은 뒤 가장 높은 인증서로 새 제안의 부모를 정한다.",
   },
   {
     from: "partial-synchrony-gst",
     to: "hotstuff2-responsive-or-delta-view-entry",
     relation: "constrains",
     reason:
-      "Ppc + Δ 대기와 최종적인 진행은 알 수 없는 GST가 지난 뒤 메시지 지연 상한이 유지될 때 성립합니다.",
+      "언제일지 모르는 GST가 지난 뒤 메시지 지연의 상한이 유지될 때 Ppc + Δ만큼 기다리는 규칙과 결국 진행한다는 보장이 성립한다.",
   },
   {
     from: "hotstuff-pacemaker-core-separation",
     to: "hotstuff2-pacemaker-cost-envelope",
     relation: "extends",
     reason:
-      "합의 핵심과 pacemaker의 분리를 정상 view의 두 단계 비용과 장애 뒤의 복구 비용 비교로 확장합니다.",
+      "합의 규칙과 페이스메이커를 구분한 뒤 정상 뷰의 두 단계에 드는 비용과 장애 뒤의 복구 비용을 비교한다.",
   },
   {
     from: "bft-lock-certificate-safety",
     to: "jolteon-one-lock-two-chain-commit",
     relation: "extends",
     reason:
-      "인증서 lock의 안전성을 qchigh 갱신과 직접 이어진 연속 round의 two-chain 커밋 규칙으로 구체화합니다.",
+      "인증서에 따른 잠금의 안전성을 qchigh 갱신과 직접 이어진 연속 라운드의 두 사슬 확정 규칙으로 설명한다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "jolteon-timeout-highqc-safe-vote",
     relation: "prerequisite",
     reason:
-      "Timeout마다 담긴 QC의 서명과 round를 검증해야 다음 제안이 따라야 할 가장 높은 QC를 고를 수 있습니다.",
+      "대기 시간 만료 메시지마다 들어 있는 QC의 서명과 라운드를 검증해야 다음 제안이 따라야 할 가장 높은 QC를 고를 수 있다.",
   },
   {
     from: "jolteon-timeout-highqc-safe-vote",
     to: "jolteon-one-lock-two-chain-commit",
     relation: "constrains",
     reason:
-      "장애 round 뒤 제안이 TC의 가장 높은 QC보다 낮은 가지에서 잘못된 two-chain을 만들지 못하게 합니다.",
+      "장애 다음 라운드에서 TC의 가장 높은 QC보다 낮은 가지를 이어 확정 조건이 맞는 것처럼 잘못 판단하는 일을 막는다.",
   },
   {
     from: "jolteon-timeout-highqc-safe-vote",
     to: "ditto-state-aware-mvba-fallback",
     relation: "prerequisite",
     reason:
-      "Timeout 정족수와 qchigh를 반영한 유효성 검사가 비동기 fallback에 들어갈 후보를 제한합니다.",
+      "시간 초과 정족수와 qchigh를 반영한 유효성 검사로 비동기 대체 경로에 들어갈 후보를 제한한다.",
   },
   {
     from: "ditto-state-aware-mvba-fallback",
     to: "ditto-sync-fallback-rejoin-envelope",
     relation: "produces",
     reason:
-      "MVBA 결정은 조상 커밋, 결정 블록 재인증과 정상 경로 복귀의 입력이 됩니다.",
+      "MVBA의 결정에 따라 조상을 확정하고 결정한 블록을 다시 인증한 뒤 정상 경로로 돌아간다.",
   },
   {
     from: "smr-client-effect-boundary",
     to: "ditto-sync-fallback-rejoin-envelope",
     relation: "constrains",
     reason:
-      "Fallback 결정과 결정적 실행, 상태 루트와 클라이언트의 외부 결과를 구분합니다.",
+      "대체 경로에서 내린 결정과 결정적 실행, 상태 루트와 클라이언트가 외부에서 본 결과를 구분한다.",
   },
   {
     from: "stablecoin-arrangement-function-map",
@@ -76079,7 +76079,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commonware-simplex-notarize-nullify-finalize",
     relation: "prerequisite",
     reason:
-      "Distinct 2f+1 signer quorums의 honest intersection이 phase-specific conflicting certificates를 막는 기반입니다.",
+      "서로 다른 서명자 2f+1명씩으로 이뤄진 두 정족수에 공통으로 속한 정직한 사람이 있어야 단계별로 충돌하는 인증서를 막을 수 있다.",
   },
   {
     from: "commonware-simplex-notarize-nullify-finalize",
@@ -76170,7 +76170,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tusk-liveness-claim-and-challenge",
     relation: "prerequisite",
     reason:
-      "2024년 반론은 Tusk의 지도자 순서 안전성까지 깨는 주장이 아니라 강한 진행성의 빈틈을 지적합니다.",
+      "2024년 반론은 Tusk의 강한 진행성에 빈틈이 있다고 지적했다. 지도자 순서의 안전성까지 깨진다는 주장은 아니다.",
   },
   {
     from: "filecoin-ec-block-validation-candidate",
@@ -76443,7 +76443,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "berachain-consensus-emission-boundary",
     relation: "prerequisite",
     reason:
-      "Block finality evidence를 다음 block의 proposer emission 실행과 구분하는 기준을 제공합니다.",
+      "블록의 최종 확정 증거와 다음 블록의 제안자가 발행을 실행하는 일을 구별할 기준을 정한다.",
   },
   {
     from: "berachain-consensus-emission-boundary",
@@ -76534,161 +76534,161 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "evm-256bit-stack-machine-step",
     relation: "prerequisite",
     reason:
-      "Address·caller·code·write permission을 고정해야 opcode step의 의미가 결정됩니다.",
+      "어떤 주소에서 누가 어떤 코드를 실행하고 쓰기를 허용하는지 알아야 명령의 효과를 판단할 수 있다.",
   },
   {
     from: "evm-gas-before-effect-accounting",
     to: "evm-256bit-stack-machine-step",
     relation: "constrains",
     reason:
-      "남은 gas와 dynamic cost가 충분한 step만 machine effect를 낼 수 있습니다.",
+      "남은 가스로 실행 조건에 따라 달라지는 비용까지 낼 수 있어야 명령의 결과가 남는다.",
   },
   {
     from: "evm-256bit-stack-machine-step",
     to: "evm-journaled-state-revert-boundary",
     relation: "produces",
     reason:
-      "Opcode steps의 storage·log 변경이 frame journal의 candidate effects를 만듭니다.",
+      "명령이 저장소와 로그에 쓴 내역은 호출별로 기록해 두었다가 종료 결과에 따라 반영한다.",
   },
   {
     from: "smr-deterministic-transition",
     to: "evm-execution-environment-tuple",
     relation: "extends",
     reason:
-      "Generic deterministic transition을 Ethereum transaction·block execution context로 구체화합니다.",
+      "같은 상태에서 같은 입력을 받으면 같은 결과가 나온다는 원칙을 이더리움의 거래와 블록 실행에 적용한다.",
   },
   {
     from: "evm-gas-before-effect-accounting",
     to: "evm-memory-expansion-quadratic-cost",
     relation: "extends",
     reason:
-      "Generic opcode admission에 highest accessed memory word의 expansion 차액을 추가합니다.",
+      "명령을 실행하는 데 필요한 가스에 새로 접근한 가장 높은 메모리 위치까지의 확장 비용 차액을 더한다.",
   },
   {
     from: "evm-execution-environment-tuple",
     to: "evm-call-context-authority-matrix",
     relation: "extends",
     reason:
-      "Single frame environment를 CALL family가 만드는 nested code·storage authority로 확장합니다.",
+      "호출이 겹치면 CALL 계열 명령에 따라 어떤 코드를 실행하고 어느 계정의 저장소를 쓸지 정한다.",
   },
   {
     from: "evm-memory-expansion-quadratic-cost",
     to: "evm-create-initcode-address-boundary",
     relation: "constrains",
     reason:
-      "Init code input·return buffers의 memory expansion과 gas가 creation admission을 제한합니다.",
+      "설치 코드의 입력과 반환 데이터를 담을 버퍼의 확장 비용까지 낼 가스가 있어야 생성을 진행할 수 있다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
     to: "evm-create-initcode-address-boundary",
     relation: "prerequisite",
     reason:
-      "CREATE2 deployer·salt·init-code bytes의 exact concatenation과 hash domain이 candidate address를 정합니다.",
+      "CREATE2는 정해진 구분자와 배포자 주소, 구분값, 설치 코드의 바이트에서 얻은 해시를 정확한 순서로 이어 후보 주소를 정한다.",
   },
   {
     from: "evm-call-context-authority-matrix",
     to: "evm-nested-frame-halt-revert-boundary",
     relation: "produces",
     reason:
-      "Opcode가 만든 child authority와 journal checkpoint가 halt 시 되돌릴 정확한 frame을 정합니다.",
+      "호출 명령이 정한 하위 권한과 변경 기록의 기준점을 보면 종료할 때 어느 프레임까지 되돌릴지 알 수 있다.",
   },
   {
     from: "evm-journaled-state-revert-boundary",
     to: "evm-nested-frame-halt-revert-boundary",
     relation: "extends",
     reason:
-      "Single-frame rollback을 child success bit·return data와 parent continuation까지 확장합니다.",
+      "한 호출에서 변경을 취소한 뒤에는 하위 호출의 성공 표시와 반환 데이터를 확인해 상위 호출이 계속 실행할 수 있는지 살핀다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
     to: "eip2124-forkhash-crc32-accumulator",
     relation: "prerequisite",
     reason:
-      "Genesis와 uint64 big-endian fork bytes가 canonical해야 모든 peers가 같은 CRC32 state를 계산합니다.",
+      "모든 노드가 같은 CRC32를 얻으려면 첫 블록의 해시와 포크 번호의 uint64 빅 엔디언 표현이 일치해야 한다.",
   },
   {
     from: "eip2124-forkhash-crc32-accumulator",
     to: "eip2124-forknext-head-context",
     relation: "produces",
     reason:
-      "Passed forks는 checksum에 들어가고 첫 future fork는 next field로 분리됩니다.",
+      "이미 지난 변경은 검사값에 반영하고 가장 가까운 미래의 변경은 다음 번호로 분리한다.",
   },
   {
     from: "eip2124-forknext-head-context",
     to: "eip2124-local-remote-validation-matrix",
     relation: "prerequisite",
     reason:
-      "같은 hash에서도 next와 local head를 비교해야 stale schedule을 구분합니다.",
+      "검사값이 같아도 상대의 다음 번호와 내 최신 높이를 비교해야 이미 지났어야 할 변경을 알아볼 수 있다.",
   },
   {
     from: "eip2124-forkhash-crc32-accumulator",
     to: "eip2124-local-remote-validation-matrix",
     relation: "prerequisite",
     reason:
-      "Local past sequence와 known futures를 재누산해야 subset·superset compatibility를 검증합니다.",
+      "내 과거 이력과 앞으로 예정된 변경을 차례로 계산하면 상대가 나보다 뒤처졌거나 앞선 경우도 호환성을 판단할 수 있다.",
   },
   {
     from: "eip2124-local-remote-validation-matrix",
     to: "eip2124-handshake-release-gate",
     relation: "evaluates",
     reason:
-      "Four-case decisions와 fork-boundary negative fixtures가 implementation revision 채택을 결정합니다.",
+      "네 가지 상황의 판정 결과와 포크 경계에서 거절해야 할 사례를 대조해 새 구현을 채택할지 결정한다.",
   },
   {
     from: "eip2124-local-remote-validation-matrix",
     to: "reth-fork-id-compatibility-filter",
     relation: "extends",
     reason:
-      "Reth ChainSpec의 filter는 generic EIP-2124/6122 compatibility algorithm을 client context에 구현합니다.",
+      "Reth의 ChainSpec은 클라이언트가 읽어 들인 일정에 EIP-2124와 EIP-6122의 호환성 규칙을 적용한다.",
   },
   {
     from: "evm-execution-environment-tuple",
     to: "ethereum-el-cl-engine-authority-boundary",
     relation: "prerequisite",
     reason:
-      "실행 클라이언트는 같은 블록 실행 조건에서 거래 결과를 계산하고, 그 판정을 합의 클라이언트에 돌려줍니다.",
+      "실행 클라이언트는 같은 블록 실행 조건으로 거래 결과를 계산하고 합의 클라이언트에 판정을 돌려준다.",
   },
   {
     from: "ethereum-el-cl-engine-authority-boundary",
     to: "ethereum-engine-payload-status-lifecycle",
     relation: "produces",
     reason:
-      "계산과 선택의 책임을 나누었기 때문에 새 후보 검증과 현재 기록 갱신을 별도 요청으로 주고받습니다.",
+      "계산과 선택을 나눠 맡으므로 후보 검증과 현재 기록 갱신은 별도 요청으로 주고받는다.",
   },
   {
     from: "ethereum-engine-payload-status-lifecycle",
     to: "ethereum-execution-node-canonical-state-boundary",
     relation: "produces",
     reason:
-      "후보 검증 결과와 기록 선택 요청이 유효한 후보, 현재 기록, 안전 지점, 최종 확정 지점을 각각 갱신합니다.",
+      "후보 검증으로 실행 결과가 맞는지 확인하고 기록 선택 요청으로 현재와 안전, 최종 확정 지점을 갱신한다.",
   },
   {
     from: "smr-client-effect-boundary",
     to: "ethereum-execution-node-canonical-state-boundary",
     relation: "constrains",
     reason:
-      "후보 검증이나 현재 기록 선택을 영구 저장 완료나 사용자에게 보인 최종 성공과 같은 상태로 취급하지 않습니다.",
+      "후보를 검증하고 따를 기록을 정한 뒤에도 영구 저장을 마쳤는지, 사용자에게 최종 결과를 알렸는지 따로 확인한다.",
   },
   {
     from: "ethereum-execution-node-canonical-state-boundary",
     to: "ethereum-node-engine-reorg-release-gate",
     relation: "evaluates",
     reason:
-      "가지 변경이나 재시작 뒤에도 현재 기록, 상태 루트, 사용자에게 반영된 결과가 서로 맞는지 확인한 뒤 새 조합을 채택합니다.",
+      "가지를 바꾸거나 다시 시작한 뒤 현재 기록과 상태 루트, 사용자가 확인한 결과가 맞는지 대조하고 새 조합을 적용한다.",
   },
   {
     from: "eip2124-handshake-release-gate",
     to: "ethereum-node-engine-reorg-release-gate",
     relation: "constrains",
     reason:
-      "Peer chain compatibility profile과 Engine fork/version profile이 같은 release bundle에서 일치해야 합니다.",
+      "같은 배포에서 이웃 노드와 비교하는 체인의 변경 일정과 Engine에 적용한 포크와 호출 버전이 서로 맞아야 한다.",
   },
   {
     from: "ethereum-el-cl-engine-authority-boundary",
     to: "reth-execution-client-boundary",
     relation: "extends",
     reason:
-      "Reth overview는 generic Ethereum EL responsibility를 concrete Rust client architecture로 구현합니다.",
+      "Reth의 Rust 모듈이 이더리움 실행 클라이언트의 역할을 어떻게 나눠 맡는지 살펴본다.",
   },
   {
     from: "content-addressed-artifact-reference",
@@ -76814,7 +76814,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fvm-machine-execution-context",
     relation: "extends",
     reason:
-      "Generic deterministic state transition을 Filecoin initial state·chain context·network-version·actor manifest를 가진 Machine으로 구체화합니다.",
+      "결정적 상태 전이를 파일코인의 초기 상태와 체인 환경, 네트워크 버전과 액터 목록을 갖춘 Machine에 적용한다.",
   },
   {
     from: "fvm-machine-execution-context",
@@ -76849,7 +76849,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ipc-subnet-genesis-power-artifact",
     relation: "prerequisite",
     reason:
-      "Validator membership과 voting power를 고정해야 checkpoint quorum evidence를 해석할 수 있습니다.",
+      "검증자 명단과 투표권을 고정해야 점검 지점의 정족수 증거를 해석할 수 있다.",
   },
   {
     from: "ipc-subnet-genesis-power-artifact",
@@ -76884,7 +76884,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ipc-crossnet-completion-boundary",
     relation: "constrains",
     reason:
-      "Consensus·checkpoint success를 destination application의 durable external effect와 분리합니다.",
+      "합의와 점검 지점의 처리가 성공했는지, 목적지 응용 프로그램에서 외부에 미친 효과가 지속되는지 따로 살핀다.",
   },
   {
     from: "content-address-integrity",
@@ -77094,7 +77094,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "minievm-cosmos-backed-state-overlay",
     relation: "extends",
     reason:
-      "Generic EVM frame journal을 Cosmos-backed persistent/transient StateDB와 snapshot stack으로 구현합니다.",
+      "Cosmos 기반 StateDB의 영구 저장소와 임시 저장소, 이전 상태를 쌓은 스택으로 EVM 호출의 변경 기록을 구현한다.",
   },
   {
     from: "cosmos-cachemulti-commit-boundary",
@@ -77220,7 +77220,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-abci-engine-payload-envelope",
     relation: "extends",
     reason:
-      "Generic consensus/execution authority separation을 CometBFT·Halo·EVM client integration으로 확장합니다.",
+      "합의와 실행을 나눠 맡는 원리를 CometBFT와 Halo, EVM 클라이언트의 연동에 적용한다.",
   },
   {
     from: "octane-abci-engine-payload-envelope",
@@ -77248,7 +77248,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-proposal-finalized-head-separation",
     relation: "extends",
     reason:
-      "Generic Engine status lifecycle을 Octane의 proposal check·commit·finalized FCU 순서로 확장합니다.",
+      "Engine의 상태가 바뀌는 과정을 옥테인(Octane)의 제안 검사와 커밋, 최종 확정 지점 갱신(FCU) 순서로 확인한다.",
   },
   {
     from: "cometbft-finalize-determinism",
@@ -77269,7 +77269,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-evm-event-branch-delivery",
     relation: "constrains",
     reason:
-      "Consensus/finalized head success를 per-event application과 external destination effect로 확대하지 않습니다.",
+      "합의가 이뤄지거나 최신 확정 블록을 확인했다고 해서 사건별 적용과 외부 목적지의 처리까지 성공했다고 볼 수는 없다.",
   },
   {
     from: "octane-proposal-finalized-head-separation",

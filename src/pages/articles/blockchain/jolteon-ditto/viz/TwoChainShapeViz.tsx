@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #jolteon-path — two-chain은 "인증 블록 두 개"가 아니라
  * (1) 두 블록 모두 인증, (2) 뒤 블록의 부모가 앞 블록, (3) round가 정확히 1 차이를 모두 만족할 때입니다.
- * 장면 1은 본문의 B10·B11, 장면 2·3은 경계를 보이려는 가정입니다(표의 "round 건너뜀·형제 블록").
+ * 장면 1은 본문의 B10·B11, 장면 2·3은 경계를 보이려는 가정입니다(표의 "빠진 라운드와 형제 블록").
  */
 type Block = { id: string; round: string; x: number; y: number; tone: "focus" | "ancestor" | "gap" | "other"; cert: string };
 type Edge = { from: string; to: string };
@@ -11,9 +11,9 @@ type Check = { label: string; ok: boolean; value: string };
 
 const SCENES = [
   {
-    label: "연속 round · 직접 부모",
+    label: "연속 라운드 · 직접 부모",
     summary: "B10과 조상 커밋",
-    note: "B11의 부모는 B10이고 round는 10→11로 하나 차이입니다. QC10과 QC11이 모두 있으므로 세 확인을 통과하고, B10과 그 조상(여기서는 B9)을 커밋합니다.",
+    note: "B11의 부모는 B10이고 라운드는 10→11로 한 칸 차이다. QC10과 QC11도 모두 있으므로 세 조건을 만족한다. B10과 그 조상인 B9를 함께 확정한다.",
     blocks: [
       { id: "B9", round: "round 9", x: 58, y: 62, tone: "ancestor", cert: "QC9" },
       { id: "B10", round: "round 10", x: 180, y: 62, tone: "focus", cert: "QC10" },
@@ -23,13 +23,13 @@ const SCENES = [
     checks: [
       { label: "두 블록 인증", ok: true, value: "QC10·QC11" },
       { label: "직접 부모", ok: true, value: "B11→B10" },
-      { label: "round 연속", ok: true, value: "10→11" },
+      { label: "연속 라운드", ok: true, value: "10→11" },
     ],
   },
   {
-    label: "Round를 건너뜀",
+    label: "라운드를 건너뜀",
     summary: "이 쌍으로는 커밋 안 함",
-    note: "Round 21의 주 노드가 멈춰 그 round에는 인증 블록이 없고, B22가 B20을 직접 잇는 경우입니다(가정). 부모 관계와 두 인증서는 있지만 round가 20→22로 두 칸 차이라 two-chain이 아닙니다.",
+    note: "21라운드의 주 노드가 멈춰 이 라운드에 인증 블록이 없고 B22가 B20을 직접 잇는다고 하자. 부모 관계와 두 인증서는 확인했지만 라운드는 20→22로 두 칸 벌어졌다. 이 경우 두 블록의 연결로 확정할 수 없다.",
     blocks: [
       { id: "B20", round: "round 20", x: 58, y: 62, tone: "focus", cert: "QC20" },
       { id: "—", round: "round 21", x: 180, y: 62, tone: "gap", cert: "블록 없음" },
@@ -39,13 +39,13 @@ const SCENES = [
     checks: [
       { label: "두 블록 인증", ok: true, value: "QC20·QC22" },
       { label: "직접 부모", ok: true, value: "B22→B20" },
-      { label: "round 연속", ok: false, value: "20→22" },
+      { label: "연속 라운드", ok: false, value: "20→22" },
     ],
   },
   {
     label: "형제 블록",
     summary: "이 쌍으로는 커밋 안 함",
-    note: "B11이 B10이 아니라 B9를 잇는다고 해 봅니다(가정). Round는 10·11로 연속이어도 B10과 B11은 같은 부모를 둔 형제라서, 둘 다 인증서를 얻었다고 쳐도 B10을 커밋할 근거가 되지 않습니다.",
+    note: "B11이 B9를 직접 잇는다고 가정하자. 라운드는 10과 11로 연속이어도 B10과 B11은 부모가 같은 형제 블록이다. 두 블록이 모두 인증서를 얻었다고 해도 이 쌍으로 B10을 확정할 수 없다.",
     blocks: [
       { id: "B9", round: "round 9", x: 58, y: 62, tone: "ancestor", cert: "QC9" },
       { id: "B10", round: "round 10", x: 180, y: 30, tone: "focus", cert: "QC10" },
@@ -55,7 +55,7 @@ const SCENES = [
     checks: [
       { label: "두 블록 인증", ok: true, value: "있다고 가정" },
       { label: "직접 부모", ok: false, value: "B11→B9" },
-      { label: "round 연속", ok: true, value: "10→11" },
+      { label: "연속 라운드", ok: true, value: "10→11" },
     ],
   },
 ] as const satisfies readonly { label: string; summary: string; note: string; blocks: readonly Block[]; edges: readonly Edge[]; checks: readonly Check[] }[];
@@ -70,9 +70,9 @@ export default function TwoChainShapeViz() {
   return (
     <SceneShell
       eyebrow="Two-chain 확인 · 세 조건"
-      title="인증 블록이 두 개여도 모양이 맞아야 커밋합니다"
-      description="상자 하나가 블록이고, 화살표는 자식이 부모를 가리킵니다. QC는 그 블록이 서로 다른 2f+1표를 얻었다는 인증서입니다. 아래 세 칸이 모두 맞아야 앞 블록을 커밋합니다."
-      note="장면 1은 본문의 B10·B11 예이고, 장면 2·3의 round 번호와 부모 관계는 경계를 보이려는 가정입니다."
+      title="두 인증 블록의 부모 관계와 라운드가 맞아야 확정한다"
+      description="상자 하나는 블록을 나타내며 화살표는 자식에서 부모를 가리킨다. QC는 그 블록이 서로 다른 표를 2f+1개 받았다는 인증서다. 아래 세 칸의 조건을 모두 채워야 앞 블록을 확정한다."
+      note="장면 1은 본문의 B10과 B11 사례다. 장면 2와 3의 라운드 번호와 부모 관계는 어떤 경우에 확정할 수 없는지 보여 주기 위해 가정했다."
       ariaLabel="두 인증 블록이 two-chain이 되는 경우와 되지 않는 두 경우"
       scenes={SCENES}
       render={(active) => {

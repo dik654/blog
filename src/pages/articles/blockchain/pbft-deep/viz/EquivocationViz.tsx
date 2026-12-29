@@ -20,7 +20,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "같은 자리에 두 값",
     summary: "(0, 42)에 dA와 dB",
-    note: "잘못된 주 노드 R0가 view 0·sequence 42라는 같은 자리에 R1에게는 요청 해시 dA를, R2·R3에게는 dB를 담은 PRE-PREPARE를 보냅니다(분배는 가정). f=1이므로 R0가 잘못된 복제본이면 세 백업은 모두 정상입니다.",
+    note: "잘못된 주 노드 R0가 뷰 0의 같은 순번 42에 서로 다른 해시를 담은 PRE-PREPARE를 보낸다. R1이 받은 해시는 dA이고 R2와 R3는 dB를 받는다(분배는 가정). f=1이므로 R0가 잘못 동작했다면 백업 세 대는 모두 정상이다.",
     held: ["?", "?", "?"],
     late: false,
     counted: false,
@@ -28,7 +28,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "자리마다 하나만 승인",
     summary: "먼저 승인한 값만 유지",
-    note: "백업은 서명·해시·view·순번 범위를 확인하고, 같은 자리에 이미 다른 요청을 받았는지 봅니다. R1이 나중에 같은 자리의 dB를 받더라도(가정) 42번 자리에 dA가 있으므로 승인하지 않습니다. 승인한 값에만 PREPARE를 보냅니다.",
+    note: "백업은 서명과 해시, 뷰와 순번 범위를 확인한다. 이미 같은 자리에 다른 요청을 받지는 않았는지도 본다. R1이 나중에 dB를 받더라도(가정) 42번 자리에 dA가 있어 승인하지 않는다. 승인한 값에만 PREPARE를 보낸다.",
     held: ["dA", "dB", "dB"],
     late: true,
     counted: false,
@@ -36,7 +36,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "PREPARE 세기",
     summary: "dA 1개 · dB 2개, 기준 2f = 2",
-    note: "dA에는 R1의 PREPARE 하나뿐이라 2f=2에 못 미칩니다. dB에는 R2·R3의 PREPARE 두 개가 있어, dB의 PRE-PREPARE를 가진 R2·R3에서 prepared가 될 수 있습니다.",
+    note: "dA에는 R1의 PREPARE 하나뿐이라서 2f=2에 못 미친다. dB에는 R2와 R3의 PREPARE 두 개가 모였다. dB의 PRE-PREPARE를 받은 R2와 R3는 prepared에 이를 수 있다.",
     held: ["dA", "dB", "dB"],
     late: false,
     counted: true,
@@ -44,7 +44,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "둘 다는 불가능",
     summary: "필요 4개 > 백업 3대",
-    note: "두 값이 모두 prepared가 되려면 서로 다른 백업의 PREPARE가 값마다 2개, 합쳐 4개 필요합니다. 정상 백업 3대는 한 자리에 PREPARE를 하나씩만 보내므로 많아야 3개입니다. 그래서 정상 복제본은 같은 순번의 두 요청을 모두 지지하지 않습니다.",
+    note: "두 값 모두 준비를 마치려면 값마다 서로 다른 백업의 PREPARE가 2개씩, 모두 4개가 필요하다. 정상 백업 3대는 한 자리에 PREPARE를 하나씩만 보내므로 많아야 3개다. 정상 복제본은 같은 순번의 두 요청을 동시에 지지하지 않는다.",
     held: ["dA", "dB", "dB"],
     late: false,
     counted: true,
@@ -83,8 +83,8 @@ export default function EquivocationViz() {
   return (
     <SceneShell
       eyebrow="같은 순번의 두 제안 · n=4, f=1"
-      title="주 노드가 한 자리에 두 요청을 나눠 보내도 둘 다 prepared가 되지는 않습니다"
-      description="f는 잘못 동작할 수 있는 복제본의 최대 수이고, 4대이면 f = 1입니다. 왼쪽 R0가 잘못된 주 노드, 오른쪽 세 칸이 백업입니다. 파랑은 요청 해시 dA, 주황은 dB입니다. 아래 줄은 값마다 모인 PREPARE이며, prepared에는 PRE-PREPARE와 서로 다른 백업의 PREPARE 2f = 2개가 필요합니다."
+      title="한 순번에 두 요청이 와도 둘 다 prepared에 이를 수는 없다"
+      description="잘못 동작할 수 있는 복제본 수를 최대 f대로 제한한다. 복제본이 4대면 f = 1이다. 왼쪽 R0가 잘못된 주 노드이고 오른쪽 세 칸은 백업이다. 파란색은 요청 해시 dA, 주황색은 dB다. 아래 줄은 값마다 모인 PREPARE를 나타낸다. 준비를 마치려면 PRE-PREPARE와 서로 다른 백업의 PREPARE 2f = 2개가 필요하다."
       ariaLabel="잘못된 주 노드가 같은 sequence에 dA와 dB를 나눠 보낼 때 PREPARE 개수"
       scenes={SCENES}
       render={(active) => {

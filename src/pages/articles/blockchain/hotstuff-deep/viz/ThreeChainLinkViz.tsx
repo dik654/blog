@@ -18,7 +18,7 @@ const SCENES = [
   {
     label: "올바른 three-chain",
     summary: "B10 commit",
-    note: "B11·B12·B13이 각각 바로 앞 블록의 QC(QC10·QC11·QC12)를 들고 있습니다. 세 연결이 모두 직접 부모를 가리키므로 가장 오래된 B10을 commit합니다.",
+    note: "B11·B12·B13은 각각 바로 앞 블록의 QC(QC10·QC11·QC12)를 담고 있다. 연결 세 개가 모두 바로 앞 부모를 가리키므로 가장 오래된 B10을 확정한다.",
     blocks: [
       { id: "B10", x: COL[0], y: ROW },
       { id: "B11", x: COL[1], y: ROW },
@@ -35,7 +35,7 @@ const SCENES = [
   {
     label: "B11을 건너뜀",
     summary: "three-chain 아님",
-    note: "B12가 들고 온 QC10이 B11을 건너뛰고 B10을 가리킵니다. 번호는 10·11·12·13으로 이어져도 QC가 바로 앞 블록을 차례로 인증하지 않아 B10을 commit하는 three-chain이 아닙니다.",
+    note: "B12에 든 QC10은 B11을 건너뛰고 B10을 가리킨다. 번호가 10·11·12·13으로 이어져도 B10을 확정할 세 연결은 성립하지 않는다. QC가 바로 앞 블록을 차례로 인증하지 않기 때문이다.",
     blocks: [
       { id: "B10", x: COL[0], y: ROW },
       { id: "B11", x: COL[1], y: LOW, faded: true, note: "사슬 밖" },
@@ -51,7 +51,7 @@ const SCENES = [
   {
     label: "형제 블록의 QC",
     summary: "three-chain 아님",
-    note: "B12와 B12′는 같은 B11에서 갈라진 형제 블록입니다. B13이 부모 B12가 아니라 형제 B12′의 QC를 들고 오면 B13의 QC는 바로 앞 부모를 증명하지 못하므로, b*.parent = b″를 확인하는 Algorithm 3(Chained HotStuff) 기준으로 B10을 commit할 수 없습니다. event-driven Algorithm 4는 이 조건 없이 B10←B11←B12′ 연결만 봅니다.",
+    note: "B12와 B12′는 B11에서 갈라진 형제 블록이다. B13이 부모 B12 대신 형제 B12′의 QC를 담으면 이 증서로 바로 앞 부모를 증명할 수 없다. 그래서 b*.parent = b″를 확인하는 Algorithm 3(Chained HotStuff)은 B10을 확정하지 못한다. 사건별로 처리하는 Algorithm 4는 이 조건을 두지 않고 B10←B11←B12′ 연결만 확인한다.",
     blocks: [
       { id: "B10", x: COL[0], y: ROW },
       { id: "B11", x: COL[1], y: ROW },
@@ -125,8 +125,8 @@ export default function ThreeChainLinkViz() {
   return (
     <SceneShell
       eyebrow="Chained HotStuff · commit 조건"
-      title="번호가 이어져도 QC가 바로 앞 부모를 가리켜야 three-chain입니다"
-      description="화살표는 블록이 들고 온 justify QC가 어느 블록을 인증하는지 나타냅니다. QC는 그 블록이 충분한 표를 받았다는 증거입니다. 파란 실선은 바로 앞 부모를 인증하는 QC, 빨간 점선은 그렇지 않은 QC, 회색 선은 QC 없이 부모만 가리키는 연결입니다."
+      title="세 연결을 따질 때는 번호와 함께 QC가 바로 앞 부모를 가리키는지 본다"
+      description="화살표는 제안을 뒷받침하는 QC가 어느 블록을 인증하는지 보여 준다. QC는 블록이 충분한 표를 받았다는 증거다. 바로 앞 부모를 인증하는 QC는 파란 실선, 그렇지 않은 QC는 빨간 점선으로 그렸다. 회색 선은 QC 없이 부모만 가리킨다."
       ariaLabel="올바른 three-chain과 B11을 건너뛴 경우, 형제 블록 QC를 들고 온 경우 비교"
       scenes={SCENES}
       render={(active) => {

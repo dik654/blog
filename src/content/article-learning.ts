@@ -77063,42 +77063,42 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/distributed-systems": {
     entryLevel: true,
     entryNote:
-      "서버·네트워크 이론을 안다고 가정하지 않습니다. 잔액 10에서 3을 빼는 요청이 세 process에 다르게 보이는 실행에서 출발해, 시간·고장·채널 가정과 safety·liveness의 뜻을 붙입니다.",
+      "서버와 네트워크 이론을 몰라도 잔액 10에서 3을 빼는 요청부터 따라갈 수 있다. 세 프로세스가 서로 다른 값을 보는 실행을 살피며 시간과 고장, 통신 경로에 관한 가정과 안전성·진행성의 뜻을 알아본다.",
     coreIdea:
-      "분산 프로토콜의 보장은 알고리즘 이름만으로 정해지지 않습니다. process·message execution, timing·failure·channel model, safety·liveness 목표를 함께 고정해야 FLP·CAP·부분 동기 결과의 적용 범위를 판단할 수 있습니다.",
+      "알고리즘 이름만으로는 분산 프로토콜이 어디까지 보장하는지 알 수 없다. 프로세스 사이에 메시지가 오간 순서, 시간과 고장과 통신 경로에 관한 가정, 안전성과 진행성 목표를 함께 정해야 FLP와 CAP, 부분 동기의 결과를 어디에 적용할지 판단할 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "distributed-process-message-execution",
-        role: "Local state·message·event 순서로 분산 실행을 추적합니다.",
+        role: "각 프로세스의 상태와 주고받은 메시지를 살피며 사건이 일어난 차례대로 분산 실행을 따라간다.",
       },
       {
         id: "distributed-timing-model",
-        role: "Synchronous·asynchronous·partial timing 전제를 구분합니다.",
+        role: "동기·비동기·부분 동기의 시간 가정을 구분한다.",
       },
       {
         id: "distributed-failure-model",
-        role: "Crash·omission·Byzantine 공격 능력을 분리합니다.",
+        role: "중단과 누락, 비잔틴 장애에서 각각 어떤 행동까지 가능할지 나눈다.",
       },
       {
         id: "consensus-safety-liveness",
-        role: "충돌 방지와 eventual progress를 다른 oracle로 평가합니다.",
+        role: "결정의 충돌을 막았는지와 결국 진행했는지에 서로 다른 판정 기준을 적용한다.",
       },
       {
         id: "flp-bivalence-impossibility",
-        role: "FLP의 전제·존재 결론·bivalence 증명 아이디어를 읽습니다.",
+        role: "FLP의 전제와 끝나지 않는 실행이 존재한다는 결론, 두 결정이 모두 가능한 상태를 이용한 증명의 핵심을 살핀다.",
       },
       {
         id: "cap-partition-execution-tradeoff",
-        role: "Partition run에서 linearizability와 response availability의 충돌을 추적합니다.",
+        role: "통신이 끊겼을 때 선형화 가능성과 모든 요청에 응답한다는 약속이 어디서 충돌하는지 따라간다.",
       },
       {
         id: "partial-synchrony-gst",
-        role: "Unknown GST 뒤 timing bound로 liveness를 얻는 조건을 설명합니다.",
+        role: "언제일지 모르는 안정화 시각(GST) 뒤에 지연 시간에 상한이 생기면 어떤 조건에서 합의가 진행되는지 설명한다.",
       },
       {
         id: "consensus-assumption-escape-hatch",
-        role: "불가능성 model에 추가한 timing·randomness·detector·문제 완화를 공개합니다.",
+        role: "불가능성 정리의 모델에 시간과 무작위성, 실패 감지기 중 무엇을 더했는지 혹은 문제의 조건을 어떻게 낮췄는지 밝힌다.",
       },
     ],
     conceptExplanations: [
@@ -77106,112 +77106,112 @@ export const ARTICLE_LEARNING: Readonly<
         id: "distributed-process-message-execution",
         sectionId: "overview",
         intuition:
-          "각자 메모장을 가진 사람이 쪽지를 주고받는 상황처럼 process는 local state만 직접 보고 message event로 서로의 정보를 배웁니다.",
+          "각자 메모장을 가진 사람들이 쪽지를 주고받는다고 하자. 프로세스가 직접 볼 수 있는 것은 자기 상태뿐이다. 다른 프로세스의 정보는 메시지를 받을 때 알게 된다.",
         workedExample:
-          "A가 balance를 10에서 7로 바꾸고 B에게 보냈지만 쪽지가 늦으면 B는 아직 10을 읽습니다. A update·send와 B read의 순서가 한 execution입니다.",
+          "A는 잔액을 10에서 7로 바꿔 B에 알렸다. 쪽지가 늦게 도착하면 B는 여전히 10을 읽는다. A의 갱신과 전송, B의 읽기가 일어난 순서가 한 번의 실행이다.",
         boundary:
-          "이론 process가 물리 server·container·thread와 반드시 일대일이라는 뜻은 아닙니다.",
+          "이론에서 말하는 프로세스가 실제 서버나 컨테이너, 스레드와 반드시 일대일로 대응하지는 않는다.",
       },
       {
         id: "distributed-timing-model",
         sectionId: "overview",
         intuition:
-          "답장이 늦을 때 상대가 죽었는지 길이 막혔는지 clock만으로 구별할 수 있는지를 정하는 약속입니다.",
+          "답장이 늦을 때 시계만 보고도 상대가 멈췄는지 길이 막혔는지 구별할 수 있는지를 정하는 약속이다.",
         workedExample:
-          "Delay가 항상 100ms 이하인 synchronous model과 상한이 없는 asynchronous model에서는 200ms timeout의 의미가 다릅니다.",
+          "지연 시간이 언제나 100ms 이하인 동기 모델과 지연 시간에 상한이 없는 비동기 모델에서 200ms를 기다렸다는 사실은 서로 다른 뜻을 갖는다.",
         boundary:
-          "Timeout 만료는 crash proof가 아니며 stale message를 막는 logical epoch가 별도로 필요합니다.",
+          "대기 시간이 지났다는 사실만으로는 중단을 증명할 수 없다. 뒤늦게 도착한 예전 메시지를 걸러 내려면 논리적으로 구분한 시기(epoch)가 따로 필요하다.",
       },
       {
         id: "distributed-failure-model",
         sectionId: "overview",
         intuition:
-          "말을 멈춘 사람과 사람마다 다른 거짓말을 하는 사람에게 같은 방어를 쓸 수 없으므로 adversary 능력을 나눕니다.",
+          "말을 멈춘 사람과 상대마다 다른 거짓말을 하는 사람에게는 대처 방법이 다르다. 어떤 행동까지 가능한지 구분하는 이유다.",
         workedExample:
-          "Crash node는 응답을 멈추지만 Byzantine node는 A에게 0, B에게 1이라고 각각 서명해 보낼 수 있습니다.",
+          "중단된 노드는 응답을 멈춘다. 비잔틴 노드는 A에게는 0, B에게는 1이라고 각각 서명해 보낼 수도 있다.",
         boundary:
-          "Signature는 발신자·변조 여부를 확인할 뿐 발신자가 정직한 값을 보냈다고 보장하지 않습니다.",
+          "서명으로 발신자와 변조 여부를 확인해도 그 사람이 정직한 값을 보냈다고 보장할 수는 없다.",
       },
       {
         id: "consensus-safety-liveness",
         sectionId: "overview",
         intuition:
-          "서로 다른 결정을 절대 내리지 않는 것과 결국 한 결정을 내리는 것은 별개의 요구입니다.",
+          "서로 다른 결정을 한 번도 내리지 않는 일과 결국 하나를 결정하는 일은 각각 따로 요구하는 성질이다.",
         workedExample:
-          "Partition 동안 모두 멈추면 progress는 잃지만 conflicting commit이 없다면 safety는 유지됩니다. 회복 뒤 commit time으로 liveness를 잽니다.",
+          "통신이 끊겨 전부 멈추면 합의는 진행되지 않는다. 그래도 확정한 값끼리 충돌하지 않았다면 안전성은 지켰다. 통신이 회복된 뒤 확정까지 걸린 시간으로 진행성을 잰다.",
         boundary:
-          "평균 latency나 성공률 하나로 safety violation 0건이라는 요구를 대신할 수 없습니다.",
+          "평균 지연 시간이나 성공률만으로는 안전성 위반이 0건이어야 한다는 요구를 대신할 수 없다.",
       },
       {
         id: "flp-bivalence-impossibility",
         sectionId: "flp",
         intuition:
-          "결정을 확정할 마지막 쪽지를 scheduler가 계속 뒤로 미뤄 미결정 상태를 연장할 수 있다는 존재 정리입니다.",
+          "스케줄러가 결정을 하나로 좁힐 마지막 쪽지를 뒤로 미루면 미결정 상태가 이어지는 실행이 존재한다는 정리다.",
         workedExample:
-          "0과 1 모두 reachable한 bivalent state에서 critical event와 commute하는 다른 event를 먼저 실행해 다음 bivalent state로 이동합니다.",
+          "0과 1이 모두 가능한 상태에서 결과를 한쪽으로 좁힐 사건과 순서를 바꿔도 되는 다른 사건을 먼저 실행한다. 그러면 두 값이 모두 가능한 다음 상태로 넘어갈 수 있다.",
         boundary:
-          "모든 run이 멈추거나 randomized·partially synchronous consensus도 불가능하다는 결론은 아닙니다.",
+          "모든 실행이 멈추거나 무작위성을 쓰는 합의와 부분 동기 합의까지 불가능하다는 결론은 아니다.",
         proofIdea:
-          "Bivalent initial configuration의 존재를 보인 뒤 결정값을 고정할 critical event를 미루면서 admissible bivalent execution을 귀납적으로 구성합니다.",
+          "두 값이 모두 가능한 초기 구성이 존재함을 보인다. 그 뒤 결과를 하나로 정하는 사건을 늦춰 두 값이 모두 가능한 허용 실행을 귀납적으로 구성한다.",
         counterexample:
-          "Known delay bound와 failure-free synchronous round에서는 기다릴 범위를 알 수 있어 같은 FLP model이 아닙니다.",
+          "지연 시간의 상한이 알려져 있고 장애가 없는 동기 라운드라면 얼마나 기다릴지 알 수 있다. 이때는 FLP와 시간 가정이 다르다.",
       },
       {
         id: "cap-partition-execution-tradeoff",
         sectionId: "cap",
         intuition:
-          "서로 연락할 수 없는 두 창구가 최신 장부와 무조건 응답을 동시에 약속할 수 없는 상황입니다.",
+          "서로 연락할 수 없는 두 창구가 항상 최신 장부를 보여 주면서 모든 요청에 응답하겠다고 약속할 수 없는 상황이다.",
         workedExample:
-          "A에서 x=1 write가 완료된 뒤 B가 x를 읽을 때 B가 즉시 0을 답하면 linearizability, 기다리거나 error면 formal availability를 잃습니다.",
+          "A에서 x=1 쓰기가 끝나고 B가 읽기 요청을 받는다. B가 바로 0을 돌려주면 선형화 가능성을 잃고 계속 기다리거나 오류를 답하면 논문에서 정의한 가용성을 잃는다.",
         boundary:
-          "정상 구간 latency나 모든 제품을 영구 CP·AP label 하나로 고르는 정리가 아닙니다.",
+          "이 정리로 평소의 지연 시간을 알거나 모든 제품을 영구히 CP와 AP로 분류할 수는 없다.",
         proofIdea:
-          "Partition 양쪽에 real-time ordered write·read를 배치하면 B가 write를 알 수 없으므로 두 요구 중 하나를 위반하는 indistinguishable execution을 만듭니다.",
+          "통신이 끊긴 양쪽에 쓰기와 읽기를 실제 시간 순서로 배치한다. B는 쓰기가 끝난 경우와 쓰기가 없었던 경우를 구별할 수 없어 두 요구 중 하나를 어기는 실행이 생긴다.",
         counterexample:
-          "Single node나 partition이 허용되지 않는 execution만 다루면 정리의 network model이 성립하지 않습니다.",
+          "노드가 하나뿐이거나 분할을 허용하지 않는 실행만 다루면 정리에서 가정한 네트워크 모델이 성립하지 않는다.",
       },
       {
         id: "partial-synchrony-gst",
         sectionId: "consensus-class",
         intuition:
-          "언젠가 길이 안정되지만 언제인지 모르므로 timeout을 키우며 안정 구간을 기다리는 모델입니다.",
+          "통신이 언젠가 안정되지만 그 시각은 모른다. 대기 시간을 늘리며 안정된 구간을 기다리는 모델이다.",
         workedExample:
-          "Stable delay 300ms에서 timeout 100→200→400ms라면 GST 뒤 400ms round에서 honest proposal·vote가 끝날 수 있습니다.",
+          "통신이 안정된 뒤 지연 시간이 300ms라고 하자. 대기 시간을 100→200→400ms로 늘리면 GST 뒤 400ms를 기다리는 라운드에서 정직한 리더의 제안과 투표를 마칠 수 있다.",
         boundary:
-          "GST 전 progress나 특정 timeout 숫자를 보장하지 않으며 safety는 timeout과 별도 규칙으로 지켜야 합니다.",
+          "GST 전의 진행이나 특정 대기 시간을 보장하지는 않는다. 안전성을 지키려면 대기 시간과 별개의 규칙이 필요하다.",
       },
       {
         id: "consensus-assumption-escape-hatch",
         sectionId: "consensus-class",
         intuition:
-          "불가능성 정리를 이겼다고 말하지 않고 원래 model에 무엇을 더했는지 영수증처럼 남깁니다.",
+          "불가능성 정리를 넘어섰다고 말할 때 원래 모델에 더한 조건을 영수증처럼 남긴다.",
         workedExample:
-          "Partial synchrony는 GST, randomized protocol은 예측 불가능한 coin, failure detector는 suspicion oracle property를 추가합니다.",
+          "부분 동기는 GST를, 무작위 프로토콜은 예측할 수 없는 동전 던지기를 더한다. 실패 감지기는 누구를 의심하는지에 관한 판정 조건을 더한다.",
         boundary:
-          "추가 가정이 실제 deployment에서 검증되지 않으면 theorem의 liveness를 운영 보장으로 옮길 수 없습니다.",
+          "실제 배포 환경에서 추가 가정을 확인하지 못하면 정리의 진행성을 운영 환경에서도 보장한다고 말할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 실행",
         relation:
-          "출금 요청 하나에서 process·message·event의 실제 순서를 추적합니다.",
+          "출금 요청 하나를 따라가며 각 프로세스의 사건과 메시지가 오간 실제 순서를 확인한다.",
         concepts: ["distributed-process-message-execution"],
       },
       {
         label: "02 전제",
-        relation: "같은 장면을 timing·failure·channel 세 축으로 해석합니다.",
+        relation: "같은 장면에서 시간과 고장, 통신 경로를 어떻게 가정했는지 살핀다.",
         concepts: ["distributed-timing-model", "distributed-failure-model"],
       },
       {
         label: "03 목표",
-        relation: "충돌 방지와 최종 진행을 서로 다른 약속으로 구분합니다.",
+        relation: "결정이 충돌하지 않는다는 약속과 결국 합의가 진행된다는 약속을 구분한다.",
         concepts: ["consensus-safety-liveness"],
       },
       {
         label: "04 한계",
         relation:
-          "FLP와 CAP를 각 논문의 formal model 안에서 한 실행으로 읽습니다.",
+          "FLP와 CAP를 각 논문의 모델에서 허용하는 실행 하나씩으로 살펴본다.",
         concepts: [
           "flp-bivalence-impossibility",
           "cap-partition-execution-tradeoff",
@@ -77220,7 +77220,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "05 진행",
         relation:
-          "Partial synchrony와 추가 가정이 liveness 조건을 어떻게 바꾸는지 봅니다.",
+          "부분 동기와 추가 가정에 따라 진행성 조건이 어떻게 달라지는지 본다.",
         concepts: [
           "partial-synchrony-gst",
           "consensus-assumption-escape-hatch",
@@ -77229,7 +77229,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "06 연결",
         relation:
-          "SMR·BFT·공개 참여 합의가 이 글의 어느 전제에서 갈라지는지 부모 지도에 되돌려 놓습니다.",
+          "상위 지도에서 상태 머신 복제(SMR), 비잔틴 장애 허용 합의(BFT), 누구나 참여할 수 있는 합의가 각각 어느 전제에서 갈라지는지 확인한다.",
         concepts: [
           "distributed-timing-model",
           "distributed-failure-model",
@@ -77241,12 +77241,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A가 balance 10→7 update를 B에 보냈지만 B read가 먼저 실행된 trace를 process·local state·message·event로 설명하세요.",
+          "A가 잔액을 10→7로 바꿔 B에 알렸지만 B가 메시지를 받기 전에 잔액을 읽었다. 프로세스와 각자의 상태, 메시지와 사건으로 이 실행을 어떻게 설명할까?",
         answerChecklist: [
-          "A/B local state",
-          "update·send·read event order",
-          "delayed message",
-          "관측 차이만으로 violation 아님",
+          "A와 B가 각자 저장한 잔액",
+          "A가 잔액을 바꾸고 메시지를 보낸 뒤 B가 읽은 순서",
+          "메시지가 늦어 B에는 10이 보임",
+          "보이는 값이 다르다는 사실만으로는 규칙 위반이라고 볼 수 없음",
         ],
         requiredConcepts: ["distributed-process-message-execution"],
         sectionId: "overview",
@@ -77254,12 +77254,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Delay bound가 known·없음·unknown GST 뒤 성립하는 세 환경을 timing model로 분류하고 timeout의 의미를 설명하세요.",
+          "지연 시간의 상한을 아는 경우, 상한이 없는 경우, 언제일지 모르는 GST 뒤에 상한이 생기는 경우는 각각 어떤 시간 모델일까? 대기 시간이 다 됐다는 사실은 각각 무엇을 뜻할까?",
         answerChecklist: [
-          "synchronous",
-          "asynchronous",
-          "partial synchrony",
-          "timeout≠crash proof",
+          "동기 모델은 상한이 알려져 있음",
+          "비동기 모델은 상한이 없음",
+          "부분 동기 모델에서는 언제일지 모르는 GST 뒤에 상한이 성립할 수 있음",
+          "대기 시간이 지나도 중단을 증명할 수 없음",
         ],
         requiredConcepts: ["distributed-timing-model", "partial-synchrony-gst"],
         sectionId: "overview",
@@ -77267,12 +77267,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "응답 중단, 일부 message 누락, 수신자별 double vote를 crash·omission·Byzantine으로 분류하세요.",
+          "응답 중단, 일부 메시지 누락, 상대마다 다른 이중 투표는 중단과 누락, 비잔틴 장애 중 어디에 해당할까?",
         answerChecklist: [
-          "세 failure 구분",
-          "equivocation",
-          "signature 한계",
-          "서로 다른 test fixture",
+          "응답 중단은 중단 고장, 일부 송수신 누락은 누락 고장, 이중 투표는 비잔틴 장애",
+          "같은 단계에 상대마다 모순된 표를 보냄",
+          "서명으로 모순을 입증해도 행동 자체를 막지는 못함",
+          "세 장애의 시험 조건을 따로 준비함",
         ],
         requiredConcepts: ["distributed-failure-model"],
         sectionId: "overview",
@@ -77280,12 +77280,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Partition 중 멈췄다가 회복 후 commit한 trace에서 safety와 liveness를 각각 판정하세요.",
+          "통신이 끊겨 멈췄다가 회복된 뒤 값을 확정했다. 안전성과 진행성을 각각 어떻게 판정할까?",
         answerChecklist: [
-          "conflicting commit 0",
-          "partition 중 progress 중단",
-          "회복 뒤 termination",
-          "별도 oracle",
+          "충돌하는 확정 0건",
+          "분할 중에는 진행이 멈춤",
+          "통신을 회복한 뒤에는 결정이 끝남",
+          "안전성과 진행성을 서로 다른 기준으로 판단함",
         ],
         requiredConcepts: ["consensus-safety-liveness"],
         sectionId: "overview",
@@ -77293,13 +77293,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "‘FLP 때문에 실제 합의는 불가능하다’가 왜 틀렸는지 정리의 전제와 결론으로 고치세요.",
+          "‘FLP 때문에 실제 합의는 불가능하다’는 말에서 잘못된 부분을 정리의 전제와 결론에 맞춰 고치면 어떻게 될까?",
         answerChecklist: [
-          "완전 비동기",
-          "deterministic",
-          "one crash",
-          "nonterminating admissible run 존재",
-          "모든 run 실패 아님",
+          "완전 비동기 환경",
+          "결정적으로 동작하는 프로토콜",
+          "프로세스 하나가 중단될 수 있음",
+          "허용되는 실행 가운데 끝나지 않는 경우가 있음",
+          "모든 실행이 실패한다는 결론은 아님",
         ],
         requiredConcepts: ["flp-bivalence-impossibility"],
         sectionId: "flp",
@@ -77307,12 +77307,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Partition 중 A의 x=1 write 완료 뒤 B read가 온 사례에서 CP·AP response가 각각 무엇을 잃는지 설명하세요.",
+          "분할 중에 A가 x=1 쓰기를 마친 뒤 B에 읽기 요청이 왔다. CP와 AP 방식으로 응답하면 각각 무엇을 잃을까?",
         answerChecklist: [
-          "real-time order",
-          "B stale response",
-          "linearizability 위반",
-          "wait/error면 formal availability 위반",
+          "A의 쓰기가 끝난 뒤 B가 읽기를 시작함",
+          "B가 예전 값 0을 답할 수 있음",
+          "AP에서 0을 답하면 선형화 가능성을 잃음",
+          "CP에서 계속 기다리거나 오류를 답하면 논문에서 정의한 가용성을 잃음",
         ],
         requiredConcepts: ["cap-partition-execution-tradeoff"],
         sectionId: "cap",
@@ -77320,13 +77320,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "FLP bivalence proof의 initial configuration·critical event·commuting event·infinite execution 역할을 설명하세요.",
+          "FLP에서 두 값이 모두 가능한 상태를 이용해 증명할 때 초기 구성과 결정을 좁힐 사건, 순서를 바꿔도 되는 사건과 무한 실행은 각각 어떤 역할을 할까?",
         answerChecklist: [
-          "bivalent initial existence",
-          "univalent critical event",
-          "event reordering/commutativity",
-          "admissible nondeciding execution",
-          "존재 증명 경계",
+          "두 결정을 모두 할 수 있는 초기 구성이 존재함",
+          "결정을 한쪽으로 좁히는 사건이 있음",
+          "순서를 바꿔도 되는 다른 사건을 먼저 실행함",
+          "두 가능성을 남기면서 결정하지 않는 허용 실행을 구성함",
+          "그런 실행이 존재한다는 데까지 증명함",
         ],
         requiredConcepts: [
           "flp-bivalence-impossibility",
@@ -77337,13 +77337,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stable delay 300ms, timeout 100→200→400ms인 partial-synchrony run에서 언제 progress argument가 가능하고 safety가 왜 별도인지 설명하세요.",
+          "지연 시간이 300ms로 안정되고 대기 시간을 100→200→400ms로 늘리는 부분 동기 실행에서 언제 진행성을 논할 수 있을까? 안전성은 왜 따로 살펴야 할까?",
         answerChecklist: [
-          "unknown GST",
-          "400ms가 delay를 덮음",
-          "honest leader 조건",
-          "view/certificate safety",
-          "GST 전 progress 비보장",
+          "GST를 미리 알 수 없음",
+          "400ms가 실제 지연 300ms보다 김",
+          "정직한 리더와 충분히 통신해야 함",
+          "뷰와 인증서에 관한 규칙으로 안전성을 지킴",
+          "GST 전의 진행은 보장하지 않음",
         ],
         requiredConcepts: [
           "partial-synchrony-gst",
@@ -77354,13 +77354,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Leader kill·selective send·double vote·12초 partition을 포함한 failure-injection matrix와 oracle을 설계하세요.",
+          "리더 중단과 선택적 전송, 이중 투표, 12초 분할을 시험할 때 장애별 조건과 결과 판정 기준을 어떻게 정할까?",
         answerChecklist: [
-          "fault model별 fixture",
-          "conflicting/invalid commit 0",
-          "partition heal timestamp",
-          "p95 recovery/undecided count",
-          "trace·binary·config provenance",
+          "장애 모델별로 시험 조건을 준비함",
+          "충돌하거나 유효하지 않은 확정이 0건인지 확인함",
+          "통신 분할이 해소된 시각을 기록함",
+          "복구 시간의 95백분위수(p95)와 미결정 건수를 잼",
+          "실행 기록과 실행 파일, 설정의 출처를 남김",
         ],
         requiredConcepts: [
           "distributed-failure-model",
@@ -77371,14 +77371,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Deterministic asynchronous protocol의 liveness를 개선할 때 partial synchrony·randomness·failure detector 중 하나를 선택하고 release gate를 제시하세요.",
+          "결정적 비동기 프로토콜의 진행성을 개선하려고 부분 동기, 무작위성, 실패 감지기 중 하나를 택한다면 무엇을 확인한 뒤 배포할까?",
         answerChecklist: [
-          "추가 가정 명시",
-          "theorem 적용 범위",
-          "same-condition baseline/candidate",
-          "safety hard gate",
-          "liveness metric",
-          "rollback trigger",
+          "추가한 가정을 명시함",
+          "정리가 적용되는 범위를 밝힘",
+          "같은 조건에서 기존 판과 후보 판을 비교함",
+          "안전성 위반이 없어야 배포함",
+          "진행성을 별도 지표로 확인함",
+          "이전 판으로 되돌릴 조건을 정함",
         ],
         requiredConcepts: [
           "consensus-assumption-escape-hatch",
@@ -81113,38 +81113,38 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/smr-theory": {
     entryLevel: true,
     entryNote:
-      "Key-value command 두 개와 replica 세 개로 시작합니다. Paxos·Raft 이름을 외우기 전에 order→commit→apply→reply 경계를 계산합니다.",
+      "키와 값으로 된 명령 두 개를 세 복제본이 처리한다. Paxos와 Raft를 살피기 전에 명령의 순서를 정하고 확정하고 적용한 뒤 응답하기까지 어디서 값이 바뀌는지 계산해 본다.",
     coreIdea:
-      "SMR은 같은 initial state와 deterministic transition을 가진 replica가 consensus로 정한 같은 command log를 순서대로 apply해 하나의 fault-tolerant service처럼 동작하게 합니다.",
+      "상태 머신 복제(SMR)에서는 같은 상태에서 출발한 복제본들이 합의로 정한 명령의 기록을 앞에서부터 같은 규칙으로 적용한다. 규칙이 결정적이므로 여러 복제본이 장애를 견디는 하나의 서비스처럼 동작한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "smr-deterministic-transition",
-        role: "같은 ordered command가 같은 state를 만드는 조건을 계산합니다.",
+        role: "순서가 같은 명령을 적용했을 때 어떤 조건에서 같은 상태가 되는지 계산한다.",
       },
       {
         id: "total-order-broadcast-contract",
-        role: "Network arrival와 protocol delivery order를 구분합니다.",
+        role: "네트워크로 도착하는 차례와 프로토콜이 전달하는 차례를 구별한다.",
       },
       {
         id: "replicated-log-commit-apply",
-        role: "Append·commit·apply·reply 상태를 분리합니다.",
+        role: "로그에 추가한 단계와 확정한 단계, 적용한 단계와 응답한 단계를 나눈다.",
       },
       {
         id: "crash-majority-quorum",
-        role: "Majority 교집합과 crash availability를 계산합니다.",
+        role: "두 과반 집합이 얼마나 겹치는지, 몇 개가 멈춰도 응답할 수 있는지 계산한다.",
       },
       {
         id: "raft-term-log-safety",
-        role: "Term·prefix·election·commit 규칙을 연결합니다.",
+        role: "임기와 로그 앞부분의 일치 여부가 선거와 확정 규칙에 어떻게 연결되는지 살핀다.",
       },
       {
         id: "paxos-promise-chosen-invariant",
-        role: "Promise와 adopted value로 chosen value를 보존합니다.",
+        role: "낮은 번호의 제안을 거절하겠다는 약속과 앞선 값을 이어받는 규칙으로 선택된 값을 보존한다.",
       },
       {
         id: "smr-client-effect-boundary",
-        role: "Reply loss retry와 external effect의 exactly-once 한계를 설명합니다.",
+        role: "응답을 잃었을 때의 재시도와 외부에 미치는 효과를 살피며 어디까지 정확히 한 번만 실행할 수 있는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -81152,81 +81152,81 @@ export const ARTICLE_LEARNING: Readonly<
         id: "smr-deterministic-transition",
         sectionId: "overview",
         intuition:
-          "같은 출발 장부에 같은 명령을 같은 순서로 적용하면 같은 장부가 된다는 복제 원리입니다.",
+          "처음 장부가 같고 같은 명령을 같은 순서로 적용하면 마지막 장부도 같아진다는 복제 원리다.",
         workedExample:
-          "S0=10에서 deposit 3, withdraw 1을 같은 순서로 적용한 세 replica는 모두 12와 같은 두 result를 만듭니다.",
+          "S0=10에서 입금 3과 출금 1을 이 차례로 적용하면 세 복제본이 돌려주는 두 결과가 각각 같고 마지막 잔액은 모두 12다.",
         boundary:
-          "Clock·random·external read처럼 replica마다 다른 입력이 transition 안에 남으면 log가 같아도 state가 갈라집니다.",
+          "시각이나 난수, 외부에서 읽은 값처럼 복제본마다 달라질 수 있는 입력을 그대로 써서 상태를 바꾸면 로그가 같아도 결과가 다를 수 있다.",
       },
       {
         id: "total-order-broadcast-contract",
         sectionId: "total-order",
         intuition:
-          "쪽지가 도착한 순서는 달라도 게시판에 올리는 순서는 모두 같게 정하는 계약입니다.",
+          "쪽지가 도착한 차례는 달라도 게시판에 올리는 순서는 모두 같게 정하는 약속이다.",
         workedExample:
-          "R1에 A,B가 도착하고 R2에 B,A가 도착해도 둘 다 log index 7=A, 8=B로 deliver합니다.",
+          "R1에는 A, B가 오고 R2에는 B, A가 와도 둘 다 로그 7번에 A, 8번에 B를 넣어 그 차례로 전달한다.",
         boundary:
-          "Receive와 deliver는 다르며 wall-clock timestamp를 전역 순서로 보장하는 개념도 아닙니다.",
+          "메시지를 받는 일과 전달하는 일은 다르다. 실제 시계에 찍힌 시각대로 전체 순서를 정한다는 보장도 없다.",
       },
       {
         id: "replicated-log-commit-apply",
         sectionId: "log-replication",
         intuition:
-          "내 공책에 쓴 것, 과반이 보관한 것, 장부에 반영한 것, 고객에게 성공을 알린 것을 나눕니다.",
+          "내 공책에 적은 단계부터 과반이 보관한 단계와 장부에 반영한 단계, 고객에게 성공을 알린 단계까지 구분한다.",
         workedExample:
-          "Leader append 뒤 crash면 uncommitted일 수 있고, majority commit 뒤 reply loss면 retry에서 이전 result를 찾아야 합니다.",
+          "리더가 자기 로그에 쓴 뒤 멈췄다면 아직 확정되지 않았을 수 있다. 과반으로 확정한 뒤 응답을 잃었다면 재시도할 때 이전 결과를 찾아야 한다.",
         boundary:
-          "Local append나 follower ACK 하나를 client-visible commit으로 읽으면 안 됩니다.",
+          "리더 한 곳이 기록을 추가했거나 팔로어 하나가 ACK를 보냈다는 사실만으로 고객에게 알릴 수 있을 만큼 확정됐다고 볼 수 없다.",
       },
       {
         id: "crash-majority-quorum",
         sectionId: "log-replication",
         intuition:
-          "절반보다 큰 두 모임은 적어도 한 사람을 공유하므로 이전 결정의 증거가 새 모임에 남습니다.",
+          "절반보다 큰 두 모임에는 적어도 한 명이 양쪽에 속한다. 그래서 이전 결정의 증거가 새 모임에도 남는다.",
         workedExample:
-          "n=5이면 q=3이고 두 quorum 교집합은 최소 1입니다. 2 crash 뒤에도 나머지 3개가 quorum입니다.",
+          "n=5이면 과반은 q=3이고 두 정족수는 최소 1곳에서 겹친다. 2개가 멈춰도 나머지 3개가 정족수를 채운다.",
         boundary:
-          "그 한 process가 정직하다는 보장이 필요한 Byzantine model에는 이 계산만으로 부족합니다.",
+          "공통으로 속한 한 프로세스가 정직하다는 보장까지 필요한 비잔틴 모델에는 이 계산만으로 부족하다.",
       },
       {
         id: "raft-term-log-safety",
         sectionId: "log-replication",
         intuition:
-          "새 반장은 이전에 확정한 장부보다 뒤처지지 않아야 하며 epoch 번호로 옛 반장의 메시지를 거절합니다.",
+          "새 반장의 장부는 이미 확정한 기록보다 뒤처지면 안 된다. 임기 번호를 보고 옛 반장의 메시지를 거절한다.",
         workedExample:
-          "Term 4 index 9가 commit됐다면 term 5 candidate의 last term/index가 voter보다 덜 up-to-date할 때 vote를 받지 못합니다.",
+          "임기 4의 9번 항목을 확정했다고 하자. 임기 5 후보의 마지막 임기와 번호를 비교했을 때 투표자의 기록보다 오래됐다면 그 표를 얻지 못한다.",
         boundary:
-          "Timeout과 leader election은 progress 장치이며 committed-prefix safety를 혼자 증명하지 않습니다.",
+          "대기 시간과 리더 선거는 진행을 돕지만 이것만으로는 확정한 로그 앞부분의 안전성을 증명할 수 없다.",
       },
       {
         id: "paxos-promise-chosen-invariant",
         sectionId: "paxos",
         intuition:
-          "새 투표를 열 때 이전 투표에서 이미 선택됐을 수 있는 답을 이어받아 선택을 뒤집지 않습니다.",
+          "새 투표를 열 때 이전 투표에서 이미 선택됐을 수 있는 답을 이어받으면 앞선 선택이 뒤집히지 않는다.",
         workedExample:
-          "Prepare quorum의 accepted records 중 (5,A)가 가장 높으면 proposal 8도 A를 Accept하도록 보냅니다.",
+          "준비 요청에 답한 정족수의 수락 기록 중 (5,A)의 번호가 가장 크다면 제안 8도 A를 수락해 달라고 요청한다.",
         boundary:
-          "한 slot agreement가 Multi-Paxos log recovery·reconfiguration·client dedupe 전체를 해결하지 않습니다.",
+          "한 자리의 결정이 일치해도 Multi-Paxos의 로그 복구와 참여자 재구성, 클라이언트 요청 중복 제거를 모두 해결한 것은 아니다.",
         proofIdea:
-          "이전 Accept quorum과 새 Prepare quorum의 교집합, promise의 낮은-number 거절, 최고 accepted value adoption을 결합합니다.",
+          "이전 수락 정족수와 새 준비 정족수의 교집합을 이용한다. 낮은 번호의 제안을 거절하겠다는 약속과 수락한 제안 중 번호가 가장 큰 제안의 값을 채택하는 규칙도 함께 쓴다.",
         counterexample:
-          "Disjoint quorum을 허용하면 한쪽은 A, 다른 쪽은 B를 chosen할 수 있어 invariant가 깨집니다.",
+          "서로 겹치지 않는 정족수를 허용하면 한쪽에서는 A를, 다른 쪽에서는 B를 선택할 수 있어 한 값만 선택한다는 원칙이 깨진다.",
       },
       {
         id: "smr-client-effect-boundary",
         sectionId: "overview",
         intuition:
-          "성공 답변이 길에서 사라져 같은 요청이 다시 와도 내부 명령과 외부 결제를 두 번 실행하지 않게 하는 경계입니다.",
+          "성공 응답이 사라져 같은 요청을 다시 받더라도 내부 명령과 외부 결제를 중복 실행하지 않도록 각각 어디까지 보장해야 하는지 정한다.",
         workedExample:
-          "r-17 increment가 commit되고 reply가 손실되면 request-result table에서 r-17의 기존 result를 반환합니다.",
+          "r-17이라는 증가 요청을 확정한 뒤 응답이 사라지면 요청별 결과 표에서 r-17의 기존 결과를 찾아 돌려준다.",
         boundary:
-          "Replicated log가 외부 payment API까지 원자적으로 commit하거나 자동 exactly-once로 만드는 것은 아닙니다.",
+          "외부 결제 API의 실행까지 복제 로그와 한꺼번에 확정하거나 자동으로 한 번만 실행할 수는 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 선수",
-        relation: "Execution·failure·safety/liveness model을 재사용합니다.",
+        relation: "앞에서 본 실행·고장 모델과 안전성·진행성의 구분을 다시 쓴다.",
         concepts: [
           "distributed-process-message-execution",
           "distributed-failure-model",
@@ -81236,17 +81236,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "01 상태",
         relation:
-          "동일 state·ordered input·deterministic transition을 고정합니다.",
+          "같은 시작 상태와 명령 순서, 결정적 상태 전이 규칙을 정한다.",
         concepts: ["smr-deterministic-transition"],
       },
       {
         label: "02 순서",
-        relation: "Arrival과 delivery를 나눠 total-order log를 만듭니다.",
+        relation: "도착과 전달을 구분해 전체 명령의 순서를 정한 로그를 만든다.",
         concepts: ["total-order-broadcast-contract"],
       },
       {
         label: "03 복제",
-        relation: "Majority와 Raft rule로 append·commit·apply를 전진합니다.",
+        relation: "과반 조건과 Raft 규칙에 따라 로그에 추가하고 확정한 뒤 적용한다.",
         concepts: [
           "crash-majority-quorum",
           "raft-term-log-safety",
@@ -81256,12 +81256,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "04 선택",
         relation:
-          "Paxos promise와 quorum 교집합으로 chosen value를 보존합니다.",
+          "Paxos의 약속과 정족수 교집합으로 이미 선택한 값을 보존한다.",
         concepts: ["paxos-promise-chosen-invariant"],
       },
       {
         label: "05 효과",
-        relation: "Client retry와 external effect를 log commit에서 분리합니다.",
+        relation: "클라이언트의 재시도와 외부에 미치는 효과를 로그 확정과 구별한다.",
         concepts: ["smr-client-effect-boundary", "agent-replay-idempotency"],
       },
     ],
@@ -81269,13 +81269,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "S0=10에서 deposit 3과 withdraw 1을 세 replica가 같은 순서로 적용할 때 state와 필요한 전제를 설명하세요.",
+          "S0=10에서 세 복제본이 입금 3과 출금 1을 같은 차례로 적용하면 어떤 상태가 될까? 어떤 전제가 필요할까?",
         answerChecklist: [
-          "ordered log",
-          "deterministic δ",
-          "final state 12",
-          "same initial state",
-          "clock/random boundary",
+          "명령 순서를 정한 로그",
+          "결정적인 상태 전이 함수 δ",
+          "마지막 잔액 12",
+          "세 복제본의 시작 상태가 같음",
+          "시각과 난수처럼 달라질 입력을 따로 고정함",
         ],
         requiredConcepts: ["smr-deterministic-transition"],
         sectionId: "overview",
@@ -81283,13 +81283,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "R1은 A,B 순으로, R2는 B,A 순으로 receive했지만 둘 다 A,B로 deliver하는 trace에서 arrival·delivery와 네 성질을 구분하세요.",
+          "R1은 A, B 순으로 받고 R2는 B, A 순으로 받았다. 둘 다 A, B 순으로 전달했다면 도착과 전달은 어떻게 다르고 네 가지 성질은 어떻게 드러날까?",
         answerChecklist: [
-          "agreement",
-          "total order",
-          "integrity",
-          "conditional validity",
-          "receive≠deliver",
+          "일치는 한 정상 프로세스가 전달하면 나머지도 결국 전달함",
+          "전체 순서는 두 메시지의 앞뒤가 같음",
+          "무결성은 중복되거나 없던 메시지가 전달되지 않음",
+          "유효성은 조건을 갖추면 정상 발신자의 메시지가 결국 전달됨",
+          "수신 버퍼 도착과 상태 머신에 전달한 시점을 구분함",
         ],
         requiredConcepts: ["total-order-broadcast-contract"],
         sectionId: "total-order",
@@ -81297,13 +81297,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Leader local append, follower ACK, quorum commit, state apply, client reply를 순서대로 놓고 crash cut마다 복구 판단을 적으세요.",
+          "리더의 로그 추가, 팔로어의 ACK, 정족수에 따른 확정, 상태 적용, 클라이언트 응답의 순서는 어떠할까? 각 시점에 멈추면 무엇을 복구해야 할까?",
         answerChecklist: [
-          "다섯 상태",
-          "uncommitted suffix",
-          "committed prefix",
-          "apply index",
-          "reply loss retry",
+          "리더 기록과 팔로어 확인, 정족수 확정, 상태 적용과 응답의 다섯 단계",
+          "미확정 뒷부분은 되돌릴 수 있음",
+          "확정된 앞부분은 복구 뒤에도 남아야 함",
+          "마지막으로 적용한 번호에서 이어 감",
+          "응답을 잃고 재시도하면 기존 결과를 찾음",
         ],
         requiredConcepts: ["replicated-log-commit-apply"],
         sectionId: "log-replication",
@@ -81311,13 +81311,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=5의 majority q와 두 quorum 최소 교집합, 허용 가능한 crash 수를 계산하세요.",
+          "n=5일 때 과반 q, 두 정족수의 최소 교집합, 중단을 견딜 수 있는 복제본 수는 각각 얼마일까?",
         answerChecklist: [
-          "q=3",
-          "2q-n=1",
-          "f=2",
-          "partition에 따른 liveness",
-          "Byzantine 비적용",
+          "과반 q=3",
+          "최소 교집합 2q-n=1",
+          "허용할 수 있는 중단 f=2",
+          "분할된 각 집단이 정족수보다 작으면 진행할 수 없음",
+          "비잔틴 장애에는 이 조건만으로 부족함",
         ],
         requiredConcepts: ["crash-majority-quorum"],
         sectionId: "log-replication",
@@ -81325,13 +81325,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Raft의 term, prevLogTerm/index check, election restriction, current-term commit rule이 각각 막는 실패를 설명하세요.",
+          "Raft의 임기, prevLogTerm과 prevLogIndex 검사, 선거 제한, 현재 임기의 확정 규칙은 각각 어떤 실패를 막을까?",
         answerChecklist: [
-          "stale leader",
-          "prefix conflict",
-          "뒤처진 candidate",
-          "current-term majority",
-          "safety/liveness 분리",
+          "임기 번호로 이전 리더의 메시지를 거절함",
+          "앞 항목의 임기와 번호로 충돌을 확인함",
+          "로그가 뒤처진 후보에게 투표하지 않음",
+          "현재 임기의 항목을 과반이 저장한 뒤 확정함",
+          "안전성 규칙과 진행 조건을 구별함",
         ],
         requiredConcepts: ["raft-term-log-safety"],
         sectionId: "log-replication",
@@ -81339,13 +81339,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Prepare quorum의 accepted records가 none, (3,B), (5,A)라면 proposal 8이 어떤 value를 선택해야 하고 왜인지 설명하세요.",
+          "준비 요청에 답한 정족수의 수락 기록이 없음, (3,B), (5,A)라면 제안 8은 어떤 값을 골라야 할까? 이유는 무엇일까?",
         answerChecklist: [
-          "highest accepted=5",
-          "A adoption",
-          "promise",
-          "Accept quorum",
-          "chosen invariant",
+          "수락한 제안 가운데 최고 번호는 5",
+          "제안 8은 A를 채택함",
+          "약속보다 낮은 번호는 거절함",
+          "같은 제안으로 수락 정족수를 채워야 함",
+          "한 자리에 서로 다른 두 값이 선택되지 않음",
         ],
         requiredConcepts: ["paxos-promise-chosen-invariant"],
         sectionId: "paxos",
@@ -81353,13 +81353,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Total-order broadcast에서 SMR을 구성하고 deterministic transition이 없을 때의 반례를 만드세요.",
+          "전체 순서 방송으로 SMR을 구성할 때 상태 전이가 결정적이지 않으면 어떤 반례가 생길까?",
         answerChecklist: [
-          "same initial state",
-          "same delivered prefix",
-          "inductive transition",
-          "clock/random counterexample",
-          "input capture",
+          "같은 초기 상태",
+          "전달된 로그 앞부분이 같음",
+          "결정적인 상태 전이로 한 단계씩 같음을 보임",
+          "시각이나 난수가 다르면 결과가 달라지는 반례",
+          "달라질 입력을 명령이나 기록에 고정함",
         ],
         requiredConcepts: [
           "total-order-broadcast-contract",
@@ -81370,13 +81370,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Raft leader가 current-term entry를 commit하기 전후에 crash하는 failure matrix와 oracle을 설계하세요.",
+          "Raft 리더가 현재 임기의 항목을 확정하기 직전이나 직후에 멈춘다면 두 상황을 어떻게 시험하고 무엇으로 결과를 판정할까?",
         answerChecklist: [
-          "append/ACK/commit/apply/reply cuts",
-          "term/index lineage",
-          "committed prefix preservation",
-          "uncommitted rollback",
-          "state digest/result receipt",
+          "항목 추가와 ACK, 확정과 적용, 응답 시점을 나눠 시험함",
+          "임기와 로그 번호의 이력을 대조함",
+          "확정된 앞부분을 보존함",
+          "미확정 부분만 되돌림",
+          "상태 요약값과 요청 결과 증거를 비교함",
         ],
         requiredConcepts: [
           "raft-term-log-safety",
@@ -81387,14 +81387,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Paxos promise·quorum intersection·highest accepted adoption으로 서로 다른 두 chosen value가 생기지 않는 증명 아이디어와 disjoint 반례를 설명하세요.",
+          "Paxos의 약속과 정족수 교집합, 수락한 최고 번호의 값을 이어받는 규칙으로 두 값이 동시에 선택되지 않음을 어떻게 보일까? 정족수가 겹치지 않으면 어떤 반례가 생길까?",
         answerChecklist: [
-          "old accept quorum",
-          "new prepare quorum",
-          "intersection",
-          "highest accepted chain",
-          "lower proposal rejection",
-          "disjoint counterexample",
+          "이전 수락 정족수",
+          "새 준비 요청에 답한 정족수",
+          "두 정족수에 모두 속한 수락자가 있음",
+          "수락한 최고 번호의 값을 차례로 이어받음",
+          "약속보다 낮은 번호를 거절함",
+          "두 정족수가 겹치지 않으면 서로 다른 값을 선택할 수 있음",
         ],
         requiredConcepts: [
           "paxos-promise-chosen-invariant",
@@ -81405,14 +81405,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Commit 직후 reply loss와 external payment 성공 직후 crash를 함께 견디는 client/effect 계약과 release test를 설계하세요.",
+          "확정 직후 응답이 사라지고 외부 결제 성공 직후 프로세스가 멈추는 상황을 모두 견디려면 클라이언트와 외부 처리 사이에 어떤 약속과 배포 전 시험이 필요할까?",
         answerChecklist: [
-          "stable request/operation ID",
-          "committed result table",
-          "outbox/effect receipt",
-          "status reconciliation",
-          "duplicate effect hard gate",
-          "rollback/compensation boundary",
+          "재시도해도 요청과 작업 식별자를 유지함",
+          "확정된 결과 표를 복구함",
+          "아웃박스와 외부 처리 증거를 확인함",
+          "외부 처리 상태와 기록을 대조함",
+          "중복 실행이 한 건이라도 있으면 배포하지 않음",
+          "기록을 되돌릴 때와 이미 처리한 일을 보상할 때를 구분함",
         ],
         requiredConcepts: [
           "smr-client-effect-boundary",
@@ -82736,42 +82736,42 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/bft-theory": {
     entryLevel: true,
     entryNote:
-      "A·B·C·D 네 명 중 D 한 명이 주문 7의 승인과 취소에 모두 서명하는 사례에서 필요한 표 수와 잠금 이유를 계산합니다.",
+      "A·B·C·D 네 명 중 D 한 명이 주문 7을 승인하자는 표와 취소하자는 표에 모두 서명한다. 이때 몇 표가 필요하며 왜 잠금을 두는지 계산해 본다.",
     coreIdea:
-      "BFT는 fault model에 맞는 quorum overlap과 honest signing rule을 certificate·lock·view change에 연결해 safety를 항상 지키고 partial synchrony가 회복되면 progress를 얻습니다.",
+      "비잔틴 장애를 견디는 합의(BFT)에서는 장애 조건에 맞게 두 정족수가 얼마나 겹쳐야 할지 정하고 정직한 사람이 지킬 서명 규칙을 둔다. 이 규칙을 인증서와 잠금, 대표 교체에 적용하면 안전성을 늘 지키고 부분 동기 조건이 회복됐을 때 진행할 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "bft-authenticated-equivocation",
-        role: "Signature와 honesty·equivocation evidence의 경계를 설명합니다.",
+        role: "서명으로 누구의 말인지 확인하는 일과 정직성 판단, 서로 모순되는 메시지를 입증하는 일을 구별한다.",
       },
       {
         id: "bft-quorum-certificate",
-        role: "같은 phase·value에 대한 typed signer evidence를 정의합니다.",
+        role: "같은 단계에서 같은 값에 동의한 서명자들의 증거를 정해진 형식으로 나타낸다.",
       },
       {
         id: "bft-honest-quorum-intersection",
-        role: "3f+1·2f+1의 honest overlap을 계산합니다.",
+        role: "전체 3f+1명 중 2f+1명이 동의할 때 두 집단에 공통으로 속한 정직한 사람 수를 계산한다.",
       },
       {
         id: "bft-lock-certificate-safety",
-        role: "Overlap을 conflicting commit 방지 규칙에 연결합니다.",
+        role: "공통 서명자와 투표 규칙이 어떻게 충돌하는 확정을 막는지 설명한다.",
       },
       {
         id: "bft-view-change-evidence",
-        role: "Leader 교체 때 safe evidence를 인계합니다.",
+        role: "대표를 교체할 때 안전한 제안의 근거를 넘긴다.",
       },
       {
         id: "bft-partial-synchrony-progress",
-        role: "GST 전 safety와 GST 뒤 liveness를 나눕니다.",
+        role: "통신이 안정되는 시점(GST) 전의 안전성과 GST 뒤의 진행성을 나눠 본다.",
       },
       {
         id: "bft-weight-membership-snapshot",
-        role: "Signer count와 weighted stake threshold를 분리합니다.",
+        role: "서명자 수로 정한 기준과 지분의 무게로 정한 기준을 구별한다.",
       },
       {
         id: "bft-failure-injection-release-gate",
-        role: "Adversarial schedule의 paired 채택 검사를 설계합니다.",
+        role: "같은 순서로 장애를 겪은 후보들을 짝지어 비교하는 채택 검사를 설계한다.",
       },
     ],
     conceptExplanations: [
@@ -82779,90 +82779,90 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bft-authenticated-equivocation",
         sectionId: "byzantine-model",
         intuition:
-          "서명된 편지는 누가 썼는지는 알 수 있지만 그 사람이 서로 다른 사람에게 다른 지시를 보내는 것을 막지는 못합니다.",
+          "서명한 편지를 보면 누가 썼는지 알 수 있다. 그래도 그 사람이 상대에 따라 다른 지시를 보내는 일을 막을 수는 없다.",
         workedExample:
-          "F가 A에게 signed vote(x), B에게 signed vote(y)를 보내면 두 signature 모두 valid해도 함께 equivocation evidence가 됩니다.",
+          "F가 A에게 x에 서명한 표를, B에게 y에 서명한 표를 보낸다. 두 서명 모두 유효해도 나란히 놓으면 모순된 표를 보냈다는 증거가 된다.",
         boundary:
-          "Valid signature는 value validity·membership authorization·honesty의 증명이 아닙니다.",
+          "서명이 유효해도 값이 타당한지, 명단에서 허용한 참여자인지, 정직한지까지 입증되지는 않는다.",
       },
       {
         id: "bft-quorum-certificate",
         sectionId: "names",
         intuition:
-          "같은 사건·단계·값에 동의한 서로 다른 참여자의 서명 묶음입니다.",
+          "같은 사건과 단계에서 같은 값에 동의한 서로 다른 참여자의 서명을 한데 모은 것이다.",
         workedExample:
-          "View 7, height 10, prepare, digest x에 A·B·C의 distinct valid signature를 묶어 certificate를 만듭니다.",
+          "진행 차수 7과 높이 10의 준비 단계에서 요약값 x에 동의한 A·B·C의 유효한 서명을 한 사람당 한 표씩 묶어 인증서를 만든다.",
         boundary:
-          "Phase·view·height·domain이 다른 vote나 duplicate signer를 한 certificate로 세면 안 됩니다.",
+          "단계와 진행 차수, 높이, 적용 대상이 다른 표를 한 인증서로 묶으면 안 된다. 서명자가 같은 표도 중복해 세지 않는다.",
       },
       {
         id: "bft-honest-quorum-intersection",
         sectionId: "faulty-threshold",
         intuition:
-          "두 큰 모임이 공유하는 사람이 fault 수보다 많으면 적어도 한 명은 honest입니다.",
+          "두 모임에 모두 속한 사람 수가 장애 수보다 많다면 정직한 사람이 적어도 한 명 있다.",
         workedExample:
-          "n=4,f=1,q=3이면 두 quorum은 최소 2=f+1명이 겹치므로 모두 faulty일 수 없습니다.",
+          "n=4, f=1, q=3이면 두 정족수에서 최소 2=f+1명이 겹친다. 이 사람들이 전부 장애를 일으킬 수는 없다.",
         boundary:
-          "Equal-weight fixed membership 계산이며 overlap만으로 honest signing rule을 대신하지 않습니다.",
-        proofIdea: "|Q1∩Q2|≥2q−n에 n=3f+1,q=2f+1을 대입합니다.",
+          "명단이 고정되고 한 사람당 한 표일 때의 계산이다. 정족수가 겹쳐도 정직한 사람이 지킬 서명 규칙은 필요하다.",
+        proofIdea: "|Q1∩Q2|≥2q−n에 n=3f+1과 q=2f+1을 넣어 계산한다.",
         counterexample:
-          "q=2이면 {A,B}와 {C,D}가 겹치지 않아 conflicting certificate를 만들 수 있습니다.",
+          "q=2라면 {A,B}와 {C,D}에 공통으로 속한 사람이 없어 서로 충돌하는 인증서를 만들 수 있다.",
       },
       {
         id: "bft-lock-certificate-safety",
         sectionId: "safety-liveness",
         intuition:
-          "한 번 강한 증거를 보고 잠근 honest replica는 더 강한 안전 증거 없이 반대편에 서명하지 않습니다.",
+          "충분한 근거를 보고 잠근 정직한 복제본은 안전을 입증하는 더 강한 증거 없이는 반대편에 서명하지 않는다.",
         workedExample:
-          "x certificate로 lock한 B가 stale y proposal을 거절해 Qx·Qy의 honest overlap이 두 commit을 막습니다.",
+          "x 인증서를 보고 잠근 B가 뒤늦게 온 y 제안을 거절한다. Qx와 Qy에 모두 속한 정직한 B 덕분에 두 값이 모두 확정되는 일을 막는다.",
         boundary:
-          "Protocol별 phase·unlock·commit rule은 다르므로 2f+1 vote만 보고 임의 phase에서 commit하면 안 됩니다.",
+          "단계와 잠금 해제, 확정 규칙은 프로토콜마다 다르다. 2f+1표가 모였다는 사실만 보고 아무 단계에서나 확정해서는 안 된다.",
       },
       {
         id: "bft-view-change-evidence",
         sectionId: "safety-liveness",
         intuition:
-          "반장을 바꾸더라도 이전 장부의 가장 강한 영수증을 새 반장에게 넘깁니다.",
+          "반장이 바뀌어도 이전 장부의 가장 강한 증빙을 새 반장에게 넘긴다.",
         workedExample:
-          "Timeout quorum의 highest certificate가 x이면 새 leader가 그 evidence와 양립하는 x 또는 descendant를 제안합니다.",
+          "대기 시간 만료를 알린 정족수가 가진 최고 인증서가 x라면 새 대표는 그 증거와 양립하는 x나 이를 잇는 후보를 제안한다.",
         boundary:
-          "Timeout은 old leader가 Byzantine이라는 완전한 증명도, lock을 지우는 권한도 아닙니다.",
+          "대기 시간이 지나도 이전 대표가 비잔틴 장애를 일으켰다고 완전히 증명할 수 없다. 잠금을 지울 권한도 생기지 않는다.",
       },
       {
         id: "bft-partial-synchrony-progress",
         sectionId: "byzantine-model",
         intuition:
-          "Network가 불안정할 때는 멈출 수 있지만 모순을 만들지 않고, 안정된 뒤 정직 leader를 만나면 다시 갑니다.",
+          "네트워크가 불안정할 때 합의가 멈출 수 있어도 충돌하는 결정을 만들어서는 안 된다. 안정된 뒤 정직한 대표를 만나면 진행을 재개한다.",
         workedExample:
-          "GST 전 세 view가 timeout돼도 conflicting commit 0을 지키고 GST 뒤 view 4에서 certificate·commit이 전진합니다.",
+          "GST 전에 세 차례 대기 시간이 다 지나도 충돌하는 확정은 0건으로 유지한다. GST 뒤 4번째 차수에 인증서를 모으고 값을 확정한다.",
         boundary:
-          "GST 이전 latency 상한이나 모든 순간의 liveness를 보장하지 않습니다.",
+          "GST 전의 지연 상한이나 모든 순간의 진행성을 보장하지는 않는다.",
       },
       {
         id: "bft-weight-membership-snapshot",
         sectionId: "faulty-threshold",
         intuition:
-          "표를 셀 때 어느 명부와 어느 weight 표를 썼는지 영수증에 고정합니다.",
+          "표를 셀 때 어떤 명단과 가중치 표를 적용했는지 증거에 남긴다.",
         workedExample:
-          "Epoch e의 total weight 100과 threshold 67을 certificate에 묶으면 key 40개가 아니라 signed weight 합을 검증합니다.",
+          "시기 e의 전체 표 무게 100과 문턱 67을 인증서에 묶었다면 키 40개라는 수를 세지 않고 서명한 표의 무게를 합쳐 검증한다.",
         boundary:
-          "Equal signer count와 stake weight, current epoch와 next epoch를 섞으면 threshold 계산이 달라집니다.",
+          "한 사람당 한 표로 센 수와 지분에 따른 표 무게를 섞거나 현재 시기와 다음 시기를 섞으면 문턱 계산이 달라진다.",
       },
       {
         id: "bft-failure-injection-release-gate",
         sectionId: "safety-liveness",
         intuition:
-          "거짓말·침묵·지연·재시작을 같은 순서로 후보 둘에 넣고 모순 0과 회복 시간을 따로 봅니다.",
+          "두 후보가 거짓말과 침묵, 지연과 재시작을 같은 차례로 겪게 한 뒤 충돌이 0건인지와 회복에 걸린 시간을 나눠 본다.",
         workedExample:
-          "같은 seed에서 equivocation·partition·stale replay를 주입하고 committed digest conflict=0, GST 뒤 recovery p95를 비교합니다.",
+          "같은 난수 초깃값으로 서로 모순되는 메시지와 분할, 오래된 메시지의 재전달을 시험한다. 확정한 요약값의 충돌이 0건인지와 GST 뒤 복구 시간의 95백분위수(p95)를 비교한다.",
         boundary:
-          "정상 happy-path throughput만으로 Byzantine safety나 partition recovery를 입증하지 않습니다.",
+          "정상일 때의 처리량만으로는 비잔틴 장애가 있을 때의 안전성이나 통신 분리 뒤의 복구 능력을 입증할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 선수",
-        relation: "Failure·timing·safety/liveness와 signature를 재사용합니다.",
+        relation: "앞서 본 장애와 시간, 안전성과 진행성, 서명의 개념을 다시 쓴다.",
         concepts: [
           "distributed-failure-model",
           "partial-synchrony-gst",
@@ -82871,27 +82871,27 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 message",
-        relation: "Signed origin과 conflicting behavior를 분리합니다.",
+        relation: "서명으로 발신자를 확인하는 일과 모순된 행동을 판별하는 일을 나눈다.",
         concepts: ["bft-authenticated-equivocation"],
       },
       {
         label: "02 certificate",
-        relation: "Quorum overlap으로 typed evidence를 제한합니다.",
+        relation: "정족수가 겹쳐야 한다는 조건에 맞게 어떤 서명을 증거로 삼을지 제한한다.",
         concepts: ["bft-honest-quorum-intersection", "bft-quorum-certificate"],
       },
       {
         label: "03 safety",
-        relation: "Honest overlap을 lock rule과 view evidence에 연결합니다.",
+        relation: "정직한 공통 서명자의 역할을 잠금 규칙과 진행 차수별 증거에 연결한다.",
         concepts: ["bft-lock-certificate-safety", "bft-view-change-evidence"],
       },
       {
         label: "04 progress",
-        relation: "GST 뒤 조건부 liveness를 얻습니다.",
+        relation: "GST 뒤 일정 조건에서 합의가 진행된다.",
         concepts: ["bft-partial-synchrony-progress"],
       },
       {
         label: "05 deployment",
-        relation: "Weight snapshot과 failure gate로 배포를 검증합니다.",
+        relation: "표 무게를 어느 시점에 기록했는지와 어떤 장애를 견뎌야 하는지를 기준으로 배포 여부를 검증한다.",
         concepts: [
           "bft-weight-membership-snapshot",
           "bft-failure-injection-release-gate",
@@ -82902,14 +82902,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Crash·partition·Byzantine equivocation과 valid signature의 의미를 A←x, B←y trace로 분류하세요.",
+          "A←x, B←y처럼 서로 다른 답을 받은 상황에서 중단과 통신 분할, 비잔틴 참여자의 모순된 행동을 어떻게 구별할까? 서명이 유효하다는 사실은 무엇을 뜻할까?",
         answerChecklist: [
-          "crash silence",
-          "partition channel",
-          "equivocation",
-          "signature origin/integrity",
-          "honesty 비보장",
-          "conflict evidence",
+          "중단된 프로세스는 침묵함",
+          "분할은 통신 경로가 끊긴 상태",
+          "같은 문맥에서 상대마다 모순된 메시지를 보냄",
+          "서명으로 발신자와 무결성을 확인함",
+          "서명자의 정직성까지 보장되지는 않음",
+          "서로 모순된 두 표를 위반의 증거로 보존함",
         ],
         requiredConcepts: [
           "bft-authenticated-equivocation",
@@ -82920,15 +82920,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "View 7 height 10의 A·B·C vote로 quorum certificate를 만들 때 검증할 필드를 적으세요.",
+          "진행 차수 7, 높이 10에서 A·B·C의 표로 정족수 인증서를 만들 때 어느 항목을 검증해야 할까?",
         answerChecklist: [
-          "distinct signer",
-          "membership",
-          "domain",
-          "phase",
-          "view/height",
-          "value digest",
-          "signature validity",
+          "서명자가 서로 다른지 확인함",
+          "고정한 참여자 명단을 확인함",
+          "표의 적용 대상을 확인함",
+          "단계를 확인함",
+          "진행 차수와 높이를 확인함",
+          "후보의 요약값을 맞춰 봄",
+          "서명이 유효한지 검사함",
         ],
         requiredConcepts: ["bft-quorum-certificate"],
         sectionId: "names",
@@ -82936,13 +82936,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=4,f=1,q=3에서 Qx={A,B,C}, Qy={B,C,D}의 교집합과 honest 최소 수를 계산하세요.",
+          "n=4, f=1, q=3에서 Qx={A,B,C}와 Qy={B,C,D}의 교집합은 무엇일까? 그중 정직한 사람은 최소 몇 명일까?",
         answerChecklist: [
-          "intersection {B,C}",
-          "size 2",
-          "f+1",
-          "at most one faulty",
-          "at least one honest",
+          "교집합은 {B,C}",
+          "크기는 2",
+          "f+1명에 해당함",
+          "장애는 최대 한 명",
+          "적어도 한 명은 정직함",
         ],
         requiredConcepts: ["bft-honest-quorum-intersection"],
         sectionId: "faulty-threshold",
@@ -82950,13 +82950,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "x certificate로 lock한 replica가 stale y proposal을 받는 trace에서 lock과 certificate의 역할을 설명하세요.",
+          "x의 인증서를 보고 잠근 복제본이 뒤늦은 y 제안을 받았다. 잠금과 인증서가 각각 어떤 역할을 할까?",
         answerChecklist: [
-          "local lock",
-          "safe proposal rule",
-          "y rejection",
-          "honest overlap",
-          "conflicting commit prevention",
+          "복제본의 현재 잠금을 확인함",
+          "안전한 후보를 허용하는 규칙을 적용함",
+          "근거가 오래된 y를 거절함",
+          "공통으로 참여하는 정직한 서명자가 남음",
+          "서로 모순되는 확정을 막음",
         ],
         requiredConcepts: [
           "bft-lock-certificate-safety",
@@ -82967,14 +82967,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GST 전 view 1~3 timeout, GST 뒤 view 4 commit trace에서 safety와 liveness 판정을 나누세요.",
+          "GST 전 1~3차에는 대기 시간이 지났고 GST 뒤 4차에 값을 확정했다. 안전성과 진행성을 각각 어떻게 판정할까?",
         answerChecklist: [
-          "GST 전 halt allowed",
-          "conflict 0",
-          "timeout≠fault proof",
-          "honest leader",
-          "bounded delay",
-          "GST 뒤 commit",
+          "GST 전에는 진행이 멈출 수 있음",
+          "충돌은 0건이어야 함",
+          "대기 시간 만료만으로 고장을 증명하지 못함",
+          "정직한 대표가 필요함",
+          "지연 시간이 상한 안에 들어와야 함",
+          "GST 뒤에는 확정까지 진행함",
         ],
         requiredConcepts: [
           "bft-partial-synchrony-progress",
@@ -82985,14 +82985,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 100개 key라도 한 운영자가 40 weight를 가진 경우 count quorum과 weighted quorum이 왜 다른지 설명하세요.",
+          "키가 100개여도 한 운영자가 표 무게 40을 갖는 경우 사람 수로 센 정족수와 무게로 센 정족수는 왜 다를까?",
         answerChecklist: [
-          "key count≠weight",
-          "epoch membership",
-          "total weight",
-          "threshold",
-          "operator concentration",
-          "snapshot receipt",
+          "키 개수와 표 무게를 구분함",
+          "해당 시기의 명단을 확인함",
+          "전체 표 무게를 구함",
+          "필요한 문턱을 확인함",
+          "한 운영자에게 표 무게가 얼마나 집중됐는지 봄",
+          "판정에 쓴 시점의 명단과 가중치 기록을 남김",
         ],
         requiredConcepts: ["bft-weight-membership-snapshot"],
         sectionId: "faulty-threshold",
@@ -83000,15 +83000,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "n=3f+1,q=2f+1의 honest-overlap 식을 유도하고 q를 낮춘 disjoint quorum 반례를 만드세요.",
+          "n=3f+1, q=2f+1에서 정직한 공통 서명자가 남는다는 식을 어떻게 유도할까? q를 낮췄을 때 두 정족수가 겹치지 않는 반례는 무엇일까?",
         answerChecklist: [
-          "set lower bound",
-          "2q−n",
-          "f+1",
-          "greater than f",
-          "honest signer",
-          "disjoint/small-q counterexample",
-          "lock assumption",
+          "두 집합의 최소 교집합을 구함",
+          "하한은 2q−n",
+          "식을 대입하면 f+1",
+          "f보다 큰 수임",
+          "정직한 서명자가 적어도 한 명 남음",
+          "q가 작으면 겹치지 않는 두 묶음을 만들 수 있음",
+          "정직한 참여자는 잠금 규칙을 따른다고 가정함",
         ],
         requiredConcepts: [
           "bft-honest-quorum-intersection",
@@ -83019,14 +83019,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Byzantine leader timeout 뒤 새 leader가 안전하게 proposal을 고르는 view-change protocol과 stale evidence 반례를 설명하세요.",
+          "비잔틴 장애가 난 대표의 대기 시간이 끝났다. 새 대표가 안전하게 제안을 고르는 절차는 어떻게 되며 오래된 증거를 쓰면 어떤 반례가 생길까?",
         answerChecklist: [
-          "timeout quorum",
-          "highest/strongest certificate",
-          "lock handoff",
-          "safe proposal",
-          "stale view rejection",
-          "timeout non-bypass",
+          "대기 시간이 끝났다는 응답을 정족수만큼 모음",
+          "차수가 가장 높고 근거가 강한 인증서를 확인함",
+          "기존 잠금의 근거를 새 대표에게 넘김",
+          "안전 조건에 맞는 후보를 제안함",
+          "오래된 진행 차수의 근거를 거절함",
+          "대기 시간이 지나도 잠금 규칙을 지킴",
         ],
         requiredConcepts: [
           "bft-view-change-evidence",
@@ -83037,15 +83037,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "PBFT식 phase certificate와 HotStuff chained certificate를 공통 state machine 축으로 비교하되 근거 범위를 제한하세요.",
+          "PBFT의 단계별 인증서와 HotStuff의 사슬로 이어진 인증서를 같은 상태 머신 기준으로 비교하려면 근거의 범위를 어디까지로 정해야 할까?",
         answerChecklist: [
-          "proposal/vote",
-          "typed phase",
-          "certificate",
-          "lock/commit",
-          "view/pacemaker",
-          "protocol-specific rule",
-          "performance non-generalization",
+          "제안과 투표를 구분함",
+          "단계별 표의 형식을 확인함",
+          "인증서를 구성함",
+          "잠금과 확정 시점을 구별함",
+          "진행 차수와 페이스메이커의 역할을 확인함",
+          "프로토콜마다 단계와 규칙이 다름",
+          "측정한 성능을 다른 조건으로 일반화하지 않음",
         ],
         requiredConcepts: [
           "bft-quorum-certificate",
@@ -83056,15 +83056,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Equivocation·omission·partition·timeout race·restart·stale replay의 paired release matrix를 설계하세요.",
+          "모순된 메시지와 누락, 분할, 대기 시간 만료가 겹치는 경우, 재시작, 오래된 메시지의 재전달을 두 후보에 같은 조건으로 적용하는 배포 검사를 어떻게 설계할까?",
         answerChecklist: [
-          "same binary/config/membership",
-          "same seed/schedule",
-          "conflicting committed digest=0",
-          "GST marker",
-          "recovery p95/views/messages",
-          "certificate/weight receipt",
-          "rollback gate",
+          "같은 실행 파일과 설정, 명단을 사용함",
+          "난수 초깃값과 사건 순서를 맞춤",
+          "확정한 요약값의 충돌이 0건인지 확인함",
+          "GST 시점을 기록함",
+          "복구 시간의 95백분위수(p95)와 차수 및 메시지 수를 비교함",
+          "인증서와 가중치 증거를 남김",
+          "이전 판으로 되돌릴 조건을 정함",
         ],
         requiredConcepts: [
           "bft-failure-injection-release-gate",
@@ -102617,18 +102617,18 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/merkle-patricia-trie": {
     entryLevel: true,
     entryNote:
-      "한 byte key 0xab를 두 nibbles a·b로 나누는 데서 시작해 branch/extension/leaf, RLP, hash reference와 state root proof를 설명하므로 Ethereum trie 지식을 가정하지 않습니다.",
+      "한 바이트인 키 0xab를 a와 b로 나눈 뒤 분기와 연장, 잎을 따라간다. 노드를 RLP로 적는 법과 해시로 하위 노드를 가리키는 법을 익혀 상태 루트에 연결된 계정 증명을 읽는다.",
     coreIdea:
-      "Ethereum MPT는 Keccak-hashed keys의 nibble path를 Patricia 압축하고 canonical RLP node bytes를 inline 또는 hash로 연결해 deterministic root commitment를 만들지만, DB lookup 구조 자체보다 root-bound inclusion/absence 검증과 encoding 경계가 핵심이며 다른 B+ tree·LSM·MDBX의 durability 역할과 구분해야 합니다.",
+      "이더리움 MPT는 키를 해시한 뒤 니블로 나눠 경로를 압축한다. 하위 노드의 정규 RLP 바이트나 그 해시를 상위 노드에 넣어 같은 상태라면 같은 루트가 나오게 한다. 이 루트로 값의 포함과 부재를 확인한다. B+ 트리, LSM, MDBX가 담당하는 영구 저장과는 역할이 다르다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "ethereum-mpt-canonical-update-root",
-        role: "변경된 path의 canonical node와 ancestor를 다시 계산해 새 root를 만드는 원리를 설명합니다.",
+        role: "바뀐 경로의 노드와 위쪽 노드를 정해진 형식으로 다시 계산해 새 루트를 만드는 원리를 살펴본다.",
       },
       {
         id: "ethereum-mpt-encoding-proof-release-gate",
-        role: "Encoding·inline/hash·포함·부재·잘못된 proof를 구분하는 검증 경계를 설명합니다.",
+        role: "인코딩과 참조 규칙을 확인하고 값의 포함, 부재, 잘못된 증명을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -102636,33 +102636,33 @@ export const ARTICLE_LEARNING: Readonly<
         id: "ethereum-mpt-canonical-update-root",
         sectionId: "root-proof",
         intuition:
-          "Leaf 하나가 바뀌면 그 path의 encoded nodes와 ancestors만 다시 commitment하여 새 root를 만듭니다.",
+          "잎 하나를 바꾸면 그 경로와 위쪽 노드의 참조를 다시 계산해 새 루트를 구한다.",
         workedExample:
-          "Key path [a,b] leaf를 추가해 shared prefix가 갈라지면 leaf/extension을 branch로 split하고 child RLP가 32 bytes 미만이면 inline, 아니면 Keccak reference를 넣어 root까지 다시 hash합니다.",
+          "경로 [a,b]에 잎을 더할 때 공통 구간에서 길이 갈라지면 잎이나 연장 노드를 나누고 분기를 만든다. 하위 노드의 RLP가 32바이트 미만이면 그대로 넣고 그 이상이면 Keccak 해시로 가리킨다. 루트까지 해시를 다시 계산한다.",
         boundary:
-          "Secure-key hashing, hex-prefix, RLP canonical form, inline threshold와 root hashing을 exact protocol profile로 고정합니다.",
+          "키를 해시하는 방식과 경로 표지, 정규 RLP 형식, 직접 넣는 길이의 경계와 루트 해시를 프로토콜 규칙에 맞춘다.",
         proofIdea:
-          "각 child reference가 exact child bytes에 binding되고 root까지 귀납적으로 연결되므로 accepted root 아래 path/value 변경은 hash collision 없이는 숨길 수 없습니다.",
+          "상위 참조가 하위 노드의 정확한 바이트와 맞는지 루트까지 확인한다. 해시의 충돌 저항성을 전제로 경로나 값이 달라지면 신뢰한 루트와의 대조에서 드러난다.",
         counterexample:
-          "논리 node는 같아도 noncanonical RLP bytes를 허용하면 root와 proof identity가 갈라집니다.",
+          "같은 의미의 노드라도 정해진 형식과 다른 RLP 바이트를 허용하면 루트와 증명의 표현이 달라진다.",
       },
       {
         id: "ethereum-mpt-encoding-proof-release-gate",
         sectionId: "proof-failures",
         intuition:
-          "Happy-path inclusion proof뿐 아니라 odd/even path·inline boundary·valid absence와 invalid proof를 정확히 구분해야 합니다.",
+          "정상적인 포함 사례 외에도 홀수와 짝수 길이 경로, 직접 넣는 길이의 경계, 유효한 부재와 잘못된 증명을 구분해야 한다.",
         workedExample:
-          "Leaf odd path [1,2,3,4,5]는 flag nibble 3을 붙여 bytes 0x31 0x23 0x45로 encode하고 extension even [a,b]는 0x00 0xab가 됩니다.",
+          "잎의 홀수 경로 [1,2,3,4,5]에 표지 3을 붙이면 0x31 0x23 0x45다. 연장 노드의 짝수 경로 [a,b]는 0x00 0xab로 적는다.",
         boundary:
-          "Trusted root에서 wrong root/path/value, truncated node, noncanonical RLP과 31/32-byte reference 경계를 검사합니다.",
+          "신뢰한 루트를 기준으로 루트와 경로, 값이 맞는지 본다. 중간이 잘린 노드와 비정규 RLP를 거절하고 31바이트와 32바이트의 참조를 확인한다.",
         counterexample:
-          "Mismatching leaf를 무조건 absence로 받으면 proof path가 trusted root에서 실제로 이어졌는지 확인하지 못합니다.",
+          "낯선 잎을 받았다는 이유만으로 부재를 판정할 수 없다. 그 잎이 신뢰한 루트부터 이어진 경로 끝에 있는지 확인해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 bytes/hash",
-        relation: "Canonical bytes·RLP·Merkle opening을 준비합니다.",
+        relation: "정해진 바이트 표현과 RLP를 확인하고 머클 경로를 검증할 준비를 한다.",
         concepts: [
           "bit-byte",
           "hash-canonical-bit-byte-input",
@@ -102672,17 +102672,17 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 path",
-        relation: "Secure key를 nibbles로 나눕니다.",
+        relation: "키를 해시한 값을 니블로 나눈다.",
         concepts: ["ethereum-mpt-secure-key-nibbles"],
       },
       {
         label: "02 nodes",
-        relation: "Branch·extension·leaf와 compact path를 읽습니다.",
+        relation: "분기, 연장, 잎과 압축한 경로를 읽는다.",
         concepts: ["ethereum-mpt-compressed-node-encoding"],
       },
       {
         label: "03 root",
-        relation: "Update와 nested state commitment를 연결합니다.",
+        relation: "계정 갱신이 저장소 루트와 전체 상태 루트에 어떻게 반영되는지 살핀다.",
         concepts: [
           "ethereum-mpt-account-storage-commitment",
           "ethereum-mpt-canonical-update-root",
@@ -102690,7 +102690,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 verdict",
-        relation: "포함·부재·잘못된 proof를 구분합니다.",
+        relation: "포함, 부재, 잘못된 증명을 구별한다.",
         concepts: [
           "ethereum-mpt-absence-proof",
           "ethereum-mpt-encoding-proof-release-gate",
@@ -102700,12 +102700,12 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "Byte 0xab를 MPT path nibbles로 분해하세요.",
+        question: "한 바이트인 0xab를 MPT 경로에서 쓸 니블로 나누면 어떻게 될까?",
         answerChecklist: [
-          "high nibble a",
-          "low nibble b",
-          "4 bits each",
-          "ordered path",
+          "상위 니블 a",
+          "하위 니블 b",
+          "각각 4비트",
+          "순서를 지킨 경로",
         ],
         requiredConcepts: ["bit-byte", "ethereum-mpt-secure-key-nibbles"],
         sectionId: "path-encoding",
@@ -102713,25 +102713,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Ethereum account key가 왜 32-byte Keccak 결과의 64 nibbles가 되는지 설명하세요.",
+          "이더리움 계정 주소에 Keccak을 적용한 32바이트가 니블 64개가 되는 이유는 무엇일까?",
         answerChecklist: [
-          "address bytes",
+          "주소 바이트",
           "Keccak-256",
-          "32 bytes",
-          "two nibbles per byte",
-          "64",
+          "32바이트",
+          "한 바이트에 니블 두 개",
+          "총 64개",
         ],
         requiredConcepts: ["ethereum-mpt-secure-key-nibbles"],
         sectionId: "path-encoding",
       },
       {
         level: "basic",
-        question: "Branch·extension·leaf node의 역할을 구분하세요.",
+        question: "분기와 연장, 잎 노드는 각각 어떤 역할을 할까?",
         answerChecklist: [
-          "16 children plus value",
-          "shared prefix",
-          "remaining suffix plus value",
-          "Patricia compression",
+          "하위 16칸과 값 한 칸",
+          "공통 앞부분",
+          "남은 끝부분과 값",
+          "패트리샤 압축",
         ],
         requiredConcepts: ["ethereum-mpt-compressed-node-encoding"],
         sectionId: "path-encoding",
@@ -102739,11 +102739,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Leaf odd path [1,2,3,4,5]와 extension even [a,b]의 compact bytes를 구하세요.",
+          "잎의 홀수 경로 [1,2,3,4,5]와 연장 노드의 짝수 경로 [a,b]를 압축해 바이트로 적어 보자.",
         answerChecklist: [
-          "leaf odd flag3",
+          "잎의 홀수 표지 3",
           "0x31 0x23 0x45",
-          "extension even flag0 pad0",
+          "연장의 짝수 표지 0과 자리 채움 0",
           "0x00 0xab",
         ],
         requiredConcepts: [
@@ -102755,12 +102755,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Child RLP이 31 bytes와 32 bytes일 때 parent reference를 구분하세요.",
+          "하위 노드의 RLP가 31바이트와 32바이트일 때 상위 노드에 각각 무엇을 넣을까?",
         answerChecklist: [
-          "31 inline",
-          "32 hashed",
-          "Keccak RLP",
-          "exact length boundary",
+          "31바이트는 그대로 삽입",
+          "32바이트는 해시 사용",
+          "RLP의 Keccak 해시",
+          "정확한 길이 경계",
         ],
         requiredConcepts: ["ethereum-mpt-compressed-node-encoding"],
         sectionId: "root-proof",
@@ -102768,13 +102768,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Global state trie와 contract storage trie의 root nesting을 설명하세요.",
+          "계약 저장소 트라이의 루트가 전체 계정 트라이의 루트와 어떻게 이어질까?",
         answerChecklist: [
-          "storage slots",
-          "per-account storage root",
-          "account RLP",
-          "state trie",
-          "block stateRoot",
+          "저장소 칸",
+          "계정별 저장소 루트",
+          "계정 RLP",
+          "상태 트라이",
+          "블록의 stateRoot",
         ],
         requiredConcepts: ["ethereum-mpt-account-storage-commitment"],
         sectionId: "state-tries",
@@ -102782,14 +102782,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Root-bound inclusion proof soundness를 child-reference induction으로 설명하세요.",
+          "각 하위 노드의 참조를 차례로 확인하면 왜 신뢰한 루트에 특정 값이 들어 있음을 확인할 수 있을까?",
         answerChecklist: [
-          "trusted root",
-          "canonical node bytes",
-          "child reference",
-          "path match",
-          "hash binding",
-          "leaf value",
+          "신뢰한 루트",
+          "규칙대로 적은 노드 바이트",
+          "하위 노드 참조",
+          "경로 일치",
+          "해시와 바이트의 연결",
+          "잎의 값",
         ],
         requiredConcepts: [
           "ethereum-mpt-canonical-update-root",
@@ -102800,14 +102800,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Valid absence와 truncated/mismatching proof 반례를 구분하는 verifier 절차를 쓰세요.",
+          "유효한 부재 증명과 중간에서 끊겼거나 참조가 다른 증명을 어떤 순서로 구별할까?",
         answerChecklist: [
-          "root anchored",
-          "consume path",
-          "empty branch or divergent suffix",
-          "last matching node",
-          "truncated reject",
-          "extra node reject",
+          "루트에서 확인",
+          "경로를 차례로 읽음",
+          "빈 분기나 다른 끝부분",
+          "마지막으로 일치한 노드",
+          "중도 누락 거절",
+          "엄격한 목록 형식에서는 남는 노드 거절",
         ],
         requiredConcepts: [
           "ethereum-mpt-absence-proof",
@@ -102818,13 +102818,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Noncanonical RLP 또는 wrong inline/hash threshold가 root를 바꾸는 반례를 설계하세요.",
+          "RLP 표현이나 하위 노드를 직접 넣을 길이 기준이 달라지면 루트 비교에서 어떤 차이가 생길까?",
         answerChecklist: [
-          "same logical value",
-          "different bytes",
-          "canonical reject",
-          "31/32 boundary",
-          "different ancestor/root",
+          "같은 논리 값",
+          "서로 다른 바이트",
+          "정규 형식 외에는 거절",
+          "31바이트와 32바이트의 경계",
+          "상위 노드와 루트가 달라짐",
         ],
         requiredConcepts: [
           "ethereum-rlp-canonical-boundary",
@@ -102834,15 +102834,15 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "포함·부재·잘못된 증명을 나누는 최종 판정 조건을 작성하세요.",
+        question: "어떤 조건에서 포함, 부재, 잘못된 증명으로 각각 판정할까?",
         answerChecklist: [
-          "trusted root",
-          "canonical RLP",
-          "complete path",
-          "leaf value",
-          "authenticated empty slot",
-          "authenticated mismatch",
-          "truncated reject",
+          "신뢰한 루트",
+          "정규 RLP",
+          "경로 전체 확인",
+          "잎의 값",
+          "검증한 빈칸",
+          "검증한 경로의 갈림",
+          "중도 누락 거절",
         ],
         requiredConcepts: ["ethereum-mpt-encoding-proof-release-gate"],
         sectionId: "proof-failures",
@@ -102853,28 +102853,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "ethereum.org · Merkle Patricia Trie",
         href: "https://ethereum.org/developers/docs/data-structures-and-encoding/patricia-merkle-trie/",
         problem:
-          "Ethereum state의 radix path·Patricia compression·Merkle commitment를 설명",
+          "이더리움의 계정 상태를 자릿수별 경로로 나누고 공통 구간을 줄인 뒤 머클 참조로 연결하는 과정을 설명한다.",
         contribution:
-          "Branch/extension/leaf, hex-prefix, RLP inline/hash와 state/storage trie의 official documentation 제공",
+          "분기, 연장, 잎과 경로 표지, RLP와 해시 참조, 계정과 저장소의 트라이를 다룬 공식 문서다.",
         assumptions:
-          "현재 문서의 execution-layer MPT profile과 referenced protocol semantics",
-        evidenceScope: "MPT node/path/root structure의 official overview",
+          "실행 계층에서 쓰는 MPT 구조와 이 문서가 참조하는 프로토콜 규칙을 따른다.",
+        evidenceScope: "MPT 노드와 경로, 루트의 구조를 설명하는 공식 개요다.",
         notClaim:
-          "Moving page가 특정 client source version·모든 verifier edge case를 고정하지 않음",
+          "갱신되는 문서라 특정 클라이언트의 소스 버전이나 모든 예외 처리 방법을 정해 주지는 않는다.",
         sectionId: "paper-ethereum-mpt-docs",
       },
       {
         title: "ethereum/go-ethereum trie pinned source 6bb0588",
         href: "https://github.com/ethereum/go-ethereum/tree/6bb0588ad8e7f922e4ad5580f51265a4097af08f/trie",
         problem:
-          "MPT update·node encoding·proof implementation seam을 exact source로 고정",
+          "트라이 갱신과 노드 인코딩, 증명 처리의 구현을 특정 버전의 원문과 대조한다.",
         contribution:
-          "Official go-ethereum trie source·tests의 pinned snapshot 제공",
+          "공식 go-ethereum의 트라이 소스와 시험 코드를 같은 커밋에서 확인한다.",
         assumptions:
-          "Commit 6bb0588와 chain/protocol/database configuration 고정",
-        evidenceScope: "선택 commit의 trie implementation behavior",
+          "커밋 6bb0588과 체인, 프로토콜, 데이터베이스 설정을 고정한다.",
+        evidenceScope: "선택한 커밋에서 트라이 구현이 어떻게 동작하는지 확인하는 근거다.",
         notClaim:
-          "다른 clients·future Verkle transition·generic storage durability를 대신하지 않음",
+          "다른 클라이언트의 구현이나 향후 버클 트리(Verkle)로의 전환, 저장소의 일반적인 내구성까지 설명하지 않는다.",
         sectionId: "paper-geth-trie-source",
       },
     ],
@@ -134363,26 +134363,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/tendermint-bft": {
     entryLevel: true,
     entryNote:
-      "Block 높이 하나에서 네 validator가 block 또는 nil에 투표하는 예로 시작하며 stake·round·lock을 모른다고 가정합니다.",
+      "한 높이에서 검증자 네 명이 블록이나 nil에 투표하는 예부터 살펴본다. 지분이나 라운드, 잠금을 몰라도 따라갈 수 있다.",
     coreIdea:
-      "Tendermint는 높이마다 제안·1차 투표·2차 투표를 반복합니다. 1차 투표 정족수로 잠금을 만들고, 2차 투표 정족수로 블록을 결정하며, 더 높은 과거 라운드의 정당한 표 묶음이 있을 때만 잠금을 바꿉니다.",
+      "Tendermint는 블록 높이마다 제안과 1차 투표, 2차 투표를 반복한다. 1차 투표로 잠금의 근거를 얻고 2차 투표로 블록을 결정한다. 이전에 잠긴 라운드보다 높은 과거 라운드에서 모인 유효한 표를 확인해야 잠금을 바꿀 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "tendermint-height-round-step-machine",
-        role: "역사적 Tendermint의 per-height round machine을 소유합니다.",
+        role: "초기 Tendermint에서 한 높이를 채우기 위해 라운드를 반복하는 상태 머신을 설명한다.",
       },
       {
         id: "tendermint-weighted-precommit-threshold",
-        role: "Strict +2/3 historical power commit 판정을 계산합니다.",
+        role: "해당 높이에서 쓰던 투표권을 기준으로 2/3를 넘어 블록을 확정할 수 있는지 계산한다.",
       },
       {
         id: "tendermint-pol-lock-transition",
-        role: "Prevote PoLC와 higher-round relock을 설명합니다.",
+        role: "1차 투표로 잠금 근거(PoLC)를 얻고 더 높은 라운드에서 다시 잠그는 과정을 설명한다.",
       },
       {
         id: "tendermint-gst-timeout-progress",
-        role: "Timeout과 GST 전후 liveness 범위를 고정합니다.",
+        role: "시간 초과의 의미와 GST 전후에 합의가 진행될 조건을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -134390,46 +134390,46 @@ export const ARTICLE_LEARNING: Readonly<
         id: "tendermint-height-round-step-machine",
         sectionId: "overview",
         intuition:
-          "같은 장부 칸에서 반장과 투표 회차를 바꾸되 칸이 결정된 뒤에만 다음 칸으로 갑니다.",
+          "장부 한 칸을 채우려고 제안자와 투표 회차를 바꾸며 다시 시도한다. 그 칸이 결정돼야 다음 칸으로 넘어간다.",
         workedExample:
-          "Height 10 round 0 proposer가 offline이면 nil vote·timeout 뒤 round 1 proposer로 이동합니다.",
+          "높이 10의 0라운드에 제안자가 접속하지 않았다고 하자. 기존 잠금이 없다면 nil에 투표한 뒤 대기 시간이 끝나면 1라운드의 제안자로 넘어간다.",
         boundary:
-          "Timeout은 Byzantine proof나 lock 삭제 권한이 아니며 current CometBFT code와 역사적 draft를 구분합니다.",
+          "시간이 지났다는 사실만으로 비잔틴 장애를 증명하거나 잠금을 지울 수는 없다. 초기 초안과 현재 CometBFT 코드를 구분한다.",
       },
       {
         id: "tendermint-weighted-precommit-threshold",
         sectionId: "protocol",
-        intuition: "사람 수가 아니라 해당 회차 명부의 표 무게를 더합니다.",
+        intuition: "검증자마다 투표권이 다를 수 있으므로 그 회차의 명부에서 서명한 검증자들의 투표권을 더한다.",
         workedExample:
-          "Total 100에서 signed 67은 3×67=201>200이지만 66은 198이라 commit에 부족합니다.",
+          "전체 100에서 서명한 투표권이 67이면 3×67=201>200이다. 66이면 198에 그쳐 블록을 확정하지 못한다.",
         boundary:
-          "Historical membership·chain·height·round·type·BlockID·signature를 검증하고 key count나 float rounding을 쓰지 않습니다.",
+          "해당 시점의 검증자 명부와 체인, 높이와 라운드, 투표 종류와 블록 ID, 서명을 검증한다. 키 개수나 실수 반올림으로 판정하지 않는다.",
       },
       {
         id: "tendermint-pol-lock-transition",
         sectionId: "locking",
         intuition:
-          "한 번 다수 확인을 보고 잠근 선택은 더 높은 회차의 다수 확인 없이는 바꾸지 않습니다.",
+          "정족수의 동의를 확인하고 잠근 선택은 더 높은 라운드에서도 정족수를 채운 증거가 있어야 바꿀 수 있다.",
         workedExample:
-          "round 0에서 A에 잠긴 검증자가 round 1의 B 표 묶음을 놓쳤다가, round 2 제안에 실린 POLRound=1의 실제 표를 확인한 뒤 A 잠금을 풀고 B에 투표합니다.",
+          "0라운드에 A에 잠긴 검증자가 1라운드에 B에 모인 표를 놓쳤다. 2라운드 제안에 담긴 POLRound=1의 실제 표를 확인한 뒤 A의 잠금을 풀고 B에 투표한다.",
         boundary:
-          "제안의 POLRound는 기존 lockedRound보다 높고 현재 round보다 낮아야 합니다. 현재 round의 새 PoLC를 보면 그 블록에 다시 잠그고 2차 투표합니다.",
+          "POLRound는 잠금을 건 라운드(lockedRound)보다 높고 현재 라운드보다 낮아야 한다. 현재 라운드의 새 PoLC를 확인하면 해당 블록에 다시 잠기고 2차 투표를 보낸다.",
       },
       {
         id: "tendermint-gst-timeout-progress",
         sectionId: "comparison",
         intuition:
-          "통신이 불안정할 때는 모순 없이 기다리고 안정된 뒤 충분한 honest power가 모이면 전진합니다.",
+          "통신이 불안정할 때는 결정이 충돌하지 않도록 기다린다. 통신이 안정되고 정직한 검증자의 투표권이 충분히 모이면 진행한다.",
         workedExample:
-          "GST 전 r0~r2 timeout, GST 뒤 valid r3 proposal에 +2/3 prevote/precommit이 모여 commit합니다.",
+          "GST 전에는 r0~r2가 시간 초과로 끝난다. GST 뒤 r3의 유효한 제안에 1차와 2차 투표가 각각 2/3를 넘어 블록을 확정한다.",
         boundary:
-          "1/3+ power offline이면 halt할 수 있고 1/3+ Byzantine이면 정규 safety envelope 밖입니다.",
+          "전체 투표권의 1/3 이상이 오프라인이면 진행이 멈출 수 있다. 비잔틴 검증자의 투표권이 1/3 이상이면 통상적인 안전성 보장이 적용되는 범위를 벗어난다.",
       },
     ],
     conceptStages: [
       {
         label: "00 선수",
-        relation: "Partial synchrony·quorum·lock 정본을 재사용합니다.",
+        relation: "앞에서 살펴본 부분 동기와 정족수, 잠금의 원리를 적용한다.",
         concepts: [
           "partial-synchrony-gst",
           "bft-honest-quorum-intersection",
@@ -134438,22 +134438,22 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 State",
-        relation: "Height·round·step을 구분합니다.",
+        relation: "높이와 라운드, 단계가 뜻하는 바를 구분한다.",
         concepts: ["tendermint-height-round-step-machine"],
       },
       {
         label: "02 Vote",
-        relation: "Weighted +2/3 commit을 계산합니다.",
+        relation: "전체 투표권의 2/3를 넘겼는지 계산해 확정 여부를 판단한다.",
         concepts: ["tendermint-weighted-precommit-threshold"],
       },
       {
         label: "03 Lock",
-        relation: "Higher-round PoLC로 lock을 전환합니다.",
+        relation: "더 높은 라운드의 PoLC를 확인하고 잠금을 바꾼다.",
         concepts: ["tendermint-pol-lock-transition"],
       },
       {
         label: "04 Progress",
-        relation: "GST 전후 timeout progress를 검사합니다.",
+        relation: "GST 전후에 대기 시간이 끝나면 어떤 조건에서 진행할 수 있는지 확인한다.",
         concepts: ["tendermint-gst-timeout-progress"],
       },
     ],
@@ -134461,13 +134461,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Height·round·step을 height 10, proposer offline trace로 구분하세요.",
+          "높이 10에서 제안자가 접속하지 않았다. 이때 높이와 라운드, 단계를 어떻게 구분할까?",
         answerChecklist: [
-          "height block position",
-          "round retry/proposer",
-          "Propose/Prevote/Precommit",
-          "nil vote",
-          "timeout to next round",
+          "높이는 블록을 놓을 자리로 여기서는 10이다.",
+          "제안자를 바꾸며 같은 자리를 다시 채우는 시도가 라운드다.",
+          "단계는 제안, 1차 투표, 2차 투표 중 무엇을 기다리는지 나타낸다.",
+          "제안이 오지 않고 잠금도 없으면 nil에 투표한다.",
+          "대기 시간이 끝나면 다음 라운드로 넘어간다.",
         ],
         requiredConcepts: ["tendermint-height-round-step-machine"],
         sectionId: "overview",
@@ -134475,13 +134475,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Proposal이 valid·invalid·missing이고 lock 유무에 따라 block 또는 nil prevote를 고르세요.",
+          "제안이 유효하거나 잘못됐을 때, 혹은 아예 도착하지 않았을 때 기존 잠금에 따라 블록과 nil 중 어디에 1차 투표를 보낼까?",
         answerChecklist: [
-          "locked block first",
-          "valid compatible proposal",
-          "invalid/missing",
-          "nil typed vote",
-          "not empty-block commit",
+          "지켜야 할 잠금이 있다면 잠긴 블록을 우선한다.",
+          "유효한 제안이 잠금과 충돌하지 않으면 그 블록에 투표한다.",
+          "제안이 잘못됐거나 빠졌는지도 확인한다.",
+          "지킬 잠금이 없고 제안도 쓸 수 없다면 nil을 명시한 1차 투표를 보낸다.",
+          "nil에 투표해도 빈 블록을 확정한 것은 아니다.",
         ],
         requiredConcepts: [
           "tendermint-height-round-step-machine",
@@ -134492,13 +134492,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Total power 100에서 signed 66과 67의 +2/3 판정을 정수식으로 계산하세요.",
+          "전체 투표권이 100이고 서명한 투표권이 66 또는 67일 때 2/3를 넘었는지 정수로 어떻게 계산할까?",
         answerChecklist: [
-          "3W>2T",
-          "198 not greater 200",
-          "201 greater 200",
-          "strict threshold",
-          "not key count",
+          "서명한 투표권 W와 전체 투표권 T에 대해 3W>2T인지 본다.",
+          "66이면 198이므로 200을 넘지 못한다.",
+          "67이면 201이므로 200을 넘는다.",
+          "두 값이 같아서는 부족하다.",
+          "서명한 키가 몇 개인지만 세어 판정하지 않는다.",
         ],
         requiredConcepts: ["tendermint-weighted-precommit-threshold"],
         sectionId: "protocol",
@@ -134506,13 +134506,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Prevote quorum과 precommit quorum이 lock과 commit에서 각각 하는 일을 설명하세요.",
+          "1차 투표와 2차 투표가 정족수를 채울 때 잠금과 블록 확정에 각각 어떤 근거가 생길까?",
         answerChecklist: [
-          "PoLC",
-          "lock/relock",
-          "precommit block",
-          "+2/3 same round block",
-          "commit",
+          "1차 투표가 정족수를 채우면 PoLC가 생긴다.",
+          "이 증거로 잠금을 걸거나 다시 잠근다.",
+          "검증자는 해당 블록에 2차 투표를 보낸다.",
+          "같은 라운드의 같은 블록에 2차 투표가 2/3를 넘어야 한다.",
+          "그러면 그 블록을 확정한다.",
         ],
         requiredConcepts: [
           "tendermint-weighted-precommit-threshold",
@@ -134523,15 +134523,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "round 0의 A 잠금, round 1의 B 표 묶음, round 2의 B·POLRound=1 제안에서 각 투표와 잠금 변화를 정하세요.",
+          "0라운드에서 A에 잠겼고 1라운드에 B가 표를 모았다. 2라운드에 POLRound=1인 B 제안이 오면 각 라운드의 투표와 잠금은 어떻게 달라질까?",
         answerChecklist: [
-          "round 0 lock A",
-          "round 1 evidence missed locally",
-          "precommit nil and keep A",
-          "round 2 verifies POLRound 1 votes",
-          "unlock A",
-          "round 2 PoLC B",
-          "relock B",
+          "0라운드에 A의 PoLC를 확인하고 A에 잠긴다.",
+          "1라운드에 B의 표 묶음을 놓친 검증자는 A에 1차 투표를 보낸다.",
+          "nil에 2차 투표를 보내고 A의 잠금을 유지한다.",
+          "2라운드에 POLRound가 1인 B의 실제 표를 검증한다.",
+          "A의 잠금을 푼다.",
+          "2라운드에 B에 1차 투표한 뒤 B의 새 PoLC를 확인한다.",
+          "B에 다시 잠기고 B에 2차 투표를 보낸다.",
         ],
         requiredConcepts: ["tendermint-pol-lock-transition"],
         sectionId: "locking",
@@ -134539,14 +134539,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Timeout이 증명하는 것과 증명하지 않는 것을 partial synchrony 관점에서 설명하세요.",
+          "부분 동기 환경에서 대기 시간이 끝났다는 사실만으로 무엇을 알 수 있고 무엇은 알 수 없을까?",
         answerChecklist: [
-          "local deadline",
-          "next step/round",
-          "not Byzantine proof",
-          "not unlock",
-          "GST unknown",
-          "timeout tuning",
+          "이 검증자가 정한 대기 시간이 끝났음을 뜻한다.",
+          "다음 단계나 다음 라운드로 넘어갈 수 있다.",
+          "그것만으로 비잔틴 장애를 증명하지 못한다.",
+          "잠금도 저절로 풀리지 않는다.",
+          "GST가 언제인지 미리 알 수 없다.",
+          "통신 지연을 감안해 대기 시간을 조정한다.",
         ],
         requiredConcepts: ["tendermint-gst-timeout-progress"],
         sectionId: "comparison",
@@ -134554,14 +134554,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 conflicting commits를 만들려는 stale proposal trace를 quorum overlap과 lock으로 차단하세요.",
+          "같은 높이에 뒤늦은 제안이 왔다. 정족수가 겹치는 부분과 잠금 규칙이 어떻게 충돌하는 두 블록의 확정을 막을까?",
         answerChecklist: [
-          "two +2/3 quorums",
-          "honest overlap",
-          "lockedRound",
-          "higher PoLC required",
-          "stale rejection",
-          "same height",
+          "두 블록 모두 2/3를 넘는 정족수가 필요하다.",
+          "교집합에는 정직한 검증자의 투표권이 남는다.",
+          "그 검증자가 잠긴 라운드를 확인한다.",
+          "잠금을 바꾸려면 더 높은 라운드의 유효한 PoLC가 필요하다.",
+          "이 조건에 맞지 않는 오래된 제안은 거절한다.",
+          "같은 높이에서 충돌하는 두 블록을 확정할 수 없다.",
         ],
         requiredConcepts: [
           "tendermint-pol-lock-transition",
@@ -134572,14 +134572,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "GST 전 r0~r2 timeout, GST 뒤 r3 commit의 safety·liveness를 판정하세요.",
+          "GST 전에는 r0~r2가 시간 초과로 끝나고 GST 뒤에는 r3에서 블록을 결정했다. 안전성과 진행성을 각각 어떻게 판정할까?",
         answerChecklist: [
-          "halt allowed before GST",
-          "conflict zero",
-          "bounded delay after GST",
-          "valid proposal",
-          "+2/3 honest online",
-          "eventual commit",
+          "GST 전에는 진행이 멈출 수 있다.",
+          "서로 충돌하는 결정은 한 건도 없어야 한다.",
+          "GST 뒤에는 지연에 상한이 생긴다.",
+          "유효한 제안이 제때 도착해야 한다.",
+          "정직한 온라인 검증자의 투표권이 2/3를 넘어야 한다.",
+          "이 조건에서 결국 블록을 확정하는지 본다.",
         ],
         requiredConcepts: ["tendermint-gst-timeout-progress"],
         sectionId: "comparison",
@@ -134587,13 +134587,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "1/3+ power offline과 1/3+ Byzantine을 보장 범위·관찰 결과로 구분하세요.",
+          "전체 투표권의 1/3 이상이 오프라인인 경우와 1/3 이상이 비잔틴 검증자에게 있는 경우는 보장 범위와 관찰 결과가 어떻게 다를까?",
         answerChecklist: [
-          "offline liveness halt",
-          "no +2/3",
-          "Byzantine safety envelope exceeded",
-          "do not claim normal guarantee",
-          "historical power receipt",
+          "오프라인 투표권이 많으면 합의가 멈출 수 있다.",
+          "남은 표를 모두 받아도 2/3를 넘지 못한다.",
+          "비잔틴 투표권이 1/3 이상이면 안전성 가정을 벗어난다.",
+          "이 경우 통상적인 안전성을 보장할 수 없다.",
+          "해당 높이의 명부와 투표권을 확인할 기록을 남긴다.",
         ],
         requiredConcepts: [
           "tendermint-weighted-precommit-threshold",
@@ -134604,16 +134604,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Pinned Tendermint/CometBFT release의 equivocation·stale POLRound·timeout·restart gate를 작성하세요.",
+          "Tendermint와 CometBFT의 특정 버전을 고정했다. 배포 전에 이중 투표와 오래된 POLRound, 타임아웃과 재시작을 어떻게 검사할까?",
         answerChecklist: [
-          "release/SHA/genesis",
-          "historical validator power",
-          "same fault schedule",
-          "conflict zero",
-          "state hash parity",
-          "recovery p99",
-          "external effect separate",
-          "rollback",
+          "배포 버전과 커밋 SHA, 제네시스를 고정한다.",
+          "해당 높이의 검증자와 투표권을 확인한다.",
+          "같은 시점에 같은 장애를 재현한다.",
+          "충돌한 결정이 한 건도 없는지 확인한다.",
+          "복구 뒤 상태 해시가 일치하는지 본다.",
+          "복구 시간의 p99를 기록한다.",
+          "외부에 일으킨 변화는 따로 확인한다.",
+          "이전 상태로 돌아갈 조건과 절차를 확인한다.",
         ],
         requiredConcepts: [
           "tendermint-height-round-step-machine",
@@ -134627,23 +134627,23 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Tendermint: Consensus without Mining",
         href: "https://tendermint.com/static/docs/tendermint.pdf",
-        problem: "Mining 없는 blockchain BFT",
-        contribution: "초기 round-based partially synchronous Tendermint 설계",
-        assumptions: "2014 draft v0.6의 model",
-        evidenceScope: "역사적 algorithm의 초기 설계",
+        problem: "채굴 없이 블록체인이 비잔틴 장애를 견뎌야 한다.",
+        contribution: "부분 동기 네트워크에서 라운드별로 합의하는 초기 Tendermint 설계를 제시했다.",
+        assumptions: "2014년 초안 v0.6에서 가정한 모델을 따른다.",
+        evidenceScope: "초기 텐더민트에서 참여자들이 같은 높이의 블록을 제안하고 라운드별로 투표하는 과정을 다룬다.",
         notClaim:
-          "현재 CometBFT wire·ABCI++ 정본이 아니며 문서 자체가 outdated",
+          "현재 CometBFT의 통신 형식과 ABCI++를 확인할 때 이 문서를 기준으로 삼지 않는다. 문서 자체에도 내용이 오래됐다는 표시가 있다.",
         sectionId: "paper-tendermint-original",
       },
       {
         title: "CometBFT v0.38.25 Byzantine Consensus Algorithm",
         href: "https://github.com/cometbft/cometbft/blob/v0.38.25/spec/consensus/consensus.md",
-        problem: "높이·라운드·단계별 구현 의미를 고정해야 합니다.",
+        problem: "높이와 라운드, 단계에 따라 구현이 어떻게 동작할지 정해야 한다.",
         contribution:
-          "3분의 2 초과, PoLC, 잠금 변경과 타임아웃 전환을 규정합니다.",
-        assumptions: "v0.38.25 태그의 규격을 사용합니다.",
-        evidenceScope: "그 태그의 합의 상태 기계 의미에 한정합니다.",
-        notClaim: "다른 릴리스의 코드와 같다고 가정하지 않습니다.",
+          "3분의 2를 넘겨야 하는 조건과 PoLC, 잠금을 바꾸는 규칙, 시간 초과 뒤 단계를 바꾸는 절차를 정했다.",
+        assumptions: "v0.38.25 태그의 규격을 따른다.",
+        evidenceScope: "해당 태그에서 합의 상태 머신이 어떻게 동작하는지만 설명한다.",
+        notClaim: "다른 버전의 코드도 같다고 가정하지 않는다.",
         sectionId: "paper-cometbft-consensus",
       },
     ],
@@ -157199,26 +157199,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/pbft-deep": {
     entryLevel: true,
     entryNote:
-      "분산 시스템과 정족수를 모른다고 가정하고, Alice의 송금 요청 하나가 복제본 4대에서 같은 실행 순서와 결과로 이어지는 흐름부터 시작합니다.",
+      "분산 시스템이나 정족수를 몰라도 Alice의 송금 요청 한 건에서 시작할 수 있다. 복제본 4대가 어떻게 같은 처리 순서를 정하고 같은 결과를 내는지 따라가 보자.",
     coreIdea:
-      "PBFT는 현재 주 노드의 임기, 실행 순번, 요청 해시를 한 묶음으로 고정합니다. PRE-PREPARE·PREPARE·COMMIT으로 그 묶음을 확인하고, 주 노드가 바뀌어도 같은 실행 순서를 보존합니다. 복제본의 합의, 체크포인트, 클라이언트의 성공 판정은 서로 다른 상태입니다.",
+      "PBFT에서는 현재 주 노드의 임기와 실행 순번, 요청 해시를 한 묶음으로 정한다. PRE-PREPARE, PREPARE, COMMIT에서 이 묶음을 확인해 주 노드가 바뀌어도 같은 실행 순서를 지킨다. 복제본 사이의 합의와 체크포인트, 클라이언트가 성공을 판단하는 시점은 따로 살핀다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "pbft-preprepare-slot-admission",
-        role: "주 노드의 제안을 view·sequence·digest·watermark로 검사해 한 순번에 한 요청만 받아들입니다.",
+        role: "주 노드의 제안을 뷰와 순번, 요약값과 워터마크로 검사한다. 한 순번에 한 요청만 받아들인다.",
       },
       {
         id: "pbft-prepared-commit-local-lifecycle",
-        role: "Prepared와 committed-local에 필요한 증거를 구분하고 복제본이 요청을 실행해도 되는 시점을 정합니다.",
+        role: "prepared와 committed-local에 각각 필요한 증거를 구별해 복제본이 언제 요청을 실행할 수 있는지 판단한다.",
       },
       {
         id: "pbft-client-result-reply-certificate",
-        role: "클라이언트 타임스탬프와 같은 실행 결과를 담은 응답 f+1개로 사용자 성공을 판정합니다.",
+        role: "클라이언트의 타임스탬프와 같은 실행 결과가 담긴 응답 f+1개를 받으면 고객이 성공으로 판단한다.",
       },
       {
         id: "pbft-stable-checkpoint-watermark",
-        role: "같은 상태 해시를 확인한 체크포인트 2f+1개를 기준으로 오래된 기록을 정리하고 뒤처진 복제본을 복구합니다.",
+        role: "같은 상태 해시를 확인한 체크포인트 메시지 2f+1개를 근거로 오래된 기록을 지우고 뒤처진 복제본을 복구한다.",
       },
     ],
     conceptExplanations: [
@@ -157226,56 +157226,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pbft-preprepare-slot-admission",
         sectionId: "normal-case",
         intuition:
-          "주 노드는 요청을 줄 세우지만 백업은 같은 자리에 다른 요청을 두 번 받아들이지 않습니다.",
+          "주 노드는 요청을 줄 세운다. 백업은 같은 자리에 서로 다른 요청을 받아들이지 않는다.",
         workedExample:
-          "n=4, f=1에서 view 0, sequence 42, digest dA를 승인한 정상 백업은 같은 view와 sequence에 들어온 다른 digest를 거절합니다.",
+          "n=4, f=1에서 뷰 0의 42번에 요약값 dA를 승인한 정상 백업은 같은 뷰와 순번에 다른 요약값이 오면 거절한다.",
         boundary:
-          "요청과 주 노드의 서명, digest, 현재 view, 같은 순번의 충돌 여부와 low/high watermark를 모두 검사합니다.",
+          "요청과 주 노드의 서명, 요약값과 현재 뷰를 확인한다. 같은 순번에서 충돌하지 않는지와 낮은 워터마크와 높은 워터마크가 정한 범위 안에 있는지도 검사한다.",
         counterexample:
-          "주 노드의 서명만 확인하면 잘못된 주 노드가 sequence 42에 Alice→Bob과 Alice→Mallory를 나눠 보낼 수 있습니다.",
+          "서명만 확인한다면 잘못된 주 노드가 42번에 Alice→Bob과 Alice→Mallory를 나눠 보낸 경우를 가려낼 수 없다.",
       },
       {
         id: "pbft-prepared-commit-local-lifecycle",
         sectionId: "normal-case",
         intuition:
-          "PREPARE는 현재 view에서 같은 순서를 보았는지 확인하고, COMMIT은 그 순서를 다음 view에서도 보존할 증거를 남깁니다.",
+          "PREPARE는 현재 뷰에서 같은 순서를 봤는지 확인한다. COMMIT은 다음 뷰에도 그 순서를 보존할 증거를 남긴다.",
         workedExample:
-          "n=4, f=1에서는 요청과 PRE-PREPARE, 서로 다른 백업의 PREPARE 2개가 prepared를 만듭니다. 로컬 prepared와 서로 다른 복제본의 COMMIT 3개가 있어야 committed-local입니다.",
+          "n=4, f=1에서는 요청과 PRE-PREPARE, 서로 다른 백업의 PREPARE 2개가 모여야 prepared가 된다. 해당 복제본이 prepared이고 서로 다른 복제본의 COMMIT 3개를 확인해야 committed-local에 이른다.",
         boundary:
-          "모든 메시지는 같은 view·sequence·digest를 가리켜야 하며, COMMIT이 도착한 순서와 요청을 실행하는 순서는 다릅니다.",
+          "모든 메시지가 같은 뷰와 순번, 요약값을 가리켜야 한다. COMMIT이 도착한 순서와 요청을 실행하는 차례는 다르다.",
         counterexample:
-          "COMMIT 3개만 보고 실행하면 요청 본문과 주 노드의 제안을 검증하지 않은 채 상태를 바꾸게 됩니다.",
+          "COMMIT 3개만 보고 실행하면 요청 본문과 주 노드의 제안을 검증하지 않은 채 상태를 바꾸게 된다.",
       },
       {
         id: "pbft-client-result-reply-certificate",
         sectionId: "release",
         intuition:
-          "클라이언트는 복제본 한 대의 성공 응답이 아니라 적어도 하나의 정상 실행 결과가 포함된 일치 응답을 기다립니다.",
+          "클라이언트는 복제본 한 대가 성공을 알렸다고 바로 받아들이지 않는다. 정상 복제본의 실행 결과가 적어도 하나 포함될 만큼 일치하는 응답을 기다린다.",
         workedExample:
-          "n=4, f=1에서는 서로 다른 복제본이 같은 클라이언트 타임스탬프와 결과를 담아 보낸 응답 2개가 필요합니다.",
+          "n=4, f=1이면 서로 다른 복제본에서 같은 클라이언트 타임스탬프와 결과를 담은 응답 2개를 받아야 한다.",
         boundary:
-          "f+1개 응답은 클라이언트가 결과를 받아들이는 조건입니다. 복제본 사이의 합의 증거나 외부 결제의 정산 완료와는 다릅니다.",
+          "응답 f+1개는 클라이언트가 결과를 받아들이는 조건이다. 복제본 사이의 합의 증거나 외부 결제가 정산됐다는 뜻으로 볼 수는 없다.",
         counterexample:
-          "서로 다른 타임스탬프나 결과를 담은 응답을 합치면 원 요청과 재시도 요청을 혼동합니다.",
+          "타임스탬프나 결과가 다른 응답까지 합쳐 세면 원래 요청과 재시도한 요청을 혼동한다.",
       },
       {
         id: "pbft-stable-checkpoint-watermark",
         sectionId: "view-recovery",
         intuition:
-          "모든 과거 메시지를 보관하는 대신 같은 순번의 상태 해시에 정족수 증거를 붙여 안전하게 기록을 자를 기준을 만듭니다.",
+          "모든 과거 메시지를 보관할 필요는 없다. 같은 순번의 상태 해시에 정족수가 동의한 증거를 남겨 어느 기록까지 안전하게 지울지 정한다.",
         workedExample:
-          "n=4, f=1에서 checkpoint 100의 같은 상태 해시에 서로 다른 CHECKPOINT 3개가 모이면 안정된 체크포인트가 됩니다. 이때 h=100 아래의 기록을 정리할 수 있습니다.",
+          "n=4, f=1일 때 체크포인트 100의 같은 상태 해시에 서로 다른 복제본의 CHECKPOINT 3개가 모이면 안정된 체크포인트가 된다. 이때 h=100을 기준으로 그 아래의 기록을 정리할 수 있다.",
         boundary:
-          "상태 자체를 잃은 복제본은 체크포인트 서명자에게 상태를 받아 해시를 확인하고, 이후 요청을 다시 실행해야 합니다.",
+          "상태를 잃은 복제본은 체크포인트 서명자에게서 상태를 받아 해시를 확인한 뒤 그 이후의 요청을 다시 실행해야 한다.",
         counterexample:
-          "로컬 체크포인트 하나만 보고 기록을 지우면 다른 정상 복제본이 인정하지 않은 상태에서 복구할 수 있습니다.",
+          "한 복제본의 체크포인트만 보고 기록을 지우면 다른 정상 복제본이 인정하지 않은 상태에서 복구를 시작할 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 기초",
         relation:
-          "상태 기계 복제, Byzantine fault, 정족수와 부분 동기 모델을 먼저 확인합니다.",
+          "상태 머신 복제와 비잔틴 장애, 정족수와 부분 동기 모델을 먼저 확인한다.",
         concepts: [
           "smr-deterministic-transition",
           "bft-authenticated-equivocation",
@@ -157286,7 +157286,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "01 정상 처리",
         relation:
-          "주 노드의 제안을 검증하고 prepared와 committed-local 증거를 차례로 만듭니다.",
+          "주 노드의 제안을 검증하고 prepared와 committed-local에 필요한 증거를 차례로 만든다.",
         concepts: [
           "pbft-preprepare-slot-admission",
           "pbft-prepared-commit-local-lifecycle",
@@ -157294,7 +157294,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 복구",
-        relation: "준비된 요청과 체크포인트를 새 view로 넘깁니다.",
+        relation: "준비를 마친 요청과 체크포인트를 새 뷰로 넘긴다.",
         concepts: [
           "pbft-prepared-view-change",
           "pbft-stable-checkpoint-watermark",
@@ -157303,7 +157303,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 결과 확인",
         relation:
-          "복제본의 실행과 클라이언트가 결과를 받아들이는 시점을 구분합니다.",
+          "복제본이 실행하는 때와 클라이언트가 결과를 받아들이는 때를 구분한다.",
         concepts: [
           "pbft-client-result-reply-certificate",
           "smr-client-effect-boundary",
@@ -157316,14 +157316,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Alice 요청이 PBFT에서 PRE-PREPARE→PREPARE→COMMIT→execution으로 이동하는 순서를 설명하세요.",
+          "PBFT에서 Alice의 요청은 PRE-PREPARE, PREPARE, COMMIT을 거쳐 어떻게 실행될까?",
         answerChecklist: [
-          "client timestamp",
-          "view-sequence-digest",
-          "pre-prepare admission",
-          "prepared",
-          "committed-local",
-          "ordered execution",
+          "클라이언트가 요청에 붙인 시각을 확인한다.",
+          "뷰와 순번, 요청의 요약값을 한데 묶는다.",
+          "백업은 PRE-PREPARE를 받아들일 조건을 확인한다.",
+          "준비 조건을 충족하면 prepared로 기록한다.",
+          "복제본은 자기 쪽에서 확정할 조건을 충족하면 committed-local로 기록한다.",
+          "앞 순번을 실행한 뒤 이 요청을 실행한다.",
         ],
         requiredConcepts: [
           "pbft-preprepare-slot-admission",
@@ -157333,14 +157333,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "PBFT slot identity와 PRE-PREPARE 승인 조건을 설명하세요.",
+        question: "PBFT에서 요청의 자리는 무엇으로 구별하며 PRE-PREPARE를 어떤 조건에서 승인할까?",
         answerChecklist: [
-          "view",
-          "sequence",
-          "request digest",
-          "signature",
-          "no conflicting pre-prepare",
-          "watermark",
+          "뷰가 현재 뷰와 일치해야 한다.",
+          "제안에 적힌 순번을 확인한다.",
+          "요청의 요약값이 제안과 일치해야 한다.",
+          "서명이 유효해야 한다.",
+          "같은 뷰와 순번에 이미 받아들인 다른 PRE-PREPARE가 없어야 한다.",
+          "순번이 워터마크 범위에 들어야 한다.",
         ],
         requiredConcepts: ["pbft-preprepare-slot-admission"],
         sectionId: "normal-case",
@@ -157348,13 +157348,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=4,f=1에서 prepared predicate에 필요한 evidence를 계산하세요.",
+          "n=4, f=1인 복제본이 prepared 상태가 되려면 어떤 증거가 몇 개 필요할까?",
         answerChecklist: [
-          "one pre-prepare",
-          "2f prepares",
-          "two distinct backups",
-          "same tuple",
-          "not execution",
+          "PRE-PREPARE 1개를 받아들인다.",
+          "PREPARE가 2f개 필요하다.",
+          "f가 1이면 서로 다른 백업 2대가 보낸 표를 센다.",
+          "세 메시지의 뷰와 순번, 요약값이 같아야 한다.",
+          "여기까지는 준비만 마쳤으므로 실행을 보류한다.",
         ],
         requiredConcepts: ["pbft-prepared-commit-local-lifecycle"],
         sectionId: "normal-case",
@@ -157362,13 +157362,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=4,f=1에서 committed-local과 client reply threshold를 구분하세요.",
+          "n=4, f=1에서 committed-local 판정과 클라이언트의 응답 판정에 각각 몇 개의 메시지가 필요할까?",
         answerChecklist: [
-          "local prepared",
-          "2f+1 commits equals 3",
-          "f+1 replies equals 2",
-          "matching timestamp",
-          "matching result",
+          "자신이 먼저 prepared에 도달해야 한다.",
+          "서로 다른 복제본의 COMMIT이 2f+1개, 곧 3개 필요하다.",
+          "클라이언트는 f+1개, 곧 2개의 일치하는 응답을 기다린다.",
+          "응답의 요청 시각이 일치해야 한다.",
+          "실행 결과도 같아야 한다.",
         ],
         requiredConcepts: [
           "pbft-prepared-commit-local-lifecycle",
@@ -157379,14 +157379,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PBFT NEW-VIEW가 각 sequence slot을 재구성하는 규칙을 설명하세요.",
+          "PBFT에서 NEW-VIEW로 순번별 기록을 다시 만들 때 어떤 규칙을 적용할까?",
         answerChecklist: [
-          "2f+1 view changes",
-          "stable checkpoint",
-          "prepared sets",
-          "highest view",
-          "null fill",
-          "backup recomputation",
+          "새 주 노드는 VIEW-CHANGE를 2f+1개 모은다.",
+          "안정된 체크포인트를 찾는다.",
+          "각 복제본이 준비를 마친 요청의 증거를 확인한다.",
+          "같은 순번에서는 준비를 마친 뷰 중 가장 높은 뷰의 요청을 고른다.",
+          "비는 순번은 아무 일도 하지 않는 요청으로 채운다.",
+          "백업도 같은 규칙으로 직접 계산해 대조한다.",
         ],
         requiredConcepts: ["pbft-prepared-view-change"],
         sectionId: "view-recovery",
@@ -157394,14 +157394,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Stable checkpoint가 log GC와 watermark를 어떻게 바꾸는지 설명하세요.",
+          "안정된 체크포인트가 생기면 로그의 정리 범위와 워터마크는 어떻게 바뀔까?",
         answerChecklist: [
-          "state digest",
-          "2f+1 checkpoint messages",
-          "stable",
-          "low watermark h",
-          "high watermark H",
-          "state transfer",
+          "복제본이 상태의 요약값을 계산한다.",
+          "같은 체크포인트를 가리키는 메시지를 2f+1개 모은다.",
+          "그 체크포인트를 안정된 것으로 인정한다.",
+          "하한 워터마크 h를 옮긴다.",
+          "상한 워터마크 H도 갱신한다.",
+          "뒤처진 복제본은 상태를 전송받아 따라잡는다.",
         ],
         requiredConcepts: ["pbft-stable-checkpoint-watermark"],
         sectionId: "view-recovery",
@@ -157409,14 +157409,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "잘못된 주 노드가 같은 순번에 두 해시를 보낼 때 안전성을 확인할 시험을 설계하세요.",
+          "잘못된 주 노드가 같은 순번에 서로 다른 두 해시를 보낸다면 안전성을 어떻게 시험할까?",
         answerChecklist: [
-          "same view-sequence",
-          "two digests",
-          "honest no-double-prepare",
-          "quorum intersection",
-          "at most one prepared",
-          "no state mutation",
+          "같은 뷰와 순번을 고정한다.",
+          "서로 다른 두 요약값을 비교한다.",
+          "정상 백업은 둘에 모두 PREPARE를 보내지 않는다.",
+          "두 정족수의 교집합에는 정상 복제본이 남는다.",
+          "따라서 준비를 마칠 수 있는 요청은 많아야 하나다.",
+          "준비 단계에서는 상태를 바꾸지 않는다.",
         ],
         requiredConcepts: [
           "pbft-preprepare-slot-admission",
@@ -157427,14 +157427,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "준비된 순번, 빈 순번, 서로 다른 체크포인트가 섞인 NEW-VIEW 재구성 시험을 설계하세요.",
+          "준비된 순번과 빈 순번, 서로 다른 체크포인트가 섞여 있다면 NEW-VIEW가 올바르게 구성되는지 어떻게 시험할까?",
         answerChecklist: [
-          "valid 2f+1 set",
-          "min stable",
-          "max prepared",
-          "highest prepared view",
-          "null request",
-          "deterministic O set",
+          "유효한 VIEW-CHANGE 2f+1개를 확인한다.",
+          "안정된 체크포인트에서 재구성의 시작 경계 min을 정한다.",
+          "준비를 마친 가장 큰 순번을 기준으로 max를 정한다.",
+          "순번별로 준비를 마친 뷰 중 가장 높은 뷰를 고른다.",
+          "그런 증거가 없는 칸은 빈 요청으로 채운다.",
+          "같은 증거로 계산하면 누구나 같은 집합 O를 얻어야 한다.",
         ],
         requiredConcepts: [
           "pbft-prepared-view-change",
@@ -157445,15 +157445,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "복제본 재시작 뒤 체크포인트 상태를 받고 중복 요청에 이전 결과를 돌려주기까지의 복구 시험을 설계하세요.",
+          "재시작한 복제본이 체크포인트의 상태를 받아 복구하고 중복 요청에 기존 결과를 돌려주는 과정까지 어떻게 시험할까?",
         answerChecklist: [
-          "checkpoint proof",
-          "fetch state",
-          "digest verify",
-          "replay above h",
-          "last client timestamp",
-          "cached reply",
-          "state parity",
+          "체크포인트의 증거를 확인한다.",
+          "그 시점의 상태를 받아 온다.",
+          "상태의 요약값을 증거와 대조한다.",
+          "h보다 큰 순번의 기록을 순서대로 다시 실행한다.",
+          "클라이언트의 마지막 요청 시각을 확인한다.",
+          "같은 요청이면 저장해 둔 응답을 돌려준다.",
+          "복구한 상태가 다른 정상 복제본과 같은지 확인한다.",
         ],
         requiredConcepts: [
           "pbft-stable-checkpoint-watermark",
@@ -157464,15 +157464,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Bad primary·partition·GST 회복에서 PBFT safety와 liveness를 따로 판정하세요.",
+          "주 노드의 잘못된 동작과 통신 분할, GST 뒤 회복을 살피며 PBFT의 안전성과 진행성을 각각 어떻게 판정할까?",
         answerChecklist: [
-          "conflicting commit zero",
-          "stall allowed before GST",
-          "timeout growth",
-          "2f+1 same view",
-          "eventual honest primary",
-          "client f+1 replies",
-          "rollback only unexecuted",
+          "상충하는 확정은 한 건도 없어야 한다.",
+          "GST 전에는 진행이 멈출 수 있다.",
+          "시간이 초과되면 대기 시간을 늘린다.",
+          "같은 뷰에 복제본 2f+1대가 모이는지 본다.",
+          "결국 정상 주 노드가 맡는 뷰에 도달해야 한다.",
+          "클라이언트가 일치하는 응답 f+1개를 받는지 확인한다.",
+          "아직 실행하지 않은 요청만 되돌린다.",
         ],
         requiredConcepts: [
           "pbft-prepared-view-change",
@@ -157487,28 +157487,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "PBFT paper §4.2 — Normal-Case Operation",
         href: "https://www.usenix.org/legacy/publications/library/proceedings/osdi99/full_papers/castro/castro_html/node4.html#SECTION00042000000000000000",
         problem:
-          "잘못된 주 노드가 같은 순번에 다른 요청을 보내도 정상 복제본의 실행 순서가 갈라지지 않아야 합니다.",
+          "잘못된 주 노드가 같은 순번에 다른 요청을 보내도 정상 복제본들이 실행할 순서는 갈리지 않아야 한다.",
         contribution:
-          "PRE-PREPARE 승인 조건, prepared와 committed-local 판정, 순서 실행 규칙을 정의합니다.",
+          "논문은 PRE-PREPARE를 승인하는 조건과 prepared와 committed-local을 판정하는 기준, 순서대로 실행하는 규칙을 정한다.",
         assumptions:
-          "인증된 복제본 3f+1대, 최대 f개의 Byzantine fault, view·sequence·digest와 watermark 검증을 사용합니다.",
-        evidenceScope: "PBFT 정상 처리의 메시지와 실행 조건에 한정합니다.",
+          "복제본 3f+1대를 인증하고 비잔틴 장애는 최대 f개로 가정한다. 뷰와 순번, 요약값과 워터마크를 검증한다.",
+        evidenceScope: "PBFT가 정상적으로 처리할 때 주고받는 메시지와 실행 조건에 한정한다.",
         notClaim:
-          "PREPARE나 COMMIT 하나가 클라이언트 성공 또는 외부 효과의 영속성을 뜻하지 않습니다.",
+          "PREPARE나 COMMIT 하나만으로는 클라이언트의 성공이나 외부에 미친 효과의 영속성을 입증할 수 없다.",
         sectionId: "paper-pbft-normal",
       },
       {
         title: "PBFT paper §4.3–4.4 — Checkpoints and View Changes",
         href: "https://www.usenix.org/legacy/publications/library/proceedings/osdi99/full_papers/castro/castro_html/node4.html#SECTION00043000000000000000",
         problem:
-          "주 노드가 바뀌어도 이미 준비된 순번을 보존하고 오래된 기록을 안전하게 정리해야 합니다.",
+          "주 노드가 바뀌어도 이미 준비한 순번을 보존하고 예전 기록을 안전하게 정리해야 한다.",
         contribution:
-          "안정 체크포인트, watermark, VIEW-CHANGE·NEW-VIEW 재구성과 상태 전송 절차를 정의합니다.",
+          "안정된 체크포인트와 워터마크, VIEW-CHANGE와 NEW-VIEW를 이용한 재구성, 상태 전송 절차를 정한다.",
         assumptions:
-          "유효한 증거 2f+1개와 모든 백업이 다시 계산할 수 있는 순번별 선택 규칙을 사용합니다.",
-        evidenceScope: "OSDI 1999 논문의 단순화된 복구와 기록 정리 절차입니다.",
+          "유효한 증거 2f+1개와 모든 백업이 같은 결과를 다시 계산할 수 있는 순번별 선택 규칙을 사용한다.",
+        evidenceScope: "OSDI 1999 논문에서 단순화해 설명한 복구와 기록 정리 절차에 해당한다.",
         notClaim:
-          "로컬 스냅샷이나 타이머 하나가 전체 복제본이 인정한 복구 완료를 보장하지 않습니다.",
+          "한 복제본의 저장본이나 타이머만으로 모든 복제본이 복구 완료를 인정했다고 볼 수는 없다.",
         sectionId: "paper-pbft-recovery",
       },
       {
@@ -157516,15 +157516,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Practical Byzantine Fault Tolerance and Proactive Recovery — TOCS 2002",
         href: "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/01/p398-castro-bft-tocs.pdf",
         problem:
-          "여러 번의 뷰 변경과 복제본 복구가 이어져도 이전 증거와 상태를 유한한 공간에서 보존해야 합니다.",
+          "뷰 변경과 복제본 복구가 여러 차례 이어져도 한정된 공간에 이전 증거와 상태를 보존해야 한다.",
         contribution:
-          "P·Q 기록, VIEW-CHANGE-ACK, 상태 전송과 proactive recovery를 포함한 확장 절차를 제시합니다.",
+          "P·Q 기록과 VIEW-CHANGE-ACK, 상태 전송과 선제 복구(proactive recovery)를 포함하도록 절차를 확장했다.",
         assumptions:
-          "논문이 정의한 인증 방식과 복구 주기, 취약 시간 창을 따릅니다.",
+          "논문이 정의한 인증 방식과 복구 주기, 취약한 시간 구간을 따른다.",
         evidenceScope:
-          "2002년 확장 알고리즘과 당시 C++ BFT 라이브러리의 실험입니다.",
+          "2002년의 확장 알고리즘과 당시 C++ BFT 라이브러리를 사용한 실험에 해당한다.",
         notClaim:
-          "확장판의 메시지 구조를 1999년 절차에 일부만 옮겨도 안전하다는 뜻은 아닙니다.",
+          "확장판의 메시지 구조 일부를 1999년의 단순화된 절차로 가져와도 안전하다는 뜻은 아니다.",
         sectionId: "paper-pbft-proactive",
       },
       {
@@ -157532,14 +157532,14 @@ export const ARTICLE_LEARNING: Readonly<
           "A Correctness Proof for a Practical Byzantine-Fault-Tolerant Replication Algorithm",
         href: "https://www.microsoft.com/en-us/research/publication/correctness-proof-practical-byzantine-fault-tolerant-replication-algorithm/",
         problem:
-          "정상 처리와 뷰 변경을 함께 놓고도 PBFT가 선형화 가능한 상태 기계를 구현함을 보여야 합니다.",
+          "정상 처리와 뷰 변경을 함께 고려해도 PBFT가 선형화 가능한 상태 머신을 구현한다는 점을 보여야 한다.",
         contribution:
-          "PBFT의 안전성과 진행 조건을 I/O automaton으로 형식화하고 증명합니다.",
+          "PBFT의 안전성과 진행 조건을 입출력 오토마톤(I/O automaton)으로 표현하고 증명한다.",
         assumptions:
-          "인증, 정족수 교집합, 결정적인 상태 기계와 논문이 정의한 타이밍 조건을 사용합니다.",
-        evidenceScope: "1999년 PBFT 알고리즘의 정확성 논증입니다.",
+          "인증과 정족수 교집합, 결정적 상태 머신과 논문에서 정한 시간 조건을 사용한다.",
+        evidenceScope: "1999년 PBFT 알고리즘의 정확성을 논증한 결과다.",
         notClaim:
-          "특정 구현의 저장 장치, 네트워크, 운영 절차까지 자동으로 검증됐다는 뜻은 아닙니다.",
+          "특정 구현의 저장 장치와 네트워크, 운영 절차까지 자동으로 검증한 것은 아니다.",
         sectionId: "paper-pbft-correctness",
       },
     ],
@@ -157547,26 +157547,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/hotstuff-deep": {
     entryLevel: true,
     entryNote:
-      "QC, lock과 pacemaker를 모른다고 가정하고 Alice의 송금을 담은 B10이 어느 후속 블록에서 commit되는지부터 시작합니다.",
+      "Alice의 송금을 담은 B10을 확정하려면 뒤에 어떤 블록까지 와야 할까? 이 사례로 정족수 증서(QC)와 잠금, 페이스메이커를 처음부터 살펴본다.",
     coreIdea:
-      "HotStuff는 주 노드가 같은 블록에 모인 표를 QC 하나로 묶게 합니다. 복제본은 safeNode와 lock 규칙을 지키며 QC 사슬을 만들고, 바로 앞 부모가 세 번 이어졌을 때 가장 오래된 블록을 commit합니다. Pacemaker는 이 안전 규칙을 바꾸지 않고 복제본을 같은 view로 모읍니다.",
+      "HotStuff의 주 노드는 같은 블록에 모인 표를 QC 하나로 묶는다. 복제본은 safeNode와 잠금 규칙에 따라 차례로 QC를 잇는다. 바로 앞 부모를 가리키는 연결이 세 개 생기면 가장 오래된 블록을 확정한다. 페이스메이커는 이 안전 규칙을 지키면서 복제본을 같은 뷰에 모은다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "hotstuff-safe-node-vote-rule",
-        role: "제안이 현재 lock을 연장하거나 더 높은 QC로 다른 가지를 정당화할 때만 투표합니다.",
+        role: "제안이 현재 잠긴 가지를 연장하거나 더 높은 QC로 다른 가지를 뒷받침할 때만 투표한다.",
       },
       {
         id: "hotstuff-three-chain-commit",
-        role: "바로 앞 부모를 가리키는 QC가 세 번 이어질 때 가장 오래된 블록과 조상을 commit합니다.",
+        role: "바로 앞 부모를 가리키는 QC가 세 번 이어지면 가장 오래된 블록과 그 조상을 확정한다.",
       },
       {
         id: "hotstuff-threshold-qc-collector-boundary",
-        role: "주 노드가 서로 다른 복제본 2f+1곳의 표를 검증해 하나의 짧은 QC로 묶습니다.",
+        role: "주 노드는 서로 다른 복제본 2f+1곳의 표를 검증해 짧은 QC 하나로 묶는다.",
       },
       {
         id: "hotstuff-pacemaker-core-separation",
-        role: "View 이동과 타임아웃을 QC·lock·투표의 안전 상태와 분리합니다.",
+        role: "뷰를 옮기고 타임아웃을 다루는 일과 QC, 잠금, 투표로 안전성을 지키는 일을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -157574,55 +157574,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "hotstuff-safe-node-vote-rule",
         sectionId: "qc-chain",
         intuition:
-          "복제본은 현재 lock과 충돌하는 낮은 QC의 가지에 표를 주지 않습니다. 더 높은 유효한 QC가 있을 때만 다른 가지를 검토합니다.",
+          "복제본은 현재 잠긴 가지와 충돌하면서 QC의 뷰가 낮은 가지에는 투표하지 않는다. 다른 가지는 더 높은 뷰의 유효한 QC가 있을 때만 검토한다.",
         workedExample:
-          "lockedQC가 view 11이면 제안이 그 가지를 연장하거나 justifyQC의 view가 12 이상일 때만 투표할 수 있습니다.",
+          "lockedQC가 뷰 11의 증서라면 같은 가지를 연장하거나 제안의 근거인 justifyQC가 뷰 12 이상을 증명해야 투표할 수 있다.",
         boundary:
-          "제안의 부모, justify QC, view, 주 노드의 서명과 view마다 한 번만 투표했는지를 함께 검사합니다.",
+          "제안한 블록의 부모와 근거인 QC, 뷰와 주 노드의 서명을 검사한다. 한 뷰에 한 번씩만 투표했는지도 확인한다.",
         counterexample:
-          "view 숫자만 높고 유효한 QC가 없는 제안에 투표하면 잘못된 주 노드가 충돌한 가지를 인증할 수 있습니다.",
+          "뷰 번호만 높고 유효한 QC가 없는 제안에 투표하면 잘못 동작하는 주 노드가 충돌하는 가지를 인증할 수 있다.",
       },
       {
         id: "hotstuff-three-chain-commit",
         sectionId: "qc-chain",
         intuition:
-          "바로 앞 부모를 가리키는 QC가 세 번 이어지면 가장 오래된 블록을 지킬 정상 복제본의 lock이 후속 view에 남습니다.",
+          "바로 앞 부모를 가리키는 QC가 세 번 이어지면 가장 오래된 블록을 지키는 정상 복제본의 잠금이 다음 뷰에도 남는다.",
         workedExample:
-          "B11이 QC10을, B12가 QC11을, B13이 QC12를 운반하며 바로 앞 부모에 연결되면 B10과 그 조상을 commit합니다.",
+          "B11이 QC10을, B12가 QC11을, B13이 QC12를 담아 바로 앞 부모를 가리키면 B10과 그 조상을 확정한다.",
         boundary:
-          "논문의 one/two/three-chain 규칙을 사용하며 높이만 연속인 갈라진 블록을 세지 않습니다.",
+          "논문이 정의한 one/two/three-chain 규칙을 따른다. 높이만 이어지고 서로 다른 가지에 놓인 블록은 세지 않는다.",
         counterexample:
-          "B13이 B11을 건너뛰거나 형제 블록을 가리키면 높이가 연속이어도 유효한 three-chain이 아닙니다.",
+          "B13까지 이어지는 도중 B11을 건너뛰거나 B13의 QC가 부모의 형제 블록을 가리키면 높이가 연속이어도 Algorithm 3의 세 연결로 인정할 수 없다.",
       },
       {
         id: "hotstuff-threshold-qc-collector-boundary",
         sectionId: "qc-chain",
         intuition:
-          "모든 복제본이 서로에게 표를 보내는 대신 주 노드가 표를 모아 QC 하나로 다시 알립니다.",
+          "복제본이 서로에게 표를 모두 보낼 필요 없이 주 노드가 표를 모아 QC 하나로 다시 알린다.",
         workedExample:
-          "n=4, f=1에서는 같은 블록과 view를 가리키는 유효한 표 3개가 QC가 됩니다. Threshold signature를 쓰면 QC를 짧게 표현할 수 있습니다.",
+          "n=4, f=1이면 같은 블록과 뷰를 가리키는 유효한 표 3개로 QC를 만든다. 임계 서명을 쓰면 QC를 짧게 나타낼 수 있다.",
         boundary:
-          "QC가 짧아져도 표를 보낸 복제본, 위원회와 view, 블록 본문을 확인하는 일은 사라지지 않습니다.",
+          "QC를 짧게 표현해도 표를 보낸 복제본과 위원회, 뷰와 블록 본문을 확인해야 한다.",
         counterexample:
-          "QC 바이트가 작다는 이유로 주 노드가 받는 표, 블록 전파와 클라이언트 지연까지 O(1)이라고 말할 수 없습니다.",
+          "QC의 바이트 수가 적다고 해서 주 노드가 받는 표의 수와 블록 전파 비용, 클라이언트의 지연까지 O(1)이라고 말할 수는 없다.",
       },
       {
         id: "hotstuff-pacemaker-core-separation",
         sectionId: "pacemaker",
         intuition:
-          "Lock과 QC는 타이머가 틀려도 안전 규칙을 지킵니다. Pacemaker는 정상 복제본을 같은 view로 모으는 시기를 조절합니다.",
+          "타이머가 틀려도 잠금과 QC로 안전성을 지킨다. 페이스메이커는 정상 복제본을 같은 뷰에 모으는 시기를 조절한다.",
         workedExample:
-          "GST 전 타임아웃으로 여러 view를 건너뛰어도 충돌한 commit은 없어야 합니다. GST 뒤에는 정상 주 노드와 NEW-VIEW 2f+1개가 모이면 처리가 다시 진행되어야 합니다.",
+          "GST 전에는 시간 초과로 여러 뷰를 건너뛰어도 충돌하는 블록을 확정해서는 안 된다. GST 뒤에 정상 주 노드가 NEW-VIEW를 2f+1개 모으면 처리가 다시 진행돼야 한다.",
         boundary:
-          "Optimistic responsiveness는 GST 뒤 정상 주 노드가 실제 메시지 지연 속도로 진행한다는 조건부 성질입니다.",
+          "실제 메시지 지연에 맞춰 진행하는 성질(optimistic responsiveness)은 GST 뒤에 정상 주 노드가 맡았을 때 성립한다.",
         counterexample:
-          "로컬 타이머만 빠르게 돌리면 복제본이 같은 view에 모이지 못해 오히려 처리가 멈춥니다.",
+          "개별 타이머만 빨리 돌리면 복제본이 같은 뷰에 모이지 못해 오히려 처리가 멈춘다.",
       },
     ],
     conceptStages: [
       {
         label: "00 기초",
-        relation: "정족수, lock, GST와 상태 기계 복제의 바탕을 확인합니다.",
+        relation: "정족수와 잠금, GST와 상태 머신 복제의 기본 원리를 확인한다.",
         concepts: [
           "bft-quorum-certificate",
           "bft-honest-quorum-intersection",
@@ -157633,7 +157633,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 투표",
-        relation: "안전한 표를 모아 하나의 QC를 만듭니다.",
+        relation: "안전 조건을 지킨 표를 모아 QC 하나를 만든다.",
         concepts: [
           "hotstuff-safe-node-vote-rule",
           "hotstuff-threshold-qc-collector-boundary",
@@ -157642,7 +157642,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 커밋",
         relation:
-          "바로 앞 부모를 가리키는 QC 사슬과 three-chain commit을 연결합니다.",
+          "바로 앞 부모를 가리키는 QC 사슬이 어떻게 세 연결을 거쳐 확정으로 이어지는지 확인한다.",
         concepts: [
           "hotstuff-chained-qc-pacemaker",
           "hotstuff-three-chain-commit",
@@ -157651,7 +157651,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 진행",
         relation:
-          "Pacemaker와 view 변경 뒤에도 안전성과 사용자 결과를 따로 확인합니다.",
+          "페이스메이커가 뷰를 바꾼 뒤에도 안전성과 사용자가 받을 결과를 따로 확인한다.",
         concepts: [
           "hotstuff-pacemaker-core-separation",
           "bft-partial-synchrony-progress",
@@ -157663,15 +157663,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Alice 요청이 HotStuff proposal→vote→QC→three-chain commit으로 이동하는 흐름을 설명하세요.",
+          "Alice의 요청을 담은 HotStuff 제안은 투표와 QC를 거쳐 어떻게 세 연결로 확정될까?",
         answerChecklist: [
-          "block payload",
-          "parent",
-          "justify QC",
-          "safe vote",
-          "2f+1 shares",
-          "three-chain",
-          "execution",
+          "블록 본문에 Alice의 송금 요청을 넣는다.",
+          "앞 블록을 부모로 지정한다.",
+          "부모를 인증한 QC를 제안에 담는다.",
+          "복제본은 안전 조건을 확인하고 투표한다.",
+          "같은 제안에 대한 서로 다른 표 2f+1개를 모아 QC를 만든다.",
+          "바로 앞 부모를 가리키는 세 연결로 가장 오래된 블록을 확정한다.",
+          "확정한 요청을 순서대로 실행한다.",
         ],
         requiredConcepts: [
           "hotstuff-safe-node-vote-rule",
@@ -157683,13 +157683,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=4,f=1에서 HotStuff QC threshold와 honest signer 하한을 계산하세요.",
+          "n=4, f=1인 HotStuff에서 QC에 필요한 표는 몇 개이며 그중 정직한 복제본의 서명은 최소 몇 개일까?",
         answerChecklist: [
-          "2f+1=3",
-          "distinct signers",
-          "at most one Byzantine",
-          "at least two honest",
-          "same block/view domain",
+          "필요한 표는 2f+1=3개다.",
+          "서로 다른 서명자의 표여야 한다.",
+          "비잔틴 복제본은 최대 한 대다.",
+          "따라서 적어도 두 대는 정직한 복제본이다.",
+          "같은 블록과 뷰에 대한 투표인지 확인한다.",
         ],
         requiredConcepts: [
           "hotstuff-threshold-qc-collector-boundary",
@@ -157699,13 +157699,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "safeNode의 두 vote 조건을 lock과 justify QC로 설명하세요.",
+        question: "safeNode는 잠금과 제안의 근거인 QC를 보고 어떤 두 경우에 투표를 허용할까?",
         answerChecklist: [
-          "extends locked node",
-          "or higher justify QC view",
-          "valid QC",
-          "one vote per view",
-          "reject stale fork",
+          "현재 잠긴 블록을 연장하면 투표할 수 있다.",
+          "다른 가지라면 제안의 근거인 QC가 더 높은 뷰를 증명해야 한다.",
+          "QC 자체도 유효해야 한다.",
+          "한 뷰에서는 한 번만 투표한다.",
+          "오래된 증서로 갈라진 가지는 거절한다.",
         ],
         requiredConcepts: ["hotstuff-safe-node-vote-rule"],
         sectionId: "qc-chain",
@@ -157713,14 +157713,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "One-chain·two-chain·three-chain 중 commit을 만드는 direct-parent 구조를 설명하세요.",
+          "one-chain과 two-chain, three-chain을 구분할 때 바로 앞 부모와의 연결이 어떻게 이어져야 확정할 수 있을까?",
         answerChecklist: [
-          "QC points parent",
-          "direct link",
-          "three chain",
-          "oldest block",
-          "commit ancestors",
-          "not height only",
+          "각 제안의 QC가 어느 부모를 가리키는지 본다.",
+          "바로 앞 부모를 직접 인증해야 한다.",
+          "이 연결이 세 번 이어져야 한다.",
+          "가장 오래된 블록을 확정한다.",
+          "그 블록의 조상도 함께 확정한다.",
+          "높이만 연속이면 부족하다.",
         ],
         requiredConcepts: ["hotstuff-three-chain-commit"],
         sectionId: "qc-chain",
@@ -157728,13 +157728,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Chained HotStuff가 여러 phases를 views에 pipeline하는 방식을 설명하세요.",
+          "Chained HotStuff는 여러 뷰에 걸쳐 합의 단계를 어떻게 겹쳐 처리할까?",
         answerChecklist: [
-          "generic QC",
-          "one block per view",
-          "overlapped phases",
-          "parent chain",
-          "commit lags proposal",
+          "각 단계의 표를 공통 형식의 QC로 묶는다.",
+          "한 뷰에서 블록 하나를 제안한다.",
+          "새 제안과 이전 블록의 합의 단계를 겹쳐 처리한다.",
+          "부모를 인증한 QC로 사슬을 잇는다.",
+          "제안과 확정 사이에는 후속 연결을 기다리는 시간이 있다.",
         ],
         requiredConcepts: [
           "hotstuff-three-chain-commit",
@@ -157744,14 +157744,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Optimistic responsiveness와 pacemaker의 역할을 구분하세요.",
+        question: "실제 지연에 맞춰 진행할 수 있는 성질과 페이스메이커가 맡은 역할은 어떻게 다를까?",
         answerChecklist: [
-          "after GST",
-          "correct leader",
-          "actual delay",
-          "view synchronization",
-          "timeout",
-          "safety independent",
+          "GST가 지난 뒤여야 한다.",
+          "정상 주 노드가 맡아야 한다.",
+          "조건이 맞으면 실제 메시지 지연에 맞춰 진행한다.",
+          "페이스메이커는 복제본들을 같은 뷰로 모은다.",
+          "시간 초과를 확인해 다음 뷰로 옮긴다.",
+          "안전하게 투표하는 규칙은 타이머와 별도로 지킨다.",
         ],
         requiredConcepts: [
           "hotstuff-pacemaker-core-separation",
@@ -157762,14 +157762,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "현재 lock을 연장하는 제안과 더 높은 QC를 든 형제 가지의 투표·거절 경로를 설계하세요.",
+          "잠긴 가지를 연장하는 제안과 더 높은 QC를 담은 형제 가지의 제안을 받으면 각각 무엇을 확인해 투표하거나 거절할까?",
         answerChecklist: [
-          "lockedQC view",
-          "conflicting proposal",
-          "justify view compare",
-          "valid ancestry",
-          "vote or reject",
-          "no double vote",
+          "먼저 lockedQC의 뷰를 읽는다.",
+          "제안이 현재 잠긴 가지와 충돌하는지 본다.",
+          "다른 가지라면 제안의 근거인 QC의 뷰가 더 높은지 확인한다.",
+          "서명과 블록의 조상 관계도 검증한다.",
+          "기존 가지를 연장하거나 더 높은 유효한 QC가 있으면 투표하고 나머지는 거절한다.",
+          "같은 뷰의 같은 단계에서 이중 투표하지 않는다.",
         ],
         requiredConcepts: ["hotstuff-safe-node-vote-rule"],
         sectionId: "qc-chain",
@@ -157777,13 +157777,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "높이는 연속이지만 바로 앞 부모 연결이 끊긴 잘못된 three-chain 반례를 작성하세요.",
+          "높이는 연속이지만 바로 앞 부모와의 연결이 끊겨 세 연결을 이루지 못하는 예로 무엇이 있을까?",
         answerChecklist: [
-          "three heights",
-          "sibling or skipped parent",
-          "justify mismatch",
-          "no commit",
-          "later valid chain",
+          "후속 블록 세 개의 높이를 연속으로 놓는다.",
+          "B12가 B11을 건너뛰고 QC10을 담는 경우를 생각한다.",
+          "QC10은 B12의 바로 앞 부모 B11을 인증하지 못한다.",
+          "이 사슬로 B10을 확정할 수 없다.",
+          "뒤에 유효한 연결이 세 번 이어지면 다시 확정 조건을 검사한다.",
         ],
         requiredConcepts: ["hotstuff-three-chain-commit"],
         sectionId: "qc-chain",
@@ -157791,14 +157791,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "잘못된 pacemaker가 view를 건너뛰는 동안의 안전성과 GST 뒤의 진행을 따로 검사하세요.",
+          "페이스메이커가 잘못 동작해 뷰를 건너뛰는 동안의 안전성과 GST 뒤의 진행성을 각각 어떻게 시험할까?",
         answerChecklist: [
-          "invalid timer harmless to lock",
-          "conflict zero",
-          "new-view highQC",
-          "2f+1",
-          "correct leader",
-          "eventual commit",
+          "타이머가 잘못 동작해도 잠금은 남아야 한다.",
+          "충돌한 확정은 한 건도 없어야 한다.",
+          "새 뷰의 보고에서 가장 높은 QC를 고른다.",
+          "유효한 NEW-VIEW가 2f+1개인지 확인한다.",
+          "GST 뒤에 정상 주 노드와 복제본이 같은 뷰로 모이는지 확인한다.",
+          "결국 새 블록을 확정하는지 확인한다.",
         ],
         requiredConcepts: [
           "hotstuff-pacemaker-core-separation",
@@ -157809,15 +157809,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "고정한 libhotstuff 소스의 재시작, 블록 복구와 사용자 결과 확인 시험을 설계하세요.",
+          "고정한 libhotstuff 소스에서 재시작과 블록 복구, 사용자가 받은 결과를 어떻게 시험할까?",
         answerChecklist: [
-          "exact commit",
-          "QC and lock persistence boundary",
-          "branch fetch",
-          "three-chain replay",
-          "deterministic execution",
-          "reply receipt",
-          "rollback",
+          "시험할 코드의 커밋 34aa507을 고정한다.",
+          "QC와 잠금이 재시작 뒤에도 어디까지 남는지 확인한다.",
+          "빠진 블록과 부모 가지를 받는다.",
+          "세 연결의 증거를 순서대로 다시 검증한다.",
+          "같은 순서로 실행하면 같은 결과가 나와야 한다.",
+          "사용자가 응답을 받았는지 확인한다.",
+          "이전 상태로 되돌릴 조건과 절차를 확인한다.",
         ],
         requiredConcepts: [
           "hotstuff-threshold-qc-collector-boundary",
@@ -157832,44 +157832,44 @@ export const ARTICLE_LEARNING: Readonly<
         title: "HotStuff: BFT Consensus in the Lens of Blockchain",
         href: "https://arxiv.org/abs/1803.05069v6",
         problem:
-          "부분 동기 네트워크에서 선형 주 노드 교체와 optimistic responsiveness를 함께 달성해야 합니다.",
+          "부분 동기 네트워크에서 주 노드를 선형 비용으로 교체하면서 실제 메시지 지연에 맞춰 진행할 수 있어야 한다.",
         contribution:
-          "Threshold QC, safeNode, chained three-chain commit과 안전성 핵심에서 분리한 pacemaker를 제시합니다.",
+          "임계 서명을 이용한 QC와 safeNode, 세 연결을 거친 확정 규칙을 제시했다. 진행을 맡은 페이스메이커를 안전성을 지키는 부분과 분리했다.",
         assumptions:
-          "GST 뒤 알려진 지연 상한, 정상 주 노드, 인증된 복제본 3f+1대와 최대 f개의 Byzantine fault를 가정합니다.",
-        evidenceScope: "arXiv v6의 프로토콜, 증명과 당시 평가입니다.",
+          "GST 뒤의 지연 상한을 알고 주 노드가 정상이라고 가정한다. 인증된 복제본 3f+1대에서 비잔틴 장애는 최대 f개까지 허용한다.",
+        evidenceScope: "arXiv v6에 실린 프로토콜과 증명, 당시의 평가에 해당한다.",
         notClaim:
-          "논문의 TPS와 지연이 현재 체인이나 다른 구현에서도 그대로 나온다는 뜻은 아닙니다.",
+          "논문에서 잰 초당 처리량(TPS)과 지연을 현재 체인이나 다른 구현에 그대로 적용할 수는 없다.",
         sectionId: "paper-hotstuff",
       },
       {
         title: "HotStuff v6 §4–5 — safeNode and Chained HotStuff",
         href: "https://arxiv.org/html/1803.05069v6#S4",
         problem:
-          "Lock의 안전성을 지키면서 주 노드 교체와 여러 합의 단계를 단순한 사슬로 표현해야 합니다.",
+          "잠금의 안전성을 지키면서 주 노드의 교체와 여러 합의 단계를 단순한 사슬로 표현해야 한다.",
         contribution:
-          "safeNode 판정, QC, one/two/three-chain과 chained commit 규칙을 정의합니다.",
+          "safeNode 판정과 QC, one/two/three-chain, 사슬을 이용한 확정 규칙을 정의했다.",
         assumptions:
-          "인증된 복제본 3f+1대, threshold signature, 유효한 QC와 블록 조상 관계를 사용합니다.",
+          "인증된 복제본 3f+1대와 임계 서명, 유효한 QC와 블록의 조상 관계를 사용한다.",
         evidenceScope:
-          "arXiv v6의 Basic HotStuff와 Chained HotStuff 알고리즘입니다.",
+          "arXiv v6의 Basic HotStuff와 Chained HotStuff 알고리즘을 다룬다.",
         notClaim:
-          "높이가 연속인 블록 세 개만 보았다고 commit할 수 있다는 뜻은 아닙니다.",
+          "높이가 연속인 블록 세 개만 보고 확정해도 된다는 뜻은 아니다.",
         sectionId: "paper-hotstuff-chain",
       },
       {
         title: "libhotstuff prototype — commit 34aa507",
         href: "https://github.com/hot-stuff/libhotstuff/tree/34aa50796f201aaab91c4db5aae9d3b7aceddb5c",
         problem:
-          "논문의 event-driven HotStuff 핵심을 재사용할 수 있는 상태 기계 복제 라이브러리로 구현해야 합니다.",
+          "논문에서 사건에 따라 동작하는 HotStuff의 핵심을 재사용 가능한 상태 머신 복제 라이브러리로 구현해야 한다.",
         contribution:
-          "합의 핵심, QC와 블록 타입, 네트워크 예제를 교체 가능한 pacemaker와 연결합니다.",
+          "합의 절차와 QC 및 블록 자료형, 네트워크 예제를 교체 가능한 페이스메이커에 연결했다.",
         assumptions:
-          "역사적 commit 34aa507과 당시 암호·네트워크 의존성을 고정합니다.",
+          "당시의 커밋 34aa507과 그 시점에 쓰던 암호 및 네트워크 의존성을 고정한다.",
         evidenceScope:
-          "논문 저자들의 프로토타입 소스와 README가 밝힌 기능 경계입니다.",
+          "논문 저자들이 작성한 시제품 소스와 README에 밝힌 기능 범위까지다.",
         notClaim:
-          "지속적인 제품 지원, 영속 복구, 현재 보안 감사와 고정 성능을 보장하지 않습니다.",
+          "지속적인 제품 지원과 영속적인 상태 복구, 현재의 보안 감사나 일정한 성능을 보장하지 않는다.",
         sectionId: "paper-libhotstuff",
       },
     ],
@@ -157877,26 +157877,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/hotstuff2": {
     entryLevel: true,
     entryNote:
-      "HotStuff-2를 단순히 ‘HotStuff에서 한 단계를 삭제한 방식’으로 보지 않습니다. 두 번의 투표와 view 진입의 시간 경계가 어떻게 안전성을 지키는지부터 살펴봅니다.",
+      "HotStuff-2가 HotStuff의 한 단계를 줄이고도 안전성을 지키는 이유는 무엇일까? 두 번의 투표로 얻는 증거와 새 뷰에 들어갈 때까지 기다리는 시간에서 답을 찾는다.",
     coreIdea:
-      "HotStuff-2는 한 view에서 두 번의 정족수 확인으로 이중 인증서를 만듭니다. 다음 주 노드는 직전 view의 이중 인증서를 받으면 곧바로 시작하고, 받지 못하면 Ppc + Δ 동안 잠금 보고를 기다린 뒤 가장 높은 인증서를 잇습니다.",
+      "HotStuff-2는 한 뷰에서 정족수를 두 번 확인해 이중 인증서를 만든다. 다음 주 노드는 직전 뷰의 이중 인증서를 받으면 곧바로 제안을 시작한다. 받지 못하면 Ppc + Δ 동안 잠금 보고를 기다리고 가장 높은 인증서의 블록을 잇는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "hotstuff2-two-phase-double-certificate",
-        role: "첫 번째 인증서를 두 번째 정족수가 다시 확인해 다음 view에 넘길 이중 인증서를 만듭니다.",
+        role: "두 번째 정족수가 첫 인증서를 다시 확인해 다음 뷰에 넘길 이중 인증서를 만든다.",
       },
       {
         id: "hotstuff2-lock-report-wait-boundary",
-        role: "빠른 진입 증거가 없을 때 모든 정상 잠금 보고가 도착할 시간을 기다리고 가장 높은 인증서 하나를 고릅니다.",
+        role: "빠른 경로의 증거가 없다면 모든 정상 복제본의 잠금 보고가 도착할 때까지 기다린 뒤 가장 높은 인증서 하나를 고른다.",
       },
       {
         id: "hotstuff2-responsive-or-delta-view-entry",
-        role: "직전 view의 이중 인증서가 있으면 즉시, 없으면 Ppc + Δ 뒤에 view를 시작합니다.",
+        role: "직전 뷰의 이중 인증서가 있으면 즉시 새 뷰를 시작한다. 없으면 Ppc + Δ 뒤에 제안한다.",
       },
       {
         id: "hotstuff2-pacemaker-cost-envelope",
-        role: "정상 경로와 주 노드 장애 뒤의 지연·통신 비용을 분리해 비교합니다.",
+        role: "정상 경로와 주 노드 장애 뒤의 경로에 드는 지연과 통신 비용을 따로 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -157904,55 +157904,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "hotstuff2-two-phase-double-certificate",
         sectionId: "two-phase",
         intuition:
-          "블록 인증서를 다시 인증한 이중 인증서는 다음 주 노드에게 직전 view의 잠금 상태가 충분히 알려졌다는 증거가 됩니다.",
+          "블록 인증서를 다시 인증한 이중 인증서는 직전 뷰의 잠금 상태를 충분히 알 수 있다는 증거가 된다. 다음 주 노드는 이를 바탕으로 제안한다.",
         workedExample:
-          "View 20에서 B20의 인증서 C20(B20)을 만든 뒤 두 번째 표 3개가 모이면 C20(C20(B20))이 됩니다. View 21의 주 노드는 이 증거로 기다리지 않고 제안할 수 있습니다.",
+          "뷰 20에서 B20의 인증서 C20(B20)을 만들고 두 번째 표 3개를 모으면 C20(C20(B20))이 생긴다. 뷰 21의 주 노드는 이 증거로 기다림 없이 제안할 수 있다.",
         boundary:
-          "안쪽 인증서의 블록 해시, view와 서명자를 검증해야 합니다. 이중 인증서는 블록 실행이나 저장 완료를 증명하지 않습니다.",
+          "안쪽 인증서의 블록 해시와 뷰, 서명자를 검증해야 한다. 이중 인증서만으로 블록의 실행이나 저장을 마쳤다고 볼 수는 없다.",
         counterexample:
-          "서로 다른 블록에 대한 표를 하나의 바깥 인증서처럼 합치면 직전 view의 단일 잠금을 증명하지 못합니다.",
+          "서로 다른 블록의 표를 하나의 바깥 인증서처럼 합쳐서는 직전 뷰에서 한 블록에 잠겼음을 증명할 수 없다.",
       },
       {
         id: "hotstuff2-lock-report-wait-boundary",
         sectionId: "view-sync",
         intuition:
-          "빠른 진입 증거가 없으면 새 주 노드는 모든 정상 복제본의 잠금 정보가 도착할 시간을 기다려야 합니다.",
+          "빠른 경로의 증거가 없으면 새 주 노드는 모든 정상 복제본의 잠금 정보가 도착할 시간을 기다려야 한다.",
         workedExample:
-          "Pacemaker가 정상 복제본을 같은 view에 모으는 데 걸리는 최대 차이를 Ppc라고 두면, 주 노드는 GST 뒤 Ppc + Δ를 기다린 다음 도착한 보고에서 가장 높은 인증서 하나를 고릅니다.",
+          "페이스메이커가 정상 복제본을 같은 뷰에 모을 때 진입 시각의 최대 차이를 Ppc라고 하자. GST 뒤에는 주 노드가 Ppc + Δ를 기다리고 도착한 보고에서 가장 높은 인증서 하나를 고른다.",
         boundary:
-          "주 노드는 보고서 2t+1개를 하나의 상태 인증서로 만들어 방송하지 않습니다. 새 제안에는 선택한 인증서 하나만 넣습니다.",
+          "주 노드는 보고 2t+1개를 하나의 상태 인증서로 만들어 모두에게 보내지 않는다. 새 제안에는 선택한 인증서 하나만 담는다.",
         counterexample:
-          "처음 도착한 2t+1개 보고만 보고 제안하면 늦게 도착한 정상 복제본이 더 높은 lock을 갖고 있을 수 있습니다.",
+          "먼저 도착한 2t+1개만 보고 제안하면 뒤늦게 들어온 정상 복제본이 보유한 더 높은 잠금을 놓칠 수 있다.",
       },
       {
         id: "hotstuff2-responsive-or-delta-view-entry",
         sectionId: "view-sync",
         intuition:
-          "직전 view의 이중 인증서가 있으면 기다리지 않고, 없으면 숨은 높은 lock이 도착할 시간을 지불합니다.",
+          "직전 뷰의 이중 인증서가 있으면 기다릴 필요가 없다. 없다면 아직 드러나지 않은 더 높은 잠금에 관한 보고까지 기다린다.",
         workedExample:
-          "직전 view의 이중 인증서가 있으면 바로 제안합니다. 없으면 Ppc + Δ가 지난 뒤 가장 높은 잠금 인증서의 블록을 연장합니다.",
+          "직전 뷰의 이중 인증서가 있으면 바로 제안한다. 없으면 Ppc + Δ가 지난 뒤 가장 높은 잠금 인증서가 가리키는 블록을 잇는다.",
         boundary:
-          "이 대기는 GST 뒤의 알려진 지연 상한을 이용하는 복구 비용이며 모든 view에서 반복되는 고정 지연이 아닙니다.",
+          "이 대기는 GST 뒤에 알려진 지연 상한을 이용하는 복구 비용이다. 매번 새 뷰를 시작할 때 똑같이 발생하지는 않는다.",
         counterexample:
-          "빠른 진입 증거 없이 먼저 도착한 응답 몇 개만 보고 제안하면 더 높은 lock을 놓칠 수 있습니다.",
+          "빠르게 시작할 증거가 없는 상태에서 먼저 온 응답 몇 개만으로 제안하면 더 높은 잠금을 놓칠 수 있다.",
       },
       {
         id: "hotstuff2-pacemaker-cost-envelope",
         sectionId: "release",
         intuition:
-          "정상 주 노드가 이어지는 두 단계 경로만 재지 않고, 장애가 난 주 노드를 지나 복제본이 같은 view에 모이는 비용도 함께 봅니다.",
+          "정상 주 노드가 이어질 때의 두 단계 지연과 주 노드의 장애 뒤 복제본들이 같은 뷰에 모이는 데 드는 비용을 모두 잰다.",
         workedExample:
-          "연속 정상 주 노드와 t명의 장애 주 노드가 이어지는 경우를 나눠 투표 지연, 잠금 보고의 바이트 수, timeout·epoch 동기화와 커밋 시간을 기록합니다.",
+          "주 노드가 계속 정상인 경우와 t명의 주 노드에게 잇따라 장애가 생긴 경우를 나눈다. 투표 지연과 잠금 보고의 바이트 수, 시간 초과와 시기(epoch) 동기화, 확정 시간을 기록한다.",
         boundary:
-          "안전성은 항상 충돌하지 않는 prefix로 판단하고, 진행 가능성은 GST·pacemaker·정상 주 노드라는 조건 아래에서 판단합니다.",
+          "언제나 앞서 확정한 순서가 충돌하지 않는지로 안전성을 판단한다. 진행 가능성은 GST가 지나 페이스메이커가 동작하고 정상 주 노드가 맡은 조건에서 판단한다.",
         counterexample:
-          "한 view의 두 단계 지연만 비교해 최악 조건의 통신량과 복구 지연도 개선됐다고 결론내릴 수 없습니다.",
+          "한 뷰의 두 단계에서 지연이 줄었더라도 최악의 통신량과 복구 지연까지 개선됐다고 결론지을 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 바닥",
-        relation: "HotStuff lock/QC·GST·pacemaker 정본을 재사용합니다.",
+        relation: "앞에서 배운 HotStuff의 잠금과 QC, GST와 페이스메이커를 바탕으로 살펴본다.",
         concepts: [
           "hotstuff-safe-node-vote-rule",
           "bft-quorum-certificate",
@@ -157963,12 +157963,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 두 번의 확인",
-        relation: "첫 인증서와 이를 다시 확인한 이중 인증서를 만듭니다.",
+        relation: "첫 인증서를 만들고 이를 다시 확인한 이중 인증서를 만든다.",
         concepts: ["hotstuff2-two-phase-double-certificate"],
       },
       {
         label: "02 view 진입",
-        relation: "이중 인증서의 유무에 따라 즉시 진입과 대기 진입을 나눕니다.",
+        relation: "이중 인증서의 유무에 따라 바로 제안할 때와 기다릴 때를 나눈다.",
         concepts: [
           "hotstuff2-lock-report-wait-boundary",
           "hotstuff2-responsive-or-delta-view-entry",
@@ -157976,7 +157976,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 결과 확인",
-        relation: "Pacemaker 비용과 상태 실행 결과를 함께 검사합니다.",
+        relation: "페이스메이커에 드는 비용과 상태를 실행한 결과도 검사한다.",
         concepts: [
           "hotstuff2-pacemaker-cost-envelope",
           "smr-client-effect-boundary",
@@ -157988,14 +157988,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "HotStuff-2가 합의 단계를 줄일 때 새로 해결해야 하는 진행 문제를 설명하세요.",
+          "HotStuff-2가 합의 단계를 줄일 때 새로 해결해야 하는 진행 문제는 무엇일까?",
         answerChecklist: [
-          "HotStuff의 세 인증서 사슬",
-          "두 단계 목표",
-          "선형 통신",
-          "실제 지연에 따른 진행",
-          "숨은 높은 lock",
-          "pacemaker",
+          "기존 HotStuff에서는 부모를 가리키는 인증서 세 개가 사슬을 이룬다.",
+          "HotStuff-2는 한 뷰에서 두 단계로 합의하는 것이 목표다.",
+          "정상 경로의 통신량은 선형으로 유지해야 한다.",
+          "조건이 맞으면 실제 메시지 지연에 따라 진행해야 한다.",
+          "늦게 드러나는 더 높은 잠금을 놓치지 말아야 한다.",
+          "페이스메이커가 새 뷰에 들어가는 시점과 절차를 조절한다.",
         ],
         requiredConcepts: [
           "hotstuff2-two-phase-double-certificate",
@@ -158005,13 +158005,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "블록 인증서와 이중 인증서의 역할을 구분하세요.",
+        question: "블록 인증서와 이중 인증서가 각각 확인하는 대상은 무엇일까?",
         answerChecklist: [
-          "블록에 대한 첫 인증",
-          "인증서에 대한 두 번째 인증",
-          "같은 view",
-          "다음 view 진입 증거",
-          "실행 완료와 구분",
+          "첫 표로 블록을 인증한다.",
+          "두 번째 표로 첫 인증서를 다시 인증한다.",
+          "두 단계는 같은 뷰의 블록을 대상으로 한다.",
+          "이중 인증서가 다음 뷰에서 곧바로 제안할 근거가 된다.",
+          "애플리케이션의 실행 완료는 따로 확인한다.",
         ],
         requiredConcepts: ["hotstuff2-two-phase-double-certificate"],
         sectionId: "two-phase",
@@ -158019,13 +158019,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=4, t=1에서 블록 인증서와 이중 인증서에 필요한 표 수를 계산하세요.",
+          "n=4, t=1인 경우 블록 인증서와 이중 인증서를 만들려면 각각 몇 표가 필요할까?",
         answerChecklist: [
-          "2t+1",
-          "3",
-          "서로 다른 서명자",
-          "같은 위원회",
-          "같은 view와 대상",
+          "두 단계 모두 2t+1개의 표가 필요하다.",
+          "t가 1이면 각각 3표다.",
+          "서명자는 서로 달라야 한다.",
+          "같은 위원회에서 나온 표여야 한다.",
+          "각 단계가 정한 같은 뷰와 대상을 가리키는 표만 합친다.",
         ],
         requiredConcepts: ["hotstuff2-two-phase-double-certificate"],
         sectionId: "two-phase",
@@ -158033,28 +158033,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "빠른 진입 증거가 없을 때 HotStuff-2 주 노드가 새 제안의 부모를 고르는 과정을 설명하세요.",
+          "빠른 진입을 뒷받침할 증거가 없을 때 HotStuff-2의 주 노드는 새 제안의 부모를 어떻게 고를까?",
         answerChecklist: [
-          "잠금 보고",
-          "Ppc + Δ",
-          "모든 정상 보고",
-          "유효한 인증서",
-          "가장 높은 인증서 하나",
-          "그 블록을 연장",
+          "복제본마다 자신의 잠금 정보를 보고한다.",
+          "주 노드는 Ppc + Δ를 기다린다.",
+          "GST 뒤에는 이 시간 안에 모든 정상 복제본의 보고가 도착한다.",
+          "도착한 인증서가 유효한지 확인한다.",
+          "가장 높은 인증서 하나를 고른다.",
+          "그 인증서가 가리키는 블록을 잇는다.",
         ],
         requiredConcepts: ["hotstuff2-lock-report-wait-boundary"],
         sectionId: "view-sync",
       },
       {
         level: "basic",
-        question: "즉시 진입과 대기 진입을 구분하세요.",
+        question: "새 뷰에 들어갈 때 언제 바로 제안할 수 있고 언제 더 기다려야 할까?",
         answerChecklist: [
-          "직전 view 이중 인증서",
-          "기다림 없는 제안",
-          "증거 없음",
-          "Ppc + Δ",
-          "정상 복제본의 잠금 보고",
-          "GST 뒤",
+          "직전 뷰의 이중 인증서를 확인한다.",
+          "유효하면 별도의 대기 없이 제안한다.",
+          "그런 증거가 없다면 잠금 보고를 기다린다.",
+          "대기 시간은 Ppc + Δ다.",
+          "정상 복제본의 가장 높은 잠금을 빠뜨리지 않기 위해서다.",
+          "이 시간 안에 정상 보고가 다 온다는 보장은 GST 뒤에 적용된다.",
         ],
         requiredConcepts: ["hotstuff2-responsive-or-delta-view-entry"],
         sectionId: "view-sync",
@@ -158062,14 +158062,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "HotStuff와 HotStuff-2를 단계 수만으로 비교하면 안 되는 이유를 설명하세요.",
+          "HotStuff와 HotStuff-2의 단계 수만 비교하면 어떤 비용과 조건을 놓칠까?",
         answerChecklist: [
-          "정상 view",
-          "view 전환",
-          "pacemaker",
-          "통신량",
-          "연속된 주 노드 장애",
-          "성립 조건",
+          "정상 뷰에서 걸린 시간을 잰다.",
+          "뷰를 전환할 때 걸린 시간도 확인한다.",
+          "페이스메이커가 복제본을 모으는 비용을 계산한다.",
+          "주고받은 메시지와 실제 통신량을 잰다.",
+          "주 노드가 연속으로 멈춘 경우를 따로 비교한다.",
+          "각 지연과 통신량을 얻은 조건을 함께 기록한다.",
         ],
         requiredConcepts: [
           "hotstuff2-pacemaker-cost-envelope",
@@ -158080,14 +158080,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "직전 view의 이중 인증서가 유효한 경우, 잘못된 경우, 없는 경우의 진입 과정을 설계하세요.",
+          "직전 뷰의 이중 인증서가 유효하거나 잘못됐을 때, 혹은 아예 없을 때 각각 어떻게 새 뷰를 시작할까?",
         answerChecklist: [
-          "형식과 서명 검증",
-          "즉시 진입",
-          "불일치 거부",
-          "잠금 보고",
-          "Ppc + Δ 타이머",
-          "안전한 부모",
+          "이중 인증서의 형식과 두 정족수, 서명을 검증한다.",
+          "직전 뷰의 유효한 증거라면 바로 시작한다.",
+          "뷰나 서명, 블록 해시가 맞지 않으면 거절한다.",
+          "증거가 없으면 각 복제본의 잠금 보고를 받는다.",
+          "Ppc + Δ가 지날 때까지 기다린다.",
+          "가장 높은 유효한 인증서가 가리키는 블록을 부모로 고른다.",
         ],
         requiredConcepts: [
           "hotstuff2-two-phase-double-certificate",
@@ -158098,14 +158098,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "처음 도착한 2t+1개 잠금 보고만 사용하면 더 높은 lock을 놓칠 수 있는 반례를 만드세요.",
+          "먼저 도착한 잠금 보고 2t+1개만 쓰면 어떤 경우에 더 높은 잠금을 놓칠까?",
         answerChecklist: [
-          "n=3t+1",
-          "늦은 정상 복제본",
-          "더 높은 인증서",
-          "Ppc + Δ",
-          "GST 뒤 모든 정상 보고",
-          "가장 높은 인증서",
+          "n=3t+1이며 예에서는 n=4, t=1이다.",
+          "R3은 정상인데도 다른 복제본보다 늦게 들어온다.",
+          "R3만 더 높은 인증서 C21을 갖고 있다.",
+          "Ppc + Δ까지 기다린다.",
+          "GST 뒤에는 그 안에 모든 정상 복제본의 보고가 도착한다.",
+          "먼저 온 보고의 C20 대신 가장 높은 C21을 고른다.",
         ],
         requiredConcepts: [
           "hotstuff2-lock-report-wait-boundary",
@@ -158116,15 +158116,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정상 주 노드가 이어질 때와 t명의 장애 주 노드가 이어질 때의 지연·통신량 비교 시험을 설계하세요.",
+          "정상 주 노드가 이어질 때와 장애가 난 주 노드 t명이 이어질 때 지연과 통신량을 어떻게 비교할까?",
         answerChecklist: [
-          "같은 요청 크기",
-          "GST 시점",
-          "실제 지연",
-          "Ppc + Δ 대기",
-          "잠금 보고 바이트",
-          "pacemaker 바이트",
-          "커밋 지연",
+          "두 경우의 요청 크기를 같게 둔다.",
+          "GST가 지난 시점을 기록한다.",
+          "실제 메시지 지연을 잰다.",
+          "Ppc + Δ만큼 기다린 경우를 구분한다.",
+          "잠금 보고를 전송한 바이트 수를 잰다.",
+          "페이스메이커가 사용한 바이트 수를 잰다.",
+          "제안부터 확정까지의 지연을 비교한다.",
         ],
         requiredConcepts: ["hotstuff2-pacemaker-cost-envelope"],
         sectionId: "release",
@@ -158132,15 +158132,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "중단 후 재시작할 때 lock·인증서·pacemaker 상태와 클라이언트 결과를 검증하세요.",
+          "중단 후 재시작할 때 잠금과 인증서, 페이스메이커 상태와 클라이언트가 받는 결과를 어떻게 검증할까?",
         answerChecklist: [
-          "영속화한 최고 인증서",
-          "lock",
-          "view",
-          "이중 인증서 검증",
-          "커밋 재생",
-          "상태 루트",
-          "추측 실행 롤백",
+          "영구 저장소에 남긴 가장 높은 인증서를 읽는다.",
+          "현재 잠금을 복구한다.",
+          "뷰와 페이스메이커의 상태를 확인한다.",
+          "이중 인증서를 다시 검증한다.",
+          "확정한 기록을 순서대로 재생한다.",
+          "상태 루트와 고객에게 돌려줄 결과를 대조한다.",
+          "확정되기 전에 미리 실행한 부분은 되돌린다.",
         ],
         requiredConcepts: [
           "hotstuff2-two-phase-double-certificate",
@@ -158155,45 +158155,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "HotStuff-2: Optimal Two-Phase Responsive BFT",
         href: "https://eprint.iacr.org/2023/397",
         problem:
-          "두 단계의 낙관적 지연, 정상 경로의 선형 통신, 실제 지연에 따른 진행과 최적의 최악 통신량을 함께 달성해야 합니다.",
+          "조건이 좋으면 두 단계의 지연으로 응답하고 정상 경로의 통신량을 선형으로 유지해야 한다. 실제 지연에 맞춰 진행하면서 최악일 때의 통신량도 최적의 한도 안에 둬야 한다.",
         contribution:
-          "두 단계 HotStuff와 직전 view의 이중 인증서 여부에 따라 진입 경로를 나누는 pacemaker를 제시합니다.",
+          "두 단계로 합의하는 HotStuff와 직전 뷰의 이중 인증서 유무에 따라 진입 경로를 나누는 페이스메이커를 제시했다.",
         assumptions:
-          "인증된 복제본 n=3t+1대, 최대 t개의 Byzantine fault, 부분 동기 네트워크와 논문의 pacemaker를 사용합니다.",
+          "인증된 복제본 n=3t+1대와 최대 t개의 비잔틴 장애를 가정한다. 부분 동기 네트워크와 논문에 나온 페이스메이커를 사용한다.",
         evidenceScope:
-          "HotStuff-2 프로토콜, 안전성·진행 증명과 점근적 성능 분석에 한정합니다.",
+          "HotStuff-2의 프로토콜과 안전성 및 진행성 증명, 점근적 성능 분석을 다룬다.",
         notClaim:
-          "모든 view가 대기 없이 진행되거나 제3자 구현의 성능과 고정 지연이 검증됐다는 뜻은 아닙니다.",
+          "모든 뷰가 대기 없이 진행되거나 제3자가 구현한 코드의 성능과 고정 지연이 검증됐다고 볼 수 없다.",
         sectionId: "paper-hotstuff2",
       },
       {
         title: "HotStuff-2 논문 §4 — 정상 view의 프로토콜",
         href: "https://eprint.iacr.org/2023/397.pdf#page=4",
         problem:
-          "선형 통신을 유지하면서 한 view의 합의를 두 단계로 구성해야 합니다.",
+          "통신량을 선형으로 유지하면서 한 뷰의 합의를 두 단계로 구성해야 한다.",
         contribution:
-          "블록과 인증서의 순위, lock 갱신, vote·prepare·vote2와 이중 인증서 전달을 정의합니다.",
+          "블록과 인증서의 순위, 잠금 갱신과 vote·prepare·vote2, 이중 인증서를 전달하는 절차를 정했다.",
         assumptions:
-          "유효한 threshold signature 조각, 한 단계에서 한 번만 투표하는 규칙, 사슬 확장과 정확한 view·순위 비교를 따릅니다.",
+          "유효한 임계 서명 조각과 한 단계에서 한 번만 투표하는 규칙을 사용한다. 사슬을 연장하는지 확인하고 뷰와 순위를 정확히 비교한다.",
         evidenceScope:
-          "논문의 정상 view 알고리즘과 안전 상태 전이에 한정합니다.",
+          "논문에 나온 정상 뷰의 알고리즘과 안전한 상태 전이만 다룬다.",
         notClaim:
-          "이중 인증서가 애플리케이션 실행과 영속 저장을 보장하거나 임의의 두 단계 프로토콜을 안전하게 만든다는 뜻은 아닙니다.",
+          "이중 인증서가 애플리케이션의 실행과 영구 저장을 보장하지는 않는다. 어떤 두 단계 프로토콜에든 이중 인증서를 쓴다고 안전해지는 것도 아니다.",
         sectionId: "paper-hotstuff2-steady",
       },
       {
         title: "HotStuff-2 논문 §4 — Pacemaker와 view 진입",
         href: "https://eprint.iacr.org/2023/397.pdf#page=6",
         problem:
-          "이전 주 노드가 실패한 뒤 숨은 높은 lock을 놓치지 않으면서 정상 주 노드가 이어질 때는 실제 지연에 맞춰 진행해야 합니다.",
+          "이전 주 노드의 장애 뒤 높은 잠금이 뒤늦게 드러나도 놓치지 않아야 한다. 주 노드가 계속 정상일 때는 실제 지연에 맞춰 진행할 수 있어야 한다.",
         contribution:
-          "직전 view의 이중 인증서가 있으면 즉시 시작하고, 없으면 Ppc + Δ 동안 잠금 보고를 기다리는 진입 규칙을 정의합니다.",
+          "직전 뷰의 이중 인증서가 있으면 즉시 시작하고 없으면 Ppc + Δ 동안 잠금 보고를 기다리는 진입 규칙을 정의했다.",
         assumptions:
-          "알 수 없는 GST 뒤 알려진 지연 상한 Δ, 유효한 timeout 조정과 논문의 epoch·view 동기화 방식을 사용합니다.",
+          "언제일지 모르는 GST 뒤에는 지연의 상한 Δ가 알려져 있다고 가정한다. 타임아웃을 적절히 조정하고 논문에서 제시한 시기(epoch)와 뷰 동기화 방식을 쓴다.",
         evidenceScope:
-          "HotStuff-2의 진행 조건, view 동기화 구성과 통신량 분석입니다.",
+          "HotStuff-2가 진행되는 조건과 뷰를 동기화하는 방식, 통신량에 관한 분석이다.",
         notClaim:
-          "Ppc + Δ 대기가 항상 생기거나 관측한 실제 지연만으로 GST를 알 수 있다는 뜻은 아닙니다.",
+          "Ppc + Δ의 대기가 항상 생기는 것은 아니다. 실제로 관측한 지연만으로 GST를 알 수도 없다.",
         sectionId: "paper-hotstuff2-pacemaker",
       },
     ],
@@ -158201,26 +158201,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/jolteon-ditto": {
     entryLevel: true,
     entryNote:
-      "Jolteon의 정상 round, 장애 round와 Ditto의 비동기 fallback을 Alice의 요청 하나로 이어 봅니다. 논문의 프로토콜과 고정한 Aptos 코드는 별도 근거로 다룹니다.",
+      "Alice의 요청 한 건으로 Jolteon이 정상일 때와 주 노드가 멈췄을 때, Ditto가 비동기 대체 경로를 열 때를 따라간다. 논문의 절차와 고정한 Aptos 코드에서 얻을 수 있는 근거는 따로 본다.",
     coreIdea:
-      "Jolteon은 직접 이어진 연속 round의 인증 블록 두 개로 앞 블록을 커밋합니다. 장애 round에서는 TC의 가장 높은 QC가 다음 제안의 하한이 됩니다. Ditto는 timeout 정족수 뒤 qchigh를 반영한 후보만 MVBA에 넣고 결정 블록을 다시 인증한 뒤 정상 경로로 돌아갑니다.",
+      "Jolteon에서는 인증된 두 블록이 연속 라운드에서 부모와 자식으로 이어지면 앞 블록을 확정한다. 장애가 나면 TC 안에서 가장 높은 QC가 다음 제안의 하한이 된다. Ditto는 시간 초과 메시지가 정족수를 채우면 qchigh를 반영한 후보만 MVBA에 넘긴다. 결정한 블록을 다시 인증해야 정상 경로로 돌아간다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "jolteon-one-lock-two-chain-commit",
-        role: "QC를 qchigh로 기억하고 직접 이어진 연속 round의 인증 블록 두 개로 앞 블록을 커밋합니다.",
+        role: "가장 높은 QC를 qchigh에 기록한다. 두 인증 블록이 연속 라운드에서 직접 이어지면 앞 블록을 확정한다.",
       },
       {
         id: "jolteon-timeout-highqc-safe-vote",
-        role: "Timeout 2f+1개에 담긴 가장 높은 QC보다 낮은 가지에 다음 제안을 만들지 못하게 합니다.",
+        role: "시간 초과 메시지 2f+1개에 담긴 가장 높은 QC보다 낮은 가지에는 다음 제안을 붙일 수 없게 한다.",
       },
       {
         id: "ditto-state-aware-mvba-fallback",
-        role: "Proof와 더 높은 QC를 교환해 로컬 qchigh에 안전한 후보만 MVBA에 넣습니다.",
+        role: "증거와 더 높은 QC를 교환한 뒤 자신의 qchigh에 비춰 안전한 후보만 MVBA에 넣는다.",
       },
       {
         id: "ditto-sync-fallback-rejoin-envelope",
-        role: "MVBA 결정, 조상 커밋, 결정 블록 재인증과 정상 경로 복귀를 구분합니다.",
+        role: "MVBA가 블록을 결정하는 시점과 조상을 확정하고 결정 블록을 재인증한 뒤 정상 경로로 돌아가는 단계를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -158228,55 +158228,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "jolteon-one-lock-two-chain-commit",
         sectionId: "jolteon-path",
         intuition:
-          "새 QC를 qchigh로 기억하고 다음 round의 인증 블록이 그 QC의 블록을 직접 이으면 앞 블록을 커밋합니다.",
+          "새로 확인한 가장 높은 QC를 qchigh로 기억한다. 다음 라운드의 인증 블록이 그 QC가 가리키는 블록을 직접 이으면 앞 블록을 확정한다.",
         workedExample:
-          "Round 10의 B10이 QC10으로 인증되고 round 11의 B11이 QC10을 부모로 사용합니다. B11의 QC11까지 만들어지면 B10과 그 조상을 커밋합니다.",
+          "QC10이 10라운드의 B10을 인증하고 11라운드의 B11은 QC10을 부모 인증서로 쓴다. B11의 QC11까지 생기면 B10과 그 조상을 확정한다.",
         boundary:
-          "두 블록의 부모 관계, 연속 round, 유효한 QC와 한 round의 한 표 규칙을 모두 확인합니다.",
+          "직접 부모 관계와 연속 라운드, QC의 유효성, 한 라운드에서 한 번만 투표하는 규칙을 확인한다.",
         counterexample:
-          "Round 12의 블록이 오래된 round 9 QC를 잇는 경우에는 인증 블록 두 개가 보여도 B10의 two-chain이 아닙니다.",
+          "12라운드의 블록이 9라운드의 오래된 QC를 잇는다면 인증 블록이 두 개 보이더라도 B10을 확정할 연결이 아니다.",
       },
       {
         id: "jolteon-timeout-highqc-safe-vote",
         sectionId: "timeout-path",
         intuition:
-          "장애 round를 건너뛸 때 timeout 발신자들이 본 QC를 모아 숨은 커밋 가지보다 아래로 내려가지 않게 합니다.",
+          "장애가 난 라운드를 건너뛸 때 시간 초과를 알린 복제본들이 본 QC를 모은다. 아직 드러나지 않은 확정 가지보다 아래로 내려가지 않기 위해서다.",
         workedExample:
-          "n=4, f=1에서 round 11 timeout 3개가 TC11을 만듭니다. Round 12 제안은 TC11의 가장 높은 QC보다 낮지 않은 QC를 직접 이어야 합니다.",
+          "n=4, f=1이면 11라운드의 시간 초과 메시지 3개가 TC11이 된다. 12라운드의 제안은 TC11에서 가장 높은 QC보다 낮지 않은 QC가 인증한 블록을 직접 이어야 한다.",
         boundary:
-          "TC의 round, 서로 다른 2f+1개 발신자, 각 qchigh와 제안의 투표 조건을 검증합니다. TC는 커밋 인증서가 아닙니다.",
+          "TC의 라운드와 서로 다른 발신자 2f+1곳, 각자의 qchigh와 제안에 투표할 조건을 검증한다. TC는 블록을 확정하는 인증서가 아니다.",
         counterexample:
-          "TC 없이 오래된 QC를 이으면 빠진 정상 복제본이 가진 더 높은 QC의 커밋 가지와 충돌할 수 있습니다.",
+          "TC 없이 오래된 QC를 이으면 보고에 빠진 정상 복제본이 가진 더 높은 QC의 확정 가지와 충돌할 수 있다.",
       },
       {
         id: "ditto-state-aware-mvba-fallback",
         sectionId: "ditto-fallback",
         intuition:
-          "Timeout 정족수 뒤 각 복제본이 proof를 보내고, 자신의 qchigh보다 낮지 않은 후보만 비동기 합의에 넣습니다.",
+          "시간 초과 메시지가 정족수를 채운 뒤 각 복제본은 증거를 보낸다. 자신의 qchigh보다 낮지 않은 후보만 비동기 합의에 넘긴다.",
         workedExample:
-          "n=4, f=1에서 같은 view의 timeout 3개 뒤 fallback을 엽니다. Proof 서명 3개 또는 더 높은 QC를 확보해 그 QC를 직접 잇는 블록으로 MVBA를 호출합니다.",
+          "n=4, f=1이면 같은 뷰의 시간 초과 메시지 3개로 대체 경로를 연다. 증거에 대한 서명 3개를 모으거나 더 높은 QC를 확보하면 선택한 QC가 인증한 블록을 직접 잇는 후보로 MVBA를 호출한다.",
         boundary:
-          "MVBA의 종료는 논문이 가정한 무작위성, 인증된 비동기 네트워크와 상태 의존 유효성 검사를 전제로 합니다.",
+          "MVBA가 종료한다는 보장은 논문이 가정한 무작위성과 인증된 비동기 네트워크, 현재 상태를 반영한 유효성 검사를 전제로 한다.",
         counterexample:
-          "로컬 timeout 하나로 fallback을 열거나 오래된 qchigh 후보를 유효하다고 두면 정상 경로와 다른 가지를 커밋할 수 있습니다.",
+          "복제본 하나의 시간 초과로 대체 경로를 열거나 오래된 qchigh에 기댄 후보를 허용하면 정상 경로와 다른 가지를 확정할 수 있다.",
       },
       {
         id: "ditto-sync-fallback-rejoin-envelope",
         sectionId: "release",
         intuition:
-          "Fallback 결정은 끝이 아닙니다. 결정 블록을 다시 인증하고 view 상태를 맞춘 뒤 정상 경로로 돌아갑니다.",
+          "대체 경로에서 결정한 블록을 다시 인증하고 뷰 상태를 맞춘 뒤에야 정상 경로로 돌아간다.",
         workedExample:
-          "MVBA가 B를 결정하면 B와 조상을 커밋하고 B의 표를 전파합니다. Fallback 표시를 내린 뒤 B가 인증될 때까지 기다립니다.",
+          "MVBA가 B를 결정하면 B와 조상을 확정하고 B의 표를 전파한다. 대체 경로를 사용 중이라는 표시를 내리고 B가 인증되기를 기다린다.",
         boundary:
-          "논문 Ditto와 Aptos v1.48.6 고정 코드를 같은 구현이라고 주장하지 않습니다. 이 태그는 현재 최신 release도 아닙니다.",
+          "논문 속 Ditto와 Aptos v1.48.6의 고정 코드를 같은 구현으로 볼 수 없다. 이 태그는 최신 버전도 아니다.",
         counterexample:
-          "MVBA의 로컬 출력만 보고 클라이언트 성공을 내고 블록 인증과 결정적 실행을 생략하면 재시작한 복제본과 외부 결과가 갈릴 수 있습니다.",
+          "개별 복제본의 MVBA 출력만 보고 고객에게 성공을 알린 채 블록 인증과 결정적 실행을 생략하면 재시작한 복제본의 결과가 외부에 전달한 결과와 달라질 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 바닥",
-        relation: "HotStuff QC/lock·GST·SMR 정본을 재사용합니다.",
+        relation: "앞에서 살펴본 HotStuff의 QC와 잠금, GST와 상태 머신 복제의 기본 원리를 적용한다.",
         concepts: [
           "bft-quorum-certificate",
           "bft-honest-quorum-intersection",
@@ -158287,23 +158287,23 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 Jolteon 정상 경로",
-        relation: "One-chain lock과 two-chain 커밋을 연결합니다.",
+        relation: "인증 블록 하나로 잠근 뒤 두 블록의 연결로 확정하는 과정을 살펴본다.",
         concepts: ["jolteon-one-lock-two-chain-commit"],
       },
       {
         label: "02 Jolteon 장애 경로",
-        relation: "TC의 가장 높은 QC로 다음 제안의 하한을 정합니다.",
+        relation: "TC에 담긴 가장 높은 QC로 다음 제안의 하한을 정한다.",
         concepts: ["jolteon-timeout-highqc-safe-vote"],
       },
       {
         label: "03 Ditto fallback",
-        relation: "Timeout 정족수 뒤 상태 의존 MVBA를 엽니다.",
+        relation: "시간 초과 메시지가 정족수를 채우면 현재 상태를 반영하는 MVBA 절차로 들어간다.",
         concepts: ["ditto-state-aware-mvba-fallback"],
       },
       {
         label: "04 결과 확인",
         relation:
-          "결정 블록의 재인증, 정상 경로 복귀와 고정 코드의 근거 범위를 검사합니다.",
+          "결정 블록의 재인증과 정상 경로 복귀를 확인하고 고정한 코드가 보여 주는 근거의 범위를 구분한다.",
         concepts: [
           "ditto-sync-fallback-rejoin-envelope",
           "smr-client-effect-boundary",
@@ -158314,29 +158314,29 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Alice의 요청이 Jolteon 정상 경로에서 제안부터 two-chain 커밋까지 이동하는 흐름을 설명하세요.",
+          "Alice의 요청은 Jolteon의 정상 경로에서 제안부터 두 블록을 잇는 확정까지 어떻게 처리될까?",
         answerChecklist: [
-          "Round 10 주 노드",
-          "부모 QC",
-          "B10 투표",
-          "QC10",
-          "B11 직접 연결",
-          "QC11",
-          "B10 커밋",
+          "10라운드의 주 노드가 B10을 제안한다.",
+          "부모를 인증한 QC9를 확인한다.",
+          "B10의 표는 다음 주 노드에게 보낸다.",
+          "B10의 표를 모아 QC10을 만든다.",
+          "B11이 QC10을 담아 B10을 직접 잇는다.",
+          "B11을 인증한 QC11을 확인한다.",
+          "B10과 그 조상을 확정한다.",
         ],
         requiredConcepts: ["jolteon-one-lock-two-chain-commit"],
         sectionId: "jolteon-path",
       },
       {
         level: "basic",
-        question: "One-chain lock과 two-chain 커밋을 구분하세요.",
+        question: "인증 블록 하나로 거는 잠금과 두 블록의 연결에 따른 확정은 어떻게 다를까?",
         answerChecklist: [
-          "qchigh",
-          "QC 갱신",
-          "직접 부모",
-          "연속 round",
-          "앞 블록 커밋",
-          "실행 결과와 구분",
+          "자신이 확인한 가장 높은 증서를 qchigh에 기록한다.",
+          "더 높은 QC를 확인하면 갱신해 잠금의 근거로 삼는다.",
+          "두 인증 블록이 부모와 자식으로 직접 이어졌는지 본다.",
+          "라운드도 연속이어야 한다.",
+          "두 조건이 맞으면 앞 블록을 확정한다.",
+          "거래의 실행 결과는 따로 확인한다.",
         ],
         requiredConcepts: ["jolteon-one-lock-two-chain-commit"],
         sectionId: "jolteon-path",
@@ -158344,13 +158344,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=4, f=1에서 Jolteon QC와 timeout certificate에 필요한 메시지 수를 계산하세요.",
+          "n=4, f=1일 때 Jolteon의 QC와 시간 초과 인증서를 만들려면 각각 몇 개의 메시지가 필요할까?",
         answerChecklist: [
-          "2f+1",
-          "3",
-          "서로 다른 복제본",
-          "같은 round",
-          "qchigh 보고",
+          "둘 다 2f+1개의 메시지를 요구한다.",
+          "f가 1이면 각각 3개가 필요하다.",
+          "서로 다른 복제본이 보낸 표나 시간 초과 메시지여야 한다.",
+          "같은 라운드의 메시지만 모은다.",
+          "시간 초과 메시지에는 각자의 qchigh 보고가 들어간다.",
         ],
         requiredConcepts: [
           "jolteon-timeout-highqc-safe-vote",
@@ -158361,13 +158361,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "장애 round 뒤 TC가 다음 제안의 부모를 제한하는 규칙을 설명하세요.",
+          "주 노드가 멈춘 라운드 뒤 TC는 다음 제안에서 어떤 부모를 고를 수 있게 할까?",
         answerChecklist: [
-          "직전 round TC",
-          "가장 높은 qchigh",
-          "제안 QC가 그보다 낮지 않음",
-          "round 관계",
-          "투표 조건",
+          "직전 라운드의 TC가 유효한지 확인한다.",
+          "TC에 담긴 qchigh 중 가장 높은 것을 찾는다.",
+          "제안이 담은 QC는 그보다 낮아서는 안 된다.",
+          "제안의 라운드가 TC의 라운드보다 하나 높은지 본다.",
+          "선택한 QC의 블록을 직접 잇는 등 투표 조건을 모두 확인한다.",
         ],
         requiredConcepts: ["jolteon-timeout-highqc-safe-vote"],
         sectionId: "timeout-path",
@@ -158375,15 +158375,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Ditto가 정상 경로에서 fallback으로 들어가는 조건과 MVBA 입력을 준비하는 과정을 설명하세요.",
+          "Ditto는 어떤 조건에서 비동기 대체 경로로 들어가며 MVBA에 넣을 후보를 어떻게 준비할까?",
         answerChecklist: [
-          "타이머",
-          "timeout 2f+1개",
-          "다음 view",
-          "fallback 표시",
-          "proof",
-          "ack 또는 더 높은 QC",
-          "후보 블록",
+          "타이머가 끝나면 시간 초과를 알린다.",
+          "같은 뷰에서 시간 초과 메시지를 2f+1개 모은다.",
+          "다음 뷰로 이동한다.",
+          "대체 경로에 진입했음을 표시한다.",
+          "각 복제본은 qchigh를 담은 증거를 전파한다.",
+          "확인 응답을 모으거나 더 높은 QC를 받는다.",
+          "선택한 QC가 가리키는 블록을 직접 잇는 후보를 준비한다.",
         ],
         requiredConcepts: ["ditto-state-aware-mvba-fallback"],
         sectionId: "ditto-fallback",
@@ -158391,15 +158391,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "MVBA 결정과 정상 경로 재진입 사이에 필요한 단계를 설명하세요.",
+          "MVBA가 블록을 결정한 뒤 정상 경로로 돌아가기까지 무슨 단계가 더 필요할까?",
         answerChecklist: [
-          "상태 의존 유효성",
-          "블록 결정",
-          "조상 커밋",
-          "표 전파",
-          "결정 블록 인증",
-          "round 상태",
-          "fallback 해제",
+          "현재 상태를 반영해 후보의 유효성을 검사한다.",
+          "MVBA가 유효한 블록 하나를 결정한다.",
+          "그 블록과 조상을 확정한다.",
+          "결정한 블록에 보낸 표를 전파한다.",
+          "결정한 블록을 다시 인증해야 정상 경로로 돌아갈 수 있다.",
+          "현재 뷰와 마지막 투표 라운드를 맞춘다.",
+          "표를 전파한 뒤 대체 경로 표시를 내리고 인증을 기다린다.",
         ],
         requiredConcepts: ["ditto-sync-fallback-rejoin-envelope"],
         sectionId: "release",
@@ -158407,14 +158407,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "직전 round QC 경로와 TC의 최고 QC 경로를 각각 검증하는 시험 데이터를 만드세요.",
+          "직전 라운드의 QC를 잇는 제안과 TC의 최고 QC를 따르는 제안을 각각 어떤 자료로 검증할까?",
         answerChecklist: [
-          "r=qc.r+1",
-          "또는 r=tc.r+1",
-          "TC 2f+1개",
-          "QC가 가장 높은 qchigh 이상",
-          "정상 승인",
-          "오래된 QC 거부",
+          "직전 라운드의 QC를 이으면 r=qc.r+1이다.",
+          "장애 경로에서는 r=tc.r+1이다.",
+          "TC에 서로 다른 발신자의 시간 초과 메시지가 2f+1개 있는지 본다.",
+          "제안의 QC는 TC의 가장 높은 qchigh 이상이어야 한다.",
+          "조건을 모두 만족한 제안은 승인한다.",
+          "기준보다 오래된 QC를 사용한 제안은 거절한다.",
         ],
         requiredConcepts: ["jolteon-timeout-highqc-safe-vote"],
         sectionId: "timeout-path",
@@ -158422,14 +158422,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "주 노드의 이중 제안과 연속되지 않은 QC가 잘못된 two-chain을 만드는 반례를 검사하세요.",
+          "주 노드의 이중 제안이나 연속되지 않은 QC 때문에 잘못된 두 블록의 연결을 인정하지 않는지 어떻게 검사할까?",
         answerChecklist: [
-          "두 블록 해시",
-          "한 round에 한 번만 투표",
-          "QC 유일성",
-          "round 간격",
-          "직접 부모",
-          "이른 커밋 금지",
+          "같은 라운드에 온 두 블록의 해시를 구분한다.",
+          "한 라운드에 한 번만 투표한다.",
+          "같은 라운드의 충돌하는 블록에 QC가 둘 다 생기지 않는지 확인한다.",
+          "두 라운드는 정확히 한 칸 차이여야 한다.",
+          "뒤 블록이 앞 블록의 직접 자식인지 확인한다.",
+          "두 블록의 인증과 연결을 검증하기 전에는 확정하지 않는다.",
         ],
         requiredConcepts: [
           "jolteon-one-lock-two-chain-commit",
@@ -158440,15 +158440,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "네트워크 분리가 계속될 때 Jolteon의 중단과 Ditto MVBA의 진행 조건을 비교하세요.",
+          "통신이 계속 끊긴 상황에서 Jolteon은 언제 멈추고 Ditto의 MVBA는 어떤 조건에서 진행할 수 있을까?",
         answerChecklist: [
-          "부분 동기",
-          "Jolteon timeout",
-          "Ditto fallback",
-          "인증된 비동기 네트워크",
-          "무작위 MVBA",
-          "확률 1의 종료",
-          "두 경로의 안전성",
+          "Jolteon의 정상 경로는 부분 동기를 가정한다.",
+          "GST 전에는 시간 초과가 이어지며 처리가 멈출 수 있다.",
+          "Ditto는 정족수를 채우면 비동기 대체 경로를 연다.",
+          "인증된 비동기 네트워크를 가정한다.",
+          "무작위성을 쓰는 MVBA를 수행한다.",
+          "가정한 조건에서 확률 1로 종료한다.",
+          "두 경로에서 모두 충돌 없이 안전하게 결정하는지 확인한다.",
         ],
         requiredConcepts: [
           "ditto-state-aware-mvba-fallback",
@@ -158459,16 +158459,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "논문 Ditto와 Aptos v1.48.6 코드를 섞지 않는 중단·재시작 검증을 설계하세요.",
+          "논문 속 Ditto와 Aptos v1.48.6의 실제 코드를 구분하려면 중단과 재시작을 어떻게 시험할까?",
         answerChecklist: [
-          "논문 변형 기록",
-          "정확한 태그와 commit",
-          "QC·TC 검증",
-          "fallback 상태",
-          "커밋 해시",
-          "결정적 실행",
-          "클라이언트 결과",
-          "롤백",
+          "논문의 어느 변형을 시험하는지 기록한다.",
+          "제품 코드는 정확한 태그와 커밋을 고정한다.",
+          "재시작한 뒤 QC와 TC를 검증한다.",
+          "시험 대상에서 대체 경로의 상태를 확인한다.",
+          "확정한 블록 해시를 대조한다.",
+          "같은 순서로 실행해 같은 결과가 나오는지 확인한다.",
+          "클라이언트가 받은 결과와도 대조한다.",
+          "이전 상태로 되돌리는 절차를 확인한다.",
         ],
         requiredConcepts: [
           "ditto-sync-fallback-rejoin-envelope",
@@ -158483,45 +158483,45 @@ export const ARTICLE_LEARNING: Readonly<
           "Jolteon and Ditto: Network-Adaptive Efficient Consensus with Asynchronous Fallback",
         href: "https://arxiv.org/abs/2106.10362",
         problem:
-          "정상 경로의 선형 통신과 낮은 지연을 유지하면서 긴 비동기 구간에도 진행 가능성을 확보해야 합니다.",
+          "정상 경로에서는 선형 통신량과 낮은 지연을 유지하고 비동기 구간이 길어져도 진행할 수 있어야 한다.",
         contribution:
-          "Two-chain Jolteon과 상태 의존 MVBA를 쓰는 비동기 fallback을 결합한 Ditto를 제시합니다.",
+          "두 인증 블록을 잇는 Jolteon에 현재 상태를 확인하는 MVBA 기반의 비동기 대체 경로를 결합한 Ditto를 제시했다.",
         assumptions:
-          "인증된 복제본 n=3f+1대, 최대 f개의 Byzantine fault, 정상 경로의 부분 동기 조건과 fallback의 비동기 MVBA 모델을 사용합니다.",
+          "인증된 복제본 n=3f+1대와 최대 f개의 비잔틴 장애를 가정한다. 정상 경로는 부분 동기, 대체 경로는 비동기 MVBA 모델을 따른다.",
         evidenceScope:
-          "Jolteon·Ditto 프로토콜, 정확성 논증과 논문 당시 평가에 한정합니다. 논문은 비동기 fallback 구현과 평가가 오래됐다고 밝힙니다.",
+          "Jolteon과 Ditto의 절차와 정확성 논증, 당시의 평가만 다룬다. 논문은 비동기 대체 경로의 구현과 평가가 오래됐다고 밝혔다.",
         notClaim:
-          "논문의 200~300ms 차이와 실험 조건이 현재 구현에서도 재현되거나 Ditto fallback이 현재 Aptos에서 그대로 활성화됐다는 뜻은 아닙니다.",
+          "논문 속 실험 조건과 200~300ms의 차이가 현재 구현에서도 재현된다는 뜻은 아니다. Ditto의 대체 경로를 현재 Aptos가 그대로 활성화했다고 볼 수도 없다.",
         sectionId: "paper-jolteon-ditto",
       },
       {
         title: "Jolteon and Ditto 논문 §3 — Jolteon",
         href: "https://arxiv.org/pdf/2106.10362#page=5",
         problem:
-          "Three-chain의 지연을 줄이면서 장애 round 뒤에도 안전한 제안을 골라야 합니다.",
+          "세 연결을 기다리는 지연을 줄이면서 장애가 난 라운드 뒤에도 안전한 제안을 골라야 한다.",
         contribution:
-          "One-chain lock, two-chain 커밋과 2f+1개 qchigh를 담은 timeout certificate 투표 규칙을 정의합니다.",
+          "인증 블록 하나로 거는 잠금과 두 블록의 연결에 따른 확정, qchigh를 2f+1개 담은 시간 초과 인증서에 따른 투표 규칙을 정의했다.",
         assumptions:
-          "유효한 QC, 정확한 round와 view 관계, threshold signature와 부분 동기 pacemaker를 따릅니다.",
+          "유효한 QC와 정확한 라운드 및 뷰 관계를 확인하고 임계 서명과 부분 동기 페이스메이커를 사용한다.",
         evidenceScope:
-          "논문 Figure 2의 Jolteon 정상 경로, pacemaker와 안전성 논증입니다.",
+          "논문 그림 2(Figure 2)의 Jolteon 정상 경로와 페이스메이커, 안전성 논증에 해당한다.",
         notClaim:
-          "TC가 커밋 인증서이거나 높이가 인접한 임의의 두 블록이 커밋을 만든다는 뜻은 아닙니다.",
+          "TC만으로는 블록을 확정할 수 없다. 높이가 인접한 두 블록이라고 해서 어느 쌍이나 확정 조건을 채우는 것도 아니다.",
         sectionId: "paper-jolteon",
       },
       {
         title: "Aptos Core aptos-node-v1.48.6 — consensus round manager",
         href: "https://github.com/aptos-labs/aptos-core/blob/aptos-node-v1.48.6/consensus/src/round_manager.rs",
         problem:
-          "고정한 Aptos release에서 제안, 표, QC, two-chain timeout과 order vote가 어떤 이벤트 경로로 처리되는지 확인해야 합니다.",
+          "고정한 Aptos 버전에서 제안과 투표, QC와 시간 초과 인증서(TwoChainTimeoutCertificate), 순서 투표(OrderVote)가 어떤 이벤트 경로로 처리되는지 확인해야 한다.",
         contribution:
-          "Round manager의 메시지 검증, 제안·투표 처리와 block store 동기화 경계를 구현합니다.",
+          "라운드 관리 코드에서 메시지를 검증하고 제안과 투표를 처리하며 블록 저장소와 동기화하는 절차를 구현한다.",
         assumptions:
-          "aptos-node-v1.48.6 태그의 commit e9051e97994eb73b18c185268953efa68586f9fa와 일치하는 합의 설정을 사용합니다.",
+          "aptos-node-v1.48.6 태그의 커밋 e9051e97994eb73b18c185268953efa68586f9fa와 일치하는 합의 설정을 쓴다.",
         evidenceScope:
-          "학습용으로 고정한 Aptos consensus integration snapshot에 한정합니다. 2026년 11월의 최신 release가 아닙니다.",
+          "학습을 위해 Aptos 합의 코드를 연결한 특정 시점으로 범위를 한정한다. 2026년 11월 기준 최신 버전은 아니다.",
         notClaim:
-          "이 코드가 논문 Ditto의 MVBA fallback을 그대로 구현하거나 Jolteon 논문의 상수를 고정한다는 뜻은 아닙니다.",
+          "이 코드가 논문 속 Ditto의 MVBA 대체 경로를 그대로 구현하거나 Jolteon 논문의 상수를 고정한다는 뜻은 아니다.",
         sectionId: "paper-aptos-round-v1486",
       },
     ],
@@ -164506,26 +164506,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/evm-fundamentals": {
     entryLevel: true,
     entryNote:
-      "2와 3을 올려 더하는 코드 바이트 하나에서 위치·임시 값·계산 예산이 변하는 과정을 먼저 봅니다.",
+      "2와 3을 올리고 더하는 짧은 코드를 따라가며 명령 위치와 임시 값, 계산 예산을 추적한다.",
     coreIdea:
-      "같은 코드 60 02 60 03 01 00을 실행하면 pc와 stack·gas가 같은 규칙으로 변하며, 실패한 호출의 상태 변경은 정해진 범위에서 취소됩니다.",
+      "같은 조건에서 60 02 60 03 01 00을 실행하면 명령 위치(pc), 스택, 가스가 같은 규칙으로 변한다. 호출이 실패하면 그 호출의 상태 변경을 정해진 범위에서 취소한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "evm-256bit-stack-machine-step",
-        role: "Program counter·opcode·stack·memory·gas가 한 단계 전이되는 단위를 정의합니다.",
+        role: "실행기가 한 명령을 읽고 명령 위치와 스택, 메모리, 가스를 어떻게 바꾸는지 살핀다.",
       },
       {
         id: "evm-execution-environment-tuple",
-        role: "Address·caller·value·input·code·block context와 write permission을 frame 입력으로 묶습니다.",
+        role: "주소, 호출자, 전달 금액, 입력, 코드, 블록 정보와 쓰기 허용 여부가 한 호출의 실행 조건을 이룬다.",
       },
       {
         id: "evm-gas-before-effect-accounting",
-        role: "Opcode 효과보다 비용과 exceptional halt를 먼저 판정하는 resource 경계를 설명합니다.",
+        role: "명령의 효과를 남기기 전에 가스가 충분한지, 예외로 종료할 이유가 있는지 확인한다.",
       },
       {
         id: "evm-journaled-state-revert-boundary",
-        role: "Memory·storage와 success·REVERT·exception의 rollback 범위를 구분합니다.",
+        role: "메모리와 계정 저장소를 구분하고 성공, REVERT, 예외 종료에 따라 되돌릴 변경을 가린다.",
       },
     ],
     conceptExplanations: [
@@ -164533,57 +164533,57 @@ export const ARTICLE_LEARNING: Readonly<
         id: "evm-256bit-stack-machine-step",
         sectionId: "machine-step",
         intuition:
-          "계산기는 현재 명령과 stack 맨 위 값들을 읽어 다음 stack과 program counter를 한 칸씩 만듭니다.",
+          "실행기는 현재 명령과 스택 맨 위의 값을 읽고 다음 스택과 명령 위치를 정한다.",
         workedExample:
-          "ADD에서 2²⁵⁶-1과 1을 더하면 고정 256-bit 폭 때문에 결과가 0으로 wraparound합니다.",
+          "ADD로 2²⁵⁶−1과 1을 더하면 한 칸의 폭이 256비트로 고정돼 있어 결과가 0으로 돌아온다.",
         boundary:
-          "Solidity compiler의 checked arithmetic과 EVM word 자체의 modular arithmetic은 같은 층이 아닙니다.",
+          "EVM은 한 칸에 들어갈 나머지를 남긴다. Solidity 컴파일러는 이와 별도로 넘침 검사를 추가할 수 있다.",
       },
       {
         id: "evm-execution-environment-tuple",
         sectionId: "names",
         intuition:
-          "같은 bytecode라도 누구의 주소·storage·caller·value로 실행하는지 적은 작업 지시서입니다.",
+          "같은 코드라도 어느 주소의 저장소를 쓰는지, 누가 호출하고 얼마를 보냈는지에 따라 실행 조건이 달라진다.",
         workedExample:
-          "Alice가 C를 호출하면 origin=Alice, first-frame caller=Alice, address=C이며 nested call에서는 caller와 address가 달라집니다.",
+          "Alice가 C를 호출하면 최초 송신자(origin)와 첫 호출의 호출자(caller)는 Alice이고 주소(address)는 C다. 이후 다른 계약을 부르면 호출 방식에 따라 호출자와 주소가 달라진다.",
         boundary:
-          "Environment는 canonical block 선택이나 disk commit을 담당하지 않습니다.",
+          "호출 환경은 어떤 블록을 채택할지, 언제 디스크에 저장할지 결정하지 않는다.",
       },
       {
         id: "evm-gas-before-effect-accounting",
         sectionId: "gas-state",
         intuition:
-          "명령을 실행한 뒤 비용을 청구하는 것이 아니라 예산이 충분한지 먼저 검사해 partial effect를 막습니다.",
+          "명령의 결과를 남기기 전에 비용을 감당할 수 있는지 확인한다. 예산이 부족하면 장부 변경이 일부만 남는 일을 막는다.",
         workedExample:
-          "남은 gas 2에서 비용 3인 opcode를 만나면 stack·storage 변경 없이 exceptional halt합니다.",
+          "남은 가스가 2인데 비용이 3인 명령을 만나면 예외로 끝난다. 해당 명령의 스택과 저장소 변경은 정상 결과로 남지 않는다.",
         boundary:
-          "Gas price와 fee market은 별도 정본이며 gas unit이 wall-clock time을 고정하지 않습니다.",
+          "가스 단가와 수수료가 정해지는 과정은 따로 살핀다. 같은 가스량을 쓴 실행도 실제 걸린 시간은 다를 수 있다.",
       },
       {
         id: "evm-journaled-state-revert-boundary",
         sectionId: "release",
         intuition:
-          "지우개가 있는 작업장처럼 frame 결과가 확정되기 전 변경을 checkpoint 뒤에 쌓습니다.",
+          "호출 결과가 정해질 때까지 시작 시점의 상태를 기준으로 변경을 기록해 둔다.",
         workedExample:
-          "SSTORE 뒤 REVERT하면 storage journal을 취소하고 return data만 caller로 돌려줍니다.",
+          "SSTORE 뒤에 REVERT를 실행하면 저장소 변경 기록을 취소하고 반환 데이터는 호출자에게 전달할 수 있다.",
         boundary:
-          "Child 실패가 parent나 transaction 전체 실패를 자동 의미하지 않으며 canonical durability도 별도입니다.",
+          "하위 호출이 실패해도 상위 호출과 거래가 계속될 수 있다. 채택된 기록이 영구히 저장됐는지도 따로 확인한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 input",
-        relation: "Transaction에서 exact execution context를 고정합니다.",
+        relation: "거래에서 실행 조건을 정확히 정한다.",
         concepts: ["evm-execution-environment-tuple"],
       },
       {
         label: "01 step",
-        relation: "Opcode가 256-bit machine state를 한 단계 전이합니다.",
+        relation: "한 명령이 256비트 값으로 계산하는 실행기의 상태를 한 단계 바꾼다.",
         concepts: ["evm-256bit-stack-machine-step"],
       },
       {
         label: "02 account",
-        relation: "Gas admission 뒤 journal에 candidate effects를 쌓습니다.",
+        relation: "가스 비용을 검사한 뒤 나중에 반영할 변경을 기록한다.",
         concepts: [
           "evm-gas-before-effect-accounting",
           "evm-journaled-state-revert-boundary",
@@ -164592,31 +164592,31 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 release",
         relation:
-          "종료 유형·post-state·receipt parity 뒤 runtime을 채택합니다.",
+          "종료 유형과 실행 뒤 상태, 거래 영수증이 일치하는지 확인한 뒤 실행기를 채택한다.",
         concepts: ["evm-journaled-state-revert-boundary"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "EVM execution과 canonical block 선택의 책임을 구분하세요.",
+        question: "EVM으로 실행 결과를 계산하는 일과 채택할 블록을 정하는 일은 누가 맡을까?",
         answerChecklist: [
-          "deterministic transition",
-          "EL",
-          "CL/fork choice",
-          "not finality",
+          "같은 입력과 규칙이면 같은 결과",
+          "실행 클라이언트(EL)",
+          "합의 클라이언트(CL)의 가지 선택",
+          "확정 여부는 별도",
         ],
         requiredConcepts: ["evm-execution-environment-tuple"],
         sectionId: "gas-state",
       },
       {
         level: "basic",
-        question: "Stack·memory·storage의 lifetime과 단위를 비교하세요.",
+        question: "스택과 메모리, 계정 저장소는 각각 어떤 단위로 값을 담고 언제까지 보관할까?",
         answerChecklist: [
-          "256-bit word",
-          "frame byte array",
-          "persistent account key-value",
-          "different rollback/cost",
+          "256비트 한 칸",
+          "호출별 바이트 배열",
+          "계정에 남는 키와 값",
+          "되돌리는 범위와 비용이 다름",
         ],
         requiredConcepts: [
           "evm-256bit-stack-machine-step",
@@ -164627,25 +164627,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Execution environment에 필요한 caller·address·value·input·code·write permission을 설명하세요.",
+          "실행 환경에서 호출자, 주소, 전달 금액, 입력, 코드와 쓰기 허용 여부는 각각 어디에 쓰일까?",
         answerChecklist: [
-          "caller",
-          "address",
-          "value",
-          "input/code",
-          "static flag",
+          "직접 호출자",
+          "실행 주소",
+          "전달 금액",
+          "입력과 코드",
+          "읽기 전용 표시",
         ],
         requiredConcepts: ["evm-execution-environment-tuple"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "x=2²⁵⁶-1, y=1인 ADD 결과와 전제를 계산하세요.",
+        question: "x=2²⁵⁶−1, y=1일 때 ADD의 결과를 계산하고 전제를 설명해 보자.",
         answerChecklist: [
-          "mod 2^256",
-          "0",
-          "256-bit word",
-          "compiler check separate",
+          "2²⁵⁶으로 나눈 나머지",
+          "결과는 0",
+          "256비트 한 칸",
+          "컴파일러의 검사는 별도",
         ],
         requiredConcepts: ["evm-256bit-stack-machine-step"],
         sectionId: "word-rule",
@@ -164653,12 +164653,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "남은 gas보다 opcode 비용이 클 때 효과가 남지 않는 이유를 설명하세요.",
+          "명령 비용이 남은 가스보다 클 때 일부 결과만 남지 않는 이유는 무엇일까?",
         answerChecklist: [
-          "check before effect",
-          "exceptional halt",
-          "no partial mutation",
-          "frame rollback",
+          "효과를 남기기 전 비용 확인",
+          "예외 종료",
+          "일부 변경만 남지 않음",
+          "호출 단위로 취소",
         ],
         requiredConcepts: ["evm-gas-before-effect-accounting"],
         sectionId: "gas-state",
@@ -164666,13 +164666,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "STOP/RETURN·REVERT·OOG의 state와 return-data 차이를 비교하세요.",
+          "STOP과 RETURN, REVERT, 가스 부족(OOG)은 상태와 반환 데이터에 어떤 차이를 남길까?",
         answerChecklist: [
-          "success",
-          "explicit revert",
-          "exception",
-          "journal",
-          "return data",
+          "정상 종료",
+          "명시적인 실패",
+          "예외 종료",
+          "변경 기록",
+          "반환 데이터",
         ],
         requiredConcepts: ["evm-journaled-state-revert-boundary"],
         sectionId: "release",
@@ -164680,26 +164680,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Wraparound와 Solidity checked arithmetic이 다른 결과를 내는 fixture를 만드세요.",
+          "덧셈 결과가 처음으로 돌아가는 경우와 Solidity가 넘침을 검사하는 경우의 차이를 같은 입력으로 확인해 보자.",
         answerChecklist: [
-          "raw bytecode",
-          "compiler guard",
-          "same inputs",
-          "status/post-state",
-          "fork pin",
+          "EVM 바이트 코드",
+          "컴파일러의 넘침 검사",
+          "같은 입력",
+          "종료 상태와 실행 후 상태",
+          "포크 고정",
         ],
         requiredConcepts: ["evm-256bit-stack-machine-step"],
         sectionId: "word-rule",
       },
       {
         level: "advanced",
-        question: "SSTORE 뒤 REVERT에서 journal과 storage root를 검증하세요.",
+        question: "SSTORE 뒤 REVERT를 실행하면 변경 기록과 저장소 루트는 어떻게 될까?",
         answerChecklist: [
-          "checkpoint",
-          "write",
-          "revert",
-          "old value/root",
-          "return data",
+          "시작 상태 기록",
+          "저장소에 쓰기",
+          "변경 취소",
+          "이전 값과 루트",
+          "반환 데이터",
         ],
         requiredConcepts: ["evm-journaled-state-revert-boundary"],
         sectionId: "release",
@@ -164707,13 +164707,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Child OOG를 parent가 처리해 transaction이 성공하는 반례를 설계하세요.",
+          "하위 호출에서 가스가 모자라더라도 상위 호출이 실패를 처리해 거래가 성공하는 예를 들어 보자.",
         answerChecklist: [
-          "nested frame",
-          "success bit false",
-          "child rollback",
-          "parent continues",
-          "overall status",
+          "중첩된 호출",
+          "실패 표시",
+          "하위 변경 취소",
+          "상위 호출은 계속 실행",
+          "거래 전체의 종료 상태",
         ],
         requiredConcepts: [
           "evm-gas-before-effect-accounting",
@@ -164723,13 +164723,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Candidate runtime의 cross-client release gate를 작성하세요.",
+        question: "새 실행기를 배포하기 전에 여러 클라이언트의 결과를 어떻게 비교해야 할까?",
         answerChecklist: [
-          "version/fork",
-          "negative fixtures",
-          "status/gas/logs",
-          "post-state root",
-          "rollback",
+          "버전과 포크",
+          "실패해야 할 시험 사례",
+          "종료 상태와 가스, 로그",
+          "실행 후 상태 루트",
+          "이전 버전으로 복귀",
         ],
         requiredConcepts: [
           "evm-execution-environment-tuple",
@@ -164743,29 +164743,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Ethereum Yellow Paper · Shanghai version",
         href: "https://ethereum.github.io/yellowpaper/paper.pdf",
         problem:
-          "모든 node가 EVM transaction과 world-state transition을 동일한 규칙으로 계산해야 합니다.",
+          "모든 노드가 같은 규칙으로 EVM 거래를 실행하고 전체 계정 상태의 변화를 계산해야 한다.",
         contribution:
-          "256-bit stack machine, execution environment, opcode transition과 gas·exception semantics를 형식화합니다.",
+          "256비트 스택과 실행 환경, 명령별 상태 전이, 가스와 예외 처리의 의미를 수식과 규칙으로 정했다.",
         assumptions:
-          "Yellow Paper Shanghai ruleset과 valid transaction·block context를 사용합니다.",
+          "옐로 페이퍼의 상하이 규칙을 따르며 유효한 거래와 블록을 전제로 한다.",
         evidenceScope:
-          "EVM core semantics와 해당 문서 revision의 protocol rules에 한정합니다.",
+          "EVM의 핵심 동작과 해당 판의 프로토콜 규칙에 적용한다.",
         notClaim:
-          "Shanghai 이후 fork rules나 특정 client 내부 구조와 성능을 영구히 고정하지 않습니다.",
+          "상하이 이후 포크의 규칙이나 특정 클라이언트의 구조와 성능은 바뀔 수 있다.",
         sectionId: "paper-yellow-paper",
       },
       {
         title: "Ethereum execution-specs · tests@v20.0.1",
         href: "https://github.com/ethereum/execution-specs/tree/87aba1a38a476b31f819a2390eb481527e6dc683",
         problem:
-          "Fork별 execution rules를 실행 가능한 reference와 tests로 일관되게 유지해야 합니다.",
+          "포크별 실행 규칙을 참조 구현 및 시험과 일치하도록 관리해야 한다.",
         contribution:
-          "Python block·transaction·EVM transition과 fork별 generated tests를 제공합니다.",
-        assumptions: "Commit 87aba1a와 exact fork·fixture를 고정합니다.",
+          "파이썬으로 블록과 거래, EVM의 상태 변화를 구현하고 포크별로 생성한 시험을 제공한다.",
+        assumptions: "커밋 87aba1a에 맞춰 적용할 포크와 시험 입력을 정한다.",
         evidenceScope:
-          "해당 snapshot의 executable semantics와 tests artifact에 한정합니다.",
+          "해당 버전에서 실행할 수 있는 명세와 시험 자료를 다룬다.",
         notClaim:
-          "Reference 구현이 production client의 network·storage architecture나 성능을 정하지 않습니다.",
+          "참조 구현만으로 운영 클라이언트의 통신과 저장 구조나 성능을 판단할 수는 없다.",
         sectionId: "paper-execution-specs",
       },
     ],
@@ -164773,26 +164773,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/evm-advanced": {
     entryLevel: true,
     entryNote:
-      "기본 call stack을 안다고 가정하지 않고 proxy 호출 한 번에서 frame·memory·address·storage owner가 갈라지는 장면부터 시작합니다.",
+      "프록시를 한 번 호출하는 예로 시작한다. 호출마다 실행 공간과 메모리가 나뉘고 코드와 저장소의 주인이 달라지는 과정을 따라간다.",
     coreIdea:
-      "EVM 심화 실행은 nested frame별 memory·gas·journal을 분리하고 CREATE 계열의 init/runtime 경계와 CALL 계열의 context authority를 추적해야 안전하게 해석할 수 있습니다.",
+      "EVM은 중첩된 호출마다 메모리와 가스, 변경 기록을 따로 둔다. CREATE 계열에서는 설치 코드와 실행 코드를, CALL 계열에서는 각 호출이 물려받는 권한을 구분한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "evm-memory-expansion-quadratic-cost",
-        role: "Frame-local memory의 highest accessed word와 선형·quadratic 비용을 연결합니다.",
+        role: "한 호출이 접근한 가장 높은 메모리 위치를 기준으로 선형 항과 이차항을 더해 누적 비용을 계산한다.",
       },
       {
         id: "evm-create-initcode-address-boundary",
-        role: "CREATE/CREATE2 주소 후보, init execution과 stored runtime code를 분리합니다.",
+        role: "CREATE와 CREATE2가 정하는 후보 주소, 설치 코드 실행, 배포 뒤 남을 코드의 저장을 나눠 본다.",
       },
       {
         id: "evm-call-context-authority-matrix",
-        role: "CALL·DELEGATECALL·STATICCALL의 code·storage·sender·value·write 권한을 비교합니다.",
+        role: "CALL, DELEGATECALL, STATICCALL에서 실행 코드와 저장소, 호출자, 금액, 쓰기 권한을 비교한다.",
       },
       {
         id: "evm-nested-frame-halt-revert-boundary",
-        role: "Child success bit·return data·journal rollback과 parent continuation을 추적합니다.",
+        role: "하위 호출의 성공 표시와 반환 데이터, 변경 취소를 추적하고 상위 호출이 계속 실행할 수 있는지 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -164800,52 +164800,52 @@ export const ARTICLE_LEARNING: Readonly<
         id: "evm-memory-expansion-quadratic-cost",
         sectionId: "memory-create",
         intuition:
-          "Memory는 실제로 닿은 가장 높은 word까지 넓어지고 멀리 건너뛸수록 추가 비용이 빠르게 커집니다.",
+          "메모리는 접근한 가장 높은 위치를 포함하는 묶음까지 늘어난다. 멀리 건너뛸수록 확장 비용이 빠르게 커진다.",
         workedExample:
-          "낮은 offset 복사와 매우 높은 offset 한 byte 쓰기를 같은 gas budget에서 비교하면 후자가 expansion OOG를 만들 수 있습니다.",
+          "같은 가스 예산으로도 가까운 위치에는 복사할 수 있지만 아주 먼 위치에는 한 바이트만 써도 확장 비용이 모자랄 수 있다.",
         boundary:
-          "Memory는 storage가 아니고 정확한 coefficient는 활성 fork schedule에 귀속합니다.",
+          "메모리는 계정 저장소와 다르다. 비용 식의 정확한 계수는 해당 포크의 규칙에서 확인한다.",
       },
       {
         id: "evm-create-initcode-address-boundary",
         sectionId: "memory-create",
         intuition:
-          "새 주소를 정한 뒤 설치용 init program을 한 번 실행하고 그 반환 bytes만 runtime code로 저장합니다.",
+          "새 주소를 정한 뒤 설치 코드를 한 번 실행한다. 정상 반환한 바이트만 배포 뒤의 실행 코드로 저장한다.",
         workedExample:
-          "같은 deployer·salt라도 init code 한 byte가 다르면 CREATE2 candidate address가 달라집니다.",
+          "배포자와 구분값이 같아도 설치 코드 한 바이트가 달라지면 CREATE2가 후보 주소를 계산하는 입력도 달라진다.",
         boundary:
-          "예측한 주소는 deployment success·code immutability·application correctness를 보장하지 않습니다.",
+          "주소를 예측해도 배포 성공과 코드의 불변성, 프로그램의 정확성은 별도로 확인해야 한다.",
       },
       {
         id: "evm-call-context-authority-matrix",
         sectionId: "call-context",
         intuition:
-          "다른 코드를 실행할 때 누구의 storage와 msg.sender를 사용할지 opcode가 정하는 권한표입니다.",
+          "호출 명령에 따라 다른 코드를 실행할 때 누구의 저장소와 호출자(msg.sender)를 쓰는지 정리한 표다.",
         workedExample:
-          "Proxy DELEGATECALL의 SSTORE는 implementation이 아니라 proxy storage slot을 바꿉니다.",
+          "프록시가 DELEGATECALL로 실행한 SSTORE는 프록시의 저장소 칸을 바꾼다. 구현 계약의 저장소는 그대로다.",
         boundary:
-          "Opcode 표만으로 proxy storage layout이나 called code의 안전성이 보장되지는 않습니다.",
+          "명령별 권한을 알아도 프록시의 저장소 배치가 맞는지, 호출한 코드가 안전한지 따로 점검해야 한다.",
       },
       {
         id: "evm-nested-frame-halt-revert-boundary",
         sectionId: "release",
         intuition:
-          "Child 작업장이 실패하면 그 작업장 journal만 지우고 parent에게 실패 표식과 data를 돌려줍니다.",
+          "하위 호출이 실패하면 그 호출의 변경만 취소한다. 상위 호출에는 실패 표시와 반환 데이터를 돌려준다.",
         workedExample:
-          "Child OOG 뒤 parent가 false success bit를 확인하고 다른 경로를 실행하면 outer transaction은 성공할 수 있습니다.",
+          "하위 호출에서 가스가 부족해도 상위 호출이 실패 표시를 확인하고 다른 경로로 실행을 계속하면 바깥 거래는 성공할 수 있다.",
         boundary:
-          "Nested success와 transaction receipt, canonical block durability는 서로 다른 완료 상태입니다.",
+          "하위 호출이 성공했는지, 거래 영수증에 어떤 결과가 남았는지, 채택된 블록이 영구 저장됐는지는 따로 확인한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 frame",
-        relation: "Outer call에서 nested execution context를 만듭니다.",
+        relation: "바깥 호출에서 하위 호출의 실행 환경을 만든다.",
         concepts: ["evm-call-context-authority-matrix"],
       },
       {
         label: "01 allocate/create",
-        relation: "Memory budget과 init-code address commitment를 검사합니다.",
+        relation: "메모리 비용을 감당할 수 있는지, 주소 계산에 어떤 설치 코드를 넣었는지 확인한다.",
         concepts: [
           "evm-memory-expansion-quadratic-cost",
           "evm-create-initcode-address-boundary",
@@ -164853,12 +164853,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 call",
-        relation: "Opcode별 storage·sender·write authority를 적용합니다.",
+        relation: "호출 명령에 따라 저장소와 호출자, 쓰기 권한을 정한다.",
         concepts: ["evm-call-context-authority-matrix"],
       },
       {
         label: "03 release",
-        relation: "Nested halt·journal·return parity 뒤 runtime을 채택합니다.",
+        relation: "하위 호출의 종료 상태와 변경 기록, 반환 데이터가 일치하는지 확인한 뒤 실행기를 채택한다.",
         concepts: ["evm-nested-frame-halt-revert-boundary"],
       },
     ],
@@ -164866,37 +164866,37 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Nested frame이 따로 가지는 gas·stack·memory·journal을 나열하세요.",
+          "중첩된 호출마다 가스와 스택, 메모리와 변경 기록은 어떻게 나뉠까?",
         answerChecklist: [
-          "gas",
-          "stack",
-          "memory",
-          "return data",
-          "journal checkpoint",
+          "가스",
+          "스택",
+          "메모리",
+          "반환 데이터",
+          "변경 기록의 기준점",
         ],
         requiredConcepts: ["evm-nested-frame-halt-revert-boundary"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "높은 memory offset이 OOG를 만들 수 있는 이유를 설명하세요.",
+        question: "메모리의 먼 위치에 한 번만 써도 가스가 부족할 수 있는 이유는 무엇일까?",
         answerChecklist: [
-          "highest word",
-          "expansion",
-          "quadratic term",
-          "before effect",
+          "가장 높은 묶음",
+          "메모리 확장",
+          "이차항",
+          "결과를 남기기 전에 비용 지불",
         ],
         requiredConcepts: ["evm-memory-expansion-quadratic-cost"],
         sectionId: "memory-create",
       },
       {
         level: "basic",
-        question: "Init code와 runtime code의 역할과 실패 경계를 비교하세요.",
+        question: "설치 코드와 실행 코드는 각각 언제 쓰고, 설치에 실패하면 무엇을 취소할까?",
         answerChecklist: [
-          "execute once",
-          "returned bytes",
-          "stored code",
-          "revert/OOG cancels",
+          "설치 코드는 한 번 실행",
+          "반환한 바이트",
+          "저장한 실행 코드",
+          "REVERT나 가스 부족이면 취소",
         ],
         requiredConcepts: ["evm-create-initcode-address-boundary"],
         sectionId: "memory-create",
@@ -164904,13 +164904,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CREATE2 주소 formula의 deployer·salt·init-code hash를 설명하세요.",
+          "CREATE2가 주소를 정할 때 배포자와 구분값, 설치 코드 해시는 어디에 들어갈까?",
         answerChecklist: [
           "0xff",
-          "deployer",
-          "salt",
-          "init hash",
-          "last 20 bytes",
+          "배포자 주소",
+          "구분값",
+          "설치 코드 해시",
+          "마지막 20바이트",
         ],
         requiredConcepts: ["evm-create-initcode-address-boundary"],
         sectionId: "memory-create",
@@ -164918,12 +164918,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CALL과 DELEGATECALL의 storage owner와 msg.sender를 비교하세요.",
+          "CALL과 DELEGATECALL은 각각 어느 저장소에 기록하고 msg.sender에 누구의 주소를 넣을까?",
         answerChecklist: [
-          "callee context",
-          "caller storage",
-          "sender preserved",
-          "code owner differs",
+          "호출 대상의 실행 환경",
+          "호출한 쪽의 저장소",
+          "호출자 유지",
+          "코드의 주인이 다름",
         ],
         requiredConcepts: ["evm-call-context-authority-matrix"],
         sectionId: "call-context",
@@ -164931,12 +164931,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "STATICCALL write prohibition이 하위 call에도 이어지는 이유를 설명하세요.",
+          "STATICCALL 안에서 다른 코드를 부를 때도 쓰기가 금지되는 이유는 무엇일까?",
         answerChecklist: [
-          "static flag",
-          "transitive",
-          "state-changing opcode fails",
-          "read-only context",
+          "읽기 전용 표시",
+          "하위로 전파",
+          "상태 변경 명령은 실패",
+          "읽기만 가능한 실행 환경",
         ],
         requiredConcepts: ["evm-call-context-authority-matrix"],
         sectionId: "call-context",
@@ -164944,13 +164944,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "CREATE2 기존-account collision negative fixture를 설계하세요.",
+          "CREATE2의 후보 주소에 기존 계정이 있어 생성을 거절해야 하는 시험 조건을 적어 보자.",
         answerChecklist: [
-          "same preimage",
-          "existing nonce/code",
-          "creation fails",
-          "no overwrite",
-          "state parity",
+          "같은 계산 입력",
+          "기존 nonce와 코드 확인",
+          "생성 실패",
+          "덮어쓰지 않음",
+          "상태 일치",
         ],
         requiredConcepts: ["evm-create-initcode-address-boundary"],
         sectionId: "release",
@@ -164958,13 +164958,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Proxy storage-layout mismatch가 slot을 오염시키는 fixture를 설계하세요.",
+          "프록시를 갱신할 때 이전과 새 저장소 배치가 맞지 않아 같은 칸을 다른 용도로 쓰는 일을 어떻게 점검할까?",
         answerChecklist: [
-          "delegatecall",
-          "proxy storage",
-          "old/new layout",
-          "slot collision",
-          "codehash/revision",
+          "DELEGATECALL",
+          "프록시 저장소",
+          "이전과 새 배치 대조",
+          "같은 칸의 용도 충돌 점검",
+          "코드 해시와 버전 확인",
         ],
         requiredConcepts: ["evm-call-context-authority-matrix"],
         sectionId: "release",
@@ -164972,13 +164972,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Child REVERT를 parent가 무시하는 반례의 receipt와 journal을 예측하세요.",
+          "하위 호출의 REVERT를 상위 호출이 무시하고 계속한다면 영수증과 변경 기록에는 무엇이 남을까?",
         answerChecklist: [
-          "false bit",
-          "child rollback",
-          "parent continues",
-          "outer success",
-          "logs/state",
+          "실패 표시",
+          "하위 호출 변경 취소",
+          "상위 호출은 계속 실행",
+          "바깥 거래 성공",
+          "로그와 상태 확인",
         ],
         requiredConcepts: ["evm-nested-frame-halt-revert-boundary"],
         sectionId: "release",
@@ -164986,13 +164986,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Memory·CREATE2·call context를 묶은 release matrix를 작성하세요.",
+          "메모리 비용과 CREATE2, 호출 환경을 함께 확인하는 배포 점검표를 만들어 보자.",
         answerChecklist: [
-          "fork/version",
-          "one-variable mutations",
-          "gas/post-state",
-          "return/logs",
-          "rollback",
+          "포크와 버전",
+          "조건을 하나씩 바꿈",
+          "가스와 실행 뒤 상태",
+          "반환 데이터와 로그",
+          "이전 버전으로 복귀",
         ],
         requiredConcepts: [
           "evm-memory-expansion-quadratic-cost",
@@ -165008,29 +165008,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "EIP-1014 · Skinny CREATE2",
         href: "https://eips.ethereum.org/EIPS/eip-1014",
         problem:
-          "아직 배포하지 않은 contract와 미리 합의한 주소로 상호작용할 방법이 필요합니다.",
+          "아직 배포하지 않은 계약이라도 미리 합의한 주소를 기준으로 상호작용할 방법이 필요하다.",
         contribution:
-          "Deployer·salt·init-code hash의 fixed address derivation과 collision behavior를 정의합니다.",
+          "배포자와 구분값, 설치 코드 해시를 고정한 주소 계산법과 기존 계정이 있는 경우의 처리 규칙을 정했다.",
         assumptions:
-          "EIP-1014 활성 ruleset과 exact init-code bytes·salt·deployer를 고정합니다.",
+          "EIP-1014를 적용한 규칙에 따라 설치 코드의 정확한 바이트와 구분값, 배포자를 정한다.",
         evidenceScope:
-          "CREATE2 address·gas surcharge·collision semantics에 한정합니다.",
+          "CREATE2의 주소 계산과 추가 가스 비용, 주소 충돌 처리까지 다룬다.",
         notClaim:
-          "예측 주소의 실제 deployment, runtime behavior 또는 contract 보안을 보장하지 않습니다.",
+          "예측한 주소에 배포가 성공할지, 실행 코드가 어떻게 동작할지, 계약이 안전할지는 보장하지 않는다.",
         sectionId: "paper-eip1014",
       },
       {
         title: "Ethereum Yellow Paper · nested calls and creation",
         href: "https://ethereum.github.io/yellowpaper/paper.pdf",
         problem:
-          "Nested call과 creation에서 context·gas·state rollback 범위를 동일하게 계산해야 합니다.",
+          "중첩 호출과 계약 생성에서 실행 조건과 가스, 상태를 되돌릴 범위를 일관되게 계산해야 한다.",
         contribution:
-          "Message-call·creation 함수, substate와 exceptional halt를 형식화합니다.",
-        assumptions: "Shanghai ruleset과 valid outer environment를 사용합니다.",
+          "메시지 호출과 계약 생성 함수, 부수적인 상태 변경과 예외 종료를 명세했다.",
+        assumptions: "상하이 규칙과 유효한 바깥 호출의 실행 환경을 전제로 한다.",
         evidenceScope:
-          "해당 revision의 CALL/CREATE family·memory·halt semantics에 한정합니다.",
+          "해당 판의 CALL과 CREATE 계열, 메모리와 실행 종료 규칙을 다룬다.",
         notClaim:
-          "특정 proxy standard의 안전이나 이후 fork rules를 자동 보장하지 않습니다.",
+          "특정 프록시 표준의 안전성이나 이후 포크에서도 같은 규칙이 쓰일지는 따로 확인해야 한다.",
         sectionId: "paper-yellow-paper-advanced",
       },
     ],
@@ -165038,26 +165038,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/fork-id": {
     entryLevel: true,
     entryNote:
-      "Fork·CRC32·RLP를 안다고 가정하지 않고 두 peer가 긴 sync 전에 chain lineage를 비교하는 이유부터 시작합니다.",
+      "두 노드가 긴 동기화에 앞서 체인의 변경 이력을 대조하는 이유를 살핀다. 포크, CRC32와 RLP는 사례에서 차례로 설명한다.",
     coreIdea:
-      "EIP-2124 Fork ID는 genesis와 이미 지난 block-number forks를 CRC32로 누산하고 다음 fork를 함께 보내 local head 기준으로 compatible sync 방향을 판정하는 early filter입니다.",
+      "EIP-2124의 Fork ID는 첫 블록의 해시와 이미 지난 포크의 블록 번호로 CRC32를 계산해 다음 포크와 함께 보낸다. 각 노드는 자기 높이를 기준으로 상대와 동기화할 수 있는지, 어느 쪽이 뒤처졌는지 일찍 가려낸다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "eip2124-forkhash-crc32-accumulator",
-        role: "Genesis와 passed fork numbers를 canonical order로 4-byte checksum에 누산합니다.",
+        role: "첫 블록의 해시와 이미 지난 포크의 블록 번호를 정해진 순서대로 처리해 4바이트 검사값을 구한다.",
       },
       {
         id: "eip2124-forknext-head-context",
-        role: "가장 가까운 future fork와 local head로 stale schedule을 판정합니다.",
+        role: "가장 가까운 다음 포크와 내 최신 높이를 비교해 일정에 이미 지난 변경이 남아 있는지 판단한다.",
       },
       {
         id: "eip2124-local-remote-validation-matrix",
-        role: "Same·subset·superset·incompatible cases로 sync 방향을 교차 검증합니다.",
+        role: "이력이 같은 경우, 상대가 뒤처진 경우, 내가 뒤처진 경우, 호환되지 않는 경우로 나눠 양쪽에서 판정을 대조한다.",
       },
       {
         id: "eip2124-handshake-release-gate",
-        role: "Fork boundary·encoding·timestamp extension과 implementation parity를 검증합니다.",
+        role: "포크 경계와 인코딩, 시간 기준 확장을 점검하고 같은 자료를 넣은 두 구현이 같은 결과를 내는지 살핀다.",
       },
     ],
     conceptExplanations: [
@@ -165065,86 +165065,86 @@ export const ARTICLE_LEARNING: Readonly<
         id: "eip2124-forkhash-crc32-accumulator",
         sectionId: "forkhash",
         intuition:
-          "Chain의 시작점과 이미 통과한 upgrade 표지판을 순서대로 접어 넣은 짧은 checksum입니다.",
+          "첫 블록에서 시작해 이미 거친 변경 지점의 번호를 차례로 반영한 짧은 검사값이다.",
         workedExample:
-          "Head 9, schedule [5,10]이면 genesis와 BE8(5)만 누산하고 10은 next로 둡니다.",
+          "높이 9에서 일정이 [5, 10]이면 첫 블록 해시와 BE8(5)만 처리하고 10은 다음 번호로 남긴다.",
         boundary:
-          "CRC32는 signature·collision-resistant identity·block validity proof가 아닙니다.",
+          "CRC32로 서명, 충돌에 강한 식별자나 블록의 유효성 증명을 대신할 수 없다.",
       },
       {
         id: "eip2124-forknext-head-context",
         sectionId: "forkhash",
         intuition:
-          "같은 과거를 보더라도 이미 지났어야 할 다음 upgrade를 놓쳤는지 현재 head로 확인합니다.",
+          "과거 이력이 같을 때 내 최신 높이를 기준으로 이미 적용했어야 할 변경을 놓쳤는지 확인한다.",
         workedExample:
-          "같은 hash인데 remote next=10, local head=12이면 stale remote로 거절합니다.",
+          "검사값이 같은데 상대의 다음 번호가 10이고 내 높이가 12이면 변경 시점이 이미 지났으므로 연결을 거절한다.",
         boundary:
-          "Head가 바뀌면 판정도 바뀔 수 있어 영구 cache key로 쓰지 않습니다.",
+          "높이가 바뀌면 판단도 바뀔 수 있다. 이 값을 영구적인 캐시 키로 쓰지 않는다.",
       },
       {
         id: "eip2124-local-remote-validation-matrix",
         sectionId: "validation",
         intuition:
-          "두 이름표가 같은지만 보지 않고 어느 node가 sync에서 뒤처졌는지 local schedule로 설명합니다.",
+          "각자 아는 일정에 상대가 보낸 값을 대입하면 어느 쪽이 동기화에서 뒤처졌는지 판단할 수 있다.",
         workedExample:
-          "Remote hash가 local past prefix이고 remote next가 다음 local fork이면 remote-behind compatible입니다.",
+          "상대가 보낸 검사값이 내 과거의 값이고 상대가 알린 다음 번호도 당시 일정과 맞으면 상대가 뒤처진 경우로 보고 연결을 유지한다.",
         boundary:
-          "Compatible 판정은 peer honesty·header validity·finality를 보장하지 않습니다.",
+          "호환된다는 판정만으로 상대의 정직성, 헤더의 유효성이나 블록 확정 여부를 알 수 없다.",
       },
       {
         id: "eip2124-handshake-release-gate",
         sectionId: "release",
         intuition:
-          "Fork 직전·정확한 경계·직후의 tuple과 decision reason을 paired replay하는 배포 검사입니다.",
+          "배포 전에 포크 직전과 경계, 직후의 자료를 두 구현에서 재생하고 식별자의 두 값과 판정 근거를 나란히 대조한다.",
         workedExample:
-          "Heads 4/5/9/10에서 endian·duplicate·unknown fork를 한 변수씩 바꿔 expected accept/reject와 비교합니다.",
+          "높이 4, 5, 9, 10에서 바이트 순서, 중복 번호, 모르는 포크를 하나씩 바꿔 기대한 대로 연결을 받아들이거나 거절하는지 확인한다.",
         boundary:
-          "Timestamp forks는 EIP-6122 profile을 별도로 고정해야 합니다.",
+          "시간 기준 포크는 EIP-6122에 따른 설정을 별도로 정해 둔다.",
       },
     ],
     conceptStages: [
       {
         label: "00 lineage",
-        relation: "Genesis와 passed block forks를 누산합니다.",
+        relation: "첫 블록 해시부터 이미 지난 포크의 블록 번호까지 차례로 계산한다.",
         concepts: ["eip2124-forkhash-crc32-accumulator"],
       },
       {
         label: "01 context",
-        relation: "Next fork와 local head를 고정합니다.",
+        relation: "다음 포크와 내 최신 높이를 정한다.",
         concepts: ["eip2124-forknext-head-context"],
       },
       {
         label: "02 validate",
-        relation: "Same·subset·superset cases를 교차 검증합니다.",
+        relation: "이력이 같은 경우와 상대의 이력이 내 이력보다 짧거나 긴 경우를 양쪽에서 확인한다.",
         concepts: ["eip2124-local-remote-validation-matrix"],
       },
       {
         label: "03 release",
-        relation: "Boundary fixtures와 timestamp profile 뒤 배포합니다.",
+        relation: "경계 사례와 시간 기준 설정을 검증한 뒤 배포한다.",
         concepts: ["eip2124-handshake-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Fork ID가 보장하는 것과 보장하지 않는 것을 구분하세요.",
+        question: "Fork ID로 어떤 판단을 할 수 있고, 무엇을 따로 확인해야 할까?",
         answerChecklist: [
-          "early compatibility",
-          "not honesty",
-          "not block validity",
-          "not finality",
+          "초기 호환성 판단",
+          "정직성은 별도 확인",
+          "블록 유효성은 별도 확인",
+          "확정 여부는 별도 확인",
         ],
         requiredConcepts: ["eip2124-local-remote-validation-matrix"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "FORK_HASH와 FORK_NEXT의 의미를 설명하세요.",
+        question: "FORK_HASH와 FORK_NEXT는 각각 어떤 값일까?",
         answerChecklist: [
-          "4-byte CRC32",
-          "passed history",
-          "next future fork",
-          "0 when none",
+          "4바이트 CRC32",
+          "이미 지난 변경 이력",
+          "가장 가까운 다음 변경",
+          "더 없으면 0",
         ],
         requiredConcepts: [
           "eip2124-forkhash-crc32-accumulator",
@@ -165155,20 +165155,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Fork block number의 byte order와 duplicate 처리 규칙을 설명하세요.",
+          "포크가 일어나는 블록 번호는 어떤 바이트 순서로 적고 중복된 번호는 어떻게 처리할까?",
         answerChecklist: [
           "uint64",
-          "big-endian",
-          "ascending",
-          "same block once",
+          "빅 엔디언",
+          "오름차순",
+          "같은 블록은 한 번",
         ],
         requiredConcepts: ["eip2124-forkhash-crc32-accumulator"],
         sectionId: "forkhash",
       },
       {
         level: "basic",
-        question: "Head 9, schedule [5,10]의 누산 입력과 next를 계산하세요.",
-        answerChecklist: ["genesis", "fork 5", "not 10 in hash", "next 10"],
+        question: "높이 9에서 일정이 [5, 10]이라면 무엇을 계산에 넣고 어느 번호를 따로 보낼까?",
+        answerChecklist: ["첫 블록 해시", "변경 지점 5", "10은 검사값에서 제외", "다음 번호 10"],
         requiredConcepts: [
           "eip2124-forkhash-crc32-accumulator",
           "eip2124-forknext-head-context",
@@ -165177,24 +165177,24 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Same hash에서 stale next를 거절하는 조건을 설명하세요.",
+        question: "검사값이 같아도 상대의 다음 번호 때문에 연결을 거절하는 조건은 무엇일까?",
         answerChecklist: [
-          "next nonzero",
-          "next <= local head",
-          "fork should have passed",
-          "reject",
+          "다음 번호가 0이 아님",
+          "다음 번호가 내 높이 이하",
+          "이미 적용됐어야 하는 변경",
+          "연결 거절",
         ],
         requiredConcepts: ["eip2124-forknext-head-context"],
         sectionId: "validation",
       },
       {
         level: "basic",
-        question: "Remote subset가 compatible한 조건을 설명하세요.",
+        question: "상대가 보낸 검사값이 내 과거의 값일 때 무엇까지 일치해야 연결을 유지할까?",
         answerChecklist: [
-          "remote past prefix",
-          "remote next",
-          "matches local following fork",
-          "remote syncing",
+          "상대의 값이 내 과거 이력과 일치",
+          "상대가 알린 다음 번호",
+          "그때의 내 다음 포크와 일치",
+          "상대가 동기화 중",
         ],
         requiredConcepts: ["eip2124-local-remote-validation-matrix"],
         sectionId: "validation",
@@ -165202,13 +165202,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Local-behind remote-superset hash를 known future forks로 재현하세요.",
+          "내가 뒤처진 경우, 예정된 포크로 상대의 검사값을 어떻게 재현할까?",
         answerChecklist: [
-          "start local hash",
-          "apply known futures",
-          "match remote",
-          "compatible",
-          "unknown reject",
+          "내 현재 검사값에서 시작",
+          "예정된 변경을 순서대로 적용",
+          "상대가 보낸 값과 대조",
+          "일치하면 호환 가능",
+          "알 수 없는 값은 거절",
         ],
         requiredConcepts: ["eip2124-local-remote-validation-matrix"],
         sectionId: "validation",
@@ -165216,13 +165216,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 future block에서 3-way fork가 Fork ID를 모호하게 만드는 반례를 설명하세요.",
+          "같은 미래 블록에서 체인이 세 갈래로 나뉘는 3-way fork에서 Fork ID가 같은 두 경우를 들어 보자.",
         answerChecklist: [
-          "same block number",
-          "same checksum input",
-          "different rules",
-          "cannot distinguish",
-          "additional identity",
+          "같은 블록 번호",
+          "검사값에 들어가는 입력이 같음",
+          "규칙은 다름",
+          "식별자로 구분 불가",
+          "추가 식별 정보 필요",
         ],
         requiredConcepts: ["eip2124-forkhash-crc32-accumulator"],
         sectionId: "release",
@@ -165230,26 +165230,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Timestamp fork 도입 때 EIP-6122 migration fixture를 설계하세요.",
+          "시간 기준 포크를 도입할 때 EIP-6122 전환을 시험할 사례를 설계해 보자.",
         answerChecklist: [
-          "separate profile",
-          "activation type",
-          "old/new peer",
-          "boundary heads/times",
-          "rollback",
+          "별도 설정",
+          "변경 적용 기준",
+          "이전과 새 버전의 이웃",
+          "높이와 시각의 경계",
+          "이전 버전으로 복귀",
         ],
         requiredConcepts: ["eip2124-handshake-release-gate"],
         sectionId: "release",
       },
       {
         level: "advanced",
-        question: "Fork ID implementation release matrix를 작성하세요.",
+        question: "Fork ID 구현을 배포하기 전에 어떤 조건과 기대 결과를 표에 적어야 할까?",
         answerChecklist: [
-          "genesis/schedule pin",
-          "endian/duplicate",
-          "four cases",
-          "decision reason",
-          "paired parity",
+          "첫 블록과 일정 고정",
+          "바이트 순서와 중복",
+          "네 가지 경우",
+          "판정 근거",
+          "두 구현의 결과 대조",
         ],
         requiredConcepts: [
           "eip2124-handshake-release-gate",
@@ -165263,29 +165263,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "EIP-2124 · Fork identifier",
         href: "https://eips.ethereum.org/EIPS/eip-2124",
         problem:
-          "Peers가 긴 sync 전에 incompatible chain fork를 낮은 비용으로 걸러야 합니다.",
+          "노드가 긴 동기화를 시작하기 전에 호환되지 않는 체인을 적은 비용으로 걸러야 한다.",
         contribution:
-          "FORK_HASH·FORK_NEXT와 local-head-aware four-case validation을 정의합니다.",
+          "FORK_HASH와 FORK_NEXT를 정의하고 내 최신 높이를 기준으로 네 가지 경우를 판단하는 방법을 제시했다.",
         assumptions:
-          "Block-number fork schedule, local canonical head와 canonical encoding을 사용합니다.",
+          "블록 번호별 포크 일정, 내 노드가 선택한 체인의 최신 블록, 정해진 인코딩을 쓴다.",
         evidenceScope:
-          "EIP-2124 wire tuple과 compatibility algorithm에 한정합니다.",
+          "EIP-2124가 정의한 전송 형식과 호환성 판정 기준을 다룬다.",
         notClaim:
-          "Peer honesty·block validity·finality나 timestamp-fork 지원을 증명하지 않습니다.",
+          "상대의 정직성, 블록 유효성, 확정 여부나 시간 기준 포크 지원까지 입증하지는 않는다.",
         sectionId: "paper-eip2124",
       },
       {
         title: "EIP-6122 · Fork identifier update",
         href: "https://eips.ethereum.org/EIPS/eip-6122",
         problem:
-          "EIP-2124의 block-number input만으로 timestamp upgrades를 표현할 수 없습니다.",
+          "EIP-2124의 블록 번호만으로는 시간에 따라 적용하는 변경을 표현할 수 없다.",
         contribution:
-          "Timestamp fork를 포함하도록 identifier calculation과 validation을 확장합니다.",
+          "시간에 따른 변경까지 처리하도록 식별자 계산과 판정 규칙을 확장했다.",
         assumptions:
-          "Activation type과 local head context를 구분해 matching profile을 구현합니다.",
-        evidenceScope: "Timestamp-fork compatibility extension에 한정합니다.",
+          "변경이 발효되는 기준을 구별하고 내 최신 블록의 번호와 시각을 각각 적용한다.",
+        evidenceScope: "시간 기준 포크에 맞춘 호환성 검사 확장만 다룬다.",
         notClaim:
-          "기존 EIP-2124 clients가 자동 호환되거나 peer validity가 증명된다는 뜻은 아닙니다.",
+          "기존 EIP-2124 구현과 자동으로 호환된다는 보장도, 상대가 유효하다는 증명도 없다.",
         sectionId: "paper-eip6122",
       },
     ],
@@ -165293,26 +165293,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/node-architecture": {
     entryLevel: true,
     entryNote:
-      "이더리움 노드 한 대의 전체 지도를 먼저 보고, 같은 지도 위에서 송금과 새 블록 후보가 처리되는 과정을 장면별로 따라갑니다.",
+      "이더리움 노드 한 대의 구조를 본 뒤 같은 그림에서 송금과 새 블록 후보가 어떻게 처리되는지 따라간다.",
     coreIdea:
-      "이더리움 노드는 거래 결과를 계산하는 프로그램과 네트워크가 따를 기록을 고르는 프로그램을 나눕니다. 두 프로그램은 Engine API로 후보와 판정을 주고받고 서로 다른 저장소에 결과를 남깁니다.",
+      "이더리움 노드는 거래 결과를 계산하는 프로그램과 따를 기록을 고르는 프로그램을 따로 둔다. 둘은 Engine API로 후보와 판정을 주고받고 각자의 저장소에 결과를 남긴다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "ethereum-el-cl-engine-authority-boundary",
-        role: "거래 계산과 기록 선택이 서로 다른 판단임을 구분합니다.",
+        role: "거래를 계산하는 일과 따를 기록을 고르는 일을 구분한다.",
       },
       {
         id: "ethereum-engine-payload-status-lifecycle",
-        role: "후보를 계산하고 선택하는 요청 순서를 연결합니다.",
+        role: "후보를 검증하고 선택할 때 요청이 오가는 순서를 살핀다.",
       },
       {
         id: "ethereum-execution-node-canonical-state-boundary",
-        role: "계산 완료, 현재 선택, 최종 확정과 저장 상태를 구분합니다.",
+        role: "계산을 마친 것과 현재 선택, 최종 확정, 저장 상태를 구분한다.",
       },
       {
         id: "ethereum-node-engine-reorg-release-gate",
-        role: "같은 후보의 재수신에서 확인할 저장 상태와 실제 복구 시험의 경계를 정합니다.",
+        role: "같은 후보를 다시 받았을 때 저장된 기록으로 확인할 수 있는 내용과 실제 복구 시험이 필요한 부분을 나눈다.",
       },
     ],
     conceptExplanations: [
@@ -165320,64 +165320,64 @@ export const ARTICLE_LEARNING: Readonly<
         id: "ethereum-el-cl-engine-authority-boundary",
         sectionId: "overview",
         intuition:
-          "계산을 확인하는 담당자와 어느 기록을 따를지 정하는 담당자의 판단을 나눕니다.",
+          "계산 결과를 확인하는 프로그램과 어느 기록을 따를지 정하는 프로그램의 역할을 구분한다.",
         workedExample:
-          "새 후보에서 A=89.999958을 재현해도 CL이 경쟁하는 다른 유효한 후보를 현재 기록으로 선택할 수 있습니다.",
+          "새 후보에서 A=89.999958을 재현해도 합의 클라이언트(CL)가 다른 유효한 후보를 선택할 수 있다.",
         boundary:
-          "VALID는 최종 확정이 아니며 CL의 선택도 틀린 계산을 유효하게 만들지 못합니다.",
+          "VALID는 최종 확정을 뜻하지 않는다. CL이 선택해도 틀린 계산이 맞게 바뀌지는 않는다.",
       },
       {
         id: "ethereum-engine-payload-status-lifecycle",
         sectionId: "payload-state",
         intuition:
-          "자료 부족, 계산 성공과 계산 실패를 서로 다른 응답으로 돌려줍니다.",
+          "자료가 부족한 경우와 계산이 맞거나 틀린 경우에는 각각 다른 답을 돌려준다.",
         workedExample:
-          "부모 블록 상태가 없으면 SYNCING, 부모 상태에서 새 후보를 검증하면 VALID와 후보의 블록 해시를 반환합니다.",
+          "부모 상태가 없으면 SYNCING으로 답한다. 부모 상태로 새 후보를 검증해 결과가 맞으면 VALID와 후보의 블록 해시를 돌려준다.",
         boundary:
-          "허용 상태는 메서드와 버전별로 다르며 인증 성공은 계산의 정확성을 증명하지 않습니다.",
+          "허용되는 상태는 메서드와 버전에 따라 다르다. 호출 인증에 성공해도 계산이 정확한지는 따로 확인해야 한다.",
       },
       {
         id: "ethereum-execution-node-canonical-state-boundary",
         sectionId: "payload-state",
         intuition:
-          "유효성 확인, 현재 선택, 최종 확정과 저장 완료를 나눠 기록합니다.",
+          "유효성 확인과 현재 선택, 최종 확정과 저장 완료를 따로 기록한다.",
         workedExample:
-          "새 후보가 VALID여도 head, safe, finalized에는 각각 별도의 블록 해시가 들어갑니다.",
+          "새 후보가 VALID여도 head·safe·finalized에 담을 블록 해시는 각각 별도로 정한다.",
         boundary:
-          "성공 응답과 모든 데이터의 영구 저장이 같은 시점인지는 실제 저장 계약에서 확인합니다.",
+          "응답에 성공한 시점에 모든 자료가 영구 저장됐는지는 해당 구현의 저장 규칙을 확인해야 한다.",
       },
       {
         id: "ethereum-node-engine-reorg-release-gate",
         sectionId: "release",
         intuition:
-          "같은 후보가 다시 들어오면 두 클라이언트가 후보 식별자와 현재 저장 상태를 먼저 확인합니다.",
+          "같은 후보가 다시 들어오면 두 클라이언트가 후보 식별자와 저장 상태부터 살핀다.",
         workedExample:
-          "후보 해시, 실행 판정, head·safe·finalized와 상태 루트를 비교해 같은 후보의 현재 위치를 확인합니다.",
+          "후보 해시와 실행 판정, head·safe·finalized와 상태 루트를 대조해 같은 후보가 어디까지 처리됐는지 확인한다.",
         boundary:
-          "재실행 여부와 결과 재사용 방식, 정확한 영구 저장 시점은 구현 소스와 실제 장애 시험에서 따로 확인해야 합니다.",
+          "다시 실행하는지, 결과를 어떻게 재사용하는지, 언제 영구 저장하는지는 구현 코드와 실제 장애 시험으로 따로 확인해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "전체 지도",
         relation:
-          "CL·Engine API·EL과 외부 통신 경계, 두 저장소의 위치를 먼저 잡습니다.",
+          "CL과 EL, 둘을 잇는 Engine API가 어디에 있고 외부 통신과 두 저장소를 누가 맡는지 살핀다.",
         concepts: ["ethereum-el-cl-engine-authority-boundary"],
       },
       {
         label: "계산 요청",
-        relation: "실행 클라이언트가 직전 상태에서 거래 결과를 계산합니다.",
+        relation: "실행 클라이언트가 직전 상태에서 거래 결과를 계산한다.",
         concepts: ["ethereum-engine-payload-status-lifecycle"],
       },
       {
         label: "기록 선택",
-        relation: "합의 클라이언트가 유효한 후보 가운데 현재 기록을 고릅니다.",
+        relation: "합의 클라이언트가 유효한 후보 중 현재 따를 기록을 고른다.",
         concepts: ["ethereum-execution-node-canonical-state-boundary"],
       },
       {
         label: "전체로 돌아오기",
         relation:
-          "실행 판정과 기록 선택 상태가 각 저장소에서 어떤 사실로 남는지 확인합니다.",
+          "실행 판정과 기록 선택 결과가 각 저장소에 어떻게 남는지 확인한다.",
         concepts: ["ethereum-node-engine-reorg-release-gate"],
       },
     ],
@@ -165385,12 +165385,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "EL과 CL의 책임을 새 후보의 잔액 계산과 가지 선택으로 구분하세요.",
+          "새 후보의 잔액 계산과 가지 선택을 예로 EL과 CL의 역할을 나눠 설명하라.",
         answerChecklist: [
-          "EL EVM/state",
-          "CL PoS",
+          "EL의 EVM 실행과 상태",
+          "CL의 지분 증명 합의",
           "Engine API",
-          "separate authority",
+          "나뉜 결정 권한",
         ],
         requiredConcepts: ["ethereum-el-cl-engine-authority-boundary"],
         sectionId: "overview",
@@ -165398,37 +165398,37 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "송금과 새 블록 후보가 서로 다른 경계로 들어온 뒤 어디에서 만나는지 설명하세요.",
+          "송금과 새 블록 후보가 다른 경로로 들어온 뒤 어디서 만나는지 설명하라.",
         answerChecklist: [
-          "송금은 JSON-RPC와 EL",
-          "후보는 합의 P2P와 CL",
+          "송금은 JSON-RPC를 거쳐 EL에 도착",
+          "후보는 합의 P2P를 거쳐 CL에 도착",
           "Engine API",
-          "EL 실행 판정",
+          "EL의 실행 판정",
         ],
         requiredConcepts: ["ethereum-el-cl-engine-authority-boundary"],
         sectionId: "black-box",
       },
       {
         level: "basic",
-        question: "VALID·INVALID·SYNCING·ACCEPTED를 비교하세요.",
+        question: "VALID, INVALID, SYNCING, ACCEPTED가 뜻하는 상태를 비교하라.",
         answerChecklist: [
-          "validated",
-          "invalid transition",
-          "missing data",
-          "not fully validated",
-          "typed retry",
+          "유효성 확인 완료",
+          "잘못된 상태 변화",
+          "자료 부족",
+          "접수 뒤 전체 검증은 미완료",
+          "상태에 따른 재시도",
         ],
         requiredConcepts: ["ethereum-engine-payload-status-lifecycle"],
         sectionId: "payload-state",
       },
       {
         level: "basic",
-        question: "유효한 블록 후보와 head·safe·finalized의 차이를 설명하세요.",
+        question: "유효한 후보와 head·safe·finalized가 가리키는 기록이 어떻게 다른지 설명하라.",
         answerChecklist: [
-          "candidate valid",
-          "current choice",
-          "safer checkpoint",
-          "final checkpoint",
+          "유효한 후보",
+          "현재 선택",
+          "더 안전한 지점",
+          "최종 확정 지점",
         ],
         requiredConcepts: ["ethereum-execution-node-canonical-state-boundary"],
         sectionId: "payload-state",
@@ -165436,12 +165436,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "합의 저장소와 실행 저장소가 각각 기억하는 상태를 구분하세요.",
+          "합의 저장소와 실행 저장소에 각각 무엇이 남는지 구분하라.",
         answerChecklist: [
           "합의 저장소",
           "head/safe/finalized",
           "실행 저장소",
-          "잔액·코드·실행 결과",
+          "잔액과 코드, 실행 결과",
         ],
         requiredConcepts: ["ethereum-execution-node-canonical-state-boundary"],
         sectionId: "parts",
@@ -165449,12 +165449,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Engine API의 버전과 구현 분기를 더 확인하려면 어느 상세 경로로 이동해야 하나요?",
+          "Engine API 버전과 구현별 처리 경로를 확인하려면 어떤 글을 읽어야 할까?",
         answerChecklist: [
           "Prysm Engine API",
           "Reth RPC 경계",
           "Reth 동기화",
-          "가지 선택·최종성",
+          "가지 선택과 최종성",
         ],
         requiredConcepts: ["ethereum-engine-payload-status-lifecycle"],
         sectionId: "deeper",
@@ -165462,13 +165462,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "부모 블록 상태가 없는 후보를 보관하고 재시도하는 절차와 자원 한도를 설계하세요.",
+          "부모 상태가 없는 후보를 보관하고 다시 검증하는 절차와 자원 한도를 정하라.",
         answerChecklist: [
-          "do not mark invalid",
-          "fetch ancestor/state",
-          "retry key",
-          "timeout/resource bound",
-          "eventual verdict",
+          "무효로 기록하지 않음",
+          "조상 블록과 상태 확보",
+          "재시도 식별자",
+          "시간과 자원 한도",
+          "최종 실행 판정",
         ],
         requiredConcepts: ["ethereum-engine-payload-status-lifecycle"],
         sectionId: "why-parts",
@@ -165476,13 +165476,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "경쟁하는 두 후보가 모두 VALID일 때 EL과 CL의 판단을 구분하는 검수 사례를 설계하세요.",
+          "두 후보가 모두 VALID일 때 EL과 CL이 각각 무엇을 판단하는지 확인할 사례를 만들라.",
         answerChecklist: [
-          "both executable",
-          "CL fork choice",
-          "one canonical head",
-          "noncanonical state",
-          "no EL preference",
+          "둘 다 실행 가능",
+          "CL의 가지 선택",
+          "현재 따르는 끝 블록은 하나",
+          "선택되지 않은 가지의 상태",
+          "EL이 임의로 선택하지 않음",
         ],
         requiredConcepts: [
           "ethereum-el-cl-engine-authority-boundary",
@@ -165493,12 +165493,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 후보가 다시 들어왔을 때 현재 처리 상태를 판단하려면 어떤 증거를 비교해야 하나요?",
+          "같은 후보를 다시 받은 뒤 처리 상태를 알려면 어떤 기록을 대조해야 할까?",
         answerChecklist: [
           "후보 식별자",
           "실행 판정과 상태 루트",
           "현재 기록 선택",
-          "구현별 재수신 경로",
+          "구현에 따른 재수신 처리",
           "실제 재시작 시험",
         ],
         requiredConcepts: ["ethereum-node-engine-reorg-release-gate"],
@@ -165507,11 +165507,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "규격이 증명하는 사실과 Reth 고정 소스가 증명하는 사실을 구분하세요.",
+          "호출 규격과 특정 버전의 Reth 코드에서 각각 확인할 수 있는 사실을 구분하라.",
         answerChecklist: [
-          "Engine API 호출 계약",
-          "버전별 상태·스키마",
-          "Reth 구현 모듈·분기",
+          "Engine API 호출 규칙",
+          "버전별 상태와 메시지 형식",
+          "Reth의 모듈과 처리 조건",
           "실제 장애 시험은 별도",
         ],
         requiredConcepts: ["ethereum-node-engine-reorg-release-gate"],
@@ -165523,29 +165523,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Ethereum execution-apis · v1.0.0-beta.7",
         href: "https://github.com/ethereum/execution-apis/tree/5aebdfdd45cadeb723be4bd45b4611b71c8b1c85",
         problem:
-          "PoS consensus client와 execution client가 payload와 fork-choice state를 호환되게 교환해야 합니다.",
+          "지분 증명(PoS)의 합의 클라이언트와 실행 클라이언트는 블록의 실행 내용과 가지 선택 상태를 서로 이해할 수 있는 형식으로 주고받아야 한다.",
         contribution:
-          "Engine methods, versioned schemas, payload statuses와 error contract를 정의합니다.",
+          "Engine의 호출 방법과 버전별 메시지 형식, 실행 상태와 오류 응답 규칙을 정의한다.",
         assumptions:
-          "Commit 5aebdfd와 exact fork method version·JWT transport를 고정합니다.",
-        evidenceScope: "해당 snapshot의 Engine API wire contract에 한정합니다.",
+          "커밋 5aebdfd와 해당 포크의 정확한 호출 버전, JWT를 쓰는 전송 방식을 기준으로 삼는다.",
+        evidenceScope: "해당 버전의 Engine API에서 실제로 주고받는 메시지 규칙을 확인한다.",
         notClaim:
-          "특정 client 내부 구조, consensus finality나 endpoint 운영 보안을 자동 보장하지 않습니다.",
+          "특정 클라이언트의 내부 구조를 정하거나 합의의 최종성, 접속 지점의 운영 보안을 보장하지 않는다.",
         sectionId: "paper-engine-api",
       },
       {
         title: "Reth v2.2.0 · execution-client source",
         href: "https://github.com/paradigmxyz/reth/tree/88505c7fcbfdebfd3b56d88c86b62e950043c6c4",
         problem:
-          "Execution node의 network·pool·EVM·canonical state·storage·Engine API를 runtime으로 조립해야 합니다.",
+          "실행 노드에서는 네트워크와 거래 대기열, EVM, 현재 따르는 상태, 저장소와 Engine API를 연결해 실행해야 한다.",
         contribution:
-          "Rust execution client의 concrete crates, builder와 Engine integration을 제공합니다.",
+          "Rust로 구현한 실행 클라이언트의 크레이트와 빌더, Engine 연동 방식을 보여 준다.",
         assumptions:
-          "Reth v2.2.0 commit 88505c7, features·chain spec·schema를 고정합니다.",
+          "Reth v2.2.0의 커밋 88505c7과 활성 기능, 체인 규격과 자료 형식을 기준으로 삼는다.",
         evidenceScope:
-          "Pinned source의 implementation boundary 확인에 한정합니다.",
+          "해당 버전에서 각 모듈이 담당하는 일을 코드로 확인하는 데 한정한다.",
         notClaim:
-          "Reth module layout이 Ethereum protocol 자체이거나 모든 client가 같은 구조라는 뜻은 아닙니다.",
+          "Reth의 모듈 구성은 이더리움 프로토콜 자체와 구별한다. 모든 클라이언트가 같은 구성을 쓰지는 않는다.",
         sectionId: "paper-reth-node",
       },
     ],

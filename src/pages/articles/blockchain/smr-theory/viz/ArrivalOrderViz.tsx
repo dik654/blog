@@ -16,9 +16,9 @@ const ORDERS: readonly (readonly [readonly Msg[], readonly Msg[]])[] = [
 ];
 
 const SCENES = [
-  { label: "도착 순서가 다릅니다", summary: "replica 1: A,B · replica 2: B,A", note: "같은 두 message가 network를 거쳐 replica마다 다른 순서로 receive buffer에 들어왔습니다. 아직 아무것도 deliver되지 않았습니다." },
-  { label: "도착한 순서대로 apply하면", summary: "중간 잔액 13 vs 9", note: "A의 결과로 replica 1은 13, replica 2는 12를 돌려줍니다. 마지막 잔액은 둘 다 12여도 중간 상태와 client reply가 갈립니다." },
-  { label: "정해진 delivery 순서로 apply하면", summary: "두 replica 모두 10 → 13 → 12", note: "Protocol이 A 다음 B로 정했다고 둡니다(가정). 도착 순서와 상관없이 두 replica가 같은 순서로 deliver하므로 중간 상태와 reply도 같습니다." },
+  { label: "같은 두 메시지가 다른 순서로 도착한다", summary: "replica 1: A,B · replica 2: B,A", note: "같은 두 메시지가 네트워크를 거쳐 복제본의 수신 버퍼에 서로 다른 차례로 들어왔다. 아직 상태 머신에 전달한 메시지는 없다." },
+  { label: "도착한 순서대로 적용하면", summary: "중간 잔액 13 vs 9", note: "A의 실행 결과로 복제본 1은 13을, 복제본 2는 12를 돌려준다. 마지막 잔액은 둘 다 12여도 중간 상태와 클라이언트가 받은 응답이 다르다." },
+  { label: "정해진 순서로 전달해 적용하면", summary: "두 replica 모두 10 → 13 → 12", note: "프로토콜이 A 다음 B로 정했다고 하자(가정). 먼저 도착한 메시지가 달라도 두 복제본이 같은 순서로 전달하므로 중간 상태와 응답이 같다." },
 ] as const;
 
 function steps(order: readonly Msg[]) {
@@ -36,8 +36,8 @@ export default function ArrivalOrderViz() {
   return (
     <SceneShell
       eyebrow="도착 vs delivery"
-      title="도착한 순서대로 실행하면 replica가 갈리고, 정해진 순서로 실행하면 맞습니다"
-      description="A=deposit 3, B=withdraw 1, 시작 잔액 10은 그림을 위한 가정입니다. Deliver는 protocol이 순서를 확정해 state machine에 넘기는 일입니다."
+      title="같은 차례로 전달해야 중간 잔액도 같다"
+      description="A=deposit 3, B=withdraw 1, 시작 잔액 10은 그림을 위해 가정했다. 전달(deliver)은 프로토콜이 순서를 확정해 상태 머신에 넘기는 일이다."
       ariaLabel="두 replica의 message 도착 순서와 delivery 순서에 따른 잔액 비교"
       scenes={SCENES}
       render={(active) => (

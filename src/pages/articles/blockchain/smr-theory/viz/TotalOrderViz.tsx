@@ -4,15 +4,15 @@ export default function TotalOrderViz() {
   return (
     <DistributedFrame
       eyebrow="DELIVERY CONTRACT"
-      title="Total-order broadcast는 같은 message를 같은 순서로 deliver하게 한다"
-      description="Network arrival order가 달라도 agreement·total order·integrity와 조건부 validity를 만족하는 delivery history를 만듭니다."
-      note="Broadcast와 delivery는 다릅니다. Receive buffer에 도착한 message는 아직 protocol이 정한 log order로 deliver·commit된 것이 아닙니다."
+      title="전체 순서 방송은 같은 메시지를 같은 차례로 전달한다"
+      description="네트워크로 메시지가 도착한 순서가 달라도 일치와 전체 순서, 무결성과 조건부 유효성을 만족하도록 전달 순서를 정한다."
+      note="방송한 메시지가 수신 버퍼에 도착했다. 프로토콜에서 정한 로그 순서대로 전달하거나 확정한 단계에 이른 것은 아니다."
     >
       <Ledger columns={4} items={[
-        { label: "AGREE", title: "Agreement", body: "한 correct process가 deliver하면 correct process들이 결국 deliver합니다." },
-        { label: "ORDER", title: "Total order", body: "둘을 deliver한 correct process는 모두 같은 상대 순서를 봅니다." },
-        { label: "INTEGRITY", title: "Integrity", body: "Message를 중복 deliver하거나 없던 message를 만들지 않습니다." },
-        { label: "VALID", title: "Validity", body: "Correct sender의 broadcast는 명시한 조건에서 결국 deliver됩니다." },
+        { label: "AGREE", title: "Agreement", body: "정상 프로세스 하나가 전달하면 다른 정상 프로세스도 결국 전달한다." },
+        { label: "ORDER", title: "Total order", body: "두 메시지를 모두 전달한 정상 프로세스에서는 두 메시지의 앞뒤 순서가 같다." },
+        { label: "INTEGRITY", title: "Integrity", body: "같은 메시지를 두 번 전달하거나 없던 메시지를 만들지 않는다." },
+        { label: "VALID", title: "Validity", body: "정상 발신자가 방송한 메시지는 명시한 조건에서 결국 전달된다." },
       ]} />
     </DistributedFrame>
   );

@@ -4,15 +4,15 @@ export default function LogReplicationViz() {
   return (
     <DistributedFrame
       eyebrow="RAFT PATH"
-      title="Append와 commit, apply는 서로 다른 상태다"
-      description="Leader가 entry를 local log에 썼다는 사실만으로 client success를 반환하지 않고 current term의 entry가 quorum에 복제된 뒤 commit index를 전진합니다."
-      note="Follower disk write·network ACK·leader commit·state-machine apply의 crash cut을 따로 주입해야 recovery와 응답 경계를 검증할 수 있습니다."
+      title="추가와 확정, 적용은 서로 다른 단계다"
+      description="리더는 자기 로그에 항목을 적었다는 이유만으로 클라이언트에 성공을 알리지 않는다. 현재 임기의 항목을 정족수만큼 복제한 다음에 확정한 로그 번호를 앞으로 옮긴다."
+      note="팔로어가 디스크에 쓸 때, 네트워크로 ACK를 보낼 때, 리더가 확정할 때, 상태 머신이 적용할 때를 나눠 중단을 시험한다. 그래야 복구할 수 있는 범위와 응답할 수 있는 시점을 확인할 수 있다."
     >
       <Flow steps={[
-        { label: "01", title: "Append", body: "Leader가 term·index·command entry를 local durable log에 기록합니다." },
-        { label: "02", title: "Replicate", body: "Follower가 prevLogTerm·prevLogIndex를 확인하고 append ACK를 보냅니다." },
-        { label: "03", title: "Commit", body: "Current-term entry가 majority에 있으면 leader commit index를 전진합니다." },
-        { label: "04", title: "Apply", body: "각 replica가 committed prefix를 순서대로 state machine에 반영합니다." },
+        { label: "01", title: "Append", body: "리더가 임기와 번호, 명령을 자기 로그에 남겨 복구할 수 있게 한다." },
+        { label: "02", title: "Replicate", body: "팔로어는 직전 항목의 임기(prevLogTerm)와 번호(prevLogIndex)를 확인하고 추가했다는 응답(ACK)을 보낸다." },
+        { label: "03", title: "Commit", body: "과반에 현재 임기의 항목이 있으면 리더는 확정한 로그 번호를 앞으로 옮긴다." },
+        { label: "04", title: "Apply", body: "각 복제본은 확정된 로그 앞부분부터 차례대로 상태 머신에 반영한다." },
       ]} />
     </DistributedFrame>
   );

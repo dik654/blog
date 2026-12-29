@@ -27,24 +27,24 @@ const AXIS_Y = 170;
 
 const SCENES = [
   {
-    label: "Timeout 3개의 qchigh",
+    label: "시간 초과 메시지 3개의 qchigh",
     summary: "QC18 · QC20 · QC19 (가정)",
-    note: "Round 21의 주 노드가 멈춰 R0·R1·R2가 timeout을 보냅니다(가정). 각 timeout에는 그 복제본이 본 가장 높은 QC, 즉 qchigh가 들어 있고, 세 값은 서로 다를 수 있습니다. 같은 round의 timeout 3개(n=4, f=1의 2f+1)가 모인 묶음이 TC입니다.",
+    note: "21라운드의 주 노드가 멈춰 R0·R1·R2가 시간 초과를 알렸다고 하자. 메시지마다 자신이 본 가장 높은 QC인 qchigh를 담으므로 세 값은 서로 다를 수 있다. 같은 라운드에서 보낸 메시지 3개(n=4, f=1일 때 2f+1)를 묶으면 TC가 된다.",
   },
   {
-    label: "가장 높은 QC가 바닥선",
+    label: "가장 높은 QC가 하한",
     summary: `max = QC${FLOOR}`,
-    note: `세 qchigh 중 가장 높은 QC${FLOOR}에 선을 긋습니다. 다음 주 노드의 제안은 이 선보다 왼쪽(낮은 round)의 QC를 부모로 삼을 수 없습니다. TC는 블록을 커밋하는 증거가 아니라 이 선을 정하는 증거입니다.`,
+    note: `세 qchigh 중 가장 높은 QC${FLOOR}에 선을 그었다. 다음 주 노드는 선 왼쪽의 낮은 라운드에 해당하는 QC를 부모의 근거로 쓸 수 없다. TC는 이 선을 정할 뿐 블록을 확정하지 않는다.`,
   },
   {
     label: "낮은 QC를 고르면 거부",
     summary: "QC18 ✗ · QC20 ✓",
-    note: "주 노드가 TC 안의 낮은 QC18을 골라 B22를 내면 복제본은 투표하지 않습니다. 본문 말대로 임의의 낮은 QC를 고르게 두면 안전 규칙을 잃기 때문입니다. QC20을 잇는 B22만 투표 조건을 통과합니다.",
+    note: "주 노드가 TC에서 더 낮은 QC18을 골라 B22를 내면 복제본은 투표하지 않는다. 주 노드가 임의로 낮은 QC를 택하면 안전 규칙이 깨지기 때문이다. 그림에서는 QC20을 잇는 B22만 투표 조건에 맞는다.",
   },
   {
-    label: "그 대가: 제안 크기",
+    label: "장애 뒤 제안의 크기",
     summary: `정상 ${N} · 장애 뒤 ${TC_SIZE}×${N}=${TC_SIZE * N}`,
-    note: `정상 round 제안에는 QC 하나가 붙어 4곳에 가면 QC 사본 4개입니다. 장애 뒤 제안에는 TC 전체, 곧 timeout ${TC_SIZE}개가 붙어 4곳에 가면 ${TC_SIZE * N}개입니다. TC 속 timeout 수 2f+1도 n과 함께 늘므로 제안 하나는 O(n), 모두에게 보내면 O(n²)이 됩니다.`,
+    note: `정상 라운드에는 QC 하나를 붙인 제안을 4곳에 보내니 사본이 4개다. 장애 뒤에는 시간 초과 메시지 ${TC_SIZE}개를 담은 TC 전체를 4곳에 보내므로 모두 ${TC_SIZE * N}개가 간다. 메시지 수 2f+1도 n과 함께 늘어나 제안 하나의 크기는 O(n), 전부 보낸 양은 O(n²)이 된다.`,
   },
 ] as const;
 
@@ -68,7 +68,7 @@ function SizeScene() {
   const cell = 16;
   return (
     <g>
-      <text x={90} y={18} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0f172a">정상 round 제안</text>
+      <text x={90} y={18} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0f172a">정상 라운드 제안</text>
       <text x={272} y={18} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0f172a">장애 뒤 제안</text>
       {rows.map((row) => {
         const y = 30 + row * 28;
@@ -102,9 +102,9 @@ export default function TimeoutFloorViz() {
   return (
     <SceneShell
       eyebrow="TC · n=4, f=1"
-      title="TC 안의 가장 높은 QC가 다음 제안의 바닥선입니다"
-      description="가로축은 QC가 인증한 블록의 round입니다. 점 하나가 한 복제본이 timeout에 담아 보낸 qchigh입니다."
-      note="세 복제본의 qchigh 값과 round 21·22 번호는 설명용 가정입니다."
+      title="TC에 든 가장 높은 QC가 다음 제안의 하한이 된다"
+      description="가로축은 QC가 인증한 블록의 라운드다. 점 하나는 한 복제본이 시간 초과 메시지에 담은 qchigh를 나타낸다."
+      note="복제본 셋의 qchigh 값과 21·22라는 라운드 번호는 설명을 위해 가정했다."
       ariaLabel="TC에 담긴 qchigh 중 최댓값이 다음 제안의 하한이 되는 과정과 장애 뒤 제안 크기"
       scenes={SCENES}
       render={(active) => {

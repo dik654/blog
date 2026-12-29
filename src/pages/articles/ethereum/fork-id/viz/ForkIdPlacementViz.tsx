@@ -36,7 +36,7 @@ const SCENES = [
     remote: "아직 비교 전",
     verdict: "—",
     accept: null,
-    note: "Schedule이 [5, 10]이면 genesis에서 각 fork 경계까지 CRC32를 이어 계산한 값은 G, H₅, H₁₀ 세 개입니다. Head 12인 로컬의 현재 값은 H₁₀이고 남은 fork가 없어 next는 0입니다. 다음 장면부터 원격 hash가 이 값과 다를 때를 봅니다.",
+    note: "일정이 [5, 10]이면 첫 블록부터 각 지점까지 CRC32를 계산해 G, H₅, H₁₀ 세 값을 얻는다. 높이 12에서는 H₁₀을 쓰고, 남은 변경이 없으므로 next는 0이다. 이제 상대가 다른 값을 보낸 경우를 보자.",
   },
   {
     label: "원격이 과거 칸에 있음",
@@ -48,7 +48,7 @@ const SCENES = [
     remote: "(H₅, 10)",
     verdict: "원격 동기화 중",
     accept: true,
-    note: "원격 hash H₅는 로컬이 head 5~9에서 광고하던 과거 값이고, 원격 next 10은 그 칸 바로 다음 로컬 fork와 같습니다. 원격이 아직 fork 10에 도달하지 않은 동기화 중 노드로 설명되므로 받아들입니다.",
+    note: "상대가 보낸 H₅는 내 노드가 높이 5~9에서 쓰던 값이다. 상대가 알린 다음 번호 10도 당시의 다음 변경 지점과 같다. 아직 10에 이르지 않은 상대가 동기화 중이라고 보고 연결을 받아들인다.",
   },
   {
     label: "과거 칸이지만 next가 다름",
@@ -60,7 +60,7 @@ const SCENES = [
     remote: "(H₅, 7)",
     verdict: "설명 불가",
     accept: false,
-    note: "H₅는 로컬의 과거 값이지만 그 칸 다음 로컬 fork는 10인데 원격은 7을 알립니다(7은 가정한 값). Head 12 뒤에 적용할 알려진 fork도 없어 로컬 schedule의 어느 위치로도 이 tuple을 설명할 수 없으므로 거절합니다.",
+    note: "H₅ 다음에 오는 내 변경 지점은 10이다. 상대가 7을 알렸다고 가정하자. 7은 내 일정에 없고 높이 12 다음에 예정된 변경도 없다. 두 값에 맞는 위치를 찾을 수 없어 연결을 거절한다.",
   },
   {
     label: "원격이 미래 칸에 있음",
@@ -72,7 +72,7 @@ const SCENES = [
     remote: "(H₁₀, 0)",
     verdict: "로컬 동기화 중",
     accept: true,
-    note: "이번에는 로컬이 head 9라 현재 값이 H₅입니다. 로컬이 알고 있는 future fork 10을 적용하면 H₁₀이 나오고 원격 값과 같습니다. 로컬이 뒤처진 상태로 설명되므로 받아들입니다.",
+    note: "이번에는 내 높이가 9라 현재 값은 H₅다. 예정된 10을 반영하면 상대와 같은 H₁₀이 나온다. 내 쪽이 뒤처졌다고 보고 연결을 받아들인다.",
   },
   {
     label: "어느 칸에도 없음",
@@ -82,9 +82,9 @@ const SCENES = [
     remoteNext: 0,
     local: "(H₁₀, 0)",
     remote: "(X, 0)",
-    verdict: "호환되지 않는 configuration",
+    verdict: "설정 불일치",
     accept: false,
-    note: "X는 G·H₅·H₁₀ 어느 것과도 다른 값입니다(가정). 예를 들어 genesis가 다르면 첫 값 G부터 달라집니다. 과거 칸에도 없고 head 12 뒤에 적용할 알려진 fork도 없으므로 거절합니다.",
+    note: "X가 G, H₅, H₁₀ 모두와 다르다고 가정한다. 첫 블록이 다르면 처음부터 G와 다른 값이 나올 수 있다. 과거에 썼던 값 중에도 X가 없고 높이 12 이후의 변경 계획도 없어 연결을 거절한다.",
   },
 ] as const;
 
@@ -97,7 +97,7 @@ function Card({ title, value, tone }: { title: string; value: string; tone?: "ac
         : "text-foreground";
   return (
     <div className="min-w-0 bg-background px-2 py-1.5 sm:px-3">
-      <div className="text-[10px] font-semibold text-muted-foreground sm:text-[11px]">{title}</div>
+      <div className="text-xs font-semibold text-muted-foreground sm:text-[11px]">{title}</div>
       <div className={`mt-1 break-keep font-mono text-xs font-bold leading-5 sm:text-sm ${color}`}>{value}</div>
     </div>
   );
@@ -106,10 +106,10 @@ function Card({ title, value, tone }: { title: string; value: string; tone?: "ac
 export default function ForkIdPlacementViz() {
   return (
     <SceneShell
-      eyebrow="Hash가 다를 때"
-      title="원격 hash를 로컬 이력의 어느 칸에 놓을 수 있는지 봅니다"
-      description="가로줄은 block 높이이고, 칸 하나는 그 높이 구간에서 로컬이 광고하는 FORK_HASH입니다. G는 genesis만 넣은 CRC32, H₅와 H₁₀은 fork 5와 10까지 누산한 값입니다. Schedule [5, 10]은 본문 예시이고, 원격 next 7과 값 X는 설명을 위해 가정했습니다."
-      ariaLabel="로컬 fork schedule 위에 원격 Fork ID를 놓아 받아들일지 거절할지 정하는 다섯 장면"
+      eyebrow="검사값이 다를 때"
+      title="상대의 값은 내 이력 중 어디에 놓일까?"
+      description="가로축은 블록 높이다. 각 구간에 내 노드가 알리는 FORK_HASH를 표시했다. G는 첫 블록의 해시만 넣은 CRC32이고 H₅와 H₁₀은 각각 5와 10까지 반영한 값이다. 일정 [5, 10]은 본문과 같다. 상대가 보낸 다음 번호 7과 X는 설명을 위해 가정했다."
+      ariaLabel="내 변경 일정 위에 원격 Fork ID를 놓아 받아들일지 거절할지 정하는 다섯 장면"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

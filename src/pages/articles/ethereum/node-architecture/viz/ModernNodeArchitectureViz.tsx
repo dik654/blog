@@ -62,8 +62,8 @@ type NodeMapScene = {
 const nodeMapScenes = [
   {
     label: "전체 지도",
-    question: "한 노드 안에서 누가 계산하고 누가 기록을 선택할까요?",
-    conclusion: "CL은 기록을 선택하고 EL은 거래를 계산합니다. 두 프로그램은 Engine API로만 판단을 주고받고 각자 상태를 저장합니다.",
+    question: "한 노드 안에서 누가 계산하고 누가 기록을 선택할까?",
+    conclusion: "CL은 기록을 선택하고 EL은 거래를 계산한다. 두 프로그램은 Engine API로 판정을 주고받고 각자 상태를 저장한다.",
     clCandidate: "후보 대기",
     clHead: "parent",
     elHead: "parent",
@@ -74,8 +74,8 @@ const nodeMapScenes = [
   },
   {
     label: "송금 접수",
-    question: "지갑이 보낸 송금은 어느 쪽으로 들어갈까요?",
-    conclusion: "송금은 JSON-RPC를 통해 EL에 들어오고 실행 P2P로 전파됩니다. 접수만으로 확정된 계정 잔액이 바뀌지는 않습니다.",
+    question: "지갑이 보낸 송금은 어느 쪽으로 들어갈까?",
+    conclusion: "송금은 JSON-RPC를 통해 EL에 들어오고 실행 P2P로 전파된다. 접수만으로 확정된 계정 잔액이 바뀌지는 않는다.",
     clCandidate: "후보 대기",
     clHead: "parent",
     elHead: "parent",
@@ -88,13 +88,13 @@ const nodeMapScenes = [
   },
   {
     label: "후보 수신",
-    question: "송금이 든 새 블록 후보는 어느 쪽으로 들어올까요?",
-    conclusion: "새 블록 후보는 합의 P2P를 통해 CL에 들어옵니다. CL은 후보와 투표를 받지만 거래 결과를 직접 계산하지 않습니다.",
+    question: "송금이 든 새 블록 후보는 어느 쪽으로 들어올까?",
+    conclusion: "새 블록 후보는 합의 P2P를 통해 CL에 들어온다. CL은 후보와 투표를 받지만 거래 결과를 직접 계산하지 않는다.",
     clCandidate: "새 후보 · 판정 전",
     clHead: "parent",
     elHead: "parent",
     elCandidate: "아직 없음",
-    laneRequest: "다음: 후보 실행 요청 →",
+    laneRequest: "후보 실행 요청 예정 →",
     laneResponse: "← 실행 판정",
     tokens: [
       { id: "candidate", label: "새 후보 · 송금 포함", mobileLabel: "새 후보", tone: "work", desktop: [[16, 5], [16, 38]], mobile: [[25, 4], [30, 23]] },
@@ -102,8 +102,8 @@ const nodeMapScenes = [
   },
   {
     label: "실행 계산",
-    question: "새 후보의 잔액 결과는 누가 확인할까요?",
-    conclusion: "CL이 새 후보를 EL로 보내면 EL은 부모 블록 상태에서 송금을 실행합니다. A는 89.999958 ETH, B는 10 ETH가 됩니다.",
+    question: "새 후보의 잔액 결과는 누가 확인할까?",
+    conclusion: "CL이 새 후보를 EL로 보내면 EL은 부모 블록 상태에서 송금을 실행한다. A는 89.999958 ETH, B는 10 ETH가 된다.",
     clCandidate: "새 후보 · 계산 요청",
     clHead: "parent",
     elHead: "parent",
@@ -117,8 +117,8 @@ const nodeMapScenes = [
   },
   {
     label: "실행 판정",
-    question: "VALID는 무엇이 끝났다는 뜻일까요?",
-    conclusion: "VALID는 EL이 새 후보의 실행 결과를 재현했다는 뜻입니다. 이때 CL과 EL의 head는 아직 부모 블록에 머뭅니다.",
+    question: "VALID는 무엇이 끝났다는 뜻일까?",
+    conclusion: "VALID는 EL이 새 후보의 실행 결과를 재현했다는 뜻이다. 이때 CL과 EL의 head는 아직 부모 블록에 머문다.",
     clCandidate: "새 후보 · VALID",
     clHead: "parent",
     elHead: "parent",
@@ -131,8 +131,8 @@ const nodeMapScenes = [
   },
   {
     label: "기록 선택",
-    question: "계산이 맞는 후보 가운데 어느 기록을 따를지는 누가 정할까요?",
-    conclusion: "CL은 투표를 반영해 새 후보를 head로 바꾸고 EL에 선택 결과를 알립니다. safe와 finalized는 더 앞선 조상을 가리킬 수 있습니다.",
+    question: "계산이 맞는 후보 가운데 어느 기록을 따를지는 누가 정할까?",
+    conclusion: "CL은 투표를 반영해 새 후보를 head로 바꾸고 EL에 선택 결과를 알린다. safe와 finalized는 그보다 앞선 블록을 가리킬 수 있다.",
     clCandidate: "새 후보 · VALID · 투표 반영",
     clHead: "candidate",
     elHead: "candidate",
@@ -146,8 +146,8 @@ const nodeMapScenes = [
   },
   {
     label: "남은 상태",
-    question: "처리가 끝난 뒤 노드에는 어떤 두 상태가 남을까요?",
-    conclusion: "CL은 head·safe·finalized를 결정하고 EL은 전달받은 포인터와 새 후보의 실행 결과를 저장합니다. 잔액과 기록 선택은 서로 다른 API에서 조회합니다.",
+    question: "처리가 끝난 뒤 노드에는 어떤 두 상태가 남을까?",
+    conclusion: "CL은 head·safe·finalized를 결정하고 EL은 전달받은 포인터와 새 후보의 실행 결과를 저장한다. 잔액과 기록 선택은 서로 다른 API에서 조회한다.",
     clCandidate: "head 새 후보 · safe·finalized는 조상",
     clHead: "candidate",
     elHead: "candidate",
@@ -164,9 +164,9 @@ const nodeMapScenes = [
 const scenes = [
   {
     label: "전체 구조",
-    title: "두 프로그램은 판단을 나눠 맡고 호출 결과로 상태를 맞춥니다",
+    title: "두 프로그램은 판단을 나눠 맡고 호출 결과로 상태를 맞춘다",
     summary:
-      "합의 클라이언트는 어느 기록을 따를지 판단하고, 실행 클라이언트는 거래를 계산합니다. 저장소와 외부 API도 각 책임을 따라 나뉩니다.",
+      "합의 클라이언트는 어느 기록을 따를지 판단하고, 실행 클라이언트는 거래를 계산한다. 저장소와 외부 API도 각 책임을 따라 나뉜다.",
     status: "새 블록 후보를 처리하기 전",
     mobileStatus: "후보 처리 전",
     consensusInput: "후보·투표 입력 대기",
@@ -182,9 +182,9 @@ const scenes = [
   },
   {
     label: "후보 수신",
-    title: "네트워크에서 새 블록 후보가 들어옵니다",
+    title: "네트워크에서 새 블록 후보가 들어온다",
     summary:
-      "합의 클라이언트는 후보의 제안과 투표 정보를 받습니다. 거래 계산은 직접 하지 않고 실행 클라이언트에 새 후보의 실행 내용을 검증해 달라고 요청합니다.",
+      "합의 클라이언트는 후보의 제안과 투표 정보를 받는다. 거래 계산은 직접 하지 않고 실행 클라이언트에 새 후보의 실행 내용을 검증해 달라고 요청한다.",
     status: "새 후보 접수 · 실행 결과는 미정",
     mobileStatus: "후보 접수 · 미검증",
     consensusInput: "실행 블록을 담은 새 후보 수신",
@@ -200,9 +200,9 @@ const scenes = [
   },
   {
     label: "자료 부족",
-    title: "부모 블록이 없으면 틀렸다고 단정하지 않습니다",
+    title: "부모 블록이 없으면 틀렸다고 단정하지 않는다",
     summary:
-      "실행 클라이언트는 부모 블록 상태가 없어 잔액을 재현할 수 없습니다. SYNCING은 잘못된 후보가 아니라 아직 판단할 자료가 부족하다는 응답입니다.",
+      "실행 클라이언트는 부모 블록 상태가 없어 잔액을 재현할 수 없다. SYNCING은 잘못된 후보가 아니라 아직 판단할 자료가 부족하다는 응답이다.",
     status: "newPayload(후보) → SYNCING",
     mobileStatus: "SYNCING · 자료 대기",
     consensusInput: "추가 합의 입력 없음",
@@ -218,9 +218,9 @@ const scenes = [
   },
   {
     label: "검증 성공",
-    title: "부모 상태를 얻으면 같은 후보를 다시 계산합니다",
+    title: "부모 상태를 얻으면 같은 후보를 다시 계산한다",
     summary:
-      "A의 100 ETH에서 송금 10 ETH와 처리 비용 0.000042 ETH를 빼 89.999958 ETH를 재현합니다. VALID는 계산이 맞다는 뜻이지 현재 head라는 뜻은 아닙니다.",
+      "A의 100 ETH에서 송금 10 ETH와 처리 비용 0.000042 ETH를 빼 89.999958 ETH를 재현한다. VALID는 계산이 맞다는 뜻이지 현재 head라는 뜻은 아니다.",
     status: "VALID · latestValidHash=후보 블록 해시",
     mobileStatus: "VALID · 후보 해시",
     consensusInput: "추가 합의 입력 없음",
@@ -236,9 +236,9 @@ const scenes = [
   },
   {
     label: "가지 선택",
-    title: "계산이 맞는 후보 가운데 지금 따를 기록을 따로 고릅니다",
+    title: "계산이 맞는 후보 가운데 지금 따를 기록을 따로 고른다",
     summary:
-      "합의 클라이언트가 새 후보를 head로 고르면 head, safe, finalized의 블록 해시를 별도 값으로 전달합니다. 세 값은 같은 속도로 움직이지 않습니다.",
+      "합의 클라이언트가 새 후보를 head로 고르면 head, safe, finalized의 블록 해시를 별도 값으로 전달한다. 세 값은 같은 속도로 움직이지 않는다.",
     status: "forkchoiceUpdated · head / safe / finalized",
     mobileStatus: "head · safe · finalized",
     consensusInput: "새 후보 선택을 지지한 투표 수신",
@@ -254,10 +254,10 @@ const scenes = [
   },
   {
     label: "재수신",
-    title: "같은 후보가 다시 오면 저장 상태를 먼저 확인합니다",
+    title: "같은 후보가 다시 오면 저장 상태를 먼저 확인한다",
     summary:
-      "두 프로그램은 블록 식별자와 현재 저장 상태를 확인합니다. 실제 재실행·결과 재사용 방식은 구현과 요청 상태에 따라 달라지므로 이 지도에서는 단정하지 않습니다.",
-    status: "이미 본 후보 · 저장 상태 확인",
+      "두 프로그램은 블록 식별자와 현재 저장 상태를 확인한다. 실제 재실행·결과 재사용 방식은 구현과 요청 상태에 따라 달라지므로 이 지도에서는 단정하지 않는다.",
+    status: "앞에서 본 후보 · 저장 상태 확인",
     mobileStatus: "재수신 · 상태 확인",
     consensusInput: "같은 후보 재수신",
     executionInput: "같은 후보 재요청",
@@ -688,9 +688,9 @@ export function SystemBlackBoxViz() {
   return (
     <VizFrame documentFlow
       eyebrow="전체 아키텍처"
-      title="한 프로그램은 거래를 계산하고, 다른 프로그램은 기록을 고릅니다"
-      description="송금 결과를 계산하는 일과 여러 후보 가운데 따를 기록을 고르는 일을 나눠야 두 판단의 실패를 서로 구별할 수 있습니다."
-      note="네트워크 경계에서는 후보와 거래가 들어오고, 서비스 경계에서는 지갑과 검증자 도구가 결과를 읽습니다."
+      title="한 프로그램은 거래를 계산하고, 다른 프로그램은 기록을 고른다"
+      description="송금 결과를 계산하는 일과 여러 후보 가운데 따를 기록을 고르는 일을 나눠야 두 판단의 실패를 서로 구별할 수 있다."
+      note="네트워크 경계에서는 후보와 거래가 들어오고, 서비스 경계에서는 지갑과 검증자 도구가 결과를 읽는다."
       canvasClassName="p-3 sm:p-5"
       className="!h-auto !max-h-none [&_p]:!leading-6"
     >
@@ -707,7 +707,7 @@ export function NodeRequestTraceViz() {
   return (
     <VizFrame
       eyebrow="같은 지도에서 요청 추적"
-      title="송금이 새 블록 후보에 담겨 처리되는 과정을 따라갑니다"
+      title="송금이 새 블록 후보에 담겨 처리되는 과정을 따라간다"
       canvasClassName="p-3 sm:p-5"
       className="[&>figcaption]:!mb-3 [&_p]:!leading-6"
     >
@@ -751,7 +751,7 @@ function DesktopArchitecture({
           active={node("consensus")}
           motionOrder={order("consensus")}
           title="합의 클라이언트 · CL"
-          role="후보 순서와 합의 상태를 관리합니다."
+          role="후보 순서와 합의 상태를 관리한다."
           modules={["입력 검사", "상태 전환", "기록 선택"]}
         />
         <CompactNode id="consensus-store" active={node("consensus-store")} motionOrder={order("consensus-store")} eyebrow="합의 저장소" title={scene.consensusStore} />
@@ -770,7 +770,7 @@ function DesktopArchitecture({
           active={node("execution")}
           motionOrder={order("execution")}
           title="실행 클라이언트 · EL"
-          role="거래와 EVM 상태 전환이 맞는지 계산합니다."
+          role="거래와 EVM 상태 전환이 맞는지 계산한다."
           modules={["블록 검사", "EVM 실행", "계정 상태"]}
         />
         <CompactNode id="execution-store" active={node("execution-store")} motionOrder={order("execution-store")} eyebrow="실행 저장소" title={scene.executionStore} />
@@ -905,9 +905,9 @@ export function SystemSettledViz() {
   return (
     <VizFrame documentFlow
       eyebrow="전체 구조로 돌아오기"
-      title="선택의 근거와 적용된 실행 상태가 서로 다른 저장소에 남습니다"
-      description="합의 저장소는 head·safe·finalized를 결정한 후보와 투표를 보존합니다. 실행 저장소는 계산 결과와 함께 전달받아 적용한 포인터를 보존합니다. 재수신 처리 방식은 구현과 요청 상태에 따라 따로 확인해야 합니다."
-      note="VALID는 계산 결과이고 head·safe·finalized는 기록 선택 결과입니다. 두 상태는 같은 블록을 가리킬 때도 의미가 다릅니다."
+      title="선택의 근거와 적용된 실행 상태가 서로 다른 저장소에 남는다"
+      description="합의 저장소는 head·safe·finalized를 결정한 후보와 투표를 보존한다. 실행 저장소는 계산 결과와 함께 전달받아 적용한 포인터를 보존한다. 재수신 처리 방식은 구현과 요청 상태에 따라 따로 확인해야 한다."
+      note="VALID는 계산 결과이고 head·safe·finalized는 기록 선택 결과이다. 두 상태는 같은 블록을 가리킬 때도 의미가 다르다."
       canvasClassName="p-4 sm:p-6"
       className="!h-auto !max-h-none [&_p]:!leading-6"
     >
@@ -920,9 +920,9 @@ export function StateOwnershipViz() {
   return (
     <VizFrame
       eyebrow="저장소를 나누는 기준"
-      title="두 저장소는 같은 블록을 서로 다른 질문으로 기억합니다"
-      description="실행 저장소는 거래를 적용한 결과를, 합의 저장소는 어느 기록을 따르고 어디까지 확정했는지를 보관합니다."
-      note="한쪽 저장소만 보고는 노드의 현재 상태를 모두 설명할 수 없습니다."
+      title="같은 블록을 두 저장소에 어떻게 기록할까?"
+      description="실행 저장소는 거래를 적용한 결과를, 합의 저장소는 어느 기록을 따르고 어디까지 확정했는지를 보관한다."
+      note="한쪽 저장소만 보고는 노드의 현재 상태를 모두 설명할 수 없다."
       canvasClassName="p-4 sm:p-6"
     >
       <div className="relative grid gap-4 sm:grid-cols-[minmax(0,1fr)_7rem_minmax(0,1fr)] sm:items-stretch">
@@ -934,7 +934,7 @@ export function StateOwnershipViz() {
               <span key={item} className="whitespace-nowrap border border-border bg-muted/30 px-0.5 py-2 font-mono text-[9px] font-bold sm:text-[10px]">{item}</span>
             ))}
           </div>
-          <p className="mt-3 text-xs leading-5 text-muted-foreground">후보·투표·체크포인트를 이용해 현재 가지와 확정 지점을 남깁니다.</p>
+          <p className="mt-3 text-xs leading-5 text-muted-foreground">후보·투표·체크포인트를 이용해 현재 가지와 확정 지점을 남긴다.</p>
         </div>
         <div className="flex min-h-20 flex-col items-center justify-center text-center sm:min-h-0">
           <span className="text-[10px] font-semibold text-muted-foreground">Engine API</span>
@@ -950,7 +950,7 @@ export function StateOwnershipViz() {
               <span key={item} className="border border-border bg-muted/30 px-1 py-2 text-[10px] font-bold sm:text-xs">{item}</span>
             ))}
           </div>
-          <p className="mt-3 text-xs leading-5 text-muted-foreground">부모 상태에서 거래를 실행한 결과와 CL이 전달한 head·safe·finalized 포인터를 적용해 조회에 사용합니다.</p>
+          <p className="mt-3 text-xs leading-5 text-muted-foreground">부모 상태에서 거래를 실행한 결과와 CL이 전달한 head·safe·finalized 포인터를 적용해 조회에 쓴다.</p>
         </div>
       </div>
     </VizFrame>
@@ -961,19 +961,19 @@ const drilldownRegions = {
   consensusNetwork: {
     eyebrow: "다른 노드에서 후보·투표 수신",
     title: "합의 P2P",
-    question: "후보와 투표는 어떻게 들어올까요?",
+    question: "후보와 투표는 어떻게 들어올까?",
     links: [["합의 P2P", "/cs/blockchain/prysm-gossipsub"]],
   },
   executionNetwork: {
     eyebrow: "다른 노드에서 거래·블록 수신",
     title: "실행 P2P",
-    question: "거래와 실행 블록은 어떻게 들어올까요?",
+    question: "거래와 실행 블록은 어떻게 들어올까?",
     links: [["실행 P2P", "/cs/blockchain/reth-net"]],
   },
   consensus: {
     eyebrow: "기록 선택과 확정",
     title: "합의 클라이언트 · CL",
-    question: "유효한 후보 중 어느 기록을 따를까요?",
+    question: "유효한 후보 중 어느 기록을 따를까?",
     links: [
       ["가지 선택", "/cs/blockchain/prysm-forkchoice"],
       ["최종 확정", "/cs/blockchain/prysm-finality"],
@@ -983,7 +983,7 @@ const drilldownRegions = {
   engine: {
     eyebrow: "두 프로그램의 호출 계약",
     title: "Engine API",
-    question: "후보와 판정을 어떤 순서로 주고받을까요?",
+    question: "후보와 판정을 어떤 순서로 주고받을까?",
     links: [
       ["Prysm 호출", "/cs/blockchain/prysm-engine-api"],
       ["Reth 응답", "/cs/blockchain/reth-rpc"],
@@ -992,7 +992,7 @@ const drilldownRegions = {
   execution: {
     eyebrow: "자료 확보·계산·저장",
     title: "실행 클라이언트 · EL",
-    question: "거래 결과를 어떻게 계산하고 남길까요?",
+    question: "거래 결과를 어떻게 계산하고 남길까?",
     links: [
       ["자료 동기화", "/cs/blockchain/reth-sync"],
       ["블록 실행", "/cs/blockchain/reth-block-execution"],
@@ -1028,9 +1028,9 @@ export function ArchitectureLearningPathsViz() {
   return (
     <VizFrame documentFlow
       eyebrow="다음 글"
-      title="첫 지도에서 궁금한 영역을 고릅니다"
-      description="각 글은 새로운 구조를 다시 만들지 않습니다. 첫 지도와 같은 합의 P2P·CL·Engine API·EL·실행 P2P 좌표에서 한 영역만 확대합니다."
-      note="링크는 선택 사항입니다. 전체 구조만 필요하다면 앞 절의 정리에서 읽기를 마쳐도 됩니다."
+      title="노드의 어느 부분을 더 살펴볼까?"
+      description="처음 본 그림에서 합의 P2P, CL, Engine API, EL, 실행 P2P 중 하나를 고르면 그 부분을 다룬 글로 이어진다."
+      note="전체 구조를 파악했다면 앞 절에서 읽기를 마쳐도 된다."
       canvasClassName="p-4 sm:p-6"
       className="!h-auto !max-h-none [&_p]:!leading-5"
     >
@@ -1066,9 +1066,9 @@ export function PayloadStateViz() {
   return (
     <VizFrame
       eyebrow="상태를 읽는 법"
-      title="실행 판정과 기록 선택은 서로 다른 축입니다"
-      description="네 가지 응답은 실행 검증의 진행 상태를 말합니다. 현재 head와 최종 확정 지점은 CL이 별도로 관리합니다."
-      note="반환 가능한 상태는 Engine API 메서드와 버전마다 다릅니다. 아래는 각 상태를 같은 개념으로 합치지 않기 위한 읽기 지도입니다."
+      title="실행 결과와 선택한 블록을 나눠 읽는다"
+      description="네 가지 응답은 실행 검증의 진행 상태를 말한다. 현재 head와 최종 확정 지점은 CL이 별도로 관리한다."
+      note="반환 가능한 상태는 Engine API 메서드와 버전마다 다르다. 각 응답이 어느 단계까지 확인한 결과인지 비교해 보자."
       canvasClassName="p-4 sm:p-6"
     >
       <dl className="grid grid-cols-2 gap-2 sm:gap-3">
@@ -1109,9 +1109,9 @@ export function BalanceTransitionViz() {
   return (
     <VizFrame
       eyebrow="같은 후보로 계산하기"
-      title="새 후보는 직전 잔액에서 송금액과 처리 비용을 한 번 뺍니다"
-      description="숫자를 먼저 고정하면 이후 SYNCING·VALID와 기록 선택이 모두 같은 후보를 가리키는지 확인할 수 있습니다."
-      note="금액은 설명용 가정입니다. 실제 거래 유형과 적용 규칙이 다르면 처리 비용도 달라집니다."
+      title="A의 직전 잔액에서 송금액과 처리 비용을 한 번 뺀다"
+      description="같은 숫자를 따라가며 SYNCING과 VALID 응답, 기록 선택이 모두 같은 후보를 가리키는지 살펴보자."
+      note="금액은 설명용 가정이다. 실제 거래 유형과 적용 규칙이 다르면 처리 비용도 달라진다."
       canvasClassName="p-4 sm:p-6"
     >
       <div className="grid items-stretch gap-2 sm:grid-cols-[minmax(0,1fr)_8rem_minmax(0,1fr)] sm:gap-3">
@@ -1130,7 +1130,7 @@ export function BalanceTransitionViz() {
         <div className="border border-primary bg-primary/[0.055] p-3">
           <div className="text-[10px] font-semibold text-muted-foreground">새 후보의 계산 결과</div>
           <div className="mt-2 grid grid-cols-2 gap-2 text-center">
-            <div><span className="block text-[10px] text-muted-foreground">A</span><strong className="text-base">89.999958</strong></div>
+            <div><span className="block text-[10px] text-muted-foreground">A</span><strong className="text-[13px] sm:text-base">89.999958</strong></div>
             <div><span className="block text-[10px] text-muted-foreground">B</span><strong className="text-base">10</strong></div>
           </div>
         </div>
@@ -1149,9 +1149,9 @@ export function DecisionSeparationViz() {
   return (
     <VizFrame
       eyebrow="판정을 섞지 않기"
-      title="자료 부족, 계산 실패, 계산 성공을 먼저 나눕니다"
-      description="정상 경로에서는 CL이 VALID와 투표·가지 상태를 함께 보고 head·safe·finalized를 따로 정합니다. 동기화 중에는 실행 판정 전 낙관적 head가 보일 수 있습니다."
-      note="계산에 필요한 자료가 아직 없다는 사실을 INVALID로 저장하면, 나중에 부모 블록을 받아도 올바른 후보를 되살릴 수 없습니다."
+      title="자료 부족, 계산 실패, 계산 성공을 먼저 나눈다"
+      description="정상 경로에서는 CL이 VALID와 투표·가지 상태를 함께 보고 head·safe·finalized를 따로 정한다. 동기화 중에는 실행 판정 전 낙관적 head가 보일 수 있다."
+      note="자료가 없을 때 INVALID로 잘못 저장하면 부모 블록을 뒤늦게 받아도 올바른 후보를 버릴 수 있다."
       canvasClassName="p-4 sm:p-6"
     >
       <div className="grid grid-cols-3 gap-2">
