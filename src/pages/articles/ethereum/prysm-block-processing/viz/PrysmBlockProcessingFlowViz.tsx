@@ -5,14 +5,14 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["전체", "입력", "병렬 검증", "Consensus", "Operations", "Proof", "Engine", "등록"] as const;
 
 const NOTES = [
-  "Slot processing이 parent state를 이미 352까지 전진시켰다고 가정합니다. Prysm은 Fulu block 352를 consensus state transition, execution payload 판정, data availability의 세 경계로 검증한 뒤 fork-choice 후보로 등록합니다.",
-  "설명용 입력은 state.slot=352, latest header=351, proposer=17인 Fulu state와 같은 slot·parent·proposer를 가리키는 signed block입니다. 실제 chain block이나 측정 결과가 아닙니다.",
-  "Prysm v7.3.1의 validateExecutionAndConsensus는 consensus transition과 Engine API 호출을 errgroup으로 동시에 실행합니다. 두 경로가 모두 끝나야 다음 단계로 갑니다.",
-  "Consensus 경로는 header, withdrawals와 payload 문맥, RANDAO, Eth1 data, fork별 operations, sync aggregate를 순서대로 같은 working state에 적용합니다.",
-  "Fulu는 Electra operation 경로를 사용합니다. proposer slashing부터 attestation·deposit·exit·BLS change를 거쳐 execution requests를 deposit→withdrawal→consolidation 순으로 적용합니다.",
-  "모든 handler 뒤 계산한 full post-state root를 block.state_root와 비교하고, proposer·RANDAO·attestation·BLS-change signature batch를 검증합니다. 이어서 data availability도 별도로 확인합니다.",
-  "설명 장면에서는 Engine API가 SYNCING을 반환합니다. Payload를 INVALID라고 판정한 것이 아니라 아직 확정하지 못한 상태이므로 isValidPayload=false를 남기되 block 전체를 즉시 버리지는 않습니다.",
-  "Consensus와 data availability가 통과한 block은 fork-choice에 execution-optimistic 후보로 들어갑니다. 이후 VALID이면 optimistic 표시를 해제하고, INVALID이면 해당 block과 영향을 받은 후손을 제거합니다. 후보 등록은 head나 finality 확정이 아닙니다.",
+  "Slot processing이 parent state를 이미 352까지 전진시켰다고 가정한다. Prysm은 Fulu block 352를 consensus state transition, execution payload 판정, data availability라는 세 검사로 확인한 뒤 fork-choice 후보로 등록한다.",
+  "설명용 입력은 state.slot=352, latest header=351, proposer=17인 Fulu state, 그리고 같은 slot·parent·proposer를 가리키는 서명된 블록이다. 실제 chain의 블록도 측정 결과도 아니다.",
+  "Prysm v7.3.1의 validateExecutionAndConsensus는 consensus transition과 Engine API 호출을 errgroup으로 동시에 돌린다. 두 경로가 모두 끝나야 다음 단계로 넘어간다.",
+  "Consensus 경로에서는 header, withdrawals와 payload 문맥, RANDAO, Eth1 data, fork별 operations, sync aggregate가 차례로 같은 작업 중인 state에 적용된다.",
+  "Fulu는 Electra operation 경로를 쓴다. Proposer slashing에서 시작해 attestation·deposit·exit·BLS change를 거친 뒤, execution requests를 deposit→withdrawal→consolidation 순으로 적용한다.",
+  "모든 handler가 끝나면 계산한 full post-state root를 block.state_root와 비교하고 proposer·RANDAO·attestation·BLS-change signature batch를 검증한다. Data availability는 이어서 따로 확인한다.",
+  "이 예에서는 Engine API가 SYNCING을 돌려준다. Payload를 INVALID라고 한 것이 아니라 아직 정하지 못한 것이므로, isValidPayload=false를 남기되 블록 전체를 곧바로 버리지는 않는다.",
+  "Consensus와 data availability를 통과한 블록은 execution-optimistic 후보로 fork-choice에 들어간다. 나중에 VALID가 오면 optimistic 표시를 풀고, INVALID가 오면 그 블록과 영향을 받은 후손을 제거한다. 후보 등록은 head나 finality 확정이 아니다.",
 ] as const;
 
 const RECEIPTS = [
@@ -136,9 +136,9 @@ export default function PrysmBlockProcessingFlowViz() {
   return (
     <VizFrame
       eyebrow="개념 경로 · Fulu block 352"
-      title="같은 블록을 Consensus와 Execution이 나누어 검증합니다"
-      description="Parent state에서 post-state를 만들고, Engine 판정과 data availability를 합쳐 fork-choice 후보로 등록하는 경계를 추적합니다."
-      note="Slot·proposer 번호는 흐름을 설명하기 위한 예시입니다. 함수 순서와 SYNCING 처리 경계는 Prysm v7.3.1 source에서 확인했으며 지연 시간은 측정하지 않았습니다."
+      title="같은 블록을 consensus와 execution이 나누어 검증한다"
+      description="Parent state에서 post-state를 만들고 Engine 판정과 data availability를 합쳐 fork-choice 후보로 등록하기까지를 따라간다."
+      note="Slot·proposer 번호는 흐름을 설명하려는 예시다. 함수 순서와 SYNCING 처리 방식은 Prysm v7.3.1 소스에서 확인했고, 지연 시간은 측정하지 않았다."
       canvasClassName="px-2 py-2 sm:p-5"
       documentFlow
     >

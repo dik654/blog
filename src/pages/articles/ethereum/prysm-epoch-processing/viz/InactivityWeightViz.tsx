@@ -9,9 +9,9 @@ const PARTICIPATING = 60;
 const SCALE = 100;
 
 const SCENES = [
-  { label: "참여가 모자람", summary: "3×60=180 < 2×100=200", absent: 40, note: "정상 참여 60, 불참 40으로 둡니다(가정). 참여 막대 끝이 2/3 선에 닿지 못해 threshold를 만들지 못합니다." },
-  { label: "불참 weight가 줄어듦", summary: "3×60=180 < 2×95=190", absent: 35, note: "Finality가 지연되는 동안 timely target에 참여한 쪽은 score가 회복되고, 불참한 쪽은 추가 penalty를 받습니다. 불참 weight가 줄면 전체가 줄어 2/3 선이 왼쪽으로 옵니다. 한 번 결석했다고 즉시 퇴출하는 timer는 아닙니다." },
-  { label: "다시 threshold", summary: "3×60=180 = 2×90=180", absent: 30, note: "불참 weight가 30까지 줄면 참여 60이 전체 90의 2/3과 같아져 다시 threshold를 만듭니다. 줄어드는 폭과 걸리는 epoch 수는 설명용 가정이라 시간축을 그리지 않았습니다." },
+  { label: "참여가 모자람", summary: "3×60=180 < 2×100=200", absent: 40, note: "정상 참여 60, 불참 40으로 둔다(가정). 참여 막대 끝이 2/3 선에 닿지 못해 threshold를 만들지 못한다." },
+  { label: "불참 weight가 줄어듦", summary: "3×60=180 < 2×95=190", absent: 35, note: "Finality가 지연되는 동안 timely target에 참여한 쪽은 score가 회복되고 불참한 쪽은 추가 penalty를 받는다. 불참 weight가 줄면 전체가 줄어 2/3 선이 왼쪽으로 온다. 한 번 결석했다고 즉시 퇴출하는 timer는 아니다." },
+  { label: "다시 threshold", summary: "3×60=180 = 2×90=180", absent: 30, note: "불참 weight가 30까지 줄면 참여 60이 전체 90의 2/3과 같아져 다시 threshold를 만든다. 줄어드는 폭과 걸리는 epoch 수는 설명용 가정이라 시간축을 그리지 않았다." },
 ] as const;
 
 const W = 360;
@@ -26,8 +26,8 @@ export default function InactivityWeightViz() {
   return (
     <SceneShell
       eyebrow="Inactivity feedback"
-      title="불참 weight가 줄면 같은 참여가 다시 2/3이 됩니다"
-      description="막대 전체가 active weight(설명용 단위)입니다. 파란 칸은 timely target에 참여한 weight, 회색 칸은 참여하지 않은 weight, 세로선은 그때 전체의 2/3 위치입니다. 모든 숫자는 가정입니다."
+      title="불참 weight가 줄면 같은 참여가 다시 2/3이 된다"
+      description="막대 전체가 active weight(설명용 단위)다. 파란 칸은 timely target에 참여한 weight, 회색 칸은 참여하지 않은 weight이고 세로선은 그때 전체의 2/3 위치다. 모든 숫자는 가정이다."
       ariaLabel="불참 weight가 40에서 30으로 줄며 참여 60이 2/3 threshold에 다시 닿는 세 장면"
       scenes={SCENES}
       render={(active) => {

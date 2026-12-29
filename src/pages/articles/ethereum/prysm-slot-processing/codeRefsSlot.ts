@@ -9,7 +9,7 @@ export const slotCodeRefs: Record<string, CodeRef> = {
     lang: "go",
     code: transitionRaw,
     highlight: [19, 70],
-    desc: "현재 state root, zero-header backfill, header root와 Gloas availability를 순서대로 갱신합니다.",
+    desc: "현재 state root, zero-header backfill, header root와 Gloas availability를 순서대로 갱신한다.",
     annotations: [
       { lines: [24, 33], color: "sky", note: "현재 state root를 계산해 current slot의 ring index에 기록" },
       { lines: [35, 43], color: "emerald", note: "Latest header state root가 zero일 때만 previous state root로 backfill" },
@@ -22,7 +22,7 @@ export const slotCodeRefs: Record<string, CodeRef> = {
     lang: "go",
     code: transitionRaw,
     highlight: [142, 210],
-    desc: "Per-slot root 기록, epoch guard, slot 증가, fork upgrade를 target까지 반복합니다.",
+    desc: "Per-slot root 기록, epoch guard, slot 증가, fork upgrade를 target까지 반복한다.",
     annotations: [
       { lines: [151, 155], color: "sky", note: "현재 slot의 roots를 먼저 기록" },
       { lines: [157, 161], color: "emerald", note: "Wrapper가 epoch 경계일 때만 fork별 transition을 실행" },
@@ -36,7 +36,7 @@ export const slotCodeRefs: Record<string, CodeRef> = {
     lang: "go",
     code: skipSlotCacheRaw,
     highlight: [6, 123],
-    desc: "Start slot과 latest header root를 섞은 key, LRU 8, copy-on-read/write를 확인합니다.",
+    desc: "Start slot과 latest header root를 섞은 key, LRU 8, copy-on-read/write를 확인한다.",
     annotations: [
       { lines: [12, 25], color: "sky", note: "같은 slot의 서로 다른 fork가 같은 key를 쓰지 않도록 header root를 포함" },
       { lines: [29, 43], color: "emerald", note: "Process-local LRU 8과 in-progress map" },
@@ -50,7 +50,7 @@ export const slotCodeRefs: Record<string, CodeRef> = {
     lang: "go",
     code: skipSlotCacheTestRaw,
     highlight: [5, 155],
-    desc: "Cached transition parity와 같은 slot에서 갈라진 두 fork의 root 격리를 검사합니다.",
+    desc: "Cached transition parity와 같은 slot에서 갈라진 두 fork의 root 격리를 검사한다.",
     annotations: [
       { lines: [17, 31], color: "emerald", note: "빈 cache 경로와 cache 재사용 경로의 최종 state가 같아야 함" },
       { lines: [56, 94], color: "sky", note: "같은 slot이지만 root가 다른 두 starting fork 준비" },

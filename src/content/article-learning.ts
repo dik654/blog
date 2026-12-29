@@ -96870,46 +96870,46 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-block-processing": {
     entryLevel: true,
     entryNote:
-      "Slot 352까지 전진한 state와 같은 slot의 signed block 하나에서 시작합니다. Consensus·execution·data availability가 서로 다른 판정 경계라는 데서 출발합니다.",
+      "Slot 352까지 전진한 state와 같은 slot의 서명된 블록 하나에서 시작한다. Consensus·execution·data availability가 서로 다른 검사라는 것이 출발점이다.",
     coreIdea:
-      "Prysm block processing은 fork-specific consensus transition과 Engine payload 판정을 병렬로 실행하고 data availability를 확인한 뒤, 결과를 execution-optimistic 여부와 함께 fork-choice 후보로 넘기는 과정입니다.",
+      "Prysm block processing은 fork-specific consensus transition과 Engine payload 판정을 병렬로 실행하고 data availability를 확인한 뒤, 그 결과를 execution-optimistic 여부와 함께 fork-choice 후보로 넘기는 과정이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "beacon-block-pre-post-state-contract",
-        role: "Signed block을 deterministic state transition 입력으로 봅니다.",
+        role: "서명된 블록을 결정적인 state transition의 입력으로 본다.",
       },
       {
         id: "prysm-block-parallel-validation-boundary",
-        role: "Consensus transition과 Engine payload 판정의 소유자와 합류 지점을 구분합니다.",
+        role: "Consensus transition과 Engine payload 판정을 각각 누가 맡고 어디서 합류하는지 구분한다.",
       },
       {
         id: "beacon-block-processing-order",
-        role: "Fork별 handler dependency order를 보존합니다.",
+        role: "Fork별 handler의 의존 순서를 지킨다.",
       },
       {
         id: "beacon-block-header-randao-transition",
-        role: "Header identity와 epoch randomness contribution을 검증합니다.",
+        role: "Header가 가리키는 블록과 epoch 난수에 더하는 값을 검증한다.",
       },
       {
         id: "beacon-operation-bounded-sequence",
-        role: "Operation family별 권한·limit·state precondition을 구분합니다.",
+        role: "Operation 종류마다 다른 권한·한도·state 전제 조건을 구분한다.",
       },
       {
         id: "beacon-execution-payload-consistency",
-        role: "Consensus context와 Engine payload 판정을 연결합니다.",
+        role: "Consensus 문맥과 Engine payload 판정을 잇는다.",
       },
       {
         id: "beacon-block-state-root-postcondition",
-        role: "계산한 full root를 block의 commitment와 비교합니다.",
+        role: "계산한 full root를 블록의 commitment와 비교한다.",
       },
       {
         id: "prysm-block-optimistic-admission",
-        role: "SYNCING payload가 optimistic 후보가 되고 후속 VALID·INVALID로 수렴하는 과정을 설명합니다.",
+        role: "SYNCING payload가 optimistic 후보가 된 뒤 VALID·INVALID로 정리되는 과정을 설명한다.",
       },
       {
         id: "prysm-block-transition-release-gate",
-        role: "Invalid fixture와 root parity 뒤 성능을 비교합니다.",
+        role: "Invalid fixture와 root 일치를 먼저 확인한 뒤 성능을 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -96917,109 +96917,109 @@ export const ARTICLE_LEARNING: Readonly<
         id: "beacon-block-pre-post-state-contract",
         sectionId: "case",
         intuition:
-          "현재 장부와 block을 같은 규칙에 넣으면 모든 정상 client가 같은 다음 장부를 만들어야 합니다.",
+          "지금의 장부와 블록을 같은 규칙에 넣으면 모든 정상 client가 같은 다음 장부를 만들어야 한다.",
         workedExample:
-          "Slot 352 pre-state와 Fulu block 352를 transition에 넣어 post-state를 만들고 32-byte root를 비교합니다.",
+          "Slot 352 pre-state와 Fulu block 352를 transition에 넣어 post-state를 만들고 32-byte root를 비교한다.",
         boundary:
-          "Post-state 계산 성공이 current head나 finality를 뜻하지 않습니다.",
+          "Post-state 계산에 성공했다고 current head나 finality가 된 것은 아니다.",
       },
       {
         id: "prysm-block-parallel-validation-boundary",
         sectionId: "parallel-validation",
         intuition:
-          "Consensus client는 state transition과 execution client의 payload 판정을 동시에 시작하되 두 결과가 합류한 뒤에만 후보를 넘깁니다.",
+          "Consensus client는 state transition과 execution client의 payload 판정을 동시에 시작하되, 두 결과가 합류한 뒤에만 후보를 넘긴다.",
         workedExample:
-          "validateExecutionAndConsensus가 ExecuteStateTransition과 engine_newPayloadV4를 두 goroutine에서 실행하고 errgroup.Wait 뒤 결과를 반환합니다.",
+          "validateExecutionAndConsensus는 ExecuteStateTransition과 engine_newPayloadV4를 goroutine 두 개에서 실행하고 errgroup.Wait 뒤에 결과를 돌려준다.",
         boundary:
-          "판정 경로를 병렬화하는 것이 consensus handler mutation 순서를 바꾸는 것은 아닙니다.",
+          "판정 경로를 병렬로 돌린다고 consensus handler가 state를 바꾸는 순서까지 바뀌는 것은 아니다.",
       },
       {
         id: "beacon-block-processing-order",
         sectionId: "consensus-transition",
         intuition:
-          "앞 handler가 바꾼 state를 뒤 handler가 읽으므로 단계를 임의로 바꿀 수 없습니다.",
+          "앞 handler가 바꾼 state를 뒤 handler가 읽으므로 단계를 마음대로 바꿀 수 없다.",
         workedExample:
-          "Fulu는 header→withdrawals/payload→RANDAO→Eth1→operations→sync aggregate 순서를 사용합니다.",
+          "Fulu는 header→withdrawals/payload→RANDAO→Eth1→operations→sync aggregate 순서를 쓴다.",
         boundary:
-          "Phase 0 목록이나 현재 함수 수를 모든 fork의 영구 순서로 쓰지 않습니다.",
+          "Phase 0 목록이나 지금의 함수 개수를 모든 fork의 영구 순서로 삼지 않는다.",
       },
       {
         id: "beacon-block-header-randao-transition",
         sectionId: "consensus-transition",
         intuition:
-          "Block을 올바른 parent·slot·proposer에 묶고 proposer의 epoch randomness contribution을 더합니다.",
+          "블록을 올바른 parent·slot·proposer에 묶고 proposer가 내는 epoch 난수 기여분을 더한다.",
         workedExample:
-          "Header identity를 확인한 뒤 reveal hash를 32-byte previous mix와 XOR해 새 mix를 만듭니다.",
+          "Header가 가리키는 값을 확인한 뒤 reveal hash를 32-byte 이전 mix와 XOR해 새 mix를 만든다.",
         boundary:
-          "XOR contribution이 마지막 revealer의 skip 선택까지 제거하거나 unbiased randomness를 단독 보장하지 않습니다.",
+          "XOR로 더하는 값이 마지막 revealer가 건너뛰기를 고를 여지까지 없애거나, 혼자서 치우침 없는 난수를 보장하지는 않는다.",
       },
       {
         id: "beacon-operation-bounded-sequence",
         sectionId: "operations",
         intuition:
-          "Attestation·slashing·deposit·exit는 이름만 다른 같은 command가 아니라 권한과 한도가 다른 state transition입니다.",
+          "Attestation·slashing·deposit·exit는 이름만 다른 같은 명령이 아니라 권한과 한도가 서로 다른 state transition이다.",
         workedExample:
-          "Validator 7 slashing이 exit보다 먼저 status를 바꾸면 뒤 exit precondition도 새 state를 읽습니다.",
+          "Validator 7의 slashing이 exit보다 먼저 status를 바꾸면 뒤의 exit 전제 조건도 새 state를 읽는다.",
         boundary:
-          "검증을 병렬화해도 mutation commit order와 fork-specific list limit을 바꾸면 안 됩니다.",
+          "검증은 병렬로 해도 되지만 변경 반영 순서와 fork별 목록 한도는 바꾸면 안 된다.",
       },
       {
         id: "beacon-execution-payload-consistency",
         sectionId: "engine-status",
         intuition:
-          "CL이 볼 parent·time·randomness 문맥과 EL이 계산한 transaction validity를 같은 payload hash에 묶습니다.",
+          "CL이 보는 parent·시간·난수 문맥과 EL이 계산한 거래 유효성을 같은 payload hash에 묶는다.",
         workedExample:
-          "Parent·timestamp는 맞지만 EL이 SYNCING이면 isValidPayload=false를 남기고 optimistic 후보로 후속 판정을 기다립니다.",
+          "Parent·timestamp는 맞는데 EL이 SYNCING이면 isValidPayload=false를 남기고 optimistic 후보로 뒤의 판정을 기다린다.",
         boundary:
-          "Local consensus-field 성공과 Engine VALID는 서로를 대신하지 않습니다.",
+          "로컬 consensus 필드 검사의 성공과 Engine의 VALID는 서로를 대신하지 않는다.",
       },
       {
         id: "beacon-block-state-root-postcondition",
         sectionId: "proof",
         intuition:
-          "모든 handler 뒤 장부 전체의 fingerprint가 proposer가 약속한 fingerprint와 같아야 합니다.",
+          "모든 handler를 거친 장부 전체의 fingerprint가 proposer가 약속한 fingerprint와 같아야 한다.",
         workedExample:
-          "HTR(post-state)가 block.state_root와 한 bit라도 다르면 transition을 거절합니다.",
+          "HTR(post-state)가 block.state_root와 한 bit라도 다르면 transition을 거절한다.",
         boundary:
-          "Root parity가 BLS signature·data availability·execution validity를 대신하지 않습니다.",
+          "Root가 일치해도 BLS 서명·data availability·실행 유효성 검사를 대신하지 않는다.",
       },
       {
         id: "prysm-block-optimistic-admission",
         sectionId: "admission",
         intuition:
-          "Execution client가 아직 판단하지 못한 block도 consensus와 data availability를 통과하면 추적 가능한 후보로 보존합니다.",
+          "Execution client가 아직 판단하지 못한 블록도 consensus와 data availability를 통과하면 추적할 수 있는 후보로 남겨 둔다.",
         workedExample:
-          "SYNCING block은 optimistic node로 들어가고, 나중에 VALID이면 표시를 해제하며 INVALID이면 해당 suffix를 제거합니다.",
+          "SYNCING 블록은 optimistic node로 들어가고, 나중에 VALID면 표시를 풀고 INVALID면 해당 suffix를 제거한다.",
         boundary:
-          "후보 등록은 head 선택이나 finality가 아니며 network error를 SYNCING으로 바꾸지 않습니다.",
+          "후보 등록은 head 선택도 finality도 아니며, 네트워크 오류를 SYNCING으로 바꾸지 않는다.",
       },
       {
         id: "prysm-block-transition-release-gate",
         sectionId: "admission",
         intuition:
-          "빠른 candidate가 같은 block을 같은 이유로 accept/reject하고 같은 state를 만드는지 먼저 봅니다.",
+          "빨라진 후보 구현이 같은 블록을 같은 이유로 받거나 거절하고 같은 state를 만드는지부터 본다.",
         workedExample:
-          "Wrong parent, bad signature, unavailable data, all Engine statuses, root mismatch와 restart를 paired 실행합니다.",
+          "Wrong parent, bad signature, unavailable data, 모든 Engine status, root mismatch, 재시작을 짝지어 실행한다.",
         boundary:
-          "Happy-path throughput만으로 consensus correctness를 입증하지 않습니다.",
+          "정상 경로의 처리량만으로는 consensus가 올바르다는 것을 입증하지 못한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 input",
         relation:
-          "Fork-specific pre-state와 signed block identity를 고정합니다.",
+          "Fork별 pre-state와 서명된 블록이 무엇인지 고정한다.",
         concepts: ["beacon-block-pre-post-state-contract"],
       },
       {
         label: "02 split",
-        relation: "Consensus transition과 Engine 판정을 병렬로 시작합니다.",
+        relation: "Consensus transition과 Engine 판정을 병렬로 시작한다.",
         concepts: ["prysm-block-parallel-validation-boundary"],
       },
       {
         label: "03 transition",
         relation:
-          "Header·payload context·operations를 fork order로 적용합니다.",
+          "Header·payload 문맥·operations를 fork 순서대로 적용한다.",
         concepts: [
           "beacon-block-processing-order",
           "beacon-block-header-randao-transition",
@@ -97028,13 +97028,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 proof",
-        relation: "Full root·BLS batch·data availability를 각각 확인합니다.",
+        relation: "Full root·BLS batch·data availability를 각각 확인한다.",
         concepts: ["beacon-block-state-root-postcondition"],
       },
       {
         label: "05 execution",
         relation:
-          "Engine status를 payload identity와 optimistic 상태에 연결합니다.",
+          "Engine status를 payload의 식별값과 optimistic 상태에 연결한다.",
         concepts: [
           "prysm-engine-execution-handoff",
           "beacon-execution-payload-consistency",
@@ -97042,7 +97042,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "06 admission",
-        relation: "후보 등록 뒤 VALID·INVALID 수렴 경계를 남깁니다.",
+        relation: "후보 등록 뒤 VALID·INVALID로 정리되는 지점을 남긴다.",
         concepts: [
           "prysm-block-optimistic-admission",
           "prysm-block-transition-release-gate",
@@ -97053,7 +97053,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Pre-state S, block B와 fork transition T_f로 post-state와 state root 검사를 설명하세요.",
+          "Pre-state S, block B, fork transition T_f를 써서 post-state와 state root 검사를 설명해 보자.",
         answerChecklist: [
           "parent-aligned pre-state",
           "signed block",
@@ -97073,7 +97073,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Phase 0와 Fulu의 process_block 차이와 고정 목록을 재사용하면 안 되는 이유를 설명하세요.",
+          "Phase 0와 Fulu의 process_block은 어떻게 다르며, 고정 목록을 다시 쓰면 안 되는 까닭은 무엇인지 설명해 보자.",
         answerChecklist: [
           "Phase0 header/RANDAO/Eth1/operations",
           "Fulu withdrawals",
@@ -97090,7 +97090,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Block header의 slot·parent·proposer 검사와 RANDAO mix update receipt를 작성하세요.",
+          "Block header의 slot·parent·proposer 검사와 RANDAO mix 갱신 기록(receipt)을 작성해 보자.",
         answerChecklist: [
           "state slot",
           "newer header",
@@ -97108,7 +97108,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Slashing·attestation·deposit/request·exit operation의 주장과 검증 owner를 분류하세요.",
+          "Slashing·attestation·deposit/request·exit operation이 각각 무엇을 주장하고 누가 검증하는지 분류해 보자.",
         answerChecklist: [
           "conflicting evidence",
           "committee vote",
@@ -97125,7 +97125,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Execution payload의 consensus-local check와 EL-owned check를 구분하세요.",
+          "Execution payload에서 consensus가 직접 확인하는 것과 EL이 맡는 검사를 구분해 보자.",
         answerChecklist: [
           "parent hash",
           "timestamp",
@@ -97143,7 +97143,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Handler 중간 error와 마지막 state-root mismatch에서 candidate state를 어떻게 처리할지 설명하세요.",
+          "Handler 도중에 오류가 나거나 마지막에 state root가 어긋나면 후보 state를 어떻게 처리할지 설명해 보자.",
         answerChecklist: [
           "candidate isolation",
           "typed stage error",
@@ -97160,7 +97160,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Validator 7 slashing과 exit를 병렬 mutation해 결과가 달라지는 반례와 안전한 최적화를 설계하세요.",
+          "Validator 7의 slashing과 exit를 병렬로 반영하면 결과가 달라지는 반례를 들고, 안전한 최적화 방법을 설계해 보자.",
         answerChecklist: [
           "same validator",
           "slashing changes status/epochs",
@@ -97180,7 +97180,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "SYNCING→INVALID payload에서 optimistic post-state·fork-choice descendant·latestValidHash를 조정하세요.",
+          "SYNCING이던 payload가 INVALID가 되었을 때 optimistic post-state·fork-choice 후손·latestValidHash를 어떻게 조정할지 정해 보자.",
         answerChecklist: [
           "payload identity",
           "SYNCING incomplete",
@@ -97202,7 +97202,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Fork activation block에서 old handler order나 unknown future operation을 사용한 두 실패를 진단하세요.",
+          "Fork가 활성화되는 블록에서 옛 handler 순서를 쓴 경우와 알 수 없는 미래 operation을 쓴 경우, 두 실패를 진단해 보자.",
         answerChecklist: [
           "activation slot/epoch",
           "fork schema",
@@ -97223,7 +97223,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Header·RANDAO·operations·Engine·availability·root·restart를 포함한 paired block release matrix를 설계하세요.",
+          "Header·RANDAO·operations·Engine·availability·root·재시작을 모두 담아 블록 처리의 release 비교표를 짝지은 형태로 설계해 보자.",
         answerChecklist: [
           "pinned Prysm/spec/fork",
           "same pre-state/block",
@@ -97246,28 +97246,28 @@ export const ARTICLE_LEARNING: Readonly<
           "Ethereum consensus-specs v1.7.0-beta.4 @ aa16bb4c — block processing",
         href: "https://github.com/ethereum/consensus-specs/tree/aa16bb4c156184e9548a997d53efaf2a228a6304/specs",
         problem:
-          "Fork별 signed block이 같은 BeaconState post-state/root를 만들도록 executable transition 정의",
+          "Fork별 서명된 블록이 같은 BeaconState post-state와 root를 만들도록 실행 가능한 transition을 정의한다",
         contribution:
-          "Handler order·assertions·constants와 reference vectors 제공",
+          "Handler 순서·assertion·상수와 reference vector를 제공한다",
         assumptions:
           "Spec commit aa16bb4c, Fulu state, network preset과 arithmetic semantics 고정",
         evidenceScope: "Protocol block-transition correctness",
         notClaim:
-          "Prysm goroutine·cache·storage 또는 fork-choice head를 규정하지 않음",
+          "Prysm의 goroutine·cache·storage나 fork-choice head는 규정하지 않는다",
         sectionId: "evidence",
       },
       {
         title: "OffchainLabs Prysm v7.3.1 @ 96d418cd — block processing",
         href: "https://github.com/OffchainLabs/prysm/tree/96d418cd964b083e37519a9df274030a1beac7db/beacon-chain",
         problem:
-          "Executable spec가 Prysm state·Engine·availability·fork-choice seam에 구현되는 위치 확인",
+          "실행 가능한 spec이 Prysm의 state·Engine·availability·fork-choice 연결부에 구현된 위치를 확인한다",
         contribution:
-          "병렬 검증, handler order, signature batch, optimistic admission 구현 제공",
+          "병렬 검증, handler 순서, signature batch, optimistic 등록 구현을 제공한다",
         assumptions:
           "Prysm v7.3.1 commit 96d418cd, Fulu block과 paired EL 고정",
         evidenceScope: "선택한 source snapshot의 block processing behavior",
         notClaim:
-          "Moving main 함수 목록과 benchmark를 모든 fork/deployment로 일반화하지 않음",
+          "계속 바뀌는 main의 함수 목록과 benchmark를 모든 fork·배포 환경으로 넓혀 말하지 않는다",
         sectionId: "evidence",
       },
       {
@@ -97275,14 +97275,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Ethereum Execution APIs v1.0.0-beta.7 @ 5aebdfdd — Engine newPayload",
         href: "https://github.com/ethereum/execution-apis/tree/5aebdfdd45cadeb723be4bd45b4611b71c8b1c85/src/engine",
         problem:
-          "독립 CL·EL이 payload 입력과 판정 상태를 같은 wire contract로 해석",
+          "서로 독립된 CL과 EL이 payload 입력과 판정 상태를 같은 통신 규약으로 해석한다",
         contribution:
           "engine_newPayloadV4와 VALID·SYNCING·ACCEPTED·INVALID status 정의",
         assumptions:
           "Execution APIs commit 5aebdfdd와 active execution fork 고정",
         evidenceScope: "Engine JSON-RPC payload validation contract",
         notClaim:
-          "Consensus state root·data availability·head/finality를 규정하지 않음",
+          "Consensus state root·data availability·head/finality는 규정하지 않는다",
         sectionId: "evidence",
       },
     ],
@@ -97290,42 +97290,42 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-epoch-processing": {
     entryLevel: true,
     entryNote:
-      "Slot에서 모은 validator vote와 balance를 epoch 경계에서 정산한다는 데서 시작합니다. Casper·inactivity leak·churn을 미리 안다고 가정하지 않습니다.",
+      "Slot에서 모은 validator vote와 balance를 epoch 경계에서 정산한다는 데서 시작한다. Casper·inactivity leak·churn을 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Epoch processing은 같은 fork-specific state에서 participation을 checkpoint finality, validator 보상·패널티, membership queue와 다음-epoch state로 규격 순서대로 접는 deterministic transition입니다.",
+      "Epoch processing은 같은 fork-specific state에서 participation을 checkpoint finality, validator 보상·패널티, membership queue와 다음-epoch state로 규격 순서대로 접는 deterministic transition이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "beacon-epoch-boundary-trigger",
-        role: "Slot 진행 중 epoch transition이 실행되는 정확한 경계를 찾습니다.",
+        role: "Slot 진행 중 epoch transition이 실행되는 정확한 경계를 찾는다.",
       },
       {
         id: "beacon-epoch-processing-order",
-        role: "Fork별 epoch handler dependency를 보존합니다.",
+        role: "Fork별 epoch handler dependency를 보존한다.",
       },
       {
         id: "casper-justification-threshold",
-        role: "Target 참여 effective balance의 2/3 threshold를 계산합니다.",
+        role: "Target 참여 effective balance의 2/3 threshold를 계산한다.",
       },
       {
         id: "beacon-participation-reward-accounting",
-        role: "Base reward·flag weight·network share를 per-validator delta로 만듭니다.",
+        role: "Base reward·flag weight·network share를 per-validator delta로 만든다.",
       },
       {
         id: "beacon-inactivity-leak-recovery",
-        role: "Finality 지연 때 비참여 weight를 줄이는 recovery feedback을 설명합니다.",
+        role: "Finality 지연 때 비참여 weight를 줄이는 recovery feedback을 설명한다.",
       },
       {
         id: "beacon-validator-registry-churn",
-        role: "Activation·exit·pending queue를 finality와 balance budget으로 제한합니다.",
+        role: "Activation·exit·pending queue를 finality와 balance budget으로 제한한다.",
       },
       {
         id: "beacon-slashing-correlation-penalty",
-        role: "함께 slash된 balance 비율에 따른 delayed penalty를 계산합니다.",
+        role: "함께 slash된 balance 비율에 따른 delayed penalty를 계산한다.",
       },
       {
         id: "prysm-epoch-transition-release-gate",
-        role: "중간 오류 뒤 partially mutated working state를 완성 결과로 공개하지 않는 경계를 설명합니다.",
+        role: "중간 오류 뒤 partially mutated working state를 완성 결과로 공개하지 않는 경계를 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -97333,94 +97333,94 @@ export const ARTICLE_LEARNING: Readonly<
         id: "beacon-epoch-boundary-trigger",
         sectionId: "overview",
         intuition:
-          "Slot을 한 칸씩 넘기다가 다음 slot이 epoch의 첫 slot이면 지난 epoch를 정산합니다.",
+          "Slot을 한 칸씩 넘기다가 다음 slot이 epoch의 첫 slot이면 지난 epoch를 정산한다.",
         workedExample:
-          "32-slot preset에서 state slot 351이 352로 가기 직전 process_epoch를 실행하고 epoch 11을 준비합니다.",
+          "32-slot preset에서 state slot 351이 352로 가기 직전 process_epoch를 실행하고 epoch 11을 준비한다.",
         boundary:
-          "32와 12초는 network preset/config에 귀속하며 모든 chain의 상수가 아닙니다.",
+          "32와 12초는 network preset/config에 귀속하며 모든 chain의 상수가 아니다.",
       },
       {
         id: "beacon-epoch-processing-order",
         sectionId: "dispatch-order",
         intuition:
-          "Finality·balance·membership·rotation이 같은 state를 읽고 쓰므로 fork가 정한 순서를 따라야 합니다.",
+          "Finality·balance·membership·rotation이 같은 state를 읽고 쓰므로 fork가 정한 순서를 따라야 한다.",
         workedExample:
-          "Fulu는 Electra pending queues 뒤 participation/sync rotation을 마친 다음 proposer lookahead를 갱신합니다.",
+          "Fulu는 Electra pending queues 뒤 participation/sync rotation을 마친 다음 proposer lookahead를 갱신한다.",
         boundary:
-          "Altair나 Electra 목록을 다른 fork에 그대로 적용하지 않습니다.",
+          "Altair나 Electra 목록을 다른 fork에 그대로 적용하지 않는다.",
       },
       {
         id: "casper-justification-threshold",
         sectionId: "finality",
         intuition:
-          "사람 수가 아니라 같은 epoch의 검증된 effective balance가 2/3에 닿는지 봅니다.",
+          "사람 수가 아니라 같은 epoch의 검증된 effective balance가 2/3에 닿는지 본다.",
         workedExample:
-          "Active 96 stake-unit에서 target 64는 3×64=2×96으로 통과하고 63은 실패합니다.",
+          "Active 96 stake-unit에서 target 64는 3×64=2×96으로 통과하고 63은 실패한다.",
         boundary:
-          "Threshold 통과만으로 즉시 finalization되지 않으며 recent justification pattern과 checkpoint distance가 필요합니다.",
+          "Threshold 통과만으로 즉시 finalization되지 않으며 recent justification pattern과 checkpoint distance가 필요하다.",
       },
       {
         id: "beacon-participation-reward-accounting",
         sectionId: "accounting",
         intuition:
-          "개인 stake 기준 reward에 vote 종류의 weight와 전체 참여율을 곱합니다.",
+          "개인 stake 기준 reward에 vote 종류의 weight와 전체 참여율을 곱한다.",
         workedExample:
-          "Base 100, source weight 14/64, 참여율 64/96인 설명용 식은 14.58…이고 실제 정수 연산 결과는 14입니다.",
+          "Base 100, source weight 14/64, 참여율 64/96인 설명용 식은 14.58…이고 실제 정수 연산 결과는 14다.",
         boundary:
-          "Toy delta를 mainnet APR이나 모든 flag의 대칭 penalty로 읽지 않습니다.",
+          "Toy delta를 mainnet APR이나 모든 flag의 대칭 penalty로 읽지 않는다.",
       },
       {
         id: "beacon-inactivity-leak-recovery",
         sectionId: "accounting",
         intuition:
-          "Finality가 멈추면 비참여자의 score와 penalty를 키워 남은 참여 weight가 다시 threshold를 만들게 합니다.",
+          "Finality가 멈추면 비참여자의 score와 penalty를 키워 남은 참여 weight가 다시 threshold를 만들게 한다.",
         workedExample:
-          "Timely target 참여자는 score가 감소하고 비참여자는 bias만큼 증가해 epoch마다 balance 영향이 갈립니다.",
+          "Timely target 참여자는 score가 감소하고 비참여자는 bias만큼 증가해 epoch마다 balance 영향이 갈린다.",
         boundary:
-          "고정 시간 뒤 즉시 퇴출하는 timer가 아니며 fork constant와 network state가 필요합니다.",
+          "고정 시간 뒤 즉시 퇴출하는 timer가 아니며 fork constant와 network state가 필요하다.",
       },
       {
         id: "beacon-validator-registry-churn",
         sectionId: "membership",
         intuition:
-          "Validator 출입과 큰 balance 이동을 queue와 epoch budget으로 나눠 membership이 갑자기 바뀌지 않게 합니다.",
+          "Validator 출입과 큰 balance 이동을 queue와 epoch budget으로 나눠 membership이 갑자기 바뀌지 않게 한다.",
         workedExample:
-          "Budget 64에서 앞 deposit 40을 처리하면 24가 남아 뒤 32 요청은 다음 epoch queue에 남습니다.",
+          "Budget 64에서 앞 deposit 40을 처리하면 24가 남아 뒤 32 요청은 다음 epoch queue에 남는다.",
         boundary:
-          "Block 포함은 실제 activation·withdrawal·consolidation 적용 완료와 다릅니다.",
+          "Block 포함은 실제 activation·withdrawal·consolidation 적용 완료와 다르다.",
       },
       {
         id: "beacon-slashing-correlation-penalty",
         sectionId: "membership",
         intuition:
-          "혼자 실수한 경우보다 많은 stake가 함께 모순 서명을 낸 경우 추가 penalty를 키웁니다.",
+          "혼자 실수한 경우보다 많은 stake가 함께 모순 서명을 낸 경우 추가 penalty를 키운다.",
         workedExample:
-          "Slashing evidence가 포함된 때와 correlation penalty가 epoch processing에서 적용되는 때는 다릅니다.",
+          "Slashing evidence가 포함된 때와 correlation penalty가 epoch processing에서 적용되는 때는 다르다.",
         boundary:
-          "실제 penalty는 increment rounding·timing·immediate penalty와 함께 계산하며 시장가 손실을 정하지 않습니다.",
+          "실제 penalty는 increment rounding·timing·immediate penalty와 함께 계산하며 시장가 손실을 정하지 않는다.",
       },
       {
         id: "prysm-epoch-transition-release-gate",
         sectionId: "failure-boundary",
         intuition:
-          "중간 함수가 실패하면 앞선 in-memory mutation을 완성된 post-state로 공개하지 않아야 합니다.",
+          "중간 함수가 실패하면 앞선 in-memory mutation을 완성된 post-state로 공개하지 않아야 한다.",
         workedExample:
-          "Finality를 바꾼 뒤 pending-deposit signature 검증이 실패해도 호출 전체를 성공으로 기록하거나 slot을 352로 올리지 않습니다.",
+          "Finality를 바꾼 뒤 pending-deposit signature 검증이 실패해도 호출 전체를 성공으로 기록하거나 slot을 352로 올리지 않는다.",
         boundary:
-          "ProcessEpoch 자체는 앞선 mutation을 transaction처럼 되돌리지 않습니다.",
+          "ProcessEpoch 자체는 앞선 mutation을 transaction처럼 되돌리지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 boundary",
         relation:
-          "Slot에서 epoch transition을 시작할 정확한 지점을 계산합니다.",
+          "Slot에서 epoch transition을 시작할 정확한 지점을 계산한다.",
         concepts: ["beacon-epoch-boundary-trigger"],
       },
       {
         label: "02 finality",
         relation:
-          "Target weight와 recent pattern으로 checkpoints를 갱신하고 head와 분리합니다.",
+          "Target weight와 recent pattern으로 checkpoints를 갱신하고 head와 분리한다.",
         concepts: [
           "casper-justification-threshold",
           "prysm-state-head-finality-separation",
@@ -97429,7 +97429,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 rewards",
         relation:
-          "Reward·inactivity·slashing으로 validator balance를 정산합니다.",
+          "Reward·inactivity·slashing으로 validator balance를 정산한다.",
         concepts: [
           "beacon-participation-reward-accounting",
           "beacon-inactivity-leak-recovery",
@@ -97438,18 +97438,18 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 membership",
-        relation: "Registry와 pending queues를 churn budget으로 처리합니다.",
+        relation: "Registry와 pending queues를 churn budget으로 처리한다.",
         concepts: ["beacon-validator-registry-churn"],
       },
       {
         label: "05 ordered state",
         relation:
-          "Fork-specific rotation/lookahead까지 같은 순서로 적용합니다.",
+          "Fork-specific rotation/lookahead까지 같은 순서로 적용한다.",
         concepts: ["beacon-epoch-processing-order"],
       },
       {
         label: "06 failure",
-        relation: "중간 오류 뒤 working state를 완성 결과와 분리합니다.",
+        relation: "중간 오류 뒤 working state를 완성 결과와 분리한다.",
         concepts: ["prysm-epoch-transition-release-gate"],
       },
     ],
@@ -97457,7 +97457,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "32-slot preset에서 slot 351→352 전이를 계산하고 process_epoch 실행 시점을 설명하세요.",
+          "32-slot preset에서 slot 351→352 전이를 계산하고 process_epoch 실행 시점을 설명해 보자.",
         answerChecklist: [
           "state slot 351",
           "next slot 352",
@@ -97474,7 +97474,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Altair·Electra·Fulu epoch pipeline의 추가 단계를 분류하고 순서가 중요한 이유를 설명하세요.",
+          "Altair·Electra·Fulu epoch pipeline의 추가 단계를 분류하고 순서가 중요한 이유를 설명해 보자.",
         answerChecklist: [
           "Altair inactivity/flags/sync",
           "Electra pending deposits",
@@ -97491,7 +97491,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Active 96에서 target 64와 63의 justification을 정수식으로 판정하고 finalization과 구분하세요.",
+          "Active 96에서 target 64와 63의 justification을 정수식으로 판정하고 finalization과 구분해 보자.",
         answerChecklist: [
           "effective balance not count",
           "3A_target",
@@ -97508,7 +97508,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Base reward 100, source weight 14/64, participation 64/96인 설명용 reward를 계산하고 실제 구현의 정수 나눗셈을 설명하세요.",
+          "Base reward 100, source weight 14/64, participation 64/96인 설명용 reward를 계산하고 실제 구현의 정수 나눗셈을 설명해 보자.",
         answerChecklist: [
           "100×14/64×64/96",
           "14.58",
@@ -97525,7 +97525,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Inactivity leak에서 참여·비참여 validator score가 어떻게 달라지고 finality 회복을 어떻게 돕는지 설명하세요.",
+          "Inactivity leak에서 참여·비참여 validator score가 어떻게 달라지고 finality 회복을 어떻게 돕는지 설명해 보자.",
         answerChecklist: [
           "finality delay",
           "timely target",
@@ -97542,7 +97542,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Churn budget 64와 pending deposits 40·32 예에서 queue 처리를 설명하세요.",
+          "Churn budget 64와 pending deposits 40·32 예에서 queue 처리를 설명해 보자.",
         answerChecklist: [
           "finalized position",
           "budget 64",
@@ -97559,7 +97559,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "2/3 threshold는 같지만 justification bit history가 달라 finalization 결과가 갈리는 두 state를 구성하세요.",
+          "2/3 threshold는 같지만 justification bit history가 달라 finalization 결과가 갈리는 두 state를 구성해 보자.",
         answerChecklist: [
           "same current target balance",
           "old previous/current checkpoints",
@@ -97579,7 +97579,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Participation rotation을 rewards보다 먼저 실행하면 어떤 state 차이가 생기는지 반례를 구성하세요.",
+          "Participation rotation을 rewards보다 먼저 실행하면 어떤 state 차이가 생기는지 반례를 구성해 보자.",
         answerChecklist: [
           "current participation",
           "rotation to previous",
@@ -97599,7 +97599,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Slashing evidence 포함과 correlation penalty 적용 시점을 구분하고 같은 validator lifecycle에 배치하세요.",
+          "Slashing evidence 포함과 correlation penalty 적용 시점을 구분하고 같은 validator lifecycle에 배치해 보자.",
         answerChecklist: [
           "evidence in block",
           "slashed flag",
@@ -97616,7 +97616,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Finality 뒤 pending-deposit 처리에서 오류가 난 working state를 어떻게 취급해야 하는지 설명하세요.",
+          "Finality 뒤 pending-deposit 처리에서 오류가 난 working state를 어떻게 취급해야 하는지 설명해 보자.",
         answerChecklist: [
           "same mutable state",
           "prior mutation",
@@ -98010,38 +98010,38 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-slot-processing": {
     entryLevel: true,
     entryNote:
-      "Slot을 block 번호가 아니라 protocol clock의 한 칸으로 정의하는 데서 시작합니다. Slot 30 state를 block 33 직전까지 옮기는 사례로 빈 slot·epoch boundary·root history를 계산합니다.",
+      "Slot은 block 번호가 아니라 프로토콜 시계의 한 칸이라는 정의에서 시작한다. Slot 30 state를 block 33 직전까지 옮기는 사례로 빈 slot·epoch boundary·root history를 계산한다.",
     coreIdea:
-      "Prysm slot processing은 현재 state를 target slot까지 한 칸씩 순서대로 전진시키면서 매 slot의 state·block root를 기록하고, epoch 처리와 slot 증가, fork upgrade의 순서를 보존합니다. SkipSlotCache는 같은 시작점의 중간 state를 프로세스 메모리에서 재사용할 뿐 protocol 순서나 재시작 가능한 진행 기록을 대신하지 않습니다.",
+      "Prysm slot processing은 현재 state를 target slot까지 한 칸씩 순서대로 전진시키면서 매 slot의 state·block root를 기록하고, epoch 처리와 slot 증가, fork upgrade의 순서를 보존한다. SkipSlotCache는 같은 시작점의 중간 state를 프로세스 메모리에서 재사용할 뿐 protocol 순서나 재시작 가능한 진행 기록을 대신하지 않는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "prysm-target-slot-ordered-replay",
-        role: "Block 유무와 무관하게 current에서 target까지 slot transition을 순서대로 적용합니다.",
+        role: "Block이 있든 없든 current에서 target까지 slot transition을 순서대로 적용한다.",
       },
       {
         id: "prysm-slot-epoch-boundary-trigger",
-        role: "Next slot이 epoch boundary일 때 fork별 epoch transition을 정확한 위치에서 호출합니다.",
+        role: "다음 slot이 epoch boundary일 때 fork별 epoch transition을 정확한 위치에서 호출한다.",
       },
       {
         id: "prysm-slot-root-backfill",
-        role: "Zero latest-header state root를 이전 post-state root로 채워 순환 의존성을 끊습니다.",
+        role: "Zero인 latest-header state root를 이전 post-state root로 채워 순환 의존성을 끊는다.",
       },
       {
         id: "prysm-historical-root-ring-index",
-        role: "최근 root를 고정 길이 vector의 slot index와 generation에 귀속합니다.",
+        role: "최근 root를 고정 길이 vector의 slot index와 generation에 귀속한다.",
       },
       {
         id: "prysm-slot-fork-upgrade-order",
-        role: "Epoch 처리 뒤 slot을 증가시키고, 증가한 slot에서 활성화되는 fork schema로 state를 변환합니다.",
+        role: "Epoch 처리 뒤 slot을 증가시키고, 증가한 slot에서 활성화되는 fork schema로 state를 변환한다.",
       },
       {
         id: "prysm-slot-replay-cost-model",
-        role: "Slot step과 epoch-boundary 횟수를 별도로 세어 replay 비용의 입력을 만듭니다.",
+        role: "Slot step과 epoch-boundary 횟수를 따로 세어 replay 비용의 입력을 만든다.",
       },
       {
         id: "prysm-skip-slot-cache-identity",
-        role: "시작 slot과 latest header root로 같은 slot의 서로 다른 fork를 구분하고 state copy를 재사용합니다.",
+        role: "시작 slot과 latest header root로 같은 slot의 서로 다른 fork를 구분하고 state copy를 재사용한다.",
       },
     ],
     conceptExplanations: [
@@ -98049,83 +98049,83 @@ export const ARTICLE_LEARNING: Readonly<
         id: "prysm-target-slot-ordered-replay",
         sectionId: "overview",
         intuition:
-          "달력에서 날짜를 건너뛰지 않듯 block이 없는 slot도 protocol clock을 한 칸씩 진행합니다.",
+          "달력에서 날짜를 건너뛰지 않듯 block이 없는 slot에서도 protocol clock은 한 칸씩 나아간다.",
         workedExample:
-          "Current 30, target 33이면 30→31, 31→32, 32→33의 세 step을 실행하고 그 뒤에 block 33을 처리합니다.",
+          "Current 30, target 33이면 30→31, 31→32, 32→33의 세 step을 실행하고 그 뒤에 block 33을 처리한다.",
         boundary:
-          "Target이 current 이하이면 되감거나 같은 transition을 반복하지 않고 reject하며 target 도달 자체는 block validity·head·finality가 아닙니다.",
+          "Target이 current 이하이면 되감거나 같은 transition을 반복하지 않고 reject하며, target에 도달했다는 것 자체는 block validity·head·finality가 아니다.",
         counterexample:
-          "Block이 없는 31을 생략하면 32 epoch boundary 직전의 recent-root와 epoch input이 달라질 수 있습니다.",
+          "Block이 없는 31을 생략하면 32 epoch boundary 직전의 recent-root와 epoch input이 달라질 수 있다.",
       },
       {
         id: "prysm-slot-epoch-boundary-trigger",
         sectionId: "overview",
         intuition:
-          "다음 slot이 새 epoch의 첫 칸이면 slot을 증가시키기 전에 지난 epoch 장부를 정산합니다.",
+          "다음 slot이 새 epoch의 첫 칸이면 slot을 증가시키기 전에 지난 epoch 장부를 정산한다.",
         workedExample:
-          "E=32에서 state.slot=31이면 (31+1) mod 32=0이므로 process_slot 뒤 process_epoch을 실행하고 slot을 32로 올립니다.",
+          "E=32에서 state.slot=31이면 (31+1) mod 32=0이므로 process_slot 뒤 process_epoch을 실행하고 slot을 32로 올린다.",
         boundary:
-          "E와 epoch function은 network preset·fork에 귀속하며 block이 있다는 조건으로 trigger하지 않습니다.",
+          "E와 epoch function은 network preset·fork에 귀속하며, block이 있다는 조건으로 trigger하지 않는다.",
       },
       {
         id: "prysm-slot-root-backfill",
         sectionId: "process-slot",
         intuition:
-          "Header가 자기 자신을 포함한 post-state root를 미리 요구하는 순환을 zero placeholder와 다음 slot의 backfill로 끊습니다.",
+          "Header가 자기 자신을 포함한 post-state root를 미리 요구하는 순환은 zero placeholder와 다음 slot의 backfill로 끊는다.",
         workedExample:
-          "Latest header state_root가 zero이면 현재 state root를 계산해 그 field를 채운 뒤 완성된 header root를 block_roots에 기록합니다.",
+          "Latest header state_root가 zero이면 현재 state root를 계산해 그 field를 채운 뒤, 완성된 header root를 block_roots에 기록한다.",
         boundary:
-          "Zero가 아닌 root를 덮어쓰거나 backfill 전에 header root를 계산하면 commitment가 달라집니다.",
+          "Zero가 아닌 root를 덮어쓰거나 backfill 전에 header root를 계산하면 commitment가 달라진다.",
         counterexample:
-          "Header root를 먼저 계산하고 나중에 state_root를 채우면 저장한 block root가 완성 header와 일치하지 않습니다.",
+          "Header root를 먼저 계산하고 나중에 state_root를 채우면 저장한 block root가 완성 header와 일치하지 않는다.",
       },
       {
         id: "prysm-historical-root-ring-index",
         sectionId: "process-slot",
         intuition:
-          "무한 history 대신 최근 H개 root가 들어가는 원형 서랍을 씁니다.",
+          "끝없는 history 대신 최근 H개 root가 들어가는 원형 서랍을 쓴다.",
         workedExample:
-          "H=8,192에서 slot 8,205의 index는 8,205 mod 8,192=13이라 slot 13 entry를 덮습니다.",
+          "H=8,192에서 slot 8,205의 index는 8,205 mod 8,192=13이라 slot 13 entry를 덮는다.",
         boundary:
-          "같은 index는 같은 slot을 뜻하지 않으므로 reader가 slot/generation 범위를 확인해야 하고 ring은 영구 archive가 아닙니다.",
+          "같은 index가 같은 slot을 뜻하지는 않으므로 reader가 slot/generation 범위를 확인해야 하고, ring은 영구 archive가 아니다.",
       },
       {
         id: "prysm-slot-fork-upgrade-order",
         sectionId: "boundary",
         intuition:
-          "지난 epoch를 old state에서 정산한 뒤 clock을 올리고, 새 slot에서 활성화되는 fork schema를 적용합니다.",
+          "지난 epoch를 old state에서 정산한 뒤 clock을 올리고, 새 slot에서 활성화되는 fork schema를 적용한다.",
         workedExample:
-          "Slot 31에서 epoch processing을 실행하고 SetSlot(32) 뒤 UpgradeState를 호출하므로 slot 32 activation은 새 schema에서 이어집니다.",
+          "Slot 31에서 epoch processing을 실행하고 SetSlot(32) 뒤 UpgradeState를 호출하므로 slot 32 activation은 새 schema에서 이어진다.",
         boundary:
-          "UpgradeState를 epoch processing보다 앞당기거나 slot 증가 전에 호출하면 다른 schema와 fork rule을 입력으로 사용할 수 있습니다.",
+          "UpgradeState를 epoch processing보다 앞당기거나 slot 증가 전에 호출하면 다른 schema와 fork rule을 입력으로 쓸 수 있다.",
       },
       {
         id: "prysm-slot-replay-cost-model",
         sectionId: "cost",
         intuition:
-          "매 slot 작업과 epoch 정산을 같은 횟수로 취급하지 않고 따로 셉니다.",
+          "매 slot 작업과 epoch 정산은 횟수가 다르므로 따로 센다.",
         workedExample:
-          "c=30,t=33,E=32이면 Ns=3, Ne=1입니다. c=30,t=97이면 Ns=67, Ne=3입니다.",
+          "c=30,t=33,E=32이면 Ns=3, Ne=1이다. c=30,t=97이면 Ns=67, Ne=3이다.",
         boundary:
-          "횟수는 latency가 아니며 fork·state cardinality·cache·hardware에 따라 각 step 비용이 다릅니다.",
+          "횟수는 latency가 아니며, 각 step의 비용은 fork·state cardinality·cache·hardware에 따라 다르다.",
       },
       {
         id: "prysm-skip-slot-cache-identity",
         sectionId: "skip-slot-cache",
         intuition:
-          "같은 출발 slot이라도 latest header root가 다른 fork에는 별도 계산 결과를 사용합니다.",
+          "출발 slot이 같아도 latest header root가 다른 fork에는 별도의 계산 결과를 쓴다.",
         workedExample:
-          "Key는 hash(start slot || latest header root)이고 값은 state copy이며 process-local LRU의 최대 entry 수는 8입니다.",
+          "Key는 hash(start slot || latest header root)이고 값은 state copy이며, process-local LRU의 최대 entry 수는 8이다.",
         boundary:
-          "Cache는 protocol state나 재시작 가능한 진행 장부가 아니며 miss·취소·프로세스 재시작 때 정본 transition을 다시 계산할 수 있어야 합니다.",
+          "Cache는 protocol state나 재시작 가능한 진행 장부가 아니며, miss·취소·프로세스 재시작 때 정본 transition을 다시 계산할 수 있어야 한다.",
         counterexample:
-          "Slot 번호만 key로 쓰면 같은 slot에서 갈라진 두 fork의 중간 state가 섞일 수 있습니다.",
+          "Slot 번호만 key로 쓰면 같은 slot에서 갈라진 두 fork의 중간 state가 섞일 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 clock",
-        relation: "BeaconState의 current slot과 target을 고정합니다.",
+        relation: "BeaconState의 current slot과 target을 고정한다.",
         concepts: [
           "beacon-state-protocol-snapshot",
           "prysm-target-slot-ordered-replay",
@@ -98133,7 +98133,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 per-slot",
-        relation: "이전 root를 backfill하고 ring index에 기록합니다.",
+        relation: "이전 root를 backfill하고 ring index에 기록한다.",
         concepts: [
           "prysm-slot-root-backfill",
           "prysm-historical-root-ring-index",
@@ -98141,7 +98141,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 boundary",
-        relation: "Epoch 처리, slot 증가, fork upgrade 순서를 지킵니다.",
+        relation: "Epoch 처리, slot 증가, fork upgrade 순서를 지킨다.",
         concepts: [
           "prysm-slot-epoch-boundary-trigger",
           "prysm-slot-fork-upgrade-order",
@@ -98149,12 +98149,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 count",
-        relation: "Per-slot과 epoch-boundary 횟수를 따로 계산합니다.",
+        relation: "Per-slot과 epoch-boundary 횟수를 따로 계산한다.",
         concepts: ["prysm-slot-replay-cost-model"],
       },
       {
         label: "04 cache",
-        relation: "같은 시작점의 중간 state를 fork별로 격리해 재사용합니다.",
+        relation: "같은 시작점의 중간 state를 fork별로 격리해 재사용한다.",
         concepts: ["prysm-skip-slot-cache-identity"],
       },
     ],
@@ -98162,7 +98162,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Slot과 block 번호를 구분하고 block이 없는 slot도 처리해야 하는 protocol 변화를 두 가지 쓰세요.",
+          "Slot과 block 번호를 구분하고, block이 없는 slot도 처리해야 하는 protocol 변화 두 가지는 무엇인가?",
         answerChecklist: [
           "slot is protocol clock",
           "block may be absent",
@@ -98177,7 +98177,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "E=32에서 state.slot=30을 target 33까지 전진시키는 process_slot·process_epoch·increment 순서를 적으세요.",
+          "E=32에서 state.slot=30을 target 33까지 전진시키는 process_slot·process_epoch·increment의 순서는 어떠한가?",
         answerChecklist: [
           "30 process_slot",
           "increment 31",
@@ -98198,7 +98198,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Strict ProcessSlots와 ProcessSlotsIfPossible이 같은 slot 또는 과거 target을 다르게 처리하는 이유를 설명하세요.",
+          "Strict ProcessSlots와 ProcessSlotsIfPossible이 같은 slot 또는 과거 target을 다르게 처리하는 이유는 무엇일까?",
         answerChecklist: [
           "strict rejects same/past",
           "wrapper may return unchanged state",
@@ -98213,7 +98213,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Latest block header의 zero state_root를 다음 process_slot에서 backfill하는 이유와 잘못된 계산 순서의 결과를 설명하세요.",
+          "Latest block header의 zero state_root를 다음 process_slot에서 backfill하는 이유는 무엇이며, 계산 순서가 틀리면 어떤 결과가 나올까?",
         answerChecklist: [
           "circular dependency",
           "zero placeholder",
@@ -98228,7 +98228,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "H=8,192에서 slot 8,205의 ring index를 계산하고 index만으로 값을 신뢰할 수 없는 이유를 쓰세요.",
+          "H=8,192에서 slot 8,205의 ring index는 얼마이며, index만으로 값을 믿을 수 없는 이유는 무엇일까?",
         answerChecklist: [
           "8205 mod 8192",
           "index 13",
@@ -98243,7 +98243,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "c=30,t=97,E=32에서 slot step과 epoch transition 수를 계산하고 이 숫자가 latency가 아닌 이유를 설명하세요.",
+          "c=30,t=97,E=32에서 slot step과 epoch transition은 몇 번이며, 이 숫자가 latency가 아닌 이유는 무엇일까?",
         answerChecklist: [
           "Ns=67",
           "floor 97/32=3",
@@ -98259,7 +98259,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Epoch와 fork activation이 같은 경계에 있을 때 ProcessSlot·ProcessEpoch·SetSlot·UpgradeState의 순서를 설명하세요.",
+          "Epoch와 fork activation이 같은 경계에 있을 때 ProcessSlot·ProcessEpoch·SetSlot·UpgradeState는 어떤 순서로 실행될까?",
         answerChecklist: [
           "process current slot",
           "epoch guard on next slot",
@@ -98278,7 +98278,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 slot에서 갈라진 두 fork가 SkipSlotCache에서 섞이지 않는 key와 test를 설명하세요.",
+          "같은 slot에서 갈라진 두 fork가 SkipSlotCache에서 섞이지 않게 하는 key와 test는 무엇일까?",
         answerChecklist: [
           "start slot",
           "latest header root",
@@ -98295,7 +98295,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "SkipSlotCache hit·miss·context 취소·프로세스 재시작에서 정본 transition과 cache의 경계를 설명하세요.",
+          "SkipSlotCache의 hit·miss·context 취소·프로세스 재시작에서 정본 transition과 cache의 경계는 어디일까?",
         answerChecklist: [
           "cache is optimization",
           "LRU 8",
@@ -98315,7 +98315,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Slot 30에서 33까지의 사례를 root history·epoch·fork·cache까지 한 흐름으로 추적하세요.",
+          "Slot 30에서 33까지의 사례를 root history·epoch·fork·cache까지 한 흐름으로 추적해 보자.",
         answerChecklist: [
           "three per-slot steps",
           "state/block roots per current slot",

@@ -104,7 +104,7 @@ export const SERIES_READING_PATHS = {
       {
         label: "Head·finality·복구",
         purpose:
-          "fork choice와 FFG finality, sync·DB·cache의 책임을 분리합니다.",
+          "fork choice와 FFG finality, sync·DB·cache의 책임을 나눈다.",
         slugs: [
           "prysm-forkchoice",
           "prysm-finality",

@@ -19,19 +19,19 @@ const FAMILIES: readonly { full: string; short: string }[] = [
 ];
 
 const SCENES = [
-  { label: "같은 validator", summary: "slashing + exit", cursor: -1, note: "Block에 validator 7의 slashing과 voluntary exit가 함께 있다고 가정합니다. 둘은 같은 working state를 차례로 바꿉니다." },
-  { label: "Slashing handler 먼저", summary: "1번 handler", cursor: 0, note: "Slashing handler가 먼저 실행되어 validator 7의 slashed 상태와 exit 정보를 working state에 씁니다." },
-  { label: "Exit가 읽는 state", summary: "3번 handler", cursor: 2, note: "Exit handler는 pre-state가 아니라 slashing이 바꾼 state를 읽습니다. 순서를 바꾸면 post-state root가 달라질 수 있습니다." },
-  { label: "서명만 묶기", summary: "순서 유지", cursor: 4, note: "서명 계산은 batch로 묶을 수 있어도 mutation은 위 순서대로 적용합니다. Requests 안에서도 deposit → withdrawal → consolidation 순서입니다." },
+  { label: "같은 validator", summary: "slashing + exit", cursor: -1, note: "한 블록에 validator 7의 slashing과 voluntary exit가 함께 들어 있다고 가정한다. 둘은 같은 작업 중인 state를 차례로 바꾼다." },
+  { label: "Slashing handler 먼저", summary: "1번 handler", cursor: 0, note: "Slashing handler가 먼저 실행되어 validator 7의 slashed 상태와 exit 정보를 작업 중인 state에 쓴다." },
+  { label: "Exit가 읽는 state", summary: "3번 handler", cursor: 2, note: "Exit handler가 읽는 것은 pre-state가 아니라 slashing이 바꿔 놓은 state다. 순서를 바꾸면 post-state root가 달라질 수 있다." },
+  { label: "서명만 묶기", summary: "순서 유지", cursor: 4, note: "서명 계산은 batch로 묶을 수 있어도 state 변경은 위 순서대로 적용한다. Requests 안에서도 deposit → withdrawal → consolidation 순서를 따른다." },
 ] as const;
 
 export default function OperationOrderViz() {
   return (
     <SceneShell
       eyebrow="Operation 순서"
-      title="뒤 handler는 앞 handler가 바꾼 State를 읽습니다"
-      description="위 띠는 Fulu가 재사용하는 Electra operation family의 적용 순서이고, 아래 칸은 같은 working state 안의 validator 7입니다. Validator 7과 두 operation은 설명용 가정입니다(가정)."
-      note="Exit handler가 slashing된 validator를 어떻게 처리하는지의 결과 값은 이 글에서 다루지 않아 적지 않았습니다."
+      title="뒤 handler는 앞 handler가 바꾼 state를 읽는다"
+      description="위 띠는 Fulu가 다시 쓰는 Electra operation 종류의 적용 순서이고, 아래 칸은 같은 작업 중인 state 안의 validator 7이다. Validator 7과 두 operation은 설명용 가정이다(가정)."
+      note="Exit handler가 slashing된 validator를 어떻게 처리하는지, 그 결과 값은 이 글에서 다루지 않아 적지 않았다."
       ariaLabel="slashing handler가 먼저 validator 7을 바꾸고 exit handler가 그 state를 읽는 네 장면"
       scenes={SCENES}
       render={(active) => {

@@ -34,7 +34,7 @@ const SCENES = [
     dropped: "",
     checks: IDLE,
     finalized: "이전 값",
-    note: "Epoch 10을 끝내기 직전 bits를 0011로 둡니다(가정). 오른쪽 bit 0이 가장 최근 epoch 9입니다. 이전 current justified checkpoint는 epoch 9, previous justified는 epoch 8로 둡니다(가정).",
+    note: "Epoch 10을 끝내기 직전의 bits를 0011로 두는데(가정), 오른쪽 bit 0이 가장 최근인 epoch 9다. 이전 current justified checkpoint는 epoch 9, previous justified는 epoch 8로 둔다(가정).",
   },
   {
     label: "한 칸 이동",
@@ -44,7 +44,7 @@ const SCENES = [
     dropped: "epoch 6의 bit는 밀려나 버려짐",
     checks: IDLE,
     finalized: "이전 값",
-    note: "Shift(1)로 모든 bit가 한 칸 오래된 쪽으로 갑니다. 이제 bit 1이 이전 epoch 9, 비어 있는 bit 0이 현재 epoch 10 자리입니다.",
+    note: "Shift(1)로 모든 bit가 한 칸 오래된 쪽으로 간다. 이제 bit 1이 이전 epoch 9, 비어 있는 bit 0이 현재 epoch 10의 자리다.",
   },
   {
     label: "2/3 기록",
@@ -54,7 +54,7 @@ const SCENES = [
     dropped: "",
     checks: IDLE,
     finalized: "이전 값",
-    note: "Epoch 9도 2/3을 넘었다고 두면(가정) bit 1은 1입니다. Epoch 10은 3×64 = 192 ≥ 2×96 = 192라 bit 0이 섭니다. 여기까지는 justified 후보만 바뀝니다.",
+    note: "Epoch 9도 2/3을 넘었다고 두면(가정) bit 1은 1이다. Epoch 10은 3×64 = 192 ≥ 2×96 = 192라 bit 0이 선다. 여기까지는 justified 후보만 바뀐다.",
   },
   {
     label: "mask와 거리 검사",
@@ -64,7 +64,7 @@ const SCENES = [
     dropped: "",
     checks: MAIN,
     finalized: "epoch 9",
-    note: "Bit 모양이 맞아도 기존 checkpoint epoch + 거리가 현재 epoch 10이어야 통과합니다. 0110(→ 8)과 0011(→ 9)이 통과하고, 뒤 검사가 앞 결과를 덮어 epoch 9가 finalized됩니다.",
+    note: "Bit 모양이 맞아도 기존 checkpoint epoch + 거리가 현재 epoch 10이어야 통과한다. 0110(→ 8)과 0011(→ 9)이 통과하는데, 뒤 검사가 앞 결과를 덮어 epoch 9가 finalized된다.",
   },
   {
     label: "history가 비어 있었다면",
@@ -74,7 +74,7 @@ const SCENES = [
     dropped: "",
     checks: EMPTY,
     finalized: "바뀌지 않음",
-    note: "기존 bits가 0000이고 이전 epoch가 미달이었다면(가정) 같은 3×64 = 2×96 통과로도 0001만 됩니다. 네 mask는 모두 bit 두 개 이상을 요구하므로 finalization은 일어나지 않습니다.",
+    note: "기존 bits가 0000이고 이전 epoch가 미달이었다면(가정) 같은 3×64 = 2×96 통과로도 0001에 그친다. 네 mask는 모두 bit 두 개 이상을 요구하므로 finalization은 일어나지 않는다.",
   },
 ] as const;
 
@@ -82,8 +82,8 @@ export default function FinalityBitsViz() {
   return (
     <SceneShell
       eyebrow="Justification bits · Prysm v7.3.1"
-      title="2/3 통과는 bit 하나를 세우고, finality는 bit 모양과 거리로 정합니다"
-      description="칸 넷이 최근 네 epoch의 justified 여부(4-bit history)입니다. Justified는 target 참여가 2/3 이상인 checkpoint, finalized는 되돌릴 수 없게 확정된 checkpoint입니다. 0011처럼 왼쪽이 bit 3, 오른쪽이 bit 0입니다. 기존 bits와 checkpoint는 설명용 가정입니다."
+      title="2/3 통과는 bit 하나를 세우고, finality는 bit 모양과 거리로 정한다"
+      description="칸 넷이 최근 네 epoch의 justified 여부(4-bit history)다. Justified는 target 참여가 2/3 이상인 checkpoint이고 finalized는 되돌릴 수 없게 확정된 checkpoint다. 0011처럼 왼쪽이 bit 3, 오른쪽이 bit 0이며, 기존 bits와 checkpoint는 설명용 가정이다."
       ariaLabel="4-bit justification history를 이동하고 기록한 뒤 mask와 epoch 거리로 finalized checkpoint를 정하는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

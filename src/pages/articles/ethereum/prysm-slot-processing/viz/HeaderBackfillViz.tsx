@@ -24,7 +24,7 @@ const SCENES: readonly HeaderScene[] = [
   {
     label: "Block 30 적용 직후",
     summary: "header.state_root = zero",
-    note: "Slot 30의 state는 block 30을 적용한 뒤의 state입니다. 그 안의 latest block header는 state_root 칸이 zero로 비어 있습니다. Header와 state root가 서로를 담는 순환 의존성을 피하려고 비워 둔 칸이며, 다음 ProcessSlot에서 채웁니다.",
+    note: "Slot 30의 상태는 block 30을 적용한 직후의 것이다. 그 안의 latest block header는 state_root 칸이 zero로 비어 있는데, header와 state root가 서로를 담는 순환을 피하려고 남겨 둔 자리라서 다음 ProcessSlot에서 채운다.",
     step: -1,
     wrongOrder: false,
     header: "zero",
@@ -36,7 +36,7 @@ const SCENES: readonly HeaderScene[] = [
   {
     label: "① State root 계산",
     summary: "state_roots[30] = S₃₀",
-    note: "현재 slot 30 state의 root S₃₀를 계산해 state_roots의 index 30에 씁니다. Index는 30 mod 8,192 = 30입니다.",
+    note: "현재 slot 30 상태의 root S₃₀를 계산해 state_roots의 index 30에 쓴다. 칸 번호는 30 mod 8,192 = 30이다.",
     step: 0,
     wrongOrder: false,
     header: "zero",
@@ -48,7 +48,7 @@ const SCENES: readonly HeaderScene[] = [
   {
     label: "② Zero라서 backfill",
     summary: "header.state_root ← S₃₀",
-    note: "Header의 state_root가 zero이므로 방금 계산한 S₃₀로 채웁니다. 이제 header는 빈칸 없는 완성본입니다.",
+    note: "Header의 state_root가 zero라서 방금 계산한 S₃₀를 넣는다. 이제 header에는 빈칸이 없다.",
     step: 1,
     wrongOrder: false,
     header: "S₃₀",
@@ -60,7 +60,7 @@ const SCENES: readonly HeaderScene[] = [
   {
     label: "③ Header root 기록",
     summary: "block_roots[30] = B",
-    note: "채운 header 전체의 root B를 block_roots의 같은 index 30에 씁니다. 두 배열은 한 slot의 값을 같은 칸 번호에 나란히 둡니다.",
+    note: "채운 header 전체의 root B를 block_roots의 같은 index 30에 쓴다. 두 배열이 한 slot의 값을 같은 칸 번호에 나란히 두는 셈이다.",
     step: 2,
     wrongOrder: false,
     header: "S₃₀",
@@ -72,7 +72,7 @@ const SCENES: readonly HeaderScene[] = [
   {
     label: "순서를 바꾸면",
     summary: "zero header를 hash → B′ ≠ B",
-    note: "②보다 ③을 먼저 하면 state_root가 아직 zero인 header를 hash합니다. 그 결과 B′는 완성 header의 root B와 다른 block root입니다.",
+    note: "②보다 ③을 먼저 하면 state_root가 아직 zero인 header를 해시하게 된다. 그때 나오는 B′는 완성 header의 root B와 다른 block root다.",
     step: 2,
     wrongOrder: true,
     header: "zero",
@@ -84,7 +84,7 @@ const SCENES: readonly HeaderScene[] = [
   {
     label: "Slot 31: backfill 없음",
     summary: "block_roots[31] = 같은 B",
-    note: "Slot 31에는 block이 없어 latest header가 그대로입니다. state_root가 이미 zero가 아니므로 ②를 건너뛰고, 같은 header의 root B를 block_roots[31]에 씁니다. state_roots[31]에는 slot 31 state의 root S₃₁이 들어갑니다.",
+    note: "Slot 31에는 block이 없어 latest header가 그대로다. state_root가 이미 zero가 아니므로 ②를 건너뛰고 같은 header의 root B를 block_roots[31]에 쓰며, state_roots[31]에는 slot 31 상태의 root S₃₁이 들어간다.",
     step: 2,
     wrongOrder: false,
     header: "S₃₀",
@@ -96,7 +96,7 @@ const SCENES: readonly HeaderScene[] = [
   {
     label: "8,192 slot 뒤",
     summary: "8,222 mod 8,192 = 30",
-    note: "Slot 32까지 같은 방식으로 기록한 뒤 시간이 흘러 slot 8,222가 되면, index가 다시 30이므로 slot 30의 두 값을 덮습니다. 이 배열은 최근 8,192개 slot의 조회 창이지 영구 기록이 아닙니다.",
+    note: "Slot 32까지 같은 방식으로 적고 시간이 흘러 slot 8,222가 되면 index가 다시 30이어서 slot 30의 두 값을 덮는다. 최근 8,192개 slot을 조회하는 창일 뿐 영구 기록은 아니다.",
     step: -1,
     wrongOrder: false,
     header: "이 사례 밖 (생략)",
@@ -123,8 +123,8 @@ export default function HeaderBackfillViz() {
   return (
     <SceneShell
       eyebrow="ProcessSlot 한 번"
-      title="Header root는 빈 state_root를 채운 뒤에 계산합니다"
-      description="S₃₀는 slot 30 state의 root, B는 state_root를 채운 header의 root입니다. 칸 번호는 slot을 8,192로 나눈 나머지입니다."
+      title="Header root는 빈 state_root를 채운 뒤에 계산한다"
+      description="S₃₀는 slot 30 상태의 root, B는 state_root를 채운 header의 root다. 칸 번호는 slot을 8,192로 나눈 나머지다."
       ariaLabel="ProcessSlot의 state root 계산, header backfill, block root 기록 순서와 ring index 덮어쓰기"
       scenes={SCENES}
       render={(active) => {

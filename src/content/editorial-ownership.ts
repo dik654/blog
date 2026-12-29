@@ -10054,19 +10054,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "standard",
-        rule: "State field·upgrade·transition은 고정한 consensus-spec release/commit·fork·network preset에 귀속한다.",
+        rule: "State field·upgrade·transition 규칙은 고정한 consensus-spec release/commit·fork·network preset의 것이다.",
       },
       {
         kind: "primary-source",
-        rule: "COW·FieldTrie·interface·cache claim은 표시한 Prysm release/SHA의 source에만 귀속한다.",
+        rule: "COW·FieldTrie·interface·cache에 관한 주장은 표시한 Prysm release/SHA의 source에만 해당한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Full SSZ root를 oracle로 COW branch·dirty path·fork boundary·reorg·restart parity 뒤 memory/hash/latency를 비교한다.",
+        rule: "SSZ 전체를 계산한 root를 기준으로 COW 분기·dirty path·fork 경계·reorg·재시작 뒤의 결과가 같은지 먼저 보고, 그다음 memory·hash·latency를 비교한다.",
       },
       {
         kind: "project-claim",
-        rule: "Post-state 계산을 canonical head·finality로, reference count를 state 전체 thread safety로 확대하지 않는다.",
+        rule: "Post-state를 계산한 것을 canonical head나 finality로, reference count를 state 전체의 thread safety로 넓혀 말하지 않는다.",
       },
     ],
   },
