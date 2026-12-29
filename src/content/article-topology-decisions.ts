@@ -1406,8 +1406,8 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "isms-aml/isms-security-infra": {
     action: "rename",
     status: "implemented",
-    reviewedAt: "2026-08-27",
-    rationale: "UTM·firewall·IDS/IPS·SIEM 제품 나열보다 zone enforcement→detection/observation→correlation→release라는 실제 arc가 제목의 중심이어야 합니다.",
+    reviewedAt: "2026-12-29",
+    rationale: "급여 조회 한 건이 방화벽을 지나 서비스에서 거절될 때까지 각 구간의 기록을 확인한다. 이에 맞춰 방화벽, 침입 탐지와 보안 기록의 관계가 드러나도록 제목을 고쳤다.",
     targetRoutes: ["isms-aml/isms-security-infra"],
   },
   "ai/model-vram-budgeting": {
@@ -6366,7 +6366,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/gpu-arch-hopper": "178ef203ae455409",
   "gpu/cuda-persistent-kernels": "ac071d156a1c6dc9",
   "gpu/cuda-register-pressure": "e82ea73e41e545b2",
-  "isms-aml/isms-security-infra": "d551fbdec8983e70",
+  "isms-aml/isms-security-infra": "1cc476c9831bd266",
   "ai/lora-finetuning": "a75f83e82d6d3cbe",
   "ai/lora-training-and-release": "9bcb0639475937c3",
   "ai/multi-agent-implementation": "255ee2a7bbf2c70f",

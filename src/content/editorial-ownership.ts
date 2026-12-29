@@ -13892,10 +13892,10 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "isms-encryption": {
-    title: "ISMS 데이터 보호·password hash·key lifecycle 글이 소유하는 범위",
+    title: "계좌번호와 비밀번호의 보관 및 키 관리",
     owns: [
-      "Reversible data와 password primitive 선택",
-      "DEK/KEK envelope와 rotation·backup·revoke·recovery gate",
+      "원문을 다시 읽는 자료와 로그인 검증에 쓰는 값의 차이",
+      "자료용 키와 관리용 키를 교체하고 백업을 복구하며 사용을 중지하는 절차",
     ],
     reuses: [
       { label: "암호학 기초", href: "/cs/crypto/crypto-basics" },
@@ -13904,15 +13904,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "standard",
-        rule: "Key lifecycle은 NIST SP 800-57 Part 1 Rev.5 범위에 귀속한다.",
+        rule: "키 사용 기간과 복구 원칙은 NIST SP 800-57 Part 1 Rev. 5에서 확인한다.",
       },
       {
         kind: "standard",
-        rule: "Password·storage 권고는 검증 시점의 OWASP guidance로 versioning한다.",
+        rule: "비밀번호와 저장 자료 보호 지침은 검토할 때의 OWASP 문서와 설정을 기록한다.",
       },
       {
         kind: "project-measurement",
-        rule: "DB/hash 유출·unauthorized decrypt·partial rotation·backup loss를 재생한다.",
+        rule: "시험용 사본, 권한이 없는 열람 요청, 키 교체 중단, 백업 손실의 결과를 확인한다.",
       },
     ],
   },
@@ -14580,123 +14580,123 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "isms-backup-recovery": {
-    title: "ISMS backup·recovery 운영 글이 소유하는 범위",
+    title: "급여 자료와 업무를 복구한 뒤 재개를 승인하는 과정",
     owns: [
-      "BIA에서 목표·실제 RPO/RTO를 분리하는 방법",
-      "Backup failure domain·dependency consistency·restore acceptance와 drill release gate",
+      "업무 영향 분석을 바탕으로 정한 두 복구 목표를 실제 측정값과 대조하는 방법",
+      "장애 영역을 나누고 서로 맞는 사본을 복원한 뒤 업무를 시험해 정상화를 승인하는 기준",
     ],
     reuses: [
       {
-        label: "KMS key lifecycle",
+        label: "키 관리 서비스에서 키를 관리하는 과정",
         href: "/cs/isms-aml/isms-encryption#key-lifecycle",
       },
       {
-        label: "Run artifact provenance",
+        label: "실행에 사용한 자료와 프로그램의 출처",
         href: "/cs/ai/agent-devlog-patterns",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "Contingency-planning lifecycle은 NIST SP 800-34 Rev.1 범위에 귀속한다.",
+        rule: "복구 전략과 훈련을 포함한 비상계획은 NIST SP 800-34 Rev. 1을 참고한다.",
       },
       {
         kind: "primary-source",
-        rule: "국내 인증 확인사항은 2023 KISA 안내서와 2026-08-14 현행 법령을 구분한다.",
+        rule: "국내 인증 안내서의 점검 항목과 적용 시점의 법령을 구분한다.",
       },
       {
         kind: "project-measurement",
-        rule: "삭제·손상·region outage·KMS deny에서 실제 RPO/RTO·업무 oracle·rollback을 측정한다.",
+        rule: "삭제와 손상, 지역 장애, 키 사용 거절을 가정해 공백과 중단 시간, 급여 처리 결과, 이전 상태로 돌아갈 수 있는지 확인한다.",
       },
     ],
   },
   "isms-incident-response": {
-    title: "ISMS incident-response 운영 글이 소유하는 범위",
+    title: "급여 파일 반출 경보를 조사하고 정상화를 결정하는 과정",
     owns: [
-      "Alert→incident severity·scope·owner 승격과 containment evidence",
-      "Eradication·identity·service·monitoring recovery acceptance와 post-incident control verification",
+      "관측한 일과 경보에서 출발해 사고의 심각도와 범위, 책임자를 정하고 확산을 막은 근거를 남기는 방법",
+      "원인과 접근 수단을 정리하고 서비스와 감시 상태를 확인한 뒤 개선한 절차를 시험하는 방법",
     ],
     reuses: [
       { label: "Postmortem·lesson 경계", href: "/cs/ai/agent-devlog-patterns" },
       {
-        label: "Identity lifecycle",
+        label: "계정과 권한을 발급하고 회수하는 절차",
         href: "/cs/isms-aml/isms-auth-management",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "Incident-response lifecycle은 NIST SP 800-61 Rev.3 범위에 귀속한다.",
+        rule: "사고 대응 체계를 위험 관리에 통합하는 원칙은 NIST SP 800-61 Rev. 3에서 확인한다.",
       },
       {
         kind: "primary-source",
-        rule: "국내 인증 확인사항은 KISA 안내서와 incident별 법적 통지 의무를 구분한다.",
+        rule: "국내 인증 점검 항목과 사고별 통지 의무를 구분한다.",
       },
       {
         kind: "project-measurement",
-        rule: "False negative·volatile evidence loss·credential residue·recovery relapse를 재생한다.",
+        rule: "놓친 반출과 증거 손실, 남은 접근 수단, 복구 뒤의 재발을 같은 조건에서 다시 시험한다.",
       },
     ],
   },
   "isms-dev-security": {
-    title: "ISMS secure-development·change 글이 소유하는 범위",
+    title: "권한을 고친 코드가 실제로 배포됐는지 확인하는 과정",
     owns: [
-      "Threat scenario를 test 가능한 change contract로 바꾸는 방법",
-      "Layered verification·artifact provenance·canary·rollback release gate",
+      "발생하면 안 되는 상황을 반복해서 확인할 수 있는 시험으로 바꾸는 방법",
+      "여러 검사의 결과와 배포 파일의 출처를 확인하고 일부에 먼저 적용한 뒤 확대하거나 복구하는 기준",
     ],
     reuses: [
       {
-        label: "Run artifact provenance",
+        label: "실행한 작업과 결과물의 관계",
         href: "/cs/ai/agent-devlog-patterns",
       },
       {
-        label: "Application authorization",
+        label: "서비스의 접근 권한 검사",
         href: "/cs/isms-aml/isms-access-control",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "Secure-SDLC practice는 NIST SSDF v1.1과 pinned OWASP ASVS release 범위에 귀속한다.",
+        rule: "개발 과정의 보안 활동은 NIST SSDF 1.1과 검토한 OWASP ASVS 판본의 범위에서 설명한다.",
       },
       {
         kind: "primary-source",
-        rule: "국내 개발·변경관리 확인사항은 KISA 안내서와 현행 조직 policy를 구분한다.",
+        rule: "국내 인증 안내서가 제시한 점검 항목을 조직의 현행 정책과 대조한다.",
       },
       {
         kind: "project-measurement",
-        rule: "SAST pass/IDOR fail·artifact mismatch·schema rollback·canary auth failure를 paired 검사한다.",
+        rule: "정적 분석이 놓친 열람 오류, 파일 불일치, 데이터 구조 복구, 제한 배포의 권한 검사를 기존 버전과 비교한다.",
       },
     ],
   },
   "isms-security-infra": {
-    title: "ISMS security-infrastructure 운영 글이 소유하는 범위",
+    title: "급여 조회에서 확인할 통신 구간과 기록",
     owns: [
-      "Firewall·WAF·IDS/IPS·VPN·SIEM의 local decision과 비보장",
-      "Zone·flow policy, telemetry correlation과 paired traffic release gate",
+      "방화벽과 웹 방화벽, IDS와 IPS, VPN, SIEM이 각각 확인하는 내용과 한계",
+      "구간별 허용 규칙과 기록 대조, 정책 변경 전후의 시험",
     ],
     reuses: [
       {
-        label: "Network zone·flow policy",
+        label: "통신 구역과 연결 규칙",
         href: "/cs/isms-aml/isms-access-control#network-segmentation",
       },
       {
-        label: "Application authorization",
+        label: "서비스의 열람 권한",
         href: "/cs/isms-aml/isms-access-control",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "Firewall·log-management 원칙은 NIST SP 800-41 Rev.1·SP 800-92 범위에 귀속한다.",
+        rule: "방화벽 정책과 기록 관리의 일반 원칙은 NIST SP 800-41 Rev. 1과 SP 800-92에서 확인한다.",
       },
       {
         kind: "primary-source",
-        rule: "국내 보안시스템 확인사항은 KISA 안내서와 현행 architecture를 구분한다.",
+        rule: "국내 인증 안내서에서 요구하는 점검 항목을 조직의 현재 구성과 대조한다.",
       },
       {
         kind: "project-measurement",
-        rule: "허용·금지·attack·sensor failure traffic에서 signal·action·receipt·latency를 paired 검사한다.",
+        rule: "허용·금지 요청과 모의 공격, 장치 장애에 대한 경보와 조치, 전달 기록, 소요 시간을 같은 조건에서 비교한다.",
       },
     ],
   },

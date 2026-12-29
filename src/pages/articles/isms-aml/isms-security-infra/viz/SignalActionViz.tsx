@@ -7,24 +7,24 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "IDS는 보고 신호를 냅니다",
-    summary: "alert · 트래픽은 그대로 흐름",
-    note: "IDS는 packet·flow·host telemetry를 보고 signature나 anomaly에 맞으면 signal(alert)을 냅니다. 흐름을 멈추지는 않습니다. Alert가 떴다는 것이 곧 incident라는 뜻도 아닙니다.",
+    label: "IDS가 이상 징후를 알린다",
+    summary: "경보가 울려도 통신은 계속된다",
+    note: "IDS는 패킷, 통신 흐름, 단말 기록을 살핀다. 알려진 특징이나 평소와 다른 움직임을 발견하면 경보를 낸다. 사고 여부는 조사로 확인한다.",
   },
   {
-    label: "IPS는 경로 안에서 action을 실행합니다",
-    summary: "inline · drop·reset·rate limit",
-    note: "IPS는 트래픽이 반드시 지나는 inline 위치에 있어서 drop(버림)·reset(연결 끊음)·rate limit(속도 제한) 같은 action을 실행할 수 있습니다. 그래도 action 하나가 공격 전체를 막았다는 뜻은 아닙니다.",
+    label: "IPS가 통신 경로에서 조치한다",
+    summary: "패킷 폐기, 연결 중단, 전송량 제한",
+    note: "IPS는 패킷이 지나는 위치에서 정책에 따라 통신을 제한할 수 있다. 한 건을 막았어도 남은 피해를 확인해야 한다.",
   },
   {
-    label: "IPS를 비켜 가는 길이 있으면",
-    summary: "alert는 떴지만 차단은 0",
-    note: "packet이 IPS를 거치지 않는 bypass path로 가면 IDS alert는 남아도 막힌 것은 없습니다. 실제 packet path와 enforcement receipt(차단 장비가 action을 실행했다는 기록)를 확인하고, 이 길을 coverage gap으로 표시합니다.",
+    label: "패킷이 IPS를 지나지 않았다면",
+    summary: "IDS 경보 한 건 · IPS 차단 영 건",
+    note: "IDS의 경보는 남아도 이 패킷은 IPS를 지나지 않았다. 실제 경로와 장치의 조치 내역을 맞춰 보고 감시가 닿지 않은 구간을 기록한다.",
   },
   {
-    label: "IPS가 멈추면 둘 중 하나",
-    summary: "fail-open 또는 fail-closed",
-    note: "Fail-open은 장비가 멈춰도 트래픽을 검사 없이 통과시키는 모드이고, fail-closed는 장비와 함께 트래픽도 멈추는 모드입니다. 어느 쪽인지를 sensor coverage·packet loss와 함께 기록합니다.",
+    label: "IPS가 멈춘 뒤의 두 가지 설정",
+    summary: "검사 없이 허용하거나 통신을 중단한다",
+    note: "고장 때 통과시키는 설정을 fail-open, 고장 때 차단하는 설정을 fail-closed라고 한다. 앞의 경우에는 검사하지 못한 범위를, 뒤의 경우에는 업무가 멈추는 범위를 확인한다.",
   },
 ] as const;
 
@@ -41,11 +41,11 @@ const IPS_W = 64;
 export default function SignalActionViz() {
   return (
     <SceneShell
-      eyebrow="Signal과 action"
-      title="신호를 낸 것과 막은 것은 다른 기록입니다"
-      description="파란 선이 트래픽이 가는 길, 경로 위 상자가 IPS, 경로 옆 상자가 IDS입니다."
-      note="IDS를 경로 옆에 둔 배치는 ‘신호만 낸다’를 보이려는 그림의 가정입니다. bypass 사례는 이 글 release 표의 ‘IDS alert지만 IPS bypass path 사용’ 행입니다."
-      ariaLabel="IDS의 신호, IPS의 inline 차단, bypass path, fail-open과 fail-closed"
+      eyebrow="탐지와 차단"
+      title="경보가 난 곳과 차단한 곳을 각각 찾는다"
+      description="파란 선은 통신 경로다. 경로 위에 IPS를, 옆에 IDS를 표시했다."
+      note="IDS가 통신을 관찰하는 예를 보이기 위해 경로 옆에 배치했다. 실제 배치는 운영 환경에 따라 다르다."
+      ariaLabel="IDS가 낸 경보와 IPS의 차단 기록, 감시하지 못한 구간과 고장 때의 두 가지 설정"
       scenes={SCENES}
       render={(active) => {
         const bypass = active === 2;
@@ -82,7 +82,7 @@ export default function SignalActionViz() {
             {(active === 0 || bypass) && (
               <g>
                 <rect x={136} y={24} width={44} height={22} rx={4} fill={ALERT} fillOpacity={0.15} stroke={ALERT} strokeWidth={1} />
-                <text x={158} y={39} fontSize={12} fontWeight={700} fill={ALERT} textAnchor="middle">alert</text>
+                <text x={158} y={39} fontSize={12} fontWeight={700} fill={ALERT} textAnchor="middle">경보</text>
               </g>
             )}
 
@@ -102,12 +102,12 @@ export default function SignalActionViz() {
             <text x={IPS_X + IPS_W / 2} y={PATH_Y + 4} fontSize={12.5} fontWeight={700} fill={failed ? MUTED : INK} textAnchor="middle">
               {failed ? "IPS 멈춤" : "IPS"}
             </text>
-            <text x={IPS_X + IPS_W / 2} y={PATH_Y - 24} fontSize={11} fill={MUTED} textAnchor="middle">inline</text>
+            <text x={IPS_X + IPS_W / 2} y={PATH_Y - 24} fontSize={11} fill={MUTED} textAnchor="middle">경로 위</text>
 
             {active === 1 && (
               <g>
                 <text x={IPS_X + IPS_W / 2} y={PATH_Y + 34} fontSize={12} fontWeight={700} fill={BAD} textAnchor="middle">
-                  drop · reset · rate limit
+                  폐기 · 중단 · 전송량 제한
                 </text>
                 <text x={IPS_X + IPS_W + 8} y={PATH_Y - 6} fontSize={13} fontWeight={700} fill={BAD}>✕</text>
               </g>
@@ -117,9 +117,9 @@ export default function SignalActionViz() {
               <g>
                 <path d={`M 130 ${PATH_Y} L 130 156 L 260 156 L 260 ${PATH_Y}`} fill="none" stroke={FLOW} strokeWidth={1.25} />
                 <polygon points={`260,${PATH_Y + 2} 256,${PATH_Y + 10} 264,${PATH_Y + 10}`} fill={FLOW} />
-                <text x={195} y={172} fontSize={12} fontWeight={700} fill={FLOW} textAnchor="middle">bypass path · IPS를 거치지 않음</text>
-                <text x={IPS_X + IPS_W / 2} y={PATH_Y + 34} fontSize={11.5} fill={MUTED} textAnchor="middle">action 없음</text>
-                <text x={16} y={192} fontSize={11.5} fontWeight={700} fill={BAD}>signal ≠ block · coverage gap</text>
+                <text x={195} y={172} fontSize={12} fontWeight={700} fill={FLOW} textAnchor="middle">IPS를 거치지 않은 경로</text>
+                <text x={IPS_X + IPS_W / 2} y={PATH_Y + 34} fontSize={11.5} fill={MUTED} textAnchor="middle">조치 없음</text>
+                <text x={16} y={192} fontSize={11.5} fontWeight={700} fill={BAD}>이 구간은 경보만 있고 차단 기록은 없다</text>
               </g>
             )}
 
@@ -139,10 +139,10 @@ export default function SignalActionViz() {
             )}
 
             {active === 0 && (
-              <text x={16} y={192} fontSize={11.5} fill={INK}>alert가 떠도 흐름은 그대로 · alert ≠ incident</text>
+              <text x={16} y={192} fontSize={11.5} fill={INK}>경보가 울려도 통신은 계속된다</text>
             )}
             {active === 1 && (
-              <text x={16} y={192} fontSize={11.5} fill={INK}>action 하나 ≠ 공격 전체를 막음</text>
+              <text x={16} y={192} fontSize={11.5} fill={INK}>한 건을 막은 뒤에도 남은 피해를 확인한다</text>
             )}
           </svg>
         );

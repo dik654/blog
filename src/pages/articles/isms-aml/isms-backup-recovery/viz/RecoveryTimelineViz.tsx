@@ -32,36 +32,36 @@ type Scene = {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "사고와 마지막 검증 지점",
-    summary: "12:00 손상 · 11:50 검증 log",
-    note: "급여 DB가 12시 00분에 손상됐고, 11시 50분 database log가 무결성과 consistency 검증을 통과한 마지막 복구 지점이라고 가정한 글의 사례입니다. 빨간 선이 장애 시각, 파란 점이 latest recoverable point입니다.",
+    label: "복구 지점과 장애 시각",
+    summary: "11시 50분까지 확인하고 정오에 중단",
+    note: "급여 데이터베이스가 정오에 멈췄다. 자료를 복원해 확인한 마지막 시점은 오전 11시 50분이다. 시간축의 파란 점에서 빨간 선까지 들어온 요청은 별도로 대조해야 한다.",
     point: -10,
     rpoTarget: null,
     showRpo: false,
     showRto: false,
   },
   {
-    label: "실제 RPO는 뒤로 잰다",
+    label: "장애 시각에서 뒤로 잰다",
     summary: "12:00 − 11:50 = 10분",
-    note: "RPO_real은 장애 시각에서 검증된 마지막 복구 지점까지, 곧 잃은 데이터 구간입니다. 10분을 잃었는데 목표가 5분이었다면 목표 미달입니다. 점선 칸이 목표, 채운 막대가 이번 사고에서 실제로 잃은 구간입니다.",
+    note: "정오에서 오전 11시 50분까지 거슬러 가면 10분이다. 허용한 공백은 5분이므로 목표보다 5분 길다. 이때 몇 건이 빠졌는지는 다른 기록과 대조해야 알 수 있다.",
     point: -10,
     rpoTarget: 5,
     showRpo: true,
     showRto: false,
   },
   {
-    label: "목표를 적어도 실제는 검증 지점이 정함",
-    summary: "목표 10분 · 실제 30분",
-    note: "바로 아래 문단의 예입니다. 목표를 10분이라고 적었더라도 복구 검증을 통과한 지점이 30분 전이면 실현한 RPO는 30분입니다. 사고 시각을 12:00에 두면 그 지점은 11:30입니다(가정). 파일이 있다는 사실이 아니라 restore와 consistency oracle 통과가 지점을 정합니다.",
+    label: "11시 30분까지만 복구했다면",
+    summary: "별도 사례 · 목표 10분과 결과 30분",
+    note: "이번에는 목표가 10분인 다른 훈련을 가정한다. 정오에 멈췄고 복원과 검증을 통과한 마지막 지점이 오전 11시 30분이라면 공백은 30분이다. 더 최근에 저장한 파일이 있어도 복원할 수 없으면 복구 지점으로 쓸 수 없다.",
     point: -30,
     rpoTarget: 10,
     showRpo: true,
     showRto: false,
   },
   {
-    label: "실제 RTO는 앞으로 잰다",
+    label: "장애 시각에서 앞으로 잰다",
     summary: "13:20 − 12:00 = 80분",
-    note: "RTO_real은 장애부터 서비스 owner가 업무 정상화를 승인한 13:20까지입니다. process 기동 시각이 아니라 검증과 traffic 전환까지 포함합니다. 목표 60분이었다면 20분 늦었고, 앞의 RPO 10분(목표 5분)과 함께 두 목표를 모두 놓친 훈련입니다.",
+    note: "첫 훈련으로 돌아가자. 정오부터 오후 1시 20분에 업무 재개를 승인할 때까지 80분이 걸렸다. 이 시간에는 격리된 환경에서 복원한 뒤 자료와 권한, 업무 결과를 확인하고 일부 요청을 시험한 시간도 들어 있다.",
     point: -10,
     rpoTarget: 5,
     showRpo: true,
@@ -105,10 +105,10 @@ function Row({ title, value, verdict, children }: { title: string; value: string
 export default function RecoveryTimelineViz() {
   return (
     <SceneShell
-      eyebrow="실제 RPO · RTO"
-      title="잃은 데이터는 사고에서 뒤로, 복구 시간은 사고에서 앞으로 잽니다"
-      description="가로축은 시각입니다. RPO(복구 시점 목표)는 얼마나 과거까지 되돌아가도 되는지, RTO(복구 시간 목표)는 중단 뒤 언제까지 업무를 승인받아야 하는지에 대한 사전 목표입니다. 점선 칸이 목표, 채운 막대가 실제 값입니다(3장면은 아래 문단의 별도 30분 예, 나머지는 이번 사고의 관측값)."
-      ariaLabel="12시 장애를 기준으로 실제 RPO와 RTO를 목표와 비교하는 시간축"
+      eyebrow="복구 목표와 훈련 결과"
+      title="자료의 공백은 장애 시각에서 뒤로, 업무 중단은 앞으로 잰다"
+      description="빨간 선은 장애 시각이다. 파란 막대는 복원한 지점까지의 간격이고 보라색 막대는 업무 재개까지 걸린 시간이다. 각각 복구 시점 목표(RPO), 복구 시간 목표(RTO)와 비교한다."
+      ariaLabel="정오의 장애에서 마지막 복구 지점과 업무 재개까지 각각 시간을 재는 그림"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -138,22 +138,22 @@ export default function RecoveryTimelineViz() {
             </div>
 
             <Row
-              title="RPO · 잃은 데이터"
+              title="RPO · 자료의 공백"
               value={scene.showRpo ? `실제 ${rpo}분 / 목표 ${target}분` : "−"}
               verdict={scene.showRpo && rpo > target ? "미달" : ""}
             >
               <Target from={-target} to={0} show={scene.showRpo} />
-              <Bar from={scene.point ?? 0} to={0} show={scene.showRpo} color="#2563eb" label={`실제 RPO ${rpo}분`} />
+              <Bar from={scene.point ?? 0} to={0} show={scene.showRpo} color="#2563eb" label={`자료의 공백 ${rpo}분`} />
               <div className="absolute top-0 h-full w-px bg-[#dc2626]" style={{ left: `${pct(0)}%` }} />
             </Row>
 
             <Row
-              title="RTO · 업무 승인까지"
+              title="RTO · 업무 재개까지"
               value={scene.showRto ? "실제 80분 / 목표 60분" : "−"}
               verdict={scene.showRto ? "미달" : ""}
             >
               <Target from={0} to={60} show={scene.showRto} />
-              <Bar from={0} to={80} show={scene.showRto} color="#7c3aed" label="실제 RTO 80분" />
+              <Bar from={0} to={80} show={scene.showRto} color="#7c3aed" label="업무 중단 80분" />
               <div className="absolute top-0 h-full w-px bg-[#dc2626]" style={{ left: `${pct(0)}%` }} />
               <div
                 className={`absolute top-1/2 -translate-x-full -translate-y-1/2 pr-1 font-mono text-[10px] font-bold transition-opacity duration-300 motion-reduce:transition-none ${scene.showRto ? "opacity-100" : "opacity-0"}`}
@@ -164,7 +164,7 @@ export default function RecoveryTimelineViz() {
             </Row>
 
             <p className={`text-[11px] leading-5 text-muted-foreground transition-opacity duration-300 motion-reduce:transition-none ${scene.showRto ? "opacity-100" : "opacity-0"}`}>
-              80분 안에 들어가는 것: 격리 복원 · 기술·업무·보안 oracle · canary · owner 승인. 구간별 길이는 글에 없어 나누어 그리지 않았습니다.
+              격리 복원과 기술 점검, 모의 급여 처리와 권한 확인, 일부 요청의 시험, 업무 재개 승인까지 걸린 시간을 합해 80분이다.
             </p>
           </div>
         );

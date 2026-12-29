@@ -24,19 +24,19 @@ const PARTS = ["Binary", "Schema", "Config", "Feature flag", "Credential generat
 
 const SCENES: readonly Scene[] = [
   {
-    label: "Canary 비교",
-    summary: "health 정상 · 403 fixture가 200",
-    note: "Canary에서 다섯 signal을 비교합니다. 실패 주입 표의 사례처럼 error rate 같은 health는 정상인데, 다른 직원 급여 조회가 403이어야 할 fixture가 200을 돌려받으면 이 release는 통과하지 못합니다. 오류율이 낮다는 사실은 authorization oracle을 대신하지 않습니다.",
+    label: "일부에 먼저 적용한다",
+    summary: "오류율은 낮지만 403 대신 200이 왔다",
+    note: "일부에 적용한 뒤 다섯 항목을 비교한다. 다른 직원의 급여를 요청했을 때 403으로 거절해야 하는데 200으로 급여가 돌아왔다. 전체 오류율만 보면 이 문제를 놓칠 수 있다.",
     signals: ["fail", "pass", "idle", "idle", "idle"],
     rolled: [false, false, false, false, false],
     external: "none",
-    verdict: "Canary 실패 → rollback",
+    verdict: "배포 중단과 복구",
     bad: true,
   },
   {
-    label: "Binary만 되돌리면",
-    summary: "나머지 네 칸은 지정 안 됨",
-    note: "이전 binary만 가리키면 schema·config·feature flag·credential generation은 rollback 대상에서 빠져, 새 release 때의 상태가 이전 binary와 맞는지 아무도 확인하지 않은 채 남습니다. 글은 rollback 대상이 이 넷을 포함해야 한다고 말합니다.",
+    label: "실행 파일만 돌리면",
+    summary: "함께 쓸 나머지 네 항목이 빠졌다",
+    note: "이전 실행 파일을 쓰려면 데이터 구조와 설정, 기능 전환 값, 인증 정보의 버전도 그 파일과 맞아야 한다.",
     signals: ["fail", "pass", "idle", "idle", "idle"],
     rolled: [true, false, false, false, false],
     external: "none",
@@ -45,8 +45,8 @@ const SCENES: readonly Scene[] = [
   },
   {
     label: "호환되는 묶음으로",
-    summary: "이전 binary + 호환되는 네 칸",
-    note: "Rollback target은 이전 binary와 함께 그 binary와 호환되는(compatible) schema·config·feature flag·credential generation을 한 묶음으로 가리킵니다. 호환되는 버전이 꼭 직전 버전이라는 뜻은 아닙니다. 글의 실패 표처럼 expand/contract migration으로 넓혀 둔 schema는 이전 binary와 함께 그대로 쓸 수 있습니다.",
+    summary: "이전 실행 파일과 함께 쓸 네 항목",
+    note: "실행 파일과 호환되는 데이터 구조, 설정, 기능 전환 값과 인증 정보 버전을 한 묶음으로 정해 둔다. 실제로 되돌릴 수 있어야 한다.",
     signals: ["fail", "pass", "idle", "idle", "idle"],
     rolled: [true, true, true, true, true],
     external: "none",
@@ -54,13 +54,13 @@ const SCENES: readonly Scene[] = [
     bad: false,
   },
   {
-    label: "외부로 나간 effect",
-    summary: "되돌릴 수 없음 → reconcile",
-    note: "그 사이 이미 외부로 보낸 notification·payment는 rollback으로 거둘 수 없습니다. Idempotency receipt(같은 요청을 다시 처리해도 한 번만 반영되게 남긴 요청별 기록)로 무엇이 실제로 나갔는지 맞춰 봅니다(reconcile).",
+    label: "외부에 이미 보낸 요청",
+    summary: "외부 처리 기록과 대조한다",
+    note: "이미 발송한 알림이나 외부 결제 요청은 프로그램을 복구한 뒤에도 남는다. 같은 요청을 식별하는 번호와 외부에서 받은 처리 기록을 맞춰 중복을 피한다.",
     signals: ["fail", "pass", "idle", "idle", "idle"],
     rolled: [true, true, true, true, true],
     external: "reconcile",
-    verdict: "외부 effect는 receipt로 대조",
+    verdict: "외부 처리는 기록으로 대조한다",
     bad: false,
   },
 ];
@@ -70,10 +70,10 @@ const MARK_TEXT: Record<Mark, string> = { idle: "—", pass: "정상", fail: "�
 export default function RollbackScopeViz() {
   return (
     <SceneShell
-      eyebrow="Canary와 rollback"
-      title="되돌릴 수 있는 묶음과 이미 밖으로 나간 effect를 나눕니다"
-      description="왼쪽은 canary에서 비교하는 signal, 오른쪽은 rollback이 가리키는 다섯 칸입니다. 이 사례에서 결과를 글이 말하지 않은 signal은 —로 비워 둡니다."
-      ariaLabel="canary 실패 뒤 rollback 범위와 외부 effect reconcile"
+      eyebrow="제한 배포와 복구"
+      title="프로그램을 복구한 뒤에도 이미 보낸 요청은 남는다"
+      description="왼쪽에서 제한 배포의 결과를 비교하고 오른쪽에서 복구할 다섯 항목을 확인한다. 권한 없는 요청이 성공한 사례를 따라가 보자."
+      ariaLabel="제한 배포에서 잘못된 응답이 나온 뒤 복구해야 할 항목과 별도로 대조할 외부 처리 기록"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

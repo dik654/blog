@@ -17766,7 +17766,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Business impact · recovery objective",
     definition:
-      "업무 중단·데이터 손실의 허용 범위에서 목표 RPO·RTO를 정하고 실제 latest recoverable point와 service acceptance time을 별도로 측정하는 복구 계약입니다.",
+      "업무가 견딜 수 있는 자료 손실과 중단 시간을 기준으로 목표를 정한다. 실제로 복구할 수 있었던 시점과 업무 재개를 승인한 시각을 각각 측정한다.",
     canonicalHref: "/cs/isms-aml/isms-backup-recovery#bia-rpo-rto",
   },
   "backup-copy-failure-domain": {
@@ -17775,7 +17775,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Backup-copy failure domain",
     definition:
-      "Backup 사본이 production과 region·credential·retention·operator·ransomware failure를 공유하지 않는지 식별하고 분리하는 보존 경계입니다.",
+      "같은 지역의 장애, 공통 계정의 권한, 보존 설정, 관리자의 실수나 랜섬웨어로 운영 자료와 백업을 함께 잃을 수 있는지 점검해 보관 환경을 나눈다.",
     canonicalHref: "/cs/isms-aml/isms-backup-recovery#bia-rpo-rto",
   },
   "restore-dependency-consistency-point": {
@@ -17784,7 +17784,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Restore dependency consistency point",
     definition:
-      "DB snapshot·ordered log·object·key·schema·binary를 같은 recovery generation으로 복원하고 기술·업무 oracle로 일관성을 확인하는 지점입니다.",
+      "데이터베이스 사본과 변경 기록, 파일, 키, 데이터 구조와 프로그램이 서로 맞도록 한 묶음으로 복원한 뒤 기술 점검과 업무 시험을 거친다.",
     canonicalHref: "/cs/isms-aml/isms-backup-recovery#backup-restore",
   },
   "recovery-drill-release-gate": {
@@ -17793,7 +17793,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Recovery-drill release gate",
     definition:
-      "삭제·손상·region outage·KMS 거부를 주입하고 실제 RPO/RTO·업무 oracle·canary·rollback receipt를 확인하는 복구 채택 기준입니다.",
+      "삭제와 손상, 지역 장애, 키 사용 거절을 따로 시험한다. 자료의 공백과 중단 시간, 업무 결과, 제한 운영과 복구 기록을 대조해 새 절차를 채택할지 정한다.",
     canonicalHref: "/cs/isms-aml/isms-backup-recovery#recovery-release",
   },
   "incident-state-severity-owner": {
@@ -17802,7 +17802,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Incident state · severity · owner",
     definition:
-      "Raw event와 alert를 영향 asset·identity·data·scope·severity 근거와 incident commander가 있는 대응 record로 승격하는 경계입니다.",
+      "원본 기록으로 경보의 근거를 확인하고 관련 자산과 계정, 자료, 영향 범위, 심각도, 대응 책임자를 사고 기록에 적는다.",
     canonicalHref: "/cs/isms-aml/isms-incident-response#triage-containment",
   },
   "containment-evidence-preservation": {
@@ -17811,7 +17811,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Containment · evidence preservation",
     definition:
-      "Token 폐기·격리·차단의 확산 억제 효과와 volatile evidence·업무 영향을 함께 판단하고 source·hash·clock·custody receipt를 보존하는 대응 방법입니다.",
+      "토큰 취소와 격리로 피해를 줄일 때 사라질 증거와 업무 영향을 따진다. 증거의 출처와 해시값, 시각, 인수인계 내역을 남긴다.",
     canonicalHref: "/cs/isms-aml/isms-incident-response#triage-containment",
   },
   "incident-recovery-acceptance": {
@@ -17820,7 +17820,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Incident recovery acceptance",
     definition:
-      "Eradication evidence, identity·key 회복, clean service verification, 재발 monitoring을 모두 통과해야 정상화를 허용하는 사고 복구 gate입니다.",
+      "원인을 제거하고 노출된 접근 수단을 정리한 뒤 서비스 동작과 재발 감시까지 확인해야 정상화를 승인한다.",
     canonicalHref: "/cs/isms-aml/isms-incident-response#evidence-recovery",
   },
   "postincident-control-verification": {
@@ -17829,7 +17829,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Post-incident control verification",
     definition:
-      "Timeline·impact·contributing condition에서 나온 action에 owner·기한·acceptance test를 붙이고 같은 공격 fixture로 개선 효과를 확인하는 회고 기준입니다.",
+      "사고 경위와 영향, 피해를 키운 조건에서 개선할 점을 찾는다. 담당자와 기한을 정하고 같은 모의훈련으로 효과를 확인한다.",
     canonicalHref: "/cs/isms-aml/isms-incident-response#incident-release",
   },
   "secure-development-change-contract": {
@@ -17838,7 +17838,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Secure-development change contract",
     definition:
-      "Software 변경 전에 threat actor·asset·precondition·forbidden effect·deterministic oracle를 명시하는 secure-SDLC 요구 계약입니다.",
+      "소프트웨어를 고치기 전에 사용자와 대상 자료, 시험 전제, 일어나면 안 되는 결과와 반복해서 확인할 판정 기준을 적는다.",
     canonicalHref: "/cs/isms-aml/isms-dev-security#secure-development",
   },
   "security-verification-layering": {
@@ -17847,7 +17847,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Security-verification layering",
     definition:
-      "Design/code review·deterministic test·SAST·SCA·secret scan·DAST의 서로 다른 관측 범위와 finding evidence를 분리해 결합하는 검증 방법입니다.",
+      "설계와 코드 검토, 기능 시험, 정적 분석, 구성 요소 분석, 비밀 정보 검사, 동적 분석의 범위를 구분한다. 도구별로 발견한 문제와 근거를 남긴다.",
     canonicalHref: "/cs/isms-aml/isms-dev-security#secure-development",
   },
   "software-artifact-provenance-promotion": {
@@ -17856,7 +17856,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Software artifact provenance · promotion",
     definition:
-      "Source commit·dependency lock·builder·tool·SBOM·signature에서 생성한 immutable digest를 staging·canary·production에 동일하게 승격하는 artifact 경계입니다.",
+      "원본 코드와 의존성 목록, 빌드 환경, 도구, 구성 명세와 서명을 배포 파일의 식별값에 연결한다. 시험 환경과 제한 배포, 운영 환경에서 같은 파일을 쓴다.",
     canonicalHref: "/cs/isms-aml/isms-dev-security#build-deploy-gate",
   },
   "secure-change-release-gate": {
@@ -17865,7 +17865,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Secure-change release gate",
     definition:
-      "Deterministic test·security verification·artifact provenance·canary를 함께 평가하고 compatible rollback target을 확인하는 software 변경 채택 기준입니다.",
+      "기능 시험과 보안 점검, 파일의 출처, 제한 배포 결과를 함께 보고 호환되는 이전 버전으로 되돌릴 수 있는지 확인한 뒤 적용 범위를 넓힌다.",
     canonicalHref: "/cs/isms-aml/isms-dev-security#change-release",
   },
   "security-zone-flow-enforcement": {
@@ -17874,7 +17874,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Security zone · flow enforcement",
     definition:
-      "Asset·zone·source·destination·service·identity·purpose·owner·expiry를 rule revision과 enforcement point에 묶는 network 접근 경계입니다.",
+      "자산과 구역, 출발지와 목적지, 서비스, 접속 주체, 목적, 담당자, 만료 시점을 기록한다. 규칙의 버전과 적용 지점도 함께 적는다.",
     canonicalHref: "/cs/isms-aml/isms-security-infra#zone-flow-policy",
   },
   "detection-enforcement-observation-separation": {
@@ -17883,7 +17883,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Detection · enforcement · observation separation",
     definition:
-      "IDS signal, IPS/WAF의 inline action, firewall reachability, VPN tunnel identity, application authorization과 SIEM case를 서로 다른 local result로 구분하는 원칙입니다.",
+      "방화벽의 연결 허용, IDS의 경보, IPS와 웹 방화벽의 실제 차단, VPN의 접속자 확인, 서비스의 권한 검사, SIEM의 조사 건을 각각 구별한다.",
     canonicalHref: "/cs/isms-aml/isms-security-infra#detect-enforce-observe",
   },
   "security-telemetry-correlation-receipt": {
@@ -17892,7 +17892,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Security telemetry correlation receipt",
     definition:
-      "Firewall·WAF·IDS/IPS·VPN·identity·application log를 common asset·identity·request/session·clock·rule generation으로 alert·case·response action에 연결하는 증거입니다.",
+      "자산과 접속 주체, 요청 또는 세션 번호, 시각, 규칙 버전을 기준으로 각 장치와 서비스의 원본 기록을 모은다. 경보와 조사 건, 대응 내역까지 연결한다.",
     canonicalHref: "/cs/isms-aml/isms-security-infra#detect-enforce-observe",
   },
   "security-infrastructure-release-gate": {
@@ -17901,7 +17901,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Security-infrastructure release gate",
     definition:
-      "허용·금지·attack·sensor failure traffic을 base와 candidate에 재생해 forbidden effect 0, signal·action·evidence, latency와 rollback을 검사하는 채택 기준입니다.",
+      "같은 정상 요청과 금지 요청, 모의 공격, 감지 장치 장애를 기존 정책과 새 정책에서 비교한다. 금지한 동작이 한 번도 일어나지 않았는지, 경보와 조치가 기록됐는지, 지연은 얼마인지, 이전 정책을 복구할 수 있는지 살핀다.",
     canonicalHref: "/cs/isms-aml/isms-security-infra#infra-release",
   },
   "aml-control-responsibility-chain": {
@@ -18229,7 +18229,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Data-protection primitive selection",
     definition:
-      "복원 필요성·위협·보존기간·접근 주체에 따라 reversible data는 AEAD/TLS, password는 비가역 password hash로 나누는 조직 보호 경계입니다.",
+      "자료를 다시 읽을 필요가 있는지, 보호할 대상과 보관 기간, 누가 읽는지를 기준으로 저장 방법을 정한다. 전송 구간과 저장 자료, 로그인 검증 기록을 구별한다.",
     canonicalHref: "/cs/isms-aml/isms-encryption#data-password-boundary",
   },
   "password-hash-parameter-record": {
@@ -18238,7 +18238,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Password-hash parameter record",
     definition:
-      "계정별 salt와 algorithm·memory/time/parallelism·version을 hash와 함께 저장해 login 검증과 점진적 rehash를 재현하는 credential artifact입니다.",
+      "계정별 솔트, 알고리즘과 버전, 메모리와 반복 횟수, 병렬 처리 설정을 해시와 함께 둔다. 로그인에 성공하면 새로운 정책에 맞춰 갱신할 수 있다.",
     canonicalHref: "/cs/isms-aml/isms-encryption#data-password-boundary",
   },
   "kms-key-lifecycle-envelope": {
@@ -18247,7 +18247,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "KMS key-lifecycle envelope",
     definition:
-      "Data key와 wrapping key의 purpose·tenant·generation·authorization을 분리하고 생성·배포·rotation·backup·recovery·revocation·destroy receipt를 잇는 조직 key 경계입니다.",
+      "자료용 키와 이를 감싸는 키를 사용할 목적, 조직, 버전과 권한을 구분한다. 생성과 배포, 교체, 백업과 복구, 사용 중지와 폐기 기록을 잇는다.",
     canonicalHref: "/cs/isms-aml/isms-encryption#key-lifecycle",
   },
   "encryption-rotation-recovery-gate": {
@@ -18256,7 +18256,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Encryption rotation · recovery release gate",
     definition:
-      "DB/hash 유출·unauthorized decrypt·partial rotation·backup-key loss를 재생해 plaintext leak 0, old-read/new-write 전환과 recovery·rollback evidence를 검사하는 채택 기준입니다.",
+      "시험용 사본에 원문이 남지 않았는지, 열람 요청이 제대로 거절됐는지 확인한다. 키 교체가 중단되거나 백업용 키를 쓸 수 없을 때의 복구 기록도 대조한다.",
     canonicalHref: "/cs/isms-aml/isms-encryption#release-gate",
   },
   "proof-msm-ntt-workload-contract": {
@@ -73202,26 +73202,26 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "password-hash-parameter-record",
     relation: "produces",
     reason:
-      "Credential은 reversible encryption 대신 password-hash record로 저장합니다.",
+      "비밀번호는 로그인 검증에 필요한 해시값과 설정을 보관한다.",
   },
   {
     from: "data-protection-primitive-selection",
     to: "kms-key-lifecycle-envelope",
     relation: "prerequisite",
-    reason: "Data 목적·tenant·보존기간이 DEK/KEK scope를 정합니다.",
+    reason: "자료를 쓰는 목적과 소속 조직, 보관 기간이 각 키로 보호할 범위를 정한다.",
   },
   {
     from: "kms-key-lifecycle-envelope",
     to: "encryption-rotation-recovery-gate",
     relation: "evaluates",
-    reason: "Generation·backup receipt가 rotation과 recovery를 검증합니다.",
+    reason: "키의 버전과 백업 기록을 대조해 교체와 복구가 제대로 끝났는지 확인한다.",
   },
   {
     from: "password-hash-parameter-record",
     to: "encryption-rotation-recovery-gate",
     relation: "evaluates",
     reason:
-      "Offline guess 비용과 login rehash를 breach fixture에서 검사합니다.",
+      "시험용 계정에서 해시 설정이 정책과 일치하고 로그인 후 필요한 설정이 갱신되는지 확인한다.",
   },
   {
     from: "ec-scalar-multiplication",
@@ -73878,98 +73878,98 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "backup-copy-failure-domain",
     relation: "constrains",
     reason:
-      "업무가 허용한 손실·중단 범위가 사본 주기·retention·독립 배치 요구를 정합니다.",
+      "허용할 수 있는 자료 손실과 업무 중단 시간에 따라 사본을 만드는 주기와 보관 기간, 장소를 정한다.",
   },
   {
     from: "kms-key-lifecycle-envelope",
     to: "backup-copy-failure-domain",
     relation: "constrains",
     reason:
-      "Backup ciphertext와 wrapped key의 별도 custody·recovery가 사본의 실제 failure domain을 정합니다.",
+      "암호화한 백업과 그 자료를 여는 데 필요한 키를 따로 보관한다. 한 곳에 장애가 났을 때 두 가지를 모두 복구할 수 있는지 확인한다.",
   },
   {
     from: "backup-copy-failure-domain",
     to: "restore-dependency-consistency-point",
     relation: "produces",
     reason:
-      "독립적으로 보존한 versioned 사본을 같은 recovery generation으로 선택해 복원합니다.",
+      "서로 다른 곳에 보존한 사본 가운데 자료와 버전이 맞는 한 묶음을 골라 복원한다.",
   },
   {
     from: "restore-dependency-consistency-point",
     to: "recovery-drill-release-gate",
     relation: "evaluates",
     reason:
-      "Dependency·기술·업무 oracle을 통과한 consistency point만 traffic 전환 후보가 됩니다.",
+      "관련 자료가 서로 맞고 기술 점검과 업무 시험을 통과한 시점만 실제 요청을 받을 후보로 삼는다.",
   },
   {
     from: "encryption-rotation-recovery-gate",
     to: "recovery-drill-release-gate",
     relation: "prerequisite",
     reason:
-      "Backup key loss·rotation 중단에서도 decrypt·restore·rollback이 가능한지 함께 검사합니다.",
+      "키를 잃거나 교체 도중 작업이 멈췄을 때 어떤 사본을 읽고 복원할 수 있는지 시험한다. 복구에 실패하면 배포를 멈추고 안전한 이전 상태로 돌아갈 수 있는지도 확인한다.",
   },
   {
     from: "incident-state-severity-owner",
     to: "containment-evidence-preservation",
     relation: "produces",
     reason:
-      "확정한 scope·severity·owner가 containment action과 evidence budget을 정합니다.",
+      "사고의 범위와 심각도를 판단한 뒤 대응 책임자가 제한할 작업과 증거 수집에 쓸 시간을 정한다.",
   },
   {
     from: "containment-evidence-preservation",
     to: "incident-recovery-acceptance",
     relation: "prerequisite",
     reason:
-      "보존한 evidence와 typed containment receipt가 eradication·identity recovery 검증의 입력이 됩니다.",
+      "보존한 자료와 조치 기록을 대조해 원인을 제거했는지, 노출된 권한을 정리했는지 확인한다.",
   },
   {
     from: "incident-recovery-acceptance",
     to: "postincident-control-verification",
     relation: "produces",
     reason:
-      "사고 timeline·복구 failure가 owner와 acceptance test가 있는 후속 control을 만듭니다.",
+      "복구에 실패한 시점과 당시의 상황을 살펴 후속 조치와 담당자, 시험 기준을 정한다.",
   },
   {
     from: "postmortem-lesson-boundary",
     to: "postincident-control-verification",
     relation: "extends",
     reason:
-      "Generic postmortem·lesson 경계를 security incident의 재주입·release verification으로 구체화한다.",
+      "회고에서 얻은 교훈을 보안 사고에 적용해 같은 조건에서 대응을 다시 시험하고 개선한 절차의 적용 여부를 결정한다.",
   },
   {
     from: "secure-development-change-contract",
     to: "security-verification-layering",
     relation: "constrains",
     reason:
-      "Threat actor·forbidden effect·oracle가 필요한 review·test·scanner 범위를 정합니다.",
+      "누구의 어떤 행동을 막을지, 결과를 어떻게 판단할지에 따라 필요한 검토와 시험, 자동 검사의 범위가 달라진다.",
   },
   {
     from: "security-verification-layering",
     to: "software-artifact-provenance-promotion",
     relation: "produces",
     reason:
-      "검증 receipt가 정확한 source·dependency·builder generation에 묶여야 배포 artifact를 식별할 수 있습니다.",
+      "검사 기록에 정확한 코드와 의존성, 빌드 환경의 버전을 남겨야 검사한 파일을 찾을 수 있다.",
   },
   {
     from: "run-artifact-provenance",
     to: "software-artifact-provenance-promotion",
     relation: "extends",
     reason:
-      "Generic run-to-artifact provenance를 software build·SBOM·signature·environment promotion으로 구체화한다.",
+      "프로그램을 실행한 기록에서 결과물까지 따라가는 방법을 빌드, 구성 명세, 서명, 환경별 배포에 적용한다.",
   },
   {
     from: "software-artifact-provenance-promotion",
     to: "secure-change-release-gate",
     relation: "prerequisite",
     reason:
-      "검사한 것과 같은 immutable digest만 canary·production 승격 후보가 됩니다.",
+      "시험한 파일과 식별값이 같은 파일만 일부에 먼저 적용하거나 운영 환경에 배포한다.",
   },
   {
     from: "security-verification-layering",
     to: "secure-change-release-gate",
     relation: "evaluates",
     reason:
-      "Deterministic negative test와 risk-specific security findings가 release decision의 독립 입력입니다.",
+      "금지한 요청이 실패했는지, 예상한 위험에 맞는 검사에서 무엇을 찾았는지를 각각 확인해 배포를 결정한다.",
   },
   {
     from: "network-segmentation-reachability-boundary",
@@ -73983,28 +73983,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "detection-enforcement-observation-separation",
     relation: "constrains",
     reason:
-      "실제 packet/request path와 enforcement point가 signal·allow·drop 결과의 owner를 정합니다.",
+      "패킷과 요청이 지난 지점을 따라가며 어느 장치에서 무엇을 탐지하고 허용하거나 막았는지 확인한다.",
   },
   {
     from: "detection-enforcement-observation-separation",
     to: "security-telemetry-correlation-receipt",
     relation: "produces",
     reason:
-      "각 sensor·enforcer의 local result가 raw event에서 case·response까지 correlation input이 됩니다.",
+      "장치별 판정과 조치 기록을 모아 같은 사건을 찾고 대응 과정을 재구성한다.",
   },
   {
     from: "security-telemetry-correlation-receipt",
     to: "security-infrastructure-release-gate",
     relation: "evaluates",
     reason:
-      "Paired traffic에서 signal·action·delivery provenance와 latency를 재생해 candidate policy를 검증합니다.",
+      "두 정책에 같은 요청을 보낸 뒤 경보부터 조치와 담당자 전달까지의 기록과 소요 시간을 비교한다.",
   },
   {
     from: "security-zone-flow-enforcement",
     to: "security-infrastructure-release-gate",
     relation: "evaluates",
     reason:
-      "허용 flow 성공과 forbidden network effect 0을 같은 policy generation에서 확인합니다.",
+      "같은 버전의 정책에서 정상 통신이 성공하고 금지한 통신은 한 번도 성공하지 않았는지 확인한다.",
   },
   {
     from: "aml-control-responsibility-chain",
@@ -74150,7 +74150,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "privacy-deletion-derivative-closure",
     relation: "constrains",
     reason:
-      "Immutable backup·key·restore failure domain이 즉시 삭제와 tombstone 재삭제의 실제 가능 범위를 정합니다.",
+      "보존 중인 사본을 변경할 수 있는지와 키 관리, 복원 절차에 따라 즉시 지울 수 있는 자료와 복구 후 삭제 기록을 다시 적용해야 하는 자료가 달라진다.",
   },
   {
     from: "privacy-deletion-derivative-closure",
@@ -75438,7 +75438,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "wallet-recovery-generation",
     relation: "extends",
     reason:
-      "일반 key lifecycle을 wallet share·approver·signer·recovery artifact generation으로 구체화합니다.",
+      "키 관리 원칙을 지갑에 적용할 때는 분할 보관한 자료와 승인자, 서명 담당자, 복구 자료의 버전을 함께 확인한다.",
   },
   {
     from: "withdrawal-intent-chain-reconciliation",

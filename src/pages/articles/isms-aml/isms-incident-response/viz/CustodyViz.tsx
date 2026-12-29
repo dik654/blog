@@ -6,35 +6,35 @@ import SceneShell from "./SceneShell";
  * 왼쪽 = 원본 보관, 가운데 = 조사 사본, 오른쪽 = 취급 기록(chain of custody).
  * hash 값과 기록 줄은 설명용 가정입니다.
  */
-const TAGS = ["hash", "수집 시각", "source", "tool version", "custodian", "timezone·clock drift"] as const;
+const TAGS = ["해시값", "수집 시각", "출처", "도구 버전", "보관 책임자", "시간대와 시계 오차"] as const;
 
 const LOG = [
-  "수집 · custodian 지정 · hash 기록",
-  "조사 사본 생성 · 사본 hash 대조",
-  "분석가 사본 열람 · 접근 이력 추가",
+  "원본 수집과 보관 담당자 지정, 해시값 기록",
+  "조사용 사본을 만들고 해시값 대조",
+  "분석가가 사본을 열람한 시각 기록",
 ] as const;
 
 const SCENES = [
   {
     label: "원본 보존",
-    summary: "원본에 출처 정보를 붙임",
+    summary: "원본의 출처와 수집 시각을 적는다",
     copy: false,
     logRows: 1,
-    note: "원본 log·disk image·cloud audit record에 hash, 수집 시각, source, tool version, custodian(보관 책임자)과 접근 이력을 붙여 보존합니다. timezone과 clock drift도 함께 기록합니다. Hash는 파일 내용에서 계산한 짧은 지문으로, 내용이 한 글자라도 바뀌면 값이 달라집니다.",
+    note: "원본 기록과 저장 장치의 복제본, 클라우드 감사 기록을 보관할 때 수집 시각과 출처를 함께 남긴다. 파일에서 계산한 해시값을 따로 보관하면 나중에 사본을 만들었을 때 내용이 바뀌었는지 확인할 수 있다.",
   },
   {
-    label: "사본 분리",
-    summary: "조사는 사본에서",
+    label: "사본에서 조사한다",
+    summary: "원본과 사본의 해시값을 비교한다",
     copy: true,
     logRows: 3,
-    note: "조사용 사본과 원본을 분리합니다. 분석은 사본에서 하고, 원본은 최소 접근으로 보관합니다. 사본을 만들고 열 때마다 취급 기록에 한 줄씩 쌓입니다.",
+    note: "원본을 열 수 있는 사람을 제한하고 분석가는 사본으로 조사한다. 사본을 만들고 열 때마다 누가 언제 무엇을 했는지 기록한다.",
   },
   {
-    label: "기록이 보장하는 것",
-    summary: "취급 재현 ≠ 내용의 진실",
+    label: "무엇을 입증할 수 있을까?",
+    summary: "보관 경위와 기록 내용의 사실 여부",
     copy: true,
     logRows: 3,
-    note: "Chain of custody는 파일이 진실이라는 보장이 아니라 누가 어떻게 취급했는지 재현하는 기록입니다. 기록이 완벽해도 원본 log 내용 자체가 사실인지는 별도로 판단해야 합니다.",
+    note: "인수인계와 열람 기록을 보면 담당자가 자료를 어떻게 다뤘는지 알 수 있다. 원본 기록에 적힌 일이 실제로 일어났는지 판단하려면 다른 자료도 대조해야 한다.",
   },
 ] as const;
 
@@ -52,9 +52,9 @@ export default function CustodyViz() {
   return (
     <SceneShell
       eyebrow="증거 보존"
-      title="원본은 그대로 두고, 사본에서 조사하고, 취급을 한 줄씩 기록합니다"
-      description="왼쪽부터 원본 보관, 조사 사본, 취급 기록입니다. Hash 값과 기록 줄은 설명용 가정입니다."
-      ariaLabel="원본 증거 보존, 조사 사본 분리, chain of custody 기록"
+      title="원본에서 조사용 사본까지 누가 자료를 다뤘을까?"
+      description="원본을 보관하고 사본을 만든 뒤 누가 열어 봤는지 기록한다. 해시값과 기록은 예시다."
+      ariaLabel="원본 보관과 조사용 사본 분리, 인수인계와 열람 기록"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -63,8 +63,8 @@ export default function CustodyViz() {
           <div className="min-w-0 space-y-2">
             <div className="grid min-w-0 gap-2 sm:grid-cols-3">
               <Box title="원본 (최소 접근)" tone={active === 0 ? "on" : "off"}>
-                <p className="text-xs font-semibold">급여 export API log (가정)</p>
-                <p className="mt-1 font-mono text-[10px] text-muted-foreground">hash 3f9a…c1 (가정)</p>
+                <p className="text-xs font-semibold">급여 파일 전송 기록</p>
+                <p className="mt-1 font-mono text-[10px] text-muted-foreground">해시값 3f9a…c1</p>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {TAGS.map((tag) => (
                     <span key={tag} className="rounded border border-border px-1 text-[10px] leading-4 text-muted-foreground">{tag}</span>
@@ -73,9 +73,9 @@ export default function CustodyViz() {
               </Box>
               <Box title="조사 사본" tone={scene.copy ? (last ? "off" : "on") : "dim"}>
                 <p className={`text-xs font-semibold ${scene.copy ? "" : "text-muted-foreground/50"}`}>{scene.copy ? "분석가가 여는 쪽" : "아직 없음"}</p>
-                <p className={`mt-1 font-mono text-[10px] ${scene.copy ? "text-muted-foreground" : "text-muted-foreground/40"}`}>{scene.copy ? "hash 3f9a…c1 = 원본과 같음" : "hash 없음"}</p>
+                <p className={`mt-1 font-mono text-[10px] ${scene.copy ? "text-muted-foreground" : "text-muted-foreground/40"}`}>{scene.copy ? "해시값 3f9a…c1 · 원본과 일치" : "해시값 없음"}</p>
               </Box>
-              <Box title="취급 기록 (chain of custody)" tone={last ? "on" : "off"}>
+              <Box title="인수인계와 열람 기록" tone={last ? "on" : "off"}>
                 <ol className="space-y-1">
                   {LOG.map((row, index) => (
                     <li key={row} className={`border-l pl-2 text-[10px] leading-4 ${index < scene.logRows ? "border-[#2563eb] text-foreground" : "border-border/40 text-muted-foreground/40"}`}>

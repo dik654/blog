@@ -28,58 +28,58 @@ type Scene = {
 const SCENES: readonly Scene[] = [
   {
     label: "SAST",
-    summary: "실행하지 않고 source를 읽음",
-    note: "SAST는 code를 실행하지 않고 source나 intermediate representation(분석 도구가 source를 바꿔 둔 중간 형태)을 읽어 위험한 pattern과 data flow를 찾습니다. 실행 중인 API가 실제로 어떻게 응답하는지는 보지 않습니다.",
+    summary: "실행 전에 코드를 읽는다",
+    note: "정적 분석은 원본 코드나 중간 표현에서 문제가 될 수 있는 형태를 찾는다. 입력값이 코드 안에서 어디로 이어지는지도 확인한다.",
     layer: "source",
     tool: "SAST · 정적 분석",
-    reads: "Source·intermediate representation",
-    finds: "위험 pattern, 입력이 어디로 흘러가는지(data flow)",
+    reads: "원본 코드와 중간 표현",
+    finds: "위험한 코드 형태와 입력값의 흐름",
   },
   {
     label: "SCA",
-    summary: "가져다 쓴 dependency를 봄",
-    note: "SCA(software composition analysis)는 직접 쓴 code가 아니라 가져다 쓴 dependency의 identity·version을 알려진 advisory와 대조하고 license도 확인합니다.",
+    summary: "가져다 쓴 소프트웨어를 확인한다",
+    note: "구성 요소 분석은 다른 개발자가 만든 소프트웨어 중 어떤 버전을 사용했는지 확인한다. 해당 버전의 보안 권고 사항과 이용 조건도 본다.",
     layer: "deps",
-    tool: "SCA · dependency 분석",
-    reads: "Dependency identity·version",
-    finds: "Known advisory, license",
+    tool: "SCA · 구성 요소 분석",
+    reads: "구성 요소의 이름과 버전",
+    finds: "공개된 보안 권고와 이용 조건",
   },
   {
-    label: "Secret scan",
-    summary: "credential처럼 생긴 문자열",
-    note: "Secret scan은 commit에 섞여 들어간 credential pattern을 찾습니다. 같은 pull request라도 SAST·SCA와는 다른 층을 봅니다.",
+    label: "비밀 정보 검사",
+    summary: "인증 정보로 보이는 문자열",
+    note: "코드와 함께 저장한 문자열 중에 인증 정보로 보이는 것이 있는지 확인한다. 실제로 사용하는 값인지 담당자가 따로 점검한다.",
     layer: "text",
-    tool: "Secret scan",
-    reads: "Commit 안의 문자열",
-    finds: "Credential pattern",
+    tool: "비밀 정보 검사",
+    reads: "커밋에 들어간 문자열",
+    finds: "인증 정보일 수 있는 값",
   },
   {
     label: "DAST",
-    summary: "실행 중인 endpoint에 입력",
-    note: "DAST는 source를 읽지 않고 실행 중인 endpoint에 입력을 보내 관측 가능한 동작을 봅니다. 앞의 세 검사와 달리 결과는 code를 실제로 띄운 환경의 응답에서 나옵니다. 글의 통제 표처럼 이 환경과 account fixture는 고정(pinned)해 둡니다.",
+    summary: "실행한 서비스의 응답을 살핀다",
+    note: "동적 분석은 시험용 서비스를 실행하고 요청에 어떤 응답이 돌아오는지 확인한다. 실제로 검사한 요청과 환경에 한해 동작을 관찰할 수 있다.",
     layer: "runtime",
     tool: "DAST · 동적 분석",
-    reads: "실행 중인 endpoint의 요청·응답",
+    reads: "실행 중인 서비스의 요청과 응답",
     finds: "관측 가능한 동작",
   },
   {
-    label: "결과를 합치지 않음",
-    summary: "finding마다 따로 기록",
-    note: "네 검사는 서로 다른 층에서 나온 signal이므로 하나의 점수로 더하지 않습니다. Finding 하나마다 reproduction(다시 일으키는 방법), reachability(실제 경로로 닿는지), exploit precondition(악용에 필요한 조건)과 owner를 남깁니다.",
+    label: "발견한 문제를 각각 검토한다",
+    summary: "문제별로 재현 조건을 적는다",
+    note: "네 검사는 서로 다른 자료를 살핀다. 결과를 하나의 점수로 더하지 않는다. 문제마다 다시 확인할 조건과 실제 실행 경로, 영향을 미칠 전제, 누가 확인할지를 적는다.",
     layer: null,
     tool: "Finding 기록",
-    reads: "검사 하나가 낸 finding 하나",
-    finds: "Reproduction · reachability · exploit precondition · owner",
+    reads: "한 검사에서 발견한 문제 한 건",
+    finds: "재현 조건, 실제 경로, 발생 전제, 담당자",
   },
 ];
 
 export default function ScannerSignalViz() {
   return (
     <SceneShell
-      eyebrow="Layered checks"
-      title="검사 도구마다 같은 pull request의 다른 층을 봅니다"
-      description="왼쪽 네 칸은 급여 API의 권한 누락을 고치는 pull request 하나가 가진 층입니다. 테두리를 칠한 칸이 지금 검사가 읽는 층입니다."
-      ariaLabel="SAST, SCA, secret scan, DAST가 읽는 대상과 finding 기록 방식"
+      eyebrow="검사 범위"
+      title="같은 변경 요청에서 검사마다 다른 것을 찾는다"
+      description="급여 API의 권한 오류를 고친 변경 요청 한 건이다. 테두리로 강조한 칸이 각 검사에서 살피는 부분이다."
+      ariaLabel="정적 분석과 구성 요소 분석, 비밀 정보 검사와 동적 분석의 대상과 기록 방법"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
