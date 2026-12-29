@@ -15,13 +15,13 @@ interface LedgerScene extends ShellScene {
 }
 
 const SCENES: readonly LedgerScene[] = [
-  { label: "처음 보는 shape", summary: "평가 6 · 새 컴파일 6", note: "Key가 처음이라 config 6개를 전부 실행하고 binary를 새로 컴파일합니다(가정: 시작할 때 JIT cache가 비어 있음).", bestA: "busy", bestB: "empty", first: "new", second: "empty" },
-  { label: "둘째 shape · 속성 같음", summary: "평가 6 · 새 컴파일 0", note: "평가는 다시 6개지만 dtype·runtime 속성이 같으면 앞의 binary를 다시 실행할 수 있습니다. 평가 12번이 컴파일 12번은 아닙니다.", bestA: "kept", bestB: "busy", first: "reuse", second: "empty" },
-  { label: "둘째 shape · 속성 다름", summary: "평가 6 · 새 컴파일 일부~전부", note: "속성이 다르면 일부 또는 전부가 새 variant입니다. Variant 수는 실제 cache key 종류로 셉니다.", bestA: "kept", bestB: "busy", first: "kept", second: "maybe" },
-  { label: "같은 key 재요청", summary: "평가 0 · 새 컴파일 0", note: "기억한 best config를 바로 씁니다(오른쪽은 속성이 같았던 경우로 그렸습니다). 그래서 cold compile, cold autotune, warm launch를 따로 재야 합니다.", bestA: "kept", bestB: "kept", first: "kept", second: "empty" },
+  { label: "첫 입력 모양", summary: "평가 6건 · 새 컴파일 6건", note: "처음 보는 키라 설정 여섯 개를 전부 시험한다. JIT 캐시가 비어 있어 실행 파일도 여섯 개를 새로 만든다고 가정한다.", bestA: "busy", bestB: "empty", first: "new", second: "empty" },
+  { label: "둘째 입력의 속성이 같다면", summary: "평가 6건 · 새 컴파일 0건", note: "여섯 개를 다시 평가해도 자료형과 실행 인수의 속성이 같으면 앞의 실행 파일을 다시 쓸 수 있다. 두 입력에 평가 12건, 컴파일 6건이다.", bestA: "kept", bestB: "busy", first: "reuse", second: "empty" },
+  { label: "둘째 입력의 속성이 다르면", summary: "평가 6건 · 일부 또는 전부 컴파일", note: "속성이 달라지면 일부나 전부를 새로 만든다. 실제로 몇 종류를 만들었는지는 캐시 키로 센다.", bestA: "kept", bestB: "busy", first: "kept", second: "maybe" },
+  { label: "같은 키로 다시 요청", summary: "평가 0건 · 새 컴파일 0건", note: "기억한 설정을 바로 쓴다. 오른쪽은 속성이 같았던 예다. 첫 컴파일, 첫 탐색, 준비된 코드의 실행 시간을 따로 잰다.", bestA: "kept", bestB: "kept", first: "kept", second: "empty" },
 ];
 
-const BEST_TEXT = { empty: "비어 있음", busy: "6개 평가 중", kept: "best 기억" };
+const BEST_TEXT = { empty: "비어 있음", busy: "6개 평가 중", kept: "설정 저장" };
 const BINARY: Record<Binary, { background: string; borderColor: string; text: string; dashed: boolean }> = {
   empty: { background: "transparent", borderColor: "#94a3b866", text: "", dashed: true },
   new: { background: "#d9770633", borderColor: "#d97706", text: "새로", dashed: false },
@@ -60,10 +60,10 @@ export default function TwoLedgersViz() {
   return (
     <SceneShell
       eyebrow="두 장부"
-      title="Autotune 장부와 JIT 장부는 따로 찹니다"
-      description="왼쪽은 autotune key별 best config입니다. 오른쪽의 칸 c1~c6은 config 6개가 만든 cache key 6종의 binary이고, 줄은 dtype·runtime 속성 조합입니다."
-      note="평가 1회도 warmup과 반복 측정을 거치므로 launch 횟수로 읽으면 안 됩니다."
-      ariaLabel="shape 요청마다 autotune 장부와 JIT 장부가 어떻게 채워지는지 비교"
+      title="실행 설정을 찾는 곳과 컴파일한 코드를 찾는 곳이 다르다"
+      description="자동 조정은 키마다 가장 빨랐던 설정을 기억한다. JIT 캐시의 c1부터 c6까지는 설정 여섯 개로 만든 실행 파일이다. 각 줄은 자료형과 실행 인수의 속성 조합이다."
+      note="한 번 평가할 때도 예열과 반복 측정을 거친다. 실제 실행 횟수는 더 많다."
+      ariaLabel="입력 모양이 바뀌면 자동 조정 결과와 컴파일한 코드가 각각 어떻게 달라지는지 비교"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -71,14 +71,14 @@ export default function TwoLedgersViz() {
           <div className="min-w-0 space-y-3">
             <div className="grid min-w-0 gap-2.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
               <div className="min-w-0">
-                <p className="mb-1 text-xs font-bold">Autotune 장부 · key는 (M, N, K)</p>
+                <p className="mb-1 text-xs font-bold">자동 조정 · 키는 (M, N, K)</p>
                 <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-1">
-                  <BestRow name="key ①" state={scene.bestA} />
-                  <BestRow name="key ②" state={scene.bestB} />
+                  <BestRow name="키 ①" state={scene.bestA} />
+                  <BestRow name="키 ②" state={scene.bestB} />
                 </div>
               </div>
               <div className="min-w-0 space-y-2">
-                <p className="text-xs font-bold">JIT 장부 · 칸 하나가 cache key 하나</p>
+                <p className="text-xs font-bold">JIT 캐시 · 한 칸에 키 하나</p>
                 <BinaryRow name="속성 ①" state={scene.first} />
                 <BinaryRow name="속성 ②" state={scene.second} />
               </div>

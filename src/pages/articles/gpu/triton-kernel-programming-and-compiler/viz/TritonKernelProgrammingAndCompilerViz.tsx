@@ -17,24 +17,24 @@ const CELLS = 32; // block 하나를 32칸으로 표시 (칸당 32 원소)
 const ELEMS_PER_CELL = BLOCK / CELLS;
 
 const SCENES = [
-  "Grid · cdiv(N, BLOCK) = 97",
-  "pid 0 · offsets 0…1023",
-  "pid 96 · 마지막 block 과 mask",
-  "tl.load · tl.store 가 mask 를 적용",
+  "격자 · cdiv(N, BLOCK) = 97",
+  "pid 0 · 위치 0…1023",
+  "pid 96 · 마지막 묶음과 마스크",
+  "읽고 쓸 때 마스크를 적용한다",
 ] as const;
 
 const NOTES = [
-  "N = 98432 를 BLOCK_SIZE 1024 로 나누면 96.125 이므로 올림해 program instance 97개를 띄웁니다. 각 instance 는 자기 pid 하나만 받습니다.",
-  "pid 0 은 offsets = 0·1024 + arange(0, 1024) 로 0 부터 1023 까지를 맡습니다. 모든 offset 이 N 보다 작아 mask 가 전부 참입니다.",
-  "pid 96 의 offsets 는 98304 부터 99327 까지입니다. N 보다 작은 것은 앞의 128개뿐이라 mask 의 나머지 896 lane 이 거짓이 됩니다.",
-  "tl.load 는 mask 가 거짓인 lane 을 읽지 않고 other 값으로 채우며, tl.store 는 그 lane 에 쓰지 않습니다. 경계 처리가 if 문 없이 block 연산 안에서 끝납니다.",
+  "98,432 ÷ 1,024 = 96.125다. 올림하면 인스턴스 97개가 필요하다. 각 인스턴스는 자기 번호인 pid를 받는다.",
+  "pid가 0이면 시작은 0 × 1,024다. arange(0, 1024)를 더해 0번부터 1,023번까지 맡는다. 모든 위치가 N보다 작아 마스크가 전부 참이다.",
+  "pid가 96이면 98,304번부터 99,327번까지 맡는다. 처음 128개만 N보다 작다. 나머지 896자리의 마스크는 거짓이다.",
+  "tl.load는 거짓인 자리를 읽지 않고 other로 지정한 값을 채운다. tl.store는 그 자리에 쓰지 않는다. 블록의 읽기와 쓰기에 조건을 넘기면 따로 분기할 필요가 없다.",
 ] as const;
 
 const PROGRAM_STRIP: (number | "gap")[] = [0, 1, 2, 3, "gap", 94, 95, 96];
 
 function ProgramStrip({ highlight }: { highlight: number | null }) {
   return (
-    <div className="flex min-w-0 items-center gap-0.5 sm:gap-1" aria-label={`program instance ${NUM_PROGRAMS}개`}>
+    <div className="flex min-w-0 items-center gap-0.5 sm:gap-1" aria-label={`프로그램 인스턴스 ${NUM_PROGRAMS}개`}>
       {PROGRAM_STRIP.map((item, index) =>
         item === "gap" ? (
           <span key={`gap-${index}`} className="px-0.5 font-mono text-[11px] text-muted-foreground sm:px-1">
@@ -59,7 +59,7 @@ function ProgramStrip({ highlight }: { highlight: number | null }) {
 
 function BlockLane({ validCells, showAccess }: { validCells: number; showAccess: boolean }) {
   return (
-    <div className="flex h-8 w-full border border-border" aria-label={`block lane ${CELLS}칸`}>
+    <div className="flex h-8 w-full border border-border" aria-label={`한 묶음의 ${CELLS}칸`}>
       {Array.from({ length: CELLS }).map((_, index) => {
         const valid = index < validCells;
         return (
@@ -86,17 +86,17 @@ export default function TritonKernelProgrammingAndCompilerViz() {
   return (
     <VizFrame
       documentFlow
-      eyebrow="Triton block programming model"
-      title="Program instance 가 block 하나씩 맡고 mask 가 경계를 자릅니다"
-      description="Vector add 의 N = 98432, BLOCK_SIZE = 1024 예입니다. 위 줄은 grid 의 program instance, 아래 막대는 선택된 instance 의 block 1024 원소를 32칸으로 나눈 것입니다."
-      note="칸 하나는 원소 32개입니다. Warp 배치, coalescing, 실제 메모리 트랜잭션은 그리지 않았습니다."
+      eyebrow="트라이튼의 블록"
+      title="인스턴스마다 한 묶음을 맡고 마스크로 끝을 가린다"
+      description="원소 98,432개를 1,024개씩 나눠 벡터를 더한다. 윗줄은 격자 위의 인스턴스다. 아래 막대는 선택한 인스턴스의 1,024자리를 32칸으로 나눈 모습이다."
+      note="한 칸은 원소 32개다. 워프 배치와 메모리 접근을 묶는 과정, 실제 전송은 생략했다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Program instance 가 block 을 맡고 mask 가 경계를 자르는 과정"
+        aria-label="인스턴스마다 한 묶음의 위치를 구하고 마스크로 경계를 표시하는 과정"
         onKeyDown={scenes.onKeyDown}
         className="flex h-auto min-h-0 min-w-0 flex-col overflow-visible outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary sm:h-[min(32rem,calc(100svh-15rem))] sm:min-h-[26rem] sm:overflow-y-auto"
       >
@@ -119,14 +119,14 @@ export default function TritonKernelProgrammingAndCompilerViz() {
           <div className="mt-4 min-h-[8.5rem] border border-border p-3">
             {pid === null ? (
               <div className="flex h-full min-h-[7rem] flex-col justify-center font-mono text-[11px] text-muted-foreground">
-                <p>96 × 1024 = 98304 &lt; 98432 이므로 program 96개로는 128 원소가 남습니다.</p>
-                <p className="mt-1">97번째 instance 가 그 128개를 맡고, 나머지 896 lane 은 mask 로 비웁니다.</p>
+                <p>96 × 1,024 = 98,304다. 98,432개를 다루려면 128개가 더 남는다.</p>
+                <p className="mt-1">97번째 인스턴스가 남은 128개를 맡고 896자리는 마스크로 거른다.</p>
               </div>
             ) : (
               <>
                 <div className="flex flex-wrap justify-between gap-2 font-mono text-[11px] text-muted-foreground">
-                  <span>pid {pid} · offsets {start}…{(start ?? 0) + BLOCK - 1}</span>
-                  <span>mask 참 {validCount} / {BLOCK}</span>
+                  <span>pid {pid} · 위치 {start}…{(start ?? 0) + BLOCK - 1}</span>
+                  <span>유효한 자리 {validCount} / {BLOCK}</span>
                 </div>
                 <div className="mt-2">
                   <BlockLane validCells={validCells} showAccess={active === 3} />
@@ -136,11 +136,11 @@ export default function TritonKernelProgrammingAndCompilerViz() {
                     <span className="inline-block h-2 w-2 bg-primary/35" /> offsets &lt; N
                   </span>
                   <span className="flex items-center gap-1">
-                    <span className="inline-block h-2 w-2 bg-amber-500/45" /> offsets ≥ N (mask 거짓)
+                    <span className="inline-block h-2 w-2 bg-amber-500/45" /> offsets ≥ N (마스크 거짓)
                   </span>
                   {active === 3 && (
                     <span className="flex items-center gap-1">
-                      <span className="inline-block h-2 w-2 bg-muted/40" /> load 는 other, store 는 생략
+                      <span className="inline-block h-2 w-2 bg-muted/40" /> 읽기는 other, 쓰기는 생략
                     </span>
                   )}
                 </div>

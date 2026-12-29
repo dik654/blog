@@ -326,10 +326,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "gpu/gpu-data-movement-optimization": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Data movement 최적화: byte 절감과 overlap",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "전역 메모리와 공유 메모리, 레지스터 사이에서 같은 타일이 오가는 경로를 일곱 절에서 추적한다. 구간을 나누면 어느 전송을 줄이고 어느 대기를 가렸는지 비교할 기준이 끊긴다.",
+    "sharedGate": "같은 입력의 메모리 구간별 전송량과 실행 시간을 대조해 병목이 실제로 줄었는지 확인한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-29"
   },
   "ai/diffusion-models": {
     "action": "keep",
@@ -347,10 +347,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "gpu/megakernel-design-tradeoffs": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Megakernel: 전역 scheduling 의 이득과 자원 공유 비용",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "여러 연산을 한 커널로 묶는 결정에 작업 배정과 동기화, 공유 자원과 명령어 캐시가 함께 영향을 준다. 앞 절의 제약을 마지막 절의 그래프 실행과 비교하는 구조다.",
+    "sharedGate": "같은 계산의 결과와 실행 시간을 확인하고 자원 사용량과 대기 시간을 비교해 한 커널로 합칠 범위를 정한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-29"
   },
   "constitution/government-forms": {
     "action": "keep",
@@ -1392,7 +1392,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     rationale: "Wall power가 열로 바뀌고 A/B feed와 air/liquid path로 빠져나가는 과정은 rack 한 개의 N−1 운영 한계를 구하는 단일 energy-flow 질문입니다. 전기와 냉각을 떼면 같은 부하의 보존 관계가 사라집니다.",
     sharedGate: "고정 workload에서 wall·PDU power, inlet·component temperature, clock·throttle과 유효 작업량을 동기화하고 feed·fan·pump 하나를 잃은 뒤 남은 전력·열 제거 경계와 복구를 확인합니다. 전력 제한 예제의 50J/건과 44.4J/건은 같은 구간의 서버 입력과 정상 완료율로 계산합니다.",
   },
-  "gpu/cuda-persistent-kernels": KEEP("Persistent thread 정의→work queue 계약→static/dynamic 배분→release gate가 하나의 device-side scheduling 학습 단위입니다. CUTLASS tile scheduler는 이 정의의 구체 사례로만 링크하며 별도 prerequisite로 만들지 않아 순환을 피합니다."),
+  "gpu/cuda-persistent-kernels": {
+    "action": "keep",
+    "rationale": "상주 블록이 몇 개나 머물 수 있는지부터 대기열에서 일감을 가져와 종료할 때까지 한 작업의 생애를 따라간다. 자원 한도와 종료 조건은 같은 대기열의 진행 여부를 결정한다.",
+    "sharedGate": "같은 작업 목록을 두 구현으로 실행해 누락과 중복, 마지막 작업이 끝난 시각과 종료 여부를 대조한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29"
+  },
   "gpu/cuda-register-pressure": {
     "action": "keep",
     "status": "implemented",
@@ -4452,9 +4458,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/cfd-finite-volume-gpu": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-11-02",
-    rationale: "보존 장부, shared face update, CFL step 수, mesh data path와 V&V는 같은 4-cell 사례가 실제 GPU release까지 통과하는 종속 단계입니다.",
-    sharedGate: "5kg/s×10μs와 ±0.005kg/m³ cancellation, 13.9μs 상한·10μs 실제 step·100 updates를 검산하고 conservation·manufactured order·experiment·same-answer time-to-solution을 차례로 통과합니다.",
+    reviewedAt: "2026-12-29",
+    rationale: "한 셀로 들어오고 나간 양을 세는 일에서 시작해 면의 유량과 시간 간격, GPU의 작업 배치, 결과 검증까지 같은 계산을 이어 간다. 식의 보존 조건을 마지막 수치 점검에 쓴다.",
+    sharedGate: "같은 격자와 시간 간격에서 보존 오차와 잔차를 확인하고 결과의 정확도와 실행 시간을 각각 비교한다.",
   },
   "gpu/cuda-kernel-fusion": {
     action: "keep" as const,
@@ -5933,10 +5939,10 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "risk/risk-diversification-and-pricing": "91f2aba20c0ff520",
   "money/money-as-a-claim": "bceaf0a5966b1182",
   "money/time-value-and-discounting": "1443cba1158d2bc8",
-  "gpu/gpu-data-movement-optimization": "4d1b8809422d8e47",
+  "gpu/gpu-data-movement-optimization": "87c0b8211068ba5d",
   "ai/diffusion-models": "0c52a39fe715eccc",
   "gpu/warp-stall-reasons-and-issue-utilization": "cfab9d6e8f5a7c11",
-  "gpu/megakernel-design-tradeoffs": "ad045d36df7e9177",
+  "gpu/megakernel-design-tradeoffs": "db20a63666d5990a",
   "constitution/government-forms": "d9759fcd0d5af24d",
   "ai/parallelism-strategy-and-placement": "b6247a0cfe9c002e",
   "ai/llm-monitoring-observability-and-drift": "349e59316d03ee95",
@@ -6364,7 +6370,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/mpc": "7c625399710605d7",
   "gpu/cuda-basics": "cad50326c3a86f05",
   "gpu/gpu-arch-hopper": "178ef203ae455409",
-  "gpu/cuda-persistent-kernels": "ac071d156a1c6dc9",
+  "gpu/cuda-persistent-kernels": "1344a78aa7ab603b",
   "gpu/cuda-register-pressure": "e82ea73e41e545b2",
   "isms-aml/isms-security-infra": "1cc476c9831bd266",
   "ai/lora-finetuning": "a75f83e82d6d3cbe",
@@ -6427,7 +6433,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/b300-rack-power-cooling": "7e5fb7cadc85cebd",
   "gpu/cutlass-collectives-and-tile-schedulers": "33b31d98066f4abc",
   "gpu/kubernetes-vs-slurm-gpu-scheduling": "9bdc7dd299f69afc",
-  "gpu/cfd-finite-volume-gpu": "f276483d53f7b462",
+  "gpu/cfd-finite-volume-gpu": "0c0c9d810b1591da",
   "gpu/cuda-kernel-fusion": "6dc4e3a92d786537",
   "gpu/cuda-matrix-multiply": "920ad1de7362140d",
 "crypto/constraint-systems":"b3ce138e3d7cbb75",

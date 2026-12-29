@@ -10143,16 +10143,16 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "공식 문서", label: "NVIDIA CUDA Programming Guide · CUDA Graphs", href: "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html", note: "CPU의 실행 요청 비용이 줄어드는 경우와 커널을 합쳐 전송량이 주는 경우를 구분한다." },
   ],
   "gpu/cuda-persistent-kernels": [
-    { kind: "핵심 논문", label: "A Study of Persistent Threads Style GPU Programming", href: "https://doi.org/10.1109/InPar.2012.6339596", note: "Persistent execution model의 역사적 primary evidence이며 현대 GPU 성능 보장은 아님" },
-    { kind: "공식 문서", label: "NVIDIA CUDA Programming Guide 13.4.2", href: "https://docs.nvidia.com/cuda/archive/13.4.2/cuda-programming-guide/index.html", note: "Hardware block scheduling과 occupancy의 공식 semantics" },
-    { kind: "공식 문서", label: "NVIDIA CUTLASS 4.8 · Grouped Kernel Schedulers", href: "https://docs.nvidia.com/cutlass/4.8.0/media/docs/cpp/grouped_scheduler.html", note: "Persistent grouped kernel의 static strided tile assignment" },
-    { kind: "공식 문서", label: "NVIDIA CCCL libcu++ · CUDA C++ Memory Model", href: "https://nvidia.github.io/cccl/unstable/libcudacxx/extended_api/memory_model.html", note: "Atomic thread scope와 release/acquire publication semantics" },
+    { kind: "핵심 논문", label: "A Study of Persistent Threads Style GPU Programming", href: "https://doi.org/10.1109/InPar.2012.6339596", note: "상주 스레드의 초기 실행 방식을 설명한 원 논문이다. 최신 GPU의 성능은 따로 확인한다." },
+    { kind: "공식 문서", label: "NVIDIA CUDA Programming Guide 13.4.2", href: "https://docs.nvidia.com/cuda/archive/13.4.2/cuda-programming-guide/index.html", note: "하드웨어가 블록을 배치하는 방식과 점유율의 정의를 확인했다." },
+    { kind: "공식 문서", label: "NVIDIA CUTLASS 4.8 · Grouped Kernel Schedulers", href: "https://docs.nvidia.com/cutlass/4.8.0/media/docs/cpp/grouped_scheduler.html", note: "상주 블록에 타일을 고정 간격으로 나누는 CUTLASS의 실제 구현을 다룬다." },
+    { kind: "공식 문서", label: "NVIDIA CCCL libcu++ · CUDA C++ Memory Model", href: "https://nvidia.github.io/cccl/unstable/libcudacxx/extended_api/memory_model.html", note: "원자 연산에 참여할 스레드의 범위와 release 및 acquire로 결과를 공개하는 순서를 설명한다." },
   ],
   "gpu/cfd-finite-volume-gpu": [
-    { kind: "공식 문서", label: "NASA Glenn · Navier–Stokes Equation", href: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/navier-strokes-equation/", note: "Mass·momentum·energy conservation과 CFD의 물리 출발점" },
-    { kind: "공식 문서", label: "OpenFOAM Foundation · Technical Guides", href: "https://openfoam.org/guides/", note: "Finite-volume CFD equation·model·solver guidance" },
-    { kind: "공식 문서", label: "NASA Ames · LAVA CFD framework", href: "https://www.nas.nasa.gov/LAVA/introduction/", note: "Finite-volume unstructured solver와 CPU/GPU capability 범위" },
-    { kind: "공식 문서", label: "NASA Glenn · Verification Assessment", href: "https://www.grc.nasa.gov/www/wind/valid/tutorial/verassess.html", note: "Consistency check·implementation·numerical error verification의 공식 구분" },
+    { kind: "공식 문서", label: "NASA Glenn · Navier–Stokes Equation", href: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/navier-strokes-equation/", note: "질량과 운동량, 에너지 보존에서 전산유체역학이 출발하는 근거다." },
+    { kind: "공식 문서", label: "OpenFOAM Foundation · Technical Guides", href: "https://openfoam.org/guides/", note: "유한체적법의 방정식과 모형, 계산 프로그램을 다루는 공식 안내다." },
+    { kind: "공식 문서", label: "NASA Ames · LAVA CFD framework", href: "https://www.nas.nasa.gov/LAVA/introduction/", note: "비정렬 격자를 쓰는 유한체적법 프로그램과 CPU 및 GPU가 지원하는 계산 범위를 확인한다." },
+    { kind: "공식 문서", label: "NASA Glenn · Verification Assessment", href: "https://www.grc.nasa.gov/www/wind/valid/tutorial/verassess.html", note: "일관성 검사와 구현 확인, 수치 오차 평가를 구분하는 공식 근거다." },
   ],
   "gpu/gpu-arch-hopper": [
     {
@@ -12641,13 +12641,13 @@ export const ARTICLE_EVIDENCE: Readonly<
     },
   ],
   "gpu/triton-kernel-programming-and-compiler": [
-    { kind: "핵심 논문", label: "Tillet, Kung, Cox · Triton (MAPL 2019)", href: "https://www.eecs.harvard.edu/~htk/publication/2019-mapl-tillet-kung-cox.pdf", note: "Tile 단위 프로그래밍 모델과 compiler 가 tiling·coalescing·shared memory·synchronization 을 소유한다는 설계의 원 논문" },
-    { kind: "공식 문서", label: "Triton programming guide chapter 1·2", href: "https://triton-lang.org/main/programming-guide/chapter-1/introduction.html", note: "Blocked program 대 scalar thread 의 대비와 compiler 자동 최적화 목록, polyhedral·scheduling language 와의 위치" },
-    { kind: "공식 문서", label: "Triton tutorial 01 vector add · 03 matrix multiplication", href: "https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html", note: "N=98432·BLOCK_SIZE=1024 예, mask 와 tl.constexpr, matmul 의 grouped ordering·K 루프·autotune config 목록의 근거" },
-    { kind: "공식 문서", label: "triton.autotune · triton.jit · triton.Config API reference", href: "https://triton-lang.org/main/python-api/generated/triton.autotune.html", note: "configs·key·prune_configs_by·reset_to_zero·restore_value, do_not_specialize, num_warps·num_stages 정의의 근거" },
-    { kind: "공식 코드", label: "triton-lang/triton · python/triton/runtime/jit.py", href: "https://github.com/triton-lang/triton/blob/main/python/triton/runtime/jit.py", note: "Cache key = (specialization, options) 구성과 16 배수·정렬 specialization, do_not_specialize 의 근거" },
-    { kind: "공식 코드", label: "triton-lang/triton · third_party/nvidia/backend/compiler.py", href: "https://github.com/triton-lang/triton/blob/main/third_party/nvidia/backend/compiler.py", note: "make_ttir·make_ttgir·make_llir·make_ptx·make_cubin 단계와 coalesce·pipeline·warp-specialize pass 이름의 근거" },
-    { kind: "공식 문서", label: "LLVM · MLIR", href: "https://mlir.llvm.org/", note: "Dialect·progressive lowering·재사용 pass 라는 기반 시설 정의의 근거" },
+    { kind: "핵심 논문", label: "Tillet, Kung, Cox · Triton (MAPL 2019)", href: "https://www.eecs.harvard.edu/~htk/publication/2019-mapl-tillet-kung-cox.pdf", note: "타일을 단위로 계산을 표현하고 타일 분할, 연속 접근, 공유 메모리와 동기화를 컴파일러에 맡긴 초기 설계를 다룬다." },
+    { kind: "공식 문서", label: "Triton programming guide chapter 1·2", href: "https://triton-lang.org/main/programming-guide/chapter-1/introduction.html", note: "묶음과 스레드 단위 프로그램을 비교하고 자동 최적화와 다면체 모형, 실행 순서를 따로 적는 언어와의 관계를 설명한다." },
+    { kind: "공식 문서", label: "Triton tutorial 01 vector add · 03 matrix multiplication", href: "https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html", note: "원소 98,432개와 블록 크기 1,024의 예, 마스크와 tl.constexpr, 행렬 곱셈의 묶음 순서와 K 반복문, 자동 조정 후보의 근거다." },
+    { kind: "공식 문서", label: "triton.autotune · triton.jit · triton.Config API reference", href: "https://triton-lang.org/main/python-api/generated/triton.autotune.html", note: "configs와 key, prune_configs_by, reset_to_zero, restore_value, do_not_specialize, num_warps와 num_stages의 뜻을 확인한다." },
+    { kind: "공식 코드", label: "triton-lang/triton · python/triton/runtime/jit.py", href: "https://github.com/triton-lang/triton/blob/19a5c66d023edacb12c0a64a4fb39c8e549bcd4b/python/triton/runtime/jit.py", note: "특수화 조건과 실행 설정으로 캐시 키를 만드는 법, 16의 배수와 정렬에 따른 코드 구분, do_not_specialize의 동작을 확인한다." },
+    { kind: "공식 코드", label: "triton-lang/triton · third_party/nvidia/backend/compiler.py", href: "https://github.com/triton-lang/triton/blob/19a5c66d023edacb12c0a64a4fb39c8e549bcd4b/third_party/nvidia/backend/compiler.py", note: "make_ttir, make_ttgir, make_llir, make_ptx, make_cubin의 단계와 coalesce, pipeline, warp-specialize 등 패스 이름을 확인한다." },
+    { kind: "공식 문서", label: "LLVM · MLIR", href: "https://mlir.llvm.org/", note: "방언과 단계별 변환, 패스 재사용을 지원하는 컴파일 기반을 설명한다." },
   ],
   "gpu/cutlass-gemm-hierarchy-and-cute-layouts": [
     { kind: "공식 문서", label: "NVIDIA CUTLASS 4.8.1 · Efficient GEMM in CUDA", href: "https://docs.nvidia.com/cutlass/4.8.1/media/docs/cpp/efficient_gemm.html", note: "타일을 블록과 워프, 명령으로 나누는 방법과 이중 버퍼, 에필로그의 공유 메모리 재배치를 설명한다." },
@@ -13514,11 +13514,11 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "공식 문서", label: "NVIDIA CUDA C++ Best Practices Guide 12.8.1 · Profile / Understanding Scaling / Effective Bandwidth", href: "https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-best-practices-guide/index.html", note: "프로파일링으로 오래 걸리는 구간을 먼저 찾고 유효 대역폭을 재는 순서의 근거다." },
   ],
   "gpu/megakernel-design-tradeoffs": [
-    { kind: "핵심 논문", label: "MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs (arXiv 2512.22219)", href: "https://arxiv.org/abs/2512.22219", note: "SM 단위 task graph·worker 128/scheduler 16·register 최대값 고정·32 KB page·Qwen3-8B kernel 293개와 latency 수치의 근거(저자 자기보고)" },
-    { kind: "공식 문서", label: "Hazy Research · Look Ma, No Bubbles! (Llama-1B megakernel)", href: "https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles", note: "Launch 2.1 µs·graph 1.3 µs·kernel 약 100개·counter 배열·16 KiB page 13개·bandwidth 78% 의 근거(저자 자기보고)" },
-    { kind: "핵심 논문", label: "FlashAttention-3 (arXiv 2407.08608)", href: "https://arxiv.org/abs/2407.08608", note: "Producer·consumer warpgroup·setmaxnreg·named barrier pingpong 의 block 내부 동기화 근거" },
-    { kind: "공식 문서", label: "NVIDIA CUDA C++ Programming Guide 12.8.1 · Cooperative Groups", href: "https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-programming-guide/index.html", note: "grid.sync() 의 co-residency 조건과 stream 안 kernel 순서·가시성의 근거" },
-    { kind: "핵심 논문", label: "Dissecting the NVIDIA Volta GPU Architecture via Microbenchmarking (arXiv 1804.06826)", href: "https://arxiv.org/abs/1804.06826", note: "L0 instruction cache 약 12 KiB·L1 128 KiB 의 측정 근거(Volta 한정)" },
+    { kind: "핵심 논문", label: "MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs (arXiv 2512.22219)", href: "https://arxiv.org/abs/2512.22219", note: "저자들이 보고한 SM별 작업 그래프, 실행용 SM 128개와 스케줄러 워프 16개, 레지스터 최댓값과 32KB 페이지, Qwen3-8B 연산자 293개와 지연 시간의 근거다." },
+    { kind: "공식 문서", label: "Hazy Research · Look Ma, No Bubbles! (Llama-1B megakernel)", href: "https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles", note: "저자들이 보고한 호출당 약 2.1µs와 그래프의 1.3µs, 커널 약 100개, 카운터 배열, 16KiB 페이지 13개와 대역폭 사용률 78%의 근거다." },
+    { kind: "핵심 논문", label: "FlashAttention-3 (arXiv 2407.08608)", href: "https://arxiv.org/abs/2407.08608", note: "생산자와 소비자 워프 그룹, setmaxnreg와 이름 붙인 배리어로 블록 안에서 차례를 맞추는 근거다." },
+    { kind: "공식 문서", label: "NVIDIA CUDA C++ Programming Guide 12.8.1 · Cooperative Groups", href: "https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-programming-guide/index.html", note: "grid.sync()에 필요한 동시 상주 조건과 같은 스트림의 커널 실행 순서, 쓰기가 보이는 범위를 확인한다." },
+    { kind: "핵심 논문", label: "Dissecting the NVIDIA Volta GPU Architecture via Microbenchmarking (arXiv 1804.06826)", href: "https://arxiv.org/abs/1804.06826", note: "볼타에 한해 L0 명령어 캐시 약 12KiB와 L1 128KiB를 측정한 근거다." },
   ],
   "gpu/warp-specialization-and-async-pipelines": [
     { kind: "공식 규격", label: "PTX ISA · cp.async (cp-size 4·8·16) · Async Proxy", href: "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cp-async", note: "cp.async의 크기와 commit_group과 wait_group의 역할, 대량 복사의 비동기 프록시와 일반 접근 사이에 fence.proxy.async가 필요한 조건을 확인한다." },
@@ -13596,10 +13596,10 @@ export const ARTICLE_EVIDENCE: Readonly<
     },
   ],
   "gpu/gpu-data-movement-optimization": [
-    { kind: "공식 가이드", label: "NVIDIA CUDA C++ Best Practices Guide · Shared Memory in Matrix Multiplication · Asynchronous and Overlapping Transfers with Computation", href: "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html", note: "Staging의 재사용·재배열 이득과 asynchronous transfer·stream overlap 설명의 출처" },
-    { kind: "공식 규격", label: "NVIDIA PTX ISA · ldmatrix · wgmma.mma_async · prefetch · cp.async.bulk.prefetch.tensor", href: "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#warp-level-matrix-load-instruction-ldmatrix", note: "ldmatrix 8x8 .x4, wgmma의 B shared descriptor·A shared/register variant·register accumulator, program-issued L2 prefetch hint의 의미와 sm_90 경계. 2026-11-02 확인." },
-    { kind: "공식 문서", label: "NVIDIA CUDA Driver API · cuTensorMapEncodeTiled · l2Promotion", href: "https://docs.nvidia.com/cuda/cuda-driver-api/group__CUDA__TENSOR__MEMORY.html", note: "다차원 tensor copy box·stride와 TMA L2 promotion 옵션의 출처" },
-    { kind: "공식 규격", label: "NVIDIA H100 Tensor Core GPU 제품 사양 · Hopper Tuning Guide", href: "https://www.nvidia.com/en-us/data-center/h100/", note: "H100 SXM 예의 HBM3 3.35 TB/s, dense bf16 989 TFLOP/s, L2 50 MB, SM당 shared memory 228 KB의 출처. MiB를 byte로 바꾼 본문 수치는 실측이 아닌 상한 계산입니다. 2026-11-02 확인." },
+    { kind: "공식 가이드", label: "NVIDIA CUDA C++ Best Practices Guide · Shared Memory in Matrix Multiplication · Asynchronous and Overlapping Transfers with Computation", href: "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html", note: "공유 메모리에서 값을 다시 쓰고 순서를 바꾸는 예와 비동기 전송을 스트림에서 계산과 겹치는 조건을 설명한다." },
+    { kind: "공식 규격", label: "NVIDIA PTX ISA · ldmatrix · wgmma.mma_async · prefetch · cp.async.bulk.prefetch.tensor", href: "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#warp-level-matrix-load-instruction-ldmatrix", note: "ldmatrix의 8 × 8 행렬 네 장 읽기, wgmma의 B 기술자와 A의 두 형태, 레지스터 누산값을 확인했다. 프로그램이 발행하는 L2 힌트와 sm_90부터 지원하는 텐서 미리 읽기, sm_90a를 요구하는 wgmma를 구분한다. 원문 확인일은 2026년 11월 2일이다." },
+    { kind: "공식 문서", label: "NVIDIA CUDA Driver API · cuTensorMapEncodeTiled · l2Promotion", href: "https://docs.nvidia.com/cuda/cuda-driver-api/group__CUDA__TENSOR__MEMORY.html", note: "여러 차원의 텐서를 옮길 상자와 보폭, TMA가 쓸 L2 승격 옵션을 설명한다." },
+    { kind: "공식 규격", label: "NVIDIA H100 Tensor Core GPU 제품 사양 · Hopper Tuning Guide", href: "https://www.nvidia.com/en-us/data-center/h100/", note: "H100 SXM의 HBM3 대역폭 3.35TB/s와 희소성을 쓰지 않는 BF16 처리량 989TFLOP/s, L2 용량 50MB와 SM당 공유 메모리 228KB를 확인했다. MiB를 바이트로 바꿔 최대 속도를 적용한 시간이다. 원문 확인일은 2026년 11월 2일이다." },
   ],
   "ai/llm-sampling-strategies": [
     {

@@ -545,4 +545,55 @@ export const GPU_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "release-gate" },
     ],
   },
+  "gpu-data-movement-optimization": {
+    scenes: [
+      { target: "data-movement" },
+      { target: "global-to-shared" },
+      { target: "shared-to-register" },
+      { target: "round-trip" },
+      { target: "prefetching" },
+      { target: "overlap" },
+      { target: "evidence" },
+    ],
+  },
+  "triton-kernel-programming-and-compiler": {
+    scenes: [
+      { target: "block-program" },
+      { target: "launch-and-autotune" },
+      { target: "jit-specialization" },
+      { target: "compiler-pipeline" },
+      { target: "tradeoff" },
+      { target: "evidence" },
+    ],
+  },
+  "cuda-persistent-kernels": {
+    scenes: [
+      { target: "overview" },
+      { target: "worker-residency" },
+      { target: "queue-progress" },
+      { target: "work-assignment" },
+      { target: "shutdown" },
+      { target: "release-gate" },
+    ],
+  },
+  "megakernel-design-tradeoffs": {
+    scenes: [
+      { target: "problem" },
+      { target: "global-scheduling" },
+      { target: "task-loop" },
+      { target: "resource-sharing" },
+      { target: "code-footprint" },
+      { target: "graph-vs-megakernel" },
+      { target: "evidence" },
+    ],
+  },
+  "cfd-finite-volume-gpu": {
+    scenes: [
+      { target: "conservation" },
+      { target: "finite-volume" },
+      { target: "time-step" },
+      { target: "gpu-mapping" },
+      { target: "verification" },
+    ],
+  },
 };

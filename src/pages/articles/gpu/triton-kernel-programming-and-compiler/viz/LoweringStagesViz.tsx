@@ -12,27 +12,27 @@ interface LowerScene extends ShellScene {
 }
 
 const SCENES: readonly LowerScene[] = [
-  { label: "Python AST", summary: "함수 본문은 실행되지 않음", note: "@triton.jit 함수의 본문은 실행되지 않고 compiler의 입력이 됩니다.", stage: 0, known: [false, false, false, false], block: "plain" },
-  { label: "Triton IR (ttir)", summary: "hardware를 모르는 block 연산", note: "Inlining·공통식 제거·loop unroll 같은 일반 최적화만 합니다. thread 정보가 없고 num_warps·num_stages도 영향을 주지 않습니다.", stage: 1, known: [false, false, false, false], block: "plain" },
-  { label: "TritonGPU IR · layout", summary: "tensor에 배분 정보가 붙음", note: "Layout은 원소를 warp와 thread에 배분하는 attribute입니다. coalesce는 연속 load에, accelerate-matmul은 tensor core에 맞춰 layout을 정합니다.", stage: 2, known: [true, true, false, false], block: "layout" },
-  { label: "TritonGPU IR · pipeline", summary: "num_stages만큼 load를 앞당김", note: "pipeline pass가 load를 단계 수만큼 앞서 발행합니다. Hopper 이상에서는 warp-specialize가 load와 계산 warp를 나누며 SM 세대마다 경로가 갈립니다.", stage: 2, known: [true, true, true, false], block: "split" },
-  { label: "LLVM IR (llir)", summary: "shared memory offset 확정", note: "allocate-shared-memory로 offset을 확정합니다. 조건이 맞으면 이때 load가 128-bit 명령 하나로 합쳐집니다.", stage: 3, known: [true, true, true, true], block: "split" },
-  { label: "PTX · cubin", summary: "NVIDIA backend의 끝", note: "NVIDIA라면 PTX(중간 어셈블리)를 거쳐 ptxas가 SASS(실제 GPU 명령)를 담은 cubin을 만듭니다.", stage: 4, known: [true, true, true, true], block: "split" },
+  { label: "Python AST", summary: "함수 본문을 컴파일러에 넘긴다", note: "@triton.jit을 붙인 함수 본문을 컴파일러가 읽는다.", stage: 0, known: [false, false, false, false], block: "plain" },
+  { label: "Triton IR (ttir)", summary: "스레드 배정 전의 블록 연산", note: "호출 자리에 함수를 넣고 공통식을 없애고 반복문을 푼다. 아직 스레드를 배정하지 않아 num_warps와 num_stages에 따라 나뉘지 않는다.", stage: 1, known: [false, false, false, false], block: "plain" },
+  { label: "TritonGPU IR · 배치", summary: "각 텐서에 배치 정보 추가", note: "원소를 워프와 스레드에 어떻게 나눌지 정한다. coalesce는 이어진 주소를 읽는 데, accelerate-matmul은 텐서 코어에 맞게 배치를 바꾼다.", stage: 2, known: [true, true, false, false], block: "layout" },
+  { label: "TritonGPU IR · 미리 읽기", summary: "단계 수에 맞춰 읽기를 앞당긴다", note: "pipeline은 num_stages를 보고 미리 읽을 시점을 정한다. 호퍼 이후에는 읽기와 계산을 다른 워프에 맡기는 경로도 있다. 경로는 세대별로 다르다.", stage: 2, known: [true, true, true, false], block: "split" },
+  { label: "LLVM IR (llir)", summary: "공유 메모리 위치 결정", note: "allocate-shared-memory가 위치를 정한다. 조건이 맞으면 이때 여러 읽기를 128비트 명령 하나로 합칠 수 있다.", stage: 3, known: [true, true, true, true], block: "split" },
+  { label: "PTX · cubin", summary: "엔비디아용 코드 완성", note: "중간 어셈블리인 PTX를 거쳐 ptxas가 GPU 명령인 SASS를 담은 cubin 파일을 만든다.", stage: 4, known: [true, true, true, true], block: "split" },
 ];
 
 const STAGES = ["Python", "ttir", "ttgir", "llir", "PTX·cubin"];
-const FACTS = ["layout", "num_warps", "num_stages", "SM offset"];
+const FACTS = ["배치", "num_warps", "num_stages", "공유 메모리 위치"];
 const WARP_ROWS = [0, 1];
 const THREAD_COLS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 export default function LoweringStagesViz() {
   return (
     <SceneShell
-      eyebrow="Lowering 사다리"
-      title="한 block tensor가 단계를 내려가며 GPU 배치 정보를 얻습니다"
-      description="IR은 compiler의 중간 표현이고 pass는 IR을 한 번 바꾸는 변환입니다. 띠는 낮아지는 순서, 칸은 같은 block, 목록은 그 단계까지 정해진 것입니다."
-      note="칸은 warp 2개로 줄인 예시(가정), load·계산 warp 분리는 Hopper 이상, pass 이름은 2026-11-02 main commit 기준입니다."
-      ariaLabel="Triton compiler의 단계별 lowering과 각 단계에서 정해지는 정보"
+      eyebrow="컴파일 과정"
+      title="블록에 GPU 배치 정보가 언제 붙을까"
+      description="IR은 컴파일러가 다루는 중간 표현이고 패스는 이를 변환하는 작업이다. 띠는 변환 순서다. 같은 블록의 칸이 어떻게 바뀌고 무엇이 정해졌는지 함께 표시한다."
+      note="워프 두 개로 줄여 그렸다. 읽기와 계산을 나누는 예는 호퍼 이후에 해당한다. 패스 이름은 원문이 2026년 11월 2일에 지정한 판본을 따른다."
+      ariaLabel="트라이튼이 코드를 바꾸는 단계와 단계마다 정해지는 정보"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -58,7 +58,7 @@ export default function LoweringStagesViz() {
                         ))}
                       </div>
                       <span className="w-16 shrink-0 text-right text-[11px] leading-4 text-muted-foreground">
-                        {scene.block === "plain" ? "배정 없음" : scene.block === "layout" ? `warp ${row}` : row === 0 ? "load warp" : "계산 warp"}
+                        {scene.block === "plain" ? "배정 전" : scene.block === "layout" ? `워프 ${row}` : row === 0 ? "읽기 워프" : "계산 워프"}
                       </span>
                     </div>
                   );

@@ -11,9 +11,9 @@ const STALLED = [0.08, 0.04, 0.02] as const;
 const MESH = ["h", "h/2", "h/4"] as const;
 
 const SCENES = [
-  { label: "기대 order 2 (가정)", summary: "0.08 → 0.02 → 0.005", note: "Convergence order p는 격자 간격 h를 반으로 줄일 때 error가 2^p배 줄어드는 정도입니다. 기대 order가 2인 scheme이라고 가정하면, 해석해를 아는 문제에서 h를 반으로 줄일 때마다 error가 4분의 1이 돼야 합니다." },
-  { label: "관측 order 계산", summary: "log₂(0.08 ÷ 0.02) = 2", note: "두 격자의 error 비를 밑이 2인 log로 바꾸면 관측 order가 나옵니다. h→h/2에서 0.08 ÷ 0.02 = 4, h/2→h/4에서 0.02 ÷ 0.005 = 4이므로 두 구간 모두 log₂4 = 2로 기대와 같습니다." },
-  { label: "Order 1로 나오면 (가정)", summary: "log₂(0.08 ÷ 0.04) = 1", note: "같은 문제에서 error가 0.08 → 0.04 → 0.02로만 줄었다고 가정합니다. 비는 매번 2라 관측 order는 1이고 기대한 2와 다릅니다. Error가 줄고 있어도 order가 맞지 않으면 이 검사를 통과한 것이 아닙니다." },
+  { label: "기대한 차수는 2다", summary: "0.08 → 0.02 → 0.005", note: "격자 간격 h를 절반으로 줄일 때 오차가 대략 2의 p제곱으로 나눈 만큼 줄어들면 수렴 차수가 p다. 차수 2를 기대한다면 해석해와의 차이가 매번 약 4분의 1이 돼야 한다." },
+  { label: "실제 차수를 구한다", summary: "log₂(0.08 ÷ 0.02) = 2", note: "오차의 비에 밑이 2인 로그를 취한다. 0.08을 0.02로 나눠도, 0.02를 0.005로 나눠도 4다. 두 구간 모두 log₂4가 2이므로 기대한 차수와 같다." },
+  { label: "차수가 1이라면?", summary: "log₂(0.08 ÷ 0.04) = 1", note: "오차가 0.08, 0.04, 0.02로 줄었다고 하자. 비는 매번 2라서 관측한 차수는 1이다. 오차가 줄어도 기대한 차수 2에 못 미치므로 이 검사를 통과하지 못한다." },
 ] as const;
 
 const W = 360;
@@ -26,11 +26,11 @@ const xAt = (index: number) => 52 + index * 104;
 export default function ConvergenceOrderViz() {
   return (
     <SceneShell
-      eyebrow="Refinement order 검사"
-      title="격자를 반으로 줄일 때 error가 몇 배 줄어드는지 봅니다"
-      description="막대 하나가 한 격자에서 해석해와 비교한 error입니다. 막대 사이의 숫자는 다음 격자로 갈 때 error가 줄어든 배수입니다."
-      note="Error 값 0.08·0.02·0.005·0.04와 기대 order 2는 설명용 가정입니다. 실제 기대 order는 선택한 scheme에 따릅니다."
-      ariaLabel="h, h/2, h/4 격자에서 error가 줄어드는 배수로 convergence order를 계산하는 과정"
+      eyebrow="수렴 차수 검사"
+      title="격자 간격을 반으로 줄이면 오차는 얼마나 줄까"
+      description="막대는 격자별로 구한 값과 해석해의 차이다. 사이에 있는 숫자는 앞 오차를 다음 오차로 나눈 값이다."
+      note="오차 0.08, 0.02, 0.005, 0.04와 기대 차수 2는 예시다. 실제 기대 차수는 계산법에 따라 달라진다."
+      ariaLabel="격자 간격 h, h/2, h/4에서 오차의 비로 수렴 차수를 계산하는 과정"
       scenes={SCENES}
       render={(active) => {
         const values: readonly number[] = active === 2 ? STALLED : EXPECTED;
@@ -62,7 +62,7 @@ export default function ConvergenceOrderViz() {
               );
             })}
             <line x1={30} x2={W - 30} y1={BASE} y2={BASE} stroke="#94a3b8" strokeWidth={1} />
-            {active === 2 && <text x={W - 30} y={BASE + 32} textAnchor="end" fontSize={10} fill="#64748b">점선 = 기대 order 2의 error</text>}
+            {active === 2 && <text x={W - 30} y={BASE + 32} textAnchor="end" fontSize={10} fill="#64748b">점선은 차수 2일 때의 오차다.</text>}
           </svg>
         );
       }}

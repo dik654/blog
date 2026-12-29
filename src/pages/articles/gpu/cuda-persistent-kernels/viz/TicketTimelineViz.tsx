@@ -38,12 +38,12 @@ function upTo(plan: Plan, lastTask: number): Plan {
 }
 
 const SCENES = [
-  { label: "Static 배분", summary: "makespan 16ms", plan: STATIC_PLAN, groups: null, tickets: "거의 없음", note: "W0는 T0·T4, W1은 T1·T5처럼 4칸 간격으로 몫이 정해져 있습니다. 긴 T0와 T4가 둘 다 W0에 걸려 W0만 16ms 일하고 나머지는 2ms 뒤 놉니다." },
-  { label: "Dynamic · 0ms", summary: "ticket 4장 먼저", plan: upTo(DYNAMIC_FULL, 3), groups: null, tickets: "4 / 8", note: "네 worker가 atomic ticket으로 T0~T3를 하나씩 받습니다. 누가 어느 번호를 받는지는 atomic 순서가 정하므로 그림의 worker 이름은 가정입니다." },
-  { label: "Dynamic · 1ms", summary: "빈 worker가 다음 번호", plan: upTo(DYNAMIC_FULL, 6), groups: null, tickets: "7 / 8", note: "짧은 task를 끝낸 세 worker가 T4·T5·T6을 받습니다. T0를 맡은 worker는 아직 바빠서 긴 T4가 다른 worker에게 갑니다." },
-  { label: "Dynamic · 끝", summary: "makespan 9ms", plan: DYNAMIC_FULL, groups: null, tickets: "8 / 8", note: "2ms에 T7까지 나가면 마지막 worker는 1+8=9ms에 끝납니다. 이름을 바꿔도 긴 두 task가 다른 worker에 놓여 9ms는 같습니다. Ticket 시간 0.05ms는 더하지 않은 scheduling-only 값입니다." },
-  { label: "Chunk k=2 (가정)", summary: "ticket 4장 · 9ms", plan: CHUNK2, groups: 2, tickets: "4", note: "Atomic 한 번에 두 개씩 가져가면 ticket은 8장에서 4장으로 줄어듭니다. 이 fixture에서는 긴 task가 서로 다른 묶음에 들어가 makespan이 9ms로 같습니다." },
-  { label: "Chunk k=4 (가정)", summary: "ticket 2장 · 11ms", plan: CHUNK4, groups: 4, tickets: "2", note: "네 개씩 가져가면 ticket은 2장이지만 두 worker가 8+1+1+1=11ms씩 일하고 두 worker는 놉니다. Ticket을 줄인 만큼 불균형이 되돌아온 사례입니다." },
+  { label: "고정 배정", summary: "전체 16ms", plan: STATIC_PLAN, groups: null, tickets: "거의 없음", note: "0번 블록은 작업 0과 4를, 1번은 작업 1과 5를 맡는다. 네 칸씩 건너뛰면 긴 두 일이 0번에 몰린다. 0번은 16ms를 일하고 나머지는 2ms 뒤에 쉰다." },
+  { label: "동적 배정 · 0ms", summary: "먼저 번호표 네 장", plan: upTo(DYNAMIC_FULL, 3), groups: null, tickets: "4 / 8", note: "블록 네 개가 원자 연산으로 작업 0부터 3까지 하나씩 맡는다. 누가 어느 번호를 받는지는 원자 연산의 순서에 달려 있다. 그림의 블록 번호는 한 가지 예다." },
+  { label: "동적 배정 · 1ms", summary: "빈 블록부터 배정", plan: upTo(DYNAMIC_FULL, 6), groups: null, tickets: "7 / 8", note: "짧은 작업을 마친 세 블록이 작업 4와 5와 6을 받는다. 작업 0을 맡은 블록이 아직 바빠서 긴 작업 4는 다른 블록으로 간다." },
+  { label: "동적 배정 완료", summary: "전체 9ms", plan: DYNAMIC_FULL, groups: null, tickets: "8 / 8", note: "2ms에 작업 7까지 나간다. 마지막 블록은 1 + 8 = 9ms에 끝난다. 번호가 달라져도 긴 두 일은 다른 블록이 맡는다. 번호표를 받는 0.05ms는 더하지 않았다." },
+  { label: "두 개씩 묶기", summary: "번호표 4장 · 9ms", plan: CHUNK2, groups: 2, tickets: "4", note: "원자 연산 한 번에 두 개씩 맡으면 번호표는 여덟 장에서 네 장으로 준다. 이 예에서 긴 작업은 서로 다른 묶음에 들어가므로 전체 시간은 9ms로 같다." },
+  { label: "네 개씩 묶기", summary: "번호표 2장 · 11ms", plan: CHUNK4, groups: 4, tickets: "2", note: "번호표는 두 장이다. 두 블록은 8 + 1 + 1 + 1 = 11ms씩 일하고 두 블록은 쉰다. 번호표를 줄이자 일이 다시 한쪽에 몰렸다." },
 ] as const;
 
 const MAKESPAN = SCENES.map((scene) =>
@@ -110,16 +110,16 @@ function Gantt({ scene }: { scene: number }) {
           <strong className="block text-[11px] sm:text-sm">{scene === 0 ? "static" : item.groups ? `chunk k=${item.groups}` : "dynamic"}</strong>
         </div>
         <div className="min-w-0 bg-background px-2 py-2">
-          <span className="block text-[9px] text-muted-foreground sm:text-[10px]">queue ticket</span>
+          <span className="block text-[9px] text-muted-foreground sm:text-[10px]">번호표</span>
           <strong className="block font-mono text-[11px] sm:text-sm">{item.tickets}</strong>
         </div>
         <div className="min-w-0 bg-background px-2 py-2">
-          <span className="block text-[9px] text-muted-foreground sm:text-[10px]">makespan</span>
+          <span className="block text-[9px] text-muted-foreground sm:text-[10px]">전체 시간</span>
           <strong className="block font-mono text-[11px] sm:text-sm">{showMakespan ? `${makespan}ms` : "진행 중"}</strong>
         </div>
       </div>
       <p className="mt-2 text-[10px] leading-5 text-muted-foreground sm:text-xs">
-        칸 안 숫자 n = Tn · 빨강 8ms · 파랑 1ms · 세로선 = 마지막 worker가 끝나는 시각
+        숫자는 작업 번호, 빨강은 8ms, 파랑은 1ms다. 세로선은 마지막 블록이 끝나는 시각이다.
       </p>
     </div>
   );
@@ -128,10 +128,10 @@ function Gantt({ scene }: { scene: number }) {
 export default function TicketTimelineViz() {
   return (
     <SceneShell
-      eyebrow="Work assignment timeline"
-      title="같은 8개 task를 시간축에 놓으면 ticket 수와 makespan이 맞바뀝니다"
-      description="가로축은 시간(ms)이고 줄 하나가 worker 하나입니다. Makespan은 마지막 worker가 끝나는 시각입니다. Ticket 0.05ms는 시간축에 더하지 않은 scheduling-only 그림입니다."
-      ariaLabel="static, dynamic, chunk 배분의 worker별 시간축 비교"
+      eyebrow="작업을 나눠 주는 순서"
+      title="같은 여덟 작업도 몇 개씩 받느냐에 따라 끝나는 시각이 달라진다"
+      description="가로축은 시간이고 한 줄이 블록 하나다. 맨 나중에 끝난 블록의 종료 시각을 비교한다. 번호표를 받는 0.05ms는 뺐다."
+      ariaLabel="고정 배정과 동적 배정, 묶음 배정의 블록별 시간 비교"
       scenes={SCENES}
       render={(active) => <Gantt scene={active} />}
     />

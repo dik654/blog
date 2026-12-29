@@ -9,17 +9,17 @@ type Bar = { lane: number; t0: number; t1: number; kind: Kind; label: string };
 type Mark = { t: number; from: number; to: number };
 
 const SCENES = [
-  { label: "kernel 사이", summary: "다음 kernel 은 앞 kernel 전체를 기다림", note: "같은 stream 의 다음 kernel 은 앞 kernel 의 모든 block 이 끝나고 그 쓰기가 보일 때 시작합니다. 프로그래머가 아무것도 쓰지 않아도 의존이 지켜지는 inter-kernel synchronization 입니다." },
-  { label: "grid 전체", summary: "grid.sync() → 모든 block 이 한 지점에", note: "Cooperative launch 로 모든 block 이 동시에 SM 위에 올라와(resident) 있어야 합니다. Operator 경계마다 부르면 지운 kernel 경계를 다시 만든 셈이라 megakernel 의 답이 되지 못합니다." },
-  { label: "task 사이", summary: "counter → 필요한 쪽만 기다림", note: "SM1 의 B0 만 A0 의 counter 를 기다리고, 다른 SM 은 자기 의존이 풀리는 대로 다음 task 로 갑니다. 이것이 megakernel 이 쓰는 intra-kernel synchronization 입니다." },
-  { label: "block 안", summary: "named barrier → warpgroup 순서", note: "warpgroup 은 block 안의 warp 묶음이고 TMA 는 data 를 나르는 하드웨어 경로입니다. FlashAttention-3 는 producer 가 나른 data 로 consumer 둘이 GEMM 과 softmax 를 번갈아 하도록 이름 붙은 장벽인 named barrier 로 순서를 강제합니다." },
+  { label: "커널 사이", summary: "앞 커널이 모두 끝나야 시작한다", note: "같은 스트림에서 순서대로 실행하면 앞 커널의 모든 블록이 끝나고 그 결과가 보일 때 다음 커널이 시작한다. 커널 경계에서 앞선 연산을 기다리는 방식이다." },
+  { label: "격자 전체", summary: "grid.sync()로 모두를 기다린다", note: "협력 실행을 요청하고 모든 블록이 SM에 함께 상주할 수 있게 해야 한다. 연산마다 부르면 앞 커널 전체를 기다리던 때와 같아진다." },
+  { label: "작업 사이", summary: "필요한 카운터만 확인한다", note: "SM1의 B0만 A0의 카운터를 기다린다. 다른 SM은 각자 필요한 일이 끝나면 다음 작업을 한다. 메가커널 안에서 동기화하는 방식이다." },
+  { label: "블록 안", summary: "이름을 붙인 배리어로 순서를 정한다", note: "한 블록에서 워프를 여러 그룹으로 나눈다. 플래시어텐션 3에서는 생산자가 TMA로 데이터를 옮긴다. 두 소비자 그룹은 배리어에 맞춰 행렬 곱셈과 소프트맥스를 번갈아 실행한다." },
 ] as const;
 
 const LANES: readonly (readonly string[])[] = [
   ["SM0", "SM1", "SM2", "SM3"],
-  ["block0", "block1", "block2", "block3"],
+  ["블록0", "블록1", "블록2", "블록3"],
   ["SM0", "SM1", "SM2", "SM3"],
-  ["producer", "consumer1", "consumer2", ""],
+  ["생산자", "소비1", "소비2", ""],
 ];
 
 const BARS: readonly (readonly Bar[])[] = [
@@ -96,9 +96,9 @@ export default function SyncLayersViz() {
   return (
     <SceneShell
       eyebrow="동기화의 범위"
-      title="동기화는 범위에 따라 네 층으로 갈립니다"
-      description="위 네 칸은 왼쪽부터 범위가 넓은 순서입니다. grid 는 한 kernel 의 block 전체, SM 은 block 이 올라가 도는 계산 코어 묶음입니다. 붉은 점선까지 기다리며, 막대 길이는 그림용 가정입니다."
-      ariaLabel="kernel 사이, grid 전체, task 사이, block 안의 동기화에서 누가 누구를 기다리는지 보여 주는 시간 띠"
+      title="누가 누구를 기다려야 할까"
+      description="격자는 커널의 모든 블록을 가리킨다. SM은 블록이 실행되는 장치다. 붉은 점선에서 동기화한다. 막대 길이는 예시다."
+      ariaLabel="커널 사이, 격자 전체, 작업 사이, 블록 안에서 누가 누구를 기다리는지 나타낸 시간표"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">
@@ -114,7 +114,7 @@ export default function SyncLayersViz() {
           </div>
           <svg viewBox="0 0 360 128" className="mx-auto mt-3 block w-full max-w-[28rem]" role="img" aria-label={`${SCENES[active].label} 동기화의 시간 띠`}>
             {LANES[active].map((name, lane) => (
-              <text key={lane} x={X0 - 5} y={lane * LANE_H + 21} textAnchor="end" fontSize="10.5" fill="currentColor">{name}</text>
+              <text key={lane} x={X0 - 5} y={lane * LANE_H + 21} textAnchor="end" fontSize="14" fill="currentColor">{name}</text>
             ))}
             {BARS[active].map((bar, index) => {
               const style = FILL[bar.kind];
@@ -122,7 +122,7 @@ export default function SyncLayersViz() {
                 <g key={index}>
                   <rect x={px(bar.t0)} y={bar.lane * LANE_H + 4} width={px(bar.t1) - px(bar.t0) - 1} height={LANE_H - 7} fill={style.fill} stroke={style.stroke} strokeWidth="1" strokeDasharray={style.dash} />
                   {bar.label && (
-                    <text x={(px(bar.t0) + px(bar.t1)) / 2} y={bar.lane * LANE_H + 20} textAnchor="middle" fontSize="10.5" fill="currentColor">{bar.label}</text>
+                    <text x={(px(bar.t0) + px(bar.t1)) / 2} y={bar.lane * LANE_H + 20} textAnchor="middle" fontSize="14" fill="currentColor">{bar.label}</text>
                   )}
                 </g>
               );

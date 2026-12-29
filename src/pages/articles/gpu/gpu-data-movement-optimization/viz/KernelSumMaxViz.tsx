@@ -6,10 +6,10 @@ import SceneShell from "./SceneShell";
  */
 const COMPUTE = 139.0;
 const SCENES = [
-  { label: "160 MiB · 순서대로", summary: "50.1 + 139.0 = 189.1 µs", note: "세 kernel의 출력 traffic 약 50.1 µs와 GEMM 계산 약 139.0 µs를 이어 놓았습니다. 합만 보는 그림이라 앞뒤 순서는 뜻이 없습니다. 두 항만 놓은 상한 계산이고 측정이 아닙니다.", move: 50.1, overlap: false },
-  { label: "160 MiB · 완전 겹침", summary: "max(50.1, 139.0) = 139.0 µs", note: "두 줄이 같은 시각에 시작하면 짧은 쪽은 긴 쪽 안에 숨습니다. 끝나는 시각은 긴 줄이 정합니다.", move: 50.1, overlap: true },
-  { label: "32 MiB · 순서대로", summary: "10.0 + 139.0 = 149.0 µs", note: "Fusion으로 traffic이 약 10.0 µs로 줄었습니다. 겹치지 않을 때는 이 절감이 합에 그대로 드러납니다.", move: 10.0, overlap: false },
-  { label: "32 MiB · 완전 겹침", summary: "max(10.0, 139.0) = 139.0 µs", note: "이동을 더 줄여도 끝나는 시각은 그대로입니다. 완전 overlap 상한은 여전히 계산 항이 지배하므로, 이 경우 시간을 더 줄일 손잡이는 max 안의 큰 항입니다.", move: 10.0, overlap: true },
+  { label: "160MiB · 차례로 실행", summary: "50.1 + 139.0 = 189.1 µs", note: "커널 세 개에서 출력을 옮기는 약 50.1µs와 행렬을 곱하는 약 139.0µs를 이어 놓았다. 합만 보므로 앞뒤 순서에는 의미가 없다. 두 항에 최대 속도를 적용해 계산했다.", move: 50.1, overlap: false },
+  { label: "160MiB · 완전히 겹침", summary: "max(50.1, 139.0) = 139.0 µs", note: "두 줄이 동시에 시작하면 짧은 줄이 긴 줄 안에 들어간다. 끝나는 시각은 긴 줄이 정한다.", move: 50.1, overlap: true },
+  { label: "32MiB · 차례로 실행", summary: "10.0 + 139.0 = 149.0 µs", note: "커널을 합치면 출력을 옮기는 시간이 약 10.0µs로 준다. 차례로 실행하면 줄인 시간이 합에 그대로 나타난다.", move: 10.0, overlap: false },
+  { label: "32MiB · 완전히 겹침", summary: "max(10.0, 139.0) = 139.0 µs", note: "이동 시간을 더 줄여도 끝나는 시각은 같다. 이 경우 계산이 시간을 좌우한다. 시간을 더 아끼려면 긴 쪽인 계산을 줄여야 한다.", move: 10.0, overlap: true },
 ] as const;
 
 const X0 = 40;
@@ -18,10 +18,10 @@ const PX = (336 - X0) / 200;
 export default function KernelSumMaxViz() {
   return (
     <SceneShell
-      eyebrow="Kernel 전체의 합과 max"
-      title="이동을 줄여도 다 겹친 뒤에는 계산 항이 시간을 정합니다"
-      description="앞 절의 GEMM + bias + GELU를 두 줄로 놓았습니다. 윗줄이 HBM 이동, 아랫줄이 GEMM 계산이고 세로선이 끝나는 시각입니다. GELU 계산·launch·cache와 첫 tile의 fill 시간은 넣지 않았습니다."
-      ariaLabel="출력 traffic과 계산을 순서대로 할 때와 완전히 겹칠 때의 kernel 시간"
+      eyebrow="커널 전체의 시간"
+      title="이동과 계산이 다 겹치면 더 긴 계산이 시간을 정한다"
+      description="행렬 곱셈과 편향, GELU 예에서 윗줄은 HBM 전송, 아랫줄은 행렬 곱셈이다. 세로선이 끝나는 시각이다. GELU 계산과 실행 요청, 캐시와 첫 타일을 채우는 시간은 뺐다."
+      ariaLabel="출력 전송과 계산을 차례로 할 때와 완전히 겹칠 때의 커널 실행 시간"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

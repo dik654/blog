@@ -6,11 +6,11 @@ import SceneShell from "./SceneShell";
  * task 이름·page 수·시간 칸은 그림용 가정: A 8, B 4, C 6, 미리 올림 2, D 7. 6열에서 빈 칸 6 < E 8.
  */
 const SCENES = [
-  { label: "213 kB 를 13칸으로", summary: "16 KiB × 13 = 208 KiB ≈ 213 kB", note: "Hazy Research 는 H100 의 shared memory 213 kB 를 16 KiB page 13개로 나눕니다. MPK 는 32 KB page 를 씁니다. 세로 한 칸이 page 하나, 가로가 시간입니다." },
-  { label: "필요한 만큼 빌림", summary: "A 8칸 + B 4칸, 1칸 빔", note: "Task 가 도는 동안 필요한 page 만 빌립니다. 맨 위 register 띠와 달리 page 의 몫은 task 마다 다를 수 있습니다." },
-  { label: "돌려주면 재사용", summary: "A 의 8칸 → C 6칸 + 미리 올림 2칸", note: "A 가 돌려준 page 를 C 가 다시 빌립니다. 이것이 cross-operator shared-memory reuse 이고, 남은 page 에는 다음 task 의 weight 를 미리 올려 둘 수 있습니다." },
-  { label: "미리 올린 page 이어받기", summary: "D 7칸 = 미리 올린 2칸 + 5칸", note: "D 는 weight 가 미리 올라온 2칸에 B 가 돌려준 4칸과 빈 1칸을 더해 시작합니다." },
-  { label: "모자라면 기다림", summary: "빈 칸 6 < E 가 원하는 8", note: "C 가 돌려줘 6칸이 비었지만 E 에게는 8칸이 필요합니다(가정). Page 를 다 쓴 task 는 다른 task 가 돌려줄 때까지 기다리며, 이 대기도 t_sync 에 들어갑니다." },
+  { label: "213kB를 13칸으로", summary: "16 KiB × 13 = 208 KiB ≈ 213 kB", note: "헤이지 리서치는 H100의 공유 메모리 약 213kB를 16KiB짜리 13쪽으로 나눴다. MPK는 32KB씩 나눴다. 세로 한 칸은 한 페이지고 가로축은 시간이다." },
+  { label: "필요한 만큼 빌린다", summary: "A 8칸과 B 4칸, 빈칸 1개", note: "작업을 하는 동안 필요한 페이지만 빌린다. 위쪽에 표시한 레지스터와 달리 페이지 수는 작업마다 바꿀 수 있다." },
+  { label: "돌려받아 다시 쓴다", summary: "A의 8칸에 C 6칸과 미리 읽을 2칸", note: "A가 돌려준 페이지를 C가 다시 빌린다. 남은 칸에는 다음 작업의 가중치를 미리 올려 둔다." },
+  { label: "미리 읽은 2칸", summary: "2칸에 5칸을 더해 D가 7칸을 쓴다", note: "D는 가중치를 미리 읽은 2칸에 B가 돌려준 4칸과 빈칸 하나를 보탠다." },
+  { label: "모자라면 기다린다", summary: "빈칸은 6개, E에 필요한 칸은 8개", note: "C가 돌려준 6칸만으로는 E를 시작할 수 없다. 다른 작업도 페이지를 돌려줄 때까지 기다린다. 이 대기도 동기화 비용에 들어간다." },
 ] as const;
 
 const COLS = 6;
@@ -20,24 +20,24 @@ const BLOCKS = [
   { name: "A · 8칸", from: 1, col: [1, 3], row: [1, 9], color: "#2563eb" },
   { name: "B · 4칸", from: 1, col: [1, 5], row: [9, 13], color: "#7c3aed" },
   { name: "C · 6칸", from: 2, col: [3, 6], row: [1, 7], color: "#059669" },
-  { name: "weight 미리", from: 2, col: [3, 5], row: [7, 9], color: "#d97706", dashed: true },
+  { name: "미리", from: 2, col: [3, 5], row: [7, 9], color: "#d97706", dashed: true },
   { name: "D · 7칸", from: 3, col: [5, 7], row: [7, 14], color: "#d97706" },
 ] as const;
 
 export default function SmemPageViz() {
   return (
     <SceneShell
-      eyebrow="Shared memory 재사용"
-      title="Shared memory 는 page 로 빌리고 돌려줍니다"
-      description="A~E 다섯 task 와 각자의 page 수, 시간 칸은 그림을 위한 가정입니다. 실제 배치는 kernel 마다 다릅니다."
-      ariaLabel="시간에 따라 13개의 shared memory page 를 task 들이 빌리고 돌려주는 표"
+      eyebrow="공유 메모리"
+      title="돌아온 페이지에 다음 작업의 가중치를 읽는다"
+      description="A부터 E까지 작업 다섯 개와 페이지 수, 시간은 가정한 값이다. 실제 배치는 커널마다 다르다."
+      ariaLabel="작업별로 공유 메모리 13쪽을 빌렸다가 돌려주는 순서"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">
           <div className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-1">
             <span className="text-[10px] leading-3 text-muted-foreground">reg</span>
             <div className="flex h-5 items-center justify-center rounded-sm border text-[11px] font-semibold" style={{ borderColor: "#64748b", backgroundColor: "#64748b22" }}>
-              register 128(가정): forward 내내 고정
+              순전파 내내 레지스터 128개로 고정한 예
             </div>
           </div>
           <div className="mt-1.5 grid grid-cols-[1.75rem_minmax(0,1fr)] gap-1">
@@ -71,7 +71,7 @@ export default function SmemPageViz() {
               </div>
             </div>
           </div>
-          <p className="mt-1 text-right text-[11px] text-muted-foreground">시간 → (왼쪽 숫자 = page 번호)</p>
+          <p className="mt-1 text-right text-[11px] text-muted-foreground">시간 → 왼쪽 숫자는 페이지 번호다.</p>
         </div>
       )}
     />

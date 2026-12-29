@@ -26,87 +26,78 @@ export default function ModernCfdFiniteVolumeGpuArticle() {
         <span id="overview" className="block scroll-mt-20" aria-hidden="true" />
         <header className="space-y-3">
           <p className="text-sm font-semibold text-primary">
-            먼저 네 칸짜리 관의 질량 장부를 봅니다
+            양끝이 막힌 관을 네 칸으로 나눈다
           </p>
           <h2 className="break-keep text-3xl font-bold tracking-tight [text-wrap:balance]">
-            CFD는 유체 그림을 그리는 일이 아니라 경계를 드나든 양으로 변화를 설명하는 일입니다
+            두 번째 칸에서 빠진 질량은 어디로 갈까
           </h2>
+          <CfdCaseViz />
         </header>
         <p className="text-lg leading-8 text-foreground/90">
-          길이 1cm, 단면적 1m²인 cell 네 개가 일렬로 있고 양끝은 막혀 있다고
-          가정합니다. Cell 2에서 3으로 질량이 5kg/s의 속도로 10μs 동안 이동하면
-          cell 2가 잃은 양과 cell 3이 얻은 양은 정확히 같아야 합니다. CFD의 첫
-          일은 이 장부를 모든 질량·운동량·에너지 항에서 닫는 것입니다.
+          길이 1cm, 단면적 1m²인 칸 네 개가 일렬로 이어진 관이 있다. 양끝은 닫혀 있다. 둘째 칸에서 셋째 칸으로 초당 5kg씩 10µs 동안 흘렀다면 둘째 칸이 잃은 질량과 셋째 칸이 얻은 질량은 같아야 한다.
         </p>
-        <div className="not-prose">
-          <CfdCaseViz />
-        </div>
         <p data-teach-level="B">
-          이 사례에서 내부 face 하나는 하나의 거래입니다. 양쪽 cell이 같은 값을
-          반대 부호로 기록하면 domain 전체 질량은 변하지 않습니다. 그 거래를
-          cell마다 모아 다음 상태를 만들고, 파동이 한 번에 너무 멀리 가지 않도록
-          시간 간격을 제한한 뒤 이 작업을 반복합니다.
+          전산유체역학(CFD)에서는 이런 칸을 셀이라 부른다. 두 셀이 맞닿은 면을 지난 양을 한쪽에서 빼고 다른 쪽에 더하면 관 전체의 질량은 그대로다. 모든 면을 지난 양을 셀마다 모아 다음 상태를 구한다. 한 번에 파동이 너무 멀리 가지 않도록 시간 간격을 정하고 계산을 반복한다.
         </p>
         <p data-teach-level="0">
-          이동 질량은 5kg/s×10μs=5×10⁻⁵kg입니다. Cell volume 0.01m³로
-          나누면 cell 2의 밀도는 0.005kg/m³ 줄고 cell 3은 같은 만큼 늘어납니다.
-          또한 u=30m/s, sound speed=330m/s, target CFL=0.5이면 허용 Δt는
-          13.9μs입니다. 실제 10μs를 쓰면 물리시간 1ms에 100번 갱신합니다.
+          옮겨 간 질량은 5kg/s에 10µs를 곱한 0.00005kg(5×10⁻⁵kg)이다. 셀의 부피 0.01m³로 나누면 둘째 칸의 밀도는 0.005kg/m³ 줄고 셋째 칸은 그만큼 늘어난다.
+          </p>
+          <p>
+          유속이 30m/s이고 음속이 330m/s일 때 파동이 한 번에 셀 길이의 절반까지만 가게 하자. 목표 쿠랑수(CFL)를 0.5로 둔 셈이다. 시간 간격의 상한은 약 13.9µs다. 10µs씩 계산하면 유체가 흐르는 1ms를 따라가는 데 100번이 필요하다.
         </p>
         <p data-teach-level="1">
-          이제 이 질량 장부를 질량·운동량·에너지의 묶음으로 넓힌 것이 보존형
-          Navier–Stokes이고, cell 경계의 거래로 바꾼 것이 finite volume입니다.
-          Flux 식이나 turbulence closure를 바꾸면 물리 model이 달라집니다. 같은
-          face flux를 더 연속적으로 읽는 일은 이산식은 유지하고 실행만 바꾸는
-          후보입니다. 두 변경을 같은 최적화라고 부르면 안 됩니다.
+          질량과 함께 운동량, 에너지까지 보존하는 식을 세우면 보존형 나비에·스토크스 방정식이 된다. 셀마다 경계를 지나는 양으로 변화를 구하는 방법이 유한체적법이다.
+          </p>
+          <p>
+          어떤 물리량이 단위 시간에 단위 면적을 통과하는 양을 플럭스라고 한다. 물리 플럭스 식이나 난류를 근사하는 모형을 바꾸면 풀려는 물리 문제가 달라질 수 있다. 같은 면의 값을 더 연속적으로 읽게 배열만 바꾼다면 기존 이산식을 유지하면서 실행 속도를 개선할 수 있다.
         </p>
         <ExplainedFormula
-          question="Control volume 안 보존량은 무엇 때문에 변할까요?"
+          question="한 영역에 든 양은 무엇 때문에 달라질까?"
           idea={
             <>
-              내부에 저장된 양의 시간 변화와 경계를 통과하는 순 flux를 더하면
-              volume 내부 source와 같아야 합니다.
+              고정한 영역에서 저장량의 시간 변화율에 경계를 통해 밖으로 나가는 순유량을 더하면 안에서 새로 생기는 양의 비율과 같다.
             </>
           }
+          mobileFormula={"\\begin{aligned}&\\frac{d}{dt}\\int_{\\Omega}U\\,dV\\\\&+\\oint_{\\partial\\Omega}\\mathbf F(U,\\nabla U)\\cdot\\mathbf n\\,dA\\\\&=\\int_{\\Omega}S\\,dV\\end{aligned}"}
           formula={String.raw`\frac{d}{dt}\int_{\Omega}U\,dV+\oint_{\partial\Omega}\mathbf F(U,\nabla U)\cdot\mathbf n\,dA=\int_{\Omega}S\,dV`}
-          annotatedFormula={String.raw`\underbrace{\frac{d}{dt}\int_{\Omega}U\,dV}_{\text{cell 안 저장량 변화}}+\underbrace{\oint_{\partial\Omega}\mathbf F\cdot\mathbf n\,dA}_{\text{경계의 순 flux}}=\underbrace{\int_{\Omega}S\,dV}_{\text{volume source}}`}
+          annotatedFormula={String.raw`\underbrace{\frac{d}{dt}\int_{\Omega}U\,dV}_{\text{영역 안의 변화율}}+\underbrace{\oint_{\partial\Omega}\mathbf F\cdot\mathbf n\,dA}_{\text{경계의 순유량}}=\underbrace{\int_{\Omega}S\,dV}_{\text{영역 안의 생성률}}`}
           operations={[
             {
               expression: String.raw`\int_{\Omega}U\,dV`,
-              annotation: ["Control volume 안", "질량·운동량·에너지를 적분"],
+              annotation: ["고정한 영역에서", "질량, 운동량, 에너지를 각각 적분한다."],
             },
             {
               expression: String.raw`\oint_{\partial\Omega}\mathbf F\cdot\mathbf n\,dA`,
-              annotation: ["모든 face에서", "바깥 방향 flux를 합산"],
+              annotation: ["모든 경계면에서", "바깥으로 나가는 양을 부호에 맞춰 더한다."],
             },
           ]}
           terms={[
             {
               symbol: "U",
-              name: "Conserved state",
-              description: "예를 들어 밀도 ρ, 운동량 ρu, 총에너지 ρE입니다.",
+              name: "보존 변수",
+              description: "질량 밀도 ρ, 운동량 밀도 ρu, 총에너지 밀도 ρE를 한데 모은다.",
             },
             {
               symbol: "F",
-              name: "Physical flux",
-              description: "Convective와 viscous/diffusive transport를 포함합니다.",
+              name: "물리 플럭스",
+              description: "유동을 따라 옮겨 가는 양과 점성이나 확산으로 옮겨 가는 양을 포함한다.",
             },
             {
               symbol: "n",
-              name: "Outward normal",
-              description: "Control-volume face의 바깥 방향 단위 normal입니다.",
+              name: "바깥쪽 법선",
+              description: "경계면에 수직이고 영역 바깥을 향하는 길이 1의 벡터다.",
             },
             {
               symbol: "S",
-              name: "Volume source",
-              description: "Body force·reaction처럼 volume 내부에 작용하는 항입니다.",
+              name: "생성항",
+              description: "체적력이나 반응처럼 영역 안에서 물리량을 바꾸는 효과를 나타낸다.",
             },
           ]}
           assumptions={[
-            "Continuum model과 control volume 경계가 정의돼 있습니다.",
-            "해당 보존 변수와 constitutive relation이 선택한 flow regime에 맞습니다.",
+            "유체를 연속체로 보는 모형과 계산할 영역의 경계를 정했다.",
+            "보존 변수와 물질의 상태를 나타내는 관계식이 해당 유동 조건에 맞는다.",
           ]}
-          interpretation="닫힌 domain에서 source가 없고 boundary flux가 0이면 domain 전체 보존량은 변하지 않습니다. Discrete solver도 내부 face flux를 양쪽 cell에 반대 부호로 써야 이 cancellation을 보존합니다."
+          interpretation="닫힌 영역에서 생성항과 바깥 경계를 지나는 순유량이 모두 0이면 전체 보존량은 그대로다. 이산식에서도 내부 면의 플럭스를 양쪽 셀에 같은 크기와 반대 부호로 써야 서로 지워진다."
         />
         <div id="paper-nasa-navier-stokes">
           <CitationBlock
@@ -116,13 +107,10 @@ export default function ModernCfdFiniteVolumeGpuArticle() {
             href={NASA_NAVIER_STOKES}
           >
             <p>
-              <strong>근거 범위:</strong> Navier–Stokes가 mass, momentum,
-              energy conservation equations로 구성되고 CFD가 이를 수치적으로
-              근사한다는 물리적 출발점입니다.
+              <strong>NASA 글렌 연구센터</strong>는 나비에·스토크스 방정식이 질량과 운동량, 에너지의 보존식으로 구성되며 전산유체역학에서 이를 수치로 근사한다고 설명한다.
             </p>
             <p>
-              <strong>일반화 금지:</strong> 한 turbulence model·discretization·
-              solver가 모든 flow regime에 타당하다는 뜻은 아닙니다.
+              <strong>적용 범위</strong>는 유동 조건에 따라 달라진다. 한 가지 난류 모형이나 이산화 방법, 계산 프로그램이 모든 조건에서 타당하다고 볼 수 없다.
             </p>
           </CitationBlock>
         </div>
@@ -132,67 +120,66 @@ export default function ModernCfdFiniteVolumeGpuArticle() {
       <section id="finite-volume" data-teach-level="2" className="space-y-6">
         <header>
           <p className="text-sm font-semibold text-primary">
-            01 · Finite volume
+            01 · 유한체적법
           </p>
           <h2 className="mt-2 break-keep text-2xl font-bold [text-wrap:balance]">
-            같은 face flux를 두 cell 장부에 반대 부호로 기록합니다
+            같은 면을 지난 양을 한쪽에서 빼고 다른 쪽에 더한다
           </h2>
+          <FiniteVolumePipelineViz />
         </header>
         <p>
-          Finite volume method는 각 cell에서 보존식을 적분합니다. Gauss theorem은
-          divergence를 face flux의 합으로 바꿉니다. 고정 사례의 cell 2와 3처럼
-          face 하나를 공유하는 owner와 neighbour는 같은 numerical flux를 각각
-          −와 +로 사용합니다. 이 pairwise cancellation이 cell-local update와
-          domain-global conservation을 연결합니다.
+          유한체적법은 각 셀에서 보존식을 적분한다. 가우스 정리를 쓰면 영역 안에서 발산을 적분한 값을 경계면마다 플럭스를 적분해 더한 값으로 바꿀 수 있다.
+          </p>
+          <p>
+          둘째 칸에서 셋째 칸으로 향하는 방향을 정해 두자. 이 면의 기준 셀은 둘째 칸이고 이웃 셀은 셋째 칸이다. 면에서 근사한 플럭스를 둘째 칸에서 빼고 셋째 칸에 더한다. 셀별로 계산해도 내부에서 옮겨 간 양은 전체를 더할 때 서로 지워진다.
         </p>
-        <FiniteVolumePipelineViz />
         <ExplainedFormula
-          question="Cell i의 다음 conserved state는 어떻게 계산할까요?"
+          question="셀 i의 다음 상태는 어떻게 구할까?"
           idea={
             <>
-              이전 저장량에 각 face의 numerical flux와 source가 만든 Δt 동안의
-              변화를 더합니다.
+              각 면을 통과한 양과 셀 안에서 생긴 양을 시간 간격 Δt 동안의 변화량으로 바꿔 이전 상태에 더한다.
             </>
           }
+          mobileFormula={"\\begin{aligned}U_i^{n+1}&=U_i^n\\\\&-\\frac{\\Delta t}{V_i}\\sum_{f\\in\\partial i}\\widehat F_f A_f\\\\&+\\Delta t\\,S_i\\end{aligned}"}
           formula={String.raw`U_i^{n+1}=U_i^n-\frac{\Delta t}{V_i}\sum_{f\in\partial i}\widehat F_f A_f+\Delta t\,S_i`}
-          annotatedFormula={String.raw`U_i^{n+1}=\underbrace{U_i^n}_{\text{이전 cell state}}-\underbrace{\frac{\Delta t}{V_i}\sum_f\widehat F_fA_f}_{\text{face flux의 순 변화}}+\underbrace{\Delta tS_i}_{\text{source 변화}}`}
+          annotatedFormula={String.raw`U_i^{n+1}=\underbrace{U_i^n}_{\text{이전 상태}}-\underbrace{\frac{\Delta t}{V_i}\sum_f\widehat F_fA_f}_{\text{경계를 지나는 양}}+\underbrace{\Delta tS_i}_{\text{생성량}}`}
           operations={[
             {
               expression: String.raw`\sum_f\widehat F_fA_f`,
-              annotation: ["Cell 경계 face마다", "방향을 포함한 numerical flux를 합산"],
+              annotation: ["셀의 각 면에서", "수치 플럭스에 면적을 곱하고 바깥 방향을 양으로 두어 합한다."],
             },
             {
               expression: String.raw`\frac{\Delta t}{V_i}\sum_f\widehat F_fA_f`,
-              annotation: ["Flux 합을", "cell volume과 time step으로 state 변화량화"],
+              annotation: ["면별로 합한 값에", "시간 간격을 곱하고 셀 부피로 나눠 상태 변화량을 구한다."],
             },
           ]}
           terms={[
             {
               symbol: "V_i",
-              name: "Cell volume",
-              description: "Cell i가 나타내는 control-volume 크기입니다.",
+              name: "셀 부피",
+              description: "셀 i가 차지하는 영역의 부피다.",
             },
             {
               symbol: "A_f",
-              name: "Face area",
-              description: "Face flux를 통과량으로 바꾸는 면적입니다.",
+              name: "면적",
+              description: "면 f를 지나는 플럭스에 곱해 단위 시간당 통과량을 구한다.",
             },
             {
               symbol: String.raw`\widehat F_f`,
-              name: "Numerical face flux",
-              description: "Face 양쪽 reconstructed states에서 계산한 이산 flux입니다.",
+              name: "수치 플럭스",
+              description: "면 양쪽의 상태를 각각 재구성해 계산한 플럭스 근삿값이다.",
             },
             {
               symbol: String.raw`\Delta t`,
-              name: "Time step",
-              description: "이번 update가 전진하는 물리 시간입니다.",
+              name: "시간 간격",
+              description: "한 번 계산할 때 유체가 흐르는 시간이다.",
             },
           ]}
           assumptions={[
-            "표시는 explicit Euler 예이며 실제 solver는 multi-stage·implicit update를 사용할 수 있습니다.",
-            "내부 face numerical flux는 두 cell에서 같은 값과 반대 방향으로 사용합니다.",
+            "식은 명시적 오일러법의 예다. 실제 계산에는 여러 단계로 갱신하는 방법이나 암시적 방법을 쓸 수 있다.",
+            "두 셀이 공유하는 면에서는 같은 수치 플럭스를 반대 방향으로 쓴다.",
           ]}
-          interpretation="Internal face contribution이 두 cell에서 상쇄되므로 global 변화는 physical boundary flux와 source만 남습니다. Face를 두 번 독립 계산해 값이 달라지면 conservation drift가 생길 수 있습니다."
+          interpretation="내부 면을 지난 양은 이웃 셀끼리 더하면 지워진다. 전체 변화에는 바깥 경계를 지난 양과 생성항만 남는다. 두 셀이 따로 계산해 값이 달라지면 보존량에 오차가 쌓일 수 있다."
         />
         <div id="paper-openfoam-fvm">
           <CitationBlock
@@ -202,12 +189,10 @@ export default function ModernCfdFiniteVolumeGpuArticle() {
             href={OPENFOAM_GUIDES}
           >
             <p>
-              <strong>근거 범위:</strong> Finite-volume 기반 CFD와 OpenFOAM의
-              equation·model·discretization guidance를 확인하는 공식 진입점입니다.
+              <strong>오픈폼 재단의 기술 안내서</strong>에서 유한체적법에 쓰는 방정식과 모형, 이산화 방법을 찾아볼 수 있다.
             </p>
             <p>
-              <strong>일반화 금지:</strong> 특정 fvSchemes 설정이 모든 mesh와
-              flow에서 안정적·정확하다는 뜻은 아닙니다.
+              <strong>fvSchemes 설정</strong>은 격자와 유동에 맞춰야 한다. 한 설정이 모든 조건에서 안정성과 정확성을 보장하지는 않는다.
             </p>
           </CitationBlock>
         </div>
@@ -215,102 +200,94 @@ export default function ModernCfdFiniteVolumeGpuArticle() {
 
       <section id="time-step" data-teach-level="3" className="space-y-6">
         <header>
-          <p className="text-sm font-semibold text-primary">02 · CFL budget</p>
+          <p className="text-sm font-semibold text-primary">02 · 파동과 시간 간격</p>
           <h2 className="mt-2 break-keep text-2xl font-bold [text-wrap:balance]">
-            GPU가 빨라도 explicit time step의 물리 거리 제한은 사라지지 않습니다
+            10µs 동안 파동은 몇 칸을 갈까
           </h2>
+          <CflReachViz />
         </header>
-        <CflReachViz />
         <p>
-          Explicit scheme에서 한 update가 참조하는 stencil보다 정보가 더 멀리
-          이동하면 numerical domain of dependence가 physical propagation을
-          따라가지 못할 수 있습니다. 고정 사례에서는 |u|+c=360m/s이고 cell
-          길이가 0.01m이므로 target CFL 0.5의 상한은 13.9μs입니다. 10μs를
-          선택한 이유가 여기에 있습니다.
+          명시적 방법은 이미 아는 이웃값으로 다음 상태를 구한다. 한 번에 참조하는 이웃 범위보다 정보가 멀리 가면 계산이 실제 전파를 따라가지 못할 수 있다.
+          </p>
+          <p>
+          이 예에서 가장 빠른 신호의 속도는 유속의 크기에 음속을 더한 360m/s다. 길이 0.01m인 셀의 절반을 이 속도로 나아가는 데 약 13.9µs가 걸린다. 목표 쿠랑수 0.5에 맞춰 10µs를 쓰면 신호는 3.6mm, 곧 셀 길이의 0.36배만큼 간다.
         </p>
         <ExplainedFormula
-          question="Target CFL에서 허용할 global time step은 어떻게 고를까요?"
+          question="모든 셀에 같은 시간 간격을 쓰려면 어떻게 정할까?"
           idea={
             <>
-              각 cell의 가장 빠른 characteristic speed가 한 step 동안 cell 길이의
-              몇 배를 이동하는지 계산하고, 모든 cell 중 가장 작은 허용값을 고릅니다.
+              한 단계에서 가장 빠른 신호가 가는 거리를 셀 길이로 나눈다. 목표 쿠랑수를 넘지 않는 시간 간격의 상한을 셀마다 구한 뒤 가장 작은 값을 쓴다.
             </>
           }
+          mobileFormula={"\\begin{aligned}C_i&=\\frac{(|u_i|+c_i)\\Delta t}{\\Delta x_i}\\\\\\Delta t&\\le C_{target}\\min_i\\frac{\\Delta x_i}{|u_i|+c_i}\\end{aligned}"}
           formula={String.raw`C_i=\frac{(|u_i|+c_i)\Delta t}{\Delta x_i},\qquad \Delta t\le C_{target}\min_i\frac{\Delta x_i}{|u_i|+c_i}`}
-          annotatedFormula={String.raw`C_i=\underbrace{(|u_i|+c_i)}_{\text{최대 local 파동 속도}}\underbrace{\frac{\Delta t}{\Delta x_i}}_{\text{step당 cell 길이 비}},\quad\Delta t\le\underbrace{C_{target}\min_i\frac{\Delta x_i}{|u_i|+c_i}}_{\text{global explicit step}}`}
+          annotatedFormula={"\\begin{aligned}C_i&=\\underbrace{(|u_i|+c_i)}_{\\text{국소 최대 파동 속도}}\\,\\underbrace{\\frac{\\Delta t}{\\Delta x_i}}_{\\text{시간 간격과 셀 길이의 비}}\\\\[5pt]\\Delta t&\\le\\underbrace{C_{\\mathrm{target}}\\min_i\\frac{\\Delta x_i}{|u_i|+c_i}}_{\\text{전체 시간 간격의 상한}}\\end{aligned}"}
           operations={[
             {
               expression: String.raw`\frac{\Delta x_i}{|u_i|+c_i}`,
-              annotation: ["Cell 길이를", "local characteristic speed로 나눠 travel time 계산"],
+              annotation: ["셀 길이를", "그곳에서 가장 빠른 신호의 속도로 나눠 통과 시간을 구한다."],
             },
             {
               expression: String.raw`\min_i`,
-              annotation: ["모든 cells 중", "가장 제한적인 허용 step을 선택"],
+              annotation: ["모든 셀을 비교해", "가장 짧은 통과 시간을 고른다."],
             },
           ]}
           terms={[
             {
               symbol: "u_i",
-              name: "Flow velocity",
-              description: "Cell i의 단순화한 유동 속도입니다.",
+              name: "유속",
+              description: "일차원으로 단순화한 셀 i의 유동 속도다.",
             },
             {
               symbol: "c_i",
-              name: "Sound speed",
-              description: "압축성 유동의 local acoustic propagation speed입니다.",
+              name: "음속",
+              description: "압축성 유동에서 그 지점의 소리가 전파되는 속도다.",
             },
             {
               symbol: String.raw`\Delta x_i`,
-              name: "Cell length scale",
-              description: "Propagation 방향의 유효 격자 길이입니다.",
+              name: "셀 길이",
+              description: "신호가 가는 방향으로 잰 유효 격자 길이다.",
             },
             {
               symbol: "C_{target}",
-              name: "Target Courant number",
-              description: "Scheme·dimension·mesh에 맞춰 검증한 운영 상한입니다.",
+              name: "목표 쿠랑수",
+              description: "계산법과 차원, 격자 조건에 맞춰 검증한 상한이다.",
             },
           ]}
           assumptions={[
-            "단순한 1D compressible explicit update의 설명식이며 실제 spectral radius와 geometry는 더 복잡할 수 있습니다.",
-            "Ctarget은 scheme·boundary·mesh quality에 귀속하며 보편 상수가 아닙니다.",
+            "일차원 압축성 유동을 명시적으로 계산하는 간단한 예다. 실제로는 고윳값의 최대 절댓값과 격자의 기하 구조가 더 복잡할 수 있다.",
+            "목표값은 계산법과 경계 조건, 격자 품질에 따라 달라진다. 모든 계산에 0.5를 적용할 수는 없다.",
           ]}
-          interpretation="가장 작은 cell 또는 가장 빠른 local wave가 global step을 제한합니다. Kernel throughput을 두 배로 만들어도 같은 physical duration을 풀기 위한 step 수는 CFL 조건 때문에 그대로일 수 있습니다."
+          interpretation="셀이 작거나 파동이 빠르면 전체 시간 간격을 줄여야 할 수 있다. GPU 커널의 처리량을 두 배로 높여도 같은 유동 시간을 계산하는 단계 수는 CFL 조건 때문에 그대로일 수 있다."
         />
       </section>
 
       <section id="gpu-mapping" data-teach-level="4" className="space-y-6">
         <header>
           <p className="text-sm font-semibold text-primary">
-            03 · GPU mapping
+            03 · GPU에서 계산하기
           </p>
           <h2 className="mt-2 break-keep text-2xl font-bold [text-wrap:balance]">
-            Cell loop는 병렬이어도 face gather와 global coupling이 병목을 정합니다
+            연속해서 저장한 값을 왜 띄엄띄엄 읽을까
           </h2>
+          <FaceGatherViz />
         </header>
-        <FaceGatherViz />
         <p>
-          고정 사례의 cell 네 개는 이웃이 단순하지만 실제 unstructured mesh는
-          face owner/neighbour index를 따라 두 cell state를 간접적으로 모읍니다.
-          Cell-centered fields를 Structure of Arrays로 연속 배치해도 face 순서와
-          neighbour index가 흩어져 있으면 transaction과 cache reuse가 나빠질 수
-          있습니다.
+          일렬로 놓인 네 칸은 바로 옆 칸을 찾기 쉽다. 모양과 연결이 불규칙한 비정렬 격자에서는 면마다 기준 셀과 이웃 셀의 번호를 따라가야 두 상태를 읽을 수 있다.
+          </p>
+          <p>
+          밀도와 운동량처럼 같은 종류의 값을 배열마다 연속해서 두는 방식을 SoA라 한다. 이때도 면의 순서와 이웃 번호가 흩어져 있으면 메모리 접근 횟수가 늘고 캐시에 있던 값을 다시 쓰기 어려워질 수 있다.
         </p>
         <CfdGpuMappingViz />
         <HaloOverlapViz />
         <p>
-          Flux와 residual을 fuse하면 face state의 HBM round trip을 줄일 수 있지만
-          reconstruction temporary·register·shared-memory lifetime이 늘어날 수
-          있습니다. 따라서
+          플럭스와 잔차를 한 커널에서 구하면 면의 상태를 고대역폭 메모리(HBM)에 쓰고 다시 읽는 일을 줄일 수 있다. 대신 상태를 재구성할 때 쓰는 임시 값이 오래 남아 레지스터와 공유 메모리를 더 오래 차지할 수 있다. 이때{" "}
           <a className="mx-1 text-primary hover:underline" href="/cs/gpu/cuda-kernel-fusion">
-            fusion boundary
-          </a>
-          와
+            커널을 합칠 범위
+          </a>와
           <a className="mx-1 text-primary hover:underline" href="/cs/gpu/cuda-register-pressure">
-            register pressure
-          </a>
-          를 재사용합니다. Multi-GPU에서는 halo exchange와 interior cells 계산을
-          overlap할 수 있지만 partition boundary와 global reductions는 별도
-          communication critical path입니다.
+            레지스터가 모자랄 때의 비용
+          </a>을 함께 따진다. GPU가 여러 개라면 내부 셀을 계산하는 동안 이웃 장치와 경곗값의 복사본을 교환할 수 있다. 분할 경계의 계산이나 모든 장치의 값을 합치는 연산에서는 통신이 전체 시간을 결정할 수 있다.
         </p>
         <div id="paper-nasa-lava">
           <CitationBlock
@@ -320,13 +297,10 @@ export default function ModernCfdFiniteVolumeGpuArticle() {
             href={NASA_LAVA}
           >
             <p>
-              <strong>근거 범위:</strong> Finite difference·finite volume을 포함한
-              실제 NASA CFD/multiphysics solver family와 preprocessing·grid·solver
-              scope입니다.
+              <strong>NASA 에임스 연구센터의 LAVA</strong>는 유한차분법과 유한체적법을 포함하는 유체 및 다중물리 계산 프로그램 모음이다. 전처리와 격자, 계산법의 범위를 확인할 수 있다.
             </p>
             <p>
-              <strong>일반화 금지:</strong> 이 글의 GPU mapping이 LAVA의 exact
-              implementation 또는 benchmark 결과를 재현한다는 뜻은 아닙니다.
+              <strong>여기서 설명한 GPU 배치</strong>는 예시다. LAVA의 구체적인 구현이나 성능 시험 결과를 재현한 것은 아니다.
             </p>
           </CitationBlock>
         </div>
@@ -335,48 +309,34 @@ export default function ModernCfdFiniteVolumeGpuArticle() {
       <section id="verification" data-teach-level="5" className="space-y-6">
         <header>
           <p className="text-sm font-semibold text-primary">
-            04 · Verification before speed
+            04 · 결과 검증
           </p>
           <h2 className="mt-2 break-keep text-2xl font-bold [text-wrap:balance]">
-            잔차가 줄었다, 식을 맞게 풀었다, 현실과 맞다는 서로 다른 주장입니다
+            잔차가 줄어들면 정답에 가까워졌을까
           </h2>
+          <CfdVerificationViz />
         </header>
         <p>
-          <strong>Code verification</strong>은 구현이 선택한 이산식을 올바르게
-          계산하는지 보고, <strong>solution verification</strong>은 mesh·time-step
-          refinement와 discretization uncertainty를 봅니다. <strong>Validation</strong>
-          은 별도 실험 data와 비교해 선택한 물리 model이 target reality를 설명하는지
-          묻습니다. Residual convergence 하나로 세 주장을 합치지 않습니다.
+          <strong>코드 검증</strong>은 정한 이산식을 프로그램이 맞게 계산하는지 확인한다. <strong>수치해 검증</strong>은 격자와 시간 간격을 줄여 가며 이산화에 따른 불확실성을 따진다. <strong>모형의 타당성 확인</strong>은 독립적인 실험과 비교해 실제 현상을 얼마나 잘 설명하는지 묻는다. 잔차 감소만으로 세 질문에 모두 답할 수 없다.
         </p>
-        <CfdVerificationViz />
         <ConvergenceOrderViz />
         <ul data-teach-level="6" className="space-y-3 pl-5 text-sm leading-7">
           <li>
-            <strong>Conservation:</strong> Internal face contribution이 owner와
-            neighbour에서 bitwise 또는 tolerance 안에서 반대인지 검사합니다.
+            <strong>보존량을 확인한다.</strong> 내부 면을 지난 양이 두 셀에 반대 부호로 기록됐는지 비트 단위로 비교하거나 허용 오차 안에서 확인한다.
           </li>
           <li>
-            <strong>Order:</strong> Analytic/manufactured solution에서 h, h/2, h/4
-            error가 기대한 convergence order로 줄어드는지 봅니다.
+            <strong>수렴 차수를 구한다.</strong> 해석해가 있거나 시험용 해를 미리 만든 문제에서 격자 간격을 h, h/2, h/4로 줄인다. 오차가 기대한 차수로 줄어드는지 본다.
           </li>
           <li>
-            <strong>CPU/GPU parity:</strong> 같은 mesh·scheme·iteration boundary에서
-            conserved totals와 field norms를 비교하고 reduction order tolerance를
-            명시합니다.
+            <strong>CPU와 GPU의 답을 대조한다.</strong> 같은 격자와 계산법을 쓰고 같은 반복 지점에서 보존량의 총합과 물리량별 노름을 비교한다. 값을 합치는 순서에 따라 생기는 허용 오차도 밝힌다.
           </li>
           <li>
-            <strong>Performance:</strong> Cell updates/s만이 아니라 physical-time
-            solution까지의 wall time, HBM traffic, halo·reduction time과 memory를
-            기록합니다.
+            <strong>전체 계산 시간을 잰다.</strong> 초당 셀 갱신 수와 목표한 유동 시간까지 걸린 실제 시간, HBM 전송량, 경곗값 교환과 전체 집계 시간, 메모리 사용량을 기록한다.
           </li>
         </ul>
         <aside data-teach-level="7" className="rounded-lg border border-border bg-card p-5 text-sm leading-6 text-muted-foreground">
-          <strong className="text-foreground">Release gate:</strong> 고정한 equation,
-          mesh, boundary condition, precision과 solver tolerance에서 conservation,
-          analytic/manufactured case, refinement order, experiment validation을 먼저
-          통과합니다. 그 뒤 CPU/GPU field parity와 동일 residual 기준의
-          time-to-solution, HBM·communication breakdown을 비교하며 실패 시 이전
-          discretization 또는 kernel boundary로 rollback합니다.
+          <strong className="text-foreground">새 구현을 쓸 때는</strong> 방정식, 격자, 경계 조건, 정밀도와 계산을 멈출 허용 오차를 고정한다. 보존량과 알려진 해, 수렴 차수, 실험과의 일치부터 확인한다.
+          <p className="mt-2">그런 다음 CPU와 GPU의 물리량이 일치하는지 보고 같은 잔차 기준까지 걸린 시간과 HBM 전송 및 통신 비용을 비교한다. 검사를 통과하지 못하면 이전 이산화 방법이나 커널 구성으로 되돌린다.</p>
         </aside>
         <div id="paper-nasa-verification">
           <CitationBlock
@@ -386,13 +346,10 @@ export default function ModernCfdFiniteVolumeGpuArticle() {
             href={NASA_VERIFICATION}
           >
             <p>
-              <strong>근거 범위:</strong> Mass conservation 같은 consistency
-              check, code implementation과 numerical error를 구분하는 verification
-              assessment의 공식 설명입니다.
+              <strong>NASA 글렌 연구센터의 검증 안내서</strong>는 질량 보존과 같은 일관성 검사, 코드의 구현 확인, 수치 오차의 평가를 구분한다.
             </p>
             <p>
-              <strong>일반화 금지:</strong> Verification을 통과했다고 turbulence
-              model과 boundary condition이 실제 실험을 설명한다는 뜻은 아닙니다.
+              <strong>구현이 맞아도</strong> 난류 모형과 경계 조건이 실제 실험을 설명하는지는 따로 확인해야 한다.
             </p>
           </CitationBlock>
         </div>
