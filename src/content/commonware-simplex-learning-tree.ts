@@ -5,19 +5,19 @@ export const COMMONWARE_SIMPLEX_NODE = {
   form: "explanation",
   medium: "article",
   parentHref: "/cs/blockchain/commonware-deep-dive#finalization",
-  parentLabel: "Commonware 전체 구조 · Finalization",
+  parentLabel: "Commonware 전체 구조 · 최종 확정",
   question:
-    "Commonware bridge에서 Simplex가 받은 같은 digest는 언제 단순 지지를 넘어 finalization certificate가 됩니까?",
+    "Commonware의 브리지가 넘긴 블록 해시에 Simplex가 확정 증서를 붙이려면 어떤 표가 더 필요할까?",
   region:
-    "Simplex가 digest의 notarization을 만든 뒤 각 validator의 Application certification과 durable journal을 거쳐 finalization을 만드는 부분",
+    "지지 증서를 받은 검증자들이 각자 애플리케이션의 판정을 저널에 남기고 확정표를 모으는 과정",
   closure:
-    "n=4, f=1이면 서로 다른 세 validator의 notarize vote가 notarization을 만듭니다. 그 뒤 각 validator가 같은 digest를 local Application으로 certify하고 결과를 journal에 먼저 기록해야 finalize vote를 보낼 수 있습니다. 서로 다른 세 finalize vote가 모여야 finalization certificate가 됩니다. false 또는 timeout은 nullify 경로로 가지만 certification channel 오류는 false로 바뀌지 않고 재요청·replay 대상이 됩니다.",
+    "n=4, f=1이면 서로 다른 검증자 세 명이 같은 해시에 지지표를 내면 지지 증서가 생긴다. 각 검증자는 자기 애플리케이션이 그 해시를 승인한 결과와 표를 저널에 먼저 기록한 뒤 확정표를 보낸다. 서로 다른 검증자의 확정표 세 장이 모여야 확정 증서가 된다. 판정이 false이거나 제한 시간이 지나면 건너뛰기 표를 낸다. 결과 채널에 오류가 나면 거절로 기록하지 않는다. 재시작할 때 저널에 남은 결과를 읽고 없으면 다시 요청한다.",
   curriculumPrevious: {
-    href: "/cs/blockchain/commonware-deep-dive#finalization",
-    label: "Commonware 전체 구조",
+    href: "/cs/blockchain/commonware-broadcast#return-map",
+    label: "블록 원문 전파",
   },
   curriculumNext: {
-    href: "/cs/blockchain/commonware-broadcast#overview",
-    label: "Commonware buffered broadcast",
+    href: "/cs/blockchain/commonware-storage#overview",
+    label: "확정 기록의 저장",
   },
 } as const;

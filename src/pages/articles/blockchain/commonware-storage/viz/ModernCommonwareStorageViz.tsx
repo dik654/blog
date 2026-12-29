@@ -3,14 +3,14 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 const LIFECYCLE_SCENES = [
-  "외부 update",
-  "batch 생성",
-  "두 write",
+  "앱의 변경 요청",
+  "묶음 만들기",
+  "두 값 쓰기",
   "merkleize",
-  "ancestry 확인",
+  "이력 검사",
   "apply",
   "sync",
-  "proof 확인",
+  "현재 값 확인",
 ] as const;
 
 const LIFECYCLE_SHORT_LABELS = [
@@ -25,22 +25,22 @@ const LIFECYCLE_SHORT_LABELS = [
 ] as const;
 
 const LIFECYCLE_NOTES = [
-  "외부 Application이 Alice=10과 Bob=15라는 두 key update를 만들었다고 가정합니다. QMDB는 송금 규칙을 실행하지 않고 이미 만들어진 두 update만 받습니다.",
-  "현재 DB root를 부모로 하는 branch-scoped batch-7을 만듭니다. 이 batch는 immutable snapshot이 아니라 부모 chain이 이기는 동안만 유효한 speculative view입니다.",
-  "batch-7에 Alice와 Bob update를 stage합니다. 아직 DB의 visible state나 disk state는 바뀌지 않습니다.",
-  "merkleize가 현재 state에 두 mutation을 resolve하고 candidate root R7을 계산합니다. R7은 적용했을 때의 결과이며 durable commit 증거가 아닙니다.",
-  "validate_batch가 batch-7의 base와 ancestor chain이 현재 committed prefix와 이어지는지 확인합니다. 다른 sibling이 먼저 적용됐다면 StaleBatch로 거절합니다.",
-  "apply_batch가 operation log와 Current view에 batch-7을 반영합니다. 이 순간 root는 R7이지만 문서 계약상 commit·start_sync·sync 전에는 durable 완료라고 부를 수 없습니다.",
-  "sync가 적용된 state를 disk에 내구적으로 기록하고 crash 뒤 recovery가 필요 없는 경계까지 닫습니다. commit도 durable하게 만들지만 startup recovery가 필요할 수 있습니다.",
-  "새 verifier가 operation과 activity bitmap chunk로 canonical root R7을 재구성합니다. 같은 root가 맞고 Alice의 최신 operation bit가 1일 때 현재 값 proof가 통과합니다.",
+  "외부 앱이 Alice=10과 Bob=15라는 두 값을 정했다고 하자. QMDB는 송금 규칙을 실행하지 않는다. 앱이 보낸 변경 사항만 받는다.",
+  "데이터베이스의 현재 루트에 이어질 임시 묶음 batch-7을 만든다. 다른 갈래에 있는 묶음을 먼저 적용하면 batch-7을 계속 쓸 수 없다. 영구히 읽을 수 있는 복사본과 차이가 있다.",
+  "Alice와 Bob의 새 값을 batch-7에 적는다. 지금 조회되는 값도 디스크의 상태도 그대로다.",
+  "merkleize가 두 값을 바꿨을 때의 루트 후보 R7을 계산한다. R7이 나와도 아직 데이터베이스에 적용하기 전이고 영구 저장 절차도 남았다.",
+  "validate_batch는 batch-7의 출발점과 부모 이력이 현재 데이터베이스의 확정된 이력과 이어지는지 검사한다. 같은 부모에서 갈라진 다른 묶음을 먼저 적용했다면 StaleBatch 오류가 난다.",
+  "apply_batch가 연산 로그와 Current에서 조회하는 값에 batch-7을 반영한다. 지금 조회하는 루트는 R7이다. 문서의 규약대로 영구 저장을 끝내려면 commit, start_sync, sync 중 하나를 거쳐야 한다.",
+  "sync가 적용한 상태를 디스크에 저장한다. 중단 뒤 다시 시작할 때 따로 복구할 필요가 없다. commit도 적용한 상태를 영구 저장하지만 다시 시작할 때 복구 절차가 필요할 수 있다.",
+  "새 검증기가 연산과 활성 비트맵 조각으로 기준 루트를 다시 계산한다. 계산한 결과가 R7과 같고 Alice의 최신 연산에 대응하는 비트가 1이면 현재 값 검증을 통과한다.",
 ] as const;
 
 const ACTORS = [
-  ["APPLICATION", "두 key update 생성"],
-  ["BATCH-7", "speculative branch"],
-  ["CURRENT QMDB", "ops·activity·root"],
-  ["DURABLE STORAGE", "journal·metadata"],
-  ["VERIFIER", "root 재구성"],
+  ["APPLICATION", "앱이 두 값을 바꿈"],
+  ["BATCH-7", "임시 갈래"],
+  ["CURRENT QMDB", "연산·활성 여부·루트"],
+  ["DURABLE STORAGE", "저널·메타데이터"],
+  ["VERIFIER", "루트 다시 계산"],
 ] as const;
 
 const ACTIVE: readonly (readonly number[])[] = [
@@ -55,19 +55,19 @@ const ACTIVE: readonly (readonly number[])[] = [
 ];
 
 const STATE = [
-  ["base root", "R6", "durable", "yes", "proof", "old state"],
-  ["batch", "batch-7", "DB root", "R6", "disk", "R6"],
-  ["writes", "Alice=10 · Bob=15", "DB root", "R6", "disk", "R6"],
-  ["candidate", "R7", "DB root", "R6", "disk", "R6"],
-  ["ancestry", "valid", "candidate", "R7", "disk", "R6"],
-  ["DB root", "R7", "durable", "not yet", "disk", "R6"],
-  ["DB root", "R7", "durable", "yes", "disk", "R7"],
-  ["canonical root", "R7", "activity", "Alice latest=1", "verify", "pass"],
+  ["기준 루트", "R6", "영구 저장", "완료", "proof", "이전 상태"],
+  ["batch", "batch-7", "조회 루트", "R6", "디스크", "R6"],
+  ["변경", "Alice=10 · Bob=15", "조회 루트", "R6", "디스크", "R6"],
+  ["루트 후보", "R7", "조회 루트", "R6", "디스크", "R6"],
+  ["부모 이력", "일치", "루트 후보", "R7", "디스크", "R6"],
+  ["조회 루트", "R7", "영구 저장", "대기", "디스크", "R6"],
+  ["조회 루트", "R7", "영구 저장", "완료", "디스크", "R7"],
+  ["기준 루트", "R7", "활성 상태", "Alice 최신=1", "검증", "통과"],
 ] as const;
 
 function LifecycleMap({ active }: { active: number }) {
   return (
-    <div aria-label="Application update가 QMDB batch와 durable storage를 거쳐 verifier에서 확인되는 경로">
+    <div aria-label="앱에서 바꾼 값이 QMDB의 변경 묶음에 담겨 영구 저장된 뒤 검증기를 거치는 경로">
       <div className="grid gap-px bg-border p-px sm:grid-cols-2 xl:grid-cols-3">
         {ACTORS.map(([name, role], index) => (
           <div
@@ -100,10 +100,10 @@ export function StorageLifecycleViz() {
   const active = scenes.active;
   return (
     <VizFrame
-      eyebrow="한 batch 추적 · Commonware v2026.9.0"
-      title="Candidate root와 apply와 durable state는 같은 완료 상태가 아닙니다"
-      description="batch-7 하나를 두 update부터 sync와 Current proof 검증까지 같은 식별자로 추적합니다."
-      note="Alice와 Bob의 숫자는 저장 수명주기를 설명하기 위한 가정입니다. QMDB는 송금 규칙이나 client 응답을 자동으로 구현하지 않습니다."
+      eyebrow="변경 묶음 추적 · Commonware v2026.9.0"
+      title="루트 후보가 R7일 때 디스크에는 어떤 값이 남아 있을까?"
+      description="두 값을 담은 batch-7을 만들고 sync를 거쳐 Current로 검증하기까지 따라가 보자."
+      note="Alice와 Bob의 값은 저장 과정을 보여 주기 위한 가정이다. QMDB가 송금 규칙을 실행하거나 클라이언트에 자동으로 응답하지는 않는다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >
@@ -113,23 +113,23 @@ export function StorageLifecycleViz() {
         data-commonware-storage-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="두 key update가 batch에서 durable QMDB state와 proof로 이어지는 여덟 장면"
+        aria-label="앱이 바꾼 두 값이 QMDB에 영구 저장되고 검증을 거치는 여덟 장면"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <div data-viz-scene-stage>
-          <div className="overflow-x-auto" aria-label="Commonware Storage 수명주기의 여덟 장면">
-            <div className="grid min-w-[352px] grid-cols-8 gap-px bg-border p-px lg:min-w-0">
+          <div className="min-w-0" aria-label="Commonware Storage의 저장과 검증을 보여 주는 여덟 장면">
+            <div className="grid min-w-0 grid-cols-4 gap-px bg-border p-px sm:grid-cols-8">
               {LIFECYCLE_SCENES.map((scene, index) => (
                 <button
                   type="button"
                   key={scene}
                   aria-pressed={index === active}
                   onClick={() => scenes.setActive(index)}
-                  className={`min-h-11 min-w-11 bg-background px-0.5 py-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:min-w-0 lg:py-2 ${index === active ? "text-primary" : index < active ? "text-foreground" : "text-muted-foreground"}`}
+                  className={`min-h-11 min-w-0 bg-background px-0.5 py-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:min-w-0 lg:py-2 ${index === active ? "text-primary" : index < active ? "text-foreground" : "text-muted-foreground"}`}
                 >
                   <span className="block font-mono text-[8px] font-black">{String(index + 1).padStart(2, "0")}</span>
-                  <strong className="mt-1 block break-keep text-[7px] leading-3 lg:hidden">{LIFECYCLE_SHORT_LABELS[index]}</strong>
+                  <strong className="mt-1 block break-keep text-[10px] leading-3 lg:hidden">{LIFECYCLE_SHORT_LABELS[index]}</strong>
                   <strong className="mt-1 hidden break-keep text-[8px] leading-3 lg:block">{scene}</strong>
                 </button>
               ))}
@@ -138,7 +138,7 @@ export function StorageLifecycleViz() {
           <div className="mt-2 sm:mt-3"><LifecycleMap active={active} /></div>
           <p data-scene-note className="mt-2 min-h-[8.5rem] border-l-2 border-primary/50 pl-2.5 text-[10px] leading-4 text-muted-foreground sm:mt-3 sm:min-h-[5rem] sm:pl-4 sm:text-sm sm:leading-6">{LIFECYCLE_NOTES[active]}</p>
         </div>
-        <AnimatedSceneControls {...scenes} labels={LIFECYCLE_SCENES} controlLabels={LIFECYCLE_SCENES} playLabel="Storage 수명주기 재생" className="mt-0 sm:mt-4" compact />
+        <AnimatedSceneControls {...scenes} labels={LIFECYCLE_SCENES} controlLabels={LIFECYCLE_SCENES} playLabel="저장 과정 재생" className="mt-0 sm:mt-4" compact />
       </div>
       <StaticSceneList labels={LIFECYCLE_SCENES} notes={LIFECYCLE_NOTES} />
     </VizFrame>
@@ -154,13 +154,13 @@ const LEAF_GROUPS = [
 export function MmrElevenViz() {
   return (
     <VizFrame
-      eyebrow="구조 먼저 · 11 leaves"
-      title="11개 leaf는 8·2·1 크기의 세 mountain으로 나뉩니다"
-      description="Append해도 기존 node position은 바뀌지 않고, root는 세 peak를 설정된 bagging 순서로 결합합니다."
-      note="Location은 leaf 삽입 순서이고 position은 전체 node의 post-order index입니다."
+      eyebrow="트리 구조 · 잎 11개"
+      title="잎 11개를 8·2·1개씩 세 트리로 나눈다"
+      description="새 잎을 붙여도 기존 노드 번호는 바뀌지 않는다. 세 꼭대기를 미리 정한 결합 규칙에 따라 합치면 루트를 얻는다."
+      note="location은 잎을 붙인 순서다. position은 자식부터 부모 순서로 모든 노드에 붙인 번호다."
       canvasClassName="p-2 sm:p-5"
     >
-      <div className="grid gap-2 sm:grid-cols-[8fr_2fr_1fr]" aria-label="11개 MMR leaf가 8개, 2개, 1개 산으로 나뉘는 구조">
+      <div className="grid gap-2 sm:grid-cols-[8fr_2fr_1fr]" aria-label="MMR의 잎 11개를 각각 8개, 2개, 1개씩 담은 트리 세 개">
         {LEAF_GROUPS.map((group) => (
           <div key={group.peak} className="min-w-0 border border-border bg-background p-2.5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -178,9 +178,9 @@ export function MmrElevenViz() {
       <div className="mt-3 grid grid-cols-[1fr_auto_1fr_auto_1fr] gap-px bg-border p-px text-center text-[10px] sm:text-xs">
         <p className="bg-background px-2 py-3"><span className="block text-muted-foreground">11₁₀</span><strong>1011₂</strong></p>
         <span className="flex items-center bg-background px-1 text-primary" aria-hidden>→</span>
-        <p className="bg-background px-2 py-3"><span className="block text-muted-foreground">1인 bit</span><strong>3개</strong></p>
+        <p className="bg-background px-2 py-3"><span className="block text-muted-foreground">값이 1인 비트</span><strong>3개</strong></p>
         <span className="flex items-center bg-background px-1 text-primary" aria-hidden>→</span>
-        <p className="bg-background px-2 py-3"><span className="block text-muted-foreground">전체 nodes</span><strong>22−3=19</strong></p>
+        <p className="bg-background px-2 py-3"><span className="block text-muted-foreground">전체 노드</span><strong>22−3=19</strong></p>
       </div>
     </VizFrame>
   );
@@ -188,19 +188,19 @@ export function MmrElevenViz() {
 
 export function ProofBoundaryViz() {
   const operations = [
-    ["op 0", "Alice=10", "0 · 이후 update로 비활성"],
+    ["op 0", "Alice=10", "0 · 값이 바뀌어 비활성"],
     ["op 1", "Bob=15", "1 · 현재 값"],
     ["op 2", "Alice=8", "1 · 현재 값"],
   ] as const;
   return (
     <VizFrame
-      eyebrow="같은 operation log · 다른 질문"
-      title="Any는 이력을, Current는 이력과 activity bit를 함께 확인합니다"
-      description="Alice의 첫 update는 log에 남아 Any proof를 만들 수 있지만, op 2가 생긴 뒤 op 0은 현재 값 proof를 통과하지 못합니다."
-      note="Current canonical root는 ops root와 grafted root를 결합하며, trailing chunk 상태에 따라 추가 digest도 포함합니다."
+      eyebrow="같은 연산 기록에 대한 두 질문"
+      title="Any는 이력을 보고 Current는 활성 비트까지 확인한다"
+      description="앞선 저장 뒤 Alice의 값을 8로 바꾼 경우다. Any에서는 처음 기록한 Alice=10을 확인할 수 있다. op 2가 생긴 뒤 op 0으로는 현재 값 검증을 통과하지 못한다."
+      note="Current는 연산 트리의 루트와 비트맵을 접붙인 트리의 루트를 합쳐 기준 루트를 구한다. 마지막 조각의 상태에 따라 해시를 하나 더 포함한다."
       canvasClassName="p-2 sm:p-5"
     >
-      <div className="grid gap-px bg-border p-px" aria-label="세 operation과 각 activity bit">
+      <div className="grid gap-px bg-border p-px" aria-label="연산 세 건과 각 연산의 활성 비트">
         {operations.map(([id, value, bit]) => (
           <div key={id} className="grid grid-cols-[0.52fr_0.9fr_1.58fr] gap-px bg-border text-[10px] leading-5 sm:text-sm">
             <strong className="min-w-0 bg-background px-2 py-2 font-mono text-primary sm:px-3">{id}</strong>
@@ -213,12 +213,12 @@ export function ProofBoundaryViz() {
         <div className="min-w-0 bg-background p-3">
           <span className="font-mono text-[9px] font-black text-muted-foreground">ANY · op 0</span>
           <strong className="mt-1 block break-keep text-xs sm:text-sm">Alice=10이 이력에 있었음 · 통과</strong>
-          <p className="mt-1 break-keep text-[10px] leading-5 text-muted-foreground sm:text-xs">이후 update가 있었는지는 답하지 않습니다.</p>
+          <p className="mt-1 break-keep text-[10px] leading-5 text-muted-foreground sm:text-xs">이후에 값을 바꿨는지는 알 수 없다.</p>
         </div>
         <div className="min-w-0 bg-background p-3 ring-2 ring-inset ring-primary">
           <span className="font-mono text-[9px] font-black text-primary">CURRENT · op 0</span>
-          <strong className="mt-1 block break-keep text-xs sm:text-sm">Activity bit=0 · 현재 값 proof 실패</strong>
-          <p className="mt-1 break-keep text-[10px] leading-5 text-muted-foreground sm:text-xs">op 2의 Alice=8은 bit=1이라 같은 root 아래에서 통과합니다.</p>
+          <strong className="mt-1 block break-keep text-xs sm:text-sm">활성 비트=0 · 현재 값 검증 실패</strong>
+          <p className="mt-1 break-keep text-[10px] leading-5 text-muted-foreground sm:text-xs">op 2의 Alice=8은 활성 비트가 1이므로 같은 기준 루트에서 검증을 통과한다.</p>
         </div>
       </div>
     </VizFrame>
@@ -228,31 +228,31 @@ export function ProofBoundaryViz() {
 export function BranchDurabilityViz() {
   return (
     <VizFrame
-      eyebrow="설계된 실패"
-      title="먼저 적용된 sibling이 DB의 다음 prefix를 정하면 다른 sibling은 stale입니다"
-      description="Batch 유효성과 disk durability는 별도 검사입니다. ancestry가 맞아도 apply만으로 sync 완료가 되지는 않습니다."
-      note="Mutating method가 오류를 내거나 future가 끝나기 전에 drop되면 DB handle을 잃을 수 있으므로 validate_batch로 먼저 확인할 수 있습니다."
+      eyebrow="두 묶음 중 하나만 적용한 예"
+      title="A를 먼저 적용하면 B는 현재 이력에서 벗어난다"
+      description="묶음의 유효성과 영구 저장 여부는 따로 확인한다. 이력이 맞아 적용에 성공했어도 sync를 마쳤다고 단정할 수는 없다."
+      note="상태를 바꾸는 메서드에서 오류가 나거나 작업이 끝나기 전에 future를 버리면 데이터베이스 핸들을 잃을 수 있다. validate_batch를 호출하면 핸들을 넘기기 전에 유효성을 확인할 수 있다."
       canvasClassName="p-2 sm:p-5"
     >
-      <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-stretch" aria-label="같은 base에서 갈라진 batch A와 B 가운데 A 적용 뒤 B가 stale이 되는 경로">
+      <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-stretch" aria-label="같은 상태에서 갈라진 두 묶음 A와 B 중 A를 적용한 뒤 B를 쓸 수 없게 되는 과정">
         <div className="border border-primary bg-primary/[0.04] p-3">
           <span className="font-mono text-[9px] font-black text-primary">BASE R6 → BATCH A</span>
           <strong className="mt-2 block break-keep text-sm">validate · apply 성공</strong>
-          <p className="mt-2 text-xs leading-5 text-muted-foreground">DB prefix가 R7-A로 이동합니다.</p>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">데이터베이스는 R7-A까지 반영한 이력을 따른다.</p>
         </div>
         <div className="hidden items-center text-primary sm:flex" aria-hidden>→</div>
         <div className="border border-border bg-background p-3">
           <span className="font-mono text-[9px] font-black text-muted-foreground">BASE R6 → BATCH B</span>
           <strong className="mt-2 block break-keep text-sm">validate · StaleBatch</strong>
-          <p className="mt-2 text-xs leading-5 text-muted-foreground">B는 R7-A의 ancestor chain이 아니므로 읽기·child 생성·apply 대상이 아닙니다.</p>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">B는 R7-A를 잇지 않는다. B를 읽거나 그 아래에 새 묶음을 만들거나 B를 적용할 수 없다.</p>
         </div>
       </div>
       <div className="mt-3 grid grid-cols-[1fr_auto_1fr_auto_1fr] gap-px bg-border p-px text-center text-[9px] leading-4 sm:text-xs sm:leading-5">
-        <p className="bg-background px-2 py-3"><strong className="block text-primary">apply</strong>visible root 변경</p>
+        <p className="bg-background px-2 py-3"><strong className="block text-primary">apply</strong>조회하는 루트 변경</p>
         <span className="flex items-center bg-background px-1 text-primary" aria-hidden>→</span>
-        <p className="bg-background px-2 py-3"><strong className="block text-primary">commit</strong>durable · 시작 시 복구가 필요할 수 있음</p>
-        <span className="flex items-center bg-background px-1 text-primary" aria-hidden>→</span>
-        <p className="bg-background px-2 py-3"><strong className="block text-primary">sync</strong>durable · 시작 복구 불필요</p>
+        <p className="bg-background px-2 py-3"><strong className="block text-primary">commit</strong>영구 저장 · 시작 시 복구가 필요할 수 있음</p>
+        <span className="flex items-center bg-background px-1 text-primary">또는</span>
+        <p className="bg-background px-2 py-3"><strong className="block text-primary">sync</strong>영구 저장 · 시작 시 복구 불필요</p>
       </div>
     </VizFrame>
   );

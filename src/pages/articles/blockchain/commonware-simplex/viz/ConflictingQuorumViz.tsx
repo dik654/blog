@@ -21,28 +21,28 @@ const SCENES = [
     summary: "X: 3/3 → notarization",
     x: ["sign", "sign", "sign", "none"],
     y: ["none", "none", "none", "none"],
-    note: "A·B·C가 같은 round의 digest X에 notarize해 notarization이 생겼다고 둡니다. 여기서 B는 Byzantine이라고 가정합니다. 어느 validator를 Byzantine으로 둘지도 설명용 선택입니다.",
+    note: "같은 라운드의 해시 X에 A·B·C가 지지표를 내서 지지 증서가 생겼다고 하자. 설명을 위해 세 사람 중 B를 비잔틴 검증자로 가정한다.",
   },
   {
-    label: "Y도 세 명이 필요합니다",
+    label: "Y에도 세 명의 서명이 필요하다",
     summary: "어떤 3명이든 A·B·C 중 2명 이상",
     x: ["sign", "sign", "sign", "none"],
     y: ["none", "none", "none", "none"],
-    note: "충돌하는 digest Y도 서로 다른 signer 3명이 있어야 certificate가 됩니다. 네 명 중 누구를 골라도 X에 이미 서명한 A·B·C 가운데 최소 2명이 들어갑니다. 2q − n = 6 − 4 = 2입니다.",
+    note: "X와 충돌하는 해시 Y에도 서로 다른 서명자 3명이 있어야 증서가 생긴다. 네 명 중 세 명을 어떻게 고르든 X에 서명한 A·B·C 가운데 최소 2명이 들어간다. 겹치는 사람은 적어도 2q − n = 6 − 4 = 2명이다.",
   },
   {
     label: "B와 D는 Y에 서명",
     summary: "Y: 2/3",
     x: ["sign", "sign", "sign", "none"],
     y: ["none", "sign", "none", "sign"],
-    note: "Byzantine B는 X와 Y 양쪽에 서명할 수 있습니다. 이 phase에 아직 표를 내지 않은 D가 Y에 서명해도 두 표뿐입니다.",
+    note: "비잔틴 검증자 B는 X와 Y 양쪽에 서명할 수 있다. 아직 이 단계에서 표를 내지 않은 D가 Y에 서명해도 두 표에 그친다.",
   },
   {
-    label: "A·C는 거절합니다",
-    summary: "Y: 2/3 · 증서 없음",
+    label: "A와 C는 서명을 거절한다",
+    summary: "Y는 2/3 · 증서 없음",
     x: ["sign", "sign", "sign", "none"],
     y: ["refuse", "sign", "refuse", "sign"],
-    note: "세 번째 표는 A나 C에서 와야 하지만 둘은 honest라 같은 phase에 충돌하는 표를 보내지 않는다는 전제를 따릅니다. 교집합 2명에서 Byzantine 1명을 빼도 honest 1명이 남는다는 식이 바로 이 자리입니다. 이 겹침은 payload 원문 보관이나 Application 실행까지 증명하지는 않습니다.",
+    note: "세 번째 표는 A나 C가 내야 한다. 둘은 같은 단계에서 충돌하는 두 표를 내지 않는다는 규칙을 지킨다. 겹치는 2명 중 비잔틴 검증자 1명을 빼도 규칙을 지키는 1명이 남는다. 다만 이 사실만으로 원문 보관과 애플리케이션 실행까지 확인할 수는 없다.",
   },
 ] as const;
 
@@ -63,10 +63,10 @@ function Cell({ mark }: { mark: Mark }) {
 export default function ConflictingQuorumViz() {
   return (
     <SimplexSceneShell
-      eyebrow="겹침이 막는 것 · n=4, f=1"
-      title="충돌하는 두 번째 증서는 세 번째 표를 얻지 못합니다"
-      description="같은 round에서 digest X와 다른 digest Y가 각각 notarization을 노리는 장면입니다. X·Y와 B가 Byzantine이라는 배치는 설명용 가정입니다."
-      ariaLabel="Byzantine 한 명이 있어도 충돌하는 두 번째 notarization이 세 표를 모으지 못하는 과정"
+      eyebrow="서명자가 겹치는 이유 · n=4, f=1"
+      title="두 번째 제안 Y는 세 번째 지지표를 얻지 못한다"
+      description="같은 라운드에서 서로 충돌하는 두 해시 X와 Y가 각각 지지표를 모은다. X와 Y를 쓰고 B를 비잔틴 검증자로 둔 것은 설명을 위한 가정이다."
+      ariaLabel="비잔틴 검증자가 한 명일 때 충돌하는 두 번째 제안이 지지표 세 장을 모으지 못하는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

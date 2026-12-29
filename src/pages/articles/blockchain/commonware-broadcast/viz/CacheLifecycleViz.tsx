@@ -29,25 +29,25 @@ const SCENES: readonly Scene[] = [
   {
     label: "출발 상태",
     summary: "d7 count = 2",
-    note: "A와 B는 latest.primary 안의 peer이고 C는 밖에 있다고 가정합니다. A deque는 최신 d3 뒤에 d7을, B deque는 d7과 d5를 둡니다. d7 payload는 items에 하나만 있고 count는 두 deque를 세어 2입니다. Bob은 d9를 subscribe해 waiter로 기다립니다(가정).",
+    note: "A와 B는 latest.primary 안에 있고 C는 밖에 있다고 가정하자. A의 큐에는 최신 d3 뒤에 d7이, B의 큐에는 d7과 d5가 있다. items에 있는 d7 원문은 하나지만 큐 두 개에서 참조해 그 수가 2다. Bob은 d9를 구독해 기다리고 있다고 가정한다.",
     deques: { A: ["d3", "d7"], B: ["d7", "d5"], C: [] },
     eligible: { A: true, B: true, C: false },
     changedPeer: null,
     waiter: "d9 · pending",
   },
   {
-    label: "primary 밖 sender",
-    summary: "waiter 응답 · cache Ineligible",
-    note: "C가 d9를 보냅니다. Engine은 waiters를 먼저 꺼내므로 Bob의 d9 waiter는 item을 받습니다. 그 다음 eligibility 검사에서 C가 latest.primary 밖이라 cache insert는 Ineligible로 끝나고, d9는 어느 deque에도 items에도 남지 않습니다.",
+    label: "primary 밖의 발신자",
+    summary: "대기 요청 응답 · 캐시는 Ineligible",
+    note: "C가 d9를 보낸다. 엔진은 대기 목록부터 꺼내 응답하므로 Bob은 기다리던 d9 항목을 받는다. 그다음 검사에서 C가 latest.primary 밖이어서 캐시 삽입이 Ineligible로 끝난다. d9는 어떤 큐에도, items에도 남지 않는다.",
     deques: { A: ["d3", "d7"], B: ["d7", "d5"], C: [] },
     eligible: { A: true, B: true, C: false },
     changedPeer: "C",
     waiter: "d9 · 응답함",
   },
   {
-    label: "같은 peer의 중복",
-    summary: "d7 앞으로 · count 그대로 2",
-    note: "A가 이미 deque에 있는 d7을 다시 보냅니다. 같은 peer의 duplicate digest는 deque 앞쪽으로 옮겨질 뿐 새 reference가 아니므로 d7 count는 2로 그대로입니다. 순서만 [d3, d7]에서 [d7, d3]으로 바뀝니다.",
+    label: "같은 상대가 중복 전송",
+    summary: "d7을 앞으로 · 참조 수는 2",
+    note: "A가 큐에 이미 있는 d7을 다시 보낸다. 같은 상대의 큐에서는 중복된 요약값을 앞으로 옮길 뿐 참조를 더하지 않는다. d7의 참조 수는 2로 유지되고 순서만 [d3, d7]에서 [d7, d3]으로 바뀐다.",
     deques: { A: ["d7", "d3"], B: ["d7", "d5"], C: [] },
     eligible: { A: true, B: true, C: false },
     changedPeer: "A",
@@ -55,8 +55,8 @@ const SCENES: readonly Scene[] = [
   },
   {
     label: "deque_size 초과",
-    summary: "d3 밀려남 → count 0 → 제거",
-    note: "A가 새 d8을 보냅니다. deque_size를 2로 가정했으므로 가장 오래된 d3이 A deque에서 밀려납니다. d3을 참조하던 deque는 A 하나뿐이라 count가 1에서 0이 되고, d3은 items에서도 제거됩니다. d8은 count 1로 새로 들어갑니다.",
+    summary: "d3이 밀려나 참조 0개로 제거",
+    note: "A가 새로 d8을 보낸다. deque_size를 2로 가정했으므로 A의 큐에서 가장 오래된 d3이 밀려난다. A의 큐에서만 참조하던 d3의 참조 수가 1에서 0이 된다. 그러면 items에서도 d3을 지운다. 새로 들어온 d8의 참조 수는 1이다.",
     deques: { A: ["d8", "d7"], B: ["d7", "d5"], C: [] },
     eligible: { A: true, B: true, C: false },
     changedPeer: "A",
@@ -65,7 +65,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "B가 primary에서 빠짐",
     summary: "d7 2 → 1 유지 · d5 1 → 0 제거",
-    note: "Peer 집합 update로 B가 latest.primary에서 빠지면 B가 가진 reference를 모두 줄입니다. d7은 A deque에 아직 있어 count 1로 남고, B만 참조하던 d5는 0이 되어 제거됩니다. 이 count는 recipient quorum이나 영구 사본 수가 아닙니다.",
+    note: "상대 목록을 갱신할 때 B가 latest.primary에서 빠지면 B의 참조를 모두 줄인다. d7은 A의 큐가 여전히 참조하므로 참조가 1개 남는다. B만 참조하던 d5는 참조 수가 0이 되어 사라진다. 이 수로 수신자 정족수나 영구 사본 수를 알 수는 없다.",
     deques: { A: ["d8", "d7"], B: [], C: [] },
     eligible: { A: true, B: false, C: false },
     changedPeer: "B",
@@ -105,7 +105,7 @@ function PeerColumn({ scene, peer, previous }: { scene: Scene; peer: PeerKey; pr
         })}
       </div>
       <p className="mt-2 min-h-8 break-keep text-[9px] leading-4 text-muted-foreground sm:text-[10px]">
-        {peer === "C" ? (scene.changedPeer === "C" ? "d9 전송 · deque 없음" : "cache 참조 없음") : eligible ? "deque_size 2 (가정)" : "reference 모두 해제"}
+        {peer === "C" ? (scene.changedPeer === "C" ? "d9 전송 · 큐 없음" : "캐시 참조 없음") : eligible ? "deque_size 2 (가정)" : "참조 모두 해제"}
       </p>
     </div>
   );
@@ -159,17 +159,17 @@ export default function CacheLifecycleViz() {
   const labels = SCENES.map((scene) => scene.label);
   return (
     <VizFrame
-      eyebrow="cache 잔류 · 다섯 장면"
-      title="응답받은 item도 eligible peer deque가 참조할 때만 cache에 남습니다"
-      description="칸 하나가 peer deque의 자리입니다(deque_size 2, 가정). 아래 줄은 digest마다 payload 하나를 두는 items map과, 그 digest를 가진 eligible peer deque 수인 count입니다."
-      note="Peer 이름, digest와 deque_size는 설명용 가정입니다. count가 0이 되는 순간에만 payload를 지웁니다."
+      eyebrow="캐시에 남는 조건 · 다섯 장면"
+      title="받은 항목도 보관 자격이 있는 상대의 큐가 참조해야 캐시에 남는다"
+      description="한 칸이 상대별 큐의 자리다. deque_size는 2로 가정했다. 아래에는 요약값마다 원문을 하나씩 두는 items 맵과 그 요약값을 참조하는 유효한 큐의 수(count)를 표시했다."
+      note="상대 이름과 요약값, deque_size는 예시로 가정했다. 참조 수가 0이 되어야 원문을 지운다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="primary 밖 sender, 중복 digest, deque 초과, peer 제외에 따라 cache count가 바뀌는 다섯 장면"
+        aria-label="primary 밖의 발신자와 중복 요약값, 큐 용량 초과와 상대 제외에 따라 참조 수가 변하는 다섯 장면"
         onKeyDown={scenes.onKeyDown}
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
@@ -194,7 +194,7 @@ export default function CacheLifecycleViz() {
             </p>
           ))}
         />
-        <AnimatedSceneControls {...scenes} labels={labels} controlLabels={["출발", "primary 밖", "중복", "초과", "B 제외"]} playLabel="cache 잔류 장면 재생" />
+        <AnimatedSceneControls {...scenes} labels={labels} controlLabels={["출발", "primary 밖", "중복", "초과", "B 제외"]} playLabel="캐시 보관 과정 재생" />
         <StaticSceneList labels={labels} notes={SCENES.map((scene) => scene.note)} />
       </div>
     </VizFrame>

@@ -8,10 +8,10 @@ import SceneShell from "./SceneShell";
  * 같은 mailbox라도 propose·verify·report는 다른 일이다.
  */
 const SCENES = [
-  { label: "연결 먼저", summary: "indexer 연결 → 인증 P2P network", note: "Validator는 먼저 indexer에 연결하고, 이어서 인증 P2P network를 만듭니다. 바깥 점선은 이 실행 주체들을 만드는 Runtime Context입니다." },
-  { label: "채널 세 개", summary: "0 vote · 1 certificate · 2 resolver", note: "인증 P2P에는 합의 메시지 종류마다 채널 번호가 따로 등록됩니다. 인증 P2P는 이런 합의 메시지만 peer 사이에 전달합니다." },
-  { label: "mailbox 하나, 자리 셋", summary: "automaton · relay · reporter → 같은 mailbox", note: "Application을 만들 때 받은 mailbox 하나가 Simplex 설정의 세 자리에 모두 꽂힙니다. 그래서 Simplex 쪽에서 보면 세 연결 모두 같은 Application으로 이어집니다." },
-  { label: "들어오는 일은 셋", summary: "propose · verify · report", note: "같은 mailbox로 들어와도 일은 다릅니다. Propose는 새 digest를 내주고, verify는 digest에 해당하는 블록을 확인하며, report는 notarization·finalization 같은 합의 활동을 알려 줍니다." },
+  { label: "연결 먼저", summary: "인덱서 연결 → 인증 P2P 네트워크", note: "검증자가 인덱서에 먼저 연결하고 인증 P2P 네트워크를 만든다. 바깥 점선은 각 실행 주체를 만드는 Runtime Context다." },
+  { label: "채널 세 개", summary: "0 vote · 1 certificate · 2 resolver", note: "인증 P2P에는 합의 메시지 종류별로 채널 번호를 따로 등록한다. 인증한 노드 사이에서 이 합의 메시지만 전달한다." },
+  { label: "수신함 하나와 역할 셋", summary: "automaton · relay · reporter → 같은 수신함", note: "애플리케이션을 만들 때 얻은 수신함 하나를 Simplex 설정의 세 자리에 넣는다. 따라서 Simplex에서 세 경로 모두 같은 애플리케이션으로 이어진다." },
+  { label: "요청 세 종류", summary: "propose · verify · report", note: "같은 수신함으로 들어와도 요청에 따라 일이 다르다. propose는 새 요약값을 제공하고 verify는 요약값으로 블록을 확인한다. report는 공증이나 최종 확정과 같은 합의 활동을 알린다." },
 ] as const;
 
 const CHANNELS = [
@@ -21,7 +21,7 @@ const CHANNELS = [
 ] as const;
 const SLOTS = ["automaton", "relay", "reporter"] as const;
 const JOBS = [
-  ["propose", "새 digest 제공"],
+  ["propose", "새 요약값 제공"],
   ["verify", "블록 확인"],
   ["report", "합의 활동 통지"],
 ] as const;
@@ -37,10 +37,10 @@ function Cell({ on, children, className = "" }: { on: boolean; children: ReactNo
 export default function BridgeWiringViz() {
   return (
     <SceneShell
-      eyebrow="Bridge 조립"
-      title="mailbox 하나가 Simplex 설정의 세 자리에 함께 들어갑니다"
-      description="Validator 프로그램이 실행 주체를 연결하는 순서입니다. Mailbox는 한 실행 주체에 메시지를 넣는 입구입니다."
-      ariaLabel="Bridge validator가 indexer, 인증 P2P 채널, Simplex 설정과 Application mailbox를 연결하는 네 장면"
+      eyebrow="브리지 구성"
+      title="Simplex 설정의 세 자리에 한 수신함을 넣는다"
+      description="검증자 프로그램이 실행 주체들을 연결하는 순서다. 메시지를 받아 실행 주체로 넘기는 입구가 수신함(mailbox)이다."
+      ariaLabel="브리지의 검증자가 인덱서와 인증 P2P 채널, Simplex 설정과 애플리케이션 수신함을 연결하는 네 장면"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0 rounded-xl border border-dashed border-slate-400 p-2 sm:p-4">
@@ -48,11 +48,11 @@ export default function BridgeWiringViz() {
           <div className="mt-2 grid min-w-0 grid-cols-2 gap-2 sm:gap-3">
             <Cell on={active === 0}>
               <span className="block text-[10px] font-bold text-muted-foreground">① 먼저</span>
-              <strong className="block break-keep text-xs sm:text-sm">Indexer 연결</strong>
+              <strong className="block break-keep text-xs sm:text-sm">인덱서 연결</strong>
             </Cell>
             <Cell on={active <= 1}>
               <span className="block text-[10px] font-bold text-muted-foreground">② 다음</span>
-              <strong className="block break-keep text-xs sm:text-sm">인증 P2P network</strong>
+              <strong className="block break-keep text-xs sm:text-sm">인증 P2P 네트워크</strong>
             </Cell>
           </div>
           <div className="mt-2 grid min-w-0 grid-cols-3 gap-1.5 sm:gap-2">
@@ -79,8 +79,8 @@ export default function BridgeWiringViz() {
             ))}
           </svg>
           <Cell on={active >= 2}>
-            <strong className="block text-xs sm:text-sm">Application mailbox (하나)</strong>
-            <span className="block text-[10px] text-muted-foreground">세 자리 중 어디서 왔든 같은 입구로 들어오는 일</span>
+            <strong className="block text-xs sm:text-sm">애플리케이션 수신함 하나</strong>
+            <span className="block text-[10px] text-muted-foreground">세 자리에서 같은 수신함으로 들어온 요청</span>
             <div className="mt-1.5 flex min-w-0 flex-wrap justify-center gap-1">
               {JOBS.map(([job, meaning]) => (
                 <div key={job} className={`flex min-w-0 items-baseline gap-1.5 rounded-full border px-2 py-0.5 transition-opacity duration-300 motion-reduce:transition-none ${active === 3 ? "border-amber-600" : "border-border opacity-40"}`}>

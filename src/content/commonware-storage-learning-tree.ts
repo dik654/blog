@@ -4,20 +4,20 @@ export const COMMONWARE_STORAGE_NODE = {
   track: "concept",
   form: "explanation",
   medium: "article",
-  parentHref: "/cs/blockchain?sub=commonware",
-  parentLabel: "Commonware 글 묶음",
+  parentHref: "/cs/blockchain?vol=agree&ch=keep-vote",
+  parentLabel: "표를 모은 뒤 남기는 기록 · 장 목차",
   question:
-    "Application이 만든 두 key update는 언제 candidate root를 넘어 crash 뒤에도 복구되고 proof로 다시 확인할 수 있는 상태가 됩니까?",
+    "애플리케이션이 바꾼 두 값을 장애 뒤에 다시 읽고 최신 값인지 확인하려면 무엇을 남겨야 할까?",
   region:
-    "Commonware storage crate에서 QMDB batch가 operation log·activity bitmap·Merkle root·disk durability를 연결하는 부분",
+    "저장소 모듈의 QMDB가 변경 묶음을 연산 기록과 활성 비트맵, 머클 루트에 반영하고 디스크에 저장하는 과정",
   closure:
-    "QMDB는 외부 Application이 만든 update를 branch-scoped batch에 stage하고 merkleize해 candidate root를 계산합니다. 현재 DB와 ancestry가 맞는 batch만 apply할 수 있으며, apply 뒤에도 commit 또는 sync를 거쳐야 durable state가 됩니다. Any proof는 어떤 value가 이력에 있었다는 사실을, Current proof는 그 operation의 activity bit까지 같은 canonical root 아래에서 검증합니다. MMR inclusion, QMDB 현재성, disk durability는 서로 다른 증거입니다.",
+    "QMDB는 앱이 보낸 변경 사항을 한 갈래에만 유효한 묶음에 넣고 merkleize로 루트 후보를 계산한다. 현재 데이터베이스의 이력을 잇는 묶음만 적용할 수 있다. 적용 뒤에는 commit이나 sync를 마쳐야 기록이 남는다. Any는 과거에 어떤 값이 있었는지 확인한다. Current는 같은 기준 루트에서 해당 연산의 활성 비트까지 확인한다. MMR에 포함됐는지, 지금 유효한지, 디스크에 남았는지는 각각 따로 확인한다.",
   curriculumPrevious: {
-    href: "/cs/blockchain/commonware-broadcast#overview",
-    label: "Commonware buffered broadcast",
+    href: "/cs/blockchain/commonware-simplex#return-map",
+    label: "Simplex의 확정 절차",
   },
   curriculumNext: {
-    href: "/cs/blockchain/commonware-crypto-p2p#overview",
-    label: "Commonware authenticated P2P",
+    href: "/cs/blockchain/node-architecture#overview",
+    label: "이더리움 노드 한 대",
   },
 } as const;

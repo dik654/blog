@@ -11,7 +11,7 @@ pub enum Feedback {
 }
 
 impl Feedback {
-    // 한국어 설명: Ok와 Backoff는 모두 local endpoint가 요청을 처리한 상태입니다.
+    // 한국어 설명: Ok와 Backoff 모두 로컬에서 요청을 받아들인 상태다.
     pub const fn accepted(self) -> bool {
         matches!(self, Self::Ok | Self::Backoff)
     }
@@ -23,6 +23,6 @@ pub trait Broadcaster: Clone + Send + 'static {
     type Recipients;
     type Message: Codec + Clone + Send + 'static;
 
-    // 한국어 설명: Feedback은 local 접수 결과이며 recipient 수신 확인이 아닙니다.
+    // 한국어 설명: Feedback은 로컬 접수 결과다. 수신자가 받았는지는 알려 주지 않는다.
     fn broadcast(&self, recipients: Self::Recipients, message: Self::Message) -> Feedback;
 }

@@ -63,15 +63,15 @@ const SCENES = STEPS.map((leafCount, index) => {
   return {
     leafCount,
     previous: index === 0 ? 0 : nodeCount(STEPS[index - 1]),
-    label: `leaf ${leafCount}개`,
+    label: `잎 ${leafCount}개`,
     summary: `${leafCount} = ${leafCount.toString(2)}₂ · peak ${peaks.length} · node ${nodeCount(leafCount)}`,
     note: [
-      "L0이 position 0, L1이 position 1을 받고, 두 자식 뒤에 부모가 position 2를 받습니다. Post-order는 자식들을 먼저 번호 매기고 부모를 그 뒤에 매기는 순서입니다.",
-      "L2는 position 3입니다. 짝이 없으니 혼자 peak가 되고, peak는 position 2와 3 두 개입니다. 앞의 0·1·2는 바뀌지 않았습니다.",
-      "L3(position 4)가 오면 L2와 합친 부모가 5, 높이가 같아진 2와 5를 합친 부모가 6을 받습니다. Peak는 6 하나로 줄었지만 0~5의 position은 그대로입니다.",
-      "L4~L7을 같은 규칙으로 붙이면 position 7~14가 새로 생기고, 8개 leaf를 덮는 peak가 position 14입니다. 앞의 0~6은 이번에도 그대로입니다.",
-      "L8·L9가 position 15·16을 받고 그 부모가 17입니다. 높이가 다른 14와 17은 합쳐지지 않아 peak가 둘입니다.",
-      "L10이 position 18을 받아 peak가 14·17·18 세 개, node가 19개입니다. 아래 식의 3 peaks·19 nodes와 같은 그림입니다.",
+      "L0에 번호 0, L1에 번호 1을 붙인다. 두 자식 바로 뒤에서 부모가 번호 2를 받는다. 자식부터 부모 순서로 번호를 매기는 방식을 후위 순회(post-order)라고 한다.",
+      "L2는 번호 3을 받는다. 짝이 없으므로 혼자 꼭대기가 된다. 꼭대기는 2와 3 두 개다. 앞의 번호 0·1·2는 그대로다.",
+      "L3에 번호 4를 붙인다. L2와 L3의 부모가 5를 받고, 이제 높이가 같은 2와 5의 부모가 6을 받는다. 꼭대기는 6 하나로 줄었다. 앞의 번호 0~5는 그대로다.",
+      "같은 규칙으로 L4~L7을 붙이면 번호 7~14가 새로 생긴다. 잎 8개를 모두 포함하는 트리의 꼭대기는 14다. 앞의 번호 0~6은 이번에도 그대로다.",
+      "L8·L9에 번호 15·16을 붙이면 두 잎의 부모가 17을 받는다. 높이가 다른 14와 17은 합쳐지지 않으므로 꼭대기가 둘이다.",
+      "L10이 번호 18을 받으면 꼭대기는 14·17·18 세 개다. 전체 노드는 19개다. 아래 식에서도 꼭대기 3개와 노드 19개를 얻는다.",
     ][index],
   };
 });
@@ -79,10 +79,10 @@ const SCENES = STEPS.map((leafCount, index) => {
 export default function MmrAppendPositionViz() {
   return (
     <SceneShell
-      eyebrow="Append 순서대로 번호 붙이기"
-      title="Leaf를 붙일 때마다 새 번호만 뒤에 생기고 앞 번호는 바뀌지 않습니다"
-      description="원 안 숫자가 position, 아래 L 번호가 location(leaf 삽입 순서)입니다. Peak는 아직 부모가 없는 node, 곧 각 완전 이진트리(mountain)의 꼭대기로, 이중 테두리로 표시합니다. 파란 원은 직전 장면 이후 새로 생긴 node입니다."
-      ariaLabel="MMR에 leaf를 2, 3, 4, 8, 10, 11개 append할 때 post-order position과 peak가 생기는 여섯 장면"
+      eyebrow="잎을 붙이는 순서대로 번호 매기기"
+      title="새 잎에 번호를 붙여도 앞의 번호는 바뀌지 않는다"
+      description="원 안의 숫자는 노드 번호(position), 아래 L 번호는 잎을 붙인 순서(location)다. 부모가 없는 노드가 각 이진 트리의 꼭대기(peak)다. 꼭대기는 이중 테두리로, 직전 장면 뒤에 추가한 노드는 파란 원으로 표시한다."
+      ariaLabel="MMR에서 잎이 2, 3, 4, 8, 10, 11개가 될 때 노드 번호와 꼭대기 변화를 보여 주는 여섯 장면"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

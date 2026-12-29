@@ -5,7 +5,7 @@ import SimplexSceneShell from "./SimplexSceneShell";
  * RecvError는 false로 바꾸지 않는다. Sync된 결과는 journal에서 replay하고, 기록되지 않은 결과는 restart 뒤 다시 요청한다.
  * 어느 지점에서 멈추는지는 설명용 가정이다.
  */
-const STEPS = ["certify 요청", "결과 수신", "journal sync", "notify · 전파"] as const;
+const STEPS = ["판정 요청", "결과 수신", "journal sync", "notify · 전파"] as const;
 
 type StepState = "done" | "error" | "stopped" | "todo";
 
@@ -16,35 +16,35 @@ const SCENES = [
     states: ["done", "done", "done", "done"],
     stopAfter: -1,
     journal: "결과 기록됨",
-    outcome: "vote·report 전파",
-    note: "Successful certification은 곧바로 broadcast되지 않습니다. 결과와 vote를 journal에 먼저 sync한 뒤 notify()를 호출합니다. Journal은 이 validator 한 대의 local 기록이며 committee 전체의 finalization certificate가 아닙니다.",
+    outcome: "표와 보고 전파",
+    note: "검증자는 애플리케이션이 승인하면 그 결과와 표를 저널에 먼저 기록한다. 기록을 마친 뒤 notify()를 호출해 전파한다. 저널에는 검증자 한 명의 결과가 남는다. 위원회 전체의 확정 여부는 확정 증서로 따로 확인한다.",
   },
   {
-    label: "결과 channel 오류",
+    label: "결과 채널 오류",
     summary: "RecvError ≠ false",
     states: ["done", "error", "todo", "todo"],
     stopAfter: -1,
     journal: "기록 없음",
-    outcome: "certify 다시 요청",
-    note: "결과를 받는 channel이 끊겨 RecvError가 나면 코드는 이를 false로 바꾸지 않습니다. 실제 거절이 아닌 통신 오류가 certification 실패로 굳으면 view를 빠져나가지 못해 liveness가 멈출 수 있기 때문입니다. 여기서는 멈춘 지점이 아니라 결과가 오지 않은 경우이며, journal에 결과가 없으므로 restart 뒤에는 다시 요청합니다.",
+    outcome: "판정 다시 요청",
+    note: "결과를 받는 채널이 끊겨 RecvError가 발생해도 false로 바꾸지 않는다. 일시적인 통신 오류를 영구 거절로 기록하면 해당 뷰를 벗어날 수 없어 합의가 멈출 수 있다. 여기서는 처리를 계속했지만 결과가 오지 않았다. 저널에 판정이 남지 않아 재시작한 뒤 다시 요청한다.",
   },
   {
-    label: "sync 전에 멈춤 (가정)",
+    label: "동기화 전에 멈춤 (가정)",
     summary: "기록 없음 → 다시 요청",
     states: ["done", "done", "stopped", "todo"],
     stopAfter: 1,
     journal: "기록 없음",
-    outcome: "certify 다시 요청",
-    note: "결과를 받았더라도 journal에 쓰기 전에 멈췄다면 남은 기록이 없습니다. 기록되지 않은 결과는 restart 뒤 다시 요청합니다.",
+    outcome: "판정 다시 요청",
+    note: "결과를 받았어도 저널에 기록하기 전에 멈췄다면 남은 기록이 없다. 검증자는 재시작한 뒤 기록하지 못한 판정을 다시 요청한다.",
   },
   {
-    label: "sync 뒤에 멈춤 (가정)",
+    label: "동기화 뒤에 멈춤 (가정)",
     summary: "기록 있음 → replay",
     states: ["done", "done", "done", "stopped"],
     stopAfter: 2,
     journal: "결과 기록됨",
-    outcome: "journal에서 replay",
-    note: "Sync를 마친 뒤 전파 전에 멈췄다면 결과가 journal에 남아 있습니다. Sync된 결과는 journal에서 replay합니다. Replay는 journal에 적힌 결과를 다시 읽어 상태를 되살리는 일입니다.",
+    outcome: "저널에서 복원",
+    note: "저널에 기록을 마치고 표를 전파하기 전에 멈췄다면 판정 결과가 남아 있다. 검증자는 재시작한 뒤 그 기록을 다시 읽어 상태를 복원한다. 이 과정을 replay라고 한다.",
   },
 ] as const;
 
@@ -59,9 +59,9 @@ export default function CrashRecoveryViz() {
   return (
     <SimplexSceneShell
       eyebrow="멈춘 지점과 복구"
-      title="Restart 뒤의 행동은 결과가 journal에 있었는지로 갈립니다"
-      description="한 validator의 voter loop가 네 단계 중 어디에서 멈췄는지에 따라 journal 기록을 다시 읽어 복원(replay)할지, certify를 다시 요청할지가 정해집니다. 멈춘 지점은 설명용 가정입니다."
-      ariaLabel="certification 결과가 journal에 기록되기 전과 후에 멈췄을 때 restart 뒤 복구 경로"
+      title="재시작하면 저널에 판정 결과가 남았는지부터 확인한다"
+      description="검증자 한 명이 투표 절차 네 단계 중 어디서 멈췄다고 가정하는지에 따라 저널을 다시 읽어 상태를 복원하거나 판정을 다시 요청한다."
+      ariaLabel="판정 결과를 저널에 기록하기 전과 후에 중단됐을 때 재시작 후 복구 절차"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

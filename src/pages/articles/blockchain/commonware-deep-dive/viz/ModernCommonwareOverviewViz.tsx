@@ -5,18 +5,18 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["전체", "조립", "블록 생성", "저장 확인", "합의 전달", "내용 검증", "최종 확정", "확정 기록"] as const;
 
 const NOTES = [
-  "Commonware bridge 예제는 블록 원문, 그 블록의 digest, Simplex certificate를 한 저장 상태로 합치지 않습니다. Application이 indexer와 Simplex 사이에서 서로 다른 확인을 연결합니다.",
-  "Runtime Context가 indexer stream, 인증 P2P, Application mailbox와 Simplex Engine을 만듭니다. Vote·certificate·resolver 메시지는 P2P channel 0·1·2로 분리됩니다.",
-  "Application이 Random 블록 하나를 만들고 encode한 byte 배열을 hash합니다. 화면의 숫자 42는 설명용 가정이며 실제 코드는 runtime 난수 값을 사용합니다.",
-  "Application은 블록 원문을 PutBlock으로 indexer에 보냅니다. Success(true)를 받지 못하면 digest를 Simplex에 넘기지 않고 현재 proposal을 끝냅니다.",
-  "저장 확인을 받은 뒤에만 Application이 response.send(digest)를 호출합니다. Simplex가 합의하는 payload는 블록 원문이 아니라 이 digest입니다.",
-  "다른 proposal을 검증할 때 Application은 GetBlock(digest)로 원문을 되찾습니다. 블록이 없으면 false이고, Bridge 블록이면 포함된 외부 certificate까지 검증합니다.",
-  "Simplex가 finalization을 만들면 reporter로 연결된 같은 Application mailbox에 Activity::Finalization이 도착합니다. Certificate 생성은 indexer 기록과 아직 다른 상태입니다.",
-  "Application은 PutFinalization으로 certificate를 indexer에 보냅니다. Success 응답이 finalization 기록 요청의 마지막 관찰값이며, 이 예제는 별도 Application state root를 만들지 않습니다.",
+  "Commonware의 브리지 예제는 블록 원문과 원문의 요약값, Simplex 인증서를 구분한다. 애플리케이션이 인덱서와 Simplex를 오가며 각각 어디까지 처리했는지 확인한다.",
+  "Runtime Context에서 인덱서 스트림과 인증 P2P, 애플리케이션 수신함과 Simplex 엔진을 만든다. P2P 채널 0·1·2로 투표와 인증서, 자료 요청 처리기의 메시지를 나눠 보낸다.",
+  "애플리케이션은 Random 블록 하나를 만들고 인코딩한 바이트 배열의 해시를 계산한다. 화면의 숫자 42는 설명을 위한 가정이다. 실제 코드는 실행 환경에서 난수를 얻는다.",
+  "애플리케이션이 PutBlock으로 인덱서에 블록 원문을 보낸다. Success(true)를 받지 못하면 요약값을 Simplex에 넘기지 않고 이번 제안을 마친다.",
+  "저장 확인을 받은 뒤에만 애플리케이션이 response.send(digest)를 호출한다. 원문은 인덱서에 남고 Simplex는 이 요약값에 합의한다.",
+  "다른 제안을 검증하려면 애플리케이션이 GetBlock(digest)로 원문을 찾는다. 블록이 없으면 false를 반환한다. Bridge 블록이면 그 안에 든 외부 인증서까지 검증한다.",
+  "Simplex가 최종 확정 인증서를 만들면 reporter로 연결된 같은 애플리케이션 수신함에 Activity::Finalization이 도착한다. 이 시점에는 인덱서에 인증서를 기록했는지 아직 알 수 없다.",
+  "애플리케이션은 PutFinalization으로 인증서를 인덱서에 보낸다. 이 기록 요청에서 마지막으로 관찰할 수 있는 값은 Success 응답이다. 예제에서는 앱의 상태 루트를 따로 만들지 않는다.",
 ] as const;
 
 const RECEIPTS = [
-  "블록 원문 · digest · finalization certificate가 서로 다른 경계에 있음",
+  "블록 원문과 요약값, 최종 확정 인증서를 따로 확인",
   "Runtime child context · P2P channel 0·1·2 · Application mailbox",
   "Random(42) 블록 원문 · hash(encode(block))",
   "PutBlock(block) → Success(true)",
@@ -27,11 +27,11 @@ const RECEIPTS = [
 ] as const;
 
 const ACTORS = [
-  ["RUNTIME CONTEXT", "작업·자원 생애", "하위 context와 실행 자원을 만듭니다."],
-  ["APPLICATION", "블록 원문·검증", "블록 원문과 digest 사이의 경계를 소유합니다."],
-  ["INDEXER", "블록·certificate 보관", "Put/Get 요청에 별도 성공 응답을 돌려줍니다."],
-  ["SIMPLEX", "Digest 순서·finalization", "블록 내용을 직접 저장하지 않고 payload digest를 합의합니다."],
-  ["AUTHENTICATED P2P", "Vote·certificate·resolver 전달", "Simplex 메시지를 인증된 peer 사이에 전달합니다."],
+  ["RUNTIME CONTEXT", "작업과 자원의 수명", "하위 실행 환경과 실행 자원을 만든다."],
+  ["APPLICATION", "블록 원문과 검증", "원문에서 요약값을 계산하고 요약값으로 원문을 조회한다."],
+  ["INDEXER", "블록과 인증서 보관", "Put과 Get 요청에 각각 응답한다."],
+  ["SIMPLEX", "요약값 순서와 확정", "블록 내용을 직접 저장하지 않고 요약값에 합의한다."],
+  ["AUTHENTICATED P2P", "투표·인증서·자료 요청 전달", "인증된 노드끼리 Simplex 메시지를 주고받는다."],
 ] as const;
 
 const ACTIVE_ACTORS: readonly (readonly number[])[] = [
@@ -61,7 +61,7 @@ function ActorCell({ index, active }: { index: number; active: boolean }) {
 function SystemMap({ active, reducedMotion }: { active: number; reducedMotion: boolean }) {
   const activeActors = ACTIVE_ACTORS[active];
   return (
-    <div aria-label="Commonware bridge 예제의 Runtime, Application, Indexer, Simplex와 P2P 경계">
+    <div aria-label="Commonware 브리지 예제의 실행 환경과 애플리케이션, 인덱서와 Simplex, P2P의 역할">
       <div className="hidden grid-cols-5 gap-px bg-border p-px sm:grid">
         {ACTORS.map((actor, index) => <ActorCell key={actor[0]} index={index} active={activeActors.includes(index)} />)}
       </div>
@@ -102,9 +102,9 @@ export default function CommonwareOverviewFlowViz() {
   return (
     <VizFrame
       eyebrow="개념 경로 · Commonware v2026.9.0"
-      title="블록 바이트가 digest와 finalization 기록으로 이어지는 경로"
-      description="같은 Random block 하나를 따라 Application·Indexer·Simplex의 완료 상태를 구분합니다."
-      note="화면의 Random(42)는 설명용 가정입니다. 메시지 순서와 실패 분기는 Commonware v2026.9.0 commit d476a236의 bridge example source에서 확인했습니다."
+      title="블록 원문에서 요약값을 만들고 최종 확정을 기록하기까지"
+      description="Random 블록 하나로 애플리케이션과 인덱서, Simplex가 각각 어디까지 처리했는지 확인한다."
+      note="화면의 Random(42)는 설명을 위해 가정했다. 메시지 순서와 실패할 때의 처리는 Commonware v2026.9.0 커밋 d476a236의 브리지 예제 코드에서 확인했다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >
@@ -114,20 +114,20 @@ export default function CommonwareOverviewFlowViz() {
         data-commonware-overview-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="Commonware bridge 예제에서 block과 digest와 finalization이 이동하는 여덟 장면"
+        aria-label="Commonware 브리지 예제에서 블록과 요약값, 최종 확정 기록을 주고받는 여덟 장면"
         onKeyDown={scenes.onKeyDown}
         className="scroll-mt-20 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <div data-viz-scene-stage>
-          <div className="overflow-x-auto" aria-label="Commonware bridge 전체 흐름의 여덟 장면">
-            <div className="grid min-w-[352px] grid-cols-8 gap-px bg-border p-px lg:min-w-0">
+          <div className="min-w-0" aria-label="Commonware 브리지 예제의 여덟 장면">
+            <div className="grid min-w-0 grid-cols-4 gap-px bg-border p-px sm:grid-cols-8">
               {SCENES.map((scene, index) => (
                 <button
                   type="button"
                   key={scene}
                   aria-pressed={index === active}
                   onClick={() => scenes.setActive(index)}
-                  className={`min-h-11 min-w-11 bg-background px-0.5 py-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:min-w-0 lg:py-2 ${index === active ? "text-primary" : index < active ? "text-foreground" : "text-muted-foreground"}`}
+                  className={`min-h-11 min-w-0 bg-background px-0.5 py-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:min-w-0 lg:py-2 ${index === active ? "text-primary" : index < active ? "text-foreground" : "text-muted-foreground"}`}
                 >
                   <span className="block font-mono text-[8px] font-black">{String(index + 1).padStart(2, "0")}</span>
                   <strong className="mt-1 hidden break-keep text-[8px] leading-3 lg:block">{scene}</strong>

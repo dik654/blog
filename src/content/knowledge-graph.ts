@@ -19129,7 +19129,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Commonware broadcast local feedback boundary",
     definition:
-      "commonware-broadcast v2026.7.0의 Feedback이 local engine의 request processing acceptance만 나타내며 recipient receive·decode·application commit과는 별도임을 고정하는 경계입니다.",
+      "commonware-broadcast v2026.7.0에서 Feedback은 자기 노드의 엔진이 전파 요청을 접수했는지 알려 준다. 수신자가 받아서 해석했는지, 애플리케이션이 변경을 확정했는지는 따로 확인한다.",
     canonicalHref: "/cs/blockchain/commonware-broadcast#broadcast-subscribe",
   },
   "commonware-broadcast-digest-subscription-receipt": {
@@ -19138,7 +19138,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Commonware broadcast digest subscription receipt",
     definition:
-      "Digest subscriber가 resident cache 또는 새 decoded message에서 matching typed item을 node-local로 획득했다는 receipt와 consensus·disk durability를 구분하는 lifecycle입니다.",
+      "요약값을 기다리던 구독자는 노드의 캐시나 새로 해석한 메시지에서 요약값과 자료형이 맞는 항목을 받는다. 그 응답으로 확인할 수 있는 범위는 이 노드의 수신까지다. 합의나 디스크 저장 여부는 따로 확인한다.",
     canonicalHref: "/cs/blockchain/commonware-broadcast#broadcast-subscribe",
   },
   "commonware-broadcast-peer-deque-refcount-cache": {
@@ -19147,7 +19147,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Commonware broadcast peer-deque refcount cache",
     definition:
-      "Eligible peer별 bounded digest deque가 같은 global shared item을 참조하는 수를 세고 마지막 reference가 사라질 때만 item을 제거하는 v2026.7.0 cache 구조입니다.",
+      "v2026.7.0은 보관이 허용된 상대마다 크기가 제한된 양방향 큐에 요약값을 둔다. 같은 항목을 가리키는 큐의 수를 세어 마지막 참조가 사라질 때만 공유 캐시에서 항목을 지운다.",
     canonicalHref: "/cs/blockchain/commonware-broadcast#cache-eligibility",
   },
   "commonware-broadcast-primary-eligibility-eviction": {
@@ -19156,7 +19156,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Commonware broadcast primary eligibility · eviction",
     definition:
-      "Latest authoritative primary peer set의 sender만 decoded item을 resident cache에 남기고 membership update 때 stale peer deque references를 evict하는 v2026.7.0 residence 경계입니다.",
+      "v2026.7.0은 관리 주체가 알린 최신 primary 집합에 든 상대가 보낸 항목만 캐시에 남긴다. 명단이 바뀌면 제외된 상대의 큐가 갖고 있던 참조를 제거한다.",
     canonicalHref: "/cs/blockchain/commonware-broadcast#cache-eligibility",
   },
   "server-workload-resource-envelope": {
@@ -20551,7 +20551,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Commonware 기본 부품과 trait 조립",
     definition:
-      "Runtime·Application·Indexer·Simplex·P2P를 한 실행에 조립하되 작업 생애, 블록 원문, 조회, digest 순서와 메시지 전달의 상태 소유권을 분리하는 구조입니다.",
+      "실행 환경(Runtime)과 애플리케이션, 인덱서, Simplex, P2P를 한 실행에 연결한다. 작업의 시작과 종료, 블록 원문과 조회, 요약값의 순서, 메시지 전달에 필요한 상태는 각 구성 요소가 따로 관리한다.",
     canonicalHref: "/cs/blockchain/commonware-deep-dive#owners",
   },
   "commonware-runtime-context-actor-lifecycle": {
@@ -20560,7 +20560,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Commonware Runtime Context와 실행 주체의 생애",
     definition:
-      "하위 context가 실행 주체별 작업·stream·network와 namespace를 만들고 mailbox가 Simplex의 propose·verify·report 호출을 Application actor의 실행 생애에 연결하는 계약입니다.",
+      "실행 환경은 하위 컨텍스트로 각 실행 주체의 작업과 스트림, 네트워크와 이름 공간을 나눈다. 수신함은 Simplex의 propose, verify, report 호출을 실행 중인 애플리케이션 액터로 전달한다.",
     canonicalHref: "/cs/blockchain/commonware-deep-dive#assembly",
   },
   "commonware-bridge-indexer-receipt-boundary": {
@@ -20569,7 +20569,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Commonware bridge와 indexer 응답 경계",
     definition:
-      "Application이 PutBlock의 성공 뒤에만 digest를 Simplex에 넘기고, GetBlock 응답으로 payload를 검증하며, PutFinalization 응답으로 certificate 기록 결과를 따로 관찰하는 경계입니다.",
+      "애플리케이션은 PutBlock이 성공해야 Simplex에 요약값을 넘긴다. GetBlock 응답으로 제안 내용을 검증하고 PutFinalization 응답으로 확정 인증서가 기록됐는지 따로 확인한다.",
     canonicalHref: "/cs/blockchain/commonware-deep-dive#proposal",
   },
   "commonware-simplex-notarize-nullify-finalize": {
@@ -20578,7 +20578,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Commonware Simplex notarize · nullify · finalize",
     definition:
-      "같은 view에서 payload 지지, view 건너뛰기, 최종 확정을 각각 distinct 2f+1 votes의 notarization·nullification·finalization certificate로 구분하는 lifecycle입니다.",
+      "한 뷰에서 제안 지지, 뷰 건너뛰기, 최종 확정에 쓰는 표를 구분한다. 각각 서로 다른 검증자 2f+1명의 같은 종류 표가 모이면 지지 증서, 건너뛰기 증서, 확정 증서가 된다.",
     canonicalHref: "/cs/blockchain/commonware-simplex#certificate-path",
   },
   "commonware-simplex-component-certification-boundary": {
@@ -20587,7 +20587,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Commonware Simplex notarization · local certification boundary",
     definition:
-      "Network quorum이 만든 notarization과 각 validator의 Application automaton이 같은 round·payload에 내리는 local certification verdict를 분리하는 경계입니다.",
+      "정족수가 모여 생기는 지지 증서와 각 검증자의 애플리케이션이 같은 라운드와 제안 내용에 내리는 판정을 구분한다.",
     canonicalHref: "/cs/blockchain/commonware-simplex#certification",
   },
   "commonware-simplex-journal-before-broadcast": {
@@ -20596,7 +20596,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Commonware Simplex journal-before-broadcast",
     definition:
-      "Certification result와 vote artifact를 local journal에 sync한 뒤 network vote·certificate와 Application activity를 전파해 restart replay 근거를 남기는 순서입니다.",
+      "판정 결과와 투표 기록을 먼저 자기 노드의 저널에 동기화한다. 그 뒤에 표와 증서를 네트워크로 보내고 애플리케이션에 알린다. 다시 시작할 때 저널을 읽고 처리를 이어 갈 수 있다.",
     canonicalHref: "/cs/blockchain/commonware-simplex#journal",
   },
   "commonware-mmr-peak-bagging-proof": {
@@ -20605,7 +20605,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Commonware MMR peak-bagging proof",
     definition:
-      "Append-only leaf location과 stable post-order node position, decreasing perfect-tree peaks와 configured bagging을 이용해 inclusion·range root를 재구성하는 증명 구조입니다.",
+      "잎을 추가한 순서와 자식부터 부모 순으로 정한 노드 번호를 구분한다. 크기가 큰 완전 이진트리부터 봉우리를 나열하고 정해진 방식으로 묶어 루트를 계산해 항목이나 범위가 들어 있는지 확인한다.",
     canonicalHref: "/cs/blockchain/commonware-storage#proof-layout",
   },
   "commonware-qmdb-any-current-proof-boundary": {
@@ -20614,7 +20614,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Commonware QMDB Any · Current proof boundary",
     definition:
-      "Key가 과거 value를 가졌다는 Any proof와 operation activity bitmap을 ops tree에 graft해 그 value가 현재임을 보이는 Current proof를 구분하는 경계입니다.",
+      "Any 증명은 과거에 그 키가 어떤 값을 가졌는지 보여 준다. Current 증명은 연산 트리에 활성 비트맵을 결합해 그 값이 지금도 유효한지 확인한다.",
     canonicalHref: "/cs/blockchain/commonware-storage#database-paths",
   },
   "commonware-qmdb-batch-merkle-commit": {
@@ -20623,7 +20623,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Commonware QMDB batch · merkleize · commit",
     definition:
-      "Operations를 branch-scoped batch에 stage하고 candidate root를 merkleize한 뒤 committed prefix와 맞는 winning ancestry만 apply·sync하며 siblings를 stale로 거절하는 lifecycle입니다.",
+      "갈래별로 변경 묶음에 연산을 쌓고 merkleize로 루트 후보를 구한다. 이미 확정한 이력을 잇는 갈래만 적용해 동기화하고 같은 부모에서 갈라진 다른 묶음은 오래된 것으로 처리해 거절한다.",
     canonicalHref: "/cs/blockchain/commonware-storage#batch-path",
   },
   "commonware-storage-prune-replay-release-gate": {
@@ -20632,7 +20632,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Commonware storage prune · replay release gate",
     definition:
-      "Commit floor·journal bounds·pinned digests·bitmap metadata를 crash/prune 뒤 복원해 retained proofs와 roots를 재검증하고 stale·torn writes를 거절하는 채택 절차입니다.",
+      "장애가 나거나 예전 기록을 정리한 뒤에는 커밋 하한과 저널 범위, 고정해 둔 요약값, 비트맵 메타데이터를 복원한다. 보관한 증명과 루트를 다시 검사하고 이력이 맞지 않거나 일부만 기록된 데이터는 거절한다.",
     canonicalHref: "/cs/blockchain/commonware-storage#failure",
   },
   "tusk-coin-selected-leader": {
@@ -74549,14 +74549,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commonware-broadcast-local-feedback-boundary",
     relation: "extends",
     reason:
-      "Generic Ok·Rejected·Closed local mailbox 결과를 broadcast request 접수의 정확한 성공 경계로 적용합니다.",
+      "일반적인 로컬 수신함에서 Ok, Rejected, Closed로 접수 결과를 구분하듯 전파 요청도 자기 노드가 받았는지부터 확인한다.",
   },
   {
     from: "commonware-channel-quota-routing",
     to: "commonware-broadcast-local-feedback-boundary",
     relation: "prerequisite",
     reason:
-      "Broadcast engine의 network message도 authenticated registered channel과 bounded routing을 먼저 통과합니다.",
+      "전파 엔진의 네트워크 메시지도 인증해 등록한 채널을 지나 정해진 한도 안에서 전달된다.",
   },
   {
     from: "total-order-broadcast-contract",
@@ -74570,21 +74570,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commonware-broadcast-digest-subscription-receipt",
     relation: "produces",
     reason:
-      "발신 측 local request 접수 뒤 수신 node의 matching typed item receipt를 별도 milestone으로 기다립니다.",
+      "발신 노드가 요청을 접수한 뒤에도 수신 노드가 요약값과 자료형이 맞는 항목을 받았는지는 따로 확인한다.",
   },
   {
     from: "commonware-broadcast-primary-eligibility-eviction",
     to: "commonware-broadcast-peer-deque-refcount-cache",
     relation: "constrains",
     reason:
-      "Latest primary membership이 어느 sender deque가 shared item refcount와 residence에 기여할지 제한합니다.",
+      "최신 primary 집합이 어느 상대의 큐를 공유 항목의 참조 수에 포함할지 정하므로 캐시에 항목이 남는 기간에도 영향을 준다.",
   },
   {
     from: "commonware-broadcast-digest-subscription-receipt",
     to: "commonware-broadcast-peer-deque-refcount-cache",
     relation: "produces",
     reason:
-      "Decoded matching items는 waiters를 깨우고 eligible sender인 경우 peer deque와 shared cache에 반영됩니다.",
+      "해석한 항목의 요약값이 맞으면 기다리던 구독자에게 응답한다. 보관이 허용된 상대가 보냈을 때만 그 상대의 큐와 공유 캐시에 반영한다.",
   },
   {
     from: "memory-workload-capacity-path",
@@ -76065,14 +76065,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commonware-primitive-trait-composition",
     relation: "prerequisite",
     reason:
-      "Runtime child context가 각 actor primitive의 resource namespace와 lifecycle을 제공합니다.",
+      "실행 환경의 하위 컨텍스트는 액터마다 자원의 이름 공간과 작업의 시작과 끝을 관리할 범위를 정한다.",
   },
   {
     from: "commonware-primitive-trait-composition",
     to: "commonware-bridge-indexer-receipt-boundary",
     relation: "produces",
     reason:
-      "Application·Indexer·Simplex wiring이 block bytes, digest와 finalization certificate의 concrete handoff를 만듭니다.",
+      "애플리케이션과 인덱서, Simplex를 연결하면 블록 원문과 요약값, 최종 확정 인증서를 언제 어디에 넘기는지 알 수 있다.",
   },
   {
     from: "bft-honest-quorum-intersection",
@@ -76086,49 +76086,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commonware-simplex-component-certification-boundary",
     relation: "produces",
     reason:
-      "Notarization이 application certify request를 열고 deterministic verdict가 finalize 또는 nullify vote를 정합니다.",
+      "지지 증서를 얻으면 애플리케이션에 판정을 요청한다. 같은 입력에는 같은 결과가 나와야 한다. 그 결과는 확정표나 건너뛰기 표를 낼 때 쓰는 조건 중 하나다.",
   },
   {
     from: "commonware-simplex-component-certification-boundary",
     to: "commonware-simplex-journal-before-broadcast",
     relation: "produces",
     reason:
-      "Local certification result를 durable하게 기록한 뒤에만 finalize vote와 Application activity를 전파합니다.",
+      "검증자는 재시작해도 판정 결과가 남도록 자기 저널에 기록한 뒤에만 확정표를 전파하고 애플리케이션에 알린다.",
   },
   {
     from: "commonware-simplex-journal-before-broadcast",
     to: "commonware-simplex-notarize-nullify-finalize",
     relation: "constrains",
     reason:
-      "Finalization을 만드는 finalize vote는 각 validator의 local durability barrier 뒤에 전파되지만, local journal 자체가 committee certificate는 아닙니다.",
+      "검증자는 확정표를 전파하기 전에 자기 노드에 기록을 영구 저장한다. 위원회의 확정 증서를 만들려면 여러 검증자의 확정표를 따로 모아야 한다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
     to: "commonware-mmr-peak-bagging-proof",
     relation: "prerequisite",
     reason:
-      "Position·leaf count·bagging domain이 canonical bytes로 hash되어야 MMR proof root를 같은 의미로 재구성합니다.",
+      "MMR 검증에서 같은 뜻의 루트를 계산하려면 노드 번호와 잎의 수, 봉우리를 묶을 때의 구분값을 정해진 형식의 바이트로 나타내 해시해야 한다.",
   },
   {
     from: "commonware-mmr-peak-bagging-proof",
     to: "commonware-qmdb-any-current-proof-boundary",
     relation: "prerequisite",
     reason:
-      "Append-only operation inclusion과 peak root가 Any/Current authenticated value evidence의 기반입니다.",
+      "연산을 끝에만 덧붙이는 기록과 봉우리로 구한 루트로 특정 연산의 포함 여부를 확인한다. Any와 Current의 값 증명은 이 검사를 바탕으로 한다.",
   },
   {
     from: "commonware-qmdb-any-current-proof-boundary",
     to: "commonware-qmdb-batch-merkle-commit",
     relation: "constrains",
     reason:
-      "Batch가 계산하는 root가 history-only Any인지 activity-aware Current인지 proof semantics를 고정합니다.",
+      "묶음으로 계산한 루트가 이력만 담은 Any인지, 각 연산이 지금도 유효한지까지 담은 Current인지에 따라 증명으로 확인할 수 있는 범위가 달라진다.",
   },
   {
     from: "commonware-qmdb-batch-merkle-commit",
     to: "commonware-storage-prune-replay-release-gate",
     relation: "evaluates",
     reason:
-      "Winning ancestry·durable commit·stale rejection 결과가 crash/prune 뒤 복구 가능한 artifact인지 판단합니다.",
+      "채택한 갈래의 이력과 영구 저장한 기록, 오래된 묶음의 거절 결과를 살펴 장애가 나거나 예전 기록을 정리한 뒤에도 복구할 수 있는지 판단한다.",
   },
   {
     from: "dag-certified-data-availability",

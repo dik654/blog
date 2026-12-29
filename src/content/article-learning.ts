@@ -151008,26 +151008,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/commonware-broadcast": {
     entryLevel: true,
     entryNote:
-      "Alice의 local broadcast 접수와 Bob의 verified descriptor receipt가 왜 다른 성공인지부터 시작합니다.",
+      "Alice의 노드가 전파 요청을 받은 것과 Bob이 검증한 설명자를 받은 것이 왜 다른 성공인지 살펴본다.",
     coreIdea:
-      "commonware-broadcast v2026.9.0은 local enqueue·digest subscription·eligible-peer bounded cache를 제공하지만 total order나 durable delivery는 제공하지 않으므로 application acceptance를 별도로 구성해야 합니다.",
+      "commonware-broadcast v2026.9.0은 명령을 로컬 대기열에 넣고 요약값으로 구독하며 허용한 상대의 항목을 제한된 캐시에 보관한다. 전체 순서나 장애 뒤 전달을 보장하지 않으므로 앱의 승인 절차를 별도로 둬야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "commonware-broadcast-local-feedback-boundary",
-        role: "Broadcast Feedback을 recipient receipt가 아닌 local admission으로 한정합니다.",
+        role: "전파 요청의 Feedback은 로컬의 접수 결과다. 수신자가 실제로 받았는지는 따로 확인한다.",
       },
       {
         id: "commonware-broadcast-digest-subscription-receipt",
-        role: "Digest waiter가 typed local item을 얻는 lifecycle을 설명합니다.",
+        role: "특정 요약값을 기다리던 구독자가 노드에서 정해진 자료형의 항목을 받는 과정을 살핀다.",
       },
       {
         id: "commonware-broadcast-peer-deque-refcount-cache",
-        role: "Peer별 deque와 shared item refcount의 eviction을 계산합니다.",
+        role: "상대별 큐에서 참조 수가 바뀔 때 공유 항목이 언제 지워지는지 계산한다.",
       },
       {
         id: "commonware-broadcast-primary-eligibility-eviction",
-        role: "Latest primary set이 cache residence를 허용하는 범위를 고정합니다.",
+        role: "최신 primary 집합을 기준으로 캐시에 보관할 수 있는 범위를 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -151035,56 +151035,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "commonware-broadcast-local-feedback-boundary",
         sectionId: "broadcast-subscribe",
         intuition:
-          "발송 창구가 요청서를 받은 것과 수신자가 내용을 확인한 것은 서로 다른 영수증입니다.",
+          "발송 창구가 요청서를 받은 것과 수신자가 내용을 확인한 것에는 서로 다른 영수증이 필요하다.",
         workedExample:
-          "Feedback::Ok는 configured capacity 안의 local 접수, Backoff는 overflow policy가 처리한 local 접수이며 Bob의 decode·digest·application acceptance는 아직 남습니다.",
+          "Feedback::Ok는 설정한 용량 안에서, Backoff는 용량을 넘겼지만 처리 규칙에 따라 로컬에서 접수한 경우다. Bob이 메시지를 해석하고 요약값을 확인한 뒤 앱에서 승인하는 일이 남았다.",
         boundary:
-          "v2026.9.0 Broadcaster trait의 local request admission에만 해당하며 recipient 수신·total order·durability를 보장하지 않습니다.",
+          "v2026.9.0의 Broadcaster 트레이트에서 로컬로 요청을 받는 동작만 다룬다. 수신자의 수신이나 전체 순서, 저장 내구성을 보장하지 않는다.",
         counterexample:
-          "Ok 직후 Alice process가 종료되었는데 Bob 수신으로 기록하면 실제 network attempt 전 요청도 성공으로 남습니다.",
+          "Ok 직후 Alice의 프로세스가 끝났는데도 Bob이 받았다고 기록하면 전송을 시도하기도 전의 요청을 성공으로 잘못 표시한다.",
       },
       {
         id: "commonware-broadcast-digest-subscription-receipt",
         sectionId: "broadcast-subscribe",
         intuition:
-          "원하는 지문을 적어 두고 cache에 있거나 새로 도착한 같은 지문의 typed item을 기다립니다.",
+          "원하는 항목의 요약값을 적어 두고 캐시에 있거나 새로 도착한 항목 중 같은 요약값과 자료형을 갖춘 항목을 기다린다.",
         workedExample:
-          "subscribe(d7)는 resident d7이면 즉시 응답하고 아니면 matching decoded message가 들어올 때 waiter를 깨웁니다.",
+          "subscribe(d7)은 캐시에 d7이 있으면 바로 응답한다. 없으면 해석한 메시지에서 같은 요약값이 나올 때 대기자에게 응답한다.",
         boundary:
-          "Completion은 node-local item receipt이며 disk commit·quorum·application side effect receipt와 별도입니다.",
+          "구독 완료는 해당 노드가 항목을 수신했다는 증거다. 디스크 기록이나 정족수 충족, 앱 동작을 마친 증거와 구분한다.",
         counterexample:
-          "Digest가 맞는 typed item을 얻었다는 이유로 모든 validators가 같은 순서로 받았다고 결론 내리면 틀립니다.",
+          "받은 항목의 요약값과 자료형이 맞아도 모든 검증자가 같은 순서로 받았다고 판단할 수 없다.",
       },
       {
         id: "commonware-broadcast-peer-deque-refcount-cache",
         sectionId: "cache-eligibility",
         intuition:
-          "같은 물건 하나에 여러 peer의 보관표가 붙고 마지막 표가 떨어질 때만 물건을 치웁니다.",
+          "같은 물건 하나에 여러 상대의 보관표를 붙인다. 마지막 표가 떨어져야 물건을 치운다.",
         workedExample:
-          "A·B deque가 d7을 참조하면 count 2, A eviction 뒤 1로 유지, B eviction 뒤 0에서 item을 제거합니다.",
+          "A와 B의 큐가 d7을 참조하면 참조 수는 2다. A에서 빠지면 1이므로 유지하고 B에서도 빠져 0이 되면 항목을 지운다.",
         boundary:
-          "Count는 eligible peer-deque references이며 recipient quorum·replica count·durable copies 수가 아닙니다.",
+          "참조 수는 캐시 보관이 허용된 큐 중 해당 항목을 가리키는 큐의 수다. 수신자 정족수나 복제본 수, 영구 저장한 사본 수와 구분한다.",
         counterexample:
-          "A에서 d7이 빠질 때 shared item을 즉시 지우면 B의 유효한 reference와 subscriber hit를 함께 잃습니다.",
+          "A에서 d7이 빠지자마자 공유 항목을 지우면 B에 남은 유효한 참조를 잃고 구독자가 캐시에서 찾아볼 수도 없게 된다.",
       },
       {
         id: "commonware-broadcast-primary-eligibility-eviction",
         sectionId: "cache-eligibility",
         intuition:
-          "현재 primary 명단에 든 sender의 item만 장기 대기실에 머물 수 있습니다.",
+          "현재 primary 명단에 든 상대가 보낸 항목만 캐시에 남을 수 있다.",
         workedExample:
-          "Ineligible sender의 d7은 기존 waiter를 만족시킬 수 있지만 resident cache entry로 남지 않습니다.",
+          "보관 자격이 없는 상대가 보낸 d7도 대기 중이던 구독자에게는 전달될 수 있다. 캐시에는 남지 않는다.",
         boundary:
-          "Primary provider update는 authoritative input이어야 하며 eligibility가 message correctness나 consensus voting power를 뜻하지 않습니다.",
+          "primary 명단은 이를 관리하는 주체의 최신 정보로 갱신해야 한다. 보관 자격이 메시지의 정확성이나 합의 투표권을 뜻하지는 않는다.",
         counterexample:
-          "Stale primary set을 계속 쓰면 제외된 peer의 deques가 item refcount와 memory를 유지합니다.",
+          "오래된 primary 집합을 계속 쓰면 제외된 상대의 큐가 여전히 항목을 참조해 메모리를 차지한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 transport",
         relation:
-          "Authenticated channel admission과 total-order broadcast 정본 경계를 재사용합니다.",
+          "인증한 채널의 요청 접수와 전체 순서 브로드캐스트의 보장 범위를 구분한다.",
         concepts: [
           "commonware-channel-quota-routing",
           "commonware-priority-mailbox-admission",
@@ -151094,7 +151094,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "01 request",
         relation:
-          "Local broadcast admission과 digest waiter receipt를 구분합니다.",
+          "로컬에서 전파 요청을 접수하는 일과 요약값으로 기다리던 항목을 받는 일을 구분한다.",
         concepts: [
           "commonware-broadcast-local-feedback-boundary",
           "commonware-broadcast-digest-subscription-receipt",
@@ -151102,7 +151102,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 cache",
-        relation: "Eligible peers의 bounded digest references를 공유합니다.",
+        relation: "보관 자격이 있는 상대별로 제한된 수의 요약값을 보관하고 원문은 공유한다.",
         concepts: [
           "commonware-broadcast-primary-eligibility-eviction",
           "commonware-broadcast-peer-deque-refcount-cache",
@@ -151111,7 +151111,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 release",
         relation:
-          "Digest·schema와 message signature 또는 별도 sender context를 application이 검사합니다.",
+          "앱에서 요약값과 스키마를 검사하고 메시지의 서명이나 별도의 발신자 정보를 확인한다.",
         concepts: [
           "commonware-broadcast-digest-subscription-receipt",
           "commonware-broadcast-local-feedback-boundary",
@@ -151122,12 +151122,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Broadcaster Feedback::Ok와 recipient verified receipt의 차이를 설명하세요.",
+          "Broadcaster의 Feedback::Ok와 수신자가 메시지를 검증해 받았다는 영수증은 어떻게 다를까?",
         answerChecklist: [
-          "local enqueue",
-          "network pending",
-          "recipient decode",
-          "application acceptance",
+          "로컬 수신함에 명령을 넣었다.",
+          "네트워크 전송이 남았다.",
+          "수신자가 메시지를 해석해야 한다.",
+          "앱 승인은 따로 확인한다.",
         ],
         requiredConcepts: ["commonware-broadcast-local-feedback-boundary"],
         sectionId: "broadcast-subscribe",
@@ -151135,12 +151135,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Recipients 목록과 typed Codec message가 보장하지 않는 성질을 구분하세요.",
+          "수신자 목록과 자료형을 지정한 Codec 메시지가 있어도 어떤 사실은 보장할 수 없을까?",
         answerChecklist: [
-          "target list",
-          "serialization",
-          "no total order",
-          "no durable delivery",
+          "수신자 목록을 지정한다.",
+          "메시지를 바이트로 바꾼다.",
+          "전체 순서를 정하지 않는다.",
+          "장애 뒤에도 전달을 보장하지 않는다.",
         ],
         requiredConcepts: [
           "commonware-broadcast-local-feedback-boundary",
@@ -151151,12 +151151,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "subscribe(digest)와 get(digest)의 local cache 동작 차이를 설명하세요.",
+          "로컬 캐시에서 subscribe(digest)와 get(digest)는 어떻게 다르게 동작할까?",
         answerChecklist: [
-          "immediate lookup",
-          "waiter",
-          "matching digest",
-          "cancel lifecycle",
+          "지금 캐시를 조회한다.",
+          "구독하면 대기자를 남길 수 있다.",
+          "요약값이 일치하는 항목을 찾는다.",
+          "구독을 취소하면 대기 항목을 정리한다.",
         ],
         requiredConcepts: ["commonware-broadcast-digest-subscription-receipt"],
         sectionId: "broadcast-subscribe",
@@ -151164,12 +151164,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Peer별 digest deque와 global items map이 중복 payload를 줄이는 방식을 설명하세요.",
+          "상대별 요약값 큐와 공용 items 맵은 원문의 중복 저장을 어떻게 줄일까?",
         answerChecklist: [
-          "per-peer references",
-          "one shared Arc",
-          "counts",
-          "bounded deque",
+          "상대마다 참조를 보관한다.",
+          "원문은 공유한 Arc 하나에 둔다.",
+          "참조 수를 관리한다.",
+          "큐 크기에 한도가 있다.",
         ],
         requiredConcepts: ["commonware-broadcast-peer-deque-refcount-cache"],
         sectionId: "cache-eligibility",
@@ -151177,13 +151177,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A와 B가 d7을 참조할 때 두 차례 eviction 뒤 count와 item 상태를 계산하세요.",
+          "A와 B가 d7을 참조할 때 두 큐에서 차례로 d7이 빠지면 참조 수와 항목은 어떻게 달라질까?",
         answerChecklist: [
-          "count 2",
-          "then 1",
-          "item remains",
-          "then 0",
-          "remove",
+          "참조 수가 2다.",
+          "한 곳에서 빠지면 1이다.",
+          "항목은 남는다.",
+          "마지막 참조가 빠지면 0이다.",
+          "항목을 지운다.",
         ],
         requiredConcepts: ["commonware-broadcast-peer-deque-refcount-cache"],
         sectionId: "cache-eligibility",
@@ -151191,12 +151191,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Ineligible sender가 waiter는 깨우지만 cache에는 남지 않는 경계를 설명하세요.",
+          "캐시 보관 자격이 없는 상대의 메시지가 대기 중인 구독자에게 전달돼도 캐시에 남지 않는 이유는 무엇일까?",
         answerChecklist: [
-          "typed receipt",
-          "existing waiter",
-          "no residence",
-          "latest primary",
+          "정해진 자료형의 항목을 받는다.",
+          "이미 대기 중인 구독자에게 응답한다.",
+          "항목이 캐시에 남지 않는다.",
+          "최신 primary 집합을 기준으로 판단한다.",
         ],
         requiredConcepts: ["commonware-broadcast-primary-eligibility-eviction"],
         sectionId: "cache-eligibility",
@@ -151204,13 +151204,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Duplicate digest와 peer deque overflow에서 refcount 불변식을 검증하는 test를 설계하세요.",
+          "요약값이 중복되거나 상대별 큐의 용량을 넘겼을 때 참조 수가 맞는지 어떻게 시험할까?",
         answerChecklist: [
-          "single item",
-          "per-peer uniqueness",
-          "increment/decrement",
-          "zero removal",
-          "bounded memory",
+          "항목은 하나만 보관한다.",
+          "같은 상대의 큐에는 한 번만 둔다.",
+          "참조가 늘거나 줄 때마다 수를 갱신한다.",
+          "참조가 없으면 지운다.",
+          "설정한 메모리 한도를 확인한다.",
         ],
         requiredConcepts: ["commonware-broadcast-peer-deque-refcount-cache"],
         sectionId: "cache-eligibility",
@@ -151218,13 +151218,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Ineligible sender가 existing waiter를 만족시키는 반례와 release policy를 작성하세요.",
+          "캐시 보관 자격이 없는 상대가 보낸 항목을 대기 중인 구독자가 받았다면 출시 전에 어떤 사례와 처리 방침을 확인해야 할까?",
         answerChecklist: [
-          "waiter completion",
-          "no cache residence",
-          "sender identity",
-          "schema/digest",
-          "application policy",
+          "대기 요청에 응답한다.",
+          "캐시에는 남지 않는다.",
+          "발신자의 신원을 확인한다.",
+          "스키마와 요약값을 확인한다.",
+          "앱 규칙을 적용한다.",
         ],
         requiredConcepts: [
           "commonware-broadcast-primary-eligibility-eviction",
@@ -151235,13 +151235,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Backoff·Closed·network disconnect·decode error를 서로 다른 failure class로 설명하세요.",
+          "Backoff와 Closed, 네트워크 단절과 메시지 해석 오류는 각각 어떤 상태를 뜻할까?",
         answerChecklist: [
-          "local pressure",
-          "endpoint closed",
-          "transport failure",
-          "invalid payload",
-          "no blind retry",
+          "Backoff는 로컬 부하를 뜻한다.",
+          "Closed면 접수처가 닫혔다.",
+          "네트워크 단절은 전송 경로의 문제다.",
+          "해석 오류는 유효하지 않은 원문을 뜻한다.",
+          "원인을 확인하지 않고 재시도하지 않는다.",
         ],
         requiredConcepts: ["commonware-broadcast-local-feedback-boundary"],
         sectionId: "release",
@@ -151249,14 +151249,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Primary update·waiter cancel·restart를 포함한 application acceptance test를 설계하세요.",
+          "primary 명단 갱신과 구독 취소, 재시작을 포함해 앱의 승인 절차를 어떻게 시험할까?",
         answerChecklist: [
-          "message signature or sender context",
-          "digest",
-          "schema",
-          "cache outcome",
-          "application acceptance",
-          "not consensus",
+          "메시지의 서명이나 별도 발신자 정보를 확인한다.",
+          "요약값을 대조한다.",
+          "스키마를 확인한다.",
+          "캐시 처리 결과를 확인한다.",
+          "앱 승인 여부를 기록한다.",
+          "합의와 구분한다.",
         ],
         requiredConcepts: [
           "commonware-broadcast-digest-subscription-receipt",
@@ -151270,45 +151270,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "commonware-broadcast v2026.9.0 — Broadcaster trait",
         href: "https://github.com/commonwarexyz/monorepo/blob/d476a2361ce6840d2b9d0aa6fb30a924429046d4/broadcast/src/lib.rs",
         problem:
-          "Application이 recipients에게 typed message replication을 요청할 최소 interface가 필요합니다.",
+          "앱이 수신자들에게 특정 자료형의 메시지를 복제해 달라고 요청할 최소 인터페이스가 필요하다.",
         contribution:
-          "Codec message, recipient type과 local broadcast Feedback의 정확한 성공 경계를 정의합니다.",
+          "Codec 메시지와 수신자 유형, 로컬 전파 요청의 Feedback으로 확인할 수 있는 범위를 정의했다.",
         assumptions:
-          "v2026.9.0 Broadcaster implementation과 caller가 공급한 recipients·message를 사용합니다.",
+          "v2026.9.0의 Broadcaster 구현과 호출자가 지정한 수신자 목록 및 메시지를 쓴다.",
         evidenceScope:
-          "Local broadcast request admission interface와 message serialization contract에 한정합니다.",
+          "로컬에서 전파 요청을 받는 인터페이스와 메시지 직렬화 규칙에 한정한다.",
         notClaim:
-          "Recipient 수신, total order, durable storage 또는 Byzantine agreement를 보장하지 않습니다.",
+          "수신자에게 전달되는지와 전체 순서, 영구 저장이나 비잔틴 장애를 허용하는 합의를 보장하지 않는다.",
         sectionId: "paper-commonware-broadcaster-v2026",
       },
       {
         title: "commonware-broadcast v2026.9.0 — buffered/ingress.rs",
         href: "https://github.com/commonwarexyz/monorepo/blob/d476a2361ce6840d2b9d0aa6fb30a924429046d4/broadcast/src/buffered/ingress.rs",
         problem:
-          "Broadcast·digest subscription·cache get 명령을 actor mailbox로 연결해야 합니다.",
+          "전파와 요약값 구독, 캐시 조회 명령을 액터의 수신함에 연결해야 한다.",
         contribution:
-          "Overflow feedback, cancelable waiters, broadcast_shared와 local Feedback lifecycle을 구현합니다.",
+          "용량 초과 응답과 구독 취소가 가능한 대기 목록, broadcast_shared와 로컬 Feedback 처리를 구현했다.",
         assumptions:
-          "Digestible·Codec message, running buffered Engine과 configured mailbox size를 사용합니다.",
+          "Digestible과 Codec을 구현한 메시지, 실행 중인 버퍼 엔진과 설정한 수신함 용량을 쓴다.",
         evidenceScope:
-          "Node-local command enqueue, waiter cancellation과 response delivery implementation에 한정합니다.",
+          "노드 내부에서 명령을 대기열에 넣고 대기 요청을 취소하거나 응답을 전달하는 구현에 한정한다.",
         notClaim:
-          "Network retransmission, recipient acknowledgement 또는 application side-effect commit을 제공하지 않습니다.",
+          "네트워크 재전송과 수신자 확인 응답, 앱 동작의 확정 처리는 제공하지 않는다.",
         sectionId: "paper-commonware-mailbox-v2026",
       },
       {
         title: "commonware-broadcast v2026.9.0 — buffered/engine.rs",
         href: "https://github.com/commonwarexyz/monorepo/blob/d476a2361ce6840d2b9d0aa6fb30a924429046d4/broadcast/src/buffered/engine.rs",
         problem:
-          "중복 wide-area messages를 bounded cache에서 공유하고 digest waiter에게 전달해야 합니다.",
+          "광역 통신망에서 온 중복 메시지를 용량이 정해진 캐시에서 공유하고 그 요약값을 기다리는 구독자에게 전달해야 한다.",
         contribution:
-          "Peer deques, digest refcount/items, duplicate·ineligible outcomes와 latest-primary eviction을 구현합니다.",
+          "상대별 큐와 요약값의 참조 수 및 항목, 중복과 보관 자격 미달 처리, 최신 primary 집합에 따른 제거를 구현한다.",
         assumptions:
-          "Single Engine loop, configured deque size와 authoritative peer-provider latest update를 사용합니다.",
+          "단일 엔진 반복문과 설정한 큐 크기, 상대 목록 제공자가 보낸 최신 정보를 기준으로 삼는다.",
         evidenceScope:
-          "Node-local decoded message cache, waiter notification과 eligibility-based residence에 한정합니다.",
+          "해당 노드가 해석한 메시지를 보관하는 캐시와 구독자 알림, 자격을 따져 보관하는 절차에 한정한다.",
         notClaim:
-          "Global reliable broadcast, consensus finality 또는 persistent storage durability를 보장하지 않습니다.",
+          "모든 노드에 신뢰할 수 있는 브로드캐스트를 제공하거나 합의의 최종성, 영구 저장의 내구성을 보장하지 않는다.",
         sectionId: "paper-commonware-engine-v2026",
       },
     ],
@@ -160956,22 +160956,22 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/commonware-deep-dive": {
     entryLevel: true,
     entryNote:
-      "분산 시스템이나 Rust trait를 안다고 가정하지 않고 Random 블록 하나가 Application·Indexer·Simplex 사이에서 이동하는 경로부터 시작합니다.",
+      "분산 시스템이나 Rust의 트레이트(trait)를 몰라도 읽을 수 있도록 Random 블록 하나가 애플리케이션과 인덱서, Simplex 사이에서 이동하는 과정을 따라간다.",
     coreIdea:
-      "Commonware bridge 예제는 블록 원문을 indexer에 먼저 보관하고 그 확인을 받은 뒤 digest만 Simplex에 넘기며, 검증과 finalization 기록도 별도 응답 경계로 연결합니다.",
+      "Commonware의 브리지 예제에서 인덱서가 블록 원문을 보관했다고 확인하면 애플리케이션이 요약값만 Simplex에 넘긴다. 블록을 검증할 때와 최종 확정을 기록할 때도 각각 별도 응답을 받는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "commonware-primitive-trait-composition",
-        role: "Runtime·Application·Indexer·Simplex·P2P의 상태 소유권을 조립하되 합치지 않습니다.",
+        role: "실행 환경과 애플리케이션, 인덱서와 Simplex, P2P를 연결한다. 각자 맡은 상태는 따로 관리한다.",
       },
       {
         id: "commonware-runtime-context-actor-lifecycle",
-        role: "하위 context와 mailbox가 작업·network·실행 주체의 범위를 연결합니다.",
+        role: "하위 실행 환경과 메시지 수신함으로 각 주체가 맡은 작업과 네트워크를 연결한다.",
       },
       {
         id: "commonware-bridge-indexer-receipt-boundary",
-        role: "PutBlock·GetBlock·PutFinalization의 응답을 proposal·verify·report의 다음 상태와 연결합니다.",
+        role: "PutBlock, GetBlock, PutFinalization의 응답에 따라 제안과 검증, 보고 단계에서 다음에 할 일이 정해진다.",
       },
     ],
     conceptExplanations: [
@@ -160979,55 +160979,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "commonware-primitive-trait-composition",
         sectionId: "owners",
         intuition:
-          "하나의 node 안에서도 블록 원문, 합의 digest, certificate 전달과 실행 자원은 서로 다른 실행 주체가 소유합니다.",
+          "한 노드 안에서도 블록 원문과 합의에 쓸 요약값, 인증서 전달과 실행 자원을 담당하는 주체가 다르다.",
         workedExample:
-          "Random(42)의 원문은 indexer가 돌려주고, Simplex는 hash(encode(Random(42)))를 payload로 받습니다.",
+          "Random(42)의 원문은 인덱서가 돌려준다. Simplex는 제안에 들어갈 값으로 hash(encode(Random(42)))를 받는다.",
         boundary:
-          "기본 부품을 조립했다고 Application 상태 기계와 저장 내구성이 자동으로 생기지는 않습니다.",
+          "기본 부품을 조립한 뒤에도 앱의 상태 머신을 구현하고 데이터를 영구 보존할 수 있는지 따져야 한다.",
         counterexample:
-          "Simplex finalization만 보고 별도 Application state root가 commit됐다고 말할 수 없습니다.",
+          "Simplex에서 최종 확정한 사실만으로 앱의 상태 루트가 확정됐다고 말할 수는 없다.",
       },
       {
         id: "commonware-runtime-context-actor-lifecycle",
         sectionId: "assembly",
         intuition:
-          "Runtime Context는 각 실행 주체가 쓸 작업·stream·network와 namespace를 하위 context로 나눕니다.",
+          "Runtime Context는 각 실행 주체가 쓸 작업과 스트림, 네트워크와 이름 공간을 하위 실행 환경으로 나눈다.",
         workedExample:
-          "Validator는 indexer stream과 인증 network를 만들고 Application mailbox를 Simplex의 automaton·relay·reporter에 연결합니다.",
+          "검증자가 인덱서 스트림과 인증 네트워크를 만든다. 애플리케이션 수신함을 Simplex의 automaton과 relay, reporter에 연결한다.",
         boundary:
-          "Context가 실행 주체를 시작해도 Simplex와 indexer의 상태 소유권을 대신하지 않습니다.",
+          "실행 환경에서 작업을 시작해도 Simplex와 인덱서가 각자 맡은 상태를 계속 관리한다.",
         counterexample:
-          "같은 mailbox를 쓴다는 이유로 propose·verify·report를 같은 완료 상태로 합칠 수 없습니다.",
+          "같은 수신함을 써도 propose와 verify, report가 끝났는지 각각 확인해야 한다.",
       },
       {
         id: "commonware-bridge-indexer-receipt-boundary",
         sectionId: "proposal",
         intuition:
-          "Indexer 응답이 Application의 다음 상태를 여는 확인 신호입니다.",
+          "애플리케이션은 인덱서의 응답을 확인한 뒤 다음 단계에 들어간다.",
         workedExample:
-          "PutBlock이 Success(true)일 때만 digest를 Simplex에 보내고, GetBlock이 원문을 못 찾으면 verify=false를 반환하며, finalization은 PutFinalization으로 따로 기록합니다.",
+          "PutBlock이 Success(true)를 돌려줘야 Simplex에 요약값을 보낸다. GetBlock으로 원문을 찾지 못하면 검증 결과로 false를 반환한다. 최종 확정은 PutFinalization으로 따로 기록한다.",
         boundary:
-          "Success(true)가 보장하는 저장 수준과 Success(false)의 재시도 정책은 indexer 계약과 운영 구현을 더 확인해야 합니다.",
+          "Success(true)가 어느 수준의 저장을 보장하는지, Success(false) 뒤에 어떻게 재시도할지는 인덱서 계약과 운영 코드를 더 확인해야 한다.",
         counterexample:
-          "Digest를 계산했다는 사실만으로 블록 원문을 조회할 수 있다고 말할 수 없습니다.",
+          "요약값을 계산했다는 사실만으로 블록 원문을 조회할 수 있다는 보장은 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 전체",
         relation:
-          "블록 원문·digest·certificate를 소유하는 실행 주체를 구분합니다.",
+          "블록 원문과 요약값, 인증서를 누가 관리하는지 구분한다.",
         concepts: ["commonware-primitive-trait-composition"],
       },
       {
         label: "02 조립",
-        relation: "Runtime Context와 mailbox가 실행 주체의 경계를 연결합니다.",
+        relation: "실행 환경과 수신함을 이용해 여러 실행 주체를 연결한다.",
         concepts: ["commonware-runtime-context-actor-lifecycle"],
       },
       {
         label: "03 경로",
         relation:
-          "Indexer 응답이 proposal·verify·finalization 기록의 다음 상태를 엽니다.",
+          "제안과 검증, 최종 확정 기록을 처리할 때 인덱서 응답에 따라 다음 할 일을 정한다.",
         concepts: ["commonware-bridge-indexer-receipt-boundary"],
       },
     ],
@@ -161035,13 +161035,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Commonware를 완성된 blockchain 하나라고 부르면 부족한 이유를 설명하세요.",
+          "Commonware를 완성된 블록체인 하나라고만 설명하면 어떤 점을 놓치게 될까?",
         answerChecklist: [
-          "primitive collection",
-          "separate state owners",
-          "application wiring",
-          "no automatic state machine",
-          "pinned release",
+          "여러 기본 부품을 제공한다.",
+          "구성 요소마다 관리하는 상태가 다르다.",
+          "앱이 필요한 부품을 연결한다.",
+          "상태 머신을 자동으로 만들지는 않는다.",
+          "확인한 릴리스를 명시한다.",
         ],
         requiredConcepts: ["commonware-primitive-trait-composition"],
         sectionId: "overview",
@@ -161049,14 +161049,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Random(42) block 원문과 digest와 finalization certificate를 구분하세요.",
+          "Random(42)의 블록 원문과 요약값, 최종 확정 인증서는 어떻게 다를까?",
         answerChecklist: [
-          "full bytes",
-          "encode",
-          "hash",
-          "proposal payload",
-          "certificate",
-          "different completion",
+          "원문은 블록 전체의 바이트다.",
+          "블록을 인코딩한다.",
+          "바이트 배열의 해시를 구한다.",
+          "요약값을 제안에 담는다.",
+          "인증서는 요약값을 가리킨다.",
+          "각 단계의 완료 시점이 다르다.",
         ],
         requiredConcepts: [
           "commonware-primitive-trait-composition",
@@ -161067,13 +161067,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Runtime Context, Application, Indexer, Simplex, P2P가 각각 소유하는 상태를 설명하세요.",
+          "Runtime Context와 Application, Indexer와 Simplex, P2P는 각각 어떤 상태를 관리할까?",
         answerChecklist: [
-          "task lifecycle",
-          "block validity",
-          "block lookup",
-          "digest order",
-          "consensus transport",
+          "실행 환경이 작업의 시작과 종료를 관리한다.",
+          "애플리케이션이 블록의 유효성을 판단한다.",
+          "인덱서가 블록을 찾아 돌려준다.",
+          "Simplex가 요약값의 순서를 정한다.",
+          "인증 P2P가 합의 메시지를 전한다.",
         ],
         requiredConcepts: [
           "commonware-primitive-trait-composition",
@@ -161084,14 +161084,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Application mailbox가 Simplex의 세 interface에 연결되는 이유를 설명하세요.",
+          "애플리케이션 수신함 하나를 왜 Simplex의 인터페이스 세 곳에 연결할까?",
         answerChecklist: [
-          "automaton",
-          "relay",
-          "reporter",
-          "propose",
-          "verify",
-          "activity",
+          "automaton에 연결한다.",
+          "relay에 연결한다.",
+          "reporter에 연결한다.",
+          "propose는 새 요약값을 낸다.",
+          "verify는 블록을 검증한다.",
+          "report는 합의 활동을 알린다.",
         ],
         requiredConcepts: ["commonware-runtime-context-actor-lifecycle"],
         sectionId: "assembly",
@@ -161099,13 +161099,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PutBlock Success(true)가 digest 전달보다 앞서는 이유를 설명하세요.",
+          "요약값을 넘기기 전에 왜 PutBlock의 Success(true)를 받아야 할까?",
         answerChecklist: [
-          "full block first",
-          "indexer response",
-          "continue on false",
-          "digest handoff",
-          "lookup path",
+          "블록 원문을 먼저 보낸다.",
+          "인덱서의 응답을 읽는다.",
+          "false가 오면 continue를 실행한다.",
+          "성공해야 요약값을 넘긴다.",
+          "원문을 찾을 경로를 확인한다.",
         ],
         requiredConcepts: ["commonware-bridge-indexer-receipt-boundary"],
         sectionId: "proposal",
@@ -161113,13 +161113,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GetBlock이 원문을 돌려줬을 때 Random과 Bridge block의 검증 결과가 달라지는 이유를 설명하세요.",
+          "GetBlock이 원문을 돌려줘도 Random과 Bridge 블록의 검증 결과가 다를 수 있는 이유는 무엇일까?",
         answerChecklist: [
-          "Random true",
-          "Bridge certificate",
-          "other network scheme",
-          "verification",
-          "false on missing",
+          "Random 블록이 있으면 true다.",
+          "Bridge 블록은 인증서를 포함한다.",
+          "다른 네트워크의 검증 방식을 쓴다.",
+          "인증서를 검증한 결과를 반환한다.",
+          "원문이 없으면 false다.",
         ],
         requiredConcepts: ["commonware-bridge-indexer-receipt-boundary"],
         sectionId: "verification",
@@ -161127,13 +161127,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "PutBlock Success(false) 뒤 코드가 남기는 상태와 남기지 않는 상태를 구분하세요.",
+          "PutBlock에 Success(false)가 오면 코드에 어떤 상태가 남고 무엇은 생기지 않을까?",
         answerChecklist: [
-          "block request attempted",
-          "false observed",
-          "no digest response",
-          "no Simplex proposal from this call",
-          "next mailbox message",
+          "블록 보관을 요청했다.",
+          "false를 확인했다.",
+          "요약값을 응답으로 보내지 않는다.",
+          "이번 호출로 Simplex에 제안을 넘기지 않는다.",
+          "수신함에서 다음 메시지를 처리한다.",
         ],
         requiredConcepts: ["commonware-bridge-indexer-receipt-boundary"],
         sectionId: "failure",
@@ -161141,13 +161141,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "GetBlock이 없는 블록을 보고 verify=false를 반환하는 경로를 코드 순서로 추적하세요.",
+          "GetBlock에서 블록을 찾지 못했다는 응답이 오면 어떤 코드 경로로 검증 결과 false를 반환할까?",
         answerChecklist: [
-          "digest input",
-          "GetBlock",
-          "Success(false)",
-          "response false",
-          "continue",
+          "요약값을 받는다.",
+          "GetBlock을 요청한다.",
+          "Success(false)를 확인한다.",
+          "검증 결과로 false를 보낸다.",
+          "continue로 다음 처리를 이어간다.",
         ],
         requiredConcepts: ["commonware-bridge-indexer-receipt-boundary"],
         sectionId: "verification",
@@ -161155,13 +161155,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Simplex finalization과 PutFinalization 성공 응답이 서로 다른 근거인 이유를 설명하세요.",
+          "Simplex의 최종 확정과 PutFinalization 성공 응답이 증명하는 사실은 어떻게 다를까?",
         answerChecklist: [
-          "consensus certificate",
-          "reporter activity",
-          "external request",
-          "Success response",
-          "no automatic durability claim",
+          "합의로 인증서를 만든다.",
+          "reporter가 합의 활동을 통지한다.",
+          "외부 인덱서에 따로 요청한다.",
+          "Success 응답을 읽는다.",
+          "저장 내구성까지 자동으로 보장되지는 않는다.",
         ],
         requiredConcepts: [
           "commonware-primitive-trait-composition",
@@ -161172,13 +161172,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Bridge example만으로 application state root와 client success를 주장할 수 없는 이유를 반례로 설명하세요.",
+          "브리지 예제로 앱의 상태 루트와 고객 요청의 성공까지 확인할 수 없다는 반례는 무엇일까?",
         answerChecklist: [
-          "no state transition code",
-          "no balance update",
-          "digest finality only",
-          "indexer record",
-          "separate application contract",
+          "상태를 바꾸는 코드가 없다.",
+          "잔액을 갱신하지 않는다.",
+          "요약값을 최종 확정할 뿐이다.",
+          "인덱서에 기록한다.",
+          "앱이 상태를 바꿀 조건은 별도로 정해야 한다.",
         ],
         requiredConcepts: ["commonware-primitive-trait-composition"],
         sectionId: "failure",
@@ -161189,30 +161189,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Commonware monorepo · v2026.9.0",
         href: "https://github.com/commonwarexyz/monorepo/tree/d476a2361ce6840d2b9d0aa6fb30a924429046d4",
         problem:
-          "적대적 환경의 분산 시스템을 여러 독립 부품으로 구성하면서 각 책임과 안정성 단계를 드러내야 합니다.",
+          "적대적인 환경에서 쓸 분산 시스템을 여러 독립 부품으로 만들 때 각 부품의 책임과 안정성 단계를 밝혀야 한다.",
         contribution:
-          "Actor·consensus·P2P·runtime·storage 등 공개된 기본 부품과 안정성 단계를 제공합니다.",
+          "actor와 consensus, P2P와 runtime, storage 등 공개한 기본 부품과 각각의 안정성 단계를 제공한다.",
         assumptions:
-          "Tag v2026.9.0 commit d476a236과 선택한 crate·설정을 고정합니다.",
+          "v2026.9.0 태그의 커밋 d476a236과 선택한 패키지 및 설정을 고정한다.",
         evidenceScope:
-          "고정한 저장소의 공개 부품 목록, 안정성 표와 코드 동작에 한정합니다.",
+          "이 버전의 저장소에 공개한 부품 목록과 안정성 표, 코드 동작을 다룬다.",
         notClaim:
-          "조립한 Application의 정확성·운영 준비·고정 성능을 자동 보장하지 않습니다.",
+          "부품을 연결한 앱의 정확성이나 운영 준비, 고정된 성능을 자동으로 보장하지 않는다.",
         sectionId: "paper-commonware-runtime",
       },
       {
         title: "Commonware bridge example · v2026.9.0",
         href: "https://github.com/commonwarexyz/monorepo/tree/d476a2361ce6840d2b9d0aa6fb30a924429046d4/examples/bridge",
         problem:
-          "독립 부품이 실행 중 블록 원문, digest와 finalization을 어떻게 연결하는지 실제 연결 코드가 필요합니다.",
+          "독립된 부품이 실행 중에 블록 원문과 요약값, 최종 확정을 연결하는 과정을 실제 코드로 확인해야 한다.",
         contribution:
-          "Runtime·인증 P2P·Simplex·Application·indexer의 조립과 PutBlock/GetBlock/PutFinalization 경계를 보여 줍니다.",
+          "실행 환경과 인증 P2P, Simplex와 애플리케이션, 인덱서를 조립한다. PutBlock과 GetBlock, PutFinalization으로 어떤 요청과 응답을 주고받는지 보여 준다.",
         assumptions:
-          "Tag v2026.9.0의 bridge 코드와 일치하는 의존성 설정을 사용합니다.",
+          "v2026.9.0 태그의 브리지 코드와 일치하는 의존성 설정을 쓴다.",
         evidenceScope:
-          "예제 validator와 Application actor의 연결·메시지 경계에 한정합니다.",
+          "예제에서 검증자와 애플리케이션 액터의 연결과 주고받는 메시지를 살펴본다.",
         notClaim:
-          "모든 배포 구조·key 보관·저장 내구성·SLA 또는 Application 상태 실행을 정의하지 않습니다.",
+          "모든 배포 구조나 키 보관법, 저장 내구성과 서비스 수준 계약(SLA), 앱의 상태 실행을 규정하지는 않는다.",
         sectionId: "paper-commonware-bridge",
       },
     ],
@@ -161220,31 +161220,31 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/commonware-simplex": {
     entryLevel: false,
     entryNote:
-      "Commonware 전체 구조 글의 Random(42) digest를 그대로 이어받아 n=4,f=1의 한 finalization 경로를 추적합니다.",
+      "Commonware 전체 구조 편에서 받은 Random(42)의 해시를 n=4, f=1인 위원회가 확정하기까지 따라간다.",
     coreIdea:
-      "Commonware Simplex는 digest의 notarization, validator별 local Application certification, journal sync와 finalize quorum을 서로 다른 완료 상태로 관리합니다.",
+      "Commonware Simplex는 블록 해시의 지지 증서, 검증자마다 받은 애플리케이션의 판정, 저널 동기화, 확정표 정족수 충족을 각각 구분해 관리한다.",
     assumedKnowledge: [
       {
         id: "commonware-primitive-trait-composition",
-        role: "Runtime·Application·Indexer·Simplex가 서로 다른 상태를 소유한다는 부모 지도를 이어받습니다.",
+        role: "전체 구조에서 런타임과 애플리케이션, 인덱서와 Simplex가 각자 어떤 상태를 관리했는지 떠올린다.",
       },
       {
         id: "commonware-bridge-indexer-receipt-boundary",
-        role: "Simplex가 받은 payload가 block 원문이 아니라 indexer 저장 확인 뒤 전달된 digest라는 경계를 이어받습니다.",
+        role: "인덱서에 블록 원문이 저장된 것을 확인하고 나면 Simplex에는 그 해시가 전달된다.",
       },
     ],
     introducedHere: [
       {
         id: "commonware-simplex-notarize-nullify-finalize",
-        role: "세 vote/certificate가 증명하는 서로 다른 사실과 2f+1 threshold를 구분합니다.",
+        role: "세 가지 표와 증서가 각각 무엇을 증명하는지 살피고 정족수 2f+1을 계산한다.",
       },
       {
         id: "commonware-simplex-component-certification-boundary",
-        role: "Network notarization과 validator별 local Application certification을 분리합니다.",
+        role: "네트워크에서 모은 지지 증서와 검증자가 자기 애플리케이션에서 받은 판정을 구분한다.",
       },
       {
         id: "commonware-simplex-journal-before-broadcast",
-        role: "Local certification result와 vote를 journal에 먼저 sync한 뒤 전파하는 경계를 추적합니다.",
+        role: "검증자는 자기 판정 결과와 표를 저널에 반영한 뒤에 표를 전파한다.",
       },
     ],
     conceptExplanations: [
@@ -161252,44 +161252,44 @@ export const ARTICLE_LEARNING: Readonly<
         id: "commonware-simplex-notarize-nullify-finalize",
         sectionId: "certificate-path",
         intuition:
-          "Digest 지지, 현재 term 건너뛰기, 최종 확정을 서로 다른 표와 증서로 남깁니다.",
+          "해시를 지지할 때와 현재 구간을 건너뛸 때, 블록을 확정할 때 쓰는 표와 증서는 각각 다르다.",
         workedExample:
-          "n=4,f=1에서 A·B·C의 notarize vote가 notarization을 만들고, 별도의 finalize vote 세 개가 finalization을 만듭니다.",
+          "n=4, f=1에서 A·B·C의 지지표로 지지 증서를 만든다. 확정 증서를 만들려면 확정표 세 장을 따로 모아야 한다.",
         boundary:
-          "Notarization은 finalization이나 Application state 실행이 아닙니다.",
+          "지지 증서를 받은 뒤에도 블록 확정과 애플리케이션 실행이 남아 있다.",
         counterexample:
-          "Nullify vote 세 개를 finalize quorum으로 세어 finalization을 만들 수 없습니다.",
+          "건너뛰기 표 세 장은 확정표 정족수를 채울 때 세지 않는다.",
       },
       {
         id: "commonware-simplex-component-certification-boundary",
         sectionId: "certification",
         intuition:
-          "Network가 만든 notarization 뒤에 각 validator의 Application이 같은 digest를 local하게 판정합니다.",
+          "네트워크에서 모은 표로 지지 증서를 만들면 검증자마다 자기 애플리케이션으로 같은 해시를 판정한다.",
         workedExample:
-          "A·B·C가 각자 certify(round,digest)=true를 받고 notarization과 함께 finalize 조건을 통과합니다.",
+          "A·B·C가 각자 certify(round,digest)=true를 받고 지지 증서도 있어 확정표를 만들 조건을 충족한다.",
         boundary:
-          "한 validator의 true는 committee 전체의 certification certificate가 아닙니다.",
+          "검증자 한 명이 받은 true로 위원회 전체의 판정을 증명할 수는 없다.",
         counterexample:
-          "Certification channel 오류를 false로 바꾸면 실제 영구 거절이 아닌 오류가 liveness를 막을 수 있습니다.",
+          "판정 채널 오류를 false로 바꾸면 일시적인 통신 오류가 영구 거절로 남아 합의가 멈출 수 있다.",
       },
       {
         id: "commonware-simplex-journal-before-broadcast",
         sectionId: "journal",
         intuition:
-          "외부에 표를 알리기 전에 local result를 crash 뒤 복구할 수 있게 기록합니다.",
+          "검증자는 외부에 표를 보내기 전에 중단 후에도 결과를 복구할 수 있게 기록한다.",
         workedExample:
-          "Voter iteration이 certification result와 vote를 append한 뒤 sync_journal을 완료하고 notify를 호출합니다.",
+          "투표 담당자는 이번 처리에서 얻은 판정 결과와 표를 덧붙인다. sync_journal을 마치고 notify를 호출한다.",
         boundary:
-          "Local journal durability는 finalization certificate나 Application state commit과 다릅니다.",
+          "검증자 한 명의 저널에서 위원회 확정 증서나 애플리케이션 상태 변경까지 확인할 수는 없다.",
         counterexample:
-          "Memory의 finalize 준비 상태만 보고 durable 기록 전 client success를 내보내면 restart 뒤 설명할 근거가 사라집니다.",
+          "메모리에 확정표만 준비하고 기록 전에 클라이언트에 성공을 알리면 재시작할 때 성공을 뒷받침할 근거가 사라질 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 부모",
         relation:
-          "Bridge가 보관 확인 뒤 Simplex에 넘긴 같은 digest를 이어받습니다.",
+          "브리지가 원문 보관을 확인한 뒤 Simplex에 넘겼던 해시를 이어받는다.",
         concepts: [
           "commonware-primitive-trait-composition",
           "commonware-bridge-indexer-receipt-boundary",
@@ -161298,7 +161298,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "01 quorum",
         relation:
-          "Notarize·nullify·finalize 표와 certificate를 message kind별로 구분합니다.",
+          "지지표와 건너뛰기 표, 확정표를 따로 세고 종류별로 증서를 만든다.",
         concepts: [
           "bft-honest-quorum-intersection",
           "commonware-simplex-notarize-nullify-finalize",
@@ -161307,13 +161307,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 local verdict",
         relation:
-          "Notarization 뒤 validator별 Application certification을 엽니다.",
+          "지지 증서를 받은 검증자는 자기 애플리케이션에 판정을 요청한다.",
         concepts: ["commonware-simplex-component-certification-boundary"],
       },
       {
         label: "03 durability",
         relation:
-          "Certification result와 vote를 journal에 먼저 기록한 뒤 전파합니다.",
+          "검증자는 판정과 표를 저널에 먼저 기록한 뒤 전파한다.",
         concepts: ["commonware-simplex-journal-before-broadcast"],
       },
     ],
@@ -161321,16 +161321,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Random(42) digest가 proposal부터 finalization까지 이동하는 순서를 설명하세요.",
+          "Random(42)의 해시가 제안에 담겨 확정 증서를 얻기까지 어떤 절차를 거칠까?",
         answerChecklist: [
-          "same digest",
-          "proposal verify",
-          "3 notarize",
-          "notarization",
-          "local certify",
-          "journal sync",
-          "3 finalize",
-          "finalization",
+          "같은 블록 해시를 사용한다.",
+          "제안을 검증한다.",
+          "지지표 3장이 모인다.",
+          "지지 증서가 생긴다.",
+          "검증자마다 자기 애플리케이션에 판정을 요청한다.",
+          "저널을 동기화한다.",
+          "확정표 3장이 모인다.",
+          "확정 증서가 생긴다.",
         ],
         requiredConcepts: [
           "commonware-simplex-notarize-nullify-finalize",
@@ -161342,12 +161342,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Notarization, local certification, finalization이 증명하는 사실을 구분하세요.",
+          "지지 증서와 각 검증자의 판정, 확정 증서는 각각 어떤 사실을 증명할까?",
         answerChecklist: [
-          "digest support",
-          "validator-local verdict",
-          "finalize quorum",
-          "not application state commit",
+          "해시에 대한 지지를 증명한다.",
+          "검증자 한 명이 받은 판정이다.",
+          "확정표가 정족수에 이르렀다.",
+          "애플리케이션의 상태 변경은 별도로 확인한다.",
         ],
         requiredConcepts: [
           "commonware-simplex-notarize-nullify-finalize",
@@ -161357,8 +161357,8 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "n=4,f=1에서 quorum과 두 quorum의 최소 교집합을 계산하세요.",
-        answerChecklist: ["q=3", "2q-n", "2", "one honest remains"],
+        question: "n=4, f=1에서 정족수는 몇 명이고 두 정족수 집합에서 적어도 몇 명이 겹칠까?",
+        answerChecklist: ["q=3이다.", "겹치는 인원은 최소 2q-n명이다.", "적어도 2명이 겹친다.", "적어도 한 명은 규칙을 지킨다."],
         requiredConcepts: [
           "commonware-simplex-notarize-nullify-finalize",
           "bft-honest-quorum-intersection",
@@ -161368,12 +161368,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 validator가 finalize vote를 만들기 전에 필요한 조건을 나열하세요.",
+          "검증자 한 명이 확정표를 만들기 전에 어떤 조건을 따져야 할까?",
         answerChecklist: [
-          "no prior finalize/nullify",
-          "no equivocation",
-          "notarization",
-          "certification true",
+          "이미 확정표나 건너뛰기 표를 보내지 않았어야 한다.",
+          "서로 충돌하는 제안이 없어야 한다.",
+          "지지 증서가 있어야 한다.",
+          "애플리케이션이 true를 반환해야 한다.",
         ],
         requiredConcepts: [
           "commonware-simplex-component-certification-boundary",
@@ -161382,13 +161382,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Journal sync가 notify보다 앞서는 이유를 설명하세요.",
+        question: "검증자는 왜 notify를 호출하기 전에 저널 동기화를 마쳐야 할까?",
         answerChecklist: [
-          "local artifact",
-          "durability barrier",
-          "restart",
-          "replay",
-          "then broadcast",
+          "각자 결과와 표를 기록한다.",
+          "기록이 남도록 동기화한다.",
+          "재시작해도 결과가 남는다.",
+          "저널을 다시 읽어 상태를 복원할 수 있다.",
+          "저장한 뒤에 표를 전파한다.",
         ],
         requiredConcepts: ["commonware-simplex-journal-before-broadcast"],
         sectionId: "journal",
@@ -161396,13 +161396,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "certify=false와 RecvError가 서로 다른 다음 상태로 가는 이유를 설명하세요.",
+          "certify=false와 RecvError가 발생한 뒤 처리 절차가 다른 이유는 무엇일까?",
         answerChecklist: [
-          "actual verdict",
-          "channel failure",
-          "nullify path",
-          "do not coerce false",
-          "re-request",
+          "false는 명시적인 판정이다.",
+          "채널 오류는 결과를 받지 못한 상태다.",
+          "거절하면 건너뛰기 절차에 들어간다.",
+          "오류를 false로 바꾸지 않는다.",
+          "기록이 없으면 다시 요청한다.",
         ],
         requiredConcepts: [
           "commonware-simplex-component-certification-boundary",
@@ -161412,13 +161412,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 충돌하는 finalize certificate가 생길 수 없다는 근거를 signer 집합으로 구성하세요.",
+          "두 증서의 서명자 집합을 비교하면 충돌하는 확정 증서가 둘 다 생길 수 없는 이유를 어떻게 설명할 수 있을까?",
         answerChecklist: [
-          "two size-3 sets",
-          "intersection 2",
-          "fault bound 1",
-          "honest overlap",
-          "phase vote rule",
+          "3명씩 두 집단을 고른다.",
+          "적어도 2명이 겹친다.",
+          "비잔틴 검증자는 최대 1명이다.",
+          "겹치는 사람 중 적어도 한 명은 규칙을 지킨다.",
+          "같은 단계에서 충돌하는 두 표를 내지 않는다.",
         ],
         requiredConcepts: [
           "commonware-simplex-notarize-nullify-finalize",
@@ -161429,13 +161429,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Validator A의 journal sync 직전 crash와 직후 crash를 나눠 복구 경로를 설명하세요.",
+          "검증자 A가 저널 동기화 직전에 멈춘 경우와 직후에 멈춘 경우에 복구 절차는 어떻게 달라질까?",
         answerChecklist: [
-          "before sync missing",
-          "re-request",
-          "after sync replay",
-          "no false coercion",
-          "no duplicate conflicting vote",
+          "동기화 전에 기록을 잃을 수 있다.",
+          "판정이 남지 않았다면 다시 요청한다.",
+          "동기화 뒤에는 저널을 읽어 복원한다.",
+          "결과가 없다고 false로 기록하지 않는다.",
+          "충돌하는 표를 이중으로 보내지 않는다.",
         ],
         requiredConcepts: [
           "commonware-simplex-journal-before-broadcast",
@@ -161446,13 +161446,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "세 notarize vote는 모였지만 A=true, B=false, C=channel error인 trace에서 가능한 certificate를 구분하세요.",
+          "지지표 세 장이 모인 뒤 A=true, B=false, C=채널 오류라면 어떤 증서를 만들 수 있을까?",
         answerChecklist: [
-          "notarization exists",
-          "A may prepare finalize",
-          "B nullify path",
-          "C no verdict",
-          "no assumed finalization quorum",
+          "지지 증서는 있다.",
+          "A는 다른 조건이 맞으면 확정표를 준비할 수 있다.",
+          "B는 건너뛰기 절차에 들어간다.",
+          "C는 아직 판정을 받지 못했다.",
+          "확정표가 정족수를 채웠다고 볼 수 없다.",
         ],
         requiredConcepts: [
           "commonware-simplex-notarize-nullify-finalize",
@@ -161463,13 +161463,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Finalization을 client success로 오해하면 생기는 반례를 부모 bridge 경계와 연결하세요.",
+          "전체 구조에서 브리지의 역할을 돌아보면 확정 증서가 있어도 클라이언트가 성공 응답을 받지 못하는 경우는 언제일까?",
         answerChecklist: [
-          "digest certificate",
-          "no state transition",
-          "separate PutFinalization",
-          "external response",
-          "client contract missing",
+          "증서가 블록 해시를 확정한다.",
+          "상태 변경까지 마쳤는지는 알 수 없다.",
+          "PutFinalization으로 별도 기록한다.",
+          "외부 응답을 따로 확인한다.",
+          "클라이언트와의 성공 응답 규약이 필요하다.",
         ],
         requiredConcepts: [
           "commonware-simplex-journal-before-broadcast",
@@ -161483,30 +161483,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Commonware Simplex module docs · v2026.9.0",
         href: "https://docs.rs/commonware-consensus/2026.9.0/commonware_consensus/simplex/index.html",
         problem:
-          "Authenticated committee에서 digest 지지, Application 유효성 판정과 최종 확정을 서로 다른 상태로 진행해야 합니다.",
+          "참여자를 인증한 위원회는 해시에 대한 지지와 애플리케이션의 유효성 판정, 최종 확정을 각각 관리해야 한다.",
         contribution:
-          "Notarize/nullify/finalize certificates, certification, term 진행과 recovery 계약을 문서화합니다.",
+          "지지·건너뛰기·확정 증서의 의미와 판정 방식, 구간의 진행과 복구 규칙을 문서로 정한다.",
         assumptions:
-          "Authenticated n=3f+1 committee, deterministic certification과 v2026.9.0 설정을 고정합니다.",
+          "참여자를 인증한 n=3f+1 위원회, 같은 입력에 같은 결과를 내는 판정, v2026.9.0의 설정을 사용한다.",
         evidenceScope:
-          "해당 릴리스의 공개 module contract와 stated behavior에 한정합니다.",
+          "해당 릴리스가 공개한 모듈 규약과 문서에서 명시한 동작을 다룬다.",
         notClaim:
-          "임의 network의 fixed wall-clock SLA나 Application state execution을 보장하지 않습니다.",
+          "모든 네트워크에서 실제 처리 시간을 일정하게 보장하거나 애플리케이션 상태 변경까지 마치지는 않는다.",
         sectionId: "paper-commonware-simplex",
       },
       {
         title: "Commonware Simplex source · v2026.9.0 commit d476a236",
         href: "https://github.com/commonwarexyz/monorepo/tree/d476a2361ce6840d2b9d0aa6fb30a924429046d4/consensus/src/simplex",
         problem:
-          "Vote quorum, local certification, durable journal과 network broadcast의 순서를 코드에서 확인해야 합니다.",
+          "표를 정족수만큼 모은 뒤 각자 판정과 기록을 마치고 전파하는 순서를 코드로 확인한다.",
         contribution:
-          "N3f1 quorum, certificate assembly, certify dispatch, finalize gate와 journal-before-notify를 구현합니다.",
+          "N3f1 정족수 계산, 증서 조립, 판정 요청, 확정표 생성 조건, 전파 전 저널 동기화를 구현한다.",
         assumptions:
-          "Exact tag와 commit, 선택한 certificate scheme과 authenticated P2P 설정을 고정합니다.",
+          "정확한 태그와 커밋, 선택한 증서 방식, 상대를 인증하는 P2P 설정을 고정한다.",
         evidenceScope:
-          "Pinned source의 finalization path와 certification error branch에 한정합니다.",
+          "고정한 소스에서 블록을 확정하는 과정과 판정 오류를 처리하는 부분을 다룬다.",
         notClaim:
-          "다른 release와 API가 같거나 실제 deployment 성능이 우수하다고 주장하지 않습니다.",
+          "다른 릴리스도 같은 API를 쓰는지, 실제 배포 성능이 더 뛰어난지는 알 수 없다.",
         sectionId: "paper-commonware-simplex-source",
       },
     ],
@@ -161514,26 +161514,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/commonware-storage": {
     entryLevel: true,
     entryNote:
-      "Merkle tree나 database를 모른다고 가정하고 Alice·Bob 두 key update가 speculative batch와 durable root로 이동하는 과정부터 시작합니다.",
+      "머클 트리와 데이터베이스가 낯설어도 따라갈 수 있게 Alice와 Bob의 새 값이 임시 묶음에 들어가 디스크에 남기까지 살펴본다.",
     coreIdea:
-      "Commonware storage는 append-only MMR proof와 QMDB Any/Current semantics를 분리하며 candidate root·winning batch·durable commit·pruned history를 명시적으로 관리합니다.",
+      "Commonware 저장소는 MMR의 포함 증명과 QMDB의 Any, Current를 구분한다. 루트 후보를 계산하고 현재 이력을 잇는 변경 묶음을 골라 영구 저장한다. 오래된 이력의 정리 범위도 관리한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "commonware-mmr-peak-bagging-proof",
-        role: "Stable append-only positions, peaks와 configured bagging으로 inclusion root를 검증합니다.",
+        role: "뒤에만 추가하는 MMR의 고정된 노드 번호와 꼭대기들을 이용해 정해진 결합 규칙으로 루트를 다시 계산하고 포함 여부를 검증한다.",
       },
       {
         id: "commonware-qmdb-any-current-proof-boundary",
-        role: "과거 value proof와 현재 active value proof를 구분합니다.",
+        role: "과거에 값이 있었는지와 현재도 그 값이 유효한지를 구분해 증명한다.",
       },
       {
         id: "commonware-qmdb-batch-merkle-commit",
-        role: "Stage·merkleize·apply·commit과 stale branch rejection을 연결합니다.",
+        role: "변경을 적고 merkleize와 apply, commit을 거치는 동안 이력이 어긋난 갈래를 어떻게 거르는지 살핀다.",
       },
       {
         id: "commonware-storage-prune-replay-release-gate",
-        role: "Floor·pinned digest·journal recovery와 proof parity 뒤 storage version을 채택합니다.",
+        role: "정리할 경계와 고정한 해시를 확인한다. 저널에서 복구한 뒤에도 같은 증명을 검증할 수 있어야 해당 저장소 버전을 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -161541,61 +161541,61 @@ export const ARTICLE_LEARNING: Readonly<
         id: "commonware-mmr-peak-bagging-proof",
         sectionId: "proof-layout",
         intuition:
-          "Append-only leaves를 크기가 다른 완전 이진트리 산들로 나눠 기존 위치를 움직이지 않습니다.",
+          "뒤에만 추가할 수 있는 잎을 크기가 다른 이진 트리에 나눠 담는다. 트리는 빈틈없이 채우고 기존 노드의 위치를 유지한다.",
         workedExample:
-          "N=11은 binary 1011이라 peaks 3개, nodes 2N-popcount(N)=19개입니다.",
+          "N=11은 이진수로 1011이다. 꼭대기는 3개, 전체 노드는 2N-popcount(N)=19개다.",
         boundary:
-          "MMR inclusion은 key current status나 disk durability를 증명하지 않습니다.",
+          "MMR에 해당 잎이 들어 있다는 사실만으로 키의 현재 값이나 영구 저장 여부를 확인할 수는 없다.",
         counterexample:
-          "Peak digests가 같아도 bagging 방향과 leaf count가 다르면 같은 root로 승인할 수 없습니다.",
+          "꼭대기의 해시가 같아도 결합 방향과 잎 수가 다르면 같은 루트라고 인정할 수 없다.",
       },
       {
         id: "commonware-qmdb-any-current-proof-boundary",
         sectionId: "database-paths",
         intuition:
-          "그 값이 있었는지와 아직 최신인지에 서로 다른 증거가 필요합니다.",
+          "과거에 그 값이 있었는지와 여전히 최신 값인지에 답하려면 서로 다른 증거가 필요하다.",
         workedExample:
-          "Alice=20 operation 뒤 Alice=10 update가 있으면 Any는 20을 증명할 수 있지만 Current active bit는 10을 가리킵니다.",
+          "별도 예로 Alice=20 다음에 Alice=10을 기록했다고 하자. Any에서는 20이 과거에 있었음을 증명할 수 있다. Current의 활성 비트는 10을 기록한 연산을 가리킨다.",
         boundary:
-          "Current는 activity bitmap과 ops tree를 한 root에 graft한 variant입니다.",
+          "Current는 활성 비트맵과 연산 트리를 접붙여 하나의 루트에서 함께 검증하는 방식이다.",
         counterexample:
-          "과거 inclusion proof 하나로 이후 update가 없었다고 주장할 수 없습니다.",
+          "과거에 그 값이 들어 있었다는 증명만으로 이후 변경이 없었다고 단정할 수 없다.",
       },
       {
         id: "commonware-qmdb-batch-merkle-commit",
         sectionId: "batch-path",
         intuition:
-          "Root 계산은 초안이고 winning ancestry 적용과 durable flush가 별도입니다.",
+          "먼저 루트 후보를 계산한 뒤 현재 이력을 잇는 묶음을 적용한다. 디스크에는 따로 기록해야 한다.",
         workedExample:
-          "Sibling A/B 중 A를 apply하면 B와 descendants는 stale이라 읽기·apply가 invalid입니다.",
+          "같은 부모에서 갈라진 A와 B 중 A를 적용하면 B와 그 아래 묶음은 모두 현재 이력을 벗어난다. 읽거나 적용할 수 없다.",
         boundary:
-          "Candidate batch는 immutable snapshot처럼 계속 유효하지 않습니다.",
+          "후보 묶음을 변경되지 않는 복사본처럼 계속 쓸 수는 없다.",
         counterexample:
-          "Stale B의 candidate root를 durable current root로 내보내면 안 됩니다.",
+          "이력을 벗어난 B의 루트 후보를 영구 저장한 현재 루트로 내보내면 안 된다.",
       },
       {
         id: "commonware-storage-prune-replay-release-gate",
         sectionId: "failure",
         intuition:
-          "지운 뒤에도 유지한다고 약속한 proof와 root만 정확히 복구해야 합니다.",
+          "과거 기록을 정리한 뒤에도 보관하기로 한 증명과 루트는 정확히 복구해야 한다.",
         workedExample:
-          "Crash 뒤 durable state·floor·bitmap metadata를 읽고 retained proof를 다시 검증합니다.",
+          "장애 뒤 디스크에 저장한 상태와 정리 경계, 비트맵 메타데이터를 읽고 남긴 증명을 다시 검증한다.",
         boundary:
-          "Prune boundary 이전 요청은 명시적 error가 정상일 수 있습니다.",
+          "정리한 경계보다 앞선 기록의 증명을 요청하면 명시적인 오류가 나도 정상일 수 있다.",
         counterexample:
-          "필요한 pinned digest를 지우고 root만 남기면 retained proof를 복원하지 못합니다.",
+          "필요한 고정 해시를 지우고 루트만 남기면 보관하기로 한 증명을 복원할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 hash 정본",
         relation:
-          "Generic canonical hash input과 Merkle commitment 의미를 재사용합니다.",
+          "해시 입력의 표준 형식과 머클 루트로 특정 내용을 고정한다는 개념을 가져온다.",
         concepts: ["hash-canonical-bit-byte-input"],
       },
       {
         label: "01 proof",
-        relation: "MMR와 Any/Current가 답하는 proof 질문을 구분합니다.",
+        relation: "MMR과 Any, Current가 각각 무엇을 증명하는지 구분한다.",
         concepts: [
           "commonware-mmr-peak-bagging-proof",
           "commonware-qmdb-any-current-proof-boundary",
@@ -161604,12 +161604,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 update",
         relation:
-          "Batch candidate를 merkleize하고 winning branch를 commit합니다.",
+          "후보 묶음의 루트를 merkleize로 계산하고 현재 이력을 잇는 갈래를 영구 저장한다.",
         concepts: ["commonware-qmdb-batch-merkle-commit"],
       },
       {
         label: "03 release",
-        relation: "Crash·prune 뒤 root와 proofs를 재생합니다.",
+        relation: "장애나 기록 정리 뒤에 남은 자료로 루트와 증명을 다시 구성한다.",
         concepts: ["commonware-storage-prune-replay-release-gate"],
       },
     ],
@@ -161617,45 +161617,45 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Alice·Bob update의 new batch→merkleize→apply→commit 흐름을 설명하세요.",
+          "Alice와 Bob의 변경 사항은 새 묶음을 만든 뒤 merkleize, apply, commit에서 어떻게 처리될까?",
         answerChecklist: [
-          "stage operations",
-          "candidate root",
-          "ancestry check",
-          "apply",
-          "durable commit or sync",
+          "임시 묶음에 변경 사항을 적는다.",
+          "적용했을 때의 루트 후보를 계산한다.",
+          "현재 이력에서 이어지는지 확인한다.",
+          "적용해 조회 상태를 바꾼다.",
+          "commit이나 sync로 영구 저장한다.",
         ],
         requiredConcepts: ["commonware-qmdb-batch-merkle-commit"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "MMR location과 position, peak를 구분하세요.",
+        question: "MMR에서 location과 position, peak는 각각 무엇을 가리킬까?",
         answerChecklist: [
-          "leaf insertion index",
-          "post-order node index",
-          "perfect-tree root",
-          "stable append",
+          "잎을 추가한 순서다.",
+          "자식부터 부모 순서로 매긴 전체 노드 번호다.",
+          "빈 곳 없이 채운 이진 트리의 루트다.",
+          "끝에 추가해도 기존 번호는 유지된다.",
         ],
         requiredConcepts: ["commonware-mmr-peak-bagging-proof"],
         sectionId: "proof-layout",
       },
       {
         level: "basic",
-        question: "N=11 MMR의 peak와 전체 node 수를 계산하세요.",
-        answerChecklist: ["1011", "popcount=3", "2N-popcount", "19"],
+        question: "N=11인 MMR에서 꼭대기와 전체 노드는 각각 몇 개일까?",
+        answerChecklist: ["11을 이진수로 쓰면 1011이다.", "popcount=3이다.", "노드 수는 2N-popcount(N)이다.", "전체 노드는 19개다."],
         requiredConcepts: ["commonware-mmr-peak-bagging-proof"],
         sectionId: "proof-layout",
       },
       {
         level: "basic",
-        question: "Any proof와 Current proof가 답하는 질문을 구분하세요.",
+        question: "Any와 Current의 증명으로 각각 어떤 질문에 답할 수 있을까?",
         answerChecklist: [
-          "ever had value",
-          "later update possible",
-          "active bit",
-          "grafted root",
-          "current value",
+          "과거에 해당 값이 있었다.",
+          "이후에 바뀌었을 수 있다.",
+          "현재 유효한지 활성 비트로 확인한다.",
+          "접붙인 트리의 루트도 검증한다.",
+          "지금 유효한 값을 확인한다.",
         ],
         requiredConcepts: ["commonware-qmdb-any-current-proof-boundary"],
         sectionId: "database-paths",
@@ -161663,13 +161663,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Current의 bitmap grafting이 두 독립 proofs를 피하는 방식을 설명하세요.",
+          "Current는 비트맵과 연산 트리를 어떻게 접붙여 두 증명을 따로 검증하는 일을 줄일까?",
         answerChecklist: [
-          "operation tree",
-          "activity bitmap chunk",
-          "grafting height",
-          "combined leaf",
-          "single root",
+          "연산 트리를 사용한다.",
+          "활성 비트가 든 비트맵 조각을 받는다.",
+          "두 트리를 접붙일 높이를 확인한다.",
+          "해당 지점에서 둘을 한 잎으로 결합한다.",
+          "기준 루트 하나에 맞춰 검증한다.",
         ],
         requiredConcepts: ["commonware-qmdb-any-current-proof-boundary"],
         sectionId: "database-paths",
@@ -161677,13 +161677,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Sibling batches A와 B에서 A 적용 뒤 B가 stale인 이유를 설명하세요.",
+          "같은 부모에서 갈라진 묶음 A와 B 중 A를 적용하면 B를 쓸 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "same parent",
-          "winning prefix",
-          "A applied",
-          "B non-ancestor",
-          "reject read/apply",
+          "두 묶음의 부모가 같다.",
+          "먼저 선택한 갈래로 현재 이력이 이어진다.",
+          "A를 먼저 적용했다.",
+          "B는 A를 적용한 이력을 잇지 못한다.",
+          "B의 읽기와 적용을 거부한다.",
         ],
         requiredConcepts: ["commonware-qmdb-batch-merkle-commit"],
         sectionId: "failure",
@@ -161691,14 +161691,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Wrong bagging·leaf count·tampered sibling proof negative suite를 설계하세요.",
+          "꼭대기의 결합 순서나 잎 수, 형제 노드의 증명값이 틀렸을 때 검증기가 거절하는지 어떻게 확인할까?",
         answerChecklist: [
-          "same leaf",
-          "change one input",
-          "recompute path",
-          "root mismatch",
-          "typed reject",
-          "no state claim",
+          "같은 잎을 기준으로 검증한다.",
+          "입력 조건 하나만 다른 검증 사례를 쓴다.",
+          "검증 경로를 다시 계산한다.",
+          "기준 루트와 일치하지 않는지 확인한다.",
+          "해당 오류 유형으로 거절했는지 본다.",
+          "이때는 상태를 입증할 수 없다.",
         ],
         requiredConcepts: ["commonware-mmr-peak-bagging-proof"],
         sectionId: "proof-layout",
@@ -161706,27 +161706,27 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Concurrent sibling batch race를 재현하고 stale branch 사용을 차단하세요.",
+          "같은 부모에서 갈라진 두 묶음을 동시에 처리하면 어느 쪽이 이력에서 벗어났는지 어떻게 확인하고 사용을 막을까?",
         answerChecklist: [
-          "A/B same base",
-          "apply A",
-          "read/build/apply B reject",
-          "root invariant",
-          "no external receipt",
+          "A와 B가 같은 상태에서 출발한다.",
+          "A를 먼저 적용한다.",
+          "B의 읽기와 자식 생성, 적용을 거부한다.",
+          "루트가 바뀌지 않아야 한다.",
+          "외부에 성공을 알리지 않는다.",
         ],
         requiredConcepts: ["commonware-qmdb-batch-merkle-commit"],
         sectionId: "failure",
       },
       {
         level: "advanced",
-        question: "Apply·commit 사이 crash recovery fixture를 설계하세요.",
+        question: "apply와 commit 사이에 중단했을 때 복구 상태를 확인하려면 어떤 시험 자료가 필요할까?",
         answerChecklist: [
-          "fault points",
-          "journal boundary",
-          "restart",
-          "root parity",
-          "proof verify",
-          "idempotent request",
+          "중단할 시점을 정한다.",
+          "저널에 남은 범위를 확인한다.",
+          "다시 시작한다.",
+          "복구한 루트를 이전에 저장한 값과 대조한다.",
+          "증명을 검증한다.",
+          "같은 요청을 반복해도 한 번만 반영한다.",
         ],
         requiredConcepts: ["commonware-storage-prune-replay-release-gate"],
         sectionId: "failure",
@@ -161734,14 +161734,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Prune floor와 pinned digests를 검증하는 release·rollback plan을 작성하세요.",
+          "정리할 경계와 고정 해시를 어떻게 검증하고 새 버전을 적용하거나 이전 버전으로 되돌릴까?",
         answerChecklist: [
-          "retention contract",
-          "floor",
-          "pinned nodes",
-          "retained proof",
-          "pruned error",
-          "previous artifact",
+          "어떤 기록을 남길지 규약으로 정한다.",
+          "정리할 경계를 확인한다.",
+          "고정 노드를 보존한다.",
+          "보관한 증명을 확인한다.",
+          "정리한 기록에는 명시한 오류가 난다.",
+          "이전 버전의 자료를 보관한다.",
         ],
         requiredConcepts: ["commonware-storage-prune-replay-release-gate"],
         sectionId: "failure",
@@ -161752,43 +161752,43 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Commonware QMDB module docs · v2026.9.0",
         href: "https://docs.rs/commonware-storage/2026.9.0/commonware_storage/qmdb/index.html",
         problem:
-          "Append-only operation log에서 keyed state와 authenticated roots를 batch 단위로 관리하면서 visible state와 durable state를 구분해야 합니다.",
+          "끝에만 항목을 추가하는 연산 로그에서 키별 상태와 검증용 루트를 묶음 단위로 관리한다. 조회할 수 있는 상태와 영구 저장된 상태는 구분해야 한다.",
         contribution:
-          "Batch 생성·mutation·merkleize·apply와 commit·start_sync·sync의 lifecycle을 문서화합니다.",
+          "변경 묶음을 만들고 내용을 적어 merkleize와 apply를 거친 뒤 commit, start_sync, sync로 저장하는 과정을 문서화한다.",
         assumptions:
-          "v2026.9.0 API, batch ancestry와 persistence backend를 고정합니다.",
+          "v2026.9.0 API와 변경 묶음의 부모 이력, 영구 저장에 쓰는 장치를 고정한다.",
         evidenceScope:
-          "해당 릴리스의 public QMDB lifecycle과 stated durability semantics에 한정합니다.",
+          "해당 릴리스에서 공개한 QMDB의 처리 과정과 명시한 영구 저장 조건을 다룬다.",
         notClaim:
-          "Candidate root가 durable state이거나 외부 client success라고 주장하지 않습니다.",
+          "루트 후보만으로 영구 저장이나 외부 클라이언트의 성공 응답을 확인할 수 없다.",
         sectionId: "paper-commonware-qmdb",
       },
       {
         title: "Commonware Current QMDB docs · v2026.9.0",
         href: "https://docs.rs/commonware-storage/2026.9.0/commonware_storage/qmdb/current/index.html",
         problem:
-          "과거 operation inclusion과 현재 active value를 한 canonical root 아래에서 구분해 증명해야 합니다.",
+          "하나의 기준 루트에서 과거 연산의 포함 여부와 지금 유효한 값을 구분해 증명해야 한다.",
         contribution:
-          "Activity bitmap grafting, branch-scoped batch, canonical root와 prune recovery 계약을 문서화합니다.",
+          "활성 비트맵을 접붙이는 방식, 한 갈래에서만 유효한 묶음과 기준 루트, 정리 뒤 자료를 복구하는 규약을 문서화한다.",
         assumptions:
-          "v2026.9.0 Current variant와 같은 bitmap·grafting 설정을 사용합니다.",
-        evidenceScope: "Current proof·branch·prune semantics에 한정합니다.",
+          "v2026.9.0의 Current와 같은 비트맵과 접붙이기 설정을 사용한다.",
+        evidenceScope: "Current의 증명과 갈래, 과거 기록 정리가 어떤 의미를 갖는지 살핀다.",
         notClaim:
-          "모든 proof가 같은 크기이거나 모든 backend에서 같은 성능이 나온다고 주장하지 않습니다.",
+          "모든 증명의 크기가 같거나 어떤 저장 장치에서나 같은 성능을 낸다고 보장하지 않는다.",
         sectionId: "paper-commonware-current",
       },
       {
         title: "Commonware storage source · v2026.9.0 commit d476a236",
         href: "https://github.com/commonwarexyz/monorepo/tree/d476a2361ce6840d2b9d0aa6fb30a924429046d4/storage/src",
         problem:
-          "문서의 lifecycle과 proof 경계가 실제 코드에서 어디서 검사되는지 확인해야 합니다.",
+          "문서에서 정한 저장과 증명 절차를 실제 코드의 어디에서 검사하는지 확인해야 한다.",
         contribution:
-          "MMR location 변환, OperationProof activity 검사, stale batch 거절과 Current apply·commit·sync 구현을 제공합니다.",
+          "MMR의 잎 번호 변환과 OperationProof의 활성 여부 검사, 이력이 어긋난 묶음의 거절, Current의 apply, commit, sync를 구현한다.",
         assumptions:
-          "Exact tag와 commit, 선택한 hash·MMR·QMDB 설정을 고정합니다.",
+          "정확한 태그와 커밋, 해시와 MMR, QMDB의 설정을 고정한다.",
         evidenceScope:
-          "Pinned source의 해당 method와 error branch에 한정합니다.",
-        notClaim: "Consensus finality나 실제 배포 성능을 증명하지 않습니다.",
+          "고정한 소스에서 해당 메서드와 오류를 처리하는 부분을 다룬다.",
+        notClaim: "합의로 결정을 확정했는지나 실제 배포 성능이 어떤지는 입증하지 않는다.",
         sectionId: "paper-commonware-storage-source",
       },
     ],

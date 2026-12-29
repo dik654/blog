@@ -6,7 +6,7 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = [
-  "같은 digest",
+  "같은 블록 해시",
   "제안 검증",
   "Notarize",
   "Notarization",
@@ -17,27 +17,27 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "부모 글에서 indexer 저장 확인을 받은 hash(encode(Random(42)))가 네 validator의 같은 proposal payload로 들어옵니다.",
-  "Leader의 proposal을 받은 validator는 round와 parent, payload를 검증합니다. 이 그림은 세 validator가 유효하다고 판단하고 한 대는 늦는 경우를 설명용으로 고정합니다.",
-  "A·B·C가 같은 round와 digest에 notarize vote를 보냅니다. 서로 다른 signer 세 명이 모여야 n=4, f=1의 quorum입니다.",
-  "Batcher가 검증된 세 vote를 notarization으로 조립합니다. 이 증서는 digest가 quorum의 지지를 받았다는 뜻이며 아직 finalization은 아닙니다.",
-  "각 validator는 자신의 Application automaton에 같은 round와 digest를 certify합니다. A·B·C가 true를 받았다고 가정하며, 이것은 중앙 서비스의 한 번짜리 판정이 아닙니다.",
-  "각 validator는 local certification result와 vote를 journal에 먼저 sync합니다. 전파 전에 durability barrier를 통과하므로 restart 뒤 빠진 결과는 replay하거나 다시 요청할 수 있습니다.",
-  "A·B·C는 equivocation·nullify가 없고 notarization과 successful certification이 있을 때만 finalize vote를 보냅니다.",
-  "검증된 finalize vote 세 개가 finalization certificate가 됩니다. 이 증서는 digest의 합의 확정이며 Application state 실행이나 client success를 자동으로 증명하지 않습니다.",
+  "인덱서에 Random(42) 원문이 저장된 것을 확인했다. 이제 네 검증자에게 같은 값 hash(encode(Random(42)))를 담은 제안이 전달된다.",
+  "검증자는 리더의 제안을 받아 라운드와 부모 블록, 제안 내용을 검사한다. 이 예에서는 세 명이 유효하다고 판단하고 나머지 한 명은 늦는다고 가정한다.",
+  "A·B·C가 같은 라운드의 같은 해시에 지지표를 보낸다. n=4, f=1에서 정족수를 채우려면 서로 다른 세 명이 서명해야 한다.",
+  "Batcher가 검증을 마친 표 세 장으로 지지 증서를 만든다. 이 해시를 지지하는 검증자가 정족수만큼 모였다. 블록을 확정하려면 아직 절차가 남아 있다.",
+  "검증자마다 자기 애플리케이션에 같은 라운드와 해시를 보내 판정을 요청한다. 중앙에서 한 번에 판단해 주는 곳은 없다. A·B·C가 각자 true를 받았다고 가정한다.",
+  "각 검증자는 자신의 판정 결과와 표를 저널에 기록한다. 전파 전에 저장을 마치면 재시작할 때 그 기록을 읽어 상태를 복구할 수 있다. 남은 결과가 없으면 다시 판정을 요청한다.",
+  "A·B·C는 서로 충돌하는 제안이 없고 건너뛰기 표를 내지 않았는지 확인한다. 지지 증서와 애플리케이션의 승인까지 있어야 처음으로 확정표를 보낼 수 있다.",
+  "검증을 마친 확정표 세 장이 모여 확정 증서가 된다. 합의로 이 해시를 확정했다. 애플리케이션의 상태 변경이나 클라이언트의 성공 응답은 따로 확인해야 한다.",
 ] as const;
 
 const VOTERS = ["A", "B", "C", "D"] as const;
 
 function statusFor(active: number, index: number) {
-  if (active === 0) return "digest 수신";
-  if (active === 1) return index < 3 ? "proposal 확인" : "전달 지연";
-  if (active === 2) return index < 3 ? "notarize 전송" : "전달 지연";
-  if (active === 3) return index < 3 ? "notarization 관찰" : "뒤늦게 관찰";
-  if (active === 4) return index < 3 ? "certify=true" : "certify 대기";
+  if (active === 0) return "해시 수신";
+  if (active === 1) return index < 3 ? "제안 확인" : "전달 지연";
+  if (active === 2) return index < 3 ? "지지표 전송" : "전달 지연";
+  if (active === 3) return index < 3 ? "지지 증서 확인" : "뒤늦게 관찰";
+  if (active === 4) return index < 3 ? "certify=true" : "판정 대기";
   if (active === 5) return index < 3 ? "journal sync" : "아직 대기";
-  if (active === 6) return index < 3 ? "finalize 전송" : "아직 대기";
-  return index < 3 ? "finalization 관찰" : "certificate 수신 가능";
+  if (active === 6) return index < 3 ? "확정표 전송" : "아직 대기";
+  return index < 3 ? "확정 증서 확인" : "증서 수신 가능";
 }
 
 function isActive(active: number, index: number) {
@@ -51,10 +51,10 @@ export function SimplexFinalizationViz() {
 
   return (
     <VizFrame
-      eyebrow="한 digest 추적 · n=4, f=1"
-      title="세 notarize와 세 finalize 사이에 각 validator의 local certification이 있습니다"
-      description="부모 글의 Random(42) digest를 바꾸지 않고 proposal부터 finalization certificate까지 같은 식별자로 추적합니다."
-      note="D가 늦는 설정은 quorum을 눈으로 확인하기 위한 설명용 가정입니다. 실제 프로토콜이 특정 validator를 항상 지연시키는 것은 아닙니다."
+      eyebrow="블록 해시 하나 추적 · n=4, f=1"
+      title="지지표 세 장이 모이면 각자 판정을 받아 확정표를 보낸다"
+      description="앞서 살펴본 Random(42)의 해시가 제안에 담겨 확정 증서를 얻을 때까지 따라가 보자."
+      note="정족수가 채워지는 과정을 보여 주려고 D가 늦는다고 가정했다. 특정 검증자만 항상 늦게 참여하는 규칙은 없다."
       canvasClassName="px-2 py-2 sm:p-5"
     >
       <div
@@ -63,7 +63,7 @@ export function SimplexFinalizationViz() {
         data-simplex-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="Simplex digest가 notarization과 certification을 거쳐 finalization되는 과정"
+        aria-label="Simplex가 해시 하나에 대한 지지표와 검증자별 판정을 거쳐 확정 증서를 만드는 과정"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
@@ -78,7 +78,7 @@ export function SimplexFinalizationViz() {
           </div>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="validator별 local 상태">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="검증자별 상태">
           {VOTERS.map((voter, index) => (
             <div
               key={voter}
@@ -91,8 +91,8 @@ export function SimplexFinalizationViz() {
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <strong className="font-mono text-xs text-primary">Validator {voter}</strong>
-                <span className="text-[9px] text-muted-foreground">{index < 3 ? "quorum" : "지연"}</span>
+                <strong className="text-xs text-primary">검증자 {voter}</strong>
+                <span className="text-[9px] text-muted-foreground">{index < 3 ? "정족수" : "지연"}</span>
               </div>
               <p className="mt-2 break-keep text-[11px] font-bold leading-5 sm:text-xs">{statusFor(active, index)}</p>
               <div className="mt-2 border-t border-border/70 pt-2 text-[9px] leading-4 text-muted-foreground sm:text-[10px]">
@@ -103,7 +103,7 @@ export function SimplexFinalizationViz() {
           ))}
         </div>
 
-        <div className="mt-3 grid grid-cols-4 gap-px bg-border p-px text-center text-[9px] leading-4 sm:text-[11px]">
+        <div className="mt-3 grid grid-cols-2 gap-px bg-border p-px text-center text-[10px] leading-4 sm:grid-cols-4 sm:text-[11px]">
           {([
             ["notarize", active >= 2 ? "3/3" : "0/3"],
             ["notarization", active >= 3 ? "완성" : "대기"],
@@ -126,7 +126,7 @@ export function SimplexFinalizationViz() {
           {...scenes}
           labels={SCENES}
           controlLabels={["digest", "검증", "N 표", "N 증서", "판정", "기록", "F 표", "F 증서"]}
-          playLabel="Simplex finalization 과정 재생"
+          playLabel="Simplex 확정 과정 재생"
           className="mt-0 sm:mt-4"
         />
       </div>
@@ -138,13 +138,13 @@ export function SimplexFinalizationViz() {
 export function QuorumIntersectionViz() {
   return (
     <VizFrame
-      eyebrow="구조 먼저 · n=4, q=3"
-      title="세 명짜리 두 quorum은 최소 두 명이 겹칩니다"
-      description="Q₁과 Q₂가 같은 네 validator에서 각각 세 명을 고르면 서로 완전히 떨어질 수 없습니다."
-      note="색은 집합 소속을 나타냅니다. 이 그림만으로 payload availability나 Application execution을 보장하지는 않습니다."
+      eyebrow="서명자 비교 · n=4, q=3"
+      title="세 명씩 두 집단을 고르면 최소 두 명이 겹친다"
+      description="검증자 네 명 중에서 Q₁과 Q₂에 각각 세 명씩 고르면 양쪽에 모두 속한 사람이 생긴다."
+      note="색으로 각 검증자가 속한 집단을 표시했다. 원문이 남아 있는지, 애플리케이션이 블록을 실행했는지는 이 그림만으로 알 수 없다."
       canvasClassName="p-3 sm:p-5"
     >
-      <div className="grid grid-cols-4 gap-2 text-center" aria-label="Q1과 Q2의 validator 교집합">
+      <div className="grid grid-cols-4 gap-2 text-center" aria-label="Q1과 Q2 양쪽에 속한 검증자">
         {([
           ["A", "Q₁"],
           ["B", "Q₁ ∩ Q₂"],
@@ -168,18 +168,18 @@ export function QuorumIntersectionViz() {
 
 export function SimplexFailureViz() {
   const rows = [
-    ["certify=false 또는 timeout", "nullify vote", "세 표", "Nullification", "next_term_start(v)"],
-    ["certify channel 오류", "false로 바꾸지 않음", "결과 없음", "restart/replay", "certify 재요청"],
+    ["certify=false 또는 시간 초과", "nullify vote", "세 표", "Nullification", "next_term_start(v)"],
+    ["판정 채널 오류", "false로 바꾸지 않음", "결과 없음", "restart/replay", "판정 재요청"],
   ] as const;
   return (
     <VizFrame
       eyebrow="실패 분기"
-      title="유효하지 않다는 판정과 판정을 받지 못한 오류는 같은 상태가 아닙니다"
-      description="첫 경로는 현재 term을 건너뛸 증서를 만들고, 둘째 경로는 영구 거절로 기록하지 않은 채 복구 뒤 다시 판정합니다."
-      note="term_length=1인 설정에서는 next_term_start(v)가 v+1과 같지만, 일반식은 next_term_start(v)입니다."
+      title="명시적으로 거절한 경우와 판정이 오지 않은 경우"
+      description="판정 결과가 false이거나 시간이 다 되면 현재 구간을 건너뛸 증서를 만든다. 결과 채널에서 오류가 났다면 영구 거절로 기록하지 않고 복구 후 판정을 다시 요청한다."
+      note="다음 구간의 시작점은 next_term_start(v)로 구한다. term_length=1이면 next_term_start(v)는 v+1이다."
       canvasClassName="p-2 sm:p-5"
     >
-      <div className="space-y-2" aria-label="Simplex certification 실패와 채널 오류의 서로 다른 상태 전이">
+      <div className="space-y-2" aria-label="Simplex에서 판정 거절과 채널 오류를 처리하는 두 절차">
         {rows.map((row, rowIndex) => (
           <div key={row[0]} className="grid grid-cols-[repeat(5,minmax(0,1fr))] gap-px bg-border p-px text-center text-[9px] leading-4 sm:text-xs sm:leading-5">
             {row.map((cell, index) => (

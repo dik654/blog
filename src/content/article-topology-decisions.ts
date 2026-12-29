@@ -899,20 +899,20 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/commonware-deep-dive": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-30",
+    reviewedAt: "2026-12-29",
     rationale:
-      "Commonware bridge 예제의 Random(42) 블록 하나가 PutBlock 성공 확인, digest 제안, GetBlock 검증, Simplex finalization과 PutFinalization 응답으로 이어지는 단일 경로입니다. Runtime·Application·Indexer·Simplex·인증 P2P의 책임을 같은 객체 이동 안에서 비교하므로 이를 나누면 블록 원문·digest·certificate의 서로 다른 완료 상태를 다시 조립해야 합니다.",
+      "숫자 42를 담은 블록을 보관하고 해시를 제안한 뒤 원문을 다시 읽고 최종 확정 기록을 남길 때까지 따라간다. 같은 블록을 다섯 구성 요소가 어떻게 다루는지 한 사례에서 확인한다.",
     sharedGate:
-      "Commonware v2026.9.0 commit d476a2361ce6840d2b9d0aa6fb30a924429046d4를 고정합니다. 숫자 42는 설명용 가정이고 공식 bridge 예제는 ALPHA입니다. PutBlock·GetBlock·PutFinalization 응답을 disk durability, Application 상태 실행이나 client success로 확대하지 않으며, Simplex 내부 vote·certificate와 운영 복구·제품 선택은 별도 글이 소유합니다.",
+      "Commonware v2026.9.0의 커밋 d476a2361ce6840d2b9d0aa6fb30a924429046d4를 기준으로 삼는다. 숫자 42는 가정이며 공식 브리지 예제는 알파 단계다. PutBlock과 GetBlock, PutFinalization에 응답이 왔다고 디스크에 기록이 남았는지, 앱의 상태가 변했는지, 사용자가 결과를 받았는지까지 알 수는 없다.",
   },
   "blockchain/commonware-simplex": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-30",
+    reviewedAt: "2026-12-29",
     rationale:
-      "부모 Commonware 전체 구조 글이 indexer 저장 확인 뒤 넘긴 Random(42) digest를 그대로 이어받아 proposal, 세 notarize vote, notarization, validator별 local certification, journal sync, 세 finalize vote와 finalization certificate까지 한 객체로 추적합니다. 이를 certificate 종류나 component별로 나누면 notarization과 local verdict, finalization의 서로 다른 완료 상태를 다시 조립해야 합니다.",
+      "한 블록의 해시를 지지하는 표 세 장과 확정표 세 장을 나눠 센다. 같은 검증자가 지지 증서를 보고 각자 판정한 뒤 기록을 저널에 남기고 확정표를 내는 순서가 중요하다.",
     sharedGate:
-      "Commonware v2026.9.0 commit d476a2361ce6840d2b9d0aa6fb30a924429046d4를 고정합니다. n=4, f=1과 validator D의 지연, A·B·C의 certify=true는 설명용 가정입니다. Finalization을 Application state commit·외부 저장 성공·client success로 확대하지 않고, certify=false와 channel RecvError를 같은 실패로 합치지 않습니다.",
+      "Commonware v2026.9.0의 커밋 d476a2361ce6840d2b9d0aa6fb30a924429046d4를 기준으로 삼는다. n=4와 f=1, 검증자 D의 지연과 세 검증자의 승인 결과는 예시로 가정한다. 판정 거절과 응답 오류를 구분한다. 최종 확정 뒤에도 앱의 상태 저장과 사용자 응답은 따로 확인한다.",
   },
   "blockchain/commonware-crypto-p2p": {
     action: "keep",
@@ -926,20 +926,20 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/commonware-broadcast": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-30",
+    reviewedAt: "2026-12-29",
     rationale:
-      "Descriptor digest d7 하나를 Bob의 subscribe, Alice의 broadcast와 local Feedback, Engine send·decode, waiter 응답, latest-primary eligibility와 peer별 cache eviction까지 추적합니다. Local admission, node-local typed item receipt와 cache residence가 다른 상태이지만 모두 같은 digest의 전달 수명주기를 설명합니다. 이를 나누면 sender·waiter·shared item의 관계를 다시 조립해야 하므로 한 개념 글로 유지합니다.",
+      "d7로 표시한 항목 하나를 전송 요청부터 수신자의 대기와 처리, 캐시에서 사라지는 시점까지 추적한다. 발신자의 요청 접수와 수신자의 항목 수신, 이후의 보관 여부를 따로 확인할 수 있다.",
     sharedGate:
-      "Commonware broadcast v2026.9.0 commit d476a2361ce6840d2b9d0aa6fb30a924429046d4를 고정합니다. Descriptor·d7·Alice·Bob은 설명용 식별자입니다. Feedback을 recipient acknowledgement로, subscribe completion을 sender authorization·total order·disk durability·application acceptance로, cache reference count를 quorum이나 durable replica 수로 확대하지 않습니다.",
+      "Commonware v2026.9.0의 커밋 d476a2361ce6840d2b9d0aa6fb30a924429046d4를 기준으로 삼는다. d7과 두 참여자의 이름은 예시다. 발신자의 접수 응답만으로 수신 여부를 알 수 없다. 수신 결과를 확인한 뒤에도 발신 권한, 전체 순서, 영구 보관, 앱의 실행은 별도 근거가 필요하다.",
   },
   "blockchain/commonware-storage": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-30",
+    reviewedAt: "2026-12-29",
     rationale:
-      "외부 Application이 만든 Alice·Bob update 두 개를 batch-7이라는 한 식별자로 고정해 stage, merkleize, ancestry 검사, apply, sync와 Current proof까지 추적합니다. MMR layout과 Any·Current proof, stale sibling, durability가 서로 다른 개념이지만 모두 candidate root R7이 언제 visible·durable·verifiable state가 되는지 답하는 같은 수명주기입니다. 이를 나누면 candidate·canonical·durable root의 경계를 여러 글에서 다시 조립해야 하므로 한 개념 글로 유지합니다.",
+      "두 값을 바꾼 한 묶음에서 후보 루트 R7을 계산하고 어느 이력에 이어서 적용했는지 살핀다. 바뀐 값을 조회할 수 있는 시점과 재시작 후 복구할 수 있는 시점을 같은 기록으로 비교한다.",
     sharedGate:
-      "Commonware storage v2026.9.0 commit d476a2361ce6840d2b9d0aa6fb30a924429046d4를 고정합니다. Alice=10·Bob=15, batch-7과 R6·R7은 설명용 식별자이며 실제 protocol field나 측정값이 아닙니다. MMR inclusion을 Current value·consensus finality·disk durability로 확대하지 않고, merkleize·apply·commit·sync와 외부 client success를 같은 완료 상태로 합치지 않습니다.",
+      "Commonware v2026.9.0의 커밋 d476a2361ce6840d2b9d0aa6fb30a924429046d4를 기준으로 삼는다. 두 값 10과 15, batch-7과 R6, R7은 설명을 위한 예다. MMR에 기록이 포함됐다는 사실만으로 현재 값이나 합의의 확정, 디스크의 저장 상태를 알 수 없다. 적용 전 이력과 저장을 마친 뒤의 결과를 따로 대조한다.",
   },
   "blockchain/prysm-epoch-processing": KEEP("Finality·reward/penalty·registry update가 protocol-defined epoch transition의 순차 sub-step입니다."),
   "blockchain/prysm-block-processing": {
@@ -6323,14 +6323,14 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/prysm-state-cache": "fb611f39c1a7bf1c",
   "blockchain/prysm-beacon-api": "e6fe8330bffad989",
   "blockchain/prysm-engine-api": "0afc692133a32cdd",
-  "blockchain/commonware-deep-dive": "3c145ccdfb854055",
-  "blockchain/commonware-simplex": "38dc68405f698c4e",
+  "blockchain/commonware-deep-dive": "98b15df04d1d01f4",
+  "blockchain/commonware-simplex": "2fd1f28f08e6c644",
   "blockchain/berachain": "b40781e022657611",
   "blockchain/evmos": "f8cd4c222b72834b",
   "elections/electoral-systems": "c6ae57a3ba850261",
-  "blockchain/commonware-broadcast": "f6af774b731edbba",
+  "blockchain/commonware-broadcast": "a303185b57a86c61",
   "blockchain/commonware-crypto-p2p": "103f1da613c0b664",
-  "blockchain/commonware-storage": "66530d3093cb0899",
+  "blockchain/commonware-storage": "3cac9ac064196e9b",
   "blockchain/prysm-epoch-processing": "d14f81fb0358a356",
   "blockchain/prysm-block-processing": "0cb7ab194791ba76",
   "blockchain/prysm-block-proposal": "1bc6e857338edaf1",

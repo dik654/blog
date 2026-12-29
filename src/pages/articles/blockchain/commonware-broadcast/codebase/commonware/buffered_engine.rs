@@ -1,5 +1,5 @@
 // broadcast/src/buffered/engine.rs · v2026.9.0
-// 한국어 설명: Local Mailbox command와 network receive는 같은 actor loop에서 처리됩니다.
+// 한국어 설명: 로컬 수신함 명령과 네트워크 수신을 같은 액터의 반복문에서 처리한다.
 Some(msg) = self.mailbox_receiver.recv() else {
     error!("mailbox receiver failed");
     break;
@@ -20,7 +20,7 @@ Some(msg) = self.mailbox_receiver.recv() else {
         self.handle_get(digest, responder);
     }
 },
-// 한국어 설명: Network frame은 decode에 성공한 뒤에만 handle_network로 갑니다.
+// 한국어 설명: 네트워크 프레임을 해석하는 데 성공해야 handle_network로 보낸다.
 msg = receiver.recv() => {
     let (peer, msg) = match msg {
         Ok(r) => r,
@@ -42,7 +42,7 @@ msg = receiver.recv() => {
     self.handle_network(peer, msg);
 },
 
-// 한국어 설명: Local cache insert 뒤 send_ref를 호출하고 remote ack를 기다리지 않습니다.
+// 한국어 설명: 로컬 캐시에 넣고 send_ref를 호출한다. 원격 확인 응답은 기다리지 않는다.
 fn handle_broadcast<Sr: Sender<PublicKey = P>>(
     &mut self,
     sender: &mut WrappedSender<Sr, M>,
