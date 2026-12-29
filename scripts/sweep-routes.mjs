@@ -17,6 +17,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
+import { articlePositions, chapterChecks } from "./lib/book-positions.mjs";
+import { createArticleHeadChecks } from "./lib/article-head-dom.mjs";
 import { createSweepBrowser } from "./lib/sweep-browser.mjs";
 import { CATEGORY_DOMAIN } from "../src/content/domains.ts";
 import { loadPublicArticleCatalog } from "./lib/public-article-catalog.mjs";
@@ -44,9 +46,15 @@ if (args.includes("--registrations")) {
     if (match) routes.push(match[1]);
   }
 }
+let chapterOnly = new Map();
 if (args.includes("--catalog")) {
   const catalog = await loadPublicArticleCatalog();
-  routes.push(...catalog.map((article) => article.route));
+  const publicRoutes = catalog.map((article) => article.route);
+  const { BOOK_FLOWS } = await import("../src/content/book-toc/flow/index.ts");
+  const { ARTICLE_FLOWS } = await import("../src/content/book-toc/flow/article-flows.ts");
+  const { BOOK_BRANCHES } = await import("../src/content/book-toc/flow/branches.ts");
+  chapterOnly = chapterChecks(publicRoutes, articlePositions(BOOK_FLOWS, BOOK_BRANCHES), ARTICLE_FLOWS);
+  routes.push(...publicRoutes);
 }
 routes = [...new Set(routes)].sort();
 // 독립 페이지는 글 계약(scope map·용어 카드 등)이 없으므로 글 검사와 따로, 페이지 공통 검사만 합니다.
@@ -307,6 +315,21 @@ for (const route of routes) {
       // 마운트됐다는 별도 marker를 기다린 뒤 본문·수식·시각화를 측정합니다.
       await page.waitForSelector("[data-article-content]", { timeout: 60_000 });
       await page.waitForTimeout(entryOnly ? 250 : 800);
+      const chapter = chapterOnly.get(route);
+      if (chapter) {
+        await page.evaluate(() => document.fonts.ready);
+        const checks = await page.evaluateHandle(createArticleHeadChecks);
+        try {
+          result.chapter = await page.evaluate(
+            ({ checks, expected, chapter }) => checks.position(expected, chapter),
+            { checks, ...chapter },
+          );
+          result.issues.push(...result.chapter.issues);
+          if (!result.chapter.current) result.issues.push("장 그림과 현재 글 이름이 다르다");
+        } finally {
+          await checks.dispose();
+        }
+      }
       const metrics = await page.evaluate(async () => {
         const doc = document.documentElement;
         const katexErrors = document.querySelectorAll(".katex-error").length;

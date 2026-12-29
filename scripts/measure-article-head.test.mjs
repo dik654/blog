@@ -96,6 +96,10 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
     assert.equal(result.current, true);
   });
   for (const [name, change] of [
+    ["고정 메뉴에 가린 위치 띠", () => document.querySelector("header").style.height = "210px"],
+    ["위치 그림 앞의 본문", () => document.querySelector("h1").insertAdjacentHTML("afterend", "<p>먼저 읽으세요</p>")],
+    ["위치 그림 앞의 접힌 상자", () => document.querySelector("h1").insertAdjacentHTML("afterend", "<details><summary>요약</summary></details>")],
+    ["보조 기술에서 숨긴 현재 칸", () => document.querySelector("[data-article-head-label]").setAttribute("aria-hidden", "true")],
     ["장의 그림이 접힘", () => document.querySelector("[data-book-position-flow]").hidden = true],
     ["다른 칸을 표시", () => document.querySelector("[data-scene-ref]").dataset.sceneRef = "S-sample-2"],
     ["현재 글 표시 없음", () => document.querySelector("[data-flow-target]").removeAttribute("aria-current")],

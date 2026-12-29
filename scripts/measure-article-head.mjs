@@ -20,6 +20,7 @@ import { chromium } from "playwright";
 import { ARTICLE_FLOWS } from "../src/content/book-toc/flow/article-flows.ts";
 import { BOOK_FLOWS } from "../src/content/book-toc/flow/index.ts";
 import { BOOK_BRANCHES } from "../src/content/book-toc/flow/branches.ts";
+import { articlePositions } from "./lib/book-positions.mjs";
 import { createArticleHeadChecks } from "./lib/article-head-dom.mjs";
 import { articleHref } from "./lib/route-href.mjs";
 
@@ -45,19 +46,7 @@ const VIEWPORTS = [
 ];
 
 // 글별 spec은 불러오지 않는다. 장면의 위치 세 값은 책의 장 원장 또는 곁가지 원장이 소유한다.
-const positions = new Map();
-const chapterScenes = new Map();
-for (const [category, entries] of Object.entries(BOOK_FLOWS)) {
-  for (const entry of Object.values(entries)) {
-    if (entry.layer !== "chapter") continue;
-    for (const [index, { target, position }] of entry.scenes.entries()) {
-      if (!target) continue;
-      const route = target.includes("/") ? target : category + "/" + target;
-      positions.set(route, position);
-      chapterScenes.set(route, { route, id: entry.spec.id, index });
-    }
-  }
-}
+const { positions, chapterScenes } = articlePositions(BOOK_FLOWS, BOOK_BRANCHES);
 
 // 글별 큰 그림으로 집계하지 않고, 장 그림만 연결된 글의 첫 화면을 별도로 확인한다.
 if (args.includes("--chapter-positions")) {
@@ -103,20 +92,6 @@ function measureInPage({ checks, expected, chapter }) {
   };
   out.stageInFirstScreen = !!(out.stage && out.stage.top >= 0 && out.stage.bottom <= window.innerHeight);
   out.cardInFirstScreen = !!(out.card && out.card.top >= 0 && out.card.bottom <= window.innerHeight);
-  // 큰 그림 앞에 남는 글·접힌 상자: 제목(h1) 아래부터 머리 그림 시작 전까지의 요소
-  const before = [];
-  if (head && article) {
-    const headTop = head.getBoundingClientRect().top;
-    for (const el of article.querySelectorAll("*")) {
-      if (head.contains(el) || el.contains(head) || !visible(el)) continue;
-      if (el.closest("h1")) continue;
-      if (el.getBoundingClientRect().top >= headTop) continue;
-      const folded = el.matches('details:not([open]), [aria-expanded="false"]');
-      const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-      if (folded || hasText) before.push((el.textContent || "").trim().slice(0, 40) + (folded ? " (접힘)" : ""));
-    }
-  }
-  out.beforeHead = before;
   // 그림 목록(문서 좌표)
   const content = root.querySelector("[data-article-content]") ?? article;
   const vizSelector = 'svg[role="img"], figure, [data-viz], canvas, img, table';
@@ -148,7 +123,7 @@ const results = [];
 let failed = false;
 for (const route of routes) {
   const scenes = ledger.get(route);
-  const expected = positions.get(route) ?? BOOK_BRANCHES[route]?.position;
+  const expected = positions.get(route);
   const result = { route, processed: !!scenes, widths: {}, failures: [] };
   for (const vp of VIEWPORTS) {
     const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: "reduce" });

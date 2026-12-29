@@ -47,12 +47,31 @@ export function createArticleHeadChecks() {
     return text.startsWith(prefix) ? text.slice(prefix.length).trim() : "";
   }
 
+  // 제목을 제외하고 위치 그림을 앞서는 글과 접힌 상자를 기록한다.
+  function beforePosition() {
+    const article = head.closest("article");
+    const before = [];
+    if (article) {
+      const headTop = head.getBoundingClientRect().top;
+      for (const el of article.querySelectorAll("*")) {
+        if (head.contains(el) || el.contains(head) || !visible(el)) continue;
+        if (el.closest("h1")) continue;
+        if (el.getBoundingClientRect().top >= headTop) continue;
+        const folded = el.matches('details:not([open]), [aria-expanded="false"]');
+        const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+        if (folded || hasText) before.push((el.textContent || "").trim().slice(0, 40) + (folded ? " (접힘)" : ""));
+      }
+    }
+    return before;
+  }
+
   function position(expected, chapter) {
     const issues = [];
     if (!head) {
       if (chapter) issues.push("이 글을 가리키는 장의 흐름 그림이 없다");
-      return { issues, current: false, pageLabel: "", stepLabel: "" };
+      return { issues, current: false, beforeHead: [], pageLabel: "", stepLabel: "" };
     }
+    const beforeHead = beforePosition();
     const nav = one(head, "[data-article-head-position]");
     const pageLabel = label(nav, 'ol [aria-current="page"]');
     const step = one(strip, '[aria-current="step"]');
@@ -84,14 +103,16 @@ export function createArticleHeadChecks() {
         issues.push("현재 글을 가리키는 장 그림이 펼쳐져 있지 않거나 다른 칸이 켜졌다");
       }
       const r = active?.getBoundingClientRect();
-      if (!nav || !r || r.top < nav.getBoundingClientRect().bottom || r.bottom > innerHeight) {
+      if (beforeHead.length) issues.push("장의 위치 그림 앞에 글·접힌 상자가 남아 있다");
+      if (!nav || nav.getBoundingClientRect().top < header() ||
+          !r || r.top < nav.getBoundingClientRect().bottom || r.bottom > innerHeight) {
         issues.push("장의 흐름 그림이 첫 화면의 위치 띠 아래에 다 들어오지 않는다");
       }
     } else if (all(head, "[data-article-big-picture]").length !== 1 || !big?.dataset.articleBigPicture ||
         big.dataset.articleBigPicture !== figure?.dataset.shortId || all(big, 'figure[data-viz="short-explainer"]').length !== 1) {
       issues.push("큰 그림이 중복됐거나 그림 식별자가 일치하지 않는다");
     }
-    return { pageLabel, stepLabel, input, output, current: !!pageLabel && pageLabel === stepLabel, issues };
+    return { beforeHead, pageLabel, stepLabel, input, output, current: !!pageLabel && pageLabel === stepLabel, issues };
   }
 
   function scene(index) {
