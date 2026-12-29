@@ -1,3 +1,4 @@
+import { TEE_BOOK } from "./tee";
 import { ISMS_AML_BOOK } from "./isms-aml";
 import { SAAS_BOOK } from "./saas";
 import { AI_BOOK } from "./ai";
@@ -30,6 +31,7 @@ export const CATEGORY_BOOKS: Readonly<Partial<Record<string, CategoryBook>>> = {
   p2p: P2P_BOOK,
   saas: SAAS_BOOK,
   "isms-aml": ISMS_AML_BOOK,
+  tee: TEE_BOOK,
 };
 
 export function getCategoryBook(category: string): CategoryBook | undefined {

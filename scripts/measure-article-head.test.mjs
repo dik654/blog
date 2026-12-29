@@ -77,6 +77,32 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
     const dom = await setup(() => document.querySelector("[data-article-head]").remove());
     assert.deepEqual((await position(dom)).issues, []);
   });
+  const chapterPosition = async (change) => {
+    const dom = await setup(() => {
+      const head = document.querySelector("[data-article-head]");
+      head.removeAttribute("data-article-head");
+      head.dataset.bookPosition = "ai/test";
+      const flow = head.querySelector("[data-article-big-picture]");
+      flow.removeAttribute("data-article-big-picture");
+      flow.dataset.bookPositionFlow = "";
+      flow.querySelector("[data-flow-target]").setAttribute("aria-current", "page");
+    });
+    if (change) await page.evaluate(change);
+    return dom.evaluate((checks, data) => checks.position(data, { route: "ai/test", id: "sample", index: 0 }), expected);
+  };
+  await t.test("글의 장면 대신 상위 장의 현재 칸을 펼쳐 보인다", async () => {
+    const result = await chapterPosition();
+    assert.deepEqual(result.issues, []);
+    assert.equal(result.current, true);
+  });
+  for (const [name, change] of [
+    ["장의 그림이 접힘", () => document.querySelector("[data-book-position-flow]").hidden = true],
+    ["다른 칸을 표시", () => document.querySelector("[data-scene-ref]").dataset.sceneRef = "S-sample-2"],
+    ["현재 글 표시 없음", () => document.querySelector("[data-flow-target]").removeAttribute("aria-current")],
+    ["장 그림이 첫 화면을 벗어남", () => document.querySelector("[data-book-position-flow]").style.marginTop = "900px"],
+    ["장 그림이 다른 글을 가리킴", () => document.querySelector("[data-book-position]").dataset.bookPosition = "ai/other"],
+  ]) await t.test(name, async () => assert.ok((await chapterPosition(change)).issues.length));
+
   for (const [name, change] of [
     ["위치 띠 숨김", () => document.querySelector("[data-article-head-strip]").style.display = "none"],
     ["잘못된 입력", () => document.querySelector("[data-article-head-strip] span").innerText = "입력 다른 값"],

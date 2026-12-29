@@ -2,7 +2,7 @@
 export function createArticleHeadChecks() {
   const root = document.getElementById("root");
   const content = root.querySelector("[data-article-content]") ?? root.querySelector("article");
-  const head = root.querySelector("[data-article-head]");
+  const head = root.querySelector("[data-article-head], [data-book-position]");
   const big = head?.querySelector("[data-article-big-picture]");
   const figure = big?.querySelector('figure[data-viz="short-explainer"]');
   const strip = head?.querySelector("[data-article-head-strip]");
@@ -47,9 +47,12 @@ export function createArticleHeadChecks() {
     return text.startsWith(prefix) ? text.slice(prefix.length).trim() : "";
   }
 
-  function position(expected) {
+  function position(expected, chapter) {
     const issues = [];
-    if (!head) return { issues, current: false, pageLabel: "", stepLabel: "" };
+    if (!head) {
+      if (chapter) issues.push("이 글을 가리키는 장의 흐름 그림이 없다");
+      return { issues, current: false, pageLabel: "", stepLabel: "" };
+    }
     const nav = one(head, "[data-article-head-position]");
     const pageLabel = label(nav, 'ol [aria-current="page"]');
     const step = one(strip, '[aria-current="step"]');
@@ -58,7 +61,7 @@ export function createArticleHeadChecks() {
     const input = value(cells[0], "입력");
     const output = value(cells[2], "출력");
     if (scrollY !== 0 || scrollX !== 0) issues.push("처음부터 문서가 스크롤돼 있다");
-    if (all(root, "[data-article-head]").length !== 1 || all(root, "[data-article-head-position]").length !== 1 ||
+    if (all(root, "[data-article-head], [data-book-position]").length !== 1 || all(root, "[data-article-head-position]").length !== 1 ||
         !head.closest("article") ||
         !nav || !one(nav, "[data-article-head-strip]") || cells.length !== 3 || !cells[1].contains(step)) {
       issues.push("글 머리나 위치 띠의 세 칸을 확인할 수 없다");
@@ -67,7 +70,24 @@ export function createArticleHeadChecks() {
         stepLabel !== clean(expected.label)))) {
       issues.push("위치 그림의 입력·현재 칸·출력이 원장과 다르거나 비었다 (" + [input, stepLabel, output].join(" → ") + ")");
     }
-    if (all(head, "[data-article-big-picture]").length !== 1 || !big?.dataset.articleBigPicture ||
+    if (chapter) {
+      const flow = one(head, "[data-book-position-flow]");
+      const card = one(flow, 'figure[data-viz="short-explainer"]');
+      const images = all(card, 'svg[role="img"]');
+      const active = images[chapter.index];
+      const ref = one(card, "[data-scene-ref]")?.dataset.sceneRef;
+      const current = one(flow, '[data-flow-target][aria-current="page"]');
+      if (head.dataset.bookPosition !== chapter.route || big || !current ||
+          card?.dataset.shortId !== chapter.id || ref !== "S-" + chapter.id + "-" + (chapter.index + 1) ||
+          images.filter(painted).length !== 1 || !shown(active) ||
+          !all(active, "[data-se=node],text[data-se]").some(painted)) {
+        issues.push("현재 글을 가리키는 장 그림이 펼쳐져 있지 않거나 다른 칸이 켜졌다");
+      }
+      const r = active?.getBoundingClientRect();
+      if (!nav || !r || r.top < nav.getBoundingClientRect().bottom || r.bottom > innerHeight) {
+        issues.push("장의 흐름 그림이 첫 화면의 위치 띠 아래에 다 들어오지 않는다");
+      }
+    } else if (all(head, "[data-article-big-picture]").length !== 1 || !big?.dataset.articleBigPicture ||
         big.dataset.articleBigPicture !== figure?.dataset.shortId || all(big, 'figure[data-viz="short-explainer"]').length !== 1) {
       issues.push("큰 그림이 중복됐거나 그림 식별자가 일치하지 않는다");
     }

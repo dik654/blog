@@ -194,11 +194,11 @@ for (const width of WIDTHS) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", permissions: ["clipboard-read", "clipboard-write"] });
   const page = await context.newPage();
   await page.goto(`${base}${path}`, { waitUntil: "networkidle", timeout: 120000 });
-  // 책 목차의 "흐름 보기"와 글 머리 "이 장의 흐름 펼치기"처럼 눌러야 나오는 흐름 그림을 모두 펼쳐 같은 기준으로 검사한다.
+  // 목차에서 접힌 흐름 그림을 펼친다. 글 머리의 위치와 흐름 그림은 처음부터 보여야 한다.
   // 다른 분류에서 온 독자는 첫 장면이 가려지고 해당 권의 장면부터 보일 수 있다.
   const visibleScene = 'figure[data-viz="short-explainer"]:not(#noscript-article *) svg[role=img]:visible';
-  await page.waitForSelector(`${visibleScene}, [data-flow-toggle]:visible, [data-book-position-toggle]:visible`, { timeout: 120000 });
-  for (const toggle of await page.$$('[data-flow-toggle][aria-expanded="false"], [data-book-position-toggle][aria-expanded="false"]')) {
+  await page.waitForSelector(`${visibleScene}, [data-flow-toggle]:visible`, { timeout: 120000 });
+  for (const toggle of await page.$$('[data-flow-toggle][aria-expanded="false"]')) {
     await toggle.click();
   }
   await page.waitForSelector(visibleScene, { timeout: 120000 });

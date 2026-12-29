@@ -85,6 +85,8 @@ export interface BookVolume {
 }
 
 export interface CategoryBook {
+  /** 기본은 권마다 1장부터 센다. book은 권이 바뀌어도 앞 권의 장 번호를 잇는다. */
+  chapterNumbering?: "volume" | "book";
   category: string;
   title: string;
   description: string;

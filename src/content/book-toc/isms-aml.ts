@@ -2,6 +2,7 @@ import type { CategoryBook } from "./types";
 
 export const ISMS_AML_BOOK: CategoryBook = {
   category: "isms-aml",
+  chapterNumbering: "book",
   title: "정보보호와 자금세탁방지",
   description: "퇴사자의 계정 하나와 고객의 출금 요청 한 건을 따라간다. 정한 대로 처리했는지, 나중에 다른 담당자도 기록으로 같은 결론에 이를 수 있는지 확인한다.",
   goals: [

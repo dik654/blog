@@ -14,7 +14,7 @@ export default function ArticleLayout({ title, children }: Props) {
   return (
     <div className="flex">
       <article ref={articleRef} className="min-w-0 flex-1">
-        <h1 className="mb-8 break-words text-2xl font-bold tracking-tight [overflow-wrap:anywhere] sm:break-keep sm:text-3xl sm:[overflow-wrap:normal]">
+        <h1 className="mb-8 max-sm:has-[+[data-book-position]]:mb-2 break-words text-2xl font-bold tracking-tight [overflow-wrap:anywhere] sm:break-keep sm:text-3xl sm:[overflow-wrap:normal]">
           {title.split(/([·:—/])/g).map((part, index) =>
             /[·:—/]/.test(part) ? (
               <span key={`${part}-${index}`}>

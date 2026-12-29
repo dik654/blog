@@ -39,11 +39,6 @@ for (const [category, articles] of Object.entries(ARTICLE_FLOWS)) {
   for (const [slug, entry] of Object.entries(articles)) ledger.set(category + "/" + slug, entry.scenes);
 }
 if (args.includes("--ledger")) routes = [...ledger.keys()];
-if (!routes.length) {
-  console.error("검사할 글이 없다. 글 주소를 지정하거나 --ledger와 원장을 확인한다.");
-  process.exit(2);
-}
-
 const VIEWPORTS = [
   { name: "1440", width: 1440, height: 900 },
   { name: "390", width: 390, height: 800 },
@@ -51,16 +46,30 @@ const VIEWPORTS = [
 
 // 글별 spec은 불러오지 않는다. 장면의 위치 세 값은 책의 장 원장 또는 곁가지 원장이 소유한다.
 const positions = new Map();
+const chapterScenes = new Map();
 for (const [category, entries] of Object.entries(BOOK_FLOWS)) {
   for (const entry of Object.values(entries)) {
     if (entry.layer !== "chapter") continue;
-    for (const { target, position } of entry.scenes) {
-      if (target) positions.set(target.includes("/") ? target : category + "/" + target, position);
+    for (const [index, { target, position }] of entry.scenes.entries()) {
+      if (!target) continue;
+      const route = target.includes("/") ? target : category + "/" + target;
+      positions.set(route, position);
+      chapterScenes.set(route, { route, id: entry.spec.id, index });
     }
   }
 }
 
-function measureInPage({ checks, expected }) {
+// 글별 큰 그림으로 집계하지 않고, 장 그림만 연결된 글의 첫 화면을 별도로 확인한다.
+if (args.includes("--chapter-positions")) {
+  routes.push(...[...chapterScenes.keys()].filter((route) => !ledger.has(route) && !routes.includes(route)));
+}
+
+if (!routes.length) {
+  console.error("검사할 글이 없다. 글 주소 또는 --ledger, --chapter-positions 옵션을 확인한다.");
+  process.exit(2);
+}
+
+function measureInPage({ checks, expected, chapter }) {
   const scrollY = window.scrollY;
   const abs = (el) => {
     const r = el.getBoundingClientRect();
@@ -73,15 +82,19 @@ function measureInPage({ checks, expected }) {
   };
   const root = document.getElementById("root");
   const article = root.querySelector("article");
-  const head = root.querySelector("[data-article-head]");
+  const head = root.querySelector("[data-article-head], [data-book-position]");
   const position = root.querySelector("[data-article-head-position]");
   const big = root.querySelector("[data-article-big-picture]");
+  const chapterStage = head?.querySelector("[data-book-position-flow]") ?? null;
+  const chapterImage = chapterStage && [...chapterStage.querySelectorAll('svg[role="img"]')].find(visible);
   const stage = big ? [...big.querySelectorAll('svg[role="img"]')].find(visible) : null;
   const card = big?.querySelector("[data-viz-canvas]") ?? null;
   const out = {
-    hasHead: !!head,
+    hasHead: !!head?.matches("[data-article-head]"),
+    chapterOnly: head?.dataset.bookPosition,
+    chapterStage: chapterImage ? abs(chapterImage) : undefined,
     position: position && visible(position) ? abs(position) : null,
-    ...checks.position(expected),
+    ...checks.position(expected, chapter),
     headRoute: head?.dataset.articleHead,
     headerBottom: root.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
     stage: stage ? abs(stage) : null,
@@ -151,7 +164,14 @@ for (const route of routes) {
     }
     await page.evaluate(() => document.fonts.ready);
     const checks = await page.evaluateHandle(createArticleHeadChecks);
-    const m = await page.evaluate(measureInPage, { checks, expected });
+    const chapter = scenes ? undefined : chapterScenes.get(route);
+    const m = await page.evaluate(measureInPage, { checks, expected, chapter });
+    if (chapter && !m.hasHead) {
+      for (const issue of m.issues) result.failures.push(tag + " " + issue);
+      if (m.beforeHead.length || !m.position || !m.current || m.position.top < m.headerBottom || m.horizontalOverflow) {
+        result.failures.push(tag + " 위치 띠가 첫 화면에서 가려졌거나 그림 앞에 다른 내용이 있다");
+      }
+    }
     if (m.hasHead) {
       for (const issue of m.issues) result.failures.push(tag + " " + issue);
       if (scenes && !expected) result.failures.push(tag + " 원장에서 글 위치를 찾을 수 없다");

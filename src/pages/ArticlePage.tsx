@@ -19,7 +19,6 @@ import { standalonePagesForArticle } from "@/content/standalone-pages";
 import StandalonePageLink from "@/components/StandalonePageLink";
 import BookSectionNav from "@/components/BookSectionNav";
 import ArticleHead from "@/components/book/ArticleHead";
-import { getArticleFlow } from "@/content/book-toc/flow/article-flow-loader";
 
 const articleComponents = new Map(
   categories.flatMap((category) =>
@@ -139,7 +138,6 @@ export default function ArticlePage({ domain }: { domain: string }) {
   }
 
   const route = `${result.category.slug}/${result.article.slug}`;
-  const hasArticleHead = !!getArticleFlow(route);
   const conceptFlow = getArticleConceptFlow(result.category, result.article);
   const evidence =
     ARTICLE_EVIDENCE[route];
@@ -148,16 +146,10 @@ export default function ArticlePage({ domain }: { domain: string }) {
 
   return (
     <ArticleLayout title={result.article.title}>
-      {/* 글 머리 그림이 있는 글은 위치·큰 그림을 제목 바로 아래에 두고 안내 링크는 그 아래로 보낸다. */}
-      {hasArticleHead && (
-        <ArticleHead route={route} />
-      )}
+      <ArticleHead route={route} />
       {standalonePagesForArticle(route).map((page) => (
         <StandalonePageLink key={page.path} page={page} lead="이 글이 전체 중 어디인지 먼저 보려면" />
       ))}
-      {!hasArticleHead && (
-        <ArticleHead route={route} />
-      )}
       <ArticleOnboarding
         category={result.category}
         article={result.article}

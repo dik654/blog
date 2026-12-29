@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층 흐름(4권 2부 1장, cert-aws). 부 층에서 이 장이 차지한 칸의 확대다: zoom.origin이 그 칸 가운데(222, 25)다.
+ * 장 층 흐름(4권 2부 3장, cert-aws). 부 층에서 이 장이 차지한 칸의 확대다: zoom.origin이 그 칸 가운데(222, 25)다.
  * 장면 i ↔ 본문 절: aws-clf-c02-fast-study, aws-saa-c03-fast-study, aws-developer-cloudops-paths (맨 앞 장면은 도입, target null).
  * 숫자는 해당 절 글에 있는 값이다. position 표는 .ops-logs/flow_cloud_cert-aws_contract.md와 manifest에 같은 값으로 있다.
  */
@@ -14,7 +14,7 @@ const S3 = (tone: ShortNode["tone"] = "muted"): ShortNode => ({ id: "s3", label:
 
 export const CLOUD_CHAPTER_CERT_AWS_FLOW_SHORT: ShortExplainerSpec = {
   id: "cl-cert-aws",
-  tag: "4권 2부 1장",
+  tag: "4권 2부 3장",
   question: "AWS 시험은 무엇을 묻나?",
   scenes: [
     {

@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층 흐름(4권 2부 2장, cert-azure). 부 층에서 이 장이 차지한 칸의 확대다: zoom.origin이 그 칸 가운데(222, 99)다.
+ * 장 층 흐름(4권 2부 4장, cert-azure). 부 층에서 이 장이 차지한 칸의 확대다: zoom.origin이 그 칸 가운데(222, 99)다.
  * 장면 i ↔ 본문 절: azure-az900-fast-study, azure-az104-fast-study, azure-ai200-fast-study, azure-architect-devops-paths (맨 앞 장면은 도입, target null).
  * 숫자는 해당 절 글에 있는 값이다. position 표는 .ops-logs/flow_cloud_cert-azure_contract.md와 manifest에 같은 값으로 있다.
  */
@@ -15,7 +15,7 @@ const S4 = (tone: ShortNode["tone"] = "muted"): ShortNode => ({ id: "s4", label:
 
 export const CLOUD_CHAPTER_CERT_AZURE_FLOW_SHORT: ShortExplainerSpec = {
   id: "cl-cert-azure",
-  tag: "4권 2부 2장",
+  tag: "4권 2부 4장",
   question: "Azure 시험은 무엇을 묻나?",
   scenes: [
     {

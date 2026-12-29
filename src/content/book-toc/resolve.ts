@@ -181,7 +181,7 @@ export function resolveCategoryBook(categorySlug: string): ResolvedBook | null {
   const problems: string[] = [];
   const chapterIndex = new Map<string, { volumeId: string; volumeNumber: number; number: number }>();
   book.volumes.forEach((volume, volumeIndex) => {
-    let number = 0;
+    let number = book.chapterNumbering === "book" ? chapterIndex.size : 0;
     for (const part of volume.parts) {
       for (const chapter of part.chapters) {
         number += 1;

@@ -99,6 +99,14 @@ try {
         continue;
       }
 
+      // 권·부·장 번호를 그림에 넣었다면 독자가 목차에서 누른 번호와 같아야 한다.
+      const unit = { volume: "권", part: "부", chapter: "장" }[entry.layer];
+      const tag = entry.spec.tag ?? "";
+      const number = unit && tag.match(new RegExp("(\\d+)\\s*" + unit));
+      if (number && Number(number[1]) !== owner.number) {
+        fail(where + " 그림의 " + number[0] + "과 목차의 " + owner.number + unit + "이 다르다");
+      }
+
       // null 장면은 맨 앞이나 맨 뒤에만
       const last = entry.scenes.length - 1;
       entry.scenes.forEach((scene, index) => {
