@@ -33,11 +33,11 @@ export const BC_STALLED_ORDER = {
       mentions: ["같은 장애"],
     },
     {
-      target: "blockchain/consensus-comparison", node: ["비교 기준", "방식별 차이", "선택의 조건"],
-      title: "응답 속도만 비교하면 충분할까?", subtitle: "방식별 차이 → 선택의 조건",
-      takeaway: "**비교 기준**에 장애 가정과 결정의 의미를 함께 적는다.",
-      narration: "언제까지 응답을 기다리는지와 어느 시점의 결정을 돌이키지 않는지부터 맞춘다. 그래야 주고받은 메시지와 시간을 같은 기준으로 읽을 수 있다.",
-      mentions: ["비교 기준"],
+      target: "blockchain/consensus-comparison", node: ["비교 기준", "송금액 10", "완료 근거"],
+      title: "같은 금액 10을 보냈다면 무엇을 확인할까?", subtitle: "송금액 10 → 완료 근거",
+      takeaway: "**송금액 10**을 처리한 네 방식이 각각 어떤 기록을 완료 근거로 삼는지 본다.",
+      narration: "사용자가 10을 보내고 응답을 기다린다. 네 방식의 완료 근거를 먼저 확인한 뒤 사용자가 실제로 기다린 시간과 통신이 돌아온 뒤의 기록을 비교한다.",
+      mentions: ["송금액 10", "완료 근거"],
     },
   ], fromParent(["1권 합의", "2부 의견 모으기", "5장 대기와 재개"], 3)),
 } satisfies ShortExplainerSpec;

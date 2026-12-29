@@ -7,7 +7,7 @@ import VizFrame from "@/components/viz/VizFrame";
  * 본문 대응: #cert-sync의 fork-choice 식 Head = argmax_{B∈Valid: F⪯B} W_EC(B).
  * 본문 예: F=C, C→D=100, C→D′=110, C와 충돌하는 X=130.
  * 순서: fence(F⪯B)로 X를 먼저 거르고, 남은 D·D′ 사이에서만 weight를 비교해 D′.
- * X가 갈라지는 위치(B)는 그림을 위한 가정입니다.
+ * X가 갈라지는 위치(B)는 그림을 위한 가정이다.
  */
 
 const NODE_W = 46;
@@ -29,7 +29,7 @@ type Layout = {
   pos: Record<NodeKey, Point>;
   fixedBox: Box;
   openBox: Box;
-  // branch weight 막대: 넓은 화면은 각 끝 node 옆, 좁은 화면은 나무 아래 세 줄
+  // 넓은 화면에서는 갈래의 가중치를 막대로, 좁은 화면에서는 끝 노드 옆 숫자로 표시한다.
   bar: ((index: number, tip: NodeKey) => { labelX: number; labelY: number; x: number; y: number; max: number }) | null;
   caption: Point | null;
 };
@@ -88,33 +88,33 @@ type Scene = {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "Weight만 보면 X가 head",
+    label: "가중치만 보면 X가 가장 크다",
     summary: "130 > 110 > 100",
-    note: "세 branch 모두 EC full validation은 통과했다고 둡니다. Fence 없이 weight만 비교하면 X(130)가 head입니다.",
+    note: "세 갈래 모두 EC의 전체 검증을 통과했다고 가정한다. 확정 구간을 확인하기 전에 가중치만 비교하면 X(130)가 헤드로 보인다.",
     fence: false,
     head: "X",
     open: false,
   },
   {
-    label: "F=C가 X를 후보에서 뺌",
-    summary: "X가 C를 포함? → 아니오",
-    note: "Branch가 F=C와 그 ancestors를 정확히 포함하는지 먼저 묻습니다. C와 충돌하는 X는 130이어도 비교에서 빠집니다.",
+    label: "확정 지점 C를 빠뜨린 X를 제외한다",
+    summary: "F=C · X는 C를 포함하지 않음",
+    note: "각 갈래가 F=C와 그 앞 기록을 정확히 포함하는지 먼저 확인한다. C와 충돌하는 X는 가중치가 130이어도 비교에서 빠진다.",
     fence: true,
     head: "X",
     open: false,
   },
   {
-    label: "Fence 안에서 D′ 선택",
-    summary: "110 > 100 → head = D′",
-    note: "C를 잇는 C→D와 C→D′만 남고, 둘 중 EC weight가 큰 D′(110)가 head입니다.",
+    label: "C를 잇는 두 갈래에서 D′를 고른다",
+    summary: "110 > 100 → 헤드 D′",
+    note: "C를 잇는 C→D와 C→D′만 남는다. 두 갈래 중 EC 가중치가 큰 D′(110)가 헤드다.",
     fence: true,
     head: "Dp",
     open: false,
   },
   {
-    label: "C 뒤쪽은 아직 변동 가능",
+    label: "C 뒤의 기록은 바뀔 수 있다",
     summary: "B→C 고정 · D/D′ 변동 가능",
-    note: "F 이후 구간의 head는 아직 바뀔 수 있습니다. Rollback은 release 전 local candidate와 cache에만 적용하고 B→C는 되돌리지 않습니다.",
+    note: "F 이후에는 체인의 끝이 바뀔 수 있다. 아직 외부에서 처리하지 않은 로컬 후보와 캐시만 되돌릴 수 있다. B→C는 되돌리지 않는다.",
     fence: true,
     head: "Dp",
     open: true,
@@ -171,7 +171,7 @@ function Diagram({ scene, compact }: { scene: Scene; compact: boolean }) {
       {scene.fence && (
         <g>
           <rect x={L.fixedBox.x} y={L.fixedBox.y} width={L.fixedBox.w} height={L.fixedBox.h} rx={8} fill="none" stroke={GREEN} strokeWidth={1} strokeDasharray="5 4" />
-          <text x={L.fixedBox.x + 4} y={L.fixedBox.y - 6} fontSize={11} fontWeight={700} fill={GREEN}>F = C까지 확정 prefix</text>
+          <text x={L.fixedBox.x + 4} y={L.fixedBox.y - 6} fontSize={11} fontWeight={700} fill={GREEN}>F = C까지 확정</text>
         </g>
       )}
       {/* F 이후 구간 */}
@@ -195,19 +195,19 @@ function Diagram({ scene, compact }: { scene: Scene; compact: boolean }) {
 
       {xOut && (
         <text x={P.X.x} y={P.X.y + 30} textAnchor="middle" fontSize={11} fontWeight={700} fill={RED}>
-          C 미포함 · fence 밖
+          C를 빠뜨려 제외
         </text>
       )}
 
       {/* branch별 EC weight */}
-      {L.caption && <text x={L.caption.x} y={L.caption.y} fontSize={10} fill={TEXT}>branch EC weight</text>}
+      {L.caption && <text x={L.caption.x} y={L.caption.y} fontSize={10} fill={TEXT}>갈래별 EC 가중치</text>}
       {TIPS.map((tip, index) => {
         const color = tipColor(tip.key);
         const isHead = tip.key === scene.head && !(tip.key === "X" && xOut);
         const valueFill = color === MUTED ? TEXT : color;
-        const valueText = `${tip.weight}${isHead ? " · head" : ""}`;
+        const valueText = `${tip.weight}${isHead ? " · 선택" : ""}`;
         if (!L.bar) {
-          // 좁은 화면: 막대 대신 끝 node 바로 옆에 branch weight를 적습니다.
+          // 좁은 화면에서는 끝 노드 옆에 가중치를 적는다.
           const at = P[tip.key];
           return (
             <text key={tip.key} x={at.x + NODE_W / 2 + 5} y={at.y + 4} fontSize={12} fontWeight={700} fill={valueFill}>
@@ -245,16 +245,16 @@ export default function ForkChoiceFenceViz() {
 
   return (
     <VizFrame
-      eyebrow="Fork choice · F=C"
-      title="Fence를 먼저 통과한 branch만 weight로 비교합니다"
-      description="F는 검증된 certificate chain의 마지막 decision이 고정한 prefix(여기서는 C)입니다. W는 본문 예시의 branch EC weight이고, X가 B에서 갈라지는 위치는 가정입니다."
+      eyebrow="체인 선택 · F=C"
+      title="C까지 같은 기록을 담은 갈래만 가중치로 비교한다"
+      description="F는 검증을 마친 마지막 인증서가 확정한 구간의 끝이다. 여기서는 C까지 확정했다. W는 본문 예시의 갈래별 EC 가중치다. X가 B에서 갈라지는 위치는 가정이다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Finalized checkpoint fence와 EC weight 비교 순서"
+        aria-label="확정 지점을 확인한 뒤 EC 가중치를 비교하는 순서"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

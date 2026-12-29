@@ -3,31 +3,31 @@ import VizFrame from "@/components/viz/VizFrame";
 type Mode = "overview" | "reed-solomon" | "two-dimensional" | "comparison";
 
 const FLOW = [
-  ["Source", "k개의 source symbol과 위치를 고정합니다.", "source digest"],
+  ["원본", "원본 조각 k개와 각 위치를 기록한다.", "원본 해시값"],
   [
-    "Encode",
-    "field와 generator profile로 n개 symbol을 만듭니다.",
-    "code profile",
+    "부호화",
+    "유한체와 생성 규칙에 따라 조각 n개를 만든다.",
+    "부호 설정",
   ],
-  ["Lose", "위치를 아는 erasure가 최대 n-k개 생깁니다.", "missing indices"],
-  ["Decode", "충분한 독립 symbol을 모아 원문을 복원합니다.", "decode receipt"],
+  ["소실", "위치를 아는 빈칸이 최대 n-k개 생긴다.", "누락 번호"],
+  ["복원", "독립적인 조각을 충분히 모아 원본을 복원한다.", "복원 기록"],
 ] as const;
 
 const RS_POINTS = [
-  [0, 2, "lost"],
-  [1, 5, "kept"],
-  [2, 1, "lost"],
-  [3, 4, "kept"],
+  [0, 2, "소실"],
+  [1, 5, "남음"],
+  [2, 1, "소실"],
+  [3, 4, "남음"],
 ] as const;
 
 const SCHEMES = [
-  ["Reed–Solomon", "정확히 k개", "고밀도 field 연산", "고정 block·MDS"],
-  ["RaptorQ", "충분히 큰 집합", "sparse/XOR 중심", "수신 수가 유동적인 전송"],
+  ["리드·솔로몬(RS)", "정확히 k개", "밀집 행렬을 쓰는 유한체 연산", "크기가 고정된 묶음·MDS"],
+  ["RaptorQ", "충분히 많은 조각", "희소 행렬과 XOR 중심", "수신량이 달라지는 전송"],
   [
     "LDPC",
-    "profile별 근접",
-    "iterative sparse graph",
-    "큰 block·정해진 channel",
+    "설정에 따라 k개에 근접",
+    "희소 그래프에서 반복 연산",
+    "큰 묶음과 정해진 전송 환경",
   ],
 ] as const;
 
@@ -72,8 +72,8 @@ function ReedSolomonCanvas() {
           GF(7) · p(x)=2+3x
         </p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          서로 다른 x에서 얻은 두 점이면 차수 1 다항식을 복원합니다.
-          덧셈·곱셈·나눗셈은 모두 modulo 7의 field 연산입니다.
+          서로 다른 x에서 얻은 두 점이면 1차 다항식을 복원할 수 있다.
+          덧셈과 곱셈, 나눗셈은 모두 7로 나눈 나머지를 쓰는 유한체에서 계산한다.
         </p>
       </div>
       <ol className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-4">
@@ -86,7 +86,7 @@ function ReedSolomonCanvas() {
               ({x}, {y})
             </p>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              evaluation index {x}
+              위치 {x}
             </p>
           </li>
         ))}
@@ -108,31 +108,31 @@ function TwoDimensionalCanvas() {
     <div className="grid min-w-0 gap-5 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-center">
       <div
         className="grid aspect-square w-full max-w-[18rem] grid-cols-8 gap-1"
-        aria-label="4 by 4 source matrix extended to 8 by 8"
+        aria-label="4×4 원본을 8×8로 늘린 격자"
       >
         {cells.map(({ index, original, rowParity, sample }) => (
           <span
             key={index}
             className={`aspect-square border ${sample ? "border-primary bg-primary/15" : "border-border"} ${original ? "bg-foreground/10" : rowParity ? "bg-muted" : "bg-muted/45"}`}
             title={
-              sample ? "sampled cell" : original ? "source cell" : "parity cell"
+              sample ? "표본으로 고른 칸" : original ? "원본 칸" : "복구 칸"
             }
           />
         ))}
       </div>
       <div className="min-w-0 space-y-3 text-sm leading-6 text-muted-foreground">
         <p>
-          <strong className="text-foreground">4×4 source</strong>를 행 방향으로
-          4×8, 다시 열 방향으로 8×8까지 확장합니다.
+          <strong className="text-foreground">4×4 원본</strong>을 행 방향으로
+          4×8까지, 다시 열 방향으로 8×8까지 늘린다.
         </p>
         <p>
-          <strong className="text-foreground">회색 농도</strong>는 source·row
-          parity·column/parity-of-parity 영역을 구분합니다.
+          <strong className="text-foreground">회색 농도</strong>로 원본, 행을 늘린 부분,
+          복구 칸까지 포함해 열을 늘린 부분을 구분한다.
         </p>
         <p>
-          <strong className="text-foreground">테두리가 진한 cell</strong>은 light
-          client의 sample 예시입니다. sample 성공은 commitment 일치와 sampling
-          전제가 함께 있을 때만 availability evidence가 됩니다.
+          <strong className="text-foreground">테두리가 진한 칸</strong>은 경량
+          클라이언트가 고른 표본 예시다. 받은 값이 커밋먼트와 일치하고 표본을 고를 때의
+          가정도 맞아야 응답 기록을 가용성의 근거로 쓸 수 있다.
         </p>
       </div>
     </div>
@@ -174,39 +174,39 @@ function ComparisonCanvas() {
 
 const META = {
   overview: {
-    eyebrow: "Redundancy with a recovery contract",
+    eyebrow: "복원을 위한 추가 조각",
     title:
-      "Erasure coding은 복사본 수가 아니라 복원 가능한 독립 symbol 수를 설계합니다",
+      "독립적인 조각이 몇 개 남으면 복원할 수 있을까",
     description:
-      "고정된 (n,k) profile에서 source·repair·missing position·decoder outcome을 한 흐름으로 봅니다.",
-    note: "‘임의의 k개’는 MDS code와 올바른 symbol identity를 전제로 합니다. 손상 위치를 모르는 error와 위치를 아는 erasure는 같은 예산을 쓰지 않습니다.",
+      "같은 (n,k) 설정에서 원본과 복구 조각, 빈칸의 위치, 복호 결과를 확인한다.",
+    note: "아무 k개로 복원하려면 MDS 부호를 쓰고 각 조각을 정확히 구분해야 한다. 위치를 모르는 오류와 위치를 아는 소실은 다르게 센다.",
     canvas: <OverviewCanvas />,
   },
   "reed-solomon": {
-    eyebrow: "Evaluation code over a finite field",
+    eyebrow: "유한체에서 계산한 조각의 값",
     title:
-      "Reed–Solomon은 k개의 값을 차수 k-1 이하 다항식의 n개 평가값으로 바꿉니다",
+      "리드·솔로몬 부호는 k개의 값으로 만든 다항식을 n곳에서 계산한다",
     description:
-      "작은 GF(7) 예제로 evaluation·interpolation·field division을 한 화면에서 추적합니다.",
-    note: "실제 codec의 systematic matrix·field·symbol packing은 profile마다 다릅니다. Ethereum PeerDAS를 GF(2^8) packet code로 일반화하지 않습니다.",
+      "차수가 k-1 이하인 다항식의 값을 구하고 그 값에서 원본을 복원한다. GF(7) 예시로 보간과 나눗셈을 살펴본다.",
+    note: "실제 구현에서는 원본을 그대로 포함하는 생성 행렬과 유한체, 값을 담는 방식이 설정에 따라 다르다. 이더리움 PeerDAS에 GF(2^8) 패킷 부호의 규칙을 그대로 적용할 수 없다.",
     canvas: <ReedSolomonCanvas />,
   },
   "two-dimensional": {
-    eyebrow: "2D extension and sampling",
+    eyebrow: "두 방향으로 늘린 격자와 표본",
     title:
-      "2D 확장은 행과 열에 복원 경로를 만들고, DAS는 일부 cell만 요청합니다",
+      "복원할 때는 행과 열을 쓰고, 표본을 검사할 때는 일부 칸만 요청한다",
     description:
-      "4×4 source가 8×8 extended square가 되는 구조와 sampled cell의 의미를 분리합니다.",
-    note: "Celestia 계열의 2D construction과 Ethereum PeerDAS의 1D row extension은 같은 구현이 아닙니다. protocol profile을 확인해야 합니다.",
+      "4×4 원본에서 8×8 격자를 만든 뒤 표본으로 고른 칸을 표시했다.",
+    note: "셀레스티아는 두 방향으로, 이더리움 PeerDAS는 행을 따라 한 방향으로 늘린다. 구체적인 설정은 각 프로토콜에서 확인한다.",
     canvas: <TwoDimensionalCanvas />,
   },
   comparison: {
-    eyebrow: "Choose by guarantee, channel, and decoder",
+    eyebrow: "복원 조건과 전송 환경, 복호기",
     title:
-      "RS·RaptorQ·LDPC는 하나의 속도 순위가 아니라 서로 다른 복원 계약입니다",
+      "RS와 RaptorQ, LDPC는 복원에 필요한 조각 수가 다르다",
     description:
-      "MDS threshold, rateless delivery, sparse iterative decoding을 같은 축에서 비교합니다.",
-    note: "Complexity 표기만으로 implementation을 선택하지 않습니다. Symbol size·loss pattern·block size·SIMD·memory·corruption model을 같은 fixture에서 측정합니다.",
+      "정해진 개수로 복원하는 MDS 부호, 필요할 때 조각을 더 보내는 방식, 희소 그래프에서 계산을 반복하는 방식을 비교한다.",
+    note: "계산량만으로 구현을 고르기는 어렵다. 같은 시험 자료에서 조각과 블록 크기, 소실 패턴, SIMD 사용 여부, 메모리와 손상 조건을 맞춰 측정한다.",
     canvas: <ComparisonCanvas />,
   },
 } as const;

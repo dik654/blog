@@ -155,11 +155,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "reviewedAt": "2026-11-07"
   },
   "blockchain/erasure-coding": {
-    "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: 이레이저 코딩 이론: RS, 2D 코딩, DAS",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
-    "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-30",
+    rationale: "600 MiB 파일의 일부 조각이 오지 않았을 때 자료를 되찾을 수 있는지 알아본다. 한 줄의 조각과 행·열로 나눈 조각을 읽고 표본만 받은 경우의 한계를 같은 질문에 비춰 비교한다.",
+    sharedGate: "보낸 조각과 도착한 조각의 수를 구별한다. 행과 열의 복원 예가 한 줄의 예와 섞이지 않는지, 표본을 확인한 기록과 실제로 파일을 복원한 결과를 구분했는지 확인한다.",
   },
   "blockchain/cometbft-crypto": {
     "action": "keep",
@@ -5947,7 +5947,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/smr-theory": "7bf06e95a73395b6",
   "blockchain/pos-theory": "ce8c9b1317a17d0e",
   "ai/distributional-semantics": "8649351be0ff2201",
-  "blockchain/erasure-coding": "74a10aab7d1352d0",
+  "blockchain/erasure-coding": "10e74d67ba42a5f2",
   "blockchain/cometbft-crypto": "4de72db01c9f7911",
   "ai/lstm-timeseries": "15491dc1e3895ece",
   "ai/resnet": "3de62f50bffae28f",

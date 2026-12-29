@@ -12,11 +12,11 @@ export const BC_LOTUS_DEAL = {
       mentions: ["전송한 파일"],
     },
     {
-      target: "blockchain/filecoin-lotus", node: ["파일 한 개", "보낼 파일", "맡길 작업"],
-      title: "내 파일을 누가 받아서 보관할까?", subtitle: "보낼 파일 → 맡길 작업",
-      takeaway: "**파일 한 개**가 Lotus와 Curio를 거치는 자리를 찾는다.",
-      narration: "사용자가 파일을 고른 순간부터 시작한다. 요청을 기록하는 부분과 저장 장치에서 실제로 자료를 다루는 부분을 구별한다.",
-      mentions: ["파일 한 개"],
+      target: "blockchain/filecoin-lotus", node: ["파일 보관", "파일 D7", "작업 701"],
+      title: "파일 D7을 맡기면 어떤 기록이 생길까?", subtitle: "파일 D7 → 작업 701",
+      takeaway: "Curio가 **파일 D7**을 받아 작업 701을 등록한다.",
+      narration: "파일을 받으면 Curio가 작업 701을 등록한다. 파일 보관을 맡은 노드의 작업 기록과 Lotus가 확인한 체인 영수증을 차례로 대조한다.",
+      mentions: ["파일 D7", "작업 701"],
     },
     {
       target: "blockchain/ipfs-filecoin-storage", node: ["파일 주소", "찾을 이름", "내용 주소"],

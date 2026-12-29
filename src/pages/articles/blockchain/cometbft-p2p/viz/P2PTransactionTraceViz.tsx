@@ -38,7 +38,7 @@ const STATES: readonly {
     wire: "없음",
     dispatch: "0x30 → mempool",
     mempool: "변화 없음",
-    receipt: "Channel ID 하나에는 Reactor owner 하나만 등록됩니다.",
+    receipt: "같은 채널 번호를 맡는 Reactor는 하나다.",
     changed: ["queue", "dispatch"],
   },
   {
@@ -50,7 +50,7 @@ const STATES: readonly {
     wire: "SecretConnection 준비",
     dispatch: "0x30 → mempool",
     mempool: "변화 없음",
-    receipt: "연결 상대와 지원 channel을 확인했지만 transaction은 아직 없습니다.",
+    receipt: "연결 상대와 지원하는 채널을 확인했다. 아직 거래는 건네지 않았다.",
     changed: ["link", "wire"],
   },
   {
@@ -62,7 +62,7 @@ const STATES: readonly {
     wire: "전송 전",
     dispatch: "0x30 owner 확인",
     mempool: "보낸 node에만 존재",
-    receipt: "Peer가 실행 중이고 상대가 0x30을 지원해야 marshal과 enqueue를 시도합니다.",
+    receipt: "연결이 작동하고 상대가 0x30을 지원해야 거래를 바이트로 바꿔 대기열에 넣어 본다.",
     changed: ["link", "dispatch"],
   },
   {
@@ -74,7 +74,7 @@ const STATES: readonly {
     wire: "아직 미전송",
     dispatch: "깨우기 signal",
     mempool: "remote 미판정",
-    receipt: "Send=true는 local bounded queue가 bytes를 받았다는 뜻일 뿐입니다.",
+    receipt: "Send=true가 확인해 주는 것은 이쪽 대기열이 바이트를 받았다는 사실까지다.",
     changed: ["queue"],
   },
   {
@@ -86,7 +86,7 @@ const STATES: readonly {
     wire: "Packet 1 · EOF=false",
     dispatch: "아직 remote 미도착",
     mempool: "remote 미판정",
-    receipt: "가장 작은 정규화 비용의 channel에서 payload ceiling만큼 보냅니다.",
+    receipt: "최근 전송량을 우선순위로 나눈 값이 가장 작은 채널에서 한도 안에 드는 조각을 보낸다.",
     changed: ["queue", "wire"],
   },
   {
@@ -98,7 +98,7 @@ const STATES: readonly {
     wire: "message bytes 완성",
     dispatch: "decode 전",
     mempool: "remote 미판정",
-    receipt: "EOF까지 재조립됐다는 사실은 message 완성이지 transaction 유효성 증명이 아닙니다.",
+    receipt: "EOF까지 모으면 메시지 하나가 완성된다. 거래가 유효한지는 아직 모른다.",
     changed: ["queue", "wire"],
   },
   {
@@ -110,7 +110,7 @@ const STATES: readonly {
     wire: "0x30 Txs decode",
     dispatch: "mempool.Receive 호출",
     mempool: "판정 직전",
-    receipt: "Raw-byte filter와 decode를 통과한 Envelope가 channel owner에게 전달됩니다.",
+    receipt: "원본 바이트 검사를 거쳐 메시지를 풀고 나면 담당자가 Envelope를 받는다.",
     changed: ["wire", "dispatch"],
   },
   {
@@ -122,7 +122,7 @@ const STATES: readonly {
     wire: "수신 완료",
     dispatch: "Reactor 처리 완료",
     mempool: "CheckTx 통과 시 수용",
-    receipt: "여기서 처음 transaction admission을 판단합니다. Block 포함·Commit은 아직 아닙니다.",
+    receipt: "여기서 처음 거래 접수를 판단한다. 블록에 싣고 합의로 확정하는 일은 아직 남았다.",
     changed: ["dispatch", "mempool"],
   },
   {
@@ -134,21 +134,21 @@ const STATES: readonly {
     wire: "다음 peer로 재전파 가능",
     dispatch: "invalid CheckTx는 기록 후 종료",
     mempool: "수용 또는 거절",
-    receipt: "Queue full, protocol 오류와 invalid transaction은 서로 다른 실패 경로입니다.",
+    receipt: "대기열에 자리가 없을 때, 통신 규칙을 어겼을 때, 거래가 잘못됐을 때 멈추는 곳이 다르다.",
     changed: ["link", "queue", "wire", "dispatch", "mempool"],
   },
 ] as const;
 
 const NOTES = [
-  "Switch가 mempool Reactor의 ChannelDescriptor를 읽어 0x30의 유일한 owner와 protobuf message type을 등록합니다. 같은 ID를 다른 Reactor가 소유하려 하면 시작 단계에서 panic합니다.",
-  "Transport는 TCP를 SecretConnection으로 올리고 remote public key와 NodeInfo를 교환합니다. 인증된 peer ID와 NodeInfo ID가 다르면 연결을 거절합니다.",
-  "보내는 쪽은 transaction을 Txs message와 channel 0x30으로 묶습니다. Peer.Send는 실행 상태와 상대의 지원 channel을 확인한 뒤 protobuf bytes로 직렬화합니다.",
-  "MConnection.Send는 channel의 bounded queue에 넣을 때까지 제한된 시간 기다립니다. TrySend는 자리가 없으면 즉시 false입니다. 둘의 true는 remote acknowledgement가 아닙니다.",
-  "sendRoutine은 pending channel 가운데 recentlySent/priority가 가장 작은 곳을 고릅니다. 큰 message는 여러 PacketMsg로 나뉘며 마지막 조각만 EOF=true입니다.",
-  "Remote recvRoutine은 channel별 buffer에 조각을 붙입니다. RecvMessageCapacity를 넘거나 알 수 없는 channel이면 connection을 오류로 중지합니다.",
-  "완성된 bytes는 raw-byte filter, protobuf unmarshal과 wrapper 해제를 거쳐 Reactor.Receive로 갑니다. 이 호출은 같은 recvRoutine에서 실행되므로 느린 Reactor는 그 peer connection의 다음 수신을 막을 수 있습니다.",
-  "Mempool Reactor는 sync 중인지, Txs가 비지 않았는지 확인한 뒤 sender 정보를 붙여 transaction마다 CheckTx를 호출합니다. 이 시점의 성공도 local mempool admission입니다.",
-  "수용된 transaction은 sender를 제외한 다른 peer로 전파할 수 있습니다. Queue full은 caller가 retry를 판단하지만 oversize·unknown channel·decode 오류는 peer disconnect로 이어집니다. CheckTx 거절은 transport 오류와 구분합니다.",
+  "Switch는 Mempool Reactor의 ChannelDescriptor를 읽어 0x30에 담당자 한 곳과 protobuf 형식을 등록한다. 다른 Reactor가 같은 번호를 쓰려 하면 시작 단계에서 panic이 발생한다.",
+  "TCP 연결 위에서 SecretConnection으로 상대의 공개 키를 확인하고 NodeInfo를 주고받는다. 상대가 알린 ID와 인증한 ID가 다르면 연결을 거부한다.",
+  "송신 측은 거래를 Txs 메시지에 담아 0x30 채널에 싣는다. Peer.Send는 연결 상태와 상대가 지원하는 채널을 확인하고 나서 메시지를 protobuf 바이트로 바꾼다.",
+  "대기열에 자리가 없으면 MConnection.Send는 제한 시간까지 기다리고 TrySend는 바로 false를 반환한다. 두 함수 모두 true를 반환해도 상대가 받았는지는 알 수 없다.",
+  "sendRoutine은 보낼 자료가 있는 채널 중 recentlySent/priority가 가장 작은 곳을 고른다. 큰 메시지는 여러 PacketMsg로 쪼개고 마지막 조각에만 EOF=true를 붙인다.",
+  "수신 측의 recvRoutine은 같은 채널로 들어온 조각을 이어 붙인다. 크기가 RecvMessageCapacity를 넘거나 알 수 없는 채널이면 연결 오류로 중지한다.",
+  "다 모은 바이트를 검사하고 protobuf 형식을 풀어 겉봉을 벗긴다. 같은 recvRoutine이 Reactor.Receive를 호출한다. Reactor가 늦게 끝나면 그 상대에게서 다음 패킷을 읽는 일도 미뤄진다.",
+  "Mempool Reactor는 노드가 동기화 중인지, Txs가 비었는지 확인한다. 보낸 상대의 정보를 붙여 거래별로 CheckTx를 부른다. 성공해도 이 노드의 대기열에 접수된 단계다.",
+  "접수한 거래는 보낸 노드를 뺀 다른 노드들에 알린다. 대기열이 차면 호출자가 재시도를 결정한다. 크기 초과, 모르는 채널, 해독 오류는 연결을 끊는다. CheckTx가 거래를 거절해도 통신 오류로 처리하지 않는다.",
 ] as const;
 
 function StateCell({ label, value, active }: { label: string; value: string; active: boolean }) {
@@ -177,9 +177,9 @@ export default function P2PTransactionTraceViz() {
   return (
     <VizFrame
       eyebrow="CometBFT v0.40.0 · 한 transaction의 P2P 경로"
-      title="alice→bob 10 bytes가 remote CheckTx에 닿을 때까지 추적합니다"
-      description="연결, queue, packet, dispatch와 mempool이 남기는 성공의 의미를 단계마다 구분합니다."
-      note="호출과 실패 분기는 v0.40.0 content commit 0880b4d3의 공식 코드에 맞췄습니다."
+      title="앨리스가 밥에게 10을 보냈다. 상대는 언제 CheckTx를 부를까?"
+      description="alice→bob 10을 보내면 연결, 대기열, 패킷 전송, 담당자 호출, 거래 접수에서 각각 무슨 기록이 남을까?"
+      note="함수 호출과 오류 처리 순서는 v0.40.0의 소스 커밋 0880b4d3을 따른다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >

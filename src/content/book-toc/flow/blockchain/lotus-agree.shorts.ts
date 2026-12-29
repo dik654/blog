@@ -19,11 +19,11 @@ export const BC_LOTUS_AGREE = {
       mentions: ["후보 묶음"],
     },
     {
-      target: "blockchain/filecoin-f3", node: ["빠른 확정", "선택한 기록", "확정한 지점"],
-      title: "선택한 기록을 언제 확정할 수 있을까?", subtitle: "선택한 기록 → 확정한 지점",
-      takeaway: "F3가 **확정한 지점**과 노드가 보는 최근 기록을 구별한다.",
-      narration: "같은 줄에 두 표시를 놓는다. 새로운 블록을 받아 끝이 바뀌는 때와 참여자들이 앞선 구간을 확정한 때를 따로 읽는다.",
-      mentions: ["확정한 지점"],
+      target: "blockchain/filecoin-f3", node: ["빠른 확정", "후보 T101", "인증서 C42"],
+      title: "송금이 든 T101은 언제 확정될까?", subtitle: "후보 T101 → 인증서 C42",
+      takeaway: "**인증서 C42**를 검증해 송금 M5가 든 T101까지 확정됐는지 확인한다.",
+      narration: "기대 합의가 고른 후보 T101은 바뀔 수 있다. F3의 빠른 확정 절차에서 인증서 C42를 검증하면 이후에도 T101을 포함하는 갈래만 선택할 수 있다.",
+      mentions: ["후보 T101", "인증서 C42"],
     },
   ], fromParent(["6권 파일 보관", "1부 보관 약속", "3장 확정 시점"], 3), "가장 최근에 본 블록"),
 } satisfies ShortExplainerSpec;

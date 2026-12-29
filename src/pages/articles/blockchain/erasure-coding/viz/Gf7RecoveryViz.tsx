@@ -20,16 +20,16 @@ const SLOPE = mod(mod(DY) * INV_DX);
 const INTERCEPT = mod(MOD[1] - SLOPE * KEPT[0]);
 
 const W = 360;
-const H = 300;
+const H = 310;
 const px = (x: number) => 64 + x * 82;
 const py = (y: number) => 272 - y * 21;
 
 const SCENES = [
-  { label: "보통 계산", summary: `p(x)=${A0}+${A1}x → ${RAW.join(", ")}`, note: "먼저 7로 나누지 않고 계산하면 네 점이 한 직선 위에 2, 5, 8, 11로 올라갑니다." },
-  { label: "7로 나눈 나머지", summary: `저장값 ${MOD.join(", ")}`, note: "GF(7)은 0부터 6까지만 씁니다. 8은 7을 빼서 1, 11은 7을 빼서 4가 됩니다. 그래서 점들이 직선처럼 보이지 않아도 같은 규칙에서 나온 값입니다." },
-  { label: "두 점만 남음", summary: `(${KEPT[0]},${MOD[1]}) · (${KEPT[1]},${MOD[3]})`, note: "x=0과 x=2의 값을 잃었다고 둡니다. 위치를 아는 빈칸 두 개이고, 차수 1 다항식은 서로 다른 두 점이면 정해집니다." },
-  { label: "기울기 = field 나눗셈", summary: `${mod(DY)}×${INV_DX} = ${mod(DY) * INV_DX} ≡ ${SLOPE}`, note: "나눗셈은 역원을 곱하는 일입니다. 2×4=8을 7로 나누면 나머지가 1이므로 2의 역원은 4입니다." },
-  { label: "직선 복원", summary: `p(x)=${INTERCEPT}+${SLOPE}x`, note: `절편은 5−3×1=2입니다. 되찾은 식으로 x=0, 2를 다시 계산하면 잃었던 두 값(${MOD[0]}, ${MOD[2]})이 돌아옵니다.` },
+  { label: "보통 계산", summary: `p(x)=${A0}+${A1}x → ${RAW.join(", ")}`, note: "7로 나누기 전에 계산하면 네 점은 한 직선에 놓이고 값은 차례로 2, 5, 8, 11이다." },
+  { label: "7로 나눈 나머지", summary: `저장값 ${MOD.join(", ")}`, note: "GF(7)에서는 0부터 6까지만 쓴다. 8에서 7을 빼면 1, 11에서 7을 빼면 4다. 네 점이 직선 위에 놓이지 않아 보여도 같은 식으로 계산한 값이다." },
+  { label: "두 점만 남음", summary: `(${KEPT[0]},${MOD[1]}) · (${KEPT[1]},${MOD[3]})`, note: "x=0과 x=2에서 값을 잃었다고 가정한다. 위치를 아는 빈칸 두 개가 있어도 서로 다른 두 점이 남아 1차 다항식이 하나로 정해진다." },
+  { label: "유한체에서 기울기 구하기", summary: `${mod(DY)}×${INV_DX} = ${mod(DY) * INV_DX} ≡ ${SLOPE}`, note: "나눗셈은 역원을 곱하는 일이다. 2×4=8을 7로 나누면 나머지가 1이므로 2의 역원은 4다." },
+  { label: "직선 복원", summary: `p(x)=${INTERCEPT}+${SLOPE}x`, note: `절편은 5−3×1=2다. 되찾은 식에 x=0, 2를 각각 넣으면 잃었던 두 값(${MOD[0]}, ${MOD[2]})을 얻는다.` },
 ] as const;
 
 const STEPS: readonly (readonly string[])[] = [
@@ -45,7 +45,7 @@ function Plot({ active }: { active: number }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[400px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
       <rect x={px(0) - 24} y={py(6.5)} width={px(3) - px(0) + 48} height={py(-0.5) - py(6.5)} fill="#2563eb" opacity={0.06} />
-      <text x={px(0) - 18} y={py(6.5) + 12} fontSize={11} fill="#2563eb">GF(7) 값 0~6</text>
+      <text x={px(0) + 12} y={py(6.5) + 12} fontSize={11} fill="#2563eb">GF(7) 값 0~6</text>
       <line x1={px(0) - 24} x2={px(3) + 26} y1={py(7)} y2={py(7)} stroke="#94a3b8" strokeWidth={1} strokeDasharray="4 4" />
       <text x={px(0) - 30} y={py(7) + 4} textAnchor="end" fontSize={11} fill="#64748b">7</text>
       {[0, 3, 6, 9, 11].map((y) => (
@@ -106,9 +106,9 @@ export default function Gf7RecoveryViz() {
   return (
     <SceneShell
       eyebrow="GF(7) · 차수 1"
-      title="7로 나눈 나머지 위에서도 두 점이면 직선이 하나로 정해집니다"
-      description="가로는 평가 위치 x, 세로는 값입니다. 파란 띠 안의 0~6만 GF(7)에 저장되는 값입니다."
-      ariaLabel="GF(7)에서 p(x)=2+3x 평가, 두 점 손실, field 나눗셈으로 복원"
+      title="7로 나눈 나머지를 써도 두 점으로 직선 하나를 정할 수 있다"
+      description="가로축은 위치 x, 세로축은 각 위치에서 계산한 값이다. GF(7)에서는 파란 띠 안의 0~6만 저장한다."
+      ariaLabel="GF(7)에서 p(x)=2+3x의 값을 계산하고 두 점을 잃은 뒤 유한체 나눗셈으로 복원하는 과정"
       scenes={SCENES}
       render={(active) => (
         <div className="grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:items-center">

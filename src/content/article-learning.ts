@@ -122143,42 +122143,42 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/erasure-coding": {
     entryLevel: true,
     entryNote:
-      "유한체·다항식·DAS를 안다고 가정하지 않고 600 MiB 파일을 (10,6) symbol로 저장하는 사례에서 시작합니다.",
+      "유한체나 다항식, 데이터 가용성 표본 검사(DAS)가 낯설어도 따라갈 수 있도록 600 MiB 파일을 (10,6) 방식으로 저장하는 예부터 살펴본다.",
     coreIdea:
-      "Erasure coding은 object와 code profile을 고정해 적은 redundancy로 손실을 복원하며, code guarantee·integrity·sampling·network availability를 서로 다른 증거로 다룹니다.",
+      "이레이저 코딩은 원본을 조각으로 나눠 복구에 쓸 조각을 더한다. 어떤 파일을 어떤 규칙으로 나눴는지 알아야 일부를 잃어도 복원할 수 있다. 부호가 보장하는 복원 조건, 내용의 무결성, 표본 검사 결과, 네트워크에서 실제로 자료를 구할 수 있는지는 따로 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "erasure-code-symbol-recovery-contract",
-        role: "Source·repair symbol의 identity와 decode outcome을 고정합니다.",
+        role: "원본 조각과 복구 조각을 구별할 정보와 복원 결과의 기록 방식을 정한다.",
       },
       {
         id: "erasure-code-rate-overhead",
-        role: "Code rate·원본 대비 overhead·erasure budget을 계산합니다.",
+        role: "부호율과 원본 대비 추가 저장 비율, 잃어도 되는 조각 수를 계산한다.",
       },
       {
         id: "reed-solomon-evaluation-code",
-        role: "Polynomial evaluation과 k-point interpolation을 연결합니다.",
+        role: "다항식에 값을 대입해 조각을 만들고 남은 k개 점에서 보간으로 원래 식을 찾는다.",
       },
       {
         id: "reed-solomon-distance-budget",
-        role: "Error와 erasure가 쓰는 parity budget을 구분합니다.",
+        role: "손상 위치를 알 때와 모를 때 필요한 복구 조각 수를 구분한다.",
       },
       {
         id: "two-dimensional-erasure-extension",
-        role: "행·열 extension과 교차 복원 구조를 설명합니다.",
+        role: "행과 열을 늘린 뒤 두 방향을 번갈아 빈칸을 채운다.",
       },
       {
         id: "data-availability-sampling-boundary",
-        role: "Authenticity·encoding correctness·availability와 확률 전제를 분리합니다.",
+        role: "조각의 출처와 위치, 부호화의 정확성, 실제로 자료를 받을 수 있는지를 구분하고 표본 확률의 전제를 살핀다.",
       },
       {
         id: "erasure-code-family-selection",
-        role: "RS·RaptorQ·LDPC를 workload 계약으로 선택합니다.",
+        role: "자료를 저장하고 전송하는 조건에 따라 RS, RaptorQ, LDPC 가운데 적합한 방식을 고른다.",
       },
       {
         id: "erasure-code-release-gate",
-        role: "Failure parity 뒤 성능을 비교하는 배포 기준을 만듭니다.",
+        role: "각 방식이 같은 실패를 어떻게 판정하는지 확인한 뒤 성능을 비교해 배포 여부를 정한다.",
       },
     ],
     conceptExplanations: [
@@ -122186,91 +122186,91 @@ export const ARTICLE_LEARNING: Readonly<
         id: "erasure-code-symbol-recovery-contract",
         sectionId: "overview",
         intuition:
-          "원본 책을 여러 복사본으로 두는 대신 서로 겹치는 단서 카드로 나누어 충분한 카드가 모이면 책을 되살리는 것과 같습니다.",
+          "한 권의 책에서 일부 페이지가 사라져도 다른 곳에 나눠 둔 단서를 충분히 모으면 사라진 내용을 되찾을 수 있다고 생각해 보자.",
         workedExample:
-          "600 MiB를 6×100 MiB source와 4×100 MiB repair로 만들고 object digest·index·profile version을 함께 저장합니다.",
+          "600 MiB 파일에서 원본 조각 6×100 MiB와 복구 조각 4×100 MiB를 만든다. 원본의 해시값과 조각 번호, 부호화 설정의 버전을 함께 저장한다.",
         boundary:
-          "Symbol 조각은 암호화·인증이 아니며 다른 object·version의 조각을 섞어도 된다는 뜻이 아닙니다.",
+          "조각을 나누는 것만으로는 내용이 암호화되거나 출처가 인증되지 않는다. 다른 파일이나 다른 버전의 조각도 섞으면 안 된다.",
       },
       {
         id: "erasure-code-rate-overhead",
         sectionId: "overview",
         intuition:
-          "전체 저장 상자 중 원본 정보 비율과 원본보다 더 놓은 상자 비율은 분모가 다른 두 영수증입니다.",
+          "부호율은 원본 조각 수를 전체 조각 수로 나눠 구한다. 추가 저장 비율은 복구 조각 수를 원본 조각 수로 나눠 구한다.",
         workedExample:
-          "(10,6)은 rate 60%, repair가 전체의 40%, 원본 대비 extra overhead 약 66.7%, 최대 4 erasures입니다.",
+          "(10,6)의 부호율은 60%이고 복구 조각은 전체의 40%다. 원본보다 약 66.7% 더 저장해 위치를 아는 손실을 최대 4개까지 복원한다.",
         boundary:
-          "임의 k개 복원은 MDS·같은 크기·올바른 위치·정확한 symbol이라는 전제가 필요합니다.",
+          "어느 k개로도 복원하려면 MDS 부호를 써야 한다. 각 조각은 크기가 같고 위치가 서로 다르며 내용과 위치 정보가 정확해야 한다.",
       },
       {
         id: "reed-solomon-evaluation-code",
         sectionId: "reed-solomon",
         intuition:
-          "직선의 서로 다른 두 점을 알면 직선을 하나로 정할 수 있고, degree k-1 곡선은 k개 점으로 정하는 원리입니다.",
+          "서로 다른 두 가로 좌표에서 직선 위의 점을 하나씩 알면 직선이 정해진다. 같은 원리로 차수가 k-1 이하인 다항식도 서로 다른 k개 위치의 값으로 정해진다.",
         workedExample:
-          "GF(7)의 p(x)=2+3x를 x=0,1,2,3에서 평가해 2,5,1,4를 만들고 (1,5),(3,4)로 복원합니다.",
+          "GF(7)에서 p(x)=2+3x에 x=0,1,2,3을 대입하면 2,5,1,4가 나온다. (1,5)와 (3,4)로 원래 식을 복원한다.",
         boundary:
-          "실수 직선 계산이 아니라 finite-field 연산이며 systematic layout과 field profile은 별도로 고정합니다.",
+          "실수에서 그린 직선과 달리 여기서는 유한체의 규칙으로 계산한다. 어떤 유한체를 쓰고 원본 조각을 어디에 그대로 둘지는 따로 정한다.",
       },
       {
         id: "reed-solomon-distance-budget",
         sectionId: "reed-solomon",
         intuition:
-          "위치를 모르는 오답 하나는 위치 찾기와 값 고치기에 두 칸, 위치를 아는 빈칸 하나는 값 채우기에 한 칸을 씁니다.",
+          "위치를 모르는 오류 하나는 위치를 찾고 값을 고치는 데 두 칸을 쓴다. 위치를 아는 빈칸 하나는 값을 채우는 데 한 칸을 쓴다.",
         workedExample:
-          "(10,6)의 budget 4에서 erasure 2와 error 1은 2×1+2=4로 경계 안이지만 error 2와 erasure 1은 5라 넘습니다.",
+          "(10,6)의 복원 한도는 4칸이다. 빈칸 2개와 위치를 모르는 오류 1개는 2×1+2=4로 한도에 맞는다. 오류 2개와 빈칸 1개는 5칸이라 한도를 넘는다.",
         boundary:
-          "Bound 안이라는 사실이 malicious input authentication이나 implementation bug 부재를 보장하지 않습니다.",
+          "복원 한도 안에서도 입력의 출처는 따로 인증해야 한다. 복원 조건이 맞아도 구현 오류는 남을 수 있다.",
         proofIdea:
-          "Minimum distance d인 두 codeword는 적어도 d positions에서 다릅니다. s개의 known erasure를 제외한 뒤 e개의 unknown error를 어느 codeword 쪽으로도 설명할 수 없게 하려면 두 error balls가 만나지 않아야 하므로 2e+s<d가 필요합니다.",
+          "최소 거리가 d인 부호에서 서로 다른 두 부호어는 적어도 d개 위치에서 다르다. 빈칸 s개를 빼고도 두 후보가 서로 다른 위치가 2e개보다 많아야 오류 e개를 감안해도 후보가 하나로 정해진다. 두 후보의 오류 범위가 겹치지 않는 조건은 2e+s<d다.",
         counterexample:
-          "(10,6)에서 e=2,s=1이면 2e+s=5=d라 같은 received word를 두 codeword로 설명할 수 있는 경계에 닿아 unique decode를 보장하지 못합니다.",
+          "(10,6)에서 e=2, s=1이면 2e+s=5=d다. 받은 자료가 두 부호어 가운데 어느 쪽에서 왔는지 구별하지 못할 수 있으므로 복원 결과가 하나라고 보장할 수 없다.",
       },
       {
         id: "two-dimensional-erasure-extension",
         sectionId: "two-dimensional",
         intuition:
-          "가로와 세로에 모두 복원 힌트를 붙인 퍼즐판이라 한 방향이 막혀도 다른 방향에서 빈칸을 채울 수 있습니다.",
+          "퍼즐판의 가로와 세로에 모두 단서를 붙이면 행에서 풀리지 않는 빈칸을 열에서 채울 수 있다.",
         workedExample:
-          "4×4 source를 행 4×8, 열 8×8로 확장해 16 source와 총 64 cells, rate 1/4를 만듭니다.",
+          "원본 4×4를 행부터 4×8로 늘린 뒤 열까지 늘려 8×8로 만든다. 원본은 16칸, 전체는 64칸이므로 부호율은 1/4이다.",
         boundary:
-          "모든 DA system이 2D construction을 쓰지 않으며 Ethereum PeerDAS는 1D row extension과 column sampling을 사용합니다.",
+          "자료 가용성을 확인하는 방식이 모두 2차원 확장을 쓰지는 않는다. 이더리움 PeerDAS는 각 행을 1차원으로 늘리고 열 단위로 표본을 요청한다.",
       },
       {
         id: "data-availability-sampling-boundary",
         sectionId: "two-dimensional",
         intuition:
-          "창고 모든 상자를 열지 않고 무작위 상자를 골라 빈칸을 찾되, 상자 라벨 진위와 표본 추출 공정성도 함께 확인합니다.",
+          "창고의 상자를 전부 열지 않고 무작위로 몇 개만 골라 빈 상자가 있는지 알아본다. 상자에 붙은 표지가 맞는지, 상자를 고르게 뽑았는지도 확인해야 한다.",
         workedExample:
-          "Half withheld toy model에서 10 independent samples의 detection은 1-0.5^10≈99.902%입니다.",
+          "절반의 칸을 받을 수 없다고 가정하면 서로 독립인 표본 10개에서 한 번 이상 빈칸을 찾을 확률은 1-0.5^10≈99.902%다.",
         boundary:
-          "이 숫자는 peer eclipse·correlated request·예측 가능한 index·invalid encoding·protocol threshold를 자동 포함하지 않습니다.",
+          "이 계산에는 통신 경로의 고립, 서로 연관된 요청, 미리 알 수 있는 위치, 잘못된 부호화, 규약별 복원 기준이 들어 있지 않다.",
       },
       {
         id: "erasure-code-family-selection",
         sectionId: "comparison",
         intuition:
-          "정해진 수의 열쇠로 여는 금고, 필요할 만큼 계속 만드는 열쇠, 큰 sparse 자물쇠는 같은 속도표 한 줄로 고르지 않습니다.",
+          "같은 책을 보관할 때는 되찾을 수 있는 최소 쪽수를, 여러 사람에게 보낼 때는 사람마다 빠진 쪽수를 신경 쓰게 된다. 큰 묶음을 한 번에 처리할 수도 있다. 속도만 비교해서는 알맞은 방식을 고르기 어렵다.",
         workedExample:
-          "고정 storage threshold는 RS, receiver별 loss가 유동적인 broadcast는 RaptorQ, 큰 profile의 iterative sparse decode는 LDPC 후보로 둡니다.",
+          "저장할 때 복원 기준을 정하려면 RS를, 수신자마다 손실이 다른 방송에는 RaptorQ를 검토한다. 큰 묶음을 희소 그래프로 반복해서 복원할 때는 LDPC를 고려한다.",
         boundary:
-          "Family 이름만으로 성능·실패율·hardware cost를 확정하지 않고 concrete profile을 측정합니다.",
+          "방식의 이름만으로 처리 속도나 실패율, 장비 비용을 알 수 없다. 실제 설정을 고정해 측정한다.",
       },
       {
         id: "erasure-code-release-gate",
         sectionId: "comparison",
         intuition:
-          "경주 전에 모든 후보가 같은 망가진 퍼즐을 정확히 복원하거나 같은 이유로 거절하는지 확인합니다.",
+          "경주를 시작하기 전에 모든 후보가 같은 퍼즐을 정확히 맞추는지, 맞출 수 없다면 같은 이유로 실패를 알리는지 확인한다.",
         workedExample:
-          "같은 600 MiB fixture에 4 erasures·2 corruptions·burst·wrong index·timeout·crash를 넣고 byte equality와 typed outcome 뒤 p95를 비교합니다.",
+          "같은 600 MiB 파일에 빈칸 4개, 손상 2개, 연속 손실, 잘못된 번호, 시간 초과, 비정상 종료를 각각 재현한다. 복원한 바이트와 결과 유형이 맞는지 확인한 뒤 p95를 비교한다.",
         boundary:
-          "평균 throughput이나 sample 성공만으로 corruption safety·restart safety·production 채택을 결정하지 않습니다.",
+          "평균 처리량이나 표본의 성공 여부만 보고 배포를 결정할 수 없다. 손상된 자료를 구별하는지, 중단 후 재시작해도 올바른 결과를 얻는지 따로 확인한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 contract",
-        relation: "Object·symbol·profile identity를 고정합니다.",
+        relation: "어떤 파일의 몇 번째 조각인지, 어떤 부호화 설정을 썼는지 정한다.",
         concepts: [
           "erasure-code-symbol-recovery-contract",
           "erasure-code-rate-overhead",
@@ -122278,7 +122278,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 code",
-        relation: "Evaluation과 distance budget으로 RS를 이해합니다.",
+        relation: "평가값으로 리드·솔로몬 부호를 만들고 최소 거리로 복원 범위를 구한다.",
         concepts: [
           "reed-solomon-evaluation-code",
           "reed-solomon-distance-budget",
@@ -122286,7 +122286,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 extend",
-        relation: "2D extension과 sampling evidence를 분리합니다.",
+        relation: "2차원으로 자료를 늘리는 과정과 표본으로 확인할 수 있는 범위를 나눈다.",
         concepts: [
           "two-dimensional-erasure-extension",
           "data-availability-sampling-boundary",
@@ -122294,12 +122294,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 choose",
-        relation: "Channel·guarantee·decoder 비용으로 family를 선택합니다.",
+        relation: "전송 환경과 복원 보장, 복원 프로그램의 비용을 비교해 방식을 고른다.",
         concepts: ["erasure-code-family-selection"],
       },
       {
         label: "05 release",
-        relation: "Failure parity 뒤 성능을 비교합니다.",
+        relation: "후보들이 실패를 같은 유형으로 구분하는지 확인한 뒤 성능을 비교한다.",
         concepts: ["erasure-code-release-gate"],
       },
     ],
@@ -122307,16 +122307,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "600 MiB 파일을 (10,6) systematic code로 저장할 때 source·repair·symbol size·총 저장량을 적으세요.",
+          "600 MiB 파일을 (10,6) 체계적 부호로 저장한다. 원본 조각과 복구 조각은 각각 몇 개이고, 한 조각의 크기와 전체 저장량은 얼마인가?",
         answerChecklist: [
-          "6 source",
-          "4 repair",
-          "100 MiB each",
-          "1000 MiB total",
-          "systematic source visible",
-          "object digest",
-          "index",
-          "profile version",
+          "원본 조각은 6개다.",
+          "복구 조각은 4개다.",
+          "한 조각은 100 MiB다.",
+          "총 1,000 MiB를 저장한다.",
+          "체계적 부호에서는 원본 조각도 그대로 저장한다.",
+          "파일 전체의 원본 해시값을 기록한다.",
+          "각 조각의 번호를 기록한다.",
+          "부호화 설정의 버전을 기록한다.",
         ],
         requiredConcepts: ["erasure-code-symbol-recovery-contract"],
         sectionId: "overview",
@@ -122324,15 +122324,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "(10,6)의 code rate·repair fraction·extra overhead·최대 erasure를 계산하고 분모를 설명하세요.",
+          "(10,6)에서 부호율과 전체 중 복구 조각의 비율, 원본 대비 추가 저장 비율을 계산한다. 각 분모는 무엇이며 위치를 아는 손실은 최대 몇 개인가?",
         answerChecklist: [
-          "k/n=.6",
-          "repair/total=.4",
-          "(n-k)/k=.667",
-          "4 erasures",
-          "same symbol size",
-          "MDS",
-          "not error budget",
+          "부호율은 k/n=0.6이다.",
+          "복구 조각이 전체에서 차지하는 비율은 4/10=0.4다.",
+          "원본 대비 추가 저장 비율은 (n-k)/k=4/6≈0.667이다.",
+          "위치를 아는 소실은 최대 4개까지 복원한다.",
+          "모든 조각의 크기가 같다고 가정한다.",
+          "MDS 성질을 갖는 부호를 쓴다.",
+          "위치를 모르는 오류의 허용 개수는 별도로 따진다.",
         ],
         requiredConcepts: ["erasure-code-rate-overhead"],
         sectionId: "overview",
@@ -122340,15 +122340,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GF(7)의 p(x)=2+3x를 x=0,1,2,3에서 평가하고 (1,5),(3,4)로 복원하세요.",
+          "GF(7)에서 p(x)=2+3x에 x=0,1,2,3을 대입하면 무엇이 나오는가? (1,5)와 (3,4)로 원래 식을 복원해 보자.",
         answerChecklist: [
-          "2,5,1,4",
-          "mod 7",
-          "inverse of 2 is 4",
-          "slope 3",
-          "intercept 2",
-          "distinct x",
-          "degree 1",
+          "평가값은 차례로 2,5,1,4다.",
+          "7로 나눈 나머지로 계산한다.",
+          "2의 역원은 4다.",
+          "기울기는 3이다.",
+          "절편은 2다.",
+          "남은 두 점의 x값이 서로 다르다.",
+          "다항식의 차수는 1이다.",
         ],
         requiredConcepts: ["reed-solomon-evaluation-code"],
         sectionId: "reed-solomon",
@@ -122356,15 +122356,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Erasure와 error를 위치 지식·복구 비용·integrity check로 구분하세요.",
+          "소실과 오류는 손상 위치를 아는지에 따라 어떻게 나뉘는가? 각각 몇 칸으로 세는지, 무결성 검사가 왜 필요한지 설명해 보자.",
         answerChecklist: [
-          "erasure position known",
-          "error position unknown",
-          "one budget",
-          "two budget",
-          "checksum/commitment",
-          "corruption to erasure",
-          "typed decoder outcome",
+          "소실은 빈 위치를 안다.",
+          "오류는 틀린 위치를 모른다.",
+          "소실 하나는 한 칸으로 센다.",
+          "오류 하나는 두 칸으로 센다.",
+          "검사합이나 커밋먼트로 각 조각을 확인한다.",
+          "손상 위치를 확인하면 그 조각을 빼고 소실로 처리할 수 있다.",
+          "복호기는 결과를 누락과 손상 등으로 구분해 기록한다.",
         ],
         requiredConcepts: ["reed-solomon-distance-budget"],
         sectionId: "reed-solomon",
@@ -122372,15 +122372,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "k=4의 2D extension에서 source·extended 크기·cell 수·rate·extra overhead를 계산하세요.",
+          "k=4인 2차원 확장에서 원본과 확장한 표의 크기, 칸 수, 부호율, 원본 대비 추가 저장 비율은 얼마인가?",
         answerChecklist: [
-          "4x4",
-          "16 source",
-          "8x8",
-          "64 total",
-          "rate 1/4",
-          "extra 3x",
-          "row then column",
+          "원본 격자는 4×4다.",
+          "원본은 16칸이다.",
+          "확장한 격자는 8×8이다.",
+          "총 64칸을 저장한다.",
+          "부호율은 1/4이다.",
+          "추가 저장량은 원본의 3배다.",
+          "행을 늘린 뒤 열을 늘린다.",
         ],
         requiredConcepts: ["two-dimensional-erasure-extension"],
         sectionId: "two-dimensional",
@@ -122388,16 +122388,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "β=1/2가 숨겨진 toy model에서 independent sample 10개의 detection probability를 계산하고 전제를 적으세요.",
+          "받을 수 없는 칸의 비율이 β=1/2인 예시에서 독립인 표본 10개로 한 번 이상 빈칸을 찾을 확률과 계산의 전제는 무엇인가?",
         answerChecklist: [
-          "1-(1-beta)^s",
-          "1-0.5^10",
-          "1023/1024",
-          "99.902%",
-          "uniform",
-          "independent",
-          "unpredictable",
-          "not universal guarantee",
+          "적어도 한 번 발견할 확률은 1-(1-β)^s다.",
+          "β=1/2, s=10을 넣으면 1-0.5^10이다.",
+          "분수로는 1023/1024다.",
+          "백분율로 약 99.902%다.",
+          "각 칸을 고를 확률이 같다.",
+          "표본을 서로 독립적으로 뽑는다.",
+          "응답자가 요청할 칸을 미리 알 수 없어야 한다.",
+          "이 가정에서 구한 값으로 모든 경우의 가용성을 보장할 수는 없다.",
         ],
         requiredConcepts: ["data-availability-sampling-boundary"],
         sectionId: "two-dimensional",
@@ -122405,16 +122405,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "서로 다른 k개 평가점이 degree k-1 이하 polynomial을 하나로 정한다는 proof idea를 root bound로 설명하세요.",
+          "서로 다른 k개 위치의 값으로 차수 k-1 이하 다항식 하나가 정해지는 이유를 근의 개수로 설명해 보자.",
         answerChecklist: [
-          "assume two polynomials",
-          "difference degree <=k-1",
-          "k distinct roots",
-          "root-degree contradiction",
-          "zero polynomial",
-          "unique interpolation",
-          "field",
-          "distinct points",
+          "주어진 점을 모두 지나는 다항식 두 개가 있다고 가정한다.",
+          "두 식을 뺀 다항식의 차수는 k-1 이하다.",
+          "두 식을 뺀 값이 서로 다른 k개 점에서 0이다.",
+          "0이 아닌 다항식은 차수보다 많은 근을 가질 수 없다.",
+          "따라서 두 식의 차이는 영다항식이다.",
+          "두 식은 같으므로 보간한 다항식은 하나로 정해진다.",
+          "유한체에서 계산한다.",
+          "평가점은 서로 달라야 한다.",
         ],
         requiredConcepts: ["reed-solomon-evaluation-code"],
         sectionId: "reed-solomon",
@@ -122422,15 +122422,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "(10,6)에서 (e=1,s=2)와 (e=2,s=1)의 unique-decoding 가능성을 distance budget으로 판정하세요.",
+          "(10,6)에서 (e=1,s=2)와 (e=2,s=1) 중 복원 결과가 하나로 정해진다고 보장할 수 있는 경우는 어느 쪽인가? 최소 거리와 비교해 보자.",
         answerChecklist: [
-          "d=5",
-          "2e+s<d",
-          "case one 4<5 pass",
-          "case two 5<5 false",
-          "unknown error costs two",
-          "boundary not authentication",
-          "typed reject",
+          "최소 거리는 d=5다.",
+          "복원이 보장되는 조건은 2e+s<d다.",
+          "첫째 경우는 4<5이므로 조건을 충족한다.",
+          "둘째 경우는 5<5가 성립하지 않아 복원을 보장할 수 없다.",
+          "위치를 모르는 오류는 한 개를 두 칸으로 센다.",
+          "조건을 만족해도 출처 인증은 별도로 해야 한다.",
+          "복원할 수 없는 경우에는 거부 사유를 구분해 기록한다.",
         ],
         requiredConcepts: ["reed-solomon-distance-budget"],
         sectionId: "reed-solomon",
@@ -122438,18 +122438,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "DAS sample이 모두 성공했어도 availability 결론을 보류해야 하는 adversarial 조건을 설계하세요.",
+          "DAS 표본을 모두 받았다. 요청이 한 경로에 몰렸다면 왜 전체 자료의 가용성을 판단하기 어려운가? 추가로 어떤 기록이 필요한가?",
         answerChecklist: [
-          "commitment authenticity",
-          "encoding correctness",
-          "availability separate",
-          "predictable index",
-          "eclipse/correlated peers",
-          "withheld fraction",
-          "reconstruction threshold",
-          "timeout",
-          "peer diversity",
-          "receipt",
+          "받은 칸의 값이 커밋먼트와 일치하는지 확인한다.",
+          "자료가 규칙에 맞게 부호화됐는지 확인한다.",
+          "전체 자료의 실제 가용성은 따로 판단한다.",
+          "어떤 칸을 요청할지 미리 알 수 있었다면 표본 검사의 전제가 맞지 않는다.",
+          "연결이 고립됐거나 여러 노드의 장애가 서로 연관됐는지 살핀다.",
+          "응답받을 수 없는 칸의 비율을 확인한다.",
+          "복원에 필요한 조각 수를 확인한다.",
+          "요청별 시간 초과를 기록한다.",
+          "서로 다른 노드에서 응답을 받았는지 살핀다.",
+          "어떤 조각을 받았는지 수신 기록을 남긴다.",
         ],
         requiredConcepts: [
           "data-availability-sampling-boundary",
@@ -122460,18 +122460,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "RS·RaptorQ·LDPC 후보를 같은 600 MiB fixture로 비교하고 production release gate를 작성하세요.",
+          "RS, RaptorQ, LDPC를 같은 600 MiB 파일로 비교한다. 배포하기 전에 어떤 결과를 확인해야 하는가?",
         answerChecklist: [
-          "fixed profile/version",
-          "loss/corruption matrix",
-          "wrong index/duplicate",
-          "timeout/crash",
-          "byte equality",
-          "typed failure parity",
-          "encode/decode p95",
-          "peak memory",
-          "repair bandwidth",
-          "canary/rollback",
+          "부호화 설정과 버전을 정한다.",
+          "소실과 손상 개수를 달리한 경우를 표로 정리한다.",
+          "번호가 틀리거나 중복된 조각을 구분한다.",
+          "시간 초과와 비정상 종료 뒤의 동작을 확인한다.",
+          "복원한 파일을 원본과 바이트 단위로 비교한다.",
+          "실패 유형을 같은 기준으로 구별하는지 확인한다.",
+          "부호화와 복호화에 걸린 시간의 95백분위수(p95)를 비교한다.",
+          "최대 메모리 사용량을 기록한다.",
+          "복구에 필요한 대역폭을 비교한다.",
+          "소규모 시험 배포와 이전 버전으로 되돌리는 절차를 준비한다.",
         ],
         requiredConcepts: [
           "erasure-code-family-selection",
@@ -122484,60 +122484,60 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "RFC 5510 · Reed-Solomon FEC",
         href: "https://www.rfc-editor.org/rfc/rfc5510.html",
-        problem: "Packet erasure channel의 RS profile을 상호운용해야 합니다.",
+        problem: "패킷이 유실되는 통신로에서 송신자와 수신자는 같은 리드·솔로몬 설정을 해석할 수 있어야 한다.",
         contribution:
-          "GF(2^m) systematic RS·symbol identity·MDS recovery를 규정합니다.",
-        assumptions: "RFC field·block·symbol profile을 고정합니다.",
-        evidenceScope: "해당 packet FEC와 일반 MDS 직관입니다.",
-        notClaim: "모든 RS field·성능·blockchain 구현을 고정하지 않습니다.",
+          "GF(2^m)에서 원본이 그대로 남는 체계적 RS 부호와 조각 식별법, MDS 복원 규칙을 정한다.",
+        assumptions: "RFC가 정한 유한체와 블록 구성, 조각의 크기와 번호 규칙을 따른다.",
+        evidenceScope: "해당 패킷의 순방향 오류 정정 방식과 MDS의 기본 복원 원리를 설명한다.",
+        notClaim: "모든 RS 구현의 유한체나 성능, 블록체인에서의 사용법을 정하지는 않는다.",
         sectionId: "paper-rfc5510-reed-solomon",
       },
       {
         title: "Fraud and Data Availability Proofs",
         href: "https://arxiv.org/abs/1809.09044",
         problem:
-          "Light client가 withholding과 invalid encoding을 탐지해야 합니다.",
+          "블록 전체를 받지 않는 경량 클라이언트는 자료가 오지 않는 경우와 부호화가 잘못된 경우를 구분해야 한다.",
         contribution:
-          "2D erasure-coded Merkle tree·sampling·fraud proof를 결합합니다.",
+          "2차원 소실 부호를 적용한 머클 트리에 표본 검사와 잘못된 기록의 증명을 결합한다.",
         assumptions:
-          "Commitment·sampling·honest rebroadcast·threshold가 필요합니다.",
-        evidenceScope: "논문의 2D DAS construction입니다.",
+          "자료의 커밋먼트와 표본 추출 규칙, 받은 자료의 정상적인 재전파와 규약별 복원 기준이 필요하다.",
+        evidenceScope: "논문에서 제안한 2차원 자료 가용성 표본 검사의 구성을 설명한다.",
         notClaim:
-          "모든 current DA protocol이 같은 2D layout을 쓴다는 뜻이 아닙니다.",
+          "현재의 자료 가용성 규약이 모두 같은 2차원 배치를 쓴다는 뜻은 아니다.",
         sectionId: "paper-fraud-data-availability",
       },
       {
         title: "EIP-7594 · PeerDAS",
         href: "https://eips.ethereum.org/EIPS/eip-7594",
-        problem: "Ethereum node가 전체 blob을 받지 않고 DA를 확인해야 합니다.",
+        problem: "이더리움 노드는 블롭 전체를 내려받지 않고도 자료를 구할 수 있는지 확인해야 한다.",
         contribution:
-          "1D row extension·cell proof·column custody·sampling을 정의합니다.",
-        assumptions: "EIP-4844와 target consensus parameters를 고정합니다.",
-        evidenceScope: "PeerDAS protocol입니다.",
+          "행별 1차원 확장과 칸 단위 증명, 열 단위 보관과 표본 요청 규칙을 정한다.",
+        assumptions: "EIP-4844와 적용할 합의 명세의 매개변수를 고정한다.",
+        evidenceScope: "이 근거가 설명하는 범위는 이더리움 PeerDAS 규약이다.",
         notClaim:
-          "Celestia식 2D square나 단일-client toy bound와 같지 않습니다.",
+          "셀레스티아의 2차원 표나 한 클라이언트의 단순 표본 확률과 구분해야 한다.",
         sectionId: "paper-eip7594-peerdas",
       },
       {
         title: "RFC 6330 · RaptorQ FEC",
         href: "https://www.rfc-editor.org/rfc/rfc6330.html",
-        problem: "Receiver별 loss가 다른 object delivery를 복원해야 합니다.",
+        problem: "수신자마다 다른 조각이 빠지더라도 보낸 파일을 되찾아야 한다.",
         contribution:
-          "Rateless source·repair symbol과 decoder 요구를 규정합니다.",
-        assumptions: "RFC profile과 충분한 symbol set을 사용합니다.",
-        evidenceScope: "RaptorQ FEC scheme입니다.",
-        notClaim: "정확히 임의 k개인 MDS·integrity 보장을 뜻하지 않습니다.",
+          "복구 조각 수를 미리 고정하지 않는 방식에서 원본과 복구 조각의 식별법, 복원 프로그램의 요건을 정한다.",
+        assumptions: "RFC의 설정을 따르고 복원에 필요한 부호화 조각을 충분히 받는다고 가정한다.",
+        evidenceScope: "이 근거의 적용 범위는 RaptorQ 순방향 오류 정정 방식이다.",
+        notClaim: "임의의 k개만으로 항상 복원할 수 있거나 내용의 무결성이 보장된다는 뜻은 아니다.",
         sectionId: "paper-rfc6330-raptorq",
       },
       {
         title: "RFC 5170 · LDPC Staircase and Triangle FEC",
         href: "https://www.rfc-editor.org/rfc/rfc5170.html",
-        problem: "Large object를 sparse graph FEC로 전달해야 합니다.",
-        contribution: "두 LDPC FEC profile과 packet format을 규정합니다.",
-        assumptions: "RFC matrix·receiver profile을 고정합니다.",
+        problem: "큰 파일을 전송할 때 연결이 드문 그래프로 오류를 정정할 방법이 필요하다.",
+        contribution: "LDPC의 두 가지 오류 정정 설정과 전송할 패킷의 형식을 정한다.",
+        assumptions: "RFC가 정한 행렬 구성과 수신자 쪽의 복원 설정을 고정한다.",
         evidenceScope:
-          "RFC 5170에 정의된 LDPC Staircase·Triangle의 source-block partition, encoding-symbol construction과 compliant decoding 범위입니다.",
-        notClaim: "모든 LDPC나 workload에서 RS보다 빠르다는 뜻이 아닙니다.",
+          "RFC 5170에 정의된 LDPC Staircase와 Triangle의 원본 블록 분할, 부호화 조각 생성과 표준을 따르는 복원 절차를 다룬다.",
+        notClaim: "모든 LDPC 부호가 어떤 작업에서나 RS보다 빠르다는 보장은 없다.",
         sectionId: "paper-rfc5170-ldpc",
       },
     ],
@@ -133762,26 +133762,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/consensus-comparison": {
     entryLevel: true,
     entryNote:
-      "같은 잔액 송금 요청 하나를 classical BFT·DAG-BFT·Nakamoto PoW·sampling 경로에 넣고 각 계열의 완료 evidence까지 추적합니다.",
+      "잔액에서 10을 보내는 같은 요청을 전통적 BFT·DAG-BFT·나카모토 작업 증명·표본 조사 방식에 넣고 각 방식에서 완료를 확인하는 기록까지 따라간다.",
     coreIdea:
-      "합의 계열은 TPS가 아니라 membership·influence·failure/timing model·decision evidence·finality 의미를 먼저 맞추고, 같은 요청·장애의 critical path와 recovery evidence로 비교합니다.",
+      "먼저 누가 참여해 얼마만큼 영향을 미치는지 살핀다. 장애와 지연에 관한 가정, 결정의 근거와 확정의 의미를 맞춘다. 그래야 같은 요청과 장애에서 사용자가 실제로 기다린 경로와 복구 기록, 초당 거래 수(TPS)를 비교할 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "consensus-family-assumption-matrix",
-        role: "Classical/DAG BFT·Nakamoto·sampling 계열을 같은 질문으로 정렬합니다.",
+        role: "전통적 BFT·DAG-BFT·나카모토 방식과 표본 조사 방식에 같은 질문을 던진다.",
       },
       {
         id: "consensus-finality-semantics-boundary",
-        role: "결정적·확률적 finality의 서로 다른 model을 분리합니다.",
+        role: "확정된 기록이 바뀌지 않는다는 보장과 기록이 바뀔 가능성이 줄어드는 경우를 구분한다.",
       },
       {
         id: "consensus-client-latency-decomposition",
-        role: "Client latency를 batch·data·round·execution·finality·queue로 나눕니다.",
+        role: "사용자의 대기 시간을 묶음 준비, 자료 전달, 순서 결정에 필요한 통신, 실행, 확정 확인과 대기열에서 보낸 시간으로 나눈다.",
       },
       {
         id: "consensus-workload-fault-release-gate",
-        role: "동일 workload·fault trace의 채택 기준을 만듭니다.",
+        role: "같은 작업 부하와 장애 기록을 적용했을 때 어떤 조건을 만족해야 채택할 수 있는지 정한다.",
       },
     ],
     conceptExplanations: [
@@ -133789,47 +133789,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "consensus-family-assumption-matrix",
         sectionId: "evidence",
         intuition:
-          "경기 기록을 비교하기 전에 참가 자격과 득점 규칙부터 맞춥니다.",
+          "경기 기록을 비교할 때 먼저 참가 자격과 득점 규칙을 맞추는 것과 같다.",
         workedExample:
-          "Fixed validators의 QC, DAG data·anchor evidence, open hash power의 chainwork, 반복 sample confidence를 membership·evidence 열로 나눕니다.",
+          "고정 명부의 정족수 인증서(QC), DAG의 자료 보관과 기준점 순서에 관한 기록, 누구나 참여해 쌓은 누적 작업량, 반복 표본 조사의 신뢰도를 비교한다. 참가 자격과 결정 근거를 다른 열에 적는다.",
         boundary:
-          "한 계열의 fault ratio·finality 식을 다른 계열에 그대로 적용하지 않습니다.",
+          "한 방식의 장애 허용 비율이나 확정 조건을 다른 방식에 그대로 적용하지 않는다.",
       },
       {
         id: "consensus-finality-semantics-boundary",
         sectionId: "security",
         intuition:
-          "취소 불가 영수증과 시간이 갈수록 취소 가능성이 줄어드는 예약은 다른 보장입니다.",
+          "취소할 수 없는 영수증과 시간이 갈수록 취소 가능성이 줄어드는 예약은 보장하는 내용이 다르다.",
         workedExample:
-          "BFT commit certificate의 conflict prohibition과 PoW 6-confirmation reorg risk를 같은 Boolean으로 쓰지 않습니다.",
+          "BFT의 확정 인증서는 정해진 전제에서 서로 충돌하는 결정을 금지한다. 작업 증명(PoW)에서 6회 확인한 기록에는 체인이 재구성될 가능성이 남는다. 둘을 똑같은 완료 표시 하나로 나타내지 않는다.",
         boundary:
-          "Fault bound 초과, resource majority, sampling independence 위반에서는 정규 보장을 주장하지 않습니다.",
+          "허용한 장애 한도를 넘거나 한쪽에 자원의 과반이 몰리거나 표본의 독립성이 깨지면 원래의 보장을 그대로 적용할 수 없다.",
       },
       {
         id: "consensus-client-latency-decomposition",
         sectionId: "performance",
         intuition:
-          "총 대기 시간을 줄 서기·운송·판정·실행으로 나눠 긴 구간을 찾습니다.",
+          "줄을 서고 물건을 옮기고 판정하고 실행하는 데 각각 얼마나 걸렸는지 나누면 가장 오래 기다린 구간이 보인다.",
         workedExample:
-          "10+120+2×40+30=240ms와 60+50+3×40+10=240ms는 같은 합계지만 병목이 다릅니다.",
+          "후보 A는 10+120+2×40+30=240ms, 후보 B는 60+50+3×40+10=240ms가 걸린다. 합계는 같지만 A에서는 자료 전달이, B에서는 순서 결정이 가장 오래 걸린다.",
         boundary:
-          "병렬 구간을 중복 합산하거나 theoretical GST bound를 실제 p99로 부르지 않습니다.",
+          "동시에 진행한 시간을 두 번 더하지 않는다. 네트워크 안정화 시점(GST)에 관한 이론적 한계를 실제로 관측한 p99로 해석하지 않는다.",
       },
       {
         id: "consensus-workload-fault-release-gate",
         sectionId: "use-cases",
         intuition:
-          "같은 코스에 같은 장애물을 놓고 모순 0을 통과한 후보만 속도를 잽니다.",
+          "같은 코스에 같은 장애물을 놓고 충돌하는 결정이 0건인 후보만 속도를 잰다.",
         workedExample:
-          "동일 genesis·arrival·partition에서 conflict=0과 state parity 뒤 committed bytes/s·p99·recovery를 비교합니다.",
+          "같은 초기 기록과 요청 도착 순서, 통신 단절 조건을 적용한다. 충돌하는 결정이 0건이고 상태가 같을 때 초당 확정한 유효 바이트 수, p99와 복구 시간을 비교한다.",
         boundary:
-          "정상 TPS가 safety failure를 상쇄하거나 한 benchmark가 모든 workload 우위를 증명하지 않습니다.",
+          "정상 상태의 TPS가 높아도 안전성 실패를 상쇄할 수는 없다. 한 번의 성능 시험으로 모든 작업에서 우세하다고 주장할 수도 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 요청",
-        relation: "같은 송금 요청을 네 계열의 완료 evidence까지 추적합니다.",
+        relation: "같은 송금 요청이 네 방식에서 어떤 완료 기록을 남기는지 따라간다.",
         concepts: [
           "distributed-process-message-execution",
           "consensus-safety-liveness",
@@ -133838,22 +133838,22 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 증거",
-        relation: "계열별 membership과 evidence를 맞춥니다.",
+        relation: "각 방식의 참가 자격과 결정 근거를 확인한다.",
         concepts: ["consensus-family-assumption-matrix"],
       },
       {
         label: "02 장애",
-        relation: "Partition과 finality semantics를 구분합니다.",
+        relation: "통신이 끊겼을 때의 동작과 확정의 의미를 구분한다.",
         concepts: ["consensus-finality-semantics-boundary"],
       },
       {
         label: "03 대기",
-        relation: "Client critical path를 분해합니다.",
+        relation: "사용자가 실제로 기다린 경로를 구간별로 나눈다.",
         concepts: ["consensus-client-latency-decomposition"],
       },
       {
         label: "04 선택",
-        relation: "동일 workload·fault trace에서 채택 조건을 검증합니다.",
+        relation: "같은 부하와 장애 기록에서 채택 조건을 충족하는지 확인한다.",
         concepts: ["consensus-workload-fault-release-gate"],
       },
     ],
@@ -133861,13 +133861,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Safety와 liveness가 partition 중 각각 묻는 질문을 예로 구분하세요.",
+          "통신이 끊겨 진행이 멈춘 예에서 안전성과 진행성은 각각 무엇을 확인할까?",
         answerChecklist: [
-          "no conflicting decision",
-          "eventual progress",
-          "halt allowed",
-          "timing/fault assumptions",
-          "average latency insufficient",
+          "안전성을 보려면 서로 충돌하는 결정이 없는지 확인한다.",
+          "진행성을 보려면 조건이 갖춰진 뒤 결국 새 결정을 내리는지 확인한다.",
+          "정족수가 모이지 않아 멈추더라도 서로 충돌하는 결정이 생긴 것은 아닐 수 있다.",
+          "장애와 통신 지연에 관한 전제를 함께 적는다.",
+          "평균 지연 시간만으로 두 성질을 판단할 수 없다.",
         ],
         requiredConcepts: ["consensus-safety-liveness"],
         sectionId: "overview",
@@ -133875,13 +133875,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Classical BFT·DAG-BFT·Nakamoto·sampling 계열의 membership과 decision evidence를 채우세요.",
+          "전통적 BFT·DAG-BFT·나카모토 방식과 표본 조사 방식에서 누가 참여하고 어떤 기록으로 결정을 확인할까?",
         answerChecklist: [
-          "fixed validators/QC",
-          "DAG data and anchor evidence",
-          "open work/chainwork",
-          "sample preference/confidence",
-          "not same model",
+          "전통적 BFT는 고정된 검증자 명부의 표로 정족수 인증서(QC)를 만든다.",
+          "DAG-BFT는 자료를 보관한 기록과 기준점의 순서를 정한 기록을 구분한다.",
+          "나카모토 방식은 누구나 참여할 수 있고 누적 작업량을 비교한다.",
+          "표본 조사 방식은 반복한 응답에서 선호와 신뢰도를 확인한다.",
+          "참가 자격과 무엇을 근거로 삼는지가 달라 같은 모형으로 볼 수 없다.",
         ],
         requiredConcepts: ["consensus-family-assumption-matrix"],
         sectionId: "evidence",
@@ -133889,13 +133889,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "결정적 BFT finality와 Nakamoto confirmation을 전제·failure 관점에서 구분하세요.",
+          "BFT에서 결정을 확정하는 방식과 나카모토 방식에서 확인 횟수를 세는 방식은 전제와 실패 조건이 어떻게 다를까?",
         answerChecklist: [
-          "fault bound",
-          "certificate/lock",
-          "confirmation depth",
-          "reorg probability",
-          "resource/network assumptions",
+          "BFT는 허용하는 장애의 한도를 전제로 한다.",
+          "인증서와 검증자가 지키는 잠금 규칙을 확인한다.",
+          "나카모토 방식은 거래가 들어간 뒤의 확인 깊이를 본다.",
+          "확인한 기록도 체인 재구성으로 바뀔 가능성이 있다.",
+          "자원 분포와 네트워크에 관한 가정을 함께 확인한다.",
         ],
         requiredConcepts: ["consensus-finality-semantics-boundary"],
         sectionId: "security",
@@ -133903,13 +133903,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "DAG certificate가 finality·data availability·execution 중 무엇을 보장하지 않는지 설명하세요.",
+          "DAG의 자료 보관 인증서로 자료를 구할 수 있는지, 순서가 확정됐는지, 실행이 끝났는지 중 어디까지 확인할 수 있을까?",
         answerChecklist: [
-          "data evidence",
-          "ordering separate",
-          "application validity separate",
-          "fetch/retention",
-          "execution receipt",
+          "자료 보관 인증서는 해당 자료를 여러 노드가 보관했다는 근거다.",
+          "순서가 확정됐는지는 따로 확인한다.",
+          "애플리케이션이 거래를 유효하다고 판정했는지도 따로 확인한다.",
+          "자료를 가져올 수 있는지와 얼마나 보관할지 확인한다.",
+          "실행 결과는 실행 영수증을 본다.",
         ],
         requiredConcepts: ["consensus-family-assumption-matrix"],
         sectionId: "evidence",
@@ -133917,13 +133917,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "10+120+2×40+30과 60+50+3×40+10 latency를 계산하고 병목을 찾으세요.",
+          "10+120+2×40+30과 60+50+3×40+10의 대기 시간은 각각 몇 ms이고, 어디가 가장 오래 걸릴까?",
         answerChecklist: [
-          "240ms both",
-          "first data",
-          "second batch/round",
-          "critical path",
-          "same measurement conditions",
+          "두 후보의 대기 시간은 각각 240ms다.",
+          "첫 후보에서는 자료 전달이 가장 오래 걸린다.",
+          "두 번째 후보에서는 묶음 대기와 순서 결정 단계가 길다.",
+          "동시에 진행한 구간은 실제로 기다린 시간만 센다.",
+          "두 후보를 같은 조건에서 측정했는지 확인한다.",
         ],
         requiredConcepts: ["consensus-client-latency-decomposition"],
         sectionId: "performance",
@@ -133931,13 +133931,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Throughput 비교에 transaction bytes·batch·offered load·client 위치가 필요한 이유를 설명하세요.",
+          "처리량을 비교할 때 거래 크기, 한 번에 묶는 양, 들어오는 부하와 사용자의 위치를 맞춰야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "useful bytes/s",
-          "batch amortization",
-          "saturation",
-          "WAN path",
-          "no cross-paper ratio",
+          "초당 확정한 유효 바이트 수를 비교한다.",
+          "한 번에 묶는 거래 수에 따라 한 거래가 나눠 부담하는 비용이 달라진다.",
+          "들어오는 부하가 처리 한도에 이르렀는지 확인한다.",
+          "사용자 위치에 따라 광역 네트워크에서 지나는 경로가 다르다.",
+          "서로 다른 논문의 최고값으로 처리량이 몇 배라고 결론 내리지 않는다.",
         ],
         requiredConcepts: ["consensus-client-latency-decomposition"],
         sectionId: "performance",
@@ -133945,14 +133945,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "BFT QC finality와 sampling error를 같은 99.9% 숫자로 비교한 표의 오류를 고치세요.",
+          "BFT 정족수 인증서의 확정 조건과 표본 조사의 오류를 모두 99.9%라고 표시한 표는 어떻게 고쳐야 할까?",
         answerChecklist: [
-          "different events",
-          "different assumptions",
-          "fault bound",
-          "sample independence",
-          "separate evidence columns",
-          "not calibrated equivalent",
+          "두 값이 나타내는 사건이 다르다.",
+          "각각 어떤 조건에서 성립하는지 구분한다.",
+          "BFT에서는 장애 허용 한도를 확인한다.",
+          "표본 조사에서는 표본이 서로 독립이라는 가정을 살핀다.",
+          "근거를 두 열로 나눠 적는다.",
+          "같은 백분율을 써도 같은 수준의 보장이라고 볼 수 없다.",
         ],
         requiredConcepts: ["consensus-finality-semantics-boundary"],
         sectionId: "security",
@@ -133960,14 +133960,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Payload 1KiB와 16KiB에서 message count가 같아도 비용이 달라지는 benchmark를 설계하세요.",
+          "메시지 수가 같을 때 전송할 자료가 1KiB인 경우와 16KiB인 경우의 비용을 어떻게 비교할까?",
         answerChecklist: [
-          "fixed validators/regions",
-          "payload bytes",
-          "batch",
-          "per-node ingress/egress",
-          "crypto CPU",
-          "latency/throughput curves",
+          "검증자 수와 지역을 고정한다.",
+          "전송할 자료의 바이트 수만 바꿔 본다.",
+          "묶음 크기와 정책을 기록한다.",
+          "노드마다 받은 바이트와 보낸 바이트를 따로 잰다.",
+          "서명과 해시 처리에 쓴 CPU 시간을 확인한다.",
+          "부하에 따라 지연 시간과 처리량이 어떻게 바뀌는지 비교한다.",
         ],
         requiredConcepts: [
           "consensus-client-latency-decomposition",
@@ -133978,14 +133978,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Minority/majority partition과 GST recovery trace에서 safety·liveness 결과를 판정하세요.",
+          "소수와 다수로 나뉜 네트워크가 안정화 시점(GST) 뒤 복구되는 기록에서 안전성과 진행성을 어떻게 판정할까?",
         answerChecklist: [
-          "partition schedule",
-          "conflict zero",
-          "which side can quorum",
-          "halt boundary",
-          "GST marker",
-          "recovery p99",
+          "통신이 끊긴 시점과 이어진 시점을 기록한다.",
+          "서로 충돌하는 결정이 0건인지 확인한다.",
+          "어느 쪽이 정족수를 채울 수 있는지 본다.",
+          "언제부터 결정을 내리지 못했는지 확인한다.",
+          "통신이 안정된 시점인 GST를 표시한다.",
+          "복구 구간에서 가장 오래 기다린 요청들을 보려면 p99를 확인한다.",
         ],
         requiredConcepts: [
           "consensus-workload-fault-release-gate",
@@ -133996,15 +133996,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Permissioned 결제와 open ledger 두 제품의 hard constraints·candidate·rollback gate를 작성하세요.",
+          "허가받은 참가자만 쓰는 결제 서비스와 누구나 참여하는 원장에서 반드시 지킬 조건, 검토할 후보와 이전 설정으로 되돌릴 조건은 각각 무엇일까?",
         answerChecklist: [
-          "membership/Sybil model",
-          "finality requirement",
-          "fault cost",
-          "same workload",
-          "conflict hard gate",
-          "resource/recovery metrics",
-          "rollback",
+          "참가 자격과 여러 신원을 통한 영향력을 제한하는 기준을 기록한다.",
+          "외부에 약속할 확정 조건을 정한다.",
+          "장애로 정지하거나 결정이 충돌할 때의 비용을 구분한다.",
+          "같은 작업 부하로 후보를 비교한다.",
+          "결정이 하나라도 충돌하면 채택하지 않는다.",
+          "자원 사용량과 복구 지표를 확인한다.",
+          "어느 조건에서 이전 설정으로 되돌릴지 정한다.",
         ],
         requiredConcepts: [
           "consensus-family-assumption-matrix",
@@ -134017,11 +134017,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Consensus in the Presence of Partial Synchrony",
         href: "https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf",
-        problem: "Synchrony와 asynchrony 사이 consensus 조건",
-        contribution: "Unknown bound·GST model과 resilience 결과",
-        assumptions: "논문의 process·authentication·fault timing model",
-        evidenceScope: "Partial-synchrony 이론 조건",
-        notClaim: "실제 Internet GST나 timeout 값을 제공하지 않음",
+        problem: "통신이 완전히 동기식인 경우와 완전히 비동기식인 경우 사이에서 합의가 가능한 조건을 찾는다.",
+        contribution: "지연 상한을 모르는 경우와 안정화 시점(GST)을 모르는 경우를 나누고 견딜 수 있는 장애의 범위를 밝힌다.",
+        assumptions: "논문에서 정한 프로세스·인증 방식과 장애 발생 시점에 관한 모형을 따른다.",
+        evidenceScope: "부분 동기성에 관한 이론적 조건만 다룬다.",
+        notClaim: "실제 인터넷의 안정화 시점(GST)이나 응답을 기다릴 제한 시간은 제시하지 않는다.",
         sectionId: "paper-dls-comparison",
       },
       {
@@ -134051,12 +134051,12 @@ export const ARTICLE_LEARNING: Readonly<
         title:
           "Narwhal and Tusk: A DAG-based Mempool and Efficient BFT Consensus · arXiv v4",
         href: "https://arxiv.org/abs/2105.11827v4",
-        problem: "Reliable transaction dissemination과 ordering 병목 분리",
+        problem: "거래를 안정적으로 전달하는 과정과 순서를 정하는 과정에서 각각 발생하는 병목을 구분한다.",
         contribution:
-          "Causal data certificate, Narwhal-HotStuff와 Tusk composition",
-        assumptions: "논문의 authenticated membership·worker·payload·WAN setup",
-        evidenceScope: "Narwhal/Tusk protocol과 고정 evaluation",
-        notClaim: "보고 TPS가 다른 hardware·transaction·protocol의 상한이 아님",
+          "인과관계를 담은 자료 보관 인증서와 Narwhal을 HotStuff 또는 Tusk에 연결하는 구성을 제시한다.",
+        assumptions: "논문에서 정한 참가자 확인 방식, 작업 노드 배치, 전송할 자료와 광역 네트워크(WAN) 설정을 따른다.",
+        evidenceScope: "근거는 논문에서 설명한 Narwhal과 Tusk의 절차와 고정한 평가 조건에 한정한다.",
+        notClaim: "논문에서 보고한 TPS가 다른 장비·거래·프로토콜에서 낼 수 있는 최대 처리량을 뜻하지는 않는다.",
         sectionId: "paper-narwhal-comparison",
       },
     ],
@@ -137343,30 +137343,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/cometbft-p2p": {
     entryLevel: true,
     entryNote:
-      "alice→bob 10 transaction이 보내는 node의 channel queue에서 다른 node의 CheckTx에 닿는 경로부터 시작하며 socket·channel·Reactor를 모른다고 가정합니다.",
+      "소켓, 채널과 메시지를 처리하는 Reactor가 낯설다고 가정한다. alice→bob 10이라는 거래가 한 노드의 채널 대기열에서 다른 노드의 CheckTx까지 가는 길을 따라 각 역할을 짚는다.",
     coreIdea:
-      "CometBFT v0.40.0 P2P 경로는 peer identity, local queue, packet 재조립, Reactor dispatch와 CheckTx admission을 서로 다른 상태 전이로 남기며, 어느 단계도 block 포함이나 consensus Commit을 뜻하지 않습니다.",
+      "CometBFT v0.40.0의 P2P 통신에서는 상대 확인, 송신 대기열 접수, 패킷 재조립, Reactor 호출, CheckTx 접수를 따로 기록한다. 어느 기록도 거래의 블록 포함이나 합의 확정(Commit)을 보장하지 않는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cometbft-p2p-layered-receipts",
-        role: "Handshake·enqueue·message 완성·CheckTx 성공의 의미를 구분합니다.",
+        role: "Handshake, 대기열 접수, 메시지 완성, CheckTx가 성공할 때마다 무엇을 알 수 있는지 짚는다.",
       },
       {
         id: "cometbft-mconnection-channel-scheduler",
-        role: "Bounded channel queue, Send·TrySend와 weighted packet 선택을 설명합니다.",
+        role: "채널 대기열이 꽉 찼을 때 Send와 TrySend가 어떻게 다르게 동작하는지 살펴보고 가중치로 다음 패킷을 고른다.",
       },
       {
         id: "cometbft-switch-handshake-owner",
-        role: "Peer identity와 Channel ID별 유일한 Reactor owner를 연결합니다.",
+        role: "상대 노드를 어떻게 식별하는지, 채널 번호마다 어느 Reactor 하나가 메시지를 받는지 확인한다.",
       },
       {
         id: "cometbft-recv-goroutine-dispatch",
-        role: "Packet 재조립부터 같은 recvRoutine의 Reactor.Receive까지 추적합니다.",
+        role: "패킷을 모은 수신 루틴(recvRoutine)이 Reactor.Receive를 호출하기까지 따라간다.",
       },
       {
         id: "cometbft-p2p-checktx-boundary",
-        role: "Protocol 오류와 transaction admission 실패를 구분합니다.",
+        role: "연결 규칙을 어긴 경우와 앱이 거래 접수를 거절한 경우에 무엇이 멈추는지 살핀다.",
       },
     ],
     conceptExplanations: [
@@ -137374,87 +137374,87 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cometbft-p2p-layered-receipts",
         sectionId: "overview",
         intuition:
-          "택배 접수, 배송 완료와 내용물 승인은 서로 다른 영수증입니다.",
+          "택배를 부쳤을 때, 상대가 받았을 때, 내용물을 확인했을 때 남는 기록이 각각 다르다.",
         workedExample:
-          "alice→bob 10은 peer 인증→local queue→PacketMsg→remote Reactor→CheckTx 순서로 이동합니다.",
+          "상대 노드를 인증한 뒤 alice→bob 10을 송신 대기열에 넣는다. 거래는 PacketMsg에 실려 상대의 Reactor에 도착한 뒤 CheckTx로 넘어간다.",
         boundary:
-          "Handshake·Send·Receive·CheckTx 성공을 같은 전송 성공으로 묶지 않으며 Commit은 이 글의 다음 단계입니다.",
+          "Handshake는 상대를 확인한다. Send는 전송을 접수하고 Receive는 메시지를 받는다. 이 세 기록과 CheckTx 결과를 한데 묶지 않는다. 거래가 접수돼도 Commit은 아직 남아 있다.",
         counterexample:
-          "Send=true를 remote CheckTx나 Commit으로 해석하면 queue 뒤 socket·decode·application 거절 구간을 잃습니다.",
+          "Send=true에서 바로 상대의 CheckTx나 Commit까지 추론할 수 없다. 대기열 뒤에도 소켓 전송과 해독이 남고 앱이 거래를 거절할 수도 있다.",
       },
       {
         id: "cometbft-mconnection-channel-scheduler",
         sectionId: "mconnection",
         intuition:
-          "한 연결 안에 용도별 대기줄을 두고 최근에 보낸 양을 weight로 나눠 다음 조각을 고릅니다.",
+          "한 연결에 용도별 대기열을 둔다. 최근에 보낸 양을 각 대기열의 가중치로 나누면 어느 곳의 조각을 먼저 보낼지 정할 수 있다.",
         workedExample:
-          "consensus 2000/10과 mempool 600/5를 비교하면 현재는 120인 mempool channel을 고르고 실제 framing bytes를 누적합니다.",
+          "합의 채널의 2000/10과 거래 채널의 600/5를 비교한다. 이번엔 값이 120으로 더 작은 거래 채널(mempool)을 고른다. 실제로 프레임에 쓴 바이트 수만큼 전송량을 늘린다.",
         boundary:
-          "Send=true는 local queue admission이며 remote acknowledgement나 p99 latency 보장이 아닙니다.",
+          "Send=true가 확인해 주는 범위는 이 노드의 대기열까지다. 상대의 수신 확인이나 지연 시간의 99백분위수(p99)는 보장하지 않는다.",
         counterexample:
-          "Priority가 높다는 이유만으로 언제나 먼저 보내거나 느린 remote Reactor까지 빨라진다고 볼 수 없습니다.",
+          "높은 우선순위만으로는 매번 먼저 보낼 수 없다. 상대의 Reactor가 느리다면 송신 순서를 바꿔도 처리 속도는 그대로다.",
       },
       {
         id: "cometbft-switch-handshake-owner",
         sectionId: "switch",
         intuition:
-          "교환대는 상대 신분을 먼저 확인하고 번호마다 담당자 한 명만 둡니다.",
+          "교환대는 누가 전화를 걸었는지 확인한다. 같은 번호로 온 전화는 정해 둔 한 담당자에게 넘긴다.",
         workedExample:
-          "SecretConnection과 NodeInfo로 peer ID·호환성을 확인하고 Switch가 channel 0x30을 mempool Reactor 하나에 연결합니다.",
+          "SecretConnection과 NodeInfo를 대조해 상대 ID와 호환성을 확인한다. Switch는 0x30 채널을 거래 대기열 담당인 Mempool Reactor 하나에 잇는다.",
         boundary:
-          "인증된 peer라는 사실은 transaction이 유효하거나 상대가 정직하다는 뜻이 아닙니다.",
+          "상대가 누구인지는 인증할 수 있어도 그 노드가 정직한지, 거래가 유효한지는 알 수 없다.",
         counterexample:
-          "두 Reactor가 같은 channel을 소유하면 같은 bytes의 parser와 실패 책임이 모호해집니다.",
+          "Reactor 둘이 같은 채널을 맡으면 도착한 바이트를 어느 방식으로 읽을지, 오류는 누가 처리할지 모호해진다.",
       },
       {
         id: "cometbft-recv-goroutine-dispatch",
         sectionId: "switch",
         intuition:
-          "상자를 조립한 작업자가 담당 부서의 처리가 끝날 때까지 같은 배송 줄을 읽지 못합니다.",
+          "한 사람이 소포를 조립해 담당자에게 넘긴다. 담당자가 일을 마칠 때까지 이 사람은 같은 줄의 다음 소포를 열 수 없다.",
         workedExample:
-          "Remote recvRoutine이 EOF까지 message를 조립하고 filter·unmarshal·unwrap 뒤 같은 goroutine에서 Reactor.Receive를 호출합니다.",
+          "상대의 recvRoutine은 EOF 표시까지 모아 메시지를 완성한다. 필터를 거쳐 자료를 읽고 겉봉을 벗긴 뒤 같은 고루틴에서 Reactor.Receive를 호출한다.",
         boundary:
-          "한 peer는 한 MConnection 수신 루틴을 공유하므로 느린 Reactor가 그 peer의 다른 channel packet도 늦출 수 있습니다.",
+          "한 상대와 주고받는 채널들은 MConnection의 수신 루틴 하나를 함께 쓴다. 한 Reactor의 처리가 늦어지면 그 상대의 다른 채널도 기다릴 수 있다.",
         counterexample:
-          "Channel마다 독립 수신 worker가 있다고 가정하면 느린 handler의 head-of-line blocking을 놓칩니다.",
+          "채널마다 수신 작업자가 따로 있다고 가정하면 앞선 처리가 뒤의 메시지까지 막는 현상(head-of-line blocking)을 놓친다.",
       },
       {
         id: "cometbft-p2p-checktx-boundary",
         sectionId: "reactor",
         intuition:
-          "봉투 형식이 틀린 것과 내용이 심사에서 탈락한 것은 다른 실패입니다.",
+          "봉투의 규격이 맞지 않을 때는 접수 단계에서, 내용물이 심사를 통과하지 못할 때는 심사 단계에서 멈춘다.",
         workedExample:
-          "Unknown channel·oversize·decode 오류는 connection을 중지하지만 정상 Txs 안의 invalid transaction은 CheckTx admission에서 거절됩니다.",
+          "알 수 없는 채널, 크기 초과, 해독 오류가 생기면 연결을 중지한다. 형식이 올바른 Txs 안의 거래가 잘못됐을 때는 CheckTx에서 해당 거래의 접수를 거절한다.",
         boundary:
-          "CheckTx 통과도 remote node의 local mempool 수용이며 proposal 선택·block 포함·Commit은 아닙니다.",
+          "CheckTx를 통과해도 거래는 상대 노드의 대기열에 들어갈 자격을 얻은 단계다. 제안에 뽑혀 블록에 실리고 Commit까지 갈지는 아직 모른다.",
         counterexample:
-          "Invalid transaction 하나를 protocol framing 오류처럼 처리하면 정상 peer connection까지 불필요하게 끊습니다.",
+          "거래 하나가 유효하지 않다는 이유로 프레임 형식 오류와 똑같이 처리하면 정상 노드와의 연결까지 끊게 된다.",
       },
     ],
     conceptStages: [
       {
         label: "00 영수증",
-        relation: "P2P 경로의 네 성공을 구분합니다.",
+        relation: "P2P로 거래를 보낼 때 남는 네 가지 성공 기록을 읽는다.",
         concepts: ["cometbft-p2p-layered-receipts"],
       },
       {
         label: "01 전송",
-        relation: "Bounded queue와 scheduler가 packet을 운반합니다.",
+        relation: "용량이 정해진 대기열에서 스케줄러가 보낼 패킷을 꺼낸다.",
         concepts: ["cometbft-mconnection-channel-scheduler"],
       },
       {
         label: "02 소유권",
-        relation: "Peer identity와 channel owner를 확정합니다.",
+        relation: "통신 상대를 확인한 뒤 채널별 담당자를 정한다.",
         concepts: ["cometbft-switch-handshake-owner"],
       },
       {
         label: "03 수신",
-        relation: "같은 recvRoutine이 message 조립과 dispatch를 잇습니다.",
+        relation: "수신 루틴 하나가 메시지를 조립하고 담당자에게 건넨다.",
         concepts: ["cometbft-recv-goroutine-dispatch"],
       },
       {
         label: "04 판정",
-        relation: "Protocol 실패와 CheckTx 거절을 나눕니다.",
+        relation: "연결 규칙을 어긴 경우와 CheckTx가 거절한 경우를 가른다.",
         concepts: ["cometbft-p2p-checktx-boundary"],
       },
     ],
@@ -137462,26 +137462,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Handshake·Send·Receive·CheckTx 성공이 alice→bob 10에 대해 각각 무엇을 확인하는지 설명하세요.",
+          "alice→bob 10을 보냈다. Handshake, Send, Receive, CheckTx가 각각 성공하면 어디까지 확인할 수 있을까?",
         answerChecklist: [
-          "peer identity/capability",
-          "local queue admission",
-          "message reconstruction/dispatch",
-          "local transaction admission",
-          "not block/commit",
+          "Handshake에서 상대의 신원과 통신 조건을 확인한다.",
+          "Send가 성공하면 보낸 노드의 대기열에 메시지가 들어간다.",
+          "Receive까지 왔다면 상대가 메시지를 조립해 담당자에게 넘겼다.",
+          "CheckTx가 통과하면 받은 노드에서 해당 거래가 접수 조건을 충족한다.",
+          "블록에 들어갔는지와 합의로 확정됐는지는 따로 확인한다.",
         ],
         requiredConcepts: ["cometbft-p2p-layered-receipts"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "Send와 TrySend의 성공·실패 의미를 구분하세요.",
+        question: "Send와 TrySend는 언제 성공하고 대기열이 가득 차면 각각 어떻게 될까?",
         answerChecklist: [
-          "blocking enqueue",
-          "nonblocking false",
-          "bounded queue",
-          "local receipt",
-          "not remote ack",
+          "Send는 빈자리가 생길 때까지 기다리며 제한 시간을 넘기면 false를 반환한다.",
+          "TrySend는 빈자리가 없으면 즉시 false를 반환한다.",
+          "두 함수 모두 용량이 정해진 채널 대기열에 넣는다.",
+          "true는 내 노드가 메시지를 대기열에 넣었다는 뜻이다.",
+          "상대가 받았는지는 이 반환값으로 알 수 없다.",
         ],
         requiredConcepts: ["cometbft-mconnection-channel-scheduler"],
         sectionId: "mconnection",
@@ -137489,13 +137489,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "recentlySent/priority 식에서 priority 10과 5가 scheduler에 미치는 영향을 설명하세요.",
+          "스케줄러가 recentlySent/priority를 비교한다. 우선순위가 10과 5일 때 같은 전송량은 각 채널의 점수에 어떤 영향을 미칠까?",
         answerChecklist: [
-          "normalized cost",
-          "argmin",
-          "positive priority",
-          "relative share",
-          "not SLA",
+          "최근 전송량을 채널 우선순위로 나눈다.",
+          "보낼 자료가 있는 채널 중 그 값이 가장 작은 채널을 고른다.",
+          "우선순위는 양수다. 전송량이 같으면 10으로 나눈 값은 5로 나눈 값의 절반이다.",
+          "다른 채널에 비해 전송 기회를 얼마나 자주 얻을지에 영향을 준다.",
+          "정해진 대역폭이나 지연 시간을 보장하지는 않는다.",
         ],
         requiredConcepts: ["cometbft-mconnection-channel-scheduler"],
         sectionId: "mconnection",
@@ -137503,13 +137503,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "큰 message가 packet payload ceiling보다 클 때 송수신 경로를 쓰세요.",
+          "메시지 하나가 패킷의 최대 적재량을 넘었다. 송신 측에서 쪼갠 자료를 수신 측에서 어디까지 모아야 할까?",
         answerChecklist: [
-          "split packets",
-          "channel ID",
-          "ordered reconstruction",
-          "receive capacity",
-          "decode after complete",
+          "송신 측에서 최대 적재량에 맞춰 메시지를 여러 패킷으로 나눈다.",
+          "조각마다 같은 채널 번호를 붙인다.",
+          "수신 측은 채널별로 도착 순서대로 조각을 이어 붙인다.",
+          "조립하는 동안 RecvMessageCapacity를 넘지 않는지 살핀다.",
+          "EOF=true가 붙은 마지막 패킷까지 받은 뒤 메시지를 해석한다.",
         ],
         requiredConcepts: ["cometbft-mconnection-channel-scheduler"],
         sectionId: "mconnection",
@@ -137517,14 +137517,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SecretConnection과 NodeInfo가 각각 확인하는 내용을 구분하세요.",
+          "SecretConnection으로 상대를 확인한 뒤 NodeInfo에서 더 살피는 항목은 무엇일까?",
         answerChecklist: [
-          "remote public key",
-          "dialed peer ID",
-          "self-reported ID",
-          "self connection",
-          "network/version compatibility",
-          "not transaction validity",
+          "연결에서 확인한 상대 공개 키로 상대의 ID를 구한다.",
+          "직접 연결을 요청했다면 의도한 상대의 ID와 대조한다.",
+          "상대가 NodeInfo에 적은 ID와도 맞춰 본다.",
+          "자기 자신에게 연결한 경우를 걸러 낸다.",
+          "네트워크와 버전이 호환되는지 확인한다.",
+          "거래의 유효성은 이후에 검사한다.",
         ],
         requiredConcepts: ["cometbft-switch-handshake-owner"],
         sectionId: "switch",
@@ -137532,13 +137532,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Switch가 같은 channel을 두 Reactor에 허용하지 않는 이유를 설명하세요.",
+          "Switch가 한 채널을 두 Reactor에 동시에 배정하지 않는 이유는 무엇일까?",
         answerChecklist: [
-          "unique ownership",
-          "deterministic dispatch",
-          "GetChannels",
-          "message type",
-          "registration panic",
+          "한 채널 번호는 한 Reactor가 맡는다.",
+          "그래야 같은 번호가 들어올 때마다 같은 담당자를 찾는다.",
+          "시작할 때 각 Reactor의 GetChannels에서 채널 목록을 읽는다.",
+          "채널에 맞는 메시지 형식도 함께 등록한다.",
+          "같은 번호를 다시 등록하면 panic으로 초기화가 중단된다.",
         ],
         requiredConcepts: ["cometbft-switch-handshake-owner"],
         sectionId: "switch",
@@ -137546,14 +137546,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "느린 Reactor.Receive가 같은 peer의 다른 channel 수신까지 늦추는 호출 경로를 쓰세요.",
+          "Reactor.Receive가 늦게 끝나면 같은 상대의 다른 채널도 왜 기다릴까? 호출 순서대로 따라가 보자.",
         answerChecklist: [
-          "recvRoutine",
-          "packet reconstruction",
-          "onReceive callback",
-          "filter/unmarshal/unwrap",
-          "synchronous Receive",
-          "next socket read waits",
+          "한 연결의 recvRoutine이 패킷을 읽는다.",
+          "채널별로 패킷을 모아 메시지 한 개를 완성한다.",
+          "onReceive가 담당자와 메시지 형식을 찾는다.",
+          "설정한 필터를 통과하면 protobuf를 읽고 겉봉을 벗긴다.",
+          "Reactor.Receive가 돌아올 때까지 같은 루틴에서 기다린다.",
+          "그동안 소켓에서 다음 패킷을 읽지 못해 다른 채널도 기다린다.",
         ],
         requiredConcepts: ["cometbft-recv-goroutine-dispatch"],
         sectionId: "switch",
@@ -137561,14 +137561,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "EOF=true인 packet을 받았지만 mempool admission에 도달하지 못하는 두 경로를 설명하세요.",
+          "마지막 패킷에 EOF=true가 붙었어도 거래 대기열에 접수되지 않는 두 경우를 찾아보자.",
         answerChecklist: [
-          "message reconstruction only",
-          "raw-byte filter reject",
-          "protobuf/wrapper decode failure",
-          "connection error",
-          "no CheckTx receipt",
-          "not transaction commit",
+          "EOF=true는 메시지 조립이 끝났다는 표시다.",
+          "원본 바이트가 필터를 통과하지 못할 수 있다.",
+          "protobuf를 읽거나 겉봉을 벗기는 데 실패할 수도 있다.",
+          "두 경우 모두 연결 오류로 처리한다.",
+          "거래가 CheckTx를 통과했다는 기록이 남지 않는다.",
+          "블록에 담겨 확정됐다고도 볼 수 없다.",
         ],
         requiredConcepts: [
           "cometbft-recv-goroutine-dispatch",
@@ -137579,14 +137579,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Queue full, unknown channel, decode 오류와 invalid CheckTx의 상태 전이 차이를 표로 정리하세요.",
+          "대기열이 찬 경우, 모르는 채널, 해독 오류, CheckTx 거절을 표에 적어 보자. 각각 연결과 거래의 상태가 어떻게 달라질까?",
         answerChecklist: [
-          "local false/timeout",
-          "connection stop",
-          "peer error",
-          "transaction admission reject",
-          "caller retry boundary",
-          "not commit",
+          "대기열이 계속 차 있으면 TrySend는 즉시, Send는 제한 시간이 지난 뒤 false를 돌려준다.",
+          "모르는 채널이거나 메시지를 해석할 수 없으면 연결을 멈춘다.",
+          "연결 오류는 상대 노드의 오류로 보고한다.",
+          "CheckTx가 거절하면 그 거래가 접수되지 않는다. 다른 메시지는 받을 수 있다.",
+          "대기열에 넣지 못한 메시지의 재시도 여부는 호출한 쪽이 정한다.",
+          "어떤 반환값도 거래의 최종 확정을 뜻하지 않는다.",
         ],
         requiredConcepts: [
           "cometbft-mconnection-channel-scheduler",
@@ -137597,15 +137597,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Priority를 높였지만 transaction admission이 늦어지는 반례를 설명하세요.",
+          "우선순위를 높인 뒤에도 거래 접수가 늦어질 수 있는 상황을 하나 떠올려 보자.",
         answerChecklist: [
-          "relative channel share",
-          "socket rate",
-          "packet split",
-          "same recv goroutine",
-          "slow Reactor",
-          "CheckTx time",
-          "not SLA",
+          "우선순위는 다른 채널에 비해 전송 기회를 얻는 비율에 영향을 준다.",
+          "소켓에서 보낼 수 있는 양에는 한계가 있다.",
+          "큰 메시지는 여러 패킷으로 나뉜다.",
+          "같은 연결의 채널은 수신 루틴 하나를 공유한다.",
+          "앞선 메시지의 Reactor가 늦게 끝나면 다음 패킷도 기다린다.",
+          "거래를 받은 뒤에는 CheckTx를 처리할 시간도 필요하다.",
+          "따라서 우선순위만으로 접수 시한을 정할 수 없다.",
         ],
         requiredConcepts: [
           "cometbft-mconnection-channel-scheduler",
@@ -137620,26 +137620,26 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CometBFT v0.40.0 MConnection",
         href: "https://github.com/cometbft/cometbft/blob/0880b4d378f347ab16e54ec677ff50d803f37d62/p2p/conn/connection.go",
         problem:
-          "한 connection에서 여러 protocol message를 bounded channel로 운반",
+          "한 연결에서 여러 종류의 메시지를 용량이 정해진 채널로 보낸다.",
         contribution:
-          "Send·TrySend, weighted scheduling, packet framing·reassembly와 synchronous receive callback 구현",
-        assumptions: "v0.40.0 legacy P2P configuration과 ordered TCP stream",
-        evidenceScope: "MConnection local queue·I/O·receive callback 경계",
-        notClaim: "Remote CheckTx·block inclusion·consensus Commit 보장 아님",
+          "Send와 TrySend, 가중치에 따른 채널 선택, 패킷 분할과 재조립, 수신한 메시지를 같은 루틴에서 넘기는 절차를 구현한다.",
+        assumptions: "v0.40.0의 기존 P2P 설정에서 TCP가 순서대로 전달한 바이트를 읽는다.",
+        evidenceScope: "MConnection의 송신 대기열에서 소켓 입출력을 거쳐 수신 함수를 호출하는 지점까지 확인한다.",
+        notClaim: "상대의 CheckTx 통과, 블록 포함과 합의 확정(Commit)은 확인할 수 없다.",
         sectionId: "paper-cometbft-p2p-connection-v040",
       },
       {
         title: "CometBFT v0.40.0 Transport·Peer·Switch·Mempool Reactor",
         href: "https://github.com/cometbft/cometbft/blob/0880b4d378f347ab16e54ec677ff50d803f37d62/p2p/peer.go",
         problem:
-          "인증된 peer message를 channel owner와 transaction admission에 연결",
+          "신원을 확인한 상대가 보낸 메시지를 담당자에게 건네고 거래의 접수 여부를 판단한다.",
         contribution:
-          "SecretConnection·NodeInfo, unique channel owner, filter·decode·dispatch와 CheckTx 경로 구현",
-        assumptions: "v0.40.0 legacy transport와 Reactor channel descriptor",
+          "SecretConnection과 NodeInfo를 대조하고 채널마다 담당자를 한 명씩 등록한다. 필터 검사와 해석, 전달을 거쳐 CheckTx까지 이어진다.",
+        assumptions: "v0.40.0의 기존 전송 방식과 Reactor의 채널 명세를 따른다.",
         evidenceScope:
-          "Node-local peer lifecycle과 inbound mempool message 처리",
+          "한 노드에서 상대와 연결을 맺고 끊는 과정과 거래 대기열에 들어오는 메시지를 처리하는 범위까지 확인한다.",
         notClaim:
-          "Internet reachability·악성 peer 완전 탐지·BFT safety/liveness 보장 아님",
+          "인터넷에서 연결이 항상 가능하다거나 악성 상대를 모두 가려낼 수 있다는 보장은 없다. BFT 합의의 안전성과 진행 여부도 이 코드만으로 판단할 수 없다.",
         sectionId: "paper-cometbft-p2p-switch-v040",
       },
     ],
@@ -152389,26 +152389,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/filecoin-f3": {
     entryLevel: true,
     entryNote:
-      "EC head에 들어간 Alice→Bob transaction이 GPBFT decision certificate와 finalized-prefix fork-choice fence로 외부 checkpoint가 되는 흐름부터 시작합니다.",
+      "앨리스가 밥에게 보낸 송금이 현재 체인에 들어간 뒤, GPBFT 결정 인증서로 어느 구간까지 확정했는지 읽는다. 이후 체인을 고를 때도 그 구간을 유지해야 외부에서 확정 지점을 기준으로 쓸 수 있다.",
     coreIdea:
-      "Filecoin F3는 EC의 current canonical chain과 이전 finalized base를 GPBFT instance에 입력하고, versioned power table로 검증한 certificate chain을 만들어 이후 EC fork choice가 finalized prefix를 벗어나지 못하게 합니다.",
+      "Filecoin F3는 기대 합의(EC)가 현재 채택한 체인과 앞서 확정한 기준점을 GPBFT 합의에 넘긴다. 회차별 투표권 표로 인증서를 차례로 검증한다. 이후 EC는 확정된 구간을 그대로 잇는 갈래 중에서만 체인을 고른다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "filecoin-f3-ec-input-finalized-prefix",
-        role: "Reorg 가능한 EC proposal과 이전 F3-finalized base를 instance input으로 구분합니다.",
+        role: "이번 회차에 넣을 값 중 재구성될 수 있는 EC 후보와 이전에 F3가 확정한 기준점을 구분한다.",
       },
       {
         id: "filecoin-f3-power-table-lookback-binding",
-        role: "Instance committee·beacon·supplemental data를 이전 finalized chain state에 결속합니다.",
+        role: "앞서 확정한 체인 상태를 기준으로 이번 회차의 위원회와 비콘, 부가 데이터를 확인한다.",
       },
       {
         id: "filecoin-f3-certificate-chain-catchup",
-        role: "Instance certificate와 power-table diff를 순서대로 검증해 lagging consumer를 동기화합니다.",
+        role: "회차별 인증서와 투표권 표의 변경분을 순서대로 검증해 뒤처진 노드가 기록을 따라잡는다.",
       },
       {
         id: "filecoin-f3-finality-fork-choice-fence",
-        role: "EC weight 비교 대상을 latest finalized prefix를 포함하는 branches로 제한합니다.",
+        role: "가장 최근에 확정한 구간을 그대로 포함하는 갈래만 남기고 EC 가중치를 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -152416,56 +152416,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "filecoin-f3-ec-input-finalized-prefix",
         sectionId: "ec-f3-boundary",
         intuition:
-          "아직 바뀔 수 있는 최신 EC 후보와 이미 확정한 출발선을 같은 chain으로 취급하지 않습니다.",
+          "EC가 선택한 최신 후보는 바뀔 수 있다. 앞서 확정한 출발점과 같은 상태로 보지 않는다.",
         workedExample:
-          "Instance i는 previous certificate의 base B와 local EC proposal B→C→D를 받아 B의 연장 prefix를 결정합니다.",
+          "i회차는 이전 인증서가 확정한 기준점 B와 이 노드의 EC 후보 B→C→D를 받는다. B를 이어 어디까지 확정할지 결정한다.",
         boundary:
-          "Proposal은 local EC-valid chain이어야 하며 F3 halt 중 EC progress가 새 certificate finality를 뜻하지 않습니다.",
+          "이 노드가 EC 규칙으로 검증한 체인만 제안할 수 있다. F3가 멈췄을 때 EC가 진행해도 새 인증서로 확정된 구간이 생기는 것은 아니다.",
         counterexample:
-          "EC head가 바뀔 때 이전 finalized base까지 되돌리면 certificate agreement를 fork choice가 무효화합니다.",
+          "EC가 선택한 끝이 바뀔 때 이미 확정한 기준점까지 되돌리면 이전 인증서에 담긴 합의가 무효가 된다.",
       },
       {
         id: "filecoin-f3-power-table-lookback-binding",
         sectionId: "ec-f3-boundary",
         intuition:
-          "누가 얼마나 투표할지는 현재 임의 목록이 아니라 이전 finalized chain state의 versioned 명단에서 가져옵니다.",
+          "어느 위원에게 투표권이 얼마나 있는지는 앞서 확정한 체인 상태에서 해당 버전의 명단을 찾아 확인한다. 현재 명단으로 임의로 바꾸지 않는다.",
         workedExample:
-          "Certificate i의 base·power table CID·network·instance가 맞아야 signer 80/120 power를 같은 committee에서 세어 strong quorum을 판정합니다.",
+          "i회차 인증서의 기준점·투표권 표의 내용 식별자(CID)·네트워크·회차가 맞는지 확인한다. 같은 위원회에서 서명자의 투표권을 합쳐 80/120이 되면 강한 정족수를 채운다.",
         boundary:
-          "FIP과 manifest의 lookback·eligibility·scaling은 versioned protocol input이며 EC election power와 동일한 계산은 아닙니다.",
+          "어느 과거 시점을 참조할지, 참여 자격과 투표권 환산 방식을 어떻게 정할지는 FIP와 설정 명세의 버전에 따른다. EC의 선출 파워와 같은 계산은 아니다.",
         counterexample:
-          "현재 head의 바뀐 power table로 과거 certificate를 검증하면 signer weights가 달라져 history를 재해석합니다.",
+          "과거 인증서에 현재 체인의 투표권 표를 적용하면 서명자의 가중치가 달라져 과거 결정을 다른 기준으로 해석하게 된다.",
       },
       {
         id: "filecoin-f3-certificate-chain-catchup",
         sectionId: "cert-sync",
         intuition:
-          "검증된 이전 인증서의 명단과 checkpoint를 다음 인증서 검증의 출발점으로 이어 갑니다.",
+          "검증을 마친 인증서의 확정 지점과 그 뒤에 쓸 투표권 표가 다음 인증서 검증의 출발점이다.",
         workedExample:
-          "PT_i와 cert_i의 validated diff Delta_i로 PT_{i+1}을 만들고 instance i+1 signatures를 검사합니다.",
+          "i회차 투표권 표 PT_i에 인증서 cert_i의 검증된 변경분 Δ_i를 적용해 PT_{i+1}을 만든다. 이 표로 i+1회차의 서명을 확인한다.",
         boundary:
-          "Instance 연속성·network name·base chain·decision·power table diff·aggregate signature를 모두 검증해야 합니다.",
+          "회차의 연속성, 네트워크 이름, 기준 체인, 결정 내용과 투표권 표의 변경분, 집계 서명을 모두 검증해야 한다.",
         counterexample:
-          "Latest certificate 한 장만 내려받아 unknown power table로 signature만 검사하면 신뢰할 committee 근거가 없습니다.",
+          "최신 인증서 한 장을 받아 출처를 모르는 투표권 표로 서명만 확인하면 그 위원회를 신뢰할 근거가 없다.",
       },
       {
         id: "filecoin-f3-finality-fork-choice-fence",
         sectionId: "cert-sync",
         intuition:
-          "EC는 계속 무거운 branch를 고르지만 이미 확정한 checkpoint를 포함한 후보 안에서만 비교합니다.",
+          "EC는 이미 확정한 지점을 포함하는 후보끼리만 가중치를 비교해 가장 무거운 갈래를 고른다.",
         workedExample:
-          "Finalized C 뒤 D와 D'가 경쟁하면 C를 정확히 포함한 valid branches끼리만 weight를 비교합니다.",
+          "C까지 확정한 뒤 D와 D′가 경쟁하면 C를 정확히 포함하는 유효한 갈래만 남겨 가중치를 비교한다.",
         boundary:
-          "Fence는 finalized prefix를 보존하지만 그 이후 EC head·application execution·external bridge release는 별도 확인합니다.",
+          "이 조건으로 확정된 구간을 유지할 수 있다. 그 뒤 EC가 선택한 끝과 애플리케이션의 실행 결과, 외부 브리지에서 처리해도 되는지는 따로 확인한다.",
         counterexample:
-          "C와 충돌하는 더 무거운 X branch를 선택하면 EC weight는 맞아도 F3 finality contract를 위반합니다.",
+          "C와 충돌하는 더 무거운 갈래 X를 선택하면 EC 가중치 비교는 맞아도 F3가 확정한 구간을 지키지 못한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 EC",
         relation:
-          "Expected Consensus head와 GPBFT quorum·phase 정본을 재사용합니다.",
+          "기대 합의가 선택한 체인의 끝과 GPBFT의 정족수·진행 단계를 앞선 글에서 다시 확인한다.",
         concepts: [
           "filecoin-ec-weighted-head-selection",
           "gpbft-weighted-strong-quorum",
@@ -152474,22 +152474,22 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "01 input",
+        label: "01 회차 입력",
         relation:
-          "EC proposal·finalized base·versioned committee를 instance에 결속합니다.",
+          "이번 회차에 쓸 EC 후보와 확정 기준점, 해당 버전의 위원회를 함께 확인한다.",
         concepts: [
           "filecoin-f3-ec-input-finalized-prefix",
           "filecoin-f3-power-table-lookback-binding",
         ],
       },
       {
-        label: "02 certificate",
-        relation: "Certificate chain과 power-table evolution을 검증합니다.",
+        label: "02 인증서",
+        relation: "인증서가 이어지는 순서와 회차마다 달라지는 투표권 표를 검증한다.",
         concepts: ["filecoin-f3-certificate-chain-catchup"],
       },
       {
-        label: "03 fence",
-        relation: "Finalized prefix 안에서만 EC head를 갱신합니다.",
+        label: "03 확정 구간",
+        relation: "EC는 확정된 구간을 유지하는 갈래 안에서만 체인의 끝을 바꾼다.",
         concepts: ["filecoin-f3-finality-fork-choice-fence"],
       },
     ],
@@ -152497,12 +152497,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "F3 instance에서 EC proposal과 previous finalized base가 다른 이유를 설명하세요.",
+          "F3의 한 회차에서 EC가 제안한 체인과 이전에 확정한 기준점은 어떻게 다를까?",
         answerChecklist: [
-          "reorg-capable head",
-          "stable base",
-          "proposal extends base",
-          "instance decision",
+          "EC가 선택한 체인의 끝은 체인이 재구성되면 바뀔 수 있다.",
+          "이전 인증서가 확정한 기준점은 고정돼 있다.",
+          "새 후보는 그 기준점을 그대로 이어야 한다.",
+          "이번 회차에서는 그 뒤 어디까지 확정할지 결정한다.",
         ],
         requiredConcepts: ["filecoin-f3-ec-input-finalized-prefix"],
         sectionId: "ec-f3-boundary",
@@ -152510,12 +152510,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "EC가 진행하지만 F3 certificate가 멈춘 상태를 finality로 부르면 안 되는 이유를 쓰세요.",
+          "EC가 계속 진행해도 F3 인증서가 더 나오지 않으면 왜 새 구간까지 확정됐다고 할 수 없을까?",
         answerChecklist: [
-          "EC liveness",
-          "certificate lag",
-          "no new finality",
-          "explicit status",
+          "EC는 새 블록을 받아 계속 진행할 수 있다.",
+          "F3 인증서는 뒤처질 수 있다.",
+          "새 인증서가 없으면 F3가 새로 확정한 구간도 없다.",
+          "현재 체인의 끝과 확정 지점을 따로 표시한다.",
         ],
         requiredConcepts: [
           "filecoin-f3-ec-input-finalized-prefix",
@@ -152526,12 +152526,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "F3 committee power table이 instance와 previous finalized state에 결속되는 방식을 설명하세요.",
+          "F3 위원회의 투표권 표는 어떤 회차와 이전에 확정한 어느 체인 상태를 기준으로 정할까?",
         answerChecklist: [
-          "lookback",
-          "power table CID",
-          "network/instance",
-          "signing keys",
+          "확정된 체인에서 설정 명세가 정한 과거 시점을 참조한다.",
+          "투표권 표의 CID를 대조한다.",
+          "네트워크와 회차가 같은지 확인한다.",
+          "해당 위원회의 서명 키를 확인한다.",
         ],
         requiredConcepts: ["filecoin-f3-power-table-lookback-binding"],
         sectionId: "ec-f3-boundary",
@@ -152539,14 +152539,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Finality certificate 검증에 decision 외에 필요한 context를 나열하세요.",
+          "확정 인증서를 검증할 때 결정 내용과 함께 확인해야 할 정보는 무엇일까?",
         answerChecklist: [
-          "network",
-          "instance",
-          "base",
-          "power table",
-          "signers/signature",
-          "supplemental data",
+          "네트워크 이름이 일치해야 한다.",
+          "앞 회차 바로 다음 번호여야 한다.",
+          "이전 인증서의 확정 기준점을 이어야 한다.",
+          "해당 회차의 투표권 표를 사용한다.",
+          "서명자와 집계 서명을 검증한다.",
+          "부가 데이터도 같은 결정과 연결됐는지 확인한다.",
         ],
         requiredConcepts: [
           "filecoin-f3-power-table-lookback-binding",
@@ -152557,13 +152557,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Certificate chain catch-up에서 power-table diff를 적용하는 순서를 설명하세요.",
+          "빠진 인증서를 차례로 확인할 때 투표권 표의 변경분을 언제 적용해야 할까?",
         answerChecklist: [
-          "trusted PT_i",
-          "verify cert_i",
-          "validate diff",
-          "derive PT_i+1",
-          "next instance",
+          "신뢰한 투표권 표 PT_i에서 시작한다.",
+          "이 표로 인증서 cert_i를 검증한다.",
+          "인증서에 담긴 변경분이 맞는지 확인한다.",
+          "변경분으로 PT_{i+1}을 구하고 CID를 대조한다.",
+          "이제 다음 회차의 인증서를 검사한다.",
         ],
         requiredConcepts: ["filecoin-f3-certificate-chain-catchup"],
         sectionId: "cert-sync",
@@ -152571,12 +152571,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "F3-finalized prefix 뒤 EC fork choice가 허용하는 branch 범위를 설명하세요.",
+          "F3가 앞 구간을 확정한 뒤 EC는 어떤 갈래를 후보로 삼을 수 있을까?",
         answerChecklist: [
-          "exact prefix",
-          "valid branch",
-          "weight within fence",
-          "reject conflicts",
+          "확정된 앞 구간이 정확히 일치해야 한다.",
+          "EC의 전체 검증을 통과한 갈래만 후보가 된다.",
+          "이 후보들 사이에서만 가중치를 비교한다.",
+          "확정된 구간과 충돌하는 갈래는 제외한다.",
         ],
         requiredConcepts: ["filecoin-f3-finality-fork-choice-fence"],
         sectionId: "cert-sync",
@@ -152584,13 +152584,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stale power table·skipped instance·wrong network certificate의 negative suite를 설계하세요.",
+          "투표권 표가 오래됐거나 회차가 빠졌거나 네트워크가 다른 인증서를 거부하는지 각각 어떻게 시험할까?",
         answerChecklist: [
-          "trusted starting table",
-          "contiguous instance",
-          "network domain",
-          "base linkage",
-          "fail closed",
+          "신뢰한 투표권 표를 출발점으로 두고 오래된 표를 썼을 때 중단하는지 본다.",
+          "회차가 하나라도 빠지면 멈춰야 한다.",
+          "다른 네트워크의 인증서는 거부해야 한다.",
+          "이전 확정 지점과 연결되는지도 확인한다.",
+          "검사를 하나라도 통과하지 못하면 마지막으로 신뢰한 상태를 유지한다.",
         ],
         requiredConcepts: [
           "filecoin-f3-certificate-chain-catchup",
@@ -152601,13 +152601,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "F3 halt 중 EC가 계속 자라는 실행의 API·alert·release policy를 설계하세요.",
+          "F3가 멈춘 동안 EC가 계속 진행한다. API 표시와 지연 알림, 외부 처리 허용 조건을 어떻게 정할까?",
         answerChecklist: [
-          "EC head advances",
-          "certificate unchanged",
-          "lag metric",
-          "no false finality",
-          "consumer policy",
+          "EC가 선택한 체인의 높이는 계속 증가할 수 있다.",
+          "마지막 F3 인증서가 바뀌지 않은 상태를 따로 표시한다.",
+          "인증서가 나온 뒤 지난 시간을 보고 지연 목표를 넘으면 알린다.",
+          "최근 블록을 새로 확정됐다고 표시하지 않는다.",
+          "외부 처리는 인증서와 애플리케이션 상태 영수증이 모두 맞을 때만 허용한다.",
         ],
         requiredConcepts: ["filecoin-f3-ec-input-finalized-prefix"],
         sectionId: "release",
@@ -152615,13 +152615,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "더 무겁지만 finalized prefix와 충돌하는 branch를 거절하는 fork-choice test를 설계하세요.",
+          "가중치가 더 커도 확정된 구간과 충돌하는 갈래를 제외하는지 어떻게 시험할까?",
         answerChecklist: [
-          "finalized checkpoint",
-          "conflicting heavy branch",
-          "compatible lighter branch",
-          "fence first",
-          "weight second",
+          "확정 지점을 C로 고정한다.",
+          "C와 충돌하는 가중치 130의 X를 둔다.",
+          "C를 잇는 가중치 100과 110의 두 갈래를 둔다.",
+          "확정 구간부터 확인해 X를 제외한다.",
+          "남은 갈래의 가중치를 비교해 110인 D′를 고르는지 본다.",
         ],
         requiredConcepts: [
           "filecoin-f3-finality-fork-choice-fence",
@@ -152632,14 +152632,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Cold-start certificate sync부터 Alice→Bob checkpoint release까지 end-to-end test를 설계하세요.",
+          "노드를 처음 켜고 인증서를 동기화한 뒤 앨리스가 밥에게 보낸 송금의 확정 지점을 외부에서 사용하기까지 무엇을 차례로 시험할까?",
         answerChecklist: [
-          "trusted base",
-          "certificate sequence",
-          "power tables",
-          "EC prefix",
-          "application state",
-          "rollback/alert",
+          "신뢰할 수 있는 확정 기준점에서 시작한다.",
+          "인증서가 회차 순서대로 이어지는지 확인한다.",
+          "각 회차의 투표권 표와 변경분을 검증한다.",
+          "EC가 선택한 갈래에 송금이 있는 확정 구간이 포함됐는지 본다.",
+          "애플리케이션 상태 영수증에서 송금 결과를 확인한다.",
+          "조건이 맞지 않으면 알리고 외부 처리 전인 로컬 후보와 캐시만 되돌린다.",
         ],
         requiredConcepts: [
           "filecoin-f3-certificate-chain-catchup",
@@ -152653,45 +152653,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "FIP-0086 — Fast Finality in Filecoin",
         href: "https://github.com/filecoin-project/FIPs/blob/c856d99b126cb52a0436c4838da55ec84495cfa7/FIPS/fip-0086.md",
         problem:
-          "Expected Consensus의 긴 probabilistic confirmation을 verifiable fast checkpoint로 보완해야 합니다.",
+          "기대 합의로 거래의 확신이 높아질 때까지는 오래 걸릴 수 있다. 이를 보완할 빠르고 검증 가능한 확정 지점이 필요하다.",
         contribution:
-          "EC/F3 interface, GPBFT certificate, power-table evolution·sync와 finalized-prefix fork-choice change를 규정합니다.",
+          "EC와 F3가 주고받는 값, GPBFT 인증서, 투표권 표의 변경과 동기화, 확정 구간을 지키는 체인 선택 규칙을 정한다.",
         assumptions:
-          "Byzantine QAP 1/3 미만, versioned committee·manifest와 EC compatibility·network timing 조건을 사용합니다.",
+          "비잔틴 참여자의 QAP가 1/3 미만이라고 가정한다. 위원회와 설정 명세의 버전, EC 호환 조건과 네트워크 시간 조건도 맞아야 한다.",
         evidenceScope:
-          "Final FIP-0086 revision c856d99의 F3 protocol semantics와 stated deployment model에 한정합니다.",
+          "최종 규격인 FIP-0086의 리비전 c856d99에서 정의한 F3의 동작과 명시된 배포 모형만 다룬다.",
         notClaim:
-          "Fixed latency SLA, current Go API details 또는 F3 halt 중 EC head의 자동 finality를 보장하지 않습니다.",
+          "일정한 지연 시간에 대한 서비스 수준 협약(SLA)이나 현재 Go API의 세부 동작을 보장하지 않는다. F3가 멈춘 동안 EC가 고른 체인의 끝도 자동으로 확정되지 않는다.",
         sectionId: "paper-fip86-f3",
       },
       {
         title: "go-f3 v0.8.15 — certificate validation and store",
         href: "https://github.com/filecoin-project/go-f3/blob/a1f286dd58bce369d79a3a725df7ba03af09a759/certs/certs.go",
         problem:
-          "Lagging node가 untrusted peer에서 받은 certificate sequence로 committee와 finalized chain을 안전하게 따라잡아야 합니다.",
+          "뒤처진 노드가 다른 노드에서 받은 인증서를 그대로 믿지 않고 위원회와 확정된 체인의 변화를 따라갈 수 있어야 한다.",
         contribution:
-          "연속 instance·base·ECChain·historical committee signature를 검증하고 power-table delta와 CID를 다음 instance에 연결합니다.",
+          "연속한 회차, 기준점, ECChain과 해당 시점 위원회의 서명을 검증한다. 투표권 표의 변경분과 CID를 다음 회차에 연결한다.",
         assumptions:
-          "go-f3 v0.8.15 commit a1f286d, trusted starting certificate/table과 network name을 고정합니다.",
+          "go-f3 v0.8.15 커밋 a1f286d, 처음부터 신뢰한 인증서와 투표권 표, 네트워크 이름을 고정한다.",
         evidenceScope:
-          "Pinned certs·certstore·certexchange implementation의 catch-up 경로에 한정합니다.",
+          "해당 버전의 certs·certstore·certexchange가 빠진 인증서를 받아 검증하고 저장하는 경로만 다룬다.",
         notClaim:
-          "Peer availability, initial trust anchor 선택 또는 application state execution을 자동 보장하지 않습니다.",
+          "다른 노드가 언제든 응답하는지, 최초 신뢰 기준을 어떻게 선택할지, 애플리케이션이 상태 변경을 실행했는지까지 보장하지는 않는다.",
         sectionId: "paper-gof3-cert-v0815",
       },
       {
         title: "Lotus v1.38.3 — chain/lf3 integration",
         href: "https://github.com/filecoin-project/lotus/tree/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/chain/lf3",
         problem:
-          "Lotus EC chain·power state·API와 external go-f3 module lifecycle을 일관되게 연결해야 합니다.",
+          "Lotus의 EC 체인·파워 상태·API와 외부 go-f3 모듈의 시작부터 종료까지를 일관되게 연결해야 한다.",
         contribution:
-          "Manifest wiring, EC adapter, power table queries, certificate access와 participation lifecycle을 구현합니다.",
+          "설정 명세와 EC 어댑터를 연결하고 투표권 표와 인증서를 조회한다. 합의 참여를 시작하고 끝내는 과정도 구현한다.",
         assumptions:
-          "Lotus v1.38.3 commit 29d72bd와 compatible go-f3/configuration·network activation을 사용합니다.",
+          "Lotus v1.38.3 커밋 29d72bd와 호환되는 go-f3 버전, 설정과 네트워크 활성화 조건을 사용한다.",
         evidenceScope:
-          "Pinned Lotus F3 adapter와 node-local API integration에 한정합니다.",
+          "지정한 버전의 Lotus F3 어댑터와 노드 내부 API를 연결하는 범위만 다룬다.",
         notClaim:
-          "FIP correctness proof, every deployment manifest 또는 downstream bridge release safety를 대신하지 않습니다.",
+          "이 코드가 FIP의 정확성을 증명하지는 않는다. 배포마다 다른 설정 명세와 후속 브리지 작업의 안전성도 별도로 확인해야 한다.",
         sectionId: "paper-lotus-f3-v1383",
       },
     ],
@@ -163389,22 +163389,22 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/filecoin-lotus": {
     entryLevel: true,
     entryNote:
-      "Filecoin provider 구성을 안다고 가정하지 않고, 파일 D7이 업로드부터 retrieval까지 지나가는 여덟 장면을 먼저 보여 줍니다.",
+      "Filecoin 저장 제공자의 구성을 처음 접하는 독자도 파일 D7을 올리고 다시 받는 과정을 여덟 장면으로 따라갈 수 있다.",
     coreIdea:
-      "Lotus는 검증된 체인 상태를, Curio는 provider 작업과 소유권을 관리합니다. 업로드·계산·제출·체인 포함·전달은 서로 다른 영수증으로 확인합니다.",
+      "Lotus는 검증한 체인 상태를 관리하고 Curio는 저장 제공자의 작업과 담당 노드를 관리한다. 업로드·계산·제출·체인 포함·전달은 각각 별도의 영수증으로 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "lotus-suite-process-responsibility-map",
-        role: "Lotus chain state, Curio task state, storage artifact와 retrieval 결과의 authoritative writer를 분리합니다.",
+        role: "Lotus의 체인 상태, Curio의 작업 상태, 저장 장치의 산출물과 파일 전달 결과를 누가 기록하는지 구분한다.",
       },
       {
         id: "lotus-chain-provider-artifact-handoff",
-        role: "HarmonyTask owner_id에서 sector artifact와 Lotus chain receipt까지 이어지는 인계를 묶습니다.",
+        role: "HarmonyTask의 owner_id를 섹터 산출물과 대조하고 Lotus의 체인 영수증까지 연결한다.",
       },
       {
         id: "lotus-suite-operations-release-gate",
-        role: "Pinned Lotus·Curio·proof 조합을 장애 재생과 단계별 영수증으로 채택합니다.",
+        role: "Lotus·Curio·증명 설정의 버전을 고정하고 장애를 재현한 뒤, 단계별 영수증을 보고 그 조합을 채택할지 판단한다.",
       },
     ],
     conceptExplanations: [
@@ -163412,42 +163412,42 @@ export const ARTICLE_LEARNING: Readonly<
         id: "lotus-suite-process-responsibility-map",
         sectionId: "process-map",
         intuition:
-          "같은 파일을 다뤄도 체인 원장, 작업 원장, 저장 경로와 사용자 전달 기록은 서로 다른 사실을 증명합니다.",
+          "같은 파일을 다뤄도 체인 원장, 작업 원장, 저장 경로, 사용자에게 파일을 전달한 기록이 각각 증명하는 사실은 다르다.",
         workedExample:
-          "D7의 task 701은 Curio HarmonyDB가, sector 42의 산출물은 storage path가, message M42의 canonical receipt는 Lotus가 소유합니다.",
+          "D7의 작업 701은 Curio의 HarmonyDB에서, 섹터 42의 산출물은 저장 경로에서 찾는다. 메시지 M42가 현재 체인에 포함된 기록은 Lotus의 영수증에서 확인한다.",
         boundary:
-          "한 서버에 여러 역할을 배치할 수 있어도 상태별 authoritative writer를 합쳐 부르지 않습니다. Curio v1.29.0의 Market 2.0 경로와 별도 Boost 배포를 같은 필수 구성으로 간주하지 않습니다.",
+          "여러 역할을 한 서버에서 실행해도 각 상태의 원본을 갱신할 주체는 구분한다. Curio v1.29.0은 Market 2.0에서 새 계약을 받는다. 모든 제공자가 Boost를 따로 배포해야 하는 것은 아니다.",
       },
       {
         id: "lotus-chain-provider-artifact-handoff",
         sectionId: "artifact-handoff",
         intuition:
-          "작업 이름보다 owner_id와 piece·sector·proof·message 영수증을 연결해야 재시작 뒤에 누락된 단계부터 이어 갈 수 있습니다.",
+          "재시작한 뒤 빠진 단계부터 이어 가려면 작업 이름과 함께 owner_id를 확인하고 데이터 조각·섹터·증명·메시지의 영수증을 연결한다.",
         workedExample:
-          "task 701을 node 27이 claim하고 D7→sector 42→CommD/CommR→message M42→tipset receipt를 하나의 lineage로 기록합니다.",
+          "노드 27이 작업 701을 맡는다. D7에서 섹터 42, CommD와 CommR, 메시지 M42를 거쳐 블록 묶음(tipset)의 영수증까지 이어지는 이력을 남긴다.",
         boundary:
-          "Task success, proof artifact, message 제출, canonical chain 포함과 retrieval 완료는 서로 다른 상태입니다.",
+          "작업이 끝난 시점과 증명이 생긴 시점, 메시지를 제출한 시점, 현재 체인에 포함된 시점, 파일을 돌려받은 시점을 구분한다.",
       },
       {
         id: "lotus-suite-operations-release-gate",
         sectionId: "release-gate",
         intuition:
-          "각 process가 실행 중이라는 사실보다 같은 schema·network·proof profile을 이해하고 owner 회수 뒤 중복 효과 없이 복구하는지가 중요합니다.",
+          "각 프로그램이 같은 DB 구조와 네트워크·증명 설정을 쓰는지 확인한다. 담당 노드가 실행 권한을 잃은 뒤에도 같은 일을 두 번 처리하지 않고 복구할 수 있어야 한다.",
         workedExample:
-          "Lotus v1.38.3, Curio v1.29.0, actor·proof parameter를 고정하고 worker 종료·RPC timeout·reorg를 재생한 뒤 이전 DB·binary·parameter 묶음으로 rollback합니다.",
+          "Lotus v1.38.3, Curio v1.29.0과 액터·증명 매개변수를 고정한다. 작업 노드 종료, RPC 응답 시간 초과, 체인 재구성을 재현한 뒤 DB·실행 파일·매개변수를 이전 조합으로 함께 되돌린다.",
         boundary:
-          "공식 source에 기능이 존재한다는 사실을 특정 배치의 가용성·처리량·retrieval SLA로 확대하지 않습니다.",
+          "공식 소스에서 기능을 확인해도 특정 환경의 가용성·처리량이나 파일 전달 서비스 수준 협약(SLA)을 충족하는지는 알 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 전체",
-        relation: "파일 D7의 경로와 상태 소유자를 먼저 나눕니다.",
+        relation: "파일 D7이 지나는 단계마다 누가 상태를 기록하는지 찾는다.",
         concepts: ["lotus-suite-process-responsibility-map"],
       },
       {
-        label: "01 chain",
-        relation: "EC-valid tipset과 state를 provider 입력으로 연결합니다.",
+        label: "01 체인",
+        relation: "기대 합의(EC)로 검증한 블록 묶음과 체인 상태를 저장 제공자가 어떻게 쓰는지 본다.",
         concepts: [
           "filecoin-ec-block-validation-candidate",
           "filecoin-ec-weighted-head-selection",
@@ -163456,7 +163456,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 작업",
         relation:
-          "Owner 전이와 sector·proof 식별자를 chain receipt까지 잇습니다.",
+          "작업 담당자가 바뀐 기록을 섹터·증명 식별자와 대조하고 체인 영수증까지 연결한다.",
         concepts: [
           "lotus-chain-provider-artifact-handoff",
           "rust-fil-proofs-phase-output-envelope",
@@ -163464,7 +163464,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 배포",
-        relation: "Version·failure·rollback 묶음을 검사합니다.",
+        relation: "버전 조합과 장애 발생 시점, 이전 버전으로 복구할 조건을 확인한다.",
         concepts: ["lotus-suite-operations-release-gate"],
       },
     ],
@@ -163472,13 +163472,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Lotus, Curio HarmonyTask, task node와 retrieval 경로가 각각 소유하는 상태를 설명하세요.",
+          "Lotus, Curio의 HarmonyTask, 작업 노드, 파일을 돌려주는 서비스는 각각 어떤 상태를 관리할까?",
         answerChecklist: [
-          "tipset/state/receipt",
-          "task/owner/retry/history",
-          "piece/sector/proof artifacts",
-          "delivered bytes",
-          "separate failure domains",
+          "Lotus는 검증한 블록 묶음과 상태, 영수증을 관리한다.",
+          "HarmonyTask는 작업과 담당자, 재시도 횟수와 실행 이력을 관리한다.",
+          "작업 노드는 데이터 조각과 섹터, 증명 산출물을 남긴다.",
+          "파일 전달 서비스는 사용자에게 어떤 바이트를 돌려줬는지 기록한다.",
+          "장애가 나면 이 네 곳의 기록을 구분해 확인한다.",
         ],
         requiredConcepts: ["lotus-suite-process-responsibility-map"],
         sectionId: "process-map",
@@ -163486,13 +163486,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "파일 D7·task 701·sector 42·message M42 예제에서 각 상태의 owner를 배정하세요.",
+          "파일 D7, 작업 701, 섹터 42, 메시지 M42의 기록은 어디에 남고 누가 갱신할까?",
         answerChecklist: [
-          "Lotus chain state",
-          "Curio HarmonyDB",
-          "node 27 claim",
-          "storage artifact",
-          "retrieval result",
+          "Lotus가 검증한 체인 상태를 관리한다.",
+          "Curio는 D7의 작업 701을 HarmonyDB에 등록한다.",
+          "노드 27이 작업 701을 맡아 owner_id를 갱신한다.",
+          "계산 노드는 섹터 42의 산출물을 저장 경로에 쓴다.",
+          "파일 전달 서비스는 D7을 돌려준 결과를 별도로 남긴다.",
         ],
         requiredConcepts: [
           "lotus-suite-process-responsibility-map",
@@ -163503,13 +163503,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Chain data와 provider artifact를 구분하고 연결 key를 나열하세요.",
+          "체인 데이터와 저장 제공자의 산출물을 어떻게 구분하고, 어떤 식별자로 둘을 연결할까?",
         answerChecklist: [
-          "tipset/state/receipt",
-          "deal/piece/sector",
-          "CommD/CommR/proof",
-          "message CID",
-          "generation/revision",
+          "체인 쪽에서는 블록 묶음과 상태, 영수증을 확인한다.",
+          "저장 제공자 쪽에서는 계약과 데이터 조각, 섹터를 연결한다.",
+          "같은 섹터에서 나온 CommD·CommR와 증명을 찾는다.",
+          "메시지 CID로 제출 기록과 체인 영수증을 연결한다.",
+          "산출물을 만든 차례와 사용한 소스 버전도 함께 기록한다.",
         ],
         requiredConcepts: ["lotus-chain-provider-artifact-handoff"],
         sectionId: "artifact-handoff",
@@ -163517,26 +163517,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Task success·proof 생성·message 제출·chain 포함·retrieval을 같은 완료 상태로 볼 수 없는 이유를 설명하세요.",
+          "작업 성공, 증명 생성, 메시지 제출, 체인 포함, 파일 전달을 각각 확인해야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "DB transition",
-          "cryptographic artifact",
-          "RPC receipt",
-          "canonical receipt",
-          "verified bytes",
+          "작업 성공은 DB에 남은 처리 결과다.",
+          "증명 생성은 실제 증명 산출물로 확인한다.",
+          "RPC 응답은 제출했다는 기록이다.",
+          "현재 체인에 포함됐는지는 체인 영수증을 본다.",
+          "파일 전달은 사용자가 받은 바이트의 CID까지 확인해야 끝난다.",
         ],
         requiredConcepts: ["lotus-chain-provider-artifact-handoff"],
         sectionId: "artifact-handoff",
       },
       {
         level: "basic",
-        question: "Readiness 식의 네 Boolean 항과 거절 조건을 설명하세요.",
+        question: "서비스 사용 가능 여부를 판정하는 식의 네 조건은 무엇이며, 어떤 경우에 완료 표시를 보류할까?",
         answerChecklist: [
-          "chain receipt",
-          "version/profile compatible",
-          "artifact lineage valid",
-          "single owner consistent",
-          "one false rejects",
+          "체인 영수증과 액터 상태가 일치해야 한다.",
+          "버전과 설정이 서로 호환돼야 한다.",
+          "산출물이 같은 요청에서 이어져야 한다.",
+          "한 번에 한 노드만 작업을 맡은 기록이 있어야 한다.",
+          "하나라도 거짓이면 완료 표시를 보류한다.",
         ],
         requiredConcepts: ["lotus-suite-operations-release-gate"],
         sectionId: "operations",
@@ -163544,13 +163544,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Task 대기·proof 실패·chain lag·retrieval 실패를 어느 owner부터 조사할지 쓰세요.",
+          "작업이 대기 중이거나 증명 생성에 실패하거나 체인 반영이 늦거나 파일을 받지 못하면 각각 어디부터 살펴볼까?",
         answerChecklist: [
-          "HarmonyDB",
-          "worker/storage",
-          "Lotus chain receipt",
-          "retrieval path",
-          "do not blame one process",
+          "대기 중이면 HarmonyDB의 작업 행을 본다.",
+          "증명 생성에 실패하면 계산 노드와 저장 경로를 확인한다.",
+          "체인 반영이 늦으면 Lotus에서 영수증을 찾는다.",
+          "파일이 오지 않으면 파일을 찾고 전달하는 경로를 살핀다.",
+          "이 문제들을 모두 한 프로그램의 탓으로 돌리지 않는다.",
         ],
         requiredConcepts: ["lotus-suite-process-responsibility-map"],
         sectionId: "operations",
@@ -163558,14 +163558,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "D7→P→sector 42→CommR→message receipt의 immutable lineage schema를 설계하세요.",
+          "D7에서 P, 섹터 42, CommR를 거쳐 메시지 영수증까지 이어지는 이력을 바뀌지 않게 남기려면 어떤 항목을 기록해야 할까?",
         answerChecklist: [
-          "typed identifiers",
-          "upstream digests",
-          "network/tipset",
-          "software/parameter revision",
-          "completion marker",
-          "canonical inclusion",
+          "종류를 구분할 수 있게 데이터 조각·섹터·메시지 식별자를 기록한다.",
+          "앞 단계의 산출물 요약값을 함께 남긴다.",
+          "네트워크와 블록 묶음을 명시한다.",
+          "소프트웨어와 매개변수의 버전을 고정한다.",
+          "단계마다 완료 표시를 남긴다.",
+          "메시지가 현재 체인에 포함된 기록을 연결한다.",
         ],
         requiredConcepts: ["lotus-chain-provider-artifact-handoff"],
         sectionId: "artifact-handoff",
@@ -163573,14 +163573,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Node 27이 TreeR 뒤 종료되고 owner가 회수된 반례를 분석하세요.",
+          "노드 27이 TreeR 계산 뒤 종료돼 실행 권한을 잃었다. 어느 단계부터 재개할지 판단하려면 무엇을 대조해야 할까?",
         answerChecklist: [
-          "health not correctness",
-          "owner_id transition",
-          "artifact digest",
-          "message receipt",
-          "resume missing stage",
-          "no duplicate effect",
+          "프로그램이 응답해도 계산 결과가 정확한지는 알 수 없다.",
+          "owner_id가 언제 바뀌었는지 확인한다.",
+          "저장 경로에서 산출물 요약값을 대조한다.",
+          "메시지 CID로 체인 영수증을 찾는다.",
+          "처음으로 기록이 빠진 단계부터 재개한다.",
+          "이미 반영된 메시지를 다시 보내거나 파일을 두 번 바꾸지 않는다.",
         ],
         requiredConcepts: [
           "lotus-suite-operations-release-gate",
@@ -163591,14 +163591,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Lotus·provider·proof·actor revisions의 compatibility canary를 설계하세요.",
+          "Lotus·저장 제공자 프로그램·증명·액터의 버전이 호환되는지 확인하려면 소규모 시험 배포에서 무엇을 비교해야 할까?",
         answerChecklist: [
-          "version manifest",
-          "same fixture",
-          "independent verification",
-          "reorg/crash injection",
-          "e2e receipts",
-          "paired metrics",
+          "함께 배포할 버전과 설정을 목록으로 남긴다.",
+          "같은 시험용 데이터 조각으로 비교한다.",
+          "각 산출물은 따로 검증한다.",
+          "체인 재구성과 노드 종료를 재현한다.",
+          "업로드부터 파일 전달까지 전체 과정(e2e)의 영수증을 대조한다.",
+          "변경 전후에 같은 조건으로 얻은 지표를 짝지어 비교한다.",
         ],
         requiredConcepts: ["lotus-suite-operations-release-gate"],
         sectionId: "release-gate",
@@ -163606,14 +163606,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Suite upgrade의 release receipt와 rollback 조건을 작성하세요.",
+          "프로그램 묶음을 교체할 때 어떤 배포 기록을 남기고 어느 조건에서 이전 조합으로 되돌려야 할까?",
         answerChecklist: [
-          "pinned source/config",
-          "state/artifact parity",
-          "deadline/retrieval boundary",
-          "SLO",
-          "typed failure",
-          "previous compatible bundle",
+          "소스 버전과 설정을 고정한다.",
+          "기존 상태와 산출물이 새 조합에서도 일치하는지 확인한다.",
+          "기한을 지켰는지와 파일을 전달했는지를 따로 확인한다.",
+          "서비스 수준 목표(SLO)를 기록한다.",
+          "실패 유형에 따라 되돌릴 조건을 정한다.",
+          "조건에 해당하면 호환성을 확인한 이전 조합으로 함께 되돌린다.",
         ],
         requiredConcepts: ["lotus-suite-operations-release-gate"],
         sectionId: "release-gate",
@@ -163624,69 +163624,69 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Curio design · v1.29.0 commit 409a2ab",
         href: "https://github.com/filecoin-project/curio/blob/409a2ab3510d65f22ae31ba1afddc911f4b315d7/documentation/en/design/README.md",
         problem:
-          "Provider의 task·storage·chain-facing 책임과 영속 상태를 구분해야 합니다.",
+          "저장 제공자의 작업 관리, 파일 보관, 체인 연동을 나누고 각 역할이 계속 보관할 상태를 정해야 한다.",
         contribution:
-          "HarmonyDB, task engine, storage paths와 서비스 구성의 pinned design을 제공합니다.",
+          "지정한 버전의 설계 문서는 HarmonyDB, 작업 엔진, 저장 경로와 서비스의 구성을 설명한다.",
         assumptions:
-          "Curio v1.29.0 schema·설정과 matching Lotus connection을 사용합니다.",
-        evidenceScope: "해당 revision의 공식 설계 문서에 한정합니다.",
+          "Curio v1.29.0의 DB 구조와 설정을 쓰고 그에 맞는 Lotus 연결을 사용한다고 가정한다.",
+        evidenceScope: "근거는 해당 버전의 공식 설계 문서에 한정한다.",
         notClaim:
-          "모든 provider가 같은 topology·가용성·처리량을 가진다는 뜻은 아닙니다.",
+          "저장 제공자마다 장비 구성과 가용성, 처리량이 다를 수 있다.",
         sectionId: "paper-curio-design",
       },
       {
         title: "Lotus v1.38.3 release",
         href: "https://github.com/filecoin-project/lotus/releases/tag/v1.38.3",
-        problem: "실제 배포 후보의 tag와 변경 범위를 고정해야 합니다.",
+        problem: "배포할 버전의 태그를 고정하고 무엇이 바뀌었는지 확인해야 한다.",
         contribution:
-          "Node·miner·worker를 Go 1.26.10으로 다시 빌드해 crypto/x509의 손상 intermediate certificate 거절을 반영한 patch 범위를 제공합니다.",
+          "노드·채굴기·작업자 프로그램을 Go 1.26.10으로 다시 빌드했다. 이 패치에서 crypto/x509는 손상된 중간 인증서를 거부한다.",
         assumptions:
-          "배포 network, actor bundle, proof parameter와 database migration 조건을 함께 맞춥니다.",
-        evidenceScope: "공식 release note와 tag의 기능 존재에 한정합니다.",
+          "배포할 네트워크, 액터 묶음, 증명 매개변수, DB 이전 조건을 함께 맞춘다.",
+        evidenceScope: "공식 릴리스 노트와 태그에서 확인할 수 있는 기능만 다룬다.",
         notClaim:
-          "최신 tag라는 사실이 현재 장비의 안정성·처리량을 증명하지 않습니다.",
+          "최신 태그만 보고 지금 쓰는 장비의 안정성이나 처리량을 판단할 수 없다.",
         sectionId: "paper-lotus-release",
       },
       {
         title: "Curio HarmonyTask · v1.29.0 commit 409a2ab",
         href: "https://github.com/filecoin-project/curio/blob/409a2ab3510d65f22ae31ba1afddc911f4b315d7/harmony/harmonytask/task_type_handler.go",
         problem:
-          "여러 process가 한 task를 경쟁해도 단일 owner와 복구 가능한 상태 전이를 보장해야 합니다.",
+          "여러 프로세스가 같은 작업을 맡으려 해도 한 노드만 실행하고, 종료된 뒤에는 기록에서 복구할 수 있어야 한다.",
         contribution:
-          "Resource·CanAccept 검사, SQL claim, owner_id·retry·history 갱신을 구현합니다.",
+          "자원과 CanAccept 조건을 확인하고 SQL로 작업을 배정한다. 이어 owner_id, 재시도 횟수와 실행 이력을 갱신한다.",
         assumptions:
-          "HarmonyDB transaction, machine identity와 개별 task의 stillOwned 계약이 정상입니다.",
-        evidenceScope: "Pinned handler의 배정·완료 처리에 한정합니다.",
+          "HarmonyDB 트랜잭션과 노드 식별자가 정상이고 각 작업이 stillOwned의 결과를 따른다고 가정한다.",
+        evidenceScope: "지정한 버전의 처리기가 작업을 배정하고 완료를 기록하는 범위만 다룬다.",
         notClaim:
-          "Task engine이 proof·storage·chain 외부 효과의 정확성을 혼자 보장하지 않습니다.",
+          "작업 엔진만으로는 증명 산출물, 저장 장치나 체인에서 실제로 일어난 변경의 정확성을 보장할 수 없다.",
         sectionId: "paper-curio-task",
       },
       {
         title: "Lotus v1.38.3 · commit 29d72bd",
         href: "https://github.com/filecoin-project/lotus/tree/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0",
         problem:
-          "Chain·state 구현 주장을 재현 가능한 revision에 고정해야 합니다.",
+          "체인과 상태를 처리하는 코드를 다시 확인할 수 있도록 소스 버전을 고정한다.",
         contribution:
-          "ChainStore, StateManager와 Expected Consensus의 pinned source tree를 제공합니다.",
+          "ChainStore·StateManager·기대 합의(Expected Consensus)를 구현한 소스의 위치와 버전을 제공한다.",
         assumptions:
-          "v1.38.3 network·actor·proof dependencies와 build configuration을 함께 고정합니다.",
-        evidenceScope: "Commit 29d72bd의 source behavior에 한정합니다.",
+          "v1.38.3에 필요한 네트워크·액터·증명 의존성과 빌드 설정을 함께 고정한다.",
+        evidenceScope: "커밋 29d72bd의 코드에서 확인한 동작만 설명한다.",
         notClaim:
-          "Production availability, 고정 처리량이나 미래 network behavior를 보장하지 않습니다.",
+          "운영 환경의 가용성이나 일정한 처리량, 앞으로의 네트워크 동작까지 보장하지는 않는다.",
         sectionId: "paper-lotus-source",
       },
       {
         title: "Curio v1.29.0 release",
         href: "https://github.com/filecoin-project/curio/releases/tag/v1.29.0",
         problem:
-          "Curio network·Lotus dependency와 현재 market intake 변화를 실제 release에 고정해야 합니다.",
+          "Curio가 요구하는 네트워크와 Lotus 버전, 새 계약을 받는 방식의 변화를 릴리스에서 확인해야 한다.",
         contribution:
-          "NV29 지원, Lotus v1.37.0 의존성, Market 2.0 경로와 중단되는 legacy intake를 명시합니다.",
+          "NV29 지원, Lotus v1.37.0 의존성, Market 2.0에서 계약을 받는 경로와 기존 접수 경로의 중단을 명시한다.",
         assumptions:
-          "배포 network와 database migration path가 release 조건을 만족합니다.",
-        evidenceScope: "공식 release note의 기능·호환성 범위입니다.",
+          "배포할 네트워크와 DB 이전 경로가 릴리스 조건을 충족한다고 가정한다.",
+        evidenceScope: "공식 릴리스 노트에 명시된 기능과 호환 범위만 다룬다.",
         notClaim:
-          "현재 storage hardware·DB·운영 절차의 안전성을 확정하지 않습니다.",
+          "현재 저장 장비와 DB, 운영 절차가 안전한지는 별도로 확인해야 한다.",
         sectionId: "paper-curio-release",
       },
     ],
@@ -170372,7 +170372,7 @@ export const ARTICLE_LEARNING: Readonly<
         problem: "프레임워크의 목표와 지금 상태를 나눠 봐야 한다.",
         contribution: "ABCI 2.0·Engine API를 모듈로 묶겠다는 목표와, 아직 작업 중(WIP)이라는 경계를 밝힌다.",
         assumptions: "같은 commit의 소스·테스트와 함께 읽는다.",
-        evidenceScope: "프로젝트가 선언한 목표와 상태다.",
+        evidenceScope: "Octane의 README에 적힌 설계 목표와 당시 개발 중이던 범위까지 확인할 수 있다.",
         notClaim: "클라이언트 간 동일 동작, 보안, 성능의 결과가 아니다.",
         sectionId: "paper-octane-readme",
       },
@@ -170385,7 +170385,7 @@ export const ARTICLE_LEARNING: Readonly<
           "timeout, optimistic build, V3 build·get, 거래 하나로 담는 경로를 구현한다.",
         assumptions:
           "고정한 의존성과 provider·설정 상태를 사용한다.",
-        evidenceScope: "고정한 제안 생성 소스다.",
+        evidenceScope: "커밋 9864f25의 abci.go에서 PrepareProposal이 실행 자료를 받아 제안에 넣는 절차를 확인한다.",
         notClaim: "payload ID의 내구성이나 일반적인 10초 SLA를 뜻하지 않는다.",
         sectionId: "paper-octane-abci",
       },
@@ -170398,7 +170398,7 @@ export const ARTICLE_LEARNING: Readonly<
           "Finalize 검사, 재검증, newPayload, FCU, head 갱신 순서를 구현한다.",
         assumptions:
           "같은 payload·commit 문맥과, 접속할 수 있고 맞는 클라이언트를 사용한다.",
-        evidenceScope: "고정한 확정 단계 소스 경로다.",
+        evidenceScope: "커밋 9864f25의 msg_server.go에서 확정한 실행 자료를 다시 검사해 실행 헤드를 갱신하는 순서를 확인한다.",
         notClaim:
           "끝이 정해진 재시도, 노드 사이의 내구성, 외부 효과의 완료를 뜻하지 않는다.",
         sectionId: "paper-octane-finalize",

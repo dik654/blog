@@ -18,22 +18,22 @@ const SCENES = [
   {
     label: "3중 복제",
     summary: `${COPIES * K}칸 = ${(COPIES * K * SYMBOL_MIB).toLocaleString("en-US")} MiB · 원본의 ${COPIES}배`,
-    note: "원본 600 MiB를 세 저장소에 그대로 둡니다. 한 줄만 살아 있어도 읽을 수 있지만 칸 수는 원본 줄의 세 배입니다.",
+    note: "원본 600 MiB를 세 저장소에 한 벌씩 둔다. 한 줄만 남아도 읽을 수 있지만 칸 수는 원본의 세 배다.",
   },
   {
     label: "(10,6) 조각",
     summary: `${N}칸 = ${(N * SYMBOL_MIB).toLocaleString("en-US")} MiB · 아무 ${K}칸으로 복원`,
-    note: "Source 6칸에 repair 4칸을 더한 한 줄입니다. MDS profile이면 위치가 확인된 symbol 4칸이 없어도 남은 6칸으로 원본을 복원합니다.",
+    note: "원본 6칸에 복구용 4칸을 더했다. MDS 부호라면 어디가 비었는지 아는 한 4칸이 빠져도 남은 6칸으로 원본을 복원할 수 있다.",
   },
   {
-    label: "Code rate",
+    label: "부호율",
     summary: `R = ${K}/${N} = ${pct(K / N)}`,
-    note: `분모는 저장한 전체 ${N}칸입니다. 그중 source가 ${K}칸이라 ${pct(K / N)}이고, repair 4칸은 전체의 ${pct((N - K) / N)}입니다.`,
+    note: `분모는 저장한 전체 ${N}칸이다. 원본 ${K}칸은 전체의 ${pct(K / N)}, 복구 조각 4칸은 전체의 ${pct((N - K) / N)}다.`,
   },
   {
-    label: "Extra overhead",
+    label: "추가 저장 비율",
     summary: `O = ${N - K}/${K} ≈ ${pct((N - K) / K)} 추가`,
-    note: `분모가 원본 ${K}칸으로 바뀝니다. 같은 repair 4칸이 원본 기준으로는 ${pct((N - K) / K)}만큼 더 저장한 양입니다. '전체의 40%'와 '원본보다 66.7% 더'는 다른 문장입니다.`,
+    note: `분모를 원본 ${K}칸으로 바꾸면 복구 조각 4칸의 비율이 ${pct((N - K) / K)}가 된다. 복구 조각은 전체의 40%지만 원본 크기를 기준으로 보면 66.7%를 더 저장한 셈이다.`,
   },
 ] as const;
 
@@ -58,7 +58,7 @@ function Cell({ kind, text, mark }: { kind: Kind; text: string; mark: Mark }) {
 
 function Row({ label, cells }: { label: string; cells: { kind: Kind; text: string; mark: Mark }[] }) {
   return (
-    <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-2 sm:grid-cols-[5rem_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[5rem_minmax(0,1fr)]">
       <span className="text-[11px] text-muted-foreground sm:text-xs">{label}</span>
       <div className="grid grid-cols-10 gap-1">
         {cells.map((cell, i) => (
@@ -87,10 +87,10 @@ function codedRow(active: number) {
 export default function RateOverheadViz() {
   return (
     <SceneShell
-      eyebrow="같은 repair, 두 분모"
-      title="복제는 줄을 통째로 늘리고, erasure coding은 repair 칸만 더합니다"
-      description="칸 하나가 100 MiB symbol입니다. 주황 테두리는 분자, 점선 테두리는 분모로 세는 칸입니다."
-      ariaLabel="3중 복제와 (10,6) erasure coding의 저장량, code rate와 extra overhead 비교"
+      eyebrow="복구 조각이 차지하는 비율"
+      title="복제하면 한 줄씩 더 필요하고 이레이저 코딩은 복구 칸만 더 쓴다"
+      description="한 칸은 100 MiB다. S는 원본, R은 복구 조각이다. 주황 테두리는 분자, 점선 테두리는 분모로 세는 칸이다."
+      ariaLabel="3중 복제와 (10,6) 부호의 저장량, 부호율, 추가 저장 비율 비교"
       scenes={SCENES}
       render={(active) => {
         const replicate = active === 0;
@@ -107,9 +107,9 @@ export default function RateOverheadViz() {
             ];
         const ratio =
           active === 2
-            ? [`분자 source ${K}칸`, `분모 전체 ${N}칸`, `${K}/${N} = ${pct(K / N)}`]
+            ? [`분자 원본 ${K}칸`, `분모 전체 ${N}칸`, `${K}/${N} = ${pct(K / N)}`]
             : active === 3
-              ? [`분자 repair ${N - K}칸`, `분모 원본 ${K}칸`, `${N - K}/${K} ≈ ${pct((N - K) / K)}`]
+              ? [`분자 복구 ${N - K}칸`, `분모 원본 ${K}칸`, `${N - K}/${K} ≈ ${pct((N - K) / K)}`]
               : null;
         return (
           <div className="min-w-0 space-y-2">

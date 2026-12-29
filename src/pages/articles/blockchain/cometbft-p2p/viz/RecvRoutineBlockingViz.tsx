@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #switch "이 Receive 호출은 MConnection의 같은 recvRoutine에서 실행됩니다."
+ * 본문 #switch에서 Receive 호출과 다음 패킷 읽기가 같은 수신 루틴에 속한다는 점을 그린다.
  * 한 peer connection의 recvRoutine 하나가 packet read → 재조립 → Reactor.Receive를 차례로 수행한다.
  * Receive가 멈추면 같은 peer의 다음 packet(다른 channel 포함)도 읽히지 않고, 다른 peer는 별도 routine이라 계속 읽는다.
  */
@@ -13,21 +13,21 @@ const SCENES = [
     summary: "read → Receive → 다음 read",
     stuck: false,
     focusB: false,
-    note: "Peer A의 recvRoutine 하나가 packet을 읽어 message로 조립하고, 같은 흐름 안에서 mempool Reactor.Receive를 호출합니다. Receive가 돌아와야 이 routine이 다음 packet을 읽습니다.",
+    note: "A와 맺은 연결에서 recvRoutine은 패킷을 읽고 메시지를 조립한다. 같은 루틴이 Mempool Reactor의 Receive를 호출한다. 이 호출에서 돌아와야 다음 패킷을 읽을 수 있다.",
   },
   {
     label: "Reactor 지연",
     summary: "Receive가 안 끝나면 다음 read도 대기",
     stuck: true,
     focusB: false,
-    note: "Mempool Reactor가 오래 멈추면(가정) recvRoutine은 Receive 안에 머뭅니다. 뒤에 도착한 consensus channel packet도 같은 connection의 같은 routine이 읽어야 하므로 함께 기다립니다.",
+    note: "Mempool Reactor의 처리가 오래 걸린다고 하자(가정). recvRoutine이 Receive에서 돌아오지 못한다. 같은 연결의 합의 채널로 뒤늦게 온 패킷도 이 루틴이 읽어야 하므로 함께 기다린다.",
   },
   {
     label: "다른 peer",
     summary: "peer B는 별도 routine",
     stuck: true,
     focusB: true,
-    note: "Peer B는 자기 MConnection과 recvRoutine을 가집니다. Peer A의 지연과 무관하게 packet을 계속 읽습니다. 지연을 공유하는 범위는 같은 peer의 다른 channel입니다.",
+    note: "B와 맺은 연결에는 MConnection과 recvRoutine이 따로 있다. A의 처리가 늦어져도 B 쪽에서 패킷을 계속 읽는다. 기다려야 하는 쪽은 A와 맺은 같은 연결에 속한 다른 채널들이다.",
   },
 ] as const;
 
@@ -66,8 +66,8 @@ export default function RecvRoutineBlockingViz() {
   return (
     <SceneShell
       eyebrow="같은 recvRoutine"
-      title="느린 Reactor는 그 peer의 다음 packet read를 막습니다"
-      description="recvRoutine은 한 peer connection에서 packet을 읽는 routine입니다. 칸은 그 routine이 차례로 하는 일입니다. Peer A와 B는 각자 MConnection을 가진 두 연결입니다."
+      title="한 연결에서 거래 처리가 늦어지면 합의 채널도 기다린다"
+      description="A와 B는 서로 다른 통신 상대다. 두 연결마다 MConnection이 하나씩 있다. 각 줄의 칸은 수신 루틴(recvRoutine)이 패킷을 읽은 뒤 하는 일을 순서대로 나타낸다."
       ariaLabel="같은 peer의 recvRoutine에서 Reactor.Receive가 멈출 때 다음 packet read와 다른 peer의 차이"
       scenes={SCENES}
       render={(active) => {

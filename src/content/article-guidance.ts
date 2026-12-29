@@ -689,10 +689,10 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
   ],
   "blockchain/filecoin-f3": [
     {
-      label: "GossiPBFT 프로토콜",
+      label: "GossiPBFT의 합의 절차",
       href: "/cs/blockchain/gossipbft",
       reason:
-        "F3 글은 프로토콜 정의를 반복하지 않고 Lotus 통합과 finality 전환을 설명합니다.",
+        "앞선 글에서 본 합의 절차를 바탕으로 Lotus가 F3와 연결되는 과정과 체인의 어느 지점까지 확정됐는지 살펴본다.",
     },
   ],
   "blockchain/cometbft-consensus": [
@@ -1707,27 +1707,27 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
     "Helios는 RPC 대체제가 아니라 합의 header를 신뢰 뿌리로 삼는 검증 계층입니다.",
   ),
   "blockchain/filecoin-lotus": flow(
-    "Lotus가 저장 약속을 체인 상태로 만드는 경로",
-    "파일 저장 요청은 어떤 경계를 지나 검증 가능한 on-chain 상태가 될까?",
+    "파일 D7의 보관 약속이 체인에 남는 과정",
+    "파일 D7을 맡긴 뒤 체인에서 보관 상태를 확인하기까지 무슨 일이 일어날까?",
     [
       {
-        label: "Deal / Piece",
-        detail: "client와 provider가 piece·기간·가격 조건을 합의합니다.",
+        label: "계약과 데이터 조각",
+        detail: "사용자와 저장 제공자가 데이터 조각, 보관 기간과 가격을 정한다.",
       },
       {
-        label: "Sector pipeline",
-        detail: "piece를 sector에 넣고 sealing과 PoRep 계산을 수행합니다.",
+        label: "섹터 준비",
+        detail: "작업 701을 맡은 노드가 데이터 조각을 섹터 42에 담아 봉인하고 PoRep을 계산한다.",
       },
       {
-        label: "Chain / Actors",
-        detail: "message가 FVM actor state와 power·market 상태를 갱신합니다.",
+        label: "체인과 액터",
+        detail: "메시지 M42를 실행하면 FVM 액터의 상태와 저장 파워·시장 상태가 바뀐다.",
       },
       {
-        label: "PoSt / Finality",
-        detail: "계속 저장한다는 증명과 F3 finality가 결과를 확정합니다.",
+        label: "보관 증명과 확정",
+        detail: "PoSt로 계속 보관하는지 확인하고 F3로 체인 기록의 확정 여부를 확인한다.",
       },
     ],
-    "Lotus를 읽을 때는 daemon 목록보다 deal→sector→actor state→proof 경계를 먼저 잡습니다.",
+    "계약과 섹터, 액터 상태와 증명 기록을 연결하면 각 프로그램이 어느 단계까지 처리했는지 알 수 있다.",
   ),
   "ai/transformer-architecture": flow(
     "입력 tensor에서 scaling decision까지 이어지는 Transformer 계약",

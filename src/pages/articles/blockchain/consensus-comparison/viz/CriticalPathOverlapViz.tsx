@@ -11,7 +11,7 @@ type Lane = { name: string; start: number; len: number; critical: boolean };
 type Gantt = { kind: "gantt"; lanes: readonly Lane[]; total: number; formula: string };
 type Totals = { kind: "totals"; before: number; after: number };
 
-const LANE_NAMES = ["batch", "data", "order", "execute"] as const;
+const LANE_NAMES = ["묶음 대기", "자료 전달", "순서 결정", "실행"] as const;
 
 function gantt(batch: number, data: number, order: number, exec: number, overlap: boolean): Gantt {
   const critical = overlap ? Math.max(data, order) : data + order;
@@ -40,12 +40,12 @@ const VIEWS: readonly (Gantt | Totals)[] = [
 ];
 
 const SCENES = [
-  { label: "A · 순서대로", summary: "합계 240ms", note: "후보 A의 네 구간을 앞 구간이 끝난 뒤에 다음 구간이 시작한다고 보면 그대로 더해 240ms입니다." },
-  { label: "A · 완전히 겹침", summary: "10 + max(120, 80) + 30 = 160", note: "Data와 order가 완전히 겹친다고 가정하면 둘 중 긴 data 120ms만 critical path(실제로 기다린 경로)에 들어갑니다. Order 80ms는 data 뒤에 숨습니다." },
-  { label: "A · order 한 단계 감소", summary: "그대로 160ms", note: "Order를 두 단계에서 한 단계(40ms)로 줄여도 data 120ms가 여전히 더 길어 client가 기다리는 시간은 160ms 그대로입니다. A는 전파 쪽을 먼저 봐야 하는 이유입니다." },
-  { label: "B · 완전히 겹침", summary: "60 + max(50, 120) + 10 = 190", note: "후보 B는 order 세 단계 120ms가 data 50ms보다 깁니다. 같은 가정에서 critical path에는 order가 들어가 190ms입니다." },
-  { label: "B · order 한 단계 감소", summary: "190 → 150ms", note: "B에서 order를 한 단계 줄이면 80ms로 여전히 data보다 길어 critical path가 40ms 짧아집니다. 같은 조치가 A에서는 효과 0, B에서는 40ms입니다." },
-  { label: "Queue 500ms", summary: "740 → 700ms, 약 5.4%", note: "B를 순서대로 잰 240ms에 queue 500ms가 붙었다고 가정하면 client는 740ms를 기다립니다. Order를 한 단계 줄여도 700ms로 40/740, 약 5.4% 줄어드는 데 그칩니다." },
+  { label: "A · 순서대로", summary: "합계 240ms", note: "후보 A의 네 작업을 하나씩 순서대로 처리한다고 가정한다. 앞 작업이 끝나야 다음 작업이 시작되므로 네 시간을 모두 더해 240ms가 된다." },
+  { label: "A · 완전히 겹침", summary: "10 + max(120, 80) + 30 = 160", note: "자료 전달과 순서 결정이 완전히 겹친다고 가정한다. 자료가 전달되는 120ms 안에 순서 결정 80ms가 끝난다. 사용자가 실제로 기다린 경로에는 더 긴 120ms만 들어간다." },
+  { label: "A · 순서 결정 한 단계 감소", summary: "그대로 160ms", note: "순서 결정을 두 단계에서 한 단계(40ms)로 줄여도 자료 전달에 120ms가 걸린다. 사용자 대기 시간은 그대로 160ms다. A에서는 자료 전파부터 살펴본다." },
+  { label: "B · 완전히 겹침", summary: "60 + max(50, 120) + 10 = 190", note: "후보 B는 순서 결정 세 단계에 120ms, 자료 전달에 50ms가 걸린다. 두 작업이 완전히 겹친다고 가정하면 120ms만 세므로 합계는 190ms다." },
+  { label: "B · 순서 결정 한 단계 감소", summary: "190 → 150ms", note: "B에서 순서 결정을 한 단계 줄이면 80ms가 걸린다. 여전히 자료 전달보다 길어서 사용자가 기다린 시간이 40ms 줄어든다. 같은 조치로 A에서 줄인 시간은 0, B에서는 40ms다." },
+  { label: "대기열 500ms", summary: "740 → 700ms, 약 5.4%", note: "B를 순서대로 처리한 240ms에 대기열에서 보낸 500ms가 더해진다고 가정한다. 740ms였던 시간이 순서 결정을 한 단계 줄이면 700ms가 된다. 줄어든 비율은 40/740, 약 5.4%다." },
 ] as const;
 
 const LEFT = 64;
@@ -55,10 +55,10 @@ const ROW_Y: readonly number[] = [44, 76, 108, 140];
 export default function CriticalPathOverlapViz() {
   return (
     <SceneShell
-      eyebrow="Critical path"
-      title="겹친 구간은 긴 쪽만 기다리므로, 줄일 곳도 긴 쪽입니다"
-      description="가로축이 시간(ms)이고 진한 막대가 critical path입니다. 구간 값은 본문 후보 A·B이고, data와 order가 완전히 겹친다는 것과 queue를 붙인 위치는 설명용 가정입니다."
-      ariaLabel="후보 A와 B에서 data와 order가 겹칠 때 critical path와 order 단계 감소 효과, queue가 있을 때의 비율"
+      eyebrow="실제로 기다린 경로"
+      title="두 작업이 완전히 겹치면 더 오래 걸린 쪽이 대기 시간을 정한다"
+      description="가로축은 시간(ms)이고 진한 막대가 실제로 기다린 경로다. 후보 A와 B의 값은 본문 예시다. 자료 전달과 순서 결정이 완전히 겹치는 경우와 대기열을 붙인 위치는 설명을 위한 가정이다."
+      ariaLabel="후보 A와 B에서 자료 전달과 순서 결정이 겹칠 때의 대기 시간과 한 단계를 줄인 효과, 대기열을 더했을 때의 감소율"
       scenes={SCENES}
       render={(active) => {
         const view = VIEWS[active];
@@ -67,7 +67,7 @@ export default function CriticalPathOverlapViz() {
           const sx = (ms: number) => LEFT + (ms / max) * (RIGHT - LEFT);
           const rows = [
             { label: "지금", queue: 500, rest: 240, total: view.before, y: 64 },
-            { label: "order −1", queue: 500, rest: 200, total: view.after, y: 116 },
+            { label: "단계 −1", queue: 500, rest: 200, total: view.after, y: 116 },
           ];
           return (
             <svg viewBox="0 0 360 200" className="mx-auto block h-auto w-full max-w-[480px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
@@ -77,7 +77,7 @@ export default function CriticalPathOverlapViz() {
                   <text x={LEFT - 6} y={row.y + 15} textAnchor="end" fontSize={11} fontWeight={700} fill="#334155">{row.label}</text>
                   <rect x={LEFT} y={row.y} width={sx(row.queue) - LEFT} height={22} fill="#cbd5e1" />
                   <rect x={sx(row.queue)} y={row.y} width={sx(row.queue + row.rest) - sx(row.queue)} height={22} fill="#2563eb" />
-                  <text x={LEFT + 6} y={row.y + 15} fontSize={11} fill="#1e293b">queue 500</text>
+                  <text x={LEFT + 6} y={row.y + 15} fontSize={11} fill="#1e293b">대기열 500</text>
                   <text x={sx(row.queue + row.rest) + 4} y={row.y + 15} fontSize={11} fontWeight={700} fill="#1e293b">{row.total}</text>
                   <text x={sx(row.queue) + 4} y={row.y + 38} fontSize={10} fill="#2563eb">나머지 {row.rest}</text>
                 </g>

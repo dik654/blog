@@ -13,22 +13,22 @@ const SCENES = [
   {
     label: "고정 명부",
     summary: "명부 4명 · 정족수 3표 (가정)",
-    note: "Classical BFT는 이번 epoch의 고정된 validator 명부에서 서명된 표를 셉니다. 정족수(quorum)만큼 모인 표 묶음이 quorum certificate(QC)입니다. 여기서는 명부 4명, 정족수 3표라고 가정합니다.",
+    note: "전통적 BFT는 이번 에포크의 고정된 검증자 명부에서 서명한 표를 센다. 필요한 표가 모였다는 기록이 정족수 인증서(QC)다. 여기서는 명부에 4명이 있고 정족수는 3표라고 가정한다.",
   },
   {
     label: "블록 X의 QC",
-    summary: "slot s · X ← V1·V2·V3",
-    note: "slot s에서 V1, V2, V3가 블록 X에 서명해 3표가 모였습니다. X의 QC가 생겼습니다.",
+    summary: "슬롯 s · X ← V1·V2·V3",
+    note: "슬롯 s에서 V1, V2, V3가 블록 X에 서명했다. 3표가 모여 X의 정족수 인증서가 생겼다.",
   },
   {
     label: "충돌 블록 Y",
     summary: "3 + 3 − 4 = 2명 겹침",
-    note: "같은 slot s에서 X와 충돌하는 블록 Y도 같은 명부에서 3표를 모아야 합니다. 4명 중 3명을 어떻게 고르든 X의 3명과 최소 3 + 3 − 4 = 2명이 겹칩니다. 그림은 V2·V3·V4를 고른 경우입니다.",
+    note: "같은 슬롯 s에서 X와 충돌하는 블록 Y에도 같은 명부에서 3표가 필요하다. 4명 중 3명을 어떻게 고르든 X의 3명과 최소 3 + 3 − 4 = 2명이 겹친다. 그림에서는 V2·V3·V4를 골랐다.",
   },
   {
     label: "겹친 표",
-    summary: "겹친 2명이 이중 서명해야 Y 완성",
-    note: "Y의 QC가 완성되려면 겹친 V2와 V3가 같은 slot에서 X와 Y 모두에 서명해야 합니다. 같은 slot에서 한 블록에만 서명하는 validator가 겹침 안에 한 명이라도 있으면 Y는 완성되지 못합니다. 겹친 사람이 모두 이중 서명(equivocation)하면 교집합만으로는 막지 못하므로, 정족수 크기는 장애 노드 수 가정과 함께 정합니다. Lock과 view change로 이 조건을 지키는 방식은 프로토콜마다 다릅니다.",
+    summary: "겹친 2명이 모두 양쪽에 서명했는지 확인",
+    note: "Y의 인증서까지 있다면 V2와 V3가 같은 슬롯에서 X와 Y 모두에 서명했다는 뜻이다. 공통 검증자 중 한 사람이라도 X에만 서명하면 Y의 표는 모자란다. 모두 두 블록에 서명한 경우에는 교집합만으로 충돌을 막을 수 없다. 정족수는 장애 노드 수에 관한 가정과 함께 정한다. 잠금과 리더 교체 절차로 이 조건을 지키는 방식은 프로토콜마다 다르다.",
   },
 ] as const;
 
@@ -40,10 +40,10 @@ const vx = (index: number) => X0 + STEP * index + 20;
 export default function QuorumIntersectionViz() {
   return (
     <SceneShell
-      eyebrow="Quorum 교집합"
-      title="같은 명부에서 뽑은 두 정족수는 반드시 겹칩니다"
-      description="원 하나가 validator 한 명입니다. 명부 크기 4와 정족수 3은 설명용 가정입니다."
-      ariaLabel="네 명의 validator 명부에서 두 블록의 quorum certificate가 겹치는 validator를 공유하는 과정"
+      eyebrow="정족수의 교집합"
+      title="4명 중 3명씩 두 번 뽑으면 몇 명이 겹칠까?"
+      description="원 하나가 검증자 한 명이다. 명부 크기 4와 정족수 3은 설명을 위한 가정이다."
+      ariaLabel="검증자 네 명의 명부에서 두 블록의 정족수 인증서에 공통으로 참여한 검증자를 찾는 과정"
       scenes={SCENES}
       render={(active) => {
         const showX = active >= 1;
@@ -52,7 +52,7 @@ export default function QuorumIntersectionViz() {
         return (
           <svg viewBox="0 0 360 200" className="mx-auto block h-auto w-full max-w-[460px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
             <text x={180} y={24} textAnchor="middle" fontSize={12} fill="#475569">
-              epoch 명부 · slot s
+              이번 명부 · 슬롯 s
             </text>
             {showX && (
               <>

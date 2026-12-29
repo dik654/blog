@@ -13627,7 +13627,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Erasure-code symbol recovery contract",
     definition:
-      "Object를 indexed source·repair symbols로 나누고 field·generator·symbol size·digest를 고정해 missing position과 decode outcome을 재현하는 복원 계약입니다.",
+      "파일을 번호가 있는 원본 조각과 복구 조각으로 나눈다. 유한체와 생성 규칙, 조각 크기, 원본 해시값을 기록해 어떤 위치가 비었고 복원 결과가 무엇인지 재현한다.",
     canonicalHref: "/cs/blockchain/erasure-coding#overview",
   },
   "erasure-code-rate-overhead": {
@@ -13636,7 +13636,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Erasure-code rate · overhead",
     definition:
-      "(n,k) code의 정보 비율 k/n, 원본 대비 추가 저장량 (n-k)/k, MDS에서 허용되는 위치가 알려진 erasure 수 n-k를 분모와 전제를 구분해 계산하는 장부입니다.",
+      "(n,k) 부호에서 원본 정보의 비율은 k/n이고 추가 저장량의 비율은 원본을 기준으로 (n-k)/k다. MDS 부호에서 위치를 아는 소실은 최대 n-k개까지 복원할 수 있다.",
     canonicalHref: "/cs/blockchain/erasure-coding#overview",
   },
   "reed-solomon-evaluation-code": {
@@ -13645,7 +13645,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Reed–Solomon evaluation code",
     definition:
-      "Field 위 degree k-1 이하 polynomial을 n개의 서로 다른 points에서 평가해 codeword를 만들고 임의의 k개 정확한 point-value pair로 보간하는 MDS code입니다.",
+      "유한체에서 차수가 k-1 이하인 다항식을 서로 다른 n개 위치에서 계산해 부호어를 만든다. 올바른 위치와 값을 짝지은 조각이 임의로 k개만 있어도 보간으로 원래 식을 되찾는 MDS 부호다.",
     canonicalHref: "/cs/blockchain/erasure-coding#reed-solomon",
   },
   "reed-solomon-distance-budget": {
@@ -13654,7 +13654,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Reed–Solomon error · erasure distance budget",
     definition:
-      "(n,k) RS code의 minimum distance d=n-k+1에서 위치를 모르는 error e와 위치를 아는 erasure s가 2e+s<d일 때 unique decode할 수 있다는 경계입니다.",
+      "(n,k) 리드·솔로몬 부호의 최소 거리는 d=n-k+1이다. 위치를 모르는 오류가 e개이고 위치를 아는 소실이 s개일 때 2e+s<d이면 복원 결과가 하나로 정해진다.",
     canonicalHref: "/cs/blockchain/erasure-coding#reed-solomon",
   },
   "two-dimensional-erasure-extension": {
@@ -13663,7 +13663,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Two-dimensional erasure extension",
     definition:
-      "k×k source square의 행과 열을 각각 2k까지 code해 2k×2k square와 교차 복원·invalid-encoding evidence 경로를 만드는 construction입니다.",
+      "k×k 원본을 행과 열마다 2k칸으로 늘려 2k×2k 표를 만든다. 두 방향을 번갈아 빈칸을 채울 수 있고 부호화가 잘못된 행이나 열을 근거로 제시할 수 있다.",
     canonicalHref: "/cs/blockchain/erasure-coding#two-dimensional",
   },
   "data-availability-sampling-boundary": {
@@ -13672,7 +13672,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Data-availability sampling boundary",
     definition:
-      "Commitment authenticity·encoding correctness·network availability를 구분하고 hidden fraction·sample independence·peer diversity·reconstruction threshold 아래 sample evidence를 해석하는 경계입니다.",
+      "자료가 커밋먼트와 일치하는지, 올바르게 부호화됐는지, 네트워크에서 실제로 받을 수 있는지를 구분한다. 받지 못하는 비율과 표본의 독립성, 상대 노드의 다양성, 복원에 필요한 조각 수를 확인한다.",
     canonicalHref: "/cs/blockchain/erasure-coding#two-dimensional",
   },
   "erasure-code-family-selection": {
@@ -13681,7 +13681,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Erasure-code family selection",
     definition:
-      "RS의 MDS threshold, RaptorQ의 rateless delivery, LDPC의 sparse iterative decoding을 object size·loss channel·failure target·compute·memory·wire profile로 비교하는 선택 절차입니다.",
+      "RS의 MDS 복원 기준, RaptorQ의 유동적인 전송량, LDPC의 희소 그래프 반복 복원을 비교한다. 파일 크기와 손실 양상, 목표 실패율을 정하고 계산량과 메모리, 전송 형식을 살핀다.",
     canonicalHref: "/cs/blockchain/erasure-coding#comparison",
   },
   "erasure-code-release-gate": {
@@ -13690,7 +13690,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Erasure-code implementation release gate",
     definition:
-      "Pinned object와 code profile에서 erasure·corruption·burst·duplicate·wrong-index·timeout·crash를 재생해 byte equality와 typed failure parity를 통과한 뒤 throughput·memory·repair bandwidth를 비교하는 절차입니다.",
+      "같은 파일과 부호화 설정으로 소실과 손상, 연속 손실, 중복과 번호 오류, 시간 초과와 비정상 종료를 재현한다. 복원한 바이트와 실패 유형이 맞으면 처리량과 메모리, 복구에 쓰는 대역폭을 비교한다.",
     canonicalHref: "/cs/blockchain/erasure-coding#comparison",
   },
   "reed-solomon-profile-identity": {
@@ -15395,36 +15395,36 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "consensus-family-assumption-matrix",
     kind: "method",
     domain: "distributed-systems",
-    label: "Consensus family assumption matrix",
+    label: "합의 방식별 참가 조건과 결정 근거",
     definition:
-      "Classical/DAG BFT·Nakamoto·sampling 계열을 protocol 이름이나 TPS가 아니라 membership·influence resource·failure/timing model·decision evidence·finality 의미로 먼저 정렬하는 비교 방법입니다.",
+      "전통적 BFT·DAG-BFT·나카모토 방식과 표본 조사 방식을 비교한다. 이름과 TPS를 보기 전에 참가 자격, 영향력을 정하는 자원, 장애와 지연에 관한 가정, 결정 근거와 확정의 의미를 맞춘다.",
     canonicalHref: "/cs/blockchain/consensus-comparison#evidence",
   },
   "consensus-finality-semantics-boundary": {
     id: "consensus-finality-semantics-boundary",
     kind: "concept",
     domain: "distributed-systems",
-    label: "Consensus finality-semantics boundary",
+    label: "합의 방식에 따른 확정의 의미",
     definition:
-      "Fault·timing 전제 아래 conflicting certificate를 금지하는 결정적 BFT finality, confirmation 깊이에 따른 Nakamoto reorg risk, 독립 표본 parameter의 sampling error를 같은 확률식이나 한 단계 이름으로 섞지 않는 경계입니다.",
+      "BFT는 장애와 지연에 관한 전제 아래 서로 충돌하는 인증서를 금지한다. 나카모토 방식에서는 확인 깊이에 따라 체인이 재구성될 가능성이 달라지고, 표본 조사에는 표본의 독립성과 설정에 따른 오류가 남는다. 이 세 가지를 같은 확률식이나 단계 이름으로 합치지 않는다.",
     canonicalHref: "/cs/blockchain/consensus-comparison#security",
   },
   "consensus-client-latency-decomposition": {
     id: "consensus-client-latency-decomposition",
     kind: "method",
     domain: "distributed-systems",
-    label: "Consensus client-latency decomposition",
+    label: "사용자가 기다린 시간의 내역",
     definition:
-      "Client-visible commit 시간을 batch wait·data dissemination·critical-path message rounds·execution·finality policy·queue로 나누고 병렬 구간의 중복 합산과 p50만의 과대해석을 피하는 성능 분석입니다.",
+      "사용자가 요청을 보내고 확정 기록을 받을 때까지의 시간을 묶음 대기, 자료 전달, 반드시 거치는 통신 단계, 실행, 추가 확인과 대기열로 나눈다. 겹친 시간을 두 번 더하지 않고 p50만 보고 전체 성능을 판단하지 않는다.",
     canonicalHref: "/cs/blockchain/consensus-comparison#performance",
   },
   "consensus-workload-fault-release-gate": {
     id: "consensus-workload-fault-release-gate",
     kind: "method",
     domain: "distributed-systems",
-    label: "Consensus workload · fault paired release gate",
+    label: "같은 부하와 장애에서 비교할 채택 조건",
     definition:
-      "같은 binary·membership·genesis·transaction trace·network schedule로 equivocation·omission·partition·restart·stale evidence를 재생하고 conflict 0·state parity 뒤 useful throughput·tail latency·recovery·resource cost를 비교하는 채택 기준입니다.",
+      "실행 파일, 참가자 명부, 초기 기록, 요청 도착 기록과 통신 일정을 맞춘다. 서로 다른 내용의 전송, 메시지 누락, 통신 단절, 재시작과 오래된 기록을 같은 조건에서 확인한다. 충돌하는 결정이 0건이고 상태가 일치해야 유효 처리량, 오래 걸린 요청의 지연 시간, 복구와 자원 비용을 비교한다.",
     canonicalHref: "/cs/blockchain/consensus-comparison#use-cases",
   },
   "dag-certified-data-availability": {
@@ -17361,7 +17361,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT P2P layered receipts",
     definition:
-      "Handshake, local channel queue admission, remote message 재조립·dispatch와 CheckTx admission을 서로 다른 성공으로 구분하고 block 포함·Commit과 분리하는 v0.40.0 message 경계입니다.",
+      "CometBFT v0.40.0에서 한 거래를 전달할 때 상대 확인과 송신 대기열 접수, 상대의 재조립·전달, CheckTx 접수는 별도로 확인한다. 어느 단계도 블록에 실렸거나 Commit까지 마쳤다는 뜻은 아니다.",
     canonicalHref: "/cs/blockchain/cometbft-p2p#overview",
   },
   "cometbft-mconnection-channel-scheduler": {
@@ -17370,7 +17370,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT MConnection channel scheduler",
     definition:
-      "Peer connection의 channel마다 bounded send queue와 priority를 두고 recentlySent/priority가 작은 queue의 message를 packet으로 보내는 v0.40.0 다중화 방법입니다.",
+      "v0.40.0의 MConnection은 한 연결에 여러 채널을 둔다. 채널마다 크기가 제한된 송신 대기열과 우선순위가 있다. 최근 전송량을 우선순위로 나눈 값(recentlySent/priority)이 작은 대기열부터 패킷을 보낸다.",
     canonicalHref: "/cs/blockchain/cometbft-p2p#mconnection",
   },
   "cometbft-switch-handshake-owner": {
@@ -17379,7 +17379,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT peer handshake and channel owner",
     definition:
-      "SecretConnection remote public key와 NodeInfo를 대조해 peer identity·compatibility를 확인하고 Switch가 Channel ID마다 Reactor와 protobuf message type을 하나씩 등록하는 경계입니다.",
+      "SecretConnection에서 얻은 상대의 공개 키와 NodeInfo를 대조해 상대가 누구인지, 함께 통신할 수 있는지 확인한다. Switch는 채널 ID별로 Reactor와 protobuf 메시지 형식을 하나씩 등록한다.",
     canonicalHref: "/cs/blockchain/cometbft-p2p#switch",
   },
   "cometbft-recv-goroutine-dispatch": {
@@ -17388,7 +17388,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT recvRoutine dispatch",
     definition:
-      "MConnection recvRoutine이 channel packet을 EOF까지 재조립한 뒤 filter·unmarshal·unwrap하고 같은 goroutine에서 Reactor.Receive를 호출하는 v0.40.0 수신 경로입니다.",
+      "v0.40.0의 MConnection에서 recvRoutine은 채널별 패킷을 EOF까지 합친다. 필터 검사와 역직렬화, 겉봉 해제를 거친 뒤 같은 고루틴에서 Reactor.Receive를 호출한다.",
     canonicalHref: "/cs/blockchain/cometbft-p2p#switch",
   },
   "cometbft-p2p-checktx-boundary": {
@@ -17397,7 +17397,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT P2P CheckTx boundary",
     definition:
-      "Unknown channel·oversize·decode 같은 connection 오류와 정상 message 안의 transaction CheckTx 거절을 구분하고 local mempool admission을 Commit과 분리하는 경계입니다.",
+      "알 수 없는 채널과 크기 초과, 해독 실패는 연결에 영향을 준다. 올바른 메시지 안의 거래도 CheckTx가 거절할 수 있다. 해당 노드의 거래 대기열에 들어가더라도 아직 Commit까지 마친 상태는 아니다.",
     canonicalHref: "/cs/blockchain/cometbft-p2p#reactor",
   },
   "cometbft-mempool-local-admission": {
@@ -19415,36 +19415,36 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "filecoin-f3-ec-input-finalized-prefix",
     kind: "concept",
     domain: "distributed-systems",
-    label: "F3 EC proposal · finalized base boundary",
+    label: "F3의 EC 후보와 확정 기준점",
     definition:
-      "Reorg 가능한 current EC proposal과 이전 certificate가 고정한 finalized base를 구분하고 새 GPBFT input이 그 base를 연장하도록 검증하는 경계입니다.",
+      "재구성될 수 있는 현재 EC 후보와 이전 인증서가 고정한 기준점을 구분한다. GPBFT에 새로 제안한 체인이 그 기준점을 잇는지 확인한다.",
     canonicalHref: "/cs/blockchain/filecoin-f3#ec-f3-boundary",
   },
   "filecoin-f3-power-table-lookback-binding": {
     id: "filecoin-f3-power-table-lookback-binding",
     kind: "concept",
     domain: "distributed-systems",
-    label: "F3 power-table lookback binding",
+    label: "F3 투표권 표가 참조하는 시점",
     definition:
-      "Instance committee·keys·scaled power와 supplemental data를 finalized chain state의 versioned lookback과 power-table CID에 결속하는 계약입니다.",
+      "확정된 체인에서 참조할 과거 시점과 투표권 표의 CID를 기준으로 해당 회차의 위원회, 키, 환산한 투표권과 부가 데이터를 확인한다. 참조할 시점은 버전에 따라 정한다.",
     canonicalHref: "/cs/blockchain/filecoin-f3#ec-f3-boundary",
   },
   "filecoin-f3-certificate-chain-catchup": {
     id: "filecoin-f3-certificate-chain-catchup",
     kind: "method",
     domain: "distributed-systems",
-    label: "F3 certificate-chain catch-up",
+    label: "F3 인증서 동기화",
     definition:
-      "Trusted certificate·power table에서 시작해 contiguous instance, base, network, decision, signatures와 validated power-table diff를 순서대로 검증하는 동기화 방법입니다.",
+      "신뢰한 인증서와 투표권 표에서 시작한다. 회차가 이어지는지 보고 기준점, 네트워크, 결정, 서명과 투표권 표의 변경분을 차례로 검증한다.",
     canonicalHref: "/cs/blockchain/filecoin-f3#cert-sync",
   },
   "filecoin-f3-finality-fork-choice-fence": {
     id: "filecoin-f3-finality-fork-choice-fence",
     kind: "concept",
     domain: "distributed-systems",
-    label: "F3 finalized-prefix fork-choice fence",
+    label: "F3 확정 구간을 지키는 체인 선택",
     definition:
-      "검증된 latest F3 checkpoint를 정확히 포함하는 EC-valid branches만 남긴 뒤 그 안에서 chain weight를 비교하도록 candidate set을 제한하는 finality 경계입니다.",
+      "가장 최근에 검증한 F3 확정 지점을 정확히 포함하는 갈래 중 EC 검증을 통과한 것만 남긴다. 그 안에서 체인 가중치를 비교한다.",
     canonicalHref: "/cs/blockchain/filecoin-f3#cert-sync",
   },
   "rust-field-parameter-artifact": {
@@ -20675,27 +20675,27 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "lotus-suite-process-responsibility-map",
     kind: "concept",
     domain: "distributed-systems",
-    label: "Lotus·Curio 상태 소유권 지도",
+    label: "Lotus와 Curio가 각각 관리하는 기록",
     definition:
-      "Lotus의 검증된 tipset·state/receipt root, Curio HarmonyDB의 task·owner_id·retry, 저장 경로의 piece·sector 산출물과 retrieval 결과를 서로 다른 authoritative writer와 장애 경계로 구분하는 지도입니다.",
+      "Lotus가 검증한 블록 묶음과 상태·영수증의 루트, Curio의 HarmonyDB에 남은 작업·owner_id·재시도 기록, 저장 경로의 데이터 조각·섹터 산출물, 파일 전달 결과를 나눠 본다. 각 기록을 갱신하는 주체와 장애를 조사할 곳을 구분한다.",
     canonicalHref: "/cs/blockchain/filecoin-lotus#process-map",
   },
   "lotus-chain-provider-artifact-handoff": {
     id: "lotus-chain-provider-artifact-handoff",
     kind: "concept",
     domain: "distributed-systems",
-    label: "Curio 작업과 Lotus 체인 인계",
+    label: "Curio 작업과 Lotus 체인 영수증의 연결",
     definition:
-      "PieceCID·sector·CommD/CommR·proof·message CID·tipset receipt를 한 lineage로 연결하고 HarmonyTask owner 전이와 canonical chain effect를 구분하는 인계 경계입니다.",
+      "PieceCID·섹터·CommD와 CommR·증명·메시지 CID를 블록 묶음의 영수증까지 잇는다. HarmonyTask에서 담당자가 바뀐 시점과 메시지가 현재 체인에 반영된 시점을 구분한다.",
     canonicalHref: "/cs/blockchain/filecoin-lotus#artifact-handoff",
   },
   "lotus-suite-operations-release-gate": {
     id: "lotus-suite-operations-release-gate",
     kind: "method",
     domain: "distributed-systems",
-    label: "Lotus·Curio 배포 묶음 검증",
+    label: "Lotus와 Curio를 함께 배포할 때의 검증",
     definition:
-      "Lotus·Curio·actor·proof profile을 고정하고 owner 회수·RPC timeout·artifact mismatch·reorg를 재생해 단계별 영수증이 맞을 때만 조합을 채택하거나 rollback하는 절차입니다.",
+      "Lotus·Curio·액터·증명 설정을 고정하고 실행 권한 회수, RPC 응답 시간 초과, 산출물 불일치, 체인 재구성을 재현한다. 단계별 영수증이 맞아야 새 조합을 채택하며, 문제가 생기면 이전 조합으로 되돌린다.",
     canonicalHref: "/cs/blockchain/filecoin-lotus#release-gate",
   },
   "lotus-chainsync-header-message-receipt": {
@@ -68486,77 +68486,77 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reed-solomon-evaluation-code",
     relation: "prerequisite",
     reason:
-      "RS evaluation·division·interpolation은 0이 아닌 원소의 inverse가 존재하는 field 연산을 전제로 합니다.",
+      "RS에서 다항식에 값을 대입하고 나눗셈과 보간을 할 때는 0이 아닌 원소마다 역원이 있는 유한체를 쓴다.",
   },
   {
     from: "polynomial-coefficient-evaluation-form",
     to: "reed-solomon-evaluation-code",
     relation: "prerequisite",
     reason:
-      "Source coefficient와 encoded evaluation vector를 같은 degree-bounded polynomial의 두 표현으로 연결합니다.",
+      "차수를 제한한 같은 다항식을 원본 계수로 나타낼 수도 있고 여러 위치에서 계산한 값의 목록으로 나타낼 수도 있다.",
   },
   {
     from: "lagrange-interpolation-basis",
     to: "reed-solomon-evaluation-code",
     relation: "prerequisite",
     reason:
-      "받은 k개 point-value pair에서 source polynomial을 복원하는 계산입니다.",
+      "받은 k개 조각의 위치와 값을 짝지어 원본을 나타내는 다항식을 복원한다.",
   },
   {
     from: "polynomial-root-degree-bound",
     to: "reed-solomon-distance-budget",
     relation: "prerequisite",
     reason:
-      "Degree bound가 서로 다른 codeword가 일치할 수 있는 위치 수와 minimum distance를 제한합니다.",
+      "다항식의 차수를 제한하면 서로 다른 부호어가 일치할 수 있는 위치 수가 제한되고 최소 거리도 정해진다.",
   },
   {
     from: "erasure-code-symbol-recovery-contract",
     to: "erasure-code-rate-overhead",
     relation: "produces",
     reason:
-      "고정된 n·k와 symbol identity가 rate·overhead·erasure budget의 분모를 정합니다.",
+      "n과 k, 조각의 번호와 크기를 정해야 부호율과 추가 저장 비율의 분모를 구분하고 복원 가능한 소실 수를 계산할 수 있다.",
   },
   {
     from: "reed-solomon-evaluation-code",
     to: "reed-solomon-distance-budget",
     relation: "produces",
     reason:
-      "RS의 MDS 구조가 error와 erasure가 함께 쓰는 distance budget을 만듭니다.",
+      "RS의 MDS 구조에 따라 위치를 아는 소실과 위치를 모르는 오류를 합해 어디까지 복구할 수 있는지가 정해진다.",
   },
   {
     from: "reed-solomon-evaluation-code",
     to: "two-dimensional-erasure-extension",
     relation: "extends",
     reason:
-      "1D evaluation code를 행과 열에 반복 적용해 교차 복원 경로를 만듭니다.",
+      "1차원에서 만든 평가 부호를 행과 열에 차례로 적용해 두 방향을 번갈아 복원한다.",
   },
   {
     from: "two-dimensional-erasure-extension",
     to: "data-availability-sampling-boundary",
     relation: "produces",
     reason:
-      "Extended cell 공간과 reconstruction threshold가 sampling evidence를 해석할 protocol context를 제공합니다.",
+      "확장한 칸의 범위와 복원에 필요한 조각 수를 알아야 표본 검사 결과가 규약에서 무엇을 뜻하는지 판단할 수 있다.",
   },
   {
     from: "erasure-code-rate-overhead",
     to: "erasure-code-family-selection",
     relation: "constrains",
     reason:
-      "허용 가능한 storage·network overhead가 MDS·rateless·sparse family 선택 범위를 제한합니다.",
+      "추가로 쓸 수 있는 저장 공간과 네트워크 용량에 따라 MDS 부호, 복구 조각 수를 미리 정하지 않는 부호, 희소 그래프 부호 중에서 선택한다.",
   },
   {
     from: "reed-solomon-distance-budget",
     to: "erasure-code-family-selection",
     relation: "constrains",
     reason:
-      "Loss와 corruption을 구분한 failure target이 decoder family와 integrity 계층을 결정합니다.",
+      "소실과 손상을 구분해 허용할 실패율을 정한 뒤 복원 방식과 별도로 필요한 무결성 검사를 고른다.",
   },
   {
     from: "reed-solomon-evaluation-code",
     to: "reed-solomon-profile-identity",
     relation: "constrains",
     reason:
-      "Field와 ordered evaluation points·source mapping을 versioned profile에 기록해야 같은 abstract RS code를 wire에서 재현합니다.",
+      "유한체와 순서가 있는 평가 위치, 원본을 배치하는 규칙을 버전별로 기록해야 송신자와 수신자가 같은 RS 부호를 재현한다.",
   },
   {
     from: "reed-solomon-profile-identity",
@@ -68570,14 +68570,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reed-solomon-encoding-pipeline",
     relation: "extends",
     reason:
-      "Canonical polynomial evaluation construction을 profile validation·ordered execution·artifact identity가 있는 encoder로 확장합니다.",
+      "다항식의 평가값을 구하는 원리로 부호화 프로그램을 만든다. 설정을 검증하고 정해진 순서로 계산한 뒤 결과물의 식별 정보를 남긴다.",
   },
   {
     from: "reed-solomon-distance-budget",
     to: "reed-solomon-decoder-outcome",
     relation: "constrains",
     reason:
-      "2e+s≤n−k 경계 안팎을 recovered와 too-many-errors outcome으로 구분하고 보장 밖 후보를 success로 내지 않습니다.",
+      "2e+s≤n−k 조건에 비춰 복원 결과를 판단한다. 복원을 보장할 수 있는 범위를 벗어난 후보를 성공으로 기록하지 않는다.",
   },
   {
     from: "reed-solomon-encoding-pipeline",
@@ -68626,14 +68626,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "erasure-code-release-gate",
     relation: "evaluates",
     reason:
-      "Sampling independence·authenticity·availability failure를 release fixture로 재생합니다.",
+      "표본의 독립성과 조각의 일치 여부, 실제로 받을 수 있는지에 문제가 생긴 사례를 배포 전 시험에서 재현한다.",
   },
   {
     from: "erasure-code-family-selection",
     to: "erasure-code-release-gate",
     relation: "produces",
     reason:
-      "선택한 code·profile의 복원 보장과 비용을 동일 fixture에서 검증합니다.",
+      "같은 예시 파일과 손실 기록으로 선택한 부호와 설정의 복원 범위와 비용을 확인한다.",
   },
   {
     from: "isms-scope-dependency-boundary",
@@ -70661,14 +70661,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "consensus-family-assumption-matrix",
     relation: "extends",
     reason:
-      "고정 validator membership과 open resource-weighted influence를 같은 membership 질문에서 구분합니다.",
+      "고정된 검증자 명부에서 참여하는 방식과 누구나 자원을 투입해 영향력을 얻는 방식의 참가 조건을 구분한다.",
   },
   {
     from: "fork-choice-finality-separation",
     to: "consensus-finality-semantics-boundary",
     relation: "prerequisite",
     reason:
-      "현재 head 선택과 되돌림 제한 evidence를 나눠 deterministic·probabilistic finality를 비교합니다.",
+      "현재 체인의 끝을 고른 기록과 그 선택의 번복을 제한하는 근거를 나눠 확정이 결정적인지 확률적인지 비교한다.",
   },
   {
     from: "consensus-safety-liveness",
@@ -70682,21 +70682,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "consensus-client-latency-decomposition",
     relation: "constrains",
     reason:
-      "계열별 data·round·confirmation 경로가 client critical-path 항을 정합니다.",
+      "각 방식의 자료 전달, 통신 단계와 확인 절차에 따라 사용자가 실제로 기다린 경로가 달라진다.",
   },
   {
     from: "consensus-finality-semantics-boundary",
     to: "consensus-client-latency-decomposition",
     relation: "constrains",
     reason:
-      "어떤 evidence까지 기다렸는지를 latency endpoint와 함께 기록하게 합니다.",
+      "대기 시간을 어디까지 쟀는지, 그 시점에 어떤 근거를 확인했는지 함께 기록한다.",
   },
   {
     from: "consensus-client-latency-decomposition",
     to: "consensus-workload-fault-release-gate",
     relation: "evaluates",
     reason:
-      "같은 workload에서 batch·data·round·execution·queue와 p50/p99를 분리 비교합니다.",
+      "같은 부하에서 묶음 대기, 자료 전달, 통신 단계, 실행과 대기열을 나눠 p50과 p99를 비교한다.",
   },
   {
     from: "consensus-safety-liveness",
@@ -72844,14 +72844,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-switch-handshake-owner",
     relation: "prerequisite",
     reason:
-      "Handshake에서 합의한 channel과 Switch의 유일한 owner가 있어야 bytes의 목적지를 결정할 수 있습니다.",
+      "Handshake에서 함께 쓸 채널을 정하고 Switch에 각 채널의 담당자를 하나씩 등록해야 바이트를 어디로 보낼지 알 수 있다.",
   },
   {
     from: "cometbft-switch-handshake-owner",
     to: "cometbft-recv-goroutine-dispatch",
     relation: "produces",
     reason:
-      "Channel ID에 등록된 owner를 사용해 같은 recvRoutine이 완성 message를 Reactor에 전달합니다.",
+      "메시지를 조립한 수신 루틴이 채널 ID로 담당자를 찾아 같은 루틴 안에서 Reactor를 호출한다.",
   },
   {
     from: "cometbft-recv-goroutine-dispatch",
@@ -74752,7 +74752,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "avalanche-local-decision-network-boundary",
     relation: "constrains",
     reason:
-      "Sampling local decision을 classical certificate나 deterministic finality로 바꾸어 부르지 않게 합니다.",
+      "표본을 조사한 노드의 결정을 전통적 BFT의 인증서나 번복할 수 없는 확정으로 해석하지 않는다.",
   },
   {
     from: "filecoin-ec-poisson-win-count",
@@ -74822,7 +74822,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "filecoin-f3-ec-input-finalized-prefix",
     relation: "prerequisite",
     reason:
-      "현재 EC-valid weighted head가 F3 proposal을 제공하되 이전 finalized base와는 분리됩니다.",
+      "EC는 가중치로 고른 현재 체인을 F3에 제안한다. 이 후보와 이전에 확정한 기준점은 구분한다.",
   },
   {
     from: "gpbft-phase-certificate-transition",
@@ -74836,7 +74836,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "filecoin-f3-power-table-lookback-binding",
     relation: "constrains",
     reason:
-      "Previous finalized chain state와 manifest가 instance committee의 lookback·identity를 제한합니다.",
+      "앞서 확정한 체인 상태와 설정 명세가 이번 회차의 위원회를 어느 과거 시점에서 어떻게 식별할지 정한다.",
   },
   {
     from: "gpbft-weighted-strong-quorum",
@@ -74850,21 +74850,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "filecoin-f3-certificate-chain-catchup",
     relation: "prerequisite",
     reason:
-      "Trusted table과 validated diff가 다음 instance certificate 검증의 committee를 제공합니다.",
+      "신뢰한 투표권 표에 검증한 변경분을 적용해 다음 회차의 인증서를 검증할 위원회를 정한다.",
   },
   {
     from: "filecoin-f3-certificate-chain-catchup",
     to: "filecoin-f3-finality-fork-choice-fence",
     relation: "produces",
     reason:
-      "검증을 마친 latest contiguous certificate decision만 EC candidate prefix fence가 됩니다.",
+      "빠진 회차 없이 검증한 인증서 중 가장 최근의 결정이 EC 후보가 반드시 포함해야 할 구간을 정한다.",
   },
   {
     from: "fork-choice-finality-separation",
     to: "filecoin-f3-finality-fork-choice-fence",
     relation: "extends",
     reason:
-      "Generic head/finality 분리를 finalized prefix filter 뒤 EC weight 비교 순서로 구체화합니다.",
+      "체인의 현재 끝과 확정된 지점을 구분한다. 먼저 확정 구간을 포함한 후보만 남긴 뒤 EC 가중치를 비교한다.",
   },
   {
     from: "field-limb-canonical-representation",
@@ -76177,28 +76177,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lotus-suite-process-responsibility-map",
     relation: "prerequisite",
     reason:
-      "Lotus daemon이 provider services와 달리 chain candidate의 validation·execution을 소유하는 이유를 제공합니다.",
+      "저장 제공자의 서비스와 Lotus 데몬이 맡은 일을 비교해, Lotus가 체인 후보를 검증하고 실행하는 이유를 설명한다.",
   },
   {
     from: "lotus-suite-process-responsibility-map",
     to: "lotus-chain-provider-artifact-handoff",
     relation: "produces",
     reason:
-      "분리된 process owners가 tipset·deal·sector·proof·message artifacts를 명시적 handoff로 교환합니다.",
+      "각 프로세스는 블록 묶음·계약·섹터·증명·메시지를 넘길 때 주고받은 산출물을 명확히 기록한다.",
   },
   {
     from: "rust-fil-proofs-phase-output-envelope",
     to: "lotus-chain-provider-artifact-handoff",
     relation: "extends",
     reason:
-      "Proof phase receipt를 provider job에서 canonical chain message와 state receipt까지 확장합니다.",
+      "증명 단계의 영수증을 저장 제공자의 작업에서 현재 체인의 메시지와 상태 영수증까지 연결한다.",
   },
   {
     from: "lotus-chain-provider-artifact-handoff",
     to: "lotus-suite-operations-release-gate",
     relation: "evaluates",
     reason:
-      "Artifact lineage와 canonical chain effect parity가 compatible suite revision의 채택을 결정합니다.",
+      "산출물이 같은 작업에서 이어졌는지, 현재 체인에 반영된 결과가 일치하는지 보고 호환되는 버전 조합을 채택한다.",
   },
   {
     from: "filecoin-ec-compatible-tipset",

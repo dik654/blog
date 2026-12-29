@@ -11214,33 +11214,33 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "erasure-coding": {
-    title: "Erasure coding 기초 글이 소유하는 범위",
+    title: "파일 조각을 저장하고 복원하는 조건",
     owns: [
-      "(n,k) symbol identity·rate·overhead·erasure/error recovery contract",
-      "Reed–Solomon evaluation·interpolation·distance budget의 초심자 수치 경로",
-      "2D extension·DAS sampling bound와 Celestia 계열·Ethereum PeerDAS 구현 경계",
-      "RS·RaptorQ·LDPC workload 선택과 correctness-first release gate",
+      "(n,k) 설정에서 조각 번호와 부호율, 추가 저장 비율을 확인하고 소실과 오류가 있을 때 복원 조건을 따진다.",
+      "작은 수를 써서 리드·솔로몬 부호의 평가와 보간을 살펴보고 최소 거리로 복원 범위를 구한다.",
+      "2차원 확장과 데이터 가용성 표본 검사(DAS)의 전제를 살피고 셀레스티아와 이더리움 PeerDAS의 배치를 비교한다.",
+      "쓰임에 따라 RS, RaptorQ, LDPC를 비교하고 배포 전에 복원 결과가 정확한지 확인한다.",
     ],
     reuses: [
       {
-        label: "Field 연산·polynomial root bound",
+        label: "유한체 연산과 다항식의 근 개수",
         href: "/cs/crypto/finite-field-theory",
       },
-      { label: "Lagrange interpolation", href: "/cs/crypto/lagrange" },
-      { label: "Ethereum blob·KZG·PeerDAS", href: "/cs/blockchain/da-theory" },
+      { label: "라그랑주 보간", href: "/cs/crypto/lagrange" },
+      { label: "이더리움 블롭과 KZG, PeerDAS", href: "/cs/blockchain/da-theory" },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "RS·RaptorQ·LDPC의 protocol profile은 RFC 5510·6330·5170에 각각 귀속하고 family 전체의 보편 성능으로 확대하지 않는다.",
+        rule: "RS와 RaptorQ, LDPC의 설정은 각각 RFC 5510, 6330, 5170에 따른다. 특정 설정에서 얻은 성능을 같은 계열의 모든 부호에 적용할 수는 없다.",
       },
       {
         kind: "primary-source",
-        rule: "2D DAS construction은 Al-Bassam et al. 논문에, Ethereum의 current 1D row extension·column sampling은 Final EIP-7594에 분리해 귀속한다.",
+        rule: "2차원 DAS 구성은 Al-Bassam 등의 논문에서, 이더리움의 1차원 행 확장과 열 단위 표본 검사는 EIP-7594 최종안에서 확인한다.",
       },
       {
         kind: "project-claim",
-        rule: "Sample 성공·MDS·commitment를 availability·integrity·confidentiality·production safety의 자동 보장으로 확대하지 않는다.",
+        rule: "표본 응답과 MDS 복원 조건, 커밋먼트 확인만으로 가용성이나 무결성, 기밀성, 실제 서비스 운영에 필요한 조건이 모두 보장되지는 않는다.",
       },
     ],
   },
@@ -13610,34 +13610,34 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "consensus-comparison": {
-    title: "합의 protocol 종합 비교 글이 소유하는 범위",
+    title: "합의 방식을 비교할 때 확인하는 기록",
     owns: [
-      "Classical/DAG BFT·Nakamoto·sampling 계열의 membership·evidence·finality assumption matrix",
-      "Client latency 분해와 같은 workload/fault의 protocol 선택 release gate",
+      "전통적 BFT·DAG-BFT·나카모토 방식과 표본 조사 방식의 참가 자격, 결정 근거와 확정 조건",
+      "사용자 대기 시간을 구간별로 나누고 같은 부하와 장애에서 채택할 후보를 가리는 기준",
     ],
     reuses: [
       {
-        label: "Consensus safety·liveness",
+        label: "합의의 안전성과 진행성",
         href: "/cs/blockchain/distributed-systems#overview",
       },
-      { label: "SMR total order·apply", href: "/cs/blockchain/smr-theory" },
+      { label: "상태 머신 복제에서 순서 결정과 실행", href: "/cs/blockchain/smr-theory" },
       {
-        label: "Permissionless fork choice",
+        label: "누구나 참여하는 체인의 갈래 선택",
         href: "/cs/blockchain/consensus-mechanisms",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Partial synchrony와 Nakamoto confirmation은 DLS·Bitcoin 원문의 서로 다른 model 범위로 인용한다.",
+        rule: "부분 동기성은 DLS 논문에서, 나카모토 방식의 확인 조건은 비트코인 원문에서 다룬 모형의 범위 안에서 해석한다.",
       },
       {
         kind: "project-measurement",
-        rule: "동일 client endpoint·payload·offered load·fault schedule에서 finality endpoint를 명시하고 paired 측정한다.",
+        rule: "사용자 위치와 전송할 자료, 부하, 장애 일정을 고정한다. 어느 기록을 확정으로 보고 측정을 끝냈는지 명시한 뒤 같은 조건끼리 짝지어 비교한다.",
       },
       {
         kind: "project-claim",
-        rule: "결정적 certificate와 확률적 confirmation·sampling error를 동일 confidence 값으로 환산하지 않는다.",
+        rule: "번복을 금지하는 인증서와 확률적 확인, 표본 조사의 오류를 하나의 신뢰도 값으로 환산하지 않는다.",
       },
     ],
   },
@@ -15453,30 +15453,30 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "filecoin-f3": {
-    title: "Filecoin F3 EC integration·certificate sync 글이 소유하는 범위",
+    title: "Filecoin F3의 체인 선택과 인증서 동기화",
     owns: [
-      "EC proposal·finalized base·versioned power-table instance binding",
-      "Certificate-chain catch-up과 finalized-prefix fork-choice fence",
+      "회차별 EC 후보와 확정 기준점, 해당 버전의 투표권 표를 대조하는 과정",
+      "빠진 인증서를 차례로 따라잡고 확정 구간을 유지하는 체인을 고르는 과정",
     ],
     reuses: [
       {
-        label: "Expected Consensus head",
+        label: "기대 합의가 선택한 체인의 끝",
         href: "/cs/blockchain/expected-consensus",
       },
-      { label: "GPBFT quorum·phases", href: "/cs/blockchain/gossipbft" },
+      { label: "GPBFT의 정족수와 합의 단계", href: "/cs/blockchain/gossipbft" },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "F3 semantics는 FIP-0086, certificate exchange는 go-f3 v0.8.14, Lotus adapter는 v1.36.2에 각각 귀속한다.",
+        rule: "F3의 동작은 FIP-0086에서, 인증서 교환은 go-f3 v0.8.15에서, Lotus 어댑터는 v1.38.3에서 확인한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Stale table·skipped instance·wrong network·F3 halt·conflicting heavy branch를 재생한다.",
+        rule: "오래된 투표권 표, 빠진 회차, 다른 네트워크의 인증서, F3 중단, 확정 구간과 충돌하는 더 무거운 갈래를 각각 예로 든다.",
       },
       {
         kind: "project-claim",
-        rule: "EC progress나 latest certificate 한 장을 trusted finality·application release로 확대하지 않는다.",
+        rule: "EC가 진행하거나 최신 인증서 한 장을 받았어도 확정 여부와 애플리케이션의 후속 처리 조건은 따로 확인해야 한다.",
       },
     ],
   },
@@ -16430,31 +16430,31 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "filecoin-lotus": {
-    title: "Lotus suite process·artifact handoff 글이 소유하는 범위",
+    title: "Lotus와 Curio에서 확인할 기록과 그 근거",
     owns: [
-      "Lotus daemon·provider scheduler·worker·Boost process responsibility map",
-      "Tipset·deal·sector·proof·message artifact handoff와 suite release gate",
+      "Lotus 데몬, 저장 제공자의 작업 배정 프로그램과 실행 노드, Boost가 맡는 일",
+      "블록 묶음·계약·섹터·증명·메시지의 산출물을 연결하고 함께 배포할 버전을 확인하는 방법",
     ],
     reuses: [
       {
-        label: "Expected Consensus",
+        label: "기대 합의(Expected Consensus)",
         href: "/cs/blockchain/expected-consensus",
       },
-      { label: "Filecoin proof API", href: "/cs/blockchain/filecoin-proofs" },
-      { label: "Deal lifecycle", href: "/cs/blockchain/lotus-market" },
+      { label: "Filecoin 증명 API", href: "/cs/blockchain/filecoin-proofs" },
+      { label: "보관 계약의 단계", href: "/cs/blockchain/lotus-market" },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Process 역할은 current official docs, source behavior는 Lotus v1.36.0 commit 154c0c3에 각각 귀속한다.",
+        rule: "프로그램의 역할은 공식 문서에서, 실제 동작은 Lotus v1.38.3 커밋 29d72bd와 Curio v1.29.0 커밋 409a2ab에서 확인한다.",
       },
       {
         kind: "project-measurement",
-        rule: "같은 network·actor·proof·service manifest에서 artifact lineage, failure recovery와 e2e receipt를 재생한다.",
+        rule: "네트워크·액터·증명·서비스 설정 목록을 고정하고 산출물 이력과 장애 복구 과정, 처음부터 끝까지 각 단계의 영수증을 대조한다.",
       },
       {
         kind: "project-claim",
-        rule: "Component 존재·health를 compatible state·deadline success·retrieval SLA로 확대하지 않는다.",
+        rule: "각 프로그램이 설치돼 정상 응답해도 상태가 호환되는지, 기한을 지킬지, 파일 전달 서비스 수준 협약(SLA)을 충족할지 알 수 없다.",
       },
     ],
   },

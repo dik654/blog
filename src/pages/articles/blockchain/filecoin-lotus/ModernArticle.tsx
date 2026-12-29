@@ -23,36 +23,32 @@ export default function ModernFilecoinLotusArticle() {
   const sidebar = useCodeSidebar();
 
   return <>
-    <article className="space-y-14">
+    <article className="min-w-0 space-y-14 wrap-anywhere">
       <section id="overview" className="scroll-mt-24 space-y-6">
-        <header className="space-y-3">
-          <p className="text-sm font-semibold text-primary">파일 D7 하나의 전체 경로</p>
-          <h2 className="text-3xl font-bold tracking-tight">Lotus와 Curio는 체인 상태와 저장 작업을 나누어 맡습니다</h2>
-        </header>
+          <p className="text-sm font-semibold text-primary">파일 D7의 경로</p>
+          <h2 className="text-3xl font-bold tracking-tight">Curio가 보관 작업을 맡고 Lotus가 체인 상태를 확인한다</h2>
         <LotusSuiteTraceViz />
         <p className="text-lg leading-8 text-foreground/90">
-          사용자가 파일 D7을 보관한 뒤 다시 내려받는 과정을 따라갑니다. Curio는 piece를 받고 sector 작업을 DB에 등록하며 실행 노드에 배정합니다. 계산이 끝나면 Lotus RPC를 통해 메시지를 제출하고, Lotus는 블록을 검증·실행해 체인 상태와 영수증을 만듭니다. 마지막에는 retrieval 경로가 저장된 bytes를 찾아 사용자에게 돌려줍니다.
+          사용자가 파일 D7을 올리면 Curio는 데이터 조각(piece)을 받는다. 이 조각을 담을 저장 구역을 섹터(sector)라고 한다. Curio는 섹터 42를 준비하는 작업 701을 데이터베이스(DB)에 등록하고 노드 27에 맡긴다. 계산이 끝나면 Lotus의 원격 호출(RPC)로 메시지 M42를 제출한다. Lotus는 블록을 검증하고 메시지를 실행해 체인 상태를 갱신하고 영수증을 남긴다. 나중에 사용자가 파일을 요청하면 파일 전달 서비스가 저장한 바이트를 찾아 돌려준다.
         </p>
         <p>
-          이 글이 답할 질문은 하나입니다. <strong>한 파일이 업로드·작업·체인·전달을 지날 때 각 상태는 어디에 남고 누가 그 상태를 바꿀 수 있습니까?</strong> “업로드 완료”를 “체인 반영 완료”나 “다운로드 가능”으로 바꾸어 부르지 않고, 단계마다 다음 단계가 확인할 증거를 남깁니다.
+          <strong>파일 D7을 어느 단계까지 처리했는지 알려면 누구의 기록을 봐야 할까?</strong> 업로드 영수증으로는 메시지 M42가 체인에 들어갔는지, 사용자가 지금 파일을 내려받을 수 있는지 알 수 없다. 각 단계에서 남긴 기록을 다음 단계의 기록과 대조해야 한다.
         </p>
         <ContentBoundary article="filecoin-lotus" />
       </section>
 
       <section id="process-map" className="scroll-mt-24 space-y-6">
-        <header>
-          <p className="text-sm font-semibold text-primary">01 · 소유권</p>
-          <h2 className="mt-2 text-2xl font-bold">프로세스가 함께 떠 있어도 상태 원장은 서로 다릅니다</h2>
-        </header>
+          <p className="text-sm font-semibold text-primary">01 · 기록 담당</p>
+          <h2 className="mt-2 text-2xl font-bold">한 서버에서도 프로그램마다 갱신하는 기록이 다르다</h2>
         <LotusOwnershipMapViz />
         <p>
-          Lotus의 <code>ChainStore</code>와 <code>StateManager</code>는 검증된 tipset, state root와 receipt root를 읽고 실행합니다. Curio의 HarmonyTask는 작업 행, <code>owner_id</code>, 재시도 횟수와 실행 이력을 HarmonyDB에 기록합니다. 계산 노드는 piece·scratch·sector 경로에 산출물을 쓰고, 시장·retrieval 경로는 사용자 요청과 전달 결과를 관리합니다.
+          Lotus의 <code>ChainStore</code>와 <code>StateManager</code>는 검증한 블록 묶음(tipset)을 읽고 실행 결과를 상태 루트와 영수증 루트로 확인한다. Curio의 작업 관리 기능인 HarmonyTask는 HarmonyDB에 작업을 한 행씩 등록하고 담당 노드의 번호(<code>owner_id</code>), 재시도 횟수와 실행 이력을 기록한다. 계산 노드는 데이터 조각과 임시 파일(scratch), 섹터를 저장하는 경로에 산출물을 쓴다. 계약을 받는 서비스와 파일을 돌려주는 서비스는 사용자 요청과 전달 결과를 관리한다.
         </p>
         <p>
-          이 경계를 알아야 장애를 잘못 진단하지 않습니다. Curio 작업이 성공했다고 Lotus의 canonical chain 포함이 증명되는 것은 아니며, Lotus가 sector의 actor state를 보여 준다고 사용자가 지금 bytes를 받을 수 있다는 뜻도 아닙니다. 실제 배포에서 여러 역할을 한 서버에 합칠 수는 있어도 authoritative writer는 상태별로 하나여야 합니다.
+          어느 기록을 볼지 정하면 장애가 생긴 곳을 좁힐 수 있다. Curio에 작업 성공 기록이 있어도 메시지가 현재 채택한 체인에 들어갔는지는 알 수 없다. Lotus에서 섹터를 관리하는 액터의 상태가 보여도 사용자가 당장 파일을 받을 수 있다는 보장은 없다. 여러 프로그램을 한 서버에서 실행하더라도 각 상태의 원본을 갱신하는 주체는 하나여야 한다.
         </p>
         <p>
-          Curio v1.29.0 릴리스는 새 저장 계약의 market intake를 Curio의 Market 2.0 경로로 안내합니다. 따라서 이 글은 별도 Boost 배포를 모든 provider가 반드시 거치는 기본 경로처럼 그리지 않습니다. Boost를 함께 운영한다면 proposal·piece·message 영수증을 잇는 별도 서비스 경계로 표시해야 합니다.
+          Curio v1.29.0에서는 Market 2.0으로 새 저장 계약을 받는다. 모든 저장 제공자가 Boost를 따로 설치해야 하는 것은 아니다. Boost도 운영한다면 별도 서비스로 구분하고 계약 제안과 데이터 조각, 메시지의 영수증을 연결해 둔다.
         </p>
         <div className="not-prose flex flex-wrap gap-3">
           <CodeViewButton label="Lotus FilecoinEC" onClick={() => sidebar.open("lotus-filecoin-ec", codeRefs["lotus-filecoin-ec"])} />
@@ -62,121 +58,116 @@ export default function ModernFilecoinLotusArticle() {
         </div>
         <div id="paper-curio-design">
           <CitationBlock type="code" citeKey={1} source="Curio design · v1.29.0 commit 409a2ab" href={CURIO_DESIGN}>
-            <p><strong>문제:</strong> 여러 provider node가 sealing·proof·message 작업을 durable state로 나누어 실행해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> Pinned design은 HarmonyDB, task engine, storage paths와 chain-facing 작업의 책임을 설명합니다.</p>
-            <p><strong>중요 가정:</strong> Curio v1.29.0 코드와 같은 schema·설정·Lotus 연결을 사용합니다.</p>
-            <p><strong>근거 범위:</strong> 해당 revision의 설계 문서와 source에 존재하는 구조에 한정합니다.</p>
-            <p><strong>일반화 금지:</strong> 문서가 provider의 처리량·고가용성이나 모든 storage topology를 보장하지 않습니다.</p>
+            <p><strong>문제</strong> 저장 제공자의 여러 노드가 섹터 봉인(sealing), 증명 생성과 메시지 제출을 나눠 맡는다. 노드가 꺼져도 작업 상태가 남아야 한다.</p>
+            <p><strong>핵심 기여</strong> 이 버전의 설계 문서는 HarmonyDB, 작업 엔진, 저장 경로와 체인에 연결하는 작업의 역할을 설명한다.</p>
+            <p><strong>중요 가정</strong> Curio v1.29.0 코드에 맞는 DB 구조와 설정, Lotus 연결을 사용한다.</p>
+            <p><strong>근거 범위</strong> 해당 버전의 설계 문서와 소스에서 확인한 구조를 다룬다.</p>
+            <p><strong>일반화 금지</strong> 이 문서가 저장 제공자의 처리량이나 높은 가용성을 보장하지는 않는다. 저장 장치의 구성도 제공자마다 다를 수 있다.</p>
           </CitationBlock>
         </div>
         <div id="paper-lotus-release">
           <CitationBlock type="code" citeKey={2} source="Lotus v1.38.3 release" href={LOTUS_RELEASE}>
-            <p><strong>문제:</strong> 실제 node revision과 그 binary를 만든 Go 보안 버전을 고정해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> v1.38.3은 Go 1.26.10으로 node·miner·worker를 다시 빌드해 알려진 손상 intermediate certificate를 <code>crypto/x509</code>이 거절하게 한 patch release입니다.</p>
-            <p><strong>중요 가정:</strong> 배포 network, actor bundle, proof parameter와 database migration 조건을 함께 맞춥니다.</p>
-            <p><strong>근거 범위:</strong> 공식 release와 tag의 기능 존재에 한정합니다.</p>
-            <p><strong>일반화 금지:</strong> 최신 tag라는 사실이 현재 장비에서의 안정성·처리량을 증명하지는 않습니다.</p>
+            <p><strong>문제</strong> 실제 노드의 소스 버전과 실행 파일을 빌드할 때 쓴 Go의 보안 패치 버전을 고정해야 한다.</p>
+            <p><strong>핵심 기여</strong> v1.38.3에서는 노드·채굴기·작업자 프로그램을 Go 1.26.10으로 다시 빌드했다. 이 패치에서 <code>crypto/x509</code>는 손상이 알려진 중간 인증서를 거부한다.</p>
+            <p><strong>중요 가정</strong> 배포할 네트워크, 액터 묶음, 증명 매개변수와 DB 이전 조건을 함께 맞춘다.</p>
+            <p><strong>근거 범위</strong> 공식 릴리스와 태그에서 확인한 기능만 다룬다.</p>
+            <p><strong>일반화 금지</strong> 최신 태그만 보고 현재 장비의 안정성이나 처리량을 판단할 수 없다.</p>
           </CitationBlock>
         </div>
       </section>
 
       <section id="artifact-handoff" className="scroll-mt-24 space-y-6">
-        <header>
           <p className="text-sm font-semibold text-primary">02 · 작업</p>
-          <h2 className="mt-2 text-2xl font-bold">HarmonyDB의 owner_id가 실행 권한을 한 노드에만 줍니다</h2>
-        </header>
+          <h2 className="mt-2 text-2xl font-bold">작업 701을 맡은 노드 번호는 owner_id에 남는다</h2>
         <CurioTaskLifecycleViz />
         <p>
-          작업은 <code>owner_id=NULL</code>인 대기 행으로 시작합니다. 각 노드는 동시 실행 한도, CPU·RAM·GPU·저장 경로와 task별 <code>CanAccept</code> 조건을 검사합니다. 후보 하나가 <code>FOR UPDATE SKIP LOCKED</code>로 행을 잠그고 자신의 machine ID를 기록한 뒤에야 <code>Do</code>를 실행합니다.
+          처음에 작업 701은 담당자가 없는 대기 행(<code>owner_id=NULL</code>)이다. 각 노드는 동시에 실행할 수 있는 작업 수, CPU·RAM·GPU와 저장 경로를 확인하고 작업별 <code>CanAccept</code> 조건을 검사한다. 조건을 통과한 노드 중 하나가 <code>FOR UPDATE SKIP LOCKED</code>로 행을 잠그고 자신의 번호를 기록한다. 그때부터 이 노드만 <code>Do</code>를 실행한다.
         </p>
         <p>
-          실행 중에는 <code>stillOwned</code>를 확인합니다. 소유권을 잃은 노드가 같은 체인 메시지나 파일 변경을 계속 만들면 중복 외부 효과가 생길 수 있기 때문입니다. 성공한 작업은 active table에서 지우고 history에 남깁니다. 재시도 가능한 실패는 <code>owner_id</code>를 다시 비우고 retry 수를 올립니다.
+          작업 중에는 <code>stillOwned</code>로 여전히 실행 권한이 있는지 확인한다. 권한을 잃은 노드가 계속 일하면 같은 메시지를 또 보내거나 파일을 두 번 바꿀 수 있다. 성공한 작업은 진행 중인 작업 표에서 지우고 실행 이력에 남긴다. 실패한 작업을 다시 시도할 수 있다면 <code>owner_id</code>를 비우고 재시도 횟수를 올린다.
         </p>
         <RecoveryCheckViz />
         <p>
-          예를 들어 node 27이 TreeR 계산을 마친 직후 종료됐다고 하겠습니다. 재시작한 scheduler는 DB 행만 보고 proof와 체인 메시지가 모두 끝났다고 판단하면 안 됩니다. 저장 경로의 artifact digest, 제출한 message CID, Lotus receipt를 차례로 대조한 뒤 누락된 단계부터 다시 시작해야 합니다.
+          노드 27이 TreeR 계산을 마친 직후 꺼졌다고 하자. 작업 배정 프로그램이 다시 시작해 DB 행을 읽어도 증명을 만들었는지, 메시지를 제출했는지까지는 알 수 없다. 저장 경로에 남은 산출물의 요약값(digest), 제출한 메시지의 내용 식별자(CID), Lotus의 영수증을 차례로 대조한다. 빠진 단계부터 재개하면 이미 처리한 일을 반복하지 않아도 된다.
         </p>
         <div className="not-prose flex flex-wrap gap-3">
           <CodeViewButton label="Curio TaskInterface · stillOwned" onClick={() => sidebar.open("curio-task-interface", codeRefs["curio-task-interface"])} />
-          <CodeViewButton label="Curio SQL claim · 완료 기록" onClick={() => sidebar.open("curio-task-claim", codeRefs["curio-task-claim"])} />
+          <CodeViewButton label="Curio SQL 작업 배정과 완료 기록" onClick={() => sidebar.open("curio-task-claim", codeRefs["curio-task-claim"])} />
         </div>
         <div id="paper-curio-task">
           <CitationBlock type="code" citeKey={3} source="Curio HarmonyTask · v1.29.0 commit 409a2ab" href={CURIO_TASK}>
-            <p><strong>문제:</strong> 여러 process가 같은 task를 경쟁해도 한 owner만 외부 효과를 만들고, 종료 뒤에는 안전하게 재개해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> Resource·CanAccept 검사, SQL claim, owner 갱신, 성공 history와 재시도 상태 전이를 구현합니다.</p>
-            <p><strong>중요 가정:</strong> HarmonyDB transaction과 machine identity가 정상이며 개별 task도 <code>stillOwned</code> 계약을 지킵니다.</p>
-            <p><strong>근거 범위:</strong> Pinned HarmonyTask handler의 배정·완료 처리에 한정합니다.</p>
-            <p><strong>일반화 금지:</strong> 공통 task engine만으로 proof artifact·message submission·storage durability의 정확성이 보장되지는 않습니다.</p>
+            <p><strong>문제</strong> 여러 프로세스가 같은 작업을 맡으려 해도 한 노드만 메시지를 보내거나 파일을 바꿔야 한다. 그 노드가 종료된 뒤에도 작업을 안전하게 재개할 수 있어야 한다.</p>
+            <p><strong>핵심 기여</strong> 자원과 CanAccept 조건을 검사한 뒤 SQL로 작업을 배정한다. 담당 노드와 성공 이력을 기록하고 실패하면 재시도 상태를 갱신한다.</p>
+            <p><strong>중요 가정</strong> HarmonyDB 트랜잭션과 노드 식별자가 정상이고 각 작업이 <code>stillOwned</code>의 결과를 따른다고 가정한다.</p>
+            <p><strong>근거 범위</strong> 지정한 버전의 HarmonyTask 처리기가 작업을 배정하고 완료를 기록하는 과정만 다룬다.</p>
+            <p><strong>일반화 금지</strong> 작업 엔진만으로는 증명 산출물이 정확한지, 메시지가 제대로 제출됐는지, 저장한 자료가 계속 남아 있는지 보장할 수 없다.</p>
           </CitationBlock>
         </div>
       </section>
 
       <section id="operations" className="scroll-mt-24 space-y-6">
-        <header>
           <p className="text-sm font-semibold text-primary">03 · 완료</p>
-          <h2 className="mt-2 text-2xl font-bold">업로드·계산·제출·체인·전달의 영수증을 따로 확인합니다</h2>
-        </header>
+          <h2 className="mt-2 text-2xl font-bold">업로드부터 파일 전달까지 다섯 단계의 영수증을 확인한다</h2>
         <LotusCompletionBoundaryViz />
         <p>
-          업로드 영수증은 piece bytes와 CID를 받았다는 뜻입니다. 계산 영수증은 commitment와 proof 산출물이 생겼다는 뜻이고, 제출 영수증은 메시지를 Lotus에 보냈다는 뜻입니다. 체인 영수증은 canonical tipset에서 actor state와 실행 결과를 확인했다는 뜻입니다. 사용자에게 bytes를 돌려주고 CID가 일치해야 전달까지 끝납니다.
+          업로드 영수증은 데이터 조각의 바이트와 CID를 받았다는 기록이다. 계산 영수증이 있으면 데이터에 대응하는 값인 커미트먼트(commitment)과 증명 산출물이 생긴 것이다. 제출 영수증으로는 메시지를 Lotus에 보낸 사실을 확인한다. 현재 체인이 채택한 블록 묶음에서 액터 상태와 실행 결과를 확인해야 체인 영수증을 얻는다. 마지막으로 사용자에게 파일을 돌려주고 받은 바이트의 CID가 원래 값과 일치해야 전달이 끝난다.
         </p>
         <ExplainedFormula
-          question="서비스가 파일 D7을 사용할 수 있다고 표시하려면 어떤 증거가 필요합니까?"
-          idea={<>체인 반영, 현재 provider profile, artifact lineage와 작업 소유권을 같은 sector·message identity로 연결합니다. Retrieval 완료를 표시할 때는 전달된 bytes의 CID도 추가로 확인합니다.</>}
+          question="파일 D7을 사용할 수 있다고 표시하려면 어떤 기록이 맞아야 할까?"
+          idea={<>같은 섹터와 메시지를 기준으로 체인 영수증, 저장 제공자의 현재 버전과 설정, 산출물 이력, 작업 담당 기록을 대조한다. 파일 전달까지 완료했다고 표시하려면 받은 바이트의 CID도 확인해야 한다.</>}
           formula={String.raw`A_{ready}=A_{chain}\land A_{profile}\land A_{lineage}\land A_{owner}`}
-          annotatedFormula={String.raw`\underbrace{A_{ready}}_{\text{사용 가능 판정}}=\underbrace{A_{chain}}_{\text{체인 영수증}}\land\underbrace{A_{profile}}_{\text{버전·설정}}\land\underbrace{A_{lineage}}_{\text{산출물 계보}}\land\underbrace{A_{owner}}_{\text{단일 소유권}}`}
+          mobileFormula={String.raw`\begin{aligned}A_{ready}&=A_{chain}\\&\land A_{profile}\\&\land A_{lineage}\\&\land A_{owner}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\underbrace{A_{ready}}_{\text{사용 가능 판정}}&=\underbrace{A_{chain}}_{\text{체인 영수증}}\land\underbrace{A_{profile}}_{\text{버전·설정}}\\&\land\underbrace{A_{lineage}}_{\text{산출물 이력}}\land\underbrace{A_{owner}}_{\text{담당 노드 한 곳}}\end{aligned}`}
           operations={[
-            { expression: String.raw`A_{chain}=1`, annotation: ["같은 message CID의 receipt와 actor state를 확인", "제출 응답만으로는 1이 아님"] },
-            { expression: String.raw`A_{profile}\land A_{lineage}`, annotation: ["Lotus·Curio·proof profile을 고정", "piece·sector·proof digest를 같은 작업 계보로 연결"] },
-            { expression: String.raw`A_{owner}=1`, annotation: ["현재 task owner와 완료 history가 모순되지 않음", "소유권을 잃은 worker의 외부 효과는 거절"] },
+            { expression: String.raw`A_{chain}=1`, annotation: ["같은 메시지 CID의 영수증과 액터 상태를 확인한다.", "제출 응답만으로는 1이 되지 않는다."] },
+            { expression: String.raw`A_{profile}\land A_{lineage}`, annotation: ["Lotus·Curio와 증명 설정을 고정한다.", "데이터 조각·섹터·증명의 요약값이 같은 작업에서 이어졌는지 본다."] },
+            { expression: String.raw`A_{owner}=1`, annotation: ["현재 담당자와 완료 이력이 일치해야 한다.", "권한을 잃은 노드가 요청한 변경은 거부한다."] },
           ]}
           terms={[
-            { symbol: "Aready", name: "서비스 사용 가능", description: "선택한 완료 경계까지 필요한 증거가 모두 맞으면 1입니다." },
-            { symbol: "Achain", name: "체인 영수증", description: "메시지 실행 결과와 actor state가 요구한 confidence에서 canonical이면 1입니다." },
-            { symbol: "Aprofile", name: "호환 프로필", description: "Lotus·Curio·actor·proof 설정이 검증한 조합과 같으면 1입니다." },
-            { symbol: "Alineage", name: "산출물 계보", description: "PieceCID, sector, commitment, proof와 message가 같은 요청에서 이어졌으면 1입니다." },
-            { symbol: "Aowner", name: "작업 소유권", description: "현재 실행자와 history가 DB의 단일 owner 전이와 일치하면 1입니다." },
+            { symbol: "Aready", name: "서비스 사용 가능", description: "확인하려는 단계까지 필요한 증거가 모두 맞으면 1이다." },
+            { symbol: "Achain", name: "체인 영수증", description: "정책에서 정한 확인 수준을 채운 뒤에도 메시지 실행 결과와 액터 상태가 현재 체인에 남아 있으면 1이다." },
+            { symbol: "Aprofile", name: "버전과 설정", description: "Lotus·Curio·액터·증명 설정이 검증한 조합과 같으면 1이다." },
+            { symbol: "Alineage", name: "산출물 이력", description: "PieceCID, 섹터, 커미트먼트, 증명과 메시지가 같은 요청에서 이어졌으면 1이다." },
+            { symbol: "Aowner", name: "작업 담당자", description: "현재 실행자와 이력이 DB에서 한 번에 한 노드에만 작업을 맡긴 기록과 일치하면 1이다." },
           ]}
           assumptions={[
-            "모든 영수증은 같은 piece D7, sector 42와 message M42를 가리킵니다.",
-            "Chain confidence와 reorg 처리 기준은 배포 정책에서 별도로 정합니다.",
-            "Retrieval 성공을 주장하려면 받은 bytes의 CID 검증을 이 식 뒤에 추가합니다.",
+            "모든 영수증은 같은 데이터 조각 D7, 섹터 42와 메시지 M42를 가리킨다.",
+            "체인에서 요구하는 확인 수준과 체인 재구성 처리 기준은 배포 정책에서 따로 정한다.",
+            "파일 전달이 성공했는지 판단할 때는 이 식을 적용한 뒤 받은 바이트의 CID도 확인한다.",
           ]}
-          interpretation="Achain이 1이어도 artifact 계보가 끊겼거나 현재 작업 owner가 모순되면 서비스는 완료로 표시하지 않습니다. 실패한 단계의 소유자부터 조사하고 이미 확인한 외부 효과는 반복하지 않습니다."
+          interpretation="Achain이 1이어도 산출물 이력이 끊겼거나 현재 담당자가 기록과 다르면 완료로 표시하지 않는다. 어긋난 단계의 담당자부터 확인하고 이미 반영한 변경은 되풀이하지 않는다."
         />
       </section>
 
       <section id="release-gate" className="scroll-mt-24 space-y-6">
-        <header>
           <p className="text-sm font-semibold text-primary">04 · 배포</p>
-          <h2 className="mt-2 text-2xl font-bold">Lotus·Curio·proof 조합을 하나의 배포 단위로 검증합니다</h2>
-        </header>
+          <h2 className="mt-2 text-2xl font-bold">Lotus·Curio와 증명 설정을 한 묶음으로 시험한다</h2>
         <LotusReleaseBundleViz />
         <p>
-          이 글의 코드 범위는 Lotus v1.38.3 tag와 Curio v1.29.0 tag에 고정했습니다. 하지만 tag 두 개가 존재한다고 서로 호환되거나 현재 provider에서 안전하다는 뜻은 아닙니다. Canary에는 actor·network version, Curio DB migration, proof parameter, sector size와 storage path profile을 함께 기록합니다.
+          여기서 살펴본 소스의 태그는 Lotus v1.38.3과 Curio v1.29.0이다. 태그가 두 개 다 있어도 서로 호환되는지, 지금 쓰는 장비에서 안전한지 알 수 없다. 일부 장비에 먼저 배포해 시험할 때는 액터와 네트워크 버전, Curio DB를 옮기는 절차, 증명 매개변수, 섹터 크기와 저장 경로 설정을 함께 기록한다.
         </p>
         <p>
-          같은 작은 piece fixture로 업로드, task claim, CommD·CommR·proof, message inclusion과 retrieval을 끝까지 실행합니다. Worker 종료, Lotus RPC timeout, DB owner 회수와 chain reorg를 단계별로 주입하고 중복 메시지·고아 artifact·잘못된 완료 표시가 없는지 확인합니다. 이 글은 해당 조합의 처리량이나 가용성을 측정하지 않았습니다.
+          같은 작은 데이터 조각을 올리고 작업을 배정한 뒤 CommD·CommR와 증명을 만든다. 메시지가 체인에 포함되고 사용자가 파일을 돌려받을 때까지 확인한다. 작업 노드 종료, Lotus RPC 응답 시간 초과, DB의 실행 권한 회수, 체인 재구성을 단계별로 재현한다. 같은 메시지를 두 번 보냈는지, 연결이 끊긴 산출물이 남았는지, 완료 표시가 잘못됐는지 살핀다. 이 글에서는 이 조합의 처리량이나 가용성을 측정하지 않았다.
         </p>
         <p>
-          되돌릴 때는 binary만 낮추지 않습니다. Lotus database와 network migration의 역호환 조건, Curio schema snapshot, 이전 proof parameter bundle과 routing 설정을 함께 확인합니다. 이미 chain에 포함된 메시지는 다시 제출하지 않고, 확인되지 않은 로컬 단계만 영수증에서 재개합니다.
+          이전 버전으로 되돌릴 때는 실행 파일과 함께 Lotus DB와 네트워크 이전 절차의 역호환 조건, Curio의 DB 구조를 저장한 사본, 이전 증명 매개변수 묶음과 라우팅 설정을 확인한다. 이미 체인에 포함된 메시지는 다시 제출하지 않는다. 영수증을 보고 아직 확인하지 못한 로컬 단계만 재개한다.
         </p>
         <div id="paper-lotus-source">
           <CitationBlock type="code" citeKey={4} source="Lotus source · v1.38.3 commit 29d72bd" href={LOTUS_SOURCE}>
-            <p><strong>문제:</strong> ChainStore·StateManager·Expected Consensus 구현 주장을 재현 가능한 source에 고정해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> 이 글에서 인용한 Lotus chain·state code의 정확한 revision을 제공합니다.</p>
-            <p><strong>중요 가정:</strong> 해당 tag의 dependencies, actor bundle, network profile과 build configuration을 함께 고정합니다.</p>
-            <p><strong>근거 범위:</strong> Commit 29d72bd의 source behavior에 한정합니다.</p>
-            <p><strong>일반화 금지:</strong> Source가 production availability, 고정 처리량이나 미래 network behavior를 보장하지 않습니다.</p>
+            <p><strong>문제</strong> ChainStore·StateManager·기대 합의(Expected Consensus)의 구현을 다시 확인할 수 있도록 소스 버전을 고정해야 한다.</p>
+            <p><strong>핵심 기여</strong> 이 글에서 인용한 Lotus의 체인·상태 처리 코드가 어느 버전인지 명시한다.</p>
+            <p><strong>중요 가정</strong> 해당 태그의 의존성, 액터 묶음, 네트워크와 빌드 설정을 함께 고정한다.</p>
+            <p><strong>근거 범위</strong> 커밋 29d72bd의 코드에서 확인한 동작만 설명한다.</p>
+            <p><strong>일반화 금지</strong> 소스만으로는 운영 환경의 가용성이나 일정한 처리량, 앞으로의 네트워크 동작까지 보장할 수 없다.</p>
           </CitationBlock>
         </div>
         <div id="paper-curio-release">
           <CitationBlock type="code" citeKey={5} source="Curio v1.29.0 release" href={CURIO_RELEASE}>
-            <p><strong>문제:</strong> Curio의 network·Lotus 의존성과 현재 market intake 변화를 실제 release에 고정해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> NV29 지원, Lotus v1.37.0 의존성, 새 DDO 계약의 Market 2.0 경로와 중단되는 legacy intake를 명시합니다.</p>
-            <p><strong>중요 가정:</strong> 배포하려는 network와 database migration path가 release 조건을 만족합니다.</p>
-            <p><strong>근거 범위:</strong> 공식 release note에 명시된 기능과 호환성 범위입니다.</p>
-            <p><strong>일반화 금지:</strong> Release note만으로 현재 storage hardware·DB·운영 절차의 안전성을 확정하지 않습니다.</p>
+            <p><strong>문제</strong> Curio가 요구하는 네트워크와 Lotus 버전, 새 계약을 받는 방식의 변화를 릴리스에서 확인해야 한다.</p>
+            <p><strong>핵심 기여</strong> NV29 지원, Lotus v1.37.0 의존성, 새 DDO 계약을 Market 2.0으로 받는 절차와 기존 접수 경로의 중단을 명시한다.</p>
+            <p><strong>중요 가정</strong> 배포할 네트워크와 DB 이전 경로가 릴리스 조건을 충족한다고 가정한다.</p>
+            <p><strong>근거 범위</strong> 공식 릴리스 노트에 명시된 기능과 호환 범위만 다룬다.</p>
+            <p><strong>일반화 금지</strong> 릴리스 노트만으로는 현재 저장 장비와 DB, 운영 절차가 안전한지 알 수 없다.</p>
           </CitationBlock>
         </div>
       </section>

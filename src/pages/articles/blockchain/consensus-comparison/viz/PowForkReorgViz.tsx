@@ -24,33 +24,33 @@ const WORK_B = BLOCKS.filter((b) => b.side !== "a").length;
 const SCENES = [
   {
     label: "분리 전",
-    summary: "한 chain · 누적 work 3",
-    note: "모든 노드가 블록 1–3으로 이어진 한 chain을 봅니다. 블록마다 work가 1이라고 가정하면 누적 work는 3입니다.",
+    summary: "같은 체인 · 누적 작업량 3",
+    note: "모든 노드가 블록 1–3으로 이어진 한 체인을 본다. 블록마다 작업량이 1이라고 가정하면 누적 작업량은 3이다.",
   },
   {
     label: "분리 중",
     summary: `A쪽 ${WORK_A} · B쪽 ${WORK_B}`,
-    note: "Network가 A와 B로 갈라지자 양쪽에서 각자 블록을 이어 붙입니다. A쪽은 4a·5a, B쪽은 4b를 만들었고 송금 요청은 4b에 들어갔습니다. B쪽 노드에게 이 송금은 깊이 1의 거래로 보입니다.",
+    note: "통신이 끊겨 A와 B 양쪽에서 각자 블록을 이어 붙인다. A 쪽은 4a·5a, B 쪽은 4b를 만들었다. 송금이 4b에 들어가 B 쪽 노드에서는 확인 깊이가 1인 거래로 보인다.",
   },
   {
     label: "연결 복구",
-    summary: `${WORK_A} > ${WORK_B} → A쪽 branch 채택`,
-    note: "연결이 돌아오면 노드는 두 branch의 누적 work를 비교해 더 큰 쪽의 유효한 chain을 고릅니다. 블록 1–3은 두 branch가 공유하므로 그대로 남습니다.",
+    summary: `${WORK_A} > ${WORK_B} → A 쪽 갈래 채택`,
+    note: "연결이 돌아오면 두 갈래의 누적 작업량을 비교해 더 큰 쪽의 유효한 체인을 고른다. 블록 1–3은 두 갈래에 공통으로 있어 그대로 남는다.",
   },
   {
-    label: "낮은 깊이 되돌림",
-    summary: "4b와 그 안의 송금이 선택 chain에서 빠짐",
-    note: "4b는 선택된 chain에 없으므로 그 안에 있던 깊이 1의 송금도 선택 chain의 history에서 빠집니다. 이 송금이 다시 포함됐는지는 새 chain에서 다시 확인해야 합니다.",
+    label: "송금 기록 재확인",
+    summary: "4b와 그 안의 송금이 선택한 체인에서 빠짐",
+    note: "선택한 체인에는 4b가 없다. 여기에 들어 있던 확인 깊이 1의 송금도 함께 빠졌다. 이 송금이 다시 포함됐는지 새 체인에서 확인해야 한다.",
   },
 ] as const;
 
 export default function PowForkReorgViz() {
   return (
     <SceneShell
-      eyebrow="PoW branch 경쟁"
-      title="갈라진 동안 쌓인 work가 비교되고, 진 쪽의 얕은 거래가 빠집니다"
-      description="사각형 하나가 블록입니다. 블록 수, 블록마다 work 1, 송금이 들어간 위치는 설명용 가정입니다."
-      ariaLabel="PoW network 분리 중 두 branch가 자라고, 복구 후 누적 work가 큰 branch를 채택하며 다른 branch의 송금이 빠지는 과정"
+      eyebrow="작업 증명과 두 갈래 기록"
+      title="다시 연결한 뒤 4b의 송금 기록을 찾아본다"
+      description="사각형 하나가 블록이다. 블록 수, 블록마다 작업량 1, 송금이 들어간 위치는 설명을 위한 가정이다."
+      ariaLabel="통신이 끊긴 동안 두 갈래가 자란 뒤 다시 연결되면 누적 작업량이 더 큰 갈래를 고르고 다른 갈래에 있던 송금 기록을 재확인하는 과정"
       scenes={SCENES}
       render={(active) => {
         const split = active >= 1;
@@ -68,8 +68,8 @@ export default function PowForkReorgViz() {
             {split && (
               <>
                 <line x1={182} x2={350} y1={96} y2={96} stroke={active >= 2 ? "#94a3b8" : "#dc2626"} strokeWidth={1} strokeDasharray="4 4" />
-                <text x={350} y={20} textAnchor="end" fontSize={11} fontWeight={700} fill="#475569">Network A쪽</text>
-                <text x={350} y={208} textAnchor="end" fontSize={11} fontWeight={700} fill="#475569">Network B쪽</text>
+                <text x={350} y={20} textAnchor="end" fontSize={11} fontWeight={700} fill="#475569">구역 A</text>
+                <text x={350} y={208} textAnchor="end" fontSize={11} fontWeight={700} fill="#475569">구역 B</text>
               </>
             )}
             {BLOCKS.filter(visible).map((b, index, list) => {
@@ -88,21 +88,21 @@ export default function PowForkReorgViz() {
             })}
             {split && (
               <text x={196} y={194} fontSize={11} fontWeight={700} fill={dropped ? "#dc2626" : "#b45309"}>
-                {dropped ? "송금: 선택 chain에서 빠짐" : "송금 포함 · 깊이 1"}
+                {dropped ? "송금 기록 빠짐" : "송금 포함 · 깊이 1"}
               </text>
             )}
             <text x={20} y={150} fontSize={11} fill="#475569">
-              {active === 0 ? "누적 work 3" : "공통 블록 1–3"}
+              {active === 0 ? "누적 작업량 3" : "공통 블록 1–3"}
             </text>
             {split && (
               <>
-                <text x={196} y={38} fontSize={11} fontWeight={700} fill={chosen ? "#2563eb" : "#475569"}>누적 work {WORK_A}</text>
-                <text x={248} y={166} fontSize={11} fontWeight={700} fill="#475569">누적 work {WORK_B}</text>
+                <text x={196} y={38} fontSize={11} fontWeight={700} fill={chosen ? "#2563eb" : "#475569"}>작업량 {WORK_A}</text>
+                <text x={248} y={166} fontSize={11} fontWeight={700} fill="#475569">작업량 {WORK_B}</text>
               </>
             )}
             {chosen && (
               <text x={20} y={30} fontSize={12} fontWeight={700} fill="#2563eb">
-                {WORK_A} &gt; {WORK_B} → A쪽 chain 선택
+                {WORK_A} &gt; {WORK_B} → A 쪽 체인 선택
               </text>
             )}
           </svg>

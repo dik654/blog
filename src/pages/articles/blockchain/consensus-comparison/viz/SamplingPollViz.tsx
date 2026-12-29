@@ -21,12 +21,12 @@ const STREAK_4 = streaks(4);
 const STREAK_5 = streaks(5);
 
 const SCENES = [
-  { label: "Poll 1", summary: "A 4/5 → 연속 1", note: "노드는 현재 A를 선호합니다. 전체 참가자 대신 peer 5명을 뽑아 묻고, 4명 이상(문턱)이 A라고 답하면 이번 poll을 성공으로 셉니다. 4명이 A라 성공, 연속 성공 1입니다." },
-  { label: "Poll 2", summary: "A 5/5 → 연속 2", note: "새로 뽑은 5명이 모두 A라고 답했습니다. 연속 성공 2입니다." },
-  { label: "Poll 3", summary: "A 3/5 → 연속 0", note: "A가 3명뿐이라 문턱 4에 못 미칩니다. ‘연속’ 성공을 세므로 횟수가 0으로 돌아갑니다." },
-  { label: "Poll 4~5", summary: "A 4/5, 5/5 → 연속 2", note: "다시 문턱을 넘는 poll이 두 번 이어져 연속 성공 2가 됩니다. 아직 필요한 3회에는 모자랍니다." },
-  { label: "Poll 6", summary: "A 4/5 → 연속 3 → 결정", note: "세 번 연속 성공해 이 노드는 A로 로컬 결정을 내립니다. 이 결정은 이 노드의 판단이며, 오류 확률은 parameter와 표본 전제에 따라 달라집니다." },
-  { label: "문턱만 5로", summary: "같은 응답 → 아직 결정 없음", note: "응답은 그대로 두고 문턱만 5로 바꾸면 성공은 2번째와 5번째 poll뿐이고 연속 성공은 1을 넘지 못합니다. 같은 network 응답이라도 parameter가 결과를 바꿉니다." },
+  { label: "조사 1", summary: "A 4/5 → 연속 1", note: "이 노드는 지금 A를 선호한다. 다른 노드 5곳을 뽑아 물어보고 4곳 이상이 A라고 답하면 성공으로 센다. 4곳이 A를 택해 처음으로 문턱을 넘었다. 연속 성공 횟수는 1이다." },
+  { label: "조사 2", summary: "A 5/5 → 연속 2", note: "새로 뽑은 5곳 모두 A라고 답했다. 연속 성공 횟수가 2로 늘었다." },
+  { label: "조사 3", summary: "A 3/5 → 연속 0", note: "A라고 답한 곳은 3곳뿐이다. 문턱인 4에 못 미쳐 연속 성공 횟수가 0으로 돌아간다." },
+  { label: "조사 4~5", summary: "A 4/5, 5/5 → 연속 2", note: "다시 두 번 연속 문턱에 닿거나 넘었다. 연속 성공 횟수는 2로, 결정에 필요한 3회에는 아직 모자란다." },
+  { label: "조사 6", summary: "A 4/5 → 연속 3 → 결정", note: "세 번 연속 성공해 이 노드는 A를 선택한다. 이 결정은 이 노드의 판단이다. 오류 확률은 설정과 표본에 관한 전제에 따라 달라진다." },
+  { label: "문턱만 5로", summary: "같은 응답 → 아직 결정 없음", note: "같은 응답에서 문턱만 5로 높이면 2번째와 5번째 조사만 성공한다. 연속 성공은 1회를 넘지 못한다. 응답이 같아도 설정에 따라 결과가 달라진다." },
 ] as const;
 
 const SHOWN = [1, 2, 3, 5, 6, 6] as const;
@@ -37,9 +37,9 @@ export default function SamplingPollViz() {
   return (
     <SceneShell
       eyebrow="반복 표본"
-      title="한 번의 poll이 아니라 연속으로 문턱을 넘은 횟수가 결정을 만듭니다"
-      description="열 하나가 poll 한 번, 점 하나가 뽑힌 peer 한 명입니다. 표본 5명, 문턱 4명, 필요 연속 성공 3회와 응답은 설명용 가정입니다."
-      ariaLabel="sampling 계열에서 poll마다 연속 성공 횟수가 쌓이거나 0으로 돌아가는 과정과 문턱 변경의 효과"
+      title="문턱을 몇 번 연속으로 채웠는지 센다"
+      description="한 열은 조사 한 번, 점 하나는 뽑힌 노드 한 곳이다. 표본 5곳, 문턱 4곳, 필요한 연속 성공 3회와 응답 내용은 설명을 위한 가정이다."
+      ariaLabel="표본 조사에서 연속 성공 횟수가 늘거나 0으로 돌아가는 과정과 문턱을 바꾼 결과"
       scenes={SCENES}
       render={(active) => {
         const shown = (SHOWN as readonly number[])[active];
@@ -88,7 +88,7 @@ export default function SamplingPollViz() {
             <text x={2} y={184} fontSize={9} fill="#64748b">연속</text>
             <line x1={10} x2={350} y1={192} y2={192} stroke="#e2e8f0" strokeWidth={1} />
             <text x={10} y={208} fontSize={12} fontWeight={700} fill={decided ? "#15803d" : "#334155"}>
-              {decided ? "연속 3회 도달 → A로 로컬 결정" : `연속 성공 ${current} / ${NEED} → 아직 결정 없음`}
+              {decided ? "연속 3회 성공 → 이 노드가 A 선택" : `연속 성공 ${current} / ${NEED} → 아직 결정 없음`}
             </text>
           </svg>
         );

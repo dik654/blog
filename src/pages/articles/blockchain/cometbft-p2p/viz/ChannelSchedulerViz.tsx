@@ -14,7 +14,7 @@ const SCENES = [
     consensus: 2000,
     mempool: 600,
     pick: "mempool",
-    note: "Consensus channel의 priority가 10으로 더 높지만 최근 전송량 R이 2,000입니다. 2000/10=200이고 mempool은 600/5=120입니다. 더 작은 120의 mempool이 이번 packet을 보냅니다.",
+    note: "합의 채널(consensus)은 우선순위가 10으로 더 높지만 최근 전송량 R도 2,000으로 많다. 합의 채널은 2000/10=200, 거래 채널(mempool)은 600/5=120이다. 이번에는 값이 120으로 작은 거래 채널에서 패킷을 보낸다.",
   },
   {
     label: "보낸 만큼 증가",
@@ -22,7 +22,7 @@ const SCENES = [
     consensus: 2000,
     mempool: 1000,
     pick: "tie",
-    note: "Mempool이 400 bytes를 보내면 R이 1,000이 되고 비율은 1000/5=200으로 consensus와 같아집니다. 다음 선택에서 다시 경쟁하며, 비율이 같으면 channels slice에서 먼저 만난 pending channel이 남습니다.",
+    note: "거래 채널에서 400바이트를 더 보내면 R은 1,000이 된다. 1000/5=200으로 합의 채널과 값이 같다. 이때는 채널 목록을 앞에서부터 훑어 보낼 자료가 있는 두 후보 중 먼저 만난 쪽을 고른다.",
   },
   {
     label: "주기적 감쇠",
@@ -30,7 +30,7 @@ const SCENES = [
     consensus: 1600,
     mempool: 800,
     pick: "tie",
-    note: "updateStats가 모든 R을 0.8배로 줄입니다. 2000→1600, 1000→800이 되어 두 비율이 함께 160으로 내려갑니다. 오래된 전송량은 옅어지지만 상대적 weight는 유지됩니다. 이 비율은 선택 순서일 뿐 대역폭이나 지연 예약이 아닙니다.",
+    note: "updateStats는 모든 R을 0.8배로 줄인다. 합의 채널은 2000→1600, 거래 채널은 1000→800으로 바뀌어 두 비율 모두 160이 된다. 예전 전송량의 영향은 작아져도 상대적인 가중치는 그대로다. 비율로 정할 수 있는 것은 차례까지다. 대역폭이나 지연 시간은 보장하지 않는다.",
   },
 ] as const;
 
@@ -66,8 +66,8 @@ export default function ChannelSchedulerViz() {
   return (
     <SceneShell
       eyebrow="Channel 선택"
-      title="Priority가 높아도 최근에 많이 보냈으면 순서를 양보합니다"
-      description="R은 channel이 최근 보낸 framing bytes를 주기적으로 줄여 가며 쌓은 값, p는 ChannelDescriptor의 priority입니다. 막대는 R/p이고 더 짧은 쪽이 다음 packet을 보냅니다. 숫자는 본문의 예입니다."
+      title="우선순위가 10인 합의 채널이 5인 거래 채널에 차례를 내주는 이유"
+      description="R은 채널이 프레임에 쓴 바이트 수를 쌓아 두되 주기적으로 줄인 최근 전송량이다. p는 ChannelDescriptor의 우선순위다. 본문의 예에서 R/p를 막대 길이로 그렸다. 더 짧은 쪽이 다음 패킷을 보낸다."
       ariaLabel="consensus와 mempool channel의 R 나누기 p 비교와 전송, 감쇠 뒤의 변화"
       scenes={SCENES}
       render={(active) => {

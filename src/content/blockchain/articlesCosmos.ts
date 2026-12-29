@@ -122,11 +122,11 @@ export const cosmosArticles: Article[] = [
       {
         id: "overview",
         title:
-          "P2P stack은 peer discovery와 channel별 message routing을 분리한다",
+          "거래 한 건이 상대 노드의 CheckTx에 닿는 과정",
       },
-      { id: "mconnection", title: "MConnection 다중화 (채널 프로토콜)" },
-      { id: "switch", title: "Switch & Peer 관리" },
-      { id: "reactor", title: "Reactor 패턴 (메시지 디스패치)" },
+      { id: "mconnection", title: "Send 성공과 소켓 전송 시점" },
+      { id: "switch", title: "채널 번호로 메시지의 담당자 찾기" },
+      { id: "reactor", title: "Mempool Reactor가 거래를 CheckTx에 넘기는 시점" },
     ],
     component: () => import("@/pages/articles/blockchain/cometbft-p2p"),
   },

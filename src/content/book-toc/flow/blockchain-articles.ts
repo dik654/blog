@@ -1456,4 +1456,46 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "self-check" },
     ],
   },
+  "consensus-comparison": {
+    scenes: [
+      { target: "overview" },
+      { target: "evidence" },
+      { target: "security" },
+      { target: "performance" },
+      { target: "use-cases" },
+    ],
+  },
+  "filecoin-lotus": {
+    scenes: [
+      { target: "overview" },
+      { target: "process-map" },
+      { target: "artifact-handoff" },
+      { target: "operations" },
+      { target: "release-gate" },
+    ],
+  },
+  "filecoin-f3": {
+    scenes: [
+      { target: "overview" },
+      { target: "ec-f3-boundary" },
+      { target: "cert-sync" },
+      { target: "release" },
+    ],
+  },
+  "cometbft-p2p": {
+    scenes: [
+      { target: "overview" },
+      { target: "mconnection" },
+      { target: "switch" },
+      { target: "reactor" },
+    ],
+  },
+  "erasure-coding": {
+    scenes: [
+      { target: "overview" },
+      { target: "reed-solomon" },
+      { target: "two-dimensional" },
+      { target: "comparison" },
+    ],
+  },
 };

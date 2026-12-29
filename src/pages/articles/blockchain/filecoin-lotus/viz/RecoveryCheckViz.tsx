@@ -13,9 +13,9 @@ import VizFrame from "@/components/viz/VizFrame";
 type Evidence = "있음" | "없음" | "보지 않음";
 
 const CHECKS = [
-  { key: "digest", name: "저장 경로", evidence: "artifact digest", step: "계산" },
-  { key: "cid", name: "제출 기록", evidence: "message CID", step: "제출" },
-  { key: "receipt", name: "Lotus", evidence: "receipt", step: "체인 영수증" },
+  { key: "digest", name: "저장 경로", evidence: "산출물 요약값", step: "계산" },
+  { key: "cid", name: "제출 기록", evidence: "메시지 CID", step: "제출" },
+  { key: "receipt", name: "Lotus", evidence: "체인 영수증", step: "체인 영수증" },
 ] as const;
 
 const SCENES: readonly {
@@ -28,43 +28,43 @@ const SCENES: readonly {
 }[] = [
   {
     label: "DB 행만 보기",
-    summary: "판단 금지",
+    summary: "판단 보류",
     marks: ["보지 않음", "보지 않음", "보지 않음"],
     restart: null,
-    verdict: "DB 행만으로 proof와 체인 메시지가 끝났다고 판단하지 않습니다",
-    note: "Node 27이 TreeR 계산을 마친 직후 종료됐습니다. 재시작한 scheduler가 HarmonyDB 행만 보면 저장 경로와 체인에서 실제로 무엇이 끝났는지 알 수 없습니다. 그래서 세 증거를 왼쪽부터 차례로 대조합니다.",
+    verdict: "DB 행만으로는 증명을 만들고 메시지까지 제출했는지 알 수 없다.",
+    note: "노드 27이 TreeR 계산을 마친 직후 꺼졌다. 작업 배정 프로그램을 다시 시작해 HarmonyDB 행을 읽어도 저장 경로와 체인에서 어디까지 처리했는지 알 수 없다. 세 기록을 번호순으로 대조한다.",
   },
   {
-    label: "digest 없음",
+    label: "요약값 없음",
     summary: "계산부터 재개",
     marks: ["없음", "보지 않음", "보지 않음"],
     restart: 0,
-    verdict: "첫 번째 증거가 빠졌으므로 계산 단계부터 다시 시작합니다",
-    note: "저장 경로에서 artifact digest를 확인하지 못했다고 둡니다(가정). 누락된 첫 단계가 계산이므로 그 뒤의 message CID와 receipt는 따질 필요 없이 계산부터 다시 시작합니다.",
+    verdict: "첫 번째 기록이 빠졌으므로 계산 단계부터 다시 시작한다.",
+    note: "저장 경로에 산출물 요약값이 없다고 가정한다. 처음으로 기록이 빠진 곳은 계산 단계다. 이때는 뒤의 메시지 CID와 영수증을 보기 전에도 어디부터 재개할지 알 수 있다.",
   },
   {
     label: "CID 없음",
     summary: "제출부터 재개",
     marks: ["있음", "없음", "보지 않음"],
     restart: 1,
-    verdict: "계산은 끝났고 제출 기록이 없으므로 제출 단계부터 이어갑니다",
-    note: "Digest는 확인됐지만 제출한 message CID가 없다고 둡니다(가정). 이미 확인한 계산 결과는 반복하지 않고, 누락된 첫 단계인 제출부터 이어갑니다.",
+    verdict: "계산은 끝났고 제출 기록이 없으므로 제출 단계부터 이어 간다.",
+    note: "요약값은 확인했지만 제출한 메시지 CID는 없다고 가정한다. 이미 확인한 계산은 되풀이하지 않는다. 처음으로 기록이 빠진 제출 단계부터 재개한다.",
   },
   {
-    label: "receipt 없음",
-    summary: "receipt 확인부터",
+    label: "영수증 없음",
+    summary: "영수증 확인부터",
     marks: ["있음", "있음", "없음"],
     restart: 2,
-    verdict: "제출 기록은 있고 receipt가 없으므로 체인 영수증 단계부터 이어갑니다",
-    note: "Digest와 message CID는 있지만 같은 CID의 Lotus receipt를 아직 찾지 못했다고 둡니다(가정). 제출 응답만으로는 체인 반영이 아니므로 누락된 첫 단계는 체인 영수증입니다.",
+    verdict: "제출 기록이 있으므로 체인 영수증을 찾는 일부터 이어 간다.",
+    note: "요약값과 메시지 CID는 있지만 같은 CID의 Lotus 영수증은 아직 찾지 못했다고 가정한다. 제출 응답만으로는 체인 반영을 확인할 수 없다. 처음으로 빠진 기록은 체인 영수증이다.",
   },
   {
     label: "셋 다 있음",
     summary: "재제출 없음",
     marks: ["있음", "있음", "있음"],
     restart: null,
-    verdict: "이미 chain에 포함된 메시지는 다시 제출하지 않습니다",
-    note: "세 증거가 모두 같은 sector 42와 message를 가리킨다고 둡니다(가정). 그 메시지는 이미 chain에 포함됐으므로 다시 제출하지 않습니다. 다시 내면 중복 외부 효과가 생길 수 있고, 남은 일이 있다면 확인되지 않은 로컬 단계만 영수증에서 재개합니다.",
+    verdict: "이미 체인에 포함된 메시지는 다시 제출하지 않는다.",
+    note: "세 기록이 모두 같은 섹터 42와 메시지를 가리킨다고 가정한다. 메시지는 이미 체인에 포함됐다. 다시 제출하면 같은 변경이 두 번 일어날 수 있다. 남은 일이 있다면 영수증을 보고 아직 확인하지 못한 로컬 단계만 재개한다.",
   },
 ];
 
@@ -81,10 +81,10 @@ export default function RecoveryCheckViz() {
 
   return (
     <VizFrame
-      eyebrow="node 27 종료 뒤 재개 · sector 42"
-      title="세 증거를 왼쪽부터 대조해 처음 빠진 단계에서 다시 시작합니다"
-      description="칸 하나가 증거 하나입니다. 빨간 칸이 재개 지점이고, 그 오른쪽은 아직 따지지 않습니다."
-      note="어떤 증거가 빠졌는지는 장면마다 둔 가정입니다. 대조 순서와 재제출 금지는 본문 02·04절의 설명을 따릅니다."
+      eyebrow="노드 27 종료 뒤 재개 · 섹터 42"
+      title="세 기록 중 처음으로 빠진 단계부터 다시 시작한다"
+      description="번호순으로 한 칸씩 확인한다. 빨간 칸은 재개할 단계다. 그 뒤의 기록은 아직 보지 않는다."
+      note="어떤 기록이 빠졌는지는 장면별로 가정했다. 대조 순서와 재제출 금지 조건은 본문 02절과 04절에서 설명한다."
       documentFlow
     >
       <div
@@ -109,18 +109,18 @@ export default function RecoveryCheckViz() {
           className="mt-4"
           scenes={SCENES.map((scene) => (
             <div key={scene.label} className="space-y-3">
-              <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-1.5 sm:gap-3">
+              <div className="grid grid-cols-1 items-stretch gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-3">
                 {CHECKS.map((check, index) => {
                   const mark = scene.marks[index];
                   const isRestart = scene.restart === index;
                   return [
                     <div key={check.key} className={`min-w-0 rounded-lg border p-2 sm:p-3 ${markClass(mark, isRestart)}`}>
-                      <p className="text-[10px] text-muted-foreground sm:text-[11px]">{index + 1}. {check.name}</p>
+                      <p className="text-xs text-muted-foreground">{index + 1}. {check.name}</p>
                       <strong className="mt-1 block break-keep text-xs leading-5 sm:text-sm">{check.evidence}</strong>
                       <p className={`mt-1 text-xs font-bold ${mark === "있음" ? "text-primary" : mark === "없음" ? "text-red-700 dark:text-red-400" : "text-muted-foreground"}`}>{mark}</p>
-                      <p className="mt-1 break-keep text-[10px] leading-4 text-muted-foreground sm:text-[11px]">{isRestart ? `여기서 재개 · ${check.step}` : `단계: ${check.step}`}</p>
+                      <p className="mt-1 break-keep text-xs leading-5 text-muted-foreground">{isRestart ? `여기서 재개 · ${check.step}` : `${check.step} 단계`}</p>
                     </div>,
-                    index < CHECKS.length - 1 ? <span key={`${check.key}-arrow`} aria-hidden="true" className="self-center text-sm text-muted-foreground">→</span> : null,
+                    index < CHECKS.length - 1 ? <span key={`${check.key}-arrow`} aria-hidden="true" className="place-self-center rotate-90 text-sm text-muted-foreground sm:rotate-0">→</span> : null,
                   ];
                 })}
               </div>
