@@ -139072,26 +139072,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/evmos": {
     entryLevel: true,
     entryNote:
-      "Hash를 받은 T7 한 건의 fee·sequence·balance가 언제 committed state가 되는지 아홉 장면으로 추적합니다.",
+      "해시를 받은 T7 한 건의 수수료·순번·잔액이 언제 확정 상태가 되는지 아홉 장면으로 따라간다.",
     coreIdea:
-      "Evmos v20은 Ethereum transaction을 Cosmos 봉투에 넣고 ante에서 최대 gas 비용과 sequence를 먼저 반영한 뒤, EVM state는 중첩 cache에서 성공한 branch만 합치며 block Commit을 최종 정본으로 삼습니다. IBC는 별도 packet 생명주기입니다.",
+      "Evmos v20은 Ethereum 거래를 Cosmos 봉투에 넣고 ante에서 최대 gas 비용과 sequence를 먼저 반영한다. 그 뒤 EVM 상태는 겹겹의 cache에서 성공한 갈래만 합치고, 블록 Commit을 마지막 기준으로 삼는다. IBC는 packet이 따로 진행되는 과정이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "evmos-ethereum-ante-bridge",
-        role: "Ethereum signer/nonce/fee를 Cosmos ante/message path에 연결합니다.",
+        role: "Ethereum의 signer·nonce·fee를 Cosmos의 ante·message 경로에 잇는다.",
       },
       {
         id: "evmos-statedb-commit-bridge",
-        role: "EVM journal/revert를 Cosmos KV/cache commit와 맞춥니다.",
+        role: "EVM의 journal·되돌리기(revert)를 Cosmos의 KV·cache commit과 맞춘다.",
       },
       {
         id: "evmos-token-representation-boundary",
-        role: "Native coin·ERC-20·IBC voucher state owner를 나눕니다.",
+        role: "native coin·ERC-20·IBC voucher의 상태를 누가 맡는지 나눈다.",
       },
       {
         id: "evmos-ibc-ack-rollback-boundary",
-        role: "Packet receive·ack·timeout을 remote finality와 분리합니다.",
+        role: "packet의 수신·확인(ack)·timeout을 상대 체인의 확정(finality)과 분리한다.",
       },
     ],
     conceptExplanations: [
@@ -139099,137 +139099,137 @@ export const ARTICLE_LEARNING: Readonly<
         id: "evmos-ethereum-ante-bridge",
         sectionId: "ante-state",
         intuition:
-          "Ethereum 서명으로 sender를 복구한 뒤 최대 gas 예산과 nonce를 Cosmos account state에 먼저 기록합니다.",
+          "Ethereum 서명에서 보낸 사람을 되찾은 뒤, 최대 gas 예산과 nonce를 Cosmos 계정 상태에 먼저 적는다.",
         workedExample:
-          "Alice nonce 7, gasLimit 30,000, effective price 23이면 690,000을 선차감하고 sequence를 8로 올립니다.",
+          "Alice의 nonce가 7이고 gasLimit 30,000, effective price 23이면 690,000을 먼저 차감하고 sequence를 8로 올린다.",
         boundary:
-          "Hash 반환·ante success·block Commit은 서로 다른 영수증입니다.",
+          "해시 반환, ante 성공, 블록 Commit은 서로 다른 영수증이다.",
         counterexample:
-          "Broadcast hash를 committed balance 변화로 표시하면 block 미포함 transaction을 성공으로 오인합니다.",
+          "전파 때 받은 해시를 확정된 잔액 변화로 표시하면 블록에 들어가지 않은 거래를 성공으로 잘못 알게 된다.",
       },
       {
         id: "evmos-statedb-commit-bridge",
         sectionId: "evm-cache",
         intuition:
-          "EVM journal과 바깥 Cosmos CacheContext가 서로 다른 rollback 범위를 담당합니다.",
+          "EVM journal과 바깥의 Cosmos CacheContext는 되돌리는 범위가 서로 다르다.",
         workedExample:
-          "성공한 T7은 StateDB dirty account를 tmpCtx에 쓰고 parent branch에 합치지만 REVERT는 value·storage·log만 버리고 nonce와 사용 gas fee는 남깁니다.",
+          "성공한 T7은 StateDB의 바뀐 계정(dirty account)을 tmpCtx에 쓰고 윗단계 갈래에 합친다. REVERT는 value·storage·log만 버리고 nonce와 사용한 gas fee는 남긴다.",
         boundary:
-          "StateDB.Commit과 tmpCtx commit은 root application Commit이 아닙니다.",
+          "StateDB.Commit과 tmpCtx commit은 앱 전체의 확정 저장(root application Commit)이 아니다.",
         counterexample:
-          "REVERT에서 fee와 nonce까지 원복하면 Ethereum transaction semantics와 달라집니다.",
+          "REVERT 때 fee와 nonce까지 되돌리면 Ethereum 거래의 뜻과 달라진다.",
       },
       {
         id: "evmos-token-representation-boundary",
         sectionId: "ibc-boundary",
         intuition:
-          "같은 자산을 표시해도 bank coin과 ERC-20 contract balance는 정본 store가 다릅니다.",
+          "같은 자산처럼 보여도 bank coin과 ERC-20 계약의 잔액은 기준이 되는 저장소가 다르다.",
         workedExample:
-          "성공한 ICS-20 receive 뒤에만 ERC-20 conversion을 이어가고 error ack이면 conversion하지 않습니다.",
+          "ICS-20 수신이 성공한 뒤에만 ERC-20 변환을 이어 가고, error ack이면 변환하지 않는다.",
         boundary:
-          "Symbol과 amount가 같아도 asset identity와 rollback owner는 같지 않습니다.",
+          "기호와 금액이 같아도 자산의 정체와 되돌리기를 맡는 주체는 같지 않다.",
         counterexample:
-          "ICS-20 실패 전에 ERC-20을 mint하면 representation이 중복될 수 있습니다.",
+          "ICS-20이 실패하기 전에 ERC-20을 발행(mint)하면 표현이 중복될 수 있다.",
       },
       {
         id: "evmos-ibc-ack-rollback-boundary",
         sectionId: "ibc-boundary",
         intuition:
-          "로컬 send receipt와 원격 receive·acknowledgement·timeout은 별도 packet 상태입니다.",
+          "이쪽의 send 영수증과 상대 쪽의 receive·acknowledgement·timeout은 packet의 서로 다른 상태다.",
         workedExample:
-          "Receive success는 destination conversion으로, error ack·timeout은 source refund와 representation 복원으로 이어집니다.",
-        boundary: "Local block Commit은 remote credit finality가 아닙니다.",
+          "수신이 성공하면 받는 쪽의 변환으로 이어지고, error ack·timeout이면 보낸 쪽의 환불과 표현 복원으로 이어진다.",
+        boundary: "이쪽 블록의 Commit은 상대 체인의 입금 확정(finality)이 아니다.",
         counterexample:
-          "Local send 성공만 보고 사용자에게 destination ERC-20 완료를 표시하면 timeout에서 상태가 뒤집힙니다.",
+          "이쪽의 send 성공만 보고 사용자에게 상대 체인의 ERC-20 입금 완료를 표시하면 timeout 때 상태가 뒤집힌다.",
       },
     ],
     conceptStages: [
       {
         label: "00 envelope",
-        relation: "Ethereum identity/fee를 검증합니다.",
+        relation: "Ethereum의 신원과 수수료를 검증한다.",
         concepts: ["evmos-ethereum-ante-bridge"],
       },
       {
         label: "01 execute",
-        relation: "EVM journal을 Cosmos state에 연결합니다.",
+        relation: "EVM journal을 Cosmos 상태에 잇는다.",
         concepts: ["evmos-statedb-commit-bridge"],
       },
       {
         label: "02 represent",
-        relation: "Token state owner를 분리합니다.",
+        relation: "토큰 상태를 맡는 곳을 나눈다.",
         concepts: ["evmos-token-representation-boundary"],
       },
       {
         label: "03 interchain",
-        relation: "Ack/timeout rollback을 고정합니다.",
+        relation: "ack·timeout 때 되돌리는 규칙을 고정한다.",
         concepts: ["evmos-ibc-ack-rollback-boundary"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Cosmos MsgSend와 Ethereum value transfer를 비교하세요.",
+        question: "Cosmos의 MsgSend와 Ethereum의 value transfer를 비교해 보자.",
         answerChecklist: [
-          "different bytes",
-          "signer",
-          "sequence/nonce",
-          "fee/gas",
-          "same CometBFT order",
+          "서로 다른 bytes",
+          "서명하는 주체(signer)",
+          "계정 순번(sequence/nonce)",
+          "수수료와 gas(fee/gas)",
+          "CometBFT의 순서 정하기는 같음",
         ],
         requiredConcepts: ["evmos-ethereum-ante-bridge"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "EVM ante chain의 핵심 검사를 순서로 쓰세요.",
+        question: "EVM ante 검사의 핵심 항목을 순서대로 적어 보자.",
         answerChecklist: [
-          "extension route",
-          "signature recovery",
-          "account/value",
-          "fee upfront",
-          "nonce",
-          "gas",
+          "extension option에 따른 경로 선택",
+          "서명에서 보낸 사람 복원",
+          "계정과 송금액 확인",
+          "fee 선차감",
+          "nonce 확인",
+          "gas 검사",
         ],
         requiredConcepts: ["evmos-ethereum-ante-bridge"],
         sectionId: "ante-state",
       },
       {
         level: "basic",
-        question: "T7의 선차감·refund·net fee를 계산하세요.",
+        question: "T7의 선차감, 환불(refund), 실제 부담한 수수료를 계산해 보자.",
         answerChecklist: [
-          "effective price 23",
+          "유효 가격 23",
           "gas limit 30000",
-          "upfront 690000",
-          "gas used 21000",
-          "refund 207000",
-          "net 483000",
+          "선차감 690000",
+          "사용 gas 21000",
+          "환불 207000",
+          "실제 부담 483000",
         ],
         requiredConcepts: ["evmos-ethereum-ante-bridge"],
         sectionId: "ante-state",
       },
       {
         level: "basic",
-        question: "StateDB Commit·tmpCtx commit·block Commit을 구분하세요.",
+        question: "StateDB Commit, tmpCtx commit, 블록 Commit을 구분해 보자.",
         answerChecklist: [
-          "journal",
-          "dirty keeper write",
-          "transaction parent",
-          "block state",
-          "durable root",
+          "journal 기록",
+          "바뀐 값의 keeper 쓰기",
+          "윗단계 거래 context",
+          "블록 상태",
+          "오래 남는 root",
         ],
         requiredConcepts: ["evmos-statedb-commit-bridge"],
         sectionId: "evm-cache",
       },
       {
         level: "basic",
-        question: "Ante 거절과 EVM REVERT 뒤 남는 상태를 비교하세요.",
+        question: "ante에서 거절된 경우와 EVM이 REVERT한 경우에 남는 상태를 비교해 보자.",
         answerChecklist: [
-          "fee",
-          "sequence",
-          "value",
-          "storage",
-          "logs",
-          "receipt status",
+          "수수료(fee)",
+          "순번(sequence)",
+          "송금액(value)",
+          "저장 값(storage)",
+          "로그(logs)",
+          "receipt의 status",
         ],
         requiredConcepts: [
           "evmos-ethereum-ante-bridge",
@@ -139239,28 +139239,28 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "IBC send·receive·ack·timeout 영수증을 나누세요.",
+        question: "IBC의 send·receive·ack·timeout 영수증을 나눠 보자.",
         answerChecklist: [
-          "local send",
-          "proof delivery",
-          "remote receive",
-          "ack",
-          "timeout/refund",
-          "conversion",
+          "이쪽의 send",
+          "증명 전달",
+          "상대 쪽 수신",
+          "수신 확인(ack)",
+          "시간 초과와 환불",
+          "ERC-20 변환",
         ],
         requiredConcepts: ["evmos-ibc-ack-rollback-boundary"],
         sectionId: "ibc-boundary",
       },
       {
         level: "advanced",
-        question: "REVERT 뒤 fee와 nonce까지 되돌리는 잘못된 구현을 잡으세요.",
+        question: "REVERT 뒤 fee와 nonce까지 되돌리는 잘못된 구현을 가려내 보자.",
         answerChecklist: [
-          "ante branch",
-          "vm error response",
-          "tmpCtx no commit",
-          "gas refund",
-          "sequence 8",
-          "receipt parity",
+          "ante 갈래",
+          "VM 오류 응답",
+          "tmpCtx를 합치지 않음",
+          "gas 환불",
+          "sequence 8 유지",
+          "receipt 일치",
         ],
         requiredConcepts: [
           "evmos-ethereum-ante-bridge",
@@ -139270,14 +139270,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Fork config drift replica divergence를 설계하세요.",
+        question: "fork 설정이 어긋나 replica의 결과가 갈리는 상황(divergence)을 설계해 보자.",
         answerChecklist: [
-          "same tx",
-          "different opcode/fork",
-          "gas/result",
-          "state root",
-          "pinned config",
-          "startup reject",
+          "같은 거래",
+          "서로 다른 opcode·fork",
+          "gas와 결과",
+          "상태 root",
+          "고정한 설정",
+          "시작 때 거부",
         ],
         requiredConcepts: [
           "evmos-ethereum-ante-bridge",
@@ -139288,14 +139288,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "IBC conversion과 refund의 supply conservation test를 만드세요.",
+          "IBC 변환과 환불에서 총공급량이 보존되는지(supply conservation) 확인하는 시험을 만들어 보자.",
         answerChecklist: [
-          "registered pair",
-          "ICS20 first",
-          "success conversion",
-          "error ack",
-          "timeout refund",
-          "total invariant",
+          "등록한 token pair",
+          "ICS-20 먼저",
+          "성공 때만 변환",
+          "error ack 처리",
+          "timeout 환불",
+          "총량 불변",
         ],
         requiredConcepts: [
           "evmos-token-representation-boundary",
@@ -139305,16 +139305,16 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Evmos v20 transaction release gate를 설계하세요.",
+        question: "Evmos v20 거래의 출시 전 통과 조건(release gate)을 설계해 보자.",
         answerChecklist: [
-          "pinned commit",
-          "hash vs commit",
-          "fee arithmetic",
+          "고정한 commit",
+          "해시와 Commit의 구분",
+          "수수료 계산",
           "nonce",
-          "success state",
-          "REVERT state",
+          "성공 때의 상태",
+          "REVERT 때의 상태",
           "receipt parity",
-          "restart query",
+          "재시작 뒤 조회",
         ],
         requiredConcepts: [
           "evmos-ethereum-ante-bridge",
@@ -139328,57 +139328,57 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Evmos v20 RPC ingress",
         href: "https://github.com/evmos/evmos/blob/eca13ef2521a9ef13c32e80b1b147230bdb155b5/rpc/backend/call_tx.go",
         problem:
-          "Ethereum JSON-RPC transaction을 Cosmos execution path에 넣습니다.",
+          "Ethereum JSON-RPC 거래를 Cosmos 실행 경로에 넣는다.",
         contribution:
-          "MsgEthereumTx 변환·SDK tx build·sync broadcast·Ethereum hash 반환을 구현합니다.",
+          "MsgEthereumTx 변환, SDK 거래 만들기, sync broadcast, Ethereum 해시 반환을 구현한다.",
         assumptions:
-          "Evmos v20.0.0 commit eca13ef2와 matching EVM params를 사용합니다.",
-        evidenceScope: "Historical Evmos v20 RPC ingress에 한정됩니다.",
+          "Evmos v20.0.0 commit eca13ef2와 그에 맞는 EVM params를 쓴다.",
+        evidenceScope: "지난 판인 Evmos v20의 RPC 접수 경로까지만 다룬다.",
         notClaim:
-          "Hash 반환이 block inclusion이나 state Commit을 보장하지 않습니다.",
+          "해시를 돌려받았다고 블록 포함이나 상태 Commit이 보장되지는 않는다.",
         sectionId: "paper-evmos-rpc-v20",
       },
       {
         title: "Evmos v20 EVM Ante",
         href: "https://github.com/evmos/evmos/tree/eca13ef2521a9ef13c32e80b1b147230bdb155b5/app/ante/evm",
         problem:
-          "Ethereum sender·fee·nonce를 Cosmos execution context에서 admission합니다.",
+          "Ethereum의 sender·fee·nonce를 Cosmos 실행 context에서 접수 검사한다.",
         contribution:
-          "Signature recovery·account·fee 선차감·sequence 갱신을 구현합니다.",
+          "서명에서 sender 복원, 계정 확인, fee 선차감, sequence 갱신을 구현한다.",
         assumptions:
-          "Evmos v20 chain/fork configuration과 fee market·account state를 사용합니다.",
+          "Evmos v20의 chain·fork 설정과 fee market·계정 상태를 쓴다.",
         evidenceScope:
-          "Historical Evmos v20 Ethereum ante transaction path에 한정됩니다.",
+          "지난 판인 Evmos v20의 Ethereum ante 거래 경로까지만 다룬다.",
         notClaim:
-          "Ante success가 EVM success·block inclusion·application Commit을 보장하지 않습니다.",
+          "ante가 성공했다고 EVM 성공, 블록 포함, 앱 Commit이 보장되지는 않는다.",
         sectionId: "paper-evmos-ante-v20",
       },
       {
         title: "Evmos v20 x/evm",
         href: "https://github.com/evmos/evmos/tree/eca13ef2521a9ef13c32e80b1b147230bdb155b5/x/evm",
         problem:
-          "Ethereum state transition·REVERT·gas·receipt를 Cosmos cache state와 일치시킵니다.",
+          "Ethereum의 상태 전이·REVERT·gas·receipt를 Cosmos cache 상태와 일치시킨다.",
         contribution:
-          "EVM keeper·StateDB journal·tmp CacheContext·gas refund를 구현합니다.",
+          "EVM keeper, StateDB journal, 임시 CacheContext, gas 환불을 구현한다.",
         assumptions:
-          "Evmos v20 fork config와 Cosmos SDK fork v0.50.9 semantics를 사용합니다.",
+          "Evmos v20 fork 설정과 Cosmos SDK fork v0.50.9의 동작 규칙을 쓴다.",
         evidenceScope:
-          "Historical Evmos v20 EVM execution·state bridge에 한정됩니다.",
+          "지난 판인 Evmos v20의 EVM 실행과 상태 연결까지만 다룬다.",
         notClaim:
-          "StateDB Commit이 root database Commit이거나 current cosmos/evm과 같다고 말하지 않습니다.",
+          "StateDB Commit이 root database Commit이라거나 지금의 cosmos/evm도 같다고 말하지 않는다.",
         sectionId: "paper-evmos-statedb-v20",
       },
       {
         title: "Evmos v20 ERC20 IBC middleware",
         href: "https://github.com/evmos/evmos/blob/eca13ef2521a9ef13c32e80b1b147230bdb155b5/x/erc20/ibc_middleware.go",
         problem:
-          "ICS-20 packet lifecycle에 coin·ERC-20 conversion과 refund를 연결합니다.",
+          "ICS-20 packet이 진행되는 과정에 coin·ERC-20 변환과 환불을 잇는다.",
         contribution:
-          "Receive·acknowledgement·timeout callback을 underlying IBC app 뒤에 연결합니다.",
+          "receive·acknowledgement·timeout callback을 밑의 IBC 앱 뒤에 잇는다.",
         assumptions:
-          "Evmos v20 token pair와 compatible IBC-Go v8 stack을 사용합니다.",
-        evidenceScope: "Evmos v20 ERC-20 IBC callback 순서에 한정됩니다.",
-        notClaim: "Local send receipt를 remote finality로 보장하지 않습니다.",
+          "Evmos v20 token pair와 호환되는 IBC-Go v8 구성을 쓴다.",
+        evidenceScope: "Evmos v20의 ERC-20 IBC callback 순서까지만 다룬다.",
+        notClaim: "이쪽의 send 영수증이 상대 체인의 확정을 보장하지는 않는다.",
         sectionId: "paper-evmos-erc20-ibc-v20",
       },
     ],
@@ -169218,30 +169218,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/initia-evm": {
     entryLevel: true,
     entryNote:
-      "Ethereum·Cosmos SDK를 안다고 가정하지 않고 Alice의 T7이 Cosmos precompile을 통해 MsgSend 10ufoo를 실행하는 한 경로부터 시작합니다.",
+      "Ethereum과 Cosmos SDK를 몰라도 읽을 수 있게, Alice의 거래 T7이 Cosmos precompile을 거쳐 MsgSend 10ufoo를 실행하는 경로 하나에서 시작한다.",
     coreIdea:
-      "MiniEVM은 Ethereum transaction을 Cosmos SDK app lifecycle 안으로 변환해 실행하므로 hash 반환, Ante sequence, EVM snapshot, queued Cosmos message와 block commit을 서로 다른 영수증으로 확인해야 합니다. 특히 message 실패가 Ante sequence까지 되돌리지는 않습니다.",
+      "MiniEVM은 Ethereum 거래를 Cosmos SDK 앱의 처리 과정 안으로 바꿔 실행한다. 그래서 해시 반환, Ante의 sequence, EVM snapshot, 대기 목록의 Cosmos 메시지, 블록 commit을 서로 다른 확인으로 따로 살펴야 한다. 특히 메시지가 실패해도 Ante가 올린 sequence까지 되돌리지는 않는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "minievm-ethereum-cosmos-tx-envelope",
-        role: "Ethereum transaction 의미를 Cosmos SDK execution envelope로 운반합니다.",
+        role: "Ethereum 거래의 뜻을 Cosmos SDK의 실행용 봉투에 담아 옮긴다.",
       },
       {
         id: "minievm-sequence-reconciliation-boundary",
-        role: "Ante와 EVM 경로 사이 account sequence의 단일 증가를 보존합니다.",
+        role: "Ante와 EVM 경로 사이에서 계정 sequence가 한 번만 늘게 지킨다.",
       },
       {
         id: "minievm-cosmos-backed-state-overlay",
-        role: "EVM call snapshot과 queued Cosmos request의 parent merge·rollback 경계를 나눕니다.",
+        role: "EVM 호출의 snapshot과 대기 목록의 Cosmos 요청이 바깥(parent)에 합쳐지고 되돌려지는 경계를 나눈다.",
       },
       {
         id: "minievm-token-precompile-keeper-boundary",
-        role: "검증된 sdk.Msg를 snapshot queue에 예약하고 Cosmos keeper 실행으로 연결합니다.",
+        role: "검증을 통과한 sdk.Msg를 snapshot의 queue에 예약하고 Cosmos keeper 실행으로 잇는다.",
       },
       {
         id: "minievm-execution-release-gate",
-        role: "Broadcast·EVM·submessage·block commit 영수증을 구분합니다.",
+        role: "전송, EVM, 하위 메시지, 블록 commit의 확인을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -169249,67 +169249,67 @@ export const ARTICLE_LEARNING: Readonly<
         id: "minievm-ethereum-cosmos-tx-envelope",
         sectionId: "tx-envelope",
         intuition:
-          "Ethereum 봉투 안 sender·nonce·gas·data를 잃지 않고 Cosmos 처리 줄에 맞는 봉투로 갈아 끼우는 과정입니다.",
+          "Ethereum 봉투 안의 보낸 사람·nonce·gas·data를 잃지 않고 Cosmos 처리 줄에 맞는 봉투로 갈아 끼우는 과정이다.",
         workedExample:
-          "Alice의 chain ID·nonce 7·Cosmos precompile address·execute_cosmos calldata를 MsgCall과 Ethereum sign mode signature에 보존합니다.",
+          "Alice의 chain ID, nonce 7, Cosmos precompile 주소, execute_cosmos calldata를 MsgCall과 Ethereum 서명 방식의 서명에 보존한다.",
         boundary:
-          "변환 성공은 mempool admission·EVM success·block commit을 보장하지 않습니다.",
+          "변환에 성공해도 대기열(mempool) 접수, EVM 성공, 블록 commit이 보장되지는 않는다.",
       },
       {
         id: "minievm-sequence-reconciliation-boundary",
         sectionId: "tx-envelope",
         intuition:
-          "Cosmos Ante와 EVM이 같은 번호표를 두 번 넘기지 않게 한 번의 증가만 인정하는 검표소입니다.",
+          "Cosmos Ante와 EVM이 같은 번호표를 두 번 넘기지 않게 증가를 한 번만 인정하는 검표소다.",
         workedExample:
-          "Sequence 7을 Ante에서 8로 올리고 CALL 경로는 다시 올리지 않습니다. 뒤 message가 실패해도 block이 commit되면 8은 남을 수 있습니다.",
+          "Sequence 7을 Ante에서 8로 올리고 CALL 경로는 다시 올리지 않는다. 뒤의 메시지가 실패해도 블록이 commit되면 8은 남을 수 있다.",
         boundary:
-          "Sequence 8은 transaction 성공 영수증이 아니며 balance·logs·status를 따로 확인해야 합니다.",
+          "Sequence 8은 거래가 성공했다는 확인이 아니며 잔액·로그·status를 따로 확인해야 한다.",
       },
       {
         id: "minievm-cosmos-backed-state-overlay",
         sectionId: "state-bridge",
         intuition:
-          "영구 장부 위에 연필로 후보 변경과 Cosmos request를 적고 call이 실패하면 snapshot 지점까지 함께 지우는 경계입니다.",
+          "영구 장부 위에 연필로 후보 변경과 Cosmos 요청을 적어 두고, 호출이 실패하면 snapshot 지점까지 함께 지우는 경계다.",
         workedExample:
-          "execute_cosmos request를 child queue에 넣고 REVERT면 버리며 성공한 snapshot만 parent transaction context에 합칩니다.",
+          "execute_cosmos 요청을 안쪽 queue에 넣고, REVERT면 버리며 성공한 snapshot만 바깥 거래 context에 합친다.",
         boundary:
-          "StateDB Commit이나 function success는 durable block commit과 같지 않습니다.",
+          "StateDB Commit이나 함수 성공은 블록이 commit되어 영구 저장된 것과 같지 않다.",
       },
       {
         id: "minievm-token-precompile-keeper-boundary",
         sectionId: "state-bridge",
         intuition:
-          "EVM ABI 요청을 검증한 뒤 Cosmos message를 예약하고 EVM frame 뒤 별도 cache branch에서 keeper를 실행하는 adapter입니다.",
+          "EVM ABI 요청을 검증한 뒤 Cosmos 메시지를 예약하고, EVM 호출이 끝난 뒤 별도의 임시 사본에서 keeper를 실행하는 연결 장치(adapter)다.",
         workedExample:
-          "MsgSend 10ufoo를 queue에 넣고 bank handler가 성공하면 Alice 90·Bob 10 후보 state를 parent transaction에 합칩니다.",
+          "MsgSend 10ufoo를 queue에 넣고 bank 처리기가 성공하면 Alice 90·Bob 10이라는 후보 상태를 바깥 거래에 합친다.",
         boundary:
-          "Precompile return=true나 submessage branch commit만으로 block commit·external effect를 보장하지 않습니다.",
+          "Precompile의 return=true나 하위 메시지 사본의 commit만으로는 블록 commit이나 외부에 미치는 효과가 보장되지 않는다.",
       },
       {
         id: "minievm-execution-release-gate",
         sectionId: "release",
         intuition:
-          "Hash 반환부터 block commit까지 서로 다른 완료 표식을 같은 T7 identity로 대조하는 검표소입니다.",
+          "해시 반환부터 블록 commit까지 서로 다른 완료 표시를 같은 T7에 대해 맞춰 보는 검표소다.",
         workedExample:
-          "Broadcast·EVM·MsgSend·block commit이 모두 성공한 뒤 sequence 8과 balance 90/10을 durable 결과로 읽습니다.",
+          "전송, EVM, MsgSend, 블록 commit이 모두 성공한 뒤에야 sequence 8과 잔액 90/10을 영구 저장된 결과로 읽는다.",
         boundary:
-          "Committed local application state를 다른 chain·bridge·future compatibility 완료로 확대하지 않습니다.",
+          "이 체인에 commit된 앱 상태를 다른 체인, bridge, 이후 버전의 호환까지 끝났다는 뜻으로 넓히지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 envelope",
-        relation: "Ethereum 요청을 Cosmos execution envelope로 변환합니다.",
+        relation: "Ethereum 요청을 Cosmos의 실행용 봉투로 바꾼다.",
         concepts: ["minievm-ethereum-cosmos-tx-envelope"],
       },
       {
         label: "01 sequence",
-        relation: "두 execution layers 사이 단일 증가를 보존합니다.",
+        relation: "두 실행 층 사이에서 한 번만 늘게 지킨다.",
         concepts: ["minievm-sequence-reconciliation-boundary"],
       },
       {
         label: "02 state",
-        relation: "Snapshot overlay와 keeper/token effect를 연결합니다.",
+        relation: "Snapshot의 겹쳐 쓰기 층과 keeper·token의 효과를 잇는다.",
         concepts: [
           "minievm-cosmos-backed-state-overlay",
           "minievm-token-precompile-keeper-boundary",
@@ -169318,7 +169318,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 완료",
         relation:
-          "Broadcast·sequence·EVM·submessage·block commit 영수증을 구분합니다.",
+          "전송, sequence, EVM, 하위 메시지, 블록 commit의 확인을 구분한다.",
         concepts: ["minievm-execution-release-gate"],
       },
     ],
@@ -169326,12 +169326,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "MiniEVM execution path와 별도 Ethereum EL·CL/Engine API architecture의 차이를 설명하세요.",
+          "MiniEVM의 실행 경로가 Ethereum의 실행 계층·합의 계층을 따로 두고 Engine API로 잇는 구조와 어떻게 다른지 설명해 보자.",
         answerChecklist: [
-          "Cosmos app lifecycle",
-          "no separate Engine handoff",
-          "x/evm keeper",
-          "consensus separate from EVM frame",
+          "Cosmos 앱의 처리 과정 안에서 실행",
+          "별도의 Engine API 전달이 없음",
+          "x/evm keeper가 실행",
+          "합의와 EVM 호출 단계는 별개",
         ],
         requiredConcepts: ["minievm-ethereum-cosmos-tx-envelope"],
         sectionId: "overview",
@@ -169339,13 +169339,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Raw Ethereum transaction이 Cosmos app state 후보를 만드는 순서를 쓰세요.",
+          "Ethereum 원본 거래가 Cosmos 앱의 후보 상태를 만들기까지의 순서를 써 보자.",
         answerChecklist: [
-          "JSON-RPC raw tx",
+          "JSON-RPC로 받은 원본 거래",
           "SDK envelope",
           "Ante",
           "MsgCall/Create",
-          "StateDB candidate",
+          "StateDB의 후보 변경",
         ],
         requiredConcepts: [
           "minievm-ethereum-cosmos-tx-envelope",
@@ -169356,12 +169356,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "시작 sequence 7인 성공 요청에서 왜 8이 맞고 9는 오류인지 설명하세요.",
+          "Sequence 7에서 시작한 요청이 성공하면 왜 8이 맞고 9는 오류인지 설명해 보자.",
         answerChecklist: [
-          "Ante increment marker",
-          "EVM path reconciliation",
+          "Ante가 올렸다는 표시",
+          "EVM 경로에서 증가를 맞춤",
           "single request",
-          "double increment rejection",
+          "두 번 늘어나는 것을 막음",
         ],
         requiredConcepts: ["minievm-sequence-reconciliation-boundary"],
         sectionId: "tx-envelope",
@@ -169369,13 +169369,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "EVM child snapshot과 parent transaction branch의 수명과 rollback 역할을 비교하세요.",
+          "EVM의 안쪽 snapshot과 바깥 거래 사본은 수명과 되돌리기 역할이 어떻게 다른지 비교해 보자.",
         answerChecklist: [
           "child queue",
           "REVERT",
-          "parent propagation",
+          "바깥(parent)으로 전달",
           "submessage cache",
-          "block commit separate",
+          "블록 commit은 별도",
         ],
         requiredConcepts: ["minievm-cosmos-backed-state-overlay"],
         sectionId: "state-bridge",
@@ -169383,12 +169383,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "execute_cosmos가 bank keeper를 즉시 호출하지 않고 request queue를 쓰는 이유를 설명하세요.",
+          "execute_cosmos가 bank keeper를 곧바로 부르지 않고 요청 queue를 쓰는 까닭을 설명해 보자.",
         answerChecklist: [
           "snapshot queue",
           "EVM REVERT",
           "parent propagation",
-          "dispatch after frame",
+          "EVM 호출이 끝난 뒤 실행",
           "block commit separate",
         ],
         requiredConcepts: [
@@ -169400,13 +169400,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Precompile success, EVM success, Cosmos submessage success와 durable block commit을 구분하세요.",
+          "Precompile 성공, EVM 성공, Cosmos 하위 메시지 성공, 블록 commit을 통한 영구 저장을 구분해 보자.",
         answerChecklist: [
-          "ABI/gas/caller",
+          "ABI·gas·호출자 검사",
           "queue append",
           "frame status",
           "submessage cache",
-          "block commit receipt",
+          "블록 commit 확인",
         ],
         requiredConcepts: [
           "minievm-token-precompile-keeper-boundary",
@@ -169417,13 +169417,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Ethereum↔Cosmos transaction 왕복 parity fixture를 설계하세요.",
+          "Ethereum↔Cosmos 거래 변환을 왕복해도 뜻이 같은지 확인하는 시험 사례를 설계해 보자.",
         answerChecklist: [
-          "sender/signature",
+          "보낸 사람과 서명",
           "nonce/chain",
           "gas",
           "to/data/value",
-          "canonical meaning",
+          "거래의 뜻이 같은지",
         ],
         requiredConcepts: ["minievm-ethereum-cosmos-tx-envelope"],
         sectionId: "tx-envelope",
@@ -169431,11 +169431,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Ante 통과 뒤 EVM이 실패한 T7에서 sequence와 balance의 committed 결과를 설명하세요.",
+          "T7이 Ante를 통과한 뒤 EVM에서 실패하면 commit되는 sequence와 잔액은 어떻게 되는지 설명해 보자.",
         answerChecklist: [
-          "ante cache first",
+          "Ante cache를 먼저 씀",
           "sequence 8",
-          "message cache discarded",
+          "message cache는 버림",
           "balance 100/0",
           "block commit receipt",
         ],
@@ -169448,13 +169448,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "MsgSend queue 추가 뒤 EVM REVERT가 난 경우 atomicity를 검증하세요.",
+          "MsgSend를 queue에 넣은 뒤 EVM이 REVERT한 경우, 함께 취소되는지(atomicity) 검증해 보자.",
         answerChecklist: [
           "pre-balance",
           "child queue",
           "snapshot revert",
           "no dispatch",
-          "post-balance unchanged",
+          "실행 뒤 잔액은 그대로",
         ],
         requiredConcepts: [
           "minievm-cosmos-backed-state-overlay",
@@ -169465,12 +169465,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "allowFailure=false와 true인 Cosmos submessage 실패 결과를 비교하세요.",
+          "allowFailure=false와 true일 때 Cosmos 하위 메시지 실패의 결과를 비교해 보자.",
         answerChecklist: [
-          "submessage cache discarded",
-          "error propagation",
-          "outer tx result",
-          "optional callback",
+          "하위 메시지 사본은 버림",
+          "오류가 바깥으로 전달됨",
+          "바깥 거래의 결과",
+          "선택적 callback",
           "committed receipt",
         ],
         requiredConcepts: [
@@ -169485,60 +169485,60 @@ export const ARTICLE_LEARNING: Readonly<
         title: "MiniEVM transaction ingress · v1.2.19",
         href: "https://github.com/initia-labs/minievm/blob/27e60c548f3e2868f6e6b3cf6456fc9289ce7950/jsonrpc/backend/tx.go",
         problem:
-          "Ethereum transaction을 Cosmos SDK lifecycle 안에서 sender와 sequence 의미를 보존해 실행해야 합니다.",
+          "Ethereum 거래를 Cosmos SDK의 처리 과정 안에서 실행하되 보낸 사람과 sequence의 뜻을 지켜야 한다.",
         contribution:
-          "Raw decode, synchronous broadcast, transaction 변환, MsgCall·Create와 sequence reconciliation을 구현합니다.",
+          "원본 해석, 응답을 기다리는 전송, 거래 변환, MsgCall·Create, sequence 맞추기를 구현한다.",
         assumptions:
-          "Tag v1.2.19 commit 27e60c5와 matching app·SDK dependencies·chain config를 고정합니다.",
+          "Tag v1.2.19, commit 27e60c5와 그에 맞는 앱·SDK 의존성, 체인 설정을 고정한다.",
         evidenceScope:
-          "Pinned JSON-RPC ingress, transaction conversion과 message execution source에 한정합니다.",
+          "버전을 고정한 JSON-RPC 접수, 거래 변환, 메시지 실행 소스에 한정한다.",
         notClaim:
-          "모든 Ethereum transaction·RPC·fork behavior parity 또는 hash 반환 뒤 commit을 보장하지 않습니다.",
+          "Ethereum의 모든 거래·RPC·fork 동작이 똑같다는 것이나, 해시를 돌려준 뒤 commit된다는 것은 보장하지 않는다.",
         sectionId: "paper-minievm-tx",
       },
       {
         title: "Initia Cosmos SDK BaseApp.runTx · v0.50.14-initia.3",
         href: "https://github.com/initia-labs/cosmos-sdk/blob/f62d8dfbcd45c64cbe36b77970e6ed90b9f42617/baseapp/baseapp.go",
         problem:
-          "Ante state와 message state가 실패 때 같은 범위로 rollback된다고 오해하지 않아야 합니다.",
+          "실패했을 때 Ante 상태와 메시지 상태가 같은 범위로 되돌려진다고 오해하지 않아야 한다.",
         contribution:
-          "FinalizeBlock에서 성공한 Ante cache를 먼저 쓰고 message cache는 runMsgs 성공 때만 쓰는 commit 경계를 구현합니다.",
+          "FinalizeBlock에서 성공한 Ante cache를 먼저 쓰고, message cache는 runMsgs가 성공했을 때만 쓰는 저장 경계를 구현한다.",
         assumptions:
-          "MiniEVM v1.2.19가 고정한 Cosmos SDK fork tag와 commit을 사용합니다.",
+          "MiniEVM v1.2.19가 고정한 Cosmos SDK fork의 tag와 commit을 사용한다.",
         evidenceScope:
-          "Pinned BaseApp.runTx의 Ante·message CacheMultiStore write 순서에 한정합니다.",
+          "버전을 고정한 BaseApp.runTx가 Ante·message의 CacheMultiStore를 쓰는 순서에 한정한다.",
         notClaim:
-          "Block commit 전 state를 durable하다고 하거나 모든 post handler·mempool 경로를 일반화하지 않습니다.",
+          "블록 commit 전의 상태를 영구 저장됐다고 하거나, 모든 post handler·mempool 경로로 일반화하지 않는다.",
         sectionId: "paper-minievm-sequence",
       },
       {
         title: "MiniEVM snapshot·Cosmos dispatch · v1.2.19",
         href: "https://github.com/initia-labs/minievm/blob/27e60c548f3e2868f6e6b3cf6456fc9289ce7950/x/evm/keeper/context.go",
         problem:
-          "EVM snapshot rollback과 queued Cosmos message 실행을 같은 transaction 안에서 연결해야 합니다.",
+          "EVM snapshot의 되돌리기와 대기 목록의 Cosmos 메시지 실행을 같은 거래 안에서 이어야 한다.",
         contribution:
-          "StateDB snapshot queue, execute_cosmos 검증, EVMCall 뒤 submessage CacheContext dispatch를 구현합니다.",
+          "StateDB snapshot queue, execute_cosmos 검증, EVMCall 뒤 하위 메시지를 CacheContext에서 실행(dispatch)하는 부분을 구현한다.",
         assumptions:
-          "Exact StateDB·keeper·precompile·Cosmos SDK cache semantics와 allowFailure options를 함께 고정합니다.",
+          "정확한 StateDB·keeper·precompile·Cosmos SDK 임시 사본의 동작 규칙과 allowFailure 옵션을 함께 고정한다.",
         evidenceScope:
-          "Pinned snapshot, precompile, EVMCall과 dispatch source에 한정합니다.",
+          "버전을 고정한 snapshot, precompile, EVMCall, dispatch 소스에 한정한다.",
         notClaim:
-          "EVM success나 submessage branch commit이 durable block state·external effect·exactly-once를 보장한다는 뜻은 아닙니다.",
+          "EVM 성공이나 하위 메시지 사본의 commit이 영구 저장된 블록 상태, 외부에 미치는 효과, 정확히 한 번 처리(exactly-once)를 보장한다는 뜻은 아니다.",
         sectionId: "paper-minievm-state",
       },
       {
         title: "Initia MiniEVM compatibility and changes",
         href: "https://docs.initia.xyz/home/core-concepts/initia-and-rollups/rollups/vms/minievm/evm-compatibility-and-changes",
         problem:
-          "Ethereum tooling 사용자가 MiniEVM 지원 범위와 차이를 알아야 합니다.",
+          "Ethereum 도구를 쓰는 사람은 MiniEVM의 지원 범위와 차이를 알아야 한다.",
         contribution:
-          "Current compatibility surface와 알려진 transaction·RPC 차이를 공식 문서로 정리합니다.",
+          "현재 호환 범위와 알려진 거래·RPC 차이를 공식 문서로 정리한다.",
         assumptions:
-          "2026-08-14 확인 문서와 deployed exact software·configuration을 함께 확인합니다.",
+          "2026-08-14에 확인한 문서와 실제 배포한 정확한 소프트웨어·설정을 함께 확인한다.",
         evidenceScope:
-          "공식 문서가 명시한 current compatibility와 known differences에 한정합니다.",
+          "공식 문서가 밝힌 현재 호환 범위와 알려진 차이(known differences)에 한정한다.",
         notClaim:
-          "Current 목록이 future release에 고정되거나 모든 wallet·tool의 완전한 동작을 보장하지 않습니다.",
+          "현재 목록이 이후 release에도 고정된다거나 모든 지갑·도구가 완전히 동작한다고 보장하지 않는다.",
         sectionId: "paper-minievm-compat",
       },
     ],

@@ -110,15 +110,15 @@ const STATES: readonly {
 ] as const;
 
 const NOTES = [
-  "설명용 fixture입니다. Alice는 1,000,000 base unit을 가지고 있고 Bob에게 10을 보냅니다. Gas limit 30,000, base fee 20, priority cap 3, max fee 30입니다.",
-  "Evmos v20 RPC는 raw Ethereum transaction을 MsgEthereumTx가 든 Cosmos transaction으로 encode하고 BroadcastTxSync를 호출합니다. 반환된 Ethereum hash만으로 block 포함이나 state 확정을 말할 수 없습니다.",
-  "첫 extension option이 EthereumTx이면 전용 mono ante handler를 선택합니다. 같은 Cosmos app 안에서도 일반 SDK transaction과 Ethereum transaction의 검증 계약은 다릅니다.",
-  "Ante는 sender가 fee와 value를 감당하는지 확인하고 gas limit 전체에 대한 effective fee를 먼저 걷습니다. Nonce 7은 현재 account sequence 7과 같아야 하며, 통과하면 sequence가 8이 됩니다.",
-  "ApplyTransaction의 tmpCtx는 EVM state와 hook을 함께 버릴 수 있는 바깥 cache입니다. StateDB 안에도 EVM frame용 journal과 precompile용 cache가 있어 rollback 경계가 한 겹이 아닙니다.",
-  "Data와 contract code가 없는 단순 value transfer는 이 fixture의 fork 규칙에서 intrinsic gas 21,000을 사용합니다. EVM이 바꾸는 balance는 아직 tmp StateDB에만 있습니다.",
-  "StateDB.Commit은 dirty account·code·storage를 tmpCtx의 keeper에 씁니다. res.Failed()가 false일 때만 tmpCtx commit()이 parent transaction branch로 합칩니다. 이것도 block database root Commit은 아닙니다.",
-  "Mainnet MinGasMultiplier 0.5에 따른 최소값은 15,000이고 실제 21,000이 더 크므로 gasUsed는 21,000입니다. 선차감 690,000에서 207,000을 돌려줘 net fee는 483,000입니다.",
-  "완료 판정은 RPC hash가 아니라 committed block의 receipt status, gasUsed, sequence 8, Alice·Bob balance를 같은 height에서 대조하는 것입니다. 이 수치는 실측 benchmark가 아니라 source path를 설명하는 계산 fixture입니다.",
+  "설명용으로 잡은 값이다. Alice는 1,000,000 base unit을 갖고 Bob에게 10을 보낸다. gas limit 30,000, base fee 20, priority cap 3, max fee 30이다.",
+  "Evmos v20 RPC는 Ethereum 거래 원문을 MsgEthereumTx가 든 Cosmos 거래로 encode하고 BroadcastTxSync를 부른다. 돌려받은 Ethereum 해시만으로는 블록에 포함됐거나 상태가 확정됐다고 말할 수 없다.",
+  "첫 extension option이 EthereumTx이면 전용 mono ante handler를 고른다. 같은 Cosmos 앱 안이라도 일반 SDK 거래와 Ethereum 거래는 검증 규칙이 다르다.",
+  "Ante는 보낸 사람이 수수료와 송금액을 감당하는지 확인하고 gas limit 전체의 유효 수수료를 먼저 걷는다. nonce 7이 지금의 계정 순번 7과 같아야 하고, 통과하면 순번이 8이 된다.",
+  "ApplyTransaction의 tmpCtx는 EVM 상태와 hook의 결과를 함께 버릴 수 있는 바깥 cache다. StateDB 안에도 EVM 호출 단계(frame)용 journal과 precompile용 cache가 있어서 되돌리는 경계가 한 겹이 아니다.",
+  "data와 계약 코드가 없는 단순 송금은 이 사례의 fork 규칙에서 기본 gas 21,000을 쓴다. EVM이 바꾼 잔액은 아직 임시 StateDB에만 있다.",
+  "StateDB.Commit은 바뀐 계정·코드·storage를 tmpCtx의 keeper에 쓴다. res.Failed()가 false일 때만 tmpCtx commit()이 윗단계 거래 갈래에 합친다. 이것도 블록 데이터베이스의 root Commit은 아니다.",
+  "Mainnet MinGasMultiplier 0.5에 따른 최솟값은 15,000인데 실제 값 21,000이 더 크므로 gasUsed는 21,000이다. 먼저 걷은 690,000에서 207,000을 돌려주면 실제 부담한 수수료는 483,000이다.",
+  "끝났는지는 RPC 해시로 판정하지 않는다. 확정 블록의 receipt status, gasUsed, 순번 8, Alice·Bob의 잔액을 같은 블록 높이에서 대조해야 한다. 이 수치는 성능 실측이 아니라 코드 경로를 설명하려고 계산한 값이다.",
 ] as const;
 
 const laneClass = (active: boolean) =>
@@ -157,9 +157,9 @@ export function EvmosTransactionViz() {
   return (
     <VizFrame
       eyebrow="Evmos v20 · Ethereum transaction T7"
-      title="Hash가 돌아온 뒤에도 네 상태 경계를 더 지나야 합니다"
-      description="RPC·ante·EVM cache·Cosmos block state에서 Alice의 fee·sequence·balance가 언제 바뀌는지 같은 요청으로 추적합니다."
-      note="설명용 수치는 Evmos v20.0.0 commit eca13ef2의 mainnet MinGasMultiplier 0.5와 단순 value transfer를 기준으로 하며 성능 측정값이 아닙니다."
+      title="해시가 돌아온 뒤에도 상태 경계 네 곳이 남아 있다"
+      description="RPC, ante, EVM cache, Cosmos 블록 상태에서 Alice의 수수료·순번·잔액이 언제 바뀌는지 같은 요청 하나로 따라간다."
+      note="설명용 수치는 Evmos v20.0.0 commit eca13ef2의 mainnet MinGasMultiplier 0.5와 단순 송금을 기준으로 잡았고 성능 측정값이 아니다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >
@@ -169,7 +169,7 @@ export function EvmosTransactionViz() {
         data-evmos-scene={scenes.active}
         tabIndex={0}
         role="group"
-        aria-label="Evmos transaction T7의 RPC 접수부터 block commit까지 아홉 장면으로 추적"
+        aria-label="Evmos 거래 T7을 RPC 접수부터 블록 commit까지 아홉 장면으로 추적"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
@@ -209,7 +209,7 @@ export function EvmosTransactionViz() {
             <p data-scene-note className="mt-3 min-h-[5.5rem] border-l-2 border-primary/50 pl-3 text-[9px] leading-5 text-muted-foreground sm:min-h-[6.5rem] sm:text-sm sm:leading-6">{NOTES[scenes.active]}</p>
           </div>
         </div>
-        <AnimatedSceneControls {...scenes} labels={SCENES} controlLabels={SCENES} playLabel="Evmos transaction lifecycle 재생" compact />
+        <AnimatedSceneControls {...scenes} labels={SCENES} controlLabels={SCENES} playLabel="Evmos 거래 과정 재생" compact />
       </div>
       <StaticSceneList labels={SCENES} notes={NOTES} />
     </VizFrame>
@@ -228,8 +228,8 @@ export function EvmosFailureViz() {
   return (
     <figure data-viz="evmos-failure-boundaries" className="not-prose my-8 border-y border-border py-5">
       <figcaption>
-        <p className="text-xs font-bold text-primary">실패 종류마다 남는 상태가 다릅니다</p>
-        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">거절·REVERT·내부 오류·미포함을 한 단어인 실패로 묶으면 fee와 nonce를 잘못 설명하게 됩니다.</p>
+        <p className="text-xs font-bold text-primary">실패 종류마다 남는 상태가 다르다</p>
+        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">거절·REVERT·내부 오류·미포함을 실패라는 한 단어로 묶으면 수수료와 nonce를 잘못 설명하게 된다.</p>
       </figcaption>
       <div data-viz-canvas className="mt-5 grid gap-px bg-border p-px">
         {FAILURE_ROWS.map(([failure, action, remains, evidence], index) => (
@@ -256,8 +256,8 @@ export function EvmosIbcBoundaryViz() {
   return (
     <figure data-viz="evmos-ibc-boundary" className="not-prose my-8 border-y border-border py-5">
       <figcaption>
-        <p className="text-xs font-bold text-primary">IBC는 T7 뒤에 자동으로 붙는 다음 단계가 아닙니다</p>
-        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">로컬 Ethereum transaction과 interchain packet은 정본·영수증·실패 복구 주체가 다른 생명주기입니다.</p>
+        <p className="text-xs font-bold text-primary">IBC는 T7 뒤에 저절로 붙는 다음 단계가 아니다</p>
+        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">이쪽 체인의 Ethereum 거래와 체인 사이 packet은 기준 기록, 영수증, 실패를 복구하는 주체가 서로 다르다.</p>
       </figcaption>
       <div data-viz-canvas className="mt-5 grid gap-px bg-border p-px">
         {BOUNDARIES.map(([flow, receipts, owner], index) => (

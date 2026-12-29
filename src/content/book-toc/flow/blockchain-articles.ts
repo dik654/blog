@@ -829,4 +829,21 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "finalize-commit" },
     ],
   },
+  "initia-evm": {
+    scenes: [
+      { target: "overview" },
+      { target: "tx-envelope" },
+      { target: "state-bridge" },
+      { target: "release" },
+    ],
+  },
+  "evmos": {
+    scenes: [
+      { target: "overview" },
+      { target: "ante-state" },
+      { target: "evm-cache" },
+      { target: "failure-boundaries" },
+      { target: "ibc-boundary" },
+    ],
+  },
 };

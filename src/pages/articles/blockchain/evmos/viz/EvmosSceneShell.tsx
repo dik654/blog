@@ -10,7 +10,7 @@ export interface EvmosScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz 틀입니다. 제목·그림·설명을 모두 같은 칸에 겹쳐 두어 장면을 넘겨도 조작부가 움직이지 않습니다. */
+/** 이 글의 장면형 Viz 틀이다. 제목·그림·설명을 모두 같은 칸에 겹쳐 두어 장면을 넘겨도 조작부가 움직이지 않는다. */
 export default function EvmosSceneShell({
   eyebrow,
   title,

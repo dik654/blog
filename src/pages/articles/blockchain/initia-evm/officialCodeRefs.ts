@@ -5,7 +5,7 @@ export const officialInitiaEvmCodeRefs: Record<string, CodeRef> = {
     path: "minievm/jsonrpc/backend/tx.go",
     lang: "go",
     highlight: [1, 31],
-    desc: "SendRawTransaction과 SendTx — raw Ethereum transaction을 decode하고 Cosmos transaction으로 바꿔 BroadcastTxSync에 전달합니다.",
+    desc: "SendRawTransaction과 SendTx — 원본 Ethereum 거래를 해석하고 Cosmos 거래로 바꿔 BroadcastTxSync에 넘긴다.",
     code: `func (b *JSONRPCBackend) SendRawTransaction(input hexutil.Bytes) (common.Hash, error) {
     tx := new(coretypes.Transaction)
     if err := tx.UnmarshalBinary(input); err != nil {
@@ -52,16 +52,16 @@ func (b *JSONRPCBackend) SendTx(tx *coretypes.Transaction) error {
     return nil
 }`,
     annotations: [
-      { lines: [1, 15], color: "sky", note: "Raw bytes decode·EIP-155 검사 뒤 원래 Ethereum hash를 반환합니다." },
-      { lines: [17, 27], color: "emerald", note: "Ethereum transaction을 Cosmos SDK transaction 표현으로 바꿉니다." },
-      { lines: [29, 40], color: "amber", note: "BroadcastTxSync 성공은 동기 broadcast 응답이지 block commit 영수증이 아닙니다." },
+      { lines: [1, 15], color: "sky", note: "원본 바이트를 해석하고 EIP-155를 검사한 뒤 원래 Ethereum 해시를 돌려준다." },
+      { lines: [17, 27], color: "emerald", note: "Ethereum 거래를 Cosmos SDK 거래 형식으로 바꾼다." },
+      { lines: [29, 40], color: "amber", note: "BroadcastTxSync의 성공은 응답을 기다린 전송의 답일 뿐 블록 commit 확인이 아니다." },
     ],
   },
   "ethereum-envelope": {
     path: "minievm/x/evm/types/txutils.go",
     lang: "go",
     highlight: [1, 39],
-    desc: "ConvertEthereumTxToCosmosTx — sender와 signature·nonce·gas·value·data를 MsgCall 또는 MsgCreate가 든 SDK transaction으로 옮깁니다.",
+    desc: "ConvertEthereumTxToCosmosTx — 보낸 사람과 서명·nonce·gas·value·data를 MsgCall 또는 MsgCreate가 든 SDK 거래로 옮긴다.",
     code: `// get tx sender
 ethSender, err := coretypes.Sender(signer, ethTx)
 if err != nil {
@@ -105,17 +105,17 @@ if err = txBuilder.SetSignatures(sig); err != nil {
     return nil, err
 }`,
     annotations: [
-      { lines: [1, 5], color: "sky", note: "Chain ID에 맞는 signer로 Ethereum sender를 복구합니다." },
-      { lines: [7, 17], color: "emerald", note: "Ethereum nonce는 SDK signature sequence로 보존됩니다." },
-      { lines: [19, 31], color: "amber", note: "to가 있으면 MsgCall, 없으면 MsgCreate로 변환합니다." },
-      { lines: [33, 40], color: "rose", note: "Message·fee·gas·Ethereum sign mode signature를 한 SDK transaction에 넣습니다." },
+      { lines: [1, 5], color: "sky", note: "Chain ID에 맞는 signer로 Ethereum 거래를 보낸 사람을 되찾는다." },
+      { lines: [7, 17], color: "emerald", note: "Ethereum nonce는 SDK 서명의 sequence로 보존된다." },
+      { lines: [19, 31], color: "amber", note: "to가 있으면 MsgCall, 없으면 MsgCreate로 바꾼다." },
+      { lines: [33, 40], color: "rose", note: "메시지, 수수료, gas, Ethereum 서명 방식의 서명을 SDK 거래 하나에 담는다." },
     ],
   },
   "ante-sequence": {
     path: "minievm/app/ante/sequence.go",
     lang: "go",
     highlight: [1, 25],
-    desc: "IncrementSequenceDecorator — Ante에서 signer sequence를 올리고 context flag를 남깁니다.",
+    desc: "IncrementSequenceDecorator — Ante에서 서명자의 sequence를 올리고 context에 flag를 남긴다.",
     code: `func (isd IncrementSequenceDecorator) AnteHandle(
     ctx sdk.Context, tx sdk.Tx, simulate bool, next sdk.AnteHandler,
 ) (sdk.Context, error) {
@@ -142,15 +142,15 @@ if err = txBuilder.SetSignatures(sig); err != nil {
     return next(ctx, tx, simulate)
 }`,
     annotations: [
-      { lines: [9, 19], color: "emerald", note: "Alice sequence 7을 transaction branch에서 8로 올립니다." },
-      { lines: [21, 23], color: "amber", note: "뒤의 x/evm message server가 중복 증가를 피하도록 flag를 전달합니다." },
+      { lines: [9, 19], color: "emerald", note: "Alice의 sequence 7을 거래용 임시 사본에서 8로 올린다." },
+      { lines: [21, 23], color: "amber", note: "뒤의 x/evm message server가 두 번 올리지 않도록 flag를 넘긴다." },
     ],
   },
   "baseapp-ante-commit": {
     path: "initia-cosmos-sdk/baseapp/baseapp.go",
     lang: "go",
     highlight: [1, 34],
-    desc: "BaseApp.runTx — 성공한 Ante cache는 message 실행 전에 block working state에 쓰고, message cache는 전체 성공 때만 씁니다.",
+    desc: "BaseApp.runTx — 성공한 Ante cache는 메시지를 실행하기 전에 블록 작업 상태에 쓰고, message cache는 전부 성공했을 때만 쓴다.",
     code: `commitAnteCache = func() {
     if msCache != nil {
         msCache.Write()
@@ -185,17 +185,17 @@ if err == nil {
     }
 }`,
     annotations: [
-      { lines: [1, 12], color: "amber", note: "FinalizeBlock 경로에서는 성공한 Ante cache를 runMsgs보다 먼저 현재 block state에 씁니다." },
-      { lines: [15, 21], color: "sky", note: "EVM을 포함한 message 실행은 그 위에 새 CacheMultiStore branch를 만듭니다." },
-      { lines: [23, 29], color: "emerald", note: "Message branch는 전체 실행이 성공했을 때만 write합니다." },
-      { lines: [30, 33], color: "rose", note: "따라서 message 실패는 이미 반영한 Ante sequence 증가까지 자동으로 되돌리지 않습니다." },
+      { lines: [1, 12], color: "amber", note: "FinalizeBlock 경로에서는 성공한 Ante cache를 runMsgs보다 먼저 지금의 블록 상태에 쓴다." },
+      { lines: [15, 21], color: "sky", note: "EVM을 포함한 메시지 실행은 그 위에 새 CacheMultiStore 사본을 만든다." },
+      { lines: [23, 29], color: "emerald", note: "메시지 사본은 실행이 전부 성공했을 때만 쓴다." },
+      { lines: [30, 33], color: "rose", note: "따라서 메시지가 실패해도 이미 반영한 Ante의 sequence 증가까지 저절로 되돌리지는 않는다." },
     ],
   },
   "sequence-reconcile": {
     path: "minievm/x/evm/keeper/msg_server.go",
     lang: "go",
     highlight: [1, 34],
-    desc: "handleSequenceIncremented — Ante와 EVM Call/Create의 nonce 증가 규칙을 한 번의 증가로 맞춥니다.",
+    desc: "handleSequenceIncremented — Ante와 EVM Call/Create의 nonce 증가 규칙을 맞춰 한 번만 늘게 한다.",
     code: `// In the Cosmos SDK, the sequence number is incremented in the ante handler.
 // In the EVM, the sequence number is incremented during the execution of create and create2 messages.
 func (k *msgServerImpl) handleSequenceIncremented(
@@ -225,17 +225,17 @@ func (k *msgServerImpl) handleSequenceIncremented(
     return nil
 }`,
     annotations: [
-      { lines: [1, 2], color: "sky", note: "Cosmos Ante와 EVM CREATE가 sequence를 올리는 위치가 다릅니다." },
-      { lines: [12, 18], color: "amber", note: "CREATE는 Ante 증가를 되돌려 EVM의 자체 nonce 증가와 중복되지 않게 합니다." },
-      { lines: [19, 25], color: "emerald", note: "CALL이 Ante를 거치지 않은 내부 경로라면 message server가 직접 한 번 올립니다." },
-      { lines: [27, 28], color: "rose", note: "같은 context에서 두 번째 message가 flag를 재사용하지 못하게 합니다." },
+      { lines: [1, 2], color: "sky", note: "Cosmos Ante와 EVM CREATE는 sequence를 올리는 자리가 다르다." },
+      { lines: [12, 18], color: "amber", note: "CREATE는 Ante의 증가를 되돌려 EVM 자체의 nonce 증가와 겹치지 않게 한다." },
+      { lines: [19, 25], color: "emerald", note: "CALL이 Ante를 거치지 않은 내부 경로라면 message server가 직접 한 번 올린다." },
+      { lines: [27, 28], color: "rose", note: "같은 context의 두 번째 메시지가 flag를 다시 쓰지 못하게 한다." },
     ],
   },
   "evm-call": {
     path: "minievm/x/evm/keeper/context.go",
     lang: "go",
     highlight: [1, 42],
-    desc: "EVMCall — EVM frame을 실행하고 StateDB 후보를 합친 뒤 예약된 Cosmos message를 dispatch합니다.",
+    desc: "EVMCall — EVM 호출을 실행하고 StateDB의 후보 변경을 합친 뒤 예약해 둔 Cosmos 메시지를 실행(dispatch)한다.",
     code: `retBz, gasRemaining, err := evm.Call(
     caller,
     contractAddr,
@@ -278,17 +278,17 @@ if dispatchLogs, err := k.dispatchMessages(sdkCtx, *requests); err != nil {
 
 return retBz, logs, nil`,
     annotations: [
-      { lines: [1, 7], color: "sky", note: "Geth EVM이 precompile을 포함한 call frame을 실행합니다." },
-      { lines: [9, 16], color: "rose", note: "REVERT나 EVM 오류면 StateDB Commit과 Cosmos dispatch로 가지 않습니다." },
-      { lines: [18, 22], color: "emerald", note: "성공한 snapshot 후보를 현재 Cosmos transaction context에 합칩니다." },
-      { lines: [33, 40], color: "amber", note: "Precompile이 예약한 Cosmos messages는 EVM frame 성공 뒤 처리됩니다." },
+      { lines: [1, 7], color: "sky", note: "Geth EVM이 precompile을 포함한 호출 단계를 실행한다." },
+      { lines: [9, 16], color: "rose", note: "REVERT나 EVM 오류면 StateDB Commit과 Cosmos dispatch로 가지 않는다." },
+      { lines: [18, 22], color: "emerald", note: "성공한 snapshot의 후보 변경을 지금의 Cosmos 거래 context에 합친다." },
+      { lines: [33, 40], color: "amber", note: "Precompile이 예약한 Cosmos 메시지는 EVM 호출이 성공한 뒤에 처리된다." },
     ],
   },
   "precompile-queue": {
     path: "minievm/x/evm/precompiles/cosmos/contract.go",
     lang: "go",
     highlight: [1, 45],
-    desc: "execute_cosmos — read-only·dispatch·signer·gas 조건을 검사한 뒤 ExecuteRequest를 queue에 추가합니다.",
+    desc: "execute_cosmos — read-only·dispatch·signer·gas 조건을 검사한 뒤 ExecuteRequest를 queue에 넣는다.",
     code: `case METHOD_EXECUTE_COSMOS, METHOD_EXECUTE_COSMOS_WITH_OPTIONS:
     if readOnly {
         return nil, ctx.GasMeter().GasConsumedToLimit(), types.ErrNonReadOnlyMethod.Wrap(method.Name)
@@ -341,17 +341,17 @@ return retBz, logs, nil`,
         GasLimit: executeCosmosArguments.GasLimit,
     })`,
     annotations: [
-      { lines: [1, 10], color: "sky", note: "STATICCALL과 dispatch-disabled context에서는 상태 변경 요청을 막습니다." },
-      { lines: [12, 28], color: "emerald", note: "ABI arguments의 JSON을 실제 sdk.Msg로 decode합니다." },
-      { lines: [30, 41], color: "amber", note: "요청 message의 signer가 precompile caller와 같은지 확인합니다." },
-      { lines: [43, 50], color: "rose", note: "즉시 keeper를 호출하지 않고 gas와 실패 정책을 담은 request를 queue에 추가합니다." },
+      { lines: [1, 10], color: "sky", note: "STATICCALL이나 dispatch를 꺼 둔 context에서는 상태를 바꾸는 요청을 막는다." },
+      { lines: [12, 28], color: "emerald", note: "ABI 인자에 담긴 JSON을 실제 sdk.Msg로 해석한다." },
+      { lines: [30, 41], color: "amber", note: "요청 메시지의 signer가 precompile을 부른 쪽(caller)과 같은지 확인한다." },
+      { lines: [43, 50], color: "rose", note: "keeper를 곧바로 부르지 않고 gas와 실패 정책을 담은 요청을 queue에 넣는다." },
     ],
   },
   "state-snapshot": {
     path: "minievm/x/evm/state/snapshot.go",
     lang: "go",
     highlight: [1, 27],
-    desc: "Snapshot — EVM call frame마다 CacheContext와 별도 ExecuteRequest queue를 만들고 성공한 snapshot만 parent로 합칩니다.",
+    desc: "Snapshot — EVM 호출 단계마다 CacheContext와 별도의 ExecuteRequest queue를 만들고 성공한 snapshot만 parent에 합친다.",
     code: `func NewSnapshot(ctx Context) *Snapshot {
     ctx.Context = ctx.Context.
         WithValue(
@@ -378,16 +378,16 @@ func (s *Snapshot) Commit() {
     s.commit()
 }`,
     annotations: [
-      { lines: [1, 7], color: "sky", note: "Child call에서 만든 Cosmos requests를 parent queue와 분리합니다." },
-      { lines: [8, 12], color: "amber", note: "Cosmos CacheContext가 call frame 후보 state를 격리합니다." },
-      { lines: [15, 24], color: "emerald", note: "성공한 snapshot만 requests와 state를 parent에 합칩니다." },
+      { lines: [1, 7], color: "sky", note: "안쪽 호출에서 만든 Cosmos 요청을 parent queue와 나눠 둔다." },
+      { lines: [8, 12], color: "amber", note: "Cosmos CacheContext가 호출 단계의 후보 상태를 따로 떼어 둔다." },
+      { lines: [15, 24], color: "emerald", note: "성공한 snapshot만 요청과 상태를 parent에 합친다." },
     ],
   },
   "dispatch-message": {
     path: "minievm/x/evm/keeper/context.go",
     lang: "go",
     highlight: [1, 60],
-    desc: "dispatchMessage — 예약한 sdk.Msg를 별도 CacheContext에서 실행하고 성공한 submessage만 commit합니다.",
+    desc: "dispatchMessage — 예약한 sdk.Msg를 별도의 CacheContext에서 실행하고 성공한 하위 메시지만 commit한다.",
     code: `func (k Keeper) dispatchMessage(
     parentCtx sdk.Context, request types.ExecuteRequest,
 ) (logs types.Logs, err error) {
@@ -449,10 +449,10 @@ func (s *Snapshot) Commit() {
     return
 }`,
     annotations: [
-      { lines: [9, 10], color: "sky", note: "각 Cosmos submessage에 독립된 state와 gas meter를 줍니다." },
-      { lines: [21, 29], color: "emerald", note: "성공할 때만 cache branch를 parent transaction context에 씁니다." },
-      { lines: [31, 47], color: "amber", note: "Options에 callback이 있으면 성공 여부를 다시 EVM에 전달합니다." },
-      { lines: [50, 60], color: "rose", note: "실제 Cosmos module handler는 queue 이후 이 지점에서 실행됩니다." },
+      { lines: [9, 10], color: "sky", note: "Cosmos 하위 메시지마다 독립된 상태와 gas meter를 준다." },
+      { lines: [21, 29], color: "emerald", note: "성공할 때만 임시 사본을 parent 거래 context에 쓴다." },
+      { lines: [31, 47], color: "amber", note: "옵션에 callback이 있으면 성공 여부를 EVM에 다시 알린다." },
+      { lines: [50, 60], color: "rose", note: "실제 Cosmos 모듈 처리기는 queue에 넣은 뒤 이 지점에서 실행된다." },
     ],
   },
 };

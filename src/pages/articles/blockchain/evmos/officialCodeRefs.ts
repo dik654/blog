@@ -5,7 +5,7 @@ export const officialEvmosCodeRefs: Record<string, CodeRef> = {
     path: "evmos/rpc/backend/call_tx.go",
     lang: "go",
     highlight: [1, 31],
-    desc: "SendRawTransaction — raw Ethereum transaction을 MsgEthereumTx가 든 Cosmos transaction으로 바꾸고 sync broadcast한 뒤 Ethereum hash를 반환합니다.",
+    desc: "SendRawTransaction — raw Ethereum transaction을 MsgEthereumTx가 든 Cosmos 거래로 바꾸고 sync broadcast한 뒤 Ethereum 해시를 돌려준다.",
     code: `ethereumTx := &evmtypes.MsgEthereumTx{}
 if err := ethereumTx.FromEthereumTx(tx); err != nil {
     return common.Hash{}, err
@@ -39,16 +39,16 @@ if rsp != nil && rsp.Code != 0 {
 }
 return txHash, err`,
     annotations: [
-      { lines: [1, 4], color: "sky", note: "Ethereum bytes를 Evmos MsgEthereumTx 표현으로 옮깁니다." },
-      { lines: [6, 17], color: "emerald", note: "현재 EVM denom을 읽어 Cosmos SDK transaction 봉투를 만듭니다." },
-      { lines: [24, 31], color: "amber", note: "sync broadcast 성공과 Ethereum hash 반환은 block inclusion·Commit 영수증이 아닙니다." },
+      { lines: [1, 4], color: "sky", note: "Ethereum bytes를 Evmos의 MsgEthereumTx 표현으로 옮긴다." },
+      { lines: [6, 17], color: "emerald", note: "지금의 EVM denom을 읽어 Cosmos SDK 거래 봉투를 만든다." },
+      { lines: [24, 31], color: "amber", note: "sync broadcast 성공과 Ethereum 해시 반환은 블록 포함이나 Commit의 영수증이 아니다." },
     ],
   },
   "ante-route": {
     path: "evmos/app/ante/ante.go",
     lang: "go",
     highlight: [1, 24],
-    desc: "NewAnteHandler — extension option을 보고 Ethereum transaction 전용 mono ante handler와 일반 Cosmos ante handler를 나눕니다.",
+    desc: "NewAnteHandler — extension option을 보고 Ethereum 거래 전용 mono ante handler와 일반 Cosmos ante handler를 나눈다.",
     code: `func NewAnteHandler(options HandlerOptions) sdk.AnteHandler {
     return func(ctx sdk.Context, tx sdk.Tx, sim bool) (
         newCtx sdk.Context, err error,
@@ -77,16 +77,16 @@ return txHash, err`,
     }
 }`,
     annotations: [
-      { lines: [7, 13], color: "sky", note: "Ethereum extension option이 전용 ante 경로를 고릅니다." },
-      { lines: [14, 15], color: "emerald", note: "Cosmos dynamic-fee transaction은 다른 ante 경로입니다." },
-      { lines: [16, 21], color: "rose", note: "알 수 없는 extension은 실행 전에 거절합니다." },
+      { lines: [7, 13], color: "sky", note: "Ethereum extension option이 전용 ante 경로를 고른다." },
+      { lines: [14, 15], color: "emerald", note: "Cosmos의 dynamic-fee 거래는 다른 ante 경로로 간다." },
+      { lines: [16, 21], color: "rose", note: "알 수 없는 extension은 실행 전에 거절한다." },
     ],
   },
   "ante-fee-nonce": {
     path: "evmos/app/ante/evm/mono.go · 10_increment_sequence.go",
     lang: "go",
     highlight: [1, 33],
-    desc: "MonoDecorator와 IncrementNonce — sender·잔액을 검증하고 최대 가스 비용을 먼저 걷은 뒤 계정 sequence를 정확히 한 번 올립니다.",
+    desc: "MonoDecorator와 IncrementNonce — sender와 잔액을 검증하고 최대 gas 비용을 먼저 걷은 뒤 계정 sequence를 정확히 한 번 올린다.",
     code: `// 5. Ethereum 서명으로 sender를 복구합니다.
 if err := SignatureVerification(
     ethMsg, decUtils.Signer,
@@ -123,17 +123,17 @@ if err := IncrementNonce(
     return ctx, err
 }`,
     annotations: [
-      { lines: [1, 8], color: "sky", note: "서명 검증은 From 필드를 채워 뒤 검사들이 같은 sender를 사용하게 합니다." },
-      { lines: [10, 17], color: "emerald", note: "Alice는 value와 gas 예산을 함께 감당해야 합니다." },
-      { lines: [19, 28], color: "amber", note: "실행 전에 최대 gas budget을 fee collector로 옮깁니다." },
-      { lines: [30, 35], color: "violet", note: "nonce 7이 현재 sequence 7과 같을 때만 sequence 8을 기록합니다." },
+      { lines: [1, 8], color: "sky", note: "서명 검증이 From 필드를 채워서 뒤의 검사들이 같은 sender를 쓴다." },
+      { lines: [10, 17], color: "emerald", note: "Alice는 송금액과 gas 예산을 함께 감당해야 한다." },
+      { lines: [19, 28], color: "amber", note: "실행 전에 최대 gas 예산을 fee collector로 옮긴다." },
+      { lines: [30, 35], color: "violet", note: "nonce 7이 지금의 sequence 7과 같을 때만 sequence 8을 적는다." },
     ],
   },
   "apply-transaction": {
     path: "evmos/x/evm/keeper/state_transition.go",
     lang: "go",
     highlight: [1, 29],
-    desc: "ApplyTransaction — EVM 실행용 CacheContext를 만들고 성공한 EVM state만 합치며, 실제 사용하지 않은 gas 비용은 바깥 ante 상태로 돌려줍니다.",
+    desc: "ApplyTransaction — EVM 실행용 CacheContext를 만들고 성공한 EVM 상태만 합치며, 쓰지 않은 gas의 비용은 바깥의 ante 상태로 돌려준다.",
     code: `// EVM state와 hook이 실패하면 버릴 바깥 cache입니다.
 tmpCtx, commit := ctx.CacheContext()
 
@@ -163,17 +163,17 @@ if err = k.RefundGas(
 k.ResetGasMeterAndConsumeGas(ctx, totalGasUsed)
 return res, nil`,
     annotations: [
-      { lines: [1, 7], color: "sky", note: "StateDB Commit은 durable database가 아니라 tmpCtx 안의 keeper state를 갱신합니다." },
-      { lines: [8, 11], color: "rose", note: "내부 Go error는 Msg 실행 오류로 전파됩니다." },
-      { lines: [13, 16], color: "emerald", note: "성공한 EVM 결과만 parent transaction branch에 합칩니다." },
-      { lines: [18, 25], color: "amber", note: "VM REVERT도 사용한 gas는 내고 남은 gas만 돌려받습니다." },
+      { lines: [1, 7], color: "sky", note: "StateDB Commit은 영구 데이터베이스가 아니라 tmpCtx 안의 keeper 상태를 갱신한다." },
+      { lines: [8, 11], color: "rose", note: "내부 Go error는 Msg 실행 오류로 전파된다." },
+      { lines: [13, 16], color: "emerald", note: "성공한 EVM 결과만 윗단계 거래 갈래에 합친다." },
+      { lines: [18, 25], color: "amber", note: "VM REVERT여도 사용한 gas는 내고 남은 gas만 돌려받는다." },
     ],
   },
   "statedb-commit": {
     path: "evmos/x/evm/statedb/statedb.go",
     lang: "go",
     highlight: [1, 35],
-    desc: "StateDB Snapshot·Revert·Commit — EVM journal을 되감고 dirty account·code·storage를 현재 Cosmos cache context의 keeper에 씁니다.",
+    desc: "StateDB Snapshot·Revert·Commit — EVM journal을 되감고, 바뀐 account·code·storage를 지금의 Cosmos cache context의 keeper에 쓴다.",
     code: `func (s *StateDB) Snapshot() int {
     id := s.nextRevisionID
     s.nextRevisionID++
@@ -213,17 +213,17 @@ func (s *StateDB) commitWithCtx(ctx sdk.Context) error {
     return nil
 }`,
     annotations: [
-      { lines: [1, 9], color: "sky", note: "Snapshot은 journal의 현재 길이를 revision으로 기억합니다." },
-      { lines: [11, 18], color: "rose", note: "EVM frame 실패는 snapshot 뒤 journal change를 역순으로 되감습니다." },
-      { lines: [20, 25], color: "amber", note: "Precompile cache를 먼저 합친 뒤 keeper write를 수행합니다." },
-      { lines: [27, 36], color: "emerald", note: "Account·code·storage는 현재 Cosmos context에 쓰이며 root Commit은 아직 남아 있습니다." },
+      { lines: [1, 9], color: "sky", note: "Snapshot은 journal의 지금 길이를 revision 번호로 기억한다." },
+      { lines: [11, 18], color: "rose", note: "EVM frame이 실패하면 snapshot 뒤의 journal 변경을 거꾸로 되감는다." },
+      { lines: [20, 25], color: "amber", note: "precompile cache를 먼저 합친 뒤 keeper에 쓴다." },
+      { lines: [27, 36], color: "emerald", note: "account·code·storage는 지금의 Cosmos context에 쓰이고 root Commit은 아직 남아 있다." },
     ],
   },
   "ibc-callback": {
     path: "evmos/x/erc20/ibc_middleware.go",
     lang: "go",
     highlight: [1, 27],
-    desc: "IBCMiddleware — ICS-20 수신·acknowledgement·timeout을 먼저 처리한 뒤 성공 조건에서 ERC-20 representation conversion이나 refund를 연결합니다.",
+    desc: "IBCMiddleware — ICS-20의 수신·acknowledgement·timeout을 먼저 처리한 뒤, 성공 조건에서 ERC-20 표현 변환이나 refund를 잇는다.",
     code: `func (im IBCMiddleware) OnRecvPacket(
     ctx sdk.Context,
     packet channeltypes.Packet,
@@ -254,9 +254,9 @@ func (im IBCMiddleware) OnTimeoutPacket(...) error {
     return im.keeper.OnTimeoutPacket(ctx, packet, data)
 }`,
     annotations: [
-      { lines: [1, 10], color: "emerald", note: "수신 측 ICS-20 ack가 성공한 뒤에만 ERC-20 변환을 시도합니다." },
-      { lines: [12, 23], color: "amber", note: "발신 측 acknowledgement callback은 로컬 send transaction과 다른 시점입니다." },
-      { lines: [25, 28], color: "rose", note: "Timeout refund도 별도 packet lifecycle의 callback입니다." },
+      { lines: [1, 10], color: "emerald", note: "받는 쪽 ICS-20 ack가 성공한 뒤에만 ERC-20 변환을 시도한다." },
+      { lines: [12, 23], color: "amber", note: "보낸 쪽의 acknowledgement callback은 로컬 send 거래와 다른 시점에 불린다." },
+      { lines: [25, 28], color: "rose", note: "timeout refund도 따로 진행되는 packet 과정의 callback이다." },
     ],
   },
 };
