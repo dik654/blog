@@ -6,9 +6,9 @@ export const RETH_RPC_NODE = {
   medium: "article",
   parentHref: "/cs/blockchain/reth#overview",
   parentLabel: "Reth 전체 구조",
-  question: "같은 JSON-RPC 형식인데도 지갑 요청과 합의 클라이언트 요청을 왜 서로 다른 입구로 받아야 합니까?",
-  region: "외부 요청 경계 · JSON-RPC와 Engine API",
-  closure: "Reth는 공개 조회용 transport module과 JWT 인증 Engine module을 별도로 구성합니다. 두 경로는 JSON-RPC 봉투만 공유하며 호출자, 허용 메서드, 상태를 읽거나 바꾸는 권한, 실패 응답이 다릅니다.",
+  question: "같은 JSON-RPC 요청을 지갑과 합의 클라이언트가 왜 다른 입구로 보낼까?",
+  region: "외부 요청 · JSON-RPC와 Engine API",
+  closure: "공개 서버가 지갑의 잔액 조회에 답한다. 엔진 서버는 인증한 합의 클라이언트가 보낸 후보와 체인 선택을 처리한다. 같은 형식이라도 호출 주체와 허용하는 기능, 상태를 바꿀 권한과 거절 사유가 다르다.",
   curriculumPrevious: {
     href: "/cs/blockchain/reth-sync#overview",
     label: "Reth 동기화",

@@ -90018,38 +90018,38 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-net": {
     entryLevel: true,
     entryNote:
-      "발견한 endpoint가 곧 거래와 블록을 받을 수 있는 피어인지 묻는 데서 시작합니다. 주소·암호화 연결·공통 protocol·active session을 같은 상태라고 가정하지 않습니다.",
+      "주소를 얻으면 바로 거래와 블록을 받을 수 있을까? 주소를 알고 통신을 암호화하고 버전을 고른 뒤 실제로 자료를 교환하기까지 살펴본다.",
     coreIdea:
-      "Reth는 후보 endpoint를 ECIES identity, Hello ID, capability 교집합과 ETH Status 순서로 확인합니다. 모든 검사를 통과한 연결만 active session이 되어 자료를 교환하며, 종료하면 slot과 inflight 자원을 회수합니다.",
+      "Reth는 후보 주소로 연결해 ECIES로 확인한 상대의 ID와 Hello의 ID를 비교한다. 공통 규격을 고르고 ETH Status를 대조해 세션을 연다. 연결을 닫으면 자리와 진행 중인 요청을 정리한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "reth-discovery-record-freshness",
-        role: "Discovery 입력을 자료 권한이 없는 dial candidate로만 취급합니다.",
+        role: "노드 탐색으로 얻은 주소는 아직 자료를 받을 수 없는 접속 후보다.",
       },
       {
         id: "reth-peer-candidate-active-separation",
-        role: "후보 endpoint와 자료 권한을 가진 active peer를 분리합니다.",
+        role: "주소를 아는 후보와 자료를 주고받는 이웃을 구분한다.",
       },
       {
         id: "reth-rlpx-capability-negotiation",
-        role: "인증한 연결에서 공통 protocol version을 고릅니다.",
+        role: "인증한 연결에서 양쪽이 지원하는 버전을 고른다.",
       },
       {
         id: "reth-eth-status-compatibility-gate",
-        role: "Genesis·version·chain·Fork ID가 맞는 session만 active로 승격합니다.",
+        role: "최초 블록과 규격 버전, 체인과 Fork ID가 맞아야 자료를 주고받을 수 있다.",
       },
       {
         id: "reth-eth-announcement-request-flow",
-        role: "자료의 존재를 알리는 push와 필요한 bytes를 가져오는 pull을 구분합니다.",
+        role: "자료가 있다고 알리는 쪽과 필요한 바이트를 요청하는 쪽을 구분한다.",
       },
       {
         id: "reth-network-backpressure-budget",
-        role: "Inflight request와 queue를 제한해 느린 피어가 자원을 계속 차지하지 못하게 합니다.",
+        role: "답을 기다리는 요청 수와 대기열을 제한해 느린 이웃이 자원을 계속 차지하지 않도록 한다.",
       },
       {
         id: "reth-session-failure-reputation",
-        role: "종료 이유를 남기고 session·slot·inflight 자원을 정리합니다.",
+        role: "끝난 이유를 남기고 세션과 자리, 남아 있는 요청을 정리한다.",
       },
     ],
     conceptExplanations: [
@@ -90057,109 +90057,109 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reth-discovery-record-freshness",
         sectionId: "discovery",
         intuition:
-          "주소를 어디서 얻었는지와 지금 연결해도 되는지는 다른 질문입니다.",
+          "주소를 어디서 얻었는지 알아도 지금 연결할 수 있는지는 확인해야 한다.",
         workedExample:
-          "Bootnode·DNS·활성 discovery 경로가 203.0.113.20:30303을 내놓아도 candidate=1, active=0으로 시작합니다.",
+          "처음 연결할 노드 목록이나 DNS, 탐색 기능에서 203.0.113.20:30303을 얻은 시점에는 후보 한 곳과 활성 연결 0곳이 있다.",
         boundary:
-          "Node record·bootnode·DNS 응답은 현재 reachability, Hello identity, 공통 protocol, chain 호환성이나 정직한 자료를 보장하지 않습니다.",
+          "노드 기록이나 최초 목록, DNS 응답만으로는 접속 가능 여부와 Hello의 ID, 규격과 체인 호환성, 이후 자료의 신뢰성을 확인할 수 없다.",
       },
       {
         id: "reth-peer-candidate-active-separation",
         sectionId: "discovery",
         intuition:
-          "연락처를 얻은 상태와 신원·대화 규칙·장부가 맞아 자료를 받을 수 있는 상태를 나눕니다.",
+          "주소를 알게 된 뒤에도 상대와 규격, 체인을 확인해야 자료를 교환할 수 있다.",
         workedExample:
-          "203.0.113.20:30303은 candidate로 시작하고 ECIES, Hello, capability와 Status를 통과한 뒤에만 active slot을 얻습니다.",
+          "203.0.113.20:30303은 처음에는 후보다. ECIES와 Hello, 공통 규격과 Status를 확인해야 연결할 자리를 얻는다.",
         boundary:
-          "Endpoint·TCP·암호화 연결 중 어느 하나도 active Ethereum peer나 정직한 자료를 증명하지 않습니다.",
+          "주소를 얻거나 TCP와 암호화 연결을 마쳐도 ETH 세션이 열렸는지와 주고받는 자료가 옳은지는 별도로 확인해야 한다.",
       },
       {
         id: "reth-rlpx-capability-negotiation",
         sectionId: "capability",
         intuition:
-          "두 프로그램이 이름과 version이 모두 같은 protocol만 골라 message schema를 맞춥니다.",
+          "두 프로그램에서 이름과 버전이 모두 같은 규격을 골라 메시지 형식을 맞춘다.",
         workedExample:
-          "로컬 {69,67,66}과 상대 {68,67,66}의 교집합 {67,66}에서 가장 높은 eth/67을 고릅니다.",
+          "이쪽 {69,67,66}과 상대 {68,67,66}에 모두 있는 {67,66}에서 더 높은 eth/67을 고른다.",
         boundary:
-          "Version 숫자 사이를 자동으로 메우지 않으며 공통 capability가 있어도 Status를 통과하기 전에는 active가 아닙니다.",
+          "목록에 없는 중간 버전을 채워 넣지 않는다. 공통 규격을 찾아도 Status를 확인해야 한다.",
       },
       {
         id: "reth-eth-status-compatibility-gate",
         sectionId: "status",
         intuition:
-          "같은 wire schema를 골랐어도 같은 chain 설정을 쓰는지 첫 ETH 메시지에서 확인합니다.",
+          "첫 ETH 메시지를 받아 체인 설정도 서로 맞는지 확인한다.",
         workedExample:
-          "협상한 eth/67로 Status를 읽고 genesis, version, chain과 Fork ID를 local 값에 대조합니다.",
+          "eth/67 형식으로 Status를 읽고 최초 블록과 버전, 체인과 Fork ID를 이쪽 설정과 대조한다.",
         boundary:
-          "Status 통과는 상대 head, 이후 block·transaction의 유효성이나 피어의 정직성을 보장하지 않습니다.",
+          "Status 검사만으로 상대가 보고 있는 끝 블록이나 앞으로 받을 블록과 거래가 유효한지, 상대를 믿을 수 있는지는 모른다.",
       },
       {
         id: "reth-eth-announcement-request-flow",
         sectionId: "data-path",
         intuition:
-          "새 자료 전체를 밀어 넣지 않고 먼저 hash를 알려 필요한 쪽이 bytes를 요청합니다.",
+          "새 거래의 해시를 먼저 알려 필요한 쪽이 원본을 요청할 수 있게 한다.",
         workedExample:
-          "거래 hash 알림을 known set으로 거른 뒤 모르는 hash만 request/response로 받아 TxPool의 별도 검증에 넘깁니다.",
+          "거래 해시를 받으면 이미 아는 값을 뺀다. 모르는 거래만 요청하고 응답을 받으면 거래 대기열에서 따로 검사한다.",
         boundary:
-          "Announcement나 응답 수신을 TxPool admission 또는 block validity로 해석하지 않습니다.",
+          "거래 알림이나 응답을 받았어도 대기열 등록과 블록 검증 결과는 아직 모른다.",
       },
       {
         id: "reth-network-backpressure-budget",
         sectionId: "data-path",
         intuition:
-          "느린 피어의 요청과 응답이 끝없이 쌓이지 않도록 inflight와 queue를 제한합니다.",
+          "느린 이웃 때문에 요청과 응답이 끝없이 쌓이지 않도록 진행 중인 요청과 대기열 크기에 상한을 둔다.",
         workedExample:
-          "Command channel, inflight request와 outgoing queue를 분리하고 포화 시 drop·timeout·disconnect 정책으로 자원을 제한합니다.",
+          "명령 통로와 응답을 기다리는 요청, 보낼 메시지 목록을 나눠 관리한다. 가득 차면 일부를 버리거나 대기 시간을 제한하거나 연결을 닫는다.",
         boundary:
-          "구체적인 queue 크기와 peer limit은 release·설정에 귀속하며 큰 queue가 무제한 burst를 해결하지 않습니다.",
+          "대기열 크기와 최대 연결 수는 버전과 설정에 따른다. 대기열만 키워서는 감당할 수 있는 양에 한계가 있다.",
       },
       {
         id: "reth-session-failure-reputation",
         sectionId: "failure-boundaries",
         intuition:
-          "어느 gate에서 끝났는지 남기고 그 단계가 차지한 자원을 회수합니다.",
+          "어느 단계에서 연결이 끝났는지 남기고 그동안 쓴 자원을 돌려준다.",
         workedExample:
-          "Identity 불일치, capability 없음, Status 불일치와 active 연결 종료를 구분해 pending·active slot과 inflight request를 정리합니다.",
+          "ID가 다를 때와 공통 규격이 없을 때, Status가 맞지 않을 때와 자료를 주고받다 끝났을 때를 나눠 사용 중인 자리와 요청을 정리한다.",
         boundary:
-          "로컬 용량 부족과 상대 protocol 위반을 같은 영구 벌점으로 합치지 않으며 재시도·평판 정책은 별도 판단입니다.",
+          "이쪽에 자리가 부족할 때와 상대가 규격을 어겼을 때를 같은 이유로 영구 감점하지 않는다. 재시도와 평가는 따로 정한다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 candidate",
+        label: "01 후보",
         relation:
-          "Discovery endpoint를 후보로 저장하되 자료 권한은 열지 않습니다.",
+          "주소는 후보로 저장한다. 아직 자료를 교환하지 않는다.",
         concepts: [
           "reth-discovery-record-freshness",
           "reth-peer-candidate-active-separation",
         ],
       },
       {
-        label: "02 identity",
-        relation: "ECIES가 확인한 identity와 Hello ID를 결속합니다.",
+        label: "02 인증",
+        relation: "ECIES로 확인한 ID와 Hello의 ID를 대조한다.",
         concepts: ["reth-peer-candidate-active-separation"],
       },
       {
-        label: "03 capability",
-        relation: "정확한 protocol 교집합에서 eth/67을 고릅니다.",
+        label: "03 규격",
+        relation: "공통 목록에서 eth/67을 고른다.",
         concepts: ["reth-rlpx-capability-negotiation"],
       },
       {
-        label: "04 status",
-        relation: "Genesis·version·chain·Fork ID로 active 승격을 결정합니다.",
+        label: "04 체인",
+        relation: "최초 블록과 버전, 체인과 Fork ID를 확인해 연결을 진행할지 정한다.",
         concepts: ["reth-eth-status-compatibility-gate"],
       },
       {
-        label: "05 data",
-        relation: "Announcement와 pull을 bounded 자원에서 처리합니다.",
+        label: "05 자료",
+        relation: "알림과 요청을 처리할 때 자원 사용량에 상한을 둔다.",
         concepts: [
           "reth-eth-announcement-request-flow",
           "reth-network-backpressure-budget",
         ],
       },
       {
-        label: "06 cleanup",
-        relation: "종료 이유를 남기고 slot과 inflight 자원을 회수합니다.",
+        label: "06 정리",
+        relation: "연결을 닫은 이유를 남기고 자리와 진행 중인 요청을 정리한다.",
         concepts: ["reth-session-failure-reputation"],
       },
     ],
@@ -90167,15 +90167,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "후보 endpoint가 active Ethereum peer가 되기까지 상태와 gate를 순서대로 설명하세요.",
+          "주소를 얻은 뒤 ETH 자료를 교환하기까지 어떤 순서로 무엇을 확인할까?",
         answerChecklist: [
-          "candidate",
-          "ECIES identity",
-          "Hello ID",
-          "capability intersection",
-          "ETH Status",
-          "active slot",
-          "data permission",
+          "주소는 접속 후보다.",
+          "ECIES로 상대의 공개 키를 확인한다.",
+          "Hello의 ID와 대조한다.",
+          "공통 규격을 고른다.",
+          "ETH Status를 확인한다.",
+          "빈자리와 중복 여부를 확인해 활성 세션을 만든다.",
+          "이제 자료를 교환한다.",
         ],
         requiredConcepts: [
           "reth-peer-candidate-active-separation",
@@ -90187,13 +90187,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "로컬 {69,67,66}과 상대 {68,67,66}에서 고를 ETH version을 계산하세요.",
+          "이쪽 {69,67,66}과 상대 {68,67,66}에서 어떤 ETH 버전을 고를까?",
         answerChecklist: [
-          "exact name/version",
-          "intersection 67 and 66",
-          "highest 67",
-          "no gap fill",
-          "Status still required",
+          "이름과 버전이 모두 같아야 한다.",
+          "공통 값은 67과 66이다.",
+          "더 높은 67을 고른다.",
+          "목록에 없는 버전을 채우지 않는다.",
+          "Status 검사가 남는다.",
         ],
         requiredConcepts: ["reth-rlpx-capability-negotiation"],
         sectionId: "capability",
@@ -90201,15 +90201,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Status가 검사하는 네 값과 통과해도 보장하지 않는 사실을 구분하세요.",
+          "Status에서 어떤 네 값을 확인할까? 검사 뒤에도 알 수 없는 것은 뭘까?",
         answerChecklist: [
-          "genesis",
-          "version",
-          "chain",
-          "Fork ID",
-          "not head validation",
-          "not peer honesty",
-          "not block validity",
+          "최초 블록 해시를 본다.",
+          "규격 버전을 본다.",
+          "체인 설정을 본다.",
+          "Fork ID를 본다.",
+          "상대의 끝 블록까지 검증하지 않는다.",
+          "상대를 믿을 수 있는지는 알 수 없다.",
+          "이후 블록의 유효성을 보장하지 않는다.",
         ],
         requiredConcepts: ["reth-eth-status-compatibility-gate"],
         sectionId: "status",
@@ -90217,14 +90217,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "거래 hash 알림에서 TxPool 검증까지 push·dedupe·pull 경로를 설명하세요.",
+          "거래 해시를 알린 뒤 중복을 거르고 거래를 요청해 대기열에서 검사하기까지 어떤 과정을 거칠까?",
         answerChecklist: [
-          "hash announcement",
-          "known set",
-          "unknown request",
-          "response bytes",
-          "bounded inflight",
-          "TxPool validation separate",
+          "거래 해시를 알린다.",
+          "이미 아는 해시를 거른다.",
+          "처음 보는 거래를 요청한다.",
+          "응답으로 거래 바이트를 받는다.",
+          "진행 중인 요청 수를 제한한다.",
+          "거래 대기열에서 별도로 검사한다.",
         ],
         requiredConcepts: [
           "reth-eth-announcement-request-flow",
@@ -90235,14 +90235,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bootnode·DNS·discovery가 endpoint를 돌려줬을 때 확인한 사실과 아직 확인하지 않은 사실을 나누세요.",
+          "처음 연결할 노드 목록이나 DNS, 탐색 기능에서 주소를 얻은 뒤 무엇을 더 확인해야 할까?",
         answerChecklist: [
-          "node ID or endpoint",
-          "dial candidate",
-          "reachability unknown",
-          "Hello identity unknown",
-          "protocol unknown",
-          "chain unknown",
+          "노드 ID나 주소를 얻었다.",
+          "아직 접속 후보다.",
+          "연결 가능한지는 모른다.",
+          "Hello의 ID를 확인하지 않았다.",
+          "공통 규격을 모른다.",
+          "체인 호환성도 모른다.",
         ],
         requiredConcepts: [
           "reth-discovery-record-freshness",
@@ -90253,14 +90253,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Hello ID가 ECIES identity와 다를 때 세션이 어디서 끝나고 무엇을 열지 않는지 설명하세요.",
+          "Hello의 ID가 ECIES로 확인한 ID와 다르면 어디서 연결을 끝낼까? 어떤 절차가 남아 있을까?",
         answerChecklist: [
-          "authenticated remote key",
-          "Hello ID mismatch",
-          "UnexpectedHandshakeIdentity",
-          "no extra protocol",
-          "no Status",
-          "no active slot",
+          "인증할 때 얻은 공개 키를 기준으로 삼는다.",
+          "Hello의 ID가 다르다.",
+          "UnexpectedHandshakeIdentity로 연결을 끝낸다.",
+          "추가 규격으로 넘기지 않는다.",
+          "Status를 시작하지 않는다.",
+          "활성 세션 자리를 얻지 못한다.",
         ],
         requiredConcepts: ["reth-peer-candidate-active-separation"],
         sectionId: "identity",
@@ -90268,15 +90268,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Identity 불일치·capability 없음·Status 불일치·active 종료에서 마지막 상태와 회수할 자원을 구분하세요.",
+          "ID나 Status가 다를 때, 공통 규격이 없을 때, 자료를 주고받다 연결이 끝났을 때 어떤 자원을 정리할까?",
         answerChecklist: [
-          "pending or active",
-          "typed reason",
-          "slot",
-          "socket",
-          "inflight request",
-          "queue",
-          "retry policy separate",
+          "준비 중인지 연결을 마쳤는지 구분한다.",
+          "ID와 지원 목록, 체인 정보 중 어디서 끝났는지 남긴다.",
+          "차지한 자리를 돌려준다.",
+          "소켓을 닫는다.",
+          "남은 요청을 정리한다.",
+          "대기열도 정리한다.",
+          "다시 연결할지는 따로 정한다.",
         ],
         requiredConcepts: ["reth-session-failure-reputation"],
         sectionId: "failure-boundaries",
@@ -90284,15 +90284,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "eth/72 enum이 존재하지만 기본 광고 목록이 eth/71까지인 릴리스에서 실제 협상 version을 어떻게 확인할지 설계하세요.",
+          "eth/72가 코드에 있고 기본 목록은 eth/71까지라면 두 노드가 실제로 선택한 버전은 어떻게 확인할까?",
         answerChecklist: [
-          "pinned release",
-          "default list",
-          "runtime config",
-          "Hello capabilities",
-          "exact intersection",
-          "selected version",
-          "no enum inference",
+          "버전을 고정한다.",
+          "기본 목록을 확인한다.",
+          "실행 설정을 본다.",
+          "양쪽 Hello의 지원 목록을 본다.",
+          "정확히 겹치는 항목을 찾는다.",
+          "실제로 선택한 버전을 대조한다.",
+          "코드에 이름이 있다고 사용 여부를 추정하지 않는다.",
         ],
         requiredConcepts: ["reth-rlpx-capability-negotiation"],
         sectionId: "source",
@@ -90300,15 +90300,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Announcement flood와 느린 consumer에서 bounded memory를 지키는 검사를 설계하세요.",
+          "알림이 몰리고 상대가 메시지를 천천히 받아 갈 때 메모리 사용량이 상한을 지키는지 무엇으로 확인할까?",
         answerChecklist: [
-          "per-peer inflight",
-          "queue bytes",
-          "response cap",
-          "timeout",
-          "drop or disconnect",
-          "local overload distinction",
-          "resource cleanup",
+          "이웃별로 답을 기다리는 요청 수를 본다.",
+          "대기열이 차지한 바이트를 본다.",
+          "응답 크기의 상한을 확인한다.",
+          "대기 시간에 제한을 둔다.",
+          "폐기나 연결 종료 여부를 확인한다.",
+          "이쪽 과부하를 따로 구분한다.",
+          "자원이 정리됐는지 확인한다.",
         ],
         requiredConcepts: [
           "reth-network-backpressure-budget",
@@ -90319,15 +90319,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Status를 통과한 피어가 잘못된 transaction bytes를 보낼 때 세션 호환성과 객체 유효성 검사를 분리해 추적하세요.",
+          "Status 검사를 마친 상대에게서 잘못된 거래를 받았다. 연결 호환성과 거래 유효성은 각각 어디서 판단할까?",
         answerChecklist: [
-          "Status pass",
-          "active session",
-          "response bytes",
-          "decode",
-          "transaction validation",
-          "TxPool reject",
-          "peer policy separate",
+          "Status는 체인 호환성을 확인한다.",
+          "활성 세션을 연다.",
+          "응답으로 거래 바이트를 받는다.",
+          "형식에 맞게 읽는다.",
+          "거래 규칙을 적용한다.",
+          "유효하지 않은 거래는 대기열이 거절한다.",
+          "상대 평가는 별개다.",
         ],
         requiredConcepts: [
           "reth-eth-status-compatibility-gate",
@@ -90340,33 +90340,33 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Reth v2.8.1 network session source",
         href: "https://github.com/paradigmxyz/reth/blob/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/net/network/src/session/mod.rs",
-        problem: "인증된 identity에서 active ETH session까지의 구현 순서 확인",
+        problem: "상대를 인증한 뒤 ETH 통신을 시작하기까지 구현 순서를 확인한다.",
         contribution:
-          "Hello ID 결속, mandatory ETH capability, Status와 Established event의 고정 구현",
-        assumptions: "Reth v2.8.1 commit d763342f와 해당 build features",
-        evidenceScope: "선택 release의 session handshake와 lifecycle",
-        notClaim: "대상 환경의 peer limit·timeout·queue·성능을 보장하지 않음",
+          "Hello의 ID와 필수 ETH 규격, Status를 대조하고 Established를 보내는 과정을 확인한다.",
+        assumptions: "Reth v2.8.1 커밋 d763342f와 빌드에 포함한 기능을 기준으로 한다.",
+        evidenceScope: "지정한 버전에서 연결을 맺고 정리하는 범위만 살펴본다.",
+        notClaim: "실제 환경의 최대 연결 수와 대기 시간, 대기열의 크기나 성능을 보장하지 않는다.",
         sectionId: "source",
       },
       {
         title: "Reth v2.8.1 capability negotiation",
         href: "https://github.com/paradigmxyz/reth/blob/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/net/eth-wire/src/capability.rs",
-        problem: "양쪽 Hello에서 공통 protocol version을 결정",
-        contribution: "정확한 name/version 교집합과 이름별 최고 version 선택",
-        assumptions: "Reth v2.8.1의 capability representation",
-        evidenceScope: "선택 release의 capability selection",
+        problem: "두 노드의 Hello에서 양쪽이 함께 쓸 수 있는 규격 버전을 정한다.",
+        contribution: "이름과 버전이 일치하는 항목 중 이름별로 최고 버전을 고른다.",
+        assumptions: "Reth v2.8.1이 지원 목록을 나타내는 방식을 기준으로 한다.",
+        evidenceScope: "선택한 버전에서 공통 규격을 고르는 동작을 확인한다.",
         notClaim:
-          "공통 capability가 chain 호환성이나 받은 자료의 유효성을 증명하지 않음",
+          "공통 규격을 골랐어도 체인이 호환되는지, 받은 자료가 유효한지는 알 수 없다.",
         sectionId: "source",
       },
       {
         title: "Ethereum devp2p specifications snapshot",
         href: "https://github.com/ethereum/devp2p/tree/2c19a28b25c29487773ad6b07243e290fa8d65ec",
-        problem: "Hello·capability·Status와 ETH 자료 교환의 wire 의미 확인",
-        contribution: "RLPx와 ETH protocol의 고정 규격 snapshot",
-        assumptions: "Commit 2c19a28과 협상한 ETH version",
-        evidenceScope: "Wire message와 protocol semantics",
-        notClaim: "Reth 내부 queue·peer scoring·block validity를 규정하지 않음",
+        problem: "Hello와 지원 목록, Status와 ETH 자료 교환에 쓰는 메시지의 의미를 확인한다.",
+        contribution: "RLPx와 ETH 규격을 같은 커밋에 고정해 읽는다.",
+        assumptions: "커밋 2c19a28과 두 노드가 함께 고른 ETH 버전을 따른다.",
+        evidenceScope: "통신에서 오가는 메시지의 형식과 의미만 다룬다.",
+        notClaim: "Reth 내부 대기열이나 이웃 평가 방법과 블록 유효성까지 정하지 않는다.",
         sectionId: "source",
       },
     ],
@@ -90374,43 +90374,43 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-net-validation": {
     entryLevel: false,
     entryNote:
-      "Reth 피어 세션 개념 글의 identity, capability, Status, 자료 경로와 실패 정리에서 출발해 release·설정 변경의 운영 판단만 다룹니다.",
+      "앞 글의 ID 대조와 버전 선택, Status 검사, 자료 교환과 연결 정리를 바탕으로 프로그램이나 설정을 바꿔도 되는지 판단한다.",
     coreIdea:
-      "Base와 candidate에 같은 peer·handshake·message·fault 입력을 독립 재생하고 active 결과, 종료 이유, 자원 정리, restart와 rollback이 같을 때만 성능을 비교합니다.",
+      "같은 상대와 연결 절차, 메시지와 장애를 양쪽에서 따로 재생한다. 활성 연결과 종료 사유, 자원 정리와 재시작, 이전 판 복구 결과가 일치해야 성능을 비교한다.",
     assumedKnowledge: [
       {
         id: "reth-peer-candidate-active-separation",
-        role: "후보와 active 권한의 상태 경계를 기준선으로 씁니다.",
+        role: "접속 후보가 활성 연결이 되는 조건을 기준으로 삼는다.",
       },
       {
         id: "reth-rlpx-capability-negotiation",
-        role: "선택한 ETH version을 대조합니다.",
+        role: "선택한 ETH 버전을 대조한다.",
       },
       {
         id: "reth-eth-status-compatibility-gate",
-        role: "Status outcome과 active 승격을 대조합니다.",
+        role: "Status 결과와 연결을 열었는지 확인한다.",
       },
       {
         id: "reth-eth-announcement-request-flow",
-        role: "Accepted message trace를 대조합니다.",
+        role: "받아들인 메시지의 기록을 대조한다.",
       },
       {
         id: "reth-network-backpressure-budget",
-        role: "Inflight와 queue가 경계 안에서 정리되는지 확인합니다.",
+        role: "진행 중인 요청과 대기열이 한도 안에서 정리되는지 본다.",
       },
       {
         id: "reth-session-failure-reputation",
-        role: "종료 이유와 자원 회수 결과를 확인합니다.",
+        role: "종료 사유와 사용한 자원을 돌려줬는지 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "reth-network-version-receipt",
-        role: "Release default와 실제 enabled·negotiated protocol을 한 run에 고정합니다.",
+        role: "버전별 기본값과 실제로 켠 기능, 선택한 통신 규격을 한 실행 기록에 묶는다.",
       },
       {
         id: "reth-network-release-gate",
-        role: "Fault·restart·rollback parity 뒤 네트워크 변경을 채택합니다.",
+        role: "장애와 재시작, 복구 결과를 대조한 뒤 통신 기능 변경을 판단한다.",
       },
     ],
     conceptExplanations: [
@@ -90418,64 +90418,64 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reth-network-version-receipt",
         sectionId: "environment",
         intuition:
-          "결과와 그 결과를 만든 binary·features·설정·chain·peer corpus를 함께 기록합니다.",
+          "결과를 만든 실행 파일과 기능, 설정과 체인, 상대 목록을 결과와 함께 적는다.",
         workedExample:
-          "Reth tag·commit·digest, network config, discv4/v5, ChainSpec, peer records, Hello·Status bytes, clock과 seed를 run_id에 묶습니다.",
+          "Reth 태그와 커밋, 요약값과 통신 설정, discv4와 discv5, ChainSpec, 상대 기록, Hello와 Status 원문, 시계와 난수 초깃값을 실행 번호로 묶는다.",
         boundary:
-          "문서의 default와 이름만 같은 build를 실제 실험 입력으로 대신하지 않습니다.",
+          "문서의 기본값이나 이름만 같은 프로그램으로 실제 입력을 대신할 수 없다.",
       },
       {
         id: "reth-network-release-gate",
         sectionId: "decision",
         intuition:
-          "빠른 후보는 같은 연결 결과와 안전한 rollback을 확인한 뒤에만 채택합니다.",
+          "걸린 시간이 줄어도 같은 연결 결과와 안전한 복구를 확인해야 채택할 수 있다.",
         workedExample:
-          "정상·identity mismatch·공통 capability 없음·wrong genesis·slow consumer·restart를 base와 candidate에 재생합니다.",
+          "정상 연결과 ID 불일치, 공통 규격이 없는 경우, 최초 블록 불일치와 느린 수신, 재시작을 두 판에서 재생한다.",
         boundary:
-          "Peer 수·handshake latency·goodput 향상이 잘못된 active 승격, 잔류 slot이나 rollback 실패를 상쇄하지 않습니다.",
+          "연결 수와 지연, 유효 처리량이 개선돼도 잘못 열린 연결이나 돌려주지 않은 자리가 있거나 복구에 실패하면 기각한다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 pin",
-        relation: "Binary·설정·chain·peer corpus와 runtime을 고정합니다.",
+        label: "01 고정",
+        relation: "실행 파일과 설정, 체인과 시험 상대, 실행 환경을 고정한다.",
         concepts: ["reth-network-version-receipt"],
       },
       {
-        label: "02 baseline",
-        relation: "정상 session과 자원 counters의 기준 receipt를 만듭니다.",
+        label: "02 기준",
+        relation: "정상 연결 기록과 시작 전 자원 사용량을 비교 기준으로 삼는다.",
         concepts: ["reth-network-release-gate"],
       },
       {
-        label: "03 fault",
-        relation: "Gate별 실패와 과부하를 한 경계씩 주입합니다.",
+        label: "03 장애",
+        relation: "한 조건씩 바꿔 실패와 처리량 한도를 확인한다.",
         concepts: ["reth-network-release-gate"],
       },
       {
-        label: "04 recover",
+        label: "04 복구",
         relation:
-          "Candidate를 격리하고 rollback 뒤 전체 fixture를 다시 실행합니다.",
+          "변경판을 격리하고 원래 판으로 돌린 뒤 모든 시험을 다시 한다.",
         concepts: ["reth-network-release-gate"],
       },
       {
-        label: "05 decide",
-        relation: "정합성·자원·복구 뒤 비용을 보고 ADR을 확정합니다.",
+        label: "05 결정",
+        relation: "정확성과 자원, 복구를 확인한 뒤 비용을 살펴 판단 근거를 기록한다.",
         concepts: ["reth-network-release-gate", "reth-network-version-receipt"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "네트워크 paired run manifest에 넣을 값을 적으세요.",
+        question: "두 판에서 통신 시험을 재현하려면 어떤 값을 남겨야 할까?",
         answerChecklist: [
-          "Reth tag and commit",
-          "features",
-          "network config",
-          "discovery variants",
-          "ChainSpec",
-          "peer corpus",
-          "clock seed",
-          "fault schedule",
+          "Reth 태그와 커밋, 실행 파일 요약값을 남긴다.",
+          "선택한 기능을 남긴다.",
+          "통신 설정을 남긴다.",
+          "노드 탐색 방식을 남긴다.",
+          "체인 명세를 남긴다.",
+          "상대와 연결 시험 자료를 남긴다.",
+          "시계와 난수 초깃값을 남긴다.",
+          "장애 일정을 기록한다.",
         ],
         requiredConcepts: ["reth-network-version-receipt"],
         sectionId: "environment",
@@ -90483,29 +90483,29 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "정상 session 기준선에서 비교할 receipt와 자원 값을 적으세요.",
+          "정상 연결에서 어떤 기록과 자원 사용량을 비교할까?",
         answerChecklist: [
-          "remote identity",
-          "Hello ID",
-          "selected version",
-          "Status outcome",
-          "active count",
-          "accepted messages",
-          "inflight",
-          "queue bytes",
+          "인증한 상대의 ID를 본다.",
+          "Hello의 ID를 본다.",
+          "선택한 버전을 본다.",
+          "Status 결과를 본다.",
+          "활성 연결 수를 본다.",
+          "받아들인 메시지 목록을 본다.",
+          "답을 기다리는 요청 수를 본다.",
+          "대기열의 바이트 수를 본다.",
         ],
         requiredConcepts: ["reth-network-release-gate"],
         sectionId: "baseline",
       },
       {
         level: "basic",
-        question: "Collector와 Base·candidate가 각각 쓰는 상태를 구분하세요.",
+        question: "기록 수집기와 두 구현은 각각 어떤 상태를 바꿀 수 있을까?",
         answerChecklist: [
-          "independent execution",
-          "read-only corpus",
-          "separate receipts",
-          "collector no mutation",
-          "authoritative process state",
+          "두 판을 따로 실행한다.",
+          "입력 자료는 읽기만 한다.",
+          "결과는 각각 기록한다.",
+          "기록 수집기는 상태를 바꾸지 않는다.",
+          "각 프로세스가 자기 연결 상태를 관리한다.",
         ],
         requiredConcepts: ["reth-network-release-gate"],
         sectionId: "ownership",
@@ -90513,29 +90513,29 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Identity·capability·Status·queue fault가 서로 다른 이유를 적으세요.",
+          "ID나 규격, Status, 대기열에 생긴 문제를 왜 구분해야 할까?",
         answerChecklist: [
-          "different last state",
-          "typed close reason",
-          "active not opened",
-          "slot cleanup",
-          "inflight cleanup",
-          "local overload separate",
+          "마지막으로 도달한 단계가 다르다.",
+          "종료 사유를 구분한다.",
+          "초기 확인을 통과하지 못하면 활성 연결을 만들지 않는다.",
+          "점유했던 자리를 돌려준다.",
+          "보낸 요청도 정리한다.",
+          "이쪽의 과부하는 따로 기록한다.",
         ],
         requiredConcepts: ["reth-network-release-gate"],
         sectionId: "failure",
       },
       {
         level: "basic",
-        question: "Rollback 뒤 재진입 완료 조건을 설명하세요.",
+        question: "기준판으로 복구한 뒤 어떤 조건에서 통신을 재개할까?",
         answerChecklist: [
-          "baseline binary",
-          "features",
-          "network config",
-          "restart",
-          "all fixtures",
-          "active pending counters",
-          "no residual buffers",
+          "기준판의 실행 파일을 복원한다.",
+          "기능을 되돌린다.",
+          "통신 설정과 최초 연결 목록을 복원한다.",
+          "다시 실행한다.",
+          "모든 시험을 재생한다.",
+          "준비 중인 연결과 활성 연결 수를 대조한다.",
+          "이전 버퍼가 남지 않아야 한다.",
         ],
         requiredConcepts: [
           "reth-network-version-receipt",
@@ -90546,14 +90546,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "현재 결과가 proposed로 남아야 하는 이유와 [M]으로 바꾸려면 필요한 증거를 설명하세요.",
+          "현재 제안 단계로 남긴 이유는 뭘까? 측정한 결과 [M]으로 남기려면 어떤 근거가 필요할까?",
         answerChecklist: [
-          "target environment unmeasured",
-          "pinned manifest",
-          "raw receipts",
-          "fault results",
-          "rollback replay",
-          "dated result path",
+          "실제 환경에서 측정하지 않았다.",
+          "실행 조건을 고정한다.",
+          "원본 연결 기록을 남긴다.",
+          "장애 처리 결과를 남긴다.",
+          "복구한 뒤 모든 시험을 재생한다.",
+          "측정 날짜와 결과를 보관한 위치를 기록한다.",
         ],
         requiredConcepts: [
           "reth-network-version-receipt",
@@ -90563,16 +90563,16 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "정합성이 같은 두 구현의 비용 비교 순서를 설계하세요.",
+        question: "두 판에서 같은 결과를 얻었다면 어떤 순서로 비용을 비교할까?",
         answerChecklist: [
-          "parity first",
-          "same peers and faults",
-          "same hardware",
-          "dial latency",
-          "handshake latency",
-          "CPU memory",
-          "goodput",
-          "rollback condition",
+          "처리 결과 일치를 먼저 확인한다.",
+          "같은 상대와 장애 일정을 쓴다.",
+          "같은 장비를 쓴다.",
+          "접속 지연을 잰다.",
+          "연결 초기 확인에 걸린 시간을 잰다.",
+          "CPU와 메모리를 잰다.",
+          "단위 시간에 받은 유효 자료량을 잰다.",
+          "복구 조건까지 계속 지켜야 한다.",
         ],
         requiredConcepts: ["reth-network-release-gate"],
         sectionId: "metrics",
@@ -90580,16 +90580,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Identity mismatch·no capability·wrong genesis·oversized frame·slow consumer·restart를 포함한 paired matrix를 설계하세요.",
+          "ID나 최초 블록 불일치, 공통 규격 없음, 메시지 크기 초과, 느린 수신과 재시작을 양쪽에서 어떻게 비교할까?",
         answerChecklist: [
-          "same manifest",
-          "one fault at a time",
-          "last state",
-          "typed reason",
-          "active parity",
-          "slot and queue cleanup",
-          "restart",
-          "rollback",
+          "같은 실행 조건을 기록한다.",
+          "한 번에 한 조건만 바꾼다.",
+          "마지막 상태를 적는다.",
+          "종료 사유를 적는다.",
+          "활성 연결이 같은지 본다.",
+          "사용한 자리와 대기열을 정리했는지 본다.",
+          "재시작 결과를 본다.",
+          "원래 판으로 돌아간 결과를 확인한다.",
         ],
         requiredConcepts: [
           "reth-network-version-receipt",
@@ -90600,15 +90600,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Candidate의 handshake가 더 빠르지만 종료 뒤 active slot 하나가 남는 결과를 판정하세요.",
+          "변경판이 더 빨리 연결해도 종료 후 활성 자리 하나가 남으면 어떻게 판단할까?",
         answerChecklist: [
-          "correctness failure",
-          "resource leak",
-          "reject candidate",
-          "preserve evidence",
-          "rollback",
-          "replay baseline",
-          "performance cannot offset",
+          "기준과 달라 시험에 실패했다.",
+          "돌려주지 않은 자리가 남았다.",
+          "변경판을 기각한다.",
+          "기록을 보존한다.",
+          "기준판으로 복구한다.",
+          "다시 시험한다.",
+          "시간이 줄어도 자리가 남은 문제는 해결되지 않는다.",
         ],
         requiredConcepts: ["reth-network-release-gate"],
         sectionId: "failure",
@@ -90616,15 +90616,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Network config만 되돌리고 binary·features를 그대로 둔 rollback이 왜 불충분한지 설명하세요.",
+          "실행 파일과 기능을 그대로 두고 통신 설정만 되돌리면 왜 복구가 불완전할까?",
         answerChecklist: [
-          "implementation identity",
-          "feature-gated protocols",
-          "config digest",
-          "full baseline",
-          "restart",
-          "fixture replay",
-          "no mixed version",
+          "실행 파일이 다르다.",
+          "선택한 기능에 따라 사용할 수 있는 규격이 달라진다.",
+          "설정 요약값도 확인한다.",
+          "기준판 구성 전체를 복구한다.",
+          "프로세스를 재시작한다.",
+          "시험을 되풀이한다.",
+          "서로 다른 판을 섞지 않는다.",
         ],
         requiredConcepts: [
           "reth-network-version-receipt",
@@ -90637,22 +90637,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Reth v2.8.1 network source",
         href: "https://github.com/paradigmxyz/reth/tree/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/net",
-        problem: "Base와 candidate가 지켜야 할 session·eth-wire 기준 동작 고정",
-        contribution: "Pinned implementation oracle",
-        assumptions: "Commit·features·ChainSpec·network config 별도 기록",
-        evidenceScope: "선택 release의 network implementation",
-        notClaim: "대상 환경의 fault recovery·성능을 증명하지 않음",
+        problem: "두 판에서 세션과 ETH 통신을 비교할 기준 동작을 정한다.",
+        contribution: "비교에 사용할 연결 처리 코드를 한 버전에 고정한다.",
+        assumptions: "커밋과 기능, ChainSpec과 통신 설정을 따로 기록한다.",
+        evidenceScope: "선택한 Reth 버전에 포함된 통신 구현을 기준으로 삼는다.",
+        notClaim: "대상 장비에서 장애를 복구한 결과나 성능을 보장하지 않는다.",
         sectionId: "evidence",
       },
       {
         title: "Ethereum devp2p specifications snapshot",
         href: "https://github.com/ethereum/devp2p/tree/2c19a28b25c29487773ad6b07243e290fa8d65ec",
         problem:
-          "Base와 candidate가 따라야 할 RLPx Hello·capability·ETH Status·자료 메시지의 wire 기준을 같은 revision으로 고정",
-        contribution: "Hello·capability·Status·message semantics의 비교 기준",
-        assumptions: "Commit 2c19a28과 협상한 version",
-        evidenceScope: "Wire protocol semantics",
-        notClaim: "Reth queue·rollback·target hardware 결과를 정하지 않음",
+          "양쪽에서 RLPx의 Hello와 지원 목록, ETH Status와 자료 메시지를 같은 규격에 맞춰 확인한다.",
+        contribution: "Hello와 지원 목록, Status와 자료 메시지의 의미를 대조한다.",
+        assumptions: "커밋 2c19a28과 실제로 합의한 버전을 기준으로 한다.",
+        evidenceScope: "통신 규격에서 정의하는 메시지의 의미만 비교한다.",
+        notClaim: "Reth의 대기열 정책이나 복구 방법, 대상 장비의 성능을 규정하지 않는다.",
         sectionId: "evidence",
       },
     ],
@@ -93098,34 +93098,34 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-rpc": {
     entryLevel: true,
     entryNote:
-      "지갑의 eth_getBalance와 합의 클라이언트의 engine_newPayloadV4가 같은 실행 클라이언트에 도착하는 예에서 시작합니다. JSON-RPC·JWT·forkchoice를 미리 안다고 가정하지 않습니다.",
+      "같은 실행 노드에 지갑의 eth_getBalance와 합의 클라이언트의 engine_newPayloadV4가 도착한다. 두 요청에서 JSON-RPC 형식과 인증, 체인 선택이 맡는 일을 살펴본다.",
     coreIdea:
-      "Reth는 public transport module과 JWT 인증 Engine module을 별도로 구성합니다. 두 경로는 JSON-RPC 봉투만 공유하며, 공개 조회는 canonical state를 읽고 Engine 요청은 후보 실행 판정과 forkchoice 전달을 담당합니다.",
+      "Reth는 공개 서버와 인증이 필요한 엔진 서버를 나눠 둔다. 공개 조회는 선택한 체인의 상태를 읽는다. 엔진 요청은 후보를 검증하거나 합의 측의 체인 선택을 전달한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "reth-rpc-two-listener-boundary",
-        role: "Public listener와 Engine auth listener를 분리합니다.",
+        role: "공개 요청과 엔진 요청을 다른 곳에서 받는다.",
       },
       {
         id: "reth-rpc-public-state-read",
-        role: "Eth handler가 BlockId에 맞는 provider view를 읽습니다.",
+        role: "Eth 모듈은 BlockId로 고른 시점의 자료를 읽는다.",
       },
       {
         id: "reth-rpc-auth-before-dispatch",
-        role: "JWT를 method dispatch보다 먼저 검사합니다.",
+        role: "엔진 서버는 실행할 메서드를 찾기 전에 JWT를 검사한다.",
       },
       {
         id: "reth-rpc-new-payload-status",
-        role: "Candidate 실행 판정과 chain 선택을 구분합니다.",
+        role: "후보의 유효성을 검증하는 일과 어느 갈래를 쓸지 정하는 일을 구분한다.",
       },
       {
         id: "reth-rpc-forkchoice-canonical-handoff",
-        role: "Forkchoice 반영 뒤 public latest view가 바뀝니다.",
+        role: "합의 측의 선택을 반영한 뒤에야 공개 조회의 latest가 바뀐다.",
       },
       {
         id: "reth-rpc-failure-locality",
-        role: "실패를 발생한 auth·module·version 경계에서 멈춥니다.",
+        role: "인증이나 모듈, 버전에 문제가 있으면 발견한 곳에서 처리를 끝낸다.",
       },
     ],
     conceptExplanations: [
@@ -93133,89 +93133,89 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reth-rpc-two-listener-boundary",
         sectionId: "public-boundary",
         intuition:
-          "고객 창구와 기계실 출입구는 요청서 양식이 같아도 문과 권한을 따로 둡니다.",
+          "요청 형식은 같아도 지갑과 합의 클라이언트는 다른 입구와 기능을 쓴다.",
         workedExample:
-          "eth_getBalance는 공개 HTTP의 Eth module로 가고, engine_newPayloadV4는 별도 auth address와 JWT를 거쳐 Engine module로 갑니다.",
+          "eth_getBalance는 공개 HTTP 서버의 Eth 모듈로 보낸다. engine_newPayloadV4는 전용 주소에서 JWT를 확인하고 엔진 모듈로 보낸다.",
         boundary:
-          "JSON-RPC 형식이 같다고 caller·method·state 권한까지 같지는 않습니다.",
+          "같은 JSON-RPC 형식이어도 호출자와 메서드, 상태를 바꿀 권한은 다르다.",
       },
       {
         id: "reth-rpc-public-state-read",
         sectionId: "public-read",
-        intuition: "현재 기록에서 한 계정의 장부 칸을 읽습니다.",
+        intuition: "현재 기준 체인에서 계정 한 곳의 잔액을 읽는다.",
         workedExample:
-          "Candidate 1,001이 아직 canonical이 아닐 때 eth_getBalance(A, latest)는 block 1,000의 100 ETH를 반환합니다.",
+          "1,001번이 아직 후보일 때 eth_getBalance(A, latest)는 1,000번 기준으로 100 ETH에 해당하는 값을 돌려준다.",
         boundary:
-          "계정 부재의 0과 block·historical state 제공 실패는 같은 결과가 아닙니다.",
+          "상태에서 계정을 찾지 못하면 잔액 0을 돌려준다. 블록이나 과거 상태를 제공할 수 없으면 오류가 난다.",
       },
       {
         id: "reth-rpc-auth-before-dispatch",
         sectionId: "engine-boundary",
-        intuition: "기계실 문에서 열쇠를 확인한 뒤 안쪽 작업 이름을 읽습니다.",
+        intuition: "요청을 해석하기 전 엔진 서버에서 인증부터 확인한다.",
         workedExample:
-          "AuthHttpLayer가 JWT를 먼저 검사하고 통과한 request만 engine_newPayloadV4 handler로 전달합니다.",
+          "AuthHttpLayer가 JWT를 확인한다. 통과한 요청만 engine_newPayloadV4를 처리하는 코드로 들어간다.",
         boundary:
-          "JWT는 caller 인증이며 traffic 암호화나 replay 방지 전체를 보장하지 않습니다.",
+          "JWT로 요청을 인증해도 통신 내용의 암호화나 재전송 방지까지 보장되지는 않는다.",
       },
       {
         id: "reth-rpc-new-payload-status",
         sectionId: "engine-request",
-        intuition: "후보 계산이 맞는지와 그 후보를 채택할지는 다른 질문입니다.",
+        intuition: "후보를 유효하게 실행했는지와 그 후보를 기준으로 삼을지는 별도로 정한다.",
         workedExample:
-          "A→B 10 ETH candidate가 VALID를 받아도 forkchoiceUpdated 전에는 canonical head가 아닙니다.",
+          "A가 B에게 10 ETH를 보낸 후보가 VALID를 받아도 forkchoiceUpdated로 선택하기 전에는 기준 체인의 끝이 바뀌지 않는다.",
         boundary:
-          "VALID·INVALID·SYNCING은 실행 판정이며 chain 선택을 대신하지 않습니다.",
+          "VALID와 INVALID, SYNCING은 실행 검증 결과를 나타낸다. 어느 갈래를 채택할지는 따로 정한다.",
       },
       {
         id: "reth-rpc-forkchoice-canonical-handoff",
         sectionId: "canonical-handoff",
         intuition:
-          "선택된 장부 페이지가 바뀐 뒤에야 같은 조회가 새 값을 읽습니다.",
+          "기준 블록을 바꿔 반영한 뒤 같은 조회를 하면 새 값이 나온다.",
         workedExample:
-          "FCU가 head 1,001을 반영한 뒤 다음 getBalance(A, latest)가 89.999958 ETH를 반환합니다.",
+          "1,001번을 기준으로 반영한 뒤 다시 A의 최신 잔액을 조회하면 89.999958 ETH다.",
         boundary:
-          "Public RPC가 forkchoice를 정하거나 Engine API가 지갑의 잔액 조회에 답하지 않습니다.",
+          "체인 선택은 합의 측이 맡고 잔액 조회에는 공개 서버가 응답한다.",
       },
       {
         id: "reth-rpc-failure-locality",
         sectionId: "failure-boundary",
         intuition:
-          "잘못된 열쇠·없는 업무·틀린 서식을 각각 발견한 문에서 멈춥니다.",
+          "인증 오류와 등록되지 않은 메서드, 버전에 맞지 않는 입력을 따로 판단한다.",
         workedExample:
-          "Bad JWT는 auth layer, public Engine method는 module dispatch, 잘못된 V4 fields는 Engine validator에서 끝납니다.",
+          "JWT가 틀리면 인증 단계에서, 공개 메서드가 없으면 모듈에서, V4 필드가 맞지 않으면 엔진 검증기에서 끝난다.",
         boundary:
-          "서로 다른 실패를 generic internal error 하나로 합치지 않습니다.",
+          "각 거절 사유를 구분해 남겨야 어디에서 멈췄는지 알 수 있다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 split",
-        relation: "Public과 Engine request를 listener에서 나눕니다.",
+        label: "01 구분",
+        relation: "공개 요청과 엔진 요청을 다른 서버에서 받는다.",
         concepts: ["reth-rpc-two-listener-boundary"],
       },
       {
-        label: "02 read",
-        relation: "Public Eth handler가 canonical provider view를 읽습니다.",
+        label: "02 조회",
+        relation: "공개 서버의 Eth 모듈이 기준 체인의 상태를 읽는다.",
         concepts: ["reth-rpc-public-state-read"],
       },
       {
-        label: "03 auth",
-        relation: "Engine request는 JWT를 먼저 통과합니다.",
+        label: "03 인증",
+        relation: "엔진 요청에서는 JWT를 먼저 확인한다.",
         concepts: ["reth-rpc-auth-before-dispatch"],
       },
       {
-        label: "04 validate",
-        relation: "Engine handler가 version fields와 candidate를 검증합니다.",
+        label: "04 검증",
+        relation: "엔진이 버전별 입력을 확인하고 후보 검증을 요청한다.",
         concepts: ["reth-rpc-new-payload-status"],
       },
       {
-        label: "05 select",
-        relation: "별도 forkchoice가 canonical view를 바꿉니다.",
+        label: "05 선택",
+        relation: "별도의 체인 선택 요청이 기준 블록을 바꾼다.",
         concepts: ["reth-rpc-forkchoice-canonical-handoff"],
       },
       {
-        label: "06 reject",
-        relation: "실패는 발생한 경계에서 더 진행하지 않습니다.",
+        label: "06 거절",
+        relation: "거절한 요청은 다음 처리 단계로 넘기지 않는다.",
         concepts: ["reth-rpc-failure-locality"],
       },
     ],
@@ -93223,15 +93223,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "eth_getBalance와 engine_newPayloadV4가 공유하는 것과 공유하지 않는 것을 설명하세요.",
+          "eth_getBalance와 engine_newPayloadV4는 무엇이 같고 무엇이 다를까?",
         answerChecklist: [
-          "JSON-RPC envelope",
-          "different caller",
-          "separate listener",
-          "public module",
-          "JWT auth module",
-          "state read",
-          "candidate validation",
+          "둘 다 JSON-RPC 형식이다.",
+          "호출 주체가 다르다.",
+          "서로 다른 서버가 받는다.",
+          "지갑은 공개 모듈을 쓴다.",
+          "엔진 모듈은 JWT로 인증한다.",
+          "지갑은 상태를 읽는다.",
+          "합의 측은 후보 검증을 요청한다.",
         ],
         requiredConcepts: ["reth-rpc-two-listener-boundary"],
         sectionId: "public-boundary",
@@ -93239,13 +93239,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Candidate 1,001이 VALID인데 첫 getBalance가 100 ETH를 반환하는 이유를 설명하세요.",
+          "1,001번 후보가 VALID인데도 처음 잔액을 조회할 때 왜 100 ETH가 보일까?",
         answerChecklist: [
-          "latest canonical 1,000",
-          "VALID execution only",
-          "no forkchoice yet",
-          "provider view",
-          "100 ETH",
+          "latest는 1,000번이다.",
+          "VALID는 실행 결과가 맞다는 뜻이다.",
+          "아직 체인 선택을 반영하지 않았다.",
+          "현재 기준 상태를 읽는다.",
+          "100 ETH가 보인다.",
         ],
         requiredConcepts: [
           "reth-rpc-public-state-read",
@@ -93256,13 +93256,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bad JWT Engine request가 method handler까지 도달하지 않는 경로를 설명하세요.",
+          "잘못된 JWT를 받은 서버에서는 메서드를 찾기 전에 무슨 일이 일어날까?",
         answerChecklist: [
-          "auth listener",
-          "HTTP layer",
-          "JWT before parsing",
-          "reject",
-          "no method dispatch",
+          "전용 서버가 받는다.",
+          "HTTP 인증 단계로 간다.",
+          "내용을 해석하기 전 JWT를 확인한다.",
+          "인증을 거절한다.",
+          "메서드를 실행하지 않는다.",
         ],
         requiredConcepts: [
           "reth-rpc-auth-before-dispatch",
@@ -93273,13 +93273,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "newPayload의 VALID와 forkchoiceUpdated의 head 선택을 구분하세요.",
+          "newPayload의 VALID와 forkchoiceUpdated의 끝 블록 선택은 어떻게 다를까?",
         answerChecklist: [
-          "execution validity",
-          "PayloadStatus",
-          "separate FCU",
-          "canonical head",
-          "later latest read",
+          "VALID는 실행이 유효하다는 뜻이다.",
+          "PayloadStatus로 돌려준다.",
+          "별도로 체인 선택 요청을 보낸다.",
+          "그 결과 기준 체인의 끝을 바꾼다.",
+          "그 뒤 최신 잔액을 다시 조회한다.",
         ],
         requiredConcepts: [
           "reth-rpc-new-payload-status",
@@ -93289,14 +93289,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Engine JWT가 보장하는 것과 보장하지 않는 것을 구분하세요.",
+        question: "엔진 서버에서 JWT로 무엇을 확인하고 무엇을 보장할 수 없을까?",
         answerChecklist: [
-          "caller authentication",
-          "HS256",
-          "independent port",
-          "no confidentiality",
-          "no replay protection",
-          "private boundary still needed",
+          "호출자를 인증한다.",
+          "HS256을 쓴다.",
+          "별도 포트에서 받는다.",
+          "내용의 기밀성을 보장하지 않는다.",
+          "재전송까지 막아 주지 않는다.",
+          "별도의 접근 제한이 필요하다.",
         ],
         requiredConcepts: ["reth-rpc-auth-before-dispatch"],
         sectionId: "engine-boundary",
@@ -93304,13 +93304,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "계정 부재의 잔액 0과 historical state 제공 실패를 구분하세요.",
+          "계정이 없어 잔액이 0일 때와 과거 상태를 읽지 못할 때 결과는 어떻게 다를까?",
         answerChecklist: [
-          "valid provider view",
-          "account Option None",
-          "balance zero",
-          "block/state unavailable",
-          "provider error",
+          "요청한 시점의 상태를 읽었다.",
+          "그 안에 계정이 없다.",
+          "잔액은 0이다.",
+          "반면 블록이나 상태를 제공하지 못할 수 있다.",
+          "이때는 조회 오류다.",
         ],
         requiredConcepts: [
           "reth-rpc-public-state-read",
@@ -93321,13 +93321,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Public listener에 engine_newPayloadV4를 보내면 왜 Engine auth 경로로 우회하지 않는지 설명하세요.",
+          "공개 서버에 engine_newPayloadV4가 등록돼 있지 않다면 왜 인증 서버로 넘기지 않고 끝낼까?",
         answerChecklist: [
-          "transport module table",
-          "method not registered",
-          "listener boundary",
-          "no implicit forwarding",
-          "fail at dispatch",
+          "해당 서버의 모듈 목록에서 찾는다.",
+          "메서드가 등록돼 있지 않다.",
+          "엔진은 별도 서버다.",
+          "자동으로 전달하지 않는다.",
+          "메서드가 없다는 오류를 반환한다.",
         ],
         requiredConcepts: [
           "reth-rpc-two-listener-boundary",
@@ -93338,16 +93338,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "getBalance id 17과 newPayload id 42를 component별 로그에서 끝까지 연결하는 trace를 설계하세요.",
+          "잔액을 묻는 17번과 후보를 검증하는 42번을 각 처리 기록에서 어떻게 구분해 추적할까?",
         answerChecklist: [
-          "listener identity",
-          "JSON-RPC id scope",
-          "method",
-          "block/candidate hash",
-          "provider view",
-          "PayloadStatus",
-          "forkchoice hash",
-          "no false shared trace",
+          "어느 서버에서 받았는지 남긴다.",
+          "각 요청 안에서 번호를 구분한다.",
+          "메서드 이름을 적는다.",
+          "블록이나 후보의 해시를 적는다.",
+          "조회에 쓴 상태를 남긴다.",
+          "실행 판정을 기록한다.",
+          "체인 선택에서 바뀐 해시를 기록한다.",
+          "번호만 보고 두 요청을 같은 것으로 묶지 않는다.",
         ],
         requiredConcepts: [
           "reth-rpc-two-listener-boundary",
@@ -93359,15 +93359,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Bad JWT·public method-not-found·wrong V4 fields를 각 owner와 관측 증거로 분류하세요.",
+          "JWT 실패와 등록되지 않은 공개 메서드, 잘못된 V4 필드의 거절 사유를 어디서 확인할까?",
         answerChecklist: [
-          "AuthHttpLayer",
-          "transport module",
-          "Engine validator",
-          "pre-dispatch",
-          "pre-execution",
-          "distinct error",
-          "no fallback",
+          "JWT는 AuthHttpLayer에서 확인한다.",
+          "공개 메서드는 해당 모듈에서 찾는다.",
+          "V4 필드는 엔진 검증기가 확인한다.",
+          "인증 실패는 메서드를 찾기 전이다.",
+          "필드 오류는 후보를 실행하기 전이다.",
+          "서로 다른 오류를 남긴다.",
+          "다른 경로로 대신 처리하지 않는다.",
         ],
         requiredConcepts: [
           "reth-rpc-auth-before-dispatch",
@@ -93378,16 +93378,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Candidate VALID 뒤 FCU 전후 getBalance 결과를 비교하는 fixture를 설계하세요.",
+          "후보가 VALID를 받은 뒤 체인 선택 전후의 잔액을 어떻게 대조할까?",
         answerChecklist: [
-          "canonical block 1000",
-          "balance 100",
-          "newPayload VALID",
-          "no canonical change",
-          "FCU head 1001",
-          "balance 89.999958",
-          "same address",
-          "separate request ids",
+          "기준 블록은 1,000이다.",
+          "잔액은 100 ETH다.",
+          "1,001번 후보가 VALID를 받는다.",
+          "기준 블록은 그대로다.",
+          "체인 선택으로 1,001번이 된다.",
+          "새 잔액은 89.999958 ETH다.",
+          "같은 계정 주소를 쓴다.",
+          "각 요청의 번호는 구분한다.",
         ],
         requiredConcepts: [
           "reth-rpc-public-state-read",
@@ -93401,23 +93401,23 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Reth v2.8.1 RPC source",
         href: "https://github.com/paradigmxyz/reth/tree/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/rpc",
-        problem: "Public transport와 Engine auth module의 실제 구현 경계",
+        problem: "공개 서버와 인증하는 엔진 서버가 어떻게 나뉘는지 확인한다.",
         contribution:
-          "Module selection·state view·JWT layer·newPayload handler를 고정",
-        assumptions: "Commit d763342f와 활성 runtime config 고정",
-        evidenceScope: "Reth v2.8.1 RPC builder·Eth API·Engine API 구현",
-        notClaim: "대상 환경의 exposure·성능·운영 정책을 일반화하지 않음",
+          "모듈과 조회 시점의 선택, JWT 확인과 후보 검증 코드를 살펴본다.",
+        assumptions: "커밋 d763342f와 실행할 때 적용한 설정을 고정한다.",
+        evidenceScope: "Reth v2.8.1의 RPC 구성과 Eth API, 엔진 API 구현만 살펴본다.",
+        notClaim: "실제 환경의 외부 공개 범위와 성능, 운영 정책은 별도로 확인해야 한다.",
         sectionId: "evidence",
       },
       {
         title: "Ethereum Execution APIs authentication and Prague",
         href: "https://github.com/ethereum/execution-apis/tree/03911ffc053b8b806123f1fc237184b0092a485a/src/engine",
-        problem: "Engine API caller 인증과 V4 wire contract",
-        contribution: "독립 port·JWT 보장 범위·newPayloadV4 fields를 고정",
-        assumptions: "Pinned commit과 active fork 고정",
-        evidenceScope: "Engine API 외부 protocol semantics",
+        problem: "엔진의 호출자 인증과 V4 요청 형식을 확인한다.",
+        contribution: "전용 포트와 JWT의 보장 범위, newPayloadV4의 입력값을 확인한다.",
+        assumptions: "규격의 커밋과 현재 적용하는 포크를 미리 정한다.",
+        evidenceScope: "엔진 API를 통해 주고받는 요청과 응답의 의미만 다룬다.",
         notClaim:
-          "Reth public module 구성이나 network confidentiality를 보장하지 않음",
+          "Reth의 공개 모듈 구성이나 통신 내용의 기밀성까지 보장하지 않는다.",
         sectionId: "evidence",
       },
     ],
@@ -93425,34 +93425,34 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-exex": {
     entryLevel: true,
     entryNote:
-      "Canonical branch가 103~105에서 103′~105′로 바뀌고 두 extension의 처리 위치가 105′·102로 갈리는 예에서 시작합니다. WAL·checkpoint·backpressure를 미리 안다고 가정하지 않습니다.",
+      "기준 체인의 103~105가 103′~105′로 바뀐다. 확장 기능 A는 105′까지, B는 102까지 처리했다. 선행 기록 로그와 저장한 위치, 읽는 쪽이 느릴 때 보내는 쪽이 기다리는 이유를 이 사례로 살펴본다.",
     coreIdea:
-      "ExEx manager의 channel 전달, extension의 파생 DB 확정, FinishedHeight, WAL 정리는 서로 다른 상태입니다. Reorg의 old/new branch를 보존하고 durable ExExHead 뒤에만 완료를 알리며, 가장 느린 canonical 위치를 기준으로 보존해야 재시작 뒤 같은 파생 상태를 만들 수 있습니다.",
+      "관리자가 알림을 전하면 확장 기능이 이전 갈래를 되돌리고 새 갈래를 쓴다. 파생 행과 ExExHead를 함께 저장하고 이전 블록이 더 필요 없을 때 FinishedHeight를 알린다. Reth는 가장 느린 확장 기능도 따라잡을 수 있도록 각 완료 위치와 최종 확정한 블록을 확인해 로그를 정리한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "reth-exex-notification-transition",
-        role: "Commit·revert·reorg의 branch order를 보존합니다.",
+        role: "블록 추가와 취소, 갈래 교체에 맞게 처리 순서를 지킨다.",
       },
       {
         id: "reth-exex-atomic-checkpoint",
-        role: "Derived writes와 checkpoint를 원자적으로 commit합니다.",
+        role: "파생 행과 처리한 위치를 한 트랜잭션으로 저장한다.",
       },
       {
         id: "reth-exex-manager-delivery-boundary",
-        role: "Channel 전달과 파생 DB 확정을 분리합니다.",
+        role: "채널에 알림을 보낸 때와 저장을 마친 때를 구분한다.",
       },
       {
         id: "reth-exex-finished-pruning-boundary",
-        role: "가장 느린 canonical 위치로 WAL 보존을 제한합니다.",
+        role: "기준 체인에서 가장 느린 완료 위치를 넘어 로그를 지우지 않는다.",
       },
       {
         id: "reth-exex-bounded-backpressure",
-        role: "Slow consumer의 channel 정체를 upstream까지 전달합니다.",
+        role: "읽는 쪽의 채널이 차면 보내는 쪽도 기다리게 한다.",
       },
       {
         id: "reth-exex-restart-catchup",
-        role: "Persisted head에서 canonicality·backfill·live handoff를 이어갑니다.",
+        role: "저장한 블록이 기준 체인에 있는지 확인하고 빠진 구간을 채운 뒤 실시간 알림을 받는다.",
       },
     ],
     conceptExplanations: [
@@ -93460,94 +93460,94 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reth-exex-notification-transition",
         sectionId: "notification",
         intuition:
-          "옛 장부를 지운 뒤 새 장부를 쓰려면 두 branch를 모두 알아야 합니다.",
+          "기존 검색 결과를 새 갈래에 맞게 고치려면 어느 쪽을 지우고 어느 쪽을 써야 할지 알아야 한다.",
         workedExample:
-          "103~105 reorg는 old 105→103 rollback 뒤 new 103′→105′ apply로 처리합니다.",
+          "103~105를 교체하려면 105부터 103까지 거꾸로 지운 뒤 103′부터 105′까지 차례로 쓴다.",
         boundary:
-          "새 tip의 높이만 보내면 같은 높이의 old branch 행을 식별할 수 없습니다.",
+          "새 끝 블록의 번호만으로는 같은 높이에 있던 이전 블록의 행을 가려낼 수 없다.",
       },
       {
         id: "reth-exex-manager-delivery-boundary",
         sectionId: "manager-delivery",
         intuition:
-          "우편함에 편지가 들어간 것과 수신자가 장부 반영을 마친 것은 다릅니다.",
+          "우편함에 편지가 도착해도 받는 사람은 아직 장부에 옮겨 적지 않았을 수 있다.",
         workedExample:
-          "Manager가 capacity-1 channel에 ChainReorged를 넣은 시점에는 Extension A의 DB transaction이 아직 시작되지 않았을 수 있습니다.",
+          "관리자가 한 칸짜리 채널에 ChainReorged를 넣어도 A는 아직 저장할 트랜잭션을 시작하지 않았을 수 있다.",
         boundary:
-          "Reth의 delivered를 application durable acknowledgement로 확대하지 않습니다.",
+          "Reth의 delivered는 알림을 전달했다는 뜻이다. 확장 기능이 변경분을 저장했는지는 따로 확인해야 한다.",
       },
       {
         id: "reth-exex-atomic-checkpoint",
         sectionId: "durable-apply",
-        intuition: "내용을 저장하기 전에 책갈피만 앞으로 옮기지 않습니다.",
+        intuition: "내용을 저장하기 전에 처리한 위치만 앞으로 옮기면 빈칸이 남는다.",
         workedExample:
-          "Old rollback, new apply 결과와 ExExHead 105′를 같은 local transaction에 commit한 뒤 FinishedHeight를 보냅니다.",
+          "이전 갈래를 지우고 새 갈래를 반영한 결과와 ExExHead 105′를 한 트랜잭션으로 저장한다. 이전 블록도 더 필요 없을 때 FinishedHeight를 보낸다.",
         boundary:
-          "Reth WAL은 extension의 로컬 DB transaction이나 외부 효과를 대신하지 않습니다.",
+          "Reth의 선행 기록 로그인 WAL은 확장 기능의 저장소나 외부 시스템의 작업까지 확정해 주지 않는다.",
       },
       {
         id: "reth-exex-finished-pruning-boundary",
         sectionId: "retention",
         intuition:
-          "두 사람이 읽는 책은 더 느린 사람의 책갈피와 출판사의 확정 쪽수보다 앞을 버리지 않습니다.",
+          "두 사람이 함께 읽는 기록을 정리할 때는 더 늦게 읽는 사람의 위치와 최종 확정된 쪽수를 모두 살핀다.",
         workedExample:
-          "A=105′, B=102, finalized=104이면 모든 hash가 canonical일 때 WAL boundary는 102입니다.",
+          "A는 105′, B는 102까지 마쳤고 확정 높이는 104다. 두 해시가 기준 체인에 있을 때 WAL 정리 기준은 102다.",
         boundary:
-          "공통 finished number와 canonical hash·consensus finality를 확인한 WAL 정리는 같은 계산이 아닙니다.",
+          "공통 완료 높이를 구할 때는 번호만 쓴다. 로그를 정리할 때는 각 해시가 기준 체인에 있는지와 합의 측의 확정 높이도 확인한다.",
       },
       {
         id: "reth-exex-bounded-backpressure",
         sectionId: "backpressure",
         intuition:
-          "느린 수신자의 우편함이 차면 공용 분류함과 발신자도 차례로 기다립니다.",
+          "한 사람의 우편함이 차면 공용 분류함에 편지가 쌓인다. 분류함까지 차면 보내는 쪽도 기다린다.",
         workedExample:
-          "B channel이 차고 manager buffer capacity가 0이 되면 send_async upstream이 ready를 기다립니다.",
+          "B의 채널이 차고 관리자의 공용 버퍼에 남은 용량이 0이 되면 send_async는 자리가 날 때까지 기다린다.",
         boundary:
-          "Backpressure는 무한 메모리를 막지만 consumer correctness나 자동 복구를 증명하지 않습니다.",
+          "배압은 대기 중인 알림이 쓰는 메모리를 제한한다. 읽는 쪽의 처리 결과가 맞는지나 스스로 복구할 수 있는지는 별도로 확인해야 한다.",
       },
       {
         id: "reth-exex-restart-catchup",
         sectionId: "restart",
         intuition:
-          "저장한 책갈피가 현재 판본에 있는지 확인한 뒤 빠진 쪽을 읽고 새 우편을 이어 받습니다.",
+          "저장한 위치가 지금 읽는 판본에도 있는지 본다. 빠진 쪽을 읽은 뒤 새로 도착한 소식을 받는다.",
         workedExample:
-          "B의 ExExHead 102를 확인하고 103′~105′를 backfill한 뒤 backfill 중 보관한 live notification을 전달합니다.",
+          "B가 저장한 ExExHead 102의 해시를 확인한다. 누락된 103′~105′를 채운 다음 그사이에 보관한 실시간 알림을 전한다.",
         boundary:
-          "비canonical head의 근거가 WAL에 없으면 현재 canonical로 임의 점프하지 않고 오류를 반환합니다.",
+          "저장한 위치가 기준 체인에 없고 WAL에도 근거가 없다고 하자. 그 위치가 노드보다 앞서지도 않았다면 지금의 끝 블록으로 건너뛰지 않고 오류를 돌려준다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 describe",
-        relation: "Old와 new branch를 한 canonical transition으로 보존합니다.",
+        label: "01 구간 확인",
+        relation: "갈래 교체 알림 하나에 이전 구간과 새 구간을 함께 담는다.",
         concepts: ["reth-exex-notification-transition"],
       },
       {
-        label: "02 deliver",
+        label: "02 전달",
         relation:
-          "Manager channel 전달과 extension durable processing을 구분합니다.",
+          "관리자가 알림을 보낸 시점과 확장 기능이 저장한 시점을 구분한다.",
         concepts: ["reth-exex-manager-delivery-boundary"],
       },
       {
-        label: "03 commit",
-        relation: "Derived state와 ExExHead를 함께 확정합니다.",
+        label: "03 저장",
+        relation: "파생 상태와 처리 위치인 ExExHead를 함께 저장한다.",
         concepts: ["reth-exex-atomic-checkpoint"],
       },
       {
-        label: "04 retain",
+        label: "04 보존",
         relation:
-          "모든 ExEx와 finality의 낮은 canonical 위치까지만 WAL을 정리합니다.",
+          "각 완료 해시를 확인한 뒤 모든 완료 높이와 최종 확정 높이 중 가장 작은 번호까지만 WAL을 정리한다.",
         concepts: ["reth-exex-finished-pruning-boundary"],
       },
       {
-        label: "05 slow",
+        label: "05 정체",
         relation:
-          "Channel과 manager capacity로 slow consumer를 upstream에 알립니다.",
+          "채널과 공용 버퍼가 차면 보내는 쪽도 기다리게 한다.",
         concepts: ["reth-exex-bounded-backpressure"],
       },
       {
-        label: "06 resume",
-        relation: "Persisted head에서 backfill과 live stream을 이어 붙입니다.",
+        label: "06 재시작",
+        relation: "저장한 위치에서 빠진 구간을 채우고 실시간 알림을 이어 받는다.",
         concepts: ["reth-exex-restart-catchup"],
       },
     ],
@@ -93555,14 +93555,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "103~105가 103′~105′로 reorg될 때 derived DB 적용 순서를 쓰세요.",
+          "103~105가 103′~105′로 바뀌면 확장 기능은 어떤 순서로 행을 바꿀까?",
         answerChecklist: [
-          "old branch identity",
-          "rollback 105 to 103",
-          "common ancestor 102",
-          "new branch identity",
-          "apply 103 prime to 105 prime",
-          "local commit",
+          "이전 갈래를 해시로 구분한다.",
+          "105부터 103까지 거꾸로 지운다.",
+          "공통 조상은 102다.",
+          "새 갈래의 해시를 확인한다.",
+          "103′부터 105′까지 차례로 쓴다.",
+          "행과 위치를 함께 저장한다.",
         ],
         requiredConcepts: [
           "reth-exex-notification-transition",
@@ -93573,13 +93573,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Manager delivered와 FinishedHeight가 다른 이유를 설명하세요.",
+          "관리자는 언제 전달을 마쳤다고 보고 확장 기능은 언제 FinishedHeight를 보낼까?",
         answerChecklist: [
-          "channel send",
-          "no durable ack",
-          "derived DB transaction",
-          "ExExHead",
-          "finished after commit",
+          "알림을 채널에 넣었다.",
+          "아직 저장 여부는 모른다.",
+          "확장 기능에서 행을 바꿀 트랜잭션을 연다.",
+          "ExExHead도 함께 남긴다.",
+          "저장이 끝나고 이전 블록이 필요 없을 때 완료를 알린다.",
         ],
         requiredConcepts: [
           "reth-exex-manager-delivery-boundary",
@@ -93590,27 +93590,27 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A=105′, B=102, finalized=104일 때 WAL boundary를 계산하세요.",
+          "A가 105′, B가 102까지 마치고 합의 측이 104까지 확정했다면 WAL을 어디까지 정리할 수 있을까?",
         answerChecklist: [
-          "canonical hashes",
-          "minimum",
-          "102",
-          "B bottleneck",
-          "not 104",
-          "not 105",
+          "각 해시가 기준 체인에 있는지 본다.",
+          "세 번호 중 최솟값을 쓴다.",
+          "기준은 102다.",
+          "B가 가장 느리다.",
+          "확정 높이 104까지 지울 수 없다.",
+          "A의 105까지도 지울 수 없다.",
         ],
         requiredConcepts: ["reth-exex-finished-pruning-boundary"],
         sectionId: "retention",
       },
       {
         level: "basic",
-        question: "느린 B가 upstream을 멈추게 되는 순서를 설명하세요.",
+        question: "B가 알림을 늦게 읽으면 어떤 순서로 보내는 쪽까지 기다리게 될까?",
         answerChecklist: [
-          "capacity-1 channel",
-          "poll reserve waits",
-          "manager buffer retained",
-          "capacity zero",
-          "send_async waits",
+          "한 칸짜리 채널이 찬다.",
+          "자리를 확보하는 poll_reserve가 기다린다.",
+          "공용 버퍼에 알림이 남는다.",
+          "남은 용량이 0이 된다.",
+          "send_async도 기다린다.",
         ],
         requiredConcepts: [
           "reth-exex-bounded-backpressure",
@@ -93620,13 +93620,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Persisted ExExHead 102에서 재시작하는 순서를 쓰세요.",
+        question: "ExExHead 102를 저장한 B가 다시 시작하면 어떤 순서로 알림을 받을까?",
         answerChecklist: [
-          "hash canonicality",
-          "inverse if needed",
-          "backfill 103 prime to 105 prime",
-          "pending live notifications",
-          "regular stream",
+          "저장한 해시가 기준 체인에 있는지 본다.",
+          "필요하면 이전 변경을 되돌릴 알림을 받는다.",
+          "103′~105′를 채운다.",
+          "따로 둔 실시간 알림부터 받는다.",
+          "평소처럼 새 알림을 받는다.",
         ],
         requiredConcepts: ["reth-exex-restart-catchup"],
         sectionId: "restart",
@@ -93634,13 +93634,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "FinishedHeight가 reorg에서 낮아질 수 있는 이유를 설명하세요.",
+          "갈래가 바뀌면 FinishedHeight로 더 낮은 번호를 보고할 수 있는 이유는 무엇일까?",
         answerChecklist: [
-          "block hash identity",
-          "branch switch",
-          "earlier durable position",
-          "old history needed",
-          "not monotonic number",
+          "블록은 해시로 구분한다.",
+          "기준 갈래가 바뀌었다.",
+          "반영을 마친 위치가 이전으로 돌아갈 수 있다.",
+          "이전 블록도 다시 필요할 수 있다.",
+          "보고한 번호가 계속 커진다고 볼 수 없다.",
         ],
         requiredConcepts: ["reth-exex-finished-pruning-boundary"],
         sectionId: "finished-height",
@@ -93648,16 +93648,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Channel 전달 직후 crash가 난 extension의 fail-closed recovery를 설계하세요.",
+          "채널에 알림을 넣은 직후 확장 기능이 멈췄다. 저장을 마쳤다고 잘못 판단하지 않고 어떤 순서로 복구할까?",
         answerChecklist: [
-          "delivered boundary",
-          "local transaction",
-          "persisted head",
-          "no checkpoint ahead",
-          "with-head",
-          "canonical check",
-          "backfill",
-          "finished after commit",
+          "채널에 넣은 것은 전달까지다.",
+          "로컬 트랜잭션의 확정 여부를 본다.",
+          "저장한 처리 위치를 읽는다.",
+          "행보다 앞선 위치를 믿고 건너뛰지 않는다.",
+          "저장한 위치를 지정해 알림을 요청한다.",
+          "해시를 확인하고 필요하면 되돌린다.",
+          "누락 구간을 채운다.",
+          "행과 위치를 확정하고 과거 블록이 더 필요 없을 때 완료를 알린다.",
         ],
         requiredConcepts: [
           "reth-exex-manager-delivery-boundary",
@@ -93669,14 +93669,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Backfill 중 새 reorg가 도착했을 때 notification을 잃지 않는 흐름을 설명하세요.",
+          "빠진 구간을 채우는 동안 새 갈래 교체 알림이 오면 어떻게 빠뜨리지 않고 전달할까?",
         answerChecklist: [
-          "drain capacity-1 channel",
-          "revert-containing notification",
-          "pending queue",
-          "covered commits discarded",
-          "backfill result",
-          "pending before regular",
+          "한 칸짜리 채널을 계속 비운다.",
+          "취소를 포함한 알림을 가려낸다.",
+          "뒤에 전할 알림을 대기열에 모은다.",
+          "이미 채우는 구간 안의 단순 추가는 버린다.",
+          "누락 구간을 먼저 전달한다.",
+          "대기분을 보낸 뒤 평소대로 받는다.",
         ],
         requiredConcepts: [
           "reth-exex-restart-catchup",
@@ -93687,14 +93687,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공통 FinishedExExHeight와 WAL finalize의 입력 차이를 설명하세요.",
+          "공통 완료 높이인 FinishedExExHeight를 구할 때와 WAL 정리 기준을 정할 때 각각 어떤 값이 필요할까?",
         answerChecklist: [
-          "minimum numbers",
-          "NotReady",
-          "per-ExEx hashes",
-          "canonical check",
-          "finalized header",
-          "minimum boundary",
+          "공통 높이는 완료 번호 중 최솟값이다.",
+          "보고가 하나라도 빠지면 NotReady다.",
+          "로그 정리에는 각 해시가 필요하다.",
+          "기준 체인에 있는지 본다.",
+          "최종 확정된 헤더의 높이도 본다.",
+          "세 값 중 가장 낮은 곳이 이 사례의 정리 기준이다.",
         ],
         requiredConcepts: ["reth-exex-finished-pruning-boundary"],
         sectionId: "retention",
@@ -93702,14 +93702,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Manager가 단순 commit은 skip해도 reorg·revert는 skip하지 않는 이유를 설명하세요.",
+          "이미 처리한 블록 추가는 건너뛸 수 있는데도 갈래 교체와 취소를 항상 알려야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "finished height",
-          "commit tip already processed",
-          "past branch change",
-          "derived state impact",
-          "always send reorg",
-          "always send revert",
+          "완료 높이와 비교한다.",
+          "추가 구간의 끝까지 이미 처리했다면 생략할 수 있다.",
+          "과거의 갈래도 바뀔 수 있다.",
+          "파생 자료가 달라진다.",
+          "갈래 교체는 항상 전한다.",
+          "취소도 항상 전한다.",
         ],
         requiredConcepts: [
           "reth-exex-notification-transition",
@@ -93723,26 +93723,26 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Reth v2.8.1 ExEx source",
         href: "https://github.com/paradigmxyz/reth/tree/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/exex",
         problem:
-          "Canonical notification을 extension에 전달하고 progress·WAL을 조정",
+          "기준 체인의 변화를 확장 기능에 전하고 처리 위치와 WAL 정리를 조율한다.",
         contribution:
-          "Notification·manager·context·with-head stream 구현 경계를 고정",
-        assumptions: "Commit d763342f와 runtime config 고정",
-        evidenceScope: "Reth v2.8.1 ExEx lifecycle",
+          "알림과 관리자, 각 확장 기능에 주는 실행 정보와 저장한 위치에서 다시 받는 순서를 코드에서 확인한다.",
+        assumptions: "커밋 d763342f의 코드와 실행 설정을 기준으로 한다.",
+        evidenceScope: "Reth v2.8.1에서 확장 기능이 알림을 받아 완료를 알리고 다시 시작하는 순서까지 확인했다.",
         notClaim:
-          "Extension DB·external effect exactly-once 또는 대상 환경 성능을 보장하지 않음",
+          "확장 기능의 저장과 외부 작업이 정확히 한 번만 이뤄진다거나 실제 환경에서 특정 성능이 나온다고 보장하지 않는다.",
         sectionId: "evidence",
       },
       {
         title: "Reth v2.8.1 Execution Extensions documentation",
         href: "https://github.com/paradigmxyz/reth/tree/d763342fa185e4e90ee79dc65f6a5706168b0bcb/docs/vocs/docs/pages/exex",
         problem:
-          "Node-integrated extension과 finished progress의 사용자 계약 설명",
+          "노드 안에서 실행되는 확장 기능이 언제 완료를 알려야 하는지 설명한다.",
         contribution:
-          "Long-lived Future·notification·pruning 관계를 구현과 대조",
-        assumptions: "동일 release의 문서와 source 사용",
+          "계속 실행되는 Future가 알림을 받고 과거 블록 정리에 관여하는 과정을 구현과 대조한다.",
+        assumptions: "같은 버전에서 작성한 문서와 구현을 함께 읽는다.",
         evidenceScope:
-          "Reth v2.8.1 공식 문서가 설명하는 long-lived extension lifecycle·notification·state tracking·pruning 관계",
-        notClaim: "Consumer durability와 운영 임계값을 자동으로 정하지 않음",
+          "Reth v2.8.1 공식 문서에서 확장 기능의 실행과 알림 수신, 처리 위치 기록과 과거 자료 정리의 관계를 확인한다.",
+        notClaim: "각 확장 기능이 자료를 제대로 보존하는지나 운영에 필요한 임계값까지 정해 주지 않는다.",
         sectionId: "evidence",
       },
     ],
@@ -118952,18 +118952,18 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-blob-reorg-release": {
     entryLevel: true,
     entryNote:
-      "Reorg와 local BlobStore를 모른다고 가정하고 old block body와 sidecar 상태부터 나눕니다.",
+      "기준 체인의 갈래가 바뀌었을 때 이전 블록의 거래 본문과 이 노드에 따로 보관한 사이드카를 먼저 구분한다.",
     coreIdea:
-      "Reth는 old−new chain 차집합에서 Blob transaction body를 고르고 local BlobStore의 sidecar를 다시 붙인 뒤, new canonical state를 먼저 반영하고 Pool admission을 다시 수행합니다.",
+      "Reth는 이전 갈래에만 있던 블롭 거래를 고르고 저장소에서 사이드카를 찾아 다시 붙인다. 대기열에 새 기준 상태를 반영한 뒤 등록을 시도한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "reth-blob-reorg-retention-boundary",
-        role: "Old-chain body와 local sidecar가 finality 전 다시 만나는 경계를 설명합니다.",
+        role: "블록 확정 전에 기준 체인이 바뀌면 이전 갈래의 거래와 보관한 사이드카를 다시 연결한다.",
       },
       {
         id: "reth-blob-reinsert-order",
-        role: "Old−new 차집합, 재결합, canonical update, 재주입과 tracker 교체 순서를 고정합니다.",
+        role: "두 갈래의 차집합에서 거래를 골라 자료를 다시 붙인다. 새 상태를 반영하고 거래를 다시 등록한 뒤 추적 기록을 바꾼다.",
       },
     ],
     conceptExplanations: [
@@ -118971,58 +118971,58 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reth-blob-reorg-retention-boundary",
         sectionId: "overview",
         intuition:
-          "취소된 배송을 재접수할 때 주문서만 되돌리지 않고 창고에 남은 상자도 다시 붙입니다.",
+          "거래를 다시 등록하려면 예전 블록의 본문과 별도로 보관한 사이드카를 함께 찾아야 한다.",
         workedExample:
-          "Old block 100의 T₀가 new block 100′에 없으면 H₀로 S₀를 찾고, hit일 때만 T₀와 S₀를 다시 결합합니다.",
+          "블록 100의 T₀가 새 블록 100′에 없으면 거래 해시 H₀로 S₀를 찾는다. 찾았을 때만 T₀와 S₀를 다시 묶는다.",
         boundary:
-          "Local miss를 versioned hash 복원이나 이 함수의 network fetch로 바꾸지 않고, local Pool retention을 consensus availability·archive와 구분합니다.",
+          "이 함수는 자료가 없을 때 버전이 붙은 해시로 원문을 되살리거나 다른 노드에 다시 요청하지 않는다. 대기열의 자료 보관은 합의 계층의 자료 제공이나 장기 보존과 구분한다.",
       },
       {
         id: "reth-blob-reinsert-order",
         sectionId: "update-order",
         intuition:
-          "새 장부를 먼저 적용한 뒤 취소된 주문을 현재 조건으로 다시 접수합니다.",
+          "새 갈래의 상태를 반영하고 나서 이전 갈래에서 빠진 거래를 현재 조건으로 다시 받는다.",
         workedExample:
-          "New state와 mined hashes를 Pool에 반영하고 T₀+S₀를 external origin으로 넣은 뒤 tracker의 100 기록을 100′ 내용으로 교체합니다.",
+          "대기열에 새 상태와 새 블록에 포함된 거래를 반영한다. T₀와 S₀를 외부 거래로 넣어 본 뒤 추적기에서 높이 100의 기록을 100′의 내용으로 바꾼다.",
         boundary:
-          "Old block에서 유효했다는 사실이 new tip의 admission 성공을 보장하지 않습니다.",
+          "이전 블록에서 유효한 거래라도 새 갈래의 끝 블록을 기준으로 검사하면 거절될 수 있다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 diff",
+        label: "01 선택",
         relation:
-          "Old chain에는 있고 new chain에는 없는 transaction을 고릅니다.",
+          "이전 갈래에만 있는 거래를 고른다.",
         concepts: ["reth-blob-reorg-retention-boundary"],
       },
       {
-        label: "02 rejoin",
-        relation: "Transaction hash로 local sidecar를 찾아 body와 결합합니다.",
+        label: "02 결합",
+        relation: "거래 해시로 이 노드에 보관한 사이드카를 찾아 거래 본문과 묶는다.",
         concepts: ["reth-blob-reorg-retention-boundary"],
       },
       {
-        label: "03 reinsert",
-        relation: "New canonical state 뒤 Pool admission을 다시 수행합니다.",
+        label: "03 재등록",
+        relation: "새 기준 상태를 반영한 뒤 대기열 등록을 다시 시도한다.",
         concepts: ["reth-blob-reinsert-order"],
       },
       {
-        label: "04 cleanup",
+        label: "04 정리",
         relation:
-          "Tracker 교체와 finality cleanup으로 local sidecar 수명을 닫습니다.",
+          "추적 기록을 바꾼 뒤 블록이 확정되면 보관한 사이드카를 정리한다.",
         concepts: ["reth-blob-reinsert-order"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Reorg와 orphaned transaction을 설명하세요.",
+        question: "기준 체인의 갈래가 바뀌면 이전 갈래에만 있던 거래는 어떻게 될까?",
         answerChecklist: [
-          "old canonical removed",
-          "new branch",
-          "transaction body",
-          "pool candidate",
-          "head changed",
-          "not invalid forever",
+          "기준에서 이전 갈래가 빠진다.",
+          "새 갈래를 기준으로 삼는다.",
+          "이전 블록의 거래 본문을 본다.",
+          "새 갈래에 없는 거래가 대기열 등록 후보다.",
+          "기준이 되는 끝 블록이 달라졌다.",
+          "빠졌다는 사실만으로 영구히 잘못된 거래라고 단정할 수 없다.",
         ],
         requiredConcepts: ["reth-blob-reorg-retention-boundary"],
         sectionId: "overview",
@@ -119030,14 +119030,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Old block 100의 {H₀}와 new block 100′의 빈 hash 집합에서 재주입 후보를 구하세요.",
+          "블록 100의 거래 해시 집합이 {H₀}이고 새 블록 100′의 집합이 비어 있다면 어느 거래가 재등록 후보일까?",
         answerChecklist: [
-          "old hashes H₀",
-          "new mined set empty",
-          "old minus new",
-          "H₀ remains",
-          "candidate not accepted yet",
-          "new state later",
+          "이전 집합에는 H₀가 있다.",
+          "새로 포함된 거래의 집합은 비었다.",
+          "이전 집합에서 새 집합을 뺀다.",
+          "H₀가 남는다.",
+          "아직 등록이 끝나지 않았다.",
+          "새 상태를 반영한 뒤 다시 검사한다.",
         ],
         requiredConcepts: ["reth-blob-reorg-retention-boundary"],
         sectionId: "old-new",
@@ -119045,28 +119045,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Blob transaction 재주입에 sidecar가 추가로 필요한 이유를 설명하세요.",
+          "블롭 거래를 다시 넣을 때 사이드카가 필요한 이유는 무엇일까?",
         answerChecklist: [
-          "block body",
-          "no blob bytes",
-          "local BlobStore",
-          "encoded length",
-          "T₀ plus S₀",
-          "hash not recovery",
+          "거래는 이전 블록 본문에서 읽는다.",
+          "블롭 원문은 본문에 없다.",
+          "이 노드의 BlobStore에서 찾는다.",
+          "전파할 때 쓰는 형식의 길이를 구해야 한다.",
+          "T₀에 S₀를 붙인다.",
+          "해시만으로 원문을 되살릴 수 없다.",
         ],
         requiredConcepts: ["reth-blob-reorg-retention-boundary"],
         sectionId: "reinsert",
       },
       {
         level: "basic",
-        question: "get_blob(H₀)가 S₀를 반환할 때 재결합되는 값을 설명하세요.",
+        question: "get_blob(H₀)이 S₀를 돌려줄 때 어떤 자료를 한데 묶을까?",
         answerChecklist: [
-          "old body T₀",
-          "sender",
-          "transaction hash H₀",
-          "PooledBlobSidecar S₀",
-          "try_from_eip4844",
-          "Pool candidate",
+          "이전 블록에서 T₀를 읽는다.",
+          "보낸 사람을 확인한다.",
+          "거래 해시 H₀를 쓴다.",
+          "보관했던 사이드카 S₀를 얻는다.",
+          "try_from_eip4844를 호출한다.",
+          "함수가 성공하면 대기열 등록 후보가 된다.",
         ],
         requiredConcepts: ["reth-blob-reorg-retention-boundary"],
         sectionId: "reinsert",
@@ -119074,28 +119074,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Reorg maintenance에서 get_blob(H₀)가 miss 또는 error일 때의 결과를 설명하세요.",
+          "기준 체인 변경을 처리할 때 get_blob(H₀)이 자료를 찾지 못하거나 오류를 돌려주면 T₀는 어떻게 될까?",
         answerChecklist: [
-          "ok flatten",
-          "None",
-          "filter_map excludes",
-          "no local candidate",
-          "no synthetic blob",
-          "no network fetch in function",
+          "ok와 flatten을 차례로 호출한다.",
+          "조회 오류와 누락 모두 None이 된다.",
+          "filter_map이 T₀를 뺀다.",
+          "이 처리 경로에서 후보가 만들어지지 않는다.",
+          "빈 블롭으로 대신하지 않는다.",
+          "이 함수는 다른 노드에 자료를 다시 요청하지 않는다.",
         ],
         requiredConcepts: ["reth-blob-reorg-retention-boundary"],
         sectionId: "missing-sidecar",
       },
       {
         level: "basic",
-        question: "Canonical state update와 T₀ 재주입의 순서를 설명하세요.",
+        question: "새 상태를 적용하는 일과 T₀를 다시 넣는 일 중 무엇을 먼저 할까?",
         answerChecklist: [
-          "new tip",
-          "fees",
-          "changed accounts",
-          "new mined removed",
-          "update first",
-          "external admission second",
+          "새 갈래의 끝 블록을 읽는다.",
+          "예상 기본 수수료와 블롭 수수료를 구한다.",
+          "바뀐 계정을 반영한다.",
+          "새로 포함된 거래를 대기열에서 뺀다.",
+          "이 상태 갱신을 먼저 끝낸다.",
+          "다음에 외부 거래로 접수한다.",
         ],
         requiredConcepts: ["reth-blob-reinsert-order"],
         sectionId: "update-order",
@@ -119103,14 +119103,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Reorg에서 tracker의 100→[H₀]를 100′→[]로 교체하지 않으면 생기는 오류를 설명하세요.",
+          "높이 100의 추적 기록 [H₀]를 새 블록 100′의 빈 목록으로 바꾸지 않으면 어떤 일이 생길까?",
         answerChecklist: [
-          "same block height",
-          "old record stale",
-          "finality 100′",
-          "wrong H₀ deletion",
-          "T₀ still pending",
-          "replace by new chain",
+          "두 블록은 높이가 같다.",
+          "이전 기록 [H₀]가 남는다.",
+          "100′이 확정된다.",
+          "H₀를 잘못 지울 수 있다.",
+          "T₀는 여전히 대기 중일 수 있다.",
+          "새 갈래의 빈 목록으로 바꿔야 한다.",
         ],
         requiredConcepts: ["reth-blob-reinsert-order"],
         sectionId: "update-order",
@@ -119118,14 +119118,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "T₀가 block 101에 재포함되고 finalized될 때 S₀가 삭제되는 경로를 추적하세요.",
+          "T₀가 블록 101에 다시 들어가고 101이 확정되면 어떤 순서로 S₀를 지울까?",
         answerChecklist: [
-          "tracker 101 H₀",
-          "finalized update",
-          "BTreeMap order",
-          "delete_blobs",
-          "background cleanup",
-          "local lifecycle",
+          "추적기에 101과 H₀를 연결한다.",
+          "확정 소식에 H₀가 나온다.",
+          "BTreeMap에서 블록 번호 순으로 꺼낸다.",
+          "delete_blobs를 호출한다.",
+          "뒤에서 파일 정리를 실행한다.",
+          "이 노드 안의 보관 기간을 다룬다.",
         ],
         requiredConcepts: ["reth-blob-reinsert-order"],
         sectionId: "finality",
@@ -119133,30 +119133,30 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Reinserted metric과 최종 accepted transaction 수가 다를 수 있는 이유를 설명하세요.",
+          "재등록 지표와 최종 등록 건수가 다를 수 있는 이유는 무엇일까?",
         answerChecklist: [
-          "metric candidate length",
-          "new state admission",
-          "nonce balance fees",
-          "external origin",
-          "per-item result",
-          "old validity not guarantee",
+          "지표는 재구성한 후보 수를 센다.",
+          "새 상태를 기준으로 등록을 시도한다.",
+          "순번과 잔액, 수수료를 다시 검사한다.",
+          "외부 거래로 다룬다.",
+          "최종 결과는 항목별로 다를 수 있다.",
+          "예전의 유효성이 현재 접수를 보장하지 않는다.",
         ],
         requiredConcepts: ["reth-blob-reinsert-order"],
         sectionId: "failure-boundaries",
       },
       {
         level: "advanced",
-        question: "Reth local reorg retention claim의 근거 범위를 작성하세요.",
+        question: "Reth가 기준 체인 변경에 대비해 자료를 남기는 방식은 어떤 근거로 어디까지 설명할 수 있을까?",
         answerChecklist: [
-          "v2.8.1",
-          "commit SHA",
-          "maintain tracker validate",
-          "local pool",
-          "not CL availability",
-          "not archive",
-          "not P2P SLA",
-          "unmeasured latency",
+          "버전은 v2.8.1이다.",
+          "커밋 SHA를 고정한다.",
+          "관리와 추적, 검증 코드를 읽는다.",
+          "실행 노드의 대기열을 다룬다.",
+          "합의 계층의 자료 제공을 보장하지 않는다.",
+          "영구 보존 약속과 구분한다.",
+          "다른 노드에서 자료를 다시 받기까지의 시간을 보장하지 않는다.",
+          "실제 조회 지연은 아직 측정하지 않았다.",
         ],
         requiredConcepts: [
           "reth-blob-reorg-retention-boundary",
@@ -119170,13 +119170,13 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Reth v2.8.1 transaction-pool maintenance",
         href: "https://github.com/paradigmxyz/reth/blob/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/transaction-pool/src/maintain.rs",
         problem:
-          "Reorg에서 old body와 local sidecar를 재결합하고 canonical Pool state를 갱신",
+          "체인이 바뀌면 이전 거래 본문에 보관한 사이드카를 붙이고 대기열에 새 상태를 반영해야 한다.",
         contribution:
-          "Old−new 차집합·get_blob·try_from_eip4844·update-first·external reinsert·tracker 교체의 원본 코드",
-        assumptions: "v2.8.1 commit·ChainSpec·Pool backend 고정",
-        evidenceScope: "선택한 source commit의 local transaction-pool 경로",
+          "두 갈래의 차집합과 get_blob, try_from_eip4844, 상태 적용과 외부 거래 등록, 추적 기록 교체를 확인할 수 있는 원본 코드다.",
+        assumptions: "v2.8.1의 커밋과 ChainSpec, 대기열의 저장 방식을 고정한다.",
+        evidenceScope: "선택한 커밋에서 이 노드의 거래 대기열이 동작하는 경로에 한정한다.",
         notClaim:
-          "CL availability·archive·P2P 재수집 SLA 또는 대상 환경 성능을 보장하지 않음",
+          "합의 계층의 자료 제공이나 장기 보관, 다른 노드에서 다시 받을 기한과 특정 환경의 성능은 보장하지 않는다.",
         sectionId: "source",
       },
     ],
@@ -119184,30 +119184,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-payload-builder": {
     entryLevel: true,
     entryNote:
-      "PayloadId와 build job을 모른다고 가정하고 forkchoiceUpdated 한 건이 getPayload 응답이 되는 순서부터 시작합니다.",
+      "후보를 찾을 번호와 조립 작업이 어떻게 연결되는지 forkchoiceUpdated 요청부터 getPayload 응답까지 따라간다.",
     coreIdea:
-      "Reth는 parent와 payload attributes로 job identity를 만들고, build 시도마다 현재 txpool을 다시 읽어 임시 EVM state에서 실행한 후보 가운데 더 나은 결과를 payloadId로 resolve합니다.",
+      "Reth는 부모와 블록 속성으로 조립 작업을 정한다. 조립할 때마다 현재 대기 중인 거래를 임시 EVM 상태에서 실행해 더 좋은 후보를 남긴다. 이 후보를 payloadId로 조회한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "reth-payload-build-identity",
-        role: "Parent와 fork별 attributes가 payloadId가 되는 입력을 고정합니다.",
+        role: "부모와 포크별 속성이 조회 번호를 어떻게 정하는지 살펴본다.",
       },
       {
         id: "reth-payload-job-lifecycle",
-        role: "Active job의 deadline·interval·best 상태 전이를 설명합니다.",
+        role: "작업의 마감과 조립 주기에 따라 보관할 후보가 어떻게 바뀌는지 살펴본다.",
       },
       {
         id: "reth-payload-resource-selection",
-        role: "현재 Pool을 읽어 gas·blob·size와 dependency를 검사합니다.",
+        role: "대기열을 읽고 거래 순번과 가스, 블롭 수, 크기 한도를 확인한다.",
       },
       {
         id: "reth-payload-candidate-overlay",
-        role: "EVM 결과와 local value를 canonical state와 분리해 누적합니다.",
+        role: "기준 체인의 상태와 분리해 실행 결과와 팁 합계를 기록한다.",
       },
       {
         id: "reth-payload-engine-handoff",
-        role: "PayloadId lookup과 getPayload resolve 결과를 연결합니다.",
+        role: "번호를 조회한 뒤 getPayload로 어떤 결과를 받는지 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -119215,77 +119215,77 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reth-payload-build-identity",
         sectionId: "identity",
         intuition:
-          "접수 번호가 어느 parent와 실행 조건을 가리키는지 고정합니다.",
+          "접수 번호는 부모와 조립 조건 한 묶음을 가리킨다.",
         workedExample:
-          "Parent hash, timestamp, randao, recipient와 활성 fork 필드를 SHA-256에 넣고 앞 8 byte를 사용합니다.",
+          "부모 해시와 블록 시각, 난수, 수수료 수취인, 현재 포크가 정한 속성으로 SHA-256을 계산해 앞 8바이트를 쓴다.",
         boundary:
-          "Txpool 내용·candidate value·canonical 여부는 ID 입력이 아닙니다.",
+          "거래 대기열과 후보의 가치, 기준 체인에 들어갔는지 여부는 계산에 쓰지 않는다.",
       },
       {
         id: "reth-payload-job-lifecycle",
         sectionId: "job",
         intuition:
-          "한 요청의 작업표에 deadline과 현재 best 초안을 함께 기록합니다.",
+          "한 작업에서 마감 시각과 현재까지 가장 나은 후보를 관리한다.",
         workedExample:
-          "Job은 Missing에서 시작해 첫 build를 즉시 실행하고 Better·Aborted·Freeze 결과를 interval마다 반영합니다.",
+          "후보가 없는 상태(Missing)에서 바로 조립을 시작한다. 주기마다 Better와 Aborted, Freeze를 구분해 결과를 반영한다.",
         boundary:
-          "Job은 pool generation 하나를 freeze하지 않고 build 시도마다 현재 iterator를 얻습니다.",
+          "조립할 때마다 거래 대기열을 다시 읽는다. 작업을 시작할 때의 거래 목록을 고정하지 않는다.",
       },
       {
         id: "reth-payload-resource-selection",
         sectionId: "selection",
-        intuition: "무게·개수·포장 크기를 각각 통과한 물건만 싣습니다.",
+        intuition: "가스와 블롭 수, 블록 크기는 각각 한도를 넘지 않아야 한다.",
         workedExample:
-          "Execution gas, blob count와 encoded bytes를 독립된 상한으로 검사하고 dependent 거래의 iterator 상태를 함께 바꿉니다.",
+          "실행 가스와 블롭 수, 인코딩한 바이트 수를 따로 확인한다. 앞 거래가 있어야 실행할 수 있는 거래도 함께 처리한다.",
         boundary:
-          "Pool order는 inclusion guarantee가 아니며 서로 다른 자원을 한 숫자로 더하지 않습니다.",
+          "대기 순서만으로 포함 여부를 정할 수 없다. 단위가 다른 사용량도 한 숫자로 더하지 않는다.",
       },
       {
         id: "reth-payload-candidate-overlay",
         sectionId: "candidate",
-        intuition: "원본 장부가 아닌 작업 복사본에서 거래를 실행합니다.",
+        intuition: "거래는 기준 체인과 분리한 임시 상태에서 실행한다.",
         workedExample:
-          "세 거래의 actual gas와 effective tip으로 local value 263,000 gwei를 계산하고 state·receipt·root를 임시 후보에 묶습니다.",
+          "세 거래의 실제 가스 사용량과 유효 팁으로 263,000 gwei를 얻는다. 상태와 영수증, 상태 루트를 임시 후보에 묶는다.",
         boundary:
-          "Revert receipt는 consensus-invalid 거래와 다르며 높은 value가 invalid root를 상쇄하지 않습니다.",
+          "실행 중 상태 변경을 되돌린 거래도 유효할 수 있다. 팁이 높아도 합의 규칙을 어기거나 루트가 틀린 후보는 채택할 수 없다.",
       },
       {
         id: "reth-payload-engine-handoff",
         sectionId: "resolve",
-        intuition: "같은 접수 번호로 현재 가장 나은 완성본을 찾습니다.",
+        intuition: "처음 받은 번호로 현재까지 가장 나은 후보를 찾는다.",
         workedExample:
-          "getPayload가 timestamp와 version을 확인한 뒤 active job의 best 또는 fallback을 resolve합니다.",
+          "getPayload는 블록 시각과 버전을 확인하고 해당 작업의 최선 후보나 대체 후보를 반환한다.",
         boundary:
-          "Unknown ID를 최신 job이나 임의의 empty payload로 대체하지 않습니다.",
+          "알 수 없는 번호에 최신 작업의 후보나 임의의 빈 후보를 내주지 않는다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 request",
-        relation: "Attributes를 검증하고 build를 시작합니다.",
+        label: "01 요청",
+        relation: "속성을 검사하고 조립을 시작한다.",
         concepts: ["reth-payload-build-identity"],
       },
       {
-        label: "02 job",
-        relation: "ID·deadline·best 상태를 한 job에 묶습니다.",
+        label: "02 작업",
+        relation: "번호와 마감 시각, 최선의 후보를 한 작업에서 관리한다.",
         concepts: ["reth-payload-job-lifecycle"],
       },
       {
-        label: "03 execute",
-        relation: "현재 Pool을 읽어 임시 후보를 실행합니다.",
+        label: "03 실행",
+        relation: "대기열에서 거래를 골라 임시 상태에서 실행한다.",
         concepts: [
           "reth-payload-resource-selection",
           "reth-payload-candidate-overlay",
         ],
       },
       {
-        label: "04 improve",
-        relation: "Interval마다 더 나은 후보만 best로 교체합니다.",
+        label: "04 개선",
+        relation: "주기마다 다시 시도하되 더 나은 후보가 나와야 교체한다.",
         concepts: ["reth-payload-job-lifecycle"],
       },
       {
-        label: "05 resolve",
-        relation: "같은 PayloadId의 결과를 getPayload로 반환합니다.",
+        label: "05 조회",
+        relation: "같은 번호로 조회한 결과를 getPayload가 돌려준다.",
         concepts: ["reth-payload-engine-handoff"],
       },
     ],
@@ -119293,16 +119293,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PayloadId hash에 들어가는 값과 들어가지 않는 값을 구분하세요.",
+          "조회 번호를 계산할 때 어떤 값을 쓰고 어떤 값은 뺄까?",
         answerChecklist: [
-          "parent",
-          "timestamp",
-          "randao",
-          "recipient",
-          "fork fields",
-          "not pool",
-          "not value",
-          "8 bytes",
+          "부모 해시를 넣는다.",
+          "블록 시각을 넣는다.",
+          "prevRandao를 넣는다.",
+          "수수료를 받을 주소를 넣는다.",
+          "포크가 정한 추가 속성을 넣는다.",
+          "대기 중인 거래 목록은 뺀다.",
+          "후보의 가치도 뺀다.",
+          "SHA-256 결과의 앞 8바이트를 쓴다.",
         ],
         requiredConcepts: ["reth-payload-build-identity"],
         sectionId: "identity",
@@ -119310,15 +119310,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Job 생성에서 parent header·deadline·first build가 연결되는 순서를 설명하세요.",
+          "부모 헤더를 찾은 뒤 마감을 정하고 첫 조립을 시작하기까지 무슨 일이 일어날까?",
         answerChecklist: [
-          "parent lookup",
-          "config",
-          "deadline",
-          "resources",
-          "Missing",
-          "interval immediate",
-          "spawn",
+          "부모 헤더를 찾는다.",
+          "부모와 속성, 번호를 설정에 담는다.",
+          "블록 시각으로 마감을 정한다.",
+          "빌린 자원을 쓸 기간을 관리한다.",
+          "처음에는 후보가 없다.",
+          "주기 타이머가 바로 첫 신호를 낸다.",
+          "첫 조립을 시작한다.",
         ],
         requiredConcepts: ["reth-payload-job-lifecycle"],
         sectionId: "job",
@@ -119326,14 +119326,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Execution gas·blob count·RLP byte budget을 왜 따로 검사하는지 설명하세요.",
+          "실행 가스와 블롭 수, RLP로 인코딩한 바이트 수를 왜 따로 검사할까?",
         answerChecklist: [
-          "different units",
-          "fork limits",
-          "gas available",
-          "blob max",
-          "encoded size",
-          "no combined score",
+          "측정 단위가 다르다.",
+          "현재 포크의 규칙을 따른다.",
+          "남은 가스와 다음 거래의 한도를 비교한다.",
+          "포크와 사용자가 허용한 블롭 수를 확인한다.",
+          "Osaka부터 인코딩한 블록 크기를 확인한다.",
+          "서로 다른 자원을 한 점수로 더하지 않는다.",
         ],
         requiredConcepts: ["reth-payload-resource-selection"],
         sectionId: "selection",
@@ -119341,15 +119341,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Tip 3·2·4 gwei와 actual gas 21k·40k·30k의 local value를 계산하세요.",
+          "가스당 팁이 3, 2, 4 gwei이고 실제 사용량이 각각 21,000과 40,000과 30,000이면 합계는 얼마일까?",
         answerChecklist: [
-          "63k",
-          "80k",
-          "120k",
-          "263k gwei",
-          "actual gas",
-          "effective tip",
-          "not network revenue",
+          "첫 팁은 63,000 gwei다.",
+          "둘째 팁은 80,000 gwei다.",
+          "셋째 팁은 120,000 gwei다.",
+          "합계는 263,000 gwei다.",
+          "실제로 쓴 가스로 계산한다.",
+          "가스당 유효 팁을 곱한다.",
+          "실제 네트워크 수익을 측정한 값으로 볼 수 없다.",
         ],
         requiredConcepts: ["reth-payload-candidate-overlay"],
         sectionId: "candidate",
@@ -119357,14 +119357,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Better·Aborted·Freeze가 job의 best 상태를 어떻게 바꾸는지 구분하세요.",
+          "Better와 Aborted, Freeze가 나오면 보관하던 후보는 각각 어떻게 될까?",
         answerChecklist: [
-          "Better replace",
-          "Aborted keep",
-          "Freeze final",
-          "cached reads",
-          "next interval",
-          "deadline",
+          "Better면 새 후보로 교체한다.",
+          "Aborted면 기존 후보를 유지한다.",
+          "Freeze면 후보를 고정한다.",
+          "앞서 읽은 자료를 재사용한다.",
+          "후보를 고정하지 않았다면 다음 주기에 다시 시도할 수 있다.",
+          "마감이 오면 작업을 끝낸다.",
         ],
         requiredConcepts: ["reth-payload-job-lifecycle"],
         sectionId: "resolve",
@@ -119372,14 +119372,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Attributes 오류·parent 없음·transaction skip·unknown ID의 결과를 구분하세요.",
+          "잘못된 속성과 부모 헤더 누락, 한 거래를 건너뛴 경우와 모르는 번호는 결과가 어떻게 다를까?",
         answerChecklist: [
-          "no build",
-          "job creation error",
-          "job continues",
-          "typed unknown",
-          "no latest fallback",
-          "different owner",
+          "잘못된 속성이면 조립을 시작하지 않는다.",
+          "부모 헤더가 없으면 작업을 만들지 못한다.",
+          "한 거래를 건너뛰어도 조립은 계속할 수 있다.",
+          "번호가 없으면 UnknownPayload를 반환한다.",
+          "다른 최신 작업으로 응답하지 않는다.",
+          "요청과 작업, 거래와 조회 중 어디서 생긴 문제인지 구분한다.",
         ],
         requiredConcepts: [
           "reth-payload-build-identity",
@@ -119390,15 +119390,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 job에서 txpool이 바뀔 때 candidate가 어떻게 달라질 수 있는지 설명하세요.",
+          "같은 작업에서 대기 중인 거래가 달라지면 후보는 어떻게 바뀔 수 있을까?",
         answerChecklist: [
-          "same parent attrs ID",
-          "new interval",
-          "current pool iterator",
-          "rebuild",
-          "compare fees",
-          "Better replaces",
-          "Aborted keeps",
+          "부모와 속성, 번호가 같다.",
+          "다음 주기를 기다린다.",
+          "현재 대기열을 다시 읽는다.",
+          "새 거래까지 살펴 후보를 다시 만든다.",
+          "수수료 합계를 비교한다.",
+          "더 크면 Better로 교체한다.",
+          "같거나 작으면 Aborted로 기존 후보를 유지한다.",
         ],
         requiredConcepts: [
           "reth-payload-job-lifecycle",
@@ -119409,14 +119409,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Restart 뒤 이전 PayloadId가 최신 candidate를 반환하면 안 되는 이유를 설명하세요.",
+          "재시작 뒤 예전 번호로 요청했을 때 최신 후보를 주면 왜 안 될까?",
         answerChecklist: [
-          "in-memory registry",
-          "unknown ID",
-          "no latest fallback",
-          "different parent attrs",
-          "CL retry",
-          "typed boundary",
+          "작업 목록은 메모리에 있다.",
+          "재시작으로 번호를 찾지 못할 수 있다.",
+          "최신 작업을 대신 쓰지 않는다.",
+          "다른 부모나 속성일 수 있다.",
+          "합의 클라이언트가 조립을 다시 요청할 수 있다.",
+          "모르는 번호에는 UnknownPayload로 답한다.",
         ],
         requiredConcepts: ["reth-payload-engine-handoff"],
         sectionId: "failure-boundaries",
@@ -119424,15 +119424,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Revert 거래와 consensus-invalid 거래가 candidate state에 미치는 차이를 설명하세요.",
+          "상태 변경을 되돌린 거래와 합의 규칙을 어긴 거래가 후보에 미치는 영향은 어떻게 다를까?",
         answerChecklist: [
-          "valid execution",
-          "failure receipt",
-          "gas consumed",
-          "included possible",
-          "invalid skipped",
-          "descendant policy",
-          "no partial canonical write",
+          "상태를 되돌려도 실행이 유효할 수 있다.",
+          "실패 상태를 영수증에 남긴다.",
+          "쓴 가스가 남는다.",
+          "블록에 들어갈 수 있다.",
+          "합의 규칙을 어긴 거래는 뺀다.",
+          "오류 종류에 따라 뒤따르는 거래도 제외한다.",
+          "부분 결과를 기준 체인에 바로 쓰지 않는다.",
         ],
         requiredConcepts: [
           "reth-payload-candidate-overlay",
@@ -119443,16 +119443,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "getPayload가 첫 build 전·pending 중·best 뒤에 호출될 때 가능한 결과를 추적하세요.",
+          "첫 조립 전과 진행 중, 후보를 보관한 뒤에 getPayload를 부르면 각각 어떤 결과가 가능할까?",
         answerChecklist: [
-          "resolve kind",
-          "pending",
-          "best",
-          "await or race empty",
-          "timestamp version",
-          "job removal",
-          "cache",
-          "unknown later",
+          "요청과 조회 정책을 확인한다.",
+          "진행 중인 조립이 있는지 확인한다.",
+          "이미 만든 최선 후보를 사용할 수 있다.",
+          "후보가 없으면 조립을 기다리거나 빈 후보와 완료 시점을 겨룬다.",
+          "번호와 연결된 시각과 API 버전을 확인한다.",
+          "기본 구현은 작업을 목록에서 뺀다.",
+          "결과와 시각을 잠시 보관한다.",
+          "나중에 번호를 찾지 못할 수 있다.",
         ],
         requiredConcepts: [
           "reth-payload-job-lifecycle",
@@ -119465,22 +119465,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Reth v2.8.1 Payload Builder",
         href: "https://github.com/paradigmxyz/reth/tree/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/payload",
-        problem: "Engine 요청을 active payload job과 resolve 결과로 관리",
-        contribution: "Service·job generator·poll·resolve의 고정 구현",
-        assumptions: "v2.8.1 commit·ChainSpec·builder config",
-        evidenceScope: "선택한 Reth source snapshot",
-        notClaim: "외부 MEV·proposer 선택·대상 환경 latency를 보장하지 않음",
+        problem: "엔진의 조립 요청을 진행 중인 작업과 조회 결과에 어떻게 연결할지 정한다.",
+        contribution: "서비스가 작업을 만들고 결과를 갱신하며 조회를 처리하는 코드를 확인한다.",
+        assumptions: "Reth v2.8.1의 해당 커밋과 체인 규칙, 조립기 설정을 고정한다.",
+        evidenceScope: "Reth v2.8.1에서 고정한 소스 코드를 기준으로 삼는다.",
+        notClaim: "외부 MEV 중계기와 제안자의 선택, 실제 환경에서 응답까지 걸릴 시간은 보장하지 않는다.",
         sectionId: "source",
       },
       {
         title: "Reth v2.8.1 Ethereum Payload",
         href: "https://github.com/paradigmxyz/reth/blob/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/ethereum/payload/src/lib.rs",
         problem:
-          "현재 Pool 거래를 fork rule 아래 실행해 local candidate를 구성",
-        contribution: "Resource 검사·EVM 실행·fee 비교의 원본 코드",
-        assumptions: "v2.8.1 Ethereum builder",
-        evidenceScope: "Local payload construction",
-        notClaim: "모든 custom builder와 future release의 고정 정책이 아님",
+          "현재 포크의 규칙에 맞춰 대기 중인 거래로 후보 블록을 만든다.",
+        contribution: "자원 한도와 EVM 실행 결과를 확인하고 팁 합계를 비교한다.",
+        assumptions: "Reth v2.8.1에 있는 이더리움 조립기를 기준으로 한다.",
+        evidenceScope: "이 노드가 자체적으로 후보를 조립하는 범위만 다룬다.",
+        notClaim: "별도 조립기나 이후 버전에서 같은 정책을 쓴다고 단정할 수 없다.",
         sectionId: "source",
       },
     ],
@@ -119488,35 +119488,35 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-payload-builder-validation": {
     entryLevel: false,
     entryNote:
-      "Payload Builder 개념 글의 request·selection·resolve anchor에서 출발해 운영 변경 검증만 다룹니다.",
+      "앞 글에서 조립을 요청하고 거래를 골라 후보를 조회하는 과정을 살폈다. 이제 조립기를 바꿀 때 무엇을 확인할지 다룬다.",
     coreIdea:
-      "같은 release manifest·parent·attributes·거래·clock을 base와 candidate에 재생하고 typed failure·payload·receipt·restart·rollback parity가 같은 뒤에만 성능과 value를 비교합니다.",
+      "두 판의 버전 정보를 고정한다. 같은 부모와 속성, 거래와 시간표로 시험한다. 오류 종류와 후보, 영수증, 재시작과 복구 결과가 같을 때만 성능과 가치를 비교한다.",
     assumedKnowledge: [
       {
         id: "reth-payload-build-identity",
-        role: "같은 parent·attributes와 PayloadId 입력을 고정합니다.",
+        role: "부모와 속성이 같도록 조회 번호를 정하는 입력을 맞춘다.",
       },
       {
         id: "reth-payload-job-lifecycle",
-        role: "Build attempt와 best 상태 전이의 기준선을 만듭니다.",
+        role: "조립을 시도할 때 최선의 후보가 어떻게 바뀌는지 기록해 기준으로 삼는다.",
       },
       {
         id: "reth-payload-resource-selection",
-        role: "Gas·blob·size·dependency fault를 고릅니다.",
+        role: "가스와 블롭 수, 블록 크기, 거래 순번에 문제가 있는 사례를 고른다.",
       },
       {
         id: "reth-payload-candidate-overlay",
-        role: "Payload·root·receipt·fees parity를 비교합니다.",
+        role: "블록 후보와 루트, 영수증과 수수료가 같은지 대조한다.",
       },
       {
         id: "reth-payload-engine-handoff",
-        role: "Resolve·unknown ID·restart 결과를 비교합니다.",
+        role: "조회와 모르는 번호, 재시작 뒤의 결과를 비교한다.",
       },
     ],
     introducedHere: [
       {
         id: "reth-payload-builder-release-gate",
-        role: "정상·장애·restart·rollback 결과를 한 release receipt로 비교합니다.",
+        role: "정상 실행과 장애, 재시작과 이전 판 복구 결과를 하나의 기록에 남겨 대조한다.",
       },
     ],
     conceptExplanations: [
@@ -119524,52 +119524,52 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reth-payload-builder-release-gate",
         sectionId: "experiment",
         intuition:
-          "더 빠른 후보를 보기 전에 같은 입력과 사고에서 같은 결과를 내는지 확인합니다.",
+          "속도를 재기 전에 같은 입력과 장애에서 같은 결과가 나오는지 확인한다.",
         workedExample:
-          "Attributes mismatch, nonce·gas·blob 경계, resolve timing, restart와 rollback을 base/candidate에 한 항목씩 재생합니다.",
+          "속성 불일치와 거래 순번, 가스와 블롭 한도, 조회 시각, 재시작과 복구를 한 항목씩 바꿔 양쪽에서 시험한다.",
         boundary:
-          "평균 build time이나 local value만으로 consensus correctness와 복구 가능성을 입증하지 않습니다.",
+          "평균 조립 시간과 후보의 가치만으로 합의 규칙을 지키는지나 이전 판으로 돌아갈 수 있는지 알 수 없다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 pin",
-        relation: "Release·ChainSpec·parent·거래·clock을 고정합니다.",
+        label: "01 고정",
+        relation: "두 판과 체인 설정, 부모와 거래, 시간표를 고정한다.",
         concepts: ["reth-payload-builder-release-gate"],
       },
       {
-        label: "02 replay",
-        relation: "정상과 fault fixture를 두 구현에 재생합니다.",
+        label: "02 재생",
+        relation: "두 판에 정상 입력과 장애 상황을 똑같이 재생한다.",
         concepts: ["reth-payload-builder-release-gate"],
       },
       {
-        label: "03 compare",
-        relation: "Typed status·payload·receipt·timing의 첫 차이를 기록합니다.",
+        label: "03 대조",
+        relation: "응답 상태와 후보, 영수증과 시각에서 처음으로 다른 값을 기록한다.",
         concepts: ["reth-payload-builder-release-gate"],
       },
       {
-        label: "04 recover",
-        relation: "Rollback 뒤 전체 fixture parity를 복구합니다.",
+        label: "04 복구",
+        relation: "이전 판으로 돌아간 뒤 모든 시험 결과가 기준과 일치하는지 확인한다.",
         concepts: ["reth-payload-builder-release-gate"],
       },
       {
-        label: "05 decide",
-        relation: "Correctness 뒤 비용을 보고 ADR을 확정합니다.",
+        label: "05 결정",
+        relation: "결과가 정확할 때 비용을 비교한 뒤 결정과 이유를 기록한다.",
         concepts: ["reth-payload-builder-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Paired run에서 반드시 고정할 여섯 입력 영역을 적으세요.",
+        question: "두 판을 같은 조건에서 실행하려면 어떤 여섯 영역을 고정해야 할까?",
         answerChecklist: [
-          "binary",
-          "ChainSpec",
-          "parent state",
-          "attributes",
-          "raw transactions sidecars",
-          "clock schedule",
-          "run ID",
+          "실행 파일의 버전과 기능 설정을 고정한다.",
+          "체인 규칙과 포크 일정을 맞춘다.",
+          "부모 헤더와 상태를 맞춘다.",
+          "조립 속성을 맞춘다.",
+          "거래 원본과 첨부 자료를 맞춘다.",
+          "거래 도착과 조회, 재시작 시간을 맞춘다.",
+          "한 실행 번호로 묶는다.",
         ],
         requiredConcepts: ["reth-payload-builder-release-gate"],
         sectionId: "environment",
@@ -119577,14 +119577,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Rejected request·skipped transaction·failed attempt·unknown ID를 구분하세요.",
+          "요청 거절과 거래 한 건 제외, 조립 시도 실패, 모르는 번호의 처리는 어떻게 다를까?",
         answerChecklist: [
-          "no job",
-          "job continues",
-          "best preserved",
-          "no fallback",
-          "typed result",
-          "different recovery",
+          "요청을 거절하면 작업이 생기지 않는다.",
+          "한 거래를 빼도 작업은 계속할 수 있다.",
+          "시도 하나가 실패해도 기존 후보가 남을 수 있다.",
+          "모르는 번호에 다른 후보를 내주지 않는다.",
+          "응답과 오류 종류를 구분해 기록한다.",
+          "속성 수정과 다음 거래 검사, 재시도와 새 요청을 구분한다.",
         ],
         requiredConcepts: ["reth-payload-builder-release-gate"],
         sectionId: "failure",
@@ -119592,14 +119592,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Engine·PayloadService·Job·Builder·Canonical chain의 writer를 구분하세요.",
+          "체인 선택과 번호 등록, 후보 교체와 임시 상태, 기준 블록은 어디서 바꿀까?",
         answerChecklist: [
-          "forkchoice owner",
-          "ID registry",
-          "best owner",
-          "temporary EVM",
-          "consensus acceptance",
-          "collector read only",
+          "엔진 트리가 체인 선택을 처리한다.",
+          "PayloadBuilderService가 작업 번호를 관리한다.",
+          "BasicPayloadJob이 최선 후보를 바꾼다.",
+          "조립기와 EVM이 임시 상태를 만든다.",
+          "합의 결과를 반영해 기준 블록을 정한다.",
+          "검증기는 결과를 읽기만 한다.",
         ],
         requiredConcepts: ["reth-payload-builder-release-gate"],
         sectionId: "ownership",
@@ -119607,16 +119607,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Golden result bundle에 payload hash 외에 무엇을 저장해야 하는지 적으세요.",
+          "정상 결과를 비교 기준으로 쓸 때 후보의 해시 외에 무엇을 남겨야 할까?",
         answerChecklist: [
-          "typed status",
-          "job attempts",
-          "tx order",
-          "roots",
-          "receipts",
-          "fees",
-          "resources",
-          "timing",
+          "응답 상태와 오류 종류를 기록한다.",
+          "작업별 시도와 결과를 기록한다.",
+          "거래 순서를 남긴다.",
+          "루트를 남긴다.",
+          "영수증을 남긴다.",
+          "수수료를 남긴다.",
+          "가스와 블롭 수, 크기를 남긴다.",
+          "조립과 조회 시각을 남긴다.",
         ],
         requiredConcepts: ["reth-payload-builder-release-gate"],
         sectionId: "baseline",
@@ -119624,15 +119624,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Resource edge fixture 네 가지와 expected outcome을 적으세요.",
+          "자원 한도를 살피는 시험 네 가지에서 각각 어떤 결과를 확인할까?",
         answerChecklist: [
-          "gas",
-          "blob count",
-          "sidecar",
-          "RLP size",
-          "skip scope",
-          "typed error",
-          "best preservation",
+          "가스 한도를 넘는 거래를 제외하는지 본다.",
+          "블롭 수 상한 전후의 포함 여부를 비교한다.",
+          "첨부 자료가 없거나 형식이 틀린 거래를 걸러내는지 확인한다.",
+          "Osaka부터 RLP 크기 한도를 지키는지 본다.",
+          "함께 뺀 후속 거래도 살핀다.",
+          "오류의 종류를 대조한다.",
+          "남아 있는 후보가 같은지 확인한다.",
         ],
         requiredConcepts: ["reth-payload-builder-release-gate"],
         sectionId: "experiment",
@@ -119640,15 +119640,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Rollback에서 binary 외에 함께 되돌려야 하는 값을 설명하세요.",
+          "이전 판으로 돌아갈 때 실행 파일 외에 무엇을 되돌릴까?",
         answerChecklist: [
-          "builder config",
-          "ChainSpec",
-          "features",
-          "traffic route",
-          "restart",
-          "unknown old ID",
-          "full replay",
+          "조립기 설정을 복구한다.",
+          "ChainSpec을 되돌린다.",
+          "기능 선택을 되돌린다.",
+          "요청 경로를 복원한다.",
+          "기준판으로 재시작한다.",
+          "사라진 예전 번호가 UnknownPayload를 내는지 본다.",
+          "모든 시험을 다시 한다.",
         ],
         requiredConcepts: ["reth-payload-builder-release-gate"],
         sectionId: "recovery",
@@ -119656,31 +119656,31 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Attributes·resource·execution·timing·restart·rollback paired matrix를 설계하세요.",
+          "속성과 자원, 실행 조건과 조회 시점, 재시작과 복구 결과를 두 판에서 어떻게 대조할까?",
         answerChecklist: [
-          "same fixture",
-          "one fault",
-          "payload bytes roots",
-          "receipts fees",
-          "typed status",
-          "resolve timing",
-          "unknown ID",
-          "rollback replay",
+          "같은 입력을 준비한다.",
+          "조건을 한 번에 하나만 바꾼다.",
+          "블록의 바이트와 루트를 비교한다.",
+          "영수증과 수수료를 대조한다.",
+          "오류 종류와 상태를 대조한다.",
+          "조회 시점별 응답과 시간을 기록한다.",
+          "재시작한 뒤 모르는 번호의 처리를 본다.",
+          "복구한 뒤 전체 시험을 반복한다.",
         ],
         requiredConcepts: ["reth-payload-builder-release-gate"],
         sectionId: "experiment",
       },
       {
         level: "advanced",
-        question: "Candidate를 기각하고 base로 재진입하는 절차를 설명하세요.",
+        question: "변경판을 기각하면 어떤 순서로 기준판에서 다시 요청을 받을까?",
         answerChecklist: [
-          "detect first diff",
-          "traffic zero",
-          "preserve receipt",
-          "binary config rollback",
-          "restart semantics",
-          "full replay",
-          "ADR",
+          "첫 차이를 찾는다.",
+          "변경판에 보내는 요청을 0건으로 줄인다.",
+          "영수증과 당시 입력을 보존한다.",
+          "원래 실행 파일과 설정으로 복구한다.",
+          "재시작 후 예전 번호를 확인한다.",
+          "재실행 결과가 같아야 다시 요청을 받는다.",
+          "결정과 근거를 기록한다.",
         ],
         requiredConcepts: ["reth-payload-builder-release-gate"],
         sectionId: "recovery",
@@ -119688,15 +119688,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 process가 같은 txpool과 payload registry를 공유할 때 비교가 왜 오염되는지 설명하세요.",
+          "두 판이 하나의 거래 대기열과 작업 목록을 함께 바꾸면 비교가 왜 어려울까?",
         answerChecklist: [
-          "shared mutation",
-          "arrival race",
-          "ID collision",
-          "best overwrite",
-          "independent data dirs",
-          "fixture-only sharing",
-          "provenance",
+          "양쪽에서 같은 상태를 바꾼다.",
+          "거래 도착 순서에 영향을 줄 수 있다.",
+          "서로의 작업 번호를 읽을 수 있다.",
+          "한쪽이 다른 쪽의 후보를 덮어쓸 수 있다.",
+          "프로세스와 데이터 디렉터리를 분리한다.",
+          "시험 입력 공급자만 공유한다.",
+          "각 결과가 어디서 나왔는지 남긴다.",
         ],
         requiredConcepts: ["reth-payload-builder-release-gate"],
         sectionId: "ownership",
@@ -119704,16 +119704,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "채택·기각·재검토 조건을 correctness와 성능 순서로 작성하세요.",
+          "결과의 정확성과 성능을 어떤 순서로 살펴 채택과 기각, 재검토 조건을 정할까?",
         answerChecklist: [
-          "payload parity",
-          "roots receipts",
-          "typed outcomes",
-          "restart",
-          "rollback",
-          "slot budget",
-          "resource ceiling",
-          "revisit triggers",
+          "후보의 바이트가 같아야 한다.",
+          "루트와 영수증이 같아야 한다.",
+          "응답 종류와 상태가 같아야 한다.",
+          "재시작 결과가 같아야 한다.",
+          "복구 뒤 시험을 통과해야 한다.",
+          "한 슬롯에 허용한 시간을 지킨다.",
+          "자원 한도를 지킨다.",
+          "버전이나 규칙, 실행 설정과 운영 목표가 바뀌면 다시 검토한다.",
         ],
         requiredConcepts: ["reth-payload-builder-release-gate"],
         sectionId: "decision",
@@ -119723,22 +119723,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Reth v2.8.1 Payload Builder source",
         href: "https://github.com/paradigmxyz/reth/tree/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/payload",
-        problem: "Release 비교에서 job lifecycle과 typed outcome을 고정",
-        contribution: "검증 fixture의 상태 전이 oracle",
-        assumptions: "v2.8.1 commit과 비교 candidate 고정",
-        evidenceScope: "선택 source의 behavior boundary",
-        notClaim: "대상 환경 실험 결과나 배포 승인 아님",
+        problem: "버전을 비교할 때 작업의 시작과 종료, 응답 종류를 기준으로 삼는다.",
+        contribution: "같은 시험 자료에서 기대할 상태 변화를 코드에서 확인한다.",
+        assumptions: "Reth v2.8.1 커밋과 비교할 변경판을 고정한다.",
+        evidenceScope: "선택한 구현의 작업 생성과 조립 결과 처리까지만 다룬다.",
+        notClaim: "대상 장비의 실험 결과나 배포 승인을 뜻하지 않는다.",
         sectionId: "evidence",
       },
       {
         title: "Ethereum Execution APIs snapshot",
         href: "https://github.com/ethereum/execution-apis/tree/3d627c95a4d3510a8187dd02e0250ecb4331d27e/src/engine",
-        problem: "Versioned Engine API 결과를 비교",
-        contribution: "forkchoiceUpdated·getPayload 외부 contract",
-        assumptions: "고정 spec commit·fork version",
+        problem: "버전별 Engine API의 요청과 응답을 비교한다.",
+        contribution: "forkchoiceUpdated와 getPayload의 외부 동작을 기준으로 삼는다.",
+        assumptions: "규격의 커밋과 적용할 포크 버전을 먼저 고정한다.",
         evidenceScope:
-          "고정한 Execution APIs commit에서 forkchoiceUpdated의 payload attributes 입력과 getPayload의 버전별 외부 응답만 비교 기준으로 삼습니다. 대상 환경의 지연·안정성은 아직 측정하지 않았습니다.",
-        notClaim: "Reth 내부 scheduling과 rollout을 규정하지 않음",
+          "지정한 Execution APIs 커밋에서 조립 요청의 속성과 getPayload의 버전별 응답만 비교한다. 실제 환경의 지연과 안정성은 아직 측정하지 않았다.",
+        notClaim: "이 규격은 Reth가 내부 작업을 실행할 순서나 변경판 배포 절차를 정하지 않는다.",
         sectionId: "evidence",
       },
     ],
@@ -119746,30 +119746,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-sync": {
     entryLevel: true,
     entryNote:
-      "CL이 고른 head의 부모가 로컬에 없는 한 사례에서 시작합니다. SYNCING 응답, 자료 다운로드, backfill, pipeline, live 복귀가 이어지는 순서를 따라갑니다.",
+      "합의 측이 고른 끝 블록의 부모가 이 노드에 없다. SYNCING으로 답하고 자료를 받아 과거 구간을 채운 뒤 실시간 실행으로 돌아오는 과정을 살펴본다.",
     coreIdea:
-      "Reth는 모르는 head를 곧바로 유효하거나 잘못됐다고 판정하지 않습니다. 가까운 누락은 downloader와 engine tree가 채우고, 큰 누락은 staged pipeline이 canonical state의 단독 writer가 되어 처리한 뒤 저장된 공통 prefix에서 live 경로로 돌아옵니다.",
+      "Reth는 자료가 부족할 때 유효성 판단을 미룬다. 짧은 구간은 엔진 트리가 이웃에게서 블록을 받아 잇는다. 긴 구간은 파이프라인만 기준 체인에 기록한다. 검증해 저장한 위치를 맞추고 나서 실시간 처리를 다시 시작한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "reth-sync-anchor-target-boundary",
-        role: "로컬 canonical head와 CL이 요청한 target, 다운로드·실행·canonical 반영 상태를 구분합니다.",
+        role: "현재 기준 체인의 끝과 합의 측의 목표를 구분한다. 수신과 실행, 기준 반영 여부를 각각 확인한다.",
       },
       {
         id: "reth-sync-common-prefix-cursor",
-        role: "필수 stage checkpoint의 최솟값을 다음 경로가 신뢰할 공통 진척으로 계산합니다.",
+        role: "다음 작업에서 쓸 수 있는 공통 완료 위치를 필수 단계의 최솟값으로 구한다.",
       },
       {
         id: "reth-sync-checkpoint-unwind-atomicity",
-        role: "검증 실패 뒤 stage 결과와 checkpoint가 역순으로 되돌아가는 경계를 설명합니다.",
+        role: "검증에 실패하면 단계별 결과와 위치를 어떤 순서로 되돌릴지 살펴본다.",
       },
       {
         id: "reth-backfill-live-handoff-fence",
-        role: "Pipeline과 engine tree 가운데 한 경로만 canonical state를 쓰고 live로 복귀하는 조건을 설명합니다.",
+        role: "파이프라인과 엔진 트리가 번갈아 기준 체인에 기록할 때 실시간 처리로 돌아갈 조건을 확인한다.",
       },
       {
         id: "reth-live-sync-exex-boundary",
-        role: "Canonical chain 알림을 받는 ExEx와 동기화 상태를 소유하는 경로를 구분합니다.",
+        role: "기준 체인 변경을 알리는 ExEx와 동기화의 진행 상태를 관리하는 쪽을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -119777,79 +119777,79 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reth-sync-anchor-target-boundary",
         sectionId: "missing-head",
         intuition:
-          "도착하지 않은 장부를 틀렸다고 판정하지 않고, 먼저 빠진 앞장을 요청하는 단계입니다.",
+          "빠진 자료 때문에 아직 판단할 수 없다면 먼저 앞 블록을 요청한다.",
         workedExample:
-          "로컬 canonical block은 1,000이고 CL head는 1,008인데 부모 1,001–1,007이 없으면 SYNCING과 DownloadRequest를 함께 반환합니다.",
+          "기준 체인의 끝은 1,000이고 목표는 1,008이다. 부모 1,001–1,007이 없으면 SYNCING으로 답하고 DownloadRequest로 자료를 요청한다.",
         boundary:
-          "Block bytes를 받았다는 사실을 실행·canonical 반영·finalized 상태로 확대하지 않습니다.",
+          "블록을 받았어도 실행과 기준 체인 반영, 최종 확정이 끝났는지는 따로 확인한다.",
       },
       {
         id: "reth-sync-common-prefix-cursor",
         sectionId: "full-sync",
         intuition:
-          "여러 공정 가운데 가장 덜 진행된 필수 공정까지만 전체 완료로 봅니다.",
+          "필수 작업 중 가장 덜 진행한 곳까지 전체 처리가 끝났다.",
         workedExample:
-          "Headers 1,008, bodies 1,008, execution 1,005, finish 1,005이면 공통 checkpoint는 1,005입니다.",
+          "헤더와 본문이 각각 1,008이고 실행과 마감이 각각 1,005이면 공통 완료 위치는 1,005다.",
         boundary:
-          "서로 다른 target이나 chain generation의 checkpoint를 한 최솟값 계산에 섞지 않습니다.",
+          "목표나 기준 체인이 바뀌기 전과 후의 위치를 섞어 최솟값을 구하지 않는다.",
       },
       {
         id: "reth-sync-checkpoint-unwind-atomicity",
         sectionId: "unwind",
         intuition:
-          "뒤 공정이 앞 공정의 결과를 사용했다면 오류가 났을 때 뒤 공정부터 거꾸로 지웁니다.",
+          "앞 단계 결과를 바탕으로 만든 자료가 있으면 나중에 만든 쪽부터 지운다.",
         workedExample:
-          "Root mismatch가 발견되면 index→trie→execution 순서로 target보다 높은 결과와 checkpoint를 되돌립니다.",
+          "루트가 맞지 않으면 색인과 트라이, 실행 단계 순으로 목표보다 높은 결과와 완료 위치를 되돌린다.",
         boundary:
-          "운영자가 임의로 실행하는 rollback runbook이 아니라 pipeline 자체의 검증 실패 처리입니다.",
+          "파이프라인이 검증 실패를 스스로 처리하는 경우다. 운영자가 직접 되돌리는 절차는 따로 다룬다.",
       },
       {
         id: "reth-backfill-live-handoff-fence",
         sectionId: "backfill-sync",
         intuition:
-          "한 장부에는 한 명만 쓰게 하고, 교대가 끝난 저장 지점에서 다음 담당자가 이어 씁니다.",
+          "한 시점에 한 곳에서만 기준 체인을 쓰고 저장한 끝에서 다음 작업을 시작한다.",
         workedExample:
-          "Backfill이 Active인 동안 새 payload는 buffer에 두고, pipeline 종료 뒤 저장 head와 최신 target을 다시 비교해 engine tree가 이어받습니다.",
+          "백필을 실행하는 동안 새 블록은 따로 보관한다. 파이프라인이 끝나면 저장한 위치와 최신 목표를 다시 비교해 엔진 트리가 넘겨받는다.",
         boundary:
-          "Pipeline과 engine tree가 같은 canonical state를 동시에 쓰거나 pipeline 종료만으로 target 도달을 가정하지 않습니다.",
+          "두 경로가 동시에 쓰지 않는다. 파이프라인이 끝났어도 목표에 도달했는지 확인한다.",
       },
       {
         id: "reth-live-sync-exex-boundary",
         sectionId: "live-sync",
         intuition:
-          "장부를 고치는 담당자와 고쳐졌다는 알림을 받아 별도 색인을 만드는 소비자는 다릅니다.",
+          "기준 체인을 바꾸는 쪽과 변경 알림을 받아 별도 색인을 만드는 쪽을 구분한다.",
         workedExample:
-          "Engine tree가 canonical chain을 바꾼 뒤 ExEx가 commit·reorg·revert 알림을 받지만 자체 처리 위치는 별도 checkpoint로 관리합니다.",
+          "엔진 트리가 기준 체인을 바꾼 뒤 ExEx는 추가와 재구성, 되돌림 알림을 받는다. 자기 처리 위치는 따로 관리한다.",
         boundary:
-          "ExEx가 부모 block 다운로드, pipeline checkpoint 또는 canonical writer를 소유한다고 해석하지 않습니다.",
+          "부모 블록을 받거나 단계별 위치를 바꾸거나 기준 체인을 쓰는 일은 ExEx가 맡지 않는다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 target",
+        label: "01 목표",
         relation:
-          "모르는 head를 SYNCING으로 두고 필요한 부모 자료를 요청합니다.",
+          "모르는 끝 블록에는 SYNCING으로 답하고 빠진 부모를 요청한다.",
         concepts: ["reth-sync-anchor-target-boundary"],
       },
       {
-        label: "02 backfill",
+        label: "02 과거 구간",
         relation:
-          "누락 거리에 따라 downloader 또는 pipeline이 canonical prefix를 채웁니다.",
+          "빠진 구간의 거리에 따라 엔진 트리가 이어 붙이거나 파이프라인이 채운다.",
         concepts: ["reth-backfill-live-handoff-fence"],
       },
       {
-        label: "03 pipeline",
+        label: "03 검증",
         relation:
-          "Stage checkpoint의 공통 진척을 계산하고 실패하면 역순으로 되돌립니다.",
+          "단계별 완료 위치에서 공통 높이를 찾는다. 검증에 실패하면 역순으로 되돌린다.",
         concepts: [
           "reth-sync-checkpoint-unwind-atomicity",
           "reth-sync-common-prefix-cursor",
         ],
       },
       {
-        label: "04 live",
+        label: "04 실시간",
         relation:
-          "저장 head를 맞춘 뒤 live 경로와 downstream 알림 경계를 다시 엽니다.",
+          "저장한 끝 블록을 맞춘 뒤 실시간 처리와 외부 알림을 재개한다.",
         concepts: ["reth-live-sync-exex-boundary"],
       },
     ],
@@ -119857,14 +119857,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "로컬 canonical은 1,000이고 CL head는 1,008인데 부모가 없을 때 첫 응답과 다음 작업을 설명하세요.",
+          "이 노드는 1,000까지 처리했다. 목표 1,008의 부모가 없다면 먼저 뭐라고 답하고 다음에 무엇을 요청할까?",
         answerChecklist: [
-          "forkchoiceUpdated",
-          "unknown head",
-          "SYNCING",
-          "not INVALID",
-          "DownloadRequest",
-          "lowest buffered ancestor",
+          "forkchoiceUpdated로 목표를 받는다.",
+          "아직 모르는 끝 블록이다.",
+          "SYNCING으로 답한다.",
+          "자료가 빠졌다는 이유로 INVALID를 내지 않는다.",
+          "DownloadRequest로 필요한 자료를 요청한다.",
+          "보관 중인 조상 가운데 가장 낮은 블록도 살핀다.",
         ],
         requiredConcepts: ["reth-sync-anchor-target-boundary"],
         sectionId: "missing-head",
@@ -119872,14 +119872,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Downloaded·executed·canonical·persisted 상태가 각각 확인한 사실을 구분하세요.",
+          "블록을 받아 실행하고 기준 체인에 반영한 뒤 저장할 때 각 단계에서 확인한 사실은 뭘까?",
         answerChecklist: [
-          "bytes received",
-          "state transition",
-          "forkchoice head",
-          "storage boundary",
-          "finality separate",
-          "consumer separate",
+          "수신은 블록의 바이트를 얻었다는 뜻이다.",
+          "실행은 부모에 거래를 적용했다는 뜻이다.",
+          "기준 반영은 합의 측이 고른 갈래를 반영했다는 뜻이다.",
+          "저장은 저장소에 남겼다는 뜻이다.",
+          "최종 확정은 별도다.",
+          "외부 프로그램의 처리도 별도다.",
         ],
         requiredConcepts: ["reth-sync-anchor-target-boundary"],
         sectionId: "short-gap",
@@ -119887,14 +119887,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "누락 거리가 backfill 기준보다 짧을 때와 길 때 다음 작업이 어떻게 달라집니까?",
+          "빠진 구간까지 거리가 백필 기준보다 짧을 때와 길 때 다음 작업은 어떻게 달라질까?",
         answerChecklist: [
-          "distance from local tip",
-          "block range",
-          "single block side branch",
-          "threshold",
-          "BackfillAction Start",
-          "not fixed eight blocks",
+          "기준 체인의 끝에서 목표까지 거리를 본다.",
+          "짧고 연속된 부모는 구간으로 받는다.",
+          "다른 갈래에서 구간을 모르면 한 블록씩 받는다.",
+          "설정한 전환 기준을 확인한다.",
+          "기준을 넘고 저장한 목표가 없다면 BackfillAction으로 시작한다.",
+          "여덟 블록으로 고정하지 않는다.",
         ],
         requiredConcepts: ["reth-backfill-live-handoff-fence"],
         sectionId: "short-gap",
@@ -119902,14 +119902,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Idle·Pending·PendingRevalidation·Active에서 canonical writer와 새 payload 처리를 구분하세요.",
+          "Idle과 Pending, PendingRevalidation과 Active에서는 누가 기준 체인을 쓰고 새 블록을 어떻게 처리할까?",
         answerChecklist: [
-          "engine tree live",
-          "start pending",
-          "reader revalidation",
-          "pipeline active",
-          "SYNCING",
-          "payload buffer",
+          "Idle에서는 엔진 트리가 실시간으로 실행한다.",
+          "Pending은 시작을 요청하고 기다리는 상태다.",
+          "PendingRevalidation은 기존 작업이 끝난 뒤 목표를 다시 확인한다.",
+          "Active에서는 파이프라인만 기록한다.",
+          "체인 선택에는 SYNCING으로 답한다.",
+          "새 후보는 임시로 보관한다.",
         ],
         requiredConcepts: ["reth-backfill-live-handoff-fence"],
         sectionId: "backfill-sync",
@@ -119917,14 +119917,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Headers=1,008, bodies=1,008, execution=1,005, finish=1,005일 때 공통 checkpoint를 계산하세요.",
+          "헤더와 본문은 각각 1,008까지, 실행과 마감은 각각 1,005까지 끝냈다. 공통 완료 위치는 어디일까?",
         answerChecklist: [
-          "minimum required checkpoints",
-          "1005",
-          "same target",
-          "same generation",
-          "download not execution",
-          "contiguous prefix",
+          "필수 단계의 최솟값을 구한다.",
+          "1,005가 된다.",
+          "같은 목표를 따라야 한다.",
+          "같은 시점과 갈래의 기록이어야 한다.",
+          "받은 높이와 실행한 높이를 구분한다.",
+          "연속해서 끝난 범위만 본다.",
         ],
         requiredConcepts: ["reth-sync-common-prefix-cursor"],
         sectionId: "full-sync",
@@ -119932,14 +119932,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ExEx notification과 Reth 동기화 상태가 서로 대신할 수 없는 이유를 설명하세요.",
+          "ExEx의 알림과 Reth의 동기화 상태를 왜 따로 봐야 할까?",
         answerChecklist: [
-          "canonical notification",
-          "downstream consumer",
-          "no parent download",
-          "no pipeline checkpoint",
-          "own checkpoint",
-          "not canonical writer",
+          "기준 체인의 변경을 알린다.",
+          "ExEx는 뒤에서 알림을 받는다.",
+          "부모 블록을 내려받지 않는다.",
+          "파이프라인의 완료 위치를 바꾸지 않는다.",
+          "자기 처리 위치를 관리한다.",
+          "기준 체인을 쓰지 않는다.",
         ],
         requiredConcepts: ["reth-live-sync-exex-boundary"],
         sectionId: "live-sync",
@@ -119947,15 +119947,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Safe block도 없는 첫 FCU와 이미 buffered ancestor가 있는 FCU가 각각 어떤 다운로드 target을 고르는지 설명하세요.",
+          "첫 체인 선택 요청에서 안전한 블록도 없는 경우와 조상을 이미 임시로 보관한 경우에는 각각 무엇을 요청할까?",
         answerChecklist: [
-          "empty tracker",
-          "nonzero safe",
-          "safe missing",
-          "otherwise head",
-          "lowest buffered ancestor",
-          "single block request",
-          "SYNCING",
+          "처음에는 추적하는 목표가 없다.",
+          "안전한 블록 해시가 0이 아닌지 본다.",
+          "해당 블록을 모르면 그것부터 요청한다.",
+          "그 밖에는 끝 블록을 살핀다.",
+          "보관한 조상이 있다면 가장 낮은 조상을 확인한다.",
+          "블록 하나를 요청한다.",
+          "응답은 SYNCING이다.",
         ],
         requiredConcepts: ["reth-sync-anchor-target-boundary"],
         sectionId: "missing-head",
@@ -119963,15 +119963,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Persistence나 payload job이 끝나기 전에 backfill 요청이 오면 PendingRevalidation이 필요한 이유를 설명하세요.",
+          "저장이나 후보 조립을 마치기 전에 백필 요청이 왔다. 왜 PendingRevalidation에서 기다릴까?",
         answerChecklist: [
-          "DB view in use",
-          "do not start writer",
-          "wait for task",
-          "head may move",
-          "recheck target",
-          "single writer",
-          "then start or skip",
+          "기존 작업이 저장소를 사용 중이다.",
+          "파이프라인이 바로 쓰지 않는다.",
+          "이전 작업이 끝나기를 기다린다.",
+          "끝 블록이 바뀔 수 있다.",
+          "목표를 다시 확인한다.",
+          "한 곳만 기록하게 한다.",
+          "조건에 따라 시작하거나 건너뛴다.",
         ],
         requiredConcepts: ["reth-backfill-live-handoff-fence"],
         sectionId: "backfill-sync",
@@ -119979,15 +119979,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Root mismatch 뒤 pipeline이 실행 순서의 반대로 unwind해야 하는 이유를 혼합 상태 반례로 설명하세요.",
+          "루트가 다를 때 실행부터 지우면 색인은 어떻게 될까? 왜 마지막 단계부터 되돌릴까?",
         answerChecklist: [
-          "ControlFlow Unwind",
-          "reverse stages",
-          "index before trie",
-          "trie before execution",
-          "checkpoint update",
-          "commit per step",
-          "no dangling derived state",
+          "ControlFlow::Unwind로 되돌린다.",
+          "실행 순서를 거슬러 간다.",
+          "트라이보다 색인을 먼저 정리한다.",
+          "실행보다 트라이를 먼저 정리한다.",
+          "완료 위치도 되돌린다.",
+          "단계마다 결과와 위치를 함께 저장한다.",
+          "이미 없는 실행 상태를 가리키지 않도록 한다.",
         ],
         requiredConcepts: [
           "reth-sync-checkpoint-unwind-atomicity",
@@ -119998,15 +119998,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Backfill이 끝나는 동안 target이 더 앞으로 이동했을 때 live로 바로 복귀하지 않고 다시 판단하는 순서를 설명하세요.",
+          "백필이 끝나는 사이 목표가 멀어졌다면 어떤 순서로 남은 구간을 처리할까?",
         answerChecklist: [
-          "finished height hash",
-          "reset tree and persistence head",
-          "remove old buffered blocks",
-          "latest target",
-          "large gap backfill again",
-          "short gap download",
-          "connect buffered child",
+          "완료 높이의 해시를 읽는다.",
+          "엔진 트리와 저장소의 끝을 맞춘다.",
+          "필요 없는 이전 블록을 보관 목록에서 뺀다.",
+          "최신 목표를 확인한다.",
+          "간격이 여전히 크면 백필을 반복한다.",
+          "짧으면 남은 구간을 받는다.",
+          "보관하던 자식 블록을 잇는다.",
         ],
         requiredConcepts: ["reth-backfill-live-handoff-fence"],
         sectionId: "live-sync",
@@ -120017,37 +120017,37 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Reth v2.8.1 engine tree and backfill",
         href: "https://github.com/paradigmxyz/reth/tree/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/engine/tree",
         problem:
-          "Head 근처 live 실행과 긴 누락 구간 backfill을 같은 canonical state로 수렴",
+          "끝 블록 근처의 실시간 실행과 과거 구간 처리가 같은 기준 체인에 이어지게 한다.",
         contribution:
-          "SYNCING·DownloadRequest·BackfillAction·buffer·handoff의 구현 근거",
-        assumptions: "Reth v2.8.1 commit·활성 설정·ChainSpec 고정",
+          "SYNCING과 DownloadRequest, BackfillAction을 확인하고 블록을 보관했다가 이어 붙이는 과정을 살펴본다.",
+        assumptions: "Reth v2.8.1 커밋과 실행 설정, 체인 규칙을 고정한다.",
         evidenceScope:
-          "선택한 source snapshot의 engine tree와 backfill 상태 전이",
-        notClaim: "다른 release의 threshold나 대상 환경 처리량을 보장하지 않음",
+          "지정한 버전에서 엔진 트리와 백필의 상태 변화만 살펴본다.",
+        notClaim: "다른 버전의 전환 기준이나 대상 환경의 처리량을 보장하지 않는다.",
         sectionId: "evidence",
       },
       {
         title: "Reth v2.8.1 staged pipeline",
         href: "https://github.com/paradigmxyz/reth/blob/d763342fa185e4e90ee79dc65f6a5706168b0bcb/crates/stages/api/src/pipeline/mod.rs",
         problem:
-          "의존 stage를 순서대로 실행하고 검증 실패 시 일관되게 되돌리는 문제",
+          "서로 의존하는 단계를 차례로 실행하고 검증 실패 뒤 일관성 있게 되돌린다.",
         contribution:
-          "PipelineProgress·ControlFlow::Unwind·역순 unwind의 구현 근거",
-        assumptions: "Reth v2.8.1 commit과 선택 stage profile 고정",
-        evidenceScope: "Pipeline 내부 실행·checkpoint·unwind 경계",
-        notClaim: "특정 하드웨어의 동기화 시간이나 I/O 성능을 측정하지 않음",
+          "PipelineProgress와 ControlFlow::Unwind에서 진척을 계산하고 거꾸로 복원하는 과정을 확인한다.",
+        assumptions: "Reth v2.8.1 커밋과 선택한 단계 목록을 고정한다.",
+        evidenceScope: "파이프라인 내부의 실행과 완료 위치, 되돌림 방식을 살펴본다.",
+        notClaim: "특정 하드웨어의 동기화 시간이나 입출력 성능을 측정하지 않았다.",
         sectionId: "evidence",
       },
       {
         title: "Ethereum Execution APIs pinned snapshot",
         href: "https://github.com/ethereum/execution-apis/blob/3d627c95a4d3510a8187dd02e0250ecb4331d27e/src/engine/paris.md",
-        problem: "CL이 선택한 head와 EL의 payload 판정을 표준 상태로 교환",
-        contribution: "forkchoiceUpdated와 VALID·INVALID·SYNCING 외부 계약",
-        assumptions: "고정 spec commit과 활성 method version 고정",
+        problem: "합의 측이 선택한 블록과 실행 측의 판단을 표준 상태 값으로 주고받는다.",
+        contribution: "forkchoiceUpdated와 VALID, INVALID, SYNCING의 의미를 확인한다.",
+        assumptions: "사용할 규격의 커밋과 메서드 버전을 미리 고정한다.",
         evidenceScope:
-          "CL이 head·safe·finalized hash를 보내고 EL이 payload status를 돌려주는 Engine API 경계",
+          "합의 측이 끝 블록과 안전한 블록, 확정 블록의 해시를 전하고 실행 측이 판단 결과를 돌려주는 범위다.",
         notClaim:
-          "Reth 내부 downloader·pipeline·threshold·ExEx를 규정하지 않음",
+          "이 규격은 Reth의 자료 요청이나 파이프라인, 거리 기준과 ExEx까지 정하지 않는다.",
         sectionId: "evidence",
       },
     ],

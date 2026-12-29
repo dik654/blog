@@ -7710,85 +7710,85 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "reth-rpc": {
-    title: "Reth RPC·Engine endpoint 글이 소유하는 범위",
+    title: "Reth가 지갑과 합의 클라이언트의 요청을 나눠 받는 과정",
     owns: [
-      "Public transport module과 JWT 인증 Engine module을 별도 listener로 만드는 구현 경계",
-      "eth_getBalance가 BlockId에 맞는 StateProvider view를 골라 canonical account state를 읽는 경로",
-      "Engine JWT를 method dispatch보다 먼저 검사하고 newPayloadV4의 version fields를 검증하는 순서",
-      "newPayload 실행 판정과 forkchoice canonical 선택이 public latest view에서 만나는 과정",
-      "JWT·module dispatch·fork version 실패가 발생한 경계에서 멈추는 동작",
+      "공개 서버와 JWT 인증을 받는 엔진 서버의 구성",
+      "eth_getBalance에서 BlockId로 조회할 시점을 정하고 계정 잔액을 읽는 과정",
+      "메서드를 찾기 전 JWT를 확인하고 newPayloadV4의 입력 형식을 검사하는 순서",
+      "후보를 검증하고 선택한 뒤 latest 조회에서 바뀐 값이 보이는 시점",
+      "인증과 메서드 등록, 포크별 버전 검사에서 각각 요청을 거절하는 조건",
     ],
     reuses: [
       {
-        label: "Reth provider consistent snapshot",
+        label: "Reth가 같은 시점의 상태를 읽는 법",
         href: "/cs/blockchain/reth-provider",
       },
       {
-        label: "Engine API version·status·JWT contract",
+        label: "엔진 API의 버전과 응답, JWT 인증",
         href: "/cs/blockchain/prysm-engine-api",
       },
       {
-        label: "Reth payloadId handoff",
-        href: "/cs/blockchain/reth-payload-builder#engine-api",
+        label: "Reth가 후보를 조회할 번호를 정하는 과정",
+        href: "/cs/blockchain/reth-payload-builder#identity",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "Engine method·field·JWT semantics는 Execution APIs commit 03911ffc와 active fork에 귀속한다.",
+        rule: "엔진 메서드와 필드, JWT의 의미는 Execution APIs 커밋 03911ffc와 해당 포크에 맞춰 확인한다.",
       },
       {
         kind: "primary-source",
-        rule: "Module·auth layer·provider view·Engine handler는 Reth v2.8.1 commit d763342f에 귀속한다.",
+        rule: "모듈과 인증 절차, 조회 시점과 엔진 처리는 Reth v2.8.1의 커밋 d763342f를 기준으로 한다.",
       },
       {
         kind: "project-measurement",
-        rule: "대상 환경의 latency·throughput·exposure 안전성은 이 개념 글에서 측정하지 않았습니다.",
+        rule: "실제 환경에서 걸리는 시간과 처리량, 외부 공개의 안전성은 여기서 측정하지 않았다.",
       },
       {
         kind: "project-claim",
-        rule: "JSON-RPC 공통 형식을 같은 caller·listener·state 권한으로 확대하지 않습니다.",
+        rule: "JSON-RPC의 형식이 같아도 호출자와 요청을 받는 곳, 상태를 바꿀 권한은 다르다.",
       },
     ],
   },
   "reth-exex": {
-    title: "Reth Execution Extensions 글이 소유하는 범위",
+    title: "Reth 실행 확장에서 다루는 내용",
     owns: [
-      "Canonical commit·revert·reorg notification의 old/new branch 정보",
-      "Manager channel 전달과 extension 파생 DB·ExExHead 확정의 경계",
-      "FinishedHeight aggregation·canonical hash·finalized header 기반 WAL 정리",
-      "느린 ExEx의 bounded backpressure와 persisted-head restart·backfill",
+      "블록 추가와 취소, 갈래 교체 알림에 담긴 이전 구간과 새 구간",
+      "채널에 알림을 보낸 시점과 파생 행과 ExExHead를 함께 저장한 시점의 차이",
+      "FinishedHeight를 모아 공통 높이를 계산하는 법과 해시와 확정 헤더를 대조해 WAL을 정리하는 기준",
+      "느린 확장 기능 때문에 생기는 배압과 저장한 위치에서 다시 시작해 빠진 구간을 채우는 순서",
     ],
     reuses: [
       {
-        label: "Reth live-sync·ExEx producer boundary",
+        label: "실시간 동기화에서 확장 기능에 변화를 알리는 곳",
         href: "/cs/blockchain/reth-sync#live-sync",
       },
       {
-        label: "Reth provider pinned view",
+        label: "Reth가 읽을 상태를 한 시점에 고정하는 방법",
         href: "/cs/blockchain/reth-provider",
       },
       {
-        label: "Reth reorg·unwind reconciliation",
+        label: "Reth의 갈래 교체와 이전 변경 취소",
         href: "/cs/blockchain/reth#overview",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Notification·channel capacity·manager buffer·WAL·FinishedHeight·with-head stream claim은 Reth v2.8.1 commit d763342f에 귀속한다.",
+        rule: "알림과 채널 용량, 공용 버퍼와 WAL, FinishedHeight와 저장한 위치에서 알림을 받는 코드는 Reth v2.8.1의 커밋 d763342f를 기준으로 한다.",
       },
       {
         kind: "standard",
-        rule: "Node-level delivered를 extension DB commit이나 external effect exactly-once로 확대하지 않는다.",
+        rule: "노드가 전달을 마쳐도 확장 기능의 저장이 끝났거나 외부 작업이 정확히 한 번만 일어난다고 볼 수 없다.",
       },
       {
         kind: "project-measurement",
-        rule: "대상 환경의 processing lag·buffer 점유·WAL 증가·restart 시간은 이 개념 글에서 측정하지 않는다.",
+        rule: "실제 처리 지연과 버퍼 점유량, WAL 증가량과 재시작 시간은 이 글에서 측정하지 않았다.",
       },
       {
         kind: "project-claim",
-        rule: "FinishedExExHeight number 최솟값과 canonical hash·finalized header를 확인한 WAL finalization을 같은 상태로 합치지 않는다.",
+        rule: "FinishedExExHeight는 완료 번호 중 최솟값이다. WAL 정리에는 해시가 기준 체인에 있는지와 최종 확정한 헤더도 확인한다.",
       },
     ],
   },
@@ -9177,43 +9177,43 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "reth-blob-reorg-release": {
-    title: "Reth Blob reorg 재주입 글이 소유하는 범위",
+    title: "기준 체인 변경 뒤 블롭 거래의 재등록과 정리",
     owns: [
-      "Old−new canonical chain 차집합에서 재주입할 transaction body를 고르는 경계",
-      "Transaction hash로 local sidecar를 찾아 body와 결합하는 경로",
-      "New canonical state를 먼저 반영한 뒤 재주입하고 tracker를 교체하는 순서",
-      "재포함된 Blob transaction의 finality와 local sidecar cleanup 연결",
+      "이전 갈래에만 남은 거래 본문을 고르는 법",
+      "거래 해시로 보관한 사이드카를 찾아 본문에 붙이는 과정",
+      "새 상태를 반영하고 재등록을 시도한 뒤 같은 높이의 기록을 교체하는 순서",
+      "다시 들어간 블록의 확정과 사이드카 정리",
     ],
     reuses: [
       {
-        label: "Blob·sidecar·versioned hash 정의",
+        label: "블롭과 사이드카, 버전이 붙은 해시의 뜻",
         href: "/cs/blockchain/reth-eip4844",
       },
       {
-        label: "Reth BlobStore artifact 수명주기",
+        label: "Reth의 BlobStore가 자료를 보관하는 기간",
         href: "/cs/blockchain/reth-blob-storage",
       },
       {
-        label: "Prysm blob sidecar consensus path",
+        label: "Prysm의 블롭 사이드카 처리",
         href: "/cs/blockchain/prysm-blob-sidecar",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Reorg reinsert claim은 Reth v2.8.1 commit d763342f의 maintain·validate·tracker source에 귀속한다.",
+        rule: "Reth v2.8.1 커밋 d763342f에서 대기열 관리와 검증, 추적기 코드를 대조한다.",
       },
       {
         kind: "standard",
-        rule: "Execution 재주입 재사용을 consensus-layer data-availability 기간이나 finality 보장으로 확대하지 않는다.",
+        rule: "실행 노드가 재등록할 때 자료를 다시 쓸 수 있다는 사실로 합의 계층의 자료 제공 기간이나 최종 확정을 보장할 수는 없다.",
       },
       {
         kind: "project-claim",
-        rule: "Source에 없는 receipt·generation·local miss 뒤 network fetch를 Reth의 구현으로 추가하지 않는다.",
+        rule: "여기서 별도 영수증이나 기록 세대를 확인하거나 보관소에 없는 자료를 다른 노드에서 가져오지 않는다.",
       },
       {
         kind: "project-claim",
-        rule: "Finalized cleanup 시점을 consensus retention이나 장기 archive 보장과 합치지 않는다.",
+        rule: "확정 뒤의 정리 시점은 합의 계층이나 장기 보관소의 보존 기간과 다르다.",
       },
     ],
   },
@@ -9300,47 +9300,47 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "reth-sync": {
-    title: "Reth staged·backfill·live sync 글이 소유하는 범위",
+    title: "Reth가 빠진 구간을 채우는 과정",
     owns: [
-      "Sync anchor·target·source와 검증된 contiguous commit cursor",
-      "Staged pipeline checkpoint의 ordering·atomic commit·unwind 경계",
-      "Backfill과 live canonical notification 사이의 handoff fence",
-      "Reorg·crash·gap recovery와 sync release gate",
+      "동기화를 시작하는 위치와 목표, 자료 출처와 연속해서 검증하고 저장한 위치",
+      "단계별로 결과와 위치를 함께 저장하는 순서와 되돌리는 순서",
+      "과거 구간을 채운 뒤 실시간 변경을 알리기까지 확인할 조건",
+      "체인 재구성과 중단, 누락 복구 및 동기화 기능 변경 검증",
     ],
     reuses: [
       {
-        label: "Reth pipeline stage와 checkpoint",
+        label: "Reth 파이프라인의 단계와 완료 위치",
         href: "/cs/blockchain/reth-pipeline",
       },
       {
-        label: "Reth network peer/session boundary",
+        label: "이웃 노드 연결과 세션 처리",
         href: "/cs/blockchain/reth-net",
       },
       {
-        label: "Reth provider pinned view",
+        label: "Reth가 특정 시점의 자료를 읽는 법",
         href: "/cs/blockchain/reth-provider",
       },
       {
-        label: "ExEx external consumer boundary",
+        label: "변경 알림을 받는 외부 프로그램",
         href: "/cs/blockchain/reth-exex",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Stage·checkpoint·notification claim은 pinned Reth source와 실행한 release의 storage schema에 귀속한다.",
+        rule: "단계와 완료 위치, 알림은 고정한 소스와 해당 버전의 저장 형식에 맞춰 확인한다.",
       },
       {
         kind: "standard",
-        rule: "Downloaded range·peer majority·process liveness를 executed canonical prefix나 finalized correctness로 확대하지 않는다.",
+        rule: "내려받은 구간이나 다수 이웃의 응답, 프로세스가 실행 중이라는 사실만으로 실행과 기준 체인 반영, 최종 확정을 판단하지 않는다.",
       },
       {
         kind: "project-measurement",
-        rule: "같은 chain snapshot·peer ranges·reorg/crash schedule에서 stage cursor·state root·handoff receipt parity를 먼저 검사한다.",
+        rule: "같은 체인 사본과 이웃의 자료 범위, 체인 교체와 중단 일정에서 단계별 위치와 상태 루트, 인계 기록이 같은지 먼저 본다.",
       },
       {
         kind: "project-claim",
-        rule: "Batch size·stage order detail·sync 속도를 모든 network·database·hardware profile의 상수로 일반화하지 않는다.",
+        rule: "묶음 크기와 세부 단계 순서, 동기화 속도는 네트워크와 저장소, 장비에 따라 다르다.",
       },
     ],
   },

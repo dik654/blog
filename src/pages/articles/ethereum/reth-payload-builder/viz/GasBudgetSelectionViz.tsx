@@ -43,7 +43,7 @@ const SCENES: readonly SceneSpec[] = [
   {
     label: "첫 거래 A",
     summary: "0 + 21,000 ≤ 100,000",
-    note: "Builder는 현재 pool이 내준 순서대로 거래를 하나씩 봅니다. A의 gas가 남은 공간에 들어가므로 실행하고, 사용량은 21,000이 됩니다.",
+    note: "대기열에서 받은 순서대로 거래를 검사한다. A는 가스가 충분하므로 실행한다. 21,000을 썼다.",
     status: ["in", "wait", "wait", "wait", "wait"],
     focus: 0,
     used: 21000,
@@ -53,7 +53,7 @@ const SCENES: readonly SceneSpec[] = [
   {
     label: "둘째 거래 B",
     summary: "21,000 + 40,000 = 61,000",
-    note: "B도 들어갑니다. 이제 block gas limit 100,000 중 남은 공간은 39,000입니다.",
+    note: "B까지 넣으면 블록 가스 한도 100,000 중 39,000이 남는다.",
     status: ["in", "in", "wait", "wait", "wait"],
     focus: 1,
     used: 61000,
@@ -63,7 +63,7 @@ const SCENES: readonly SceneSpec[] = [
   {
     label: "X 초과",
     summary: "61,000 + 50,000 = 111,000 > 100,000",
-    note: "X의 gas limit 50,000(가정)은 남은 39,000보다 큽니다. pool에서 C보다 앞에 있었어도 포함되지 않습니다. X와 X에 의존하는 거래(같은 sender의 다음 nonce인 X+1, 가정)가 iterator에서 함께 빠집니다.",
+    note: "X의 한도를 50,000이라고 하자. 남은 양 39,000보다 커서 C보다 앞서도 넣지 못한다. X와 같은 계정의 다음 순번인 X+1도 이번 탐색에서 함께 빠진다고 가정한다.",
     status: ["in", "in", "skip", "drop", "wait"],
     focus: 2,
     used: 61000,
@@ -71,9 +71,9 @@ const SCENES: readonly SceneSpec[] = [
     checks: ["fail", "na", "na"],
   },
   {
-    label: "Blob 거래 C",
+    label: "블롭 거래 C",
     summary: "61,000 + 30,000 = 91,000",
-    note: "C의 gas 30,000은 남은 39,000에 들어갑니다. Blob 수는 gas와 따로 활성 fork의 max blob count·user limit과 비교하고, sidecar가 BlobStore에 있는지와 fork에 맞는 형식인지도 따로 확인합니다(여기서는 통과했다고 가정).",
+    note: "C는 30,000이 필요해 39,000 안에 들어간다. 블롭 수는 포크와 사용자가 정한 상한과 각각 비교한다. 사이드카가 BlobStore에 있고 형식도 맞아 이 검사들을 통과했다고 가정한다.",
     status: ["in", "in", "skip", "drop", "in"],
     focus: 4,
     used: 91000,
@@ -82,14 +82,14 @@ const SCENES: readonly SceneSpec[] = [
   },
   {
     label: "세 공간 따로",
-    summary: "gas 91,000 · blob · byte를 합산하지 않음",
-    note: "결과 block에는 A·B·C가 들어가고 gas는 91,000을 씁니다. Gas, blob 수, Osaka 이후의 encoded RLP byte는 단위가 달라 각자의 한도와만 비교합니다. 하나의 점수로 더하지 않습니다.",
+    summary: "가스 91,000 · 블롭 수와 바이트 수는 별도",
+    note: "A와 B, C가 들어간 블록은 가스를 91,000 쓴다. 가스와 블롭 수, Osaka부터 검사하는 RLP 바이트 수는 단위가 달라 각각 한도와 비교한다.",
     status: ["in", "in", "skip", "drop", "in"],
     focus: -1,
     used: 91000,
     overflow: 0,
     checks: ["pass", "pass", "pass"],
-    texts: ["91,000 / 100,000 gas", "blob 개수 / blob 한도", "block byte / RLP 한도"],
+    texts: ["91,000 / 100,000 gas", "블롭 수 / 한도", "블록 크기 / RLP 한도"],
   },
 ];
 
@@ -101,14 +101,14 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 const STATUS_STYLE: Record<Status, { box: string; text: string; tag: string }> = {
   wait: { box: "border-border text-muted-foreground", text: "", tag: "대기" },
   in: { box: "border-primary bg-primary/5", text: "text-primary", tag: "포함" },
-  skip: { box: "border-dashed border-red-600", text: "text-red-700 dark:text-red-400", tag: "gas 초과" },
+  skip: { box: "border-dashed border-red-600", text: "text-red-700 dark:text-red-400", tag: "가스 초과" },
   drop: { box: "border-dashed border-red-600/60 text-muted-foreground", text: "text-red-700 dark:text-red-400", tag: "함께 제외" },
 };
 
 const CHECK_TEXT: Record<Check, string> = {
   pass: "통과",
   fail: "초과 → 제외",
-  none: "blob 없음",
+  none: "블롭 없음",
   na: "—",
 };
 
@@ -121,7 +121,7 @@ function GasBar({ scene }: { scene: SceneSpec }) {
     return [...acc, { id: tx.id, start, end: start + tx.gas, color: SEG_COLOR[i] }];
   }, []);
   return (
-    <svg viewBox="0 0 360 92" className="mx-auto h-auto w-full max-w-[400px]" role="img" aria-label={`gas 사용량 ${fmt(scene.used)} / ${fmt(LIMIT)}`}>
+    <svg viewBox="0 0 360 92" className="mx-auto h-auto w-full max-w-[400px]" role="img" aria-label={`가스 사용량 ${fmt(scene.used)} / ${fmt(LIMIT)}`}>
       <text x={X0} y={12} fontSize={10} fill="#64748b">Execution gas (block gas limit 100,000)</text>
       <rect x={X0} y={22} width={gx(LIMIT) - X0} height={26} fill="none" stroke="#94a3b8" strokeWidth={1} rx={3} />
       {segments.map((seg) => (
@@ -151,11 +151,11 @@ function GasBar({ scene }: { scene: SceneSpec }) {
 export default function GasBudgetSelectionViz() {
   return (
     <PayloadSceneShell
-      eyebrow="거래 선택 · 한 build 시도"
-      title="Pool 순서대로 보지만, 남은 공간에 들어가는 거래만 포함됩니다"
-      description="위 칸은 pool이 내준 순서, 막대는 block gas 사용량, 아래 세 칸은 단위가 다른 세 검사입니다. Gas 숫자는 아래 공식의 예시와 같고, X·X+1과 순서는 가정입니다."
-      note="Dependent 거래는 앞 거래가 있어야 실행할 수 있는 거래입니다. 여기서는 같은 sender의 다음 nonce를 예로 들었습니다(가정). Gas 비교는 다음 거래의 gas limit 기준이고, 예시는 단순화를 위해 gas limit과 실제 사용량을 같게 두었습니다(가정)."
-      ariaLabel="pool 순서대로 거래를 검사하며 gas 한도를 넘는 거래와 그 의존 거래가 빠지는 과정"
+      eyebrow="한 번의 조립에서 거래를 고르는 과정"
+      title="대기열에서 먼저 나와도 남은 공간을 넘으면 뺀다"
+      description="위 칸은 거래를 살피는 순서, 막대는 블록에서 쓴 가스량이다. 아래 세 칸은 서로 다른 한도를 나타낸다. 가스량은 다음 공식과 같다. X와 X+1, 대기 순서는 가정이다."
+      note="앞 거래가 있어야 실행할 수 있는 거래로 같은 계정의 다음 순번을 가정했다. 남은 가스는 다음 거래의 한도와 비교한다. 이 예에서는 각 거래의 한도와 실제 사용량을 같게 뒀다."
+      ariaLabel="대기 순서로 거래를 살피며 가스 한도를 넘는 거래와 그 뒤에만 실행할 수 있는 거래를 빼는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -175,10 +175,10 @@ export default function GasBudgetSelectionViz() {
                 );
               })}
             </div>
-            <p className="text-[10px] text-muted-foreground">← pool이 내준 탐색 순서 (가정)</p>
+            <p className="text-[10px] text-muted-foreground">← 대기열에서 살펴볼 순서 (가정)</p>
             <GasBar scene={scene} />
             <div className="grid grid-cols-3 gap-px bg-border p-px text-center text-[10px] leading-4 sm:text-xs">
-              {(["Execution gas", "Blob 수·sidecar", "Encoded size (Osaka 이후)"] as const).map((title, k) => {
+              {(["Execution gas", "블롭 수와 첨부 자료", "인코딩한 크기 (Osaka부터)"] as const).map((title, k) => {
                 const check = scene.checks[k];
                 return (
                   <div key={title} className="min-w-0 bg-background px-1 py-2">

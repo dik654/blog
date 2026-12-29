@@ -1,3 +1,4 @@
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import type { ReactNode } from "react";
 import {
   AnimatedSceneControls,
@@ -9,7 +10,7 @@ import VizFrame from "@/components/viz/VizFrame";
 const labels = [
   "요청",
   "검증",
-  "Job",
+  "작업",
   "선택",
   "실행",
   "개선",
@@ -17,13 +18,13 @@ const labels = [
 ] as const;
 
 const notes = [
-  "합의 클라이언트가 forkchoice head와 payload attributes를 보냅니다. Attributes에는 다음 block의 timestamp, fee recipient, prevRandao와 포크별 필드가 들어 있습니다.",
-  "Reth는 Engine API 버전과 활성 fork, 그리고 head timestamp보다 큰지 확인합니다. 잘못된 attributes면 forkchoice 갱신과 후보 build 시작을 분리해 처리합니다.",
-  "검증을 통과하면 parent와 attributes로 8-byte payloadId를 계산하고 active job을 등록합니다. Job은 parent header, attributes, deadline과 build resource lease를 소유합니다.",
-  "첫 build 시도는 현재 txpool에서 base fee와 blob fee 조건에 맞는 best transaction iterator를 새로 얻습니다. Job이 txpool 세대 하나를 끝까지 얼려 두는 구조가 아닙니다.",
-  "거래를 순서대로 EVM에 실행합니다. Gas·blob 수·block size를 따로 검사하고 성공한 state change, receipt, actual gas와 tip만 임시 후보에 누적합니다.",
-  "다음 interval에는 pool을 다시 읽어 새 후보를 처음부터 만들 수 있습니다. 수수료 합이 기존 best보다 크면 교체하고, 작으면 기존 후보를 유지합니다.",
-  "getPayload는 같은 payloadId의 timestamp와 fork 버전을 검사한 뒤 job을 resolve합니다. 준비된 best가 없으면 설정에 따라 진행 중 build를 기다리거나 empty payload와 경쟁합니다.",
+  "합의 클라이언트가 부모로 쓸 끝 블록과 다음 블록의 속성을 보낸다. 속성에는 시각과 수수료를 받을 주소, prevRandao와 포크별 필드가 들어간다.",
+  "API 버전과 포크를 확인하고 다음 시각이 현재 끝 블록보다 늦은지 본다. 시각이 잘못되면 이미 반영한 체인 변경은 유지하고 조립은 시작하지 않는다.",
+  "부모와 속성으로 8바이트 번호를 계산하고 작업을 등록한다. 작업이 부모 헤더와 속성, 마감과 자원 사용 기간을 관리한다.",
+  "기본 수수료와 블롭 수수료에 맞는 거래를 찾는다. 매번 지금 대기 중인 거래를 읽는다.",
+  "가스와 블롭 수, 블록 크기를 각각 살핀다. 유효한 실행의 상태 변화와 영수증, 사용량, 팁을 임시 후보에 반영한다.",
+  "다음 주기에 대기열을 다시 읽어 처음부터 조립할 수 있다. 팁 합계가 기존 후보보다 커야 바꾼다.",
+  "getPayload가 번호에 연결된 시각과 버전을 확인한다. 최선의 후보가 없으면 진행 중인 조립을 기다리거나 빈 후보와 먼저 끝나는 쪽을 택한다.",
 ] as const;
 
 function MobileScene({
@@ -76,21 +77,21 @@ export default function RethPayloadBuilderFlowViz() {
   const active = scenes.active;
 
   const mobileScenes: readonly ReactNode[] = [
-    <MobileScene key="request" eyebrow="ENGINE_FORKCHOICEUPDATED" title="다음 block을 만들 조건이 들어옵니다" rows={[["Head", "parent block hash"], ["Attributes", "timestamp · recipient · randao"], ["결과", "아직 payload 없음"]]} />,
-    <MobileScene key="validate" eyebrow="TWO VALIDATION GATES" title="포크와 parent 문맥을 먼저 확인합니다" rows={[["API", "version별 attributes"], ["Tree", "timestamp > head timestamp"], ["실패", "build 시작 안 함"]]} />,
-    <MobileScene key="job" eyebrow="PAYLOAD SERVICE" title="ID와 active job이 연결됩니다" rows={[["ID", "SHA-256 입력의 앞 8 byte"], ["고정", "parent · attributes"], ["Job", "deadline · resources"]]} />,
-    <MobileScene key="select" eyebrow="CURRENT TXPOOL VIEW" title="Build 시도마다 pool iterator를 얻습니다" rows={[["입력", "base fee · blob fee"], ["순서", "best transactions"], ["주의", "pool generation 고정 아님"]]} />,
-    <MobileScene key="execute" eyebrow="TEMPORARY BLOCK STATE" title="성공한 실행만 후보에 누적합니다" rows={[["Budget", "gas · blob · RLP 각각"], ["EVM", "state diff · receipt"], ["Value", "Σ tip × actual gas"]]} />,
-    <MobileScene key="improve" eyebrow="INTERVAL REBUILD" title="더 나은 후보만 best를 바꿉니다" rows={[["새 시도", "현재 pool 다시 조회"], ["Better", "best payload 교체"], ["Aborted", "기존 best 유지"]]} />,
-    <MobileScene key="resolve" eyebrow="ENGINE_GETPAYLOAD" title="같은 ID의 최선 후보를 반환합니다" rows={[["검사", "timestamp · API version"], ["Resolve", "best 또는 fallback"], ["경계", "canonical 확정 아님"]]} />,
+    <MobileScene key="request" eyebrow="ENGINE_FORKCHOICEUPDATED" title="다음 블록의 조건을 받는다" rows={[["Head", "parent block hash"], ["Attributes", "timestamp · recipient · randao"], ["결과", "아직 후보 없음"]]} />,
+    <MobileScene key="validate" eyebrow="TWO VALIDATION GATES" title="규칙과 블록 시각을 확인한다" rows={[["API", "버전별 속성"], ["Tree", "timestamp > head timestamp"], ["실패", "조립하지 않음"]]} />,
+    <MobileScene key="job" eyebrow="PAYLOAD SERVICE" title="번호와 작업을 연결한다" rows={[["ID", "SHA-256 결과 앞 8바이트"], ["고정", "parent · attributes"], ["작업", "deadline · resources"]]} />,
+    <MobileScene key="select" eyebrow="CURRENT TXPOOL VIEW" title="매번 대기열을 새로 읽는다" rows={[["입력", "base fee · blob fee"], ["순서", "best transactions"], ["주의", "거래 목록이 바뀔 수 있음"]]} />,
+    <MobileScene key="execute" eyebrow="TEMPORARY BLOCK STATE" title="유효한 실행 결과를 반영한다" rows={[["Budget", "가스 · 블롭 수 · RLP 크기"], ["EVM", "state diff · receipt"], ["Value", "Σ tip × actual gas"]]} />,
+    <MobileScene key="improve" eyebrow="INTERVAL REBUILD" title="더 나은 후보를 보관한다" rows={[["새 시도", "대기열 다시 읽기"], ["Better", "후보 교체"], ["Aborted", "기존 후보 유지"]]} />,
+    <MobileScene key="resolve" eyebrow="ENGINE_GETPAYLOAD" title="번호로 후보를 찾는다" rows={[["검사", "timestamp · API version"], ["Resolve", "최선 또는 대체 후보"], ["경계", "체인 확정 전"]]} />,
   ];
 
   return (
     <VizFrame
-      eyebrow="개념 경로 · 한 Engine API 요청"
-      title="요청은 job이 되고, job은 pool을 반복해서 읽어 후보를 개선합니다"
-      description="forkchoiceUpdated 한 건이 getPayload 응답이 되기까지 실제 상태 소유권과 데이터 변화를 일곱 장면으로 따라갑니다."
-      note="거래 수나 금액 같은 수치 없이 상태 소유권과 데이터 흐름만 보여 주는 개념 경로입니다. Reth v2.8.1의 기본 timeout이나 mainnet 성능 측정값을 나타내지 않습니다."
+      eyebrow="Engine API 요청 한 건"
+      title="같은 작업에서 대기 중인 거래를 다시 읽고 후보를 개선한다"
+      description="forkchoiceUpdated로 조립을 요청한 뒤 getPayload로 후보를 받기까지 일곱 장면을 따라간다."
+      note="거래 건수나 금액을 생략하고 작업별로 어떤 값을 관리하는지 살펴본다. Reth v2.8.1의 기본 제한 시간이나 실제 네트워크 성능을 나타내지 않는다."
       canvasClassName="flex flex-col justify-center px-2 py-0 sm:px-5 sm:py-0"
     >
       <div
@@ -99,12 +100,12 @@ export default function RethPayloadBuilderFlowViz() {
         data-reth-payload-builder-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="Reth Payload Builder가 forkchoice 요청을 후보 block으로 만드는 과정"
+        aria-label="합의 클라이언트의 요청으로 Reth가 후보 블록을 조립하는 과정"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <div className="sm:hidden">
-          <div className="grid grid-cols-7 gap-1" aria-label="Payload Builder의 일곱 단계">
+          <div className="grid grid-cols-7 gap-1" aria-label="후보 조립과 조회의 일곱 단계">
             {labels.map((label, index) => (
               <div key={label} className="min-w-0 text-center">
                 <span className={`block h-1 ${index === active ? "bg-primary" : index < active ? "bg-primary/35" : "bg-border"}`} />
@@ -112,7 +113,7 @@ export default function RethPayloadBuilderFlowViz() {
               </div>
             ))}
           </div>
-          <div className="mt-2 flex h-72 items-center"><div className="w-full">{mobileScenes[active]}</div></div>
+          <div className="mt-2 flex min-h-72 items-center"><div className="w-full"><StableSceneStack active={active} scenes={mobileScenes} /></div></div>
         </div>
 
         <div className="hidden border border-border bg-background p-3 sm:block">
@@ -124,31 +125,39 @@ export default function RethPayloadBuilderFlowViz() {
             ))}
           </div>
           <div className="mt-3 grid grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)_2rem_minmax(0,1fr)] items-center gap-2">
-            <Stage title="Engine boundary" detail={active < 1 ? "요청 수신" : active < 6 ? "payloadId 반환" : "getPayload 호출"} value={active < 6 ? "forkchoiceUpdated(attrs)" : "getPayload(id)"} active={active <= 1 || active === 6} />
+            <Stage title="엔진 API" detail={active < 2 ? "요청 수신" : active < 6 ? "payloadId 반환" : "getPayload 호출"} value={active < 6 ? "forkchoiceUpdated(attrs)" : "getPayload(id)"} active={active <= 1 || active === 6} />
             <span className="text-center text-primary" aria-hidden>→</span>
-            <Stage title="Payload service · job" detail={active < 2 ? "아직 등록 전" : active < 5 ? "active · 반복 build" : active < 6 ? "best 교체" : "resolve 후 제거"} value={active < 2 ? "—" : "id → {config, best, deadline}"} active={active === 2 || active === 5 || active === 6} />
+            <Stage title="조립 서비스와 작업" detail={active < 2 ? "아직 등록 전" : active < 5 ? "반복 조립" : active < 6 ? "후보 교체" : "조회 뒤 제거"} value={active < 2 ? "—" : "id → {config, best, deadline}"} active={active === 2 || active === 5 || active === 6} />
             <span className="text-center text-primary" aria-hidden>→</span>
-            <Stage title="Builder · temporary state" detail={active < 3 ? "실행 전" : active < 4 ? "현재 pool iterator" : active < 5 ? "EVM 실행 중" : "best candidate 보관"} value={active < 3 ? "—" : active === 3 ? "best_txs(base_fee, blob_fee)" : "block + receipts + fees"} active={active >= 3} />
+            <Stage title="조립기의 임시 상태" detail={active < 3 ? "실행 전" : active < 4 ? "현재 대기열" : active < 5 ? "EVM 실행 중" : "최선의 후보 보관"} value={active < 3 ? "—" : active === 3 ? "best_txs(base_fee, blob_fee)" : "block + receipts + fees"} active={active >= 3} />
           </div>
           <div className="mt-3 grid gap-px bg-border p-px text-[10px] leading-4 sm:grid-cols-4">
             {[
               ["고정되는 것", "parent · attributes · payloadId"],
-              ["다시 읽는 것", "각 build 시도의 current txpool"],
+              ["다시 읽는 것", "매번 현재 대기열"],
               ["임시 상태", "candidate state · receipts · fees"],
-              ["확정이 아닌 것", "canonical block · proposer 채택"],
+              ["아직 모르는 것", "제안자의 선택과 기준 체인 포함 여부"],
             ].map(([title, body]) => <div key={title} className="bg-background px-3 py-2"><strong>{title}</strong><span className="mt-1 block text-muted-foreground">{body}</span></div>)}
           </div>
         </div>
 
-        <p data-scene-note className="mt-2 h-28 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:h-auto sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6">
-          <strong className="mb-1 block font-mono text-[9px] text-primary">{String(active + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")} · {labels[active]}</strong>
-          {notes[active]}
-        </p>
+        <StableSceneStack
+          active={active}
+          scenes={labels.map((_, step) => {
+            const content = <>
+              <strong className="mb-1 block font-mono text-[9px] text-primary">{String(step + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")} · {labels[step]}</strong>
+              {notes[step]}
+            </>;
+            return step === active
+              ? <p key={step} data-scene-note className="mt-2 min-h-28 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6">{content}</p>
+              : <p key={step} className="mt-2 min-h-28 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6">{content}</p>;
+          })}
+        />
         <AnimatedSceneControls
           {...scenes}
           labels={labels}
-          controlLabels={["요청", "검증", "Job", "선택", "실행", "개선", "반환"]}
-          playLabel="Payload Builder 경로 재생"
+          controlLabels={["요청", "검증", "작업", "선택", "실행", "개선", "반환"]}
+          playLabel="후보 조립 과정 재생"
           className="mt-0 sm:!min-h-0 sm:!border-t-0 sm:!pt-2 [&>p]:hidden [&_[data-viz-desktop-controls]]:gap-1 [&_[data-viz-desktop-controls]>button]:min-w-0 [&_[data-viz-desktop-controls]>button]:px-1 [&_[data-viz-desktop-controls]>button]:py-1 [&_[data-viz-desktop-controls]>button:last-child]:w-20"
         />
       </div>

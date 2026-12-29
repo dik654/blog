@@ -31,7 +31,7 @@ export default function RethPayloadBuilderLocator({
     <aside
       id="reth-payload-builder-map"
       className="not-prose mb-8 border-y border-border py-4 sm:py-5"
-      aria-label="Reth Payload Builder 학습 지도에서 현재 글의 위치"
+      aria-label="Reth 블록 조립 과정에서 현재 글의 위치"
       data-reth-payload-builder-track={node.track}
     >
       <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] leading-5 text-muted-foreground">
@@ -48,19 +48,19 @@ export default function RethPayloadBuilderLocator({
             <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">
               {TRACK_LABEL[node.track]}
             </span>
-            <span className="text-[11px] text-muted-foreground">현재 영역 · 후보 block 생성</span>
+            <span className="text-[11px] text-muted-foreground">현재 영역 · 후보 블록 조립</span>
           </div>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">{node.question}</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
-          <p className="text-[10px] font-bold text-muted-foreground">직속 부모 지도</p>
+          <p className="text-[10px] font-bold text-muted-foreground">관련 글</p>
           <Link to={node.parentHref} className="mt-1 block break-keep text-sm font-bold leading-6 hover:text-primary">
             {node.parentLabel} ↗
           </Link>
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-px bg-border p-px" aria-label="Reth Payload Builder 개념과 실무 경로">
+      <div className="mt-5 grid grid-cols-2 gap-px bg-border p-px" aria-label="Reth 블록 조립의 개념과 실무">
         {RETH_PAYLOAD_BUILDER_NODES.map((candidate, index) => {
           const active = candidate.id === current;
           return (
@@ -81,7 +81,7 @@ export default function RethPayloadBuilderLocator({
 
       {node.track === "practice" && node.anchors?.length ? (
         <div className="mt-4 border-t border-border pt-4">
-          <p className="text-[10px] font-bold text-muted-foreground">이 실무 글이 출발하는 개념 앵커</p>
+          <p className="text-[10px] font-bold text-muted-foreground">먼저 확인할 개념</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs">
             {node.anchors.map((anchor) => (
               <Link key={anchor.href} to={anchor.href} className="hover:text-primary">{anchor.label} ↗</Link>
@@ -112,11 +112,11 @@ export function RethPayloadBuilderMapReturn({
   const node = getRethPayloadBuilderNode(current);
   return (
     <aside id="return-map" className="not-prose scroll-mt-20 border-y border-border py-5">
-      <p className="text-[10px] font-bold text-primary">부모 지도에 반환</p>
+      <p className="text-[10px] font-bold text-primary">블록 조립을 마치며</p>
       <p className="mt-2 max-w-3xl break-keep text-sm leading-6">
         {node.track === "concept"
-          ? "Payload Builder는 forkchoice 요청을 곧바로 canonical block으로 쓰지 않습니다. Parent와 attributes로 job을 만들고, 현재 txpool을 반복해서 실행한 임시 후보 가운데 가장 나은 결과를 payloadId로 조회하게 합니다."
-          : "운영 변경은 평균 build 시간만 비교해서 결정하지 않습니다. 같은 parent·attributes·거래와 장애 일정을 재생해 payload·receipt·실패 결과와 rollback을 먼저 대조한 뒤 채택 여부를 결정합니다."}
+          ? "Reth는 부모와 속성이 같은 작업에서 현재 대기열을 여러 번 읽어 후보를 개선한다. 합의 클라이언트는 번호로 후보를 조회한다. 후보를 만들었다고 기준 체인에 바로 들어가지는 않는다."
+          : "같은 부모와 속성, 거래, 장애 일정을 놓고 후보와 영수증, 실패와 복구 결과부터 대조한다. 평균 조립 시간은 이 검사를 마친 뒤 비교한다."}
       </p>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
         <Link to="/cs/blockchain/reth#overview" className="font-bold hover:text-primary">Reth 전체 구조로 돌아가기 ↗</Link>

@@ -18,34 +18,34 @@ export interface RethNetworkNode {
 export const RETH_NETWORK_NODES: readonly RethNetworkNode[] = [
   {
     id: "reth-net",
-    shortTitle: "피어 세션",
+    shortTitle: "이웃 노드 연결",
     question:
-      "Reth는 발견한 주소를 어떤 검사 뒤에 거래와 블록을 주고받는 피어로 바꿉니까?",
+      "주소를 찾은 뒤 언제부터 거래와 블록을 주고받을 수 있을까?",
     track: "concept",
     href: "/cs/blockchain/reth-net#overview",
-    parentLabel: "이더리움 노드 · 실행 P2P",
+    parentLabel: "이더리움 노드 · 실행 노드끼리 통신하는 곳",
     parentHref: "/cs/blockchain/node-architecture#deeper",
     curriculumPrevious: {
       href: "/cs/blockchain/reth-payload-builder-validation#return-map",
-      label: "Payload Builder 변경 검증",
+      label: "블록 조립기 변경 검증",
     },
     curriculumNext: {
       href: "/cs/blockchain/reth-net-validation#overview",
-      label: "피어 세션 변경 검증",
+      label: "이웃 노드 연결 변경 검증",
     },
   },
   {
     id: "reth-net-validation",
-    shortTitle: "변경 검증",
+    shortTitle: "연결 변경 검증",
     question:
-      "Reth 네트워크 구현이나 설정을 바꿀 때 세션 회귀와 복구 실패를 어떻게 찾습니까?",
+      "두 판에서 연결과 종료 결과가 같고 복구도 가능한지 어떻게 판단할까?",
     track: "practice",
     href: "/cs/blockchain/reth-net-validation#overview",
-    parentLabel: "Reth 피어 세션 · 연결 계약",
+    parentLabel: "이웃 노드 연결",
     parentHref: "/cs/blockchain/reth-net#return-map",
     curriculumPrevious: {
       href: "/cs/blockchain/reth-net#return-map",
-      label: "Reth 피어 세션",
+      label: "이웃 노드 연결",
     },
     curriculumNext: {
       href: "/cs/blockchain/reth-sync#overview",
@@ -54,27 +54,27 @@ export const RETH_NETWORK_NODES: readonly RethNetworkNode[] = [
     anchors: [
       {
         href: "/cs/blockchain/reth-net#discovery",
-        label: "후보 주소와 연결 권한 분리",
+        label: "서명한 주소 기록으로도 지금 연결할 수 있는지는 모른다",
       },
       {
         href: "/cs/blockchain/reth-net#identity",
-        label: "ECIES identity와 Hello ID 결속",
+        label: "연결할 때 확인한 공개 키와 Hello의 ID를 대조한다",
       },
       {
         href: "/cs/blockchain/reth-net#capability",
-        label: "공통 capability 선택",
+        label: "양쪽이 지원하는 최고 버전은 왜 eth/67일까?",
       },
       {
         href: "/cs/blockchain/reth-net#status",
-        label: "ETH Status 호환성 검사",
+        label: "Status에서 네 가지를 대조해 체인 설정을 확인한다",
       },
       {
         href: "/cs/blockchain/reth-net#data-path",
-        label: "활성 세션과 자료 교환",
+        label: "필요한 거래만 요청하고 대기열의 크기를 제한한다",
       },
       {
         href: "/cs/blockchain/reth-net#failure-boundaries",
-        label: "실패와 slot 정리",
+        label: "연결이 끝난 이유와 돌려줄 자원을 구분한다",
       },
     ],
   },

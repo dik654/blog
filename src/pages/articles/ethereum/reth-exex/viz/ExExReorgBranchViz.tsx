@@ -9,22 +9,22 @@ const SCENES = [
   {
     label: "두 갈래",
     summary: "공통 조상 102",
-    note: "102 다음에서 chain이 두 갈래로 나뉩니다. 위 줄의 103·104·105와 아래 줄의 103′·104′·105′는 높이 번호가 같지만 서로 다른 block이고, 이제 아래 줄이 canonical입니다.",
+    note: "102 다음에 체인이 두 갈래로 나뉜다. 위의 103·104·105와 아래의 103′·104′·105′는 각각 번호는 같아도 서로 다른 블록이다. 이제 아래쪽이 기준 체인이다.",
   },
   {
     label: "시작 위치",
-    summary: "A = old 105 · B = 102",
-    note: "A는 old branch의 105까지 파생 인덱스에 반영했고, B는 102에 머물러 있습니다. A가 높이 105만 저장했다면 위 줄의 105인지 아래 줄의 105′인지 가릴 수 없으므로 위치를 (block number, block hash)로 저장합니다.",
+    summary: "A는 이전 105 · B는 102",
+    note: "A는 이전 105까지 검색 색인을 만들었고 B는 102에 머물러 있다. 105와 105′를 구분하려면 번호와 해시를 함께 저장해야 한다.",
   },
   {
     label: "A 되돌림",
-    summary: "105 → 104 → 103 취소 · head 102",
-    note: "A는 old 103~105에서 만든 행을 tip에서 공통 조상 쪽으로, 105→104→103 순서로 지웁니다. 그러면 A의 위치는 B와 같은 공통 조상 102가 됩니다.",
+    summary: "105 → 104 → 103 취소 · 위치 102",
+    note: "A는 이전 103~105에서 만든 행을 105→104→103 순서로 지운다. 그러면 A와 B의 위치가 공통 조상 102로 같아진다.",
   },
   {
-    label: "새 branch 적용",
-    summary: "A: 103′ → 105′ · B: 103′부터",
-    note: "A는 공통 조상 다음 block부터 103′→104′→105′ 순서로 새 행을 씁니다. B는 지울 행이 없으므로 102 다음인 103′부터 새 branch를 이어서 처리하면 됩니다.",
+    label: "새 갈래 반영",
+    summary: "A는 103′ → 105′ · B는 103′부터",
+    note: "A가 103′→104′→105′ 순서로 새 행을 쓴다. B는 지울 행이 없어서 102 다음인 103′부터 그대로 이어 가면 된다.",
   },
 ] as const;
 
@@ -66,11 +66,11 @@ const B_COLOR = "#0f766e";
 export default function ExExReorgBranchViz() {
   return (
     <SceneShell
-      eyebrow="Reorg 모양"
-      title="높이 105가 두 branch에 하나씩 있습니다"
-      description="위 줄은 이전 canonical, 아래 줄은 새 canonical입니다. A·B 표시는 두 extension이 저장한 처리 위치입니다."
-      note="block 이름은 본문 사례의 설명용 식별자입니다."
-      ariaLabel="공통 조상 102에서 갈라진 old와 new branch 위에서 Extension A와 B의 위치가 바뀌는 네 장면"
+      eyebrow="갈래 교체"
+      title="같은 높이 105에 두 블록이 있다"
+      description="위는 이전 갈래고 아래는 새 갈래다. A와 B는 각 확장 기능이 저장한 처리 위치다."
+      note="블록 이름은 두 갈래를 구분하려고 붙인 예시다."
+      ariaLabel="공통 조상 102에서 나뉜 이전 갈래와 새 갈래 위에서 확장 기능 A와 B의 위치가 바뀌는 네 장면"
       scenes={SCENES}
       render={(active) => {
         const rolledBack = active >= 2;
@@ -78,8 +78,8 @@ export default function ExExReorgBranchViz() {
         const aAtRoot = active === 2;
         return (
           <svg viewBox="0 0 400 220" className="block h-auto w-full text-foreground" role="img" aria-label={SCENES[active].summary}>
-            <text x={XS[0] - W / 2} y={18} fontSize={13} fill={OLD}>이전 canonical (old)</text>
-            <text x={XS[0] - W / 2} y={212} fontSize={13} fill={NEW}>새 canonical (new)</text>
+            <text x={XS[0] - W / 2} y={18} fontSize={13} fill={OLD}>이전 갈래</text>
+            <text x={XS[0] - W / 2} y={212} fontSize={13} fill={NEW}>새 갈래</text>
 
             {/* 공통 조상에서 두 줄로 갈라지는 선 */}
             <path d={`M ${ROOT.x + W / 2} ${ROOT.y} C 92 ${ROOT.y}, 88 ${OLD_Y}, ${XS[0] - W / 2} ${OLD_Y}`} fill="none" stroke={OLD} strokeWidth={1} />
@@ -104,14 +104,14 @@ export default function ExExReorgBranchViz() {
               ? [XS[0], XS[2]].map((x) => <line key={x} x1={x} y1={OLD_Y + H / 2 + 4} x2={x} y2={NEW_Y - H / 2 - 4} stroke="#94a3b8" strokeWidth={1} strokeDasharray="2 3" />)
               : null}
             {active === 0 ? (
-              <text x={XS[1]} y={109} textAnchor="middle" fontSize={13} fill="#64748b">같은 높이 · 다른 block</text>
+              <text x={XS[1]} y={109} textAnchor="middle" fontSize={13} fill="#64748b">같은 높이 · 다른 블록</text>
             ) : null}
 
             {rolledBack ? (
-              <text x={XS[1]} y={OLD_Y + 34} textAnchor="middle" fontSize={13} fill={REMOVED}>A가 만든 행 삭제 · 105→104→103</text>
+              <text x={XS[1]} y={OLD_Y + 34} textAnchor="middle" fontSize={13} fill={REMOVED}>A의 행 삭제 · 105→104→103</text>
             ) : null}
             {applied ? (
-              <text x={XS[1]} y={NEW_Y - 24} textAnchor="middle" fontSize={13} fill={NEW}>A가 새 행 기록 · 103′→104′→105′</text>
+              <text x={XS[1]} y={NEW_Y - 24} textAnchor="middle" fontSize={13} fill={NEW}>A의 새 행 · 103′→104′→105′</text>
             ) : null}
 
             {active >= 1 ? (
@@ -126,7 +126,7 @@ export default function ExExReorgBranchViz() {
               <path d={`M ${ROOT.x} ${ROOT.y + H / 2} L ${ROOT.x} ${NEW_Y} L ${XS[0] - W / 2 - 6} ${NEW_Y}`} fill="none" stroke={B_COLOR} strokeWidth={1.25} strokeDasharray="4 3" markerEnd="url(#exex-branch-arrow)" />
             ) : null}
             {applied ? (
-              <text x={ROOT.x - 4} y={NEW_Y + 26} fontSize={12} fill={B_COLOR}>B 다음 처리</text>
+              <text x={ROOT.x - 4} y={NEW_Y + 26} fontSize={12} fill={B_COLOR}>B의 다음 위치</text>
             ) : null}
             <defs>
               <marker id="exex-branch-arrow" viewBox="0 0 8 8" refX={7} refY={4} markerWidth={7} markerHeight={7} orient="auto">

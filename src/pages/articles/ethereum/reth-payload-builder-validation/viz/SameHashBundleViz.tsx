@@ -8,9 +8,9 @@ import PayloadSceneShell from "../../reth-payload-builder/viz/PayloadSceneShell"
 type Cell = { base: string; cand: string };
 
 const ROWS: readonly { key: string; title: string }[] = [
-  { key: "hash", title: "payload hash" },
-  { key: "outcome", title: "attempt outcome" },
-  { key: "error", title: "typed error" },
+  { key: "hash", title: "후보 해시" },
+  { key: "outcome", title: "시도 결과" },
+  { key: "error", title: "오류 종류" },
   { key: "source", title: "반환된 후보" },
 ];
 
@@ -18,35 +18,35 @@ const NORMAL: Record<string, Cell> = {
   hash: { base: "0xa1… (가정)", cand: "0xa1… (가정)" },
   outcome: { base: "Better", cand: "Better" },
   error: { base: "없음", cand: "없음" },
-  source: { base: "이번 build", cand: "이번 build" },
+  source: { base: "이번 조립", cand: "이번 조립" },
 };
 
 const FAILED: Record<string, Cell> = {
   hash: { base: "0xa1… (가정)", cand: "0xa1… (가정)" },
-  outcome: { base: "Better", cand: "Attempt error" },
+  outcome: { base: "Better", cand: "시도 오류" },
   error: { base: "없음", cand: "기록됨" },
-  source: { base: "이번 build", cand: "이전 best" },
+  source: { base: "이번 조립", cand: "이전 후보" },
 };
 
 const SCENES = [
   {
     label: "정상 경로",
     summary: "네 칸 모두 같음",
-    note: "정상 경로에서는 두 구현의 payload hash도, 시도 결과도, 오류도 같습니다. 이 묶음 전체를 기준선으로 저장해 둡니다.",
+    note: "정상 경로에서는 두 판에서 받은 후보의 해시도, 조립 결과도 같다. 오류도 없다. 이 묶음 전체를 비교 기준으로 남긴다.",
     data: NORMAL,
     visible: 4,
   },
   {
-    label: "Hash만 비교",
+    label: "해시만 비교",
     summary: "같음 → 실패를 놓침",
-    note: "Candidate의 이번 build가 실패했는데, job이 우연히 이전 best를 반환해 payload hash가 기준선과 같아졌다고 가정합니다. Hash 한 칸만 저장했다면 두 구현이 같다고 판정합니다.",
+    note: "변경판에서 조립을 시도하다 오류가 났다. 전에 보관한 후보를 내줬는데 마침 기준판과 해시가 같다고 하자. 해시만 보면 둘을 같다고 판단하게 된다.",
     data: FAILED,
     visible: 1,
   },
   {
     label: "묶음으로 비교",
-    summary: "attempt outcome에서 첫 차이",
-    note: "Attempt outcome, typed error와 어떤 후보가 반환됐는지를 함께 저장했다면 hash가 같아도 차이가 드러납니다. 이 때문에 결과를 bytes 하나가 아니라 상태 묶음으로 남깁니다.",
+    summary: "시도 결과에서 처음 차이가 난다",
+    note: "시도 결과와 오류 종류, 어느 후보를 내줬는지까지 기록한다. 해시가 같더라도 그 아래 줄에서 이번 조립에 실패했다는 사실을 알 수 있다.",
     data: FAILED,
     visible: 4,
   },
@@ -55,10 +55,10 @@ const SCENES = [
 export default function SameHashBundleViz() {
   return (
     <PayloadSceneShell
-      eyebrow="기준선 저장 · 같은 fixture"
-      title="Payload hash가 같아도 build는 실패했을 수 있습니다"
-      description="한 줄이 저장하는 값 하나입니다. 왼쪽은 base, 오른쪽은 candidate이며, 빨간 칸은 두 값이 다른 곳입니다. 흐린 줄은 저장하지 않아 비교할 수 없는 값입니다."
-      ariaLabel="payload hash만 저장할 때와 상태 묶음을 저장할 때 candidate의 실패가 보이는지 비교"
+      eyebrow="같은 입력에서 비교 기준을 만들 때"
+      title="후보의 해시가 같아도 조립에 실패했을 수 있다"
+      description="왼쪽은 기준판, 오른쪽은 변경판이다. 한 줄에 한 항목을 보여 준다. 빨간 칸은 값이 다른 곳이다. 흐린 줄은 저장하지 않아 비교할 수 없는 값이다."
+      ariaLabel="해시만 저장할 때와 결과 전체를 저장할 때 조립 실패가 어떻게 보이는지 비교"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -84,7 +84,7 @@ export default function SameHashBundleViz() {
               })}
             </div>
             <div className={`mt-3 rounded-md border px-3 py-2 text-center text-xs font-bold ${verdict ? "border-red-600 text-red-700 dark:text-red-400" : active === 1 ? "border-dashed border-amber-600 text-amber-700 dark:text-amber-400" : "border-primary text-primary"}`}>
-              {verdict ? "판정: 차이 있음 → 첫 차이를 기록" : active === 1 ? "판정: 같음 (실제로는 candidate의 build가 실패)" : "판정: 같음"}
+              {verdict ? "차이 발견 → 첫 차이 기록" : active === 1 ? "같다고 오판 (변경판 조립 실패)" : "일치"}
             </div>
           </div>
         );

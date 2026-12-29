@@ -5,10 +5,10 @@ const dir = (name: string, children: FileNode[]): FileNode => ({ name, type: "di
 
 export const rethSyncV281Tree: FileNode = dir("reth-v2.8.1", [
   dir("engine/tree", [
-    file("Head 누락과 경로 선택", "crates/engine/tree/src/tree/mod.rs", "engine-path"),
-    file("Backfill 단독 writer", "crates/engine/tree/src/backfill.rs + tree/mod.rs", "backfill-control"),
+    file("끝 블록 누락과 경로 선택", "crates/engine/tree/src/tree/mod.rs", "engine-path"),
+    file("과거 구간의 단독 기록", "crates/engine/tree/src/backfill.rs + tree/mod.rs", "backfill-control"),
   ]),
   dir("stages/api", [
-    file("Pipeline 실행과 unwind", "crates/stages/api/src/pipeline/mod.rs", "pipeline"),
+    file("단계별 실행과 되돌림", "crates/stages/api/src/pipeline/mod.rs", "pipeline"),
   ]),
 ]);

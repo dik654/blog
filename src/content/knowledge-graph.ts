@@ -10308,7 +10308,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth public·Engine listener boundary",
     definition:
-      "Public HTTP·WS transport module과 JWT 인증 Engine module을 별도 server config로 만들고, JSON-RPC 봉투보다 호출자·method 권한을 먼저 나누는 경계입니다.",
+      "공개 HTTP와 웹소켓의 모듈, JWT를 확인하는 엔진 모듈을 다른 서버로 구성한다. JSON-RPC의 형식이 같아도 호출자와 메서드별 권한은 다르다.",
     canonicalHref: "/cs/blockchain/reth-rpc#public-boundary",
   },
   "reth-rpc-public-state-read": {
@@ -10317,7 +10317,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth public RPC state view read",
     definition:
-      "Eth method handler가 BlockId에 맞는 StateProviderBox 하나를 골라 canonical·pending·historical state를 읽고 JSON-RPC result로 돌려주는 경로입니다.",
+      "Eth 메서드가 BlockId로 StateProviderBox 하나를 고른다. 기준 시점이나 대기 중인 상태, 과거 상태에서 읽은 값을 JSON-RPC 결과에 담는다.",
     canonicalHref: "/cs/blockchain/reth-rpc#public-read",
   },
   "reth-rpc-auth-before-dispatch": {
@@ -10326,7 +10326,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth Engine JWT before dispatch",
     definition:
-      "Auth HTTP layer가 raw request의 JWT를 검사하고 통과한 요청만 Engine JSON-RPC parser와 method handler로 전달하는 순서입니다.",
+      "HTTP에서 JWT를 먼저 검사한다. 인증을 마친 엔진 요청만 JSON-RPC 형식으로 해석하고 메서드를 찾는다.",
     canonicalHref: "/cs/blockchain/reth-rpc#engine-boundary",
   },
   "reth-rpc-new-payload-status": {
@@ -10335,7 +10335,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth newPayload validation status",
     definition:
-      "Version-specific fields를 검사한 candidate를 consensus engine에 전달하고 VALID·INVALID·SYNCING으로 실행 판정만 돌려주는 Engine API 경계입니다.",
+      "버전별 필드를 확인한 뒤 후보를 합의 엔진에 넘긴다. VALID와 INVALID, SYNCING은 실행 결과의 판정을 알려 준다.",
     canonicalHref: "/cs/blockchain/reth-rpc#engine-request",
   },
   "reth-rpc-forkchoice-canonical-handoff": {
@@ -10344,7 +10344,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth forkchoice to public latest handoff",
     definition:
-      "newPayload의 실행 판정과 forkchoiceUpdated의 chain 선택을 분리하고, canonical view가 바뀐 뒤 public latest 조회가 새 상태를 읽게 하는 연결입니다.",
+      "newPayload의 실행 판정과 forkchoiceUpdated의 체인 선택을 구분한다. 기준 체인이 바뀌어야 공개 조회의 latest가 새 상태를 가리킨다.",
     canonicalHref: "/cs/blockchain/reth-rpc#canonical-handoff",
   },
   "reth-rpc-failure-locality": {
@@ -10353,7 +10353,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth RPC boundary-local failure",
     definition:
-      "JWT·module dispatch·fork-version validation 실패를 발생한 경계에서 멈추고 서로 다른 오류 증거로 남기는 동작입니다.",
+      "JWT와 모듈, 포크 버전 검사에서 거절한 이유와 위치를 각각 남긴다.",
     canonicalHref: "/cs/blockchain/reth-rpc#failure-boundary",
   },
   "reth-exex-notification-transition": {
@@ -10362,7 +10362,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth ExEx canonical notification transition",
     definition:
-      "Commit·revert·reorg notification의 old/new branch identity와 order를 보존해 derived state가 canonical chain과 같은 rollback→apply 전이를 수행하게 하는 계약입니다.",
+      "블록 추가와 취소, 갈래 교체 알림은 이전 구간과 새 구간을 구분한다. 확장 기능은 이전 구간을 되돌린 뒤 새 구간을 써서 기준 체인의 변화를 반영한다.",
     canonicalHref: "/cs/blockchain/reth-exex#notification",
   },
   "reth-exex-atomic-checkpoint": {
@@ -10371,7 +10371,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth ExEx derived-state atomic checkpoint",
     definition:
-      "한 notification의 derived DB writes와 processed block hash/height를 같은 local transaction에 commit한 뒤에만 finished signal을 보내는 방법입니다.",
+      "한 알림으로 바꾼 행과 마지막 블록의 번호와 해시를 같은 트랜잭션으로 저장한다. 그 이전 블록도 더 필요 없으면 완료 신호를 보낸다.",
     canonicalHref: "/cs/blockchain/reth-exex#durable-apply",
   },
   "reth-exex-manager-delivery-boundary": {
@@ -10380,7 +10380,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth ExEx manager delivery boundary",
     definition:
-      "Manager가 capacity-1 ExEx channel에 notification을 넣어 node-level delivered가 된 시점과 extension이 파생 DB·ExExHead를 durable하게 확정한 시점을 분리하는 경계입니다.",
+      "Reth는 관리자가 한 칸짜리 채널에 알림을 넣으면 전달을 마쳤다고 본다. 확장 기능이 파생 자료와 ExExHead를 함께 저장하는 일은 더 늦게 끝날 수 있다.",
     canonicalHref: "/cs/blockchain/reth-exex#manager-delivery",
   },
   "reth-exex-finished-pruning-boundary": {
@@ -10389,7 +10389,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth ExEx finished-height·pruning boundary",
     definition:
-      "모든 extension의 canonical FinishedHeight와 consensus finalized header 가운데 가장 낮은 위치까지만 WAL을 정리해 느린 consumer의 복구 근거를 보존하는 경계입니다.",
+      "각 확장 기능이 보고한 해시가 기준 체인에 있으면 완료 높이와 합의 측의 확정 높이 중 가장 작은 번호까지만 WAL을 정리한다. 느린 확장 기능이 복구할 기록을 보존하기 위해서다.",
     canonicalHref: "/cs/blockchain/reth-exex#retention",
   },
   "reth-exex-bounded-backpressure": {
@@ -10398,7 +10398,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth ExEx bounded-consumer backpressure",
     definition:
-      "느린 extension의 capacity-1 channel에서 시작한 정체가 manager bounded buffer의 capacity 0과 upstream wait로 전파되는 흐름 제어 계약입니다.",
+      "느린 확장 기능의 한 칸짜리 채널이 차면 다음 알림이 공용 버퍼에 남는다. 버퍼의 남은 용량이 0이 되면 보내는 쪽도 기다린다.",
     canonicalHref: "/cs/blockchain/reth-exex#backpressure",
   },
   "reth-exex-restart-catchup": {
@@ -10407,7 +10407,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth ExEx persisted-head catch-up",
     definition:
-      "저장한 ExExHead의 canonicality를 확인하고 필요한 inverse notification과 DB backfill을 먼저 전달한 뒤, 그동안 보관한 live notification을 이어 붙이는 재시작 경로입니다.",
+      "저장한 ExExHead가 기준 체인에 있는지 확인한다. 필요하면 이전 변경을 되돌릴 알림과 노드에서 읽은 누락 구간부터 보낸다. 그사이에 보관한 실시간 알림을 이어서 전달한다.",
     canonicalHref: "/cs/blockchain/reth-exex#restart",
   },
   "mev-role-trust-boundary": {
@@ -12688,7 +12688,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth peer candidate · active separation",
     definition:
-      "Discovery endpoint, pending transport, authenticated RLPx session과 ETH-compatible active peer를 별도 state·권한·slot으로 유지해 주소 발견을 신뢰나 protocol readiness로 확대하지 않는 lifecycle입니다.",
+      "발견한 주소와 연결 준비 중인 상대, 인증한 RLPx 연결과 호환되는 ETH 세션을 구분한다. 단계마다 쓸 수 있는 자리와 주고받을 자료가 다르다.",
     canonicalHref: "/cs/blockchain/reth-net#discovery",
   },
   "reth-discovery-record-freshness": {
@@ -12697,7 +12697,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth discovery input · dial candidate boundary",
     definition:
-      "Bootnode·DNS·discovery가 준 node ID와 endpoint를 접속 후보로만 등록하고 reachability·identity·protocol·chain 호환성은 뒤의 session gate에서 따로 확인하는 입력 경계입니다.",
+      "처음 연결할 노드 목록이나 DNS, 탐색으로 얻은 ID와 주소를 접속 후보로 등록한다. 접속 가능 여부와 ID, 규격과 체인은 그 뒤에 살핀다.",
     canonicalHref: "/cs/blockchain/reth-net#discovery",
   },
   "reth-rlpx-capability-negotiation": {
@@ -12706,7 +12706,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth RLPx capability negotiation",
     definition:
-      "RLPx가 peer identity·encrypted frame을 확정한 뒤 양쪽 Hello의 protocol name·version 교집합에서 사용할 subprotocol schema를 선택하는 session 단계입니다.",
+      "RLPx에서 상대를 확인하고 암호화한 통신을 시작한다. 양쪽 Hello에서 이름과 버전이 같은 하위 규격으로 메시지 형식을 정한다.",
     canonicalHref: "/cs/blockchain/reth-net#capability",
   },
   "reth-eth-status-compatibility-gate": {
@@ -12715,7 +12715,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth ETH Status compatibility gate",
     definition:
-      "협상한 ETH version의 Status에 담긴 genesis·version·chain·Fork ID를 local 설정과 검증해 자료 메시지 권한을 열거나 연결을 끝내는 gate입니다.",
+      "선택한 버전의 Status에서 최초 블록과 버전, 체인과 Fork ID를 확인해 자료 교환을 시작할지 연결을 닫을지 정한다.",
     canonicalHref: "/cs/blockchain/reth-net#status",
   },
   "reth-eth-announcement-request-flow": {
@@ -12724,7 +12724,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth ETH announcement · request/response flow",
     definition:
-      "새 block·transaction의 존재를 bounded push로 알리고 receiver가 dedupe·policy 뒤 필요한 object만 correlated request/response로 가져오는 ETH data path입니다.",
+      "새 블록이나 거래를 알리는 양을 제한한다. 받은 쪽은 중복을 걸러 필요한 자료만 요청하고 어떤 요청의 응답인지 맞춰 본다.",
     canonicalHref: "/cs/blockchain/reth-net#data-path",
   },
   "reth-network-backpressure-budget": {
@@ -12733,7 +12733,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth network backpressure budget",
     definition:
-      "Per-peer·message-class별 inflight request, response bytes, queue capacity와 processing rate를 제한하고 saturation 때 pause·drop·disconnect를 구분해 unbounded memory와 starvation을 막는 자원 계약입니다.",
+      "이웃과 메시지 종류별로 요청 수와 응답 크기, 대기열과 처리량을 제한한다. 가득 차면 일시 정지와 폐기, 연결 종료를 구분해 메모리와 다른 요청의 처리 기회를 지킨다.",
     canonicalHref: "/cs/blockchain/reth-net#data-path",
   },
   "reth-session-failure-reputation": {
@@ -12742,7 +12742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth session failure · reputation mapping",
     definition:
-      "Timeout·capacity·identity mismatch·incompatible Status·malformed message와 local overload를 reason-coded close로 보존하고 slot cleanup·retry·peer score·ban을 서로 다른 policy로 적용하는 feedback 경로입니다.",
+      "대기 시간 초과와 자리 부족, ID 불일치와 호환되지 않는 Status, 잘못된 메시지와 이쪽의 과부하를 나눠 기록한다. 자리 정리와 재시도, 평가와 차단은 별도로 정한다.",
     canonicalHref: "/cs/blockchain/reth-net#failure-boundaries",
   },
   "reth-network-version-receipt": {
@@ -12751,7 +12751,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth network version receipt",
     definition:
-      "Reth semver·SHA·features, enabled discovery variants, negotiated RLPx/ETH capability, ChainSpec digest와 network config를 함께 고정해 release default와 실제 session을 구분하는 provenance입니다.",
+      "Reth 버전과 커밋 해시, 활성화한 기능과 노드 탐색 방식, 합의한 RLPx와 ETH 규격, 체인 설정 요약값과 통신 설정을 묶는다. 기본값과 실제 연결에서 쓴 값을 구분한다.",
     canonicalHref: "/cs/blockchain/reth-net-validation#environment",
   },
   "reth-network-release-gate": {
@@ -12760,7 +12760,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth network adversarial release gate",
     definition:
-      "동일 signed records·DNS·clock·seed·fault schedule에서 stale record·bad identity·wrong chain·flood·channel saturation·restart를 주입하고 session state·cleanup·accepted message parity를 먼저 비교하는 채택 계약입니다.",
+      "같은 서명 기록과 DNS, 시계와 난수 초깃값, 장애 일정을 쓴다. 오래된 기록과 맞지 않는 ID, 다른 체인, 알림이 몰리거나 통로가 가득 찬 경우와 재시작에서 세션 상태와 정리, 받아들인 메시지를 먼저 대조한다.",
     canonicalHref: "/cs/blockchain/reth-net-validation#decision",
   },
   "eip4844-transaction-sidecar-boundary": {
@@ -12853,7 +12853,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth blob reorg · retention boundary",
     definition:
-      "Old canonical chain에는 있고 new chain에는 없는 Blob transaction body를 고른 뒤 transaction hash로 local sidecar를 찾아 다시 결합하는 경계입니다. Local miss는 이 reinsert 후보를 만들지 못하며 local Pool retention을 consensus availability와 구분합니다.",
+      "이전 갈래에만 있던 블롭 거래를 골라 해시로 보관한 사이드카를 찾는다. 못 찾으면 이 함수에서 재등록 후보를 만들 수 없다. 실행 노드의 보관과 합의 계층의 자료 제공은 구분한다.",
     canonicalHref: "/cs/blockchain/reth-blob-reorg-release#overview",
   },
   "reth-blob-reinsert-order": {
@@ -12862,7 +12862,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth blob reinsert ordering",
     definition:
-      "Reorg의 new canonical state와 mined transaction을 Pool에 먼저 반영한 뒤 old-chain body와 local sidecar를 결합한 후보를 external origin으로 재주입하고, 같은 높이의 tracker 기록을 new chain 내용으로 교체하는 순서입니다.",
+      "대기열에 새 갈래의 상태와 블록에 들어간 거래를 반영한다. 재구성한 후보를 외부 거래로 넣어 보고 추적기에서 같은 높이의 기록을 새 갈래에 맞춰 바꾼다.",
     canonicalHref: "/cs/blockchain/reth-blob-reorg-release#update-order",
   },
   "reth-payload-build-identity": {
@@ -12871,7 +12871,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth payload build identity",
     definition:
-      "Parent hash와 timestamp·prevRandao·fee recipient·fork별 attributes를 SHA-256에 넣어 앞 8 byte payloadId를 만들고 active build job을 구분하는 identity입니다. Txpool 내용과 candidate value는 ID 입력이 아닙니다.",
+      "부모 해시와 시각, prevRandao, 수수료 수취인, 포크별 속성으로 SHA-256을 계산한다. 결과의 앞 8바이트인 payloadId로 진행 중인 조립 작업을 찾는다. 거래 대기열과 후보 가치는 여기에 쓰지 않는다.",
     canonicalHref: "/cs/blockchain/reth-payload-builder#identity",
   },
   "reth-payload-job-lifecycle": {
@@ -12880,7 +12880,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth payload job lifecycle",
     definition:
-      "Parent·attributes·deadline을 가진 active job이 첫 build를 즉시 시작하고 interval마다 현재 txpool을 다시 읽어 Better·Aborted·Freeze 결과로 best payload를 갱신하는 상태 전이입니다.",
+      "부모와 속성, 마감이 정해진 작업에서 곧바로 후보를 조립한다. 주기마다 거래 대기열을 다시 읽고 Better와 Aborted, Freeze에 따라 후보를 바꾸거나 유지하거나 고정한다.",
     canonicalHref: "/cs/blockchain/reth-payload-builder#job",
   },
   "reth-payload-resource-selection": {
@@ -12889,7 +12889,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth dependency-aware payload selection",
     definition:
-      "Sender nonce dependency를 보존하면서 execution gas·blob gas·block-size 예산을 각각 검사하고 성공한 EVM outcome만 candidate overlay에 누적하는 선택 방법입니다.",
+      "보낸 사람별 거래 순번을 지키며 실행 가스와 블롭 가스, 블록 크기를 각각 확인한다. 유효하게 실행한 결과만 임시 상태에 더한다.",
     canonicalHref: "/cs/blockchain/reth-payload-builder#selection",
   },
   "reth-payload-candidate-overlay": {
@@ -12898,7 +12898,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth payload candidate overlay",
     definition:
-      "부분 실행의 state diff·receipt·gas·value를 canonical database와 분리해 보관하고 유효한 완성 candidate만 best payload로 공개하는 임시 state 경계입니다.",
+      "상태 변화와 영수증, 가스 사용량, 팁 합계를 기준 체인과 분리해 보관한다. 완성한 후보 가운데 유효하고 가장 나은 결과만 내놓는다.",
     canonicalHref: "/cs/blockchain/reth-payload-builder#candidate",
   },
   "reth-payload-engine-handoff": {
@@ -12907,7 +12907,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth Engine payload handoff",
     definition:
-      "forkchoiceUpdated가 만든 payloadId와 active job을 getPayload의 fork schema·unknown/expiry/restart 결과까지 연결하고 newPayload validity와 분리하는 handoff입니다.",
+      "forkchoiceUpdated로 받은 번호와 조립 작업을 getPayload에 연결한다. 포크에 따른 형식과 모르는 번호, 만료, 재시작을 구분한다. newPayload에서 유효성을 검증하는 절차는 별개다.",
     canonicalHref: "/cs/blockchain/reth-payload-builder#resolve",
   },
   "reth-payload-builder-release-gate": {
@@ -12916,7 +12916,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth payload builder release gate",
     definition:
-      "같은 parent/state/pool/attributes/deadline에서 invalid dependency·resource edge·timeout·restart·fork mismatch를 주입해 payload bytes·roots·receipts·terminal status parity 뒤 value와 latency를 비교하는 절차입니다.",
+      "부모와 상태, 대기열, 속성과 마감을 맞춘다. 거래 순번 문제와 자원 한도, 시간 초과, 재시작, 포크 불일치를 하나씩 시험한다. 후보의 바이트와 루트, 영수증, 최종 상태가 일치해야 가치와 지연을 비교한다.",
     canonicalHref: "/cs/blockchain/reth-payload-builder-validation#experiment",
   },
   "reth-sync-anchor-target-boundary": {
@@ -12925,7 +12925,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth sync anchor · target boundary",
     definition:
-      "로컬 canonical head와 CL이 요청한 head를 구분하고, 모르는 head에는 SYNCING과 자료 요청을 반환해 downloaded·executed·canonical·persisted 상태를 섞지 않는 동기화 입구입니다.",
+      "현재 기준 체인의 끝과 합의 측의 목표를 구분한다. 모르는 블록이면 SYNCING으로 답하고 자료를 요청한다. 수신과 실행, 기준 반영과 저장은 별도로 확인한다.",
     canonicalHref: "/cs/blockchain/reth-sync#missing-head",
   },
   "reth-sync-common-prefix-cursor": {
@@ -12934,7 +12934,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth common-prefix sync cursor",
     definition:
-      "같은 target에서 필수 stage checkpoint의 최소 연속 block만 전체 pipeline 진척으로 삼아 download 높이를 execution 완료 높이로 오인하지 않게 하는 공통 cursor입니다.",
+      "같은 목표를 따르는 필수 단계들이 연속해서 끝낸 마지막 높이 중 최솟값을 쓴다. 수신한 높이만 보고 실행을 마쳤다고 할 수 없다.",
     canonicalHref: "/cs/blockchain/reth-sync#full-sync",
   },
   "reth-sync-checkpoint-unwind-atomicity": {
@@ -12943,7 +12943,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth checkpoint · unwind atomicity",
     definition:
-      "Pipeline이 검증 실패를 ControlFlow::Unwind로 바꾸고 stage를 실행 순서의 반대로 되돌려, 이미 사라진 실행 상태를 trie·index가 가리키는 혼합 상태를 막는 경계입니다.",
+      "검증에 실패하면 ControlFlow::Unwind로 역순 정리를 시작한다. 트라이와 색인이 이미 지운 실행 상태를 가리키는 일을 막는다.",
     canonicalHref: "/cs/blockchain/reth-sync#unwind",
   },
   "reth-backfill-live-handoff-fence": {
@@ -12952,7 +12952,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth backfill · live handoff fence",
     definition:
-      "Backfill 동안 staged pipeline만 canonical state를 쓰고 live payload는 buffer에 둔 뒤, 완료 높이의 저장 head와 최신 target을 다시 확인해 engine tree로 writer 역할을 넘기는 전환입니다.",
+      "백필 중에는 파이프라인만 기준 상태를 쓰고 새 블록은 임시로 보관한다. 저장한 위치와 최신 목표를 확인하고 기록을 엔진 트리에 넘긴다.",
     canonicalHref: "/cs/blockchain/reth-sync#backfill-sync",
   },
   "reth-live-sync-exex-boundary": {
@@ -12961,7 +12961,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth live sync · ExEx consumer boundary",
     definition:
-      "Canonical commit·reorg·revert 결과를 ExEx notification으로 내보내되, external consumer의 처리 위치를 부모 block 다운로드·pipeline checkpoint·canonical writer 상태와 분리하는 경계입니다.",
+      "ExEx가 기준 체인의 추가와 재구성, 되돌림 알림을 받는다. 외부 처리 위치는 부모 수신과 파이프라인의 위치, 기준 체인의 기록과 별도로 관리한다.",
     canonicalHref: "/cs/blockchain/reth-sync#live-sync",
   },
   "helios-json-transport-decode": {
@@ -66952,21 +66952,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-peer-candidate-active-separation",
     relation: "produces",
     reason:
-      "Discovery 입력은 자료 권한이 없는 dial candidate를 만들고 session gate가 그 후보를 별도로 승격합니다.",
+      "노드 탐색은 접속 후보를 찾는다. 자료 교환을 허용할지는 연결 절차에서 따로 정한다.",
   },
   {
     from: "reth-peer-candidate-active-separation",
     to: "reth-rlpx-capability-negotiation",
     relation: "produces",
     reason:
-      "Transport가 열린 pending candidate가 RLPx identity와 capability 협상 단계로 이동합니다.",
+      "TCP로 연결한 뒤 RLPx에서 상대를 확인하고 지원 규격을 맞춘다.",
   },
   {
     from: "reth-rlpx-capability-negotiation",
     to: "reth-eth-status-compatibility-gate",
     relation: "produces",
     reason:
-      "공통 ETH schema를 선택해야 해당 version의 Status를 decode·검증할 수 있습니다.",
+      "공통 ETH 버전을 골라야 그 형식으로 Status를 읽고 확인할 수 있다.",
   },
   {
     from: "reth-fork-id-compatibility-filter",
@@ -66980,28 +66980,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-eth-announcement-request-flow",
     relation: "produces",
     reason:
-      "Compatible active session만 block·transaction announcement와 request/response 권한을 얻습니다.",
+      "호환성을 확인하고 활성화한 세션에서만 블록과 거래의 알림, 요청과 응답을 주고받는다.",
   },
   {
     from: "reth-network-backpressure-budget",
     to: "reth-eth-announcement-request-flow",
     relation: "constrains",
     reason:
-      "Announcement·inflight request·response byte와 queue를 bounded resource 안에서 처리합니다.",
+      "알림과 진행 중인 요청, 응답 바이트와 대기열에 상한을 둔다.",
   },
   {
     from: "reth-network-backpressure-budget",
     to: "reth-session-failure-reputation",
     relation: "produces",
     reason:
-      "Local saturation과 remote protocol abuse를 다른 close reason으로 보존해 retry·score 정책을 분리합니다.",
+      "이쪽 처리 용량이 부족한 경우와 상대가 규칙을 어긴 경우를 구분해 종료 사유를 기록하고 재시도와 평가에 반영한다.",
   },
   {
     from: "reth-session-failure-reputation",
     to: "reth-discovery-record-freshness",
     relation: "evaluates",
     reason:
-      "실제 dial·handshake·message 종료 이유는 같은 endpoint의 다음 접속 시도를 판단하는 입력이 됩니다.",
+      "같은 주소로 다시 연결할지 판단할 때는 접속과 초기 확인, 메시지 처리 중 어디서 왜 종료했는지 살핀다.",
   },
   {
     from: "reth-version-snapshot-receipt",
@@ -67015,21 +67015,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-network-release-gate",
     relation: "constrains",
     reason:
-      "Release default와 실제 feature·protocol session을 구분해 base·candidate fixture를 고정합니다.",
+      "기본 설정과 실제 기능 및 연결 규격을 구분해 두 판에 적용할 시험 자료를 정한다.",
   },
   {
     from: "reth-peer-candidate-active-separation",
     to: "reth-network-release-gate",
     relation: "evaluates",
     reason:
-      "Adversarial discovery·handshake input에서 candidate·pending·active state parity와 cleanup을 검사합니다.",
+      "주소나 연결 정보가 잘못된 경우에도 후보와 준비 중인 연결, 활성 세션의 상태와 정리 결과가 기준과 같은지 확인한다.",
   },
   {
     from: "reth-network-backpressure-budget",
     to: "reth-network-release-gate",
     relation: "evaluates",
     reason:
-      "Flood와 channel saturation에서 bounded memory·fairness·reason-coded close가 보존되는지 검사합니다.",
+      "알림이 몰리거나 통로가 가득 차면 메모리 한도와 다른 요청의 처리 기회를 지키는지, 종료 사유가 남는지 확인한다.",
   },
   {
     from: "prysm-wire-validation-layers",
@@ -67885,14 +67885,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-blob-reinsert-order",
     relation: "prerequisite",
     reason:
-      "Old-chain body와 local sidecar를 결합한 후보가 있어야 new state 기준 재주입을 시도할 수 있습니다.",
+      "이전 갈래의 거래와 이 노드가 보관한 사이드카를 다시 묶어야 새 상태에서 재등록을 시도할 수 있다.",
   },
   {
     from: "engine-payload-build-id-lifecycle",
     to: "reth-payload-build-identity",
     relation: "prerequisite",
     reason:
-      "Engine의 opaque payloadId lifecycle을 Reth의 parent hash와 fork별 attributes 입력에 연결한다.",
+      "엔진이 발급한 조회 번호를 Reth가 부모 해시와 포크별 속성에 맞춰 어떻게 만들고 관리하는지 확인한다.",
   },
   {
     from: "reth-chainspec-consumer-parity",
@@ -67906,7 +67906,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-payload-job-lifecycle",
     relation: "produces",
     reason:
-      "고정한 parent·attributes identity가 deadline과 interval을 가진 active build job을 만듭니다.",
+      "부모와 속성을 정하고 마감과 조립 주기가 있는 작업을 만든다.",
   },
   {
     from: "reth-txpool-sender-head-ordering",
@@ -67926,34 +67926,34 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-payload-resource-selection",
     relation: "constrains",
     reason:
-      "같은 parent·attributes를 유지하면서 build 시도마다 현재 txpool iterator를 새로 얻습니다.",
+      "부모와 속성은 유지하면서 매번 현재 대기열을 새로 읽는다.",
   },
   {
     from: "reth-payload-resource-selection",
     to: "reth-payload-candidate-overlay",
     relation: "produces",
     reason:
-      "성공한 execution outcome과 receipt만 격리된 candidate overlay에 누적합니다.",
+      "유효하게 실행한 결과와 영수증만 후보의 임시 상태에 반영한다.",
   },
   {
     from: "reth-payload-candidate-overlay",
     to: "reth-payload-engine-handoff",
     relation: "produces",
-    reason: "유효한 best candidate만 payloadId로 getPayload에 공개합니다.",
+    reason: "getPayload가 번호에 맞춰 유효한 최선의 후보를 돌려준다.",
   },
   {
     from: "reth-payload-engine-handoff",
     to: "reth-payload-builder-release-gate",
     relation: "evaluates",
     reason:
-      "Unknown ID·expiry·restart·fork mismatch terminal outcome을 비교합니다.",
+      "모르는 번호와 만료, 재시작, 포크 불일치가 각각 어떤 결과를 내는지 비교한다.",
   },
   {
     from: "reth-payload-resource-selection",
     to: "reth-payload-builder-release-gate",
     relation: "evaluates",
     reason:
-      "Dependency와 gas/blob edge fixture에서 payload·receipt parity를 검사합니다.",
+      "앞선 거래가 필요한 사례와 가스 및 블롭 한도 근처의 입력에서 후보와 영수증이 일치하는지 대조한다.",
   },
   {
     from: "reth-historical-live-path-separation",
@@ -67967,42 +67967,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-sync-common-prefix-cursor",
     relation: "produces",
     reason:
-      "같은 chain identity의 stage checkpoint만 공통 완료 prefix 계산에 포함합니다.",
+      "같은 체인에서 처리한 단계의 위치만 공통 완료 구간을 구할 때 쓴다.",
   },
   {
     from: "reth-sync-checkpoint-unwind-atomicity",
     to: "reth-sync-common-prefix-cursor",
     relation: "constrains",
     reason:
-      "Output과 checkpoint가 원자적으로 commit된 stage 높이만 안전한 cursor가 됩니다.",
+      "단계별 결과와 완료 위치가 한 번에 저장된 높이에서 이어 갈 수 있다.",
   },
   {
     from: "reth-sync-common-prefix-cursor",
     to: "reth-backfill-live-handoff-fence",
     relation: "prerequisite",
     reason:
-      "검증된 contiguous cursor가 live overlap의 gap·duplicate 기준이 됩니다.",
+      "검증한 연속 구간의 끝을 기준으로 실시간 처리와 겹치거나 빠진 블록을 찾는다.",
   },
   {
     from: "engine-forkchoice-state-atomicity",
     to: "reth-backfill-live-handoff-fence",
     relation: "constrains",
     reason:
-      "Consensus head generation과 canonical pointer update를 handoff token에 고정한다.",
+      "인계할 때 합의 측의 목표가 어느 시점의 값인지와 기준 체인의 끝을 어디로 바꿨는지 묶어 확인한다.",
   },
   {
     from: "reth-backfill-live-handoff-fence",
     to: "reth-live-sync-exex-boundary",
     relation: "produces",
     reason:
-      "단일 live owner가 확정한 commit·reorg만 extension consumer에 알립니다.",
+      "실시간 처리를 담당하는 한 곳에서 기준 체인의 추가와 재구성을 반영한 뒤에만 확장 기능에 알린다.",
   },
   {
     from: "reth-rpc-two-listener-boundary",
     to: "reth-rpc-public-state-read",
     relation: "produces",
     reason:
-      "Public transport의 Eth module이 getBalance를 StateProvider 읽기 경로로 전달합니다.",
+      "공개 서버의 Eth 모듈이 잔액 조회를 StateProvider에 맡긴다.",
   },
   {
     from: "reth-provider-state-selector",
@@ -68022,118 +68022,118 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "reth-rpc-two-listener-boundary",
     to: "reth-rpc-auth-before-dispatch",
     relation: "produces",
-    reason: "Engine 전용 listener가 JWT layer를 JSON-RPC dispatch 앞에 둡니다.",
+    reason: "엔진 전용 서버는 JSON-RPC 메서드를 찾기 전에 JWT를 검사한다.",
   },
   {
     from: "engine-auth-transport-boundary",
     to: "reth-rpc-auth-before-dispatch",
     relation: "prerequisite",
-    reason: "Engine 인증 규격이 독립 port와 JWT의 보장 범위를 정한다.",
+    reason: "엔진 인증 규격이 별도 포트와 JWT로 확인할 범위를 정한다.",
   },
   {
     from: "reth-rpc-auth-before-dispatch",
     to: "reth-rpc-new-payload-status",
     relation: "produces",
     reason:
-      "인증을 통과한 newPayload만 Engine method validation으로 진행합니다.",
+      "인증을 마친 newPayload만 엔진 메서드 검사로 넘긴다.",
   },
   {
     from: "engine-api-versioned-method-contract",
     to: "reth-rpc-new-payload-status",
     relation: "prerequisite",
     reason:
-      "활성 fork의 method version과 fields가 candidate admission을 제한한다.",
+      "현재 포크의 메서드 버전과 입력 조건이 맞아야 후보를 실행할 수 있다.",
   },
   {
     from: "reth-rpc-new-payload-status",
     to: "reth-rpc-forkchoice-canonical-handoff",
     relation: "prerequisite",
     reason:
-      "Candidate 실행 판정 뒤 별도 forkchoiceUpdated가 canonical head를 선택합니다.",
+      "후보의 실행 결과를 판단한 뒤 별도 forkchoiceUpdated에서 기준 체인의 끝을 선택한다.",
   },
   {
     from: "engine-forkchoice-state-atomicity",
     to: "reth-rpc-forkchoice-canonical-handoff",
     relation: "constrains",
     reason:
-      "Head·safe·finalized를 한 forkchoice state로 적용한 뒤 public latest view가 바뀐다.",
+      "끝 블록과 안전한 블록, 확정 블록의 해시를 함께 반영한 뒤 latest가 바뀐다.",
   },
   {
     from: "reth-rpc-forkchoice-canonical-handoff",
     to: "reth-rpc-public-state-read",
     relation: "produces",
     reason:
-      "Forkchoice가 canonical head를 바꾸면 후속 getBalance는 새 StateProvider view에서 변경된 잔액을 읽습니다.",
+      "체인 선택으로 끝 블록이 바뀌면 후속 조회는 새 시점의 상태에서 바뀐 잔액을 읽는다.",
   },
   {
     from: "reth-rpc-two-listener-boundary",
     to: "reth-rpc-failure-locality",
     relation: "constrains",
     reason:
-      "Public method 부재와 Engine JWT 실패가 다른 dispatch 경계에서 끝납니다.",
+      "등록되지 않은 공개 메서드와 엔진 JWT 실패는 서로 다른 곳에서 거절한다.",
   },
   {
     from: "reth-rpc-new-payload-status",
     to: "reth-rpc-failure-locality",
     relation: "constrains",
     reason:
-      "Version·field validation 오류는 candidate 실행 전에 별도 증거로 반환됩니다.",
+      "버전과 입력 필드가 다르면 후보를 실행하기 전에 별도 오류를 돌려준다.",
   },
   {
     from: "reth-live-sync-exex-boundary",
     to: "reth-exex-notification-transition",
     relation: "prerequisite",
     reason:
-      "Live sync가 확정한 canonical commit·reorg만 extension transition 입력으로 사용합니다.",
+      "확장 기능은 실시간 동기화가 기준 체인에 반영한 추가와 재구성만 상태 변경에 쓴다.",
   },
   {
     from: "reth-exex-notification-transition",
     to: "reth-exex-manager-delivery-boundary",
     relation: "produces",
     reason:
-      "Manager가 old/new branch를 보존한 notification을 extension별 channel에 전달합니다.",
+      "관리자가 이전과 새 갈래가 담긴 알림을 각 확장 기능의 채널로 보낸다.",
   },
   {
     from: "reth-exex-manager-delivery-boundary",
     to: "reth-exex-atomic-checkpoint",
     relation: "constrains",
     reason:
-      "Channel send 이후에도 extension이 old rollback·new apply와 ExExHead를 durable하게 확정해야 합니다.",
+      "알림을 채널에 보낸 뒤에도 확장 기능은 이전 갈래를 되돌리고 새 갈래를 반영해 ExExHead와 함께 저장해야 한다.",
   },
   {
     from: "reth-exex-atomic-checkpoint",
     to: "reth-exex-finished-pruning-boundary",
     relation: "produces",
     reason:
-      "Durable checkpoint가 extension의 finished block identity를 증명합니다.",
+      "저장한 위치의 번호와 해시로 확장 기능이 처리를 마친 블록을 가려낸다.",
   },
   {
     from: "reth-exex-manager-delivery-boundary",
     to: "reth-exex-bounded-backpressure",
     relation: "constrains",
     reason:
-      "Extension별 capacity-1 channel이 느린 consumer의 정체를 manager buffer에 전달합니다.",
+      "확장 기능의 한 칸짜리 채널이 차면 관리자의 공용 버퍼에도 알림이 쌓인다.",
   },
   {
     from: "reth-exex-finished-pruning-boundary",
     to: "reth-exex-restart-catchup",
     relation: "prerequisite",
     reason:
-      "가장 느린 canonical 완료 위치까지 WAL 근거를 남겨 persisted head의 inverse와 catch-up을 지원합니다.",
+      "가장 느린 완료 위치보다 앞서 WAL을 정리하지 않는다. 저장한 위치에서 필요한 만큼 되돌리고 누락 구간을 채울 수 있도록 기록을 남긴다.",
   },
   {
     from: "reth-exex-bounded-backpressure",
     to: "reth-exex-restart-catchup",
     relation: "constrains",
     reason:
-      "Backfill 중 channel을 비우고 이후 live notification을 pending queue에 보관해 upstream 정체를 줄입니다.",
+      "빠진 구간을 채우면서 채널을 계속 비운다. 뒤이어 처리할 실시간 알림은 대기열에 남겨 보내는 쪽이 기다릴 일을 줄인다.",
   },
   {
     from: "reth-payload-build-identity",
     to: "mev-local-external-payload-race",
     relation: "prerequisite",
     reason:
-      "Local fallback payload도 같은 slot·parent·attributes identity에 고정합니다.",
+      "이 노드가 마련하는 대체 후보도 같은 슬롯과 부모, 속성을 따라야 한다.",
   },
   {
     from: "mev-role-trust-boundary",

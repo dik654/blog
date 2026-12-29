@@ -18,35 +18,35 @@ const SCENES: readonly { label: string; summary: string; note: string; mode: Mod
   {
     label: "소비가 따라올 때",
     summary: "유입 2 = 소비 2 → 쌓이지 않음",
-    note: "상대가 받는 만큼만 보내면 outgoing queue에 남는 메시지가 없습니다. 이 그림의 틱당 개수는 모두 설명용 가정입니다.",
+    note: "상대가 받는 만큼만 보내면 대기열에 남는 메시지가 없다. 한 틱은 같은 길이로 나눈 시간 한 칸이다. 틱당 개수는 모두 예시다.",
     mode: "balanced",
     tick: MAX_TICK,
   },
   {
-    label: "느린 peer · 2틱 뒤",
+    label: "느린 이웃 · 2틱 뒤",
     summary: "틱마다 3 − 1 = 2개 → 4개",
-    note: "로컬은 틱마다 3개를 넣는데 느린 peer는 1개만 가져갑니다. 남는 2개가 틱마다 queue에 더해집니다.",
+    note: "한 틱에 메시지를 3개 넣고 이웃이 1개를 가져간다. 매번 2개가 더 남아 두 틱 뒤에는 4개가 쌓인다.",
     mode: "slow",
     tick: 2,
   },
   {
-    label: "느린 peer · 4틱 뒤",
+    label: "느린 이웃 · 4틱 뒤",
     summary: "2 × 4 = 8개 → 상한(가정)에 닿음",
-    note: "차이가 줄지 않으므로 queue는 같은 폭으로 계속 늘어납니다. 점선은 설정이 정하는 상한 자리이며, 8칸은 그림용 가정입니다.",
+    note: "차이가 줄지 않아 대기열이 같은 폭으로 늘어난다. 점선은 설정으로 정할 수 있는 상한이다. 여기서는 8칸이라고 가정한다.",
     mode: "slow",
     tick: 4,
   },
   {
     label: "제한이 없다면 · 6틱 뒤",
     summary: "2 × 6 = 12개 → 계속 증가",
-    note: "상한이 없으면 유입과 소비의 차이만큼 메모리가 계속 쌓입니다. 한 peer의 느림이 로컬 자원을 계속 붙잡습니다.",
+    note: "상한이 없으면 보내려는 양과 상대가 받는 양의 차이만큼 메시지를 더 보관해야 한다. 한 이웃 때문에 쓰는 메모리가 계속 늘어난다.",
     mode: "unbounded",
     tick: MAX_TICK,
   },
   {
     label: "상한 정책이 있을 때",
     summary: "8개에서 멈춤 · 넘치는 부분은 정책 처리",
-    note: "상한에 닿은 뒤 넘치는 메시지는 drop, timeout 또는 disconnect 같은 정책이 처리합니다. 어떤 정책을 어떤 숫자로 쓰는지는 release와 설정에 따릅니다.",
+    note: "상한을 넘으면 일부 메시지를 버리거나 대기 시간을 제한하거나 연결을 닫는다. 구체적인 방침과 숫자는 버전과 설정에 따라 다르다.",
     mode: "bounded",
     tick: MAX_TICK,
   },
@@ -78,10 +78,10 @@ const H = 236;
 export default function PeerQueuePressureViz() {
   return (
     <SceneShell
-      eyebrow="느린 peer와 queue"
-      title="받는 속도보다 빨리 보내면 차이만큼 계속 쌓입니다"
-      description="칸 하나가 queue에 남은 메시지 하나입니다. 틱은 같은 길이로 자른 시간 한 칸이고, 아래 선은 틱마다 남은 개수입니다. 틱당 개수와 상한 8칸은 모두 설명용 가정입니다."
-      ariaLabel="느린 peer의 outgoing queue가 틱마다 늘어나고 상한 정책이 이를 멈추는 과정"
+      eyebrow="이웃 노드에 보낼 메시지"
+      title="상대가 받는 양보다 많이 넣으면 대기열이 늘어난다"
+      description="한 칸이 남은 메시지 하나다. 아래 선은 같은 시간이 흐를 때마다 몇 개가 남았는지를 나타낸다. 틱당 개수와 상한 8칸은 가정이다."
+      ariaLabel="매 틱마다 메시지가 둘씩 쌓이다가 상한에 닿은 뒤 멈추는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -96,7 +96,7 @@ export default function PeerQueuePressureViz() {
         return (
           <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[460px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
             <text x={CELL_X0} y={22} fontSize={11} fontWeight={700} fill="#2563eb">{`들어옴 ${inRate}개/틱`}</text>
-            <text x={W - CELL_X0} y={22} fontSize={11} fontWeight={700} fill="#64748b" textAnchor="end">{`peer가 가져감 ${outRate}개/틱`}</text>
+            <text x={W - CELL_X0} y={22} fontSize={11} fontWeight={700} fill="#64748b" textAnchor="end">{`상대가 받음 ${outRate}개/틱`}</text>
             <text x={W / 2} y={22} fontSize={11} fill="#64748b" textAnchor="middle">{`${scene.tick}틱 · ${count}개`}</text>
             {Array.from({ length: CELLS }, (_, index) => {
               const filled = index < count;
@@ -126,7 +126,7 @@ export default function PeerQueuePressureViz() {
               <text x={cellX(CELLS - 1) + CELL_W} y={CELL_Y + CELL_H + 22} fontSize={10} fontWeight={700} fill="#dc2626" textAnchor="end">상한 초과</text>
             )}
             {scene.mode === "bounded" && (
-              <text x={cellX(CELLS - 1) + CELL_W} y={CELL_Y + CELL_H + 36} fontSize={10} fontWeight={700} fill="#b45309" textAnchor="end">넘치는 부분 → drop·timeout·disconnect</text>
+              <text x={cellX(CELLS - 1) + CELL_W} y={CELL_Y + CELL_H + 36} fontSize={10} fontWeight={700} fill="#b45309" textAnchor="end">넘치면 버리거나 대기를 끝내거나 연결을 닫음</text>
             )}
 
             <line x1={CH_LEFT} x2={CH_RIGHT} y1={CH_BOTTOM} y2={CH_BOTTOM} stroke="#94a3b8" strokeWidth={1} />

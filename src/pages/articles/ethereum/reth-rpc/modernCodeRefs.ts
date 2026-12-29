@@ -11,10 +11,10 @@ export const rethRpcCodeRefs: Record<string, CodeRef> = {
     code: rpcConfig,
     lang: "rust",
     highlight: [6, 42],
-    desc: "공개 HTTP·WS module 선택과 JWT 인증 Engine listener 설정은 같은 설정 객체에서 서로 다른 server config로 만들어집니다.",
+    desc: "공개 HTTP와 웹소켓의 모듈, JWT로 인증할 엔진의 설정을 별도로 만든다.",
     annotations: [
-      { lines: [7, 15], color: "sky", note: "--http가 켜진 transport에 공개 module 선택을 붙입니다." },
-      { lines: [31, 42], color: "amber", note: "Engine API는 auth 전용 주소와 JWT secret으로 별도 구성합니다." },
+      { lines: [7, 15], color: "sky", note: "--http로 HTTP를 켰을 때 사용할 모듈을 고른다." },
+      { lines: [31, 42], color: "amber", note: "엔진 API에는 인증용 주소와 JWT 비밀값을 따로 설정한다." },
     ],
   },
   "eth-balance": {
@@ -22,10 +22,10 @@ export const rethRpcCodeRefs: Record<string, CodeRef> = {
     code: ethBalance,
     lang: "rust",
     highlight: [7, 31],
-    desc: "eth_getBalance handler가 상태 읽기를 EthState helper에 넘기고, 선택한 block view에서 account balance를 읽습니다.",
+    desc: "eth_getBalance는 EthState에 잔액 읽기를 맡긴다. 먼저 블록 시점을 고르고 그때의 계정 상태를 읽는다.",
     annotations: [
-      { lines: [7, 12], color: "sky", note: "JSON-RPC method handler는 params를 받은 뒤 helper에 위임합니다." },
-      { lines: [19, 31], color: "emerald", note: "선택한 StateProvider에서 계정을 읽고 계정이 없으면 0을 반환합니다." },
+      { lines: [7, 12], color: "sky", note: "JSON-RPC 메서드는 입력값을 읽고 조회를 넘긴다." },
+      { lines: [19, 31], color: "emerald", note: "StateProvider로 계정을 읽는다. 계정이 없으면 잔액 0을 돌려준다." },
     ],
   },
   "state-view": {
@@ -33,10 +33,10 @@ export const rethRpcCodeRefs: Record<string, CodeRef> = {
     code: stateView,
     lang: "rust",
     highlight: [21, 42],
-    desc: "BlockId를 pending·latest·명시적 id 가운데 하나로 해석해 작업에 넘길 StateProviderBox를 정합니다.",
+    desc: "BlockId가 대기 상태와 최신 상태, 특정 블록 중 무엇인지 보고 StateProviderBox를 고른다.",
     annotations: [
-      { lines: [14, 19], color: "amber", note: "pending view를 만들 수 있는지 먼저 확인합니다." },
-      { lines: [22, 42], color: "emerald", note: "blocking I/O task 안에서 하나의 state provider를 고른 뒤 실제 읽기 함수를 실행합니다." },
+      { lines: [14, 19], color: "amber", note: "대기 상태를 구성할 수 있는지 먼저 확인한다." },
+      { lines: [22, 42], color: "emerald", note: "입출력을 기다리는 작업 안에서 읽을 시점을 하나 정하고 조회한다." },
     ],
   },
   "auth-server": {
@@ -44,10 +44,10 @@ export const rethRpcCodeRefs: Record<string, CodeRef> = {
     code: authServer,
     lang: "rust",
     highlight: [5, 23],
-    desc: "Engine auth server는 JWT HTTP layer를 JSON-RPC parsing과 method dispatch 앞에 둡니다.",
+    desc: "엔진 인증 서버는 JSON-RPC 요청을 해석하고 메서드를 찾기 전에 HTTP에서 JWT를 검사한다.",
     annotations: [
-      { lines: [5, 6], color: "amber", note: "JWT 인증 계층이 raw HTTP request를 먼저 검사합니다." },
-      { lines: [11, 18], color: "sky", note: "인증을 통과한 요청만 auth RPC module로 전달됩니다." },
+      { lines: [5, 6], color: "amber", note: "HTTP 요청을 받아 JWT부터 확인한다." },
+      { lines: [11, 18], color: "sky", note: "인증한 요청만 엔진 전용 모듈에 넘긴다." },
     ],
   },
   "engine-new-payload": {
@@ -55,11 +55,11 @@ export const rethRpcCodeRefs: Record<string, CodeRef> = {
     code: engineNewPayload,
     lang: "rust",
     highlight: [6, 49],
-    desc: "engine_newPayloadV4 handler가 wire fields를 ExecutionData로 묶고 V4 계약을 검사한 뒤 consensus engine에 전달합니다.",
+    desc: "engine_newPayloadV4가 입력을 ExecutionData로 묶고 V4의 규칙에 맞는지 본 뒤 합의 엔진에 전달한다.",
     annotations: [
-      { lines: [14, 17], color: "rose", note: "허용하지 않은 requests hash 표현은 engine 실행 전에 거절합니다." },
-      { lines: [39, 43], color: "amber", note: "활성 fork의 version-specific fields를 검사합니다." },
-      { lines: [44, 45], color: "emerald", note: "검증을 통과한 candidate만 consensus engine으로 보내 PayloadStatus를 받습니다." },
+      { lines: [14, 17], color: "rose", note: "허용하지 않은 실행 요청 해시 표현은 실행 전에 거절한다." },
+      { lines: [39, 43], color: "amber", note: "현재 포크의 버전별 필드를 확인한다." },
+      { lines: [44, 45], color: "emerald", note: "검사를 통과한 후보만 합의 엔진에 넘겨 PayloadStatus를 받는다." },
     ],
   },
 };

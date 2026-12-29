@@ -8,32 +8,32 @@ import SyncSceneShell from "./SyncSceneShell";
 const BLOCKS = [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008] as const;
 
 const STAGES = [
-  { name: "Headers", checkpoint: 1008 },
-  { name: "Bodies", checkpoint: 1008 },
-  { name: "Execution", checkpoint: 1005 },
-  { name: "Finish", checkpoint: 1005 },
+  { name: "헤더", checkpoint: 1008 },
+  { name: "본문", checkpoint: 1008 },
+  { name: "실행", checkpoint: 1005 },
+  { name: "마감", checkpoint: 1005 },
 ] as const;
 
 const COMMON = Math.min(...STAGES.map((stage) => stage.checkpoint));
 
 const SCENES = [
   {
-    label: "다운로드 쪽 stage",
+    label: "수신 단계",
     summary: "c_headers = c_bodies = 1,008",
     visible: 2,
-    note: "Headers와 bodies는 1,008까지 연속으로 확보했습니다. 칸 하나가 block 하나이고, 1,000까지는 사례에서 이미 실행·검증·저장을 마친 로컬 canonical입니다.",
+    note: "헤더와 본문을 1,008까지 받았다. 한 칸이 한 블록이다. 이 예에서 1,000까지는 실행과 검증, 저장을 끝낸 기준 체인이다.",
   },
   {
-    label: "실행 쪽 stage",
+    label: "실행과 마감",
     summary: "c_execution = c_finish = 1,005",
     visible: 4,
-    note: "Execution과 finish는 1,005에서 멈춰 있습니다. 다음 stage는 앞 stage가 검증한 연속 범위만 소비하며, 1,006–1,008 칸은 아직 이 두 stage가 처리하지 않았습니다.",
+    note: "실행과 마감은 1,005에서 멈췄다. 각 단계는 앞 단계가 검증한 연속 구간까지만 쓴다. 두 단계는 1,006–1,008을 아직 처리하지 않았다.",
   },
   {
-    label: "공통 checkpoint",
+    label: "공통 완료 위치",
     summary: `min(1008, 1008, 1005, 1005) = ${COMMON.toLocaleString("en-US")}`,
     visible: 4,
-    note: "네 stage가 모두 채운 가장 높은 열이 1,005입니다. Live handoff와 다음 consumer가 신뢰할 수 있는 공통 prefix는 여기까지이며, 다운로드 높이 1,008을 실행 높이로 보고하면 안 됩니다.",
+    note: "네 줄이 모두 찬 마지막 열이 1,005다. 이 위치까지만 실시간 처리나 다음 작업을 이어 갈 수 있다. 수신한 높이 1,008까지 실행했다고 볼 수 없다.",
   },
 ] as const;
 
@@ -41,9 +41,9 @@ export default function StageCheckpointViz() {
   return (
     <SyncSceneShell
       eyebrow="Stage checkpoint"
-      title="가장 늦은 stage가 공통 진척을 정합니다"
-      description="한 줄이 stage 하나, 칸 하나가 block 하나입니다. 채운 칸은 그 stage가 결과와 함께 commit한 연속 block입니다. 숫자는 글의 식에 쓴 예이며, 식과 같이 네 stage만 놓았습니다."
-      ariaLabel="Headers와 Bodies는 1,008, Execution과 Finish는 1,005까지 진행해 공통 checkpoint가 1,005가 되는 세 장면"
+      title="가장 덜 진행한 단계까지 전체가 끝났다"
+      description="한 줄에 한 단계, 한 칸에 한 블록을 표시한다. 채운 칸은 해당 단계가 결과와 함께 저장한 연속 블록이다. 아래 공식처럼 네 단계만 가정했다."
+      ariaLabel="헤더와 본문은 1,008까지, 실행과 마감은 1,005까지 마쳐 공통 완료 위치가 1,005인 세 장면"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -96,11 +96,11 @@ export default function StageCheckpointViz() {
             <div className="mt-3 grid grid-cols-[4.5rem_minmax(0,1fr)_3rem] items-center gap-x-2 sm:grid-cols-[5.5rem_minmax(0,1fr)_3.5rem]">
               <span className={`text-xs font-bold ${showCommon ? "text-primary" : "text-muted-foreground/50"}`}>c_sync</span>
               <span className={`break-keep text-[10px] leading-4 sm:text-xs ${showCommon ? "text-foreground" : "invisible"}`} aria-hidden={!showCommon}>
-                네 줄이 모두 채운 열까지 · 회색 1,006–1,008은 그 stage에만 있고 아직 공통 진척이 아님
+                네 줄이 모두 찬 열까지 · 회색 1,006–1,008은 일부 단계만 완료
               </span>
               <span className={`text-right font-mono text-xs font-bold ${showCommon ? "text-primary" : "text-muted-foreground/50"}`}>{showCommon ? COMMON.toLocaleString("en-US") : "?"}</span>
             </div>
-            <p className="mt-2 text-[10px] leading-4 text-muted-foreground">열 머리 01–08은 block 1,001–1,008의 끝 두 자리입니다.</p>
+            <p className="mt-2 text-[10px] leading-4 text-muted-foreground">열 번호 01–08은 블록 1,001–1,008의 끝 두 자리다.</p>
           </div>
         );
       }}

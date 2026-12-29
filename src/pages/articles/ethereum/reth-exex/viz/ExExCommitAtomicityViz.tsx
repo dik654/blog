@@ -1,3 +1,4 @@
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import SceneShell from "./SceneShell";
 
 /**
@@ -20,31 +21,31 @@ interface AtomicityScene {
 
 const SCENES: readonly AtomicityScene[] = [
   {
-    label: "같은 transaction",
-    summary: "행 + head 105′ 함께 확정",
+    label: "함께 저장",
+    summary: "행과 위치 105′ 함께 확정",
     rows: ["kept", "written", "written", "written"],
     head: 3,
     restart: ["", "", "", ""],
-    outcome: "재시작은 105′ 다음부터 이어 갑니다",
-    note: "파생 행과 head를 같은 로컬 DB transaction에 묶으면 둘은 함께 확정됩니다. 저장된 head가 가리키는 위치와 실제로 남은 행이 어긋나지 않으므로 재시작도 105′ 다음부터 이어 갑니다.",
+    outcome: "105′ 다음부터 이어 간다",
+    note: "확장 기능이 바꾼 행과 처리한 위치를 자기 데이터베이스의 한 트랜잭션에 묶는다. 행과 위치가 함께 남으므로 다음 실행에서 105′ 다음부터 이어 간다.",
   },
   {
-    label: "행만 commit",
-    summary: "행은 105′까지 · head는 102",
+    label: "행만 저장",
+    summary: "행은 105′까지 · 위치는 102",
     rows: ["kept", "written", "written", "written"],
     head: 0,
     restart: ["", "다시 적용", "다시 적용", "다시 적용"],
-    outcome: "102 다음부터 다시 받아 같은 구간을 또 적용할 수 있습니다",
-    note: "파생 행은 commit됐는데 head가 102에 남은 경우입니다. 재시작한 extension은 head 102 다음부터 다시 처리하므로 이미 쓴 103′~105′를 한 번 더 적용할 수 있습니다.",
+    outcome: "102 다음부터 같은 구간을 또 쓸 수 있다",
+    note: "바꾼 행은 저장했는데 위치가 102에 남았다. 다시 시작하면 102 다음부터 받으므로 이미 쓴 103′~105′를 또 처리할 수 있다.",
   },
   {
-    label: "head만 전진",
-    summary: "head는 105′ · 행은 빠짐",
+    label: "위치만 저장",
+    summary: "위치는 105′ · 행은 빠짐",
     rows: ["kept", "missing", "missing", "missing"],
     head: 3,
     restart: ["", "건너뜀", "건너뜀", "건너뜀"],
-    outcome: "105′ 다음부터 이어 가므로 빈 칸이 채워지지 않습니다",
-    note: "반대로 head만 105′로 전진하고 파생 행이 빠진 경우입니다. 재시작은 head 다음부터 이어 가므로 103′~105′ 구간을 건너뛰고, 그 칸의 행은 빈 채로 남습니다.",
+    outcome: "105′ 다음부터 받아 빠진 행을 건너뛴다",
+    note: "이번에는 위치만 105′로 바뀌었다. 재시작하면 그다음부터 받기 때문에 103′~105′를 건너뛴다. 빠진 행이 채워지지 않는다.",
   },
 ];
 
@@ -58,48 +59,52 @@ export default function ExExCommitAtomicityViz() {
   return (
     <SceneShell
       eyebrow="로컬 확정 단위"
-      title="파생 행과 ExExHead가 따로 남으면 재시작 위치가 어긋납니다"
-      description="Extension A가 new branch 103′~105′를 적용한 직후 멈췄다고 보고, 저장소에 무엇이 남았는지에 따라 재시작 결과가 어떻게 갈리는지 비교합니다. ExExHead는 extension이 완전히 반영했다고 저장한 마지막 block입니다."
-      ariaLabel="파생 행과 ExExHead를 함께 확정한 경우와 한쪽만 남은 두 경우의 재시작 결과 비교"
+      title="행과 ExExHead가 따로 남으면 재시작 위치가 어긋난다"
+      description="A가 새 구간 103′~105′를 반영한 직후 멈췄다. 저장한 자료에 따라 재시작 결과가 어떻게 달라질까? ExExHead는 A가 반영을 마쳤다고 기록한 마지막 블록이다."
+      ariaLabel="행과 처리 위치를 함께 저장했을 때와 둘 중 한쪽만 남았을 때를 비교하는 세 장면"
       scenes={SCENES}
       render={(active) => {
-        const scene = SCENES[active];
         return (
-          <div className="min-w-0 space-y-2 text-xs">
-            <div className="grid grid-cols-[4.5rem_repeat(4,minmax(0,1fr))] items-center gap-1.5 sm:grid-cols-[6rem_repeat(4,minmax(0,1fr))] sm:gap-2">
-              <span className="text-[11px] text-muted-foreground">block</span>
-              {SLOTS.map((slot) => (
-                <span key={slot} className="text-center font-mono font-bold">{slot}</span>
-              ))}
+          <StableSceneStack
+            active={active}
+            scenes={SCENES.map((_, step) => (
+              <div key={step} className="min-w-0 space-y-2 text-xs">
+                <div className="grid grid-cols-[4.5rem_repeat(4,minmax(0,1fr))] items-center gap-1.5 sm:grid-cols-[6rem_repeat(4,minmax(0,1fr))] sm:gap-2">
+                  <span className="text-[11px] text-muted-foreground">블록</span>
+                  {SLOTS.map((slot) => (
+                    <span key={slot} className="text-center font-mono font-bold">{slot}</span>
+                  ))}
 
-              <span className="text-[11px] text-muted-foreground">파생 행</span>
-              {scene.rows.map((row, index) => (
-                <span key={SLOTS[index]} className={`rounded-md border px-1 py-2 text-center text-[11px] leading-4 ${ROW_STYLE[row].className}`}>
-                  {ROW_STYLE[row].text}
-                </span>
-              ))}
+                  <span className="text-[11px] text-muted-foreground">파생 행</span>
+                  {SCENES[step].rows.map((row, index) => (
+                    <span key={SLOTS[index]} className={`rounded-md border px-1 py-2 text-center text-[11px] leading-4 ${ROW_STYLE[row].className}`}>
+                      {ROW_STYLE[row].text}
+                    </span>
+                  ))}
 
-              <span className="text-[11px] text-muted-foreground">ExExHead</span>
-              {SLOTS.map((slot, index) => (
-                <span key={slot} className={`text-center font-mono text-[11px] leading-4 ${index === scene.head ? "font-bold text-[#b45309]" : "text-transparent"}`}>
-                  ▲ head
-                </span>
-              ))}
+                  <span className="text-[11px] text-muted-foreground">ExExHead</span>
+                  {SLOTS.map((slot, index) => (
+                    <span key={slot} className={`text-center font-mono text-[11px] leading-4 ${index === SCENES[step].head ? "font-bold text-[#b45309]" : "text-transparent"}`}>
+                      ▲ 위치
+                    </span>
+                  ))}
 
-              <span className="text-[11px] text-muted-foreground">재시작 뒤</span>
-              {scene.restart.map((mark, index) => (
-                <span
-                  key={SLOTS[index]}
-                  className={`rounded-md px-1 py-1.5 text-center text-[11px] leading-4 ${
-                    mark === "다시 적용" ? "bg-[#d97706]/15 font-semibold text-[#b45309]" : mark === "건너뜀" ? "bg-[#dc2626]/10 font-semibold text-[#dc2626]" : "text-transparent"
-                  }`}
-                >
-                  {mark || "·"}
-                </span>
-              ))}
-            </div>
-            <p className="border-t border-border pt-2 text-[12px] font-semibold leading-5 sm:text-sm">{scene.outcome}</p>
-          </div>
+                  <span className="text-[11px] text-muted-foreground">재시작 뒤</span>
+                  {SCENES[step].restart.map((mark, index) => (
+                    <span
+                      key={SLOTS[index]}
+                      className={`rounded-md px-1 py-1.5 text-center text-[11px] leading-4 ${
+                        mark === "다시 적용" ? "bg-[#d97706]/15 font-semibold text-[#b45309]" : mark === "건너뜀" ? "bg-[#dc2626]/10 font-semibold text-[#dc2626]" : "text-transparent"
+                      }`}
+                    >
+                      {mark || "·"}
+                    </span>
+                  ))}
+                </div>
+                <p className="border-t border-border pt-2 text-[12px] font-semibold leading-5 sm:text-sm">{SCENES[step].outcome}</p>
+              </div>
+            ))}
+          />
         );
       }}
     />

@@ -41,12 +41,12 @@ export default function RethNetworkLocator({ current }: { current: RethNetworkNo
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">{TRACK_LABEL[node.track]}</span>
-            <span className="text-[11px] text-muted-foreground">현재 영역 · 실행 P2P 세션</span>
+            <span className="text-[11px] text-muted-foreground">현재 영역 · 실행 노드 간 연결</span>
           </div>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">{node.question}</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
-          <p className="text-[10px] font-bold text-muted-foreground">직속 부모 지도</p>
+          <p className="text-[10px] font-bold text-muted-foreground">관련 글</p>
           <Link to={node.parentHref} className="mt-1 block break-keep text-sm font-bold leading-6 hover:text-primary">{node.parentLabel} ↗</Link>
         </div>
       </div>
@@ -71,7 +71,7 @@ export default function RethNetworkLocator({ current }: { current: RethNetworkNo
 
       {node.anchors && (
         <div className="mt-5">
-          <p className="text-[10px] font-bold text-muted-foreground">이 실무 글이 사용하는 개념 앵커</p>
+          <p className="text-[10px] font-bold text-muted-foreground">먼저 확인할 개념</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {node.anchors.map((anchor) => (
               <Link key={anchor.href} to={anchor.href} className="border border-border px-2 py-1 text-[10px] leading-4 hover:border-primary hover:text-primary">{anchor.label}</Link>
@@ -81,8 +81,8 @@ export default function RethNetworkLocator({ current }: { current: RethNetworkNo
       )}
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 text-[11px]">
-        <div>{previous && <Link to={previous.href} className="hover:text-primary">← 같은 트랙 · {previous.shortTitle}</Link>}</div>
-        <div>{next && <Link to={next.href} className="hover:text-primary">같은 트랙 · {next.shortTitle} →</Link>}</div>
+        <div>{previous && <Link to={previous.href} className="hover:text-primary">← 같은 갈래 · {previous.shortTitle}</Link>}</div>
+        <div>{next && <Link to={next.href} className="hover:text-primary">같은 갈래 · {next.shortTitle} →</Link>}</div>
       </div>
     </aside>
   );
@@ -91,18 +91,18 @@ export default function RethNetworkLocator({ current }: { current: RethNetworkNo
 export function RethNetworkMapReturn({ current }: { current: RethNetworkNodeId }) {
   const node = getRethNetworkNode(current);
   return (
-    <section id="return-map" className="scroll-mt-20 border-y border-border py-6">
-      <p className="text-xs font-bold text-primary">부모 지도에 돌려줄 사실</p>
+    <aside id="return-map" aria-label="이웃 노드 연결 정리와 관련 글" className="scroll-mt-20 border-y border-border py-6">
+      <p className="text-xs font-bold text-primary">이웃 노드와 연결할 때</p>
       <p className="mt-2 break-keep text-base font-bold leading-7">
         {current === "reth-net"
-          ? "실행 P2P는 주소를 찾은 뒤 ECIES identity, Hello capability와 ETH Status를 차례로 확인해야 자료 교환 권한을 엽니다. 이 검사는 상대가 보낸 거래나 블록 자체의 유효성까지 보장하지 않습니다."
-          : "네트워크 변경은 같은 후보·identity·capability·Status·자료 교환 fixture에서 결과와 자원 정리가 같고, rollback 뒤 기준선이 다시 통과돼야 채택할 수 있습니다."}
+          ? "Reth는 주소를 얻은 뒤 상대의 ID와 지원 규격, 체인 설정을 확인한다. 연결을 마치더라도 상대가 보내는 거래와 블록은 따로 검사한다."
+          : "두 판에 같은 후보와 ID, 지원 목록과 체인 정보, 거래를 준다. 각 결과와 자원 정리를 대조하고 원래 판으로 돌아간 뒤에도 같은 시험을 통과해야 한다."}
       </p>
       <div className="mt-4 flex flex-wrap gap-3 text-xs">
-        <Link to={node.parentHref} className="font-bold text-primary hover:underline">직속 부모로 돌아가기 ↗</Link>
+        <Link to={node.parentHref} className="font-bold text-primary hover:underline">관련 글로 돌아가기 ↗</Link>
         {node.curriculumPrevious && <Link to={node.curriculumPrevious.href} className="text-muted-foreground hover:text-primary">← {node.curriculumPrevious.label}</Link>}
         {node.curriculumNext && <Link to={node.curriculumNext.href} className="text-muted-foreground hover:text-primary">{node.curriculumNext.label} →</Link>}
       </div>
-    </section>
+    </aside>
   );
 }

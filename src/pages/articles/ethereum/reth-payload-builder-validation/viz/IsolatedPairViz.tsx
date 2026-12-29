@@ -8,18 +8,18 @@ import PayloadSceneShell from "../../reth-payload-builder/viz/PayloadSceneShell"
 const SCENES = [
   {
     label: "함께 쓰면",
-    summary: "공유 txpool·registry → 비교 오염",
-    note: "Base와 candidate가 같은 txpool이나 payload registry를 함께 수정하면, 한쪽 결과가 다른 쪽이 읽는 상태에 섞입니다. 그러면 두 결과의 차이가 구현 차이인지 공유 상태 때문인지 가를 수 없습니다.",
+    summary: "대기열과 작업 목록을 공유하면 비교하기 어렵다",
+    note: "두 판이 거래 대기열이나 작업 목록에 함께 쓰면 한쪽에서 바꾼 값을 다른 쪽이 읽는다. 결과가 달라도 구현 때문인지 공유한 자료 때문인지 구분할 수 없다.",
   },
   {
-    label: "Fixture만 공유",
-    summary: "독립 process · 독립 data directory",
-    note: "각 구현은 자기 process와 data directory 안에 txpool과 payload registry를 따로 가집니다. 둘이 함께 받는 것은 fixture 공급자가 주는 같은 parent, attributes, transaction corpus와 clock schedule뿐입니다.",
+    label: "시험 입력만 공유",
+    summary: "별도 프로세스와 데이터 디렉터리",
+    note: "두 노드가 대기열과 작업 목록을 따로 관리한다. 부모 블록과 속성, 거래 묶음과 시간표를 주는 곳만 공유한다.",
   },
   {
     label: "검증기는 기록만",
     summary: "읽기 화살표만 · 되쓰기 없음",
-    note: "각 상태에는 권위 있는 writer가 따로 있습니다. 예를 들어 Best candidate는 BasicPayloadJob이 바꾸고, 검증기는 Better·Aborted·Freeze 전이를 기록만 합니다. Collector는 rollback도 직접 실행하지 않습니다.",
+    note: "최선의 후보는 BasicPayloadJob이 바꾼다. 검증기는 Better와 Aborted, Freeze가 나온 시점만 기록한다. 기록하는 프로그램이 복구를 직접 실행하지 않는다.",
   },
 ] as const;
 
@@ -55,17 +55,17 @@ function Node({ name, own, highlight }: { name: string; own: boolean; highlight:
   return (
     <div className={`min-w-0 rounded-md border p-2 ${highlight ? "border-primary" : "border-border"}`}>
       <strong className="block text-center text-xs">{name}</strong>
-      <span className="block text-center text-[10px] text-muted-foreground">{own ? "독립 process · data dir" : "process"}</span>
+      <span className="block text-center text-[10px] text-muted-foreground">{own ? "별도 프로세스와 저장소" : "프로세스"}</span>
       <div className="mt-2 grid gap-1">
         {own ? (
           <>
-            <Box title="txpool" body={`${name} 전용`} tone="accent" />
-            <Box title="payload registry" body={`${name} 전용`} tone="accent" />
+            <Box title="거래 대기열" body={`${name} 전용`} tone="accent" />
+            <Box title="작업 목록" body={`${name} 전용`} tone="accent" />
           </>
         ) : (
           <>
-            <Box title="txpool" body="아래 공유" tone="muted" />
-            <Box title="payload registry" body="아래 공유" tone="muted" />
+            <Box title="거래 대기열" body="아래 공유" tone="muted" />
+            <Box title="작업 목록" body="아래 공유" tone="muted" />
           </>
         )}
       </div>
@@ -76,28 +76,28 @@ function Node({ name, own, highlight }: { name: string; own: boolean; highlight:
 export default function IsolatedPairViz() {
   return (
     <PayloadSceneShell
-      eyebrow="실험 배치 · 두 test node"
-      title="두 구현이 함께 받는 것은 fixture뿐이고, 상태는 각자 따로 씁니다"
-      description="위에서 아래로 입력이 흐릅니다. 「전용」이라 적힌 칸은 그 node만 쓰는 상태, 빨간 점선은 두 구현이 함께 수정하는 상태입니다."
-      ariaLabel="Base와 candidate가 상태를 공유할 때와 fixture만 공유할 때의 배치 비교"
+      eyebrow="시험 노드 두 대의 배치"
+      title="같은 시험 입력을 받고 상태를 각자 기록한다"
+      description="위에서 아래로 같은 입력을 보낸다. 전용 칸은 각 노드만 쓰는 상태다. 빨간 점선은 두 노드가 함께 바꾸는 상태를 표시한다."
+      ariaLabel="두 판이 상태까지 공유하는 경우와 시험 입력만 공유하는 경우 비교"
       scenes={SCENES}
       render={(active) => {
         const shared = active === 0;
         const observing = active === 2;
         return (
           <div className="min-w-0">
-            <Box title="Fixture 공급자" body="parent · attributes · tx corpus · clock schedule" tone={active === 1 ? "accent" : "plain"} />
+            <Box title="시험 자료 공급" body="부모와 속성, 거래와 시간표" tone={active === 1 ? "accent" : "plain"} />
             <div className="grid grid-cols-2 gap-3">
               <Arrow label="같은 입력" />
               <Arrow label="같은 입력" />
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <Node name="Base" own={!shared} highlight={!shared} />
-              <Node name="Candidate" own={!shared} highlight={!shared} />
+              <Node name="기준판" own={!shared} highlight={!shared} />
+              <Node name="변경판" own={!shared} highlight={!shared} />
             </div>
             {shared ? (
               <div className="mt-2">
-                <Box title="공유 txpool · payload registry" body="두 구현이 함께 수정 → 비교 오염" tone="bad" />
+                <Box title="함께 쓰는 대기열과 작업 목록" body="두 판이 함께 써서 차이의 원인을 가리기 어렵다" tone="bad" />
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-3">
@@ -107,8 +107,8 @@ export default function IsolatedPairViz() {
             )}
             <div className={shared ? "mt-2" : ""}>
               <Box
-                title="검증기 · collector"
-                body={observing ? "전이·root·receipt 기록 · 상태 수정과 rollback 실행 없음" : "두 결과를 기록하고 비교"}
+                title="결과를 읽고 비교하는 검증기"
+                body={observing ? "상태 변화와 루트, 영수증만 기록하고 복구는 맡지 않는다." : "두 결과를 기록하고 비교"}
                 tone={observing ? "accent" : "muted"}
               />
             </div>

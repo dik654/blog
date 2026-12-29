@@ -1,3 +1,4 @@
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import type { ReactNode } from "react";
 import {
   AnimatedSceneControls,
@@ -8,22 +9,22 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const labels = [
   "보관",
-  "Old block",
-  "Reorg",
+  "이전 블록",
+  "체인 변경",
   "차집합",
   "재결합",
-  "재주입",
-  "Finality",
+  "재등록",
+  "최종 확정",
 ] as const;
 
 const notes = [
-  "입장 검사를 통과한 T₀와 sidecar S₀가 Pool과 BlobStore에 있습니다. BlobStore key는 transaction hash H₀입니다.",
-  "Old canonical block 100이 T₀를 포함하면 Pool에서는 T₀가 빠지지만 S₀는 finality 전까지 남습니다. Tracker에는 100 → [H₀]가 기록됩니다.",
-  "Reorg 알림은 old block 100과 new block 100′을 함께 줍니다. 100은 고아가 되고 100′이 새 canonical block이 됩니다.",
-  "Reth는 old chain의 transaction 가운데 new chain에 없는 hash만 고릅니다. 이 fixture에서 H₀는 new mined set에 없으므로 재주입 후보가 됩니다.",
-  "Blob transaction body만으로는 전파 크기를 계산할 수 없습니다. get_blob(H₀)가 S₀를 돌려주면 T₀와 S₀를 다시 결합합니다. Local miss면 이 경로의 후보에서 빠집니다.",
-  "새 canonical state와 new chain의 mined transaction을 Pool에 먼저 반영합니다. 그다음 재구성한 T₀를 external transaction으로 넣고, Tracker의 높이 100 기록을 100′의 내용으로 교체합니다.",
-  "T₀가 block 101에 다시 포함되고 101이 finalized되면 Tracker가 H₀를 삭제 대상으로 내보냅니다. Pool maintenance가 S₀를 지우고 Disk backend cleanup을 실행합니다.",
+  "검증을 통과한 T₀는 대기열에, 사이드카 S₀는 BlobStore에 있다. 거래 해시 H₀로 S₀를 찾을 수 있다.",
+  "기준 블록 100에 T₀가 들어가면 대기열에서 T₀가 빠진다. 블록이 확정될 때까지 S₀를 남기고 추적기에 100 → [H₀]를 적는다.",
+  "체인 변경 알림에는 블록 100과 100′이 함께 담겨 있다. 블록 100은 기준 체인에서 빠지고 100′이 그 자리를 차지한다.",
+  "이전 갈래에서 새 갈래에 없는 거래만 고른다. 예시에서 새 갈래에는 H₀가 없으므로 T₀가 다시 검사할 후보가 된다.",
+  "블록 본문만으로는 전파할 블롭 거래의 길이를 구할 수 없다. get_blob(H₀)으로 S₀를 찾으면 T₀에 붙인다. 찾지 못하면 후보에서 뺀다.",
+  "새 상태와 새 갈래에 포함된 거래를 대기열에 반영한다. 이어서 T₀를 외부 거래로 넣어 본 뒤 높이 100의 기록을 100′의 내용으로 바꾼다.",
+  "T₀가 블록 101에 다시 들어가고 101이 확정되면 추적기가 정리할 해시 H₀를 내보낸다. 대기열 관리 코드가 S₀ 삭제를 요청하고 별도 작업이 파일을 지운다.",
 ] as const;
 
 function StateCell({
@@ -94,27 +95,27 @@ export default function BlobReorgTraceViz() {
     <MobileCard
       key="stored"
       eyebrow="BEFORE INCLUSION"
-      title="T₀와 S₀가 hash H₀로 연결됩니다"
+      title="거래 해시 H₀가 T₀와 S₀를 연결한다"
       rows={[
-        ["Pool", "T₀ · 실행과 ordering"],
+        ["대기열", "실행과 순서 결정에 쓸 T₀"],
         ["BlobStore", "H₀ → sidecar S₀"],
-        ["상태", "검증을 마친 local 후보"],
+        ["상태", "검증을 마친 후보"],
       ]}
     />,
     <MobileCard
       key="old"
       eyebrow="OLD CANONICAL #100"
-      title="Block에는 body만 들어가고 S₀는 남습니다"
+      title="블록에는 T₀만 들어가고 S₀는 남는다"
       rows={[
         ["Block 100", "T₀ 포함"],
-        ["Tracker", "100 → [H₀]"],
-        ["BlobStore", "S₀ 유지 · 아직 미확정"],
+        ["추적기", "100 → [H₀]"],
+        ["BlobStore", "S₀ 보관 · 확정 전"],
       ]}
     />,
     <MobileCard
       key="reorg"
       eyebrow="CANON STATE NOTIFICATION"
-      title="100이 빠지고 100′이 canonical이 됩니다"
+      title="100이 빠지고 100′이 기준 블록이 된다"
       rows={[
         ["Old", "100 · T₀ 포함"],
         ["New", "100′ · T₀ 없음"],
@@ -124,7 +125,7 @@ export default function BlobReorgTraceViz() {
     <MobileCard
       key="difference"
       eyebrow="OLD − NEW"
-      title="H₀가 재주입 후보로 남습니다"
+      title="H₀가 다시 검사할 후보로 남는다"
       rows={[
         ["Old hashes", "{H₀}"],
         ["New hashes", "{}"],
@@ -134,30 +135,30 @@ export default function BlobReorgTraceViz() {
     <MobileCard
       key="join"
       eyebrow="POOL.GET_BLOB(H₀)"
-      title="Body T₀와 sidecar S₀를 다시 묶습니다"
+      title="거래 T₀와 사이드카 S₀를 다시 묶는다"
       rows={[
         ["Hit", "try_from_eip4844(T₀, S₀)"],
-        ["Miss", "이 local 후보에서 제외"],
-        ["하지 않음", "hash로 Blob 복원"],
+        ["Miss", "후보에서 제외"],
+        ["하지 않는 일", "해시만으로 블롭 원문 복원"],
       ]}
     />,
     <MobileCard
       key="reinsert"
       eyebrow="UPDATE THEN REINSERT"
-      title="새 state를 먼저 반영하고 T₀를 넣습니다"
+      title="새 상태를 반영한 뒤 T₀를 넣는다"
       rows={[
         ["1", "on_canonical_state_change"],
         ["2", "add_external_transactions"],
-        ["Tracker", "100 → []로 교체"],
+        ["추적기", "100 → []로 교체"],
       ]}
     />,
     <MobileCard
       key="finality"
       eyebrow="REINCLUDED #101 → FINALIZED"
-      title="H₀가 확정되면 S₀를 정리합니다"
+      title="101이 확정되면 S₀를 정리한다"
       rows={[
-        ["Tracker", "101 → [H₀]"],
-        ["Finalized", "H₀ 삭제 update"],
+        ["추적기", "101 → [H₀]"],
+        ["Finalized", "정리 대상 H₀"],
         ["Store", "delete_blobs → cleanup"],
       ]}
     />,
@@ -166,10 +167,10 @@ export default function BlobReorgTraceViz() {
   return (
     <VizFrame
       className="scroll-mt-20"
-      eyebrow="개념 경로 · old body와 local sidecar"
-      title="Reorg가 T₀를 되돌릴 때 S₀도 다시 붙여야 합니다"
-      description="Block 100에서 빠진 T₀ 하나를 따라갑니다. 차집합, sidecar 조회, Pool 재주입과 finality cleanup을 한 경로로 연결합니다."
-      note="T₀·H₀·S₀와 block 100·100′·101은 경로를 고정한 설명용 fixture입니다. 특정 mainnet reorg를 측정한 값이 아닙니다."
+      eyebrow="이전 거래와 노드에 남은 사이드카"
+      title="T₀를 다시 넣으려면 S₀를 찾아야 한다"
+      description="블록 100에서 빠진 T₀를 고른 뒤 사이드카를 조회해 대기열에 다시 넣어 본다. 나중에 새 블록이 확정되면 자료를 정리한다."
+      note="T₀와 H₀, S₀, 블록 100과 100′, 101은 설명을 위한 예시다. 실제 메인넷에서 체인 변경을 관측한 기록과는 다르다."
       canvasClassName="flex flex-col justify-center px-2 py-0 sm:px-5 sm:py-0"
     >
       <div
@@ -178,12 +179,12 @@ export default function BlobReorgTraceViz() {
         data-reth-blob-reorg-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="Reth가 reorg 뒤 Blob transaction body와 local sidecar를 다시 결합하는 과정"
+        aria-label="Reth가 기준 체인 변경 뒤 블롭 거래와 보관한 사이드카를 다시 연결하는 과정"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <div className="sm:hidden">
-          <div className="grid grid-cols-7 gap-1" aria-label="Blob reorg의 일곱 단계">
+          <div className="grid grid-cols-7 gap-1" aria-label="블롭 거래를 다시 등록하고 정리하는 일곱 단계">
             {labels.map((label, index) => (
               <div key={label} className="min-w-0 text-center">
                 <span
@@ -206,12 +207,12 @@ export default function BlobReorgTraceViz() {
             ))}
           </div>
           <div className="mt-2 flex h-72 items-center">
-            <div className="w-full">{mobileScenes[active]}</div>
+            <div className="w-full"><StableSceneStack active={active} scenes={mobileScenes} /></div>
           </div>
         </div>
 
         <div className="hidden border border-border bg-background p-3 sm:block">
-          <div className="grid grid-cols-7 gap-1" aria-label="Reorg 진행 단계">
+          <div className="grid grid-cols-7 gap-1" aria-label="기준 체인 변경 과정">
             {labels.map((label, index) => (
               <div
                 key={label}
@@ -229,31 +230,31 @@ export default function BlobReorgTraceViz() {
           </div>
 
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <section className="grid gap-2" aria-label="Canonical chain 상태">
+            <section className="grid gap-2" aria-label="기준 체인 상태">
               <p className="font-mono text-[9px] font-black tracking-[0.12em] text-muted-foreground">
                 CHAIN
               </p>
               <StateCell
                 eyebrow="OLD #100"
-                title={active < 2 ? "Canonical · T₀ 포함" : "Orphaned · T₀ 회수 대상"}
-                detail="Block body에는 transaction이 있지만 sidecar bytes는 없습니다."
+                title={active < 2 ? "기준 블록 · T₀ 포함" : "기준에서 빠짐 · T₀ 확인"}
+                detail="블록에 T₀는 있지만 사이드카의 바이트는 없다."
                 active={active === 1 || active === 2 || active === 3}
               />
               <StateCell
                 eyebrow="NEW #100′"
-                title={active < 2 ? "아직 선택되지 않음" : "Canonical · T₀ 없음"}
-                detail="New mined hash 집합에 H₀가 없으므로 old−new 차집합에 남습니다."
+                title={active < 2 ? "아직 선택 전" : "기준 블록 · T₀ 없음"}
+                detail="새 갈래에서 H₀가 보이지 않으므로 차집합에 남는다."
                 active={active === 2 || active === 3 || active === 5}
               />
               <StateCell
                 eyebrow="LATER #101"
-                title={active < 6 ? "다음 포함을 기다림" : "T₀ 재포함 · finalized"}
-                detail="Tracker가 101→H₀를 내보낸 뒤 finality cleanup이 시작됩니다."
+                title={active < 6 ? "다음 포함을 기다림" : "T₀ 포함 뒤 최종 확정"}
+                detail="추적기가 높이 101의 H₀를 넘기면 자료를 정리한다."
                 active={active === 6}
               />
             </section>
 
-            <section className="grid gap-2" aria-label="Pool과 BlobStore 상태">
+            <section className="grid gap-2" aria-label="대기열과 BlobStore 상태">
               <p className="font-mono text-[9px] font-black tracking-[0.12em] text-muted-foreground">
                 LOCAL POOL STATE
               </p>
@@ -263,12 +264,12 @@ export default function BlobReorgTraceViz() {
                   active === 0
                     ? "T₀ 대기"
                     : active < 5
-                      ? "T₀는 old block에서 mined"
+                      ? "T₀는 블록 100에 포함"
                       : active < 6
-                        ? "T₀ + S₀ 재주입"
-                        : "T₀는 block 101에서 mined"
+                        ? "T₀와 S₀ 재등록"
+                        : "T₀는 블록 101에 포함"
                 }
-                detail="Reorg에서는 새 canonical state를 먼저 적용한 뒤 후보를 다시 넣습니다."
+                detail="새 기준 상태를 먼저 적용한 뒤 후보를 다시 넣는다."
                 active={active === 0 || active === 5}
               />
               <StateCell
@@ -276,8 +277,8 @@ export default function BlobReorgTraceViz() {
                 title={active < 6 ? "S₀ 보관" : "S₀ 삭제 대상"}
                 detail={
                   active === 4
-                    ? "Hit면 body와 재결합 · miss면 local reinsert 없음"
-                    : "Finality 전 local reorg 재주입을 위해 sidecar를 유지합니다."
+                    ? "자료가 있으면 결합, 없으면 재등록 중단"
+                    : "블록이 확정되기 전에 거래를 다시 넣을 수 있도록 사이드카를 보관한다."
                 }
                 active={active === 0 || active === 1 || active === 4 || active === 6}
               />
@@ -292,27 +293,32 @@ export default function BlobReorgTraceViz() {
                         ? "100 → []로 교체"
                         : "101 → [H₀] → Finalized"
                 }
-                detail="같은 block height의 reorg 기록은 새 chain의 Blob hash 목록으로 교체됩니다."
+                detail="체인이 바뀌면 같은 높이의 기록을 새 블록에 든 블롭 거래 해시 목록으로 바꾼다."
                 active={active === 1 || active === 5 || active === 6}
               />
             </section>
           </div>
         </div>
 
-        <p
-          data-scene-note
-          className="mt-2 h-28 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:h-auto sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6"
-        >
-          <strong className="mb-1 block font-mono text-[9px] text-primary">
-            {String(active + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")} · {labels[active]}
-          </strong>
-          {notes[active]}
-        </p>
+        <StableSceneStack
+          active={active}
+          scenes={labels.map((_, step) => {
+            const content = <>
+              <strong className="mb-1 block font-mono text-[9px] text-primary">
+                {String(step + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")} · {labels[step]}
+              </strong>
+              {notes[step]}
+            </>;
+            return step === active
+              ? <p key={step} data-scene-note className="mt-2 min-h-28 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:h-auto sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6">{content}</p>
+              : <p key={step} className="mt-2 min-h-28 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:h-auto sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6">{content}</p>;
+          })}
+        />
         <AnimatedSceneControls
           {...scenes}
           labels={labels}
-          controlLabels={["보관", "Old", "Reorg", "차집합", "결합", "재주입", "Final"]}
-          playLabel="Blob reorg 경로 재생"
+          controlLabels={["보관", "Old", "체인 변경", "차집합", "결합", "재등록", "Final"]}
+          playLabel="블롭 거래의 재등록과 정리 재생"
           className="mt-0 sm:!min-h-0 sm:!border-t-0 sm:!pt-2 [&>p]:hidden [&_[data-viz-desktop-controls]]:gap-1 [&_[data-viz-desktop-controls]>button]:min-w-0 [&_[data-viz-desktop-controls]>button]:px-1 [&_[data-viz-desktop-controls]>button]:py-1 [&_[data-viz-desktop-controls]>button:last-child]:w-20"
         />
       </div>

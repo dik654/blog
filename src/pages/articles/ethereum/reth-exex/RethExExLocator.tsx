@@ -29,14 +29,14 @@ export default function RethExExLocator() {
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">{node.question}</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
-          <p className="text-[10px] font-bold text-muted-foreground">직속 부모 지도</p>
+          <p className="text-[10px] font-bold text-muted-foreground">관련 글</p>
           <Link to={node.parentHref} className="mt-1 block break-keep text-sm font-bold leading-6 hover:text-primary">
             {node.parentLabel} ↗
           </Link>
         </div>
       </div>
 
-      <div className="mt-5 grid gap-px bg-border p-px sm:grid-cols-3" aria-label="현재 글과 커리큘럼 이웃">
+      <div className="mt-5 grid gap-px bg-border p-px sm:grid-cols-3" aria-label="현재 글과 앞뒤 글">
         <Link to={node.curriculumPrevious.href} className="min-w-0 bg-background px-3 py-3 text-muted-foreground hover:text-primary">
           <span className="text-[9px] font-bold">이전</span>
           <strong className="mt-1 block break-keep text-xs leading-5">{node.curriculumPrevious.label}</strong>
@@ -57,12 +57,12 @@ export default function RethExExLocator() {
 export function RethExExMapReturn() {
   const node = RETH_EXEX_NODE;
   return (
-    <section id="return-map" className="scroll-mt-20 border-y border-border py-6">
-      <p className="text-xs font-bold text-primary">부모 지도에 돌려줄 사실</p>
+    <aside id="return-map" aria-label="실행 확장 정리와 관련 글" className="scroll-mt-20 border-y border-border py-6">
+      <p className="text-xs font-bold text-primary">실행 확장을 돌아보면</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">{node.closure}</p>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs">
         <Link to={node.parentHref} className="inline-flex min-h-11 items-center border-b border-border font-bold hover:border-primary hover:text-primary">
-          직속 부모: {node.parentLabel} ↗
+          관련 글 · {node.parentLabel} ↗
         </Link>
         <Link to={node.curriculumPrevious.href} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary">
           ← {node.curriculumPrevious.label}
@@ -71,6 +71,6 @@ export function RethExExMapReturn() {
           {node.curriculumNext.label} →
         </Link>
       </div>
-    </section>
+    </aside>
   );
 }

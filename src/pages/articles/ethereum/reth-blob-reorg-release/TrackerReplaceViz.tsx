@@ -30,36 +30,36 @@ interface Scene {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "Block 100 포함",
+    label: "블록 100에 포함",
     summary: "두 경로가 같음",
-    pool: "T₀는 block 100에서 mined",
-    reth: { tracker: "100 → [H₀]", store: "S₀ 보관", storeTone: "plain", event: "finality 전이라 삭제 없음" },
-    naive: { tracker: "100 → [H₀]", store: "S₀ 보관", storeTone: "plain", event: "finality 전이라 삭제 없음" },
-    note: "Old canonical block 100이 T₀를 포함했습니다. Tracker는 높이 100에 H₀를 적고, BlobStore는 finality 전까지 S₀를 남깁니다. 여기까지는 두 경로가 같습니다.",
+    pool: "T₀는 블록 100에 포함",
+    reth: { tracker: "100 → [H₀]", store: "S₀ 보관", storeTone: "plain", event: "확정 전이라 보관" },
+    naive: { tracker: "100 → [H₀]", store: "S₀ 보관", storeTone: "plain", event: "확정 전이라 보관" },
+    note: "기존 블록 100에 T₀가 들어갔다. 추적기는 높이 100에 H₀를 적고 BlobStore는 확정될 때까지 S₀를 남긴다. 여기까지는 두 경우가 같다.",
   },
   {
-    label: "Reorg와 재주입",
+    label: "체인 변경과 재등록",
     summary: "높이 100의 기록이 갈림",
-    pool: "T₀ + S₀ 재주입 · Pool에서 대기",
-    reth: { tracker: "100 → [] (100′ 내용)", store: "S₀ 보관", storeTone: "plain", event: "같은 높이를 new chain 기록으로 덮어씀" },
-    naive: { tracker: "100 → [H₀] (old 기록 그대로)", store: "S₀ 보관", storeTone: "plain", event: "old block 100의 기록이 남음" },
-    note: "Block 100′이 canonical이 되고 T₀는 다시 Pool 후보로 들어갑니다. Reth는 높이 100의 기록을 100′의 Blob hash 목록, 곧 빈 목록으로 교체합니다. 오른쪽은 이 교체가 없었다고 가정한 경로입니다.",
+    pool: "T₀에 S₀를 붙여 다시 등록하고 대기",
+    reth: { tracker: "100 → [] (100′ 내용)", store: "S₀ 보관", storeTone: "plain", event: "새 갈래의 기록으로 교체" },
+    naive: { tracker: "100 → [H₀] (기존 기록)", store: "S₀ 보관", storeTone: "plain", event: "블록 100의 기록 유지" },
+    note: "100′이 기준 블록이 됐다. T₀는 다시 대기열 후보가 된다. Reth는 높이 100의 기록을 100′의 목록으로 바꾼다. 여기서는 빈 목록이다. 오른쪽은 기록을 바꾸지 않은 경우를 가정했다.",
   },
   {
-    label: "Block 100′ finalized",
-    summary: "오른쪽만 H₀를 내보냄",
-    pool: "T₀는 아직 Pool에서 대기",
-    reth: { tracker: "높이 100 기록 꺼냄 · 내보낼 hash 없음", store: "S₀ 유지", storeTone: "ok", event: "on_finalized_block(100) → H₀ 없음" },
-    naive: { tracker: "높이 100 기록 꺼냄 · H₀ 배출", store: "S₀ 삭제될 수 있음", storeTone: "warn", event: "on_finalized_block(100) → Finalized [H₀]" },
-    note: "Finalized height가 100에 닿으면 Tracker는 높이 100의 기록을 꺼내 그 안의 hash를 삭제 대상으로 내보냅니다. 교체한 왼쪽은 꺼낼 hash가 없습니다. 교체하지 않은 오른쪽은 H₀를 내보내므로 Pool에서 대기 중인 T₀의 S₀를 지울 수 있습니다.",
+    label: "블록 100′ 확정",
+    summary: "오른쪽에서만 H₀를 내보냄",
+    pool: "T₀는 대기열에 남음",
+    reth: { tracker: "높이 100의 목록이 비어 있음", store: "S₀ 유지", storeTone: "ok", event: "on_finalized_block(100) → H₀ 없음" },
+    naive: { tracker: "높이 100에서 H₀를 꺼냄", store: "S₀가 지워질 수 있음", storeTone: "warn", event: "on_finalized_block(100) → Finalized [H₀]" },
+    note: "100′이 확정되면 추적기는 높이 100의 거래 해시를 정리 대상으로 내보낸다. 왼쪽은 빈 목록이고 오른쪽은 H₀가 있다. 오른쪽에서는 대기열의 T₀에 필요한 S₀를 지울 수 있다.",
   },
   {
-    label: "Block 101 재포함 뒤",
-    summary: "왼쪽은 이때 S₀ 정리",
-    pool: "T₀는 block 101에서 mined",
-    reth: { tracker: "101 → [H₀] → finalized에서 배출", store: "delete_blobs → cleanup_blobs", storeTone: "plain", event: "on_finalized_block(101) → Finalized [H₀]" },
-    naive: { tracker: "101 → [H₀]", store: "S₀는 100′ finality 때 이미 지워졌을 수 있음", storeTone: "muted", event: "이후 동작은 이 글의 범위 밖" },
-    note: "T₀가 block 101에 다시 포함되고 101이 finalized되면, 왼쪽은 그때 H₀를 내보내 delete_blobs와 background cleanup_blobs로 S₀를 정리합니다. 재포함되지 않고 Pool에 오래 남으면 finality tracker가 아니라 stale transaction eviction이 sidecar 삭제를 맡습니다.",
+    label: "블록 101에 다시 포함",
+    summary: "왼쪽에서는 이제 S₀ 정리",
+    pool: "T₀는 블록 101에 포함",
+    reth: { tracker: "101 → [H₀] → 확정 뒤 정리", store: "delete_blobs → cleanup_blobs", storeTone: "plain", event: "on_finalized_block(101) → Finalized [H₀]" },
+    naive: { tracker: "101 → [H₀]", store: "100′ 확정 때 S₀가 이미 지워졌을 수 있음", storeTone: "muted", event: "이후 동작은 이 글의 범위 밖" },
+    note: "T₀를 포함한 101이 확정되면 왼쪽에서는 H₀를 내보내 delete_blobs와 별도 작업의 cleanup_blobs로 S₀를 정리한다. 블록에 다시 들어가지 못한 거래가 오래 대기하면 노드의 보관 기한과 조건에 따라 거래와 사이드카를 뺄 수 있다.",
   },
 ];
 
@@ -101,17 +101,17 @@ export default function TrackerReplaceViz() {
 
   return (
     <VizFrame
-      eyebrow="Tracker 교체 · 비교"
-      title="높이 100의 기록을 바꾸지 않으면 S₀가 먼저 지워질 수 있습니다"
-      description="Tracker는 block 높이마다 그 block에 든 Blob transaction hash 목록을 적고, 그 높이가 finalized되면 목록의 hash를 삭제 대상으로 내보냅니다. 왼쪽은 Reth v2.8.1, 오른쪽은 교체하지 않았다고 가정한 비교용 경로입니다."
-      note="T₀·H₀·S₀와 block 100·100′·101은 본문의 설명용 fixture입니다. 오른쪽 경로는 Reth의 동작이 아니라 교체가 왜 필요한지 보이기 위한 가정입니다."
+      eyebrow="추적 기록의 교체"
+      title="높이 100의 기록을 바꾸지 않으면 S₀가 먼저 지워질 수 있다"
+      description="추적기는 블록 높이마다 블롭 거래의 해시를 적어 둔다. 해당 높이가 확정되면 이 해시를 정리 대상으로 넘긴다. 왼쪽은 Reth v2.8.1의 동작이고 오른쪽은 기록을 그대로 둔 경우다."
+      note="거래 T₀와 H₀, S₀, 블록 100과 100′, 101은 본문과 같은 예시다. 오른쪽은 기록을 바꾸는 이유를 설명하려고 가정한 상황이다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Tracker가 reorg 때 같은 높이 기록을 교체하는 경우와 교체하지 않은 가정의 비교"
+        aria-label="체인이 바뀌었을 때 같은 높이의 기록을 교체하는 경우와 교체하지 않는다고 가정한 경우의 비교"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
@@ -130,7 +130,7 @@ export default function TrackerReplaceViz() {
             active={scenes.active}
             scenes={SCENES.map((item) => (
               <div key={item.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs">
-                <span className="font-bold text-primary">Pool의 T₀</span>
+                <span className="font-bold text-primary">대기열의 T₀</span>
                 <span className="break-keep">{item.pool}</span>
               </div>
             ))}
@@ -140,8 +140,8 @@ export default function TrackerReplaceViz() {
             className="mt-3"
             scenes={SCENES.map((item) => (
               <div key={item.label} className="grid grid-cols-2 gap-2 sm:gap-3">
-                <LaneColumn heading="Reth v2.8.1 · 교체함" sub="reorg new chain 기록으로 같은 높이를 덮어씀" lane={item.reth} />
-                <LaneColumn heading="교체하지 않음 (가정)" sub="old block 100의 기록이 남았다고 가정" lane={item.naive} />
+                <LaneColumn heading="Reth v2.8.1 · 교체함" sub="새 갈래에 맞춰 같은 높이의 기록을 교체" lane={item.reth} />
+                <LaneColumn heading="교체하지 않음 (가정)" sub="이전 블록 100의 기록을 유지한다고 가정" lane={item.naive} />
               </div>
             ))}
           />

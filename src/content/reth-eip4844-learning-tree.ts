@@ -113,24 +113,24 @@ export const RETH_EIP4844_NODES: readonly RethEip4844Node[] = [
   },
   {
     id: "reth-blob-reorg-release",
-    shortTitle: "Reorg와 회수",
-    mapLabel: "고아가 된 transaction과 보관 중인 sidecar를 다시 결합",
+    shortTitle: "체인 변경과 정리",
+    mapLabel: "빠진 거래와 사이드카를 다시 연결",
     question:
-      "Reorg가 발생하면 transaction body와 local sidecar는 어떻게 다시 만나고 언제 정리됩니까?",
+      "체인이 바뀌면 사이드카를 어디서 찾고 언제 지울까?",
     track: "concept",
     href: "/cs/blockchain/reth-blob-reorg-release#overview",
-    parentLabel: "EIP-4844 Blob 제출",
+    parentLabel: "EIP-4844 블롭 거래",
     parentHref: "/cs/blockchain/reth-eip4844#return-map",
-    region: "Reorg reinsertion과 retention",
+    region: "블롭 거래의 재등록과 보관",
     returnSummary:
-      "Reth는 old chain에는 있고 new chain에는 없는 Blob transaction body를 고른 뒤 transaction hash로 local sidecar를 찾아 다시 결합합니다. 새 canonical state를 먼저 반영하고 재주입하며, 같은 높이의 tracker 기록을 new chain 기준으로 교체한 뒤 재포함된 transaction이 finalized될 때 sidecar를 정리합니다.",
+      "Reth는 이전 갈래에만 있는 거래를 고르고 같은 거래 해시로 사이드카를 찾아 붙인다. 새 상태를 반영한 뒤 외부 거래로 등록을 시도한다. 같은 높이의 기록을 새 갈래에 맞게 바꿔야 거래가 다시 포함된 블록이 확정될 때 자료를 지울 수 있다.",
     curriculumPrevious: {
       href: "/cs/blockchain/eip4844-blob-fee#overview",
-      label: "Blob 가격",
+      label: "블롭 수수료",
     },
     curriculumNext: {
       href: "/cs/blockchain/reth-payload-builder#overview",
-      label: "Payload Builder",
+      label: "후보 블록 작성",
     },
   },
 ] as const;
