@@ -1,0 +1,94 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { chromium } from "playwright";
+import { createSweepBrowser } from "./lib/sweep-browser.mjs";
+
+const stuck = () => new Promise(() => {});
+const broken = async () => { throw new Error("context already disconnected"); };
+
+test("정상 종료한 두 화면은 같은 브라우저에서 독립된 탭을 쓴다", async () => {
+  const opened = [];
+  const contexts = [];
+  let closed = 0;
+  const runner = createSweepBrowser(async () => {
+    opened.push(1);
+    return {
+      newContext: async (options) => ({ options, close: async () => contexts.push(options.width) }),
+      close: async () => { closed += 1; },
+    };
+  }, assert.fail);
+  for (const width of [390, 1440]) {
+    const context = await runner.newContext({ width });
+    await runner.finishContext(context, "route @" + width);
+  }
+  await runner.close();
+  assert.equal(opened.length, 1);
+  assert.equal(closed, 1);
+  assert.deepEqual(contexts, [390, 1440]);
+});
+
+test("열 번 연속으로 종료가 실패해도 측정을 건너뛰지 않고 해당 주소만 기록한다", { timeout: 5000 }, async () => {
+  let launches = 0;
+  let closes = 0;
+  const log = [];
+  const runner = createSweepBrowser(async () => {
+    const id = ++launches;
+    return {
+      newContext: async () => ({ id, close: id % 2 ? stuck : broken }),
+      close: async () => { closes += 1; },
+    };
+  }, (info) => log.push(info), { contextMs: 10 });
+  for (let i = 1; i <= 10; i++) {
+    const context = await runner.newContext();
+    assert.equal(context.id, i);
+    await runner.finishContext(context, "article-" + i);
+  }
+  await runner.close();
+  assert.equal(closes, 10);
+  assert.equal(log.length, 10);
+  assert.deepEqual(log.map((entry) => entry.label), Array.from({ length: 10 }, (_, i) => "article-" + (i + 1)));
+  assert.match(log[0].reason, /exceeded/);
+  assert.match(log[1].reason, /disconnected/);
+});
+
+test("브라우저 자체도 닫히지 않으면 실패를 알리고 종료한다", { timeout: 5000 }, async () => {
+  const runner = createSweepBrowser(async () => ({
+    newContext: async () => ({ close: stuck }),
+    close: stuck,
+  }), () => {}, { contextMs: 10, browserMs: 15 });
+  const context = await runner.newContext();
+  await assert.rejects(runner.finishContext(context, "sample @mobile"), /sample @mobile browser close failed/);
+  await runner.close();
+});
+
+test("Chromium 탭의 종료 응답이 없으면 다음 화면을 새 브라우저에서 실제로 연다", { timeout: 90_000 }, async (t) => {
+  const log = [];
+  const browsers = [];
+  const runner = createSweepBrowser(async () => {
+    const browser = await chromium.launch();
+    browsers.push(browser);
+    return browser;
+  }, (info) => log.push(info), { contextMs: 500 });
+  t.after(async () => {
+    await runner.close();
+    await Promise.all(browsers.map((browser) => browser.close()));
+  });
+  const first = await runner.newContext({ viewport: { width: 390, height: 800 } });
+  const page = await first.newPage();
+  await page.setContent("<main>첫 글</main>");
+  assert.equal(await page.locator("main").innerText(), "첫 글");
+  // 실제 첫 창을 열어 둔 채 종료 응답만 유실시킨다.
+  await runner.finishContext({ close: stuck }, "first @mobile");
+  assert.equal(browsers[0].isConnected(), false);
+  assert.equal(page.isClosed(), true);
+  const second = await runner.newContext({ viewport: { width: 1440, height: 900 } });
+  const next = await second.newPage();
+  await next.setContent("<main>다음 글</main>");
+  assert.equal(await next.locator("main").innerText(), "다음 글");
+  assert.equal(await next.evaluate(() => innerWidth), 1440);
+  await runner.finishContext(second, "next @desktop");
+  await runner.close();
+  assert.equal(browsers.length, 2);
+  assert.deepEqual(log.map((entry) => entry.label), ["first @mobile"]);
+  assert.ok(browsers.every((browser) => !browser.isConnected()));
+});

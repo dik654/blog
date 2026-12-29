@@ -17,6 +17,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
+import { createSweepBrowser } from "./lib/sweep-browser.mjs";
 import { CATEGORY_DOMAIN } from "../src/content/domains.ts";
 import { loadPublicArticleCatalog } from "./lib/public-article-catalog.mjs";
 import { STANDALONE_PAGES } from "../src/content/standalone-pages.ts";
@@ -272,8 +273,11 @@ async function measureViz(page) {
   });
 }
 
-const browser = await chromium.launch();
-const summary = { base, stamp, routes: [] };
+const summary = { base, stamp, routes: [], contextRestarts: [] };
+const browser = createSweepBrowser(() => chromium.launch(), (event) => {
+  summary.contextRestarts.push(event);
+  console.warn("브라우저 재시작", event.label, event.reason);
+});
 let failures = 0;
 
 for (const route of routes) {
@@ -468,7 +472,7 @@ for (const route of routes) {
     result.ok = result.issues.length === 0;
     if (!result.ok) failures += 1;
     entry.viewports[viewport.name] = result;
-    await context.close();
+    await browser.finishContext(context, route + " @" + viewport.name);
     console.log(`${result.ok ? "ok  " : "FAIL"} ${route} @${viewport.name}${result.ok ? "" : "\n     - " + result.issues.join("\n     - ")}`);
   }
   summary.routes.push(entry);
@@ -537,7 +541,7 @@ for (const pagePath of standalonePaths) {
     result.ok = result.issues.length === 0;
     if (!result.ok) failures += 1;
     entry.viewports[viewport.name] = result;
-    await context.close();
+    await browser.finishContext(context, pagePath + " @" + viewport.name);
     console.log(`${result.ok ? "ok  " : "FAIL"} ${pagePath} @${viewport.name}${result.ok ? "" : "\n     - " + result.issues.join("\n     - ")}`);
   }
   summary.routes.push(entry);
