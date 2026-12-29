@@ -2330,16 +2330,16 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "crypto/jolt": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "같은 수치 사례를 역할·조건·공식 원문·반례·자원 경계까지 열 단계로 이어 설명하는 하나의 학습 단위입니다.",
-    "sharedGate": "ADD의 3+4=7은 tracer와 마스크를 적용한 lookup 출력에서 일치합니다."
+    "reviewedAt": "2026-12-30",
+    "rationale": "작은 덧셈 예제 하나를 소스와 실행 결과에서 거듭 확인한다. 계산한 값, 실행한 프로그램과 독자가 보관할 결과물을 같은 예제에서 구분한다.",
+    "sharedGate": "소스와 실행 명령부터 출력까지 따라가며 프로그램의 판본과 입력, 기대한 결과가 일치하는지 확인한다."
   },
   "crypto/prover-memory-and-verifier-cost": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "같은 수치 사례를 역할·조건·공식 원문·반례·자원 경계까지 열 단계로 이어 설명하는 하나의 학습 단위입니다.",
-    "sharedGate": "256MiB 원본, 두 2GiB 평가표, 512MiB−32B 해시가 겹치면 4.75GiB−32B입니다."
+    "reviewedAt": "2026-12-30",
+    "rationale": "한 작업의 자료가 메모리에 동시에 머무는 구간과 결과를 확인할 때 드는 비용을 구별한다. 단위와 측정 조건을 맞춰 같은 작업의 두 비용을 비교한다.",
+    "sharedGate": "최대 메모리를 기록한 시점과 검증 비용을 잰 조건을 각각 표시하고 가정한 값과 실측값을 구분한다."
   },
   "blockchain/pq-account": {
     "action": "keep",
@@ -4527,18 +4527,27 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "같은 execution trace가 AIR constraint, commitment, FRI opening과 verifier 판정으로 이어지는 하나의 STARK lifecycle입니다.",
     "고정 Plonky3 revision과 field·hash configuration을 유지하고, valid trace와 한 칸 변조 trace의 최종 판정을 비교합니다.",
   ),
-  "crypto/proofofsql": KEEP_2026_11_03(
-    "SQL 질의 한 건이 logical plan, column commitment, proof와 결과 검증으로 바뀌는 한 end-to-end 경로입니다.",
-    "동일 table commitment와 query를 고정하고 result row·proof·schema binding을 함께 확인하며 DB 실행 성공과 cryptographic verification을 구분합니다.",
-  ),
-  "crypto/risc0": KEEP_2026_11_03(
-    "17과 23을 받는 guest 실행이 journal 391과 receipt가 되어 ImageID로 검증되는 한 zkVM 요청 경로입니다.",
-    "고정 RISC Zero commit에서 ImageID·exit status·journal·seal을 함께 확인하고, 입력 출처와 업무 의미는 receipt가 보장하지 않는다고 명시합니다.",
-  ),
-  "crypto/scroll-zkevm": KEEP_2026_11_03(
-    "Scroll block witness가 chunk transition, recursive aggregation, program binding과 EVM verifier 판정으로 이어지는 한 release 경로입니다.",
-    "fork version·state root·message queue·child program identity·public input·VK가 모두 같은 bundle에 결속되고 하나라도 다르면 거절되는지 확인합니다.",
-  ),
+  "crypto/proofofsql": {
+    "action": "keep",
+    "rationale": "작은 표에 같은 질의를 적용해 조건에 맞는 행과 합계를 확인한다. 원본 표, 질의, 실행 결과, 확인 기록을 한 사례에서 대조한다.",
+    "sharedGate": "표의 판본과 조건을 고정하고 손으로 구한 합계와 라이브러리의 응답이 같은지 확인한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-30"
+  },
+  "crypto/risc0": {
+    "action": "keep",
+    "rationale": "예제 프로그램을 빌드해 실행하고 결과 기록을 확인한다. 프로그램 식별자와 공개한 결과, 실행을 나눈 단위를 구별하는 데 같은 예제를 쓴다.",
+    "sharedGate": "빌드한 프로그램의 식별자와 공개한 결과를 예상값과 대조하고 실행 기록에 남길 항목을 고른다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-30"
+  },
+  "crypto/scroll-zkevm": {
+    "action": "keep",
+    "rationale": "같은 블록 묶음이 실행 단계와 묶음 처리 단계를 거쳐 제출되는 순서를 설명한다. 판본이 바뀔 때 비교할 입력과 기록도 이 사례에 맞춘다.",
+    "sharedGate": "블록의 순서와 판본을 고정하고 각 단계의 출력이 다음 단계에서 받은 값과 맞는지 확인한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-30"
+  },
   "crypto/sp1": KEEP_2026_11_03(
     "ELF 프로그램과 stdin이 execution record, proof와 verifier input으로 바뀌는 단일 zkVM lifecycle입니다.",
     "고정 SP1 revision에서 program VK·public values·proof를 함께 고정하고 잘못된 program 또는 public value를 거절하는지 확인합니다.",
@@ -6445,9 +6454,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/hyperplonk": "82377dec1c48ba56",
   "crypto/libiop": "5fb8ccdfd63b0973",
   "crypto/plonky3": "f3b5db9de333874e",
-  "crypto/proofofsql": "40085cab815c2a36",
-  "crypto/risc0": "fa8e4a81182ff7c5",
-  "crypto/scroll-zkevm": "401d6a4781a4d9a6",
+  "crypto/proofofsql": "4dc5d05cc480d49f",
+  "crypto/risc0": "85756fd658ad5a81",
+  "crypto/scroll-zkevm": "8b3b1c5a5642ac91",
   "crypto/sp1": "d415533f46fa763a",
   "dispute-resolution/settlement-and-access": "0c83920efc1e1f33",
   "elections/voting-paradoxes": "960eb1cef67682fd",
@@ -6463,12 +6472,12 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/cuda-matrix-multiply": "920ad1de7362140d",
 "crypto/constraint-systems":"b3ce138e3d7cbb75",
 "crypto/fri":"d9be983c448939d6",
-"crypto/jolt":"0e98ef8a30646896",
+"crypto/jolt":"2fa61518a58a36dc",
 "crypto/ml-kem-and-noisy-equations":"5b047cab1e5cb0ab",
 "crypto/nova":"a82b4fd362afcf66",
 "crypto/polycommit":"08fa1b38ac8cdbbf",
 "crypto/post-quantum-signatures":"3f722ee215a76834",
-"crypto/prover-memory-and-verifier-cost":"29c4088efc442ee4",
+"crypto/prover-memory-and-verifier-cost":"366be77b2cf82e25",
 "crypto/quantum-computing-and-cryptographic-risk":"05bb0a4005694364",
 "crypto/quantum-key-distribution":"71e5883737f2bebb",
 "crypto/snark-overview":"4c0a85fc55e6d1de",

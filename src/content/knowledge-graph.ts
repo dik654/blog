@@ -16274,7 +16274,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Scroll OpenVM chunk state transition",
     definition:
-      "Version과 fork 이름을 맞춘 ChunkWitness의 block·state·code를 선택 hard fork의 sbv verifier로 재실행해 pre/post state root, transaction digest, message queue hashes와 block contexts를 ChunkInfo로 만드는 현재 Scroll OpenVM guest 경계입니다.",
+      "Scroll의 OpenVM 게스트는 버전과 포크 이름이 맞는 ChunkWitness에서 블록과 상태, 코드를 읽고 해당 포크의 sbv 검증기로 재실행한다. 전후 상태 루트, 거래 요약값, 메시지 대기열 해시와 블록 정보를 ChunkInfo에 넣는다.",
     canonicalHref: "/cs/crypto/scroll-zkevm#chunk-execution",
   },
   "scroll-proof-program-binding": {
@@ -16283,7 +16283,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Scroll public input · program binding",
     definition:
-      "Versioned ChunkInfo·BatchInfo·BundleInfo의 Keccak public-input hash와 OpenVM guest EXE·VM commitments를 함께 검증해 같은 공개값을 내는 다른 program·VM proof를 Scroll proof로 받아들이지 않는 identity 계약입니다.",
+      "버전별 ChunkInfo, BatchInfo, BundleInfo의 Keccak 공개 입력 해시와 OpenVM의 EXE, VM 식별값을 함께 대조한다. 공개값이 같아도 다른 프로그램이나 설정에서 나온 증명은 거절한다.",
     canonicalHref: "/cs/crypto/scroll-zkevm#chunk-proof",
   },
   "scroll-recursive-proof-continuity": {
@@ -16292,7 +16292,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Scroll recursive proof continuity",
     definition:
-      "Batch·bundle OpenVM guest가 expected child commitments, deferred child proof, witness에서 계산한 PI hash, 인접 chunk·batch의 chain·state root·batch hash·message queue 연속성을 함께 확인해 여러 따로 유효한 proof를 하나의 연속 state history로 접는 계약입니다.",
+      "배치와 번들의 게스트는 기대한 하위 프로그램의 식별값, 뒤로 미룬 증명 검증, 이웃한 청크와 배치의 연결, 실행 자료에서 계산한 PI 해시를 확인한다. 체인과 상태 루트, 배치 해시와 메시지 대기열이 이어져야 여러 증명을 하나의 상태 이력으로 모을 수 있다.",
     canonicalHref: "/cs/crypto/scroll-zkevm#batch-aggregation",
   },
   "scroll-zkevm-release-gate": {
@@ -16301,7 +16301,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Scroll OpenVM proof release gate",
     definition:
-      "Fork mismatch, state·data·queue mutation, child EXE·VM·PI·continuity mismatch와 final VK/verifier substitution을 pinned source·assets에서 거절한 뒤 execution·STARK·aggregation·SNARK·verifier gas와 release provenance·rollback을 평가하는 절차입니다.",
+      "고정된 소스와 파일에서 포크와 상태, 데이터와 대기열, 하위 EXE와 VM, PI와 연결 관계, 마지막 검증 키나 검증기가 다르면 거절하는지 확인한다. 실행과 STARK, 집계와 SNARK, 검증 가스를 따로 측정하고 배포 이력과 복구 가능성을 살핀다.",
     canonicalHref: "/cs/crypto/scroll-zkevm#release",
   },
   "railgun-note-nullifier-state-transition": {
@@ -16364,7 +16364,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "명령 계산과 lookup 검사",
     definition:
-      "기계 명령의 계산을 lookup 주장과 다항식의 합 검사로 연결합니다.",
+      "기계 명령의 계산이 맞는지 표 조회와 다항식의 합 검사로 확인한다.",
     canonicalHref: "/cs/crypto/jolt#lookup-sumcheck",
   },
   "jolt-bytecode-trace-claim-artifact": {
@@ -16373,7 +16373,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "프로그램·기록·공개값의 결속",
     definition:
-      "프로그램·초기 자료·공개 입출력과 실행 길이를 증명할 주장에 묶습니다.",
+      "프로그램과 초기 자료, 공개 입출력, 실행 길이를 함께 검증한다.",
     canonicalHref: "/cs/crypto/jolt#artifact",
   },
   "jolt-release-gate": {
@@ -16382,7 +16382,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Jolt 버전과 실행 조건",
     definition:
-      "버전·명령 집합·프로그램·보안 설정·하드웨어를 고정해 결과와 비용을 비교합니다.",
+      "버전과 명령 집합, 프로그램, 보안 설정, 하드웨어를 고정하고 결과와 비용을 비교한다.",
     canonicalHref: "/cs/crypto/jolt#release",
   },
   "libiop-r1cs-oracle-reduction-profile": {
@@ -16688,7 +16688,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SQL relational query arithmetization",
     definition:
-      "SELECT·filter·projection·aggregation의 typed row semantics를 field columns, selector indicators, equality/range/string gadgets와 aggregate identities로 바꿔 proof relation으로 고정하는 변환입니다.",
+      "자료형이 있는 행에서 SELECT와 조건 검사, 열 선택과 집계의 의미를 유한체의 열과 선택 표시, 값과 범위 및 문자열 검사, 집계 등식으로 나타낸다.",
     canonicalHref: "/cs/crypto/proofofsql#query-relation",
   },
   "sql-table-commitment-snapshot-schema": {
@@ -16697,7 +16697,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SQL table length · column commitment dataset boundary",
     definition:
-      "현재 Proof-of-SQL verifier가 외부 accessor에서 얻은 table length·row range·참조 열 commitments를 proof plan·result와 함께 transcript에 넣어 query proof의 dataset 입력을 정하고, snapshot freshness·version 선택은 애플리케이션 정책으로 남기는 경계입니다.",
+      "검증자는 외부 인터페이스로 표 길이, 행 범위와 참조 열의 커밋먼트를 가져와 계획 및 결과와 함께 기록한다. 데이터의 시점과 버전 선택은 앱이 맡는다.",
     canonicalHref: "/cs/crypto/proofofsql#statement",
   },
   "sql-sumcheck-query-reduction": {
@@ -16706,7 +16706,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "SQL query sumcheck reduction",
     definition:
-      "Row selector와 aggregate columns를 포함한 SQL ZeroSum 관계를 Boolean-hypercube claim으로 만들고, 5행이면 3개 variables·8 vertices·3 rounds를 거쳐 random point evaluations까지 축소하는 방법입니다.",
+      "행을 고르는 표시와 집계 열이 포함된 SQL의 ZeroSum 관계를 초입방체의 합으로 본다. 5행이라면 변수 3개와 꼭짓점 8개를 써서 3라운드 뒤 한 점의 평가값으로 줄인다.",
     canonicalHref: "/cs/crypto/proofofsql#row-space",
   },
   "sql-commitment-evaluation-opening": {
@@ -16715,7 +16715,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SQL commitment evaluation · generic batch opening",
     definition:
-      "First-round·참조 열·final-round MLEs의 random-point evaluations를 transcript challenge로 한 linear combination에 접고 CommitmentEvaluationProof 구현의 new·verify_batched_proof로 column commitments에 결속하는 방법입니다.",
+      "첫 단계와 참조 열, 마지막 단계의 MLE를 한 점에서 평가한다. 기록의 질문값으로 선형 결합한 뒤 CommitmentEvaluationProof의 new와 verify_batched_proof로 열의 커밋먼트와 대조한다.",
     canonicalHref: "/cs/crypto/proofofsql#proof-shape",
   },
   "dory-vector-commitment-opening": {
@@ -16724,7 +16724,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Dory vector commitment · opening",
     definition:
-      "Pairing groups의 structured vector commitments와 recursive inner-product reductions로 random linear-combination evaluation을 결속하는 Dory 방식입니다. 현재 Proof-of-SQL의 generic CP 경계가 선택할 수 있는 구현 중 하나이지 전체 protocol의 고정 opening은 아닙니다.",
+      "Dory는 페어링군의 구조화된 벡터 커밋먼트와 재귀적 내적 축소를 써서 임의로 선형 결합한 평가값을 확인한다. Proof of SQL에서 선택할 수 있는 CP 구현 중 하나다.",
     canonicalHref: "/cs/crypto/proofofsql#proof-shape",
   },
   "sql-proof-statement-transcript": {
@@ -16733,7 +16733,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Proof-of-SQL statement · transcript binding",
     definition:
-      "SETUP_HASH, serialized proof plan, returned result table, table lengths, referenced column commitments, min row와 ordered proof messages를 challenge transcript에 흡수해 plan·result·dataset input substitution을 막는 계약입니다.",
+      "SETUP_HASH, 직렬화한 계획, 반환 표, 표 길이, 참조 열의 커밋먼트, 시작 행과 순서가 정해진 메시지를 기록해 같은 계획과 결과, 데이터를 검증하도록 한다.",
     canonicalHref: "/cs/crypto/proofofsql#statement",
   },
   "proofofsql-release-gate": {
@@ -16742,7 +16742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Proof-of-SQL correctness · performance release gate",
     definition:
-      "Pinned source/query/serialization/length/column-commitment/setup profile에서 wrong type/filter/aggregate/result/length/commitment/opening을 거절하고, 실행한 CPU focused tests와 Linux+blitzar integration 경계를 분리한 뒤 ingest/commit/execute/sumcheck/open/verify/GPU/RSS/proof costs를 비교하는 채택 절차입니다.",
+      "코드와 쿼리, 직렬화 방식, 길이, 커밋먼트와 설정을 고정한다. 자료형과 조건, 집계 결과와 길이, 커밋먼트와 열기 결과가 틀리면 거절하는지 본다. CPU 시험과 리눅스의 blitzar 통합 시험을 나누고 반입, 고정, 조회, 합 검사, 열기, 검증과 GPU, RSS, 증명 비용을 견준다.",
     canonicalHref: "/cs/crypto/proofofsql#release",
   },
   "bulletproofs-range-bit-decomposition": {
@@ -19669,7 +19669,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RISC Zero method · ImageID artifact",
     definition:
-      "Guest source·toolchain에서 만든 MULTIPLY_ELF와 verifier가 신뢰 경로에서 고정한 MULTIPLY_ID·journal schema를 하나의 배포 identity로 묶는 artifact입니다.",
+      "게스트 소스와 빌드 도구로 만든 MULTIPLY_ELF, 검증자가 신뢰하는 출처에서 정한 MULTIPLY_ID와 공개 기록의 형식을 하나의 배포 단위로 관리한다.",
     canonicalHref: "/cs/crypto/risc0#method-artifact",
   },
   "risc0-session-segment-execution-receipt": {
@@ -19678,7 +19678,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RISC Zero session · segment receipt",
     definition:
-      "각 segment seal, 이전 post→다음 pre digest, 비최종 SystemSplit·output None과 최종 claim을 순서대로 연결한 composite execution receipt입니다.",
+      "각 구간의 증명 데이터와 앞뒤 상태의 요약값을 순서대로 대조한다. 마지막 구간 전에는 종료 코드가 SystemSplit이고 출력은 None이어야 한다. 이 구간들을 최종 실행 내역에 연결한 것이 복합 영수증이다.",
     canonicalHref: "/cs/crypto/risc0#session-segments",
   },
   "risc0-receipt-claim-journal-binding": {
@@ -19687,7 +19687,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RISC Zero receipt claim · journal binding",
     definition:
-      "verify_integrity의 seal·journal 결속과 verify(ImageID)의 Halted(0)·expected ImageID·journal digest·빈 assumptions claim 비교를 구별하는 verification 경계입니다.",
+      "verify_integrity는 증명 데이터와 공개 기록의 일치를 검사한다. verify(ImageID)는 여기에 더해 Halted(0), 기대한 ImageID, 공개 기록의 요약값과 빈 전제 목록을 포함한 실행 내역까지 대조한다.",
     canonicalHref: "/cs/crypto/risc0#receipt-claim",
   },
   "risc0-zkvm-release-gate": {
@@ -19696,7 +19696,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RISC Zero zkVM release gate",
     definition:
-      "Native output parity, wrong method/journal/exit/segment/seal·metadata misuse와 rows·padding·instructions·stage time·receipt bytes·memory를 검사해 artifact를 채택하거나 rollback하는 절차입니다.",
+      "가상 머신 밖에서 구한 결과와 대조하고 프로그램, 공개 기록, 종료 코드, 구간과 증명 데이터의 오류나 메타데이터 오용을 살핀다. 행 수와 채움 행, 명령 수, 단계별 시간, 영수증 크기와 메모리를 확인해 새 버전을 채택하거나 이전 버전으로 돌아간다.",
     canonicalHref: "/cs/crypto/risc0#release-gate",
   },
   "sp1-elf-program-key-artifact": {
@@ -35835,7 +35835,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "one-hot-memory-increment-check",
     canonicalHref: "/cs/crypto/jolt#artifact",
     definition:
-      "한 주소의 선택과 값의 변화량을 연결해 메모리 읽기·쓰기를 검사합니다.",
+      "고른 주소의 값이 얼마나 바뀌었는지 따져 메모리에서 읽고 쓴 값을 검사한다.",
     label: "주소 선택과 변화량을 이용한 메모리 검사",
     kind: "method",
     domain: "computer-science",
@@ -35844,7 +35844,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "proof-memory-live-set",
     canonicalHref: "/cs/crypto/prover-memory-and-verifier-cost#mechanism",
     definition:
-      "실행 시점마다 함께 남은 버퍼의 바이트를 더하여 메모리 최고점을 계산합니다.",
+      "각 시점에 함께 남은 버퍼의 바이트를 더한 뒤 가장 큰 합을 찾는다.",
     label: "증명 생성의 동시 생존 메모리",
     kind: "method",
     domain: "computer-science",
@@ -35853,7 +35853,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "msm-window-memory-tradeoff",
     canonicalHref: "/cs/crypto/prover-memory-and-verifier-cost#source",
     definition:
-      "MSM의 창을 넓히면 묶음 수는 줄어도 버킷 수가 커져 메모리가 늘 수 있습니다.",
+      "MSM에서 창을 넓히면 묶음이 줄어도 각 묶음의 버킷 수가 늘어 더 큰 메모리가 필요할 수 있다.",
     label: "MSM 창 크기와 메모리의 교환 관계",
     kind: "method",
     domain: "computer-science",
@@ -35862,7 +35862,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "evm-proof-verification-cost",
     canonicalHref: "/cs/crypto/prover-memory-and-verifier-cost#comparison",
     definition:
-      "증거 검증의 암호 원시 연산 가스와 전체 거래 비용을 나누어 셉니다.",
+      "증명 검증에 쓰는 내장 연산의 가스와 거래 전체에 드는 비용을 구분한다.",
     label: "EVM 증거 검증 원시 연산 비용",
     kind: "metric",
     domain: "computer-science",
@@ -35871,7 +35871,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "proof-wrapper-security-boundary",
     canonicalHref: "/cs/crypto/prover-memory-and-verifier-cost#limits",
     definition:
-      "다른 증명으로 감싸면 최종 검증 비용과 함께 생성 비용·키·보안 가정이 바뀝니다.",
+      "증명을 다른 증명으로 감싸면 최종 검증 비용과 함께 생성 비용, 키와 보안 가정도 바뀐다.",
     label: "증명 압축 wrapper의 비용과 보안 가정",
     kind: "concept",
     domain: "computer-science",
@@ -71696,28 +71696,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "scroll-proof-program-binding",
     relation: "produces",
     reason:
-      "재실행한 ChunkInfo를 version별로 직렬화한 PI hash와 그 값을 만든 guest·VM commitments를 proof에 결속합니다.",
+      "실행을 재현해 얻은 ChunkInfo를 버전별로 직렬화해 PI 해시를 구한다. 증명은 이 해시와 해당 프로그램, VM의 식별값을 연결한다.",
   },
   {
     from: "scroll-proof-program-binding",
     to: "scroll-recursive-proof-continuity",
     relation: "enables",
     reason:
-      "Parent guest가 expected child program identity와 proof public values를 신뢰할 수 있어야 인접 state와 message queue 연결을 검증할 수 있습니다.",
+      "상위 게스트가 인접한 상태와 대기열의 연결을 믿으려면 하위 프로그램의 식별값과 공개값이 모두 맞아야 한다.",
   },
   {
     from: "halo2-keygen-prove-verify-pipeline",
     to: "scroll-proof-program-binding",
     relation: "extends",
     reason:
-      "최종 OpenVM bundle root proof를 Halo2 SNARK로 감싸 EVM verifier에서 expected EXE·VM commitments와 함께 확인합니다.",
+      "마지막 OpenVM 번들 증명을 Halo2 SNARK로 감싸고 EVM 검증기에서 기대한 EXE와 VM 식별값에 맞춰 확인한다.",
   },
   {
     from: "scroll-recursive-proof-continuity",
     to: "scroll-zkevm-release-gate",
     relation: "evaluates",
     reason:
-      "Wrong fork·state·queue·child identity·PI·continuity·VK를 각 실행·집계·검증 경계에서 거절하고 단계별 비용을 측정합니다.",
+      "실행과 집계, 검증 단계에서 포크와 상태, 대기열, 하위 프로그램과 공개 입력, 연속성이나 검증 키가 맞지 않으면 거절하는지 확인하고 비용을 따로 잰다.",
   },
   {
     from: "poseidon-parameter-profile",
@@ -71808,35 +71808,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "jolt-instruction-lookup-sumcheck-lowering",
     relation: "prerequisite",
     reason:
-      "Instruction table·trace columns를 Boolean-hypercube multilinear evaluations로 읽어 lookup claim을 만듭니다.",
+      "명령표와 실행 기록의 열을 불리언 초입방체에서의 다중선형 평가값으로 읽어 어떤 값을 조회했는지 표현한다.",
   },
   {
     from: "sumcheck-round-reduction",
     to: "jolt-instruction-lookup-sumcheck-lowering",
     relation: "extends",
     reason:
-      "Generic hypercube sumcheck를 Jolt instruction lookup·memory consistency claims의 random-point openings으로 구체화합니다.",
+      "초입방체에서의 합 검사를 써서 Jolt가 조회한 명령과 메모리 기록이 일관되는지 한 점에서 커밋먼트를 열어 확인한다.",
   },
   {
     from: "jolt-instruction-lookup-sumcheck-lowering",
     to: "jolt-bytecode-trace-claim-artifact",
     relation: "produces",
     reason:
-      "Opcode semantics·memory·I/O claims와 trace length를 program hash에 결속한 proof artifact를 만듭니다.",
+      "연산 코드의 의미와 메모리, 입출력, 실행 기록의 길이를 프로그램 해시에 연결한 증명을 만든다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
     to: "jolt-bytecode-trace-claim-artifact",
     relation: "prerequisite",
     reason:
-      "Program·I/O·profile을 transcript에 흡수하기 전 exact bytes와 domain을 고정합니다.",
+      "프로그램, 입출력, 설정을 검증 기록에 넣기 전에 정확한 바이트와 적용 영역을 정한다.",
   },
   {
     from: "jolt-bytecode-trace-claim-artifact",
     to: "jolt-release-gate",
     relation: "evaluates",
     reason:
-      "Interpreter parity와 wrong opcode·memory·I/O·opening을 pinned artifact에서 검사합니다.",
+      "같은 빌드에서 인터프리터의 결과와 대조하고 명령과 메모리, 입출력, 커밋먼트 열기 결과의 오류를 가려내는지 살핀다.",
   },
   {
     from: "r1cs-bilinear-row",
@@ -72214,98 +72214,98 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sql-relational-query-arithmetization",
     relation: "extends",
     reason:
-      "SQL query/result를 public instance, committed rows와 auxiliary columns를 witness relation으로 만듭니다.",
+      "SQL 쿼리와 결과를 공개 입력으로, 고정한 행과 보조 열을 증명에 쓸 자료로 표현한다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
     to: "sql-table-commitment-snapshot-schema",
     relation: "prerequisite",
     reason:
-      "Proof plan·result·table lengths·column commitments의 canonical transcript serialization 경계를 정의합니다.",
+      "증명 계획과 결과, 표 길이와 열별 커밋먼트를 어떤 순서와 형식으로 기록할지 정한다.",
   },
   {
     from: "commitment-binding-hiding-separation",
     to: "sql-table-commitment-snapshot-schema",
     relation: "constrains",
     reason:
-      "참조 열의 tamper binding과 row/value hiding·freshness를 서로 다른 property로 유지합니다.",
+      "참조한 열의 변경을 구별하는 성질과 행이나 값을 숨기는 성질, 데이터 최신성을 따로 확인한다.",
   },
   {
     from: "sql-relational-query-arithmetization",
     to: "sql-sumcheck-query-reduction",
     relation: "produces",
     reason:
-      "Filter/aggregate row identities를 Boolean-hypercube sum claim으로 넘깁니다.",
+      "조건에 따른 행 선택과 집계 등식을 초입방체의 합으로 표현한다.",
   },
   {
     from: "sumcheck-round-reduction",
     to: "sql-sumcheck-query-reduction",
     relation: "extends",
     reason:
-      "Generic sumcheck를 typed SQL selector·aggregate columns의 evaluation claim에 구체화합니다.",
+      "일반적인 합 검사를 SQL의 자료형에 맞춘 선택 표시와 집계 열의 평가에 적용한다.",
   },
   {
     from: "multilinear-extension-boolean-hypercube",
     to: "sql-sumcheck-query-reduction",
     relation: "prerequisite",
     reason:
-      "Committed table columns와 selector를 random row-coordinate point에서 평가합니다.",
+      "고정한 표의 열과 선택 표시를 같은 임의의 행 좌표에서 평가한다.",
   },
   {
     from: "sql-table-commitment-snapshot-schema",
     to: "sql-commitment-evaluation-opening",
     relation: "produces",
     reason:
-      "참조 열 commitments의 random-point evaluations를 generic batch opening에서 확인합니다.",
+      "참조 열을 한 점에서 평가한 값은 여러 커밋먼트를 한 번에 열어 확인한다.",
   },
   {
     from: "dory-vector-commitment-opening",
     to: "sql-commitment-evaluation-opening",
     relation: "extends",
     reason:
-      "Dory는 Proof-of-SQL의 CommitmentEvaluationProof abstraction을 구현할 수 있는 opening 방식 중 하나입니다.",
+      "Dory는 Proof of SQL의 CommitmentEvaluationProof 인터페이스를 구현할 수 있는 방식 중 하나다.",
   },
   {
     from: "cyclic-subgroup-dlp",
     to: "dory-vector-commitment-opening",
     relation: "prerequisite",
     reason:
-      "Dory commitment/opening의 pairing-group binding security assumptions에 연결합니다.",
+      "Dory에서 커밋먼트를 만들고 열 때는 페어링군에 둔 구속성 가정을 전제로 한다.",
   },
   {
     from: "sql-sumcheck-query-reduction",
     to: "sql-proof-statement-transcript",
     relation: "produces",
     reason:
-      "Query AST/result와 round messages/final openings을 같은 statement transcript에 결속합니다.",
+      "쿼리 구문 트리와 결과, 라운드별 메시지와 마지막 열기 결과를 같은 기록에 넣는다.",
   },
   {
     from: "sql-table-commitment-snapshot-schema",
     to: "sql-proof-statement-transcript",
     relation: "prerequisite",
     reason:
-      "Proof가 verifier가 제공한 table lengths·row range·column commitments를 대상으로 challenge를 생성합니다.",
+      "검증자가 준 표의 길이와 행 범위, 열별 커밋먼트를 반영해 질문값을 만든다.",
   },
   {
     from: "snark-fiat-shamir-statement-binding",
     to: "sql-proof-statement-transcript",
     relation: "extends",
     reason:
-      "Generic commit-first ordering을 serialized proof plan·result·lengths·column commitments·sumcheck messages에 적용합니다.",
+      "질문값보다 먼저 고정하는 순서를 직렬화한 계획과 결과, 길이, 열별 커밋먼트와 합 검사 메시지에 적용한다.",
   },
   {
     from: "sql-commitment-evaluation-opening",
     to: "proofofsql-release-gate",
     relation: "evaluates",
     reason:
-      "Wrong column evaluation·opening·commitment scheme/setup profile을 release corpus에서 거절합니다.",
+      "배포 전 시험에서 열의 평가값과 열기 결과, 커밋먼트 방식이나 설정이 다르면 거절하는지 확인한다.",
   },
   {
     from: "sql-proof-statement-transcript",
     to: "proofofsql-release-gate",
     relation: "evaluates",
     reason:
-      "Plan/result/length/commitment substitution과 round reorder를 검증합니다.",
+      "계획과 결과, 길이와 커밋먼트, 라운드 순서가 달라진 경우를 검사한다.",
   },
   {
     from: "pedersen-hiding-binding-boundary",
@@ -75130,35 +75130,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "risc0-method-image-id-artifact",
     relation: "prerequisite",
     reason:
-      "Guest program과 public I/O를 실행 trace statement로 펼칠 method identity를 고정합니다.",
+      "게스트 프로그램과 공개 입출력이 어떤 실행을 뜻하는지 확인할 수 있도록 프로그램 식별자를 고정한다.",
   },
   {
     from: "risc0-method-image-id-artifact",
     to: "risc0-session-segment-execution-receipt",
     relation: "prerequisite",
     reason:
-      "같은 ImageID와 input schema의 segments만 하나의 session으로 연결됩니다.",
+      "ImageID와 입력 형식이 같은 구간들만 하나의 실행으로 연결한다.",
   },
   {
     from: "air-transition-boundary-constraints",
     to: "risc0-session-segment-execution-receipt",
     relation: "extends",
     reason:
-      "Generic trace boundary를 segment pre/post machine-state continuity로 구체화합니다.",
+      "실행 기록의 경계에서는 앞 구간의 종료 상태와 다음 구간의 시작 상태가 이어지는지 확인한다.",
   },
   {
     from: "risc0-session-segment-execution-receipt",
     to: "risc0-receipt-claim-journal-binding",
     relation: "produces",
     reason:
-      "완료된 session의 exit와 journal이 expected ReceiptClaim을 만듭니다.",
+      "완료된 실행의 종료 코드와 공개 기록으로 기대하는 ReceiptClaim을 구성한다.",
   },
   {
     from: "risc0-receipt-claim-journal-binding",
     to: "risc0-zkvm-release-gate",
     relation: "evaluates",
     reason:
-      "Wrong method/output/exit/seal 거절과 rows·instructions·stage 비용이 method artifact 채택을 결정합니다.",
+      "프로그램과 출력, 종료 코드, 증명 데이터가 틀리면 거절하는지 확인한다. 행 수와 명령 수, 단계별 비용도 새 프로그램 채택 여부를 결정하는 기준이다.",
   },
   {
     from: "stark-execution-trace",
@@ -92660,20 +92660,20 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "jolt-instruction-lookup-sumcheck-lowering",
     to: "one-hot-memory-increment-check",
     relation: "prerequisite",
-    reason: "명령 계산의 주장에 실제 주소와 값의 읽기·쓰기 연결을 추가합니다.",
+    reason: "명령의 계산과 함께 실제 주소에서 읽고 쓴 값을 확인한다.",
   },
   {
     from: "one-hot-memory-increment-check",
     to: "jolt-bytecode-trace-claim-artifact",
     relation: "produces",
     reason:
-      "메모리 검사가 프로그램·공개값에 묶인 전체 실행 주장의 일부가 됩니다.",
+      "메모리 검사는 프로그램과 공개값에 연결한 전체 실행 검증의 일부다.",
   },
   {
     from: "stark-lde-fri-pipeline",
     to: "proof-memory-live-set",
     relation: "produces",
-    reason: "평가 확장과 표 고정에서 생기는 원본·작업표·해시 버퍼를 셉니다.",
+    reason: "평가 범위를 확장하고 표를 고정할 때는 원본과 작업표, 해시를 보관할 버퍼를 센다.",
   },
   {
     from: "gpu-memory-traffic-hierarchy",
@@ -92685,34 +92685,34 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "proof-memory-live-set",
     to: "msm-window-memory-tradeoff",
     relation: "prerequisite",
-    reason: "MSM의 단계별 배열 생존량으로 창 크기의 최고점을 계산합니다.",
+    reason: "MSM에서 단계마다 남아 있는 배열 크기를 더해 창의 크기에 따른 최대 사용량을 구한다.",
   },
   {
     from: "polynomial-commitment-interface",
     to: "evm-proof-verification-cost",
     relation: "prerequisite",
     reason:
-      "커밋먼트 평가 검사를 어떤 곡선 원시 연산으로 수행하는지 구분합니다.",
+      "커밋먼트의 평가값을 확인할 때 어떤 곡선 연산을 쓰는지 구분한다.",
   },
   {
     from: "evm-proof-verification-cost",
     to: "proof-wrapper-security-boundary",
     relation: "constrains",
     reason:
-      "검증 비용을 바꾸는 wrapper를 선택할 때 생성 비용과 가정이 추가됩니다.",
+      "검증 비용을 바꾸려고 다른 증명으로 감싸면 새 증명을 만드는 비용과 가정이 추가된다.",
   },
   {
     from: "stark-transparent-hash-security-boundary",
     to: "proof-wrapper-security-boundary",
     relation: "constrains",
     reason:
-      "안쪽의 해시 가정은 바깥 곡선 증명의 양자 공격 가정을 대체하지 않습니다.",
+      "안쪽에서 해시에 둔 가정과 바깥쪽 곡선 증명이 양자 환경에서 요구하는 가정은 따로 확인한다.",
   },
   {
     from: "proof-memory-live-set",
     to: "snark-succinctness-cost-boundary",
     relation: "evaluates",
-    reason: "작은 증거와 큰 생성 작업 공간을 실제 바이트로 분리해 비교합니다.",
+    reason: "증거가 차지하는 바이트와 만드는 동안 작업 공간에 필요한 바이트를 따로 계산해 비교한다.",
   },
 
   {

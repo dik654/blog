@@ -52,35 +52,35 @@ const SCENES = [
     summary: "2²⁰행 × 64열 × 4B = 256MiB",
     shown: 1,
     release: false,
-    note: "실행표 1,048,576행에 행마다 64개 값, 값마다 4바이트를 곱하면 268,435,456바이트, 곧 256MiB입니다. 행·열·값 크기는 설명용 가정입니다.",
+    note: "실행표 1,048,576행에 행마다 64개, 값마다 4바이트를 곱하면 268,435,456바이트, 곧 256MiB다. 행과 열의 수, 값 하나의 크기는 설명을 위한 가정이다.",
   },
   {
     label: "8배 위치에서 평가한 표",
     summary: "256MiB + 2GiB = 2.25GiB",
     shown: 2,
     release: false,
-    note: "표를 8배 많은 위치에서 평가하면 256MiB × 8 = 2GiB입니다. 원본을 아직 들고 있으면 두 버퍼가 같은 순간에 남습니다.",
+    note: "8배 많은 위치에서 표를 평가하면 256MiB × 8 = 2GiB다. 원본도 두면 두 버퍼가 동시에 메모리를 차지한다.",
   },
   {
     label: "변환하는 동안 출력이 겹치면",
     summary: "256MiB + 2GiB + 2GiB = 4.25GiB",
     shown: 3,
     release: false,
-    note: "변환 동안 출력용 2GiB가 추가될 수 있습니다. 입력과 출력, 원본을 함께 보관한다는 가정이면 이 순간 4.25GiB입니다.",
+    note: "변환 중에는 출력에 쓸 2GiB가 더 필요할 수 있다. 입력과 출력, 원본을 모두 보관하면 4.25GiB다.",
   },
   {
     label: "해시 자료까지 모두 남기면",
     summary: "최고점 ≈4.75GiB",
     shown: 4,
     release: false,
-    note: "8배 표의 행 L=8,388,608개를 잎으로 둔 완전 이진트리는 노드 2L−1개 × 32바이트 = 536,870,880바이트입니다. 아무것도 해제하지 않으면 ④가 가장 높습니다.",
+    note: "8배로 확장한 표의 행 L=8,388,608개가 잎이 된다. 완전 이진트리의 노드 2L−1개 × 32바이트 = 536,870,880바이트다. 모두 남기면 ④에서 메모리를 가장 많이 쓴다.",
   },
   {
     label: "해시 전에 입력표를 해제하면",
     summary: "④ ≈2.75GiB · 가장 높은 막대는 ③ 4.25GiB",
     shown: 4,
     release: true,
-    note: "④의 합은 256MiB + 2GiB + 512MiB ≈ 2.75GiB로 2GiB 줄지만, 입력·출력을 함께 둔 ③ 4.25GiB가 남아 이 가정의 최고점은 ③입니다. 변환이 제자리에서 덮어쓰면 ③도 달라집니다.",
+    note: "④에서 256MiB + 2GiB + 512MiB ≈ 2.75GiB로 2GiB가 줄어든다. 그래도 입출력을 함께 둔 ③의 4.25GiB가 남아 ③이 가장 크다. 같은 자리에 덮어쓰면 ③도 달라진다.",
   },
 ] as const;
 
@@ -97,15 +97,15 @@ const y = (mib: number) => BASE_Y - (mib / MAX_MIB) * (BASE_Y - TOP_Y);
 const colX = (index: number) => LEFT + index * STEP + (STEP - COL_W) / 2;
 const total = (parts: readonly Part[]) => parts.reduce<number>((sum, part) => sum + SIZE[part], 0);
 const fmt = (mib: number) => (mib < 1024 ? `${mib}MiB` : `${Number((mib / 1024).toFixed(2))}GiB`);
-/** 해시 자료가 512MiB보다 32바이트 작아서 해시가 들어간 합은 "≈"로 표시합니다. */
+/** 해시 자료가 512MiB보다 32바이트 작아서 해시가 들어간 합은 "≈"로 표시한다. */
 const hasHash = (parts: readonly Part[]) => parts.includes("hash");
 
 export default function LiveBufferPeakViz() {
   return (
     <SceneShell
-      eyebrow="동시 생존량"
-      title="순간마다 남은 버퍼를 쌓고 가장 높은 막대를 고릅니다"
-      description="막대 하나가 실행의 한 순간이고, 칸은 그 순간 아직 해제되지 않은 버퍼입니다. 3·7절의 크기(설명용 가정)를 그대로 쓰며 특정 증명기의 실측값이 아닙니다."
+      eyebrow="동시에 쓰는 메모리"
+      title="각 순간에 남은 버퍼를 쌓아 가장 높은 막대를 찾는다"
+      description="막대 하나가 한 시점이고 칸은 그때 남은 버퍼다. 3절과 7절에서 가정한 크기를 썼다. 특정 증명기에서 측정한 값은 아니다."
       ariaLabel="원본, 평가표, 변환 출력, 해시 자료가 순간별로 쌓이는 메모리 막대와 최고점"
       scenes={SCENES}
       render={(active) => {
@@ -166,7 +166,7 @@ export default function LiveBufferPeakViz() {
               })}
             </svg>
             <p className="mt-2 text-xs text-muted-foreground">
-              <span className="font-bold text-red-700 dark:text-red-400">빨간 점선</span> = 지금까지 순간 중 가장 큰 합(최고점)
+              <span className="font-bold text-red-700 dark:text-red-400">빨간 점선</span> = 지금까지 가장 큰 합(최고점)
             </p>
           </div>
         );

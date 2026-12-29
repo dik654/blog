@@ -104129,26 +104129,26 @@ export const ARTICLE_LEARNING: Readonly<
   "crypto/scroll-zkevm": {
     entryLevel: true,
     entryNote:
-      "한 chunk가 상태 S₀·message queue Q₀에서 S₁·Q₁로 바뀌는 사례를 witness→OpenVM guest→public-input hash→chunk·batch·bundle proof→L1 verifier까지 추적합니다.",
+      "한 청크를 처리하면 상태 S₀와 메시지 대기열 Q₀가 S₁과 Q₁로 바뀐다. 실행 자료와 OpenVM 게스트, 공개 입력 해시, 청크와 배치, 번들의 증명을 거쳐 L1 검증자까지 따라간다.",
     coreIdea:
-      "현재 Scroll은 고정 fork의 block witness를 Rust/OpenVM guest에서 재실행해 versioned state-transition statement를 만들고, child proof의 program identity·public input·연속성을 chunk→batch→bundle로 재귀 검증한 뒤 EVM-verifiable SNARK로 L1에 최종화합니다.",
+      "Scroll은 지정한 포크 규칙에 따라 Rust로 작성한 OpenVM 게스트에서 블록을 다시 실행한다. 버전별 상태 변화 기록을 만들고 청크와 배치, 번들을 모으면서 하위 프로그램과 연결 관계, 공개 입력을 확인한다. EVM이 검사할 수 있는 SNARK로 바꾼 뒤 L1에서 상태를 확정한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "scroll-openvm-chunk-transition",
-        role: "Version·fork가 고정된 ChunkWitness를 재실행해 ChunkInfo와 public-input hash를 만드는 현재 경로를 소유합니다.",
+        role: "버전과 포크를 고정한 ChunkWitness로 실행을 재현해 ChunkInfo와 공개 입력 해시를 만드는 과정을 살핀다.",
       },
       {
         id: "scroll-proof-program-binding",
-        role: "Public-input hash와 OpenVM EXE·VM commitments를 결속해 다른 guest·VM proof를 거절하는 경계를 소유합니다.",
+        role: "공개 입력 해시 외에 OpenVM의 EXE와 VM 식별값도 확인해 다른 프로그램이나 환경에서 나온 증명을 가려낸다.",
       },
       {
         id: "scroll-recursive-proof-continuity",
-        role: "Chunk→batch→bundle 집계에서 child identity·PI hash·state/message queue 연속성을 함께 검사합니다.",
+        role: "청크를 배치로, 배치를 번들로 모을 때 하위 프로그램을 확인하고 상태와 메시지 대기열의 연결, PI 해시의 일치를 살핀다.",
       },
       {
         id: "scroll-zkevm-release-gate",
-        role: "Fork·statement·aggregation·verifier negative fixtures와 단계별 비용·asset provenance를 고정합니다.",
+        role: "포크와 공개 입력, 집계, 검증기에서 잘못된 입력을 거절하는지 보고 단계별 비용과 실행 파일의 출처를 기록한다.",
       },
     ],
     conceptExplanations: [
@@ -104156,91 +104156,91 @@ export const ARTICLE_LEARNING: Readonly<
         id: "scroll-openvm-chunk-transition",
         sectionId: "chunk-execution",
         intuition:
-          "Post-state root를 입력값처럼 믿지 않고, witness의 block·state·code를 선택한 hard fork 규칙으로 다시 실행해 계산합니다.",
+          "입력의 블록과 상태, 코드로 선택한 하드 포크의 실행을 재현해 최종 상태 루트를 다시 구한다.",
         workedExample:
-          "GalileoV2 예시에서 version과 fork 이름을 대조하고 sbv verifier가 blocks를 실행해 S₀·S₁·withdraw root를 만든 뒤 tx digest와 Q₁을 계산합니다.",
+          "GalileoV2 예시에서는 버전과 포크 이름을 대조한다. sbv 검증기가 블록을 실행해 S₀와 S₁, 출금 루트를 얻고 거래 요약값과 Q₁을 계산한다.",
         boundary:
-          "Pinned zkvm-prover source가 current mainnet deployment binary·keys와 동일하다는 provenance까지 이 코드 실행만으로 보장하지 않습니다.",
+          "고정한 zkvm-prover 소스를 실행하는 것만으로는 메인넷 실행 파일과 키의 출처가 같은지 확인할 수 없다.",
         proofIdea:
-          "OpenVM STARK가 고정 RISC-V guest의 실행과 그 guest가 공개한 32-byte PI hash를 인증합니다.",
+          "OpenVM의 STARK 증명은 지정한 RISC-V 게스트의 실행과 게스트가 공개한 32바이트 PI 해시를 인증한다.",
         counterexample:
-          "Witness version은 GalileoV2인데 fork_name이 Galileo이면 ChunkCircuit::validate에서 실행 전에 거절해야 합니다.",
+          "버전이 가리키는 포크가 GalileoV2이고 fork_name이 Galileo라면 ChunkCircuit::validate에서 실행 전에 거절해야 한다.",
       },
       {
         id: "scroll-proof-program-binding",
         sectionId: "chunk-proof",
         intuition:
-          "같은 H₁을 공개해도 다른 guest나 다른 OpenVM configuration에서 만든 proof는 같은 Scroll proof가 아닙니다.",
+          "H₁이 같아도 프로그램이나 OpenVM 설정이 다르면 같은 Scroll 증명으로 받아들일 수 없다.",
         workedExample:
-          "H₁은 version·chain·S₀·S₁·withdraw root·tx digest·Q₀·Q₁·block contexts를 묶고, EXE·VM commitments는 그 statement를 만든 guest와 VM 설정을 묶습니다.",
+          "H₁에는 버전과 체인, S₀와 S₁, 출금 루트와 거래 요약값, Q₀와 Q₁, 첫 블록 번호와 블록 정보가 담긴다. EXE와 VM 식별값으로 그 값을 만든 프로그램과 설정을 확인한다.",
         boundary:
-          "VK bytes와 verifier bytecode를 누가 승인·배포하는지는 governance와 release provenance의 책임입니다.",
+          "검증 키(VK)와 검증기 바이트코드를 누가 승인하고 배포했는지는 의사 결정 절차와 배포 이력에서 확인한다.",
         counterexample:
-          "유효한 다른 OpenVM app proof를 같은 public values에 붙여도 EXE 또는 VM commitment mismatch로 거절해야 합니다.",
+          "공개값이 같아도 다른 OpenVM 앱에서 만든 증명이라면 EXE나 VM 식별값이 맞지 않아 거절해야 한다.",
       },
       {
         id: "scroll-recursive-proof-continuity",
         sectionId: "batch-aggregation",
         intuition:
-          "각 child가 따로 참이라는 조건과 child들이 같은 연속 state history라는 조건은 다릅니다.",
+          "각 증명의 유효성과 증명에 담긴 상태가 같은 체인에서 이어지는지는 따로 확인한다.",
         workedExample:
-          "Chunk A의 post-state·post-queue가 Chunk B의 prev-state·prev-queue와 같고 chain·version이 같아야 batch에 들어갑니다. Bundle도 batch roots·hashes·queue를 같은 방식으로 잇습니다.",
+          "같은 배치에 놓으려면 청크 A의 마지막 상태와 대기열이 청크 B의 시작 상태와 대기열에 맞고 체인과 버전도 같아야 한다. 번들도 배치 루트와 해시, 대기열을 같은 방식으로 잇는다.",
         boundary:
-          "Aggregation은 child proof의 correctness와 continuity를 보이지만 transaction data availability나 sequencer liveness를 대신하지 않습니다.",
+          "집계에서는 각 증명과 연결 관계를 검증한다. 거래 데이터의 가용성과 시퀀서의 지속적인 동작은 별개다.",
         proofIdea:
-          "Parent guest가 expected child commitments를 확인하고 deferred STARK verification, PI hash equality와 adjacent public-input validation을 실행합니다.",
+          "상위 게스트가 하위 프로그램의 식별값을 확인하고 STARK 검증을 뒤로 미루는 절차를 거친다. 인접한 공개 입력이 이어지는지 확인한 뒤 PI 해시를 대조한다.",
         counterexample:
-          "A와 B가 각각 유효해도 A.post_state_root≠B.prev_state_root이면 같은 batch로 집계해서는 안 됩니다.",
+          "A와 B가 각각 유효해도 A.post_state_root≠B.prev_state_root이면 같은 배치로 묶어서는 안 된다.",
       },
       {
         id: "scroll-zkevm-release-gate",
         sectionId: "release",
         intuition:
-          "Fork 실행, public statement, child 연결, final verifier identity를 하나씩 깨뜨려 어느 경계에서 닫히는지 확인해야 합니다.",
+          "포크 실행과 공개 입력, 하위 증명의 연결, 최종 검증기의 식별값이 하나씩 다른 시험에서 어느 단계가 해당 입력을 거절하는지 확인한다.",
         workedExample:
-          "공식 bundle PI hash test 1/1과 실제 PublicInputs::validate fixture 4/4를 통과시켜 정상 연결과 state·queue·version 단독 변조 거절을 확인했습니다.",
+          "원문은 공식 번들 PI 해시 시험 1/1과 PublicInputs::validate 시험 4/4의 통과를 기록했다. 정상 연결은 받아들였고 상태나 대기열, 버전이 하나씩 다르면 거절했다.",
         boundary:
-          "Full proof benchmark는 같은 fork·assets·security profile·CPU/GPU backend·child 수에서 execution, STARK, aggregation, SNARK, verifier gas를 분리합니다.",
+          "전체 증명 성능을 측정할 때는 포크와 파일, 보안 설정, CPU나 GPU, 하위 항목 수를 고정한다. 실행과 STARK, 집계, SNARK, 검증 가스를 따로 잰다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 boundary",
-        relation: "Validity proof와 DA·liveness·privacy 질문을 구분합니다.",
+        label: "00 · 보장 범위",
+        relation: "상태 전이 검증과 데이터 가용성, 서비스 지속성, 거래 비밀을 구분한다.",
         concepts: ["validity-proof-verification-boundary"],
       },
       {
-        label: "01 chunk",
+        label: "01 · 청크",
         relation:
-          "Block witness를 fork별로 다시 실행해 versioned public statement를 만듭니다.",
+          "포크 규칙에 따라 블록을 다시 실행해 버전별로 공개할 내용을 만든다.",
         concepts: ["scroll-openvm-chunk-transition"],
       },
       {
-        label: "02 identity",
-        relation: "Public input과 guest·VM program identity를 함께 고정합니다.",
+        label: "02 · 프로그램 식별",
+        relation: "공개 입력과 게스트, 가상 머신의 식별값을 함께 고정한다.",
         concepts: ["scroll-proof-program-binding"],
       },
       {
-        label: "03 aggregate",
+        label: "03 · 집계",
         relation:
-          "Child proof 검증과 state/message queue 연속성을 batch·bundle로 접습니다.",
+          "배치와 번들을 만들면서 하위 증명과 상태, 메시지 대기열의 연결을 검사한다.",
         concepts: ["scroll-recursive-proof-continuity"],
       },
       {
-        label: "04 release",
-        relation: "Mutation·asset provenance·단계별 비용을 검사합니다.",
+        label: "04 · 배포",
+        relation: "불일치 시 거절 여부와 파일의 출처, 단계별 비용을 확인한다.",
         concepts: ["scroll-zkevm-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "ChunkWitness와 ChunkInfo의 역할을 구분하세요.",
+        question: "ChunkWitness와 ChunkInfo는 각각 언제 쓰일까?",
         answerChecklist: [
-          "private execution material",
-          "block·state·code",
-          "derived public meaning",
-          "versioned PI hash",
+          "비공개로 받는 실행 자료",
+          "블록과 상태, 코드",
+          "실행 결과에서 공개할 내용",
+          "버전별 공개 입력 해시",
         ],
         requiredConcepts: ["scroll-openvm-chunk-transition"],
         sectionId: "overview",
@@ -104248,12 +104248,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "왜 과거 ADD Halo2 gadget 설명을 현재 Scroll proof 구조라고 부르면 안 되나요?",
+          "과거 Halo2의 ADD 회로만으로 지금의 Scroll 증명 구조를 설명하기 어려운 이유는 무엇일까?",
         answerChecklist: [
-          "Euclid migration",
-          "archived custom circuits",
-          "OpenVM RISC-V guest",
-          "final Halo2 SNARK wrapper와 구별",
+          "Euclid에서 증명기 전환",
+          "읽기 전용으로 전환한 옛 전용 회로",
+          "OpenVM의 RISC-V 게스트",
+          "마지막에 Halo2 SNARK로 바꾸는 단계와 구별한다.",
         ],
         requiredConcepts: ["scroll-openvm-chunk-transition"],
         sectionId: "migration",
@@ -104261,13 +104261,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Galileo chunk PI hash에 S₀·S₁ 외에 들어가는 의미를 나열하세요.",
+          "Galileo 청크의 PI 해시는 S₀와 S₁ 외에 어떤 내용을 담을까?",
         answerChecklist: [
-          "version·chain",
-          "withdraw root",
-          "tx data digest",
-          "message queue hashes",
-          "first block·block contexts",
+          "버전과 체인",
+          "출금 루트",
+          "거래 자료의 요약값",
+          "메시지 대기열 해시",
+          "첫 블록 번호와 각 블록 정보",
         ],
         requiredConcepts: ["scroll-proof-program-binding"],
         sectionId: "public-input",
@@ -104275,12 +104275,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "EXE commitment와 VM commitment가 각각 무엇을 고정하는지 쓰세요.",
+          "EXE와 VM 식별값은 각각 무엇을 고정할까?",
         answerChecklist: [
-          "guest program identity",
-          "OpenVM configuration identity",
-          "same H alone insufficient",
-          "trusted expected VK",
+          "게스트 프로그램의 식별값",
+          "OpenVM 설정의 식별값",
+          "H 하나가 같아도 충분하지 않음",
+          "신뢰하는 검증 키와 대조",
         ],
         requiredConcepts: ["scroll-proof-program-binding"],
         sectionId: "chunk-proof",
@@ -104288,12 +104288,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "유효한 chunk proof 둘을 같은 batch에 넣기 위한 연속성 식을 쓰세요.",
+          "유효한 청크 두 개를 한 배치에 담을 때 필요한 연결 조건을 식으로 쓰면 어떻게 될까?",
         answerChecklist: [
-          "same chain·version",
-          "A.post state = B.prev state",
-          "A.post queue = B.prev queue",
-          "child PI hash match",
+          "같은 체인과 같은 버전",
+          "A의 마지막 상태 = B의 시작 상태",
+          "A의 마지막 대기열 = B의 시작 대기열",
+          "청크별 PI 해시 일치",
         ],
         requiredConcepts: ["scroll-recursive-proof-continuity"],
         sectionId: "continuity",
@@ -104301,12 +104301,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Validity proof가 DA·liveness·privacy를 보장하지 않는 이유를 쓰세요.",
+          "상태 전이가 유효해도 데이터 가용성과 서비스 지속성, 거래 비밀을 따로 살피는 이유는 무엇일까?",
         answerChecklist: [
-          "transition correctness",
-          "data availability separate",
-          "sequencer liveness separate",
-          "privacy separate",
+          "상태 변화의 정확성 확인",
+          "데이터 가용성 별도 확인",
+          "시퀀서의 지속적인 동작 별도 확인",
+          "거래 비밀 별도 확인",
         ],
         requiredConcepts: ["validity-proof-verification-boundary"],
         sectionId: "boundary",
@@ -104314,14 +104314,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Batch guest가 child proof를 집계하는 검사를 순서대로 설명하세요.",
+          "배치 프로그램은 청크 증명을 어떤 순서로 검사할까?",
         answerChecklist: [
-          "non-empty",
-          "child EXE·VM commitments",
-          "deferred STARK verification",
-          "PI hash equality",
-          "adjacent continuity",
-          "BatchInfo reveal",
+          "빈 목록 거절",
+          "청크 EXE와 VM 식별값 확인",
+          "나중에 수행하는 STARK 검증",
+          "인접한 청크의 연결 확인",
+          "PI 해시 일치 확인",
+          "배치 정보인 BatchInfo의 해시 공개",
         ],
         requiredConcepts: [
           "scroll-proof-program-binding",
@@ -104332,12 +104332,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Bundle EVM proof에 다른 app VK를 붙이는 반례와 거절 지점을 설계하세요.",
+          "번들의 EVM 증명에 대응하는 앱의 검증 키가 예상과 다르다면 어느 단계에서 거절해야 할까?",
         answerChecklist: [
-          "mutate expected EXE or VM",
-          "proof app commitments",
-          "pre-verifier comparison",
-          "must reject before verifier bytecode",
+          "예상과 다른 EXE나 VM 식별값을 가정",
+          "증명에서 앱 식별값 확인",
+          "검증기를 실행하기 전 대조",
+          "검증기 바이트코드를 실행하기 전에 거절",
         ],
         requiredConcepts: ["scroll-proof-program-binding"],
         sectionId: "onchain-verifier",
@@ -104345,14 +104345,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Coordinator와 prover의 fork·ZK version·asset 불일치가 proof 생성 전후 어디에서 드러나는지 설명하세요.",
+          "조정자와 증명자가 쓰는 포크와 ZK 버전, 파일이 서로 다르면 증명을 만들기 전후로 어디서 드러날까?",
         answerChecklist: [
-          "task fork_name",
-          "expected VK",
-          "chunk/batch/bundle asset",
-          "coordinator libzkp verification",
-          "fail closed",
-          "same release receipt",
+          "작업의 fork_name",
+          "기대한 검증 키",
+          "청크와 배치, 번들에 쓸 파일",
+          "조정자의 libzkp 검증",
+          "불일치하면 작업 거절",
+          "같은 배포 기록에 버전과 파일 명시",
         ],
         requiredConcepts: [
           "scroll-proof-program-binding",
@@ -104363,14 +104363,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Scroll OpenVM release negative matrix와 단계별 benchmark를 설계하세요.",
+          "Scroll OpenVM 배포 전에 어떤 불일치를 점검하며 각 단계의 비용을 어떤 조건에서 비교할까?",
         answerChecklist: [
-          "fork mismatch",
-          "state/data/queue mutation",
-          "child identity·continuity",
-          "VK/verifier mismatch",
-          "execution/STARK/aggregation/SNARK/gas",
-          "same assets·hardware",
+          "포크 불일치",
+          "상태와 데이터, 대기열 불일치",
+          "하위 프로그램의 식별값과 연결",
+          "검증 키와 검증기 불일치",
+          "실행과 STARK, 집계, SNARK, 가스 비용을 따로 기록",
+          "같은 파일과 하드웨어 사용",
         ],
         requiredConcepts: ["scroll-zkevm-release-gate"],
         sectionId: "release",
@@ -104381,51 +104381,51 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Scroll Intro to zkEVM · current OpenVM architecture",
         href: "https://docs.scroll.io/en/technology/zkevm/intro-to-zkevm/",
         problem:
-          "Scroll proving system의 역사와 현재 OpenVM aggregation architecture를 설명",
+          "Scroll의 증명 방식이 바뀐 과정과 OpenVM의 집계 구조를 설명한다.",
         contribution:
-          "Custom circuits→OpenVM migration과 chunk→batch→bundle→SNARK 공식 계층 제공",
-        assumptions: "Scroll 공식 문서의 current architecture context",
-        evidenceScope: "현재 proving architecture와 역사적 전환",
+          "전용 회로에서 OpenVM으로 바뀐 과정과 청크, 배치, 번들, SNARK 순서를 설명한다.",
+        assumptions: "Scroll의 공식 문서가 다룬 증명 구조를 기준으로 삼는다.",
+        evidenceScope: "근거 범위는 공식 문서에 나온 증명 구조와 그 변화 과정이다.",
         notClaim:
-          "Source commit이 현재 mainnet binary·keys와 동일하다는 deployment provenance를 대신하지 않음",
+          "소스와 메인넷 실행 파일, 운영 키의 출처가 같다고 보장하지 않는다.",
         sectionId: "paper-scroll-current-docs",
       },
       {
         title: "Scroll Euclid Upgrade",
         href: "https://docs.scroll.io/en/technology/overview/scroll-upgrades/euclid-upgrade/",
         problem:
-          "Opcode별 Halo2 circuits를 deprecate하고 OpenVM·MPT로 옮긴 이유를 설명",
+          "연산 코드별 Halo2 회로를 중단하고 OpenVM과 MPT로 전환한 이유를 설명한다.",
         contribution:
-          "2025 migration 동기·timeline·release component versions 제공",
-        assumptions: "Euclid network upgrade context",
+          "2025년 전환의 배경과 일정, 구성 요소별 배포 버전을 제시한다.",
+        assumptions: "Euclid 네트워크 업그레이드에 관한 공식 설명을 전제로 한다.",
         evidenceScope:
-          "2025 Euclid mainnet upgrade에서 custom Halo2 circuit deprecation, OpenVM prover와 MPT 채택, 공식 component version 경계",
-        notClaim: "현재 final Halo2 SNARK wrapper까지 사라졌다고 말하지 않음",
+          "2025년 메인넷 Euclid 업그레이드가 전용 Halo2 회로를 중단하고 OpenVM 증명기와 MPT를 채택한 과정과 공식 구성 요소의 버전까지 다룬다.",
+        notClaim: "마지막에 Halo2 SNARK로 바꾸는 과정까지 사라졌다고 볼 수는 없다.",
         sectionId: "paper-scroll-euclid",
       },
       {
         title: "scroll-tech/zkvm-prover v0.9.1 @ bf887150",
         href: "https://github.com/scroll-tech/zkvm-prover/tree/bf887150bb671af9b17dd53e92b7f2bbf01ec745",
         problem:
-          "Chunk execution·versioned PI·recursive aggregation·EVM verifier의 current implementation 경계를 고정",
-        contribution: "공식 source와 unit/integration fixture 제공",
-        assumptions: "Tag v0.9.1·commit bf887150·nightly-2025-11-20 고정",
-        evidenceScope: "선택 commit의 code와 실행한 bundle PI·continuity tests",
+          "청크 실행, 버전별 공개 입력, 재귀 집계와 EVM 검증기가 맡은 일을 구현에서 확인한다.",
+        contribution: "공식 코드와 단위 시험, 통합 시험의 예제를 제공한다.",
+        assumptions: "태그 v0.9.1과 커밋 bf887150, 도구 버전 nightly-2025-11-20을 고정했다.",
+        evidenceScope: "선택한 버전의 코드와 원문에서 실행한 번들 PI 및 연결 시험까지만 다룬다.",
         notClaim:
-          "Full E2E proof generation·production keys·mainnet deployment 검증을 대신하지 않음",
+          "전체 증명 생성과 운영 키, 메인넷 배포를 검증한 결과로 확대할 수 없다.",
         sectionId: "paper-scroll-source",
       },
       {
         title: "Scroll Prover-Coordinator System Overview",
         href: "https://github.com/scroll-tech/scroll/blob/develop/docs/prover-coordinator-overview.md",
         problem:
-          "Rollup DB·coordinator·prover·libzkp의 runtime task 흐름을 설명",
+          "롤업 데이터베이스, 조정자, 증명자와 libzkp가 실행 중 작업을 주고받는 과정을 설명한다.",
         contribution:
-          "ZK version·fork·task type·asset compatibility의 운영 경계 제공",
-        assumptions: "Scroll monorepo develop 문서 context",
-        evidenceScope: "Current coordinator/prover integration",
+          "ZK 버전과 포크, 작업 유형, 파일의 호환성을 확인하는 지점을 설명한다.",
+        assumptions: "Scroll 통합 저장소의 develop 문서를 기준으로 삼는다.",
+        evidenceScope: "문서가 설명한 조정자와 증명기의 연동까지를 다룬다.",
         notClaim:
-          "임의 운영자의 production topology가 문서와 같다고 가정하지 않음",
+          "임의의 운영자가 사용하는 배포 환경이 이 문서와 같다고 가정하지 않는다.",
         sectionId: "paper-scroll-coordinator",
       },
     ],
@@ -105199,25 +105199,25 @@ export const ARTICLE_LEARNING: Readonly<
   "crypto/jolt": {
     entryLevel: true,
     entryNote:
-      "작은 수치와 자원 크기는 설명용 가정입니다. 2026-10-04 원문을 대조했으며 1~10절의 같은 사례에서 보장·실패·비용을 계산합니다.",
-    coreIdea: "기계 명령의 계산을 lookup 주장과 다항식의 합 검사로 연결합니다.",
+      "작은 수와 자원 크기는 설명을 위해 가정했다. 2026-10-04에 원문을 대조했다. 1~10절에서 같은 예로 확인할 수 있는 범위, 오류를 가려내는 조건과 비용을 살펴본다.",
+    coreIdea: "기계 명령의 계산이 맞는지 표 조회와 다항식의 합 검사로 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "jolt-instruction-lookup-sumcheck-lowering",
-        role: "기계 명령의 계산을 lookup 주장과 다항식의 합 검사로 연결합니다.",
+        role: "기계 명령의 계산이 맞는지 표 조회와 다항식의 합 검사로 확인한다.",
       },
       {
         id: "jolt-bytecode-trace-claim-artifact",
-        role: "프로그램·초기 자료·공개 입출력과 실행 길이를 증명할 주장에 묶습니다.",
+        role: "프로그램과 초기 자료, 공개 입출력, 실행 길이를 함께 검증한다.",
       },
       {
         id: "jolt-release-gate",
-        role: "버전·명령 집합·프로그램·보안 설정·하드웨어를 고정해 결과와 비용을 비교합니다.",
+        role: "버전과 명령 집합, 프로그램, 보안 설정, 하드웨어를 고정하고 결과와 비용을 비교한다.",
       },
       {
         id: "one-hot-memory-increment-check",
-        role: "한 주소의 선택과 값의 변화량을 연결해 메모리 읽기·쓰기를 검사합니다.",
+        role: "고른 주소의 값이 얼마나 바뀌었는지 따져 메모리에서 읽고 쓴 값을 검사한다.",
       },
     ],
     conceptExplanations: [
@@ -105225,66 +105225,66 @@ export const ARTICLE_LEARNING: Readonly<
         id: "jolt-instruction-lookup-sumcheck-lowering",
         sectionId: "lookup-sumcheck",
         intuition:
-          "기계 명령의 계산을 lookup 주장과 다항식의 합 검사로 연결합니다.",
+          "기계 명령의 계산이 맞는지 표 조회와 다항식의 합 검사로 확인한다.",
         workedExample:
-          "ADD의 3+4=7은 tracer와 마스크를 적용한 lookup 출력에서 일치합니다.",
+          "실행을 기록한 tracer에서도, 마스크를 적용해 표를 조회한 결과에서도 ADD의 답은 3+4=7이다.",
         boundary:
-          "명령 하나의 산술 일치가 주소와 전체 실행의 일치를 보장하지는 않습니다.",
+          "명령 하나의 계산이 맞아도 주소와 전체 실행까지 맞는다고 단정할 수 없다.",
       },
       {
         id: "jolt-bytecode-trace-claim-artifact",
         sectionId: "artifact",
         intuition:
-          "프로그램·초기 자료·공개 입출력과 실행 길이를 증명할 주장에 묶습니다.",
+          "프로그램과 초기 자료, 공개 입출력, 실행 길이를 함께 검증한다.",
         workedExample:
-          "고정 소스의 absorb_transcript_preamble은 outputs와 preprocessing_digest를 해시에 넣습니다.",
+          "확인한 소스의 absorb_transcript_preamble은 outputs와 preprocessing_digest를 해시할 기록에 넣는다.",
         boundary:
-          "출력 7을 8로 바꾸었는데 같은 주장의 증거로 받아서는 안 됩니다.",
+          "공개 출력이 7에서 8로 바뀌면 이전 증거로 같은 내용을 확인할 수 없다.",
       },
       {
         id: "jolt-release-gate",
         sectionId: "release",
         intuition:
-          "버전·명령 집합·프로그램·보안 설정·하드웨어를 고정해 결과와 비용을 비교합니다.",
+          "버전과 명령 집합, 프로그램, 보안 설정, 하드웨어를 고정하고 결과와 비용을 비교한다.",
         workedExample:
-          "2026-10-02 소스는 RV64IMAC alpha이며 2023 논문 구성을 그대로 뜻하지 않습니다.",
+          "2026-10-02의 RV64IMAC 구현은 알파 버전이다. 2023년 논문과는 구성이 다르다.",
         boundary:
-          "소스 대조를 전체 증명기를 실행한 실측 벤치마크로 표현하지 않습니다.",
+          "소스를 대조한 결과만으로는 전체 증명기를 돌릴 때의 성능을 알 수 없다.",
       },
       {
         id: "one-hot-memory-increment-check",
         sectionId: "artifact",
         intuition:
-          "한 주소의 선택과 값의 변화량을 연결해 메모리 읽기·쓰기를 검사합니다.",
+          "고른 주소의 값이 얼마나 바뀌었는지 따져 메모리에서 읽고 쓴 값을 검사한다.",
         workedExample:
-          "[0,3,4,0]에서 위치 3에 변화량 7을 더하고 γ=2로 7+6+16=29를 만듭니다.",
+          "[0,3,4,0]의 위치 3에 변화량 7을 더한다. γ=2일 때 읽고 쓴 값을 묶은 합은 7+6+16=29다.",
         boundary:
-          "임의 점의 다항식 연장값은 0·1 선택 그림 자체와 다르며 유효 주소 제약과 opening이 필요합니다.",
+          "임의의 점에서 다항식의 값은 원래 칸의 0과 1에 한정되지 않는다. 주소의 제약과 커밋먼트 열기 결과를 확인해야 한다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 · 명령 계산과 lookup 검사",
+        label: "01 · 명령 실행과 표 조회",
         relation:
-          "ADD의 3+4=7은 tracer와 마스크를 적용한 lookup 출력에서 일치합니다.",
+          "실행을 기록한 tracer에서도, 마스크를 적용해 표를 조회한 결과에서도 ADD의 답은 3+4=7이다.",
         concepts: ["jolt-instruction-lookup-sumcheck-lowering"],
       },
       {
-        label: "02 · 프로그램·기록·공개값의 결속",
+        label: "02 · 프로그램과 실행 기록, 공개값의 관계",
         relation:
-          "고정 소스의 absorb_transcript_preamble은 outputs와 preprocessing_digest를 해시에 넣습니다.",
+          "확인한 소스의 absorb_transcript_preamble은 outputs와 preprocessing_digest를 해시할 기록에 넣는다.",
         concepts: ["jolt-bytecode-trace-claim-artifact"],
       },
       {
         label: "03 · Jolt 버전과 실행 조건",
         relation:
-          "2026-10-02 소스는 RV64IMAC alpha이며 2023 논문 구성을 그대로 뜻하지 않습니다.",
+          "2026-10-02의 RV64IMAC 구현은 알파 버전이다. 2023년 논문과는 구성이 다르다.",
         concepts: ["jolt-release-gate"],
       },
       {
-        label: "04 · 주소 선택과 변화량을 이용한 메모리 검사",
+        label: "04 · 메모리 주소와 변화량 대조",
         relation:
-          "[0,3,4,0]에서 위치 3에 변화량 7을 더하고 γ=2로 7+6+16=29를 만듭니다.",
+          "[0,3,4,0]의 위치 3에 변화량 7을 더한다. γ=2일 때 읽고 쓴 값을 묶은 합은 7+6+16=29다.",
         concepts: ["one-hot-memory-increment-check"],
       },
     ],
@@ -105292,20 +105292,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "축약 메모리 [0,3,4,0]에서 위치 1·2를 더해 위치 3에 쓰면 어떻게 바뀌나요?",
+          "[0,3,4,0]의 위치 1과 2에서 읽은 값을 더해 위치 3에 쓰면 어떻게 바뀔까?",
         answerChecklist: [
-          "읽은 값은 3과 4이고 계산 결과는 7입니다.",
-          "위치 3의 변화량 7을 더해 [0,3,4,7]이 됩니다.",
+          "3과 4를 읽어 더한 값은 7이다.",
+          "위치 3에 변화량 7을 더하면 [0,3,4,7]이 된다.",
         ],
         sectionId: "case",
         requiredConcepts: ["one-hot-memory-increment-check"],
       },
       {
         level: "basic",
-        question: "위치 1을 읽는 one-hot 벡터와 메모리의 내적은 얼마인가요?",
+        question: "위치 1을 읽는 선택 벡터(one-hot)와 메모리의 내적은 얼마일까?",
         answerChecklist: [
-          "선택 벡터는 [0,1,0,0]입니다.",
-          "[0,3,4,0]와 자리별로 곱해 더하면 3만 남습니다.",
+          "선택 벡터는 [0,1,0,0]이다.",
+          "[0,3,4,0]과 같은 자리끼리 곱해 더하면 3만 남는다.",
         ],
         sectionId: "picture",
         requiredConcepts: ["one-hot-memory-increment-check"],
@@ -105313,10 +105313,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "주소 선택 벡터의 각 원소와 합에 어떤 조건이 필요하며 왜 필요한가요?",
+          "주소를 나타내는 선택 벡터의 각 값과 합에는 어떤 조건이 왜 필요할까?",
         answerChecklist: [
-          "각 원소가 0 또는 1이고 합이 1이어야 합니다.",
-          "여러 칸 선택이나 분수로 섞은 값을 한 주소의 읽기로 오인하지 않도록 합니다.",
+          "각 값은 0 또는 1이고 합은 1이어야 한다.",
+          "이렇게 해야 여러 칸을 고르거나 분수로 섞은 값을 한 주소에서 읽은 값으로 잘못 받아들이지 않는다.",
         ],
         sectionId: "picture",
         requiredConcepts: ["one-hot-memory-increment-check"],
@@ -105324,10 +105324,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "고정 ADD 구현에 x=3,y=4,XLEN=64를 넣으면 마스크 후 결과는 무엇인가요?",
+          "확인한 ADD 구현에 x=3, y=4, XLEN=64를 넣으면 마스크를 적용한 뒤 결과는 얼마일까?",
         answerChecklist: [
-          "두 입력은 64비트 범위 안이어서 그대로 3과 4입니다.",
-          "wrapping_add와 결과 마스크를 적용해 7이 됩니다.",
+          "두 입력이 64비트 범위에 들어가므로 3과 4가 그대로 남는다.",
+          "wrapping_add로 더하고 결과에 마스크를 씌우면 7이다.",
         ],
         sectionId: "source",
         requiredConcepts: ["jolt-instruction-lookup-sumcheck-lowering"],
@@ -105335,10 +105335,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "to_lookup_operands의 첫 성분 0은 레지스터 0을 읽는 주소인가요?",
+          "to_lookup_operands가 처음에 반환하는 0은 레지스터 0의 주소일까?",
         answerChecklist: [
-          "이 함수는 lookup 검사의 입력 표현으로 0과 더 넓은 합을 반환합니다.",
-          "실제 레지스터 주소는 별도 실행 기록에서 연결하므로 두 표현을 혼동하지 않습니다.",
+          "이 함수는 표 조회에 쓸 0과 더 넓은 비트 폭에 담은 합을 반환한다.",
+          "실제 레지스터의 주소는 별도 실행 기록에서 확인한다.",
         ],
         sectionId: "source",
         requiredConcepts: ["jolt-instruction-lookup-sumcheck-lowering"],
@@ -105346,10 +105346,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "목적값 7·읽기값 3·4를 γ=2로 묶은 메모리 주장 값을 계산하세요.",
+          "쓴 값 7과 읽은 값 3, 4를 γ=2로 묶은 합은 얼마일까?",
         answerChecklist: [
-          "7+2×3+2²×4를 계산합니다.",
-          "7+6+16=29이며 주소와 변화량에서 만든 출력도 같은 값이어야 합니다.",
+          "7+2×3+2²×4를 구한다.",
+          "7+6+16=29다. 주소와 변화량으로 다시 계산해도 같은 값이 나와야 한다.",
         ],
         sectionId: "artifact",
         requiredConcepts: ["one-hot-memory-increment-check"],
@@ -105357,10 +105357,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "64비트 최댓값에 1을 더하는 명령을 일반 정수 덧셈과 구별하세요.",
+          "64비트 부호 없는 정수의 최댓값에 1을 더한 결과는 일반 정수의 덧셈과 어떻게 다를까?",
         answerChecklist: [
-          "wrapping_add는 정해진 비트 폭 밖의 올림을 버려 0으로 돌아옵니다.",
-          "lookup도 같은 XLEN 마스크와 연산 의미를 사용해야 실행과 일치합니다.",
+          "wrapping_add는 비트 폭을 넘어선 올림을 버려 0으로 돌아간다.",
+          "표 조회에도 같은 XLEN 마스크와 계산 규칙을 적용해야 실행 결과와 일치한다.",
         ],
         sectionId: "lookup-sumcheck",
         requiredConcepts: ["jolt-instruction-lookup-sumcheck-lowering"],
@@ -105368,10 +105368,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공개 출력 바이트를 7에서 8로 바꾸면 실제 어느 함수의 입력 기록이 달라지나요?",
+          "공개 출력 바이트가 7에서 8로 바뀌면 어느 함수가 받는 기록이 달라질까?",
         answerChecklist: [
-          "absorb_transcript_preamble이 outputs를 해시에 흡수합니다.",
-          "프로그램 준비 digest·입출력·실행 길이를 같은 주장으로 묶어야 하므로 이전 증거를 같은 입력으로 검증해서는 안 됩니다.",
+          "absorb_transcript_preamble이 outputs를 해시할 기록에 넣는다.",
+          "프로그램 준비 자료의 요약값과 입출력, 실행 길이를 함께 확인한다. 출력이 달라졌다면 같은 입력으로 보고 이전 증거를 검증해서는 안 된다.",
         ],
         sectionId: "artifact",
         requiredConcepts: ["jolt-bytecode-trace-claim-artifact"],
@@ -105379,10 +105379,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "임의 점의 다항식에서 one-hot 연장값을 항상 0 또는 1이라고 보면 왜 틀리나요?",
+          "선택 벡터를 다항식으로 확장하면 왜 임의의 점에서 얻은 값이 늘 0이나 1이라고 할 수 없을까?",
         answerChecklist: [
-          "정수 주소 격자의 0·1 조건과 임의 점 평가값은 서로 다른 층위입니다.",
-          "원래 격자의 주소 제약과 최종 commitment opening을 함께 검사해야 합니다.",
+          "정수 주소의 격자에 적용하는 0과 1의 조건을 임의의 점에 그대로 적용할 수 없다.",
+          "원래 격자의 주소 제약과 마지막 커밋먼트 열기 결과를 함께 검사해야 한다.",
         ],
         sectionId: "artifact",
         requiredConcepts: ["one-hot-memory-increment-check"],
@@ -105390,10 +105390,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "2023 Jolt 논문의 비용 수치를 최신 소스의 실제 처리 속도로 그대로 옮기면 왜 안 되나요?",
+          "2023년 Jolt 논문의 비용 수치를 이후 구현의 실제 속도로 해석하기 어려운 이유는 무엇일까?",
         answerChecklist: [
-          "이후 Twist/Shout과 RV64 전환 등 구성이 바뀌었습니다.",
-          "프로그램·보안 목표·버전·하드웨어를 고정한 실측이 필요하며 소스 대조는 벤치마크가 아닙니다.",
+          "이후 Twist와 Shout을 도입하고 RV64로 전환하면서 구성이 달라졌다.",
+          "프로그램과 보안 목표, 버전, 하드웨어를 고정해 직접 측정해야 한다. 소스 대조만으로는 성능을 알 수 없다.",
         ],
         sectionId: "release",
         requiredConcepts: ["jolt-release-gate"],
@@ -105401,26 +105401,26 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     papers: [
       {
-        problem: "메모리 읽기·쓰기 증명의 생성 비용을 줄입니다.",
+        problem: "메모리를 읽고 썼다는 증거를 만드는 비용을 줄이는 문제를 다룬다.",
         contribution:
-          "one-hot 주소와 변화량을 사용해 읽기 전용·읽기 쓰기 검사를 구성합니다.",
+          "주소 하나를 고르는 벡터와 변화량으로 읽기 전용 검사와 읽기·쓰기 검사를 구성한다.",
         assumptions:
-          "주소의 유효성, 다항식 검사와 commitment 가정을 사용합니다.",
-        evidenceScope: "2025-02-27 개정 논문과 그 비용 분석입니다.",
+          "주소의 유효성, 다항식 검사와 커밋먼트가 요구하는 조건을 가정한다.",
+        evidenceScope: "2025-02-27에 개정한 논문이 설명하는 구성과 비용 분석까지 다룬다.",
         notClaim:
-          "논문에서 보고한 배수를 현재 모든 Jolt 실행의 실측 속도로 해석하지 않습니다.",
+          "논문에서 보고한 배수를 모든 Jolt 실행에서 측정한 속도로 해석할 수는 없다.",
         title:
           "Twist and Shout: Faster memory checking arguments via one-hot addressing and increments",
         href: "https://eprint.iacr.org/2025/105.pdf",
         sectionId: "paper-twist-shout",
       },
       {
-        problem: "VM 명령 검사의 반복 비용을 줄이는 문제입니다.",
-        contribution: "명령의 계산을 lookup 구조로 연결합니다.",
-        assumptions: "논문의 명령표·lookup·commitment 가정을 사용합니다.",
-        evidenceScope: "2023 논문의 구성과 비용 설계입니다.",
+        problem: "가상 머신의 명령을 반복해 검사할 때 드는 비용을 줄이는 문제를 다룬다.",
+        contribution: "명령이 내는 결과를 표 조회로 확인할 수 있게 구성했다.",
+        assumptions: "논문에서 정의한 명령표와 조회 규칙, 커밋먼트의 가정을 사용한다.",
+        evidenceScope: "2023년 논문이 제안한 구성과 비용 설계까지가 이 자료의 범위다.",
         notClaim:
-          "이후 Twist/Shout 및 RV64 구현을 모두 그대로 기술한 논문은 아닙니다.",
+          "이후 도입한 Twist와 Shout, RV64 구현이 모두 이 논문에 담겨 있지는 않다.",
         title: "Jolt: SNARKs for Virtual Machines via Lookups",
         href: "https://eprint.iacr.org/2023/1217.pdf",
         sectionId: "paper-jolt",
@@ -108083,38 +108083,38 @@ export const ARTICLE_LEARNING: Readonly<
   "crypto/proofofsql": {
     entryLevel: true,
     entryNote:
-      "SQL과 proof를 모른다고 가정하고 공식 다섯 행에서 SELECT SUM·COUNT를 직접 계산합니다.",
+      "SQL과 증명을 처음 접하는 독자를 위해 공식 예제의 다섯 행에서 SELECT가 돌려주는 SUM과 COUNT를 직접 구한다.",
     coreIdea:
-      "Proof of SQL은 직렬화된 proof plan·반환 result·table lengths·참조 열 commitments·proof messages를 transcript에 묶고 SQL 관계를 sumcheck와 generic evaluation opening으로 확인하지만 freshness·데이터 가용성·모든 SQL·privacy를 자동 제공하지 않습니다.",
+      "Proof of SQL은 직렬화한 계획과 반환 결과, 표 길이, 참조 열의 커밋먼트, 증명 메시지를 같은 기록에 넣는다. 합 검사와 선택한 평가 증명으로 계산이 맞는지 확인한다. 최신성, 데이터 가용성, 모든 SQL 문법, 비공개 여부는 따로 살펴야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "sql-relational-query-arithmetization",
-        role: "SQL 의미를 field identities로 바꿉니다.",
+        role: "SQL 연산의 의미를 유한체에서 확인할 수 있는 등식으로 나타낸다.",
       },
       {
         id: "sql-table-commitment-snapshot-schema",
-        role: "Table length와 참조 열 commitments가 가리키는 dataset 경계를 정합니다.",
+        role: "표의 길이와 참조 열의 커밋먼트로 어떤 자료를 확인할지 정한다.",
       },
       {
         id: "sql-sumcheck-query-reduction",
-        role: "Aggregate를 hypercube sum으로 줄입니다.",
+        role: "집계를 초입방체 꼭짓점에 놓인 값의 합으로 나타낸다.",
       },
       {
         id: "sql-commitment-evaluation-opening",
-        role: "Committed columns의 임의점 evaluations를 선택한 CP scheme으로 엽니다.",
+        role: "미리 정한 열을 한 점에서 평가한 값을 선택한 CP 방식으로 확인한다.",
       },
       {
         id: "dory-vector-commitment-opening",
-        role: "Generic CP 경계가 선택할 수 있는 Dory opening의 역할과 한계를 구분합니다.",
+        role: "평가 증명에 쓸 수 있는 Dory의 역할과 한계를 구분한다.",
       },
       {
         id: "sql-proof-statement-transcript",
-        role: "Query·snapshot·result·messages를 challenge에 묶습니다.",
+        role: "조회 조건과 자료 시점, 결과와 메시지로 질문값을 정한다.",
       },
       {
         id: "proofofsql-release-gate",
-        role: "Correctness/support/privacy/cost 경계를 검증합니다.",
+        role: "계산의 정확성, 지원 범위, 비공개 여부와 비용을 따로 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -108122,93 +108122,93 @@ export const ARTICLE_LEARNING: Readonly<
         id: "sql-relational-query-arithmetization",
         sectionId: "query-relation",
         intuition:
-          "SQL operator를 verifier가 검사할 polynomial identities로 번역합니다.",
+          "SQL 연산자를 검증자가 확인할 수 있는 다항식의 등식으로 옮긴다.",
         workedExample:
-          "b=[99,99,99,99,0], c=[101,102,103,104,105], s=[1,1,1,1,0]이면 SUM s_i c_i=410, SUM s_i=4입니다.",
+          "b=[99,99,99,99,0], c=[101,102,103,104,105], s=[1,1,1,1,0]에서 SUM s_i c_i=410이고 SUM s_i=4다.",
         boundary:
-          "이 selector 식은 의미 장부이며 실제 구현은 equality gadget과 beta-folded ZeroSum aggregate relation을 사용합니다.",
+          "선택 표시를 쓴 식은 SQL의 뜻을 설명한다. 구현은 값의 일치를 확인하고 beta로 묶은 집계 결과에 ZeroSum을 적용한다.",
         counterexample:
-          "마지막 excluded row의 c=105를 더하면 515가 되어 expected result 410과 다릅니다.",
+          "빠져야 할 마지막 행의 c=105를 더하면 515가 돼 기댓값 410과 다르다.",
       },
       {
         id: "sql-table-commitment-snapshot-schema",
         sectionId: "statement",
         intuition:
-          "Verifier가 제공하는 table lengths와 참조 열 commitments가 proof의 dataset 입력을 정합니다.",
+          "검증자가 제공한 표 길이와 참조 열의 커밋먼트가 증명이 다루는 자료를 정한다.",
         workedExample:
-          "현재 transcript는 길이 5와 query가 참조한 b·c 등의 column commitments를 plan·result와 함께 흡수합니다.",
+          "기록에는 계획과 결과, 길이 5, 쿼리가 참조한 b와 c 등 각 열의 커밋먼트가 들어간다.",
         boundary:
-          "현재 wire path에 단일 table root·version이 자동 포함된다고 가정하지 않으며 freshness·commitment 배포는 application 책임입니다.",
+          "전송 형식에 표 전체의 루트나 버전이 자동으로 들어간다고 가정할 수 없다. 최신성 확인과 커밋먼트 배포는 앱이 맡는다.",
       },
       {
         id: "sql-sumcheck-query-reduction",
         sectionId: "row-space",
         intuition:
-          "5 rows를 {0,1}³의 여덟 꼭짓점 공간에 놓고 전체 ZeroSum aggregate claim을 세 rounds에서 한 변수씩 줄입니다.",
+          "다섯 행을 뜻하는 5개 값을 {0,1}³의 꼭짓점 여덟 곳에 배치한다. 세 라운드에 걸쳐 변수 하나씩을 정하며 집계에 대한 ZeroSum 관계를 검사한다.",
         workedExample:
-          "5행에는 ceil(log2 5)=3 variables가 필요하며 chi_5가 뒤 세 padding 위치를 실제 행과 구별합니다.",
+          "5행에 필요한 변수는 ceil(log2 5)=3개다. chi_5가 뒤 세 칸을 실제 행과 구분한다.",
         boundary:
-          "Degree bound·field·challenge 순서와 final committed opening이 필요합니다.",
+          "차수 상한과 유한체, 질문값의 순서를 정하고 마지막에 커밋먼트를 열어야 한다.",
       },
       {
         id: "sql-commitment-evaluation-opening",
         sectionId: "proof-shape",
         intuition:
-          "Column commitments가 sumcheck 임의점의 claimed evaluations와 일치함을 generic CommitmentEvaluationProof로 확인합니다.",
+          "공통 인터페이스 CommitmentEvaluationProof로 열의 커밋먼트가 합 검사에서 정한 점의 평가값과 맞는지 확인한다.",
         workedExample:
-          "First/column/final MLEs를 transcript challenge로 한 vector에 접고 CP::new·verify_batched_proof로 엽니다.",
+          "처음과 마지막 단계 및 참조 열의 MLE를 기록에서 얻은 질문값으로 한 벡터에 묶는다. CP::new와 verify_batched_proof로 평가 증명을 만들고 확인한다.",
         boundary:
-          "Dory·HyperKZG·inner-product 등 정확한 CP type과 setup을 pin하며 opening이 SQL 의미·freshness·privacy를 대신하지 않습니다.",
+          "Dory, HyperKZG, 내적 방식 등 실제 CP의 자료형과 설정을 고정한다. 열기 검사는 SQL 의미, 최신성이나 비공개 여부까지 보장하지 않는다.",
       },
       {
         id: "dory-vector-commitment-opening",
         sectionId: "proof-shape",
         intuition:
-          "Dory는 pairing commitment와 generalized inner-product reduction으로 vector evaluation을 여는 구체적 방식입니다.",
+          "Dory는 페어링 커밋먼트와 일반화한 내적의 축소를 이용해 벡터를 평가한 값을 확인하는 방식이다.",
         workedExample:
-          "Proof-of-SQL의 generic CommitmentEvaluationProof 경계 아래 Dory evaluation proof를 선택할 수 있습니다.",
+          "Proof of SQL에서는 CommitmentEvaluationProof 인터페이스의 구현으로 Dory를 고를 수 있다.",
         boundary:
-          "Dory는 현재 library의 유일한 CP가 아니며 SQL semantics·freshness·data availability·automatic ZK를 제공하지 않습니다.",
+          "Dory는 라이브러리의 여러 방식 중 하나다. SQL 의미, 데이터 최신성, 가용성과 영지식이 자동으로 보장되지는 않는다.",
       },
       {
         id: "sql-proof-statement-transcript",
         sectionId: "statement",
         intuition:
-          "Verifier challenge가 다른 plan·result·length·commitments에 재사용되지 않게 공개 문장과 이전 messages를 먼저 흡수합니다.",
+          "계획이나 결과, 길이, 커밋먼트가 달라지면 다른 질문값이 나오도록 공개한 내용과 앞선 메시지를 먼저 기록한다.",
         workedExample:
-          "SETUP_HASH→serialized proof plan→result {410,4}→table length 5→referenced column commitments→round messages 순서입니다.",
+          "SETUP_HASH, 직렬화한 증명 계획, 결과 {410,4}, 표 길이 5, 참조 열의 커밋먼트, 라운드 메시지 순으로 기록한다.",
         boundary:
-          "Fiat–Shamir random-oracle model과 canonical serialization을 전제로 합니다.",
+          "Fiat–Shamir의 무작위 오라클 모델과 일관된 표준 직렬화를 전제로 한다.",
       },
       {
         id: "proofofsql-release-gate",
         sectionId: "release",
         intuition:
-          "지원 SQL·NULL/type semantics와 privacy 경계를 correctness test에 포함합니다.",
+          "지원하는 SQL, NULL과 자료형의 처리, 공개 범위도 기능 시험에서 살핀다.",
         workedExample:
-          "Wrong plan/result/length/commitment/setup/opening을 거절하고 ingest/commit/execute/sumcheck/open/verify/RSS/proof bytes를 나눠 잽니다.",
+          "계획과 결과, 길이, 커밋먼트, 설정과 열기 결과가 틀리면 거절하는지 확인한다. 자료 반입과 고정, 실행, 합 검사, 열기, 검증 시간과 메모리 사용량(RSS), 증명 크기를 따로 잰다.",
         boundary:
-          "Official benchmark를 다른 schema/GPU/commit의 SLA로 복사하지 않습니다.",
+          "공식 성능 측정 결과를 자료 구조나 GPU, 코드 버전이 다른 환경의 서비스 보장 기준으로 사용할 수 없다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 table",
-        relation: "공식 5행에서 selector·SUM·COUNT를 계산합니다.",
+        label: "00 · 표",
+        relation: "공식 예제 5행에서 선택 표시와 SUM, COUNT를 구한다.",
         concepts: ["sql-relational-query-arithmetization"],
       },
       {
-        label: "01 statement",
+        label: "01 · 검증할 내용",
         relation:
-          "Plan·result·length·column commitments를 transcript에 고정합니다.",
+          "계획과 결과, 길이와 열별 커밋먼트를 검증 기록에 고정한다.",
         concepts: [
           "sql-table-commitment-snapshot-schema",
           "commitment-binding-hiding-separation",
         ],
       },
       {
-        label: "02 reduction",
-        relation: "5 rows를 8 vertices와 3-round sumcheck claim으로 줄입니다.",
+        label: "02 · 합 검사",
+        relation: "5행을 8개의 꼭짓점에 놓고 3라운드로 합을 검사한다.",
         concepts: [
           "multilinear-extension-boolean-hypercube",
           "sumcheck-round-reduction",
@@ -108216,16 +108216,16 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "03 opening",
-        relation: "Committed columns를 선택한 generic CP scheme으로 엽니다.",
+        label: "03 · 열기",
+        relation: "선택한 CP 방식으로 고정해 둔 열의 평가값을 확인한다.",
         concepts: [
           "sql-commitment-evaluation-opening",
           "dory-vector-commitment-opening",
         ],
       },
       {
-        label: "04 transcript/release",
-        relation: "Statement binding과 failure cost를 검증합니다.",
+        label: "04 · 검증 기록과 배포",
+        relation: "검증할 내용과 실제 입력의 일치를 확인하고 실패 시의 비용을 점검한다.",
         concepts: [
           "schnorr-fiat-shamir-transcript",
           "sql-proof-statement-transcript",
@@ -108236,79 +108236,79 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "예제 SELECT SUM 결과와 selector를 계산하세요.",
+        question: "예제 SELECT의 선택 표시와 SUM은 각각 얼마일까?",
         answerChecklist: [
-          "s 1,1,1,1,0",
-          "101+102+103+104",
-          "410",
-          "count 4",
-          "b=99",
+          "선택 표시 s는 1,1,1,1,0",
+          "선택한 값 101+102+103+104",
+          "합계 410",
+          "행 수 4",
+          "조건 b=99",
         ],
         requiredConcepts: ["sql-relational-query-arithmetization"],
         sectionId: "query-relation",
       },
       {
         level: "basic",
-        question: "마지막 c=105가 SUM에서 빠지는 이유를 설명하세요.",
+        question: "마지막 행의 c=105가 SUM에서 빠지는 이유는 무엇일까?",
         answerChecklist: [
           "b=0",
-          "predicate false",
-          "selector 0",
-          "s times c equals 0",
-          "515 is wrong",
+          "조건이 거짓",
+          "선택 표시 0",
+          "s와 c의 곱은 0",
+          "515는 잘못된 합계",
         ],
         requiredConcepts: ["sql-relational-query-arithmetization"],
         sectionId: "query-relation",
       },
       {
         level: "basic",
-        question: "현재 transcript가 dataset 쪽에서 흡수하는 항목을 쓰세요.",
+        question: "검증 기록에는 어떤 자료를 조회했는지 나타내는 항목으로 무엇이 들어갈까?",
         answerChecklist: [
-          "table length",
-          "column commitments",
-          "min row",
-          "proof plan",
-          "result",
-          "freshness external",
+          "표 길이",
+          "열별 커밋먼트",
+          "시작 행",
+          "증명 계획",
+          "결과",
+          "최신성은 외부에서 확인",
         ],
         requiredConcepts: ["sql-table-commitment-snapshot-schema"],
         sectionId: "statement",
       },
       {
         level: "basic",
-        question: "5 rows의 Boolean hypercube 차원과 padding 수를 구하세요.",
+        question: "5행에 필요한 불리언 초입방체의 차원과 빈자리 수는 얼마일까?",
         answerChecklist: [
-          "ceil log2 5",
-          "three variables",
-          "8 vertices",
-          "3 padding",
-          "chi length indicator",
+          "ceil(log2 5)",
+          "변수 세 개",
+          "꼭짓점 8개",
+          "빈자리 3개",
+          "길이 표시 chi",
         ],
         requiredConcepts: ["multilinear-extension-boolean-hypercube"],
         sectionId: "row-space",
       },
       {
         level: "basic",
-        question: "Sumcheck가 마지막에 무엇을 남기는지 설명하세요.",
+        question: "합 검사를 마치면 무엇을 더 확인해야 할까?",
         answerChecklist: [
-          "random point",
-          "evaluation claim",
-          "round reductions",
-          "opening required",
+          "임의의 점",
+          "그 점에서 확인할 평가값",
+          "라운드마다 줄어드는 변수",
+          "마지막에 커밋먼트 열기 필요",
         ],
         requiredConcepts: ["sql-sumcheck-query-reduction"],
         sectionId: "row-space",
       },
       {
         level: "basic",
-        question: "Transcript 흡수 순서를 쓰세요.",
+        question: "검증 기록에는 어떤 순서로 값을 넣을까?",
         answerChecklist: [
           "SETUP_HASH",
-          "serialized proof plan",
-          "result",
-          "table lengths",
-          "column commitments",
-          "round messages",
+          "직렬화한 증명 계획",
+          "결과",
+          "표 길이",
+          "열별 커밋먼트",
+          "라운드 메시지",
         ],
         requiredConcepts: ["sql-proof-statement-transcript"],
         sectionId: "statement",
@@ -108316,27 +108316,27 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "NULL·type coercion이 proof relation을 깨는 반례를 설계하세요.",
+          "NULL이나 자료형 변환의 처리 방식이 다를 때 어떤 기능 시험으로 일치 여부를 확인할까?",
         answerChecklist: [
-          "SQL semantics",
-          "NULL three-valued",
-          "typed encoding",
-          "unsupported reject",
-          "same AST",
-          "negative fixture",
+          "SQL 처리 규칙",
+          "NULL의 세 가지 논릿값",
+          "자료형별 인코딩",
+          "지원하지 않는 문법 거절",
+          "같은 구문 트리 확인",
+          "거절해야 할 입력으로 기능 시험",
         ],
         requiredConcepts: ["sql-relational-query-arithmetization"],
         sectionId: "query-relation",
       },
       {
         level: "advanced",
-        question: "Old snapshot proof를 현재 결과처럼 쓰지 못하게 하세요.",
+        question: "오래된 사본의 결과가 최신 조회 결과로 쓰이지 않게 앱은 무엇을 확인해야 할까?",
         answerChecklist: [
-          "trusted commitment source",
-          "snapshot/version policy external",
-          "plan/result/length/commitment transcript binding",
-          "freshness policy external",
-          "reject old commitments",
+          "신뢰하는 커밋먼트 출처",
+          "외부의 사본과 버전 정책",
+          "계획과 결과, 길이, 커밋먼트를 같은 기록에 포함",
+          "최신성을 외부 정책으로 확인",
+          "오래된 커밋먼트 거절",
         ],
         requiredConcepts: [
           "sql-table-commitment-snapshot-schema",
@@ -108346,14 +108346,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Generic commitment opening과 Dory의 관계를 설명하세요.",
+        question: "커밋먼트를 열어 확인하는 공통 인터페이스에서 Dory는 어떤 역할을 할까?",
         answerChecklist: [
-          "CommitmentEvaluationProof trait",
-          "Dory one implementation",
-          "HyperKZG possible",
-          "evaluation opening",
-          "not SQL semantics",
-          "pin setup and scheme",
+          "CommitmentEvaluationProof 인터페이스",
+          "구현 중 하나인 Dory",
+          "HyperKZG도 선택 가능",
+          "열의 평가값을 열어 확인",
+          "SQL의 의미는 별도 확인",
+          "설정과 방식 고정",
         ],
         requiredConcepts: [
           "sql-commitment-evaluation-opening",
@@ -108363,17 +108363,17 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Proof-of-SQL release matrix를 작성하세요.",
+        question: "Proof of SQL을 배포하기 전 지원 문법과 결과, 비용을 어떤 항목으로 나눠 확인할까?",
         answerChecklist: [
-          "source SHA",
-          "supported SQL",
-          "schema/snapshot",
-          "wrong results",
-          "replay/opening",
-          "commit/prove/verify",
-          "GPU/RSS/proof bytes",
-          "privacy boundary",
-          "rollback",
+          "소스 SHA",
+          "지원하는 SQL",
+          "표의 구조와 시점",
+          "틀린 결과 거절",
+          "기록 재현과 열기",
+          "자료 고정과 증명 생성, 검증",
+          "GPU와 RSS, 증명 크기",
+          "비공개 범위",
+          "이전 버전 복구",
         ],
         requiredConcepts: ["proofofsql-release-gate"],
         sectionId: "release",
@@ -108381,17 +108381,17 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     papers: [
       {
-        title: "Space and Time Proof of SQL pinned source",
+        title: "Space and Time의 Proof of SQL 고정 소스",
         href: "https://github.com/spaceandtimefdn/sxt-proof-of-sql/tree/f28544df71c1afd04e4675ee4e798fa2a5f82551",
         problem:
-          "SQL result proof의 지원 semantics와 실제 prover/verifier seam 확인",
+          "SQL 결과 증명이 지원하는 연산과 증명자와 검증자의 역할을 확인한다.",
         contribution:
-          "Proof-of-SQL Rust source·docs·tests·bench의 pinned snapshot 제공",
+          "Proof of SQL의 Rust 소스와 문서, 시험과 성능 자료를 특정 버전으로 고정해 제공한다.",
         assumptions:
-          "Commit f28544df(v0.131.2)와 feature/setup/query profile 고정",
-        evidenceScope: "선택 commit이 구현한 query/operators/protocol/API",
+          "커밋 f28544df(v0.131.2)와 기능 선택, 설정, 쿼리 조건을 고정한다.",
+        evidenceScope: "선택한 버전이 구현한 조회 문법과 연산, 프로토콜, API까지 다룬다.",
         notClaim:
-          "모든 SQL·자동 privacy/freshness/data availability·Mac aggregate integration 통과·production audit 완료를 보장하지 않음",
+          "모든 SQL 지원, 자동 비공개와 최신성, 가용성, 맥에서의 집계 통합 시험 통과나 운영 감사 완료를 보장하지 않는다.",
         sectionId: "paper-proof-of-sql-source",
       },
       {
@@ -108399,14 +108399,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Dory: Efficient, Transparent Arguments for Generalised Inner Products",
         href: "https://eprint.iacr.org/2020/1274.pdf",
         problem:
-          "Structured vector/matrix relations을 transparent setup에서 짧게 열기",
+          "공개된 설정으로 구조가 있는 벡터와 행렬의 관계를 짧은 증거로 확인하는 문제를 다룬다.",
         contribution:
-          "Pairing 기반 commitments와 recursive generalized inner-product argument 제시",
+          "페어링 기반 커밋먼트와 재귀적으로 일반화한 내적 논증을 제시한다.",
         assumptions:
-          "논문 bilinear-group assumptions와 random oracle/protocol 사용",
-        evidenceScope: "Dory commitment/opening construction과 논문 분석",
+          "논문에 명시한 쌍선형군의 가정, 무작위 오라클과 프로토콜을 전제로 한다.",
+        evidenceScope: "Dory가 커밋먼트를 만들고 여는 방식과 논문에서 설명한 범위에 한정한다.",
         notClaim:
-          "SQL semantics·snapshot freshness·데이터 가용성을 증명하지 않음",
+          "SQL 의미와 자료 시점의 최신성, 데이터 가용성은 이 자료로 증명할 수 없다.",
         sectionId: "paper-dory",
       },
     ],
@@ -156720,26 +156720,26 @@ export const ARTICLE_LEARNING: Readonly<
   "crypto/risc0": {
     entryLevel: true,
     entryNote:
-      "RISC-V와 STARK를 모른다고 가정하고 공식 multiply guest가 비공개 17·23으로 journal 391을 담은 receipt를 만드는 흐름부터 시작합니다.",
+      "RISC-V와 STARK가 낯설다고 가정한다. 공식 곱셈 예제에서 게스트가 비공개로 받은 17과 23을 곱하고 391을 공개 기록에 남겨 영수증을 만드는 과정부터 본다.",
     coreIdea:
-      "RISC Zero에서 검증하는 것은 Rust source 이름이 아니라 ImageID로 고정된 guest의 성공 실행 claim이며, seal 무결성 뒤 expected ImageID·Halted(0)·journal digest를 함께 확인해야 합니다.",
+      "RISC Zero 검증자는 ImageID로 지정한 게스트가 정상 종료했다는 실행 내역을 확인한다. Rust 소스 이름만으로는 실행을 확인할 수 없다. 증명 데이터의 무결성을 검사한 뒤 기대한 ImageID, Halted(0), 공개 기록의 요약값을 함께 대조한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "risc0-method-image-id-artifact",
-        role: "MULTIPLY_ELF와 verifier가 고정한 MULTIPLY_ID·journal schema를 method artifact로 결속합니다.",
+        role: "게스트 실행 파일 MULTIPLY_ELF와 검증자가 정한 MULTIPLY_ID, 공개 기록의 자료 형식을 한 배포 단위로 묶는다.",
       },
       {
         id: "risc0-session-segment-execution-receipt",
-        role: "Composite receipt에서 segment별 seal·post→pre state·SystemSplit·output 경계를 순서대로 연결합니다.",
+        role: "복합 영수증에서 구간별 증명 데이터, 종료 상태와 다음 시작 상태의 연결, SystemSplit, 출력 유무를 순서대로 확인한다.",
       },
       {
         id: "risc0-receipt-claim-journal-binding",
-        role: "verify_integrity와 verify(ImageID)를 구별하고 expected success claim·journal binding을 설명합니다.",
+        role: "verify_integrity와 verify(ImageID)가 각각 확인하는 범위를 구분한다. 정상 종료를 기대하는 실행 내역에 공개 기록이 어떻게 담기는지 설명한다.",
       },
       {
         id: "risc0-zkvm-release-gate",
-        role: "Wrong method·journal·exit·segment·metadata policy와 현재 SessionStats 계측·rollback을 결합합니다.",
+        role: "프로그램과 공개 기록, 종료 코드, 구간, 부가 정보의 처리 규칙이 잘못된 경우를 점검하고 SessionStats 통계와 이전 배포로 복구하는 절차를 함께 살핀다.",
       },
     ],
     conceptExplanations: [
@@ -156747,55 +156747,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "risc0-method-image-id-artifact",
         sectionId: "method-artifact",
         intuition:
-          "Verifier는 공개값 391만 보지 않고 배포 때 허용한 MULTIPLY_ID의 성공 실행을 승인합니다.",
+          "검증자는 공개값 391이 배포 때 허용한 MULTIPLY_ID의 정상 실행에서 나온 값인지 확인한다.",
         workedExample:
-          "17×23을 실행하는 MULTIPLY_ELF와 MULTIPLY_ID를 host request 밖의 신뢰된 배포 설정에 고정합니다.",
+          "호스트 요청과 독립된 배포 설정에 17×23을 계산하는 MULTIPLY_ELF와 MULTIPLY_ID를 고정한다.",
         boundary:
-          "Exact ImageID algorithm과 build artifact는 main commit 164c64bb의 package 5.0.0 구현을 따르며 stable release라고 단정하지 않습니다.",
+          "ImageID를 만드는 방식과 빌드 결과물은 main 커밋 164c64bb의 패키지 5.0.0 구현을 따른다. 이 버전을 안정 배포판으로 단정하지 않는다.",
         counterexample:
-          "ImageID를 request에서 자유롭게 받으면 다른 정상 guest receipt를 승인할 수 있습니다.",
+          "요청에서 임의로 정한 ImageID를 신뢰하면 다른 게스트의 정상 영수증도 승인할 수 있다.",
       },
       {
         id: "risc0-session-segment-execution-receipt",
         sectionId: "session-segments",
         intuition:
-          "Segment proofs가 각각 유효해도 이전 post digest와 다음 pre digest가 이어져야 한 실행입니다.",
+          "각 구간의 증명이 유효해도 앞 구간의 종료 상태와 다음 구간의 시작 상태를 요약한 값이 일치해야 한 실행이다.",
         workedExample:
-          "비최종 segment는 SystemSplit·output None이며 post digest가 다음 expected pre digest가 됩니다.",
+          "마지막 전까지는 종료 코드가 SystemSplit이고 출력은 None이다. 종료 상태의 요약값을 다음 구간의 시작 상태와 대조한다.",
         boundary:
-          "Segment 수·rows·padding rows·instructions와 recursion 비용은 profile마다 따로 측정합니다.",
+          "구간과 행, 채움 행, 명령 수와 재귀 처리 비용은 실행 설정별로 따로 측정한다.",
         counterexample:
-          "중간 state가 다른 segment를 join하면 한 실행이 아닙니다.",
+          "중간 상태가 다른 구간을 붙인 기록은 한 실행으로 볼 수 없다.",
       },
       {
         id: "risc0-receipt-claim-journal-binding",
         sectionId: "receipt-claim",
         intuition:
-          "verify_integrity의 seal·journal 결속과 verify(ImageID)의 성공 guest claim은 서로 다른 검사입니다.",
+          "verify_integrity는 증명 데이터와 공개 기록의 관계를 확인한다. verify(ImageID)는 지정한 게스트의 정상 실행까지 확인한다.",
         workedExample:
-          "verify(MULTIPLY_ID)는 Halted(0)과 H(journal=391)를 ReceiptClaim::ok로 만들어 실제 claim digest와 비교합니다.",
+          "verify(MULTIPLY_ID)는 Halted(0)과 H(journal=391)를 넣어 ReceiptClaim::ok를 만들고 실제 실행 내역의 요약값과 대조한다.",
         boundary:
-          "Journal은 public output이며 metadata는 암호학적으로 결속되지 않아 보안 결정을 맡길 수 없습니다.",
+          "공개 기록은 검증자가 읽는 출력이다. 부가 정보는 증명에 묶여 있지 않으므로 보안 판단의 근거로 삼을 수 없다.",
         counterexample:
-          "Seal만 보고 journal 54나 다른 ImageID를 승인하면 statement가 바뀝니다.",
+          "증명 데이터만 보고 공개 기록이 54인 경우나 다른 ImageID를 승인하면 확인하려던 실행의 조건이 바뀐다.",
       },
       {
         id: "risc0-zkvm-release-gate",
         sectionId: "release-gate",
         intuition:
-          "Wrong ImageID·journal·exit·segment를 먼저 거절한 뒤 rows·padding·instructions와 stage 시간을 분리해 기록합니다.",
+          "잘못된 ImageID, 공개 기록, 종료 코드, 구간 연결을 거절하는지 먼저 본다. 이어서 전체 행과 채움 행, 명령 수, 단계별 시간을 구분해 기록한다.",
         workedExample:
-          "같은 17×23 fixture에서 SessionStats와 prove·verify wall time·receipt bytes·peak memory를 함께 기록합니다.",
+          "같은 17×23 예에서 SessionStats 통계, 증명과 검증에 걸린 실제 시간, 영수증 바이트 수와 최대 메모리 사용량을 함께 기록한다.",
         boundary:
-          "다른 guest·hardware·receipt kind의 수치로 일반화하지 않습니다.",
+          "수치는 게스트나 장치, 영수증 종류가 다른 경우로 일반화하지 않는다.",
         counterexample:
-          "검증 실패 receipt의 rows를 처리량 분자에 넣거나 서로 다른 guest의 수치를 섞으면 유효 비교가 아닙니다.",
+          "검증에 실패한 영수증의 행까지 처리량의 분자에 넣거나 서로 다른 게스트의 수치를 섞은 비교는 유효하지 않다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 정본",
-        relation: "STARK trace·AIR·FRI 정본을 재사용합니다.",
+        label: "00 기본 개념",
+        relation: "STARK 실행 기록과 AIR, FRI의 기본 설명을 이어 쓴다.",
         concepts: [
           "stark-execution-trace",
           "air-transition-boundary-constraints",
@@ -156803,72 +156803,72 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "01 method",
-        relation: "Guest ELF와 ImageID를 배포 artifact로 만듭니다.",
+        label: "01 실행 파일",
+        relation: "게스트 실행 파일인 ELF와 식별자 ImageID를 함께 배포한다.",
         concepts: ["risc0-method-image-id-artifact"],
       },
       {
-        label: "02 execute/claim",
-        relation: "Segments를 이어 receipt claim을 만듭니다.",
+        label: "02 실행과 기록",
+        relation: "구간을 순서대로 이어 영수증에 담을 실행 내역을 구성한다.",
         concepts: [
           "risc0-session-segment-execution-receipt",
           "risc0-receipt-claim-journal-binding",
         ],
       },
       {
-        label: "03 release",
-        relation: "Expected claim verification 뒤 채택합니다.",
+        label: "03 배포",
+        relation: "기대하는 실행과 실제 실행이 일치하는지 검증한 뒤 결과를 채택한다.",
         concepts: ["risc0-zkvm-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Guest source·ELF·ImageID의 역할을 구분하세요.",
+        question: "게스트의 소스와 실행 파일인 ELF, 식별자 ImageID는 각각 어디에 쓸까?",
         answerChecklist: [
-          "source",
-          "compiled bytes",
-          "executor input",
-          "verifier identity",
-          "toolchain",
+          "게스트의 규칙을 적은 소스",
+          "컴파일한 실행 파일의 바이트",
+          "실행기가 입력으로 받는 ELF",
+          "검증자가 확인하는 ImageID",
+          "빌드에 쓴 도구 모음",
         ],
         requiredConcepts: ["risc0-method-image-id-artifact"],
         sectionId: "method-artifact",
       },
       {
         level: "basic",
-        question: "Method artifact가 고정할 fields를 나열하세요.",
+        question: "게스트를 배포할 때 어떤 항목을 함께 고정해야 할까?",
         answerChecklist: [
-          "source revision",
-          "toolchain",
-          "flags",
-          "ELF digest",
-          "ImageID",
-          "schemas/version",
+          "소스의 정확한 개정판",
+          "빌드 도구 모음",
+          "컴파일 옵션",
+          "ELF의 요약값",
+          "프로그램 식별자 ImageID",
+          "자료 형식과 버전",
         ],
         requiredConcepts: ["risc0-method-image-id-artifact"],
         sectionId: "method-artifact",
       },
       {
         level: "basic",
-        question: "두 segment가 한 실행으로 이어지는 세 조건을 쓰세요.",
+        question: "두 구간이 한 실행으로 이어지려면 순서 외에 어떤 세 조건을 만족해야 할까?",
         answerChecklist: [
-          "post digest equals next pre digest",
-          "SystemSplit",
-          "no intermediate output",
-          "ordered",
+          "앞 구간의 종료 상태 요약값과 다음 구간의 시작 상태 요약값 일치",
+          "중간 종료 코드는 SystemSplit",
+          "중간 공개 출력 없음",
+          "구간 순서 유지",
         ],
         requiredConcepts: ["risc0-session-segment-execution-receipt"],
         sectionId: "session-segments",
       },
       {
         level: "basic",
-        question: "Receipt의 journal과 seal 역할을 구분하세요.",
+        question: "영수증에서 공개 기록인 journal과 증명 데이터인 seal은 각각 무엇을 담을까?",
         answerChecklist: [
-          "public output",
-          "journal digest",
-          "cryptographic integrity",
-          "claim",
+          "journal이 담는 공개 출력",
+          "공개 기록의 요약값",
+          "seal로 확인하는 무결성",
+          "증명이 인증하는 실행 내역",
         ],
         requiredConcepts: ["risc0-receipt-claim-journal-binding"],
         sectionId: "receipt-claim",
@@ -156876,13 +156876,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "verify(image_id)가 expected claim에서 확인하는 항목을 설명하세요.",
+          "verify(image_id)는 실행 내역에서 어떤 조건을 확인할까?",
         answerChecklist: [
-          "ImageID",
-          "normal exit",
-          "journal digest",
-          "assumptions",
-          "claim digest",
+          "허용한 프로그램의 ImageID",
+          "정상 종료",
+          "공개 기록의 요약값",
+          "전제 목록",
+          "실행 내역의 요약값",
         ],
         requiredConcepts: ["risc0-receipt-claim-journal-binding"],
         sectionId: "receipt-claim",
@@ -156890,14 +156890,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "현재 SessionStats와 별도 wall-time ledger에 기록할 항목을 구분하세요.",
+          "SessionStats에 들어 있는 값과 별도로 실제 시간을 재야 하는 항목을 구분해 보자.",
         answerChecklist: [
-          "segments",
-          "row and padding counts",
-          "instructions",
-          "ecall and syscall",
-          "execution time",
-          "prove and verify wall time",
+          "구간 수",
+          "전체 행 수와 채움 행 수",
+          "명령 수",
+          "ecall과 syscall 통계",
+          "실행 시간",
+          "증명과 검증에 걸린 실제 시간",
         ],
         requiredConcepts: ["risc0-zkvm-release-gate"],
         sectionId: "release-gate",
@@ -156905,13 +156905,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Compiler 변경이 ELF/ImageID를 바꾸는 migration fixture를 설계하세요.",
+          "컴파일러를 바꿔 ELF와 ImageID가 달라진다면 이전 버전에서 새 버전으로 옮기는 시험을 어떻게 설계할까?",
         answerChecklist: [
-          "old/new artifact",
-          "ELF digest",
-          "ImageID allowlist",
-          "dual verify",
-          "rollback",
+          "이전 빌드와 새 빌드의 파일",
+          "ELF의 요약값",
+          "허용할 ImageID 목록",
+          "두 버전에서 각각 검증",
+          "이전 버전으로 복구",
         ],
         requiredConcepts: [
           "risc0-method-image-id-artifact",
@@ -156922,13 +156922,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Missing/reordered/corrupt segment join negative suite를 설계하세요.",
+          "누락되거나 순서가 바뀌거나 손상된 구간을 붙였을 때 거절되는지 어떻게 시험할까?",
         answerChecklist: [
-          "state continuity",
-          "row and instruction ledger",
-          "same method",
-          "reject",
-          "no partial receipt",
+          "상태의 연속성",
+          "행 수와 명령 수 기록",
+          "같은 게스트 프로그램 유지",
+          "잘못 연결한 구간 거절",
+          "일부만 갖춘 영수증은 승인하지 않음",
         ],
         requiredConcepts: ["risc0-session-segment-execution-receipt"],
         sectionId: "session-segments",
@@ -156936,13 +156936,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Valid seal이지만 wrong journal/ImageID인 receipt를 application이 거절하는 절차를 쓰세요.",
+          "증명 데이터는 유효하지만 공개 기록이나 ImageID가 기대와 다른 영수증을 앱에서 어떻게 거절할까?",
         answerChecklist: [
-          "integrity verify",
-          "expected claim",
-          "ImageID",
-          "journal schema/value",
-          "typed reject",
+          "영수증 무결성 검사",
+          "기대한 실행 내역과 대조",
+          "허용한 ImageID 확인",
+          "공개 기록의 형식과 값 대조",
+          "오류 종류를 구별해 거절",
         ],
         requiredConcepts: ["risc0-receipt-claim-journal-binding"],
         sectionId: "receipt-claim",
@@ -156950,14 +156950,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Cold/warm과 stage ledger를 분리한 canary·rollback plan을 작성하세요.",
+          "처음 실행과 준비를 마친 실행, 단계별 측정을 구분해 일부 사용자부터 배포하고 이전 버전으로 복구하는 계획을 세워 보자.",
         answerChecklist: [
-          "fixed guest",
-          "native parity",
-          "negative fixtures",
-          "stage/e2e",
-          "receipt bytes/RSS",
-          "previous allowlist",
+          "같은 게스트 고정",
+          "가상 머신 밖에서 직접 실행한 결과와 대조",
+          "거절할 입력 사례",
+          "단계별 시간과 전체 시간",
+          "영수증 바이트 수와 프로세스의 실제 메모리 사용량(RSS)",
+          "이전 허용 목록 보관",
         ],
         requiredConcepts: ["risc0-zkvm-release-gate"],
         sectionId: "release-gate",
@@ -156965,38 +156965,38 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     papers: [
       {
-        title: "RISC Zero hello-world · commit 164c64bb",
+        title: "RISC Zero 곱셈 예제 · 커밋 164c64bb",
         href: "https://github.com/risc0/risc0/tree/164c64bb3a844d393bb7addc5781c705c647f2d5/examples/hello-world",
         problem:
-          "비공개 입력에서 공개 journal과 receipt가 되는 lifecycle을 설명해야 합니다.",
+          "비공개 입력을 받아 공개 기록과 실행 영수증을 만드는 과정과 각 프로그램의 역할을 확인한다.",
         contribution:
-          "17·23→MULTIPLY_ELF→journal 391→receipt→MULTIPLY_ID verify 흐름을 제공합니다.",
+          "공식 예제를 따라 17과 23을 입력하고 MULTIPLY_ELF에서 계산한 391을 공개한 뒤 MULTIPLY_ID로 영수증을 확인한다.",
         assumptions:
-          "RISC Zero main commit 164c64bb의 package 5.0.0 guest toolchain, host API와 receipt model을 함께 사용합니다.",
+          "RISC Zero의 main 커밋 164c64bb에 있는 패키지 5.0.0의 게스트 빌드 도구, 호스트 API와 영수증 자료 구조를 함께 사용한다.",
         evidenceScope:
-          "Pinned official documentation의 zkVM user lifecycle에 한정합니다.",
-        notClaim: "고정 성능·모든 zkVM을 보장하지 않습니다.",
+          "고정한 공식 문서가 설명하는 가상 머신의 실행과 검증 절차에 한정한다.",
+        notClaim: "이 예제가 특정 성능 수치를 보장하거나 모든 가상 머신의 동작을 대표하지는 않는다.",
         sectionId: "paper-risc0-overview",
       },
       {
-        title: "RISC Zero receipt.rs · commit 164c64bb",
+        title: "RISC Zero 영수증 검증 · 커밋 164c64bb",
         href: "https://github.com/risc0/risc0/blob/164c64bb3a844d393bb7addc5781c705c647f2d5/risc0/zkvm/src/receipt.rs",
-        problem: "Receipt를 expected method/output과 비교해야 합니다.",
-        contribution: "verify와 expected claim comparison을 구현합니다.",
-        assumptions: "Pinned verifier/parameters를 사용합니다.",
-        evidenceScope: "Receipt verification입니다.",
-        notClaim: "Guest logic·journal privacy를 보장하지 않습니다.",
+        problem: "검증자는 영수증에 담긴 실행이 허용한 프로그램과 기대한 출력에 맞는지 확인해야 한다.",
+        contribution: "공식 구현에서 verify가 기대한 실행 내역을 만들고 실제 내역과 대조하는 순서를 확인한다.",
+        assumptions: "고정한 버전의 검증자와 검증 매개변수를 기준으로 영수증의 검사 범위를 살핀다.",
+        evidenceScope: "이 자료가 뒷받침하는 범위는 영수증 검증 절차와 그 반환 조건이다.",
+        notClaim: "검증에 성공해도 게스트의 업무 규칙이 올바르다거나 공개 기록의 내용이 비밀이라는 보장은 없다.",
         sectionId: "paper-risc0-receipt",
       },
       {
-        title: "RISC Zero ReceiptClaim · commit 164c64bb",
+        title: "RISC Zero 실행 내역 · 커밋 164c64bb",
         href: "https://github.com/risc0/risc0/blob/164c64bb3a844d393bb7addc5781c705c647f2d5/risc0/zkvm/src/claim/receipt.rs",
-        problem: "Execution statement를 stable type으로 표현해야 합니다.",
+        problem: "어떤 실행을 증명했는지 표현하려면 필드와 순서가 정해진 자료형이 필요하다.",
         contribution:
-          "Pre/post, exit, input/output, journal/assumptions 구조를 정의합니다.",
-        assumptions: "Pinned digest semantics를 사용합니다.",
-        evidenceScope: "Claim data model입니다.",
-        notClaim: "Guest correctness를 자동 입증하지 않습니다.",
+          "시작과 종료 상태, 종료 코드, 입력과 출력, 공개 기록과 전제 목록의 관계를 정의한다.",
+        assumptions: "고정한 버전에서 실행 내역의 각 필드로 요약값을 만드는 규칙을 따른다.",
+        evidenceScope: "자료의 범위는 실행 내역을 표현하는 ReceiptClaim의 자료 구조다.",
+        notClaim: "이 자료형만으로는 게스트 프로그램 자체의 정확성을 자동으로 입증할 수 없다.",
         sectionId: "paper-risc0-claim",
       },
     ],
@@ -236540,26 +236540,26 @@ export const ARTICLE_LEARNING: Readonly<
   "crypto/prover-memory-and-verifier-cost": {
     entryLevel: true,
     entryNote:
-      "작은 수치와 자원 크기는 설명용 가정입니다. 2026-10-04 원문을 대조했으며 1~10절의 같은 사례에서 보장·실패·비용을 계산합니다.",
+      "2026-10-04에 원문을 대조했다. 1~10절에서는 같은 사례로 실행 조건과 비용, 한계를 살펴본다. 수와 자료 크기는 설명용 가정이다.",
     coreIdea:
-      "증명기를 고를 때는 생성 도중 함께 남는 버퍼의 바이트와 검증자가 실행하는 암호 연산의 가스를 별도 계산해야 합니다. 짧은 증거나 빠른 커널 하나가 전체 생성 비용과 보안 가정을 대신하지 않습니다.",
+      "증명자는 동시에 쓰는 버퍼의 바이트를, 검증자는 실행할 연산의 가스를 센다. 증거가 짧거나 특정 계산이 빨라도 생성에 드는 전체 비용과 보안에 필요한 가정은 따로 살펴야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "proof-memory-live-set",
-        role: "실행 시점마다 함께 남은 버퍼의 바이트를 더하여 메모리 최고점을 계산합니다.",
+        role: "각 시점에 함께 남은 버퍼의 바이트를 더한 뒤 가장 큰 합을 찾는다.",
       },
       {
         id: "msm-window-memory-tradeoff",
-        role: "MSM의 창을 넓히면 묶음 수는 줄어도 버킷 수가 커져 메모리가 늘 수 있습니다.",
+        role: "MSM에서 창을 넓히면 묶음이 줄어도 각 묶음의 버킷 수가 늘어 더 큰 메모리가 필요할 수 있다.",
       },
       {
         id: "evm-proof-verification-cost",
-        role: "증거 검증의 암호 원시 연산 가스와 전체 거래 비용을 나누어 셉니다.",
+        role: "증명 검증에 쓰는 내장 연산의 가스와 거래 전체에 드는 비용을 구분한다.",
       },
       {
         id: "proof-wrapper-security-boundary",
-        role: "다른 증명으로 감싸면 최종 검증 비용과 함께 생성 비용·키·보안 가정이 바뀝니다.",
+        role: "증명을 다른 증명으로 감싸면 최종 검증 비용과 함께 생성 비용, 키와 보안 가정도 바뀐다.",
       },
     ],
     conceptExplanations: [
@@ -236567,65 +236567,65 @@ export const ARTICLE_LEARNING: Readonly<
         id: "proof-memory-live-set",
         sectionId: "mechanism",
         intuition:
-          "실행 시점마다 함께 남은 버퍼의 바이트를 더하여 메모리 최고점을 계산합니다.",
+          "각 시점에 함께 남은 버퍼의 바이트를 더한 뒤 가장 큰 합을 찾는다.",
         workedExample:
-          "256MiB 원본, 두 2GiB 평가표, 512MiB−32B 해시가 겹치면 4.75GiB−32B입니다.",
-        boundary: "장치별 용량, 패딩, 할당기와 런타임 여유를 따로 반영합니다.",
+          "원본 256MiB, 각각 2GiB인 평가표 두 개, 해시 자료 512MiB−32B를 함께 두면 4.75GiB−32B다.",
+        boundary: "장치마다 용량과 패딩, 메모리 할당기와 실행 환경에 필요한 여유 공간을 따로 살핀다.",
       },
       {
         id: "msm-window-memory-tradeoff",
         sectionId: "source",
         intuition:
-          "MSM의 창을 넓히면 묶음 수는 줄어도 버킷 수가 커져 메모리가 늘 수 있습니다.",
+          "MSM에서 창을 넓히면 묶음이 줄어도 각 묶음의 버킷 수가 늘어 더 큰 메모리가 필요할 수 있다.",
         workedExample:
-          "ICICLE2.8.0 모델의 가정에서 창 16은 416MiB이고 창 18은 456MiB입니다.",
+          "ICICLE 2.8.0의 추정식에 예시 값을 넣으면 창이 16비트일 때 416MiB, 18비트일 때 456MiB다.",
         boundary:
-          "자료형과 배치·사전계산·버전이 바뀌면 같은 수치를 재사용하지 않습니다.",
+          "자료형이나 배치, 사전 계산, 버전이 달라지면 필요한 크기를 다시 구한다.",
       },
       {
         id: "evm-proof-verification-cost",
         sectionId: "comparison",
         intuition:
-          "증거 검증의 암호 원시 연산 가스와 전체 거래 비용을 나누어 셉니다.",
+          "증명 검증에 쓰는 내장 연산의 가스와 거래 전체에 드는 비용을 구분한다.",
         workedExample:
-          "EIP1108의 4페어링은 181,000gas, 공개입력 3개 가정까지 더하면 199,450gas입니다.",
+          "EIP1108을 적용하면 페어링 4쌍에 181,000가스, 공개 입력 3개의 연산을 더하면 199,450가스가 든다.",
         boundary:
-          "calldata·호출·메모리·기본 거래 비용을 포함한 실측값은 아닙니다.",
+          "호출 데이터(calldata), 호출, 메모리, 기본 거래 비용까지 포함한 실측값은 아니다.",
       },
       {
         id: "proof-wrapper-security-boundary",
         sectionId: "limits",
         intuition:
-          "다른 증명으로 감싸면 최종 검증 비용과 함께 생성 비용·키·보안 가정이 바뀝니다.",
+          "증명을 다른 증명으로 감싸면 최종 검증 비용과 함께 생성 비용, 키와 보안 가정도 바뀐다.",
         workedExample:
-          "해시 기반 STARK를 Groth16으로 감싸면 바깥쪽에는 곡선과 준비 가정이 추가됩니다.",
+          "해시 기반 STARK를 Groth16으로 감싸면 바깥 증명에 필요한 곡선과 준비 과정의 가정이 추가된다.",
         boundary:
-          "안쪽의 해시 기반 보안만으로 바깥 곡선이 양자 안전하다고 할 수 없습니다.",
+          "안쪽에 해시를 쓴다는 이유만으로 바깥쪽 곡선에도 양자 내성이 있다고 단정할 수 없다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 · 증명 생성의 동시 생존 메모리",
+        label: "01 · 증명 생성 중 동시에 쓰는 메모리",
         relation:
-          "256MiB 원본, 두 2GiB 평가표, 512MiB−32B 해시가 겹치면 4.75GiB−32B입니다.",
+          "원본 256MiB, 각각 2GiB인 평가표 두 개, 해시 자료 512MiB−32B를 함께 두면 4.75GiB−32B다.",
         concepts: ["proof-memory-live-set"],
       },
       {
-        label: "02 · MSM 창 크기와 메모리의 교환 관계",
+        label: "02 · MSM의 창 크기와 메모리",
         relation:
-          "ICICLE2.8.0 모델의 가정에서 창 16은 416MiB이고 창 18은 456MiB입니다.",
+          "ICICLE 2.8.0의 추정식에 예시 값을 넣으면 창이 16비트일 때 416MiB, 18비트일 때 456MiB다.",
         concepts: ["msm-window-memory-tradeoff"],
       },
       {
-        label: "03 · EVM 증거 검증 원시 연산 비용",
+        label: "03 · EVM에서 검증에 쓰는 내장 연산 비용",
         relation:
-          "EIP1108의 4페어링은 181,000gas, 공개입력 3개 가정까지 더하면 199,450gas입니다.",
+          "EIP1108을 적용하면 페어링 4쌍에 181,000가스, 공개 입력 3개의 연산을 더하면 199,450가스가 든다.",
         concepts: ["evm-proof-verification-cost"],
       },
       {
-        label: "04 · 증명 압축 wrapper의 비용과 보안 가정",
+        label: "04 · 증명을 다른 증명으로 감쌀 때의 비용과 보안 가정",
         relation:
-          "해시 기반 STARK를 Groth16으로 감싸면 바깥쪽에는 곡선과 준비 가정이 추가됩니다.",
+          "해시 기반 STARK를 Groth16으로 감싸면 바깥 증명에 필요한 곡선과 준비 과정의 가정이 추가된다.",
         concepts: ["proof-wrapper-security-boundary"],
       },
     ],
@@ -236633,10 +236633,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "2²⁰행·64열·값당 4바이트인 원본 실행표의 바이트와 MiB를 구하세요.",
+          "2²⁰행, 64열의 실행표에서 값 하나가 4바이트라면 원본 크기는 몇 바이트이고 몇 MiB일까?",
         answerChecklist: [
-          "1,048,576×64×4=268,435,456바이트입니다.",
-          "MiB=2²⁰바이트이므로 256MiB입니다.",
+          "1,048,576×64×4=268,435,456바이트다.",
+          "MiB는 2²⁰바이트이므로 256MiB다.",
         ],
         sectionId: "case",
         requiredConcepts: ["proof-memory-live-set"],
@@ -236644,10 +236644,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 표를 8배로 평가하고 입력·출력 버퍼를 동시에 유지하면 원본 포함 용량은 얼마인가요?",
+          "8배로 넓힌 표의 입력과 출력을 함께 두면 원본을 포함해 얼마만큼의 메모리가 필요할까?",
         answerChecklist: [
-          "한 평가표는 8×256MiB=2GiB입니다.",
-          "두 평가표 4GiB와 원본 0.25GiB를 합해 4.25GiB입니다.",
+          "평가표 하나는 8×256MiB=2GiB다.",
+          "평가표 두 개 4GiB에 원본 0.25GiB를 더하면 4.25GiB다.",
         ],
         sectionId: "case",
         requiredConcepts: ["proof-memory-live-set"],
@@ -236655,10 +236655,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "L=8,388,608잎의 완전 이진 해시 트리에 노드당 32바이트를 쓰면 얼마인가요?",
+          "잎이 L=8,388,608개인 완전 이진 해시 트리에서 각 노드에 32바이트를 쓴다면 합은 얼마일까?",
         answerChecklist: [
-          "노드 수는 2L−1=16,777,215입니다.",
-          "32를 곱하면 536,870,880바이트로 512MiB보다 32바이트 작습니다.",
+          "노드 수는 2L−1=16,777,215개다.",
+          "32를 곱하면 536,870,880바이트로 512MiB보다 32바이트 작다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["proof-memory-live-set"],
@@ -236666,10 +236666,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "평가 버퍼 하나를 해시 생성 전에 해제하면 가정한 최고점이 어떻게 바뀌나요?",
+          "해시 자료를 만들기 전에 평가 버퍼 하나를 해제하면 전체 최대 사용량이 어떻게 바뀔까?",
         answerChecklist: [
-          "원본·두 평가표·해시가 겹치면 4.75GiB−32B입니다.",
-          "2GiB 버퍼가 겹치지 않으면 2.75GiB−32B로 내려갑니다.",
+          "원본과 두 평가표, 해시가 겹치면 4.75GiB−32B다.",
+          "2GiB 버퍼를 먼저 해제하면 해시 단계에서는 2.75GiB−32B다. 전체 최댓값은 앞선 변환 단계의 4.25GiB다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["proof-memory-live-set"],
@@ -236677,10 +236677,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "창 16의 MSM 가정에서 두 생존 단계 416MiB와 192MiB는 어떻게 나오나요?",
+          "MSM의 창이 16비트일 때 두 단계의 메모리가 각각 416MiB와 192MiB로 나오는 이유는 무엇일까?",
         answerChecklist: [
-          "스칼라 32MiB와 인덱스 384MiB를 합하면 416MiB입니다.",
-          "스칼라 32MiB·점 64MiB·버킷 96MiB는 192MiB이며 최고점은 416MiB입니다.",
+          "스칼라 32MiB에 인덱스 384MiB를 더하면 416MiB다.",
+          "스칼라 32MiB, 점 64MiB, 버킷 96MiB의 합은 192MiB다. 두 단계 중 큰 값은 416MiB다.",
         ],
         sectionId: "source",
         requiredConcepts: ["msm-window-memory-tradeoff"],
@@ -236688,10 +236688,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "EIP1108 요율로 페어링쌍 4개만 검사하면 원시 연산 가스는 얼마인가요?",
+          "EIP1108 요율로 페어링 4쌍만 검사하면 몇 가스가 들까?",
         answerChecklist: [
-          "34,000×4+45,000을 계산합니다.",
-          "결과는 181,000gas이며 전체 거래 비용은 별도입니다.",
+          "34,000×4+45,000을 구한다.",
+          "181,000가스다. 거래의 나머지 비용은 별도로 센다.",
         ],
         sectionId: "comparison",
         requiredConcepts: ["evm-proof-verification-cost"],
@@ -236699,10 +236699,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "창을 18로 넓힐 때 묶음은 15개로 줄어도 메모리가 커지는 이유를 계산하세요.",
+          "묶음이 15개로 줄어도 창을 18비트로 늘리면 메모리를 더 쓰는 이유는 무엇일까?",
         answerChecklist: [
-          "버킷은 96×15×2¹⁸바이트=360MiB가 됩니다.",
-          "두 단계는 32+360=392MiB와 32+64+360=456MiB여서 최고점이 456MiB입니다.",
+          "버킷은 96×15×2¹⁸바이트=360MiB다.",
+          "두 단계의 사용량은 32+360=392MiB와 32+64+360=456MiB이므로 최댓값은 456MiB다.",
         ],
         sectionId: "source",
         requiredConcepts: ["msm-window-memory-tradeoff"],
@@ -236710,10 +236710,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공개 입력당 ECMUL·ECADD 한 번씩이라는 가정에서 입력 3개를 8개로 늘리면 가스가 얼마나 늘어나나요?",
+          "공개 입력마다 ECMUL과 ECADD를 한 번씩 수행한다면 입력을 3개에서 8개로 늘릴 때 가스가 얼마나 더 들까?",
         answerChecklist: [
-          "한 입력은 6,000+150=6,150gas입니다.",
-          "5개 추가는 30,750gas이며 원시 합은 199,450에서 230,200gas로 바뀝니다.",
+          "입력 하나에 6,000+150=6,150가스가 든다.",
+          "5개를 늘리면 30,750가스가 더 들어 내장 연산의 합이 199,450가스에서 230,200가스로 바뀐다.",
         ],
         sectionId: "comparison",
         requiredConcepts: ["evm-proof-verification-cost"],
@@ -236721,10 +236721,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "페어링 내부 입력 768바이트를 proof 크기나 전체 거래 가스와 동일시하면 왜 틀리나요?",
+          "페어링 내부 입력 768바이트를 증거 크기나 전체 거래 가스와 구별해야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "한 쌍의 192바이트에 4를 곱한 내부 호출 자료의 양입니다.",
-          "전송 proof와 calldata·호출·메모리·기본 거래 비용은 다른 항목입니다.",
+          "한 쌍의 192바이트에 4를 곱한 내부 호출 자료의 크기다.",
+          "전송하는 증거와 호출 데이터, 호출과 메모리, 기본 거래 비용은 따로 측정한다.",
         ],
         sectionId: "comparison",
         requiredConcepts: ["evm-proof-verification-cost"],
@@ -236732,10 +236732,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 GPU의 메모리를 합한 용량과 곡선 wrapper의 작은 검증비용을 선택할 때 무엇이 추가되나요?",
+          "두 GPU의 메모리를 함께 쓰거나 곡선 기반 증명으로 감싸 검증 비용을 낮추려면 무엇을 더 살펴야 할까?",
         answerChecklist: [
-          "장치별로 동시에 들어갈 버퍼, 복제 자료와 장치 간 전송을 확인해야 합니다.",
-          "wrapper는 추가 생성 시간·키·준비·곡선 가정을 가져오므로 안쪽 해시의 양자 안전성을 그대로 물려받지 않습니다.",
+          "장치마다 동시에 들어가야 하는 버퍼와 복제하는 자료, 장치 사이의 전송량을 확인한다.",
+          "바깥 증명을 만들 시간과 키, 준비 작업과 곡선 가정이 더 필요하다. 안쪽의 해시를 근거로 바깥 증명의 양자 내성을 단정할 수 없다.",
         ],
         sectionId: "limits",
         requiredConcepts: ["proof-wrapper-security-boundary"],

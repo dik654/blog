@@ -19,7 +19,7 @@ const SCENES = [
     weights: [0, 1, 0, 0],
     valid: true,
     check: "모두 0·1 ✓ · 합 1 ✓",
-    note: "선택 벡터와 메모리를 같은 자리끼리 곱하면 위치 1의 3만 남고 나머지는 0이 됩니다. 이 곱들을 더한 3이 읽은 값입니다.",
+    note: "선택 벡터와 메모리에서 같은 자리끼리 곱하면 위치 1의 3만 남고 나머지는 0이다. 곱을 모두 더해 얻은 3이 읽은 값이다.",
   },
   {
     label: "위치 2 읽기",
@@ -29,7 +29,7 @@ const SCENES = [
     weights: [0, 0, 1, 0],
     valid: true,
     check: "모두 0·1 ✓ · 합 1 ✓",
-    note: "1의 자리를 위치 2로 옮기면 같은 곱셈과 덧셈이 4를 남깁니다. 주소가 바뀌어도 계산 방식은 그대로입니다.",
+    note: "1을 위치 2로 옮기면 같은 계산으로 4가 남는다. 주소가 바뀌어도 계산 방식은 같다.",
   },
   {
     label: "위치 3에 7 쓰기",
@@ -39,7 +39,7 @@ const SCENES = [
     weights: [0, 0, 0, 1],
     valid: true,
     check: "모두 0·1 ✓ · 합 1 ✓",
-    note: "쓰기에서는 선택 벡터 [0,0,0,1]에 변화량 7을 곱해 [0,0,0,7]을 만들고 메모리에 더합니다. 위치 3만 0에서 7로 바뀝니다.",
+    note: "선택 벡터 [0,0,0,1]에 변화량 7을 곱하면 [0,0,0,7]이다. 메모리에 더하면 위치 3만 0에서 7로 바뀐다.",
   },
   {
     label: "두 칸을 고르면",
@@ -49,7 +49,7 @@ const SCENES = [
     weights: [0, 1, 1, 0],
     valid: false,
     check: "모두 0·1 ✓ · 합 2 ✗",
-    note: "값이 모두 0·1이어도 합이 2이면 두 위치를 한꺼번에 고른 것이라 주소 하나를 뜻하지 않습니다. 이 벡터는 잘못된 경우를 보이려는 가정 예시입니다.",
+    note: "각 값이 0이나 1이어도 합이 2라면 두 칸을 고른 셈이다. 조건을 따로 살피려고 가정한 예다.",
   },
   {
     label: "분수로 섞으면",
@@ -59,7 +59,7 @@ const SCENES = [
     weights: [0, 0.5, 0.5, 0],
     valid: false,
     check: "0·1 아님 ✗ · 합 1 ✓",
-    note: "합이 1이어도 칸 값이 ½이면 두 위치를 섞은 3.5가 나옵니다. 각 값이 0 또는 1이고 합이 1이라는 두 조건을 함께 검사해야 주소 하나가 됩니다. 이 벡터도 가정 예시입니다.",
+    note: "합이 1이라도 두 칸에 ½씩 주면 값이 섞여 3.5가 된다. 이 가정에서도 각 값이 0 또는 1이고 전체 합이 1이어야 주소 하나를 고를 수 있다.",
   },
 ] as const;
 
@@ -81,8 +81,8 @@ export default function OneHotSelectViz() {
   return (
     <SceneShell
       eyebrow="선택 벡터"
-      title="한 칸만 1인 벡터를 곱하면 그 위치의 값만 남습니다"
-      description="칸 넷은 위치 0~3의 축약 메모리이며 실제 레지스터 수가 아닙니다. 본문의 [0,3,4,0]과 변화량 7을 쓰고, 마지막 두 장면의 벡터는 가정 예시입니다."
+      title="한 칸만 1인 벡터를 곱하면 고른 값만 남는다"
+      description="위치 0~3은 실제 레지스터를 네 칸으로 단순화한 그림이다. [0,3,4,0]과 변화량 7을 쓰고 마지막 두 장면에서는 조건이 어긋난 상황을 가정한다."
       ariaLabel="선택 벡터와 메모리를 자리별로 곱해 읽기와 쓰기를 표현하고, 두 칸 선택과 분수 선택이 주소 하나가 아닌 이유를 보이는 장면"
       scenes={SCENES}
       render={(active) => {
@@ -94,24 +94,24 @@ export default function OneHotSelectViz() {
         const selTone = scene.valid ? "hit" : "bad";
         return (
           <div className="min-w-0 space-y-2">
-            <div className="grid grid-cols-[3.75rem_repeat(4,minmax(0,1fr))_4.5rem] items-center gap-1.5 text-xs sm:grid-cols-[6rem_repeat(4,minmax(0,1fr))_8rem] sm:gap-2">
-              <span />
+            <div className="grid grid-cols-[3.5rem_repeat(4,minmax(0,1fr))] items-center gap-1 text-xs sm:grid-cols-[6rem_repeat(4,minmax(0,1fr))_8rem] sm:gap-2">
+              <span>위치</span>
               {MEMORY.map((_, i) => (
-                <span key={`h-${i}`} className="whitespace-nowrap text-center text-[10px] text-muted-foreground sm:text-[11px]">위치 {i}</span>
+                <span key={`h-${i}`} className="text-center text-xs text-muted-foreground"><span className="hidden sm:inline">위치 </span>{i}</span>
               ))}
-              <span className="text-right text-[11px] text-muted-foreground">결과</span>
+              <span className="hidden text-right text-xs text-muted-foreground sm:inline">결과</span>
 
               <span className="font-semibold">메모리</span>
               {MEMORY.map((m, i) => (
                 <Cell key={`m-${i}`}>{String(m)}</Cell>
               ))}
-              <span />
+              <span className="hidden sm:inline" />
 
               <span className="font-semibold">선택 벡터</span>
               {(scene.sel as readonly string[]).map((v, i) => (
                 <Cell key={`s-${i}`} tone={v === "0" ? "dim" : selTone}>{v}</Cell>
               ))}
-              <span className={`text-right text-[11px] leading-4 ${scene.valid ? "text-blue-700 dark:text-blue-300" : "text-red-700 dark:text-red-300"}`}>
+              <span className={`col-span-full text-right text-xs leading-4 sm:col-span-1 ${scene.valid ? "text-blue-700 dark:text-blue-300" : "text-red-700 dark:text-red-300"}`}>
                 {scene.check}
               </span>
 
@@ -119,7 +119,7 @@ export default function OneHotSelectViz() {
               {third.map((v, i) => (
                 <Cell key={`p-${i}`} tone={v === 0 ? "dim" : selTone}>{fmt(v)}</Cell>
               ))}
-              <span className="text-right font-mono text-sm font-bold">{write ? "더함 ↓" : `합 ${fmt(readSum)}`}</span>
+              <span className="col-span-full text-right font-mono text-sm font-bold sm:col-span-1">{write ? "더함 ↓" : `합 ${fmt(readSum)}`}</span>
 
               <span className="font-semibold">쓴 뒤 메모리</span>
               {after.map((v, i) => (
@@ -127,7 +127,7 @@ export default function OneHotSelectViz() {
                   {write ? String(v) : "−"}
                 </Cell>
               ))}
-              <span className="text-right font-mono text-sm font-bold">{write ? "[0,3,4,7]" : "읽기만"}</span>
+              <span className="col-span-full text-right font-mono text-sm font-bold sm:col-span-1">{write ? "[0,3,4,7]" : "읽기만"}</span>
             </div>
           </div>
         );

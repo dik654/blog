@@ -18,11 +18,11 @@ export const currentCodeRefs: Record<string, CodeRef> = {
     code: helloGuestRs,
     lang: "rust",
     highlight: [9, 19],
-    desc: "공식 guest가 비공개 입력 17과 23을 읽고 checked_mul로 391을 계산한 뒤, 곱만 journal에 공개하는 경로입니다.",
+    desc: "공식 guest가 비공개 입력 17과 23을 읽고 checked_mul로 391을 계산한 뒤, 곱만 journal에 공개하는 경로이다.",
     annotations: [
       { lines: [9, 12], color: "sky", note: "host가 넣은 두 u64를 guest가 읽음" },
       { lines: [13, 16], color: "amber", note: "1을 인수로 쓰는 경우를 guest 규칙으로 거절" },
-      { lines: [18, 19], color: "emerald", note: "overflow를 확인하고 product만 journal에 commit" },
+      { lines: [18, 19], color: "emerald", note: "곱셈 범위를 확인하고 곱만 공개 기록에 씀" },
     ],
   },
   "risc0-hello-host": {
@@ -30,11 +30,11 @@ export const currentCodeRefs: Record<string, CodeRef> = {
     code: helloHostRs,
     lang: "rust",
     highlight: [10, 25],
-    desc: "Host가 두 입력을 ExecutorEnv에 넣고 MULTIPLY_ELF를 증명한 뒤, receipt의 공개 journal을 u64로 해석하는 공식 예제입니다.",
+    desc: "Host가 두 입력을 ExecutorEnv에 넣고 MULTIPLY_ELF를 증명한 뒤, receipt의 공개 journal을 u64로 해석하는 공식 예제이다.",
     annotations: [
       { lines: [10, 18], color: "sky", note: "두 입력은 executor 환경으로 전달" },
       { lines: [23, 25], color: "emerald", note: "고정 ELF를 실행·증명해 Receipt 획득" },
-      { lines: [28, 31], color: "amber", note: "journal bytes를 같은 타입과 순서로 decode" },
+      { lines: [28, 31], color: "amber", note: "공개 기록을 같은 자료형과 순서로 읽음" },
     ],
   },
   "risc0-hello-verify": {
@@ -42,9 +42,9 @@ export const currentCodeRefs: Record<string, CodeRef> = {
     code: helloVerifyRs,
     lang: "rust",
     highlight: [10, 17],
-    desc: "공식 verifier가 receipt를 받은 뒤 호출자에게 고정된 MULTIPLY_ID로 verify하는 마지막 단계입니다.",
+    desc: "공식 verifier가 receipt를 받은 뒤 호출자에게 고정된 MULTIPLY_ID로 verify하는 마지막 단계이다.",
     annotations: [
-      { lines: [10, 10], color: "sky", note: "같은 17×23 fixture" },
+      { lines: [10, 10], color: "sky", note: "같은 17×23 입력 예" },
       { lines: [15, 17], color: "emerald", note: "MULTIPLY_ID와 성공 종료·journal을 함께 확인" },
     ],
   },
@@ -53,11 +53,11 @@ export const currentCodeRefs: Record<string, CodeRef> = {
     code: receiptShapeRs,
     lang: "rust",
     highlight: [4, 17],
-    desc: "Receipt의 세 부분입니다. inner와 journal은 검증 경로에 참여하지만 metadata는 암호학적으로 결속되지 않아 보안 정책의 근거가 될 수 없습니다.",
+    desc: "Receipt의 세 부분이다. inner와 journal은 검증 경로에 참여하지만 metadata는 암호학적으로 결속되지 않아 보안 정책의 근거가 될 수 없다.",
     annotations: [
       { lines: [4, 6], color: "sky", note: "실제 proof variant와 claim을 담는 inner" },
       { lines: [8, 11], color: "emerald", note: "guest가 공개한 journal" },
-      { lines: [13, 17], color: "rose", note: "metadata는 보안 판단에 사용 금지" },
+      { lines: [13, 17], color: "rose", note: "부가 정보는 보안 판단에서 제외" },
     ],
   },
   "risc0-receipt-verify": {
@@ -65,7 +65,7 @@ export const currentCodeRefs: Record<string, CodeRef> = {
     code: receiptVerifyRs,
     lang: "rust",
     highlight: [13, 30],
-    desc: "verify가 먼저 seal 무결성을 검사하고, 호출자가 준 ImageID와 현재 journal digest로 정상 종료 expected claim을 만들어 실제 claim digest와 비교하는 원문입니다.",
+    desc: "verify가 먼저 seal 무결성을 검사하고, 호출자가 준 ImageID와 현재 journal digest로 정상 종료 expected claim을 만들어 실제 claim digest와 비교하는 원문이다.",
     annotations: [
       { lines: [6, 10], color: "amber", note: "metadata와 inner의 내부 형식 불일치 거절" },
       { lines: [13, 13], color: "sky", note: "seal과 inner claim의 암호학적 무결성 확인" },
@@ -78,7 +78,7 @@ export const currentCodeRefs: Record<string, CodeRef> = {
     code: integrityBoundaryRs,
     lang: "rust",
     highlight: [4, 11],
-    desc: "verify_integrity는 seal과 journal의 결속만 확인합니다. guest 성공 여부와 ImageID는 확인하지 않으므로 애플리케이션의 최종 승인 함수로 쓰면 안 됩니다.",
+    desc: "verify_integrity는 seal과 journal의 결속만 확인한다. guest 성공 여부와 ImageID는 확인하지 않으므로 애플리케이션의 최종 승인 함수로 쓰면 안 된다.",
     annotations: [
       { lines: [4, 11], color: "rose", note: "성공 exit와 실행 guest를 확인하지 않는다고 명시" },
       { lines: [17, 21], color: "amber", note: "metadata 내부 불일치와 seal 무결성 검사" },
@@ -90,7 +90,7 @@ export const currentCodeRefs: Record<string, CodeRef> = {
     code: receiptClaimRs,
     lang: "rust",
     highlight: [18, 40],
-    desc: "ReceiptClaim::ok가 ImageID를 pre에, Halted(0)을 exit에, journal digest를 output에 넣고 tagged_struct digest로 모든 필드를 결속하는 원문입니다.",
+    desc: "ReceiptClaim::ok가 ImageID를 pre에, Halted(0)을 exit에, journal digest를 output에 넣고 tagged_struct digest로 모든 필드를 결속하는 원문이다.",
     annotations: [
       { lines: [1, 15], color: "sky", note: "pre·post·exit·input·output의 실제 claim 구조" },
       { lines: [25, 40], color: "emerald", note: "성공 execution의 expected claim 생성" },
@@ -102,7 +102,7 @@ export const currentCodeRefs: Record<string, CodeRef> = {
     code: compositeChainRs,
     lang: "rust",
     highlight: [2, 34],
-    desc: "Composite receipt가 각 비최종 segment의 proof, 이전 post→다음 pre 연결, SystemSplit, 빈 output을 순서대로 확인하는 경로입니다.",
+    desc: "Composite receipt가 각 비최종 segment의 proof, 이전 post→다음 pre 연결, SystemSplit, 빈 output을 순서대로 확인하는 경로이다.",
     annotations: [
       { lines: [2, 9], color: "sky", note: "이전 post digest와 현재 pre digest 연결" },
       { lines: [11, 16], color: "amber", note: "비최종 segment는 SystemSplit이고 output이 없어야 함" },
@@ -115,7 +115,7 @@ export const currentCodeRefs: Record<string, CodeRef> = {
     code: sessionStatsRs,
     lang: "rust",
     highlight: [4, 30],
-    desc: "현재 main의 SessionStats 필드입니다. 예전 글의 단일 cycles 숫자 대신 segments·rows·padding rows·instructions·ecall/syscall·execution time을 따로 기록해야 합니다.",
+    desc: "현재 main의 SessionStats 필드이다. 예전 글의 단일 cycles 숫자 대신 segments·rows·padding rows·instructions·ecall/syscall·execution time을 따로 기록해야 한다.",
     annotations: [
       { lines: [4, 15], color: "sky", note: "segments·rows·padding·instructions를 분리" },
       { lines: [17, 24], color: "amber", note: "ecall·syscall 비용 분포" },

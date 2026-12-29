@@ -18,6 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createServer } from "vite";
+import { loadPublicArticleCatalog } from "./lib/public-article-catalog.mjs";
 import { COMMON_END, mainSectionIds } from "./lib/article-section-ids.mjs";
 
 export { mainSectionIds };
@@ -37,6 +38,8 @@ function proseLines(spec) {
   return out.flatMap((text) => text.replace(/\*\*/g, "").split(/(?<=[.?!])\s+/)).map((x) => x.trim()).filter(Boolean);
 }
 
+// 분류와 실제 폴더 이름이 달라도 앱의 목차가 가리키는 본문 파일을 검사한다.
+const articleFiles = new Map((await loadPublicArticleCatalog()).map(({ route, sourcePath }) => [route, sourcePath]));
 const server = await createServer({ appType: "custom", logLevel: "silent", server: { middlewareMode: true } });
 let count = 0;
 let sceneCount = 0;
@@ -52,9 +55,9 @@ try {
     for (const [slug, entry] of Object.entries(entries)) {
       count += 1;
       const where = `${category}/${slug}`;
-      const articleFile = findArticleFile(category, slug);
-      if (!fs.existsSync(articleFile)) {
-        fail(`${where}: 글 파일 ${path.relative(".", articleFile)}이 없다`);
+      const articleFile = articleFiles.get(where);
+      if (!articleFile) {
+        fail('공개 목차에서 글 파일을 찾을 수 없다. ' + where);
         continue;
       }
       let spec;
@@ -133,20 +136,6 @@ try {
   }
 } finally {
   await server.close();
-}
-/** 카탈로그의 component import 경로를 먼저 따르고(gpu 분류는 hw/ 폴더를 쓴다), 없으면 분류 폴더를 본다. */
-function findArticleFile(category, slug) {
-  const dir = path.resolve(`src/content/${category}`);
-  const catalog = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".ts")).map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n") : "";
-  const listed = catalog.split(/(?=slug:\s*["'])/).find((part) => part.startsWith(`slug: "${slug}"`))?.match(/import\(\s*["']@\/pages\/articles\/([^"']+)["']/)?.[1];
-  const bases = [listed, `${category}/${slug}`, category === "gpu" ? `hw/${slug}` : undefined].filter(Boolean);
-  for (const base of bases) {
-    for (const ext of [".tsx", "/index.tsx"]) {
-      const file = path.resolve(`src/pages/articles/${base}${ext}`);
-      if (fs.existsSync(file)) return file;
-    }
-  }
-  return path.resolve(`src/pages/articles/${category}/${slug}.tsx`);
 }
 async function dataSectionIds(server, articleFile) {
   const source = fs.readFileSync(articleFile, "utf8");

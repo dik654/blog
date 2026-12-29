@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SECTION_2, SECTION_3, SECTION_4, SECTION_5, SECTION_6, SECTION_7, SECTION_9, SECTION_11, SECTION_12, SECTION_13, SECTION_14 } from "./viz/sectionHeads.shorts";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CodeSidebar, CodeViewButton, useCodeSidebar } from "@/components/code";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
@@ -29,40 +31,29 @@ export default function ModernArticle() {
     <>
       <article className="space-y-14 [overflow-wrap:anywhere]">
         <section id="overview" className="space-y-6 scroll-mt-20">
-          <header className="space-y-3">
-            <p className="text-sm font-semibold text-primary">한 문장으로 먼저 답하기</p>
-            <h2 className="max-w-4xl break-keep text-3xl font-bold tracking-tight">
-              현재 Scroll은 상태 전이를 계층형 proof로 L1에 증명합니다
-            </h2>
-          </header>
-
-          <p className="text-lg leading-8 text-foreground/90">
-            한 chunk의 실행 전 상태를 <code>S₀</code>, 실행 후 상태를 <code>S₁</code>이라고 하겠습니다.
-            현재 Scroll의 chunk guest는 블록 witness를 고정 hard fork 규칙으로 다시 실행해
-            <code>S₀→S₁</code>을 계산합니다. 이어서 state roots, transaction data, L1 message queue와
-            block contexts를 한 public-input hash로 공개하고, OpenVM proof가 이 guest 실행을 인증합니다.
-          </p>
-          <p>
-            여러 chunk proof는 batch proof로, 여러 batch proof는 bundle proof로 집계됩니다. 마지막
-            bundle root proof는 Ethereum 계약이 확인할 수 있는 SNARK로 바뀝니다.
-          </p>
-          <p>
-            그래서 이 글의 결론은 “ADD 한 줄을 Halo2 gate로 검사한다”가 아닙니다. <strong>고정 fork의 전체 상태
-            전이와 공개 statement, child proof의 정체성과 연속성을 마지막 verifier까지
-            끊기지 않게 묶는다</strong>가 현재 구조의 핵심입니다.
-          </p>
-
+          <p className="text-sm font-semibold text-primary">거래 한 묶음이 바꾼 상태</p>
+          <h2 className="max-w-4xl break-keep text-3xl font-bold tracking-tight">Scroll은 상태가 바뀐 과정을 증명해 L1에 보낸다</h2>
           <ScrollProofViz />
+          <p className="text-lg leading-8 text-foreground/90">
+            Scroll은 거래가 바꾼 상태를 이더리움에 보고한다. 블록을 모아 실행하는 단위를 청크(chunk)라 한다. 실행 전 상태를 <code>S₀</code>, 실행 후 상태를 <code>S₁</code>이라 하자. 청크 프로그램은 블록을 재현할 자료를 받아 정해진 하드 포크 규칙으로 <code>S₀→S₁</code>을 계산한다.
+          </p>
+          <p>
+            프로그램은 상태 루트, 거래 자료, L1 메시지 대기열과 블록 정보를 함께 요약해 공개한다. OpenVM은 이 프로그램의 실행을 증명한다. 여러 청크의 증명을 배치(batch)로 모으고 여러 배치의 증명을 번들(bundle)로 묶는다. 최종 번들의 증명은 이더리움 계약이 확인할 수 있는 SNARK로 바뀐다.
+          </p>
+          <p>
+            전체 과정을 따라가려면 <strong>어떤 실행을 공개했는지, 각 증명을 만든 프로그램이 맞는지, 앞뒤 상태가 이어지는지</strong> 확인해야 한다. ADD 한 줄을 Halo2 게이트에서 검사하는 설명만으로는 이 과정을 알 수 없다.
+          </p>
+
           <ContentBoundary article="scroll-zkevm" />
 
           <div className="not-prose grid gap-px bg-border p-px sm:grid-cols-3">
             {[
-              ["실행 입력", "ChunkWitness", "blocks·이전 queue hash·fork와 실행에 필요한 state/code 자료"],
-              ["공개 statement", "32-byte PI hash", "state roots·data·queue·block contexts를 version별 순서로 hash"],
-              ["최종 검증", "Bundle EVM proof", "허용한 guest·VM commitments와 bundle public input을 L1에서 확인"],
+              ["실행 입력", "ChunkWitness", "블록과 대기열의 이전 해시, 포크와 실행에 쓸 상태·코드 자료"],
+              ["공개할 내용", "32바이트 PI 해시", "상태 루트와 자료, 대기열, 블록 정보를 버전별 순서로 요약"],
+              ["최종 검증", "번들의 EVM 증명", "허용한 프로그램과 가상 머신의 식별값, 번들의 공개 입력을 L1에서 검사"],
             ].map(([eyebrow, title, body]) => (
               <article key={eyebrow} className="min-w-0 bg-background p-4">
-                <p className="text-[9px] font-bold text-primary">{eyebrow}</p>
+                <p className="text-xs font-bold text-primary">{eyebrow}</p>
                 <h3 className="mt-2 break-words font-mono text-sm font-black">{title}</h3>
                 <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">{body}</p>
               </article>
@@ -71,39 +62,30 @@ export default function ModernArticle() {
         </section>
 
         <section id="migration" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">01 · 먼저 현재 구조와 과거 구조를 분리하기</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              Opcode별 Halo2 회로 설명은 역사이고, Euclid 이후의 현재 증명기는 OpenVM입니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">01 · 실행 방식의 변화</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">Euclid 이후 블록 실행 검증을 OpenVM이 맡는다</h2>
+          <ShortExplainer spec={SECTION_2} />
           <p>
-            Scroll은 2021–2024년에 EVM opcode마다 전용 circuit과 table을 만든 custom Halo2 zkEVM을
-            사용했습니다. 이때는 ADD row, RW table, bytecode lookup을 따라가는 설명이 현재 구현을
-            이해하는 올바른 출발점이었습니다.
+            2021–2024년에 Scroll은 EVM 연산 코드마다 전용 회로와 표를 만든 Halo2 기반 zkEVM을 썼다. 이 시기의 실행을 알려면 덧셈 명령인 ADD가 있는 행, 읽기·쓰기 표와 바이트코드 조회를 따라가면 된다.
           </p>
           <p>
-            그러나 2025년 Euclid upgrade에서 이 회로를
-            deprecate하고 general-purpose RISC-V zkVM인 OpenVM 기반 prover로 옮겼습니다. 이전
-            <code>zkevm-circuits</code> 저장소도 2025년 4월 archive되었고 새 저장소로의 이전을
-            명시합니다.
+            2025년 Euclid 업그레이드에서 Scroll은 이 회로의 사용을 중단하고 범용 RISC-V 가상 머신인 OpenVM 기반 증명기로 옮겼다. 이전 <code>zkevm-circuits</code> 저장소는 2025년 4월에 읽기 전용으로 전환됐고 새 저장소로 가는 안내를 제공한다.
           </p>
 
           <div className="not-prose overflow-hidden rounded-lg border border-border">
             <table className="w-full table-fixed text-left text-xs sm:text-sm">
               <thead className="bg-muted/40">
-                <tr><th className="p-3">구분</th><th className="p-3">과거 custom zkEVM</th><th className="p-3">현재 OpenVM prover</th></tr>
+                <tr><th className="p-1.5 sm:p-3">구분</th><th className="p-1.5 sm:p-3">전용 zkEVM</th><th className="p-1.5 sm:p-3">OpenVM 증명기</th></tr>
               </thead>
               <tbody>
                 {[
-                  ["실행 규칙", "opcode별 Halo2 gadget·table", "Rust 실행 검증 코드를 RISC-V guest로 실행"],
-                  ["한 step의 설명", "ADD gate·RW lookup", "sbv verifier가 선택 fork로 block witness 재실행"],
-                  ["제약 크기", "회로 capacity checker 필요", "일반 program 실행으로 복잡한 transaction 지원"],
-                  ["현재성", "archived historical source", `${SCROLL_ZKVM_VERSION} · ${SCROLL_ZKVM_COMMIT.slice(0, 8)} pinned source`],
+                  ["실행 규칙", "연산 코드별 Halo2 회로와 표", "Rust로 작성한 검증 코드를 RISC-V 게스트로 실행"],
+                  ["한 단계", "ADD 게이트와 읽기·쓰기 표 조회", "sbv 검증기가 선택한 규칙에 따라 블록 재실행"],
+                  ["제약 크기", "회로 용량 검사 필요", "일반 프로그램을 실행해 복잡한 거래 처리"],
+                  ["기준 소스", "읽기 전용으로 전환한 옛 소스", `${SCROLL_ZKVM_VERSION} · ${SCROLL_ZKVM_COMMIT.slice(0, 8)} 고정본`],
                 ].map((row) => (
                   <tr key={row[0]} className="border-t border-border align-top">
-                    {row.map((cell, index) => <td key={`${row[0]}-${index}`} className="break-keep p-3">{cell}</td>)}
+                    {row.map((cell, index) => <td key={`${row[0]}-${index}`} className="[overflow-wrap:anywhere] p-1.5 sm:p-3">{cell}</td>)}
                   </tr>
                 ))}
               </tbody>
@@ -111,35 +93,29 @@ export default function ModernArticle() {
           </div>
 
           <p>
-            다만 “Halo2가 완전히 사라졌다”도 틀립니다. 현재 source에서 최종 EVM proof는 OpenVM root
-            proof를 감싼 Halo2 SNARK입니다. 과거의 <em>EVM opcode 전용 Halo2 회로</em>와 현재의
-            <em>온체인 검증용 SNARK wrapper</em>는 같은 단어를 쓰지만 역할이 다릅니다.
+            고정한 소스에서도 마지막 EVM 증명은 OpenVM 최상위 증명을 감싼 Halo2 SNARK다. 앞서 쓰던 <em>연산 코드별 Halo2 회로</em>와 지금 쓰는 <em>온체인 검증용 SNARK 변환 단계</em>에서 Halo2가 맡는 일은 다르다.
           </p>
         </section>
 
         <section id="black-box" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">02 · 이름보다 입출력을 먼저 보기</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              Chunk guest는 block witness를 받아 상태 전이의 digest를 공개합니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">02 · 입력과 공개 결과</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">청크 프로그램은 블록을 다시 실행해 요약값을 공개한다</h2>
+          <ShortExplainer spec={SECTION_3} />
           <div className="not-prose overflow-hidden rounded-lg border border-border">
             <table className="w-full table-fixed text-left text-xs sm:text-sm">
               <thead className="bg-muted/40">
-                <tr><th className="p-3">주체</th><th className="p-3">받는 것</th><th className="p-3">확인하거나 내놓는 것</th></tr>
+                <tr><th className="p-1.5 sm:p-3">주체</th><th className="p-1.5 sm:p-3">받는 것</th><th className="p-1.5 sm:p-3">확인하거나 내놓는 것</th></tr>
               </thead>
               <tbody>
                 {[
-                  ["Coordinator", "rollup DB의 chunk·batch·bundle task", "fork·VK·identifier가 붙은 proving task"],
-                  ["Chunk guest", "blocks·state/code·fork·queue hash", "재실행한 ChunkInfo와 PI hash"],
-                  ["Batch guest", "chunk proofs와 chunk infos", "child identity·PI hash·연속성을 확인한 batch proof"],
-                  ["Bundle guest", "batch proofs와 batch infos", "첫 이전 상태부터 마지막 이후 상태까지의 bundle proof"],
-                  ["L1 verifier", "EVM proof·trusted verifier/VK·public input", "검증 성공 뒤 bundle state transition 최종화"],
+                  ["조정자", "롤업 DB의 청크·배치·번들 작업", "포크와 검증 키, 식별자를 붙인 증명 작업"],
+                  ["청크 프로그램", "블록과 상태, 코드, 포크, 대기열 해시", "재실행 결과인 ChunkInfo와 PI 해시"],
+                  ["배치 프로그램", "청크 증명과 청크 정보", "하위 프로그램, 연결 관계와 PI 해시를 확인한 배치 증명"],
+                  ["번들 프로그램", "배치 증명과 배치 정보", "맨 처음 상태부터 마지막 상태까지의 번들 증명"],
+                  ["L1 검증자", "EVM 증명, 신뢰하는 검증기와 검증 키, 공개 입력", "검증에 성공하면 번들의 상태 변화 확정"],
                 ].map((row) => (
                   <tr key={row[0]} className="border-t border-border align-top">
-                    {row.map((cell, index) => <td key={`${row[0]}-${index}`} className="break-keep p-3">{cell}</td>)}
+                    {row.map((cell, index) => <td key={`${row[0]}-${index}`} className="[overflow-wrap:anywhere] p-1.5 sm:p-3">{cell}</td>)}
                   </tr>
                 ))}
               </tbody>
@@ -147,110 +123,88 @@ export default function ModernArticle() {
           </div>
 
           <p>
-            여기서 중요한 구분은 witness와 public input입니다. Witness에는 실행을 다시 만드는 데
-            필요한 block·state·code 자료가 들어갑니다. 반면 verifier가 확인하는 공개 statement는
-            그 실행에서 나온 <code>ChunkInfo</code>를 fork별 순서로 직렬화한 32-byte hash입니다.
+            실행을 재현할 자료(witness)에는 블록과 상태, 코드가 들어간다. 반면 청크 증명의 공개 입력은 실행 결과인 <code>ChunkInfo</code>를 포크마다 정한 순서로 바이트로 바꿔 얻은 32바이트 해시다. 이 값을 PI 해시라고 부른다.
           </p>
         </section>
 
         <section id="case" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">03 · 같은 작은 사례를 마지막까지 유지하기</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              한 chunk가 S₀·Q₀에서 S₁·Q₁로 바뀌는 사례를 추적합니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">03 · 한 청크의 실행</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">한 청크를 처리하면 S₀와 Q₀가 S₁과 Q₁로 바뀐다</h2>
+          <ShortExplainer spec={SECTION_4} />
           <p>
-            예시 chunk에는 한 개 이상의 L2 block이 있고, 그 안에는 계정 잔액이나 contract storage를
-            바꾸는 transaction이 있다고 하겠습니다. <code>S₀</code>는 첫 block 실행 전 Merkle-Patricia
-            Trie root이고 <code>S₁</code>은 모든 block 실행 후 root입니다. <code>Q₀</code>와
-            <code>Q₁</code>은 이 chunk 전후의 rolling L1 message queue hash입니다.
+            예시 청크에 L2 블록이 하나 이상 있고 계정 잔액이나 계약의 저장값을 바꾸는 거래가 들어 있다고 하자. <code>S₀</code>는 첫 블록을 실행하기 전 머클 패트리샤 트라이(MPT)의 루트다. 모든 블록을 처리하고 나면 루트는 <code>S₁</code>이다. <code>Q₀</code>와 <code>Q₁</code>은 청크 처리 전후에 L1 메시지 대기열의 이력을 나타내는 누적 해시다.
           </p>
 
           <AlgorithmBlock
-            title="한 chunk가 public-input hash H₁이 되는 경로"
+            title="한 청크의 실행 자료에서 공개 입력 해시 H₁을 구하는 과정"
             input={[
-              "ChunkWitness: blocks, states, codes, compression infos",
-              "prev_state_root S₀가 block witness 안에 있음",
+              "블록과 상태, 코드, 압축 정보를 담은 ChunkWitness",
+              "블록 재현 자료에 담긴 prev_state_root S₀",
               "prev_msg_queue_hash Q₀",
-              "version byte와 fork_name",
+              "버전 바이트와 fork_name",
             ]}
             steps={[
-              { code: "version ← Version::from(witness.version)", note: "version이 선택한 fork와 witness.fork_name이 다르면 거절합니다." },
-              { code: "chain_spec ← hardfork(witness.fork_name)", note: "GalileoV2 예시는 그 fork의 EVM 규칙을 선택합니다." },
-              { code: "result ← verifier::run(blocks, chain_spec, compression_infos)", note: "블록을 재실행해 S₀, S₁, withdrawal root를 얻습니다." },
-              { code: "Dtx, Q₁, blockCtxs ← derive(executed blocks)", note: "L2 tx data digest와 L1 message queue, block context를 계산합니다." },
-              { code: "H₁ ← Keccak256(encode_versioned(ChunkInfo))", note: "정해진 필드와 순서의 digest만 OpenVM public values로 공개합니다." },
+              { code: "version ← Version::from(witness.version)", note: "버전이 정한 포크가 witness.fork_name과 다르면 거절한다." },
+              { code: "chain_spec ← hardfork(witness.fork_name)", note: "GalileoV2를 예로 들면 해당 포크의 EVM 규칙을 선택한다." },
+              { code: "result ← verifier::run(blocks, chain_spec, compression_infos)", note: "블록을 다시 실행해 S₀와 S₁, 출금 루트를 구한다." },
+              { code: "Dtx, Q₁, blockCtxs ← derive(executed blocks)", note: "L2 거래의 요약값과 L1 메시지 대기열, 블록 정보를 구한다." },
+              { code: "H₁ ← Keccak256(encode_versioned(ChunkInfo))", note: "약속한 순서로 필드를 배열하고 요약값만 OpenVM에 공개한다." },
             ]}
-            output="Chunk STARK가 인증할 public value H₁"
+            output="청크 STARK가 인증하는 공개값 H₁"
           />
 
           <div className="not-prose flex flex-wrap gap-2">
-            <CodeViewButton label="Chunk guest의 read→validate→reveal" onClick={() => openSource("scroll-chunk-guest")} />
-            <CodeViewButton label="Version·fork와 ChunkInfo 경계" onClick={() => openSource("scroll-chunk-validate")} />
+            <CodeViewButton label="청크의 입력과 검증, 공개" onClick={() => openSource("scroll-chunk-guest")} />
+            <CodeViewButton label="버전과 포크 확인 후 ChunkInfo 생성" onClick={() => openSource("scroll-chunk-validate")} />
           </div>
         </section>
 
         <section id="chunk-execution" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">04 · 상태 root를 믿지 않고 다시 계산하기</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              sbv verifier가 fork 규칙으로 block witness를 실행해 S₀와 S₁을 만듭니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">04 · 실행 결과 대조</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">sbv 검증기가 포크 규칙에 따라 실행 전후 상태를 구한다</h2>
+          <ShortExplainer spec={SECTION_5} />
           <p>
-            <code>ChunkInfo::try_from(witness)</code>는 단순한 형 변환이 아닙니다. 실제로
-            <code>execute</code>를 호출하고, witness의 fork 이름을 Euclid·Feynman·Galileo 계열
-            hard fork에 매핑한 뒤 <code>verifier::run</code>으로 블록들을 실행합니다. 실행이 실패하면
-            public input도 만들지 못합니다.
+            <code>ChunkInfo::try_from(witness)</code>는 자료형을 바꾸면서 <code>execute</code>를 호출한다. 입력에 적힌 포크 이름을 Euclid, Feynman, Galileo 계열의 하드 포크 규칙과 연결하고 <code>verifier::run</code>으로 블록을 실행한다. 실행에 실패하면 공개 입력을 만들 수 없다.
           </p>
 
           <p>
-            이때 transaction bytes digest, legacy data hash 여부, rolling message queue hash도 실행된
-            blocks에서 파생됩니다. 즉 요청자가 <code>S₁</code>이나 <code>Q₁</code>을 임의로 적어
-            넣고 proof만 만들 수 있는 인터페이스가 아닙니다. 고정 guest가 witness에서 다시 만든 값이
-            statement의 재료가 됩니다.
+            거래 바이트를 요약한 값과 이전 방식의 데이터 해시를 포함할지 여부, 메시지 대기열의 누적 해시도 포크와 실행한 블록에서 결정된다. <code>S₁</code>이나 <code>Q₁</code>은 요청자가 적은 값을 그대로 쓰지 않는다. 지정한 프로그램이 입력에서 다시 계산해야 공개할 내용에 들어간다.
           </p>
 
           <div className="not-prose flex flex-wrap gap-2">
-            <CodeViewButton label="실제 fork 선택과 block 재실행" onClick={() => openSource("scroll-chunk-execute")} />
+            <CodeViewButton label="포크 선택과 블록 재실행" onClick={() => openSource("scroll-chunk-execute")} />
           </div>
         </section>
 
         <section id="public-input" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">05 · 공개 hash에 어떤 의미가 들어 있는지 풀기</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              H₁은 roots·data·queue·block context를 함께 묶습니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">05 · 공개 입력의 구성</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">H₁에 상태와 거래, 대기열, 블록 정보가 함께 담긴다</h2>
+          <ShortExplainer spec={SECTION_6} />
           <ExplainedFormula
-            question="Galileo 계열 chunk proof의 공개값 H₁에는 무엇이 들어 있나요?"
-            idea="실행 결과를 version별 고정 순서로 직렬화하고 Keccak-256을 적용합니다. 아래 기호는 실제 pi_galileo 필드를 읽기 쉽게 묶은 것입니다."
+            question="Galileo 계열 청크의 공개값 H₁은 무엇을 담을까?"
+            idea="실행 결과를 버전별로 정해진 순서에 따라 직렬화하고 Keccak-256을 적용한다. 아래 기호는 실제 pi_galileo의 여러 필드를 묶어 나타낸다."
             formula={String.raw`H_1=\operatorname{Keccak256}(v\|c\|S_0\|S_1\|W\|D_{tx}\|Q_0\|Q_1\|n_0\|B_1\|\cdots\|B_k)`}
-            annotatedFormula={String.raw`\underbrace{H_1}_{\text{OpenVM public value}}=\operatorname{Keccak256}(\underbrace{v\|c}_{\text{fork version·chain}}\|\underbrace{S_0\|S_1\|W}_{\text{state·withdraw roots}}\|\underbrace{D_{tx}}_{\text{L2 tx bytes}}\|\underbrace{Q_0\|Q_1}_{\text{L1 message queue}}\|\underbrace{n_0\|B_1\|\cdots\|B_k}_{\text{first block·contexts}})`}
+            mobileFormula={String.raw`\begin{aligned}H_1={}&\operatorname{Keccak256}(\\&v\|c\|S_0\|S_1\|W\\&\|D_{tx}\|Q_0\|Q_1\\&\|n_0\|B_1\|\cdots\|B_k)\end{aligned}`}
+            annotatedFormula={String.raw`\begin{aligned}H_1={}&\operatorname{Keccak256}(\\&\underbrace{v\|c}_{\text{버전과 체인}}\\&\|\underbrace{S_0\|S_1\|W}_{\text{상태와 출금 루트}}\\&\|\underbrace{D_{tx}}_{\text{거래 요약값}}\\&\|\underbrace{Q_0\|Q_1}_{\text{메시지 대기열}}\\&\|\underbrace{n_0\|B_1\|\cdots\|B_k}_{\text{첫 블록 번호와 블록 정보}})\end{aligned}`}
             operations={[
-              { expression: String.raw`v\|c\|S_0\|S_1`, annotation: ["같은 roots라도 fork version·chain이 다르면 다른 bytes", "field order도 statement의 일부"] },
-              { expression: String.raw`D_{tx}\|Q_0\|Q_1`, annotation: ["실행한 L2 transaction data", "chunk 전후 L1 message queue 연결"] },
-              { expression: String.raw`n_0\|B_1\|\cdots\|B_k`, annotation: ["첫 block number", "각 block의 timestamp·base fee·gas limit·tx counts"] },
-              { expression: String.raw`\operatorname{Keccak256}(\cdot)`, annotation: ["OpenVM에 공개되는 값은 32 bytes", "원문 fields는 witness와 coordinator가 함께 보관"] },
+              { expression: String.raw`v\|c\|S_0\|S_1`, annotation: ["루트가 같아도 포크 버전이나 체인이 다르면 바이트가 달라짐", "필드의 순서도 검증할 대상"] },
+              { expression: String.raw`D_{tx}\|Q_0\|Q_1`, annotation: ["실행한 L2 거래 데이터", "청크 전후의 L1 메시지 대기열 연결"] },
+              { expression: String.raw`n_0\|B_1\|\cdots\|B_k`, annotation: ["첫 블록 번호", "각 블록의 시각과 기본 수수료, 가스 한도, 거래 수"] },
+              { expression: String.raw`\operatorname{Keccak256}(\cdot)`, annotation: ["OpenVM에 공개하는 값은 32바이트", "원래 필드는 실행 자료와 조정자가 함께 보관"] },
             ]}
             terms={[
-              { symbol: "v,c", name: "Version·chain", description: "증명한 fork schema와 EIP-155 chain을 고정합니다." },
-              { symbol: "S₀,S₁,W", name: "State·withdraw roots", description: "실행 전후 상태와 마지막 withdrawal commitment입니다." },
-              { symbol: "D_tx", name: "Transaction data digest", description: "모든 L2 transaction bytes에서 계산합니다." },
-              { symbol: "Q₀,Q₁", name: "Message queue hashes", description: "L1 message processing의 chunk 전후 연결점입니다." },
-              { symbol: "Bᵢ", name: "BlockContextV2", description: "timestamp, base fee, gas limit, 전체·L1 message transaction 수를 담습니다." },
+              { symbol: "v,c", name: "버전과 체인", description: "증명한 포크의 자료 형식과 EIP-155 체인을 정한다." },
+              { symbol: "S₀,S₁,W", name: "상태 루트와 출금 루트", description: "실행 전후의 상태와 마지막 출금 기록을 나타낸다." },
+              { symbol: "D_tx", name: "거래 요약값", description: "모든 L2 거래의 바이트로 계산한다." },
+              { symbol: "Q₀,Q₁", name: "메시지 대기열 해시", description: "청크 전후에 L1 메시지가 어디까지 처리됐는지 이어 준다." },
+              { symbol: "Bᵢ", name: "BlockContextV2", description: "시각과 기본 수수료, 가스 한도, 전체 거래 수와 L1 메시지 거래 수를 담는다." },
             ]}
             assumptions={[
-              "이 식은 pinned source의 Galileo/GalileoV2 encoding을 설명합니다. EuclidV1·EuclidV2·Validium은 분기별 field layout이 다릅니다.",
-              "연결 기호는 byte concatenation이며 각 정수와 root의 byte order·길이는 source가 정합니다.",
-              "Hash collision resistance는 field 의미 검증을 대신하지 않습니다. 의미는 guest 실행과 versioned schema가 만듭니다.",
+              "고정본에서 Galileo와 GalileoV2에 적용하는 인코딩이다. EuclidV1, EuclidV2, Validium은 각자 필드 구성이 다르다.",
+              "연결 기호는 바이트를 이어 붙인다는 뜻이다. 정수와 루트의 바이트 순서와 길이는 소스가 정한다.",
+              "해시의 충돌 저항성만으로는 각 필드의 의미를 검증할 수 없다. 게스트 실행과 버전별 자료 형식이 필드의 의미를 정한다.",
             ]}
-            interpretation="S₁ 하나만 바뀌어도 H₁이 달라지지만, tx data나 Q₁, block context 하나만 바뀌어도 역시 다른 statement입니다. 따라서 ‘post-state root proof’라고만 부르면 공개 계약을 너무 좁게 설명한 것입니다."
+            interpretation="S₁이 바뀌면 H₁도 달라진다. 거래나 Q₁, 블록 정보가 다를 때도 확인할 내용이 바뀐다. 이 공개값이 담는 범위는 실행 후의 상태 루트보다 넓다."
           />
 
           <div className="not-prose flex flex-wrap gap-2">
@@ -259,238 +213,180 @@ export default function ModernArticle() {
         </section>
 
         <section id="chunk-proof" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">06 · 같은 H₁이라도 guest가 다르면 다른 proof</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              Chunk STARK는 public input뿐 아니라 EXE·VM commitments에 속합니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">06 · 같은 공개값을 낸 프로그램 구별</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">청크 증명에는 공개값과 실행 프로그램, 가상 머신 설정이 연결된다</h2>
+          <ShortExplainer spec={SECTION_7} />
           <p>
-            OpenVM proof의 program identity는 두 부분입니다. <code>EXE commitment</code>는 실행한 guest
-            program을, <code>VM commitment</code>는 그 program이 실행된 VM configuration을 가리킵니다.
-            같은 H₁을 공개하는 다른 program proof를 Scroll chunk proof로 받아들이면 안 되므로, parent
-            aggregation guest와 최종 verifier는 예상 commitments를 고정합니다.
+            OpenVM은 실행 프로그램을 두 가지 값으로 식별한다. <code>EXE commitment</code>는 가상 머신에서 실행한 게스트 프로그램을, <code>VM commitment</code>는 해당 가상 머신의 설정을 가리킨다. 상위 집계 프로그램과 최종 검증자는 두 기댓값을 고정해 H₁이 같은 다른 프로그램의 증명과 구별한다.
           </p>
 
           <div className="not-prose grid gap-px bg-border p-px sm:grid-cols-3">
             {[
-              ["H₁", "무슨 공개 statement인가", "roots·data·queue·block contexts의 digest"],
-              ["EXE commit", "어떤 guest인가", "chunk·batch·bundle program binary의 identity"],
-              ["VM commit", "어떤 zkVM 설정인가", "OpenVM execution/configuration identity"],
+              ["H₁", "무엇을 공개했는가", "루트와 거래, 대기열, 블록 정보를 묶은 요약값"],
+              ["EXE commit", "어떤 프로그램인가", "청크·배치·번들 프로그램의 실행 파일 식별값"],
+              ["VM commit", "어떤 가상 머신 설정인가", "OpenVM 실행 환경과 설정을 가리키는 값"],
             ].map(([title, question, answer]) => (
               <article key={title} className="min-w-0 bg-background p-4">
                 <p className="font-mono text-xs font-black text-primary">{title}</p>
-                <p className="mt-2 break-keep text-[10px] font-bold">{question}</p>
-                <p className="mt-2 break-keep text-[10px] leading-5 text-muted-foreground">{answer}</p>
+                <p className="mt-2 break-keep text-xs font-bold">{question}</p>
+                <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">{answer}</p>
               </article>
             ))}
           </div>
         </section>
 
         <section id="batch-aggregation" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">07 · 유효한 child proof들을 연속된 batch로 만들기</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              Batch guest는 proof 정체성·PI hash·state 연결을 각각 검사합니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">07 · 청크에서 배치로</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">배치에서는 실행 주체와 청크 사이의 연결, 공개값을 확인한다</h2>
           <BatchChecksViz />
-
           <p>
-            Child proof A와 B가 각각 유효해도 A가 chain X의 chunk이고 B가 chain Y의 chunk이거나,
-            A의 post-state와 B의 pre-state가 다르면 같은 batch가 될 수 없습니다.
+            청크 A와 B의 증명이 각각 유효해도 A는 체인 X에, B는 체인 Y에 속한다면 한 배치에 담을 수 없다. A의 마지막 상태와 B의 시작 상태가 다를 때도 마찬가지다.
           </p>
           <p>
-            그래서
-            <code>AggCircuit</code>은 세 검사를 나눕니다. 먼저 child EXE·VM commitments를 확인하고,
-            proof에서 공개한 32 bytes와 witness의 <code>ChunkInfo</code> hash를 대조한 뒤, 인접
-            <code>ChunkInfo</code>의 연결을 확인합니다.
+            <code>AggCircuit</code>은 먼저 하위 프로그램의 EXE와 VM 식별값을 확인한다. 빈 목록을 거절하고 이웃한 <code>ChunkInfo</code>가 이어지는지 살핀다. 이어 각 <code>ChunkInfo</code>의 해시를 해당 증명이 공개한 32바이트와 대조한다.
           </p>
 
           <AlgorithmBlock
-            title="여러 chunk proof를 batch proof 하나로 접는 의사코드"
+            title="여러 청크의 증명을 배치 증명 하나로 모으는 과정"
             input={[
-              "chunk proofs P₁…Pₙ",
-              "각 proof와 대응하는 ChunkInfo I₁…Iₙ",
-              "빌드 때 고정한 chunk EXE_COMMIT·VM_COMMIT",
+              "청크 증명 P₁…Pₙ",
+              "각 증명에 해당하는 ChunkInfo I₁…Iₙ",
+              "빌드 때 고정한 청크의 EXE_COMMIT과 VM_COMMIT",
             ]}
             steps={[
-              { code: "assert n ≥ 1", note: "빈 aggregation은 의미 있는 state transition이 아닙니다." },
-              { code: "for Pᵢ: assert Pᵢ.commitment == expected_chunk_commitment", note: "다른 guest나 VM이 만든 유효 proof를 차단합니다." },
-              { code: "for i: assert H(Iᵢ) == Pᵢ.public_values", note: "witness의 설명과 child proof의 실제 공개값을 연결합니다." },
-              { code: "for adjacent Iᵢ,Iᵢ₊₁: validate(Iᵢ₊₁, Iᵢ)", note: "chain id, post→pre state root, message queue가 이어져야 합니다." },
-              { code: "BatchInfo ← build(blob, chunk_infos, reference_header)", note: "DA blob과 batch header 관계를 검사해 parent→current batch statement를 만듭니다." },
-              { code: "reveal H(BatchInfo)", note: "parent batch에서 현재 batch까지의 public-input hash를 공개합니다." },
+              { code: "assert n ≥ 1", note: "빈 목록으로는 상태 변화를 확인할 수 없다." },
+              { code: "for Pᵢ: assert Pᵢ.commitment == expected_chunk_commitment", note: "다른 프로그램이나 가상 머신의 증명은 유효해도 거절한다." },
+              { code: "for adjacent Iᵢ,Iᵢ₊₁: validate(Iᵢ₊₁, Iᵢ)", note: "체인 ID와 종료·시작 상태 루트, 메시지 대기열이 이어져야 한다." },
+              { code: "for i: assert H(Iᵢ) == Pᵢ.public_values", note: "입력 자료의 설명과 각 청크 증명의 공개값이 맞는지 대조한다." },
+              { code: "BatchInfo ← build(blob, chunk_infos, reference_header)", note: "DA 블롭과 배치 헤더를 대조해 직전 배치에서 이번 배치까지 공개할 내용을 구한다." },
+              { code: "reveal H(BatchInfo)", note: "직전 배치에서 이번 배치까지의 공개 입력 해시를 공개한다." },
             ]}
-            output="고정 batch guest의 STARK proof와 BatchInfo hash"
+            output="지정한 배치 프로그램의 STARK 증명과 BatchInfo 해시"
           />
 
           <div className="not-prose flex flex-wrap gap-2">
-            <CodeViewButton label="Child identity와 PI hash 검사" onClick={() => openSource("scroll-batch-circuit")} />
-            <CodeViewButton label="인접 chunk 연속성 검사" onClick={() => openSource("scroll-aggregation-checks")} />
+            <CodeViewButton label="하위 프로그램과 PI 해시 확인" onClick={() => openSource("scroll-batch-circuit")} />
+            <CodeViewButton label="청크 사이의 연결 확인" onClick={() => openSource("scroll-aggregation-checks")} />
           </div>
         </section>
 
         <section id="continuity" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">08 · 집계가 단순한 proof 압축이 아닌 이유</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              각 child의 진실성과 child 사이의 연속성은 서로 다른 조건입니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">08 · 두 청크가 만나는 곳</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">유효한 청크끼리도 끝과 시작이 맞아야 한다</h2>
+          <ShortExplainer spec={SECTION_9} />
           <ExplainedFormula
-            question="Chunk A와 B를 같은 batch에 넣으려면 무엇이 같아야 하나요?"
-            idea="A 자체와 B 자체가 각각 유효한 것에 더해, B의 시작점이 A의 끝점이어야 합니다. Message queue도 같은 방식으로 이어집니다."
+            question="청크 A와 B를 같은 배치에 넣으려면 무엇이 같아야 할까?"
+            idea="A와 B가 각각 유효해야 하고 A가 끝난 상태에서 B가 시작해야 한다. 메시지 대기열도 이어져야 한다."
             formula={String.raw`c_A=c_B,\qquad S_A^{post}=S_B^{prev},\qquad Q_A^{post}=Q_B^{prev}`}
-            annotatedFormula={String.raw`\underbrace{c_A=c_B}_{\text{같은 chain}}\quad\land\quad\underbrace{S_A^{post}=S_B^{prev}}_{\text{state 연속성}}\quad\land\quad\underbrace{Q_A^{post}=Q_B^{prev}}_{\text{L1 message queue 연속성}}`}
+            mobileFormula={String.raw`\begin{aligned}c_A&=c_B\\S_A^{post}&=S_B^{prev}\\Q_A^{post}&=Q_B^{prev}\end{aligned}`}
+            annotatedFormula={String.raw`\begin{gathered}\underbrace{c_A=c_B}_{\text{같은 체인}}\\\land\ \underbrace{S_A^{post}=S_B^{prev}}_{\text{상태 연결}}\\\land\ \underbrace{Q_A^{post}=Q_B^{prev}}_{\text{L1 메시지 대기열 연결}}\end{gathered}`}
             operations={[
-              { expression: String.raw`c_A=c_B`, annotation: ["서로 다른 chain의 유효 proof를 섞지 않음"] },
-              { expression: String.raw`S_A^{post}=S_B^{prev}`, annotation: ["A가 끝난 정확한 state에서 B가 시작", "한 root라도 다르면 거절"] },
-              { expression: String.raw`Q_A^{post}=Q_B^{prev}`, annotation: ["L1 message 처리 순서를 건너뛰거나 중복하지 않음"] },
+              { expression: String.raw`c_A=c_B`, annotation: ["서로 다른 체인의 유효한 증명을 섞지 않음"] },
+              { expression: String.raw`S_A^{post}=S_B^{prev}`, annotation: ["A가 끝난 상태에서 B가 시작", "루트 하나가 달라도 거절"] },
+              { expression: String.raw`Q_A^{post}=Q_B^{prev}`, annotation: ["L1 메시지를 빠뜨리거나 두 번 처리하지 않음"] },
             ]}
             terms={[
-              { symbol: "c", name: "Chain ID", description: "모든 chunk transaction이 속한 EIP-155 chain입니다." },
-              { symbol: "S", name: "State root", description: "EVM world state MPT의 실행 전후 commitment입니다." },
-              { symbol: "Q", name: "Message queue hash", description: "L1→L2 message processing 위치를 누적해 연결합니다." },
+              { symbol: "c", name: "체인 ID", description: "청크의 모든 거래가 속한 EIP-155 체인이다." },
+              { symbol: "S", name: "상태 루트", description: "실행 전후에 EVM의 전체 상태를 담은 MPT의 루트다." },
+              { symbol: "Q", name: "메시지 대기열 해시", description: "L1에서 L2로 보낸 메시지를 어디까지 처리했는지 누적한다." },
             ]}
             assumptions={[
-              "각 child proof 자체의 STARK 검증과 expected program commitments 검사는 이미 통과해야 합니다.",
-              "같은 version byte가 aggregation 전체에서 유지됩니다.",
-              "Validium domain은 blockhash와 encryption key 연결 조건을 추가합니다.",
+              "하위 증명마다 STARK 검증과 예상 프로그램 식별값 대조를 통과해야 한다.",
+              "처음부터 끝까지 같은 버전 바이트를 쓴다.",
+              "Validium에서는 블록 해시와 암호화 키에 관한 연결 조건도 확인한다.",
             ]}
-            interpretation="A와 B가 각각 진짜여도 A.post≠B.prev이면 중간 상태를 건너뛴 두 개의 따로 유효한 증명일 뿐입니다. Aggregation은 압축과 동시에 이 연결 관계를 검증합니다."
+            interpretation="A와 B의 증명이 모두 유효해도 A.post≠B.prev이면 두 상태가 이어지지 않는다. 집계할 때는 증명을 모으면서 이 연결 관계도 검사한다."
           />
         </section>
 
         <section id="bundle" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">09 · 왜 batch 위에 bundle을 한 번 더 두는가</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              Bundle은 여러 batch의 첫 시작과 마지막 결과를 L1 최종화 단위로 압축합니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">09 · 배치에서 번들로</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">번들은 첫 배치의 시작과 마지막 배치의 끝을 묶는다</h2>
           <BundleScopeViz />
-
           <p>
-            Batch는 여러 chunk와 하나의 DA blob을 묶는 단위입니다. Bundle은 여러 batch proof를 다시
-            집계해 L1에서 한 번에 최종화할 범위를 만듭니다. 실제 <code>BundleInfo::from</code>은 첫
-            batch의 <code>parent_state_root</code>와 <code>parent_batch_hash</code>, 마지막 batch의
-            <code>state_root</code>와 <code>batch_hash</code>, 마지막 withdrawal·message queue root를
-            가져옵니다.
+            여러 청크와 데이터 가용성(DA)을 위한 블롭 하나를 배치로 묶는다. 이어 여러 배치의 증명을 번들로 모아 L1에서 한 번에 확정한다. <code>BundleInfo::from</code>은 첫 배치의 <code>parent_state_root</code>와 <code>parent_batch_hash</code>, 마지막 배치의 <code>state_root</code>와 <code>batch_hash</code>, 마지막 출금 루트와 메시지 대기열의 최종값을 가져온다.
           </p>
 
           <p>
-            이 계층이 있는 이유는 “더 강한 수학”이 필요해서가 아니라, 여러 batch의 proof verification
-            비용을 한 최종화 transaction에 나누어 담기 위해서입니다. 대신 bundle을 만들 때도 batch
-            guest commitments, 각 batch PI hash, 인접 batch의 state·batch hash·message queue
-            연속성을 다시 확인해야 합니다.
+            배치 여러 개가 한 번의 최종 확정 거래에 드는 검증 비용을 나눠 부담한다. 이때도 배치 프로그램의 식별값과 각 배치의 PI 해시를 확인한다. 서로 이웃한 배치의 상태, 배치 해시와 메시지 대기열이 이어지는지도 다시 살핀다.
           </p>
 
           <div className="not-prose flex flex-wrap gap-2">
-            <CodeViewButton label="첫 batch에서 마지막 batch까지" onClick={() => openSource("scroll-bundle-info")} />
+            <CodeViewButton label="첫 배치에서 마지막 배치까지" onClick={() => openSource("scroll-bundle-info")} />
           </div>
         </section>
 
         <section id="onchain-verifier" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">10 · 마지막 proof를 다른 circuit에 붙이지 못하게 하기</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              EVM verifier는 trusted app identity를 먼저 확인합니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">10 · 마지막 검증</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">EVM 검증기는 먼저 허용한 앱인지 확인한다</h2>
+          <ShortExplainer spec={SECTION_11} />
           <p>
-            최종 bundle proof는 EVM이 검증할 수 있는 SNARK 형식으로 만들어집니다. 그러나 SNARK
-            수식이 맞는지만 확인하면 “어떤 guest와 어떤 OpenVM configuration의 proof인가”가 빠질 수
-            있습니다. 현재 <code>UniversalVerifier::verify_evm_proof</code>는 proof가 들고 온
-            <code>app_exe_commit</code>과 <code>app_vm_commit</code>을 trusted <code>vk</code>에서
-            복원한 값과 먼저 비교합니다.
+            마지막 번들의 증명은 EVM에서 검증할 수 있는 SNARK로 바뀐다. 검증자는 어떤 게스트와 OpenVM 설정을 썼는지도 알아야 한다. <code>UniversalVerifier::verify_evm_proof</code>는 증명에 든 <code>app_exe_commit</code>과 <code>app_vm_commit</code>을 신뢰하는 검증 키 <code>vk</code>에서 복원한 값과 먼저 대조한다.
           </p>
 
           <p>
-            두 commitment가 모두 맞은 뒤에야 EVM verifier bytecode를 실행합니다. 운영에서는 이
-            expected VK와 verifier bytecode를 proof 제출자가 고르게 해서는 안 됩니다. 배포·governance
-            경로가 허용한 circuit release와 on-chain verifier가 같은 identity를 가리켜야 합니다.
+            두 값이 모두 일치하면 EVM 검증기의 바이트코드를 실행한다. 검증 키와 바이트코드는 증명 제출자가 고르게 해서는 안 된다. 운영 주체가 승인해 배포한 회로와 온체인 검증기가 같은 프로그램과 설정을 가리켜야 한다.
           </p>
 
           <div className="not-prose flex flex-wrap gap-2">
-            <CodeViewButton label="EVM proof의 EXE·VM binding" onClick={() => openSource("scroll-verifier-binding")} />
+            <CodeViewButton label="EVM 증명의 EXE와 VM 식별값" onClick={() => openSource("scroll-verifier-binding")} />
           </div>
         </section>
 
         <section id="runtime" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">11 · 회로 코드와 운영 pipeline을 구별하기</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              Coordinator와 prover는 task·asset·검증을 나눕니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">11 · 작업 배분과 처리</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">조정자는 작업을 나누고 증명자는 실행 결과를 제출한다</h2>
+          <ShortExplainer spec={SECTION_12} />
           <p>
-            실제 서비스에서는 guest code만 실행되는 것이 아닙니다. Rollup services가 block을 chunk,
-            batch, bundle로 묶어 PostgreSQL에 task를 기록하고, Go coordinator가 pending task를 prover에
-            배분합니다.
+            롤업 서비스는 블록을 청크, 배치, 번들로 묶어 PostgreSQL에 작업을 기록한다. Go로 작성한 조정자가 대기 중인 작업을 증명자에게 배분한다.
           </p>
           <p>
-            Rust prover는 fork 이름과 task type에 맞는 circuit assets와 VK를 가져와
-            OpenVM proof를 만든 뒤 제출합니다. Coordinator는 <code>libzkp</code>를 통해 proof를 다시
-            검증한 뒤 완료로 표시합니다.
+            Rust로 작성한 증명기는 포크와 작업 유형에 맞는 회로 파일과 검증 키(VK)를 가져와 OpenVM 증명을 만들어 제출한다. 조정자는 <code>libzkp</code>로 증명을 다시 검사한 뒤에야 작업을 완료로 표시한다.
           </p>
 
           <div className="not-prose grid gap-px bg-border p-px sm:grid-cols-4">
             {[
-              ["01", "Rollup DB", "blocks→chunk→batch→bundle task"],
-              ["02", "Coordinator", "pending task·fork·type 배분"],
-              ["03", "Prover", "asset 다운로드·OpenVM prove"],
-              ["04", "Coordinator/libzkp", "제출 proof 재검증·완료"],
+              ["01", "롤업 DB", "블록에서 청크와 배치, 번들 작업 생성"],
+              ["02", "조정자", "대기 작업을 포크와 유형에 따라 배분"],
+              ["03", "증명자", "파일 다운로드와 OpenVM 증명 생성"],
+              ["04", "조정자와 libzkp", "제출한 증명을 재검증한 뒤 완료"],
             ].map(([number, title, body]) => (
               <article key={number} className="min-w-0 bg-background p-4">
-                <p className="text-[9px] font-black text-primary">{number}</p>
+                <p className="text-xs font-black text-primary">{number}</p>
                 <p className="mt-2 break-words text-xs font-black">{title}</p>
-                <p className="mt-2 break-keep text-[10px] leading-5 text-muted-foreground">{body}</p>
+                <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">{body}</p>
               </article>
             ))}
           </div>
 
           <p>
-            따라서 <code>fork_name</code>, expected <code>vk</code>, task <code>identifier</code>는
-            부가 metadata가 아닙니다. Prover와 coordinator가 다른 zkVM commit·Plonky3 commit·fork
-            asset을 쓰면 같은 task를 해석하지 못합니다. Circuit release는 fork·proof type·VK까지
-            함께 pin해야 합니다.
+            포크 이름 <code>fork_name</code>, 검증 키 <code>vk</code>, 작업 식별자 <code>identifier</code>는 이 과정을 맞추는 기준이다. 증명자와 조정자가 zkVM이나 Plonky3의 다른 버전, 다른 포크의 파일을 쓰면 같은 작업을 다르게 해석할 수 있다. 회로를 배포할 때 포크와 증명 유형, 검증 키도 함께 고정한다.
           </p>
 
           <div className="not-prose flex flex-wrap gap-2">
-            <CodeViewButton label="Coordinator↔prover task 구조" onClick={() => openSource("scroll-proving-task")} />
+            <CodeViewButton label="조정자와 증명자가 주고받는 작업" onClick={() => openSource("scroll-proving-task")} />
           </div>
         </section>
 
         <section id="boundary" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">12 · 증명이 끝나는 곳에서 운영 질문을 분리하기</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              Valid state transition은 DA·liveness·privacy와 같은 말이 아닙니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">12 · 별도로 확인할 운영 조건</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">상태 전이 검증과 데이터 제공, 서비스 지속성, 거래 비밀은 별개다</h2>
+          <ShortExplainer spec={SECTION_13} />
           <div className="not-prose overflow-hidden rounded-lg border border-border">
             <table className="w-full table-fixed text-left text-xs sm:text-sm">
               <thead className="bg-muted/40">
-                <tr><th className="p-3">질문</th><th className="p-3">이 proof가 확인</th><th className="p-3">별도 시스템 책임</th></tr>
+                <tr><th className="p-1.5 sm:p-3">질문</th><th className="p-1.5 sm:p-3">증명이 확인하는 내용</th><th className="p-1.5 sm:p-3">별도 시스템 책임</th></tr>
               </thead>
               <tbody>
                 {[
-                  ["상태 전이가 맞는가", "고정 fork guest의 S₀→S₁ 실행", "없음: 핵심 proof statement"],
-                  ["transaction data를 얻는가", "tx digest와 batch/blob 관계", "Ethereum DA·data retrieval"],
-                  ["서비스가 계속 진행하는가", "해당 task가 만들어진 경우의 correctness", "sequencer·coordinator·prover liveness와 escape path"],
-                  ["transaction이 비밀인가", "Validium 분기의 encrypted-input constraints 일부", "일반 Scroll transaction privacy는 별도"],
-                  ["verifier upgrade가 안전한가", "현재 trusted commitments와 proof 일치", "governance·timelock·release provenance"],
+                  ["상태 전이가 맞는가", "지정한 포크와 프로그램의 S₀→S₁ 실행", "증명이 직접 확인"],
+                  ["거래 데이터를 얻는가", "거래 요약값과 배치·블롭의 관계", "이더리움의 데이터 가용성과 데이터 조회"],
+                  ["서비스가 계속 진행하는가", "작업이 생성됐을 때의 실행 정확성", "시퀀서, 조정자, 증명자의 지속적인 동작과 비상 경로"],
+                  ["거래가 비공개인가", "Validium의 암호화 입력 조건 일부", "일반 Scroll 거래의 비밀 보장"],
+                  ["검증기 교체가 안전한가", "승인한 식별값과 증명의 일치", "승인 절차와 대기 시간, 배포본의 출처"],
                 ].map((row) => (
                   <tr key={row[0]} className="border-t border-border align-top">
-                    {row.map((cell, index) => <td key={`${row[0]}-${index}`} className="break-keep p-3">{cell}</td>)}
+                    {row.map((cell, index) => <td key={`${row[0]}-${index}`} className="[overflow-wrap:anywhere] p-1.5 sm:p-3">{cell}</td>)}
                   </tr>
                 ))}
               </tbody>
@@ -499,50 +395,44 @@ export default function ModernArticle() {
         </section>
 
         <section id="release" className="space-y-6 scroll-mt-20">
-          <header>
-            <p className="text-sm font-semibold text-primary">13 · Source를 읽은 뒤 release gate로 닫기</p>
-            <h2 className="mt-2 break-keep text-2xl font-bold">
-              네 경계를 각각 깨뜨려 fail closed를 확인합니다
-            </h2>
-          </header>
-
+          <p className="text-sm font-semibold text-primary">13 · 배포 전에 확인한 범위</p>
+          <h2 className="mt-2 break-keep text-2xl font-bold">배포 전에는 네 단계에서 잘못된 입력을 거절하는지 본다</h2>
+          <ShortExplainer spec={SECTION_14} />
           <div className="not-prose grid gap-px bg-border p-px sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["실행", "wrong fork·invalid block·state/code 누락", "chunk guest가 거절"],
-              ["statement", "S₁·Dtx·Q₁·block context 변조", "PI hash mismatch"],
-              ["aggregation", "다른 child EXE/VM·끊긴 roots/queue", "batch·bundle guest가 거절"],
-              ["verification", "다른 VK·verifier bytecode·public input", "commitment 또는 SNARK 검증 실패"],
+              ["실행", "잘못된 포크와 블록, 누락된 상태나 코드", "청크 프로그램이 거절"],
+              ["공개 입력", "S₁이나 Dtx, Q₁, 블록 정보가 다름", "PI 해시 불일치"],
+              ["집계", "하위 EXE나 VM이 다르거나 루트와 대기열이 끊김", "배치·번들 프로그램이 거절"],
+              ["검증", "검증 키와 검증기 바이트코드, 공개 입력 불일치", "식별값 대조 또는 SNARK 검증 실패"],
             ].map(([area, mutation, expected]) => (
               <article key={area} className="min-w-0 bg-background p-4">
-                <p className="text-[9px] font-black text-primary">{area}</p>
-                <p className="mt-2 break-keep text-[10px] font-bold leading-5">{mutation}</p>
-                <p className="mt-2 break-keep text-[10px] leading-5 text-muted-foreground">→ {expected}</p>
+                <p className="text-xs font-black text-primary">{area}</p>
+                <p className="mt-2 break-keep text-xs font-bold leading-5">{mutation}</p>
+                <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">→ {expected}</p>
               </article>
             ))}
           </div>
 
           <p>
-            성능도 한 숫자로 합치지 않습니다. Chunk execution·STARK proving, child proof deferral,
-            batch·bundle aggregation, SNARK wrapping, verifier gas를 따로 측정합니다.
+            시간과 비용은 단계별로 잰다. 청크 실행과 STARK 생성, 하위 증명의 검증을 미루는 단계, 배치와 번들의 집계, SNARK 변환에 걸린 시간과 마지막 검증에 쓴 가스를 구분한다.
           </p>
           <p>
-            첫 asset download와 warm cache를 분리합니다. CPU/GPU backend·proof security profile·fork·block 수·transaction
-            gas·child 수를 같은 조건으로 고정해야 비교가 됩니다.
+            처음 파일을 내려받을 때와 캐시에 있는 파일을 쓸 때도 구분한다. CPU나 GPU 중 어느 장치를 썼는지, 증명의 보안 설정과 포크, 블록 수와 거래 가스, 하위 항목 수가 같은지 맞춰 본다.
           </p>
 
           <div className="not-prose overflow-hidden rounded-lg border border-border">
             <table className="w-full table-fixed text-left text-xs sm:text-sm">
               <thead className="bg-muted/40">
-                <tr><th className="p-3">2026-11-01 로컬 확인</th><th className="p-3">결과</th><th className="p-3">해석 범위</th></tr>
+                <tr><th className="p-1.5 sm:p-3">2026-11-01 로컬 확인</th><th className="p-1.5 sm:p-3">결과</th><th className="p-1.5 sm:p-3">해석 범위</th></tr>
               </thead>
               <tbody>
                 {[
-                  ["공식 verify_bundle_info_pi", "1/1 통과", "고정 BundleInfo가 공식 Euclid hash fixture를 재현"],
-                  ["PublicInputs::validate fixture", "4/4 통과", "정상 연결 수용, state·queue·version 단독 변조 각각 panic"],
-                  ["Full chunk→batch→bundle proof", "이 실행에서는 미수행", "app.vmexe·release VK/params와 장시간 prove가 필요하므로 통과를 주장하지 않음"],
+                  ["공식 verify_bundle_info_pi", "1/1 통과", "고정한 BundleInfo로 공식 Euclid 해시 예제 재현"],
+                  ["PublicInputs::validate 시험", "4/4 통과", "정상 연결은 받아들이고 상태, 대기열, 버전 중 하나가 다르면 각각 panic 발생"],
+                  ["청크부터 배치, 번들까지 전체 증명", "이때는 실행하지 않음", "app.vmexe, 배포용 검증 키와 매개변수, 긴 실행 시간이 필요해 통과 여부 미확인"],
                 ].map((row) => (
                   <tr key={row[0]} className="border-t border-border align-top">
-                    {row.map((cell, index) => <td key={`${row[0]}-${index}`} className="break-keep p-3">{cell}</td>)}
+                    {row.map((cell, index) => <td key={`${row[0]}-${index}`} className="[overflow-wrap:anywhere] p-1.5 sm:p-3">{cell}</td>)}
                   </tr>
                 ))}
               </tbody>
@@ -550,65 +440,57 @@ export default function ModernArticle() {
           </div>
 
           <p className="text-sm text-muted-foreground">
-            두 test run은 저장소가 고정한 <code>nightly-2025-11-20</code>과 source checkout에서
-            실행했습니다. 처음에는 dependency와 toolchain을 내려받아 compile했고, 로컬 continuity
-            fixture는 실제 <code>PublicInputs::validate</code> 구현만 호출했습니다. 이 결과를 production
-            proof나 on-chain deployment 검증으로 확대하지 않습니다.
+            원문에 기록한 두 시험은 저장소에서 지정한 <code>nightly-2025-11-20</code>과 해당 소스로 실행했다. 첫 실행에서 빌드 도구와 의존성을 내려받아 컴파일했다. 연속성을 확인한 로컬 시험에서는 <code>PublicInputs::validate</code>만 호출했다. 실제 서비스의 증명이나 온체인 배포를 검증한 결과로 확대할 수 없다.
           </p>
 
           <div id="paper-scroll-current-docs">
             <CitationBlock source="Scroll Intro to zkEVM · current OpenVM architecture" citeKey={1} href={DOCS}>
-              <p><strong>문제:</strong> Scroll proving system이 custom Halo2에서 OpenVM으로 어떻게 바뀌었고 현재 aggregation 계층이 무엇인지 설명합니다.</p>
-              <p><strong>직접 적용:</strong> 2025–현재 OpenVM, chunk→batch→bundle→EVM-verifiable SNARK 흐름을 글의 전체 구조로 사용했습니다.</p>
-              <p><strong>근거 범위:</strong> Scroll 공식 문서가 설명하는 current proving architecture입니다.</p>
-              <p><strong>말하지 않는 것:</strong> 각 source commit이 곧바로 현재 mainnet 배포 binary와 동일하다고 주장하지 않습니다.</p>
+              <p><strong>문제</strong>는 Scroll이 전용 Halo2 회로에서 OpenVM으로 옮긴 뒤 어떤 단위로 증명을 모으느냐다.</p>
+              <p><strong>직접 적용한 내용</strong>은 2025년부터 OpenVM이 청크, 배치, 번들을 거쳐 EVM에서 검증할 SNARK를 만드는 과정이다.</p>
+              <p><strong>근거 범위</strong>는 Scroll의 공식 문서가 설명하는 증명 구조다.</p>
+              <p><strong>한계</strong>가 있다. 각 소스 버전이 메인넷에 배포한 실행 파일과 같은지는 별도 확인이 필요하다.</p>
             </CitationBlock>
           </div>
 
           <div id="paper-scroll-euclid">
             <CitationBlock source="Scroll Euclid Upgrade" citeKey={2} href={EUCLID}>
-              <p><strong>문제:</strong> Euclid가 왜 opcode별 Halo2 circuits를 deprecate하고 OpenVM·MPT로 옮겼는지 기록합니다.</p>
-              <p><strong>직접 적용:</strong> 과거 trace/table 설명을 현재 구현처럼 쓰지 않고 migration 전 구조로 분리했습니다.</p>
-              <p><strong>근거 범위:</strong> 2025 Scroll network upgrade의 공식 동기·timeline·component versions입니다.</p>
-              <p><strong>말하지 않는 것:</strong> “Halo2”라는 이름이 현재 final SNARK wrapper에서도 사라졌다고 말하지 않습니다.</p>
+              <p><strong>문제</strong>는 Euclid가 연산 코드별 Halo2 회로에서 OpenVM과 MPT로 바뀐 이유다.</p>
+              <p><strong>직접 적용한 내용</strong>은 업그레이드 전 실행 기록과 표를 쓰던 방식의 구분이다.</p>
+              <p><strong>근거 범위</strong>는 2025년 Scroll이 발표한 업그레이드 이유와 일정, 구성 요소의 버전이다.</p>
+              <p><strong>한계</strong>가 있다. 마지막 SNARK를 만들 때는 여전히 Halo2를 쓸 수 있다.</p>
             </CitationBlock>
           </div>
 
           <div id="paper-scroll-source">
             <CitationBlock source={`scroll-tech/zkvm-prover ${SCROLL_ZKVM_VERSION} · ${SCROLL_ZKVM_COMMIT.slice(0, 8)}`} citeKey={3} type="code" href={SOURCE}>
-              <p><strong>문제:</strong> Chunk execution, versioned public inputs, child proof aggregation과 EVM verification의 실제 경계를 고정합니다.</p>
-              <p><strong>직접 적용:</strong> <code>ChunkWitness→ChunkInfo→pi_hash</code>, child EXE·VM commitments, contiguous PI validation과 final verifier 순서를 실제 code에서 옮겼습니다.</p>
-              <p><strong>근거 범위:</strong> Tag {SCROLL_ZKVM_VERSION}가 가리키는 commit {SCROLL_ZKVM_COMMIT}의 Rust source입니다.</p>
-              <p><strong>말하지 않는 것:</strong> Full end-to-end proof generation, production keys, mainnet deployment provenance를 이 로컬 source audit만으로 검증했다고 말하지 않습니다.</p>
+              <p><strong>문제</strong>는 청크 실행과 버전별 공개 입력, 하위 증명 집계와 EVM 검증이 각각 어디까지 담당하느냐다.</p>
+              <p><strong>직접 적용한 내용</strong>은 <code>ChunkWitness→ChunkInfo→pi_hash</code>, 하위 EXE와 VM의 식별값, 공개 입력의 연속성과 마지막 검증 순서다.</p>
+              <p><strong>근거 범위</strong>는 {SCROLL_ZKVM_VERSION} 태그가 가리키는 커밋 {SCROLL_ZKVM_COMMIT}의 Rust 소스다.</p>
+              <p><strong>한계</strong>가 있다. 로컬 소스 검토만으로 전체 증명 생성, 운영 키, 메인넷 배포 이력을 확인할 수는 없다.</p>
             </CitationBlock>
           </div>
 
           <div id="paper-scroll-coordinator">
             <CitationBlock source="Scroll Prover-Coordinator System Overview" citeKey={4} href={COORDINATOR}>
-              <p><strong>문제:</strong> Rollup DB, Go coordinator, Rust prover, libzkp가 production-like proving task를 어떻게 주고받는지 설명합니다.</p>
-              <p><strong>직접 적용:</strong> 회로 구조와 runtime orchestration을 분리하고 fork·ZK version·task type·asset compatibility를 운영 gate에 포함했습니다.</p>
-              <p><strong>근거 범위:</strong> Scroll monorepo develop 문서의 current coordinator/prover integration입니다.</p>
-              <p><strong>말하지 않는 것:</strong> 이 문서의 deploy topology와 임의 운영자의 실제 production 환경이 같다고 가정하지 않습니다.</p>
+              <p><strong>문제</strong>는 롤업 데이터베이스와 Go 조정자, Rust 증명기, libzkp가 작업을 주고받는 방식이다.</p>
+              <p><strong>직접 적용한 내용</strong>은 회로 구조와 실행 관리를 나눠 포크, ZK 버전, 작업 유형, 파일 호환성을 확인하는 절차다.</p>
+              <p><strong>근거 범위</strong>는 Scroll 통합 저장소의 develop 문서에서 설명한 조정자와 증명기의 연동이다.</p>
+              <p><strong>한계</strong>가 있다. 운영자마다 실제 배포한 환경은 문서에 나온 구성과 다를 수 있다.</p>
             </CitationBlock>
           </div>
 
           <p className="text-sm text-muted-foreground">
-            고정 source는 {SCROLL_ZKVM_VERSION}, commit <code>{SCROLL_ZKVM_COMMIT.slice(0, 12)}</code>입니다.
-            Current source와 current mainnet deployment는 별도 provenance 문제입니다.
+            기준은 {SCROLL_ZKVM_VERSION}의 커밋 <code>{SCROLL_ZKVM_COMMIT.slice(0, 12)}</code>이다. 메인넷에 배포된 코드의 출처는 따로 확인해야 한다.
           </p>
           <p className="text-sm text-muted-foreground">
-            배포할 때는 exact
-            zkvm-prover·OpenVM·Plonky3 commits, Cargo.lock, fork, chunk/batch/bundle assets, EXE·VM
-            commitments와 root verifier VK·bytecode를 함께 기록해야 합니다. Public-input schema와
-            coordinator/libzkp version도 같은 release receipt에 남겨야 합니다.
+            배포 기록에는 zkvm-prover, OpenVM, Plonky3의 정확한 커밋과 Cargo.lock, 포크, 청크·배치·번들의 파일, EXE와 VM 식별값, 최상위 검증 키와 바이트코드를 남긴다. 공개 입력 형식과 조정자, libzkp의 버전도 같은 기록에 적는다.
           </p>
           <p className="text-sm text-muted-foreground">
-            과거 구조의 archived source는 <a href={ARCHIVED}>별도 저장소</a>에서만
-            역사 자료로 참조합니다.
+            이전 구조는 읽기 전용인 <a href={ARCHIVED}>옛 저장소</a>에서 확인할 수 있다.
           </p>
 
           <p className="text-xs text-muted-foreground">
-            Source panels: <a href={CHUNK_SOURCE}>chunk execute</a> · <a href={VERIFIER_SOURCE}>final verifier</a>
+            <a href={CHUNK_SOURCE}>청크 실행 코드</a>와 <a href={VERIFIER_SOURCE}>최종 검증 코드</a>를 대조할 수 있다.
           </p>
         </section>
       </article>
