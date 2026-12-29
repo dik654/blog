@@ -121783,124 +121783,124 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/aa-fundamentals": {
     entryLevel: true,
     entryNote:
-      "30분 동안 100개까지만 보낼 수 있는 열쇠로 40개를 보내며 권한·송금·대납 장부를 따라갑니다.",
+      "30분 동안 100개까지 보낼 수 있는 열쇠로 40개를 보낸다. 송금 권한과 두 잔액, 비용을 대신 낸 서비스의 예치금이 어떻게 달라지는지 살핀다.",
     coreIdea:
-      "계정의 프로그램이 누가 무엇을 얼마나 할 수 있는지 판단하고, 요청 전달·비용 확보·실행·정산을 각각 검사합니다.",
+      "계정의 프로그램이 누가 무엇을 얼마나 할 수 있는지 판단한다. 요청 전달과 비용 확보, 실행, 정산은 각 단계에서 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "aa-programmable-validation-boundary",
-        role: "고정 EOA 규칙과 smart-account policy의 owner를 구분합니다.",
+        role: "외부 소유 계정(EOA)의 고정된 승인 규칙과 스마트 계정이 소유자를 정하는 정책을 구분한다.",
       },
       {
         id: "erc4337-useroperation-identity",
-        role: "UserOperation을 chain·EntryPoint·nonce에 결속합니다.",
+        role: "UserOperation에 서명할 때 체인과 EntryPoint, nonce를 함께 확인한다.",
       },
       {
         id: "erc4337-bundler-validation-lifecycle",
-        role: "Admission·second simulation·on-chain outcome을 분리합니다.",
+        role: "접수와 제출 직전의 재검증, 체인에 기록된 결과를 나눠 본다.",
       },
       {
         id: "erc4337-gas-payer-settlement",
-        role: "Account/paymaster prefund와 actual charge를 계산합니다.",
+        role: "계정이나 대납자가 미리 확보할 금액과 실제 청구액을 계산한다.",
       },
       {
         id: "eip7702-delegation-authorization",
-        role: "Final type-4 delegation과 withdrawn proposal을 구분합니다.",
+        role: "최종 표준인 type-4 코드 위임과 철회한 제안의 차이를 살핀다.",
       },
       {
         id: "aa-capability-policy",
-        role: "Session key를 target·selector·expiry·budget으로 제한합니다.",
+        role: "임시 열쇠로 호출할 계약과 함수, 만료 시각과 한도를 정한다.",
       },
       {
         id: "aa-recovery-governance",
-        role: "Threshold·delay·veto·rotation recovery를 설계합니다.",
+        role: "복구에 필요한 승인 수와 대기 시간, 취소와 열쇠 교체 절차를 정한다.",
       },
       {
         id: "aa-release-gate",
-        role: "Authorization·settlement parity 뒤 gas·latency를 비교합니다.",
+        role: "권한 판단과 정산 결과가 같은지 확인한 뒤 가스 사용량과 처리 시간을 비교한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "aa-programmable-validation-boundary",
         sectionId: "names",
-        intuition: "승인·전달·비용·실행을 서로 다른 역할로 봅니다.",
+        intuition: "승인과 전달, 비용 부담과 실행을 누가 맡는지 나눈다.",
         workedExample:
-          "Alice의 USDC 200→160, Bob의 0→40과 대납자의 ETH 0.01→0.009를 분리합니다.",
-        boundary: "계정 코드에 임시 열쇠 정책이 자동으로 생기지 않습니다.",
+          "Alice의 USDC는 200개에서 160개로 줄고 Bob의 USDC는 0개에서 40개로 늘어난다. 대납자의 예치금은 0.01 ETH에서 0.009 ETH로 줄어든다.",
+        boundary: "계정 코드에 임시 열쇠 정책을 따로 구현해야 한다.",
       },
       {
         id: "erc4337-useroperation-identity",
         sectionId: "erc4337",
-        intuition: "서명은 어느 처리 문맥의 어떤 요청인지 정합니다.",
+        intuition: "서명에서 어느 체인과 계약의 어떤 요청인지 구분한다.",
         workedExample:
-          "계정·nonce 7·Bob에게 40을 보내는 호출·비용 조건을 체인과 EntryPoint에 연결합니다.",
-        boundary: "EIP-7702 코드 위임 승인은 별도의 nonce와 서명 문맥입니다.",
+          "계정과 nonce 7, Bob에게 40개를 보내는 호출과 비용 조건에 체인 ID와 EntryPoint 주소를 함께 묶는다.",
+        boundary: "EIP-7702의 코드 위임 승인은 요청과 별도의 nonce와 서명 입력을 쓴다.",
       },
       {
         id: "erc4337-bundler-validation-lifecycle",
         sectionId: "erc4337",
-        intuition: "요청 수용과 실제 포함·실행은 다른 사건입니다.",
+        intuition: "요청을 접수한 뒤 실제로 블록에 포함되고 실행됐는지 확인한다.",
         workedExample:
-          "처음 모의할 때 한도 100이 남아도 다른 요청이 80을 쓰면 40은 실행할 수 없습니다.",
-        boundary: "ERC-7562 검증 규칙은 송금 권한을 대신 설계하지 않습니다.",
+          "처음 모의할 때 한도가 100개 남았어도 다른 요청이 80개를 먼저 쓰면 40개를 보낼 수 없다.",
+        boundary: "ERC-7562가 정하는 검증 규칙과 별개로 계정이 송금 권한을 정한다.",
       },
       {
         id: "erc4337-gas-payer-settlement",
         sectionId: "prefund",
-        intuition: "최대 비용을 먼저 확보하고 실제 비용 외에는 돌려줍니다.",
+        intuition: "최대 비용을 먼저 확보하고 실제 청구액을 제외한 나머지를 돌려준다.",
         workedExample:
-          "다섯 항을 더한 150,000 gas×20 Gwei=0.003 ETH이며 실제 비용이 0.001이면 예치금은 0.009입니다.",
+          "다섯 항을 더한 150,000 gas에 가스당 20 Gwei를 곱하면 0.003 ETH다. 실제 비용을 0.001 ETH로 가정하면 예치금은 0.009 ETH가 된다.",
         boundary:
-          "Gas는 실측값이 아닌 가정입니다. 대납자 전용 두 항을 빼면 안 됩니다.",
+          "설명을 위해 가스 사용량을 가정했다. 대납자가 있다면 대납자 전용 두 항까지 합쳐야 한다.",
       },
       {
         id: "eip7702-delegation-authorization",
         sectionId: "native-aa",
-        intuition: "기존 주소가 실행할 프로그램을 지속적으로 연결합니다.",
+        intuition: "기존 주소에 어떤 코드를 실행할지 나타내는 표시가 남는다.",
         workedExample:
-          "코드 연결 후 USDC 40개 송금이 실패해도 처리된 위임 표시는 남습니다.",
+          "코드 연결을 처리한 뒤 USDC 40개를 보내는 데 실패해도 이미 처리한 위임 표시는 유지된다.",
         boundary:
-          "Final인 EIP-7702와 Withdrawn인 EIP-7701, 후속 EIP-8141의 상태를 구분합니다.",
+          "최종 표준인 EIP-7702와 철회한 EIP-7701, 후속 제안 EIP-8141의 상태를 구분한다.",
       },
       {
         id: "aa-capability-policy",
         sectionId: "source",
-        intuition: "임시 열쇠는 제한 조건을 모두 지켜야 합니다.",
+        intuition: "임시 열쇠로 보낼 때는 정한 조건을 모두 지켜야 한다.",
         workedExample:
-          "40을 쓴 상태에서 70을 더 보내면 110>100입니다. USDC 계약·transfer 동작·수신자 Bob·ETH value 0도 검사합니다.",
+          "이미 40개를 보낸 뒤 70개를 더하면 110개로 한도 100개를 넘는다. USDC 계약과 transfer 동작, 수신자 Bob, ETH value 0도 확인한다.",
         boundary:
-          "원본 SimpleAccount에는 이 정책이 없으며 별도의 교육용 절차입니다.",
+          "이 교육용 정책은 원본 SimpleAccount에 별도로 추가해야 한다.",
       },
       {
         id: "aa-recovery-governance",
         sectionId: "recovery",
-        intuition: "잃은 키를 교체할 권한과 이전 권한의 정리를 함께 정합니다.",
+        intuition: "열쇠를 잃었을 때 누가 바꿀 수 있고 어떤 권한을 취소할지 함께 정한다.",
         workedExample:
-          "보호자 3명 중 2명은 AB·AC·BC입니다. 복구 후 임시 열쇠에 남은 60개 권한을 취소할지 확인합니다.",
+          "보호자 3명 중 2명을 고르는 짝은 AB·AC·BC다. 복구한 뒤에는 이전 열쇠로 60개를 보낼 권한을 취소할지 확인한다.",
         boundary:
-          "키가 같은 서버에 있으면 서로 독립적인 보호자가 아닐 수 있습니다.",
+          "열쇠를 모두 같은 서버에 보관하면 한 번의 사고로 보호자가 함께 열쇠를 잃을 수 있다.",
       },
       {
         id: "aa-release-gate",
         sectionId: "limits",
-        intuition: "응답이 끊겨도 요청 결과와 비용을 조회한 뒤 판단합니다.",
+        intuition: "응답이 끊겨도 원래 요청의 결과와 비용을 조회한 뒤 판단한다.",
         workedExample:
-          "7번 요청의 hash·대납 ID·이벤트·예치금 변화를 맞춰 중복 대납을 막습니다.",
+          "7번 요청의 해시와 대납 ID, 이벤트와 예치금 변화를 맞춰 보며 중복 대납을 막는다.",
         boundary:
-          "성공 사례의 속도만으로 잘못된 체인·만료·업그레이드 권한을 검증하지 않습니다.",
+          "성공 사례의 속도만 보면 체인이 틀렸거나 권한이 만료된 경우와 업그레이드 권한을 점검할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 boundary",
-        relation: "Account request와 validation owner를 나눕니다.",
+        relation: "요청을 보낸 사람과 권한을 검증할 주체를 나눈다.",
         concepts: ["aa-programmable-validation-boundary"],
       },
       {
         label: "02 identify",
-        relation: "ERC-4337 request identity와 admission을 고정합니다.",
+        relation: "ERC-4337에서 같은 요청을 식별하는 기준과 접수 조건을 정한다.",
         concepts: [
           "erc4337-useroperation-identity",
           "erc4337-bundler-validation-lifecycle",
@@ -121908,12 +121908,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 settle",
-        relation: "Gas payer와 actual outcome을 정산합니다.",
+        relation: "누가 가스 요금을 내는지 정하고 실제 처리 결과에 맞춰 정산한다.",
         concepts: ["erc4337-gas-payer-settlement"],
       },
       {
         label: "04 extend",
-        relation: "Delegation·session·recovery policy를 적용합니다.",
+        relation: "코드 위임과 임시 열쇠, 복구 정책을 적용한다.",
         concepts: [
           "eip7702-delegation-authorization",
           "aa-capability-policy",
@@ -121922,7 +121922,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "05 release",
-        relation: "Failure parity 뒤 성능을 비교합니다.",
+        relation: "실패 상황의 처리 결과가 같은지 확인한 뒤 성능을 비교한다.",
         concepts: ["aa-release-gate"],
       },
     ],
@@ -121930,13 +121930,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Alice 송금의 계정·전달자·공통 창구·대납자 역할을 구분하세요.",
+          "Alice가 보낼 때 계정과 전달자, 처리 계약과 대납자는 각각 무엇을 할까?",
         answerChecklist: [
-          "Smart account는 규칙과 자산을 관리",
-          "Bundler는 바깥 거래를 제출",
-          "EntryPoint는 공통 처리를 담당",
-          "Paymaster는 비용을 대납",
-          "USDC와 ETH는 별도 장부",
+          "스마트 계정이 규칙과 자산을 관리한다",
+          "전달자가 바깥 거래를 제출한다",
+          "EntryPoint가 공통 처리를 맡는다",
+          "대납자가 비용을 대신 낸다",
+          "USDC와 ETH를 별도 장부에서 센다",
         ],
         sectionId: "names",
         requiredConcepts: ["aa-programmable-validation-boundary"],
@@ -121944,10 +121944,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "40개를 보내는 7번 요청의 서명이 묶어야 할 내용을 설명하세요.",
+          "40개를 보내는 7번 요청에 서명할 때 어떤 정보를 함께 넣을까?",
         answerChecklist: [
           "계정 주소",
-          "nonce 7",
+          "요청 순번인 nonce 7",
           "Bob에게 40개를 보내는 호출",
           "비용 조건",
           "체인 ID",
@@ -121958,15 +121958,15 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "접수부터 송금과 정산까지 7번 요청을 추적하세요.",
+        question: "7번 요청을 접수한 뒤 어떤 순서로 송금하고 정산할까?",
         answerChecklist: [
           "모의 검증",
-          "대기 목록",
+          "대기 목록에 등록",
           "제출 직전 재검증",
-          "handleOps",
-          "계정·nonce·대납 검증",
-          "USDC 잔액 160과 40",
-          "실제 비용과 성공 결과",
+          "handleOps 호출",
+          "계정과 nonce, 대납 조건 확인",
+          "두 USDC 잔액은 160개와 40개",
+          "실제 청구액과 성공 여부 확인",
         ],
         sectionId: "erc4337",
         requiredConcepts: ["erc4337-bundler-validation-lifecycle"],
@@ -121974,42 +121974,42 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "대납의 다섯 gas 항 20k·40k·20k·20k·50k와 20 Gwei의 예약액을 계산하세요.",
+          "가스 다섯 항이 20k·40k·20k·20k·50k이고 가스당 최대 가격이 20 Gwei라면 대납할 금액을 얼마나 확보할까?",
         answerChecklist: [
-          "150,000 gas",
-          "0.003 ETH 예약",
-          "실제 비용은 0.001이라는 가정",
-          "0.002 환급",
-          "최종 예치금 0.009",
-          "다른 토큰으로 받는 사용료와 별도",
+          "가스 합계 150,000 gas",
+          "0.003 ETH 확보",
+          "실제 청구액은 0.001 ETH로 가정",
+          "0.002 ETH 환급",
+          "최종 예치금은 0.009 ETH",
+          "다른 토큰으로 받는 서비스 요금과 구분",
         ],
         sectionId: "prefund",
         requiredConcepts: ["erc4337-gas-payer-settlement"],
       },
       {
         level: "basic",
-        question: "EIP-7702 위임 표시와 송금 실패의 관계를 설명하세요.",
+        question: "EIP-7702에서 코드를 연결한 뒤 송금에 실패하면 위임 표시는 어떻게 될까?",
         answerChecklist: [
-          "0xef0100 || address",
-          "지속되는 위임",
-          "실행 실패로 위임이 자동 복구되지 않음",
-          "원래 owner의 권한이 남음",
-          "EIP-7701은 Withdrawn이며 EIP-8141이 후속",
+          "위임 표시 0xef0100 || address",
+          "위임이 계속 유지된다",
+          "실행 실패로 위임이 자동 취소되지 않는다",
+          "원래 소유자의 권한도 남는다",
+          "EIP-7701은 철회됐고 후속 제안은 EIP-8141이다",
         ],
         sectionId: "native-aa",
         requiredConcepts: ["eip7702-delegation-authorization"],
       },
       {
         level: "basic",
-        question: "임시 열쇠의 40개 전송과 추가 70개 요청을 판정하세요.",
+        question: "임시 열쇠로 40개를 보낸 뒤 70개를 더 보낼 수 있을까?",
         answerChecklist: [
           "USDC 계약",
-          "transfer 동작",
-          "수신자 Bob",
-          "ETH value 0",
-          "30분 만료",
+          "전송 동작인 transfer",
+          "수신자는 Bob",
+          "보낼 ETH 값은 0",
+          "30분이 지나면 만료",
           "40+70=110이므로 거절",
-          "원본 SimpleAccount에 자동 제공되는 정책이 아님",
+          "원본 SimpleAccount에는 별도로 구현해야 하는 정책",
         ],
         sectionId: "source",
         requiredConcepts: ["aa-capability-policy"],
@@ -122017,13 +122017,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 모의 검증 후 다른 요청이 80개를 사용했다면 40개 송금을 어떻게 처리하나요?",
+          "처음 모의 검증한 뒤 다른 요청이 80개를 먼저 썼다면 40개 송금을 허용할까?",
         answerChecklist: [
-          "남은 한도 20",
-          "40은 한도를 초과",
-          "제출 전 재검증",
-          "실행 시 누적 상태 확인",
-          "ERC-7562는 검증 단계의 규칙",
+          "남은 한도는 20개",
+          "40개는 한도를 초과한다",
+          "제출 전에 다시 검증한다",
+          "실행할 때 누적 사용량을 확인한다",
+          "ERC-7562는 검증 단계의 규칙이다",
         ],
         sectionId: "erc4337",
         requiredConcepts: [
@@ -122034,13 +122034,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "제출 응답이 끊기고 대납 예산이 거의 소진됐다면 어떤 정보로 정산하나요?",
+          "제출한 뒤 응답이 끊겼고 대납 예산이 거의 바닥났다면 어떤 정보로 정산할까?",
         answerChecklist: [
-          "새 요청을 성급하게 만들지 않음",
-          "UserOperation hash",
+          "새 요청을 서둘러 만들지 않는다",
+          "UserOperation 해시",
           "대납 식별자",
-          "이벤트와 결과 조회",
-          "결과를 모르는 상태를 유지",
+          "이벤트와 처리 결과 조회",
+          "확인 전까지 결과 미상으로 유지",
           "예치금 변화",
           "실제 청구액",
         ],
@@ -122050,15 +122050,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "보호자 3명 중 2명 복구와 복구 후 남은 60개 권한을 설명하세요.",
+          "보호자 3명 중 2명이 승인하면 어떻게 복구할까? 남은 60개를 보낼 권한은 어떻게 할까?",
         answerChecklist: [
-          "AB·AC·BC",
-          "3×2÷2=3",
-          "대기 시간과 취소",
-          "owner 분실과 공격자의 취소 악용을 함께 검토",
-          "키를 같은 곳에 보관하는 위험",
-          "임시 열쇠·모듈·승인 정리",
-          "보호자 교체 권한",
+          "승인 조합은 AB·AC·BC",
+          "3×2÷2=3가지",
+          "대기 시간과 취소 규칙",
+          "소유자의 열쇠 분실과 취소 권한 악용에 함께 대비",
+          "한곳에 열쇠를 모아 두는 위험",
+          "임시 열쇠와 모듈, 기존 승인 정리",
+          "보호자를 교체할 권한",
         ],
         sectionId: "recovery",
         requiredConcepts: ["aa-recovery-governance"],
@@ -122066,15 +122066,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "계정 업데이트 전에 실패 사례와 호출 권한을 어떻게 비교하나요?",
+          "계정을 업데이트하기 전에 실패했을 때의 처리와 호출 권한을 어떻게 비교할까?",
         answerChecklist: [
-          "같은 7번 요청 사용",
-          "잘못된 체인·재사용·만료",
-          "다른 수신자·한도 초과",
-          "대납금 부족·응답 중단",
+          "같은 7번 요청으로 비교",
+          "잘못된 체인과 요청 재사용, 만료",
+          "다른 수신자와 한도 초과",
+          "대납금 부족과 응답 중단",
           "코드 위임과 업그레이드 권한",
           "저장소 배치",
-          "성공 속도만으로 판정하지 않음",
+          "성공했을 때의 속도만으로 판단하지 않는다",
         ],
         sectionId: "limits",
         requiredConcepts: ["aa-release-gate", "aa-capability-policy"],
@@ -122085,57 +122085,57 @@ export const ARTICLE_LEARNING: Readonly<
         title: "ERC-4337 · Account Abstraction Using Alt Mempool",
         href: "https://eips.ethereum.org/EIPS/eip-4337",
         problem:
-          "Consensus 변경 없이 contract account validation·gas abstraction 제공",
+          "합의 규칙을 바꾸지 않고 계약 계정에서 요청을 검증하고 비용 부담자를 정할 수 있다.",
         contribution: "UserOperation·Bundler·EntryPoint·Paymaster contract",
-        assumptions: "Target EntryPoint version·chain·mempool profile 고정",
+        assumptions: "적용할 EntryPoint 버전과 체인, 공개 대기 목록의 검증 조건을 먼저 정한다.",
         evidenceScope: "ERC-4337 protocol lifecycle",
-        notClaim: "Wallet 보안·고정 gas·inclusion을 보장하지 않음",
+        notClaim: "지갑의 안전이나 고정된 가스 사용량, 블록 포함까지 보장하지는 않는다.",
         sectionId: "paper-erc4337-spec",
       },
       {
         title: "ERC-7562 · Validation Scope Rules",
         href: "https://eips.ethereum.org/EIPS/eip-7562",
-        problem: "Mutable validation이 만드는 mass invalidation과 mempool DoS",
+        problem: "검증에서 참조한 상태가 바뀌어 많은 요청이 무효가 되고 대기 목록이 마비될 위험을 다룬다.",
         contribution:
           "Opcode·storage·entity·reputation·second validation rules",
-        assumptions: "Declared mempool profile·bundler policy 고정",
+        assumptions: "적용하는 대기 목록 규칙과 전달자의 수용 정책을 명시한다.",
         evidenceScope: "Off-chain admission safety",
-        notClaim: "Execution 전체 sandbox·malicious code 교정을 보장하지 않음",
+        notClaim: "실행 과정 전체를 격리하거나 잘못된 계정 코드를 고쳐 주는 규칙은 아니다.",
         sectionId: "paper-erc7562-validation",
       },
       {
         title: "EIP-7702 · Set Code for EOAs",
         href: "https://eips.ethereum.org/EIPS/eip-7702",
-        problem: "기존 EOA 주소에 programmable functionality 부여",
-        contribution: "Type-4 authorization과 persistent delegation indicator",
-        assumptions: "Final spec·fork·delegate code 고정",
+        problem: "기존 외부 소유 계정의 주소에 프로그램을 연결할 수 있다.",
+        contribution: "type-4 거래의 승인 항목을 처리하면 코드 위임 표시가 남는다.",
+        assumptions: "최종 규격과 적용할 포크, 위임받을 코드를 명시한다.",
         evidenceScope: "Protocol delegation semantics",
         notClaim:
-          "Delegate contract 안전·완전한 key abstraction을 보장하지 않음",
+          "위임할 계약의 안전을 보장하거나 원래 키의 모든 권한을 대체하지는 않는다.",
         sectionId: "paper-eip7702-delegation",
       },
       {
         title: "EIP-7701 · Native Account Abstraction",
         href: "https://eips.ethereum.org/EIPS/eip-7701",
         problem:
-          "Validation/execution/paymaster phase의 protocol-level 설계 탐색",
-        contribution: "Role별 frame·gas proposal",
-        assumptions: "Withdrawn status를 함께 표시",
+          "검증과 실행, 대납을 프로토콜 거래에 넣는 설계를 살핀다.",
+        contribution: "역할별 실행 구간과 각 구간에 쓸 가스 한도를 제안했다.",
+        assumptions: "문서에 철회 상태(Withdrawn)를 함께 표시한다.",
         evidenceScope:
-          "Withdrawn proposal의 validation·execution·paymaster frame을 ERC-4337·EIP-7702와 비교하는 설계 범위",
-        notClaim: "Ethereum L1 배포·확정 roadmap·ERC-4337 대체를 뜻하지 않음",
+          "철회한 제안의 검증과 실행, 대납 구간을 ERC-4337과 EIP-7702의 설계와 비교한다.",
+        notClaim: "이더리움 L1 배포나 확정된 일정, ERC-4337 대체가 결정됐다는 뜻은 아니다.",
         sectionId: "paper-eip7701-native-status",
       },
       {
         title: "Account abstraction original contracts 1c6b669",
         href: "https://github.com/eth-infinitism/account-abstraction/tree/1c6b669d0eea734e09a87e095ba15e076151718a/contracts",
-        problem: "요청 검증·실행·대납 비용 정산을 연결합니다.",
-        contribution: "EntryPoint·BaseAccount·NonceManager의 원본 구현입니다.",
-        assumptions: "고정한 커밋을 읽으며 임시 열쇠 정책은 별도입니다.",
+        problem: "요청 검증에서 실행과 대납 비용 정산까지 코드로 연결한다.",
+        contribution: "EntryPoint와 BaseAccount, NonceManager의 원본 구현을 읽는다.",
+        assumptions: "고정한 커밋의 구현과 따로 만든 임시 열쇠 정책을 구분한다.",
         evidenceScope:
-          "40개를 보내는 7번 요청과 0.003 ETH 예약을 원문 코드에 대응합니다.",
+          "40개를 보내는 7번 요청과 0.003 ETH 확보가 원문 코드의 어디에 해당하는지 살핀다.",
         notClaim:
-          "임시 열쇠 계약을 배포하거나 실제 송금을 검증한 결과는 아닙니다.",
+          "임시 열쇠 계약을 배포하거나 실제로 송금해 확인한 결과는 없다.",
         sectionId: "source",
       },
     ],
@@ -170371,30 +170371,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/webcat-frontend-integrity": {
     entryLevel: true,
     entryNote:
-      "HTTPS·manifest·transparency log를 모른다고 가정하고 browser가 받은 app.js 한 파일부터 시작합니다.",
+      "브라우저가 받은 app.js 한 파일에서 시작한다. HTTPS와 배포 목록, 공개 로그의 뜻을 차례로 살핀다.",
     coreIdea:
-      "WEBCAT은 TLS가 남기는 first-party code gap을 2/3 합의 enrollment preload, developer-signed manifest·transparency proof와 browser-local enforcement로 닫되 현재 alpha 범위를 분리합니다.",
+      "WEBCAT은 검증자 2/3가 합의한 등록 목록과 개발자가 서명한 배포 목록, 공개 기록의 증명을 대조한다. 브라우저가 실행 전에 받은 파일을 확인해 TLS 연결만으로 알 수 없는 개발자 승인 여부를 판단한다. 자료의 범위는 알파 단계다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "web-frontend-delivered-code-gap",
-        role: "HTTPS와 developer-intended bytes를 구분합니다.",
+        role: "HTTPS 연결의 보호와 개발자가 승인한 파일의 일치를 구분한다.",
       },
       {
         id: "webcat-signed-manifest-bundle",
-        role: "승인 resource hashes와 실행 조건을 고정합니다.",
+        role: "개발자가 승인한 파일별 해시와 실행 조건을 확인한다.",
       },
       {
         id: "webcat-local-resource-enforcement",
-        role: "브라우저가 실행 전에 검사합니다.",
+        role: "브라우저가 파일을 실행하기 전에 검사한다.",
       },
       {
         id: "webcat-transparency-enrollment",
-        role: "Key 등록과 manifest 공개 이력을 연결합니다.",
+        role: "키 등록 정보와 배포 목록을 공개한 기록을 연결한다.",
       },
       {
         id: "webcat-release-boundary",
-        role: "Alpha maturity와 failure fixtures를 고정합니다.",
+        role: "알파 단계의 지원 범위와 실패를 확인할 예시를 정한다.",
       },
     ],
     conceptExplanations: [
@@ -170402,65 +170402,65 @@ export const ARTICLE_LEARNING: Readonly<
         id: "web-frontend-delivered-code-gap",
         sectionId: "overview",
         intuition:
-          "HTTPS는 채널을 지키지만 침해된 서버가 정상 TLS로 악성 JS를 보내는 것은 막지 못합니다.",
+          "HTTPS는 통신 경로를 보호한다. 서버가 바뀐 자바스크립트를 보내면 TLS 연결이 정상이더라도 그 파일 자체는 승인본과 다를 수 있다.",
         workedExample:
-          "정상 certificate로 받은 app.js의 한 byte가 승인 build와 다르면 TLS는 성공해도 frontend integrity는 실패합니다.",
-        boundary: "Code correctness와 developer honesty는 별도입니다.",
+          "정상 인증서로 받은 app.js가 승인본과 한 바이트 다르면 TLS 검사를 통과해도 파일의 무결성 검사에서 실패할 수 있다.",
+        boundary: "코드가 올바른지, 개발자가 정직한지는 별도로 판단한다.",
       },
       {
         id: "webcat-signed-manifest-bundle",
         sectionId: "signed-manifest",
         intuition:
-          "Path마다 실행해야 할 exact bytes를 developer signature에 묶습니다.",
+          "개발자는 파일 경로마다 승인한 바이트의 해시를 적은 배포 목록에 서명한다.",
         workedExample:
-          "/app.js hash, CSP, signer key와 manifest signature를 한 bundle로 고정합니다.",
+          "/app.js의 해시와 CSP, 서명자 키와 배포 목록의 서명을 한 묶음에서 확인한다.",
         boundary:
-          "Signed manifest와 reproducible build는 서로 다른 evidence입니다.",
+          "서명한 배포 목록과 같은 결과를 재현할 수 있는 빌드는 서로 다른 사실의 근거다.",
       },
       {
         id: "webcat-local-resource-enforcement",
         sectionId: "local-verification",
         intuition:
-          "Compromised server가 판정까지 위조하지 못하게 사용자 browser가 검사합니다.",
+          "사용자 브라우저가 직접 확인하므로 서버의 판정까지 신뢰할 필요가 없다.",
         workedExample:
-          "Enrollment preload, manifest signature·transparency proof, resource hash·CSP 세 증거 묶음 중 하나라도 틀리면 resource를 실행하지 않습니다.",
-        boundary: "SRI·CSP와 역할이 겹치지만 동일한 trust root는 아닙니다.",
+          "등록 목록과 배포 목록의 서명 및 공개 기록, 받은 파일 해시와 CSP 중 어느 한 묶음이라도 맞지 않으면 실행을 차단한다.",
+        boundary: "SRI나 CSP와 역할이 겹치는 부분이 있어도 각 검사가 신뢰하는 기준은 다르다.",
       },
       {
         id: "webcat-transparency-enrollment",
         sectionId: "enrollment",
         intuition:
-          "2/3가 서명한 preload가 domain의 enrollment hash를 고정하고, trust policy와 manifest 공개 증거를 연결합니다.",
+          "검증자 2/3가 서명한 등록 목록에 도메인별 등록 문서의 해시가 들어 있다. 등록한 신뢰 정책으로 배포 목록과 공개 기록을 확인한다.",
         workedExample:
-          "브라우저는 preload의 Merkle proof를 확인한 뒤 사이트가 준 enrollment.json의 hash와 signer policy를 대조합니다.",
+          "브라우저가 미리 받은 목록의 머클 증명을 확인하고 사이트가 준 enrollment.json의 해시와 서명자 정책을 대조한다.",
         boundary:
-          "Enrollment 합의와 log inclusion이 dependency audit나 availability를 보장하지 않습니다.",
+          "등록 합의와 공개 로그 기록만으로는 의존하는 코드의 감사 여부나 가용성을 확인할 수 없다.",
       },
       {
         id: "webcat-release-boundary",
         sectionId: "failure-boundary",
         intuition:
-          "현재 Firefox extension alpha와 장기 browser standard를 분리합니다.",
+          "공개한 Firefox 확장 알파와 장기적으로 논의할 브라우저 표준을 구별한다.",
         workedExample:
-          "Wrong signer·missing resource·CSP mismatch를 만나면 content 실행 전 error page로 차단합니다.",
+          "서명자가 다르거나 파일이 없거나 CSP가 일치하지 않으면 실행 전에 페이지를 차단하고 오류 화면을 표시한다.",
         boundary:
-          "Alpha를 production 완료나 모든 browser 지원으로 확대하지 않습니다.",
+          "알파 공개만으로 서비스에 적용할 준비가 끝났는지, 모든 브라우저에서 지원하는지 판단할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 gap",
-        relation: "전송과 승인 bytes를 구분합니다.",
+        relation: "전송 중 보호와 승인한 파일의 일치를 구별한다.",
         concepts: ["web-frontend-delivered-code-gap"],
       },
       {
         label: "01 manifest",
-        relation: "승인 resource를 고정합니다.",
+        relation: "개발자가 승인한 파일을 경로와 해시로 정한다.",
         concepts: ["webcat-signed-manifest-bundle"],
       },
       {
         label: "02 verify",
-        relation: "Local enforcement와 public evidence를 결합합니다.",
+        relation: "브라우저가 직접 검사한 결과와 공개 기록을 연결한다.",
         concepts: [
           "webcat-transparency-enrollment",
           "webcat-local-resource-enforcement",
@@ -170468,7 +170468,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 release",
-        relation: "Failure와 maturity를 검증합니다.",
+        relation: "검증 실패의 처리 결과와 공개 단계에서 확인한 한계를 살핀다.",
         concepts: ["webcat-release-boundary"],
       },
     ],
@@ -170476,85 +170476,85 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "HTTPS가 보장하는 것과 frontend code에서 남는 gap을 구분하세요.",
+          "HTTPS가 보호하는 것은 무엇이며, 받은 웹 코드에서 따로 살필 점은 무엇일까?",
         answerChecklist: [
-          "server channel",
-          "encryption",
-          "compromised first party",
-          "developer-intended bytes",
+          "서버와 사용자 사이의 통신 경로",
+          "전송 중 내용을 암호화한다",
+          "사이트 서버 자체에 문제가 생길 수 있다",
+          "개발자가 승인한 파일인지 따로 대조한다",
         ],
         requiredConcepts: ["web-frontend-delivered-code-gap"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "Signed manifest에 들어갈 항목을 쓰세요.",
+        question: "개발자가 서명하는 배포 목록에는 어떤 정보가 들어갈까?",
         answerChecklist: [
-          "path",
-          "resource hash",
-          "CSP",
-          "signer",
-          "signature",
+          "파일 경로",
+          "파일 해시",
+          "콘텐츠 보안 정책(CSP)",
+          "서명자",
+          "서명",
         ],
         requiredConcepts: ["webcat-signed-manifest-bundle"],
         sectionId: "signed-manifest",
       },
       {
         level: "basic",
-        question: "Reproducible build와 verifiable deployment를 구분하세요.",
+        question: "빌드를 똑같이 재현하는 일과 실제로 받은 배포물을 검증하는 일은 어떻게 다를까?",
         answerChecklist: [
-          "same source",
-          "same bytes",
-          "actual delivery",
-          "different evidence",
+          "같은 소스에서 출발",
+          "같은 바이트를 재현",
+          "사용자가 실제로 받은 파일 확인",
+          "두 검사에 필요한 근거가 다르다",
         ],
         requiredConcepts: ["webcat-signed-manifest-bundle"],
         sectionId: "signed-manifest",
       },
       {
         level: "basic",
-        question: "Resource 실행 조건의 세 증거 묶음을 설명하세요.",
+        question: "파일을 실행하기 전에 확인하는 세 묶음의 근거는 무엇일까?",
         answerChecklist: [
-          "enrollment preload",
-          "manifest signature and transparency proof",
-          "resource hash and CSP",
-          "all true",
+          "미리 받은 등록 목록",
+          "배포 목록의 서명과 공개 기록의 증명",
+          "파일 해시와 CSP",
+          "세 조건이 모두 맞아야 실행",
         ],
         requiredConcepts: ["webcat-local-resource-enforcement"],
         sectionId: "signed-manifest",
       },
       {
         level: "basic",
-        question: "SRI·CSP·WEBCAT 역할을 한 줄씩 구분하세요.",
+        question: "SRI와 CSP, WEBCAT은 각각 어떤 역할을 맡을까?",
         answerChecklist: [
-          "resource hash",
-          "execution origin policy",
-          "developer key",
-          "local enforcement",
+          "SRI는 파일 해시를 비교한다",
+          "CSP는 허용한 출처와 실행 정책을 적용한다",
+          "WEBCAT은 등록된 개발자 키를 확인한다",
+          "브라우저가 실행 전에 판정한다",
         ],
         requiredConcepts: ["webcat-local-resource-enforcement"],
         sectionId: "local-verification",
       },
       {
         level: "basic",
-        question: "Enrollment preload가 필요한 이유를 설명하세요.",
+        question: "브라우저가 사이트 등록 목록을 미리 받아 두는 이유는 무엇일까?",
         answerChecklist: [
-          "2/3 signatures",
-          "canonical state",
-          "domain enrollment hash",
-          "Merkle proof",
+          "검증자 2/3의 서명",
+          "합의로 확정한 등록 상태",
+          "도메인별 등록 문서 해시",
+          "머클 증명",
         ],
         requiredConcepts: ["webcat-transparency-enrollment"],
         sectionId: "enrollment",
       },
       {
         level: "advanced",
-        question: "Compromised CDN이 악성 app.js를 보내는 trace를 방어하세요.",
+        question: "CDN에서 받은 app.js가 개발자의 승인본과 다를 때 브라우저는 어떻게 대응해야 할까?",
         answerChecklist: [
-          "TLS success",
-          "hash mismatch",
-          "local block",
-          "no execution",
+          "TLS 연결 성공",
+          "파일 해시 불일치",
+          "브라우저가 페이지 차단",
+          "코드를 실행하지 않는다",
         ],
         requiredConcepts: [
           "web-frontend-delivered-code-gap",
@@ -170565,13 +170565,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Manifest와 build provenance를 함께 쓰는 release receipt를 설계하세요.",
+          "빌드의 출처와 배포 목록을 함께 남기려면 어떤 기록이 필요할까?",
         answerChecklist: [
-          "source/toolchain",
-          "reproducible bytes",
-          "manifest signature",
-          "log checkpoint",
-          "delivery hash",
+          "소스와 빌드 도구의 출처",
+          "빌드로 재현한 바이트",
+          "배포 목록의 서명",
+          "공개 로그의 체크포인트",
+          "실제로 받은 파일의 해시",
         ],
         requiredConcepts: [
           "webcat-signed-manifest-bundle",
@@ -170581,26 +170581,26 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "WEBCAT이 막지 못하는 공격을 세 개 쓰세요.",
+        question: "WEBCAT으로 확인할 수 없는 문제를 세 가지만 든다면 무엇일까?",
         answerChecklist: [
-          "malicious developer",
-          "approved vulnerable code",
-          "WEBCAT supply chain",
-          "availability",
+          "개발자의 악의적인 동작",
+          "승인을 받은 코드 자체의 결함",
+          "WEBCAT 자체 공급망",
+          "서비스 가용성",
         ],
         requiredConcepts: ["webcat-release-boundary"],
         sectionId: "failure-boundary",
       },
       {
         level: "advanced",
-        question: "Alpha verifier failure matrix를 작성하세요.",
+        question: "알파 단계 검증기에서 정상 응답과 불일치 사례를 어떤 항목으로 비교할까?",
         answerChecklist: [
-          "known good",
-          "byte mutation",
-          "wrong signer",
-          "missing resource",
-          "CSP mismatch",
-          "Firefox alpha",
+          "정상 승인본",
+          "한 바이트가 다른 파일",
+          "등록한 서명자와 불일치",
+          "파일 누락",
+          "CSP 불일치",
+          "Firefox 확장 알파의 범위",
         ],
         requiredConcepts: ["webcat-release-boundary"],
         sectionId: "failure-boundary",
@@ -170611,37 +170611,37 @@ export const ARTICLE_LEARNING: Readonly<
         title: "WEBCAT concepts",
         href: "https://docs.webcat.tech/concepts.html",
         problem:
-          "First-party frontend code의 developer approval을 local에서 검증",
+          "사이트가 직접 보낸 코드에 개발자가 동의했는지 사용자 브라우저가 확인한다.",
         contribution:
           "Enrollment preload·manifest·bundle·transparency·extension verification architecture",
         assumptions:
-          "2026-10-29에 확인한 current WEBCAT schema와 trust roots 사용",
-        evidenceScope: "문서의 component와 검증 flow",
-        notClaim: "Code correctness·all-browser support 보장 아님",
+          "2026-10-29에 확인한 WEBCAT 자료 형식과 신뢰 기준을 사용한다.",
+        evidenceScope: "공식 문서에서 설명한 구성 요소와 실행 전 검증 절차를 살핀다.",
+        notClaim: "코드가 올바르거나 모든 브라우저에서 지원한다는 보장은 없다.",
         sectionId: "paper-webcat-concepts",
       },
       {
         title: "WEBCAT threat model",
         href: "https://docs.webcat.tech/threat-model.html",
         problem:
-          "침해된 server·domain·validator 조건에서 예방할 공격과 탐지만 가능한 공격, 명시적으로 범위 밖인 공격을 구분해야 합니다.",
+          "서버와 도메인, 검증자에 문제가 있을 때 예방할 수 있는 문제와 나중에 발견할 수 있는 문제, 검증 범위 밖의 문제를 나눈다.",
         contribution:
-          "Server·domain·validator·log 가정과 application·WEBCAT supply-chain 경계",
-        assumptions: "프로젝트가 문서화한 current alpha threat model",
+          "서버와 도메인, 검증자와 공개 로그에 관한 가정 및 앱과 WEBCAT 공급망의 범위를 명시한다.",
+        assumptions: "프로젝트가 알파 단계에서 문서로 공개한 위협 모델을 따른다.",
         evidenceScope: "Project-declared goals and assumptions",
-        notClaim: "독립 보안 audit나 가용성 보장 아님",
+        notClaim: "독립 감사 결과나 서비스의 가용성을 보장하는 자료로 볼 수는 없다.",
         sectionId: "paper-webcat-threat",
       },
       {
         title: "SecureDrop WEBCAT alpha",
         href: "https://securedrop.org/news/webcat-alpha/",
-        problem: "실사용 가능한 실행 전 enforcement 필요",
-        contribution: "2026-03-03 Firefox extension alpha 공개",
-        assumptions: "Alpha maturity와 당시 범위",
+        problem: "사용자 브라우저에 파일 실행 전에 검증 결과를 적용할 기능이 필요하다.",
+        contribution: "2026-03-03에 Firefox 확장 알파와 검증 실패 시 페이지를 차단하는 동작을 공개했다.",
+        assumptions: "공개 당시 알파 단계의 지원 범위와 시험 조건을 따른다.",
         evidenceScope:
-          "2026년 공개 시점의 Firefox extension, 실행 전 차단 동작과 명시된 시험 범위에 한정합니다.",
+          "2026년 공개 당시의 Firefox 확장과 실행 전 차단 동작, 명시한 시험 범위에 한정한다.",
         notClaim:
-          "Browser 표준 채택, production 완성, 모든 dApp·resource·공격에 대한 보편적 보호를 주장하지 않습니다.",
+          "브라우저 표준 채택이나 운영 준비 완료, 모든 탈중앙 앱과 파일에 대한 보편적 보호를 뜻하지 않는다.",
         sectionId: "paper-webcat-alpha",
       },
     ],

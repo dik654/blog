@@ -13753,7 +13753,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Programmable account validation boundary",
     definition:
-      "Protocol에 고정된 signer·nonce 판정 대신 smart-account code가 signer·capability·recovery를 검증하되 admission·gas·execution authority와 결과를 분리하는 Account Abstraction의 핵심 경계입니다.",
+      "스마트 계정은 프로토콜의 고정된 서명자와 순번 규칙을 넘어 누가 서명하고 어떤 권한을 쓰며 어떻게 복구할지 코드로 정한다. 요청 접수, 비용 부담, 실행 권한과 결과는 따로 확인한다.",
     canonicalHref: "/cs/blockchain/aa-fundamentals#names",
   },
   "erc4337-useroperation-identity": {
@@ -13762,7 +13762,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "ERC-4337 UserOperation identity",
     definition:
-      "Sender·nonce·call·gas·paymaster data를 chain ID와 EntryPoint version/domain에 결속해 replay와 다른 deployment의 요청 혼동을 막는 operation identity입니다.",
+      "보낸 계정과 nonce, 호출, 가스, 대납 자료를 체인 ID와 EntryPoint의 주소 및 버전에 연결한다. 같은 요청을 다시 쓰거나 다른 배포본의 요청과 혼동하는 일을 막는다.",
     canonicalHref: "/cs/blockchain/aa-fundamentals#erc4337",
   },
   "erc4337-bundler-validation-lifecycle": {
@@ -13771,7 +13771,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "ERC-4337 bundler validation lifecycle",
     definition:
-      "UserOperation을 admission 전에 simulation하고 bundle 직전 mutable state에서 다시 검증한 뒤 EntryPoint transaction으로 제출해 validation reject·execution revert·inclusion을 구분하는 흐름입니다.",
+      "접수 전 UserOperation을 모의 실행하고 묶기 직전에 바뀐 상태로 다시 검사한다. EntryPoint를 호출한 뒤에는 검증 거절과 실행 취소, 블록 포함을 구분한다.",
     canonicalHref: "/cs/blockchain/aa-fundamentals#erc4337",
   },
   "erc4337-gas-payer-settlement": {
@@ -13780,7 +13780,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ERC-4337 gas payer settlement",
     definition:
-      "Account 또는 paymaster가 validation·execution·pre-verification 최대 비용을 prefund하고 실제 사용량·effective fee·postOp outcome으로 bundler와 정산하는 비용 장부입니다.",
+      "계정이나 대납자가 검증과 실행, 사전 처리 비용을 미리 확보한다. 실제 가스 사용량과 적용 단가, 대납자의 후처리(postOp) 결과를 반영해 전달자와 정산한다.",
     canonicalHref: "/cs/blockchain/aa-fundamentals#prefund",
   },
   "eip7702-delegation-authorization": {
@@ -13789,7 +13789,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-7702 delegation authorization",
     definition:
-      "EOA가 chain_id·위임할 코드 주소·nonce에 서명해 지속되는 코드 연결을 설정하는 EIP-7702의 승인입니다. chain_id=0은 여러 체인에서 허용하는 예외이며 실제 호출은 EOA의 저장소와 잔액 문맥에서 실행됩니다. 이후 송금 실패가 처리된 연결을 자동 취소하지는 않습니다.",
+      "EIP-7702에서 외부 소유 계정은 chain_id와 위임할 코드 주소, nonce에 서명해 코드를 연결한다. chain_id=0은 여러 체인에 적용하는 예외다. 호출은 계정의 저장소와 잔액을 기준으로 실행한다. 이후 송금이 실패해도 이미 처리한 연결은 유지된다.",
     canonicalHref: "/cs/blockchain/aa-fundamentals#native-aa",
   },
   "aa-capability-policy": {
@@ -13798,7 +13798,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Smart-account capability policy",
     definition:
-      "Session signer에게 target·function selector·value·expiry·nonce domain·budget을 명시해 편의 기능을 최소 권한의 실행 가능한 authorization으로 바꾸는 정책입니다.",
+      "임시 열쇠로 호출할 계약과 함수 식별자, 보낼 ETH와 만료 시각, nonce 범위와 누적 한도를 명시하고 실행할 때 확인한다.",
     canonicalHref: "/cs/blockchain/aa-fundamentals#source",
   },
   "aa-recovery-governance": {
@@ -13807,7 +13807,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Smart-account recovery governance",
     definition:
-      "Guardian threshold·timelock·기존 owner veto·key/module rotation을 함께 정의해 lost key와 malicious recovery를 구분하는 계정 복구 절차입니다.",
+      "보호자 승인 수와 대기 시간, 원래 소유자의 취소 권한, 열쇠와 모듈 교체 절차를 함께 정한다. 열쇠를 잃어버린 경우와 부당한 복구 요청을 구분한다.",
     canonicalHref: "/cs/blockchain/aa-fundamentals#recovery",
   },
   "aa-release-gate": {
@@ -13816,7 +13816,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Account Abstraction release gate",
     definition:
-      "Wrong chain·replay·mutable-state invalidation·session overreach·paymaster budget·timeout·recovery conflict·delegate upgrade를 재생해 authorization과 settlement parity 뒤 gas·latency를 비교하는 채택 절차입니다.",
+      "기준과 후보에서 체인 오류와 요청 재사용, 상태 변경과 권한 초과, 대납 예산 부족과 응답 중단, 복구 충돌과 위임 코드 변경을 비교한다. 권한과 정산 결과가 같을 때 가스 사용량과 처리 시간을 비교한다.",
     canonicalHref: "/cs/blockchain/aa-fundamentals#limits",
   },
   "isms-scope-dependency-boundary": {
@@ -21568,7 +21568,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "HTTPS · delivered frontend code gap",
     definition:
-      "TLS가 server channel을 인증해도 compromised first party가 보낸 JS·Wasm이 developer-approved build인지 증명하지 못하는 frontend delivery 경계입니다.",
+      "TLS로 서버와의 통신을 확인해도 그 서버에서 받은 자바스크립트나 웹어셈블리(Wasm)가 개발자의 승인본인지 알려면 추가 검사가 필요하다.",
     canonicalHref: "/cs/blockchain/webcat-frontend-integrity#overview",
   },
   "webcat-signed-manifest-bundle": {
@@ -21577,7 +21577,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "WEBCAT signed manifest bundle",
     definition:
-      "Developer identity·path별 resource hash·CSP·signature를 묶어 승인된 frontend bytes와 실행 조건을 고정하는 artifact입니다.",
+      "개발자 식별 정보와 경로별 파일 해시, CSP와 서명을 함께 확인해 승인한 파일과 실행 조건을 구별할 수 있다.",
     canonicalHref: "/cs/blockchain/webcat-frontend-integrity#signed-manifest",
   },
   "webcat-local-resource-enforcement": {
@@ -21586,7 +21586,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "WEBCAT local resource enforcement",
     definition:
-      "Browser 측에서 delivered resource hash·manifest signature·enrollment·log inclusion을 실행 전에 검사하고 mismatch를 차단하는 방법입니다.",
+      "브라우저가 받은 파일의 해시와 배포 목록의 서명, 등록 정보와 공개 로그 기록을 실행 전에 검사한다. 일치하지 않으면 페이지를 차단한다.",
     canonicalHref:
       "/cs/blockchain/webcat-frontend-integrity#local-verification",
   },
@@ -21596,7 +21596,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "WEBCAT enrollment preload · transparency",
     definition:
-      "Validator 2/3가 서명한 canonical enrollment snapshot과 Merkle proof를 browser 기준점으로 삼고, domain의 trust policy를 manifest signature·transparency proof에 연결하는 경계입니다.",
+      "검증자 2/3가 서명한 등록 상태와 머클 증명을 기준으로 도메인의 신뢰 정책을 확인한다. 그 정책에 맞춰 배포 목록의 서명과 공개 기록을 대조한다.",
     canonicalHref: "/cs/blockchain/webcat-frontend-integrity#enrollment",
   },
   "webcat-release-boundary": {
@@ -21605,7 +21605,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "WEBCAT alpha failure boundary",
     definition:
-      "Known-good·byte mutation·missing resource·wrong signer·CSP mismatch와 current Firefox-extension alpha 범위를 구분해 실행 전 차단과 남는 실패를 판단하는 기준입니다.",
+      "정상 파일과 한 바이트가 다른 경우, 파일 누락, 서명자 오류, CSP 불일치에 대한 실행 전 차단 여부를 구분한다. Firefox 확장 알파에서 확인할 수 있는 범위만 판단한다.",
     canonicalHref: "/cs/blockchain/webcat-frontend-integrity#failure-boundary",
   },
   "binary-tower-field-representation": {
@@ -52554,83 +52554,83 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "erc4337-useroperation-identity",
     relation: "extends",
     reason:
-      "Programmable validation을 ERC-4337의 replay-safe request identity로 구체화합니다.",
+      "ERC-4337은 계정이 검증할 요청을 식별하고 같은 승인을 다시 쓰지 못하게 한다.",
   },
   {
     from: "erc4337-useroperation-identity",
     to: "erc4337-bundler-validation-lifecycle",
     relation: "prerequisite",
     reason:
-      "같은 operation을 admission과 pre-bundle simulation에서 안정적으로 추적합니다.",
+      "접수 때와 제출 직전의 모의 검증에서 같은 요청을 추적한다.",
   },
   {
     from: "erc4337-useroperation-identity",
     to: "erc4337-gas-payer-settlement",
     relation: "prerequisite",
     reason:
-      "Prefund·actual charge·event가 동일한 operation identity에 귀속됩니다.",
+      "같은 요청에 대한 사전 확보액과 실제 청구액, 처리 이벤트를 맞춰 본다.",
   },
   {
     from: "eip1559-fee-cap-eligibility",
     to: "erc4337-gas-payer-settlement",
     relation: "prerequisite",
     reason:
-      "UserOperation fee cap도 active base fee와 priority fee 경계를 사용합니다.",
+      "UserOperation의 수수료 상한을 판단할 때도 적용 중인 기본 요금과 우선 수수료를 함께 본다.",
   },
   {
     from: "aa-programmable-validation-boundary",
     to: "eip7702-delegation-authorization",
     relation: "extends",
     reason:
-      "기존 EOA 주소가 audited code로 validation·execution 기능을 얻는 별도 protocol 경로입니다.",
+      "기존 외부 소유 계정 주소에 점검한 코드를 연결해 검증과 실행 기능을 갖추는 별도 절차다.",
   },
   {
     from: "aa-programmable-validation-boundary",
     to: "aa-capability-policy",
     relation: "produces",
     reason:
-      "Programmable validation으로 session key의 target·expiry·budget을 실행 시점에 강제합니다.",
+      "계정이 실행할 때 임시 열쇠로 호출할 수 있는 대상과 만료 시각, 사용 한도를 검사한다.",
   },
   {
     from: "aa-programmable-validation-boundary",
     to: "aa-recovery-governance",
     relation: "produces",
     reason:
-      "고정 private-key model을 threshold·timelock·rotation recovery로 확장합니다.",
+      "정해진 개인 키로 승인하던 계정에 최소 승인 수, 대기 시간과 열쇠 교체를 적용해 복구한다.",
   },
   {
     from: "erc4337-bundler-validation-lifecycle",
     to: "aa-release-gate",
     relation: "evaluates",
     reason:
-      "Mutable-state invalidation·simulation·timeout 결과를 base/candidate에 재생합니다.",
+      "기준과 후보에 같은 상태 변경과 모의 검증, 응답 중단 상황을 적용해 결과를 비교한다.",
   },
   {
     from: "erc4337-gas-payer-settlement",
     to: "aa-release-gate",
     relation: "evaluates",
     reason:
-      "Prefund·budget exhaustion·postOp·unknown settlement parity를 검사합니다.",
+      "비용 확보와 예산 소진, 대납자의 후처리와 정산 여부를 모르는 경우까지 결과를 대조한다.",
   },
   {
     from: "eip7702-delegation-authorization",
     to: "aa-release-gate",
     relation: "evaluates",
-    reason: "Wrong chain·nonce·delegate upgrade와 revoke 경계를 검사합니다.",
+    reason: "잘못된 체인과 nonce, 위임 코드 변경과 위임 철회 조건을 확인한다.",
   },
   {
     from: "aa-capability-policy",
     to: "aa-release-gate",
     relation: "evaluates",
     reason:
-      "Expired·disallowed selector·over-budget session 요청을 fail closed하는지 확인합니다.",
+      "만료된 열쇠나 허용하지 않은 함수, 한도를 넘는 수량으로 요청하면 거절하는지 확인한다.",
   },
   {
     from: "aa-recovery-governance",
     to: "aa-release-gate",
     relation: "evaluates",
     reason:
-      "Guardian conflict·delay·veto·rotation 이후 권한 상태를 검증합니다.",
+      "보호자가 서로 다른 결정을 내리거나 대기와 취소, 열쇠 교체를 거친 뒤 어떤 권한이 남는지 살핀다.",
   },
   {
     from: "bit-byte",
@@ -77297,42 +77297,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "web-frontend-delivered-code-gap",
     relation: "prerequisite",
     reason:
-      "Frontend integrity는 UI 의미가 아니라 전달된 executable bytes의 exact identity를 비교합니다.",
+      "화면의 의미와 별개로 실행할 파일이 승인본과 바이트 단위로 일치하는지 확인한다.",
   },
   {
     from: "web-frontend-delivered-code-gap",
     to: "webcat-signed-manifest-bundle",
     relation: "produces",
     reason:
-      "TLS가 남긴 developer-intent gap을 path별 signed hash bundle로 고정합니다.",
+      "TLS 연결로 확인할 수 없는 개발자 승인은 서명한 배포 목록의 경로별 해시로 대조한다.",
   },
   {
     from: "webcat-signed-manifest-bundle",
     to: "webcat-local-resource-enforcement",
     relation: "prerequisite",
     reason:
-      "Browser verifier가 실제 resource를 비교할 승인 bytes와 signer 기준을 제공합니다.",
+      "브라우저는 배포 목록에서 파일을 비교할 해시와 승인한 서명자를 찾는다.",
   },
   {
     from: "webcat-transparency-enrollment",
     to: "webcat-local-resource-enforcement",
     relation: "prerequisite",
     reason:
-      "Registered key와 public log inclusion이 targeted manifest equivocation 검사의 근거입니다.",
+      "등록한 키와 공개 로그 기록으로 사용자마다 다른 배포 목록이 제시됐는지 대조할 수 있다.",
   },
   {
     from: "webcat-local-resource-enforcement",
     to: "webcat-release-boundary",
     relation: "evaluates",
     reason:
-      "Mutation·missing resource·wrong signer를 실행 전에 차단하는지 release에서 검사합니다.",
+      "배포할 때 파일 불일치나 누락, 다른 서명자가 확인되면 실행 전에 차단하는지 살핀다.",
   },
   {
     from: "webcat-transparency-enrollment",
     to: "webcat-release-boundary",
     relation: "evaluates",
     reason:
-      "Unavailable·inconsistent log와 enrollment drift의 fail-closed behavior를 검사합니다.",
+      "로그가 없거나 기록이 서로 다르거나 등록 상태가 일치하지 않을 때 검증을 마치지 못한 파일을 실행하지 않는지 살핀다.",
   },
   {
     from: "extension-field-quotient",
@@ -86595,7 +86595,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "origin-exposure-closure",
     to: "web-frontend-delivered-code-gap",
     relation: "contrasts",
-    reason: "앞단을 신뢰하면 전달한 코드의 무결성을 확인할 때 다른 문제가 생긴다.",
+    reason: "화면의 값을 읽기 전에 브라우저가 받은 코드가 개발자가 승인한 배포물과 같은지 확인한다.",
   },
   {
     from: "interruption-time-decomposition",

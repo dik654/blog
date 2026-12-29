@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림 부분만 render로 받습니다. */
+/** 장면마다 바뀌는 그림은 render로 받는다. */
 export default function SceneShell({
   eyebrow,
   title,
@@ -42,7 +42,7 @@ export default function SceneShell({
         role="group"
         aria-label={ariaLabel}
         onKeyDown={scenes.onKeyDown}
-        className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
+        className="flex [overflow-wrap:anywhere] min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <StableSceneStack
           active={scenes.active}

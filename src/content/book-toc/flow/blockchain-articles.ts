@@ -623,4 +623,32 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "formal-simplification" },
     ],
   },
+  "aa-fundamentals": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "picture" },
+      { target: "need" },
+      { target: "names" },
+      { target: "erc4337" },
+      { target: "prefund" },
+      { target: "source" },
+      { target: "native-aa" },
+      { target: "use-cases" },
+      { target: "recovery" },
+      { target: "limits" },
+    ],
+  },
+  "webcat-frontend-integrity": {
+    scenes: [
+      { target: "overview" },
+      { target: "enrollment" },
+      { target: "signed-manifest" },
+      { target: "local-verification" },
+      { target: "failure-boundary" },
+      { target: "evidence" },
+      { target: "self-check" },
+    ],
+  },
 };

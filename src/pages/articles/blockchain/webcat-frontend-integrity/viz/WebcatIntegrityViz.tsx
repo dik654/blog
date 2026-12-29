@@ -10,33 +10,33 @@ const SCENES = [
   "사이트 등록",
   "배포물 서명",
   "페이지 요청",
-  "로컬 검증",
+  "브라우저 검사",
   "변조 차단",
-  "보장 경계",
+  "확인한 범위",
 ] as const;
 
 const NOTES = [
-  "사전에 사이트의 서명 정책과 승인된 배포물 증거를 공개하고, 사용자의 브라우저가 실제 응답을 그 증거와 대조하는 두 시간축을 먼저 나눕니다.",
-  "사이트 운영자는 enrollment.json에 manifest 서명자와 trust policy를 적습니다. Enrollment chain의 validator 2/3가 합의한 canonical state와 서명된 preload가 이 도메인의 등록 정보 hash를 고정합니다.",
-  "개발자는 경로별 resource hash와 CSP를 manifest에 적어 등록된 정책에 맞게 서명하고 transparency proof를 붙입니다. 사이트는 enrollment·manifest·proof를 bundle.json 하나로 제공합니다.",
-  "사용자가 사이트를 열면 서버는 HTTPS로 HTML·app.js·CSP와 bundle을 보냅니다. HTTPS 성공은 서버가 보낸 bytes를 보호하지만 개발자가 승인한 bytes인지는 아직 확인하지 못했습니다.",
-  "Firefox extension은 보유한 preload로 enrollment를 확인하고, trust policy에 따라 manifest 서명과 transparency proof를 검증한 뒤 실제 resource hash와 CSP를 manifest와 대조합니다.",
-  "서버가 app.js의 한 byte를 바꾸면 전달 hash가 manifest hash와 달라집니다. Extension은 content 실행 전에 페이지 로드를 멈추고 어느 검증 단계가 실패했는지 오류 화면을 보여 줍니다.",
-  "이 검증은 first-party 서버가 승인되지 않은 bytes를 보내는 공격을 막는 경계입니다. 승인된 코드의 취약점·악의적인 개발자·WEBCAT 자체 공급망·현재 alpha의 안정성은 별도 문제로 남습니다.",
+  "사이트가 배포 전에 공개한 승인 자료부터 본다. 사용자가 페이지를 열면 브라우저가 받은 파일과 이 자료를 대조한다.",
+  "사이트 운영자는 enrollment.json에 서명자와 신뢰 정책을 적는다. 검증자 2/3가 합의하고 서명한 등록 목록에 이 도메인의 등록 문서 해시가 들어간다.",
+  "개발자는 경로마다 파일 해시와 CSP를 적은 배포 목록에 서명하고 공개 로그에 기록됐다는 증명을 붙인다. 사이트는 등록 정보와 배포 목록, 증명을 bundle.json에 담아 보낸다.",
+  "서버는 HTML과 app.js, CSP와 묶음을 HTTPS로 보낸다. 이 단계에서 전송 중 내용이 그대로인지 확인해도 개발자가 승인한 파일인지까지는 알 수 없다.",
+  "Firefox 확장이 미리 받은 등록 목록에 비춰 사이트의 등록 문서를 확인한다. 신뢰 정책에 따라 서명과 공개 기록을 검증하고 파일 해시와 CSP를 배포 목록에 적힌 값과 대조한다.",
+  "받은 app.js가 승인본과 한 바이트 다르면 이 예에서는 해시도 다르다. 확장은 코드를 실행하기 전에 페이지를 차단하고 오류 화면에 검사가 멈춘 단계를 표시한다.",
+  "승인받지 않은 파일의 실행을 막기 위한 검사다. 개발자가 승인한 코드의 결함이나 개발자의 의도, WEBCAT 자체의 공급망과 알파 버전의 안정성은 별도로 확인해야 한다.",
 ] as const;
 
 const BUILD_ITEMS = [
-  { id: "enrollment", title: "등록 정보", code: "/.well-known/webcat/enrollment.json", note: "서명자·threshold·trust policy" },
-  { id: "preload", title: "Enrollment preload", code: "2/3 validator signatures", note: "도메인 → 등록 정보 hash" },
-  { id: "manifest", title: "서명 manifest", code: "path → hash · CSP", note: "서명·transparency proof" },
-  { id: "bundle", title: "사이트 bundle", code: "/.well-known/webcat/bundle.json", note: "등록 정보·manifest·proof" },
+  { id: "enrollment", title: "등록 정보", code: "/.well-known/webcat/enrollment.json", note: "서명자, 필요 인원과 신뢰 정책" },
+  { id: "preload", title: "미리 받은 등록 목록", code: "검증자 2/3의 서명", note: "도메인별 등록 문서 해시" },
+  { id: "manifest", title: "서명한 배포 목록", code: "경로별 해시와 CSP", note: "서명과 공개 기록의 증명" },
+  { id: "bundle", title: "사이트가 보낸 묶음", code: "/.well-known/webcat/bundle.json", note: "등록 정보, 배포 목록과 증명" },
 ] as const;
 
 const REQUEST_ITEMS = [
-  { id: "browser", title: "Firefox + WEBCAT", note: "Preload를 보유한 검증 지점" },
-  { id: "server", title: "HTTPS 서버", note: "HTML·app.js·CSP·bundle 전달" },
-  { id: "verify", title: "실행 전 검증", note: "등록 → 서명 → resource → CSP" },
-  { id: "outcome", title: "실행 또는 차단", note: "모두 일치해야 page load 계속" },
+  { id: "browser", title: "Firefox + WEBCAT", note: "미리 받은 등록 목록 보관" },
+  { id: "server", title: "HTTPS 서버", note: "HTML과 app.js, CSP와 묶음" },
+  { id: "verify", title: "실행 전 검증", note: "등록 → 서명 → 파일 → CSP" },
+  { id: "outcome", title: "실행 또는 차단", note: "모두 일치하면 계속 불러옴" },
 ] as const;
 
 function buildActive(scene: number, id: (typeof BUILD_ITEMS)[number]["id"]) {
@@ -59,9 +59,9 @@ export default function WebcatIntegrityViz() {
   return (
     <VizFrame
       eyebrow="app.js 한 건 · 사전 승인과 사용자 요청"
-      title="브라우저가 서버 응답을 실행하기 전까지 어떤 증거를 연결하는지 추적합니다"
-      description="위쪽은 배포 전에 고정하는 증거이고, 아래쪽은 사용자가 페이지를 여는 순간의 데이터 경로입니다. 재생은 직접 시작하며 마지막 장면에서 멈춥니다."
-      note="WEBCAT 공식 문서와 2026년 3월 alpha 공개 범위를 시각화했습니다. 대상 서비스에서 측정한 성능이나 production 안정성 결과가 아닙니다."
+      title="브라우저는 app.js를 실행하기 전에 무엇을 확인할까?"
+      description="위쪽은 배포 전에 공개한 기록이고 아래쪽은 브라우저가 받은 파일을 대조하는 과정이다. 재생을 누르면 순서대로 진행하고 마지막 장면에서 멈춘다."
+      note="공식 문서와 2026년 3월 알파 공개 자료를 기준으로 그렸다. 대상 서비스의 성능이나 안정성은 측정하지 않았다."
       canvasClassName="px-2 py-2 sm:p-5"
       documentFlow
     >
@@ -71,24 +71,24 @@ export default function WebcatIntegrityViz() {
         data-webcat-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="사이트 등록과 manifest 서명부터 브라우저의 resource 검증과 차단까지 이어지는 WEBCAT 흐름"
+        aria-label="사이트 등록과 배포 목록의 서명부터 브라우저의 파일 검사와 차단까지"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <section aria-label="배포 전에 고정하는 증거">
           <div className="flex items-end justify-between gap-3 px-1 pb-2">
             <strong className="text-xs">배포 전 · 승인 증거</strong>
-            <span className="text-[10px] text-muted-foreground">Control evidence</span>
+            <span className="text-xs text-muted-foreground">등록과 서명</span>
           </div>
           <div className="grid gap-px bg-border p-px sm:grid-cols-2 lg:grid-cols-4">
             {BUILD_ITEMS.map((item, index) => {
               const selected = buildActive(active, item.id);
               return (
                 <div key={item.id} className={`min-w-0 bg-background p-3 sm:p-4 ${selected ? "ring-2 ring-inset ring-primary" : ""}`}>
-                  <span className="font-mono text-[9px] font-black text-primary">{String(index + 1).padStart(2, "0")}</span>
-                  <strong className="mt-1 block break-keep text-xs sm:text-sm">{item.title}</strong>
-                  <code className="mt-2 block break-all text-[9px] leading-4 text-primary sm:text-[10px]">{item.code}</code>
-                  <span className="mt-1 block break-keep text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">{item.note}</span>
+                  <span className="font-mono text-xs font-black text-primary">{String(index + 1).padStart(2, "0")}</span>
+                  <strong className="mt-1 block break-keep [overflow-wrap:anywhere] text-xs sm:text-sm">{item.title}</strong>
+                  <code className="mt-2 block break-all text-xs leading-4 text-primary sm:text-xs">{item.code}</code>
+                  <span className="mt-1 block break-keep [overflow-wrap:anywhere] text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">{item.note}</span>
                 </div>
               );
             })}
@@ -96,22 +96,22 @@ export default function WebcatIntegrityViz() {
         </section>
 
         <div className="my-3 border-l-2 border-primary/50 pl-3 text-[11px] leading-5 text-muted-foreground sm:text-xs">
-          브라우저는 특정 validator 한 대를 믿지 않고, 2/3 서명과 Merkle proof를 검증한 preload를 기준점으로 사용합니다.
+          검증자 한 대의 응답만으로는 부족하다. 브라우저는 검증자 2/3의 서명과 머클 증명을 확인한 등록 목록을 기준으로 쓴다.
         </div>
 
         <section aria-label="사용자가 페이지를 여는 요청 경로">
           <div className="flex items-end justify-between gap-3 px-1 pb-2">
             <strong className="text-xs">요청 시 · 사용자 브라우저</strong>
-            <span className="text-[10px] text-muted-foreground">Data and enforcement</span>
+            <span className="text-xs text-muted-foreground">파일과 정책 검사</span>
           </div>
           <div className="grid gap-px bg-border p-px sm:grid-cols-2 lg:grid-cols-4">
             {REQUEST_ITEMS.map((item, index) => {
               const selected = requestActive(active, item.id);
               return (
                 <div key={item.id} className={`relative min-w-0 bg-background p-3 sm:p-4 ${selected ? "ring-2 ring-inset ring-primary" : ""}`}>
-                  <span className="font-mono text-[9px] font-black text-primary">{String(index + 1).padStart(2, "0")}</span>
-                  <strong className="mt-1 block break-keep text-xs sm:text-sm">{item.title}</strong>
-                  <span className="mt-2 block break-keep text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">{item.note}</span>
+                  <span className="font-mono text-xs font-black text-primary">{String(index + 1).padStart(2, "0")}</span>
+                  <strong className="mt-1 block break-keep [overflow-wrap:anywhere] text-xs sm:text-sm">{item.title}</strong>
+                  <span className="mt-2 block break-keep [overflow-wrap:anywhere] text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">{item.note}</span>
                   {index < REQUEST_ITEMS.length - 1 ? <span aria-hidden className="absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 bg-background px-0.5 text-xs text-primary lg:block">→</span> : null}
                 </div>
               );
@@ -119,16 +119,16 @@ export default function WebcatIntegrityViz() {
           </div>
         </section>
 
-        <div className="mt-3 grid grid-cols-2 gap-px bg-border p-px" aria-label="app.js hash가 일치하거나 달라질 때의 결과">
+        <div className="mt-3 grid grid-cols-2 gap-px bg-border p-px" aria-label="app.js 해시가 일치하거나 달라질 때의 결과">
           <div className={`min-w-0 bg-background p-3 sm:p-4 ${active === 4 ? "ring-2 ring-inset ring-emerald-500" : ""}`}>
-            <p className="text-[10px] font-bold text-muted-foreground">승인된 app.js</p>
-            <p className="mt-2 break-all font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300 sm:text-xs">H(받은 bytes) = manifest hash</p>
-            <p className="mt-1 break-keep text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">다른 검증 항목도 통과하면 실행합니다.</p>
+            <p className="text-xs font-bold text-muted-foreground">승인된 app.js</p>
+            <p className="mt-2 break-all font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300 sm:text-xs">H(받은 파일) = 승인한 해시</p>
+            <p className="mt-1 break-keep [overflow-wrap:anywhere] text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">다른 검증 항목도 통과하면 실행한다.</p>
           </div>
           <div className={`min-w-0 bg-background p-3 sm:p-4 ${active === 5 ? "ring-2 ring-inset ring-rose-500" : ""}`}>
-            <p className="text-[10px] font-bold text-muted-foreground">서버에서 바뀐 app.js</p>
-            <p className="mt-2 break-all font-mono text-[10px] font-bold text-rose-700 dark:text-rose-300 sm:text-xs">H(받은 bytes) ≠ manifest hash</p>
-            <p className="mt-1 break-keep text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">Content 실행 전에 페이지를 차단합니다.</p>
+            <p className="text-xs font-bold text-muted-foreground">서버에서 바뀐 app.js</p>
+            <p className="mt-2 break-all font-mono text-xs font-bold text-rose-700 dark:text-rose-300 sm:text-xs">H(받은 파일) ≠ 승인한 해시</p>
+            <p className="mt-1 break-keep [overflow-wrap:anywhere] text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">실행 전에 페이지를 차단한다.</p>
           </div>
         </div>
 

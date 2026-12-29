@@ -27,7 +27,7 @@ const SCENES: readonly {
     state: "USDC 200 · 저장소",
     delegate: "아직 연결 안 됨",
     key: "기본 서명 규칙으로 거래 시작",
-    note: "EOA(외부 소유 계정)는 키 하나의 서명으로 거래를 시작합니다. 아직 이 주소에는 실행할 코드가 연결돼 있지 않습니다.",
+    note: "Alice의 외부 소유 계정(EOA)은 키 하나로 서명해 거래를 시작한다. 이 주소에 아직 실행할 코드가 연결되지 않았다.",
   },
   {
     label: "승인 항목에 서명",
@@ -38,7 +38,7 @@ const SCENES: readonly {
     state: "USDC 200 · 저장소",
     delegate: "연결할 후보",
     key: "승인 항목에 서명",
-    note: "Alice 키(authority)는 keccak256(0x05 || rlp([chain_id, address, nonce]))에 서명합니다. 이 nonce는 7번 UserOperation의 순서열과 다른 값이고, 항목 안에 Bob이나 USDC 40은 들어 있지 않습니다.",
+    note: "Alice가 승인 주체로서 keccak256(0x05 || rlp([chain_id, address, nonce]))에 서명한다. 이 nonce는 7번 UserOperation의 순번과 별개다. 승인 항목에는 Bob이나 USDC 40개가 들어 있지 않다.",
   },
   {
     label: "type-4 거래로 연결",
@@ -49,7 +49,7 @@ const SCENES: readonly {
     state: "USDC 200 · 저장소",
     delegate: "연결됨",
     key: "기본 서명 규칙으로 거래 시작",
-    note: "type-4 거래가 승인 목록을 처리하면 Alice 주소의 코드 자리에 연결 표시가 적힙니다. 주소는 그대로이고, 표시는 어느 코드를 실행할지 가리킬 뿐입니다.",
+    note: "type-4 거래에서 승인 목록을 처리하면 Alice 주소에 코드를 가리키는 표시가 남는다. 계정 주소는 그대로다.",
   },
   {
     label: "호출하면 Alice 문맥에서 실행",
@@ -60,7 +60,7 @@ const SCENES: readonly {
     state: "USDC 200 · 저장소 ← 여기서 읽고 씀",
     delegate: "이 코드가 실행됨",
     key: "기본 서명 규칙으로 거래 시작",
-    note: "Alice 주소를 호출하면 위임된 코드가 Alice의 저장소·잔액을 대상으로 실행됩니다. 승인 항목에 송금 조건이 없으므로 Bob에게 40을 보낼 권한은 이 계정 코드가 따로 확인해야 합니다.",
+    note: "Alice 주소를 호출하면 위임받은 코드가 Alice의 저장소와 잔액을 기준으로 실행된다. Bob에게 40개를 보낼 권한은 이 코드가 따로 확인한다.",
   },
   {
     label: "40 송금이 실패해도",
@@ -71,7 +71,7 @@ const SCENES: readonly {
     state: "40 송금 실패",
     delegate: "연결됨",
     key: "바깥 거래·새 위임 승인 가능",
-    note: "처리된 연결 표시는 뒤의 실행이 실패해도 되돌려지지 않습니다. 원래 EOA 키도 바깥 거래와 새 위임을 승인할 수 있으므로, 임시 열쇠만 제한해서는 지갑 전체 권한이 제한되지 않습니다.",
+    note: "이후 실행이 실패해도 이미 처리한 위임 표시는 남는다. 원래 EOA 키의 바깥 거래와 새 위임 승인 권한은 임시 열쇠의 한도와 별개다.",
   },
 ];
 
@@ -88,8 +88,8 @@ export default function Delegation7702Viz() {
   return (
     <SceneShell
       eyebrow="EIP-7702 코드 연결"
-      title="주소는 그대로 두고 실행할 코드만 가리킵니다"
-      description="큰 칸 둘은 Alice의 기존 주소와 그 주소가 가리킬 위임 코드입니다. 테두리가 강조된 칸이 이번 장면의 초점입니다. 금액은 본문 사례의 가정입니다."
+      title="기존 주소에서 어느 코드를 실행할지 정한다"
+      description="두 칸은 Alice의 주소와 위임할 코드를 보여 준다. 테두리를 강조한 칸이 이번에 확인할 값이다. 수량은 본문에서 가정했다."
       ariaLabel="EIP-7702 승인 항목이 기존 EOA 주소에 코드 연결 표시를 남기고 위임 코드가 Alice 문맥에서 실행되는 과정"
       scenes={SCENES}
       render={(active) => {

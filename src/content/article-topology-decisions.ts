@@ -817,11 +817,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/webcat-frontend-integrity": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-29",
     rationale:
-      "사용자가 app.js 하나를 받는 사례에서 HTTPS의 공백, 2/3 합의 enrollment preload, signed manifest·bundle, browser-local 검증과 차단, 공식 threat-model 경계까지 같은 증거 사슬로 추적합니다. 특정 환경의 key custody·배포 승인·성능 판단은 이 개념 글의 범위가 아니므로 별도 실무 글로 보냅니다.",
+      "app.js 한 파일을 받아 등록 정보와 개발자의 승인 기록을 확인한 뒤 브라우저가 어떤 근거로 실행 여부를 정하는지 추적한다. 마지막에 같은 파일을 예로 들어 어디까지 확인할 수 있는지 짚는다.",
     sharedGate:
-      "2026-10-29에 확인한 WEBCAT 공식 concepts·preload·user·threat-model 문서와 2026-03-03 alpha 발표에만 사실을 귀속합니다. HTTPS 성공을 developer-approved bytes로, 프로젝트 threat model을 독립 audit 결과나 production 안정성으로 확대하지 않습니다.",
+      "2026년 10월 29일에 확인한 WEBCAT 공식 개념과 등록 자료, 사용자 및 보호 범위 문서, 3월 3일 알파 버전 발표의 범위를 지킨다. 전송 채널의 확인과 개발자의 승인을 구분한다. 프로젝트 설명에서 독립 감사 여부나 실제 운영 환경의 안정성을 추론하지 않는다.",
   },
   "blockchain/prysm-ssz": {
     action: "keep",
@@ -2620,9 +2620,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/aa-fundamentals": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "USDC 40개를 보내는 한 요청에서 임시 열쇠 권한, 요청 전달, 공통 검증, 대납 비용, 실제 실행을 함께 따라가야 각 역할의 차이가 드러납니다. ERC-4337과 EIP-7702 비교도 같은 요청의 처리 경로와 코드 연결을 구분하는 데 필요한 범위로 유지합니다. 양자내성 서명 구현의 별도 심화는 pq-account 글로 연결합니다.",
-    "sharedGate": "Alice의 USDC 200→160, Bob의 0→40, 한도 100→남은 60, nonce 7→8, 대납 예치금 0.01→0.009를 본문·그림·의사코드·문제에서 대조합니다. 다섯 gas 항 합계 150,000과 예약 0.003·청구 0.001·환급 0.002를 산술 검산했습니다. 고정한 실제 Solidity에서 검증·nonce·실행·환급 위치를 대조하되 session 정책은 원본 구현에 포함되지 않은 가정이며 실제 배포·송금 검증은 아닙니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "USDC 40개를 보내는 예에서 임시 열쇠의 한도, 요청 접수와 실행, 수수료 정산을 차례로 비교한다. ERC-4337과 EIP-7702가 이 요청에서 맡는 역할도 같은 예로 설명한다.",
+    "sharedGate": "예시에서 두 잔액은 200에서 160, 0에서 40이 된다. 한도는 100에서 60으로 줄고 순서 번호는 7에서 8로 바뀐다. 가스 다섯 항의 합은 150,000이다. 0.01 ETH 중 0.003을 예약하고 0.001을 청구하면 0.002를 돌려줘 0.009가 남는다. 임시 열쇠 정책은 예시의 가정이다. 실제 송금 실험은 하지 않았다."
   },
   "blockchain/eip4844-blob-fee": {
     "action": "keep",
@@ -6131,7 +6131,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/math-functions-composition": "f29d9b583e3c0b69",
   "ai/model-selection-bias": "83303f8a4d102940",
   "ai/paired-experiment-design": "1fbc13f5c9eae761",
-  "blockchain/aa-fundamentals": "32c379b6162e64ab",
+  "blockchain/aa-fundamentals": "56f57bf30e44bb6c",
   "blockchain/eip4844-blob-fee": "26140813782b24a4",
   "ai/agent-changelog-evidence": "37461a101ce8716d",
   "ai/architecture-decision-records": "951279c170910a87",
@@ -6313,7 +6313,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/helios-config": "2b2439f7561a685e",
   "blockchain/kohaku-provider": "c618f95fbc9f807c",
   "blockchain/kohaku-provider-validation": "804e54d011802203",
-  "blockchain/webcat-frontend-integrity": "59719df63bc576ee",
+  "blockchain/webcat-frontend-integrity": "335b1e7effeb03c3",
   "blockchain/prysm-ssz": "698e895c5078505e",
   "blockchain/prysm-bls": "7717d1a8a89962c8",
   "blockchain/prysm-beacon-state": "0294876fb477b21f",

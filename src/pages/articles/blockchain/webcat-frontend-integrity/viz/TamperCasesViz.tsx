@@ -1,10 +1,6 @@
 import SceneShell from "./SceneShell";
 
-/**
- * 본문 대응: #local-verification — HTTPS·SRI·CSP·WEBCAT 경계 표 바로 앞.
- * 침해된 서버가 무엇을 바꾸는지에 따라 SRI·CSP만 있을 때와 WEBCAT의 판정이 갈리는 지점을 장면으로 나눕니다.
- * 마지막 장면의 "signer key가 서버 밖에 있다"는 가정입니다(본문은 key custody를 별도 실무 판단으로 둡니다).
- */
+/** 같은 응답을 SRI, CSP, WEBCAT의 검사 기준과 대조한다. */
 type Check = "pass" | "fail" | "skip";
 
 interface TamperScene {
@@ -16,48 +12,48 @@ interface TamperScene {
   checks: readonly Check[];
 }
 
-const CHANGE_SLOTS = ["app.js", "HTML 속 SRI hash", "CSP header", "manifest"] as const;
-const CHECK_SLOTS = ["E 등록", "M 서명·proof", "R app.js hash", "R CSP"] as const;
+const CHANGE_SLOTS = ["app.js", "HTML의 SRI 해시", "CSP 헤더", "배포 목록"] as const;
+const CHECK_SLOTS = ["E 등록", "M 서명과 증명", "R 파일 해시", "R CSP"] as const;
 
 const SCENES: readonly TamperScene[] = [
   {
-    label: "승인 배포 그대로",
+    label: "승인본과 일치",
     summary: "둘 다 실행",
-    note: "SRI(Subresource Integrity)는 HTML이 script 태그에 적어 둔 hash와 받은 파일을 비교하는 브라우저 기능입니다. 서버가 아무것도 바꾸지 않았다면 SRI·CSP도, WEBCAT의 네 검사도 모두 통과합니다.",
+    note: "하위 자원 무결성(SRI) 검사는 HTML에 지정된 해시와 실제 파일의 해시를 비교한다. 승인한 파일과 정책이 그대로라면 SRI와 CSP, WEBCAT의 네 항목을 모두 통과한다.",
     changed: [false, false, false, false],
     legacy: { verdict: "실행", runs: true },
     checks: ["pass", "pass", "pass", "pass"],
   },
   {
-    label: "app.js만 바꿈",
+    label: "파일 불일치",
     summary: "둘 다 막음",
-    note: "HTML의 hash는 그대로 두고 app.js만 바꾸면 SRI가 불일치를 잡습니다. WEBCAT도 받은 bytes의 hash가 manifest 값과 달라 실행 전에 차단합니다.",
+    note: "app.js의 해시가 HTML과 배포 목록에 적힌 값과 모두 다르다. SRI는 해당 스크립트를 거부하고 WEBCAT은 페이지를 실행 전에 차단한다.",
     changed: [true, false, false, false],
-    legacy: { verdict: "SRI hash 불일치로 그 script 거부", runs: false },
+    legacy: { verdict: "SRI 불일치로 스크립트 거부", runs: false },
     checks: ["pass", "pass", "fail", "pass"],
   },
   {
-    label: "app.js와 HTML 속 hash를 함께 바꿈",
+    label: "HTML과 배포 목록의 기준이 다름",
     summary: "SRI 통과 · WEBCAT 차단",
-    note: "침해된 first-party는 HTML에 적힌 SRI hash도 바꿀 수 있습니다. 그러면 SRI는 바뀐 hash끼리 비교해 통과시킵니다. WEBCAT의 기준 hash는 HTML이 아니라 서명된 manifest에 있으므로 R이 실패합니다.",
+    note: "HTML 기준으로는 파일 해시가 일치한다. 그러나 개발자가 서명한 배포 목록과 비교하면 다르다. WEBCAT의 응답 검사 R이 실패하므로 페이지는 열리지 않는다.",
     changed: [true, true, false, false],
-    legacy: { verdict: "바뀐 hash와 일치 → 바뀐 app.js 실행", runs: true },
+    legacy: { verdict: "HTML 기준으로 일치", runs: true },
     checks: ["pass", "pass", "fail", "pass"],
   },
   {
-    label: "CSP header를 느슨하게 바꿈",
-    summary: "CSP는 바뀐 정책 집행 · WEBCAT 차단",
-    note: "CSP는 브라우저가 받은 header나 meta policy를 그대로 집행하므로, 서버가 정책을 바꾸면 바뀐 정책이 적용됩니다. WEBCAT은 응답의 CSP를 manifest의 CSP와 비교해 다르면 차단합니다.",
+    label: "승인한 실행 정책과 다름",
+    summary: "CSP 적용 · WEBCAT 차단",
+    note: "CSP는 응답 헤더나 문서에 지정된 정책을 적용한다. WEBCAT은 그 정책을 배포 목록과 다시 비교한다. 일치하지 않으므로 실행을 허용하지 않는다.",
     changed: [false, false, true, false],
-    legacy: { verdict: "바뀐 정책으로 계속 실행", runs: true },
+    legacy: { verdict: "받은 정책을 적용", runs: true },
     checks: ["pass", "pass", "pass", "fail"],
   },
   {
-    label: "manifest까지 새로 써 넣음",
+    label: "배포 목록의 승인 미확인",
     summary: "M 실패 → 차단 (가정)",
-    note: "바뀐 hash를 적은 manifest를 넣어도 M은 trust policy의 signer 서명과 transparency proof를 요구합니다. 침해된 서버에 signer key가 없다는 가정 아래 M이 실패하며, 승인되지 않은 manifest와의 hash 비교는 의미가 없어 —로 둡니다.",
+    note: "서명 키를 서버와 별도로 관리한다고 가정한다. 이 배포 목록은 등록한 서명자와 공개 기록을 확인하는 M 검사를 통과하지 못한다. 기준으로 쓸 목록이 없으므로 이후 검사 결과는 줄표로 표시한다.",
     changed: [true, true, false, true],
-    legacy: { verdict: "바뀐 hash와 일치 → 바뀐 app.js 실행", runs: true },
+    legacy: { verdict: "HTML 기준으로 일치", runs: true },
     checks: ["pass", "fail", "skip", "skip"],
   },
 ];
@@ -72,13 +68,13 @@ const CHECK_CLASS: Record<Check, string> = {
 export default function TamperCasesViz() {
   return (
     <SceneShell
-      eyebrow="침해된 서버 · 다섯 가지 변경"
-      title="서버가 무엇을 바꾸느냐에 따라 SRI·CSP와 WEBCAT의 판정이 갈립니다"
-      description="위 칸은 침해된 서버가 바꾼 것, 아래 왼쪽은 SRI·CSP만 있을 때의 결과, 오른쪽은 WEBCAT 실행 조건 E·M·R의 검사 결과입니다. 모든 장면에서 HTTPS 자체는 성공합니다."
-      note="WEBCAT은 승인된 코드의 취약점이나 개발자의 악의는 판정하지 않습니다. 마지막 장면은 signer key가 침해된 서버 밖에 있다는 가정에 기댑니다."
-      ariaLabel="침해된 서버의 변경 종류별 SRI·CSP와 WEBCAT 판정 비교"
+      eyebrow="승인본과 응답 · 다섯 사례"
+      title="서로 다른 기준으로 같은 응답을 검사한 결과"
+      description="위에는 승인본과 다른 항목을 표시한다. 아래 왼쪽은 SRI와 CSP, 오른쪽은 WEBCAT의 등록(E), 승인(M), 응답(R) 검사다. 모두 HTTPS 연결에는 성공한 예다."
+      note="승인한 코드의 결함과 개발자의 의도까지 알 수는 없다. 마지막 사례에서는 서버와 서명 키를 따로 관리한다고 가정한다."
+      ariaLabel="파일과 정책의 일치 여부에 따른 SRI와 CSP, WEBCAT의 검사 결과"
       scenes={SCENES}
-      controlLabels={["원본", "app.js", "+hash", "CSP", "manifest"]}
+      controlLabels={["원본", "app.js", "기준 차이", "CSP", "배포 목록"]}
       render={(active) => {
         const scene = SCENES[active];
         const webcatRuns = scene.checks.every((check) => check === "pass");
@@ -86,42 +82,42 @@ export default function TamperCasesViz() {
         return (
           <div className="min-w-0 space-y-4">
             <div>
-              <p className="mb-1 text-[11px] font-bold text-muted-foreground">침해된 서버가 바꾼 것</p>
-              <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
+              <p className="mb-1 text-[11px] font-bold text-muted-foreground">승인본과 비교한 항목</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
                 {CHANGE_SLOTS.map((slot, index) => {
                   const changed = scene.changed[index];
                   return (
                     <div key={slot} className={`rounded-lg border px-1 py-1.5 text-center text-[11px] leading-4 sm:px-2 sm:text-xs sm:leading-5 ${changed ? "border-red-600" : "border-border"}`}>
-                      <span className="block break-keep font-semibold">{slot}</span>
+                      <span className="block break-keep [overflow-wrap:anywhere] font-semibold">{slot}</span>
                       <span className={changed ? "font-bold text-red-700 dark:text-red-400" : "text-muted-foreground"}>{changed ? "바뀜" : "그대로"}</span>
                     </div>
                   );
                 })}
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2 sm:gap-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
               <div className="min-w-0 rounded-lg border border-border p-2 sm:p-3">
                 <p className="text-[11px] font-bold text-muted-foreground">SRI·CSP만 있을 때</p>
-                <p className="mt-2 break-keep text-xs font-semibold sm:text-sm">{scene.legacy.verdict}</p>
+                <p className="mt-2 break-keep [overflow-wrap:anywhere] text-xs font-semibold sm:text-sm">{scene.legacy.verdict}</p>
                 <p className={`mt-2 text-xs font-bold ${tamperedRuns ? "text-red-700 dark:text-red-400" : "text-emerald-700 dark:text-emerald-400"}`}>
-                  {tamperedRuns ? "변경된 상태로 실행됨" : scene.legacy.runs ? "승인 배포 실행" : "변경된 app.js는 실행 안 됨"}
+                  {tamperedRuns ? "받은 응답 실행" : scene.legacy.runs ? "승인본 실행" : "app.js 실행 거부"}
                 </p>
               </div>
               <div className="min-w-0 rounded-lg border border-border p-2 sm:p-3">
-                <p className="break-keep text-[11px] font-bold text-muted-foreground">WEBCAT · E ∧ M ∧ R</p>
+                <p className="break-keep [overflow-wrap:anywhere] text-[11px] font-bold text-muted-foreground">WEBCAT · E ∧ M ∧ R</p>
                 <ul className="mt-2 space-y-0.5 text-[11px] sm:space-y-1 sm:text-xs">
                   {CHECK_SLOTS.map((slot, index) => {
                     const check = scene.checks[index];
                     return (
                       <li key={slot} className="flex items-center justify-between gap-2">
-                        <span className="break-keep">{slot}</span>
+                        <span className="break-keep [overflow-wrap:anywhere]">{slot}</span>
                         <span className={`font-mono font-bold ${CHECK_CLASS[check]}`}>{CHECK_TEXT[check]}</span>
                       </li>
                     );
                   })}
                 </ul>
                 <p className={`mt-2 text-xs font-bold ${webcatRuns ? "text-emerald-700 dark:text-emerald-400" : "text-red-700 dark:text-red-400"}`}>
-                  {webcatRuns ? "승인 배포 실행" : "실행 전 page load 차단"}
+                  {webcatRuns ? "승인본 실행" : "실행 전 페이지 차단"}
                 </p>
               </div>
             </div>
