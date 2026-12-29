@@ -166166,30 +166166,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/berachain": {
     entryLevel: true,
     entryNote:
-      "한 검증자가 만든 블록과 한 사용자의 100/1000 vault stake를 따라가며 합의·다음 블록의 protocol transaction·시간 분배를 구분합니다.",
+      "한 검증자가 만든 블록과 한 사용자의 100/1000 vault stake를 따라가며 합의·다음 블록의 protocol transaction·시간 분배를 구분한다.",
     coreIdea:
-      "Berachain의 현재 PoL은 확정된 블록의 제안자를 다음 블록의 첫 protocol transaction에서 처리하고, WBERA를 BeraChef allocation과 Reward Vault의 시간 적립을 거쳐 사용자에게 전달합니다.",
+      "Berachain의 현재 PoL은 확정된 블록의 제안자를 다음 블록의 첫 protocol transaction에서 처리하고, WBERA를 BeraChef allocation과 Reward Vault의 시간 적립을 거쳐 사용자에게 전달한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "berachain-consensus-emission-boundary",
-        role: "블록 확정과 보상 적립의 완료 시점을 구분합니다.",
+        role: "블록 확정과 보상 적립의 완료 시점을 구분한다.",
       },
       {
         id: "berachain-pol-system-transaction",
-        role: "이전 블록 제안자를 다음 블록의 첫 transaction으로 처리합니다.",
+        role: "이전 블록 제안자를 다음 블록의 첫 transaction으로 처리한다.",
       },
       {
         id: "berachain-berachef-allocation",
-        role: "검증자별 vault weight와 fallback을 결정합니다.",
+        role: "검증자별 vault weight와 fallback을 결정한다.",
       },
       {
         id: "berachain-reward-vault-stream-accounting",
-        role: "Vault reward를 stake와 경과 시간에 따라 적립합니다.",
+        role: "Vault reward를 stake와 경과 시간에 따라 적립한다.",
       },
       {
         id: "berachain-bgt-deprecation-boundary",
-        role: "현재 WBERA emission과 잔여 BGT 호환 경로를 구분합니다.",
+        role: "현재 WBERA emission과 잔여 BGT 호환 경로를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -166197,50 +166197,50 @@ export const ARTICLE_LEARNING: Readonly<
         id: "berachain-consensus-emission-boundary",
         sectionId: "block-finality",
         intuition:
-          "블록 합의는 제안자와 실행 결과를 확정하지만 사용자의 vault reward까지 바로 적립하지는 않습니다.",
+          "블록 합의는 제안자와 실행 결과를 확정하지만 사용자의 vault reward까지 바로 적립하지는 않는다.",
         workedExample:
-          "검증자 V가 만든 H42가 확정되어도 Alice의 WBERA는 H42에서 늘지 않고, 다음 단계는 H43의 protocol transaction입니다.",
+          "검증자 V가 만든 H42가 확정되어도 Alice의 WBERA는 H42에서 늘지 않고, 다음 단계는 H43의 protocol transaction이다.",
         boundary:
-          "블록 finality와 사용자의 claim 가능 잔액을 같은 영수증으로 보지 않습니다.",
+          "블록 finality와 사용자의 claim 가능 잔액을 같은 영수증으로 보지 않는다.",
       },
       {
         id: "berachain-pol-system-transaction",
         sectionId: "system-transaction",
         intuition:
-          "이전 블록의 제안자 보상은 다음 블록 첫 위치에 합성되는 protocol transaction이 실행합니다.",
+          "이전 블록의 제안자 보상은 다음 블록 첫 위치에 합성되는 protocol transaction이 실행한다.",
         workedExample:
-          "H43 transaction 0은 prev_proposer_pubkey=V로 distributeFor(V)를 호출하며, 누락·위치 오류·hash 불일치는 block invalidity로 이어집니다.",
-        boundary: "외부 사용자가 mempool에 넣는 서명 transaction이 아닙니다.",
+          "H43 transaction 0은 prev_proposer_pubkey=V로 distributeFor(V)를 호출하며, 누락·위치 오류·hash 불일치는 block invalidity로 이어진다.",
+        boundary: "외부 사용자가 mempool에 넣는 서명 transaction이 아니다.",
       },
       {
         id: "berachain-berachef-allocation",
         sectionId: "system-transaction",
         intuition:
-          "BeraChef는 지연을 통과한 검증자별 weight를 활성화하고 사용할 수 없으면 baseline 또는 default allocation으로 돌아갑니다.",
+          "BeraChef는 지연을 통과한 검증자별 weight를 활성화하고 사용할 수 없으면 baseline 또는 default allocation으로 돌아간다.",
         workedExample:
-          "V의 active allocation이 Vault A 50%, Vault B 50%이면 1.305 WBERA 중 0.6525가 각각의 vault 경로로 향합니다.",
+          "V의 active allocation이 Vault A 50%, Vault B 50%이면 1.305 WBERA 중 0.6525가 각각의 vault 경로로 향한다.",
         boundary:
-          "Source snapshot의 1.305 WBERA와 50% 가정은 영구 parameter나 실제 validator 설정이 아닙니다.",
+          "Source snapshot의 1.305 WBERA와 50% 가정은 영구 parameter나 실제 validator 설정이 아니다.",
       },
       {
         id: "berachain-reward-vault-stream-accounting",
         sectionId: "vault-accounting",
         intuition:
-          "Vault는 받은 reward를 사용자 잔액에 즉시 더하지 않고 rewardRate와 rewardPerToken으로 시간에 따라 적립합니다.",
+          "Vault는 받은 reward를 사용자 잔액에 즉시 더하지 않고 rewardRate와 rewardPerToken으로 시간에 따라 적립한다.",
         workedExample:
-          "Vault A 기여분 0.6525 WBERA에서 Alice가 100/1000 stake를 분배 기간 내내 유지하면 고립한 한 블록 기여분은 0.06525 WBERA입니다.",
+          "Vault A 기여분 0.6525 WBERA에서 Alice가 100/1000 stake를 분배 기간 내내 유지하면 고립한 한 블록 기여분은 0.06525 WBERA다.",
         boundary:
-          "중간 stake 변경·leftover reward·후속 notification·정수 반올림이 있으면 단순 10% 계산과 달라질 수 있습니다.",
+          "중간 stake 변경·leftover reward·후속 notification·정수 반올림이 있으면 단순 10% 계산과 달라질 수 있다.",
       },
       {
         id: "berachain-bgt-deprecation-boundary",
         sectionId: "failure-boundaries",
         intuition:
-          "새 Reward Vault emission은 WBERA이고, BGT는 과거 allowance를 정리하는 호환 경로에만 남아 있습니다.",
+          "새 Reward Vault emission은 WBERA이고, BGT는 과거 allowance를 정리하는 호환 경로에만 남아 있다.",
         workedExample:
-          "잔여 BGT allowance가 있으면 claim 과정에서 BERA로 redeem한 뒤 WBERA로 감싸 현재 reward와 함께 보낼 수 있습니다.",
+          "잔여 BGT allowance가 있으면 claim 과정에서 BERA로 redeem한 뒤 WBERA로 감싸 현재 reward와 함께 보낼 수 있다.",
         boundary:
-          "과거 BGT 설명을 현재 emission token의 동작으로 일반화하지 않습니다.",
+          "과거 BGT 설명을 현재 emission token의 동작으로 일반화하지 않는다.",
       },
     ],
     conceptStages: [
@@ -166273,7 +166273,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "현재 PoL에서 BERA, WBERA, BGT가 각각 맡는 일을 구분하세요.",
+        question: "현재 PoL에서 BERA, WBERA, BGT가 각각 맡는 일을 구분해 보자.",
         answerChecklist: [
           "BERA stake와 block production",
           "WBERA current emission",
@@ -166290,7 +166290,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "V가 H42를 제안한 뒤 보상 실행이 H43에서 시작되는 순서를 설명하세요.",
+          "V가 H42를 제안한 뒤 보상 실행이 H43에서 시작되는 순서를 설명해 보자.",
         answerChecklist: [
           "H42 proposer V",
           "H42 commit",
@@ -166307,7 +166307,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PoL transaction이 없거나 index 0이 아닐 때 왜 block 검증이 실패합니까?",
+          "PoL transaction이 없거나 index 0이 아닐 때 왜 block 검증이 실패할까?",
         answerChecklist: [
           "결정적 재구성",
           "expected hash",
@@ -166321,7 +166321,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "BeraChef가 active allocation을 쓰지 못할 때의 fallback 순서를 적으세요.",
+          "BeraChef가 active allocation을 쓰지 못할 때의 fallback 순서를 적어 보자.",
         answerChecklist: [
           "queued delay",
           "active allocation",
@@ -166335,7 +166335,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "1.305 WBERA, Vault A weight 50%, Alice stake 100/1000에서 고립한 한 block 기여분을 계산하세요.",
+          "1.305 WBERA, Vault A weight 50%, Alice stake 100/1000에서 고립한 한 block 기여분을 계산해 보자.",
         answerChecklist: [
           "Vault A 0.6525",
           "stake share 0.1",
@@ -166352,7 +166352,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Vault notification과 Alice의 실제 token transfer가 같은 순간이 아닌 이유를 설명하세요.",
+          "Vault notification과 Alice의 실제 token transfer가 같은 순간이 아닌 이유를 설명해 보자.",
         answerChecklist: [
           "undistributed reward",
           "rewardRate",
@@ -166366,7 +166366,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "H43의 PoL transaction hash가 예상값과 다를 때 어떤 상태까지 유효하고 어디서 block을 거부해야 합니까?",
+          "H43의 PoL transaction hash가 예상값과 다를 때 어떤 상태까지 유효하고 어디서 block을 거부해야 할까?",
         answerChecklist: [
           "H42 finality 유지",
           "H43 invalid",
@@ -166383,7 +166383,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "BeraChef가 준비되지 않은 경우 operator base와 vault path를 나누어 설명하세요.",
+          "BeraChef가 준비되지 않은 경우 operator base와 vault path를 나누어 설명해 보자.",
         answerChecklist: [
           "base 0.4 snapshot",
           "vault reward 0",
@@ -166397,7 +166397,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "분배 중 stake가 100에서 200으로 바뀌면 단순 10% 계산을 그대로 쓸 수 없는 이유를 설명하세요.",
+          "분배 중 stake가 100에서 200으로 바뀌면 단순 10% 계산을 그대로 쓸 수 없는 이유를 설명해 보자.",
         answerChecklist: [
           "time segments",
           "rewardPerToken delta",
@@ -166411,7 +166411,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "잔여 BGT allowance와 새 WBERA allowance가 함께 있을 때 claim 경로를 추적하세요.",
+          "잔여 BGT allowance와 새 WBERA allowance가 함께 있을 때 claim 경로를 추적해 보자.",
         answerChecklist: [
           "BGT allowance",
           "redeem to BERA",
@@ -166428,68 +166428,68 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Berachain Docs · PoL vNext overview · ec5709d5",
         href: "https://github.com/berachain/docs/blob/ec5709d51747490c0a77b765ac026633d4ec438b/general/proof-of-liquidity/overview.mdx",
         problem:
-          "Validator security와 current WBERA emission 경로를 구분해 연결해야 합니다.",
+          "Validator security와 current WBERA emission 경로를 구분해 연결해야 한다.",
         contribution:
-          "BERA block production, WBERA emission, BeraChef와 Reward Vault의 현재 역할을 설명합니다.",
-        assumptions: "Docs commit ec5709d5의 공개 설명을 기준으로 합니다.",
-        evidenceScope: "현재 actor와 보상 방향에 한정합니다.",
-        notClaim: "APR·parameter·token 가격을 영구 보장하지 않습니다.",
+          "BERA block production, WBERA emission, BeraChef와 Reward Vault의 현재 역할을 설명한다.",
+        assumptions: "Docs commit ec5709d5의 공개 설명을 기준으로 한다.",
+        evidenceScope: "현재 actor와 보상 방향에 한정한다.",
+        notClaim: "APR·parameter·token 가격을 영구 보장하지 않는다.",
         sectionId: "paper-berachain-overview",
       },
       {
         title: "BeaconKit · v1.4.1 · 0a91d178",
         href: "https://github.com/berachain/beacon-kit/tree/0a91d178147821bb41b7e1de092b0a501236b4ee",
         problem:
-          "CometBFT proposal과 EVM execution payload를 같은 block으로 검증해야 합니다.",
+          "CometBFT proposal과 EVM execution payload를 같은 block으로 검증해야 한다.",
         contribution:
-          "Engine API payload와 첫 inflation withdrawal의 고정된 구현을 제공합니다.",
+          "Engine API payload와 첫 inflation withdrawal의 고정된 구현을 제공한다.",
         assumptions:
-          "Stable tag v1.4.1과 matching execution client·chain spec을 함께 고정합니다.",
-        evidenceScope: "Consensus와 execution payload 경계입니다.",
+          "Stable tag v1.4.1과 matching execution client·chain spec을 함께 고정한다.",
+        evidenceScope: "Consensus와 execution payload 경계다.",
         notClaim:
-          "Block commit이 사용자 reward claim까지 끝냈다는 뜻은 아닙니다.",
+          "Block commit이 사용자 reward claim까지 끝냈다는 뜻은 아니다.",
         sectionId: "paper-berachain-beaconkit",
       },
       {
         title: "Bera-Reth · v1.4.4 · aa9bc73f",
         href: "https://github.com/berachain/bera-reth/tree/aa9bc73ffd49305ce0953c22b38f2affcbdabbd4",
         problem:
-          "이전 proposer reward 호출을 모든 실행 노드가 같은 transaction으로 재구성해야 합니다.",
+          "이전 proposer reward 호출을 모든 실행 노드가 같은 transaction으로 재구성해야 한다.",
         contribution:
-          "PoL transaction builder와 transaction 0 execution·validation 경로를 제공합니다.",
+          "PoL transaction builder와 transaction 0 execution·validation 경로를 제공한다.",
         assumptions:
-          "Stable tag v1.4.4와 Prague1 이후 chain configuration을 기준으로 합니다.",
-        evidenceScope: "H43이 H42 proposer를 처리하는 실행 경로입니다.",
+          "Stable tag v1.4.4와 Prague1 이후 chain configuration을 기준으로 한다.",
+        evidenceScope: "H43이 H42 proposer를 처리하는 실행 경로다.",
         notClaim:
-          "Transaction 생성만으로 H43 commit이나 vault 적립이 끝났다는 뜻은 아닙니다.",
+          "Transaction 생성만으로 H43 commit이나 vault 적립이 끝났다는 뜻은 아니다.",
         sectionId: "paper-berachain-reth",
       },
       {
         title: "Berachain contracts · 70e392fc snapshot",
         href: "https://github.com/berachain/contracts/tree/70e392fc83deec6a34bd11613f2a446eb6266588",
         problem:
-          "한 block reward를 operator와 vault로 나누고 사용자 stake에 시간 분배해야 합니다.",
+          "한 block reward를 operator와 vault로 나누고 사용자 stake에 시간 분배해야 한다.",
         contribution:
-          "Distributor·BlockRewardController·BeraChef·RewardVault source를 함께 고정합니다.",
+          "Distributor·BlockRewardController·BeraChef·RewardVault source를 함께 고정한다.",
         assumptions:
-          "Release tag가 없는 repository의 commit snapshot이며 배포 proxy bytecode는 별도 확인 대상입니다.",
-        evidenceScope: "공개 source의 보상 계산과 accounting 경로입니다.",
+          "Release tag가 없는 repository의 commit snapshot이며 배포 proxy bytecode는 별도 확인 대상이다.",
+        evidenceScope: "공개 source의 보상 계산과 accounting 경로다.",
         notClaim:
-          "Source 상수와 주소가 모든 network에서 영구 동일하다는 뜻은 아닙니다.",
+          "Source 상수와 주소가 모든 network에서 영구 동일하다는 뜻은 아니다.",
         sectionId: "paper-berachain-contracts",
       },
       {
         title: "Berachain Docs · BGT deprecation · ec5709d5",
         href: "https://github.com/berachain/docs/blob/ec5709d51747490c0a77b765ac026633d4ec438b/general/tokens/bgt.mdx",
         problem:
-          "과거 BGT PoL 설명과 현재 WBERA emission을 같은 구조로 섞으면 안 됩니다.",
+          "과거 BGT PoL 설명과 현재 WBERA emission을 같은 구조로 섞으면 안 된다.",
         contribution:
-          "2026-07-08 deprecation과 잔여 BGT claim 호환 경로를 구분합니다.",
+          "2026-07-08 deprecation과 잔여 BGT claim 호환 경로를 구분한다.",
         assumptions:
-          "Docs commit ec5709d5와 contracts snapshot을 함께 읽습니다.",
-        evidenceScope: "BGT의 현재 역할과 migration boundary입니다.",
+          "Docs commit ec5709d5와 contracts snapshot을 함께 읽는다.",
+        evidenceScope: "BGT의 현재 역할과 migration boundary다.",
         notClaim:
-          "모든 과거 balance가 자동으로 소멸했거나 사용자 조치가 언제나 필요 없다는 뜻은 아닙니다.",
+          "모든 과거 balance가 자동으로 소멸했거나 사용자 조치가 언제나 필요 없다는 뜻은 아니다.",
         sectionId: "paper-berachain-bgt",
       },
     ],
@@ -170053,30 +170053,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/omni-octane": {
     entryLevel: true,
     entryNote:
-      "CometBFT height 101과 EVM payload P101을 같은 block으로 뭉뚱그리지 않고 consensus·adapter·execution owner부터 나눕니다.",
+      "CometBFT의 높이 101과 EVM payload P101을 같은 블록으로 뭉뚱그리지 말고, 합의·연결·실행을 각각 누가 맡는지부터 나눈다.",
     coreIdea:
-      "Octane은 ABCI proposal/finalization과 versioned Engine API payload lifecycle을 번역하며 candidate, commit, canonical execution head와 EVM-log application receipts를 분리합니다.",
+      "Octane은 ABCI의 제안·확정 호출과 판본이 붙은 Engine API의 payload 생애를 서로 옮겨 주면서, 후보, commit, canonical 실행 head, EVM 로그를 앱에 반영한 확인을 각각 나눠 둔다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "octane-abci-engine-payload-envelope",
-        role: "CometBFT proposal의 single transaction과 EVM payload identity를 연결합니다.",
+        role: "CometBFT 제안의 거래 하나와 EVM payload의 식별 정보를 잇는다.",
       },
       {
         id: "octane-proposer-payload-build-attempt",
-        role: "FCU·payloadId·getPayload·timeout의 candidate build를 추적합니다.",
+        role: "FCU·payloadId·getPayload·timeout으로 이어지는 후보 build를 따라간다.",
       },
       {
         id: "octane-proposal-finalized-head-separation",
-        role: "newPayload candidate status, CometBFT commit과 finalized FCU를 분리합니다.",
+        role: "newPayload의 후보 status, CometBFT commit, 확정 단계의 FCU를 나눠 본다.",
       },
       {
         id: "octane-evm-event-branch-delivery",
-        role: "Finalized logs의 sorted per-event branch application을 설명합니다.",
+        role: "확정된 로그를 정렬해 이벤트별 분기에 반영하는 방식을 설명한다.",
       },
       {
         id: "octane-integration-release-gate",
-        role: "Pinned dependency·failure·reconciliation evidence로 integration을 채택합니다.",
+        role: "고정한 의존성, 실패 처리, 다시 맞춰 보기의 근거를 갖춰 연동을 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -170084,73 +170084,73 @@ export const ARTICLE_LEARNING: Readonly<
         id: "octane-abci-engine-payload-envelope",
         sectionId: "overview",
         intuition:
-          "합의 장부의 봉투 하나 안에 execution client가 만든 payload와 vote messages를 넣되 두 시스템의 책임은 그대로 나눕니다.",
+          "합의 장부의 봉투 하나에 실행 클라이언트가 만든 payload와 vote 메시지를 넣되, 두 시스템의 책임은 그대로 나눈다.",
         workedExample:
-          "Height 101의 single unsigned Cosmos transaction에 vote-extension messages와 payload P101을 encode합니다.",
+          "높이 101의 서명 없는 Cosmos 거래 하나에 vote-extension 메시지와 payload P101을 인코딩한다.",
         boundary:
-          "봉투가 하나라는 사실은 CometBFT가 EVM을 실행한다거나 Engine API가 consensus를 소유한다는 뜻이 아닙니다.",
+          "봉투가 하나라고 해서 CometBFT가 EVM을 실행한다거나 Engine API가 합의를 맡는다는 뜻은 아니다.",
       },
       {
         id: "octane-proposer-payload-build-attempt",
         sectionId: "proposal-build",
         intuition:
-          "Payload ID는 완성된 block 번호가 아니라 한 client의 제한된 build 작업을 다시 찾는 ticket입니다.",
+          "payload ID는 완성된 블록 번호가 아니라, 한 클라이언트의 시간 제한이 있는 build 작업을 다시 찾는 번호표다.",
         workedExample:
-          "H100 위 FCU V3가 payloadId를 만들고 configured delay 뒤 getPayload V3가 P101을 돌려줍니다.",
+          "H100 위의 FCU V3가 payloadId를 만들고, 설정한 대기 뒤에 getPayload V3가 P101을 돌려준다.",
         boundary:
-          "Payload ID는 restart·expiry·unknown payload를 넘는 durable identifier나 commit receipt가 아닙니다.",
+          "payload ID는 재시작·만료·unknown payload를 넘겨 쓸 수 있는 영구 식별자나 commit 영수증이 아니다.",
       },
       {
         id: "octane-proposal-finalized-head-separation",
         sectionId: "validate-finalize",
         intuition:
-          "실행해 볼 만한 candidate, 합의로 고른 block, local canonical execution head는 서로 다른 문을 통과합니다.",
+          "실행해 볼 만한 후보, 합의로 고른 블록, 로컬 canonical 실행 head는 서로 다른 문을 지난다.",
         workedExample:
-          "newPayload(P101)=VALID 뒤 height 101 commit이 확인되면 FCU가 같은 hash를 head·safe·finalized에 놓습니다.",
+          "newPayload(P101)=VALID를 받은 뒤 높이 101의 commit이 확인되면, FCU가 같은 해시를 head·safe·finalized에 놓는다.",
         boundary:
-          "VALID만으로 consensus finality가 생기지 않고 commit만으로 EVM payload validity를 대신하지 않습니다.",
+          "VALID만으로는 합의의 finality가 생기지 않고, commit만으로 EVM payload의 유효성 판정을 대신할 수도 없다.",
       },
       {
         id: "octane-evm-event-branch-delivery",
         sectionId: "event-release",
         intuition:
-          "Finalized log마다 임시 장부를 열어 processor가 성공한 event만 state에 쓰는 부분 적용 경계입니다.",
+          "확정된 로그마다 임시 장부를 열어, processor가 성공한 이벤트만 상태에 쓴다. 일부만 반영될 수 있는 경계다.",
         workedExample:
-          "정렬된 events 5개 중 네 branch만 write되면 coverage 0.8과 failed event 1개를 남깁니다.",
+          "정렬한 이벤트 5개 중 네 분기만 쓰이면, 적용 비율 0.8과 실패한 이벤트 1개를 남긴다.",
         boundary:
-          "한 event 성공을 block 전체 원자성, cross-chain delivery나 exactly-once external effect로 확대하지 않습니다.",
+          "이벤트 하나의 성공을 블록 전체의 원자성, 체인 사이 전달, 외부 효과의 정확히 한 번 실행으로 넓혀 읽지 않는다.",
       },
       {
         id: "octane-integration-release-gate",
         sectionId: "event-release",
         intuition:
-          "Repo·client·fork·processor 세대와 negative fixtures를 같은 manifest로 재생하는 최종 검수입니다.",
+          "저장소·클라이언트·fork·processor의 판본과 실패 사례 입력을 같은 목록으로 고정해 다시 돌려 보는 마지막 점검이다.",
         workedExample:
-          "INVALID·SYNCING·unknown payload·timeout·restart·event panic을 canary에서 실행하고 prior binary/config rollback을 확인합니다.",
+          "INVALID·SYNCING·unknown payload·timeout·재시작·이벤트 panic을 시험 배포(canary)에서 돌려 보고, 이전 실행 파일과 설정으로 되돌리기를 확인한다.",
         boundary:
-          "README의 목표나 한 happy-path block을 모든 Engine client compatibility·production readiness로 일반화하지 않습니다.",
+          "README에 적힌 목표나 정상 경로를 지난 블록 하나를, 모든 Engine 클라이언트와의 호환성이나 운영 준비 완료로 일반화하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 boundary",
-        relation: "Consensus와 execution payload envelope를 구분합니다.",
+        relation: "합의 쪽 자료와 실행 payload envelope를 구분한다.",
         concepts: ["octane-abci-engine-payload-envelope"],
       },
       {
         label: "01 build",
-        relation: "Candidate build attempt와 timeout을 추적합니다.",
+        relation: "후보 build 시도와 timeout을 따라간다.",
         concepts: ["octane-proposer-payload-build-attempt"],
       },
       {
         label: "02 finalize",
         relation:
-          "Payload verdict와 consensus commit을 canonical head로 연결합니다.",
+          "payload 판정과 합의 commit이 canonical head로 이어지는 과정을 본다.",
         concepts: ["octane-proposal-finalized-head-separation"],
       },
       {
         label: "03 effects",
-        relation: "Event branches를 조정하고 integration release를 판단합니다.",
+        relation: "이벤트 분기를 다시 맞춰 보고 연동을 배포할지 판단한다.",
         concepts: [
           "octane-evm-event-branch-delivery",
           "octane-integration-release-gate",
@@ -170161,7 +170161,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CometBFT·Halo/Octane·execution client가 height 101에서 각각 소유하는 판단을 구분하세요.",
+          "높이 101에서 CometBFT, Halo·Octane, 실행 클라이언트는 각각 어떤 판단을 맡을까?",
         answerChecklist: [
           "proposal/vote/commit",
           "ABCI adapter/message",
@@ -170175,7 +170175,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "H100/A100에서 payload P101 proposal transaction을 만드는 순서를 적으세요.",
+          "H100/A100에서 payload P101을 담은 제안 거래를 만드는 순서는 무엇일까?",
         answerChecklist: [
           "local head/AppHash",
           "FCU attributes",
@@ -170193,7 +170193,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Payload ID가 block hash·commit receipt·cross-node durable ID가 아닌 이유를 설명하세요.",
+          "payload ID가 블록 해시도, commit 영수증도, 노드 사이에서 오래 쓰는 ID도 아닌 까닭은 무엇일까?",
         answerChecklist: [
           "build attempt",
           "client-local",
@@ -170207,7 +170207,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "FCU 0.15초, build delay 0.40초, get 0.20초, encode 0.05초일 때 PrepareProposal 시간을 계산하고 10초 budget과 비교하세요.",
+          "FCU 0.15초, build delay 0.40초, get 0.20초, encode 0.05초라면 PrepareProposal 시간은 얼마이며 10초 한도와 견주면 어떨까?",
         answerChecklist: [
           "sum 0.80s",
           "same attempt",
@@ -170221,7 +170221,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "newPayload VALID·INVALID·SYNCING과 CometBFT commit·finalized FCU의 차이를 설명하세요.",
+          "newPayload의 VALID·INVALID·SYNCING과 CometBFT commit, 확정 단계의 FCU는 어떻게 다를까?",
         answerChecklist: [
           "typed verdict",
           "INVALID reject",
@@ -170235,7 +170235,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Observed events 5개 중 branch 4개가 write됐을 때 coverage와 남길 receipt를 계산하세요.",
+          "관찰한 이벤트 5개 중 분기 4개가 쓰였다면 적용 비율은 얼마이고 무엇을 확인 기록으로 남겨야 할까?",
         answerChecklist: [
           "4/5",
           "0.8",
@@ -170249,7 +170249,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Optimistic build가 stale height이거나 restart 뒤 payload ID가 unknown인 fixture를 처리하세요.",
+          "optimistic build의 높이가 낡았거나 재시작 뒤 payload ID를 모를 때의 시험 사례는 어떻게 처리할까?",
         answerChecklist: [
           "height/generation compare",
           "discard stale ID",
@@ -170266,7 +170266,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Network error·INVALID·SYNCING·unknown payload를 safety/liveness 표로 분류하고 retry 정책을 설계하세요.",
+          "네트워크 오류·INVALID·SYNCING·unknown payload를 안전성(safety)과 진행성(liveness) 표로 나누고 재시도 정책을 설계해 보자.",
         answerChecklist: [
           "typed class",
           "INVALID no retry",
@@ -170284,7 +170284,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 event processor가 panic한 5-event block의 reconciliation ledger를 설계하세요.",
+          "이벤트 5개짜리 블록에서 두 번째 event processor가 panic을 냈을 때, 다시 맞춰 볼 장부를 설계해 보자.",
         answerChecklist: [
           "sorted log index",
           "per-event branch",
@@ -170299,7 +170299,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Octane·execution client integration canary와 hard rollback matrix를 작성하세요.",
+          "Octane과 실행 클라이언트 연동의 canary 시험과 강제 되돌리기 표를 작성해 보자.",
         answerChecklist: [
           "commit/dependencies",
           "fork/capabilities/JWT",
@@ -170317,91 +170317,91 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Omni Octane repository snapshot · 9864f25",
         href: "https://github.com/omni-network/omni/tree/9864f25fa9bcb473ee34d2442012fc5fbd2683ea",
         problem:
-          "CometBFT application과 EVM execution client의 concrete integration을 확인해야 합니다.",
+          "CometBFT 앱과 EVM 실행 클라이언트가 실제로 어떻게 이어지는지 확인해야 한다.",
         contribution:
-          "Pinned Halo·Octane·Engine client source snapshot을 제공합니다.",
+          "고정한 Halo·Octane·Engine 클라이언트 소스 snapshot을 제공한다.",
         assumptions:
-          "Commit·dependencies·genesis/fork/client config를 고정합니다.",
-        evidenceScope: "해당 public source snapshot에 한정합니다.",
+          "commit, 의존성, genesis·fork·클라이언트 설정을 고정한다.",
+        evidenceScope: "해당 공개 소스 snapshot에 한정한다.",
         notClaim:
-          "Moving main·all-client compatibility·production readiness가 아닙니다.",
+          "계속 바뀌는 main 브랜치, 모든 클라이언트와의 호환성, 운영 준비 완료를 뜻하지 않는다.",
         sectionId: "paper-octane-snapshot",
       },
       {
         title: "Octane README · work-in-progress status",
         href: "https://github.com/omni-network/omni/blob/9864f25fa9bcb473ee34d2442012fc5fbd2683ea/octane/README.md",
-        problem: "Framework goal과 현재 status를 분리해야 합니다.",
-        contribution: "ABCI 2.0·Engine API modular goal과 WIP 경계를 밝힙니다.",
-        assumptions: "같은 commit source/tests와 함께 읽습니다.",
-        evidenceScope: "Project-declared goal/status입니다.",
-        notClaim: "Client parity·security·performance 결과가 아닙니다.",
+        problem: "프레임워크의 목표와 지금 상태를 나눠 봐야 한다.",
+        contribution: "ABCI 2.0·Engine API를 모듈로 묶겠다는 목표와, 아직 작업 중(WIP)이라는 경계를 밝힌다.",
+        assumptions: "같은 commit의 소스·테스트와 함께 읽는다.",
+        evidenceScope: "프로젝트가 선언한 목표와 상태다.",
+        notClaim: "클라이언트 간 동일 동작, 보안, 성능의 결과가 아니다.",
         sectionId: "paper-octane-readme",
       },
       {
         title: "Octane ABCI proposal bridge · 9864f25",
         href: "https://github.com/omni-network/omni/blob/9864f25fa9bcb473ee34d2442012fc5fbd2683ea/octane/evmengine/keeper/abci.go",
         problem:
-          "Proposal budget 안에서 execution payload를 만들고 encode해야 합니다.",
+          "제안에 주어진 시간 안에 실행 payload를 만들어 인코딩해야 한다.",
         contribution:
-          "Timeout·optimistic build·V3 build/get·single transaction path를 구현합니다.",
+          "timeout, optimistic build, V3 build·get, 거래 하나로 담는 경로를 구현한다.",
         assumptions:
-          "Pinned dependencies와 provider/config state를 사용합니다.",
-        evidenceScope: "Pinned proposal-build source입니다.",
-        notClaim: "Payload ID durability·generic 10-second SLA가 아닙니다.",
+          "고정한 의존성과 provider·설정 상태를 사용한다.",
+        evidenceScope: "고정한 제안 생성 소스다.",
+        notClaim: "payload ID의 내구성이나 일반적인 10초 SLA를 뜻하지 않는다.",
         sectionId: "paper-octane-abci",
       },
       {
         title: "Octane finalized payload handler · 9864f25",
         href: "https://github.com/omni-network/omni/blob/9864f25fa9bcb473ee34d2442012fc5fbd2683ea/octane/evmengine/keeper/msg_server.go",
         problem:
-          "Committed payload를 canonical execution head와 application state에 반영해야 합니다.",
+          "commit된 payload를 canonical 실행 head와 앱 상태에 반영해야 한다.",
         contribution:
-          "Finalize guard·revalidation·newPayload·FCU·head update 순서를 구현합니다.",
+          "Finalize 검사, 재검증, newPayload, FCU, head 갱신 순서를 구현한다.",
         assumptions:
-          "Same payload/commit context와 reachable matching client를 사용합니다.",
-        evidenceScope: "Pinned finalize source path입니다.",
+          "같은 payload·commit 문맥과, 접속할 수 있고 맞는 클라이언트를 사용한다.",
+        evidenceScope: "고정한 확정 단계 소스 경로다.",
         notClaim:
-          "Bounded retry·cross-node durability·external effect completion이 아닙니다.",
+          "끝이 정해진 재시도, 노드 사이의 내구성, 외부 효과의 완료를 뜻하지 않는다.",
         sectionId: "paper-octane-finalize",
       },
       {
         title: "Ethereum execution-apis snapshot · 5aebdfdd",
         href: "https://github.com/ethereum/execution-apis/tree/5aebdfdd45cadeb723be4bd45b4611b71c8b1c85",
         problem:
-          "Consensus·execution clients가 typed payload protocol을 공유해야 합니다.",
-        contribution: "Versioned Engine methods·schemas·statuses를 규정합니다.",
+          "합의 클라이언트와 실행 클라이언트가 타입이 정해진 payload 규약을 함께 써야 한다.",
+        contribution: "판본이 붙은 Engine 메서드·schema·status를 규정한다.",
         assumptions:
-          "Active fork·capability·exact method version을 고정합니다.",
-        evidenceScope: "Pinned Engine API protocol surface입니다.",
+          "적용 중인 fork, capability, 정확한 메서드 판본을 고정한다.",
+        evidenceScope: "고정한 Engine API 규약 범위다.",
         notClaim:
-          "Octane packaging·retry·client compatibility 보장이 아닙니다.",
+          "Octane의 포장 방식·재시도·클라이언트 호환성을 보장하지 않는다.",
         sectionId: "paper-engine-api-contract",
       },
       {
         title: "Octane EVM event bridge · 9864f25",
         href: "https://github.com/omni-network/omni/blob/9864f25fa9bcb473ee34d2442012fc5fbd2683ea/octane/evmengine/keeper/events.go",
         problem:
-          "Finalized EVM logs를 deterministic application inputs로 전달해야 합니다.",
+          "확정된 EVM 로그를 결정적인 앱 입력으로 전달해야 한다.",
         contribution:
-          "Filter·sort·verify와 per-event branch boundary를 제공합니다.",
+          "필터·정렬·검증과 이벤트별 분기 경계를 제공한다.",
         assumptions:
-          "Processor registry, block hash, RPC와 store semantics를 고정합니다.",
-        evidenceScope: "Pinned event fetch/delivery source입니다.",
+          "processor 등록 목록, 블록 해시, RPC, 저장소 동작을 고정한다.",
+        evidenceScope: "고정한 이벤트 가져오기·전달 소스다.",
         notClaim:
-          "All-events atomicity·cross-chain delivery·exactly once가 아닙니다.",
+          "모든 이벤트의 원자성, 체인 사이 전달, 정확히 한 번 실행을 뜻하지 않는다.",
         sectionId: "paper-octane-events",
       },
       {
         title: "Omni Engine client V3 adapter · 9864f25",
         href: "https://github.com/omni-network/omni/blob/9864f25fa9bcb473ee34d2442012fc5fbd2683ea/lib/ethclient/engineclient.go",
         problem:
-          "Authenticated transport와 typed status/error를 처리해야 합니다.",
+          "인증된 전송과 타입이 정해진 status·오류를 처리해야 한다.",
         contribution:
-          "V3 methods·JWT·HTTP timeout·error conversion을 구현합니다.",
-        assumptions: "Exact schema/endpoint/JWT/client profile을 고정합니다.",
-        evidenceScope: "Pinned Engine client source입니다.",
+          "V3 메서드, JWT, HTTP timeout, 오류 변환을 구현한다.",
+        assumptions: "정확한 schema·endpoint·JWT·클라이언트 구성을 고정한다.",
+        evidenceScope: "고정한 Engine 클라이언트 소스다.",
         notClaim:
-          "Capability negotiation·all versions/clients·availability 보장이 아닙니다.",
+          "capability 협상, 모든 판본·클라이언트, 가용성을 보장하지 않는다.",
         sectionId: "paper-octane-engine-client",
       },
     ],

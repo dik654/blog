@@ -13,25 +13,25 @@ const SCENES = [
     label: "Log 가져와 정렬",
     summary: "EP101 logs 5개 · log index 순",
     done: 0,
-    note: "FCU가 성공하면 Octane은 등록된 processor의 address·topics로 EP101의 logs를 가져와 log index 순으로 줄 세웁니다. 이때 execution head는 이미 EP101이고, 아래 parent state에는 아직 어떤 event effect도 없습니다.",
+    note: "FCU가 성공하면 Octane은 등록한 processor의 address·topics로 EP101의 로그를 가져와 log index 순으로 줄 세운다. 이때 실행 head는 이미 EP101이지만, 아래 부모 상태에는 아직 어떤 이벤트의 효과도 없다.",
   },
   {
-    label: "성공한 branch는 합칩니다",
+    label: "성공한 branch는 합친다",
     summary: "L0 · L1 → Write",
     done: 2,
-    note: "각 event는 parent state의 사본처럼 쓰는 CacheMultiStore branch 위에서 실행됩니다. Processor가 성공하면 그 branch의 변경을 parent state에 씁니다(Write).",
+    note: "이벤트마다 부모 상태의 사본처럼 쓰는 CacheMultiStore 분기 위에서 실행한다. processor가 성공하면 그 분기에서 바뀐 내용을 부모 상태에 쓴다(Write).",
   },
   {
-    label: "실패한 branch만 버립니다",
+    label: "실패한 branch만 버린다",
     summary: "L2 error·panic → 버림",
     done: 3,
-    note: "L2 processor가 error나 panic을 내면(가정) 그 branch의 변경만 버립니다. 이미 합친 L0·L1은 그대로 남고, 처리는 멈추지 않고 다음 event로 넘어갑니다.",
+    note: "L2 processor가 error나 panic을 내면(가정) 그 분기에서 바뀐 내용만 버린다. 이미 합친 L0·L1은 그대로 남고, 처리는 멈추지 않은 채 다음 이벤트로 넘어간다.",
   },
   {
-    label: "끝까지 진행합니다",
+    label: "끝까지 진행한다",
     summary: "Write 4 / 관찰 5 = 0.8 · 실패 1",
     done: 5,
-    note: "L3·L4도 각자 branch에서 성공해 합쳐집니다. Block 전체가 all-or-nothing이 아니라 event 하나만 빠진 결과입니다. 0.8은 block 성공률이 아니며, 실패 event의 block·log index·processor를 따로 남겨야 이 빠짐을 찾을 수 있습니다.",
+    note: "L3·L4도 각자의 분기에서 성공해 합쳐진다. 블록 전체가 통째로 취소되지 않고 이벤트 하나만 빠진다. 0.8은 블록 성공률이 아니며, 실패한 이벤트의 블록·log index·processor를 따로 남겨야 빠진 것을 찾을 수 있다.",
   },
 ] as const;
 
@@ -39,9 +39,9 @@ export default function EventBranchViz() {
   return (
     <SceneShell
       eyebrow="EP101 logs · event별 branch"
-      title="Event 하나가 실패해도 그 branch만 버리고 다음 event로 갑니다"
-      description="한 줄이 log 하나입니다. 다섯 개 중 네 개가 성공하는 숫자는 아래 수식의 가정과 같고, 실패한 것이 L2라는 위치는 그림을 위한 가정입니다."
-      ariaLabel="EP101 log 다섯 개를 event별 branch에서 처리해 네 개만 parent state에 쓰는 과정"
+      title="이벤트 하나가 실패하면 그 분기만 버리고 넘어간다"
+      description="한 줄이 로그 하나다. 다섯 개 가운데 네 개가 성공한다는 숫자는 아래 수식의 가정과 같고, 실패한 것이 L2라는 위치는 그림을 위한 가정이다."
+      ariaLabel="EP101 로그 다섯 개를 이벤트별 분기에서 처리해 네 개만 부모 상태에 쓰는 과정"
       scenes={SCENES}
       render={(active) => {
         const done = SCENES[active].done;

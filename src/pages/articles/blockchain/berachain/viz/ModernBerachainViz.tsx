@@ -110,15 +110,15 @@ const STATES: readonly {
 ] as const;
 
 const NOTES = [
-  "설명용 fixture입니다. V의 Reward Vault allocation은 A 50%, B 50%이고 DES는 0%입니다. Alice는 Vault A 전체 1,000 units 중 100 units를 분배 기간 내내 유지합니다.",
-  "BERA stake는 active set과 proposer probability에 쓰입니다. 제안자가 payload를 만들었다고 block이나 reward가 확정된 것은 아닙니다.",
-  "CometBFT commit은 H42의 ordering과 state를 확정합니다. Reward allocation은 그 결과를 입력으로 받는 다음 state transition입니다.",
-  "BRIP-0004 이후 Bera-Reth는 H43의 첫 transaction을 protocol이 직접 만듭니다. 인자는 H43 제안자가 아니라 H42의 proposer pubkey입니다.",
-  "Current contract snapshot은 operator base 0.4 WBERA와 Reward Vault path 1.305 WBERA를 분리합니다. BeraChef가 준비되지 않으면 vault 몫은 0이 될 수 있습니다.",
-  "Distributor는 선택적 Dedicated Emission Stream을 먼저 처리한 뒤 BeraChef weight를 적용합니다. 이 fixture에서는 DES를 0으로 두어 50% allocation만 계산합니다.",
-  "notifyRewardAmount는 0.6525 WBERA를 Alice에게 즉시 송금하지 않습니다. 남은 reward와 합쳐 시간당 rate를 다시 정합니다.",
-  "0.06525 WBERA는 한 block 기여분만 고립한 계산입니다. 실제 earned()는 경과 시간, totalSupply, 기존 reward와 새 notify를 모두 반영합니다.",
-  "2026년 7월 이후 새 Reward Vault emission은 WBERA입니다. BGT는 deprecated 상태이며 legacy allowance를 WBERA claim으로 정리하는 호환 경로만 남아 있습니다.",
+  "V의 Reward Vault allocation은 A 50%, B 50%이고 DES는 0%인 설명용 fixture다. Alice는 Vault A 전체 1,000 units 중 100 units를 분배 기간 내내 유지한다.",
+  "BERA stake는 active set과 proposer probability에 쓰인다. 제안자가 payload를 만들었다고 block이나 reward가 확정된 것은 아니다.",
+  "CometBFT commit은 H42의 ordering과 state를 확정한다. Reward allocation은 그 결과를 입력으로 받는 다음 state transition이다.",
+  "BRIP-0004 이후 Bera-Reth는 H43의 첫 transaction을 protocol이 직접 만든다. 인자는 H43 제안자가 아니라 H42의 proposer pubkey다.",
+  "Current contract snapshot은 operator base 0.4 WBERA와 Reward Vault path 1.305 WBERA를 분리한다. BeraChef가 준비되지 않으면 vault 몫은 0이 될 수 있다.",
+  "Distributor는 선택적 Dedicated Emission Stream을 먼저 처리한 뒤 BeraChef weight를 적용한다. 이 fixture에서는 DES를 0으로 두어 50% allocation만 계산한다.",
+  "notifyRewardAmount는 0.6525 WBERA를 Alice에게 즉시 송금하지 않는다. 남은 reward와 합쳐 시간당 rate를 다시 정한다.",
+  "0.06525 WBERA는 한 block 기여분만 고립한 계산이다. 실제 earned()는 경과 시간, totalSupply, 기존 reward와 새 notify를 모두 반영한다.",
+  "2026년 7월 이후 새 Reward Vault emission은 WBERA다. BGT는 deprecated 상태이며 legacy allowance를 WBERA claim으로 정리하는 호환 경로만 남아 있다.",
 ] as const;
 
 const laneClass = (active: boolean) =>
@@ -157,9 +157,9 @@ export function BerachainRewardLifecycleViz() {
   return (
     <VizFrame
       eyebrow="Berachain · block H42의 보상 한 건"
-      title="제안자의 보상은 다음 블록 첫 transaction에서 vault로 들어갑니다"
-      description="Consensus·Bera-Reth system call·BeraChef allocation·Reward Vault accounting이 같은 사건을 서로 다른 상태로 처리합니다."
-      note="수치는 설명용 fixture입니다. 제어 순서는 BeaconKit v1.4.1, Bera-Reth v1.4.4, contracts commit 70e392fc와 docs commit ec5709d5에 맞췄습니다."
+      title="제안자의 보상은 다음 블록 첫 transaction에서 vault로 들어간다"
+      description="Consensus·Bera-Reth system call·BeraChef allocation·Reward Vault accounting이 같은 사건을 서로 다른 상태로 처리한다."
+      note="수치는 설명용 fixture다. 제어 순서는 BeaconKit v1.4.1, Bera-Reth v1.4.4, contracts commit 70e392fc와 docs commit ec5709d5에 맞췄다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >
@@ -228,8 +228,8 @@ export function BerachainBoundaryViz() {
   return (
     <figure data-viz="berachain-state-boundaries" className="not-prose my-8 border-y border-border py-5">
       <figcaption>
-        <p className="text-xs font-bold text-primary">다섯 결정은 연결되지만 같은 상태가 아닙니다</p>
-        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">각 단계에서 무엇을 확정했는지와 아직 확정하지 못한 것을 나눠야 합니다.</p>
+        <p className="text-xs font-bold text-primary">다섯 결정은 연결되지만 같은 상태가 아니다</p>
+        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">각 단계에서 무엇을 확정했는지와 아직 확정하지 못한 것을 나눠야 한다.</p>
       </figcaption>
       <div data-viz-canvas className="mt-5 grid gap-px bg-border p-px">
         <div className="hidden grid-cols-[9rem_minmax(0,1.2fr)_minmax(0,1.2fr)_minmax(0,1fr)] gap-px bg-border text-[10px] font-black text-muted-foreground lg:grid">
@@ -261,8 +261,8 @@ export function BerachainFailureViz() {
   return (
     <figure data-viz="berachain-failure-boundaries" className="not-prose my-8 border-y border-border py-5">
       <figcaption>
-        <p className="text-xs font-bold text-primary">실패해도 모든 단계가 같은 방식으로 0이 되지는 않습니다</p>
-        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">어느 상태가 남고 어느 fallback이 선택되는지 source 기준으로 구분합니다.</p>
+        <p className="text-xs font-bold text-primary">실패해도 모든 단계가 같은 방식으로 0이 되지는 않는다</p>
+        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">어느 상태가 남고 어느 fallback이 선택되는지 source 기준으로 구분한다.</p>
       </figcaption>
       <div data-viz-canvas className="mt-5 grid gap-px bg-border p-px">
         {FAILURES.map(([failure, behavior, result], index) => (

@@ -846,4 +846,21 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "ibc-boundary" },
     ],
   },
+  "omni-octane": {
+    scenes: [
+      { target: "overview" },
+      { target: "proposal-build" },
+      { target: "validate-finalize" },
+      { target: "event-release" },
+    ],
+  },
+  "berachain": {
+    scenes: [
+      { target: "overview" },
+      { target: "block-finality" },
+      { target: "system-transaction" },
+      { target: "vault-accounting" },
+      { target: "failure-boundaries" },
+    ],
+  },
 };

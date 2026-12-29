@@ -22,31 +22,31 @@ const SCENES = [
     label: "Height 101인가?",
     summary: "기준점 H100 · A100",
     lit: ["check"] as readonly Step[],
-    note: "Proposer는 keeper의 execution head H100과 현재 block header의 AppHash A100을 읽습니다. 다음 proposer라고 미리 판단해 시작해 둔 optimistic payload가 있으면, 그 height가 101인지 먼저 봅니다.",
+    note: "제안자는 keeper의 실행 head H100과 지금 블록 header의 AppHash A100을 읽는다. 다음 제안자라고 미리 보고 시작해 둔 optimistic payload가 있으면, 그 높이가 101인지부터 본다.",
   },
   {
     label: "같으면 ID 재사용",
     summary: "optimistic hit → FCU 생략",
     lit: ["check", "reuse", "get"] as readonly Step[],
-    note: "Height가 101이면 미리 받아 둔 payload ID를 그대로 씁니다. 이 경로에서 얼마나 기다리는지는 글이 따로 말하지 않으므로 시간 막대에 넣지 않았습니다.",
+    note: "높이가 101이면 미리 받아 둔 payload ID를 그대로 쓴다. 이 경로에서 얼마나 기다리는지는 글이 따로 말하지 않으므로 시간 막대에 넣지 않았다.",
   },
   {
     label: "다르면 새 build",
     summary: "FCU(H100, attributes) → id101",
     lit: ["check", "fcu", "delay", "get"] as readonly Step[],
-    note: "Height가 다르면 forkchoiceUpdatedV3에 H100과 payload attributes를 보내 새 build를 시작하고 id101을 받습니다. 설정된 build delay를 기다린 뒤 getPayloadV3(id101)로 P101을 받습니다.",
+    note: "높이가 다르면 forkchoiceUpdatedV3에 H100과 payload 속성을 보내 새 build를 시작하고 id101을 받는다. 설정한 build delay를 기다린 뒤 getPayloadV3(id101)로 P101을 받는다.",
   },
   {
-    label: "Transaction 하나로 포장",
+    label: "거래 하나로 포장",
     summary: "P101 + blob commitments + votes → C101",
     lit: ["get", "encode"] as readonly Step[],
-    note: "P101과 blob commitments, 이전 height의 vote messages를 한 unsigned Cosmos transaction으로 encode해 proposal C101에 넣습니다. id101은 execution client의 local cache에 속한 표식이라 restart·expiry를 넘어 남는 영수증이 아닙니다.",
+    note: "P101과 blob commitment, 이전 높이의 vote 메시지를 서명 없는 Cosmos 거래 하나로 인코딩해 제안 C101에 넣는다. id101은 실행 클라이언트의 로컬 캐시에 속한 표식이라 재시작이나 만료 뒤까지 남는 영수증이 아니다.",
   },
   {
     label: "새 build 한 번의 시간",
     summary: "0.15+0.40+0.20+0.05 = 0.80초 < 10초",
     lit: ["fcu", "delay", "get", "encode"] as readonly Step[],
-    note: "네 시간은 설명용 가정이며 측정값이 아닙니다. 10초 막대 위에서 0.80초는 8%입니다. 그러나 평균 한 번만 보고 충분하다고 판단할 수 없고, retry가 context를 다 쓰면 빈 proposal 경로가 가능하므로 cold build·optimistic hit·unknown payload·timeout을 따로 봐야 합니다.",
+    note: "네 시간은 설명용 가정이며 측정값이 아니다. 10초 막대에서 0.80초는 8%를 차지한다. 그러나 평균 한 번만 보고 충분하다고 할 수는 없고, 재시도가 context를 다 쓰면 빈 제안 경로로 갈 수 있으므로 cold build·optimistic hit·unknown payload·timeout을 따로 봐야 한다.",
   },
 ] as const;
 
@@ -89,9 +89,9 @@ export default function PrepareBuildViz() {
   return (
     <SceneShell
       eyebrow="PrepareProposal · height 101"
-      title="P101은 ID를 재사용하거나 새로 build한 뒤 transaction 하나로 포장됩니다"
-      description="파란 테두리가 그 장면에서 지나는 단계입니다. Optimistic payload는 다음 proposer라고 미리 판단해 일찍 시작해 둔 build이고, payload ID는 execution client가 그 build를 다시 찾는 local 표식입니다."
-      ariaLabel="PrepareProposal의 payload ID 재사용과 새 build 분기, 포장, 시간 합계"
+      title="P101은 ID를 다시 쓰거나 새로 만들어 거래 하나에 담는다"
+      description="파란 테두리가 그 장면에서 지나는 곳이다. optimistic payload는 다음 제안자라고 미리 보고 일찍 시작해 둔 build이고, payload ID는 실행 클라이언트가 그 build를 다시 찾는 로컬 표식이다."
+      ariaLabel="PrepareProposal에서 payload ID를 다시 쓰는 갈래와 새 build 갈래, 포장, 시간 합계"
       scenes={SCENES}
       render={(active) => {
         const lit = new Set<Step>(SCENES[active].lit);
@@ -123,7 +123,7 @@ export default function PrepareBuildViz() {
               className="mt-3"
               scenes={[
                 <p key="wait" className="rounded-lg border border-dashed border-border px-3 py-2 text-[11px] leading-5 text-muted-foreground sm:text-xs">
-                  마지막 장면에서 새 build 한 번의 시간을 10초 한도와 비교합니다. 네 시간은 설명용 가정입니다.
+                  마지막 장면에서 새 build 한 번의 시간을 10초 한도와 비교한다. 네 시간은 설명용 가정이다.
                 </p>,
                 <div key="time" className="grid gap-2 sm:grid-cols-2 sm:gap-x-6">
                   <TimeBar max={LIMIT} label={`10초 context 한도 안의 ${TOTAL.toFixed(2)}초 (가정)`} />

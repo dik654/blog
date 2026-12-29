@@ -95,16 +95,16 @@ export function CosmosEvmMapReturn({
   const next = evmArticles[currentIndex + 1];
 
   return (
-    <section id="return-map" className="scroll-mt-20 border-y border-border py-6">
-      <h2 className="text-xs font-bold text-primary">부모 지도에 돌려줄 사실</h2>
+    <aside id="return-map" aria-labelledby="cosmos-evm-summary" className="not-prose scroll-mt-20 border-y border-border py-6">
+      <p id="cosmos-evm-summary" className="text-xs font-bold text-primary">이 글에서 확인한 것</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">{closure}</p>
-      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs">
+      <nav aria-label="목차와 앞뒤 글" className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs">
         <Link to={PARENT_HREF} className="inline-flex min-h-11 items-center border-b border-border font-bold hover:border-primary hover:text-primary">
-          직속 부모: Cosmos EVM 통합 ↗
+          Cosmos EVM 통합 ↗
         </Link>
         {previous ? <Link to={`/cs/blockchain/${previous.slug}`} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary">← {previous.title}</Link> : null}
         {next ? <Link to={`/cs/blockchain/${next.slug}`} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary">{next.title} →</Link> : null}
-      </div>
-    </section>
+      </nav>
+    </aside>
   );
 }

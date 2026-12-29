@@ -5,7 +5,7 @@ export const officialBerachainCodeRefs: Record<string, CodeRef> = {
     path: "beacon-kit/beacon/validator/block_builder.go",
     lang: "go",
     highlight: [1, 28],
-    desc: "BuildBlockAndSidecars — CometBFT가 고른 제안자가 Engine API payload와 예상 withdrawal을 받아 BeaconKit block을 조립합니다.",
+    desc: "BuildBlockAndSidecars — CometBFT가 고른 제안자가 Engine API payload와 예상 withdrawal을 받아 BeaconKit block을 조립한다.",
     code: `// Get the payload for the block.
 envelope, err := s.retrieveExecutionPayload(ctx, st, parentBlockRoot, slotData)
 if err != nil {
@@ -31,16 +31,16 @@ r := &builder.RequestPayloadData{
     },
 }`,
     annotations: [
-      { lines: [1, 5], color: "sky", note: "BeaconKit이 Bera-Reth에서 execution payload를 가져옵니다." },
-      { lines: [8, 12], color: "amber", note: "Payload에 들어갈 withdrawal 목록은 consensus state에서 계산합니다." },
-      { lines: [14, 24], color: "emerald", note: "Timestamp·withdrawals·forkchoice state를 묶어 Engine API payload 요청을 만듭니다." },
+      { lines: [1, 5], color: "sky", note: "BeaconKit이 Bera-Reth에서 execution payload를 가져온다." },
+      { lines: [8, 12], color: "amber", note: "Payload에 들어갈 withdrawal 목록은 consensus state에서 계산한다." },
+      { lines: [14, 24], color: "emerald", note: "Timestamp·withdrawals·forkchoice state를 묶어 Engine API payload 요청을 만든다." },
     ],
   },
   "beaconkit-inflation": {
     path: "beacon-kit/state-transition/core/state/statedb.go",
     lang: "go",
     highlight: [1, 23],
-    desc: "ExpectedWithdrawals와 EVMInflationWithdrawal — 매 block 첫 withdrawal을 EVM inflation으로 고정합니다.",
+    desc: "ExpectedWithdrawals와 EVMInflationWithdrawal — 매 block 첫 withdrawal을 EVM inflation으로 고정한다.",
     code: `func (s *StateDB) ExpectedWithdrawals(
     timestamp math.U64,
 ) (engineprimitives.Withdrawals, uint64, error) {
@@ -64,15 +64,15 @@ func (s *StateDB) EVMInflationWithdrawal(
     )
 }`,
     annotations: [
-      { lines: [4, 8], color: "amber", note: "첫 withdrawal은 사용자 출금이 아니라 프로토콜이 정한 EVM inflation입니다." },
-      { lines: [13, 22], color: "emerald", note: "주소와 양은 timestamp에 맞는 chain spec에서 가져옵니다." },
+      { lines: [4, 8], color: "amber", note: "첫 withdrawal은 사용자 출금이 아니라 프로토콜이 정한 EVM inflation이다." },
+      { lines: [13, 22], color: "emerald", note: "주소와 양은 timestamp에 맞는 chain spec에서 가져온다." },
     ],
   },
   "reth-pol-transaction": {
     path: "bera-reth/src/transaction/pol.rs",
     lang: "rust",
     highlight: [1, 36],
-    desc: "create_pol_transaction — 현재 block의 첫 transaction에서 이전 block 제안자 pubkey를 Distributor.distributeFor에 넣습니다.",
+    desc: "create_pol_transaction — 현재 block의 첫 transaction에서 이전 block 제안자 pubkey를 Distributor.distributeFor에 넣는다.",
     code: `pub fn create_pol_transaction(
     chain_spec: Arc<BerachainChainSpec>,
     prev_proposer_pubkey: BlsPublicKey,
@@ -109,16 +109,16 @@ func (s *StateDB) EVMInflationWithdrawal(
     Ok(BerachainTxEnvelope::Berachain(Sealed::new(pol_tx)))
 }`,
     annotations: [
-      { lines: [1, 15], color: "sky", note: "인자는 현재 제안자가 아니라 이전 block 제안자의 BLS pubkey입니다." },
-      { lines: [17, 22], color: "amber", note: "Nonce는 current block number - 1로 결정됩니다." },
-      { lines: [24, 34], color: "emerald", note: "SYSTEM_ADDRESS에서 PoL Distributor로 향하는 protocol transaction을 만듭니다." },
+      { lines: [1, 15], color: "sky", note: "인자는 현재 제안자가 아니라 이전 block 제안자의 BLS pubkey다." },
+      { lines: [17, 22], color: "amber", note: "Nonce는 current block number - 1로 결정된다." },
+      { lines: [24, 34], color: "emerald", note: "SYSTEM_ADDRESS에서 PoL Distributor로 향하는 protocol transaction을 만든다." },
     ],
   },
   "reth-pol-first": {
     path: "bera-reth/src/node/evm/executor.rs",
     lang: "rust",
     highlight: [1, 39],
-    desc: "execute_pol_transaction_with_receipt — PoL system call을 사용자 transaction보다 먼저 실행하고 receipt와 state를 index 0에 기록합니다.",
+    desc: "execute_pol_transaction_with_receipt — PoL system call을 사용자 transaction보다 먼저 실행하고 receipt와 state를 index 0에 기록한다.",
     code: `let pol_envelope = create_pol_transaction(
     self.spec.clone(),
     prev_proposer_pubkey,
@@ -158,17 +158,17 @@ match self.evm.transact_system_call(
     Err(e) => Err(BlockExecutionError::other(e)),
 }`,
     annotations: [
-      { lines: [1, 12], color: "sky", note: "이전 제안자 pubkey로 protocol transaction을 결정적으로 재구성합니다." },
-      { lines: [14, 18], color: "amber", note: "일반 서명 transaction이 아니라 system call로 실행합니다." },
-      { lines: [20, 27], color: "emerald", note: "성공·실패 결과를 별도 PoL receipt로 만듭니다." },
-      { lines: [29, 35], color: "violet", note: "PoL state는 transaction index 0의 변화로 commit됩니다." },
+      { lines: [1, 12], color: "sky", note: "이전 제안자 pubkey로 protocol transaction을 결정적으로 재구성한다." },
+      { lines: [14, 18], color: "amber", note: "일반 서명 transaction이 아니라 system call로 실행한다." },
+      { lines: [20, 27], color: "emerald", note: "성공·실패 결과를 별도 PoL receipt로 만든다." },
+      { lines: [29, 35], color: "violet", note: "PoL state는 transaction index 0의 변화로 commit된다." },
     ],
   },
   "distributor-route": {
     path: "contracts/src/pol/rewards/Distributor.sol",
     lang: "solidity",
     highlight: [1, 37],
-    desc: "Distributor._distributeFor — block reward를 계산하고 DES와 BeraChef allocation 순서로 Reward Vault에 전달합니다.",
+    desc: "Distributor._distributeFor — block reward를 계산하고 DES와 BeraChef allocation 순서로 Reward Vault에 전달한다.",
     code: `function distributeFor(bytes calldata pubkey) external onlySystemCall {
     _distributeFor(pubkey, uint64(block.timestamp));
 }
@@ -204,17 +204,17 @@ function _distributeFor(bytes calldata pubkey, uint64 nextTimestamp) internal {
     blockRewardController.burnExceedingBalance();
 }`,
     annotations: [
-      { lines: [1, 3], color: "rose", note: "onlySystemCall이 외부 사용자의 임의 배분 호출을 막습니다." },
-      { lines: [5, 8], color: "sky", note: "BeraChef가 준비되지 않았으면 vault rewardRate는 0이 될 수 있습니다." },
-      { lines: [10, 24], color: "violet", note: "선택적 DES 몫을 먼저 떼고 초과분은 다시 일반 allocation으로 돌립니다." },
-      { lines: [26, 30], color: "emerald", note: "준비된 allocation을 활성화한 뒤 현재 weight로 vault에 배분합니다." },
+      { lines: [1, 3], color: "rose", note: "onlySystemCall이 외부 사용자의 임의 배분 호출을 막는다." },
+      { lines: [5, 8], color: "sky", note: "BeraChef가 준비되지 않았으면 vault rewardRate는 0이 될 수 있다." },
+      { lines: [10, 24], color: "violet", note: "선택적 DES 몫을 먼저 떼고 초과분은 다시 일반 allocation으로 돌린다." },
+      { lines: [26, 30], color: "emerald", note: "준비된 allocation을 활성화한 뒤 현재 weight로 vault에 배분한다." },
     ],
   },
   "reward-controller": {
     path: "contracts/src/pol/rewards/BlockRewardController.sol",
     lang: "solidity",
     highlight: [1, 29],
-    desc: "BlockRewardController.processRewards — validator operator의 base reward와 Reward Vault 경로의 reward rate를 분리해 WBERA로 전달합니다.",
+    desc: "BlockRewardController.processRewards — validator operator의 base reward와 Reward Vault 경로의 reward rate를 분리해 WBERA로 전달한다.",
     code: `uint256 internal constant _BASE_RATE = 0.4e18;
 uint256 internal constant _REWARD_RATE = 1.305e18;
 
@@ -240,16 +240,16 @@ function _handleMinting(address receiver, uint256 amount) internal {
     wbera.transfer(receiver, amount);
 }`,
     annotations: [
-      { lines: [1, 2], color: "amber", note: "이 source snapshot의 고정 상수는 base 0.4, vault path 1.305 WBERA입니다." },
-      { lines: [7, 13], color: "emerald", note: "Operator base와 vault allocation 몫은 받는 주소와 조건이 다릅니다." },
-      { lines: [17, 24], color: "violet", note: "Consensus inflation 잔액이 부족한 과도기에는 BGT mint·redeem fallback 뒤 WBERA로 감쌉니다." },
+      { lines: [1, 2], color: "amber", note: "이 source snapshot의 고정 상수는 base 0.4, vault path 1.305 WBERA다." },
+      { lines: [7, 13], color: "emerald", note: "Operator base와 vault allocation 몫은 받는 주소와 조건이 다르다." },
+      { lines: [17, 24], color: "violet", note: "Consensus inflation 잔액이 부족한 과도기에는 BGT mint·redeem fallback 뒤 WBERA로 감싼다." },
     ],
   },
   "berachef-allocation": {
     path: "contracts/src/pol/rewards/BeraChef.sol",
     lang: "solidity",
     highlight: [1, 31],
-    desc: "BeraChef allocation — 지연을 통과한 validator별 weight를 활성화하고 유효하지 않으면 baseline 또는 default allocation으로 되돌립니다.",
+    desc: "BeraChef allocation — 지연을 통과한 validator별 weight를 활성화하고 유효하지 않으면 baseline 또는 default allocation으로 되돌린다.",
     code: `function activateReadyQueuedRewardAllocation(
     bytes calldata valPubkey
 ) external onlyDistributor {
@@ -278,17 +278,17 @@ function getActiveRewardAllocation(
     return defaultRewardAllocation;
 }`,
     annotations: [
-      { lines: [1, 11], color: "sky", note: "Queued allocation은 delay 조건을 만족한 block에서 Distributor가 활성화합니다." },
-      { lines: [13, 20], color: "amber", note: "설정이 없거나 validator가 inactive면 baseline allocation을 읽습니다." },
-      { lines: [22, 27], color: "emerald", note: "현재 whitelist와 weight 검증을 통과해야 validator별 allocation을 사용합니다." },
-      { lines: [29, 29], color: "rose", note: "검증에 실패하면 default allocation이 최종 fallback입니다." },
+      { lines: [1, 11], color: "sky", note: "Queued allocation은 delay 조건을 만족한 block에서 Distributor가 활성화한다." },
+      { lines: [13, 20], color: "amber", note: "설정이 없거나 validator가 inactive면 baseline allocation을 읽는다." },
+      { lines: [22, 27], color: "emerald", note: "현재 whitelist와 weight 검증을 통과해야 validator별 allocation을 사용한다." },
+      { lines: [29, 29], color: "rose", note: "검증에 실패하면 default allocation이 최종 fallback이다." },
     ],
   },
   "vault-accounting": {
     path: "contracts/src/base/StakingRewards.sol",
     lang: "solidity",
     highlight: [1, 40],
-    desc: "Reward Vault accounting — notify된 WBERA를 즉시 사용자 잔액에 더하지 않고 rewardRate·rewardPerToken으로 시간에 따라 적립합니다.",
+    desc: "Reward Vault accounting — notify된 WBERA를 즉시 사용자 잔액에 더하지 않고 rewardRate·rewardPerToken으로 시간에 따라 적립한다.",
     code: `function _notifyRewardAmount(uint256 reward)
     internal virtual updateReward(address(0)) {
     reward = reward * PRECISION;
@@ -323,16 +323,16 @@ function earned(address account) public view virtual returns (uint256) {
     );
 }`,
     annotations: [
-      { lines: [1, 14], color: "sky", note: "새 reward와 남은 reward를 합쳐 지급 속도를 다시 정합니다." },
-      { lines: [16, 25], color: "amber", note: "경과 시간과 전체 stake로 rewardPerToken 증가분을 계산합니다." },
-      { lines: [27, 33], color: "emerald", note: "사용자 balance는 아직 반영하지 않은 rewardPerToken 차이만큼 적립됩니다." },
+      { lines: [1, 14], color: "sky", note: "새 reward와 남은 reward를 합쳐 지급 속도를 다시 정한다." },
+      { lines: [16, 25], color: "amber", note: "경과 시간과 전체 stake로 rewardPerToken 증가분을 계산한다." },
+      { lines: [27, 33], color: "emerald", note: "사용자 balance는 아직 반영하지 않은 rewardPerToken 차이만큼 적립된다." },
     ],
   },
   "vault-migration": {
     path: "contracts/src/pol/rewards/RewardVault.sol",
     lang: "solidity",
     highlight: [1, 31],
-    desc: "RewardVault reward-token migration — 기존 BGT allowance를 BERA로 redeem한 뒤 WBERA로 감싸 현재 보상 토큰과 합칩니다.",
+    desc: "RewardVault reward-token migration — 기존 BGT allowance를 BERA로 redeem한 뒤 WBERA로 감싸 현재 보상 토큰과 합친다.",
     code: `function _migrateRewardToken() internal {
     if (address(bgt) == address(0) && address(_rewardToken) != WBERA_ADDRESS) {
         bgt = _rewardToken;
@@ -362,9 +362,9 @@ function _redeemBGTAndTransferWBERA(address to, uint256 amount) internal {
     _rewardToken.safeTransfer(to, amount);
 }`,
     annotations: [
-      { lines: [1, 7], color: "sky", note: "Vault의 현재 reward token 표면을 WBERA로 전환합니다." },
-      { lines: [9, 19], color: "amber", note: "잔여 BGT allowance와 새 WBERA allowance를 한 claim에서 함께 처리할 수 있습니다." },
-      { lines: [21, 28], color: "emerald", note: "잔여 BGT는 BERA로 redeem한 뒤 WBERA로 감싸 사용자에게 보냅니다." },
+      { lines: [1, 7], color: "sky", note: "Vault의 현재 reward token 표면을 WBERA로 전환한다." },
+      { lines: [9, 19], color: "amber", note: "잔여 BGT allowance와 새 WBERA allowance를 한 claim에서 함께 처리할 수 있다." },
+      { lines: [21, 28], color: "emerald", note: "잔여 BGT는 BERA로 redeem한 뒤 WBERA로 감싸 사용자에게 보낸다." },
     ],
   },
 };

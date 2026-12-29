@@ -10074,7 +10074,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT consensus·application boundary",
     definition:
-      "CometBFT가 Byzantine SMR로 command order를 정하고 ABCI++ application이 그 순서를 deterministic state transition으로 실행한다는 owner·request/response 경계입니다.",
+      "CometBFT가 Byzantine SMR로 명령 순서를 정하고 ABCI++ 앱이 그 순서대로 상태를 결정적으로 바꾼다. 이 관계가 맡는 곳과 요청·응답의 경계다.",
     canonicalHref: "/cs/blockchain/cometbft#overview",
   },
   "cometbft-transaction-lifecycle-trace": {
@@ -10083,7 +10083,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT transaction lifecycle trace",
     definition:
-      "Transaction ID를 receive·CheckTx·proposal height/round·block hash·commit evidence·FinalizeBlock result·app hash·persistence receipt에 연결해 단계별 성공과 실패를 구분하는 추적법입니다.",
+      "거래 ID를 받기·CheckTx·제안의 height/round·block hash·커밋 증거·FinalizeBlock 결과·app hash·저장 확인 기록에 연결해 단계별 성공과 실패를 구분하는 추적 방법이다.",
     canonicalHref: "/cs/blockchain/cometbft#overview",
   },
   "cometbft-admission-commit-separation": {
@@ -10092,7 +10092,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT admission·commit separation",
     definition:
-      "RPC 수신과 CheckTx·mempool acceptance는 후보 admission이고, block inclusion·consensus commit·application result는 서로 뒤의 별도 evidence라는 상태 구분입니다.",
+      "RPC 수신과 CheckTx·mempool 수락은 후보 등록이고, 블록 포함·합의 커밋·앱 결과는 그 뒤에 따로 남는 증거라는 상태 구분이다.",
     canonicalHref: "/cs/blockchain/cometbft#overview",
   },
   "cometbft-proposal-finalization-separation": {
@@ -10101,7 +10101,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT proposal·finalization separation",
     definition:
-      "PrepareProposal·ProcessProposal의 후보 구성·검증과 FinalizeBlock의 authoritative deterministic transition을 다른 lifecycle phase로 유지하는 ABCI++ 계약입니다.",
+      "PrepareProposal·ProcessProposal의 후보 꾸리기·검사와 FinalizeBlock의 기준이 되는 결정적 상태 변화를 서로 다른 생명 주기 단계로 두는 ABCI++의 약속이다.",
     canonicalHref: "/cs/blockchain/cometbft#overview",
   },
   "cometbft-apphash-state-identity": {
@@ -10110,7 +10110,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT app-hash state identity",
     definition:
-      "합의된 block을 적용한 application state의 commitment를 height·block hash·application version과 함께 다음 height의 replicated-state identity로 보존하는 receipt입니다.",
+      "합의된 블록을 적용한 앱 상태의 확정값(commitment)을 height·block hash·application version과 함께 다음 높이의 복제 상태 식별값으로 남기는 기록이다.",
     canonicalHref: "/cs/blockchain/cometbft#overview",
   },
   "cometbft-version-snapshot-receipt": {
@@ -10119,7 +10119,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CometBFT version snapshot receipt",
     definition:
-      "CometBFT semver·git SHA, ABCI protocol, application binary/config, chain ID·height와 database schema를 함께 고정해 moving main과 실제 deployment를 섞지 않는 provenance 기록입니다.",
+      "CometBFT semver·git SHA, ABCI protocol, 앱 실행 파일과 설정, chain ID·height, database schema를 함께 고정해 계속 바뀌는 main과 실제 배포를 섞지 않는 출처 기록이다.",
     canonicalHref: "/cs/blockchain/cometbft#overview",
   },
   "cometbft-external-effect-reconciliation": {
@@ -10128,7 +10128,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CometBFT external-effect reconciliation",
     definition:
-      "Replicated application state 밖의 notification·payment·remote write를 stable transaction ID, outbox·idempotency receipt와 restart reconciliation로 조정해 consensus commit을 external exactly-once로 오해하지 않는 방법입니다.",
+      "복제되는 앱 상태 바깥의 알림·결제·원격 쓰기를 바뀌지 않는 거래 ID, outbox·멱등 확인 기록, 재시작 뒤 대조로 맞춰 합의 커밋을 바깥 작업의 정확히 한 번 실행으로 오해하지 않는 방법이다.",
     canonicalHref: "/cs/blockchain/cometbft#overview",
   },
   "cometbft-architecture-release-gate": {
@@ -10137,7 +10137,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CometBFT architecture release gate",
     definition:
-      "같은 genesis·validator set·application·transaction·network schedule에서 invalid proposal·equivocation·delay·app rejection·commit crash·restart·state-sync를 주입하고 conflicting commit 0과 app-hash parity를 hard gate로 비교하는 채택 계약입니다.",
+      "같은 genesis·validator set·application·transaction·network schedule에 잘못된 제안·이중 투표·지연·앱 거절·커밋 중 멈춤·재시작·state-sync를 넣고, 서로 충돌하는 커밋 0건과 app hash 일치를 반드시 통과할 관문으로 비교하는 채택 약속이다.",
     canonicalHref: "/cs/blockchain/cometbft#overview",
   },
   "cometbft-wire-state-evidence-boundary": {
@@ -10146,7 +10146,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT wire evidence·runtime state boundary",
     definition:
-      "Block·Vote·Commit처럼 peer와 disk가 검증하는 protocol object와 RoundState·proposer priority처럼 node가 다음 동작을 고르는 local runtime state를 구분하는 type ownership입니다.",
+      "Block·Vote·Commit처럼 peer와 disk가 검증하는 protocol object와, RoundState·proposer priority처럼 node가 다음 동작을 고르는 local runtime state를 구분하는 type ownership이다.",
     canonicalHref: "/cs/blockchain/cometbft-types#overview",
   },
   "cometbft-header-commitment-lag": {
@@ -10155,7 +10155,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CometBFT header commitment·execution lag",
     definition:
-      "Header가 current data·evidence와 previous commit·application result commitment를 canonical field order로 묶으며 current block의 FinalizeBlock AppHash는 다음 header에 연결된다는 높이 관계입니다.",
+      "Header가 current data·evidence와 previous commit·application result commitment를 canonical field order로 묶고, current block의 FinalizeBlock AppHash는 다음 header에 연결된다는 높이 관계다.",
     canonicalHref: "/cs/blockchain/cometbft-types#block-header",
   },
   "cometbft-canonical-sign-bytes": {
@@ -10164,7 +10164,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CometBFT canonical vote sign bytes",
     definition:
-      "Vote의 chain ID·height·round·phase·BlockID를 release가 정한 canonical representation으로 encoding해 다른 chain·round·message context에 signature를 바꿔 쓰지 못하게 하는 서명 입력입니다.",
+      "Vote의 chain ID·height·round·phase·BlockID를 release가 정한 canonical representation으로 encoding해, 다른 chain·round·message context에 signature를 바꿔 쓰지 못하게 하는 서명 입력이다.",
     canonicalHref: "/cs/blockchain/cometbft-types#vote-commit",
   },
   "cometbft-voting-power-commit-certificate": {
@@ -10173,7 +10173,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT voting-power commit certificate",
     definition:
-      "Historical validator snapshot에서 같은 height·round·BlockID의 유효한 precommit을 validator별 한 번만 세어 total voting power의 2/3를 초과했는지 검증하는 commit 증거입니다.",
+      "Historical validator snapshot에서 같은 height·round·BlockID의 유효한 precommit을 validator마다 한 번만 세어 total voting power의 2/3를 넘었는지 검증하는 commit 증거다.",
     canonicalHref: "/cs/blockchain/cometbft-types#vote-commit",
   },
   "cometbft-validator-proposer-priority": {
@@ -10182,7 +10182,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT weighted proposer priority",
     definition:
-      "Round마다 validator priority에 voting power를 더하고 최고 priority proposer를 선택한 뒤 total power를 차감해 장기 제안 기회를 weight에 비례시키는 deterministic scheduling state입니다.",
+      "Round마다 validator priority에 voting power를 더해 최고 priority proposer를 고른 뒤 total power를 빼서, 장기 제안 기회를 weight에 비례시키는 deterministic scheduling state다.",
     canonicalHref: "/cs/blockchain/cometbft-types#validator-set",
   },
   "cometbft-evidence-accountability-pipeline": {
@@ -10191,7 +10191,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT evidence accountability pipeline",
     definition:
-      "Conflicting signed object 탐지, historical membership·signature·age 검증, gossip·block inclusion과 ABCI misbehavior 전달을 이어 detection과 application penalty를 분리하는 경로입니다.",
+      "Conflicting signed object 탐지, historical membership·signature·age 검증, gossip·block inclusion, ABCI misbehavior 전달을 이어 detection과 application penalty를 분리하는 경로다.",
     canonicalHref: "/cs/blockchain/cometbft-types#validator-set",
   },
   "cometbft-height-round-step-state": {
@@ -10200,7 +10200,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT height·round·step state",
     definition:
-      "결정할 block 위치 height, 같은 height의 재시도 round, Propose·Prevote·Precommit·Commit evidence phase인 step으로 consensus event와 transition을 좌표화한 상태입니다.",
+      "결정할 block의 위치인 height, 같은 height의 재시도 번호인 round, Propose·Prevote·Precommit·Commit의 evidence phase인 step으로 consensus event와 transition에 좌표를 매긴 상태다.",
     canonicalHref: "/cs/blockchain/cometbft-consensus#overview",
   },
   "cometbft-event-queue-serialization": {
@@ -10209,7 +10209,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CometBFT consensus event serialization",
     definition:
-      "Peer·internal·timer producer의 message를 검증된 envelope로 queue에 넣고 단일 consensus state owner가 H/R/S 순서로 적용해 race와 state regression을 막는 실행 경로입니다.",
+      "Peer·internal·timer producer의 message를 검증된 envelope로 queue에 넣으면 consensus state owner 하나가 H/R/S 순서로 적용한다. Race와 state regression을 막는 실행 경로다.",
     canonicalHref: "/cs/blockchain/cometbft-consensus#receive-routine",
   },
   "cometbft-proposal-prevote-precommit": {
@@ -10218,7 +10218,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT proposal·prevote·precommit transition",
     definition:
-      "Proposal validity와 current lock에 따라 block 또는 nil을 prevote하고 +2/3 prevote evidence에서 lock·precommit을 만들며 +2/3 block precommit에서 commit하는 round transition입니다.",
+      "Proposal validity와 current lock을 보고 block이나 nil에 prevote하고, +2/3 prevote evidence에서 lock과 precommit을 만든 뒤 +2/3 block precommit에서 commit하는 round transition이다.",
     canonicalHref: "/cs/blockchain/cometbft-consensus#round-state",
   },
   "cometbft-pol-lock-transition": {
@@ -10227,7 +10227,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT PoLC·lock transition",
     definition:
-      "Validator가 더 높은 round의 proof-of-lock-change evidence를 확인할 때만 earlier lock을 호환되는 proposal로 갱신해 round change 중 conflicting commit을 막는 규칙입니다.",
+      "Validator가 더 높은 round의 proof-of-lock-change evidence를 확인할 때만 earlier lock을 호환되는 proposal로 갱신하는 규칙이며, round change 중 conflicting commit을 막는다.",
     canonicalHref: "/cs/blockchain/cometbft-consensus#round-state",
   },
   "cometbft-round-timeout-stale-event": {
@@ -10236,7 +10236,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT round timeout·stale-event guard",
     definition:
-      "Step별 waiting budget을 round와 함께 늘리고 timeout event의 height·round·step을 current state와 재검사해 늦게 도착한 timer가 consensus state를 되돌리지 못하게 하는 liveness 제어입니다.",
+      "Step별 waiting budget을 round와 함께 늘리고 timeout event의 height·round·step을 current state와 다시 검사해, 늦게 도착한 timer가 consensus state를 되돌리지 못하게 하는 liveness 제어다.",
     canonicalHref: "/cs/blockchain/cometbft-consensus#timeout",
   },
   "cometbft-equivocation-evidence-separation": {
@@ -10245,7 +10245,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT equivocation detection·penalty separation",
     definition:
-      "같은 validator·height·round·type의 conflicting signed BlockID를 탐지하는 consensus evidence와 그 증거에 경제적 처벌을 적용하는 application policy를 별도 단계로 유지하는 경계입니다.",
+      "같은 validator·height·round·type에서 BlockID가 상충하는 signed vote를 탐지하는 consensus evidence와, 그 증거에 경제적 처벌을 매기는 application policy를 별도 단계로 두는 경계다.",
     canonicalHref: "/cs/blockchain/cometbft-consensus#byzantine",
   },
   "cometbft-abci-connection-state-separation": {
@@ -10254,7 +10254,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "ABCI logical connection·state separation",
     definition:
-      "Consensus candidate/execute state, mempool CheckTx view, committed query view와 snapshot restore state를 logical connection별 ordering·authority로 구분하는 application integration 계약입니다.",
+      "Consensus의 candidate/execute state, mempool의 CheckTx view, committed query view, snapshot restore state를 논리 연결마다의 처리 순서와 권한으로 구분하는 application 연동 계약이다.",
     canonicalHref: "/cs/blockchain/cometbft-abci#abci-client",
   },
   "cometbft-prepare-process-coherence": {
@@ -10263,7 +10263,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "ABCI Prepare·Process proposal coherence",
     definition:
-      "PrepareProposal이 byte limit 안에서 만든 correct candidate를 correct node의 deterministic ProcessProposal이 같은 committed input에서 일관되게 ACCEPT하도록 맞추는 progress 계약입니다.",
+      "PrepareProposal이 byte 한도 안에서 만든 정상 candidate를, 정상 node의 결정적 ProcessProposal이 같은 committed 입력에서 한결같이 ACCEPT하도록 맞추는 진행 계약이다.",
     canonicalHref: "/cs/blockchain/cometbft-abci#prepare-process",
   },
   "cometbft-candidate-committed-state": {
@@ -10272,7 +10272,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "ABCI candidate·committed state separation",
     definition:
-      "한 height의 여러 proposal을 미리 실행한 candidate state와 consensus가 결정해 FinalizeBlock·Commit으로 승격한 authoritative application state를 block identity별로 격리하는 규칙입니다.",
+      "한 높이의 여러 proposal을 미리 실행한 candidate state와, 합의가 결정해 FinalizeBlock·Commit으로 올린 정식 application state를 block identity마다 따로 두는 규칙이다.",
     canonicalHref: "/cs/blockchain/cometbft-abci#prepare-process",
   },
   "cometbft-finalize-determinism": {
@@ -10281,7 +10281,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "ABCI FinalizeBlock determinism",
     definition:
-      "같은 previous committed state와 decided block·protocol context에서 transaction results·updates·application state commitment가 모든 correct node에서 같도록 node-local nondeterminism을 배제하는 전이 계약입니다.",
+      "같은 이전 committed state와 결정된 block·protocol context에서 transaction 결과·변경 사항·application state commitment가 모든 정상 node에서 같도록, node마다 다른 비결정성을 없애는 전이 계약이다.",
     canonicalHref: "/cs/blockchain/cometbft-abci#finalize-commit",
   },
   "cometbft-apphash-next-header-lag": {
@@ -10290,7 +10290,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "ABCI AppHash·next-header lag",
     definition:
-      "Height h의 FinalizeBlock이 반환한 application state commitment가 다음 block header의 AppHash에 포함되므로 decided block·application height·header field를 off-by-one 없이 연결하는 규칙입니다.",
+      "높이 h의 FinalizeBlock이 돌려준 application state commitment는 다음 block header의 AppHash에 들어가므로, 결정된 block·application height·header field를 한 칸 어긋남(off-by-one) 없이 연결하는 규칙이다.",
     canonicalHref: "/cs/blockchain/cometbft-abci#finalize-commit",
   },
   "cometbft-commit-crash-replay": {
@@ -10299,7 +10299,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "ABCI Commit crash replay",
     definition:
-      "Persisted block·CometBFT response/state·application committed height를 handshake에서 비교하고 crash 지점에 따라 FinalizeBlock·Commit을 deterministic·idempotent하게 replay하는 복구 절차입니다.",
+      "저장된 block·CometBFT response/state·application committed height를 handshake에서 비교하고, crash 지점에 따라 FinalizeBlock·Commit을 결정적이고 멱등하게 다시 실행하는 복구 절차다.",
     canonicalHref: "/cs/blockchain/cometbft-abci#finalize-commit",
   },
   "reth-rpc-two-listener-boundary": {
@@ -17406,7 +17406,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT mempool local admission",
     definition:
-      "Count·byte·single-tx·preCheck·cache와 asynchronous CheckTx/postCheck를 거쳐 node-local proposal 후보를 만들되, callback의 capacity 관찰과 addTx가 원자적이지 않아 configured ceiling을 strict reservation으로 보장하지 않는 v0.40.0 경계입니다.",
+      "거래 수·byte·한 건의 크기·preCheck·cache와 비동기 CheckTx/postCheck를 거쳐 내 node의 제안 후보를 만든다. 다만 callback의 용량 확인과 addTx가 원자적이지 않아 설정 한도를 엄격한 자리 예약으로 보장하지 않는, v0.40.0의 경계다.",
     canonicalHref: "/cs/blockchain/cometbft-mempool#overview",
   },
   "cometbft-mempool-cache-pool-separation": {
@@ -17415,7 +17415,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT mempool cache · pool separation",
     definition:
-      "이미 본 TxKey의 duplicate suppression cache와 현재 proposal 후보 linked list를 서로 다른 membership으로 관리하는 v0.40.0 identity 경계입니다.",
+      "이미 본 TxKey를 거르는 중복 억제 cache와 지금의 제안 후보 linked list를 서로 다른 목록으로 관리하는, v0.40.0의 식별 경계다.",
     canonicalHref: "/cs/blockchain/cometbft-mempool#checktx",
   },
   "cometbft-mempool-reap-signal": {
@@ -17424,7 +17424,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT mempool reap · availability signal",
     definition:
-      "Local list를 encoded bytes와 GasWanted ceiling까지 순서대로 읽고, height마다 한 번의 TxsAvailable signal로 consumer가 후보를 다시 조회하게 하는 v0.40.0 proposal-input 방법입니다.",
+      "내 목록을 encoded bytes와 GasWanted 한도까지 순서대로 읽고, 높이마다 한 번의 TxsAvailable 신호로 받는 쪽이 후보를 다시 조회하게 하는 v0.40.0의 제안 재료 준비 방법이다.",
     canonicalHref: "/cs/blockchain/cometbft-mempool#clist",
   },
   "cometbft-mempool-commit-recheck-barrier": {
@@ -17433,7 +17433,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT commit · recheck barrier",
     definition:
-      "Mempool lock과 pending CheckTx flush 뒤 application Commit을 수행하고 Update가 committed tx를 제거한 다음 남은 snapshot을 새 state에서 Recheck하는 v0.40.0 세대 전환 경계입니다.",
+      "mempool lock과 대기 중인 CheckTx flush 뒤에 application Commit을 하고, Update가 commit된 거래를 지운 다음 남은 거래를 새 상태에서 Recheck하는 v0.40.0의 세대 전환 경계다.",
     canonicalHref: "/cs/blockchain/cometbft-mempool#recheck",
   },
   "cometbft-durable-store-separation": {
@@ -17442,7 +17442,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT durable-store separation",
     definition:
-      "BlockStore 원본, State Store DB의 saved FinalizeBlock response와 next-height State, application committed state를 서로 다른 height·AppHash receipt로 관리하는 복구 경계입니다.",
+      "BlockStore 원본, State Store DB의 saved FinalizeBlock response와 next-height State, application committed state를 서로 다른 height·AppHash receipt로 관리하는 복구 경계다.",
     canonicalHref: "/cs/blockchain/cometbft-state#overview",
   },
   "cometbft-state-next-height-snapshot": {
@@ -17451,7 +17451,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT next-height State snapshot",
     definition:
-      "Last block identity/time, last/current/next validator sets, consensus parameters, AppHash와 results hash를 묶어 직전 commit 검증과 다음 block 구성에 제공하는 v0.40.0 State snapshot입니다.",
+      "Last block identity/time, last/current/next validator sets, consensus parameters, AppHash와 results hash를 묶어 직전 commit 검증과 다음 block 구성에 제공하는 v0.40.0 State snapshot이다.",
     canonicalHref: "/cs/blockchain/cometbft-state#durable-stores",
   },
   "cometbft-blockstore-retention-boundary": {
@@ -17460,7 +17460,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT BlockStore retention boundary",
     definition:
-      "Base부터 Height까지 block meta·parts·commit을 보존해 replay가 요구하는 연속 원본 구간을 제공하는 v0.40.0 저장 경계입니다.",
+      "Base부터 Height까지 block meta·parts·commit을 보존해 replay가 요구하는 연속 원본 구간을 제공하는 v0.40.0 저장 경계다.",
     canonicalHref: "/cs/blockchain/cometbft-state#durable-stores",
   },
   "cometbft-replay-height-guard": {
@@ -17469,7 +17469,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT replay height guard",
     definition:
-      "BlockStore·State·application height가 app≤block이고 state≤block≤state+1인지 먼저 검사한 뒤 real application replay, saved-response mock replay 또는 중단을 선택하는 v0.40.0 복구 방법입니다.",
+      "BlockStore·State·application height가 app≤block이고 state≤block≤state+1인지 먼저 검사한 뒤 real application replay, saved-response mock replay 또는 중단을 선택하는 v0.40.0 복구 방법이다.",
     canonicalHref: "/cs/blockchain/cometbft-state#replay",
   },
   "cometbft-state-sync-replay-boundary": {
@@ -17478,7 +17478,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT state sync · crash replay boundary",
     definition:
-      "Trusted light headers와 snapshot 결과를 검증해 새 node를 bootstrap하는 state sync와 local BlockStore·State·application receipt를 대조하는 crash replay를 구분하는 복구 경계입니다.",
+      "Trusted light headers와 snapshot 결과를 검증해 새 node를 bootstrap하는 state sync와, local BlockStore·State·application receipt를 대조하는 crash replay를 구분하는 복구 경계다.",
     canonicalHref: "/cs/blockchain/cometbft-state#state-sync",
   },
   "cometbft-block-validation-context": {
@@ -17487,7 +17487,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT block validation context",
     definition:
-      "Current State에 대해 next height, LastBlockID·AppHash·validator/params/data commitments, historical LastCommit, time와 evidence를 함께 검증하는 v0.40.0 read-only gate입니다.",
+      "Current State를 기준으로 next height, LastBlockID·AppHash·validator/params/data commitments, historical LastCommit, time과 evidence를 함께 검증하는 v0.40.0의 읽기 전용(read-only) 검사다.",
     canonicalHref: "/cs/blockchain/cometbft-execution#validate-block",
   },
   "cometbft-applyblock-result-transition": {
@@ -17496,7 +17496,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT ApplyBlock result transition",
     definition:
-      "Validated block/context를 FinalizeBlock에 전달하고 tx별 results·validator/parameter updates·AppHash를 검증해 next CometBFT State를 계산하는 v0.40.0 orchestration입니다.",
+      "검증한 block/context를 FinalizeBlock에 넘기고 tx별 results·validator/parameter updates·AppHash를 검증해 next CometBFT State를 계산하는 v0.40.0의 진행 절차(orchestration)다.",
     canonicalHref: "/cs/blockchain/cometbft-execution#execute-block",
   },
   "cometbft-execution-persistence-order": {
@@ -17505,7 +17505,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT execution persistence order",
     definition:
-      "FinalizeBlock response를 먼저 저장하고 application Commit과 mempool Update를 거쳐 AppHash가 반영된 State를 synchronous하게 저장하는 v0.40.0 durability 순서입니다.",
+      "FinalizeBlock response를 먼저 저장하고, application Commit과 mempool Update를 거쳐 AppHash를 반영한 State를 동기식(synchronous)으로 저장하는 v0.40.0의 durability 순서다.",
     canonicalHref: "/cs/blockchain/cometbft-execution#save-state",
   },
   "cometbft-execution-crash-cut-replay": {
@@ -17514,7 +17514,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CometBFT execution crash-cut replay",
     definition:
-      "Block·saved result·State·application height와 AppHash 조합으로 real application replay, saved-result state reconstruction 또는 no-op을 선택하고 impossible state는 거절하는 복구 방법입니다.",
+      "Block·저장한 result·State·application height와 AppHash 조합에 따라 real application replay, 저장한 result로 State 재구성, no-op 가운데 하나를 고르고 있을 수 없는 상태는 거절하는 복구 방법이다.",
     canonicalHref: "/cs/blockchain/cometbft-execution#save-state",
   },
   "optee-ta-session-command-lifecycle": {
@@ -18445,7 +18445,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Cosmos SDK BaseApp mode · branch",
     definition:
-      "CheckTx의 node-local ante state, Simulate의 폐기 branch, FinalizeBlock의 block branch와 committed query 정본을 구분하고 ordered block branch만 application Commit에 연결하는 v0.55.0 실행 경계입니다.",
+      "CheckTx의 node-local ante state, Simulate의 버리는 branch, FinalizeBlock의 block branch, committed query가 읽는 확정 값을 구분하고, 순서가 정해진 block branch만 application Commit에 잇는 v0.55.0 실행 경계다.",
     canonicalHref: "/cs/blockchain/cosmos-sdk#baseapp",
   },
   "cosmos-ante-message-separation": {
@@ -18454,7 +18454,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Cosmos SDK ante · message separation",
     definition:
-      "Fee·sequence·signature·gas의 transaction envelope validation과 MsgServer·keeper의 recipient·balance·module policy state transition을 나누는 v0.55.0 pipeline 경계입니다.",
+      "Fee·sequence·signature·gas를 보는 transaction 겉봉투 검증과, MsgServer·keeper가 recipient·balance·module policy를 따라 state를 바꾸는 일을 나누는 v0.55.0 pipeline 경계다.",
     canonicalHref: "/cs/blockchain/cosmos-sdk#runtx-pipeline",
   },
   "cosmos-keeper-capability-boundary": {
@@ -18463,7 +18463,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cosmos SDK keeper capability boundary",
     definition:
-      "Module에 store service와 필요한 cross-module keeper interface만 wiring해 raw keyspace·module account invariant에 대한 수정 권한을 최소화하는 v0.55.0 application 경계입니다.",
+      "Module에 store service와 꼭 필요한 cross-module keeper interface만 wiring해 raw keyspace와 module account invariant를 고칠 권한을 가장 좁게 두는 v0.55.0 application 경계다.",
     canonicalHref: "/cs/blockchain/cosmos-sdk#module-architecture",
   },
   "cosmos-cachemulti-commit-boundary": {
@@ -18472,7 +18472,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Cosmos CacheMultiStore · Commit boundary",
     definition:
-      "Transaction child cache의 Write를 parent block branch merge로, root MultiStore Commit을 durable version·root receipt로 구분해 partial failure와 rollback을 제어하는 v0.55.0 경계입니다.",
+      "Transaction child cache의 Write는 parent block branch에 merge하는 일로, root MultiStore Commit은 durable version·root 결과를 남기는 일로 구분해 일부만 실패하는 상황(partial failure)과 rollback을 다루는 v0.55.0 경계다.",
     canonicalHref: "/cs/blockchain/cosmos-sdk#state-management",
   },
   "evmos-ethereum-ante-bridge": {
@@ -18481,7 +18481,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Evmos Ethereum ante bridge",
     definition:
-      "Raw Ethereum transaction을 Cosmos 봉투로 옮기고 sender·잔액을 검증한 뒤 gas limit 전체 비용을 선차감하고 account sequence를 증가시키는 Evmos v20.0.0 ante pipeline입니다.",
+      "Ethereum 거래 원문을 Cosmos 봉투로 옮기고 sender와 잔액을 검증한 뒤, gas limit 전체의 비용을 먼저 차감하고 계정 sequence를 올리는 Evmos v20.0.0의 ante 처리 순서다.",
     canonicalHref: "/cs/blockchain/evmos#ante-state",
   },
   "evmos-statedb-commit-bridge": {
@@ -18490,7 +18490,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Evmos StateDB · Cosmos commit bridge",
     definition:
-      "EVM journal snapshot, StateDB keeper write, tmp CacheContext merge와 root application Commit을 구분해 성공·REVERT 때 남는 fee·nonce·EVM state를 맞추는 Evmos v20.0.0 상태 경계입니다.",
+      "EVM journal snapshot, StateDB의 keeper 쓰기, 임시 CacheContext 합치기, 앱의 root Commit을 구분해, 성공과 REVERT 때 남는 fee·nonce·EVM 상태를 맞추는 Evmos v20.0.0의 상태 경계다.",
     canonicalHref: "/cs/blockchain/evmos#evm-cache",
   },
   "evmos-token-representation-boundary": {
@@ -18499,7 +18499,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Evmos token representation boundary",
     definition:
-      "Native Cosmos coin의 bank balance와 ERC-20 contract storage balance를 서로 다른 authoritative store·supply·rollback owner로 구분하는 Evmos v20.0.0 경계입니다.",
+      "native Cosmos coin의 bank 잔액과 ERC-20 계약 storage의 잔액을, 기준 저장소와 공급량과 되돌리기 주체가 서로 다른 것으로 구분하는 Evmos v20.0.0의 경계다.",
     canonicalHref: "/cs/blockchain/evmos#ibc-boundary",
   },
   "evmos-ibc-ack-rollback-boundary": {
@@ -18508,7 +18508,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Evmos IBC acknowledgement · rollback boundary",
     definition:
-      "Local Ethereum receipt과 별개로 ICS-20 send, remote receive, acknowledgement·timeout callback을 추적해 coin/ERC-20 conversion과 refund를 처리하는 Evmos v20.0.0 middleware 경계입니다.",
+      "이쪽의 Ethereum 영수증과는 별개로 ICS-20 send, 상대 쪽 receive, acknowledgement·timeout callback을 따라가며 coin/ERC-20 변환과 환불을 처리하는 Evmos v20.0.0 middleware의 경계다.",
     canonicalHref: "/cs/blockchain/evmos#ibc-boundary",
   },
   "hyperliquid-order-action-lifecycle": {
@@ -20902,7 +20902,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Berachain consensus · emission boundary",
     definition:
-      "CometBFT가 block 제안자와 execution state를 확정하는 시점과 다음 block의 protocol transaction이 proposer emission을 실행하는 시점을 구분하는 경계입니다.",
+      "CometBFT가 block 제안자와 execution state를 확정하는 시점과 다음 block의 protocol transaction이 proposer emission을 실행하는 시점을 구분하는 경계다.",
     canonicalHref: "/cs/blockchain/berachain#block-finality",
   },
   "berachain-pol-system-transaction": {
@@ -20911,7 +20911,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Berachain PoL protocol transaction",
     definition:
-      "이전 block 제안자의 BLS public key로 distributeFor 호출을 결정적으로 합성하고 다음 block transaction index 0에서 검증·실행하는 state transition입니다.",
+      "이전 block 제안자의 BLS public key로 distributeFor 호출을 결정적으로 합성하고 다음 block transaction index 0에서 검증·실행하는 state transition이다.",
     canonicalHref: "/cs/blockchain/berachain#system-transaction",
   },
   "berachain-berachef-allocation": {
@@ -20920,7 +20920,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BeraChef reward allocation",
     definition:
-      "지연을 통과한 검증자별 Reward Vault weight를 활성화하고 inactivity·invalid weight에서는 baseline 또는 default allocation을 선택하는 규칙입니다.",
+      "지연을 통과한 검증자별 Reward Vault weight를 활성화하고 inactivity·invalid weight에서는 baseline 또는 default allocation을 선택하는 규칙이다.",
     canonicalHref: "/cs/blockchain/berachain#system-transaction",
   },
   "berachain-reward-vault-stream-accounting": {
@@ -20929,7 +20929,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Berachain Reward Vault stream accounting",
     definition:
-      "Notify된 WBERA를 rewardRate와 rewardPerToken으로 시간에 따라 누적하고 사용자의 eligible receipt-token stake 비율만큼 claimable reward를 계산하는 방식입니다.",
+      "Notify된 WBERA를 rewardRate와 rewardPerToken으로 시간에 따라 누적하고 사용자의 eligible receipt-token stake 비율만큼 claimable reward를 계산하는 방식이다.",
     canonicalHref: "/cs/blockchain/berachain#vault-accounting",
   },
   "berachain-bgt-deprecation-boundary": {
@@ -20938,7 +20938,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Berachain BGT deprecation boundary",
     definition:
-      "현재 Reward Vault emission token인 WBERA와 과거 allowance를 BERA로 redeem한 뒤 WBERA로 바꾸는 잔여 BGT 호환 경로를 구분하는 경계입니다.",
+      "현재 Reward Vault emission token인 WBERA와 과거 allowance를 BERA로 redeem한 뒤 WBERA로 바꾸는 잔여 BGT 호환 경로를 구분하는 경계다.",
     canonicalHref: "/cs/blockchain/berachain#failure-boundaries",
   },
   "cryptographic-correctness-security-separation": {
@@ -21433,7 +21433,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "MiniEVM Ethereum–Cosmos transaction envelope",
     definition:
-      "Signed Ethereum transaction의 sender·chain ID·nonce·gas·destination·value·data 의미를 Cosmos SDK transaction과 x/evm message로 운반하고 왕복 parity를 검사하는 실행 경계입니다.",
+      "서명된 Ethereum 거래의 보낸 사람·chain ID·nonce·gas·목적지·value·data의 뜻을 Cosmos SDK 거래와 x/evm 메시지로 옮기고, 왕복해도 같은지 검사하는 실행 경계다.",
     canonicalHref: "/cs/blockchain/initia-evm#tx-envelope",
   },
   "minievm-sequence-reconciliation-boundary": {
@@ -21442,7 +21442,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "MiniEVM sequence reconciliation boundary",
     definition:
-      "Cosmos Ante가 기록한 account sequence 증가와 EVM call/create nonce semantics를 조정해 한 transaction에서 sequence를 정확히 한 번 올리되, Ante cache와 뒤 message cache의 서로 다른 commit 범위를 드러내는 경계입니다.",
+      "Cosmos Ante가 적은 계정 sequence 증가와 EVM call/create의 nonce 규칙을 맞춰 거래 하나에 sequence를 정확히 한 번 올리되, Ante cache와 뒤의 message cache가 저장되는 범위가 다름을 드러내는 경계다.",
     canonicalHref: "/cs/blockchain/initia-evm#tx-envelope",
   },
   "minievm-cosmos-backed-state-overlay": {
@@ -21451,7 +21451,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "MiniEVM Cosmos-backed StateDB overlay",
     definition:
-      "EVM call frame마다 Cosmos CacheContext와 ExecuteRequest queue를 분리하고, 성공한 child snapshot만 parent transaction branch에 합쳐 REVERT와 submessage 실패의 rollback 범위를 보존하는 경계입니다.",
+      "EVM 호출 단계마다 Cosmos CacheContext와 ExecuteRequest queue를 나눠 두고, 성공한 안쪽 snapshot만 바깥 거래 사본에 합쳐 REVERT와 하위 메시지 실패가 되돌리는 범위를 지키는 경계다.",
     canonicalHref: "/cs/blockchain/initia-evm#state-bridge",
   },
   "minievm-token-precompile-keeper-boundary": {
@@ -21460,7 +21460,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "MiniEVM Cosmos precompile · keeper boundary",
     definition:
-      "Precompile의 ABI·gas·caller 검증을 통과한 sdk.Msg를 StateDB snapshot queue에 예약하고 EVM success 뒤 별도 CacheContext에서 Cosmos keeper로 실행하되 frame·submessage·block commit을 구분하는 경계입니다.",
+      "Precompile의 ABI·gas·caller 검증을 통과한 sdk.Msg를 StateDB snapshot queue에 예약하고, EVM이 성공한 뒤 별도의 CacheContext에서 Cosmos keeper로 실행하되 호출 단계·하위 메시지·블록 commit을 구분하는 경계다.",
     canonicalHref: "/cs/blockchain/initia-evm#state-bridge",
   },
   "minievm-execution-release-gate": {
@@ -21469,7 +21469,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "MiniEVM execution completion boundary",
     definition:
-      "같은 Ethereum transaction identity에서 broadcast·Ante sequence·EVM frame·Cosmos submessage·block commit을 별도 영수증으로 대조하고, message 실패 뒤에도 Ante sequence가 남을 수 있음을 구분하는 완료 경계입니다.",
+      "같은 Ethereum 거래를 두고 전송, Ante sequence, EVM 호출, Cosmos 하위 메시지, 블록 commit을 각각 확인하며, 메시지가 실패한 뒤에도 Ante의 sequence는 남을 수 있음을 구분하는 완료 경계다.",
     canonicalHref: "/cs/blockchain/initia-evm#release",
   },
   "kohaku-provider-capability-surface": {
@@ -21523,7 +21523,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Octane ABCI · Engine payload envelope",
     definition:
-      "CometBFT proposal의 vote-extension messages와 one execution payload를 single unsigned Cosmos transaction으로 encode하면서 consensus identity와 EVM payload identity를 함께 보존하는 pinned Octane 경계입니다.",
+      "CometBFT 제안의 vote-extension 메시지와 실행 payload 하나를 서명 없는 Cosmos 거래 하나로 인코딩하면서, 합의 쪽 식별 정보와 EVM payload 식별 정보를 함께 보존하는 고정 Octane의 경계다.",
     canonicalHref: "/cs/blockchain/omni-octane#overview",
   },
   "octane-proposer-payload-build-attempt": {
@@ -21532,7 +21532,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Octane proposer payload-build attempt",
     definition:
-      "Local execution head와 AppHash에서 forkchoiceUpdatedV3로 payloadId를 만들고 configured delay 뒤 getPayloadV3로 candidate를 얻으며 height·timeout·unknown/restart outcome을 한 attempt receipt로 묶는 lifecycle입니다.",
+      "로컬 실행 head와 AppHash에서 forkchoiceUpdatedV3로 payloadId를 만들고 설정한 대기 뒤 getPayloadV3로 후보를 얻으며, 높이·timeout·unknown이나 재시작 결과를 한 번의 시도 기록으로 묶는 생애 주기다.",
     canonicalHref: "/cs/blockchain/omni-octane#proposal-build",
   },
   "octane-proposal-finalized-head-separation": {
@@ -21541,7 +21541,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Octane proposal · finalized head separation",
     definition:
-      "Payload invariants와 newPayload status로 candidate를 검사하는 단계, CometBFT commit, committed hash를 local execution head·safe·finalized로 전진시키는 FCU를 서로 다른 evidence로 관리하는 경계입니다.",
+      "payload가 지켜야 할 조건과 newPayload status로 후보를 검사하는 단계, CometBFT commit, commit된 해시를 로컬 실행 head·safe·finalized로 옮기는 FCU를 서로 다른 근거로 관리하는 경계다.",
     canonicalHref: "/cs/blockchain/omni-octane#validate-finalize",
   },
   "octane-evm-event-branch-delivery": {
@@ -21550,7 +21550,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Octane EVM-event branch delivery",
     definition:
-      "Finalized block의 registered logs를 index 순으로 검증하고 event마다 cached multistore branch에서 processor를 실행해 성공 branch만 write하며 실패 identity를 head update와 분리하는 application-effect 경계입니다.",
+      "확정 블록의 등록된 로그를 index 순으로 검증하고, 이벤트마다 캐시한 multistore 분기에서 processor를 실행해 성공한 분기만 쓰며, 실패한 이벤트의 식별 정보를 head 갱신과 따로 두는 앱 효과의 경계다.",
     canonicalHref: "/cs/blockchain/omni-octane#event-release",
   },
   "octane-integration-release-gate": {
@@ -21559,7 +21559,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Octane integration release gate",
     definition:
-      "Octane·Halo commit, CometBFT/Cosmos/geth versions, fork·Engine capabilities·JWT·processor registry를 pin하고 INVALID·SYNCING·unknown payload·restart·timeout·partial event failure를 재생해 canary 채택과 hard rollback을 결정하는 방법입니다.",
+      "Octane·Halo commit, CometBFT·Cosmos·geth 판본, fork·Engine capability·JWT·processor 등록 목록을 고정하고, INVALID·SYNCING·unknown payload·재시작·timeout·이벤트 일부 실패를 다시 돌려 canary 채택과 강제 되돌리기를 결정하는 방법이다.",
     canonicalHref: "/cs/blockchain/omni-octane#event-release",
   },
   "web-frontend-delivered-code-gap": {
@@ -65869,35 +65869,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-transaction-lifecycle-trace",
     relation: "produces",
     reason:
-      "Consensus와 application owner를 나누면 transaction의 단계별 receipt를 연결할 수 있습니다.",
+      "합의와 앱이 맡는 곳을 나누면 거래의 단계별 확인 기록을 이을 수 있다.",
   },
   {
     from: "cometbft-admission-commit-separation",
     to: "cometbft-transaction-lifecycle-trace",
     relation: "constrains",
     reason:
-      "Receive·CheckTx·inclusion·commit·execution을 서로 다른 status로 기록합니다.",
+      "Receive·CheckTx·블록 포함·커밋·실행을 서로 다른 상태로 기록한다.",
   },
   {
     from: "cometbft-consensus-application-boundary",
     to: "cometbft-proposal-finalization-separation",
     relation: "extends",
     reason:
-      "ABCI++ 안에서도 candidate preparation과 authoritative state transition을 분리합니다.",
+      "ABCI++ 안에서도 후보를 준비하는 일과 기준이 되는 상태 변화를 분리한다.",
   },
   {
     from: "cometbft-proposal-finalization-separation",
     to: "cometbft-apphash-state-identity",
     relation: "produces",
     reason:
-      "합의된 block의 finalization 결과가 다음 height에 사용할 application state commitment를 만듭니다.",
+      "합의된 블록을 마무리한 결과가 다음 높이에서 쓸 앱 상태 확정값을 만든다.",
   },
   {
     from: "cometbft-version-snapshot-receipt",
     to: "cometbft-transaction-lifecycle-trace",
     relation: "constrains",
     reason:
-      "Transaction trace의 method·field 의미를 실제 CometBFT·ABCI·application version에 귀속합니다.",
+      "거래 추적에 나오는 메서드와 필드의 뜻은 실제 CometBFT·ABCI·앱의 판에 따라 정한다.",
   },
   {
     from: "smr-client-effect-boundary",
@@ -65911,28 +65911,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-architecture-release-gate",
     relation: "evaluates",
     reason:
-      "각 failure injection에서 같은 transaction·block·app-state receipt를 비교합니다.",
+      "고장을 하나씩 넣을 때마다 같은 거래·블록·앱 상태 확인 기록을 비교한다.",
   },
   {
     from: "cometbft-apphash-state-identity",
     to: "cometbft-architecture-release-gate",
     relation: "evaluates",
     reason:
-      "같은 committed height에서 divergent app hash가 없는지를 hard gate로 확인합니다.",
+      "같은 커밋 높이에서 갈라진 app hash가 없는지를 반드시 통과할 관문으로 확인한다.",
   },
   {
     from: "cometbft-external-effect-reconciliation",
     to: "cometbft-architecture-release-gate",
     relation: "evaluates",
     reason:
-      "Commit 전후 crash와 restart에서 external effect 중복·누락을 별도 oracle로 검사합니다.",
+      "커밋 전후의 멈춤과 재시작에서 바깥 작업의 중복과 누락을 별도의 판정 기준으로 검사한다.",
   },
   {
     from: "cometbft-consensus-application-boundary",
     to: "cometbft-wire-state-evidence-boundary",
     relation: "extends",
     reason:
-      "Architecture owner 경계를 실제 wire object와 local runtime state의 type 경계로 구체화합니다.",
+      "구조에서 나눈 담당 경계를 실제 전송 객체와 로컬 실행 상태의 타입 경계로 구체화한다.",
   },
   {
     from: "content-address-integrity",
@@ -65946,21 +65946,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-header-commitment-lag",
     relation: "produces",
     reason:
-      "Wire block의 header가 current object와 previous execution receipt를 commitment로 보존합니다.",
+      "Wire block의 header가 current object와 previous execution receipt를 commitment로 보존한다.",
   },
   {
     from: "cometbft-wire-state-evidence-boundary",
     to: "cometbft-canonical-sign-bytes",
     relation: "produces",
     reason:
-      "Vote wire object를 chain·height·round·phase에 고정한 canonical signature input으로 변환합니다.",
+      "Vote wire object를 chain·height·round·phase에 고정한 canonical signature input으로 바꾼다.",
   },
   {
     from: "cometbft-canonical-sign-bytes",
     to: "cometbft-voting-power-commit-certificate",
     relation: "prerequisite",
     reason:
-      "각 precommit의 origin과 consensus coordinates가 검증돼야 같은 block power로 집계할 수 있습니다.",
+      "각 precommit의 origin과 consensus coordinates를 검증해야 같은 block power로 집계할 수 있다.",
   },
   {
     from: "bft-quorum-certificate",
@@ -65974,7 +65974,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-validator-proposer-priority",
     relation: "contrasts",
     reason:
-      "Voting power는 quorum과 proposer scheduling에 함께 쓰이지만 certificate와 priority state의 의미는 다릅니다.",
+      "Voting power는 quorum과 proposer scheduling에 함께 쓰이지만 certificate와 priority state는 의미가 다르다.",
   },
   {
     from: "bft-authenticated-equivocation",
@@ -65988,28 +65988,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-evidence-accountability-pipeline",
     relation: "prerequisite",
     reason:
-      "Conflicting vote 두 개가 같은 validator와 consensus coordinates에서 나온 서명인지 검증합니다.",
+      "Conflicting vote 두 개가 같은 validator와 consensus coordinates에서 나온 서명인지 검증한다.",
   },
   {
     from: "cometbft-voting-power-commit-certificate",
     to: "cometbft-height-round-step-state",
     relation: "prerequisite",
     reason:
-      "Consensus state transition은 현재 H/R/S에서 해당 vote certificate가 무엇을 증명하는지 해석합니다.",
+      "Consensus state transition은 해당 vote certificate가 현재 H/R/S에서 무엇을 증명하는지 해석한다.",
   },
   {
     from: "cometbft-height-round-step-state",
     to: "cometbft-event-queue-serialization",
     relation: "constrains",
     reason:
-      "Queue event가 current state보다 과거·현재·미래인지 판정해 state regression을 막습니다.",
+      "Queue event가 current state보다 과거인지 현재인지 미래인지 판정해 state regression을 막는다.",
   },
   {
     from: "cometbft-height-round-step-state",
     to: "cometbft-proposal-prevote-precommit",
     relation: "produces",
     reason:
-      "H/R/S coordinates 위에서 proposal validation과 prevote·precommit·commit transition이 실행됩니다.",
+      "H/R/S coordinates 위에서 proposal validation과 prevote·precommit·commit transition이 실행된다.",
   },
   {
     from: "bft-lock-certificate-safety",
@@ -66022,7 +66022,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "cometbft-proposal-prevote-precommit",
     to: "cometbft-pol-lock-transition",
     relation: "produces",
-    reason: "+2/3 prevote evidence가 lock 갱신과 precommit의 근거가 됩니다.",
+    reason: "+2/3 prevote evidence가 lock 갱신과 precommit의 근거가 된다.",
   },
   {
     from: "bft-partial-synchrony-progress",
@@ -66036,35 +66036,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-round-timeout-stale-event",
     relation: "constrains",
     reason:
-      "Timeout도 H/R/S event로 직렬화하고 처리 시 current state를 다시 확인합니다.",
+      "Timeout도 H/R/S event로 한 줄에 세우고, 처리할 때 current state를 다시 확인한다.",
   },
   {
     from: "cometbft-evidence-accountability-pipeline",
     to: "cometbft-equivocation-evidence-separation",
     relation: "produces",
     reason:
-      "Consensus detection·on-chain evidence와 application penalty policy를 구분합니다.",
+      "Consensus detection·on-chain evidence와 application penalty policy를 구분한다.",
   },
   {
     from: "cometbft-consensus-application-boundary",
     to: "cometbft-abci-connection-state-separation",
     relation: "extends",
     reason:
-      "Consensus·mempool·query·snapshot connection의 state view와 authority를 application boundary 안에서 나눕니다.",
+      "Consensus·mempool·query·snapshot 연결이 보는 상태와 권한을 앱 경계 안에서 나눈다.",
   },
   {
     from: "cometbft-proposal-finalization-separation",
     to: "cometbft-prepare-process-coherence",
     relation: "extends",
     reason:
-      "Candidate preparation과 deterministic validation이 correct proposer에서 서로 호환돼야 progress합니다.",
+      "정상 제안자에게서는 후보 준비와 결정적 검사가 서로 맞아야 합의가 진행된다.",
   },
   {
     from: "cometbft-prepare-process-coherence",
     to: "cometbft-candidate-committed-state",
     relation: "constrains",
     reason:
-      "한 height의 여러 candidate 실행 결과를 block identity별로 격리하고 decided block만 승격합니다.",
+      "한 높이에서 여러 candidate를 실행한 결과를 block identity마다 따로 두고 결정된 block만 올려 쓴다.",
   },
   {
     from: "smr-deterministic-transition",
@@ -66078,35 +66078,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-finalize-determinism",
     relation: "prerequisite",
     reason:
-      "Consensus가 선택한 candidate만 prior committed state에 authoritative하게 적용합니다.",
+      "합의가 고른 candidate만 이전 committed state에 정식으로 적용한다.",
   },
   {
     from: "cometbft-finalize-determinism",
     to: "cometbft-apphash-next-header-lag",
     relation: "produces",
     reason:
-      "FinalizeBlock의 deterministic state commitment가 다음 header의 AppHash로 연결됩니다.",
+      "FinalizeBlock의 결정적 state commitment가 다음 header의 AppHash로 이어진다.",
   },
   {
     from: "cometbft-apphash-state-identity",
     to: "cometbft-apphash-next-header-lag",
     relation: "extends",
     reason:
-      "Top-level app-state identity를 실제 FinalizeBlock height와 next-header field 관계로 구체화합니다.",
+      "최상위 앱 상태 식별값을 실제 FinalizeBlock 높이와 다음 헤더 필드의 관계로 구체화한다.",
   },
   {
     from: "cometbft-finalize-determinism",
     to: "cometbft-commit-crash-replay",
     relation: "prerequisite",
     reason:
-      "Crash 뒤 FinalizeBlock을 재실행해 저장된 response와 비교하려면 같은 input에서 같은 output이 나와야 합니다.",
+      "Crash 뒤에 FinalizeBlock을 다시 실행해 저장된 response와 비교하려면 같은 입력에서 같은 출력이 나와야 한다.",
   },
   {
     from: "cometbft-abci-connection-state-separation",
     to: "cometbft-commit-crash-replay",
     relation: "constrains",
     reason:
-      "Consensus·mempool connection ordering과 committed height handshake를 보존하며 replay합니다.",
+      "Consensus·mempool 연결의 처리 순서와 committed height handshake를 지키며 다시 실행한다.",
   },
   {
     from: "smr-deterministic-transition",
@@ -72830,14 +72830,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-p2p-layered-receipts",
     relation: "extends",
     reason:
-      "전체 transaction trace의 network ingress를 handshake·queue·dispatch·CheckTx 영수증으로 구체화합니다.",
+      "전체 거래 추적에서 네트워크로 들어오는 부분을 handshake·queue·dispatch·CheckTx 확인 기록으로 구체화한다.",
   },
   {
     from: "cometbft-p2p-layered-receipts",
     to: "cometbft-mconnection-channel-scheduler",
     relation: "produces",
     reason:
-      "Local queue admission과 packet 전송의 경계를 MConnection scheduler가 구현합니다.",
+      "Local queue admission과 packet 전송의 경계는 MConnection scheduler가 구현한다.",
   },
   {
     from: "cometbft-mconnection-channel-scheduler",
@@ -72858,119 +72858,119 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-p2p-checktx-boundary",
     relation: "produces",
     reason:
-      "정상적으로 decode된 mempool message가 Reactor의 CheckTx admission 입력이 됩니다.",
+      "정상적으로 decode된 mempool message가 Reactor의 CheckTx admission 입력이 된다.",
   },
   {
     from: "cometbft-p2p-checktx-boundary",
     to: "cometbft-mempool-local-admission",
     relation: "prerequisite",
     reason:
-      "P2P Reactor가 넘긴 transaction을 mempool이 node-local application state 기준으로 수용하거나 거절합니다.",
+      "P2P Reactor가 넘긴 transaction을 mempool이 node-local application state에 비춰 수용하거나 거절한다.",
   },
   {
     from: "cometbft-admission-commit-separation",
     to: "cometbft-mempool-local-admission",
     relation: "extends",
     reason:
-      "전체 admission/commit 구분을 CListMempool의 구체적인 capacity·CheckTx gate로 확장합니다.",
+      "전체의 후보 등록·커밋 구분을 CListMempool의 구체적인 저장 여유·CheckTx 관문으로 넓힌다.",
   },
   {
     from: "cometbft-mempool-local-admission",
     to: "cometbft-mempool-cache-pool-separation",
     relation: "constrains",
     reason:
-      "TxKey duplicate cache와 active proposal membership을 분리해야 admission identity가 안정적입니다.",
+      "중복을 거르는 TxKey cache와 지금의 제안 후보 목록을 나눠야 접수의 식별이 흔들리지 않는다.",
   },
   {
     from: "cometbft-mempool-local-admission",
     to: "cometbft-mempool-reap-signal",
     relation: "produces",
     reason:
-      "Accepted local candidates를 bytes/gas ceiling까지 읽고 proposal availability를 알립니다.",
+      "받아들인 내 node의 후보를 bytes/gas 한도까지 읽고, 제안할 거리가 있다고 알린다.",
   },
   {
     from: "cometbft-mempool-reap-signal",
     to: "cometbft-mempool-commit-recheck-barrier",
     relation: "constrains",
     reason:
-      "Commit 뒤에는 이전 proposal snapshot을 새 state의 candidate view로 갱신해야 합니다.",
+      "Commit 뒤에는 이전의 제안용 사본을 새 상태의 후보 목록으로 갱신해야 한다.",
   },
   {
     from: "cometbft-commit-crash-replay",
     to: "cometbft-durable-store-separation",
     relation: "prerequisite",
     reason:
-      "ABCI crash recovery를 BlockStore·State·result·application receipt의 실제 저장 경계로 구체화합니다.",
+      "ABCI의 crash 복구를 BlockStore·State·result·application 기록의 실제 저장 경계로 구체화한다.",
   },
   {
     from: "cometbft-durable-store-separation",
     to: "cometbft-state-next-height-snapshot",
     relation: "produces",
     reason:
-      "CometBFT State receipt가 다음 block의 validator·parameter·AppHash input을 보존합니다.",
+      "CometBFT State receipt가 다음 block의 validator·parameter·AppHash input을 보존한다.",
   },
   {
     from: "cometbft-durable-store-separation",
     to: "cometbft-blockstore-retention-boundary",
     relation: "produces",
     reason:
-      "BlockStore receipt는 replay에 필요한 연속 block 원본을 보존합니다.",
+      "BlockStore receipt는 replay에 필요한 연속 block 원본을 보존한다.",
   },
   {
     from: "cometbft-durable-store-separation",
     to: "cometbft-replay-height-guard",
     relation: "prerequisite",
     reason:
-      "Block·State·application progress를 따로 읽어야 crash 위치에 맞는 replay owner를 고를 수 있습니다.",
+      "Block·State·application progress를 따로 읽어야 crash 위치에 맞는 replay owner를 고를 수 있다.",
   },
   {
     from: "cometbft-replay-height-guard",
     to: "cometbft-state-sync-replay-boundary",
     relation: "contrasts",
     reason:
-      "Local durable receipt를 조정하는 restart와 external snapshot을 light-client trust로 설치하는 state sync는 출발점이 다릅니다.",
+      "Local durable receipt를 조정하는 restart와, external snapshot을 light-client trust로 설치하는 state sync는 출발점이 다르다.",
   },
   {
     from: "cometbft-state-next-height-snapshot",
     to: "cometbft-block-validation-context",
     relation: "prerequisite",
     reason:
-      "Next-height State의 history·validator·parameter·AppHash가 block validation 입력이 됩니다.",
+      "Next-height State의 history·validator·parameter·AppHash가 block validation의 입력이 된다.",
   },
   {
     from: "cometbft-block-validation-context",
     to: "cometbft-applyblock-result-transition",
     relation: "prerequisite",
     reason:
-      "Current State의 유효한 다음 block만 authoritative FinalizeBlock transition으로 넘깁니다.",
+      "Current State에 유효한 다음 block만 기준이 되는 FinalizeBlock 상태 전이로 넘긴다.",
   },
   {
     from: "cometbft-finalize-determinism",
     to: "cometbft-applyblock-result-transition",
     relation: "prerequisite",
     reason:
-      "ApplyBlock orchestration은 application이 동일 input에서 동일 result와 AppHash를 낸다는 정본 계약을 사용합니다.",
+      "ApplyBlock의 조율 과정은 application이 같은 입력에서 같은 결과와 AppHash를 낸다는 정본 계약을 쓴다.",
   },
   {
     from: "cometbft-applyblock-result-transition",
     to: "cometbft-execution-persistence-order",
     relation: "produces",
     reason:
-      "검증된 FinalizeBlock response를 recovery receipt로 먼저 저장한 뒤 app과 State를 영속화합니다.",
+      "검증한 FinalizeBlock response를 복구용 기록으로 먼저 저장한 뒤 app과 State를 영속화한다.",
   },
   {
     from: "cometbft-execution-persistence-order",
     to: "cometbft-execution-crash-cut-replay",
     relation: "produces",
     reason:
-      "순차 durability 경계가 crash 시점별 real/mock replay 결정을 가능하게 합니다.",
+      "순서대로 나뉜 durability 경계 덕분에 crash 시점별로 real/mock replay를 결정할 수 있다.",
   },
   {
     from: "cometbft-execution-crash-cut-replay",
     to: "cometbft-state-sync-replay-boundary",
     relation: "extends",
     reason:
-      "ApplyBlock 내부 crash cut 결정을 restart handshake의 height/AppHash reconciliation으로 확장합니다.",
+      "ApplyBlock 안의 crash 지점 판단을 재시작 handshake의 height/AppHash 대조로 넓힌다.",
   },
   {
     from: "tee-private-shared-memory-boundary",
@@ -73409,7 +73409,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-crypto-role-separation",
     relation: "constrains",
     reason:
-      "Consensus signature는 application transaction이 아니라 canonical vote domain에만 귀속됩니다.",
+      "Consensus signature는 canonical vote domain에만 속하며 application transaction에는 속하지 않는다.",
   },
   {
     from: "ed25519-instance-contract",
@@ -73437,63 +73437,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cosmos-baseapp-mode-branch",
     relation: "extends",
     reason:
-      "Consensus/application 분리를 Cosmos SDK의 request mode·cache authority로 구체화합니다.",
+      "Consensus와 application의 분리를 Cosmos SDK의 request mode와 cache 권한으로 구체화한다.",
   },
   {
     from: "cosmos-baseapp-mode-branch",
     to: "cosmos-ante-message-separation",
     relation: "produces",
     reason:
-      "Selected execution mode의 transaction branch에서 ante와 routed messages를 순서대로 실행합니다.",
+      "고른 execution mode의 transaction branch에서 ante와 routed message를 순서대로 실행한다.",
   },
   {
     from: "cosmos-ante-message-separation",
     to: "cosmos-keeper-capability-boundary",
     relation: "constrains",
     reason:
-      "MsgServer의 state effect를 keeper가 보유한 최소 capability로 제한합니다.",
+      "MsgServer가 state를 바꾸는 범위를 keeper가 가진 가장 좁은 capability로 제한한다.",
   },
   {
     from: "cosmos-keeper-capability-boundary",
     to: "cosmos-cachemulti-commit-boundary",
     relation: "produces",
     reason:
-      "Keeper writes가 transaction child·block parent·durable version으로 이동합니다.",
+      "Keeper가 쓴 값은 transaction child, block parent, durable version 순으로 옮겨 간다.",
   },
   {
     from: "cosmos-ante-message-separation",
     to: "evmos-ethereum-ante-bridge",
     relation: "extends",
     reason:
-      "Cosmos envelope/domain 구분을 Ethereum sender·nonce·fee path로 확장합니다.",
+      "Cosmos의 겉봉투/domain 구분을 Ethereum의 sender·nonce·fee 경로로 넓힌다.",
   },
   {
     from: "evmos-ethereum-ante-bridge",
     to: "evmos-statedb-commit-bridge",
     relation: "produces",
     reason:
-      "Authorized MsgEthereumTx가 EVM journal transition과 Cosmos application commit으로 이어집니다.",
+      "권한을 확인한 MsgEthereumTx가 EVM journal의 상태 전이를 거쳐 Cosmos 앱의 commit으로 이어진다.",
   },
   {
     from: "cosmos-cachemulti-commit-boundary",
     to: "evmos-statedb-commit-bridge",
     relation: "prerequisite",
     reason:
-      "EVM snapshot/revert와 Cosmos transaction/block branches가 같은 failure semantics를 가져야 합니다.",
+      "EVM의 snapshot/revert와 Cosmos의 transaction/block branch는 실패했을 때 같은 의미(failure semantics)를 가져야 한다.",
   },
   {
     from: "evmos-statedb-commit-bridge",
     to: "evmos-token-representation-boundary",
     relation: "produces",
     reason:
-      "EVM/Cosmos state owner가 ERC-20·bank coin의 authoritative balance를 나눕니다.",
+      "EVM과 Cosmos 가운데 상태를 맡은 쪽에 따라 ERC-20과 bank coin의 기준 잔액이 나뉜다.",
   },
   {
     from: "evmos-token-representation-boundary",
     to: "evmos-ibc-ack-rollback-boundary",
     relation: "constrains",
     reason:
-      "Packet callback에서 정확한 representation owner가 mint/burn/escrow/refund를 수행해야 합니다.",
+      "packet callback에서는 그 표현을 정확히 맡은 쪽이 mint·burn·escrow·환불을 해야 한다.",
   },
   {
     from: "hyperliquid-order-action-lifecycle",
@@ -76450,28 +76450,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "berachain-pol-system-transaction",
     relation: "produces",
     reason:
-      "확정된 이전 block의 proposer public key가 다음 block PoL protocol transaction의 입력이 됩니다.",
+      "확정된 이전 block의 proposer public key가 다음 block PoL protocol transaction의 입력이 된다.",
   },
   {
     from: "berachain-pol-system-transaction",
     to: "berachain-berachef-allocation",
     relation: "produces",
     reason:
-      "Distributor system call이 BeraChef의 현재 allocation을 읽어 vault별 WBERA 금액을 계산합니다.",
+      "Distributor system call이 BeraChef의 현재 allocation을 읽어 vault별 WBERA 금액을 계산한다.",
   },
   {
     from: "berachain-berachef-allocation",
     to: "berachain-reward-vault-stream-accounting",
     relation: "produces",
     reason:
-      "검증자별 weight가 각 Reward Vault에 notify할 WBERA 기여분을 정합니다.",
+      "검증자별 weight가 각 Reward Vault에 notify할 WBERA 기여분을 정한다.",
   },
   {
     from: "berachain-bgt-deprecation-boundary",
     to: "berachain-reward-vault-stream-accounting",
     relation: "constrains",
     reason:
-      "새 reward는 WBERA로 적립되고 잔여 BGT는 claim 시점의 호환 변환 경로에서만 처리됩니다.",
+      "새 reward는 WBERA로 적립되고 잔여 BGT는 claim 시점의 호환 변환 경로에서만 처리된다.",
   },
   {
     from: "cryptographic-correctness-security-separation",
@@ -77031,7 +77031,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lotus-mpool-head-relative-admission",
     relation: "extends",
     reason:
-      "Generic local admission과 chain inclusion 분리를 Lotus actor state·message policy에 맞게 구체화합니다.",
+      "내 node의 접수와 chain 포함을 나누는 일반 원리를 Lotus의 actor 상태·message 정책에 맞게 구체화한다.",
   },
   {
     from: "lotus-mpool-head-relative-admission",
@@ -77066,28 +77066,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lotus-mpool-headchange-reconciliation",
     relation: "extends",
     reason:
-      "Applied removal·reverted recovery와 restart를 Lotus pending/persistence lifecycle로 구체화합니다.",
+      "반영되면 지우고 되돌려지면 복구하는 일과 재시작 처리를 Lotus의 pending·persistence 생애주기로 구체화한다.",
   },
   {
     from: "cosmos-baseapp-mode-branch",
     to: "minievm-ethereum-cosmos-tx-envelope",
     relation: "prerequisite",
     reason:
-      "CheckTx·FinalizeBlock 등 Cosmos request mode와 cache authority를 알아야 Ethereum envelope의 admission·execution·commit을 구분할 수 있습니다.",
+      "CheckTx·FinalizeBlock 같은 Cosmos request mode와 cache 권한을 알아야 Ethereum 겉봉투의 접수·실행·commit을 구분할 수 있다.",
   },
   {
     from: "minievm-ethereum-cosmos-tx-envelope",
     to: "minievm-sequence-reconciliation-boundary",
     relation: "produces",
     reason:
-      "변환된 signer·nonce와 Cosmos auth context가 두 execution paths 사이 sequence reconciliation 입력을 만듭니다.",
+      "변환한 signer·nonce와 Cosmos 인증 context가 두 실행 경로 사이에서 sequence를 맞추는 입력이 된다.",
   },
   {
     from: "cosmos-ante-message-separation",
     to: "minievm-sequence-reconciliation-boundary",
     relation: "extends",
     reason:
-      "Generic Ante sequence validation을 MiniEVM의 EVM call/create nonce와 단일 증가로 구체화합니다.",
+      "일반적인 Ante sequence 검증을 MiniEVM의 EVM call/create nonce와 한 번만 증가하는 동작으로 구체화한다.",
   },
   {
     from: "evm-journaled-state-revert-boundary",
@@ -77101,49 +77101,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "minievm-cosmos-backed-state-overlay",
     relation: "constrains",
     reason:
-      "EVM overlay success를 Cosmos block branch merge와 durable MultiStore commit으로 확대하지 않게 합니다.",
+      "EVM overlay의 성공을 Cosmos block branch merge나 durable MultiStore commit으로 넓혀 읽지 않게 한다.",
   },
   {
     from: "evm-precompile-abi-contract",
     to: "minievm-token-precompile-keeper-boundary",
     relation: "prerequisite",
     reason:
-      "Typed ABI input·output·revert contract가 EVM address 호출을 Cosmos keeper operation으로 연결하는 첫 경계입니다.",
+      "형식이 정해진 ABI 입력·출력·revert 약속이 EVM 주소 호출을 Cosmos keeper 작업으로 잇는 첫 경계다.",
   },
   {
     from: "evm-precompile-gas-gate",
     to: "minievm-token-precompile-keeper-boundary",
     relation: "constrains",
     reason:
-      "Keeper effect보다 먼저 deterministic gas admission과 failure semantics를 보존해야 합니다.",
+      "Keeper가 효과를 내기 전에, 누가 실행해도 같은 gas 사전 검사와 실패 규칙을 먼저 지켜야 한다.",
   },
   {
     from: "cosmos-keeper-capability-boundary",
     to: "minievm-token-precompile-keeper-boundary",
     relation: "extends",
     reason:
-      "Generic keeper 최소 권한을 MiniEVM token balance와 precompile module call의 concrete integration으로 확장합니다.",
+      "일반적인 keeper 최소 권한을 MiniEVM의 token balance와 precompile module call이 실제로 연결되는 방식으로 넓힌다.",
   },
   {
     from: "minievm-sequence-reconciliation-boundary",
     to: "minievm-execution-release-gate",
     relation: "evaluates",
     reason:
-      "Ante cache와 message cache의 서로 다른 commit 시점을 알아야 실패 transaction의 sequence 8을 성공 영수증으로 오해하지 않습니다.",
+      "Ante cache와 message cache가 저장되는 시점이 다름을 알아야 실패한 거래의 sequence 8을 성공 확인으로 오해하지 않는다.",
   },
   {
     from: "minievm-cosmos-backed-state-overlay",
     to: "minievm-execution-release-gate",
     relation: "evaluates",
     reason:
-      "REVERT가 버린 EVM 후보와 block commit까지 남은 Ante state를 서로 다른 receipt로 구분합니다.",
+      "REVERT가 버린 EVM 후보와 블록 commit까지 남는 Ante 상태를 서로 다른 확인으로 구분한다.",
   },
   {
     from: "minievm-token-precompile-keeper-boundary",
     to: "minievm-execution-release-gate",
     relation: "evaluates",
     reason:
-      "Queued MsgSend branch의 성공과 committed balance 90/10을 별도 단계로 확인합니다.",
+      "대기 목록의 MsgSend 사본이 성공한 것과 commit된 잔액 90/10을 다른 단계로 확인한다.",
   },
   {
     from: "helios-capability-availability-boundary",
@@ -77213,7 +77213,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-abci-engine-payload-envelope",
     relation: "extends",
     reason:
-      "Generic ABCI proposal coherence를 vote messages와 EVM payload를 묶는 Octane transaction envelope로 구체화합니다.",
+      "일반적인 ABCI proposal 일치 규칙을 vote message와 EVM payload를 묶는 Octane transaction 묶음(envelope)으로 구체화한다.",
   },
   {
     from: "ethereum-el-cl-engine-authority-boundary",
@@ -77227,21 +77227,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-proposer-payload-build-attempt",
     relation: "prerequisite",
     reason:
-      "Proposal envelope의 execution payload를 얻기 위한 client-local build attempt가 먼저 필요합니다.",
+      "제안 envelope에 담을 실행 payload를 얻으려면, 먼저 클라이언트 안에서 build를 시도해야 한다.",
   },
   {
     from: "engine-api-versioned-method-contract",
     to: "octane-proposer-payload-build-attempt",
     relation: "constrains",
     reason:
-      "Active fork와 V3 method/schema가 FCU·payloadId·getPayload attempt의 호출 범위를 제한한다.",
+      "현재 적용한 포크와 V3 메서드의 자료 형식에 따라 FCU를 호출하고 payloadId를 받아 getPayload로 블록을 요청할 수 있는 범위가 정해진다.",
   },
   {
     from: "octane-proposer-payload-build-attempt",
     to: "octane-proposal-finalized-head-separation",
     relation: "produces",
     reason:
-      "Build attempt가 만든 candidate와 payloadId가 proposal validation의 입력이 되지만 commit evidence는 별도로 기다립니다.",
+      "build 시도가 만든 후보와 payloadId는 제안 검증의 입력이 되지만, commit의 근거는 따로 기다린다.",
   },
   {
     from: "ethereum-engine-payload-status-lifecycle",
@@ -77255,14 +77255,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-proposal-finalized-head-separation",
     relation: "prerequisite",
     reason:
-      "같은 committed proposal에서 deterministic finalize를 해야 nodes가 같은 execution head 전진을 시도합니다.",
+      "같은 committed proposal에서 결정적으로 finalize해야 node들이 같은 execution head로 나아가려 한다.",
   },
   {
     from: "octane-proposal-finalized-head-separation",
     to: "octane-evm-event-branch-delivery",
     relation: "produces",
     reason:
-      "Committed execution block hash가 registered EVM logs를 조회·정렬할 stable input을 제공합니다.",
+      "commit된 실행 블록 해시가, 등록한 EVM 로그를 조회하고 정렬할 흔들리지 않는 입력이 된다.",
   },
   {
     from: "smr-client-effect-boundary",
@@ -77276,21 +77276,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-integration-release-gate",
     relation: "evaluates",
     reason:
-      "INVALID·SYNCING·commit·FCU·restart traces가 integration candidate의 safety/liveness를 평가합니다.",
+      "INVALID·SYNCING·commit·FCU·재시작의 추적 기록으로 연동 후보의 안전성과 진행성을 평가한다.",
   },
   {
     from: "octane-evm-event-branch-delivery",
     to: "octane-integration-release-gate",
     relation: "evaluates",
     reason:
-      "Observed/committed/failed event branch reconciliation과 replay가 release 여부를 결정합니다.",
+      "관찰·commit·실패한 이벤트 분기를 다시 맞춰 보고 다시 돌린 결과가 배포 여부를 정한다.",
   },
   {
     from: "engine-api-versioned-method-contract",
     to: "octane-integration-release-gate",
     relation: "constrains",
     reason:
-      "Pinned Engine method/schema capability가 없는 client generation은 canary 전에 거절한다.",
+      "정해 둔 Engine 메서드와 자료 형식을 지원하지 않는 클라이언트 버전은 일부 노드에 시험 배포하기 전에 걸러 낸다.",
   },
   {
     from: "hash-canonical-bit-byte-input",

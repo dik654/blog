@@ -20,28 +20,28 @@ const SCENES = [
     summary: "Alice earned 0",
     t: 0,
     claimed: false,
-    note: "H43에서 0.6525 WBERA가 Vault A에 notify됐지만 Alice 몫은 아직 0입니다. Vault는 이 양을 분배 기간에 나눠 흘려보낼 속도(rewardRate)만 다시 정합니다. 실제 chain에서는 남은 양과 새 notify가 합쳐지지만 여기서는 이 한 건만 떼어 봅니다.",
+    note: "H43에서 0.6525 WBERA가 Vault A에 notify됐지만 Alice 몫은 아직 0이다. Vault는 이 양을 분배 기간에 나눠 흘려보낼 속도(rewardRate)만 다시 정한다. 실제 chain에서는 남은 양과 새 notify가 합쳐지지만 여기서는 이 한 건만 떼어 본다.",
   },
   {
     label: "분배 기간 절반 경과",
     summary: "0.032625 WBERA 적립",
     t: 0.5,
     claimed: false,
-    note: "0.6525의 절반인 0.32625가 흘러나왔습니다. receipt token 1개당 누적 보상(rewardPerToken)은 0.32625 ÷ 1,000 = 0.00032625 늘었고, Alice의 earned는 이 차이에 지분 100을 곱한 0.032625입니다. 지갑에는 아직 들어오지 않았습니다.",
+    note: "0.6525의 절반인 0.32625가 흘러나왔다. receipt token 1개당 누적 보상(rewardPerToken)은 0.32625 ÷ 1,000 = 0.00032625 늘었고, Alice의 earned는 이 차이에 지분 100을 곱한 0.032625다. 지갑에는 아직 들어오지 않았다.",
   },
   {
     label: "분배 기간 끝",
     summary: "0.06525 WBERA 적립",
     t: 1,
     claimed: false,
-    note: "0.6525가 모두 흘러나와 rewardPerToken 증가분은 0.0006525, Alice earned는 100 × 0.0006525 = 0.06525입니다. 나머지 900개 지분 몫은 0.58725입니다. 이것도 적립된 청구 가능량이지 아직 송금은 아닙니다.",
+    note: "0.6525가 모두 흘러나와 rewardPerToken 증가분은 0.0006525, Alice earned는 100 × 0.0006525 = 0.06525다. 나머지 900개 지분 몫은 0.58725다. 이것도 적립된 청구 가능량이지 아직 송금은 아니다.",
   },
   {
     label: "Alice가 claim",
     summary: "earned 0 · 지갑 +0.06525",
     t: CLAIM_T,
     claimed: true,
-    note: "claim transfer가 일어나야 earned가 0으로 돌아가고 Alice의 WBERA balance가 0.06525 늘어납니다. notify, 적립, claim은 서로 다른 시점의 상태입니다. Solidity 반올림은 글과 같이 생략했습니다.",
+    note: "claim transfer가 일어나야 earned가 0으로 돌아가고 Alice의 WBERA balance가 0.06525 늘어난다. notify, 적립, claim은 서로 다른 시점의 상태다. Solidity 반올림은 글과 같이 생략했다.",
   },
 ] as const;
 
@@ -108,8 +108,8 @@ export default function VaultAccrualViz() {
   return (
     <SceneShell
       eyebrow="Reward Vault의 시간 분배"
-      title="notify된 0.6525 WBERA는 기간에 걸쳐 Alice 몫으로 쌓입니다"
-      description="글의 설명용 가정(가정)을 그대로 씁니다: Vault A 기여분 0.6525 WBERA, Alice 100 / 전체 1,000 receipt token이 분배 기간 내내 일정, 다른 notify·stake 변화 없음. 가로축은 기간의 비율이며 실제 기간 길이는 글에 없습니다."
+      title="notify된 0.6525 WBERA는 기간에 걸쳐 Alice 몫으로 쌓인다"
+      description="글의 설명용 가정(가정)을 그대로 쓴다: Vault A 기여분 0.6525 WBERA, Alice 100 / 전체 1,000 receipt token이 분배 기간 내내 일정, 다른 notify·stake 변화 없음. 가로축은 기간의 비율이며 실제 기간 길이는 글에 없다."
       ariaLabel="Vault A notify 이후 Alice의 earned가 분배 기간에 따라 0에서 0.06525 WBERA까지 늘고 claim 때 지갑으로 옮겨지는 과정"
       scenes={SCENES}
       render={(active) => {

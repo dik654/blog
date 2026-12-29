@@ -6325,7 +6325,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/prysm-engine-api": "0afc692133a32cdd",
   "blockchain/commonware-deep-dive": "98b15df04d1d01f4",
   "blockchain/commonware-simplex": "2fd1f28f08e6c644",
-  "blockchain/berachain": "b40781e022657611",
+  "blockchain/berachain": "5e7b507a8b105ea5",
   "blockchain/evmos": "956caad14fb46e7d",
   "elections/electoral-systems": "c6ae57a3ba850261",
   "blockchain/commonware-broadcast": "a303185b57a86c61",

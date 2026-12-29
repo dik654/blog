@@ -10,46 +10,46 @@ type Node = "envelope" | "newPayload" | "reject" | "continue" | "commit" | "fina
 
 const SCENES = [
   {
-    label: "Envelope 검사 실패",
+    label: "envelope 검사 실패",
     summary: "Engine 호출 전에 검증 중단",
     lit: ["envelope", "reject"] as readonly Node[],
     head: "H100",
-    note: "Module authority, withdrawals 순서, no-witness, fee recipient, parent H100, block number, timestamp 범위, Random 값을 먼저 봅니다. Parent·height·withdrawals·timestamp가 다르면 Engine 실행 전에 proposal 검증이 멈춥니다.",
+    note: "먼저 모듈 권한, withdrawals 순서, witness 없음, fee recipient, 부모 H100, 블록 번호, timestamp 범위, Random 값을 본다. 부모·높이·withdrawals·timestamp가 다르면 Engine에서 실행하기 전에 제안 검증이 멈춘다.",
   },
   {
     label: "newPayloadV3 = INVALID",
     summary: "C101 거절",
     lit: ["envelope", "newPayload", "reject"] as readonly Node[],
     head: "H100",
-    note: "검사를 통과한 P101을 execution client에 넣었는데 INVALID가 오면 proposal을 거절합니다. Candidate 단계의 거절이며 consensus는 아직 아무것도 commit하지 않았습니다.",
+    note: "검사를 통과한 P101을 실행 클라이언트에 넣었는데 INVALID가 오면 제안을 거절한다. 후보 단계의 거절이며, 합의는 아직 아무것도 commit하지 않았다.",
   },
   {
     label: "SYNCING · ACCEPTED",
     summary: "VALID 아님 · 그래도 후보 경로 계속",
     lit: ["envelope", "newPayload", "continue"] as readonly Node[],
     head: "H100",
-    note: "SYNCING과 ACCEPTED는 VALID와 같은 판정이 아닙니다. 다만 initial sync 중인 node가 target head를 받을 수 있도록 이 고정 구현은 후보 경로를 계속합니다.",
+    note: "SYNCING과 ACCEPTED는 VALID와 같은 판정이 아니다. 다만 처음 동기화 중인 노드가 목표 head를 받을 수 있도록 이 고정 구현은 후보 경로를 계속한다.",
   },
   {
     label: "newPayloadV3 = VALID",
     summary: "후보 경로 계속 · head는 H100 그대로",
     lit: ["envelope", "newPayload", "continue"] as readonly Node[],
     head: "H100",
-    note: "VALID는 이 node의 execution client가 P101을 실행할 수 있다는 candidate 판정입니다. 이 단계만으로는 head·safe·finalized pointer가 움직이지 않아 아래 상자는 여전히 H100입니다.",
+    note: "VALID는 이 노드의 실행 클라이언트가 P101을 실행할 수 있다는 후보 판정이다. 이것만으로는 head·safe·finalized 포인터가 움직이지 않아 아래 상자는 여전히 H100이다.",
   },
   {
     label: "Commit 뒤 FCU = SYNCING",
     summary: "B101 commit · FCU retry",
     lit: ["commit", "finalNew", "fcu", "retry"] as readonly Node[],
     head: "H100",
-    note: "CometBFT가 C101을 B101로 commit하면 Finalize mode가 같은 payload를 다시 newPayloadV3에 넣고 forkchoiceUpdatedV3를 부릅니다. SYNCING이나 transport error면 retry합니다. 그동안 B101은 commit됐어도 이 node의 execution head는 따라오지 못한 상태입니다. Retry가 언제 끝나는지는 보장되지 않습니다.",
+    note: "CometBFT가 C101을 B101로 commit하면 Finalize 모드가 같은 payload를 다시 newPayloadV3에 넣고 forkchoiceUpdatedV3를 부른다. SYNCING이나 전송 오류면 재시도한다. 그동안 B101은 commit됐어도 이 노드의 실행 head는 따라오지 못한 상태다. 재시도가 언제 끝나는지는 보장되지 않는다.",
   },
   {
     label: "FCU = VALID",
     summary: "head = safe = finalized = EP101",
     lit: ["commit", "finalNew", "fcu", "pointers"] as readonly Node[],
     head: "EP101",
-    note: "FCU가 VALID를 반환해야 local head·safe·finalized가 모두 EP101로 전진합니다. 세 pointer를 같은 hash에 두는 것은 이 고정 Octane 구현의 정책입니다.",
+    note: "FCU가 VALID를 돌려줘야 로컬 head·safe·finalized가 모두 EP101로 나아간다. 세 포인터를 같은 해시에 두는 것은 이 고정 Octane 구현의 정책이다.",
   },
 ] as const;
 
@@ -70,9 +70,9 @@ export default function EngineStatusPathViz() {
   return (
     <SceneShell
       eyebrow="P101 status별 경로"
-      title="같은 P101도 어느 단계의 어떤 status냐에 따라 거절·계속·retry로 갈립니다"
-      description="왼쪽은 commit 전 ProcessProposal, 오른쪽은 B101 commit 뒤 Finalize 경로입니다. 맨 아래 상자는 이 node execution client의 canonical head입니다. 진한 색 테두리 상자가 그 장면에서 지나는 단계입니다."
-      ariaLabel="ProcessProposal의 newPayloadV3 status와 Finalize의 forkchoiceUpdatedV3 status에 따른 경로"
+      title="같은 P101도 단계와 status에 따라 길이 갈린다"
+      description="왼쪽은 commit 전의 ProcessProposal, 오른쪽은 B101 commit 뒤의 Finalize 경로다. 맨 아래 상자는 이 노드 실행 클라이언트의 canonical head이고, 진한 색 테두리가 그 장면에서 지나는 곳이다."
+      ariaLabel="ProcessProposal의 newPayloadV3 status와 Finalize의 forkchoiceUpdatedV3 status에 따라 갈리는 경로"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
