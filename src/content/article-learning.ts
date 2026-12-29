@@ -163683,26 +163683,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/lotus-chain": {
     entryLevel: true,
     entryNote:
-      "Block·tipset·state root를 안다고 가정하지 않고, 여러 block을 같은 부모에서 실행하는 묶음과 local head부터 설명합니다.",
+      "Block·tipset·state root를 모르는 독자를 기준으로, 여러 block을 같은 부모에서 실행하는 묶음과 local head부터 설명한다.",
     coreIdea:
-      "Lotus ChainSync는 peer가 알린 head를 즉시 채택하지 않고 headers와 messages를 가져와 tipset·state를 검증한 뒤 EC weight가 이긴 branch만 local head로 전환합니다.",
+      "Lotus ChainSync는 peer가 알린 head를 곧바로 채택하지 않는다. headers와 messages를 가져와 tipset·state를 검증한 다음, EC weight가 이긴 branch만 local head로 바꾼다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "lotus-chainsync-header-message-receipt",
-        role: "Candidate의 header range·message bodies·commitment 검증 stage를 기록합니다.",
+        role: "Candidate의 header range·message bodies·commitment 검증 stage를 기록한다.",
       },
       {
         id: "lotus-tipset-state-replay-receipt",
-        role: "Parent state와 canonical messages에서 post-state·receipt roots를 재현합니다.",
+        role: "Parent state와 canonical messages에서 post-state·receipt roots를 재현한다.",
       },
       {
         id: "lotus-head-change-reorg-application",
-        role: "Common ancestor 기준 revert/apply와 head notification을 구현 경계로 묶습니다.",
+        role: "Common ancestor 기준 revert/apply와 head notification을 구현 경계로 묶는다.",
       },
       {
         id: "lotus-chainsync-release-gate",
-        role: "Missing data·invalid block·root mismatch·reorg·restart 뒤 sync revision을 채택합니다.",
+        role: "Missing data·invalid block·root mismatch·reorg·restart를 거친 뒤 sync revision을 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -163710,47 +163710,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "lotus-chainsync-header-message-receipt",
         sectionId: "sync-stages",
         intuition:
-          "목차만 받은 뒤 본문을 가져와 서로 맞는지 확인하듯 header chain과 message bodies를 단계별로 수집합니다.",
+          "목차를 먼저 받고 본문을 가져와 서로 맞는지 보듯, header chain과 message bodies를 단계를 나눠 모은다.",
         workedExample:
-          "Local head 100, candidate 103이면 common ancestor까지 headers를 모으고 각 block의 BLS/secp messages로 message root를 재계산합니다.",
+          "Local head 100, candidate 103이면 common ancestor까지 headers를 모으고 각 block의 BLS/secp messages로 message root를 다시 계산한다.",
         boundary:
-          "Batch size·peer·timeout은 구현/운영 값이며 header를 받았다는 사실만으로 full validation이 끝나지 않습니다.",
+          "Batch size·peer·timeout은 구현/운영 값이며, header를 받았다는 사실만으로 full validation이 끝나지는 않는다.",
       },
       {
         id: "lotus-tipset-state-replay-receipt",
         sectionId: "state-replay",
         intuition:
-          "같은 parent state와 같은 ordered messages를 같은 network rules로 실행하면 같은 state·receipt roots가 나와야 합니다.",
+          "같은 parent state와 같은 ordered messages를 같은 network rules로 실행하면 같은 state·receipt roots가 나와야 한다.",
         workedExample:
-          "S100에서 ordered M101=[m1,m2]와 epoch context C101을 실행해 (S101,R101)을 얻고 다음 tipset header commitments와 대조합니다.",
+          "S100에서 ordered M101=[m1,m2]와 epoch context C101을 실행해 (S101,R101)을 얻고 다음 tipset header commitments와 대조한다.",
         boundary:
-          "Message order·network version·implicit cron/fork migration 중 하나라도 다르면 root parity를 기대할 수 없습니다.",
+          "Message order·network version·implicit cron/fork migration 가운데 하나라도 다르면 root parity를 기대할 수 없다.",
       },
       {
         id: "lotus-head-change-reorg-application",
         sectionId: "head-reorg",
         intuition:
-          "더 무거운 branch를 발견하면 공통 조상까지 옛 경로를 되돌리고 새 경로를 순서대로 적용합니다.",
+          "더 무거운 branch를 찾으면 공통 조상까지 옛 경로를 되돌리고 새 경로를 차례로 적용한다.",
         workedExample:
-          "공통 조상 98, local A99→A100, new B99→B100→B101이면 revert 2와 apply 3, 총 5개의 head-change steps입니다.",
+          "공통 조상 98, local A99→A100, new B99→B100→B101이면 revert 2와 apply 3, 모두 5개의 head-change steps다.",
         boundary:
-          "더 높은 height가 항상 더 무거운 valid chain인 것은 아니며 F3-finalized prefix를 침범해서도 안 됩니다.",
+          "Height가 더 높다고 늘 더 무거운 valid chain인 것은 아니며, F3-finalized prefix를 침범해서도 안 된다.",
       },
       {
         id: "lotus-chainsync-release-gate",
         sectionId: "release-gate",
         intuition:
-          "Happy-path catch-up보다 peer가 데이터를 빼먹거나 root를 속이고 process가 중단된 뒤에도 잘못된 head를 publish하지 않는지가 중요합니다.",
+          "Happy-path catch-up보다 중요한 것은, peer가 데이터를 빼먹거나 root를 속이고 process가 중단된 뒤에도 잘못된 head를 publish하지 않는가이다.",
         workedExample:
-          "Missing message, wrong root, bad WinningPoSt, reorg during replay와 restart를 고정 fixture에서 주입하고 previous head/state를 보존합니다.",
+          "Missing message, wrong root, bad WinningPoSt, reorg during replay, restart를 고정 fixture에서 주입하고 previous head/state를 보존한다.",
         boundary:
-          "한 peer와 warm cache에서 얻은 sync speed를 network-wide latency나 finality로 일반화하지 않습니다.",
+          "한 peer와 warm cache에서 얻은 sync speed를 network-wide latency나 finality로 일반화하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 candidate",
-        relation: "EC-valid tipset 후보 의미를 준비합니다.",
+        relation: "EC-valid tipset 후보의 의미를 준비한다.",
         concepts: [
           "filecoin-ec-compatible-tipset",
           "filecoin-ec-block-validation-candidate",
@@ -163758,17 +163758,17 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 fetch",
-        relation: "Headers와 messages를 검증 가능한 receipt로 모읍니다.",
+        relation: "Headers와 messages를 검증 가능한 receipt로 모은다.",
         concepts: ["lotus-chainsync-header-message-receipt"],
       },
       {
         label: "02 replay",
-        relation: "Parent state에서 post roots를 재현합니다.",
+        relation: "Parent state에서 post roots를 재현한다.",
         concepts: ["lotus-tipset-state-replay-receipt"],
       },
       {
         label: "03 adopt",
-        relation: "Weight와 finalized prefix 아래 head를 전환합니다.",
+        relation: "Weight와 finalized prefix 아래에서 head를 전환한다.",
         concepts: [
           "filecoin-ec-weighted-head-selection",
           "lotus-head-change-reorg-application",
@@ -163776,7 +163776,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 release",
-        relation: "Failure·restart·cost를 재생합니다.",
+        relation: "Failure·restart·cost를 재생한다.",
         concepts: ["lotus-chainsync-release-gate"],
       },
     ],
@@ -163784,7 +163784,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Peer가 알린 head를 Lotus가 즉시 채택하지 않는 이유를 설명하세요.",
+          "Lotus가 peer가 알린 head를 곧바로 채택하지 않는 이유는 무엇인가?",
         answerChecklist: [
           "untrusted candidate",
           "headers",
@@ -163799,7 +163799,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Header fetch와 message fetch·commitment 검증의 차이를 설명하세요.",
+          "Header fetch는 message fetch·commitment 검증과 어떻게 다른가?",
         answerChecklist: [
           "ancestry/height",
           "message bodies",
@@ -163813,7 +163813,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Tipset acceptance Boolean 식의 네 조건과 한 조건 실패 시 결과를 쓰세요.",
+          "Tipset acceptance Boolean 식의 네 조건은 무엇이며, 한 조건이 실패하면 결과는 어떻게 되는가?",
         answerChecklist: [
           "header",
           "message root",
@@ -163830,7 +163830,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "S100·M101=[m1,m2] 예제에서 post-state와 receipt roots를 재현하는 입력을 나열하세요.",
+          "S100·M101=[m1,m2] 예제에서 post-state와 receipt roots를 재현하려면 어떤 입력이 필요한가?",
         answerChecklist: [
           "parent state S100",
           "ordered messages",
@@ -163844,7 +163844,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "공통 조상 98 예제의 revert·apply·총 head-change steps를 계산하세요.",
+          "공통 조상 98 예제에서 revert, apply, 총 head-change steps는 각각 몇인가?",
         answerChecklist: [
           "revert A100/A99=2",
           "apply B99/B100/B101=3",
@@ -163857,7 +163857,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Height가 더 큰 candidate가 local head가 되지 못하는 반례를 두 가지 쓰세요.",
+          "Height가 더 큰 candidate가 local head가 되지 못하는 반례 두 가지는 무엇인가?",
         answerChecklist: [
           "invalid block/root",
           "lower weight",
@@ -163873,7 +163873,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Message 순서를 바꿔 state root mismatch를 만드는 fixture와 oracle을 설계하세요.",
+          "Message 순서를 바꿔 state root mismatch를 만드는 fixture와 oracle은 어떻게 설계할까?",
         answerChecklist: [
           "same parent",
           "permuted order",
@@ -163887,7 +163887,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Sync 중 reorg와 peer data omission을 함께 주입하는 recovery test를 설계하세요.",
+          "Sync 도중 reorg와 peer data omission을 함께 주입하는 recovery test는 어떻게 설계할까?",
         answerChecklist: [
           "common ancestor",
           "alternate peer",
@@ -163905,7 +163905,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Cold/warm sync benchmark가 기록해야 할 stage와 비교 경계를 작성하세요.",
+          "Cold/warm sync benchmark는 어떤 stage와 비교 경계를 기록해야 할까?",
         answerChecklist: [
           "header/message network",
           "validation",
@@ -163919,7 +163919,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "ChainSync canary·rollback release receipt를 설계하세요.",
+        question: "ChainSync canary·rollback release receipt는 어떻게 설계할까?",
         answerChecklist: [
           "source/config pin",
           "root/head parity",
@@ -163937,44 +163937,44 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Lotus chain/sync.go · v1.38.3 commit 29d72bd",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/chain/sync.go",
         problem:
-          "Untrusted candidate head에서 headers·messages를 수집하고 valid chain만 local store에 반영해야 합니다.",
+          "Untrusted candidate head에서 headers·messages를 모으고 valid chain만 local store에 반영해야 한다.",
         contribution:
-          "Sync, collectHeaders, message fetch, ValidateTipSet/Block와 heaviest-tipset refresh 구현을 제공합니다.",
+          "Sync, collectHeaders, message fetch, ValidateTipSet/Block, heaviest-tipset refresh 구현을 제공한다.",
         assumptions:
-          "Lotus v1.38.3, matching exchange/store/consensus dependencies와 network version을 사용합니다.",
+          "Lotus v1.38.3, 그에 맞는 exchange/store/consensus dependencies와 network version을 사용한다.",
         evidenceScope:
-          "Pinned ChainSync orchestration source behavior에 한정합니다.",
+          "버전을 고정한 ChainSync orchestration source의 동작에 한정한다.",
         notClaim:
-          "Peer availability, fixed batch latency, finality 또는 모든 database recovery를 보장하지 않습니다.",
+          "Peer availability, fixed batch latency, finality, 모든 database recovery 어느 것도 보장하지 않는다.",
         sectionId: "paper-lotus-sync",
       },
       {
         title: "Lotus StateManager execute.go · v1.38.3 commit 29d72bd",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/chain/stmgr/execute.go",
         problem:
-          "Tipset의 post-state와 receipt roots를 cache 또는 deterministic replay로 구해야 합니다.",
+          "Tipset의 post-state와 receipt roots를 cache 또는 deterministic replay로 구해야 한다.",
         contribution:
-          "TipSetState cache/lookup/recompute와 ExecuteTipSet 경계를 구현합니다.",
+          "TipSetState cache/lookup/recompute와 ExecuteTipSet 경계를 구현한다.",
         assumptions:
-          "Same parent state, ordered messages, executor, actor bundle, network upgrade rules와 stores를 고정합니다.",
+          "Same parent state, ordered messages, executor, actor bundle, network upgrade rules, stores를 고정한다.",
         evidenceScope:
-          "Pinned StateManager tipset execution·cache source에 한정합니다.",
+          "버전을 고정한 StateManager tipset execution·cache source에 한정한다.",
         notClaim:
-          "FVM 전체 semantics, cache hit rate, fixed execution time 또는 head adoption을 보장하지 않습니다.",
+          "FVM 전체 semantics, cache hit rate, fixed execution time, head adoption 어느 것도 보장하지 않는다.",
         sectionId: "paper-lotus-statemgr",
       },
       {
         title: "Filecoin Expected Consensus specification",
         href: "https://spec.filecoin.io/algorithms/expected_consensus/",
         problem:
-          "Valid tipsets 사이에서 chain head를 선택하는 protocol 기준이 필요합니다.",
+          "Valid tipsets 가운데 chain head를 고르는 protocol 기준이 필요하다.",
         contribution:
-          "Block validation, tipset compatibility와 chain-weight fork choice를 정의합니다.",
+          "Block validation, tipset compatibility, chain-weight fork choice를 정의한다.",
         assumptions:
-          "해당 network version의 actors·proofs·randomness와 integer arithmetic을 따릅니다.",
-        evidenceScope: "Expected Consensus protocol semantics에 한정합니다.",
+          "해당 network version의 actors·proofs·randomness와 integer arithmetic을 따른다.",
+        evidenceScope: "Expected Consensus protocol semantics에 한정한다.",
         notClaim:
-          "Lotus의 I/O 전략, F3 finality 또는 고정 reorg depth를 뜻하지 않습니다.",
+          "Lotus의 I/O 전략, F3 finality, 고정 reorg depth를 뜻하지 않는다.",
         sectionId: "paper-filecoin-ec",
       },
     ],
@@ -166830,26 +166830,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/lotus-state": {
     entryLevel: true,
     entryNote:
-      "CID·actor·HAMT를 안다고 가정하지 않고, 주소 f0100의 작은 actor record 하나가 새 state root에 반영되는 과정을 따라갑니다.",
+      "CID·actor·HAMT를 몰라도 된다. 주소 f0100의 작은 actor record 하나가 새 state root에 반영되는 과정을 따라간다.",
     coreIdea:
-      "Lotus state root는 전체 장부가 아니라 상태 그래프의 첫 주소입니다. 주소를 ID로 해석하고 actor record와 Head 아래 상태를 같은 schema로 읽은 뒤, 되돌리지 않은 snapshot 변경만 합쳐 새 root를 만듭니다.",
+      "Lotus state root는 장부 전체가 아니라 상태 그래프의 첫 주소다. 주소를 ID로 해석하고 actor record와 Head 아래 상태를 같은 schema로 읽은 뒤, 되돌리지 않은 snapshot 변경만 합쳐 새 root를 만든다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "filecoin-actor-record-head-indirection",
-        role: "Top-level actor record와 actor별 state graph를 Head CID로 분리합니다.",
+        role: "Top-level actor record와 actor별 state graph를 Head CID로 분리한다.",
       },
       {
         id: "filecoin-hamt-amt-parameter-path",
-        role: "Hash key와 integer index를 bit-width별 trie path로 읽습니다.",
+        role: "Hash key와 integer index를 bit-width별 trie path로 읽는다.",
       },
       {
         id: "lotus-state-snapshot-flush-root",
-        role: "Overlay 변경·nested revert·flush를 새 state root에 연결합니다.",
+        role: "Overlay 변경·nested revert·flush를 새 state root에 연결한다.",
       },
       {
         id: "lotus-state-fail-closed-boundary",
-        role: "Version·schema·child block·snapshot stack을 확인하고 모르는 상태는 추측하지 않습니다.",
+        role: "Version·schema·child block·snapshot stack을 확인하고 모르는 상태는 추측하지 않는다.",
       },
     ],
     conceptExplanations: [
@@ -166857,55 +166857,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "filecoin-actor-record-head-indirection",
         sectionId: "actor-record",
         intuition:
-          "전화번호부의 한 줄이 사람의 모든 기록을 넣는 대신 상세 문서의 주소를 가리키듯, actor record는 code·nonce·balance와 actor state의 Head CID를 가리킵니다.",
+          "전화번호부의 한 줄이 사람의 모든 기록을 담는 대신 상세 문서의 주소를 가리키듯, actor record는 code·nonce·balance와 actor state의 Head CID를 가리킨다.",
         workedExample:
-          "ID f0100의 v5 record를 Code C, Head H_A, nonce 7, balance 25 FIL, optional DelegatedAddress로 두고 H_A 아래 actor-specific state를 따로 decode합니다.",
+          "ID f0100의 v5 record를 Code C, Head H_A, nonce 7, balance 25 FIL, optional DelegatedAddress로 두고 H_A 아래 actor-specific state를 따로 decode한다.",
         boundary:
-          "Head CID만 알아도 schema·actor bundle·network version 없이 임의의 최신 struct로 안전하게 decode할 수 있는 것은 아닙니다.",
+          "Head CID만 알아서는 안 되며, schema·actor bundle·network version 없이 임의의 최신 struct로 안전하게 decode할 수 있는 것은 아니다.",
         proofIdea:
-          "Canonical actor record bytes와 Head가 고정되면 content-addressed links를 따라 같은 DAG를 재조회할 수 있습니다.",
+          "Canonical actor record bytes와 Head가 고정되면 content-addressed links를 따라 같은 DAG를 다시 조회할 수 있다.",
         counterexample:
-          "같은 Head bytes를 다른 actor schema로 decode하면 field 의미가 달라지거나 실패합니다.",
+          "같은 Head bytes를 다른 actor schema로 decode하면 field의 뜻이 달라지거나 실패한다.",
       },
       {
         id: "filecoin-hamt-amt-parameter-path",
         sectionId: "hamt-amt",
         intuition:
-          "HAMT는 key hash의 bit 조각으로 sparse branch를 고르고, AMT는 integer index의 bit 조각으로 sparse array branch를 고릅니다.",
+          "HAMT는 key hash의 bit 조각으로 sparse branch를 고르고, AMT는 integer index의 bit 조각으로 sparse array branch를 고른다.",
         workedExample:
-          "256-bit hash를 level당 5 bit로 읽으면 최대 52개 조각이며, AMT index 42를 3-bit 조각으로 읽으면 낮은 자리부터 2와 5입니다.",
+          "256-bit hash를 level당 5 bit로 읽으면 최대 52개 조각이고, AMT index 42를 3-bit 조각으로 읽으면 낮은 자리부터 2와 5다.",
         boundary:
-          "이 숫자는 고정 parameter 예시입니다. 실제 depth·bucket·hash·bit width는 사용하는 version과 schema에서 확인해야 합니다.",
+          "이 숫자는 고정 parameter 예시다. 실제 depth·bucket·hash·bit width는 사용하는 version과 schema에서 확인해야 한다.",
         proofIdea:
-          "같은 canonical key/index와 parameters라면 각 level digit이 결정되므로 같은 path와 root를 재현합니다.",
+          "canonical key/index와 parameters가 같으면 각 level digit이 정해지므로 같은 path와 root가 다시 나온다.",
         counterexample:
-          "Bit width를 5에서 8로 바꾸면 같은 entries도 다른 node layout과 CID를 만듭니다.",
+          "Bit width를 5에서 8로 바꾸면 같은 entries라도 node layout과 CID가 달라진다.",
       },
       {
         id: "lotus-state-snapshot-flush-root",
         sectionId: "snapshot-flush",
         intuition:
-          "원본 장부 위에 투명 필름을 여러 장 올려 변경을 적고, 실패하면 맨 위 필름을 걷어내며 성공하면 합친 뒤 새 봉인을 만드는 방식입니다.",
+          "원본 장부 위에 투명 필름을 여러 장 올려 변경을 적고, 실패하면 맨 위 필름을 걷어내며 성공하면 합친 뒤 새 봉인을 만드는 방식이다.",
         workedExample:
-          "Base에서 f0100 nonce 7을 읽고 A에서 8로 바꿉니다. B의 삭제를 revert하면 빈 B′가 생기고 A의 8은 남습니다. ClearSnapshot을 두 번 호출해 B′와 A를 합친 뒤 flush해 R1을 만듭니다.",
+          "Base에서 f0100 nonce 7을 읽고 A에서 8로 바꾼다. B의 삭제를 revert하면 빈 B′가 생기고 A의 8은 남는다. ClearSnapshot을 두 번 호출해 B′와 A를 합친 뒤 flush해 R1을 만든다.",
         boundary:
-          "Revert는 맨 위 layer를 빈 layer로 바꿀 뿐 바깥 snapshot을 닫지 않습니다. Flush는 layer가 하나가 아니면 거부하며, 외부 I/O나 chain adoption도 자동 처리하지 않습니다.",
+          "Revert는 맨 위 layer를 빈 layer로 바꿀 뿐 바깥 snapshot을 닫지 않는다. Flush는 layer가 하나가 아니면 거부하며, 외부 I/O나 chain adoption도 자동으로 처리하지 않는다.",
         proofIdea:
-          "Read가 top overlay부터 base로 내려가고, revert된 B가 빈 B′로 대체되며, 두 번의 merge 뒤 A의 변경만 base layer에 남으므로 flush 입력에 B의 삭제가 들어가지 않습니다.",
+          "Read는 top overlay부터 base로 내려가고, revert된 B는 빈 B′로 대체된다. 두 번 merge하면 A의 변경만 base layer에 남으므로 flush 입력에 B의 삭제가 들어가지 않는다.",
         counterexample:
-          "Snapshot이 stack에 남은 채 flush하거나 missing child block을 참조하면 complete state receipt로 승인할 수 없습니다.",
+          "Snapshot이 stack에 남은 채 flush하거나 missing child block을 참조하면 complete state receipt로 승인할 수 없다.",
       },
       {
         id: "lotus-state-fail-closed-boundary",
         sectionId: "release-gate",
         intuition:
-          "봉인된 문서의 판본과 목차, 연결된 쪽, 아직 끼워 둔 수정 메모가 모두 맞아야 한 권의 완성된 문서로 읽는 것과 같습니다.",
+          "봉인된 문서의 판본과 목차, 연결된 쪽, 아직 끼워 둔 수정 메모가 모두 맞아야 한 권의 완성된 문서로 읽는 것과 같다.",
         workedExample:
-          "지원하지 않는 tree version, Code와 맞지 않는 actor schema, 없는 child block, 남은 snapshot layer에서는 오류로 멈춥니다. Flush가 만든 R1도 상위 chain이 채택하기 전에는 local candidate입니다.",
+          "지원하지 않는 tree version, Code와 맞지 않는 actor schema, 없는 child block, 남은 snapshot layer에서는 오류로 멈춘다. Flush가 만든 R1도 상위 chain이 채택하기 전에는 local candidate다.",
         boundary:
-          "오류를 반환하는 것과 이미 chain에 채택된 상태를 되돌리는 것은 다릅니다. StateTree의 local root 생성은 canonical head나 finality를 정하지 않습니다.",
+          "오류를 반환하는 것과 이미 chain에 채택된 상태를 되돌리는 것은 다르다. StateTree의 local root 생성은 canonical head나 finality를 정하지 않는다.",
         counterexample:
-          "Missing child block을 빈 map으로 대신하거나 알 수 없는 version을 최신 schema로 읽으면, 존재하지 않는 상태를 정상 결과처럼 만들 수 있습니다.",
+          "Missing child block을 빈 map으로 대신하거나 알 수 없는 version을 최신 schema로 읽으면, 있지도 않은 상태를 정상 결과처럼 만들 수 있다.",
       },
     ],
     conceptStages: [
@@ -166934,7 +166934,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "StateTree v5 actor record의 Code·Head·Nonce·Balance·DelegatedAddress 역할을 f0100 예제로 구분하세요.",
+          "StateTree v5 actor record의 Code·Head·Nonce·Balance·DelegatedAddress는 f0100 예제에서 각각 어떤 역할을 할까?",
         answerChecklist: [
           "ID address",
           "Code CID",
@@ -166949,7 +166949,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Robust address를 바로 HAMT key로 쓰지 않고 ID address로 해석하는 이유를 설명하세요.",
+          "Robust address를 바로 HAMT key로 쓰지 않고 ID address로 해석하는 이유는 무엇일까?",
         answerChecklist: [
           "Init actor mapping",
           "current state",
@@ -166963,7 +166963,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "HAMT와 AMT가 각각 어떤 입력으로 branch를 고르는지 비교하세요.",
+          "HAMT와 AMT는 각각 어떤 입력으로 branch를 고를까?",
         answerChecklist: [
           "hashed key",
           "integer index",
@@ -166977,7 +166977,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "256-bit hash와 bit width 5에서 path 조각 수의 상한을 계산하세요.",
+          "256-bit hash와 bit width 5에서 path 조각 수의 상한은 얼마일까?",
         answerChecklist: [
           "ceil(256/5)",
           "52",
@@ -166991,7 +166991,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AMT index 42를 bit width 3으로 나눈 낮은 자리 path digits를 구하세요.",
+          "AMT index 42를 bit width 3으로 나눈 낮은 자리 path digits는 무엇일까?",
         answerChecklist: [
           "42 decimal",
           "octal 52",
@@ -167005,7 +167005,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Snapshot A와 nested B에서 B를 revert한 뒤 flush까지 필요한 층 변화를 설명하세요.",
+          "Snapshot A와 nested B에서 B를 revert한 뒤 flush까지 층은 어떻게 바뀌어야 할까?",
         answerChecklist: [
           "base",
           "A survives",
@@ -167020,7 +167020,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 entries를 다른 HAMT bit width로 decode할 때 생기는 failure를 분석하세요.",
+          "같은 entries를 다른 HAMT bit width로 decode하면 어떤 failure가 생길까?",
         answerChecklist: [
           "different path",
           "different node layout",
@@ -167037,7 +167037,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Actor Head를 잘못된 bundle schema로 읽는 migration counterexample를 설계하세요.",
+          "Actor Head를 잘못된 bundle schema로 읽는 migration counterexample은 어떻게 만들 수 있을까?",
         answerChecklist: [
           "network epoch",
           "actor code CID",
@@ -167054,7 +167054,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Head가 가리키는 child block이 blockstore에 없을 때 왜 빈 상태로 대신하면 안 되는지 설명하세요.",
+          "Head가 가리키는 child block이 blockstore에 없을 때 왜 빈 상태로 대신하면 안 될까?",
         answerChecklist: [
           "content address",
           "bytes unavailable",
@@ -167071,7 +167071,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Snapshot layer가 남은 상태와 Flush가 만든 local R1을 각각 어떤 완료 상태로 구분해야 하는지 설명하세요.",
+          "Snapshot layer가 남은 상태와 Flush가 만든 local R1은 각각 어떤 완료 상태로 구분해야 할까?",
         answerChecklist: [
           "one layer before flush",
           "flush error",
@@ -167091,57 +167091,57 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Filecoin Specification · State Tree",
         href: "https://spec.filecoin.io/systems/filecoin_vm/state_tree/",
         problem:
-          "Global actor state를 content-addressed map으로 표현해야 합니다.",
+          "Global actor state를 content-addressed map으로 표현해야 한다.",
         contribution:
-          "Address에서 actor state로 이어지는 HAMT StateTree의 protocol 역할을 설명합니다.",
+          "Address에서 actor state로 이어지는 HAMT StateTree의 protocol 역할을 설명한다.",
         assumptions:
-          "표시된 specification status와 network-version별 구현 차이를 함께 확인합니다.",
-        evidenceScope: "Filecoin VM state-tree 개념·구조에 한정합니다.",
+          "표시된 specification status와 network-version별 구현 차이를 함께 확인한다.",
+        evidenceScope: "Filecoin VM state-tree 개념·구조에 한정한다.",
         notClaim:
-          "Current Lotus cache·schema·성능이나 모든 actor semantics를 보장하지 않습니다.",
+          "Current Lotus cache·schema·성능이나 모든 actor semantics를 보장하지 않는다.",
         sectionId: "paper-filecoin-state-tree",
       },
       {
         title: "Filecoin Docs · Actors",
         href: "https://docs.filecoin.io/basics/the-blockchain/actors",
         problem:
-          "Actor record와 global state의 관계를 초심자에게 설명해야 합니다.",
+          "Actor record와 global state의 관계를 초심자에게 설명해야 한다.",
         contribution:
-          "Code·state pointer·nonce·balance와 actor/message 역할을 설명합니다.",
+          "Code·state pointer·nonce·balance와 actor/message 역할을 설명한다.",
         assumptions:
-          "2026-08-14 공개 문서와 active network metadata를 확인합니다.",
-        evidenceScope: "Actor model의 공식 개념 설명입니다.",
+          "2026-08-14 공개 문서와 active network metadata를 확인한다.",
+        evidenceScope: "Actor model의 공식 개념 설명이다.",
         notClaim:
-          "Actor 수·bundle·method set을 영구 고정하거나 state transition 안전을 인증하지 않습니다.",
+          "Actor 수·bundle·method set을 영구 고정하거나 state transition 안전을 인증하지 않는다.",
         sectionId: "paper-filecoin-actors",
       },
       {
         title: "Lotus StateTree · v1.38.3 commit 29d72bd",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/chain/state/statetree.go",
         problem:
-          "Versioned StateTree를 load하고 nested snapshot 변경을 정확히 revert·merge·flush해야 합니다.",
+          "Versioned StateTree를 load하고 nested snapshot 변경을 정확히 revert·merge·flush해야 한다.",
         contribution:
-          "Network v29→StateTree v5, address resolution, top-first overlay, Revert의 빈 layer 교체, ClearSnapshot merge와 single-layer Flush를 구현합니다.",
+          "Network v29→StateTree v5, address resolution, top-first overlay, Revert의 빈 layer 교체, ClearSnapshot merge와 single-layer Flush를 구현한다.",
         assumptions:
-          "Lotus v1.38.3 source와 dependency versions, network version, actor bundle, IPLD store를 고정합니다.",
-        evidenceScope: "Pinned Go StateTree implementation에 한정합니다.",
+          "Lotus v1.38.3 source와 dependency versions, network version, actor bundle, IPLD store를 고정한다.",
+        evidenceScope: "Pinned Go StateTree implementation에 한정한다.",
         notClaim:
-          "Actor logic, database durability, chain adoption이나 fixed latency를 보장하지 않습니다.",
+          "Actor logic, database durability, chain adoption이나 fixed latency를 보장하지 않는다.",
         sectionId: "paper-lotus-statetree-source",
       },
       {
         title: "go-hamt-ipld v3.4.1 · go-amt-ipld v4.4.0",
         href: "https://github.com/filecoin-project/go-hamt-ipld/tree/0be9a0f6b272246618d22f19f95c28e2e043e890",
         problem:
-          "Sparse key·integer collections를 deterministic CID graph로 표현해야 합니다.",
+          "Sparse key·integer collections를 deterministic CID graph로 표현해야 한다.",
         contribution:
-          "Pinned HAMT implementation과 Lotus가 고정한 AMT/HAMT dependency generation을 제공합니다.",
+          "Pinned HAMT implementation과 Lotus가 고정한 AMT/HAMT dependency generation을 제공한다.",
         assumptions:
-          "Hash function, bit width, bucket options, codec와 exact library versions를 고정합니다.",
+          "Hash function, bit width, bucket options, codec와 exact library versions를 고정한다.",
         evidenceScope:
-          "Parameterized trie path·serialization implementation입니다.",
+          "Parameterized trie path·serialization implementation이다.",
         notClaim:
-          "모든 actor collection이 같은 parameters를 쓰거나 특정 depth·latency를 보장하지 않습니다.",
+          "모든 actor collection이 같은 parameters를 쓰거나 특정 depth·latency를 보장하지 않는다.",
         sectionId: "paper-hamt-amt-source",
       },
     ],
@@ -168955,26 +168955,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/lotus-mpool": {
     entryLevel: true,
     entryNote:
-      "Nonce·gas·mempool을 안다고 가정하지 않고 Alice의 messages 7·8·9가 현재 head에서 block 후보가 되는 흐름부터 시작합니다.",
+      "nonce·gas·mempool을 안다고 가정하지 않고, Alice의 메시지 7·8·9가 현재 head에서 블록 후보가 되는 흐름부터 따라간다.",
     coreIdea:
-      "Lotus mpool은 current head에서 message를 admission하고 sender nonce dependencies를 보존해 gas-aware candidates를 선택한 뒤 apply·revert·restart에 맞춰 pending state를 reconcile합니다.",
+      "Lotus mpool은 현재 head에서 메시지를 접수하고, sender의 nonce 의존 관계를 지키며 gas를 따져 후보를 고른 뒤, apply·revert·restart에 맞춰 대기 상태를 다시 정리한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "lotus-mpool-head-relative-admission",
-        role: "Signed message validity를 current head·actor·network/config와 결속합니다.",
+        role: "서명된 메시지의 유효성을 현재 head·actor·network/config에 묶어 판단한다.",
       },
       {
         id: "lotus-mpool-sender-nonce-chain-selection",
-        role: "Actor nonce부터 contiguous sender package를 구성해 block 후보를 고릅니다.",
+        role: "actor nonce부터 끊기지 않은 sender별 묶음을 만들어 블록 후보를 고른다.",
       },
       {
         id: "lotus-mpool-gas-estimate-context-receipt",
-        role: "Gas estimates와 effective premium을 exact head·base fee에 고정합니다.",
+        role: "gas 추정값과 effective premium을 특정 head와 base fee에 고정한다.",
       },
       {
         id: "lotus-mpool-headchange-reconciliation",
-        role: "Apply·revert·restart 뒤 현재 head에 맞는 pending set으로 다시 수렴합니다.",
+        role: "apply·revert·restart 뒤에는 현재 head에 맞는 대기 목록으로 다시 맞춰 간다.",
       },
     ],
     conceptExplanations: [
@@ -168982,62 +168982,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "lotus-mpool-head-relative-admission",
         sectionId: "admission",
         intuition:
-          "서명된 택배가 현재 주소·잔액·규칙에서 접수 가능한지 판단하고 그때의 지도도 함께 남기는 확인 기록입니다.",
+          "서명한 택배를 지금의 주소·잔액·규칙으로 접수할 수 있는지 판단하고, 그때의 지도까지 함께 남기는 확인 기록이다.",
         workedExample:
-          "Message CID에 head tipset, height, network version와 replacement/queue config를 묶습니다.",
+          "메시지 CID에 head tipset, 높이, network version, replacement/queue 설정을 묶는다.",
         boundary:
-          "Local admission은 block inclusion·execution success·finality가 아닙니다.",
+          "노드가 접수했다고 block inclusion·execution success·finality가 되는 것은 아니다.",
       },
       {
         id: "lotus-mpool-sender-nonce-chain-selection",
         sectionId: "nonce-packages",
         intuition:
-          "번호표 7부터 8·9가 끊김 없이 이어질 때만 한 sender의 실행 줄로 세우는 방식입니다.",
+          "번호표 7부터 8·9가 끊김 없이 이어질 때만 한 sender의 실행 줄로 세우는 방식이다.",
         workedExample:
-          "Actor nonce 7, pending 7·9이면 7만 executable이고 8이 도착해야 9가 package에 들어갑니다.",
+          "actor nonce가 7이고 pending이 7·9이면 7만 실행할 수 있고, 8이 도착해야 9가 묶음에 들어간다.",
         boundary:
-          "높은 fee도 nonce gap을 건너뛰지 못하며 local candidate order가 consensus order는 아닙니다.",
+          "fee가 높아도 nonce의 빈 번호를 건너뛰지 못하며, 노드 안의 후보 순서가 consensus 순서는 아니다.",
       },
       {
         id: "lotus-mpool-gas-estimate-context-receipt",
         sectionId: "gas-estimate",
         intuition:
-          "얼마나 gas를 예약하고 어떤 base fee에서 얼마의 priority를 내는지 적은 견적서입니다.",
+          "gas를 얼마나 예약하고 어떤 base fee에서 우선순위 몫을 얼마 낼지 적은 견적서다.",
         workedExample:
-          "Premium 3, fee cap 12, base fee 10이면 effective premium은 gas당 2입니다.",
+          "premium 3, fee cap 12, base fee 10이면 effective premium은 gas당 2다.",
         boundary:
-          "Estimate는 future execution gas·fee·inclusion을 보장하지 않습니다.",
+          "추정값은 앞으로의 실행 gas·fee·블록 포함을 보장하지 않는다.",
       },
       {
         id: "lotus-mpool-headchange-reconciliation",
         sectionId: "release-gate",
         intuition:
-          "Head apply·revert와 재시작 뒤 메시지를 현재 head에 맞는 pending 줄로 다시 만드는 과정입니다.",
+          "head를 적용하거나 취소한 뒤, 또는 재시작한 뒤에 메시지를 현재 head에 맞는 대기 줄로 다시 만드는 과정이다.",
         workedExample:
-          "Applied message는 제거하고 reverted message는 새 actor state에서 재검사해 복원합니다.",
+          "적용된 메시지는 지우고, 되돌아온 메시지는 새 actor state에서 다시 검사해 복원한다.",
         boundary:
-          "되돌아온 메시지와 journal 항목은 새 head의 검사를 통과하기 전까지 실행 후보가 아닙니다.",
+          "되돌아온 메시지와 journal 항목은 새 head의 검사를 통과하기 전까지 실행 후보가 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "00 admission",
-        relation: "Current head에서 message를 검증합니다.",
+        relation: "현재 head에서 메시지를 검증한다.",
         concepts: ["lotus-mpool-head-relative-admission"],
       },
       {
         label: "01 package",
-        relation: "Sender nonce dependencies를 보존합니다.",
+        relation: "sender의 nonce 의존 관계를 지킨다.",
         concepts: ["lotus-mpool-sender-nonce-chain-selection"],
       },
       {
         label: "02 gas",
-        relation: "Estimate와 selection score를 head context에 묶습니다.",
+        relation: "추정값과 선택 점수를 head의 문맥에 묶는다.",
         concepts: ["lotus-mpool-gas-estimate-context-receipt"],
       },
       {
         label: "03 복구",
-        relation: "Head changes·restart 뒤 pending set을 다시 만듭니다.",
+        relation: "head가 바뀌거나 재시작한 뒤 대기 목록을 다시 만든다.",
         concepts: ["lotus-mpool-headchange-reconciliation"],
       },
     ],
@@ -169045,7 +169045,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Lotus local admission, block inclusion, execution success와 finality를 구분하세요.",
+          "Lotus의 노드 접수, block inclusion, execution success, finality를 구분해 보자.",
         answerChecklist: [
           "local check",
           "miner selection",
@@ -169058,7 +169058,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Admission receipt에 message CID 외 head·network version·policy가 필요한 이유를 설명하세요.",
+          "접수 기록에 메시지 CID 말고도 head·network version·policy가 필요한 이유를 설명해 보자.",
         answerChecklist: [
           "actor state",
           "base tipset",
@@ -169071,7 +169071,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Actor nonce 7과 pending 7·9에서 executable prefix를 구하세요.",
+          "actor nonce가 7이고 pending이 7·9일 때 실행 가능한 앞부분을 구해 보자.",
         answerChecklist: ["start 7", "7 executable", "gap at 8", "9 waits"],
         requiredConcepts: ["lotus-mpool-sender-nonce-chain-selection"],
         sectionId: "nonce-packages",
@@ -169079,7 +169079,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Same-nonce replacement이 runtime threshold와 dependent chain을 확인해야 하는 이유를 설명하세요.",
+          "같은 nonce를 교체할 때 실행 중인 정책의 기준값과 뒤에 딸린 chain을 확인해야 하는 이유를 설명해 보자.",
         answerChecklist: [
           "same sender/nonce",
           "fee threshold",
@@ -169095,7 +169095,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GasLimit, GasPremium, GasFeeCap와 effective premium의 역할을 구분하세요.",
+          "GasLimit, GasPremium, GasFeeCap, effective premium이 각각 맡는 일을 구분해 보자.",
         answerChecklist: [
           "reserved gas",
           "priority offer",
@@ -169108,7 +169108,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Head apply와 revert 때 mpool pending set이 어떻게 바뀌는지 설명하세요.",
+          "head를 적용하거나 취소할 때 mpool의 대기 목록이 어떻게 바뀌는지 설명해 보자.",
         answerChecklist: [
           "remove applied",
           "restore reverted",
@@ -169121,7 +169121,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Nonce 8 replacement이 dependent 9 package와 selection에 미치는 영향을 분석하세요.",
+          "nonce 8을 교체하면 뒤에 딸린 9의 묶음과 선택이 어떤 영향을 받는지 분석해 보자.",
         answerChecklist: [
           "threshold",
           "winner at 8",
@@ -169134,7 +169134,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Estimate 뒤 head·base fee가 바뀌면 어떤 값을 다시 계산해야 하는지 설명하세요.",
+          "추정한 뒤 head와 base fee가 바뀌면 어떤 값을 다시 계산해야 하는지 설명해 보자.",
         answerChecklist: [
           "receipt context",
           "new head",
@@ -169148,7 +169148,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 sender의 연속 nonce package가 block gas 한도를 함께 넘을 때, message 하나가 아니라 package 단위로 비교해야 하는 이유를 설명하세요.",
+          "두 sender의 연속 nonce 묶음이 함께 block gas 한도를 넘을 때, 메시지 하나가 아니라 묶음 단위로 비교해야 하는 이유를 설명해 보자.",
         answerChecklist: [
           "sender dependency",
           "contiguous nonce",
@@ -169165,7 +169165,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기존 head의 메시지 집합 P에서 일부 블록이 되돌아오고 새 블록이 적용됐을 때, 새 pending 집합을 만드는 순서를 설명하세요.",
+          "기존 head의 메시지 집합 P에서 일부 블록이 되돌아오고 새 블록이 적용됐을 때, 새 pending 집합을 만드는 순서를 설명해 보자.",
         answerChecklist: [
           "remove applied",
           "restore reverted",
@@ -169185,60 +169185,60 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Lotus messagepool.go · v1.38.3 commit 29d72bd",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/chain/messagepool/messagepool.go",
         problem:
-          "Untrusted messages를 current head에서 검증하고 pending state와 head changes에 반영해야 합니다.",
+          "믿을 수 없는 경로의 메시지를 현재 head에서 검증하고, 대기 상태와 head 변경에 반영해야 한다.",
         contribution:
-          "Admission, push/add, nonce·replacement policy와 apply/revert reconciliation을 구현합니다.",
+          "접수, push/add, nonce·replacement 정책, apply/revert에 맞춘 정리를 구현한다.",
         assumptions:
-          "Commit 29d72bd의 network version, actor state, mpool config, signature rules와 head를 고정합니다.",
+          "commit 29d72bd의 network version, actor state, mpool 설정, 서명 규칙, head를 고정한다.",
         evidenceScope:
-          "Pinned Lotus v1.38.3 local message-pool validation and lifecycle implementation에만 적용합니다.",
+          "판본을 고정한 Lotus v1.38.3의 노드 안 message pool 검증과 수명 주기 구현에만 적용한다.",
         notClaim:
-          "Local acceptance가 inclusion·execution·economic optimality·finality를 보장하지 않습니다.",
+          "노드가 접수했다고 블록 포함·실행·경제적 최적·finality가 보장되지는 않는다.",
         sectionId: "paper-lotus-mpool-source",
       },
       {
         title: "Lotus selection.go · v1.38.3 commit 29d72bd",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/chain/messagepool/selection.go",
         problem:
-          "Sender nonce dependencies를 보존하면서 block budgets와 fee incentives 안에서 후보를 골라야 합니다.",
+          "sender의 nonce 의존 관계를 지키면서 블록 예산과 수수료 유인 안에서 후보를 골라야 한다.",
         contribution:
-          "Actor nonce chains와 gas reward·performance 기반 package selection을 구현합니다.",
+          "actor nonce chain을 만들고 gas reward·performance를 바탕으로 묶음을 고르는 과정을 구현한다.",
         assumptions:
-          "Base tipset, actor nonces, base fee, budgets, pending set과 pinned algorithm을 고정합니다.",
+          "기준 tipset, actor nonce, base fee, 예산, 대기 목록, 고정한 알고리즘을 그대로 둔다.",
         evidenceScope:
-          "Commit 29d72bd selection implementation의 sender package와 ordering behavior에만 적용합니다.",
+          "commit 29d72bd 선택 구현의 sender 묶음과 순서 매기기 동작에만 적용한다.",
         notClaim:
-          "Selection order가 global consensus·guaranteed inclusion·MEV-free optimal packing을 뜻하지 않습니다.",
+          "선택 순서가 global consensus·guaranteed inclusion·MEV 없는 최적 packing을 뜻하지는 않는다.",
         sectionId: "paper-lotus-selection",
       },
       {
         title: "Lotus gas.go · v1.38.3 commit 29d72bd",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/node/impl/full/gas.go",
         problem:
-          "Execution gas, priority fee와 future base-fee risk를 다른 estimators로 계산해야 합니다.",
+          "실행 gas, priority fee, 앞으로의 base fee 위험은 서로 다른 추정기로 계산해야 한다.",
         contribution:
-          "GasLimit simulation/overestimation/cap, premium sampling과 fee-cap APIs를 구현합니다.",
+          "GasLimit의 시험 실행·여유분·상한, premium 표본 추출, fee cap API를 구현한다.",
         assumptions:
-          "Pinned estimator, base tipset, actor state, pending set, policy와 overestimation input을 사용합니다.",
+          "고정한 추정기, 기준 tipset, actor state, 대기 목록, 정책, overestimation 입력값을 쓴다.",
         evidenceScope:
-          "Commit 29d72bd full-node gas estimation paths and error boundaries에만 적용합니다.",
+          "commit 29d72bd full node의 gas 추정 경로와 오류 경계에만 적용한다.",
         notClaim:
-          "Estimate가 future gas·fee·latency·inclusion이나 adversarial fee upper bound를 보장하지 않습니다.",
+          "추정값이 앞으로의 gas·fee·지연·블록 포함이나 공격적인 fee 변동의 상한을 보장하지는 않는다.",
         sectionId: "paper-lotus-gas-api",
       },
       {
         title: "FIP-0054 · revision 04872b3",
         href: "https://github.com/filecoin-project/FIPs/blob/04872b3795256e9846d3483981070c8d00a0aa1c/FIPS/fip-0054.md",
         problem:
-          "Fee cap과 base fee 때문에 claimed premium과 actual miner reward가 달라질 수 있습니다.",
+          "fee cap과 base fee 때문에 적어 낸 premium과 miner가 실제로 받는 보상이 다를 수 있다.",
         contribution:
-          "Fee-cap residual로 제한한 effective gas premium selection rule을 정의합니다.",
+          "fee cap에 남는 폭 이내로 묶은 effective gas premium의 선택 규칙을 정의한다.",
         assumptions:
-          "Revision 04872b3, matching network activation과 compatible Lotus implementation을 사용합니다.",
+          "revision 04872b3, 그에 맞는 network 활성화, 호환되는 Lotus 구현을 쓴다.",
         evidenceScope:
-          "Filecoin block-selection effective premium semantics and migration rationale에만 적용합니다.",
+          "Filecoin 블록 선택에서 effective premium이 뜻하는 것과 옮긴 이유에만 적용한다.",
         notClaim:
-          "Rule이 fee predictability·fair ordering·inclusion·global packing optimality를 보장하지 않습니다.",
+          "이 규칙이 fee 예측 가능성·공정한 순서·블록 포함·전체 packing 최적성을 보장하지는 않는다.",
         sectionId: "paper-filecoin-fip54",
       },
     ],

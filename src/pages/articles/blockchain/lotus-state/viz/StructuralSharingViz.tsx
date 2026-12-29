@@ -24,22 +24,22 @@ const SCENES = [
   {
     label: "바뀌기 전",
     summary: `node ${NODES.length}개 · 모두 기존 CID`,
-    note: "부모 node는 자식의 bytes가 아니라 자식의 CID를 담습니다. CID는 encoded bytes의 digest이므로 자식의 bytes가 달라지면 그 CID도 달라집니다.",
+    note: "부모 node는 자식의 bytes가 아니라 자식의 CID를 담는다. CID는 encoded bytes의 digest이므로 자식의 bytes가 달라지면 CID도 달라진다.",
   },
   {
-    label: "leaf 하나가 바뀝니다",
+    label: "leaf 하나가 바뀐다",
     summary: "L3 → L3′",
-    note: "Leaf L3에 담긴 값이 바뀌면 L3의 bytes가 달라지고, 새 CID L3′가 생깁니다.",
+    note: "Leaf L3에 담긴 값이 바뀌면 L3의 bytes가 달라지고 새 CID L3′가 생긴다.",
   },
   {
-    label: "위로 따라 올라갑니다",
+    label: "위로 따라 올라간다",
     summary: "N2′ · R′ 새 CID",
-    note: "N2는 L3의 CID를 품고 있으므로 L3′로 바꿔 적으면 N2의 bytes도 달라져 N2′가 됩니다. 같은 이유로 root도 R′가 됩니다.",
+    note: "N2는 L3의 CID를 품고 있어서 L3′로 바꿔 적으면 N2의 bytes도 달라져 N2′가 된다. 같은 이유로 root도 R′가 된다.",
   },
   {
-    label: "나머지는 재사용합니다",
+    label: "나머지는 재사용한다",
     summary: `새 CID ${NEW_COUNT}개 · 재사용 ${REUSED_COUNT}개`,
-    note: "L1·L2·L4와 N1은 bytes가 그대로라 이전 CID를 재사용할 수 있습니다. 바뀐 path의 node와 root만 새로 저장하면 됩니다.",
+    note: "L1·L2·L4와 N1은 bytes가 그대로라 이전 CID를 다시 쓸 수 있다. 바뀐 path의 node와 root만 새로 저장하면 된다.",
   },
 ] as const;
 
@@ -62,8 +62,8 @@ export default function StructuralSharingViz() {
   return (
     <SceneShell
       eyebrow="Structural sharing"
-      title="Leaf 하나가 바뀌면 그 위 path만 새 CID가 됩니다"
-      description="상자 하나가 CID로 연결된 node 하나입니다. Root 1개·중간 node 2개·leaf 4개라는 모양은 설명을 위한 가정입니다."
+      title="Leaf 하나가 바뀌면 그 위 path만 새 CID가 된다"
+      description="상자 하나가 CID로 연결된 node 하나다. Root 1개·중간 node 2개·leaf 4개라는 모양은 설명을 위한 가정이다."
       ariaLabel="한 leaf 변경이 path의 node와 root에만 새 CID를 만드는 과정"
       scenes={SCENES}
       render={(active) => (

@@ -2,14 +2,14 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #head-reorg — 공통 조상 98, local A99→A100, candidate B99→B100→B101.
- * (100−98) revert + (101−98) apply = 5 steps. Weight 값은 본문에 없어 그리지 않습니다.
+ * (100−98) revert + (101−98) apply = 5 steps. Weight 값은 본문에 없어 그리지 않는다.
  */
 type NodeState = "head" | "chain" | "reverted" | "pending" | "applied";
 
 const SCENES = [
-  { label: "전환 전", summary: "head A100 · 0 steps", count: 0, note: "Local head는 A100, 더 무거운 candidate의 끝은 B101입니다." },
-  { label: "Old branch revert", summary: "100 − 98 = 2 steps", count: 2, note: "98 위의 A99·A100 두 개를 되돌립니다. Subscriber도 함께 되돌립니다." },
-  { label: "New branch apply", summary: "2 + (101 − 98) = 5 steps", count: 5, note: "B99·B100·B101을 적용해 B101이 head가 됩니다. Step 수는 chain의 우열이 아닙니다." },
+  { label: "전환 전", summary: "head A100 · 0 steps", count: 0, note: "Local head는 A100이고, 더 무거운 candidate는 B101에서 끝난다." },
+  { label: "Old branch revert", summary: "100 − 98 = 2 steps", count: 2, note: "98 위에 있던 A99·A100 두 개를 되돌리며, subscriber도 함께 되돌린다." },
+  { label: "New branch apply", summary: "2 + (101 − 98) = 5 steps", count: 5, note: "B99·B100·B101을 적용하면 B101이 head가 된다. Step 수는 chain의 우열이 아니다." },
 ] as const;
 
 const NODES = [
@@ -45,9 +45,9 @@ export default function ReorgPathViz() {
   return (
     <SceneShell
       eyebrow="공통 조상 98에서 갈라진 두 branch"
-      title="Head를 바꾸려면 공통 조상까지 내려갔다가 새 branch를 올라갑니다"
-      description="칸 하나가 tipset, 가로 위치가 height입니다. 위는 local branch A, 아래는 candidate B이며 본문처럼 height마다 tipset 하나로 단순화했습니다."
-      note="작업량만 셉니다. 높이 101만으로 이기지 않고 validation, weight와 finalized-prefix fence가 모두 필요합니다."
+      title="Head를 바꾸려면 공통 조상까지 내려갔다가 새 branch를 타고 올라간다"
+      description="칸 하나가 tipset이고 가로 위치가 height다. 위가 local branch A, 아래가 candidate B이며 본문처럼 height마다 tipset 하나로 단순화했다."
+      note="여기서는 작업량만 센다. 높이가 101이라고 이기는 것은 아니며 validation, weight, finalized-prefix fence가 모두 필요하다."
       ariaLabel="공통 조상 98에서 A 두 개를 revert하고 B 세 개를 apply하는 head change"
       scenes={SCENES}
       render={(active) => {

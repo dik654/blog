@@ -3,7 +3,7 @@ import VizFrame from "@/components/viz/VizFrame";
 /**
  * 본문 대응: #state-replay 증명 아이디어의 반례 — m1이 balance를 쓰고 m2가 그 balance를 읽으면
  * 순서를 바꿨을 때 receipt와 post-state가 달라질 수 있다.
- * 잔액 10, m1이 7 사용, m2가 읽은 값을 state에 기록하는 동작은 모두 설명용 가정입니다.
+ * 잔액 10, m1이 7 사용, m2가 읽은 값을 state에 기록하는 동작은 모두 설명용 가정이다.
  */
 const START = 10;
 const SPEND = 7;
@@ -31,9 +31,9 @@ export default function MessageOrderViz() {
   return (
     <VizFrame
       eyebrow="같은 parent state, 다른 message 순서"
-      title="두 message가 같은 balance를 만지면 순서만 바꿔도 결과가 갈라질 수 있습니다"
-      description="양쪽 모두 parent state S100에서 balance 10으로 시작합니다. m1은 7을 쓰고, m2는 그때의 balance를 읽어 결과로 남긴다고 가정했습니다(숫자와 m2의 동작은 가정)."
-      note="m2가 읽은 값을 state에도 기록한다면(가정) post-state root까지 달라집니다. 그래서 replay는 같은 canonical message order를 입력으로 고정합니다."
+      title="두 message가 같은 balance를 건드리면 순서만 바꿔도 결과가 갈릴 수 있다"
+      description="양쪽 모두 parent state S100의 balance 10에서 출발한다. m1은 7을 쓰고 m2는 그때의 balance를 읽어 결과로 남긴다고 가정했다(숫자와 m2의 동작은 가정)."
+      note="m2가 읽은 값을 state에도 기록한다면(가정) post-state root까지 달라진다. Replay가 canonical message order를 입력으로 고정하는 이유다."
       documentFlow
     >
       <div className="grid min-w-0 gap-4 sm:grid-cols-2">
@@ -58,7 +58,7 @@ export default function MessageOrderViz() {
         ))}
       </div>
       <p className="mt-4 break-keep text-center text-xs leading-6 text-muted-foreground">
-        끝 balance는 둘 다 {START - SPEND}이지만 m2의 receipt가 {START - SPEND}과 {START}로 달라 receipt root R101이 같지 않습니다.
+        끝 balance는 둘 다 {START - SPEND}이지만 m2의 receipt가 {START - SPEND}과 {START}로 달라 receipt root R101이 같지 않다.
       </p>
     </VizFrame>
   );

@@ -17013,33 +17013,33 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "lotus-mpool": {
-    title: "Lotus head-relative admission·nonce·gas lifecycle ownership",
+    title: "Lotus 메시지 풀의 접수·nonce·gas 처리에서 다루는 범위",
     owns: [
-      "Head-relative message admission과 sender nonce-chain selection",
-      "Gas-estimate context receipt와 head-change/restart release gate",
+      "현재 head를 기준으로 한 메시지 접수와 sender별 nonce chain 선택",
+      "gas 추정 문맥의 기록과 head 변경·재시작 뒤의 검사 기준",
     ],
     reuses: [
       {
-        label: "FVM Machine execution context",
+        label: "FVM Machine의 실행 문맥",
         href: "/cs/blockchain/filecoin-fvm#machine-context",
       },
       {
-        label: "Generic mempool local admission",
+        label: "일반적인 mempool의 노드 접수 과정",
         href: "/cs/blockchain/cometbft-mempool#overview",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Lotus implementation facts는 v1.36.0 commit 154c0c3, effective-premium semantics는 FIP-0054 revision c856d99에 귀속한다.",
+        rule: "Lotus 구현 사실은 v1.36.0 commit 154c0c3에, effective premium의 뜻은 FIP-0054 revision c856d99에 근거를 둔다.",
       },
       {
         kind: "project-measurement",
-        rule: "Exact head·actor state·network/config에서 admission reasons, nonce packages, gas receipts와 apply/revert/restart parity를 재생한다.",
+        rule: "head·actor state·network/config를 똑같이 맞추고 접수 사유, nonce 묶음, gas 기록, apply/revert/restart 결과가 같은지 다시 돌려 본다.",
       },
       {
         kind: "project-claim",
-        rule: "Local admission·estimate·selection을 inclusion·execution success·finality·optimal ordering으로 확대하지 않는다.",
+        rule: "노드의 접수·추정·선택을 inclusion·execution success·finality·optimal ordering으로 넓혀 읽지 않는다.",
       },
     ],
   },

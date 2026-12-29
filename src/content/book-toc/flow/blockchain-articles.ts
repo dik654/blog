@@ -1129,4 +1129,31 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "release-gate" },
     ],
   },
+  "lotus-state": {
+    scenes: [
+      { target: "overview" },
+      { target: "actor-record" },
+      { target: "hamt-amt" },
+      { target: "snapshot-flush" },
+      { target: "release-gate" },
+    ],
+  },
+  "lotus-chain": {
+    scenes: [
+      { target: "overview" },
+      { target: "sync-stages" },
+      { target: "state-replay" },
+      { target: "head-reorg" },
+      { target: "release-gate" },
+    ],
+  },
+  "lotus-mpool": {
+    scenes: [
+      { target: "overview" },
+      { target: "admission" },
+      { target: "nonce-packages" },
+      { target: "gas-estimate" },
+      { target: "release-gate" },
+    ],
+  },
 };
