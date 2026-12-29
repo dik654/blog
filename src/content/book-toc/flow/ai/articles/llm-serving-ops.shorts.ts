@@ -42,8 +42,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 빠른 엔진과 서비스의 차이",
       diagram: { nodes: [req("첫 글자 대기"), contract("accent"), values("accent")], edges: [E.contract, E.values], pulses: [{ ...E.values, kind: "request" }], zoom: ZOOM, highlight: ["a", "v"] },
       takeaway: "**운영 계약**은 **TTFT·TPOT**, 완료율, 비용을 함께 정한다",
-      narration: "요청 하나를 지키는 일은 운영 계약에서 시작한다. 지킬 값에는 첫 글자까지의 시간과 글자 사이 간격을 뜻하는 TTFT·TPOT에 완료율, 비용, 허용할 조건을 workload마다 함께 적는다.",
-      mentions: ["요청 하나", "운영 계약", "지킬 값", "TTFT·TPOT"],
+      narration: "요청 하나를 지키는 일은 운영 계약에서 시작한다. 첫 글자까지의 시간(TTFT)과 글자 사이 간격(TPOT), 완료율, 비용, 허용할 조건을 workload마다 함께 적는다.",
+      mentions: ["요청 하나", "운영 계약", "TTFT·TPOT"],
     },
     {
       label: "문지기",

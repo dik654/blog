@@ -39,8 +39,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["eng"],
       },
       takeaway: "짧은 답의 자리를 **vLLM 입문**의 흐름이 다시 쓴다",
-      narration: "요청 하나는 답이 길고 요청 B는 짧다. 둘이 모두 끝날 때까지 새 요청을 받지 않으면 B가 끝난 자리는 오래 빈다. 이 글은 그 자리를 다음 계산에서 바로 채우는 흐름을 따라간다.",
-      mentions: ["요청 하나", "요청 B"],
+      narration: "요청 A는 답이 길고 요청 B는 짧다. 둘이 모두 끝날 때까지 새 요청을 받지 않으면 B가 끝난 자리는 오래 빈다. 이 글은 그 자리를 다음 계산에서 바로 채우는 흐름을 따라간다.",
+      mentions: ["요청 B"],
     },
     {
       label: "네 동작",

@@ -65,7 +65,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 빈 U는 보장이 아니다",
       diagram: diagram(R1, ["pwr", "rack"], ["req", "pwr"]),
       takeaway: "**요청 하나**를 받으려면 **전력·냉각**부터 맞아야 한다",
-      narration: "요청 하나를 처리할 서버를 랙에 올리면 자리는 맞아도 피크에서 급전이 빠듯해진다. 그래서 전력·냉각을 따로 나누지 않고 한 장부에서 본다.",
+      narration: "GPU 서버를 랙에 올리면 자리는 맞아도 피크에서 급전이 빠듯해진다. 그래서 전력·냉각을 따로 나누지 않고 한 장부에서 본다.",
       mentions: ["요청 하나", "전력·냉각", "한 장부"],
     },
     {

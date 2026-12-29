@@ -27,8 +27,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**스토리지**의 **저장 실패**에서 시작한다",
-      narration: "자리를 받은 작업의 요청 하나를 따라 스토리지에 왔다. (가정) 8TB 저장 중 node 하나가 사라져 그 세대로 재시작하지 못한 저장 실패다.",
-      mentions: ["요청 하나", "스토리지", "저장 실패"],
+      narration: "자리를 받은 작업을 따라 스토리지까지 왔다. (가정) 8TB를 저장하던 중 node 하나가 사라져, 그 세대의 checkpoint로는 재시작하지 못했다.",
+      mentions: ["스토리지", "저장 실패"],
     },
     {
       label: "네 구간",

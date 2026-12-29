@@ -107,7 +107,7 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [2274, 2290],
     desc: "TensorRT-LLM은 창보다 block 하나만큼 더 쌓였을 때 맨 앞 block을 뗀다.",
     annotations: [
-      { lines: [2276, 2284], color: "sky", note: "기준은 W + tokensPerBlock입니다. W = 128, block 32이면 160 token이 될 때 떼어 128~159 token을 쥔다." },
+      { lines: [2276, 2284], color: "sky", note: "기준은 W + tokensPerBlock이다. W = 128, block 32이면 160 token이 될 때 떼어 128~159 token을 쥔다." },
       { lines: [2286, 2290], color: "amber", note: "새 block은 마지막 token이 block 경계를 넘을 때 하나씩 할당한다." },
     ],
     code: trtKv,

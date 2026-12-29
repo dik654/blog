@@ -8,7 +8,7 @@ export default function SentencePiece() {
   return (
     <section id="sentencepiece" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        SentencePiece는 toolkit이고 Unigram은 segmentation model이다
+        SentencePiece는 도구이고 Unigram은 분절 모델이다
       </h2>
 
       <ShortExplainer spec={UNIGRAM_SHORT} />

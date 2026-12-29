@@ -10,7 +10,7 @@ const LINK = "mt-3 inline-block text-sm font-medium text-primary underline-offse
 export default function BPE() {
   return (
     <section id="bpe" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">BPE는 corpus 빈도를 merge rank로 바꾼다</h2>
+      <h2 className="mb-6 text-2xl font-bold">BPE는 자주 붙어 나오는 쌍부터 병합 순서를 정한다</h2>
       <ShortExplainer spec={BPE_SHORT} />
       <div className={PROSE}>
         <p className="leading-7">
@@ -37,7 +37,7 @@ export default function BPE() {
         interpretation="BPE는 merge 당시의 local frequency를 보존한다. token의 형태소성이나 downstream 효용을 직접 최적화하는 식은 아니어서, corpus와 pre-tokenizer가 바뀌면 merge 결과도 달라진다."
       />
       <div className={PROSE}>
-        <h3 id="byte-level-tokenization" className="scroll-mt-20">Byte-level tokenization은 초기 alphabet을 byte 256개로 고정한다</h3>
+        <h3 id="byte-level-tokenization" className="scroll-mt-20">byte 단위 토큰화는 기본 글자를 byte 256개로 고정한다</h3>
         <p className="leading-7">
           byte-level tokenization은 character나 subword 대신 UTF-8 byte 값 0~255를 초기 alphabet으로 삼는다. 어떤 입력이든 결국 byte 열로 표현되므로, training vocabulary에 없던 문자열도 처음부터 알려진 256개 base token만으로 완전히 표현할 수 있다. unknown 문자를 위한 fallback 규칙이 따로 필요 없어 UNK 비율이 정확히 0이 된다.
         </p>

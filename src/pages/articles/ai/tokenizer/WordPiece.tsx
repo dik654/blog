@@ -5,7 +5,7 @@ export default function WordPiece() {
   return (
     <section id="wordpiece" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        WordPiece는 학습법보다 encoding 계약을 먼저 확인한다
+        WordPiece는 학습법보다 인코딩 약속을 먼저 확인한다
       </h2>
 
       <ShortExplainer spec={WORDPIECE_SHORT} />

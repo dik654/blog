@@ -188,31 +188,31 @@ export function AutoencoderFoundationViz() {
 }
 
 export function LinearPcaViz() {
-  return <LearningViz id="linear-autoencoder-pca-flow" eyebrow="같은 네 숫자 · 다른 묶음" title="두 점을 중심으로 옮기면 한 직선만 남습니다" description="앞 글의 네 숫자를 두 개의 2차원 점으로 묶어 평균, 중심화, rank-1 복원을 차례로 계산합니다." scenes={[
+  return <LearningViz id="linear-autoencoder-pca-flow" eyebrow="같은 네 숫자 · 다른 묶음" title="두 점을 중심으로 옮기면 한 직선만 남는다" description="앞 글의 네 숫자를 두 개의 2차원 점으로 묶어 평균, 중심화, rank-1 복원을 차례로 계산한다." scenes={[
     { label: "두 점", caption: "A=(1.0,0.0) · B=(0.8,0.2)", shape: "sample" },
     { label: "평균 빼기", caption: "μ=(0.9,0.1)", shape: "sample" },
     { label: "한 직선", caption: "x₂=−x₁ 방향만 보존", shape: "plane" },
     { label: "rank-1 복원", caption: "두 점 모두 오차 0", shape: "gauge" },
   ]} edgeLabels={["중심으로", "방향 선택", "다시 복원"]} notes={[
-    "앞 글의 x=[1.0,0.0,0.8,0.2]를 A=(1.0,0.0), B=(0.8,0.2) 두 sample로 읽습니다.",
-    "두 점의 평균은 μ=(0.9,0.1)입니다. 평균을 빼면 A′=(0.1,−0.1), B′=(−0.1,0.1)이 됩니다.",
-    "중심화한 두 점은 x₂=−x₁인 한 직선 위에 있습니다. rank-1 통로가 이 방향을 남기면 버리는 방향의 크기는 0입니다.",
-    "주성분 직선에 투영한 두 점은 그대로이므로 이 예의 rank-1 제곱 복원 오차는 0입니다. 일반 자료에서는 버린 방향만큼 오차가 남습니다.",
-  ]} note="이 결론에는 중심화·선형 encoder와 decoder·rank 제한·제곱 오차가 모두 필요합니다. 같아지는 것은 최적 부분공간이며 중간 좌표의 이름과 값까지 유일해지는 것은 아닙니다." />;
+    "앞 글의 x=[1.0,0.0,0.8,0.2]를 A=(1.0,0.0), B=(0.8,0.2) 두 sample로 읽는다.",
+    "두 점의 평균은 μ=(0.9,0.1)이다. 평균을 빼면 A′=(0.1,−0.1), B′=(−0.1,0.1)이 된다.",
+    "중심화한 두 점은 x₂=−x₁인 한 직선 위에 있다. rank-1 통로가 이 방향을 남기면 버리는 방향의 크기는 0이다.",
+    "주성분 직선에 투영한 두 점은 그대로이므로 이 예의 rank-1 제곱 복원 오차는 0이다. 일반 자료에서는 버린 방향만큼 오차가 남는다.",
+  ]} note="이 결론에는 중심화·선형 encoder와 decoder·rank 제한·제곱 오차가 모두 필요하다. 같아지는 것은 최적 부분공간이며 중간 좌표의 이름과 값까지 유일해지는 것은 아니다." />;
 }
 
 export function DenoisingMaskedViz() {
-  return <LearningViz id="denoising-masked-autoencoder-flow" eyebrow="같은 원본 · 다른 입력" title="셋째 값을 숨겨도 정답에는 0.8이 남아 있습니다" description="손상 규칙, encoder가 보는 값, loss가 비교하는 값을 한 줄에서 분리합니다." scenes={[
+  return <LearningViz id="denoising-masked-autoencoder-flow" eyebrow="같은 원본 · 다른 입력" title="셋째 값을 숨겨도 정답에는 0.8이 남아 있다" description="손상 규칙, encoder가 보는 값, loss가 비교하는 값을 한 줄에서 분리한다." scenes={[
     { label: "원본 x", caption: "[1.0, 0.0, 0.8, 0.2]", shape: "sample" },
     { label: "손상본 x̃", caption: "[1.0, 0.0, □, 0.2]", shape: "mask" },
     { label: "보이는 세 자리", caption: "1.0 · 0.0 · 0.2", shape: "bottleneck" },
     { label: "원본과 비교", caption: "숨긴 정답은 0.8", shape: "sample" },
   ]} edgeLabels={["셋째 값 가림", "encoder 입력", "loss 계산"]} notes={[
-    "원본 x=[1.0,0.0,0.8,0.2]는 복원 결과와 비교할 깨끗한 정답으로 남겨 둡니다.",
-    "설명용 mask 규칙은 셋째 값 0.8을 숨겨 x̃=[1.0,0.0,□,0.2]를 만듭니다. 어느 값을 얼마나 자주 숨길지까지 규칙에 포함해야 합니다.",
-    "Denoising AE는 표시가 들어간 손상본 전체를 볼 수 있고, MAE는 보이는 위치만 무거운 encoder에 보낼 수 있습니다. 두 방식의 계산 범위는 같지 않습니다.",
-    "Denoising loss는 깨끗한 원본 전체와 비교할 수 있고, MAE loss는 숨긴 셋째 위치에 집중할 수 있습니다. 어느 쪽이든 입력의 빈칸을 정답으로 삼지는 않습니다.",
-  ]} note="이 그림은 셋째 값을 가리는 교육용 가정입니다. 실제 손상 규칙은 자료의 구조와 이후 과제에 맞게 검증해야 하며, 이미지에서 쓰인 75% 비율을 다른 자료에 그대로 적용하지 않습니다." />;
+    "원본 x=[1.0,0.0,0.8,0.2]는 복원 결과와 비교할 깨끗한 정답으로 남겨 둔다.",
+    "설명용 mask 규칙은 셋째 값 0.8을 숨겨 x̃=[1.0,0.0,□,0.2]를 만든다. 어느 값을 얼마나 자주 숨길지까지 규칙에 포함해야 한다.",
+    "Denoising AE는 표시가 들어간 손상본 전체를 볼 수 있고, MAE는 보이는 위치만 무거운 encoder에 보낼 수 있다. 두 방식의 계산 범위는 같지 않다.",
+    "Denoising loss는 깨끗한 원본 전체와 비교할 수 있고, MAE loss는 숨긴 셋째 위치에 집중할 수 있다. 어느 쪽이든 입력의 빈칸을 정답으로 삼지는 않는다.",
+  ]} note="이 그림은 셋째 값을 가리는 교육용 가정이다. 실제 손상 규칙은 자료의 구조와 이후 과제에 맞게 검증해야 하며, 이미지에서 쓰인 75% 비율을 다른 자료에 그대로 적용하지 않는다." />;
 }
 
 export function ReconstructionAnomalyViz() {

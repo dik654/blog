@@ -11,7 +11,7 @@ const PROSE = "prose prose-neutral dark:prose-invert max-w-none";
 export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">Tokenizer는 raw text와 model checkpoint 사이의 interface다</h2>
+      <h2 className="mb-6 text-2xl font-bold">토크나이저는 글자와 모델 사이에서 번호를 정한다</h2>
       <TokenPipelineViz />
       <div className={PROSE}>
         <p className="text-lg leading-8">

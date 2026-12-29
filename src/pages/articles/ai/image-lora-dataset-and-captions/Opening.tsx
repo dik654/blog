@@ -104,7 +104,7 @@ for p in sorted(Path("mug_raw").glob("*.[jp][pn]g")):
     if min(w, h) < 768:
         print(p.name, w, h, "too small")
 
-(예상 형태) 014.jpg 640 480 too small      # 이런 줄이 후보마다 한 줄씩 나옵니다`}</pre>
+(예상 형태) 014.jpg 640 480 too small      # 이런 줄이 후보마다 한 줄씩 나온다`}</pre>
         <div className={PROSE}>
           <p className="leading-7">
             근접 중복은 사진이 수십 장 정도라면 눈으로 넘겨 보는 편이 가장 빠르다. 같은 컵을 같은 각도로 연달아 찍은 사진은 한 장만 남긴다. 상표나 워터마크, 글자가 찍힌 사진도 빼야 하는데, 그 글자까지 배우기 때문이다. 이렇게 40장에서 해상도 미달 6장, 근접 중복 5장, 글자가 찍힌 3장이 빠져 26장이 남았다고 가정한다.

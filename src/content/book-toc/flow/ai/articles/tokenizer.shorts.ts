@@ -60,8 +60,8 @@ export const TOKENIZER_FLOW_SHORT: ShortExplainerSpec = {
         highlight: ["pick", "pieces"],
       },
       takeaway: "못 덮으면 앞 조각을 버리고 **단어 전체**가 **[UNK]**가 될 수 있다",
-      narration: "조각 고르기는 unhappiness의 커서 0에서 가장 긴 조각 un을 고르고, 이어서 ##happi, ##ness를 골라 조각 열을 만든다. 남은 글자를 덮을 조각이 없으면 전통적인 BERT 방식은 단어 전체를 [UNK]로 바꿀 수 있다.",
-      mentions: ["조각 고르기", "조각 열", "[UNK]"],
+      narration: "WordPiece는 unhappiness의 커서 0에서 가장 긴 조각 un을 고르고, 이어서 ##happi, ##ness를 골라 조각 열을 만든다. 남은 글자를 덮을 조각이 없으면 전통적인 BERT 방식은 단어 전체를 [UNK]로 바꿀 수 있다.",
+      mentions: ["조각 열", "[UNK]"],
     },
     {
       label: "Unigram",

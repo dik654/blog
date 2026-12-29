@@ -214,13 +214,13 @@ export const BertPackingViz = () => (
   <BertFlow
     id="bert-packing-modern"
     eyebrow="정렬된 네 입력"
-    title="Token·position·segment·padding은 같은 길이의 다른 표입니다"
-    description="Special token sequence를 만든 뒤 세 metadata row를 정확히 맞춥니다."
+    title="Token·position·segment·padding은 같은 길이의 다른 표다"
+    description="Special token sequence를 만든 뒤 세 metadata row를 정확히 맞춘다."
     scenes={[
       {
         label: "토큰",
-        title: "[CLS] A [SEP] B [SEP] 뒤에만 [PAD]를 붙입니다",
-        note: "Special-token ID는 tokenizer와 checkpoint embedding row의 공동 계약입니다.",
+        title: "[CLS] A [SEP] B [SEP] 뒤에만 [PAD]를 붙인다",
+        note: "Special-token ID는 tokenizer와 checkpoint embedding row의 공동 계약이다.",
         nodes: [
           { label: "[CLS]", sub: "start", kind: "token" },
           { label: "A [SEP]", sub: "segment A", kind: "token" },
@@ -230,8 +230,8 @@ export const BertPackingViz = () => (
       },
       {
         label: "위치",
-        title: "각 실제 slot에 absolute position index를 붙입니다",
-        note: "원 BERT는 learned position table 범위를 넘는 index를 자동 외삽하지 않습니다.",
+        title: "각 실제 slot에 absolute position index를 붙인다",
+        note: "원 BERT는 learned position table 범위를 넘는 index를 자동 외삽하지 않는다.",
         nodes: [
           { label: "0", sub: "CLS", kind: "token" },
           { label: "1…a", sub: "A", kind: "token" },
@@ -241,8 +241,8 @@ export const BertPackingViz = () => (
       },
       {
         label: "구간",
-        title: "A와 B의 소속을 token-type row로 분리합니다",
-        note: "Checkpoint의 type-vocab size가 1이면 두 segment ID를 가정하면 안 됩니다.",
+        title: "A와 B의 소속을 token-type row로 분리한다",
+        note: "Checkpoint의 type-vocab size가 1이면 두 segment ID를 가정하면 안 된다.",
         nodes: [
           { label: "type 0", sub: "A side", kind: "store" },
           { label: "[SEP]", sub: "boundary", kind: "gate" },
@@ -251,8 +251,8 @@ export const BertPackingViz = () => (
       },
       {
         label: "패딩",
-        title: "Attention mask는 content가 아닌 PAD key만 닫습니다",
-        note: "Vocabulary token [MASK]와 padding attention mask는 이름만 비슷한 다른 물체입니다.",
+        title: "Attention mask는 content가 아닌 PAD key만 닫는다",
+        note: "Vocabulary token [MASK]와 padding attention mask는 이름만 비슷한 다른 물체다.",
         nodes: [
           { label: "real", sub: "mask 1", kind: "token" },
           { label: "PAD", sub: "mask 0", kind: "store" },
@@ -268,13 +268,13 @@ export const BertMlmViz = () => (
   <BertFlow
     id="bert-mlm-modern"
     eyebrow="오염 후 복원"
-    title="정답 위치 선택과 model 입력 변경은 두 번의 sampling입니다"
-    description="15% selection과 80/10/10 branch를 분리해 loss 위치를 추적합니다."
+    title="정답 위치 선택과 model 입력 변경은 두 번의 sampling이다"
+    description="15% selection과 80/10/10 branch를 분리해 loss 위치를 추적한다."
     scenes={[
       {
         label: "선택",
-        title: "전체 실제 token 중 약 15%만 prediction target으로 고릅니다",
-        note: "Special token과 PAD의 제외 규칙, static/dynamic masking을 collator revision에 고정합니다.",
+        title: "전체 실제 token 중 약 15%만 prediction target으로 고른다",
+        note: "Special token과 PAD의 제외 규칙, static/dynamic masking을 collator revision에 고정한다.",
         nodes: [
           { label: "tokens", sub: "10000", kind: "store" },
           { label: "sample", sub: "15%", kind: "gate" },
@@ -283,8 +283,8 @@ export const BertMlmViz = () => (
       },
       {
         label: "오염",
-        title: "선택된 위치 안에서만 80·10·10 branch를 나눕니다",
-        note: "전체 token의 80%가 [MASK]가 아니라 selected 15%의 80%입니다.",
+        title: "선택된 위치 안에서만 80·10·10 branch를 나눈다",
+        note: "전체 token의 80%가 [MASK]가 아니라 selected 15%의 80%다.",
         nodes: [
           { label: "[MASK]", sub: "1200", kind: "token" },
           { label: "random", sub: "150", kind: "token" },
@@ -293,8 +293,8 @@ export const BertMlmViz = () => (
       },
       {
         label: "인코딩",
-        title: "Model은 corrupted sequence 전체를 양방향으로 읽습니다",
-        note: "Target token 자체를 그대로 보이는 shortcut을 줄이면서 주변 context는 유지합니다.",
+        title: "Model은 corrupted sequence 전체를 양방향으로 읽는다",
+        note: "Target token 자체를 그대로 보이는 shortcut을 줄이면서 주변 context는 유지한다.",
         nodes: [
           { label: "x̃", sub: "corrupted", kind: "store" },
           { label: "encoder", sub: "bidirectional", kind: "state" },
@@ -303,8 +303,8 @@ export const BertMlmViz = () => (
       },
       {
         label: "복원",
-        title: "Loss는 선택 위치의 원래 vocabulary ID에만 계산합니다",
-        note: "MLM은 left-to-right joint generation likelihood가 아니라 selected conditional reconstruction입니다.",
+        title: "Loss는 선택 위치의 원래 vocabulary ID에만 계산한다",
+        note: "MLM은 left-to-right joint generation likelihood가 아니라 selected conditional reconstruction이다.",
         nodes: [
           { label: "hᵢ", sub: "selected", kind: "state" },
           { label: "vocab head", sub: "softmax", kind: "gate" },

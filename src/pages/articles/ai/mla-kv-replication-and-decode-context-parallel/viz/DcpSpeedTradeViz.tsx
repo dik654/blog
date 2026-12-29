@@ -88,7 +88,7 @@ export default function DcpSpeedTradeViz() {
     <SceneShell
       eyebrow="DCP의 속도 비용"
       title="DCP는 단일 요청 속도를 깎지만 150K 문맥에서는 거꾸로 나타난다"
-      description="막대는 요청 하나의 생성 속도(tok/s, 0~100 눈금)이다. 짙은 회색은 DCP 없음, 파랑은 DCP를 켠 값(크기는 막대 이름에 적었고 다른 사용자 표는 크기 미기재), 옅은 회색은 DCP 설정이 본문에 적히지 않은 값이며 점선 구간은 기록된 범위다. 모두 Kimi K2.5를 돌린 커뮤니티 기록입니다(현장 경험)."
+      description="막대는 요청 하나의 생성 속도(tok/s, 0~100 눈금)이다. 짙은 회색은 DCP 없음, 파랑은 DCP를 켠 값(크기는 막대 이름에 적었고 다른 사용자 표는 크기 미기재), 옅은 회색은 DCP 설정이 본문에 적히지 않은 값이며 점선 구간은 기록된 범위다. 모두 Kimi K2.5를 돌린 커뮤니티 기록이다(현장 경험)."
       note="DCP(decode context parallel)는 대화의 token을 여러 GPU에 나눠 담는 설정이다(6절). 측정 반복 횟수와 오차는 기록에 없다."
       ariaLabel="DCP 유무에 따른 단일 요청 생성 속도 비교"
       scenes={SCENES}

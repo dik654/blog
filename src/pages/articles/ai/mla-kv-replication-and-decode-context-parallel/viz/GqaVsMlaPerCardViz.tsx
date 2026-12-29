@@ -66,7 +66,7 @@ export default function GqaVsMlaPerCardViz() {
     <SceneShell
       eyebrow="GQA와 MLA의 장당 기록"
       title="token당 기록이 2.7배 큰 GQA 모델이 GPU 한 장에서는 더 작다"
-      description="막대는 token 하나가 남기는 KV byte(숫자당 2 byte)이고, 길이는 Qwen 전체 192,512 byte를 기준으로 맞췄다. GQA는 query head 여러 개가 KV head 하나를 함께 읽는 구조라 KV head 수만큼은 GPU에 나눌 수 있다. 모든 값은 config 숫자로 한 계산입니다(계산)."
+      description="막대는 token 하나가 남기는 KV byte(숫자당 2 byte)이고, 길이는 Qwen 전체 192,512 byte를 기준으로 맞췄다. GQA는 query head 여러 개가 KV head 하나를 함께 읽는 구조라 KV head 수만큼은 GPU에 나눌 수 있다. 모든 값은 config 숫자로 한 계산이다(계산)."
       ariaLabel="Qwen3-235B-A22B와 Kimi K2.5의 token당 KV byte를 모델 전체, TP8 장당, DCP 상한에서 비교"
       scenes={SCENES}
       render={(active) => {

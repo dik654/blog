@@ -5,8 +5,8 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/math-random-variables-expectation(1권 2부 6장 6.3절). 장 층(chapter:probability)의 "확률변수·평균" 칸(C0·R1)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(15개, 순서 그대로): 위 주석의 목록과 같다.
- * 무대 틀: 주인공 "숫자 묶음"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 앞면 개수 0·1·2다(6.1절은 절반씩 세 번, 6.2절은 네 기록, 6.4절은 점수 3·2·2·1).
- * 첫 장면은 장 층의 해당 장면 상태(숫자 묶음, "확률변수·평균" 칸이 켜짐)와 같다.
+ * 무대 틀: 주인공 "동전 기록"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 앞면 개수 0·1·2다(6.1절은 절반씩 세 번, 6.2절은 네 기록, 6.4절은 점수 3·2·2·1).
+ * 첫 장면은 장 층의 해당 장면 상태(동전 기록, "확률변수·평균" 칸이 켜짐)와 같다.
  * 숫자는 모두 글에 있는 값이다: 네 기록 HH·HT·TH·TT 비중 1/4씩 → 앞면 개수 2·1·1·0, 비중 1/4·1/2·1/4, 기댓값 0+1/2+1/2=1,
  * 점수 3+2×개수 → 7·5·5·3 평균 5, 앞면 확률 0.7이면 기댓값 1.4·최빈값 2, 2X+3Y=4·5·5·6 평균 5,
  * E[XY]=1/2 대 E[X]E[Y]=1, E[X²]=3/2 대 (E[X])²=1, 값 2ᵏ에 확률 2⁻ᵏ면 기여는 항마다 1.
@@ -14,7 +14,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  */
 const ZOOM = { path: ["1권 이론", "왜 되나", "확률과 로그"], origin: { x: 66, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string): ShortNode => N("req", "숫자 묶음", role, C[0], R[0], "accent");
+const REQ = (role: string): ShortNode => N("req", "동전 기록", role, C[0], R[0], "accent");
 const S1 = (label: string, role: string, tone: ShortNode["tone"] = "base") => N("s1", label, role, C[1], R[0], tone);
 const S2 = (label: string, role: string, tone: ShortNode["tone"] = "base") => N("s2", label, role, C[1], R[1], tone);
 const S3 = (label: string, role: string, tone: ShortNode["tone"] = "base") => N("s3", label, role, C[0], R[1], tone);
@@ -36,8 +36,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s1", "s2"],
       },
       takeaway: "**앞면 개수**의 **기댓값 1**만으로 앞뒤 순서는 복원되지 않는다",
-      narration: "동전을 두 번 던져 앞·뒤를 적은 기록에서 앞면이 몇 번인지 묻으면 답은 1이고 뒤·앞에도 답은 1이다. 숫자로 바꾸면 두 기록을 함께 계산할 수 있지만 어느 순서였는지는 그 숫자만으로 알 수 없다. 숫자 묶음이 확률변수·평균 칸에 들어가면 앞면 개수의 기댓값 1이 남고 순서 정보는 사라진다.",
-      mentions: ["숫자 묶음", "확률변수·평균", "순서 정보"],
+      narration: "동전을 두 번 던져 앞·뒤를 적은 기록에서 앞면이 몇 번인지 묻으면 답은 1이고 뒤·앞에도 답은 1이다. 숫자로 바꾸면 두 기록을 함께 계산할 수 있지만 어느 순서였는지는 그 숫자만으로 알 수 없다. 동전 기록이 확률변수·평균 칸에 들어가면 앞면 개수의 기댓값 1이 남고 순서 정보는 사라진다.",
+      mentions: ["동전 기록", "확률변수·평균", "순서 정보"],
       textOnly: ["앞면 개수", "기댓값 1"],
     },
     {
@@ -52,8 +52,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s3"],
       },
       takeaway: "**숫자 규칙**과 **비중표**를 거쳐 **평균 하나**가 나온다",
-      narration: "숫자 묶음은 가능한 기록과 각 기록의 비중, 기록을 숫자로 바꾸는 숫자 규칙을 함께 받는다. 같은 숫자로 간 기록의 비중을 합하면 비중표가 되고, 각 숫자에 비중을 곱해 더하면 평균 하나가 나온다. 평균 하나로 줄이면 표의 모양은 되찾을 수 없다.",
-      mentions: ["숫자 묶음", "숫자 규칙", "비중표", "평균 하나"],
+      narration: "동전 기록은 가능한 기록과 각 기록의 비중, 기록을 숫자로 바꾸는 숫자 규칙을 함께 받는다. 같은 숫자로 간 기록의 비중을 합하면 비중표가 되고, 각 숫자에 비중을 곱해 더하면 평균 하나가 나온다. 평균 하나로 줄이면 표의 모양은 되찾을 수 없다.",
+      mentions: ["동전 기록", "숫자 규칙", "비중표", "평균 하나"],
     },
     {
       label: "사례",
@@ -97,8 +97,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s2", "s3"],
       },
       takeaway: "**점수 계산**에는 개수로 충분하고 **첫 던짐**에는 **다른 숫자**를 함께 둔다",
-      narration: "숫자 묶음에서 점수를 계산하는 데는 앞면 개수만으로 충분하다. 그러나 첫 던짐이 무엇이었는지 다시 물으면 숫자 1만으로는 답할 수 없어서 첫 결과가 앞면일 때 1, 뒷면일 때 0이라는 다른 숫자를 함께 보관해야 한다.",
-      mentions: ["숫자 묶음", "점수 계산", "첫 던짐", "다른 숫자"],
+      narration: "동전 기록에서 점수를 계산하는 데는 앞면 개수만으로 충분하다. 그러나 첫 던짐이 무엇이었는지 다시 물으면 숫자 1만으로는 답할 수 없어서 첫 결과가 앞면일 때 1, 뒷면일 때 0이라는 다른 숫자를 함께 보관해야 한다.",
+      mentions: ["동전 기록", "점수 계산", "첫 던짐", "다른 숫자"],
     },
     {
       label: "이름",
@@ -112,8 +112,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s1", "s2", "s3"],
       },
       takeaway: "**확률변수 X**, **PMF**, **E[X]**가 앞에서 한 일의 이름이다",
-      narration: "숫자 묶음의 가능한 기록을 정한 숫자로 바꾸는 함수가 확률변수 X이고, 같은 숫자로 간 비중을 모은 표가 확률질량함수(PMF)이며, 각 값에 비중을 곱해 더한 평균이 기댓값 E[X]이다. 이 사례에서 E[X]는 1이다.",
-      mentions: ["숫자 묶음", "확률변수 X", "PMF", "E[X]"],
+      narration: "동전 기록의 가능한 기록을 정한 숫자로 바꾸는 함수가 확률변수 X이고, 같은 숫자로 간 비중을 모은 표가 확률질량함수(PMF)이며, 각 값에 비중을 곱해 더한 평균이 기댓값 E[X]이다. 이 사례에서 E[X]는 1이다.",
+      mentions: ["동전 기록", "확률변수 X", "PMF", "E[X]"],
     },
     {
       label: "함수",
@@ -249,8 +249,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s1", "s2", "s3"],
       },
       takeaway: "**순서 복원**은 못 하고 **1.4 대 2**는 다르며 **곱·제곱**은 교환이 안 된다",
-      narration: "앞면 수 1만 받으면 순서를 되찾을 수 없고(7·8절), 앞면 확률 0.7에서는 기댓값 1.4가 최빈값 2와 다르며(9절), 합은 나누어도 곱과 제곱은 순서를 교환하면 값이 달라진다(11·12·13절). 숫자 묶음을 다룰 때 이 셋을 먼저 확인한다.",
-      mentions: ["숫자 묶음", "순서 복원", "1.4 대 2", "곱·제곱"],
+      narration: "앞면 수 1만 받으면 순서를 되찾을 수 없고(7·8절), 앞면 확률 0.7에서는 기댓값 1.4가 최빈값 2와 다르며(9절), 합은 나누어도 곱과 제곱은 순서를 교환하면 값이 달라진다(11·12·13절). 동전 기록을 다룰 때 이 셋을 먼저 확인한다.",
+      mentions: ["동전 기록", "순서 복원", "1.4 대 2", "곱·제곱"],
       textOnly: ["세 문제"],
     },
   ],

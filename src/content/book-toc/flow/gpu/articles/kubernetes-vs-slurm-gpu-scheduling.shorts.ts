@@ -37,8 +37,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["nodes"],
       },
       takeaway: "**노드 16대** 가운데 **8대 잡고 대기**, 시작한 작업은 없다",
-      narration: "(가정) 요청 하나가 8노드 작업 넷으로 들어온다. 작업마다 두 대씩 먼저 잡게 하면 노드 16대 중 8대가 할당된 채로 모두 기다린다.",
-      mentions: ["요청 하나", "8노드 작업 넷", "노드 16대"],
+      narration: "(가정) 8노드 작업 넷이 한꺼번에 들어온다. 작업마다 두 대씩 먼저 잡게 하면 노드 16대 중 8대가 할당된 채로 모두 기다린다.",
+      mentions: ["8노드 작업 넷", "노드 16대"],
     },
     {
       label: "생애",

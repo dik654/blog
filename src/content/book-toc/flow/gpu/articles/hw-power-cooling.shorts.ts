@@ -44,8 +44,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · (가정)의 실패 장면",
       diagram: { ...diagram([REQ, RACK("accent"), FEED("warn")], ["rack", "feed"]), zoom: ZOOM },
       takeaway: "**남은 feed** 하나에 부하가 몰리면 꺼질 수 있다",
-      narration: "(가정) 요청 하나를 받는 랙 p95 부하는 10.5 kW였다. feed 하나를 끊자 허용 12 kW인 남은 feed에 순간 부하가 몰려 보호 장치가 동작했다.",
-      mentions: ["요청 하나", "랙 p95 부하", "남은 feed"],
+      narration: "(가정) 서비스 중인 랙의 p95 부하는 10.5 kW였다. feed 하나를 끊자 허용 12 kW인 남은 feed에 순간 부하가 몰려 보호 장치가 동작했다.",
+      mentions: ["남은 feed"],
     },
     {
       label: "두 흐름",
