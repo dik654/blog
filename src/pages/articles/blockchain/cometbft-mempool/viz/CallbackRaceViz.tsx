@@ -32,12 +32,12 @@ const OTHER: readonly Step[] = [
 ];
 
 const SCENES = [
-  { label: "두 callback 시작 전", summary: "pool 900 / 1,000 bytes", shown: 0, counter: 900, order: "race", note: "T1과 T2는 각자 application CheckTx 응답을 받아 callback을 시작합니다. isFull은 지금 pool에 쌓인 bytes에 내 크기를 더해 MaxTxsBytes를 넘는지 보는 검사이고, addTx는 실제로 pool 뒤에 붙이고 byte counter를 늘리는 단계입니다." },
-  { label: "T1이 900을 관찰", summary: "980 ≤ 1,000 → 통과", shown: 1, counter: 900, order: "race", note: "T1 callback이 isFull에서 900을 읽고 80을 더해도 1,000 이하라고 판단합니다. 아직 addTx 전이므로 counter는 그대로 900입니다." },
-  { label: "T2도 900을 관찰", summary: "T1 삽입을 아직 모름", shown: 2, counter: 900, order: "race", note: "T2 callback이 T1의 addTx보다 먼저 isFull을 실행하면 같은 900을 읽습니다. T2도 980 ≤ 1,000으로 통과합니다. 두 판단은 각각 참입니다." },
-  { label: "T1 addTx", summary: "counter 980", shown: 3, counter: 980, order: "race", note: "T1이 pool에 들어가며 counter가 980이 됩니다. T2는 이미 검사를 끝냈으므로 이 변화를 다시 보지 않습니다." },
-  { label: "T2 addTx", summary: "1,060 > 1,000", shown: 4, counter: 1060, order: "race", note: "T2도 들어가며 counter는 정확히 1,060이 됩니다. counter 덧셈 자체는 안전하지만, 검사와 삽입 사이가 묶여 있지 않아 설정 ceiling 1,000을 60 bytes 넘었습니다." },
-  { label: "다른 순서라면", summary: "T2가 980을 보고 거절", shown: 4, counter: 980, order: "other", note: "T1의 addTx가 T2의 isFull보다 먼저 끝나면 T2는 980을 읽고 1,060 > 1,000으로 거절됩니다. 그래서 초과는 가능한 interleaving이지, 매번 일어나는 결과가 아닙니다." },
+  { label: "두 callback 시작 전", summary: "pool 900 / 1,000 bytes", shown: 0, counter: 900, order: "race", note: "T1과 T2가 각자 application의 CheckTx 응답을 받아 callback을 시작한다. isFull은 지금 pool에 쌓인 bytes에 내 크기를 더해 MaxTxsBytes를 넘는지 보는 검사이고, addTx는 실제로 pool 뒤에 붙이면서 byte counter를 늘리는 단계다." },
+  { label: "T1이 900을 관찰", summary: "980 ≤ 1,000 → 통과", shown: 1, counter: 900, order: "race", note: "T1 callback이 isFull에서 900을 읽고, 80을 더해도 1,000 이하라고 판단한다. 아직 addTx 전이라 counter는 900 그대로다." },
+  { label: "T2도 900을 관찰", summary: "T1 삽입을 아직 모름", shown: 2, counter: 900, order: "race", note: "T2 callback이 T1의 addTx보다 먼저 isFull을 실행하면 같은 900을 읽고, 980 ≤ 1,000이니 역시 통과한다. 두 판단은 하나씩 보면 모두 맞다." },
+  { label: "T1 addTx", summary: "counter 980", shown: 3, counter: 980, order: "race", note: "T1이 pool에 들어가면서 counter가 980이 된다. T2는 검사를 이미 마쳤으므로 이 변화를 다시 보지 않는다." },
+  { label: "T2 addTx", summary: "1,060 > 1,000", shown: 4, counter: 1060, order: "race", note: "T2까지 들어가면 counter는 정확히 1,060이다. 덧셈 자체는 안전하지만 검사와 삽입이 묶여 있지 않아, 설정 한도 1,000을 60 bytes 넘었다." },
+  { label: "다른 순서라면", summary: "T2가 980을 보고 거절", shown: 4, counter: 980, order: "other", note: "T1의 addTx가 T2의 isFull보다 먼저 끝나면 T2는 980을 읽고, 1,060 > 1,000이라 거절된다. 한도 초과는 일어날 수 있는 실행 순서 하나의 결과이지, 매번 생기는 일이 아니다." },
 ] as const;
 
 const x = (bytes: number) => (bytes / SCALE_MAX) * 100;
@@ -46,8 +46,8 @@ export default function CallbackRaceViz() {
   return (
     <SceneShell
       eyebrow="두 번째 capacity 검사"
-      title="두 callback이 같은 900을 읽으면 둘 다 통과하고 합은 1,060이 됩니다"
-      description="왼쪽 줄이 T1 callback, 오른쪽 줄이 T2 callback이고 위에서 아래로 시간이 흐릅니다. 아래 막대는 pool raw bytes counter입니다. 시작 900, 각 80, MaxTxsBytes 1,000은 본문 예시 그대로입니다."
+      title="두 callback이 같은 900을 읽으면 둘 다 통과해 합이 1,060이 된다"
+      description="왼쪽 줄이 T1 callback, 오른쪽 줄이 T2 callback이며 시간은 위에서 아래로 흐른다. 아래 막대는 pool의 raw bytes counter다. 시작값 900, 각 80, MaxTxsBytes 1,000은 본문 예시 그대로다."
       ariaLabel="두 callback의 isFull 관찰과 addTx 순서에 따라 pool bytes가 1,060이 되거나 T2가 거절되는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -15,14 +15,14 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "높이 41, round 0이 시작됩니다. A 40·B 35·C 25의 validator power와 proposer A가 고정되고, receiveRoutine 한 곳이 peer message·내부 message·timeout을 차례로 처리합니다.",
-  "A의 proposal이 제한 시간 안에 완성되지 않았습니다. timeout event는 h41/r0/Propose 좌표와 함께 queue에서 처리되고, 현재 좌표보다 오래된 timer가 아닌지 확인한 뒤 Prevote로 이동합니다.",
-  "완성된 proposal이 없으므로 A와 B가 nil에 prevote합니다. 같은 h41/r0의 nil power가 75가 되어 +2/3를 넘지만 특정 block의 lock은 만들지 않습니다.",
-  "A와 B의 nil precommit이 75가 되면 round 0에서 block을 결정하지 않았다는 증거가 생깁니다. timeout 뒤 round 1로 이동하고 proposer priority가 바뀌어 B가 새 proposer가 됩니다.",
-  "B가 B41과 block parts를 보내고 application의 ProcessProposal이 수락합니다. Proposal과 part가 모두 모여야 node는 B41을 가리키는 prevote를 만들 수 있습니다.",
-  "A와 B가 같은 h41/r1/B41에 prevote해 75/100이 됩니다. node는 B41을 ValidBlock으로 보존하고 LockedRound=1, LockedBlock=B41로 갱신한 뒤 B41에 precommit합니다.",
-  "같은 h41/r1/B41 precommit이 75/100이 되면 enterCommit이 실행됩니다. block parts도 가지고 있으면 tryFinalizeCommit으로 넘어가고, 다음 높이의 state와 LastCommit을 준비합니다.",
-  "같은 height·round·vote type에서 A가 다른 BlockID에도 서명한 사실을 처리 중 발견하면 기존 vote를 덮어쓰지 않습니다. 두 signed vote는 evidence pool로 분리되고 B41의 Commit 증거는 그대로 검증됩니다.",
+  "높이 41의 round 0이 시작된다. A 40·B 35·C 25의 validator power와 proposer A가 정해져 있고, receiveRoutine 한 곳이 peer message·내부 message·timeout을 차례로 처리한다.",
+  "A의 proposal이 제한 시간 안에 다 갖춰지지 않았다. timeout event는 h41/r0/Propose 좌표를 달고 queue에서 처리되는데, 현재 좌표보다 오래된 timer가 아닌지 확인한 뒤 Prevote로 넘어간다.",
+  "완성된 proposal이 없으니 A와 B는 nil에 prevote한다. 같은 h41/r0의 nil power가 75가 돼 +2/3를 넘지만 특정 block의 lock은 생기지 않는다.",
+  "A와 B의 nil precommit이 75가 되면 round 0에서는 block을 결정하지 않았다는 증거가 남는다. timeout 뒤 round 1로 넘어가면 proposer priority가 바뀌어 B가 새 proposer가 된다.",
+  "B가 B41과 block parts를 보내고 application의 ProcessProposal이 받아들인다. Proposal과 part가 모두 모여야 node는 B41을 가리키는 prevote를 만들 수 있다.",
+  "A와 B가 같은 h41/r1/B41에 prevote해 75/100이 된다. node는 B41을 ValidBlock으로 보존하고 LockedRound=1, LockedBlock=B41로 고친 뒤 B41에 precommit한다.",
+  "같은 h41/r1/B41 precommit이 75/100이 되면 enterCommit이 실행된다. block parts까지 갖고 있으면 tryFinalizeCommit으로 넘어가 다음 높이의 state와 LastCommit을 준비한다.",
+  "같은 height·round·vote type에서 A가 다른 BlockID에도 서명한 것을 처리하다 발견해도 기존 vote는 덮어쓰지 않는다. 두 signed vote는 evidence pool로 따로 보내고 B41의 Commit 증거는 그대로 검증된다.",
 ] as const;
 
 const STATES = [
@@ -62,8 +62,8 @@ export default function CometBFTConsensusTraceViz() {
     <VizFrame
       eyebrow="CometBFT v0.40.0 · 한 높이의 상태 전이"
       title="제안이 늦은 round 0에서 B41을 결정하는 round 1까지"
-      description="화살표 이름보다 입력 event, 현재 H/R/S, signed power, lock과 남은 증거가 실제로 어떻게 바뀌는지 따라갑니다."
-      note="B41·validator 이름과 power는 설명용 예시입니다. 상태 전이와 함수는 commit 0880b4d3의 공식 소스로 확인했습니다."
+      description="화살표 이름보다 입력 event, 현재 H/R/S, signed power, lock, 남은 증거가 실제로 어떻게 바뀌는지를 따라간다."
+      note="B41·validator 이름과 power는 설명용 예시다. 상태 전이와 함수는 commit 0880b4d3의 공식 소스로 확인했다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >

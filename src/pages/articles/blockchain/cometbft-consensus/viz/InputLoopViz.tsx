@@ -20,12 +20,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "입구 셋, 길 하나", summary: "입력을 하나씩 고름", source: "all", input: "입력 대기", wal: "WAL: 디스크에 남기는 기록", handler: "both", result: "RoundState: 지금 합의 상태", note: "여러 goroutine(Go의 동시 실행 단위)이 곧바로 상태를 바꾸면 결과가 처리 순서에 좌우될 수 있어 경로를 한곳에 모읍니다." },
-  { label: "peer의 block part", summary: "peer queue → handleMsg", source: "peer", input: "늦은 block part", wal: "WAL 기록", handler: "handleMsg", result: "RoundState 갱신", note: "Peer message도 WAL에 기록되지만 기록 방식과 실패 처리는 message 종류마다 다릅니다." },
-  { label: "내가 만든 Vote", summary: "처리 전에 동기 기록", source: "internal", input: "내 Vote · Proposal", wal: "WAL 동기 기록 먼저", handler: "handleMsg", result: "RoundState 갱신", note: "재시작 뒤 같은 key가 다른 내용에 서명되는 일을 막으려고 처리 전에 디스크에 남깁니다." },
-  { label: "제때 온 timeout", summary: "h41/r0/Propose = 현재 좌표", source: "timeout", input: "timer · h41/r0/Propose", wal: "WAL 기록", handler: "handleTimeout", result: "좌표가 같음 → 처리", note: "Timer에 든 H/R/S(높이·round·step)를 처리 시점의 H/R/S와 다시 비교합니다." },
-  { label: "늦게 온 timer", summary: "r0 timer · 현재 r1", source: "timeout", input: "timer · h41/r0", wal: "WAL 기록", handler: "handleTimeout", result: "이미 r1 → 앞부분에서 버림", rejected: true, note: "Round 1로 간 node가 round 0의 timer를 받아도 앞부분에서 버리므로 상태가 뒤로 가지 않습니다." },
-  { label: "도착한 Vote", summary: "도착 ≠ power 증가", source: "peer", input: "peer의 Vote", wal: "WAL 기록", handler: "handleMsg", result: "검증 후 VoteSet에 추가돼야 power 증가", note: "height·round·type·validator와 signature를 확인하고 VoteSet에 실제로 추가돼야 power가 늘어납니다." },
+  { label: "입구 셋, 길 하나", summary: "입력을 하나씩 고름", source: "all", input: "입력 대기", wal: "WAL: 디스크에 남기는 기록", handler: "both", result: "RoundState: 지금 합의 상태", note: "여러 goroutine(Go의 동시 실행 단위)이 곧바로 상태를 바꾸면 처리 순서에 따라 결과가 갈릴 수 있어서 길을 하나로 모은다." },
+  { label: "peer의 block part", summary: "peer queue → handleMsg", source: "peer", input: "늦은 block part", wal: "WAL 기록", handler: "handleMsg", result: "RoundState 갱신", note: "Peer message도 WAL에 남는다. 다만 기록 방식과 실패 처리는 message 종류마다 다르다." },
+  { label: "내가 만든 Vote", summary: "처리 전에 동기 기록", source: "internal", input: "내 Vote · Proposal", wal: "WAL 동기 기록 먼저", handler: "handleMsg", result: "RoundState 갱신", note: "재시작한 뒤 같은 key가 다른 내용에 서명하는 일을 막으려고 처리 전에 디스크에 남긴다." },
+  { label: "제때 온 timeout", summary: "h41/r0/Propose = 현재 좌표", source: "timeout", input: "timer · h41/r0/Propose", wal: "WAL 기록", handler: "handleTimeout", result: "좌표가 같음 → 처리", note: "Timer에 적힌 H/R/S(높이·round·step)를 처리하는 시점의 H/R/S와 다시 맞춰 본다." },
+  { label: "늦게 온 timer", summary: "r0 timer · 현재 r1", source: "timeout", input: "timer · h41/r0", wal: "WAL 기록", handler: "handleTimeout", result: "이미 r1 → 앞부분에서 버림", rejected: true, note: "Round 1로 간 node는 round 0의 timer를 받아도 앞부분에서 버리니 상태가 뒤로 가지 않는다." },
+  { label: "도착한 Vote", summary: "도착 ≠ power 증가", source: "peer", input: "peer의 Vote", wal: "WAL 기록", handler: "handleMsg", result: "검증 후 VoteSet에 추가돼야 power 증가", note: "height·round·type·validator와 signature를 확인한 뒤 VoteSet에 실제로 들어가야 power가 늘어난다." },
 ];
 
 const SOURCES: readonly { key: Source; name: string; detail: string }[] = [
@@ -42,8 +42,8 @@ export default function InputLoopViz() {
   return (
     <SceneShell
       eyebrow="입력 하나가 상태를 바꾸는 경로"
-      title="세 입구의 입력을 한 loop가 처리합니다"
-      description="입력 하나가 위에서 아래로 지나갑니다."
+      title="입구는 셋, 처리하는 loop는 하나"
+      description="입력 하나가 위에서 아래로 지나간다."
       ariaLabel="세 입력원이 receiveRoutine, WAL, handler를 거쳐 RoundState에 닿는 경로"
       scenes={SCENES}
       render={(active) => {

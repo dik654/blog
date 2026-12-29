@@ -17,10 +17,10 @@ const TXS = [
 type Status = "in" | "out" | "unread";
 
 const SCENES = [
-  { label: "a를 읽음", summary: "bytes 133 · gas 100", maxGas: 300, status: ["in", "unread", "unread", "unread"], bytes: 133, gas: 100, note: "Reap은 이 node의 list 맨 앞부터 읽습니다. a의 block data용 encoded size 133과 GasWanted 100을 각각 누계에 더합니다. 두 누계 모두 한도 아래입니다." },
-  { label: "b를 읽음", summary: "bytes 266 · gas 150", maxGas: 300, status: ["in", "in", "unread", "unread"], bytes: 266, gas: 150, note: "b를 더하면 bytes 누계 266, gas 누계 150입니다. 아직 두 한도 모두 넘지 않았습니다." },
-  { label: "c가 bytes 한도를 넘음", summary: "266 + 141 = 407 > 400", maxGas: 300, status: ["in", "in", "out", "unread"], bytes: 407, gas: 150, note: "c의 encoded size를 더하면 407로 MaxBytes 400을 넘습니다. c는 반환 slice에서 빠지고 읽기가 끝나므로 d는 보지 않습니다. raw 길이만 더했다면 398이라 c까지 들어간다고 잘못 셌을 것입니다." },
-  { label: "gas 한도가 먼저라면", summary: "MaxGas 120 · 100 + 50 = 150", maxGas: 120, status: ["in", "out", "unread", "unread"], bytes: 266, gas: 150, note: "같은 list에서 MaxGas만 120으로 바꾸면 b의 bytes 누계 266은 통과하지만 gas 누계 150이 120을 넘습니다. 이번에는 b에서 끝나고 반환은 a 하나입니다." },
+  { label: "a를 읽음", summary: "bytes 133 · gas 100", maxGas: 300, status: ["in", "unread", "unread", "unread"], bytes: 133, gas: 100, note: "reap은 이 node의 목록 맨 앞부터 읽는다. a의 블록 데이터용 encoded size 133과 GasWanted 100을 각자의 누계에 더하면, 두 누계 모두 한도 아래다." },
+  { label: "b를 읽음", summary: "bytes 266 · gas 150", maxGas: 300, status: ["in", "in", "unread", "unread"], bytes: 266, gas: 150, note: "b를 더하면 bytes 누계는 266, gas 누계는 150이다. 아직 어느 한도도 넘지 않았다." },
+  { label: "c가 bytes 한도를 넘음", summary: "266 + 141 = 407 > 400", maxGas: 300, status: ["in", "in", "out", "unread"], bytes: 407, gas: 150, note: "c의 encoded size를 더하면 407이 되어 MaxBytes 400을 넘는다. c는 반환 slice에서 빠지고 읽기도 여기서 끝나므로 d는 보지 않는다. raw 길이만 더했다면 398이라, c까지 들어간다고 잘못 셌을 것이다." },
+  { label: "gas 한도가 먼저라면", summary: "MaxGas 120 · 100 + 50 = 150", maxGas: 120, status: ["in", "out", "unread", "unread"], bytes: 266, gas: 150, note: "같은 목록에서 MaxGas만 120으로 바꾸면, b까지의 bytes 누계 266은 통과해도 gas 누계 150이 120을 넘는다. 이번에는 b에서 끝나 a 하나만 반환된다." },
 ] as const;
 
 const MAX_BYTES = 400;
@@ -52,9 +52,9 @@ export default function ReapCeilingViz() {
   return (
     <SceneShell
       eyebrow="ReapMaxBytesMaxGas"
-      title="앞에서부터 bytes와 gas를 따로 더하다가, 한도를 넘긴 transaction에서 멈춥니다"
-      description="한 줄이 local list의 transaction 하나입니다. a~d의 크기, GasWanted, MaxBytes 400·MaxGas 300/120, encoded size = raw + 3은 모두 설명용 가정입니다(가정)."
-      ariaLabel="list 앞에서부터 encoded bytes와 GasWanted 누계를 더하다가 한도를 넘긴 transaction을 빼고 멈추는 과정"
+      title="앞에서부터 bytes와 gas를 따로 더하다가 한도를 넘긴 거래에서 멈춘다"
+      description="한 줄이 내 node 목록의 거래 한 건이다. a~d의 크기, GasWanted, MaxBytes 400·MaxGas 300/120, encoded size = raw + 3은 모두 설명하려고 정한 값이다(가정)."
+      ariaLabel="목록 앞에서부터 encoded bytes와 GasWanted 누계를 더하다가 한도를 넘긴 거래를 빼고 멈추는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

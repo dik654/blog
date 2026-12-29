@@ -6301,7 +6301,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/xml-prompting": "d782de6c04934ec7",
   "blockchain/cometbft-abci": "c6636011f3386a57",
   "blockchain/cometbft": "fb9e83c8fdde6402",
-  "blockchain/cometbft-consensus": "60497c89ef214cd3",
+  "blockchain/cometbft-consensus": "82ccbaa3f6c996f7",
   "blockchain/da-theory": "4c16ea3fbdc22a5d",
   "blockchain/da-validation": "fced2f10cd276df1",
   "blockchain/railgun": "52abdced0cd4eac9",

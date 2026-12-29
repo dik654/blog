@@ -83859,34 +83859,34 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/cometbft-consensus": {
     entryLevel: true,
     entryNote:
-      "합의 알고리즘을 모른다고 가정하고, 한 block 위치와 재시도 번호와 현재 투표 phase를 구분하는 H/R/S 좌표부터 시작합니다.",
+      "합의 알고리즘을 모른다고 보고, 지금 정하는 block의 위치와 재시도 번호와 투표 phase를 구분하는 H/R/S 좌표부터 시작한다.",
     coreIdea:
-      "CometBFT consensus는 여러 message producer를 한 H/R/S state owner에 직렬화하고 signed prevote·precommit과 PoLC lock을 보존하면서 timeout으로 round를 늘려 safety와 liveness를 분리합니다.",
+      "CometBFT consensus는 여러 message producer가 보낸 입력을 H/R/S state owner 하나에 차례로 모으고, signed prevote·precommit과 PoLC lock을 보존한다. 그러면서 timeout으로 round를 늘려 safety와 liveness를 분리한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cometbft-height-round-step-state",
-        role: "Consensus event와 transition을 height·round·step으로 좌표화합니다.",
+        role: "Consensus event와 transition에 height·round·step 좌표를 매긴다.",
       },
       {
         id: "cometbft-event-queue-serialization",
-        role: "Peer·internal·timer message를 단일 state owner가 적용합니다.",
+        role: "Peer·internal·timer message를 state owner 하나가 적용한다.",
       },
       {
         id: "cometbft-proposal-prevote-precommit",
-        role: "Proposal에서 nil/block prevote, lock과 precommit, commit으로 이어지는 규칙을 설명합니다.",
+        role: "Proposal에서 nil/block prevote, lock과 precommit, commit으로 이어지는 규칙을 설명한다.",
       },
       {
         id: "cometbft-pol-lock-transition",
-        role: "Higher-round evidence가 earlier lock을 안전하게 갱신하는 조건을 설명합니다.",
+        role: "Higher-round evidence가 earlier lock을 안전하게 갱신하는 조건을 설명한다.",
       },
       {
         id: "cometbft-round-timeout-stale-event",
-        role: "Round별 waiting budget과 stale timeout suppression을 연결합니다.",
+        role: "Round별 waiting budget을 stale timeout suppression과 연결한다.",
       },
       {
         id: "cometbft-equivocation-evidence-separation",
-        role: "Consensus detection과 application penalty를 분리합니다.",
+        role: "Consensus의 detection과 application의 penalty를 분리한다.",
       },
     ],
     conceptExplanations: [
@@ -83894,97 +83894,97 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cometbft-height-round-step-state",
         sectionId: "overview",
         intuition:
-          "같은 장부 줄(height)을 합의하지 못하면 사회자와 대기 시간을 바꾼 회차(round)를 열고, 제안·1차표·2차표(step)를 구분합니다.",
+          "같은 장부 줄(height)에 합의하지 못하면 사회자와 대기 시간을 바꾼 회차(round)를 열고, 제안·1차표·2차표(step)를 구분한다.",
         workedExample:
-          "(H=10,R=2,S=Prevote)는 열 번째 block의 세 번째 시도에서 prevote를 모으는 상태입니다.",
+          "(H=10,R=2,S=Prevote)는 열 번째 block의 세 번째 시도에서 prevote를 모으는 상태다.",
         boundary:
-          "높은 round가 높은 height를 뜻하지 않으며 step 이름만으로 certificate가 존재한다고 볼 수 없습니다.",
+          "높은 round가 높은 height를 뜻하지 않으며, step 이름만 보고 certificate가 있다고 볼 수 없다.",
         counterexample:
-          "Round 3 vote를 round 2 VoteSet에 더하면 서로 다른 consensus instance를 섞습니다.",
+          "Round 3 vote를 round 2 VoteSet에 더하면 서로 다른 consensus instance가 섞인다.",
       },
       {
         id: "cometbft-event-queue-serialization",
         sectionId: "receive-routine",
         intuition:
-          "여러 창구의 서류를 장부 담당자 한 명이 번호대로 처리해 동시에 같은 칸을 고치지 않게 합니다.",
+          "여러 창구의 서류를 장부 담당자 한 명이 번호대로 처리해서 같은 칸을 동시에 고치지 않게 한다.",
         workedExample:
-          "Peer vote·internal proposal·timeout envelope를 queue에 넣고 loop가 state-before/after와 WAL receipt를 남깁니다.",
+          "Peer vote·internal proposal·timeout envelope를 queue에 넣으면 loop가 state-before/after와 WAL receipt를 남긴다.",
         boundary:
-          "Queue arrival은 message acceptance나 state transition 완료가 아닙니다.",
+          "Queue에 도착했다고 message acceptance나 state transition이 끝난 것은 아니다.",
         counterexample:
-          "Network callback이 RoundState를 직접 쓰면 timeout과 vote가 race해 step이 역행할 수 있습니다.",
+          "Network callback이 RoundState를 직접 쓰면 timeout과 vote가 race해 step이 거꾸로 갈 수 있다.",
       },
       {
         id: "cometbft-proposal-prevote-precommit",
         sectionId: "round-state",
         intuition:
-          "후보를 보았다는 1차표와 그 후보에 lock을 걸었다는 2차표를 분리합니다.",
+          "후보를 보았다는 1차표와 그 후보에 lock을 걸었다는 2차표를 분리한다.",
         workedExample:
-          "Valid proposal B에 +2/3 prevote가 모이면 B를 lock·precommit하고 +2/3 B precommit이면 commit합니다.",
+          "Valid proposal B에 +2/3 prevote가 모이면 B를 lock하고 precommit하며, B에 +2/3 precommit이 모이면 commit한다.",
         boundary:
-          "Nil vote와 absent vote, prevote와 precommit은 의미가 다릅니다.",
+          "Nil vote와 absent vote는 뜻이 다르고, prevote와 precommit도 뜻이 다르다.",
         counterexample:
-          "Proposal만 받았거나 +2/3 prevote만으로 바로 commit하면 required phase를 건너뜁니다.",
+          "Proposal만 받았거나 +2/3 prevote만 보고 바로 commit하면 required phase를 건너뛴다.",
       },
       {
         id: "cometbft-pol-lock-transition",
         sectionId: "round-state",
         intuition:
-          "이전 약속을 단순히 시간이 지났다고 지우지 않고, 더 최신의 충분한 공동 증거가 있을 때만 갱신합니다.",
+          "이전 약속은 시간이 지났다는 이유만으로 지우지 않고, 더 최신의 충분한 공동 증거가 있을 때만 갱신한다.",
         workedExample:
-          "Round 1 B lock 뒤 round 3 proposal이 higher PoLC round를 증명하면 protocol rule에 따라 lock을 갱신합니다.",
+          "Round 1에서 B에 lock한 뒤 round 3 proposal이 higher PoLC round를 증명하면 protocol rule에 따라 lock을 갱신한다.",
         boundary:
-          "실제 validRound·POLRound transition은 pinned consensus spec의 정확한 조건을 따릅니다.",
+          "실제 validRound·POLRound transition은 pinned consensus spec의 정확한 조건을 따른다.",
         proofIdea:
-          "서로 교차하는 honest voting power가 conflicting higher certificate 생성을 제한해 earlier commit과 충돌하지 않게 합니다.",
+          "서로 겹치는 honest voting power가 conflicting higher certificate가 만들어지는 것을 제한해, earlier commit과 충돌하지 않게 한다.",
         counterexample:
-          "Timeout 하나만 보고 lock을 지우면 Byzantine proposer가 다른 block certificate를 만들 수 있습니다.",
+          "Timeout 하나만 보고 lock을 지우면 Byzantine proposer가 다른 block certificate를 만들 수 있다.",
       },
       {
         id: "cometbft-round-timeout-stale-event",
         sectionId: "timeout",
         intuition:
-          "통신이 느릴수록 다음 회차에서는 더 기다리되 이미 다음 단계로 간 뒤 울린 알람은 무시합니다.",
+          "통신이 느릴수록 다음 회차에서는 더 기다리되, 이미 다음 단계로 간 뒤에 울린 알람은 무시한다.",
         workedExample:
-          "T_s(r)=T_s0+rΔ_s로 예산을 늘리고 timeout의 H/R/S가 current state와 다르면 state를 바꾸지 않습니다.",
+          "T_s(r)=T_s0+rΔ_s로 예산을 늘리고, timeout의 H/R/S가 current state와 다르면 state를 바꾸지 않는다.",
         boundary:
-          "GST 이전 무기한 delay에서는 timeout schedule만으로 termination을 보장하지 않습니다.",
+          "GST 이전에 delay가 무기한 이어지면 timeout schedule만으로는 termination을 보장하지 않는다.",
         counterexample:
-          "Round 1 timeout이 round 2 precommit 뒤 처리돼 round를 되돌리면 safety·liveness state가 손상됩니다.",
+          "Round 1 timeout이 round 2 precommit 뒤에 처리돼 round를 되돌리면 safety·liveness state가 손상된다.",
       },
       {
         id: "cometbft-equivocation-evidence-separation",
         sectionId: "byzantine",
         intuition:
-          "위조가 아닌 두 상충 서명을 발견하는 일과 벌금을 정하는 일은 담당자가 다릅니다.",
+          "위조가 아닌 상충 서명 두 개를 발견하는 일과 벌금을 정하는 일은 담당자가 다르다.",
         workedExample:
-          "Consensus가 duplicate vote를 검증·포함하고 application은 FinalizeBlock misbehavior 입력으로 penalty를 정합니다.",
+          "Consensus는 duplicate vote를 검증해 포함하고, application은 FinalizeBlock의 misbehavior 입력을 받아 penalty를 정한다.",
         boundary:
-          "서로 다른 round의 다른 vote는 그 자체로 duplicate vote가 아닙니다.",
+          "Round가 서로 다른 두 vote가 다르다고 해서 그 자체로 duplicate vote가 되는 것은 아니다.",
         counterexample:
-          "Detection count를 slash 완료나 공격 예방률로 보고하면 evidence 전달·application policy 실패를 놓칩니다.",
+          "Detection count를 slash 완료나 공격 예방률로 보고하면 evidence 전달이나 application policy의 실패를 놓친다.",
       },
     ],
     conceptStages: [
       {
         label: "00 좌표",
-        relation: "Consensus instance와 phase를 H/R/S로 고정합니다.",
+        relation: "Consensus instance와 phase를 H/R/S로 고정한다.",
         concepts: ["cometbft-height-round-step-state"],
       },
       {
         label: "01 입력",
-        relation: "여러 producer event를 검증·직렬화합니다.",
+        relation: "여러 producer의 event를 검증해 한 줄로 세운다.",
         concepts: ["cometbft-event-queue-serialization"],
       },
       {
         label: "02 round",
         relation:
-          "Proposal·prevote·precommit certificate transition을 실행합니다.",
+          "Proposal·prevote·precommit certificate transition을 실행한다.",
         concepts: ["cometbft-proposal-prevote-precommit"],
       },
       {
         label: "03 safety",
-        relation: "PoLC evidence로 lock을 보존·갱신합니다.",
+        relation: "PoLC evidence로 lock을 보존하고 갱신한다.",
         concepts: [
           "bft-lock-certificate-safety",
           "cometbft-pol-lock-transition",
@@ -83993,7 +83993,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "04 liveness",
         relation:
-          "Partial synchrony 아래 timeout과 stale-event guard를 적용합니다.",
+          "Partial synchrony 아래에서 timeout과 stale-event guard를 적용한다.",
         concepts: [
           "bft-partial-synchrony-progress",
           "cometbft-round-timeout-stale-event",
@@ -84001,7 +84001,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "05 accountability",
-        relation: "Equivocation detection과 penalty owner를 나눕니다.",
+        relation: "Equivocation detection의 담당과 penalty의 담당을 나눈다.",
         concepts: ["cometbft-equivocation-evidence-separation"],
       },
     ],
@@ -84009,7 +84009,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Height 10 round 2 Prevote 상태에서 height·round·step이 각각 무엇을 뜻하는지 설명하세요.",
+          "Height 10 round 2 Prevote 상태에서 height·round·step은 각각 무엇을 뜻할까?",
         answerChecklist: [
           "block position",
           "retry within height",
@@ -84023,7 +84023,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Peer vote·internal proposal·timeout이 receive에서 state transition까지 가는 경로를 쓰세요.",
+          "Peer vote·internal proposal·timeout은 receive에서 state transition까지 어떤 경로를 거칠까?",
         answerChecklist: [
           "producer",
           "envelope",
@@ -84039,7 +84039,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Valid proposal, nil prevote, +2/3 block prevote, +2/3 block precommit이 각각 어떤 다음 동작을 만드는지 답하세요.",
+          "Valid proposal, nil prevote, +2/3 block prevote, +2/3 block precommit은 각각 어떤 다음 동작을 만들까?",
         answerChecklist: [
           "proposal validation",
           "block or nil prevote",
@@ -84054,7 +84054,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Round 1에서 B에 lock된 validator가 round 3 proposal을 받을 때 무엇을 확인해야 lock을 갱신할 수 있나요?",
+          "Round 1에서 B에 lock한 validator가 round 3 proposal을 받으면, 무엇을 확인해야 lock을 갱신할 수 있을까?",
         answerChecklist: [
           "existing lock",
           "higher valid/POL round",
@@ -84068,7 +84068,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "T_s(r)=T_s0+rΔ_s의 기호와 partial-synchrony 전제, stale timeout 처리법을 설명하세요.",
+          "T_s(r)=T_s0+rΔ_s의 기호와 partial-synchrony 전제, stale timeout 처리법은 무엇일까?",
         answerChecklist: [
           "step",
           "round",
@@ -84084,7 +84084,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Duplicate vote 발견부터 application penalty까지 owner를 나누세요.",
+          "Duplicate vote를 발견한 때부터 application penalty까지 담당자는 어떻게 나뉠까?",
         answerChecklist: [
           "same H/R/type",
           "different BlockID",
@@ -84099,7 +84099,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Future vote·past vote·stale timeout·duplicate queue delivery가 섞인 event loop의 deterministic transition table을 설계하세요.",
+          "Future vote·past vote·stale timeout·duplicate queue delivery가 섞인 event loop의 deterministic transition table을 설계해 보자.",
         answerChecklist: [
           "current H/R/S",
           "past/future policy",
@@ -84120,7 +84120,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Timeout에 따라 lock을 지우는 잘못된 protocol에서 conflicting commit이 생기는 반례와 PoLC 수정책을 설명하세요.",
+          "Timeout에 따라 lock을 지우는 잘못된 protocol에서 conflicting commit이 생기는 반례와 PoLC 수정책을 설명해 보자.",
         answerChecklist: [
           "earlier lock",
           "timeout-only unlock",
@@ -84139,7 +84139,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Timeout base/delta 후보 두 개를 같은 latency/loss schedule에서 비교하는 release experiment를 설계하세요.",
+          "Timeout base/delta 후보 두 개를 같은 latency/loss schedule에서 비교하는 release experiment를 설계해 보자.",
         answerChecklist: [
           "same validator/app/workload",
           "same network seed",
@@ -84160,7 +84160,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Equivocating proposer·duplicate precommit·delayed block parts·crash/WAL replay를 포함한 consensus release gate를 만드세요.",
+          "Equivocating proposer·duplicate precommit·delayed block parts·crash/WAL replay를 포함한 consensus release gate를 만들어 보자.",
         answerChecklist: [
           "pinned v0.40.0",
           "same fault seed",
@@ -84193,7 +84193,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "v0.40.0 content commit 0880b4d3의 consensus state-machine semantics",
         notClaim:
-          "Application execution·fixed latency·모든 deployment 성능을 보장하지 않음",
+          "Application execution·fixed latency·모든 deployment의 성능은 보장하지 않음",
         sectionId: "paper-cometbft-consensus-v040",
       },
     ],
@@ -137642,26 +137642,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/cometbft-mempool": {
     entryLevel: true,
     entryNote:
-      "Height 40의 900/1,000-byte pool에 80-byte T1·T2가 동시에 도착하는 사례부터 시작하며 ABCI·cache·linked list를 모른다고 가정합니다.",
+      "높이 40, 900/1,000 bytes가 찬 pool에 80-byte 거래 T1·T2가 동시에 도착하는 사례에서 시작하며, ABCI·cache·linked list는 몰라도 된다.",
     coreIdea:
-      "CListMempool은 seen cache·active pool·reap snapshot·committed state를 분리하고, 관찰형 capacity gate와 asynchronous CheckTx로 local admission을 수행한 뒤 Commit·Update·recheck의 write-lock 경계에서 새 application state에 맞는 후보 집합을 다시 만듭니다.",
+      "CListMempool은 seen cache·active pool·reap 사본·committed state를 따로 관리한다. 용량을 관찰하는 검사와 비동기 CheckTx로 내 node의 접수를 처리한 뒤, Commit·Update·recheck를 묶는 write lock 구간에서 새 application 상태에 맞는 후보 목록을 다시 만든다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cometbft-mempool-local-admission",
-        role: "Local gate와 CheckTx admission을 commit에서 분리합니다.",
+        role: "내 node의 검사와 CheckTx 접수를 commit과 구분한다.",
       },
       {
         id: "cometbft-mempool-cache-pool-separation",
-        role: "TxKey cache와 현재 pool membership을 구분합니다.",
+        role: "TxKey cache에 있는 것과 지금 pool에 있는 것을 구분한다.",
       },
       {
         id: "cometbft-mempool-reap-signal",
-        role: "Ordered reap과 height당 availability signal을 설명합니다.",
+        role: "순서대로 읽는 reap과 높이마다 한 번 울리는 후보 알림 신호를 설명한다.",
       },
       {
         id: "cometbft-mempool-commit-recheck-barrier",
-        role: "Commit·Update·recheck의 lock과 세대 전환을 고정합니다.",
+        role: "Commit·Update·recheck를 감싸는 잠금과 다음 세대로 넘어가는 과정을 확실히 한다.",
       },
     ],
     conceptExplanations: [
@@ -137669,70 +137669,70 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cometbft-mempool-local-admission",
         sectionId: "overview",
         intuition:
-          "대기표를 받았다고 결제가 끝난 것은 아니며, 두 창구가 같은 빈자리를 보고 표를 줄 수도 있습니다.",
+          "대기표를 받았다고 결제가 끝난 것은 아니고, 두 창구가 같은 빈자리를 보고 표를 내줄 수도 있다.",
         workedExample:
-          "900/1,000 bytes에서 T1·T2 callback이 각각 900+80≤1,000을 보고 addTx하면 pool은 1,060 bytes가 될 수 있지만 둘 다 local candidate일 뿐입니다.",
+          "900/1,000 bytes에서 T1·T2 callback이 각각 900+80≤1,000을 보고 addTx하면 pool은 1,060 bytes가 될 수 있지만, 둘 다 내 node의 후보일 뿐이다.",
         boundary:
-          "Mempool membership은 node-local이며 두 번째 capacity check도 addTx와 원자적이지 않고 commit receipt가 아닙니다.",
+          "mempool에 담겼다는 것은 node마다 다른 사실이고, 두 번째 용량 검사도 addTx와 원자적이지 않으며 commit되었다는 증명이 아니다.",
         counterexample:
-          "CheckTx OK나 MaxTxsBytes를 strict inclusion·capacity 보장으로 노출하면 callback race와 proposer omission·later invalidation을 설명하지 못합니다.",
+          "CheckTx OK나 MaxTxsBytes를 블록 포함·용량의 엄격한 보장처럼 내세우면, callback 경쟁이나 proposer가 빠뜨리는 일, 나중에 invalid가 되는 일을 설명하지 못한다.",
       },
       {
         id: "cometbft-mempool-cache-pool-separation",
         sectionId: "checktx",
         intuition:
-          "최근 본 신청서 목록과 현재 대기 중인 신청서 목록은 다릅니다.",
+          "최근에 본 신청서 목록과 지금 대기 중인 신청서 목록은 다르다.",
         workedExample:
-          "Committed tx는 pool에서 빠져도 cache에 남아 즉시 duplicate가 재입장하는 것을 막습니다.",
+          "Commit된 거래는 pool에서 빠져도 cache에 남아, 곧바로 같은 거래가 다시 들어오는 것을 막는다.",
         boundary:
-          "Cache hit가 현재 pool membership이나 permanent invalidity를 뜻하지 않습니다.",
+          "cache에 있다는 것은 지금 pool에 있다거나 영원히 invalid라는 뜻이 아니다.",
         counterexample:
-          "Invalid tx를 영구 cache하면 state가 바뀐 뒤 유효해져도 재제출할 수 없습니다.",
+          "invalid 거래를 영구히 cache에 남기면, 상태가 바뀌어 유효해져도 다시 제출할 수 없다.",
       },
       {
         id: "cometbft-mempool-reap-signal",
         sectionId: "clist",
         intuition:
-          "초인종 한 번은 손님 수가 아니라 확인할 일이 생겼다는 신호입니다.",
+          "초인종 한 번은 손님 수가 아니라 확인할 일이 생겼다는 신호다.",
         workedExample:
-          "TxsAvailable은 height당 한 번 깨우고 proposer는 list를 max bytes/gas까지 다시 reap합니다.",
+          "TxsAvailable은 높이마다 한 번 깨우고, proposer는 목록을 최대 bytes/gas까지 다시 reap한다.",
         boundary:
-          "List order는 global order가 아니며 raw bytes와 encoded block size도 다릅니다.",
+          "목록 순서는 전체 network의 순서가 아니며, raw bytes와 블록에 담길 때의 encoded 크기도 다르다.",
         counterexample:
-          "Signal 수를 transaction count로 세면 여러 tx가 한 알림에 합쳐져 누락처럼 보입니다.",
+          "신호 횟수를 거래 건수로 세면, 여러 거래가 알림 하나에 합쳐져 빠진 것처럼 보인다.",
       },
       {
         id: "cometbft-mempool-commit-recheck-barrier",
         sectionId: "recheck",
         intuition:
-          "장부를 갱신하는 동안 이전 장부 기준 신규 심사를 끼워 넣지 않습니다.",
+          "장부를 갱신하는 동안에는 이전 장부를 기준으로 한 새 심사를 끼워 넣지 않는다.",
         workedExample:
-          "Commit 전 lock·flush 뒤 Update가 committed tx를 제거하고 남은 tx를 Recheck type으로 새 state에서 검사합니다.",
+          "Commit 전에 lock을 잡고 flush한 뒤, Update가 commit된 거래를 지우고 남은 거래를 Recheck 유형으로 새 상태에서 검사한다.",
         boundary:
-          "Recheck timeout은 모든 pending tx의 유효성 확인 receipt가 아닙니다.",
+          "recheck timeout은 대기 중인 모든 거래의 유효성을 확인했다는 증명이 아니다.",
         counterexample:
-          "Old-state CheckTx가 Commit 사이에 들어오면 이미 소비된 nonce가 다시 후보가 됩니다.",
+          "이전 상태 기준의 CheckTx가 Commit 사이에 끼어들면, 이미 써 버린 nonce가 다시 후보가 된다.",
       },
     ],
     conceptStages: [
       {
         label: "00 admission",
-        relation: "Local gate와 application CheckTx를 통과합니다.",
+        relation: "node의 검사와 application CheckTx를 통과한다.",
         concepts: ["cometbft-mempool-local-admission"],
       },
       {
         label: "01 identity",
-        relation: "Cache와 active pool을 분리합니다.",
+        relation: "cache와 active pool을 나눈다.",
         concepts: ["cometbft-mempool-cache-pool-separation"],
       },
       {
         label: "02 proposal",
-        relation: "List를 bytes/gas로 reap하고 availability를 알립니다.",
+        relation: "목록을 bytes/gas 한도까지 reap하고 후보가 있다고 알린다.",
         concepts: ["cometbft-mempool-reap-signal"],
       },
       {
         label: "03 update",
-        relation: "Commit 뒤 새 state에서 recheck합니다.",
+        relation: "Commit 뒤 새 상태에서 recheck한다.",
         concepts: ["cometbft-mempool-commit-recheck-barrier"],
       },
     ],
@@ -137740,13 +137740,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CheckTx OK와 block commit이 다른 이유를 alice→bob 예로 설명하세요.",
+          "CheckTx OK와 block commit이 왜 다른지 alice→bob 예로 설명해 보자.",
         answerChecklist: [
-          "local admission",
-          "node divergence",
-          "proposal choice",
-          "consensus decision",
-          "Finalize/Commit later",
+          "내 node의 접수",
+          "node마다 다름",
+          "제안자의 선택",
+          "합의의 결정",
+          "Finalize·Commit은 그 뒤",
         ],
         requiredConcepts: ["cometbft-mempool-local-admission"],
         sectionId: "overview",
@@ -137754,28 +137754,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Count·MaxTxsBytes·MaxTxBytes 세 capacity gate와 callback 재검사를 구분하세요.",
+          "거래 수·MaxTxsBytes·MaxTxBytes 세 용량 검사와 callback의 재검사를 구분해 보자.",
         answerChecklist: [
-          "pool count",
-          "pool plus tx bytes",
-          "single tx size",
-          "callback observes again",
-          "not atomic reservation",
-          "local config",
+          "pool의 거래 수",
+          "pool 크기에 거래 크기를 더한 값",
+          "거래 한 건의 크기",
+          "callback에서 다시 확인",
+          "원자적 자리 예약이 아님",
+          "node의 설정값",
         ],
         requiredConcepts: ["cometbft-mempool-local-admission"],
         sectionId: "checktx",
       },
       {
         level: "basic",
-        question: "preCheck·cache·ABCI CheckTx·postCheck의 순서를 쓰세요.",
+        question: "preCheck·cache·ABCI CheckTx·postCheck의 순서를 적어 보자.",
         answerChecklist: [
-          "cheap local filter",
-          "duplicate key",
-          "application async",
-          "response code",
-          "post filter",
-          "capacity recheck",
+          "가벼운 node 자체 검사",
+          "중복 key 확인",
+          "application에 비동기 요청",
+          "응답 code",
+          "postCheck 검사",
+          "용량 재확인",
         ],
         requiredConcepts: [
           "cometbft-mempool-local-admission",
@@ -137786,13 +137786,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Committed transaction이 pool에서는 빠지고 cache에는 남을 수 있는 이유를 설명하세요.",
+          "Commit된 거래가 pool에서는 빠지고 cache에는 남을 수 있는 이유를 설명해 보자.",
         answerChecklist: [
-          "remove active candidate",
-          "duplicate suppression",
-          "cache/pool different",
-          "invalid config policy",
-          "resubmission boundary",
+          "활성 후보에서 제거",
+          "중복 억제",
+          "cache와 pool은 다름",
+          "invalid 처리 설정",
+          "다시 제출할 수 있는 조건",
         ],
         requiredConcepts: ["cometbft-mempool-cache-pool-separation"],
         sectionId: "checktx",
@@ -137800,26 +137800,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ReapMaxBytesMaxGas가 raw byte 합만 쓰지 않는 이유와 stopping rule을 설명하세요.",
+          "ReapMaxBytesMaxGas가 raw byte 합만 쓰지 않는 이유와 읽기를 멈추는 규칙을 설명해 보자.",
         answerChecklist: [
-          "protobuf size",
-          "running bytes",
+          "protobuf 크기",
+          "bytes 누계",
           "GasWanted",
-          "remove last overflow",
-          "local order",
+          "넘친 마지막 거래 제외",
+          "내 node의 순서",
         ],
         requiredConcepts: ["cometbft-mempool-reap-signal"],
         sectionId: "clist",
       },
       {
         level: "basic",
-        question: "TxsAvailable signal 하나가 의미하는 범위를 설명하세요.",
+        question: "TxsAvailable 신호 하나가 알려 주는 범위를 설명해 보자.",
         answerChecklist: [
-          "height once",
-          "capacity one",
-          "at least one tx",
-          "consumer re-read",
-          "not count",
+          "높이마다 한 번",
+          "용량 1인 채널",
+          "거래가 하나 이상 있음",
+          "받는 쪽이 다시 읽음",
+          "건수가 아님",
         ],
         requiredConcepts: ["cometbft-mempool-reap-signal"],
         sectionId: "clist",
@@ -137827,15 +137827,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "900/1,000 bytes에서 80-byte CheckTx callback 두 개가 모두 통과해 1,060이 되는 interleaving과 재검사의 한계를 설명하세요.",
+          "900/1,000 bytes에서 80-byte CheckTx callback 두 개가 모두 통과해 1,060이 되는 실행 순서와 재검사의 한계를 설명해 보자.",
         answerChecklist: [
-          "initial pass",
-          "two callbacks read 900",
-          "each computes 980",
-          "isFull/addTx not atomic",
-          "final 1060",
-          "best-effort second check",
-          "cache removal on observed full",
+          "처음 검사 통과",
+          "두 callback이 900을 읽음",
+          "각자 980으로 계산",
+          "isFull과 addTx가 원자적이지 않음",
+          "최종 1060",
+          "최선일 뿐인 두 번째 검사",
+          "가득 찼다고 보면 cache에서 제거",
         ],
         requiredConcepts: ["cometbft-mempool-local-admission"],
         sectionId: "checktx",
@@ -137843,14 +137843,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Commit과 old-state CheckTx가 섞이는 nonce 반례를 만들고 lock·flush ordering으로 고치세요.",
+          "Commit과 이전 상태의 CheckTx가 섞이는 nonce 반례를 만들고, lock·flush 순서로 고쳐 보자.",
         answerChecklist: [
-          "nonce consumed",
-          "old state accepts",
-          "mempool lock",
-          "flush pending",
+          "nonce가 이미 쓰임",
+          "이전 상태는 통과시킴",
+          "mempool 잠금",
+          "대기 요청 비우기",
           "application Commit",
-          "Update/recheck",
+          "Update와 recheck",
         ],
         requiredConcepts: ["cometbft-mempool-commit-recheck-barrier"],
         sectionId: "recheck",
@@ -137858,15 +137858,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Recheck timeout과 late response가 다른 generation의 tx를 지우지 않게 할 test를 설계하세요.",
+          "recheck timeout과 늦게 온 응답이 다른 세대의 거래를 지우지 않는지 확인하는 test를 설계해 보자.",
         answerChecklist: [
-          "snapshot bounds",
-          "pending count",
+          "시작·끝 범위 고정",
+          "대기 건수",
           "timeout",
-          "identity match",
-          "late discard",
-          "new CheckTx isolation",
-          "valid control",
+          "거래 식별값 대조",
+          "늦은 응답 버림",
+          "새 CheckTx 격리",
+          "정상 대조 사례",
         ],
         requiredConcepts: ["cometbft-mempool-commit-recheck-barrier"],
         sectionId: "recheck",
@@ -137874,16 +137874,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "T1이 cache 선점→pool 삽입→reap→Commit→Update를 지날 때 cache·pool·proposal·application 네 상태를 표로 쓰세요.",
+          "T1이 cache 선점→pool 삽입→reap→Commit→Update를 거치는 동안 cache·pool·proposal·application 네 상태를 표로 적어 보자.",
         answerChecklist: [
-          "cache before pool",
-          "pool after callback",
-          "reap snapshot",
-          "not inclusion yet",
+          "pool보다 cache가 먼저",
+          "callback 뒤에 pool",
+          "reap 시점의 사본",
+          "아직 블록 포함이 아님",
           "application Commit",
-          "committed removed from pool",
-          "valid key can remain cached",
-          "node-local boundary",
+          "commit된 거래는 pool에서 제거",
+          "valid key는 cache에 남을 수 있음",
+          "node마다 다른 범위",
         ],
         requiredConcepts: [
           "cometbft-mempool-local-admission",
@@ -137898,13 +137898,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "CometBFT v0.40.0 CListMempool",
         href: "https://github.com/cometbft/cometbft/blob/0880b4d378f347ab16e54ec677ff50d803f37d62/mempool/clist_mempool.go",
-        problem: "Concurrent local admission과 commit 뒤 후보 정리",
+        problem: "동시에 들어오는 접수와 commit 뒤의 후보 정리",
         contribution:
           "CheckTx·cache·callback admission·reap·Update·recheck 구현",
         assumptions: "v0.40.0 CList mempool과 compatible app",
-        evidenceScope: "Node-local mempool state와 관찰형 capacity 경계",
+        evidenceScope: "node마다 따로인 mempool 상태와, 관찰해서 판단하는 용량 경계",
         notClaim:
-          "Strict capacity ceiling·inclusion·execution·global propagation 보장 아님",
+          "엄격한 용량 한도·블록 포함·실행·전체 network 전파는 보장하지 않음",
         sectionId: "paper-cometbft-mempool-v040",
       },
       {
@@ -137915,7 +137915,7 @@ export const ARTICLE_LEARNING: Readonly<
         assumptions: "v0.40.0 BlockExecutor/Mempool",
         evidenceScope: "한 node의 commit/admission 세대 전환",
         notClaim:
-          "모든 recheck 응답·process crash 복구·external exactly-once·global order 보장 아님",
+          "모든 recheck 응답·process crash 복구·외부에 정확히 한 번 반영(external exactly-once)·전체 순서는 보장하지 않음",
         sectionId: "paper-cometbft-mempool-interface-v040",
       },
     ],

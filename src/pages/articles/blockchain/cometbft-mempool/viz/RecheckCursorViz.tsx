@@ -13,10 +13,10 @@ const ENTRIES = ["T2", "A", "B", "C"] as const;
 const NO_CURSOR = ENTRIES.length;
 
 const SCENES = [
-  { label: "cursor와 end", summary: "T2 → A → B → C 순서로 응답 기다림", cursor: 0, done: false, marks: ["wait", "wait", "wait", "wait"], note: "Recheck가 시작될 때 cursor는 list 맨 앞 T2, end는 맨 뒤 C를 가리킵니다. 네 entry 모두 X41 기준 CheckTxType_Recheck 요청을 보냈고 응답을 기다립니다." },
-  { label: "T2 응답", summary: "invalid → pool에서 제거", cursor: 1, done: false, marks: ["removed", "wait", "wait", "wait"], note: "T2의 응답이 먼저 옵니다. cursor 위치와 일치하고 X41에서 invalid이므로 pool에서 지웁니다. cursor는 다음 entry A로 갑니다." },
-  { label: "A 응답 없이 B 응답", summary: "cursor가 A를 지나 B를 찾음", cursor: 3, done: false, marks: ["removed", "skipped", "kept", "wait"], note: "A의 응답이 늦거나 빠진 채 B의 응답이 옵니다. cursor는 B를 찾을 때까지 순서대로 나아가므로 A는 X41 판정 없이 pool에 남은 채 지나갑니다. B는 valid라 남는다고 두었습니다(가정). cursor는 다음 C를 가리킵니다." },
-  { label: "RecheckTimeout", summary: "done · 늦은 A 응답은 버림", cursor: NO_CURSOR, done: true, marks: ["removed", "late", "kept", "unjudged"], note: "C의 응답도 오지 않은 채 RecheckTimeout이 지나면 recheck state를 done으로 바꿉니다. 그 뒤 A의 응답이 도착해도 버립니다. A와 C는 X41 판정 없이 pool에 남으므로, Timeout은 남은 entry가 모두 valid라는 영수증이 아닙니다." },
+  { label: "cursor와 end", summary: "T2 → A → B → C 순서로 응답 기다림", cursor: 0, done: false, marks: ["wait", "wait", "wait", "wait"], note: "recheck를 시작할 때 cursor는 목록 맨 앞 T2를, end는 맨 뒤 C를 가리킨다. 네 항목 모두 X41 기준의 CheckTxType_Recheck 요청을 보내 놓고 응답을 기다린다." },
+  { label: "T2 응답", summary: "invalid → pool에서 제거", cursor: 1, done: false, marks: ["removed", "wait", "wait", "wait"], note: "T2의 응답이 먼저 온다. cursor가 가리키는 거래와 일치하고 X41에서 invalid라서 pool에서 지운다. cursor는 다음 항목 A로 간다." },
+  { label: "A 응답 없이 B 응답", summary: "cursor가 A를 지나 B를 찾음", cursor: 3, done: false, marks: ["removed", "skipped", "kept", "wait"], note: "A의 응답이 늦거나 빠진 채 B의 응답이 온다. cursor는 B를 찾을 때까지 순서대로 나아가므로, A는 X41 판정을 받지 않고 pool에 남은 채 지나친다. B는 valid라서 남는다고 두었다(가정). 이제 cursor는 다음 항목 C를 가리킨다." },
+  { label: "RecheckTimeout", summary: "done · 늦은 A 응답은 버림", cursor: NO_CURSOR, done: true, marks: ["removed", "late", "kept", "unjudged"], note: "C의 응답도 오지 않은 채 RecheckTimeout이 지나면 recheck 상태를 done으로 바꾸고, 그 뒤에 도착한 A의 응답은 버린다. A와 C가 X41 판정 없이 pool에 남으므로, timeout은 남은 항목이 모두 valid라는 증명이 아니다." },
 ] as const;
 
 const MARK_TEXT: Record<Mark, string> = {
@@ -41,9 +41,9 @@ export default function RecheckCursorViz() {
   return (
     <SceneShell
       eyebrow="Recheck cursor"
-      title="응답 하나가 빠지면 cursor는 그 entry를 건너뛰고, timeout 뒤 늦은 응답은 버려집니다"
-      description="왼쪽에서 오른쪽이 pool의 list 순서입니다. ▼가 cursor 위치입니다. A·B·C 세 entry와 응답 순서는 설명용 가정입니다(가정)."
-      ariaLabel="recheck cursor가 응답 순서에 따라 entry를 제거하거나 건너뛰고 timeout 뒤 늦은 응답을 버리는 과정"
+      title="응답이 하나 빠지면 cursor는 그 항목을 건너뛰고, timeout 뒤의 늦은 응답은 버려진다"
+      description="왼쪽에서 오른쪽으로 pool의 목록 순서이고 ▼는 cursor 위치다. A·B·C 세 항목과 응답 순서는 설명하려고 정한 것이다(가정)."
+      ariaLabel="recheck cursor가 응답 순서에 따라 항목을 지우거나 건너뛰고 timeout 뒤 늦은 응답을 버리는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

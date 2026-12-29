@@ -700,7 +700,7 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
       label: "Tendermint BFT 원리",
       href: "/cs/blockchain/tendermint-bft",
       reason:
-        "이 글은 합의 원리보다 CometBFT 상태 머신과 코드 경로를 소유합니다.",
+        "이 글에서는 합의 원리보다 CometBFT의 상태 머신과 코드 경로를 다룬다.",
     },
   ],
   "blockchain/bft-comparison": [

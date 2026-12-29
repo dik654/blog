@@ -18,21 +18,21 @@ const ROWS = [
 const LOCKED_UNTIL = 5;
 
 const SCENES = [
-  { label: "write lock", summary: "새 CheckTx·reap 차단", note: "BlockExecutor가 mempool write lock을 잡습니다. CheckTx와 reap은 이 lock과 충돌하는 read lock이 필요하므로 지금부터 기다립니다." },
-  { label: "Flush", summary: "X40 기준 callback 마감", note: "이미 application에 보낸 CheckTx의 응답 callback을 모두 끝냅니다. lock 안에서 비우므로 이전 state(X40) 기준 admission이 Commit 뒤로 끼어들지 않습니다. 실패하면 lock을 풀고 error를 반환합니다." },
-  { label: "Commit", summary: "application state X41", note: "Application이 B41을 반영한 X41을 영속화합니다. 이 단계가 실패해도 lock을 풀고 error를 반환합니다." },
-  { label: "넘김", summary: "Commit 반환 · lock은 유지", note: "Commit 함수는 asyncUpdateMempool을 별도 goroutine으로 시작하고 반환합니다. 하지만 unlock 함수를 그 goroutine에 함께 넘기므로 lock은 아직 풀리지 않습니다." },
-  { label: "Update", summary: "T1 pool 제거 · key는 cache", note: "새 pre/postCheck를 설치하고 B41에 들어간 T1을 active pool에서 지웁니다. Valid committed T1의 key는 cache에 남깁니다." },
-  { label: "Recheck", summary: "남은 T2를 X41로 재검사", note: "Recheck 설정이 켜져 있으면 pool에 남은 T2를 CheckTxType_Recheck로 X41에서 다시 검사합니다. 이것도 lock 구간 안입니다." },
-  { label: "unlock", summary: "대기하던 CheckTx·reap 진행", note: "Update goroutine이 끝나며 defer로 unlock합니다. 이제 기다리던 새 CheckTx와 reap이 X41 기준 pool을 봅니다." },
+  { label: "write lock", summary: "새 CheckTx·reap 차단", note: "BlockExecutor가 mempool write lock을 잡는다. CheckTx와 reap은 이 잠금과 함께 잡을 수 없는 read lock이 필요하므로 지금부터 기다린다." },
+  { label: "Flush", summary: "X40 기준 callback 마감", note: "application에 이미 보낸 CheckTx의 응답 callback을 모두 끝낸다. 잠근 채로 비우므로 이전 상태(X40) 기준의 접수가 Commit 뒤로 끼어들지 않는다. 실패하면 잠금을 풀고 error를 반환한다." },
+  { label: "Commit", summary: "application state X41", note: "application이 B41을 반영한 X41을 디스크에 남긴다. 이 단계에서 실패해도 잠금을 풀고 error를 반환한다." },
+  { label: "넘김", summary: "Commit 반환 · lock은 유지", note: "Commit 함수는 asyncUpdateMempool을 별도 goroutine으로 시작하고 바로 반환한다. 다만 unlock 함수를 그 goroutine에 함께 넘기므로 잠금은 아직 풀리지 않는다." },
+  { label: "Update", summary: "T1 pool 제거 · key는 cache", note: "새 pre/postCheck를 설치하고 B41에 담긴 T1을 active pool에서 지운다. Commit된 valid 거래 T1의 key는 cache에 남긴다." },
+  { label: "Recheck", summary: "남은 T2를 X41로 재검사", note: "recheck 설정이 켜져 있으면 pool에 남은 T2를 CheckTxType_Recheck 유형으로 X41에서 다시 검사한다. 이 검사도 잠금 구간 안에서 돈다." },
+  { label: "unlock", summary: "대기하던 CheckTx·reap 진행", note: "Update goroutine이 끝나면서 defer(함수가 끝날 때 실행하는 예약)로 unlock한다. 이제 기다리던 CheckTx와 reap이 X41 기준의 pool을 본다." },
 ] as const;
 
 export default function CommitLockViz() {
   return (
     <SceneShell
       eyebrow="Commit과 mempool 세대 전환"
-      title="Write lock은 Commit 함수가 반환한 뒤에도 Update와 recheck가 끝날 때까지 이어집니다"
-      description="위에서 아래로 시간이 흐릅니다. 왼쪽 띠가 write lock을 잡고 있는 구간이고, 세 열은 BlockExecutor, Update goroutine, 새로 들어오는 CheckTx·reap 요청입니다."
+      title="write lock은 Commit 함수가 반환한 뒤에도 Update와 recheck가 끝날 때까지 이어진다"
+      description="시간은 위에서 아래로 흐른다. 왼쪽 띠가 write lock을 잡고 있는 구간이고, 세 열은 BlockExecutor, Update goroutine, 새로 들어오는 CheckTx·reap 요청이다."
       ariaLabel="mempool write lock 아래에서 FlushAppConn, Commit, Update, Recheck가 차례로 끝난 뒤 unlock되는 순서"
       scenes={SCENES}
       render={(active) => (

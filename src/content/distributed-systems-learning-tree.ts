@@ -73,8 +73,8 @@ export const DISTRIBUTED_SYSTEMS_LEARNING_NODES: readonly DistributedSystemsLear
     track: "practice",
     parentHref: "/cs/blockchain/bft-theory#overview",
     parentLabel: "비잔틴 합의 · 표와 잠금",
-    question: "이론의 제안·표·잠금이 실제 CometBFT 코드와 메시지 상태에서는 어디에서 바뀔까요?",
-    closure: "CometBFT 구현에서는 높이·라운드·단계와 유효한 증거를 함께 추적해야 합니다. 함수 이름보다 상태 전이와 저장된 증거가 복구 동작을 결정합니다.",
+    question: "이론의 제안·표·잠금은 실제 CometBFT 코드와 메시지 상태의 어디에서 바뀔까?",
+    closure: "CometBFT 구현에서는 높이·라운드·단계를 유효한 증거와 함께 따라가야 한다. 복구 동작을 정하는 것은 함수 이름보다 상태 전이와 저장해 둔 증거다.",
   },
   {
     id: "consensus-comparison",

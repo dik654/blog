@@ -36,7 +36,7 @@ const STATES: readonly {
     cache: "T1·T2 없음",
     pool: "기존 900B",
     proposal: "기존 후보만",
-    receipt: "두 요청은 같은 node에 도착했지만 아직 cache나 pool에 들어가지 않았습니다.",
+    receipt: "두 요청이 같은 node에 도착했지만 아직 cache에도 pool에도 들어가지 않았다.",
     changed: [],
   },
   {
@@ -47,7 +47,7 @@ const STATES: readonly {
     cache: "T1·T2 없음",
     pool: "기존 900B",
     proposal: "변화 없음",
-    receipt: "Count·pool bytes·단건 크기·preCheck를 통과했지만 application validity는 아직 모릅니다.",
+    receipt: "거래 수·pool bytes·한 건의 크기·preCheck를 통과했지만, application이 유효하다고 볼지는 아직 모른다.",
     changed: ["pool"],
   },
   {
@@ -58,7 +58,7 @@ const STATES: readonly {
     cache: "T1·T2 선점",
     pool: "기존 900B",
     proposal: "변화 없음",
-    receipt: "Cache 선점은 duplicate CheckTx를 줄이는 표식이며 active pool membership이 아닙니다.",
+    receipt: "cache 선점은 같은 CheckTx를 되풀이하지 않으려는 표식일 뿐, active pool에 들어갔다는 뜻이 아니다.",
     changed: ["cache"],
   },
   {
@@ -69,7 +69,7 @@ const STATES: readonly {
     cache: "T1·T2 있음",
     pool: "Callback 전 900B",
     proposal: "아직 후보 아님",
-    receipt: "두 application 응답이 OK여도 callback이 pool에 넣기 전까지 proposal 후보가 아닙니다.",
+    receipt: "application이 두 건 모두 OK라고 답해도, callback이 pool에 넣기 전까지는 제안 후보가 아니다.",
     changed: ["app"],
   },
   {
@@ -80,7 +80,7 @@ const STATES: readonly {
     cache: "T1·T2 있음",
     pool: "T1·T2 · 1060B",
     proposal: "둘 다 local 후보",
-    receipt: "두 번째 용량 검사도 삽입과 원자적이지 않아 strict ceiling보다 커질 수 있습니다.",
+    receipt: "두 번째 용량 검사도 삽입과 원자적으로 묶이지 않아, pool이 설정 한도보다 커질 수 있다.",
     changed: ["pool", "proposal"],
   },
   {
@@ -91,7 +91,7 @@ const STATES: readonly {
     cache: "T1·T2 있음",
     pool: "T1 앞 · T2 뒤",
     proposal: "T1 선택 · T2 잔류",
-    receipt: "Reap은 local snapshot을 읽을 뿐 다른 node의 순서나 block 포함을 확정하지 않습니다.",
+    receipt: "reap은 내 node의 목록을 읽어 낼 뿐, 다른 node의 순서나 블록 포함을 확정하지 않는다.",
     changed: ["proposal"],
   },
   {
@@ -102,7 +102,7 @@ const STATES: readonly {
     cache: "아직 T1·T2 있음",
     pool: "Update 전 T1·T2",
     proposal: "B41 결정",
-    receipt: "Mempool lock과 pending CheckTx flush 뒤 application이 X41을 Commit합니다.",
+    receipt: "mempool을 잠그고 대기 중인 CheckTx를 모두 끝낸 뒤 application이 X41을 Commit한다.",
     changed: ["app", "proposal"],
   },
   {
@@ -113,7 +113,7 @@ const STATES: readonly {
     cache: "T1 유지 · T2 유지",
     pool: "T1 제거 · T2 잔류",
     proposal: "새 height signal 재설정",
-    receipt: "Committed T1은 pool에서 빠지지만 valid committed key는 cache에 남아 즉시 중복 재입장을 막습니다.",
+    receipt: "Commit된 T1은 pool에서 빠지지만, valid였던 key는 cache에 남아 곧바로 다시 들어오는 것을 막는다.",
     changed: ["cache", "pool", "proposal"],
   },
   {
@@ -124,21 +124,21 @@ const STATES: readonly {
     cache: "설정에 따라 T2 제거",
     pool: "T2 제거",
     proposal: "새 후보 없음",
-    receipt: "Recheck는 commit 뒤 조건이 바뀐 잔류 transaction을 제거합니다. Timeout은 모두 valid하다는 영수증이 아닙니다.",
+    receipt: "recheck는 Commit으로 조건이 바뀐 잔류 거래를 지운다. timeout은 남은 거래가 모두 valid라는 증명이 아니다.",
     changed: ["app", "cache", "pool", "proposal"],
   },
 ] as const;
 
 const NOTES = [
-  "Node N의 현재 높이는 40이고 active pool raw bytes는 900입니다. T1은 alice→bob 10, T2는 carol→dave 5이며 둘 다 80 bytes라고 두겠습니다.",
-  "CheckTx는 update read lock 아래에서 현재 count와 bytes, 단건 크기, preCheck와 application connection을 순서대로 확인합니다. 이 검사는 transaction 의미를 확정하지 않습니다.",
-  "TxCache.Push가 false면 이미 본 bytes이므로 application에 다시 보내지 않습니다. Cache에 있다는 사실과 현재 CList에 있다는 사실은 서로 다릅니다.",
-  "새 transaction은 CheckTxAsync로 application에 전달됩니다. Request별 callback은 sender 정보와 first-time admission을 처리합니다.",
-  "resCbFirstTime은 Code·postCheck 뒤 isFull을 다시 호출합니다. 그러나 isFull과 addTx 사이를 하나의 mutex로 묶지 않으므로 concurrent callback이 같은 900을 읽을 수 있습니다.",
-  "Reap은 list 앞에서부터 protobuf encoded size와 GasWanted 누계를 더합니다. Max를 넘기는 마지막 transaction은 반환 slice에서 뺍니다.",
-  "BlockExecutor는 mempool을 잠그고 pending application CheckTx를 flush한 뒤 Commit합니다. Update는 별도 goroutine에서 실행되지만 lock은 Update가 끝날 때까지 유지됩니다.",
-  "Update는 block에 들어간 T1을 local pool에서 지우고 valid committed key를 cache에 남깁니다. Height별 TxsAvailable 표식도 다시 시작합니다.",
-  "남은 snapshot의 T2는 CheckTxType_Recheck로 X41에서 다시 검사합니다. Block의 다른 transaction이 Carol의 잔액을 썼다면 T2는 이제 invalid라 pool에서 빠집니다.",
+  "Node N의 현재 높이는 40이고 active pool의 raw bytes는 900이다. T1은 alice→bob 10, T2는 carol→dave 5이며 둘 다 80 bytes라고 두자.",
+  "CheckTx는 update read lock을 잡은 채 현재 거래 수와 bytes, 한 건의 크기, preCheck, application 연결을 차례로 확인한다. 거래 내용이 유효한지는 이 검사로 정해지지 않는다.",
+  "TxCache.Push가 false를 돌려주면 이미 본 bytes라서 application에 다시 보내지 않는다. cache에 있다는 것과 지금 CList(pool의 연결 목록)에 있다는 것은 다른 사실이다.",
+  "처음 보는 거래는 CheckTxAsync로 application에 보낸다. 요청마다 붙은 callback이 보낸 쪽 정보를 적고 첫 접수를 처리한다.",
+  "resCbFirstTime은 Code와 postCheck를 본 뒤 isFull을 다시 호출한다. 그런데 isFull과 addTx를 한 mutex(한 번에 하나만 들어가는 잠금)로 묶지 않아, 동시에 도는 callback이 같은 900을 읽을 수 있다.",
+  "reap은 목록 앞에서부터 protobuf encoded size와 GasWanted를 더해 간다. 한도를 넘기는 마지막 거래는 반환 slice에서 뺀다.",
+  "BlockExecutor는 mempool을 잠그고 대기 중인 CheckTx를 비운 뒤 Commit한다. Update는 별도 goroutine에서 돌지만 잠금은 Update가 끝날 때까지 풀리지 않는다.",
+  "Update는 블록에 담긴 T1을 내 pool에서 지우고, valid였던 key는 cache에 남긴다. 높이마다 한 번 울리는 TxsAvailable 표식도 다시 시작한다.",
+  "남아 있던 T2는 CheckTxType_Recheck 유형으로 X41에서 다시 검사한다. 블록의 다른 거래가 Carol의 잔액을 썼다면 T2는 이제 invalid라서 pool에서 빠진다.",
 ] as const;
 
 function StateCell({ label, value, active }: { label: string; value: string; active: boolean }) {
@@ -167,9 +167,9 @@ export default function MempoolLifecycleViz() {
   return (
     <VizFrame
       eyebrow="CometBFT v0.40.0 · local mempool 한 세대"
-      title="두 transaction이 admission부터 commit 뒤 recheck까지 이동하는 상태를 추적합니다"
-      description="Cache, active pool, proposal snapshot과 application state를 따로 표시합니다."
-      note="호출과 동시성 경계는 content commit 0880b4d3의 CListMempool·BlockExecutor 구현에 맞췄습니다."
+      title="거래 두 건이 접수부터 Commit 뒤 재검사까지 거치는 상태"
+      description="cache, active pool, 제안용 사본, application 상태를 따로 보여 준다."
+      note="호출 순서와 동시 실행의 경계는 content commit 0880b4d3의 CListMempool·BlockExecutor 구현에 맞췄다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >
@@ -179,7 +179,7 @@ export default function MempoolLifecycleViz() {
         data-cometbft-mempool-scene={scenes.active}
         tabIndex={0}
         role="group"
-        aria-label="두 transaction의 local admission부터 commit 뒤 recheck까지 아홉 장면으로 추적"
+        aria-label="거래 두 건을 접수부터 Commit 뒤 재검사까지 아홉 장면으로 추적"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >

@@ -1,14 +1,14 @@
 import type { CodeRef } from "@/components/code/types";
 
 const source = "CometBFT v0.40.0 · commit 0880b4d378f347ab16e54ec677ff50d803f37d62";
-const excerpt = `${source}에서 긴 로그·오류 문구와 주변 분기를 생략한 제어 흐름 발췌입니다.`;
+const excerpt = `${source}에서 긴 로그·오류 문구와 주변 분기를 생략하고 실행 흐름만 발췌했다.`;
 
 export const officialCometBFTMempoolCodeRefs: Record<string, CodeRef> = {
   "checktx-gates": {
     path: "mempool/clist_mempool.go · CheckTx @ 0880b4d3",
     lang: "go",
     highlight: [1, 45],
-    desc: `${excerpt} Local capacity·단건 크기·preCheck·cache 뒤 application CheckTx를 비동기로 보냅니다.`,
+    desc: `${excerpt} node의 용량·한 건의 크기·preCheck·cache를 확인한 뒤 application CheckTx를 비동기로 보낸다.`,
     code: `func (mem *CListMempool) CheckTx(
     tx types.Tx,
     cb func(*abci.ResponseCheckTx),
@@ -53,17 +53,17 @@ export const officialCometBFTMempoolCodeRefs: Record<string, CodeRef> = {
     return nil
 }`,
     annotations: [
-      { lines: [6, 16], color: "sky", note: "Update write lock과 충돌하는 read lock 아래에서 pool count·bytes와 단건 크기를 먼저 봅니다." },
-      { lines: [17, 26], color: "amber", note: "PreCheck와 application connection 상태 뒤 TxKey cache를 선점합니다." },
-      { lines: [27, 34], color: "violet", note: "Duplicate면 application에 다시 보내지 않고 active pool에 있을 때만 sender를 추가합니다." },
-      { lines: [36, 44], color: "emerald", note: "새 transaction은 CheckTxAsync로 보내고 request별 callback이 first-time admission을 이어갑니다." },
+      { lines: [6, 16], color: "sky", note: "Update의 write lock과 함께 잡을 수 없는 read lock을 잡고, pool의 거래 수·bytes와 한 건의 크기를 먼저 본다." },
+      { lines: [17, 26], color: "amber", note: "preCheck와 application 연결 상태를 확인한 뒤 cache에 TxKey를 먼저 올린다." },
+      { lines: [27, 34], color: "violet", note: "중복이면 application에 다시 보내지 않고, active pool에 있을 때만 보낸 쪽(sender)을 추가한다." },
+      { lines: [36, 44], color: "emerald", note: "새 거래는 CheckTxAsync로 보내고, 요청마다 붙인 callback이 첫 접수를 이어 간다." },
     ],
   },
   "callback-admission": {
     path: "mempool/clist_mempool.go · resCbFirstTime/addTx @ 0880b4d3",
     lang: "go",
     highlight: [1, 49],
-    desc: `${excerpt} CheckTx 응답 뒤 postCheck와 두 번째 capacity 관찰을 거쳐 CList에 넣습니다.`,
+    desc: `${excerpt} CheckTx 응답을 받은 뒤 postCheck와 두 번째 용량 확인을 거쳐 CList에 넣는다.`,
     code: `func (mem *CListMempool) resCbFirstTime(
     tx []byte,
     txInfo TxInfo,
@@ -108,18 +108,18 @@ func (mem *CListMempool) addTx(memTx *mempoolTx) {
     mem.txsBytes.Add(int64(len(memTx.tx)))
 }`,
     annotations: [
-      { lines: [7, 13], color: "sky", note: "Application Code와 postCheck가 모두 통과해야 first-time admission을 계속합니다." },
-      { lines: [14, 20], color: "rose", note: "두 번째 isFull은 초과 가능성을 줄이지만 뒤의 addTx와 원자적으로 묶이지 않습니다." },
-      { lines: [21, 32], color: "amber", note: "같은 TxKey가 이미 active pool에 있으면 sender만 합치고 새 element를 만들지 않습니다." },
-      { lines: [33, 36], color: "violet", note: "Invalid transaction을 cache에 남길지는 KeepInvalidTxsInCache가 정합니다." },
-      { lines: [40, 44], color: "emerald", note: "CList, TxKey map과 raw byte counter를 각각 갱신합니다." },
+      { lines: [7, 13], color: "sky", note: "application Code와 postCheck를 모두 통과해야 첫 접수를 계속한다." },
+      { lines: [14, 20], color: "rose", note: "두 번째 isFull은 초과 가능성을 줄이지만 뒤의 addTx와 원자적으로 묶이지 않는다." },
+      { lines: [21, 32], color: "amber", note: "같은 TxKey가 이미 active pool에 있으면 sender만 합치고 새 element를 만들지 않는다." },
+      { lines: [33, 36], color: "violet", note: "invalid 거래를 cache에 남길지는 KeepInvalidTxsInCache가 정한다." },
+      { lines: [40, 44], color: "emerald", note: "CList, TxKey map, raw byte counter를 각각 갱신한다." },
     ],
   },
   "reap-signal": {
     path: "mempool/clist_mempool.go · notifyTxsAvailable/ReapMaxBytesMaxGas @ 0880b4d3",
     lang: "go",
     highlight: [1, 48],
-    desc: `${excerpt} Height당 한 번 후보 존재를 알리고 local list를 encoded bytes와 GasWanted 한도까지 읽습니다.`,
+    desc: `${excerpt} 높이마다 한 번 후보가 있다고 알리고, 내 목록을 encoded bytes와 GasWanted 한도까지 읽는다.`,
     code: `func (mem *CListMempool) notifyTxsAvailable() {
     if mem.Size() == 0 {
         panic("notified txs available but mempool is empty!")
@@ -161,17 +161,17 @@ func (mem *CListMempool) ReapMaxBytesMaxGas(
     return txs
 }`,
     annotations: [
-      { lines: [1, 12], color: "violet", note: "Capacity-1 channel과 CAS 표식으로 height당 한 번만 후보 존재를 알립니다. Transaction 개수는 전달하지 않습니다." },
-      { lines: [17, 22], color: "sky", note: "Reap도 Update와 겹치지 않는 read lock 아래 local CList 순서를 읽습니다." },
-      { lines: [23, 32], color: "amber", note: "Raw transaction 길이가 아니라 block data에 들어갈 protobuf encoded size를 누적합니다." },
-      { lines: [33, 41], color: "emerald", note: "GasWanted를 별도로 누적하고 어느 한도를 넘긴 마지막 transaction은 반환하지 않습니다." },
+      { lines: [1, 12], color: "violet", note: "capacity-1 channel과 CAS(값이 예상과 같을 때만 바꾸는 연산) 표식으로 높이마다 한 번만 후보가 있다고 알린다. 거래 개수는 전달하지 않는다." },
+      { lines: [17, 22], color: "sky", note: "reap도 Update와 겹치지 않도록 read lock을 잡고 내 CList를 순서대로 읽는다." },
+      { lines: [23, 32], color: "amber", note: "거래 원본 길이가 아니라 블록 데이터에 담길 protobuf encoded size를 더해 간다." },
+      { lines: [33, 41], color: "emerald", note: "GasWanted는 따로 더하며, 어느 한도든 넘기게 한 마지막 거래는 반환하지 않는다." },
     ],
   },
   "commit-update": {
     path: "state/execution.go · Commit/asyncUpdateMempool @ 0880b4d3",
     lang: "go",
     highlight: [1, 47],
-    desc: `${excerpt} Pending CheckTx를 비운 뒤 application Commit과 mempool Update가 같은 write-lock 구간에 있도록 합니다.`,
+    desc: `${excerpt} 대기 중인 CheckTx를 비운 뒤, application Commit과 mempool Update가 같은 write lock 구간에 놓이게 한다.`,
     code: `func (blockExec *BlockExecutor) Commit(
     state State,
     block *types.Block,
@@ -218,17 +218,17 @@ func (blockExec *BlockExecutor) asyncUpdateMempool(
     }
 }`,
     annotations: [
-      { lines: [6, 14], color: "sky", note: "Mempool write lock을 잡고 pending CheckTx callback까지 flush해 old-state admission을 끝냅니다." },
-      { lines: [16, 24], color: "emerald", note: "Application Commit 뒤 Update goroutine을 시작하지만 unlock 함수도 함께 넘깁니다." },
-      { lines: [33, 41], color: "amber", note: "Update는 committed tx·TxResults와 새 state의 pre/postCheck를 같은 세대에 적용합니다." },
-      { lines: [42, 45], color: "rose", note: "Legacy 구현은 Update error를 panic으로 올립니다. 자동 복구 보장은 이 함수 밖입니다." },
+      { lines: [6, 14], color: "sky", note: "mempool write lock을 잡고 대기 중인 CheckTx callback까지 비워, 이전 상태 기준의 접수를 끝낸다." },
+      { lines: [16, 24], color: "emerald", note: "application Commit 뒤 Update goroutine을 시작하면서 unlock 함수도 함께 넘긴다." },
+      { lines: [33, 41], color: "amber", note: "Update는 Commit된 거래·TxResults와 새 상태의 pre/postCheck를 같은 세대에 적용한다." },
+      { lines: [42, 45], color: "rose", note: "예전 방식(legacy) 구현은 Update error를 panic으로 올린다. 자동 복구는 이 함수가 보장하는 범위 밖이다." },
     ],
   },
   "update-recheck": {
     path: "mempool/clist_mempool.go · Update/recheckTxs @ 0880b4d3",
     lang: "go",
     highlight: [1, 70],
-    desc: `${excerpt} Committed membership을 제거하고 남은 snapshot을 새 application state에서 다시 검사합니다.`,
+    desc: `${excerpt} Commit된 거래를 목록에서 지우고, 남은 거래를 새 application 상태에서 다시 검사한다.`,
     code: `func (mem *CListMempool) Update(
     height int64,
     txs types.Txs,
@@ -284,10 +284,10 @@ func (mem *CListMempool) recheckTxs() {
     }
 }`,
     annotations: [
-      { lines: [8, 19], color: "sky", note: "Height와 filter를 바꾸고 block에 들어간 tx를 결과에 따라 cache 처리한 뒤 active pool에서는 항상 제거합니다." },
-      { lines: [21, 27], color: "emerald", note: "남은 transaction이 있으면 optional recheck를 끝낸 뒤 새 height의 availability를 다시 알립니다." },
-      { lines: [31, 45], color: "amber", note: "Recheck 시작과 끝 element를 snapshot으로 잡고 각 transaction을 Recheck type으로 보냅니다." },
-      { lines: [47, 53], color: "rose", note: "Timeout이면 대기를 끝내지만 모든 transaction의 새-state validity가 확인됐다는 뜻은 아닙니다." },
+      { lines: [8, 19], color: "sky", note: "높이와 filter를 바꾸고, 블록에 담긴 거래는 실행 결과에 따라 cache를 처리한 뒤 active pool에서는 항상 지운다." },
+      { lines: [21, 27], color: "emerald", note: "남은 거래가 있으면 (설정한 경우) recheck를 끝낸 뒤 새 높이에서 후보가 있다고 다시 알린다." },
+      { lines: [31, 45], color: "amber", note: "recheck의 시작과 끝 element를 잡아 두고 거래마다 Recheck 유형으로 보낸다." },
+      { lines: [47, 53], color: "rose", note: "timeout이면 대기를 끝내지만, 모든 거래가 새 상태에서 valid로 확인됐다는 뜻은 아니다." },
     ],
   },
 };

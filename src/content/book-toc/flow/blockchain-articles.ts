@@ -787,4 +787,22 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "source" },
     ],
   },
+  "cometbft-mempool": {
+    scenes: [
+      { target: "overview" },
+      { target: "checktx" },
+      { target: "clist" },
+      { target: "recheck" },
+    ],
+  },
+  "cometbft-consensus": {
+    scenes: [
+      { target: "overview" },
+      { target: "receive-routine" },
+      { target: "round-state" },
+      { target: "vote-handling" },
+      { target: "timeout" },
+      { target: "byzantine" },
+    ],
+  },
 };

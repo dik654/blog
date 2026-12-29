@@ -26,11 +26,11 @@ const H41 = ["41", "41"] as const;
 const PRECOMMITS = ["precommit", "precommit"] as const;
 
 const SCENES: readonly Scene[] = [
-  { label: "좌표가 같고 BlockID만 다름", summary: "상충", conflict: true, pair: { chain: SAME_CHAIN, height: H41, round: ["1", "1"], type: PRECOMMITS, block: ["B41", "다른 BlockID"] }, verdict: "ErrVoteConflictingVotes → evidence pool", note: "A가 h41/r1/precommit에서 두 BlockID에 모두 서명한 경우입니다. tryAddVote는 두 signed vote를 evidence pool(상충 증거를 모아 두는 곳)로 보내고 기존 VoteSet 항목을 교체하지 않습니다." },
-  { label: "round가 다름", summary: "그것만으로 이중 서명 아님", conflict: false, pair: { chain: SAME_CHAIN, height: H41, round: ["1", "2 (가정)"], type: PRECOMMITS, block: ["B41", "다른 BlockID"] }, verdict: "이것만으로 이중 서명 아님", note: "Validator는 더 높은 round에서 적법한 POL(한 block에 모인 +2/3 prevote)을 보고 lock을 바꿀 수 있습니다." },
-  { label: "type이 다름", summary: "다른 좌표", conflict: false, pair: { chain: SAME_CHAIN, height: H41, round: ["1", "1"], type: ["prevote", "precommit"], block: ["B41", "다른 BlockID"] }, verdict: "좌표가 달라 이것만으로 상충 아님", note: "Duplicate vote의 좌표에는 height뿐 아니라 round와 type도 들어갑니다. 이 조합은 그 규칙을 보이려는 가정입니다." },
-  { label: "ChainID가 다름", summary: "이 chain의 evidence 아님", conflict: false, pair: { chain: ["이 chain", "다른 chain"], height: H41, round: ["1", "1"], type: PRECOMMITS, block: ["B41", "다른 BlockID"] }, verdict: "signature가 유효해도 evidence 아님", note: "Signature가 유효해도 다른 ChainID의 canonical bytes(서명 대상으로 정한 byte 표현)에 대한 서명이면 이 chain의 evidence가 아닙니다." },
-  { label: "발견 뒤의 길", summary: "발견과 처벌은 다른 단계", conflict: false, verdict: "처벌 정책은 application이 정함", note: "slashing(지분 삭감)·jailing(자격 정지)은 application이 정합니다. 탐지 수와 처벌 결과를 같은 metric으로 보면 누락 단계를 알 수 없습니다." },
+  { label: "좌표가 같고 BlockID만 다름", summary: "상충", conflict: true, pair: { chain: SAME_CHAIN, height: H41, round: ["1", "1"], type: PRECOMMITS, block: ["B41", "다른 BlockID"] }, verdict: "ErrVoteConflictingVotes → evidence pool", note: "A가 h41/r1/precommit에서 두 BlockID에 모두 서명한 경우다. tryAddVote는 두 signed vote를 evidence pool(상충 증거를 모아 두는 곳)로 보내고 기존 VoteSet 항목은 바꾸지 않는다." },
+  { label: "round가 다름", summary: "그것만으로 이중 서명 아님", conflict: false, pair: { chain: SAME_CHAIN, height: H41, round: ["1", "2 (가정)"], type: PRECOMMITS, block: ["B41", "다른 BlockID"] }, verdict: "이것만으로 이중 서명 아님", note: "Validator는 더 높은 round에서 적법한 POL(한 block에 모인 +2/3 prevote)을 보면 lock을 바꿀 수 있다." },
+  { label: "type이 다름", summary: "다른 좌표", conflict: false, pair: { chain: SAME_CHAIN, height: H41, round: ["1", "1"], type: ["prevote", "precommit"], block: ["B41", "다른 BlockID"] }, verdict: "좌표가 달라 이것만으로 상충 아님", note: "Duplicate vote의 좌표에는 height뿐 아니라 round와 type도 들어간다. 이 조합은 그 규칙을 보이려고 세운 가정이다." },
+  { label: "ChainID가 다름", summary: "이 chain의 evidence 아님", conflict: false, pair: { chain: ["이 chain", "다른 chain"], height: H41, round: ["1", "1"], type: PRECOMMITS, block: ["B41", "다른 BlockID"] }, verdict: "signature가 유효해도 evidence 아님", note: "Signature가 유효해도 다른 ChainID의 canonical bytes(서명 대상으로 정한 byte 표현)에 서명한 것이면 이 chain의 evidence가 아니다." },
+  { label: "발견 뒤의 길", summary: "발견과 처벌은 다른 단계", conflict: false, verdict: "처벌 정책은 application이 정함", note: "slashing(지분 삭감)·jailing(자격 정지)은 application이 정한다. 탐지 수와 처벌 결과를 같은 metric으로 보면 어느 단계에서 빠졌는지 알 수 없다." },
 ];
 
 const ROWS: readonly { key: keyof Pair; name: string }[] = [
@@ -52,8 +52,8 @@ export default function ConflictVoteViz() {
   return (
     <SceneShell
       eyebrow="A가 서명한 vote 두 장"
-      title="두 서명은 좌표까지 같아야 상충입니다"
-      description="서명 두 장을 칸마다 맞대어 봅니다. 표시한 줄이 두 서명에서 다른 칸입니다."
+      title="좌표까지 같아야 상충하는 두 서명"
+      description="서명 두 장을 칸마다 맞대어 본다. 표시한 줄이 두 서명에서 서로 다른 칸이다."
       ariaLabel="두 vote의 좌표 비교로 상충 여부를 판정하고 evidence가 application까지 가는 경로"
       scenes={SCENES}
       render={(active) => {
