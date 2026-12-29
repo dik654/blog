@@ -12,22 +12,22 @@ const SCENES = [
   {
     label: "일반 StateByRoot",
     summary: "cache hit → Copy() 사본",
-    note: "Cache entry가 가리키는 object는 그대로 두고, Copy()로 만든 사본을 caller에게 줍니다. Caller가 사본을 바꿔도 cache의 object와는 분리되어 있습니다.",
+    note: "Cache entry가 가리키는 object는 그대로 두고 Copy()로 만든 사본을 caller에게 준다. Caller가 사본을 바꿔도 cache의 object에는 닿지 않는다.",
   },
   {
     label: "NoCopy",
     summary: "같은 object · read-only",
-    note: "StateByRootNoCopy는 사본을 만들지 않고 cache에 있는 바로 그 object를 ReadOnlyBeaconState로 건넵니다. 복사 비용은 피하지만, 같은 object를 cache와 나눠 쓰므로 caller는 바꾸면 안 됩니다.",
+    note: "StateByRootNoCopy는 사본 없이 cache에 있는 바로 그 object를 ReadOnlyBeaconState로 건넨다. 복사 비용은 아끼지만 cache와 같은 object를 나눠 쓰므로 caller는 바꾸면 안 된다.",
   },
   {
     label: "Lock의 범위",
     summary: "lookup 동안만 map 보호",
-    note: "Lock은 map에서 entry를 찾는 동안만 걸립니다. 반환된 뒤 공유 object를 임의로 바꾸는 행위까지 lock이 막아 주지는 않습니다.",
+    note: "Lock은 map에서 entry를 찾는 동안에만 걸린다. 반환한 뒤에 공유 object를 함부로 바꾸는 일까지 lock이 막아 주지는 않는다.",
   },
   {
     label: "초기 동기화 예외",
     summary: "복사 없이 mutation",
-    note: "StateByRootInitialSync는 선형 block batch를 전제로 cached pre-state를 복사하지 않고 바꿀 수 있습니다. 함수는 parent root entry를 나중에 hot cache에서 지우며, source는 block tree가 적용되는 일반 경로에서 쓰지 말라고 경고합니다.",
+    note: "StateByRootInitialSync는 선형 block batch를 전제로 cache의 pre-state를 복사 없이 바꿀 수 있다. 함수는 parent root entry를 나중에 hot cache에서 지우며, source는 block tree를 다루는 일반 경로에서 쓰지 말라고 경고한다.",
   },
 ] as const;
 
@@ -61,8 +61,8 @@ export default function StateOwnershipViz() {
   return (
     <SceneShell
       eyebrow="반환 object의 소유권"
-      title="Cache hit라도 사본을 받는지, 같은 object를 빌리는지가 다릅니다"
-      description="왼쪽은 hot cache의 entry, 가운데는 메모리의 BeaconState object, 오른쪽은 state를 요청한 caller입니다. 화살표는 '이 object를 가리킨다'는 뜻입니다."
+      title="Cache hit라도 사본을 받는 때와 같은 object를 빌리는 때가 있다"
+      description="왼쪽은 hot cache의 entry, 가운데는 메모리의 BeaconState object, 오른쪽은 state를 요청한 caller다. 화살표는 '이 object를 가리킨다'는 뜻이다."
       ariaLabel="일반 StateByRoot, NoCopy, lock 범위, 초기 동기화 예외에서 cache와 caller가 가리키는 object"
       scenes={SCENES}
       render={(active) => {

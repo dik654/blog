@@ -95872,38 +95872,38 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-state-cache": {
     entryLevel: true,
     entryNote:
-      "Block root 0x105…의 post-state가 cache와 DB에 없다는 한 요청에서 시작합니다. Cache·StateSummary·ancestor replay를 미리 안다고 가정하지 않습니다.",
+      "Block root 0x105…의 post-state가 cache와 DB에 없다는 요청 하나에서 시작한다. Cache·StateSummary·ancestor replay를 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Prysm은 block root로 recent state를 찾고, 직접 저장 state가 없으면 같은 branch의 이전 저장 state와 ancestry block으로 target post-state를 다시 만듭니다. 일반 cache hit는 Copy하고, replay는 이미 검증·저장된 block을 전제로 일부 검증을 반복하지 않습니다.",
+      "Prysm은 block root로 최근 state를 찾고, 직접 저장한 state가 없으면 같은 branch의 이전 저장 state와 ancestry block으로 target post-state를 다시 만든다. 일반 cache hit는 Copy하고, replay는 이미 검증·저장된 block을 전제로 일부 검증을 되풀이하지 않는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "prysm-state-identity-key",
-        role: "Block root가 어떤 post-state를 요청하는지 고정합니다.",
+        role: "Block root가 어떤 post-state를 요청하는지 정한다.",
       },
       {
         id: "prysm-hot-state-copy-boundary",
-        role: "일반 Copy 반환과 read-only NoCopy 공유를 구분합니다.",
+        role: "일반 Copy 반환과 read-only NoCopy 공유를 구분한다.",
       },
       {
         id: "prysm-state-summary-anchor",
-        role: "Target summary와 별도 ancestor 탐색의 책임을 나눕니다.",
+        role: "Target summary와 별도 ancestor 탐색이 맡는 일을 나눈다.",
       },
       {
         id: "prysm-state-replay-plan",
-        role: "같은 branch의 block을 과거→현재 순서로 replay합니다.",
+        role: "같은 branch의 block을 과거→현재 순서로 replay한다.",
       },
       {
         id: "prysm-state-replay-cost",
-        role: "Slot transition과 block transition 횟수를 따로 셉니다.",
+        role: "Slot transition과 block transition 횟수를 따로 센다.",
       },
       {
         id: "prysm-state-save-order",
-        role: "Epoch cache·summary DB·hot cache의 갱신 순서를 보여줍니다.",
+        role: "Epoch cache·summary DB·hot cache를 갱신하는 순서를 보여 준다.",
       },
       {
         id: "prysm-state-replay-trust",
-        role: "Stored·verified block을 전제로 생략하는 검증을 밝힙니다.",
+        role: "Stored·verified block을 전제로 건너뛰는 검증을 밝힌다.",
       },
     ],
     conceptExplanations: [
@@ -95911,103 +95911,103 @@ export const ARTICLE_LEARNING: Readonly<
         id: "prysm-state-identity-key",
         sectionId: "overview",
         intuition:
-          "StateByRoot의 입력은 state root나 slot이 아니라 target block root입니다.",
+          "StateByRoot의 입력은 state root나 slot이 아니라 target block root다.",
         workedExample:
-          "Block root 0x105…를 요청하면 그 block을 적용한 post-state를 찾습니다.",
+          "Block root 0x105…를 요청하면 그 block을 적용한 post-state를 찾는다.",
         boundary:
-          "Cache hit는 해당 block이 canonical head나 finalized라는 뜻이 아닙니다.",
+          "Cache hit는 해당 block이 canonical head이거나 finalized라는 뜻이 아니다.",
       },
       {
         id: "prysm-hot-state-copy-boundary",
         sectionId: "copy-boundary",
         intuition:
-          "일반 cache get은 Copy를 반환하지만 NoCopy는 같은 cached object를 read-only로 공유합니다.",
+          "일반 cache get은 Copy를 반환하지만 NoCopy는 같은 cached object를 read-only로 공유한다.",
         workedExample:
-          "일반 StateByRoot caller가 받은 state를 바꿔도 cached state와 분리되지만 NoCopy caller는 mutation하면 안 됩니다.",
+          "일반 StateByRoot caller는 받은 state를 바꿔도 cached state와 분리되지만 NoCopy caller는 mutation하면 안 된다.",
         boundary:
-          "Lookup lock은 반환 뒤 underlying object의 오용을 막지 않습니다.",
+          "Lookup lock은 반환한 뒤에 underlying object를 잘못 쓰는 일까지 막지 않는다.",
       },
       {
         id: "prysm-state-summary-anchor",
         sectionId: "summary",
         intuition:
-          "Summary는 target slot·root만 주며 시작 state와 block path는 별도 탐색으로 구합니다.",
+          "Summary는 target slot·root만 주며 시작 state와 block path는 따로 탐색해 구한다.",
         workedExample:
-          "Summary가 slot 105를 알려준 뒤 latestAncestor가 parent 102를 거쳐 DB state 100을 찾습니다.",
+          "Summary가 slot 105를 알려 준 뒤 latestAncestor가 parent 102를 거쳐 DB state 100을 찾는다.",
         boundary:
-          "Summary 자체는 full state, anchor pointer나 replay plan이 아닙니다.",
+          "Summary 자체는 full state도, anchor pointer나 replay plan도 아니다.",
       },
       {
         id: "prysm-state-replay-plan",
         sectionId: "ancestry-order",
         intuition:
-          "Descendant에서 parent로 모은 block 배열을 뒤집어 과거→현재 protocol 순서로 적용합니다.",
+          "Descendant에서 parent로 모은 block 배열을 뒤집어 과거→현재 protocol 순서로 적용한다.",
         workedExample:
-          "수집 105→102를 reverse해 replay 입력 [102, 105]를 만듭니다.",
+          "수집 순서 105→102를 reverse해 replay 입력 [102, 105]를 만든다.",
         boundary:
-          "다른 branch의 같은 slot block으로 누락 parent를 대체하지 않습니다.",
+          "다른 branch의 같은 slot block으로 빠진 parent를 대신하지 않는다.",
       },
       {
         id: "prysm-state-replay-cost",
         sectionId: "replay",
         intuition:
-          "Replay work를 per-slot transition과 stored-block transition으로 나눠 셉니다.",
+          "Replay 작업을 per-slot transition과 stored-block transition으로 나눠 센다.",
         workedExample:
-          "State 100에서 block 102·105까지 slot step 5회와 block transition 2회를 실행합니다.",
-        boundary: "이 횟수는 실제 latency·I/O·memory 측정값이 아닙니다.",
+          "State 100에서 block 102·105까지 slot step 5회와 block transition 2회를 실행한다.",
+        boundary: "이 횟수는 실제 latency·I/O·memory 측정값이 아니다.",
       },
       {
         id: "prysm-state-save-order",
         sectionId: "save",
         intuition:
-          "Epoch-start state는 epoch FIFO에 먼저, summary는 DB에 다음, hot state는 마지막에 들어갑니다.",
+          "Epoch 시작 state는 epoch FIFO에 먼저, summary는 DB에 그다음, hot state는 마지막에 들어간다.",
         workedExample:
-          "Summary 저장이 실패하면 hot put 전 반환하지만 이미 채운 epoch cache는 process에 남을 수 있습니다.",
+          "Summary 저장이 실패하면 hot put 전에 반환하지만 이미 채운 epoch cache는 process에 남을 수 있다.",
         boundary:
-          "Source 순서만으로 실제 장애 빈도나 cache corruption을 측정했다고 말하지 않습니다.",
+          "Source의 순서만 보고 실제 장애 빈도나 cache corruption을 측정했다고 말하지 않는다.",
       },
       {
         id: "prysm-state-replay-trust",
         sectionId: "trust",
         intuition:
-          "State generation은 stored·verified block을 전제로 signature와 post-state root 비교를 반복하지 않습니다.",
+          "State generation은 stored·verified block을 전제로 signature 검증과 post-state root 비교를 되풀이하지 않는다.",
         workedExample:
-          "ProcessBlockForStateRoot는 block operations를 적용하지만 계산한 state root와 block.state_root를 비교하지 않습니다.",
+          "ProcessBlockForStateRoot는 block operations를 적용하지만 계산한 state root와 block.state_root를 비교하지 않는다.",
         boundary:
-          "미검증 network block을 이 경로에 넣어 validator처럼 사용하면 안 됩니다.",
+          "미검증 network block을 이 경로에 넣어 validator처럼 쓰면 안 된다.",
       },
     ],
     conceptStages: [
       {
         label: "01 lookup",
-        relation: "Block root로 cache와 DB를 차례로 찾습니다.",
+        relation: "Block root로 cache와 DB를 차례로 찾는다.",
         concepts: ["prysm-state-identity-key"],
       },
       {
         label: "02 own",
-        relation: "Copied state와 read-only shared state를 구분합니다.",
+        relation: "Copy한 state와 read-only 공유 state를 구분한다.",
         concepts: ["prysm-hot-state-copy-boundary"],
       },
       {
         label: "03 locate",
-        relation: "Target summary와 ancestor state를 따로 구합니다.",
+        relation: "Target summary와 ancestor state를 따로 구한다.",
         concepts: ["prysm-state-summary-anchor"],
       },
       {
         label: "04 replay",
-        relation: "Block 순서를 뒤집고 slot·block transition을 적용합니다.",
+        relation: "Block 순서를 뒤집고 slot·block transition을 적용한다.",
         concepts: ["prysm-state-replay-plan", "prysm-state-replay-cost"],
       },
       {
         label: "05 trust",
-        relation: "저장 순서와 생략한 검증의 경계를 확인합니다.",
+        relation: "저장 순서를 확인하고 건너뛰는 검증의 범위를 살핀다.",
         concepts: ["prysm-state-save-order", "prysm-state-replay-trust"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "StateByRoot의 입력 root와 반환 state의 관계를 설명하세요.",
+        question: "StateByRoot에 넣는 root와 돌아오는 state는 어떤 관계일까?",
         answerChecklist: [
           "block root",
           "post-state",
@@ -96021,7 +96021,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "일반 cache hit와 NoCopy hit의 소유권 차이를 설명하세요.",
+        question: "일반 cache hit와 NoCopy hit는 소유권이 어떻게 다를까?",
         answerChecklist: [
           "Copy",
           "shared object",
@@ -96036,7 +96036,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Target 105, parent 102, 저장 state 100에서 summary와 ancestor 탐색의 출력을 나누세요.",
+          "Target 105, parent 102, 저장 state 100일 때 summary와 ancestor 탐색은 각각 무엇을 내놓을까?",
         answerChecklist: [
           "summary slot 105",
           "summary block root",
@@ -96051,7 +96051,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Descendant에서 수집한 105→102가 replay 입력 102→105가 되는 코드를 설명하세요.",
+          "Descendant에서 모은 105→102는 어떤 코드 때문에 replay 입력 102→105가 될까?",
         answerChecklist: [
           "AncestryQuery",
           "parent root",
@@ -96066,7 +96066,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "State 100에서 block 102·105까지 slot step과 block transition 수를 계산하세요.",
+          "State 100에서 block 102·105까지 slot step과 block transition은 각각 몇 번일까?",
         answerChecklist: [
           "2 slot steps",
           "block 102",
@@ -96082,7 +96082,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Epoch-start SaveState에서 summary 저장이 실패할 때 어느 cache가 이미 바뀔 수 있습니까?",
+          "Epoch 시작 slot의 SaveState에서 summary 저장이 실패하면 어느 cache가 이미 바뀌었을 수 있을까?",
         answerChecklist: [
           "epoch FIFO first",
           "copied state",
@@ -96097,7 +96097,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "StateByRootInitialSync가 일반 NoCopy 조회보다 더 위험한 mutable 예외인 이유를 설명하세요.",
+          "StateByRootInitialSync가 일반 NoCopy 조회보다 더 위험한 mutable 예외인 이유는 무엇일까?",
         answerChecklist: [
           "linear batch precondition",
           "mutable BeaconState",
@@ -96112,7 +96112,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "replay.go 주석과 blocksAncestryQuery 구현의 block 순서가 다를 때 어느 근거로 실제 순서를 판정합니까?",
+          "replay.go 주석과 blocksAncestryQuery 구현의 block 순서가 다르면 어느 근거로 실제 순서를 판단할까?",
         answerChecklist: [
           "caller",
           "AncestryQuery",
@@ -96128,7 +96128,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stored block의 state_root만 잘못된 경우 replay path가 무엇을 검출하고 검출하지 않는지 설명하세요.",
+          "Stored block의 state_root만 잘못됐다면 replay 경로는 무엇을 검출하고 무엇을 검출하지 못할까?",
         answerChecklist: [
           "stored verified precondition",
           "slot transition",
@@ -96143,7 +96143,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Checkpoint-sync coverage hole과 missing parent block의 실패 경로를 비교하세요.",
+          "Checkpoint sync의 coverage 구멍과 parent block 누락은 실패 경로가 어떻게 다를까?",
         answerChecklist: [
           "ErrNoDataForSlot",
           "missing block error",
@@ -96169,7 +96169,7 @@ export const ARTICLE_LEARNING: Readonly<
         assumptions: "Prysm v7.3.1 commit 96d418cd와 해당 DB schema 고정",
         evidenceScope: "선택 release의 state generation 구현",
         notClaim:
-          "Moving develop, 다른 client, 실제 latency·장애 빈도를 증명하지 않음",
+          "Moving develop, 다른 client, 실제 latency·장애 빈도는 증명하지 않음",
         sectionId: "paper-prysm-stategen-source",
       },
       {
@@ -96189,34 +96189,34 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-beacon-api": {
     entryLevel: true,
     entryNote:
-      "GET /eth/v1/beacon/states/head/root 한 요청이 route에서 JSON 응답이 되는 과정을 따라갑니다. gRPC·validator duty·SSE를 미리 안다고 가정하지 않습니다.",
+      "GET /eth/v1/beacon/states/head/root 요청 하나가 route에서 JSON 응답이 되기까지를 따라간다. gRPC·validator duty·SSE를 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Prysm v7.3.1의 GetStateRoot REST handler는 symbolic state ID를 state root·BeaconState·optimistic mode로 각각 해석하고, state에서 block root를 만들어 finality를 확인한 뒤 서로 다른 의미의 세 field를 JSON으로 조합합니다.",
+      "Prysm v7.3.1의 GetStateRoot REST handler는 이름으로 적은 state ID를 state root·BeaconState·optimistic mode로 각각 풀고, state에서 block root를 만들어 finality를 확인한 뒤 뜻이 다른 세 field를 JSON 하나로 묶는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "prysm-beacon-api-rest-registration",
-        role: "REST ServeMux와 별도 gRPC registration을 구분합니다.",
+        role: "REST ServeMux 등록과 따로 있는 gRPC 등록을 구분한다.",
       },
       {
         id: "beacon-api-state-id-resolution",
-        role: "Symbolic·checkpoint·slot·root state ID를 실제 lookup으로 바꿉니다.",
+        role: "이름·checkpoint·slot·root로 적은 state ID를 실제 lookup으로 바꾼다.",
       },
       {
         id: "beacon-api-state-root-identity",
-        role: "data.root가 BeaconState HashTreeRoot임을 block root와 구분합니다.",
+        role: "data.root가 BeaconState HashTreeRoot라는 것을 block root와 구분해 안다.",
       },
       {
         id: "beacon-api-metadata-root-boundary",
-        role: "Optimistic은 state ID, finalized는 state-derived block root로 판정합니다.",
+        role: "optimistic은 state ID로, finalized는 state에서 만든 block root로 판정한다.",
       },
       {
         id: "beacon-api-head-multi-read-consistency",
-        role: "한 요청에서 symbolic head를 여러 번 해석하는 일관성 경계를 찾습니다.",
+        role: "요청 하나가 head라는 이름을 여러 번 푸는 자리에서 값이 어긋날 수 있는 경계를 찾는다.",
       },
       {
         id: "beacon-api-error-status-contract",
-        role: "State lookup 실패를 400·404·500으로 매핑합니다.",
+        role: "state lookup 실패를 400·404·500으로 나눈다.",
       },
     ],
     conceptExplanations: [
@@ -96224,19 +96224,19 @@ export const ARTICLE_LEARNING: Readonly<
         id: "prysm-beacon-api-rest-registration",
         sectionId: "route",
         intuition:
-          "같은 process의 REST와 gRPC라도 요청이 지나는 router와 handler registration은 별도입니다.",
+          "REST와 gRPC가 같은 process에 있어도 요청이 지나는 router와 handler 등록은 따로다.",
         workedExample:
-          "GET /eth/v1/beacon/states/{state_id}/root는 Router.HandleFunc에 등록되고 gRPC BeaconChain service는 grpc.Server에 별도로 등록됩니다.",
+          "GET /eth/v1/beacon/states/{state_id}/root는 Router.HandleFunc에 등록하고, gRPC BeaconChain service는 grpc.Server에 따로 등록한다.",
         boundary:
-          "같은 service process나 비슷한 기능 이름을 REST→gRPC gateway 경로의 근거로 사용하지 않습니다.",
+          "같은 service process라거나 기능 이름이 비슷하다는 것을 REST→gRPC gateway 경로의 근거로 삼지 않는다.",
       },
       {
         id: "beacon-api-state-id-resolution",
         sectionId: "state-id",
         intuition:
-          "state_id 문자열은 symbolic view, checkpoint, slot 또는 state root 중 하나를 선택하는 tagged lookup key입니다.",
+          "state_id 문자열은 지금 보는 대상의 이름, checkpoint, slot, state root 가운데 하나를 고르는 lookup key다.",
         workedExample:
-          "head의 StateRoot는 HeadBlock을 읽지만 State는 HeadState를 읽습니다.",
+          "head의 StateRoot는 HeadBlock을 읽지만 State는 HeadState를 읽는다.",
         boundary:
           "head는 요청 동안 고정된 root가 아니며 slot은 canonical block root와 같은 identity가 아닙니다.",
       },
@@ -96244,65 +96244,65 @@ export const ARTICLE_LEARNING: Readonly<
         id: "beacon-api-state-root-identity",
         sectionId: "root",
         intuition:
-          "응답 data.root는 block의 post-state field이자 BeaconState SSZ HashTreeRoot입니다.",
-        workedExample: "HeadBlock A의 state_root Sₐ가 JSON data.root가 됩니다.",
-        boundary: "Sₐ를 block root Bₐ나 slot 105와 바꾸어 부르지 않습니다.",
+          "응답의 data.root는 block에 적힌 post-state 값이자 BeaconState의 SSZ HashTreeRoot다.",
+        workedExample: "HeadBlock A의 state_root Sₐ가 JSON의 data.root가 된다.",
+        boundary: "Sₐ를 block root Bₐ나 slot 105와 바꿔 부르지 않는다.",
       },
       {
         id: "beacon-api-metadata-root-boundary",
         sectionId: "metadata",
         intuition:
-          "Response의 boolean 두 개는 같은 root 하나를 검사하지 않습니다.",
+          "응답의 boolean 두 개는 같은 root 하나를 검사하지 않는다.",
         workedExample:
-          "IsOptimistic(head)는 현재 optimistic mode를 묻고 IsFinalized는 HeadState의 latest block header로 계산한 Bₐ를 묻습니다.",
+          "IsOptimistic(head)는 지금 optimistic mode를 묻고, IsFinalized는 HeadState의 latest block header로 계산한 Bₐ를 묻는다.",
         boundary:
-          "finalized=true를 state root 자체의 finality lookup 결과라고 설명하지 않습니다.",
+          "finalized=true를 state root 자체의 finality를 찾은 결과라고 설명하지 않는다.",
       },
       {
         id: "beacon-api-head-multi-read-consistency",
         sectionId: "consistency",
         intuition:
-          "Symbolic head를 여러 독립 호출에서 해석하면 그 사이 reorg가 일어날 수 있는지 검증해야 합니다.",
+          "head라는 이름을 서로 떨어진 호출에서 여러 번 푼다면, 그 사이에 reorg가 일어날 수 있는지 검증해야 한다.",
         workedExample:
-          "StateRoot(head)가 A→Sₐ를 읽은 뒤 reorg하고 State(head)가 B를 읽으면 response가 Sₐ와 B-derived metadata를 조합할 가능성을 test fixture로 확인합니다.",
+          "StateRoot(head)가 A에서 Sₐ를 읽은 뒤 reorg가 나고 State(head)가 B를 읽으면 응답에 Sₐ와 B에서 만든 metadata가 섞일 수 있는지 test fixture로 확인한다.",
         boundary:
-          "분리된 호출은 source fact이지만 혼합 응답 발생과 빈도는 아직 측정하지 않았습니다.",
+          "호출이 나뉘어 있다는 것은 source에서 확인한 사실이지만, 섞인 응답이 실제로 나오는지와 빈도는 아직 재지 않았다.",
       },
       {
         id: "beacon-api-error-status-contract",
         sectionId: "failure",
         intuition:
-          "조회 실패의 원인을 client input, missing data와 internal failure로 나눠 HTTP status를 정합니다.",
+          "조회 실패의 원인을 client 입력, 자료 없음, 내부 실패로 나눠 HTTP status를 정한다.",
         workedExample:
-          "잘못된 state ID는 400, 찾지 못한 state와 coverage hole은 404, 그 밖의 lookup·hash 실패는 500입니다.",
+          "잘못된 state ID는 400, 찾지 못한 state와 coverage가 빈 구간은 404, 그 밖의 lookup·hash 실패는 500이다.",
         boundary:
-          "HTTP status만으로 어느 head snapshot을 읽었는지 복원할 수는 없습니다.",
+          "HTTP status만으로는 어느 시점의 head를 읽었는지 되짚을 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 route",
-        relation: "HTTP GET을 direct REST handler에 연결합니다.",
+        relation: "HTTP GET을 바로 REST handler에 연결한다.",
         concepts: ["prysm-beacon-api-rest-registration"],
       },
       {
         label: "02 identify",
-        relation: "state_id=head를 root·state lookup으로 각각 해석합니다.",
+        relation: "state_id=head를 root lookup과 state lookup으로 각각 푼다.",
         concepts: ["beacon-api-state-id-resolution"],
       },
       {
         label: "03 root",
-        relation: "HeadBlock에서 response state root를 읽습니다.",
+        relation: "HeadBlock에서 응답에 쓸 state root를 읽는다.",
         concepts: ["beacon-api-state-root-identity"],
       },
       {
         label: "04 metadata",
-        relation: "State와 block root로 두 status를 계산합니다.",
+        relation: "state와 block root로 두 boolean을 계산한다.",
         concepts: ["beacon-api-metadata-root-boundary"],
       },
       {
         label: "05 boundary",
-        relation: "다중 head read와 오류 mapping의 경계를 확인합니다.",
+        relation: "head를 여러 번 읽는 자리와 오류 mapping의 경계를 확인한다.",
         concepts: [
           "beacon-api-head-multi-read-consistency",
           "beacon-api-error-status-contract",
@@ -96313,7 +96313,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GetStateRoot REST 요청과 gRPC service가 각각 어디에 등록되는지 설명하세요.",
+          "GetStateRoot REST 요청과 gRPC service는 각각 어디에 등록되는지 설명해 보자.",
         answerChecklist: [
           "Router.HandleFunc",
           "method and template",
@@ -96328,7 +96328,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "head·finalized·slot·state root가 Stater에서 어떤 종류의 lookup을 선택하는지 구분하세요.",
+          "head·finalized·slot·state root가 Stater에서 각각 어떤 종류의 lookup을 고르는지 구분해 보자.",
         answerChecklist: [
           "symbolic head",
           "checkpoint",
@@ -96343,7 +96343,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GET /states/head/root의 data.root가 어디서 오는지 A·Sₐ 표기로 추적하세요.",
+          "GET /states/head/root의 data.root가 어디서 오는지 A·Sₐ 표기로 따라가 보자.",
         answerChecklist: [
           "state_id head",
           "StateRoot",
@@ -96359,7 +96359,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Root endpoint인데 BeaconState object를 다시 읽는 이유를 설명하세요.",
+          "root만 묻는 endpoint인데 BeaconState object를 다시 읽는 이유는 무엇일까?",
         answerChecklist: [
           "State(head)",
           "HeadState",
@@ -96374,7 +96374,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "execution_optimistic과 finalized가 각각 어떤 입력을 판정하는지 구분하세요.",
+          "execution_optimistic과 finalized는 각각 어떤 입력을 판정하는지 구분해 보자.",
         answerChecklist: [
           "state ID",
           "current optimistic mode",
@@ -96390,7 +96390,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "State ID parse·missing state·internal hash 실패를 HTTP status에 매핑하세요.",
+          "state ID parse 실패, state 없음, 내부 hash 실패는 각각 어느 HTTP status가 될까?",
         answerChecklist: [
           "parse 400",
           "missing root 404",
@@ -96405,7 +96405,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "StateRoot(head) 뒤 A→B reorg를 일으키는 deterministic test를 설계하세요.",
+          "StateRoot(head) 뒤에 A→B reorg를 일으키는 deterministic test를 설계해 보자.",
         answerChecklist: [
           "fixed Prysm SHA",
           "hook after first read",
@@ -96423,7 +96423,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "StateRoot·State·IsOptimistic 호출을 한 snapshot으로 묶는 변경안을 만들 때 authority와 회귀 test를 설명하세요.",
+          "StateRoot·State·IsOptimistic 호출을 snapshot 하나로 묶는 변경안을 만든다면 authority와 회귀 test를 어떻게 설명할까?",
         answerChecklist: [
           "resolved identity",
           "single read view",
@@ -96443,7 +96443,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "data.root=Sₐ와 finalized=true가 동시에 의미하는 사실과 의미하지 않는 사실을 설명하세요.",
+          "data.root=Sₐ와 finalized=true가 함께 나왔을 때 알 수 있는 사실과 알 수 없는 사실을 설명해 보자.",
         answerChecklist: [
           "Sₐ state root",
           "state-derived Bₐ",
@@ -96462,7 +96462,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "OpenAPI v4.0.0과 Prysm v7.3.1 source를 나눠 각각 무엇의 근거로 쓸 수 있는지 설명하세요.",
+          "OpenAPI v4.0.0과 Prysm v7.3.1 source를 나눠, 각각 무엇의 근거로 쓸 수 있는지 설명해 보자.",
         answerChecklist: [
           "wire field contract",
           "JSON media",
@@ -96485,22 +96485,22 @@ export const ARTICLE_LEARNING: Readonly<
         title: "OffchainLabs Prysm v7.3.1 @ 96d418cd — RPC source",
         href: "https://github.com/OffchainLabs/prysm/tree/96d418cd964b083e37519a9df274030a1beac7db/beacon-chain/rpc",
         problem:
-          "Beacon REST route가 state root·state·metadata를 조합하는 실제 호출 경로 확인",
+          "Beacon REST route가 state root·state·metadata를 모으는 실제 호출 경로 확인",
         contribution:
-          "고정 release의 registration, middleware, handler, Stater와 error mapping source 제공",
+          "고정한 release의 등록, middleware, handler, Stater, error mapping source 제공",
         assumptions: "Prysm v7.3.1 commit·build config·node view 고정",
-        evidenceScope: "선택 source snapshot의 RPC behavior",
+        evidenceScope: "고른 source snapshot의 RPC 동작",
         notClaim:
-          "Moving develop, 다른 client, reorg 혼합 응답 발생률을 증명하지 않음",
+          "계속 바뀌는 develop, 다른 client, reorg로 섞인 응답의 발생률은 증명하지 않음",
         sectionId: "paper-prysm-rpc-source",
       },
       {
         title: "Ethereum Beacon APIs v4.0.0 @ 88fc9402 — GetStateRoot",
         href: "https://github.com/ethereum/beacon-APIs/tree/88fc9402c6a1821b6e9ae4e3b8ae0a22f1141203",
         problem:
-          "독립 client가 state ID·JSON field·HTTP status를 같은 wire contract로 해석",
+          "서로 따로 만든 client가 state ID·JSON field·HTTP status를 같은 wire contract로 읽음",
         contribution:
-          "GetStateRoot response와 StateId parameter의 versioned OpenAPI schema 제공",
+          "GetStateRoot 응답과 StateId parameter의 판이 정해진 OpenAPI schema 제공",
         assumptions: "Beacon APIs v4.0.0 commit과 endpoint path 고정",
         evidenceScope: "Beacon REST wire semantics",
         notClaim: "Prysm 내부 snapshot·lookup 순서·성능을 규정하지 않음",
@@ -96511,38 +96511,38 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-engine-api": {
     entryLevel: true,
     entryNote:
-      "Consensus client와 execution client가 서로 다른 판단을 소유한다는 데서 시작합니다. JSON-RPC·JWT·fork version을 미리 안다고 가정하지 않습니다.",
+      "Consensus client와 execution client가 서로 다른 판단을 맡는다는 데서 시작한다. JSON-RPC·JWT·fork version을 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Engine API는 payload 검증, execution fork-choice pointer 갱신과 payload build를 versioned method·typed status·stable receipt로 조정하되 transport 성공과 consensus/execution validity를 합치지 않습니다.",
+      "Engine API는 payload 검증, execution fork-choice pointer 갱신과 payload build를 versioned method·typed status·stable receipt로 조정하되 transport 성공과 consensus/execution validity를 합치지 않는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "engine-api-versioned-method-contract",
-        role: "Active fork와 capability로 method version을 고릅니다.",
+        role: "Active fork와 capability를 보고 method version을 고른다.",
       },
       {
         id: "engine-payload-status-lattice",
-        role: "확정·미완료 payload 판정을 boolean과 분리합니다.",
+        role: "확정된 payload 판정과 미완료 판정은 boolean 하나로 합치지 않는다.",
       },
       {
         id: "engine-latest-valid-hash-recovery",
-        role: "Invalid branch의 마지막 valid ancestor를 복구 지점으로 씁니다.",
+        role: "Invalid branch에서는 마지막 valid ancestor를 복구 지점으로 쓴다.",
       },
       {
         id: "engine-forkchoice-state-atomicity",
-        role: "Head·safe·finalized pointer의 ancestry와 atomic update를 보존합니다.",
+        role: "Head·safe·finalized pointer의 ancestry와 atomic update를 보존한다.",
       },
       {
         id: "engine-payload-build-id-lifecycle",
-        role: "Attributes에서 getPayload까지 opaque build handle을 추적합니다.",
+        role: "Attributes에서 getPayload까지 opaque build handle을 추적한다.",
       },
       {
         id: "engine-auth-transport-boundary",
-        role: "JWT caller 인증과 confidentiality·payload validity를 구분합니다.",
+        role: "JWT의 caller 인증은 confidentiality나 payload validity와 다르다.",
       },
       {
         id: "prysm-engine-api-release-gate",
-        role: "Method/status/pointer/build/auth parity 뒤 성능을 비교합니다.",
+        role: "Method/status/pointer/build/auth가 같은지 확인한 뒤 성능을 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -96550,77 +96550,77 @@ export const ARTICLE_LEARNING: Readonly<
         id: "engine-api-versioned-method-contract",
         sectionId: "overview",
         intuition:
-          "API 전체에 하나의 버전을 붙이는 대신 바뀐 method나 structure에만 Vn suffix를 붙이는 계약입니다.",
+          "API 전체에 버전 하나를 붙이는 대신, 바뀐 method나 structure에만 Vn suffix를 붙이는 계약이다.",
         workedExample:
-          "Prague newPayloadV4는 payload 외에 blob hashes, parent beacon root, ordered execution requests를 받아 V3 입력과 구분됩니다.",
+          "Prague newPayloadV4는 payload 외에 blob hashes, parent beacon root, ordered execution requests를 받는다는 점에서 V3 입력과 다르다.",
         boundary:
-          "Method suffix 숫자가 서로 같다고 parameter와 fork support가 자동으로 호환되는 것은 아닙니다.",
+          "Method suffix 숫자가 서로 같다고 parameter와 fork support가 자동으로 호환되는 것은 아니다.",
       },
       {
         id: "engine-payload-status-lattice",
         sectionId: "status",
         intuition:
-          "Payload를 valid/false 하나로 줄이지 않고 검증 완료, invalid, data 부족, 보류 상태로 나눕니다.",
+          "Payload를 valid/false 하나로 줄이지 않고 검증 완료, invalid, data 부족, 보류 상태로 나눈다.",
         workedExample:
-          "같은 payload가 ancestor data 부족으로 SYNCING이었다가 data를 받은 뒤 VALID 또는 INVALID로 확정될 수 있습니다.",
+          "같은 payload가 ancestor data가 모자라 SYNCING이었다가 data를 받은 뒤 VALID 또는 INVALID로 확정될 수 있다.",
         boundary:
-          "SYNCING·ACCEPTED를 VALID처럼 canonical/finalized 처리하면 안 됩니다.",
+          "SYNCING·ACCEPTED를 VALID처럼 canonical/finalized 처리하면 안 된다.",
       },
       {
         id: "engine-latest-valid-hash-recovery",
         sectionId: "status",
         intuition:
-          "Branch 끝이 invalid이면 어디까지 검증됐는지 알려 주는 ancestor hash를 rollback 기준으로 씁니다.",
+          "Branch 끝이 invalid이면, 어디까지 검증됐는지 알려 주는 ancestor hash를 rollback 기준으로 쓴다.",
         workedExample:
-          "A-B-C에서 C가 invalid이고 B가 fully valid면 latestValidHash=B로 C와 descendant를 조정합니다.",
+          "A-B-C에서 C가 invalid이고 B가 fully valid면 latestValidHash=B를 기준으로 C와 descendant를 조정한다.",
         boundary:
-          "Null이나 zero hash의 versioned 의미를 parent 또는 genesis로 임의 치환하지 않습니다.",
+          "Null이나 zero hash의 versioned 의미를 parent나 genesis로 임의 치환하지 않는다.",
       },
       {
         id: "engine-forkchoice-state-atomicity",
         sectionId: "forkchoice-updated",
         intuition:
-          "Head·safe·finalized 세 pointer가 한 chain에 속하는지 확인한 뒤 execution view를 한 번에 바꿉니다.",
+          "Head·safe·finalized 세 pointer가 한 chain에 속하는지 확인한 뒤 execution view를 한 번에 바꾼다.",
         workedExample:
-          "A-B-D-E에서 head=E, safe=D, finalized=B는 일관되지만 safe=C가 다른 A-B-C branch라면 거절합니다.",
+          "A-B-D-E에서 head=E, safe=D, finalized=B는 일관되지만, safe=C가 다른 A-B-C branch라면 거절한다.",
         boundary:
-          "PayloadAttributes 실패가 이미 성공한 pointer update를 되돌린다는 뜻은 아닙니다.",
+          "PayloadAttributes가 실패했다고 이미 성공한 pointer update를 되돌린다는 뜻은 아니다.",
       },
       {
         id: "engine-payload-build-id-lifecycle",
         sectionId: "payload-retrieval",
         intuition:
-          "PayloadId는 특정 head와 attributes에서 시작된 build를 다시 찾는 짧은 opaque handle입니다.",
+          "PayloadId는 특정 head와 attributes에서 시작된 build를 다시 찾는 짧은 opaque handle이다.",
         workedExample:
-          "ForkchoiceUpdated가 8-byte payloadId를 내고 getPayload가 같은 ID로 fork별 envelope를 회수합니다.",
+          "ForkchoiceUpdated가 8-byte payloadId를 내면 getPayload가 같은 ID로 fork별 envelope를 회수한다.",
         boundary:
-          "Block hash나 영구 DB key가 아니므로 unknown·expiry·EL restart를 처리해야 합니다.",
+          "Block hash나 영구 DB key가 아니므로 unknown·expiry·EL restart를 처리해야 한다.",
       },
       {
         id: "engine-auth-transport-boundary",
         sectionId: "transport",
         intuition:
-          "Shared secret으로 Engine caller를 확인하지만 message 내용이 옳거나 network가 암호화됐다고 증명하지는 않습니다.",
+          "Shared secret으로 Engine caller를 확인하지만, message 내용이 옳다거나 network가 암호화됐다고 증명하지는 않는다.",
         workedExample:
-          "올바른 256-bit secret도 iat가 EL clock과 75초 차이면 권고 ±60초 창 밖이라 거절될 수 있습니다.",
+          "올바른 256-bit secret을 써도 iat가 EL clock과 75초 차이 나면 권고 ±60초 창 밖이라 거절될 수 있다.",
         boundary:
-          "JWT는 sniffing·replay 방지나 payload validity를 제공하지 않습니다.",
+          "JWT는 sniffing·replay 방지나 payload validity를 제공하지 않는다.",
       },
       {
         id: "prysm-engine-api-release-gate",
         sectionId: "failure",
         intuition:
-          "새 client 조합이 같은 실패와 recovery를 만드는지 확인한 뒤 latency를 봅니다.",
+          "새 client 조합이 같은 실패와 recovery를 만드는지 확인한 뒤에 latency를 본다.",
         workedExample:
-          "Wrong JWT, unsupported version, all statuses, inconsistent pointer, unknown payloadId와 restart를 base/candidate에 반복합니다.",
+          "Wrong JWT, unsupported version, 모든 status, inconsistent pointer, unknown payloadId와 restart를 base/candidate에 반복한다.",
         boundary:
-          "Happy-path p50이나 proposal 성공 한 번으로 method/status parity를 입증하지 않습니다.",
+          "Happy-path p50이나 proposal 성공 한 번으로는 method/status가 같다고 입증하지 못한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 owner·version",
-        relation: "CL/EL owner와 active-fork method를 고정합니다.",
+        relation: "CL/EL owner와 active-fork method를 고정한다.",
         concepts: [
           "engine-api-versioned-method-contract",
           "engine-auth-transport-boundary",
@@ -96628,7 +96628,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 validate",
-        relation: "Payload 판정과 last-valid recovery를 분리합니다.",
+        relation: "Payload 판정과 last-valid recovery를 나눈다.",
         concepts: [
           "engine-payload-status-lattice",
           "engine-latest-valid-hash-recovery",
@@ -96636,17 +96636,17 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 canonicalize",
-        relation: "Head·safe·finalized pointer를 atomic하게 적용합니다.",
+        relation: "Head·safe·finalized pointer를 atomic하게 적용한다.",
         concepts: ["engine-forkchoice-state-atomicity"],
       },
       {
         label: "04 build",
-        relation: "Attributes에서 payloadId와 getPayload 결과를 잇습니다.",
+        relation: "Attributes에서 payloadId와 getPayload 결과를 잇는다.",
         concepts: ["engine-payload-build-id-lifecycle"],
       },
       {
         label: "05 release",
-        relation: "상태·복구 parity 뒤 성능을 비교합니다.",
+        relation: "상태와 복구 결과가 같은지 본 뒤 성능을 비교한다.",
         concepts: ["prysm-engine-api-release-gate"],
       },
     ],
@@ -96654,7 +96654,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "newPayload·forkchoiceUpdated·getPayload 역할과 method version 선택 기준을 설명하세요.",
+          "newPayload·forkchoiceUpdated·getPayload의 역할은 무엇이고, method version은 어떤 기준으로 고를까?",
         answerChecklist: [
           "payload validation",
           "pointer update",
@@ -96670,7 +96670,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "VALID·INVALID·SYNCING·ACCEPTED를 확정 여부와 허용 action으로 분류하세요.",
+          "VALID·INVALID·SYNCING·ACCEPTED를 확정 여부와 허용 action으로 나누면 어떻게 될까?",
         answerChecklist: [
           "VALID complete",
           "INVALID complete",
@@ -96686,7 +96686,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A-B-C에서 C가 INVALID일 때 latestValidHash=B·null·zero 각각의 처리 경계를 설명하세요.",
+          "A-B-C에서 C가 INVALID일 때 latestValidHash가 B, null, zero이면 각각 어디까지 처리할까?",
         answerChecklist: [
           "fully valid ancestor",
           "invalid suffix",
@@ -96702,7 +96702,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A-B-C와 A-B-D-E에서 일관된 head·safe·finalized 조합과 거절할 조합을 만드세요.",
+          "A-B-C와 A-B-D-E에서 일관된 head·safe·finalized 조합과 거절할 조합은 각각 무엇일까?",
         answerChecklist: [
           "head E",
           "safe D or B",
@@ -96718,7 +96718,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PayloadAttributes부터 getPayload까지 build receipt 필드와 unknown payload 복구를 설계하세요.",
+          "PayloadAttributes부터 getPayload까지 build receipt에는 어떤 필드를 두고, unknown payload는 어떻게 복구할까?",
         answerChecklist: [
           "slot",
           "head",
@@ -96736,7 +96736,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "256-bit JWT secret, HS256, iat와 ±60초 범위로 인증이 보장하는 것과 아닌 것을 구분하세요.",
+          "256-bit JWT secret, HS256, iat와 ±60초 범위를 쓰는 인증은 무엇을 보장하고 무엇을 보장하지 않을까?",
         answerChecklist: [
           "separate port",
           "shared secret",
@@ -96754,7 +96754,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Prague newPayloadV4에서 malformed executionRequests와 blob commitment mismatch를 method/status/error로 분기하세요.",
+          "Prague newPayloadV4에서 malformed executionRequests와 blob commitment mismatch는 method/status/error 가운데 어디로 갈라질까?",
         answerChecklist: [
           "V4",
           "ordered request types",
@@ -96775,7 +96775,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "SYNCING→INVALID reorg에서 consensus optimistic state와 execution branch를 조정하세요.",
+          "SYNCING→INVALID reorg에서는 consensus optimistic state와 execution branch를 어떻게 조정할까?",
         answerChecklist: [
           "stable payload identity",
           "SYNCING not valid",
@@ -96797,7 +96797,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 CL이 한 EL을 동시에 제어하는 잘못된 구성과 single-writer 개선안을 설계하세요.",
+          "두 CL이 한 EL을 동시에 제어하는 잘못된 구성은 single-writer 방식으로 어떻게 고칠까?",
         answerChecklist: [
           "many-to-one undefined",
           "one chain head",
@@ -96817,7 +96817,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Version·status·pointer·payloadId·JWT·restart를 포함한 paired Engine release matrix를 설계하세요.",
+          "Version·status·pointer·payloadId·JWT·restart를 포함한 paired Engine release matrix는 어떻게 짤까?",
         answerChecklist: [
           "pinned API commit/fork",
           "same CL/EL fixture",
@@ -98369,34 +98369,34 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-beacon-db": {
     entryLevel: true,
     entryNote:
-      "같은 slot 64의 경쟁 block 두 개를 저장하는 사례로 root 원본, slot·parent index와 함수별 transaction 경계를 연결합니다.",
+      "같은 slot 64의 경쟁 블록 두 개를 저장하는 사례를 놓고, root로 찾는 원본과 slot·parent 색인, 함수마다 다른 transaction의 경계를 잇는다.",
     coreIdea:
-      "Prysm BeaconDB의 원자성은 전역 상태 전체가 아니라 각 db.Update callback에 있습니다. Block 원본과 block index, state와 state index, finalized checkpoint와 finalized-root index는 서로 다른 transaction 경계를 가집니다.",
+      "Prysm BeaconDB에서 쪼개지지 않고 반영되는 범위(원자성)는 전체 상태가 아니라 db.Update callback 하나다. 블록 원본과 블록 색인, 상태와 상태 색인, finalized checkpoint와 finalized-root 색인은 서로 다른 transaction으로 나뉜다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "prysm-beacondb-root-addressed-record",
-        role: "Block root를 원본 bytes의 primary identity로 사용합니다.",
+        role: "블록 root를 원본 바이트를 가리키는 기본 식별값으로 쓴다.",
       },
       {
         id: "prysm-beacondb-primary-secondary-schema",
-        role: "Root 원본과 slot·parent 조회 index를 분리하고 같은 slot의 여러 root를 보존합니다.",
+        role: "root로 찾는 원본과 slot·parent 조회 색인을 나누고, 같은 slot의 root 여러 개를 남긴다.",
       },
       {
         id: "prysm-beacondb-atomic-write-visibility",
-        role: "SaveROBlocks가 block 원본과 두 block index만 한 transaction에 묶음을 확인합니다.",
+        role: "SaveROBlocks가 블록 원본과 블록 색인 두 개만 한 transaction에 묶는다는 것을 확인한다.",
       },
       {
         id: "prysm-beacondb-consistent-read-snapshot",
-        role: "BlockRootsBySlot이 한 db.View에서 root 목록을 읽는 경계를 확인합니다.",
+        role: "BlockRootsBySlot이 db.View 하나에서 root 목록을 읽는 경계를 확인한다.",
       },
       {
         id: "prysm-beacondb-crash-idempotency",
-        role: "Block transaction, 별도 state/checkpoint transaction과 cache publication의 실패 경계를 구분합니다.",
+        role: "블록 transaction, 따로 도는 상태·checkpoint transaction, cache에 올리는 과정의 실패 경계를 나눠 본다.",
       },
       {
         id: "prysm-beacondb-finality-pruning-fence",
-        role: "Historical pruning이 함께 지우는 record와 별도 mechanism이 필요한 payload envelope를 구분합니다.",
+        role: "historical pruning이 함께 지우는 기록과, 별도 방법이 필요한 payload envelope를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -98404,84 +98404,84 @@ export const ARTICLE_LEARNING: Readonly<
         id: "prysm-beacondb-root-addressed-record",
         sectionId: "case",
         intuition:
-          "같은 slot의 후보라도 내용 root가 다르면 원본 주소가 다릅니다.",
+          "같은 slot의 후보라도 내용에서 나온 root가 다르면 원본의 주소가 다르다.",
         workedExample:
-          "Slot 64의 A root 0x8a…31과 B root 0x2f…b9가 각각 별도 block bytes를 가리킵니다.",
+          "slot 64의 A root 0x8a…31과 B root 0x2f…b9는 저마다 다른 블록 바이트를 가리킨다.",
         boundary:
-          "DB 저장 성공은 signature·state transition·canonical head를 보장하지 않습니다.",
+          "DB 저장에 성공했다고 서명, 상태 전이, 정식 head까지 보장되지는 않는다.",
       },
       {
         id: "prysm-beacondb-primary-secondary-schema",
         sectionId: "reads",
-        intuition: "원본 주소와 사용자가 묻는 조회 기준을 분리합니다.",
+        intuition: "원본의 주소와 사용자가 묻는 조회 기준을 나눠 둔다.",
         workedExample:
-          "Root 조회는 A 원본 하나를 찾고 slot 64 조회는 A·B root 목록을 반환합니다.",
+          "root 조회는 A 원본 하나를 찾고, slot 64 조회는 A·B root 목록을 돌려준다.",
         boundary:
-          "Slot index 결과는 fork-choice의 canonical head 결과가 아닙니다.",
+          "slot 색인의 결과는 fork choice가 고른 정식 head가 아니다.",
         counterexample:
-          "Slot→단일 root로 덮어쓰면 경쟁 branch 한쪽을 잃습니다.",
+          "slot마다 root를 하나만 두고 덮어쓰면 경쟁하는 가지 한쪽을 잃는다.",
       },
       {
         id: "prysm-beacondb-atomic-write-visibility",
         sectionId: "block-transaction",
         intuition:
-          "원자성은 함수 이름이 아니라 실제 같은 db.Update에 들어간 write로 정합니다.",
+          "원자성은 함수 이름이 아니라 실제로 같은 db.Update에 들어간 쓰기로 정해진다.",
         workedExample:
-          "SaveROBlocks의 callback은 block primary와 slot·parent index를 함께 갱신합니다.",
+          "SaveROBlocks의 callback은 블록 원본과 slot·parent 색인을 함께 고친다.",
         boundary:
-          "State와 finalized checkpoint는 이 callback에 없고 각자 별도 transaction을 엽니다.",
+          "상태와 finalized checkpoint는 이 callback에 없고 저마다 다른 transaction을 연다.",
       },
       {
         id: "prysm-beacondb-consistent-read-snapshot",
         sectionId: "reads",
-        intuition: "한 조회가 바라보는 index 시점을 db.View로 고정합니다.",
+        intuition: "조회 한 번이 보는 색인의 시점을 db.View로 고정한다.",
         workedExample:
-          "BlockRootsBySlot(64)는 한 db.View에서 A·B root 목록을 채워 반환합니다.",
+          "BlockRootsBySlot(64)는 db.View 하나에서 A·B root 목록을 채워 돌려준다.",
         boundary:
-          "이 함수는 root가 가리키는 block validity나 canonical status를 판정하지 않습니다.",
+          "이 함수는 root가 가리키는 블록이 유효한지, 정식 블록인지는 판정하지 않는다.",
       },
       {
         id: "prysm-beacondb-crash-idempotency",
         sectionId: "cache-boundary",
         intuition:
-          "DB callback의 commit 여부와 process-local cache flag를 같은 성공으로 가정하지 않습니다.",
+          "DB callback이 commit됐는지와 process 안의 cache 표시를 같은 성공으로 보지 않는다.",
         workedExample:
-          "Batch 뒤 entry에서 오류가 나면 transaction은 rollback되지만 앞 entry의 updated flag가 cache loop에 남을 수 있는 source path를 추적합니다.",
+          "묶음 뒤쪽 항목에서 오류가 나면 transaction은 rollback되지만 앞 항목의 updated 표시가 cache 반복문에 남을 수 있는데, 이 소스의 경로를 따라간다.",
         boundary:
-          "실제 cache-only read 재현 여부와 오류 입력은 fault-injection으로 따로 확인해야 합니다.",
+          "cache에만 있는 값을 읽는 일이 실제로 재현되는지와 어떤 입력에서 오류가 나는지는 fault injection으로 따로 확인해야 한다.",
       },
       {
         id: "prysm-beacondb-finality-pruning-fence",
         sectionId: "pruning",
         intuition:
-          "삭제 대상과 key가 같은 것만 한 pruning loop에서 정리할 수 있습니다.",
+          "key가 맞는 대상만 pruning 반복문 하나에서 정리할 수 있다.",
         workedExample:
-          "Cutoff 이전 block·state·summary·slot index는 한 write callback에서 지우지만 payload-hash-keyed envelope는 별도 mechanism이 필요합니다.",
+          "cutoff 이전의 블록·상태·요약·slot 색인은 쓰기 callback 하나에서 지우지만, payload hash를 key로 쓰는 envelope에는 별도 방법이 필요하다.",
         boundary:
-          "Finalized 또는 old라는 말만으로 모든 historical object가 함께 삭제된다고 단정하지 않습니다.",
+          "finalized됐다거나 오래됐다는 말만으로 과거 객체가 모두 함께 지워진다고 단정하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 identity",
-        relation: "같은 slot의 두 block을 서로 다른 root 원본으로 고정합니다.",
+        relation: "같은 slot의 두 블록을 root가 서로 다른 원본으로 둔다.",
         concepts: ["prysm-beacondb-root-addressed-record"],
       },
       {
         label: "01 prepare",
         relation:
-          "Root·index·encoded bytes를 write transaction 전에 계산합니다.",
+          "root·색인·encode한 바이트를 쓰기 transaction 전에 계산한다.",
         concepts: ["prysm-beacondb-primary-secondary-schema"],
       },
       {
         label: "02 commit",
         relation:
-          "Block primary와 slot·parent index만 같은 transaction에 묶습니다.",
+          "블록 원본과 slot·parent 색인만 같은 transaction에 묶는다.",
         concepts: ["prysm-beacondb-atomic-write-visibility"],
       },
       {
         label: "03 read",
-        relation: "Root 원본 조회와 slot 후보 목록 조회를 구분합니다.",
+        relation: "root로 원본을 찾는 조회와 slot으로 후보 목록을 찾는 조회를 구분한다.",
         concepts: [
           "prysm-beacondb-consistent-read-snapshot",
           "prysm-beacondb-primary-secondary-schema",
@@ -98490,13 +98490,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "04 split",
         relation:
-          "State·checkpoint·cache가 block transaction 밖에 있음을 확인합니다.",
+          "상태·checkpoint·cache가 블록 transaction 밖에 있다는 것을 확인한다.",
         concepts: ["prysm-beacondb-crash-idempotency"],
       },
       {
         label: "05 prune",
         relation:
-          "Historical 삭제 범위와 별도 payload-envelope 경계를 확인합니다.",
+          "과거 기록을 지우는 범위와, 따로 남는 payload envelope의 경계를 확인한다.",
         concepts: ["prysm-beacondb-finality-pruning-fence"],
       },
     ],
@@ -98504,7 +98504,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 slot 64의 A·B block이 root primary와 slot index에 어떻게 보이는지 설명하세요.",
+          "같은 slot 64의 A·B 블록이 root 원본과 slot 색인에 어떻게 보이는지 설명해 보자.",
         answerChecklist: [
           "two distinct roots",
           "two primary records",
@@ -98521,7 +98521,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Prysm v7.3.1에서 block 한 건이 SaveROBlocks transaction 안에서 갱신하는 세 mapping을 쓰세요.",
+          "Prysm v7.3.1에서 블록 한 건이 SaveROBlocks transaction 안에서 고치는 관계 세 가지를 써 보자.",
         answerChecklist: [
           "blocks bucket",
           "slot index",
@@ -98536,7 +98536,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SaveROBlocks·SaveStates·SaveFinalizedCheckpoint의 transaction 경계를 각각 구분하세요.",
+          "SaveROBlocks·SaveStates·SaveFinalizedCheckpoint의 transaction 경계를 각각 구분해 보자.",
         answerChecklist: [
           "three functions",
           "three db.Update boundaries",
@@ -98551,7 +98551,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "prepareBlockBatch가 root·index·encode를 write transaction 전에 계산하는 이유를 설명하세요.",
+          "prepareBlockBatch가 root·색인·encode를 쓰기 transaction 전에 계산하는 까닭을 설명해 보자.",
         answerChecklist: [
           "precompute expensive values",
           "before db.Update",
@@ -98566,7 +98566,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "BlockRootsBySlot(64)의 반환값과 fork-choice head의 차이를 설명하세요.",
+          "BlockRootsBySlot(64)의 반환값은 fork choice가 고른 head와 어떻게 다를까?",
         answerChecklist: [
           "root slice",
           "A and B candidates",
@@ -98580,7 +98580,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "이 글의 source version과 설명용 fixture를 구분하세요.",
+        question: "이 글에서 읽은 소스의 판본과 설명용 예시 값을 구분해 보자.",
         answerChecklist: [
           "Prysm v7.3.1",
           "commit 96d418cd",
@@ -98595,7 +98595,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Batch 뒤 entry의 index write가 실패할 때 DB와 block cache가 어떻게 달라질 수 있는지 source path를 추적하세요.",
+          "묶음 뒤쪽 항목의 색인 쓰기가 실패하면 DB와 블록 cache가 어떻게 달라질 수 있는지 소스 경로를 따라가 보자.",
         answerChecklist: [
           "earlier updated flag",
           "later callback error",
@@ -98610,7 +98610,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Historical prune 중 context가 취소됐을 때 현재 callback의 nil return이 만드는 검증 질문을 쓰세요.",
+          "historical prune 중 context가 취소됐을 때 현재 callback이 nil을 돌려주는 동작은 무엇을 검증하라고 요구하는지 써 보자.",
         answerChecklist: [
           "partial loop progress",
           "nil callback return",
@@ -98625,7 +98625,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Gloas payload envelope가 현재 historical pruning loop에 포함되지 않는 이유를 설명하세요.",
+          "Gloas payload envelope가 현재의 historical pruning 반복문에 들어 있지 않은 까닭을 설명해 보자.",
         answerChecklist: [
           "keyed by payload block hash",
           "loop has beacon block root",
@@ -98640,7 +98640,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 경쟁 block의 입력부터 prepare·block commit·slot read·별도 state/checkpoint·cache·prune까지 한 흐름으로 추적하세요.",
+          "경쟁 블록 두 개의 입력부터 준비, 블록 commit, slot 조회, 따로 도는 상태·checkpoint 저장, cache, 삭제까지 한 흐름으로 따라가 보자.",
         answerChecklist: [
           "two roots",
           "prepare outside tx",

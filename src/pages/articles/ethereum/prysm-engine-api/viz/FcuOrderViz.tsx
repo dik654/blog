@@ -18,7 +18,7 @@ const SCENES = [
     gateText: "아직 판정 전",
     buildText: "아직 처리 전",
     reply: "응답 대기",
-    note: "Prysm은 세 pointer(head·safe·finalized)와 payload attributes(timestamp·randomness·fee recipient 등)를 한 forkchoiceUpdated 호출에 담습니다. Execution client는 둘을 한 덩어리로 처리하지 않고 순서를 둡니다.",
+    note: "Prysm은 세 pointer(head·safe·finalized)와 payload attributes(timestamp·randomness·fee recipient 등)를 한 forkchoiceUpdated 호출에 담는다. Execution client는 둘을 한 덩어리로 처리하지 않고 순서를 둔다.",
   },
   {
     label: "① pointer 먼저",
@@ -30,7 +30,7 @@ const SCENES = [
     gateText: "아직 판정 전",
     buildText: "아직 처리 전",
     reply: "응답 대기",
-    note: "Execution APIs v1.0.0-beta.7은 fork-choice state를 먼저 적용하도록 정합니다. 이 단계에서는 attributes를 아직 보지 않습니다. 이 장면부터 넷째 장면까지는 head가 VALID인 경로이고, VALID가 아닐 때는 마지막 장면에서 따로 봅니다.",
+    note: "Execution APIs v1.0.0-beta.7은 fork-choice state를 먼저 적용하도록 정한다. 이 단계에서는 attributes를 아직 보지 않는다. 이 장면부터 넷째 장면까지는 head가 VALID인 경로이고, VALID가 아닐 때는 마지막 장면에서 따로 본다.",
   },
   {
     label: "② head VALID → build",
@@ -42,7 +42,7 @@ const SCENES = [
     gateText: "VALID",
     buildText: "build 시작 · P₁ 발급",
     reply: "VALID + P₁",
-    note: "Head가 VALID일 때만 attributes를 처리합니다. E₀ 위에서 build가 시작되면 응답에 8-byte payloadId P₁이 담깁니다.",
+    note: "Head가 VALID일 때만 attributes를 처리한다. E₀ 위에서 build가 시작되면 응답에 8-byte payloadId P₁이 담긴다.",
   },
   {
     label: "attributes가 잘못되면",
@@ -54,7 +54,7 @@ const SCENES = [
     gateText: "VALID",
     buildText: "build 시작 안 됨",
     reply: "P₁ 없음",
-    note: "Attributes가 잘못돼 build가 시작되지 않아도, 명세는 ①에서 성공한 pointer update를 없던 일로 되돌린다고 규정하지 않습니다. P₁이 없다는 것과 pointer가 어떻게 됐는지는 따로 봐야 합니다.",
+    note: "Attributes가 잘못돼 build가 시작되지 않아도, 명세는 ①에서 성공한 pointer update를 없던 일로 되돌린다고 규정하지 않는다. P₁이 없다는 것과 pointer가 어떻게 됐는지는 따로 봐야 한다.",
   },
   {
     label: "head가 VALID가 아니면",
@@ -66,7 +66,7 @@ const SCENES = [
     gateText: "VALID 아님",
     buildText: "처리하지 않음",
     reply: "P₁ 없음",
-    note: "Attributes 처리는 head가 VALID일 때로 한정됩니다. 그래서 head가 VALID로 판정되지 않으면 build도 시작되지 않습니다. 이 경우에도 ①처럼 pointer가 적용된다고 단정할 수 없습니다. 이 글이 다루지 않으므로 비워 두었습니다.",
+    note: "Attributes 처리는 head가 VALID일 때로 한정된다. 그래서 head가 VALID로 판정되지 않으면 build도 시작되지 않는다. 이 경우에도 ①처럼 pointer가 적용된다고 단정할 수는 없다. 이 글이 다루지 않는 부분이라 비워 두었다.",
   },
 ] as const satisfies readonly {
   label: string;
@@ -111,8 +111,8 @@ export default function FcuOrderViz() {
   return (
     <SceneShell
       eyebrow="forkchoiceUpdated 처리 순서"
-      title="Pointer를 먼저 적용하고, build는 그다음에 따로 판정합니다"
-      description="한 forkchoiceUpdated 호출이 execution client 안에서 두 단계로 나뉘는 모습입니다. Pointer는 head·safe·finalized 세 block hash, attributes는 다음 block을 만들 조건입니다. 순서는 Execution APIs v1.0.0-beta.7 기준입니다."
+      title="Pointer를 먼저 적용하고, build는 그다음에 따로 판정한다"
+      description="한 forkchoiceUpdated 호출이 execution client 안에서 두 단계로 나뉘는 모습이다. Pointer는 head·safe·finalized 세 block hash, attributes는 다음 block을 만들 조건이다. 순서는 Execution APIs v1.0.0-beta.7 기준이다."
       ariaLabel="forkchoiceUpdated가 pointer 적용 후 head VALID일 때만 attributes를 처리하는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

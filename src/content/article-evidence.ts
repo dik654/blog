@@ -6514,7 +6514,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 구현",
       label: "OffchainLabs Prysm v7.3.1 — Beacon RPC",
       href: "https://github.com/OffchainLabs/prysm/tree/96d418cd964b083e37519a9df274030a1beac7db/beacon-chain/rpc",
-      note: "REST·gRPC registration, GetStateRoot 호출 순서, state ID lookup과 metadata·error mapping의 실제 구현",
+      note: "REST·gRPC 등록, GetStateRoot 호출 순서, state ID lookup, metadata·error mapping의 실제 구현",
     },
     {
       kind: "공식 규격",
@@ -6596,7 +6596,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 구현",
       label: "OffchainLabs Prysm v7.3.1 @ 96d418cd — Engine integration",
       href: "https://github.com/OffchainLabs/prysm/tree/96d418cd964b083e37519a9df274030a1beac7db/beacon-chain",
-      note: "Proposal payloadId cache·FCU·GetPayload, method dispatch, PayloadStatus와 invalid pruning을 확인한 release",
+      note: "Proposal payloadId cache·FCU·GetPayload, method dispatch, PayloadStatus와 invalid pruning을 확인한 release다.",
     },
     {
       kind: "공식 규격",

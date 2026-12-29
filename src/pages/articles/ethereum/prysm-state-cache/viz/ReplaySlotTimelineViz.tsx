@@ -24,7 +24,7 @@ const SCENES = [
     stateAt: 0,
     steps: 0,
     applied: 0,
-    note: "칸 하나가 slot 하나입니다. 같은 branch에는 slot 102와 105에만 저장 block이 있고 101·103·104는 빈 slot입니다. 위의 parent 화살표는 빈 slot을 건너뛰어 105 → 102 → 100으로 이어지며, latestAncestor가 이 방향으로 찾은 state 100이 출발점입니다.",
+    note: "칸 하나가 slot 하나다. 같은 branch에서 저장 block이 있는 곳은 slot 102와 105뿐이고 101·103·104는 비어 있다. 위의 parent 화살표는 빈 slot을 건너 105 → 102 → 100으로 이어지며, latestAncestor가 이 방향으로 찾은 state 100이 출발점이다.",
   },
   {
     label: "100 → 102",
@@ -32,7 +32,7 @@ const SCENES = [
     stateAt: 2,
     steps: 2,
     applied: 1,
-    note: "ReplayProcessSlots가 state를 한 slot씩 두 번 올려 slot 102에 맞춥니다. 빈 slot 101도 한 번의 per-slot transition으로 셉니다. 그다음 저장 block 102를 적용해 state 102를 만듭니다.",
+    note: "ReplayProcessSlots가 state를 한 slot씩 두 번 올려 slot 102에 맞추며, 빈 slot 101도 per-slot transition 한 번으로 센다. 그다음 저장 block 102를 적용하면 state 102가 된다.",
   },
   {
     label: "102 → 105",
@@ -40,7 +40,7 @@ const SCENES = [
     stateAt: 5,
     steps: 5,
     applied: 2,
-    note: "같은 방식으로 빈 slot 103·104를 지나 slot 105까지 세 번 더 올리고, 목표 block 105를 적용합니다. 이렇게 나온 state가 요청한 block root 0x105…의 post-state입니다.",
+    note: "같은 식으로 빈 slot 103·104를 지나 slot 105까지 세 번 더 올리고 목표 block 105를 적용한다. 여기서 나온 state가 요청한 block root 0x105…의 post-state다.",
   },
   {
     label: "횟수",
@@ -48,7 +48,7 @@ const SCENES = [
     stateAt: 5,
     steps: 5,
     applied: 2,
-    note: "번호가 붙은 화살표가 per-slot transition 5회, 강조한 칸이 block transition 2회입니다. 작업 횟수를 센 것이며 실제 지연 시간이나 I/O 비용을 잰 값은 아닙니다.",
+    note: "번호를 붙인 화살표가 per-slot transition 5회, 강조한 칸이 block transition 2회다. 작업 횟수를 센 값일 뿐 실제 지연 시간이나 I/O 비용을 잰 것은 아니다.",
   },
 ] as const;
 
@@ -56,8 +56,8 @@ export default function ReplaySlotTimelineViz() {
   return (
     <SceneShell
       eyebrow="Replay 경로 · 설명용 slot"
-      title="빈 slot도 한 칸씩 지나고, block은 있는 칸에서만 적용합니다"
-      description="Per-slot transition은 state.slot을 한 칸 올리는 처리이고, block transition은 그 slot의 저장 block을 적용하는 처리입니다. Slot 번호는 글의 설명용 값입니다."
+      title="빈 slot도 한 칸씩 지나고, block은 있는 칸에서만 적용한다"
+      description="Per-slot transition은 state.slot을 한 칸 올리는 처리이고, block transition은 그 slot의 저장 block을 적용하는 처리다. Slot 번호는 글에서 정한 설명용 값이다."
       ariaLabel="State 100에서 빈 slot과 block 102, 105를 차례로 적용해 slot 105 post-state를 만드는 과정"
       scenes={SCENES}
       render={(active) => {

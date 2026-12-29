@@ -6,14 +6,14 @@ import type { ReactNode } from "react";
 const SCENES = ["전체", "Build 요청", "Payload 회수", "Block 포함", "실행 검증", "VALID", "미완료·실패", "Head 반영"] as const;
 
 const NOTES = [
-  "같은 execution payload E₁을 따라갑니다. Proposal 쪽에서는 forkchoiceUpdated가 build를 시작하고 getPayload가 결과를 가져옵니다. Block 처리 쪽에서는 newPayload가 E₁을 검증하며, 이후 forkchoiceUpdated가 선택된 execution head를 반영합니다.",
-  "Prysm은 parent H₀를 head로 둔 ForkchoiceState와 다음 slot의 PayloadAttributes를 보냅니다. Execution client가 head를 VALID로 받아들이고 build를 시작하면 8-byte payloadId P₁을 돌려줍니다.",
-  "Prysm은 P₁을 engine_getPayloadVn에 보내 지금까지 만들어진 execution payload E₁을 받습니다. P₁은 block hash가 아니라 해당 execution client 안의 build handle입니다.",
-  "Prysm은 E₁을 beacon block B₁의 body에 넣습니다. 이 장면은 Engine API 호출이 아니라, 앞 호출의 결과가 consensus block으로 넘어가는 경계입니다.",
-  "B₁을 처리하는 node는 E₁과 fork별 부가 입력을 engine_newPayloadVn에 보냅니다. Prysm v7.3.1은 payload type과 execution requests 유무에 따라 V1부터 V5 가운데 하나를 고릅니다.",
-  "VALID이면 latestValidHash는 검증한 payload hash를 가리키고 Prysm은 해당 fork-choice node의 optimistic 표시를 해제할 수 있습니다. JSON-RPC 응답을 받았다는 사실만으로 이 상태가 되지는 않습니다.",
-  "SYNCING·ACCEPTED는 아직 VALID가 아니므로 optimistic 상태로 남습니다. INVALID이면 latestValidHash를 기준으로 invalid suffix와 descendant를 제거합니다. Transport timeout은 이 status 집합에 속하지 않습니다.",
-  "Fork choice가 B₁을 선택하면 Prysm은 E₁을 head로, 그 조상들을 safe·finalized로 보냅니다. Execution client는 받은 forkchoiceUpdated 순서를 지켜 canonical execution view를 갱신합니다.",
+  "같은 execution payload E₁을 따라간다. Proposal 쪽에서는 forkchoiceUpdated가 build를 시작하고 getPayload가 결과를 가져오며, block 처리 쪽에서는 newPayload가 E₁을 검증한다. 선택된 execution head는 그 뒤의 forkchoiceUpdated가 반영한다.",
+  "Prysm은 parent H₀를 head로 둔 ForkchoiceState와 다음 slot의 PayloadAttributes를 보낸다. Execution client가 head를 VALID로 받아들이고 build를 시작하면 8-byte payloadId P₁이 돌아온다.",
+  "Prysm은 P₁을 engine_getPayloadVn에 보내 지금까지 만들어진 execution payload E₁을 받는다. P₁은 block hash가 아니라 해당 execution client 안의 build handle이다.",
+  "Prysm은 E₁을 beacon block B₁의 body에 넣는다. 이 장면은 Engine API 호출이 아니라, 앞 호출의 결과가 consensus block으로 넘어가는 경계다.",
+  "B₁을 처리하는 node는 E₁과 fork별 부가 입력을 engine_newPayloadVn에 보낸다. Prysm v7.3.1은 payload type과 execution requests 유무를 보고 V1부터 V5 가운데 하나를 고른다.",
+  "VALID이면 latestValidHash는 검증한 payload hash를 가리키고, Prysm은 해당 fork-choice node의 optimistic 표시를 해제할 수 있다. JSON-RPC 응답을 받았다는 사실만으로 이 상태가 되지는 않는다.",
+  "SYNCING·ACCEPTED는 아직 VALID가 아니므로 optimistic 상태로 남는다. INVALID이면 latestValidHash를 기준으로 invalid suffix와 descendant를 제거한다. Transport timeout은 이 status 집합에 속하지 않는다.",
+  "Fork choice가 B₁을 선택하면 Prysm은 E₁을 head로, 그 조상들을 safe·finalized로 보낸다. Execution client는 받은 forkchoiceUpdated 순서를 지켜 canonical execution view를 갱신한다.",
 ] as const;
 
 const RECEIPTS = [
@@ -93,8 +93,8 @@ export default function PrysmEngineAPIFlowViz() {
     <VizFrame
       eyebrow="개념 경로 · Prysm v7.3.1"
       title="한 payload가 build에서 head까지 가는 경로"
-      description="Proposal 준비와 block 검증을 같은 payload E₁로 연결해 봅니다."
-      note="P₁·E₁·B₁은 설명용 식별자입니다. 호출과 상태 전이는 Prysm v7.3.1 commit 96d418cd와 Execution APIs v1.0.0-beta.7에서 확인했습니다."
+      description="Proposal 준비와 block 검증을 같은 payload E₁로 연결해 본다."
+      note="P₁·E₁·B₁은 설명용 식별자다. 호출과 상태 전이는 Prysm v7.3.1 commit 96d418cd와 Execution APIs v1.0.0-beta.7에서 확인했다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >

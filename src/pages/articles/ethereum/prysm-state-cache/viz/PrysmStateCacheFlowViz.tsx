@@ -5,21 +5,21 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["전체", "조회", "Copy", "Summary", "Ancestor", "순서", "Replay", "신뢰 경계"] as const;
 
 const NOTES = [
-  "요청 identity는 state root가 아니라 block root입니다. 이 root에 대응하는 post-state를 hot LRU, epoch-boundary FIFO, DB에서 찾고, 없으면 같은 branch의 이전 state부터 다시 계산합니다.",
-  "요청 root 0x105…는 두 cache와 DB full-state에서 모두 miss입니다. Cache miss는 state가 존재하지 않는다는 판정이 아니라 replay 경로로 넘어가라는 신호입니다.",
-  "일반 StateByRoot는 hot cache와 epoch cache에서 꺼낸 state를 Copy해 caller에게 줍니다. NoCopy 경로는 shared object를 ReadOnlyBeaconState로 노출하며, 초기 동기화의 mutable 경로는 별도 예외입니다.",
-  "StateSummary는 목표의 slot 105와 block root 0x105…만 담습니다. 시작 state나 block 배열을 저장하지 않습니다. 목표 slot을 확인한 뒤 ancestor 탐색을 따로 실행합니다.",
-  "latestAncestor는 block 105의 parent 102를 확인하고, state가 없으면 block 102의 parent 100으로 이동합니다. Root 0x100…의 full state를 DB에서 찾으면 그 state가 replay 시작점입니다.",
-  "Ancestry query는 descendant 105에서 parent 102로 거슬러 block을 모은 뒤 배열을 뒤집습니다. Replay 호출자가 받는 순서는 block 102, block 105입니다. replay.go의 ‘descending’ 주석과 실제 반환 순서가 다릅니다.",
-  "State 100에서 slot 102까지 per-slot transition을 실행한 뒤 block 102를 적용합니다. 다시 slot 105까지 전진한 뒤 block 105를 적용합니다. 이 예의 slot step은 5회, block transition은 2회입니다.",
-  "State generation은 이미 검증되어 DB에 저장된 block을 전제로 합니다. ProcessBlockForStateRoot는 signature와 post-state root 비교를 반복하지 않습니다. 따라서 이 replay 함수를 새로 받은 미검증 block의 validator로 사용하면 안 됩니다.",
+  "요청을 가리키는 값은 state root가 아니라 block root다. 이 root의 post-state를 hot LRU, epoch-boundary FIFO, DB에서 차례로 찾고, 없으면 같은 branch의 이전 state에서 다시 계산한다.",
+  "요청 root 0x105…는 두 cache와 DB의 full state 어디에도 없다. Cache miss는 state가 존재하지 않는다는 판정이 아니라 replay 경로로 넘어가라는 신호다.",
+  "일반 StateByRoot는 hot cache나 epoch cache에서 꺼낸 state를 Copy해 caller에게 준다. NoCopy 경로는 공유 object를 ReadOnlyBeaconState로 내주고, 초기 동기화에서 바꿔 쓰는 경로는 따로 둔 예외다.",
+  "StateSummary에는 목표의 slot 105와 block root 0x105…만 있다. 시작 state나 block 배열은 담지 않으므로, 목표 slot을 확인한 뒤 ancestor 탐색을 따로 실행한다.",
+  "latestAncestor는 block 105의 parent 102를 확인하고, state가 없으면 block 102의 parent 100으로 옮겨 간다. DB에서 root 0x100…의 full state를 찾으면 거기가 replay 시작점이다.",
+  "Ancestry query는 descendant 105에서 parent 102로 거슬러 block을 모은 뒤 배열을 뒤집는다. Replay를 부른 쪽은 block 102, block 105 순서로 받으며, replay.go의 ‘descending’ 주석은 실제 반환 순서와 다르다.",
+  "State 100을 slot 102까지 per-slot transition으로 올린 뒤 block 102를 적용하고, 다시 slot 105까지 올려 block 105를 적용한다. 이 예에서 slot 처리는 5회, block transition은 2회다.",
+  "State generation은 이미 검증해 DB에 저장한 block을 전제로 한다. ProcessBlockForStateRoot는 signature 검증과 post-state root 비교를 되풀이하지 않으므로, 새로 받은 미검증 block의 validator로 쓰면 안 된다.",
 ] as const;
 
 const RECEIPTS = [
   "block root → cached state | DB state | replayed state",
   "hot miss → epoch miss → DB miss → replay",
-  "일반 get은 Copy · NoCopy는 read-only shared object",
-  "summary = {slot 105, block root} · anchor/path 아님",
+  "일반 get은 Copy · NoCopy는 읽기 전용 공유 object",
+  "summary = {slot 105, block root} · anchor·경로 아님",
   "105 → parent 102 → parent 100의 저장 state",
   "역방향 수집 뒤 reverse → [block 102, block 105]",
   "5 slot steps + 2 stored-block transitions",
@@ -47,7 +47,7 @@ function StatePath({ active }: { active: number }) {
       </div>
 
       <div className="mt-px grid grid-cols-3 gap-px bg-border p-px">
-        <Cell label="STATE SUMMARY" value="slot 105 · root 0x105…" detail="목표 metadata 두 field" active={active === 3} muted={active === 4} />
+        <Cell label="STATE SUMMARY" value="slot 105 · root 0x105…" detail="목표 정보 field 두 개" active={active === 3} muted={active === 4} />
         <Cell label="LATEST ANCESTOR" value="105 → 102 → 100" detail="parent root를 따라 state 탐색" active={active === 4} />
         <Cell label="START STATE" value="post-state at slot 100" detail="root 0x100…로 DB hit" active={active === 4 || active === 6} />
       </div>
@@ -61,7 +61,7 @@ function StatePath({ active }: { active: number }) {
       </div>
 
       <div className="mt-px grid grid-cols-3 gap-px bg-border p-px">
-        <Cell label="ANCESTRY RESULT" value="[block 102, block 105]" detail="reverse 뒤 과거→현재" active={active === 5} />
+        <Cell label="ANCESTRY RESULT" value="[block 102, block 105]" detail="뒤집은 뒤 과거→현재" active={active === 5} />
         <Cell label="RESULT" value="post-state at 105" detail="caller-owned DB/replay 결과" active={active === 0 || active === 6} />
         <Cell label="TRUST BOUNDARY" value="검증된 stored block 전제" detail="signature·state-root 재검증 없음" active={active === 7} />
       </div>
@@ -76,9 +76,9 @@ export default function PrysmStateCacheFlowViz() {
   return (
     <VizFrame
       eyebrow="개념 경로 · Prysm v7.3.1"
-      title="Cache miss는 같은 branch의 state replay로 이어집니다"
-      description="Slot 105의 block root를 요청해 slot 100 state에서 다시 만드는 한 경로를 따라갑니다."
-      note="Slot과 축약 root는 설명용 값입니다. 조회 순서·cache 크기·copy·replay 경계는 Prysm v7.3.1 commit 96d418cd에서 확인했습니다."
+      title="Cache miss는 같은 branch의 state replay로 이어진다"
+      description="Slot 105의 block root를 요청하고 slot 100 state에서 다시 만드는 경로 하나를 따라간다."
+      note="Slot과 줄여 쓴 root는 설명용 값이다. 조회 순서, cache 크기, copy, replay 방식은 Prysm v7.3.1 commit 96d418cd에서 확인했다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >
@@ -118,7 +118,7 @@ export default function PrysmStateCacheFlowViz() {
               <strong className="mt-1 block break-keep text-xs leading-5 sm:text-sm">{SCENES[active]}</strong>
             </div>
             <div className="min-w-0 bg-background p-2 sm:p-3">
-              <span className="text-[9px] font-bold text-muted-foreground">확인한 경계</span>
+              <span className="text-[9px] font-bold text-muted-foreground">확인한 점</span>
               <strong className="mt-1 block break-keep text-[9px] leading-4 text-primary sm:text-sm sm:leading-5">{RECEIPTS[active]}</strong>
             </div>
           </div>

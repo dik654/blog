@@ -9688,13 +9688,13 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "prysm-engine-api": {
-    title: "Prysm Engine API coordination 글이 소유하는 범위",
+    title: "Prysm Engine API 조율 글이 소유하는 범위",
     owns: [
-      "Engine method·structure의 독립 versioning과 active-fork capability 선택",
-      "PayloadStatus와 latestValidHash의 확정·미완료·invalid-branch 복구 경계",
-      "Head·safe·finalized pointer의 ordered atomic update와 payload build 시작 조건",
-      "Opaque payloadId의 build·get·unknown·restart lifecycle",
-      "JWT caller authentication과 transport·payload validity 분리, paired release gate",
+      "Engine method·structure마다 따로 매기는 version과 active-fork capability 선택",
+      "PayloadStatus와 latestValidHash로 확정, 미완료, invalid branch 복구를 가르는 경계",
+      "Head·safe·finalized pointer의 순서 있는 atomic update와 payload build를 시작하는 조건",
+      "Opaque payloadId의 build·get·unknown·restart 생애",
+      "JWT caller 인증을 transport·payload validity와 나누는 일, 그리고 두 client를 짝지어 확인하는 배포 전 점검",
     ],
     reuses: [
       {
