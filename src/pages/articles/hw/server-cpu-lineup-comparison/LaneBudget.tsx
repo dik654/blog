@@ -1,3 +1,5 @@
+import { LANE_CHECK } from "./viz/calculation.shorts";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import { Link } from "react-router-dom";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
@@ -23,6 +25,7 @@ export default function LaneBudget() {
       </div>
 
       <ExplainedFormula
+        operationExample={<ShortExplainer spec={LANE_CHECK} />}
         question="이 구성을 모두 직접 연결할 수 있을까?"
         idea="장치마다 필요한 레인을 더해 CPU가 제공하는 레인 수와 비교한다. 부족하면 어느 구간을 나눠 쓸지 정한다."
         formula={String.raw`L_{\text{req}} = \sum_{d} n_d\,\ell_d \le S \cdot L_{\text{cpu}}`}

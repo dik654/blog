@@ -1,3 +1,4 @@
+import { CASE } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { NOTICE, BOOK } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
@@ -141,6 +142,9 @@ export default function Field() {
             둘째 장부를 보면 20개월치 현금이 있는 듯하다. 하지만 약정한 투자가 늦어지고 연구비를 운영비로 쓸 수 없다면 실제로는 12개월만 버틸 수 있다. 이 차이 때문에 다음 투자 준비를 8개월 미루면 6절에서처럼 낮은 가격에 투자받을 압박이 커진다.
           </p>
 
+        </div>
+        <ShortExplainer spec={CASE} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">런웨이를 잘못 계산해 낮은 가격으로 투자 제안을 받은 경우</h3>
           <p className="leading-7">둘째 장부를 믿었다가 실제로 다운라운드까지 밀렸다고 하자(가정). 회사가 남긴 기록을 살펴보자.</p>
           <ol>

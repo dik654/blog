@@ -1,3 +1,4 @@
+import { CASE } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { SOURCE, RECORD } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
@@ -133,6 +134,9 @@ export default function Field() {
             두 번째 달력에는 문제가 세 가지다. 기관이 지연을 일으켰다는 기록이 없어 회사가 625만 원을 더 낸다. 추가로 개발한 화면의 대가를 받을 근거도 없다. 하자 담보와 새 입찰 담보를 합치면 남은 보증 한도 3,000만 원을 넘는다(한도는 가정).
           </p>
 
+        </div>
+        <ShortExplainer spec={CASE} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">회사가 지체상금을 더 내고 추가 작업의 대가도 받지 못한 사례</h3>
           <p className="leading-7">두 번째 달력의 문제가 실제 손해로 이어졌다고 하자(가정). 회사는 원인을 찾고 다른 사업에서 반복하지 않도록 다음과 같이 기록했다.</p>
           <ol>

@@ -1,3 +1,4 @@
+import { VOCABULARY } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { NAMES } from "./viz/sectionHeads.shorts";
 import TermBreakdown from "@/components/articles/term-breakdown";
@@ -64,7 +65,7 @@ export default function Mechanism() {
           <p className="text-lg leading-8">앞에서 살펴본 역할을 공고와 법령에서 쓰는 이름에 맞춰 보자.</p>
         </div>
         <TermBreakdown
-          title="역할과 이름"
+          title="운영사 추천과 협약"
           items={[
             {
               term: "TIPS 운영사",
@@ -90,6 +91,12 @@ export default function Mechanism() {
               example: "2026년 공고는 정부 몫을 총액의 75% 이내, 회사 몫을 25% 이상으로 정했다. 회사 몫 중 현금은 10% 이상으로 적었다.",
               boundary: "현금 비율을 계산할 때 분모를 무엇으로 볼지는 협약 전에 공고와 운영지침을 확인한다. 회사가 자기 몫을 내지 못하면 지급이 멈출 수 있다.",
             },
+          ]}
+        />
+        <ShortExplainer spec={VOCABULARY} />
+        <TermBreakdown
+          title="지원금을 쓴 뒤의 기록"
+          items={[
             {
               term: "출연금",
               description: "원금 상환이나 지분을 요구하지 않고 정해진 목적에 쓰도록 정부가 주는 돈이다.",

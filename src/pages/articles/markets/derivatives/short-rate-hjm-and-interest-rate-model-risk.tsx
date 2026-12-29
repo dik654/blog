@@ -1,3 +1,4 @@
+import { RATE_CHECK } from "./short-rate-hjm-and-interest-rate-model-risk/viz/calculation.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { HJM_BLACK, HJM_NEED, HJM_NAMES, HJM_MECHAN, HJM_SOURCE, HJM_COMPAR, HJM_LIMITS } from "./short-rate-hjm-and-interest-rate-model-risk/viz/sectionHeads.shorts";
 import DerivativeDeepArticle from "./DerivativeDeepArticle";
@@ -10,6 +11,7 @@ export default function InterestRateModelsArticle() {
   return (
     <DerivativeDeepArticle
       data={interestRateModelsData}
+      formulaExamples={{ names: <ShortExplainer spec={RATE_CHECK} /> }}
       vizBefore={{
         "overview": { 0: <VasicekDayViz /> },
         "black-box": { 0: <ShortExplainer spec={HJM_BLACK} /> },

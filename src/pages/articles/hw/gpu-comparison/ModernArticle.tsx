@@ -1,3 +1,4 @@
+import { WORKLOAD_CHECK } from "./viz/calculation.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { GEFORCE, SERVER, WORK, PURCHASE } from "./viz/sectionHeads.shorts";
 import ContentBoundary from "@/components/articles/content-boundary";
@@ -34,7 +35,9 @@ export default function ModernGpuComparisonArticle(){return <article className="
     <p>
             가중치 22 GB가 24 GB 카드에 들어가도 작업 공간과 KV 캐시, 그래프 캡처에 쓸 공간이 더 필요하다. 메모리를 나눠 쓰다 생기는 자투리와 동시 요청의 변동도 감안한다. 학습과 추론에 필요한 메모리는 각각 계산해야 한다.
           </p>
-    <ExplainedFormula question="모든 요청에 필요한 메모리가 실제 사용 가능한 용량 안에 들어갈까?" idea={<>고정 가중치와 동시 요청에 필요한 기록, 실행 중 작업 공간과 여유분을 더한다. 이 값이 카드에서 실제로 쓸 수 있는 용량 이하여야 한다.</>} formula={String.raw`\begin{aligned}M_{need}&=M_{weight}+C\,M_{state}\\&\quad+M_{workspace}+M_{headroom}\\[3pt]M_{need}&\le M_{usable}\end{aligned}`}
+    <ExplainedFormula
+        operationExample={<ShortExplainer spec={WORKLOAD_CHECK} />}
+        question="모든 요청에 필요한 메모리가 실제 사용 가능한 용량 안에 들어갈까?" idea={<>고정 가중치와 동시 요청에 필요한 기록, 실행 중 작업 공간과 여유분을 더한다. 이 값이 카드에서 실제로 쓸 수 있는 용량 이하여야 한다.</>} formula={String.raw`\begin{aligned}M_{need}&=M_{weight}+C\,M_{state}\\&\quad+M_{workspace}+M_{headroom}\\[3pt]M_{need}&\le M_{usable}\end{aligned}`}
     mobileFormula={String.raw`\begin{aligned}M_{need}&=M_{weight}\\&+C\,M_{state}\\&+M_{workspace}\\&+M_{headroom}\\M_{need}&\le M_{usable}\end{aligned}`}
     annotatedFormula={String.raw`\begin{aligned}M_{need}&=\underbrace{M_{weight}}_{\text{request 무관 고정분}}+\underbrace{C\,M_{state}}_{\text{동시 작업×state}}\\&\quad+\underbrace{M_{workspace}+M_{headroom}}_{\text{runtime·운영 여유}}\\[3pt]M_{need}&\le \underbrace{M_{usable}}_{\text{reserve 뺀 실사용분}}\end{aligned}`}
     operations={[

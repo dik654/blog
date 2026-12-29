@@ -19,6 +19,8 @@ interface ExplainedFormulaProps {
   annotatedFormula?: string;
   /** Domain-specific operation fragments. Generic fallbacks are inferred when omitted. */
   operations?: readonly FormulaOperationAnnotation[];
+  /** 식을 계산한 직후 같은 숫자를 그림으로 대조하는 예시. */
+  operationExample?: ReactNode;
   terms: readonly FormulaTerm[];
   interpretation: string;
   assumptions?: readonly string[];
@@ -170,6 +172,7 @@ export default function ExplainedFormula({
   mobileFormula,
   annotatedFormula,
   operations,
+  operationExample,
   terms,
   interpretation,
   assumptions = [],
@@ -241,6 +244,7 @@ export default function ExplainedFormula({
           </div>
         </div>
       </div>
+      {operationExample}
       <FormulaGuide
         title={title}
         terms={terms}

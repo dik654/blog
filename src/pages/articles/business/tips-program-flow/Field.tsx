@@ -1,3 +1,4 @@
+import { CASE } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { YEAR, BEFORE } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
@@ -130,6 +131,9 @@ export default function Field() {
             창업팀은 69.2%로 하한을 넘지만 운영사는 30.8%로 상한을 벗어났다. 투자금이 더 들어왔어도 선정 요건에 어긋난다. 후속 투자를 협약 뒤로 미루거나 다른 투자자와 나눌 수 있는지 먼저 따져 본다.
           </p>
 
+        </div>
+        <ShortExplainer spec={CASE} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">운영사 지분이 상한을 넘어 탈락한 사례</h3>
           <p className="leading-7">두 번째 표처럼 지분율이 바뀌어 이 회사가 실제로 탈락했다고 하자(가정). 담당자가 어떤 기록을 남길지 따라가 보자.</p>
           <ol>

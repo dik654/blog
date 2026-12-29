@@ -1,3 +1,4 @@
+import { VOCABULARY } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { TERMS } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
@@ -62,7 +63,7 @@ export default function Mechanism() {
           <p className="text-lg leading-8">일정과 비용을 가르는 날짜와 조항을 계약서와 법령에 나오는 이름으로 구분해 보자.</p>
         </div>
         <TermBreakdown
-          title="날짜, 조항, 숫자의 이름"
+          title="검수와 대금 지급"
           items={[
             {
               term: "검수와 검수확인서",
@@ -88,6 +89,12 @@ export default function Mechanism() {
               example: "만기는 발행일부터 3개월을 넘을 수 없다. 외부감사 대상 주식회사 등은 약속어음을 전자어음으로만 발행한다.",
               boundary: "만기 전에 현금으로 바꾸려면 할인료를 낸다. 하도급이라면 60일이 지난 뒤부터 만기까지의 할인료는 원사업자가 부담한다.",
             },
+          ]}
+        />
+        <ShortExplainer spec={VOCABULARY} />
+        <TermBreakdown
+          title="계약 범위와 매출 기록"
+          items={[
             {
               term: "MSA와 SOW",
               description: "MSA는 거래 공통 조건을 담은 기본계약(Master Service Agreement)이다. SOW는 건별 범위와 금액, 검수 기준을 담은 작업명세서(Statement of Work)다.",

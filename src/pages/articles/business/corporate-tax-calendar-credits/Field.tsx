@@ -1,3 +1,4 @@
+import { CASE, RECEIPT } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { SOURCES, CHECK } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
@@ -127,6 +128,9 @@ export default function Field() {
             지금은 벤처 확인 덕분에 연구만 하는 사람이 2명이어도 인원 기준을 충족한다. 하지만 8개월 뒤 확인이 끊기면 창업한 지 3년이 지난 소기업에 필요한 3명을 채우지 못한다. 한 사람의 업무가 바뀐 일이 공제와 인정, 감면에 모두 영향을 준다.
           </p>
 
+        </div>
+        <ShortExplainer spec={CASE} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">연구원 한 명의 인건비가 공제에서 빠진 사례</h3>
           <p className="leading-7">두 번째 표의 문제가 세무조사에서 드러났다고 하자(가정). 회사가 원인을 확인한 뒤 어떤 조치를 검토했는지 살펴보자.</p>
           <ol>
@@ -160,6 +164,9 @@ export default function Field() {
             직원이 입사하면 4대보험 취득 신고를 한다. 뒤늦게 신고해도 취득일부터 보험료를 매겨 몇 달치가 한꺼번에 나갈 수 있다는 해설이 있다(2차 해설). 외국인 전문인력은 보통 E-7 비자로 일한다. 최저임금을 넘겨도 법무부가 고시한 임금 요건에 못 미치면 허가가 나지 않는다는 해설이 있다(2차 해설).
           </p>
 
+        </div>
+        <ShortExplainer spec={RECEIPT} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">거래처가 요구하는 인증과 개인정보 처리 조건</h3>
           <p className="leading-7">
             이노비즈(기술혁신형)와 메인비즈(경영혁신형)는 업력 3년 이상인 중소기업이 받는 인증이다. 정책자금과 보증을 받을 때의 우대, 지원사업 가점 때문에 주로 신청한다는 해설이 있다(2차 해설). 수수료와 컨설팅 비용에 비해 혜택이 얼마나 큰지 먼저 따진다.

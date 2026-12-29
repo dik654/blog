@@ -1,3 +1,4 @@
+import { VOCABULARY } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { NAMES } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
@@ -124,7 +125,7 @@ export default function Mechanism() {
           <p className="text-lg leading-8">주식의 발행과 매각, 직원 보상에 관한 약속을 계약서와 법령에 나오는 이름과 연결해 보자.</p>
         </div>
         <TermBreakdown
-          title="역할과 이름"
+          title="계약이 정하는 주주의 권리"
           items={[
             {
               term: "신주인수계약과 주주간계약",
@@ -156,6 +157,12 @@ export default function Mechanism() {
               example: "3절의 청구액 28.45억 원은 이 두 조항으로 계산했다.",
               boundary: "계약상 청구권은 상법 제374조의2에서 정한 반대주주의 주식매수청구권과 다르다.",
             },
+          ]}
+        />
+        <ShortExplainer spec={VOCABULARY} />
+        <TermBreakdown
+          title="사람별 권리와 행사 시기"
+          items={[
             {
               term: "주식매수선택권(스톡옵션)",
               description: "회사가 임직원에게 나중에 정해진 값(행사가)으로 주식을 살 수 있도록 주는 권리다.",

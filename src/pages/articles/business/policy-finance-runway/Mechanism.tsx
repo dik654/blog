@@ -1,3 +1,4 @@
+import { VOCABULARY } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { FUNDS } from "./viz/sectionHeads.shorts";
 import TermBreakdown from "@/components/articles/term-breakdown";
@@ -120,7 +121,7 @@ export default function Mechanism() {
           <p className="text-lg leading-8">투자하는 곳과 돈을 빌려주는 곳을 공고와 법령에 나오는 이름으로 구별해 보자.</p>
         </div>
         <TermBreakdown
-          title="역할과 이름"
+          title="투자금이 들어오는 경로"
           items={[
             {
               term: "모태펀드",
@@ -146,6 +147,12 @@ export default function Mechanism() {
               example: "보육 프로그램에 들어갈 때 수천만~수억 원을 받고 지분 몇 %를 내주는 흔한 경우를 가정했다.",
               boundary: "등록 뒤 5년이 지난 날까지 투자금의 일정 비율 이상을 초기 회사에 넣어야 한다. 그 비율은 시행령에서 정한다.",
             },
+          ]}
+        />
+        <ShortExplainer spec={VOCABULARY} />
+        <TermBreakdown
+          title="보증과 대출, 다음 투자 조건"
+          items={[
             {
               term: "기술보증기금과 신용보증기금",
               description: "회사를 평가해 은행 대출에 보증서를 발급하는 공공기관이다. 기술보증기금은 주로 기술을, 신용보증기금은 신용과 성장성을 평가한다.",

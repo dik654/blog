@@ -1,3 +1,4 @@
+import { VOCABULARY } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { ROLES } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
@@ -68,7 +69,7 @@ export default function Mechanism() {
           <p className="text-lg leading-8">앞에서 본 역할과 돈을 공고문과 협약서에 나오는 이름에 맞춰 보자.</p>
         </div>
         <TermBreakdown
-          title="역할과 이름"
+          title="과제에서 맡은 일"
           items={[
             {
               term: "주관연구개발기관",
@@ -94,6 +95,12 @@ export default function Mechanism() {
               example: "사업마다 정보통신기획평가원이나 한국산업기술기획평가원 같은 곳을 지정한다.",
               boundary: "과제마다 전문기관이 달라 세부 지침과 서식도 다르다.",
             },
+          ]}
+        />
+        <ShortExplainer spec={VOCABULARY} />
+        <TermBreakdown
+          title="부담할 몫과 남길 자료"
+          items={[
             {
               term: "기관부담연구개발비",
               description: "기업이 부담하는 자기 몫이다. 현금과 기존 인력의 인건비 같은 현물로 채운다.",

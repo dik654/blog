@@ -1,3 +1,4 @@
+import { VOLATILITY_CHECK } from "./local-stochastic-volatility-jumps-and-calibration/viz/calculation.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { VOL_OVERVI, VOL_BLACK, VOL_NEED, VOL_MECHAN, VOL_SOURCE, VOL_COMPAR, VOL_LIMITS } from "./local-stochastic-volatility-jumps-and-calibration/viz/sectionHeads.shorts";
 import DerivativeDeepArticle from "./DerivativeDeepArticle";
@@ -11,6 +12,7 @@ export default function VolatilityModelsArticle() {
   return (
     <DerivativeDeepArticle
       data={volatilityModelsData}
+      formulaExamples={{ names: <ShortExplainer spec={VOLATILITY_CHECK} /> }}
       vizBefore={{
         "overview": { 0: <ShortExplainer spec={VOL_OVERVI} /> },
         "black-box": { 0: <ShortExplainer spec={VOL_BLACK} /> },

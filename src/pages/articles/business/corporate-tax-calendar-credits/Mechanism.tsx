@@ -1,3 +1,4 @@
+import { VOCABULARY } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { NAMES } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
@@ -72,7 +73,7 @@ export default function Mechanism() {
           <p className="text-lg leading-8">앞에서 살핀 절차를 법령과 신고 화면에서는 어떤 이름으로 부를까?</p>
         </div>
         <TermBreakdown
-          title="역할과 이름"
+          title="납부할 세금과 신고 일정"
           items={[
             {
               term: "원천징수와 반기납부",
@@ -104,6 +105,12 @@ export default function Mechanism() {
               example: "2월분 급여에서 정산한 뒤 2월 말일까지 원천징수영수증을, 3월 10일까지 지급명세서를 낸다.",
               boundary: "환급금이 2월 급여에 더해지기 때문에 직원들이 13월의 월급이라고 부른다. 정산 결과는 3월 10일 원천세 신고에 반영한다.",
             },
+          ]}
+        />
+        <ShortExplainer spec={VOCABULARY} />
+        <TermBreakdown
+          title="연구 인력과 회사가 갖출 요건"
+          items={[
             {
               term: "기업부설연구소와 연구개발전담부서",
               description: "연구 인력과 공간 요건을 갖춘 뒤 과학기술정보통신부에 위탁 운영 시스템으로 신고해 인정받은 회사 연구 조직이다.",

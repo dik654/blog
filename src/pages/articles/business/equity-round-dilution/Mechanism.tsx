@@ -1,3 +1,4 @@
+import { VOCABULARY } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { TERMS } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
@@ -131,7 +132,7 @@ export default function Mechanism() {
           <p className="text-lg leading-8">같은 회사에 들어온 돈도 계약과 법령에서는 조건에 따라 다른 이름으로 부른다. 앞서 살핀 역할과 이름을 연결해 보자.</p>
         </div>
         <TermBreakdown
-          title="역할과 이름"
+          title="한 주의 값과 지분의 변화"
           items={[
             {
               term: "프리머니와 포스트머니",
@@ -163,6 +164,12 @@ export default function Mechanism() {
               example: "4절에서 투자자가 20억 원을 넣고 회사가 60억 원에 팔릴 때 원금을 먼저 받은 주식이다.",
               boundary: "배당가능이익 안에서만 상환할 수 있다. 회계상 부채로 분류되는 경우가 많아 부채비율이 나빠 보일 수 있다.",
             },
+          ]}
+        />
+        <ShortExplainer spec={VOCABULARY} />
+        <TermBreakdown
+          title="나중에 주식으로 바뀌는 권리"
+          items={[
             {
               term: "전환사채(CB)",
               description: "만기에 원리금을 갚기로 하고 주식으로 바꿀 권리를 붙인 사채다(상법 제513조).",

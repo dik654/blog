@@ -1,3 +1,4 @@
+import { CASE } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { RULES, CLOSE } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
@@ -127,6 +128,9 @@ export default function Field() {
             회사는 주당 8,000원으로, 투자자는 7,000원으로 계산해 발행할 주식 수가 35,714주 차이 났다. 둘 다 프리머니 80억 원에 합의했지만 분모가 달랐다. 조건 요약서를 받을 때 표를 한 파일에 만들었다면 협상 첫날 차이를 발견할 수 있었다.
           </p>
 
+        </div>
+        <ShortExplainer spec={CASE} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">발행할 주식 수가 달라 마감이 늦어진 사례</h3>
           <p className="leading-7">두 표의 차이 때문에 실제로 마감이 늦어졌다면 어떤 기록이 남을까? 다음은 그 과정을 적은 예다(가정).</p>
           <ol>

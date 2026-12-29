@@ -1,3 +1,4 @@
+import { TRANSFER_CHECK } from "./viz/calculation.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { EXIT } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
@@ -49,6 +50,9 @@ export default function Limits() {
             상장 준비에는 보통 12~18개월이 걸리고 그동안 감사와 공시를 준비하느라 지출이 먼저 늘어난다(2차 자료). 이 시기에 3절의 런웨이 계산이 더 중요해지는 이유다.
           </p>
 
+        </div>
+        <ShortExplainer spec={TRANSFER_CHECK} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">지분만 다른 투자자에게 넘기는 경우</h3>
           <p className="leading-7">
             만기가 가까운 펀드는 회사 매각이나 상장을 기다리지 못해 세컨더리 펀드나 후속 투자자에게 지분을 넘기기도 한다. 주주 명부만 바뀌고 회사 통장에는 한 푼도 들어오지 않는다. 모태펀드도 세컨더리 분야 펀드에 출자한다. 기준수익률은 7%다.

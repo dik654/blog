@@ -1,3 +1,4 @@
+import { CASE } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { LAWS, MONTH } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
@@ -126,6 +127,9 @@ export default function Field() {
             두 표에서 받을 돈의 합계는 같다. 하지만 둘째 표에서는 입금일이 한 달 늦어져 12월 말 급여일에 쓸 현금이 줄어든다. 표가 없으면 급여일 직전에야 이 사실을 알게 된다.
           </p>
 
+        </div>
+        <ShortExplainer spec={CASE} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">급여일 이틀 전 발견한 현금 부족을 해결한 과정</h3>
           <p className="leading-7">둘째 표처럼 입금이 밀려 실제로 12월 급여일에 쓸 현금이 부족해졌다고 하자(가정). 회사가 남긴 기록을 살펴보자.</p>
           <ol>

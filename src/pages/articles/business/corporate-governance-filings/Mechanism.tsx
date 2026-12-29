@@ -1,3 +1,4 @@
+import { VOCABULARY } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { TERMS } from "./viz/sectionHeads.shorts";
 import TermBreakdown from "@/components/articles/term-breakdown";
@@ -67,7 +68,7 @@ export default function Mechanism() {
           <p className="text-lg leading-8">각자 맡은 역할과 서류 이름을 연결해 두면 법령과 장부에서 같은 내용을 찾기 쉽다.</p>
         </div>
         <TermBreakdown
-          title="역할과 이름"
+          title="회사의 안건과 결의 기록"
           items={[
             {
               term: "정관",
@@ -99,6 +100,12 @@ export default function Mechanism() {
               example: "신주 발행으로 변경등기를 신청할 때 주주총회 서면결의서를 붙인다.",
               boundary: "주주총회 의사록에는 공증이 필요한 경우가 많다는 실무 해설이 있다. 이번에는 원문과 대조하지 못했다.",
             },
+          ]}
+        />
+        <ShortExplainer spec={VOCABULARY} />
+        <TermBreakdown
+          title="권한을 증명하고 회계에 남기는 자료"
+          items={[
             {
               term: "법인 인감과 사용인감",
               description: "법인 인감은 등기소에 신고한 대표 도장이다. 사용인감은 대표가 일상 계약에 쓰도록 위임한 별도 도장이다.",

@@ -1,3 +1,4 @@
+import { PAYMENT_CHECK } from "./shop-daily-operations/viz/calculation.shorts";
 import { CitationBlock } from "@/components/ui/citation";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
 import FlowRail from "../world-systems/FlowRail";
@@ -114,6 +115,7 @@ export default function ShopDailyOperationsArticle() {
           <p className="leading-7">사업에 쓰는 계좌를 생활비 계좌와 나누면 거래를 찾기 쉽다. 한국에서 사업용계좌를 신고하고 써야 하는지는 복식부기의무자 등 적용 대상에 드는지에 따라 달라진다. 모든 영세 점주가 같은 신고 의무를 지지는 않는다. 카드와 플랫폼에 등록한 예금주와 사업자, 환불 경로도 맞춰 본다. 개인 생활비를 인출한 내역을 재료 구입비로 적지 않는다.</p>
           <p className="leading-7">매일 거래 자료를 모은다. 월말에는 빠진 거래와 취소, 미입금 내역을 확인하고 실제 재고를 정리한다. 세금계산서와 카드 영수증, 현금영수증 등 증빙을 회계 기록에 연결하고 과세유형에 맞춰 신고 일정을 관리한다. 여기서는 세금 전 운영 결과만 비교했다. 16만 원만으로 부가세나 소득세를 모두 계산할 수는 없다.</p>
         </div>
+        <ShortExplainer spec={PAYMENT_CHECK} />
         <AlgorithmBlock title="판매일의 재료와 이틀 뒤 카드 입금을 맞추는 절차 (의사코드)" input={["판매일: 시작 재료 10, 입고 15, 판매 20, 폐기 1, 실사 4", "판매일 결제 160000원과 수수료 3200원, 이틀 뒤 실제 입금 156800원"]} steps={[
           { code: "예상 잔여 ← 시작 + 입고 − 판매 − 폐기", note: "10 + 15 − 20 − 1 = 4개 분량이 남는다." },
           { code: "재고 차이 ← 실사 − 예상 잔여", note: "4 − 4 = 0이므로 기록과 실제 수량이 맞는다. 이유를 알 수 없는 차이는 지우지 않는다." },

@@ -1,3 +1,4 @@
+import RequestBudgetViz from "./viz/RequestBudgetViz";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import MemoryViz from "./viz/MemoryViz";
 
@@ -58,6 +59,8 @@ export default function MemoryAxis() {
         ]}
         interpretation="이 예에서는 용량이 192 GB나 144 GB, 128 GB인 가속기 한 장으로는 모델을 실행할 수 없다. 288 GB급도 남은 약 57.8 GiB가 실행에 충분한지 직접 확인해야 한다."
       />
+
+      <RequestBudgetViz />
 
       <h3 id="bandwidth-floor" className="mt-10 mb-3 scroll-mt-24 break-keep text-xl font-semibold">
         가중치를 읽는 시간으로 토큰 생성 간격의 하한을 구한다

@@ -1,3 +1,4 @@
+import { CASE } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { SOURCES, SHEET } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
@@ -128,6 +129,9 @@ export default function Field() {
             두 표의 차이 800만 원은 기록을 남기지 않은 회의비와 내지 않은 현금이다. 연구 결과와 관계없이 돌려줘야 한다. 기한 안에 돌려주지 않으면 회수금 미납으로 다음 과제에 참여하지 못할 수도 있다.
           </p>
 
+        </div>
+        <ShortExplainer spec={CASE} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">회의비를 인정받지 못한 뒤 무엇을 고쳤을까?</h3>
           <p className="leading-7">두 번째 표에서 회의비 200만 원을 인정받지 못했다고 하자(가정). A가 문제를 발견하고 바로잡기까지 남긴 기록을 살펴보자.</p>
           <ol>

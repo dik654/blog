@@ -29,7 +29,16 @@ function paragraphGroups(paragraphs: readonly string[], viz?: Readonly<Record<nu
   return starts.map((start, n) => ({ start, viz: viz[start] ?? null, paragraphs: paragraphs.slice(start, starts[n + 1] ?? paragraphs.length) }));
 }
 
-export default function DerivativeDeepArticle({ data, vizBefore }: { data: DerivativeDeepArticleData; vizBefore?: DerivativeVizBefore }) {
+export default function DerivativeDeepArticle({
+  data,
+  vizBefore,
+  formulaExamples,
+}: {
+  data: DerivativeDeepArticleData;
+  vizBefore?: DerivativeVizBefore;
+  /** 각 절에서 처음 만나는 식의 계산 결과를 짚는 그림. */
+  formulaExamples?: Partial<Record<WorldHistorySection["id"], ReactNode>>;
+}) {
   return (
     <div className="space-y-16">
       {data.sections.map((section) => (
@@ -54,6 +63,7 @@ export default function DerivativeDeepArticle({ data, vizBefore }: { data: Deriv
                 mobileFormula={formula.content.mobileFormula}
                 annotatedFormula={formula.content.annotatedFormula}
                 operations={formula.content.operations}
+                operationExample={index === 0 ? formulaExamples?.[section.id] : undefined}
                 terms={formula.content.terms}
                 assumptions={formula.content.assumptions}
                 interpretation={formula.content.interpretation}

@@ -1,3 +1,4 @@
+import { SWAPTION_CHECK } from "./swaption-annuity-volatility-quotes-and-cube/viz/calculation.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { CUBE_BLACK, CUBE_CASE, CUBE_PICTUR, CUBE_NEED, CUBE_NAMES, CUBE_COMPAR, CUBE_LIMITS } from "./swaption-annuity-volatility-quotes-and-cube/viz/sectionHeads.shorts";
 import DerivativeDeepArticle from "./DerivativeDeepArticle";
@@ -10,6 +11,7 @@ export default function SwaptionVolatilityCubeArticle() {
   return (
     <DerivativeDeepArticle
       data={swaptionVolatilityCubeData}
+      formulaExamples={{ mechanism: <ShortExplainer spec={SWAPTION_CHECK} /> }}
       vizBefore={{
         "overview": { 0: <CubeCoordinateViz /> },
         "black-box": { 0: <ShortExplainer spec={CUBE_BLACK} /> },

@@ -1,3 +1,4 @@
+import { CASE } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { LIMITS, AGENDA } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
@@ -140,6 +141,9 @@ export default function Field() {
             두 표에서 동의와 신고를 확인하는 두 줄이 다르다. 하나는 28.45억 원을 청구할 사유가 되고 다른 하나는 실사에서 하자로 남는다. 주주총회에서 안건을 통과시켜도 계약 위반은 그대로다.
           </p>
 
+        </div>
+        <ShortExplainer spec={CASE} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">다음 투자 실사에서 위반을 발견하고 바로잡은 과정</h3>
           <p className="leading-7">위의 두 번째 표에 나온 문제가 다음 투자 실사에서 드러났다고 하자(가정). 회사가 남긴 기록은 다음과 같다.</p>
           <ol>

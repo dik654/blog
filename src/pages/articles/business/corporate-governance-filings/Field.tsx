@@ -1,3 +1,4 @@
+import { CASE } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { BASIS, RENEW } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
@@ -136,6 +137,9 @@ export default function Field() {
             투자를 받을 때는 서류가 모두 맞았다. 그 뒤 이사의 임기가 끝나 정기주주총회에서 같은 사람을 다시 선임하고도 등기를 빠뜨렸다. 외부에서 공개 장부를 보면 대표의 임기가 끝난 회사다.
           </p>
 
+        </div>
+        <ShortExplainer spec={CASE} />
+        <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">중임 등기를 빠뜨린 원인과 그 뒤에 바꾼 절차</h3>
           <p className="leading-7">위 대조표의 사례가 실제로 일어났다고 하자(가정). 회사가 경위를 파악하고 대책을 마련하는 과정을 따라가 보자.</p>
           <ol>

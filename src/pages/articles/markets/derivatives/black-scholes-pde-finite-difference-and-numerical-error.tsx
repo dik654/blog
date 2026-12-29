@@ -1,3 +1,4 @@
+import { GRID_CHECK } from "./black-scholes-pde-finite-difference-and-numerical-error/viz/calculation.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { GRID_OVERVI, GRID_BLACK, GRID_NEED, GRID_MECHAN, GRID_SOURCE, GRID_COMPAR, GRID_LIMITS } from "./black-scholes-pde-finite-difference-and-numerical-error/viz/sectionHeads.shorts";
 import DerivativeDeepArticle from "./DerivativeDeepArticle";
@@ -10,6 +11,7 @@ export default function FiniteDifferencePricingArticle() {
   return (
     <DerivativeDeepArticle
       data={finiteDifferenceData}
+      formulaExamples={{ names: <ShortExplainer spec={GRID_CHECK} /> }}
       vizBefore={{
         "overview": { 0: <ShortExplainer spec={GRID_OVERVI} /> },
         "black-box": { 0: <ShortExplainer spec={GRID_BLACK} /> },

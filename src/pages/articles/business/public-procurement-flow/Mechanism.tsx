@@ -1,3 +1,4 @@
+import { VOCABULARY } from "./viz/checkpoints.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { TERMS } from "./viz/sectionHeads.shorts";
 import TermBreakdown from "@/components/articles/term-breakdown";
@@ -67,7 +68,7 @@ export default function Mechanism() {
           <p className="text-lg leading-8">앞에서 본 역할과 절차를 공고문과 법령에 나오는 이름으로 살펴보자.</p>
         </div>
         <TermBreakdown
-          title="역할과 이름"
+          title="입찰과 계약 상대"
           items={[
             {
               term: "나라장터(국가종합전자조달시스템)",
@@ -93,6 +94,12 @@ export default function Mechanism() {
               example: "3절에서 5억 원 사업의 기술 배점을 90점으로 가정했다. 가격 조건을 충족해도 기술 점수가 76.5점 이상이어야 협상적격자가 된다.",
               boundary: "계약예규 별표에서 정한 기술과 가격 배점 비율을 발주기관이 ±20점 범위에서 조정한다. 별표 원문과는 대조하지 못했다.",
             },
+          ]}
+        />
+        <ShortExplainer spec={VOCABULARY} />
+        <TermBreakdown
+          title="품질과 이행을 확인할 자료"
+          items={[
             {
               term: "GS 인증, 우수조달물품, 혁신제품, 디지털서비스",
               description: "소프트웨어 품질 인증 제품과 조달청이 지정한 우수 제품, 혁신 제품, 클라우드법 제20조 제3항에 따라 선정한 클라우드 서비스다.",
