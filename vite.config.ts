@@ -5,13 +5,37 @@ import path from 'path'
 
 export default defineConfig({
   base: process.env.GITHUB_PAGES ? '/blog/' : '/',
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'article-picture-retry',
+      apply: 'build',
+      generateBundle(_, bundle) {
+        // 사용자가 다시 열 때만 읽는다. 같은 이름의 글도 책별로 구별한다.
+        const files: Record<string, string> = {};
+        for (const chunk of Object.values(bundle)) {
+          if (chunk.type !== 'chunk' || !chunk.facadeModuleId) continue;
+          const parts = chunk.facadeModuleId.replaceAll('\\', '/').match(/\/book-toc\/flow\/([^/]+)\/articles\/([^/]+)\.shorts\.ts$/);
+          if (parts) files[parts[1] + '/' + parts[2]] = chunk.fileName;
+        }
+        // 앱과 그림이 같은 배포에 속하는지 파일 이름으로 확인한다.
+        for (const chunk of Object.values(bundle)) {
+          if (chunk.type !== 'chunk' || !chunk.isEntry || !chunk.fileName.endsWith('.js')) continue;
+          const fileName = chunk.fileName.slice(0, -3) + '.pictures.json';
+          this.emitFile({ type: 'asset', fileName, source: JSON.stringify(files) });
+        }
+      },
+    },
+  ],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
   },
   build: {
+    // 수천 개의 결과물을 동시에 gzip으로 다시 읽으면 통계 집계만으로 메모리 한도를 넘는다.
+    reportCompressedSize: false,
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {

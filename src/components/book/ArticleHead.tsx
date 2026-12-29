@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import ArticleLoadBoundary from "@/components/articles/article-load-boundary";
 import { useLocation, useNavigate } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import type { ShortExplainerSpec } from "@/components/viz/short-explainer-types";
 import { getArticleFlow, loadArticleSpec } from "@/content/book-toc/flow/article-flow-loader";
 import ChapterPosition from "./ChapterPosition";
-import BookPosition from "./BookPosition";
+import BookPosition, { ChapterFlow } from "./BookPosition";
 
 /**
  * 글 머리: 제목 바로 아래에 두 그림을 접지 않고 기본으로 보인다.
@@ -19,33 +20,76 @@ const LINK_CLASS =
 
 function BigPicture({ category, slug, route }: { category: string; slug: string; route: string }) {
   const [spec, setSpec] = useState<ShortExplainerSpec | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [status, setStatus] = useState<"loading" | "slow" | "failed" | "retrying">("loading");
+  const [attempt, setAttempt] = useState(0);
+  const restore = useRef<{ href: string; top: number } | null>(null);
   const [active, setActive] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
     const entry = getArticleFlow(route)?.entry;
     if (!entry) return;
-    loadArticleSpec(category, slug, entry)
-      .then((value) => !cancelled && setSpec(value))
-      .catch(() => !cancelled && setFailed(true));
+    const timer = window.setTimeout(() => setStatus("slow"), 4000);
+    loadArticleSpec(category, slug, entry, attempt ? controller.signal : undefined)
+      .then((value) => {
+        if (controller.signal.aborted) return;
+        setSpec(value);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setStatus("failed");
+      })
+      .finally(() => window.clearTimeout(timer));
     return () => {
-      cancelled = true;
+      controller.abort();
+      window.clearTimeout(timer);
     };
-  }, [category, slug, route]);
+  }, [category, slug, route, attempt]);
+
+  useEffect(() => {
+    const previous = restore.current;
+    if (!spec || !previous) return;
+    restore.current = null;
+    // 요청을 기다리는 사이 다른 곳으로 이동한 독자의 스크롤 위치는 유지한다.
+    if (previous.href === window.location.href && location.hash && Math.abs(window.scrollY - previous.top) < 3) {
+      navigate({ pathname: location.pathname, search: location.search, hash: location.hash }, { replace: true });
+    }
+  }, [spec, location, navigate]);
   const found = getArticleFlow(route);
-  if (!found || failed) return null;
+  if (!found) return null;
   if (!spec) {
-    // 불러오는 동안 자리를 먼저 잡아 아래 글이 밀리지 않게 한다.
-    return <div data-article-head-loading aria-hidden="true" className="mb-6 min-h-[34rem]" />;
+    const failed = status === "failed";
+    const retrying = status === "retrying";
+    return (
+      <div data-article-head-loading={failed ? undefined : ""} className={`not-prose mb-6 min-w-0 ${status === "loading" ? "min-h-[34rem]" : ""}`}>
+        {status !== "loading" && <ChapterFlow route={route} />}
+        <p role="status" className="mt-2 text-base text-muted-foreground">
+          {failed ? "이 글의 큰 그림을 불러오지 못했습니다. 본문은 아래에서 읽을 수 있습니다." : "이 글의 큰 그림을 불러오는 중입니다."}
+        </p>
+        {status !== "loading" && (
+          <button
+            type="button"
+            data-article-head-retry={status}
+            disabled={retrying}
+            className="mt-2 min-h-11 cursor-pointer rounded-lg border border-primary px-4 py-2 font-semibold text-primary"
+            onClick={() => {
+              restore.current = { href: window.location.href, top: window.scrollY };
+              setStatus("retrying");
+              setAttempt((count) => count + 1);
+            }}
+          >
+            {retrying ? "그림을 다시 받는 중…" : "그림 다시 불러오기"}
+          </button>
+        )}
+      </div>
+    );
   }
   const scenes = found.entry.scenes;
   const goTo = (id: string) => {
     const hash = `#${id}`;
     navigate(
       { pathname: location.pathname, search: location.search, hash },
-      { replace: location.hash === hash },
+      { replace: window.location.hash === hash },
     );
   };
   return (
@@ -89,7 +133,17 @@ export default function ArticleHead({ route }: { route: string }) {
   return (
     <div data-article-head={route} className="mb-2">
       <ChapterPosition route={route} />
-      <BigPicture key={route} category={found.category} slug={found.slug} route={route} />
+      <ArticleLoadBoundary
+        key={route}
+        fallback={
+          <>
+            <ChapterFlow route={route} />
+            <p role="status">이 글의 그림을 표시할 수 없습니다. 아래에서 본문을 읽을 수 있습니다.</p>
+          </>
+        }
+      >
+        <BigPicture category={found.category} slug={found.slug} route={route} />
+      </ArticleLoadBoundary>
     </div>
   );
 }

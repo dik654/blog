@@ -4,6 +4,17 @@ import "katex/dist/katex.min.css";
 import "./index.css";
 import App from "./App.tsx";
 
+// 라우터가 첫 주소를 읽기 전에 복구용 값만 지운다. 절 이동과 뒤로가기에 값이 남지 않는다.
+const startupURL = new URL(window.location.href);
+if (startupURL.searchParams.has("__asset_retry")) {
+  startupURL.searchParams.delete("__asset_retry");
+  try {
+    window.history.replaceState(window.history.state, "", startupURL.href);
+  } catch {
+    // 방문 기록을 수정하지 못하는 환경에서도 본문은 계속 연다.
+  }
+}
+
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("App root element was not found");
 

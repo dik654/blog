@@ -53,9 +53,17 @@ function ArticleHashAnchor() {
     const article = target.closest("article");
     let previousTop: number | undefined;
     let stopped = false;
+    let timer: number | undefined;
+    const head = article?.querySelector("[data-article-head]");
+    const loading = head?.querySelector("[data-article-head-loading]");
 
     const align = () => {
       if (stopped || !target.isConnected) return;
+      // 느린 연결에서는 글의 큰 그림이 본문보다 몇 초 뒤에 열린다.
+      // 그림이나 대체 화면이 자리 잡은 시점부터 보정 종료 시간을 센다.
+      if (timer === undefined && !(loading?.isConnected && loading.hasAttribute("data-article-head-loading"))) {
+        timer = window.setTimeout(stop, 2500);
+      }
       const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
       const bar = header?.getBoundingClientRect().height ?? 0;
       const y = target.getBoundingClientRect().top;
@@ -78,6 +86,10 @@ function ArticleHashAnchor() {
     const changes = new MutationObserver(align);
     const attributes = { attributeFilter: ["class", "style", "hidden", "open"] };
     if (header) changes.observe(header, attributes);
+    if (head && loading) {
+      changes.observe(head, { childList: true });
+      changes.observe(loading, { attributeFilter: ["data-article-head-loading"] });
+    }
     if (target.parentElement) changes.observe(target.parentElement, { childList: true });
     for (let prev = target.previousElementSibling; prev; prev = prev.previousElementSibling) {
       changes.observe(prev, attributes);
@@ -91,7 +103,7 @@ function ArticleHashAnchor() {
       inputs.abort();
       window.clearTimeout(timer);
     };
-    const timer = window.setTimeout(stop, 2500);
+
     for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
       window.addEventListener(event, stop, { capture: true, passive: true, signal: inputs.signal });
     }
