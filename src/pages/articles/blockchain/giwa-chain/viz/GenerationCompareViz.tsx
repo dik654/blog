@@ -7,25 +7,25 @@ import SceneShell from "./SceneShell";
 const ROWS = [
   { key: "chain", name: "chain ID", base: "91342", other: "91342" },
   { key: "genesis", name: "genesis(시작 상태)", base: "같은 파일", other: "같은 파일" },
-  { key: "rollup", name: "rollup config", base: "기준 규칙", other: "다른 규칙" },
+  { key: "rollup", name: "롤업 설정", base: "기준 규칙", other: "다른 규칙" },
   { key: "l1", name: "L1 원천", base: "Sepolia", other: "Sepolia" },
   { key: "node", name: "op-node", base: "v1.19.5", other: "이전 버전" },
   { key: "reth", name: "op-reth", base: "v2.3.3", other: "v2.3.3" },
 ] as const;
 
 const SCENES = [
-  { label: "여섯 칸이 모두 같습니다", summary: "G₁ = G₁ · 같은 세대", diff: "", digest: "G₁", note: "같은 세대라고 말할 수 있습니다. 다만 digest가 같아도 L1 endpoint의 정직성이나 binary의 무결점까지 증명하지는 않습니다." },
-  { label: "rollup config만 다릅니다", summary: "G₁ ≠ G₂ · 새 세대", diff: "rollup", digest: "G₂", note: "Chain ID와 genesis가 같아도 L1 batch를 L2 payload로 바꾸는 규칙이 다르면 새 generation입니다. Process health나 chain 이름으로는 가릴 수 없습니다." },
-  { label: "op-node 버전만 다릅니다", summary: "G₁ ≠ G₂ · 새 세대", diff: "node", digest: "G₂", note: "이전 op-node는 Glamsterdam 뒤 추가된 L1 header를 검증하지 못해 derivation(L1에서 payload 재구성)이 멈추고 safe·finalized head가 멈출 수 있습니다." },
+  { label: "여섯 칸이 모두 같다", summary: "G₁ = G₁ · 같은 세대", diff: "", digest: "G₁", note: "두 노드가 같은 실행 세대를 쓴다. 요약값이 같아도 L1 접속 지점이 믿을 만한 응답을 보낸다거나 실행 파일에 결함이 없다는 증거는 아니다." },
+  { label: "롤업 설정만 다르다", summary: "G₁ ≠ G₂ · 새 세대", diff: "rollup", digest: "G₂", note: "체인 ID와 초기 상태가 같아도 L1 거래 묶음으로 L2 페이로드를 만드는 규칙이 다르면 새 세대다. 프로세스가 작동하는지와 체인 이름만 보고는 구분할 수 없다." },
+  { label: "op-node 버전만 다르다", summary: "G₁ ≠ G₂ · 새 세대", diff: "node", digest: "G₂", note: "이전 op-node는 Glamsterdam 뒤 새 필드가 생긴 L1 헤더를 검증하지 못한다. L1 기록에서 페이로드를 재구성하는 과정이 멈추면 safe와 finalized 헤드도 전진하지 못할 수 있다." },
 ] as const;
 
 export default function GenerationCompareViz() {
   return (
     <SceneShell
       eyebrow="두 node 비교"
-      title="여섯 입력 중 한 칸만 달라도 다른 세대입니다"
-      description="왼쪽은 기준 node, 오른쪽은 비교할 node입니다. G₁·G₂는 입력을 해시한 지문(digest)에 붙인 설명용 이름입니다."
-      ariaLabel="기준 node와 비교 node의 여섯 입력을 한 칸씩 대조해 generation digest를 비교"
+      title="여섯 입력 중 한 칸만 달라도 실행 세대가 다르다"
+      description="왼쪽은 기준 노드, 오른쪽은 비교할 노드다. G₁과 G₂는 입력에서 얻은 요약값에 설명용으로 붙인 이름이다."
+      ariaLabel="두 노드에서 여섯 입력을 한 칸씩 대조해 세대별 요약값을 비교"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

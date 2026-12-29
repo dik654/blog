@@ -17,64 +17,64 @@ const LABELS = [
 
 const SCENES = [
   {
-    title: "먼저 ‘어느 체인 규칙을 실행할지’를 한 세대로 묶습니다",
+    title: "실행할 체인의 규칙을 한 세대로 묶는다",
     detail:
-      "GIWA Sepolia chain ID 91342, genesis, rollup config, L1 실행·beacon 원천과 GIWA node v0.6.1을 함께 고정합니다. 이름이 같아도 이 묶음이 다르면 같은 검증 실행으로 취급하지 않습니다.",
-    input: "chain 91342 · genesis · rollup",
-    decision: "generation G 계산",
+      "GIWA Sepolia의 체인 ID 91342, 초기 상태, 롤업 설정, L1 실행 계층과 비콘 데이터 출처, GIWA 노드 v0.6.1을 함께 고정한다. 이름이 같아도 이 묶음이 다르면 같은 실행 조건으로 보지 않는다.",
+    input: "체인 91342 · 초기 상태 · 롤업",
+    decision: "실행 세대 G 계산",
     state: "동기화 시작 전",
     effect: "외부 효과 금지",
   },
   {
-    title: "Sequencer가 거래 T를 L2 block 120에 넣어 먼저 보여 줍니다",
+    title: "시퀀서가 거래 T를 L2 블록 120에 넣어 먼저 보여 준다",
     detail:
-      "사용자는 빠르게 receipt를 받지만 이 시점의 120은 unsafe head입니다. ‘실행 결과가 보인다’는 사실과 ‘L1 데이터에서 다시 만들었다’는 사실은 아직 같지 않습니다.",
-    input: "sequencer block 120 · T",
-    decision: "unsafe branch로 수용",
+      "사용자는 영수증을 빨리 받지만 지금 블록 120은 unsafe 상태다. 실행 결과가 먼저 보였을 뿐 아직 L1 데이터에서 다시 만들지는 않았다.",
+    input: "시퀀서 블록 120 · T",
+    decision: "unsafe 갈래로 수용",
     state: "unsafe 120 · safe 118",
     effect: "되돌릴 수 있는 미리보기만",
   },
   {
-    title: "op-node가 Sepolia L1의 batch를 읽어 같은 payload를 다시 만듭니다",
+    title: "op-node가 Sepolia L1의 거래 묶음에서 같은 페이로드를 만든다",
     detail:
-      "L1 block·receipt·beacon data와 batch frame을 활성 규칙대로 읽습니다. v0.6.1은 Glamsterdam 이후 L1 header를 검증할 수 있는 op-node v1.19.5를 사용합니다. 구버전이면 이 단계가 멈출 수 있습니다.",
-    input: "canonical L1 · batch · config",
-    decision: "payload P₁₂₀ derivation",
-    state: "T의 L1 origin 확인 중",
+      "L1 블록, 영수증, 비콘 데이터와 거래 묶음의 조각을 현재 규칙대로 읽는다. v0.6.1은 Glamsterdam 이후 L1 헤더를 검증할 수 있는 op-node v1.19.5를 쓴다. 구버전이면 이 과정이 멈출 수 있다.",
+    input: "기준 L1 · 거래 묶음 · 설정",
+    decision: "페이로드 P₁₂₀ 재구성",
+    state: "T의 기준 L1 블록 확인 중",
     effect: "아직 외부 지급 보류",
   },
   {
-    title: "op-node가 만든 payload를 인증된 Engine API로 넘깁니다",
+    title: "op-node가 인증한 Engine API로 페이로드를 넘긴다",
     detail:
-      "공유 JWT는 op-node가 op-reth의 비공개 Engine endpoint를 호출할 권한을 확인합니다. JWT가 맞는다는 사실은 payload가 올바르거나 L1 RPC가 정직하다는 증명이 아닙니다.",
-    input: "payload · parent · fork choice",
+      "공유 JWT로 op-node가 op-reth의 비공개 Engine API를 호출할 권한을 확인한다. JWT가 맞아도 페이로드가 정확한지, L1 RPC 응답을 신뢰할 수 있는지까지 알 수는 없다.",
+    input: "페이로드 · 직전 상태 · 갈래 선택",
     decision: "JWT 확인 뒤 Engine 호출",
     state: "실행 대기",
     effect: "호출 권한만 확인",
   },
   {
-    title: "op-reth가 payload를 실행해 receipt와 state root를 계산합니다",
+    title: "op-reth가 페이로드를 실행하고 영수증과 상태 루트를 계산한다",
     detail:
-      "op-reth는 parent state 위에서 T를 포함한 payload를 EVM으로 실행합니다. 기준 node와 payload hash·receipt·state root가 다르면 RPC가 살아 있어도 같은 chain을 검증한 것이 아닙니다.",
+      "op-reth는 직전 상태에서 T가 든 페이로드를 EVM으로 실행한다. 페이로드 해시, 영수증, 상태 루트가 기준 노드와 다르면 RPC가 응답해도 같은 체인을 검증했다고 볼 수 없다.",
     input: "S₁₁₉ · P₁₂₀",
-    decision: "EVM 실행과 root 비교",
-    state: "T receipt 재현",
+    decision: "EVM 실행과 루트 비교",
+    state: "T 영수증 재현",
     effect: "실행 일치 확인",
   },
   {
-    title: "L1에 실린 batch와 origin의 상태에 따라 head가 차례로 전진합니다",
+    title: "L1에서 거래 묶음을 확인하고 기준 블록이 확정되면 헤드가 전진한다",
     detail:
-      "예제에서는 처음에 unsafe 120·safe 118·finalized 115입니다. block 120이 L1 batch에서 재구성되면 safe가 120으로, 그 L1 origin이 finalized되면 finalized도 120으로 전진합니다. L1 reorg가 나면 공통 origin까지 되감습니다.",
-    input: "L1 canonicality · finality",
-    decision: "ancestry와 origin 갱신",
+      "처음에는 unsafe 120, safe 118, finalized 115다. L1 거래 묶음에서 블록 120을 다시 만들면 safe가 120으로, 기준 L1 블록이 확정되면 finalized도 120으로 전진한다. L1 갈래가 바뀌면 공통 조상까지 되감는다.",
+    input: "L1 기준 갈래와 확정",
+    decision: "조상과 기준 블록 갱신",
     state: "unsafe → safe → finalized",
     effect: "정책별 승인 가능",
   },
   {
-    title: "애플리케이션은 거래 가치와 되돌림 가능성에 맞는 head를 요구합니다",
+    title: "앱은 처리 금액과 되돌릴 수 있는지에 따라 확인 단계를 정한다",
     detail:
-      "UI 미리보기는 unsafe를 쓸 수 있지만 배송·타망 지급은 safe 또는 finalized와 중복 방지 effect ID를 함께 확인합니다. Chain confirmation이 stablecoin 준비금이나 상환 가능성까지 보증하지는 않습니다.",
-    input: "generation · receipt · head · effect ID",
+      "미리보기는 unsafe로 할 수 있다. 배송이나 다른 네트워크로의 지급에는 safe 또는 finalized와 중복 방지 식별자를 확인한다. 블록이 확정돼도 스테이블코인의 준비금이나 상환 능력까지 보장되지는 않는다.",
+    input: "세대 · 영수증 · 헤드 · 처리 ID",
     decision: "네 조건을 AND로 판정",
     state: "승인 또는 보류",
     effect: "정책을 통과한 효과만 1회 실행",
@@ -83,7 +83,7 @@ const SCENES = [
 
 const NOTES = SCENES.map(
   (scene, index) =>
-    `${LABELS[index]}. ${scene.title} ${scene.detail} 현재 상태는 ${scene.state}입니다.`,
+    `${LABELS[index]}. ${scene.title} ${scene.detail} 현재 상태 · ${scene.state}`,
 );
 
 export default function ModernGiwaNodeViz() {
@@ -92,10 +92,10 @@ export default function ModernGiwaNodeViz() {
 
   return (
     <VizFrame
-      eyebrow="GIWA Sepolia · 거래 T · L2 block 120"
-      title="거래가 보이는 순간부터 외부 효과를 승인하는 순간까지 같은 증거 사슬을 따라갑니다"
-      description="op-node가 무엇을 결정하고 op-reth가 무엇을 실행하는지, unsafe·safe·finalized가 언제 바뀌는지를 한 거래로 연결합니다."
-      note="120·118·115는 설명용 높이입니다. 실제 운영에서는 높이만 보지 않고 block hash, L1 origin과 ancestry를 함께 확인합니다."
+      eyebrow="GIWA Sepolia · 거래 T · L2 블록 120"
+      title="거래 T가 화면에 보인 뒤 외부 지급을 승인할 때까지"
+      description="op-node가 입력을 정하고 op-reth가 실행하는 과정을 따라가며 unsafe, safe, finalized가 언제 바뀌는지 살핀다."
+      note="120·118·115는 예시의 블록 높이다. 실제로는 블록 해시, 기준 L1 블록과 조상 관계를 함께 확인한다."
       documentFlow
       canvasClassName="p-3 sm:p-6"
     >
@@ -115,7 +115,7 @@ export default function ModernGiwaNodeViz() {
               {LABELS.map((label, index) => (
                 <div
                   key={label}
-                  className={`border px-1 py-2 text-center text-[9px] font-black ${
+                  className={`border px-1 py-2 text-center text-xs font-black ${
                     index === scenes.active
                       ? "border-primary bg-primary/10"
                       : index < scenes.active
@@ -130,7 +130,7 @@ export default function ModernGiwaNodeViz() {
 
             <div className="grid gap-px bg-border p-px lg:grid-cols-[minmax(0,1.45fr)_minmax(13rem,0.55fr)]">
               <div className="min-w-0 bg-background p-4 sm:p-5">
-                <p className="text-[10px] font-black text-primary">
+                <p className="text-xs font-black text-primary">
                   지금 답할 질문 · {LABELS[scenes.active]}
                 </p>
                 <h4 className="mt-2 break-keep text-base font-black leading-6 sm:text-lg">
@@ -141,14 +141,14 @@ export default function ModernGiwaNodeViz() {
                 </p>
               </div>
               <div className="min-w-0 bg-background p-4 sm:p-5">
-                <p className="text-[9px] font-bold text-muted-foreground">
+                <p className="text-xs font-bold text-muted-foreground">
                   이 단계에서 확정된 것
                 </p>
                 <p className="mt-2 border-l-2 border-primary pl-3 font-mono text-xs font-black leading-5">
                   {scene.state}
                 </p>
-                <p className="mt-4 break-keep text-[9px] leading-5 text-muted-foreground">
-                  앞 단계의 성공을 다음 단계의 성공으로 바꾸어 읽지 않습니다.
+                <p className="mt-4 break-keep text-xs leading-5 text-muted-foreground">
+                  앞 단계가 끝나도 다음 단계는 별도로 확인한다.
                 </p>
               </div>
             </div>
@@ -166,10 +166,10 @@ export default function ModernGiwaNodeViz() {
                     index === 3 ? "border-primary/60" : "border-border"
                   }`}
                 >
-                  <p className="text-[9px] font-bold text-muted-foreground">
+                  <p className="text-xs font-bold text-muted-foreground">
                     {label}
                   </p>
-                  <p className="mt-2 break-keep font-mono text-[10px] font-black leading-5 sm:text-xs">
+                  <p className="mt-2 break-keep font-mono text-xs font-black leading-5 sm:text-xs">
                     {value}
                   </p>
                 </article>

@@ -2178,9 +2178,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/hyperliquid": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "한 주문의 서명·체결·수수료·담보·청산과 Core/EVM/외부 자금 이동을 각각의 기록으로 이어야 실제 결과를 알 수 있습니다.",
-    "sharedGate": "동일 사례·수량·상태를 본문, 원문 적용, 코드 주석, 기초6·심화4문제에서 보존합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "한 주문의 체결 수량과 수수료를 담보 기록에 대조한다. 거래를 맡은 Core와 응용 프로그램이 쓰는 EVM의 장부를 나눠 보고 돈을 옮겼을 때 어느 쪽 잔액이 바뀌는지 확인한다.",
+    "sharedGate": "주문 결과와 담보 잔액을 서로 다른 기록에서 찾고, 외부 이체가 끝났다는 근거를 확인한다."
   },
   "blockchain/robinhood-chain-blob-demand": {
     "action": "keep",
@@ -2558,9 +2558,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/uniswap-v2": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "한 풀의 입력100이 실제 잔액·수수료 조정·불변식 검사를 통과하는 경로에서 지분·일시 인출·누적 가격까지 같은 저장 상태가 담당하는 역할을 나눕니다. 파생 기능을 별도 소개 없이 섞지 않고 원문 함수의 진입점마다 이 풀의 수치를 적용하므로 구현 단위를 유지합니다.",
-    "sharedGate": "정수출력90661089와조정곱을고정core4dd5906·periphery원문으로대조하고 선택적 프로토콜 지분발행 및 동일자산 일시인출의상환올림·시간가중누적의단위를검산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "A와 B가 각각 1,000개인 풀에 A를 100개 넣었을 때의 결과를 따라간다. 교환 전후의 잔액은 지분을 계산하거나 일정 시간의 가격을 읽을 때도 필요하다.",
+    "sharedGate": "B의 최소 단위로 계산한 출력 90,661,089와 수수료를 반영한 잔액의 곱을 검산한다. 같은 기록을 써서 지분과 누적 가격의 단위를 구별한다."
   },
   "ai/reverse-mode-autodiff": {
     "action": "keep",
@@ -6127,7 +6127,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/backprop-optimization": "ea01f59f0278b577",
   "ai/reverse-mode-autodiff": "701c64bd2c37ad7e",
   "blockchain/aave-v3": "0ce176346a07a948",
-  "blockchain/uniswap-v2": "6caa72df62555e4c",
+  "blockchain/uniswap-v2": "8d1671bd38471d2d",
   "ai/activation-functions": "4c7c03ab7af3bc9d",
   "ai/adam-optimizer": "ac412ef68efbdda3",
   "ai/gated-activations": "91f6df1efb02058e",
@@ -6398,7 +6398,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "banking/repo-and-collateral-funding":"d36348da85f972d1",
 "blockchain/ethereum-future-roadmap":"4f620bfba15699ff",
 "blockchain/glamsterdam-block-execution":"d4a7145b9bb8afa4",
-"blockchain/hyperliquid":"1abc93d64a2a635a",
+"blockchain/hyperliquid":"21090e57370c648c",
 "blockchain/pq-account":"7518ae9d17a5333e",
 "blockchain/robinhood-chain-blob-demand":"bda64fad7eeab2e1",
 "blockchain/robinhood-chain-settlement":"3bbe51a23b377919",

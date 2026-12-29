@@ -5,26 +5,26 @@ import SceneShell from "./SceneShell";
  * op-reth가 parent 119 위에서 실행해 payload·receipt·state root를 기준 node와 비교한다. 다르면 safe head를 전진시키지 않는다.
  */
 const ROWS = [
-  { who: "Sequencer", input: "거래 T", output: "block 120 먼저 배포" },
-  { who: "op-node", input: "L1 data · batch frame · rollup 규칙", output: "payload P120" },
-  { who: "op-reth", input: "parent state S119 · P120", output: "receipt, state root" },
-  { who: "기준 node 비교", input: "같은 L1 view의 payload · receipt · state root", output: "같으면 safe 전진" },
+  { who: "시퀀서", input: "거래 T", output: "블록 120 먼저 배포" },
+  { who: "op-node", input: "L1 데이터 · 프레임 · 롤업 규칙", output: "페이로드 P120" },
+  { who: "op-reth", input: "직전 상태 S119 · P120", output: "영수증과 상태 루트" },
+  { who: "기준 노드와 비교", input: "같은 L1에서 얻은 페이로드, 영수증, 상태 루트", output: "같으면 safe 전진" },
 ] as const;
 
 const SCENES = [
-  { label: "빠른 길: 먼저 보입니다", summary: "unsafe · 교체될 수 있음", note: "사용자는 빠르게 결과를 보지만 이 branch는 아직 교체될 수 있습니다. 이 위치가 unsafe head입니다." },
-  { label: "느린 길: L1에서 다시 만듭니다", summary: "순서와 규칙을 해석", note: "op-node는 L1 block·receipt·beacon data와 batch frame(L2 거래 조각)을 rollup 규칙대로 읽어 payload를 정합니다." },
-  { label: "EVM으로 실행합니다", summary: "S119 + P120 → S120", note: "op-reth는 payload를 parent state 위에서 EVM으로 실행합니다. Receipt는 실행 결과 기록, state root는 실행 뒤 상태의 해시입니다." },
-  { label: "결과가 같을 때만 전진합니다", summary: "다르면 safe 전진 금지", note: "Safe head는 L1 batch에서 재구성된 head입니다. 세 값 중 하나라도 기준 node와 다르면 전진시키면 안 됩니다." },
+  { label: "먼저 보인 블록", summary: "unsafe · 교체될 수 있음", note: "사용자에게 빨리 보이는 블록이다. 아직 다른 갈래로 바뀔 수 있는 이 위치가 unsafe 헤드다." },
+  { label: "L1 입력으로 재구성", summary: "순서와 규칙을 해석", note: "op-node가 L1 블록, 영수증, 비콘 데이터와 거래 묶음의 프레임(L2 거래 조각)을 롤업 규칙대로 읽어 페이로드를 만든다." },
+  { label: "EVM으로 실행한다", summary: "S119 + P120 → S120", note: "op-reth가 직전 상태에서 EVM으로 페이로드를 실행한다. 영수증은 실행 결과를 기록하고 상태 루트는 실행 뒤 상태를 해시값으로 나타낸다." },
+  { label: "결과가 같을 때만 전진한다", summary: "다르면 safe 전진 금지", note: "safe 헤드는 L1 거래 묶음에서 재구성한 위치다. 세 값 중 하나라도 기준 노드와 다르면 이 위치를 앞당기지 않는다." },
 ] as const;
 
 export default function DerivationPathViz() {
   return (
     <SceneShell
       eyebrow="같은 block으로 가는 두 길"
-      title="먼저 보인 block 120을 L1 입력에서 다시 만들어 맞춰 봅니다"
-      description="칸 하나가 한 단계입니다. 굵은 이름이 처리 주체, 화살표 뒤가 결과, 아랫줄이 입력입니다."
-      ariaLabel="Sequencer, op-node, op-reth, 기준 node 비교로 이어지는 block 120 재현 단계"
+      title="블록 120을 L1 입력에서 다시 만들어 맞춰 본다"
+      description="한 칸이 한 단계다. 굵은 이름은 처리 주체를 나타낸다. 화살표 뒤가 결과이고 아랫줄이 입력이다."
+      ariaLabel="시퀀서, op-node, op-reth, 기준 노드와 비교로 이어지는 block 120 재현 단계"
       scenes={SCENES}
       render={(active) => (
         <div className="space-y-1.5">

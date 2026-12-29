@@ -34,24 +34,24 @@ const OUT = "#94a3b8";
 
 const SCENES = [
   {
-    label: "수수료는 step마다 생깁니다",
+    label: "구간마다 생긴 수수료",
     summary: `${fmt(FEE1, 4)} + ${fmt(FEE2, 4)} = 0.1200`,
-    note: "첫 step(√P 2→2.5)에서는 활성 유동성 60일 때 약 0.0903, 경계를 넘은 둘째 step(2.5→2.5988)에서는 활성 유동성 100일 때 약 0.0297이 생깁니다.",
+    note: "첫 구간(√P 2→2.5)에서는 활성 유동성이 60일 때 약 0.0903이 생긴다. 둘째 구간(2.5→2.5988)에서는 활성 유동성이 100일 때 약 0.0297이 생긴다.",
   },
   {
-    label: "유동성 1당으로 global에 쌓습니다",
+    label: "유동성 1단위당 누적값",
     summary: `f_global 증가 ≈ ${fmt(G1 + G2, 6)}`,
-    note: `Pool은 수수료를 그때의 활성 유동성으로 나눠 f_global에 더합니다. 첫 step은 0.0903/60 ≈ ${fmt(G1, 6)}, 둘째 step은 0.0297/100 ≈ ${fmt(G2, 6)}입니다. 같은 수수료라도 유동성이 많을 때 생기면 1당 몫이 작습니다.`,
+    note: `풀은 수수료를 당시 활성 유동성으로 나눠 f_global에 더한다. 첫 구간은 0.0903/60 ≈ ${fmt(G1, 6)}, 둘째 구간은 0.0297/100 ≈ ${fmt(G2, 6)}이다. 수수료가 같아도 유동성이 크면 1단위당 몫이 작다.`,
   },
   {
-    label: "Alice: 빼낼 바깥 몫이 없습니다",
+    label: "두 구간에 참여한 Alice",
     summary: `${fmt(G1 + G2, 6)} × 60 ≈ ${fmt(ALICE, 4)}`,
-    note: "범위 아래·위에서 생긴 몫을 f_below·f_above, 범위 안 몫을 f_inside라 합니다. Alice 범위 1~3은 두 step을 모두 덮으므로 f_below와 f_above가 0이고 f_inside가 f_global 증가분 전체입니다. 여기에 L 60을 곱하면 본문의 약 0.1081입니다.",
+    note: "구간 아래와 위의 몫을 f_below와 f_above, 안쪽 몫을 f_inside라 한다. Alice의 구간 1~3은 두 단계를 모두 포함해 바깥쪽 몫이 0이다. f_global 전체 증가분이 f_inside이므로 L 60을 곱하면 약 0.1081이다.",
   },
   {
-    label: "Bob: 첫 step은 lower 아래 몫입니다",
+    label: "첫 구간에 참여하지 않은 Bob",
     summary: `${fmt(G2, 6)} × 40 ≈ ${fmt(BOB, 4)}`,
-    note: `Bob 범위는 2.5에서 시작하므로 첫 step의 ${fmt(G1, 6)}은 그의 lower 경계 아래(f_below)에서 생긴 몫입니다. 이를 빼면 f_inside는 둘째 step의 ${fmt(G2, 6)}뿐이고, L 40을 곱하면 약 0.0119입니다. 두 몫을 더하면 0.12입니다.`,
+    note: `Bob의 구간은 2.5에서 시작해 첫 단계의 ${fmt(G1, 6)}은 아래쪽 경계 밖의 몫(f_below)이다. 이를 빼면 f_inside에는 둘째 단계의 ${fmt(G2, 6)}만 남는다. 여기에 L 40을 곱하면 약 0.0119다. 두 사람의 몫은 합쳐서 0.12다.`,
   },
 ] as const;
 
@@ -85,9 +85,9 @@ export default function FeeInsideViz() {
   return (
     <SceneShell
       eyebrow="수수료 0.12 나누기 · 설명용 연속값"
-      title="같은 누적값에서 range 밖 몫을 빼면 position별 수수료가 남습니다"
-      description="위는 √P 축 위의 두 step과 두 범위, 아래는 유동성 1당 누적값(f_global)입니다. 이 교환 직전 누적값과 f_last를 0으로 두고 증가분만 보며(가정), Q128 배율은 생략했습니다."
-      ariaLabel="두 step의 수수료가 유동성 1당 누적값으로 쌓이고 Alice와 Bob의 range 안 몫으로 나뉘는 과정"
+      title="누적값에서 구간 밖의 몫을 빼면 포지션별 수수료가 남는다"
+      description="위는 √P 축에서 본 교환의 두 단계와 두 포지션의 구간이다. 아래는 유동성 1단위당 누적값(f_global)이다. 교환 직전의 누적값과 f_last가 0이라고 가정해 증가분만 살펴본다. Q128 배율은 생략했다."
+      ariaLabel="두 단계의 수수료를 유동성 1단위마다 누적한 뒤 Alice와 Bob의 구간에 따라 나누는 과정"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>

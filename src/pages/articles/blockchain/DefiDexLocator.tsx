@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { bookVolumeHref, findBookNeighbors } from "@/content/book-toc/resolve";
 import { defiArticles } from "@/content/blockchain/articlesDeFi";
 
 const PARENT_HREF = "/cs/blockchain?sub=defi-dex";
@@ -40,7 +41,7 @@ export default function DefiDexLocator({
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">{question}</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
-          <p className="text-[10px] font-bold text-muted-foreground">직속 부모 지도</p>
+          <p className="text-[10px] font-bold text-muted-foreground">같은 주제의 글</p>
           <Link to={PARENT_HREF} className="mt-1 block text-sm font-bold leading-6 hover:text-primary">
             탈중앙화 거래소 ↗
           </Link>
@@ -81,21 +82,35 @@ export function DefiDexMapReturn({
   currentSlug: string;
   closure: string;
 }) {
-  const currentIndex = dexArticles.findIndex((article) => article.slug === currentSlug);
-  const previous = dexArticles[currentIndex - 1];
-  const next = dexArticles[currentIndex + 1];
+  const location = findBookNeighbors(`blockchain/${currentSlug}`);
 
   return (
-    <section id="return-map" className="scroll-mt-20 border-y border-border py-6">
-      <h2 className="text-xs font-bold text-primary">부모 지도에 돌려줄 사실</h2>
+    <aside id="return-map" aria-labelledby="dex-summary" className="not-prose scroll-mt-20 border-y border-border py-6">
+      <p id="dex-summary" className="text-sm font-bold text-primary">이 글에서 확인한 것</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">{closure}</p>
-      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs">
-        <Link to={PARENT_HREF} className="inline-flex min-h-11 items-center border-b border-border font-bold hover:border-primary hover:text-primary">
-          직속 부모: 탈중앙화 거래소 ↗
+      <nav aria-label="목차와 앞뒤 글" className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {location && (
+          <Link
+            to={bookVolumeHref(location.book.category, location.volume.id, location.chapter.id)}
+            className="inline-flex min-h-11 items-center font-bold hover:text-primary hover:underline"
+          >
+            {location.volume.number}권 {location.chapter.number}장 · {location.chapter.title} 목차
+          </Link>
+        )}
+        {location?.previous && (
+          <Link to={location.previous.href} className="inline-flex min-h-11 items-center hover:text-primary hover:underline">
+            ← {location.previous.title}
+          </Link>
+        )}
+        {location?.next && (
+          <Link to={location.next.href} className="inline-flex min-h-11 items-center hover:text-primary hover:underline">
+            {location.next.title} →
+          </Link>
+        )}
+        <Link to={PARENT_HREF} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary hover:underline">
+          탈중앙화 거래소 글 모아 보기 ↗
         </Link>
-        {previous ? <Link to={`/cs/blockchain/${previous.slug}`} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary">← {previous.title}</Link> : null}
-        {next ? <Link to={`/cs/blockchain/${next.slug}`} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary">{next.title} →</Link> : null}
-      </div>
-    </section>
+      </nav>
+    </aside>
   );
 }

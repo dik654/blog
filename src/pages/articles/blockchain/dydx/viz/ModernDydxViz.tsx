@@ -5,11 +5,11 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = [
   "주문 서명",
-  "로컬 접수",
-  "매칭 후보",
+  "노드 접수",
+  "체결 후보",
   "블록 제안",
   "제안 검사",
-  "상태 실행",
+  "상태 변경",
   "블록 확정",
   "조회 화면",
 ] as const;
@@ -17,36 +17,36 @@ const SCENES = [
 const SHORT = ["서명", "접수", "후보", "제안", "검사", "실행", "확정", "조회"] as const;
 
 const NOTES = [
-  "Alice는 10계약 매수 주문을, Bob은 6계약 매도 주문을 서명합니다. 이 시점에는 상대방·체결 수량·최종 잔액이 아직 정해지지 않았습니다.",
-  "Short-term 주문은 CheckTx를 통과한 노드의 MemClob에 들어가 gossip됩니다. 한 노드의 접수 응답과 모든 검증자가 공유하는 committed state는 다른 사실입니다.",
-  "Alice는 이미 2계약, Bob은 1계약 체결됐다고 가정합니다. 남은 8과 5 중 작은 5가 가격 조건을 통과한 candidate이며 담보 검사는 아직 남았습니다.",
-  "이번 proposer는 local operations queue에서 주문 배치·5계약 match·제거를 뽑아 MsgProposedOperations를 block candidate의 정해진 위치에 넣습니다.",
-  "다른 validator의 ProcessProposal은 transaction을 해석하고 순서·필수 injected message·ValidateBasic을 검사합니다. 여기서 ACCEPT해도 fill state가 아직 commit된 것은 아닙니다.",
-  "FinalizeBlock 실행에서 ProposedOperations handler가 operation queue를 순서대로 처리합니다. 잔량·중복·담보·position 규칙을 통과한 5계약만 balance·position·fill·fee·event 변화가 됩니다.",
-  "CometBFT가 block을 결정하고 application commit이 끝난 뒤 chain state가 authoritative settlement가 됩니다. 제안자가 봤던 모든 local 주문을 포함했다는 공정성까지 뜻하지는 않습니다.",
-  "Indexer는 versioned block events를 PostgreSQL query view로 바꿉니다. API가 느리거나 projection이 틀려도 chain settlement owner가 바뀌지는 않으며 retained source로 대조·재생해야 합니다.",
+  "앨리스는 10계약 매수 주문에, 밥은 6계약 매도 주문에 서명한다. 상대방과 체결 수량, 최종 잔액은 아직 정해지지 않았다.",
+  "단기 주문은 CheckTx 검사를 통과한 노드의 메모리 주문장에 들어가 이웃에게 전해진다. 한 노드가 접수해도 모든 검증자가 공유하는 기록으로 확정되지는 않는다.",
+  "앨리스는 이미 2계약, 밥은 1계약이 체결됐다고 가정한다. 가격이 맞으면 남은 8과 5 중 작은 5가 후보가 된다. 담보 검사는 아직 남았다.",
+  "제안자는 자기 노드의 대기열에서 주문 등록과 5계약 체결, 주문 제거 작업을 고른 뒤 MsgProposedOperations에 묶어 제안 블록의 정해진 자리에 넣는다.",
+  "다른 검증자는 ProcessProposal에서 거래를 읽고 순서, 필수로 삽입하는 메시지, ValidateBasic 결과를 확인한다. ACCEPT가 나와도 체결 기록은 아직 확정되지 않았다.",
+  "FinalizeBlock에서 ProposedOperations 처리기가 대기열 순서대로 작업을 실행한다. 잔량, 중복, 담보와 포지션 규칙을 통과한 5계약만 잔액, 포지션, 체결, 수수료와 이벤트 기록에 반영된다.",
+  "CometBFT가 블록을 결정하고 프로그램이 상태 저장을 마치면 체인의 기록을 정산 기준으로 삼는다. 제안자가 본 모든 주문을 공정하게 포함했다는 뜻은 아니다.",
+  "인덱서는 버전이 붙은 블록 이벤트로 PostgreSQL 조회용 장부를 만든다. API가 늦거나 화면이 틀려도 정산 기준은 체인이다. 이때 보관한 원본으로 대조하고 장부를 다시 만든다.",
 ] as const;
 
 const NODES = [
-  ["CLIENT", "bid 10 · ask 6"],
-  ["MEMCLOB", "node-local view"],
-  ["MATCH", "candidate 5"],
-  ["PREPARE", "operations tx"],
+  ["CLIENT", "매수 10 · 매도 6"],
+  ["MEMCLOB", "각 노드의 주문장"],
+  ["MATCH", "후보 5"],
+  ["PREPARE", "작업 묶음"],
   ["PROCESS", "ACCEPT / REJECT"],
-  ["FINALIZE", "risk · balances"],
-  ["COMMIT", "chain state"],
-  ["INDEXER", "query projection"],
+  ["FINALIZE", "위험과 잔액"],
+  ["COMMIT", "체인 상태"],
+  ["INDEXER", "조회 장부"],
 ] as const;
 
 const STATE = [
-  ["소유 상태", "서명한 intent", "권위", "사용자", "아직 없음", "체결"],
-  ["소유 상태", "open order view", "권위", "각 노드", "차이 가능", "도착 순서"],
-  ["소유 상태", "operations queue", "권위", "proposer local", "상한", "5계약"],
-  ["소유 상태", "candidate block", "권위", "proposer", "포함", "MsgProposedOperations"],
-  ["소유 상태", "proposal verdict", "권위", "validator", "결과", "ACCEPT"],
-  ["소유 상태", "working state", "권위", "application", "변경", "positions · balances"],
-  ["소유 상태", "committed state", "권위", "consensus", "확정", "fill 5"],
-  ["소유 상태", "read model", "권위", "indexer", "파생", "API response"],
+  ["기록", "서명한 요청", "관리 주체", "사용자", "아직 없음", "체결"],
+  ["기록", "미체결 주문", "관리 주체", "각 노드", "차이 가능", "도착 순서"],
+  ["기록", "작업 대기열", "관리 주체", "제안자 노드", "상한", "5계약"],
+  ["기록", "제안 블록", "관리 주체", "제안자", "포함", "MsgProposedOperations"],
+  ["기록", "제안 판정", "관리 주체", "검증자", "결과", "ACCEPT"],
+  ["기록", "실행 중 상태", "관리 주체", "프로그램", "변경", "포지션과 잔액"],
+  ["기록", "확정 상태", "관리 주체", "합의", "확정", "체결 5"],
+  ["기록", "조회용 기록", "관리 주체", "인덱서", "파생", "API 응답"],
 ] as const;
 
 function Trace({ active }: { active: number }) {
@@ -61,30 +61,30 @@ function Trace({ active }: { active: number }) {
   }, [active]);
 
   return (
-    <div aria-label="Alice와 Bob의 주문이 로컬 MemClob에서 committed settlement와 indexer view까지 이동하는 경로">
-      <div ref={ref} className="overflow-x-auto">
-        <div className="grid grid-cols-8 gap-px bg-border p-px" style={{ width: "max(100%, 900px)" }}>
+    <div aria-label="앨리스와 밥의 주문이 메모리 주문장에서 정산과 조회 화면까지 가는 경로">
+      <div ref={ref} className="overflow-x-auto sm:overflow-x-visible">
+        <div className="grid grid-cols-2 gap-px bg-border p-px sm:grid-cols-4">
           {NODES.map(([name, value], index) => (
             <div
               key={name}
               data-dydx-node={index}
-              className={`relative min-w-0 bg-background px-2 py-3 sm:min-h-24 ${index === active ? "ring-2 ring-inset ring-primary" : index < active ? "opacity-75" : "opacity-35"}`}
+              className={`relative min-w-0 bg-background px-2 py-3 [overflow-wrap:anywhere] sm:min-h-24 ${index === active ? "ring-2 ring-inset ring-primary" : index < active ? "opacity-75" : "opacity-35"}`}
             >
               <div className="flex items-start justify-between gap-2">
-                <span className="font-mono text-[8px] font-black text-primary">{name}</span>
-                <span className="font-mono text-[8px] text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-xs font-black text-primary">{name}</span>
+                <span className="font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
               </div>
-              <strong className="mt-3 block break-keep text-center font-mono text-[10px] leading-5 sm:text-xs">{value}</strong>
-              {index < NODES.length - 1 ? <span aria-hidden className="absolute -right-1 top-1/2 z-10 h-2 w-2 -translate-y-1/2 rotate-45 border-r border-t border-primary bg-background" /> : null}
+              <strong className="mt-3 block break-keep text-center font-mono text-xs leading-5 sm:text-xs">{value}</strong>
+              {index % 2 === 0 ? <span aria-hidden className="absolute -right-1 top-1/2 z-10 h-2 w-2 -translate-y-1/2 rotate-45 border-r border-t border-primary bg-background" /> : null}
             </div>
           ))}
         </div>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-px bg-border p-px text-center text-[9px] leading-4 sm:text-xs sm:leading-5">
+      <div className="mt-3 grid grid-cols-3 gap-px bg-border p-px text-center text-xs leading-4 sm:text-xs sm:leading-5">
         {[0, 1, 2].map((index) => (
-          <div key={STATE[active][index * 2]} className="min-w-0 bg-background px-2 py-3">
+          <div key={STATE[active][index * 2]} className="min-w-0 bg-background px-2 py-3 [overflow-wrap:anywhere]">
             <span className="block break-keep text-muted-foreground">{STATE[active][index * 2]}</span>
-            <strong className="mt-1 block break-keep text-primary">{STATE[active][index * 2 + 1]}</strong>
+            <strong className="mt-1 block break-all text-primary">{STATE[active][index * 2 + 1]}</strong>
           </div>
         ))}
       </div>
@@ -106,10 +106,10 @@ export function DydxOrderLifecycleViz() {
 
   return (
     <VizFrame
-      eyebrow="한 주문의 전체 경로 · Alice bid 10 · Bob ask 6"
-      title="접수된 주문은 proposer의 후보를 거쳐 block에 실행·확정된 뒤에만 settlement가 됩니다"
-      description="로컬 주문장, 제안 판정, 애플리케이션 상태와 조회용 장부는 서로 다른 주체가 소유합니다."
-      note="그림은 dYdX Chain protocol/v9.7.1의 short-term order 경로를 축약합니다. TWAP·conditional·liquidation은 별도 operation을 추가합니다."
+      eyebrow="한 주문의 전체 경로 · 앨리스 매수 10 · 밥 매도 6"
+      title="제안한 주문을 실행하고 블록을 확정해야 정산이 끝난다"
+      description="노드의 주문장, 제안 판정, 프로그램 상태, 조회 장부를 관리하는 주체는 각각 다르다."
+      note="dYdX Chain protocol/v9.7.1의 단기 주문 경로를 간추렸다. TWAP 주문, 조건부 주문과 청산에는 별도 작업이 추가된다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >
@@ -119,13 +119,13 @@ export function DydxOrderLifecycleViz() {
         data-dydx-scene={scenes.active}
         tabIndex={0}
         role="group"
-        aria-label="dYdX 주문의 접수부터 indexer 조회까지 여덟 장면으로 추적"
+        aria-label="dYdX 주문의 접수부터 인덱서 조회까지 여덟 장면으로 추적"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <div data-viz-scene-stage>
-          <div ref={tabsRef} className="overflow-x-auto">
-            <div className="grid grid-cols-8 gap-px bg-border p-px" style={{ width: "max(100%, 620px)" }}>
+          <div ref={tabsRef} className="overflow-x-auto sm:overflow-x-visible">
+            <div className="grid grid-cols-4 gap-px bg-border p-px lg:grid-cols-8">
               {SCENES.map((scene, index) => (
                 <button
                   type="button"
@@ -134,15 +134,15 @@ export function DydxOrderLifecycleViz() {
                   onClick={() => scenes.setActive(index)}
                   className={`min-h-11 min-w-0 bg-background px-1 py-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:py-2 ${index === scenes.active ? "text-primary" : index < scenes.active ? "text-foreground" : "text-muted-foreground"}`}
                 >
-                  <span className="block font-mono text-[8px] font-black">{String(index + 1).padStart(2, "0")}</span>
-                  <strong className="mt-1 block break-keep text-[7px] leading-3 lg:hidden">{SHORT[index]}</strong>
-                  <strong className="mt-1 hidden break-keep text-[8px] leading-3 lg:block">{scene}</strong>
+                  <span className="block font-mono text-xs font-black">{String(index + 1).padStart(2, "0")}</span>
+                  <strong className="mt-1 block break-keep text-xs leading-3 lg:hidden">{SHORT[index]}</strong>
+                  <strong className="mt-1 hidden break-keep text-xs leading-3 lg:block">{scene}</strong>
                 </button>
               ))}
             </div>
           </div>
           <div className="mt-2 sm:mt-3"><Trace active={scenes.active} /></div>
-          <p data-scene-note className="mt-2 min-h-[10rem] border-l-2 border-primary/50 pl-2.5 text-[10px] leading-4 text-muted-foreground sm:mt-3 sm:min-h-[6.5rem] sm:pl-4 sm:text-sm sm:leading-6">
+          <p data-scene-note className="mt-2 min-h-[10rem] border-l-2 border-primary/50 pl-2.5 text-xs leading-4 text-muted-foreground sm:mt-3 sm:min-h-[6.5rem] sm:pl-4 sm:text-sm sm:leading-6">
             {NOTES[scenes.active]}
           </p>
         </div>
@@ -155,25 +155,25 @@ export function DydxOrderLifecycleViz() {
 
 export function OrderPathViz() {
   const rows = [
-    ["short-term", "flag 0", "CheckTx · MemClob", "block height 만료"],
-    ["long-term", "flag 64", "KV state · MemClob", "block time 만료"],
-    ["conditional", "flag 32", "KV state · trigger queue", "oracle trigger"],
-    ["TWAP", "flag 128", "KV state · suborders", "시간별 실행"],
+    ["단기", "flag 0", "CheckTx · MemClob", "블록 높이로 만료"],
+    ["장기", "flag 64", "KV 저장소 · MemClob", "블록 시각으로 만료"],
+    ["조건부", "flag 32", "KV 저장소 · 조건 대기열", "외부 가격 조건"],
+    ["TWAP", "flag 128", "KV 저장소 · 하위 주문", "시간별 실행"],
   ] as const;
   return (
     <VizFrame
-      eyebrow="OrderId가 고르는 보존 경로"
-      title="모든 주문이 같은 orderbook 상태에 저장되지는 않습니다"
-      description="flag는 단순 UI 분류가 아니라 gossip·KV state·expiry·trigger 경로를 바꿉니다."
-      note="v9.7.1은 TWAP suborder flag 256도 stateful order로 다룹니다."
+      eyebrow="OrderId와 주문 보관"
+      title="주문 종류에 따라 저장하는 곳이 달라진다"
+      description="구분값(flag)에 따라 주문 전파와 저장, 만료 기준과 실행 조건이 달라진다."
+      note="v9.7.1은 구분값이 256인 TWAP 하위 주문의 상태도 저장한다."
       canvasClassName="p-2 sm:p-5"
     >
       <div className="grid gap-px bg-border p-px md:grid-cols-4">
         {rows.map(([kind, flag, store, expiry]) => (
           <div className="min-w-0 bg-background p-4" key={kind}>
-            <div className="flex items-center justify-between gap-2"><strong className="text-sm">{kind}</strong><span className="font-mono text-[9px] text-primary">{flag}</span></div>
+            <div className="flex items-center justify-between gap-2"><strong className="text-sm">{kind}</strong><span className="font-mono text-xs text-primary">{flag}</span></div>
             <p className="mt-3 break-keep text-xs font-bold">{store}</p>
-            <p className="mt-2 break-keep text-[10px] leading-5 text-muted-foreground">{expiry}</p>
+            <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">{expiry}</p>
           </div>
         ))}
       </div>
@@ -183,25 +183,25 @@ export function OrderPathViz() {
 
 export function AuthorityViz() {
   const rows = [
-    ["로컬", "MemClob · operations queue", "각 validator", "다를 수 있음"],
-    ["후보", "MsgProposedOperations", "이번 proposer", "검사 전"],
-    ["합의", "committed balances · positions · fills", "CometBFT + app", "권위 있음"],
-    ["파생", "PostgreSQL query projection", "Indexer", "재구성 가능"],
+    ["로컬", "MemClob · 작업 대기열", "각 검증자", "다를 수 있음"],
+    ["후보", "MsgProposedOperations", "이번 제안자", "검사 전"],
+    ["합의", "확정 잔액과 포지션, 체결", "CometBFT와 앱", "정산 기준"],
+    ["파생", "PostgreSQL 조회 장부", "Indexer", "재구성 가능"],
   ] as const;
   return (
     <VizFrame
       eyebrow="상태 소유권"
-      title="주문 화면에 보인 상태와 합의로 확정된 상태를 같은 장부로 읽으면 안 됩니다"
-      description="각 층은 서로 다른 목적·수명·복구 경로를 가집니다."
+      title="주문 화면과 확정 장부는 어디서 달라질까?"
+      description="단계마다 기록을 쓰는 목적과 보관 기간, 복구 방법이 다르다."
       canvasClassName="p-2 sm:p-5"
     >
       <div className="grid gap-px bg-border p-px sm:grid-cols-2 lg:grid-cols-4">
         {rows.map(([level, state, owner, property], index) => (
           <div key={level} className={`min-w-0 bg-background p-4 ${index === 2 ? "ring-2 ring-inset ring-primary" : ""}`}>
-            <span className="font-mono text-[9px] font-black text-primary">0{index + 1} · {level}</span>
-            <strong className="mt-3 block break-keep text-xs leading-5">{state}</strong>
-            <p className="mt-2 text-[10px] leading-5 text-muted-foreground">Owner · {owner}</p>
-            <p className="mt-1 text-[10px] leading-5 text-muted-foreground">성질 · {property}</p>
+            <span className="font-mono text-xs font-black text-primary">0{index + 1} · {level}</span>
+            <strong className="mt-3 block break-words text-xs leading-5 [overflow-wrap:anywhere]">{state}</strong>
+            <p className="mt-2 text-xs leading-5 text-muted-foreground">관리 · {owner}</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">성질 · {property}</p>
           </div>
         ))}
       </div>

@@ -20,10 +20,10 @@ const Y_OLD = 14;
 const Y_L2 = 128;
 
 const SCENES = [
-  { label: "reorg 전", summary: "L1 origin a·b·c·d", note: "L2 block마다 어느 L1 block에서 나왔는지(L1 origin)가 있습니다. 아래 줄의 L2 높이가 위 줄의 L1 block을 가리킵니다." },
-  { label: "L1 reorg", summary: "c·d가 canonical에서 빠짐", note: "L1 reorg는 L1의 최신 block이 다른 갈래로 바뀌는 일입니다. 여기서는 c·d 대신 c′·d′가 canonical(정본 갈래)이 되었습니다." },
-  { label: "공통 조상까지 되감기", summary: "“최근 높이 몇 개 삭제”가 아님", note: "op-node는 현재 L1 origin과 새 canonical chain의 공통 조상을 찾습니다. 여기서는 b입니다. Derivation을 그 origin까지 되감습니다." },
-  { label: "batch를 다시 읽기", summary: "높이 + block hash + L1 origin", note: "새 갈래의 batch를 다시 읽어 119·120을 다시 만듭니다. 그래서 운영 로그에는 L2 높이뿐 아니라 block hash와 L1 origin을 함께 남깁니다." },
+  { label: "reorg 전", summary: "L1 origin a·b·c·d", note: "L2 블록마다 기준이 된 L1 블록(L1 origin)이 있다. 아래 줄의 L2 높이가 위 줄의 L1 블록을 가리킨다." },
+  { label: "L1 reorg", summary: "기준 갈래에서 c·d 제외", note: "L1의 최신 블록이 다른 갈래로 바뀌면 기준 갈래도 달라진다. 여기서는 c·d 대신 c′·d′가 기준이 됐다." },
+  { label: "공통 조상까지 되감기", summary: "“최근 높이 몇 개 삭제”가 아님", note: "op-node가 현재 기준 L1 블록과 새 갈래의 공통 조상을 찾는다. 여기서는 b까지 되감고 그곳부터 다시 구성한다." },
+  { label: "거래 묶음을 다시 읽기", summary: "높이 + 블록 해시 + 기준 L1", note: "새 갈래의 거래 묶음을 읽고 119와 120을 다시 만든다. 운영 기록에는 L2 높이와 함께 블록 해시와 기준 L1 블록을 남긴다." },
 ] as const;
 
 function Box({ x, y, label, stroke, fill = "none", color = INK, dash, bold = false }: { x: number; y: number; label: string; stroke: string; fill?: string; color?: string; dash?: string; bold?: boolean }) {
@@ -39,8 +39,8 @@ export default function ReorgRewindViz() {
   return (
     <SceneShell
       eyebrow="L1 reorg 뒤 복구"
-      title="되감는 기준은 L2 높이가 아니라 L1의 공통 조상입니다"
-      description="위쪽이 L1 block, 아래쪽이 L2 block이고 선은 L1 origin입니다. L1 block 이름과 1:1 대응은 설명용(가정)입니다."
+      title="L2 높이만으로 정할 수 없어 L1의 공통 조상까지 되감는다"
+      description="위의 L1 블록과 아래의 L2 블록을 선으로 연결해 어떤 L1 블록을 기준으로 삼았는지(L1 origin) 나타냈다. L1 블록 이름과 1:1 대응은 설명용 가정이다."
       ariaLabel="L1 reorg가 일어난 뒤 공통 조상까지 derivation을 되감아 L2 block을 다시 만드는 과정"
       scenes={SCENES}
       render={(active) => {

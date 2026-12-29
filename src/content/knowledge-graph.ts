@@ -14713,7 +14713,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Constant-product AMM reserve invariant",
     definition:
-      "두 reserve의 곱을 pricing curve로 사용하고 거래 뒤 reserve balance가 fee-adjusted invariant를 만족하도록 output을 제한하는 AMM 상태 계약입니다.",
+      "두 자산 잔액의 곱을 기준으로 교환 비율을 정하는 자동화 시장 조성자(AMM)다. 거래 후 수수료를 반영한 잔액의 곱이 이전보다 작아지지 않게 출력을 제한한다.",
     canonicalHref: "/cs/blockchain/uniswap-v2#overview",
   },
   "v2-fee-adjusted-swap-settlement": {
@@ -14722,7 +14722,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V2 fee-adjusted swap settlement",
     definition:
-      "Pair가 optimistic output과 callback 뒤 실제 balance delta로 input을 관측하고 30-bp fee를 반영한 adjusted product가 이전 reserve product 이상인지 검사하는 settlement입니다.",
+      "Pair는 출력을 먼저 보내고 콜백 뒤 실제 잔액 차이로 입력을 확인한다. 30bp 수수료를 반영한 곱이 이전 두 잔액의 곱 이상이어야 정산한다.",
     canonicalHref: "/cs/blockchain/uniswap-v2#overview",
   },
   "constant-product-lp-divergence-loss": {
@@ -14731,7 +14731,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Constant-product LP divergence loss",
     definition:
-      "같은 초기 자산을 단순 보유한 가치와 arbitrage 뒤 constant-product LP position 가치를 비교한 기회비용이며 fee 수익 전후를 분리하는 metric입니다.",
+      "처음 자산을 그대로 보유한 가치와 차익 거래로 가격이 맞춰진 풀의 LP 지분 가치를 비교한 기회비용이다. 수수료 수입을 반영하기 전과 후를 구분한다.",
     canonicalHref: "/cs/blockchain/uniswap-v2#overview",
   },
   "v2-lp-share-accounting": {
@@ -14740,7 +14740,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V2 LP share accounting",
     definition:
-      "초기 기하평균과 이후 reserve 비례의 작은 몫으로 LP token을 mint하고 optional protocol fee를 sqrt(k) 성장에 대한 share mint로 회계하는 방식입니다.",
+      "처음에는 기하평균으로, 그 뒤에는 두 자산의 입금 비율 중 작은 쪽으로 LP 지분을 발행한다. 선택적 프로토콜 수수료는 √k가 늘어난 만큼에 맞춰 지분을 발행해 처리한다.",
     canonicalHref: "/cs/blockchain/uniswap-v2#pair-contract",
   },
   "v2-router-execution-boundary": {
@@ -14749,7 +14749,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V2 Router quote · execution boundary",
     definition:
-      "Reserve snapshot 기반 path quote와 transaction에 고정한 min/max amount·deadline·recipient, Pair의 실제 settlement를 서로 다른 보장으로 구분하는 실행 경계입니다.",
+      "저장한 잔액으로 계산한 경로별 견적, 거래에 적은 수량 상한·하한과 기한 및 수신자, Pair의 실제 정산 결과는 각각 다른 조건을 확인한다.",
     canonicalHref: "/cs/blockchain/uniswap-v2#router-swap",
   },
   "v2-flash-swap-atomic-settlement": {
@@ -14758,7 +14758,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V2 flash-swap atomic settlement",
     definition:
-      "Pair가 output을 먼저 보내고 callback이 외부 작업과 상환을 마친 뒤 같은 EVM transaction에서 adjusted invariant로 repayment를 검증하거나 전체를 revert하는 흐름입니다.",
+      "Pair가 출력을 먼저 보내면 수신자는 콜백에서 외부 작업을 마치고 갚는다. 같은 EVM 거래에서 조정한 곱으로 상환을 검사하고 조건에 못 미치면 호출을 되돌린다.",
     canonicalHref: "/cs/blockchain/uniswap-v2#flash-swap",
   },
   "v2-cumulative-price-twap": {
@@ -14767,7 +14767,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V2 cumulative-price TWAP",
     definition:
-      "이전 reserve ratio에 경과 시간을 곱해 cumulative price를 누적하고 두 snapshot 차이를 elapsed time으로 나눠 평균 가격을 얻는 oracle building block입니다.",
+      "이전 잔액의 비율에 경과 시간을 곱해 가격을 누적한다. 두 시점의 누적값 차이를 경과 시간으로 나누면 평균 가격을 구하는 기준이 된다.",
     canonicalHref: "/cs/blockchain/uniswap-v2#flash-swap",
   },
   "concentrated-liquidity-range-invariant": {
@@ -14776,7 +14776,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Concentrated-liquidity range invariant",
     definition:
-      "LP liquidity를 선택한 lower·upper price 사이의 shifted constant-product curve로 표현하고 현재 price가 범위를 벗어나면 one-sided token position이 되는 계약입니다.",
+      "LP가 고른 가격 구간의 양 끝에 맞춰 곱이 일정한 곡선을 옮겨 유동성을 나타낸다. 현재 가격이 구간을 벗어나면 한쪽 토큰만 보유하게 된다.",
     canonicalHref: "/cs/blockchain/uniswap-v3#overview",
   },
   "v3-tick-sqrt-price-encoding": {
@@ -14785,7 +14785,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Uniswap V3 tick · sqrtPriceX96 encoding",
     definition:
-      "가격을 1.0001의 signed integer exponent tick과 Q64.96 sqrt price로 연결하고 boundary·rounding·token order를 고정하는 표현 계약입니다.",
+      "가격을 밑이 1.0001인 거듭제곱의 부호 있는 정수 지수와 Q64.96 제곱근 가격으로 나타낸다. 경계와 반올림, 토큰 순서도 함께 정한다.",
     canonicalHref: "/cs/blockchain/uniswap-v3#tick-math",
   },
   "v3-range-token-amounts": {
@@ -14794,7 +14794,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Uniswap V3 range token amounts",
     definition:
-      "Liquidity와 lower·current·upper sqrt prices에서 in-range token0/token1 또는 out-of-range one-sided balances를 계산하는 piecewise amount 식입니다.",
+      "유동성과 아래 경계, 현재, 위 경계의 제곱근 가격으로 수량을 구한다. 구간 안에서는 token0과 token1을, 밖에서는 남은 한쪽 토큰을 계산한다.",
     canonicalHref: "/cs/blockchain/uniswap-v3#tick-math",
   },
   "v3-fee-growth-accounting": {
@@ -14803,7 +14803,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V3 inside fee-growth accounting",
     definition:
-      "Global per-liquidity fee counter에서 tick boundary 아래·위 성장을 빼고 position checkpoint 이후 inside growth만 liquidity에 배분하는 회계입니다.",
+      "전체 수수료 누적값에서 구간 위와 아래의 몫을 뺀다. 포지션의 직전 기록 이후 구간 안에서 늘어난 몫에만 유동성을 곱해 배분한다.",
     canonicalHref: "/cs/blockchain/uniswap-v3#position-nft",
   },
   "v3-initialized-tick-crossing": {
@@ -14812,7 +14812,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V3 initialized-tick crossing",
     definition:
-      "Bitmap에서 다음 initialized tick을 찾고 boundary 도달 시 방향에 맞춰 liquidityNet과 outside accumulator를 전환하는 상태 변경입니다.",
+      "비트맵에서 다음 유동성 경계를 찾아 도착하면 방향에 맞춰 liquidityNet과 바깥쪽 누적값을 전환한다.",
     canonicalHref: "/cs/blockchain/uniswap-v3#swap-algorithm",
   },
   "v3-swap-step-execution": {
@@ -14821,7 +14821,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V3 swap-step execution",
     definition:
-      "현재 sqrt price와 active liquidity에서 다음 tick·price limit·remaining amount 중 먼저 닿는 target까지 exact-in/out amount와 fee를 계산하고 반복하는 swap loop입니다.",
+      "현재 제곱근 가격과 활성 유동성을 기준으로 다음 눈금과 가격 한도, 남은 수량 중 먼저 한계에 닿는 곳까지 계산한다. 입력 또는 출력을 고정해 수량과 수수료를 구하는 단계를 반복한다.",
     canonicalHref: "/cs/blockchain/uniswap-v3#swap-algorithm",
   },
   "lending-reserve-utilization": {
@@ -18517,7 +18517,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Hyperliquid order action lifecycle",
     definition:
-      "지갑이 승인한 주문 action을 API validation, resting order, partial/full fill, cancel·reject 상태로 나누고 nonce·order ID·fill·position 영수증으로 이어 보는 거래 lifecycle입니다.",
+      "지갑에서 주문을 승인한 뒤 API 검증, 대기, 일부 또는 전체 체결, 취소와 거절을 구분하는 과정이다. 요청 식별용 값(nonce), 주문 번호, 체결 이력과 포지션을 대조한다.",
     canonicalHref: "/cs/blockchain/hyperliquid#order-lifecycle",
   },
   "hyperliquid-margin-liquidation-boundary": {
@@ -18526,7 +18526,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "Hyperliquid margin · liquidation boundary",
     definition:
-      "Cross 또는 isolated 범위의 담보에 mark-price 손익·funding과 asset별 유지 증거금을 적용해 position이 유지 가능한지 또는 청산 자격에 들어가는지 판정하는 경계입니다.",
+      "교차 또는 격리 증거금 범위에서 평가가격에 따른 손익과 펀딩을 담보에 반영한다. 자산별 유지 증거금과 비교해 포지션을 유지할 수 있는지, 청산 대상인지 판단한다.",
     canonicalHref: "/cs/blockchain/hyperliquid#margin-liquidation",
   },
   "hyperliquid-hyperbft-core-authority": {
@@ -18535,7 +18535,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HyperBFT · HyperCore authority boundary",
     definition:
-      "API 접수·query view와 validator가 합의한 action 순서 및 HyperCore order·fill·position·balance state를 분리하고 block·state delta로 대조하는 권위 경계입니다.",
+      "API 접수와 조회 화면, 검증자들이 합의한 처리 순서, HyperCore의 주문과 체결, 포지션과 잔액을 구분하는 방법이다. 블록과 상태 변화량으로 결과를 대조한다.",
     canonicalHref: "/cs/blockchain/hyperliquid#consensus",
   },
   "hyperliquid-core-evm-bridge-boundary": {
@@ -18544,7 +18544,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HyperCore · HyperEVM · bridge boundary",
     definition:
-      "HyperCore 금융 상태, HyperEVM transaction/storage와 외부 체인 자산 이동을 precompile·CoreWriter·source/destination receipt로 잇되 각 성공과 finality를 별도로 확인하는 상호운용 경계입니다.",
+      "HyperCore의 금융 기록, HyperEVM 거래와 저장소, 외부 체인의 자산 이동을 연결하는 방식이다. 사전 컴파일 계약과 CoreWriter, 출발지와 도착지 영수증을 대조하되 각 단계의 성공 여부와 확정 시점은 따로 확인한다.",
     canonicalHref: "/cs/blockchain/hyperliquid#hyperevm-bridge",
   },
   "dydx-order-persistence-class": {
@@ -18553,7 +18553,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "dYdX order persistence class",
     definition:
-      "Short-term order의 node-local MemClob·block-height expiry와 long-term·conditional·TWAP order의 KV state lifecycle을 OrderId flags로 나누는 protocol/v9.7.1 계약입니다.",
+      "protocol/v9.7.1에서 OrderId의 구분값에 따라 주문의 보관과 만료 방식을 나누는 규칙이다. 단기 주문은 각 노드의 메모리 주문장에 두고 블록 높이로 만료시킨다. 장기, 조건부, TWAP 주문은 KV에 상태를 저장한다.",
     canonicalHref: "/cs/blockchain/dydx#orderbook-architecture",
   },
   "dydx-proposer-match-validation": {
@@ -18562,7 +18562,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "dYdX proposal · operation validation",
     definition:
-      "Proposer가 local operations queue를 MsgProposedOperations로 묶고 ProcessProposal이 tx 배치·필수 message를 검사한 뒤 FinalizeBlock 실행이 order·risk state transition을 적용하는 protocol/v9.7.1 방법입니다.",
+      "protocol/v9.7.1에서 제안자가 자기 노드의 작업 대기열을 MsgProposedOperations로 묶는 방식이다. ProcessProposal에서 거래 배치와 필수 메시지를 검사한 뒤 FinalizeBlock에서 주문과 위험 상태의 변화를 반영한다.",
     canonicalHref: "/cs/blockchain/dydx#matching-engine",
   },
   "dydx-risk-settlement-boundary": {
@@ -18571,7 +18571,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "dYdX risk · settlement boundary",
     definition:
-      "Price-cross candidate fill을 subaccount collateral·position·liquidation/rate limit에 대입해 통과한 수량만 balance·position·fee·event state로 commit하는 protocol/v9.7.1 경계입니다.",
+      "protocol/v9.7.1에서 가격이 맞아 생긴 체결 후보가 하위 계정의 담보, 포지션, 청산과 요청 빈도 제한을 충족하는지 검사하는 절차다. 통과한 양만큼 잔액, 포지션, 수수료와 이벤트를 기록해 확정한다.",
     canonicalHref: "/cs/blockchain/dydx#cosmos-integration",
   },
   "dydx-indexer-projection-replay": {
@@ -18580,7 +18580,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "dYdX indexer projection · replay",
     definition:
-      "Committed block의 versioned events를 idempotent checkpoint로 ingest해 fill·account·market query view를 만들고 retained source에서 재구성하는 protocol/v9.7.1 방법입니다.",
+      "protocol/v9.7.1에서 확정 블록의 버전별 이벤트를 읽고 처리 지점을 저장해 체결, 계정, 시장 조회 장부를 만드는 방식이다. 같은 이벤트를 반복해도 한 번만 반영하며 보관한 원본으로 장부를 다시 만들 수 있다.",
     canonicalHref: "/cs/blockchain/dydx#indexer",
   },
   "gpu-msm-window-digit-work-plan": {
@@ -19895,7 +19895,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V4 singleton · PoolKey identity",
     definition:
-      "PoolManager singleton 안에서 ordered currencies·fee·tickSpacing·hooks 전체를 PoolKey/PoolId identity로 묶고 pool별 price·liquidity·tick state를 분리하는 경계입니다.",
+      "PoolManager 하나 안에서 순서가 정해진 두 통화와 수수료, 눈금 간격, 훅 주소로 PoolKey와 PoolId를 정한다. 풀마다 가격과 유동성, 현재 눈금을 따로 둔다.",
     canonicalHref: "/cs/blockchain/uniswap-v4#singleton-pool-key",
   },
   "uniswap-v4-hook-permission-address": {
@@ -19904,7 +19904,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Uniswap V4 hook permission · address boundary",
     definition:
-      "Hook address bits와 before/after lifecycle 및 return-delta callbacks를 일치시켜 pool initialization에 호출 surface를 고정하되 hook logic의 신뢰·upgrade·경제 안전과 분리하는 경계입니다.",
+      "훅 주소의 비트와 각 단계 전후의 콜백, 차액 반환 권한을 맞춰 풀을 초기화할 때 호출 지점을 정한다. 훅 구현과 업그레이드, 경제적 안전성은 따로 확인해야 한다.",
     canonicalHref: "/cs/blockchain/uniswap-v4#hook-permission-boundary",
   },
   "uniswap-v4-unlock-currency-delta": {
@@ -19913,7 +19913,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V4 unlock · currency-delta settlement",
     definition:
-      "Unlock callback 안 여러 actions의 caller credits/debts를 currency별 signed delta로 netting하고 callback 반환 전 모든 nonzero obligations를 take/settle해 0으로 만들거나 transaction을 revert하는 settlement입니다.",
+      "unlock 콜백에서 호출자가 여러 작업으로 주고받을 양을 통화별로 상계한다. 콜백이 돌아오기 전에 take와 settle로 모든 차액을 0으로 만들지 못하면 거래가 취소된다.",
     canonicalHref: "/cs/blockchain/uniswap-v4#flash-accounting-settlement",
   },
   "uniswap-v4-custom-accounting-boundary": {
@@ -19922,7 +19922,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Uniswap V4 custom-accounting boundary",
     definition:
-      "Hook returned delta·dynamic fee·custom curve behavior가 core PoolManager accounting에 미치는 권한을 versioned hook code와 결속하고 core settlement success와 custom economics safety를 구분하는 경계입니다.",
+      "훅이 반환하는 차액과 동적 수수료, 맞춤 곡선이 관리 계약의 회계에 미치는 영향을 버전별 훅 코드에서 확인한다. 정산 성공과 맞춤 규칙의 안전성은 별개다.",
     canonicalHref: "/cs/blockchain/uniswap-v4#hook-permission-boundary",
   },
   "narwhal-worker-primary-batch-boundary": {
@@ -21181,7 +21181,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GIWA network profile artifact",
     definition:
-      "Chain ID, execution genesis, rollup config, L1 execution/beacon endpoints, activation schedule와 op-node·op-reth source/image versions를 digest 하나로 고정해 어느 GIWA network generation을 검증하는지 식별하는 artifact입니다.",
+      "어떤 GIWA 실행 세대를 검증하는지 식별하는 구성 기록이다. 체인 ID, 실행 계층 초기 상태, 롤업 설정, L1 실행 계층과 비콘 체인의 접속 주소, 활성화 일정과 op-node 및 op-reth의 소스와 이미지 버전을 요약값 하나로 묶는다.",
     canonicalHref: "/cs/blockchain/giwa-chain#node-envelope",
   },
   "giwa-opnode-opreth-engine-handoff": {
@@ -21190,7 +21190,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GIWA op-node · op-reth Engine handoff",
     definition:
-      "op-node가 pinned L1 view·rollup rules에서 payload와 head를 derivation하고 authenticated Engine API로 op-reth에 전달해 EVM execution result·state를 돌려받는 GIWA node 책임 경계입니다.",
+      "op-node는 고정한 L1 기록과 롤업 규칙에서 페이로드와 헤드를 정한다. 인증된 Engine API로 페이로드를 받아 EVM을 실행한 뒤 결과와 상태를 돌려주는 일은 op-reth가 맡는다.",
     canonicalHref: "/cs/blockchain/giwa-chain#node-envelope",
   },
   "giwa-head-consumption-policy": {
@@ -21199,7 +21199,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GIWA unsafe · safe · finalized consumption policy",
     definition:
-      "Sequencer가 만든 unsafe head, L1에 게시되어 derivation된 safe head, 해당 L1 origin이 finalized된 finalized head를 application effect의 위험도·confirmation·reconciliation 규칙에 각각 매핑하는 정책입니다.",
+      "시퀀서가 만든 unsafe 헤드, L1에 게시된 기록에서 재구성한 safe 헤드, 기준 L1 블록까지 확정된 finalized 헤드를 구분하는 정책이다. 앱이 외부로 처리할 때의 위험과 확인 단계, 기록 대조 규칙을 정한다.",
     canonicalHref: "/cs/blockchain/giwa-chain#derivation-heads",
   },
   "giwa-node-release-gate": {
@@ -21208,7 +21208,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GIWA node bundle release gate",
     definition:
-      "Pinned chain/source/config에서 payload·state-root·head parity와 wrong profile, JWT failure, L1 reorg, snapshot corruption·restart fixtures를 통과한 op-node/op-reth bundle만 canary에서 채택하고 prior compatible generation으로 돌아가는 기준입니다.",
+      "체인과 소스, 설정을 고정하고 페이로드, 상태 루트, 헤드가 일치하는지 시험하는 기준이다. 설정과 JWT 오류, L1 갈래 변경, 스냅숏 손상과 재시작을 시험해 통과한 op-node와 op-reth 조합만 채택하고 필요하면 직전 호환 세대로 돌아간다.",
     canonicalHref: "/cs/blockchain/giwa-chain#release-gate",
   },
   "fvm-machine-execution-context": {
@@ -69983,105 +69983,105 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "v2-fee-adjusted-swap-settlement",
     relation: "constrains",
     reason:
-      "수수료 반영 뒤의 adjusted reserve product가 이전 constant-product 상태보다 작아지지 않아야 합니다.",
+      "수수료를 반영한 두 잔액의 곱이 교환 전 두 잔액의 곱보다 작아져서는 안 된다.",
   },
   {
     from: "constant-product-amm-invariant",
     to: "constant-product-lp-divergence-loss",
     relation: "produces",
     reason:
-      "Arbitrage가 같은 곱 곡선에서 reserve 비율을 외부 가격에 맞추며 HODL 대비 LP 가치 차이를 만듭니다.",
+      "차익 거래로 일정한 곱을 유지하며 두 잔액의 비율이 외부 가격에 맞춰진다. 그 결과 LP 지분과 그대로 보유한 자산의 가치가 달라진다.",
   },
   {
     from: "constant-product-amm-invariant",
     to: "v2-lp-share-accounting",
     relation: "prerequisite",
     reason:
-      "Reserve 곱의 제곱근과 비례 share가 LP ownership·optional protocol fee mint의 기준이 됩니다.",
+      "두 잔액을 곱한 값의 제곱근과 비례 지분이 LP의 몫과 선택적 프로토콜 수수료 지분을 정하는 기준이다.",
   },
   {
     from: "v2-fee-adjusted-swap-settlement",
     to: "v2-router-execution-boundary",
     relation: "constrains",
     reason:
-      "Router quote와 user min/max는 마지막 Pair balance settlement를 대신하지 않고 실행 허용 범위만 제한합니다.",
+      "Router 견적과 사용자가 정한 수량 상한·하한은 실행 조건을 제한한다. 마지막에는 Pair에서 실제 잔액을 따로 확인해야 한다.",
   },
   {
     from: "v2-fee-adjusted-swap-settlement",
     to: "v2-flash-swap-atomic-settlement",
     relation: "extends",
     reason:
-      "같은 adjusted balance 검사를 optimistic output·external callback 뒤로 확장합니다.",
+      "출력을 먼저 보내고 외부 콜백을 마친 뒤에도 수수료를 반영한 잔액의 곱을 같은 방식으로 검사한다.",
   },
   {
     from: "constant-product-amm-invariant",
     to: "v2-cumulative-price-twap",
     relation: "produces",
     reason:
-      "Reserve ratio가 누적 price의 구간별 값이 되고 snapshot 차이가 시간 평균을 만듭니다.",
+      "이전 잔액의 비율이 각 구간에 쌓이는 가격을 정한다. 두 시점의 누적값 차이로 시간 가중 평균을 구한다.",
   },
   {
     from: "constant-product-amm-invariant",
     to: "concentrated-liquidity-range-invariant",
     relation: "extends",
     reason:
-      "전 가격 constant-product 곡선을 lower·upper virtual reserve로 이동한 position별 구간 곡선으로 확장합니다.",
+      "전 가격대에서 두 잔액의 곱을 일정하게 유지하는 곡선을 위아래 경계에 맞춰 가상 잔액만큼 옮기면 지분별 구간 곡선이 된다.",
   },
   {
     from: "concentrated-liquidity-range-invariant",
     to: "v3-range-token-amounts",
     relation: "produces",
     reason:
-      "Range invariant를 현재 sqrt price에서 풀면 in-range 두 token과 out-of-range one-sided amount가 나옵니다.",
+      "현재 제곱근 가격에서 구간의 곡선 식을 풀면 구간 안의 두 토큰 수량과 구간 밖에 남는 한 토큰의 수량을 구할 수 있다.",
   },
   {
     from: "v3-tick-sqrt-price-encoding",
     to: "v3-range-token-amounts",
     relation: "prerequisite",
     reason:
-      "Lower·current·upper price를 같은 tick·Q64.96 sqrt convention으로 읽어야 amount와 rounding이 일치합니다.",
+      "아래 경계와 현재, 위 경계의 가격을 같은 눈금과 Q64.96 제곱근 규칙으로 읽어야 수량과 반올림이 맞는다.",
   },
   {
     from: "v3-tick-sqrt-price-encoding",
     to: "v3-initialized-tick-crossing",
     relation: "prerequisite",
     reason:
-      "Tick spacing과 bitmap index가 다음 initialized boundary 탐색과 crossing 방향을 정합니다.",
+      "진행 방향에 따라 다음 유동성 경계를 찾을 때 눈금 간격과 비트맵의 위치를 쓴다.",
   },
   {
     from: "concentrated-liquidity-range-invariant",
     to: "v3-fee-growth-accounting",
     relation: "constrains",
     reason:
-      "Position이 active한 range inside의 fee growth만 해당 liquidity에 배분해야 합니다.",
+      "현재 가격이 포지션 구간 안에 있을 때 누적된 수수료만 그 포지션의 유동성에 따라 배분한다.",
   },
   {
     from: "v3-initialized-tick-crossing",
     to: "v3-fee-growth-accounting",
     relation: "produces",
     reason:
-      "Boundary crossing이 outside accumulator를 전환해 현재 range inside fee를 계산하게 합니다.",
+      "경계를 넘을 때 바깥쪽 누적값을 전환해야 현재 구간 안에 쌓인 수수료를 구할 수 있다.",
   },
   {
     from: "v3-range-token-amounts",
     to: "v3-swap-step-execution",
     relation: "prerequisite",
     reason:
-      "현재 liquidity와 sqrt price 사이 amount delta가 한 swap step의 input·output을 결정합니다.",
+      "현재 유동성과 제곱근 가격 사이의 거리에 따라 한 단계에서 주고받는 토큰 수량이 정해진다.",
   },
   {
     from: "v3-initialized-tick-crossing",
     to: "v3-swap-step-execution",
     relation: "prerequisite",
     reason:
-      "한 step이 next tick에 닿으면 liquidityNet을 반영한 뒤 새 active liquidity로 loop를 계속합니다.",
+      "다음 경계에 닿으면 liquidityNet을 반영한 뒤 새 유동성으로 계산을 이어 간다.",
   },
   {
     from: "v2-fee-adjusted-swap-settlement",
     to: "v3-swap-step-execution",
     relation: "extends",
     reason:
-      "V2의 input fee와 settlement 의도를 V3의 fee tier·sqrt-price step·callback payment로 구체화합니다.",
+      "V2의 입력 수수료와 정산 규칙이 V3에서는 수수료 등급, 제곱근 가격별 계산 단계와 콜백 지급으로 나뉜다.",
   },
   {
     from: "lending-reserve-utilization",
@@ -73500,70 +73500,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hyperliquid-margin-liquidation-boundary",
     relation: "produces",
     reason:
-      "체결 후보와 열린 주문 노출이 담보·포지션 위험 판정의 입력이 됩니다.",
+      "체결 후보와 대기 중인 주문의 위험 노출액을 담보와 포지션의 위험을 판단하는 데 쓴다.",
   },
   {
     from: "hyperliquid-hyperbft-core-authority",
     to: "hyperliquid-order-action-lifecycle",
     relation: "constrains",
     reason:
-      "합의된 action 순서가 fill·cancel 경쟁과 최종 주문 상태를 정합니다.",
+      "합의한 처리 순서에 따라 체결과 취소 중 어느 쪽을 먼저 반영할지와 최종 주문 상태가 정해진다.",
   },
   {
     from: "hyperliquid-margin-liquidation-boundary",
     to: "hyperliquid-hyperbft-core-authority",
     relation: "produces",
     reason:
-      "위험 검사를 통과한 fill·liquidation만 합의된 Core state delta가 됩니다.",
+      "위험 검사를 통과한 체결과 청산만 합의된 Core 상태의 변화로 남는다.",
   },
   {
     from: "hyperliquid-hyperbft-core-authority",
     to: "hyperliquid-core-evm-bridge-boundary",
     relation: "prerequisite",
     reason:
-      "Core action 결과가 합의 상태로 확정돼야 EVM·bridge의 별도 receipt와 대조할 수 있습니다.",
+      "Core에서 처리한 결과가 합의로 확정돼야 EVM과 브리지의 개별 영수증에 대조할 수 있다.",
   },
   {
     from: "dydx-proposer-match-validation",
     to: "hyperliquid-hyperbft-core-authority",
     relation: "contrasts",
     reason:
-      "공개 source로 replica 검증을 추적하는 dYdX와 공개 문서 interface로 authority를 확인하는 Hyperliquid의 evidence boundary를 비교합니다.",
+      "dYdX에서는 공개 코드로 다른 노드의 검증을 따라간다. Hyperliquid에서는 공개 문서에 나온 인터페이스에서 누가 무엇을 결정하는지 확인할 수 있다.",
   },
   {
     from: "cosmos-baseapp-mode-branch",
     to: "dydx-order-persistence-class",
     relation: "extends",
     reason:
-      "CheckTx/local memory와 Finalize/KV state 경계를 dYdX order class별로 구체화합니다.",
+      "dYdX의 주문 종류에 따라 CheckTx를 거쳐 노드 메모리에 두는 기록과 블록 실행을 마치고 KV에 저장하는 기록을 나눈다.",
   },
   {
     from: "dydx-order-persistence-class",
     to: "dydx-proposer-match-validation",
     relation: "produces",
     reason:
-      "Local/stateful order views가 proposer의 match/removal operations input이 됩니다.",
+      "제안자는 자기 노드의 주문장과 상태에 보관한 주문을 바탕으로 체결과 제거 작업을 고른다.",
   },
   {
     from: "cometbft-prepare-process-coherence",
     to: "dydx-proposer-match-validation",
     relation: "extends",
     reason:
-      "Generic proposal coherence를 dYdX order·fill·operation validation으로 구체화합니다.",
+      "일반적인 제안의 일관성 검사가 dYdX에서 주문, 체결과 작업의 검증에 어떻게 적용되는지 보여 준다.",
   },
   {
     from: "dydx-proposer-match-validation",
     to: "dydx-risk-settlement-boundary",
     relation: "produces",
     reason:
-      "Validated candidate match를 collateral·position·fee state transition으로 바꿉니다.",
+      "검증을 통과한 체결 후보를 담보, 포지션과 수수료의 상태 변화로 반영한다.",
   },
   {
     from: "dydx-risk-settlement-boundary",
     to: "dydx-indexer-projection-replay",
     relation: "produces",
     reason:
-      "Committed settlement events가 rebuildable query projection의 입력이 됩니다.",
+      "확정된 정산 이벤트를 입력으로 받아 조회 장부를 다시 만들 수 있다.",
   },
   {
     from: "ec-scalar-multiplication",
@@ -75829,40 +75829,40 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "uniswap-v4-singleton-pool-key",
     relation: "prerequisite",
     reason:
-      "V3 pool math를 재사용하되 V4에서는 PoolKey가 singleton 안 exact state identity를 정합니다.",
+      "V4는 V3의 풀 계산을 이어 쓰며 단일 계약 안에서 어떤 풀의 상태를 읽을지 PoolKey로 정한다.",
   },
   {
     from: "v3-swap-step-execution",
     to: "uniswap-v4-singleton-pool-key",
     relation: "extends",
-    reason: "V3 swap-step semantics를 hook·singleton context에 배치합니다.",
+    reason: "V4는 V3에서 구간별로 교환량을 구하던 단계를 훅이 있는 단일 계약 안에서 실행한다.",
   },
   {
     from: "uniswap-v4-singleton-pool-key",
     to: "uniswap-v4-hook-permission-address",
     relation: "prerequisite",
-    reason: "Hook address와 flags가 PoolKey identity에 고정됩니다.",
+    reason: "훅의 주소와 권한 표시는 풀을 구별하는 PoolKey의 일부로 고정된다.",
   },
   {
     from: "uniswap-v4-hook-permission-address",
     to: "uniswap-v4-custom-accounting-boundary",
     relation: "constrains",
     reason:
-      "Return-delta flags가 custom accounting이 변경할 수 있는 core surface를 제한합니다.",
+      "차액 반환 권한 표시가 맞춤형 회계에서 변경할 수 있는 핵심 계약의 차액 범위를 제한한다.",
   },
   {
     from: "uniswap-v4-singleton-pool-key",
     to: "uniswap-v4-unlock-currency-delta",
     relation: "produces",
     reason:
-      "여러 keyed pool actions가 caller의 currency별 net obligations를 만듭니다.",
+      "서로 다른 풀에서 실행한 작업의 결과를 합치면 호출자가 통화별로 정산할 순액이 남는다.",
   },
   {
     from: "v2-flash-swap-atomic-settlement",
     to: "uniswap-v4-unlock-currency-delta",
     relation: "extends",
     reason:
-      "Pair-level optimistic settlement를 multi-action singleton delta-zero boundary로 확장합니다.",
+      "Pair가 출력을 먼저 보내고 나중에 잔액을 맞추는 방식이 단일 계약에서 여러 동작의 차액을 모두 0으로 맞추는 방식으로 이어진다.",
   },
   {
     from: "storage-proof-claim-decomposition",
@@ -76359,7 +76359,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "curve-stableswap-amplification-invariant",
     relation: "contrasts",
     reason:
-      "Constant-product price response와 균형 부근 amplified response를 같은 normalized reserves에서 비교합니다.",
+      "같은 단위로 맞춘 잔액에서 곱을 유지하는 곡선과 균형점 근처의 교환을 증폭한 곡선의 가격 반응을 비교한다.",
   },
   {
     from: "curve-normalized-balance-rate-artifact",
@@ -76751,63 +76751,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "giwa-network-profile-artifact",
     relation: "prerequisite",
     reason:
-      "GIWA generation은 L2 execution, L1 data/origin과 settlement configuration을 한 artifact에서 구분해 고정합니다.",
+      "GIWA 실행 세대는 L2 실행과 L1 데이터 및 기준 블록, 정산 설정을 한 구성 기록 안에서 구분해 고정한다.",
   },
   {
     from: "giwa-network-profile-artifact",
     to: "giwa-opnode-opreth-engine-handoff",
     relation: "prerequisite",
     reason:
-      "op-node와 op-reth가 같은 genesis·rollup config·L1 origin·binary generation을 사용해야 Engine handoff를 해석할 수 있습니다.",
+      "op-node와 op-reth가 같은 초기 상태, 롤업 설정, 기준 L1 블록과 실행 파일 세대를 써야 Engine API로 주고받은 결과를 해석할 수 있다.",
   },
   {
     from: "rollup-deterministic-derivation-pipeline",
     to: "giwa-opnode-opreth-engine-handoff",
     relation: "extends",
     reason:
-      "Generic OP derivation을 GIWA의 pinned op-node·op-reth Engine deployment로 구체화합니다.",
+      "OP 공통 재구성 규칙을 GIWA가 고정한 op-node와 op-reth의 엔진 연결에 적용한다.",
   },
   {
     from: "ethereum-el-cl-engine-authority-boundary",
     to: "giwa-opnode-opreth-engine-handoff",
     relation: "contrasts",
     reason:
-      "둘 다 Engine API를 쓰지만 Ethereum PoS CL authority와 OP rollup derivation node의 authority·inputs를 동일시하지 않게 합니다.",
+      "이더리움의 지분 증명 합의 계층과 OP 롤업 재구성 노드는 모두 Engine API를 쓰지만 입력과 결정 권한이 다르다.",
   },
   {
     from: "giwa-opnode-opreth-engine-handoff",
     to: "giwa-head-consumption-policy",
     relation: "produces",
     reason:
-      "Derivation·execution·fork-choice handoff가 application이 구분해 소비할 unsafe·safe·finalized heads를 만듭니다.",
+      "재구성과 실행, 갈래 선택 결과에 따라 앱에서 구분할 unsafe, safe, finalized 헤드가 정해진다.",
   },
   {
     from: "fork-choice-finality-separation",
     to: "giwa-head-consumption-policy",
     relation: "constrains",
     reason:
-      "L2 head labels와 withdrawal dispute 종료·application external effect를 하나의 finality로 합치지 않습니다.",
+      "L2 헤드가 가리키는 위치와 출금 이의 제기 기간의 종료, 앱의 외부 처리는 따로 판단한다.",
   },
   {
     from: "giwa-network-profile-artifact",
     to: "giwa-node-release-gate",
     relation: "prerequisite",
     reason:
-      "Canary와 rollback이 비교할 exact source·chain·config generation을 제공합니다.",
+      "시험 배포와 이전 버전 복구 때 비교할 정확한 소스와 체인, 설정 세대를 알려 준다.",
   },
   {
     from: "giwa-opnode-opreth-engine-handoff",
     to: "giwa-node-release-gate",
     relation: "evaluates",
     reason:
-      "Payload·state-root parity, JWT mismatch와 reorg replay가 node bundle 채택을 평가합니다.",
+      "페이로드와 상태 루트 대조, JWT 불일치 검사, 갈래 변경 재현 결과를 보고 노드 구성을 채택한다.",
   },
   {
     from: "giwa-head-consumption-policy",
     to: "giwa-node-release-gate",
     relation: "evaluates",
     reason:
-      "Unsafe rollback과 safe/finalized reconciliation이 application-facing release 조건입니다.",
+      "unsafe 기록을 되돌리고 safe와 finalized 기록을 대조할 수 있는지가 앱에서 요구하는 배포 조건이다.",
   },
   {
     from: "smr-deterministic-transition",

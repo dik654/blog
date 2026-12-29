@@ -27,7 +27,7 @@ export function HyperliquidBoundaryViz() {
         </svg>
       </div>
       <figcaption id="hyperliquid-boundary-caption" className="text-sm text-muted-foreground">
-        한 번의 매매처럼 보이지만 접수, 상태 전이, 합의, 조회는 서로 다른 사실입니다.
+        한 번의 거래에도 접수와 상태 변경, 합의, 조회 기록이 각각 남는다.
       </figcaption>
     </figure>
   );
@@ -39,19 +39,19 @@ export function HyperCoreEvmViz() {
       <div className="grid gap-4 rounded-xl border bg-muted/20 p-5 md:grid-cols-[1fr_auto_1fr] md:items-center">
         <div className="rounded-lg border border-sky-600 bg-sky-500/10 p-4">
           <p className="font-semibold">HyperCore</p>
-          <p className="mt-2 text-sm text-muted-foreground">주문장, 포지션, 마진, perp·spot 상태</p>
+          <p className="mt-2 text-sm text-muted-foreground">주문장, 포지션, 증거금, 무기한 계약과 현물 상태</p>
         </div>
         <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground">
-          <span>읽기 precompile →</span>
-          <span>← CoreWriter action</span>
+          <span>조회용 사전 컴파일 계약 →</span>
+          <span>← CoreWriter 요청</span>
         </div>
         <div className="rounded-lg border border-violet-600 bg-violet-500/10 p-4">
           <p className="font-semibold">HyperEVM</p>
-          <p className="mt-2 text-sm text-muted-foreground">스마트 컨트랙트, EVM 계정·storage·log</p>
+          <p className="mt-2 text-sm text-muted-foreground">스마트 계약과 EVM 계정, 저장소, 로그</p>
         </div>
       </div>
       <figcaption id="hypercore-evm-caption" className="text-sm text-muted-foreground">
-        같은 합의 아래 있어도 Core 상태와 EVM 상태는 같은 저장 공간이 아닙니다. 읽기와 action 제출 interface가 그 경계를 잇습니다.
+        같은 합의 체계를 쓰지만 Core와 EVM은 상태를 따로 저장한다. Core는 주문과 담보를 처리하고 EVM은 스마트 계약을 실행한다. 조회와 요청 제출 기능이 양쪽을 잇는다.
       </figcaption>
     </figure>
   );

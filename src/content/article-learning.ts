@@ -114198,38 +114198,38 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/uniswap-v2": {
     entryLevel: true,
     entryNote:
-      "두 토큰1000개씩 있는 풀에100개를 넣는 사례에서 실제 잔액과 출력 수량을 먼저 확인합니다.",
+      "두 토큰이 1000개씩 있는 풀에 한쪽 토큰을 100개 넣는다. 실제 잔액과 받는 수량부터 살펴보자.",
     coreIdea:
-      "V2는 거래 뒤 실제 잔액에서 입력을 찾아 수수료를 반영한 곱을 검사하며 Router 견적·LP 지분·시간 평균 가격은 서로 다른 계산입니다.",
+      "V2는 교환 뒤 실제 잔액에서 입력을 구하고 수수료를 반영한 곱을 검사한다. Router의 견적과 LP 지분, 시간 가중 평균 가격은 각각 따로 계산한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "constant-product-amm-invariant",
-        role: "두 reserve의 곱과 price impact를 연결합니다.",
+        role: "두 잔액의 곱을 유지할 때 거래 수량에 따라 가격이 어떻게 바뀌는지 알아본다.",
       },
       {
         id: "v2-fee-adjusted-swap-settlement",
-        role: "실제 balance input과 adjusted K 검사를 계산합니다.",
+        role: "실제 잔액으로 입력을 구하고 수수료를 반영한 곱 K를 검사한다.",
       },
       {
         id: "constant-product-lp-divergence-loss",
-        role: "LP 가치와 same-asset HODL의 기회비용을 비교합니다.",
+        role: "같은 자산을 그대로 보유했을 때와 LP 지분의 가치를 비교해 기회비용을 구한다.",
       },
       {
         id: "v2-lp-share-accounting",
-        role: "초기·후속 LP mint와 optional protocol fee share를 구분합니다.",
+        role: "LP를 처음 발행할 때와 추가 발행할 때, 선택적으로 프로토콜에 배분할 때의 계산을 구분한다.",
       },
       {
         id: "v2-router-execution-boundary",
-        role: "Quote와 min/max·deadline·actual settlement를 분리합니다.",
+        role: "견적과 수량 상한·하한, 기한, 실제 정산 결과를 구별한다.",
       },
       {
         id: "v2-flash-swap-atomic-settlement",
-        role: "Optimistic output·callback·repayment 검사를 연결합니다.",
+        role: "계약이 먼저 보낸 토큰을 콜백에서 갚으면 어떤 검사를 거치는지 추적한다.",
       },
       {
         id: "v2-cumulative-price-twap",
-        role: "Cumulative snapshot에서 time-weighted price를 구합니다.",
+        role: "두 시점의 가격 누적값으로 시간 가중 평균 가격을 구한다.",
       },
     ],
     conceptExplanations: [
@@ -114237,76 +114237,76 @@ export const ARTICLE_LEARNING: Readonly<
         id: "constant-product-amm-invariant",
         sectionId: "swap-formula",
         intuition:
-          "두 물통 중 하나를 채우면 다른 하나가 곡선을 따라 줄어들어 별도 주문표 없이 가격이 움직입니다.",
+          "두 물통 중 하나를 채우면 다른 하나가 정해진 곡선을 따라 빈다. 물의 양에 따라 별도의 주문표 없이도 교환 비율이 달라진다.",
         workedExample:
-          "A·B1000개,입력A100의 유효입력99.7과 출력90.661089를 정수 원본식에 대입하고 실제 잔액1100·909.338911로 조정 곱을 확인합니다.",
+          "A와 B가 1000개씩 있을 때 A 100개의 유효 입력 99.7과 출력 90.661089를 원문의 정수 식에 대입한다. 실제 잔액인 1100과 909.338911로 조정한 곱을 검사한다.",
         boundary:
-          "곱 식만으로 token callback·rounding·악성 ERC-20·slippage를 해결하지 않습니다.",
+          "곱을 검사해도 토큰 콜백, 반올림, 악성 ERC-20 동작, 견적과 체결 가격의 차이는 따로 살펴야 한다.",
       },
       {
         id: "v2-fee-adjusted-swap-settlement",
         sectionId: "swap-formula",
         intuition:
-          "보낸다고 주장한 양이 아니라 callback 뒤 Pair 통장 balance를 보고 수수료가 반영된 곱을 채점합니다.",
+          "콜백이 끝난 뒤 Pair의 실제 잔액에서 얼마가 들어왔는지 확인하고 수수료를 반영한 곱을 검사한다.",
         workedExample:
-          "A·B1000개,입력A100의 유효입력99.7과 출력90.661089를 정수 원본식에 대입하고 실제 잔액1100·909.338911로 조정 곱을 확인합니다.",
+          "A와 B가 1000개씩 있을 때 A 100개의 유효 입력 99.7과 출력 90.661089를 원문의 정수 식에 대입한다. 실제 잔액인 1100과 909.338911로 조정한 곱을 검사한다.",
         boundary:
-          "Quote·transfer nominal amount가 실제 balance delta와 같다는 보장은 token behavior에 달렸습니다.",
+          "토큰의 전송 규칙에 따라 견적이나 명목 전송량과 실제 잔액의 증가분이 다를 수 있다.",
       },
       {
         id: "constant-product-lp-divergence-loss",
         sectionId: "divergence-loss",
         intuition:
-          "AMM이 오른 자산을 팔아 비율을 맞추므로 같은 자산을 가만히 보유한 대안과 차이가 납니다.",
+          "자동화된 시장 조성자(AMM)는 값이 오른 자산을 내주며 비율을 맞춘다. 그래서 처음 자산을 그대로 보유했을 때와 가치가 달라진다.",
         workedExample:
-          "가격 두 배·수수료 제외 시 풀2828.427 B와 보유3000 B를 비교해 약−5.72%입니다.",
+          "가격이 두 배로 오르면 수수료를 제외한 풀의 가치는 2828.427 B다. 그대로 보유한 3000 B와 비교하면 약 −5.72%다.",
         boundary:
-          "LP 잔고의 절대 손실이나 fee 포함 최종 수익을 뜻하지 않습니다.",
+          "이 비율은 LP 지분의 절대 손실률이나 수수료를 포함한 최종 수익률을 뜻하지 않는다.",
       },
       {
         id: "v2-lp-share-accounting",
         sectionId: "pair-contract",
         intuition:
-          "새 LP는 두 reserve에 모두 더한 비율 중 작은 몫만 ownership으로 받습니다.",
+          "유동성을 더 공급하면 두 자산 중 기존 잔액 대비 입금 비율이 낮은 쪽에 맞춰 새 지분을 준다.",
         workedExample:
-          "x=1,000,y=2,000,S=100에 100·300을 넣으면 min(10,15)=10 shares입니다.",
+          "x=1,000, y=2,000, S=100일 때 두 자산을 100과 300씩 넣으면 발행량은 min(10,15)=10이다.",
         boundary:
-          "Protocol fee는 항상 직접 5 bp 전송이 아니라 feeOn mint/burn 시 sqrt(k) share mint입니다.",
+          "프로토콜 수수료를 켜면 지분을 발행하거나 소각할 때 √k의 증가분을 기준으로 새 지분을 발행한다. 매번 5bp를 직접 보내지는 않는다.",
       },
       {
         id: "v2-router-execution-boundary",
         sectionId: "router-swap",
         intuition:
-          "길찾기 예상값과 실제 통과 가능한 최저 도착량을 따로 적습니다.",
+          "길을 찾을 때 예상한 도착량과 실제로 거래를 허용할 최저 수령량을 따로 적는 셈이다.",
         workedExample:
-          "Quote 100에서 1% bound면 amountOutMin=99이고 그 아래 settlement는 revert합니다.",
+          "견적이 100일 때 1% 하락까지 허용하면 amountOutMin=99다. 수령량이 이보다 작으면 거래가 취소된다.",
         boundary:
-          "Min output은 허용 범위 안 MEV·gas 낭비·악성 token을 막지 않습니다.",
+          "최저 수령량을 정해도 허용 범위 안에서 거래 순서를 바꿔 얻는 이익(MEV), 가스 낭비, 악성 토큰의 동작까지 막을 수는 없다.",
       },
       {
         id: "v2-flash-swap-atomic-settlement",
         sectionId: "flash-swap",
         intuition:
-          "먼저 물건을 건네도 계산대 transaction을 나가기 전 갚지 않으면 모든 행동이 취소됩니다.",
+          "물건을 먼저 받아도 계산대를 나가기 전에 값을 치러야 한다. 상환에 실패하면 같은 거래에서 처리한 일도 함께 취소된다.",
         workedExample:
-          "같은 token 상환의 withdrawn amount 기준 fee는 3/997≈0.3009027%입니다.",
+          "같은 토큰으로 갚으면 꺼낸 양을 기준으로 계산한 수수료율은 3/997≈0.3009027%다.",
         boundary:
-          "Atomic revert는 callback code·external market·oracle 조작의 경제적 안전성을 보장하지 않습니다.",
+          "거래를 한꺼번에 취소할 수 있어도 콜백이나 외부 시장, 가격 정보의 왜곡으로 생기는 경제적 위험이 사라지지는 않는다.",
       },
       {
         id: "v2-cumulative-price-twap",
         sectionId: "twap",
         intuition:
-          "속도계 누적 주행거리처럼 price×seconds를 두 번 읽어 평균을 냅니다.",
-        workedExample: "C가 1,200→1,800이고 300초면 TWAP=2입니다.",
+          "누적 주행거리를 두 번 읽듯이 가격에 유지 시간을 곱해 쌓은 값을 두 시점에 읽고 평균을 구한다.",
+        workedExample: "누적값 C가 1,200에서 1,800으로 늘고 300초가 지났으면 시간 가중 평균 가격(TWAP)은 2다.",
         boundary:
-          "Zero/short window·얕은 liquidity·stale snapshot에서는 manipulation resistance가 부족합니다.",
+          "관측 시간이 0이면 나눌 수 없다. 관측 구간이 짧거나 유동성이 작거나 오래된 기록을 쓰면 가격 왜곡에 취약하다.",
       },
     ],
     conceptStages: [
       {
         label: "00 invariant",
-        relation: "Reserve product와 fee-adjusted output을 계산합니다.",
+        relation: "두 잔액의 곱과 수수료를 반영한 출력량을 계산한다.",
         concepts: [
           "constant-product-amm-invariant",
           "v2-fee-adjusted-swap-settlement",
@@ -114314,7 +114314,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 LP",
-        relation: "Share·fee·HODL 기회비용을 분리합니다.",
+        relation: "LP 지분과 수수료, 그대로 보유한 경우와 비교한 기회비용을 구분한다.",
         concepts: [
           "v2-lp-share-accounting",
           "constant-product-lp-divergence-loss",
@@ -114322,12 +114322,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 route",
-        relation: "Quote와 transaction bound를 구분합니다.",
+        relation: "견적과 거래에 지정한 허용 범위를 구분한다.",
         concepts: ["v2-router-execution-boundary"],
       },
       {
         label: "03 callback·oracle",
-        relation: "Atomic settlement와 cumulative snapshots를 연결합니다.",
+        relation: "한 거래 안에서 끝나는 정산과 두 시점의 가격 누적 기록을 연결한다.",
         concepts: [
           "v2-flash-swap-atomic-settlement",
           "v2-cumulative-price-twap",
@@ -114338,15 +114338,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "x=y=1,000인 Pair에 token0 100을 넣을 때 effective input·output·새 raw k 방향을 계산하세요.",
+          "x=y=1,000인 Pair에 token0을 100개 넣는다. 유효 입력과 출력을 구하고 실제 잔액의 곱 k가 어느 쪽으로 변하는지 설명해 보자.",
         answerChecklist: [
-          "effective 99.7",
-          "output about 90.661",
-          "actual x 1100",
-          "y about 909.339",
-          "raw k increases",
-          "30 bp input fee",
-          "rounding",
+          "유효 입력 99.7",
+          "출력 약 90.661",
+          "실제 x는 1100",
+          "y는 약 909.339",
+          "실제 잔액의 곱 k 증가",
+          "입력 수수료 30bp",
+          "정수 반올림",
         ],
         requiredConcepts: [
           "constant-product-amm-invariant",
@@ -114357,14 +114357,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가격비 r=2에서 fee 전 divergence loss를 계산하고 절대 손실과 다른 이유를 설명하세요.",
+          "가격비가 r=2일 때 수수료를 빼고 단순 보유 대비 가치 차이를 구해 보자. 이 차이가 절대 손실과 다른 이유는 무엇일까?",
         answerChecklist: [
-          "2sqrt2/3-1",
-          "about -5.72%",
-          "same initial assets",
-          "HODL benchmark",
-          "not absolute loss",
-          "fees excluded",
+          "2√2/3−1",
+          "약 −5.72%",
+          "처음 자산이 같음",
+          "그대로 보유한 가치를 기준으로 비교",
+          "절대 손실과 구별",
+          "수수료 제외",
         ],
         requiredConcepts: ["constant-product-lp-divergence-loss"],
         sectionId: "divergence-loss",
@@ -114372,14 +114372,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "표시 단위 x1000·y2000·LP공급100에서100·300을 입금할 때의 지분과 최초 입금의 최소 잠금량을 구분하세요.",
+          "표시 단위로 x=1000, y=2000, LP 공급량이 100일 때 100과 300을 입금해 받는 지분을 계산해 보자. 최초 입금 때 잠그는 최소량은 어떻게 다른가?",
         answerChecklist: [
           "10",
           "15",
-          "minimum 10",
-          "no dilution",
-          "initial geometric mean",
-          "minimum liquidity locked",
+          "작은 쪽인 10",
+          "기존 지분의 부당한 희석 방지",
+          "최초 기하평균",
+          "최소 유동성 잠금",
         ],
         requiredConcepts: ["v2-lp-share-accounting"],
         sectionId: "pair-contract",
@@ -114387,15 +114387,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "별도 예시 견적100에서1% 하락을 허용하면 최저 수령량은 얼마이며 실제 견적90.661089에는 어떻게 적용하나요?",
+          "별도 사례에서 견적 100에 1% 하락을 허용하면 최저 수령량은 얼마일까? 실제 견적 90.661089에는 어떻게 적용할까?",
         answerChecklist: [
           "99",
-          "quote snapshot",
-          "min output",
-          "stale execution",
-          "path bound",
-          "recipient bound",
-          "MEV not eliminated",
+          "견적 시점의 기록",
+          "최저 수령량",
+          "실행 시점의 변화",
+          "경로 조건",
+          "수신자 조건",
+          "MEV는 남음",
         ],
         requiredConcepts: ["v2-router-execution-boundary"],
         sectionId: "router-swap",
@@ -114403,15 +114403,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Flash swap의 optimistic transfer→callback→balance input→adjusted K→revert 흐름과 같은-token fee를 설명하세요.",
+          "플래시 스왑에서 토큰을 먼저 보내고 콜백을 실행한 뒤 잔액으로 입력량과 조정한 곱 K를 검사하는 과정을 설명해 보자. 실패 시 취소 범위와 같은 토큰으로 갚을 때의 수수료도 살펴본다.",
         answerChecklist: [
-          "output first",
-          "callback",
-          "actual balance delta",
-          "adjusted product",
-          "atomic revert",
+          "출력부터 전송",
+          "콜백 실행",
+          "실제 잔액의 차이",
+          "조정한 곱",
+          "실패한 호출의 변경 일괄 취소",
           "3/997",
-          "not free loan",
+          "비용이 있는 대출",
         ],
         requiredConcepts: [
           "v2-flash-swap-atomic-settlement",
@@ -114422,14 +114422,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cumulative price 1,200→1,800, 300초 snapshot의 TWAP과 사용할 수 없는 window 반례를 계산하세요.",
+          "누적 가격이 1,200에서 1,800으로 늘었다. 300초 간격으로 기록했다면 TWAP은 얼마일까? 사용할 수 없는 관측 구간의 예도 들어 보자.",
         answerChecklist: [
-          "difference 600",
-          "elapsed 300",
+          "차이 600",
+          "경과 시간 300초",
           "TWAP 2",
-          "same pair/direction",
-          "zero window invalid",
-          "short shallow manipulation",
+          "같은 쌍과 방향",
+          "시간 차가 0이면 계산 불가",
+          "작은 풀의 짧은 관측 구간에서 가격 왜곡 가능",
         ],
         requiredConcepts: ["v2-cumulative-price-twap"],
         sectionId: "twap",
@@ -114437,15 +114437,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Fee-adjusted invariant에서 exact-input output 공식을 유도하고 linear output이 실패하는 반례를 보이세요.",
+          "수수료를 반영한 곱의 조건에서 입력을 고정한 교환의 출력 공식을 유도해 보자. 출력이 입력에 정비례한다고 보면 언제 검사를 통과할 수 없을까?",
         answerChecklist: [
-          "effective 997/1000",
-          "new reserve equation",
-          "solve delta y",
-          "denominator 1000x+997dx",
-          "linear output",
-          "adjusted K decrease",
-          "integer rounding",
+          "유효 입력 계수 997/1000",
+          "새 잔액의 관계식",
+          "Δy 구하기",
+          "분모 1000x+997Δx",
+          "입력에 정비례한 출력 가정",
+          "조정한 곱 K 감소",
+          "정수 반올림",
         ],
         requiredConcepts: [
           "constant-product-amm-invariant",
@@ -114456,15 +114456,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "feeOn일 때 sqrt(k) 증가분으로 protocol LP share를 mint하는 식과 feeOff 상태를 설명하세요.",
+          "feeOn 상태에서 √k 증가분에 따라 프로토콜에 LP 지분을 발행하는 식을 쓰고 feeOff일 때의 동작을 설명해 보자.",
         answerChecklist: [
-          "feeTo configured",
-          "mint/burn time",
-          "rootK-rootKLast",
-          "denominator 5rootK+rootKLast",
-          "LP token mint",
-          "not per-swap transfer",
-          "kLast cleared off",
+          "feeTo 설정",
+          "지분 발행과 소각 시점",
+          "rootK−rootKLast",
+          "분모 5rootK+rootKLast",
+          "LP 토큰 발행",
+          "교환 때마다 보내지 않음",
+          "수수료를 끄면 kLast 초기화",
         ],
         requiredConcepts: ["v2-lp-share-accounting"],
         sectionId: "protocol-fee",
@@ -114472,16 +114472,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Fee-on-transfer·rebasing token에서 nominal amount·Pair balance delta·recipient delta가 갈라지는 fixture를 설계하세요.",
+          "전송 수수료가 있거나 잔액이 자동으로 바뀌는 토큰의 사례를 만들어 보자. 명목 전송량과 Pair의 잔액 증가분, 수신자의 잔액 증가분은 어떻게 달라질까?",
         answerChecklist: [
-          "token behavior profile",
-          "nominal sent",
-          "pair received",
-          "router hop assumption",
-          "recipient delta",
-          "rebasing",
-          "typed failure/adapter",
-          "no universal support",
+          "토큰의 전송 규칙",
+          "명목 전송량",
+          "Pair가 받은 수량",
+          "Router의 중간 경로 가정",
+          "수신자의 잔액 증가분",
+          "잔액 자동 변경",
+          "실패 유형 구분 또는 전용 어댑터",
+          "모든 토큰을 지원하지는 않음",
         ],
         requiredConcepts: [
           "v2-router-execution-boundary",
@@ -114492,20 +114492,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "고정한 core와 Router에 대해 지분·수수료·callback·TWAP·토큰 동작을 검수하고 새 배포의 사용 경로를 정하세요.",
+          "버전을 고정한 core와 Router에서 지분, 수수료, 콜백, TWAP, 토큰 동작을 대조해 보자. 새 배포를 채택할 때 어떤 경로를 남겨야 할까?",
         answerChecklist: [
-          "tag/SHA",
-          "factory/pair/router",
-          "init hash",
-          "mint/burn parity",
-          "exact in/out",
-          "fee on/off",
-          "callback underpay/reentry",
-          "token behaviors",
-          "timestamp wrap",
-          "events/reverts",
-          "gas last",
-          "rollback",
+          "태그와 커밋 SHA",
+          "Factory와 Pair, Router",
+          "생성 코드 해시",
+          "발행과 소각 결과 일치",
+          "입력 고정과 출력 고정",
+          "수수료 활성화와 비활성화",
+          "콜백 상환 부족 및 재진입 처리",
+          "토큰별 동작",
+          "시각 값의 순환",
+          "이벤트와 취소 사유",
+          "가스 사용량은 마지막에 비교",
+          "이전 사용 경로로 복귀",
         ],
         requiredConcepts: [
           "v2-fee-adjusted-swap-settlement",
@@ -114521,71 +114521,71 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Uniswap v2 Core whitepaper",
         href: "https://app.uniswap.org/whitepaper.pdf",
         problem:
-          "Always-on ERC-20 liquidity·oracle·flash settlement를 단순한 core로 설계하는 문제",
+          "단순한 핵심 계약으로 ERC-20 자산의 상시 유동성과 가격 정보 제공, 플래시 스왑 정산을 구현하려면 어떤 규칙이 필요한가?",
         contribution:
-          "Constant product·trader fee·price accumulator·optional protocol fee construction을 제시",
+          "두 자산의 곱을 유지하는 방식, 거래 수수료, 가격 누적과 선택적 프로토콜 수수료의 설계를 제시한다.",
         assumptions:
-          "Uniswap V2 core와 EVM transaction atomicity를 사용하는 execution model",
+          "Uniswap V2 핵심 계약을 쓰며 EVM 거래에서 상태 변경이 함께 반영되거나 함께 취소된다고 가정한다.",
         evidenceScope:
-          "Uniswap V2의 mathematical invariant와 core architecture 설계 범위",
+          "Uniswap V2의 수학적 불변 조건과 핵심 계약 구조의 설계까지 다룬다.",
         notClaim:
-          "Router quote·임의 token behavior·oracle consumer safety 전체를 보장하지 않음",
+          "Router 견적과 임의의 토큰 동작, 가격 정보를 이용하는 쪽의 안전성을 모두 보장하지는 않는다.",
         sectionId: "paper-uniswap-v2-whitepaper",
       },
       {
         title: "Uniswap v2-core v1.0.1 source",
         href: "https://github.com/Uniswap/v2-core/tree/4dd59067c76dea4a0e8e4bfdda41877a6b16dedc",
         problem:
-          "Pair reserve·LP share·swap·flash callback state transition을 EVM에서 실행하는 문제",
+          "EVM에서 Pair의 잔액과 LP 지분을 바꾸고 교환과 플래시 콜백을 처리하는 문제를 다룬다.",
         contribution:
-          "Actual balance·fee-adjusted K·mint/burn·accumulator의 executable source seam을 제공",
+          "실제 잔액, 수수료를 반영한 곱 K, 지분 발행과 소각, 가격 누적을 구현한 코드를 제공한다.",
         assumptions:
-          "v1.0.1 annotated tag d2bfbb3이 가리키는 실제 commit4dd59067c76dea4a0e8e4bfdda41877a6b16dedc와 Solidity0.5.16 의미를 고정합니다.",
+          "v1.0.1의 주석 태그 d2bfbb3이 가리키는 커밋 4dd59067c76dea4a0e8e4bfdda41877a6b16dedc와 Solidity 0.5.16의 동작을 기준으로 삼는다.",
         evidenceScope:
-          "Pinned UniswapV2Pair implementation의 state·math·failure 동작 범위",
+          "버전을 고정한 UniswapV2Pair의 상태 변화와 수식, 실패 조건을 확인할 수 있다.",
         notClaim:
-          "Moving source·periphery Router·현재 deployment와 token별 의미를 규정하지 않음",
+          "계속 바뀌는 소스나 주변 계약인 Router, 현재 배포본, 토큰별 동작까지 규정하지 않는다.",
         sectionId: "paper-uniswap-v2-core-source",
       },
     ],
   },
   "blockchain/uniswap-v3": {
     coreIdea:
-      "Uniswap V3는 V2 constant-product를 LP별 [lower,upper] shifted curve로 분할하고 tick·sqrtPriceX96·inside fee growth·initialized tick crossing으로 active liquidity만 swap에 사용합니다.",
+      "Uniswap V3는 V2에서 곱을 일정하게 유지하던 곡선을 LP가 고른 위아래 경계에 맞춰 옮긴다. tick과 sqrtPriceX96으로 현재 가격을 찾고 해당 구간의 유동성만 써서 교환한다. 경계를 넘을 때는 유동성과 구간별 수수료 누적값을 갱신한다.",
     assumedKnowledge: [
       {
         id: "constant-product-amm-invariant",
-        role: "전 가격 reserve 곡선의 의미를 재사용합니다.",
+        role: "전 가격대에서 두 잔액이 그리는 곡선의 의미를 되짚는다.",
       },
       {
         id: "v2-fee-adjusted-swap-settlement",
-        role: "Input fee와 callback payment 경계를 재사용합니다.",
+        role: "입력 수수료와 콜백에서 대금을 확인하는 방식을 다시 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "concentrated-liquidity-range-invariant",
-        role: "Virtual reserve를 가진 range curve를 설명합니다.",
+        role: "가상 잔액으로 이동한 가격 구간별 곡선을 살펴본다.",
       },
       {
         id: "v3-tick-sqrt-price-encoding",
-        role: "가격을 tick과 Q64.96 sqrt state로 고정합니다.",
+        role: "가격을 눈금 번호와 Q64.96 형식의 제곱근 가격으로 나타낸다.",
       },
       {
         id: "v3-range-token-amounts",
-        role: "범위 안팎 token composition을 계산합니다.",
+        role: "가격이 구간 안에 있을 때와 밖에 있을 때 두 토큰의 수량을 계산한다.",
       },
       {
         id: "v3-fee-growth-accounting",
-        role: "Range inside fee growth를 position에 배분합니다.",
+        role: "구간 안에 쌓인 수수료를 포지션별로 나눈다.",
       },
       {
         id: "v3-initialized-tick-crossing",
-        role: "Bitmap boundary에서 active liquidity를 바꿉니다.",
+        role: "비트맵에서 찾은 경계를 넘을 때 교환에 쓰는 유동성을 바꾼다.",
       },
       {
         id: "v3-swap-step-execution",
-        role: "Exact-in/out step loop와 price limit를 실행합니다.",
+        role: "입력 또는 출력을 고정하고 가격 한도를 확인하며 구간별 계산을 반복한다.",
       },
     ],
     conceptExplanations: [
@@ -114593,66 +114593,66 @@ export const ARTICLE_LEARNING: Readonly<
         id: "concentrated-liquidity-range-invariant",
         sectionId: "overview",
         intuition:
-          "전 도로에 인력을 펴는 대신 선택한 가격 구간에 유동성을 배치합니다.",
+          "도로 중 필요한 구간에 인력을 집중하듯 원하는 가격 구간에 유동성을 배치한다.",
         workedExample:
-          "L=60, sqrt lower/current/upper=1/2/3이면 in-range x=10,y=60입니다.",
+          "L=60이고 제곱근 가격의 아래 경계, 현재 값, 위 경계가 1, 2, 3이면 구간 안에서 x=10, y=60이다.",
         boundary:
-          "범위 밖 position은 inactive이고 one-sided라 동일 fee 효율을 보장하지 않습니다.",
+          "현재 가격이 구간 밖에 있으면 한쪽 토큰만 남고 교환에 참여하지 않는다. 같은 수수료 효율을 보장할 수 없다.",
       },
       {
         id: "v3-tick-sqrt-price-encoding",
         sectionId: "tick-math",
         intuition:
-          "곱셈 가격 눈금을 정수 계단과 fixed-point 제곱근으로 함께 표시합니다.",
-        workedExample: "tick 0은 P=1, sqrtPriceX96=2^96입니다.",
+          "일정한 비율로 커지는 가격을 정수 눈금과 고정 소수점 제곱근으로 함께 표시한다.",
+        workedExample: "눈금 0에서 P=1이고 sqrtPriceX96=2^96이다.",
         boundary:
-          "Token order·decimals·rounding을 틀리면 같은 tick도 UI 가격이 역전됩니다.",
+          "토큰 순서나 소수 자릿수, 반올림을 잘못 적용하면 같은 눈금도 화면 가격이 달라지거나 반대로 표시될 수 있다.",
       },
       {
         id: "v3-range-token-amounts",
         sectionId: "tick-math",
         intuition:
-          "현재 가격이 range 안에서 오른쪽으로 갈수록 token0이 token1로 바뀝니다.",
+          "현재 가격이 구간 안에서 오른쪽으로 움직일수록 token0이 줄고 token1이 늘어난다.",
         workedExample:
-          "L=60, sqrt 1/2/3이면 x=10,y=60; lower 밖은 40/0, upper 밖은 0/120입니다.",
+          "L=60이고 아래, 현재, 위의 제곱근 가격이 1, 2, 3이면 x=10, y=60이다. 아래쪽 밖에서는 40과 0, 위쪽 밖에서는 0과 120이다.",
         boundary:
-          "In-range 식을 range 밖에 그대로 쓰면 음수 amount가 생깁니다.",
+          "구간 안에서 쓰는 식을 구간 밖에 그대로 대입하면 토큰 수량이 음수가 될 수 있다.",
       },
       {
         id: "v3-fee-growth-accounting",
         sectionId: "position-nft",
         intuition:
-          "전체 수수료 계기판에서 내 구간 아래와 위의 주행량을 빼고 지난 checkpoint 이후만 받습니다.",
+          "전체 주행거리에서 내 구간 아래와 위에서 달린 거리를 뺀다. 남은 거리 중 직전 기록 이후 늘어난 몫만 받는 셈이다.",
         workedExample:
-          "Global 10, below 2, above 3이면 inside 5; last1,L100이면 설명용 delta400입니다.",
+          "전체가 10, 아래가 2, 위가 3이면 안쪽은 5다. 직전 기록이 1이고 L이 100인 예에서 배율을 생략한 증가량은 400이다.",
         boundary:
-          "Current tick 방향·Q128·modular counter를 무시하면 crossing 뒤 잘못된 fee가 됩니다.",
+          "현재 눈금이 놓인 쪽과 Q128 배율, 누적값의 순환을 무시하면 경계 통과 후 수수료가 잘못 계산된다.",
       },
       {
         id: "v3-initialized-tick-crossing",
         sectionId: "swap-algorithm",
         intuition:
-          "다음 유동성 경계까지 이동한 뒤 들어오고 나가는 position의 net liquidity를 방향별로 반영합니다.",
+          "다음 유동성 경계를 넘으면 진행 방향에 따라 새로 들어오고 나가는 포지션의 유동성 차이를 반영한다.",
         workedExample:
-          "오른쪽 crossing에서 L=1,000, liquidityNet=+200이면 1,200; 왼쪽은 부호를 뒤집습니다.",
+          "오른쪽으로 넘을 때 L=1,000에 liquidityNet=+200을 더하면 1,200이다. 왼쪽으로 넘으면 부호를 바꾼다.",
         boundary:
-          "모든 tick이 initialized가 아니며 spacing·bitmap word 경계를 확인해야 합니다.",
+          "모든 눈금에서 유동성이 바뀌지는 않는다. 눈금 간격과 비트맵의 워드 경계를 확인해야 한다.",
       },
       {
         id: "v3-swap-step-execution",
         sectionId: "swap-algorithm",
         intuition:
-          "한 번에 전체 경로를 풀지 않고 다음 tick 또는 사용자 price limit까지 같은 L로 계산합니다.",
+          "다음 눈금과 사용자가 지정한 가격 한도 중 먼저 닿는 곳까지만 같은 유동성 L을 쓴다.",
         workedExample:
-          "Input이 target까지 부족하면 partial sqrt price에서 종료하고 remainder를 fee 식에 맞게 처리합니다.",
+          "입력이 부족하면 목표에 닿기 전의 제곱근 가격에서 멈춘다. 남은 양은 수수료 식에 따라 처리한다.",
         boundary:
-          "Exact-output 부호·rounding·callback payment·price limit를 exact-input과 섞지 않습니다.",
+          "입력 고정과 출력 고정에서 부호와 반올림, 콜백 대금, 가격 한도 조건을 각각 확인한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 V2 base",
-        relation: "전 가격 invariant와 fee 경계를 재사용합니다.",
+        relation: "전 가격대에서 곱을 유지하는 조건과 입력 수수료의 적용 범위를 다시 쓴다.",
         concepts: [
           "constant-product-amm-invariant",
           "v2-fee-adjusted-swap-settlement",
@@ -114660,7 +114660,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 range",
-        relation: "Virtual reserve와 token composition을 풉니다.",
+        relation: "가상 잔액을 구하고 실제 토큰의 구성을 계산한다.",
         concepts: [
           "concentrated-liquidity-range-invariant",
           "v3-range-token-amounts",
@@ -114668,17 +114668,17 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 encode",
-        relation: "Tick·sqrt fixed point로 boundary를 고정합니다.",
+        relation: "눈금과 고정 소수점 제곱근 가격으로 구간의 경계를 정한다.",
         concepts: ["v3-tick-sqrt-price-encoding"],
       },
       {
         label: "03 account",
-        relation: "Range fee counter를 position에 귀속합니다.",
+        relation: "구간별 수수료 누적값으로 각 포지션의 몫을 구한다.",
         concepts: ["v3-fee-growth-accounting"],
       },
       {
         label: "04 swap",
-        relation: "Tick search·cross·step loop를 실행합니다.",
+        relation: "눈금을 찾고 경계를 넘으며 구간별 계산을 반복한다.",
         concepts: ["v3-initialized-tick-crossing", "v3-swap-step-execution"],
       },
     ],
@@ -114686,15 +114686,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Tick 0의 P·sqrtPriceX96과 tick 약 6,932의 가격을 계산하고 raw decimals 주의를 쓰세요.",
+          "눈금 0의 P와 sqrtPriceX96을 구하고 6,932 부근 눈금의 가격을 계산해 보자. 토큰의 소수 자릿수를 어떻게 반영해야 할까?",
         answerChecklist: [
           "P=1",
-          "sqrt=1",
+          "제곱근 가격 1",
           "2^96",
-          "P about2",
-          "token1/token0",
-          "raw units",
-          "decimals",
+          "P는 약 2",
+          "token1/token0 방향",
+          "토큰의 최소 단위",
+          "소수 자릿수",
         ],
         requiredConcepts: ["v3-tick-sqrt-price-encoding"],
         sectionId: "tick-math",
@@ -114702,14 +114702,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "L=60, sqrt lower/current/upper=1/2/3에서 in-range x,y를 계산하세요.",
+          "L=60이고 아래 경계와 현재, 위 경계의 제곱근 가격이 각각 1, 2, 3일 때 구간 안의 x와 y를 구해 보자.",
         answerChecklist: [
           "x=10",
           "y=60",
-          "inverse sqrt formula",
-          "sqrt distance",
-          "in range",
-          "token order",
+          "제곱근 가격의 역수 차이",
+          "제곱근 가격 차이",
+          "구간 안",
+          "토큰 순서",
         ],
         requiredConcepts: ["v3-range-token-amounts"],
         sectionId: "tick-math",
@@ -114717,15 +114717,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 range에서 below·above token composition과 active fee 여부를 비교하세요.",
+          "같은 구간의 아래와 위로 가격이 벗어나면 두 토큰의 수량과 새 수수료 배분은 어떻게 달라질까?",
         answerChecklist: [
-          "below x=40",
-          "below y=0",
-          "above x=0",
-          "above y=120",
-          "one sided",
-          "inactive",
-          "no inside fees",
+          "아래에서 x=40",
+          "아래에서 y=0",
+          "위에서 x=0",
+          "위에서 y=120",
+          "한쪽 토큰만 남음",
+          "교환 참여 중단",
+          "새 구간 수수료 없음",
         ],
         requiredConcepts: [
           "concentrated-liquidity-range-invariant",
@@ -114736,14 +114736,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Global=10, below=2, above=3, last=1,L=100인 설명용 fee growth를 계산하세요.",
+          "전체 누적값 10, 아래 2, 위 3, 직전 기록 1, L=100인 예에서 수수료 증가분을 계산해 보자.",
         answerChecklist: [
-          "inside=5",
-          "delta=4",
-          "fee=400 before Q128",
-          "global-below-above",
-          "checkpoint",
-          "token counter",
+          "구간 안 5",
+          "증가분 4",
+          "Q128 배율 적용 전 수수료 400",
+          "전체에서 아래와 위를 뺌",
+          "직전 기록",
+          "같은 토큰의 누적값",
         ],
         requiredConcepts: ["v3-fee-growth-accounting"],
         sectionId: "position-nft",
@@ -114751,14 +114751,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "오른쪽·왼쪽 initialized tick crossing에서 liquidityNet +200을 L=1,000에 적용하세요.",
+          "오른쪽과 왼쪽으로 유동성 경계를 넘는 경우에 각각 liquidityNet +200을 L=1,000에 적용해 보자.",
         answerChecklist: [
-          "right 1200",
-          "left direction flips",
-          "bitmap initialized",
+          "오른쪽은 1200",
+          "왼쪽은 부호 반전",
+          "비트맵에 표시된 경계",
           "liquidityNet",
-          "outside accumulator",
-          "current tick",
+          "바깥쪽 누적값",
+          "현재 눈금",
         ],
         requiredConcepts: ["v3-initialized-tick-crossing"],
         sectionId: "swap-algorithm",
@@ -114766,15 +114766,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "V3 swap loop의 target·stop·settlement 조건을 exact-input 기준으로 순서화하세요.",
+          "입력을 고정한 V3 교환에서 반복문의 목표와 종료 조건, 정산 조건을 순서대로 적어 보자.",
         answerChecklist: [
-          "next initialized tick",
-          "price limit",
-          "remaining less fee",
-          "compute step",
-          "cross if target",
-          "input exhausted",
-          "callback payment",
+          "다음 유동성 경계",
+          "가격 한도",
+          "남은 입력에서 수수료 제외",
+          "한 단계 계산",
+          "목표가 경계라면 도달 시 통과",
+          "입력 소진",
+          "콜백 대금 지급",
         ],
         requiredConcepts: [
           "v3-swap-step-execution",
@@ -114785,15 +114785,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Shifted constant-product 식에서 in-range token amount와 두 range-outside 분기를 유도하세요.",
+          "가상 잔액으로 옮긴 곱의 식에서 구간 안의 토큰 수량과 구간 밖 두 경우의 수량을 유도해 보자.",
         answerChecklist: [
-          "virtual reserves",
-          "product L2",
-          "solve x/y",
-          "sqrt bounds",
-          "below one-sided",
-          "above one-sided",
-          "continuity at bounds",
+          "가상 잔액",
+          "곱은 L²",
+          "x와 y 구하기",
+          "제곱근 가격의 양 끝",
+          "아래는 한쪽 토큰",
+          "위는 반대쪽 토큰",
+          "경계에서 연속",
         ],
         requiredConcepts: [
           "concentrated-liquidity-range-invariant",
@@ -114804,15 +114804,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Price를 tick으로 되돌릴 때 boundary rounding·tick spacing·decimals 반례를 설계하세요.",
+          "가격을 눈금으로 되돌릴 때 경계 반올림과 눈금 간격, 소수 자릿수를 잘못 적용하면 어떤 결과가 나올까?",
         answerChecklist: [
-          "floor boundary",
+          "내림한 경계",
           "getTickAtSqrtRatio",
-          "round-trip vector",
-          "spacing only initialization",
-          "token order",
-          "decimal scaling",
-          "min/max tick",
+          "왕복 변환 사례",
+          "경계 초기화에만 간격 적용",
+          "토큰 순서",
+          "소수 자릿수 보정",
+          "최소와 최대 눈금",
         ],
         requiredConcepts: ["v3-tick-sqrt-price-encoding"],
         sectionId: "tick-math",
@@ -114820,16 +114820,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Tick crossing 전후 feeGrowthOutside 방향 규칙과 modular counter fixture를 설계하세요.",
+          "눈금을 넘기 전후의 feeGrowthOutside를 진행 방향별로 살펴보자. 누적값이 정수 한계를 넘어 순환하는 시험 사례도 만들어 보자.",
         answerChecklist: [
-          "global",
-          "outside lower/upper",
-          "current tick cases",
-          "inside",
-          "checkpoint",
-          "Q128",
-          "uint wrap",
-          "two directions",
+          "전체 누적값",
+          "아래와 위의 바깥쪽 누적값",
+          "현재 눈금별 분기",
+          "구간 안 누적값",
+          "직전 기록",
+          "Q128 배율",
+          "부호 없는 정수의 순환",
+          "양방향",
         ],
         requiredConcepts: [
           "v3-fee-growth-accounting",
@@ -114840,20 +114840,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "V3 core/periphery 교체의 tick·amount·fee·swap-step·callback release matrix를 작성하세요.",
+          "V3의 핵심 계약이나 주변 계약을 바꿀 때 살필 눈금, 수량, 수수료, 교환 단계와 콜백의 검증표를 작성해 보자.",
         answerChecklist: [
-          "version/SHA",
-          "pool/token/decimals",
-          "fee/spacing",
-          "sqrt boundary",
-          "one-sided/in-range",
-          "exact in/out",
-          "partial/price limit",
-          "multi crossing",
-          "fee wrap",
-          "callback underpay",
-          "state/events/reverts",
-          "gas last",
+          "버전과 커밋 SHA",
+          "풀과 토큰, 소수 자릿수",
+          "수수료와 눈금 간격",
+          "제곱근 가격 경계",
+          "한쪽 토큰과 구간 안 두 토큰",
+          "입력 고정과 출력 고정",
+          "부분 처리와 가격 한도",
+          "여러 경계 통과",
+          "수수료 누적값의 순환",
+          "콜백 대금 부족",
+          "상태와 이벤트, 취소 결과",
+          "가스 사용량은 마지막에 비교",
         ],
         requiredConcepts: [
           "v3-tick-sqrt-price-encoding",
@@ -114869,30 +114869,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Uniswap v3 Core whitepaper",
         href: "https://uniswap.org/whitepaper-v3.pdf",
         problem:
-          "Range liquidity의 자본 효율과 position별 fee·oracle 회계를 함께 설계하는 문제",
+          "한정된 자본을 원하는 구간에 집중하면서 포지션별 수수료와 오라클 값을 함께 기록하는 문제를 다룬다.",
         contribution:
-          "Shifted virtual reserves·ticks·liquidity amounts·inside fee growth 설계를 제시",
+          "가상 잔액을 이동하는 방식과 가격 눈금, 유동성에 따른 수량, 구간 안의 수수료 누적 원리를 제시한다.",
         assumptions:
-          "Uniswap V3 token order·sqrt price·tick·fixed-point convention을 고정",
+          "Uniswap V3의 토큰 순서와 제곱근 가격, 눈금과 고정 소수점 표기 규칙을 따른다.",
         evidenceScope:
-          "Uniswap V3 concentrated-liquidity mathematical design의 설명 범위",
+          "Uniswap V3에서 유동성을 한 구간에 집중하는 수학적 설계를 설명하는 근거다.",
         notClaim:
-          "좁은 LP range의 순수익·현재 fee tier·모든 deployment config를 보장하지 않음",
+          "좁은 구간에서의 순수익과 현재 수수료 등급, 모든 배포 환경의 설정을 보장하지는 않는다.",
         sectionId: "paper-uniswap-v3-whitepaper",
       },
       {
         title: "Uniswap v3-core v1.0.0",
         href: "https://github.com/Uniswap/v3-core/tree/e3589b192d0be27e100cd0daaf6c97204fdb1899/contracts",
         problem:
-          "Range·tick·sqrt-price swap과 fee accounting을 exact integer EVM 연산으로 실행하는 문제",
+          "가격 구간과 눈금, 제곱근 가격에 따른 교환 및 수수료 회계를 EVM 정수 연산으로 구현하는 문제를 다룬다.",
         contribution:
-          "Pool·TickMath·SqrtPriceMath·SwapMath·Tick·Position의 rounding과 transition source를 제공",
+          "Pool, TickMath, SqrtPriceMath, SwapMath, Tick, Position의 반올림과 상태 변화를 코드로 확인할 수 있다.",
         assumptions:
-          "v1.0.0 annotated tag object ef64f51d0f0d가 가리키는 실제 commit e3589b192d0b와 Solidity 0.7.6 semantics를 고정",
+          "v1.0.0 주석 태그 객체 ef64f51d0f0d가 가리키는 실제 커밋 e3589b192d0b와 Solidity 0.7.6의 동작을 기준으로 삼는다.",
         evidenceScope:
-          "Pinned Uniswap V3 core contracts의 state·rounding·failure 동작 범위",
+          "버전을 고정한 Uniswap V3 핵심 계약의 상태와 반올림, 실패 조건에 적용한다.",
         notClaim:
-          "NFT periphery·Router·deployment protocol fee·UI decimal 처리와 대상 환경 성능을 규정하지 않음",
+          "주변 NFT 계약과 Router, 배포별 프로토콜 수수료, 화면의 소수 처리와 대상 환경의 성능까지 규정하지 않는다.",
         sectionId: "paper-uniswap-v3-core-source",
       },
     ],
@@ -139175,105 +139175,105 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/hyperliquid": {
     entryLevel: true,
     entryNote:
-      "같은 작은 사례를 10단계에서 추적합니다. 공식 문서는 2026-10-04 확인했고 가정 수치·개발 명세·실제 배포를 구분합니다.",
+      "한 사례를 10단계로 따라간다. 공식 문서는 2026-10-04에 확인했으며 가정한 수치, 개발 명세, 실제 배포 상태를 구분한다.",
     coreIdea:
-      "한 주문의 서명·체결·수수료·담보·청산과 Core/EVM/외부 자금 이동을 각각의 기록으로 이어야 실제 결과를 알 수 있습니다.",
+      "한 주문의 서명과 체결, 수수료, 담보와 청산 기록을 읽는다. Core와 EVM, 외부 체인에서 자금이 이동한 기록까지 대조해야 실제 결과를 알 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "hyperliquid-order-action-lifecycle",
-        role: "접수 성공과 체결 수량은 다른 기록입니다.",
+        role: "주문을 접수한 기록과 체결된 수량을 구분한다.",
       },
       {
         id: "hyperliquid-margin-liquidation-boundary",
-        role: "담보에서 비용과 손실을 반영한 뒤 유지 요구액과 비교합니다.",
+        role: "담보에서 비용과 손실을 뺀 값을 유지 요구액과 비교한다.",
       },
       {
         id: "hyperliquid-hyperbft-core-authority",
-        role: "체결과 취소 중 먼저 적용된 사건을 공통 기록에서 읽습니다.",
+        role: "체결과 취소 중 무엇이 먼저 적용됐는지 공통 기록에서 확인한다.",
       },
       {
         id: "hyperliquid-core-evm-bridge-boundary",
-        role: "같은 합의의 두 상태와 외부 자금 이동도 따로 확인합니다.",
+        role: "같은 합의 체계를 쓰는 두 환경의 상태와 외부 자금 이동을 따로 살핀다.",
       },
     ],
     conceptExplanations: [
       {
         id: "hyperliquid-order-action-lifecycle",
         sectionId: "order-lifecycle",
-        intuition: "접수 성공과 체결 수량은 다른 기록입니다.",
+        intuition: "주문을 접수한 기록과 체결된 수량을 구분한다.",
         workedExample:
-          "0.04 taker와0.06 maker의 합0.1, 수수료 합1.35를 fills·잔량과 맞춥니다.",
-        boundary: "API ok나 서명은 완전 체결을 보장하지 않습니다.",
+          "테이커 0.04개와 메이커 0.06개의 합 0.1개, 수수료 합계 1.35를 체결 이력과 잔량에 대조한다.",
+        boundary: "API의 ok 응답이나 서명만으로 주문이 전부 체결됐다고 볼 수 없다.",
       },
       {
         id: "hyperliquid-margin-liquidation-boundary",
         sectionId: "margin-liquidation",
-        intuition: "담보에서 비용과 손실을 반영한 뒤 유지 요구액과 비교합니다.",
+        intuition: "담보에서 비용과 손실을 뺀 값을 유지 요구액과 비교한다.",
         workedExample:
-          "1,000−1.35−700−20=278.65, 요구액300보다21.35 부족합니다.",
-        boundary: "300은 가정이며 실제 tier·mark·계정 모드를 조회해야 합니다.",
+          "계정 가치는 1,000−1.35−700−20=278.65다. 유지 요구액 300보다 21.35 부족하다.",
+        boundary: "300은 가정값이다. 실제 요구액은 규모 구간, 평가가격과 계정 모드를 확인해야 알 수 있다.",
       },
       {
         id: "hyperliquid-hyperbft-core-authority",
         sectionId: "consensus",
-        intuition: "체결과 취소 중 먼저 적용된 사건을 공통 기록에서 읽습니다.",
+        intuition: "체결과 취소 중 무엇이 먼저 적용됐는지 공통 기록에서 확인한다.",
         workedExample:
-          "0.04 체결 뒤0.06 취소가 언제 적용됐는지 동일 주문으로 대조합니다.",
-        boundary: "합의는 전 세계 클릭 순서의 공정성 보장이 아닙니다.",
+          "0.04개를 체결한 뒤 0.06개 취소가 언제 반영됐는지 같은 주문 번호로 확인한다.",
+        boundary: "합의로 전 세계 사용자가 누른 순서의 공정성까지 보장할 수는 없다.",
       },
       {
         id: "hyperliquid-core-evm-bridge-boundary",
         sectionId: "hyperevm-bridge",
-        intuition: "같은 합의의 두 상태와 외부 자금 이동도 따로 확인합니다.",
+        intuition: "같은 합의 체계를 쓰는 두 환경의 상태와 외부 자금 이동을 따로 살핀다.",
         workedExample:
-          "EVM 영수증 뒤 Core의0.1 주문 결과와 CCTP 담보 반영을 구분합니다.",
+          "EVM 영수증을 받은 뒤에도 Core의 0.1개 주문 결과와 CCTP로 전송한 담보의 반영 여부는 따로 확인한다.",
         boundary:
-          "Legacy Bridge2의 시간·최소액을 현재 CCTP 경로에 복사하지 않습니다.",
+          "예전 Bridge2의 입금 시간과 최소액을 CCTP에 그대로 적용하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "Hyperliquid order action lifecycle",
         relation:
-          "0.04 taker와0.06 maker의 합0.1, 수수료 합1.35를 fills·잔량과 맞춥니다.",
+          "테이커 0.04개와 메이커 0.06개의 합 0.1개, 수수료 합계 1.35를 체결 이력과 잔량에 대조한다.",
         concepts: ["hyperliquid-order-action-lifecycle"],
       },
       {
         label: "Hyperliquid margin · liquidation boundary",
-        relation: "1,000−1.35−700−20=278.65, 요구액300보다21.35 부족합니다.",
+        relation: "계정 가치는 1,000−1.35−700−20=278.65다. 유지 요구액 300보다 21.35 부족하다.",
         concepts: ["hyperliquid-margin-liquidation-boundary"],
       },
       {
         label: "HyperBFT · HyperCore authority boundary",
         relation:
-          "0.04 체결 뒤0.06 취소가 언제 적용됐는지 동일 주문으로 대조합니다.",
+          "0.04개를 체결한 뒤 0.06개 취소가 언제 반영됐는지 같은 주문 번호로 확인한다.",
         concepts: ["hyperliquid-hyperbft-core-authority"],
       },
       {
         label: "HyperCore · HyperEVM · bridge boundary",
         relation:
-          "EVM 영수증 뒤 Core의0.1 주문 결과와 CCTP 담보 반영을 구분합니다.",
+          "EVM 영수증을 받은 뒤에도 Core의 0.1개 주문 결과와 CCTP로 전송한 담보의 반영 여부는 따로 확인한다.",
         concepts: ["hyperliquid-core-evm-bridge-boundary"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "0.04개 taker와 0.06개 maker 체결의 수수료를 구하세요.",
+        question: "테이커로 0.04개, 메이커로 0.06개를 체결하면 수수료가 각각 얼마일까?",
         answerChecklist: [
-          "0.04 × 50,000 = 2,000 USDC에 0.045%를 적용하면 taker 수수료는 0.90 USDC입니다.",
-          "0.06 × 50,000 = 3,000 USDC에 0.015%를 적용하면 maker 수수료는 0.45 USDC이며 합계는 1.35 USDC입니다.",
+          "0.04 × 50,000 = 2,000 USDC에 0.045%를 적용하면 테이커 수수료는 0.90 USDC다.",
+          "0.06 × 50,000 = 3,000 USDC에 0.015%를 적용하면 메이커 수수료는 0.45 USDC다. 두 수수료의 합은 1.35 USDC다.",
         ],
         sectionId: "case",
         requiredConcepts: ["hyperliquid-order-action-lifecycle"],
       },
       {
         level: "basic",
-        question: "가격 손익을 반영하기 전 담보 잔액은 얼마인가요?",
+        question: "가격 손익을 반영하기 전 담보 잔액은 얼마일까?",
         answerChecklist: [
-          "1,000 − 1.35 = 998.65 USDC입니다.",
-          "이 단계는 체결 수수료만 차감했으며 가격 손익과 펀딩은 아직 반영하지 않았습니다.",
+          "수수료를 빼면 1,000 − 1.35 = 998.65 USDC가 남는다.",
+          "이 단계에서는 체결 수수료만 뺐고 가격 손익과 펀딩은 아직 반영하지 않았다.",
         ],
         sectionId: "case",
         requiredConcepts: ["hyperliquid-margin-liquidation-boundary"],
@@ -139281,20 +139281,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "손실 700과 펀딩 20을 반영한 계정 가치, 유지 요구액 300에 대한 여유를 구하세요.",
+          "손실 700과 펀딩 20을 반영하면 계정 가치는 얼마일까? 유지 요구액 300과 비교해 보자.",
         answerChecklist: [
-          "998.65 − 700 − 20 = 계정 가치 278.65 USDC입니다.",
-          "유지 요구액 300 USDC를 빼면 여유는 −21.35 USDC이므로 이 단순 사례의 유지 조건을 충족하지 못합니다.",
+          "계정 가치는 998.65 − 700 − 20 = 278.65 USDC다.",
+          "여기서 유지 요구액 300 USDC를 빼면 여유 금액이 −21.35 USDC이므로 이 사례의 유지 조건을 충족하지 못한다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["hyperliquid-margin-liquidation-boundary"],
       },
       {
         level: "basic",
-        question: "유지 요구액 300의 2/3와 계정 가치 278.65를 비교하세요.",
+        question: "유지 요구액 300의 2/3와 계정 가치 278.65를 비교해 보자.",
         answerChecklist: [
-          "300 × 2/3 = 200 USDC이며 계정 가치는 이보다 78.65 USDC 높습니다.",
-          "유지 요구액 300 미달로 일반 청산 대상이지만, 2/3의 backstop 기준 아래까지 내려간 상태는 아닙니다.",
+          "300 × 2/3 = 200 USDC다. 계정 가치는 이보다 78.65 USDC 높다.",
+          "유지 요구액 300에 못 미쳐 일반 청산 대상이지만 별도 인수 기준인 2/3 아래로 내려가지는 않았다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["hyperliquid-margin-liquidation-boundary"],
@@ -139302,20 +139302,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "EVM 영수증이 성공한 뒤 주문에서 추가로 확인할 것은 무엇인가요?",
+          "EVM 영수증에 성공으로 나와도 주문에서 더 확인할 것은 무엇일까?",
         answerChecklist: [
-          "CoreWriter action이 실제로 처리됐는지 Core 기록을 읽어야 합니다.",
-          "체결량·대기 잔량·취소·포지션을 조회해 0.04 체결과 0.06 대기를 구분합니다.",
+          "Core의 기록에서 CoreWriter로 전달한 작업이 실제로 처리됐는지 읽는다.",
+          "체결량, 대기 잔량, 취소와 포지션을 조회해 0.04개 체결과 0.06개 대기를 구분한다.",
         ],
         sectionId: "source",
         requiredConcepts: ["hyperliquid-core-evm-bridge-boundary"],
       },
       {
         level: "basic",
-        question: "Yes100개를 60에 사면 이진 결과별 손익은 무엇인가요?",
+        question: "Yes 100개를 60에 샀다면 이진 정산 결과에 따라 손익은 어떻게 달라질까?",
         answerChecklist: [
-          "Yes로 정산되면 100 − 60 = +40 USDC, No면 0 − 60 = −60 USDC입니다.",
-          "수수료를 제외한 계산이며 사용하지 않은 940 USDC는 이 포지션의 손익과 구분합니다.",
+          "Yes로 정산되면 100 − 60 = +40 USDC, No면 0 − 60 = −60 USDC다.",
+          "수수료를 제외한 계산이다. 사용하지 않은 940 USDC는 이 포지션의 손익에 포함하지 않는다.",
         ],
         sectionId: "comparison",
         requiredConcepts: [
@@ -139325,10 +139325,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "HIP-3 시장 운영자의 종료권은 왜 상품 비교에 포함되나요?",
+        question: "HIP-3 시장 운영자의 종료 권한이 상품 비교에 왜 중요할까?",
         answerChecklist: [
-          "HIP-3의 haltTrading은 해당 시장 주문을 취소하고 mark 가격으로 정산하는 결과를 낼 수 있습니다.",
-          "가격 자료와 시장 설정, 담보 구분 및 운영자 책임을 확인해야 거래소 이름이 같아도 다른 위험을 비교할 수 있습니다.",
+          "HIP-3의 haltTrading으로 거래를 멈추면 해당 시장의 주문이 취소되고 평가가격으로 정산될 수 있다.",
+          "거래소 이름이 같아도 가격 자료와 시장 설정, 담보 구분과 운영자 책임에 따라 위험이 달라진다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: [
@@ -139339,10 +139339,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "API 응답이 성공했을 때 포지션을 즉시 0.1로 표시하면 어떤 오류가 생기나요?",
+          "API가 성공으로 응답했을 때 포지션을 곧바로 0.1로 표시하면 어떤 오류가 생길까?",
         answerChecklist: [
-          "성공 응답 안에서도 0.04 체결과 0.06 대기가 다르므로 즉시 0.1 포지션으로 표시하면 미체결량을 보유량에 포함합니다.",
-          "후속 fill과 취소 순서, 잔량·잔액을 대조해 최종 보유량을 갱신합니다.",
+          "성공 응답 안에도 0.04개 체결과 0.06개 대기가 함께 있다. 곧바로 포지션을 0.1로 표시하면 미체결량을 보유량에 포함하게 된다.",
+          "이후 체결과 취소의 순서, 잔량과 잔액을 대조해 최종 보유량을 갱신한다.",
         ],
         sectionId: "source",
         requiredConcepts: [
@@ -139353,10 +139353,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "HIP-4의 메인넷 문구와 Testnet-only API 문구가 함께 있으면 어떻게 기록하나요?",
+          "HIP-4 개요에 메인넷 문구가 있고 별도 API에 Testnet-only가 적혀 있다면 어떻게 기록할까?",
         answerChecklist: [
-          "확인일과 네트워크, 개요의 초기 출시 범위와 별도 배포 API의 지원 범위를 각각 적습니다.",
-          "모든 기능의 메인넷 활성화나 영구적인 수수료 면제로 합쳐 해석하지 않습니다.",
+          "확인일과 네트워크, 개요가 밝힌 초기 출시 범위와 별도 배포 API의 지원 범위를 각각 적는다.",
+          "모든 기능이 메인넷에서 활성화됐거나 수수료가 영구적으로 면제된다고 해석할 수는 없다.",
         ],
         sectionId: "comparison",
         requiredConcepts: [
@@ -139367,10 +139367,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "현재 USDC 입금에 예전 Bridge2의 조건을 그대로 쓰면 왜 틀리나요?",
+          "USDC 입금에 예전 Bridge2의 조건을 그대로 쓰면 왜 틀릴까?",
         answerChecklist: [
-          "현재 공식 안내는 native USDC와 CCTP 경로를 권장하고 기존 Bridge2를 deprecated로 구분합니다.",
-          "이용하는 경로의 소각·인증·발행·Core 반영을 확인하며 예전 최소액과 대기 시간을 그대로 적용하지 않습니다.",
+          "확인일 기준 공식 안내는 해당 체인에서 직접 발행한 USDC와 CCTP를 권장하고 기존 Bridge2는 사용 중단 예정(deprecated)으로 구분한다.",
+          "해당 경로의 소각, 인증, 발행, Core 반영을 확인하며 예전 최소액과 대기 시간을 그대로 적용하지 않는다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["hyperliquid-core-evm-bridge-boundary"],
@@ -139583,86 +139583,86 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/dydx": {
     entryLevel: true,
     entryNote:
-      "Alice bid 10·Bob ask 6 한 건이 로컬 접수에서 확정 체결로 바뀌는 경로로 시작합니다.",
+      "앨리스가 10계약을 사고 밥이 6계약을 팔겠다고 한 뒤 각 노드가 받은 주문이 체결로 확정되기까지 따라간다.",
     coreIdea:
-      "dYdX protocol/v9.7.1은 short-term order를 node-local MemClob에, stateful order를 KV state에 다르게 보존하고 proposer가 operations 후보를 만들면 ProcessProposal이 transaction 계약을 검사한 뒤 FinalizeBlock 실행과 commit이 authoritative settlement를 만듭니다. Indexer는 그 결과의 rebuildable projection입니다.",
+      "dYdX protocol/v9.7.1에서는 각 노드가 단기 주문을 메모리 주문장(MemClob)에 두고 상태를 저장하는 주문은 KV에 보관한다. 제안자가 작업 후보를 만들면 ProcessProposal이 거래의 형식과 배치를 검사한다. FinalizeBlock에서 실행하고 저장해야 정산이 확정된다. 인덱서의 조회 장부는 이 결과로 다시 만들 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "dydx-order-persistence-class",
-        role: "Short-term·long-term·conditional order의 memory/state/expiry 경계를 고정합니다.",
+        role: "단기, 장기, 조건부 주문을 메모리와 상태 저장소 중 어디에 두고 언제 만료시키는지 구분한다.",
       },
       {
         id: "dydx-proposer-match-validation",
-        role: "Local book에서 proposer operations과 replica validation으로 이어지는 경계를 설명합니다.",
+        role: "노드의 주문장에서 제안자가 작업을 고른 뒤 다른 노드가 검증하는 과정을 설명한다.",
       },
       {
         id: "dydx-risk-settlement-boundary",
-        role: "Candidate fill과 collateral/position/fee state settlement를 구분합니다.",
+        role: "체결 후보가 담보와 포지션, 수수료를 반영한 정산 기록으로 바뀌는 조건을 확인한다.",
       },
       {
         id: "dydx-indexer-projection-replay",
-        role: "Chain receipt과 rebuildable indexer/frontend view를 분리합니다.",
+        role: "체인에 확정된 기록과 인덱서나 사용자 화면에서 다시 만들 수 있는 기록을 구분한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "dydx-order-persistence-class",
         sectionId: "orderbook-architecture",
-        intuition: "당일 대기표와 예약 장부를 다르게 보관합니다.",
+        intuition: "당일 대기표와 예약 장부는 따로 보관한다.",
         workedExample:
-          "Short-term bid는 MemClob/block-height expiry, long-term order는 KV state/block-time expiry를 사용합니다.",
-        boundary: "Local book visibility는 global commit가 아닙니다.",
+          "단기 매수 주문은 메모리 주문장에 두고 블록 높이로 만료를 정한다. 장기 주문은 KV에 저장하고 블록 시각으로 만료를 판단한다.",
+        boundary: "각 노드의 주문장에 보이는 것만으로는 모든 노드가 공유하는 기록에 확정됐다고 볼 수 없다.",
         counterexample:
-          "Node A에만 도착한 short order를 committed로 표시하면 다른 node와 다릅니다.",
+          "노드 A에만 도착한 단기 주문을 확정으로 표시하면 다른 노드의 기록과 달라진다.",
       },
       {
         id: "dydx-proposer-match-validation",
         sectionId: "matching-engine",
         intuition:
-          "진행자가 만든 안건의 형식을 먼저 검사하고, 채택된 안건은 장부 담당자가 다시 실행합니다.",
+          "진행자가 내놓은 안건의 형식을 먼저 검사하고 채택된 안건은 장부 담당자가 다시 실행한다.",
         workedExample:
-          "Proposer가 Alice bid/Bob ask의 5계약 match를 MsgProposedOperations로 싣고 ProcessProposal은 transaction 배치·필수 message를 검사하며 FinalizeBlock 실행이 order·risk state를 변경합니다.",
+          "제안자는 앨리스와 밥의 5계약 체결 후보를 MsgProposedOperations에 넣는다. ProcessProposal에서 거래 배치와 필수 메시지를 확인하고 FinalizeBlock에서 주문과 위험 관리 상태를 바꾼다.",
         boundary:
-          "Proposal ACCEPT는 committed fill도 fair global arrival order도 보장하지 않습니다.",
+          "제안 검사의 ACCEPT가 체결 확정이나 모든 노드에 걸친 공정한 도착 순서를 보장하지는 않는다.",
         counterexample:
-          "ProcessProposal을 통과했다는 이유만으로 UI 잔량을 먼저 줄이면 실행 실패 때 chain state와 달라집니다.",
+          "ProcessProposal을 통과하자마자 화면에 표시하는 잔량을 줄이면 실행에 실패했을 때 체인 기록과 어긋난다.",
       },
       {
         id: "dydx-risk-settlement-boundary",
         sectionId: "cosmos-integration",
-        intuition: "가격이 맞아도 보증금을 충족해야 거래를 장부에 반영합니다.",
+        intuition: "가격이 맞아도 보증금 조건을 충족해야 장부에 반영할 수 있다.",
         workedExample:
-          "Candidate 5 contract를 subaccount collateral/position/rate limits에 대입해 통과한 fill만 balances/positions에 적용합니다.",
-        boundary: "Price cross는 committed fill의 충분조건이 아닙니다.",
+          "후보 5계약을 하위 계정의 담보와 포지션, 요청 빈도 제한에 대입한다. 검사를 통과한 체결만 잔액과 포지션에 반영한다.",
+        boundary: "가격 조건이 맞는다는 사실만으로 체결이 확정되지는 않는다.",
         counterexample:
-          "Oracle/risk state를 빼고 match하면 undercollateralized position이 생깁니다.",
+          "외부 가격과 위험 상태를 확인하지 않고 체결하면 포지션에 필요한 담보가 모자랄 수 있다.",
       },
       {
         id: "dydx-indexer-projection-replay",
         sectionId: "indexer",
-        intuition: "원장 영수증으로 검색용 복사본을 만듭니다.",
+        intuition: "원장의 영수증으로 검색용 복사본을 만든다.",
         workedExample:
-          "Block hash/height·event version을 checkpoint로 fill/account timeline을 idempotent하게 materialize합니다.",
-        boundary: "Indexer API는 consensus authority가 아닙니다.",
+          "블록 해시와 높이, 이벤트 버전을 기준으로 처리한 지점을 저장한다. 같은 이벤트를 다시 읽어도 체결과 계정 이력에 한 번만 반영한다.",
+        boundary: "인덱서 API는 합의 결과를 정하는 주체가 아니다.",
         counterexample:
-          "Duplicate event에서 fill을 두 번 더하면 UI와 chain position이 다릅니다.",
+          "중복으로 받은 이벤트의 체결량을 두 번 더하면 화면의 포지션이 체인과 달라진다.",
       },
     ],
     conceptStages: [
       {
         label: "00 persist",
-        relation: "Order class별 receipt를 나눕니다.",
+        relation: "주문 종류에 따라 접수 기록을 구분한다.",
         concepts: ["dydx-order-persistence-class"],
       },
       {
         label: "01 propose",
-        relation: "Local matches를 operations로 만듭니다.",
+        relation: "각 노드가 찾은 체결 후보를 작업으로 묶는다.",
         concepts: ["dydx-proposer-match-validation"],
       },
       {
         label: "02 validate·execute",
-        relation: "Proposal 형식 검사와 risk/state 실행을 나눕니다.",
+        relation: "제안 형식을 검사하는 단계와 위험을 확인해 상태를 바꾸는 단계를 구분한다.",
         concepts: [
           "dydx-proposer-match-validation",
           "dydx-risk-settlement-boundary",
@@ -139670,20 +139670,20 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 project",
-        relation: "Committed events를 query view로 재구성합니다.",
+        relation: "확정된 이벤트로 조회 화면을 다시 만든다.",
         concepts: ["dydx-indexer-projection-replay"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Bank transfer와 dYdX order를 구분하세요.",
+        question: "은행 이체와 dYdX 주문에서 돈을 받는 상대와 정산이 정해지는 과정을 비교해 보자.",
         answerChecklist: [
-          "recipient vs counterparty",
-          "intent",
-          "matching",
-          "risk",
-          "settlement",
+          "수취인과 거래 상대방",
+          "거래 의사",
+          "주문 짝짓기",
+          "위험 검사",
+          "정산",
         ],
         requiredConcepts: ["dydx-risk-settlement-boundary"],
         sectionId: "overview",
@@ -139691,13 +139691,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Short-term·long-term·conditional order의 persistence/expiry를 비교하세요.",
+          "단기, 장기, 조건부 주문은 각각 어디에 저장되고 언제 만료될까?",
         answerChecklist: [
-          "flags",
-          "MemClob",
-          "KV state",
-          "block height/time",
-          "trigger",
+          "주문 구분값",
+          "메모리 주문장(MemClob)",
+          "KV 저장 상태",
+          "블록 높이와 시각",
+          "실행 조건",
         ],
         requiredConcepts: ["dydx-order-persistence-class"],
         sectionId: "orderbook-architecture",
@@ -139705,14 +139705,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Local MemClob receipt·proposal ACCEPT·committed fill을 구분하세요.",
+          "한 노드의 메모리 주문장 접수, 제안 검사의 ACCEPT, 체결 확정은 각각 어떤 상태일까?",
         answerChecklist: [
-          "node-local",
-          "gossip",
-          "PrepareProposal",
-          "ProcessProposal",
-          "FinalizeBlock",
-          "commit",
+          "각 노드의 기록",
+          "이웃에 전파",
+          "제안 준비(PrepareProposal)",
+          "제안 검사(ProcessProposal)",
+          "블록 실행(FinalizeBlock)",
+          "저장과 확정",
         ],
         requiredConcepts: [
           "dydx-order-persistence-class",
@@ -139722,53 +139722,53 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Candidate fill 수량을 수치 예로 계산하세요.",
+        question: "예시 수치를 넣어 체결 후보의 상한을 계산해 보자.",
         answerChecklist: [
-          "price cross",
-          "remaining bid",
-          "remaining ask",
-          "min",
-          "risk later",
+          "가격 조건 일치",
+          "매수 잔량",
+          "매도 잔량",
+          "두 잔량의 최솟값",
+          "이후 위험 검사",
         ],
         requiredConcepts: ["dydx-proposer-match-validation"],
         sectionId: "matching-engine",
       },
       {
         level: "basic",
-        question: "Match에서 settlement까지 변경 state를 쓰세요.",
+        question: "체결 후보를 찾은 뒤 정산을 마칠 때까지 무엇이 바뀌는지 적어 보자.",
         answerChecklist: [
-          "fills",
-          "positions",
-          "quote balance",
-          "fees",
-          "removals/events",
+          "체결량",
+          "포지션",
+          "호가 기준 자산의 잔액",
+          "수수료",
+          "주문 제거와 이벤트",
         ],
         requiredConcepts: ["dydx-risk-settlement-boundary"],
         sectionId: "cosmos-integration",
       },
       {
         level: "basic",
-        question: "Chain state·indexer·frontend authority를 나누세요.",
+        question: "체인 기록과 인덱서, 사용자 화면이 각각 어떤 값을 관리하는지 구분해 보자.",
         answerChecklist: [
-          "commit receipt",
-          "event",
-          "projection",
-          "API lag",
-          "rebuild",
+          "확정 영수증",
+          "이벤트",
+          "조회 장부 구성",
+          "API 지연",
+          "장부 재구성",
         ],
         requiredConcepts: ["dydx-indexer-projection-replay"],
         sectionId: "indexer",
       },
       {
         level: "advanced",
-        question: "Validator마다 short-term book이 다른 trace를 설명하세요.",
+        question: "검증자마다 단기 주문장이 다르게 보이는 상황을 시간 순서대로 설명해 보자.",
         answerChecklist: [
-          "arrival timing",
-          "local memory",
-          "proposer view",
-          "operations",
-          "replica rules",
-          "not fairness",
+          "도착 시각",
+          "각 노드의 메모리",
+          "제안자의 주문장",
+          "작업 목록",
+          "다른 노드의 검증 규칙",
+          "공정성까지 보장하지 않음",
         ],
         requiredConcepts: [
           "dydx-order-persistence-class",
@@ -139779,29 +139779,29 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "형식이 잘못된 proposal과 실행 중 overfill을 서로 다른 단계에서 거절하는 test를 설계하세요.",
+          "제안의 형식 오류와 실행 중 잔량을 넘는 체결을 서로 다른 단계에서 거부하는 테스트를 설계해 보자.",
         answerChecklist: [
-          "Decode",
-          "required tx order",
-          "ProcessProposal REJECT",
-          "remaining",
-          "duplicate",
-          "FinalizeBlock error",
-          "valid control",
+          "입력 해석",
+          "필수 거래 순서",
+          "ProcessProposal에서 REJECT",
+          "남은 수량",
+          "중복",
+          "FinalizeBlock 실행 오류",
+          "유효한 대조 사례",
         ],
         requiredConcepts: ["dydx-proposer-match-validation"],
         sectionId: "matching-engine",
       },
       {
         level: "advanced",
-        question: "Price cross하지만 collateral이 부족한 반례를 만드세요.",
+        question: "가격은 맞지만 담보가 부족한 예를 들어 보자.",
         answerChecklist: [
-          "cross",
-          "candidate quantity",
-          "subaccount",
-          "margin",
-          "reject/reduce",
-          "no partial state",
+          "가격 일치",
+          "체결 후보 수량",
+          "하위 계정",
+          "증거금",
+          "거절 또는 수량 축소",
+          "일부만 상태에 반영하지 않음",
         ],
         requiredConcepts: ["dydx-risk-settlement-boundary"],
         sectionId: "cosmos-integration",
@@ -139809,16 +139809,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "protocol/v9.7.1 proposal·settlement·indexer release gate를 설계하세요.",
+          "protocol/v9.7.1에서 제안, 정산, 인덱서를 출시 전에 점검할 기준을 세워 보자.",
         answerChecklist: [
-          "tag/config",
-          "same order/oracle",
-          "proposal verdict",
-          "risk faults",
-          "state/event hash",
-          "duplicate/out-of-order",
-          "replay projection",
-          "chain reconciliation",
+          "릴리스 태그와 설정",
+          "같은 주문과 외부 가격",
+          "제안 판정",
+          "위험 검사 실패",
+          "상태와 이벤트의 해시",
+          "중복과 순서 역전",
+          "이벤트 재생으로 조회 장부 복원",
+          "체인 기록과 대조",
         ],
         requiredConcepts: [
           "dydx-proposer-match-validation",
@@ -139833,15 +139833,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "dYdX protocol/v9.7.1 pinned source",
         href: "https://github.com/dydxprotocol/v4-chain/tree/5935cb7c5dd684b17836e75093fc5c3ca5019ea3",
         problem:
-          "노드마다 다른 로컬 주문 관측을 합의 가능한 operation과 확정된 application state로 바꿉니다.",
+          "노드마다 다르게 관찰한 주문을 합의 가능한 작업과 확정된 프로그램 상태로 바꾼다.",
         contribution:
-          "OrderId flags, PrepareProposal·ProcessProposal, CLOB operation 실행과 versioned indexer event의 경계를 제공합니다.",
+          "OrderId 구분값, PrepareProposal과 ProcessProposal, 지정가 주문장의 작업 실행과 버전을 붙인 인덱서 이벤트의 역할을 구분한다.",
         assumptions:
-          "dYdX protocol/v9.7.1의 Cosmos SDK·CometBFT fork, module ordering과 subaccount state를 사용합니다.",
+          "dYdX protocol/v9.7.1이 쓰는 Cosmos SDK와 CometBFT의 분기 버전, 모듈 순서와 하위 계정 상태를 전제로 한다.",
         evidenceScope:
-          "고정한 소스와 x/clob/types·app/process 공식 테스트에서 확인한 범위에 한정됩니다.",
+          "지정한 판본의 소스와 x/clob/types, app/process의 공식 테스트로 확인한 범위만 다룬다.",
         notClaim:
-          "로컬 최우선 호가·proposal ACCEPT·단위 테스트 통과를 확정 체결, 전역 공정성, 메인넷 성능으로 보장하지 않습니다.",
+          "각 노드의 최우선 호가나 제안 검사의 ACCEPT, 단위 테스트 통과로 체결 확정과 전체 주문의 공정성, 메인넷 성능을 보장할 수는 없다.",
         sectionId: "paper-dydx-protocol-v971",
       },
     ],
@@ -160100,26 +160100,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/uniswap-v4": {
     entryLevel: true,
     entryNote:
-      "공식 -100/+98 교환을 PoolKey→unlock callback→swap→settle/take→zero 검사 순서로 읽습니다.",
+      "공식 −100/+98 교환을 따라 PoolKey로 풀을 고르고 unlock 콜백에서 교환한다. settle과 take를 마치고 차액이 모두 0인지 검사한다.",
     coreIdea:
-      "Uniswap V4는 V3의 pool math를 PoolManager singleton 안 PoolKey별 state로 분리하고, router가 unlock callback 안에서 hook가 포함된 action을 실행한 뒤 currency debt·credit을 모두 0으로 만들어야 원자적으로 확정합니다.",
+      "Uniswap V4는 V3의 교환 계산을 이어 쓰며 한 PoolManager 안에 PoolKey별로 상태를 나눠 둔다. 라우터가 unlock 콜백에서 훅을 거쳐 작업을 실행하고 통화별 차액을 모두 0으로 맞춰야 한꺼번에 확정된다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "uniswap-v4-singleton-pool-key",
-        role: "PoolManager 안 pool identity와 state isolation을 고정합니다.",
+        role: "관리 계약이 풀마다 상태를 어떻게 따로 보관하는지 알아본다.",
       },
       {
         id: "uniswap-v4-hook-permission-address",
-        role: "Hook address flags와 callback surface를 연결합니다.",
+        role: "훅 주소의 권한 표시와 콜백 호출 시점을 연결한다.",
       },
       {
         id: "uniswap-v4-unlock-currency-delta",
-        role: "Router의 currency별 debt·credit을 실제 token 이동으로 정산합니다.",
+        role: "라우터가 통화별로 주고받을 양을 실제로 전송해 정산한다.",
       },
       {
         id: "uniswap-v4-custom-accounting-boundary",
-        role: "Hook returned delta·dynamic behavior와 core invariant를 구분합니다.",
+        role: "훅이 돌려준 차액과 동적 동작을 핵심 계약의 불변 조건과 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -160127,53 +160127,53 @@ export const ARTICLE_LEARNING: Readonly<
         id: "uniswap-v4-singleton-pool-key",
         sectionId: "singleton-pool-key",
         intuition:
-          "하나의 관리 계약 안에서 다섯 필드 전체가 각 pool의 상태 주소를 정합니다.",
+          "관리 계약 하나에서 다섯 항목을 함께 읽어 각 풀의 상태를 찾는다.",
         workedExample:
-          "currency0·currency1·fee·tickSpacing·hooks가 모두 같아야 같은 PoolId입니다.",
+          "currency0과 currency1, fee, tickSpacing, hooks가 모두 같아야 같은 PoolId를 가리킨다.",
         boundary:
-          "Singleton은 여러 pool의 가격·liquidity를 같은 state로 합친다는 뜻이 아닙니다.",
+          "관리 계약이 하나여도 여러 풀의 가격과 유동성은 각각 따로 기록한다.",
       },
       {
         id: "uniswap-v4-hook-permission-address",
         sectionId: "hook-permission-boundary",
         intuition:
-          "Hook 주소의 하위 비트가 어느 lifecycle callback을 받을지 표시합니다.",
+          "훅 주소의 하위 비트는 어느 단계에서 콜백을 부를지 표시한다.",
         workedExample:
-          "beforeSwap·afterSwap과 return-delta flag를 pinned Hooks.sol layout에서 확인합니다.",
+          "버전을 고정한 Hooks.sol에서 beforeSwap과 afterSwap의 위치, 차액 반환 권한을 확인한다.",
         boundary:
-          "Valid flag는 hook logic·upgrade·oracle 안전의 감사 인증서가 아닙니다.",
+          "권한 조합이 유효해도 훅 코드와 업그레이드, 가격 정보의 안전성까지 인증하지는 않는다.",
       },
       {
         id: "uniswap-v4-unlock-currency-delta",
         sectionId: "flash-accounting-settlement",
         intuition:
-          "Swap 결과를 바로 송금하지 않고 router의 낼 돈과 받을 돈으로 적은 뒤 callback 안에서 실제 token으로 없앱니다.",
+          "교환한 양을 라우터가 내거나 받을 양으로 적어 두고 콜백 안에서 실제 토큰을 옮겨 차액을 없앤다.",
         workedExample:
-          "Token0 -100은 sync·transfer·settle로 0, token1 +98은 take 98로 0이 됩니다.",
-        boundary: "하나라도 nonzero면 unlock 전체가 revert합니다.",
+          "token0의 −100은 sync와 전송, settle을 거쳐 0이 된다. token1의 +98은 take로 98을 인출하면 0이 된다.",
+        boundary: "차액이 한 건이라도 남으면 unlock 호출 전체를 취소한다.",
       },
       {
         id: "uniswap-v4-custom-accounting-boundary",
         sectionId: "hook-permission-boundary",
         intuition:
-          "Hook가 delta를 바꿀 수 있는 권한과 그 결과가 사용자에게 안전한지는 다른 질문입니다.",
+          "훅이 차액을 바꿀 권한이 있는지와 그 결과가 사용자에게 안전한지는 따로 확인해야 한다.",
         workedExample:
-          "Return-delta flag가 있는 hook만 core delta를 보완할 수 있습니다.",
+          "차액 반환 권한을 표시한 훅만 핵심 계약이 계산한 차액을 조정할 수 있다.",
         boundary:
-          "Core settlement success가 custom economics의 공정성·안전을 보장하지 않습니다.",
+          "핵심 계약이 정산을 마쳤어도 개별 회계 규칙의 공정성과 안전성을 보장하지는 않는다.",
         counterexample:
-          "Valid selector를 반환한 hook도 허용된 범위에서 사용자에게 불리한 정책을 구현할 수 있습니다.",
+          "올바른 함수 식별자를 돌려준 훅도 허용 범위 안에서 사용자에게 불리한 정책을 적용할 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 identify",
-        relation: "PoolKey 전체로 독립 state를 고릅니다.",
+        relation: "PoolKey 전체로 풀의 독립된 상태를 고른다.",
         concepts: ["uniswap-v4-singleton-pool-key"],
       },
       {
         label: "01 execute",
-        relation: "Hook surface를 거쳐 pool swap을 실행합니다.",
+        relation: "훅을 거쳐 풀에서 교환한다.",
         concepts: [
           "uniswap-v4-hook-permission-address",
           "uniswap-v4-custom-accounting-boundary",
@@ -160181,12 +160181,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 account",
-        relation: "결과를 router의 signed currency delta로 기록합니다.",
+        relation: "결과를 라우터의 통화별 장부에 부호 있는 차액으로 남긴다.",
         concepts: ["uniswap-v4-unlock-currency-delta"],
       },
       {
         label: "03 settle",
-        relation: "Settle과 take 뒤 nonzero count가 0인지 확인합니다.",
+        relation: "settle과 take가 끝나면 차액이 남은 항목 수가 0인지 확인한다.",
         concepts: ["uniswap-v4-unlock-currency-delta"],
       },
     ],
@@ -160194,10 +160194,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PoolKey fields와 같은 token pair가 다른 pool이 되는 경우를 설명하세요.",
+          "PoolKey의 구성 항목을 적어 보자. 같은 토큰 쌍이 어떤 경우에 다른 풀을 가리킬까?",
         answerChecklist: [
-          "currency order",
-          "fee",
+          "통화 순서",
+          "수수료",
           "tickSpacing",
           "hooks",
           "PoolId",
@@ -160207,12 +160207,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Singleton 계약 하나와 PoolId별 state 분리를 구분하세요.",
+        question: "관리 계약이 하나일 때도 PoolId별로 상태를 구분하는 방법을 설명해 보자.",
         answerChecklist: [
-          "one PoolManager",
-          "PoolId mapping",
-          "separate price",
-          "separate liquidity",
+          "PoolManager 하나",
+          "PoolId별 대응",
+          "가격 분리",
+          "유동성 분리",
         ],
         requiredConcepts: ["uniswap-v4-singleton-pool-key"],
         sectionId: "singleton-pool-key",
@@ -160220,13 +160220,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Hook permission address가 보장하는 것과 보장하지 않는 것을 쓰세요.",
+          "훅 주소의 권한 표시로 알 수 있는 것과 알 수 없는 것은 무엇일까?",
         answerChecklist: [
-          "callback flags",
-          "address validation",
-          "fixed at initialization",
-          "not code safety",
-          "not user identity",
+          "콜백 권한 표시",
+          "주소 유효성 확인",
+          "초기화 시 고정",
+          "코드 안전성은 별도",
+          "사용자 신원은 별도",
         ],
         requiredConcepts: ["uniswap-v4-hook-permission-address"],
         sectionId: "hook-permission-boundary",
@@ -160234,13 +160234,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Token0 -100과 token1 +98을 router 관점에서 해석하고 정산하세요.",
+          "라우터 관점에서 token0 −100과 token1 +98을 읽고 정산 과정을 적어 보자.",
         answerChecklist: [
-          "token0 debt",
-          "settle100",
-          "token1 credit",
-          "take98",
-          "both zero",
+          "token0 지급 의무",
+          "settle로 100 정산",
+          "token1 수령 권리",
+          "take로 98 인출",
+          "두 차액 모두 0",
         ],
         requiredConcepts: ["uniswap-v4-unlock-currency-delta"],
         sectionId: "flash-accounting-settlement",
@@ -160248,14 +160248,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "unlock→callback→swap→settle/take→zero check 흐름을 순서화하세요.",
+          "unlock과 콜백, 교환, settle과 take, 마지막 차액 검사를 순서대로 설명해 보자.",
         answerChecklist: [
           "unlock",
-          "router callback",
-          "swap delta",
-          "settle debt",
-          "take credit",
-          "nonzero count zero",
+          "라우터 콜백",
+          "교환 차액",
+          "settle로 낼 양 정산",
+          "take로 받을 양 인출",
+          "차액이 남은 항목 수 0",
         ],
         requiredConcepts: ["uniswap-v4-unlock-currency-delta"],
         sectionId: "unlock-callback",
@@ -160263,13 +160263,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Hook returned delta와 dynamic fee를 core price invariant와 구분하세요.",
+          "훅이 반환한 차액과 동적 수수료를 핵심 계약의 가격 계산 규칙과 구별해 보자.",
         answerChecklist: [
-          "permission",
-          "custom accounting",
-          "fee config",
-          "core state",
-          "integration trust",
+          "권한",
+          "맞춤형 회계",
+          "수수료 설정",
+          "핵심 계약의 상태",
+          "연동 시 신뢰 조건",
         ],
         requiredConcepts: ["uniswap-v4-custom-accounting-boundary"],
         sectionId: "hook-permission-boundary",
@@ -160277,13 +160277,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Invalid hook flags·wrong selector·불리한 returned delta 반례를 설계하세요.",
+          "훅 권한의 조합이 유효하지 않은 경우와 함수 식별자가 틀린 경우, 반환한 차액이 사용자에게 불리한 경우는 어떻게 다를까?",
         answerChecklist: [
-          "address flags",
-          "selector",
-          "return-delta permission",
-          "direction bound",
-          "revert/no effect",
+          "주소의 권한 표시",
+          "함수 식별자",
+          "차액 반환 권한",
+          "진행 방향별 한도",
+          "취소 또는 영향 없음",
         ],
         requiredConcepts: [
           "uniswap-v4-hook-permission-address",
@@ -160294,13 +160294,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "ERC20 sync 누락과 99만 지급한 under-settlement를 분석하세요.",
+          "ERC20의 sync를 생략한 경우와 99만 지급해 금액이 모자란 경우를 비교해 보자.",
         answerChecklist: [
-          "sync checkpoint",
-          "actual received 99",
-          "delta -1",
-          "nonzero count",
-          "whole revert",
+          "sync 기준 잔액",
+          "실제 입금 99",
+          "차액 −1",
+          "미정산 항목 수",
+          "전체 취소",
         ],
         requiredConcepts: ["uniswap-v4-unlock-currency-delta"],
         sectionId: "failure-source",
@@ -160308,14 +160308,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 pools를 한 unlock에서 route하는 currency-delta ledger를 설계하세요.",
+          "한 번의 unlock으로 두 풀을 거쳐 교환할 때 통화별 차액을 어떻게 기록할까?",
         answerChecklist: [
-          "two PoolKeys",
-          "per-action deltas",
-          "per-currency net",
-          "take/settle",
-          "all zero",
-          "atomic revert",
+          "두 PoolKey",
+          "동작별 차액",
+          "통화별 순액",
+          "take와 settle",
+          "모두 0",
+          "실패 시 일괄 취소",
         ],
         requiredConcepts: [
           "uniswap-v4-singleton-pool-key",
@@ -160326,13 +160326,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Swap 계산은 성공했지만 hook가 callback에서 revert하는 경우 어떤 상태가 남는지 설명하세요.",
+          "교환량 계산은 끝났지만 훅의 콜백이 취소되면 어떤 상태가 남는지 설명해 보자.",
         answerChecklist: [
-          "hook callback",
-          "transaction revert",
-          "pool state restored",
-          "token transfer restored",
-          "no partial settlement",
+          "훅 콜백",
+          "거래 취소",
+          "풀 상태 복원",
+          "토큰 전송 복원",
+          "부분 정산 없음",
         ],
         requiredConcepts: [
           "uniswap-v4-hook-permission-address",
@@ -160347,36 +160347,36 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Uniswap v4-core v4.0.0",
         href: "https://github.com/Uniswap/v4-core/tree/e50237c43811bd9b526eff40f26772152a42daba",
         problem:
-          "여러 pool·hook actions의 obligations를 singleton에서 강제해야 합니다.",
+          "단일 계약에서 여러 풀의 작업과 훅의 결과로 생긴 지급 의무를 모두 정산해야 한다.",
         contribution:
-          "PoolManager·PoolKey·unlock·delta·hooks executable source를 제공합니다.",
-        assumptions: "v4.0.0 commit e50237c4와 EVM semantics를 고정합니다.",
-        evidenceScope: "Pinned V4 core state·callback·settlement입니다.",
-        notClaim: "임의 hook·router·LP economics를 보장하지 않습니다.",
+          "PoolManager와 PoolKey, unlock과 차액 기록, 훅 호출을 구현한 소스를 제공한다.",
+        assumptions: "v4.0.0 커밋 e50237c4와 해당 EVM의 동작을 기준으로 삼는다.",
+        evidenceScope: "버전을 고정한 V4 핵심 계약의 상태와 콜백, 정산에 적용한다.",
+        notClaim: "임의의 훅과 라우터의 안전성이나 LP의 수익을 보장하지 않는다.",
         sectionId: "paper-uniswap-v4-core",
       },
       {
         title: "Uniswap v4 Hooks.sol",
         href: "https://github.com/Uniswap/v4-core/blob/e50237c43811bd9b526eff40f26772152a42daba/src/libraries/Hooks.sol",
         problem:
-          "활성 callback과 return-delta surface를 pool identity에 고정해야 합니다.",
+          "풀을 구별하는 값에 활성 콜백과 차액 반환 권한을 고정하는 문제를 다룬다.",
         contribution:
-          "Permission flags·address·response validation을 구현합니다.",
-        assumptions: "Pinned flag layout과 IHooks interface를 사용합니다.",
-        evidenceScope: "Core hook dispatch validation입니다.",
-        notClaim: "Hook 경제·upgrade·access-control 안전을 보장하지 않습니다.",
+          "권한 표시와 주소가 일치하는지, 응답이 유효한지 검사하는 코드를 제공한다.",
+        assumptions: "버전을 고정한 권한 비트 배치와 IHooks 인터페이스를 사용한다.",
+        evidenceScope: "핵심 계약이 훅을 호출할 때 시행하는 검사까지 확인한다.",
+        notClaim: "훅의 경제 정책과 업그레이드, 접근 제어가 안전하다고 보장하지 않는다.",
         sectionId: "paper-uniswap-v4-hooks",
       },
       {
         title: "Uniswap v4 Core whitepaper",
         href: "https://app.uniswap.org/whitepaper-v4.pdf",
         problem:
-          "AMM customization과 multi-pool atomic settlement 비용을 줄여야 합니다.",
+          "AMM의 기능을 바꾸고 여러 풀을 한꺼번에 정산하는 비용을 줄여야 한다.",
         contribution:
-          "Singleton·hooks·flash accounting·custom accounting architecture를 제안합니다.",
-        assumptions: "Whitepaper design scope와 EVM model을 사용합니다.",
-        evidenceScope: "V4 architectural motivation입니다.",
-        notClaim: "모든 gas·price·hook safety를 보장하지 않습니다.",
+          "단일 관리 계약과 훅, 플래시 회계와 맞춤형 회계의 구조를 제안한다.",
+        assumptions: "백서에 제시한 설계 범위와 EVM 실행 모형을 기준으로 삼는다.",
+        evidenceScope: "V4 구조를 선택한 이유를 설명하는 근거다.",
+        notClaim: "모든 경로의 가스 비용과 가격, 훅의 안전성을 보장하지 않는다.",
         sectionId: "paper-uniswap-v4-whitepaper",
       },
     ],
@@ -166826,26 +166826,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/giwa-chain": {
     entryLevel: true,
     entryNote:
-      "Layer 2·sequencer·safe head를 안다고 가정하지 않고, GIWA Sepolia의 transaction 하나가 op-reth 실행과 L1 derivation을 거쳐 앱의 확인 정책에 도달하는 과정을 따라갑니다.",
+      "계층 2와 시퀀서, safe 헤드가 낯설어도 따라갈 수 있다. GIWA Sepolia 거래 한 건을 예로 들어 L1에서 입력을 재구성하고 op-reth로 실행한 뒤 앱의 확인 기준과 대조한다.",
     coreIdea:
-      "GIWA node 운영은 OP Stack이라는 이름만 확인하는 일이 아니라 chain/genesis·rollup config와 L1 RPC, op-node·op-reth Engine handoff를 한 generation으로 고정하고 unsafe·safe·finalized head를 앱 위험도에 맞게 소비하는 일입니다.",
+      "OP Stack을 쓰는 GIWA 노드가 어떤 체인을 실행하는지 알려면 체인과 초기 상태, 롤업 설정, L1 RPC와 op-node가 엔진을 통해 op-reth로 입력을 넘기는 구성을 한 세대로 고정한다. 앱은 위험 수준에 따라 unsafe, safe, finalized 중 어디까지 확인할지 정한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "giwa-network-profile-artifact",
-        role: "Chain ID·genesis·rollup config·L1 origin과 binary versions를 한 network generation으로 고정합니다.",
+        role: "체인 ID, 초기 상태, 롤업 설정, 기준 L1 블록과 실행 파일 버전을 한 세대로 고정한다.",
       },
       {
         id: "giwa-opnode-opreth-engine-handoff",
-        role: "op-node derivation과 op-reth execution을 authenticated Engine boundary로 연결합니다.",
+        role: "인증한 Engine API를 통해 op-node가 재구성한 입력을 op-reth가 실행하도록 연결한다.",
       },
       {
         id: "giwa-head-consumption-policy",
-        role: "Unsafe·safe·finalized head를 앱별 confirmation과 rollback 정책으로 변환합니다.",
+        role: "앱에서 unsafe, safe, finalized를 확인 단계와 이전 상태 복구 정책에 반영한다.",
       },
       {
         id: "giwa-node-release-gate",
-        role: "Pinned source/config, derivation parity와 reorg·restart fixture 뒤 node bundle을 채택합니다.",
+        role: "소스와 설정을 고정해 재구성 결과가 같은지 확인하고 갈래 변경과 재시작 시험을 거쳐 노드 구성을 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -166853,47 +166853,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "giwa-network-profile-artifact",
         sectionId: "node-envelope",
         intuition:
-          "같은 프로그램도 어느 체인의 출생증명서와 L1을 읽는지 다르면 다른 node입니다.",
+          "같은 프로그램도 어느 체인의 초기 상태와 어느 L1을 읽는지에 따라 다른 노드가 된다.",
         workedExample:
-          "GIWA Sepolia chain ID 91342, execution genesis, rollup config, L1 Sepolia endpoints, node v0.6.1 commit과 op-node/op-reth versions를 한 digest로 묶습니다.",
+          "GIWA Sepolia 체인 ID 91342, 실행 계층 초기 상태, 롤업 설정, L1 Sepolia 접속 주소, 노드 v0.6.1 커밋과 op-node 및 op-reth 버전을 요약값 하나로 묶는다.",
         boundary:
-          "공식 문서상 GIWA Mainnet은 개발 중이므로 testnet 수치·contracts·endpoint를 mainnet 보장으로 일반화하지 않습니다.",
+          "확인일 공식 문서에서 GIWA 메인넷은 개발 중이므로 테스트넷 수치나 계약, 접속 주소를 메인넷에서 그대로 쓸 수 있다고 보장하지 않는다.",
         counterexample:
-          "Sepolia genesis와 다른 rollup config를 섞으면 process가 떠도 같은 chain을 검증하는 node가 아닙니다.",
+          "Sepolia 초기 상태에 다른 롤업 설정을 섞으면 프로세스가 돌아가도 같은 체인을 검증하는 노드로 볼 수 없다.",
       },
       {
         id: "giwa-opnode-opreth-engine-handoff",
         sectionId: "node-envelope",
         intuition:
-          "op-node는 L1에서 L2 payload의 순서와 head를 정하고, op-reth는 그 payload를 실행해 state를 계산하며 JWT가 private Engine 통로를 인증합니다.",
+          "op-node는 L1에서 L2 입력의 순서와 헤드를 정하고 op-reth는 이를 실행해 상태를 계산한다. 비공개 Engine API 호출 권한은 JWT로 확인한다.",
         workedExample:
-          "Pinned v0.6.1 compose는 op-node v1.19.5, op-reth v2.3.3, shared jwtsecret과 ws://execution:8551 Engine endpoint를 묶습니다.",
+          "v0.6.1의 Compose에는 op-node v1.19.5, op-reth v2.3.3, 공유 jwtsecret과 ws://execution:8551의 Engine 접속 설정이 있다.",
         boundary:
-          "JWT 성공은 payload correctness·L1 RPC honesty·chain finality를 증명하지 않으며, pinned README는 Karst 이후 op-geth를 지원하지 않는다고 명시합니다.",
+          "JWT 인증에 성공해도 페이로드의 유효성, L1 RPC의 신뢰성이나 체인 확정을 보증하지 않는다. 해당 판본의 README는 Karst 이후 op-geth를 지원하지 않는다고 명시했다.",
         proofIdea:
-          "같은 L1 origin·rollup config에서 derivation payload와 execution result가 독립 reference와 같으면 handoff parity를 확인할 수 있습니다.",
+          "같은 기준 L1 블록과 롤업 설정을 썼을 때 재구성한 페이로드와 실행 결과가 독립된 기준 노드와 같은지 비교해 두 클라이언트 사이의 전달을 검증한다.",
       },
       {
         id: "giwa-head-consumption-policy",
         sectionId: "head-policy",
         intuition:
-          "방금 sequencer가 보여 준 블록, L1에 게시된 블록, 그 L1 블록까지 finalized된 블록을 서로 다른 확인 단계로 다룹니다.",
+          "시퀀서가 방금 보여 준 블록, L1에 게시된 블록, 그 L1 블록까지 확정된 블록을 서로 다른 단계로 구분한다.",
         workedExample:
-          "Unsafe 120, safe 118, finalized 115일 때 UI preview는 120을 보여도 회계 반영은 118 또는 115를 요구하도록 정책을 나눕니다.",
+          "unsafe 120, safe 118, finalized 115일 때 미리보기는 120을 보여 주더라도 회계 반영은 118 또는 115까지만 허용하도록 정책을 정한다.",
         boundary:
-          "Safe/finalized head는 OP derivation 관점의 상태입니다. Withdrawal dispute 종료, stablecoin redeemability와 법적 finality는 별도입니다.",
+          "safe와 finalized 헤드는 OP 규칙에 따라 블록을 재구성한 상태다. 출금 이의 제기 기간의 종료, 스테이블코인 상환 가능성과 법적 확정은 별개다.",
         counterexample:
-          "Unsafe 120을 확정 입금으로 처리한 뒤 L1 reorg나 sequencer branch 교체가 나면 외부 지급을 되돌릴 수 없습니다.",
+          "unsafe 120의 입금을 확정으로 처리한 뒤 L1 기준 갈래나 시퀀서가 보인 갈래가 바뀌면 이미 보낸 외부 지급을 자동으로 되돌릴 수 없다.",
       },
       {
         id: "giwa-node-release-gate",
         sectionId: "release-gate",
         intuition:
-          "Process health가 아니라 같은 L1 inputs에서 payload·state roots·head transitions가 재현되고 장애 뒤 복구되는지를 보고 배포합니다.",
+          "프로세스가 작동하는지 외에도 같은 L1 입력에서 페이로드와 상태 루트, 헤드의 변화가 재현되는지와 장애 후 복구 여부를 확인하고 배포한다.",
         workedExample:
-          "Wrong chain ID, genesis/rollup mismatch, JWT mismatch, stale op-geth, L1 reorg, snapshot corruption, free RPC rate limit과 restart fixtures를 canary에서 재생합니다.",
+          "시험 배포에서 체인 ID 오류, 초기 상태와 롤업 설정 불일치, JWT 불일치, 지원이 끝난 op-geth, L1 갈래 변경, 스냅숏 손상, 무료 RPC의 요청 빈도 제한과 재시작을 재현한다.",
         boundary:
-          "Testnet canary와 node parity는 mainnet readiness, sequencer liveness, application peg·compliance를 보장하지 않습니다.",
+          "테스트넷에서 시험 배포에 성공하고 노드의 결과가 같아도 메인넷 준비, 시퀀서의 계속된 작동, 앱의 가격 연동이나 규정 준수까지 보장하지는 않는다.",
       },
     ],
     conceptStages: [
@@ -166904,12 +166904,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 handoff",
-        relation: "Derive와 execute 분리",
+        relation: "입력 재구성과 실행을 구분한다.",
         concepts: ["giwa-opnode-opreth-engine-handoff"],
       },
       {
         label: "02 consume",
-        relation: "Head별 application policy",
+        relation: "앱이 어느 헤드까지 확인해야 하는지 정한다.",
         concepts: ["giwa-head-consumption-policy"],
       },
       {
@@ -166921,13 +166921,13 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "GIWA Sepolia node identity에 필요한 artifacts를 나열하세요.",
+        question: "GIWA Sepolia 노드의 실행 조건을 식별하는 데 필요한 자료를 나열해 보자.",
         answerChecklist: [
-          "chain ID 91342",
-          "genesis",
-          "rollup config",
-          "L1 endpoints",
-          "source/binary versions",
+          "체인 ID 91342",
+          "초기 상태",
+          "롤업 설정",
+          "L1 접속 주소",
+          "소스와 실행 파일 버전",
         ],
         requiredConcepts: ["giwa-network-profile-artifact"],
         sectionId: "node-envelope",
@@ -166935,13 +166935,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "op-node와 op-reth의 책임을 한 transaction 흐름에서 구분하세요.",
+          "거래 하나가 처리되는 과정에서 op-node와 op-reth가 각각 하는 일은 무엇일까?",
         answerChecklist: [
-          "L1 derivation",
-          "fork choice",
-          "Engine payload",
-          "EVM execution",
-          "state root",
+          "L1 입력 재구성",
+          "갈래 선택",
+          "엔진 페이로드",
+          "EVM 실행",
+          "상태 루트",
         ],
         requiredConcepts: ["giwa-opnode-opreth-engine-handoff"],
         sectionId: "node-envelope",
@@ -166949,13 +166949,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "JWT shared secret이 보장하는 것과 보장하지 않는 것을 설명하세요.",
+          "JWT 공유 비밀값으로 확인할 수 있는 것과 확인할 수 없는 것을 구분해 보자.",
         answerChecklist: [
-          "Engine authentication",
-          "private channel",
-          "not payload validity",
-          "not L1 honesty",
-          "rotation/permissions",
+          "엔진 인증",
+          "비공개 통로",
+          "페이로드의 유효성은 별도",
+          "L1 응답의 신뢰성은 별도",
+          "키 교체와 권한",
         ],
         requiredConcepts: ["giwa-opnode-opreth-engine-handoff"],
         sectionId: "node-envelope",
@@ -166963,13 +166963,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Unsafe 120·safe 118·finalized 115를 각각 어떤 상태로 읽는지 설명하세요.",
+          "unsafe 120, safe 118, finalized 115는 각각 어디까지 확인한 상태일까?",
         answerChecklist: [
-          "sequencer head",
-          "L1 published",
-          "L1 finalized",
-          "ancestry order",
-          "different app policy",
+          "시퀀서의 최신 위치",
+          "L1에 게시",
+          "L1에서 확정",
+          "조상 관계의 순서",
+          "앱별 정책 차이",
         ],
         requiredConcepts: ["giwa-head-consumption-policy"],
         sectionId: "head-policy",
@@ -166977,13 +166977,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GIWA가 OP Stack L2라는 사실과 stablecoin 안전성을 구분하세요.",
+          "GIWA가 OP Stack을 사용하는 L2라는 점과 스테이블코인의 안전성을 왜 구분해야 할까?",
         answerChecklist: [
-          "execution/DA/settlement",
-          "issuer reserve",
-          "redemption",
-          "oracle/governance",
-          "compliance separate",
+          "실행과 데이터 가용성, 정산",
+          "발행자 준비금",
+          "상환",
+          "외부 가격과 의사 결정 구조",
+          "규정 준수는 별도",
         ],
         requiredConcepts: ["giwa-head-consumption-policy"],
         sectionId: "application-boundary",
@@ -166991,13 +166991,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Pinned v0.6.1 node source가 설명하는 현재 client 조합과 sync 선택지를 정리하세요.",
+          "지정한 v0.6.1 노드 소스에서 클라이언트 조합과 동기화 선택지를 정리해 보자.",
         answerChecklist: [
           "op-node v1.19.5",
           "op-reth v2.3.3",
-          "op-geth sunset",
-          "snap/archive/consensus-driven",
-          "profile pin",
+          "op-geth 지원 종료",
+          "스냅, 전체 보관, 합의 계층 주도 방식",
+          "구성 고정",
         ],
         requiredConcepts: [
           "giwa-network-profile-artifact",
@@ -167008,13 +167008,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Unsafe deposit를 외부 지급에 사용한 failure counterexample와 보완책을 설계하세요.",
+          "unsafe 상태의 입금을 근거로 외부 지급을 먼저 했다가 문제가 생긴 예를 들고 보완책을 마련해 보자.",
         answerChecklist: [
-          "unsafe receipt",
-          "reorg/branch replacement",
-          "irreversible payout",
-          "safe/finalized gate",
-          "idempotent reconciliation",
+          "unsafe 영수증",
+          "기준 갈래 변경 또는 교체",
+          "되돌릴 수 없는 지급",
+          "safe 또는 finalized 확인 요건",
+          "반복 처리해도 같은 결과가 되는 대조 절차",
         ],
         requiredConcepts: ["giwa-head-consumption-policy"],
         sectionId: "application-boundary",
@@ -167022,13 +167022,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Genesis와 rollup config가 섞인 node를 찾아내는 parity fixture를 설계하세요.",
+          "초기 상태와 롤업 설정이 서로 맞지 않는 노드를 찾으려면 어떤 입력과 결과를 대조해야 할까?",
         answerChecklist: [
-          "artifact digest",
-          "known L1 origin",
-          "derived payload",
-          "state root mismatch",
-          "fail closed",
+          "구성 요약값",
+          "알려진 기준 L1 블록",
+          "재구성한 페이로드",
+          "상태 루트 불일치",
+          "확인에 실패하면 중단",
         ],
         requiredConcepts: [
           "giwa-network-profile-artifact",
@@ -167039,13 +167039,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "L1 reorg 중 op-node reset과 op-reth canonical state reconciliation을 설계하세요.",
+          "L1 갈래가 바뀌면 op-node를 어느 지점까지 되감고 op-reth의 상태를 새 기준 갈래와 어떻게 맞출까?",
         answerChecklist: [
-          "common origin",
-          "rewind unsafe/safe",
-          "rederive",
-          "execute",
-          "external effects fence",
+          "공통 기준 블록",
+          "unsafe와 safe 되감기",
+          "다시 구성",
+          "실행",
+          "외부 처리 제한",
         ],
         requiredConcepts: [
           "giwa-opnode-opreth-engine-handoff",
@@ -167057,13 +167057,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "GIWA node bundle의 canary·release·rollback matrix를 작성하세요.",
+          "GIWA 노드 구성의 시험 배포와 정식 배포, 이전 버전 복귀 조건을 표로 정리해 보자.",
         answerChecklist: [
-          "source/config/image pins",
-          "positive derivation parity",
-          "negative fixtures",
-          "head metrics",
-          "prior compatible bundle",
+          "소스와 설정, 이미지 고정",
+          "정상 입력에서 재구성 결과 일치",
+          "오류 사례",
+          "헤드 측정값",
+          "직전 호환 구성",
         ],
         requiredConcepts: ["giwa-node-release-gate"],
         sectionId: "release-gate",
@@ -167074,58 +167074,58 @@ export const ARTICLE_LEARNING: Readonly<
         title: "GIWA Documentation · Introducing GIWA",
         href: "https://docs.giwa.io/giwa-chain/en",
         problem:
-          "GIWA의 현재 public network identity와 Layer 2 목표를 설명해야 합니다.",
+          "GIWA가 공개한 네트워크가 어느 것인지, 계층 2로 무엇을 하려는지 설명해야 한다.",
         contribution:
-          "OP Stack 기반 EVM-compatible L2, 1-second block 목표와 공개 프로젝트 범위를 설명합니다.",
+          "OP Stack을 바탕으로 EVM과 호환되는 L2를 만들려는 목표와 블록 간격 1초, 공개 프로젝트의 범위를 설명한다.",
         assumptions:
-          "2026-11-01 current docs와 실제 network metadata를 함께 확인합니다.",
+          "2026-11-01자 문서와 실제 네트워크 정보를 함께 확인한다.",
         evidenceScope:
-          "GIWA가 공개한 high-level product/network description입니다.",
+          "GIWA가 공개한 제품과 네트워크의 개요를 설명하는 데만 쓴다.",
         notClaim:
-          "탈중앙화 정도, mainnet availability, fixed throughput·fee·security를 보장하지 않습니다.",
+          "탈중앙화 수준, 메인넷 가용성이나 일정한 처리량, 수수료와 보안을 보장하지 않는다.",
         sectionId: "paper-giwa-docs",
       },
       {
         title: "GIWA Documentation · Differences from Ethereum",
         href: "https://docs.giwa.io/giwa-chain/en/network-information/diffs-ethereum-giwa",
         problem:
-          "L1 Ethereum과 GIWA L2의 transaction·head semantics를 구분해야 합니다.",
+          "이더리움 L1과 GIWA L2에서 거래와 헤드가 각각 무엇을 뜻하는지 구분해야 한다.",
         contribution:
-          "Sequencer, bridge/address alias, mempool과 unsafe·safe·finalized 상태를 설명합니다.",
+          "시퀀서, 브리지와 주소 별칭, 메모리 풀, unsafe와 safe, finalized 상태를 설명한다.",
         assumptions:
-          "표시된 GIWA network revision과 OP Stack configuration을 확인합니다.",
-        evidenceScope: "GIWA application-facing network differences입니다.",
+          "표시된 GIWA 네트워크 판본과 OP Stack의 설정을 확인한다.",
+        evidenceScope: "앱에서 GIWA 네트워크를 사용할 때 달라지는 부분에 한해 적용한다.",
         notClaim:
-          "Withdrawal challenge 종료·sequencer censorship resistance·application finality를 보장하지 않습니다.",
+          "출금 이의 제기 기간의 종료나 시퀀서의 검열 저항성, 앱에서의 확정까지 보장하지는 않는다.",
         sectionId: "paper-giwa-network-diffs",
       },
       {
         title: "OP Stack Specification · Derivation",
         href: "https://specs.optimism.io/protocol/derivation.html",
         problem:
-          "L1 inputs에서 L2 payload와 safe chain을 deterministic하게 재현해야 합니다.",
+          "같은 L1 입력에서 L2 페이로드와 safe 상태의 체인을 똑같이 재현해야 한다.",
         contribution:
-          "Sequencing window, batches·channels·frames와 derivation pipeline 규칙을 정의합니다.",
+          "거래 순서를 정할 수 있는 기간과 거래 묶음, 채널, 프레임, 입력 재구성 규칙을 정의한다.",
         assumptions:
-          "Exact OP Stack protocol version, chain config, L1 canonical view와 activation schedule을 고정합니다.",
-        evidenceScope: "Generic OP Stack derivation semantics입니다.",
+          "OP Stack의 정확한 프로토콜 버전, 체인 설정과 L1의 기준 갈래, 기능 활성화 일정을 고정한다.",
+        evidenceScope: "OP Stack에서 입력을 재구성하는 공통 규칙에 적용한다.",
         notClaim:
-          "GIWA-specific config, sequencer availability, application correctness를 보장하지 않습니다.",
+          "GIWA만의 설정, 시퀀서의 가용성, 앱의 올바른 동작까지 보장하지 않는다.",
         sectionId: "paper-op-derivation",
       },
       {
         title: "giwa-io/node v0.6.1 · commit dcb59ac",
         href: "https://github.com/giwa-io/node/tree/dcb59ac76a2b1aa7ec5dbc236c03053895b040b8",
         problem:
-          "GIWA verifier node의 concrete services·versions·configuration을 재현해야 합니다.",
+          "GIWA 검증 노드가 실제로 쓰는 서비스와 버전, 설정을 재현해야 한다.",
         contribution:
-          "Docker Compose, op-node v1.19.5, op-reth v2.3.3, JWT, GIWA Sepolia env와 sync profiles를 제공합니다.",
+          "Docker Compose, op-node v1.19.5와 op-reth v2.3.3, JWT와 GIWA Sepolia 환경, 동기화 방식을 제공한다.",
         assumptions:
-          "v0.6.1 commit, images/toolchain, env files와 external L1 endpoints를 고정합니다.",
+          "v0.6.1 커밋, 이미지와 개발 도구, 환경 설정 파일, 외부 L1 접속 주소를 고정한다.",
         evidenceScope:
-          "Pinned public node bundle의 implementation surface입니다.",
+          "지정한 판본의 공개 노드 구성에서 확인할 수 있는 구현을 다룬다.",
         notClaim:
-          "Mainnet readiness, future compatibility, endpoint availability나 fixed hardware capacity를 보장하지 않습니다.",
+          "메인넷 준비 상태, 향후 호환성, 접속 지점의 가용성이나 고정된 하드웨어 용량을 보장하지 않는다.",
         sectionId: "paper-giwa-node-source",
       },
     ],

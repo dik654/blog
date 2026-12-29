@@ -18,10 +18,10 @@ const INK = "#475569";
 const MUTED = "#94a3b8";
 
 const SCENES = [
-  { label: "세 커서의 시작 위치", summary: "115 ⪯ 118 ⪯ 120", finalized: 115, safe: 118, bracket: false, note: "Unsafe는 sequencer의 최신 head, safe는 L1 batch에서 재구성된 head, finalized는 L1 origin까지 finalized된 head입니다. ⪯는 왼쪽이 조상이거나 같은 block이라는 표시로, 세 이름은 점수가 아닙니다." },
-  { label: "높이 차이를 시간으로 읽지 않습니다", summary: "차이 5 ≠ 5초", finalized: 115, safe: 118, bracket: true, note: "높이 차이 5가 5초를 뜻하지는 않습니다. Finalized 115가 거래 T까지 확정했다는 뜻도 아니고, T가 든 120은 아직 safe도 아닙니다." },
-  { label: "T가 safe에 닿습니다", summary: "safe 120 · ancestry 일치", finalized: 115, safe: 120, bracket: false, note: "block 120이 canonical L1 batch에서 재구성되어 safe head가 120 이상이 되고 ancestry가 일치할 때 비로소 T를 safe라고 부를 수 있습니다." },
-  { label: "L1 origin의 finality까지", summary: "finalized 120", finalized: 120, safe: 120, bracket: false, note: "그 L1 origin이 finalized되면 finalized head도 T의 block까지 옵니다. 이 표시가 withdrawal 절차 종료나 앱 수준 finality까지 자동 보장하지는 않습니다." },
+  { label: "세 커서의 시작 위치", summary: "115 ⪯ 118 ⪯ 120", finalized: 115, safe: 118, bracket: false, note: "unsafe는 시퀀서의 최신 블록이고 safe는 L1의 거래 묶음으로 재구성한 블록이다. finalized는 기준 L1 블록까지 확정된 위치다. ⪯는 왼쪽 블록이 오른쪽 블록의 조상이거나 같은 블록이라는 표시다. 세 위치를 점수로 더하지 않는다." },
+  { label: "높이 차이와 시간", summary: "차이 5 ≠ 5초", finalized: 115, safe: 118, bracket: true, note: "높이가 5만큼 차이 나도 5초가 지났다는 뜻은 아니다. finalized가 115에 도달했지만 T가 든 120은 아직 safe에도 이르지 않았다." },
+  { label: "T가 safe에 도달", summary: "safe 120 · 갈래 일치", finalized: 115, safe: 120, bracket: false, note: "기준 L1의 거래 묶음에서 블록 120을 재구성해 safe 헤드가 120 이상이 되고 갈래까지 일치하면 T도 safe로 볼 수 있다." },
+  { label: "기준 L1 블록의 확정", summary: "finalized 120", finalized: 120, safe: 120, bracket: false, note: "기준 L1 블록이 확정되면 finalized 헤드도 T가 든 블록에 닿는다. 이 표시만으로 출금 절차가 끝났거나 앱에서도 결과가 확정됐다고 판단할 수는 없다." },
 ] as const;
 
 function Cursor({ height, name, color, row }: { height: number; name: string; color: string; row: number }) {
@@ -50,8 +50,8 @@ export default function HeadCursorsViz() {
   return (
     <SceneShell
       eyebrow="block 115~120"
-      title="unsafe·safe·finalized는 한 줄 위의 세 커서입니다"
-      description="칸 하나가 L2 block이고 왼쪽이 조상입니다. 높이는 예제이며 실제 판단은 hash와 L1 origin으로 합니다. T의 block까지만 다루어 unsafe는 120에 고정했습니다."
+      title="한 줄 위에 unsafe, safe, finalized의 위치를 표시한다"
+      description="각 칸은 L2 블록이고 왼쪽이 조상이다. 예시에서는 T가 든 블록까지만 그려 unsafe를 120에 고정했다. 실제로는 해시와 기준 L1 블록을 살펴야 한다."
       ariaLabel="L2 block 115부터 120 위의 unsafe, safe, finalized 커서와 거래 T의 위치"
       scenes={SCENES}
       render={(active) => {
