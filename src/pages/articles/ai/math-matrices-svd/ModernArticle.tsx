@@ -205,7 +205,7 @@ assumptions={["전체 실수 행렬을 알고 정확한 SVD를 사용한다.","�
 <ShortExplainer spec={MM_USES_SHORT} />
 <p>같은 A에서 입력이 (1,−1)인지 (−1,1)인지로 두 종류를 구별한다고 하자. 원래 출력도 각각 (1,−1), (−1,1)이라 구별된다. 최적인 rank 1 근사 A₁은 둘 다 (0,0)으로 보낸다. 두 종류가 같은 비율로 나타나고 다른 정보가 없다면 압축한 출력만 보고 둘을 맞히는 정확도는 최대 1/2이다(가정).</p>
 <p>가중치 표의 압축을 선택할 때는 저장량과 표 오차에 더해 실제 과제의 오차도 확인해야 한다. 작은 특잇값에 희귀 사례의 구별 정보가 있을 수 있다. 반복되거나 0에 가까운 특잇값은 개별 특이벡터를 불안정하게 만들 수 있으며 PyTorch 문서도 특이벡터를 통한 미분의 조건을 경고한다. 분해 결과가 있다는 사실만으로 학습 과정이 안정적이라는 보장은 없다.</p>
-<p><Link to="/cs/ai/distributional-semantics#dimensionality">분포 의미론</Link>은 단어와 문맥을 행·열로 놓고 관측 표를 줄인다. <Link to="/cs/ai/word2vec#training">Word2Vec</Link>의 행렬 분해 해석은 학습 목표와 음성 표본 추출의 조건을 함께 읽어야 한다. <Link to="/cs/ai/neural-network#forward">신경망</Link>에서는 학습된 표가 입력 특징을 섞는다. 같은 곱셈이어도 표의 축과 목적이 다르다.</p>
+<p><Link to="/cs/ai/distributional-semantics#dimensionality">분포 의미론</Link>은 단어와 문맥을 행·열로 놓고 관측 표를 줄인다. <Link to="/cs/ai/word2vec#pair-trace">Word2Vec</Link>의 행렬 분해 해석은 학습 목표와 음성 표본 추출의 조건을 함께 읽어야 한다. <Link to="/cs/ai/neural-network#forward">신경망</Link>에서는 학습된 표가 입력 특징을 섞는다. 같은 곱셈이어도 표의 축과 목적이 다르다.</p>
 </section>
 <section id="boundaries" data-teach-level="7" className="space-y-6">
 <h2 className="text-2xl font-bold">16 · 크기, 독립 방향, 사용 목적 중 무엇을 따로 확인해야 할까?</h2>

@@ -65,7 +65,7 @@ export const IMAGE_CLASSIFICATION_LEARNING_NODES: readonly ImageClassificationLe
     shortTitle: "확률과 판정",
     mapLabel: "점수 → 확률 → 행동",
     track: "concept",
-    parentHref: "/cs/ai/imbalanced-data#thresholding",
+    parentHref: "/cs/ai/cost-sensitive-thresholding#expected-cost",
     parentLabel: "불균형 데이터 · 임계값과 업무 비용",
     question:
       "모델의 가장 큰 점수가 실제 확률과 업무 행동으로 바뀔 때, 보정과 임계값은 어디에서 따로 결정해야 할까?",

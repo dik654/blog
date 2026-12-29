@@ -67,7 +67,7 @@ export function OpenR1ReproductionLocator() {
             직속 부모 지도
           </p>
           <Link
-            to="/cs/ai/llm-training-stages#stage-map"
+            to="/cs/ai/llm-training-stages#post-training"
             className="mt-1 block break-keep text-sm font-bold leading-6 hover:text-primary"
           >
             Pretraining 뒤 SFT와 preference·RL 단계를 구분하기 ↗

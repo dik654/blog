@@ -234,7 +234,7 @@ export default function ImageTrainingStagesArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
             checkpoint에 model weight만 들어 있는 것은 아니다. optimizer의 momentum이나 Adam moment, 현재 learning-rate 위치도 다음 update에 영향을 준다. 그래서 해상도 단계가 무엇을 넘겨받았는지 밝혀 두어야 한다. ViT처럼 위치 표현이 입력 격자 크기에 묶인 모델은 position embedding을 새 격자에 맞추는 과정도 거쳐야 한다. 이 과정은{" "}
-            <Link to="/cs/ai/vision-transformer#positional-embedding">
+            <Link to="/cs/ai/vision-transformer#position-resize">
               Vision Transformer의 위치 표현
             </Link>
             에서 더 깊게 다룬다.

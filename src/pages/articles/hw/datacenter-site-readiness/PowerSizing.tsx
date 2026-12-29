@@ -93,7 +93,7 @@ export default function PowerSizing() {
           <p className="leading-7">
             평균만 적지 말고 분포를 남긴다. 짧고 높은 피크가 반복되면 평균이 낮아도 차단기 특성에 따라 트립이
             일어날 수 있기 때문이다. 랙 전원 분배 장치의 계측 기능과 경보 기준은{" "}
-            <Link to="/cs/gpu/hw-power-cooling#rack">전력과 냉각</Link>에서 다룬다.
+            <Link to="/cs/gpu/hw-power-cooling#rack-power">전력과 냉각</Link>에서 다룬다.
           </p>
           <p className="leading-7">
             측정 없이 설계해야 한다면 명판 대비 보수적인 비율을 가정하고, 도입 뒤 실측으로 다시 맞추는 절차를

@@ -20,7 +20,7 @@ export function RetrievalRankingLocator() {
           인공지능
         </Link>
         <span aria-hidden>›</span>
-        <Link to="/cs/ai/rag-pipeline#retrieve" className="hover:text-primary">
+        <Link to="/cs/ai/rag-pipeline#retrieval" className="hover:text-primary">
           RAG 전체 지도
         </Link>
         <span aria-hidden>›</span>
@@ -84,7 +84,7 @@ export function RetrievalRankingReturn() {
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link
-          to="/cs/ai/rag-pipeline#retrieve"
+          to="/cs/ai/rag-pipeline#retrieval"
           className="inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary"
         >
           위 · RAG 전체 지도 ↗

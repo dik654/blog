@@ -17,7 +17,7 @@ export const PRYSM_ENGINE_API_NODE = {
     label: "Prysm Beacon API",
   },
   curriculumNext: {
-    href: "/cs/blockchain/commonware-deep-dive#overview",
-    label: "Commonware 전체 구조",
+    href: "/cs/blockchain/cosmos-sdk#overview",
+    label: "Cosmos SDK",
   },
 } as const;

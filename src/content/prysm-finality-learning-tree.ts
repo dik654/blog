@@ -17,7 +17,7 @@ export const PRYSM_FINALITY_NODE = {
     label: "Prysm 가지 선택",
   },
   curriculumNext: {
-    href: "/cs/blockchain/prysm-sync#overview",
-    label: "Prysm 동기화",
+    href: "/cs/blockchain/prysm-p2p-libp2p#overview",
+    label: "Prysm 노드 간 연결",
   },
 } as const;

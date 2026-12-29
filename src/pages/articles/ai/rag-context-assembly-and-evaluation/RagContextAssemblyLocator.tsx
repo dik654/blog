@@ -20,7 +20,7 @@ export function RagContextAssemblyLocator() {
           인공지능
         </Link>
         <span aria-hidden>›</span>
-        <Link to="/cs/ai/rag-pipeline#generate" className="hover:text-primary">
+        <Link to="/cs/ai/rag-pipeline#generation" className="hover:text-primary">
           RAG 전체 지도
         </Link>
         <span aria-hidden>›</span>
@@ -97,7 +97,7 @@ export function RagContextAssemblyReturn() {
           이전 · 질의 변환과 재검색 ↗
         </Link>
         <Link
-          to="/cs/ai/rag-pipeline#generate"
+          to="/cs/ai/rag-pipeline#generation"
           className="inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary"
         >
           위 · RAG 전체 지도 ↗

@@ -205,9 +205,9 @@ export default function ParallelismStrategyAndPlacementArticle() {
           </p>
           <p>
             strong scaling이 100%에 못 미치는 까닭은 Amdahl의 법칙에 있다. 나눌 수 없는 부분이 남는데, 여기서는 layer마다 붙는 all-reduce
-            latency가 그것이다. 식과 20배 상한의 예는{" "}
-            <Link to="/cs/gpu/cuda-perf-analysis#amdahl">cuda-perf-analysis의 Amdahl 절</Link>이
-            소유하며, 아래 식은 그 상한을 통신 비율로 다시 쓴 것이다.
+            latency가 그것이다. 식은{" "}
+            <Link to="/cs/ai/inference-optimization-layers#amdahl">추론 최적화 글의 암달 법칙 절</Link>에서 확인할 수 있다.
+            예를 들어 전체 시간의 20분의 1을 줄일 수 없다면 속도 향상의 상한은 20배다. 아래 식은 그 상한을 통신 비율로 다시 쓴 것이다.
           </p>
           <p>
             Megatron-LM은 512장의 V100에서 8.3B model을 훈련하며 단일 GPU baseline 대비 74%의 weak scaling을, 8-way model parallel만으로는

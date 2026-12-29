@@ -272,7 +272,7 @@ export default function MixtureOfExpertsArticle() {
         current="moe"
         question="전체 parameter를 모두 계산하지 않고 token마다 필요한 FFN expert만 어떻게 활성화할까?"
         fixture="expert 4개 중 Top-2를 고르는 한 token을 따라 router score·dispatch·weighted combine을 구분한다."
-        parentHref="/cs/ai/transformer-architecture#ffn"
+        parentHref="/cs/ai/transformer-architecture#ffn-block"
         parentLabel="모든 token이 같은 경로를 지나는 dense FFN"
       />
       <section id="overview" className="mb-16 scroll-mt-20">
@@ -682,7 +682,7 @@ L_{\rm aux}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{두 값이 모두 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <h3>Kimi K3의 LatentMoE는 이 정본 위에서 읽는다</h3>
           <p className="leading-8">
-            Kimi K3는 routed/shared expert 구분에 더해 expert가 받는 표현을 작은 latent dimension으로 내렸다가 다시 올리는 LatentMoE를 쓴다. 이는 MoE의 기본 정의가 아니라 K3가 width 방향의 비용을 다시 배분한 확장이다. KDA·Attention Residuals와 함께 어떤 계산을 줄이고 무엇을 추가했는지는 <Link to="/cs/ai/kimi-k3-architecture#stable-latent-moe">Kimi K3 아키텍처 글</Link>에서 이어서 다룬다.
+            Kimi K3는 routed/shared expert 구분에 더해 expert가 받는 표현을 작은 latent dimension으로 내렸다가 다시 올리는 LatentMoE를 쓴다. 이는 MoE의 기본 정의가 아니라 K3가 width 방향의 비용을 다시 배분한 확장이다. KDA·Attention Residuals와 함께 어떤 계산을 줄이고 무엇을 추가했는지는 <Link to="/cs/ai/kimi-k3-architecture#axes">Kimi K3 아키텍처 글</Link>에서 이어서 다룬다.
           </p>
           <h3>모델을 비교할 때 남겨야 할 최소 ledger</h3>
           <p className="leading-8">

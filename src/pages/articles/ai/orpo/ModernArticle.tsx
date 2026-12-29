@@ -14,7 +14,7 @@ export default function ModernArticle() {
         current="orpo"
         question="Chosen을 모방하는 loss와 rejected에서 멀어지는 loss는 한 단계에서 어떻게 합쳐질까?"
         fixture="같은 prompt의 chosen·rejected pair 하나를 두고, chosen NLL과 두 응답의 odds-ratio 항이 각각 어디에 작용하는지 따라간다."
-        parentHref="/cs/ai/supervised-fine-tuning#objective"
+        parentHref="/cs/ai/supervised-fine-tuning#response-loss"
         parentLabel="Chosen response의 token likelihood를 높이는 SFT"
       />
       <section id="overview" className="scroll-mt-20 space-y-7">

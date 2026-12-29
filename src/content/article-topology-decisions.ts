@@ -214,10 +214,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "ai/feature-engineering": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: 피처 엔지니어링: 업무 가정을 모델 입력으로",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "한 건을 예측하는 시각을 먼저 정하고 그때 쓸 수 있는 기록으로 입력 특성을 만든다. 입력과 목표값을 짚은 뒤 학습·검증·시험 데이터를 구분하는 두 안내도 같은 예측 사례에 필요하다.",
+    "sharedGate": "최근 30일의 거래 횟수에 예측 시점 뒤의 기록이 들어가면 안 된다. 본문과 그림에서 기간과 집계 단위를 맞추고 두 안내 링크가 각 설명을 여는지 확인한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-29"
   },
   "ai/grammar-constrained-generation": {
     action: "keep",
@@ -5946,7 +5946,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/seq2seq": "caefb65a2cb595a4",
   "ai/claw-tool-system": "5ad4420b713476b9",
   "ai/vision-transformer": "a833028e1928409b",
-  "ai/feature-engineering": "3af130580bbce90d",
+  "ai/feature-engineering": "e01ce80ab6960fe3",
   "ai/grammar-constrained-generation": "21dd37ac135a21b7",
   "ai/cfg-pushdown-automata": "059043d03a73682f",
   "gpu/cuda-perf-analysis": "9a36ae11046d0c7a",

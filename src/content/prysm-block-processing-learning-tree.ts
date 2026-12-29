@@ -15,7 +15,7 @@ export const PRYSM_BLOCK_PROCESSING_NODE = {
     label: "Prysm 에폭 처리",
   },
   curriculumNext: {
-    href: "/cs/blockchain/prysm-block-proposal#overview",
-    label: "Prysm 블록 제안",
+    href: "/cs/blockchain/prysm-validator-client#overview",
+    label: "Prysm 검증자 클라이언트",
   },
 } as const;

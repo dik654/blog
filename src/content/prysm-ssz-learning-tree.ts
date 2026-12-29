@@ -11,8 +11,8 @@ export const PRYSM_SSZ_NODE = {
   closure:
     "Prysm은 fork별 SSZ schema를 기준으로 consensus object를 표준 바이트(canonical bytes)로 읽고 쓴다. 같은 값은 별도의 hash-tree-root 규칙을 거쳐 32-byte commitment가 되고, generalized index와 sibling hash로는 특정 field가 그 root에 들어 있는지 확인한다. Decode나 proof가 성공했다고 signature, state transition, canonical chain까지 증명되는 것은 아니다.",
   curriculumPrevious: {
-    href: "/cs/blockchain/reth-mev#overview",
-    label: "Reth와 MEV",
+    href: "/cs/blockchain/prysm#overview",
+    label: "Prysm 전체 구조",
   },
   curriculumNext: {
     href: "/cs/blockchain/prysm-bls#overview",

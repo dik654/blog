@@ -88,7 +88,7 @@ export default function FloorLoad() {
         <p className="leading-7">
           숫자는 구성마다 다르다. 여기 쓴 값은 계산 방법을 보이려는 예시일 뿐이고, 실제로는 랙 제조사가 주는
           무게에 장비별 실측 무게를 합해 구해야 한다. 랙에 무엇을 넣을지에 관한 기구 점검 항목은{" "}
-          <Link to="/cs/gpu/hw-power-cooling#rack">전력과 냉각</Link>의 체크리스트와 함께 본다.
+          <Link to="/cs/gpu/hw-power-cooling#rack-power">전력과 냉각</Link>의 체크리스트와 함께 본다.
         </p>
       </div>
     </section>

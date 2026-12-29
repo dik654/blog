@@ -26,7 +26,7 @@ export const DATA_AVAILABILITY_NODES: readonly DataAvailabilityNode[] = [
     parentLabel: "롤업 · 실행과 데이터 가용성 분리",
     parentHref: "/cs/blockchain/rollup-fundamentals#names",
     curriculumPrevious: {
-      href: "/cs/blockchain/rollup-fundamentals#return-map",
+      href: "/cs/blockchain/rollup-fundamentals#names",
       label: "롤업의 실행·게시·정산 경계",
     },
     curriculumNext: {

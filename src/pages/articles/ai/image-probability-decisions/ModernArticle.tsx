@@ -367,7 +367,7 @@ export default function ImageProbabilityDecisionsArticle() {
           </p>
           <p>
             Threshold가 답하는 질문은 calibration과 다르다. Calibration은 confidence 눈금이 실제 정답 빈도와 맞는지를 다루고, threshold는 precision·recall·오류 비용·처리 용량 가운데 무엇을 앞세울지 정한다. 이 관계는{" "}
-            <Link to="/cs/ai/imbalanced-data#thresholding">
+            <Link to="/cs/ai/cost-sensitive-thresholding#expected-cost">
               불균형 데이터의 threshold
             </Link>
             와{" "}

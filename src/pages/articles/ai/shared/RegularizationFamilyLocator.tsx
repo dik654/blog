@@ -91,7 +91,7 @@ const META: Record<
   "early-stopping": {
     label: "Early stopping",
     track: "실무",
-    parentHref: "/cs/ai/lr-decay-policies#event-order",
+    parentHref: "/cs/ai/lr-decay-policies#metric-trigger",
     parentLabel: "같은 validation metric을 읽는 상태 기계의 순서 정하기 ↗",
   },
   "label-smoothing": {

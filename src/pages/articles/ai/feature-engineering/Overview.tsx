@@ -38,7 +38,8 @@ export default function Overview() {
           원본 record를 그대로 넣기 어려운 까닭도 여기에 있다. 거래 log는 여러 행인데 model은 보통 prediction entity 하나를 고정 길이 vector로 받는다. 그래서 event를 집계해 최근 30일 거래 횟수를 만들거나 매출과 거래 수에서 객단가를 구하고, category는 model이 처리할 숫자로 바꾼다. 이 변환에는 언제나 entity, cutoff time, source, 단위, 결측·새 category 처리 규칙이 따라붙어야 한다.
         </p>
         <p>
-          이 글은 <Link to="/cs/ai/deep-learning-overview#learning-loop">input feature와 target, train·validation·test</Link>,{" "}
+          이 글은 <Link to="/cs/ai/supervised-learning-loop#parts">입력 특성과 목표값</Link>,{" "}
+          <Link to="/cs/ai/train-validation-test#overview">학습·검증·시험 데이터의 구분</Link>,{" "}
           <Link to="/cs/ai/math-variance-sampling#variance">평균과 분산</Link>을 그대로 이어 쓴다. 예측 행의 시간 경계를 먼저 고정한 다음 수치형 변환, category 인코딩, interaction과 집계로 넓혀 가고, 마지막에 selection과 training-serving parity를 확인한다.
         </p>
       </div>
