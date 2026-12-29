@@ -13,31 +13,31 @@ const LIABILITIES = [
 ] as const;
 
 const ASSETS = [
-  ["주소 1 · omnibus (가정)", "여러 고객 몫이 한 잔액에"],
-  ["주소 2 (가정)", "key authority · generation 기록"],
-  ["외부 custodian (가정)", "custodian · confirmation policy 기록"],
+  ["주소 1", "여러 고객의 자산을 함께 보관"],
+  ["주소 2", "키 사용 권한과 버전 기록"],
+  ["외부 수탁", "수탁자와 거래 확정 기준 기록"],
 ] as const;
 
 const SCENES = [
   {
-    label: "고객 채무 원장",
-    summary: "민지에게 돌려줄 것: 2 BTC",
-    note: "Liability ledger는 고객별 입금·거래·수수료·출금으로 사업자가 돌려줘야 할 수량을 계산합니다. 민지는 2 BTC를 맡겼으므로 이 원장에는 민지 행에 2 BTC가 적힙니다.",
+    label: "고객별 장부",
+    summary: "민지에게 돌려줄 수량은 2 BTC",
+    note: "고객별로 입금과 거래, 수수료와 출금을 기록해 사업자가 돌려줘야 할 수량을 계산한다. 민지가 2 BTC를 맡긴 뒤 거래가 없었다면 장부에는 2 BTC가 남는다.",
   },
   {
-    label: "자산 inventory",
-    summary: "주소·custodian별 기록",
-    note: "Asset inventory는 고객이 아니라 자산이 있는 곳을 행으로 둡니다. 행마다 chain·network·address·custodian·key authority·confirmation policy·generation을 기록합니다.",
+    label: "보관 목록",
+    summary: "주소와 수탁자별 기록",
+    note: "이번에는 자산이 있는 곳을 기준으로 목록을 만든다. 네트워크와 주소, 수탁자, 키 사용 권한과 자산을 옮긴 기록을 확인한다.",
   },
   {
-    label: "asset ID·cutoff로 맞춤",
-    summary: "같은 BTC · 같은 cutoff끼리",
-    note: "두 원장은 stable asset ID(시간이 지나도 바뀌지 않는 자산 식별자)와 cutoff time(집계 기준 시각)이 같은 행끼리 맞춥니다. 다른 자산이나 다른 시각의 잔액을 섞어 대조하지 않습니다.",
+    label: "같은 시점의 같은 자산",
+    summary: "기준 시각 T에 기록한 BTC끼리 비교",
+    note: "고객 장부와 보관 목록에서 자산 종류와 기준 시각을 맞춘다. 그사이 자산이 이동했다면 어느 시점의 어느 장소에 포함했는지 확인한다.",
   },
   {
-    label: "omnibus 잔액 ≠ 민지 소유",
-    summary: "주소 잔액으로 고객 몫을 정하지 않음",
-    note: "Omnibus 주소는 여러 고객의 자산을 한 주소에 모아 두는 주소입니다. 그 잔액에서 민지의 몫을 읽어 낼 수는 없으므로, 민지가 받을 수량은 언제나 채무 원장 쪽에서 정합니다.",
+    label: "여러 명이 함께 쓰는 주소",
+    summary: "주소 잔액으로 고객 몫을 정할 수 없다",
+    note: "주소 1에는 여러 고객이 맡긴 자산이 섞여 있다. 고객별로 얼마가 남았는지 보려면 각각의 입출금과 거래를 기록한 장부가 필요하다.",
   },
 ] as const;
 
@@ -53,7 +53,7 @@ function Panel({ title, rows, lit, dim }: { title: string; rows: readonly (reado
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-[11px] leading-4 text-muted-foreground">모든 행: asset ID = BTC · cutoff = T</p>
+      <p className="mt-2 text-[11px] leading-4 text-muted-foreground">모든 기록의 자산은 BTC, 기준 시각은 T</p>
     </div>
   );
 }
@@ -62,18 +62,18 @@ export default function LedgerJoinViz() {
   return (
     <SceneShell
       eyebrow="두 원장"
-      title="고객에게 줄 수량과 자산이 있는 곳은 서로 다른 장부에 적습니다"
-      description="왼쪽은 고객별 채무, 오른쪽은 자산이 있는 위치입니다. 민지의 2 BTC만 글의 숫자이고 다른 고객과 주소 구성은 설명용 가정입니다."
-      ariaLabel="고객 채무 원장과 자산 inventory를 asset ID와 cutoff로 맞추고 omnibus 주소 잔액을 고객 소유로 읽지 않는 과정"
+      title="민지의 잔액은 어느 장부에서 찾을까?"
+      description="고객별 장부와 자산을 보관한 곳의 목록을 대조한다. 민지 외의 고객과 보관 장소는 예시로 넣었다."
+      ariaLabel="같은 시점의 BTC를 비교한 뒤 여러 고객이 함께 쓰는 주소의 잔액과 민지의 몫을 구분한다"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">
           <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_6.5rem_minmax(0,1fr)] sm:items-center">
-            <Panel title="Liability ledger · 고객별 채무" rows={LIABILITIES} lit={active === 0} dim={active === 1} />
+            <Panel title="고객에게 돌려줄 수량" rows={LIABILITIES} lit={active === 0} dim={active === 1} />
             <div className={`rounded-md border px-2 py-2 text-center text-[11px] leading-4 ${active === 2 ? "border-primary font-bold text-primary" : active === 3 ? "border-dashed border-red-600 text-red-700 dark:text-red-400" : "border-dashed border-border text-muted-foreground"}`}>
-              {active === 3 ? "주소 1 잔액 → 민지 몫 ✕" : active === 2 ? "같은 BTC · cutoff T끼리 대조" : "아직 맞추지 않음"}
+              {active === 3 ? "주소 1에는 여러 고객의 몫이 있다" : active === 2 ? "시각 T의 BTC끼리 대조" : "아직 맞추지 않음"}
             </div>
-            <Panel title="Asset inventory · 자산 위치" rows={ASSETS} lit={active === 1 || active === 3} dim={active === 0} />
+            <Panel title="보관한 곳" rows={ASSETS} lit={active === 1 || active === 3} dim={active === 0} />
           </div>
         </div>
       )}

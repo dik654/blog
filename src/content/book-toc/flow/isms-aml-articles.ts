@@ -147,4 +147,28 @@ export const ISMS_AML_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> =
       { target: "str-release" },
     ],
   },
+  "vasp-wallet-security": {
+    scenes: [
+      { target: "overview" },
+      { target: "key-signing-boundary" },
+      { target: "withdrawal-operations" },
+      { target: "wallet-release" },
+    ],
+  },
+  "vasp-custody-management": {
+    scenes: [
+      { target: "overview" },
+      { target: "asset-liability-control" },
+      { target: "proof-withdrawal-boundary" },
+      { target: "custody-release" },
+    ],
+  },
+  "vasp-unfair-trading": {
+    scenes: [
+      { target: "overview" },
+      { target: "information-order-boundary" },
+      { target: "manipulation-surveillance-case" },
+      { target: "market-release" },
+    ],
+  },
 };

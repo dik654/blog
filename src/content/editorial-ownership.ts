@@ -15910,85 +15910,85 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "vasp-custody-management": {
-    title: "VASP asset·liability·custody·PoR 글이 소유하는 범위",
+    title: "가상자산 보관과 고객 장부 대조, 준비금 증명",
     owns: [
-      "고객 채무와 통제 가능한 자산·external custodian의 daily reconciliation",
-      "PoR liability boundary와 withdrawal/custody release gate",
+      "고객에게 돌려줄 수량과 지갑 및 외부 수탁자가 보관한 수량의 매일 대조",
+      "준비금 증명에 포함한 채무의 범위와 출금 절차의 적용 여부",
     ],
     reuses: [
       {
-        label: "Cryptographic control lifecycle",
+        label: "키의 관리와 교체",
         href: "/cs/isms-aml/isms-encryption#key-lifecycle",
       },
       {
-        label: "Wallet signing trace",
+        label: "지갑의 서명과 출금 기록",
         href: "/cs/isms-aml/isms-practical-guide#wallet-signing",
       },
       {
-        label: "Audit population coverage",
+        label: "감사 대상과 누락 확인",
         href: "/cs/isms-aml/isms-audit-checklist",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "국내 80%·일일 산정은 2026-08-14 현행 금융위 자료에 귀속하고 release마다 재확인한다.",
+        rule: "경제적 가치의 80% 이상을 상시 유지하는 기준과 매일 산정하는 시점은 금융위원회 자료와 감독규정에서 확인한다.",
       },
       {
         kind: "project-measurement",
-        rule: "같은 cutoff·asset·liability population에서 address/custodian/withdrawal/reorg receipts를 재생한다.",
+        rule: "고객 명단과 자산 종류, 시각을 고정하고 주소와 수탁 명세, 출금 기록과 블록 변경 이력을 다시 대조한다.",
       },
       {
         kind: "project-claim",
-        rule: "PoR ratio·콜드월렛 비율을 solvency·audit·key safety·future withdrawal로 확대하지 않는다.",
+        rule: "준비금 증명과 콜드 월렛 보관 비율만으로 지급 능력과 키 관리, 앞으로의 출금 가능 여부를 판단하지 않는다.",
       },
     ],
   },
   "vasp-wallet-security": {
     title:
-      "VASP key authority·signing·withdrawal reconciliation 글이 소유하는 범위",
+      "지갑의 서명 권한과 출금 내역 대조",
     owns: [
-      "Hot·warm·cold wallet authority tier와 canonical signing policy enforcement",
-      "Withdrawal chain/ledger reconciliation, recovery generation과 wallet release gate",
+      "보관 방식에 따른 권한과 승인한 출금만 서명하는 절차",
+      "네트워크와 장부의 대조, 키 교체와 재개 여부 확인",
     ],
     reuses: [
       {
-        label: "Key lifecycle",
+        label: "키의 생성과 교체, 폐기",
         href: "/cs/isms-aml/isms-encryption#key-lifecycle",
       },
       {
-        label: "Generic signing approval trace",
+        label: "지갑 서명 승인 과정",
         href: "/cs/isms-aml/isms-practical-guide#wallet-signing",
       },
       {
-        label: "Incident recovery",
+        label: "사고 뒤의 복구",
         href: "/cs/isms-aml/isms-incident-response",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "국내 이용자 자산 보호 경계는 금융위 현행 자료, risk 원칙은 FATF 공식 guidance에 귀속한다.",
+        rule: "국내 이용자 보호 조치는 금융위원회 자료에서, 위험을 관리하는 원칙은 국제자금세탁방지기구 지침에서 확인한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Intent bytes·approval·signer·RPC·confirmation·ledger·recovery를 같은 generation에서 failure replay한다.",
+        rule: "같은 버전으로 승인과 서명, 전송과 확정, 장부 반영과 복구에 문제가 생긴 경우를 재현한다.",
       },
       {
         kind: "project-claim",
-        rule: "HSM·MPC·multisig·signature success를 customer authorization·chain finality·ledger completion으로 확대하지 않는다.",
+        rule: "기기의 서명 결과 외에 고객 의사와 업무 승인, 거래 확정과 장부 반영을 각각 확인한다.",
       },
     ],
   },
   "vasp-unfair-trading": {
-    title: "가상자산 market event·surveillance signal·case 글이 소유하는 범위",
+    title: "가상자산 거래소의 주문 기록과 경보 검토",
     owns: [
-      "미공개정보 접근과 order-event reconstruction의 time·identity boundary",
-      "Manipulation signal→human case authority와 detector release gate",
+      "미공개정보의 열람 내역과 주문 이력에서 시각과 계정을 맞춰 보는 방법",
+      "경보의 근거와 담당자의 권한, 감시 방식의 적용 여부 확인",
     ],
     reuses: [
       {
-        label: "FDS feature lineage",
+        label: "이상금융거래 탐지 자료의 출처와 가공 과정",
         href: "/cs/isms-aml/aml-fds-deep#signal-case-pipeline",
       },
       { label: "Alert·case boundary", href: "/cs/isms-aml/aml-fds-deep" },
@@ -15997,15 +15997,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "상시감시·당국 조사 흐름은 2026-08-14 현행 금융위 자료와 법령에 귀속한다.",
+        rule: "거래소의 상시감시와 금융당국의 조사 절차는 국내 법령과 금융위원회의 공개 자료에서 확인한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Order/access feeds, identity graph, holdout·queue·shadow external effects를 generation별 재생한다.",
+        rule: "같은 주문과 열람 기록으로 계정 연결, 별도 자료 평가와 처리 시간, 모의 운영 중 무단 전송 여부를 비교한다.",
       },
       {
         kind: "project-claim",
-        rule: "Cancel ratio·linked account·model score·alert를 위법·유죄·부당이득·자동 고발로 확대하지 않는다.",
+        rule: "취소 비율과 계정의 관계, 점수와 경보만으로 위법 여부나 부당이득을 확정하거나 고발하지 않는다.",
       },
     ],
   },

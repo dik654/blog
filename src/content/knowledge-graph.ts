@@ -20075,7 +20075,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "VASP customer asset · liability linkage",
     definition:
-      "고객별 입출금·거래 채무와 chain·주소·custodian별 통제 가능 자산을 같은 asset·cutoff·valuation generation으로 연결하되 소유권·담보·완전성을 별도 검증하는 경계입니다.",
+      "고객별 입출금과 거래 기록으로 돌려줄 수량을 구한다. 주소와 수탁자별 보관 수량을 같은 시점에 자산별로 대조하고 소유 관계와 담보, 자료의 누락을 확인한다.",
     canonicalHref:
       "/cs/isms-aml/vasp-custody-management#asset-liability-control",
   },
@@ -20085,7 +20085,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "VASP custody segregation · reconciliation",
     definition:
-      "Hot·warm·cold tier, omnibus/customer ledger, external custodian statement와 on-chain receipt를 분리해 매일 차이·unknown·owner를 조정하는 방법입니다.",
+      "지갑의 서명 권한과 외부 수탁 명세, 블록체인 거래 기록을 따로 살핀다. 장부와 다른 수량은 매일 조사하고 확인하지 못한 건에는 담당자를 정한다.",
     canonicalHref:
       "/cs/isms-aml/vasp-custody-management#asset-liability-control",
   },
@@ -20095,7 +20095,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Proof of Reserves · liability boundary",
     definition:
-      "고정 cutoff에서 검증된 자산과 포함된 고객 채무를 대조하는 snapshot evidence를 population completeness·encumbrance·solvency·future withdrawal과 구분하는 경계입니다.",
+      "준비금 증명에 들어간 자산과 채무로 비율을 구한다. 목록에서 빠진 고객과 빌린 자산, 담보로 묶인 자산을 확인해야 이 자료로 어디까지 판단할 수 있는지 알 수 있다.",
     canonicalHref:
       "/cs/isms-aml/vasp-custody-management#proof-withdrawal-boundary",
   },
@@ -20105,7 +20105,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "External custodian responsibility receipt",
     definition:
-      "외부 수탁자의 balance·key-control·withdrawal·incident receipts와 VASP의 고객 원장·승인·reconciliation 책임을 같은 cutoff에 결속하는 증거입니다.",
+      "수탁자의 잔액 명세와 키 사용 권한, 출금 기록, 사고 내역을 가상자산사업자의 고객 장부와 승인 기록에 맞춰 본다.",
     canonicalHref:
       "/cs/isms-aml/vasp-custody-management#proof-withdrawal-boundary",
   },
@@ -20115,7 +20115,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "VASP custody release gate",
     definition:
-      "Liability 누락·borrowed asset·stale custodian·signer timeout·reorg·ledger crash를 주입해 custody·PoR·withdrawal generation을 채택하거나 rollback하는 절차입니다.",
+      "채무 누락과 일시 차입, 늦은 응답과 오래된 명세, 블록 변경과 장부 저장 중단을 시험한다. 해결하지 못한 차이가 남으면 새 보관 절차의 적용을 미룬다.",
     canonicalHref: "/cs/isms-aml/vasp-custody-management#custody-release",
   },
   "wallet-key-authority-tier": {
@@ -20124,7 +20124,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Wallet key authority tier",
     definition:
-      "Hot·warm·cold wallet마다 key/share custody, online signing authority, value·velocity limit, backup·recovery·rotation owner를 분리하는 운영 경계입니다.",
+      "지갑 종류에 따라 키와 분할한 자료를 관리하는 사람, 온라인 서명 권한, 건별 한도와 시간당 한도, 백업과 복구 책임자를 정한다.",
     canonicalHref: "/cs/isms-aml/vasp-wallet-security#key-signing-boundary",
   },
   "wallet-signing-policy-enforcement": {
@@ -20133,7 +20133,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Wallet signing policy enforcement",
     definition:
-      "Chain·destination·amount·fee·nonce·calldata와 policy/key generation을 canonical intent digest로 묶고 고객·risk·분리 승인 뒤 signer에서 다시 검사하는 방법입니다.",
+      "네트워크와 받을 곳, 수량, 수수료, 거래 순서나 입력, 실행할 명령, 정책과 키 버전을 정해진 형식으로 기록한다. 고객 확인과 별도 승인을 거친 내용이 서명 장치에 그대로 전달됐는지 비교한다.",
     canonicalHref: "/cs/isms-aml/vasp-wallet-security#key-signing-boundary",
   },
   "withdrawal-intent-chain-reconciliation": {
@@ -20142,7 +20142,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Withdrawal intent · chain reconciliation",
     definition:
-      "한 출금 intent의 signature·broadcast·replacement·confirmation·reorg와 고객 원장 effect를 idempotency key로 추적해 unknown external state를 조정하는 방법입니다.",
+      "출금 한 건에 고유한 번호를 붙인다. 서명부터 전송과 거래 교체, 블록 포함과 변경, 장부 반영까지 추적하고 처리 여부가 불명확한 건은 다시 조회한다.",
     canonicalHref: "/cs/isms-aml/vasp-wallet-security#withdrawal-operations",
   },
   "wallet-recovery-generation": {
@@ -20151,7 +20151,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Wallet recovery generation",
     definition:
-      "Key share backup·recovery test, approver roster, signer firmware·policy와 old/new key revocation을 하나의 versioned wallet generation으로 봉인한 artifact입니다.",
+      "키 조각의 백업과 복구 시험 결과, 승인자 명단, 기기의 제어 프로그램과 정책, 새 키의 적용 시점과 옛 키의 권한 회수 내역을 한 묶음으로 관리한다.",
     canonicalHref: "/cs/isms-aml/vasp-wallet-security#wallet-release",
   },
   "vasp-wallet-release-gate": {
@@ -20160,7 +20160,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "VASP wallet release gate",
     definition:
-      "Intent mismatch·권한 겸임·RPC timeout·reorg·partial ledger commit·recovery failure에서 unauthorized effect 0과 reconciliation을 검사하는 wallet 채택 기준입니다.",
+      "모의 출금으로 주소 불일치와 권한 중복, 응답 지연, 블록 변경, 장부 일부만 저장된 경우와 복구 실패를 시험한다. 승인하지 않은 처리가 없고 남은 차이를 설명할 수 있는지 확인한다.",
     canonicalHref: "/cs/isms-aml/vasp-wallet-security#wallet-release",
   },
   "market-nonpublic-information-boundary": {
@@ -20169,7 +20169,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Market nonpublic information boundary",
     definition:
-      "중요정보의 생성·접근·공개 시각과 역할·access log를 거래 identity evidence와 연결하되 시간 선후만으로 내부자 이용을 확정하지 않는 경계입니다.",
+      "정보가 만들어지고 공개된 시각을 실제 열람 내역과 맞춰 본다. 거래한 계정과 열람한 사람의 관계를 확인하고 시간 순서만으로 정보 이용을 단정하지 않는다.",
     canonicalHref:
       "/cs/isms-aml/vasp-unfair-trading#information-order-boundary",
   },
@@ -20179,7 +20179,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Market order-event reconstruction",
     definition:
-      "Order·replace·cancel·trade·book events의 event/ingestion time과 matching sequence를 보존해 특정 시점의 주문 상태를 correction generation까지 재현하는 방법입니다.",
+      "주문 접수와 정정, 취소와 체결의 발생 시각과 수신 시각, 처리 순서를 보존한다. 나중에 들어온 기록을 반영해 당시 주문 상태를 다시 계산한다.",
     canonicalHref:
       "/cs/isms-aml/vasp-unfair-trading#information-order-boundary",
   },
@@ -20189,7 +20189,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Market manipulation surveillance signal",
     definition:
-      "Self/linked trade, cancel·replace, price·volume impact와 정보 접근을 source·version·reason별 조사 후보로 만들되 법적 판단으로 승격하지 않는 신호입니다.",
+      "같은 사람끼리 체결했을 가능성과 관련 계정의 거래, 취소와 정정, 가격과 거래량의 변화를 살핀다. 경보가 나온 이유와 자료의 출처, 적용한 규칙의 버전을 함께 기록한다.",
     canonicalHref:
       "/cs/isms-aml/vasp-unfair-trading#manipulation-surveillance-case",
   },
@@ -20199,7 +20199,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Market surveillance case decision",
     definition:
-      "Alert 원사건·identity link·시장 맥락·반증을 analyst와 reviewer가 검토해 close·escalate·당국 통보를 서로 다른 권한 상태로 기록하는 경계입니다.",
+      "경보가 가리키는 거래와 계정 연결의 근거, 당시 시장 상황과 반대 증거를 검토한다. 내부 종결과 추가 검토, 통보와 신고를 맡은 사람과 처리 결과를 구분해 기록한다.",
     canonicalHref:
       "/cs/isms-aml/vasp-unfair-trading#manipulation-surveillance-case",
   },
@@ -20209,7 +20209,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Market surveillance release gate",
     definition:
-      "Clock·feed completeness·identity errors·정상 market-making 반례·queue와 shadow external effect 0을 검사해 detector generation을 채택하거나 rollback하는 절차입니다.",
+      "시각이 어긋나거나 자료가 빠지는 경우, 계정을 잘못 연결한 경우와 정상적인 시장 조성 사례를 시험한다. 미처리 경보 수와 모의 시험 중 외부 전송 여부도 확인한다.",
     canonicalHref: "/cs/isms-aml/vasp-unfair-trading#market-release",
   },
   "erc4337-useroperation-validation-boundary": {
@@ -75382,35 +75382,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "vasp-custody-segregation-reconciliation",
     relation: "prerequisite",
     reason:
-      "고객 채무와 통제 자산을 같은 cutoff에 연결해야 custody tier·custodian별 차이를 조정할 수 있습니다.",
+      "고객별 잔액과 보관 수량을 같은 시점에 맞춰야 지갑이나 수탁자마다 차이가 생긴 이유를 찾을 수 있다.",
   },
   {
     from: "vasp-custody-segregation-reconciliation",
     to: "proof-of-reserves-liability-boundary",
     relation: "produces",
     reason:
-      "Reconciled asset/liability snapshot이 PoR ratio의 입력이 되지만 완전성과 지급능력은 별도입니다.",
+      "대조한 자산과 채무로 준비금 비율을 구한 뒤 고객 목록의 완전성과 회사의 지급 능력을 따로 살핀다.",
   },
   {
     from: "external-custodian-responsibility-receipt",
     to: "vasp-custody-segregation-reconciliation",
     relation: "prerequisite",
     reason:
-      "외부 수탁 잔액·통제·출금 receipt가 있어야 VASP 원장과 독립적으로 대조할 수 있습니다.",
+      "수탁자의 잔액과 권한, 출금 자료를 받아 사업자의 장부와 블록체인 기록을 대조한다.",
   },
   {
     from: "wallet-signing-approval-trace",
     to: "vasp-custody-release-gate",
     relation: "extends",
     reason:
-      "출금 기록에서 출발해 준비금 증명과 수탁자, 블록체인 재구성, 고객에게 갚을 부채가 누락됐을 때의 영향까지 살핀다.",
+      "출금 한 건을 따라가며 수탁 명세가 늦거나 블록이 바뀐 경우, 준비금 증명에 일부 고객의 채무가 빠진 경우를 살핀다.",
   },
   {
     from: "proof-of-reserves-liability-boundary",
     to: "vasp-custody-release-gate",
     relation: "evaluates",
     reason:
-      "누락·차입·stale snapshot 반례가 custody release에서 ratio 과장을 막습니다.",
+      "채무가 빠졌거나 잠시 빌린 자산이 포함된 경우를 시험해 비율이 높아도 새 절차를 보류하는지 확인한다.",
   },
   {
     from: "cryptographic-control-lifecycle",
@@ -75424,14 +75424,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "wallet-signing-policy-enforcement",
     relation: "constrains",
     reason:
-      "Tier별 authority와 한도가 canonical intent를 누가 서명할 수 있는지 제한합니다.",
+      "지갑 종류에 따라 정한 권한과 금액 한도로 누가 어떤 출금에 서명할 수 있는지 결정한다.",
   },
   {
     from: "wallet-signing-policy-enforcement",
     to: "withdrawal-intent-chain-reconciliation",
     relation: "produces",
     reason:
-      "승인된 intent digest와 signature receipt가 broadcast·confirmation·ledger reconciliation의 identity가 됩니다.",
+      "승인한 출금의 요약값과 서명 기록을 바탕으로 전송한 거래를 찾고 고객 장부와 맞춘다.",
   },
   {
     from: "kms-key-lifecycle-envelope",
@@ -75445,35 +75445,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "vasp-wallet-release-gate",
     relation: "evaluates",
     reason:
-      "Timeout·reorg·duplicate·partial commit을 조정한 결과가 wallet generation 채택을 결정합니다.",
+      "응답 지연과 블록 변경, 중복 요청과 장부 일부만 저장된 문제를 처리할 수 있는지 확인해 새 버전의 적용을 결정한다.",
   },
   {
     from: "wallet-recovery-generation",
     to: "vasp-wallet-release-gate",
     relation: "prerequisite",
     reason:
-      "검증된 backup·recovery·revocation artifact가 있어야 key loss 뒤 안전하게 복구할 수 있습니다.",
+      "키 분실에 대비해 백업 자료를 복원하고 이전 권한을 거부할 수 있는지 실제로 시험한다.",
   },
   {
     from: "market-nonpublic-information-boundary",
     to: "market-order-event-reconstruction",
     relation: "prerequisite",
     reason:
-      "정보 접근·공개 시각과 거래 event를 같은 clock에 놓아야 선후·identity evidence를 검토할 수 있습니다.",
+      "열람 기록과 공개 시각을 거래와 같은 시간대에 놓아야 어떤 일이 먼저 일어났고 어떤 계정이 관련됐는지 살펴볼 수 있다.",
   },
   {
     from: "market-order-event-reconstruction",
     to: "market-manipulation-surveillance-signal",
     relation: "produces",
     reason:
-      "완전한 order/cancel/trade sequence가 wash·spoof·linked-trade 후보 신호를 만듭니다.",
+      "접수부터 취소와 체결까지 빠진 기록이 없는지 확인하고 나서 같은 사람의 거래나 허수 주문일 가능성을 살핀다.",
   },
   {
     from: "market-manipulation-surveillance-signal",
     to: "market-surveillance-case-decision",
     relation: "produces",
     reason:
-      "Versioned reason과 원사건이 analyst case의 입력이 되며 그 자체로 법적 결론은 아닙니다.",
+      "담당자는 원래 거래 기록과 경보가 나온 이유, 판단에 쓰인 규칙을 확인하고 반대 증거를 찾는다.",
   },
   {
     from: "fds-alert-case-boundary",
@@ -75494,7 +75494,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "market-surveillance-release-gate",
     relation: "evaluates",
     reason:
-      "Human review·반증·외부 effect 권한이 보존된 candidate만 release할 수 있습니다.",
+      "사람이 검토한 결과와 반대 증거가 남고 권한을 가진 담당자만 통보나 신고를 처리할 수 있는지 확인한다.",
   },
   {
     from: "erc4337-useroperation-validation-boundary",

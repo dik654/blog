@@ -158607,30 +158607,30 @@ export const ARTICLE_LEARNING: Readonly<
   "isms-aml/vasp-custody-management": {
     entryLevel: true,
     entryNote:
-      "고객 민지의 2 BTC 보관과 0.3 BTC 출금 한 건으로 채무·자산·key authority·PoR·외부 수탁·원장 효과를 처음부터 연결합니다.",
+      "민지가 2 BTC를 맡기고 0.3 BTC를 출금한다. 사업자가 돌려줘야 할 잔액과 지갑에 남은 수량을 어떻게 맞춰 볼까?",
     coreIdea:
-      "VASP custody는 고객별 채무와 통제 가능한 자산을 같은 cutoff에서 조정하고 PoR snapshot의 한계를 밝히며 승인된 출금만 chain·고객 원장에 반영하는 책임입니다.",
+      "가상자산사업자는 고객별 잔액을 더해 실제로 보관한 자산과 대조한다. 종류와 기준 시각을 맞추고 외부 수탁자의 내역과 출금 기록도 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "vasp-customer-asset-liability-linkage",
-        role: "고객 채무와 통제 가능 자산을 같은 cutoff·asset generation으로 연결합니다.",
+        role: "고객에게 돌려줄 수량과 보관 수량을 같은 종류의 자산끼리 같은 시각에 비교한다.",
       },
       {
         id: "vasp-custody-segregation-reconciliation",
-        role: "Hot·warm·cold·external custodian와 고객 원장 차이를 조정합니다.",
+        role: "지갑의 사용 권한과 외부 수탁 명세를 확인하고 장부와 다른 수량을 추적한다.",
       },
       {
         id: "proof-of-reserves-liability-boundary",
-        role: "PoR snapshot ratio와 liability completeness·solvency를 구분합니다.",
+        role: "준비금 증명에 포함된 고객을 확인하고 비율만으로 지급 능력을 판단할 수 없는 이유를 설명한다.",
       },
       {
         id: "external-custodian-responsibility-receipt",
-        role: "수탁자 receipt와 VASP의 남는 책임을 결속합니다.",
+        role: "외부에 보관을 맡긴 사업자가 수탁자의 자료와 자체 기록을 대조한다.",
       },
       {
         id: "vasp-custody-release-gate",
-        role: "누락·차입·timeout·reorg failure 뒤 custody generation을 채택합니다.",
+        role: "누락된 채무와 차입 자산, 늦게 온 응답과 블록 변경을 시험하고 오류가 남으면 새 절차의 적용을 미룬다.",
       },
     ],
     conceptExplanations: [
@@ -158638,51 +158638,51 @@ export const ARTICLE_LEARNING: Readonly<
         id: "vasp-customer-asset-liability-linkage",
         sectionId: "asset-liability-control",
         intuition:
-          "창고 물건 수와 고객에게 돌려줄 장부를 같은 시각에 맞추는 일입니다.",
+          "고객별 잔액을 더해 보관한 수량과 같은 시점에 맞춰 본다.",
         workedExample:
-          "민지 채무 2 BTC와 omnibus 주소·custodian 자산을 asset·cutoff로 연결합니다.",
+          "민지에게 돌려줄 2 BTC를 장부에 적고 여러 고객이 함께 쓰는 주소와 수탁자별 보관 내역을 확인한다.",
         boundary:
-          "주소 잔액은 특정 고객 소유권·전체 채무 완전성을 자동 증명하지 않습니다.",
+          "주소 잔액만 보고 각 고객의 몫을 나누거나 모든 고객을 장부에 올렸다고 판단할 수 없다.",
       },
       {
         id: "vasp-custody-segregation-reconciliation",
         sectionId: "asset-liability-control",
-        intuition: "보관 위치마다 잔액과 권한을 따로 세고 차이를 설명합니다.",
+        intuition: "지갑마다 보관한 수량을 세고 자산을 옮길 권한이 누구에게 있는지 확인한다.",
         workedExample:
-          "국내 80%는 주소 개수가 아니라 이용자 가상자산 경제적 가치의 일일 산정 경계입니다.",
-        boundary: "80%는 보편 설계값이나 key safety 증명이 아닙니다.",
+          "국내 콜드 월렛 보관 비율은 이용자 가상자산의 경제적 가치로 계산한다. 매일 산정하고 80% 이상을 상시 유지한다.",
+        boundary: "이 비율만으로는 서명 키를 안전하게 관리하는지 알 수 없다.",
       },
       {
         id: "proof-of-reserves-liability-boundary",
         sectionId: "proof-withdrawal-boundary",
-        intuition: "PoR은 한 시점의 사진이지 회사 전체 건강검진이 아닙니다.",
+        intuition: "준비금 증명은 정해진 시점과 범위에서 자산과 채무를 대조한 자료다.",
         workedExample:
-          "105/100=1.05라도 숨은 채무 20이 있으면 결론이 달라집니다.",
-        boundary: "R≥1은 solvency·감사·미래 출금 보장이 아닙니다.",
-        counterexample: "Snapshot 직전 빌린 자산도 ratio를 높일 수 있습니다.",
+          "자산 105 BTC를 채무 100 BTC로 나누면 1.05다. 누락한 채무 20 BTC를 더하면 0.875로 떨어진다.",
+        boundary: "이 비율이 1을 넘어도 감사가 끝났거나 앞으로 모든 출금에 응할 수 있다는 뜻은 아니다.",
+        counterexample: "확인 시점 직전에 빌린 자산을 그대로 세면 비율이 실제 사정보다 높아질 수 있다.",
       },
       {
         id: "external-custodian-responsibility-receipt",
         sectionId: "proof-withdrawal-boundary",
         intuition:
-          "물건을 외부 창고에 맡겨도 고객 장부와 출금 책임은 사라지지 않습니다.",
+          "외부 수탁자를 쓰더라도 사업자는 고객별 장부와 출금을 관리해야 한다.",
         workedExample:
-          "Custodian statement·on-chain balance·withdrawal receipt를 같은 cutoff에 대조합니다.",
-        boundary: "API success 하나를 독립 custody 검증으로 보지 않습니다.",
+          "수탁자의 잔액 명세를 같은 시점의 블록체인 기록, 키 사용 권한과 출금 확인 내역에 맞춰 본다.",
+        boundary: "수탁자의 서버에서 성공을 알리는 응답을 받아도 실제 보관 내역을 따로 확인한다.",
       },
       {
         id: "vasp-custody-release-gate",
         sectionId: "custody-release",
-        intuition: "정상 잔액보다 일부러 깨뜨린 뒤 멈추는지를 봅니다.",
+        intuition: "일부 자료를 빠뜨리거나 늦춰 봤을 때 잘못된 대조를 멈출 수 있어야 한다.",
         workedExample:
-          "누락 liability·stale statement·reorg에서 release를 막고 이전 generation을 유지합니다.",
-        boundary: "Canary 성공도 법적 적합성 전체를 증명하지 않습니다.",
+          "누락된 채무와 오래된 명세, 블록이 바뀐 거래를 확인하고 문제가 남으면 이전에 검증한 절차를 유지한다.",
+        boundary: "일부 고객의 시험이 성공해도 적용할 법적 의무는 별도로 검토한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 control reuse",
-        relation: "기존 key·withdrawal·audit 정본을 재사용합니다.",
+        relation: "지갑의 키와 출금 승인, 감사 자료를 다룬 글에서 관련 절차를 확인한다.",
         concepts: [
           "cryptographic-control-lifecycle",
           "wallet-signing-approval-trace",
@@ -158691,7 +158691,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 inventory",
-        relation: "채무와 자산·custodian를 같은 cutoff에 연결합니다.",
+        relation: "보관 내역과 고객별 잔액을 같은 시점에 비교하고 외부에 맡긴 몫도 함께 센다.",
         concepts: [
           "vasp-customer-asset-liability-linkage",
           "vasp-custody-segregation-reconciliation",
@@ -158700,12 +158700,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 evidence",
-        relation: "PoR와 solvency 비보장을 분리합니다.",
+        relation: "준비금 증명에서 확인할 수 있는 범위와 회사의 지급 능력을 구분한다.",
         concepts: ["proof-of-reserves-liability-boundary"],
       },
       {
         label: "03 release",
-        relation: "Failure·withdrawal·rollback을 검사합니다.",
+        relation: "오류로 출금 처리가 멈췄을 때 기록을 복구하고 새 절차를 계속 쓸지 결정한다.",
         concepts: ["vasp-custody-release-gate"],
       },
     ],
@@ -158713,13 +158713,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "민지의 2 BTC를 liability ledger와 asset inventory에 각각 어떻게 기록합니까?",
+          "민지의 2 BTC를 고객별 장부와 보관 장소별 목록에 각각 어떻게 기록할까?",
         answerChecklist: [
-          "customer liability",
-          "chain/address/custodian",
-          "same asset",
-          "same cutoff",
-          "no ownership inference",
+          "고객 장부에는 민지에게 돌려줄 2 BTC",
+          "보관 목록에는 주소와 수탁자별 수량",
+          "같은 종류의 자산",
+          "같은 기준 시각",
+          "주소의 총잔액으로 개인 몫을 정하지 않는다",
         ],
         requiredConcepts: ["vasp-customer-asset-liability-linkage"],
         sectionId: "asset-liability-control",
@@ -158727,13 +158727,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Hot·warm·cold wallet을 online authority 관점에서 구분하세요.",
+          "핫 월렛과 웜 월렛, 콜드 월렛에서 온라인으로 서명할 수 있는 사람과 조건은 어떻게 다를까?",
         answerChecklist: [
-          "key authority",
-          "online reachability",
-          "limits",
-          "recovery",
-          "not address count",
+          "키 사용 권한",
+          "상시 온라인 서명과 추가 승인, 네트워크 분리의 구분",
+          "금액과 빈도 한도",
+          "복구 담당자",
+          "주소 수와 관계없다",
         ],
         requiredConcepts: ["vasp-custody-segregation-reconciliation"],
         sectionId: "asset-liability-control",
@@ -158741,13 +158741,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "국내 콜드월렛 80%를 무엇의 비율로 언제 관리하는지 설명하세요.",
+          "국내 콜드 월렛 보관 비율 80%의 기준은 무엇이고 언제 계산해서 어떻게 유지할까?",
         answerChecklist: [
-          "user assets",
-          "economic value",
-          "daily calculation",
-          "continuous maintenance",
-          "current Korea rule",
+          "이용자 가상자산",
+          "종류별 수량에 기준 환산액을 곱한 경제적 가치",
+          "매일 정해진 시각에 산정",
+          "80% 이상 상시 유지",
+          "국내 감독규정과 내부 통제 확인",
         ],
         requiredConcepts: ["vasp-custody-segregation-reconciliation"],
         sectionId: "asset-liability-control",
@@ -158755,40 +158755,40 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A=105, L=100인 PoR ratio를 계산하고 말할 수 없는 결론을 쓰세요.",
+          "확인한 자산이 105 BTC이고 목록에 넣은 채무가 100 BTC라면 비율은 얼마일까? 어떤 결론은 내릴 수 없을까?",
         answerChecklist: [
-          "1.05",
-          "included liabilities",
-          "snapshot",
-          "not completeness",
-          "not solvency",
+          "105를 100으로 나눈 1.05",
+          "목록에 넣은 채무가 분모",
+          "특정 시점의 자료",
+          "채무 누락 여부는 별도",
+          "지급 능력을 보장할 수 없다",
         ],
         requiredConcepts: ["proof-of-reserves-liability-boundary"],
         sectionId: "proof-withdrawal-boundary",
       },
       {
         level: "basic",
-        question: "외부 수탁자를 쓸 때 필요한 네 receipt를 나열하세요.",
+        question: "외부 수탁자에게 자산을 맡긴 사업자는 어떤 자료 네 가지를 같은 시점에 대조해야 할까?",
         answerChecklist: [
-          "statement",
-          "on-chain",
-          "key control",
-          "withdrawal",
-          "same cutoff",
+          "잔액 명세",
+          "블록체인 기록",
+          "키 사용 권한",
+          "출금 확인 기록",
+          "같은 기준 시각",
         ],
         requiredConcepts: ["external-custodian-responsibility-receipt"],
         sectionId: "proof-withdrawal-boundary",
       },
       {
         level: "basic",
-        question: "0.3 BTC 출금을 request에서 고객 원장 반영까지 추적하세요.",
+        question: "민지의 0.3 BTC 출금 요청이 고객별 장부에 반영되기까지 어떤 단계를 거칠까?",
         answerChecklist: [
-          "request",
-          "policy/approval",
-          "sign",
-          "broadcast",
-          "confirm",
-          "ledger",
+          "요청 번호 부여",
+          "정책 확인과 별도 승인",
+          "서명",
+          "네트워크 전송",
+          "블록 포함과 확정 확인",
+          "장부에 한 번만 반영",
         ],
         requiredConcepts: ["vasp-custody-release-gate"],
         sectionId: "proof-withdrawal-boundary",
@@ -158796,13 +158796,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "숨은 채무 20 BTC와 snapshot borrowing이 PoR를 왜 깨뜨리는지 설명하세요.",
+          "채무 20 BTC를 빠뜨리거나 확인 직전에 자산을 빌리면 준비금 증명을 어떻게 잘못 해석할 수 있을까?",
         answerChecklist: [
-          "population completeness",
-          "encumbrance",
-          "105/120",
-          "cutoff manipulation",
-          "no solvency",
+          "고객 누락 검사",
+          "차입과 담보 확인",
+          "105를 120으로 나누면 0.875",
+          "기준 시각 전후의 차입과 상환 내역",
+          "지급 능력과 구분",
         ],
         requiredConcepts: ["proof-of-reserves-liability-boundary"],
         sectionId: "proof-withdrawal-boundary",
@@ -158810,13 +158810,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Custodian timeout·stale statement의 fail-closed reconciliation을 설계하세요.",
+          "수탁자가 응답하지 않거나 예전 명세를 보낼 때 대조를 보류하고 재개하는 절차를 설계해 보자.",
         answerChecklist: [
-          "unknown state",
-          "no success default",
-          "independent source",
-          "owner/escalation",
-          "rollback",
+          "미확인으로 기록",
+          "대조 완료 처리를 보류",
+          "독립된 기록 확인",
+          "담당자 지정과 보고",
+          "문제가 남으면 이전 절차 유지",
         ],
         requiredConcepts: [
           "external-custodian-responsibility-receipt",
@@ -158827,13 +158827,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Broadcast 뒤 reorg·ledger crash의 idempotent recovery를 설계하세요.",
+          "전송한 거래가 블록에서 빠지거나 장부를 쓰다가 중단돼도 출금을 두 번 처리하지 않으려면 어떻게 해야 할까?",
         answerChecklist: [
-          "intent id",
-          "tx hash/nonce",
-          "confirmation policy",
-          "ledger journal",
-          "no double withdrawal",
+          "고유한 출금 번호",
+          "거래 식별값과 교체 관계",
+          "블록의 확정 기준",
+          "장부의 원본과 정정 이력",
+          "재처리해도 한 번만 차감",
         ],
         requiredConcepts: ["vasp-custody-release-gate"],
         sectionId: "custody-release",
@@ -158841,14 +158841,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Base/candidate custody release suite와 rollback artifact를 작성하세요.",
+          "기존 절차와 새 보관 절차를 같은 자료로 시험하려면 무엇을 기록하고 언제 이전 절차로 돌아가야 할까?",
         answerChecklist: [
-          "same population/cutoff",
-          "liability omissions",
-          "borrowed asset",
-          "custodian/signing failures",
-          "reorg",
-          "generation rollback",
+          "같은 고객 명단과 기준 시각",
+          "채무 누락",
+          "일시 차입",
+          "수탁자와 서명 장치 응답 실패",
+          "블록 변경 시험",
+          "절차의 버전과 복구 기록",
         ],
         requiredConcepts: ["vasp-custody-release-gate"],
         sectionId: "custody-release",
@@ -158856,26 +158856,26 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     papers: [
       {
-        title: "금융위원회 · 가상자산이용자보호법 시행 Q&A",
+        title: "금융위원회 가상자산이용자보호법 시행 문답",
         href: "https://www.fsc.go.kr/po020201/83937",
-        problem: "국내 이용자 자산 보관비율과 산정 시점을 확인해야 합니다.",
+        problem: "이용자 가상자산을 콜드 월렛에 얼마나 보관해야 하며 언제 그 비율을 계산해야 하는지 확인한다.",
         contribution:
-          "경제적 가치 기준 80% 이상 콜드월렛 보관·일일 산정 경계를 제공합니다.",
+          "경제적 가치를 기준으로 80% 이상을 상시 유지하고 매일 정해진 시점에 비율을 산정하는 방법을 안내한다.",
         assumptions:
-          "2026-08-14 현행 법령·감독규정과 사업자 사실관계를 확인합니다.",
-        evidenceScope: "대한민국 VASP 이용자 자산 보관의 공식 설명입니다.",
-        notClaim: "PoR·지급능력·key safety를 자동 증명하지 않습니다.",
+          "적용할 때에는 가상자산업감독규정 제9조와 실제 보관 방식, 자산별 환산 기준을 함께 확인한다.",
+        evidenceScope: "국내 가상자산사업자의 이용자 자산 보관 의무와 경제적 가치의 산정 범위를 설명한다.",
+        notClaim: "보관 비율을 충족해도 지급 능력과 키 관리, 준비금 증명 자료의 완전성은 각각 검토해야 한다.",
         sectionId: "paper-fsc-vasp-custody",
       },
       {
         title: "FATF · Updated Guidance for VA and VASPs",
         href: "https://www.fatf-gafi.org/content/dam/fatf/documents/recommendations/Updated-Guidance-VA-VASP.pdf",
-        problem: "Custody·외부관계 통제를 위험기반 책임에 연결해야 합니다.",
+        problem: "외부 기관에 자산을 맡길 때 사업자가 져야 할 책임과 위험을 함께 살펴야 한다.",
         contribution:
-          "VASP와 third-party risk control의 국제 원칙을 제공합니다.",
-        assumptions: "국내 법령·역할·계약·위험평가와 함께 적용합니다.",
-        evidenceScope: "FATF VASP risk-control 원칙입니다.",
-        notClaim: "특정 수탁·PoR 제품을 승인하지 않습니다.",
+          "가상자산사업자가 거래 상대와 서비스의 위험을 평가하고 그에 맞는 조치를 마련하는 원칙을 설명한다.",
+        assumptions: "국내 법령과 보관 계약에서 정한 역할, 서비스가 실제로 지는 위험을 함께 고려한다.",
+        evidenceScope: "가상자산사업자의 위험 평가와 자금세탁 방지를 위한 국제 지침으로 참고한다.",
+        notClaim: "개별 수탁자나 지갑, 준비금 증명 상품의 안전성을 인증하지는 않는다.",
         sectionId: "paper-fatf-vasp-custody",
       },
     ],
@@ -158883,82 +158883,82 @@ export const ARTICLE_LEARNING: Readonly<
   "isms-aml/vasp-wallet-security": {
     entryLevel: true,
     entryNote:
-      "민지의 0.3 BTC 출금 한 건으로 고객 의도·업무 승인·key authority·signing·chain·원장 조정을 연결합니다.",
+      "민지가 0.3 BTC를 출금하려 한다. 승인한 주소와 금액이 서명 장치를 거쳐 거래 기록과 장부에 어떻게 남는지 따라간다.",
     coreIdea:
-      "Wallet security는 key를 숨기는 기술을 넘어 승인한 canonical intent만 정확한 key generation으로 서명하고 불확실한 외부 chain effect를 원장과 조정하는 운영 계약입니다.",
+      "지갑을 운영할 때는 고객이 확인한 거래에만 서명하도록 권한을 나눈다. 전송 결과가 불확실하면 기존 거래를 조회하고 고객별 장부와 맞춰 본다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "wallet-key-authority-tier",
-        role: "Hot·warm·cold별 key/share·online authority·limit·recovery를 구분합니다.",
+        role: "지갑별로 키와 분할한 자료의 보관 방법, 온라인 서명 권한, 한도와 복구 담당자를 구분한다.",
       },
       {
         id: "wallet-signing-policy-enforcement",
-        role: "승인 화면과 signer bytes를 canonical intent로 결속합니다.",
+        role: "승인자가 본 내용과 서명 장치가 받은 거래 내역을 같은 형식으로 대조한다.",
       },
       {
         id: "withdrawal-intent-chain-reconciliation",
-        role: "Broadcast·confirmation·reorg·고객 원장 effect를 조정합니다.",
+        role: "거래 전송과 블록 포함을 확인하고 블록이 바뀌면 고객 장부를 다시 대조한다.",
       },
       {
         id: "wallet-recovery-generation",
-        role: "Key·share·policy·approver·firmware·recovery revision을 봉인합니다.",
+        role: "키와 분할 자료, 정책, 승인자 명단, 장비의 제어 프로그램과 복구 자료의 버전을 함께 기록한다.",
       },
       {
         id: "vasp-wallet-release-gate",
-        role: "권한·reorg·timeout·recovery failures 뒤 wallet을 release합니다.",
+        role: "응답 지연과 블록 변경, 권한 충돌과 복구 실패를 시험한 뒤 지갑의 사용을 재개할지 정한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "wallet-key-authority-tier",
         sectionId: "key-signing-boundary",
-        intuition: "열쇠 위치보다 누가 언제 무엇을 열 수 있는지가 tier입니다.",
+        intuition: "지갑 종류를 나눌 때는 누가 언제 얼마까지 서명할 수 있는지 확인한다.",
         workedExample:
-          "Hot은 작은 한도 online, cold는 offline ceremony와 별도 recovery를 둡니다.",
+          "예시에서 핫 월렛은 소액으로 제한한다. 콜드 월렛은 일상적인 네트워크와 분리하고 별도로 복구를 시험한다.",
         boundary:
-          "HSM·MPC 이름만으로 customer authorization이 생기지 않습니다.",
+          "서명 장치를 갖추거나 키를 나눠 관리해도 고객이 이 출금을 원했는지는 별도로 확인해야 한다.",
       },
       {
         id: "wallet-signing-policy-enforcement",
         sectionId: "key-signing-boundary",
-        intuition: "승인자가 본 주문서와 signer의 byte가 같은지 확인합니다.",
+        intuition: "승인자가 확인한 출금과 서명 장치가 받은 거래에서 받을 곳과 수량을 대조한다.",
         workedExample:
-          "Chain·destination·0.3 BTC·fee·nonce를 하나의 digest로 묶습니다.",
-        boundary: "M-of-N key share와 M-of-N 업무 승인은 다릅니다.",
+          "민지가 승인한 0.3 BTC와 네트워크, 받을 주소, 수수료 등을 정해 둔 순서로 담고 요약값을 구한다.",
+        boundary: "서명에 필요한 키 조각의 수와 업무를 승인할 사람 수는 서로 다른 조건이다.",
         counterexample:
-          "화면 destination만 바르고 calldata가 다르면 실패입니다.",
+          "화면에 나온 주소가 맞아도 실제로 실행할 명령에 다른 수령인이 있으면 서명을 막는다.",
       },
       {
         id: "withdrawal-intent-chain-reconciliation",
         sectionId: "withdrawal-operations",
-        intuition: "택배 접수·운송·배달·장부 완료를 다른 상태로 추적합니다.",
+        intuition: "거래를 보낸 시점, 노드가 받은 시점, 블록에 담긴 시점과 장부에 반영한 시점을 구분한다.",
         workedExample:
-          "RPC timeout이면 hash·nonce를 확인하기 전 blind retry하지 않습니다.",
-        boundary: "Signer success와 chain confirmation은 다릅니다.",
+          "응답이 늦으면 먼저 기존 거래의 식별값과 이전 처리 기록을 조회한다.",
+        boundary: "서명 성공은 확인할 수 있는 여러 단계 중 첫 단계다. 확정 기준을 충족했는지는 따로 확인한다.",
       },
       {
         id: "wallet-recovery-generation",
         sectionId: "wallet-release",
         intuition:
-          "복구는 예비키 파일이 아니라 실제 사용 가능한 새 세대 전환입니다.",
+          "복원한 자료로 지갑을 쓸 수 있는지, 교체한 예전 권한이 거부되는지 시험한다.",
         workedExample:
-          "Share restore, approver roster, revocation과 signer firmware를 함께 pin합니다.",
-        boundary: "Backup 존재는 recovery 성공 증거가 아닙니다.",
+          "키 조각을 복원하고 승인자 명단과 권한 회수 내역, 서명 기기 프로그램의 버전을 대조한다.",
+        boundary: "백업 파일이 있어도 실제로 복구할 수 있는지는 시험해야 한다.",
       },
       {
         id: "vasp-wallet-release-gate",
         sectionId: "wallet-release",
-        intuition: "우회와 불확실한 효과가 0인지 본 뒤 작은 한도로 엽니다.",
+        intuition: "승인하지 않은 처리와 결과가 불분명한 건이 없는지 확인하고, 처음에는 사용 한도를 낮게 정한다.",
         workedExample:
-          "Destination mismatch·role collision·reorg·recovery fail에서 release를 막습니다.",
-        boundary: "Canary는 모든 chain·고객 기기 안전을 보장하지 않습니다.",
+          "주소가 다르거나 한 사람이 승인 절차를 독점하거나 블록 변경과 복구 실패를 처리할 수 없으면 운영을 보류한다.",
+        boundary: "소액 시험이 통과해도 다른 네트워크의 동작과 고객 기기의 안전은 추가로 확인한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 key/control reuse",
-        relation: "Key lifecycle과 일반 wallet trace 정본을 재사용합니다.",
+        relation: "키의 생성과 폐기, 일반적인 지갑 서명 절차를 바탕으로 진행한다.",
         concepts: [
           "cryptographic-control-lifecycle",
           "kms-key-lifecycle-envelope",
@@ -158967,7 +158967,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 authority",
-        relation: "Tier·intent·approval을 분리합니다.",
+        relation: "지갑별 권한과 한도, 고객이 확인한 요청과 업무 승인을 나눠 본다.",
         concepts: [
           "wallet-key-authority-tier",
           "wallet-signing-policy-enforcement",
@@ -158975,12 +158975,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 effect",
-        relation: "Chain과 고객 원장을 조정합니다.",
+        relation: "기존 거래를 찾아 네트워크의 기록과 고객 장부를 대조한다.",
         concepts: ["withdrawal-intent-chain-reconciliation"],
       },
       {
         label: "03 release",
-        relation: "Recovery와 failure gate를 검사합니다.",
+        relation: "복구를 시험하고 재개를 보류해야 하는 상황을 확인한다.",
         concepts: ["wallet-recovery-generation", "vasp-wallet-release-gate"],
       },
     ],
@@ -158988,86 +158988,91 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Hot·warm·cold tier의 authority·limit·recovery 차이를 설명하세요.",
+          "핫 월렛과 웜 월렛, 콜드 월렛의 서명 권한과 한도, 복구 담당자는 어떻게 다를까?",
         answerChecklist: [
-          "online authority",
-          "value/velocity",
-          "key/share custody",
-          "recovery owner",
-          "not address count",
+          "온라인 서명 권한",
+          "건별 한도와 시간당 한도",
+          "키나 키 조각을 맡은 사람",
+          "복구 담당자",
+          "주소 수만으로 판단할 수 없다",
         ],
         requiredConcepts: ["wallet-key-authority-tier"],
         sectionId: "key-signing-boundary",
       },
       {
         level: "basic",
-        question: "HSM과 MPC가 해결하는 것과 해결하지 않는 것을 구분하세요.",
+        question: "하드웨어 보안 모듈과 다자간 계산은 무엇을 보호하고, 무엇을 별도로 확인해야 할까?",
         answerChecklist: [
-          "key operation isolation",
-          "shared computation",
-          "not customer auth",
-          "not business approval",
-          "not confirmation",
+          "기기 안에서 키 연산을 격리한다",
+          "나눠 가진 자료로 함께 계산한다",
+          "고객 의사 확인은 별도다",
+          "업무 승인은 별도다",
+          "거래 확정은 별도다",
         ],
         requiredConcepts: ["wallet-key-authority-tier"],
         sectionId: "key-signing-boundary",
       },
       {
         level: "basic",
-        question: "Canonical withdrawal intent에 들어갈 fields를 나열하세요.",
+        question: "출금 요청을 같은 형식으로 기록하려면 어떤 항목이 필요할까?",
         answerChecklist: [
-          "chain/network",
-          "destination",
-          "amount/asset",
-          "fee",
-          "nonce/calldata",
-          "generation",
+          "체인과 네트워크",
+          "받을 주소",
+          "수량과 자산 종류",
+          "수수료",
+          "네트워크에 따른 거래 순서와 명령 등",
+          "정책과 키의 버전",
         ],
         requiredConcepts: ["wallet-signing-policy-enforcement"],
         sectionId: "key-signing-boundary",
       },
       {
         level: "basic",
-        question: "M-of-N key share와 업무 승인이 왜 다른지 설명하세요.",
+        question: "다섯 명 중 세 명이라는 조건이 같아도 키 조각과 업무 승인은 왜 따로 확인할까?",
         answerChecklist: [
-          "cryptographic threshold",
-          "business authority",
-          "separation",
-          "same number not same control",
+          "서명에 필요한 키 조각의 수",
+          "승인을 맡을 직무와 권한",
+          "한 사람이 승인과 서명을 독점하지 않게 한다",
+          "필요한 수가 같아도 확인할 대상이 다르다",
         ],
         requiredConcepts: ["wallet-signing-policy-enforcement"],
         sectionId: "key-signing-boundary",
       },
       {
         level: "basic",
-        question: "Signer success 뒤 출금 완료까지 상태를 순서대로 쓰세요.",
+        question: "서명에 성공한 뒤 장부에 출금을 반영할 때까지 어떤 기록을 남길까?",
         answerChecklist: [
-          "signature",
-          "broadcast",
-          "mempool/replace",
-          "confirmation",
-          "ledger",
+          "서명 기록",
+          "전송 기록",
+          "대기 중인 거래와 교체 관계",
+          "블록 포함과 확정 기준",
+          "장부 처리 번호",
         ],
         requiredConcepts: ["withdrawal-intent-chain-reconciliation"],
         sectionId: "withdrawal-operations",
       },
       {
         level: "basic",
-        question: "I=P=A=S=R=1일 때 W와 A=0일 때 W를 계산하세요.",
-        answerChecklist: ["AND", "W=1", "W=0", "no effect"],
+        question: "I, P, A, S, R이 모두 1일 때와 업무 승인 A만 0일 때 각각 W는 얼마일까?",
+        answerChecklist: [
+          "다섯 조건을 모두 확인한다",
+          "모두 1이면 W=1",
+          "승인만 0이어도 W=0",
+          "승인 전에 전송하지 않는다",
+        ],
         requiredConcepts: ["vasp-wallet-release-gate"],
         sectionId: "withdrawal-operations",
       },
       {
         level: "advanced",
         question:
-          "UI와 signer byte mismatch를 잡는 negative fixture를 설계하세요.",
+          "승인 화면과 서명할 내용에 다른 주소가 들어간 경우를 어떻게 시험할까?",
         answerChecklist: [
-          "canonical encoding",
-          "same digest",
-          "alter destination/amount",
-          "fail before sign",
-          "receipt",
+          "같은 형식으로 기록한다",
+          "두 요약값을 비교한다",
+          "주소나 금액만 바꿔 시험한다",
+          "서명 전에 거부한다",
+          "사유와 결과를 남긴다",
         ],
         requiredConcepts: ["wallet-signing-policy-enforcement"],
         sectionId: "key-signing-boundary",
@@ -159075,14 +159080,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "RPC timeout·replacement·reorg의 idempotent state machine을 설계하세요.",
+          "응답이 끊기거나 거래가 교체되거나 블록이 바뀌어도 같은 출금을 한 번만 처리하려면 어떤 상태를 기록할까?",
         answerChecklist: [
-          "intent id",
-          "hash/nonce",
-          "unknown",
-          "reconcile",
-          "no blind retry",
-          "ledger journal",
+          "출금 번호",
+          "거래 식별값과 체인별 순서나 입력",
+          "결과 미상으로 보류",
+          "기존 거래와 교체 관계 확인",
+          "확인 전에 다시 보내지 않는다",
+          "장부의 처리 번호와 정정 내역",
         ],
         requiredConcepts: ["withdrawal-intent-chain-reconciliation"],
         sectionId: "withdrawal-operations",
@@ -159090,14 +159095,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Key loss recovery와 old generation revocation test를 작성하세요.",
+          "키를 잃어버린 상황을 가정하고 복구와 이전 권한 회수를 어떻게 시험할까?",
         answerChecklist: [
-          "share restore",
-          "new key",
-          "approver generation",
-          "old reject",
-          "canary",
-          "rollback",
+          "키 조각 복원",
+          "새 키 적용",
+          "현재 승인자 명단 확인",
+          "옛 권한으로는 거부한다",
+          "범위를 제한한 시험",
+          "운영 중단과 복구 절차",
         ],
         requiredConcepts: [
           "wallet-recovery-generation",
@@ -159108,14 +159113,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Wallet candidate의 failure-injection release plan을 작성하세요.",
+          "새 지갑 프로그램이 승인받지 않은 출금을 막는지 어떤 상황을 만들어 확인할까?",
         answerChecklist: [
-          "role collision",
-          "intent mismatch",
-          "signer/RPC failure",
-          "reorg",
-          "recovery",
-          "unauthorized effect zero",
+          "승인 권한의 중복",
+          "승인 내역과 서명 대상의 차이",
+          "서명 장치의 실패와 전송 응답 지연",
+          "블록 변경",
+          "복구 실패",
+          "승인하지 않은 처리는 영 건",
         ],
         requiredConcepts: ["vasp-wallet-release-gate"],
         sectionId: "wallet-release",
@@ -159123,25 +159128,25 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     papers: [
       {
-        title: "금융위원회 · 가상자산이용자보호법 시행 Q&A",
+        title: "금융위원회 가상자산이용자보호법 시행 관련 질의응답",
         href: "https://www.fsc.go.kr/po020201/83937",
-        problem: "국내 이용자 자산 보호 조치의 현행 경계를 확인해야 합니다.",
+        problem: "이용자 자산을 어떻게 보관하고 손실에 어떻게 대비할지 확인한다.",
         contribution:
-          "콜드월렛·보험/공제/준비금 기준의 공식 설명을 제공합니다.",
-        assumptions: "2026-08-14 현행 규정과 wallet scope를 확인합니다.",
-        evidenceScope: "국내 VASP 이용자 자산 보호 경계입니다.",
-        notClaim: "특정 HSM·MPC architecture를 승인하지 않습니다.",
+          "콜드 월렛 보관과 보험, 공제 또는 준비금 등 보호 조치의 기준을 설명한다.",
+        assumptions: "운영 시점의 법령과 해당 사업자가 보관하는 자산의 범위를 함께 확인한다.",
+        evidenceScope: "국내 가상자산사업자가 이용자 자산을 보호할 때 적용하는 기준을 다룬다.",
+        notClaim: "특정 서명 장치나 키 분할 방식의 적합성은 사업자가 따로 검토해야 한다.",
         sectionId: "paper-fsc-vasp-wallet",
       },
       {
         title: "FATF · Updated Guidance for VA and VASPs",
         href: "https://www.fatf-gafi.org/content/dam/fatf/documents/recommendations/Updated-Guidance-VA-VASP.pdf",
         problem:
-          "Wallet transaction을 고객·counterparty 위험과 연결해야 합니다.",
-        contribution: "VASP ongoing risk controls의 국제 원칙을 제공합니다.",
-        assumptions: "국내 법령·service model과 함께 적용합니다.",
-        evidenceScope: "VASP risk-control 원칙입니다.",
-        notClaim: "특정 key ceremony·finality policy를 정하지 않습니다.",
+          "고객과 거래 상대방의 위험을 지갑 거래에서 어떻게 확인할지 살핀다.",
+        contribution: "가상자산사업자가 위험에 맞는 통제를 마련하고 거래를 계속 살피는 원칙을 설명한다.",
+        assumptions: "국내 법령과 사업자가 제공하는 서비스의 특성을 함께 확인한다.",
+        evidenceScope: "가상자산사업자가 고객과 거래의 위험을 관리하는 일반 원칙을 다룬다.",
+        notClaim: "키 생성 절차와 블록 확정 기준은 운영 환경에 맞춰 별도로 정한다.",
         sectionId: "paper-fatf-vasp-wallet",
       },
     ],
@@ -159149,30 +159154,30 @@ export const ARTICLE_LEARNING: Readonly<
   "isms-aml/vasp-unfair-trading": {
     entryLevel: true,
     entryNote:
-      "상장 전 정보에 접근한 직원과 연결 계정의 매수, 반복 주문·취소 한 사건으로 event→signal→case→권한 있는 조치를 연결합니다.",
+      "상장 공지 20분 전에 매수가 체결됐다. 직원의 정보 열람과 주문 기록, 뒤늦게 들어온 취소를 따라가며 담당자가 무엇을 확인해야 하는지 살펴본다.",
     coreIdea:
-      "시장감시는 정보 접근과 주문 사건을 재구성해 조사 후보를 만들고, 법적 결론·외부 통보와 분리된 human case 및 검증 가능한 release gate로 운영해야 합니다.",
+      "시장을 감시하는 담당자는 정보 열람과 주문 이력을 시간순으로 맞춰 보고 경보의 근거와 반대 증거를 확인한다. 위반을 의심할 사정이 있으면 법에 정해진 절차를 따른다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "market-nonpublic-information-boundary",
-        role: "정보 생성·접근·공개 시각과 거래 identity를 연결합니다.",
+        role: "정보가 만들어지고 공개된 시각, 실제로 읽은 사람과 거래한 계정을 확인한다.",
       },
       {
         id: "market-order-event-reconstruction",
-        role: "Order·replace·cancel·trade를 event time으로 재현합니다.",
+        role: "주문을 접수하고 정정한 때부터 취소하거나 체결할 때까지의 순서를 복원한다.",
       },
       {
         id: "market-manipulation-surveillance-signal",
-        role: "Wash·spoof·linked-trade 후보를 reason별 신호로 남깁니다.",
+        role: "같은 계정 사이의 체결과 반복되는 취소, 연관된 계정의 거래를 살펴볼 이유를 각각 적는다.",
       },
       {
         id: "market-surveillance-case-decision",
-        role: "Alert·human case·당국 통보 authority를 분리합니다.",
+        role: "경보, 담당자의 사건 검토, 금융당국 통보와 수사기관 신고를 구분한다.",
       },
       {
         id: "market-surveillance-release-gate",
-        role: "Feed·identity·오탐·queue failure 뒤 detector를 release합니다.",
+        role: "자료 누락과 계정 연결 오류, 잘못 울린 경보와 검토 지연을 시험한 뒤 새 감시 방식을 적용할지 결정한다.",
       },
     ],
     conceptExplanations: [
@@ -159180,52 +159185,52 @@ export const ARTICLE_LEARNING: Readonly<
         id: "market-nonpublic-information-boundary",
         sectionId: "information-order-boundary",
         intuition:
-          "비밀을 알 수 있었던 사람과 실제로 열어 본 사람, 공지 전 거래를 분리합니다.",
+          "정보를 볼 권한과 실제로 읽은 기록을 구분하고 공지 전의 거래와 비교한다.",
         workedExample:
-          "상장 공지 20분 전 매수와 access log·account link를 같은 clock에 놓습니다.",
-        boundary: "시간 선후만으로 정보 이용·위법을 확정하지 않습니다.",
+          "상장 공지 20분 전의 매수와 직원의 열람 시각, 계정 사이의 관계를 같은 시간대에 맞춘다.",
+        boundary: "거래가 공지보다 앞섰다는 사실만으로는 누가 그 정보를 이용했는지 판단할 수 없다.",
       },
       {
         id: "market-order-event-reconstruction",
         sectionId: "information-order-boundary",
         intuition:
-          "주문서의 생성·변경·취소·체결 역사를 순서대로 다시 만듭니다.",
+          "주문 번호로 접수와 정정, 취소와 체결을 찾아 시각과 처리 순서에 따라 배열한다.",
         workedExample:
-          "Late cancel은 correction generation으로 넣어 당시 book을 바꾸지 않습니다.",
-        boundary: "Feed 누락 상태의 취소율은 신뢰하지 않습니다.",
+          "늦게 도착한 취소를 반영해 기록을 바로잡고 담당자가 처음 본 자료도 보존한다.",
+        boundary: "취소 기록이 빠지면 관찰한 취소 비율이 실제와 달라질 수 있다.",
       },
       {
         id: "market-manipulation-surveillance-signal",
         sectionId: "manipulation-surveillance-case",
-        intuition: "경보는 질문표이지 판결문이 아닙니다.",
+        intuition: "감시 프로그램은 담당자가 확인할 내용을 경보로 알린다.",
         workedExample:
-          "Self-match·linked funding·cancel/impact reasons를 독립 보존합니다.",
-        boundary: "큰 주문·빠른 취소 하나는 조작의 충분조건이 아닙니다.",
-        counterexample: "정상 market maker도 높은 취소율을 가질 수 있습니다.",
+          "같은 사람끼리 거래한 정황과 계정 사이의 자금 이동, 취소가 가격에 미친 영향을 따로 기록한다.",
+        boundary: "주문이 크거나 빨리 취소됐다는 사실만으로 시세조종을 입증할 수 없다.",
+        counterexample: "시장에 매수와 매도 호가를 함께 내는 참여자는 정상적인 거래에서도 주문을 자주 취소한다.",
       },
       {
         id: "market-surveillance-case-decision",
         sectionId: "manipulation-surveillance-case",
-        intuition: "원사건과 반증을 사람이 검토해 다음 권한 단계로 넘깁니다.",
+        intuition: "담당자는 원래 거래와 반대 증거를 확인하고 추가 검토가 필요하면 근거를 붙여 권한자에게 넘긴다.",
         workedExample:
-          "Analyst close와 regulator notification을 다른 상태로 기록합니다.",
-        boundary: "Model score가 고발·유죄·부당이득을 자동 결정하지 않습니다.",
+          "내부 검토를 마친 기록과 금융당국에 통보한 기록을 따로 남긴다.",
+        boundary: "감시 점수가 높아도 그 값으로 위법 여부와 부당이득, 고발 여부를 확정할 수 없다.",
       },
       {
         id: "market-surveillance-release-gate",
         sectionId: "market-release",
         intuition:
-          "잘 잡는지만 아니라 사람이 처리하고 잘못된 조치를 막는지 봅니다.",
+          "경보가 정확한지, 담당자가 제때 볼 수 있는지, 권한 없이 외부로 전달될 수 있는지 시험한다.",
         workedExample:
-          "Q=3.33이면 detector threshold·workflow·인력을 다시 설계합니다.",
+          "검토에 필요한 시간이 가용 시간의 약 3.33배라면 업무 분담과 인력, 경보 기준을 다시 살핀다.",
         boundary:
-          "Capacity load Q는 법적 의심 기준이나 자동 통보 조건이 아니며, holdout의 누락·정밀도와 외부 effect 권한을 별도로 검증해야 합니다.",
+          "업무량의 비율은 법적 판단에 쓰는 기준과 구분한다. 별도 자료로 놓친 거래와 잘못 울린 경보를 확인하고 외부에 전달할 권한도 점검한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 monitoring reuse",
-        relation: "FDS lineage·alert/case·capacity 정본을 재사용합니다.",
+        relation: "이상금융거래 탐지 글에서 입력 자료가 만들어진 과정과 경보의 처리 절차, 검토 인력의 계산을 확인한다.",
         concepts: [
           "fds-transaction-feature-lineage",
           "fds-alert-case-boundary",
@@ -159234,7 +159239,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 reconstruct",
-        relation: "정보와 주문 event를 재현합니다.",
+        relation: "정보 열람과 주문 이력의 시각을 맞추고 뒤늦게 고친 기록도 보관한다.",
         concepts: [
           "market-nonpublic-information-boundary",
           "market-order-event-reconstruction",
@@ -159242,7 +159247,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 decide",
-        relation: "Signal과 human authority를 분리합니다.",
+        relation: "경보의 근거를 확인하는 사람과 통보나 신고를 맡은 담당자의 역할을 구분한다.",
         concepts: [
           "market-manipulation-surveillance-signal",
           "market-surveillance-case-decision",
@@ -159250,85 +159255,85 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 release",
-        relation: "Holdout·capacity·external effect를 검사합니다.",
+        relation: "독립된 자료로 탐지 결과와 검토 시간, 예기치 않은 외부 전송을 점검한다.",
         concepts: ["market-surveillance-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "미공개정보 event와 거래 event를 연결할 fields를 나열하세요.",
+        question: "상장 공지 전의 거래를 정보 열람 내역과 맞춰 보려면 어떤 기록이 필요할까?",
         answerChecklist: [
-          "created/accessed/published times",
-          "role/access log",
-          "account identity",
-          "source/version",
-          "no automatic conclusion",
+          "작성과 열람, 공개 시각",
+          "권한과 실제 열람 기록",
+          "거래 계정과 본인 확인",
+          "자료 출처와 버전",
+          "시간만으로 위반을 단정하지 않는다",
         ],
         requiredConcepts: ["market-nonpublic-information-boundary"],
         sectionId: "information-order-boundary",
       },
       {
         level: "basic",
-        question: "Order lifecycle을 event time으로 재구성하세요.",
+        question: "주문을 접수한 뒤 정정하고 일부를 체결하거나 취소한 과정을 어떻게 복원할까?",
         answerChecklist: [
-          "order id",
-          "new/replace/cancel/trade",
-          "event/ingestion time",
-          "sequence",
-          "correction generation",
+          "주문 번호",
+          "접수와 정정, 취소와 체결",
+          "발생과 수신 시각",
+          "거래소의 처리 순서",
+          "원본과 정정본",
         ],
         requiredConcepts: ["market-order-event-reconstruction"],
         sectionId: "information-order-boundary",
       },
       {
         level: "basic",
-        question: "Wash·spoof·layering 후보 signal을 구분하세요.",
+        question: "같은 사람끼리 거래한 정황과 허수 주문이 의심되는 정황을 구분하려면 각각 무엇을 대조할까?",
         answerChecklist: [
-          "linked/self trade",
-          "visible order",
-          "cancel/replace",
-          "opposite execution",
-          "market impact",
+          "같은 사람이나 관련 계정 사이의 체결",
+          "시장에 보인 주문과 가격대",
+          "취소와 정정",
+          "반대쪽 체결",
+          "가격과 거래량의 변화",
         ],
         requiredConcepts: ["market-manipulation-surveillance-signal"],
         sectionId: "manipulation-surveillance-case",
       },
       {
         level: "basic",
-        question: "높은 cancel ratio가 위법 충분조건이 아닌 이유를 설명하세요.",
+        question: "주문 취소 비율이 높아도 위법이라고 판단하기 어려운 경우를 들어 보자.",
         answerChecklist: [
-          "market making",
-          "error/news",
-          "context",
-          "human case",
-          "not legal oracle",
+          "정상적인 시장 조성",
+          "오입력이나 뉴스",
+          "거래 당시 상황",
+          "담당자의 개별 검토",
+          "비율로 위법을 단정하지 않는다",
         ],
         requiredConcepts: ["market-manipulation-surveillance-signal"],
         sectionId: "manipulation-surveillance-case",
       },
       {
         level: "basic",
-        question: "Alert→case→당국 통보 상태와 owner를 구분하세요.",
+        question: "프로그램이 경보를 낸 뒤 누가 사건을 검토하고 통보 또는 신고를 처리하는지 구분해 보자.",
         answerChecklist: [
-          "detector",
-          "analyst",
-          "reviewer/authority",
-          "evidence",
-          "separate states",
+          "경보를 낸 규칙",
+          "담당자 검토",
+          "권한자의 법적 요건 확인과 조치",
+          "근거와 반대 증거",
+          "내부 처리와 외부 통보 및 신고를 따로 기록",
         ],
         requiredConcepts: ["market-surveillance-case-decision"],
         sectionId: "manipulation-surveillance-case",
       },
       {
         level: "basic",
-        question: "480 alerts·10분·4명×360분의 Q를 계산하세요.",
+        question: "하루 경보가 480건이고 검토에 한 건당 10분이 걸린다. 네 명이 각각 360분을 쓸 때 필요한 시간은 가용 시간의 몇 배일까?",
         answerChecklist: [
-          "4800",
-          "1440",
-          "3.33",
-          "capacity overload",
-          "not legal threshold",
+          "4,800분",
+          "1,440분",
+          "약 3.33배",
+          "하루 336건이 남는다",
+          "법적 기준과 구분한다",
         ],
         requiredConcepts: ["market-surveillance-release-gate"],
         sectionId: "manipulation-surveillance-case",
@@ -159336,13 +159341,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Cancel feed 5% 누락이 spoof detector를 왜 무효화하는지 설명하세요.",
+          "취소 기록 중 5%가 누락됐다면 취소 비율에 따라 경보를 내는 방식부터 어떻게 점검할까?",
         answerChecklist: [
-          "population completeness",
-          "biased ratio",
-          "fail closed",
-          "repair/replay",
-          "generation",
+          "누락된 취소 기록 확인",
+          "같은 주문 수에서 취소 비율이 낮아질 수 있다",
+          "영향받은 판정은 확인이 필요하다",
+          "기록 복구와 재계산",
+          "수정 전후 버전 보관",
         ],
         requiredConcepts: [
           "market-order-event-reconstruction",
@@ -159353,13 +159358,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Identity false merge와 listing leak을 분리하는 case fixture를 설계하세요.",
+          "서로 다른 두 사람이 한 계정의 주인으로 잘못 묶인 경우와 실제로 정보가 전달된 경우를 어떻게 구분해서 시험할까?",
         answerChecklist: [
-          "source/confidence",
-          "access evidence",
-          "funding/device",
-          "counterevidence",
-          "human decision",
+          "연결 자료의 출처와 신뢰도",
+          "실제 열람 내역",
+          "자금 이동과 기기 기록",
+          "공용 기기 등 반대 증거",
+          "담당자가 두 사례를 각각 검토",
         ],
         requiredConcepts: [
           "market-nonpublic-information-boundary",
@@ -159370,14 +159375,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Calibration·holdout·shadow canary를 분리한 release plan을 작성하세요.",
+          "경보 기준을 조정한 자료와 평가 자료를 나누고 실제 통보 없이 새 방식을 시험하려면 어떤 절차가 필요할까?",
         answerChecklist: [
-          "threshold set",
-          "independent time/assets",
-          "miss/precision",
-          "queue",
-          "external effect zero",
-          "rollback",
+          "경보 기준을 정할 자료",
+          "기간과 종목을 따로 둔 평가 자료",
+          "놓친 사례와 경보의 정확도",
+          "처리 시간과 쌓인 경보",
+          "시험 중 실제 외부 전송은 영 건",
+          "중지와 이전 절차 복구",
         ],
         requiredConcepts: ["market-surveillance-release-gate"],
         sectionId: "market-release",
@@ -159385,13 +159390,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자동 고발 detector의 authority violation을 설명하고 수정하세요.",
+          "점수가 높다는 이유로 프로그램이 외부에 자동으로 고발 내용을 보낸다면 어떤 문제가 있고 어떻게 고쳐야 할까?",
         answerChecklist: [
-          "alert not guilt",
-          "case review",
-          "authorized notification",
-          "audit receipt",
-          "fail closed",
+          "경보만으로 위반을 판단할 수 없다",
+          "원거래와 반대 증거 검토",
+          "법정 요건에 따른 권한자의 조치",
+          "누가 언제 어떤 근거로 조치했는지 기록",
+          "무단 전송 차단과 지체 없는 보고 경로 확보",
         ],
         requiredConcepts: [
           "market-surveillance-case-decision",
@@ -159402,26 +159407,26 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     papers: [
       {
-        title: "금융위원회 · 가상자산 이상거래 상시감시 현장점검",
-        href: "https://www.fsc.go.kr/po010101/82943",
-        problem: "거래소 감시와 당국 통보 책임을 구분해야 합니다.",
+        title: "금융위원회 가상자산 이상거래 상시감시 현장점검",
+        href: "https://www.fsc.go.kr/no010101/82943",
+        problem: "거래소의 감시와 예방 조치, 위반이 의심될 때의 통보와 신고 절차를 확인한다.",
         contribution:
-          "가격·거래량 감시·예방·의심거래 통보의 공식 경계를 제공합니다.",
-        assumptions: "2026-08-14 현행 법령·업무규정을 확인합니다.",
-        evidenceScope: "국내 거래소 이상거래 상시감시입니다.",
-        notClaim: "Alert가 위법·유죄를 자동 확정하지 않습니다.",
+          "이상거래를 가려낸 뒤 계정과 매매를 분석하고 검토 결과를 정리하는 과정을 예로 든다.",
+        assumptions: "개별 사안에 적용할 때에는 가상자산이용자보호법 제12조와 하위 규정, 실제 거래 내용을 함께 확인한다.",
+        evidenceScope: "국내에서 가상자산시장을 운영하는 사업자의 이상거래 감시 의무를 다룬다.",
+        notClaim: "경보 한 건만으로 위반 여부를 판단하거나 고발을 결정하는 기준을 제시하지 않는다.",
         sectionId: "paper-fsc-market-surveillance",
       },
       {
-        title: "금융위원회 · 가상자산 불공정거래 조사 2년 성과",
-        href: "https://www.fsc.go.kr/po010105/87357",
-        problem: "감시·혐의통보·조사·조치 authority chain을 구분해야 합니다.",
+        title: "금융위원회 가상자산 불공정거래 조사 2년 성과",
+        href: "https://www.fsc.go.kr/no010101/87357",
+        problem: "거래소가 위반을 의심해 통보한 뒤 금융당국이 조사하고 조치하는 과정을 구분한다.",
         contribution:
-          "2026년 현재 국내 조사 운영의 공개 snapshot을 제공합니다.",
-        assumptions: "집계 시점과 개별 사건 사실을 구분합니다.",
+          "2026년 7월 20일을 기준으로 국내 불공정거래 조사 현황과 주요 조치 내용을 공개했다.",
+        assumptions: "집계한 시기와 조사 대상, 개별 사건의 사실관계를 나눠 읽어야 한다.",
         evidenceScope:
-          "2024년 법 시행 뒤 거래소 상시감시·혐의 통보와 금융당국 조사·조치로 이어진 국내 공개 운영 snapshot에 한정합니다.",
-        notClaim: "건수·평균을 detector 성능·base rate로 일반화하지 않습니다.",
+          "2024년 법 시행 이후 거래소의 감시와 혐의 통보, 금융당국의 조사와 조치를 정리한 공개 자료다.",
+        notClaim: "공개된 건수나 평균값으로 개별 프로그램의 정확도나 시장 전체의 위반 비율을 추정할 수 없다.",
         sectionId: "paper-fsc-unfair-results",
       },
     ],
