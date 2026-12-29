@@ -11,8 +11,8 @@ const LABELS = ["102의 근거", "100의 등록", "1.02의 시각", "81.60의 �
 const SCENES: readonly { label: string; summary: string; note: string; rows: readonly { value: string; mark: Mark; text: string }[] }[] = [
   {
     label: "제대로 맞을 때",
-    summary: "다섯 숫자가 이어집니다",
-    note: "앞 네 숫자는 계산으로 이어지고, 10.15는 B가 제시한 견적입니다. 판단의 끝에는 이 다섯 질문을 다시 놓습니다. 토큰 이름이나 총발행액 하나로 대신할 수 없습니다.",
+    summary: "다섯 숫자를 잇는 기록",
+    note: "앞 네 값은 계산에 쓰이고 10.15는 B가 낸 견적이다. 토큰 이름이나 총발행액만 읽어서는 이 다섯 질문에 답할 수 없다.",
     rows: [
       { value: "102", mark: "ok", text: "자산 105 − 부채·비용 3" },
       { value: "100개", mark: "ok", text: "등록부와 토큰 공급량" },
@@ -24,7 +24,7 @@ const SCENES: readonly { label: string; summary: string; note: string; rows: rea
   {
     label: "부채 3을 빠뜨리면",
     summary: "1.02 → 1.05 · 81.60 → 84.00",
-    note: "평가가 오래됐거나 부채를 빠뜨리면 최초 1.02부터 잘못됩니다. 105 ÷ 100 = 1.05, 105 × 0.8 = 84.00은 빠뜨린 금액으로 계산해 본 값입니다. 10.15는 견적이라 이 계산에서 나오지 않으므로 맞다고도 틀렸다고도 적지 않고 따로 확인합니다.",
+    note: "오래된 평가액을 쓰거나 부채를 빼먹으면 처음부터 1.02를 확인하기 어렵다. 105 ÷ 100 = 1.05와 105 × 0.8 = 84.00은 부채를 누락한 결과다. 10.15는 상대방의 견적이므로 이 계산과 별도로 확인해야 한다.",
     rows: [
       { value: "105", mark: "bad", text: "부채 3을 빠뜨림" },
       { value: "100개", mark: "ok", text: "등록은 그대로" },
@@ -36,7 +36,7 @@ const SCENES: readonly { label: string; summary: string; note: string; rows: rea
   {
     label: "이전이 막히면",
     summary: "계산이 맞아도 거래가 안 될 수 있음",
-    note: "받을 주소가 자격을 잃거나 이전이 중지되면 원자적 거래는 성립하지 않을 수 있습니다. 앞 네 숫자가 정확해도 마지막 칸이 비어 있을 수 있습니다.",
+    note: "수령 주소가 자격을 잃거나 이전이 멈추면 원자적 거래도 성립하지 않을 수 있다. 앞의 네 값이 맞아도 마지막 칸이 빌 수 있는 이유다.",
     rows: [
       { value: "102", mark: "ok", text: "계산은 그대로" },
       { value: "100개", mark: "ok", text: "등록도 그대로" },
@@ -48,7 +48,7 @@ const SCENES: readonly { label: string; summary: string; note: string; rows: rea
   {
     label: "법적 관계가 틀리면",
     summary: "기록이 정확해도 청구 대상이 달라짐",
-    note: "수탁·발행·등록의 법적 관계가 잘못되면 체인 기록이 정확해도 누구에게 어떤 청구를 할 수 있는지가 달라집니다. 위탁기관과 발행 문서는 국가·상품마다 다르므로 미국의 사모 펀드 조건을 다른 곳에 복사하지 않습니다.",
+    note: "수탁과 발행, 등록의 법적 관계가 잘못되면 체인 기록이 정확해도 청구할 상대와 권리가 달라진다. 위탁 기관과 발행 문서는 국가와 상품마다 달라서 미국 사모 펀드의 조건을 다른 곳에 그대로 적용할 수 없다.",
     rows: [
       { value: "102", mark: "warn", text: "수탁 관계 다시 확인" },
       { value: "100개", mark: "warn", text: "체인 기록 정확, 권리는 별개" },
@@ -70,8 +70,8 @@ export default function FailureChainViz() {
   return (
     <SceneShell
       eyebrow="다섯 숫자 점검"
-      title="어디가 틀렸는지에 따라 다섯 숫자 중 무너지는 칸이 다릅니다"
-      description="글 전체의 가상 사례를 이은 줄입니다. 한 줄이 판단에 쓰는 숫자 하나입니다. 빠른 결제가 앞줄의 잘못을 없애지는 않습니다."
+      title="잘못된 평가와 막힌 이전은 서로 다른 기록에 영향을 준다"
+      description="가상 사례에서 확인한 값을 한 줄에 하나씩 적었다. 결제가 빨라도 앞선 평가나 등록이 틀렸다면 따로 바로잡아야 한다."
       ariaLabel="평가, 등록, 거래, 법적 관계의 실패가 다섯 숫자에 미치는 영향"
       scenes={SCENES}
       render={(active) => (

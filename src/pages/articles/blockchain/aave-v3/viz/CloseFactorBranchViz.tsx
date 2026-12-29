@@ -4,7 +4,7 @@ import SceneShell from "./SceneShell";
  * 본문 대응: #close-factor (와 #liquidation의 HF 값).
  * HF: 10000×80%/7000 ≈ 1.143, 8000×80%/7000 ≈ 0.914, 1000 상환·보상 5% 후 6950×80%/6000 ≈ 0.927.
  * 분기: 선택 담보·부채가 각각 기준 가치 2000 이상이고 HF > 0.95 → 계정 총부채의 50%(C는 7000 → 3500).
- * 그 밖(HF ≤ 0.95 등) → 선택 부채 전액(7000)이 우선 후보. 실제 양은 debtToCover·가용 담보·보상·수수료 등으로 더 줄 수 있습니다.
+ * 그 밖(HF ≤ 0.95 등) → 선택 부채 전액(7000)이 우선 후보. 실제 양은 debtToCover·가용 담보·보상·수수료 등으로 더 줄어들 수 있다.
  */
 const HF_LO = 0.85;
 const HF_HI = 1.2;
@@ -26,19 +26,19 @@ type Scene = {
 };
 
 const SCENES: readonly Scene[] = [
-  { label: "가격 100", summary: "HF ≈ 1.143", hf: 10000 * 0.8 / 7000, zone: "none", candidate: 0, repaid: 0, candidateText: "HF ≥ 1 · 청산 후보 없음", note: "담보 10000의 80%인 8000이 부채 7000보다 커서 HF는 약 1.143입니다. 1 이상이면 청산 가능한 위험 상태가 아닙니다." },
-  { label: "가격 80", summary: "HF ≈ 0.914 ≤ 0.95", hf: 8000 * 0.8 / 7000, zone: "none", candidate: 7000, repaid: 0, candidateText: "선택 부채 전액 7000이 우선 후보", note: "HF가 1 아래라 청산 가능한 위험 상태입니다. 50% 한도 분기는 HF가 0.95보다 높아야 하므로 0.914는 해당하지 않고, 선택 부채 전액 7000이 우선 후보가 됩니다." },
-  { label: "비교 · 0.95 < HF < 1", summary: "총부채 50% = 3500", hf: null, zone: "half", candidate: 3500, repaid: 0, candidateText: "50% 한도 · 7000의 절반 3500", note: "HF가 이 구간이고 선택한 담보·부채가 각각 기준 가치 2000 이상이면 계정 총부채의 50% 한도를 씁니다. C의 부채는 7000 하나뿐이라 3500입니다. C의 실제 HF 0.914와 다른 가상 비교입니다." },
-  { label: "1000 상환 후", summary: "HF ≈ 0.927 < 1", hf: 6950 * 0.8 / 6000, zone: "none", candidate: 0, repaid: 1000, candidateText: "1000 상환 · 부채 6000 남음", note: "청산자가 1000을 갚고 보상 5%를 포함해 담보 1050을 가져가면 담보 6950, 부채 6000입니다. HF는 6950×80%/6000≈0.927로 여전히 1 아래입니다. 일부 상환이 곧 정상 복구는 아닙니다. (가정)" },
+  { label: "가격 100", summary: "HF ≈ 1.143", hf: 10000 * 0.8 / 7000, zone: "none", candidate: 0, repaid: 0, candidateText: "HF ≥ 1 · 청산 후보 없음", note: "담보 10000의 80%인 8000이 부채 7000보다 커서 HF는 약 1.143이다. 1 이상이면 이 기준에서 청산 가능한 상태에 들지 않는다." },
+  { label: "가격 80", summary: "HF ≈ 0.914 ≤ 0.95", hf: 8000 * 0.8 / 7000, zone: "none", candidate: 7000, repaid: 0, candidateText: "선택 부채 전액 7000이 우선 후보", note: "HF가 1보다 작아 청산 가능한 상태다. 50% 한도 분기는 HF가 0.95보다 높을 때 적용하므로 0.914인 경우 선택한 부채 7000 전액이 우선 후보다." },
+  { label: "비교 · 0.95 < HF < 1", summary: "총부채 50% = 3500", hf: null, zone: "half", candidate: 3500, repaid: 0, candidateText: "50% 한도 · 7000의 절반 3500", note: "HF가 이 구간이고 선택한 담보와 부채가 각각 기준 가치 2000 이상이면 계정 총부채의 50% 한도를 쓴다. C의 부채는 7000 하나라 한도는 3500이다. C의 실제 HF 0.914와 다른 비교용 가정이다." },
+  { label: "1000 상환 후", summary: "HF ≈ 0.927 < 1", hf: 6950 * 0.8 / 6000, zone: "none", candidate: 0, repaid: 1000, candidateText: "1000 상환 · 부채 6000 남음", note: "청산자가 1000을 갚고 보상 5%를 포함해 담보에서 1050이 빠진다고 가정한다. 담보는 6950, 부채는 6000이다. HF는 6950×80%/6000≈0.927로 여전히 1보다 작다. 일부를 갚아도 위험 상태가 이어질 수 있다." },
 ];
 
 export default function CloseFactorBranchViz() {
   return (
     <SceneShell
       eyebrow="청산 후보량"
-      title="HF가 1 아래여도 0.95를 기준으로 갚을 수 있는 후보량이 갈립니다"
-      description="위 눈금은 health factor(HF, 청산 기준 담보 가치 ÷ 총부채), 아래 막대는 C의 부채 7000입니다. 담보 100개·청산 비율 80%·보상 5%는 본문의 가정입니다."
-      note="막대의 후보량은 첫 한도입니다. 실제 양은 요청한 debtToCover·가용 담보·보상·수수료·남겨 둘 작은 잔액 규칙으로 더 줄 수 있습니다."
+      title="HF가 1 아래여도 0.95를 기준으로 갚을 수 있는 후보량이 갈린다"
+      description="위 눈금은 health factor(HF, 청산 기준 담보 가치 ÷ 총부채), 아래 막대는 C의 부채 7000이다. 담보 100개·청산 비율 80%·보상 5%는 본문의 가정이다."
+      note="막대의 후보량은 첫 한도이다. 실제 양은 요청한 debtToCover·가용 담보·보상·수수료·남겨 둘 작은 잔액 규칙으로 더 줄어들 수 있다."
       ariaLabel="C의 HF 위치와 0.95 분기에 따른 청산 후보 부채량"
       scenes={SCENES}
       render={(active) => {

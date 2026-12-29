@@ -26,19 +26,19 @@ const pct = (r: number) => `${Number(r.toFixed(1))}%`;
 
 const SCENES = [
   {
-    label: "kink 전: 둘 다 완만하게",
+    label: "기준점까지 두 금리의 변화",
     summary: "U 0→80%: 공급 1→3.4% · 차입 2→6%",
-    note: "U는 공급된 base 중 빌려 나간 비율, kink는 기울기가 바뀌는 지점(여기서는 80%)입니다. 그 전까지 공급은 1%에서 기울기 3%, 차입은 2%에서 기울기 5%로 오릅니다.",
+    note: "사용률 U는 기준 자산 중 빌려준 비중이다. 기울기가 바뀌는 기준점을 80%로 두자. 그때까지 공급은 1%에서 기울기 3%로, 차입은 2%에서 기울기 5%로 오른다.",
   },
   {
-    label: "kink 뒤: 차입 곡선이 훨씬 가파르게",
-    summary: "high slope 공급 20% · 차입 100%",
-    note: "80%를 넘은 만큼에만 high slope를 곱합니다. 공급은 20%, 차입은 100%를 써서 kink 뒤 간격이 빠르게 벌어집니다.",
+    label: "기준점 뒤 가팔라진 차입 곡선",
+    summary: "두 번째 기울기 · 공급 20% · 차입 100%",
+    note: "80%를 초과한 부분에만 두 번째 기울기를 곱한다. 공급은 20%, 차입은 100%를 적용하므로 기준점 뒤에 두 곡선이 빠르게 벌어진다.",
   },
   {
     label: "U = 90%에서 읽기",
     summary: "공급 5.4% · 차입 16%",
-    note: "공급 1%+3%×0.8+20%×0.1=5.4%, 차입 2%+5%×0.8+100%×0.1=16%입니다. 공급 금리를 차입 금리×U×(1−reserve factor)로 유도하지 않고, 각자의 곡선에서 따로 읽습니다.",
+    note: "공급은 1%+3%×0.8+20%×0.1=5.4%, 차입은 2%+5%×0.8+100%×0.1=16%다. 각각의 곡선에서 읽는다. 차입 이율×U×(1−프로토콜 몫)을 공급 이율로 쓰지 않는다.",
   },
 ] as const;
 
@@ -51,10 +51,10 @@ export default function RateCurvesViz() {
   return (
     <SceneShell
       eyebrow="두 금리 곡선"
-      title="같은 utilization에서 두 곡선이 서로 다른 금리를 냅니다"
-      description="가로축은 utilization U, 세로축은 연율로 표시한 금리입니다. 두 곡선의 base·slope·kink는 본문 공식의 설명용 예시값이며 실제 배포 설정이 아닙니다."
-      note="On-chain rate는 per-second 1e18 scale이며, 연율 변환은 seconds/year와 배포 설정을 고정해야 합니다."
-      ariaLabel="Compound III 공급 금리와 차입 금리 곡선, utilization 90퍼센트에서 5.4퍼센트와 16퍼센트"
+      title="같은 사용률 U에서 두 곡선이 서로 다른 금리를 나타낸다"
+      description="가로축은 사용률 U, 세로축은 연율로 표시한 금리다. 두 곡선의 기본 이율과 기울기, 기준점은 설명을 위한 예시이며 실제 배포 설정과 구별해야 한다."
+      note="계약은 초당 이율을 1e18 배율로 나타낸다. 연율로 바꿀 때는 한 해의 초 수와 배포 설정을 맞춘다."
+      ariaLabel="Compound III 공급 금리와 차입 금리 곡선, 사용률 90퍼센트에서 5.4퍼센트와 16퍼센트"
       scenes={SCENES}
       render={(active) => {
         const until = active === 0 ? 0.8 : 1;
@@ -70,7 +70,7 @@ export default function RateCurvesViz() {
             {[0, 0.5, 0.8, 1].map((tick) => (
               <text key={tick} x={x(tick)} y={BOTTOM + 14} textAnchor="middle" fontSize={11} fill="#64748b">{Math.round(tick * 100)}%</text>
             ))}
-            <text x={W - RIGHT} y={BOTTOM + 28} textAnchor="end" fontSize={11} fill="#64748b">utilization U</text>
+            <text x={W - RIGHT} y={BOTTOM + 28} textAnchor="end" fontSize={11} fill="#64748b">사용률 U</text>
             <line x1={x(0.8)} x2={x(0.8)} y1={TOP} y2={BOTTOM} stroke="#94a3b8" strokeWidth={1} strokeDasharray="3 3" />
             <text x={x(0.8) - 4} y={TOP + 10} textAnchor="end" fontSize={11} fill="#64748b">kink 80%</text>
 

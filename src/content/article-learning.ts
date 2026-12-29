@@ -114900,34 +114900,34 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/aave-v3": {
     entryLevel: true,
     entryNote:
-      "10000달러를 모아8000달러를 빌려준 풀과 담보10000·부채7000인 한 차입자의 기록을 함께 따라갑니다.",
+      "10000달러를 모아 8000달러를 빌려준 풀과 담보 10000, 부채 7000인 차입자 한 명의 기록을 살펴본다.",
     coreIdea:
-      "Aave는 자산별 가용 자금·부채·이자 계수와 사람별 담보 위험을 연결하며 사용률, 현재 잔액과 청산 판정은 각각의 상태와 단위로 계산합니다.",
+      "Aave는 자산별 가용 자금과 부채, 이자 계수를 개인별 담보 위험과 연결한다. 사용률과 현재 잔액, 청산 가능 여부를 구할 때는 각각의 상태와 단위를 확인해야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "lending-reserve-utilization",
-        role: "Available liquidity와 debt의 사용 비율을 잽니다.",
+        role: "가용 자금과 부채로 사용률을 구한다.",
       },
       {
         id: "lending-indexed-balance-accounting",
-        role: "Scaled balances와 reserve indexes를 연결합니다.",
+        role: "저장 단위와 자산별 이자 계수를 연결한다.",
       },
       {
         id: "aave-v3-kink-rate-strategy",
-        role: "Optimal usage 전후 variable/liquidity rate를 계산합니다.",
+        role: "기준 사용률 전후의 변동 차입 이율과 공급 이율을 계산한다.",
       },
       {
         id: "aave-v3-health-factor",
-        role: "Weighted collateral threshold와 debt를 비교합니다.",
+        role: "담보별 청산 비율을 반영한 가치와 부채를 비교한다.",
       },
       {
         id: "aave-v3-partial-liquidation",
-        role: "Close factor·bonus·fee로 repay/seize를 정합니다.",
+        role: "청산 한도와 보상, 수수료를 반영해 상환량과 담보 차감량을 구한다.",
       },
       {
         id: "aave-v3-risk-mode-boundary",
-        role: "E-Mode·isolation config와 asset compatibility를 고정합니다.",
+        role: "E-Mode와 격리 모드의 설정을 고정하고 자산을 함께 쓸 수 있는지 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -114935,85 +114935,85 @@ export const ARTICLE_LEARNING: Readonly<
         id: "lending-reserve-utilization",
         sectionId: "interest-rate",
         intuition:
-          "금고에서 빌려 간 몫이 클수록 남은 출금 여유가 작다는 압력계입니다.",
+          "풀에서 빌려 간 비중이 높을수록 당장 인출할 여유가 작아진다.",
         workedExample:
-          "가용2000·부채8000이면사용률80%이고 모두10으로 나눈200·800도 같습니다.",
+          "가용 자금 2000과 부채 8000이면 사용률은 80%다. 둘 다 10으로 나눈 200과 800에서도 같은 값이 나온다.",
         boundary:
-          "가상 관리 잔액에 이번 증가·감소를 반영하는 원문과 unbacked를 더한 공급 측 분모를 구분합니다.",
+          "원문은 따로 관리하는 가상 잔액에 이번 증가와 감소를 반영한다. 공급 측 사용률의 분모에는 unbacked도 더한다.",
       },
       {
         id: "lending-indexed-balance-accounting",
         sectionId: "atoken-debt",
-        intuition: "모든 통장을 매초 쓰지 않고 공통 이자 배율만 전진시킵니다.",
+        intuition: "개인별 잔액을 매초 다시 쓰지 않고 공통 이자 계수를 갱신한다.",
         workedExample:
-          "공급 단위1000×1.05=1050, C의 부채 단위7000×1.08=7560이고 별도500의 예는540입니다.",
+          "공급 단위 1000×1.05=1050이고 C의 부채 단위 7000×1.08=7560이다. 별도 부채 500의 현재 잔액은 540이다.",
         boundary:
-          "공급 잔액 내림과 부채 올림을 구분합니다. 차입 시간식은 실제 반환식의3차 다항 근사이며 정확한 지수함수가 아닙니다.",
+          "공급 잔액은 내리고 부채는 올려 읽는다. 차입 이자 계산은 실제 반환식의 3차 다항 근사로 정확한 지수함수와는 다르다.",
       },
       {
         id: "aave-v3-kink-rate-strategy",
         sectionId: "interest-rate",
         intuition:
-          "목표 utilization까지는 완만하고 남은 liquidity가 부족해지면 급한 slope로 상환과 공급을 유도합니다.",
+          "목표 사용률까지는 이율이 완만하게 오른다. 그 뒤에는 더 빠르게 높여 상환과 공급을 유도한다.",
         workedExample:
-          "가상 config에서 U80% borrow6%/supply4.32%, U90% borrow43.5%/supply35.235%입니다.",
+          "가상 설정에서 사용률 80%면 차입 이율 6%와 공급 이율 4.32%다. 사용률 90%면 각각 43.5%와 35.235%다.",
         boundary:
-          "본문의 이율 설정은 가정입니다. 실제 배포에서는 같은 시점의 reserve 설정을 확인하며 계산 이율을 실현 APY나 미래 이율로 읽지 않습니다.",
+          "이율 설정은 설명을 위한 가정이다. 실제 배포에서는 같은 시점의 자산별 설정을 확인한다. 계산한 이율은 실현한 연복리 수익률(APY)이나 미래 이율을 보장하지 않는다.",
       },
       {
         id: "aave-v3-health-factor",
         sectionId: "liquidation",
         intuition:
-          "담보마다 청산에 인정할 비율만 남겨 debt와 비교하는 안전 여유입니다.",
-        workedExample: "$10k×80%/$7k≈1.143; 담보 $8k면 약0.914입니다.",
+          "담보별로 청산 때 인정할 가치를 더해 부채를 얼마나 감당할 수 있는지 나타낸다.",
+        workedExample: "$10k×80%/$7k≈1.143이다. 담보가 $8k면 약 0.914로 내려간다.",
         boundary:
-          "LTV·oracle freshness·mode category·decimals를 liquidation threshold와 혼동하지 않습니다.",
+          "청산 비율과 별도로 LTV, 오라클 가격의 최신성, 적용 모드와 범주, 소수 자릿수를 확인한다.",
       },
       {
         id: "aave-v3-partial-liquidation",
         sectionId: "close-factor",
         intuition:
-          "위험 position의 일부 또는 전체 debt를 갚고 bonus collateral을 받되 version별 cap과 available collateral을 지킵니다.",
+          "위험한 계정의 부채 일부나 전부를 갚은 사람에게 담보로 보상을 준다. 실제 양은 버전별 한도와 가용 담보에 따라 달라진다.",
         workedExample:
-          "C의 부채1000을 갚고5%보상이면1050달러의 담보 차감입니다. 가격80이면13.125개,별도가격100이면10.5개이고 수수료·한도는추가적용합니다.",
+          "C의 부채 1000을 갚고 보상이 5%면 담보에서 1050달러를 뺀다. 단가 80이면 13.125개, 별도 단가 100이면 10.5개다. 수수료와 한도는 추가로 적용한다.",
         boundary:
-          "Pinned source의 HF0.95·position-size 조건 밖에서는 50%가 아닌 full candidate가 될 수 있습니다.",
+          "이 코드에서는 HF가 0.95를 초과하고 규모 기준도 충족해야 50% 한도를 적용한다. 조건 밖에서는 선택한 부채 전액이 후보가 될 수 있다.",
       },
       {
         id: "aave-v3-risk-mode-boundary",
         sectionId: "efficiency-mode",
         intuition:
-          "비슷한 자산에는 높은 효율, 새 collateral에는 제한된 debt ceiling을 적용하는 별도 차선입니다.",
+          "비슷한 가격 흐름을 보이는 자산은 허용 비율을 높이기도 하고 특정 신규 담보는 총부채 상한을 제한하기도 한다.",
         workedExample:
-          "E-Mode category 밖 borrow와 isolation debt ceiling 초과를 각각 거부합니다.",
+          "설정에 따라 E-Mode의 허용 범주 밖 차입과 격리 모드의 부채 상한 초과를 각각 거절한다.",
         boundary:
-          "Asset의 영구 속성이 아니라 deployment config·account selection·oracle 상태에 달렸습니다.",
+          "항상 같은 자산 속성이 적용되지는 않는다. 배포 설정과 계정의 선택, 오라클 상태에 따라 달라진다.",
       },
     ],
     conceptStages: [
       {
         label: "00 pool",
-        relation: "Reserve·account·evidence snapshot을 구분합니다.",
+        relation: "자산별 장부와 개인별 계정, 근거가 된 시점의 기록을 구분한다.",
         concepts: ["lending-reserve-utilization"],
       },
       {
         label: "01 index",
-        relation: "Scaled balance를 현재 공급·부채로 만듭니다.",
+        relation: "저장 단위로 현재 공급 잔액과 부채를 구한다.",
         concepts: ["lending-indexed-balance-accounting"],
       },
       {
         label: "02 rate",
-        relation: "Usage를 rate와 liquidity distribution으로 바꿉니다.",
+        relation: "사용률에 따른 이율과 공급자 몫을 계산한다.",
         concepts: ["aave-v3-kink-rate-strategy"],
       },
       {
         label: "03 health",
-        relation: "Oracle value로 liquidation 여유와 settlement를 계산합니다.",
+        relation: "오라클 가격을 적용해 청산 여유와 정산 수량을 구한다.",
         concepts: ["aave-v3-health-factor", "aave-v3-partial-liquidation"],
       },
       {
         label: "04 modes",
-        relation: "Category·ceiling과 release receipt를 검증합니다.",
+        relation: "범주와 부채 상한을 확인하고 배포 검증 기록을 대조한다.",
         concepts: ["aave-v3-risk-mode-boundary"],
       },
     ],
@@ -115021,14 +115021,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가용 자금200·부채800, 기준 사용률80%, 기본 이율2%, 첫 증가분4%, 프로토콜 몫10%일 때 사용률과 두 이율을 계산하세요.",
+          "가용 자금 200, 부채 800, 기준 사용률 80%, 기본 이율 2%, 첫 증가분 4%포인트, 프로토콜 몫 10%일 때 사용률과 두 이율을 계산해 보자.",
         answerChecklist: [
-          "U=80%",
-          "borrow=6%",
-          "supply usage 80%",
-          "reserve factor",
-          "supply=4.32%",
-          "config snapshot",
+          "사용률 80%",
+          "차입 이율 6%",
+          "공급 측 사용률 80%",
+          "프로토콜 몫",
+          "공급 이율 4.32%",
+          "같은 시점의 설정",
         ],
         requiredConcepts: [
           "lending-reserve-utilization",
@@ -115039,14 +115039,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 설정에서 두 번째 증가분75%와 사용률90%를 넣어 차입·공급 이율을 계산하세요.",
+          "같은 설정에서 두 번째 증가분 75%포인트와 사용률 90%를 적용하면 차입 이율과 공급 이율은 얼마일까?",
         answerChecklist: [
-          "excess 50%",
-          "borrow=43.5%",
-          "supply=35.235%",
-          "above kink",
-          "slope2",
-          "not forecast",
+          "두 번째 구간의 50%",
+          "차입 이율 43.5%",
+          "공급 이율 35.235%",
+          "기준 사용률 초과",
+          "두 번째 기울기 slope2",
+          "미래 전망과 구별",
         ],
         requiredConcepts: ["aave-v3-kink-rate-strategy"],
         sectionId: "interest-rate",
@@ -115054,15 +115054,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "저장 공급1000과 계수1.05, 저장 부채500과 계수1.08의 현재 잔액을 계산하고 C의 저장 부채7000과도 비교하세요.",
+          "저장한 공급 단위 1000과 계수 1.05, 저장한 부채 단위 500과 계수 1.08로 각 잔액을 구해 보자. C의 저장 부채 7000과도 비교한다.",
         answerChecklist: [
           "1050",
           "540",
-          "different indexes",
-          "ray scale",
-          "scaled storage",
-          "same reserve",
-          "C의 현재 부채7560",
+          "서로 다른 계수",
+          "ray 배율",
+          "환산 단위 저장",
+          "같은 자산별 장부",
+          "C의 현재 부채는 7560",
         ],
         requiredConcepts: ["lending-indexed-balance-accounting"],
         sectionId: "atoken-debt",
@@ -115070,14 +115070,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "담보10000달러·청산 비율80%·부채7000달러의 HF를 구하고 담보가8000달러로 내려간 경우와 비교하세요.",
+          "담보 10000달러, 청산 비율 80%, 부채 7000달러로 HF를 구해 보자. 담보가 8000달러로 내려가면 어떻게 될까?",
         answerChecklist: [
-          "8000 threshold value",
-          "HF about1.143",
-          "6400 threshold value",
-          "HF about0.914",
-          "liquidatable below1",
-          "oracle values",
+          "청산 기준 가치 8000",
+          "HF 약 1.143",
+          "청산 기준 가치 6400",
+          "HF 약 0.914",
+          "1 미만이면 청산 가능",
+          "오라클 가격",
         ],
         requiredConcepts: ["aave-v3-health-factor"],
         sectionId: "liquidation",
@@ -115085,16 +115085,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "HF0.95 전후의 청산 후보량을 설명하고 1000달러 상환·보상5%의 담보량을 가격80과100에서 각각 계산하세요.",
+          "HF가 0.95를 오갈 때 청산 후보량이 어떻게 바뀔까? 상환 1000달러와 보상 5%에 해당하는 담보 수량을 단가 80과 100에서 각각 구해 보자.",
         answerChecklist: [
-          "50% default condition",
-          "full candidate outside",
-          "position-size threshold",
-          "debtToCover cap",
-          "10.5 units",
-          "available collateral",
-          "protocol fee",
-          "가격80일 때13.125개",
+          "기본 50% 적용 조건",
+          "조건 밖 전액 후보",
+          "담보와 부채의 규모 기준",
+          "debtToCover 한도",
+          "10.5개",
+          "가용 담보",
+          "프로토콜 수수료",
+          "가격이 80일 때 13.125개",
         ],
         requiredConcepts: ["aave-v3-partial-liquidation"],
         sectionId: "close-factor",
@@ -115102,15 +115102,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "E-Mode와 isolation의 허용 자산, 적용 비율과 실패 조건을 비교하세요.",
+          "E-Mode와 격리 모드에서 허용하는 자산과 적용 비율, 실패 조건을 비교해 보자.",
         answerChecklist: [
-          "category",
-          "correlated assets",
-          "category LT/LTV/bonus",
-          "isolation borrow list",
-          "debt ceiling",
-          "config snapshot",
-          "reject mismatch",
+          "자산 범주",
+          "가격이 함께 움직이는 자산",
+          "범주별 청산 비율과 LTV, 보상",
+          "격리 모드 차입 허용 목록",
+          "부채 상한",
+          "같은 시점의 설정",
+          "불일치 시 거절",
         ],
         requiredConcepts: ["aave-v3-risk-mode-boundary"],
         sectionId: "efficiency-mode",
@@ -115118,15 +115118,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "unbacked1000을 추가하면 차입 사용률과 공급 측 사용률이 왜 달라지며 공급 이율은 어떻게 변하나요?",
+          "unbacked 1000을 더하면 차입과 공급의 사용률이 왜 달라질까? 공급 이율은 어떻게 변할까?",
         answerChecklist: [
-          "available+debt",
-          "borrow usage",
-          "unbacked denominator",
-          "supply usage",
-          "variable rate",
-          "reserve factor",
-          "same snapshot",
+          "가용 자금과 부채의 합",
+          "차입 사용률",
+          "unbacked를 더한 분모",
+          "공급 측 사용률",
+          "변동 차입 이율",
+          "프로토콜 몫",
+          "같은 시점의 값",
         ],
         requiredConcepts: [
           "lending-reserve-utilization",
@@ -115137,16 +115137,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공급의 선형 누적과 차입의3차 다항 근사를 비교하고 x=0.1과1에서 정확한 지수함수와의 차이를 설명하세요.",
+          "공급의 선형 누적과 차입의 3차 다항 근사를 비교해 보자. x=0.1과 1에서 근삿값은 정확한 지수함수와 얼마나 다를까?",
         answerChecklist: [
-          "linear supply",
-          "x=rate*dt/year",
-          "1+x+x2/2+x3/6",
-          "actual return expression",
-          "not exact exponential",
-          "long idle/extreme rate",
-          "ray floor/ceil rounding",
-          "pinned source",
+          "공급 이자의 선형 누적",
+          "x=연율×경과 초/1년",
+          "1+x+x²/2+x³/6",
+          "실제 반환식",
+          "정확한 지수함수와 구별",
+          "오랜 미갱신과 높은 이율",
+          "ray 내림과 올림",
+          "고정한 코드",
         ],
         requiredConcepts: ["lending-indexed-balance-accounting"],
         sectionId: "index-source",
@@ -115154,19 +115154,19 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "여러 담보의 HF와 실제 청산량을 검수할 때 가격 단위, 보상과 수수료, 가용 담보 한도를 어떻게 기록하나요?",
+          "여러 담보의 HF와 실제 청산량을 확인할 때 가격 단위와 보상, 수수료, 가용 담보 한도를 어떻게 기록할까?",
         answerChecklist: [
-          "asset balances",
-          "prices",
-          "decimal units",
-          "weighted LT",
-          "indexed debt",
-          "close factor",
-          "bonus",
-          "protocol fee",
-          "available collateral",
-          "rounding",
-          "stale price",
+          "자산별 잔액",
+          "가격",
+          "소수 자릿수",
+          "가치로 가중한 청산 비율",
+          "계수를 반영한 부채",
+          "청산 한도",
+          "보상",
+          "프로토콜 수수료",
+          "가용 담보",
+          "반올림",
+          "오래된 가격",
         ],
         requiredConcepts: [
           "aave-v3-health-factor",
@@ -115177,21 +115177,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Aave의 구현과 설정을 바꿀 때 잔액·이율·가격·모드·청산 결과를 대조할 검수 사례와 복구 계획을 작성하세요.",
+          "Aave의 구현과 설정을 바꿀 때 잔액과 이율, 가격과 모드, 청산 결과를 대조할 사례와 복구 계획을 작성해 보자.",
         answerChecklist: [
-          "chain/proxy/SHA",
-          "reserve config",
-          "oracle",
-          "indexes/time",
-          "kink boundaries",
-          "long idle",
-          "HF1/0.95",
-          "partial/full",
-          "mode/category/ceiling",
-          "pause/freeze",
-          "events/reverts",
-          "gas last",
-          "rollback",
+          "체인과 대리 주소, 커밋 SHA",
+          "자산별 설정",
+          "오라클",
+          "계수와 시각",
+          "이율의 기울기 경계",
+          "오랜 갱신 지연",
+          "HF 1과 0.95",
+          "일부와 전액",
+          "모드와 범주, 상한",
+          "일시 중지와 동결",
+          "이벤트와 취소",
+          "비용은 마지막에 비교",
+          "복구 계획",
         ],
         requiredConcepts: [
           "lending-indexed-balance-accounting",
@@ -115207,71 +115207,71 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Aave DAO aave-v3-origin source snapshot",
         href: "https://github.com/aave-dao/aave-v3-origin/tree/cff15de6d1271b0c800fc001f4aea4c263e8a597",
         problem:
-          "자산별 공급·차입·이자 계수와 계정별 담보 위험을 코드로 연결해야 합니다.",
+          "자산별 공급과 차입, 이자 계수를 계정별 담보 위험과 코드에서 연결하는 문제를 다룬다.",
         contribution:
-          "Pool·rate strategy·index·health factor·liquidation·mode의 executable source를 제공",
+          "Pool과 이율 전략, 이자 계수와 HF, 청산과 모드를 구현한 코드를 제공한다.",
         assumptions:
-          "고정 commit cff15de6d1271b0c800fc001f4aea4c263e8a597의원본과라이선스를보존합니다.시장예제의수치설정은가정입니다.",
+          "커밋 cff15de6d1271b0c800fc001f4aea4c263e8a597의 원본과 라이선스를 보존했다. 예시의 시장 수치는 가정이다.",
         evidenceScope:
-          "Pinned aave-v3-origin source의 protocol logic과 typed failure 동작 범위",
+          "해당 버전의 aave-v3-origin에 구현된 규칙과 오류 유형별 동작까지 확인한다.",
         notClaim:
-          "Moving main·미래 release·모든 network 주소와 risk parameter를 일반화하지 않음",
+          "이후 주 브랜치 변경이나 미래 버전, 모든 네트워크 주소와 위험 설정에 일반화할 수는 없다.",
         sectionId: "paper-aave-v3-origin-source",
       },
       {
         title: "DefaultReserveInterestRateStrategyV2",
         href: "https://github.com/aave-dao/aave-v3-origin/blob/cff15de6d1271b0c800fc001f4aea4c263e8a597/src/contracts/misc/DefaultReserveInterestRateStrategyV2.sol",
         problem:
-          "Reserve utilization과 liquidity pressure를 variable borrow·supply rate로 가격화하는 문제",
+          "자산별 사용률과 유동성 부족을 변동 차입 이율과 공급 이율에 반영하는 문제를 다룬다.",
         contribution:
-          "Optimal usage 전후 normalized slopes와 supply usage·reserve-factor 배분 식을 제공",
+          "기준 사용률 앞뒤의 구간별 기울기와 공급 측 사용률, 프로토콜 몫에 따른 배분 식을 제시한다.",
         assumptions:
-          "동일 Pool implementation과 reserve의 rate data·virtual balance·unbacked snapshot을 사용",
+          "동일한 Pool 구현과 자산에서 같은 시점의 이율 설정과 가상 잔액, unbacked를 쓴다.",
         evidenceScope:
-          "Pinned interest-rate strategy source의 rate calculation과 parameter validation 범위",
+          "고정한 이율 전략 코드의 이율 계산과 설정값 검사 범위에 한정한다.",
         notClaim:
-          "본문 예시 rate가 현재 market config이거나 realized APY·미래 rate를 보장하지 않음",
+          "예시의 이율은 현재 시장 설정으로 제시한 값이 아니다. 실현한 연복리 수익률(APY)이나 미래 이율도 보장하지 않는다.",
         sectionId: "paper-aave-rate-strategy",
       },
     ],
   },
   "blockchain/compound-v3": {
     coreIdea:
-      "Compound III Comet은 한 base asset의 signed principal을 supply/borrow indexes로 현재화하고 독립 rate curves·분리된 collateral factors·reserve-funded absorb와 sale로 market risk를 관리합니다.",
+      "Compound III의 Comet에서는 기준 자산 하나의 원금 부호에 따라 공급 계수나 차입 계수로 현재 잔액을 구한다. 각각의 금리 곡선과 담보 비율을 따로 두며 준비금으로 부채를 정리하고 담보를 별도로 판매해 위험을 관리한다.",
     assumedKnowledge: [
       {
         id: "lending-reserve-utilization",
-        role: "Present borrow/supply의 usage ratio를 재사용합니다.",
+        role: "현재 차입액을 공급액으로 나눠 사용률을 구한다.",
       },
       {
         id: "lending-indexed-balance-accounting",
-        role: "Principal×index 현재가치 아이디어를 재사용합니다.",
+        role: "원금에 계수를 곱해 현재 잔액을 구하는 원리를 다시 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "comet-single-base-market",
-        role: "Base lending과 collateral risk role을 분리합니다.",
+        role: "기준 자산의 대출과 담보의 위험 완충 역할을 구분한다.",
       },
       {
         id: "comet-signed-principal-model",
-        role: "양·음 principal과 두 indexes를 연결합니다.",
+        role: "원금의 부호에 따라 두 계수 중 하나를 적용한다.",
       },
       {
         id: "comet-independent-rate-curves",
-        role: "Supply/borrow에 독립 kink parameter를 적용합니다.",
+        role: "기울기가 달라지는 지점과 전후의 기울기를 공급과 차입에 따로 적용한다.",
       },
       {
         id: "comet-borrow-liquidation-factor-separation",
-        role: "새 borrow gate와 liquidation buffer를 분리합니다.",
+        role: "추가 차입 한도와 청산 기준 사이의 여유를 계산한다.",
       },
       {
         id: "comet-absorb-reserve-liquidation",
-        role: "Debt·collateral을 protocol balance sheet로 옮깁니다.",
+        role: "부채와 담보를 프로토콜 장부로 옮긴다.",
       },
       {
         id: "comet-collateral-sale-reserve-gate",
-        role: "Target reserves 아래 collateral sale을 실행합니다.",
+        role: "준비금이 목표액보다 적을 때 담보를 판매한다.",
       },
     ],
     conceptExplanations: [
@@ -115279,64 +115279,64 @@ export const ARTICLE_LEARNING: Readonly<
         id: "comet-single-base-market",
         sectionId: "overview",
         intuition:
-          "한 통화만 예금·대출 통장이고 다른 자산은 담보 금고로만 둡니다.",
+          "한 통화로만 예금과 대출을 처리하고 나머지 자산은 담보로 따로 보관하는 셈이다.",
         workedExample:
-          "Positive base는 supply interest, negative base는 borrow interest, WETH collateral은 자체 lending interest가 없습니다.",
+          "기준 자산 잔액이 양수이면 공급 이자를 받고 음수이면 차입 이자를 낸다. WETH 담보에는 이 시장의 공급 이자가 붙지 않는다.",
         boundary:
-          "Base asset·collateral list·parameter는 Comet deployment마다 다릅니다.",
+          "기준 자산과 담보 목록, 적용 비율은 Comet 배포마다 다를 수 있다.",
       },
       {
         id: "comet-signed-principal-model",
         sectionId: "comet-architecture",
         intuition:
-          "잔고 부호가 공급과 차입을 고르고 각자 다른 시계를 곱합니다.",
-        workedExample: "p1000×I_s1.05=1050, p−500×I_b1.08=−540입니다.",
+          "원금의 부호를 보고 공급과 차입 중 어느 계수를 곱할지 정한다.",
+        workedExample: "원금 p가 1000이면 공급 계수 I_s를 곱해 1.05배인 1050이다. p가 −500이면 차입 계수 I_b를 곱해 1.08배인 −540이다.",
         boundary:
-          "Principal 역산은 supply floor·borrow ceil이며 0 crossing을 repay/supply로 나눕니다.",
+          "원금을 역산할 때 공급은 내리고 차입은 올린다. 잔액이 0을 넘도록 입금하면 먼저 빚을 갚고 남은 금액을 공급으로 기록한다.",
       },
       {
         id: "comet-independent-rate-curves",
         sectionId: "comet-architecture",
         intuition:
-          "같은 utilization 계기판을 보되 공급자와 차입자 가격표가 독립입니다.",
-        workedExample: "가상 U90%에서 supply curve5.4%, borrow curve16%입니다.",
+          "사용률은 같아도 공급자와 차입자의 금리는 각각의 곡선에서 구한다.",
+        workedExample: "사용률 U가 90%인 예에서 공급 이율은 5.4%, 차입 이율은 16%다.",
         boundary:
-          "Supply rate를 borrow×U×spread 식으로 유도하지 않고 per-second scale·config를 고정합니다.",
+          "공급 금리를 차입 금리와 사용률, 금리 차이로 역산하지 않는다. 초당 이율의 배율과 설정을 고정한다.",
       },
       {
         id: "comet-borrow-liquidation-factor-separation",
         sectionId: "collateral-borrow",
         intuition:
-          "새 대출 문턱을 낮게, 청산 문턱을 높게 두어 사이에 회복 buffer를 둡니다.",
+          "차입 한도를 낮게, 청산 기준을 높게 두면 그 사이에 회복할 여유가 생긴다.",
         workedExample:
-          "$1000 collateral, CFb75%, CFl85%에서 debt800은 추가 borrow 불가지만 아직 청산 불가, debt900은 청산 가능입니다.",
+          "담보 $1000, CF_b 75%, CF_l 85%에서 부채 800이면 추가 차입은 막히지만 아직 청산할 수 없다. 부채 900이면 청산할 수 있다.",
         boundary:
-          "Oracle·asset bitmap·scale·caps·baseBorrowMin이 별도 gate입니다.",
+          "오라클과 자산 비트맵, 배율, 상한, baseBorrowMin은 별도 조건이다.",
       },
       {
         id: "comet-absorb-reserve-liquidation",
         sectionId: "liquidation",
         intuition:
-          "청산 caller가 빚을 직접 사는 대신 protocol이 부실 계정을 장부에 흡수합니다.",
+          "부실 계정의 부채와 담보는 프로토콜이 장부에 인수한다. 청산 호출자가 직접 빚을 사지는 않는다.",
         workedExample:
-          "Debt900·collateral credit850이면 reserves가 $50 shortfall을 부담합니다.",
+          "부채가 900이고 담보 인정액이 850이면 프로토콜이 준비금으로 정산하며 평가 기준 $50 부족분을 떠안는다.",
         boundary:
-          "Caller는 seized collateral을 즉시 받지 않고 points와 buyer 역할도 별개입니다.",
+          "호출자가 담보를 즉시 받지는 않는다. 점수를 기록하는 일과 담보 구매는 별개다.",
       },
       {
         id: "comet-collateral-sale-reserve-gate",
         sectionId: "liquidation",
         intuition:
-          "Protocol 금고가 target 아래일 때 보유 담보를 할인 판매해 base reserves를 채웁니다.",
-        workedExample: "SF50%, LF90%이면 discount5%, oracle$100 ask$95입니다.",
+          "프로토콜 준비금이 목표보다 적으면 보유 담보를 할인 판매해 기준 자산 준비금을 채운다.",
+        workedExample: "SF가 50%, LF가 90%면 할인율은 5%다. 오라클 가격 $100인 담보의 판매가는 $95다.",
         boundary:
-          "Target reserve·pause·inventory·minAmount·token reentry 제한을 모두 확인합니다.",
+          "목표 준비금과 일시 중지 여부, 남은 담보, minAmount와 토큰 재진입 제한을 확인한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 shared math",
-        relation: "Utilization·index 정본을 재사용합니다.",
+        relation: "사용률과 이자 계수를 계산하는 원리를 다시 쓴다.",
         concepts: [
           "lending-reserve-utilization",
           "lending-indexed-balance-accounting",
@@ -115344,12 +115344,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 market",
-        relation: "Base와 collateral 역할을 분리합니다.",
+        relation: "기준 자산과 담보의 역할을 나눈다.",
         concepts: ["comet-single-base-market"],
       },
       {
         label: "02 balance·rate",
-        relation: "Signed principal과 두 curve를 전진시킵니다.",
+        relation: "부호 있는 원금에 적용할 계수를 두 금리 곡선으로 각각 갱신한다.",
         concepts: [
           "comet-signed-principal-model",
           "comet-independent-rate-curves",
@@ -115357,12 +115357,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 risk",
-        relation: "Borrow와 liquidation factor buffer를 계산합니다.",
+        relation: "차입과 청산에 쓰는 비율의 차이로 생기는 여유를 계산한다.",
         concepts: ["comet-borrow-liquidation-factor-separation"],
       },
       {
         label: "04 absorb·sale",
-        relation: "Protocol balance sheet와 reserves 회복을 연결합니다.",
+        relation: "프로토콜이 넘겨받은 담보와 준비금 회수를 연결한다.",
         concepts: [
           "comet-absorb-reserve-liquidation",
           "comet-collateral-sale-reserve-gate",
@@ -115373,14 +115373,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Comet의 base positive·base negative·collateral balance가 각각 어떤 이자와 위험 역할을 갖는지 구분하세요.",
+          "Comet에서 기준 자산 잔액이 양수일 때와 음수일 때, 담보를 보유한 경우에 이자와 위험이 각각 어떻게 달라질까?",
         answerChecklist: [
-          "positive supply",
-          "negative borrow",
-          "base asset",
-          "collateral risk only",
-          "no collateral lending interest",
-          "deployment-specific",
+          "양수는 공급",
+          "음수는 차입",
+          "기준 자산",
+          "담보는 위험 완충",
+          "담보에 대출 이자 없음",
+          "배포별 차이",
         ],
         requiredConcepts: ["comet-single-base-market"],
         sectionId: "overview",
@@ -115388,14 +115388,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Signed principal1000/I_s1.05와 −500/I_b1.08의 present balances를 계산하세요.",
+          "원금 1000과 공급 계수 I_s=1.05, 원금 −500과 차입 계수 I_b=1.08에서 현재 잔액을 각각 구해 보자.",
         answerChecklist: [
-          "1050 supply",
-          "-540 borrow",
-          "sign chooses index",
-          "index scale",
-          "same Comet",
-          "rounding boundary",
+          "공급 1050",
+          "차입 잔액 −540",
+          "부호로 계수 선택",
+          "계수 배율",
+          "같은 Comet",
+          "반올림 지점",
         ],
         requiredConcepts: ["comet-signed-principal-model"],
         sectionId: "comet-architecture",
@@ -115403,16 +115403,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가상 U=90%에서 제시된 독립 supply·borrow kink curve의 rate를 계산하세요.",
+          "사용률 U=90%라고 가정하고 제시한 두 곡선에서 공급 이율과 차입 이율을 계산해 보자.",
         answerChecklist: [
-          "supply base1",
-          "supply low 3*0.8",
-          "supply high 20*0.1",
-          "supply5.4",
-          "borrow base2",
-          "borrow low5*0.8",
-          "borrow high100*0.1",
-          "borrow16",
+          "공급 기본 1",
+          "공급 첫 기울기 3×0.8",
+          "공급 둘째 기울기 20×0.1",
+          "공급 5.4",
+          "차입 기본 2",
+          "차입 첫 기울기 5×0.8",
+          "차입 둘째 기울기 100×0.1",
+          "차입 16",
         ],
         requiredConcepts: [
           "comet-independent-rate-curves",
@@ -115423,15 +115423,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "$1,000 collateral, CFb75%, CFl85%에서 debt800과900의 borrow/liquidation 결과를 계산하세요.",
+          "담보 $1,000과 CF_b 75%, CF_l 85%에서 부채가 800과 900일 때 차입과 청산 조건을 비교해 보자.",
         answerChecklist: [
-          "borrow capacity750",
-          "800 no new borrow",
-          "liquidation liquidity50",
-          "800 not liquidatable",
-          "900 liquidity-50",
-          "900 liquidatable",
-          "factor buffer",
+          "차입 한도 750",
+          "800이면 추가 차입 불가",
+          "청산 여유 50",
+          "800이면 청산 불가",
+          "900이면 여유 −50",
+          "900이면 청산 가능",
+          "두 비율의 차이",
         ],
         requiredConcepts: ["comet-borrow-liquidation-factor-separation"],
         sectionId: "collateral-borrow",
@@ -115439,15 +115439,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Debt900·collateral credit850 absorb가 reserves·account principal·collateral inventory에 미치는 영향을 설명하세요.",
+          "부채가 900이고 담보 인정액이 850이면 absorb 이후 준비금과 사용자 원금, 프로토콜 보유 담보는 어떻게 달라질까?",
         answerChecklist: [
-          "isLiquidatable first",
-          "collateral to protocol",
-          "debt cleared",
-          "reserves pay",
-          "50 shortfall",
-          "principal nonnegative",
-          "caller points not collateral",
+          "isLiquidatable 먼저 확인",
+          "담보를 프로토콜로 이전",
+          "부채 정리",
+          "준비금으로 지급",
+          "평가상 부족분 50",
+          "남은 원금은 음수가 아님",
+          "호출 시 지정한 주소에 점수 기록, 담보는 별도",
         ],
         requiredConcepts: ["comet-absorb-reserve-liquidation"],
         sectionId: "liquidation",
@@ -115455,15 +115455,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SF50%,LF90%,oracle$100의 discount·ask와 buyer minAmount 역할을 계산하세요.",
+          "SF 50%, LF 90%, 오라클 가격 $100에서 할인율과 판매가를 구해 보자. 구매자의 minAmount는 어떤 역할을 할까?",
         answerChecklist: [
-          "1-LF=10%",
-          "discount5%",
-          "ask95",
-          "target reserves gate",
-          "separate buyer",
-          "minAmount slippage",
-          "inventory cap",
+          "1−LF=10%",
+          "할인율 5%",
+          "판매가 95",
+          "목표 준비금 조건",
+          "별도 구매자",
+          "minAmount로 수령량 제한",
+          "보유 담보 한도",
         ],
         requiredConcepts: ["comet-collateral-sale-reserve-gate"],
         sectionId: "liquidation",
@@ -115471,16 +115471,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Present value를 principal로 되돌릴 때 supply floor·borrow ceil과 0 crossing fixture를 설계하세요.",
+          "현재 잔액에서 원금을 구할 때 공급은 내리고 차입은 올리는 경우와 잔액이 0을 지나는 사례를 만들어 보자.",
         answerChecklist: [
-          "supply floor",
-          "borrow ceil",
-          "no debt disappearance",
-          "old/new principal",
-          "repay first",
-          "supply remainder",
-          "index edge",
-          "custom error",
+          "공급 내림",
+          "차입 올림",
+          "작은 부채 유지",
+          "변경 전후 원금",
+          "먼저 상환",
+          "나머지 공급",
+          "계수 경곗값",
+          "사용자 정의 오류",
         ],
         requiredConcepts: ["comet-signed-principal-model"],
         sectionId: "comet-architecture",
@@ -115488,15 +115488,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Comet 독립 supply/borrow curve와 Aave-style derived supply rate를 혼동하는 반례를 구성하세요.",
+          "Comet의 독립된 공급·차입 곡선에 Aave 방식의 공급 금리 식을 쓰면 언제 결과가 달라질까?",
         answerChecklist: [
-          "same U",
-          "independent configs",
-          "different kinks",
-          "per-second scale",
-          "cannot infer spread",
-          "S=0 U=0",
-          "config receipt",
+          "동일한 U",
+          "독립된 설정",
+          "서로 다를 수 있는 기준점",
+          "초당 배율",
+          "고정된 차이로 추론 불가",
+          "S=0이면 U=0",
+          "설정 기록",
         ],
         requiredConcepts: [
           "comet-independent-rate-curves",
@@ -115507,19 +115507,19 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Multi-collateral absorb의 factor·oracle·inventory·reserve accounting receipt를 설계하세요.",
+          "여러 담보를 인수할 때 비율과 오라클 가격, 보유량과 준비금 변화를 비교할 영수증 항목을 적어 보자.",
         answerChecklist: [
-          "asset bitmap",
-          "prices/scales",
-          "liquidate factors",
-          "liquidation factors",
-          "old debt",
-          "seized amounts",
+          "자산 비트맵",
+          "가격과 배율",
+          "청산 판단 비율",
+          "청산 인정 비율",
+          "기존 부채",
+          "인수한 수량",
           "basePaidOut",
-          "supply/borrow totals",
-          "reserves",
-          "excess/shortfall",
-          "events",
+          "총공급과 총차입",
+          "준비금",
+          "초과와 부족",
+          "이벤트",
         ],
         requiredConcepts: [
           "comet-borrow-liquidation-factor-separation",
@@ -115530,22 +115530,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Comet proxy/config 교체의 principal·rate·factor·absorb·sale release matrix를 작성하세요.",
+          "Comet의 대리 계약이나 설정을 교체할 때 원금과 금리, 비율, 부채 인수와 담보 판매를 확인할 검증표를 작성해 보자.",
         answerChecklist: [
-          "chain/proxy/SHA",
-          "base/collateral/scales",
-          "indexes/time",
-          "rate curves",
-          "factor buffer",
-          "oracle",
-          "zero crossing",
-          "kink/S0",
-          "absorb",
-          "target reserves",
-          "minAmount/reentry",
-          "state/events/errors",
-          "gas last",
-          "rollback",
+          "체인과 대리 주소, 커밋 SHA",
+          "기준 자산과 담보, 배율",
+          "계수와 시각",
+          "금리 곡선",
+          "두 비율의 완충 구간",
+          "오라클",
+          "잔액이 0을 지나는 경우",
+          "기준점과 공급 0",
+          "부채 인수",
+          "목표 준비금",
+          "minAmount와 재진입 제한",
+          "상태와 이벤트, 오류",
+          "가스는 마지막에 비교",
+          "복구 계획",
         ],
         requiredConcepts: [
           "comet-signed-principal-model",
@@ -115561,30 +115561,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Compound Finance Comet source snapshot",
         href: "https://github.com/compound-finance/comet/tree/f766f51583c23acc33b2a7824654ef2029a96804",
         problem:
-          "Single-base money market의 balance·rate·collateral·liquidation을 실행하는 문제",
+          "기준 자산이 하나인 대출 시장의 잔액과 금리, 담보와 청산을 처리하는 문제를 다룬다.",
         contribution:
-          "Signed principal·indexes·independent rates·factors·absorb·sale의 executable source를 제공",
+          "부호 있는 원금과 계수, 독립된 금리와 비율, 부채 인수와 판매를 구현한 소스를 제공한다.",
         assumptions:
-          "Commit f766f51583c2와 proxy implementation·deployment artifact·oracle config를 고정",
+          "커밋 f766f51583c2와 대리 계약의 구현, 배포 자료와 오라클 설정을 고정한다.",
         evidenceScope:
-          "Pinned Compound III Comet core logic과 state·custom-error 동작 범위",
+          "해당 버전의 Compound III Comet 핵심 동작과 상태 변화, 사용자 정의 오류에 한정한다.",
         notClaim:
-          "Moving main·미래 implementation·모든 market base asset과 parameter를 일반화하지 않음",
+          "주 브랜치 변경이나 이후 구현, 모든 시장의 기준 자산과 설정에 일반화할 수 없다.",
         sectionId: "paper-compound-comet-source",
       },
       {
         title: "Compound III official liquidation docs",
         href: "https://docs.compound.finance/liquidation/",
         problem:
-          "Underwater account debt와 seized collateral inventory를 protocol reserves로 처리하는 문제",
+          "부실 계정의 부채와 담보를 프로토콜 준비금으로 정리하는 문제를 다룬다.",
         contribution:
-          "isLiquidatable·absorb·buyCollateral·ask discount의 official integrator interface를 제공",
+          "isLiquidatable과 absorb, buyCollateral과 할인 견적에 관한 공식 연동 방법을 제공한다.",
         assumptions:
-          "선택 Comet deployment의 collateral factors·oracle·target reserves와 pause state를 사용",
+          "선택한 Comet의 담보 비율과 오라클, 목표 준비금과 일시 중지 상태를 기준으로 삼는다.",
         evidenceScope:
-          "Compound III liquidation의 public caller·buyer contract와 configuration 경계",
+          "Compound III에서 청산을 요청하거나 담보를 구매할 때 쓰는 공개 함수와 설정을 설명한다.",
         notClaim:
-          "Absorb caller가 즉시 collateral discount를 받거나 모든 market이 고정 factor를 쓴다고 보장하지 않음",
+          "absorb 호출자에게 즉시 담보 할인을 주거나 모든 시장에서 같은 비율을 쓴다고 보장하지 않는다.",
         sectionId: "paper-compound-liquidation",
       },
     ],
@@ -159351,26 +159351,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/stablecoin-overview": {
     entryLevel: true,
     entryNote:
-      "0.97달러에 토큰을 사고 1달러에 상환하는 사례로 목표 가격·시장 가격·실제 지급을 나눕니다.",
+      "0.97달러에 토큰을 사서 1달러에 상환한 사례로 목표 가격과 시장 가격, 실제 지급액을 구분한다.",
     coreIdea:
-      "목표 가격을 유지하려면 토큰 발행과 실제 상환, 준비금과 시장 거래가 연결돼야 하며 그 조건은 보유자의 권리와 지급 가능성에 달려 있습니다.",
+      "토큰의 시장 가격이 목표에 가까워지려면 발행과 상환, 준비금과 시장 거래가 이어져야 한다. 보유자의 권리와 실제 지급 여력이 그 조건을 좌우한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "stablecoin-arrangement-function-map",
-        role: "Token 뒤의 발행·상환·안정화·이전 책임을 연결합니다.",
+        role: "토큰 발행과 상환, 가격 안정과 이전을 누가 맡는지 짚는다.",
       },
       {
         id: "stablecoin-target-redemption-boundary",
-        role: "목표 가격·시장 가격·상환 claim을 분리합니다.",
+        role: "목표 가격과 시장 가격을 구별하고 누가 상환을 청구할 수 있는지 확인한다.",
       },
       {
         id: "stablecoin-backing-mechanism-risk",
-        role: "Fiat reserve·crypto collateral·algorithmic incentive의 failure owner를 구분합니다.",
+        role: "법정화폐 준비금, 암호자산 담보, 알고리즘을 통한 유인이 제 역할을 못 할 때 누가 손실을 지는지 비교한다.",
       },
       {
         id: "stablecoin-release-gate",
-        role: "Depeg·run·oracle·bridge 실패 뒤 채택·복구 증거를 검사합니다.",
+        role: "가격 이탈과 동시 상환, 오라클이나 브리지 중단을 가정해 도입과 복구에 필요한 증거를 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -159378,63 +159378,63 @@ export const ARTICLE_LEARNING: Readonly<
         id: "stablecoin-arrangement-function-map",
         sectionId: "parts",
         intuition:
-          "발행자·보관 기관·지급 은행·거래소가 서로 다른 일을 맡습니다.",
+          "발행자와 보관 기관, 지급 은행과 거래소는 저마다 하는 일이 다르다.",
         workedExample:
-          "10000 S를 반환하는 기록과 10000달러를 실제로 지급하는 기록을 맞춥니다.",
+          "10000 S를 돌려받은 기록과 10000달러를 지급한 기록을 대조한다.",
         boundary:
-          "Token contract만으로 법적 claim·reserve·상환 시간을 알 수 없습니다.",
+          "토큰 계약만으로는 법적 청구권과 준비금 규모, 상환 시간을 알 수 없다.",
       },
       {
         id: "stablecoin-target-redemption-boundary",
         sectionId: "names",
         intuition:
-          "가격표의 목표와 실제 시장 체결가, 발행자에게 돌려줄 권리는 다른 숫자입니다.",
+          "목표 가격과 실제 체결가는 각각의 기준이 있고 발행자에게 상환을 청구할 권리는 약관에 달려 있다.",
         workedExample:
-          "목표1달러와 시장0.97달러, 조건을 충족한 사람의 1달러 상환 경로는 서로 다릅니다.",
+          "목표가 1달러일 때 시장에서 0.97달러에 사더라도 1달러를 받으려면 상환 조건을 충족해야 한다.",
         boundary:
-          "Secondary-market holder가 issuer redemption 자격을 자동으로 갖는다고 가정하지 않습니다.",
+          "시장에서 산 보유자에게 발행자의 직접 상환 자격이 자동으로 생기지는 않는다.",
         counterexample:
-          "상환 rail이 닫힌 상태에서 market price가 잠시 1달러인 것은 claim 안전 증거가 아닙니다.",
+          "상환 창구가 닫힌 상태에서 시장 가격이 잠시 1달러를 기록해도 청구가 이행될지는 알 수 없다.",
       },
       {
         id: "stablecoin-backing-mechanism-risk",
         sectionId: "stabilization-mechanisms",
         intuition:
-          "같은 페그라도 누가 어떤 자산과 절차로 손실을 흡수하는지 다릅니다.",
+          "같은 가격을 목표로 해도 손실을 누가 어떤 자산으로 어떻게 감당하는지는 다르다.",
         workedExample:
-          "현금2000과 급매대금3800은 상환요청6000보다200 부족합니다. 담보150/부채100은 담보120으로 하락하면 가정한130% 조건을 어깁니다.",
-        boundary: "유형 이름은 exhaustive partition이나 위험 등급이 아닙니다.",
+          "현금 2000에 급매 대금 3800을 더해도 요청액 6000보다 200이 모자란다. 부채가 100일 때 담보가 150에서 120으로 떨어지면 가정한 최소 비율 130%를 밑돈다.",
+        boundary: "설계 유형에는 서로 겹치거나 빠지는 사례도 있다. 유형만으로 위험 등급을 매길 수 없다.",
       },
       {
         id: "stablecoin-release-gate",
         sectionId: "stablecoin-release",
         intuition:
-          "정상 가격 한 번보다 실패·복구 때 claim과 queue가 닫히는지 시험합니다.",
+          "장애와 복구를 시험할 때 상환 요청이 실제로 처리되고 대기 건이 해소되는지 살핀다.",
         workedExample:
-          "3% depeg, stale oracle, bridge pause와 redemption delay를 같은 incident ledger로 재생합니다.",
+          "가격이 3% 이탈하고 오라클 갱신이 늦어지거나 브리지가 멈추고 상환이 지연되는 상황을 같은 형식으로 기록해 재현한다.",
         boundary:
-          "가격 회복만으로 손실 귀속·상환 완료·future safety를 선언하지 않습니다.",
+          "가격이 회복돼도 손실 부담자와 상환 완료 여부, 앞으로의 안전성은 따로 살펴야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 arrangement",
-        relation: "Token 뒤 기능과 책임을 그립니다.",
+        relation: "토큰을 발행하고 상환하는 주체의 역할을 그린다.",
         concepts: ["stablecoin-arrangement-function-map"],
       },
       {
         label: "01 target",
-        relation: "Target·market·redemption을 분리합니다.",
+        relation: "목표 가격과 거래가, 상환 조건을 구분한다.",
         concepts: ["stablecoin-target-redemption-boundary"],
       },
       {
         label: "02 backing",
-        relation: "Mechanism별 risk owner를 찾습니다.",
+        relation: "가격을 안정시키는 방식마다 누가 위험을 부담하는지 짚는다.",
         concepts: ["stablecoin-backing-mechanism-risk"],
       },
       {
         label: "03 release",
-        relation: "Stress·복구·rollback evidence를 검사합니다.",
+        relation: "위기 상황을 시험하고 복구와 이전 버전 복귀의 근거를 살핀다.",
         concepts: ["stablecoin-release-gate"],
       },
     ],
@@ -159442,13 +159442,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "발행·상환·가격 조정·이전과 사용자 접근을 누가 맡는지 설명하세요.",
+          "발행과 상환, 가격 조정과 이전, 이용자와의 접점을 누가 맡는지 설명하라.",
         answerChecklist: [
-          "issuance",
-          "redemption",
-          "stabilization",
-          "transfer/user interface",
-          "owner per function",
+          "발행",
+          "상환",
+          "가격 안정",
+          "이전과 사용자 화면",
+          "기능별 담당자",
         ],
         requiredConcepts: ["stablecoin-arrangement-function-map"],
         sectionId: "parts",
@@ -159456,24 +159456,24 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Target 1달러·market 0.97달러의 deviation을 계산하고 무엇을 말하지 않는지 쓰세요.",
+          "목표가 1달러, 시장 가격이 0.97달러일 때 이탈률을 구하고 그 값으로 알 수 없는 것을 쓰라.",
         answerChecklist: [
           "3%",
-          "same source/time",
-          "not reserve ratio",
-          "not redemption guarantee",
+          "같은 가격 출처와 시각",
+          "준비금 비율을 알 수 없음",
+          "상환을 보장하지 않음",
         ],
         requiredConcepts: ["stablecoin-target-redemption-boundary"],
         sectionId: "stabilization-mechanisms",
       },
       {
         level: "basic",
-        question: "목표 가격·시장 가격·상환 청구권을 구분하세요.",
+        question: "목표 가격과 시장 가격, 상환 청구권을 구별하라.",
         answerChecklist: [
-          "reference",
-          "venue observation",
-          "issuer/protocol claim",
-          "different evidence",
+          "기준 가격",
+          "시장의 관측값",
+          "발행자나 프로토콜에 대한 청구",
+          "각각 다른 근거",
         ],
         requiredConcepts: ["stablecoin-target-redemption-boundary"],
         sectionId: "names",
@@ -159481,13 +159481,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Fiat-backed 구조의 reserve·custodian·redemption risk를 연결하세요.",
+          "법정화폐 준비금형에서 준비금과 보관 기관이 상환 위험에 어떻게 영향을 미치는지 설명하라.",
         answerChecklist: [
-          "reserve asset",
-          "custodian",
-          "bank rail",
-          "eligible holder",
-          "liquidity",
+          "준비 자산",
+          "보관 기관",
+          "은행 지급 경로",
+          "자격을 갖춘 보유자",
+          "유동성",
         ],
         requiredConcepts: ["stablecoin-backing-mechanism-risk"],
         sectionId: "stabilization-mechanisms",
@@ -159495,13 +159495,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Crypto-backed 구조에서 oracle과 liquidation의 역할을 설명하세요.",
+          "암호자산 담보형에서 오라클과 담보 처분이 하는 일을 설명하라.",
         answerChecklist: [
-          "collateral",
-          "oracle value",
-          "threshold",
-          "liquidation",
-          "congestion",
+          "담보",
+          "오라클이 알린 값",
+          "처분 기준",
+          "담보 처분",
+          "처리 지연",
         ],
         requiredConcepts: ["stablecoin-backing-mechanism-risk"],
         sectionId: "stabilization-mechanisms",
@@ -159509,13 +159509,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Algorithmic·hybrid를 무담보 안전 분류로 보면 안 되는 이유를 쓰세요.",
+          "알고리즘형과 혼합형을 담보가 없어도 안전한 구조로 단정할 수 없는 이유를 쓰라.",
         answerChecklist: [
-          "incentive",
-          "reflexive asset",
-          "liquidity",
-          "run",
-          "actual claim map",
+          "상환을 유도하는 조건",
+          "발행량과 가격이 서로 영향을 주는 자산",
+          "유동성",
+          "동시 상환",
+          "실제 청구 경로",
         ],
         requiredConcepts: ["stablecoin-backing-mechanism-risk"],
         sectionId: "stabilization-mechanisms",
@@ -159523,15 +159523,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "0.97달러 depeg의 bank delay·reserve loss·bridge pause를 구분하는 incident ledger를 설계하세요.",
+          "가격이 0.97달러로 떨어졌을 때 은행 처리 지연과 준비금 손실, 브리지 중단을 구분할 기록 항목을 정하라.",
         answerChecklist: [
-          "price source/time",
-          "supply",
-          "redeemable population",
-          "reserve/collateral",
-          "queue",
-          "bridge",
-          "owner",
+          "가격 출처와 시각",
+          "공급량",
+          "상환 가능한 보유자",
+          "준비금과 담보",
+          "지급 대기열",
+          "브리지",
+          "담당자",
         ],
         requiredConcepts: [
           "stablecoin-arrangement-function-map",
@@ -159542,13 +159542,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Oracle stale와 liquidation congestion이 동시에 일어나는 crypto-backed 반례를 분석하세요.",
+          "암호자산 담보형에서 오라클 갱신과 담보 처분이 동시에 늦어지는 반례를 분석하라.",
         answerChecklist: [
-          "stale timestamp",
-          "wrong valuation",
-          "unsafe debt",
-          "keeper/auction",
-          "no price-only verdict",
+          "지난 시점의 가격",
+          "잘못된 평가액",
+          "상환이 어려운 부채",
+          "청산 실행자와 경매",
+          "가격만으로 결론을 내릴 수 없음",
         ],
         requiredConcepts: [
           "stablecoin-backing-mechanism-risk",
@@ -159559,13 +159559,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Canonical token과 bridge-wrapped token의 claim·custody failure를 분리하세요.",
+          "원본 토큰과 브리지 대체 토큰의 청구권을 비교하고 각각 보관에 문제가 생기면 어디서 상환이 막히는지 짚어 보라.",
         answerChecklist: [
-          "issuer contract",
-          "bridge custody",
-          "message/finality",
-          "redemption path",
-          "separate supply",
+          "발행자 계약",
+          "브리지에 맡긴 자산",
+          "메시지와 확정",
+          "상환 경로",
+          "체인별 발행량",
         ],
         requiredConcepts: [
           "stablecoin-arrangement-function-map",
@@ -159576,15 +159576,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "발행·상환·depeg·복구를 포함한 stablecoin release matrix를 작성하세요.",
+          "발행과 상환, 가격 이탈과 복구에 걸쳐 스테이블코인 도입 전에 시험할 항목을 표로 정리하라.",
         answerChecklist: [
-          "version",
-          "mint/redeem",
-          "stress",
-          "oracle/bridge",
-          "queue",
-          "loss owner",
-          "rollback/exit",
+          "버전",
+          "발행과 상환",
+          "위기 상황",
+          "오라클과 브리지",
+          "대기열",
+          "손실 부담자",
+          "이전 버전 복귀와 자산 회수",
         ],
         requiredConcepts: ["stablecoin-release-gate"],
         sectionId: "stablecoin-release",
@@ -159595,36 +159595,36 @@ export const ARTICLE_LEARNING: Readonly<
         title: "FSB · Global Stablecoin Recommendations",
         href: "https://www.fsb.org/2023/07/high-level-recommendations-for-the-regulation-supervision-and-oversight-of-global-stablecoin-arrangements-final-report/",
         problem:
-          "여러 주체가 나눈 stablecoin 기능·risk를 일관되게 감독해야 합니다.",
+          "여러 기관이 나눠 맡은 스테이블코인의 기능과 위험을 일관된 기준으로 감독해야 한다.",
         contribution:
-          "Governance·risk·recovery·disclosure·redemption·stabilization 권고를 제공합니다.",
-        assumptions: "2023 high-level global regulatory scope를 사용합니다.",
-        evidenceScope: "Arrangement 기능과 책임 분류입니다.",
-        notClaim: "특정 token의 reserve·상환·법적 안전을 보장하지 않습니다.",
+          "의사결정과 위험 관리, 복구와 공시, 상환과 가격 안정에 관한 감독 원칙을 제시한다.",
+        assumptions: "2023년에 발표한 국제 감독 권고의 범위에서 해석한다.",
+        evidenceScope: "구조를 기능별로 나누고 각 기능의 책임자를 구분하는 데 쓴다.",
+        notClaim: "특정 토큰의 준비금이나 상환 가능성, 법적 안전을 보장하지 않는다.",
         sectionId: "paper-fsb-stablecoin",
       },
       {
         title: "BIS Working Paper 905 · Stablecoins",
         href: "https://www.bis.org/publ/work905.htm",
-        problem: "Stablecoin 설계의 지급 효용과 risk를 함께 비교해야 합니다.",
+        problem: "스테이블코인의 지급 수단으로서의 효용과 설계에 따른 위험을 함께 따져야 한다.",
         contribution:
-          "Backing·governance·settlement·liquidity 위험 축을 분석합니다.",
-        assumptions: "2020 공개 설계와 당시 시장에 대한 정책 연구입니다.",
-        evidenceScope: "유형별 conceptual risk comparison입니다.",
-        notClaim: "현재 개별 issuer의 solvency·규제 상태를 판정하지 않습니다.",
+          "가치를 뒷받침하는 자산과 의사결정, 결제와 유동성의 위험을 분석한다.",
+        assumptions: "2020년 당시 공개된 설계와 시장 상황을 다룬 정책 연구다.",
+        evidenceScope: "설계 유형별로 발생할 수 있는 위험을 개념 수준에서 비교한다.",
+        notClaim: "개별 발행자의 현재 지급 능력이나 규제 상태는 판정하지 않는다.",
         sectionId: "paper-bis-stablecoin",
       },
       {
         title: "Circle USDC Terms · 2025-12-12 개정",
         href: "https://www.circle.com/legal/usdc-terms",
-        problem: "토큰 보유와 직접 상환 자격이 같은 조건인지 구분해야 합니다.",
+        problem: "USDC 보유와 직접 상환 자격이 어떻게 다른지 구분해야 한다.",
         contribution:
-          "Type A/B 계정 구분과 상환 조건, EEA 밖 약관의 적용 범위를 제시합니다.",
-        assumptions: "2026-10-04 조회한 문서이며 EEA는 별도 문서를 사용합니다.",
+          "EEA 밖에서 적용하는 약관이 Type A/B를 구분하고 직접 상환 조건을 밝힌다.",
+        assumptions: "원고는 2026-10-04 조회한 약관을 썼다. EEA에서는 별도 문서를 적용한다.",
         evidenceScope:
-          "§2·§14의 직접 상환 자격과 제3자 시장 가격의 구분에 한정합니다.",
+          "§2·§14를 근거로 직접 상환 자격과 제3자 시장 가격을 구별한다.",
         notClaim:
-          "특정 보유자의 자격, 현재 준비금 건전성이나 상환 성공을 판정하지 않습니다.",
+          "특정 보유자의 자격이나 현재 준비금의 건전성, 상환 성공 여부를 판정하지 않는다.",
         sectionId: "paper-circle-redemption",
       },
     ],
@@ -159632,42 +159632,42 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/usdc-circle": {
     entryLevel: true,
     entryNote:
-      "100달러 입금→Ethereum 발행→25 CCTP 이동→40 상환을 따라 bank·issuer·chain·message 원장을 처음부터 분리합니다.",
+      "100달러를 입금해 이더리움에서 발행한 뒤 CCTP로 25를 옮기고 40을 상환한다. 이 과정을 은행과 발행자, 체인과 메시지 기록으로 나눠 읽는다.",
     coreIdea:
-      "USDC는 달러 자체가 아니라 reserve와 조건부 상환 약속을 여러 chain의 native supply로 표시한 것입니다. Direct redemption·시장가격·reserve assurance·CCTP attestation은 서로 다른 주장이고, issuer의 admin 권한과 reserve-income 유통 구조까지 함께 봐야 합니다.",
+      "Circle은 준비금을 보유하고 약관의 조건에 따라 상환을 약속한다. 각 체인의 공식 USDC는 이 약속에 따라 발행한 수량을 기록한다. 직접 상환과 시장 가격, 준비금 인증과 CCTP 서명을 구분하고 발행자의 관리 권한과 준비금 수익의 배분까지 살펴야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "usdc-issuer-mint-redemption-ledger",
-        role: "Fiat settlement와 token mint/burn·payout receipt를 연결합니다.",
+        role: "은행 정산 내역과 토큰 발행·소각, 지급 기록을 대조한다.",
       },
       {
         id: "usdc-reserve-circulation-snapshot",
-        role: "Reserve disclosure와 chain supply snapshot의 시각·범위를 구분합니다.",
+        role: "준비금 공시와 체인별 공급량을 어느 시점에 어떤 범위로 집계했는지 확인한다.",
       },
       {
         id: "usdc-redemption-right-market-price-boundary",
-        role: "Token 보유, Circle direct redemption 자격과 제3자 시장가격을 구분합니다.",
+        role: "토큰 보유와 Circle에 직접 상환을 청구할 자격, 제3자 시장 가격을 구분한다.",
       },
       {
         id: "usdc-admin-control-boundary",
-        role: "Minter·pauser·blacklister·upgrade 권한의 안정 장치와 중앙화 위험을 함께 봅니다.",
+        role: "발행과 일시 중지, 주소 차단과 계약 교체 권한을 누가 갖는지 살피고 사고 대응의 이점과 권한 집중의 위험을 비교한다.",
       },
       {
         id: "usdc-reserve-income-distribution-model",
-        role: "Reserve yield에서 partner distribution·transaction cost가 빠지는 issuer economics를 계산합니다.",
+        role: "준비금 운용 수익과 제휴사에 지급한 유통비, 거래 비용을 이용해 발행자의 수익 구조를 계산한다.",
       },
       {
         id: "cctp-burn-attestation-mint-lifecycle",
-        role: "Source burn→message→attestation→destination mint를 추적합니다.",
+        role: "출발지의 소각부터 메시지 생성과 서명, 목적지의 발행까지 따라간다.",
       },
       {
         id: "cctp-domain-message-replay-boundary",
-        role: "Domain·nonce·recipient·finality·uniqueness를 검증합니다.",
+        role: "도메인과 nonce, 수령인과 확정 수준을 확인하고 같은 메시지가 한 번만 처리되는지 본다.",
       },
       {
         id: "usdc-release-gate",
-        role: "Mint/redeem/CCTP/snapshot failure 뒤 release를 판정합니다.",
+        role: "발행과 상환, CCTP 이동과 기준 시점의 집계에 문제가 생긴 뒤 서비스를 열어도 될지 판단한다.",
       },
     ],
     conceptExplanations: [
@@ -159675,101 +159675,101 @@ export const ARTICLE_LEARNING: Readonly<
         id: "usdc-issuer-mint-redemption-ledger",
         sectionId: "issuance-redemption",
         intuition:
-          "입금·mint와 burn·은행 지급 사이에는 완료되지 않은 값을 보관할 별도 상태가 필요합니다.",
+          "입금에서 발행까지, 소각에서 은행 지급까지 처리 중인 금액을 따로 기록한다.",
         workedExample:
-          "100달러 settled deposit은 발행 대기 100, mint 뒤 supply 100, 40 burn 뒤 지급 대기 40, bank payout 뒤 supply 60으로 추적합니다.",
+          "100달러 입금이 정산되면 발행 대기액은 100이다. 발행 뒤 공급량은 100이 된다. 40을 소각하면 지급 대기액은 40이고 은행 지급 뒤 공급량은 60이다.",
         boundary:
-          "V=I+ΣS+X+P는 한 고객을 이해하기 위한 운영 장부이며 Circle의 공식 회계식이 아닙니다. Burn success도 bank payout 완료와 같지 않습니다.",
+          "V=I+ΣS+X+P는 고객 한 명을 추적하는 설명용 식이다. Circle의 공식 회계식과 구분한다. 소각에 성공해도 은행 지급이 남아 있을 수 있다.",
       },
       {
         id: "usdc-reserve-circulation-snapshot",
         sectionId: "reserve-release",
         intuition:
-          "준비금 사진과 token supply 사진은 같은 cutoff에서 대조해야 합니다.",
+          "준비금과 토큰 공급량은 같은 시점의 자료로 대조한다.",
         workedExample:
-          "Ethereum 35와 Base 25의 같은-finality supply 합 60을 같은 기준일의 reserve report와 대조합니다.",
+          "같은 확정 수준에서 이더리움 35와 베이스 25를 더한 공급량 60을 같은 날짜의 준비금 보고서와 대조한다.",
         boundary:
-          "Monthly assurance는 real-time proof·financial statement audit·즉시 상환·market-price guarantee가 아닙니다.",
+          "월간 인증은 기준일의 보고 내용만 다룬다. 실시간 증명이나 재무제표 감사와 범위가 다르고 즉시 상환과 시장 가격도 보장하지 않는다.",
       },
       {
         id: "usdc-redemption-right-market-price-boundary",
         sectionId: "overview",
         intuition:
-          "지갑의 token, 발행자에게 직접 1달러를 요구하는 자격과 거래소에서 지금 팔리는 가격은 서로 다른 층입니다.",
+          "지갑에 든 토큰과 발행자에게 직접 1달러를 청구할 자격, 지금 거래소에서 체결되는 가격은 각각 다른 기록으로 확인한다.",
         workedExample:
-          "Circle Mint 적격 고객은 약관 조건 아래 직접 redeem할 수 있지만 일반 holder는 적격 계정 등록이나 제3자 거래소가 필요합니다.",
+          "EEA 밖에서는 요건을 갖춘 Circle Mint 고객이 약관에 따라 직접 상환할 수 있다. 일반 보유자는 적격 계정을 등록하거나 제3자 거래소를 이용해야 할 수 있다.",
         boundary:
-          "Circle의 1:1 약속을 모든 holder의 무조건·즉시 direct redemption이나 거래소 1달러 체결로 확대하지 않습니다.",
+          "Circle이 1:1 상환을 약속해도 누구나 조건 없이 즉시 직접 상환하거나 거래소에서 1달러에 팔 수 있는 것은 아니다.",
         counterexample:
-          "Contract supply가 정상이어도 bank rail이 닫히거나 시장이 issuer risk를 크게 보면 secondary price는 1달러 아래로 움직일 수 있습니다.",
+          "계약의 공급량이 정상이어도 은행 지급망이 닫히거나 시장에서 발행자의 위험을 크게 보면 유통 가격은 1달러 아래로 내려갈 수 있다.",
       },
       {
         id: "usdc-admin-control-boundary",
         sectionId: "reserve-release",
         intuition:
-          "Minter·pauser·blacklister·proxy admin은 사고 대응 장치이면서 한쪽이 token 동작을 바꿀 수 있는 권한입니다.",
+          "발행과 일시 중지, 주소 차단과 대리 계약 관리 권한을 가진 주체는 사고에 대응할 수도 있고 토큰 동작을 일방적으로 바꿀 수도 있다.",
         workedExample:
-          "Mint는 approved minter·allowance·pause·blacklist 검사를 통과해야 하고 burn도 minter와 pause 경계 안에서만 실행됩니다.",
+          "계약은 발행을 승인받은 사람인지, 한도가 남았는지, 일시 중지 상태나 차단 목록에 걸리지 않는지 확인한다. 소각에도 발행 권한과 일시 중지 조건이 적용된다.",
         boundary:
-          "Compliance 기능을 무조건 안전하다고 보거나 중앙 권한이라는 이유만으로 reserve backing이 없다고 결론내리지 않습니다.",
+          "규제 준수 기능만으로 안전을 단정할 수 없다. 관리 권한이 집중돼 있어도 준비금이 있는지는 따로 확인해야 한다.",
       },
       {
         id: "usdc-reserve-income-distribution-model",
         sectionId: "reserve-release",
         intuition:
-          "Holder에게 지급하지 않는 reserve yield가 issuer 수익이 되지만 유통 파트너와 chain 비용도 크게 빠집니다.",
+          "보유자에게 주지 않는 준비금 운용 수익이 발행자의 수익이 된다. 여기서 제휴사 유통비와 체인 거래 비용도 상당액 나간다.",
         workedExample:
-          "2025년 2,746.642−1,663.651=1,082.991 million USD로 revenue less distribution costs를 재계산합니다.",
+          "2025년 수익에서 유통비 등을 뺀 금액은 백만 달러 단위로 2,746.642−1,663.651=1,082.991이다.",
         boundary:
-          "RLDC는 비GAAP 지표이며 operating expense·tax를 뺀 순이익이나 미래 수익 예측이 아닙니다.",
+          "RLDC는 영업비용과 세금까지 차감한 GAAP 순이익과 구분한다. 미래 수익을 예측하는 값으로 쓸 수도 없다.",
       },
       {
         id: "cctp-burn-attestation-mint-lifecycle",
         sectionId: "cctp-burn-mint",
         intuition:
-          "Bridge vault에 lock하는 대신 source native token을 없애고 destination에서 다시 만듭니다.",
+          "브리지 금고에 원본을 잠가 두는 방식과 달리 CCTP는 출발지의 공식 토큰을 소각하고 목적지에서 다시 발행한다.",
         workedExample:
-          "Ethereum supply 100에서 25 burn 뒤 supply 75·message pending 25가 되고, Base mint 뒤 Ethereum 75+Base 25가 됩니다.",
+          "이더리움 공급량 100에서 25를 소각하면 공급량 75와 미처리 메시지 수량 25가 남는다. 베이스에서 발행한 뒤에는 이더리움 75와 베이스 25로 나뉜다.",
         boundary:
-          "ΣS+X=100은 운영 추적식이며 source burn 뒤 attestation 대기 상태는 destination mint 완료가 아닙니다.",
+          "ΣS+X=100은 이동 중인 수량을 추적하는 식이다. 출발지에서 소각한 뒤 서명을 기다리는 동안 목적지 발행은 아직 끝나지 않았다.",
       },
       {
         id: "cctp-domain-message-replay-boundary",
         sectionId: "cctp-burn-mint",
         intuition:
-          "같은 영수증을 다른 지점이나 두 번 제출하지 못하게 message identity를 고정합니다.",
+          "같은 요청을 다른 목적지에서 처리하거나 두 번 처리하지 않도록 메시지 식별 정보를 고정한다.",
         workedExample:
-          "Attester signature, destination domain·caller, version과 unused nonce를 검사하고 1000/2000 finality threshold에 맞는 handler를 부릅니다.",
+          "서명과 목적지 도메인, 호출자와 버전, 미사용 nonce를 확인한다. 1000/2000 확정 기준에 맞춰 처리 함수를 부른다.",
         boundary:
-          "Valid attestation은 destination app 안전·reserve solvency를 보장하지 않습니다.",
+          "서명이 유효해도 목적지 앱의 안전이나 준비금의 지급 능력을 보장하지는 않는다.",
         counterexample:
-          "Recipient가 다른데 amount만 같다는 이유로 retry를 허용하면 잘못된 mint가 됩니다.",
+          "수량이 같아도 수령인이 다른 요청을 재시도로 처리하면 엉뚱한 사람에게 발행될 수 있다.",
       },
       {
         id: "usdc-release-gate",
         sectionId: "reserve-release",
         intuition:
-          "Issuer와 chain evidence가 같은 transaction story를 말하는지 확인합니다.",
+          "발행자의 기록과 체인의 기록이 같은 거래를 가리키는지 확인한다.",
         workedExample:
-          "100 mint·40 redeem·25 CCTP를 wrong recipient·delay·reorg와 함께 재생합니다.",
-        boundary: "Secondary market $1 가격만으로 release하지 않습니다.",
+          "100 발행과 40 상환, 25 CCTP 이동을 잘못된 수령인과 처리 지연, 체인 재구성 상황에 맞춰 다시 대조한다.",
+        boundary: "유통 시장 가격이 $1이라는 이유만으로 서비스를 열지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 무엇이 1달러인가",
-        relation: "Token·direct redemption 권리·시장가격을 먼저 분리합니다.",
+        relation: "토큰 보유와 직접 상환 권리, 시장 가격을 구분한다.",
         concepts: ["usdc-redemption-right-market-price-boundary"],
       },
       {
         label: "01 발행과 상환",
         relation:
-          "Fiat settlement·native supply·pending payout을 한 사건으로 연결합니다.",
+          "은행 정산과 공식 토큰 공급량, 지급 대기 내역을 거래 한 건으로 연결한다.",
         concepts: ["usdc-issuer-mint-redemption-ledger"],
       },
       {
         label: "02 두 chain 사이",
-        relation: "Burn message와 replay boundary를 검증합니다.",
+        relation: "소각 메시지와 중복 처리를 막는 기준을 확인한다.",
         concepts: [
           "cctp-burn-attestation-mint-lifecycle",
           "cctp-domain-message-replay-boundary",
@@ -159778,7 +159778,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 누가 통제하고 버는가",
         relation:
-          "Reserve snapshot·admin role·issuer economics를 함께 읽습니다.",
+          "같은 시점의 준비금과 관리 권한, 발행자의 수익 구조를 함께 읽는다.",
         concepts: [
           "usdc-reserve-circulation-snapshot",
           "usdc-admin-control-boundary",
@@ -159787,7 +159787,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 release",
-        relation: "Bank·chain·message·공시가 같은 이야기를 하는지 판정합니다.",
+        relation: "은행과 체인, 메시지와 공시가 서로 맞는지 판단한다.",
         concepts: ["usdc-release-gate"],
       },
     ],
@@ -159795,40 +159795,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "100달러 deposit→100 USDC mint의 owner와 receipts를 순서화하세요.",
+          "100달러를 입금하고 100 USDC를 발행할 때 각 단계를 누가 맡고 어떤 기록을 남기는지 순서대로 쓰라.",
         answerChecklist: [
-          "eligible customer",
-          "fiat settled",
-          "issuer ledger",
-          "chain/address",
-          "mint tx",
+          "자격을 갖춘 고객",
+          "달러 정산 완료",
+          "발행자 장부",
+          "체인과 주소",
+          "발행 거래",
         ],
         requiredConcepts: ["usdc-issuer-mint-redemption-ledger"],
         sectionId: "issuance-redemption",
       },
       {
         level: "basic",
-        question: "40 USDC redemption에서 burn과 bank payout을 구분하세요.",
+        question: "40 USDC를 상환할 때 소각과 은행 지급을 구분하라.",
         answerChecklist: [
-          "burn receipt",
-          "payout pending/completed",
-          "bank reference",
-          "not same state",
-        ],
-        requiredConcepts: ["usdc-issuer-mint-redemption-ledger"],
-        sectionId: "issuance-redemption",
-      },
-      {
-        level: "basic",
-        question:
-          "100달러 입금·100 mint·25 CCTP burn/mint·40 상환 burn/payout에서 I·ΣS·X·P를 단계별로 계산하세요.",
-        answerChecklist: [
-          "입금 I=100",
-          "mint ΣS=100",
-          "CCTP burn ΣS=75 X=25",
-          "destination mint ΣS=100 X=0",
-          "redeem burn ΣS=60 P=40",
-          "payout ΣS=60 P=0",
+          "소각 기록",
+          "지급 대기와 완료",
+          "은행 참조 번호",
+          "서로 다른 처리 상태",
         ],
         requiredConcepts: ["usdc-issuer-mint-redemption-ledger"],
         sectionId: "issuance-redemption",
@@ -159836,39 +159821,54 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Circle Mint 고객, 일반 wallet holder와 거래소 이용자의 1달러 경로를 구분하세요.",
+          "100달러 입금, 100 발행, 25 CCTP 소각과 발행, 40 상환을 위한 소각과 지급에서 I·ΣS·X·P를 단계별로 구하라.",
         answerChecklist: [
-          "Circle Mint eligibility",
-          "conditional direct redemption",
-          "third-party exchange",
-          "market price not guaranteed",
-          "EEA separate document",
+          "입금 뒤 I=100",
+          "발행 뒤 ΣS=100",
+          "CCTP 소각 뒤 ΣS=75 X=25",
+          "목적지 발행 뒤 ΣS=100 X=0",
+          "상환 소각 뒤 ΣS=60 P=40",
+          "지급 뒤 ΣS=60 P=0",
+        ],
+        requiredConcepts: ["usdc-issuer-mint-redemption-ledger"],
+        sectionId: "issuance-redemption",
+      },
+      {
+        level: "basic",
+        question:
+          "Circle Mint 고객과 일반 지갑 보유자, 거래소 이용자가 1달러에 접근하는 경로를 각각 설명하라.",
+        answerChecklist: [
+          "Circle Mint 자격",
+          "조건부 직접 상환",
+          "제3자 거래소",
+          "시장 가격 보장 없음",
+          "EEA 별도 문서",
         ],
         requiredConcepts: ["usdc-redemption-right-market-price-boundary"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "25 USDC CCTP 이동의 burn→attest→mint를 설명하세요.",
+        question: "25 USDC가 CCTP로 이동할 때 소각과 서명, 발행이 어떻게 이어지는지 설명하라.",
         answerChecklist: [
-          "source burn",
-          "message",
-          "attestation",
+          "출발지 소각",
+          "메시지",
+          "서명",
           "receiveMessage",
-          "destination mint",
+          "목적지 발행",
         ],
         requiredConcepts: ["cctp-burn-attestation-mint-lifecycle"],
         sectionId: "cctp-burn-mint",
       },
       {
         level: "basic",
-        question: "CCTP message identity에 필요한 fields를 나열하세요.",
+        question: "CCTP 메시지를 식별하는 데 필요한 항목을 나열하라.",
         answerChecklist: [
-          "domains",
+          "도메인",
           "nonce",
-          "recipient",
-          "amount",
-          "finality/version",
+          "수령인",
+          "수량",
+          "확정 수준과 버전",
         ],
         requiredConcepts: ["cctp-domain-message-replay-boundary"],
         sectionId: "cctp-burn-mint",
@@ -159876,13 +159876,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Source burn 뒤 attestation delay가 난 transfer state machine을 설계하세요.",
+          "출발지 소각 뒤 서명이 늦어질 때 전송 상태가 어떻게 바뀌는지 그려 보라.",
         answerChecklist: [
-          "burned/pending",
-          "message hash",
-          "retry",
-          "no remint source",
-          "operator evidence",
+          "소각 완료와 서명 대기",
+          "메시지 해시",
+          "재시도",
+          "출발지에서 재발행하지 않음",
+          "운영 기록",
         ],
         requiredConcepts: [
           "cctp-burn-attestation-mint-lifecycle",
@@ -159893,13 +159893,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Duplicate·wrong domain·wrong recipient CCTP negative suite를 작성하세요.",
+          "CCTP 메시지가 중복되거나 도메인 또는 수령인이 다를 때 처리가 거절되는지 확인할 항목을 정리하라.",
         answerChecklist: [
-          "same nonce replay",
-          "domain mismatch",
-          "recipient mismatch",
-          "signature/finality",
-          "no effect",
+          "같은 nonce 중복 처리 차단",
+          "도메인 불일치",
+          "수령인 불일치",
+          "서명과 확정 수준",
+          "상태 변화 없음",
         ],
         requiredConcepts: ["cctp-domain-message-replay-boundary"],
         sectionId: "cctp-burn-mint",
@@ -159907,13 +159907,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Reserve cutoff와 supply block mismatch를 조정하는 ledger를 설계하세요.",
+          "준비금 기준 시각과 공급량을 집계한 블록이 다를 때 대조할 장부를 설계하라.",
         answerChecklist: [
-          "cutoff",
-          "block/finality",
-          "pending mint/burn",
-          "valuation",
-          "unknown/reconcile",
+          "기준 시점",
+          "블록과 확정 수준",
+          "처리 중인 발행과 소각",
+          "평가액",
+          "불명확한 값은 대조한 뒤 판단",
         ],
         requiredConcepts: [
           "usdc-reserve-circulation-snapshot",
@@ -159924,18 +159924,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Mint·redeem·CCTP·reorg와 issuer 공시·권한·사업 지표를 포함한 USDC release matrix를 작성하세요.",
+          "USDC 연동을 시작하기 전에 발행과 상환, CCTP와 체인 재구성, 발행자의 공시와 권한, 사업 지표를 확인할 표를 만들라.",
         answerChecklist: [
-          "issuer version",
-          "contracts/domains",
-          "bank receipt",
-          "supply",
-          "message replay",
-          "reorg",
-          "assurance scope versus financial audit",
-          "admin-role and key risk",
-          "2,746.642−1,663.651=1,082.991 million RLDC, not net profit",
-          "rollback",
+          "발행자 버전",
+          "계약과 도메인",
+          "은행 기록",
+          "공급량",
+          "메시지 중복 처리 방지",
+          "체인 재구성",
+          "준비금 인증과 재무제표 감사 범위",
+          "관리 권한과 키 위험",
+          "백만 달러 기준 2,746.642−1,663.651=1,082.991은 RLDC이며 순이익과 구분",
+          "이전 버전 복귀",
         ],
         requiredConcepts: [
           "usdc-reserve-circulation-snapshot",
@@ -159951,90 +159951,90 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Circle · USDC Terms · 2026-10-15",
         href: "https://www.circle.com/legal/usdc-terms",
         problem:
-          "Token holder와 Circle에 직접 상환을 요구할 수 있는 고객을 구분해야 합니다.",
+          "토큰을 가진 사람과 Circle에 직접 상환을 청구할 수 있는 사람을 구분해야 한다.",
         contribution:
-          "EEA 밖 User Type A/B, Circle Mint 등록과 1:1 상환 조건을 정의합니다.",
+          "EEA 밖 약관이 Type A/B 구분과 Circle Mint 등록, 1:1 상환 조건을 밝힌다.",
         assumptions:
-          "2026-10-15 개정본이며 EEA holder는 MiCA white paper를 사용합니다.",
+          "2026-10-15 개정판이다. EEA 보유자에게는 MiCA 백서가 적용된다.",
         evidenceScope:
-          "Direct redemption·market-price·deposit-insurance 경계입니다.",
+          "직접 상환의 조건과 시장 가격, 예금보험의 적용 여부를 확인한다.",
         notClaim:
-          "특정 holder의 자격·즉시 지급이나 제3자 거래소 1달러 체결을 보장하지 않습니다.",
+          "개별 보유자의 자격이나 즉시 지급, 제3자 거래소의 1달러 체결을 보장하지 않는다.",
         sectionId: "paper-circle-terms",
       },
       {
         title: "Circle · MiCA USDC White Paper",
         href: "https://www.circle.com/legal/mica-usdc-whitepaper",
         problem:
-          "EEA의 issuer·reserve·redemption 문서를 비EEA 약관과 구분해야 합니다.",
+          "EEA의 발행 주체와 준비금, 상환 문서를 EEA 밖 약관과 구분해야 한다.",
         contribution:
-          "Circle SAS의 MiCA 발행과 EEA reserve·complaint 경계를 설명합니다.",
-        assumptions: "현재 white paper와 실제 holder 관할을 확인합니다.",
-        evidenceScope: "EEA regulatory issuer boundary입니다.",
-        notClaim: "전 세계 법률·세무 결론을 대신하지 않습니다.",
+          "MiCA에 따른 Circle SAS의 발행과 EEA 준비금, 이의 제기 절차를 설명한다.",
+        assumptions: "적용할 백서와 보유자에게 실제로 적용되는 관할을 확인한다.",
+        evidenceScope: "EEA 규제에 따른 발행 주체와 책임 범위를 확인한다.",
+        notClaim: "다른 나라에서의 법률 판단이나 세무 자문을 대신하지 않는다.",
         sectionId: "paper-circle-mica",
       },
       {
         title: "circlefin/stablecoin-evm · fc85788",
         href: "https://github.com/circlefin/stablecoin-evm/tree/fc85788bc7c23cefe3df1a757133048bfddadeaa",
         problem:
-          "Native supply의 mint·burn과 issuer admin 경계를 source로 확인해야 합니다.",
+          "공식 토큰의 발행과 소각, 관리 권한을 코드로 확인해야 한다.",
         contribution:
-          "FiatToken role·allowance·supply·balance transition을 구현합니다.",
-        assumptions: "Commit fc85788b의 EVM reference source를 고정합니다.",
+          "FiatToken에서 역할과 발행 한도, 공급량과 잔액을 갱신하는 규칙을 구현한다.",
+        assumptions: "커밋 fc85788b의 EVM 참조 구현을 기준으로 삼는다.",
         evidenceScope:
-          "Pinned mint·burn·pause·blacklist·upgrade surface입니다.",
+          "해당 버전의 발행과 소각, 일시 중지와 차단 목록, 계약 교체를 살핀다.",
         notClaim:
-          "모든 deployment bytecode·role operation의 안전을 보장하지 않습니다.",
+          "모든 배포의 실행 코드와 권한 운영이 안전하다고 보장할 수 없다.",
         sectionId: "paper-stablecoin-evm",
       },
       {
         title: "Circle · Transparency & Stability",
         href: "https://www.circle.com/transparency",
         problem:
-          "Circulating USDC와 issuer reserve disclosure를 확인해야 합니다.",
+          "유통 중인 USDC와 발행자가 공개한 준비금을 확인해야 한다.",
         contribution:
-          "Reserve 구성·weekly disclosure·monthly assurance surface를 제공합니다.",
-        assumptions: "Issuer page의 확인 시점과 assurance scope를 기록합니다.",
-        evidenceScope: "Circle의 reserve·redeemability disclosure입니다.",
-        notClaim: "Real-time proof·즉시 상환·market price를 보장하지 않습니다.",
+          "준비금의 구성과 주간 공시, 월간 인증의 내용을 제공한다.",
+        assumptions: "발행자 페이지를 확인한 시점과 회계법인의 인증 범위를 기록한다.",
+        evidenceScope: "Circle이 밝힌 준비금과 상환 가능성의 범위를 확인한다.",
+        notClaim: "실시간 증명이나 즉시 상환, 시장 가격을 보장하지 않는다.",
         sectionId: "paper-circle-transparency",
       },
       {
         title: "Circle Internet Group · 2025 Form 10-K",
         href: "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000062/crcl-20251231.htm",
         problem:
-          "Reserve yield·distribution cost·금리 민감도를 재무 공시로 확인해야 합니다.",
+          "준비금 수익률과 유통비, 금리 민감도를 재무 공시에서 확인해야 한다.",
         contribution:
-          "2025 reserve income·distribution and transaction costs·RLDC와 rate scenario를 제공합니다.",
+          "2025년 준비금 운용 수익과 유통·거래 비용, RLDC와 금리 시나리오를 제공한다.",
         assumptions:
-          "2025 실제치와 filing의 향후 12개월 가정 실험을 구분합니다.",
-        evidenceScope: "Issuer economics와 당시 risk disclosure입니다.",
-        notClaim: "미래 수익·circulation·금리·투자 성과를 예측하지 않습니다.",
+          "2025년 실적과 공시가 가정한 향후 12개월 결과를 구분한다.",
+        evidenceScope: "발행자의 수익 구조와 당시 공시한 위험을 확인한다.",
+        notClaim: "미래 수익과 유통량, 금리와 투자 성과를 예측하지 않는다.",
         sectionId: "paper-circle-10k",
       },
       {
         title: "Circle · CCTP V2 Technical Guide",
         href: "https://developers.circle.com/cctp/references/technical-guide",
-        problem: "Source burn과 destination mint를 중복 없이 연결해야 합니다.",
+        problem: "출발지의 소각과 목적지의 발행을 중복 없이 연결해야 한다.",
         contribution:
-          "Message·attestation·domain·contract lifecycle을 정의합니다.",
-        assumptions: "CCTP version·contracts·finality policy를 고정합니다.",
-        evidenceScope: "Native burn-and-mint protocol입니다.",
-        notClaim: "General bridge·app·reserve 안전을 보장하지 않습니다.",
+          "메시지와 서명, 도메인과 계약이 전송 과정에서 하는 일을 정의한다.",
+        assumptions: "CCTP 버전과 계약, 거래를 확정하는 정책을 기록한다.",
+        evidenceScope: "공식 토큰을 소각한 뒤 목적지에서 다시 발행하는 절차를 다룬다.",
+        notClaim: "일반 브리지나 앱, 준비금의 안전을 보장하지 않는다.",
         sectionId: "paper-circle-cctp",
       },
       {
         title: "circlefin/evm-cctp-contracts · a92a2b4",
         href: "https://github.com/circlefin/evm-cctp-contracts/tree/a92a2b4e7e6ef99bf0b05dca71780f5ec190e729",
         problem:
-          "CCTP 문서의 burn·validation·nonce·mint를 실제 EVM source로 확인해야 합니다.",
+          "CCTP 문서의 소각과 검증, nonce 처리와 발행을 EVM 코드로 확인해야 한다.",
         contribution:
-          "TokenMessengerV2와 MessageTransmitterV2의 executable state transition을 제공합니다.",
-        assumptions: "Commit a92a2b4e의 V2 source를 고정합니다.",
-        evidenceScope: "Pinned EVM CCTP burn-and-mint boundary입니다.",
+          "TokenMessengerV2와 MessageTransmitterV2에서 상태를 바꾸는 실행 규칙을 제공한다.",
+        assumptions: "커밋 a92a2b4e의 V2 구현을 기준으로 삼는다.",
+        evidenceScope: "해당 버전의 EVM용 CCTP 소각과 발행 과정을 확인한다.",
         notClaim:
-          "Non-EVM 구현·current deployment·attester 운영을 보장하지 않습니다.",
+          "EVM 이외의 구현이나 현재 배포, 서명자 운영까지 보장하지 않는다.",
         sectionId: "paper-cctp-contracts",
       },
     ],
@@ -160042,30 +160042,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/dai-maker": {
     entryLevel: true,
     entryNote:
-      "DAI는 달러를 맡기고 받는 영수증이 아니라 담보를 잠그고 만든 부채라는 한 문장 답에서 시작합니다. 150달러 담보·100 DAI 빚의 설명용 금고가 수수료 누적, 가격 하락, 청산과 PSM을 만나는 순서를 따라갑니다.",
+      "이 사례의 DAI는 달러 예치 영수증이 아니다. 담보를 잠그고 DAI를 꺼내면 금고에 빚이 남는다. 담보 150달러와 부채 100 DAI를 가정해 수수료 누적과 가격 하락이 청산으로 이어지는 과정과 PSM의 역할을 살펴본다.",
     coreIdea:
-      "DAI의 1달러 근처 가격은 담보 비율 하나가 보장하지 않습니다. Vat의 담보·normalized debt×rate 장부, 최신 oracle, 청산 경매와 PSM 교환 통로가 서로 다른 실패 조건과 완료 상태를 드러내며 함께 작동해야 합니다.",
+      "담보 비율 하나로 DAI 가격이 1달러 근처에 머문다고 보장하기 어렵다. Vat에 기록한 담보와 부채, 부채 기준값에 곱한 누적 계수, 오라클의 최신 가격과 청산 경매, PSM을 통한 교환이 어떻게 맞물리는지 보고 단계마다 무엇이 끝났고 어디서 멈출 수 있는지 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "dai-vault-collateral-debt-state",
-        role: "Vault collateral·normalized debt·rate·DAI balance를 구분합니다.",
+        role: "금고의 담보와 부채 기준값, 누적 계수와 DAI 잔액을 구분한다.",
       },
       {
         id: "dai-rate-accrual-accounting",
-        role: "Collateral type 공통 rate로 current debt를 복원합니다.",
+        role: "담보 종류별로 공통인 누적 계수를 적용해 현재 빚을 구한다.",
       },
       {
         id: "dai-oracle-liquidation-boundary",
-        role: "Oracle unsafe 판정과 auction·bad debt 결과를 분리합니다.",
+        role: "오라클 가격으로 청산 조건을 판단하는 단계와 경매 결과, 남은 빚을 구분한다.",
       },
       {
         id: "dai-peg-tool-risk-boundary",
-        role: "PSM swap rail과 collateral issuer·capacity risk를 연결합니다.",
+        role: "PSM에서 교환할 수 있는 양과 담보 자산 발행사의 위험을 살핀다.",
       },
       {
         id: "dai-release-gate",
-        role: "Parameter·module generation·migration fixture를 검사합니다.",
+        role: "설정과 모듈 버전, 새 버전으로 이전할 때의 시험 사례를 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -160073,67 +160073,67 @@ export const ARTICLE_LEARNING: Readonly<
         id: "dai-vault-collateral-debt-state",
         sectionId: "vault-debt-collateral",
         intuition:
-          "금고에 든 담보와 빚 원금표, 누적 이자 계기판을 따로 보관합니다.",
+          "금고에 맡긴 담보와 빚의 기준값, 수수료가 쌓인 계수를 따로 보관한다.",
         workedExample:
-          "Oracle value 150, art 100, rate 1이면 debt 100·ratio 150%입니다.",
+          "오라클 평가액 150, art 100, rate 1이면 부채는 100이고 담보 비율은 150%다.",
         boundary:
-          "Wallet DAI·Vat internal DAI·outstanding debt는 같은 balance가 아닙니다.",
+          "지갑에 든 DAI와 Vat 내부의 DAI, 갚아야 할 빚은 각기 다른 값이다.",
       },
       {
         id: "dai-rate-accrual-accounting",
         sectionId: "vault-debt-collateral",
         intuition:
-          "모든 Vault debt를 매초 쓰지 않고 ilk 공통 multiplier를 전진시킵니다.",
-        workedExample: "art 100, rate 1.05이면 current debt는 105입니다.",
+          "모든 금고의 빚을 매초 다시 쓰는 대신 같은 담보 종류(ilk)에 공통인 계수를 갱신한다.",
+        workedExample: "art가 100이고 rate가 1.05이면 현재 빚은 105다.",
         boundary:
-          "Rate·timestamp·fixed-point unit을 pin하지 않은 단순 APR 계산은 장부 근거가 아닙니다.",
+          "계수와 갱신 시각, 고정소수점 단위를 모르면 연이율(APR)만으로 장부에 기록된 빚을 재현할 수 없다.",
       },
       {
         id: "dai-oracle-liquidation-boundary",
         sectionId: "liquidation-peg-tools",
-        intuition: "위험 판정, 담보 판매, debt 해소는 다른 단계입니다.",
+        intuition: "청산 조건 확인과 담보 매각, 부채 정리는 서로 다른 단계다.",
         workedExample:
-          "Price drop으로 threshold 아래가 된 urn을 Dog/Clip path로 넘기고 auction receipt를 기다립니다.",
+          "가격 하락으로 금고(urn)가 청산선 아래에 놓이면 Dog와 Clip을 통해 경매를 시작하고 거래 기록을 기다린다.",
         boundary:
-          "Unsafe 판정이 auction fill·bad debt zero를 보장하지 않습니다.",
+          "청산 대상이라고 해서 반드시 낙찰되거나 남은 빚이 모두 사라지지는 않는다.",
         counterexample:
-          "Oracle가 stale이면 ratio가 높아 보여도 실제 market collateral은 부족할 수 있습니다.",
+          "오라클 가격이 오래되면 장부의 비율이 높아도 시장에서는 담보가 부족할 수 있다.",
       },
       {
         id: "dai-peg-tool-risk-boundary",
         sectionId: "liquidation-peg-tools",
         intuition:
-          "PSM은 승인 stablecoin과 DAI의 직접 교환 차선이지 전체 reserve 정의가 아닙니다.",
+          "PSM은 승인된 스테이블코인과 DAI를 직접 교환하는 경로다. 이 경로 하나로 전체 준비금의 구성을 설명할 수 없다.",
         workedExample:
-          "Gem inventory·fee·debt ceiling 안에서 DAI/gem swap을 수행합니다.",
-        boundary: "PSM collateral issuer risk·pause·capacity는 남습니다.",
+          "교환 자산(gem)의 재고와 수수료, 부채 한도에 따라 DAI를 교환한다.",
+        boundary: "PSM에서 교환하는 자산의 발행사에 따른 위험과 일시 중지, 교환 한도가 남는다.",
       },
       {
         id: "dai-release-gate",
         sectionId: "dai-release",
         intuition:
-          "현재 parameter와 module code를 같은 block manifest로 봉인합니다.",
+          "해당 블록의 설정과 모듈 코드를 같은 배포 명세에 기록한다.",
         workedExample:
-          "V=150/art=100/rate=1→1.05→oracle drop→auction delay→PSM pause를 재생합니다.",
+          "V=150, art=100일 때 rate를 1에서 1.05로 올린 뒤 오라클 가격 하락과 경매 지연, PSM 중지를 차례로 재현한다.",
         boundary:
-          "Historical Maker 명칭·parameter를 current Sky deployment에 자동 적용하지 않습니다.",
+          "메이커 시절의 이름과 설정을 현재 스카이 배포에 그대로 적용하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 무엇이 빚인가",
         relation:
-          "담보를 잠그고 DAI를 꺼내면 같은 금액의 부채가 남는다는 관계부터 잡습니다.",
+          "담보를 잠그고 DAI를 꺼내면 금고에 같은 금액의 빚이 생긴다.",
         concepts: ["dai-vault-collateral-debt-state"],
       },
       {
         label: "01 시간이 지나면",
-        relation: "Normalized debt와 누적 rate로 현재 빚을 복원합니다.",
+        relation: "부채 기준값에 누적 계수를 곱해 현재 빚을 구한다.",
         concepts: ["dai-rate-accrual-accounting"],
       },
       {
         label: "02 가격이 흔들리면",
-        relation: "청산 경매와 PSM이 서로 다른 위험을 처리하는 경계를 봅니다.",
+        relation: "청산 경매와 PSM이 각각 어떤 위험에 대응하는지 살핀다.",
         concepts: [
           "dai-oracle-liquidation-boundary",
           "dai-peg-tool-risk-boundary",
@@ -160141,7 +160141,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 어느 시점인가",
-        relation: "같은 block의 version·parameter·receipt로 판단을 재현합니다.",
+        relation: "같은 블록의 버전과 설정, 처리 기록으로 당시 판단을 재현한다.",
         concepts: ["dai-release-gate"],
       },
     ],
@@ -160149,36 +160149,36 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Collateral value 150, art 100, rate 1인 Vault의 debt·ratio를 계산하세요.",
+          "담보 가치가 150, art가 100, rate가 1인 금고의 빚과 담보 비율을 구하라.",
         answerChecklist: [
-          "debt 100",
-          "ratio 150%",
-          "oracle value",
-          "not universal threshold",
+          "부채 100",
+          "담보 비율 150%",
+          "오라클 평가액",
+          "모든 금고에 공통인 기준은 아님",
         ],
         requiredConcepts: ["dai-vault-collateral-debt-state"],
         sectionId: "vault-debt-collateral",
       },
       {
         level: "basic",
-        question: "같은 Vault에서 rate=1.05가 되면 debt·ratio를 계산하세요.",
+        question: "같은 금고에서 rate가 1.05로 오르면 빚과 담보 비율이 어떻게 달라지는지 계산하라.",
         answerChecklist: [
-          "debt 105",
-          "ratio about 142.86%",
-          "art unchanged",
-          "rate common",
+          "부채 105",
+          "담보 비율 약 142.86%",
+          "art는 그대로",
+          "같은 담보 종류에 공통인 rate",
         ],
         requiredConcepts: ["dai-rate-accrual-accounting"],
         sectionId: "vault-debt-collateral",
       },
       {
         level: "basic",
-        question: "Wallet DAI·Vat internal DAI·Vault debt를 구분하세요.",
+        question: "지갑의 DAI와 Vat 내부 DAI, 금고의 빚을 구분하라.",
         answerChecklist: [
-          "ERC20",
-          "internal balance",
-          "obligation",
-          "join/exit adapter",
+          "ERC20 토큰",
+          "내부 잔액",
+          "갚을 의무",
+          "입출금(join/exit) 어댑터",
         ],
         requiredConcepts: ["dai-vault-collateral-debt-state"],
         sectionId: "vault-debt-collateral",
@@ -160186,14 +160186,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Oracle unsafe 판정에서 auction 결과까지 단계를 순서화하세요.",
+          "오라클 가격으로 청산 조건을 확인할 때부터 경매 결과를 얻을 때까지의 순서를 적으라.",
         answerChecklist: [
-          "oracle",
-          "threshold",
-          "unsafe",
-          "Dog/Clip",
-          "sale",
-          "debt result",
+          "오라클",
+          "청산 기준",
+          "청산 조건 충족",
+          "Dog와 Clip",
+          "담보 매각",
+          "부채 정리 결과",
         ],
         requiredConcepts: ["dai-oracle-liquidation-boundary"],
         sectionId: "liquidation-peg-tools",
@@ -160201,25 +160201,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Stability fee와 savings incentive를 같은 이자로 보면 안 되는 이유를 설명하세요.",
+          "안정화 수수료와 저축을 유도하는 금리를 같은 이자로 볼 수 없는 이유를 설명하라.",
         answerChecklist: [
-          "debt accrual",
-          "holder incentive",
-          "different modules",
-          "governance parameters",
+          "부채 증가",
+          "저축 유인",
+          "서로 다른 모듈",
+          "운영 정책에 따른 설정",
         ],
         requiredConcepts: ["dai-rate-accrual-accounting"],
         sectionId: "liquidation-peg-tools",
       },
       {
         level: "basic",
-        question: "PSM의 swap rail·fee·capacity·issuer risk를 설명하세요.",
+        question: "PSM의 교환 절차와 수수료, 교환 한도와 발행사 위험을 설명하라.",
         answerChecklist: [
-          "approved gem",
-          "direct swap",
-          "fee",
-          "line/inventory",
-          "issuer risk",
+          "승인된 교환 자산(gem)",
+          "직접 교환",
+          "수수료",
+          "한도와 재고",
+          "발행사 위험",
         ],
         requiredConcepts: ["dai-peg-tool-risk-boundary"],
         sectionId: "liquidation-peg-tools",
@@ -160227,13 +160227,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Oracle stale·market crash 반례에서 false-safe ratio를 분석하세요.",
+          "시장 가격이 급락해도 오라클의 갱신이 늦어 비율이 안전해 보이는 사례를 분석하라.",
         answerChecklist: [
-          "oracle timestamp",
-          "market value",
-          "threshold",
-          "fail closed",
-          "recovery update",
+          "오라클 시각",
+          "시장 가치",
+          "청산 기준",
+          "확인되지 않으면 처리 보류",
+          "복구 뒤 가격 갱신",
         ],
         requiredConcepts: [
           "dai-oracle-liquidation-boundary",
@@ -160244,27 +160244,27 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Auction congestion과 bad debt를 분리한 liquidation receipt를 설계하세요.",
+          "경매가 밀린 상태와 매각 뒤에도 남은 빚을 구분할 청산 기록을 설계하라.",
         answerChecklist: [
-          "unsafe urn",
-          "kicked",
-          "price/lot",
-          "fill",
-          "debt covered",
-          "residual/bad debt",
+          "청산 대상 금고",
+          "경매 개시",
+          "가격과 매각 수량",
+          "낙찰",
+          "회수한 빚",
+          "남은 부채",
         ],
         requiredConcepts: ["dai-oracle-liquidation-boundary"],
         sectionId: "liquidation-peg-tools",
       },
       {
         level: "advanced",
-        question: "PSM collateral issuer freeze·pause 반례를 설계하세요.",
+        question: "PSM의 교환 자산을 발행사가 동결하거나 PSM이 멈추는 사례를 구성하라.",
         answerChecklist: [
-          "gem issuer",
-          "inventory",
-          "pause",
-          "line/fees",
-          "DAI not fully fiat-backed",
+          "교환 자산 발행사",
+          "재고",
+          "일시 중지",
+          "한도와 수수료",
+          "모든 DAI가 법정화폐로 뒷받침되지는 않음",
         ],
         requiredConcepts: ["dai-peg-tool-risk-boundary", "dai-release-gate"],
         sectionId: "dai-release",
@@ -160272,15 +160272,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "DSS module·parameter·Sky migration release matrix를 작성하세요.",
+          "DSS 모듈과 설정, 스카이 이전에 필요한 검증 항목을 표로 정리하라.",
         answerChecklist: [
-          "commit/deployment",
-          "block",
-          "Vat/Spot/Jug/Dog/Clip",
-          "oracle",
+          "커밋과 배포",
+          "블록",
+          "Vat·Spot·Jug·Dog·Clip",
+          "오라클",
           "PSM",
-          "negative fixtures",
-          "rollback",
+          "처리할 수 없는 사례",
+          "이전 버전 복귀",
         ],
         requiredConcepts: ["dai-release-gate"],
         sectionId: "dai-release",
@@ -160291,25 +160291,25 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Sky ecosystem · Multi-Collateral DAI core",
         href: "https://github.com/sky-ecosystem/dss/tree/fa4f6630afb0624d04a003e920b0d71a00331d98",
         problem:
-          "여러 collateral의 담보·부채·rate·liquidation을 modular core에서 관리해야 합니다.",
-        contribution: "Vat·Spot·Jug·Dog/Clipper·adapter source를 제공합니다.",
+          "여러 종류의 담보와 부채, 누적 계수와 청산을 각 모듈에서 일관되게 관리해야 한다.",
+        contribution: "Vat과 Spot, Jug, Dog와 Clipper, 어댑터가 하는 일을 코드로 보여 준다.",
         assumptions:
-          "Commit fa4f6630과 해당 deployment semantics를 고정합니다.",
-        evidenceScope: "Pinned DAI core module state·transition입니다.",
+          "커밋 fa4f6630과 해당 배포에서 적용하는 동작을 기준으로 삼는다.",
+        evidenceScope: "해당 버전의 DAI 핵심 모듈에 어떤 상태가 있고 어떻게 바뀌는지 확인한다.",
         notClaim:
-          "현재 parameter·governance·Sky product 전체를 고정하지 않습니다.",
+          "현재 설정과 의사결정, 스카이 제품 전체를 설명하지는 않는다.",
         sectionId: "paper-dai-dss",
       },
       {
         title: "Sky ecosystem · Lite PSM",
         href: "https://github.com/sky-ecosystem/dss-lite-psm/tree/dbf0022225f645f5697e5517d0cf00810471bccf",
         problem:
-          "Approved stablecoin과 DAI의 peg rail을 risk limit 아래 운영해야 합니다.",
-        contribution: "Lite PSM·Pocket·Mom·fees·capacity source를 제공합니다.",
-        assumptions: "Commit dbf00222와 configured gem·line·fees를 고정합니다.",
-        evidenceScope: "Pinned PSM swap·liquidity architecture입니다.",
+          "위험 한도 안에서 승인된 스테이블코인과 DAI를 교환할 수 있어야 한다.",
+        contribution: "Lite PSM과 Pocket, Mom의 역할과 수수료, 교환 한도를 코드로 보여 준다.",
+        assumptions: "커밋 dbf00222와 지정된 교환 자산(gem), 한도(line)와 수수료를 기준으로 삼는다.",
+        evidenceScope: "해당 버전의 PSM이 교환과 유동성을 관리하는 구조를 살핀다.",
         notClaim:
-          "Collateral 무위험·unlimited redemption·fee 0을 보장하지 않습니다.",
+          "담보에 위험이 없거나 무제한으로 상환할 수 있거나 수수료가 0이라고 보장하지 않는다.",
         sectionId: "paper-dai-psm",
       },
     ],
@@ -165553,26 +165553,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/curve-stable": {
     entryLevel: true,
     entryNote:
-      "공식 plain-token fixture의 1,000-token 교환을 balance→rate→xp→A·D→y→fee→min_dy→transfer 순서로 읽습니다.",
+      "공식 일반 토큰 테스트에서 1,000개를 교환해 보자. 잔액과 환산율로 xp를 구하고 A와 D로 y를 찾는다. 수수료를 빼고 min_dy 조건을 확인한 뒤 토큰을 보낸다.",
     coreIdea:
-      "StableSwap은 raw token 잔액을 rate로 정규화하고 현재 A에서 D를 구한 뒤, 입력을 반영한 x와 같은 D를 만족하는 y를 정수 반복으로 찾아 출력합니다. 균형 부근 slippage는 줄이지만 peg·parameter·token risk를 제거하지는 않습니다.",
+      "StableSwap은 토큰 잔액의 단위를 맞춘 뒤 현재 A로 D를 구한다. 입금을 반영한 x와 같은 D를 만족하는 y를 정수 계산으로 찾아 출력량을 정한다. 균형 근처의 가격 변화는 줄지만 목표 가격 이탈과 설정, 토큰의 위험은 남는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "curve-stableswap-amplification-invariant",
-        role: "D를 보존하며 새 y를 찾는 StableSwap 수학을 설명합니다.",
+        role: "StableSwap에서 D를 유지하는 새 y를 찾는 수식을 살펴본다.",
       },
       {
         id: "curve-normalized-balance-rate-artifact",
-        role: "Raw token balance와 invariant 입력 xp를 구분합니다.",
+        role: "토큰의 최소 단위로 적은 잔액과 불변량 계산에 쓰는 xp를 구별한다.",
       },
       {
         id: "curve-amplification-ramp-boundary",
-        role: "시간에 따라 변하는 A를 quote와 execution 상태에 묶습니다.",
+        role: "시간에 따라 달라지는 A를 견적 시점과 실행 시점의 상태에서 확인한다.",
       },
       {
         id: "curve-depeg-inventory-risk",
-        role: "낮은 slippage와 peg·LP inventory 손실을 분리합니다.",
+        role: "평소 교환 가격의 변화와 목표 가격 이탈로 LP의 보유 자산에서 생기는 손실을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -165580,54 +165580,54 @@ export const ARTICLE_LEARNING: Readonly<
         id: "curve-stableswap-amplification-invariant",
         sectionId: "solve-output",
         intuition:
-          "두 자산이 비슷할 때는 합 곡선처럼, 한쪽이 마르면 곱 곡선처럼 반응하도록 잇습니다.",
+          "두 잔액이 비슷할 때는 합이 일정한 곡선처럼, 한쪽 잔액이 바닥날 때는 곱이 일정한 곡선처럼 반응한다.",
         workedExample:
-          "1,500,000/1,500,000에서 1,000 token0을 넣으면 D=3,000,000을 유지하는 y를 8회 반복해 fee 전 약 999.999666 token1을 구합니다.",
-        boundary: "곡선이 peg·issuer solvency를 만들지는 않습니다.",
+          "1,500,000과 1,500,000에서 token0 1,000개를 넣는다. D=3,000,000을 유지하는 y를 8회 반복해 구하면 수수료 전 출력은 token1 약 999.999666개다.",
+        boundary: "곡선은 목표 가격 유지나 발행자의 지급 능력을 보장하지 않는다.",
       },
       {
         id: "curve-normalized-balance-rate-artifact",
         sectionId: "normalize-state",
         intuition:
-          "USDC 6 decimals와 DAI 18 decimals를 raw 숫자 그대로 더하면 의미가 없습니다.",
+          "USDC는 소수 6자리, DAI는 18자리를 쓴다. 최소 단위로 적은 숫자를 그대로 더하면 단위가 맞지 않는다.",
         workedExample:
-          "Token decimals와 rate를 공통 1e18 precision으로 바꾼 xpᵢ만 D 계산에 넣습니다.",
+          "소수 자릿수와 환산율을 반영해 배율을 1e18로 맞춘 xpᵢ만 D 계산에 넣는다.",
         boundary:
-          "Stale rate·oracle manipulation을 normalization 자체가 해결하지는 않습니다.",
+          "단위를 맞춰도 오래된 환산율이나 오라클 값의 왜곡을 바로잡을 수는 없다.",
       },
       {
         id: "curve-amplification-ramp-boundary",
         sectionId: "amplification-risk",
-        intuition: "A는 pool curve의 기울기를 바꾸는 시간표가 있는 설정입니다.",
+        intuition: "A는 풀의 교환 곡선 기울기를 바꾸는 설정이다. 정해진 시간에 걸쳐 바뀔 수 있다.",
         workedExample:
-          "Ramp 중간 block quote는 그 timestamp의 interpolated A를 기록합니다.",
-        boundary: "A가 높을수록 항상 안전하거나 수익이 높다는 뜻이 아닙니다.",
+          "조정 기간의 블록에서 견적을 낼 때는 해당 시각을 기준으로 보간한 A를 기록한다.",
+        boundary: "A가 클수록 언제나 더 안전하거나 수익이 높아지는 것은 아니다.",
       },
       {
         id: "curve-depeg-inventory-risk",
         sectionId: "amplification-risk",
         intuition:
-          "싼 자산이 pool에 들어오고 비싼 자산이 빠져 LP inventory가 약한 쪽으로 기웁니다.",
+          "싼 자산이 풀에 들어오고 비싼 자산이 나가면 LP가 보유한 자산이 값이 떨어진 쪽으로 쏠린다.",
         workedExample:
-          "X가 외부에서 0.8달러인데 pool이 1 근처면 X를 넣고 Y를 빼는 거래가 유리합니다.",
+          "X의 외부 가격이 0.8달러이고 풀의 교환 비율이 1 근처라면 가격 차이 때문에 X가 들어오고 Y가 빠져나갈 수 있다.",
         boundary:
-          "Virtual price 한 값은 issuer·redemption risk를 보여주지 않습니다.",
+          "가상 가격 한 값으로 발행자의 지급 능력과 상환 위험을 알 수는 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 normalize",
-        relation: "Raw balance와 rate에서 xp 생성",
+        relation: "원래 잔액과 환산율로 xp를 만든다.",
         concepts: ["curve-normalized-balance-rate-artifact"],
       },
       {
         label: "01 solve",
-        relation: "현재 A에서 D와 새 y 계산",
+        relation: "현재 A로 D를 구하고 새 y를 찾는다.",
         concepts: ["curve-stableswap-amplification-invariant"],
       },
       {
         label: "02 settle",
-        relation: "Fee·min_dy 뒤 실제 출력",
+        relation: "수수료를 빼고 min_dy를 확인한 뒤 실제로 지급한다.",
         concepts: [
           "curve-stableswap-amplification-invariant",
           "curve-normalized-balance-rate-artifact",
@@ -165635,7 +165635,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 boundary",
-        relation: "A ramp와 depeg 위험 분리",
+        relation: "A의 조정 일정과 목표 가격 이탈에 따른 위험을 구분한다.",
         concepts: [
           "curve-amplification-ramp-boundary",
           "curve-depeg-inventory-risk",
@@ -165646,26 +165646,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "공식 fixture에서 balance·A·fee·입력량을 나열하고 어느 값이 보편 정의가 아닌지 설명하세요.",
+          "공식 테스트에서 잔액과 A, 수수료율, 입력량을 적어 보자. 이 값들을 보편적인 규칙으로 볼 수 있을까?",
         answerChecklist: [
           "1.5M/1.5M",
           "A 2000",
-          "fee 0.01%",
+          "수수료율 0.01%",
           "dx 1000",
-          "fixture-specific",
+          "해당 시험 조건으로 한정",
         ],
         requiredConcepts: ["curve-stableswap-amplification-invariant"],
         sectionId: "official-fixture",
       },
       {
         level: "basic",
-        question: "StableSwap invariant의 xpᵢ, n, A, D를 설명하세요.",
+        question: "StableSwap의 불변량 식에 나오는 xpᵢ와 n, A, D가 각각 무엇을 뜻하는지 설명해 보자.",
         answerChecklist: [
-          "normalized balance",
-          "coin count",
-          "amplification",
-          "invariant D",
-          "same D during swap",
+          "공통 단위 잔액",
+          "자산 수",
+          "증폭 계수",
+          "불변량 D",
+          "교환 중 같은 D 유지",
         ],
         requiredConcepts: [
           "curve-stableswap-amplification-invariant",
@@ -165676,13 +165676,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "6-decimal token과 18-decimal token raw balances를 바로 더하면 안 되는 이유를 설명하세요.",
+          "소수 자릿수가 6과 18인 두 토큰의 최소 단위 잔액을 바로 더하면 왜 안 될까?",
         answerChecklist: [
-          "unit mismatch",
-          "decimals",
-          "rate artifact",
-          "common precision",
-          "stale boundary",
+          "단위 불일치",
+          "소수 자릿수",
+          "환산율 정보",
+          "공통 배율",
+          "오래된 값의 한계",
         ],
         requiredConcepts: ["curve-normalized-balance-rate-artifact"],
         sectionId: "normalize-state",
@@ -165690,13 +165690,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A를 높일 때 balanced-region slippage와 depeg inventory risk가 어떻게 달라지는지 설명하세요.",
+          "A가 커지면 균형점 근처의 가격 변화와 목표 가격 이탈 시 보유 자산의 쏠림 위험이 어떻게 달라질까?",
         answerChecklist: [
-          "flatter near balance",
-          "not a peg",
-          "weak asset inflow",
-          "strong asset outflow",
-          "LP concentration",
+          "균형 근처에서 평평해짐",
+          "목표 가격 보장은 별도",
+          "약한 자산 유입",
+          "강한 자산 유출",
+          "LP 보유량 쏠림",
         ],
         requiredConcepts: [
           "curve-amplification-ramp-boundary",
@@ -165707,13 +165707,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Quote와 execution이 달라질 수 있는 StableSwap 상태를 나열하세요.",
+          "StableSwap의 견적과 실행 결과가 달라질 수 있는 상태값을 나열해 보자.",
         answerChecklist: [
-          "token/index",
-          "decimals/rate",
-          "A/time",
-          "balances",
-          "fee/min_dy",
+          "토큰과 번호",
+          "소수 자릿수와 환산율",
+          "A와 시각",
+          "잔액",
+          "수수료와 min_dy",
         ],
         requiredConcepts: [
           "curve-normalized-balance-rate-artifact",
@@ -165724,13 +165724,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "낮은 slippage가 peg 또는 issuer solvency의 증거가 아닌 이유를 설명하세요.",
+          "교환 가격이 적게 변한다는 사실만으로 목표 가격 유지나 발행자의 지급 능력을 판단할 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "curve property",
-          "external fair value",
-          "redemption",
-          "issuer/bridge failure",
-          "inventory loss",
+          "곡선의 성질",
+          "외부에서 평가한 적정 가치",
+          "상환 조건",
+          "발행자나 브리지의 실패",
+          "보유 자산의 손실",
         ],
         requiredConcepts: ["curve-depeg-inventory-risk"],
         sectionId: "amplification-risk",
@@ -165738,14 +165738,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "D·y 정수 반복과 1 wei 반올림이 출력에 미치는 경로를 추적하세요.",
+          "D와 y를 구하는 정수 계산과 1 wei 조정이 출력량에 어떻게 반영되는지 추적해 보자.",
         answerChecklist: [
-          "D iteration",
-          "same D",
-          "y iteration",
-          "bounded 255",
-          "minus one wei",
-          "fee after y",
+          "D 반복 계산",
+          "같은 D 유지",
+          "y 반복 계산",
+          "최대 255회",
+          "1 wei 빼기",
+          "y를 구한 뒤 수수료 적용",
         ],
         requiredConcepts: ["curve-stableswap-amplification-invariant"],
         sectionId: "solve-output",
@@ -165753,13 +165753,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "A ramp 중 offchain quote와 onchain execution이 달라지는 반례를 설계하세요.",
+          "A를 조정하는 동안 체인 밖에서 본 견적과 체인에서 실행한 결과가 달라지는 예를 들어 보자.",
         answerChecklist: [
-          "start/target/time",
-          "quote timestamp",
-          "execution timestamp",
-          "changed A",
-          "min_dy revert",
+          "시작값과 목표값, 조정 시간",
+          "견적 시각",
+          "실행 시각",
+          "바뀐 A",
+          "min_dy 조건에 따른 취소",
         ],
         requiredConcepts: [
           "curve-amplification-ramp-boundary",
@@ -165770,13 +165770,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Fee-on-transfer 또는 stale-rate token이 xp와 출력에 미치는 경로를 분석하세요.",
+          "전송 수수료가 있거나 환산율이 오래된 토큰이 xp와 출력량에 어떻게 영향을 미치는지 설명해 보자.",
         answerChecklist: [
-          "requested vs received",
-          "rate timestamp",
-          "xp change",
-          "D/y change",
-          "min_dy/revert",
+          "요청량과 실제 입금량",
+          "환산율의 시각",
+          "xp 변화",
+          "D와 y 변화",
+          "min_dy 검사와 취소",
         ],
         requiredConcepts: [
           "curve-normalized-balance-rate-artifact",
@@ -165787,13 +165787,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "min_dy가 계산 출력보다 1 wei 큰 경우 어떤 상태와 전송이 남는지 설명하세요.",
+          "min_dy가 계산한 출력보다 1 wei 클 때 어떤 상태와 전송 기록이 남을까?",
         answerChecklist: [
-          "dy calculated",
-          "assert before transfer-out",
-          "transaction revert",
-          "input transfer restored",
-          "no partial event/state",
+          "dy 계산",
+          "출력 전송 전 검사",
+          "거래 취소",
+          "입금 복원",
+          "부분 이벤트나 상태가 남지 않음",
         ],
         requiredConcepts: [
           "curve-stableswap-amplification-invariant",
@@ -165806,33 +165806,33 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Curve StableSwap whitepaper",
         href: "https://curve.fi/files/stableswap-paper.pdf",
-        problem: "Pegged assets의 constant-product slippage를 줄여야 합니다.",
-        contribution: "Amplification invariant와 반복 계산을 제안합니다.",
-        assumptions: "공통 단위 balances와 가까운 목표 상대가격을 가정합니다.",
-        evidenceScope: "Invariant·A·slippage 설계에 한정합니다.",
-        notClaim: "Peg·solvency·LP 무손실을 보장하지 않습니다.",
+        problem: "목표 가격이 비슷한 자산을 곱이 일정한 곡선에서 교환할 때 생기는 가격 변화를 줄여야 한다.",
+        contribution: "증폭 계수를 넣은 불변량과 반복 계산 방법을 제시한다.",
+        assumptions: "공통 단위로 바꾼 잔액과 서로 비슷한 목표 상대가격을 가정한다.",
+        evidenceScope: "불변량과 A가 균형점 근처의 가격 변화에 영향을 주는 설계까지 다룬다.",
+        notClaim: "목표 가격 유지와 지급 능력, LP의 무손실을 보장하지 않는다.",
         sectionId: "paper-curve-stableswap",
       },
       {
         title: "Curve StableSwap-NG · commit 2abe778f",
         href: "https://github.com/curvefi/stableswap-ng/tree/2abe778f40206a6c0fd108a0a53ad3266cbedeee",
-        problem: "Invariant·rate·fee를 executable pool로 구현해야 합니다.",
-        contribution: "Pinned Vyper pool/factory source를 제공합니다.",
-        assumptions: "Commit·compiler·deployment config를 고정합니다.",
-        evidenceScope: "해당 source snapshot의 구현 경계입니다.",
-        notClaim: "모든 pool·token·parameter 안전을 보장하지 않습니다.",
+        problem: "불변량과 환산율, 수수료 계산을 풀의 실제 계약 코드로 구현해야 한다.",
+        contribution: "버전을 고정한 Vyper 풀과 풀 생성 계약의 소스를 제공한다.",
+        assumptions: "커밋과 컴파일러, 배포 설정을 고정한 조건에서 확인한다.",
+        evidenceScope: "해당 소스 버전이 구현한 동작에 한정해 해석한다.",
+        notClaim: "모든 풀과 토큰, 설정이 안전하다고 보장하지는 않는다.",
         sectionId: "paper-curve-stableswap-ng",
       },
       {
         title: "StableSwap-NG · test_min_dy · commit 2abe778f",
         href: "https://github.com/curvefi/stableswap-ng/blob/2abe778f40206a6c0fd108a0a53ad3266cbedeee/tests/pools/exchange/test_exchange.py",
-        problem: "View quote와 실제 수령량의 실행 의미가 같아야 합니다.",
+        problem: "견적과 실제 수신량을 같은 기준에서 비교하는 문제를 다룬다.",
         contribution:
-          "1,000-token 교환의 get_dy와 balance 증가량을 token profile별로 대조합니다.",
-        assumptions: "공식 fixture와 Titanoboa semantics를 사용합니다.",
-        evidenceScope: "Pinned exchange test의 기대 동작입니다.",
+          "1,000개 교환 시 get_dy의 견적과 잔액 증가분을 토큰 유형별로 비교한다.",
+        assumptions: "공식 테스트의 입력과 Titanoboa의 실행 방식을 기준으로 삼는다.",
+        evidenceScope: "버전을 고정한 교환 테스트에서 기대하는 동작을 확인한다.",
         notClaim:
-          "Quote 이후 상태 고정이나 모든 token의 1 wei 일치를 보장하지 않습니다.",
+          "견적 이후에도 상태가 같거나 모든 토큰의 차이가 1 wei 이내라고 보장하지 않는다.",
         sectionId: "paper-curve-exchange-test",
       },
     ],
@@ -165840,139 +165840,139 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/rwa-composition": {
     entryLevel: true,
     entryNote:
-      "같은 작은 사례를 10단계에서 추적합니다. 공식 문서는 2026-10-04 확인했고 가정 수치·개발 명세·실제 배포를 구분합니다.",
+      "가상의 펀드 지분을 10단계에 걸쳐 추적한다. 원고가 공식 문서를 확인한 날은 2026-10-04다. 설명을 위해 가정한 수치와 개발 명세, 실제로 배포한 계약을 구분한다.",
     coreIdea:
-      "기관 토큰의 가치는 발행된 권리, 같은 시각의 자산과 부채, 이전 자격, 실제 매매·상환 경로를 함께 읽어야 설명됩니다.",
+      "기관이 발행한 토큰의 가치를 알려면 어떤 권리를 나타내는지, 같은 시각의 자산과 부채는 얼마인지, 누구에게 이전할 수 있고 어떻게 팔거나 상환받는지 살펴야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rwa-legal-claim-asset-linkage",
-        role: "토큰 잔액과 법적 지급 청구권을 함께 읽어야 합니다.",
+        role: "토큰 잔액과 법적으로 지급을 청구할 권리를 함께 확인한다.",
       },
       {
         id: "rwa-issuer-custodian-servicer-map",
-        role: "운용·보관·등록·매매 주체가 서로 다릅니다.",
+        role: "자산을 운용하고 보관하는 곳과 지분을 등록하고 거래하는 곳은 서로 다르다.",
       },
       {
         id: "rwa-valuation-cashflow-cutoff",
-        role: "자산과 발행 수를 같은 시각에 맞춰야 개당 가치를 구합니다.",
+        role: "자산과 발행 지분 수의 기준 시각을 맞춰야 개당 가치를 구할 수 있다.",
       },
       {
         id: "rwa-transfer-eligibility-enforcement",
-        role: "받을 주소와 계약의 자격이 이전 가능성을 제한합니다.",
+        role: "주소와 계약이 지분을 받을 자격을 갖춰야 이전할 수 있다.",
       },
       {
         id: "rwa-onchain-composability-risk",
-        role: "지분 교환과 은행 현금 회수는 별도 사건입니다.",
+        role: "지분을 다른 토큰과 바꾸고 은행에서 현금을 받기까지는 별도 절차가 있다.",
       },
       {
         id: "rwa-composition-release-gate",
-        role: "정상 거래와 거절·정지·지연을 같은 장부로 확인합니다.",
+        role: "정상 거래와 거절, 정지와 지연을 같은 장부에서 대조한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "rwa-legal-claim-asset-linkage",
         sectionId: "overview",
-        intuition: "토큰 잔액과 법적 지급 청구권을 함께 읽어야 합니다.",
+        intuition: "토큰 잔액과 법적으로 지급을 청구할 권리를 함께 확인한다.",
         workedExample:
-          "BUIDL의 지분10개 권리는 발행 문서와 등록부로 확인합니다.",
+          "BUIDL 지분 10개를 가졌다고 가정하고 발행 문서와 등록부에서 권리를 확인한다.",
         boundary:
-          "기초 국채의 직접 소유권이나 원금 보장으로 확대하지 않습니다.",
+          "펀드 지분을 갖는다고 해서 기초자산인 국채를 직접 소유하거나 원금을 보장받지는 않는다.",
       },
       {
         id: "rwa-issuer-custodian-servicer-map",
         sectionId: "source",
-        intuition: "운용·보관·등록·매매 주체가 서로 다릅니다.",
+        intuition: "자산을 운용하고 보관하는 곳과 지분을 등록하고 거래하는 곳은 서로 다르다.",
         workedExample:
-          "BlackRock 운용·BNY 수탁/관리·Securitize 명의개서를 지분 이동과 연결합니다.",
+          "BlackRock의 운용과 BNY의 수탁·관리, Securitize의 명의개서를 지분 이전 과정에 맞춰 본다.",
         boundary:
-          "2024 출시 발표의 역할이며 현재 조건과 지분 종류를 다시 확인합니다.",
+          "2024년 출시 발표에 나온 역할이다. 현재 조건과 지분 종류는 따로 확인해야 한다.",
       },
       {
         id: "rwa-valuation-cashflow-cutoff",
         sectionId: "claim-asset-map",
-        intuition: "자산과 발행 수를 같은 시각에 맞춰야 개당 가치를 구합니다.",
-        workedExample: "(105−3)/100=1.02,20%haircut 뒤81.60입니다.",
-        boundary: "가상 펀드의1.02를 BUIDL의1달러 목표에 복사하지 않습니다.",
+        intuition: "자산과 발행 지분 수의 기준 시각을 맞춰야 개당 가치를 구할 수 있다.",
+        workedExample: "가상 펀드의 개당 가치는 (105−3)/100=1.02다. 전체 지분에 20% 할인을 적용한 담보 평가액은 81.60이다.",
+        boundary: "가상 펀드의 개당 평가액 1.02를 BUIDL의 1달러 목표에 그대로 적용하지 않는다.",
       },
       {
         id: "rwa-transfer-eligibility-enforcement",
         sectionId: "token-cashflow-control",
-        intuition: "받을 주소와 계약의 자격이 이전 가능성을 제한합니다.",
+        intuition: "주소와 계약이 지분을 받을 자격을 갖춰야 이전할 수 있다.",
         workedExample:
-          "A의10개를 B가10.15에 매수해도 허용된 상대방과 주소여야 합니다.",
-        boundary: "ERC20 호환성과 모든 투자자에 대한 상품 접근은 별개입니다.",
+          "B가 A의 지분 10개를 10.15에 사기로 해도 상대방과 주소가 모두 조건을 갖춰야 한다.",
+        boundary: "ERC20과 호환돼도 모든 투자자가 해당 상품에 접근할 수 있다고 볼 수 없다.",
       },
       {
         id: "rwa-onchain-composability-risk",
         sectionId: "permissioned-market-stack",
-        intuition: "지분 교환과 은행 현금 회수는 별도 사건입니다.",
-        workedExample: "지분10개→USDC10.15 뒤 USDC 상환·은행 송금이 남습니다.",
+        intuition: "지분을 다른 토큰과 바꾸고 은행에서 현금을 받기까지는 별도 절차가 있다.",
+        workedExample: "지분 10개를 10.15 USDC로 바꾼 뒤에도 USDC 상환과 은행 송금이 남는다.",
         boundary:
-          "원자성은 기초 자산의 건전성과 은행 지급 시각을 보장하지 않습니다.",
+          "원자적으로 교환해도 기초자산의 건전성과 은행 지급 시각까지 보장되지는 않는다.",
       },
       {
         id: "rwa-composition-release-gate",
         sectionId: "rwa-release",
-        intuition: "정상 거래와 거절·정지·지연을 같은 장부로 확인합니다.",
+        intuition: "정상 거래와 거절, 정지와 지연을 같은 장부에서 대조한다.",
         workedExample:
-          "102의 평가와100의 등록을 맞춘 뒤10.15의 실제 수령까지 추적합니다.",
-        boundary: "국가·상품별 법적 권리와 발행 문서가 다릅니다.",
+          "순자산 102와 등록한 지분 100개를 대조한 뒤 실제로 10.15를 받았는지 확인한다.",
+        boundary: "청구할 수 있는 법적 권리와 발행 문서가 국가와 상품에 따라 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "RWA legal claim · asset linkage",
-        relation: "BUIDL의 지분10개 권리는 발행 문서와 등록부로 확인합니다.",
+        relation: "BUIDL 지분 10개를 가졌다고 가정하고 발행 문서와 등록부에서 권리를 확인한다.",
         concepts: ["rwa-legal-claim-asset-linkage"],
       },
       {
         label: "RWA issuer · custodian · servicer map",
         relation:
-          "BlackRock 운용·BNY 수탁/관리·Securitize 명의개서를 지분 이동과 연결합니다.",
+          "BlackRock의 운용과 BNY의 수탁·관리, Securitize의 명의개서를 지분 이전 과정에 맞춰 본다.",
         concepts: ["rwa-issuer-custodian-servicer-map"],
       },
       {
         label: "RWA valuation · cash-flow cutoff",
-        relation: "(105−3)/100=1.02,20%haircut 뒤81.60입니다.",
+        relation: "가상 펀드의 개당 가치는 (105−3)/100=1.02다. 전체 지분에 20% 할인을 적용한 담보 평가액은 81.60이다.",
         concepts: ["rwa-valuation-cashflow-cutoff"],
       },
       {
         label: "RWA transfer-eligibility enforcement",
         relation:
-          "A의10개를 B가10.15에 매수해도 허용된 상대방과 주소여야 합니다.",
+          "B가 A의 지분 10개를 10.15에 사기로 해도 상대방과 주소가 모두 조건을 갖춰야 한다.",
         concepts: ["rwa-transfer-eligibility-enforcement"],
       },
       {
         label: "RWA onchain composability risk",
-        relation: "지분10개→USDC10.15 뒤 USDC 상환·은행 송금이 남습니다.",
+        relation: "지분 10개를 10.15 USDC로 바꾼 뒤에도 USDC 상환과 은행 송금이 남는다.",
         concepts: ["rwa-onchain-composability-risk"],
       },
       {
         label: "RWA composition release gate",
         relation:
-          "102의 평가와100의 등록을 맞춘 뒤10.15의 실제 수령까지 추적합니다.",
+          "순자산 102와 등록한 지분 100개를 대조한 뒤 실제로 10.15를 받았는지 확인한다.",
         concepts: ["rwa-composition-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "자산 105·부채 3·발행 100개의 지분당 NAV는 얼마인가요?",
+        question: "자산 105, 부채 3, 발행 지분 100개일 때 지분당 NAV는 얼마일까?",
         answerChecklist: [
-          "자산 105 − 부채·비용 3 = 순자산 102달러입니다.",
-          "102달러 ÷ 100개 = 지분당 NAV 1.02달러이며 같은 평가 시각을 사용해야 합니다.",
+          "자산 105에서 부채와 비용 3을 빼면 순자산은 102달러다.",
+          "같은 시각의 값으로 계산하면 102달러 ÷ 100개 = 지분당 NAV 1.02달러다.",
         ],
         sectionId: "case",
         requiredConcepts: ["rwa-valuation-cashflow-cutoff"],
       },
       {
         level: "basic",
-        question: "100개에 20% haircut을 적용한 담보 평가액은 얼마인가요?",
+        question: "지분 100개에 20% 할인을 적용하면 담보 평가액은 얼마일까?",
         answerChecklist: [
-          "100개 × 1.02달러 × (1−0.20) = 담보 평가액 81.60달러입니다.",
-          "추가 담보비율·집중도 등은 생략했으므로 이 계산만으로 실제 대출 한도를 확정할 수 없습니다.",
+          "100개 × 1.02달러 × (1−0.20) = 담보 평가액 81.60달러다.",
+          "추가 담보 비율이나 집중도 조건 등을 생략했으므로 이 값만으로 실제 대출 한도를 정할 수 없다.",
         ],
         sectionId: "case",
         requiredConcepts: [
@@ -165982,20 +165982,20 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "10개의 평가액 10.20과 매매 대금 10.15의 차이는 얼마인가요?",
+        question: "지분 10개의 평가액 10.20과 매매 대금 10.15의 차이는 얼마일까?",
         answerChecklist: [
-          "10.20 − 10.15 = 0.05달러이며 매매 대금이 장부 평가보다 낮습니다.",
-          "장부의 평가 기준 시각과 거래 상대방의 실제 견적은 다른 조건을 반영할 수 있습니다.",
+          "10.20 − 10.15 = 0.05달러다. 매매 대금이 장부 평가액보다 낮다.",
+          "장부를 평가한 시점과 상대방이 실제로 견적을 낸 시점의 거래 조건은 다를 수 있다.",
         ],
         sectionId: "token-cashflow-control",
         requiredConcepts: ["rwa-valuation-cashflow-cutoff"],
       },
       {
         level: "basic",
-        question: "BUIDL 출시 문서의 운용·수탁·명의개서 주체는 누구인가요?",
+        question: "BUIDL 출시 발표에서 운용과 수탁, 명의개서를 맡은 기관은 각각 어디일까?",
         answerChecklist: [
-          "출시 발표에서 BlackRock Financial Management는 운용을 맡습니다.",
-          "BNY Mellon은 수탁·관리, Securitize는 토큰화와 명의개서를 맡으며 실제 권리는 펀드 발행 문서로 확인합니다.",
+          "출시 발표에 따르면 BlackRock Financial Management가 운용을 맡았다.",
+          "BNY Mellon은 수탁과 관리, Securitize는 토큰화와 명의개서를 맡았다. 실제 권리는 펀드 발행 문서에서 확인한다.",
         ],
         sectionId: "source",
         requiredConcepts: ["rwa-issuer-custodian-servicer-map"],
@@ -166003,10 +166003,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "BUIDL의 1달러 목표 가치에 가정 사례의 NAV1.02를 복사할 수 있나요?",
+          "BUIDL이 1달러를 목표로 한다면 가상의 NAV 1.02를 여기에 적용할 수 있을까?",
         answerChecklist: [
-          "가상 펀드의 자산·부채·공급량에서 구한 1.02와 BUIDL의 1달러 목표는 서로 다른 조건입니다.",
-          "안정적 가치 목표, 일별 수익과 월별 토큰 분배, 원금 보장은 각각 구별해야 합니다.",
+          "가상 펀드의 자산과 부채, 발행 수로 구한 1.02와 BUIDL의 1달러 목표는 서로 다른 사례의 값이다.",
+          "안정적인 가치를 유지하려는 목표와 매일 쌓인 수익을 매달 토큰으로 분배하는 방식, 원금 보장을 구별한다.",
         ],
         sectionId: "source",
         requiredConcepts: [
@@ -166016,10 +166016,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "USDC 수령과 은행 달러 수령을 구별하세요.",
+        question: "USDC를 받은 시점과 은행 계좌에서 달러를 받은 시점을 구분하라.",
         answerChecklist: [
-          "지분을 넘기고 USDC를 받는 거래는 지분→USDC 교환입니다.",
-          "USDC의 상환 신청·소각·은행 송금은 별도 경로이므로 USDC 잔액만으로 은행 달러 수령을 확인할 수 없습니다.",
+          "지분을 넘기고 USDC를 받으면 두 토큰의 교환이 끝난다.",
+          "USDC를 상환하려면 신청과 소각, 은행 송금이 필요하다. USDC 잔액만으로 은행 달러 수령을 확인할 수 없다.",
         ],
         sectionId: "permissioned-market-stack",
         requiredConcepts: [
@@ -166030,10 +166030,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "허용되지 않은 담보 계약이 100개를 인수하면 청산 때 무엇이 막힐 수 있나요?",
+          "지분 100개를 맡으려는 담보 계약이 허용 목록에 없다면 청산할 때 무엇이 막힐까?",
         answerChecklist: [
-          "담보 계약이나 인수 주소가 발행자의 자격·이전 제한을 충족하지 못할 수 있습니다.",
-          "100개를 압류할 수 있어도 처분할 상대방과 회수 경로가 없으면 81.60달러 평가를 실제 회수액으로 쓸 수 없습니다.",
+          "담보 계약이나 인수할 주소가 발행자가 정한 자격과 이전 조건을 충족하지 못할 수 있다.",
+          "지분 100개를 압류해도 매수자와 회수 경로가 없으면 평가액 81.60달러를 실제 회수액으로 볼 수 없다.",
         ],
         sectionId: "token-cashflow-control",
         requiredConcepts: [
@@ -166043,10 +166043,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "UniswapX의 원자적 교환이 10.20의 매수 가격을 보장하나요?",
+        question: "UniswapX에서 원자적으로 교환하면 10.20에 매수할 사람이 보장될까?",
         answerChecklist: [
-          "허용된 참가자의 자격과 유효한 RFQ 견적 상대방이 필요하며 10.20에 매수할 사람을 자동으로 만들지 않습니다.",
-          "원자성은 한 체인 거래에서 두 토큰 전달이 함께 성공하거나 되돌아가는 성질입니다.",
+          "참가 자격을 갖추고 허용된 상대방에게서 유효한 견적(RFQ 응답)을 받아야 한다. 10.20에 살 사람이 꼭 있는 것은 아니다.",
+          "원자성이란 한 체인 거래 안에서 두 토큰이 함께 이전되거나 둘 다 원래 상태로 돌아가는 성질이다.",
         ],
         sectionId: "permissioned-market-stack",
         requiredConcepts: [
@@ -166057,10 +166057,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "신규 입금만 반영하고 발행할 지분을 누락하면 왜 NAV가 왜곡되나요?",
+          "새 입금만 반영하고 발행할 지분을 빠뜨리면 NAV는 어떻게 달라질까?",
         answerChecklist: [
-          "신규 입금으로 자산만 늘고 발행할 지분이 분모에 빠지면 지분당 가치가 과대 계산됩니다.",
-          "같은 기준 시각의 자산·부채·발행·소각·공급량을 맞춰야 합니다.",
+          "입금으로 자산만 늘고 분모에 넣어야 할 지분이 빠져 개당 가치가 실제보다 높게 나온다.",
+          "같은 기준 시각의 자산과 부채, 발행과 소각 내역, 공급량을 대조해야 한다.",
         ],
         sectionId: "picture",
         requiredConcepts: [
@@ -166071,10 +166071,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "미국 사모 펀드의 조건을 다른 나라의 토큰 예금에 적용하면 왜 안 되나요?",
+          "미국 사모 펀드의 조건을 다른 나라의 토큰 예금에 그대로 적용하기 어려운 이유는 무엇일까?",
         answerChecklist: [
-          "사모 펀드 지분과 예금은 발행 문서·법적 청구권·수탁·보호 범위가 다릅니다.",
-          "상품과 국가별 보유 자격, 등록부, 이전 및 상환 조건을 각각 확인해야 합니다.",
+          "사모 펀드 지분과 예금은 발행 문서와 법적 청구권, 수탁과 보호 범위가 다르다.",
+          "국가와 상품마다 보유 자격과 등록부, 이전과 상환 조건을 따로 확인해야 한다.",
         ],
         sectionId: "rwa-release",
         requiredConcepts: [

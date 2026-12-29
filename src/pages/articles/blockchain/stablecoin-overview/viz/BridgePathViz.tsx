@@ -2,16 +2,16 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #failure-boundaries bridge 문단.
- * 원본 S를 bridge 보관 주소에 잠그고 다른 체인에 대체 토큰을 발행 → 권리 경로가 하나 더 생긴다.
- * 원본 S 준비금이 충분해도 bridge가 잠긴 S를 돌려주지 못하면 대체 토큰 보유자는 상환 경로를 잃을 수 있다.
+ * 원본 S를 브리지 보관 주소에 잠그고 다른 체인에 대체 토큰을 발행 → 권리 경로가 하나 더 생긴다.
+ * 원본 S 준비금이 충분해도 브리지가 잠긴 S를 돌려주지 못하면 대체 토큰 보유자는 상환 경로를 잃을 수 있다.
  */
 type Edge = "redeem" | "lock" | "mint" | "back" | "release";
 
 const SCENES = [
-  { label: "원본 S의 경로", summary: "S → 발행자 → 준비금", edges: ["redeem"] as readonly Edge[], broken: false, note: "원본 체인에서 S를 가진 보유자는 자격이 있으면 발행자에게 토큰을 돌려주고 준비금에서 지급받는 경로 하나를 갖습니다." },
-  { label: "bridge로 옮기기", summary: "S 잠금 → 대체 토큰 발행", edges: ["lock", "mint"] as readonly Edge[], broken: false, note: "Bridge를 쓰면 원본 S는 bridge 보관 주소에 잠기고, 메시지가 확인·확정되면 다른 체인에 대체 토큰이 발행됩니다." },
-  { label: "대체 토큰으로 돌아가기", summary: "대체 토큰 → 잠긴 S → 발행자", edges: ["back", "release", "redeem"] as readonly Edge[], broken: false, note: "대체 토큰 보유자가 달러까지 가려면 먼저 bridge가 잠긴 S를 풀어 줘야 하고, 그다음에야 발행자의 상환 경로에 닿습니다." },
-  { label: "bridge가 멈추면", summary: "준비금 충분 · 경로는 끊김", edges: ["back", "release"] as readonly Edge[], broken: true, note: "원본 S 준비금이 충분해도 bridge가 잠긴 S를 돌려주지 못하면 대체 토큰 보유자는 상환 경로를 잃을 수 있습니다." },
+  { label: "원본 S의 경로", summary: "S → 발행자 → 준비금", edges: ["redeem"] as readonly Edge[], broken: false, note: "원본 체인에서 S를 가진 보유자는 자격이 있으면 발행자에게 토큰을 돌려주고 준비금에서 지급받는 길이 있다." },
+  { label: "브리지로 옮기기", summary: "S 잠금 → 대체 토큰 발행", edges: ["lock", "mint"] as readonly Edge[], broken: false, note: "브리지를 쓰면 원본 S는 브리지 보관 주소에 잠기고, 메시지가 확인·확정되면 다른 체인에 대체 토큰이 발행된다." },
+  { label: "대체 토큰으로 돌아가기", summary: "대체 토큰 → 잠긴 S → 발행자", edges: ["back", "release", "redeem"] as readonly Edge[], broken: false, note: "대체 토큰 보유자가 달러까지 가려면 먼저 브리지가 잠긴 S를 풀어 줘야 하고, 그다음에야 발행자의 상환 경로에 닿는다." },
+  { label: "브리지가 멈추면", summary: "준비금 충분 · 경로는 끊김", edges: ["back", "release"] as readonly Edge[], broken: true, note: "원본 S 준비금이 충분해도 브리지가 잠긴 S를 돌려주지 못하면 대체 토큰 보유자는 상환 경로를 잃을 수 있다." },
 ] as const;
 
 const W = 360;
@@ -40,10 +40,10 @@ function Arrow({ d, head, on, broken }: { d: string; head: string; on: boolean; 
 export default function BridgePathViz() {
   return (
     <SceneShell
-      eyebrow="Bridge와 상환 경로"
-      title="대체 토큰은 발행자에게 닿기 전에 bridge를 한 번 더 거칩니다"
-      description="왼쪽이 원본 S가 있는 체인, 오른쪽이 대체 토큰이 발행되는 다른 체인입니다. 금액과 수량은 그리지 않았습니다."
-      ariaLabel="원본 체인의 발행자·준비금, bridge 보관 주소, 다른 체인의 대체 토큰 사이 상환 경로"
+      eyebrow="브리지와 상환 경로"
+      title="대체 토큰은 발행자에게 닿기 전에 브리지를 한 번 더 거친다"
+      description="왼쪽이 원본 S가 있는 체인, 오른쪽이 대체 토큰이 발행되는 다른 체인이다. 금액과 수량은 그리지 않았다."
+      ariaLabel="원본 체인의 발행자·준비금, 브리지 보관 주소, 다른 체인의 대체 토큰 사이 상환 경로"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -56,7 +56,7 @@ export default function BridgePathViz() {
 
             <Box x={14} y={22} w={150} title="발행자 · 준비금" sub="상환 요청 처리" tone="#16a34a" />
             <Box x={14} y={86} w={150} title="원본 S 보유자" sub="자격 있으면 직접 상환" tone="#64748b" />
-            <Box x={14} y={150} w={150} title="bridge 보관 주소" sub="잠긴 원본 S" tone={scene.broken ? "#dc2626" : "#d97706"} />
+            <Box x={14} y={150} w={150} title="브리지 보관 주소" sub="잠긴 원본 S" tone={scene.broken ? "#dc2626" : "#d97706"} />
             <Box x={226} y={150} w={126} title="대체 토큰" sub="잠긴 S를 가리킴" tone="#7c3aed" />
 
             <Arrow d="M89 86 V66" head="M85 70 L89 64 L93 70" on={on("redeem")} />

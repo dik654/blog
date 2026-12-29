@@ -2198,9 +2198,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/rwa-composition": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "기관 토큰의 가치는 발행된 권리, 같은 시각의 자산과 부채, 이전 자격, 실제 매매·상환 경로를 함께 읽어야 설명됩니다.",
-    "sharedGate": "동일 사례·수량·상태를 본문, 원문 적용, 코드 주석, 기초6·심화4문제에서 보존합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "가상 펀드의 지분 한 개가 발행된 시점부터 지갑에서 움직이고 은행에 현금이 들어올 때까지의 기록을 추적한다. 지분의 가치와 실제로 받은 돈이 달라지는 이유를 살핀다.",
+    "sharedGate": "같은 시각의 자산과 부채로 지분 가치를 계산한다. 누가 이전을 승인했는지, 정산을 마쳤는지, 은행에서 받은 금액이 얼마인지 각각 다른 기록에서 확인한다."
   },
   "blockchain/ethereum-future-roadmap": {
     "action": "keep",
@@ -2550,9 +2550,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/stablecoin-overview": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "1달러를 목표로 한 같은 토큰의 시장 매수·직접 상환·준비자산 현금화를 하나의 청구 경로로 연결합니다. 담보형과 알고리즘형 비교는 그 청구가 무엇에 기대는지를 구별하는 한계를 맡습니다.",
-    "sharedGate": "1만개를9700에사서1만상환·비용100이면조건부200,장부1만에서현금2000+자산매각3800은상환6000에200부족임을 검산하고 Circle의 직접 상환 자격을 적용합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "달러 한 단위를 목표로 하는 가상의 토큰 S를 발행하고 사고판 뒤 상환하는 과정을 따라간다. 시장에서 파는 일과 발행자에게 상환을 청구하는 일, 준비자산을 현금화하는 일을 구별한다.",
+    "sharedGate": "같은 토큰 수와 가격을 놓고 상환 자격과 수수료를 확인한다. 거래 결과와 발행자에게 남은 상환 의무, 지금 지급할 수 있는 현금을 각각 계산한다."
   },
   "ai/vllm-serving": {
     "action": "keep",
@@ -2585,9 +2585,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/aave-v3": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "풀의가용자금과한차입자의담보·부채를함께추적하여인출가능성과상환안전성을구별합니다. 같은계수·시점에서이자·HF·실제청산한도를계산해야하므로원문함수마다동일계정을대응시키는글로유지합니다.",
-    "sharedGate": "풀10000중부채8000의사용률80%,C담보10000/부채7000→담보8000의HF0.914와고정원문의공급내림·부채올림·80%분기·0.95청산조건을검산합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "같은 대출 풀에서 자금을 공급한 사람의 인출 가능액과 C가 빌린 7천 달러의 상환 여력을 함께 살핀다. 이자와 담보 가격이 변할 때 두 기록이 어떻게 달라지는지 구별한다.",
+    "sharedGate": "풀의 사용률과 한 계정의 건전성 지수를 따로 계산한다. 이 예에서 담보가 1만 달러에서 8천 달러로 줄어들 때의 결과와 청산 조건을 본문과 그림, 해당 버전의 코드에서 대조한다."
   },
   "ai/architecture-decision-records": {
     "action": "keep",
@@ -4480,10 +4480,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "Beacon node의 부트, peer 연결, 동기화, fork choice와 validator duty가 하나의 상태 전이 경로를 이룹니다. 각 구현 세부 글은 별도로 연결하되 이 글은 전체 요청 경계를 소유합니다.",
     "같은 Prysm release와 consensus-spec revision에서 checkpoint·head·duty receipt를 연결하고, 동기화 완료와 validator 동작 가능 상태를 구분합니다.",
   ),
-  "blockchain/usdc-circle": KEEP_2026_11_03(
-    "한 USDC 단위가 발행, 전송, 상환과 동결 경계를 지나는 수명주기를 추적하므로 계약·준비자산·운영 권한을 따로 떼면 같은 청구권을 반복 설명해야 합니다.",
-    "공식 계약과 Circle 공시의 동일 시점 자료를 사용하고, 온체인 token 이동·법정통화 상환·운영자 권한을 서로 다른 영수증으로 확인합니다.",
-  ),
+  "blockchain/usdc-circle": {
+    "action": "keep",
+    "rationale": "100달러를 납입해 발행한 토큰 중 40을 상환하고 25를 다른 체인으로 옮기는 예다. 토큰을 소각한 시점과 은행 입금 시점, 다른 체인에서 다시 발행한 시점을 한 기록에 놓고 비교한다.",
+    "sharedGate": "계약의 버전과 공시의 기준일을 표시한다. 트랜잭션과 은행 기록에서 확인할 수 있는 사실을 구분하고 이동 중인 25가 두 번 집계되지 않는지 확인한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29"
+  },
   "crypto/circom": KEEP_2026_11_03(
     "같은 circuit이 template·signal에서 R1CS, witness, proof와 verifier 입력으로 바뀌는 한 compilation·proving 경로입니다.",
     "고정 Circom·snarkjs 버전에서 positive witness와 잘못된 witness를 모두 실행하고, constraint 만족과 proof verification을 구분합니다.",
@@ -6135,7 +6138,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/engineering-lessons-ledger": "ae5bdabbe5ae2529",
   "ai/backprop-optimization": "ea01f59f0278b577",
   "ai/reverse-mode-autodiff": "701c64bd2c37ad7e",
-  "blockchain/aave-v3": "0ce176346a07a948",
+  "blockchain/aave-v3": "9ca3d2b041bba1e4",
   "blockchain/uniswap-v2": "8d1671bd38471d2d",
   "ai/activation-functions": "4c7c03ab7af3bc9d",
   "ai/adam-optimizer": "ac412ef68efbdda3",
@@ -6145,7 +6148,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/rectifier-activations": "5556208926808e24",
   "ai/vllm-serving": "6f16a1263e321b35",
   "blockchain/rollup-fundamentals": "d6d9c10bd3446a2a",
-  "blockchain/stablecoin-overview": "03c8db3380ab87c0",
+  "blockchain/stablecoin-overview": "263e5f371c0c00ac",
   "semiconductors/bands-and-doping": "9430ea78958ec507",
   "ai/agent-failure-modes-and-recovery": "1699de1a38d4bce7",
   "ai/context-instruction-boundaries": "40b8cf038dda184b",
@@ -6411,10 +6414,10 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "blockchain/pq-account":"7518ae9d17a5333e",
 "blockchain/robinhood-chain-blob-demand":"bda64fad7eeab2e1",
 "blockchain/robinhood-chain-settlement":"3bbe51a23b377919",
-"blockchain/rwa-composition":"6298784ea45f4384",
+"blockchain/rwa-composition":"88f34eb1e36b8dc1",
 "business/shop-daily-operations":"fb00fbd91ec3daa9",
   "blockchain/prysm": "2c648daaab905d77",
-  "blockchain/usdc-circle": "edd9692c3509f979",
+  "blockchain/usdc-circle": "1e12557c14a15941",
   "crypto/circom": "54e15e348fec0d6a",
   "crypto/halo2": "330ed5573977106c",
   "crypto/hyperplonk": "82377dec1c48ba56",

@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #collateral-borrow — 같은 담보 $1,000에 CF_b 75%와 CF_l 85%를 곱한 두 선 사이에 buffer가 생긴다.
+ * 본문 대응: #collateral-borrow — 같은 담보 $1,000에 CF_b 75%와 CF_l 85%를 곱한 두 선 사이에 완충 구간가 생긴다.
  * debt $800: L_borrow = 750 − 800 = −50, L_liq = 850 − 800 = +50.
  * debt $900: L_liq = 850 − 900 = −50 → liquidatable.
  * 마지막 장면의 CF_b 70%는 "governance가 borrow factor를 낮추는" 경우를 보이려는 가정값이다.
@@ -15,28 +15,28 @@ const SCENES = [
     summary: "×75% = $750 · ×85% = $850",
     borrowFactor: 0.75,
     debt: null,
-    note: "CF_b는 차입·인출을, CF_l은 청산을 판정할 때 담보 가치에 곱하는 비율입니다. 두 선 사이 $100은 추가 차입은 막히고 청산은 아닌 buffer입니다.",
+    note: "차입과 인출을 판단할 때는 담보 가치에 CF_b를 곱하고 청산을 판단할 때는 CF_l을 곱한다. 두 선 사이 $100은 추가 차입이 막혀도 청산 대상은 아닌 구간이다.",
   },
   {
-    label: "Debt $800: 차입은 막히고 청산은 아님",
+    label: "부채 $800에서 추가 차입 거절",
     summary: "L_borrow −$50 · L_liq +$50",
     borrowFactor: 0.75,
     debt: 800,
-    note: "L_borrow(담보×CF_b − 부채) = $750 − $800 = −$50이라 추가 차입과 위험한 담보 인출은 거절됩니다. L_liq(담보×CF_l − 부채) = $850 − $800 = $50이라 아직 청산 대상은 아닙니다.",
+    note: "차입 여유 L_borrow는 담보×CF_b − 부채로 $750 − $800 = −$50이다. 추가 차입과 위험을 늘리는 인출이 거절된다. 청산 여유 L_liq는 담보×CF_l − 부채로 $850 − $800 = $50이라 아직 청산 대상은 아니다.",
   },
   {
-    label: "Debt $900: 청산선 통과",
+    label: "부채 $900에서 청산선 통과",
     summary: "L_liq = $850 − $900 = −$50",
     borrowFactor: 0.75,
     debt: 900,
-    note: "L_liq가 −$50으로 0 아래가 되어 계정이 liquidatable이 됩니다. 이때부터 청산 함수 absorb를 호출할 수 있습니다.",
+    note: "청산 여유 L_liq가 −$50으로 0보다 작아 계정이 청산 대상이다. 이때부터 청산 함수 absorb를 호출할 수 있다.",
   },
   {
-    label: "Borrow factor만 낮추면",
+    label: "차입 비율만 낮추면",
     summary: "차입선만 $700(가정)으로",
     borrowFactor: 0.7,
     debt: 800,
-    note: "CF_l이 그대로면 debt $800 계정의 L_liq는 여전히 +$50입니다. CF_b를 낮춰도 기존 계정이 즉시 청산 대상이 되지 않을 수 있는 이유입니다.",
+    note: "CF_l이 그대로면 부채가 $800인 계정의 청산 여유 L_liq도 +$50으로 유지된다. CF_b를 낮춰도 기존 계정이 즉시 청산 대상이 되지 않을 수 있는 이유다.",
   },
 ] as const;
 
@@ -51,7 +51,7 @@ const money = (value: number) => "$" + value.toLocaleString("en-US");
 
 const ZONES = [
   { color: "#16a34a", text: "차입 가능" },
-  { color: "#d97706", text: "buffer" },
+  { color: "#d97706", text: "완충 구간" },
   { color: "#dc2626", text: "청산 가능" },
 ] as const;
 
@@ -59,10 +59,10 @@ export default function FactorBufferViz() {
   return (
     <SceneShell
       eyebrow="차입선과 청산선"
-      title="추가 차입이 막히는 선과 청산되는 선은 서로 다릅니다"
-      description="가로 띠는 담보 가치 $1,000을 기준으로 잰 부채 크기입니다. 파란 세로선이 현재 부채이며, 금액과 factor는 본문 공식의 설명용 예시입니다."
-      note="실제 판정은 oracle 가격·asset scale·담보 목록을 같은 snapshot에서 읽고, supply cap·baseBorrowMin·pause 같은 별도 검사도 거칩니다."
-      ariaLabel="담보 1,000달러에서 차입선 750달러와 청산선 850달러 사이 buffer와 부채 위치"
+      title="추가 차입이 막히는 선과 청산을 판단하는 선은 다르다"
+      description="가로 띠는 담보 가치 $1,000을 기준으로 잰 부채 크기다. 파란 세로선은 현재 부채를 가리킨다. 금액과 적용 비율은 설명용 예시다."
+      note="실제 판정에는 같은 시점의 오라클 가격과 자산 배율, 담보 목록을 쓴다. 공급 상한과 baseBorrowMin, 일시 중지 여부도 따로 검사한다."
+      ariaLabel="담보 1,000달러에서 차입선 750달러와 청산선 850달러 사이 완충 구간와 부채 위치"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

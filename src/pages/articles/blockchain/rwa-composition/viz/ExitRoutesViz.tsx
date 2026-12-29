@@ -7,10 +7,10 @@ import SceneShell from "./SceneShell";
  * 은행까지 잇는 구간은 본문이 절차를 설명한 USDC 경로에만 그린다.
  */
 const SCENES = [
-  { label: "Circle 교환", summary: "지분 → USDC", note: "지분을 Circle에 전달하고 USDC를 받습니다. 사는 쪽이 Circle인 유통시장 교환이며 펀드 자체의 환매가 아닙니다." },
-  { label: "UniswapX 거래", summary: "자격 확인 + 허용된 상대방", note: "Securitize의 자격 확인과 허용된 견적 상대방을 통해 지분을 매매합니다. 공개된 아무 풀에 누구나 참여하는 구조로 요약하면 조건을 놓칩니다. 원자적 전달만으로 NAV에 매수자가 항상 있다고 결론내릴 수 없습니다." },
-  { label: "은행까지", summary: "USDC → 은행 달러는 별도 사건", note: "가상 사례의 A가 받은 10.15 USDC를 은행 달러로 바꾸려면 상환 경로를 다시 거칩니다. 상환 요청에 따른 소각과 등록 은행 계좌 송금, 수수료가 따르므로 은행에 들어올 금액과 시각을 적지 않았습니다." },
-  { label: "펀드 환매와 구분", summary: "위 두 매매는 환매가 아님", note: "펀드 자체의 환매는 앞의 두 매매와 다른 경로입니다. 이 절의 발표들은 회수 경로를 늘릴 뿐이며, 24시간 거래 가능성이 모든 은행 지급을 즉시 끝낸다는 뜻은 아닙니다." },
+  { label: "Circle 교환", summary: "지분 → USDC", note: "지분을 Circle에 넘기고 USDC를 받는다. Circle이 사는 유통 시장 거래이며 펀드의 환매와 구분한다." },
+  { label: "UniswapX 거래", summary: "자격 확인 + 허용된 상대방", note: "Securitize의 자격 확인을 거쳐 허용된 상대방이 제시한 견적으로 매매한다. 누구나 참여하는 공개 풀과 조건이 다르다. 원자적으로 전달해도 항상 NAV에 살 사람이 생기지는 않는다." },
+  { label: "은행까지", summary: "USDC → 은행 달러는 별도 사건", note: "가상의 A가 10.15 USDC를 받았다면 은행 달러로 바꾸기 위해 상환을 신청해야 한다. 토큰을 소각하고 등록한 계좌로 송금하기까지 시간이 걸릴 수 있고 수수료도 확인해야 하므로 지급액과 시각은 적지 않았다." },
+  { label: "펀드 환매와 구분", summary: "위 두 매매는 환매가 아님", note: "펀드 자체의 환매와 위 두 거래는 별개다. 지분을 팔 수 있는 경로가 늘고 24시간 거래가 가능해도 은행의 지급까지 즉시 끝나지는 않는다." },
 ] as const;
 
 const ROUTES = [
@@ -48,8 +48,8 @@ export default function ExitRoutesViz() {
   return (
     <SceneShell
       eyebrow="회수 경로"
-      title="지분에서 은행 달러까지는 여러 경로와 별도 구간으로 나뉩니다"
-      description="한 줄이 지분에서 나가는 경로 하나이고 화살표 위가 거치는 조건입니다. USDC는 7절의 결제 토큰 자리에 놓이는 토큰이며, 점선은 앞 교환과 별개인 다음 구간입니다. 은행까지 이은 것은 글이 그 절차를 설명한 USDC뿐입니다."
+      title="펀드 지분을 팔아 받은 USDC는 따로 상환을 청구한다"
+      description="한 줄이 한 경로이고 화살표 위에는 거래 조건이 있다. 7절의 결제 토큰을 USDC로 둔 사례만 은행까지 이었다. 점선은 앞선 교환이 끝난 뒤 밟는 별도 절차를 나타낸다."
       ariaLabel="Circle 교환, UniswapX 거래, USDC 상환, 펀드 환매 경로"
       scenes={SCENES}
       render={(active) => (

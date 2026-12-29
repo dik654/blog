@@ -1,9 +1,9 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #liquidation ask discount 공식 — d = SF × (1 − LF), P_ask = P_oracle × (1 − d).
- * 본문 예시: oracle $100, LF 90%, SF 50% → haircut $10, 할인 $5, ask $95.
- * 막대 하나 = oracle 가격으로 잰 담보 $100.
+ * 본문 대응: #liquidation 판매가 discount 공식 — d = SF × (1 − LF), P_판매가 = P_oracle × (1 − d).
+ * 본문 예시: oracle $100, LF 90%, SF 50% → 공제액 $10, 할인 $5, 판매가 $95.
+ * 막대 하나 = 오라클 가격으로 잰 담보 $100.
  */
 const ORACLE = 100;
 const LF = 0.9;
@@ -14,24 +14,24 @@ const ASK = ORACLE - DISCOUNT;
 
 const SCENES = [
   {
-    label: "Oracle 가격으로 잰 담보",
+    label: "오라클 가격으로 잰 담보",
     summary: "P_oracle = $100",
-    note: "Absorb로 protocol이 넘겨받은 담보 가운데 oracle 가격 기준 $100어치를 예로 봅니다. 이 단계에서는 아직 아무 할인도 적용하지 않았습니다.",
+    note: "absorb로 프로토콜이 넘겨받은 담보 가운데 오라클 가격 기준 $100어치를 예로 들자. 아직 할인을 적용하기 전이다.",
   },
   {
-    label: "LF가 남긴 haircut",
+    label: "LF에 따른 공제액",
     summary: "1 − 90% = 10% → $10",
-    note: "LF(liquidation factor)는 absorb 때 borrower에게 credit되는 담보 가치 비율입니다. LF 90%면 $90만 credit되고 나머지 10%, 즉 $10이 haircut 여유로 남습니다.",
+    note: "LF(liquidation factor)는 absorb에서 차입자에게 인정하는 담보 가치의 비율이다. LF가 90%면 $90을 인정하고 10%인 $10을 공제한다.",
   },
   {
-    label: "SF만큼만 buyer 할인으로",
+    label: "SF만큼 구매자에게 할인",
     summary: "d = 50% × 10% = 5% → $5",
-    note: "SF(storefront price factor)는 그 haircut 중 얼마를 담보 구매자 할인으로 넘길지 정하는 비율입니다. SF 50%면 $10 중 $5만 할인이 되어 할인율 d는 5%입니다.",
+    note: "SF(storefront price factor)는 공제액 중 얼마나 구매자에게 할인해 줄지 정하는 비율이다. SF가 50%면 $10 중 $5만 할인해 할인율 d는 5%다.",
   },
   {
-    label: "Buyer가 보는 ask",
-    summary: "P_ask = $100 × (1 − 5%) = $95",
-    note: "buyCollateral의 buyer는 별도 transaction에서 이 $95 기준으로 담보를 삽니다. 이 5%는 absorb 호출자에게 즉시 지급되는 보너스가 아닙니다.",
+    label: "구매자가 보는 가격",
+    summary: "P_판매가 = $100 × (1 − 5%) = $95",
+    note: "구매자는 별도 거래에서 $95를 기준으로 buyCollateral을 호출해 담보를 산다. 이 5%는 absorb 호출자에게 즉시 주는 보너스가 아니다.",
   },
 ] as const;
 
@@ -43,7 +43,7 @@ const ROW1_Y = 34;
 const ROW2_Y = 106;
 const ROW_H = 26;
 const x = (value: number) => LEFT + (value / ORACLE) * (W - LEFT - RIGHT);
-/** 아래 줄은 haircut $10만 가로 전체로 확대해 보여 준다. */
+/** 아래 줄은 공제액 $10만 가로 전체로 확대해 보여 준다. */
 const zx = (value: number) => LEFT + (value / HAIRCUT) * (W - LEFT - RIGHT);
 const money = (value: number) => "$" + Number(value.toFixed(2)).toString();
 
@@ -51,10 +51,10 @@ export default function AskDiscountViz() {
   return (
     <SceneShell
       eyebrow="담보 할인 견적"
-      title="할인율은 두 factor를 곱해 만들어집니다"
-      description="위 막대가 oracle 가격 기준 담보 $100, 아래 막대는 그중 haircut 부분만 확대한 것입니다. LF(liquidation factor) 90%·SF(storefront price factor) 50%는 본문 공식의 설명용 예시값입니다."
-      note="실제 견적은 fresh oracle 가격, asset·base scale, targetReserves 조건과 pause 상태를 확인한 뒤에만 의미가 있습니다."
-      ariaLabel="oracle 가격 100달러 담보에서 LF 90퍼센트 haircut 10달러 중 SF 50퍼센트인 5달러가 할인되어 ask 95달러"
+      title="공제 비율에 판매 유인 비율을 곱하면 할인율이 나온다"
+      description="위 막대는 오라클 가격 기준 담보 $100이다. 아래 막대는 공제액만 확대했다. LF(liquidation factor) 90%와 SF(storefront price factor) 50%는 설명용 예시다."
+      note="실제 견적을 읽을 때는 오라클 가격의 최신성, 담보와 기준 자산의 배율, targetReserves 조건과 일시 중지 상태를 함께 확인한다."
+      ariaLabel="오라클 가격 100달러 담보에서 LF 90퍼센트 공제액 10달러 중 SF 50퍼센트인 5달러가 할인되어 판매가 95달러"
       scenes={SCENES}
       render={(active) => {
         const showHaircut = active >= 1;
@@ -71,14 +71,14 @@ export default function AskDiscountViz() {
               <rect x={x(ASK)} y={ROW1_Y} width={x(ORACLE) - x(ASK)} height={ROW_H} fill="#16a34a" />
             )}
             <text x={showHaircut ? x((ORACLE - HAIRCUT) / 2) : x(ORACLE / 2)} y={ROW1_Y + ROW_H / 2 + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill="#ffffff">
-              {showHaircut ? `borrower credit ${money(ORACLE * LF)}` : `oracle 가격 ${money(ORACLE)}`}
+              {showHaircut ? `담보 인정액 ${money(ORACLE * LF)}` : `오라클 가격 ${money(ORACLE)}`}
             </text>
 
             {showHaircut && (
               <g>
                 <line x1={x(ORACLE - HAIRCUT)} y1={ROW1_Y + ROW_H} x2={zx(0)} y2={ROW2_Y} stroke="#94a3b8" strokeWidth={1} strokeDasharray="3 3" />
                 <line x1={x(ORACLE)} y1={ROW1_Y + ROW_H} x2={zx(HAIRCUT)} y2={ROW2_Y} stroke="#94a3b8" strokeWidth={1} strokeDasharray="3 3" />
-                <text x={LEFT} y={ROW2_Y - 22} fontSize={11} fontWeight={700} fill="#b45309">haircut (1 − LF) × {money(ORACLE)} = {money(HAIRCUT)}</text>
+                <text x={LEFT} y={ROW2_Y - 22} fontSize={11} fontWeight={700} fill="#b45309">공제액 (1 − LF) × {money(ORACLE)} = {money(HAIRCUT)}</text>
                 <text x={LEFT} y={ROW2_Y - 8} fontSize={10} fill="#64748b">확대</text>
                 <rect x={zx(0)} y={ROW2_Y} width={zx(HAIRCUT) - zx(0)} height={ROW_H} fill="#d97706" />
               </g>
@@ -91,7 +91,7 @@ export default function AskDiscountViz() {
                   (1 − SF) 부분 {money(HAIRCUT - DISCOUNT)}
                 </text>
                 <text x={zx(HAIRCUT - DISCOUNT / 2)} y={ROW2_Y + ROW_H / 2 + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill="#ffffff">
-                  buyer 할인 {money(DISCOUNT)}
+                  구매자 할인 {money(DISCOUNT)}
                 </text>
                 <text x={zx(HAIRCUT)} y={ROW2_Y + ROW_H + 16} textAnchor="end" fontSize={11} fontWeight={700} fill="#15803d">
                   d = SF × (1 − LF) = 5%
@@ -102,7 +102,7 @@ export default function AskDiscountViz() {
               <g>
                 <line x1={x(ASK)} x2={x(ASK)} y1={ROW1_Y - 4} y2={ROW1_Y + ROW_H + 6} stroke="#2563eb" strokeWidth={1.25} />
                 <text x={x(ASK) - 4} y={ROW1_Y + ROW_H + 18} textAnchor="end" fontSize={11} fontWeight={700} fill="#2563eb">
-                  ask {money(ASK)}
+                  판매가 {money(ASK)}
                 </text>
               </g>
             )}

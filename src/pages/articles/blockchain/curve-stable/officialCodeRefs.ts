@@ -5,54 +5,54 @@ export const officialCurveStableCodeRefs: Record<string, CodeRef> = {
     path: "tests/fixtures/constants.py · tests/fixtures/pools.py · tests/pools/exchange/test_exchange.py",
     lang: "python",
     highlight: [1, 30],
-    desc: "StableSwap-NG commit 2abe778f · plain-token 공식 테스트가 만드는 pool과 1,000-token 교환 조건입니다. 이해를 돕는 한국어 주석만 덧붙였습니다.",
-    code: `# 각 token은 처음에 3,000,000개가 준비됩니다.
+    desc: "StableSwap-NG 커밋 2abe778f의 일반 토큰 공식 테스트에서 풀을 만들고 토큰 1,000개를 교환하는 조건이다. 관련 부분을 발췌하고 한국어 설명을 덧붙였다.",
+    code: `# 각 토큰은 처음에 3,000,000개를 준비한다.
 INITIAL_AMOUNT = 3_000_000
 
-# Basic pool에는 절반인 1,500,000개씩 예치합니다.
+# 기본 풀에는 절반인 1,500,000개씩 넣는다.
 deposit_basic_amounts = [
     INITIAL_AMOUNT * 10**decimals[i] // 2
     for i in range(2)
 ]
 
-# Plain-token pool의 사용자 표시 A와 기본 fee입니다.
+# 일반 토큰 풀에서 사용자에게 보이는 A와 기본 수수료다.
 A = 2000
-fee = 1_000_000          # 1e10 분모에서 0.01%
+fee = 1_000_000          # 분모가 1e10일 때 0.01%
 offpeg_fee_multiplier = 20_000_000_000
 
 def test_min_dy(...):
-    # Bob은 token i를 1,000개 보냅니다.
+    # Bob은 토큰 i를 1,000개 보낸다.
     amount = 1_000 * 10 ** decimals[sending]
 
-    # 먼저 같은 현재 상태에서 최소 예상 출력을 읽습니다.
+    # 먼저 현재 상태에서 예상 출력을 읽는다.
     min_dy = swap.get_dy(sending, receiving, amount)
 
-    # 실제 교환 뒤 Bob의 token j 증가량을 비교합니다.
+    # 교환 뒤 Bob이 받은 토큰 j의 증가량과 비교한다.
     swap.exchange(sending, receiving, amount, 0, sender=bob)
     receiving_token_diff = final_receiving - initial_receiving
 
-    # Plain token 경로는 quote와 실제 출력 차이가 1 wei 이하여야 합니다.
+    # 일반 토큰에서 견적과 실제 출력의 차이는 1 wei 이하여야 한다.
     assert abs(receiving_token_diff - min_dy) <= 1`,
     annotations: [
-      { lines: [1, 7], color: "sky", note: "공식 fixture의 균형 pool은 각 자산 1,500,000개에서 시작합니다." },
-      { lines: [9, 12], color: "amber", note: "A=2000과 0.01% fee는 이 테스트 fixture의 값이며 모든 Curve pool의 공통값이 아닙니다." },
-      { lines: [14, 27], color: "emerald", note: "get_dy로 읽은 현재 상태의 quote와 실제 exchange 결과를 같은 fixture에서 대조합니다." },
+      { lines: [1, 7], color: "sky", note: "공식 테스트에서 두 자산은 각각 1,500,000개로 시작한다." },
+      { lines: [9, 12], color: "amber", note: "A=2000과 수수료율 0.01%는 이 테스트의 값이다. 모든 Curve 풀이 같은 설정을 쓰지는 않는다." },
+      { lines: [14, 27], color: "emerald", note: "같은 테스트에서 get_dy의 견적과 실제 교환 결과를 대조한다." },
     ],
   },
   "curve-normalize": {
     path: "contracts/main/CurveStableSwapNG.vy · _stored_rates / _xp_mem",
     lang: "python",
     highlight: [1, 31],
-    desc: "같은 commit · raw token balance를 decimals·oracle·ERC-4626 rate가 반영된 공통 1e18 단위 xp로 바꾸는 실제 경로입니다.",
+    desc: "같은 커밋에서 소수 자릿수와 오라클, ERC-4626 환산율을 반영해 공통 배율 1e18의 잔액 xp를 만드는 코드다.",
     code: `@view
 @internal
 def _stored_rates() -> DynArray[uint256, MAX_COINS]:
-    # 배포 때 정한 decimals 보정값에서 시작합니다.
+    # 배포할 때 정한 소수 자릿수 보정값에서 시작한다.
     rates: DynArray[uint256, MAX_COINS] = rate_multipliers
 
     for i in range(N_COINS_128, bound=MAX_COINS_128):
         if asset_types[i] == 1 and not rate_oracles[i] == 0:
-            # Oracle token은 현재 1e18 precision rate를 읽습니다.
+            # 오라클 연동 토큰은 현재 배율 1e18의 환산율을 읽는다.
             oracle_response: Bytes[32] = raw_call(
                 convert(rate_oracles[i] % 2**160, address),
                 _abi_encode(rate_oracles[i] & ORACLE_BIT_MASK),
@@ -64,7 +64,7 @@ def _stored_rates() -> DynArray[uint256, MAX_COINS]:
             rates[i] = unsafe_div(rates[i] * fetched_rate, PRECISION)
 
         elif asset_types[i] == 3:
-            # ERC-4626 token은 convertToAssets 결과까지 rate에 반영합니다.
+            # ERC-4626 토큰은 convertToAssets의 결과도 환산율에 반영한다.
             rates[i] = unsafe_div(
                 rates[i] * ERC4626(coins[i]).convertToAssets(call_amount[i]) * scale_factor[i],
                 PRECISION
@@ -76,60 +76,60 @@ def _stored_rates() -> DynArray[uint256, MAX_COINS]:
 def _xp_mem(_rates, _balances):
     result = []
     for i in range(N_COINS_128, bound=MAX_COINS_128):
-        # Curve 수학은 raw 잔액이 아니라 같은 단위의 xp를 읽습니다.
+        # Curve는 잔액을 같은 단위로 바꾼 xp를 계산에 쓴다.
         result.append(unsafe_div(_rates[i] * _balances[i], PRECISION))
     return result`,
     annotations: [
-      { lines: [1, 18], color: "sky", note: "Token 유형에 따라 rate의 출처가 달라집니다. 같은 raw 1개가 같은 가치 단위라는 보장은 없습니다." },
-      { lines: [20, 24], color: "amber", note: "ERC-4626 share token은 underlying asset 환산값을 사용합니다." },
-      { lines: [27, 33], color: "emerald", note: "Invariant의 xᵢ는 rate×balance/1e18로 정규화한 xp입니다." },
+      { lines: [1, 18], color: "sky", note: "토큰 유형에 따라 환산율의 출처가 다르다. 최소 단위 1개가 나타내는 가치도 다를 수 있다." },
+      { lines: [20, 24], color: "amber", note: "ERC-4626 지분 토큰에는 기초 자산으로 바꾼 값을 쓴다." },
+      { lines: [27, 33], color: "emerald", note: "불변량 식의 xᵢ는 rate×balance/1e18로 단위를 맞춘 xp다." },
     ],
   },
   "curve-exchange": {
     path: "contracts/main/CurveStableSwapNG.vy · _exchange",
     lang: "python",
     highlight: [1, 30],
-    desc: "같은 commit · 실제 받은 입력을 확인한 뒤 rate·balance·A가 반영된 계산을 실행하고 min_dy를 통과해야 출력 token을 보내는 순서입니다.",
+    desc: "같은 커밋에서 입금량을 확인한 뒤 환산율과 잔액, A로 출력량을 계산한다. min_dy 조건을 충족해야 토큰을 보낸다.",
     code: `@internal
 def _exchange(sender, i, j, _dx, _min_dy, receiver, expect_optimistic_transfer):
-    # 같은 token끼리 또는 0개 교환은 시작하지 않습니다.
+    # 같은 토큰끼리 바꾸거나 0개를 교환하는 요청은 거절한다.
     assert i != j
     assert _dx > 0
 
-    # 현재 rate와 LP 귀속 잔액을 같은 transaction에서 읽습니다.
+    # 현재 환산율과 LP에게 귀속되는 잔액을 같은 거래에서 읽는다.
     rates = self._stored_rates()
     old_balances = self._balances()
     xp = self._xp_mem(rates, old_balances)
 
-    # 요청값이 아니라 pool이 실제 받은 양을 dx로 사용합니다.
+    # 풀이 실제로 받은 양을 dx로 쓴다.
     dx = self._transfer_in(i, _dx, sender, expect_optimistic_transfer)
 
-    # 입력 token을 공통 단위로 더한 뒤 invariant 경로를 실행합니다.
+    # 입력 토큰을 공통 단위로 더한 뒤 불변량을 구한다.
     x = xp[i] + unsafe_div(dx * rates[i], PRECISION)
     dy = self.__exchange(x, xp, rates, i, j)
 
-    # 사용자가 정한 최소 출력보다 작으면 transfer-out 전에 전체 revert합니다.
+    # 최저 수령량에 못 미치면 출력 전송 전에 거래를 취소한다.
     assert dy >= _min_dy, "Exchange resulted in fewer coins than expected"
 
-    # 검사를 통과한 실제 dy만 receiver에게 전송합니다.
+    # 검사를 통과한 실제 dy만 수신자에게 보낸다.
     self._transfer_out(j, dy, receiver)
     log TokenExchange(msg.sender, i, dx, j, dy)
     return dy`,
     annotations: [
-      { lines: [1, 10], color: "sky", note: "Quote가 아니라 execution 시점의 rate와 balance snapshot이 계산 입력입니다." },
-      { lines: [12, 17], color: "emerald", note: "Transfer-in 뒤 실제 받은 dx를 정규화해 새 x를 만듭니다." },
-      { lines: [19, 25], color: "rose", note: "min_dy 실패는 출력 전송뿐 아니라 입력 전송과 계산 효과도 transaction 전체에서 되돌립니다." },
+      { lines: [1, 10], color: "sky", note: "실행 시점에 읽은 환산율과 잔액이 계산의 출발점이다. 견적 시점과 다를 수 있다." },
+      { lines: [12, 17], color: "emerald", note: "입금 후 실제로 받은 dx의 단위를 맞춰 새 x를 구한다." },
+      { lines: [19, 25], color: "rose", note: "min_dy 조건을 충족하지 못하면 출력 전송을 중단하고 입력 전송과 계산 결과도 되돌린다." },
     ],
   },
   "curve-invariant": {
     path: "contracts/main/CurveStableSwapNG.vy · get_D / get_y",
     lang: "python",
     highlight: [1, 44],
-    desc: "같은 commit · 현재 xp에서 D를 구하고 입력 뒤 같은 D를 만족하는 출력 잔액 y를 최대 255번의 정수 반복으로 찾는 핵심입니다.",
+    desc: "같은 커밋에서 현재 xp로 D를 구하고 입금 뒤 같은 D를 만족하는 출력 잔액 y를 최대 255번의 정수 계산으로 찾는다.",
     code: `@pure
 @internal
 def get_D(_xp, _amp):
-    # 균형 1,500,000 / 1,500,000이면 첫 추정 D는 합계 3,000,000입니다.
+    # 잔액이 1,500,000과 1,500,000이면 D의 첫 추정값은 합계 3,000,000이다.
     S = sum(_xp)
     if S == 0:
         return 0
@@ -146,7 +146,7 @@ def get_D(_xp, _amp):
             (Ann * S / A_PRECISION + D_P * N_COINS) * D
             / ((Ann - A_PRECISION) * D / A_PRECISION + (N_COINS + 1) * D_P)
         )
-        # 1 wei 안에서 같아지면 현재 D를 사용합니다.
+        # 차이가 1 wei 이하면 현재 D를 쓴다.
         if abs(D - Dprev) <= 1:
             return D
     raise
@@ -154,7 +154,7 @@ def get_D(_xp, _amp):
 @pure
 @internal
 def get_y(i, j, x, xp, _amp, D):
-    # j를 제외한 잔액과 새 입력 x로 y의 이차식 계수를 만듭니다.
+    # j를 제외한 잔액과 새 x로 y의 이차식 계수를 구한다.
     S_ = 0
     c = D
     Ann = _amp * N_COINS
@@ -170,7 +170,7 @@ def get_y(i, j, x, xp, _amp, D):
     c = c * D * A_PRECISION / (Ann * N_COINS)
     b = S_ + D * A_PRECISION / Ann
 
-    # 같은 D를 만족하는 출력 쪽 잔액 y를 정수 반복으로 풉니다.
+    # 같은 D를 만족하는 잔액 y를 정수 계산으로 반복해 구한다.
     y = D
     for _i in range(255):
         y_prev = y
@@ -179,27 +179,27 @@ def get_y(i, j, x, xp, _amp, D):
             return y
     raise`,
     annotations: [
-      { lines: [1, 21], color: "sky", note: "get_D는 현재 normalized balances와 A에서 invariant D를 1 wei 수렴 조건으로 찾습니다." },
-      { lines: [23, 38], color: "amber", note: "get_y는 새 x를 넣되 D를 고정해 출력 자산의 남을 잔액 y를 풉니다." },
-      { lines: [40, 47], color: "emerald", note: "정수 나눗셈과 최대 반복 수까지 contract semantics의 일부입니다." },
+      { lines: [1, 21], color: "sky", note: "get_D는 단위를 맞춘 현재 잔액과 A로 D를 구한다. 직전 값과 차이가 1 wei 이하면 수렴으로 본다." },
+      { lines: [23, 38], color: "amber", note: "get_y는 새 x를 넣고 D를 고정해 출력 자산의 남은 잔액 y를 구한다." },
+      { lines: [40, 47], color: "emerald", note: "정수 나눗셈과 반복 횟수 상한도 코드에서 정한 동작의 일부다." },
     ],
   },
   "curve-output": {
     path: "contracts/main/CurveStableSwapNG.vy · __exchange",
     lang: "python",
     highlight: [1, 27],
-    desc: "같은 commit · y를 찾은 뒤 1 wei를 보수적으로 빼고 dynamic fee와 출력 token rate를 적용해 사용자가 받는 dy를 만드는 실제 코드입니다.",
+    desc: "같은 커밋에서 y를 구한 뒤 1 wei를 빼고 동적 수수료와 출력 토큰의 환산율을 적용해 실수령량 dy를 구한다.",
     code: `@internal
 def __exchange(x, _xp, rates, i, j):
-    # Ramp 중이면 현재 block.timestamp의 A를 읽습니다.
+    # 조정 중이면 현재 block.timestamp에 해당하는 A를 읽는다.
     amp = self._A()
     D = self.get_D(_xp, amp)
     y = self.get_y(i, j, x, _xp, amp, D)
 
-    # 반올림으로 pool이 더 내지 않도록 1 wei를 뺍니다.
+    # 풀이 반올림 오차로 더 내지 않도록 1 wei를 뺀다.
     dy = _xp[j] - y - 1
 
-    # 두 자산의 평균 xp가 멀어질수록 설정에 따라 fee가 커질 수 있습니다.
+    # 두 자산의 평균 xp가 벌어질수록 설정에 따라 수수료가 커질 수 있다.
     dy_fee = unsafe_div(
         dy * self._dynamic_fee(
             unsafe_div(_xp[i] + x, 2),
@@ -209,26 +209,26 @@ def __exchange(x, _xp, rates, i, j):
         FEE_DENOMINATOR
     )
 
-    # Fee를 뺀 normalized output을 token j의 실제 단위로 되돌립니다.
+    # 수수료를 뺀 뒤 토큰 j의 실제 단위로 되돌린다.
     dy = (dy - dy_fee) * PRECISION / rates[j]
 
-    # Admin 몫은 출력 자산 장부에 따로 누적합니다.
+    # 관리자 몫은 출력 자산 장부에 따로 누적한다.
     self.admin_balances[j] += unsafe_div(
         unsafe_div(dy_fee * admin_fee, FEE_DENOMINATOR) * PRECISION,
         rates[j]
     )
     return dy`,
     annotations: [
-      { lines: [1, 6], color: "sky", note: "A, D, y가 한 execution snapshot에서 연결됩니다." },
-      { lines: [8, 18], color: "amber", note: "Gross output에 보수적 1 wei와 dynamic fee를 적용합니다." },
-      { lines: [20, 27], color: "emerald", note: "마지막에 token j의 단위로 되돌린 값이 min_dy와 실제 transfer-out에 쓰입니다." },
+      { lines: [1, 6], color: "sky", note: "같은 실행에서 읽은 상태로 A와 D, y를 구한다." },
+      { lines: [8, 18], color: "amber", note: "수수료를 빼기 전 수량에서 반올림 오차에 대비해 1 wei를 뺀 뒤 동적 수수료를 적용한다." },
+      { lines: [20, 27], color: "emerald", note: "마지막에 토큰 j의 단위로 바꾼 수량으로 min_dy를 검사하고 실제 전송을 처리한다." },
     ],
   },
   "curve-ramp-a": {
     path: "contracts/main/CurveStableSwapNG.vy · _A",
     lang: "python",
     highlight: [1, 18],
-    desc: "같은 commit · A ramp 중에는 시작값과 목표값 사이를 현재 block.timestamp로 선형 보간합니다.",
+    desc: "같은 커밋에서 A를 조정하는 동안에는 현재 block.timestamp에 맞춰 시작값과 목표값 사이를 선형 보간한다.",
     code: `@view
 @internal
 def _A() -> uint256:
@@ -239,18 +239,18 @@ def _A() -> uint256:
         A0 = self.initial_A
         t0 = self.initial_A_time
 
-        # 목표 A가 더 크면 시간 경과분만큼 올립니다.
+        # 목표 A가 더 크면 경과 시간에 맞춰 올린다.
         if A1 > A0:
             return A0 + (A1 - A0) * (block.timestamp - t0) / (t1 - t0)
 
-        # 목표 A가 더 작으면 같은 방식으로 내립니다.
+        # 목표 A가 더 작으면 같은 방식으로 내린다.
         return A0 - (A0 - A1) * (block.timestamp - t0) / (t1 - t0)
 
-    # Ramp가 끝났거나 설정되지 않았으면 목표값을 사용합니다.
+    # 조정이 끝났거나 설정되지 않았으면 목표값을 쓴다.
     return A1`,
     annotations: [
-      { lines: [1, 8], color: "sky", note: "Quote와 execution의 timestamp가 다르면 ramp 중 A도 달라질 수 있습니다." },
-      { lines: [10, 18], color: "amber", note: "A는 한 번에 바뀌는 상수가 아니라 시간에 따른 상태 전이가 될 수 있습니다." },
+      { lines: [1, 8], color: "sky", note: "조정 기간에 견적 시각과 실행 시각이 다르면 A도 달라질 수 있다." },
+      { lines: [10, 18], color: "amber", note: "A는 조정 일정에 따라 시간과 함께 달라질 수 있는 값이다." },
     ],
   },
 };

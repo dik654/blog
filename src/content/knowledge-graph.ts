@@ -14830,7 +14830,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Lending reserve utilization",
     definition:
-      "현재 공급된 유동성 중 부채가 사용하는 비율을 동일 reserve의 present debt와 available 또는 total supply 기준으로 계산해 rate model 입력으로 쓰는 metric입니다.",
+      "현재 공급된 유동성 중 대출에 쓰인 비율이다. 같은 자산에서 현재 부채와 가용 자금 또는 총공급량을 기준으로 구해 이율 모형의 입력으로 쓴다.",
     canonicalHref: "/cs/blockchain/aave-v3#interest-rate",
   },
   "lending-indexed-balance-accounting": {
@@ -14839,7 +14839,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lending indexed-balance accounting",
     definition:
-      "사용자별 scaled principal을 저장하고 reserve 공통 index를 시간에 따라 전진시켜 많은 계정의 현재 공급·부채를 곱셈으로 복원하는 회계 방식입니다.",
+      "사용자별로 환산한 원금을 저장하고 자산별 공통 계수를 시간에 따라 갱신한다. 곱셈으로 여러 계정의 현재 공급 잔액과 부채를 구하는 방식이다.",
     canonicalHref: "/cs/blockchain/aave-v3#atoken-debt",
   },
   "aave-v3-kink-rate-strategy": {
@@ -14848,7 +14848,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Aave V3 optimal-utilization rate strategy",
     definition:
-      "Optimal usage 전후에 정규화된 slope1·slope2를 적용해 variable borrow rate를 만들고 supply usage와 reserve factor로 liquidity rate를 배분하는 전략입니다.",
+      "기준 사용률 앞뒤에 구간별 기울기 slope1과 slope2를 적용해 변동 차입 이율을 구한다. 공급 측 사용률과 프로토콜 몫으로 공급 이율을 계산한다.",
     canonicalHref: "/cs/blockchain/aave-v3#interest-rate",
   },
   "aave-v3-health-factor": {
@@ -14857,7 +14857,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Aave V3 health factor",
     definition:
-      "Oracle 기준 collateral 가치에 asset별 liquidation threshold를 가중해 합한 값을 현재 total debt 가치로 나눈 account liquidation 여유 metric입니다.",
+      "오라클로 평가한 담보별 가치에 청산 비율을 곱해 더한다. 그 합을 현재 총부채 가치로 나눈 계정별 청산 여유 지표다.",
     canonicalHref: "/cs/blockchain/aave-v3#liquidation",
   },
   "aave-v3-partial-liquidation": {
@@ -14866,7 +14866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Aave V3 close-factor liquidation",
     definition:
-      "Health factor·position size·source-version close factor에 따라 debtToCover를 제한하고 oracle price·bonus·protocol fee·available collateral로 실제 repay·seize 양을 정하는 흐름입니다.",
+      "HF와 담보 및 부채 규모, 버전별 청산 한도에 따라 debtToCover를 제한한다. 오라클 가격과 보상, 프로토콜 수수료, 가용 담보가 실제 상환량과 차감량을 결정한다.",
     canonicalHref: "/cs/blockchain/aave-v3#liquidation",
   },
   "aave-v3-risk-mode-boundary": {
@@ -14875,7 +14875,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Aave V3 E-Mode · isolation boundary",
     definition:
-      "E-Mode category의 correlated-asset parameters와 isolation의 borrowable asset·debt ceiling을 deployment config와 account state에 결속하는 validation 경계입니다.",
+      "배포 설정과 계정 상태에 따라 E-Mode의 자산 범주와 비율, 격리 모드에서 허용하는 차입 자산과 부채 상한을 확인하는 규칙이다.",
     canonicalHref: "/cs/blockchain/aave-v3#efficiency-mode",
   },
   "comet-single-base-market": {
@@ -14884,7 +14884,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Compound III single-base market",
     definition:
-      "Comet instance 하나에서 base asset만 공급 이자·차입 부채를 가지며 다른 listed assets는 collateral risk support로만 쓰는 market 구조입니다.",
+      "한 Comet 시장에서 기준 자산에만 공급 이자와 차입 부채가 생긴다. 나머지 목록의 자산은 담보로 위험을 뒷받침한다.",
     canonicalHref: "/cs/blockchain/compound-v3#overview",
   },
   "comet-signed-principal-model": {
@@ -14893,7 +14893,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Comet signed-principal index model",
     definition:
-      "양수 principal은 supply index, 음수 principal은 borrow index로 현재가치화하고 0 crossing에서 repay와 supply를 분리하는 base balance 모델입니다.",
+      "원금이 양수면 공급 계수, 음수면 차입 계수로 현재 가치를 구한다. 입금 뒤 잔액이 0을 넘으면 상환과 새 공급을 나눠 기록한다.",
     canonicalHref: "/cs/blockchain/compound-v3#comet-architecture",
   },
   "comet-independent-rate-curves": {
@@ -14902,7 +14902,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Comet independent supply · borrow curves",
     definition:
-      "같은 base utilization을 입력으로 사용하되 supply와 borrow가 각각 독립 base·kink·low/high slope를 가져 per-second rate를 계산하는 모델입니다.",
+      "공급과 차입 모두 같은 사용률을 입력받는다. 기본 이율과 기준점, 전후의 기울기를 각각 정해 초당 이율을 계산한다.",
     canonicalHref: "/cs/blockchain/compound-v3#comet-architecture",
   },
   "comet-borrow-liquidation-factor-separation": {
@@ -14911,7 +14911,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Comet borrow · liquidation factor separation",
     definition:
-      "새 borrow/withdraw gate에는 borrowCollateralFactor, liquidation 판정에는 더 높은 liquidateCollateralFactor를 사용해 두 위험 경계 사이 buffer를 만드는 계약입니다.",
+      "새 차입과 인출에는 borrowCollateralFactor를 적용한다. 청산 여부는 더 높은 liquidateCollateralFactor로 판단해 두 기준 사이에 여유가 생긴다.",
     canonicalHref: "/cs/blockchain/compound-v3#collateral-borrow",
   },
   "comet-absorb-reserve-liquidation": {
@@ -14920,7 +14920,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Comet reserve-funded absorb",
     definition:
-      "Liquidatable account의 debt와 collateral을 protocol balance sheet로 옮기고 base reserves가 shortfall을 부담하며 caller와 collateral buyer 역할을 분리하는 liquidation입니다.",
+      "청산 대상 계정의 부채와 담보를 프로토콜 장부로 옮기고 기준 자산 준비금으로 정산해 부족분을 부담한다. 청산 요청과 담보 구매는 별개다.",
     canonicalHref: "/cs/blockchain/compound-v3#liquidation",
   },
   "comet-collateral-sale-reserve-gate": {
@@ -14929,7 +14929,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Comet collateral-sale reserve gate",
     definition:
-      "Protocol reserves가 target 아래일 때 seized collateral을 oracle·liquidation factor·storefront factor로 할인 quote하고 buyer minAmount를 검증해 판매하는 후속 흐름입니다.",
+      "준비금이 목표보다 낮으면 오라클 가격과 청산 인정 비율, 판매 유인 비율로 담보의 할인 가격을 구한다. 구매자가 지정한 minAmount를 확인하고 판매한다.",
     canonicalHref: "/cs/blockchain/compound-v3#liquidation",
   },
   "claw-hook-event-runner-snapshot": {
@@ -19741,7 +19741,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Stablecoin arrangement function map",
     definition:
-      "Stablecoin token 뒤의 issuance·redemption·stabilization·transfer·user-interface 기능과 issuer·custodian·protocol·market owner를 연결해 한 기능의 증거를 전체 안전으로 확대하지 않는 경계입니다.",
+      "발행자와 보관 기관, 프로토콜과 시장이 발행과 상환, 가격 안정과 이전, 사용자 접근을 어떻게 맡는지 나눠 본다. 한 기능이 정상이어도 전체가 안전하다는 근거는 부족하다.",
     canonicalHref: "/cs/blockchain/stablecoin-overview#overview",
   },
   "stablecoin-target-redemption-boundary": {
@@ -19750,7 +19750,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Stablecoin target · market · redemption boundary",
     definition:
-      "Reference target, venue market price와 holder의 legal/protocol redemption claim·eligibility·settlement state를 서로 다른 evidence로 분리하는 경계입니다.",
+      "목표로 삼은 기준값과 시장별 거래 가격은 따로 기록한다. 보유자의 법적 청구권이나 프로토콜상 권리, 상환 자격과 지급 상태도 각각 다른 증거로 확인한다.",
     canonicalHref: "/cs/blockchain/stablecoin-overview#overview",
   },
   "stablecoin-backing-mechanism-risk": {
@@ -19759,7 +19759,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Stablecoin backing mechanism · risk owner",
     definition:
-      "Fiat reserve·crypto collateral·algorithmic incentive·hybrid 구조에서 reserve/custodian, oracle/liquidation, reflexive asset/liquidity의 서로 다른 loss absorption과 failure owner를 추적하는 분류입니다.",
+      "법정화폐 준비금형은 준비금과 보관 기관, 암호자산 담보형은 오라클과 담보 처분을 살핀다. 알고리즘형과 혼합형에서는 발행이 가격에 미치는 영향과 유동성을 추적해 누가 손실을 지는지 확인한다.",
     canonicalHref:
       "/cs/blockchain/stablecoin-overview#stabilization-mechanisms",
   },
@@ -19769,7 +19769,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Stablecoin stress · recovery release gate",
     definition:
-      "Mint·redeem·depeg·run·oracle·bridge·governance failures를 주입해 price, claim, reserve/collateral, queue, loss owner와 exit/rollback evidence가 조정되는지 검사하는 채택 절차입니다.",
+      "도입 전 발행과 상환, 가격 이탈과 동시 상환, 오라클과 브리지, 의사결정에 문제가 생긴 상황을 시험한다. 가격과 청구권, 준비금과 담보, 대기열과 손실 부담자를 대조하고 자산 회수나 이전 버전 복귀가 가능한지 살핀다.",
     canonicalHref: "/cs/blockchain/stablecoin-overview#stablecoin-release",
   },
   "usdc-issuer-mint-redemption-ledger": {
@@ -19778,7 +19778,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "USDC issuer mint · redemption ledger",
     definition:
-      "Eligible customer의 fiat settlement reference를 native USDC mint receipt와 연결하고 redemption burn·bank payout을 서로 다른 상태로 조정하는 issuer lifecycle입니다.",
+      "적격 고객의 은행 정산 번호와 공식 USDC 발행 기록을 연결한다. 상환할 때는 소각과 은행 지급을 서로 다른 상태로 기록한다.",
     canonicalHref: "/cs/blockchain/usdc-circle#issuance-redemption",
   },
   "usdc-reserve-circulation-snapshot": {
@@ -19787,7 +19787,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "USDC reserve · circulation snapshot boundary",
     definition:
-      "Chain·contract별 confirmed circulating supply와 issuer reserve disclosure·valuation·assurance cutoff를 맞추되 real-time proof·financial audit·즉시 상환을 별도 주장으로 남기는 경계입니다.",
+      "체인과 계약별로 확정된 유통량을 발행자의 준비금 공시, 평가와 인증의 기준 시점에 맞춘다. 실시간 증명, 재무제표 감사와 즉시 상환 여부는 각각 따로 확인한다.",
     canonicalHref: "/cs/blockchain/usdc-circle#reserve-release",
   },
   "usdc-redemption-right-market-price-boundary": {
@@ -19796,7 +19796,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "USDC token · direct redemption · market-price boundary",
     definition:
-      "Wallet의 USDC 보유, 약관과 계정 자격 아래 발행자에게 직접 1달러 상환을 요구하는 권리, 제3자 시장에서 실제 체결되는 가격을 서로 다른 층으로 보는 경계입니다.",
+      "지갑에 든 USDC와 약관과 계정 자격에 따라 발행자에게 직접 1달러를 청구할 권리, 제3자 시장의 체결가를 구분한다.",
     canonicalHref: "/cs/blockchain/usdc-circle#overview",
   },
   "usdc-admin-control-boundary": {
@@ -19805,7 +19805,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "USDC issuer admin · compliance control boundary",
     definition:
-      "Minter·pauser·blacklister·owner·proxy admin이 발행과 사고 대응을 제어하는 장점과 key compromise·pause·censorship·upgrade risk를 함께 추적하는 경계입니다.",
+      "발행과 일시 중지, 주소 차단, 소유자와 대리 계약 관리자의 권한은 사고 대응에 쓰인다. 관리 키 유출과 거래 중지, 검열과 계약 변경의 위험도 함께 살핀다.",
     canonicalHref: "/cs/blockchain/usdc-circle#reserve-release",
   },
   "usdc-reserve-income-distribution-model": {
@@ -19814,7 +19814,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "USDC reserve income · distribution-cost model",
     definition:
-      "평균 reserve balance와 return rate에서 생긴 issuer 수익이 distribution partner·blockchain transaction·other costs와 operating expense로 나뉘는 사업 구조입니다.",
+      "평균 준비금 잔액과 운용 수익률은 발행자의 수익에 영향을 준다. 여기서 유통 제휴사 비용과 블록체인 거래 비용, 기타 비용과 영업비용이 빠진다.",
     canonicalHref: "/cs/blockchain/usdc-circle#reserve-release",
   },
   "cctp-burn-attestation-mint-lifecycle": {
@@ -19823,7 +19823,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CCTP burn · attestation · mint lifecycle",
     definition:
-      "Source native USDC burn event를 typed message와 attestation으로 인증해 destination MessageTransmitter가 검증한 뒤 native USDC를 mint하는 cross-domain lifecycle입니다.",
+      "출발지에서 공식 USDC를 소각하면 정해진 형식의 메시지에 서명이 붙는다. 목적지의 MessageTransmitter가 이를 검증한 뒤 공식 USDC를 발행한다.",
     canonicalHref: "/cs/blockchain/usdc-circle#cctp-burn-mint",
   },
   "cctp-domain-message-replay-boundary": {
@@ -19832,7 +19832,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CCTP domain · message replay boundary",
     definition:
-      "CCTP version, source/destination domain, nonce, recipient, amount, finality와 message uniqueness를 결속해 wrong-domain·duplicate·late retry mint를 막는 경계입니다.",
+      "CCTP 버전과 출발지·목적지 도메인, nonce와 수령인, 수량과 확정 수준으로 메시지를 구분한다. 엉뚱한 도메인에서 발행하거나 재시도가 늦어져 중복 발행하는 일을 막는다.",
     canonicalHref: "/cs/blockchain/usdc-circle#cctp-burn-mint",
   },
   "usdc-release-gate": {
@@ -19841,7 +19841,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "USDC issuer · CCTP release gate",
     definition:
-      "Issuer mint/redemption, reserve/supply cutoff와 CCTP burn/message/mint를 wrong recipient·attestation delay·reorg·payout pause에서 조정해 exact contract generation을 채택하는 절차입니다.",
+      "수령인 오류와 서명 지연, 체인 재구성과 은행 지급 중단을 가정한다. 발행과 상환, 준비금과 공급량의 기준 시점, CCTP 소각과 메시지, 목적지 발행을 대조해 적용할 계약 버전을 정한다.",
     canonicalHref: "/cs/blockchain/usdc-circle#reserve-release",
   },
   "dai-vault-collateral-debt-state": {
@@ -19850,7 +19850,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAI Vault collateral · debt state",
     definition:
-      "Collateral type별 urn의 token collateral, normalized debt art, accumulated rate, oracle-valued safety와 external/internal DAI balances를 별도 state로 유지하는 core ledger 경계입니다.",
+      "Vat은 담보 종류별로 각 금고(urn)의 토큰 수량과 부채 기준값 art를 기록한다. 누적 계수 rate와 오라클 가격으로 보는 청산 여유, 장부 안팎의 DAI 잔액은 나눠서 확인한다.",
     canonicalHref: "/cs/blockchain/dai-maker#vault-debt-collateral",
   },
   "dai-rate-accrual-accounting": {
@@ -19859,7 +19859,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "DAI normalized-debt · rate accounting",
     definition:
-      "Vault별 normalized debt art에 collateral type 공통 accumulated rate를 곱해 current debt를 복원하고 rate/timestamp/fixed-point generation을 보존하는 회계입니다.",
+      "금고마다 기록한 art에 담보 종류별로 공통인 rate를 곱해 현재 빚을 구한다. 적용한 계수와 시각, 고정소수점 단위의 버전도 남긴다.",
     canonicalHref: "/cs/blockchain/dai-maker#vault-debt-collateral",
   },
   "dai-oracle-liquidation-boundary": {
@@ -19868,7 +19868,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAI oracle · liquidation boundary",
     definition:
-      "Oracle safety valuation과 unsafe Vault selection, Dog/Clip auction, collateral sale와 residual bad debt를 서로 다른 state·receipt로 분리하는 청산 경계입니다.",
+      "오라클을 통한 평가와 청산 대상 금고 선정, Dog와 Clip의 경매, 담보 매각과 남은 부채를 각기 다른 상태와 기록으로 구분한다.",
     canonicalHref: "/cs/blockchain/dai-maker#liquidation-peg-tools",
   },
   "dai-peg-tool-risk-boundary": {
@@ -19877,7 +19877,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAI PSM · peg-tool risk boundary",
     definition:
-      "Approved stablecoin과 DAI의 direct swap rail을 gem issuer risk, inventory/debt ceiling, fee, pause·governance와 분리해 DAI 전체 backing으로 확대하지 않는 경계입니다.",
+      "승인된 스테이블코인을 PSM에서 DAI와 직접 바꿀 때도 발행사 위험과 재고, 부채 한도와 수수료, 일시 중지와 의사결정 규칙을 따져야 한다. PSM만으로 DAI 전체를 뒷받침하는 자산을 설명할 수 없다.",
     canonicalHref: "/cs/blockchain/dai-maker#liquidation-peg-tools",
   },
   "dai-release-gate": {
@@ -19886,7 +19886,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAI module · parameter release gate",
     definition:
-      "Vat/Spot/Jug/Dog/Clip/PSM code와 block-level parameters를 pin하고 rate·oracle·auction·PSM·migration failures를 재생해 deployment generation을 채택하거나 rollback하는 절차입니다.",
+      "Vat과 Spot, Jug, Dog와 Clip, PSM의 코드와 블록별 설정을 기록한다. 계수와 오라클, 경매와 PSM, 버전 이전에 문제가 생긴 상황을 재현해 새 버전을 적용할지 이전 버전으로 돌아갈지 판단한다.",
     canonicalHref: "/cs/blockchain/dai-maker#dai-release",
   },
   "uniswap-v4-singleton-pool-key": {
@@ -20812,7 +20812,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Curve StableSwap amplification invariant",
     definition:
-      "공통 단위로 정규화한 pegged-asset balances의 합과 곱을 amplification coefficient A로 결합해 균형 부근 constant-sum과 큰 불균형의 constant-product 성질을 잇고, 같은 D를 만족하는 새 출력 잔액을 찾는 invariant입니다.",
+      "목표 가치가 비슷한 자산의 잔액을 같은 단위로 바꾼 뒤 합과 곱을 증폭 계수 A로 연결한다. 균형 부근에서 합의 성질이, 크게 기울면 곱의 성질이 강해진다. 같은 불변량 D를 만족하는 새 출력 잔액을 찾는다.",
     canonicalHref: "/cs/blockchain/curve-stable#solve-output",
   },
   "curve-normalized-balance-rate-artifact": {
@@ -20821,7 +20821,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Curve normalized-balance · rate artifact",
     definition:
-      "Token address·decimals·stored/rate-oracle value와 precision을 묶어 raw balances를 StableSwap invariant가 사용하는 공통 가치 단위 xp로 바꾸는 artifact입니다.",
+      "토큰 주소와 소수 자릿수, 저장한 환산율이나 오라클 값, 공통 배율을 함께 정한다. 이 값으로 원래 잔액을 StableSwap 계산에 쓰는 공통 단위 잔액 xp로 바꾼다.",
     canonicalHref: "/cs/blockchain/curve-stable#normalize-state",
   },
   "curve-amplification-ramp-boundary": {
@@ -20830,7 +20830,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Curve amplification-ramp boundary",
     definition:
-      "A의 시작값·목표값·시작/종료시각과 적용 block을 quote·swap receipt에 묶어 ramp 중 parameter race를 재현하는 경계입니다.",
+      "A의 시작값과 목표값, 시작과 종료 시각, 적용 블록을 견적과 교환 영수증에 연결한다. 조정 중 두 시점의 값이 달라지는 경우를 재현할 수 있다.",
     canonicalHref: "/cs/blockchain/curve-stable#amplification-risk",
   },
   "curve-depeg-inventory-risk": {
@@ -20839,7 +20839,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Curve depeg · inventory risk",
     definition:
-      "한 pegged asset의 외부 가치·상환이 무너질 때 arbitrage가 약한 asset을 pool에 집중시켜 낮은 평시 slippage와 별개로 LP inventory loss를 만드는 위험입니다.",
+      "한 자산의 외부 가치가 떨어지거나 상환이 막히면 가격 차이로 그 자산이 풀에 쏠릴 수 있다. 평소 교환 가격의 변화가 작아도 LP가 보유한 자산에서는 손실이 날 수 있다.",
     canonicalHref: "/cs/blockchain/curve-stable#amplification-risk",
   },
   "rwa-legal-claim-asset-linkage": {
@@ -20848,7 +20848,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RWA legal claim · asset linkage",
     definition:
-      "Token holder가 issuer·vehicle·reference asset에 대해 갖는 cash-flow·redemption·insolvency rights와 authoritative ownership record를 onchain balance와 구분해 연결하는 경계입니다.",
+      "토큰 보유자가 발행자나 투자 기구, 기초자산과 관련해 갖는 수익과 상환에 대한 권리, 지급 불능 때의 권리를 살핀다. 법적 소유자를 정하는 기록과 체인 잔액을 구분해 연결한다.",
     canonicalHref: "/cs/blockchain/rwa-composition#overview",
   },
   "rwa-issuer-custodian-servicer-map": {
@@ -20857,7 +20857,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RWA issuer · custodian · servicer map",
     definition:
-      "Issuer/SPV, asset custodian, servicer, administrator, transfer agent와 smart contract가 각각 보유·평가·cash collection·registry·token control 중 무엇을 책임지는지 나타낸 기능 지도입니다.",
+      "발행자와 특수목적기구(SPV), 수탁자와 자산 관리 업체, 사무관리사와 명의개서 기관, 스마트 계약이 자산 보관과 평가, 대금 회수, 등록과 토큰 관리를 어떻게 나누는지 살핀다.",
     canonicalHref: "/cs/blockchain/rwa-composition#source",
   },
   "rwa-valuation-cashflow-cutoff": {
@@ -20866,7 +20866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "RWA valuation · cash-flow cutoff",
     definition:
-      "Asset value·liability·eligible supply·coupon/redemption cash와 authoritative register를 같은 시각·통화·policy generation에서 reconcile하는 기준입니다.",
+      "자산 가치와 부채, 평가 대상 지분 수와 이자·상환 대금, 권리의 근거가 되는 등록부를 같은 시각과 통화, 같은 버전의 정책에 맞춰 대조한다.",
     canonicalHref: "/cs/blockchain/rwa-composition#claim-asset-map",
   },
   "rwa-transfer-eligibility-enforcement": {
@@ -20875,7 +20875,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RWA transfer-eligibility enforcement",
     definition:
-      "Jurisdiction·investor eligibility·allowlist와 legal register update를 mint/transfer/burn 앞에서 검사하고 mismatch를 조사 queue로 보내는 통제 경계입니다.",
+      "토큰을 발행하거나 이전 또는 소각하기 전에 관할과 투자자 자격, 허용 목록과 법적 등록부의 갱신을 확인한다. 서로 맞지 않는 건은 따로 모아 조사한다.",
     canonicalHref: "/cs/blockchain/rwa-composition#token-cashflow-control",
   },
   "rwa-onchain-composability-risk": {
@@ -20884,7 +20884,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "RWA onchain composability risk",
     definition:
-      "Stale NAV·redemption gate·thin liquidity·legal-record mismatch가 oracle·haircut·liquidation을 통해 다른 DeFi positions에 전파되는 결합 위험입니다.",
+      "오래된 NAV와 환매 제한, 부족한 유동성, 법적 기록의 불일치가 오라클 가격과 담보 할인율, 청산을 거쳐 다른 탈중앙 금융 거래에도 영향을 줄 수 있다.",
     canonicalHref: "/cs/blockchain/rwa-composition#permissioned-market-stack",
   },
   "rwa-composition-release-gate": {
@@ -20893,7 +20893,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "RWA composition release gate",
     definition:
-      "Legal opinion·asset/custody ledger·token supply·cash queue와 DeFi oracle를 같은 cutoff에서 대조하고 mismatch·insolvency·reorg fixtures로 integration을 채택하는 절차입니다.",
+      "법률 검토와 자산·수탁 장부, 토큰 공급량과 지급 대기 내역, 탈중앙 금융의 오라클을 같은 시점에 맞춰 비교한다. 기록 불일치와 지급 불능, 체인 재구성을 가정해 연동 여부를 정한다.",
     canonicalHref: "/cs/blockchain/rwa-composition#rwa-release",
   },
   "berachain-consensus-emission-boundary": {
@@ -70088,91 +70088,91 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aave-v3-kink-rate-strategy",
     relation: "prerequisite",
     reason:
-      "Reserve debt가 available liquidity에서 차지하는 usage가 optimal point 전후 variable rate의 입력입니다.",
+      "가용 자금과 부채를 합친 금액 중 빌려준 비율이 기준점 앞뒤의 변동 차입 이율을 정한다.",
   },
   {
     from: "aave-v3-kink-rate-strategy",
     to: "lending-indexed-balance-accounting",
     relation: "produces",
     reason:
-      "Liquidity·variable borrow rate의 시간 누적이 공통 reserve indexes를 전진시킵니다.",
+      "공급 이율과 변동 차입 이율이 시간에 따라 누적돼 자산별 공통 계수가 바뀐다.",
   },
   {
     from: "lending-indexed-balance-accounting",
     to: "aave-v3-health-factor",
     relation: "prerequisite",
     reason:
-      "현재 index가 반영된 collateral·debt balances를 oracle value로 바꿔 account health를 계산합니다.",
+      "현재 계수를 반영한 담보와 부채 잔액을 오라클 가격으로 환산해 계정의 청산 여유를 구한다.",
   },
   {
     from: "aave-v3-health-factor",
     to: "aave-v3-partial-liquidation",
     relation: "prerequisite",
     reason:
-      "HF 1 미만 여부와 source-version threshold가 liquidatable state와 close-factor cap을 정합니다.",
+      "HF가 1 미만인지와 코드 버전별 기준에 따라 청산 가능 여부와 한도가 정해진다.",
   },
   {
     from: "aave-v3-risk-mode-boundary",
     to: "aave-v3-health-factor",
     relation: "constrains",
     reason:
-      "E-Mode category 또는 isolation config가 account에 적용할 threshold·asset compatibility·debt ceiling을 제한합니다.",
+      "E-Mode의 자산 범주와 격리 모드의 설정에 따라 계정에 적용할 청산 비율과 함께 쓸 수 있는 자산, 부채 상한이 달라진다.",
   },
   {
     from: "comet-single-base-market",
     to: "comet-signed-principal-model",
     relation: "produces",
     reason:
-      "Base asset 하나의 supply와 borrow를 signed principal의 양·음 부호로 통합합니다.",
+      "하나의 기준 자산에서 공급과 차입을 원금의 양수와 음수로 나타낸다.",
   },
   {
     from: "lending-indexed-balance-accounting",
     to: "comet-signed-principal-model",
     relation: "extends",
     reason:
-      "공통 scaled balance×index 방식을 supply/borrow 부호와 서로 다른 rounding을 가진 signed principal로 확장합니다.",
+      "환산 잔액에 계수를 곱하는 방식을 부호 있는 원금으로 확장한다. 공급과 차입을 부호로 구별하고 반올림 방향도 달리한다.",
   },
   {
     from: "lending-reserve-utilization",
     to: "comet-independent-rate-curves",
     relation: "prerequisite",
     reason:
-      "Base present borrows/supply utilization이 두 독립 kink curve의 공통 입력이 됩니다.",
+      "기준 자산의 현재 차입액을 공급액으로 나눈 사용률이 기울기가 바뀌는 두 이율 곡선의 공통 입력이다.",
   },
   {
     from: "comet-single-base-market",
     to: "comet-independent-rate-curves",
     relation: "constrains",
     reason:
-      "Interest를 얻거나 내는 대상은 base supply·borrow이며 collateral balances에는 lending index를 적용하지 않습니다.",
+      "기준 자산을 공급하면 이자를 받고 빌리면 이자를 낸다. 담보 잔액에는 대출 이자 계수를 곱하지 않는다.",
   },
   {
     from: "comet-single-base-market",
     to: "comet-borrow-liquidation-factor-separation",
     relation: "constrains",
     reason:
-      "Collateral value는 base debt를 지원하지만 새 borrow와 liquidation에 서로 다른 factor를 사용합니다.",
+      "담보 가치는 기준 자산의 부채를 뒷받침한다. 새 차입과 청산 판단에 각각 다른 비율을 쓴다.",
   },
   {
     from: "comet-signed-principal-model",
     to: "comet-borrow-liquidation-factor-separation",
     relation: "prerequisite",
     reason:
-      "Borrow index가 반영된 negative base present value가 두 collateral liquidity sum의 debt 항이 됩니다.",
+      "차입 계수를 적용한 음수인 기준 자산 잔액이 두 담보 여유 계산에서 부채 항으로 들어간다.",
   },
   {
     from: "comet-borrow-liquidation-factor-separation",
     to: "comet-absorb-reserve-liquidation",
     relation: "prerequisite",
     reason:
-      "Liquidation-factor sum이 음수인 account만 protocol balance sheet로 absorb할 수 있습니다.",
+      "담보에 청산 비율을 적용하고 부채를 뺀 합계가 음수인 계정만 프로토콜이 인수할 수 있다.",
   },
   {
     from: "comet-absorb-reserve-liquidation",
     to: "comet-collateral-sale-reserve-gate",
     relation: "produces",
     reason:
-      "Absorb가 protocol collateral inventory와 reserve shortfall을 만들고 target reserve 아래일 때 별도 sale을 엽니다.",
+      "부채를 인수하면 프로토콜이 담보를 보유하고 준비금으로 부채를 정리한다. 준비금이 목표보다 작으면 별도 판매가 가능하다.",
   },
   {
     from: "claw-independent-reimplementation-snapshot-boundary",
@@ -75683,146 +75683,146 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "stablecoin-target-redemption-boundary",
     relation: "constrains",
     reason:
-      "각 기능 owner와 claim을 알면 target·market price를 전체 상환 보장으로 확대하지 않습니다.",
+      "기능별 책임자와 청구 상대를 구분하면 목표 가격이나 체결가만으로 전액 상환을 기대하기 어려운 이유를 알 수 있다.",
   },
   {
     from: "stablecoin-target-redemption-boundary",
     to: "stablecoin-backing-mechanism-risk",
     relation: "prerequisite",
     reason:
-      "상환 claim과 market price를 분리해야 backing mechanism별 실제 loss owner를 비교할 수 있습니다.",
+      "상환 청구권과 시장 가격을 구분해야 가치를 뒷받침하는 방식별로 실제 손실 부담자를 비교할 수 있다.",
   },
   {
     from: "stablecoin-backing-mechanism-risk",
     to: "stablecoin-release-gate",
     relation: "evaluates",
     reason:
-      "Mechanism별 reserve·oracle·liquidity failures가 stress release matrix의 입력입니다.",
+      "준비금과 오라클, 유동성에 문제가 생긴 상황을 방식별로 나눠 도입 전 시험표에 적는다.",
   },
   {
     from: "stablecoin-arrangement-function-map",
     to: "stablecoin-release-gate",
     relation: "constrains",
     reason:
-      "Release evidence를 issuer·custodian·protocol·bridge owner별로 귀속합니다.",
+      "발행자와 보관 기관, 프로토콜과 브리지를 담당하는 주체별로 도입 판단에 필요한 증거를 나눈다.",
   },
   {
     from: "stablecoin-arrangement-function-map",
     to: "usdc-issuer-mint-redemption-ledger",
     relation: "extends",
     reason:
-      "Generic issuance/redemption 기능을 Circle Mint fiat·chain receipts로 구체화합니다.",
+      "Circle Mint의 은행 입출금 기록과 체인 기록을 대조해 발행과 상환을 추적한다.",
   },
   {
     from: "stablecoin-target-redemption-boundary",
     to: "usdc-redemption-right-market-price-boundary",
     relation: "extends",
     reason:
-      "일반적인 target·redemption 경계를 Circle Mint 자격·USDC 약관·제3자 시장가격에 적용합니다.",
+      "목표 가격과 상환 조건의 차이를 Circle Mint 자격과 USDC 약관, 제3자 시장 가격으로 확인한다.",
   },
   {
     from: "usdc-redemption-right-market-price-boundary",
     to: "usdc-issuer-mint-redemption-ledger",
     relation: "constrains",
     reason:
-      "직접 상환 자격을 먼저 구분해야 burn receipt와 실제 bank payout을 같은 완료 상태로 오해하지 않습니다.",
+      "직접 상환 자격을 확인한 뒤 소각 영수증과 실제 은행 지급 기록을 따로 대조한다.",
   },
   {
     from: "usdc-issuer-mint-redemption-ledger",
     to: "usdc-reserve-circulation-snapshot",
     relation: "produces",
-    reason: "Confirmed mint·burn이 chain supply snapshot 변화량을 만듭니다.",
+    reason: "체인에서 확정된 발행과 소각에 따라 기준 시점의 공급량이 달라진다.",
   },
   {
     from: "usdc-admin-control-boundary",
     to: "usdc-issuer-mint-redemption-ledger",
     relation: "constrains",
     reason:
-      "Minter·pause·blacklist·upgrade 권한이 어떤 mint·burn 상태 전이를 허용하거나 멈출 수 있는지 제한합니다.",
+      "발행과 일시 중지, 차단 목록과 계약 교체 권한에 따라 발행이나 소각이 허용되거나 멈춘다.",
   },
   {
     from: "usdc-reserve-circulation-snapshot",
     to: "usdc-reserve-income-distribution-model",
     relation: "prerequisite",
     reason:
-      "평균 reserve 규모와 수익률의 관계를 알아야 reserve income과 유통 비용을 사업 지표로 해석할 수 있습니다.",
+      "평균 준비금 규모와 운용 수익률의 관계를 알아야 준비금 수익과 유통비를 사업 지표로 해석할 수 있다.",
   },
   {
     from: "usdc-reserve-income-distribution-model",
     to: "usdc-release-gate",
     relation: "evaluates",
     reason:
-      "Reserve income·distribution cost를 순이익으로 확대하지 않는 계산 검증이 공시 release 판정에 포함됩니다.",
+      "공시를 검토할 때 준비금 수익에서 유통비를 뺀 값을 순이익으로 해석하지 않았는지도 확인한다.",
   },
   {
     from: "usdc-issuer-mint-redemption-ledger",
     to: "cctp-burn-attestation-mint-lifecycle",
     relation: "constrains",
     reason:
-      "CCTP source/destination native supply도 authorized mint/burn accounting에 포함됩니다.",
+      "CCTP가 출발지와 목적지의 공식 토큰 공급량을 바꾼 내역도 승인된 발행과 소각 집계에 포함한다.",
   },
   {
     from: "cctp-burn-attestation-mint-lifecycle",
     to: "cctp-domain-message-replay-boundary",
     relation: "prerequisite",
     reason:
-      "Burn event와 typed message identity가 destination replay rejection의 기준입니다.",
+      "목적지에서 중복 처리를 막을 때 소각 기록과 정해진 형식의 메시지 식별 정보를 기준으로 쓴다.",
   },
   {
     from: "usdc-reserve-circulation-snapshot",
     to: "usdc-release-gate",
     relation: "evaluates",
     reason:
-      "Supply·reserve cutoff reconciliation이 issuer generation release를 결정합니다.",
+      "공급량과 준비금의 기준 시점을 대조해 발행자의 해당 계약 버전을 적용해도 될지 판단한다.",
   },
   {
     from: "cctp-domain-message-replay-boundary",
     to: "usdc-release-gate",
     relation: "evaluates",
     reason:
-      "Duplicate·wrong-domain·reorg fixtures가 CCTP contract generation 채택을 결정합니다.",
+      "중복 메시지와 잘못된 도메인, 체인 재구성의 결과를 확인해 적용할 CCTP 계약 버전을 정한다.",
   },
   {
     from: "stablecoin-backing-mechanism-risk",
     to: "dai-vault-collateral-debt-state",
     relation: "extends",
     reason:
-      "Generic crypto-collateral backing을 Vat urn·ilk debt ledger로 구체화합니다.",
+      "암호자산 담보형의 부채가 Vat의 urn과 ilk에 어떻게 기록되는지 살핀다.",
   },
   {
     from: "dai-vault-collateral-debt-state",
     to: "dai-rate-accrual-accounting",
     relation: "prerequisite",
     reason:
-      "Normalized art와 ilk identity가 있어야 accumulated rate로 current debt를 복원합니다.",
+      "금고의 art와 담보 종류(ilk)를 알아야 해당 누적 계수를 적용해 현재 빚을 구할 수 있다.",
   },
   {
     from: "dai-rate-accrual-accounting",
     to: "dai-oracle-liquidation-boundary",
     relation: "prerequisite",
     reason:
-      "Current debt와 oracle-valued collateral을 같은 시점에 비교해야 unsafe Vault를 판정합니다.",
+      "현재 빚과 오라클이 평가한 담보를 같은 시점에서 비교해야 청산 대상인지 판단할 수 있다.",
   },
   {
     from: "dai-oracle-liquidation-boundary",
     to: "dai-release-gate",
     relation: "evaluates",
     reason:
-      "Oracle·auction·bad-debt failures가 pinned module generation release를 결정합니다.",
+      "오라클과 경매, 남은 부채 처리에 문제가 생긴 상황을 시험해 해당 버전의 모듈을 적용해도 될지 정한다.",
   },
   {
     from: "dai-peg-tool-risk-boundary",
     to: "dai-release-gate",
     relation: "evaluates",
     reason:
-      "PSM issuer·inventory·pause failures가 release fixture에 포함됩니다.",
+      "PSM 자산의 발행사에 문제가 생기거나 재고가 부족하거나 교환이 중지된 상황을 도입 전에 시험한다.",
   },
   {
     from: "stablecoin-target-redemption-boundary",
     to: "dai-peg-tool-risk-boundary",
     relation: "constrains",
     reason:
-      "PSM market rail을 universal issuer redemption claim으로 확대하지 않습니다.",
+      "PSM을 통한 교환만으로 모든 보유자에게 발행자에 대한 상환 청구권이 생기지는 않는다.",
   },
   {
     from: "concentrated-liquidity-range-invariant",
@@ -76366,77 +76366,77 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "curve-stableswap-amplification-invariant",
     relation: "prerequisite",
     reason:
-      "같은 precision과 가치 단위의 balances만 invariant 입력으로 비교할 수 있습니다.",
+      "같은 배율과 가치 단위로 맞춘 잔액만 불변량 식의 입력으로 비교할 수 있다.",
   },
   {
     from: "curve-stableswap-amplification-invariant",
     to: "curve-amplification-ramp-boundary",
     relation: "constrains",
     reason:
-      "A가 curve shape를 바꾸므로 quote와 execution의 exact ramp state를 고정합니다.",
+      "A가 곡선의 모양을 바꾸므로 견적과 실행 시점에 각각 어느 조정 단계였는지 기록한다.",
   },
   {
     from: "curve-stableswap-amplification-invariant",
     to: "curve-depeg-inventory-risk",
     relation: "constrains",
     reason:
-      "균형 부근의 낮은 slippage와 외부 가치 붕괴 때의 inventory concentration은 같은 보장이 아닙니다.",
+      "균형 근처에서 가격이 적게 변해도 외부 가치가 떨어지면 한 자산에 쏠릴 위험이 남는다.",
   },
   {
     from: "stablecoin-target-redemption-boundary",
     to: "curve-depeg-inventory-risk",
     relation: "constrains",
     reason:
-      "Pool price를 issuer redemption·solvency 보장으로 확대하지 않습니다.",
+      "풀의 교환 가격만으로 발행자가 상환할 수 있거나 지급 능력이 충분하다고 판단할 수 없다.",
   },
   {
     from: "stablecoin-arrangement-function-map",
     to: "rwa-legal-claim-asset-linkage",
     relation: "extends",
     reason:
-      "Token 뒤 기능 owner 추적을 non-stablecoin real-world claims와 legal records로 확장합니다.",
+      "토큰의 기능별 책임자를 찾는 법을 실물자산에 대한 청구권과 법적 기록에도 적용한다.",
   },
   {
     from: "rwa-legal-claim-asset-linkage",
     to: "rwa-issuer-custodian-servicer-map",
     relation: "produces",
     reason:
-      "Legal claim 구조가 asset·cash·registry·token 기능별 책임 주체를 정합니다.",
+      "법적 청구권의 구조에 따라 자산과 현금, 등록부와 토큰을 각각 누가 책임지는지 달라진다.",
   },
   {
     from: "rwa-issuer-custodian-servicer-map",
     to: "rwa-valuation-cashflow-cutoff",
     relation: "prerequisite",
     reason:
-      "각 ledger owner와 clock을 알아야 NAV·cashflow·supply를 같은 cutoff에서 대조할 수 있습니다.",
+      "장부별 책임자와 갱신 시각을 확인해야 같은 기준 시각에 NAV와 현금 흐름, 공급량을 대조할 수 있다.",
   },
   {
     from: "rwa-legal-claim-asset-linkage",
     to: "rwa-transfer-eligibility-enforcement",
     relation: "constrains",
     reason:
-      "Transfer control은 holder rights와 authoritative record를 우회할 수 없습니다.",
+      "토큰의 이전을 처리할 때도 보유자의 권리와 소유자를 정하는 법적 기록을 따라야 한다.",
   },
   {
     from: "rwa-valuation-cashflow-cutoff",
     to: "rwa-onchain-composability-risk",
     relation: "prerequisite",
     reason:
-      "Stale or mismatched NAV를 식별해야 oracle·haircut·liquidation 전파를 평가할 수 있습니다.",
+      "오래됐거나 다른 기록과 맞지 않는 NAV를 찾아야 오라클 가격과 담보 할인, 청산으로 번지는 영향을 판단할 수 있다.",
   },
   {
     from: "rwa-transfer-eligibility-enforcement",
     to: "rwa-composition-release-gate",
     relation: "evaluates",
     reason:
-      "Ineligible transfer와 registry mismatch가 integration release의 negative fixtures가 됩니다.",
+      "자격이 없는 주소로 이전하려는 경우와 등록부가 맞지 않는 경우를 연동 전에 시험한다.",
   },
   {
     from: "rwa-onchain-composability-risk",
     to: "rwa-composition-release-gate",
     relation: "evaluates",
     reason:
-      "Redemption gate·thin liquidity·stale oracle stress가 DeFi integration 채택을 결정합니다.",
+      "환매 제한과 유동성 부족, 오라클의 갱신 지연을 가정해 탈중앙 금융 서비스와 연동할지 판단한다.",
   },
   {
     from: "bft-quorum-certificate",
@@ -92561,7 +92561,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {
     to: "robinhood-stock-token-rights",
     relation: "extends",
-    reason: "일반 토큰 권리 구분을 RHJ 채무증권에 적용합니다.",
+    reason: "토큰을 가졌을 때 생기는 권리를 구분하는 방법을 RHJ 채무증권에 적용한다.",
     from: "rwa-legal-claim-asset-linkage",
   },
   {
