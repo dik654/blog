@@ -1,12 +1,12 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
-/** 절 머리 그림. 주인공 "주장 한 줄"(C0·R0)의 둘째 줄이 그 절에서 따지는 주장이다. 숫자는 본문의 가정값이다. */
+/** 절 머리 그림. 주인공 "물음"(C0·R0)의 둘째 줄이 그 절에서 따지는 주장이다. 숫자는 본문의 가정값이다. */
 type Tone = ShortNode["tone"];
 const box = (id: string, col: 0 | 1, row: 0 | 1 | 2 | 3, label: string, role: string, tone: Tone = "base"): ShortNode => ({
   id, label, role, x: C[col], y: R[row], tone,
 });
-const claim = (role: string) => box("claim", 0, 0, "주장 한 줄", role, "accent");
+const claim = (role: string) => box("claim", 0, 0, "물음", role, "accent");
 const link = (from: string, to: string, label?: string) => ({ from, to, ...(label ? { label } : {}) });
 const ask = (to: string) => [{ from: "claim", to, kind: "request" as const }];
 

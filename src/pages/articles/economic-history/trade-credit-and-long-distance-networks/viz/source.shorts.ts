@@ -2,9 +2,9 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /** 본문 대응: #source — 추정 출토지, 점토판의 조항, 봉투의 인장, 말하지 않는 것. */
-/** 맨 위의 기록 한 줄에서 출발해 상자를 두 칸으로 지그재그로 놓고 앞 상자에서 다음 상자로 잇는다. */
+/** 맨 위의 은 거래에서 출발해 상자를 두 칸으로 지그재그로 놓고 앞 상자에서 다음 상자로 잇는다. */
 function draw(items: readonly (readonly [string, string, ShortNode["tone"]?])[]) {
-  const boxes = [["기록 한 줄", "은 6미나", "base"] as const, ...items];
+  const boxes = [["은 거래", "은 6미나", "base"] as const, ...items];
   const slots = [[0, 0], [0, 1], [1, 1], [1, 2], [0, 2], [0, 3]] as const;
   const nodes: ShortNode[] = boxes.map(([label, role, tone], i) => ({
     id: `n${i}`, label, role, x: C[slots[i][0]], y: R[slots[i][1]], tone: tone ?? (i === boxes.length - 1 ? "accent" : "base"),

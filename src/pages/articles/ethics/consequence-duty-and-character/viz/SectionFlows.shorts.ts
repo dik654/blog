@@ -1,6 +1,6 @@
 /**
  * ethics/consequence-duty-and-character 의 절 머리 흐름 그림(comparison 절은 LedgerForkViz가 머리 그림이다).
- * 주인공은 ‘주장 한 줄’(C0·R0, 분홍 원은 따지는 요청)이고, 아래 상자가 그 절에서 주장을 거르는 일을 보인다.
+ * 주인공은 ‘물음’(C0·R0, 분홍 원은 따지는 요청)이고, 아래 상자가 그 절에서 주장을 거르는 일을 보인다.
  * 숫자는 본문의 가정 사례 값만 쓴다. 원전의 말과 가정 사례는 상자 이름으로 구분한다.
  */
 import type { ShortDiagram, ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
@@ -15,9 +15,9 @@ const AT = {
 } as const;
 type Box = readonly [slot: keyof typeof AT, label: string, role: string, tone?: ShortNode["tone"]];
 
-/** 첫 상자는 늘 주장 한 줄이다. now는 이번 장면에서 분홍 원이 닿는 칸이다. */
+/** 첫 상자는 늘 물음이다. now는 이번 장면에서 분홍 원이 닿는 칸이다. */
 function draw(claim: string, boxes: readonly Box[], now: keyof typeof AT): ShortDiagram {
-  const nodes: ShortNode[] = [{ id: "claim", x: C[0], y: R[0], label: "주장 한 줄", role: claim, tone: "accent" }];
+  const nodes: ShortNode[] = [{ id: "claim", x: C[0], y: R[0], label: "물음", role: claim, tone: "accent" }];
   for (const [slot, label, role, tone] of boxes) {
     nodes.push({ id: slot, x: AT[slot][0], y: AT[slot][1], label, role, tone: tone ?? (slot === now ? "accent" : "base") });
   }

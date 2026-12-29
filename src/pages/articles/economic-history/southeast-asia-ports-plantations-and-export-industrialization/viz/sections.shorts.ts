@@ -3,11 +3,11 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * economic-history/southeast-asia-ports-plantations-and-export-industrialization의 절 머리 흐름 그림.
- * 절 안의 기존 그림이 절 전체를 보이지 않는 절에만 둔다. 구체물은 글 머리 그림과 같은 "기록 한 줄"이다.
+ * 절 안의 기존 그림이 절 전체를 보이지 않는 절에만 둔다. 구체물은 글 머리 그림과 같은 "장부"이다.
  * 숫자는 모두 해당 절 본문의 설명용 가정 값이다.
  */
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
-const P = (role: string): ShortNode => N("rec", "기록 한 줄", role, 0, 0, "accent");
+const P = (role: string): ShortNode => N("rec", "장부", role, 0, 0, "accent");
 const D = (nodes: ShortNode[], from?: string, to?: string, highlight?: string[]): ShortDiagram => ({
   nodes,
   ...(from && to ? { edges: [{ from, to }] } : {}),

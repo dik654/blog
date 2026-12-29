@@ -8,7 +8,7 @@ const link = (from: string, to: string): ShortEdge => ({ from, to });
 const tie = (from: string, to: string): ShortEdge => ({ from, to, dir: "none", dashed: true });
 
 type Text = readonly [label: string, title: string, subtitle: string, takeaway: string, narration: string, mentions: readonly string[]];
-/** 맨 위 "기록 한 줄" 아래에 장면마다 [왼쪽 칸, 오른쪽 칸] 한 줄을 더한다. */
+/** 맨 위 "살펴볼 점" 아래에 장면마다 [왼쪽 칸, 오른쪽 칸] 한 줄을 더한다. */
 function rows(
   subject: string,
   pairs: readonly (readonly [ShortNode, ShortNode, ShortEdge])[],
@@ -21,7 +21,7 @@ function rows(
       title,
       subtitle,
       diagram: {
-        nodes: [N("record", "기록 한 줄", subject, 0, 0, "accent"), ...shown.flatMap(([a, b]) => [a, b])],
+        nodes: [N("record", "살펴볼 점", subject, 0, 0, "accent"), ...shown.flatMap(([a, b]) => [a, b])],
         edges: [link("record", pairs[0][0].id), ...shown.map(([, , edge]) => edge)],
         highlight: [pairs[i][0].id, pairs[i][1].id],
       },

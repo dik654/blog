@@ -14,7 +14,7 @@ export const AE_SOURCE_SHORT: ShortExplainerSpec = {
       title: "감정은 사람마다 다르다",
       subtitle: "흄의 출발점",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "느낌은 제각각", 0, 0, "accent"), N("many", "감정", "서로 다름", 0, 1, "accent")],
+        nodes: [N("claim", "물음", "느낌은 제각각", 0, 0, "accent"), N("many", "감정", "서로 다름", 0, 1, "accent")],
         edges: [{ from: "claim", to: "many", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "many", kind: "request" }],
         highlight: ["many"],
@@ -28,7 +28,7 @@ export const AE_SOURCE_SHORT: ShortExplainerSpec = {
       title: "좋은 판단자에게 필요한 것",
       subtitle: "다수결이 아닌 기준",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "누구를 믿나", 0, 0, "accent"), N("many", "감정", "서로 다름", 0, 1, "base"), N("cond", "판단자 조건", "감각·연습", 1, 1, "accent"), N("joint", "공동 판단", "기준의 자리", 1, 2, "store")],
+        nodes: [N("claim", "물음", "누구를 믿나", 0, 0, "accent"), N("many", "감정", "서로 다름", 0, 1, "base"), N("cond", "판단자 조건", "감각·연습", 1, 1, "accent"), N("joint", "공동 판단", "기준의 자리", 1, 2, "store")],
         edges: [{ from: "claim", to: "cond", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "cond", kind: "request" }],
         highlight: ["cond"],
@@ -42,7 +42,7 @@ export const AE_SOURCE_SHORT: ShortExplainerSpec = {
       title: "명단 대신 과정을 검사한다",
       subtitle: "배제의 반복",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "누가 빠졌나", 0, 0, "accent"), N("cond", "판단자 조건", "감각·연습", 1, 1, "base"), N("ex", "배제", "접근 불평등", 0, 2, "warn"), N("proc", "과정 점검", "질문으로 씀", 0, 1, "accent")],
+        nodes: [N("claim", "물음", "누가 빠졌나", 0, 0, "accent"), N("cond", "판단자 조건", "감각·연습", 1, 1, "base"), N("ex", "배제", "접근 불평등", 0, 2, "warn"), N("proc", "과정 점검", "질문으로 씀", 0, 1, "accent")],
         edges: [{ from: "claim", to: "proc", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "proc", kind: "request" }],
         highlight: ["proc"],

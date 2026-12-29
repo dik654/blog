@@ -14,7 +14,7 @@ export const AE_NEED_SHORT: ShortExplainerSpec = {
       title: "고르고 지원하는 일은 피할 수 없다",
       subtitle: "편집·기획·보존·교육",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "무엇을 고를까", 0, 0, "accent"), N("pick", "선택·자원", "결정해야 함", 0, 1, "accent")],
+        nodes: [N("claim", "물음", "무엇을 고를까", 0, 0, "accent"), N("pick", "선택·자원", "결정해야 함", 0, 1, "accent")],
         edges: [{ from: "claim", to: "pick", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "pick", kind: "request" }],
         highlight: ["pick"],
@@ -28,7 +28,7 @@ export const AE_NEED_SHORT: ShortExplainerSpec = {
       title: "한 가지 기준에 맡기면 놓친다",
       subtitle: "기분·다수결·전문가",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "누구 말대로?", 0, 0, "accent"), N("pick", "선택·자원", "결정해야 함", 0, 2, "base"), N("vote", "다수결만", "낯선 것 소멸", 0, 1, "warn"), N("exp", "전문가 절대", "배제를 놓침", 1, 2, "warn")],
+        nodes: [N("claim", "물음", "누구 말대로?", 0, 0, "accent"), N("pick", "선택·자원", "결정해야 함", 0, 2, "base"), N("vote", "다수결만", "낯선 것 소멸", 0, 1, "warn"), N("exp", "전문가 절대", "배제를 놓침", 1, 2, "warn")],
         edges: [{ from: "claim", to: "vote", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "vote", kind: "request" }],
         highlight: ["vote"],
@@ -42,7 +42,7 @@ export const AE_NEED_SHORT: ShortExplainerSpec = {
       title: "절차에 사람과 권력까지 넣는다",
       subtitle: "이유를 주고받기",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "무엇을 따질까", 0, 0, "accent"), N("pick", "선택·자원", "결정해야 함", 0, 2, "base"), N("work", "작품 특징", "확인할 것", 1, 1, "base"), N("who", "판단자", "경험·권력", 0, 1, "accent")],
+        nodes: [N("claim", "물음", "무엇을 따질까", 0, 0, "accent"), N("pick", "선택·자원", "결정해야 함", 0, 2, "base"), N("work", "작품 특징", "확인할 것", 1, 1, "base"), N("who", "판단자", "경험·권력", 0, 1, "accent")],
         edges: [{ from: "claim", to: "who", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "who", kind: "request" }],
         highlight: ["who"],

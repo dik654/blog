@@ -2,13 +2,13 @@ import type { ShortEdge, ShortExplainerSpec, ShortNode } from "../../../../../co
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 절 머리 그림. 첫 칸의 ‘주장 한 줄’에서 분홍 원이 다음 칸으로 움직인다.
+ * 절 머리 그림. 첫 칸의 ‘생각’에서 분홍 원이 다음 칸으로 움직인다.
  * 하루 시간표는 본문의 설명용 가정이다. 3·6·7절 머리는 DayLedgerViz·BadFaithViz·ChangeRouteViz가 맡는다.
  */
 type Tone = ShortNode["tone"];
 type Scene = ShortExplainerSpec["scenes"][number];
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: Tone = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
-const CLAIM = (role: string) => N("claim", "주장 한 줄", role, 0, 0, "accent");
+const CLAIM = (role: string) => N("claim", "생각", role, 0, 0, "accent");
 /** 상자를 ㄹ자 순서로 잇는다. 분홍 원은 마지막 선 위를 움직인다. */
 const D = (nodes: ShortNode[]): Scene["diagram"] => {
   const edges: ShortEdge[] = nodes.slice(1).map((to, i) => ({ from: nodes[i].id, to: to.id }));

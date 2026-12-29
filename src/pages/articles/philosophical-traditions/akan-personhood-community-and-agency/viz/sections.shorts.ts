@@ -3,7 +3,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 절 머리 흐름 그림. 기존 장면형 Viz가 없는 절(overview, black-box, need, names, comparison, limits)에 둔다.
- * 첫 칸의 "주장 한 줄"에서 분홍 원이 출발해 한 칸씩 옮겨 가며, 첫 장면은 칸 셋, 뒤 장면은 칸 하나를 더한다.
+ * 첫 칸의 "생각"에서 분홍 원이 출발해 한 칸씩 옮겨 가며, 첫 장면은 칸 셋, 뒤 장면은 칸 하나를 더한다.
  */
 type Cell = readonly [label: string, role: string, tone?: ShortNode["tone"]];
 const SLOTS = [
@@ -15,7 +15,7 @@ const SLOTS = [
 ] as const;
 
 function diagram(claim: string, cells: readonly Cell[], count: number) {
-  const nodes: ShortNode[] = [{ id: "n0", label: "주장 한 줄", role: claim, ...SLOTS[0], tone: "accent" }];
+  const nodes: ShortNode[] = [{ id: "n0", label: "생각", role: claim, ...SLOTS[0], tone: "accent" }];
   cells.slice(0, count).forEach(([label, role, tone], i) => {
     nodes.push({ id: `n${i + 1}`, label, role, ...SLOTS[i + 1], tone: tone ?? "base" });
   });

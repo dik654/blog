@@ -3,10 +3,10 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * gita-action-results-and-release의 절 머리 흐름 그림(1·3·4·6·9·10절). 다른 절은 기존 그림이 절 머리를 맡는다.
- * 주인공은 글 머리 그림과 같은 ‘주장 한 줄’이고, 값은 해당 절 본문의 것이다.
+ * 주인공은 글 머리 그림과 같은 ‘물음’이고, 값은 해당 절 본문의 것이다.
  */
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const CLAIM = (role: string) => N("claim", "주장 한 줄", role, C[0], R[0], "accent");
+const CLAIM = (role: string) => N("claim", "물음", role, C[0], R[0], "accent");
 const link = (from: string, to: string) => ({ edges: [{ from, to }], pulses: [{ from, to, kind: "request" as const }] });
 
 /* 1절 overview */

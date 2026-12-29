@@ -13,7 +13,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
       subtitle: "설명용 가정",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "자원 100", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "장부", role: "자원 100", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "현지 생산", role: "35", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "해외 송금", role: "25", x: 158, y: 76, tone: "base" },
           { id: "L2", label: "관광", role: "30", x: 2, y: 150, tone: "base" },
@@ -31,7 +31,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
       subtitle: "항공·관광 충격",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "자원 75", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "장부", role: "자원 75", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "현지 생산", role: "35", x: 2, y: 76, tone: "muted" },
           { id: "R1", label: "해외 송금", role: "25→20", x: 158, y: 76, tone: "warn" },
           { id: "L2", label: "관광", role: "30→10", x: 2, y: 150, tone: "warn" },
@@ -49,7 +49,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
       subtitle: "장부의 용도",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "설명용 장부", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "장부", role: "설명용 장부", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "토지·해양", role: "권리", x: 2, y: 76, tone: "accent" },
           { id: "R1", label: "외부 연결", role: "이동·관광·재원", x: 158, y: 76, tone: "accent" },
         ],
@@ -74,7 +74,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
       subtitle: "유럽 정착 이전",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "교환망", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "교환망", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "물건", role: "식량·도구·원료", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "지식과 의무", role: "노래까지", x: 158, y: 76, tone: "accent" },
         ],
@@ -91,7 +91,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
       subtitle: "철도·항구·자본",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "토지 배분", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "토지 배분", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "토지 배분", role: "철도·항구", x: 2, y: 76, tone: "accent" },
           { id: "R1", label: "수출", role: "양모·금·농산물", x: 158, y: 76, tone: "accent" },
           { id: "R2", label: "원주민", role: "토지·생계 상실", x: 158, y: 150, tone: "warn" },
@@ -109,7 +109,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
       subtitle: "복지·재편과 섬 국가",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "20세기", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "20세기", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "호주·NZ", role: "복지→재편", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "태평양 섬", role: "외부소득 조합", x: 158, y: 76, tone: "accent" },
           { id: "R2", label: "감당할 것", role: "재난·운송비", x: 158, y: 150, tone: "warn" },
@@ -135,7 +135,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
       subtitle: "보상 없는 토지 전환",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "토지 전환", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "토지 전환", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "새 자산", role: "시장가치", x: 2, y: 76, tone: "store" },
           { id: "R1", label: "옛 권리", role: "사냥·의례·자치", x: 158, y: 76, tone: "warn" },
         ],
@@ -152,7 +152,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
       subtitle: "조약·판결·법",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "1840→1993", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "1840→1993", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "와이탕이", role: "1840 조약", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "마보 판결", role: "1992", x: 158, y: 76, tone: "accent" },
           { id: "R2", label: "권원법", role: "1993", x: 158, y: 150, tone: "accent" },
@@ -170,7 +170,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
       subtitle: "작은 섬의 현금",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "완충력", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "완충력", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "현금·일자리", role: "관광·송금", x: 2, y: 76, tone: "store" },
           { id: "R1", label: "충격 통로", role: "항공·해외 노동", x: 158, y: 76, tone: "warn" },
           { id: "R2", label: "완충 수단", role: "자산·이주권", x: 158, y: 150, tone: "accent" },
@@ -196,7 +196,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
       subtitle: "첫째 이름",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "첫째 이름", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "첫째 이름", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "친족경제", role: "원주민", x: 2, y: 76, tone: "accent" },
           { id: "R1", label: "묶는 것", role: "친족·의례·세대", x: 158, y: 76, tone: "base" },
         ],
@@ -213,7 +213,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
       subtitle: "둘째 이름",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "둘째 이름", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "둘째 이름", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "토지 전환", role: "정착민 수출", x: 2, y: 76, tone: "accent" },
           { id: "R1", label: "바뀐 땅", role: "임대·목장·광산", x: 158, y: 76, tone: "base" },
         ],
@@ -230,7 +230,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
       subtitle: "셋째 이름",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "셋째 이름", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "셋째 이름", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "소득 조합", role: "섬 외부소득", x: 2, y: 76, tone: "accent" },
           { id: "R1", label: "MIRAB", role: "1985 원형", x: 158, y: 76, tone: "base" },
           { id: "R2", label: "더한 항목", role: "관광·어업권", x: 158, y: 150, tone: "accent" },
@@ -256,7 +256,7 @@ export const MECHANISM_SPEC: ShortExplainerSpec = {
       subtitle: "호주·뉴질랜드",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "대륙", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "대륙", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "토지 권리", role: "임대·소유", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "담보·수출", role: "목장·농장·광산", x: 158, y: 76, tone: "accent" },
         ],
@@ -273,7 +273,7 @@ export const MECHANISM_SPEC: ShortExplainerSpec = {
       subtitle: "항구·은행·수요",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "가격과 몫", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "가격과 몫", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "가격 형성", role: "영국·아시아 수요", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "몫의 배분", role: "임금·세금·이익", x: 158, y: 76, tone: "accent" },
           { id: "R2", label: "원주민", role: "토지 상실", x: 158, y: 150, tone: "warn" },
@@ -291,7 +291,7 @@ export const MECHANISM_SPEC: ShortExplainerSpec = {
       subtitle: "태평양 섬",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "섬", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "섬", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "네 흐름", role: "어업권·송금 등", x: 2, y: 76, tone: "accent" },
           { id: "R1", label: "대는 곳", role: "서비스·수입품", x: 158, y: 76, tone: "base" },
           { id: "R2", label: "동시 충격", role: "재난·항공 중단", x: 158, y: 150, tone: "warn" },
@@ -317,7 +317,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
       subtitle: "NSW Treasury",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "원문", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "자료", role: "원문", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "식량·원료", role: "물건", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "지식·노래", role: "혼인 상대까지", x: 158, y: 76, tone: "accent" },
           { id: "R2", label: "조직 원리", role: "친족·의례", x: 158, y: 150, tone: "accent" },
@@ -335,7 +335,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
       subtitle: "식민 확장 이후",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "식민 이후", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "자료", role: "식민 이후", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "빼앗김", role: "토지·자원", x: 2, y: 76, tone: "warn" },
           { id: "R1", label: "적응", role: "어업·관광 등", x: 158, y: 76, tone: "accent" },
           { id: "R2", label: "자율성", role: "지키려 함", x: 158, y: 150, tone: "base" },
@@ -353,7 +353,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
       subtitle: "읽을 때의 한계",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "범위", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "자료", role: "범위", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "NSW 자료", role: "정부 개관", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "더할 자료", role: "당사자 기록", x: 158, y: 76, tone: "warn" },
         ],
@@ -378,7 +378,7 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
       subtitle: "World Bank 보고서",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "두 유형", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "두 유형", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "관광·송금", role: "팔라우 등 4국", x: 2, y: 76, tone: "accent" },
           { id: "R1", label: "주권 수입", role: "FSM 등 5국", x: 158, y: 76, tone: "accent" },
           { id: "R2", label: "따로 다룸", role: "피지·솔로몬", x: 158, y: 150, tone: "base" },
@@ -395,7 +395,7 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
       subtitle: "선박조업일제도",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "하루 단위", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "하루 단위", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "연간 상한", role: "TAE", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "나라별 몫", role: "거래 가능", x: 158, y: 76, tone: "accent" },
           { id: "R2", label: "흔드는 것", role: "가격·어군·입찰", x: 158, y: 150, tone: "warn" },
@@ -413,7 +413,7 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
       subtitle: "장기 역사와 잇기",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "현재 분석", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "현재 분석", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "현금흐름", role: "2026 보고서", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "장기 자료", role: "행정·독립·권리", x: 158, y: 76, tone: "accent" },
         ],
@@ -438,7 +438,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
       subtitle: "평균 하나의 함정",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "평균 밖", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "평균 밖", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "호주", role: "광물·서비스", x: 2, y: 76, tone: "base" },
           { id: "R1", label: "뉴질랜드", role: "농식품·관광", x: 158, y: 76, tone: "base" },
           { id: "L2", label: "파푸아뉴기니", role: "자원·농촌", x: 2, y: 150, tone: "base" },
@@ -456,7 +456,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
       subtitle: "주민 사이의 차이",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "나라 안", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "나라 안", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "주민 집단", role: "원주민·이주자", x: 2, y: 76, tone: "accent" },
           { id: "R1", label: "다른 결과", role: "토지·임금·건강", x: 158, y: 76, tone: "warn" },
         ],
@@ -473,7 +473,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
       subtitle: "함께 기록할 것",
       diagram: {
         nodes: [
-          { id: "rec", label: "기록 한 줄", role: "가정 75", x: 2, y: 2, tone: "accent" },
+          { id: "rec", label: "살펴볼 점", role: "가정 75", x: 2, y: 2, tone: "accent" },
           { id: "L1", label: "비공식 몫", role: "돌봄·자급·바다", x: 2, y: 76, tone: "warn" },
           { id: "R1", label: "함께 볼 것", role: "환율·부채·재난", x: 158, y: 76, tone: "accent" },
           { id: "R2", label: "지원 조건", role: "지원금의 조건", x: 158, y: 150, tone: "accent" },

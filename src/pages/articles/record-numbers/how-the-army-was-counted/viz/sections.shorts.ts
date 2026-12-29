@@ -5,7 +5,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 const box = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2, tone: ShortNode["tone"] = "base"): ShortNode => ({
   id, label, role, x: C[col], y: R[row], tone,
 });
-const record = (role: string) => box("record", "기록 한 줄", role, 0, 0, "accent");
+const record = (role: string) => box("record", "대상", role, 0, 0, "accent");
 
 type Link = readonly [from: string, to: string, dashed?: boolean];
 function draw(nodes: readonly ShortNode[], links: readonly Link[]): ShortDiagram {

@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../../c
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 절 머리 그림. 주인공은 "주장 한 줄"(C0·R0)이고 장면마다 칸을 하나씩 더해 그 주장을 따진다.
+ * 절 머리 그림. 주인공은 "생각"(C0·R0)이고 장면마다 칸을 하나씩 더해 그 주장을 따진다.
  * 선수의 10시간은 본문의 설명용 가정이다.
  */
 type Cell = readonly [label: string, role: string, tone?: ShortNode["tone"]];
@@ -11,7 +11,7 @@ const SLOTS = [[C[1], R[1]], [C[0], R[2]], [C[1], R[3]]] as const;
 function steps(claim: string, cells: readonly Cell[], texts: readonly Omit<ShortScene, "diagram">[]): ShortScene[] {
   return texts.map((text, step) => {
     const nodes: ShortNode[] = [
-      { id: "claim", x: C[0], y: R[0], label: "주장 한 줄", role: claim, tone: "accent" },
+      { id: "claim", x: C[0], y: R[0], label: "생각", role: claim, tone: "accent" },
       ...cells.slice(0, step + 1).map(([label, role, tone], i) => ({
         id: `n${i}`, x: SLOTS[i][0], y: SLOTS[i][1], label, role, tone: tone ?? ("base" as const),
       })),

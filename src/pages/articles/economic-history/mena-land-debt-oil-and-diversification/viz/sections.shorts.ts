@@ -2,7 +2,7 @@ import type { ShortExplainerSpec } from "../../../../../components/viz/short-exp
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 본문 절 머리의 흐름 그림(case 절은 OilShockGapViz가 맡는다). 주인공 "기록 한 줄"은 C0·R0에 있고,
+ * 본문 절 머리의 흐름 그림(case 절은 OilShockGapViz가 맡는다). 주인공 "장부"은 C0·R0에 있고,
  * 숫자·연대·이름은 모두 본문에 있는 값이다. 다른 지역 사례끼리 인과로 잇지 않는다.
  */
 
@@ -17,7 +17,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
       subtitle: "(가정) 판매액 100",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "석유 판매 100", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "석유 판매 100", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "빠지는 돈", role: "30과 10", x: C[1], y: R[0], tone: "accent" },
           { id: "n2", label: "정부 수입", role: "60", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -35,7 +35,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
       subtitle: "서비스와 기반시설",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "석유 판매 100", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "석유 판매 100", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "빠지는 돈", role: "30과 10", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "정부 수입", role: "60", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "지출", role: "40과 20", x: C[0], y: R[1], tone: "accent" },
@@ -54,7 +54,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
       subtitle: "장부가 맞아도 남는 질문",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "석유 판매 100", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "석유 판매 100", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "빠지는 돈", role: "30과 10", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "정부 수입", role: "60", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "지출", role: "40과 20", x: C[0], y: R[1], tone: "base" },
@@ -82,7 +82,7 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
       subtitle: "유전에서 나온 값",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "생산 가치 100", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "생산 가치 100", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "기업 몫", role: "비용과 이윤", x: C[1], y: R[0], tone: "accent" },
           { id: "n2", label: "국가 수입", role: "세금·로열티", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -100,7 +100,7 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
       subtitle: "예산에서 생활로",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "생산 가치 100", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "생산 가치 100", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "기업 몫", role: "비용과 이윤", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "국가 수입", role: "세금·로열티", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "정부 지출", role: "임금·보조금", x: C[0], y: R[1], tone: "accent" },
@@ -119,7 +119,7 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
       subtitle: "한 모형으로 합치지 않는다",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "생산 가치 100", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "생산 가치 100", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "기업 몫", role: "비용과 이윤", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "국가 수입", role: "세금·로열티", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "정부 지출", role: "임금·보조금", x: C[0], y: R[1], tone: "base" },
@@ -147,7 +147,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
       subtitle: "19세기 오스만·이집트",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "19세기부터", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "연표", role: "19세기부터", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "토지·조세", role: "개혁", x: C[1], y: R[0], tone: "accent" },
           { id: "n2", label: "외채", role: "면화·운하", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -165,7 +165,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
       subtitle: "1876년·1881년",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "19세기부터", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "연표", role: "19세기부터", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "토지·조세", role: "개혁", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "외채", role: "면화·운하", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "재정 통제", role: "1876·1881", x: C[0], y: R[1], tone: "accent" },
@@ -184,7 +184,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
       subtitle: "20세기",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "19세기부터", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "연표", role: "19세기부터", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "토지·조세", role: "개혁", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "외채", role: "면화·운하", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "재정 통제", role: "1876·1881", x: C[0], y: R[1], tone: "base" },
@@ -204,7 +204,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
       subtitle: "OPEC 1960년",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "19세기부터", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "연표", role: "19세기부터", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "토지·조세", role: "개혁", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "외채", role: "면화·운하", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "재정 통제", role: "1876·1881", x: C[0], y: R[1], tone: "base" },
@@ -233,7 +233,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
       subtitle: "생산계약과 회계",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "같은 매장량", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "매장량", role: "같은 매장량", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "계약·회계", role: "몫이 갈림", x: C[1], y: R[0], tone: "accent" },
           { id: "n2", label: "예산 공개", role: "돌아올 몫", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -251,7 +251,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
       subtitle: "값싼 수입",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "같은 매장량", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "매장량", role: "같은 매장량", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "계약·회계", role: "몫이 갈림", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "예산 공개", role: "돌아올 몫", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "환율 상승", role: "수출이 어려움", x: C[0], y: R[1], tone: "accent" },
@@ -270,7 +270,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
       subtitle: "두 지갑",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "같은 매장량", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "매장량", role: "같은 매장량", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "계약·회계", role: "몫이 갈림", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "예산 공개", role: "돌아올 몫", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "환율 상승", role: "수출이 어려움", x: C[0], y: R[1], tone: "base" },
@@ -298,7 +298,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
       subtitle: "지역과 기간의 권리",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "석유 양허", role: "캘 권리", x: C[1], y: R[0], tone: "accent" },
           { id: "n2", label: "재정 연결", role: "값에서 예산", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -316,7 +316,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
       subtitle: "GDP만으로는 부족",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "석유 양허", role: "캘 권리", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "재정 연결", role: "값에서 예산", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "다각화", role: "원천 넓히기", x: C[0], y: R[1], tone: "accent" },
@@ -335,7 +335,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
       subtitle: "국내 서비스의 함정",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "석유 양허", role: "캘 권리", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "재정 연결", role: "값에서 예산", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "다각화", role: "원천 넓히기", x: C[0], y: R[1], tone: "base" },
@@ -363,7 +363,7 @@ export const MECHANISM_SPEC: ShortExplainerSpec = {
       subtitle: "국내 기업과 장비",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "정부 수입 60", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "정부 수입 60", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "기반시설", role: "20 발주", x: C[1], y: R[0], tone: "accent" },
           { id: "n2", label: "임금·장비", role: "국내와 수입", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -381,7 +381,7 @@ export const MECHANISM_SPEC: ShortExplainerSpec = {
       subtitle: "이주 노동",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "정부 수입 60", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "정부 수입 60", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "기반시설", role: "20 발주", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "임금·장비", role: "국내와 수입", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "송금", role: "가족에게", x: C[0], y: R[1], tone: "accent" },
@@ -400,7 +400,7 @@ export const MECHANISM_SPEC: ShortExplainerSpec = {
       subtitle: "국부펀드",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "정부 수입 60", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "정부 수입 60", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "기반시설", role: "20 발주", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "임금·장비", role: "국내와 수입", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "송금", role: "가족에게", x: C[0], y: R[1], tone: "base" },
@@ -420,7 +420,7 @@ export const MECHANISM_SPEC: ShortExplainerSpec = {
       subtitle: "IMF와 은행을 거쳐",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "정부 수입 60", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "정부 수입 60", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "기반시설", role: "20 발주", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "임금·장비", role: "국내와 수입", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "송금", role: "가족에게", x: C[0], y: R[1], tone: "base" },
@@ -449,7 +449,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
       subtitle: "LSE의 경제사 과정",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "LSE 과정", role: "강의 설명", x: C[1], y: R[0], tone: "accent" },
           { id: "n2", label: "토지·노동", role: "법적 권리", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -467,7 +467,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
       subtitle: "교육과 공동체",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "LSE 과정", role: "강의 설명", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "토지·노동", role: "법적 권리", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "주민 생활", role: "교육·불평등", x: C[0], y: R[1], tone: "accent" },
@@ -486,7 +486,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
       subtitle: "문서와 고고학",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "장부", role: "석유 장부", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "LSE 과정", role: "강의 설명", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "토지·노동", role: "법적 권리", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "주민 생활", role: "교육·불평등", x: C[0], y: R[1], tone: "base" },
@@ -514,7 +514,7 @@ export const COMPARE_SPEC: ShortExplainerSpec = {
       subtitle: "1960년대",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "IMF 2003", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "자료", role: "IMF 2003", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "1.80달러", role: "1960년대 고정", x: C[1], y: R[0], tone: "accent" },
           { id: "n2", label: "게시가격", role: "1970 재협상", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -532,7 +532,7 @@ export const COMPARE_SPEC: ShortExplainerSpec = {
       subtitle: "1973년 뒤",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "IMF 2003", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "자료", role: "IMF 2003", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "1.80달러", role: "1960년대 고정", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "게시가격", role: "1970 재협상", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "소유권", role: "산유국으로", x: C[0], y: R[1], tone: "accent" },
@@ -551,7 +551,7 @@ export const COMPARE_SPEC: ShortExplainerSpec = {
       subtitle: "2003년 검토",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "IMF 2003", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "자료", role: "IMF 2003", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "1.80달러", role: "1960년대 고정", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "게시가격", role: "1970 재협상", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "소유권", role: "산유국으로", x: C[0], y: R[1], tone: "base" },
@@ -571,7 +571,7 @@ export const COMPARE_SPEC: ShortExplainerSpec = {
       subtitle: "GCC 6개국",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "IMF 2003", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "자료", role: "IMF 2003", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "1.80달러", role: "1960년대 고정", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "게시가격", role: "1970 재협상", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "소유권", role: "산유국으로", x: C[0], y: R[1], tone: "base" },
@@ -600,7 +600,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
       subtitle: "모로코와 이집트",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "지역 평균", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "자료", role: "지역 평균", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "모로코", role: "제조·농업", x: C[1], y: R[0], tone: "accent" },
           { id: "n2", label: "이집트", role: "인구와 운하", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -618,7 +618,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
       subtitle: "레바논은 금융",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "지역 평균", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "자료", role: "지역 평균", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "모로코", role: "제조·농업", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "이집트", role: "인구와 운하", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "걸프", role: "석유·이주", x: C[0], y: R[1], tone: "accent" },
@@ -637,7 +637,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
       subtitle: "또 다른 장부",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "지역 평균", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "자료", role: "지역 평균", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "모로코", role: "제조·농업", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "이집트", role: "인구와 운하", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "걸프", role: "석유·이주", x: C[0], y: R[1], tone: "base" },
@@ -657,7 +657,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
       subtitle: "노동운동·농민·기업",
       diagram: {
         nodes: [
-          { id: "record", label: "기록 한 줄", role: "지역 평균", x: C[0], y: R[0], tone: "accent" },
+          { id: "record", label: "자료", role: "지역 평균", x: C[0], y: R[0], tone: "accent" },
           { id: "n1", label: "모로코", role: "제조·농업", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "이집트", role: "인구와 운하", x: C[1], y: R[1], tone: "base" },
           { id: "n3", label: "걸프", role: "석유·이주", x: C[0], y: R[1], tone: "base" },

@@ -1,6 +1,6 @@
 /**
  * 절 머리 작은 흐름 그림. 7절(mechanism)은 EvidencePathViz가 맡는다.
- * 주인공 "주장 한 줄"(C0·R0)에 그 절에서 따지는 주장을 쓴다. 수치는 본문의 설명용 가정이다.
+ * 주인공 "물음"(C0·R0)에 그 절에서 따지는 주장을 쓴다. 수치는 본문의 설명용 가정이다.
  */
 import type { ShortExplainerSpec, ShortNode, ShortScene, ShortTone } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
@@ -13,7 +13,7 @@ const SLOTS = [[0, 1], [1, 1], [1, 2], [0, 2]] as const;
 
 function flow(steps: readonly Step[]): ShortScene[] {
   return steps.map(({ claim, add, ...scene }, index) => {
-    const nodes: ShortNode[] = [{ id: "claim", label: "주장 한 줄", role: claim, x: C[0], y: R[0], tone: "accent" }];
+    const nodes: ShortNode[] = [{ id: "claim", label: "물음", role: claim, x: C[0], y: R[0], tone: "accent" }];
     steps.slice(0, index + 1).forEach(({ add: [boxId, label, role, tone] }, i) => {
       const [col, row] = SLOTS[i];
       nodes.push({ id: boxId, label, role, x: C[col], y: R[row], tone: i === index ? "accent" : (tone ?? "base") });

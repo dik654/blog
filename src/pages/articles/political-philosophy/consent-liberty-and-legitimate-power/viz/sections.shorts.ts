@@ -2,13 +2,13 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 절 머리 그림(overview·black-box·picture·need·names·source·comparison·limits). 주인공은 큰 그림과 같은 "주장 한 줄"이다.
+ * 절 머리 그림(overview·black-box·picture·need·names·source·comparison·limits). 주인공은 큰 그림과 같은 "주장"이다.
  * 100가구의 수치는 본문의 가정 사례이고, 로크·밀의 내용은 본문이 옮긴 범위를 넘지 않는다.
  * case와 mechanism 절은 기존 HouseholdVoteViz·FiveChecksViz가 머리에 있다.
  */
 type Tone = ShortNode["tone"];
 const N = (id: string, label: string, role: string, x: number, y: number, tone: Tone = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const CL = (role: string) => N("claim", "주장 한 줄", role, C[0], R[0], "accent");
+const CL = (role: string) => N("claim", "주장", role, C[0], R[0], "accent");
 const ask = (from: string, to: string) => ({ from, to, kind: "request" as const });
 
 export const TOP_SPEC: ShortExplainerSpec = {

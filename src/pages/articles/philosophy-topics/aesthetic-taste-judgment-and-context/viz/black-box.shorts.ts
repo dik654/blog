@@ -14,7 +14,7 @@ export const AE_BOX_SHORT: ShortExplainerSpec = {
       title: "반응은 작품의 무언가를 향한다",
       subtitle: "느낌에서 특징으로",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "왜 지루한가", 0, 0, "accent"), N("feel", "반응", "지루함·놀라움", 0, 1, "accent"), N("feat", "작품 특징", "속도·반복", 1, 1, "base")],
+        nodes: [N("claim", "물음", "왜 지루한가", 0, 0, "accent"), N("feel", "반응", "지루함·놀라움", 0, 1, "accent"), N("feat", "작품 특징", "속도·반복", 1, 1, "base")],
         edges: [{ from: "claim", to: "feat", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "feat", kind: "request" }],
         highlight: ["feat"],
@@ -28,7 +28,7 @@ export const AE_BOX_SHORT: ShortExplainerSpec = {
       title: "견줘 본 경험이 주의를 옮긴다",
       subtitle: "비교 경험과 맥락",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "어디를 듣나", 0, 0, "accent"), N("feel", "반응", "지루함·놀라움", 0, 2, "base"), N("feat", "작품 특징", "속도·반복", 1, 1, "base"), N("cmp", "비교 경험", "주의를 바꿈", 0, 1, "accent"), N("his", "장소·역사", "기대를 만듦", 1, 2, "base")],
+        nodes: [N("claim", "물음", "어디를 듣나", 0, 0, "accent"), N("feel", "반응", "지루함·놀라움", 0, 2, "base"), N("feat", "작품 특징", "속도·반복", 1, 1, "base"), N("cmp", "비교 경험", "주의를 바꿈", 0, 1, "accent"), N("his", "장소·역사", "기대를 만듦", 1, 2, "base")],
         edges: [{ from: "claim", to: "cmp", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "cmp", kind: "request" }],
         highlight: ["cmp"],
@@ -42,7 +42,7 @@ export const AE_BOX_SHORT: ShortExplainerSpec = {
       title: "같은 특징을 두고도 말이 갈린다",
       subtitle: "계산식은 아니다",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "긴장인가 단조", 0, 0, "accent"), N("feat", "작품 특징", "같은 반복", 1, 1, "base"), N("a", "한 사람", "긴장을 만듦", 0, 1, "accent"), N("b", "다른 사람", "변화 부족", 1, 2, "warn")],
+        nodes: [N("claim", "물음", "긴장인가 단조", 0, 0, "accent"), N("feat", "작품 특징", "같은 반복", 1, 1, "base"), N("a", "한 사람", "긴장을 만듦", 0, 1, "accent"), N("b", "다른 사람", "변화 부족", 1, 2, "warn")],
         edges: [{ from: "claim", to: "a", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "a", kind: "request" }],
         highlight: ["a"],

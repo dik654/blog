@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../../c
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 절 머리 작은 흐름. 왼쪽 위 "주장 한 줄"에서 시작해 장면마다 상자 하나를 더한다.
+ * 절 머리 작은 흐름. 왼쪽 위 "말"에서 시작해 장면마다 상자 하나를 더한다.
  * fork는 서로 나란한 경우를 주장에서 따로 잇고, chain은 앞 상자를 거쳐 이어지는 순서다.
  * 사례는 본문의 설명용 가정이며, "성립하지 않을 수 있다" 같은 유보는 그대로 둔다.
  */
@@ -17,7 +17,7 @@ type Step = readonly [label: string, box: string, role: string, title: string, t
 
 function build(claim: string, link: "fork" | "chain", steps: readonly Step[]): ShortScene[] {
   return steps.map(([label, , , title, takeaway, narration, mentions, nextClaim], i) => {
-    const nodes: ShortNode[] = [{ id: "claim", label: "주장 한 줄", role: nextClaim ?? claim, x: C[0], y: R[0], tone: "accent" }];
+    const nodes: ShortNode[] = [{ id: "claim", label: "말", role: nextClaim ?? claim, x: C[0], y: R[0], tone: "accent" }];
     steps.slice(0, i + 1).forEach(([, box, role], j) => {
       nodes.push({ ...SLOTS[j], label: box, role, tone: i === j ? "accent" : "base" });
     });

@@ -14,7 +14,7 @@ export const AE_OVERVIEW_SHORT: ShortExplainerSpec = {
       title: "100명이 둘로 갈린다",
       subtitle: "첫 감상 (가정)",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "좋은 공연?", 0, 0, "accent"), N("like", "호감", "60명", 0, 1, "accent"), N("dislike", "비호감", "40명", 1, 1, "base")],
+        nodes: [N("claim", "물음", "좋은 공연?", 0, 0, "accent"), N("like", "호감", "60명", 0, 1, "accent"), N("dislike", "비호감", "40명", 1, 1, "base")],
         edges: [{ from: "claim", to: "like", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "like", kind: "request" }],
         highlight: ["like"],
@@ -28,7 +28,7 @@ export const AE_OVERVIEW_SHORT: ShortExplainerSpec = {
       title: "표는 이유를 말하지 않는다",
       subtitle: "인기와 판정",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "소수가 틀렸나", 0, 0, "accent"), N("like", "호감", "60명", 0, 2, "base"), N("dislike", "비호감", "40명", 1, 1, "base"), N("why", "이유", "표에 없음", 0, 1, "warn")],
+        nodes: [N("claim", "물음", "소수가 틀렸나", 0, 0, "accent"), N("like", "호감", "60명", 0, 2, "base"), N("dislike", "비호감", "40명", 1, 1, "base"), N("why", "이유", "표에 없음", 0, 1, "warn")],
         edges: [{ from: "claim", to: "why", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "why", kind: "request" }],
         highlight: ["why"],
@@ -42,7 +42,7 @@ export const AE_OVERVIEW_SHORT: ShortExplainerSpec = {
       title: "같은 박자가 표현도 실수도 된다",
       subtitle: "특징·경험·맥락",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "실수일까", 0, 0, "accent"), N("why", "이유", "박자를 듣는다", 0, 2, "base"), N("know", "전통 아는 이", "표현으로 봄", 0, 1, "accent"), N("new", "처음 듣는 이", "실수로 봄", 1, 1, "base")],
+        nodes: [N("claim", "물음", "실수일까", 0, 0, "accent"), N("why", "이유", "박자를 듣는다", 0, 2, "base"), N("know", "전통 아는 이", "표현으로 봄", 0, 1, "accent"), N("new", "처음 듣는 이", "실수로 봄", 1, 1, "base")],
         edges: [{ from: "claim", to: "know", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "know", kind: "request" }],
         highlight: ["know"],

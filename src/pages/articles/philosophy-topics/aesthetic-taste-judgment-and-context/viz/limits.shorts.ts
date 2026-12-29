@@ -14,7 +14,7 @@ export const AE_LIMITS_SHORT: ShortExplainerSpec = {
       title: "두 쪽 모두 영향을 받는다",
       subtitle: "전문가와 대중",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "합의면 끝인가", 0, 0, "accent"), N("exp", "전문가", "이해·편견", 0, 1, "base"), N("pub", "대중 반응", "홍보·익숙", 1, 1, "base")],
+        nodes: [N("claim", "물음", "합의면 끝인가", 0, 0, "accent"), N("exp", "전문가", "이해·편견", 0, 1, "base"), N("pub", "대중 반응", "홍보·익숙", 1, 1, "base")],
         edges: [{ from: "claim", to: "exp", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "exp", kind: "request" }],
         highlight: ["exp"],
@@ -28,7 +28,7 @@ export const AE_LIMITS_SHORT: ShortExplainerSpec = {
       title: "모든 평가의 힘이 같지는 않다",
       subtitle: "비판할 수 있는 것",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "다 똑같은가", 0, 0, "accent"), N("exp", "전문가", "이해·편견", 0, 2, "muted"), N("pub", "대중 반응", "홍보·익숙", 1, 1, "muted"), N("bad", "비판 대상", "안 보고 평가", 0, 1, "warn")],
+        nodes: [N("claim", "물음", "다 똑같은가", 0, 0, "accent"), N("exp", "전문가", "이해·편견", 0, 2, "muted"), N("pub", "대중 반응", "홍보·익숙", 1, 1, "muted"), N("bad", "비판 대상", "안 보고 평가", 0, 1, "warn")],
         edges: [{ from: "claim", to: "bad", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "bad", kind: "request" }],
         highlight: ["bad"],
@@ -42,7 +42,7 @@ export const AE_LIMITS_SHORT: ShortExplainerSpec = {
       title: "반응과 근거를 함께 내놓는다",
       subtitle: "공유할 수 있는 이유",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "무엇을 내놓나", 0, 0, "accent"), N("bad", "비판 대상", "안 보고 평가", 0, 2, "muted"), N("feel", "솔직한 반응", "좋다·싫다", 0, 1, "accent"), N("ev", "특징·맥락", "비교 범위", 1, 1, "accent")],
+        nodes: [N("claim", "물음", "무엇을 내놓나", 0, 0, "accent"), N("bad", "비판 대상", "안 보고 평가", 0, 2, "muted"), N("feel", "솔직한 반응", "좋다·싫다", 0, 1, "accent"), N("ev", "특징·맥락", "비교 범위", 1, 1, "accent")],
         edges: [{ from: "claim", to: "ev", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "ev", kind: "request" }],
         highlight: ["ev"],

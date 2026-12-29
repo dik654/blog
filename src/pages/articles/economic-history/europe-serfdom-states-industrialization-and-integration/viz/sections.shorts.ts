@@ -35,7 +35,7 @@ function flow(
   };
 }
 
-const rec = (role: string): Box => ["record", "기록 한 줄", role, 0, 0, "accent"];
+const rec = (role: string): Box => ["record", "살펴볼 점", role, 0, 0, "accent"];
 
 const duty: Box = ["duty", "의무 장부", "잔여 20", 0, 1];
 const market: Box = ["market", "시장 장부", "잔여 15", 1, 0];

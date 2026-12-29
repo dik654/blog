@@ -1,8 +1,8 @@
-// 절 첫 그림. 주인공은 "주장 한 줄"이고 사례·값은 본문의 설명용 경보 가정과 원전 설명에 있는 것만 쓴다.
+// 절 첫 그림. 주인공은 "주장"이고 사례·값은 본문의 설명용 경보 가정과 원전 설명에 있는 것만 쓴다.
 import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
-/** 상자 하나를 더하는 장면. from은 이 상자로 선을 긋는 앞 상자 번호(0은 주장 한 줄)다. */
+/** 상자 하나를 더하는 장면. from은 이 상자로 선을 긋는 앞 상자 번호(0은 주장)다. */
 type Step = {
   box: readonly [label: string, role: string, tone?: ShortNode["tone"]];
   from: number;
@@ -16,9 +16,9 @@ type Step = {
 
 const SLOTS = [[0, 0], [1, 1], [0, 2], [1, 3], [0, 3]] as const;
 
-/** 첫 장면은 주장 한 줄과 상자 하나로 시작하고, 뒤 장면은 하나씩 더한다. */
+/** 첫 장면은 주장과 상자 하나로 시작하고, 뒤 장면은 하나씩 더한다. */
 function grow(claim: string, steps: readonly Step[]): readonly ShortScene[] {
-  const boxes: Step["box"][] = [["주장 한 줄", claim, "accent"], ...steps.map((s) => s.box)];
+  const boxes: Step["box"][] = [["주장", claim, "accent"], ...steps.map((s) => s.box)];
   return steps.map((step, i) => {
     const { label, title, subtitle, takeaway, narration, mentions } = step;
     const nodes: ShortNode[] = boxes.slice(0, i + 2).map(([name, role, tone], k) => ({

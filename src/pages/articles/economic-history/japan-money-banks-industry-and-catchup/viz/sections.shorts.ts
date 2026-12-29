@@ -3,7 +3,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * economic-history/japan-money-banks-industry-and-catchup의 절 머리 흐름 그림.
- * 4·7절은 기존 연표·고리 그림이 절 머리를 맡는다. 주인공은 글 머리 그림과 같은 기록 한 줄이다.
+ * 4·7절은 기존 연표·고리 그림이 절 머리를 맡는다. 주인공은 글 머리 그림과 같은 장부이다.
  */
 type Cell = readonly [label: string, role: string];
 
@@ -15,9 +15,9 @@ const AT = [
   [1, 2],
 ] as const;
 
-/** 기록 한 줄에서 상자를 차례로 잇는다. 마지막 상자가 이번 장면의 새 요소다. */
+/** 장부에서 상자를 차례로 잇는다. 마지막 상자가 이번 장면의 새 요소다. */
 function chain(note: string, cells: readonly Cell[]) {
-  const nodes: ShortNode[] = [{ id: "record", label: "기록 한 줄", role: note, x: C[0], y: R[0], tone: "accent" }];
+  const nodes: ShortNode[] = [{ id: "record", label: "장부", role: note, x: C[0], y: R[0], tone: "accent" }];
   cells.forEach(([label, role], i) => {
     const [col, row] = AT[i];
     nodes.push({ id: `n${i}`, label, role, x: C[col], y: R[row], tone: i === cells.length - 1 ? "accent" : "base" });

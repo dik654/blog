@@ -14,7 +14,7 @@ export const AE_PICTURE_SHORT: ShortExplainerSpec = {
       title: "내 반응을 알리는 말",
       subtitle: "첫 번째 문장",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "난 이 곡이 좋다", 0, 0, "accent"), N("mine", "내 반응", "자기 보고", 0, 1, "accent")],
+        nodes: [N("claim", "물음", "난 이 곡이 좋다", 0, 0, "accent"), N("mine", "내 반응", "자기 보고", 0, 1, "accent")],
         edges: [{ from: "claim", to: "mine", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "mine", kind: "request" }],
         highlight: ["mine"],
@@ -28,7 +28,7 @@ export const AE_PICTURE_SHORT: ShortExplainerSpec = {
       title: "여럿의 반응을 세는 말",
       subtitle: "두 번째 문장",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "많이들 좋대", 0, 0, "accent"), N("mine", "내 반응", "자기 보고", 0, 1, "base"), N("crowd", "집단 분포", "몇이 좋나", 1, 1, "accent")],
+        nodes: [N("claim", "물음", "많이들 좋대", 0, 0, "accent"), N("mine", "내 반응", "자기 보고", 0, 1, "base"), N("crowd", "집단 분포", "몇이 좋나", 1, 1, "accent")],
         edges: [{ from: "claim", to: "crowd", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "crowd", kind: "request" }],
         highlight: ["crowd"],
@@ -42,7 +42,7 @@ export const AE_PICTURE_SHORT: ShortExplainerSpec = {
       title: "남이 확인할 특징을 대는 말",
       subtitle: "세 번째 문장",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "주제를 변형한다", 0, 0, "accent"), N("mine", "내 반응", "자기 보고", 0, 2, "base"), N("crowd", "집단 분포", "몇이 좋나", 1, 1, "base"), N("eval", "작품 평가", "특징·기준", 0, 1, "accent")],
+        nodes: [N("claim", "물음", "주제를 변형한다", 0, 0, "accent"), N("mine", "내 반응", "자기 보고", 0, 2, "base"), N("crowd", "집단 분포", "몇이 좋나", 1, 1, "base"), N("eval", "작품 평가", "특징·기준", 0, 1, "accent")],
         edges: [{ from: "claim", to: "eval", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "eval", kind: "request" }],
         highlight: ["eval"],

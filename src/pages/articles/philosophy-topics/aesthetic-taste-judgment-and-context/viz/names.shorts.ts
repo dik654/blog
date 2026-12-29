@@ -14,7 +14,7 @@ export const AE_NAMES_SHORT: ShortExplainerSpec = {
       title: "작품의 성격을 평가한다",
       subtitle: "첫 번째 이름",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "우아한가", 0, 0, "accent"), N("j", "미적 판단", "성격 평가", 0, 1, "accent")],
+        nodes: [N("claim", "물음", "우아한가", 0, 0, "accent"), N("j", "미적 판단", "성격 평가", 0, 1, "accent")],
         edges: [{ from: "claim", to: "j", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "j", kind: "request" }],
         highlight: ["j"],
@@ -28,7 +28,7 @@ export const AE_NAMES_SHORT: ShortExplainerSpec = {
       title: "차이를 알아보고 편견을 살핀다",
       subtitle: "두 번째 이름",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "차이가 들리나", 0, 0, "accent"), N("j", "미적 판단", "성격 평가", 0, 1, "base"), N("t", "훈련된 취향", "차이·편견", 1, 1, "accent")],
+        nodes: [N("claim", "물음", "차이가 들리나", 0, 0, "accent"), N("j", "미적 판단", "성격 평가", 0, 1, "base"), N("t", "훈련된 취향", "차이·편견", 1, 1, "accent")],
         edges: [{ from: "claim", to: "t", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "t", kind: "request" }],
         highlight: ["t"],
@@ -42,7 +42,7 @@ export const AE_NAMES_SHORT: ShortExplainerSpec = {
       title: "같은 침묵도 자리에 따라 다르다",
       subtitle: "세 번째 이름",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "이 침묵은 왜", 0, 0, "accent"), N("j", "미적 판단", "성격 평가", 0, 2, "base"), N("t", "훈련된 취향", "차이·편견", 1, 1, "base"), N("x", "미적 맥락", "전통·조건", 0, 1, "accent")],
+        nodes: [N("claim", "물음", "이 침묵은 왜", 0, 0, "accent"), N("j", "미적 판단", "성격 평가", 0, 2, "base"), N("t", "훈련된 취향", "차이·편견", 1, 1, "base"), N("x", "미적 맥락", "전통·조건", 0, 1, "accent")],
         edges: [{ from: "claim", to: "x", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "x", kind: "request" }],
         highlight: ["x"],

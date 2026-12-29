@@ -14,7 +14,7 @@ export const AE_COMPARE_SHORT: ShortExplainerSpec = {
       title: "미적 성질은 감각 조건과 이어진다",
       subtitle: "시블리 1959",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "이건 긴장인가", 0, 0, "accent"), N("low", "색·소리", "비미적 조건", 0, 1, "base"), N("high", "균형·긴장", "미적 성질", 1, 1, "accent")],
+        nodes: [N("claim", "물음", "이건 긴장인가", 0, 0, "accent"), N("low", "색·소리", "비미적 조건", 0, 1, "base"), N("high", "균형·긴장", "미적 성질", 1, 1, "accent")],
         edges: [{ from: "claim", to: "high", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "high", kind: "request" }],
         highlight: ["high"],
@@ -28,7 +28,7 @@ export const AE_COMPARE_SHORT: ShortExplainerSpec = {
       title: "무관심에서 출발하는 물음도 있다",
       subtitle: "칸트 1790",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "무엇이 판단인가", 0, 0, "accent"), N("kant", "무관심", "칸트 1790", 0, 1, "accent"), N("ask", "쾌·주의", "사회적 실천", 1, 2, "base")],
+        nodes: [N("claim", "물음", "무엇이 판단인가", 0, 0, "accent"), N("kant", "무관심", "칸트 1790", 0, 1, "accent"), N("ask", "쾌·주의", "사회적 실천", 1, 2, "base")],
         edges: [{ from: "claim", to: "kant", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "kant", kind: "request" }],
         highlight: ["kant"],
@@ -42,7 +42,7 @@ export const AE_COMPARE_SHORT: ShortExplainerSpec = {
       title: "한 목록이 다 설명하지는 않는다",
       subtitle: "음악·그림·건축·음식",
       diagram: {
-        nodes: [N("claim", "주장 한 줄", "하나의 기준?", 0, 0, "accent"), N("kant", "무관심", "칸트 1790", 1, 1, "muted"), N("media", "매체별 특징", "감각·맥락", 1, 2, "base"), N("keep", "공통 개념", "함께 쓰기", 0, 1, "accent")],
+        nodes: [N("claim", "물음", "하나의 기준?", 0, 0, "accent"), N("kant", "무관심", "칸트 1790", 1, 1, "muted"), N("media", "매체별 특징", "감각·맥락", 1, 2, "base"), N("keep", "공통 개념", "함께 쓰기", 0, 1, "accent")],
         edges: [{ from: "claim", to: "keep", dashed: true, dir: "none" }],
         pulses: [{ from: "claim", to: "keep", kind: "request" }],
         highlight: ["keep"],
