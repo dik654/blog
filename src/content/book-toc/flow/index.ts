@@ -1,4 +1,5 @@
 import { TEE_BOOK_FLOW } from "./tee.ts";
+import { CRYPTO_BOOK_FLOW } from "./crypto.ts";
 import { ISMS_AML_BOOK_FLOW } from "./isms-aml.ts";
 import { SAAS_BOOK_FLOW } from "./saas.ts";
 import { AI_BOOK_FLOW } from "./ai.ts";
@@ -33,6 +34,7 @@ export const BOOK_FLOWS: Readonly<Record<string, Readonly<Record<string, BookFlo
   saas: SAAS_BOOK_FLOW,
   "isms-aml": ISMS_AML_BOOK_FLOW,
   tee: TEE_BOOK_FLOW,
+  crypto: CRYPTO_BOOK_FLOW,
 };
 
 export function getBookFlow(category: string, layer: FlowLayer, id: string): BookFlowEntry | undefined {
