@@ -17,6 +17,7 @@
 // --progress: .ops-logs/article_bigpicture_progress.md를 갱신한다(전 위치·커밋 칸은 기존 값을 유지).
 import fs from "node:fs";
 import { chromium } from "playwright";
+import { createSweepBrowser } from "./lib/sweep-browser.mjs";
 import { ARTICLE_FLOWS } from "../src/content/book-toc/flow/article-flows.ts";
 import { BOOK_FLOWS } from "../src/content/book-toc/flow/index.ts";
 import { BOOK_BRANCHES } from "../src/content/book-toc/flow/branches.ts";
@@ -118,116 +119,123 @@ function measureInPage({ checks, expected, chapter }) {
   return out;
 }
 
-const browser = await chromium.launch();
+const browser = createSweepBrowser(() => chromium.launch());
 const results = [];
 let failed = false;
-for (const route of routes) {
+async function measureViewport(page, result, vp) {
+  const { route } = result;
   const scenes = ledger.get(route);
   const expected = positions.get(route);
-  const result = { route, processed: !!scenes, widths: {}, failures: [] };
-  for (const vp of VIEWPORTS) {
-    const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: "reduce" });
-    const page = await context.newPage();
-    await page.goto(`${base}${articleHref(route)}`, { waitUntil: "networkidle", timeout: 120000 });
-    await page.waitForSelector("#root article h1", { timeout: 60000 });
-    const tag = `@${vp.name}`;
-    const head = page.locator("#root [data-article-head]");
-    const fig = head.locator("[data-article-big-picture] figure[data-viz=short-explainer]");
-    if (scenes || await head.count()) {
-      await page.locator("#root [data-article-content] section[id] h2").first().waitFor({ timeout: 30000 });
-      await fig.locator('svg[role="img"]:visible').first().waitFor({ timeout: 30000 }).catch(() => {});
-    }
-    await page.evaluate(() => document.fonts.ready);
-    const checks = await page.evaluateHandle(createArticleHeadChecks);
-    const chapter = scenes ? undefined : chapterScenes.get(route);
-    const m = await page.evaluate(measureInPage, { checks, expected, chapter });
-    if (chapter && !m.hasHead) {
-      for (const issue of m.issues) result.failures.push(tag + " " + issue);
-      if (m.beforeHead.length || !m.position || !m.current || m.position.top < m.headerBottom || m.horizontalOverflow) {
-        result.failures.push(tag + " 위치 띠가 첫 화면에서 가려졌거나 그림 앞에 다른 내용이 있다");
-      }
-    }
-    if (m.hasHead) {
-      for (const issue of m.issues) result.failures.push(tag + " " + issue);
-      if (scenes && !expected) result.failures.push(tag + " 원장에서 글 위치를 찾을 수 없다");
-      if (m.unowned.length) result.failures.push(tag + " 본문 절 id가 없는 제목 " + m.unowned.join(", "));
-      if (new Set(m.sectionIds).size !== m.sectionIds.length) result.failures.push(tag + " 본문 절이나 제목이 중복됐다");
-    }
-    m.sceneStages = [];
-    const count = await fig.locator('svg[role="img"]').count();
-    if (await head.count() === 1 && await fig.count() === 1) {
-      const targets = scenes?.map((s) => s.target) ?? m.sectionIds;
-      if (count !== targets.length || m.sectionIds.join("|") !== targets.join("|")) {
-        result.failures.push(`${tag} 본문 절과 장면이 일치하지 않는다. 본문 ${m.sectionIds.join(", ")}, 장면 ${count}개`);
-      }
-      // 실제 버튼을 한 번씩 눌러 이동한다. 겹쳐 둔 다른 장면이 클릭을 막는 경우도 잡는다.
-      for (let index = 0; index < count; index++) {
-        const id = targets[index];
-        try {
-          if (index > 0) {
-            const control = vp.width >= 640
-              ? fig.locator("[data-viz-desktop-controls] button[aria-pressed]").nth(index)
-              : fig.locator('button[aria-label="다음 장면"]');
-            await control.click({ timeout: 5000 });
-          }
-          const scene = fig.locator('svg[role="img"]').nth(index);
-          await scene.waitFor({ state: "visible", timeout: 5000 });
-          const button = head.locator("[data-article-head-targets] [data-flow-target]").nth(index);
-          await button.waitFor({ state: "visible", timeout: 5000 });
-          const box = await checks.evaluate((dom, i) => dom.scene(i), index);
-          m.sceneStages.push(box);
-          if (!id) throw Error("이동할 본문 절 id가 없다");
-          await button.click({ timeout: 5000 });
-          // 해시가 바뀌고 제목과 실제 첫 그림이 나타난 뒤, 배치가 안정된 다음 프레임에서 한 번 더 확인한다.
-          await page.waitForFunction(({ checks, id }) => !!checks.arrival(id), { checks, id }, { timeout: 5000 });
-          box.arrival = await checks.evaluate(async (dom, target) => {
-            await document.fonts.ready;
-            await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-            return dom.arrival(target);
-          }, id);
-          if (!box.arrival) throw Error("이동 뒤 절 제목이나 첫 그림의 위치가 바뀌었다");
-        } catch (error) {
-          result.failures.push(`${tag} 장면 ${index + 1} → #${id} 이동 실패. ${error.message.split("\n")[0]}`);
-          break;
-        }
-      }
-    }
-    m.allScenesInFirstScreen = count > 0 && m.sceneStages.length === count && m.sceneStages.every((b) => b && b.top >= m.headerBottom && b.bottom <= m.viewportHeight);
-    result.widths[vp.name] = m;
-    const processed = result.processed || m.hasHead;
-    if (result.processed && !m.hasHead) result.failures.push(`${tag} 원장에 있는 글인데 화면에 글 머리 그림이 없다`);
-    if (processed && m.hasHead && !m.stageInFirstScreen) {
-      result.failures.push(`${tag} 큰 그림 무대 svg가 첫 화면(${m.viewportHeight}px) 안에 완전히 들어오지 않는다(top ${m.stage?.top ?? "없음"}, bottom ${m.stage?.bottom ?? "없음"})`);
-    }
-    if (processed && m.hasHead && !m.allScenesInFirstScreen) {
-      const bad = m.sceneStages.map((b, i) => (b && b.top >= m.headerBottom && b.bottom <= m.viewportHeight ? null : `${i + 1}(${b ? `${b.top}-${b.bottom}` : "없음"})`)).filter(Boolean);
-      result.failures.push(`${tag} 첫 화면에 모든 장면이 들어오는지 확인하지 못했다 (측정 ${m.sceneStages.length}/${count}, 이탈 ${bad.join(", ") || "없음"})`);
-    }
-    if (processed && m.hasHead && m.headRoute !== route) result.failures.push(`${tag} 다른 글의 머리 그림이 열렸다(${m.headRoute})`);
-    if (processed && m.position && !m.current) {
-      result.failures.push(`${tag} 현재 글 이름이 비었거나 위치 그림과 다르다(목록 "${m.pageLabel}", 그림 "${m.stepLabel}")`);
-    }
-    if (processed && m.position && (m.position.top < m.headerBottom || m.position.bottom > (m.stage?.top ?? 0))) {
-      result.failures.push(`${tag} 현재 위치가 표시되지 않거나 위치 그림이 첫 화면의 큰 그림 위에 없다`);
-    }
-    if (processed && m.hasHead && !m.position) result.failures.push(`${tag} 위치 그림([data-article-head-position])이 없다(장 흐름 장면의 position 입력·일·출력이 있어야 그려진다)`);
-    if (processed && m.sectionsWithoutHeadViz > 0) result.failures.push(`${tag} 절 머리 그림이 없는 절 ${m.sectionsWithoutHeadViz}/${m.sections}: ${m.sectionsWithoutHeadVizIds.join(", ")}`);
-    if (processed && m.beforeHead.length) result.failures.push(`${tag} 큰 그림 앞에 글·접힌 상자가 남아 있다: ${m.beforeHead.join(" | ")}`);
-    if (processed && m.horizontalOverflow) result.failures.push(`${tag} 가로로 넘친다`);
-    await checks.dispose();
-    await context.close();
+  await page.goto(`${base}${articleHref(route)}`, { waitUntil: "networkidle", timeout: 120000 });
+  await page.waitForSelector("#root article h1", { timeout: 60000 });
+  const tag = `@${vp.name}`;
+  const head = page.locator("#root [data-article-head]");
+  const fig = head.locator("[data-article-big-picture] figure[data-viz=short-explainer]");
+  if (scenes || await head.count()) {
+    await page.locator("#root [data-article-content] section[id] h2").first().waitFor({ timeout: 30000 });
+    await fig.locator('svg[role="img"]:visible').first().waitFor({ timeout: 30000 }).catch(() => {});
   }
-  if (result.failures.length) failed = true;
-  results.push(result);
-  const w1 = result.widths["1440"], w2 = result.widths["390"];
-  console.log(`${route}${result.processed ? " [처리]" : ""}: 1440 큰 그림 ${w1.stage ? `${w1.stage.top}-${w1.stage.bottom}` : "없음"}, 390 ${w2.stage ? `${w2.stage.top}-${w2.stage.bottom}` : "없음"}, 글자 구간 최장 ${w2.longestTextRunPx}px, 절 머리 그림 없는 절 ${w2.sectionsWithoutHeadViz}/${w2.sections}, 그림 svg ${w2.vizCount.svg}·HTML ${w2.vizCount.html}`);
-  for (const f of result.failures) console.log(`  실패 ${f}`);
+  await page.evaluate(() => document.fonts.ready);
+  const checks = await page.evaluateHandle(createArticleHeadChecks);
+  const chapter = scenes ? undefined : chapterScenes.get(route);
+  const m = await page.evaluate(measureInPage, { checks, expected, chapter });
+  if (chapter && !m.hasHead) {
+    for (const issue of m.issues) result.failures.push(tag + " " + issue);
+    if (m.beforeHead.length || !m.position || !m.current || m.position.top < m.headerBottom || m.horizontalOverflow) {
+      result.failures.push(tag + " 위치 띠가 첫 화면에서 가려졌거나 그림 앞에 다른 내용이 있다");
+    }
+  }
+  if (m.hasHead) {
+    for (const issue of m.issues) result.failures.push(tag + " " + issue);
+    if (scenes && !expected) result.failures.push(tag + " 원장에서 글 위치를 찾을 수 없다");
+    if (m.unowned.length) result.failures.push(tag + " 본문 절 id가 없는 제목 " + m.unowned.join(", "));
+    if (new Set(m.sectionIds).size !== m.sectionIds.length) result.failures.push(tag + " 본문 절이나 제목이 중복됐다");
+  }
+  m.sceneStages = [];
+  const count = await fig.locator('svg[role="img"]').count();
+  if (await head.count() === 1 && await fig.count() === 1) {
+    const targets = scenes?.map((s) => s.target) ?? m.sectionIds;
+    if (count !== targets.length || m.sectionIds.join("|") !== targets.join("|")) {
+      result.failures.push(`${tag} 본문 절과 장면이 일치하지 않는다. 본문 ${m.sectionIds.join(", ")}, 장면 ${count}개`);
+    }
+    // 실제 버튼을 한 번씩 눌러 이동한다. 겹쳐 둔 다른 장면이 클릭을 막는 경우도 잡는다.
+    for (let index = 0; index < count; index++) {
+      const id = targets[index];
+      try {
+        if (index > 0) {
+          const control = vp.width >= 640
+            ? fig.locator("[data-viz-desktop-controls] button[aria-pressed]").nth(index)
+            : fig.locator('button[aria-label="다음 장면"]');
+          await control.click({ timeout: 5000 });
+        }
+        const scene = fig.locator('svg[role="img"]').nth(index);
+        await scene.waitFor({ state: "visible", timeout: 5000 });
+        const button = head.locator("[data-article-head-targets] [data-flow-target]").nth(index);
+        await button.waitFor({ state: "visible", timeout: 5000 });
+        const box = await checks.evaluate((dom, i) => dom.scene(i), index);
+        m.sceneStages.push(box);
+        if (!id) throw Error("이동할 본문 절 id가 없다");
+        await button.click({ timeout: 5000 });
+        // 해시가 바뀌고 제목과 실제 첫 그림이 나타난 뒤, 배치가 안정된 다음 프레임에서 한 번 더 확인한다.
+        await page.waitForFunction(({ checks, id }) => !!checks.arrival(id), { checks, id }, { timeout: 5000 });
+        box.arrival = await checks.evaluate(async (dom, target) => {
+          await document.fonts.ready;
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          return dom.arrival(target);
+        }, id);
+        if (!box.arrival) throw Error("이동 뒤 절 제목이나 첫 그림의 위치가 바뀌었다");
+      } catch (error) {
+        result.failures.push(`${tag} 장면 ${index + 1} → #${id} 이동 실패. ${error.message.split("\n")[0]}`);
+        break;
+      }
+    }
+  }
+  m.allScenesInFirstScreen = count > 0 && m.sceneStages.length === count && m.sceneStages.every((b) => b && b.top >= m.headerBottom && b.bottom <= m.viewportHeight);
+  result.widths[vp.name] = m;
+  const processed = result.processed || m.hasHead;
+  if (result.processed && !m.hasHead) result.failures.push(`${tag} 원장에 있는 글인데 화면에 글 머리 그림이 없다`);
+  if (processed && m.hasHead && !m.stageInFirstScreen) {
+    result.failures.push(`${tag} 큰 그림 무대 svg가 첫 화면(${m.viewportHeight}px) 안에 완전히 들어오지 않는다(top ${m.stage?.top ?? "없음"}, bottom ${m.stage?.bottom ?? "없음"})`);
+  }
+  if (processed && m.hasHead && !m.allScenesInFirstScreen) {
+    const bad = m.sceneStages.map((b, i) => (b && b.top >= m.headerBottom && b.bottom <= m.viewportHeight ? null : `${i + 1}(${b ? `${b.top}-${b.bottom}` : "없음"})`)).filter(Boolean);
+    result.failures.push(`${tag} 첫 화면에 모든 장면이 들어오는지 확인하지 못했다 (측정 ${m.sceneStages.length}/${count}, 이탈 ${bad.join(", ") || "없음"})`);
+  }
+  if (processed && m.hasHead && m.headRoute !== route) result.failures.push(`${tag} 다른 글의 머리 그림이 열렸다(${m.headRoute})`);
+  if (processed && m.position && !m.current) {
+    result.failures.push(`${tag} 현재 글 이름이 비었거나 위치 그림과 다르다(목록 "${m.pageLabel}", 그림 "${m.stepLabel}")`);
+  }
+  if (processed && m.position && (m.position.top < m.headerBottom || m.position.bottom > (m.stage?.top ?? 0))) {
+    result.failures.push(`${tag} 현재 위치가 표시되지 않거나 위치 그림이 첫 화면의 큰 그림 위에 없다`);
+  }
+  if (processed && m.hasHead && !m.position) result.failures.push(`${tag} 위치 그림([data-article-head-position])이 없다(장 흐름 장면의 position 입력·일·출력이 있어야 그려진다)`);
+  if (processed && m.sectionsWithoutHeadViz > 0) result.failures.push(`${tag} 절 머리 그림이 없는 절 ${m.sectionsWithoutHeadViz}/${m.sections}: ${m.sectionsWithoutHeadVizIds.join(", ")}`);
+  if (processed && m.beforeHead.length) result.failures.push(`${tag} 큰 그림 앞에 글·접힌 상자가 남아 있다: ${m.beforeHead.join(" | ")}`);
+  if (processed && m.horizontalOverflow) result.failures.push(`${tag} 가로로 넘친다`);
+  await checks.dispose();
 }
-if (args.includes("--ledger")) {
-  const { checkBookHeads } = await import("./check-book-heads.mjs");
-  if ((await checkBookHeads(browser, base)).length) failed = true;
+
+try {
+  for (const route of routes) {
+    const scenes = ledger.get(route);
+    const result = { route, processed: !!scenes, widths: {}, failures: [] };
+    for (const vp of VIEWPORTS) {
+      const options = { viewport: { width: vp.width, height: vp.height }, reducedMotion: "reduce" };
+      await browser.withPage(route + " @" + vp.name, options, (page) => measureViewport(page, result, vp));
+    }
+    if (result.failures.length) failed = true;
+    results.push(result);
+    const w1 = result.widths["1440"], w2 = result.widths["390"];
+    console.log(`${route}${result.processed ? " [처리]" : ""}: 1440 큰 그림 ${w1.stage ? `${w1.stage.top}-${w1.stage.bottom}` : "없음"}, 390 ${w2.stage ? `${w2.stage.top}-${w2.stage.bottom}` : "없음"}, 글자 구간 최장 ${w2.longestTextRunPx}px, 절 머리 그림 없는 절 ${w2.sectionsWithoutHeadViz}/${w2.sections}, 그림 svg ${w2.vizCount.svg}·HTML ${w2.vizCount.html}`);
+    for (const f of result.failures) console.log(`  실패 ${f}`);
+  }
+  if (args.includes("--ledger")) {
+    const { checkBookHeads } = await import("./check-book-heads.mjs");
+    if ((await checkBookHeads(browser, base)).length) failed = true;
+  }
+} finally {
+  await browser.close();
 }
-await browser.close();
 
 if (progress) {
   fs.mkdirSync(".ops-logs", { recursive: true });

@@ -3,6 +3,7 @@
 // 글 머리 전수 검사(measure-article-head.mjs --ledger)에서도 같은 검사를 실행한다.
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { createSweepBrowser } from "./lib/sweep-browser.mjs";
 import { createServer } from "vite";
 import { articleHref } from "./lib/route-href.mjs";
 
@@ -77,8 +78,7 @@ export async function checkBookHeads(browser, base) {
   const last = longest.volume.parts.flatMap(part => part.chapters).at(-1);
   const prefix = new URL(base).pathname.replace(/\/$/, "");
   const failures = [];
-  for (const [width, height] of [[390, 800], [1440, 900], [320, 700]]) {
-    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+  async function inspectWidth(page, width) {
     let checked = 0;
     page.on("pageerror", error => failures.push(width + " " + page.url() + " " + error.message));
     const visit = async (path, key) => {
@@ -102,45 +102,45 @@ export async function checkBookHeads(browser, base) {
       for (const issue of issues) failures.push(width + " " + page.url() + " " + key + " " + issue);
       checked++;
     };
-    try {
-      const chapterUrl = longest.book.category + "?vol=" + longest.volume.id + "&ch=" + last.id;
-      await visit(articleHref(chapterUrl), "chapter:" + last.id);
-      const arrival = await page.evaluate(async (id) => {
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const chapter = document.getElementById("book-chapter-" + id);
-        const y = Math.round(chapter.getBoundingClientRect().top);
-        const header = Math.round(document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0);
-        const margin = Number.parseFloat(getComputedStyle(chapter).scrollMarginTop) || 0;
-        const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
-        const open = chapter.querySelector(":scope > button")?.getAttribute("aria-expanded") === "true";
-        return { y, header, margin, remaining, open };
-      }, last.id);
-      const { y, header, margin, remaining, open } = arrival;
-      if (!open || y < header - 1 || y > Math.max(margin, header) + 16 && (remaining > 1 || y >= height - 44)) {
-        failures.push(width + " " + chapterUrl + " 장 링크 도착 위치 " + JSON.stringify(arrival));
-      }
-      for (const { path, owner, index } of pages) {
-        await visit(path, "book:" + owner);
-        await check(owner, "book", owner, null, index);
-      }
-      for (const { category, volumes } of books) {
-        for (const volume of volumes) {
-          await visit(articleHref(category + "?vol=" + volume.id), "volume:" + volume.id);
-          await check(category, "volume", volume.id);
-          const toggle = page.locator("#root main [data-book-toggle-all]");
-          if ((await toggle.innerText()).includes("펼치기")) await toggle.click();
-          await page.waitForFunction(count =>
-            document.querySelectorAll('#root main [data-flow-figure^="chapter:"]').length === count, volume.chapterCount);
-          for (const part of volume.parts) {
-            await check(category, "part", part.id, volume.id);
-            for (const chapter of part.chapters) await check(category, "chapter", chapter.id, volume.id);
-          }
+    const chapterUrl = longest.book.category + "?vol=" + longest.volume.id + "&ch=" + last.id;
+    await visit(articleHref(chapterUrl), "chapter:" + last.id);
+    const arrival = await page.evaluate(async (id) => {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const chapter = document.getElementById("book-chapter-" + id);
+      const y = Math.round(chapter.getBoundingClientRect().top);
+      const header = Math.round(document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0);
+      const margin = Number.parseFloat(getComputedStyle(chapter).scrollMarginTop) || 0;
+      const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
+      const open = chapter.querySelector(":scope > button")?.getAttribute("aria-expanded") === "true";
+      return { y, header, margin, remaining, open };
+    }, last.id);
+    const { y, header, margin, remaining, open } = arrival;
+    if (!open || y < header - 1 || y > Math.max(margin, header) + 16 && (remaining > 1 || y >= height - 44)) {
+      failures.push(width + " " + chapterUrl + " 장 링크 도착 위치 " + JSON.stringify(arrival));
+    }
+    for (const { path, owner, index } of pages) {
+      await visit(path, "book:" + owner);
+      await check(owner, "book", owner, null, index);
+    }
+    for (const { category, volumes } of books) {
+      for (const volume of volumes) {
+        await visit(articleHref(category + "?vol=" + volume.id), "volume:" + volume.id);
+        await check(category, "volume", volume.id);
+        const toggle = page.locator("#root main [data-book-toggle-all]");
+        if ((await toggle.innerText()).includes("펼치기")) await toggle.click();
+        await page.waitForFunction(count =>
+          document.querySelectorAll('#root main [data-flow-figure^="chapter:"]').length === count, volume.chapterCount);
+        for (const part of volume.parts) {
+          await check(category, "part", part.id, volume.id);
+          for (const chapter of part.chapters) await check(category, "chapter", chapter.id, volume.id);
         }
       }
-    } finally {
-      await page.close();
     }
     console.log(width + "px 첫 화면에서 책·권·부·장 그림 " + checked + "곳 확인");
+  }
+  for (const [width, height] of [[390, 800], [1440, 900], [320, 700]]) {
+    const options = { viewport: { width, height }, reducedMotion: "reduce" };
+    await browser.withPage("목차 @" + width, options, (page) => inspectWidth(page, width));
   }
   for (const failure of failures) console.error(failure);
   return failures;
@@ -149,7 +149,7 @@ export async function checkBookHeads(browser, base) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const opt = process.argv.indexOf("--base");
   const base = (opt === -1 ? "http://127.0.0.1:4291/blog" : process.argv[opt + 1]).replace(/\/$/, "");
-  const browser = await chromium.launch();
+  const browser = createSweepBrowser(() => chromium.launch());
   try {
     if ((await checkBookHeads(browser, base)).length) process.exitCode = 1;
   } finally {

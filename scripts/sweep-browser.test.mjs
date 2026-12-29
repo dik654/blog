@@ -92,3 +92,42 @@ test("Chromium 탭의 종료 응답이 없으면 다음 화면을 새 브라우�
   assert.deepEqual(log.map((entry) => entry.label), ["first @mobile"]);
   assert.ok(browsers.every((browser) => !browser.isConnected()));
 });
+
+test("글 검사 도중 탭 열기나 측정에 실패하면 탭을 정리하고 원인을 전한다", async () => {
+  const events = [];
+  const runner = createSweepBrowser(async () => ({
+    newContext: async ({ label }) => ({
+      newPage: async () => {
+        if (label === "open") throw new Error("열기 실패");
+        return { label };
+      },
+      close: async () => { events.push("close " + label); },
+    }),
+    close: async () => { events.push("browser"); },
+  }), assert.fail);
+  await assert.rejects(runner.withPage("article", { label: "open" }, assert.fail), /열기 실패/);
+  await assert.rejects(runner.withPage("book", { label: "measure" }, async () => {
+    events.push("inspect");
+    throw new Error("측정 실패");
+  }), /측정 실패/);
+  assert.equal(await runner.withPage("next", { label: "next" }, async (page) => page.label), "next");
+  await runner.close();
+  assert.deepEqual(events, ["close open", "inspect", "close measure", "close next", "browser"]);
+});
+
+test("목차와 글을 번갈아 확인할 때 종료 지연으로 측정 결과가 바뀌지 않는다", { timeout: 5000 }, async () => {
+  const log = [];
+  let launches = 0;
+  const runner = createSweepBrowser(async () => {
+    const number = ++launches;
+    return {
+      newContext: async () => ({ newPage: async () => number, close: number === 1 ? stuck : broken }),
+      close: async () => {},
+    };
+  }, (entry) => log.push(entry.label), { contextMs: 20 });
+  assert.equal(await runner.withPage("목차 @320", {}, async (page) => page), 1);
+  await assert.rejects(runner.withPage("글 @390", {}, async () => { throw new Error("도착 실패"); }), /도착 실패/);
+  await runner.close();
+  assert.equal(launches, 2);
+  assert.deepEqual(log, ["목차 @320", "글 @390"]);
+});

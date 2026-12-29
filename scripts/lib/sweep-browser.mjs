@@ -1,5 +1,7 @@
 // 측정이 끝난 탭의 종료를 무한히 기다리지 않는다. 측정 오류와 종료 지연은 따로 기록한다.
-export function createSweepBrowser(launch, report, { contextMs = 15_000, browserMs = 30_000 } = {}) {
+const warn = ({ label, reason }) => console.warn(label + " 탭 종료 실패로 브라우저를 교체한다. " + reason);
+
+export function createSweepBrowser(launch, report = warn, { contextMs = 15_000, browserMs = 30_000 } = {}) {
   let browser;
 
   async function closeWithin(target, ms) {
@@ -39,6 +41,15 @@ export function createSweepBrowser(launch, report, { contextMs = 15_000, browser
       } catch (error) {
         report({ label, reason: String(error).slice(0, 220) });
         await retire(label);
+      }
+    },
+    async withPage(label, options, measure) {
+      const context = await this.newContext(options);
+      try {
+        const page = await context.newPage();
+        return await measure(page);
+      } finally {
+        await this.finishContext(context, label);
       }
     },
     close: () => retire("sweep"),
