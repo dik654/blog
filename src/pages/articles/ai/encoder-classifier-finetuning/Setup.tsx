@@ -99,7 +99,7 @@ export default function Setup() {
         <ShortExplainer spec={EN_RUN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            아래는 transformers 공식 문서의 문장 분류 예(Trainer, DataCollatorWithPadding, eval_strategy)를 이 과제에 맞춰 바꾼 것으로, 이 서버에는 GPU 학습 환경이 없어 실행하지 않았다. 판은 transformers 5.27.1과 sklearn의 f1_score를 기준으로 적었고(2026-12-25 확인), 쓰는 시점의 문서와 옵션 이름을 다시 맞춰 봐야 한다.
+            아래는 transformers 공식 문서의 문장 분류 예(Trainer, DataCollatorWithPadding, eval_strategy)를 이 과제에 맞춰 바꾼 것으로, 작성 환경에는 GPU 학습 장비가 없어 실행하지 않았다. 판은 transformers 5.27.1과 sklearn의 f1_score를 기준으로 적었고(2026-12-25 확인), 쓰는 시점의 문서와 옵션 이름을 다시 맞춰 봐야 한다.
           </p>
         </div>
         <CodePanel title="학습 한 번: 후보 인코더 × 건수 × 학습률 × 시드" code={TRAIN_CODE} lang="python" />

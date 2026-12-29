@@ -24,7 +24,7 @@ export default function Overview() {
           먼저 시퀀스 모델의 gradient 경로를 이해하고 LSTM cell을 구현한 다음, feature 축 정규화와 train/eval 분기를 더한다. 기능마다 앞 글에서 만든 파라미터 순회와 자동 미분 계약을 그대로 다시 쓰기 때문에, 세 글을 차례로 읽으면 미니 프레임워크가 한 단계씩 자란다.
         </p>
         <p>
-          Release에서는 분리한 네 gate와 fused projection의 forward·gradient를 같은 weight로 비교하고, batch·sequence 경계마다 reset·carry·detach receipt를 남긴다. Constant input LayerNorm, 반복 ID Embedding, dropout train/eval, checkpoint 직전·직후의 RNG는 negative fixture로 고정한다.
+          Release에서는 분리한 네 gate와 fused projection의 forward·gradient를 같은 weight로 비교하고, batch·sequence 경계마다 reset·carry·detach 기록을 남긴다. Constant input LayerNorm, 반복 ID Embedding, dropout train/eval, checkpoint 직전·직후의 RNG는 negative fixture로 고정한다.
         </p>
         <p>
           shape와 finite 값, analytic/finite-difference gradient, continuous/resume 결과가 모두 허용 오차 안에 들어온 다음에야 새 implementation을 채택한다.

@@ -66,7 +66,7 @@ export const HPO_CASE: ShortExplainerSpec = {
   ],
   [
     { label: "조건", title: "학습률만 다르게 두고 조건을 맞춘다", subtitle: "2,000번 갱신", show: 2, takeaway: "**A·B·C**의 비용은 10 GPU분씩이다", narration: "A·B·C는 같은 분할과 계산법, 2,000번 갱신과 같은 seed 정책을 쓴다.", mentions: ["A·B·C"] },
-    { label: "점수", title: "선택 손실이 가장 작은 B를 고른다", subtitle: "작을수록 좋다", show: 3, takeaway: "**B 선택**에서 30 GPU분을 다 쓴다", narration: "선택 손실이 0.24, 0.20, 0.22라서 B 선택이 나온다. 30 GPU분을 다 쓴다.", mentions: ["선택 손실", "B 선택"] },
+    { label: "점수", title: "선택 손실이 가장 작은 B를 고른다", subtitle: "작을수록 좋다", show: 3, takeaway: "30 GPU분을 다 쓰고 **B 선택**이 나온다", narration: "세 후보에 10 GPU분씩, 30 GPU분을 다 쓴다. 선택 손실이 0.24, 0.20, 0.22라서 B 선택이 나온다.", mentions: ["선택 손실", "B 선택"] },
     { label: "새 시험", title: "따로 평가한 0.23을 0.20과 함께 남긴다", subtitle: "두 값", show: 4, takeaway: "**독립 평가** 0.23은 고를 때 본 값이 아니다", narration: "고른 B 절차를 굳혀 독립 평가를 하면 0.23이다. 두 값을 함께 남긴다.", mentions: ["독립 평가"] },
   ],
   ),
@@ -143,7 +143,7 @@ export const HPO_PAPER: ShortExplainerSpec = {
   [
     { label: "후보", title: "식은 시험한 유한한 후보 위에서 정의된다", subtitle: "282쪽 식(4)", show: 2, takeaway: "**후보 집합**에 A·B·C를 넣는다", narration: "논문의 식은 후보 집합의 Ψ 값을 견준다. 넣는 것은 실제로 시험한 설정이다.", mentions: ["후보 집합", "Ψ 값"] },
     { label: "선택", title: "가장 작은 값의 설정이 λ̂다", subtitle: "이상적 최적과 구별", show: 3, takeaway: "**λ̂**는 B다", narration: "Ψ 값이 0.24, 0.20, 0.22면 λ̂는 B다. 전 공간의 최적과는 근사 기호로 구별한다.", mentions: ["λ̂", "Ψ 값"] },
-    { label: "한계", title: "관측 못 한 설정과 미래 위험은 모른다", subtitle: "식이 말하지 않는 것", show: 4, takeaway: "**보장 없음**까지가 식의 범위다", narration: "0.20이 실제 미래 위험과 같다는 보장 없음, 관측하지 않은 설정의 점수도 알 수 없다.", mentions: ["보장 없음"] },
+    { label: "한계", title: "관측 못 한 설정과 미래 위험은 모른다", subtitle: "식이 말하지 않는 것", show: 4, takeaway: "미래 위험과 같다는 **보장 없음**", narration: "이 식은 0.20이 실제 미래 위험과 같다는 보장 없음이라는 한계가 있고, 관측하지 않은 설정의 점수도 알 수 없다.", mentions: ["보장 없음"] },
   ],
   ),
 };

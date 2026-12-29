@@ -11,8 +11,8 @@ const SOURCES: ReadonlyArray<{ label: string; href: string; note: string }> = [
   { label: "Palantir Foundry: 온톨로지 설계 모범 사례", href: "https://www.palantir.com/docs/foundry/ontology/ontology-best-practices", note: "원칙 넷의 우선순위, 원천이 아니라 현실을 모델링, 이름 예시, 인터페이스 대 깊은 상속, 파일 한 장의 개체 셋. 2026-12-25 확인(요약 도구)" },
   { label: "Palantir Foundry: 설계 안티패턴", href: "https://www.palantir.com/docs/foundry/ontology/ontology-anti-patterns", note: "행위 난립, 타임머신, 신 객체, 부엌 싱크대, 모호한 이름, 시스템 사일로. 2026-12-25 확인(요약 도구)" },
   { label: "Palantir Foundry: 설계 검증", href: "https://palantir.com/docs/foundry/ontology/ontology-design-validation/", note: "만들지 않은 사람에게 시키기, 기록 항목, 사람과 에이전트 결과 네 갈래, 합격선 숫자가 없음. 2026-12-25 확인(요약 도구)" },
-  { label: "TOVE 역량 질문 방법론 (Grüninger & Fox, 1995)", href: "https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf", note: "동기 시나리오 → 비공식 역량 질문 순서. 스캔 PDF라 이번 작업에서는 글자를 읽지 못했고 조사 노트의 확인에 기댐" },
-  { label: "Ontology Development 101 (Noy & McGuinness, 2001)", href: "https://protege.stanford.edu/publications/ontology_development/ontology101.pdf", note: "일곱 항목과 세 기본 규칙. 이번에는 접속이 안 돼 조사 노트의 확인에 기댐" },
+  { label: "TOVE 역량 질문 방법론 (Grüninger & Fox, 1995)", href: "https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf", note: "동기 시나리오 → 비공식 역량 질문 순서. 스캔 PDF라 글자는 읽지 못했고 앞선 조사의 확인에 기댐" },
+  { label: "Ontology Development 101 (Noy & McGuinness, 2001)", href: "https://protege.stanford.edu/publications/ontology_development/ontology101.pdf", note: "일곱 항목과 세 기본 규칙. 접속이 안 돼 앞선 조사의 확인에 기댐" },
 ];
 
 /** 본문 대응: 7(naming) → 8(drill) → 9(sources-check) → review. 숫자는 ../ontology-design-from-decisions.tsx 머리 주석의 공유 숫자. */
@@ -122,7 +122,7 @@ export default function Naming() {
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            확인하지 못한 것도 적는다. 1995년 논문과 2001년 입문서의 본문 글자는 이번에 직접 대조하지 못했다. 링크 양쪽 이름을 따로 짓는 방식과 &quot;질문 묶음이 회귀 시험이 된다&quot;는 문장은 조사 노트의 확인을 따랐고, 품목 분류를 참조 데이터로 두라는 권고는 문서가 아니라 일반 실무의 판단이다. 3절의 SQL은 SQLite로만 돌렸고 RDF·그래프 엔진에서는 실행하지 않았다.
+            확인하지 못한 것도 적는다. 1995년 논문과 2001년 입문서의 본문 글자는 직접 대조하지 못했다. 링크 양쪽 이름을 따로 짓는 방식과 &quot;질문 묶음이 회귀 시험이 된다&quot;는 문장은 앞선 조사의 확인을 따랐고, 품목 분류를 참조 데이터로 두라는 권고는 문서가 아니라 일반 실무의 판단이다. 3절의 SQL은 SQLite로만 돌렸고 RDF·그래프 엔진에서는 실행하지 않았다.
           </p>
         </div>
       </section>

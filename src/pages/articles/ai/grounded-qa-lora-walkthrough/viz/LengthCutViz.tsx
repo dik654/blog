@@ -36,7 +36,7 @@ export default function LengthCutViz() {
       eyebrow="길이 제한"
       title="max_length를 어디에 두면 줄의 끝(답)이 잘리는지"
       description="가로는 한 건의 토큰 길이, 세로선은 길이 지표와 제한 후보다. 지표는 가정이고 분포 모양은 그리지 않았다."
-      note="가정 값이며 실제 자료의 분포가 아닙니다."
+      note="가정 값이며 실제 자료의 분포가 아니다."
       ariaLabel="길이 제한 장면 선택"
       scenes={SCENES}
       render={(active) => {

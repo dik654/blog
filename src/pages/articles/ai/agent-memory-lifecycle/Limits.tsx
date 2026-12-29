@@ -11,7 +11,7 @@ const SOURCES: ReadonlyArray<{ label: string; href: string; note: string }> = [
   {
     label: "Anthropic Engineering, The components of agent memory (2026-11-06)",
     href: "https://www.anthropic.com/engineering/components-of-agent-memory",
-    note: "네 층, 오프라인 정리, 맨 위 층은 작게, 한 문서에 한 주체(57개 중 41개 대 57개), 틀린 메모, 파일 기반과 검색 기반, 압축은 범위 밖. 요약 도구로 읽었고 수치는 글의 평가 조건",
+    note: "네 층, 오프라인 정리, 맨 위 층은 작게, 한 문서에 한 주체(57개 중 41개 대 57개), 틀린 메모, 파일 기반과 검색 기반, 압축은 범위 밖. 요약본으로 확인했고 수치는 글의 평가 조건",
   },
   {
     label: "Claude Platform Docs, Memory tool",
@@ -21,7 +21,7 @@ const SOURCES: ReadonlyArray<{ label: string; href: string; note: string }> = [
   {
     label: "Claude Code Docs, How Claude remembers your project",
     href: "https://code.claude.com/docs/en/memory",
-    note: "지시 파일은 사람이 쓰고 자동 메모는 모델이 씀, 색인 처음 200줄 또는 25KB를 세션 시작에 읽음, 주제 파일은 필요할 때 읽음, 지시 파일 200줄 안팎 권고. 요약 도구로 읽음",
+    note: "지시 파일은 사람이 쓰고 자동 메모는 모델이 씀, 색인 처음 200줄 또는 25KB를 세션 시작에 읽음, 주제 파일은 필요할 때 읽음, 지시 파일 200줄 안팎 권고. 요약본으로 확인",
   },
   {
     label: "Anthropic Engineering, Effective context engineering for AI agents (2025-09-29)",
@@ -36,7 +36,7 @@ const SOURCES: ReadonlyArray<{ label: string; href: string; note: string }> = [
   {
     label: "OpenAI, Harness engineering: leveraging Codex in an agent-first world (2026-02-11)",
     href: "https://openai.com/index/harness-engineering/",
-    note: "지시 파일은 백과사전이 아니라 목차, 약 100줄, 저장소가 기록의 원천, 낡은 문서를 고치는 정리 에이전트. 요약 도구로 읽음",
+    note: "지시 파일은 백과사전이 아니라 목차, 약 100줄, 저장소가 기록의 원천, 낡은 문서를 고치는 정리 에이전트. 요약본으로 확인",
   },
   {
     label: "Agent Development Kit, Memory",
@@ -150,10 +150,10 @@ export default function Limits() {
             확인하지 못한 것도 있다. OpenAI 쪽에서는 이 장에서 쓸 만큼 메모리를 직접 설명한 문서를 찾지 못해 다루지 않았고, Google의 관리형 메모리 서비스는 Agent Development Kit 문서의 한 쪽만 읽어서 구현 세부를 쓰지 않았다.
           </p>
           <p className="leading-7">
-            Anthropic 메모리 글의 수치(57개 중 41개, 61퍼센트 대 53퍼센트)는 요약 도구로 읽었고 그 글의 평가 조건에서 나온 값이라 일반화하지 않았다. 정리 작업의 적절한 주기와, 정리 작업이 만든 메모를 어떻게 검증하는지는 글도 열린 질문이라고 적는다.
+            Anthropic 메모리 글의 수치(57개 중 41개, 61퍼센트 대 53퍼센트)는 원문 전체가 아니라 요약본으로 확인했고, 그 글의 평가 조건에서 나온 값이라 일반화하지 않았다. 정리 작업의 적절한 주기와, 정리 작업이 만든 메모를 어떻게 검증하는지는 글도 열린 질문이라고 적는다.
           </p>
           <p className="leading-7">
-            모델 이름과 가격은 쓰지 않았다. 색인 상한 200줄과 25KB는 Claude Code 문서의 현재 값이라 제품 버전에 따라 바뀔 수 있으니, 쓰는 시점의 문서를 다시 봐야 한다.
+            색인 상한 200줄과 25KB는 Claude Code 문서의 현재 값이라 제품 버전에 따라 바뀔 수 있으니, 쓰는 시점의 문서를 다시 봐야 한다.
           </p>
         </div>
         <ProgressiveDetail

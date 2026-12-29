@@ -44,7 +44,7 @@ export default function Opening() {
         </div>
         <CalculationWalkthrough
           title="계산 장부 · 틀린 답 46건을 나눠 순서를 정한다"
-          question="결핍별 건수를 알면 무엇부터 해야 점수가 가장 많이 오를까요?"
+          question="결핍별 건수를 알면 무엇부터 해야 점수가 가장 많이 오를까?"
           scope="설명용 가정이다. 평가셋 100문항, 프롬프트만 쓴 기준선 54문항 정답, 수단별로 고쳐지는 건수는 가정(검색 15건, LoRA 14건)이다."
           steps={[
             { label: "틀린 답", expression: "100 − 54", result: "46건", reason: "기준선에서 틀린 문항이 풀어야 할 전체 문제다." },

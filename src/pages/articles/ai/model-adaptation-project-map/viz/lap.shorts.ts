@@ -18,7 +18,7 @@ const SHIP = N("ship", "내보내기", "merged/", C[0], R[3], "accent");
 
 export const ADAPTATION_LAP_SHORT: ShortExplainerSpec = {
   id: "adaptation-lap-files",
-  tag: "1장 · 한 바퀴",
+  tag: "5절 · 한 바퀴",
   question: "프로젝트 한 바퀴를 돌면 어떤 파일이 어떤 순서로 남을까?",
   scenes: [
     {
@@ -47,7 +47,7 @@ export const ADAPTATION_LAP_SHORT: ShortExplainerSpec = {
     },
     {
       label: "자료",
-      title: "모은 자료는 훈련·검증·시험으로 어떻게 가를까요?",
+      title: "모은 자료는 훈련·검증·시험으로 어떻게 가를까?",
       subtitle: "평가셋과 겹치는 글은 이때 뺀다",
       diagram: {
         nodes: [EVAL, BASE, RAW, SPLIT],

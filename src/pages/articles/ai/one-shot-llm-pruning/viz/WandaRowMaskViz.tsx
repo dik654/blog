@@ -25,7 +25,7 @@ type Mode = "inputs" | "magnitude" | "score" | "wanda" | "shifted";
 const SCENES: readonly { label: string; summary: string; note: string; mode: Mode }[] = [
   {
     label: "한 output row의 네 연결",
-    summary: "|w|와 ‖X_j‖를 따로 봅니다",
+    summary: "|w|와 ‖X_j‖를 따로 본다",
     note: "Output i로 들어오는 연결 네 개다. 위 숫자 |w|는 연결 자체의 크기이고, 아래 ‖X_j‖는 calibration prompt를 흘렸을 때 input channel j가 얼마나 세게 쓰였는지를 L2 norm으로 요약한 값이다. j1·j2는 본문 예시이고 j3·j4는 가정이다.",
     mode: "inputs",
   },
@@ -36,7 +36,7 @@ const SCENES: readonly { label: string; summary: string; note: string; mode: Mod
     mode: "magnitude",
   },
   {
-    label: "Wanda score를 곱합니다",
+    label: "Wanda score를 곱하면",
     summary: "S = |w| × ‖X_j‖",
     note: "|w|가 똑같이 .2여도 j1은 .2×1=.2, j2는 .2×10=2다. j3은 .5×1=.5, j4는 .3×2=.6이 된다.",
     mode: "score",

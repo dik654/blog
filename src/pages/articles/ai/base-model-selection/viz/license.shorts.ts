@@ -16,7 +16,7 @@ const NAME = N("name", "이름·표시", "접두·문구", C[1], R[2], "accent")
 
 export const MODEL_LICENSE_SHORT: ShortExplainerSpec = {
   id: "model-license-actions",
-  tag: "2장 · 이용 조건 읽기",
+  tag: "3절 · 이용 조건 읽기",
   question: "공개 모델의 라이선스 원문에서 무엇을 찾아 읽어야 할까?",
   scenes: [
     {

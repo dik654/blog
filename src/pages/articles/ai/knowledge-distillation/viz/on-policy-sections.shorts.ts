@@ -48,7 +48,7 @@ export const OP_FEEDBACK: ShortExplainerSpec = {
       subtitle: "위치마다 평균",
       diagram: flow(FEED, 4),
       takeaway: "**두 분포 비교**가 위치마다 feedback이 된다",
-      narration: "teacher의 비중으로 평균하는 forward KL로 두 분포 비교를 해서 방문한 prefix 위에서 평균한다.",
+      narration: "teacher의 확률을 비중으로 둔 forward KL로 두 분포 비교를 하고, 그 값을 방문한 prefix 위에서 평균한다.",
       mentions: ["두 분포 비교"],
     },
   ],

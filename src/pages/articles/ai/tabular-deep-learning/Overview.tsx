@@ -70,9 +70,9 @@ export default function Overview() {
           </Link>
           , <Link to="/cs/ai/gradient-boosting">GBDT의 계산과 비교 계약</Link>,{" "}
           <Link to="/cs/ai/attention-theory#self-attention">
-            self-attention의 정본 설명
+            self-attention 설명
           </Link>
-          을 다시 쓴다. 전처리와 attention은 새로 정의하지 않고, 이들이 tabular representation에서 맡는 역할과 선택 근거만 넓혀 간다.
+          을 바탕으로 삼는다. 전처리와 attention은 새로 정의하지 않고, 이들이 tabular representation에서 맡는 역할과 선택 근거만 넓혀 간다.
         </p>
       </div>
 

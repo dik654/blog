@@ -11,7 +11,7 @@ const PRE =
 
 const SOURCES: ReadonlyArray<{ label: string; href: string; note: string }> = [
   { label: "Hugging Face 모델 저장소 정보(API)", href: "https://huggingface.co/api/models/google/gemma-4-12B-it", note: "2026-12-25에 열어 확인. Gemma 4 12B 지시판, Qwen4 35B-A3B, EXAONE 4.5 33B, Kanana 2 3B 지시판, K-EXAONE 2.0 750B, A.X-K2의 license·gated·매개변수 총합. 같은 주소 형식에 모델 id를 바꿔 조회" },
-  { label: "EXAONE 4.5 LICENSE 원문", href: "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B/raw/main/LICENSE", note: "2026-12-25에 열어 확인. 1.2항 파생 모델 정의, 3.1항 상업적 사용 금지와 경쟁 모델 개발 금지. 소형 모델이 일부 요약을 거쳐 읽은 문구이므로 쓰기 전 전문 대조 필요" },
+  { label: "EXAONE 4.5 LICENSE 원문", href: "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B/raw/main/LICENSE", note: "2026-12-25에 열어 확인. 1.2항 파생 모델 정의, 3.1항 상업적 사용 금지와 경쟁 모델 개발 금지. 일부는 요약 도구를 거쳐 읽은 문구이므로 쓰기 전 전문 대조 필요" },
   { label: "Kanana 2 LICENSE 원문", href: "https://huggingface.co/kakaocorp/kanana-2-3b-instruct/raw/main/LICENSE", note: "2026-12-25에 열어 확인(Release Date: July 17, 2025). 4.1항 별도 상업 라이선스, 4.2항 자기 서비스, 3.1항 표시와 이름 접두. 요약을 거쳐 읽음" },
   { label: "Llama 4 LICENSE 원문", href: "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/LICENSE", note: "2026-12-25에 열어 확인. 2항 월 사용자 7억 명 기준, 1.b.i항 이름과 표시. 요약을 거쳐 읽음" },
   { label: "Hugging Face Hub 문서, Model Cards", href: "https://huggingface.co/docs/hub/model-cards", note: "2026-12-25에 열어 확인. README.md 위쪽 YAML 메타데이터의 license, base_model, datasets, language 필드, base_model_relation" },
@@ -79,7 +79,7 @@ print(repr(tok.apply_chat_template(chat, tokenize=False, add_generation_prompt=F
         </pre>
         <div className={PROSE}>
           <p className="leading-7">
-            호출 형태는 위 문서의 예를 따랐고 이 서버에서는 실행하지 않았다. 같은 문서가 보여 주는 출력의 모양은 아래와 같은데(문서에 실린 Zephyr 모델의 예이며 후보 모델의 출력이 아니다), 화면에 보이는 것은 역할 표지와 줄바꿈과 문장 끝 토큰이다.
+            호출 형태는 위 문서의 예를 따랐고 직접 실행하지는 않았다. 같은 문서가 보여 주는 출력의 모양은 아래와 같은데(문서에 실린 Zephyr 모델의 예이며 후보 모델의 출력이 아니다), 화면에 보이는 것은 역할 표지와 줄바꿈과 문장 끝 토큰이다.
           </p>
         </div>
         <pre className={PRE}>
@@ -151,7 +151,7 @@ print(repr(tok.apply_chat_template(chat, tokenize=False, add_generation_prompt=F
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            열지 못했거나 열지 않은 것은 Qwen의 큰 모델용 커뮤니티 라이선스, Mistral의 큰 모델용 라이선스, Gemma 3 이하의 자체 약관, Meta의 새 계열 라이선스, 그리고 API 서비스 약관의 출력 학습 조항이며, 이들의 조건은 쓰지 않았다. 읽은 라이선스 조항도 일부는 요약을 거쳤으니 전문 대조가 필요하고, 이 서버에는 학습 환경이 없어 템플릿 코드는 실행하지 않았다.
+            열지 못했거나 열지 않은 것은 Qwen의 큰 모델용 커뮤니티 라이선스, Mistral의 큰 모델용 라이선스, Gemma 3 이하의 자체 약관, Meta의 새 계열 라이선스, 그리고 API 서비스 약관의 출력 학습 조항이며, 이들의 조건은 쓰지 않았다. 읽은 라이선스 조항도 일부는 요약을 거쳤으니 전문 대조가 필요하고, 학습 환경이 없어 템플릿 코드는 실행하지 않았다.
           </p>
         </div>
         <ProgressiveDetail

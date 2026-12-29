@@ -30,7 +30,7 @@ export default function Eval() {
         interpretation="정답 문서가 4개인데 top-10에 3개가 있으면 Recall@10은 0.75다. 그 3개가 맨 앞에 몰려 있든 뒤에 있든 값이 같으니 순서는 NDCG로 따로 본다."
       />
       <div id="reading-ndcg" className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4">
-        <p className="text-xs font-bold text-primary">평가 정본 · Cumulated Gain-based Evaluation</p>
+        <p className="text-xs font-bold text-primary">평가 논문 · Cumulated Gain-based Evaluation</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
             Järvelin과 Kekäläinen은 relevant냐 아니냐의 이분법을 넘어, graded relevance와 결과 순위를 함께 반영하는 cumulative gain 계열을 제안했다. NDCG는 ideal ordering으로 나눠 query마다의 scale을 맞추지만, label이 빠짐없는지나 사용자 행동, online utility까지 저절로 보장하지는 않는다.
           </p>

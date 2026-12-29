@@ -16,7 +16,7 @@ export const FS_COST_SHORT: ShortExplainerSpec = {
     {
       label: "반복",
       title: "예시 token은 요청마다 다시 처리된다",
-      subtitle: "고치기 쉬운 대신 낸다",
+      subtitle: "고치기 쉬운 대신 든다",
       diagram: {
         nodes: [DEMO, { ...PRE, tone: "accent" }, REQ],
         edges: [{ from: "demo", to: "pre" }, { from: "req", to: "demo" }],

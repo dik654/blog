@@ -75,7 +75,7 @@ export const FIELD_WEEKS_SHORT: ShortExplainerSpec = {
     {
       label: "시범",
       title: "시범 운영은 제안만 하는 것부터 시작한다",
-      subtitle: "예외 유형 셋을 풀고 나서다",
+      subtitle: "예외 유형을 풀어 가며 연다",
       diagram: {
         nodes: [ENG(), ACC, USER, XLS, CHECK, SLICE, PILOT],
         edges: [
@@ -89,7 +89,7 @@ export const FIELD_WEEKS_SHORT: ShortExplainerSpec = {
         highlight: ["pilot"],
       },
       takeaway: "담당자가 **직접 확인**할 수 있을 때까지 제안만 한다",
-      narration: "시범 운영 첫 주에는 예외 셋을 푼 뒤 추천마다 근거 표를 붙여 제안만 한다. 발주 버튼은 담당자가 누른다.",
+      narration: "예외 셋을 풀어 가며 연 시범 운영은 제안만 한다. 담당자가 믿지 않자 추천마다 근거 표를 붙였고, 발주 버튼은 담당자가 누른다.",
       mentions: ["시범 운영", "예외 셋"],
     },
     {

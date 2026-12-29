@@ -173,7 +173,7 @@ export default function SearchBasedReasoningAndTestTimeComputeArticle() {
             { symbol: "d", name: "Tree 깊이", description: "탐색을 반복하는 depth 수다." },
           ]}
           assumptions={["매 depth 마다 유지 상태 수가 정확히 b 개라고 가정한다. 초반 depth 는 이보다 적을 수 있다.", "Evaluator 호출 비용이 후보마다 같다고 둔다."]}
-          interpretation="b=k=5, d=3 이면 E=5+2×5×5=55 개 후보를 평가한다. Tree of Thoughts 가 Game of 24 에서 보고한 completion 5.5k token 은 이 55 개 후보에 각각 100 token 안팎이 든 것과 맞아떨어진다."
+          interpretation="b=k=5, d=3 이면 E=5+2×5×5=55 개 후보를 평가한다. Tree of Thoughts 가 Game of 24 에서 보고한 completion 5.5k token 은 후보 55 개에 100 token씩 든다고 어림한 값과 규모가 같다(후보당 token은 가정)."
         />
         <AlgorithmBlock
           title="Beam/tree search 한 step: 유지 상태를 넓히고 다시 가지치기"
@@ -279,7 +279,7 @@ export default function SearchBasedReasoningAndTestTimeComputeArticle() {
           >
             2023년 논문은 같은 model 이 생성자·평가자·수정자를 겸해 feedback-refine loop 를
             반복하는 self-refine 을 제시했다. 추가 학습·강화학습·외부 verifier 없이 대화
-            생성·수학 reasoning 등 7개 과제에서 평균 약 20%p 절대 개선은 저자 자기보고이며,
+            생성·수학 reasoning 등 7개 과제에서 얻었다는 평균 약 20%p의 절대 개선은 저자 자기보고이며,
             자기 피드백의 신뢰성에 대한 이론적 보장은 없다.
           </CitationBlock>
         </div>

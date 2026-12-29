@@ -149,7 +149,7 @@ export default function LlmApplicationCachingArticle() {
           operations={[
             { expression: String.raw`\vec q\cdot\vec c`, annotation: ["새 요청 embedding과 저장된 요청 embedding의", "내적으로 방향이 얼마나 겹치는지 본다."] },
             { expression: String.raw`\lVert\vec q\rVert\,\lVert\vec c\rVert`, annotation: ["두 vector의 크기를 곱해 내적을", "-1~1 범위(보통 0과 1 사이)의 각도 유사도로 정규화한다."] },
-            { expression: String.raw`\mathrm{sim}(q,c)\ge\tau`, annotation: ["정규화한 유사도가", "미리 정한 threshold \\tau 이상인지 비교한다."] },
+            { expression: String.raw`\mathrm{sim}(q,c)\ge\tau`, annotation: ["정규화한 유사도가", "미리 정한 threshold τ 이상인지 비교한다."] },
           ]}
           terms={[
             { symbol: "q", name: "새 요청", description: "지금 들어온 요청을 embedding vector로 바꾼 값." },
@@ -235,7 +235,7 @@ export default function LlmApplicationCachingArticle() {
             하루 10,000건 가운데 6,200건이 hit, 3,800건이 miss였다면 hit rate는 62%다. 이 숫자는 threshold·TTL·warming(다음 절) 설정을 바꿀 때마다 함께 움직이므로, 캐시 설정을 조정했으면 반드시 다시 재야 한다.
           </p>
           <p>
-            <Link to="/cs/ai/vllm-paged-attention#prefix-operations"> vLLM paged attention </Link>{" "} 글의 prefix cache hit rate는 같은 꼴의 식을 GPU 안 KV block 재사용에 적용한 특수한 경우다. 그 지표는 token 단위로 세고, 이 글의 hit rate는 요청 단위로 센다.
+            <Link to="/cs/ai/vllm-paged-attention#prefix-operations"> vLLM paged attention </Link>{" "} 글의 prefix cache hit rate는 같은 꼴의 식을 GPU 안 KV block 재사용에 적용한 특수한 경우다. 그 지표는 token 단위로 세고, 여기서 말한 hit rate는 요청 단위로 센다.
           </p>
         </div>
         <ExplainedFormula
@@ -259,7 +259,7 @@ export default function LlmApplicationCachingArticle() {
           interpretation="Hit rate 62%는 “요청 100건 가운데 62건은 계산 없이 응답했다”는 뜻이다. Threshold를 낮추거나 TTL을 늘리면 이 숫자는 오르지만 앞 절들에서 본 오답률·staleness 위험도 함께 오르므로, hit rate 하나만 보고 설정을 판단해서는 안 된다."
         />
         <ProgressiveDetail
-          title="실제 서비스의 hit rate는 왜 캐시 종류마다 크게 다른가요"
+          title="실제 서비스의 hit rate는 왜 캐시 종류마다 크게 다를까"
           preview="Exact-match cache의 hit rate는 보통 한 자릿수~수십 %대에 머물지만, FAQ성 질의가 많은 서비스의 semantic cache는 그보다 훨씬 높게 나올 수 있다."
         >
           <p>

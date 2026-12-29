@@ -149,7 +149,7 @@ D(a)&=\underbrace{\mathbf1[\exists b\in\mathcal A:b\succ a],}_{\text{지배당�
         id="release"
         className="not-prose my-10 scroll-mt-20 border-y border-border py-5"
       >
-        <p className="text-xs font-bold text-primary">승인과 rollback · 제안 [A]</p>
+        <p className="text-xs font-bold text-primary">승인과 rollback · 제안</p>
         <h3 className="mt-2 text-lg font-bold">pointer만 바꾸고 증거는 남긴다</h3>
         <div className="mt-4 grid gap-px border border-border bg-border md:grid-cols-4">
           {[

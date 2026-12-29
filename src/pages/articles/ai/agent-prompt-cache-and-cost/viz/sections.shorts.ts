@@ -144,7 +144,7 @@ export const CACHE_LIFETIME_SHORT: ShortExplainerSpec = {
       subtitle: "21번째 요청",
       diagram: { nodes: [A("prev", "이전 요청", "20번째"), E("next", "다음 요청", "21번째", "warn"), N("hit", "적중이면", "4,970.4", C[0], R[2], "store"), N("miss", "만료이면", "40,567.5", C[1], R[2], "warn")], edges: [{ from: "prev", to: "next", dashed: true }, { from: "next", to: "miss" }], pulses: to("next", "miss"), highlight: ["hit", "miss"] },
       takeaway: "**만료이면** 그 요청 값이 약 8.2배다",
-      narration: "이전 요청과 다음 요청 사이가 6분이면 적중이면 4,970.4였을 값이 만료이면 40,567.5가 된다.",
+      narration: "이전 요청과 다음 요청 사이가 6분으로 벌어지면, 적중이면 4,970.4였을 값이 만료이면 40,567.5가 된다.",
       mentions: ["이전 요청", "다음 요청", "적중이면", "만료이면"],
     },
     {
@@ -189,7 +189,7 @@ export const CACHE_BREAK_SHORT: ShortExplainerSpec = {
       subtitle: "31번째(가정), 요약 호출 값 제외",
       diagram: { nodes: [A("change", "도구 정의", "바꿈", "warn"), E("lost", "잃는 범위", "전부", "warn"), D("sys", "시스템 지시", "지시·메시지", "warn"), N("choice", "tool_choice", "메시지만", C[1], R[2], "warn"), N("comp", "압축", "요약 5,000", C[0], R[2], "accent"), N("trade", "손익", "+1,750 뒤 -4,000", C[0], R[3], "store")], edges: [{ from: "change", to: "lost" }, { from: "comp", to: "trade" }], pulses: to("comp", "trade"), highlight: ["comp", "trade"] },
       takeaway: "추가분은 **다음 요청 하나**로 갚는다",
-      narration: "45,000 토큰 기록을 압축하면 손익은 이번에 1,750을 더 내고 이후 요청마다 4,000을 아끼는 것이라 다음 요청 하나로 본전이다.",
+      narration: "45,000 토큰 기록을 압축할 때의 손익은 이번에 1,750을 더 내고 이후 요청마다 4,000을 아끼는 셈이라, 다음 요청 하나로 본전이다.",
       mentions: ["압축", "손익"],
       textOnly: ["다음 요청 하나"],
     },

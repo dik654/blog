@@ -33,7 +33,7 @@ export default function LlmMonitoringObservabilityAndDriftArticle() {
       <LlmOperationsPathLocator current="observability" />
       <section id="problem" data-teach-level="big-picture" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          1,680ms 걸린 요청에서 가장 오래 잡아먹은 것은 마지막 generation 900ms였다
+          1,680ms 걸린 요청에서 시간을 가장 많이 쓴 것은 마지막 generation 900ms였다
         </h2>
         <LlmMonitoringObservabilityAndDriftViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -262,7 +262,7 @@ export default function LlmMonitoringObservabilityAndDriftArticle() {
           interpretation="Output 256 token, TTFT 0.4초, 전체 3.6초라면 생성 구간은 3.2초이고 throughput은 초당 80 token이다. 이 숫자가 내려갔는데 model latency breakdown이 그대로라면 원인은 GPU가 아니라 생성 구간 안의 network 쪽 application 오버헤드에 있다. Queue 대기는 TTFT에 들어가므로 이 분모에는 없다."
         />
         <ProgressiveDetail
-          title="Input token count는 왜 latency보다 비용·context budget에 먼저 영향을 주나요"
+          title="Input token count는 왜 latency보다 비용·context budget에 먼저 영향을 줄까"
           preview="Input token count는 prefill 계산량을 늘리지만, 사용자가 느끼는 지연에는 output token 생성 구간만큼 직접적이지 않다."
         >
           <p>
@@ -355,8 +355,8 @@ export default function LlmMonitoringObservabilityAndDriftArticle() {
           output="원인 범주별 우선순위와, 그 범주를 설명하는 구체적 trace 근거"
         />
         <TermBreakdown
-          title="이미 다룬 개념과의 경계"
-          description="여기의 개념은 앞 절의 trace tree·drift 신호를 실제 조사에 쓰는 마지막 단계다."
+          title="실패를 좁혀 가는 세 개념"
+          description="세 개념은 앞 절의 trace tree·drift 신호를 실제 조사에 쓰는 마지막 단계다."
           items={[
             { term: "Trace Sampling", description: "일부 요청만 전체 span을 export하고 나머지는 요약 지표만 남기는 비용·커버리지의 절충.", example: "평시 5% sampling, error 발생 시 100% 강제 export.", boundary: "Sampling rate가 낮으면 드문 실패를 통계적으로 놓칠 확률이 커진다(위 식 참고)." },
             { term: "Error Classification", description: "실패 요청을 원인 범주로 나누는 절차.", example: "timeout 62%, invalid output 21%, tool failure 17%.", boundary: "범주 정의가 성기면 다른 원인이 한 범주에 뒤섞인다." },

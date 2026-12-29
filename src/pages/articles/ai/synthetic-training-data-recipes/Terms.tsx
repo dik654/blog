@@ -30,7 +30,7 @@ export default function Terms() {
             합성 자료를 만들려고 외부 서비스로 제공되는 큰 모델을 부르다 보면, 그 모델의 출력으로 내 모델을 학습해도 되는지가 마음에 걸린다. 여기서는 법률 조언이 아니라 약관 원문에서 확인할 자리를 짚을 뿐이고, 해석이 갈리는 부분은 담당 전문가와 해당 공급자에게 물어야 한다.
           </p>
           <p className="leading-7">
-            아래 세 곳은 2026-12-25에 약관 페이지를 열어 문장을 옮긴 것이다. 처음에는 요약 도구를 거쳐 읽었지만 따옴표 안 문장은 뒤에 쓴 이용 조건 글에서 원문을 내려받아 글자 단위로 다시 대조했고 같았다. 약관은 바뀔 수 있으니 인용하기 전에 한 번 더 열어 보는 것이 좋다.
+            아래 세 곳은 2026-12-25에 약관 페이지를 열어 문장을 옮긴 것이다. 처음에는 요약 도구를 거쳐 읽었지만 따옴표 안 문장은 이용 조건 글에서 원문을 내려받아 글자 단위로 다시 대조했고 같았다. 약관은 바뀔 수 있으니 인용하기 전에 한 번 더 열어 보는 것이 좋다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">
@@ -96,7 +96,7 @@ export default function Terms() {
  "generator":{"model":"교사 모델 이름과 판","terms_checked":"2026-12-25","license_note":"모델 카드 표기 Apache 2.0"},
  "prompt_version":"qgen-v3","axes":{"type":"연체","tone":"구어","level":"쉬움"},
  "filters":{"roundtrip_rank":1,"cite_ok":true},"review":"sampled-pass"}
-(실제 파일에서는 이 전체가 한 줄입니다. 읽기 쉽게 줄을 나눴습니다)`}</pre>
+(실제 파일에서는 이 전체가 한 줄이다. 읽기 쉽게 줄을 나눴다)`}</pre>
         <div className={PROSE}>
           <p className="leading-7">
             이 줄이 있으면 합성 비율을 세는 일(앞 절의 48%)과 특정 지시문 판이나 교사 모델이 만든 줄만 골라 빼는 일이 쉬워진다. 장부의 다른 칸과 삭제 요청에 대응하는 방법은 <Link to="/cs/ai/finetuning-data-sourcing#ledger">앞 글의 장부</Link>와 같다.

@@ -12,14 +12,14 @@ const FLOWS: Record<Mode, { id: string; eyebrow: string; title: string; descript
   core: {
     id: "mcp-protocol-request-viz",
     eyebrow: "TICKET REQUEST · MCP 2026-07-28",
-    title: "장애 티켓 한 건이 Host에서 Server까지 갑니다",
-    description: "연결 규약이 맞아도 승인·권한·업무 실행은 자동으로 생기지 않습니다.",
+    title: "장애 티켓 한 건이 Host에서 Server까지 간다",
+    description: "연결 규약이 맞아도 승인·권한·업무 실행은 자동으로 생기지 않는다.",
     labels: ["사용자 요청", "역할 분리", "요청 자체 설명", "응답"],
     notes: [
-      "사용자는 ‘결제 오류를 장애 티켓으로 등록해 줘’라고 요청합니다. Host가 대화와 사용자 의도를 소유합니다.",
-      "Host 안의 MCP client는 Ticket server와 메시지를 교환합니다. Server는 티켓 도메인의 기능과 권한을 집행합니다.",
-      "tools/call에는 protocol version·client capabilities·tool 이름·인자가 함께 실립니다. 2026-07-28 core는 숨은 연결 세션에 기대지 않습니다.",
-      "Server는 resultType과 실행 결과를 돌려줍니다. 이 응답은 모델 제안과 실제 외부 효과를 구분해 다음 판단에 사용됩니다.",
+      "사용자는 ‘결제 오류를 장애 티켓으로 등록해 줘’라고 요청한다. 대화와 사용자 의도는 Host가 소유한다.",
+      "Host 안의 MCP client는 Ticket server와 메시지를 교환한다. 티켓 도메인의 기능과 권한은 Server가 집행한다.",
+      "tools/call에는 protocol version·client capabilities·tool 이름·인자가 함께 실린다. 2026-07-28 core는 숨은 연결 세션에 기대지 않는다.",
+      "Server는 resultType과 실행 결과를 돌려준다. 이 응답은 모델 제안과 실제 외부 효과를 구분해 다음 판단에 쓰인다.",
     ],
   },
   primitives: {

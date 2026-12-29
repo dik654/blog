@@ -24,7 +24,7 @@ export default function PredictionTimeFeatureArticle() {
             검사 시행 시각은 09:50인데 결과가 시스템에 확정된 시각은 10:20이라면, 10:00 예측은 이 결과를 쓸 수 없다. 나중에 데이터베이스를 조회하면 보이는 값이라도 그때의 입력에는 없었기 때문이다.
           </p>
           <p>
-            여기서는 어떤 제품이 좋은지 고르지 않는다. 한 예측 행이 읽은 원본 기록의 <strong>사건 시각</strong>과 <strong>도착 시각</strong>을 분리하고, 입력 마감 시점에 실제로 허용됐던 값을 다시 만드는 메커니즘만 따라간다.
+            어떤 제품을 쓰느냐보다 판정 순서가 먼저다. 한 예측 행이 읽은 원본 기록의 <strong>사건 시각</strong>과 <strong>도착 시각</strong>을 분리하고, 입력 마감 시점에 실제로 허용됐던 값을 다시 만드는 메커니즘만 따라간다.
           </p>
         </div>
         <ContentBoundary article="prediction-time-feature-availability" />

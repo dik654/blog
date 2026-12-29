@@ -23,8 +23,8 @@ export const codeRefs: Record<string, CodeRef> = {
     annotations: [
       { lines: [18, 21], color: "sky", note: "r — capacity와 파라미터/메모리 비용의 균형점" },
       { lines: [22, 33], color: "sky", note: "target_modules — attention·MLP 7개 linear 전부가 기본" },
-      { lines: [45, 48], color: "amber", note: "article에는 없는 실제 옵션 — rank-stabilized LoRA(1/sqrt(r) scaling)" },
-      { lines: [60, 72], color: "rose", note: "article에는 없는 실제 검증 — PEFT 버전이 rslora를 지원 안 하면 즉시 에러" },
+      { lines: [45, 48], color: "amber", note: "구현에 있는 옵션 — rank-stabilized LoRA(1/sqrt(r) scaling)" },
+      { lines: [60, 72], color: "rose", note: "구현에 있는 검증 — PEFT 버전이 rslora를 지원 안 하면 즉시 에러" },
     ],
   },
 };

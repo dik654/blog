@@ -22,7 +22,7 @@ export const ES_STOP: ShortExplainerSpec = {
         highlight: ["req", "stop"],
       },
       takeaway: "**counter 3**이 되어 **stop**한다",
-      narration: "자료 한 행들의 평균 손실이 .41인 eval 5에서 counter 3이 되어 P=2를 넘으면 멈춘다.",
+      narration: "검증 자료 한 행씩의 손실을 평균한 값이 .41인 eval 5에서 counter 3이 되어 P=2를 넘으면 멈춘다.",
       mentions: ["자료 한 행", "counter 3", "stop"],
     },
     {

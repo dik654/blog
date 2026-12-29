@@ -24,7 +24,7 @@ export default function Overview() {
           패치 토큰 사이를 attention으로 잇는다. 어느 쪽을 고를지는 성능 순위가 아니라{" "}
           <strong>어떤 관계가 보장되는가</strong>에 달려 있다.
           <Link to="/cs/ai/cnn">CNN 인코더</Link>와 <Link to="/cs/ai/attention-theory">Q·K·V 계산</Link>은
-          기존 글에 맡기고, 여기서는 관측 묶음과 결합 경계만 새로 설명한다.
+          각각의 글에서 설명하므로, 여기서는 관측 묶음과 결합 경계를 따라간다.
         </p>
       </div>
       <ContentBoundary article="multiview-fusion" />

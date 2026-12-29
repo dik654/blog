@@ -68,7 +68,7 @@ export default function PtqCalibrationArticle() {
               term: "Converted artifact",
               description:
                 "Scale·packing·변환한 operator까지 담긴 실행 단위다.",
-              example: "지원하지 않는 op의 fallback 목록도 receipt에 남긴다.",
+              example: "지원하지 않는 op의 fallback 목록도 함께 기록한다.",
               boundary: "Fake observer graph와 실제로 배포하는 binary는 다르다.",
             },
           ]}

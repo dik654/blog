@@ -25,7 +25,7 @@ export default function Overview() {
           그러니 quality, memory, latency, throughput의 통과 조건부터 적고 dense baseline을 같은 환경에서 잰다. 그다음{" "}
           <a href="/cs/ai/quantization">양자화</a>,{" "}
           <a href="/cs/ai/pruning">가지치기</a>,{" "}
-          <a href="/cs/ai/knowledge-distillation">지식 증류</a> 정본에서 필요한 기법만 가져온다. <a href="/cs/ai/lora-finetuning">LoRA</a>는 학습할 parameter와 training memory를 줄이는 방법이다. Merge한 뒤 inference graph가 그대로라면 그것만으로는 serving compression으로 세지 않는다.
+          <a href="/cs/ai/knowledge-distillation">지식 증류</a> 가운데 필요한 기법만 가져온다. <a href="/cs/ai/lora-finetuning">LoRA</a>는 학습할 parameter와 training memory를 줄이는 방법이다. Merge한 뒤 inference graph가 그대로라면 그것만으로는 serving compression으로 세지 않는다.
         </p>
       </div>
       <CompressionPipelineLocator />
@@ -34,7 +34,7 @@ export default function Overview() {
         id="ownership"
         className="not-prose my-8 scroll-mt-20 border-y border-border py-5"
       >
-        <p className="text-xs font-bold text-primary">상태 소유권 · 제안 [A]</p>
+        <p className="text-xs font-bold text-primary">상태 소유권 · 제안</p>
         <h3 className="mt-2 text-lg font-bold">각 단계가 다음 단계에 넘길 기록</h3>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
           아래 표는 특정 회사의 측정 결과가 아니라, 실험을 재현하고 rollback할 수 있게 두는 최소 계약이다. 같은 필드를 여러 실행기가 덮어쓰지 않도록 authoritative writer를 하나씩 정한다.
@@ -44,10 +44,10 @@ export default function Overview() {
             <thead className="border-y border-border text-muted-foreground">
               <tr>
                 <th className="px-3 py-2 font-semibold">상태</th>
-                <th className="px-3 py-2 font-semibold">권위 원장</th>
+                <th className="px-3 py-2 font-semibold">원본 기록</th>
                 <th className="px-3 py-2 font-semibold">쓰는 주체</th>
                 <th className="px-3 py-2 font-semibold">읽는 주체</th>
-                <th className="px-3 py-2 font-semibold">수렴시키는 주체</th>
+                <th className="px-3 py-2 font-semibold">맞추는 주체</th>
                 <th className="px-3 py-2 font-semibold">실패 판단</th>
                 <th className="px-3 py-2 font-semibold">복구 증거</th>
               </tr>
@@ -74,7 +74,7 @@ export default function Overview() {
         </div>
       </div>
       <div className="not-prose my-8 border-y border-border py-5">
-        <p className="text-xs font-bold text-primary">설명용 실행 기록 · 제안 [A]</p>
+        <p className="text-xs font-bold text-primary">설명용 실행 기록 · 제안</p>
         <h3 className="mt-2 text-lg font-bold">같은 기준이 끝까지 전달된다</h3>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
           아래 YAML은 특정 도구의 실제 schema가 아니다. 기준을 읽은 실행기가 후보를 만들고, 검증 기록을 남긴 뒤, 승인된 digest만 release pointer에 적는 최소 계약을 보여 주는 의사 설정이다.

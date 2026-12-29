@@ -48,7 +48,7 @@ export const SSD_OVERVIEW: ShortExplainerSpec = {
   [
     { label: "범위만", title: "범위만 말해서는 실험이 안 정해진다", subtitle: "작은 수부터 큰 수까지", show: 2, takeaway: "**학습률 범위**만으로는 부족하다", narration: "학습률 범위를 정해도 큰 값 위주로 뽑을 수 있다.", mentions: ["학습률 범위", "큰 값 위주"] },
     { label: "다른 뽑기", title: "같은 범위에 두 가지 뽑기가 있다", subtitle: "비중의 차이", show: 3, takeaway: "**자릿수마다** 뽑는 방법도 있다", narration: "큰 값 위주 대신 자릿수마다 비슷한 횟수를 뽑을 수 있다.", mentions: ["큰 값 위주", "자릿수마다"] },
-    { label: "후보 제안", title: "분기와 메모리 조건을 붙인다", subtitle: "실행 가능한 후보", show: 4, takeaway: "**조건 붙이기**까지가 탐색 공간이다", narration: "뽑은 값에 학습 방법별 선택 항목과 메모리 한도라는 조건 붙이기를 한다.", mentions: ["조건 붙이기"] },
+    { label: "후보 제안", title: "분기와 메모리 조건을 붙인다", subtitle: "실행 가능한 후보", show: 4, takeaway: "**조건 붙이기**까지가 탐색 공간이다", narration: "뽑은 값에는 학습 방법별 선택 항목과 메모리 한도라는 조건 붙이기가 필요하다.", mentions: ["조건 붙이기"] },
   ],
   ),
 };

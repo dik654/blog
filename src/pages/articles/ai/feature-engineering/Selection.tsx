@@ -10,7 +10,7 @@ export default function Selection() {
       <div className="not-prose my-8"><SelectionViz /></div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p>
-          피처를 줄이는 목적은 validation 점수에만 있지 않다. Online lookup latency, memory, source 장애 범위, drift 감시 비용도 함께 줄일 수 있다. 상수·중복·예측 시점에 계산할 수 없는 피처는 계약 검사로 먼저 걷어 내고, label을 보는 selection은 model tuning처럼 cross- validation의 training fold 안에서 한다.
+          피처를 줄이는 목적은 validation 점수에만 있지 않다. Online lookup latency, memory, source 장애 범위, drift 감시 비용도 함께 줄일 수 있다. 상수·중복·예측 시점에 계산할 수 없는 피처는 계약 검사로 먼저 걷어 내고, label을 보는 selection은 model tuning처럼 cross-validation의 training fold 안에서 한다.
         </p>
         <p>
           Model importance, permutation importance, SHAP은 서로 다른 질문에 답한다. Split gain은 지금의 tree가 그 피처를 얼마나 썼는지를, permutation은 대응 관계를 깨뜨렸을 때 지금 model의 validation 성능이 얼마나 변하는지를, SHAP은 고른 background와 model 아래에서 예측 한 건을 어떻게 배분할지를 보여 준다. 어느 것도 인과관계를 저절로 증명하지는 않는다.
@@ -51,7 +51,7 @@ I_j&=\underbrace{\mathbb E_{\pi}\!\left[L_j^{\pi}-L_0\right]}_{\text{여러 shuf
           <p className="text-xs font-bold text-primary">논문 읽기 · 선택 목표와 검증</p>
           <p className="mt-2 text-sm font-semibold">An Introduction to Variable and Feature Selection</p>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Guyon과 Elisseeff는 selection의 목표를 예측 성능, 더 빠르고 값싼 predictor, 데이터 생성 과정의 이해로 나누고 ranking·subset selection· feature construction의 조건을 정리했다. 개별 ranking이 최적 subset을 보장한다거나 골라낸 피처가 causal variable이라는 결론은 아니다.
+            Guyon과 Elisseeff는 selection의 목표를 예측 성능, 더 빠르고 값싼 predictor, 데이터 생성 과정의 이해로 나누고 ranking·subset selection·feature construction의 조건을 정리했다. 개별 ranking이 최적 subset을 보장한다거나 골라낸 피처가 causal variable이라는 결론은 아니다.
           </p>
           <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://www.jmlr.org/papers/v3/guyon03a.html" target="_blank" rel="noreferrer">원 논문의 selection checklist와 평가 범위 보기</a>
         </div>

@@ -20,7 +20,7 @@ export default function RegularizationDiagnosisArticle() {
       <h2 className="mb-6 text-2xl font-bold">Regularization보다 먼저 따질 것, 두 오차의 뜻</h2>
       <GeneralizationDiagnosisViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="text-lg leading-8">Train loss와 validation loss가 벌어졌다는 관측은 <strong>과적합 확정 판정</strong>이 아니다. 같은 model state를 같은 채점법으로 평가했는지부터 확인하고, data leakage·pipeline mismatch·label noise·distribution shift를 하나씩 배제해야 한다.</p></div>
-      <TermBreakdown title="먼저 분리할 네 용어" description="한 줄에 하나씩 정의하고 나서야 gap을 조합한다." items={[
+      <TermBreakdown title="먼저 분리할 네 용어" description="네 용어를 하나씩 정의한 뒤에 gap을 조합한다." items={[
         { term: "Training empirical risk", description: "Parameter update에 쓴 example에서 계산한 평균 loss다.", example: "Update 5000의 train NLL은 0.18이다.", boundary: "Mini-batch loss 한 번과 train split 전체의 평균은 다르다." },
         { term: "Validation empirical risk", description: "Parameter update에 쓰지 않은 validation example에서 같은 loss로 계산한 평균이다.", example: "같은 checkpoint의 validation NLL은 0.31이다.", boundary: "Validation으로 hyperparameter를 골랐다면 더는 최종 test 역할을 못 한다." },
         { term: "Observed gap", description: "Validation 평균에서 training 평균을 뺀 관측 차이다.", example: "0.31−0.18=0.13이다.", boundary: "Population generalization error 그 자체가 아니라, 유한한 split으로 낸 추정값이다." },

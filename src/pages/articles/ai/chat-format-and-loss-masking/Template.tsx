@@ -25,7 +25,7 @@ export default function Template() {
             그 변환을 맡는 것이 토크나이저에 들어 있는 채팅 템플릿이라, 문서 예시에서는 같은 대화가 한 모델에서는 <code>&lt;|user|&gt;</code>로, 다른 모델에서는 <code>&lt;|im_start|&gt;user</code>로 시작하는 문자열이 된다. 템플릿은 Jinja로 쓴 짧은 프로그램이고 chat_template.jinja 파일로 저장되며, print(tokenizer.chat_template)으로 열어 볼 수 있다고 문서가 안내한다.
           </p>
           <p className="leading-7">
-            문서가 템플릿 쓰기의 첫 예로 드는 가장 단순한 템플릿을 이 서버의 Jinja로 직접 렌더링해 봤다. transformers가 없어 템플릿 엔진만 쓴 것이므로 토크나이저 호출 결과가 아니라 템플릿이 만드는 문자열만 보는 셈이다.
+            문서가 템플릿 쓰기의 첫 예로 드는 가장 단순한 템플릿을 Jinja로 직접 렌더링해 봤다. transformers가 없어 템플릿 엔진만 쓴 것이므로 토크나이저 호출 결과가 아니라 템플릿이 만드는 문자열만 보는 셈이다.
           </p>
         </div>
         <pre className={PRE}>{`{%- for message in messages %}
@@ -69,7 +69,7 @@ live = [t for t, l in zip(ids, labels) if l != -100]
 print(tok.decode(live))                        # 손실이 걸리는 칸만 글자로`}</pre>
         <div className={PROSE}>
           <p className="leading-7">
-            이 조각은 문서의 호출 규칙(문자열로 만든 뒤 토큰화할 때는 add_special_tokens=False, 학습용에는 add_generation_prompt=False)을 따른 것인데, 이 서버에 transformers가 없어 실행하지 못했으니 출력도 적지 않았다. 대신 앞 절의 가상 대화를 ChatML 모양 템플릿으로 렌더링하고 낱말·문장부호·줄바꿈을 한 토큰으로 세는 장난감 분절로 쪼개 라벨을 붙였으므로, 진짜 토크나이저의 토큰 수와는 다르다.
+            이 조각은 문서의 호출 규칙(문자열로 만든 뒤 토큰화할 때는 add_special_tokens=False, 학습용에는 add_generation_prompt=False)을 따른 것인데, 작성 환경에 transformers가 없어 실행하지 못했으니 출력도 적지 않았다. 대신 앞 절의 가상 대화를 ChatML 모양 템플릿으로 렌더링하고 낱말·문장부호·줄바꿈을 한 토큰으로 세는 장난감 분절로 쪼개 라벨을 붙였으므로, 진짜 토크나이저의 토큰 수와는 다르다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">

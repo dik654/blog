@@ -252,7 +252,7 @@ export default function VectorSearchAndAnnIndexesArticle() {
             FAISS의 현재 공식 색인 문서는 Flat의 벡터당 크기를 <code>4 × d</code>바이트로 설명하고, IVF가 <code>nprobe</code>개 목록을 고른다고 명시한다. 코사인 검색은 미리 정규화한 벡터에 내적 색인을 쓰는 방식으로 잇는다.
           </p>
           <p>
-            설치 기준을 고정해 확인한 FAISS v1.15.1 소스에서는 <code>d % M == 0</code>을 검사하고, PQ 코드 크기를 <code>(nbits × M + 7) / 8</code>로 계산한다. 그러니 지금 구현의 비트 수가 예전 설명처럼 8·12·16뿐이라고 적지 않는다. 실제 지원 범위는 쓰려는 릴리스 소스와 GPU·CPU 경로를 따로 확인해야 한다.
+            설치 기준을 고정해 확인한 FAISS v1.15.1 소스에서는 <code>d % M == 0</code>을 검사하고, PQ 코드 크기를 <code>(nbits × M + 7) / 8</code>로 계산한다. 그러니 지금 구현이 조각당 8·12·16비트만 받는다고 단정해서는 안 된다. 실제 지원 범위는 쓰려는 릴리스 소스와 GPU·CPU 경로를 따로 확인해야 한다.
           </p>
         </div>
         <div id="paper-pq" className="not-prose my-8 scroll-mt-24">

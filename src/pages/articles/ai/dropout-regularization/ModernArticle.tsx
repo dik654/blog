@@ -36,7 +36,7 @@ export default function DropoutRegularizationArticle() {
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p>
         Activation, 0/1 mask, 살아남은 값을 보정하는 scaling을 차례로 나눠 보면, 여러 stochastic subnetwork라는 조합 해석도 같은 연산에서 따라 나온다.
       </p></div>
-      <TermBreakdown title="Dropout을 이루는 세 물체" items={[
+      <TermBreakdown title="Dropout을 이루는 세 가지 요소" items={[
         { term: "Activation h", description: "Dropout 직전 layer가 만든 feature 값이다.", example: "한 coordinate h=2를 추적한다." },
         { term: "Keep mask m", description: "통로를 남기면 1, 끄면 0인 Bernoulli random variable이다.", example: "p=.25이면 keep probability q는 .75다.", boundary: "Channel dropout은 여러 좌표가 같은 mask를 공유한다." },
         { term: "Inverted scale 1/q", description: "남은 값의 평균 크기를 train과 eval 사이에서 맞추는 배율이다.", example: "남으면 2/.75=8/3, 꺼지면 0이다.", boundary: "한 번의 output을 원본과 같게 만드는 배율은 아니다." },

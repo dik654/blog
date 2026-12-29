@@ -44,7 +44,7 @@ export default function Training({ onCodeRef }: { onCodeRef: (key: string, ref: 
           Release fixture에는 정상 고정 batch만이 아니라 gradient가 없는 parameter, parameter registry 순서 변경, NaN loss, 중간 checkpoint truncate, train/eval mode 누락도 넣는다.
         </p>
         <p>
-          Baseline과 candidate는 같은 data·seed·precision에서 forward, analytic/finite-difference gradient, update receipt, resume 결과를 비교한다. 계약 하나라도 깨지면 이전 artifact와 manifest로 되돌린다. 작은 toy loss가 줄었다고 framework 전체의 수치 안정성이나 실제 model 품질이 보장되지는 않는다.
+          Baseline과 candidate는 같은 data·seed·precision에서 forward, analytic/finite-difference gradient, update 기록, resume 결과를 비교한다. 계약 하나라도 깨지면 이전 artifact와 manifest로 되돌린다. 작은 toy loss가 줄었다고 framework 전체의 수치 안정성이나 실제 model 품질이 보장되지는 않는다.
         </p>
       </div>
       <div className="not-prose my-8"><TrainingViz onOpenCode={open} /></div>

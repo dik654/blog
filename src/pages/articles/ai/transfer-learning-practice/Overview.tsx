@@ -28,7 +28,7 @@ export default function Overview() {
         <p>
           Training loop·checkpoint는{" "}
           <Link to="/cs/ai/training-pipeline">학습 파이프라인 글</Link>, learning-rate schedule 자체는{" "}
-          <Link to="/cs/ai/lr-scheduling">scheduler 글</Link>의 정본을 그대로 쓴다. 여기서 집중하는 것은 pretrained state의 어느 부분을 바꾸느냐, 그리고 negative transfer를 어떻게 판별하느냐다.
+          <Link to="/cs/ai/lr-scheduling">scheduler 글</Link>에서 다룬다. 여기서 집중하는 것은 pretrained state의 어느 부분을 바꾸느냐, 그리고 negative transfer를 어떻게 판별하느냐다.
         </p>
       </div>
       <ContentBoundary article="transfer-learning-practice" />

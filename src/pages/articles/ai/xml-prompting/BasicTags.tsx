@@ -9,7 +9,7 @@ export default function BasicTags() {
   return (
     <section id="basic-tags" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        태그가 자료를 망가뜨리는 까닭은 최소 문법에 있다
+        자료 속 글자 하나가 구조를 깨는 까닭은 최소 문법에 있다
       </h2>
 
       <div className="not-prose my-8">

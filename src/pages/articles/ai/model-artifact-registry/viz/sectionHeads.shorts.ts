@@ -86,7 +86,7 @@ export const MR_FAIL: ShortExplainerSpec = {
   [
     { label: "저장", title: "파일이 없으면 promotion 전에 막는다", subtitle: "재생 불가", show: 2, takeaway: "**저장 실패**는 promotion 전에 막는다", narration: "저장 실패는 같은 복구 시점의 object를 되살리고, 별명 이동은 정상 과거 기록이면 막지 않는다.", mentions: ["저장 실패", "별명 이동"] },
     { label: "배포", title: "v17을 읽은 Pod는 편입 전에 막는다", subtitle: "endpoint READY", show: 3, takeaway: "**배포 실패**는 편입 전에 막는다", narration: "READY라도 v17을 읽은 배포 실패는 Service 편입 전에 막는다.", mentions: ["배포 실패"] },
-    { label: "책임", title: "복구와 승인, 배포의 책임을 나눈다", subtitle: "identity 전달", show: 4, takeaway: "레지스트리가 모두 복구해 주지 않는다", narration: "저장소 복구, 승인, 배포 controller, runtime probe의 책임 분리를 한다.", mentions: ["책임 분리"] },
+    { label: "책임", title: "복구와 승인, 배포의 책임을 나눈다", subtitle: "identity 전달", show: 4, takeaway: "레지스트리가 모두 복구해 주지 않는다", narration: "저장소 복구, 승인, 배포 controller, runtime probe는 책임 분리가 되어 있어야 한다.", mentions: ["책임 분리"] },
   ],
   ),
 };

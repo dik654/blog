@@ -308,7 +308,7 @@ export function CalibrationPipelineViz() {
     "Checkpoint는 고정",
     "대표 입력으로 range 관측",
     "Traffic slice에서 포화 검사",
-    "Quantized artifact와 receipt 생성",
+    "Quantized artifact와 기록 생성",
   ] as const;
   const notes = [
     "PTQ는 이미 학습된 weight를 다시 최적화하지 않고 그대로 변환한다.",

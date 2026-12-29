@@ -226,7 +226,7 @@ export default function CosineRestartSchedulingArticle() {
           assumptions={[
             "Warm restart semantics를 사용한다.",
             "Optimizer state 보존 정책을 명시한다.",
-            "Data order와 random state도 resume receipt에 포함한다.",
+            "Data order와 random state도 resume 기록에 포함한다.",
           ]}
           interpretation="LR가 .001에서 .1로 뛰어도 model을 처음부터 다시 학습하는 것은 아니다. Cursor·LR phase만 restart한다는 점이 핵심이다."
         />
@@ -257,7 +257,7 @@ export default function CosineRestartSchedulingArticle() {
             schedule. <strong>기여:</strong> Cosine annealing과 partial warm
             restart·cycle 확장을 제안. <strong>전제:</strong> 논문의 SGD
             계열·architecture·dataset·budget. <strong>근거 범위:</strong>{" "}
-            CIFAR·EEG·downsampled ImageNet 실험. <strong>과장 금지:</strong>{" "}
+            CIFAR·EEG·downsampled ImageNet 실험. <strong>한계:</strong>{" "}
             모든 optimizer와 task에서 restart가 single cosine보다 우월하다는 보장은 아니다.
           </CitationBlock>
         </div>

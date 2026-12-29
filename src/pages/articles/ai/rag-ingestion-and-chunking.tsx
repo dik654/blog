@@ -31,7 +31,7 @@ export default function RagIngestionAndChunkingArticle() {
             환불 규정이 v16에서 v17로 바뀌었다고 해 보자. 파일을 다시 올리는 것으로는 모자란다. 질문은 v17을 검색해야 하고, 답의 인용은 v17 원문의 정확한 위치를 가리켜야 하며, v16에서 파생된 chunk는 더는 검색되지 않아야 한다.
           </p>
           <p>
-            부모 글에서 본 RAG 전체 경로 가운데 질문이 오기 전에 돌아가는 부분만 열어 본다. 원문을 구조 있는 element로 바꾸고, 검색 단위로 나누고, 필요한 문맥을 보태 색인 작업에 넘기기까지다.
+            RAG 파이프라인 글에서 본 전체 경로 가운데 질문이 오기 전에 돌아가는 부분만 열어 본다. 원문을 구조 있는 element로 바꾸고, 검색 단위로 나누고, 필요한 문맥을 보태 색인 작업에 넘기기까지다.
           </p>
           <p>
             계속 추적할 사례는 <strong>policy-v17 → element e-037 → chunk
@@ -133,7 +133,7 @@ export default function RagIngestionAndChunkingArticle() {
           preview="그렇지 않다. 경계 손실은 줄어도, 관계없는 문장이 섞인 큰 chunk가 검색 후보에서 밀리면 최종 문맥에는 끝내 들어가지 못한다."
         >
           <p>
-            분할 단계에서는 원문 span이 chunk에 들어갔는지 확인할 수 있다. 검색과 문맥 조립을 거쳐 실제 답변 입력에 남았는지는 부모 글의
+            분할 단계에서는 원문 span이 chunk에 들어갔는지 확인할 수 있다. 검색과 문맥 조립을 거쳐 실제 답변 입력에 남았는지는 RAG 파이프라인 글의
             <Link to="/cs/ai/rag-pipeline#evaluation">단계별 평가</Link>에서 따로 잰다.
           </p>
         </ProgressiveDetail>

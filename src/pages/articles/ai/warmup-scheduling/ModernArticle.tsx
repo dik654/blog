@@ -262,7 +262,7 @@ export default function WarmupSchedulingArticle() {
             simple untuned warmup 비교. <strong>전제:</strong> Adam·β₂와 논문의
             architecture·dataset·settings. <strong>근거 범위:</strong> 논문이
             비교한 practical experiments와 rule of thumb.{" "}
-            <strong>과장 금지:</strong> 제안한 길이가 모든 model·optimizer의 이론적 최적값이라는 뜻은 아니다.
+            <strong>한계:</strong> 제안한 길이가 모든 model·optimizer의 이론적 최적값이라는 뜻은 아니다.
           </CitationBlock>
         </div>
       </section>

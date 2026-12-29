@@ -336,7 +336,7 @@ export default function RagContextAssemblyAndEvaluationArticle() {
             <strong>Retrieval ablation</strong>은 검색을 끈 같은 계열의 모델과 RAG를 견줘, 검색이 더한 차이를 본다. Lewis et al.의 Natural Questions 표에서 closed-book T5-11B+SSM은 EM 36.6, RAG-Sequence는 44.5로 7.9%p 차이가 났다.
           </p>
           <p>
-            <strong>Oracle retrieval</strong>은 정답에 필요한 문맥을 안다고 가정하고 생성기에 넣는다. CRUX의 DUC 표에서 DR+RankFirst의 최종 coverage인 Cov(y)는 44.6, oracle retrieval은 64.6으로 20.0%p 차이가 났다. 같은 표의 방법 가운데 Cov(y)를 기준으로 확인한 값이며, 예전 글에서 LSR+RankFirst 44.3을 “최선”이라고 부른 표현은 바로잡았다.
+            <strong>Oracle retrieval</strong>은 정답에 필요한 문맥을 안다고 가정하고 생성기에 넣는다. CRUX의 DUC 표에서 DR+RankFirst의 최종 coverage인 Cov(y)는 44.6, oracle retrieval은 64.6으로 20.0%p 차이가 났다. DR+RankFirst는 같은 표에서 Cov(y)를 기준으로 고른 값이며, LSR+RankFirst의 44.3보다 조금 높다.
           </p>
           <p>
             두 결과는 데이터셋과 지표가 서로 달라 한 그래프에서 성능 순위를 견줄 수 없다. ablation은 지금의 RAG가 낸 기여를, oracle 비교는 그 실험에서 검색·재정렬이 남긴 여유를 보여 주는 별개의 실험이다.
@@ -355,7 +355,7 @@ export default function RagContextAssemblyAndEvaluationArticle() {
             source="Es et al. · RAGAS: Automated Evaluation of Retrieval Augmented Generation"
             href="https://arxiv.org/abs/2309.15217"
           >
-            faithfulness·answer relevance·context relevance 세 지표를 제안하고, WikiEval pairwise 비교에서 사람 판정과의 agreement 0.95·0.78·0.70을 보고한다. context precision·recall은 원 논문의 지표로 인용하지 않는다.
+            faithfulness·answer relevance·context relevance 세 지표를 제안하고, WikiEval pairwise 비교에서 사람 판정과의 agreement 0.95·0.78·0.70을 보고한다. context precision·recall은 원 논문의 지표가 아니다.
           </CitationBlock>
         </div>
         <div id="paper-ragas-precision" className="not-prose mt-8 scroll-mt-24">

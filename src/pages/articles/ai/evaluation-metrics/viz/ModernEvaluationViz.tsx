@@ -321,18 +321,18 @@ export function RegressionMetricViz() {
     "Coverage와 interval width를 함께 보기",
   ] as const;
   const notes = [
-    "Residual은 방향을 가진 y−ŷ입니다. Metric은 이 값에 어떤 비용 곡선을 씌울지 정합니다.",
-    "|r|은 선형으로, r²은 멀리 있는 오류를 빠르게 확대합니다.",
-    "제곱 risk는 조건부 평균을, 절댓값 risk는 조건부 중앙값을 목표로 합니다.",
-    "정답을 모두 덮는 넓은 구간은 coverage는 높아도 의사결정 정보가 약합니다.",
+    "Residual은 방향을 가진 y−ŷ다. Metric은 이 값에 어떤 비용 곡선을 씌울지 정한다.",
+    "|r|은 선형으로, r²은 멀리 있는 오류를 빠르게 확대한다.",
+    "제곱 risk는 조건부 평균을, 절댓값 risk는 조건부 중앙값을 목표로 한다.",
+    "정답을 모두 덮는 넓은 구간은 coverage는 높아도 의사결정 정보가 약하다.",
   ] as const;
   const points = [0, 0, 0, 100];
   return (
     <Scene
       id="regression-metric-viz"
       eyebrow="Residual geometry"
-      title="같은 숫자 예측도 비용 곡선에 따라 목표가 달라집니다"
-      description="점 예측의 residual에서 interval 평가까지 한 축 위에서 확인합니다."
+      title="같은 숫자 예측도 비용 곡선에 따라 목표가 달라진다"
+      description="점 예측의 residual에서 interval 평가까지 한 축 위에서 확인한다."
       labels={labels}
       notes={notes}
     >
@@ -662,10 +662,10 @@ export function RankingMetricViz() {
     "Query macro와 traffic 평균 구분하기",
   ] as const;
   const notes = [
-    "먼저 query 하나와 그 후보 목록, relevance label, 사용자가 보는 깊이 k를 고정합니다.",
-    "Relevance 3은 2³−1=7, relevance 2는 3처럼 단계 차이를 비선형 gain으로 바꿀 수 있습니다.",
-    "같은 gain도 rank가 내려가면 log discount로 작아집니다. 이 discount는 사용자 관찰 가정입니다.",
-    "Macro는 query 종류마다 한 표, traffic 평균은 발생량만큼 표를 주므로 서로 다른 population을 답합니다.",
+    "먼저 query 하나와 그 후보 목록, relevance label, 사용자가 보는 깊이 k를 고정한다.",
+    "Relevance 3은 2³−1=7, relevance 2는 3처럼 단계 차이를 비선형 gain으로 바꿀 수 있다.",
+    "같은 gain도 rank가 내려가면 log discount로 작아진다. 이 discount는 사용자 관찰 가정이다.",
+    "Macro는 query 종류마다 한 표, traffic 평균은 발생량만큼 표를 주므로 서로 다른 population을 답한다.",
   ] as const;
   const results = [
     { rel: 3, gain: 7, width: 138 },
@@ -678,7 +678,7 @@ export function RankingMetricViz() {
       id="ranking-metric-viz"
       eyebrow="One query first"
       title="Ranked list에서 query population까지"
-      description="NDCG의 gain·discount와 query 집계 순서를 시각적으로 분리합니다."
+      description="NDCG의 gain·discount와 query 집계 순서를 시각적으로 분리한다."
       labels={labels}
       notes={notes}
     >
@@ -798,17 +798,17 @@ export function SelectionProtocolViz() {
     "Untouched test에서 procedure 보고하기",
   ] as const;
   const notes = [
-    "Differentiable surrogate는 model weights를 학습하는 도구이며 최종 업무 metric과 같을 필요가 없습니다.",
-    "Checkpoint·hyperparameter·calibrator·threshold를 반복 선택한 기록은 모두 validation 적응에 포함됩니다.",
-    "Latency와 worst-slice처럼 반드시 지킬 조건을 먼저 통과시킨 뒤 primary metric을 비교합니다.",
-    "Test 결과를 본 뒤 설정을 바꾸면 test가 validation으로 변하므로 새 독립 평가가 필요합니다.",
+    "Differentiable surrogate는 model weights를 학습하는 도구이며 최종 업무 metric과 같을 필요가 없다.",
+    "Checkpoint·hyperparameter·calibrator·threshold를 반복 선택한 기록은 모두 validation 적응에 포함된다.",
+    "Latency와 worst-slice처럼 반드시 지킬 조건을 먼저 통과시킨 뒤 primary metric을 비교한다.",
+    "Test 결과를 본 뒤 설정을 바꾸면 test가 validation으로 변하므로 새 독립 평가가 필요하다.",
   ] as const;
   return (
     <Scene
       id="selection-protocol-viz"
       eyebrow="Information boundary"
-      title="학습·선택·허용·보고의 문을 분리합니다"
-      description="한 candidate가 release되기까지 어떤 data가 어떤 결정을 맡는지 보여 줍니다."
+      title="학습·선택·허용·보고의 문을 분리한다"
+      description="한 candidate가 release되기까지 어떤 data가 어떤 결정을 맡는지 보여 준다."
       labels={labels}
       notes={notes}
     >

@@ -37,7 +37,7 @@ export default function Article() { return <div className="space-y-16"><section 
           terms={[
             { symbol: String.raw`t_i^{\mathrm{event}}`, name: "Event time", description: "Row i 사건의 발생 시각이다." },
             { symbol: String.raw`h_i,d_i`, name: "Horizon·reporting delay", description: "Target 관측 길이와 system 반영 지연이다." },
-            { symbol: "o", name: "Forecast origin", description: "Prediction을 냈다고 치고 재연하는 시각이다." },
+            { symbol: "o", name: "Forecast origin", description: "Prediction을 냈다고 치고 재현하는 시각이다." },
           ]}
           assumptions={["시각 비교에는 같은 timezone과 clock convention을 쓴다.", "Label correction·late arrival policy를 manifest에 고정한다.","이 식의 T_o는 다른 자격 조건을 이미 통과한 행 가운데 정답 가용성으로 고른 후보 집합이다. 전체 학습 자격의 충분 조건은 아니다.","관측 창 전체가 끝난 뒤 고정 지연으로 최종 정답이 도착하는 단순 모형이다."]}
           interpretation="2026-10-25 00:00 UTC + 30일 = 11-24 00:00이고 7일을 더하면 12-01 00:00이다. 엄격한 이전 시각 규칙에서는 같은 시각도 제외하며, 12-02 00:00에는 정답 조건을 통과한다."

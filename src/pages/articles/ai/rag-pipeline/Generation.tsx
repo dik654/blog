@@ -57,7 +57,7 @@ B_{\mathrm{docs}}&=L_{\max}-L_{\mathrm{system}}-L_{\mathrm{history}}\\
         >
           <p><strong>적용:</strong> 검색 문서는 믿을 수 없는 입력으로 다루고, stale permission, 간접 prompt injection, output validation을 RAG 전체 경로에서 따로 검사한다.</p>
           <p><strong>근거 범위:</strong> OWASP가 정리한 RAG의 공격면과 방어 지침이다.</p>
-          <p><strong>비주장:</strong> 구분자나 classifier 하나로 prompt injection이 완전히 막힌다는 뜻은 아니다.</p>
+          <p><strong>한계:</strong> 구분자나 classifier 하나로 prompt injection이 완전히 막힌다는 뜻은 아니다.</p>
         </CitationBlock>
       </div>
       <div id="reading-lost-middle" className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4">

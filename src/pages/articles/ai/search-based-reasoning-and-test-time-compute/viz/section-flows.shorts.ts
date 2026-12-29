@@ -149,7 +149,7 @@ export const SBR_CHOICE: ShortExplainerSpec = {
       subtitle: "신호가 없는 추론은 위험",
       diagram: { nodes: [CH_SEE, CH_BON, CH_TREE, CH_REV, N("wall", "신뢰도의 벽", "셋 다 해당", C[0], R[2], "warn")], edges: [{ from: "see", to: "bon" }, { from: "see", to: "tree" }, { from: "tree", to: "rev", dashed: true }, { from: "bon", to: "wall" }], highlight: ["wall"] },
       takeaway: "세 방법 모두 **신뢰도의 벽**을 넘지 못한다",
-      narration: "어느 쪽이든 verifier 나 self-evaluation 의 신뢰도가 신뢰도의 벽이 된다. 외부 신호 없는 추론에 self-correction 만 쓰는 것은 위험하다.",
+      narration: "어느 방법도 verifier 나 self-evaluation 이 정하는 신뢰도의 벽을 넘지 못한다. 외부 신호 없는 추론에 self-correction 만 쓰는 것은 위험하다.",
       mentions: ["신뢰도의 벽"],
     },
   ],

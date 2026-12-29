@@ -26,7 +26,7 @@ export const RETRIEVAL_SHORT: ShortExplainerSpec = {
     {
       label: "출력",
       title: "색인이 후보 조각을 낸다",
-      subtitle: "내부는 다음 글",
+      subtitle: "내부는 별도 글",
       diagram: {
         nodes: [
           {"id": "q", "label": "질문과 권한", "role": "employee", "x": 2, "y": 2, "tone": "base"},

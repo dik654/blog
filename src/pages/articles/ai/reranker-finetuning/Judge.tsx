@@ -103,7 +103,7 @@ NDCG@10:  59.12 -> 70.10`}</pre>
         <ShortExplainer spec={RR_SRC} />
         <div className={PROSE}>
           <p className="leading-7">
-            아래 자료는 2026-12-25에 직접 열었다. 이 서버에 GPU가 없어 학습과 평가는 돌리지 않았으므로 시간은 식과 (가정)이고, 코드는 문서·소스의 이름과 인자를 바꿔 쓴 예상 형태다. 손 계산은 numpy로 다시 확인했다.
+            아래 자료는 2026-12-25에 직접 열었다. GPU가 없는 환경에서 작성해 학습과 평가는 돌리지 않았으므로 시간은 식과 (가정)이고, 코드는 문서·소스의 이름과 인자를 바꿔 쓴 예상 형태다. 손 계산은 numpy로 다시 확인했다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">

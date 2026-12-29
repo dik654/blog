@@ -93,7 +93,7 @@ export default function PrevalenceSplitViz() {
                 <>
                   <Ratio label="학습 batch (sampling 후)" positiveShare={0.5} text="50 : 50" />
                   <Ratio label="운영 population" positiveShare={0.05} text="5%" />
-                  <p className="text-muted-foreground">Batch 크기는 이 글이 정하지 않아 비율만 그렸다.</p>
+                  <p className="text-muted-foreground">Batch 크기는 정하지 않고 비율만 그렸다.</p>
                 </>
               ) : null}
             </div>

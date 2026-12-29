@@ -71,7 +71,7 @@ export default function ImbalanceLossWeightingArticle() {
         <h2 className="mb-5 text-2xl font-bold">Class별 sample loss 합을 다시 배분하는 class weight</h2>
         <WeightedRiskViz />
         <ExplainedFormula
-          question="Positive example에 weight 9를 주면 batch risk는 어떻게 바뀌나요?"
+          question="Positive example에 weight 9를 주면 batch risk는 어떻게 바뀔까?"
           idea={
             <p>sample loss마다 target class의 weight를 곱하고, weight의 합으로 나눠 scale을 안정시킨다.</p>
           }
@@ -133,7 +133,7 @@ export default function ImbalanceLossWeightingArticle() {
         <h2 className="mb-5 text-2xl font-bold">Target probability로 easy example의 배점을 줄이는 focal loss</h2>
         <FocalChainViz />
         <ExplainedFormula
-          question="γ=2에서 pt=.9와 pt=.2의 focal factor가 왜 .01과 .64인가요?"
+          question="γ=2에서 pt=.9와 pt=.2의 focal factor는 왜 .01과 .64일까?"
           idea={
             <p>Target probability의 complement 1−pt를 구해 γ제곱한다. 이미 맞힌 example일수록 complement가 작아 빠르게 줄어든다.</p>
           }

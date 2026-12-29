@@ -257,7 +257,7 @@ L_{95}&=\underbrace{Q_{0.95}(\{T_i\})}_{\text{95\% 요청이 끝나는 시간 �
         </ul>
         <p>
           Repair는 최대 횟수를 넘으면 typed <code>unknown</code>이나 사람 검토 queue로
-          끝낸다. 지원 schema subset과 decoder version도 receipt에 남긴다. Token
+          끝낸다. 지원 schema subset과 decoder version도 기록에 남긴다. Token
           masking의 자세한 원리는
           <Link to="/cs/ai/grammar-constrained-generation"> grammar-constrained generation</Link>
           글에서 이어서 볼 수 있다.

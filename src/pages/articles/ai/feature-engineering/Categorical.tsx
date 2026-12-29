@@ -36,8 +36,8 @@ N_i&=\sum_{j\notin k(i)}\mathbf 1[c_j=c_i],\\
 &=\frac{S_i+\alpha\mu_{\mathrm{train}}}{N_i+\alpha}.
 \end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}
-S_i&=\underbrace{\sum_{j\notin k(i)}\mathbf 1[c_j=c_i]y_j,}_{\text{category indicator 계산}}\\
-N_i&=\underbrace{\sum_{j\notin k(i)}\mathbf 1[c_j=c_i],}_{\text{category indicator 계산}}\\
+S_i&=\underbrace{\sum_{j\notin k(i)}\mathbf 1[c_j=c_i]y_j,}_{\text{같은 category의 target 합}}\\
+N_i&=\underbrace{\sum_{j\notin k(i)}\mathbf 1[c_j=c_i],}_{\text{같은 category의 관측 수}}\\
 \operatorname{TE}^{(-k(i))}(c_i)
 &=\underbrace{\frac{S_i+\alpha\mu_{\mathrm{train}}}{N_i+\alpha}.}_{\text{category 평균을 training 전체 평균 쪽으로 완화}}
 \end{aligned}`}

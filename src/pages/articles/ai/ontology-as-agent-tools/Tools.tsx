@@ -56,7 +56,7 @@ export default function Tools() {
           steps={[
             { label: "대체 발주 입고", expression: "01-05 + 7일", result: "01-12", reason: "마루씰 리드타임 7일(leadTimeDays)을 오늘에 더한다." },
             { label: "고객 도착", expression: "01-12 + 2일", result: "01-14", reason: "출하에 2일이 걸린다고 가정했다." },
-            { label: "약속 납기와 비교", expression: "01-14 ≤ 01-15", result: "맞춘다", reason: "약속 납기 SO-1042/2는 2027-01-15다." },
+            { label: "약속 납기와 비교", expression: "01-14 ≤ 01-15", result: "맞춘다", reason: "SO-1042/2의 약속 납기는 2027-01-15다." },
             { label: "단가 차이", expression: "18,500 − 15,000", result: "3,500원", reason: "새 공급사 단가에서 현재 공급사 단가를 뺀다." },
             { label: "추가 비용", expression: "40 × 3,500", result: "140,000원", reason: "수량을 곱해야 지시 한 건의 비용이 된다. 2절의 3,500원은 이 곱을 빠뜨린 값이다." },
           ]}

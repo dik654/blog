@@ -51,7 +51,7 @@ export default function Mechanism() {
             },
           ]}
           conclusion="5분 수명은 앞부분이 한 번 재사용되면, 1시간 수명은 두 번 재사용되면 이득이다."
-          caveats={["읽기 0.05배·0.025배 모델은 조건이 더 쉬워지지만 계산하지 않았다.", "OpenAI는 쓰기 가산이 문서에서 보이지 않아 한 번이라도 적중하면 이득이라고만 읽었다."]}
+          caveats={["읽기 0.05배·0.025배 모델은 조건이 더 쉬워지지만 계산하지 않았다.", "OpenAI는 쓰기 가산이 문서에서 보이지 않아 한 번이라도 적중하면 이득이라고만 보았다."]}
         />
         <div className={PROSE}>
           <p className="leading-7">

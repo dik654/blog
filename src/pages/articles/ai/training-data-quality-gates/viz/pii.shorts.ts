@@ -23,7 +23,7 @@ export const PII_SHORT: ShortExplainerSpec = {
       subtitle: "가상으로 만든 문장이다",
       diagram: { nodes: [RAW, OUT("아직 없음", "muted")], highlight: ["raw"] },
       takeaway: "**원문**에 이름과 번호가 같이 있다",
-      narration: "문의 한 줄에 이름과 전화번호가 한 문장 안에 있으므로, 학습 자료로 쓰기 전에 원문의 두 가지를 모두 가려야 한다. 가린 치환본은 아직 없다.",
+      narration: "문의 한 줄의 같은 문장에 이름과 전화번호가 함께 있으므로, 학습 자료로 쓰기 전에 원문의 두 가지를 모두 가려야 한다. 가린 치환본은 아직 없다.",
       mentions: ["원문", "치환본"],
     },
     {

@@ -50,7 +50,7 @@ export default function QuantizationFormatsAndGranularityArticle() {
 
       <section id="integer-formats" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Bit 수가 절반이 되면 code 수는 16분의 1이 된다
+          8bit가 4bit가 되면 code 수는 16분의 1이 된다
         </h2>
         <ShortExplainer spec={FG_CODES_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -62,7 +62,7 @@ export default function QuantizationFormatsAndGranularityArticle() {
             나눠 갖는다.
           </p>
           <p>
-            Bit 수를 절반으로 줄일 때 code 수는 절반이 아니라 16분의
+            8bit를 4bit로 절반 줄이면 code 수는 절반이 아니라 16분의
             1(256/16)로 줄어드는데, 지수적인 관계라서 그렇다. 같은 실수 range를
             더 적은 code로 나누면 code 사이 간격(step)이 벌어지고, 그만큼
             rounding error가 커진다.

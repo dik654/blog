@@ -207,7 +207,7 @@ export const ACB_WHY: ShortExplainerSpec = {
       subtitle: "확인과 복구가 필요",
       diagram: { nodes: [WH_JUDGE, WH_PROD, WH_ONE, N("left", "범위 안 실수", "남을 수 있다", C[1], R[1], "warn"), N("guard", "확인과 복구", "실행 전과 후", C[1], R[2])], edges: [{ from: "judge", to: "prod", dashed: true }, { from: "judge", to: "one" }, { from: "one", to: "left" }, { from: "left", to: "guard" }], highlight: ["left", "guard"] },
       takeaway: "**범위 안 실수**에는 **확인과 복구**가 필요하다",
-      narration: "좁혀도 범위 안 실수까지 사라지지는 않는다. 실행 전 확인과 복구 경로, 곧 확인과 복구가 모두 필요하다.",
+      narration: "좁혀도 범위 안 실수까지 사라지지는 않는다. 그래서 실행 전과 후를 맡는 확인과 복구가 모두 필요하다.",
       mentions: ["범위 안 실수", "확인과 복구"],
     },
   ],

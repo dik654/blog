@@ -73,7 +73,7 @@ export default function CostSensitiveThresholdingArticle() {
         <h2 className="mb-5 text-2xl font-bold">두 action의 expected cost가 같아지는 곳, Bayes threshold</h2>
         <ShortExplainer spec={TH_COST} />
         <ExplainedFormula
-          question="CFP=1, CFN=9이면 왜 threshold가 .1인가요?"
+          question="CFP=1, CFN=9이면 왜 threshold가 .1일까?"
           idea={
             <p>Positive action의 비용은 실제 negative일 확률 1−p에 FP 비용을 곱한 값이고, negative action의 비용은 positive일 확률 p에 FN 비용을 곱한 값이다. 앞쪽이 더 작으면 alert한다.</p>
           }
@@ -142,7 +142,7 @@ export default function CostSensitiveThresholdingArticle() {
         <h2 className="mb-5 text-2xl font-bold">Capacity 안에서 비용이 가장 낮은 threshold</h2>
         <FeasibleThresholdViz />
         <ExplainedFormula
-          question="하루 alert K개와 minimum recall rmin을 동시에 지키는 threshold는 어떻게 고르나요?"
+          question="하루 alert K개와 minimum recall rmin을 동시에 지키는 threshold는 어떻게 고를까?"
           idea={
             <p>candidate threshold마다 alert count와 recall을 indicator로 검사하고, 둘 다 통과한 집합에서 expected cost가 가장 작은 값을 고른다.</p>
           }

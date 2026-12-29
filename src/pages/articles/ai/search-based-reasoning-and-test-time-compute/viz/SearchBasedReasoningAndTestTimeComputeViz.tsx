@@ -49,7 +49,7 @@ const DRAWINGS = [BudgetScene, ParallelScene, TreeScene, RevisionScene, Decision
 export default function SearchBasedReasoningAndTestTimeComputeViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200);
   const Drawing = DRAWINGS[scenes.active];
-  return <VizFrame eyebrow="한 문제 · 생성 예산 8회" title="후보를 언제 평가하느냐가 탐색 경로를 바꾼다" description="4·7·8·8로 24를 만드는 같은 문제를 병렬 생성·중간 가지치기·수정으로 비교한다." note="문제와 수치는 메커니즘을 설명하기 위한 예시다. 논문 성능 수치는 아래 원문 근거에 따로 귀속한다.">
+  return <VizFrame eyebrow="한 문제 · 생성 예산 8회" title="후보를 언제 평가하느냐가 탐색 경로를 바꾼다" description="4·7·8·8로 24를 만드는 같은 문제를 병렬 생성·중간 가지치기·수정으로 비교한다." note="문제와 수치는 메커니즘을 설명하기 위한 예시다. 논문의 성능 수치는 아래 원문 근거와 함께 따로 적었다.">
     <div id={scenes.playbackId} data-viz-canvas data-viz-scene="search-budget-strategy-viz" data-story-index={scenes.active} tabIndex={0} role="group" aria-label="같은 생성 예산을 병렬 후보와 중간 가지치기와 피드백 수정에 배분하는 과정" onKeyDown={scenes.onKeyDown} className="flex h-[min(33rem,calc(100svh-15rem))] min-h-[27rem] min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <div data-viz-live-only className="flex min-h-0 flex-1 flex-col justify-center"><p className="text-[11px] font-black text-primary">장면 {String(scenes.active + 1).padStart(2, "0")}</p><h4 className="mt-2 break-keep text-lg font-bold">{SCENES[scenes.active]}</h4><div className="mt-3 border-y border-border py-3"><Drawing /></div><p data-scene-note className="mt-3 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[scenes.active]}</p></div>
       <AnimatedSceneControls {...scenes} labels={SCENES} />

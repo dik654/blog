@@ -60,7 +60,7 @@ impl Function for GELUFn {
       {
         lines: [19, 22],
         color: "amber",
-        note: "tanh 미분: 1-y² — sigmoid과 같은 패턴",
+        note: "tanh 미분: 1-y² — sigmoid와 같은 패턴",
       },
       {
         lines: [29, 33],

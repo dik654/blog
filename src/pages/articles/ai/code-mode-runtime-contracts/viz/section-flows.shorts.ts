@@ -99,7 +99,7 @@ export const CM_REPAIR: ShortExplainerSpec = {
       subtitle: "stderr와 exception",
       diagram: upto(REPAIR, REPAIR_EDGES, 4),
       takeaway: "**program 수정**은 error를 근거로 한다",
-      narration: "실패하면 error를 모델의 다음 입력에 붙이고, 모델이 program 수정을 한다. 민감한 값은 가리고 보낸다.",
+      narration: "실패하면 error를 모델의 다음 입력에 붙이고, 모델은 이를 근거로 program 수정을 시도한다. 민감한 값은 가리고 보낸다.",
       mentions: ["error", "program 수정"],
     },
     {

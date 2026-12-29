@@ -171,7 +171,7 @@ export default function Programs() {
         />
         <div className={PROSE}>
           <p className="leading-7">
-            제공사가 제시한 값은 이 가정보다 훨씬 얌전하다. 모두 제공사 문서나 글의 내부 평가이며, 요점은 일의 모양이 다르면 방향까지 달라진다는 것이다.
+            제공사가 제시한 값은 8% 증가부터 98.7% 감소까지 폭이 넓다. 모두 제공사 문서나 글의 내부 평가이며, 요점은 일의 모양이 다르면 방향까지 달라진다는 것이다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">

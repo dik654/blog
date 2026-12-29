@@ -302,7 +302,7 @@ export default function VideoTransformersArticle() {
             "각 attention stage는 dense score matrix를 만든다고 가정한다.",
             "Pair 수가 실제 FLOPs·메모리 사용량·응답 시간과 같다는 뜻은 아니다.",
           ]}
-          interpretation="이 fixture의 pair proxy는 joint 2,458,624개, divided 319,872개다. 계산량 차이와 정보 경로 차이를 함께 봐야 한다."
+          interpretation="이 예시의 pair proxy는 joint 2,458,624개, divided 319,872개다. 계산량 차이와 정보 경로 차이를 함께 봐야 한다."
         />
 
         <div id="paper-timesformer" className="not-prose mt-8 scroll-mt-24">
@@ -367,7 +367,7 @@ export default function VideoTransformersArticle() {
         <VideoMaeTubeMaskViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            기존 글의 <code>(1−0.9)×1,568≈157</code>은 전체 token에 비율을 한 번 적용한 근삿값이었다. 그러나 VideoMAE 공식 구현은 공간 위치 196개에서 먼저 <code>int(0.9×196)=176</code>개를 가리고, 남은 20개 위치의 mask pattern을 시간축 8곳에 반복한다. 그래서 encoder가 받는 token은<code> 20×8=160</code>개다.
+            전체 token에 비율을 한 번 적용하면 <code>(1−0.9)×1,568≈157</code>이라는 근삿값이 나온다. 그러나 VideoMAE 공식 구현은 공간 위치 196개에서 먼저 <code>int(0.9×196)=176</code>개를 가리고, 남은 20개 위치의 mask pattern을 시간축 8곳에 반복한다. 그래서 encoder가 받는 token은<code> 20×8=160</code>개다.
           </p>
           <p>
             Encoder는 <code>~mask</code>인 visible token만 처리한다. 그 출력은 작은 decoder 차원으로 옮겨진 뒤 mask token과 position embedding을 만나 다시 full sequence가 되고, decoder는 가려졌던 1,408개 cube의 pixel 값을 예측한다. Encoder pair가 크게 줄어도 decoder, projection, data I/O, reconstruction loss의 비용은 남는다.
@@ -442,7 +442,7 @@ export default function VideoTransformersArticle() {
             "Mask ratio는 0.9, 공간 위치는 196, 시간 위치는 8이다.",
             "다른 구현이 전체 token에서 exact-k를 뽑으면 visible 수가 달라질 수 있다.",
           ]}
-          interpretation="이 공식 구현과 fixture에서는 약 157개가 아니라 정확히 160개가 encoder에 들어간다. 1,408개 masked token은 decoder의 복원 대상이다."
+          interpretation="이 공식 구현과 예시에서는 약 157개가 아니라 정확히 160개가 encoder에 들어간다. 1,408개 masked token은 decoder의 복원 대상이다."
         />
 
         <div className="not-prose my-6 border-y border-border py-4">

@@ -61,8 +61,8 @@ export const GOLDEN_HEAD_SHORT: ShortExplainerSpec = {
       subtitle: "개수는 답이 아니다",
       diagram: draw(GOLDEN_HEAD_SHORT_ITEMS, 4, 3),
       takeaway: "**빈 범주**는 개수로 메워지지 않는다",
-      narration: "빈 범주가 있으면 표본을 200개 모아도 거기서는 실패 안 보임, 곧 실패가 드러나지 않는다.",
-      mentions: ["빈 범주", "실패 안 보임"],
+      narration: "빈 범주가 있으면 표본을 200개 모아도 그 범주의 실패는 드러나지 않는다.",
+      mentions: ["빈 범주"],
     },
   ],
 };
@@ -199,8 +199,8 @@ export const PIPE_HEAD_SHORT: ShortExplainerSpec = {
       subtitle: "빠른 피드백",
       diagram: draw(PIPE_HEAD_SHORT_ITEMS, 4, 3),
       takeaway: "**두 단계**로 시간을 줄인다",
-      narration: "두 단계는 매 커밋의 부분집합과 배포 전 전체 golden set이다(부분·전체).",
-      mentions: ["두 단계", "부분·전체"],
+      narration: "그래서 매 커밋에는 부분집합을, 배포 전에는 전체 golden set을 돌리는 두 단계로 나눈다.",
+      mentions: ["두 단계"],
     },
   ],
 };
@@ -291,8 +291,8 @@ export const BASIS_HEAD_SHORT: ShortExplainerSpec = {
       subtitle: "ML Test Score·Kohavi",
       diagram: draw(BASIS_HEAD_SHORT_ITEMS, 4, 3),
       takeaway: "**분포·배포**의 근거는 셋이다",
-      narration: "분포·배포의 근거는 WILDS 등, 곧 WILDS와 ML Test Score, Kohavi 자료다.",
-      mentions: ["분포·배포", "WILDS 등"],
+      narration: "분포·배포의 근거는 WILDS와 ML Test Score, Kohavi 자료다.",
+      mentions: ["분포·배포"],
     },
   ],
 };

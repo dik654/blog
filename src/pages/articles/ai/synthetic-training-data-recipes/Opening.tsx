@@ -41,7 +41,7 @@ PY
             큰 모델은 시키는 대로 잘 만들어 주지만 아무 조건 없이 시키면 가장 흔한 쪽으로 몰린다. 그래서 합성은 만드는 일 자체보다 무엇을 어떻게 다르게 만들게 할지와 만든 것을 무엇으로 거를지가 일의 대부분이다. 그 두 부분을 도서관 사례의 같은 숫자로 차례로 따라가 보자.
           </p>
           <p className="leading-7">
-            자료를 어디서 구하고 몇 건이면 되는지는 <Link to="/cs/ai/finetuning-data-sourcing">앞 글</Link>이 다뤘고, 합성 데이터의 생성·검증 원리(Self-Instruct, 검증기로 거르기, 데이터 순환)는 <Link to="/cs/ai/synthetic-data-and-data-flywheel">합성 데이터와 데이터 순환</Link> 글이 정본이라 여기서는 절차만 이어 간다.
+            자료를 어디서 구하고 몇 건이면 되는지는 <Link to="/cs/ai/finetuning-data-sourcing">앞 글</Link>이 다뤘고, 합성 데이터의 생성·검증 원리(Self-Instruct, 검증기로 거르기, 데이터 순환)는 <Link to="/cs/ai/synthetic-data-and-data-flywheel">합성 데이터와 데이터 순환</Link> 글에서 설명했으니 여기서는 절차를 이어서 본다.
           </p>
         </div>
         <ContentBoundary article="synthetic-training-data-recipes" />
@@ -119,7 +119,7 @@ PY
 [조문]
 {조문 본문}
 
-(중괄호 칸은 호출마다 144가지 조합에서 하나씩 채워 넣는 변수입니다. 지어낸 지시문의 예입니다)`}</pre>
+(중괄호 칸은 호출마다 144가지 조합에서 하나씩 채워 넣는 변수다. 지어낸 지시문의 예다)`}</pre>
         <div className={PROSE}>
           <p className="leading-7">
             조각 1,800개를 144가지 조합에 돌리면 조합마다 약 12.5번 호출하는 셈이라 어느 조합도 비지 않는다. 이 조합 수는 설명하려고 정한 값이며, 내 자료에서는 유형 목록(앞 글 5절)에서 출발해 말투와 난이도 축을 필요한 만큼 붙이면 된다.

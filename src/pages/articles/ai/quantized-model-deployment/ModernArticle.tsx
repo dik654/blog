@@ -36,7 +36,7 @@ export default function QuantizedModelDeploymentArticle() {
           <li>같은 27B를 FP8로 저장하면 전체 실행 VRAM도 정확히 27GB일까?</li>
           <li>Checkpoint가 GPU에 들어갔는데도 KV·workspace 때문에 실제 요청 실행이 실패할 수 있을까?</li>
         </ol>
-        <p>답은 <strong>예, 아니요, 예</strong>가 답이다. Parameter payload는 바닥값일 뿐이어서 mixed dtype·scale metadata·요청 상태·실행 중 peak를 차례로 더해 봐야 한다.</p>
+        <p>답은 <strong>예, 아니요, 예</strong>다. Parameter payload는 바닥값일 뿐이어서 mixed dtype·scale metadata·요청 상태·실행 중 peak를 차례로 더해 봐야 한다.</p>
         <QuantizationPathLocator current="deployment" />
         <ContentBoundary article="quantized-model-deployment" />
         <TermBreakdown

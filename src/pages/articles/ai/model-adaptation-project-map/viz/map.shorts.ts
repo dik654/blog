@@ -17,13 +17,13 @@ const TUNE: ShortNode = { id: "tune", label: "미세조정", role: "능력", x: 
 
 export const ADAPTATION_MAP_SHORT: ShortExplainerSpec = {
   id: "adaptation-shortfall-map",
-  tag: "1장 · 무엇이 모자란가",
+  tag: "2절 · 모자란 것",
   question: "공개 모델이 내 일에서 틀릴 때, 무엇부터 해야 할까?",
   scenes: [
     {
       label: "재기",
       title: "먼저 평가셋으로 틀린 수를 잰다",
-      subtitle: "100문항 중 46건이 틀렸다고 합시다(가정)",
+      subtitle: "100문항 중 46건이 틀렸다고 하자(가정)",
       diagram: {
         nodes: [EVAL("100문항"), WRONG],
         edges: [{ from: "eval", to: "wrong" }],

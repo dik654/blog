@@ -11,7 +11,7 @@ const REQ = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R
 export const RL_PROBLEM: ShortExplainerSpec = {
   id: "rl-problem",
   tag: "1절 방어 겹",
-  question: "실패가 다르면 장치도?",
+  question: "실패마다 장치가 다를까?",
   scenes: [
     {
       label: "일시",

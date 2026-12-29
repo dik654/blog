@@ -38,7 +38,7 @@ export default function MemoryBarsViz() {
       eyebrow="메모리 덩어리"
       title="24GB 안에서 네 덩어리가 차지하는 몫"
       description="가로는 GB(0~24), 한 줄이 카드 한 장이다. 구조와 길이는 가정이고 실제 사용량이 아니라 견적이다."
-      note="가정한 구조의 자리수 견적이며 측정값이 아닙니다."
+      note="가정한 구조의 자리수 견적이며 측정값이 아니다."
       ariaLabel="메모리 덩어리 장면 선택"
       scenes={SCENES}
       render={(active) => {

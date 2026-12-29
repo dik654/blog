@@ -36,8 +36,8 @@ export const WD_GROUPS: ShortExplainerSpec = {
   tag: "4절 group 검사",
   question: "한 곳에만 있나?",
   scenes: [
-    scene("두 집합", "decay와 no-decay로 나눈다", "4절 · 분류", "갱신 대상", [["decay D", "matrix weight"]], "**decay D**에만 직접 축소를 건다", "자료 한 행의 gradient를 받는 weight 행렬은 decay D에 넣어 직접 축소를 적용한다.", ["decay D"]),
-    scene("제외", "bias와 norm scale은 제외 쪽에", "4절 · 예외", "갱신 대상", [["decay D", "matrix weight"], ["no-decay N", "bias·norm"]], "**no-decay N**은 recipe가 정한 제외다", "자료 한 행의 gradient를 받는 bias와 normalization scale은 recipe에 따라 no-decay N에 둔다.", ["no-decay N"]),
-    scene("검사", "합치면 전체, 겹침은 없음", "4절 · 빠짐 없이", "identity 비교", [["decay D", "matrix weight"], ["no-decay N", "bias·norm"], ["검사", "∪=전체, ∩=∅"]], "**검사**는 객체 identity로 센다", "자료 한 행이 갱신하는 모든 parameter가 정확히 한 번 나오는지 객체 identity로 검사한다.", ["검사"]),
+    scene("두 집합", "decay와 no-decay로 나눈다", "4절 · 분류", "갱신 대상", [["decay D", "matrix weight"]], "**decay D**에만 직접 축소를 건다", "gradient를 받는 weight 행렬은 decay D에 넣어 직접 축소를 적용한다.", ["decay D"]),
+    scene("제외", "bias와 norm scale은 제외 쪽에", "4절 · 예외", "갱신 대상", [["decay D", "matrix weight"], ["no-decay N", "bias·norm"]], "**no-decay N**은 recipe가 정한 제외다", "bias와 normalization scale은 gradient를 받지만 recipe에 따라 no-decay N에 둔다.", ["no-decay N"]),
+    scene("검사", "합치면 전체, 겹침은 없음", "4절 · 빠짐 없이", "identity 비교", [["decay D", "matrix weight"], ["no-decay N", "bias·norm"], ["검사", "∪=전체, ∩=∅"]], "**검사**는 객체 identity로 센다", "gradient로 갱신하는 모든 parameter가 정확히 한 번 나오는지 객체 identity로 검사한다.", ["검사"]),
   ],
 };

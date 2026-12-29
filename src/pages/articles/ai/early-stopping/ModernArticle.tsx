@@ -74,11 +74,11 @@ export default function EarlyStoppingArticle() {
     <section id="artifact" data-teach-level="failure" className="scroll-mt-20">
       <h2 className="mb-5 text-2xl font-bold">Best artifact에 model과 함께 묶어야 하는 재현용 state</h2>
       <ShortExplainer spec={ES_ARTIFACT} />
-      <TermBreakdown title="복원 receipt" items={[
+      <TermBreakdown title="복원 기록" items={[
         { term: "Model state", description: "선택된 evaluation의 immutable parameter snapshot이다." },
         { term: "Optimizer·scheduler state", description: "Resume까지 한다면 moment, LR clock, scaler도 같은 trajectory를 이어 가야 한다." },
         { term: "Data contract", description: "Preprocessing, label mapping, validation manifest digest를 저장한다." },
-        { term: "Selection receipt", description: "Metric, direction, δ, patience, cadence, best/stop index를 남긴다." },
+        { term: "선택 기록", description: "Metric, direction, δ, patience, cadence, best/stop index를 남긴다." },
       ]} />
       <div id="paper-early-stopping" className="not-prose mt-8 scroll-mt-24"><CitationBlock source="Prechelt — Early Stopping — but when?" citeKey={1} type="paper" href="https://pubmed.ncbi.nlm.nih.gov/12662814/">여러 stopping criterion의 generalization과 training-time trade-off를 비교한다. 특정 patience 값이 현대 모델의 보편 default라는 뜻은 아니다.</CitationBlock></div>
     </section>

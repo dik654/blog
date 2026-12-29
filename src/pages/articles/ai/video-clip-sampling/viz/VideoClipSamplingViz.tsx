@@ -130,13 +130,13 @@ export function ClipCoverageOverviewViz() {
     "10초 영상과 12장 예산",
     "세 clip의 실제 구간",
     "겹친 시간을 한 번만 계산",
-    "선택과 판정을 receipt로 연결",
+    "선택과 판정을 기록으로 연결",
   ] as const;
   const notes = [
     "10초 영상을 4장짜리 clip 세 개로 읽는다. Frame budget은 12장이지만 어느 시간을 봤는지는 아직 모른다.",
     "세 clip의 timestamp 구간은 [0,2], [1,3], [8,10]초다. 앞의 두 구간은 [1,2]에서 1초 겹친다.",
     "겹침을 병합하면 [0,3]과 [8,10]만 남는다. 관측 시간은 3+2=5초, coverage는 5/10=0.5.",
-    "같은 평가를 다시 확인하려면 구간뿐 아니라 source·decode·crop·model·reducer revision과 결과 checksum을 하나의 receipt로 잇는다.",
+    "같은 평가를 다시 확인하려면 구간뿐 아니라 source·decode·crop·model·reducer revision과 결과 checksum을 하나의 재현 기록으로 잇는다.",
   ] as const;
 
   return (
@@ -183,7 +183,7 @@ export function ClipCoverageOverviewViz() {
 
           <div className={`grid gap-2 border-y px-3 py-3 transition-colors sm:grid-cols-4 ${active === 3 ? "border-primary/60" : "border-border"}`}>
             {[
-              ["receipt", "eval-017"],
+              ["평가 ID", "eval-017"],
               ["입력", "source + PTS"],
               ["실행", "decode + model"],
               ["확정", "reducer + score"],
@@ -278,7 +278,7 @@ export function IntervalUnionTraceViz() {
 }
 
 export function SegmentSamplingPolicyViz() {
-  const labels = ["90 frames를 세 구간으로 나누기", "학습에서는 구간 안에서 무작위 선택", "평가에서는 중앙 frame 선택", "실제 선택값을 receipt에 기록"] as const;
+  const labels = ["90 frames를 세 구간으로 나누기", "학습에서는 구간 안에서 무작위 선택", "평가에서는 중앙 frame 선택", "실제 선택값을 기록"] as const;
   const notes = [
     "90 frames를 [0,30), [30,60), [60,90) 세 구간으로 나눈다. Segment는 후보 범위를 정할 뿐 아직 frame을 고르지 않는다.",
     "학습 예시는 각 구간에서 7, 42, 83을 골랐다. 다음 epoch에는 seed와 난수 상태에 따라 다른 frame이 선택될 수 있다.",
@@ -329,7 +329,7 @@ export function SegmentSamplingPolicyViz() {
 export function ReplayReceiptTraceViz() {
   const labels = ["원본 식별", "시간 선택", "Tensor 확정", "Clip score 계산", "Video score 확정"] as const;
   const notes = [
-    "Receipt eval-017은 source bytes의 hash와 10초 duration에서 시작한다. 원본이 다르면 뒤 결과를 같은 평가로 비교하지 않는다.",
+    "평가 ID eval-017의 기록은 source bytes의 hash와 10초 duration에서 시작한다. 원본이 다르면 뒤 결과를 같은 평가로 비교하지 않는다.",
     "세 interval과 frame PTS를 기록한다. Sampler 이름이 같아도 실제 선택값이 다르면 입력 증거가 달라진다.",
     "Decode revision·pixel format·resize·crop을 적용한 tensor checksum을 남긴다. 이 값이 다르면 model 이전 단계부터 달라진 것이다.",
     "고정한 model checksum에서 세 clip score 0.2, 0.8, 0.5가 나왔다고 가정한다. Tensor는 같은데 score가 다르면 model·dtype·kernel 경계를 확인한다.",

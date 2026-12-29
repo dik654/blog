@@ -41,10 +41,10 @@ export default function Overview() {
           Low-rank update의 shape와 capacity를 먼저 계산한다. 이어 QLoRA에서 저장·연산·학습 precision을 갈라 놓고, low-bit base 바깥에 남는 activation·adapter state·workspace를 다시 더하는 데까지가 여기서 답하는 개념의 범위다.
         </p>
         <p>
-          실제 chat template과 loss mask, 중단 복구, merge와 requantization 승인은 <a href="/cs/ai/lora-training-and-release"> LoRA 학습·배포 글</a>이 이 개념의 정확한 anchor를 받아 이어 간다.
+          실제 chat template과 loss mask, 중단 복구, merge와 requantization 승인은 <a href="/cs/ai/lora-training-and-release"> LoRA 학습·배포 글</a>에서 이어 다룬다.
         </p>
         <p>
-          어떤 adaptation 방법을 고를지는 <a href="/cs/ai/domain-finetuning"> 도메인 적응 정본</a>에서 보고, 행렬의 rank가 처음이라면 <a href="/cs/ai/math-matrices-svd">행렬·SVD 정본</a>을 먼저 읽어 두면 좋다.
+          어떤 adaptation 방법을 고를지는 <a href="/cs/ai/domain-finetuning"> 도메인 적응 글</a>에서 보고, 행렬의 rank가 처음이라면 <a href="/cs/ai/math-matrices-svd">행렬·SVD 글</a>을 먼저 읽어 두면 좋다.
         </p>
         <p>
           여기의 target-module 원칙을 이미지·영상 diffusion model에 적용하는 이야기는 <a href="/cs/ai/image-video-lora-architecture">Image·Video LoRA architecture</a>에서 이어진다. LoRA 수식은 같아도 spatial, temporal, cross-modal path 가운데 무엇을 배우게 할지는 host model이 정한다.

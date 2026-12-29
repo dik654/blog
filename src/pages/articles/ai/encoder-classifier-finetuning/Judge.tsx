@@ -78,7 +78,7 @@ export default function Judge() {
         <h2 className="mb-6 text-2xl font-bold">10. 확인한 것과 확인하지 못한 것</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            아래 자료는 2026-12-25에 직접 열었다. 학습 결과표와 학습 시간은 이 서버에 GPU가 없어 만들지 않았고, 시간과 메모리는 식과 (가정)으로 적었다. 제목 토큰 수, 범주 비율, 중복 비율은 공개 파일로 직접 센 값이다.
+            아래 자료는 2026-12-25에 직접 열었다. 학습 결과표와 학습 시간은 작성 환경에 GPU가 없어 만들지 않았고, 시간과 메모리는 식과 (가정)으로 적었다. 제목 토큰 수, 범주 비율, 중복 비율은 공개 파일로 직접 센 값이다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">

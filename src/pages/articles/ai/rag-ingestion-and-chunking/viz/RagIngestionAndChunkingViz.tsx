@@ -44,7 +44,7 @@ const SCENES = [
     fromId: "요청 뒤 7일 안에…",
     to: "검색용 chunk",
     toId: "ctx-c-8f31",
-    fields: ["prefix: 환불 규정 v17 §4.2", "raw: c-8f31", "contextizer: ctx-v3"],
+    fields: ["prefix: 환불 규정 v17 §4.2", "raw: c-8f31", "context: ctx-v3"],
   },
   {
     short: "인계",

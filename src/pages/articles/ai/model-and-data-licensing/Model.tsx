@@ -19,7 +19,7 @@ export default function Model() {
         <ShortExplainer spec={LIC_MODEL_QUESTIONS} />
         <div className={PROSE}>
           <p className="leading-7">
-            출력으로 다른 모델을 학습하는 일이 걸리는 곳은 원문마다 다르다. 그래서 다섯 원문을 열 때마다 같은 질문 셋을 들었다. 이 출력으로 경쟁 모델을 만드는 것을 막는가, 그렇게 만든 모델을 파생 모델로 보는가, 배포하면 이름이나 표시 의무가 붙는가.
+            출력으로 다른 모델을 학습하는 일이 걸리는 곳은 원문마다 다르다. 그래서 다섯 원문을 열 때마다 같은 질문 셋을 던졌다. 이 출력으로 경쟁 모델을 만드는 것을 막는가, 그렇게 만든 모델을 파생 모델로 보는가, 배포하면 이름이나 표시 의무가 붙는가.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">

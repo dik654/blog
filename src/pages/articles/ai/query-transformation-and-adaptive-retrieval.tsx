@@ -196,7 +196,7 @@ export default function QueryTransformationAndAdaptiveRetrievalArticle() {
         <ShortExplainer spec={LOOP_SPEC} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            검색할지 먼저 정하고, 모자란 근거를 겨냥해 질문을 바꾼 뒤 다시 평가하는 반복을 <strong>적응형 검색 루프(adaptive retrieval loop)</strong> 라고 부르자. 핵심은 반복 자체보다 누락된 주장과 다음 변환을 잇는 데 있다.
+            검색할지 먼저 정하고, 모자란 근거를 겨냥해 질문을 바꾼 뒤 다시 평가하는 반복을 <strong>적응형 검색 루프(adaptive retrieval loop)</strong>라고 부르자. 핵심은 반복 자체보다 누락된 주장과 다음 변환을 잇는 데 있다.
           </p>
           <p>
             q-732의 운영 판정기는 정답 문서 집합 A를 모른다. 대신 “설정 위치”와 “보안 영향”이라는 필수 주장 둘을 세워, 주장마다 인용할 수 있는 문서가 있는지 평가한다. 평가가 틀릴 수 있으므로 판정기 버전과 점수, 변환한 질문, 후보 ID를 함께 남겨야 오답 원인을 재현할 수 있다.
@@ -376,7 +376,7 @@ export default function QueryTransformationAndAdaptiveRetrievalArticle() {
             citeKey={5}
             href="https://arxiv.org/abs/2205.10625"
           >
-            복합 문제를 더 쉬운 하위 문제 순서로 나누는 추론 방법을 제시한다. 질의 분해의 직관을 설명하는 선행 근거로만 쓰며, SCAN 결과를 검색 품질의 증거로 쓰지 않는다.
+            복합 문제를 더 쉬운 하위 문제 순서로 나누는 추론 방법을 제시한다. 질의 분해의 직관을 설명하는 선행 연구이며, SCAN 결과가 검색 품질의 증거는 아니다.
           </CitationBlock>
         </div>
         <p className="prose prose-neutral max-w-none dark:prose-invert">

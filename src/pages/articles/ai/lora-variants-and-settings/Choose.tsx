@@ -96,7 +96,7 @@ export default function Choose() {
         <ShortExplainer spec={LV_CHECKED_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            아래 자료는 2026-12-25에 직접 열었다. 이 서버에는 GPU가 없어 학습은 돌리지 않았고, 설정 조각은 소스에서 확인한 인자 이름으로 쓴 예상 형태다. 장난감 실험(numpy)과 매개변수 수는 직접 계산한 값이며, 논문 수치는 모두 저자 평가다.
+            아래 자료는 2026-12-25에 직접 열었다. 작성 환경에는 GPU가 없어 학습은 돌리지 않았고, 설정 조각은 소스에서 확인한 인자 이름으로 쓴 예상 형태다. 장난감 실험(numpy)과 매개변수 수는 직접 계산한 값이며, 논문 수치는 모두 저자 평가다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">

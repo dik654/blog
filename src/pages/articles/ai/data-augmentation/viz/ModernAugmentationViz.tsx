@@ -193,7 +193,7 @@ export function AugmentationContractViz() {
     <Scene
       id="augmentation-contract-viz"
       eyebrow="640×480 DETECTION CASE"
-      title="Flip한 image와 box (400,120)–(560,360)를 pair 하나로 묶는다"
+      title="Flip한 image와 box (400,120)–(560,360)을 pair 하나로 묶는다"
       description="원래 box→좌우 flip→target map→training loss를 같은 sampled parameter로 잇는다."
       labels={labels}
       notes={notes}

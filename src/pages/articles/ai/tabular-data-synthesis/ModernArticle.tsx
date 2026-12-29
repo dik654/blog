@@ -70,7 +70,7 @@ export default function TabularDataSynthesisArticle() {
         <h2 className="mb-5 text-2xl font-bold">Split이 먼저, fit과 sample은 training fold의 정보만으로</h2>
         <SplitLocalInterpolationViz />
         <ExplainedFormula
-          question="SMOTE형 interpolation을 하더라도 왜 neighbor와 λ가 training fold 안에 갇혀야 하나요?"
+          question="SMOTE형 interpolation을 하더라도 왜 neighbor와 λ가 training fold 안에 갇혀야 할까?"
           idea={
             <p>같은 training index set 안에서 anchor와 neighbor를 고르고 그 사이를 보간한다. 그다음 constraint indicator가 1인 row만 후보로 남긴다.</p>
           }
@@ -146,7 +146,7 @@ export default function TabularDataSynthesisArticle() {
         <ShortExplainer spec={TAB_AUDIT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>평가는 schema pass rate, relational pass rate, subgroup distribution, downstream metric만 보지 않는다. nearest-real distance, exact duplicate, rare-category memorization, membership attack slice도 따로 떼어 본다.</p><p>Utility가 높다는 이유로 privacy failure를 평균에 묻어 버리지 않는다.</p>
-          <p>SMOTE는 minority neighbor 사이를 보간하는 한 가지 방법이다. class imbalance의 threshold·resampling 평가는 별도 정본에서 다룬다. 이 글이 맡는 것은 어떤 generator든 split-local fit과 row admission을 거쳐야 한다는 공통 경계다.</p>
+          <p>SMOTE는 minority neighbor 사이를 보간하는 한 가지 방법이다. Class imbalance에서 resampling과 threshold를 평가하는 일은 따로 다룰 문제지만, 어떤 generator를 쓰든 split-local fit과 row admission을 거쳐야 한다는 경계는 똑같다.</p>
         </div>
         <div id="paper-smote" className="not-prose mt-8 scroll-mt-24">
           <CitationBlock

@@ -195,7 +195,7 @@ export default function RateLimitingAndReliabilityPatternsArticle() {
             citeKey={2}
             href="https://www.rfc-editor.org/rfc/rfc2697"
           >
-            공통 속도(CIR)를 함께 쓰는 token bucket 두 개(C, E)로 트래픽에 표시를 붙이는 방법을 정의한다. 두 bucket은 committed burst size(CBS)·excess burst size(EBS)까지 차 있다가 도착한 패킷 크기만큼 token을 빼는 방식으로 순간 burst 허용량과 평균 속도를 함께 표현한다. 네트워크 트래픽 관리 맥락의 marker 정의이며, 이 글의 request/token rate limit이 이 RFC의 색상 분류 규칙을 그대로 따른다고 주장하지는 않는다.
+            공통 속도(CIR)를 함께 쓰는 token bucket 두 개(C, E)로 트래픽에 표시를 붙이는 방법을 정의한다. 두 bucket은 committed burst size(CBS)·excess burst size(EBS)까지 차 있다가 도착한 패킷 크기만큼 token을 빼는 방식으로 순간 burst 허용량과 평균 속도를 함께 표현한다. 네트워크 트래픽 관리 맥락의 marker 정의이며, 이 글의 request/token rate limit이 이 RFC의 색상 분류 규칙을 그대로 따른다는 뜻은 아니다.
           </CitationBlock>
         </div>
         <div id="paper-nginx-leaky-bucket" className="not-prose my-8 scroll-mt-24">
@@ -209,7 +209,7 @@ export default function RateLimitingAndReliabilityPatternsArticle() {
         </div>
         <ConcurrencyPileViz />
         <ProgressiveDetail
-          title="Concurrency limit은 rate limit과 무엇이 다른가요"
+          title="Concurrency limit은 rate limit과 무엇이 다를까"
           preview="Rate limit은 '초당 몇 건'을, concurrency limit은 '지금 동시에 진행 중인 요청이 몇 건'인지를 센다. 요청 하나가 오래 걸리는 LLM 서비스에서는 이 차이가 크다."
         >
           <p>
@@ -302,7 +302,7 @@ export default function RateLimitingAndReliabilityPatternsArticle() {
             무엇부터 거절할지는 admission policy가 정한다. 유료 tenant보다 무료 tenant의 요청을 먼저 거절하거나, 큐에서 오래 기다린 요청보다 방금 온 요청을 먼저 거절하는 식이다.
           </p>
           <p>
-            <Link to="/cs/ai/vllm-serving#overview">vLLM 서빙</Link> 글의 GPU 안 admission control은 이미 받아들인 요청을 KV memory·동시 sequence 수를 기준으로 GPU 스케줄러 단계에서 admission한다. 이 글의 admission policy는 그보다 앞선 문 앞, 곧 요청이 스케줄러에 들어가기도 전에 통째로 받을지 거절할지를 정하는 자리다.
+            <Link to="/cs/ai/vllm-serving#overview">vLLM 서빙</Link> 글의 GPU 안 admission control은 GPU 스케줄러가 이미 받아들인 요청 가운데 무엇을 실행에 올릴지를 KV memory·동시 sequence 수를 보고 정하는 일이다. 여기서 말하는 admission policy는 그보다 앞선 문 앞, 곧 요청이 스케줄러에 들어가기도 전에 통째로 받을지 거절할지를 정하는 자리다.
           </p>
         </div>
         <PriorityAdmissionViz />

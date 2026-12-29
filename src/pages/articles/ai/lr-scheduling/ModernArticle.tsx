@@ -45,7 +45,7 @@ export default function LrSchedulingArticle() {
         </div>
         <ContentBoundary article="lr-scheduling" />
         <TermBreakdown
-          title="Schedule contract의 네 물체"
+          title="Schedule contract의 네 요소"
           items={[
             {
               term: "Optimizer update",
@@ -261,7 +261,7 @@ export default function LrSchedulingArticle() {
             optimizer.step 뒤 scheduler.step 호출 semantics를 문서화.{" "}
             <strong>전제:</strong> 사용하는 PyTorch version·scheduler
             class·parameter groups. <strong>근거 범위:</strong> PyTorch API
-            동작과 예제. <strong>과장 금지:</strong> 특정 곡선이 모든 model에서 가장 정확하다는 추천은 아니다.
+            동작과 예제. <strong>한계:</strong> 특정 곡선이 모든 model에서 가장 정확하다는 추천은 아니다.
           </CitationBlock>
         </div>
       </section>

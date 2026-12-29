@@ -32,7 +32,7 @@ export const EDGE_SPEC: ShortExplainerSpec = {
   scenes: chain([
     {"label": "node", "title": "같은 ID는 한 번만 만든다", "subtitle": "MERGE", "takeaway": "**U-42**와 E401은 안정 ID로 만든다", "narration": "U-42와 E401 node는 안정 ID로 MERGE해 다시 돌려도 하나다.", "mentions": ["U-42", "E401"], "add": [["U-42", "Person node"], ["E401", "Error node"]]},
     {"label": "edge", "title": "방향 있는 관계를 잇는다", "subtitle": "reported", "takeaway": "**edge_key**가 재시도 중복을 막는다", "narration": "reported edge는 source_id를 담은 edge_key로 중복 없이 기록한다.", "mentions": ["edge_key"], "add": [["edge_key", "d-22 근거"]]},
-    {"label": "triple", "title": "RDF는 triple로 적는다", "subtitle": "다른 표현", "takeaway": "**RDF triple**에 메타데이터는 따로 가리킨다", "narration": "RDF triple은 같은 사실을 적고, 관계의 출처를 붙이려면 그 주장을 가리킬 대상이 필요하다.", "mentions": ["RDF triple"], "add": [["RDF triple", "주어·술어·목적어"]]},
+    {"label": "triple", "title": "RDF는 triple로 적는다", "subtitle": "다른 표현", "takeaway": "**RDF triple**의 출처는 따로 가리킨다", "narration": "RDF triple은 같은 사실을 적고, 관계의 출처를 붙이려면 그 주장을 가리킬 대상이 필요하다.", "mentions": ["RDF triple"], "add": [["RDF triple", "주어·술어·목적어"]]},
   ]),
 };
 

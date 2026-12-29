@@ -35,7 +35,7 @@ export default function PruningArticle() {
           <li>Sparsity가 0.6이면 latency도 반드시 60% 줄어들까?</li>
           <li>Dense tensor에 0만 써 두면 kernel이 그 계산을 알아서 건너뛸까?</li>
         </ol>
-        <p>답은 <strong>예, 아니요, 아니요</strong>가 답이다. Mask의 통계, 실제 저장 형식, 지원 kernel, 실행 시간은 서로 다른 측정값이다.</p>
+        <p>답은 <strong>예, 아니요, 아니요</strong>다. Mask의 통계, 실제 저장 형식, 지원 kernel, 실행 시간은 서로 다른 측정값이다.</p>
         <PruningPathLocator current="mask-contract" />
         <ContentBoundary article="pruning" />
         <TermBreakdown

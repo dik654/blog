@@ -276,7 +276,7 @@ export const ABL_LIMIT: ShortExplainerSpec = {
       subtitle: "새 작업도 확인",
       diagram: chain([["한 번 재생", "차이 하나"], ["변동", "모델·외부"], ["반복·분포", "심각도·비용"]]),
       takeaway: "**반복·분포**를 함께 본다",
-      narration: "같은 조건을 반복해 작업별 변화와 심각도, 비용의 반복·분포를 본다.",
+      narration: "같은 조건의 반복·분포를 보되 작업별 변화와 심각도, 비용도 함께 본다.",
       mentions: ["반복·분포"],
     },
     {

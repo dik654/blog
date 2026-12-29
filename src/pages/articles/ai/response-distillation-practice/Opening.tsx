@@ -18,18 +18,18 @@ export default function Opening() {
         <ShortExplainer spec={RESPONSE_DISTILL_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
-            뉴스 단락에서 분야, 장소, 사건 유형 세 가지를 JSON으로 뽑는 일을 작은 모델에게 맡긴다고 해 보자(설명하려고 지어낸 가정 사례다). 큰 모델은 이 일을 잘해도 호출이 많으면 비싸고 느린 것이 문제. 그래서 큰 모델(교사)이 단 답을 모아 작은 모델(학생)을 가르치는데, 이렇게 교사가 쓴 답만 받아 가르치는 방식이 응답 증류다.
+            뉴스 단락에서 분야, 장소, 사건 유형 세 가지를 JSON으로 뽑는 일을 작은 모델에게 맡긴다고 해 보자(설명하려고 지어낸 가정 사례다). 큰 모델은 이 일을 잘해도 호출이 많으면 비싸고 느린 것이 문제다.그래서 큰 모델(교사)이 단 답을 모아 작은 모델(학생)을 가르치는데, 이렇게 교사가 쓴 답만 받아 가르치는 방식이 응답 증류다.
           </p>
           <p className="leading-7">
             학습을 마친 학생을 교사의 답으로 채점하면 300건 중 279건이 맞아 93%가 나온다. 그런데 사람이 정답을 달아 다시 채점하면 252건, 84%다. 이 9%p 차이는 교사가 틀린 36건 가운데 학생이 30건을 그대로 따라 틀리고도 정답으로 채점된 데서 온다(6절에서 손으로 따라간다).
           </p>
           <p className="leading-7">
-            그래서 입력을 모으는 데서 출발해 교사에게 묻고, 거르고, 학습하고, 사람의 정답으로 채점하기까지를 한 사례의 숫자로 이어 본다. 원리는 앞선 글에 있다. 확률 분포를 따라가는 증류는 <Link to="/cs/ai/knowledge-distillation">지식 증류 글</Link>, 교사 문자열을 학생 토큰으로 다시 나누는 법은 <Link to="/cs/ai/sequence-distillation">시퀀스 증류 글</Link>, 학습 파일 한 줄의 모양과 응답 부분에만 손실을 거는 법은 <Link to="/cs/ai/chat-format-and-loss-masking">채팅 형식 글</Link>이 정본이다.
+            그래서 입력을 모으는 데서 출발해 교사에게 묻고, 거르고, 학습하고, 사람의 정답으로 채점하기까지를 한 사례의 숫자로 이어 본다. 원리는 앞선 글에 있다. 확률 분포를 따라가는 증류는 <Link to="/cs/ai/knowledge-distillation">지식 증류 글</Link>, 교사 문자열을 학생 토큰으로 다시 나누는 법은 <Link to="/cs/ai/sequence-distillation">시퀀스 증류 글</Link>, 학습 파일 한 줄의 모양과 응답 부분에만 손실을 거는 법은 <Link to="/cs/ai/chat-format-and-loss-masking">채팅 형식 글</Link>에서 다룬다.
           </p>
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            도구 판은 2026-12-25 기준으로 PyPI에서 TRL 1.20.0(2026-12-09 배포)을 확인했다. 아래 명령과 파일 모양은 그 문서에서 가져왔지만 이 서버에서 학습을 돌려 확인하지는 않았으므로 예상 형태로 표시했다. 숫자는 모두 설명용 가정이며 실제 운영 값이 아니다.
+            도구 판은 2026-12-25 기준으로 PyPI에서 TRL 1.20.0(2026-12-09 배포)을 확인했다. 아래 명령과 파일 모양은 그 문서에서 가져왔지만 학습을 직접 돌려 확인하지는 않았으므로 예상 형태로 표시했다. 숫자는 모두 설명용 가정이며 실제 운영 값이 아니다.
           </p>
         </div>
         <ContentBoundary article="response-distillation-practice" />

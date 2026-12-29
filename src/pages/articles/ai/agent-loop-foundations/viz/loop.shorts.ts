@@ -121,7 +121,7 @@ export const LOOP_SHORT: ShortExplainerSpec = {
         highlight: ["limit"],
       },
       takeaway: "**턴 상한과 예산**이 루프를 대신 끊는다",
-      narration: "모델이 도구 호출을 계속 요청하면 end_turn은 오지 않는다. 그래서 6번째 호출 전에 턴 상한이나 토큰 예산이 내 코드를 멈추게 한다(6은 가정).",
+      narration: "모델이 도구 호출을 계속 요청하면 end_turn은 오지 않는다. 그래서 6번째 호출까지 쓰면 내 코드가 턴 상한으로, 또는 토큰 예산으로 끊는다(6은 가정).",
       mentions: ["턴 상한", "예산"],
     },
   ],

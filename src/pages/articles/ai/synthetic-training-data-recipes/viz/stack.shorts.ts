@@ -33,7 +33,7 @@ export const SYNTHETIC_STACK_SHORT: ShortExplainerSpec = {
     },
     {
       label: "합성",
-      title: "모델이 만든 합성 1세대는 어디로 쏠릴까요?",
+      title: "모델이 만든 합성 1세대는 어디로 쏠릴까?",
       subtitle: "표본이 유한하면 드문 것은 잘 안 뽑힌다",
       diagram: {
         nodes: [REAL, SYN1],

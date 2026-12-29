@@ -75,7 +75,7 @@ export default function ContrastiveEvaluationArticle() {
           <p>
             loss를 여기서 다시 유도하지는 않는다. pair의 의미, miner가 후보를
             고르는 방식, 같은 label의 경계, test를 선택에 다시 쓰면 안 되는
-            이유는 오른쪽에 연결한 개념 글이 출발점이다.
+            이유는 아래 지도에 연결한 개념 글이 출발점이다.
           </p>
         </div>
         <ContentBoundary article="contrastive-evaluation" />

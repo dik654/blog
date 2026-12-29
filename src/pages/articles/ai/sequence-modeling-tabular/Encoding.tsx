@@ -138,7 +138,7 @@ export default function Encoding() {
             className="mt-3 inline-block text-sm font-medium text-primary hover:underline"
             to="/cs/ai/time-features#paper-time2vec"
           >
-            시간 표현 정본 글의 수식·전제·근거 범위 보기
+            시간 표현 글의 수식·전제·근거 범위 보기
           </Link>
         </div>
       </div>

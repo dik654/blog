@@ -148,7 +148,7 @@ export default function Freezing() {
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <h3>Gradual unfreezing은 검증할 후보일 뿐 보편 규칙은 아니다</h3>
         <p>
-          Head-only에서 upper block, full model 순으로 여는 방식은 늘어난 자유도가 어디서 이득을 만드는지 추적하기 좋다. 대신 stage마다 optimizer membership과 state initialization, LR와 warmup이 바뀌므로 stage receipt를 따로 남긴다.
+          Head-only에서 upper block, full model 순으로 여는 방식은 늘어난 자유도가 어디서 이득을 만드는지 추적하기 좋다. 대신 stage마다 optimizer membership과 state initialization, LR와 warmup이 바뀌므로 stage별 기록을 따로 남긴다.
         </p>
         <p>
           Modern architecture에 target data까지 충분하다면, 처음부터 안정적으로 full fine-tuning을 하는 편이 오히려 단순할 수도 있다.

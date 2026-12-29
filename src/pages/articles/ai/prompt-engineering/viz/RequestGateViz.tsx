@@ -12,7 +12,7 @@ const SCENES = [
   { label: "둘 다 통과", summary: "schema ✓ · 인용 ✓", note: "세 field가 모두 있고, 인용한 문장도 원문에 실제로 있다." },
   { label: "field가 빠진 출력", summary: "schema ✗ · 인용 ✓", note: "인용은 원문에 있는데 urgency field가 빠져 schema validator에서 걸린다." },
   { label: "원문에 없는 인용", summary: "schema ✓ · 인용 ✗", note: "형식이 맞으니 schema는 통과하지만, 인용한 문장이 원문에 없어 인용 검사에서 걸린다. schema 통과는 형식 판정이다." },
-  { label: "근거가 없을 때", summary: "추측 대신 unknown", note: "근거가 없으면 추측으로 채우지 않고 unknown을 반환한다. 이때의 검사 결과는 글에 없어 비워 두었다." },
+  { label: "근거가 없을 때", summary: "추측 대신 unknown", note: "근거가 없으면 추측으로 채우지 않고 unknown을 반환한다. 이 경우의 두 검사 결과는 따로 정하지 않아 비워 두었다." },
 ] as const;
 
 const ROWS = [

@@ -16,7 +16,7 @@ export default function Aggregation() {
       </div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p>
-          가장 중요한 계약은 cutoff time이다. 예측 시점 뒤의 event까지 groupby하면 미래 누출이 생기므로, row마다 그 시점 이전 기록만 쓰는 point-in- time join을 구성한다. Validation entity의 label이 training aggregation에 섞이지 않으려면 split도 이 계산보다 먼저 확정해야 한다.
+          가장 중요한 계약은 cutoff time이다. 예측 시점 뒤의 event까지 groupby하면 미래 누출이 생기므로, row마다 그 시점 이전 기록만 쓰는 point-in-time join을 구성한다. Validation entity의 label이 training aggregation에 섞이지 않으려면 split도 이 계산보다 먼저 확정해야 한다.
         </p>
       </div>
 

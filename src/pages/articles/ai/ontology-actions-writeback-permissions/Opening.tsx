@@ -31,7 +31,7 @@ export default function Opening() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            위 그림의 순서는 한 제품이 공개한 동작(되쓰기 호출이 먼저, 실패하면 변경 없음, 외부 성공 후 내부 실패는 남는 구멍)을 단순화한 것이며, 구매 시스템과 요청 번호는 지어낸 예제다. 공개 문서로 확인하지 못한 동작은 쓰지 않았고, 다른 제품은 다르게 움직이기도 한다.
+            위 그림의 순서는 한 제품이 공개한 동작(되쓰기 호출이 먼저, 실패하면 변경 없음, 외부 성공 후 내부 실패는 남는 구멍)을 단순화한 것이며, 구매 시스템과 요청 번호는 지어낸 예제다. 동작은 공개 문서로 확인한 것만 담았고, 다른 제품은 다르게 움직이기도 한다.
           </p>
         </div>
         <ContentBoundary article="ontology-actions-writeback-permissions" />

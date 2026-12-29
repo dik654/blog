@@ -87,7 +87,7 @@ export default function Overview() {
         <p>
           여기서 다루는 것은 서로 다른 model의 prediction을 묶는 mean·weighted·rank averaging, OOF stacking, holdout blending, greedy
           selection이다. 한 model 안의 checkpoint averaging은 training artifact 글에서, data augmentation은 augmentation
-          글에서 따로 다룬다. 같은 말을 여러 글에 흩어 놓지 않으려고 나눈 경계다.
+          글에서 따로 다룬다.
         </p>
         <p>
           diversity audit에서는 먼저 OOF artifact를 row ID와 같은 fold·target으로 정렬한다. 그런 다음 residual covariance와

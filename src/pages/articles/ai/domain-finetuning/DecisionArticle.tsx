@@ -239,8 +239,8 @@ export default function DomainAdaptationDecisionArticle() {
             RAG를 골랐어도 검색 결과가 늘 있는 것은 아니다. 현재 문서가 없거나 revision이 어긋났는데도 생성기는 base weight의 기억으로 답을 채울 수 있는데, 그런 답으로는 최신성 요구를 증명하지 못한다.
           </p>
           <p>
-            그래서 이 개념 경계에서의 실패 동작은 답을 만드는 것이 아니라
-            <code>evidence_status=missing</code>으로 끝내야 한다. 실제 서비스에서 재시도, human review, 사용자 문구를 어떻게 운영할지는 따로 쓰는 실무 글과 runbook에서 정한다.
+            그래서 이때는 답을 만들지 말고{" "}
+            <code>evidence_status=missing</code>으로 끝내야 한다. 실제 서비스에서 재시도, human review, 사용자 문구를 어떻게 운영할지는 별도의 실무 문서와 runbook에서 정할 일이다.
           </p>
         </div>
       </section>

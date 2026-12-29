@@ -23,7 +23,7 @@ export default function Opening() {
             각 절차의 원리는 이미 따로 있어서 여기서는 되풀이하지 않고, 이 과제에서 값이 얼마였는지만 적는다. 자료를 어디서 몇 건 모으는지는 <Link to="/cs/ai/finetuning-data-sourcing">학습 자료 모으기 ①</Link>, 큰 모델로 만들어 거르는 법은 <Link to="/cs/ai/synthetic-training-data-recipes">②</Link>, 중복·누출·분포 검사는 <Link to="/cs/ai/training-data-quality-gates">③</Link>, 파일 한 줄과 손실이 걸리는 자리는 <Link to="/cs/ai/chat-format-and-loss-masking">④</Link>에 있다. 실행은 <Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>가, 판정은 <Link to="/cs/ai/finetune-evaluation-and-acceptance">맞춘 모델을 합격시키기</Link>가 맡는다.
           </p>
           <p className="leading-7">
-            미리 밝혀 둘 것이 있다. 법 A~D와 조문은 전부 만든 가상 자료이고, 건수·시간·메모리·점수 표는 가정과 계산이다. 이 서버에는 학습용 GPU가 없어서 학습은 돌려 보지 못했고, 설정 이름과 기본값만 2026-12-25에 공식 문서를 열어 확인했다.
+            미리 밝혀 둘 것이 있다. 법 A~D와 조문은 전부 만든 가상 자료이고, 건수·시간·메모리·점수 표는 가정과 계산이다. 작성 환경에는 학습용 GPU가 없어서 학습은 돌려 보지 못했고, 설정 이름과 기본값만 2026-12-25에 공식 문서를 열어 확인했다.
           </p>
         </div>
         <div className={PROSE}>

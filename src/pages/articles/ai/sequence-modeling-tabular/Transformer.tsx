@@ -35,7 +35,7 @@ export default function Transformer() {
         <p>
           Q·K·V와 scaled dot-product 계산은{" "}
           <Link to="/cs/ai/attention-theory#self-attention">
-            attention 정본 글
+            attention 글
           </Link>
           에, residual·normalization·FFN까지 포함한 block은{" "}
           <Link to="/cs/ai/transformer-architecture">Transformer 구조 글</Link>에
@@ -273,7 +273,7 @@ export default function Transformer() {
             className="mt-3 inline-block text-sm font-medium text-primary hover:underline"
             to="/cs/ai/transformer-architecture#paper-transformer"
           >
-            Transformer 정본 글의 핵심 아이디어와 근거 범위 보기
+            Transformer 글의 핵심 아이디어와 근거 범위 보기
           </Link>
         </div>
       </div>

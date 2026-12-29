@@ -20,7 +20,7 @@ export function PromptContractViz() {
     <VizFrame
       eyebrow="Animated request contract"
       title="흩어진 입력을 하나의 검증 가능한 요청 명세로 조립하기"
-      description="용어를 처음부터 늘어놓지 않고, 입력의 역할을 나눈 다음 요청 명세와 검증기를 차례로 잇는다."
+      description="입력의 역할을 나눈 다음, 요청 명세와 검증기를 차례로 잇는다."
       note="Delimiter는 역할을 보이게 할 뿐 tool permission이나 data egress를 강제하지 않는다."
     >
       <div

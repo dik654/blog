@@ -50,8 +50,8 @@ export default function Evaluation() {
           </p>
           <p className="leading-7">
             임베딩 품질을 재는 지표의 선택과 다중 정답 처리 방식은{" "}
-            <Link to="/cs/ai/embedding-evaluation">임베딩 평가</Link>가 맡는다. 이 절은 그 지표를 이미지에
-            적용할 때 정답 정의와 분할에서 생기는 함정만 다뤘다.
+            <Link to="/cs/ai/embedding-evaluation">임베딩 평가</Link>에서 설명한다. 그 지표를 이미지에
+            적용할 때는 정답 정의와 분할에서 함정이 생긴다.
           </p>
         </ProgressiveDetail>
       </div>
@@ -59,8 +59,8 @@ export default function Evaluation() {
       <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
         <p className="leading-7">
           이 글의 결론은 하나다. 이미지 임베딩의 품질은 백본 이름이 아니라 그 앞뒤의 계약이
-          정하고, 그 계약을 기록해 두지 않으면 문제가 생겼을 때 어디를 고쳐야 하는지 알 수 없다. 다음
-          글에서는 이 계약을 어떤 백본으로 채울지 고르는 기준을 다룬다.
+          정하고, 그 계약을 기록해 두지 않으면 문제가 생겼을 때 어디를 고쳐야 하는지 알 수 없다. 이
+          계약을 어떤 백본으로 채울지 고르는 기준은 앞 절에서 연결한 백본 예산 비교에 있다.
         </p>
       </div>
     </section>

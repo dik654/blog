@@ -28,7 +28,7 @@ export default function Opening() {
             다섯 점검을 모두 지나면 문답이 2,400쌍에서 1,850쌍으로 줄고, 문서 단위로 나누면 학습에 쓸 수 있는 건 1,457쌍이다(가정). 얼마나 줄어드는지는 7절의 표에 모아 두었으니, 먼저 94가 71이 된 이유부터 하나씩 따라가 보자.
           </p>
           <p className="leading-7">
-            자료를 어디서 얼마나 모을지는 <Link to="/cs/ai/finetuning-data-sourcing">자료 모으기 ①</Link>, 합성한 쌍을 거르는 법은 <Link to="/cs/ai/synthetic-training-data-recipes">자료 모으기 ②</Link>에서 다룬다. 중복·오염의 원리는 <Link to="/cs/ai/llm-dataset-engineering-and-cleaning#dedup-contamination">데이터 엔지니어링</Link>에, 그룹·시간 분할의 원리는 <Link to="/cs/ai/domain-data-governance#group-time-split">도메인 데이터 경계</Link>에 있으니 여기서는 손으로 따라가는 절차와 숫자만 쓴다.
+            자료를 어디서 얼마나 모을지는 <Link to="/cs/ai/finetuning-data-sourcing">자료 모으기 ①</Link>, 합성한 쌍을 거르는 법은 <Link to="/cs/ai/synthetic-training-data-recipes">자료 모으기 ②</Link>에서 다룬다. 중복·오염의 원리는 <Link to="/cs/ai/llm-dataset-engineering-and-cleaning#dedup-contamination">데이터 엔지니어링</Link>에, 그룹·시간 분할의 원리는 <Link to="/cs/ai/domain-data-governance#group-time-split">도메인 데이터 경계</Link>에 있으니 여기서는 손으로 따라가는 절차와 숫자만 다룬다.
           </p>
         </div>
         <ContentBoundary article="training-data-quality-gates" />

@@ -118,17 +118,17 @@ function PatternViz({ id, eyebrow, title, description, nodes, edgeLabels, sceneN
 }
 
 export function AgentLoopViz() {
-  return <PatternViz id="agent-loop-state-transition" eyebrow="State transition" title="Model은 action을 제안하고, runtime이 세계를 바꿉니다" description="상태에서 바로 effect로 점프하지 않고 proposal·authorization·execution·typed observation을 차례로 통과합니다." nodes={[
+  return <PatternViz id="agent-loop-state-transition" eyebrow="State transition" title="Model은 action을 제안하고, runtime이 세계를 바꾼다" description="상태에서 바로 effect로 점프하지 않고 proposal·authorization·execution·typed observation을 차례로 통과한다." nodes={[
     { label: "Observable state", caption: "goal · artifact · recent evidence", shape: "document" },
     { label: "Action proposal", caption: "tool name · validated arguments", shape: "circle" },
     { label: "Runtime gate", caption: "identity · permission · approval", shape: "gate" },
     { label: "Typed observation", caption: "status · payload · receipt", shape: "document" },
   ]} edgeLabels={["model", "authorize", "execute"]} sceneNotes={[
-    "Model에게 보이는 것은 전체 세계가 아니라 다음 판단에 허용된 state snapshot입니다.",
-    "Action은 effect가 아니라 실행 요청입니다. 이 단계에서는 파일·DB·결제가 아직 바뀌지 않습니다.",
-    "Runtime이 capability·resource·budget·fresh approval을 검사하고 허용된 action만 executor에 보냅니다.",
-    "성공·거부·timeout·partial effect를 다른 status와 receipt로 남겨 다음 state를 갱신합니다.",
-  ]} note="현재 state로 되돌아가는 observation feedback edge가 loop를 완성합니다. Terminal state는 매 iteration 뒤 별도로 판정합니다." />;
+    "Model에게 보이는 것은 전체 세계가 아니라 다음 판단에 허용된 state snapshot이다.",
+    "Action은 effect가 아니라 실행 요청이다. 이 단계에서는 파일·DB·결제가 아직 바뀌지 않는다.",
+    "Runtime이 capability·resource·budget·fresh approval을 검사하고 허용된 action만 executor에 보낸다.",
+    "성공·거부·timeout·partial effect를 다른 status와 receipt로 남겨 다음 state를 갱신한다.",
+  ]} note="현재 state로 되돌아가는 observation feedback edge가 loop를 완성한다. Terminal state는 매 iteration 뒤 별도로 판정한다." />;
 }
 
 export function PlanReplanningViz() {
@@ -146,7 +146,7 @@ export function PlanReplanningViz() {
 }
 
 export function DelegationOwnershipViz() {
-  return <PatternViz id="agent-delegation-ownership" eyebrow="Delegation contract" title="agent 수보다 writer와 state owner" description="입력 snapshot과 산출물 schema를 고정하고, manager call과 handoff에서 사용자 상태를 누가 갖는지 구분한다." nodes={[
+  return <PatternViz id="agent-delegation-ownership" eyebrow="Delegation contract" title="agent 수보다 writer와 state owner를 먼저 정한다" description="입력 snapshot과 산출물 schema를 고정하고, manager call과 handoff에서 사용자 상태를 누가 갖는지 구분한다." nodes={[
     { label: "Pinned input", caption: "objective · source snapshot", shape: "document" },
     { label: "Delegate", caption: "bounded tools · deadline", shape: "circle" },
     { label: "Artifact receipt", caption: "schema · checksum · evidence", shape: "diamond" },
@@ -166,7 +166,7 @@ export function ExtensionAuthorityViz() {
     { label: "Guardrail", caption: "APR-42를 effect 전에 확인", shape: "gate" },
     { label: "Verifier", caption: "1,200행 · rollback 합격", shape: "diamond" },
   ]} edgeLabels={["procedure", "authorize", "check receipt"]} sceneNotes={[
-    "Hook은 ' PROD/CUSTOMERS '를 prod/customers로 정규화합니다. 이 자동 반응만으로 쓰기 권한은 생기지 않는다.",
+    "Hook은 ' PROD/CUSTOMERS '를 prod/customers로 정규화한다. 이 자동 반응만으로 쓰기 권한은 생기지 않는다.",
     "Skill은 backup→migrate→count→rollback-test 순서를 알려 준다. 절차를 읽었다는 사실이 APR-42를 대신하지는 않는다.",
     "Guardrail은 resource와 APR-42를 executor 전에 확인한다. 승인이 없으면 effectStarted=false인 denied로 끝난다.",
     "Verifier는 effect receipt 뒤 실제 1,200행과 rollback 시험을 본다. 1,199행이면 authorized였어도 rejected다.",

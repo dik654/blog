@@ -65,7 +65,7 @@ export const XMLP_PARSING: ShortExplainerSpec = {
     s("parse", "strict parser가 문법을 검사한다", "regex로 대신하지 않는다", ["a|size/frame|통과", "c|strict parser|well-formed|accent", "d|typed error|실패 원인 보존|warn"], ["a>c", "c~d"], "**strict parser** 실패는 **typed error**다", "strict parser로 well-formed를 확인하고, 실패하면 관대한 parser나 regex로 고치지 않고 typed error로 남긴다.", ["strict parser", "typed error"]),
     s("세 검사", "문법 뒤에 구조·업무·권한이 남는다", "서로 다른 실패를 말한다", ["a|XML tree|parse 성공", "c|schema|field·type|accent", "d|domain|-100 환불 거부|accent", "f|policy|caller 권한|accent"], ["a>c", "c>d", "d>f"], "**schema**, **domain**, **policy** 순서다", "parse가 만든 XML tree는 schema, domain, policy를 차례로 지나야 한다. 환불액 -100은 domain에서 걸린다.", ["XML tree", "schema", "domain", "policy"]),
     s("retry", "원인에 따라 복구 경로가 갈린다", "횟수와 예산에 한도를 둔다", ["a|실패|원인 분류", "c|문법·누락|한 번 재생성|accent", "d|없는 ID|재검색·사람|warn", "e|한도|명시적 실패"], ["a>c", "c~d", "c>e"], "**한 번 재생성**과 **재검색·사람**을 가른다", "문법 오류나 필드 누락은 한 번 재생성하고, 없는 ID는 재검색·사람 검토로 돌린다. 한도를 넘으면 실패시킨다.", ["한 번 재생성", "재검색·사람", "한도"]),
-    s("XXE", "untrusted XML은 DTD부터 끈다", "entity가 파일과 URL을 읽는다", ["a|untrusted XML|DTD·entity|warn", "c|parser|hardening|accent", "e|끄기|외부 읽기|accent", "f|상한|size·depth·time|accent"], ["a>c", "c>e", "e>f"], "**끄기**와 **상한**을 함께 건다", "untrusted XML을 읽는 parser는 DTD·external entity·network를 끄기로 두고, 확장 공격에 대비해 상한을 함께 건다.", ["untrusted XML", "parser", "끄기", "상한"]),
+    s("XXE", "untrusted XML은 DTD부터 끈다", "entity가 파일과 URL을 읽는다", ["a|untrusted XML|DTD·entity|warn", "c|parser|hardening|accent", "e|끄기|외부 읽기|accent", "f|상한|size·depth·time|accent"], ["a>c", "c>e", "e>f"], "**끄기**와 **상한**을 함께 건다", "untrusted XML을 읽는 parser는 DTD·external entity·network 끄기를 기본으로 하고, 확장 공격에 대비해 상한을 함께 건다.", ["untrusted XML", "parser", "끄기", "상한"]),
   ],
 };
 
@@ -75,7 +75,7 @@ export const XMLP_CHOICE: ShortExplainerSpec = {
   question: "XML이 정말 나은가?",
   scenes: [
     s("모양", "입력과 받는 쪽에 맞춰 고른다", "보편적인 순위는 없다", ["a|입력 모양|여러 문서", "b|받는 쪽|program", "c|XML 태그|stable ID 인용|accent", "d|JSON Schema|typed record|accent"], ["a>c", "b>d"], "**XML 태그**와 **JSON Schema**는 자리가 다르다", "여러 문서를 stable ID로 인용하면 XML 태그가, program이 typed record를 받으면 JSON Schema가 대체로 맞는다.", ["XML 태그", "JSON Schema"]),
-    s("짝 비교", "형식만 바꾸고 나머지는 고정한다", "같은 input을 짝짓는다", ["a|task set|production 분포", "c|고정|model·budget", "e|형식만 바꿈|XML·JSON 등|accent", "f|지표|품질·p95|accent"], ["a>c", "c>e", "e>f"], "**형식만 바꿈**, 결과는 **지표**로 본다", "task set을 만들고 model과 budget을 고정한 뒤 형식만 바꿈으로 비교하며, parse와 policy 실패, token, p95를 지표로 적는다.", ["task set", "고정", "형식만 바꿈", "지표"]),
+    s("짝 비교", "형식만 바꾸고 나머지는 고정한다", "같은 input을 짝짓는다", ["a|task set|production 분포", "c|고정|model·budget", "e|형식만 교체|XML·JSON 등|accent", "f|지표|품질·p95|accent"], ["a>c", "c>e", "e>f"], "**형식만 교체**, 결과는 **지표**로 본다", "task set을 만들고 model과 budget을 고정한 뒤 형식만 교체해 비교하며, parse와 policy 실패, token, p95를 지표로 적는다.", ["task set", "고정", "형식만 교체", "지표"]),
     s("배포", "gate를 통과해야 바꾼다", "어기면 되돌린다", ["a|새 형식|후보", "c|gate|품질·실패 상한|accent", "d|canary|다시 확인", "f|rollback|이전 버전|warn"], ["a>c", "c>d", "d~f"], "**gate**를 넘어도 **rollback**을 남긴다", "새 형식은 gate를 통과해야 하고 canary에서 다시 확인하며, 어기면 이전 prompt와 parser로 rollback한다.", ["gate", "canary", "rollback"]),
   ],
 };

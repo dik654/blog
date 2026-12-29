@@ -242,9 +242,9 @@ observed_seconds = end_seconds - start_seconds`}</code></pre>
         <ShortExplainer spec={VU_CHECK} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <ol>
-            <li>16개 관측점 사이의 간격은 왜 15개일까? <strong>(답: 관측 시간)</strong></li>
-            <li>1.5초를 덮는다는 사실만으로 빠른 움직임을 충분히 본다고 말할 수 없는 이유는 무엇일까? <strong>(답: 초당 관측 횟수)</strong></li>
-            <li>+8Hz와 −2Hz가 10 observations/s에서 같은 sample을 만드는 이유는 무엇일까? <strong>(답: Aliasing)</strong></li>
+            <li>16개 관측점 사이의 간격은 왜 15개일까? <strong>(다시 볼 절: 관측 시간)</strong></li>
+            <li>1.5초를 덮는다는 사실만으로 빠른 움직임을 충분히 본다고 말할 수 없는 이유는 무엇일까? <strong>(다시 볼 절: 초당 관측 횟수)</strong></li>
+            <li>+8Hz와 −2Hz가 10 observations/s에서 같은 sample을 만드는 이유는 무엇일까? <strong>(다시 볼 절: Aliasing)</strong></li>
           </ol>
         </div>
         <VideoMapReturn current="time-observation" />

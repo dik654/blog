@@ -55,7 +55,7 @@ x=3&\Rightarrow \frac{\partial y}{\partial x}=12.
           메모리를 줄이려면 역전파가 끝난 중간 출력의 gradient를 비울 수 있다. 하지만 사용자가 gradient를 들여다보거나 고차 미분을 할 때는 남겨야 한다. <code>retain_grad</code> 같은 옵션으로 수명 정책을 나누면 기본 학습은 가볍게 두면서 디버깅과 연구 기능도 살릴 수 있다. 다만 아래 구현 보기의 <code>backward</code> 발췌는 <code>retain_grad</code>를 인자로 받기만 하고 gradient를 비우는 줄이 없으며, 처리한 입력의 creator를 다시 대기열에 넣는 줄도 빠져 있어 전체 구현으로 읽으면 안 된다.
         </p>
         <p>
-          Release 전에는 이 예제 말고도 branch 순서를 바꾼 graph, 같은 Function이 여러 generation에 걸쳐 합쳐지는 graph, output 둘 이상을 시작점으로 둔 graph를 finite-difference gradient와 비교한다. 값만 맞는지 보지 않고 처리 순서, 누적 횟수, 비워진 중간 gradient까지 receipt로 남겨야 실패를 재현할 수 있다.
+          Release 전에는 이 예제 말고도 branch 순서를 바꾼 graph, 같은 Function이 여러 generation에 걸쳐 합쳐지는 graph, output 둘 이상을 시작점으로 둔 graph를 finite-difference gradient와 비교한다. 값만 맞는지 보지 않고 처리 순서, 누적 횟수, 비워진 중간 gradient까지 기록해 두어야 실패를 재현할 수 있다.
         </p>
       </div>
       <div className="not-prose my-8"><BackwardViz onOpenCode={open} /></div>

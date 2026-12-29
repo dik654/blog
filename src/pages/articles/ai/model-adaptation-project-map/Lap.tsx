@@ -77,7 +77,7 @@ export default function Lap() {
         </div>
         <CalculationWalkthrough
           title="계산 장부 · 20일 프로젝트에서 시간이 어디로 가나"
-          question="열두 걸음 중 자료와 평가를 만드는 쪽이 전체의 얼마를 차지하나요?"
+          question="열두 걸음 중 자료와 평가를 만드는 쪽이 전체의 얼마를 차지할까?"
           scope="설명용 가정이다. 작업일 20일 중 걸음별 일수는 프로젝트마다 크게 다르며, 여기서는 가상 사례에 맞춰 구성한 값이다."
           steps={[
             { label: "평가셋과 기준선", expression: "3 + 1", result: "4일", reason: "문항 100개를 쓰고 정답과 근거를 단 뒤 프롬프트만으로 풀려 보는 일이다." },
@@ -86,12 +86,12 @@ export default function Lap() {
             { label: "자료와 평가의 합", expression: "4 + 9 + 2", result: "15일", reason: "사람이 읽고 판단하는 일을 모두 합친 값이다." },
             { label: "전체 중 비율", expression: "15 ÷ 20", result: "75%", reason: "나머지 5일에는 형식 1, 학습 1, 내보내기 1, 되돌아가는 재작업 2가 들어간다." },
           ]}
-          conclusion="가상 값에서는 자료와 평가가 프로젝트의 75%다. 그래서 이 장의 글은 학습 설정보다 자료와 평가에 먼저 깊이를 둔다."
+          conclusion="가상 값에서는 자료와 평가가 프로젝트의 75%다. 그래서 이 장에서는 학습 설정보다 자료와 평가를 먼저 깊게 다룬다."
           caveats={["일수 분배는 가정이며 측정한 값이 아니다. 자료가 이미 정돈되어 있으면 비율은 크게 달라진다."]}
         />
         <div className={PROSE}>
           <p className="leading-7">
-            학습 시간과 메모리는 이와 달리 식으로 견적할 수 있다. 어느 장비에서 몇 시간이 걸리는지는 이 서버에서 재지 않았고, 견적하는 방법은 <Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>와 <Link to="/cs/ai/training-memory-budget">학습 메모리 예산</Link>에 있다.
+            학습 시간과 메모리는 이와 달리 식으로 견적할 수 있다. 어느 장비에서 몇 시간이 걸리는지는 직접 재지 않았고, 견적하는 방법은 <Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>와 <Link to="/cs/ai/training-memory-budget">학습 메모리 예산</Link>에 있다.
           </p>
         </div>
       </section>
@@ -133,7 +133,7 @@ export default function Lap() {
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            이 서버에는 학습 환경이 없어 글의 어떤 절차도 실행하지 못했다. 논문 두 편은 초록만 읽었으므로 모델 크기와 과제가 다르면 결과가 달라질 수 있고, 학습 건수에 따라 점수가 어떻게 오르는지는 확인하지 못해 쓰지 않았다.
+            학습 환경이 없어 이 글의 어떤 절차도 직접 실행해 보지 못했다. 논문 두 편은 초록만 읽었으므로 모델 크기와 과제가 다르면 결과가 달라질 수 있고, 학습 건수에 따라 점수가 어떻게 오르는지는 확인하지 못해 쓰지 않았다.
           </p>
         </div>
         <ProgressiveDetail

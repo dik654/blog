@@ -233,7 +233,7 @@ export default function ModelArtifactRegistryArticle() {
             {
               symbol: String.raw`\rho`,
               name: "승인 기록",
-              description: "별명이 옮겨 가도 과거의 선택을 다시 확인하게 해 주는 promotion receipt.",
+              description: "별명이 옮겨 가도 과거의 선택을 다시 확인하게 해 주는 promotion 기록.",
             },
           ]}
           assumptions={[

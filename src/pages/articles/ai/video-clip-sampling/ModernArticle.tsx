@@ -298,9 +298,9 @@ export default function VideoClipSamplingArticle() {
         <ShortExplainer spec={VC_CHECK} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <ol>
-            <li>세 clip 길이의 합은 6초인데 실제 관측 시간은 왜 5초일까? <strong>(답: Interval union)</strong></li>
-            <li>학습과 평가가 같은 segment를 쓰면서도 다른 frame을 고르는 이유는 무엇일까? <strong>(답: 학습과 평가)</strong></li>
-            <li>Tensor hash는 같은데 video score가 다르면 어느 경계부터 확인해야 할까? <strong>(답: 평가 재현 기록)</strong></li>
+            <li>세 clip 길이의 합은 6초인데 실제 관측 시간은 왜 5초일까? <strong>(다시 볼 절: Interval union)</strong></li>
+            <li>학습과 평가가 같은 segment를 쓰면서도 다른 frame을 고르는 이유는 무엇일까? <strong>(다시 볼 절: 학습과 평가)</strong></li>
+            <li>Tensor hash는 같은데 video score가 다르면 어느 경계부터 확인해야 할까? <strong>(다시 볼 절: 평가 재현 기록)</strong></li>
           </ol>
         </div>
         <VideoMapReturn current="clip-sampling" />

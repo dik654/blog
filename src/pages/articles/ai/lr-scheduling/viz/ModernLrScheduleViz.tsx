@@ -170,7 +170,7 @@ export function ScheduleClockViz() {
     "Micro-batch와 update를 구분",
     "Update index를 시간축으로 고정",
     "Schedule이 learning rate를 반환",
-    "Cursor와 설정을 receipt로 보존",
+    "Cursor와 설정을 기록으로 보존",
   ] as const;
   const notes = [
     "Backward를 여러 번 호출해도 parameter가 실제로 바뀌는 optimizer.step은 한 번일 수 있다.",
@@ -719,7 +719,7 @@ export function OneCyclePolicyViz() {
     "짧은 진단 run에서 LR를 log scale로 올리며 loss가 감소하는 구간과 급증이 시작되는 점을 찾는다.",
     "급증한 LR를 정답으로 쓰지 않고, 그보다 충분히 낮은 max 후보를 full validation run에서 비교한다.",
     "Total updates의 p 비율은 initial→max에, 나머지는 max→very small final LR에 쓴다.",
-    "Momentum phase·nonfinite loss·gradient overflow·rollback checkpoint는 같은 policy receipt에 있어야 한다.",
+    "Momentum phase·nonfinite loss·gradient overflow·rollback checkpoint는 같은 policy 기록에 있어야 한다.",
   ] as const;
   return (
     <Scene

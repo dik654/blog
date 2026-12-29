@@ -60,7 +60,7 @@ export default function AdvancedTags() {
         </p>
         <p>
           예시는 label의 뜻, 경계 사례, abstention과 output format을 보여 주는 장치다. 어떤 사례를 고르고 순서를 어떻게 검증할지는
-          <Link to="/cs/ai/prompt-few-shot#few-shot"> few-shot 정본 글</Link>이 맡는다.
+          <Link to="/cs/ai/prompt-few-shot#few-shot"> few-shot 글</Link>에서 다룬다.
         </p>
         <p>
           여기서는 예시 record가 서로 섞이지 않게 직렬화하는 일만 본다.

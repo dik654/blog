@@ -23,7 +23,7 @@ export default function QLoRA() {
           그러니 base 저장량만 보고 training memory 전체나 최종 artifact의 dtype을 판단해서는 안 된다.
         </p>
         <p>
-          NF4·block quantization·double quantization의 일반 원리는 <a href="/cs/ai/quantization"> 양자화 정본</a>에서 이어진다. QLoRA의 quantized base는 frozen이어서 일반 QAT처럼 quantizer error를 gradient로 직접 고치지 않는다. Adapter가 task loss 아래에서 그 오차 일부를 메울 수 있을 뿐이다.
+          NF4·block quantization·double quantization의 일반 원리는 <a href="/cs/ai/quantization"> 양자화 글</a>에서 이어진다. QLoRA의 quantized base는 frozen이어서 일반 QAT처럼 quantizer error를 gradient로 직접 고치지 않는다. Adapter가 task loss 아래에서 그 오차 일부를 메울 수 있을 뿐이다.
         </p>
       </div>
       <ExplainedFormula

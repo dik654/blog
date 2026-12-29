@@ -25,7 +25,7 @@ export default function SequenceDistillationArticle() {
         <DistillationLearningFlowViz mode="sequence" />
         <p className="text-lg leading-8">
           API teacher처럼 logits를 받을 수 없거나 tokenizer가 다르면 같은 timestep의 vocabulary distribution을 직접 맞대어 비교할 길이 없다. 이때는 teacher가 만든 문자열을 student
-          tokenizer로 다시 encode해 supervised target으로 삼는 대신, prompt source에서 filter까지를 dataset construction receipt로 남긴다.
+          tokenizer로 다시 encode해 supervised target으로 삼는다. 대신 그 문자열이 어떻게 만들어졌는지를 prompt source에서 filter까지 dataset construction receipt로 남긴다.
         </p>
         <ContentBoundary article="sequence-distillation" />
         <DistillationPathLocator current="sequence" />

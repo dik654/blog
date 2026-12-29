@@ -98,8 +98,8 @@ export const FUNC_HEAD_SHORT: ShortExplainerSpec = {
       subtitle: "pass@1과 pass@100",
       diagram: draw(FUNC_HEAD_SHORT_ITEMS, 3, 2),
       takeaway: "**pass@k**는 k에 따라 크게 오른다",
-      narration: "pass@k는 Codex 12B에서 pass@1 28.8%, pass@100 70.2%였다. 곧 28.8→70.2%다.",
-      mentions: ["pass@k", "28.8→70.2%"],
+      narration: "pass@k는 Codex 12B에서 pass@1 28.8%, pass@100 70.2%였다.",
+      mentions: ["pass@k"],
     },
     {
       label: "거리",
@@ -190,7 +190,7 @@ export const RANK_HEAD_SHORT: ShortExplainerSpec = {
       subtitle: "ranking",
       diagram: draw(RANK_HEAD_SHORT_ITEMS, 3, 2),
       takeaway: "**여럿**을 한 번에 정렬한다",
-      narration: "여럿을 승수나 judge의 답으로 전체 순서로 만든다.",
+      narration: "여럿은 승수를 모으거나 judge의 답을 받아 전체 순서를 정한다.",
       mentions: ["여럿", "전체 순서"],
     },
     {

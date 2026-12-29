@@ -23,7 +23,7 @@ export default function LagViz() {
           </div>
         ))}
       </div>
-      <p className="mt-4 text-sm leading-6 text-muted-foreground">이 예에서 07-30 value 15가 latest available lag다. 07-27 value 18은 더 오래된 event가 아니라 늦게 도착한 미래 정보로 처리한다.</p>
+      <p className="mt-4 text-sm leading-6 text-muted-foreground">이 예에서 07-30 value 15가 latest available lag다. 07-27 value 18은 event time이 더 이르지만 cutoff 뒤에 도착했으므로 미래 정보로 처리한다.</p>
     </figure>
   );
 }

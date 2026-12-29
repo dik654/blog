@@ -41,7 +41,7 @@ export default function Convert() {
         <ShortExplainer spec={AX_MERGE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            병합 자체는 PEFT의 함수 하나다. 문서(2026-12-25 확인)에 따르면 merge_and_unload는 어댑터 층을 기반 모델에 합쳐 원래 모델과 같은 구조의 모델을 돌려주는데, 제자리에서 바꾸지 않으므로 돌려받은 값을 변수에 받아 써야 한다. 아래 조각은 그 사용법을 문서의 모양대로 이은 것이고 이 서버에서 실행하지는 않았다.
+            병합 자체는 PEFT의 함수 하나다. 문서(2026-12-25 확인)에 따르면 merge_and_unload는 어댑터 층을 기반 모델에 합쳐 원래 모델과 같은 구조의 모델을 돌려주는데, 제자리에서 바꾸지 않으므로 돌려받은 값을 변수에 받아 써야 한다. 아래 조각은 그 사용법을 문서의 모양대로 이은 것이고 직접 실행하지는 않았다.
           </p>
         </div>
         <pre className={PRE}>{MERGE_PY}</pre>

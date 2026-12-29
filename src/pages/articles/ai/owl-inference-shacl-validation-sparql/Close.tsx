@@ -94,7 +94,7 @@ export default function Close() {
             ["SPARQL 1.1 Query Language", "W3C Recommendation, 2013-03-21"],
             ["SHACL", "W3C Recommendation, 2017-07-20"],
             ["SHACL 1.2 Core", "W3C Working Draft, 2026-12-17 (권고 아님, 바뀔 수 있음)"],
-            ["RDF 1.2 Concepts", "Candidate Recommendation Draft, 2026-11-16 (기존 글이 확인한 상태)"],
+            ["RDF 1.2 Concepts", "Candidate Recommendation Draft, 2026-11-16 (지식 그래프 구축 글에서 확인한 상태)"],
           ]}
         />
         <div className={PROSE}>
@@ -124,10 +124,10 @@ export default function Close() {
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            코드는 임시 가상환경에서 rdflib 7.6.0, pyshacl 0.40.2, owlrl 7.6.2, 파이썬 3.12로 실행했고, 위 결과는 그때 나온 출력이다. 운영 온톨로지 제품의 동작에 대해서는 아무것도 주장하지 않는다.
+            코드는 임시 가상환경에서 rdflib 7.6.0, pyshacl 0.40.2, owlrl 7.6.2, 파이썬 3.12로 실행했고, 위 결과는 그때 나온 출력이다. 운영 온톨로지 제품의 동작은 확인하지 않았다.
           </p>
           <p className="leading-7">
-            실행하지 못한 것도 있다. owlrl 말고 OWL DL 추론기가 같은 입력에서 모순을 어떻게 알리는지, rdflib 말고 다른 SPARQL 엔진의 날짜 연산, RDF 1.2의 triple term 표기가 그렇다. owlrl과 pyshacl 패키지의 설명 문서는 열지 않았고, SHACL 규격이 닫힌 세계라는 말을 쓰는지도 확인하지 않아 그 표현은 쓰지 않았다.
+            실행하지 못한 것도 있다. owlrl 말고 OWL DL 추론기가 같은 입력에서 모순을 어떻게 알리는지, rdflib 말고 다른 SPARQL 엔진의 날짜 연산, RDF 1.2의 triple term 표기가 그렇다. owlrl과 pyshacl 패키지의 설명 문서는 열지 않았고, SHACL 규격이 닫힌 세계라는 말을 쓰는지도 확인하지 않았다.
           </p>
         </div>
       </section>

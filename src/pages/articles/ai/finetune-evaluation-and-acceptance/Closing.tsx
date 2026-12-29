@@ -29,10 +29,10 @@ export default function Closing() {
         <div className="my-6 rounded-lg border border-dashed border-border p-4">
           <p className="text-base font-bold">확인하지 못한 것</p>
           <ul className="mt-2 space-y-2 pl-5 text-base leading-7">
-            <li className="list-disc">LoRA가 전체 미세조정보다 덜 잊는다는 비교 연구의 원문은 이번에 다시 열지 못했다. 7절의 그 문장은 보고가 있다는 뜻으로만 읽어 달라.</li>
+            <li className="list-disc">LoRA가 전체 미세조정보다 덜 잊는다는 비교 연구의 원문은 확인하지 못했다. 7절의 그 문장은 그런 보고가 있다는 정도의 뜻이다.</li>
             <li className="list-disc">lm-evaluation-harness의 과제 이름과 한국어 평가 과제 구성은 확인하지 못해 자리표시로 두었다. 명령은 실행하지 않았다.</li>
             <li className="list-disc">합격 기준 문서의 6점, 40건 중 38건, 하락 5점 같은 값은 이 글의 가정이다. 공개된 표준 기준이 아니다.</li>
-            <li className="list-disc">모델 심판의 편향과 사람 평가의 일치도 지표는 이 글이 계산하지 않고 연결한 글에 맡겼으며, 그 글들의 현재 판 내용은 다시 대조하지 않았다.</li>
+            <li className="list-disc">모델 심판의 편향과 사람 평가의 일치도 지표는 여기서 계산하지 않고 연결한 글에 맡겼으며, 그 글들의 현재 내용과는 대조하지 않았다.</li>
           </ul>
         </div>
       </section>

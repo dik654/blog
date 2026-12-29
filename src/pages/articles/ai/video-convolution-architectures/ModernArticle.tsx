@@ -383,9 +383,9 @@ export default function VideoConvolutionArchitecturesArticle() {
           </p>
           <h3>확인</h3>
           <ol>
-            <li>두 temporal layer의 output 하나가 input 다섯 개를 볼 때 first-last gap은 왜 네 개일까? <strong>(답: Temporal receptive span)</strong></li>
-            <li>I3D가 temporal slices를 복제 수로 나누는 이유는 무엇이며, 그 단계가 motion 학습과 다른 이유는 무엇일까? <strong>(답: I3D inflation)</strong></li>
-            <li>R(2+1)D와 SlowFast는 각각 어느 범위의 구조를 바꿀까? <strong>(답: R(2+1)D factorization·SlowFast pathways)</strong></li>
+            <li>두 temporal layer의 output 하나가 input 다섯 개를 볼 때 first-last gap은 왜 네 개일까? <strong>(다시 볼 절: Temporal receptive span)</strong></li>
+            <li>I3D가 temporal slices를 복제 수로 나누는 이유는 무엇이며, 그 단계가 motion 학습과 다른 이유는 무엇일까? <strong>(다시 볼 절: I3D inflation)</strong></li>
+            <li>R(2+1)D와 SlowFast는 각각 어느 범위의 구조를 바꿀까? <strong>(다시 볼 절: R(2+1)D factorization·SlowFast pathways)</strong></li>
           </ol>
         </div>
         <VideoMapReturn current="convolution" />

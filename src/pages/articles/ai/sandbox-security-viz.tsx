@@ -166,7 +166,7 @@ export function RuntimeIsolationViz() {
   return (
     <StoryShell
       title="같은 system call이 runtime마다 다른 경로로 kernel에 도달한다"
-      subtitle="제품 이름을 외우기 전에 요청이 어디서 검사되고 어느 kernel이 처리하는지 경로를 바꿔 봅니다."
+      subtitle="제품 이름을 외우기 전에 요청이 어디서 검사되고 어느 kernel이 처리하는지 경로를 바꿔 본다."
       labels={labels}
       {...story}
     >
@@ -209,7 +209,7 @@ export function GpuIsolationViz() {
   return (
     <StoryShell
       title="GPU를 열면 CPU sandbox 벽에 별도의 device 통로가 생긴다"
-      subtitle="nvproxy의 ioctl 중개와 VFIO의 device assignment를 같은 ‘GPU 지원’으로 뭉개지 않고 두 경로로 비교합니다."
+      subtitle="nvproxy의 ioctl 중개와 VFIO의 device assignment를 같은 ‘GPU 지원’으로 뭉개지 않고 두 경로로 비교한다."
       labels={labels}
       {...story}
     >
@@ -279,7 +279,7 @@ export function DeploymentControlsViz() {
   return (
     <StoryShell
       title="한 Pod를 네 개의 독립 gate로 감싸고 마지막에 함께 승인한다"
-      subtitle="한 설정이 다른 경계를 대신하지 않습니다. 장면마다 통제 하나를 추가하고 마지막에 실제 차단 결과를 합칩니다."
+      subtitle="한 설정이 다른 경계를 대신하지 않으니 장면마다 통제 하나를 추가하고, 마지막에 실제 차단 결과를 합친다."
       labels={labels}
       {...story}
     >

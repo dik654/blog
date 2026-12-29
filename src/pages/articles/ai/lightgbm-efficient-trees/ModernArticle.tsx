@@ -134,11 +134,11 @@ export default function LightGBMEfficientTreesArticle() {
       <section id="evidence" data-teach-level="3" className="space-y-6">
         <LessonHeader
           number="03"
-          eyebrow="세 절약의 failure owner"
+          eyebrow="세 절약이 실패하는 곳"
           title="Row variance·column collision·deep branch를 따로 측정한다"
           figure={<ShortExplainer spec={LG_CHECKS} />}
         >
-          ‘빠르다’는 숫자 하나로 뭉뚱그리지 않고 GOSS estimator, EFB conflict, leaf depth distribution을 따로 receipt로 남긴다.
+          ‘빠르다’는 숫자 하나로 뭉뚱그리지 않고 GOSS estimator, EFB conflict, leaf depth distribution을 따로 재서 남긴다.
         </LessonHeader>
         <div id="paper-lightgbm" className="scroll-mt-24">
           <CitationBlock

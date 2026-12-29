@@ -84,7 +84,7 @@ export default function PriorityAdmissionViz() {
   return (
     <SceneShell
       eyebrow="Priority와 포화"
-      title="포화가 같아도 priority 부호에 따라 요청의 길이 갈린다"
+      title="포화가 같아도 priority 부호에 따라 요청의 처리가 갈린다"
       description="llm-d는 요청마다 정수 priority를 붙이며 값이 클수록 중요하다. 5, 0, −1은 부호별 예시(가정)이고 동작은 2026-10-13 기준 코드다."
       ariaLabel="포화도와 priority에 따라 요청이 거절, 대기, 실행되는 경로"
       scenes={SCENES}

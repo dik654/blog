@@ -48,7 +48,7 @@ export default function DocumentParsingAndTableExtractionArticle() {
             따라갈 길은 하나의 파이프라인이다. PDF·HTML에서 layout을 나눠 reading order를 복원하고, 이미지 문서는 OCR로 읽는다. 그다음 표 영역을 찾아 구조를 인식한 뒤, 정규화와 linearization을 거쳐 LLM이 읽을 수 있는 형태로 바꾼다.
           </p>
           <p>
-            표 셀 복원과 스캔 문서의 layout 분석은 <Link to="/cs/ai/rag-ingestion-and-chunking#parsing">RAG ingestion</Link> 글의 parsing 단계가 여기로 넘긴 세부다. 그 글은 결과로 나온 텍스트를 고정 길이나 문장 경계로 나누는 chunking을 맡고, 여기서는 chunking에 앞서 문서를 구조화하는 일만 본다.
+            표 셀 복원과 스캔 문서의 layout 분석은 <Link to="/cs/ai/rag-ingestion-and-chunking#parsing">RAG ingestion</Link> 글의 parsing 단계에서 미뤄 둔 세부다. 그 글은 결과로 나온 텍스트를 고정 길이나 문장 경계로 나누는 chunking을 다루고, 여기서는 chunking에 앞서 문서를 구조화하는 일만 본다.
           </p>
         </div>
       </section>
@@ -225,7 +225,7 @@ export default function DocumentParsingAndTableExtractionArticle() {
             고정 길이 512 token 규칙을 표에 그대로 대면 헤더 행은 앞 chunk에 남고 데이터 행 절반은 다음 chunk로 넘어가, 뒤 chunk만 읽는 검색은 숫자의 열을 알 수 없다. 표를 한 chunk에 통째로 두거나, 쪼개더라도 row-level representation처럼 행마다 헤더를 반복하면 조각마다 뜻이 남는다.
           </p>
           <p>
-            표가 아닌 일반 본문의 chunk size·overlap·semantic chunking은{" "} <Link to="/cs/ai/rag-ingestion-and-chunking#chunking">RAG ingestion</Link> 글이 정본이다. 여기서는 표·다단 레이아웃이 그 규칙 앞에서 예외가 되어야 하는 이유만 본다.
+            표가 아닌 일반 본문의 chunk size·overlap·semantic chunking은{" "} <Link to="/cs/ai/rag-ingestion-and-chunking#chunking">RAG ingestion</Link> 글에서 다룬다. 여기서는 표·다단 레이아웃이 그 규칙 앞에서 예외가 되어야 하는 이유만 본다.
           </p>
         </div>
         <TermBreakdown

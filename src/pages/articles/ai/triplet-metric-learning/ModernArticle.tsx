@@ -275,7 +275,7 @@ export default function TripletMetricLearningArticle() {
 
         <div className="not-prose my-8 border-y border-border py-5">
           <p className="text-xs font-bold text-muted-foreground">
-            PyTorch에서 squared distance 계약을 명시하는 예시 · 이 저장소에서는 API 형태만 검증
+            PyTorch에서 squared distance 계약을 명시하는 예시 · API 형태만 확인
           </p>
           <pre className="mt-3 overflow-x-auto bg-muted/25 p-4 text-[12px] leading-6"><code>{PYTORCH_DISTANCE_EXAMPLE}</code></pre>
           <p className="mt-3 text-xs leading-6 text-muted-foreground">
@@ -370,9 +370,9 @@ export default function TripletMetricLearningArticle() {
           </p>
           <h3>스스로 확인하기</h3>
           <ol>
-            <li>Cosine 0.8이 squared distance 0.4가 되려면 무엇이 전제돼야 할까? <strong>(답: Geometry)</strong></li>
-            <li>D₁의 거리가 positive보다 큰데도 loss가 남는 이유는 무엇일까? <strong>(답: Margin)</strong></li>
-            <li>거리 0.35인 B₁을 가장 어려운 negative로 쓰면 안 되는 이유는 무엇일까? <strong>(답: Mining)</strong></li>
+            <li>Cosine 0.8이 squared distance 0.4가 되려면 무엇이 전제돼야 할까? <strong>(다시 볼 절: Cosine과 squared distance)</strong></li>
+            <li>D₁의 거리가 positive보다 큰데도 loss가 남는 이유는 무엇일까? <strong>(다시 볼 절: Margin 위반량)</strong></li>
+            <li>거리 0.35인 B₁을 가장 어려운 negative로 쓰면 안 되는 이유는 무엇일까? <strong>(다시 볼 절: Negative mining funnel)</strong></li>
           </ol>
         </div>
         <ContrastiveMapReturn current="triplet" />

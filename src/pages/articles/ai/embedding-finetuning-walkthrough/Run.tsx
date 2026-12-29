@@ -43,7 +43,7 @@ export default function Run() {
       <ShortExplainer spec={EM_TRAIN_SHORT} />
       <div className={PROSE}>
         <p className="leading-7">
-          아래는 sentence-transformers 6.x의 학습 개요 문서 예(MultipleNegativesRankingLoss, 중복 없는 배치 추출기, 학습률 2e-5, 예열 10%)를 이 과제에 맞춰 바꾼 것이고 이 서버에는 GPU 학습 환경이 없어 실행하지 않았다. 6.x에서 모듈 경로가 바뀌어 예전 글의 import는 그대로 안 맞을 수 있으니 문서의 현재 경로를 따랐다(2026-12-25 확인).
+          아래는 sentence-transformers 6.x의 학습 개요 문서 예(MultipleNegativesRankingLoss, 중복 없는 배치 추출기, 학습률 2e-5, 예열 10%)를 이 과제에 맞춰 바꾼 것이고 작성 환경에는 GPU 학습 장비가 없어 실행하지 않았다. 6.x에서 모듈 경로가 바뀌어 예전 글의 import는 그대로 안 맞을 수 있으니 문서의 현재 경로를 따랐다(2026-12-25 확인).
         </p>
       </div>
       <CodePanel title="학습 한 번: 질문 9만 개와 음성 예 셋 (문서 예를 바꿈, 미실행)" code={TRAIN_CODE} lang="python" />

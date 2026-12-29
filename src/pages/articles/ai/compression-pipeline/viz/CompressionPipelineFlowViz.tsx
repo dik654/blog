@@ -165,7 +165,7 @@ export default function CompressionPipelineFlowViz() {
 
   return (
     <VizFrame
-      eyebrow="실무 경로 · 제안된 검증 계약 [A]"
+      eyebrow="실무 경로 · 제안된 검증 계약"
       title="한 후보가 목표 고정부터 승인·롤백까지 지나가는 경로"
       description="왼쪽의 배포 기준, 가운데의 같은 후보 벤치, 오른쪽의 release pointer는 그대로 두고 상태만 바꾼다."
       className="my-8"

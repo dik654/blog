@@ -31,7 +31,7 @@ export default function PruningRecoveryDeploymentArticle() {
         <p>답은 <strong>예, 예, 아니요</strong>다. 지우기로 한 결정을 지키는 학습 불변식과, target runtime이 실제로 sparse 경로를 골랐다는 실행 기록을 함께 확인해야 한다.</p>
         <ContentBoundary article="pruning-recovery-deployment" />
         <TermBreakdown
-          title="복구와 배포를 잇는 네 ledger"
+          title="복구와 배포를 잇는 네 가지"
           items={[
             {
               term: "Fixed mask",

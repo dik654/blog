@@ -98,7 +98,7 @@ export default function Direction() {
           <p className="leading-7">
             OLoRA는 같은 발상을 QR 분해로 옮긴 것이다. PEFT 소스에서 확인한 흐름을 보면, 가중치를 Q·R로 나눠 A에 R의 앞 r행을, B에 Q의 앞 r열을 넣고 그 곱을 기반 가중치에서 뺀다.</p>
           <p className="leading-7">
-            그 밖에 init_lora_weights 선택지에는 양자화와 함께 쓰는 loftq, 층 입력의 활성값을 분해하는 eva, 가우시안 초기화, 직교 초기화 등이 줄지어 있다(2026-12-25 LoraConfig 문서와 소스). 이들의 원 논문은 열어 보지 않았으니 "옵션으로 존재한다"까지만 적는다.</p>
+            그 밖에 init_lora_weights 선택지에는 양자화와 함께 쓰는 loftq, 층 입력의 활성값을 분해하는 eva, 가우시안 초기화, 직교 초기화 등이 줄지어 있다(2026-12-25 LoraConfig 문서와 소스). 이들의 원 논문은 열어 보지 않았으므로 옵션으로 존재한다는 것까지만 확인한 셈이다.</p>
           <p className="leading-7">
             쓸지 말지는 6절에서 정한다. 초기화 변형은 서빙 경로가 바뀌는 값을 치러야 하고, 학습 속도 이득이 보고된 곳(수학 문제 풀이 계열)이 내 과제와 비슷한지도 확인해야 한다. 병합 동치와 양자화 기반 위의 병합은 <Link to="/cs/ai/lora-training-and-release">LoRA 학습과 배포</Link>와 <Link to="/cs/ai/adapter-export-and-serving">어댑터 내보내기와 서빙</Link>에서 다룬다.
           </p>

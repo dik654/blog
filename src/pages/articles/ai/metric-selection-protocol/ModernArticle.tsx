@@ -108,7 +108,7 @@ export default function MetricSelectionProtocolArticle() {
             <p>
               Train은 산출물별 가중치를 만들고, validation은 산출물·행동 기준·실행 설정을
               묶은 정책 후보를 고른다. 독립 최종 자료는 고정된 선택 결과를 그대로 실행해
-              보고만 한다.
+              승인 여부만 판정한다.
             </p>
           }
           formula={String.raw`\hat\theta_h=\arg\min_\theta L_{sur}(D_{train};\theta,h),\quad c=(h,\tau,s),\quad c^*=Select(D_{val};\{c\},\mathcal R),\quad R_{outer}=Evaluate(D_{outer};c^*,\mathcal A)`}

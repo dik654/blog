@@ -74,8 +74,8 @@ export default function Boundary() {
 
       <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
         <p className="leading-7">
-          다음 글에서는 지금까지 본 백본들, 곧 라벨 없이 학습한 것과 텍스트에 맞춰 학습한 것, 그리고 분할용으로
-          학습한 것 중 무엇을 언제 고를지를 하나의 기준으로 정리한다. 이 글의 결론인 "같은 벡터 공간이라도
+          라벨 없이 학습한 백본과 텍스트에 맞춰 학습한 백본, 분할용으로 학습한 백본 가운데 무엇을 언제
+          고를지는 <Link to="/cs/ai/vision-backbone-selection">백본 선택</Link>에서 하나의 기준으로 정리한다. 이 글의 결론인 "같은 벡터 공간이라도
           무엇으로 끌어당겼는지가 다르다"에서 그 기준이 출발한다.{" "}
           <Link to="/cs/ai/dinov3-self-supervised-backbone">자기지도 백본</Link>과 비교하면 차이가 분명해진다.
         </p>

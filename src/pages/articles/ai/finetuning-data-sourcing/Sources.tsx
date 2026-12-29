@@ -78,7 +78,7 @@ export default function Sources() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            뉴스처럼 같은 사건을 여러 곳이 싣는 자료는 중복이 생각보다 크다. 널리 쓰는 말뭉치 네 곳을 잰 한 연구는 학습 예의 0.39~13.63%가 근접 중복이었다고 보고했다(앞선 조사 노트에서 가져온 수치이고 원문은 이번에 다시 열지 못했다). 걷어 내는 방법은 <Link to="/cs/ai/training-data-quality-gates">자료 품질 글</Link>에서 다룬다.
+            뉴스처럼 같은 사건을 여러 곳이 싣는 자료는 중복이 생각보다 크다. 널리 쓰는 말뭉치 네 곳을 잰 한 연구는 학습 예의 0.39~13.63%가 근접 중복이었다고 보고했다(앞서 조사해 둔 수치이며 원문은 이번에 다시 열지 못했다). 걷어 내는 방법은 <Link to="/cs/ai/training-data-quality-gates">자료 품질 글</Link>에서 다룬다.
           </p>
         </div>
       </section>

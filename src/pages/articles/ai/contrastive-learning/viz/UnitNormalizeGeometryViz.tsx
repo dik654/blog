@@ -47,7 +47,7 @@ export default function UnitNormalizeGeometryViz() {
     <SceneShell
       eyebrow="정규화의 기하"
       title="길이는 지우고 방향만 남겨 재는 cosine"
-      description="왼쪽은 원래 크기, 오른쪽은 길이 1인 원을 확대한 그림이다. 숫자는 아래 계산 장부와 같은 설명용 fixture다."
+      description="왼쪽은 원래 크기, 오른쪽은 길이 1인 원을 확대한 그림이다. 숫자는 아래 계산에서 쓰는 설명용 값과 같다."
       ariaLabel="z̃=(3,4)를 길이 5로 나눠 z=(0.6,0.8)을 만들고 r=(1,0)과 cosine 0.6을 구하는 과정"
       scenes={SCENES}
       render={(active) => {

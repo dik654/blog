@@ -170,7 +170,7 @@ export default function CatBoostOrderedLearningArticle() {
         <ConceptLadderViz
           title="CatBoost ordering 경계"
           description="Category statistic과 gradient prediction을 각각 자기 row에서 떼어 놓는다."
-          note="각 상자는 앞 개념을 이해한 뒤에 다음 상자로 넘어가는 학습 경계다."
+          note="각 상자는 앞 개념을 이해한 다음에 넘어가는 순서다."
           steps={[
             { label: "Permute", detail: "Row 순서를 먼저 고정한다." },
             { label: "Prefix", detail: "현재 row 이전만 model에 넣는다." },

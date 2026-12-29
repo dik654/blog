@@ -63,7 +63,7 @@ export const LICENSING_THREE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "문",
-      title: "출력으로 다른 모델을 학습하려면 어느 문을 지날까요?",
+      title: "출력으로 다른 모델을 학습하려면 어느 문을 지날까?",
       subtitle: "열린 곳, 이름을 붙이라는 곳, 막은 곳",
       diagram: {
         nodes: [MODEL("base"), DATA("base"), OUT("base"), DOOR()],
@@ -73,7 +73,7 @@ export const LICENSING_THREE_SHORT: ShortExplainerSpec = {
         highlight: ["door"],
       },
       takeaway: "**다른 모델 학습**의 문이 열리는 조건을 찾는다",
-      narration: "출력으로 다른 모델 학습을 하는 길은 원문마다 다르게 다뤄진다. 경쟁 모델 개발을 금지하는 곳, 배포하면 이름 접두를 요구하는 곳, 만든 모델을 파생으로 취급하는 곳이 있어 문이 열려 있나를 원문에서 찾는다.",
+      narration: "출력으로 다른 모델 학습을 해도 되는지는 원문마다 다르게 정해 두었다. 경쟁 모델 개발을 금지하는 곳, 배포하면 이름 접두를 요구하는 곳, 만든 모델을 파생으로 취급하는 곳이 있으니 문이 열려 있나를 원문에서 찾는다.",
       mentions: ["다른 모델 학습", "문이 열려 있나"],
     },
     {

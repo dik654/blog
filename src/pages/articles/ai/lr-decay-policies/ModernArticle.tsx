@@ -49,7 +49,7 @@ export default function LrDecayPoliciesArticle() {
         </div>
         <ContentBoundary article="lr-decay-policies" />
         <TermBreakdown
-          title="Decay를 결정하는 입력을 한 줄씩 구분"
+          title="Decay를 결정하는 입력 구분"
           items={[
             {
               term: "Milestone",
@@ -245,7 +245,7 @@ export default function LrDecayPoliciesArticle() {
             StepLR·ExponentialLR와 ReduceLROnPlateau의 API·호출 순서를 문서화.{" "}
             <strong>전제:</strong> 현재 PyTorch version과 scheduler 설정.{" "}
             <strong>근거 범위:</strong> API behavior.{" "}
-            <strong>과장 금지:</strong> Default patience·factor가 모든 task의 최적값이라는 뜻은 아니다.
+            <strong>한계:</strong> Default patience·factor가 모든 task의 최적값이라는 뜻은 아니다.
           </CitationBlock>
         </div>
       </section>

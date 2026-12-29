@@ -58,7 +58,7 @@ export default function MixupCutMixArticle() {
         <h2 className="mb-5 text-2xl font-bold">같은 λ로 묶는 input과 target의 interpolation, Mixup</h2>
         <ShortExplainer spec={MIX_MIXUP} />
         <ExplainedFormula
-          question="λ를 뽑아 두 sample을 섞을 때 각 곱셈과 덧셈은 무엇을 뜻하나요?"
+          question="λ를 뽑아 두 sample을 섞을 때 각 곱셈과 덧셈은 무엇을 뜻할까?"
           idea={
             <p>λ는 sample i의 몫이고 1−λ는 sample j의 몫이다. 이 두 weight를 input과 target 양쪽에 똑같이 쓴다.</p>
           }
@@ -131,7 +131,7 @@ export default function MixupCutMixArticle() {
         <h2 className="mb-5 text-2xl font-bold">CutMix의 target은 nominal λ가 아닌 clip 뒤 mask 면적</h2>
         <CutMixClipViz />
         <ExplainedFormula
-          question="Patch를 붙인 뒤 target weight를 왜 mask 면적으로 다시 계산하나요?"
+          question="Patch를 붙인 뒤 target weight를 왜 mask 면적으로 다시 계산할까?"
           idea={
             <p>patch가 canvas 경계에서 잘리면 처음 뽑은 크기와 실제 visible pixel 수가 달라진다. 그래서 sample i의 target mass에는 최종 mask M의 평균을 쓴다.</p>
           }

@@ -54,7 +54,7 @@ export default function LateInteraction() {
           Khattab과 Zaharia는 ColBERT를 제안했다. query와 문서의 token embedding을 각각 둔 채 MaxSim으로 late interaction을 계산하는 방식이다. 문서 encoding을 query와 상관없이 미리 해 둘 수 있어 cross-encoder보다 검색할 때의 비용이 낮다고 보고했다.
         </p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          여기까지가 논문의 MS MARCO passage ranking 실험이 보인 범위다. 모든 corpus와 색인 구현에서 저장 공간 증가가 상쇄되는지는 여기서 답하지 않는다.
+          이 결과는 논문의 MS MARCO passage ranking 실험 범위에서 나온 것이다. 모든 corpus와 색인 구현에서 저장 공간 증가가 상쇄되는지는 이 실험만으로 알 수 없다.
         </p>
         <a
           className="mt-3 inline-block text-sm font-medium text-primary hover:underline"

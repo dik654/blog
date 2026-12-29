@@ -133,7 +133,7 @@ export function PairMeaningOverviewViz() {
 
 export function PairContractViz() {
   const labels = [
-    "관계 근거는 receipt에 적는다",
+    "관계 근거를 pair 기록에 적는다",
     "같은 색 변화를 두 task에 대 본다",
     "상품 식별에서는 positive로 채택",
     "병변 분류에서는 반례가 되어 거절",
@@ -146,11 +146,11 @@ export function PairContractViz() {
   ] as const;
 
   return (
-    <Scene id="contrastive-pair-contract" eyebrow="Pair contract" title="task가 바뀌면 같은 변환의 relation도 달라진다" description="Receipt에 남길 정보와 augmentation 반례를 이어서 확인한다." labels={labels} notes={notes}>
+    <Scene id="contrastive-pair-contract" eyebrow="Pair contract" title="task가 바뀌면 같은 변환의 relation도 달라진다" description="Pair 기록에 남길 정보와 augmentation 반례를 이어서 확인한다." labels={labels} notes={notes}>
       {(active) => (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]" role="img" aria-label={notes[active]}>
           <div className={`border-y px-4 py-4 transition-colors ${active === 0 ? "border-primary/70 bg-primary/10" : "border-border"}`}>
-            <span className="text-[10px] font-bold text-primary">PAIR RECEIPT</span>
+            <span className="text-[10px] font-bold text-primary">PAIR 기록</span>
             <dl className="mt-3 grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-[11px] leading-5">
               <dt className="text-muted-foreground">left / right</dt><dd className="font-mono">SKU42/front · SKU42/crop</dd>
               <dt className="text-muted-foreground">relation</dt><dd className="font-mono">positive</dd>
@@ -199,7 +199,7 @@ export function ProjectionHandoffViz() {
     "h는 분류나 검색 같은 downstream task가 다시 쓸 encoder representation이다.",
     "gφ는 contrastive objective가 직접 손대는 projection 공간을 만든다. SimCLR은 학습이 끝나면 이 head를 버리고 h를 평가했다.",
     "설명용 값 z̃=(3,4)의 L2 norm은 5라서 z=(0.6,0.8)이 된다. 이제부터는 vector의 길이가 아니라 방향을 견준다.",
-    "Reference r=(1,0)도 unit vector라서 dot product는 0.6이다. 설명용 fixture일 뿐 모델 품질을 잰 값은 아니다.",
+    "Reference r=(1,0)도 unit vector라서 dot product는 0.6이다. 설명용 값일 뿐 모델 품질을 잰 결과는 아니다.",
   ] as const;
   const { norm, unit, cosine } = PROJECTION_FIXTURE;
 

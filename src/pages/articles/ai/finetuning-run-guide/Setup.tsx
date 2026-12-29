@@ -64,7 +64,7 @@ export default function Setup() {
         <ShortExplainer spec={FT_RUN_TOOLS_SHORT} />
         <div className={PROSE}>
 <p className="leading-7">
-설정은 transformers, PEFT, TRL 세 라이브러리를 쓰는 기준 조합으로 보인다. 2026-12-25에 연 문서의 판은 TRL 1.20.0, PEFT 0.22.0, transformers 5.27.0이고 4비트 적재는 bitsandbytes가 맡는다. 판이 바뀌면 옵션 이름도 바뀔 수 있어서 아래 조각마다 이 판 번호를 붙였다.
+설정은 transformers, PEFT, TRL 세 라이브러리를 쓰는 기준 조합으로 보여 준다. 2026-12-25에 연 문서의 판은 TRL 1.20.0, PEFT 0.22.0, transformers 5.27.0이고 4비트 적재는 bitsandbytes가 맡는다. 판이 바뀌면 옵션 이름도 바뀔 수 있어서 아래 조각마다 이 판 번호를 붙였다.
 </p>
 <p className="leading-7">
 처음 한 번을 이 조합으로 하는 까닭은 자료가 어떻게 문자열이 되고 손실이 어디에 걸리는지를 코드에서 그대로 볼 수 있어서다. 설정 파일 하나로 돌리는 도구나 화면형 도구는 반복 실험에 편하겠지만 이번에 문서를 열어 보지 못해 옵션 이름은 적지 않았다. 도구들이 의존 라이브러리 판을 좁게 고정하는 경우가 많으니 도구마다 가상 환경을 따로 두라는 것도 문서에서 확인한 문장이 아니라 이 글의 권고다.

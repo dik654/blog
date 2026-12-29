@@ -19,7 +19,7 @@ export default function Terms() {
         <ShortExplainer spec={LIC_API_TERMS} />
         <div className={PROSE}>
           <p className="leading-7">
-            서비스형 API의 출력은 모델 라이선스가 아니라 이용 약관이 기준이다. 합성 자료 글에 옮겨 둔 세 곳의 문장을 이번에는 요약 도구를 거치지 않고 페이지의 원문 HTML을 내려받아 본문을 직접 검색해 대조했다. 그 글이 인용한 구절은 세 곳 모두 원문에 그대로 들어 있었고, 그 글에서 열지 못했다던 조항 번호도 이번에 확인했다.
+            서비스형 API의 출력은 모델 라이선스가 아니라 이용 약관이 기준이다. 합성 자료 글에서 인용한 세 곳의 문장은 요약 도구를 거치지 않고 페이지의 원문 HTML을 내려받아 본문에서 직접 검색해 대조했다. 인용 구절은 세 곳 모두 원문에 그대로 들어 있었고, 조항 번호와 절 제목도 함께 확인했다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">

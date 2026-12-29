@@ -85,7 +85,7 @@ export const RE_CLEAN: ShortExplainerSpec = {
   ],
   [
     { label: "전", title: "승인 digest와 다르면 시작하지 않는다", subtitle: "d18c와 91ef", show: 2, takeaway: "**시작 차단** 뒤 worker를 버린다", narration: "증명값 대조에서 container가 다르면 시작 차단하고 worker를 폐기한다.", mentions: ["증명값 대조", "시작 차단"] },
-    { label: "실행", title: "입력·환경·명령이 맞으면 실행한다", subtitle: "같은 명령", show: 3, takeaway: "**실행**은 모두 맞을 때만 한다", narration: "올바른 image로 다시 만든 뒤 실행을 한다.", mentions: ["실행"] },
+    { label: "실행", title: "입력·환경·명령이 맞으면 실행한다", subtitle: "같은 명령", show: 3, takeaway: "**실행**은 모두 맞을 때만 한다", narration: "올바른 image로 다시 만든 뒤 실행한다.", mentions: ["실행"] },
     { label: "후", title: "실행 뒤에는 처음 달라진 곳을 남긴다", subtitle: "순서대로 대조", show: 4, takeaway: "**최초 차이**는 step 820의 logits다", narration: "입력, 환경, 난수를 대조한 뒤 최초 차이를 step 820 logits로 보고한다.", mentions: ["최초 차이"] },
   ],
   ),

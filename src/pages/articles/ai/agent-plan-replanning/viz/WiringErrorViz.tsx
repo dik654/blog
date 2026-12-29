@@ -35,7 +35,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "읽은 자료를 빠뜨린 기록",
     summary: "낡은 결과 2개를 놓침",
-    note: "B가 schema를 읽었다는 연결을 기록에서 빠뜨렸다고 해 봅시다. 바뀐 schema에서 따라갈 길이 없으니 v3으로 만든 client:r1과 그 r1의 통과 기록이 완료로 남는다. 어떤 연결을 빠뜨렸는지는 설명용 선택이다. (가정)",
+    note: "B가 schema를 읽었다는 연결을 기록에서 빠뜨렸다고 해 보자. 바뀐 schema에서 따라갈 길이 없으니 v3으로 만든 client:r1과 그 r1의 통과 기록이 완료로 남는다. 어떤 연결을 빠뜨렸는지는 설명용 선택이다. (가정)",
     tasks: [
       { id: "A", input: "자료 v4", output: "schema:v4", status: "출력 기록 갱신", tone: "update" },
       { id: "B", input: "(기록 없음)", output: "client:r1", status: "완료로 남음 · 실제로는 v3 기반", tone: "stale" },

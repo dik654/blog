@@ -323,9 +323,9 @@ export default function SupervisedContrastiveArticle() {
           <p>
             논문의 기본 구성에서는 원본마다 view가 두 개라서, 어떤 anchor를
             골라도 같은 원본의 다른 view가 한 개 있고 <code>P(i)</code>는 비지
-            않는다. 그러니 <code>C₁</code>을 positive가 없는 anchor로 보는 기존
-            설명은 이 구성과 맞지 않는다. <code>C₂</code>가 있기
-            때문이다.
+            않는다. <code>C₂</code>가 있으니{" "}
+            <code>C₁</code>을 positive가 없는 anchor로 보면 이 구성과 맞지
+            않는다.
           </p>
           <p>
             원본마다 한 view만 쓰도록 구현을 바꾸거나 custom sampler가 같은

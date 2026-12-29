@@ -71,7 +71,7 @@ export default function ImbalanceResamplingArticle() {
         <h2 className="mb-5 text-2xl font-bold">Split이 먼저, sampler는 fold마다 train subset에서 fit</h2>
         <SplitOrderLeakageViz />
         <ExplainedFormula
-          question="Cross-validation에서 sampling leakage가 없다는 조건을 어떻게 표현하나요?"
+          question="Cross-validation에서 sampling leakage가 없다는 조건은 어떻게 표현할까?"
           idea={
             <p>Sampler가 읽는 source index 집합과 validation index 집합의 교집합이 비어 있어야 한다.</p>
           }
@@ -135,7 +135,7 @@ export default function ImbalanceResamplingArticle() {
         <h2 className="mb-5 text-2xl font-bold">같은 class 두 점을 잇는 방향 위의 새 point, SMOTE</h2>
         <ShortExplainer spec={RS_SMOTE} />
         <ExplainedFormula
-          question="xi=(2,4), xj=(6,8), λ=.25이면 synthetic point는 어디인가요?"
+          question="xi=(2,4), xj=(6,8), λ=.25이면 synthetic point는 어디일까?"
           idea={
             <p>Neighbor에서 seed를 빼 방향을 구하고, λ만큼 줄인 다음 seed에 더한다.</p>
           }

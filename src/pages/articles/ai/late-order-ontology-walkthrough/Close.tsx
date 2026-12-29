@@ -62,7 +62,7 @@ export default function Close() {
             코드는 임시 가상환경에서 rdflib 7.6.0, pyshacl 0.40.2, owlrl 7.6.2, kuzu 0.11.3, 파이썬 3.12의 sqlite 3.45.1로 실행했다.
           </p>
           <p className="leading-7">
-            확인하지 못한 것은 Neo4j에서의 Cypher 실행, Apache Jena 같은 다른 SPARQL 엔진의 날짜 연산, 의사 표기 정의의 실행이다. 운영 온톨로지 제품의 구체적인 동작은 이 글이 주장하지 않는다. SPARQL 1.1과 SHACL 규격의 해당 문장은 웹 읽기 도구가 돌려준 일부 구간(규격 전체가 아님)에서 확인했다.
+            확인하지 못한 것은 Neo4j에서의 Cypher 실행, Apache Jena 같은 다른 SPARQL 엔진의 날짜 연산, 의사 표기 정의의 실행이다. 운영 온톨로지 제품의 구체적인 동작은 확인하지 않았다. SPARQL 1.1과 SHACL 규격은 전체가 아니라 웹 읽기 도구가 돌려준 일부 구간만 읽고 해당 문장을 확인했다.
           </p>
         </div>
       </section>

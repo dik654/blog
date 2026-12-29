@@ -66,7 +66,7 @@ export const SYNTHETIC_DOCQA_SHORT: ShortExplainerSpec = {
     {
       label: "답",
       title: "답 만들기와 인용 대조",
-      subtitle: "답에 적은 근거 문장이 조각에 있어야 한다",
+      subtitle: "답에 적은 조문 번호가 조각에 있어야 한다",
       diagram: {
         nodes: [DOC, BIG, Q, SEARCH, ANS, CHECK],
         edges: [
@@ -80,7 +80,7 @@ export const SYNTHETIC_DOCQA_SHORT: ShortExplainerSpec = {
         highlight: ["ans", "check"],
       },
       takeaway: "인용이 맞는 **2,268**개만 남는다",
-      narration: "남은 질문에 답을 만들게 하고, 기계 검사로 인용한 문장이 조각에 있는지 대조하면 2,268개가 남는다.",
+      narration: "남은 질문에 답을 만들게 하고, 기계 검사로 인용한 조문 번호가 조각에 있는지 대조하면 2,268개가 남는다.",
       mentions: ["기계 검사"],
     },
     {

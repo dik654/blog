@@ -75,7 +75,7 @@ export default function ImbalancedClassificationEvaluationArticle() {
         <h2 className="mb-5 text-2xl font-bold">같은 네 count, 서로 다른 분모의 precision과 recall</h2>
         <ShortExplainer spec={IE_COUNT} />
         <ExplainedFormula
-          question="TP=40, FP=10, FN=10이면 precision과 recall이 왜 둘 다 .8인가요?"
+          question="TP=40, FP=10, FN=10이면 precision과 recall이 왜 둘 다 .8일까?"
           idea={
             <p>Precision의 분모는 alert 수 TP+FP, recall의 분모는 actual positive 수 TP+FN이다.</p>
           }
@@ -142,7 +142,7 @@ export default function ImbalancedClassificationEvaluationArticle() {
         <h2 className="mb-5 text-2xl font-bold">TPR·FPR이 그대로여도 prevalence가 낮아지면 내려가는 precision</h2>
         <PrevalenceAlertMixViz />
         <ExplainedFormula
-          question="TPR=.8, FPR=.1일 때 prevalence .5와 .01의 precision이 왜 달라지나요?"
+          question="TPR=.8, FPR=.1일 때 prevalence .5와 .01의 precision이 왜 달라질까?"
           idea={
             <p>Population을 1로 정규화하면 expected TP는 π·TPR, FP는 (1−π)·FPR이다. 이 두 count를 precision 식에 넣는다.</p>
           }
@@ -212,7 +212,7 @@ export default function ImbalancedClassificationEvaluationArticle() {
         <h2 className="mb-5 text-2xl font-bold">probability bin의 예측과 실제 빈도를 맞추는 calibration</h2>
         <CalibrationGapWeightViz />
         <ExplainedFormula
-          question="Bin별 calibration error는 어떤 두 값을 비교하나요?"
+          question="Bin별 calibration error는 어떤 두 값을 비교할까?"
           idea={
             <p>bin마다 평균 predicted probability와 actual positive frequency의 차이에 절댓값을 취하고, bin 비중으로 평균한다.</p>
           }

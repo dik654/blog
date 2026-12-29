@@ -29,7 +29,7 @@ export default function AdvancedTagsViz() {
           ))}
         </div>
         <aside className="min-w-0 border-l border-border pl-4">
-          <p className="text-[11px] font-bold text-muted-foreground">Answer receipt</p>
+          <p className="text-[11px] font-bold text-muted-foreground">답변과 근거</p>
           <p className="mt-3 text-sm font-bold">7일 이내 신청</p>
           <p className="mt-2 text-xs leading-5 text-primary [overflow-wrap:anywhere]">
             citation · doc-01

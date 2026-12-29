@@ -181,22 +181,22 @@ for train_index, valid_index in splitter.split(files, labels, groups):
           title="한 generation에 따로 기록할 네 묶음"
           items={[
             {
-              term: "Data receipt",
+              term: "Data 기록",
               description:
                 "Dataset revision, split digest, identity rule, class-to-index mapping, excluded rows.",
             },
             {
-              term: "Input receipt",
+              term: "Input 기록",
               description:
                 "Decode, color order, resize·crop interpolation, normalization, inference transform.",
             },
             {
-              term: "Model receipt",
+              term: "Model 기록",
               description:
                 "Architecture config, pretrained weight revision, classifier head, random seeds.",
             },
             {
-              term: "Evaluation receipt",
+              term: "Evaluation 기록",
               description:
                 "Metric denominator, slices, NLL, p50·p95 latency, throughput, memory, hardware.",
             },
@@ -264,10 +264,10 @@ for train_index, valid_index in splitter.split(files, labels, groups):
           ]}
           assumptions={[
             "두 run은 split·input transform·seed·search budget이 같다.",
-            "Quality metric의 방향과 denominator는 receipt에 고정한다.",
+            "Quality metric의 방향과 denominator는 기록에 고정한다.",
             "Latency는 같은 hardware·batch·warmup·concurrency 조건에서 잰다.",
           ]}
-          interpretation="Candidate recall이 올라도 p95 한도를 넘으면 release하지 않는다. Baseline receipt는 이 판단의 좌우 항이 같은 실험에서 나왔음을 보장한다."
+          interpretation="Candidate recall이 올라도 p95 한도를 넘으면 release하지 않는다. Baseline 기록은 이 판단의 좌우 항이 같은 실험에서 나왔음을 보장한다."
         />
       </section>
 

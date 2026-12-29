@@ -251,7 +251,7 @@ export default function OneCycleSchedulingArticle() {
             LR를 포함한 one-cycle policy와 range-test 관찰.{" "}
             <strong>전제:</strong> 논문의 vision
             architectures·datasets·optimizer·regularization 조합.{" "}
-            <strong>근거 범위:</strong> 보고된 실험. <strong>과장 금지:</strong>{" "}
+            <strong>근거 범위:</strong> 보고된 실험. <strong>한계:</strong>{" "}
             같은 speedup이나 큰 LR의 이점이 임의의 LLM·optimizer에서 재현된다는 결론은 아니다.
           </CitationBlock>
         </div>

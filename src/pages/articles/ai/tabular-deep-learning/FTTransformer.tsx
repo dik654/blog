@@ -162,7 +162,7 @@ T_i&\in\underbrace{\mathbb R^{(k+1)\times d}}_{\text{Transformer 입력}}.
         <p>
           Token 수는 feature 수에 비례하지만 dense attention score 수는 대략 feature 수의 제곱으로 늘어난다. 자세한 Q·K·V 계산은{" "}
           <Link to="/cs/ai/attention-theory#self-attention">attention 글</Link>
-          이 소유한다. 여기서 중요한 것은 attention이 row 하나 안의 interaction을 학습한다는 점이며, weight 하나가 곧 causal feature importance라는 뜻은 아니다.
+          에서 다룬다. 여기서 중요한 것은 attention이 row 하나 안의 interaction을 학습한다는 점이며, weight 하나가 곧 causal feature importance라는 뜻은 아니다.
         </p>
         <p>
           고 cardinality embedding에는 parameter와 unknown category 정책이 필요하고, cutoff를 지키는 aggregation과 leakage-free encoding도 모델 바깥에 남는다. “attention이 interaction을 알아서 찾는다”고 해서 미래 정보가 섞인 column까지 허용할 수는 없다.

@@ -103,7 +103,7 @@ export default function Permissions() {
         <ShortExplainer spec={RECONCILE_HEAD} />
         <div className={PROSE}>
           <p className="leading-7">
-            순서를 아무리 잘 짜도 어긋난 짝은 생기므로, 하루 한 번 두 쪽을 맞춰 보는 대사 작업을 둔다. 구매 시스템의 요청 목록과 온톨로지의 REQUESTED 발주를 요청 번호로 맞대는 것인데 어긋나는 모양은 세 가지다. 아래는 지어낸 표 몇 줄로 돌려 본 결과다(SQLite, 이 글을 쓰며 실행 확인).
+            순서를 아무리 잘 짜도 어긋난 짝은 생기므로, 하루 한 번 두 쪽을 맞춰 보는 대사 작업을 둔다. 구매 시스템의 요청 목록과 온톨로지의 REQUESTED 발주를 요청 번호로 맞대는 것인데 어긋나는 모양은 세 가지다. 아래는 지어낸 표 몇 줄로 돌려 본 결과다(SQLite, 실행 확인).
           </p>
         </div>
         <pre className={PRE}>{`구매 시스템엔 있고 온톨로지엔 없는 요청: REQ-0001            -- ② 외부 성공·내부 실패
@@ -127,7 +127,7 @@ export default function Permissions() {
         <ShortExplainer spec={CHECK_HEAD} />
         <div className={PROSE}>
           <p className="leading-7">
-            아래 문서는 2026-12-25에 직접 열었고 대부분 요약 도구를 거쳐 읽었다. 제품 이름을 쓰지 않은 것은 한 제품의 구현을 예로 든 것이며 다른 제품은 동작이 다를 수 있다는 뜻이다. 다온부품유통, 구매 시스템, 요청 번호, 시각, 공급사 이름과 모든 숫자는 설명하려고 지어낸 것이다.
+            아래 문서는 2026-12-25에 직접 열었고 대부분 요약 도구를 거쳐 읽었다. 본문에서 제품 이름 대신 &quot;한 제품&quot;이라 적은 것은 한 제품의 구현을 예로 든 것이라는 뜻이며, 다른 제품은 동작이 다를 수 있다. 다온부품유통, 구매 시스템, 요청 번호, 시각, 공급사 이름과 모든 숫자는 설명하려고 지어낸 것이다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">

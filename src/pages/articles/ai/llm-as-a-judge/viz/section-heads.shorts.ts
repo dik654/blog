@@ -80,8 +80,8 @@ export const BIAS_HEAD_SHORT: ShortExplainerSpec = {
       subtitle: "두 가지 편향",
       diagram: draw(BIAS_HEAD_SHORT_ITEMS, 1, 0),
       takeaway: "**judge**는 겉모습에 흔들릴 수 있다",
-      narration: "judge는 rubric 있음, 곧 기준을 받은 상태에서도 편향을 보였다.",
-      mentions: ["judge", "rubric 있음"],
+      narration: "judge는 rubric으로 기준을 받은 상태에서도 편향을 보였다.",
+      mentions: ["judge"],
     },
     {
       label: "길이",

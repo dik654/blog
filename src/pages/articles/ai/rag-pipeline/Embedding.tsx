@@ -8,7 +8,7 @@ export default function Embedding() {
       <h2 className="mb-6 text-2xl font-bold">검색 공간</h2>
       <div className="not-prose my-8"><EmbeddingViz /></div>
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p>Query와 document는 checkpoint가 학습한 instruction·pooling·normalization 규약으로 encode한다. 이 원리는 <a href="/cs/ai/sentence-embeddings">문장 임베딩 정본</a>에서 다루고, 여기서는 corpus snapshot과 index를 함께 배포하는 계약에 집중한다.</p>
+        <p>Query와 document는 checkpoint가 학습한 instruction·pooling·normalization 규약으로 encode한다. 이 원리는 <a href="/cs/ai/sentence-embeddings">문장 임베딩</a> 글에서 다루고, 여기서는 corpus snapshot과 index를 함께 배포하는 계약에 집중한다.</p>
         <p>
             차원이 같다고 좌표계까지 같은 것은 아니다. Encoder checkpoint나 query prefix, truncation, normalization을 바꾸면 기존 문서 vector와 새 query vector의 내적을 해석할 근거가 사라진다.
           </p>

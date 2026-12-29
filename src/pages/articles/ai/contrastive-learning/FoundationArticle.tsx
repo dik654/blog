@@ -148,7 +148,7 @@ export default function ContrastiveLearningFoundationArticle() {
               reason: "unit vector 둘의 대응 성분을 곱해 더한 값이 곧 방향의 cosine이다.",
             },
           ]}
-          conclusion="이 fixture에서는 z̃의 길이 5가 사라지고, reference 방향과 얼마나 맞는지를 뜻하는 0.6만 비교에 남는다."
+          conclusion="이 예시에서는 z̃의 길이 5가 사라지고, reference 방향과 얼마나 맞는지를 뜻하는 0.6만 비교에 남는다."
           caveats={[
             "영벡터는 정규화할 수 없으니 구현에는 오류 처리나 epsilon 정책이 있어야 한다.",
             "h와 z 가운데 무엇을 배포할지는 학습 방법이 정한 계약이어서, 이름을 섞어 저장하면 다시 만들 수 없다.",

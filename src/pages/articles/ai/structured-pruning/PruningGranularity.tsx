@@ -55,7 +55,7 @@ export default function PruningGranularity() {
           MoE의 expert는 channel이나 head와 달리 서로 대칭이 아니다. 어느 token을 어느 expert로 보낼지 router가 정하다 보니 expert마다 실제로 처리하는 token 비율이 크게 벌어지는데, 이 비율이 지워도 되는 expert를 찾는 첫 신호다. 여기에 출력 유사도나, 지웠을 때 늘어나는 loss까지 더하면 pruning 우선순위가 나오고, expert importance estimation이 바로 이 계산을 한다.
         </p>
         <p>
-          이를테면 expert 8개 중 2개가 router에게서 각각 token의 40% 이상을 받는다면, 나머지 6개는 합쳐도 20% 이하이고 평균으로는 3.3% 남짓만 받는다. 먼저 pruning 후보에 오르는 것은 이 6개이며, 그중에서도 다른 expert와 출력이 겹치는 것이 우선순위 위쪽으로 간다.
+          이를테면 expert 8개 중 2개가 router에게서 각각 token의 40% 이상을 받는다면, 나머지 6개는 합쳐도 20% 이하이고 평균으로는 많아야 3.3% 남짓을 받는다. 먼저 pruning 후보에 오르는 것은 이 6개이며, 그중에서도 다른 expert와 출력이 겹치는 것이 우선순위 위쪽으로 간다.
         </p>
         <p>
           이 신호가 하나로 정해져 있는 것은 아니다. 계산 비용만 보면 routing 빈도를 세는 쪽이 가볍지만, 드물게 불려도 결정적인 순간을 맡는 expert를 놓칠 수 있다. 그래서 실제 방법들은 특정 task·calibration data에서 expert를 지웠을 때 늘어나는 loss까지 함께 본다.

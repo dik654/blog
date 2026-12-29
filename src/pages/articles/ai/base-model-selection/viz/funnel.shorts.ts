@@ -17,7 +17,7 @@ const BASE = (role: string): ShortNode => N("pick", "기준선", role, C[1], R[3
 
 export const BASE_MODEL_FUNNEL_SHORT: ShortExplainerSpec = {
   id: "base-model-funnel",
-  tag: "2장 · 기반 모델 고르기",
+  tag: "2절 · 걸러 내기",
   question: "후보 여섯 개 중 무엇으로 시작할까?",
   scenes: [
     {
@@ -43,12 +43,12 @@ export const BASE_MODEL_FUNNEL_SHORT: ShortExplainerSpec = {
         nodes: [POOL("6개"), LIC("4개"), FIT("4개 중 3개")],
         edges: [{ from: "pool", to: "lic" }, { from: "lic", to: "fit", label: "1개 탈락" }],
         pulses: [{ from: "lic", to: "fit", kind: "payload" }],
-        marks: [{ x: 144, y: 216, text: "카드 24GB에 가중치가 안 들어가면 탈락", anchor: "middle", tone: "warn" }],
+        marks: [{ x: 144, y: 216, text: "24GB 카드의 가중치 몫 16GB를 넘으면 탈락", anchor: "middle", tone: "warn" }],
         highlight: ["fit"],
       },
-      takeaway: "가중치 바이트 수가 **24GB**를 넘으면 빠진다",
-      narration: "매개변수 수에 숫자 하나당 바이트 수를 곱해 가중치만으로 장비 메모리를 넘는 후보를 뺀다. 4비트로 줄여도 안 들어가는 하나가 빠져 셋이 남는다.",
-      mentions: ["장비", "24GB"],
+      takeaway: "가중치 바이트 수가 **16GB**를 넘으면 빠진다",
+      narration: "매개변수 수에 숫자 하나당 바이트 수를 곱해 가중치만으로 장비 몫 16GB를 넘는 후보를 뺀다. 4비트로 줄여도 안 들어가는 하나가 빠져 셋이 남는다.",
+      mentions: ["장비", "16GB"],
     },
     {
       label: "한국어",

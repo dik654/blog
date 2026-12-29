@@ -20,7 +20,7 @@ export default function Normalization({ onCodeRef }: { onCodeRef: (key: string, 
       </div>
       <ExplainedFormula
         question="한 sample의 feature [1,3]을 LayerNorm하면 어떤 값이 될까?"
-        idea={<>Feature 축 평균을 빼고 같은 축의 population variance로 나눈다. Epsilon은 분산이 0에 가까울 때 분모가 0이 되지 않게 막고, 그 뒤의 scale과 shift는 gamma와 beta가 학습한다.</>}
+        idea={<>Feature 축 평균을 빼고 같은 축의 population variance에 epsilon을 더한 값의 제곱근으로 나눈다. Epsilon은 분산이 0에 가까울 때 분모가 0이 되지 않게 막고, 그 뒤의 scale과 shift는 gamma와 beta가 학습한다.</>}
         formula={String.raw`\begin{aligned}
 \mu&=(1+3)/2=2,\\
 \sigma^2&=((1-2)^2+(3-2)^2)/2=1,\\

@@ -22,7 +22,7 @@ export const MEMORY_WRONG_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 100, text: "헤매는 3턴 = 4,500", anchor: "middle" }],
         highlight: ["run"],
       },
-      takeaway: "**틀린 메모**에 테스트 세션마다 4,500 token",
+      takeaway: "**틀린 메모** 때문에 테스트 세션마다 4,500 token",
       narration: "DB 포트가 바뀌었는데 틀린 메모가 색인에 남으면, 테스트 세션은 실패하고 다시 알아내느라 3턴, 4,500 token을 쓴다.",
       mentions: ["틀린 메모", "테스트 세션", "4,500"],
     },

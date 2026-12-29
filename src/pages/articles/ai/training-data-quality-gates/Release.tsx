@@ -140,7 +140,7 @@ known_gaps: ["근거 없는 질문이 1퍼센트뿐", "답의 41퍼센트가 같
         >
           <div className={PROSE}>
             <p className="leading-7">
-              한국어 전처리와 토크나이저 쪽은 이 묶음의 뒤쪽 글이 다루고, 합성 자료를 만들고 거르는 법은 <Link to="/cs/ai/synthetic-training-data-recipes">자료 모으기 ②</Link>에 있다. 평가셋을 만드는 법은 <Link to="/cs/ai/evaluation-datasets-and-pipelines">평가 데이터셋과 파이프라인</Link>이 먼저 다룬다.
+              한국어 전처리는 <Link to="/cs/ai/korean-text-preprocessing">한국어 글을 학습 자료로 다듬기</Link>, 토큰 길이 계산은 <Link to="/cs/ai/tokenizer-adaptation-practice">남의 토크나이저를 쓸 때</Link>에서 다루고, 합성 자료를 만들고 거르는 법은 <Link to="/cs/ai/synthetic-training-data-recipes">자료 모으기 ②</Link>에 있다. 평가셋을 만드는 법은 <Link to="/cs/ai/evaluation-datasets-and-pipelines">평가 데이터셋과 파이프라인</Link>이 먼저 다룬다.
             </p>
           </div>
         </ProgressiveDetail>

@@ -23,7 +23,7 @@ const SCENES = [
   { label: "기록은 줄 단위로 남는다", summary: "같은 trace id · 각자의 parent", note: "모든 span이 같은 trace id를 함께 쓰고, 줄마다 parent span id가 부모를 가리키므로 납작한 목록처럼 보여도 tree 정보가 담겨 있다." },
   { label: "parent를 따라가면 tree가 된다", summary: "request 아래 자식 넷", note: "request span이 루트다. 자식 span은 왼쪽부터 관련 파일 검색, 원인 분석 생성, 테스트 실행, 결과 요약 순서다." },
   { label: "agent는 층을 하나 더 만든다", summary: "generation 5번 · tool 3번", note: "Agent span은 여러 generation·tool 호출을 묶는 상위 루프다. 코드 수정 agent가 generation 5번과 tool 3번을 되풀이하면 그 호출들이 agent span의 자식이 된다." },
-  { label: "시간을 얹으면 원인이 좁혀진다", summary: "전체 8초 중 테스트 5초", note: "“전체가 8초 걸렸다”가 “테스트 실행에 5초를 썼다”로 바뀐다. 나머지 3초의 내역은 본문이 나누지 않아 한 덩어리로 두었다." },
+  { label: "시간을 얹으면 원인이 좁혀진다", summary: "전체 8초 중 테스트 5초", note: "“전체가 8초 걸렸다”가 “테스트 실행에 5초를 썼다”로 바뀐다. 나머지 3초의 내역은 이 예에 없어 한 덩어리로 두었다." },
   { label: "병렬이면 합과 달라진다", summary: "합 780ms · root 480ms (가정)", note: "글 첫머리의 1,680ms는 네 span이 차례로 이어져 합과 같았다. tool span 둘이 동시에 시작한다고 가정하면 겹친 300ms를 뺀 wall time(실제 경과 시간)이 root span의 시간이 된다." },
 ] as const;
 

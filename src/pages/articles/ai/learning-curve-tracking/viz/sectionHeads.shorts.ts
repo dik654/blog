@@ -66,7 +66,7 @@ export const LC_CONTRACT: ShortExplainerSpec = {
   ],
   [
     { label: "좌표", title: "진행 좌표 세 개를 따로 센다", subtitle: "값을 붙이기 전", show: 2, takeaway: "**진행 좌표**에 **평가 정의**를 붙인다", narration: "모델 갱신 수, 처리량, 시간을 진행 좌표로 적고 평가 정의를 붙인다.", mentions: ["진행 좌표", "평가 정의"] },
-    { label: "고르기", title: "목표량 근처의 관측을 고른다", subtitle: "같은 목표량", show: 3, takeaway: "**목표 근처**의 관측을 짝짓는다", narration: "정한 목표량의 목표 근처에서 관측을 고른다.", mentions: ["목표 근처"] },
+    { label: "고르기", title: "목표량 근처의 관측을 고른다", subtitle: "같은 목표량", show: 3, takeaway: "**목표 근처**의 관측을 짝짓는다", narration: "정한 목표량에 가까운, 곧 목표 근처의 관측을 고른다.", mentions: ["목표 근처"] },
     { label: "확인", title: "평가 자료와 모델 상태를 확인한다", subtitle: "보고 전", show: 4, takeaway: "**상태 확인**까지 하고 보고한다", narration: "마지막에 평가 자료와 모델이 맞는지 상태 확인을 하고 위치 차이를 보고한다.", mentions: ["상태 확인"] },
   ],
   ),

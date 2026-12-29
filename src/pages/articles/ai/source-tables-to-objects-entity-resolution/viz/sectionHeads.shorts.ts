@@ -43,7 +43,7 @@ function flow(steps: readonly Step[]) {
 
 export const OPENING_HEAD: ShortExplainerSpec = {
   id: "lift-open",
-  tag: "22장 출발",
+  tag: "표 세 장",
   question: "표 셋은 왜 안 합쳐질까?",
   scenes: flow([
     { l: "세 표기", t: "같은 부품이 표마다 다르게 적혀 있다", s: "ERP는 P-00417, 구매는 417", add: [["ERP 표", "P-00417", "store"], ["구매 표", "417", "store"]], k: "**표기**가 달라 조회가 비어 나온다", n: "ERP 표에는 P-00417, 구매 표에는 417이라 적혀 있어서 VLOOKUP이 비어 나온다." },

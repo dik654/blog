@@ -70,7 +70,7 @@ export function ImageIdentityViz() {
     "네 파일에 같은 identity를 기록",
     "파일을 따로 나누면 leakage 발생",
     "Identity 전체를 한 split으로 이동",
-    "Split과 입력 조건을 receipt로 고정",
+    "Split과 입력 조건을 기록으로 고정",
   ] as const;
   const notes = [
     "original.jpg와 crop 세 장, 파일은 넷이지만 배포에서 새로 만날 상품은 product-17 하나다.",
@@ -204,7 +204,7 @@ export function ImageIdentityViz() {
                 className="border-y border-border py-3"
               >
                 <div className="flex items-baseline justify-between gap-3">
-                  <strong className="text-sm">baseline receipt</strong>
+                  <strong className="text-sm">baseline 기록</strong>
                   <span className="font-mono text-xs text-primary">gen-04</span>
                 </div>
                 <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">
@@ -249,7 +249,7 @@ export function BaselineReceiptViz() {
   return (
     <VizFrame
       eyebrow="비교의 공통 입력"
-      title="Baseline과 후보는 같은 receipt 위에서만 비교한다"
+      title="Baseline과 후보는 같은 기록 조건에서만 비교한다"
       description="실험 한 세대는 모델 weight 하나가 아니라 데이터·입력·모델·평가 조건의 묶음으로 식별한다."
       className="my-8"
     >
@@ -273,7 +273,7 @@ export function BaselineReceiptViz() {
         <p className="border-l-2 border-border pl-3">
           기준 모델 · recall .81 · p95 18 ms
         </p>
-        <span className="text-center font-bold text-primary">같은 receipt</span>
+        <span className="text-center font-bold text-primary">같은 기록</span>
         <p className="border-l-2 border-primary pl-3 sm:text-right">
           후보 모델 · recall .83 · p95 21 ms
         </p>

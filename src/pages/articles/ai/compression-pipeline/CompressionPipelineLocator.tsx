@@ -63,7 +63,7 @@ export function CompressionPipelineLocator() {
             이 글이 정하지 않는 것
           </p>
           <p className="mt-1 break-keep text-sm font-bold leading-6">
-            실제 모델·GPU·SLO가 없으므로 최종 기법과 수치는 실험하기 전까지 재지 않은 상태다.
+            실제 모델·GPU·SLO가 없으므로 최종 기법과 수치는 실험하기 전에는 정할 수 없다.
           </p>
         </div>
       </div>
@@ -76,7 +76,7 @@ export function CompressionPipelineLocator() {
             className="min-w-0 bg-background px-4 py-3 hover:text-primary"
           >
             <span className="text-[10px] font-bold text-primary">
-              시작할 개념 앵커
+              시작할 개념 글
             </span>
             <strong className="mt-1 block break-keep text-sm leading-5">
               {anchor.label}

@@ -59,7 +59,7 @@ export default function Limits() {
         <ShortExplainer spec={REQUIRE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            모델이 쓴 코드는 믿을 수 없는 코드다. 제공사가 돌려 주는 경우 문서는 이를 샌드박스 컨테이너라고 부르고, OpenAI는 매번 새로운 격리 런타임에 네트워크, 일반 파일 시스템, 하위 프로세스가 없으며 열어 준 도구로만 바깥에 닿는다고 설명한다.
+            모델이 쓴 코드는 믿을 수 없는 코드다. 제공사 쪽에서 돌리는 경우 문서는 이를 샌드박스 컨테이너라고 부르고, OpenAI는 매번 새로운 격리 런타임에 네트워크, 일반 파일 시스템, 하위 프로세스가 없으며 열어 준 도구로만 바깥에 닿는다고 설명한다.
           </p>
           <p className="leading-7">
             환경을 직접 만들면 이 몫이 고스란히 내게 온다. Anthropic의 MCP 글은 에이전트 코드를 돌리려면 샌드박스, 자원 한도, 감시가 필요하다고 못 박는다. 그 위에서 결과를 어디까지 모델에 돌려줄지 같은 계약은 <Link to="/cs/ai/code-mode-runtime-contracts">실행 계약 글</Link>이, 프로세스 격리는 <Link to="/cs/ai/agent-sandbox-security">샌드박스 보안 글</Link>이 다룬다.
@@ -174,7 +174,7 @@ export default function Limits() {
         <h2 className="mb-6 text-2xl font-bold">9. 확인한 것과 확인하지 못한 것</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            제품 동작을 말한 문장은 아래 문서를 2026-12-24에 직접 열어 확인한 것이다(OpenAI 두 문서와 일부 글은 요약 도구를 거쳐 읽었다). 도구 64개, 정의 150 token, 조회 결과 10,000행 100,000 token, 프로그램 250 token, 요약 150 token은 설명을 위해 구성한 가정이지 측정한 값이 아니다.
+            제품 동작을 말한 문장은 아래 문서를 2026-12-24에 직접 열어 확인한 것이다(OpenAI 두 문서와 일부 글은 원문 전체가 아니라 요약본으로 확인했다). 도구 64개, 정의 150 token, 조회 결과 10,000행 100,000 token, 프로그램 250 token, 요약 150 token은 설명을 위해 구성한 가정이지 측정한 값이 아니다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -192,7 +192,7 @@ export default function Limits() {
             확인하지 못한 것도 있다. 검색 도구 정의의 크기와 찾는 호출의 token 비용은 문서에서 수치를 찾지 못해 150으로 가정했고, 코드 실행의 요금표와 컨테이너 시작 지연은 열어 보지 않아 계산에서 뺐다.
           </p>
           <p className="leading-7">
-            Gemini의 함수 호출 문서와 Cloudflare의 코드 모드 구현은 이번에 열지 않아 비교에서 뺐다. 도구가 30~50개를 넘으면 선택 정확도가 떨어진다는 문서의 주장과 제공사가 보인 정확도 향상 수치는 제공사 내부 평가라서 이 글에서 재현하지 않았다.
+            Gemini의 함수 호출 문서와 Cloudflare의 코드 모드 구현은 확인하지 않아 비교에서 뺐다. 도구가 30~50개를 넘으면 선택 정확도가 떨어진다는 문서의 주장과 제공사가 보인 정확도 향상 수치는 제공사 내부 평가라서 이 글에서 재현하지 않았다.
           </p>
           <p className="leading-7">
             지원 모델 목록, 지원 플랫폼, 도구 버전 이름(날짜가 붙은 이름)은 자주 바뀌어 본문에 쓰지 않았으니, 쓰는 시점에 문서 표를 다시 봐야 한다. 두 방법을 한 요청에 함께 쓸 때 Anthropic의 상호작용은 따로 확인하지 못했고 OpenAI의 순서 제약만 확인했다.
