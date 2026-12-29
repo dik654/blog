@@ -14,14 +14,14 @@ function chain(items: readonly Item[], step: number): ShortDiagram {
   };
 }
 
-const OVERVIEW: Item[] = [["주장 한 줄", "전자제품 가게"], ["근거", "카드를 받는다"], ["다른 가게", "식당·약국도"], ["확인", "따라오는가?"]];
+const OVERVIEW: Item[] = [["주장", "전자제품 가게"], ["근거", "카드를 받는다"], ["다른 가게", "식당·약국도"], ["확인", "따라오는가?"]];
 
 export const OVERVIEW_SPEC: ShortExplainerSpec = {
   id: "ph-arg-over",
   tag: "따져 볼 말",
   question: "맞을 듯하면 충분할까?",
   scenes: [
-    { label: "주장", title: "그럴듯한 말 하나", subtitle: "카드를 받는 가게", diagram: chain(OVERVIEW, 1), takeaway: "**근거**는 카드를 받는다는 것 하나다", narration: "이 가게는 카드를 받으니 전자제품 가게일 것이라는 주장 한 줄에서 근거를 떼어 낸다.", mentions: ["주장 한 줄", "근거"] },
+    { label: "주장", title: "그럴듯한 말 하나", subtitle: "카드를 받는 가게", diagram: chain(OVERVIEW, 1), takeaway: "**근거**는 카드를 받는다는 것 하나다", narration: "이 가게는 카드를 받으니 전자제품 가게일 것이라는 주장에서 근거를 떼어 낸다.", mentions: ["주장", "근거"] },
     { label: "빈틈", title: "다른 가게도 카드를 받는다", subtitle: "식당과 약국", diagram: chain(OVERVIEW, 2), takeaway: "**식당·약국**도 카드를 받는다", narration: "결론이 우연히 맞을 수는 있다. 하지만 다른 가게인 식당·약국도 카드를 받는다.", mentions: ["다른 가게", "식당·약국"] },
     { label: "질문", title: "따라오는지 확인한다", subtitle: "이 글의 물음", diagram: chain(OVERVIEW, 3), takeaway: "결론이 **근거**에서 정말 **따라오는가?**", narration: "어려운 말을 외우는 것보다 결론이 근거에서 실제로 따라오는가를 확인하는 습관이 먼저다.", mentions: ["근거", "따라오는가?"] },
   ],

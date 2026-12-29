@@ -14,14 +14,14 @@ function chain(items: readonly Item[], step: number): ShortDiagram {
   };
 }
 
-const OVERVIEW: Item[] = [["주장 한 줄", "내가 모욕당했다"], ["몸·느낌", "열감과 불쾌함"], ["지각·형성", "무시라는 뜻, 반격 충동"], ["의식", "이 모두를 알아차림"]];
+const OVERVIEW: Item[] = [["주장", "내가 모욕당했다"], ["몸·느낌", "열감과 불쾌함"], ["지각·형성", "무시라는 뜻, 반격 충동"], ["의식", "이 모두를 알아차림"]];
 
 export const OVERVIEW_SPEC: ShortExplainerSpec = {
   id: "ph-agg-over",
   tag: "한순간 나누기",
   question: "한 덩어리의 정체는?",
   scenes: [
-    { label: "몸·느낌", title: "열감과 불쾌함부터 온다", subtitle: "(가정) 제안을 비웃음", diagram: chain(OVERVIEW, 1), takeaway: "**몸·느낌**을 먼저 따로 떼어 본다", narration: "주장 한 줄인 ‘내가 모욕당했다’에서 얼굴의 열감과 불쾌함을 몸·느낌으로 떼어 놓는다.", mentions: ["몸·느낌", "주장 한 줄"] },
+    { label: "몸·느낌", title: "열감과 불쾌함부터 온다", subtitle: "(가정) 제안을 비웃음", diagram: chain(OVERVIEW, 1), takeaway: "**몸·느낌**을 먼저 따로 떼어 본다", narration: "‘내가 모욕당했다’는 주장에서 얼굴의 열감과 불쾌함을 몸·느낌으로 떼어 놓는다.", mentions: ["몸·느낌", "주장"] },
     { label: "지각·형성", title: "뜻이 붙고 충동이 선다", subtitle: "무시와 반박 준비", diagram: chain(OVERVIEW, 2), takeaway: "**지각·형성**은 느낌과 다른 일이다", narration: "나를 무시했다고 알아차리고 반박할 말을 준비하는 일은 지각·형성으로 따로 적는다.", mentions: ["지각·형성"] },
     { label: "의식", title: "그 모두를 안다", subtitle: "다섯 가운데 마지막", diagram: chain(OVERVIEW, 3), takeaway: "**의식**까지 넣으면 다섯 집합이다", narration: "이 모든 것을 알아차리는 의식까지 놓으면 한 덩어리였던 사건이 다섯으로 나뉜다.", mentions: ["의식"] },
   ],

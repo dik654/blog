@@ -2,13 +2,13 @@ import type { ShortEdge, ShortExplainerSpec, ShortNode } from "../../../../../co
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 절 머리 그림. 첫 칸의 ‘주장 한 줄’을 두고 분홍 원이 다음 칸으로 움직인다. 3절 머리는 BonusSplitViz가 맡는다.
+ * 절 머리 그림. 첫 칸의 ‘주장’을 두고 분홍 원이 다음 칸으로 움직인다. 3절 머리는 BonusSplitViz가 맡는다.
  * 보너스 100·직원 10명은 본문의 가정 사례다. 학파·강의를 그린 그림의 선은 계승이 아니라 읽는 순서라 화살표를 두지 않는다.
  */
 type Tone = ShortNode["tone"];
 type Scene = ShortExplainerSpec["scenes"][number];
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: Tone = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
-const CLAIM = (role = "전 직원에게 지급") => N("claim", "주장 한 줄", role, 0, 0, "accent");
+const CLAIM = (role = "전 직원에게 지급") => N("claim", "주장", role, 0, 0, "accent");
 /** 상자를 차례로 잇고 분홍 원을 마지막 선 위에 둔다. dir "none"은 순서 관계를 주장하지 않는 선이다. */
 const D = (nodes: ShortNode[], dir: ShortEdge["dir"] = "forward"): Scene["diagram"] => {
   const edges: ShortEdge[] = nodes.slice(1).map((to, i) => ({ from: nodes[i].id, to: to.id, dir }));
@@ -28,7 +28,7 @@ export const PH_CRIT_OVERVIEW: ShortExplainerSpec = {
   question: "정말 모두가 받았을까?",
   scenes: [
     S("약속", "모든 직원에게 같은 기준", "회사의 말 (가정)", D([CLAIM(), PROMISE, { ...PAID, role: "아직 안 봄", tone: "muted" }]),
-      "**공개 약속**의 대상은 직원 10명이다", "주장 한 줄은 전 직원에게 지급한다는 말이다. 공개 약속은 직원 10명을 가리킨다.", ["주장 한 줄", "공개 약속"]),
+      "**공개 약속**의 대상은 직원 10명이다", "회사의 주장은 전 직원에게 지급한다는 것이다. 공개 약속은 직원 10명을 가리킨다.", ["주장", "공개 약속"]),
     S("실제", "평가에는 여섯 명만", "보너스 예산 100", D([CLAIM(), PROMISE, PAID]),
       "**실제 지급**은 정규직 6명에게만 간다", "예산 100을 받은 사람은 정규직 6명뿐이고, 한 사람 몫은 약 16.7이다.", ["실제 지급"]),
     S("어긋남", "같은 일을 한 네 사람", "빠진 몫", D([CLAIM(), PROMISE, PAID, OUT]),
@@ -49,7 +49,7 @@ export const PH_CRIT_BOX: ShortExplainerSpec = {
   question: "모순은 어떻게 버틸까?",
   scenes: [
     S("약속", "공개한 기준을 적는다", "첫째", D([CLAIM(), BOX1, { ...BOX2, role: "다음에 봄", tone: "muted" }]),
-      "먼저 **평등 기준**을 적는다", "주장 한 줄을 회사가 공개한 평등 기준으로 적어 둔다.", ["평등 기준", "주장 한 줄"]),
+      "먼저 **평등 기준**을 적는다", "이 주장을 회사가 공개한 평등 기준으로 적어 둔다.", ["평등 기준", "주장"]),
     S("제도", "절차가 대상을 가른다", "둘째", D([CLAIM(), BOX1, BOX2]),
       "**계약·인사** 절차를 본다", "계약·인사 절차가 고용 형태에 따라 평가 대상을 다르게 만든다.", ["계약·인사"]),
     S("생각", "배제가 정상이 되는 말", "셋째", D([CLAIM(), BOX1, BOX2, BOX3]),

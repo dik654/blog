@@ -1,6 +1,6 @@
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 
-/** 절 머리 흐름 그림. case·mechanism 절은 기존 그림이 절 첫 그림을 맡는다. 주인공은 "기록 한 줄"이다. */
+/** 절 머리 흐름 그림. case·mechanism 절은 기존 그림이 절 첫 그림을 맡는다. 주인공은 절마다 조합·대출·장부처럼 다루는 대상이다. */
 export const OVERVIEW_SPEC: ShortExplainerSpec = {
   id: "hi-cp-over",
   tag: "1절 가게의 잉여",
@@ -14,7 +14,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "장부",
             role: "(가정) 잉여 30",
             x: 2,
             y: 2,
@@ -53,9 +53,9 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**매출** 140에서 **비용** 110을 뺀 것이 30이다",
-      narration: "(가정) 매출 140에서 비용 110을 빼면 기록 한 줄에 남는 잉여는 30이다.",
+      narration: "(가정) 매출 140에서 비용 110을 빼면 장부에 남는 잉여는 30이다.",
       mentions: [
-        "기록 한 줄",
+        "장부",
         "매출",
         "비용"
       ]
@@ -68,7 +68,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "장부",
             role: "(가정) 잉여 30",
             x: 2,
             y: 2,
@@ -107,9 +107,9 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**적립·교육** 12와 3, **배당** 15다",
-      narration: "(가정) 기록 한 줄의 30은 공동 적립 12와 교육 3, 곧 적립·교육의 몫과 이용 실적에 따른 배당 15로 나뉜다.",
+      narration: "(가정) 장부의 30은 공동 적립 12와 교육 3, 곧 적립·교육의 몫과 이용 실적에 따른 배당 15로 나뉜다.",
       mentions: [
-        "기록 한 줄",
+        "장부",
         "적립·교육",
         "배당"
       ]
@@ -122,7 +122,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "장부",
             role: "A의 이용 12",
             x: 2,
             y: 2,
@@ -160,9 +160,9 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**전체 거래**의 10%를 쓴 사람이 받는 **A의 배당**은 1.5다",
-      narration: "(가정) 전체 거래 120 가운데 12를 쓴 사람의 기록 한 줄에는 A의 배당 1.5가 적힌다. 출자액 비율만 따르지 않는다.",
+      narration: "(가정) 전체 거래 120 가운데 12를 쓴 A의 몫으로 장부에는 배당 1.5가 적힌다. 출자액 비율만 따르지 않는다.",
       mentions: [
-        "기록 한 줄",
+        "장부",
         "전체 거래",
         "A의 배당"
       ]
@@ -183,7 +183,7 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "조합원 명부",
             x: 2,
             y: 2,
@@ -235,9 +235,9 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**소비자조합**, **생산자조합**, **노동자조합**",
-      narration: "기록 한 줄에 오르는 사람은 다르다. 소비자조합은 사는 사람, 생산자조합은 함께 파는 생산자, 노동자조합은 일하는 사람이 주된 조합원이다.",
+      narration: "어떤 조합이냐에 따라 주된 조합원이 다르다. 소비자조합은 사는 사람, 생산자조합은 함께 파는 생산자, 노동자조합은 일하는 사람이 주된 조합원이다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "소비자조합",
         "생산자조합",
         "노동자조합"
@@ -251,7 +251,7 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "출자와 한 표",
             x: 2,
             y: 2,
@@ -289,9 +289,9 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**자본 출자**를 해도 표는 보통 **1인 1표**다",
-      narration: "기록 한 줄의 조합원은 자본 출자를 하지만 보통 1인 1표로 이사와 중요한 규칙을 정한다.",
+      narration: "조합의 조합원은 자본 출자를 하지만 보통 1인 1표로 이사와 중요한 규칙을 정한다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "자본 출자",
         "1인 1표"
       ]
@@ -304,7 +304,7 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "남은 돈",
             x: 2,
             y: 2,
@@ -351,9 +351,9 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**적립금**과 **이용 배당**은 다른 몫이다",
-      narration: "기록 한 줄의 남은 돈은 손실을 견딜 적립금, 교육·공동 목적, 이용 배당으로 나뉜다.",
+      narration: "조합의 남은 돈은 손실을 견딜 적립금, 교육·공동 목적, 이용 배당으로 나뉜다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "적립금",
         "이용 배당"
       ]
@@ -366,7 +366,7 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "바깥의 투자금",
             x: 2,
             y: 2,
@@ -405,9 +405,9 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**외부 투자금**이 크면 **보호 장치**가 필요하다",
-      narration: "기록 한 줄에 외부 투자금이 커지면 자율성과 민주 통제를 지킬 보호 장치가 필요하다.",
+      narration: "조합에 들어온 외부 투자금이 커지면 자율성과 민주 통제를 지킬 보호 장치가 필요하다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "외부 투자금",
         "보호 장치"
       ]
@@ -428,7 +428,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "공동의 약속",
             x: 2,
             y: 2,
@@ -466,9 +466,9 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**상호부조** 뒤에 **소비자조합**의 규칙이 섰다",
-      narration: "기록 한 줄 같은 약속은 산업화 전의 상호부조에도 있었다. 19세기 소비자조합은 품질·가격·배당 규칙을 표준화했다.",
+      narration: "조합과 같은 약속은 산업화 전의 상호부조에도 있었다. 19세기 소비자조합은 품질·가격·배당 규칙을 표준화했다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "상호부조",
         "소비자조합"
       ]
@@ -481,7 +481,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "1844년의 명부",
             x: 2,
             y: 2,
@@ -526,9 +526,9 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**로치데일** 1844년, **ICA 창립** 1895년, **정체성 선언** 1995년",
-      narration: "기록 한 줄에 1844년을 적는다. ICA는 로치데일 장인들의 조합을 첫 근대 협동조합 사업체로 꼽는다. ICA 창립은 1895년, 정체성 선언은 1995년이다.",
+      narration: "조합의 연혁에서 눈여겨볼 해는 1844년이다. ICA는 로치데일 장인들의 조합을 첫 근대 협동조합 사업체로 꼽는다. ICA 창립은 1895년, 정체성 선언은 1995년이다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "로치데일",
         "ICA 창립",
         "정체성 선언"
@@ -542,7 +542,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "함께 하는 일",
             x: 2,
             y: 2,
@@ -588,9 +588,9 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**농업조합**, **신용조합**, **상호보험**",
-      narration: "기록 한 줄의 일은 갈래마다 다르다. 농업조합은 공동 구매·판매, 신용조합은 저축과 대출, 상호보험은 위험 공동부담을 조직했다.",
+      narration: "조합이 하는 일은 갈래마다 다르다. 농업조합은 공동 구매·판매, 신용조합은 저축과 대출, 상호보험은 위험 공동부담을 조직했다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "농업조합",
         "신용조합",
         "상호보험"
@@ -604,7 +604,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "넓어진 조합",
             x: 2,
             y: 2,
@@ -650,9 +650,9 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**국가 통제**가 강하면 **자율성 약화**가 온다",
-      narration: "기록 한 줄은 주택·전기 같은 새 분야로 갔고 탈식민 국가의 농촌 신용 통로도 됐다. 다만 국가 통제나 강제 가입은 자율성 약화를 낳았다.",
+      narration: "조합은 주택·전기 같은 새 분야로 넓어졌고 탈식민 국가의 농촌 신용 통로도 됐다. 다만 국가 통제나 강제 가입은 자율성 약화를 낳았다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "새 분야",
         "국가 통제",
         "자율성 약화"
@@ -674,7 +674,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "농가의 판매",
             x: 2,
             y: 2,
@@ -700,9 +700,9 @@ export const NEED_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "각자 팔면 **구매자**가 정하기 쉽다",
-      narration: "기록 한 줄이 작은 농가의 판매라면 구매자가 가격과 규격을 정하기 쉽다.",
+      narration: "조합 없이 작은 농가가 따로 판다면 구매자가 가격과 규격을 정하기 쉽다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "구매자"
       ]
     },
@@ -714,7 +714,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "농가의 판매",
             x: 2,
             y: 2,
@@ -753,9 +753,9 @@ export const NEED_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**공동 판매**는 **협상력**을 높일 수 있다",
-      narration: "기록 한 줄을 모아 공동 판매를 하면 규모와 정보가 쌓여 협상력을 높일 수 있다.",
+      narration: "조합으로 모아 공동 판매를 하면 규모와 정보가 쌓여 협상력을 높일 수 있다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "공동 판매",
         "협상력"
       ]
@@ -768,7 +768,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "회원의 저축",
             x: 2,
             y: 2,
@@ -806,9 +806,9 @@ export const NEED_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**회원 저축**이 **대출**의 바탕이 될 수 있다",
-      narration: "금융기관이 먼 지역에서는 기록 한 줄의 회원 저축이 대출의 바탕이 될 수 있다.",
+      narration: "금융기관이 먼 지역에서는 조합의 회원 저축이 대출의 바탕이 될 수 있다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "회원 저축",
         "대출"
       ]
@@ -821,7 +821,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "조합의 장부",
             x: 2,
             y: 2,
@@ -868,9 +868,9 @@ export const NEED_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**참여 부족**, **자본 부족**, **가입 막기**",
-      narration: "기록 한 줄 뒤에는 참여 부족으로 인한 정보 독점, 투자 시기를 놓치는 자본 부족, 새 회원의 가입 막기 같은 문제가 있다.",
+      narration: "조합을 만든 뒤에는 참여 부족으로 인한 정보 독점, 투자 시기를 놓치는 자본 부족, 새 회원의 가입 막기 같은 문제가 있다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "참여 부족",
         "자본 부족",
         "가입 막기"
@@ -892,7 +892,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "조합의 규칙",
             x: 2,
             y: 2,
@@ -918,9 +918,9 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**조합원 통제**는 총회와 선거로 작동한다",
-      narration: "기록 한 줄의 첫 이름은 조합원 통제다. 이용하는 구성원이 총회와 선거로 정책과 이사를 정한다.",
+      narration: "조합의 첫째 규칙은 조합원 통제다. 이용하는 구성원이 총회와 선거로 정책과 이사를 정한다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "조합원 통제"
       ]
     },
@@ -932,7 +932,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "거래의 기록",
             x: 2,
             y: 2,
@@ -971,9 +971,9 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**이용고 배당**은 거래한 양이 기준이다",
-      narration: "기록 한 줄에 적힌 거래한 양이 이용고 배당의 기준이다. 투자금보다 이용이 먼저다.",
+      narration: "조합에서 거래한 양이 이용고 배당의 기준이다. 투자금보다 이용이 먼저다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "이용고 배당"
       ]
     },
@@ -985,7 +985,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "남는 자본",
             x: 2,
             y: 2,
@@ -1025,9 +1025,9 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**분할불가 적립**의 조건은 **나라별 규칙**이 정한다",
-      narration: "기록 한 줄에 남는 분할불가 적립은 손실 흡수와 장기 목적의 자본이다. 적립·세금·외부자본의 나라별 규칙이 다르니 이름만으로 같은 계약이라 볼 수 없다.",
+      narration: "조합에 남는 분할불가 적립은 손실 흡수와 장기 목적의 자본이다. 적립·세금·외부자본의 나라별 규칙이 다르니 이름만으로 같은 계약이라 볼 수 없다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "분할불가 적립",
         "나라별 규칙"
       ]
@@ -1048,7 +1048,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "ICA의 정의",
             x: 2,
             y: 2,
@@ -1074,9 +1074,9 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**자발적 모임**에서 정의가 시작한다",
-      narration: "기록 한 줄에는 공통의 경제·사회·문화적 필요를 위한 자발적 모임이 적힌다.",
+      narration: "ICA의 정의에서 조합은 공통의 경제·사회·문화적 필요를 위한 자발적 모임이다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "자발적 모임"
       ]
     },
@@ -1088,7 +1088,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "ICA의 정의",
             x: 2,
             y: 2,
@@ -1127,9 +1127,9 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**공동 소유**와 **민주 통제**가 함께 선다",
-      narration: "기록 한 줄의 기업은 공동 소유와 민주 통제 아래 있다. 1차 협동조합에서는 조합원이 1인 1표를 갖는다.",
+      narration: "조합이라는 기업은 공동 소유와 민주 통제 아래 있다. 1차 협동조합에서는 조합원이 1인 1표를 갖는다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "공동 소유",
         "민주 통제",
         "1인 1표"
@@ -1143,7 +1143,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "원칙과 현실",
             x: 2,
             y: 2,
@@ -1181,9 +1181,9 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "원칙은 **회계·정관**에서 **실제 작동**을 확인한다",
-      narration: "기록 한 줄의 원칙이 곧 성과는 아니다. 공개 가입과 교육 같은 원칙의 실제 작동을 회계·정관·회의에서 확인한다.",
+      narration: "조합의 원칙이 곧 성과는 아니다. 공개 가입과 교육 같은 원칙의 실제 작동을 회계·정관·회의에서 확인한다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "회계·정관",
         "실제 작동"
       ]
@@ -1204,7 +1204,7 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "권고 193호",
             x: 2,
             y: 2,
@@ -1230,9 +1230,9 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "조합은 **모든 부문**에서 활동한다",
-      narration: "기록 한 줄의 권고 193호는 협동조합이 모든 부문에서 활동한다고 정리한다.",
+      narration: "권고 193호는 협동조합이 모든 부문에서 활동한다고 정리한다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "권고 193호",
         "모든 부문"
       ]
@@ -1245,7 +1245,7 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "권고 193호",
             x: 2,
             y: 2,
@@ -1283,9 +1283,9 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**정부**가 할 일은 **돕는 일**이다",
-      narration: "기록 한 줄은 정부에 돕는 일을 권한다. 법과 정책으로 자율성과 경쟁·금융 접근을 돕는 것이다.",
+      narration: "이 권고가 정부에 권하는 것은 조합을 돕는 일이다. 법과 정책으로 자율성과 경쟁·금융 접근을 돕는 것이다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "정부",
         "돕는 일"
       ]
@@ -1298,7 +1298,7 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "지원의 경계",
             x: 2,
             y: 2,
@@ -1338,9 +1338,9 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**보조금·명칭**만으로는 통제를 알 수 없다",
-      narration: "기록 한 줄의 경계는 조합원 조직이라는 점이다. 보조금·명칭만으로 실제 회원 통제와 이용 편익이 있다고 판단하지 않는다.",
+      narration: "지원을 받아도 조합은 여전히 조합원 조직이어야 한다. 보조금·명칭만으로 실제 회원 통제와 이용 편익이 있다고 판단하지 않는다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "조합원 조직",
         "보조금·명칭"
       ]
@@ -1361,7 +1361,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "조합의 종류",
             x: 2,
             y: 2,
@@ -1387,9 +1387,9 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**업종·법률**에 따라 조합은 다르다",
-      narration: "기록 한 줄이 소비자·농업·금융·노동자·주택 가운데 어디냐, 곧 업종·법률에 따라 역할과 위험이 다르다.",
+      narration: "조합은 소비자·농업·금융·노동자·주택 가운데 어디냐, 곧 업종·법률에 따라 역할과 위험이 다르다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "업종·법률"
       ]
     },
@@ -1401,7 +1401,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "표와 위험",
             x: 2,
             y: 2,
@@ -1440,9 +1440,9 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**연합조합**의 표와 **외부 채권자**의 위험",
-      narration: "기록 한 줄의 1인 1표도 연합조합과 보조 조직에서는 다르게 설계될 수 있다. 외부 채권자는 의결권 없이 손실 위험을 진다.",
+      narration: "조합의 1인 1표도 연합조합과 보조 조직에서는 다르게 설계될 수 있다. 외부 채권자는 의결권 없이 손실 위험을 진다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "연합조합",
         "외부 채권자"
       ]
@@ -1455,7 +1455,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         nodes: [
           {
             id: "record",
-            label: "기록 한 줄",
+            label: "조합",
             role: "30과 1.5는 가정",
             x: 2,
             y: 2,
@@ -1494,9 +1494,9 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         ]
       },
       takeaway: "**가격·임금**과 **탈퇴·가입**을 같은 기간에 본다",
-      narration: "기록 한 줄의 30과 1.5는 가정이다. 실제 비교에는 가격·임금, 서비스 품질, 적립금, 탈퇴·가입, 경영 참여를 같은 기간에 재야 한다.",
+      narration: "이 조합의 30과 1.5는 가정이다. 실제 비교에는 가격·임금, 서비스 품질, 적립금, 탈퇴·가입, 경영 참여를 같은 기간에 재야 한다.",
       mentions: [
-        "기록 한 줄",
+        "조합",
         "가격·임금",
         "탈퇴·가입"
       ]

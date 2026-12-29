@@ -1,8 +1,8 @@
-// 절 첫 그림. 주인공은 "주장 한 줄"이고 값·사례는 본문과 같다(네 기록·이동 3번은 설명용 가정).
+// 절 첫 그림. 주인공은 "주장"이고 값·사례는 본문과 같다(네 기록·이동 3번은 설명용 가정).
 import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
-/** 상자 하나를 더하는 장면. from은 이 상자로 선을 긋는 앞 상자 번호(0은 주장 한 줄)다. */
+/** 상자 하나를 더하는 장면. from은 이 상자로 선을 긋는 앞 상자 번호(0은 주장)다. */
 type Step = {
   box: readonly [label: string, role: string, tone?: ShortNode["tone"]];
   from?: number;
@@ -16,9 +16,9 @@ type Step = {
 
 const SLOTS = [[0, 0], [1, 1], [0, 2], [1, 3]] as const;
 
-/** 첫 장면은 주장 한 줄과 상자 하나로 시작하고, 뒤 장면은 하나씩 더한다. */
+/** 첫 장면은 주장과 상자 하나로 시작하고, 뒤 장면은 하나씩 더한다. */
 function grow(claim: string, steps: readonly Step[]): readonly ShortScene[] {
-  const boxes: Step["box"][] = [["주장 한 줄", claim, "accent"], ...steps.map((s) => s.box)];
+  const boxes: Step["box"][] = [["주장", claim, "accent"], ...steps.map((s) => s.box)];
   return steps.map(({ box: _box, from: _from, ...text }, i) => {
     const nodes: ShortNode[] = boxes.slice(0, i + 2).map(([label, role, tone], k) => ({
       id: `n${k}`, label, role, x: C[SLOTS[k][0]], y: R[SLOTS[k][1]], tone: tone ?? (k === i + 1 ? "accent" : "base"),
@@ -53,7 +53,7 @@ export const MED_BLACKBOX_SHORT: ShortExplainerSpec = {
   tag: "네 층",
   question: "옮기면 뜻이 남을까?",
   scenes: grow("낱말 하나", [
-    { box: ["번역·주석", "낱말·전제"], from: 0, label: "번역", title: "낱말을 고르고 전제를 채운다", subtitle: "번역자와 주석가", takeaway: "**번역·주석**에서 **낱말·전제**가 달라진다", narration: "주장 한 줄의 낱말 하나를 번역자가 고르고, 번역·주석 과정에서 낱말·전제가 채워지거나 바뀐다.", mentions: ["번역·주석", "낱말·전제", "낱말 하나"] },
+    { box: ["번역·주석", "낱말·전제"], from: 0, label: "번역", title: "낱말을 고르고 전제를 채운다", subtitle: "번역자와 주석가", takeaway: "**번역·주석**에서 **낱말·전제**가 달라진다", narration: "주장 속 낱말 하나를 번역자가 고르고, 번역·주석 과정에서 낱말·전제가 채워지거나 바뀐다.", mentions: ["번역·주석", "낱말·전제", "낱말 하나"] },
     { box: ["권위 인용", "문헌의 말"], from: 1, label: "권위", title: "권위를 끌어와도 증명은 아니다", subtitle: "인용의 몫", takeaway: "**권위 인용**만으로 결론이 서지는 않는다", narration: "권위 있는 문헌을 끌어오는 권위 인용은 문헌의 말을 보일 뿐이다.", mentions: ["권위 인용", "문헌의 말"] },
     { box: ["증명", "전제→결론"], label: "논증", title: "결론이 따라 나오는지 따로 본다", subtitle: "논증의 몫", takeaway: "**증명**은 **전제→결론**이 서는지 본다", narration: "증명은 결론이 전제에서 따라 나오는지, 곧 전제→결론이 서는지를 따진다.", mentions: ["증명", "전제→결론"] },
   ]),
@@ -86,7 +86,7 @@ export const MED_NAMES_SHORT: ShortExplainerSpec = {
   tag: "세 도구",
   question: "세 도구는 무엇을 볼까?",
   scenes: grow("세계에 시작?", [
-    { box: ["번역·주석망", "지식의 이동"], from: 0, label: "주석망", title: "옮겨 가며 새 논쟁이 생긴다", subtitle: "첫째 도구", takeaway: "**번역·주석망**은 **지식의 이동**을 본다", narration: "주장 한 줄이 번역·요약·주석·반박·재번역을 거치는 관계가 번역·주석망이고, 지식의 이동을 다룬다.", mentions: ["번역·주석망", "지식의 이동", "주장 한 줄"] },
+    { box: ["번역·주석망", "지식의 이동"], from: 0, label: "주석망", title: "옮겨 가며 새 논쟁이 생긴다", subtitle: "첫째 도구", takeaway: "**번역·주석망**은 **지식의 이동**을 본다", narration: "한 주장이 번역·요약·주석·반박·재번역을 거치는 관계가 번역·주석망이고, 지식의 이동을 다룬다.", mentions: ["번역·주석망", "지식의 이동", "주장"] },
     { box: ["문답", "논쟁의 얼개"], from: 1, label: "문답", title: "찬반을 세우고 답한다", subtitle: "둘째 도구", takeaway: "**문답**은 **논쟁의 얼개**를 드러낸다", narration: "스콜라식 문답은 찬반 논거를 세우고 구분·답변 뒤 반론마다 다시 답하는 방식이라 논쟁의 얼개가 드러난다.", mentions: ["문답", "논쟁의 얼개"] },
     { box: ["부정 신학", "말의 범위"], from: 2, label: "부정", title: "무엇이 아닌지를 말한다", subtitle: "셋째 도구", takeaway: "**부정 신학**은 **말의 범위**를 지킨다", narration: "부정 신학은 신이 무엇이 아닌지를 말해 말의 범위를 지킨다.", mentions: ["부정 신학", "말의 범위"] },
   ]),

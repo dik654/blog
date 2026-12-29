@@ -14,7 +14,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "문헌 뒤를 봄",
       "x": 2,
       "y": 2,
@@ -60,7 +60,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "문헌 뒤를 봄",
       "x": 2,
       "y": 2,
@@ -121,7 +121,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "자원 100",
       "x": 2,
       "y": 2,
@@ -200,7 +200,7 @@ export const FLOWS_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "자원이 온다",
       "x": 2,
       "y": 2,
@@ -249,7 +249,7 @@ export const FLOWS_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "자원이 온다",
       "x": 2,
       "y": 2,
@@ -323,7 +323,7 @@ export const FLOWS_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "일부는 남음",
       "x": 2,
       "y": 2,
@@ -409,7 +409,7 @@ export const CASE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "자원 100",
       "x": 2,
       "y": 2,
@@ -442,7 +442,7 @@ export const CASE_SPEC: ShortExplainerSpec = {
     ]
    },
    "takeaway": "**식사와 거처**에 45가 먼저 든다",
-   "narration": "(가정) 학생과 교사의 식사와 거처에 45를 쓴다. 기록 한 줄에 적은 자원 100의 가장 큰 몫이다.",
+   "narration": "(가정) 학생과 교사의 식사와 거처에 45를 쓴다. 장부에 적은 자원 100의 가장 큰 몫이다.",
    "mentions": [
     "식사와 거처",
     "45",
@@ -457,7 +457,7 @@ export const CASE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "자원 100",
       "x": 2,
       "y": 2,
@@ -532,7 +532,7 @@ export const CASE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "자원 100",
       "x": 2,
       "y": 2,
@@ -623,7 +623,7 @@ export const MOVE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "한 곳의 배움",
       "x": 2,
       "y": 2,
@@ -662,7 +662,7 @@ export const MOVE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "사본을 따라",
       "x": 2,
       "y": 2,
@@ -734,7 +734,7 @@ export const MOVE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "지속을 따짐",
       "x": 2,
       "y": 2,
@@ -818,7 +818,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "누가 배웠나",
       "x": 2,
       "y": 2,
@@ -867,7 +867,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "누가 배웠나",
       "x": 2,
       "y": 2,
@@ -921,7 +921,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "경계를 따짐",
       "x": 2,
       "y": 2,
@@ -1015,7 +1015,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "이름 붙이기",
       "x": 2,
       "y": 2,
@@ -1056,7 +1056,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "이름 붙이기",
       "x": 2,
       "y": 2,
@@ -1117,7 +1117,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "셋을 구분",
       "x": 2,
       "y": 2,
@@ -1189,7 +1189,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "UNESCO 설명",
       "x": 2,
       "y": 2,
@@ -1237,7 +1237,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "UNESCO 설명",
       "x": 2,
       "y": 2,
@@ -1302,7 +1302,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "범위를 나눔",
       "x": 2,
       "y": 2,
@@ -1387,7 +1387,7 @@ export const COMPARE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "UNESCO 설명",
       "x": 2,
       "y": 2,
@@ -1428,7 +1428,7 @@ export const COMPARE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "UNESCO 설명",
       "x": 2,
       "y": 2,
@@ -1502,7 +1502,7 @@ export const COMPARE_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "같은 질문",
       "x": 2,
       "y": 2,
@@ -1585,7 +1585,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "남은 사료",
       "x": 2,
       "y": 2,
@@ -1626,7 +1626,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "빠진 사람",
       "x": 2,
       "y": 2,
@@ -1679,7 +1679,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
     "nodes": [
      {
       "id": "record",
-      "label": "기록 한 줄",
+      "label": "장부",
       "role": "뒤를 추적",
       "x": 2,
       "y": 2,

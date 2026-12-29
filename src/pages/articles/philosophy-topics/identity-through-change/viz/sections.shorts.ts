@@ -14,14 +14,14 @@ function chain(items: readonly Item[], step: number): ShortDiagram {
   };
 }
 
-const OVERVIEW: Item[] = [["주장 한 줄", "같은 자전거"], ["새 타이어", "닳은 것을 교체"], ["프레임까지", "하나씩 모두 교체"], ["옛 부품", "모아 한 대 더", "store"]];
+const OVERVIEW: Item[] = [["주장", "같은 자전거"], ["새 타이어", "닳은 것을 교체"], ["프레임까지", "하나씩 모두 교체"], ["옛 부품", "모아 한 대 더", "store"]];
 
 export const OVERVIEW_SPEC: ShortExplainerSpec = {
   id: "ph-bike-over",
   tag: "첫 판단",
   question: "고쳐도 같은 자전거일까?",
   scenes: [
-    { label: "첫 교체", title: "타이어 하나를 간다", subtitle: "십 년 탄 자전거", diagram: chain(OVERVIEW, 1), takeaway: "**새 타이어**를 달아도 새 자전거라 하지 않는다", narration: "타이어 하나를 새 타이어로 갈아도 같은 자전거라는 주장 한 줄은 흔들리지 않는다.", mentions: ["새 타이어", "주장 한 줄"] },
+    { label: "첫 교체", title: "타이어 하나를 간다", subtitle: "십 년 탄 자전거", diagram: chain(OVERVIEW, 1), takeaway: "**새 타이어**를 달아도 새 자전거라 하지 않는다", narration: "타이어 하나를 새 타이어로 갈아도 같은 자전거라는 주장은 흔들리지 않는다.", mentions: ["새 타이어", "주장"] },
     { label: "모두 교체", title: "프레임까지 바뀐다", subtitle: "체인·안장·브레이크", diagram: chain(OVERVIEW, 2), takeaway: "**프레임까지** 바꿔도 보통은 같은 자전거라 부른다", narration: "체인과 안장, 브레이크를 거쳐 프레임까지 하나씩 바꾼다.", mentions: ["프레임까지"] },
     { label: "한 대 더", title: "옛 부품이 돌아온다", subtitle: "정비사가 모은 부품", diagram: chain(OVERVIEW, 3), takeaway: "**옛 부품**으로 한 대를 더 만들면 판단이 갈린다", narration: "정비사가 떼어 둔 옛 부품을 모아 한 대 더 완성하면 처음 자전거가 어느 쪽인지 묻게 된다.", mentions: ["옛 부품"] },
   ],
@@ -53,27 +53,27 @@ export const KINDS_SPEC: ShortExplainerSpec = {
   ],
 };
 
-const NEED: Item[] = [["주장 한 줄", "바로 그 물건"], ["보험사", "계약한 그것인가"], ["박물관", "원본인가"], ["회사·파일", "빚과 원본"]];
+const NEED: Item[] = [["주장", "바로 그 물건"], ["보험사", "계약한 그것인가"], ["박물관", "원본인가"], ["회사·파일", "빚과 원본"]];
 
 export const NEED_SPEC: ShortExplainerSpec = {
   id: "ph-bike-need",
   tag: "기준의 쓸모",
   question: "기준은 어디에 쓸까?",
   scenes: [
-    { label: "보험", title: "계약서의 그 물건", subtitle: "사고 난 자전거", diagram: chain(NEED, 1), takeaway: "**보험사**는 계약한 물건인지 가린다", narration: "보험사는 주장 한 줄, 곧 이것이 바로 그 물건이라는 말을 확인해야 한다.", mentions: ["보험사", "주장 한 줄"] },
+    { label: "보험", title: "계약서의 그 물건", subtitle: "사고 난 자전거", diagram: chain(NEED, 1), takeaway: "**보험사**는 계약한 물건인지 가린다", narration: "보험사는 하나의 주장, 곧 이것이 바로 그 물건이라는 말을 확인해야 한다.", mentions: ["보험사", "주장"] },
     { label: "전시", title: "원본이라는 말", subtitle: "복원한 유물", diagram: chain(NEED, 2), takeaway: "**박물관**은 원본인지 밝혀야 한다", narration: "박물관은 복원한 유물이 원본인지를 밝혀야 한다.", mentions: ["박물관"] },
     { label: "바깥", title: "같은 구조의 물음", subtitle: "회사와 파일", diagram: chain(NEED, 3), takeaway: "**회사·파일**에서도 같은 물음이 나온다", narration: "이름과 사람이 바뀐 회사의 빚, 복사한 파일의 원본을 묻는 회사·파일 문제도 구조가 같다.", mentions: ["회사·파일"] },
   ],
 };
 
-const NAMES: Item[] = [["주장 한 줄", "바뀌면 남인가"], ["수적 동일성", "바로 그 하나"], ["질적 변화", "성질을 얻고 잃음"], ["지속 기준", "무엇이 남아야"]];
+const NAMES: Item[] = [["주장", "바뀌면 남인가"], ["수적 동일성", "바로 그 하나"], ["질적 변화", "성질을 얻고 잃음"], ["지속 기준", "무엇이 남아야"]];
 
 export const NAMES_SPEC: ShortExplainerSpec = {
   id: "ph-bike-names",
   tag: "세 이름",
   question: "무엇을 가르는 말일까?",
   scenes: [
-    { label: "하나", title: "계속 있는 그 하나", subtitle: "관계의 이름", diagram: chain(NAMES, 1), takeaway: "**수적 동일성**은 바로 그 하나라는 관계다", narration: "바뀌면 남인가라는 주장 한 줄 앞에 수적 동일성을 먼저 둔다.", mentions: ["수적 동일성", "주장 한 줄"] },
+    { label: "하나", title: "계속 있는 그 하나", subtitle: "관계의 이름", diagram: chain(NAMES, 1), takeaway: "**수적 동일성**은 바로 그 하나라는 관계다", narration: "‘바뀌면 남인가’라는 주장 앞에 수적 동일성을 먼저 둔다.", mentions: ["수적 동일성", "주장"] },
     { label: "변화", title: "같은 것이 바뀐다", subtitle: "색·모양·부품", diagram: chain(NAMES, 2), takeaway: "**질적 변화**가 곧 다른 물건은 아니다", narration: "질적 변화는 같은 대상이 성질을 얻거나 잃는 일이다.", mentions: ["질적 변화"] },
     { label: "규칙", title: "무엇이 남아야 하나", subtitle: "후보는 여럿", diagram: chain(NAMES, 3), takeaway: "**지속 기준**이 모든 존재에 같다는 보장은 없다", narration: "지속 기준은 무엇이 보존될 때 계속된다고 볼지 정하는 규칙이다.", mentions: ["지속 기준"] },
   ],

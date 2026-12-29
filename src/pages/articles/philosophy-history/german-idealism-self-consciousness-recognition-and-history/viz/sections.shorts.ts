@@ -2,13 +2,13 @@ import type { ShortEdge, ShortExplainerSpec, ShortNode } from "../../../../../co
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 절 머리 그림. 첫 칸의 ‘주장 한 줄’에서 분홍 원이 다음 칸으로 움직인다.
+ * 절 머리 그림. 첫 칸의 ‘주장’에서 분홍 원이 다음 칸으로 움직인다.
  * 책상 60분과 연구자 가·나는 본문의 설명용 가정 사례다. 3절 머리는 DeskRuleViz가 맡는다.
  */
 type Tone = ShortNode["tone"];
 type Scene = ShortExplainerSpec["scenes"][number];
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: Tone = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
-const CLAIM = (role: string) => N("claim", "주장 한 줄", role, 0, 0, "accent");
+const CLAIM = (role: string) => N("claim", "주장", role, 0, 0, "accent");
 /** 주장에서 시작해 상자를 차례로 잇는다. 분홍 원은 마지막 선 위를 움직인다. 칸은 ㄹ자로 놓는다. */
 const D = (nodes: ShortNode[]): Scene["diagram"] => {
   const edges: ShortEdge[] = nodes.slice(1).map((to, i) => ({ from: nodes[i].id, to: to.id }));
@@ -30,8 +30,8 @@ export const PH_GID_OVERVIEW: ShortExplainerSpec = {
     { label: "독차지", title: "먼저 온 사람이 60분을 다 쓴다", subtitle: "연구자 가·나 (가정)",
       diagram: D([OV, GA, NA]),
       takeaway: "**연구자 가**가 **60분**을 쓰면 나는 **0분**이다",
-      narration: "주장 한 줄은 먼저 왔으면 60분이 내 것이라는 말이다. 연구자 가가 60분을 다 쓰면 그에게는 자유로워 보이지만 연구자 나의 몫은 0분이다.",
-      mentions: ["주장 한 줄", "연구자 가", "60분", "연구자 나", "0분"] },
+      narration: "주장은 먼저 왔으면 60분이 내 것이라는 말이다. 연구자 가가 60분을 다 쓰면 그에게는 자유로워 보이지만 연구자 나의 몫은 0분이다.",
+      mentions: ["주장", "연구자 가", "60분", "연구자 나", "0분"] },
     { label: "규칙", title: "둘이 함께 따를 규칙이 될까", subtitle: "같은 권리를 가진 주체",
       diagram: D([OV, GA, NA, BOTH]),
       takeaway: "**함께 따를까**? 같은 권리가 있다면 **안 된다**",
@@ -69,8 +69,8 @@ export const PH_GID_BOX: ShortExplainerSpec = {
     { label: "인정", title: "자기 확신만으로 충분한가", subtitle: "넷째 물음",
       diagram: D([BC, Q1, Q2, Q3, Q4]),
       takeaway: "**상호 인정**은 ‘나는 자유롭다’만으로 되는지 묻는다",
-      narration: "주장 한 줄인 나는 자유롭다는 확신만으로 자유가 성립할까? 상호 인정 논의는 상대의 자유를 받아들이고 행동 범위를 조정해야 한다고 본다.",
-      mentions: ["상호 인정", "나는 자유롭다", "주장 한 줄"] },
+      narration: "나는 자유롭다는 주장, 곧 그 확신만으로 자유가 성립할까? 상호 인정 논의는 상대의 자유를 받아들이고 행동 범위를 조정해야 한다고 본다.",
+      mentions: ["상호 인정", "나는 자유롭다", "주장"] },
   ],
 };
 
@@ -123,7 +123,7 @@ export const PH_GID_NEED: ShortExplainerSpec = {
     { label: "줄임", title: "영상 상자가 아니라 활동", subtitle: "흔한 오해와 정정",
       diagram: D([DC, BOX, ACT]),
       takeaway: "**정신의 활동**은 **담는 상자**가 아니다",
-      narration: "주장 한 줄 ‘모두 생각이다’를 들으면 머릿속 영상을 담는 상자를 떠올리기 쉽다. 여기서 정신의 활동은 판단하고 행동하며 스스로를 고치는 일이다.",
+      narration: "‘모두 생각이다’라는 주장을 들으면 머릿속 영상을 담는 상자를 떠올리기 쉽다. 여기서 정신의 활동은 판단하고 행동하며 스스로를 고치는 일이다.",
       mentions: ["머릿속 영상", "담는 상자", "모두 생각이다", "정신의 활동"] },
     { label: "제도", title: "사회 형식도 분석 대상", subtitle: "헤겔",
       diagram: D([DC, BOX, ACT, SOC]),
@@ -182,7 +182,7 @@ export const PH_GID_MECHANISM: ShortExplainerSpec = {
     { label: "충돌", title: "필요를 내세우면 이의가 온다", subtitle: "첫 주장 (가정)",
       diagram: D([MC, M1, M2]),
       takeaway: "**자기 필요**에 **이의 제기**가 따른다",
-      narration: "주장 한 줄이 자기 필요를 두고 ‘규칙이 됨’을 내세우면, 나는 같은 자격의 이의 제기로 ‘60:0 불가’를 드러낸다.",
+      narration: "한 주장이 자기 필요를 두고 ‘규칙이 됨’을 내세우면, 나는 같은 자격의 이의 제기로 ‘60:0 불가’를 드러낸다.",
       mentions: ["자기 필요", "규칙이 됨", "이의 제기", "60:0 불가"] },
     { label: "수정", title: "시간표를 만들고 다시 본다", subtitle: "규칙 고치기",
       diagram: D([MC, M1, M2, M3, M4]),

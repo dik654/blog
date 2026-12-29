@@ -14,7 +14,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "장부",
             "role": "총 130",
             "x": 2,
             "y": 2,
@@ -53,9 +53,9 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**민간 대출** 100과 **개발은행** 30",
-      "narration": "(가정) 위기 전 기록 한 줄에는 민간 대출 100과 개발은행 30이 적혀 있다.",
+      "narration": "(가정) 위기 전 장부에는 민간 대출 100과 개발은행 30이 적혀 있다.",
       "mentions": [
-        "기록 한 줄",
+        "장부",
         "민간 대출",
         "개발은행"
       ]
@@ -68,7 +68,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "장부",
             "role": "총 120",
             "x": 2,
             "y": 2,
@@ -114,9 +114,9 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**남은 빈칸**은 10이다",
-      "narration": "(가정) 민간 대출이 75로 줄고 개발은행이 45로 늘면 기록 한 줄의 남은 빈칸은 10이다.",
+      "narration": "(가정) 민간 대출이 75로 줄고 개발은행이 45로 늘면 장부에 남는 빈칸은 10이다.",
       "mentions": [
-        "기록 한 줄",
+        "장부",
         "민간 대출",
         "개발은행",
         "남은 빈칸"
@@ -130,7 +130,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "장부",
             "role": "총 120",
             "x": 2,
             "y": 2,
@@ -169,9 +169,9 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**채운 것**인지, **손실·개입**은 누구 몫인지",
-      "narration": "이 장부만으로는 결론이 나지 않는다. 기록 한 줄의 돈이 시장의 빈칸을 채운 것인지 민간이 할 대출을 바꾼 것인지, 손실·개입은 누가 감당하는지 물어야 한다.",
+      "narration": "이 장부만으로는 결론이 나지 않는다. 장부의 돈이 시장의 빈칸을 채운 것인지 민간이 할 대출을 바꾼 것인지, 손실·개입은 누가 감당하는지 물어야 한다.",
       "mentions": [
-        "기록 한 줄",
+        "장부",
         "채운 것",
         "바꾼 것",
         "손실·개입"
@@ -193,7 +193,7 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "대출 후보",
             "x": 2,
             "y": 2,
@@ -232,9 +232,9 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**정책 임무**와 **자금 조달**",
-      "narration": "기록 한 줄은 먼저 정책 임무가 정한 대상이어야 한다. 자금 조달은 출자·채권·예금·보증 등이고 비용과 만기가 다르다.",
+      "narration": "대출은 먼저 정책 임무가 정한 대상이어야 한다. 자금 조달은 출자·채권·예금·보증 등이고 비용과 만기가 다르다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "정책 임무",
         "자금 조달"
       ]
@@ -247,7 +247,7 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "대출 한 건",
             "x": 2,
             "y": 2,
@@ -311,9 +311,9 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**선별** 뒤의 연체는 **손실 부담**이 된다",
-      "narration": "기록 한 줄은 선별에서 상환 능력과 공공 편익을 함께 본다. 연체가 나면 손실 부담이 자본·충당금·재정으로 돌아간다.",
+      "narration": "대출을 선별할 때는 상환 능력과 공공 편익을 함께 본다. 연체가 나면 손실 부담이 자본·충당금·재정으로 돌아간다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "선별",
         "손실 부담"
       ]
@@ -326,7 +326,7 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "위기 지원",
             "x": 2,
             "y": 2,
@@ -365,9 +365,9 @@ export const BLACK_BOX_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**퇴출** 기준이 없으면 **상시 특혜**가 될 수 있다",
-      "narration": "기록 한 줄이 위기 지원이라면 신용 회복 뒤에 줄일 퇴출 기준이 필요하다. 없으면 임시 완충이 상시 특혜가 될 수 있다.",
+      "narration": "위기 지원 대출이라면 신용 회복 뒤에 줄일 퇴출 기준이 필요하다. 없으면 임시 완충이 상시 특혜가 될 수 있다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "퇴출",
         "상시 특혜"
       ]
@@ -388,7 +388,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "정책 대출",
             "role": "긴 만기 돈",
             "x": 2,
             "y": 2,
@@ -427,9 +427,9 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**농업 금융**에서 **산업·복구**로",
-      "narration": "기록 한 줄 같은 긴 만기 자본을 19세기에는 농업 금융기관과 우편저축이, 20세기에는 산업·복구 기관이 모았다.",
+      "narration": "정책 대출에 쓸 긴 만기 자본을 19세기에는 농업 금융기관과 우편저축이, 20세기에는 산업·복구 기관이 모았다.",
       "mentions": [
-        "기록 한 줄",
+        "정책 대출",
         "농업 금융",
         "산업·복구"
       ]
@@ -442,7 +442,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "정책 대출",
             "role": "재건 자금",
             "x": 2,
             "y": 2,
@@ -481,9 +481,9 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**IBRD**, **KfW**, **BNDE**가 차례로 섰다",
-      "narration": "기록 한 줄의 재건 자금을 맡을 기관으로 1944년 IBRD, 1948년 KfW, 1952년 BNDE가 만들어졌다.",
+      "narration": "전쟁 뒤에는 재건용 정책 대출을 맡을 기관으로 1944년 IBRD, 1948년 KfW, 1952년 BNDE가 만들어졌다.",
       "mentions": [
-        "기록 한 줄",
+        "정책 대출",
         "IBRD",
         "KfW",
         "BNDE"
@@ -497,7 +497,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "정책 대출",
             "role": "정책 대출",
             "x": 2,
             "y": 2,
@@ -536,9 +536,9 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**부실·정치**를 이유로 **축소·민영**이 있었다",
-      "narration": "기록 한 줄 같은 정책 대출은 부실·정치 대출을 이유로 1980~1990년대 금융 자유화 때 축소·민영을 겪기도 했다.",
+      "narration": "정책 대출은 부실·정치 대출을 이유로 1980~1990년대 금융 자유화 때 축소·민영을 겪기도 했다.",
       "mentions": [
-        "기록 한 줄",
+        "정책 대출",
         "부실·정치",
         "축소·민영"
       ]
@@ -551,7 +551,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "정책 대출",
             "role": "정책 대출",
             "x": 2,
             "y": 2,
@@ -590,9 +590,9 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**경기대응**이 커지고 **기후·디지털**이 더해졌다",
-      "narration": "2008년 위기와 팬데믹 뒤 기록 한 줄 같은 경기대응 대출·보증이 다시 커졌고, 최근에는 기후·디지털 전환이 새 임무가 됐다.",
+      "narration": "2008년 위기와 팬데믹 뒤 경기대응 성격의 정책 대출·보증이 다시 커졌고, 최근에는 기후·디지털 전환이 새 임무가 됐다.",
       "mentions": [
-        "기록 한 줄",
+        "정책 대출",
         "경기대응",
         "기후·디지털"
       ]
@@ -613,7 +613,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "긴 사업",
             "x": 2,
             "y": 2,
@@ -652,9 +652,9 @@ export const NEED_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**긴 회수**와 **외부효과**는 돈을 머뭇거리게 한다",
-      "narration": "기록 한 줄이 전력망·철도·연구개발 대출이면 긴 회수가 걸리고, 외부효과의 편익을 한 기업이 다 받지 못한다.",
+      "narration": "전력망·철도·연구개발 대출은 회수가 오래 걸리고, 외부효과의 편익을 한 기업이 다 받지 못한다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "긴 회수",
         "외부효과"
       ]
@@ -667,7 +667,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "새 기업",
             "x": 2,
             "y": 2,
@@ -706,9 +706,9 @@ export const NEED_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**개발은행**은 **빈칸**을 줄일 수 있다",
-      "narration": "기록 한 줄이 새 중소기업의 것이면 담보와 거래 기록의 빈칸이 있다. 개발은행은 보증·장기대출·공동금융으로 이를 줄일 수 있다.",
+      "narration": "새 중소기업의 대출에는 담보와 거래 기록의 빈칸이 있기 쉽다. 개발은행은 보증·장기대출·공동금융으로 이를 줄일 수 있다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "빈칸",
         "개발은행"
       ]
@@ -721,7 +721,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "묶인 자원",
             "x": 2,
             "y": 2,
@@ -760,9 +760,9 @@ export const NEED_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**정치 개입**에는 **안전장치**가 필요하다",
-      "narration": "정치 개입이나 손실 은폐는 기록 한 줄의 돈을 생산성 낮은 기업에 묶는다. 임무·독립 심사·공개 같은 안전장치와 퇴출 검토가 필요하다.",
+      "narration": "정치 개입이나 손실 은폐는 대출해 준 돈을 생산성 낮은 기업에 묶는다. 임무·독립 심사·공개 같은 안전장치와 퇴출 검토가 필요하다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "정치 개입",
         "안전장치",
         "퇴출 검토"
@@ -784,7 +784,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "대출 15",
             "x": 2,
             "y": 2,
@@ -822,9 +822,9 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**추가성**은 **공공 없이**를 따져 본 몫이다",
-      "narration": "기록 한 줄의 15가 공공 없이도 같은 크기와 때에 생겼을 대출인지 묻는다. 그렇지 않은 부분이 추가성이다.",
+      "narration": "대출 15가 공공 없이도 같은 크기와 때에 생겼을 대출인지 묻는다. 그렇지 않은 부분이 추가성이다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "공공 없이",
         "추가성"
       ]
@@ -837,7 +837,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "위기의 대출",
             "x": 2,
             "y": 2,
@@ -875,9 +875,9 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**경기대응**은 **민간 위축**을 완충한다",
-      "narration": "민간 위축으로 신용이 급히 줄 때 기록 한 줄에 대출·보증을 더해 완충하는 행동이 경기대응 금융이다.",
+      "narration": "민간 위축으로 신용이 급히 줄 때 대출·보증을 더해 완충하는 행동이 경기대응 금융이다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "민간 위축",
         "경기대응"
       ]
@@ -890,7 +890,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "대출의 규칙",
             "x": 2,
             "y": 2,
@@ -937,9 +937,9 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**총대출 증가**만으로는 아무것도 증명되지 않는다",
-      "narration": "기록 한 줄을 누가 어떤 임무로 결정하고 감독할지 묶은 것이 지배구조다. 총대출 증가만으로 추가성과 공공 편익을 증명할 수 없다.",
+      "narration": "대출을 누가 어떤 임무로 결정하고 감독할지 묶은 것이 지배구조다. 총대출 증가만으로 추가성과 공공 편익을 증명할 수 없다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "임무",
         "지배구조",
         "총대출 증가"
@@ -961,7 +961,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "조사",
             "role": "조사 결과",
             "x": 2,
             "y": 2,
@@ -996,9 +996,9 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**응답 64곳**의 **절반**이 늘렸다고 보고됐다",
-      "narration": "기록 한 줄로 옮기면, 2017년 조사에 응답 64곳 가운데 절반이 2007~2008년 위기 때 대출이나 보증을 늘렸다고 보고서는 전한다.",
+      "narration": "2017년 조사를 보면 응답 64곳 가운데 절반이 2007~2008년 위기 때 대출이나 보증을 늘렸다고 보고서는 전한다.",
       "mentions": [
-        "기록 한 줄",
+        "조사",
         "응답 64곳",
         "절반"
       ]
@@ -1011,7 +1011,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "조사",
             "role": "과거 조사",
             "x": 2,
             "y": 2,
@@ -1047,9 +1047,9 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**표본 은행** 36%, **민간신용** 10% 증가",
-      "narration": "과거 조사의 기록 한 줄은 2007~2009년 표본 은행 대출 평균 36% 증가와 조사국 민간신용 10% 증가다.",
+      "narration": "과거 조사에서 나온 수치는 2007~2009년 표본 은행 대출 평균 36% 증가와 조사국 민간신용 10% 증가다.",
       "mentions": [
-        "기록 한 줄",
+        "조사",
         "표본 은행",
         "민간신용"
       ]
@@ -1062,7 +1062,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "조사",
             "role": "위기 조치",
             "x": 2,
             "y": 2,
@@ -1102,9 +1102,9 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**되돌림**은 41%뿐이고 **인과**의 증거는 아니다",
-      "narration": "민간 대출이 회복된 뒤 경기대응 조치의 되돌림은 41%뿐이었다. 기록 한 줄의 수치는 인과효과가 아니며 기관마다 정의도 다르다.",
+      "narration": "민간 대출이 회복된 뒤 경기대응 조치의 되돌림은 41%뿐이었다. 이 조사의 수치는 인과효과가 아니며 기관마다 정의도 다르다.",
       "mentions": [
-        "기록 한 줄",
+        "조사",
         "되돌림",
         "인과"
       ]
@@ -1125,7 +1125,7 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "부족한 신용",
             "x": 2,
             "y": 2,
@@ -1160,9 +1160,9 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**개발금융**은 **민간 부족**을 맡을 수 있다",
-      "narration": "기록 한 줄의 가계나 기업에 민간 부족이 있으면 개발금융 기관이 신용과 역량 지원을 맡을 수 있다고 세계은행은 설명한다.",
+      "narration": "가계나 기업에 민간 대출이 부족하면 개발금융 기관이 신용과 역량 지원을 맡을 수 있다고 세계은행은 설명한다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "민간 부족",
         "개발금융"
       ]
@@ -1175,7 +1175,7 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "위기 대출",
             "x": 2,
             "y": 2,
@@ -1215,9 +1215,9 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**분명한 임무**와 **지배구조**가 전제다",
-      "narration": "기록 한 줄 같은 위기 대출로 경기대응 역할을 했더라도, 분명한 임무와 건전한 지배구조가 전제라고 강조한다.",
+      "narration": "위기 대출로 경기대응 역할을 했더라도, 분명한 임무와 건전한 지배구조가 전제라고 강조한다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "분명한 임무",
         "지배구조"
       ]
@@ -1230,7 +1230,7 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "개별 대출",
             "x": 2,
             "y": 2,
@@ -1278,9 +1278,9 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**고칠 문제**와 **밀어내기**를 사례마다 본다",
-      "narration": "시장실패라는 말만으로 기록 한 줄을 정당화할 수 없다. 고칠 문제, 보조금·위험의 공개, 민간자금 밀어내기 여부를 확인한다.",
+      "narration": "시장실패라는 말만으로 개별 대출을 정당화할 수 없다. 고칠 문제, 보조금·위험의 공개, 민간자금 밀어내기 여부를 확인한다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "고칠 문제",
         "공개",
         "밀어내기"
@@ -1302,7 +1302,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "어느 기관?",
             "x": 2,
             "y": 2,
@@ -1341,9 +1341,9 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**국유 상업**과 **기금·보증** 기관은 다르다",
-      "narration": "기록 한 줄을 빌려준 곳이 국유 상업은행인지, 기금·보증 기관이나 다자개발은행인지에 따라 조달과 감독이 다르다.",
+      "narration": "대출해 준 곳이 국유 상업은행인지, 기금·보증 기관이나 다자개발은행인지에 따라 조달과 감독이 다르다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "국유 상업",
         "기금·보증"
       ]
@@ -1356,7 +1356,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "어떤 수단?",
             "x": 2,
             "y": 2,
@@ -1386,9 +1386,9 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**중앙은행** 유동성과 **재정** 보조금은 다른 수단",
-      "narration": "기록 한 줄이 중앙은행의 유동성이나 재정의 보조금이라면 개발은행 대출과 같은 수단이 아니다.",
+      "narration": "지원 수단이 중앙은행의 유동성이나 재정의 보조금이라면 개발은행 대출과 같은 수단이 아니다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "중앙은행",
         "재정"
       ]
@@ -1401,7 +1401,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         "nodes": [
           {
             "id": "record",
-            "label": "기록 한 줄",
+            "label": "대출",
             "role": "위기 대출",
             "x": 2,
             "y": 2,
@@ -1440,9 +1440,9 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**단기 고용**과 **장기 결과**는 다를 수 있다",
-      "narration": "기록 한 줄이 단기 고용을 지켰어도 장기 결과는 부실기업의 연장일 수 있다. 회수율과 성과는 여러 해 뒤에 나타난다.",
+      "narration": "대출이 단기 고용을 지켰어도 장기 결과는 부실기업의 연장일 수 있다. 회수율과 성과는 여러 해 뒤에 나타난다.",
       "mentions": [
-        "기록 한 줄",
+        "대출",
         "단기 고용",
         "장기 결과"
       ]

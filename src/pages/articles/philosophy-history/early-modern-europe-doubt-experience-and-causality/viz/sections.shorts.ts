@@ -2,13 +2,13 @@ import type { ShortEdge, ShortExplainerSpec, ShortNode } from "../../../../../co
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 절 머리 그림. 첫 칸의 ‘주장 한 줄’을 두고 분홍 원이 다음 칸으로 움직인다.
+ * 절 머리 그림. 첫 칸의 ‘주장’을 두고 분홍 원이 다음 칸으로 움직인다.
  * 당구공 10회 관찰은 본문의 가정 사례다. 7절 머리는 SameRecordQuestionsViz가 맡는다.
  */
 type Tone = ShortNode["tone"];
 type Scene = ShortExplainerSpec["scenes"][number];
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: Tone = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
-const CLAIM = (role = "11번째도 B") => N("claim", "주장 한 줄", role, 0, 0, "accent");
+const CLAIM = (role = "11번째도 B") => N("claim", "주장", role, 0, 0, "accent");
 /** 주장에서 시작해 상자를 차례로 잇는 그림. 분홍 원은 마지막 선 위를 움직인다. 칸은 ㄹ자로 놓는다. */
 const D = (nodes: ShortNode[]): Scene["diagram"] => {
   const edges: ShortEdge[] = nodes.slice(1).map((to, i) => ({ from: nodes[i].id, to: to.id }));
@@ -28,8 +28,8 @@ export const PH_DOUBT_OVERVIEW: ShortExplainerSpec = {
     { label: "관찰", title: "열 번 모두 B가 움직였다", subtitle: "당구공 A와 B (가정)",
       diagram: D([CLAIM(), SEEN, { ...NEXT, role: "아직 없음", tone: "muted" }]),
       takeaway: "**관찰 10회**에서 B는 10/10 움직였다",
-      narration: "주장 한 줄은 11번째도 B가 움직인다는 말이다. 손에 있는 것은 관찰 10회의 기록이다.",
-      mentions: ["주장 한 줄", "관찰 10회"] },
+      narration: "주장은 11번째도 B가 움직인다는 말이다. 손에 있는 것은 관찰 10회의 기록이다.",
+      mentions: ["주장", "관찰 10회"] },
     { label: "기대", title: "열한 번째를 기대한다", subtitle: "반복 뒤의 예상",
       diagram: D([CLAIM(), SEEN, NEXT]),
       takeaway: "**11번째**도 움직이리라 기대하게 된다",
@@ -112,8 +112,8 @@ export const PH_DOUBT_WORLD: ShortExplainerSpec = {
     { label: "권위", title: "지식과 권위의 관계가 흔들린다", subtitle: "갈등·인쇄·새 역학",
       diagram: D([CLAIM("누가 보증?"), SHAKE, { ...MECH, role: "?", tone: "muted" }]),
       takeaway: "**흔들린 권위**가 지식의 근거를 다시 묻게 한다",
-      narration: "종교 갈등과 국가 형성, 항해, 인쇄, 천문학·역학의 변화로 흔들린 권위 앞에서 주장 한 줄을 누가 보증할지가 문제가 된다.",
-      mentions: ["흔들린 권위", "주장 한 줄"] },
+      narration: "종교 갈등과 국가 형성, 항해, 인쇄, 천문학·역학의 변화로 흔들린 권위 앞에서 어떤 주장을 누가 보증할지가 문제가 된다.",
+      mentions: ["흔들린 권위", "주장"] },
     { label: "기계론", title: "목적보다 운동하는 물질", subtitle: "자연을 설명하는 새 방식",
       diagram: D([CLAIM("누가 보증?"), SHAKE, MECH]),
       takeaway: "**기계론**은 자연을 물질의 운동 관계로 본다",

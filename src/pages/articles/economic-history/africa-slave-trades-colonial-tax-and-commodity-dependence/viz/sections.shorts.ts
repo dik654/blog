@@ -15,7 +15,7 @@ export const AFR_OVERVIEW_SHORT: ShortExplainerSpec = {
       subtitle: "(가정) 농가 한 집",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "(가정) 100자루", 0, 0, "accent"),
+          N("rec", "장부", "(가정) 100자루", 0, 0, "accent"),
           N("food", "식량 80자루", "60자루를 먹음", 0, 1, "accent"),
           N("cash", "현금작물", "20자루", 1, 0, "accent"),
         ],
@@ -24,8 +24,8 @@ export const AFR_OVERVIEW_SHORT: ShortExplainerSpec = {
         highlight: ["rec", "food", "cash"],
       },
       takeaway: "**식량 80자루**와 **현금작물** 20자루에서 시작한다",
-      narration: "(가정) 기록 한 줄에 농가의 수확이 적혀 있다. 식량 80자루와 현금작물 20자루를 거두고 식량 60자루를 먹는다.",
-      mentions: ["기록 한 줄", "식량 80자루", "현금작물", "20자루", "60자루"],
+      narration: "(가정) 장부에 농가의 수확이 적혀 있다. 식량 80자루와 현금작물 20자루를 거두고 식량 60자루를 먹는다.",
+      mentions: ["장부", "식량 80자루", "현금작물", "20자루", "60자루"],
     },
     {
       label: "세금",
@@ -33,7 +33,7 @@ export const AFR_OVERVIEW_SHORT: ShortExplainerSpec = {
       subtitle: "현금세 10 (가정)",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "(가정) 100자루", 0, 0, "base"),
+          N("rec", "장부", "(가정) 100자루", 0, 0, "base"),
           N("food", "식량 80자루", "60자루를 먹음", 0, 1, "base"),
           N("cash", "현금작물", "20자루", 1, 0, "store"),
           N("tax", "현금세 10", "현금으로만", 1, 1, "accent"),
@@ -53,7 +53,7 @@ export const AFR_OVERVIEW_SHORT: ShortExplainerSpec = {
       subtitle: "교역·통치·정책 앞에서",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "(가정) 100자루", 0, 0, "base"),
+          N("rec", "장부", "(가정) 100자루", 0, 0, "base"),
           N("food", "식량 80자루", "60자루를 먹음", 0, 1, "base"),
           N("cash", "현금작물", "20자루", 1, 0, "store"),
           N("tax", "현금세 10", "현금으로만", 1, 1, "warn"),
@@ -81,7 +81,7 @@ export const AFR_BLACKBOX_SHORT: ShortExplainerSpec = {
       subtitle: "가족 소비와 대비",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "식량 80", 0, 0, "accent"),
+          N("rec", "농가", "식량 80", 0, 0, "accent"),
           N("need", "생활 몫", "60", 0, 1, "accent"),
           N("store", "저장·교환", "20", 1, 1, "accent"),
         ],
@@ -90,8 +90,8 @@ export const AFR_BLACKBOX_SHORT: ShortExplainerSpec = {
         highlight: ["rec", "need", "store"],
       },
       takeaway: "**생활 몫** 60과 **저장·교환** 20은 쓰임이 다르다",
-      narration: "기록 한 줄의 식량 80 가운데 생활 몫은 60이다. 남는 20은 흉작을 견딜 저장·교환 몫일 수 있다.",
-      mentions: ["기록 한 줄", "생활 몫", "저장·교환"],
+      narration: "농가의 식량 80 가운데 생활 몫은 60이다. 남는 20은 흉작을 견딜 저장·교환 몫일 수 있다.",
+      mentions: ["농가", "생활 몫", "저장·교환"],
     },
     {
       label: "시장",
@@ -99,7 +99,7 @@ export const AFR_BLACKBOX_SHORT: ShortExplainerSpec = {
       subtitle: "가격 · 세금 · 운송 · 상인",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "식량 80", 0, 0, "base"),
+          N("rec", "농가", "식량 80", 0, 0, "base"),
           N("need", "생활 몫", "60", 0, 1, "base"),
           N("store", "저장·교환", "20", 1, 1, "store"),
           N("crop", "작물 장부", "가격 20·세금 10", 1, 0, "accent"),
@@ -119,7 +119,7 @@ export const AFR_BLACKBOX_SHORT: ShortExplainerSpec = {
       subtitle: "강제력",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "식량 80", 0, 0, "base"),
+          N("rec", "농가", "식량 80", 0, 0, "base"),
           N("need", "생활 몫", "60", 0, 1, "base"),
           N("store", "저장·교환", "20", 1, 1, "store"),
           N("crop", "작물 장부", "가격 20·세금 10", 1, 0, "base"),
@@ -147,7 +147,7 @@ export const AFR_PICTURE_SHORT: ShortExplainerSpec = {
       subtitle: "대서양·사하라·홍해·인도양",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "1500~2000년", 0, 0, "accent"),
+          N("rec", "노예무역", "1500~2000년", 0, 0, "accent"),
           N("slave", "노예무역", "네 방면", 0, 1, "accent"),
         ],
         edges: [{ from: "rec", to: "slave" }],
@@ -155,8 +155,8 @@ export const AFR_PICTURE_SHORT: ShortExplainerSpec = {
         highlight: ["rec", "slave"],
       },
       takeaway: "**노예무역**은 인구·신뢰·정치 질서를 훼손했다",
-      narration: "기록 한 줄을 1500~2000년에 걸쳐 따라간다. 대서양·사하라·홍해·인도양의 노예무역은 시기와 규모가 지역마다 달랐다.",
-      mentions: ["기록 한 줄", "노예무역", "1500~2000년"],
+      narration: "1500~2000년의 흐름을 따라간다. 대서양·사하라·홍해·인도양의 노예무역은 시기와 규모가 지역마다 달랐다.",
+      mentions: ["노예무역", "노예무역", "1500~2000년"],
     },
     {
       label: "식민기",
@@ -164,7 +164,7 @@ export const AFR_PICTURE_SHORT: ShortExplainerSpec = {
       subtitle: "19~20세기",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "1500~2000년", 0, 0, "base"),
+          N("rec", "노예무역", "1500~2000년", 0, 0, "base"),
           N("slave", "노예무역", "네 방면", 0, 1, "warn"),
           N("col", "식민 국가", "19~20세기", 1, 1, "accent"),
           N("tax", "세금·노동", "수출 기반", 1, 0, "accent"),
@@ -183,7 +183,7 @@ export const AFR_PICTURE_SHORT: ShortExplainerSpec = {
       subtitle: "독립 뒤 국가",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "1500~2000년", 0, 0, "base"),
+          N("rec", "노예무역", "1500~2000년", 0, 0, "base"),
           N("slave", "노예무역", "네 방면", 0, 1, "warn"),
           N("col", "식민 국가", "19~20세기", 1, 1, "base"),
           N("tax", "세금·노동", "수출 기반", 1, 0, "base"),
@@ -204,7 +204,7 @@ export const AFR_PICTURE_SHORT: ShortExplainerSpec = {
       subtitle: "1980년대 · 2000년대",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "1500~2000년", 0, 0, "base"),
+          N("rec", "노예무역", "1500~2000년", 0, 0, "base"),
           N("slave", "노예무역", "네 방면", 0, 1, "warn"),
           N("col", "식민 국가", "19~20세기", 1, 1, "base"),
           N("tax", "세금·노동", "수출 기반", 1, 0, "base"),
@@ -235,7 +235,7 @@ export const AFR_NEED_SHORT: ShortExplainerSpec = {
       subtitle: "시장에 닿는 길",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "작물 20", 0, 0, "accent"),
+          N("rec", "작물", "작물 20", 0, 0, "accent"),
           N("rail", "철도", "항구로", 1, 0, "accent"),
           N("market", "시장 접근", "넓어질 수 있음", 1, 1, "accent"),
         ],
@@ -244,8 +244,8 @@ export const AFR_NEED_SHORT: ShortExplainerSpec = {
         highlight: ["rec", "rail", "market"],
       },
       takeaway: "**철도**는 생산자의 **시장 접근**을 넓힐 수 있다",
-      narration: "기록 한 줄의 작물 20이 항구로 간다. 항구로 향한 철도는 생산자의 시장 접근을 넓힐 수 있다.",
-      mentions: ["기록 한 줄", "철도", "시장 접근"],
+      narration: "팔 작물 20이 항구로 간다. 항구로 향한 철도는 생산자의 시장 접근을 넓힐 수 있다.",
+      mentions: ["작물", "철도", "시장 접근"],
     },
     {
       label: "집중",
@@ -253,7 +253,7 @@ export const AFR_NEED_SHORT: ShortExplainerSpec = {
       subtitle: "지역끼리보다 항구와",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "작물 20", 0, 0, "base"),
+          N("rec", "작물", "작물 20", 0, 0, "base"),
           N("rail", "철도", "항구로", 1, 0, "base"),
           N("market", "시장 접근", "넓어질 수 있음", 1, 1, "store"),
           N("mine", "광산·농장", "길이 몰림", 1, 2, "accent"),
@@ -272,7 +272,7 @@ export const AFR_NEED_SHORT: ShortExplainerSpec = {
       subtitle: "소득과 식량·토지 위험",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "작물 20", 0, 0, "base"),
+          N("rec", "작물", "작물 20", 0, 0, "base"),
           N("rail", "철도", "항구로", 1, 0, "base"),
           N("market", "시장 접근", "넓어질 수 있음", 1, 1, "store"),
           N("mine", "광산·농장", "길이 몰림", 1, 2, "warn"),
@@ -292,7 +292,7 @@ export const AFR_NEED_SHORT: ShortExplainerSpec = {
       subtitle: "작물 · 노동 · 이주",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "작물 20", 0, 0, "base"),
+          N("rec", "작물", "작물 20", 0, 0, "base"),
           N("rail", "철도", "항구로", 1, 0, "base"),
           N("market", "시장 접근", "넓어질 수 있음", 1, 1, "store"),
           N("mine", "광산·농장", "길이 몰림", 1, 2, "warn"),
@@ -321,7 +321,7 @@ export const AFR_NAMES_SHORT: ShortExplainerSpec = {
       subtitle: "노예무역",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "흔적 셋", 0, 0, "accent"),
+          N("rec", "흔적", "흔적 셋", 0, 0, "accent"),
           N("slave", "장기 손상", "노예무역", 0, 1, "accent"),
         ],
         edges: [{ from: "rec", to: "slave" }],
@@ -329,8 +329,8 @@ export const AFR_NAMES_SHORT: ShortExplainerSpec = {
         highlight: ["rec", "slave"],
       },
       takeaway: "**장기 손상**은 인구를 넘어 신뢰와 국가 형성까지 남는다",
-      narration: "기록 한 줄에서 첫 흔적은 노예무역의 장기 손상이다. 납치와 전쟁이 인구·신뢰·국가 형성·지역 관계에 남긴 지속 효과다.",
-      mentions: ["기록 한 줄", "노예무역", "장기 손상"],
+      narration: "첫 번째 흔적은 노예무역의 장기 손상이다. 납치와 전쟁이 인구·신뢰·국가 형성·지역 관계에 남긴 지속 효과다.",
+      mentions: ["흔적", "노예무역", "장기 손상"],
     },
     {
       label: "세금",
@@ -338,7 +338,7 @@ export const AFR_NAMES_SHORT: ShortExplainerSpec = {
       subtitle: "식민 재정",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "흔적 셋", 0, 0, "base"),
+          N("rec", "흔적", "흔적 셋", 0, 0, "base"),
           N("slave", "장기 손상", "노예무역", 0, 1, "warn"),
           N("fisc", "재정 추출", "현금세·노동", 1, 1, "accent"),
         ],
@@ -355,7 +355,7 @@ export const AFR_NAMES_SHORT: ShortExplainerSpec = {
       subtitle: "원자재 의존",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "흔적 셋", 0, 0, "base"),
+          N("rec", "흔적", "흔적 셋", 0, 0, "base"),
           N("slave", "장기 손상", "노예무역", 0, 1, "warn"),
           N("fisc", "재정 추출", "현금세·노동", 1, 1, "base"),
           N("raw", "원자재 의존", "외화·세입·고용", 0, 2, "accent"),
@@ -373,7 +373,7 @@ export const AFR_NAMES_SHORT: ShortExplainerSpec = {
       subtitle: "가나의 사례",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "흔적 셋", 0, 0, "base"),
+          N("rec", "흔적", "흔적 셋", 0, 0, "base"),
           N("slave", "장기 손상", "노예무역", 0, 1, "warn"),
           N("fisc", "재정 추출", "현금세·노동", 1, 1, "base"),
           N("raw", "원자재 의존", "외화·세입·고용", 0, 2, "base"),
@@ -401,7 +401,7 @@ export const AFR_SOURCE_SHORT: ShortExplainerSpec = {
       subtitle: "선적 기록 + 출신",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "선적 기록", 0, 0, "accent"),
+          N("rec", "선적 기록", "선적 기록", 0, 0, "accent"),
           N("origin", "출신 자료", "노예가 된 사람", 1, 1, "accent"),
         ],
         edges: [{ from: "origin", to: "rec" }],
@@ -409,8 +409,8 @@ export const AFR_SOURCE_SHORT: ShortExplainerSpec = {
         highlight: ["rec", "origin"],
       },
       takeaway: "**출신 자료**를 선적 기록에 결합한다",
-      narration: "기록 한 줄은 여기서 선적 기록이다. 노예가 된 사람들의 출신 자료를 선적 기록과 결합한다.",
-      mentions: ["기록 한 줄", "선적 기록", "출신 자료"],
+      narration: "여기서 바탕이 되는 것은 선적 기록이다. 노예가 된 사람들의 출신 자료를 선적 기록과 결합한다.",
+      mentions: ["선적 기록", "선적 기록", "출신 자료"],
     },
     {
       label: "노출",
@@ -418,7 +418,7 @@ export const AFR_SOURCE_SHORT: ShortExplainerSpec = {
       subtitle: "국가별 노예 수출",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "선적 기록", 0, 0, "base"),
+          N("rec", "선적 기록", "선적 기록", 0, 0, "base"),
           N("origin", "출신 자료", "노예가 된 사람", 1, 1, "base"),
           N("expo", "노출 추정", "국가별 수출", 0, 1, "accent"),
         ],
@@ -436,7 +436,7 @@ export const AFR_SOURCE_SHORT: ShortExplainerSpec = {
       subtitle: "관계를 분석",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "선적 기록", 0, 0, "base"),
+          N("rec", "선적 기록", "선적 기록", 0, 0, "base"),
           N("origin", "출신 자료", "노예가 된 사람", 1, 1, "base"),
           N("expo", "노출 추정", "국가별 수출", 0, 1, "store"),
           N("perf", "경제성과", "오늘의 값", 1, 0, "accent"),
@@ -456,7 +456,7 @@ export const AFR_SOURCE_SHORT: ShortExplainerSpec = {
       subtitle: "가정과 측정",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "선적 기록", 0, 0, "base"),
+          N("rec", "선적 기록", "선적 기록", 0, 0, "base"),
           N("origin", "출신 자료", "노예가 된 사람", 1, 1, "base"),
           N("expo", "노출 추정", "국가별 수출", 0, 1, "store"),
           N("perf", "경제성과", "오늘의 값", 1, 0, "base"),
@@ -485,7 +485,7 @@ export const AFR_COMPARE_SHORT: ShortExplainerSpec = {
       subtitle: "1900년 이후",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "1900년 이후", 0, 0, "accent"),
+          N("rec", "세금", "1900년 이후", 0, 0, "accent"),
           N("who", "누구에게", "주민·정착민", 1, 1, "accent"),
         ],
         edges: [{ from: "rec", to: "who" }],
@@ -493,8 +493,8 @@ export const AFR_COMPARE_SHORT: ShortExplainerSpec = {
         highlight: ["rec", "who"],
       },
       takeaway: "**누구에게** 걷었는지가 세금마다 달랐다",
-      narration: "기록 한 줄을 1900년 이후에 둔다. 교재는 어떤 세금을 누구에게 걷었는지 묻고, 유럽 정착민과 아프리카 주민의 부담을 비교한다.",
-      mentions: ["기록 한 줄", "누구에게", "1900년 이후"],
+      narration: "1900년 이후의 세금을 본다. 교재는 어떤 세금을 누구에게 걷었는지 묻고, 유럽 정착민과 아프리카 주민의 부담을 비교한다.",
+      mentions: ["세금", "누구에게", "1900년 이후"],
     },
     {
       label: "영수증",
@@ -502,7 +502,7 @@ export const AFR_COMPARE_SHORT: ShortExplainerSpec = {
       subtitle: "북동로디지아",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "1900년 이후", 0, 0, "base"),
+          N("rec", "세금", "1900년 이후", 0, 0, "base"),
           N("who", "누구에게", "주민·정착민", 1, 1, "base"),
           N("receipt", "영수증", "1902년 3실링", 0, 1, "accent"),
         ],
@@ -520,7 +520,7 @@ export const AFR_COMPARE_SHORT: ShortExplainerSpec = {
       subtitle: "교재 본문",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "1900년 이후", 0, 0, "base"),
+          N("rec", "세금", "1900년 이후", 0, 0, "base"),
           N("who", "누구에게", "주민·정착민", 1, 1, "base"),
           N("receipt", "영수증", "1902년 3실링", 0, 1, "store"),
           N("natal", "나탈 기원", "1849년 도입", 0, 2, "accent"),
@@ -540,7 +540,7 @@ export const AFR_COMPARE_SHORT: ShortExplainerSpec = {
       subtitle: "시기마다 다름",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "1900년 이후", 0, 0, "base"),
+          N("rec", "세금", "1900년 이후", 0, 0, "base"),
           N("who", "누구에게", "주민·정착민", 1, 1, "base"),
           N("receipt", "영수증", "1902년 3실링", 0, 1, "store"),
           N("natal", "나탈 기원", "1849년 도입", 0, 2, "base"),
@@ -560,7 +560,7 @@ export const AFR_COMPARE_SHORT: ShortExplainerSpec = {
       subtitle: "기록 한 건",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "1900년 이후", 0, 0, "base"),
+          N("rec", "세금", "1900년 이후", 0, 0, "base"),
           N("who", "누구에게", "주민·정착민", 1, 1, "base"),
           N("receipt", "영수증", "1902년 3실링", 0, 1, "store"),
           N("natal", "나탈 기원", "1849년 도입", 0, 2, "base"),
@@ -589,7 +589,7 @@ export const AFR_LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "코코아·구리·석유·서비스",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "50여 개 국가", 0, 0, "accent"),
+          N("rec", "한 문장", "50여 개 국가", 0, 0, "accent"),
           N("types", "다른 경제", "코코아·구리", 1, 0, "accent"),
           N("oil", "또 다른 경로", "석유·서비스", 1, 1, "accent"),
         ],
@@ -598,8 +598,8 @@ export const AFR_LIMITS_SHORT: ShortExplainerSpec = {
         highlight: ["rec", "types", "oil"],
       },
       takeaway: "**다른 경제**를 원자재 의존 한 문장으로 묶지 않는다",
-      narration: "기록 한 줄에 50여 개 국가를 다 담을 수는 없다. 코코아 농가, 구리 광산, 석유 수출국, 제조·관광·디지털 서비스 경제는 다른 경제다.",
-      mentions: ["기록 한 줄", "50여 개 국가", "다른 경제"],
+      narration: "한 문장에 50여 개 국가를 다 담을 수는 없다. 코코아 농가, 구리 광산, 석유 수출국, 제조·관광·디지털 서비스 경제는 다른 경제다.",
+      mentions: ["한 문장", "50여 개 국가", "다른 경제"],
     },
     {
       label: "제국",
@@ -607,7 +607,7 @@ export const AFR_LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "토지·교육·세금",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "50여 개 국가", 0, 0, "base"),
+          N("rec", "한 문장", "50여 개 국가", 0, 0, "base"),
           N("types", "다른 경제", "코코아·구리", 1, 0, "base"),
           N("oil", "또 다른 경로", "석유·서비스", 1, 1, "base"),
           N("empire", "같은 제국", "결합은 달랐음", 0, 1, "accent"),
@@ -625,7 +625,7 @@ export const AFR_LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "인과를 닫지 않기",
       diagram: {
         nodes: [
-          N("rec", "기록 한 줄", "50여 개 국가", 0, 0, "base"),
+          N("rec", "한 문장", "50여 개 국가", 0, 0, "base"),
           N("types", "다른 경제", "코코아·구리", 1, 0, "base"),
           N("oil", "또 다른 경로", "석유·서비스", 1, 1, "base"),
           N("empire", "같은 제국", "결합은 달랐음", 0, 1, "base"),

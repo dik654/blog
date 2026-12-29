@@ -1,7 +1,7 @@
 import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
-/** 절 머리 그림. 본문 대응: overview·rungs·reading-prices·handoff 절. 주인공은 "기록 한 줄". */
+/** 절 머리 그림. 본문 대응: overview·rungs·reading-prices·handoff 절. 주인공은 "조항". */
 type Cell = readonly [label: string, role: string, tone?: ShortNode["tone"]];
 const SLOTS = [
   { x: C[1], y: R[0] },
@@ -12,7 +12,7 @@ const SLOTS = [
 /** 상자 자리는 처음부터 다 두고 아직 다루지 않은 칸은 흐리게 둔다. 장면마다 다음 칸 하나가 켜진다. */
 function path(note: string, cells: readonly Cell[], active: number) {
   const nodes: ShortNode[] = [
-    { id: "record", label: "기록 한 줄", role: note, x: C[0], y: R[0], tone: "accent" },
+    { id: "record", label: "조항", role: note, x: C[0], y: R[0], tone: "accent" },
     ...cells.map(([label, role, tone], i): ShortNode => ({
       id: `n${i}`, label, role, ...SLOTS[i], tone: i > active ? "muted" : (tone ?? (i === active ? "accent" : "base")),
     })),
@@ -47,8 +47,8 @@ export const OVERVIEW_SHORT: ShortExplainerSpec = {
         title: "돌기둥의 법에 적힌 몫",
         subtitle: "소나 양을 고친 대가",
         takeaway: "수의사 몫은 **은 1/6세켈**이라고 적혀 있다",
-        narration: "기록 한 줄은 소나 양을 고쳐 준 수의사에게 은 1/6세켈을 주라고 말한다.",
-        mentions: ["기록 한 줄", "은 1/6세켈"],
+        narration: "이 조항은 소나 양을 고쳐 준 수의사에게 은 1/6세켈을 주라고 말한다.",
+        mentions: ["조항", "은 1/6세켈"],
       },
       {
         label: "절차",
@@ -83,8 +83,8 @@ export const RUNGS_SHORT: ShortExplainerSpec = {
         title: "맨 위 칸은 되갚는다",
         subtitle: "숫자가 없는 답",
         takeaway: "**신사**에게 입힌 해는 같은 해로 돌려준다",
-        narration: "기록 한 줄은 신사의 눈을 잃게 한 자의 눈을 잃게 하라고 적는다. 여기에는 금액이 없다.",
-        mentions: ["기록 한 줄", "신사"],
+        narration: "다른 조항은 신사의 눈을 잃게 한 자의 눈을 잃게 하라고 적는다. 여기에는 금액이 없다.",
+        mentions: ["조항", "신사"],
       },
       {
         label: "가난",
@@ -119,8 +119,8 @@ export const PRICES_SHORT: ShortExplainerSpec = {
         title: "품꾼의 삯을 정해 둔 조항",
         subtitle: "해의 첫 다섯 달",
         takeaway: "**정한 값**은 하루 은 6세다",
-        narration: "기록 한 줄은 품꾼에게 해의 첫 다섯 달 동안 하루 은 6세를 주라고 한다. 이것이 정한 값이다.",
-        mentions: ["기록 한 줄", "정한 값", "은 6세"],
+        narration: "또 다른 조항은 품꾼에게 해의 첫 다섯 달 동안 하루 은 6세를 주라고 한다. 이것이 정한 값이다.",
+        mentions: ["조항", "정한 값", "은 6세"],
       },
       {
         label: "실제",
@@ -155,8 +155,8 @@ export const HANDOFF_SHORT: ShortExplainerSpec = {
         title: "남아 있는 기록을 읽었다",
         subtitle: "서술과 숫자",
         takeaway: "앞의 **두 분류**는 읽는 법을 다뤘다",
-        narration: "손에 든 기록 한 줄을 두고, 앞의 두 분류는 서술이 어떻게 만들어졌고 숫자가 어디서 나왔는지 물었다.",
-        mentions: ["두 분류", "기록 한 줄"],
+        narration: "손에 든 조항 하나를 두고, 앞의 두 분류는 서술이 어떻게 만들어졌고 숫자가 어디서 나왔는지 물었다.",
+        mentions: ["두 분류", "조항"],
       },
       {
         label: "치우침",

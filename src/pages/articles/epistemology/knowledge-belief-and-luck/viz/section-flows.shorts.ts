@@ -3,10 +3,10 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * epistemology/knowledge-belief-and-luck의 절 머리 흐름 그림(1·5·6절). 다른 절은 기존 그림이 절 머리를 맡는다.
- * 주인공은 글 머리 그림과 같은 ‘주장 한 줄’이고, 값은 해당 절 본문의 것이다.
+ * 주인공은 글 머리 그림과 같은 ‘주장’이고, 값은 해당 절 본문의 것이다.
  */
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const CLAIM = (role: string) => N("claim", "주장 한 줄", role, C[0], R[0], "accent");
+const CLAIM = (role: string) => N("claim", "주장", role, C[0], R[0], "accent");
 
 /* 1절 overview */
 export const KBL_OVERVIEW: ShortExplainerSpec = {
@@ -19,9 +19,9 @@ export const KBL_OVERVIEW: ShortExplainerSpec = {
       title: "시계를 보고 12시라고 생각한다",
       subtitle: "길을 나서며",
       diagram: { nodes: [CLAIM("지금 12시다"), N("hand", "시계 바늘", "12시", C[1], R[0]), N("fact", "실제 시각", "아직 안 견줌", C[1], R[1], "muted")], edges: [{ from: "hand", to: "claim" }], pulses: [{ from: "hand", to: "claim", kind: "request" }] },
-      takeaway: "**시계 바늘**을 보고 주장 한 줄이 생긴다",
-      narration: "길을 나서며 시계 바늘을 보고 지금 12시다라는 주장 한 줄을 받아들인다.",
-      mentions: ["시계 바늘", "주장 한 줄"],
+      takeaway: "**시계 바늘**을 보고 주장이 생긴다",
+      narration: "길을 나서며 시계 바늘을 보고 지금 12시다라는 주장을 받아들인다.",
+      mentions: ["시계 바늘", "주장"],
     },
     {
       label: "맞았다",

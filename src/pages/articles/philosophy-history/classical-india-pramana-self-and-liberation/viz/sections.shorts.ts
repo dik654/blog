@@ -14,14 +14,14 @@ function chain(items: readonly Item[], step: number): ShortDiagram {
   };
 }
 
-const OVERVIEW_ITEMS: Item[] = [["주장 한 줄", "내일 시장이 열린다"], ["네 기록", "표지·짐·표식·상인"], ["지식 통로", "프라마나"], ["학파의 논쟁", "무엇이 독립된 근거인가"]];
+const OVERVIEW_ITEMS: Item[] = [["주장", "내일 시장이 열린다"], ["네 기록", "표지·짐·표식·상인"], ["지식 통로", "프라마나"], ["학파의 논쟁", "무엇이 독립된 근거인가"]];
 
 export const OVERVIEW_SPEC: ShortExplainerSpec = {
   id: "ph-pr-over",
   tag: "한 문장",
   question: "무엇을 보고 믿을까?",
   scenes: [
-    { label: "기록", title: "같은 결론을 가리키는 것들", subtitle: "(가정) 강 건너 시장", diagram: chain(OVERVIEW_ITEMS, 1), takeaway: "**네 기록**이 **주장 한 줄**을 함께 가리킬 수 있다", narration: "내일 시장이 열린다는 주장 한 줄 뒤에는 표지, 짐, 표식, 상인의 말이라는 네 기록이 있을 수 있다.", mentions: ["주장 한 줄", "네 기록"] },
+    { label: "기록", title: "같은 결론을 가리키는 것들", subtitle: "(가정) 강 건너 시장", diagram: chain(OVERVIEW_ITEMS, 1), takeaway: "**네 기록**이 **주장**을 함께 가리킬 수 있다", narration: "내일 시장이 열린다는 주장 뒤에는 표지, 짐, 표식, 상인의 말이라는 네 기록이 있을 수 있다.", mentions: ["주장", "네 기록"] },
     { label: "통로", title: "지식이 생긴 길을 묻는다", subtitle: "프라마나", diagram: chain(OVERVIEW_ITEMS, 2), takeaway: "먼저 확인할 것은 **지식 통로**, 곧 **프라마나**다", narration: "고전 인도의 학파들은 지식이 생긴 지식 통로를 프라마나라고 불렀다.", mentions: ["지식 통로", "프라마나"] },
     { label: "논쟁", title: "무엇을 따로 세는가", subtitle: "학파마다 다른 답", diagram: chain(OVERVIEW_ITEMS, 3), takeaway: "**학파의 논쟁**은 **지식 통로**를 어떻게 셀지를 두고 벌어졌다", narration: "어느 지식 통로를 독립된 근거로 인정할지를 두고 학파의 논쟁이 벌어졌고, 이는 자아와 해탈의 입장과도 이어졌다.", mentions: ["학파의 논쟁", "지식 통로"] },
   ],

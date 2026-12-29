@@ -2,13 +2,13 @@ import type { ShortEdge, ShortExplainerSpec, ShortNode } from "../../../../../co
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 절 머리 그림. 첫 칸의 ‘주장 한 줄’을 두고 분홍 원이 다음 칸으로 움직인다.
+ * 절 머리 그림. 첫 칸의 ‘주장’을 두고 분홍 원이 다음 칸으로 움직인다.
  * 땅 네 구획과 표식, 아난드의 권리는 본문의 가정 사례다. 3절 머리는 PlotNarrowingViz가 맡는다.
  */
 type Tone = ShortNode["tone"];
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: Tone = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
 const E = (from: string, to: string): ShortEdge => ({ from, to });
-const CLAIM = (role: string) => N("claim", "주장 한 줄", role, 0, 0, "accent");
+const CLAIM = (role: string) => N("claim", "주장", role, 0, 0, "accent");
 /** 앞 칸에서 새 칸으로 분홍 원이 움직이는 한 장면의 그림 */
 const D = (nodes: ShortNode[], edges: ShortEdge[], note?: string): ShortExplainerSpec["scenes"][number]["diagram"] => {
   const last = edges[edges.length - 1];
@@ -27,8 +27,8 @@ export const PH_NYAYA_OVERVIEW: ShortExplainerSpec = {
     { label: "연못 옆", title: "‘옆’은 방향도 거리도 없다", subtitle: "마을 기록 (가정)",
       diagram: D([CLAIM("아난드의 땅"), Q1], [E("claim", "pond")], "거리도 방향도 없다"),
       takeaway: "**연못 옆**만으로는 땅을 정하지 못한다",
-      narration: "주장 한 줄에 적힌 연못 옆이라는 말에는 어느 연못인지, 어느 거리까지인지가 없다.",
-      mentions: ["주장 한 줄", "연못 옆"] },
+      narration: "주장에 적힌 연못 옆이라는 말에는 어느 연못인지, 어느 거리까지인지가 없다.",
+      mentions: ["주장", "연못 옆"] },
     { label: "나무", title: "나무가 경계인지 땅 안인지", subtitle: "같은 문장의 둘째 빈칸",
       diagram: D([CLAIM("아난드의 땅"), Q1, Q2], [E("claim", "pond"), E("pond", "tree")]),
       takeaway: "**나무의 땅**도 읽는 방법이 둘이다",
@@ -55,8 +55,8 @@ export const PH_NYAYA_BOX: ShortExplainerSpec = {
     { label: "대상", title: "먼저 어느 땅인지 묻는다", subtitle: "첫 칸",
       diagram: D([CLAIM("아난드의 땅"), B1], [E("claim", "obj")], "네 칸 가운데 첫 칸"),
       takeaway: "**대상** 칸은 어느 땅인지를 묻는다",
-      narration: "주장 한 줄을 열면 먼저 대상이 나온다. 어느 땅을 말하는가?",
-      mentions: ["주장 한 줄", "대상"] },
+      narration: "주장을 뜯어보면 먼저 대상이 나온다. 어느 땅을 말하는가?",
+      mentions: ["주장", "대상"] },
     { label: "한정·관계", title: "무엇으로 특정하고 어떻게 잇나", subtitle: "둘째·셋째 칸",
       diagram: D([CLAIM("아난드의 땅"), B1, B2, B3], [E("claim", "obj"), E("obj", "qual"), E("qual", "rel")]),
       takeaway: "**한정자**와 **관계**를 따로 적는다",
@@ -82,8 +82,8 @@ export const PH_NYAYA_SCHOOL: ShortExplainerSpec = {
     { label: "강게샤", title: "불교 인식론의 비판에 답한다", subtitle: "『진리 보석에 관한 성찰』",
       diagram: D([CLAIM("B는 아난드 것"), S1], [E("claim", "gan")], "강게샤 이후를 본다"),
       takeaway: "**강게샤**는 지식 수단을 다시 분석했다",
-      narration: "주장 한 줄을 어떻게 아는지 따지는 도구를 강게샤가 다시 분석했다. 불교 인식론의 비판에 답하는 작업이었다.",
-      mentions: ["주장 한 줄", "강게샤"] },
+      narration: "주장을 어떻게 아는지 따지는 도구를 강게샤가 다시 분석했다. 불교 인식론의 비판에 답하는 작업이었다.",
+      mentions: ["주장", "강게샤"] },
     { label: "후대", title: "전문 용어가 더 세밀해진다", subtitle: "라구나타·자갓디샤·가다다라",
       diagram: D([CLAIM("B는 아난드 것"), S1, S2], [E("claim", "gan"), E("gan", "later")]),
       takeaway: "**후대 학자**들이 범주와 언어 관계를 고쳤다",
@@ -109,8 +109,8 @@ export const PH_NYAYA_NEED: ShortExplainerSpec = {
     { label: "작업", title: "대상과 관계, 지식의 조건을 나눈다", subtitle: "새 나이야가 한 일",
       diagram: D([CLAIM("B는 아난드 것"), M1], [E("claim", "work")], "문장을 나누는 작업"),
       takeaway: "**새 나이야**는 문장을 세밀하게 분해했다",
-      narration: "새 나이야는 주장 한 줄이 가리키는 대상, 속성과 관계, 지식이 생긴 조건을 나눴다.",
-      mentions: ["새 나이야", "주장 한 줄"] },
+      narration: "새 나이야는 주장이 가리키는 대상, 속성과 관계, 지식이 생긴 조건을 나눴다.",
+      mentions: ["새 나이야", "주장"] },
     { label: "닮음", title: "알아볼 면이 있어도 같지는 않다", subtitle: "학회·언어·문제 목록",
       diagram: D([CLAIM("B는 아난드 것"), M1, M2], [E("claim", "work"), E("work", "modern")]),
       takeaway: "**현대 분석**과 닮은 면이 곧 같은 전통은 아니다",
@@ -136,8 +136,8 @@ export const PH_NYAYA_NAMES: ShortExplainerSpec = {
     { label: "학파", title: "두 전통을 잇는 기술 언어", subtitle: "나이야와 바이셰시카",
       diagram: D([CLAIM("B는 아난드 것"), T1], [E("claim", "school")], "먼저 학파의 이름"),
       takeaway: "**새 나이야**는 학파의 이름이다",
-      narration: "주장 한 줄을 다루는 새 나이야는 나이야의 인식론과 바이셰시카의 존재 범주를 이은 전통이다.",
-      mentions: ["새 나이야", "주장 한 줄"] },
+      narration: "주장을 다루는 새 나이야는 나이야의 인식론과 바이셰시카의 존재 범주를 이은 전통이다.",
+      mentions: ["새 나이야", "주장"] },
     { label: "한정 관계", title: "무엇이 대상을 특정하는지 표시한다", subtitle: "문장 도구",
       diagram: D([CLAIM("B는 아난드 것"), T1, T2], [E("claim", "school"), E("school", "limit")]),
       takeaway: "**한정 관계** 분석은 특정하는 길을 단계별로 적는다",
@@ -163,8 +163,8 @@ export const PH_NYAYA_MECHANISM: ShortExplainerSpec = {
     { label: "좁히기", title: "동쪽, 포함, 북쪽으로 B를 정한다", subtitle: "가정한 네 구획",
       diagram: D([CLAIM("B는 아난드 것"), P1], [E("claim", "narrow")], "첫 판정: 어느 땅"),
       takeaway: "**후보 좁히기**로 B 구획을 특정한다",
-      narration: "주장 한 줄의 대상을 정하는 후보 좁히기다. P 동쪽, T 포함, R 북쪽을 차례로 붙여 B를 남긴다.",
-      mentions: ["주장 한 줄", "후보 좁히기", "B"] },
+      narration: "이 방법은 주장의 대상을 정하는 후보 좁히기다. P 동쪽, T 포함, R 북쪽을 차례로 붙여 B를 남긴다.",
+      mentions: ["주장", "후보 좁히기", "B"] },
     { label: "권리", title: "권리 종류와 시작 시점을 적는다", subtitle: "‘것’을 풀어 쓰기",
       diagram: D([CLAIM("B 경작권 5년"), P1, P2], [E("claim", "narrow"), E("narrow", "right")]),
       takeaway: "**권리 적기**에서 경작권 5년을 기록한다",
@@ -190,8 +190,8 @@ export const PH_NYAYA_SOURCE: ShortExplainerSpec = {
     { label: "개관", title: "두 전통을 잇고 네 세기 발전했다", subtitle: "Stanford 철학백과",
       diagram: D([CLAIM("네 세기 발전"), O1], [E("claim", "sep")], "근거부터 확인"),
       takeaway: "**SEP 개관**은 약 네 세기의 전개를 설명한다",
-      narration: "네 세기 발전이라는 주장 한 줄의 근거는 SEP 개관이다. 11~12세기 무렵 두 전통을 잇고 강게샤 뒤로 발전했다고 설명한다.",
-      mentions: ["SEP 개관", "주장 한 줄", "네 세기"] },
+      narration: "네 세기 발전이라는 주장의 근거는 SEP 개관이다. 11~12세기 무렵 두 전통을 잇고 강게샤 뒤로 발전했다고 설명한다.",
+      mentions: ["SEP 개관", "주장", "네 세기"] },
     { label: "분야", title: "철학 밖에서도 쓰였다", subtitle: "시학·언어학·법 이론",
       diagram: D([CLAIM("네 세기 발전"), O1, O2], [E("claim", "sep"), E("sep", "field")]),
       takeaway: "**쓰인 분야**에는 시학·언어학·법 이론이 있다",
@@ -217,8 +217,8 @@ export const PH_NYAYA_COMPARE: ShortExplainerSpec = {
     { label: "넓은 뜻", title: "분석은 부분 분해보다 넓다", subtitle: "Stanford의 분석 개념사",
       diagram: D([CLAIM("B는 아난드 것"), V1], [E("claim", "nyaya")], "분석의 넓은 뜻"),
       takeaway: "**새 나이야**도 정밀한 방법을 발전시켰다",
-      narration: "주장 한 줄의 숨은 관계와 전제를 드러내는 것도 분석이다. 새 나이야는 현대 독자도 알아볼 방법을 발전시켰다고 설명된다.",
-      mentions: ["새 나이야", "주장 한 줄"] },
+      narration: "주장의 숨은 관계와 전제를 드러내는 것도 분석이다. 새 나이야는 현대 독자도 알아볼 방법을 발전시켰다고 설명된다.",
+      mentions: ["새 나이야", "주장"] },
     { label: "다른 방식", title: "20세기에도 방식은 하나가 아니었다", subtitle: "분석 철학과 현상학",
       diagram: D([CLAIM("B는 아난드 것"), V1, V2], [E("claim", "nyaya"), E("nyaya", "others")]),
       takeaway: "**20세기** 분석 철학과 현상학도 서로 다르다",
@@ -244,8 +244,8 @@ export const PH_NYAYA_LIMITS: ShortExplainerSpec = {
     { label: "전통", title: "인도 철학은 새 나이야만이 아니다", subtitle: "경쟁 전통과 지역 언어",
       diagram: D([CLAIM("B는 아난드 것"), L1], [E("claim", "rival")], "함께 있던 전통들"),
       takeaway: "**경쟁 전통**은 서로 도구를 빌리고 비판했다",
-      narration: "주장 한 줄을 따지는 길은 하나가 아니었다. 미맘사·베단타·불교·자이나 같은 경쟁 전통과 지역 언어의 철학이 있었다.",
-      mentions: ["주장 한 줄", "경쟁 전통", "미맘사"] },
+      narration: "주장을 따지는 길은 하나가 아니었다. 미맘사·베단타·불교·자이나 같은 경쟁 전통과 지역 언어의 철학이 있었다.",
+      mentions: ["주장", "경쟁 전통", "미맘사"] },
     { label: "기호", title: "술어논리 기호를 얹어 보면", subtitle: "선명해지는 일부",
       diagram: D([CLAIM("B는 아난드 것"), L1, L2], [E("claim", "rival"), E("rival", "symbol")]),
       takeaway: "**현대 기호**는 일부 관계를 선명하게 할 수 있다",

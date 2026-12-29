@@ -2,12 +2,12 @@ import type { ShortEdge, ShortExplainerSpec, ShortNode } from "../../../../../co
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 절 머리 그림. 첫 칸의 ‘주장 한 줄’에서 분홍 원이 다음 칸으로 움직인다.
+ * 절 머리 그림. 첫 칸의 ‘문장’에서 분홍 원이 다음 칸으로 움직인다.
  * 팀 대화방과 여섯 메시지는 본문의 가정 사례다. 3절 머리는 ReadingTwiceViz가 맡는다.
  */
 type Tone = ShortNode["tone"];
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: Tone = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
-const CLAIM = (role: string) => N("claim", "주장 한 줄", role, 0, 0, "accent");
+const CLAIM = (role: string) => N("claim", "문장", role, 0, 0, "accent");
 
 /** 칸을 놓은 순서대로 잇고, 마지막 선에서 분홍 원이 움직이는 그림 */
 const D = (nodes: ShortNode[], note?: string, next?: ShortNode): ShortExplainerSpec["scenes"][number]["diagram"] => {
@@ -30,8 +30,8 @@ export const PH_HERM_OVERVIEW: ShortExplainerSpec = {
     { label: "세 단어", title: "앞말이 ‘취소할까요?’였다면", subtitle: "팀 대화방 (가정)",
       diagram: D([CLAIM("회의 그대로"), O1], "(가정)"),
       takeaway: "**취소할까?** 뒤라면 유지에 가깝다",
-      narration: "주장 한 줄은 ‘내일 회의 그대로’다. 바로 앞말이 취소할까요였다고 해 보자.",
-      mentions: ["주장 한 줄", "취소할까?"] },
+      narration: "읽을 문장은 ‘내일 회의 그대로’다. 바로 앞말이 취소할까요였다고 해 보자.",
+      mentions: ["문장", "취소할까?"] },
     { label: "유지", title: "회의를 그대로 연다는 뜻", subtitle: "첫 번째 앞말",
       diagram: D([CLAIM("회의 그대로"), O1, O2], "(가정)"),
       takeaway: "이때는 **회의 유지**로 읽기 쉽다",
@@ -58,8 +58,8 @@ export const PH_HERM_BOX: ShortExplainerSpec = {
     { label: "문장", title: "문법과 보통 쓰임부터", subtitle: "첫 확인",
       diagram: D([CLAIM("회의 그대로"), B1], undefined, B2),
       takeaway: "**문장**의 문법과 쓰임을 먼저 본다",
-      narration: "주장 한 줄을 열면 먼저 문장의 문법과 보통 쓰임이 나온다.",
-      mentions: ["주장 한 줄", "문장"] },
+      narration: "문장을 뜯어보면 먼저 문장의 문법과 보통 쓰임이 나온다.",
+      mentions: ["문장", "문장"] },
     { label: "전체", title: "앞뒤 말과 일정, 두 사람 관계", subtitle: "둘째 확인",
       diagram: D([CLAIM("회의 그대로"), B1, B2]),
       takeaway: "**대화 전체**를 놓고 다시 본다",
@@ -73,8 +73,8 @@ export const PH_HERM_BOX: ShortExplainerSpec = {
     { label: "질문", title: "틀리면 고치고 다시 읽는다", subtitle: "왕복",
       diagram: D([CLAIM("다시 읽는다"), B1, B2, B3, B4]),
       takeaway: "**새 질문**이 예상을 고치고 뜻을 바꾼다",
-      narration: "새 단서가 새 질문을 낳는다. 고친 전체 이해로 주장 한 줄을 다시 읽으니 같은 자리를 맴도는 실패와는 다르다.",
-      mentions: ["새 질문", "주장 한 줄"] },
+      narration: "새 단서가 새 질문을 낳는다. 고친 전체 이해로 그 문장을 다시 읽으니 같은 자리를 맴도는 실패와는 다르다.",
+      mentions: ["새 질문", "문장"] },
   ],
 };
 
@@ -92,8 +92,8 @@ export const PH_HERM_PICTURE: ShortExplainerSpec = {
     { label: "저자", title: "문법과 저자의 개별 표현", subtitle: "슐라이어마허",
       diagram: D([CLAIM("이해란?"), P1], undefined, P2),
       takeaway: "**문법·저자**를 함께 이해하려 했다",
-      narration: "주장 한 줄을 이해한다는 말부터 보자. 슐라이어마허는 문법과 저자의 개별 표현을 함께 이해하려 했다. 그림의 슐라이어는 그를 줄여 적은 것이다.",
-      mentions: ["주장 한 줄", "문법·저자", "슐라이어"] },
+      narration: "문장을 이해한다는 말부터 보자. 슐라이어마허는 문법과 저자의 개별 표현을 함께 이해하려 했다. 그림의 슐라이어는 그를 줄여 적은 것이다.",
+      mentions: ["문장", "문법·저자", "슐라이어"] },
     { label: "삶·존재", title: "방법의 물음에서 존재의 물음으로", subtitle: "딜타이와 하이데거",
       diagram: D([CLAIM("이해란?"), P1, P2, P3]),
       takeaway: "**하이데거**는 이해를 존재 구조로 옮겼다",
@@ -120,8 +120,8 @@ export const PH_HERM_NEED: ShortExplainerSpec = {
     { label: "선이해", title: "회의 문화를 아는 사람의 첫 읽기", subtitle: "질문의 출발점",
       diagram: D([CLAIM("일정 유지?"), E1], undefined, E2),
       takeaway: "**선이해**는 질문을 시작하게 한다",
-      narration: "팀 문화를 아는 사람은 주장 한 줄을 선이해에 따라 일정 유지로 먼저 읽는다.",
-      mentions: ["주장 한 줄", "선이해", "일정 유지"] },
+      narration: "팀 문화를 아는 사람은 이 문장을 선이해에 따라 일정 유지로 먼저 읽는다.",
+      mentions: ["문장", "선이해", "일정 유지"] },
     { label: "시험", title: "맞지 않으면 고친다", subtitle: "권한과 앞뒤 기록",
       diagram: D([CLAIM("일정 유지?"), E1, E2]),
       takeaway: "**권한·기록**과 맞춰 보아야 한다",
@@ -147,8 +147,8 @@ export const PH_HERM_NAMES: ShortExplainerSpec = {
     { label: "순환", title: "부분을 전체로, 다시 부분으로", subtitle: "해석학적 순환",
       diagram: D([CLAIM("다시 읽는다"), T1], undefined, T2),
       takeaway: "**순환**은 고쳐 가며 오가는 일이다",
-      narration: "주장 한 줄을 전체에 비추어 읽고 고친 전체로 다시 읽는 왕복이 해석학적 순환이다.",
-      mentions: ["주장 한 줄", "순환"] },
+      narration: "문장을 전체에 비추어 읽고 고친 전체로 다시 읽는 왕복이 해석학적 순환이다.",
+      mentions: ["문장", "순환"] },
     { label: "선이해", title: "읽기 전에 이미 가진 것", subtitle: "언어·경험·기대",
       diagram: D([CLAIM("다시 읽는다"), T1, T2]),
       takeaway: "**선이해**는 숨기지 않고 시험한다",
@@ -176,8 +176,8 @@ export const PH_HERM_MECHANISM: ShortExplainerSpec = {
     { label: "가정", title: "첫째, 가정을 적는다", subtitle: "모두 유지",
       diagram: D([CLAIM("모두 유지?"), M1], undefined, M2),
       takeaway: "**첫 가정**을 눈에 보이게 적는다",
-      narration: "주장 한 줄에 대한 첫 가정은 모두 유지다.",
-      mentions: ["주장 한 줄", "첫 가정", "모두 유지"] },
+      narration: "문장에 대한 첫 가정은 모두 유지다.",
+      mentions: ["문장", "첫 가정", "모두 유지"] },
     { label: "단서", title: "둘째, 맞지 않는 것을 찾는다", subtitle: "메시지와 달력",
       diagram: D([CLAIM("모두 유지?"), M1, M2]),
       takeaway: "**반대 단서**를 메시지와 달력에서 찾는다",
@@ -208,8 +208,8 @@ export const PH_HERM_SOURCE: ShortExplainerSpec = {
     { label: "원리", title: "텍스트 해석의 원리에서", subtitle: "Stanford 개관",
       diagram: D([CLAIM("해석이란?"), S1], undefined, S2),
       takeaway: "출발은 **텍스트** 해석의 원리다",
-      narration: "주장 한 줄은 해석이란 무엇인가다. Stanford 개관은 텍스트 해석 원리에서 시작한다고 설명한다.",
-      mentions: ["주장 한 줄", "텍스트", "해석 원리"] },
+      narration: "첫 문장은 ‘해석이란 무엇인가’다. Stanford 개관은 텍스트 해석 원리에서 시작한다고 설명한다.",
+      mentions: ["문장", "텍스트", "해석 원리"] },
     { label: "존재", title: "자기 해석의 철학으로", subtitle: "이어진 물음, 다른 목표",
       diagram: D([CLAIM("해석이란?"), S1, S2]),
       takeaway: "**인간 존재**를 다루는 철학으로 전개됐다",
@@ -236,8 +236,8 @@ export const PH_HERM_COMPARE: ShortExplainerSpec = {
     { label: "두 쪽", title: "익숙한 생각과 낯선 문헌", subtitle: "대화 상대와 쟁점",
       diagram: D([CLAIM("회의 그대로"), F1, F2]),
       takeaway: "**독자 생각**과 **문헌**이 쟁점에서 만난다",
-      narration: "주장 한 줄을 두고 독자 생각과 문헌이 만난다. Stanford의 가다머 개관은 이해를 협상으로 설명한다.",
-      mentions: ["주장 한 줄", "독자 생각", "문헌"] },
+      narration: "문장 하나를 두고 독자 생각과 문헌이 만난다. Stanford의 가다머 개관은 이해를 협상으로 설명한다.",
+      mentions: ["문장", "독자 생각", "문헌"] },
     { label: "새 문맥", title: "어느 한쪽도 그대로가 아니다", subtitle: "동화와 다른 점",
       diagram: D([CLAIM("회의 그대로"), F1, F2, F3]),
       takeaway: "**새 문맥**에서 양쪽 관계가 달라진다",
@@ -265,8 +265,8 @@ export const PH_HERM_LIMITS: ShortExplainerSpec = {
     { label: "남은 것", title: "남은 문헌이 전부는 아니다", subtitle: "검열·문맹·식민 통치·분업",
       diagram: D([CLAIM("모두 동의?"), L1], "(가정)"),
       takeaway: "**남은 문헌** 밖에도 경험이 있다",
-      narration: "주장 한 줄이 모두 동의했다는 말이라고 해 보자. 남은 문헌만 읽으면 기록되지 못한 경험을 놓칠 수 있다.",
-      mentions: ["주장 한 줄", "남은 문헌"] },
+      narration: "어떤 문장이 모두 동의했다는 말이라고 해 보자. 남은 문헌만 읽으면 기록되지 못한 경험을 놓칠 수 있다.",
+      mentions: ["문장", "남은 문헌"] },
     { label: "침묵", title: "말이 없다고 동의는 아니다", subtitle: "기록이 만들어진 조건",
       diagram: D([CLAIM("모두 동의?"), L1, L2, L3], "(가정)"),
       takeaway: "**침묵**은 동의가 아니다",

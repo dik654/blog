@@ -3,10 +3,10 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * record-numbers/what-the-total-cannot-tell의 절 머리 흐름 그림. ingredients·last-digits 절은 기존 그림이 머리를 맡는다.
- * 주인공은 글 머리 그림과 같은 기록 한 줄이고, 수치는 모두 해당 절 본문의 값이다.
+ * 주인공은 글 머리 그림과 같은 기록이고, 수치는 모두 해당 절 본문의 값이다.
  */
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
-const rec = (role: string) => N("record", "기록 한 줄", role, 0, 0, "accent");
+const rec = (role: string) => N("record", "기록", role, 0, 0, "accent");
 
 const before = N("before", "앞 글의 보병", "170만", 0, 1, "muted");
 const calc = N("calc", "적힌 계산", "앞 몇 절", 1, 0);
@@ -22,9 +22,9 @@ export const TOTAL_OVERVIEW: ShortExplainerSpec = {
       title: "528만 3220이라는 수가 적혀 있다",
       subtitle: "170만보다 자세해 보인다",
       diagram: { nodes: [rec("528만 3220"), before], highlight: ["record"] },
-      takeaway: "**기록 한 줄**이 사람 수를 528만 3220이라고 한다",
-      narration: "테르모필라이까지 온 사람 수를 적은 기록 한 줄이다. 마지막 자리까지 0이 아니어서 앞 글의 보병 170만보다 정밀해 보인다.",
-      mentions: ["기록 한 줄", "528만 3220", "170만"],
+      takeaway: "한 **기록**이 사람 수를 528만 3220이라고 한다",
+      narration: "테르모필라이까지 온 사람 수를 적은 기록이다. 마지막 자리까지 0이 아니어서 앞 글의 보병 170만보다 정밀해 보인다.",
+      mentions: ["기록", "528만 3220", "170만"],
     },
     {
       label: "계산",
@@ -63,7 +63,7 @@ export const TOTAL_TAGS: ShortExplainerSpec = {
       subtitle: "세어졌다고 전제한다",
       diagram: { nodes: [rec("수의 종류"), plain], edges: [{ from: "record", to: "plain" }], highlight: ["plain"] },
       takeaway: "**그대로 적힘**은 절차가 따로 없을 수 있다",
-      narration: "기록 한 줄 속 배 1,207척은 원문에 적힌 그대로의 수다. 어떻게 세었는지는 적혀 있지 않다.",
+      narration: "기록에 나온 배 1,207척은 원문에 적힌 그대로의 수다. 어떻게 세었는지는 적혀 있지 않다.",
       mentions: ["그대로 적힘", "1,207척"],
     },
     {
@@ -112,7 +112,7 @@ export const TOTAL_CHECK: ShortExplainerSpec = {
       subtitle: "총계에 없는 것",
       diagram: { nodes: [rec("총계"), outside], edges: [{ from: "record", to: "outside", dir: "none", dashed: true }], highlight: ["outside"] },
       takeaway: "**총계 밖**이 무엇인지도 적혀 있다",
-      narration: "기록 한 줄 다음 절에서 저자는 빵 굽는 여자, 첩, 환관의 수는 아무도 말할 수 없다고 적어 총계 밖을 짚는다.",
+      narration: "이 기록 다음 절에서 저자는 빵 굽는 여자, 첩, 환관의 수는 아무도 말할 수 없다고 적어 총계 밖을 짚는다.",
       mentions: ["총계 밖"],
     },
     {
@@ -160,7 +160,7 @@ export const TOTAL_HANDOFF: ShortExplainerSpec = {
       subtitle: "얼마나 있는지",
       diagram: { nodes: [rec("사료의 숫자"), measured], edges: [{ from: "record", to: "measured" }], highlight: ["measured"] },
       takeaway: "**재려는 수**는 해상도를 물을 수 있다",
-      narration: "지금까지 본 기록 한 줄의 숫자는 무엇이 얼마나 있는지를 적은 재려는 수였다.",
+      narration: "지금까지 본 기록 속 숫자는 무엇이 얼마나 있는지를 적은 재려는 수였다.",
       mentions: ["재려는 수"],
     },
     {
