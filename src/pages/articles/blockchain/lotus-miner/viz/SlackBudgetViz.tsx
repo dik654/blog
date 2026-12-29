@@ -24,11 +24,11 @@ const STAGES = [
 ] as const;
 
 const SCENES = [
-  { label: "남은 시간", summary: "t_close − t_now = 120분", shown: 0, prove: 25, note: "Pinned chain clock 기준으로 deadline close까지 120분이 남았다고 둡니다. 이 숫자는 산술 설명용이며 Filecoin protocol 상수가 아닙니다." },
-  { label: "계산 쪽", summary: "10 + 15 + 25 = 50분", shown: 3, prove: 25, note: "대기(queue·lease) 10분, challenged sector 읽기 15분, proof 생성·검증 25분을 차례로 뺍니다. 평균 proof 시간은 이 중 한 칸일 뿐입니다." },
-  { label: "체인 쪽", summary: "50 + 5 + 10 = 65분", shown: 5, prove: 25, note: "Message 준비·전송 5분과 inclusion·confirmation 대기 10분도 deadline 안에 들어가야 합니다." },
-  { label: "reserve와 slack", summary: "65 + 20 = 85분 → S = 35분", shown: 6, prove: 25, note: "Retry·reorg·worker/storage fault를 위한 reserve 20분까지 빼면 남는 운영 여유 S는 35분입니다." },
-  { label: "S ≤ 0", summary: "증명 60분이면 합계 120 → S = 0", shown: 6, prove: 60, note: "증명 단계만 60분으로 늘었다고 가정하면 합계가 120분이 되어 S=0입니다. S≤0이면 평균 proof가 빨라도 release할 수 없습니다." },
+  { label: "남은 시간", summary: "t_close − t_now = 120분", shown: 0, prove: 25, note: "Pinned chain clock 기준으로 deadline close까지 120분이 남았다고 둔다. 이 숫자는 산술 설명용이며 Filecoin protocol 상수가 아니다." },
+  { label: "계산 쪽", summary: "10 + 15 + 25 = 50분", shown: 3, prove: 25, note: "대기(queue·lease) 10분, challenged sector 읽기 15분, proof 생성·검증 25분을 차례로 뺀다. 평균 proof 시간은 이 중 한 칸일 뿐이다." },
+  { label: "체인 쪽", summary: "50 + 5 + 10 = 65분", shown: 5, prove: 25, note: "Message 준비·전송 5분과 inclusion·confirmation 대기 10분도 deadline 안에 들어가야 한다." },
+  { label: "reserve와 slack", summary: "65 + 20 = 85분 → S = 35분", shown: 6, prove: 25, note: "Retry·reorg·worker/storage fault를 위한 reserve 20분까지 빼면 남는 운영 여유 S는 35분이다." },
+  { label: "S ≤ 0", summary: "증명 60분이면 합계 120 → S = 0", shown: 6, prove: 60, note: "증명 단계만 60분으로 늘었다고 가정하면 합계가 120분이 되어 S=0이다. S≤0이면 평균 proof가 빨라도 release할 수 없다." },
 ] as const;
 
 const W = 360;
@@ -42,9 +42,9 @@ export default function SlackBudgetViz() {
   return (
     <LotusSceneShell
       eyebrow="35분 slack 계산"
-      title="120분짜리 막대에서 단계마다 칸을 떼어 내면 남는 것이 slack입니다"
-      description="막대 전체가 deadline close까지 남은 120분입니다. 칸 하나가 한 단계의 소요 시간이고, reserve까지 모두 뺀 뒤 오른쪽에 남는 빈 칸이 slack S입니다. 색은 계산 쪽·체인 쪽·reserve 세 무리를 구분합니다. 숫자는 본문의 산술 예시입니다."
-      note="실제 deadline과 stage 시간, 단계 겹침은 pinned network·scheduler에서 wall time으로 측정해야 합니다."
+      title="120분짜리 막대에서 단계마다 칸을 떼고 남는 것이 slack이다"
+      description="막대 전체가 deadline close까지 남은 120분이다. 칸 하나가 한 단계의 소요 시간이고, reserve까지 모두 뺀 뒤 오른쪽에 남는 빈 칸이 slack S다. 색은 계산 쪽·체인 쪽·reserve 세 무리를 구분하며, 숫자는 본문의 산술 예시다."
+      note="실제 deadline과 stage 시간, 단계 겹침은 pinned network·scheduler에서 wall time으로 측정해야 한다."
       ariaLabel="deadline까지 120분에서 대기·읽기·증명·제출·확인·reserve를 빼 slack 35분을 구하는 계산"
       scenes={SCENES}
       render={(active) => {

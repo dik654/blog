@@ -1102,4 +1102,31 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "evidence" },
     ],
   },
+  "lotus-miner": {
+    scenes: [
+      { target: "overview" },
+      { target: "sealing-jobs" },
+      { target: "proof-duties" },
+      { target: "scheduler" },
+      { target: "release-gate" },
+    ],
+  },
+  "ipfs-filecoin-storage": {
+    scenes: [
+      { target: "overview" },
+      { target: "identity-map" },
+      { target: "retrieve-path" },
+      { target: "retention" },
+      { target: "evidence-boundary" },
+    ],
+  },
+  "lotus-market": {
+    scenes: [
+      { target: "overview" },
+      { target: "deal-artifact" },
+      { target: "activation" },
+      { target: "retrieval" },
+      { target: "release-gate" },
+    ],
+  },
 };

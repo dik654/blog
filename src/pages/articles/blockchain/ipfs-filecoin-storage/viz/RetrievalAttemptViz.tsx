@@ -38,24 +38,24 @@ const STATES: readonly (readonly Status[])[] = [
 
 const SCENES = [
   {
-    label: "후보 목록을 받습니다",
+    label: "후보 목록을 받는다",
     summary: "filter 통과 ≠ 전송 보장",
-    note: "Delegated routing(HTTP Routing V1 API 서버에 조회를 맡기는 방식)이나 DHT(peer들이 provider record를 나눠 저장하는 분산 해시 테이블)는 이 CID를 제공한다고 광고한 peer 후보를 돌려줍니다. 주소·transfer protocol filter를 통과했어도 연결·전송·무결성은 아직 아무것도 확인되지 않았습니다.",
+    note: "Delegated routing(HTTP Routing V1 API 서버에 조회를 맡기는 방식)이나 DHT(peer들이 provider record를 나눠 저장하는 분산 해시 테이블)는 이 CID를 제공한다고 광고한 peer 후보를 돌려준다. 주소·transfer protocol filter를 통과했어도 연결·전송·무결성은 아직 아무것도 확인되지 않았다.",
   },
   {
     label: "첫 경로: local blockstore",
     summary: "(가정) block 없음",
-    note: "Router는 정해진 timeout 순서로 경로를 시도합니다. 이 예에서는 내 node에 block이 없다고 가정했습니다. 시도마다 route, 시간, byte 수와 실패 원인을 한 줄씩 남깁니다.",
+    note: "Router는 정해진 timeout 순서로 경로를 시도한다. 이 예에서는 내 node에 block이 없다고 가정했다. 시도할 때마다 route, 시간, byte 수와 실패 원인을 한 줄씩 남긴다.",
   },
   {
     label: "둘째 경로: peer · gateway",
     summary: "(가정) 200 OK인데 CID 불일치",
-    note: "Gateway가 HTTP 200과 byte를 돌려줬지만 받은 block의 multihash가 요청한 CID와 다릅니다(가정). 응답 코드가 성공이어도 이 시도는 실패로 기록하고 다음 경로로 넘어갑니다.",
+    note: "Gateway가 HTTP 200과 byte를 돌려줬지만 받은 block의 multihash가 요청한 CID와 다르다(가정). 응답 코드가 성공이어도 이 시도는 실패로 기록하고 다음 경로로 넘어간다.",
   },
   {
     label: "셋째 경로: 별도 retrieval path",
     summary: "(가정) CID 재계산 일치",
-    note: "받은 byte로 CID를 다시 계산해 요청한 CID와 같을 때만 성공으로 기록합니다. 기록에는 앞의 두 실패도 원인과 함께 남습니다.",
+    note: "받은 byte로 CID를 다시 계산해 요청한 CID와 같을 때만 성공으로 기록한다. 앞의 두 실패도 원인과 함께 기록에 남는다.",
   },
 ] as const;
 
@@ -63,9 +63,9 @@ export default function RetrievalAttemptViz() {
   return (
     <SceneShell
       eyebrow="후보 탐색과 실제 수신"
-      title="후보를 찾은 뒤에도 경로마다 따로 시도하고 검증합니다"
-      description="한 줄이 retrieval 경로 하나입니다. 위에서 아래로 정해진 순서대로 시도한다고 둡니다(순서와 각 결과는 가정)."
-      note="경로별 결과는 시도 기록이 어떻게 쌓이는지 보이려는 예시입니다. 실제 순서와 timeout은 router 설정이 정합니다."
+      title="후보를 찾은 뒤에도 경로마다 따로 시도하고 검증한다"
+      description="한 줄이 retrieval 경로 하나다. 위에서 아래로 정해진 순서대로 시도한다고 두자(순서와 각 결과는 가정)."
+      note="경로별 결과는 시도 기록이 어떻게 쌓이는지 보이려는 예시다. 실제 순서와 timeout은 router 설정에 달렸다."
       ariaLabel="provider 후보를 받은 뒤 local blockstore, peer·gateway, 별도 경로를 차례로 시도하고 CID로 검증하는 장면"
       scenes={SCENES}
       render={(active) => {

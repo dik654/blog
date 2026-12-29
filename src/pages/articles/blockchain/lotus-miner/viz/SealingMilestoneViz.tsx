@@ -14,11 +14,11 @@ const STEPS = [
 ] as const;
 
 const SCENES = [
-  { label: "PC1", summary: "worker 산출물 1개 · 체인 0", note: "Sector 42에 배치한 pieces로 PC1이 replica-specific labels를 만듭니다. 아직 worker 쪽 디스크에만 있는 결과입니다." },
-  { label: "PC2", summary: "산출물 완성 · 아직 비활성", note: "PC2가 encoded replica와 CommD·CommR tree artifacts를 완성합니다. 계산 산출물은 다 생겼지만 체인 상태에는 이 sector가 활성으로 올라가지 않았습니다." },
-  { label: "PreCommit", summary: "체인에 첫 기록 · seed 대기", note: "PreCommit message가 포함된 뒤 challenge seed를 기다립니다." },
-  { label: "Commit proof", summary: "proof 생성·검증 · 아직 비활성", note: "Commit proof를 생성하고 검증합니다. proof bytes가 생긴 이 순간도 완료가 아닙니다." },
-  { label: "ProveCommit", summary: "actor state 반영 → proving set", note: "ProveCommit이 canonical actor state에 반영돼야 sector 42가 proving set으로 이동합니다. 오른쪽 칸 두 개가 모두 채워진 뒤에야 활성입니다." },
+  { label: "PC1", summary: "worker 산출물 1개 · 체인 0", note: "Sector 42에 배치한 pieces로 PC1이 replica-specific labels를 만든다. 아직 worker 쪽 디스크에만 있는 결과다." },
+  { label: "PC2", summary: "산출물 완성 · 아직 비활성", note: "PC2가 encoded replica와 CommD·CommR tree artifacts를 완성한다. 계산 산출물은 다 생겼지만 체인 상태에는 이 sector가 활성으로 올라가지 않았다." },
+  { label: "PreCommit", summary: "체인에 첫 기록 · seed 대기", note: "PreCommit message가 포함된 뒤 challenge seed를 기다린다." },
+  { label: "Commit proof", summary: "proof 생성·검증 · 아직 비활성", note: "Commit proof를 생성하고 검증한다. proof bytes가 생긴 이 순간도 완료가 아니다." },
+  { label: "ProveCommit", summary: "actor state 반영 → proving set", note: "ProveCommit이 canonical actor state에 반영돼야 sector 42가 proving set으로 이동한다. 오른쪽 칸 두 개가 모두 채워진 뒤에야 활성이다." },
 ] as const;
 
 function Row({ index, active }: { index: number; active: number }) {
@@ -46,8 +46,8 @@ export default function SealingMilestoneViz() {
   return (
     <LotusSceneShell
       eyebrow="Sector 42의 순서"
-      title="산출물이 다 생겨도 체인 칸이 채워지기 전에는 활성이 아닙니다"
-      description="왼쪽은 worker가 만든 산출물, 오른쪽은 체인에 기록된 상태입니다. CommD는 data commitment, CommR은 replica commitment이고, challenge seed는 체인이 정해 주는 무작위 값입니다."
+      title="산출물이 다 생겨도 체인 칸이 비어 있으면 활성이 아니다"
+      description="왼쪽은 worker가 만든 산출물, 오른쪽은 체인에 기록된 상태다. CommD는 data commitment, CommR은 replica commitment이고, challenge seed는 체인이 정해 주는 무작위 값이다."
       ariaLabel="Sector 42가 PC1부터 ProveCommit 반영까지 worker 산출물과 체인 상태를 오가는 순서"
       scenes={SCENES}
       render={(active) => (

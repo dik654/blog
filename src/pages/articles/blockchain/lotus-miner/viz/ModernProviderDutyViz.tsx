@@ -48,43 +48,43 @@ const JOBS = [
 
 const SCENE_COPY = [
   {
-    title: "세 작업은 GPU를 쓴다는 점만 같고, 답해야 할 질문은 다릅니다",
-    detail: "Scheduler는 먼저 task kind를 나눕니다. 이 구분을 잃으면 같은 proof API를 쓴다는 이유로 epoch·deadline·sector 문맥을 섞게 됩니다.",
+    title: "GPU를 쓴다는 점만 같을 뿐, 세 작업이 답할 질문은 다르다",
+    detail: "Scheduler는 task kind부터 나눈다. 이 구분을 잃으면 같은 proof API를 쓴다는 이유로 epoch·deadline·sector 문맥을 섞게 된다.",
     receipt: "task kind",
   },
   {
-    title: "계산 전에 다시 만들 수 없는 입력 문맥을 한 묶음으로 고정합니다",
-    detail: "Sealing은 upstream artifact, Winning은 한 epoch의 base와 randomness, Window는 deadline의 partition snapshot을 고정합니다.",
+    title: "계산에 앞서, 다시 만들 수 없는 입력 문맥을 한 묶음으로 고정한다",
+    detail: "Sealing은 upstream artifact, Winning은 한 epoch의 base와 randomness, Window는 deadline의 partition snapshot을 고정한다.",
     receipt: "immutable job generation",
   },
   {
-    title: "Worker가 바뀌어도 오래된 결과가 되살아나지 않게 fence를 붙입니다",
-    detail: "Lease가 만료돼 새 worker가 이어받으면 generation은 유지하되 fencing token은 증가합니다. 이전 token의 늦은 결과는 버립니다.",
+    title: "Worker가 바뀌어도 옛 결과가 되살아나지 않게 fence를 붙인다",
+    detail: "Lease가 만료돼 새 worker가 이어받으면 generation은 유지하되 fencing token은 증가하므로, 이전 token으로 늦게 온 결과는 버린다.",
     receipt: "lease + fencing token",
   },
   {
-    title: "Worker 성공은 계산 산출물이 생겼다는 뜻일 뿐입니다",
-    detail: "CommR이나 proof bytes가 만들어져도 provider duty가 끝난 것은 아닙니다. 아직 입력 문맥과 맞는지 독립적으로 확인해야 합니다.",
+    title: "Worker 성공은 계산 산출물이 생겼다는 뜻일 뿐이다",
+    detail: "CommR이나 proof bytes가 만들어져도 provider duty가 끝난 것은 아니다. 입력 문맥과 맞는지 독립적으로 확인하는 일이 남아 있다.",
     receipt: "content digest + completion marker",
   },
   {
-    title: "검증기는 type·randomness·sector 순서를 다시 대조합니다",
-    detail: "Winning proof를 Window profile에 넣거나, 같은 크기의 다른 sector artifact를 섞는 negative fixture가 여기서 모두 거절돼야 합니다.",
+    title: "검증기는 type·randomness·sector 순서를 다시 대조한다",
+    detail: "Winning proof를 Window profile에 넣거나, 같은 크기의 다른 sector artifact를 섞는 negative fixture가 여기서 모두 거절돼야 한다.",
     receipt: "verified artifact",
   },
   {
-    title: "검증 뒤에도 작업마다 다른 외부 효과가 남습니다",
-    detail: "Sealing은 actor message 흐름, Winning은 block assembly, Window는 SubmitWindowedPoSt 메시지로 이어집니다. 재시도 전 기존 effect부터 조회합니다.",
+    title: "검증 뒤에도 작업마다 다른 외부 효과가 남는다",
+    detail: "Sealing은 actor message 흐름, Winning은 block assembly, Window는 SubmitWindowedPoSt 메시지로 이어진다. 재시도하기 전에는 기존 effect부터 조회한다.",
     receipt: "idempotent external effect",
   },
   {
-    title: "같은 ‘proof 완료’가 아니라 각 계약의 실제 종료선에서 닫습니다",
-    detail: "Winning의 block 후보는 canonical inclusion을 보장하지 않습니다. 반면 Window와 sealing은 정의한 confidence까지 chain receipt를 추적해야 합니다.",
+    title: "뭉뚱그린 ‘proof 완료’ 대신 각 계약의 실제 종료선에서 닫는다",
+    detail: "Winning의 block 후보는 canonical inclusion을 보장하지 않는다. 반면 Window와 sealing은 정의한 confidence까지 chain receipt를 추적해야 한다.",
     receipt: "job-specific terminal receipt",
   },
 ] as const;
 
-const NOTES = SCENE_COPY.map((scene, index) => `${LABELS[index]}. ${scene.title} ${scene.detail} 이 장면에서 새로 얻은 receipt는 ${scene.receipt}입니다.`);
+const NOTES = SCENE_COPY.map((scene, index) => `${LABELS[index]}. ${scene.title} ${scene.detail} 이 장면에서 새로 얻은 receipt는 ${scene.receipt}다.`);
 
 export default function ModernProviderDutyViz() {
   const scenes = useAnimatedScenes(SCENE_COPY.length, 8200, { loop: false });
@@ -92,9 +92,9 @@ export default function ModernProviderDutyViz() {
 
   return <VizFrame
     eyebrow="같은 시각에 도착한 provider 작업 3개"
-    title="Scheduler의 핵심은 worker를 빨리 고르는 일이 아니라, 서로 다른 작업 문맥과 종료선을 섞지 않는 일입니다"
-    description="장면을 넘기면 세 작업이 분류·고정·계산·검증을 거쳐 서로 다른 목적지에서 닫히는 과정을 볼 수 있습니다."
-    note="예시 token과 epoch는 설명용입니다. 실제 proof type·network version·deadline·confidence 정책은 실행 환경에서 고정해야 합니다."
+    title="Scheduler에게는 worker를 빨리 고르는 것보다 작업 문맥과 종료선을 섞지 않는 것이 중요하다"
+    description="장면을 넘기면 세 작업이 분류·고정·계산·검증을 거쳐 서로 다른 목적지에서 닫힌다."
+    note="예시 token과 epoch는 설명용이다. 실제 proof type·network version·deadline·confidence 정책은 실행 환경에서 고정해야 한다."
     documentFlow
     canvasClassName="p-3 sm:p-6"
   >
@@ -115,7 +115,7 @@ export default function ModernProviderDutyViz() {
             <div className="bg-background p-4 sm:p-5">
               <p className="text-[9px] font-bold text-muted-foreground">이번 장면이 남기는 receipt</p>
               <p className="mt-2 border-l-2 border-primary pl-3 font-mono text-xs font-black leading-5">{scene.receipt}</p>
-              <p className="mt-4 break-keep text-[9px] leading-5 text-muted-foreground">이 receipt만으로 다음 단계나 다른 job의 종료선을 대신할 수 없습니다.</p>
+              <p className="mt-4 break-keep text-[9px] leading-5 text-muted-foreground">이 receipt만으로 다음 단계나 다른 job의 종료선을 대신할 수 없다.</p>
             </div>
           </div>
 

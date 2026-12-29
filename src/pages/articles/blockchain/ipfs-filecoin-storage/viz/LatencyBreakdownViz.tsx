@@ -19,10 +19,10 @@ const STARTS = PARTS.map((_, index) => PARTS.slice(0, index).reduce<number>((sum
 const SHOWN = [2, 3, 4, 5] as const;
 
 const SCENES = [
-  { label: "후보를 찾아 연결", summary: "20 + 30 = 50ms", note: "Routing 20ms와 연결 30ms를 더하면 50ms입니다. 아직 payload byte는 한 개도 받지 않았습니다." },
-  { label: "첫 byte가 도착", summary: "50 + 50 = 100ms", note: "요청 뒤 첫 payload byte까지 50ms를 더 기다려 100ms 시점에 첫 byte가 도착합니다." },
-  { label: "나머지를 전송", summary: "100 + 400 = 500ms", note: "나머지 byte를 모두 받는 데 400ms가 걸립니다. 막대에서 가장 긴 구간이며 전체의 약 79%(400 ÷ 505)입니다." },
-  { label: "CID를 다시 계산", summary: "500 + 5 = 505ms", note: "마지막으로 decode와 multihash 재계산에 5ms를 써서 505ms에 검증까지 끝납니다. 총합 505ms만 보면 이 구성이 보이지 않습니다." },
+  { label: "후보를 찾아 연결", summary: "20 + 30 = 50ms", note: "Routing 20ms와 연결 30ms를 더하면 50ms다. 아직 payload byte는 한 개도 받지 않았다." },
+  { label: "첫 byte가 도착", summary: "50 + 50 = 100ms", note: "요청 뒤 첫 payload byte까지 50ms를 더 기다리면, 100ms 시점에 첫 byte가 도착한다." },
+  { label: "나머지를 전송", summary: "100 + 400 = 500ms", note: "나머지 byte를 모두 받는 데 400ms가 걸린다. 막대에서 가장 긴 구간이며 전체의 약 79%(400 ÷ 505)를 차지한다." },
+  { label: "CID를 다시 계산", summary: "500 + 5 = 505ms", note: "마지막으로 decode와 multihash 재계산에 5ms를 써서 505ms에 검증까지 끝난다. 총합 505ms만 보면 이 구성이 보이지 않는다." },
 ] as const;
 
 const W = 360;
@@ -35,8 +35,8 @@ export default function LatencyBreakdownViz() {
   return (
     <SceneShell
       eyebrow="505ms 한 건을 구간으로"
-      title="파일 한 건의 505ms 중 400ms가 전송 구간입니다"
-      description="막대 전체가 검증 완료까지의 505ms이고 길이는 시간에 비례합니다. 숫자는 본문 예제의 값입니다."
+      title="파일 한 건의 505ms 중 400ms는 전송 구간"
+      description="막대 전체가 검증 완료까지의 505ms이고 길이는 시간에 비례한다. 숫자는 본문 예제의 값이다."
       ariaLabel="후보 탐색 20, 연결 30, 첫 byte 50, 전송 400, 검증 5밀리초가 쌓여 505밀리초가 되는 막대"
       scenes={SCENES}
       render={(active) => {

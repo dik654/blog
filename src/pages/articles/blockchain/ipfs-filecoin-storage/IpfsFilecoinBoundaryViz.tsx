@@ -17,36 +17,36 @@ const LABELS = [
 
 const SCENES = [
   {
-    title: "Alice의 10 MiB 파일을 UnixFS DAG로 나누고 root CID를 만듭니다",
+    title: "Alice의 10 MiB 파일을 UnixFS DAG로 나누고 root CID를 만든다",
     detail:
-      "Root CID는 파일 이름이나 서버 주소가 아니라 DAG의 codec과 block hash를 포함한 content identity입니다. Importer·chunker가 달라지면 같은 원본 파일도 다른 DAG와 root CID가 될 수 있습니다.",
+      "Root CID는 파일 이름도 서버 주소도 아니고, DAG의 codec과 block hash를 담은 content identity다. Importer·chunker가 달라지면 같은 원본 파일에서도 다른 DAG와 root CID가 나올 수 있다.",
     object: "원본 bytes → DAG blocks",
     evidence: "root CID · block CIDs",
     question: "어디서 받을 수 있나?",
     claim: "내용의 정체만 고정",
   },
   {
-    title: "Routing이 이 CID를 제공한다고 광고한 peer 후보를 돌려줍니다",
+    title: "Routing이 이 CID를 제공한다고 광고한 peer 후보를 돌려준다",
     detail:
-      "Delegated routing이나 DHT의 provider record는 연결을 시도할 후보입니다. 광고가 있다는 사실만으로 그 peer가 지금 block을 가지고 있거나 빠르게 줄 수 있다고 결론내리면 안 됩니다.",
+      "Delegated routing이나 DHT의 provider record는 연결을 시도해 볼 후보다. 광고가 있다는 것만 보고 그 peer가 지금 block을 가지고 있다거나 빠르게 줄 수 있다고 결론내리면 안 된다.",
     object: "root/block CID query",
     evidence: "peer ID · multiaddr · protocol",
     question: "후보가 실제 byte를 주나?",
     claim: "전송 후보만 발견",
   },
   {
-    title: "Bitswap이 필요한 block을 요청하고 payload를 받습니다",
+    title: "Bitswap이 필요한 block을 요청하고 payload를 받는다",
     detail:
-      "Client는 Have 또는 Block 요청을 보내고 peer는 Have·DontHave나 block payload로 답할 수 있습니다. Have 응답은 전송 성공이 아니며, 받은 payload도 아직 요청한 content인지 검증해야 합니다.",
+      "Client가 Have 또는 Block 요청을 보내면 peer는 Have·DontHave나 block payload로 답할 수 있다. Have 응답은 전송 성공이 아니며, 받은 payload도 요청한 content인지 아직 검증해야 한다.",
     object: "wantlist · Have · Block",
     evidence: "peer별 transfer receipt",
     question: "받은 byte가 맞나?",
     claim: "전송 사실만 관측",
   },
   {
-    title: "각 block의 CID를 다시 계산한 뒤에만 retrieval 성공으로 기록합니다",
+    title: "각 block의 CID를 다시 계산한 뒤에야 retrieval 성공으로 기록한다",
     detail:
-      "Block bytes에 CID가 지정한 multihash를 적용해 요청한 CID와 비교합니다. Gateway가 HTTP 200을 주거나 peer가 Block 메시지를 보냈다는 사실은 이 무결성 검사를 대신하지 못합니다.",
+      "Block bytes에 CID가 지정한 multihash를 적용해 요청한 CID와 비교한다. Gateway의 HTTP 200이나 peer가 보낸 Block 메시지는 이 무결성 검사를 대신하지 못한다.",
     object: "received block bytes",
     evidence: "CID(bytes) = requested CID",
     question: "장기 보관은 누가 약속하나?",
@@ -54,27 +54,27 @@ const SCENES = [
   },
   {
     title:
-      "같은 content를 CAR와 Filecoin piece로 포장해 identity map을 남깁니다",
+      "같은 content를 CAR와 Filecoin piece로 포장하고 identity map을 남긴다",
     detail:
-      "Root CID, CAR digest, PieceCID와 deal ID는 서로 다른 값입니다. Chunker·CAR 순서·padding·piece size와 도구 버전을 함께 기록해야 IPFS content와 Filecoin storage artifact를 다시 연결할 수 있습니다.",
+      "Root CID, CAR digest, PieceCID, deal ID는 서로 다른 값이다. Chunker·CAR 순서·padding·piece size와 도구 버전을 함께 적어 두어야 IPFS content와 Filecoin storage artifact를 다시 이을 수 있다.",
     object: "DAG → CAR → piece",
     evidence: "root CID · CAR · PieceCID map",
     question: "보관 약속이 실제로 진행됐나?",
     claim: "두 체계의 ID를 연결",
   },
   {
-    title: "Deal lifecycle과 PoRep·PoSt가 보관 증거를 만듭니다",
+    title: "Deal lifecycle과 PoRep·PoSt로 보관 증거가 생긴다",
     detail:
-      "Deal activation은 storage lifecycle의 한 단계이고 PoRep·PoSt는 protocol이 요구한 보관 증거입니다. 이 증거는 특정 gateway의 지연이나 사용자가 지금 파일을 내려받을 수 있는지까지 보장하지 않습니다.",
+      "Deal activation은 storage lifecycle의 한 단계이고, PoRep·PoSt는 protocol이 요구한 보관 증거다. 이 증거가 특정 gateway의 지연이나 지금 파일을 내려받을 수 있는지까지 보장하지는 않는다.",
     object: "piece · deal · replica",
     evidence: "activation · PoRep · PoSt",
     question: "사용자가 지금 받을 수 있나?",
     claim: "보관 증거를 확인",
   },
   {
-    title: "마지막으로 cold path에서 실제 파일을 받고 CID를 다시 확인합니다",
+    title: "마지막으로 cold path에서 실제 파일을 받아 CID를 다시 확인한다",
     detail:
-      "Local cache를 비운 뒤 정한 조건에서 retrieval하고 route, first-byte, transfer, verify 시간을 따로 봅니다. Storage proof가 있어도 이 retrieval은 별도로 실패할 수 있습니다.",
+      "Local cache를 비운 뒤 정한 조건에서 retrieval하며 route, first-byte, transfer, verify 시간을 따로 본다. Storage proof가 있어도 이 retrieval은 별도로 실패할 수 있다.",
     object: "cold retrieval sample",
     evidence: "verified bytes · 단계별 latency",
     question: "어느 단계가 실패했나?",
@@ -84,7 +84,7 @@ const SCENES = [
 
 const NOTES = SCENES.map(
   (scene, index) =>
-    `${LABELS[index]}. ${scene.title} ${scene.detail} 이 단계의 결론은 ${scene.claim}입니다.`,
+    `${LABELS[index]}. ${scene.title}. ${scene.detail} 이 장면의 결론: ${scene.claim}.`,
 );
 
 function PathNode({
@@ -153,9 +153,9 @@ export function IpfsFilecoinBoundaryViz() {
   return (
     <VizFrame
       eyebrow="Alice의 10 MiB 파일 한 건 · 같은 content, 다른 증거"
-      title="한 파일이 IPFS retrieval과 Filecoin 보관이라는 두 경로로 갈라집니다"
-      description="CID를 공통 출발점으로 삼되, 현재 byte를 받았다는 증거와 장기 보관 증거를 서로 다른 경로에서 확인합니다."
-      note="10 MiB와 경로별 시간은 설명용 예시입니다. 실제 chunker, CAR, piece, deal과 retrieval 조건은 사용한 버전과 network에 따라 달라집니다."
+      title="한 파일이 IPFS retrieval과 Filecoin 보관, 두 경로로 갈라진다"
+      description="CID에서 함께 출발하지만, 지금 byte를 받았다는 증거와 장기 보관 증거는 서로 다른 경로에서 확인한다."
+      note="10 MiB와 경로별 시간은 설명용 예시다. 실제 chunker, CAR, piece, deal, retrieval 조건은 사용한 버전과 network에 따라 달라진다."
       documentFlow
       canvasClassName="p-3 sm:p-6"
     >

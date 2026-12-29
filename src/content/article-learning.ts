@@ -163982,26 +163982,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/lotus-market": {
     entryLevel: true,
     entryNote:
-      "Storage deal이나 retrieval을 안다고 가정하지 않고, accepted·stored·indexed·delivered가 왜 서로 다른 상태인지부터 설명합니다.",
+      "Storage deal이나 retrieval을 안다고 가정하지 않고, accepted·stored·indexed·delivered가 왜 서로 다른 상태인지부터 설명한다.",
     coreIdea:
-      "Market 2.0의 product pipeline 완료와 나중의 retrieval delivery는 별도 계약이며, NV29 이후에는 옛 DataCap·allocation·publish 흐름을 current DDO 공통 경로로 설명하지 않습니다.",
+      "Market 2.0의 product pipeline 완료와 나중의 retrieval delivery는 별도 계약이며, NV29 이후에는 옛 DataCap·allocation·publish 흐름을 current DDO 공통 경로로 설명하지 않는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "filecoin-deal-negotiation-chain-artifact",
-        role: "Deal ID·products·data source·piece와 product별 terminal status를 한 요청 lineage로 묶습니다.",
+        role: "Deal ID·products·data source·piece와 product별 terminal status를 한 요청 lineage로 묶는다.",
       },
       {
         id: "filecoin-deal-sector-activation-boundary",
-        role: "선택적 contract verification과 sector sealing·actor activation·NV29 allocation 폐지를 구분합니다.",
+        role: "선택적 contract verification과 sector sealing·actor activation·NV29 allocation 폐지를 구분한다.",
       },
       {
         id: "filecoin-retrieval-delivery-contract",
-        role: "Discovery·negotiation·transport·byte verification·payment를 별도 delivery contract로 정의합니다.",
+        role: "Discovery·negotiation·transport·byte verification·payment를 별도 delivery contract로 정의한다.",
       },
       {
         id: "lotus-market-migration-release-gate",
-        role: "Legacy Lotus/Boost state와 current Curio product receipts의 migration·recovery를 검사합니다.",
+        role: "Legacy Lotus/Boost state와 current Curio product receipts의 migration·recovery를 검사한다.",
       },
     ],
     conceptExplanations: [
@@ -164009,53 +164009,53 @@ export const ARTICLE_LEARNING: Readonly<
         id: "filecoin-deal-negotiation-chain-artifact",
         sectionId: "deal-artifact",
         intuition:
-          "주문 접수와 입고 완료가 다르듯 accepted·uploading·processing·sealing·indexing·complete를 product별 receipt로 연결합니다.",
+          "주문 접수와 입고 완료가 다르듯 accepted·uploading·processing·sealing·indexing·complete를 product별 receipt로 연결한다.",
         workedExample:
-          "한 ULID에 ddo_v1과 indexing=true인 retrieval_v1을 넣고 acceptance, finalized upload, verified piece, sector activation과 index complete를 기록합니다.",
+          "한 ULID에 ddo_v1과 indexing=true인 retrieval_v1을 넣고 acceptance, finalized upload, verified piece, sector activation과 index complete를 기록한다.",
         boundary:
-          "Accepted나 bytes finalize만으로 requested products가 terminal complete이거나 미래 retrieval이 성공했다는 뜻은 아닙니다.",
+          "Accepted나 bytes finalize만으로 requested products가 terminal complete이거나 미래 retrieval이 성공했다는 뜻은 아니다.",
       },
       {
         id: "filecoin-deal-sector-activation-boundary",
         sectionId: "activation",
         intuition:
-          "Optional market contract가 deal을 받아들인 사실과 piece가 sector에 들어가 activation된 사실은 다른 검사입니다.",
+          "Optional market contract가 deal을 받아들인 사실과 piece가 sector에 들어가 activation된 사실은 다른 검사다.",
         workedExample:
-          "Curio가 allowlisted CurioDealViewV1.verifyDeal을 확인한 뒤 piece P를 sector 42의 CommD에 넣고 precommit/provecommit receipt까지 추적합니다.",
+          "Curio가 allowlisted CurioDealViewV1.verifyDeal을 확인한 뒤 piece P를 sector 42의 CommD에 넣고 precommit/provecommit receipt까지 추적한다.",
         boundary:
-          "NV29부터 새 DDO allocationId는 0이며 DataCap·verified allocation은 새 sector QAP 경로가 아닙니다.",
+          "NV29부터 새 DDO allocationId는 0이며 DataCap·verified allocation은 새 sector QAP 경로가 아니다.",
       },
       {
         id: "filecoin-retrieval-delivery-contract",
         sectionId: "retrieval",
         intuition:
-          "보관 계약은 데이터를 언제·어떤 transport로 돌려주는지 자동으로 정하지 않으므로 retrieval을 별도 service receipt로 봅니다.",
+          "보관 계약은 데이터를 언제·어떤 transport로 돌려주는지 자동으로 정하지 않으므로 retrieval을 별도 service receipt로 본다.",
         workedExample:
-          "CID Q를 IPNI에서 provider S로 찾고 HTTP로 8 MiB를 받아 content digest를 확인하며 latency·bytes·payment profile을 기록합니다.",
+          "CID Q를 IPNI에서 provider S로 찾고 HTTP로 8 MiB를 받아 content digest를 확인하며 latency·bytes·payment profile을 기록한다.",
         boundary:
-          "Indexer 결과는 availability가 아니며 payment channel은 가능한 결제 방식 중 하나일 뿐 모든 retrieval의 필수 단계가 아닙니다.",
+          "Indexer 결과는 availability가 아니며 payment channel은 가능한 결제 방식 중 하나일 뿐 모든 retrieval의 필수 단계가 아니다.",
       },
       {
         id: "lotus-market-migration-release-gate",
         sectionId: "release-gate",
         intuition:
-          "Legacy state 이름을 그대로 새 product의 완료 상태로 옮기지 않고 piece·sector·index·delivery receipts를 다시 확인합니다.",
+          "Legacy state 이름을 그대로 새 product의 완료 상태로 옮기지 않고 piece·sector·index·delivery receipts를 다시 확인한다.",
         workedExample:
-          "같은 bytes를 legacy read-only snapshot과 current Curio/Boost candidate에 넣고 product statuses, piece commitment, sector activation과 retrieval 결과를 대조합니다.",
+          "같은 bytes를 legacy read-only snapshot과 current Curio/Boost candidate에 넣고 product statuses, piece commitment, sector activation과 retrieval 결과를 대조한다.",
         boundary:
-          "Official docs의 권장 component를 모든 provider topology·deal success·retrieval SLA로 일반화하지 않습니다.",
+          "Official docs의 권장 component를 모든 provider topology·deal success·retrieval SLA로 일반화하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 intake",
-        relation: "Deal ID·products·bytes와 terminal statuses를 고정합니다.",
+        relation: "Deal ID·products·bytes와 terminal statuses를 고정한다.",
         concepts: ["filecoin-deal-negotiation-chain-artifact"],
       },
       {
         label: "01 activate",
         relation:
-          "Optional contract check를 sector proof milestone과 분리합니다.",
+          "Optional contract check를 sector proof milestone과 분리한다.",
         concepts: [
           "filecoin-deal-sector-activation-boundary",
           "rust-fil-proofs-pc2-tree-commitment-artifact",
@@ -164063,7 +164063,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 retrieve",
-        relation: "보관과 별도인 delivery를 검증합니다.",
+        relation: "보관과 별도인 delivery를 검증한다.",
         concepts: [
           "filecoin-retrieval-delivery-contract",
           "storage-proof-service-boundary",
@@ -164071,7 +164071,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 release",
-        relation: "Legacy/current profile과 retry를 검사합니다.",
+        relation: "Legacy/current profile과 retry를 검사한다.",
         concepts: ["lotus-market-migration-release-gate"],
       },
     ],
@@ -164079,30 +164079,30 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Market 2.0의 lifecycle과 pull·upload 경로의 시작 시점을 설명하세요.",
+          "Market 2.0의 lifecycle과 pull·upload 경로의 시작 시점을 설명해 보자.",
         answerChecklist: [
-          "same deal model/ULID",
+          "같은 deal model과 ULID",
           "accepted",
-          "optional uploading",
-          "pull after acceptance",
-          "upload after finalize",
+          "선택적 uploading",
+          "pull은 승인 뒤 시작",
+          "upload는 finalize 뒤 시작",
           "processing",
-          "sealing/indexing when applicable",
-          "terminal complete/failed",
+          "해당할 때 sealing·indexing",
+          "최종 상태 complete·failed",
         ],
         requiredConcepts: ["filecoin-deal-negotiation-chain-artifact"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "Astore 식의 네 조건과 accepted만 성공한 경우를 설명하세요.",
+        question: "Astore 식의 네 조건과 accepted만 성공한 경우를 설명해 보자.",
         answerChecklist: [
-          "accept",
-          "bytes",
-          "seal",
-          "index",
-          "AND",
-          "not complete",
+          "요청 승인",
+          "데이터 검증",
+          "sector 활성화",
+          "index 완료",
+          "네 조건의 AND",
+          "완료 아님",
         ],
         requiredConcepts: [
           "filecoin-deal-negotiation-chain-artifact",
@@ -164113,13 +164113,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "External contract verification과 sector activation의 차이를 sector 42 예제로 설명하세요.",
+          "External contract verification과 sector activation의 차이를 sector 42 예제로 설명해 보자.",
         answerChecklist: [
-          "optional allowlisted contract",
-          "verifyDeal read-only",
-          "PieceCID in CommD",
-          "precommit/provecommit",
-          "actor activation",
+          "선택적인 allowlist contract",
+          "verifyDeal은 읽기 전용",
+          "PieceCID가 CommD에 포함",
+          "precommit·provecommit",
+          "actor의 활성화 기록",
         ],
         requiredConcepts: ["filecoin-deal-sector-activation-boundary"],
         sectionId: "activation",
@@ -164127,13 +164127,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "NV29 이후 DDO에서 allocationId와 QAP 경계가 어떻게 바뀌었는지 설명하세요.",
+          "NV29 이후 DDO에서 allocationId와 QAP 경계가 어떻게 바뀌었는지 설명해 보자.",
         answerChecklist: [
-          "allocationId zero/omitted",
-          "DataCap deprecated",
-          "new sectors 10x QAP",
-          "content-independent",
-          "legacy historical records",
+          "allocationId는 0이거나 생략",
+          "DataCap 폐지",
+          "새 sector는 10배 QAP",
+          "콘텐츠와 무관",
+          "과거 기록은 legacy 조회용",
         ],
         requiredConcepts: ["filecoin-deal-sector-activation-boundary"],
         sectionId: "activation",
@@ -164141,13 +164141,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Retrieval의 discover→negotiate→transfer→verify 흐름을 설명하세요.",
+          "Retrieval의 discover→negotiate→transfer→verify 흐름을 설명해 보자.",
         answerChecklist: [
-          "IPNI/content routing",
-          "provider/protocol",
-          "HTTP/libp2p",
-          "CID/digest",
-          "payment policy",
+          "IPNI·content routing",
+          "provider와 protocol",
+          "HTTP·libp2p 전송",
+          "CID·digest 검증",
+          "payment 정책",
         ],
         requiredConcepts: ["filecoin-retrieval-delivery-contract"],
         sectionId: "retrieval",
@@ -164155,13 +164155,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Storage proof가 valid해도 retrieval이 실패할 수 있는 반례를 쓰세요.",
+          "Storage proof가 valid해도 retrieval이 실패할 수 있는 반례를 써 보자.",
         answerChecklist: [
-          "proof claim",
-          "provider endpoint down",
-          "index stale",
-          "unseal/cache delay",
-          "separate SLO",
+          "proof가 주장하는 범위",
+          "provider endpoint 중단",
+          "오래된 index",
+          "unseal·cache 지연",
+          "별도 SLO",
         ],
         requiredConcepts: [
           "filecoin-retrieval-delivery-contract",
@@ -164172,14 +164172,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Upload finalize 누락과 process restart에서 duplicate pipeline effect를 막는 idempotency schema를 설계하세요.",
+          "Upload finalize 누락과 process restart에서 duplicate pipeline effect를 막는 idempotency schema를 설계해 보자.",
         answerChecklist: [
           "deal ULID",
-          "upload digest/chunks",
-          "finalize marker",
-          "product status",
-          "existing sector/index query",
-          "single activation",
+          "upload digest와 chunk",
+          "finalize 표시",
+          "product 상태",
+          "기존 sector·index 조회",
+          "활성화는 한 번",
         ],
         requiredConcepts: [
           "filecoin-deal-negotiation-chain-artifact",
@@ -164190,13 +164190,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Piece bytes는 바뀌었지만 이전 metadata를 재사용한 negative fixture를 분석하세요.",
+          "Piece bytes는 바뀌었지만 이전 metadata를 재사용한 negative fixture를 분석해 보자.",
         answerChecklist: [
-          "recompute commitment",
-          "size",
-          "transfer digest",
-          "mismatch reject",
-          "no sector effect",
+          "commitment 다시 계산",
+          "크기 확인",
+          "전송 digest",
+          "불일치하면 거절",
+          "sector에 영향 없음",
         ],
         requiredConcepts: ["filecoin-deal-negotiation-chain-artifact"],
         sectionId: "deal-artifact",
@@ -164204,14 +164204,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Retrieval provider 두 후보의 paired acceptance test를 설계하세요.",
+          "Retrieval provider 두 후보의 paired acceptance test를 설계해 보자.",
         answerChecklist: [
-          "same CID/range",
-          "discovery freshness",
-          "verified bytes",
-          "TTFB/throughput/p99",
-          "unseal/cache state",
-          "failure/retry/payment",
+          "같은 CID와 범위",
+          "탐색 결과의 최신성",
+          "검증한 byte 수",
+          "TTFB·처리량·p99",
+          "unseal·cache 상태",
+          "실패·재시도·payment",
         ],
         requiredConcepts: ["filecoin-retrieval-delivery-contract"],
         sectionId: "retrieval",
@@ -164219,14 +164219,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Legacy Lotus/Boost에서 current Curio product profile로 옮기는 release·rollback receipt를 작성하세요.",
+          "Legacy Lotus/Boost에서 current Curio product profile로 옮기는 release·rollback receipt를 작성해 보자.",
         answerChecklist: [
-          "source/schema/network pins",
-          "product status parity",
-          "read-only legacy",
-          "NV29 no-new-allocation",
-          "sector/index/retrieval fixtures",
-          "previous routing/config",
+          "source·schema·network 버전 고정",
+          "product 상태 일치",
+          "legacy는 읽기 전용",
+          "NV29에서 새 allocation 없음",
+          "sector·index·retrieval fixture",
+          "이전 routing과 설정",
         ],
         requiredConcepts: ["lotus-market-migration-release-gate"],
         sectionId: "release-gate",
@@ -164237,59 +164237,59 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Curio Market 2.0 · official docs",
         href: "https://docs.curiostorage.org/market-2.0",
         problem:
-          "PoRep·PDP·retrieval처럼 다른 services를 하나의 intake와 status model로 다뤄야 합니다.",
+          "PoRep·PDP·retrieval처럼 다른 services를 하나의 intake와 status model로 다뤄야 한다.",
         contribution:
-          "Deal ID·client·products·data source와 accepted→uploading→processing→sealing→indexing→complete/failed lifecycle을 정의합니다.",
+          "Deal ID·client·products·data source와 accepted→uploading→processing→sealing→indexing→complete/failed lifecycle을 정의한다.",
         assumptions:
-          "2026-11-01 문서와 실제 Curio build·enabled products·provider policy를 함께 고정합니다.",
+          "2026-11-01 문서와 실제 Curio build·enabled products·provider policy를 함께 고정한다.",
         evidenceScope:
-          "Market 2.0 current intake와 lifecycle contract에 한정합니다.",
+          "Market 2.0 current intake와 lifecycle contract에 한정한다.",
         notClaim:
-          "모든 products가 모든 중간 상태를 거치거나 external contract·payment·delivery가 자동 성공한다는 뜻은 아닙니다.",
+          "모든 products가 모든 중간 상태를 거치거나 external contract·payment·delivery가 자동 성공한다는 뜻은 아니다.",
         sectionId: "paper-filecoin-deals",
       },
       {
         title: "FIP-0118 Solstice · revision 04872b3",
         href: "https://github.com/filecoin-project/FIPs/blob/04872b3795256e9846d3483981070c8d00a0aa1c/FIPS/fip-0118.md",
         problem:
-          "DataCap·verified allocation과 sector quality·service incentives를 분리해야 합니다.",
+          "DataCap·verified allocation과 sector quality·service incentives를 분리해야 한다.",
         contribution:
-          "NV29 DataCap write-path 폐지, 새 sectors의 content-independent 10× QAP와 전환 규칙을 정의합니다.",
+          "NV29 DataCap write-path 폐지, 새 sectors의 content-independent 10× QAP와 전환 규칙을 정의한다.",
         assumptions:
-          "Mainnet NV29 activation 이후 규칙과 exact actor bundle·network version을 고정합니다.",
+          "Mainnet NV29 activation 이후 규칙과 exact actor bundle·network version을 고정한다.",
         evidenceScope:
-          "Solstice protocol transition과 backward-incompatible boundary에 한정합니다.",
+          "Solstice protocol transition과 backward-incompatible boundary에 한정한다.",
         notClaim:
-          "Storage service 품질, payment, retrieval availability 또는 특정 market implementation을 보장하지 않습니다.",
+          "Storage service 품질, payment, retrieval availability 또는 특정 market implementation을 보장하지 않는다.",
         sectionId: "paper-filecoin-nv29",
       },
       {
         title: "Filecoin serving retrievals · official docs",
         href: "https://docs.filecoin.io/basics/how-retrieval-works/serving-retrievals",
         problem:
-          "Stored content의 provider discovery와 delivery protocol을 storage proof와 분리해야 합니다.",
+          "Stored content의 provider discovery와 delivery protocol을 storage proof와 분리해야 한다.",
         contribution:
-          "IPNI query, provider selection, Graphsync/Bitswap/HTTP transfer와 verification/payment 흐름을 설명합니다.",
+          "IPNI query, provider selection, Graphsync/Bitswap/HTTP transfer와 verification/payment 흐름을 설명한다.",
         assumptions:
-          "Provider advertisement, supported protocol, cache/unseal와 payment policy를 실제 요청마다 확인합니다.",
+          "Provider advertisement, supported protocol, cache/unseal와 payment policy를 실제 요청마다 확인한다.",
         evidenceScope:
-          "Public content retrieval의 공식 service flow에 한정합니다.",
+          "Public content retrieval의 공식 service flow에 한정한다.",
         notClaim:
-          "Indexer freshness, online availability, free retrieval 또는 fixed latency를 보장하지 않습니다.",
+          "Indexer freshness, online availability, free retrieval 또는 fixed latency를 보장하지 않는다.",
         sectionId: "paper-filecoin-retrieval",
       },
       {
         title: "Boost v2.5.3 · commit 28c91c3",
         href: "https://github.com/filecoin-project/boost/tree/28c91c3aee65ac900502f9f0fc55b69f911c2980",
         problem:
-          "Boost의 current NV29 compatibility와 legacy protocol 경계를 고정해야 합니다.",
+          "Boost의 current NV29 compatibility와 legacy protocol 경계를 고정해야 한다.",
         contribution:
-          "NV29 DataCap deprecation 대응을 포함한 pinned deal/retrieval source tree를 제공합니다.",
+          "NV29 DataCap deprecation 대응을 포함한 pinned deal/retrieval source tree를 제공한다.",
         assumptions:
-          "Exact commit, database, Lotus compatibility matrix, actor/network version과 deployment config를 고정합니다.",
-        evidenceScope: "Boost v2.5.3 source와 release boundary에 한정합니다.",
+          "Exact commit, database, Lotus compatibility matrix, actor/network version과 deployment config를 고정한다.",
+        evidenceScope: "Boost v2.5.3 source와 release boundary에 한정한다.",
         notClaim:
-          "모든 providers의 표준 topology, Curio product semantics, deal success나 retrieval SLA를 보장하지 않습니다.",
+          "모든 providers의 표준 topology, Curio product semantics, deal success나 retrieval SLA를 보장하지 않는다.",
         sectionId: "paper-boost-source",
       },
     ],
@@ -164297,26 +164297,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/lotus-miner": {
     entryLevel: true,
     entryNote:
-      "Sector·sealing·PoSt를 안다고 가정하지 않고, 32/64 GiB 같은 고정 크기보다 하나의 sector job이 만드는 artifact와 chain milestone부터 설명합니다.",
+      "Sector·sealing·PoSt를 안다고 가정하지 않고, 32/64 GiB 같은 고정 크기를 말하기 전에 sector job 하나가 만드는 artifact와 chain milestone부터 설명한다.",
     coreIdea:
-      "Provider scheduler는 sealing, WindowPoSt, WinningPoSt를 같은 worker pool에서 실행할 수 있어도 서로 다른 profile·randomness·deadline의 jobs로 관리하고, artifact lineage와 chain receipt가 맞을 때만 완료합니다.",
+      "Provider scheduler는 sealing, WindowPoSt, WinningPoSt를 같은 worker pool에서 실행하더라도 서로 다른 profile·randomness·deadline의 jobs로 관리하고, artifact lineage와 chain receipt가 맞을 때만 완료로 친다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "lotus-miner-sector-task-generation",
-        role: "Sector·task kind·upstream artifact·worker lease를 immutable job generation으로 묶습니다.",
+        role: "Sector·task kind·upstream artifact·worker lease를 immutable job generation으로 묶는다.",
       },
       {
         id: "lotus-miner-sealing-chain-milestone-bridge",
-        role: "PC1/PC2/commit artifacts를 precommit·provecommit·active state와 연결합니다.",
+        role: "PC1/PC2/commit artifacts를 precommit·provecommit·active state와 연결한다.",
       },
       {
         id: "lotus-miner-winning-windowpost-duty-router",
-        role: "Winning과 Window jobs를 목적·randomness·sector snapshot·completion으로 분기합니다.",
+        role: "Winning과 Window jobs를 목적·randomness·sector snapshot·completion에 따라 분기한다.",
       },
       {
         id: "lotus-provider-scheduler-release-gate",
-        role: "Task retry·deadline slack·chain inclusion·rollback 뒤 scheduler를 채택합니다.",
+        role: "Task retry·deadline slack·chain inclusion·rollback을 확인한 뒤 scheduler를 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -164324,53 +164324,53 @@ export const ARTICLE_LEARNING: Readonly<
         id: "lotus-miner-sector-task-generation",
         sectionId: "sealing-jobs",
         intuition:
-          "공장 공정표처럼 sector 42의 PC1 결과를 어느 PC2가 소비했는지 revision과 digest로 잇고 worker lease 중복을 막습니다.",
+          "공장 공정표처럼 sector 42의 PC1 결과를 어느 PC2가 소비했는지 revision과 digest로 잇고 worker lease 중복을 막는다.",
         workedExample:
-          "J=H(revision, miner f01000, sector 42, PC2, PC1 digest, proof profile)로 job identity를 만들고 worker B가 lease합니다.",
+          "J=H(revision, miner f01000, sector 42, PC2, PC1 digest, proof profile)로 job identity를 만들고 worker B가 lease한다.",
         boundary:
-          "Hash가 task output correctness나 durable fsync를 대신하지 않으며 scheduler state 수는 protocol 단계 수가 아닙니다.",
+          "Hash가 task output correctness나 durable fsync를 대신하지 않으며 scheduler state 수는 protocol 단계 수가 아니다.",
       },
       {
         id: "lotus-miner-sealing-chain-milestone-bridge",
         sectionId: "sealing-jobs",
         intuition:
-          "계산 artifact가 생긴 것과 chain에서 sector가 active가 된 것은 다른 완료 상태입니다.",
+          "계산 artifact가 생긴 것과 chain에서 sector가 active가 된 것은 다른 완료 상태다.",
         workedExample:
-          "PC1→PC2로 CommD/CommR을 만들고 precommit inclusion·seed 대기·commit proof verification 뒤 sector 42가 proving set에 들어갑니다.",
+          "PC1→PC2로 CommD/CommR을 만들고 precommit inclusion·seed 대기·commit proof verification을 거친 뒤 sector 42가 proving set에 들어간다.",
         boundary:
-          "Classic PC1/PC2/C1/C2와 NI-PoRep, batching rules는 같은 profile로 섞지 않습니다.",
+          "Classic PC1/PC2/C1/C2와 NI-PoRep, batching rules는 같은 profile로 섞지 않는다.",
       },
       {
         id: "lotus-miner-winning-windowpost-duty-router",
         sectionId: "proof-duties",
         intuition:
-          "WinningPoSt는 한 epoch의 block eligibility, WindowPoSt는 deadline sector set의 지속 보관이라는 서로 다른 질문에 답합니다.",
+          "WinningPoSt는 한 epoch의 block eligibility를, WindowPoSt는 deadline sector set의 지속 보관을 묻는다. 답하는 질문이 서로 다르다.",
         workedExample:
-          "Winning job은 epoch E·base tipset·election randomness와 challenged sectors, Window job은 deadline D·partition snapshot·skips/faults를 기록합니다.",
+          "Winning job은 epoch E·base tipset·election randomness와 challenged sectors를, Window job은 deadline D·partition snapshot·skips/faults를 기록한다.",
         boundary:
-          "한 proof의 valid bytes를 다른 type·epoch·deadline에 재사용할 수 없고 generation 완료가 block/message inclusion을 뜻하지 않습니다.",
+          "한 proof의 valid bytes는 다른 type·epoch·deadline에 재사용할 수 없고, generation 완료가 block/message inclusion을 뜻하지도 않는다.",
       },
       {
         id: "lotus-provider-scheduler-release-gate",
         sectionId: "release-gate",
         intuition:
-          "평균 task time보다 deadline 전 verified on-chain completion과 worker/storage 장애에서의 여유가 채택 기준입니다.",
+          "채택 기준은 평균 task time보다 deadline 전 verified on-chain completion과 worker/storage 장애에서의 여유다.",
         workedExample:
-          "120분 예산에서 queue10+read15+prove25+submit5+confidence10+reserve20이면 slack은 35분입니다.",
+          "120분 예산에서 queue10+read15+prove25+submit5+confidence10+reserve20이면 slack은 35분이다.",
         boundary:
-          "예제 120분은 산술용이며 실제 deadline/epoch/profile과 stage overlap은 pinned network·scheduler에서 측정합니다.",
+          "예제의 120분은 산술용이며 실제 deadline/epoch/profile과 stage overlap은 pinned network·scheduler에서 측정한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 job",
         relation:
-          "Sector와 upstream artifact를 task generation으로 고정합니다.",
+          "Sector와 upstream artifact를 task generation으로 고정한다.",
         concepts: ["lotus-miner-sector-task-generation"],
       },
       {
         label: "01 seal",
-        relation: "PoRep phases를 chain activation에 연결합니다.",
+        relation: "PoRep phases를 chain activation에 연결한다.",
         concepts: [
           "rust-fil-proofs-phase-output-envelope",
           "lotus-miner-sealing-chain-milestone-bridge",
@@ -164378,7 +164378,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 duties",
-        relation: "Winning과 Window receipts를 별도 dispatch합니다.",
+        relation: "Winning과 Window receipts를 따로 dispatch한다.",
         concepts: [
           "filecoin-winningpost-election-job-receipt",
           "filecoin-windowpost-deadline-job-receipt",
@@ -164387,7 +164387,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 release",
-        relation: "Deadline·retry·inclusion 뒤 scheduler를 채택합니다.",
+        relation: "Deadline·retry·inclusion을 확인한 뒤 scheduler를 채택한다.",
         concepts: [
           "lotus-provider-scheduler-release-gate",
           "filecoin-post-release-gate",
@@ -164398,7 +164398,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Sector 42의 PC1→PC2 task generation에 넣을 fields를 나열하세요.",
+          "Sector 42의 PC1→PC2 task generation에 넣을 fields를 나열해 보자.",
         answerChecklist: [
           "revision",
           "miner/sector",
@@ -164413,7 +164413,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Job identity 식의 각 입력과 hash만으로 보장되지 않는 것을 설명하세요.",
+          "Job identity 식의 각 입력은 무엇이며, hash만으로 보장되지 않는 것은 무엇일까?",
         answerChecklist: [
           "revision",
           "miner/sector",
@@ -164428,7 +164428,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PC1/PC2 artifact부터 active sector까지 chain milestones를 설명하세요.",
+          "PC1/PC2 artifact부터 active sector까지 chain milestones를 설명해 보자.",
         answerChecklist: [
           "CommD/CommR",
           "precommit inclusion",
@@ -164443,7 +164443,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "WinningPoSt와 WindowPoSt를 목적·time context·sector set·완료 조건으로 비교하세요.",
+          "WinningPoSt와 WindowPoSt를 목적·time context·sector set·완료 조건으로 비교해 보자.",
         answerChecklist: [
           "block eligibility",
           "storage maintenance",
@@ -164456,7 +164456,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "120분 예제의 deadline slack을 계산하세요.",
+        question: "120분 예제의 deadline slack은 얼마일까?",
         answerChecklist: [
           "10+15+25+5+10+20=85",
           "120-85",
@@ -164469,7 +164469,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Proof generation 성공과 provider duty 완료가 다른 이유를 설명하세요.",
+          "Proof generation 성공과 provider duty 완료는 왜 다를까?",
         answerChecklist: [
           "independent verify",
           "submit",
@@ -164486,7 +164486,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "서로 다른 sector의 PC1/PC2 artifacts를 섞는 negative fixture와 거절 지점을 설계하세요.",
+          "서로 다른 sector의 PC1/PC2 artifacts를 섞는 negative fixture와 거절 지점을 설계해 보자.",
         answerChecklist: [
           "same size",
           "different job ID",
@@ -164504,7 +164504,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Worker lease 만료 직후 두 worker가 같은 external effect를 내는 race를 방지하세요.",
+          "Worker lease가 만료된 직후 두 worker가 같은 external effect를 내는 race는 어떻게 막을까?",
         answerChecklist: [
           "generation/lease token",
           "fencing",
@@ -164522,7 +164522,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Winning/Window wrong type·randomness·sector snapshot matrix를 설계하세요.",
+          "Winning/Window wrong type·randomness·sector snapshot matrix를 설계해 보자.",
         answerChecklist: [
           "separate profiles",
           "one-variable mutation",
@@ -164535,7 +164535,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Provider scheduler canary·rollback receipt를 작성하세요.",
+        question: "Provider scheduler canary·rollback receipt를 작성해 보자.",
         answerChecklist: [
           "source/config/parameter pins",
           "artifact parity",
@@ -164553,58 +164553,58 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Lotus sealing pipeline · v1.38.3 commit 29d72bd",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/storage/pipeline/states_sealing.go",
         problem:
-          "Sector sealing artifacts와 precommit/provecommit chain messages를 recoverable state transitions로 연결해야 합니다.",
+          "Sector sealing artifacts와 precommit/provecommit chain messages를 recoverable state transitions로 연결해야 한다.",
         contribution:
-          "PC1/PC2, precommit wait, seed/commit와 retry-related handlers의 pinned Lotus implementation을 제공합니다.",
+          "PC1/PC2, precommit wait, seed/commit와 retry-related handlers의 pinned Lotus implementation을 제공한다.",
         assumptions:
-          "Lotus v1.38.3, matching actors/proof APIs, network policy와 storage backend를 고정합니다.",
+          "Lotus v1.38.3, matching actors/proof APIs, network policy와 storage backend를 고정한다.",
         evidenceScope:
-          "Pinned lotus-miner sealing state-machine source behavior에 한정합니다.",
+          "Pinned lotus-miner sealing state-machine source behavior에 한정한다.",
         notClaim:
-          "Curio task schema, NI-PoRep 전체, fixed sealing time 또는 sector activation 성공을 보장하지 않습니다.",
+          "Curio task schema, NI-PoRep 전체, fixed sealing time 또는 sector activation 성공을 보장하지 않는다.",
         sectionId: "paper-lotus-sealing",
       },
       {
         title: "Lotus WindowPoSt runner · v1.38.3 commit 29d72bd",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/storage/wdpost/wdpost_run.go",
         problem:
-          "Deadline snapshot·randomness·partitions·proof generation을 chain submission에 연결해야 합니다.",
+          "Deadline snapshot·randomness·partitions·proof generation을 chain submission에 연결해야 한다.",
         contribution:
-          "WindowPoSt sector checks, generation, independent verification, batching과 message submission·receipt wait를 구현합니다.",
+          "WindowPoSt sector checks, generation, independent verification, batching과 message submission·receipt wait를 구현한다.",
         assumptions:
-          "Exact network version, deadline state, proof type, miner identity, wallet/mpool과 storage availability를 고정합니다.",
-        evidenceScope: "Pinned WindowPoSt runner implementation에 한정합니다.",
+          "Exact network version, deadline state, proof type, miner identity, wallet/mpool과 storage availability를 고정한다.",
+        evidenceScope: "Pinned WindowPoSt runner implementation에 한정한다.",
         notClaim:
-          "WinningPoSt, all reorg recovery, fixed deadline success나 future Lotus architecture를 보장하지 않습니다.",
+          "WinningPoSt, all reorg recovery, fixed deadline success나 future Lotus architecture를 보장하지 않는다.",
         sectionId: "paper-lotus-windowpost",
       },
       {
         title: "Lotus WinningPoSt prover · v1.38.3 commit 29d72bd",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/storage/winning_prover.go",
         problem:
-          "Election randomness에서 challenged sectors와 Winning proof를 계산해야 합니다.",
+          "Election randomness에서 challenged sectors와 Winning proof를 계산해야 한다.",
         contribution:
-          "Winning sector challenge와 GenerateWinningPoSt 호출의 pinned adapter를 제공합니다.",
+          "Winning sector challenge와 GenerateWinningPoSt 호출의 pinned adapter를 제공한다.",
         assumptions:
-          "Winning profile, miner, eligible sector set, chain base/randomness와 proof backend를 고정합니다.",
+          "Winning profile, miner, eligible sector set, chain base/randomness와 proof backend를 고정한다.",
         evidenceScope:
-          "Pinned WinningPoSt prover adapter behavior에 한정합니다.",
+          "Pinned WinningPoSt prover adapter behavior에 한정한다.",
         notClaim:
-          "Election 승리, block assembly·propagation, Window maintenance 또는 fixed proof latency를 보장하지 않습니다.",
+          "Election 승리, block assembly·propagation, Window maintenance 또는 fixed proof latency를 보장하지 않는다.",
         sectionId: "paper-lotus-winningpost",
       },
       {
         title: "Curio sealing design · official docs",
         href: "https://docs.curiostorage.org/design/sealing",
         problem:
-          "여러 provider nodes가 sealing stages를 durable task system으로 분산해야 합니다.",
+          "여러 provider nodes가 sealing stages를 durable task system으로 분산해야 한다.",
         contribution:
-          "HarmonyTasks와 database-backed sealing pipeline의 current Curio design을 설명합니다.",
+          "HarmonyTasks와 database-backed sealing pipeline의 current Curio design을 설명한다.",
         assumptions:
-          "2026-11-01에 확인한 문서와 실제 Curio commit/schema·deployment topology를 함께 고정합니다.",
-        evidenceScope: "Curio sealing task orchestration design에 한정합니다.",
+          "2026-11-01에 확인한 문서와 실제 Curio commit/schema·deployment topology를 함께 고정한다.",
+        evidenceScope: "Curio sealing task orchestration design에 한정한다.",
         notClaim:
-          "Legacy lotus-miner state와 schema 호환, HA 보장 또는 fixed throughput을 뜻하지 않습니다.",
+          "Legacy lotus-miner state와 schema 호환, HA 보장 또는 fixed throughput을 뜻하지 않는다.",
         sectionId: "paper-curio-sealing",
       },
     ],
@@ -168377,26 +168377,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/ipfs-filecoin-storage": {
     entryLevel: true,
     entryNote:
-      "CID·CAR·deal을 안다고 가정하지 않고 같은 파일에 왜 여러 identifiers와 receipts가 생기는지부터 시작합니다.",
+      "CID·CAR·deal을 안다고 가정하지 않고, 같은 파일에 왜 여러 identifiers와 receipts가 생기는지부터 시작한다.",
     coreIdea:
-      "IPFS–Filecoin integration은 content identity와 retrieval, CAR·Piece mapping, deal·storage proof를 연결하되 각 증거가 보장하는 범위를 서로 구분합니다.",
+      "IPFS–Filecoin integration은 content identity와 retrieval, CAR·Piece mapping, deal·storage proof를 연결하되 각 증거가 보장하는 범위는 서로 구분한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "ipfs-filecoin-identity-map-artifact",
-        role: "Root/block CIDs와 CAR·Piece/deal references를 연결합니다.",
+        role: "Root/block CIDs와 CAR·Piece/deal references를 연결한다.",
       },
       {
         id: "ipfs-filecoin-retrieval-policy-router",
-        role: "Provider candidates와 verified retrieval paths를 구분합니다.",
+        role: "Provider candidates와 verified retrieval paths를 구분한다.",
       },
       {
         id: "ipfs-filecoin-retention-receipt",
-        role: "Pin·replica·deal·storage proof evidence를 연결합니다.",
+        role: "Pin·replica·deal·storage proof evidence를 연결한다.",
       },
       {
         id: "ipfs-filecoin-evidence-boundary",
-        role: "Storage evidence와 현재 verified retrieval이 서로를 대신하지 못하는 경계를 설명합니다.",
+        role: "Storage evidence와 현재 verified retrieval이 서로를 대신하지 못하는 경계를 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -168404,62 +168404,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "ipfs-filecoin-identity-map-artifact",
         sectionId: "identity-map",
         intuition:
-          "한 물건의 내용 지문, 포장 상자 지문과 계약 번호를 서로 다른 칸에 적은 송장입니다.",
+          "한 물건의 내용 지문, 포장 상자 지문과 계약 번호를 서로 다른 칸에 적은 송장이다.",
         workedExample:
-          "10 MiB file의 root/block CIDs, CAR digest, PieceCID, deal references와 importer revision을 묶습니다.",
+          "10 MiB file의 root/block CIDs, CAR digest, PieceCID, deal references와 importer revision을 묶는다.",
         boundary:
-          "Root CID와 PieceCID·deal ID가 같은 identifier나 같은 보장은 아닙니다.",
+          "Root CID와 PieceCID·deal ID가 같은 identifier나 같은 보장은 아니다.",
       },
       {
         id: "ipfs-filecoin-retrieval-policy-router",
         sectionId: "retrieve-path",
         intuition:
-          "Local cache·IPFS peer·gateway·Filecoin 후보 중 순서와 timeout으로 경로를 고르는 안내원입니다.",
+          "Local cache·IPFS peer·gateway·Filecoin 후보 중에서 순서와 timeout으로 경로를 고르는 안내원이다.",
         workedExample:
-          "Provider record 뒤 Bitswap bytes를 받고 requested block CID를 다시 계산해 route receipt를 승인합니다.",
+          "Provider record 뒤 Bitswap bytes를 받고 requested block CID를 다시 계산해 route receipt를 승인한다.",
         boundary:
-          "Provider advertisement나 HTTP 200을 possession·integrity·latency evidence로 쓰지 않습니다.",
+          "Provider advertisement나 HTTP 200을 possession·integrity·latency evidence로 쓰지 않는다.",
       },
       {
         id: "ipfs-filecoin-retention-receipt",
         sectionId: "retention",
         intuition:
-          "지금 어디에 보존되며 어떤 proof가 최신인지 적되 내려받기 성공과는 분리한 장부입니다.",
+          "지금 어디에 보존되며 어떤 proof가 최신인지 적되 내려받기 성공과는 분리한 장부다.",
         workedExample:
-          "Local pin/GC, replicas, deal activation/expiration과 latest WindowPoSt status를 mapping에 연결합니다.",
+          "Local pin/GC, replicas, deal activation/expiration과 latest WindowPoSt status를 mapping에 연결한다.",
         boundary:
-          "Pin은 local retention이고 deal/proof는 current retrieval SLA나 영구성 보장이 아닙니다.",
+          "Pin은 local retention이고, deal/proof는 current retrieval SLA나 영구성 보장이 아니다.",
       },
       {
         id: "ipfs-filecoin-evidence-boundary",
         sectionId: "evidence-boundary",
         intuition:
-          "창고 보관 증명서와 지금 배송받은 물건의 검수표는 연결되지만 서로를 대신하지 못합니다.",
+          "창고 보관 증명서와 지금 배송받은 물건의 검수표는 연결되지만 서로를 대신하지 못한다.",
         workedExample:
-          "Deal과 proof는 있지만 retrieval이 실패한 경우, cache hit는 있지만 장기 deal이 없는 경우를 나란히 비교합니다.",
+          "Deal과 proof는 있지만 retrieval이 실패한 경우, cache hit는 있지만 장기 deal이 없는 경우를 나란히 비교한다.",
         boundary:
-          "Storage proof로 현재 retrieval을, 한 번의 retrieval 성공으로 장기 보관을 자동 추론하지 않습니다.",
+          "Storage proof로 현재 retrieval을, 한 번의 retrieval 성공으로 장기 보관을 자동 추론하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 · ID 변환",
-        relation: "Content와 storage identifiers를 연결합니다.",
+        relation: "Content와 storage identifiers를 연결한다.",
         concepts: ["ipfs-filecoin-identity-map-artifact"],
       },
       {
         label: "01 · 탐색과 수신",
-        relation: "후보에서 verified bytes receipt를 만듭니다.",
+        relation: "후보에서 verified bytes receipt를 만든다.",
         concepts: ["ipfs-filecoin-retrieval-policy-router"],
       },
       {
         label: "02 · 보관 증거",
-        relation: "Pin·deal·proof evidence를 연결합니다.",
+        relation: "Pin·deal·proof evidence를 연결한다.",
         concepts: ["ipfs-filecoin-retention-receipt"],
       },
       {
         label: "03 · 증거 경계",
-        relation: "Storage evidence와 현재 retrieval을 따로 판정합니다.",
+        relation: "Storage evidence와 현재 retrieval을 따로 판정한다.",
         concepts: ["ipfs-filecoin-evidence-boundary"],
       },
     ],
@@ -168467,7 +168467,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Root CID·block CID·CAR digest·PieceCID·deal ID를 구분하세요.",
+          "Root CID·block CID·CAR digest·PieceCID·deal ID는 각각 무엇을 가리키는가?",
         answerChecklist: [
           "DAG root",
           "block identity",
@@ -168481,7 +168481,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Importer·chunker·padding profile을 identity map에 넣어야 하는 이유를 설명하세요.",
+          "Importer·chunker·padding profile을 identity map에 넣어야 하는 이유는 무엇인가?",
         answerChecklist: [
           "transformation",
           "different DAG/CAR",
@@ -168494,7 +168494,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Provider routing result와 verified block receipt를 구분하세요.",
+          "Provider routing result와 verified block receipt는 어떻게 다른가?",
         answerChecklist: [
           "candidate",
           "dial/transfer",
@@ -168507,7 +168507,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Retrieval latency의 routing·dial·first-byte·transfer·verify 단계를 설명하세요.",
+          "Retrieval latency의 routing·dial·first-byte·transfer·verify 단계는 각각 무엇인가?",
         answerChecklist: [
           "five stages",
           "same request",
@@ -168520,7 +168520,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Kubo pin과 Filecoin deal·PoRep·PoSt가 각각 보장하지 않는 것을 설명하세요.",
+          "Kubo pin과 Filecoin deal·PoRep·PoSt가 각각 보장하지 않는 것은 무엇인가?",
         answerChecklist: [
           "local GC retention",
           "deal lifecycle",
@@ -168533,7 +168533,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Filecoin storage proof만으로 현재 retrieval 성공을 결론내릴 수 없는 이유를 설명하세요.",
+          "Filecoin storage proof만으로 현재 retrieval 성공을 결론내릴 수 없는 이유는 무엇인가?",
         answerChecklist: [
           "different observation",
           "provider path",
@@ -168547,7 +168547,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 file bytes에 chunker만 바꾼 stale Piece mapping 재사용을 탐지하세요.",
+          "같은 file bytes에 chunker만 바꿨을 때, stale Piece mapping 재사용을 어떻게 탐지할까?",
         answerChecklist: [
           "profile change",
           "root/block set",
@@ -168560,7 +168560,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Gateway HTTP 200이지만 bytes CID가 다른 retrieval 반례를 처리하세요.",
+          "Gateway는 HTTP 200인데 bytes CID가 다른 retrieval 반례는 어떻게 처리할까?",
         answerChecklist: [
           "status not integrity",
           "hash bytes",
@@ -168573,7 +168573,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "독립 replica availability 식이 correlated outage에서 틀리는 이유를 설명하세요.",
+          "독립 replica availability 식이 correlated outage에서 틀리는 이유는 무엇인가?",
         answerChecklist: [
           "independence assumption",
           "shared failure domain",
@@ -168586,7 +168586,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Storage proof는 있지만 retrieval이 실패하는 상태와 그 반대 상태를 각각 구성하세요.",
+          "Storage proof는 있지만 retrieval이 실패하는 상태와 그 반대 상태는 각각 어떻게 구성할 수 있을까?",
         answerChecklist: [
           "deal/proof present",
           "provider unavailable",
@@ -168603,59 +168603,59 @@ export const ARTICLE_LEARNING: Readonly<
         title: "IPFS Bitswap protocol · 3000be6",
         href: "https://github.com/ipfs/specs/blob/3000be69497e47c399cdb719440d0809f085388b/src/bitswap-protocol.md",
         problem:
-          "Content-addressed blocks를 peer 사이에서 발견·요청·전송해야 합니다.",
+          "Content-addressed blocks를 peer 사이에서 발견·요청·전송해야 한다.",
         contribution:
-          "Wantlist, block/presence messages와 peer exchange roles를 정의합니다.",
+          "Wantlist, block/presence messages와 peer exchange roles를 정의한다.",
         assumptions:
-          "Pinned protocol revision, libp2p transport와 CID verification을 사용합니다.",
+          "Pinned protocol revision, libp2p transport와 CID verification을 사용한다.",
         evidenceScope:
-          "Bitswap block-exchange specification snapshot에 한정합니다.",
+          "Bitswap block-exchange specification snapshot에 한정한다.",
         notClaim:
-          "Provider/HAVE가 possession·latency·durability·deal을 보장하지 않습니다.",
+          "Provider/HAVE가 possession·latency·durability·deal을 보장하지 않는다.",
         sectionId: "paper-ipfs-bitswap",
       },
       {
         title: "IPFS Delegated Routing V1 · 3000be6",
         href: "https://github.com/ipfs/specs/blob/3000be69497e47c399cdb719440d0809f085388b/src/routing/http-routing-v1.md",
         problem:
-          "Content·peer routing records를 interoperable HTTP API로 질의해야 합니다.",
+          "Content·peer routing records를 interoperable HTTP API로 질의해야 한다.",
         contribution:
-          "Provider lookup request/response와 record transport schema를 정의합니다.",
+          "Provider lookup request/response와 record transport schema를 정의한다.",
         assumptions:
-          "Exact endpoint profile, TTL/signature policy와 transfer verifier를 사용합니다.",
+          "Exact endpoint profile, TTL/signature policy와 transfer verifier를 사용한다.",
         evidenceScope:
-          "HTTP routing candidate-discovery semantics에 한정합니다.",
+          "HTTP routing candidate-discovery semantics에 한정한다.",
         notClaim:
-          "Provider response가 possession·transfer·integrity·retention을 보장하지 않습니다.",
+          "Provider response가 possession·transfer·integrity·retention을 보장하지 않는다.",
         sectionId: "paper-ipfs-routing",
       },
       {
         title: "Kubo v0.43.1 · commit acc53c0",
         href: "https://github.com/ipfs/kubo/tree/acc53c093810a8fe9a4bc2f023f0b1e0c1d629b5",
         problem:
-          "Blockstore·pin/GC·routing·exchange·gateway를 운영 node로 결합해야 합니다.",
+          "Blockstore·pin/GC·routing·exchange·gateway를 운영 node로 결합해야 한다.",
         contribution:
-          "Stable Kubo implementation과 repository/configuration boundaries를 제공합니다.",
+          "Stable Kubo implementation과 repository/configuration boundaries를 제공한다.",
         assumptions:
-          "v0.43.1 binary, repo schema, datastore, pin·routing config를 기록합니다.",
-        evidenceScope: "Pinned stable Kubo source snapshot에 한정합니다.",
+          "v0.43.1 binary, repo schema, datastore, pin·routing config를 기록한다.",
+        evidenceScope: "Pinned stable Kubo source snapshot에 한정한다.",
         notClaim:
-          "Local pin이 remote replication·deal·gateway uptime·영구 보존을 뜻하지 않습니다.",
+          "Local pin이 remote replication·deal·gateway uptime·영구 보존을 뜻하지 않는다.",
         sectionId: "paper-ipfs-kubo",
       },
       {
         title: "Storacha–Filecoin pipeline · 3b67918",
         href: "https://github.com/storacha/specs/blob/3b6791869635735ddb1a54aed7450ad6ef687c06/w3-filecoin.md",
         problem:
-          "Content artifacts를 Filecoin pieces·deal workflow와 status에 연결해야 합니다.",
+          "Content artifacts를 Filecoin pieces·deal workflow와 status에 연결해야 한다.",
         contribution:
-          "Offer·aggregate·dealer·tracker roles의 integration boundary를 제공합니다.",
+          "Offer·aggregate·dealer·tracker roles의 integration boundary를 제공한다.",
         assumptions:
-          "Spec maturity, piece encoding과 deployed service/network versions을 확인합니다.",
+          "Spec maturity, piece encoding과 deployed service/network versions을 확인한다.",
         evidenceScope:
-          "Pinned Storacha Filecoin integration design에 한정합니다.",
+          "Pinned Storacha Filecoin integration design에 한정한다.",
         notClaim:
-          "Offer·deal status가 retrieval·permanence·all proof semantics를 대신하지 않습니다.",
+          "Offer·deal status가 retrieval·permanence·all proof semantics를 대신하지 않는다.",
         sectionId: "paper-ipfs-filecoin",
       },
     ],

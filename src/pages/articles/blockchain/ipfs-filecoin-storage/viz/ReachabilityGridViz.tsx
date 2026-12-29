@@ -12,10 +12,10 @@ const CELLS = Array.from({ length: N * N }, (_, index) => index);
 type Mode = "p1" | "p2" | "result" | "shared";
 
 const SCENES = [
-  { label: "경로 1이 실패하는 칸", summary: "1 − 0.9 = 0.1 → 10칸", mode: "p1" as Mode, note: "100칸 전체를 관찰 window라고 봅니다. 경로 1이 실패하는 10%는 맨 아래 한 줄 10칸입니다." },
-  { label: "경로 2도 실패하는 칸", summary: "0.1 × 0.1 = 0.01 → 1칸", mode: "p2" as Mode, note: "실패가 서로 독립이면 경로 2의 실패 10%는 경로 1과 상관없이 맨 오른쪽 한 열로 놓입니다. 둘이 함께 실패하는 칸은 줄과 열이 만나는 1칸뿐입니다." },
-  { label: "최소 한 경로가 응답", summary: "1 − 0.01 = 0.99 → 99칸", mode: "result" as Mode, note: "둘 다 실패한 1칸을 빼면 99칸에서는 최소 한 경로가 verified bytes를 줍니다. 이것이 독립 가정 아래의 모델 확률 99%입니다." },
-  { label: "같은 원인을 공유하면", summary: "(가정) 극단 예 → 90칸", mode: "shared" as Mode, note: "(가정) 두 경로가 같은 gateway·IDC에 묶여 늘 함께 실패하는 극단이라면 경로 2의 실패 10칸이 경로 1의 실패 10칸에 그대로 겹칩니다. 그러면 응답 확률은 0.9에 그칩니다. 공통 원인이 있으면 99%는 과대평가입니다." },
+  { label: "경로 1이 실패하는 칸", summary: "1 − 0.9 = 0.1 → 10칸", mode: "p1" as Mode, note: "100칸 전체를 관찰 window라고 보자. 경로 1이 실패하는 10%는 맨 아래 한 줄 10칸이다." },
+  { label: "경로 2도 실패하는 칸", summary: "0.1 × 0.1 = 0.01 → 1칸", mode: "p2" as Mode, note: "실패가 서로 독립이면 경로 2의 실패 10%는 경로 1과 상관없이 맨 오른쪽 한 열에 놓인다. 둘이 함께 실패하는 칸은 줄과 열이 만나는 1칸뿐이다." },
+  { label: "최소 한 경로가 응답", summary: "1 − 0.01 = 0.99 → 99칸", mode: "result" as Mode, note: "둘 다 실패한 1칸을 빼면 99칸에서는 최소 한 경로가 verified bytes를 준다. 이것이 독립 가정 아래의 모델 확률 99%다." },
+  { label: "같은 원인을 공유하면", summary: "(가정) 극단 예 → 90칸", mode: "shared" as Mode, note: "(가정) 두 경로가 같은 gateway·IDC에 묶여 늘 함께 실패하는 극단이라면 경로 2의 실패 10칸이 경로 1의 실패 10칸에 그대로 겹친다. 그러면 응답 확률은 0.9에 그친다. 공통 원인이 있으면 99%는 과대평가다." },
 ] as const;
 
 const FILL = {
@@ -44,8 +44,8 @@ export default function ReachabilityGridViz() {
   return (
     <SceneShell
       eyebrow="0.9 두 개가 0.99가 되는 이유"
-      title="두 경로가 함께 실패하는 칸만 남깁니다"
-      description="한 칸이 관찰 window의 1%입니다. 아래 줄은 경로 1의 실패, 오른쪽 열은 경로 2의 실패입니다. 0.9는 본문 예제 값입니다."
+      title="두 경로가 함께 실패하는 칸만 남긴다"
+      description="한 칸이 관찰 window의 1%다. 아래 줄은 경로 1의 실패, 오른쪽 열은 경로 2의 실패를 뜻하며 0.9는 본문 예제 값이다."
       ariaLabel="10 곱하기 10 칸에서 두 경로의 실패가 겹치는 칸으로 최소 한 경로 응답 확률을 구하는 장면"
       scenes={SCENES}
       render={(active) => {
