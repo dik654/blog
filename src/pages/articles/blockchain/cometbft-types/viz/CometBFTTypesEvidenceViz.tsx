@@ -20,7 +20,7 @@ const NOTES = [
   "높이 41의 역사적 ValidatorSet은 A 40, B 35, C 25다. 이 snapshot의 공개키와 power가 뒤이은 서명 검증과 문턱 계산의 기준이 된다.",
   "제안자가 transaction과 evidence를 담아 B41을 만든다. Header는 현재 DataHash와 직전 높이의 LastCommitHash·AppHash를 함께 묶는다.",
   "Header.Hash()가 정해진 필드 순서대로 Merkle commitment HB41을 만들면, Vote는 block 전체 bytes 대신 이 BlockID를 가리킨다.",
-  "서명 입력은 demo-1·height 41·round 0·PRECOMMIT·HB41을 canonical form으로 고정하며, validator 주소와 index는 이 canonical vote에 들어가지 않는다.",
+  "서명 입력은 demo-1·height 41·round 0·PRECOMMIT·HB41과 투표 시각을 canonical form으로 고정하며, validator 주소와 index는 이 canonical vote에 들어가지 않는다.",
   "A의 공개키로 signature를 검증한 뒤 같은 BlockID 묶음에 power 40을 한 번만 더한다. 아직 2/3를 넘지 못했다.",
   "B의 유효한 precommit을 더하면 HB41에 모인 power는 75가 된다. C가 absent여도 75는 전체 100의 2/3보다 크다.",
   "VerifyCommit은 좌표·BlockID·historical set을 확인하고, absent는 건너뛰며 commit flag의 power만 센다. 75/100이므로 B41의 Commit certificate가 성립한다.",

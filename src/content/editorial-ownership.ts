@@ -14103,7 +14103,7 @@ export const EDITORIAL_BOUNDARIES = {
     title: "CometBFT v0.40.0 State·BlockStore 글이 소유하는 범위",
     owns: [
       "BlockStore·State/validator/params·Finalize response·application durable receipt의 구분",
-      "State sync trust bootstrap, evidence-aware retention과 height/AppHash crash replay",
+      "State sync trust bootstrap과 height/AppHash crash replay",
     ],
     reuses: [
       {
@@ -16598,7 +16598,7 @@ export const EDITORIAL_BOUNDARIES = {
   berachain: {
     title: "Berachain PoL incentive·consensus boundary 글이 소유하는 범위",
     owns: [
-      "BERA/BGT/HONEY 기능과 PoL boost·allocation·vault reward lifecycle",
+      "BERA stake·WBERA emission·Reward Vault 분배와 BGT deprecation 호환 경로",
       "BeaconKit consensus evidence와 reward receipt 분리·release gate",
     ],
     reuses: [
@@ -16614,15 +16614,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "PoL·BGT·Reward Vault current facts는 2026-08-14 공식 docs, BeaconKit 구현은 commit 59c0fd16에 귀속한다.",
+        rule: "PoL·BGT·Reward Vault 사실은 공식 docs commit ec5709d5, BeaconKit 구현은 v1.4.1(commit 0a91d178)에 귀속한다.",
       },
       {
         kind: "project-measurement",
-        rule: "같은 height·contract generation에서 BERA stake·BGT boost/allocation·vault accounting·block commit receipts를 분리 대조한다.",
+        rule: "같은 height·contract generation에서 BERA stake·WBERA allocation·vault accounting·block commit receipts를 분리 대조한다.",
       },
       {
         kind: "project-claim",
-        rule: "BGT incentive·vault TVL을 consensus finality·security 비례 증가·고정 APR/parameter로 확대하지 않는다.",
+        rule: "WBERA incentive·vault TVL을 consensus finality·security 비례 증가·고정 APR/parameter로 확대하지 않는다.",
       },
     ],
   },

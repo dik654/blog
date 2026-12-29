@@ -29,7 +29,7 @@ const NOTES = [
 
 const STATES = [
   { durable: "v40 · A 100 · B 20 · seq 7", check: "committed v40 기준", finalize: "없음", child: "없음", receipt: "조회 기준 값" },
-  { durable: "v40 · A 100 · B 20 · seq 7", check: "변화 없음", finalize: "없음", child: "tx bytes · send 10 · fee 1", receipt: "서명된 요청" },
+  { durable: "v40 · A 100 · B 20 · seq 7", check: "변화 없음", finalize: "없음", child: "없음", receipt: "서명된 tx bytes · send 10 · fee 1" },
   { durable: "v40 · 변화 없음", check: "fee 1 · seq 8", finalize: "없음", child: "MsgSend 실행 안 함", receipt: "CheckTx OK · node-local" },
   { durable: "v40 · 변화 없음", check: "기존 local state", finalize: "A 99 · fee 1 · seq 8", child: "ante branch merge", receipt: "아직 거래 실행 중" },
   { durable: "v40 · 변화 없음", check: "기존 local state", finalize: "ante state 유지", child: "A 89 · B 30 계산", receipt: "MsgSend 검사 통과" },

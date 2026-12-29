@@ -18,7 +18,7 @@ export default function VoteCommit({
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
           A가 서명하는 대상은 단순한 “찬성”이 아니라 <code>demo-1 · height 41 · round 0 · PRECOMMIT · HB41</code>이라는
-          좌표를 canonical bytes로 만든 것이다. B도 같은 좌표와 BlockID에 서명해야 두 power를 한 묶음으로 더할 수 있다.
+          좌표에 투표 시각(Timestamp)을 더해 canonical bytes로 만든 것이다. B도 같은 좌표와 BlockID에 서명해야 두 power를 한 묶음으로 더할 수 있다.
         </p>
       </div>
       <div className="not-prose my-4 flex flex-wrap gap-3">

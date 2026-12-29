@@ -120,10 +120,10 @@ export default function ModernEvmosArticle() {
             <p>
               이 경로는 블록 높이에 맞는 fork 규칙으로 보낸 사람(sender)을 서명에서 되찾는다. 이어서 다시 보내기 방지(replay
               protection), 잔액, 송금 가능 여부, 기본 gas를 검사하는데, Alice가 비용을 낼 수 있는지는
-              <code>value + gasLimit × effectiveGasPrice</code>로 판단한다.
+              <code>value + gasLimit × gasFeeCap</code>(서명에 적은 max fee)으로 판단한다. T7이라면 10 + 30,000 × 30 = 900,010이 필요하다.
             </p>
             <p>
-              그다음 최대 gas 비용을 수수료를 모으는 계정(fee collector)으로 옮기고, <code>IncrementNonce</code>가 거래의 nonce
+              그다음 gas limit 전체에 유효 가격을 곱한 비용을 수수료를 모으는 계정(fee collector)으로 옮기고, <code>IncrementNonce</code>가 거래의 nonce
               7과 계정 순번 7이 같은지 확인한다. 같으면 순번을 8로 올린다. 그러니 “EVM이 성공해야 nonce를 쓴다”는 말은 틀렸고,
               유효한 거래가 ante를 통과해 실행을 시도하면 nonce가 소비된다고 해야 정확하다.
             </p>

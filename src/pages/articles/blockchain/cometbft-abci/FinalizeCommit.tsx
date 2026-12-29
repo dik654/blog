@@ -86,7 +86,7 @@ export default function FinalizeCommit({
           </div>
           {[
             ["h41", "없음", "h40", "FinalizeBlock부터 이후 단계를 다시 실행한다."],
-            ["h41", "h41", "h40", "FinalizeBlock을 다시 실행해 저장된 response와 대조한 뒤 Commit한다."],
+            ["h41", "h41", "h40", "FinalizeBlock을 다시 실행해 response를 새로 저장한 뒤 Commit한다."],
             ["h41", "h41", "h41", "저장 순서가 맞으므로 다음 height로 진행한다."],
           ].map((row) => (
             <div key={row.join("-")} className="grid grid-cols-[9rem_9rem_9rem_minmax(0,1fr)] border-t border-border text-xs leading-5">

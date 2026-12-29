@@ -27,7 +27,7 @@ export default function Overview() {
           proposer priority는 node가 다음 동작을 고르려고 갱신하는 실행 상태다. 같은 Go package에 있어도 역할과 권위가 다르다.
         </p>
         <p>
-          서명할 때도 Vote 구조체를 통째로 쓰지 않는다. ChainID·height·round·type·BlockID를 canonical form으로 만든 뒤 그 bytes에
+          서명할 때도 Vote 구조체를 통째로 쓰지 않는다. ChainID·height·round·type·BlockID와 투표 시각(Timestamp)을 canonical form으로 만든 뒤 그 bytes에
           서명하는데, Protobuf 필드가 존재하는지와 특정 맥락에 묶인 유효한 서명인지는 서로 다른 검증 단계에서 따진다.
         </p>
         <h3>이 글의 release 기준</h3>

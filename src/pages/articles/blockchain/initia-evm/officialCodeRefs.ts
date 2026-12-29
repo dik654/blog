@@ -226,9 +226,9 @@ func (k *msgServerImpl) handleSequenceIncremented(
 }`,
     annotations: [
       { lines: [1, 2], color: "sky", note: "Cosmos Ante와 EVM CREATE는 sequence를 올리는 자리가 다르다." },
-      { lines: [12, 18], color: "amber", note: "CREATE는 Ante의 증가를 되돌려 EVM 자체의 nonce 증가와 겹치지 않게 한다." },
-      { lines: [19, 25], color: "emerald", note: "CALL이 Ante를 거치지 않은 내부 경로라면 message server가 직접 한 번 올린다." },
-      { lines: [27, 28], color: "rose", note: "같은 context의 두 번째 메시지가 flag를 다시 쓰지 못하게 한다." },
+      { lines: [12, 17], color: "amber", note: "CREATE는 Ante의 증가를 되돌려 EVM 자체의 nonce 증가와 겹치지 않게 한다." },
+      { lines: [18, 24], color: "emerald", note: "flag가 false인 CALL, 곧 같은 거래에서 앞선 메시지가 Ante의 증가분을 이미 쓴 뒤라면 message server가 한 번 올린다." },
+      { lines: [26, 27], color: "rose", note: "같은 context의 두 번째 메시지가 flag를 다시 쓰지 못하게 한다." },
     ],
   },
   "evm-call": {

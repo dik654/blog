@@ -226,7 +226,7 @@ const RECEIPTS = [
   ["BroadcastTxSync code=0", "CheckTx 경로가 오류 없이 응답", "FinalizeBlock 실행·영구 저장된 상태"],
   ["EVM return success", "호출 단계와 StateDB snapshot이 성공", "대기 목록의 Cosmos 메시지와 바깥 거래 commit"],
   ["Submessage commit", "MsgSend 임시 사본이 parent 거래에 합쳐짐", "CometBFT 블록 commit"],
-  ["Committed receipt", "Sequence 8과 잔액 90/10이 같은 블록 상태에 반영", "이후의 재구성(reorg)·외부 시스템에 미치는 효과"],
+  ["Committed receipt", "Sequence 8과 잔액 90/10이 같은 블록 상태에 반영", "외부 시스템에 미치는 효과"],
 ] as const;
 
 export function MiniEvmReceiptBoundaryViz() {

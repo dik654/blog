@@ -160,13 +160,10 @@ export const cosmosArticles: Article[] = [
     title: "CometBFT state: State · BlockStore · state sync · replay",
     subcategory: "cosmos-core",
     sections: [
-      { id: "overview", title: "한 node의 durable receipt 네 종류를 구분한다" },
-      {
-        id: "state-struct",
-        title: "State snapshot: 다음 height의 검증 입력",
-      },
-      { id: "blockstore", title: "BlockStore 원본과 evidence-aware retention" },
-      { id: "evidence", title: "State sync trust와 crash replay 경계" },
+      { id: "overview", title: "높이 42의 잔액 변경을 한 번만 반영하는 재시작" },
+      { id: "durable-stores", title: "저장 순서가 만드는 복구 가능한 한 칸 차이" },
+      { id: "replay", title: "높이 조합마다 누가 replay를 맡을까?" },
+      { id: "state-sync", title: "새 node의 state sync, 로컬 crash replay와 다른 문제" },
     ],
     component: () => import("@/pages/articles/blockchain/cometbft-state"),
   },

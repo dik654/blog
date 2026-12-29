@@ -27,8 +27,8 @@ const SCENES = [
   {
     label: "같으면 ID 재사용",
     summary: "optimistic hit → FCU 생략",
-    lit: ["check", "reuse", "get"] as readonly Step[],
-    note: "높이가 101이면 미리 받아 둔 payload ID를 그대로 쓴다. 이 경로에서 얼마나 기다리는지는 글이 따로 말하지 않으므로 시간 막대에 넣지 않았다.",
+    lit: ["check", "reuse", "delay", "get"] as readonly Step[],
+    note: "높이가 101이면 미리 받아 둔 payload ID를 그대로 쓴다. 이 경로도 build를 시작한 때부터 잰 build delay가 아직 남았으면 마저 기다리며, 이미 지났으면 바로 getPayloadV3를 부른다.",
   },
   {
     label: "다르면 새 build",
@@ -106,15 +106,16 @@ export default function PrepareBuildViz() {
               <div className="grid min-w-0 content-start gap-2">
                 <p className="text-[11px] font-semibold text-muted-foreground sm:text-xs">아니오 · 새 build</p>
                 <Box on={lit.has("fcu")} title="forkchoiceUpdatedV3" body="H100 + payload attributes → id101" />
-                <Box on={lit.has("delay")} title="build delay" body="설정된 시간만큼 대기" />
               </div>
               <div className="hidden min-w-0 content-start gap-2 sm:grid">
                 <p className="text-xs font-semibold text-muted-foreground">두 경로가 만나는 곳</p>
+                <Box on={lit.has("delay")} title="build delay" body="build 시작부터 설정 시간까지" />
                 <Box on={lit.has("get")} title="getPayloadV3(id101)" body="P101 envelope · blob commitments 수신" />
                 <Box on={lit.has("encode")} title="unsigned tx 1개 → C101" body="P101 + blob commitments + 이전 height votes" />
               </div>
             </div>
             <div className="mt-2 grid gap-2 sm:hidden">
+              <Box on={lit.has("delay")} title="build delay" body="build 시작부터 설정 시간까지" />
               <Box on={lit.has("get")} title="getPayloadV3(id101)" body="P101 envelope · blob commitments 수신" />
               <Box on={lit.has("encode")} title="unsigned tx 1개 → C101" body="P101 + blob commitments + 이전 height votes" />
             </div>

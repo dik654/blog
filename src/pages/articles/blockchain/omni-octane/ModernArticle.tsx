@@ -94,7 +94,7 @@ export default function ModernOctaneArticle() {
               payload 속성을 보내 새 build를 시작한다.
             </p>
             <p>
-              설정된 build delay가 지나면 <code>getPayloadV3(id101)</code>로 P101을 받는다. P101은 blob commitment, 이전 높이의 vote
+              build를 시작한 때부터 설정한 build delay가 지나면 <code>getPayloadV3(id101)</code>로 P101을 받는다. P101은 blob commitment, 이전 높이의 vote
               메시지와 함께 서명 없는 Cosmos 거래 하나로 인코딩돼 C101에 담긴다. 이 ID는 실행 클라이언트의 로컬 캐시에 속하므로,
               재시작이나 만료, unknown payload를 넘겨 쓸 수 있는 영구 식별자가 아니다. 블록 영수증은 더더욱 아니다.
             </p>
