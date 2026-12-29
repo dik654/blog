@@ -19,7 +19,7 @@ export const TCP_WHY_WAIT: ShortExplainerSpec = {
       subtitle: "첫째 이유",
       diagram: { nodes: [CLI("TIME_WAIT", "accent"), SRV("FIN 다시"), LEN("60초")], edges: [{ from: "srv", to: "cli" }], pulses: [{ from: "srv", to: "cli", kind: "request" }], highlight: ["cli"] },
       takeaway: "**TIME_WAIT**가 남아야 ACK를 다시 보낼 수 있다",
-      narration: "연결을 이미 지웠다면 서버의 FIN에 RST로 답해 정상 종료가 오류가 된다. TIME_WAIT 소켓은 ACK를 다시 보내고 타이머를 새로 건다.",
+      narration: "클라이언트가 연결을 이미 지웠다면 서버의 FIN에 RST로 답해 정상 종료가 오류가 된다. TIME_WAIT 소켓은 ACK를 다시 보내고 타이머를 새로 건다.",
       mentions: ["TIME_WAIT", "서버"],
     },
     {

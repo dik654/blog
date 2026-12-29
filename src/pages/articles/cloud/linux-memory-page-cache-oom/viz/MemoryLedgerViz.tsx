@@ -50,7 +50,7 @@ const PHASES: readonly Phase[] = [
     available: "4,832 MiB",
     naiveUsed: "98.4%",
     signal: "kswapd가 cache를 회수",
-    note: "앱이 6 GiB를 더 쓰자 커널이 page cache 4,864 MiB를 비워 자리를 내줬다. free는 256 MiB 안팎에 머물고, 실제로 쓴 몫은 available이 줄어든 만큼이다.",
+    note: "앱이 6 GiB를 더 쓰자 커널이 page cache 4,864 MiB를 비워 자리를 내줬다. free는 256 MiB 안팎에 머물고, available은 앱이 가져간 만큼만 줄었다.",
   },
   {
     segments: [

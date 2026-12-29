@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #need 1문단 — 중복 처리와 배달 못 한 메시지의 보관 규칙이 없으면 작업이 사라지거나 두 번 실행될 수 있다.
- * 3·4장면의 규칙은 #mechanism 2문단(메시지 ID로 중복을 막고, 실패 메시지는 죽은 편지 큐에서 원인을 바로잡은 뒤 다시 처리)에서 가져왔다.
+ * 3·4장면의 규칙은 #mechanism 2문단(메시지 ID로 중복을 막고, 실패 메시지는 데드 레터 큐에서 원인을 바로잡은 뒤 다시 처리)에서 가져왔다.
  * 메시지 이름(주문 #7)은 그림용 가정이다. 재시도 횟수와 중복이 생기는 이유는 본문에 없어 적지 않는다.
  */
 const ACCENT = "#2563eb";
@@ -34,10 +34,10 @@ const SCENES = [
     note: "7절의 순서대로 메시지마다 ID를 붙여 두고 이미 처리한 ID가 다시 오면 실행하지 않는다. 그러면 주문 기록은 한 줄만 남는다.",
   },
   {
-    label: "재시도 뒤 죽은 편지 큐에 보관",
+    label: "재시도 뒤 데드 레터 큐에 보관",
     summary: "버리지 않고 모아 둔 뒤 다시 처리",
     mode: "dead",
-    note: "죽은 편지 큐(dead-letter queue)는 끝내 처리하지 못한 메시지를 버리지 않고 따로 모아 두는 큐다. 재시도해도 실패한 메시지를 여기 두었다가 로그로 원인을 바로잡은 뒤 다시 처리한다. 재시도 횟수는 본문에 없어 적지 않았다.",
+    note: "데드 레터 큐(dead-letter queue)는 끝내 처리하지 못한 메시지를 버리지 않고 따로 모아 두는 큐다. 재시도해도 실패한 메시지를 여기 두었다가 로그로 원인을 바로잡은 뒤 다시 처리한다. 재시도 횟수는 본문에 없어 적지 않았다.",
   },
 ] as const satisfies readonly { label: string; summary: string; mode: Mode; note: string }[];
 
@@ -59,8 +59,8 @@ export default function QueueRulesViz() {
     <SceneShell
       eyebrow="큐에 넣었다고 끝이 아니다"
       title="보관 규칙이 없으면 작업이 사라지거나 두 번 돈다"
-      description="왼쪽이 메시지 큐, 가운데가 작업자, 오른쪽이 실제로 남은 주문 기록이다. 아래 칸은 마지막 장면에서 쓰는 죽은 편지 큐이고, '주문 #7'은 그림용 가정이다."
-      ariaLabel="규칙 없는 큐에서 작업이 사라지거나 두 번 실행되는 경우와, 메시지 ID와 죽은 편지 큐로 막는 경우"
+      description="왼쪽이 메시지 큐, 가운데가 작업자, 오른쪽이 실제로 남은 주문 기록이다. 아래 칸은 마지막 장면에서 쓰는 데드 레터 큐이고, '주문 #7'은 그림용 가정이다."
+      ariaLabel="규칙 없는 큐에서 작업이 사라지거나 두 번 실행되는 경우와, 메시지 ID와 데드 레터 큐로 막는 경우"
       scenes={SCENES}
       render={(active) => {
         const mode: Mode = SCENES[active].mode;
@@ -137,7 +137,7 @@ export default function QueueRulesViz() {
 
             <g opacity={mode === "dead" ? 1 : 0.25}>
               <rect x={60} y={142} width={172} height={42} rx={8} fill="none" stroke={AMBER} strokeWidth={1} strokeDasharray={mode === "dead" ? undefined : "4 3"} />
-              <text x={146} y={160} textAnchor="middle" fontSize={11} fontWeight={700} fill="currentColor">죽은 편지 큐</text>
+              <text x={146} y={160} textAnchor="middle" fontSize={11} fontWeight={700} fill="currentColor">데드 레터 큐</text>
               <text x={146} y={176} textAnchor="middle" fontSize={10} fill={LABEL}>{mode === "dead" ? "주문 #7 보관 · 로그로 원인 확인" : "처리 못 한 메시지 보관 칸"}</text>
             </g>
           </svg>

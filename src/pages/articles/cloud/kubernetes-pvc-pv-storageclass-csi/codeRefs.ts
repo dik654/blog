@@ -26,7 +26,7 @@ export const codeRefs: Record<string, CodeRef> = {
     desc: "아직 묶이지 않은 PVC 하나를 처리하는 본체다. 맞는 PV를 찾고, 없으면 기본 StorageClass를 채우며, WaitForFirstConsumer면 기다리고 클래스가 있으면 프로비저닝한다. 아무것도 없으면 FailedBinding 이벤트를 남긴다.",
     annotations: [
       { lines: [338, 338], color: "sky", note: "StorageClass의 volumeBindingMode가 WaitForFirstConsumer인지부터 확인한다. 이 값이 아래 switch의 첫 갈래를 정한다." },
-      { lines: [344, 344], color: "sky", note: "이미 있는 Available PV 가운데 용량·접근 모드·클래스가 맞는 것을 찾는다. 3절의 사례에서 Immediate 모드는 여기서 바로 묶인다." },
+      { lines: [344, 344], color: "sky", note: "이미 있는 Available PV 가운데 용량·접근 모드·클래스가 맞는 것을 찾는다. 3절의 Immediate 사례는 여기서 맞는 PV를 찾지 못하고 아래로 내려간다." },
       { lines: [354, 363], color: "emerald", note: "PV가 없으면 기본 StorageClass를 PVC에 채워 넣고 sync를 다시 시작한다. storageClassName을 비워 둔 PVC가 나중에 생긴 기본 클래스를 받는 경로다." },
       { lines: [366, 370], color: "amber", note: "WaitForFirstConsumer이고 아직 Pod가 스케줄되지 않았으면 Normal 이벤트 WaitForFirstConsumer만 남긴다. 이 Pending은 정상이다." },
       { lines: [371, 380], color: "violet", note: "클래스가 있으면 provisionClaim이 비동기 프로비저닝을 시작한다. 묶는 일은 다음 sync의 몫이다." },

@@ -48,7 +48,7 @@ export const LADDER_SHORT: ShortExplainerSpec = {
     },
     {
       label: "AOC",
-      title: "열 몇 m는 광 케이블이 양끝에 붙은 AOC다",
+      title: "광 케이블 일체형 AOC는 30m까지 간다",
       subtitle: "Cisco 400G AOC는 1~30m",
       diagram: grow(NODES, EDGES, 5, { pulses: [{ from: "aec", to: "aoc", kind: "payload" }] }),
       takeaway: "**AOC**는 30m까지 가고 링크당 **24W**까지 쓴다",

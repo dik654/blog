@@ -47,8 +47,8 @@ export const L2_TRIAGE_SHORT: ShortExplainerSpec = {
       subtitle: "이 사례는 세 번째 확인에서 끝났다",
       diagram: { nodes: [T_A, T_B, T_PORT, T_MAC], edges: [{ from: "b", to: "port" }, { from: "port", to: "mac" }], pulses: [{ from: "port", to: "mac", kind: "request" }], highlight: ["mac"] },
       takeaway: "서버 B의 MAC이 **VLAN 1에 보임**, 설정이 문제다",
-      narration: "MAC 테이블을 보니 서버 B의 MAC이 VLAN 1에 보임 상태다. 선과 서버는 살아 있고 포트가 기본 VLAN에 남아 있다는 뜻이다.",
-      mentions: ["MAC 테이블", "서버 B", "VLAN 1에 보임"],
+      narration: "MAC 테이블을 보니 서버 B의 MAC이 VLAN 1에 보인다. 선과 서버는 살아 있고 포트가 기본 VLAN에 남아 있다는 뜻이다.",
+      mentions: ["MAC 테이블", "서버 B", "VLAN 1"],
     },
     {
       label: "다음",
@@ -98,8 +98,8 @@ export const L2_LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "확인되는 범위만 적었다",
       diagram: { nodes: [L_EX, L_DEF, L_DOC, L_STD, L_GAP], edges: [{ from: "def", to: "doc" }, { from: "std", to: "gap", dir: "none", dashed: true }], highlight: ["gap"] },
       takeaway: "**IEEE 표준** 원문은 열어 대조하지 못했다",
-      narration: "IEEE 표준 가운데 VLAN과 스패닝 트리는 802.1Q, 묶음은 802.1AX, 인증은 802.1X다. 원문은 직접 대조 못 함 상태라 안내 페이지, RFC, 커널 문서로 확인되는 범위만 적었다.",
-      mentions: ["IEEE 표준", "802.1Q", "원문", "직접 대조 못 함"],
+      narration: "IEEE 표준 가운데 VLAN과 스패닝 트리는 802.1Q, 묶음은 802.1AX, 인증은 802.1X다. 원문은 직접 대조하지 못해서 안내 페이지, RFC, 커널 문서로 확인되는 범위만 적었다.",
+      mentions: ["IEEE 표준", "802.1Q", "원문", "직접 대조"],
     },
     {
       label: "밖",

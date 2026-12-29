@@ -50,8 +50,8 @@ export const LB_L4_L7_SHORT: ShortExplainerSpec = {
         highlight: ["l4"],
       },
       takeaway: "**L4 분산기**는 주소와 포트만 보고 고른다",
-      narration: "클라이언트가 GET /api를 보내도 L4 분산기는 그 내용을 읽지 않는다. 주소·포트만 봄으로써 연결 하나를 통째로 한 서버에 맡긴다.",
-      mentions: ["클라이언트", "GET /api", "L4 분산기", "주소·포트만 봄"],
+      narration: "클라이언트가 GET /api를 보내도 L4 분산기는 그 내용을 읽지 않는다. 주소·포트만 보고 연결 하나를 통째로 한 서버에 맡긴다.",
+      mentions: ["클라이언트", "GET /api", "L4 분산기", "주소·포트만"],
     },
     {
       label: "연결 하나",
@@ -67,7 +67,7 @@ export const LB_L4_L7_SHORT: ShortExplainerSpec = {
         highlight: ["s4"],
       },
       takeaway: "L4는 **연결 1개**를 그대로 서버까지 잇는다",
-      narration: "L4 분산기는 패킷의 주소를 바꿔 서버 묶음의 한 대로 넘긴다. 클라이언트와 서버 사이의 연결 1개 그대로다.",
+      narration: "L4 분산기는 패킷의 주소를 바꿔 서버 묶음의 한 대로 넘긴다. 클라이언트에서 서버까지가 연결 1개 그대로다.",
       mentions: ["L4 분산기", "서버 묶음", "클라이언트", "연결 1개 그대로"],
     },
     {
@@ -81,7 +81,7 @@ export const LB_L4_L7_SHORT: ShortExplainerSpec = {
         highlight: ["l7"],
       },
       takeaway: "**L7 프록시**는 연결을 직접 받아 경로와 헤더를 읽는다",
-      narration: "L7 프록시는 클라이언트의 연결을 자기가 직접 받는다. 그래서 GET /api라는 요청을 읽을 수 있고, 이 경로·헤더 읽음이 L4와의 차이다.",
+      narration: "L7 프록시는 클라이언트의 연결을 자기가 직접 받는다. 그래서 GET /api라는 요청을 읽을 수 있고, L4와 다른 점이 바로 이 경로·헤더 읽음이다.",
       mentions: ["L7 프록시", "클라이언트", "GET /api", "경로·헤더 읽음"],
     },
     {
@@ -286,8 +286,8 @@ export const LB_ALGO_SHORT: ShortExplainerSpec = {
         highlight: ["m2"],
       },
       takeaway: "**서버 C 제거**: 나머지 계산이 mod 2로 바뀐다",
-      narration: "서버 C 제거 뒤에는 서버가 두 대라 해시 mod 3을 그대로 쓸 수 없다. 나누는 수가 mod 2로 바뀜에 따라 모든 키의 자리를 다시 계산한다.",
-      mentions: ["서버 C 제거", "해시 mod 3", "mod 2로 바뀜"],
+      narration: "서버 C 제거 뒤에는 서버가 두 대라 해시 mod 3을 그대로 쓸 수 없다. 계산이 mod 2로 바뀌므로 모든 키의 자리를 다시 계산한다.",
+      mentions: ["서버 C 제거", "해시 mod 3", "mod 2"],
     },
     {
       label: "4개 이동",

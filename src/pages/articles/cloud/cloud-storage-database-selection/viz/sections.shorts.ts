@@ -350,7 +350,7 @@ export const CSTORE_LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "자동이 아니다",
       diagram: { nodes: [lNum, lPerm, lBug, lPolicy], edges: [go("num", "perm", { dir: "none", dashed: true })], highlight: ["bug", "policy"] },
       takeaway: "**앱 버그**와 **보존 정책**은 따로 본다",
-      narration: "애플리케이션 버그, 즉 앱 버그와 보존 정책 오류도 수치가 막아 주지 않는다.",
+      narration: "앱 버그와 보존 정책 오류도 수치가 막아 주지 않는다.",
       mentions: ["앱 버그", "보존 정책"],
     },
     {

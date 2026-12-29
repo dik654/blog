@@ -47,8 +47,8 @@ export const SCHEDULE_LOCK_SHORT: ShortExplainerSpec = {
         highlight: ["run1"],
       },
       takeaway: "**cron**은 5분마다 무조건 시작한다. 실행 1은 7분 걸린다(가정)",
-      narration: "cron은 5분마다 무조건 시작 신호를 보낸다. 평소 1분이면 끝나던 스크립트가 오늘은 느려서 실행 1이 7분 걸림(가정) 상태다.",
-      mentions: ["cron", "5분마다 무조건", "시작", "실행 1", "7분 걸림(가정)"],
+      narration: "cron은 5분마다 무조건 시작 신호를 보낸다. 평소 1분이면 끝나던 스크립트가 오늘은 느려서 실행 1이 7분 걸린다(가정).",
+      mentions: ["cron", "5분마다 무조건", "시작", "실행 1", "7분 걸"],
     },
     {
       label: "겹침",
@@ -89,8 +89,8 @@ export const SCHEDULE_LOCK_SHORT: ShortExplainerSpec = {
         highlight: ["timer", "unit"],
       },
       takeaway: "**systemd timer**: 서비스 유닛이 도는 중이면 새로 켜지 않는다",
-      narration: "systemd timer는 시각이 되면 서비스 유닛을 켬, 곧 켜라는 요청만 보낸다. 그 서비스 유닛이 아직 도는 중엔 안 켬이라 겹침이 구조적으로 없다.",
-      mentions: ["systemd timer", "서비스 유닛을 켬", "켜라", "서비스 유닛", "도는 중엔 안 켬"],
+      narration: "systemd timer는 시각이 되면 서비스 유닛을 켜라는 요청만 보낸다. 그 서비스 유닛이 아직 도는 중엔 안 켜므로 겹침이 구조적으로 없다.",
+      mentions: ["systemd timer", "서비스 유닛을", "켜라", "서비스 유닛", "도는 중엔 안"],
     },
     {
       label: "journal",
@@ -109,8 +109,8 @@ export const SCHEDULE_LOCK_SHORT: ShortExplainerSpec = {
         highlight: ["journal"],
       },
       takeaway: "서비스 유닛의 출력은 **journal**에 남아 언제 실패했는지 보인다",
-      narration: "서비스 유닛의 출력은 journal로 가서 출력이 남음 상태가 된다. 지난 실행이 언제 시작해 어떤 종료 코드로 끝났는지도 같은 곳에서 읽는다.",
-      mentions: ["서비스 유닛", "출력", "journal", "출력이 남음"],
+      narration: "서비스 유닛의 출력은 journal로 가며, 거기에 출력이 남는다. 지난 실행이 언제 시작해 어떤 종료 코드로 끝났는지도 같은 곳에서 읽는다.",
+      mentions: ["서비스 유닛", "출력", "journal", "출력이 남"],
     },
     {
       label: "놓친 실행",
@@ -231,8 +231,8 @@ export const CONFIG_TOOL_SHORT: ShortExplainerSpec = {
         highlight: ["shellstep"],
       },
       takeaway: "**셸 명령 단계**는 멱등이 아니다: 건너뛸 조건을 직접 붙인다",
-      narration: "셸 명령 단계는 도구가 결과를 읽어 비교하지 못한다. 그래서 '이 파일이 있으면 건너뜀' 같은 조건을 직접 붙임이 필요하다.",
-      mentions: ["셸 명령 단계", "조건을 직접 붙임"],
+      narration: "셸 명령 단계는 도구가 결과를 읽어 비교하지 못한다. 그래서 '이 파일이 있으면 건너뜀' 같은 조건을 직접 붙여야 한다.",
+      mentions: ["셸 명령 단계", "조건을 직접 붙"],
     },
     {
       label: "검토와 점검",

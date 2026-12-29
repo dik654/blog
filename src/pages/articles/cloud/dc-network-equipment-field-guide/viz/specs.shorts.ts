@@ -59,10 +59,10 @@ export const SPECS_SHORT: ShortExplainerSpec = {
     {
       label: "바람",
       title: "여섯째는 냉각 방향",
-      subtitle: "가장 싸게 틀리는 줄",
+      subtitle: "가장 쉽게 틀리는 줄",
       diagram: grow(NODES, EDGES, 6, {}),
       takeaway: "**냉각 방향**은 주문 번호에서 정해진다",
-      narration: "냉각 방향은 본체가 아니라 주문 끝 글자나 팬·전원 번호로 정해져 가장 싸게 틀린다.",
+      narration: "냉각 방향은 본체가 아니라 주문 끝 글자나 팬·전원 번호로 정해져 가장 쉽게 틀린다.",
       mentions: ["냉각 방향", "주문 끝 글자"],
     },
     {

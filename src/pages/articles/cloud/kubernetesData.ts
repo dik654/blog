@@ -193,7 +193,7 @@ export const kubernetesRequestPathAndCkaData: CloudCertificationArticleData = {
       "입문 강의가 object와 application 전체 지도를 준다면, CKA 학습은 여기에 제한 시간 안에 상태를 확인하고 실제로 고치는 반복을 더한다. 연습할 때는 Service·CoreDNS·Gateway API를 client 경로에, kubeadm·HA·etcd를 control-plane lifecycle에, volume을 Pod 실행 경로의 storage 전환에 놓는다.",
     ] },
     { id: "limits", level: "7", title: "10. 시험에서 고친 cluster 하나는 production 운영 경력이 아니다", bridge: "남겨야 할 것은 상태 이름을 외우는 일이 아니라, 마지막 성공 전환 다음을 증거로 찾는 습관이다.", paragraphs: [
-      "CKA는 명령줄에서 실제 작업을 푸는 좋은 검증이다. 하지만 조직의 change approval, 공급자 지원 경계, 장기 capacity, backup 보관, 보안 incident와 대규모 upgrade 경험까지 자동으로 증명하지는 않으므로, 시험 lab과 별도로 변경 전 증거, rollback, 사용자 acceptance를 남긴다.",
+      "CKA는 명령줄에서 실제 작업을 푸는 좋은 검증이다. 하지만 조직의 변경 승인, 공급자 지원 경계, 장기 용량, backup 보관, 보안 사고와 대규모 upgrade 경험까지 자동으로 증명하지는 않으므로, 시험 lab과 별도로 변경 전 증거, rollback, 사용자 인수 확인을 남긴다.",
       "GPU cluster에서는 한 단계 더 내려간다. device plugin과 GPU Operator가 node software를 준비해도 multi-node collective, RDMA, topology-aware placement와 gang scheduling은 별도로 검증해야 한다. 이 범위는 Kubernetes·Slurm 선택 글과 AI cluster software compatibility 글로 이어진다.",
     ] },
   ],
@@ -223,7 +223,7 @@ export const kubernetesRequestPathAndCkaData: CloudCertificationArticleData = {
     { code: "Pod condition과 event에서 첫 false를 찾는다", note: "Pending·Creating·NotReady를 owner 경계로 바꿔 읽는다." },
     { code: "node가 정해졌다면 kubelet·runtime·plugin evidence로 내려간다", note: "아직 실행되지 않은 container의 log부터 찾지 않는다." },
     { code: "Ready 뒤 EndpointSlice·DNS·route를 확인한다", note: "준비된 주소가 실제 client 경로에 실렸는지 볼 차례다." },
-    { code: "실제 요청과 p95·error rate를 다시 측정한다", note: "object가 초록색인 것이 아니라 사용자 성공으로 닫는다." },
+    { code: "실제 요청과 p95·error rate를 다시 측정한다", note: "object가 초록색인지가 아니라 사용자 요청이 성공했는지로 마무리한다." },
   ], output: "첫 실패 전환 + 원인 evidence + 수정 전후 acceptance", repeatUntil: "같은 manifest를 새 cluster에서도 재현하고, 장애를 주입한 뒤 시간 안에 복구할 때까지 반복한다." },
   examScope: { title: "CKA 공식 영역을 40시간 설명용 장부에 배치", asOf: "Linux Foundation · 2026년 10월 23일 · Kubernetes v1.37", domains: [
     { name: "Troubleshooting", weight: "30% · 12h", focus: "cluster·node·component·resource·service 장애를 before/after evidence를 남기며 복구한다." },

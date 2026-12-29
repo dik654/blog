@@ -34,7 +34,7 @@ export default function Cables() {
             { label: "규격 길이로 올림", expression: "4.2 m 이상인 가장 짧은 길이", result: "5 m", reason: "AOC 표에 5m가 있고, 수동 구리는 3m가 끝이라 4.2m를 못 덮는다." },
             { label: "구리 DAC 가능?", expression: "4.2 m > 3 m", result: "불가", reason: "구리 DAC는 같은 랙이나 옆 랙의 길이다." },
             { label: "링크당 전력", expression: "AOC 12W × 2끝, DAC 1.5W × 2끝", result: "24W 대 3W", reason: "표의 한쪽 끝 최대 전력을 양끝으로 늘린다." },
-            { label: "링크 32개일 때", expression: "24W × 32, 3W × 32", result: "768W 대 96W", reason: "AOC를 고르면 이 열에서 전력만 672W를 더 쓴다." },
+            { label: "링크 32개일 때", expression: "24W × 32, 3W × 32", result: "768W 대 96W", reason: "AOC를 고르면 이 랙 열에서 전력만 672W를 더 쓴다." },
           ]}
           conclusion="이 경로는 AOC 5m가 맞고, 서버를 한 랙만 옮겨 3m 안에 들어오면 구리 DAC로 바꿔 링크당 21W를 아낄 수 있다."
           caveats={["경로 구간 값은 가정이라 실제 랙 높이와 트레이 위치로 다시 재야 한다.", "한쪽 끝 최대 전력은 상한이라 실제 소비는 더 낮을 수 있다."]}

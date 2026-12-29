@@ -25,7 +25,7 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [16, 25],
     desc: "커널 주석이 load average를 무엇의 평균으로 정의하는지 적은 부분이다.",
     annotations: [
-      { lines: [16, 17], color: "sky", note: "nr_running + nr_uninterruptible의 지수 감쇠 평균이다. CPU를 쓰거나 기다리는 task와 끊김 없이 자는 task를 함께 센다." },
+      { lines: [16, 17], color: "sky", note: "nr_running + nr_uninterruptible의 지수 감쇠 평균이다. CPU를 쓰거나 기다리는 task와 깨울 수 없는 잠을 자는 task를 함께 센다." },
       { lines: [19, 25], color: "amber", note: "LOAD_FREQ마다 모든 CPU의 두 수를 더해 avenrun에 섞는다. 큰 서버에서는 이 합을 CPU별 차이로 나눠 모은다." },
     ],
     code: loadavgC,
@@ -104,7 +104,7 @@ export const codeRefs: Record<string, CodeRef> = {
     desc: "/proc/loadavg와 uptime이 읽는 문자열을 만드는 함수다.",
     annotations: [
       { lines: [18, 23], color: "sky", note: "정수 값에 FIXED_1/200 = 10을 더한 뒤 정수부와 소수 두 자리로 찍는다. 1,299는 0.63이 된다." },
-      { lines: [24, 25], color: "amber", note: "넷째 칸은 지금 R인 수 / 전체 thread 수다. avenrun은 전역 값 하나라 이 파일을 그대로 보여 주는 container 안에서는 host 전체의 load가 나온다." },
+      { lines: [24, 25], color: "amber", note: "넷째 칸은 지금 R인 수 / 전체 thread 수다. avenrun은 전역 값 하나라 이 파일을 그대로 보여 주는 컨테이너 안에서는 host 전체의 load가 나온다." },
     ],
     code: procLoadavgC,
     lang: "c",

@@ -389,7 +389,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
               방금 뜬 Pod 때문에 또 늘리거나, 지표가 빠진 Pod 때문에 과감히 줄이는 일을 막으려는 장치다.
             </p>
             <p>
-              축소에는 한 겹이 더 있다. 컨트롤러가 최근 5분(downscale stabilization)의 권고값을 기억해 두고 그 최댓값을 쓰기 때문에, 부하가 빠져 이번 계산이 3이어도 2분 전 권고가 7이면 7에 머문다. 1절에서 "HPA가 5분 동안 줄이지 않았다"는 바로 이 창이다.
+              축소에는 한 겹이 더 있다. 컨트롤러가 최근 5분(downscale stabilization)의 권고값을 기억해 두고 그 최댓값을 쓰기 때문에, 부하가 빠져 이번 계산이 3이어도 2분 전 권고가 7이면 7에 머문다. 1절에서 HPA가 5분 동안 줄이지 않은 것은 바로 이 창 때문이다.
             </p>
             <p>
               behavior를 적지 않으면 확대는 15초마다 max(4개, 100%), 축소는 15초마다 100%이고, 축소 창만 플래그 5분을 따른다.
@@ -415,7 +415,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
               { symbol: "\\text{readyPods}", name: "Ready이고 지표가 있는 Pod 수", description: "replica_calculator.go 118행이 곱하는 값이다. 문서의 currentReplicas와 다르다." },
             ]}
             assumptions={["request 500m, 목표 50%, 사용률 값은 가정이다.", "축소 결과에는 5분 안정화 창의 최댓값이 한 번 더 적용된다."]}
-            interpretation="같은 80%라도 Ready가 아닌 Pod가 둘 있으면 그 둘을 0%로 넣어 비율이 tolerance 안으로 들어올 수 있다. HPA는 '모르는 Pod'를 늘 스케일을 줄이는 쪽으로 가정한다."
+            interpretation="같은 80%라도 Ready가 아닌 Pod가 둘 있으면 그 둘을 0%로 넣어 비율이 tolerance 안으로 들어올 수 있다. HPA는 '모르는 Pod'를 늘 스케일 폭을 줄이는 쪽으로 가정한다."
           />
           {code("hpa-tolerance", "tolerance 0.9~1.1")}
           {code("hpa-replicas", "GetResourceReplicas 원문")}

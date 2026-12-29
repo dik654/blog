@@ -90,7 +90,7 @@ export default function DiagnosisStepViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="디스크 full 진단 의사코드"
+        aria-label="디스크 가득 참 진단 의사코드"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

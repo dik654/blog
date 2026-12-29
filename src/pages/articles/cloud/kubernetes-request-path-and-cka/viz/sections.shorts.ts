@@ -287,7 +287,7 @@ export const KRP_LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "따로 쌓을 경험",
       diagram: { nodes: [liLab, liProd, liRec, N("gap", "현장 절차", "승인·용량·보안", 1, 1, "warn")], edges: [go("lab", "prod", { dashed: true, dir: "none" }), go("lab", "rec"), go("prod", "gap")], highlight: ["gap", "rec"] },
       takeaway: "**현장 절차**는 빠지므로 **따로 남길 것**이 있다",
-      narration: "change approval, 장기 capacity, 보안 incident 같은 현장 절차는 시험이 증명하지 않는다. 따로 남길 것은 변경 전 증거, rollback, 사용자 acceptance다.",
+      narration: "변경 승인, 장기 용량, 보안 사고 같은 현장 절차는 시험이 증명하지 않는다. 따로 남길 것은 변경 전 증거, rollback, 사용자 인수 확인이다.",
       mentions: ["현장 절차", "따로 남길 것"],
     },
     {
@@ -303,7 +303,7 @@ export const KRP_LIMITS_SHORT: ShortExplainerSpec = {
 };
 
 /* #practice-decision */
-const deIdea = N("idea", "첫 실패 순서", "proposed", 0, 0, "accent");
+const deIdea = N("idea", "첫 실패 순서", "제안 단계", 0, 0, "accent");
 const deKit = N("kit", "최소 도구", "kubectl 등", 0, 1);
 const deMeas = N("meas", "측정", "원인 도달 시간", 1, 1);
 
@@ -317,14 +317,14 @@ export const KRP_DECISION_SHORT: ShortExplainerSpec = {
       title: "단계별 진단은 아직 제안 상태다",
       subtitle: "실측 결과 없음",
       diagram: { nodes: [deIdea, deKit], edges: [go("idea", "kit")], highlight: ["idea"] },
-      takeaway: "**첫 실패 순서**는 proposed, 대상 환경 결과는 없다",
-      narration: "첫 실패 순서는 proposed 상태다. 최소 도구는 kubectl, journalctl, crictl과 실제 client 요청이다.",
-      mentions: ["첫 실패 순서", "proposed", "최소 도구"],
+      takeaway: "**첫 실패 순서**는 제안 단계이고 대상 환경 결과는 없다",
+      narration: "첫 실패 순서는 아직 제안 단계다. 최소 도구는 kubectl, journalctl, crictl과 실제 client 요청이다.",
+      mentions: ["첫 실패 순서", "제안 단계", "최소 도구"],
     },
     {
       label: "측정",
       title: "같은 고장을 넣고 세 가지를 비교한다",
-      subtitle: "동일 장애 seed",
+      subtitle: "똑같은 장애 주입",
       diagram: { nodes: [deIdea, deKit, deMeas, N("undo", "되돌리기", "owner 하나씩", 1, 0)], edges: [go("idea", "kit"), go("kit", "meas"), go("idea", "undo")], highlight: ["meas", "undo"] },
       takeaway: "**측정**은 원인 도달 시간, **되돌리기**는 하나씩",
       narration: "측정 항목은 원인 도달 시간, 잘못 바꾼 객체 수, 복구 확인 시간이다. 되돌리기는 한 번에 owner 하나씩 한다.",

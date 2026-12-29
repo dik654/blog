@@ -69,7 +69,7 @@ export const REACH_SHORT: ShortExplainerSpec = {
       subtitle: "공급자 표가 요구하는 조건이다",
       diagram: grow(NODES, EDGES, 6, { highlight: ["apc"] }),
       takeaway: "**APC만 꽂기**: UPC 케이블과 섞지 않는다",
-      narration: "DR4처럼 단면을 비스듬히 깎은 APC 커넥터를 요구하는 모듈에는 APC 패치 코드만 쓰고 UPC와 안 섞음이 원칙이다. 연마 방식이 다른 케이블을 섞어 꽂지 않는다.",
+      narration: "DR4처럼 단면을 비스듬히 깎은 APC 커넥터를 요구하는 모듈에는 APC 패치 코드만 꽂는다. 연마 방식이 다른 UPC와 안 섞음이 원칙이다.",
       mentions: ["APC만 꽂기", "UPC와 안 섞음"],
     },
   ],

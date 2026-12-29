@@ -402,8 +402,8 @@ export const SVI_GATEWAY_SHORT: ShortExplainerSpec = {
         highlight: ["b"],
       },
       takeaway: "프레임의 **MAC은 새로 쓰고** IP는 그대로 둔다",
-      narration: "SVI 20에서 서버 B로 나갈 때 프레임을 새로 만든다. 출발지 MAC은 L3 스위치, 목적지 MAC은 서버 B가 되고 IP 주소는 바뀌지 않는다. 이때 MAC 새로 씀이 일어난다.",
-      mentions: ["SVI 20", "서버 B", "L3 스위치", "MAC 새로 씀"],
+      narration: "SVI 20에서 서버 B로 나갈 때 프레임을 새로 만든다. 출발지 MAC은 L3 스위치, 목적지 MAC은 서버 B가 되고 IP 주소는 바뀌지 않는다.",
+      mentions: ["SVI 20", "서버 B", "L3 스위치", "MAC"],
     },
     {
       label: "SVI down",

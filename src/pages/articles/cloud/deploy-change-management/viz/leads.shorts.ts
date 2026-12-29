@@ -40,7 +40,7 @@ export const DCM_FILE_SHORT: ShortExplainerSpec = {
       subtitle: "서버 오류",
       diagram: { nodes: [N("perm", "권한 변경", "DB 하나", 0, 0), N("file", "규칙 파일", "두 배로", 1, 0), N("net", "전 네트워크", "몇 분마다", 1, 1), N("read", "읽는 쪽", "프로그램 멈춤", 0, 1, "warn")], edges: [E("perm", "file"), E("file", "net"), E("net", "read")], pulses: [ask("net", "read")], highlight: ["read"] },
       takeaway: "**읽는 쪽**이 멈춰 서버 오류가 약 3시간 이어졌다",
-      narration: "읽는 쪽에서 프로그램 멈춤이 일어나 핵심 트래픽에 서버 오류가 났고 주된 영향은 약 3시간이었다.",
+      narration: "읽는 쪽에서 프로그램 멈춤이 생겨 핵심 트래픽에 서버 오류가 났고, 주된 영향은 약 3시간 이어졌다.",
       mentions: ["읽는 쪽", "프로그램 멈춤"],
     },
     {
@@ -49,7 +49,7 @@ export const DCM_FILE_SHORT: ShortExplainerSpec = {
       subtitle: "타지 않은 길",
       diagram: { nodes: [N("perm", "권한 변경", "DB 하나", 0, 0), N("file", "규칙 파일", "그 길 밖", 1, 0, "warn"), N("net", "전 네트워크", "몇 분마다", 1, 1), N("read", "읽는 쪽", "프로그램 멈춤", 0, 1), N("can", "일부 먼저", "코드는 이 길", 0, 2, "accent")], edges: [E("perm", "file"), E("file", "net"), E("net", "read")], highlight: ["can"] },
       takeaway: "코드는 **일부 먼저** 갔지만 **규칙 파일**은 아니었다",
-      narration: "코드는 이 길, 곧 일부 먼저를 거쳤지만 규칙 파일은 그 길 밖에 있었다.",
+      narration: "코드는 이 길을 따라 일부 먼저 나갔지만, 규칙 파일은 그 길 밖에 있었다.",
       mentions: ["일부 먼저", "규칙 파일", "코드는 이 길"],
     },
   ],
@@ -242,7 +242,7 @@ export const DCM_LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "CrowdStrike",
       diagram: { nodes: [N("btn", "비율 0%", "되돌리기 버튼", 0, 0, "accent"), N("boot", "부팅 실패", "원격 불가", 1, 0, "warn")], edges: [{ from: "btn", to: "boot", dashed: true }], marks: [{ x: 144, y: 108, text: "약 30명이 손 복구", tone: "muted" }], highlight: ["boot"] },
       takeaway: "**부팅 실패**에는 **비율 0%**가 닿지 않는다",
-      narration: "비율 0%라는 되돌리기 버튼은 부팅 실패 기기에 원격 불가라 닿지 않는다.",
+      narration: "비율 0%라는 되돌리기 버튼은 부팅 실패 기기에는 닿지 않는다. 원격 불가 상태이기 때문이다.",
       mentions: ["비율 0%", "부팅 실패", "원격 불가", "되돌리기 버튼"],
     },
     {
@@ -251,7 +251,7 @@ export const DCM_LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "정상 파일을 못 넣음",
       diagram: { nodes: [N("btn", "비율 0%", "되돌리기 버튼", 0, 0), N("boot", "부팅 실패", "원격 불가", 1, 0), N("queue", "배포 대기열", "넣을 방법 없음", 1, 1, "warn")], edges: [{ from: "btn", to: "boot", dashed: true }], highlight: ["queue"] },
       takeaway: "**배포 대기열**에 정상 파일을 **넣을 방법 없음**",
-      narration: "Cloudflare는 2025년 11월 배포 대기열에 정상 파일을 넣을 방법 없음을 겪었다.",
+      narration: "Cloudflare는 2025년 11월, 정상 파일을 배포 대기열에 넣을 방법 없음이라는 벽에 부딪혔다.",
       mentions: ["배포 대기열", "넣을 방법 없음"],
     },
     {
@@ -286,7 +286,7 @@ export const DCM_QUIZ_SHORT: ShortExplainerSpec = {
       subtitle: "첫 문제",
       diagram: { nodes: [N("line", "경보선", "3% → 1%", 0, 0, "accent"), N("res1", "무엇이 잡힘", "직접 따져 봄", 1, 0)], edges: [E("line", "res1")], marks: [{ x: 144, y: 108, text: "5% 카나리 20% 결함", tone: "muted" }], highlight: ["line"] },
       takeaway: "**경보선**을 낮출 때 **무엇이 잡힘**인지 따져 본다",
-      narration: "경보선을 3% → 1%로 낮추면 무엇이 잡힘이고 무엇을 잃을지 먼저 생각한다.",
+      narration: "경보선을 3% → 1%로 낮추면 '무엇이 잡힘'인지, 대신 무엇을 잃을지 먼저 생각한다.",
       mentions: ["경보선", "3% → 1%", "무엇이 잡힘"],
     },
     {

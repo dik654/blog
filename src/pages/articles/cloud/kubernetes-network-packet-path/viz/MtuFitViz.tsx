@@ -158,7 +158,7 @@ function FitBar({ scene }: { scene: Scene }) {
 export default function MtuFitViz() {
   return (
     <SceneShell
-      eyebrow="크기 회계"
+      eyebrow="크기 계산"
       title="바깥 header를 붙일 자리는 안쪽 packet에서 나온다"
       description="막대 왼쪽 끝이 packet의 시작이다. 주황 칸은 바깥에 더한 header(숫자는 byte), 파란 칸은 Pod가 보낸 안쪽 packet이다. 가운데 생략 구간을 빼면 양쪽은 같은 축척이다."
       ariaLabel="직접 라우팅, IP-in-IP, VXLAN에서 header와 안쪽 packet이 1500 바이트 한도 안에 들어가는지 비교"

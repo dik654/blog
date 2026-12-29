@@ -186,8 +186,8 @@ export const OSPF_BGP_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 66, text: "BGP: TCP 179 세션", tone: "accent", anchor: "middle" }, { x: 144, y: 88, text: "세션이 맺어져야 경로를 받음", anchor: "middle" }],
       },
       takeaway: "BGP는 조직(AS) 사이에서 **TCP 179 세션**으로 경로를 주고받는다",
-      narration: "서로 다른 조직인 AS 65001과 AS 65002는 BGP로 TCP 179 세션을 맺는다. 세션이 맺어져야 경로를 받음이 시작된다.",
-      mentions: ["AS 65001", "AS 65002", "BGP", "TCP 179 세션", "세션이 맺어져야 경로를 받음"],
+      narration: "서로 다른 조직인 AS 65001과 AS 65002는 BGP로 TCP 179 세션을 맺는다. 세션이 맺어져야 경로를 받는다.",
+      mentions: ["AS 65001", "AS 65002", "BGP", "TCP 179 세션", "세션이 맺어져야 경로를 받"],
     },
     {
       label: "AS 목록",
@@ -252,7 +252,7 @@ export const ROUTE_CHOICE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 140, text: "셋 다 .130을 포함", anchor: "middle" }],
       },
       takeaway: "192.168.1.130은 **세 경로에 모두** 들어간다",
-      narration: "패킷의 목적지 192.168.1.130은 기본 경로, /24 경로, /25 경로가 모두 품는다. 셋 다 .130을 포함한다.",
+      narration: "패킷의 목적지 192.168.1.130을 놓고 보면 기본 경로, /24 경로, /25 경로가 있는데 셋 다 .130을 포함한다.",
       mentions: ["패킷", "192.168.1.130", "기본 경로", "/24 경로", "/25 경로", "셋 다 .130을 포함"],
     },
     {
@@ -297,8 +297,8 @@ export const ROUTE_CHOICE_SHORT: ShortExplainerSpec = {
       },
       takeaway: "접두 길이가 같으면 **관리 거리**가 작은 출처를 쓴다",
       footnote: "1과 110은 예시이고 장비마다 다르다",
-      narration: "같은 /25가 둘인데 알려 준 출처가 다름이라면 관리 거리를 본다. 정적 경로는 관리 거리 1, OSPF 경로는 관리 거리 110이라 정적 경로를 쓴다.",
-      mentions: ["같은 /25가 둘", "알려 준 출처가 다름", "정적 경로", "관리 거리 1", "OSPF 경로", "관리 거리 110"],
+      narration: "같은 /25가 둘인데 알려 준 출처가 다르다면 관리 거리를 본다. 정적 경로는 관리 거리 1, OSPF 경로는 관리 거리 110이라 정적 경로를 쓴다.",
+      mentions: ["같은 /25가 둘", "알려 준 출처가 다", "정적 경로", "관리 거리 1", "OSPF 경로", "관리 거리 110"],
     },
     {
       label: "메트릭",
@@ -312,8 +312,8 @@ export const ROUTE_CHOICE_SHORT: ShortExplainerSpec = {
         zoom: { path: ["/25 경로", "OSPF 안에서"], origin: { x: 222, y: 99 } },
       },
       takeaway: "같은 출처 안에서는 **메트릭(비용)**이 작은 길을 쓴다",
-      narration: "OSPF가 아는 길이 둘이고 출처가 같음이면 관리 거리로는 가릴 수 없으니 OSPF의 비용을 본다. 길 A가 비용 10, 길 B가 비용 20이라 길 A를 쓴다.",
-      mentions: ["OSPF가 아는 길이 둘", "출처가 같음", "길 A", "비용 10", "길 B", "비용 20"],
+      narration: "OSPF가 아는 길이 둘이고 출처가 같으면 관리 거리로는 가릴 수 없으니 OSPF의 비용을 본다. 길 A가 비용 10, 길 B가 비용 20이라 길 A를 쓴다.",
+      mentions: ["OSPF가 아는 길이 둘", "출처가 같", "길 A", "비용 10", "길 B", "비용 20"],
     },
     {
       label: "순서",
@@ -330,8 +330,8 @@ export const ROUTE_CHOICE_SHORT: ShortExplainerSpec = {
         ],
       },
       takeaway: "**접두 길이 → 관리 거리 → 메트릭** 순이고, 다 같으면 ECMP다",
-      narration: "순서는 ① 접두 길이, ② 관리 거리, ③ 메트릭이다. 여기까지 모두 같으면 ④ 같으면 ECMP, 곧 여럿을 함께 씀으로 넘어간다.",
-      mentions: ["① 접두 길이", "② 관리 거리", "③ 메트릭", "④ 같으면 ECMP", "여럿을 함께 씀"],
+      narration: "순서는 ① 접두 길이, ② 관리 거리, ③ 메트릭이다. 여기까지 모두 같으면 ④ ECMP, 곧 여럿을 함께 쓰는 방식으로 넘어간다.",
+      mentions: ["① 접두 길이", "② 관리 거리", "③ 메트릭", "ECMP", "여럿을 함께"],
     },
   ],
 };

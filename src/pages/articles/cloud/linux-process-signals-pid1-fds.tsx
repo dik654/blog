@@ -452,7 +452,7 @@ wait "$child"        # 자식이 정리를 마칠 때까지 다시 기다림`}</
           <ShortExplainer spec={SIG_FD} />
           <div className={prose}>
             <p>
-              (가정) 이번에는 같은 server.py가 컨테이너 밖 VM의 서비스로 도는데, 손님 연결이 1,000개를 넘는 순간부터 로그에 accept: Too many open files가 찍힌다. fd는
+              (가정) 이번에는 같은 server.py가 컨테이너 밖 VM의 서비스로 도는데, 클라이언트 연결이 1,000개를 넘는 순간부터 로그에 accept: Too many open files가 찍힌다. fd는
               프로세스의 열린 파일 표에서 칸 번호이며 socket 하나, 로그 파일 하나, pipe 하나가 모두 칸 하나씩을 쓴다.
             </p>
             <p>
@@ -463,16 +463,16 @@ wait "$child"        # 자식이 정리를 마칠 때까지 다시 기다림`}</
           </div>
           <CalculationWalkthrough
             title="1,001번째 연결에서 EMFILE이 나는 이유"
-            question="soft limit 1,024인 프로세스는 몇 번째 손님 연결부터 accept에 실패할까?"
-            scope="server.py 프로세스 하나의 fd 표만 센다. 손님 연결 하나가 fd 하나를 쓴다고 가정하고, 백엔드 DB 연결과 일시적인 파일 열기는 넣지 않는다."
+            question="soft limit 1,024인 프로세스는 몇 번째 클라이언트 연결부터 accept에 실패할까?"
+            scope="server.py 프로세스 하나의 fd 표만 센다. 클라이언트 연결 하나가 fd 하나를 쓴다고 가정하고, 백엔드 DB 연결과 일시적인 파일 열기는 넣지 않는다."
             steps={[
               { label: "쓸 수 있는 번호", expression: "0 ~ (1,024 − 1)", result: "1,024칸", reason: "RLIMIT_NOFILE은 최대 번호보다 하나 큰 값이다." },
-              { label: "기본으로 쓴 칸", expression: "3 (0·1·2) + 21 (로그·라이브러리·epoll·listen)", result: "24칸", reason: "(가정) 서버가 손님을 받기 전에 이미 연 칸이다." },
+              { label: "기본으로 쓴 칸", expression: "3 (0·1·2) + 21 (로그·라이브러리·epoll·listen)", result: "24칸", reason: "(가정) 서버가 연결을 받기 전에 이미 연 칸이다." },
               { label: "연결에 남은 칸", expression: "1,024 − 24", result: "1,000칸 (24~1,023번)", reason: "alloc_fd는 비어 있는 가장 낮은 번호부터 준다." },
               { label: "1,001번째 연결", expression: "다음 번호 1,024 ≥ soft 1,024", result: "EMFILE", reason: "file.c 506~508행이 fd ≥ end이면 -EMFILE을 돌려준다." },
             ]}
             conclusion="EMFILE은 서버 전체가 아니라 이 프로세스의 표가 찼다는 뜻이다. soft limit을 올리거나 새는 fd를 찾아 닫아야 한다."
-            caveats={["연결마다 백엔드 연결을 하나씩 더 연다면 501번째 손님에서 이미 막힌다.", "fd가 새는 버그라면 한도를 올려도 시간만 늦출 뿐이다."]}
+            caveats={["연결마다 백엔드 연결을 하나씩 더 연다면 501번째 클라이언트에서 이미 막힌다.", "fd가 새는 버그라면 한도를 올려도 시간만 늦출 뿐이다."]}
           />
           <FdTableViz />
           <div className={prose}>
@@ -557,7 +557,7 @@ $ docker top shop-api -o pid,ppid,stat,comm   # PID 1이 sh인지, 좀비(Z)가 
           <div className={prose}>
             <p>
               SIGTERM을 받게 만드는 것은 시작일 뿐이다. 처리기가 진행 중인 요청을 마치는 데 10초보다 오래 걸리면 결국 SIGKILL이 오고 137이 남는다. 그래서 요청 하나의 최대
-              처리 시간과 연결 닫기 시간을 재서 유예를 정하고, 그보다 짧게 끝나도록 앞단의 부하 분산에서 손님을 먼저 빼야 한다.
+              처리 시간과 연결 닫기 시간을 재서 유예를 정하고, 그보다 짧게 끝나도록 앞단의 부하 분산에서 트래픽을 먼저 빼야 한다.
             </p>
             <p>
               SIGKILL이 오면 프로그램 안의 어떤 정리 코드도 실행되지 않아 버퍼에 남은 로그, 임시 파일, 잠금 파일이 그대로 남을 수 있다. 137을 정상 종료처럼 다루는

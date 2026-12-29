@@ -41,7 +41,7 @@ export const ADDR_SUMMARY_SHORT: ShortExplainerSpec = {
         highlight: ["dec"],
       },
       takeaway: "먼저 목적지가 **같은 망인가**를 마스크로 가린다",
-      narration: "서버 A의 주소는 10.0.1.10/24다. 목적지 10.0.1.20과 앞 24비트가 같으니 같은 망인가라는 물음의 답은 예가 된다.",
+      narration: "서버 A의 주소는 10.0.1.10/24다. 목적지 10.0.1.20과 앞 24비트가 같으니 같은 망인가라는 물음에는 그렇다고 답하게 된다.",
       mentions: ["서버 A", "10.0.1.10/24", "10.0.1.20", "24비트", "같은 망인가"],
     },
     {
@@ -126,8 +126,8 @@ export const ADDR_SUMMARY_SHORT: ShortExplainerSpec = {
         highlight: ["dst"],
       },
       takeaway: "IP 주소는 끝까지 그대로, **MAC은 구간마다** 새로 쓴다",
-      narration: "마지막 다음 라우터가 목적지 서버 192.0.2.10의 MAC을 알아내 프레임을 보낸다. IP 주소는 처음 그대로이고 MAC만 구간마다 새로 쓰였다.",
-      mentions: ["다음 라우터", "목적지 서버", "192.0.2.10"],
+      narration: "마지막 라우터가 목적지 서버 192.0.2.10의 MAC을 알아내 프레임을 보낸다. IP 주소는 처음 그대로이고 MAC만 구간마다 새로 쓰였다.",
+      mentions: ["라우터", "목적지 서버", "192.0.2.10"],
     },
   ],
 };
@@ -156,7 +156,7 @@ export const ARP_RESOLVE_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "a", to: "cache", kind: "request" }],
         highlight: ["cache"],
       },
-      takeaway: "ARP 테이블이 **비어 있음** 상태라 물어봐야 한다",
+      takeaway: "ARP 테이블이 **비어 있어** 물어봐야 한다",
       narration: "서버 A가 같은 망의 상대에게 보내려고 ARP 테이블을 뒤지는데 표가 비어 있어 목적지 MAC을 알 길이 없다.",
       mentions: ["서버 A", "같은 망", "ARP 테이블", "비어 있"],
     },

@@ -34,7 +34,7 @@ const STATES: readonly Scene[] = [
     conns: 0,
     next: "24",
     result: "—",
-    note: "로그 파일, 공유 라이브러리, epoll, listen socket 등이 3~23번을 쓴다. 아직 손님 연결은 없는데 이미 24칸을 썼다.",
+    note: "로그 파일, 공유 라이브러리, epoll, listen socket 등이 3~23번을 쓴다. 아직 클라이언트 연결은 없는데 이미 24칸을 썼다.",
   },
   {
     std: 3,
@@ -50,7 +50,7 @@ const STATES: readonly Scene[] = [
     conns: 1000,
     next: "1024 ≥ 1024",
     result: "accept → EMFILE",
-    note: "다음 빈 칸 번호가 1,024이고 soft limit도 1,024라 alloc_fd가 EMFILE을 돌려준다. 로그에 Too many open files가 남고, 대기 중인 손님은 listen 대기열에서 기다린다.",
+    note: "다음 빈 칸 번호가 1,024이고 soft limit도 1,024라 alloc_fd가 EMFILE을 돌려준다. 로그에 Too many open files가 남고, 대기 중인 연결은 listen 대기열에서 기다린다.",
   },
   {
     std: 3,
@@ -91,7 +91,7 @@ export default function FdTableViz() {
     <VizFrame
       eyebrow="File descriptor table"
       title="fd 칸이 soft limit에 닿으면 1,001번째 연결부터 EMFILE이 난다"
-      description="작은 네모 하나가 fd 하나이고 32칸이 한 줄이다. 회색은 0·1·2, 주황은 로그·라이브러리·listen socket, 파랑은 손님 연결이다."
+      description="작은 네모 하나가 fd 하나이고 32칸이 한 줄이다. 회색은 0·1·2, 주황은 로그·라이브러리·listen socket, 파랑은 클라이언트 연결이다."
       note="24칸의 구성과 soft limit 1,024는 설명용 가정이다. 실제 값은 /proc/PID/fd와 /proc/PID/limits로 확인한다."
     >
       <div

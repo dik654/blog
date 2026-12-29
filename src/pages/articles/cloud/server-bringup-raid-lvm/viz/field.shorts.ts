@@ -36,7 +36,7 @@ export const DIAGNOSE_SHORT: ShortExplainerSpec = {
       subtitle: "맨 아래층부터 본다",
       diagram: { nodes: [DISK("warn"), BMC("설정 진입", "accent")], edges: [E1], pulses: [ask("disk", "bmc")], marks: [{ x: 2, y: 84, text: "하나만 보이면 이미 묶인 것", anchor: "start" }, { x: 2, y: 106, text: "없으면 아직 안 묶었거나 숨긴 모드", anchor: "start" }], highlight: ["disk"] },
       takeaway: "**디스크 안 보임**은 컨트롤러를 **BMC 화면**에서 확인한다",
-      narration: "디스크 안 보임이나 하나만 보임이면 컨트롤러를 먼저 본다. BMC 화면에서 설정 진입을 해 묶음을 만들거나 넘기는 모드로 바꾼다.",
+      narration: "디스크 안 보임이나 하나만 보이는 증상이라면 컨트롤러를 먼저 본다. BMC 화면에서 설정 진입 뒤 묶음을 만들거나 넘기는 모드로 바꾼다.",
       mentions: ["디스크 안 보임", "컨트롤러", "BMC 화면", "설정 진입"],
     },
     {
@@ -54,7 +54,7 @@ export const DIAGNOSE_SHORT: ShortExplainerSpec = {
       subtitle: "자리를 확인하고 교체한다",
       diagram: { nodes: [DISK(), BMC("이벤트 기록"), BOOT(), MD("warn"), SWAP("accent")], edges: [E1, E2], pulses: [ask("md", "swap")], highlight: ["md", "swap"] },
       takeaway: "**[4/3]**은 **여유 0개**: 칸을 찾아 교체하고 지켜본다",
-      narration: "[4/3]은 디스크 하나가 빠진 여유 0개 상태다. mdadm --detail과 BMC 화면의 이벤트 기록으로 확인하고, 자산 기록으로 칸 찾아 교체한 뒤 [4/4]까지 본다.",
+      narration: "[4/3]은 디스크 하나가 빠진 여유 0개 상태다. mdadm --detail과 BMC 화면의 이벤트 기록으로 확인하고, 자산 기록으로 칸을 찾아 교체한 뒤 [4/4]까지 본다.",
       mentions: ["[4/3]", "여유 0개", "이벤트 기록", "자산 기록"],
     },
     {
@@ -97,7 +97,7 @@ export const LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "이 글이 가정한 경우",
       diagram: { nodes: [OWN("이 글의 경우"), LOW("사람이 확인"), HIGH("사람이 설정")], edges: [{ from: "own", to: "low" }, { from: "low", to: "high" }], pulses: [ask("own", "low")], highlight: ["own"] },
       takeaway: "**직접 산 서버**는 **전원·BMC·RAID**부터 차례로 간다",
-      narration: "직접 산 서버를 직접 올릴 때는 전원·BMC·RAID를 확인한 다음 나누기·잠그기로 올라간다.",
+      narration: "직접 산 서버를 올릴 때는 전원·BMC·RAID를 확인한 다음 나누기·잠그기로 올라간다.",
       mentions: ["직접 산 서버", "전원·BMC·RAID", "나누기·잠그기"],
     },
     {
@@ -106,8 +106,8 @@ export const LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "8절과 9절부터",
       diagram: { nodes: [OWN("이 글의 경우", "base"), LOW("사용자 몫 아님", "muted"), HIGH("여기부터", "accent"), PROV], edges: [{ from: "low", to: "prov" }, { from: "low", to: "high", dashed: true }], highlight: ["high", "prov"] },
       takeaway: "가상 서버는 **클라우드 제공자**가 아래층을 맡는다",
-      narration: "클라우드의 가상 서버는 클라우드 제공자가 아래층을 맡음이라 전원·BMC·RAID가 사용자 몫 아님이다. 나누기·잠그기가 시작점이다.",
-      mentions: ["클라우드 제공자", "아래층을 맡음", "전원·BMC·RAID", "나누기·잠그기"],
+      narration: "클라우드의 가상 서버는 클라우드 제공자가 아래층을 맡으므로 전원·BMC·RAID가 사용자 몫이 아니다. 나누기·잠그기가 시작점이다.",
+      mentions: ["클라우드 제공자", "아래층을 맡", "전원·BMC·RAID", "나누기·잠그기"],
     },
     {
       label: "대량",
@@ -124,7 +124,7 @@ export const LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "도구와 기본값은 버전을 본다",
       diagram: { nodes: [OWN("수백 대", "base"), AUTO(), LOW("순서는 그대로"), HIGH("순서는 그대로"), PROV, GUESS], edges: [{ from: "own", to: "auto" }, { from: "own", to: "low" }, { from: "low", to: "high" }, { from: "high", to: "guess", dashed: true }], highlight: ["guess"] },
       takeaway: "**가정과 버전**에 걸린 값은 직접 재고 확인한다",
-      narration: "재구성 속도와 관리망 주소는 가정과 버전 상자에 둔다. XFS 줄이기와 SSH 기본값도 버전마다 다를 수 있어 직접 재고 확인한다.",
+      narration: "재구성 속도와 관리망 주소는 가정과 버전에 걸린 값이다. XFS 줄이기와 SSH 기본값도 버전마다 다를 수 있어 직접 재고 확인한다.",
       mentions: ["가정과 버전", "직접 재고 확인"],
     },
   ],
@@ -147,7 +147,7 @@ export const PREDICT_SHORT: ShortExplainerSpec = {
       subtitle: "5절의 식으로 답한다",
       diagram: { nodes: [SIX("accent")], marks: [{ x: 2, y: 84, text: "RAID 5 · 6 · 10을 각각 계산", anchor: "start" }], highlight: ["six"] },
       takeaway: "**디스크 6개**면 RAID 5·6·10의 용량이 어떻게 될까",
-      narration: "디스크 6개로 RAID 5, RAID 6, RAID 10을 만들면 용량·고장 수? 5절의 식을 다시 써 본다.",
+      narration: "디스크 6개로 RAID 5, RAID 6, RAID 10을 만들면 용량·고장 수는 어떻게 될까? 5절의 식을 다시 써 본다.",
       mentions: ["디스크 6개", "용량·고장 수", "RAID 5"],
     },
     {
@@ -156,7 +156,7 @@ export const PREDICT_SHORT: ShortExplainerSpec = {
       subtitle: "속도는 초당 150MB(가정)",
       diagram: { nodes: [SIX(), BIG("accent")], marks: [{ x: 2, y: 84, text: "4TB의 4배를 다시 써야 한다", anchor: "start" }, { x: 2, y: 106, text: "쓰는 속도는 그대로(가정)", anchor: "start" }], highlight: ["big"] },
       takeaway: "**16TB 디스크**는 여유 0개 구간이 얼마나 길어질까",
-      narration: "16TB 디스크를 같은 속도로 다시 채우면 여유 0개 시간? RAID 5를 계속 쓸지도 함께 따져 본다.",
+      narration: "16TB 디스크를 같은 속도로 다시 채우면 여유 0개 시간은 얼마나 될까? RAID 5를 계속 쓸지도 함께 따져 본다.",
       mentions: ["16TB 디스크", "여유 0개 시간"],
     },
     {
@@ -165,7 +165,7 @@ export const PREDICT_SHORT: ShortExplainerSpec = {
       subtitle: "석 달 뒤 /var가 찬다",
       diagram: { nodes: [SIX(), BIG(), FULL("accent")], highlight: ["full"] },
       takeaway: "**풀을 다 씀** 상태에서 /var가 차면 무엇이 남을까",
-      narration: "data에 풀을 다 씀 상태라면 /var가 차면? 남겨 둔 경우와 비교해 본다.",
+      narration: "data에 풀을 다 줬는데 /var가 차면 어떻게 될까? 남겨 둔 경우와 비교해 본다.",
       mentions: ["풀을 다 씀", "/var가 차면"],
     },
     {
@@ -174,7 +174,7 @@ export const PREDICT_SHORT: ShortExplainerSpec = {
       subtitle: "서비스 망 말고 남은 길",
       diagram: { nodes: [SIX(), BIG(), FULL(), LOCK("accent")], highlight: ["lock"] },
       takeaway: "**새 접속 거부**일 때 남은 입구는 어디에 있어야 할까",
-      narration: "새 접속 거부가 뜨면 남은 입구는? 그 입구가 서비스 망에 함께 있었다면 무엇이 문제인지 생각해 본다.",
+      narration: "새 접속 거부가 뜨면 남은 입구는 어디일까? 그 입구가 서비스 망에 함께 있었다면 무엇이 문제인지 생각해 본다.",
       mentions: ["새 접속 거부", "남은 입구는"],
     },
   ],

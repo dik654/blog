@@ -8,7 +8,7 @@ import VizFrame from "@/components/viz/VizFrame";
  * 한 mechanism: 첫 시작부터 10초 창 안에서 5번까지만 허락한다(StartLimitIntervalSec=10s, StartLimitBurst=5).
  * 주소는 9초에 생긴다(가정). 재시작 간격이 짧을수록 창 안에 시작이 몰려 먼저 한도에 걸린다.
  */
-const LABELS = ["가정", "1초: 5번", "1초: 거절", "2초: 4번", "2초: 성공", "망이 끝내 안 오면"] as const;
+const LABELS = ["가정", "1초: 5번", "1초: 거절", "2초: 4번", "2초: 성공", "주소가 안 오면"] as const;
 const X0 = 24;
 const PX = 21; // 1초당 px
 const tx = (t: number) => X0 + t * PX;

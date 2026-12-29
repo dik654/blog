@@ -58,7 +58,7 @@ export const LB_ECMP_SHORT: ShortExplainerSpec = {
         highlight: ["l3"],
       },
       takeaway: "**이동 9개**를 받으려면 **같은 답 규칙**이 필요하다",
-      narration: "해시 0~11 가운데 그대로 3개이고 이동 9개다. 분산기끼리 연결표를 공유하는 대신 혼자 계산해도 같은 답 규칙을 쓴다.",
+      narration: "해시 0~11 가운데 그대로 3개, 이동 9개다. 분산기끼리 연결표를 공유하는 대신, 혼자 계산해도 같은 답이 나오는 규칙을 쓴다.",
       mentions: ["그대로 3개", "이동 9개", "같은 답 규칙"],
     },
   ],
@@ -144,7 +144,7 @@ export const LB_FORWARD_SHORT: ShortExplainerSpec = {
         highlight: ["lb"],
       },
       takeaway: "**분산기**는 원래 패킷을 그대로 두고 **GRE**로 감싼다",
-      narration: "클라이언트가 VIP로 보낸 패킷을 분산기가 받아 서버를 목적지로 하는 바깥 머리를 GRE로 감싼다.",
+      narration: "클라이언트가 VIP로 보낸 패킷을 분산기가 받아 GRE로 감싸면서 서버를 목적지로 하는 바깥 머리를 붙인다.",
       mentions: ["클라이언트", "분산기", "GRE"],
     },
     {

@@ -130,8 +130,8 @@ export const TRACE_SHORT: ShortExplainerSpec = {
       title: "그 시각의 로그와 백업을 맞춘다",
       subtitle: "서버 세 대의 백업 시각이 바뀌어 있었다",
       diagram: grow(TRACE_NODES, TRACE_EDGES, 5),
-      takeaway: "**설정 변경** 뒤 백업 시각이 세 대가 정각으로 겹쳤다",
-      narration: "14:30 로그에 설정 변경이 있고, 백업을 비교하니 백업 시각이 세 대가 정각으로 바뀌어 버퍼가 넘쳤다.",
+      takeaway: "**설정 변경** 뒤 세 대의 백업 시각이 정각으로 겹쳤다",
+      narration: "14:30 로그에 설정 변경이 있고, 설정 백업을 비교해 백업 시각을 보니 세 대가 정각으로 바뀌어 있었다. 그래서 버퍼가 넘쳤다.",
       mentions: ["설정 변경", "14:30 로그", "백업 시각", "세 대가 정각"],
     },
     {

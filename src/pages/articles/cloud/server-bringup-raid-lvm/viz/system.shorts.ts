@@ -41,8 +41,8 @@ export const LVM_SHORT: ShortExplainerSpec = {
       },
       takeaway: "디스크를 **PV**로 만들어 저장 공간 풀 **VG**에 넣는다",
       footnote: "PV: Physical Volume, VG: Volume Group. 디스크 하나하나와 그것을 모은 풀이다.",
-      narration: "RAID 장치 8TB를 PV 1로 만들고, 그것을 VG vg0이라는 풀에 넣는다. 아직 아무것도 자르지 않아 풀 8TB가 전부 남음이다.",
-      mentions: ["PV 1", "RAID 장치 8TB", "VG vg0", "전부 남음"],
+      narration: "RAID 장치 8TB를 PV 1로 만들고, 그것을 VG vg0이라는 풀에 넣는다. 아직 아무것도 자르지 않아 풀 8TB가 전부 남아 있다.",
+      mentions: ["PV 1", "RAID 장치 8TB", "VG vg0", "전부 남"],
     },
     {
       label: "잘라 쓰기",

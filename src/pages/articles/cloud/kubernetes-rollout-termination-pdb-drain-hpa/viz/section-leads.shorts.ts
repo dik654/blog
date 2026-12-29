@@ -216,7 +216,7 @@ export const REVIEW_SPEC: ShortExplainerSpec = {
         highlight: ["q2", "a2"],
       },
       takeaway: "**허용 몇 개?**는 Ready 수에서 3을 빼서 센다",
-      narration: "drain 둘이 함께 시작하면 허용 몇 개?부터 세고, 나머지 요청이 받는 응답을 예상해 보자.",
+      narration: "drain 둘이 함께 시작하면 '허용 몇 개?'부터 따지고, 나머지 요청이 받는 응답을 예상해 보자.",
       mentions: ["drain 둘", "허용 몇 개?"],
     },
     {

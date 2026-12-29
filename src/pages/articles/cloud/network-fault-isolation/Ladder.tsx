@@ -161,7 +161,7 @@ $ ip neigh show 10.0.10.1          # FAILED / INCOMPLETE면 ARP 답이 없었음
 $ ip -s link show eth0             # RX errors, dropped
 $ ethtool eth0 | grep -E 'Speed|Duplex|Auto-negotiation'`}</pre>
         <ProgressiveDetail
-          title="duplex 불일치는 요즘도 생기나요?"
+          title="duplex 불일치는 요즘도 생길까?"
           preview="주로 10·100 Mbps 구리선에서 생긴다. 1G 구리선은 자동 협상이 필수라 드물다."
         >
           <div className={PROSE}>

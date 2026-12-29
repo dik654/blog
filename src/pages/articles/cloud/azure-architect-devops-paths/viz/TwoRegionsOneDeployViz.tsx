@@ -1,8 +1,8 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #overview 1문단 — (가정) 두 지역에 복구 가능한 구조를 만들었지만 같은 pipeline이 잘못된 설정을 두 지역에 동시에 배포했다.
- * 구조를 고른 사람은 배포 ring과 승인 단계를 정하지 않았고, 전달을 맡은 사람은 지역별 복구 목표를 몰랐다.
+ * 본문 대응: #overview 1문단 — (가정) 두 지역에 복구 가능한 구조를 만들었지만 같은 파이프라인이 잘못된 설정을 두 지역에 동시에 배포했다.
+ * 구조를 고른 사람은 배포 링과 승인 단계를 정하지 않았고, 전달을 맡은 사람은 지역별 복구 목표를 몰랐다.
  * 지역 이름(지역 A·B)은 그림용 가정이다. 복구 시간 숫자는 1절에 없으므로 적지 않는다.
  */
 const ACCENT = "#2563eb";
@@ -22,10 +22,10 @@ const SCENES = [
     note: "두 지역에 같은 서비스를 두고, 한 지역에 장애가 나면 다른 지역으로 넘어가 복구하는 구조다. 지역 하나만 망가지는 경우라면 이 구조가 버틴다.",
   },
   {
-    label: "같은 pipeline이 동시에 배포",
+    label: "같은 파이프라인이 동시에 배포",
     summary: "잘못된 설정 → 지역 A·B 동시",
     step: "push",
-    note: "pipeline은 변경을 빌드·시험·배포까지 자동으로 흘려보내는 절차다. 이 사건에서는 한 pipeline이 잘못된 설정을 두 지역에 같은 때 내보냈다.",
+    note: "파이프라인(pipeline)은 변경을 빌드·시험·배포까지 자동으로 흘려보내는 절차다. 이 사건에서는 한 파이프라인이 잘못된 설정을 두 지역에 같은 때 내보냈다.",
   },
   {
     label: "두 지역이 함께 망가짐",
@@ -35,9 +35,9 @@ const SCENES = [
   },
   {
     label: "비어 있던 두 결정",
-    summary: "ring·승인 미정 · 복구 목표 모름",
+    summary: "링·승인 미정 · 복구 목표 모름",
     step: "gaps",
-    note: "배포 ring은 변경을 한꺼번에 보내지 않고 묶음별로 차례차례 넓혀 가는 배포 단위다. 1절에 따르면 구조를 고른 사람은 ring과 승인 단계를 정하지 않았고, 전달을 맡은 사람은 지역별 복구 목표를 몰랐다.",
+    note: "배포 링(ring)은 변경을 한꺼번에 보내지 않고 묶음별로 차례차례 넓혀 가는 배포 단위다. 1절에 따르면 구조를 고른 사람은 링과 승인 단계를 정하지 않았고, 전달을 맡은 사람은 지역별 복구 목표를 몰랐다.",
   },
 ] as const satisfies readonly { label: string; summary: string; step: Step; note: string }[];
 
@@ -59,8 +59,8 @@ export default function TwoRegionsOneDeployViz() {
     <SceneShell
       eyebrow="배포 한 번, 두 지역"
       title="복구 구조가 있어도 같은 배포가 두 지역을 함께 멈출 수 있다"
-      description="1절의 가정 사건이다. 위는 배포 pipeline, 아래 두 칸은 서비스를 둔 두 지역이고 '지역 A·B'는 그림용 이름이다."
-      ariaLabel="두 지역 복구 구조와, 같은 pipeline의 동시 배포로 두 지역이 함께 실패하는 과정"
+      description="1절의 가정 사건이다. 위는 배포 파이프라인, 아래 두 칸은 서비스를 둔 두 지역이고 '지역 A·B'는 그림용 이름이다."
+      ariaLabel="두 지역 복구 구조와, 같은 파이프라인의 동시 배포로 두 지역이 함께 실패하는 과정"
       scenes={SCENES}
       render={(active) => {
         const step: Step = SCENES[active].step;
@@ -79,7 +79,7 @@ export default function TwoRegionsOneDeployViz() {
 
             <g opacity={pushing ? 1 : 0.3}>
               <rect x={115} y={8} width={130} height={40} rx={8} fill="none" stroke={ACCENT} strokeWidth={1} />
-              <text x={180} y={25} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="currentColor">pipeline</text>
+              <text x={180} y={25} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="currentColor">파이프라인</text>
               <text x={180} y={40} textAnchor="middle" fontSize={10} fill={LABEL}>{pushing ? "잘못된 설정 1건" : "배포 대기"}</text>
             </g>
             {pushing ? (
@@ -108,7 +108,7 @@ export default function TwoRegionsOneDeployViz() {
             {step === "gaps" ? (
               <>
                 <rect x={2} y={50} width={100} height={34} rx={6} fill="none" stroke={AMBER} strokeWidth={1} strokeDasharray="4 3" />
-                <text x={52} y={64} textAnchor="middle" fontSize={10} fontWeight={700} fill="#b45309">ring·승인 단계</text>
+                <text x={52} y={64} textAnchor="middle" fontSize={10} fontWeight={700} fill="#b45309">링·승인 단계</text>
                 <text x={52} y={78} textAnchor="middle" fontSize={9.5} fill="#b45309">구조 담당이 안 정함</text>
                 <rect x={60} y={166} width={240} height={26} rx={6} fill="none" stroke={AMBER} strokeWidth={1} strokeDasharray="4 3" />
                 <text x={180} y={183} textAnchor="middle" fontSize={10} fontWeight={700} fill="#b45309">지역별 복구 목표 · 전달 담당이 모름</text>

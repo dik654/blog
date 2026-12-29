@@ -38,7 +38,7 @@ export const KP_OVERVIEW: ShortExplainerSpec = {
         highlight: ["stop", "more"],
       },
       takeaway: "**멈춘 곳**은 네 후보를 확인해야 정해진다",
-      narration: "timeout에는 응답한 곳이 없다. 멈춘 곳이 주소 선택, route인지, 남은 후보인 정책과 listener인지 더 확인해야 한다.",
+      narration: "timeout에는 응답한 곳이 없다. 멈춘 곳이 주소 선택이나 route인지, 남은 후보인 정책이나 listener인지 더 확인해야 한다.",
       mentions: ["멈춘 곳", "남은 후보", "timeout"],
     },
     {
@@ -122,7 +122,7 @@ export const KP_CASE: ShortExplainerSpec = {
       subtitle: "node B의 Pod",
       diagram: { nodes: [N("cli", "client", "10.244.1.12", C[0], R[0]), N("vip", "가상 주소", "10.96.20.15", C[1], R[0], "muted"), N("back", "선택된 Pod", "10.244.2.34", C[1], R[1], "accent")], edges: [{ from: "cli", to: "vip" }, { from: "vip", to: "back" }], pulses: [{ from: "vip", to: "back", kind: "request" }], highlight: ["back"] },
       takeaway: "**선택된 Pod**는 10.244.2.34의 8080이다",
-      narration: "준비된 server 가운데 node B의 10.244.2.34가 고른 결과다. 선택된 Pod가 실제 목적지다.",
+      narration: "준비된 server 가운데 node B의 10.244.2.34가 뽑힌다. 이 선택된 Pod가 실제 목적지다.",
       mentions: ["선택된 Pod", "10.244.2.34"],
     },
     {
@@ -332,7 +332,7 @@ const GW = (tone: ShortNode["tone"] = "base") => N("gw", "Gateway API", "새 L7 
 const CAL = (tone: ShortNode["tone"] = "base") => N("cal", "Calico mode", "설치마다 다름", C[0], R[2], tone);
 export const KP_SOURCE: ShortExplainerSpec = {
   id: "kp-source",
-  tag: "11절 현재화",
+  tag: "11절 바뀐 점",
   question: "지금도 맞을까?",
   scenes: [
     {

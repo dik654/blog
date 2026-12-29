@@ -76,7 +76,7 @@ export const AZ200_CASE_SHORT: ShortExplainerSpec = {
       subtitle: "100 = 60 + 40",
       diagram: { nodes: [K_REQ, K_CACHE, K_MISS], edges: K_EDGES.slice(0, 2), pulses: [send("req", "cache"), send("req", "miss", 0.4)], highlight: ["cache", "miss"] },
       takeaway: "**60건**은 바로 찾고 **40건**은 검색한다",
-      narration: "가정한 문서 검색 API의 전체 요청은 분당 100건이다. Redis에서 캐시 적중이 되는 것은 60건이고, 나머지 40건은 벡터 검색으로 간다.",
+      narration: "가정한 문서 검색 API의 전체 요청은 분당 100건이다. Redis에서 캐시 적중은 60건이고, 나머지 40건은 벡터 검색으로 간다.",
       mentions: ["전체 요청", "분당 100건", "캐시 적중", "60건", "40건", "벡터 검색"],
     },
     {
@@ -223,8 +223,8 @@ export const AZ200_SOURCE_SHORT: ShortExplainerSpec = {
       subtitle: "범위에 못 미침",
       diagram: { nodes: [S_GUIDE, S_BASE, S_RUN, S_MSG, S_COS, S_ONE], edges: [E("guide", "base"), E("guide", "run")], highlight: ["one"] },
       takeaway: "**모델 호출만**으로는 **범위에 모자람**",
-      narration: "모델 호출만 다루는 튜토리얼 하나로는 범위에 모자람이 생긴다.",
-      mentions: ["모델 호출만", "범위에 모자람"],
+      narration: "모델 호출만 다루는 튜토리얼 하나로는 범위에 못 미친다.",
+      mentions: ["모델 호출만", "범위에"],
     },
     {
       label: "자료",
@@ -266,7 +266,7 @@ export const AZ200_COMPARE_SHORT: ShortExplainerSpec = {
       subtitle: "컨테이너·벡터·AI 자료",
       diagram: { nodes: [X_OLD, X_NEW, X_BASE, X_AI], edges: [E("old", "base"), E("new", "ai")], highlight: ["ai"] },
       takeaway: "**AI-200**은 **컨테이너·벡터**가 **더 중심**이다",
-      narration: "AI-200은 컨테이너 운영, 벡터 검색, AI 자료 경로를 더 중심에 둔다. 컨테이너·벡터 쪽이 그 자리다.",
+      narration: "AI-200은 컨테이너·벡터, 곧 컨테이너 운영과 벡터 검색, 그리고 AI 자료 경로를 더 중심에 둔다.",
       mentions: ["AI-200", "더 중심", "컨테이너·벡터"],
     },
     {
@@ -286,7 +286,7 @@ const L_CASE = N("case", "100건 사례", "가정한 요청", 0, 0);
 const L_DEP = N("dep", "배포", "Apps 또는 AKS", 1, 0, "accent");
 const L_WIRE = N("wire", "한 요청 연결", "캐시·큐·추적", 1, 1);
 const L_FAIL = N("fail", "장애 주입", "권한·인덱스", 0, 1, "warn");
-const L_DLQ = N("dlq", "죽은 편지", "처리 못 함", 0, 2, "warn");
+const L_DLQ = N("dlq", "데드 레터", "처리 못 함", 0, 2, "warn");
 const L_REC = N("rec", "복구 전후", "지연·로그", 1, 2, "accent");
 const L_CHK = N("chk", "접수 직전", "변경일 확인", 0, 3, "store");
 const L_COST = N("cost", "비용·삭제", "절차를 기록", 1, 3, "store");
@@ -310,9 +310,9 @@ export const AZ200_LIMITS_SHORT: ShortExplainerSpec = {
       title: "일부러 고장을 넣는다",
       subtitle: "권한·인덱스·메시지",
       diagram: { nodes: [L_CASE, L_DEP, L_WIRE, L_FAIL, L_DLQ], edges: [E("case", "dep"), E("dep", "wire"), E("wire", "fail"), E("fail", "dlq")], highlight: ["fail", "dlq"] },
-      takeaway: "**장애 주입**은 권한, 인덱스, **죽은 편지**다",
-      narration: "장애 주입은 비밀 권한 제거, 잘못된 인덱스, 죽은 편지 메시지 같은 것이다.",
-      mentions: ["장애 주입", "죽은 편지"],
+      takeaway: "**장애 주입**은 권한, 인덱스, **데드 레터**다",
+      narration: "장애 주입으로는 비밀 권한 제거, 잘못된 인덱스, 데드 레터 메시지 같은 고장을 일부러 넣는다.",
+      mentions: ["장애 주입", "데드 레터"],
     },
     {
       label: "기록",

@@ -141,7 +141,7 @@ export const azureAz104Data: CloudCertificationArticleData = {
   overviewFlow: { title: "Azure 환경 한 묶음을 운영하는 순서", steps: [
     { actor: "범위와 자원", movement: "신원·RBAC·Policy를 잡은 뒤 저장소와 컴퓨팅을 배치한다.", receives: "관리 가능한 환경" },
     { actor: "연결과 보호", movement: "VNet·NSG·DNS·사설 끝점으로 요청이 지날 길을 낸다.", receives: "허용된 통신" },
-    { actor: "관측과 복구", movement: "지표·로그·백업·장애 조치로 결과를 검증하기", receives: "운영 증거" },
+    { actor: "관측과 복구", movement: "지표·로그·백업·장애 조치로 결과를 검증한다.", receives: "운영 증거" },
   ] },
   numericCase: { title: "12개 자원의 관리 범위", steps: [
     { label: "web 그룹", value: "8개", detail: "개발자 변경 허용" },
@@ -188,8 +188,8 @@ export const azureArchitectDevopsData: CloudCertificationArticleData = {
   engineeringDepth: azureArchitectDevopsDepth,
   sections: [
     { id: "overview", level: "S", title: "1. 복구 구조는 맞았는데 배포 한 번에 두 지역이 함께 망가졌다", bridge: "구조를 설계하는 쪽과 변경을 전달하는 쪽의 빈칸은 서로 달랐다. 같은 사건에서 두 역할이 내릴 결정을 나눠 본다.", paragraphs: [
-      "(가정) 두 지역에 복구 가능한 구조를 만들었는데, 같은 pipeline이 잘못된 설정을 두 지역에 동시에 배포해 버렸다. 구조를 고른 사람은 배포 ring과 승인 단계를 정하지 않았고, 전달을 맡은 사람은 지역별 복구 목표를 몰랐다.",
-      "그래서 상위 자격 경로를 난도 순서만 보고 고르면 곤란하다. 요구를 신원·데이터·복구와 인프라 구조로 바꾸는 판단을 맡을지, 변경을 빌드·시험·승인·배포·관측·rollback하는 판단을 맡을지부터 정해야 한다.",
+      "(가정) 두 지역에 복구 가능한 구조를 만들었는데, 같은 파이프라인이 잘못된 설정을 두 지역에 동시에 배포해 버렸다. 구조를 고른 사람은 배포 링과 승인 단계를 정하지 않았고, 전달을 맡은 사람은 지역별 복구 목표를 몰랐다.",
+      "그래서 상위 자격 경로를 난도 순서만 보고 고르면 곤란하다. 요구를 신원·데이터·복구와 인프라 구조로 바꾸는 판단을 맡을지, 변경을 빌드·시험·승인·배포·관측·롤백하는 판단을 맡을지부터 정해야 한다.",
     ] },
     { id: "black-box", level: "B", title: "2. 설계는 무엇을 만들지, DevOps는 변경이 어떻게 흐를지", bridge: "두 역할의 경계가 잡혔다. 이제 한 서비스의 복구 목표와 배포 목표를 숫자로 정해 본다.", paragraphs: [
       "설계자는 사업 요구를 받아 신원·거버넌스·관측, 저장, 연속성, 인프라의 선택으로 바꾼다. DevOps 엔지니어가 잇는 것은 작업 추적과 소스 관리, 빌드·릴리스 파이프라인, 보안, 관측 피드백이다.",
@@ -221,12 +221,12 @@ export const azureArchitectDevopsData: CloudCertificationArticleData = {
       "공부할 때는 서비스 기능을 외우는 데서 멈추지 말고 요구 조건과 제약, 고른 구조, 포기한 대안과 그 교환을 설계 기록으로 남긴다. 복구 목표와 데이터 요구는 숫자로 적는다.",
     ] },
     { id: "comparison", level: "6", title: "9. AZ-400의 절반 이상은 빌드·릴리스 파이프라인", bridge: "AZ-305의 무게 중심은 확인했다. AZ-400의 공식 비중을 나란히 놓고 실습 우선순위를 정한다.", paragraphs: [
-      "AZ-400의 비중은 프로세스와 소통 10~15%, 소스 관리 10~15%, 빌드·릴리스 파이프라인 50~55%, 보안·규정 10~15%, 관측 전략 5~10%다. 파이프라인이 절반을 넘지만, 전달이 어떤 조건에서 이뤄지는지는 나머지 영역이 정한다.",
+      "AZ-400의 비중은 프로세스와 소통 10~15%, 소스 관리 10~15%, 빌드·릴리스 파이프라인 50~55%, 보안·규정 10~15%, 관측 전략 5~10%다. 파이프라인이 절반 이상이지만, 전달이 어떤 조건에서 이뤄지는지는 나머지 영역이 정한다.",
       "실습은 한 저장소에서 브랜치 보호, 빌드 캐시, 시험, 산출물 서명, 환경 승인, 비밀 관리, 단계 배포, 관측 피드백을 차례로 잇는 식이 좋다. 성공한 실행 한 번보다는 실패하고 멈추고 되돌리는 모습을 보여 준다.",
     ] },
     { id: "limits", level: "7", title: "10. AZ-204 자료는 기술 참고로만, 현행 자격 표시는 금물", bridge: "두 현행 상위 시험을 비교했다. 마지막으로 오래된 자료를 어디까지 다시 써도 안전한지 선을 긋는다.", paragraphs: [
       "AZ-204의 Functions·App Service·Cosmos DB·Blob·Entra ID·Key Vault·메시징 범위는 애플리케이션 실습에 도움이 된다. 다만 시험 예약과 자격 경로 정보는 폐지 전 자료라서 최신 로드맵으로 쓰지 않는다. AI 백엔드가 목표라면 별도 AI-200 글의 현행 범위를 따른다.",
-      "시험과 자격은 계속 바뀐다. 접수 직전에 Microsoft Learn의 공식 study guide와 자격 prerequisites를 다시 확인하고, 확인한 날짜를 학습 노트에 남긴다.",
+      "시험과 자격은 계속 바뀐다. 접수 직전에 Microsoft Learn의 공식 study guide와 자격 선행 조건을 다시 확인하고, 확인한 날짜를 학습 노트에 남긴다.",
     ] },
   ],
   overviewFlow: { title: "같은 변경을 보는 두 상위 경로", steps: [
@@ -295,7 +295,7 @@ export const azureAi200Data: CloudCertificationArticleData = {
     ] },
     { id: "need", level: "2", title: "5. 기능은 맞는데 서비스가 깨지는 이유", bridge: "서비스를 고르는 기준까지 섰다. 자격 범위는 왜 보안·관측·문제 해결까지 뻗어 있을까?", paragraphs: [
       "컨테이너가 떠 있더라도 환경 변수와 비밀이 섞여 있으면 교체와 권한 관리가 어렵다. 큐를 두었어도 중복 처리 규칙과 배달 못 한 메시지의 보관 규칙이 없으면, 주문 같은 작업이 사라지거나 두 번 실행될 수 있다.",
-      "로그를 아무리 많이 모아도 한 요청의 실행·검색·큐 처리를 이어 보지 못하면 첫 실패를 찾기 어렵다. 그래서 관리 ID·Key Vault, 재시도·죽은 편지 큐, OpenTelemetry trace ID와 KQL 조회를 한 경로에 붙인다.",
+      "로그를 아무리 많이 모아도 한 요청의 실행·검색·큐 처리를 이어 보지 못하면 첫 실패를 찾기 어렵다. 그래서 관리 ID·Key Vault, 재시도·데드 레터 큐, OpenTelemetry trace ID와 KQL 조회를 한 경로에 붙인다.",
     ] },
     { id: "names", level: "3", title: "6. 자격 이름과 네 공식 영역", bridge: "이름 없이 그렸던 요청 경로에 Microsoft가 쓰는 시험 영역과 서비스 이름이 붙었다.", paragraphs: [
       "현행 자격 이름은 Microsoft Certified: Azure AI Cloud Developer Associate, 시험은 AI-200이다. 2026년 10월 7일 기준 비중은 컨테이너 솔루션 20~25%, Azure 데이터 서비스를 쓴 AI 솔루션 30~35%, Azure 서비스 연결·사용 20~25%, 보안·관측·문제 해결 20~25%다.",
@@ -303,7 +303,7 @@ export const azureAi200Data: CloudCertificationArticleData = {
     ] },
     { id: "mechanism", level: "4", title: "7. 첫 실패 관문을 찾는 순서", bridge: "공식 이름이 붙은 요청 경로 위에서라면, 시험 보기를 풀 때나 실무 장애를 볼 때나 같은 진단 순서를 쓸 수 있다.", paragraphs: [
       "먼저 배포된 컨테이너 revision과 환경 설정부터 확인한다. 관리 ID에는 비밀과 데이터에 필요한 권한만 남기고, 캐시 miss가 난 뒤의 벡터 질의는 지연과 비용 단위를 확인한다.",
-      "오래 걸리는 작업은 큐에 넣고 메시지 ID로 중복을 막은 다음, trace ID로 입구부터 데이터·큐까지 이어 살핀다. 실패한 메시지는 죽은 편지 큐와 로그를 보며 원인을 바로잡고 다시 처리한다.",
+      "오래 걸리는 작업은 큐에 넣고 메시지 ID로 중복을 막은 다음, trace ID로 입구부터 데이터·큐까지 이어 살핀다. 실패한 메시지는 데드 레터 큐와 로그를 보며 원인을 바로잡고 다시 처리한다.",
     ] },
     { id: "source", level: "5", title: "8. 공식 가이드가 전제하는 경험", bridge: "진단 절차가 갖춰졌으니, 현재 가이드가 실제로 요구하는 선수 능력과 세부 과제에 맞춰 보자.", paragraphs: [
       "공식 가이드가 요구하는 경험은 Azure 및 외부 SDK, 데이터 관리, 관측과 문제 해결, 메시징과 이벤트, 벡터 데이터베이스, Python, 컨테이너 애플리케이션이다. 모델 API를 부르는 튜토리얼 하나만으로는 이 범위를 덮지 못한다.",
@@ -314,7 +314,7 @@ export const azureAi200Data: CloudCertificationArticleData = {
       "따라서 AZ-204 강의를 끝냈다는 이유만으로 AI-200 준비가 끝난 것은 아니다. 공식 가이드의 네 영역마다 직접 만든 산출물과 실패 복구 기록이 있는지 다시 확인한다.",
     ] },
     { id: "limits", level: "7", title: "10. 작은 AI 백엔드의 실패 기록 남기기", bridge: "현행 경로와 오래된 자료의 경계가 정해졌다. 취업 포트폴리오에는 최소한 어떤 증거를 남기면 될까?", paragraphs: [
-      "분당 100건 사례를 Container Apps나 AKS에 배포하고 Redis 캐시·벡터 검색·Service Bus·Key Vault·OpenTelemetry를 한 요청에 연결한다. 그런 다음 비밀 권한 제거, 잘못된 인덱스, 죽은 편지 메시지 같은 장애를 주입해 복구 전후의 지연과 로그를 남긴다.",
+      "분당 100건 사례를 Container Apps나 AKS에 배포하고 Redis 캐시·벡터 검색·Service Bus·Key Vault·OpenTelemetry를 한 요청에 연결한다. 그런 다음 비밀 권한 제거, 잘못된 인덱스, 데드 레터 메시지 같은 장애를 주입해 복구 전후의 지연과 로그를 남긴다.",
       "시험 범위는 바뀔 수 있고 Preview 기능도 널리 쓰이면 나올 수 있다. 접수 직전에는 공식 가이드의 변경일과 언어별 갱신 차이를 확인하고, 실습 비용과 자원 삭제 절차도 적어 둔다.",
     ] },
   ],
@@ -330,13 +330,13 @@ export const azureAi200Data: CloudCertificationArticleData = {
     { label: "비동기 갱신", value: "5건", detail: "Service Bus로 분리" },
   ] },
   decision: { title: "AI-200 서비스 선택 신호", question: "지금 요청에서 막히는 것은 보관·배포·검색 가운데 어느 쪽일까?", options: [
-    { signal: "오래 걸리는 갱신을 응답에서 분리해 실패 메시지를 보관한다.", choose: "Service Bus", why: "작업을 큐에 저장하고 재시도·죽은 편지 처리까지 운영한다." },
-    { signal: "새 container image를 10% 요청에 먼저 내보낸 뒤 관찰한다.", choose: "Container Apps revision", why: "revision별로 트래픽과 환경 설정을 나눠 단계 배포한다." },
-    { signal: "거래 자료와 embedding을 함께 질의하고 메타데이터로 거른다.", choose: "PostgreSQL + pgvector", why: "관계형 조건과 벡터 유사도 검색을 같은 자료 모델에서 다룬다." },
+    { signal: "오래 걸리는 갱신을 응답에서 분리해 실패 메시지를 보관한다.", choose: "Service Bus", why: "작업을 큐에 저장하고 재시도·데드 레터 처리까지 운영한다." },
+    { signal: "새 컨테이너 이미지를 10% 요청에 먼저 내보낸 뒤 관찰한다.", choose: "Container Apps revision", why: "revision별로 트래픽과 환경 설정을 나눠 단계 배포한다." },
+    { signal: "거래 자료와 임베딩을 함께 질의하고 메타데이터로 거른다.", choose: "PostgreSQL + pgvector", why: "관계형 조건과 벡터 유사도 검색을 같은 자료 모델에서 다룬다." },
   ] },
   terms: { title: "AI-200 백엔드의 세 핵심 이름", items: [
     { term: "컨테이너 revision", description: "코드와 설정이 고정된 배포 버전을 따로 실행하고 트래픽을 나눌 수 있는 단위다.", example: "새 버전에 요청 10%만 보내 오류율을 확인한다.", boundary: "데이터 스키마와 외부 서비스까지 자동으로 이전하는 단위는 아니다." },
-    { term: "벡터 검색 경로", description: "질문을 embedding으로 바꾸고 인덱스에서 가까운 자료를 찾아 메타데이터 조건과 함께 반환하는 흐름이다.", example: "40건의 cache miss를 문서 종류로 거른 뒤 유사도 순으로 찾는다.", boundary: "벡터가 가깝다고 사실에 맞는 답이나 접근 권한이 자동으로 보장되지는 않는다." },
+    { term: "벡터 검색 경로", description: "질문을 임베딩으로 바꾸고 인덱스에서 가까운 자료를 찾아 메타데이터 조건과 함께 반환하는 흐름이다.", example: "40건의 캐시 miss를 문서 종류로 거른 뒤 유사도 순으로 찾는다.", boundary: "벡터가 가깝다고 사실에 맞는 답이나 접근 권한이 자동으로 보장되지는 않는다." },
     { term: "운영 가능성 고리", description: "추적·로그·지표로 실패를 찾고, 구성·코드·메시지를 고친 뒤 같은 요청으로 다시 확인하는 과정이다.", example: "trace ID로 늦은 벡터 질의를 찾아 인덱스를 고친 뒤 지연을 비교한다.", boundary: "관측 자료를 모으기만 해서는 경보 기준과 복구 절차가 생기지 않는다." },
   ] },
   algorithm: { title: "AI 검색 요청 한 건의 진단", input: ["배포 revision", "관리 ID", "요청 100건/분", "캐시·벡터 저장소", "작업 큐", "trace ID"], steps: [
@@ -346,7 +346,7 @@ export const azureAi200Data: CloudCertificationArticleData = {
     { code: "if 긴_작업: Service_Bus에_작업_ID와_함께_넣는다()", note: "응답 시간과 갱신 시간을 떼어 놓고 중복을 막는다." },
     { code: "trace_ID로_실행·자료·큐_구간을_잇는다()", note: "첫 실패와 가장 긴 구간이 여기서 드러난다." },
     { code: "최소_수정_뒤_같은_100건을_다시_보낸다()", note: "복구 전후의 지연·실패·비용을 비교한다." },
-  ], output: "첫 실패 관문 + 최소 수정 + 복구 전후 운영 기록", repeatUntil: "오류·지연·죽은 편지 메시지가 목표 안에 들고 비밀 노출이 없을 때까지 반복한다." },
+  ], output: "첫 실패 관문 + 최소 수정 + 복구 전후 운영 기록", repeatUntil: "오류·지연·데드 레터 메시지가 목표 안에 들고 비밀 노출이 없을 때까지 반복한다." },
   examScope: { title: "AI-200 공식 영역", asOf: "Skills measured as of October 7, 2026 · page updated October 15, 2026", domains: [
     { name: "Develop containerized solutions", weight: "20–25%", focus: "ACR image와 App Service·Container Apps·AKS 배포, 확장과 문제 해결을 다룬다." },
     { name: "Develop AI solutions using data services", weight: "30–35%", focus: "Cosmos DB·PostgreSQL·Redis의 질의·인덱스·벡터 검색과 성능을 다룬다." },

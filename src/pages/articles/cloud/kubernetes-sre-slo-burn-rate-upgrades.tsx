@@ -77,7 +77,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
           <KubernetesSeriesLocator current="operations" question="사용자 영향과 원인 지표를 어떤 기준으로 연결해 알림·변경·복구를 결정할까?" bridge="checkout 경로의 지표를 사용자 영향과 연결해 알림·변경·복구를 결정하는 과정을 따라간다." />
           <div className={prose}>
             <p>
-              2019년 1월 7일 Zalando의 한 Kubernetes cluster에서 CoreDNS Pod들이 동시에 OOMKill되더니, 다시 뜨자마자 같은 부하에 또 죽기를 반복했다. cluster 안의 이름 해석이 모두 멎은 채 고객은 한 시간 넘게 오류 페이지를 봤는데, 사후 보고서의 기여 요인에는 memory limit 100Mi가 아닌 것도 하나 적혀 있다.
+              2019년 1월 7일 Zalando의 한 Kubernetes cluster에서 CoreDNS Pod들이 동시에 OOMKill되더니, 다시 뜨자마자 같은 부하에 또 죽기를 반복했다. cluster 안의 이름 해석이 모두 멎은 채 고객은 한 시간 넘게 오류 페이지를 봤는데, 사후 보고서의 기여 요인에는 memory limit 100Mi 말고도 하나가 더 적혀 있다.
             </p>
             <p>
               cluster 안에서 cluster를 감시하던 monitoring이 cluster와 함께 멈추는 바람에 당직자 호출까지 늦어진 것이다.
@@ -191,7 +191,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
           </div>
           <ExplainedFormula
             question="어떤 창에서 burn rate 몇 배가 budget 몇 %를 쓸까?"
-            idea="burn rate는 허용 속도의 배수이고, 창 길이를 SLO 기간으로 나눈 비율만큼 budget을 쓴다."
+            idea="burn rate는 허용 속도의 배수이고, 창 길이를 SLO 기간으로 나눈 비율에 이 배수를 곱한 만큼 budget을 쓴다."
             formula={"\\text{consumed}=\\text{burn rate}\\times\\frac{\\text{window}}{\\text{period}}"}
             annotatedFormula={"\\underbrace{\\text{consumed}}_{\\text{budget 중 쓴 비율}}=\\underbrace{\\text{burn rate}}_{\\text{실패율}\\div(1-\\text{SLO})}\\times\\underbrace{\\frac{\\text{window}}{\\text{period}}}_{\\text{창이 기간에서 차지하는 몫}}"}
             operations={[
@@ -496,12 +496,12 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
           <ShortExplainer spec={SRE_DECISION} />
           <div className="not-prose grid gap-3 md:grid-cols-2">
             {[
-              ["상태", "proposed · 대상 환경에서 아직 미측정 [?]"],
-              ["소유권", "Gateway가 SLI를 기록하고 Alertmanager가 알림 상태를 소유한다 [A]"],
-              ["최소 구성", "외부 synthetic check + Gateway 오류율·지연 + Pod·Node 원인 지표 [A]"],
-              ["가설", "multiwindow 경보가 단일 1시간 창보다 탐지 지연과 해제 지연을 함께 줄인다 [A]"],
-              ["검증", "고정 요청률에서 3·10·60분 장애를 주고 MTTD·오탐·해제 시간을 비교한다 [?]"],
-              ["되돌리기", "새 규칙을 mute하고 기존 경보를 다시 활성화하되 시계열과 incident ID는 보존한다 [A]"],
+              ["상태", "제안 단계 · 대상 환경에서 아직 측정하지 않음"],
+              ["소유권", "Gateway가 SLI를 기록하고 Alertmanager가 알림 상태를 소유한다"],
+              ["최소 구성", "외부 synthetic check + Gateway 오류율·지연 + Pod·Node 원인 지표"],
+              ["가설", "multiwindow 경보가 단일 1시간 창보다 탐지 지연과 해제 지연을 함께 줄인다"],
+              ["검증", "고정 요청률에서 3·10·60분 장애를 주고 MTTD·오탐·해제 시간을 비교한다"],
+              ["되돌리기", "새 규칙을 mute하고 기존 경보를 다시 활성화하되 시계열과 incident ID는 보존한다"],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl border border-border p-4">
                 <strong className="text-sm text-primary">{label}</strong>

@@ -198,7 +198,7 @@ export const MTU_SHORT: ShortExplainerSpec = {
       diagram: grow(MT_NODES, MT_EDGES, 6, { swap: TOO_BIG }),
       takeaway: "**MSS 줄이기**: 1400 − 40 = 1360으로 맞춤",
       footnote: "MSS: TCP 한 조각에 싣는 데이터 크기. IP 20 + TCP 20바이트 헤더를 뺀 값",
-      narration: "라우터 같은 경계 장비가 연결을 여는 패킷의 MSS 줄이기를 해 준다. 1400에서 헤더 40을 뺀 1360으로 맞추면 꽉 찬 패킷도 구간에 들어간다.",
+      narration: "라우터 같은 경계 장비가 MSS 줄이기, 곧 연결을 여는 패킷에 적힌 MSS를 낮추는 일을 해 준다. 1400에서 헤더 40을 뺀 1360으로 맞추면 꽉 찬 패킷도 구간에 들어간다.",
       mentions: ["라우터", "MSS 줄이기", "1360으로"],
     },
     {

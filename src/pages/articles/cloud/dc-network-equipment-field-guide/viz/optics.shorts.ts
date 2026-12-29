@@ -33,7 +33,7 @@ export const OPTICS_SHORT: ShortExplainerSpec = {
       label: "틀",
       title: "포트는 틀만 정한다",
       subtitle: "거리와 매체는 꽂는 것이 정한다",
-      diagram: grow(NODES, EDGES, 2, { highlight: ["dac"], marks: [{ x: 144, y: 112, text: "거리가 늘수록 위로 → 아래로", anchor: "middle" }, { x: 144, y: 160, text: "모듈 값도 같이 오른다", anchor: "middle", tone: "muted" }] }),
+      diagram: grow(NODES, EDGES, 2, { highlight: ["dac"], marks: [{ x: 144, y: 112, text: "위에서 아래로 거리가 는다", anchor: "middle" }, { x: 144, y: 160, text: "모듈 값도 같이 오른다", anchor: "middle", tone: "muted" }] }),
       takeaway: "**포트 틀**은 모양만 정하고 거리는 꽂는 것이 정한다",
       narration: "SFP28부터 OSFP까지 포트 틀은 모양만 정할 뿐이고, 가장 가까운 거리는 구리 DAC가 3m 안팎까지 맡는다.",
       mentions: ["포트 틀", "구리 DAC", "3m"],

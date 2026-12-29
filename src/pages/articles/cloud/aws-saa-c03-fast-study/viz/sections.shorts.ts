@@ -75,8 +75,8 @@ export const SAA_AXES_SHORT: ShortExplainerSpec = {
         highlight: ["front", "back"],
       },
       takeaway: "**정적·API**와 **주문·비동기**를 갈라 본다",
-      narration: "정적 콘텐츠와 상태 없음의 API는 정적·API로, 주문 데이터와 비동기 작업은 주문·비동기로 나눈다.",
-      mentions: ["정적·API", "상태 없음", "주문·비동기"],
+      narration: "정적 콘텐츠와 상태 없는 API는 정적·API로, 주문 데이터와 비동기 작업은 주문·비동기로 나눈다.",
+      mentions: ["정적·API", "상태 없", "주문·비동기"],
     },
     {
       label: "연결",
@@ -105,7 +105,7 @@ export const SAA_CASE_SHORT: ShortExplainerSpec = {
       subtitle: "정적 파일 500GB",
       diagram: { nodes: [N("load", "초당 요청", "100→1,000", 0, 0, "accent"), N("file", "정적 파일", "500GB", 0, 1)], highlight: ["load"] },
       takeaway: "**초당 요청**은 **100→1,000**으로 10배가 된다",
-      narration: "평소 초당 요청은 100→1,000으로 뛰고, 정적 파일은 500GB다.",
+      narration: "행사 때 초당 요청은 100→1,000으로 뛰고, 정적 파일은 500GB다.",
       mentions: ["초당 요청", "100→1,000", "정적 파일", "500GB"],
     },
     {
@@ -129,9 +129,9 @@ export const SAA_CASE_SHORT: ShortExplainerSpec = {
         edges: [{ from: "team", to: "big", dashed: true }],
         highlight: ["big"],
       },
-      takeaway: "**큰 서버 1대**는 **장애=전체 중단**이다",
-      narration: "큰 서버 1대는 장애=전체 중단이다. 행사 뒤에도 비용이 남고 운영 인원 두 명이 패치와 백업을 맡는다.",
-      mentions: ["큰 서버 1대", "장애=전체 중단", "운영 인원", "두 명"],
+      takeaway: "**큰 서버 1대**의 장애는 곧 **전체 중단**이다",
+      narration: "큰 서버 1대의 장애는 곧 전체 중단이다. 행사 뒤에도 비용이 남고 운영 인원 두 명이 패치와 백업을 맡는다.",
+      mentions: ["큰 서버 1대", "전체 중단", "운영 인원", "두 명"],
     },
   ],
 };
@@ -370,8 +370,8 @@ export const SAA_LAB_SHORT: ShortExplainerSpec = {
         highlight: ["hc", "twice"],
       },
       takeaway: "**상태 검사** 제외와 **큐 두 번**의 중복을 확인한다",
-      narration: "앱 하나 내림 뒤 상태 검사가 제외하는지 확인하고, 큐 두 번 전송에도 중복 없음을 만든다.",
-      mentions: ["하나 내림", "상태 검사", "큐 두 번", "중복 없음"],
+      narration: "앱을 하나 내리고 상태 검사가 그 앱을 제외하는지 확인한다. 큐에 두 번 보내도 중복이 생기지 않게 만든다.",
+      mentions: ["하나 내", "상태 검사", "두 번", "중복"],
     },
     {
       label: "범위",

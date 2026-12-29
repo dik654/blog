@@ -194,7 +194,7 @@ export default function ConceptOwnerMapViz() {
 
   return (
     <VizFrame
-      eyebrow="Pod journey"
+      eyebrow="Pod 경로"
       title="세 번째 checkout Pod가 사용자 요청을 받을 때까지"
       description="장면마다 바뀌는 것은 담당 프로그램, API에 남는 성공 증거, 그 자리에서 보이는 대표 실패다. 박스 위치는 움직이지 않는다."
       note="수치는 동작을 설명하기 위한 가정이다. 각 단계의 기본값과 소스 근거는 연결된 글에서 확인한다."

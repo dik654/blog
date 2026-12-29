@@ -82,7 +82,7 @@ export default function LoadSplitViz() {
     <VizFrame
       eyebrow="Load average split"
       title="같은 30이 CPU 줄에서 오는지 D 줄에서 오는지 센다"
-      description="파란 칸은 CPU 위에서 도는 task, 하늘색 칸은 CPU를 기다리는 task, 주황 칸은 디스크 등을 끊김 없이 기다리는 task다. 회색 칸은 잠들어 있지만 load에 더하지 않는 task를 나타낸다."
+      description="파란 칸은 CPU 위에서 도는 task, 하늘색 칸은 CPU를 기다리는 task, 주황 칸은 디스크 등을 깨울 수 없는 잠으로 기다리는 task다. 회색 칸은 잠들어 있지만 load에 더하지 않는 task를 나타낸다."
       note="32 CPU 장면은 Gregg 글의 vmstat 출력이다. 16 vCPU 세 장면의 task 수는 설명용 가정이다."
     >
       <div

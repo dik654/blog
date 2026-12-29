@@ -79,7 +79,7 @@ export const CLF_CLUES_SHORT: ShortExplainerSpec = {
     },
     {
       label: "역할",
-      title: "말버릇마다 역할이 하나씩 붙는다",
+      title: "문제 표현마다 역할이 하나씩 붙는다",
       subtitle: "단서 네 개",
       diagram: { nodes: [bbQ, bbA, bbB, bbC], edges: [go("q", "a"), go("q", "b"), go("q", "c")], highlight: ["b", "c"] },
       takeaway: "**사용량 급증**은 **탄력성**, **키로 저장**은 **객체 저장**",
@@ -158,7 +158,7 @@ export const CLF_ADOPT_SHORT: ShortExplainerSpec = {
       subtitle: "클라우드 개념",
       diagram: { nodes: [pcWhy, pcSec], edges: [go("why", "sec")], highlight: ["why"] },
       takeaway: "**도입 이유**를 정해야 **책임 정하기**로 간다",
-      narration: "회사는 클라우드의 가치와 이전 이유부터 따지고, 다음으로 계정·데이터와 규정 책임을 정하는 책임 정하기로 간다.",
+      narration: "회사는 클라우드의 가치와 이전 이유부터 따지고, 다음으로 계정·데이터와 규정의 책임 정하기로 간다.",
       mentions: ["도입 이유", "책임 정하기"],
     },
     {
@@ -247,7 +247,7 @@ export const CLF_GUIDE_SHORT: ShortExplainerSpec = {
     {
       label: "목록",
       title: "목록 순서는 중요도가 아니다",
-      subtitle: "위에서부터 X",
+      subtitle: "순서는 단서가 아니다",
       diagram: { nodes: [scGuide, scTask, scList], edges: [go("g", "t"), go("g", "l", { dashed: true })], highlight: ["l"] },
       takeaway: "**서비스 목록**을 위에서부터 외울 근거는 없다",
       narration: "가이드는 서비스 목록의 순서나 위치가 중요도를 뜻하지 않는다고 밝힌다.",
@@ -259,7 +259,7 @@ export const CLF_GUIDE_SHORT: ShortExplainerSpec = {
       subtitle: "바뀔 수 있음",
       diagram: { nodes: [scGuide, scTask, scList, scNew], edges: [go("g", "t"), go("g", "l", { dashed: true }), go("t", "n")], highlight: ["n"] },
       takeaway: "**접수 전**에 **최신 PDF**로 범위를 확인한다",
-      narration: "기술과 개념 목록은 비포괄적이며 바뀔 수 있어, 접수 전에 최신 PDF와 범위 내·범위 밖 서비스 목록을 확인한다.",
+      narration: "기술과 개념 목록은 전부를 담은 것이 아니고 바뀔 수 있어, 접수 전에 최신 PDF와 범위 내·범위 밖 서비스 목록을 확인한다.",
       mentions: ["접수 전", "최신 PDF"],
     },
   ],

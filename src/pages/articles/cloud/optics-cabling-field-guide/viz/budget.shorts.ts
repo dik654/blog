@@ -56,7 +56,7 @@ export const BUDGET_SHORT: ShortExplainerSpec = {
     },
     {
       label: "연결점",
-      title: "예산은 연결점에서 다 닳는다",
+      title: "예산은 주로 연결점에서 닳는다",
       subtitle: "(가정) 맞물린 한 쌍에 0.5dB",
       diagram: grow(NODES, EDGES, 5, { highlight: ["conn"] }),
       takeaway: "**연결점 4쌍**이 2.0 dB를 쓴다",

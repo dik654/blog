@@ -28,7 +28,7 @@ export const COMPAT_SHORT: ShortExplainerSpec = {
       subtitle: "장비와 버전 조합마다 답이 다르다",
       diagram: grow(NODES, EDGES, 2, { pulses: [{ from: "mod", to: "run", kind: "request" }] }),
       takeaway: "**호환 모듈**의 첫 질문은 **동작?**이다",
-      narration: "호환 모듈을 꽂을 때 첫 질문은 동작? 곧 링크가 오르는지다.",
+      narration: "호환 모듈을 꽂을 때 첫 질문은 '동작?', 곧 링크가 오르는지다.",
       mentions: ["호환 모듈", "동작?"],
     },
     {
@@ -37,7 +37,7 @@ export const COMPAT_SHORT: ShortExplainerSpec = {
       subtitle: "한 공급자는 서드파티를 지원하지 않는다고 적었다",
       diagram: grow(NODES, EDGES, 3, {}),
       takeaway: "**지원?**은 동작과 따로 묻는다",
-      narration: "두 번째 질문은 지원? 곧 고장 때 누가 책임지는가이고, 동작과 별개다.",
+      narration: "두 번째 질문은 '지원?', 곧 고장 때 누가 책임지는가이고, 동작과 별개다.",
       mentions: ["지원?", "동작"],
     },
     {

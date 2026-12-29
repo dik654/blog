@@ -140,7 +140,7 @@ export const LMAP_ANSWER: ShortExplainerSpec = {
       title: "CPU 50%에 지연 두 배면 코어별로 본다",
       subtitle: "평균에 속지 않는다",
       diagram: {
-        nodes: [ivAsk, N("cmd", "mpstat", "CPU별 100%?", 1, 0, "accent"), N("hypo", "wa · b · st", "디스크·손님", 1, 1), N("fix", "retrans/s", "재전송", 0, 1), ivLong],
+        nodes: [ivAsk, N("cmd", "mpstat", "CPU별 100%?", 1, 0, "accent"), N("hypo", "wa · b · st", "디스크·VM", 1, 1), N("fix", "retrans/s", "재전송", 0, 1), ivLong],
         edges: ivChain,
         pulses: [ask("cmd", "hypo"), { ...ask("hypo", "fix"), delay: 0.6 }],
         highlight: ["cmd", "fix"],
@@ -182,7 +182,7 @@ export const LMAP_LIMITS: ShortExplainerSpec = {
         highlight: ["mix", "idle", "late"],
       },
       takeaway: "**load**는 **CPU+디스크**를 섞고 **TASK_IDLE**을 빼며 **감쇠**로 늦다",
-      narration: "load는 CPU+디스크 대기를 섞고 TASK_IDLE은 빼며 감쇠 때문에 늦게 반응한다. container 안에서는 host 값이 보일 수도 있다.",
+      narration: "load는 CPU+디스크 대기를 섞고 TASK_IDLE은 빼며 감쇠 때문에 늦게 반응한다. 컨테이너 안에서는 host 값이 보일 수도 있다.",
       mentions: ["load", "CPU+디스크", "TASK_IDLE", "감쇠"],
     },
     {

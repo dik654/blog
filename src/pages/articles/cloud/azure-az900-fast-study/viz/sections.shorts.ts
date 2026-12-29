@@ -306,8 +306,8 @@ export const AZ900_SOLVE_SHORT: ShortExplainerSpec = {
       title: "먼저 문제의 동사를 본다",
       subtitle: "제품명보다 앞",
       diagram: { nodes: [VERB, PICKS], highlight: ["verb"] },
-      takeaway: "**문제 동사**는 **배포를 막는다**이다",
-      narration: "문제 동사는 배포를 막는다이다.",
+      takeaway: "**문제 동사**는 ‘**배포를 막는다**’다",
+      narration: "문제 동사는 ‘배포를 막는다’다.",
       mentions: ["문제 동사", "배포를 막는다"],
     },
     {
@@ -426,10 +426,10 @@ export const AZ900_COMPARE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "상위",
-      title: "여러 구독과 비슷한 두 이름",
+      title: "여러 구독을 묶는 계층과 헷갈리는 두 이름",
       subtitle: "거버넌스와 가용성",
       diagram: { nodes: [RG, SB, MG, SZ], highlight: ["mg", "sz"] },
-      takeaway: "**관리 그룹**은 여러 구독, **Set ≠ Zone**",
+      takeaway: "**관리 그룹**은 여러 구독을 묶고, **Set ≠ Zone**이다",
       narration: "관리 그룹은 여러 구독에 거버넌스를 적용한다. Availability Set과 Availability Zone은 같은 말이 아니다.",
       mentions: ["관리 그룹", "Availability"],
     },

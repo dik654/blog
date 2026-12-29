@@ -27,7 +27,7 @@ const EVENTS: readonly { when: string; title: string; path: Path; note: string }
     when: "2022-04 ~ 11",
     title: "Ubuntu 22.04(systemd 249) 시험 뒤 운영 배포",
     path: "부팅 경로",
-    note: "22.04는 2022년 4월에 나왔고 Datadog은 6월에 시험, 11월에 운영 배포를 시작했다. 새 노드는 networkd가 Cilium보다 먼저 떠서 지울 규칙이 없었다. 2023-03-08에는 22.04가 함대의 90% 이상이었다.",
+    note: "22.04는 2022년 4월에 나왔고 Datadog은 6월에 시험, 11월에 운영 배포를 시작했다. 새 노드는 networkd가 Cilium보다 먼저 떠서 지울 규칙이 없었다. 2023-03-08에는 22.04가 전체 노드의 90% 이상이었다.",
   },
   {
     when: "2023-03-07",

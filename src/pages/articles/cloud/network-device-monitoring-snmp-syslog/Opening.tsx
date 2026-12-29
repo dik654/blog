@@ -29,7 +29,7 @@ export default function Opening() {
             <Link to="/cs/cloud/linux-observability-proc-psi-perf-ebpf#use-grid">서버를 관측하는 도구</Link>에 있고, 여기서는 망 장비 쪽 숫자만 본다.
           </p>
           <p className="leading-7">
-            그림의 순서만 기억해도 큰 틀은 잡힌다. 첫 칸은 무엇을 적어 둘지 정하는 일이다.
+            그림의 순서만 기억해도 큰 틀은 잡힌다. 첫걸음은 무엇을 적어 둘지 정하는 일이다.
           </p>
         </div>
         <ContentBoundary article="network-device-monitoring-snmp-syslog" />

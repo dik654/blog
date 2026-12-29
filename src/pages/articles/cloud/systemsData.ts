@@ -125,7 +125,7 @@ export const computeSelectionData: CloudCertificationArticleData = {
     ] },
     { id: "comparison", level: "6", title: "9. Azure도 같은 축으로: VM부터 Functions까지", bridge: "두 공급자를 같은 축에 놓았지만, 표 위에서 고른 것이 끝은 아니다.", paragraphs: [
       "운영체제 제어가 필요하면 Azure VM이, 웹 런타임과 배포 슬롯이 중요하면 App Service가 후보다. 컨테이너 단위 자동 확장과 이벤트 기반 실행을 원하면 Container Apps를, 함수 단위로 이벤트를 처리하려면 Azure Functions를 비교한다.",
-      "AKS를 선택할 때는 Kubernetes API와 생태계가 꼭 필요한 경우다. 단일 서비스 몇 개를 올리면서 클러스터부터 고르면 운영 복잡도가 요구보다 커질 수 있다.",
+      "AKS는 Kubernetes API와 생태계가 꼭 필요할 때 선택한다. 단일 서비스 몇 개를 올리면서 클러스터부터 고르면 운영 복잡도가 요구보다 커질 수 있다.",
     ] },
     { id: "limits", level: "7", title: "10. 고른 뒤에는 벤치마크와 운영 기록으로 확인한다", bridge: "실행 단위를 정하고 상태를 밖에 두었으니, 다음 물음은 그 상태를 어디에 어떤 약속으로 남길지다.", paragraphs: [
       "가격표의 실행 단가만 비교하면 데이터 전송, 로그, 유휴 최소 인스턴스, 운영 인건비를 놓친다. 대표 요청과 피크를 재현해서 시작 지연, 오류율, 처리량, 전체 비용을 함께 재야 한다.",

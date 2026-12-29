@@ -353,7 +353,7 @@ export const CREL_LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "첫 함정",
       diagram: { nodes: [lmBak, lmRestore], highlight: ["restore"] },
       takeaway: "**백업 성공**은 **복원 실패**를 막지 못한다",
-      narration: "백업 성공 뒤에도 복원 실패가 나거나 필요한 키가 없으면 쓸 수 없다.",
+      narration: "백업 성공 뒤에도 복원 실패가 날 수 있고, 필요한 키가 없으면 백업을 쓸 수 없다.",
       mentions: ["백업 성공", "복원 실패"],
     },
     {
@@ -362,7 +362,7 @@ export const CREL_LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "둘째 함정",
       diagram: { nodes: [lmBak, lmRestore, lmAlert, lmNobody], highlight: ["alert", "nobody"] },
       takeaway: "**담당자 없음**이면 **경보 발생**도 소용없다",
-      narration: "경보 발생이 있어도 담당자 없음이거나 절차가 오래되면 RTO를 넘는다.",
+      narration: "경보 발생이 있어도 담당자 없음 상태이거나 절차가 낡았으면 RTO를 넘는다.",
       mentions: ["경보 발생", "담당자 없음"],
     },
     {

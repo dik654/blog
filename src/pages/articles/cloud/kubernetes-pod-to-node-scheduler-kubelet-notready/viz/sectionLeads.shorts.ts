@@ -139,7 +139,7 @@ export const TAINTS_LEAD_SHORT: ShortExplainerSpec = {
     },
     {
       label: "효과",
-      title: "새 Pod는 막고 있던 Pod는 기다린다",
+      title: "새 Pod는 막고, 있던 Pod는 기다린다",
       subtitle: "NoSchedule과 NoExecute",
       diagram: { nodes: [COND("Ready≠True"), FALSE("kubelet 보고"), UNK("보고 끊김"), DUP("같은 Pod"), TAINT("막기와 내쫓기", "accent")], edges: [{ from: "cond", to: "false" }, { from: "cond", to: "unk" }, { from: "unk", to: "dup" }, { from: "false", to: "taint" }], highlight: ["taint"] },
       takeaway: "**taint 효과**는 새 Pod와 있던 Pod를 다르게 다룬다",
@@ -294,7 +294,7 @@ export const BOUNDARY_LEAD_SHORT: ShortExplainerSpec = {
       subtitle: "tolerationSeconds",
       diagram: { nodes: [SEEN("보이는 값"), UNSEEN("구별 못 함"), SHORTEN("중복 위험", "accent")], edges: [{ from: "seen", to: "unseen", dir: "none", dashed: true }, { from: "seen", to: "short" }], highlight: ["short"] },
       takeaway: "**시간 줄이기**는 복구를 당기고 중복 위험도 키운다",
-      narration: "tolerationSeconds를 줄이는 시간 줄이기는 대체 Pod를 앞당기지만 옛 컨테이너가 멈췄다는 보장은 없다.",
+      narration: "tolerationSeconds로 하는 시간 줄이기는 대체 Pod를 앞당기지만 옛 컨테이너가 멈췄다는 보장은 없다.",
       mentions: ["시간 줄이기", "중복 위험"],
     },
     {

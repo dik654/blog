@@ -98,7 +98,7 @@ export const LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "간헐 고장은 확인할 때 통과해 버린다",
       diagram: grow(LM_NODES, LM_EDGES, 2),
       takeaway: "**됐다 안 됐다** 하는 고장은 순서만으로 잡히지 않는다",
-      narration: "계속 안 됨이면 아래 칸부터 올라가다 멈추면 된다. 됐다 안 됐다 하면 확인하는 순간에는 모든 칸이 통과해 버린다.",
+      narration: "계속 안 됨 상태라면 아래 칸부터 올라가다 멈추면 된다. 됐다 안 됐다 하면 확인하는 순간에는 모든 칸이 통과해 버린다.",
       mentions: ["계속 안 됨", "됐다 안 됐다", "통과"],
     },
     {
@@ -107,7 +107,7 @@ export const LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "순서보다 기록이 필요하다",
       diagram: grow(LM_NODES, LM_EDGES, 4),
       takeaway: "**안 된 시각**의 **카운터·로그**를 맞춰 본다",
-      narration: "안 된 시각을 모아 적고, 그 시각의 장비 카운터·로그를 같은 시각 대조로 맞춰 본다.",
+      narration: "안 된 시각을 모아 적고, 장비 카운터·로그를 같은 시각 대조 방식으로 맞춰 본다.",
       mentions: ["안 된 시각", "카운터·로그", "같은 시각 대조"],
     },
     {
@@ -125,7 +125,7 @@ export const LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "서버 쪽은 서버 장애 지도의 순서로",
       diagram: grow(LM_NODES, LM_EDGES, 7),
       takeaway: "**숫자로 가름**: 손실·지연·좁은 구간·서버 처리 시간",
-      narration: "느림은 숫자로 가름부터 한다. 손실·지연이 있고, 나머지 둘은 좁은 구간·서버 자신의 처리 시간이다.",
+      narration: "느림은 숫자로 가름부터 한다. 후보는 넷인데, 둘은 손실·지연이고 나머지 둘은 좁은 구간·서버 자신의 처리 시간이다.",
       mentions: ["숫자로 가름", "손실·지연", "나머지 둘", "좁은 구간·서버"],
     },
   ],

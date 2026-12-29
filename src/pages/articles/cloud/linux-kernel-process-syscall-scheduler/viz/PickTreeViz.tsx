@@ -100,10 +100,10 @@ export default function PickTreeViz() {
               <line x1={10} x2={350} y1={200} y2={200} stroke={GRAY} strokeWidth={1} />
               <path d="M345 196 L350 200 L345 204" fill="none" stroke={GRAY} strokeWidth={1} />
               <text x={10} y={213} fontSize={11} fill={GRAY}>
-                마감이 이름
+                마감 빠름
               </text>
               <text x={350} y={213} textAnchor="end" fontSize={11} fill={GRAY}>
-                마감이 늦음
+                마감 늦음
               </text>
             </svg>
             <p className="mt-2 rounded-sm border border-border bg-background px-2 py-1 text-center font-mono text-xs font-bold leading-5 sm:text-sm">{s.test}</p>

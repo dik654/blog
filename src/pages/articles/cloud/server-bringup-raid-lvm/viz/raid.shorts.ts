@@ -216,7 +216,7 @@ export const RAID_REBUILD_SHORT: ShortExplainerSpec = {
         highlight: ["rebuild", "d4"],
       },
       takeaway: "재구성: 남은 3개 **12TB를 읽고** 새 디스크에 **4TB를 쓴다**",
-      narration: "디스크4 자리에 새 디스크를 꽂으면 재구성이 시작된다. 남은 셋을 전부 읽기 해서 12TB 읽고 4TB 씀이 끝나야 여유가 돌아온다.",
+      narration: "디스크4 자리에 새 디스크를 꽂으면 재구성이 시작된다. 남은 셋은 전부 읽기에 들어가며, 12TB 읽고 4TB 씀 작업이 끝나야 여유가 돌아온다.",
       mentions: ["재구성", "새 디스크", "전부 읽기", "12TB 읽고 4TB 씀"],
     },
     {
@@ -256,7 +256,7 @@ export const RAID_REBUILD_SHORT: ShortExplainerSpec = {
         highlight: ["d2", "arr"],
       },
       takeaway: "재구성 중 **읽기 오류** 하나면 RAID 5는 그 데이터를 잃는다",
-      narration: "재구성 중에 디스크2에서 읽기 오류가 나면 그 줄은 조각이 둘 빠짐이라 계산 불가다. 같은 때 산 디스크는 비슷한 때 닳으므로 드문 일이 아니다.",
+      narration: "재구성 중에 디스크2에서 읽기 오류가 나면 그 줄은 조각이 둘 빠지므로 계산 불가다. 같은 때 산 디스크는 비슷한 때 닳으므로 드문 일이 아니다.",
       mentions: ["읽기 오류", "디스크2", "계산 불가", "재구성"],
     },
     {
@@ -279,7 +279,7 @@ export const RAID_REBUILD_SHORT: ShortExplainerSpec = {
         highlight: ["backup"],
       },
       takeaway: "RAID는 디스크 고장만 막는다: 지운 파일은 **백업**으로만 살린다",
-      narration: "RAID 5 장치는 삭제·암호화도 즉시 반영해 모든 디스크에 쓴다. 재구성은 디스크 고장만 막음이라, 지운 파일은 다른 장치·다른 곳에 둔 백업으로만 되돌린다.",
+      narration: "RAID 5 장치는 삭제·암호화도 즉시 반영해 모든 디스크에 쓴다. 재구성도 디스크 고장만 막음에 그치므로, 지운 파일은 다른 장치·다른 곳에 둔 백업으로만 되돌린다.",
       mentions: ["백업", "삭제·암호화도 즉시 반영", "디스크 고장만 막음", "다른 장치·다른 곳"],
     },
   ],
@@ -310,7 +310,7 @@ export const RAID_HW_SW_SHORT: ShortExplainerSpec = {
         highlight: ["hos"],
       },
       takeaway: "설치 화면에 **디스크 1개로 보임**: 누군가 이미 묶었다는 뜻이다",
-      narration: "서버에 디스크 4개를 꽂았는데 OS(왼쪽)에는 디스크 1개로 보임이라면, OS 아래 어딘가에서 이미 묶인 것이다.",
+      narration: "서버에 디스크 4개를 꽂았는데 OS(왼쪽)에는 디스크 1개만 보인다면, OS 아래 어딘가에서 이미 묶인 것이다.",
       mentions: ["디스크 4개", "OS(왼쪽)", "디스크 1개로 보임"],
     },
     {
@@ -342,8 +342,8 @@ export const RAID_HW_SW_SHORT: ShortExplainerSpec = {
       },
       takeaway: "**OS + md**: 디스크 넷이 그대로 보이고 커널이 계산한다",
       footnote: "md: multiple devices. Linux 커널의 소프트웨어 RAID 드라이버이고 관리 명령이 mdadm이다.",
-      narration: "소프트웨어 방식은 OS + md, 곧 커널이 계산한다. 디스크 넷이 OS에 4개로 보임이고, 그 위에 커널이 장치 하나를 만든다.",
-      mentions: ["OS + md", "커널이 계산", "디스크 넷", "OS에 4개로 보임"],
+      narration: "소프트웨어 방식은 OS + md, 곧 커널이 계산한다. 디스크 넷은 OS에 4개로 보이고, 그 위에 커널이 장치 하나를 만든다.",
+      mentions: ["OS + md", "커널이 계산", "디스크 넷", "OS에 4개로 보"],
     },
     {
       label: "연결 카드",
@@ -412,8 +412,8 @@ export const RAID_HW_SW_SHORT: ShortExplainerSpec = {
         highlight: ["card", "sos"],
       },
       takeaway: "카드가 죽으면 **같은 계열 필요**, md 묶음은 다른 서버도 읽는다",
-      narration: "RAID 컨트롤러가 죽으면 디스크를 읽는 데 같은 계열 필요, 곧 같은 계열의 카드가 있어야 한다. OS + md는 묶음 정보가 디스크에 있어 다른 서버도 읽음이다.",
-      mentions: ["RAID 컨트롤러", "같은 계열 필요", "OS + md", "다른 서버도 읽음"],
+      narration: "RAID 컨트롤러가 죽으면 디스크를 읽으려면 같은 계열의 카드가 있어야 한다. OS + md는 묶음 정보가 디스크에 있어 다른 서버도 읽는다.",
+      mentions: ["RAID 컨트롤러", "같은 계열 필요", "OS + md", "다른 서버도 읽"],
     },
   ],
 };

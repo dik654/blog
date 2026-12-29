@@ -37,7 +37,7 @@ export const TCP_NAMES: ShortExplainerSpec = {
       subtitle: "600 × 60 = 36,000",
       diagram: { nodes: [EPH("모두 묶임"), TW("체류 60초"), ERR("주소 배정 불가"), LAW("600 × 60초")], edges: [{ from: "eph", to: "tw" }, { from: "eph", to: "err" }, { from: "tw", to: "law" }], highlight: ["law"] },
       takeaway: "**Little 법칙**으로 한순간 **36,000**칸이 필요하다",
-      narration: "평균 도착률에 평균 체류 시간을 곱한 값이 안에 머무는 수라는 Little 법칙이다. 600 × 60초는 36,000이다.",
+      narration: "평균 도착률에 평균 체류 시간을 곱하면 안에 머무는 수가 된다는 것이 Little 법칙이다. 600 × 60초는 36,000이다.",
       mentions: ["Little 법칙", "600"],
       textOnly: ["36,000"],
     },

@@ -45,7 +45,7 @@ export const SIG_OVERVIEW: ShortExplainerSpec = {
       subtitle: "128 + 9",
       diagram: D([stopA("10초 뒤 KILL", "accent"), shA("137로 종료", "warn"), pyA("함께 종료", "warn")], [["stop", "sh"], ["sh", "py"]], ["stop"]),
       takeaway: "**10초 뒤 KILL**로 둘 다 끝나고 137이 남는다",
-      narration: "유예가 지나면 10초 뒤 KILL이 온다. start.sh가 끝나면 python도 함께 끝난다.",
+      narration: "유예가 끝나는 10초 뒤 KILL이 온다. start.sh가 끝나면 python도 함께 끝난다.",
       mentions: ["10초 뒤 KILL", "start.sh", "python"],
     },
   ],
@@ -62,7 +62,7 @@ export const SIG_LIFE: ShortExplainerSpec = {
   scenes: [
     { label: "만들기", title: "부모가 자기를 복제해 자식을 만든다", subtitle: "첫 번째", diagram: D([parent("복제", "accent"), child("새로 생김")], [["parent", "child"]], ["child"]), takeaway: "**부모**가 **자식**을 만든다", narration: "실행 중인 부모가 자기를 복제해 자식을 만든다.", mentions: ["부모", "자식"] },
     { label: "바꾸기", title: "자식은 다른 프로그램으로 갈아 끼운다", subtitle: "두 번째", diagram: D([parent("기다림"), child("새 프로그램", "accent")], [["parent", "child"]], ["child"]), takeaway: "**자식**의 내용만 **새 프로그램**으로 바뀐다", narration: "자식은 복제된 몸을 새 프로그램으로 갈아 끼우고 일을 한다.", mentions: ["자식", "새 프로그램"] },
-    { label: "끝내기", title: "일을 마치면 종료 결과가 남는다", subtitle: "세 번째", diagram: D([parent("아직 안 읽음"), child("종료"), slot("종료 결과", "accent")], [["parent", "child"], ["child", "slot"]], ["slot"]), takeaway: "끝난 **자식**은 **남은 흔적**을 둔다", narration: "자식이 끝나도 종료 결과라는 남은 흔적이 남는다.", mentions: ["자식", "남은 흔적", "종료 결과"] },
+    { label: "끝내기", title: "일을 마치면 종료 결과가 남는다", subtitle: "세 번째", diagram: D([parent("아직 안 읽음"), child("종료"), slot("종료 결과", "accent")], [["parent", "child"], ["child", "slot"]], ["slot"]), takeaway: "끝난 **자식**은 **남은 흔적**을 둔다", narration: "자식이 끝나면 종료 결과가 남은 흔적으로 보관된다.", mentions: ["자식", "남은 흔적", "종료 결과"] },
     { label: "거두기", title: "부모가 결과를 읽으면 흔적이 사라진다", subtitle: "네 번째", diagram: D([parent("결과를 읽음", "accent"), child("종료"), slot("비워짐", "muted")], [["slot", "parent"]], ["parent"]), takeaway: "**부모**가 읽어야 **남은 흔적**이 사라진다", narration: "부모가 결과를 읽어 가면 남은 흔적까지 완전히 사라진다.", mentions: ["부모", "남은 흔적"] },
   ],
 };
@@ -77,8 +77,8 @@ export const SIG_CASE: ShortExplainerSpec = {
   question: "10초와 137의 관계는?",
   scenes: [
     { label: "첫 신호", title: "먼저 SIGTERM을 보낸다", subtitle: "Docker 문서", diagram: D([stopC("SIGTERM", "accent"), wait("10초 시작")], [["stop", "wait"]], ["stop"]), takeaway: "**docker stop**은 **SIGTERM**부터 보낸다", narration: "docker stop은 주 프로세스에 SIGTERM을 보내고 유예를 센다.", mentions: ["docker stop", "SIGTERM", "유예"] },
-    { label: "유예", title: "10초를 다 채웠다는 것의 뜻", subtitle: "Linux 컨테이너 기본값", diagram: D([stopC("SIGKILL", "accent"), wait("10초 다 씀", "warn")], [["stop", "wait"]], ["wait"]), takeaway: "**10초 다 씀**은 SIGTERM이 효과가 없었다는 뜻이다", narration: "유예를 10초 다 씀에 이르러서야 SIGKILL이 온다.", mentions: ["10초 다 씀", "SIGKILL"] },
-    { label: "코드", title: "128에 신호 번호를 더한다", subtitle: "SIGKILL 9 → 137", diagram: D([stopC("SIGKILL"), wait("10초 다 씀"), code("128+9=137", "accent")], [["stop", "wait"], ["wait", "code"]], ["code"]), takeaway: "**128+9=137**, SIGTERM이었다면 143이다", narration: "종료 코드는 128+9=137이다. SIGTERM으로 끝났다면 143이 남았을 것이다.", mentions: ["종료 코드", "128+9=137"] },
+    { label: "유예", title: "10초를 다 채웠다는 것의 뜻", subtitle: "Linux 컨테이너 기본값", diagram: D([stopC("SIGKILL", "accent"), wait("10초 경과", "warn")], [["stop", "wait"]], ["wait"]), takeaway: "**10초 경과**는 SIGTERM이 효과가 없었다는 뜻이다", narration: "유예로 준 10초 경과 뒤에야 SIGKILL이 온다.", mentions: ["10초 경과", "SIGKILL"] },
+    { label: "코드", title: "128에 신호 번호를 더한다", subtitle: "SIGKILL 9 → 137", diagram: D([stopC("SIGKILL"), wait("10초 경과"), code("128+9=137", "accent")], [["stop", "wait"], ["wait", "code"]], ["code"]), takeaway: "**128+9=137**, SIGTERM이었다면 143이다", narration: "종료 코드는 128+9=137이다. SIGTERM으로 끝났다면 143이 남았을 것이다.", mentions: ["종료 코드", "128+9=137"] },
   ],
 };
 
@@ -94,7 +94,7 @@ export const SIG_KINDS: ShortExplainerSpec = {
   scenes: [
     { label: "처리기", title: "SIGTERM은 처리기로 정리할 수 있다", subtitle: "기본 동작은 종료", diagram: D([sig("SIGTERM", "accent"), handler("정리 뒤 종료")], [["sig", "handler"]], ["handler"]), takeaway: "**처리기**가 있으면 **SIGTERM**에 정리할 기회가 생긴다", narration: "SIGTERM을 처리기가 받으면 진행 중인 요청을 끝내고 나갈 수 있다.", mentions: ["SIGTERM", "처리기"] },
     { label: "SIGKILL", title: "SIGKILL은 처리기를 거치지 않는다", subtitle: "막기·무시도 불가", diagram: D([sig("9번"), handler("거치지 않음", "muted"), kill("바로 종료", "warn")], [["sig", "kill"]], ["kill"]), takeaway: "**SIGKILL**은 정리할 틈 없이 끝낸다", narration: "SIGKILL은 처리기를 둘 수도 막을 수도 없어 바로 종료한다.", mentions: ["SIGKILL", "처리기"] },
-    { label: "막기", title: "막은 신호는 pending으로 남는다", subtitle: "버리는 것과 다르다", diagram: D([sig("SIGTERM"), handler("나중에 실행"), mask("pending 보관", "accent")], [["sig", "mask"], ["mask", "handler"]], ["mask"]), takeaway: "**마스크**는 신호를 버리지 않고 **pending**으로 둔다", narration: "마스크로 막은 신호는 pending 보관 상태로 있다가 막기를 풀면 처리기에 전달된다.", mentions: ["마스크", "pending", "처리기"] },
+    { label: "막기", title: "막은 신호는 pending으로 남는다", subtitle: "버리는 것과 다르다", diagram: D([sig("SIGTERM"), handler("나중에 실행"), mask("pending 보관", "accent")], [["sig", "mask"], ["mask", "handler"]], ["mask"]), takeaway: "**마스크**는 신호를 버리지 않고 **pending**으로 둔다", narration: "마스크로 막은 신호는 pending으로 남아 있다가 막기를 풀면 처리기에 전달된다.", mentions: ["마스크", "pending", "처리기"] },
   ],
 };
 
@@ -126,8 +126,8 @@ export const SIG_KERNEL: ShortExplainerSpec = {
   scenes: [
     { label: "표시", title: "첫 프로세스에 표시를 켠다", subtitle: "fork.c 2558~2561행", diagram: D([born("UNKILLABLE", "accent"), send("다음 관문", "muted"), drop("그다음", "muted")], [], ["born"]), takeaway: "**첫 프로세스**에 **UNKILLABLE**이 켜진다", narration: "새 PID namespace의 첫 프로세스는 child_reaper가 되고 UNKILLABLE이 켜진다.", mentions: ["첫 프로세스", "UNKILLABLE"] },
     { label: "force", title: "보낸 쪽을 보고 force를 정한다", subtitle: "signal.c 1241~1245행", diagram: D([born("UNKILLABLE"), send("force 결정", "accent")], [["born", "send"]], ["send"]), takeaway: "조상 namespace에서 왔으면 **force**가 참이다", narration: "send_signal_locked는 보낼 때 보낸 쪽이 조상 namespace인지 보고 force를 정한다.", mentions: ["보낼 때", "force"] },
-    { label: "버림", title: "세 조건이 맞으면 대기열에 넣지 않는다", subtitle: "signal.c 92~94행", diagram: D([born("UNKILLABLE"), send("force 결정"), drop("SIGTERM 탈락", "warn")], [["born", "send"], ["send", "drop"]], ["drop"]), takeaway: "**SIGTERM 탈락**: 처리기 없는 PID 1의 신호는 사라진다", narration: "버림 판정에서 UNKILLABLE, SIG_DFL, kernel_only 아님이 맞으면 SIGTERM 탈락이다.", mentions: ["버림 판정", "SIGTERM 탈락"] },
-    { label: "받을 때", title: "받는 쪽에서도 init을 한 번 더 지킨다", subtitle: "signal.c 2843~2845행", diagram: D([born("UNKILLABLE"), send("force 결정"), drop("SIGTERM 탈락"), recv("기본동작 건너뜀", "accent")], [["born", "send"], ["send", "drop"], ["drop", "recv"]], ["recv"]), takeaway: "**받을 때**도 init의 기본 동작을 건너뛴다", narration: "get_signal은 받을 때 init이면 kernel_only가 아닌 신호의 기본동작 건너뜀을 적용한다.", mentions: ["받을 때", "기본동작 건너뜀"] },
+    { label: "버림", title: "세 조건이 맞으면 대기열에 넣지 않는다", subtitle: "signal.c 92~94행", diagram: D([born("UNKILLABLE"), send("force 결정"), drop("SIGTERM 탈락", "warn")], [["born", "send"], ["send", "drop"]], ["drop"]), takeaway: "**SIGTERM 탈락**: 처리기 없는 PID 1의 신호는 사라진다", narration: "버림 판정에서 UNKILLABLE, SIG_DFL, kernel_only 아님 세 조건이 모두 맞으면 SIGTERM 탈락으로 끝난다.", mentions: ["버림 판정", "SIGTERM 탈락"] },
+    { label: "받을 때", title: "받는 쪽에서도 init을 한 번 더 지킨다", subtitle: "signal.c 2843~2845행", diagram: D([born("UNKILLABLE"), send("force 결정"), drop("SIGTERM 탈락"), recv("기본 동작 생략", "accent")], [["born", "send"], ["send", "drop"], ["drop", "recv"]], ["recv"]), takeaway: "**받을 때**도 init의 기본 동작을 건너뛴다", narration: "get_signal은 받을 때 init이면 kernel_only가 아닌 신호의 기본 동작을 건너뛴다.", mentions: ["받을 때", "기본 동작"] },
   ],
 };
 
@@ -143,7 +143,7 @@ export const SIG_REAPER: ShortExplainerSpec = {
   scenes: [
     { label: "남김", title: "exit_notify가 좀비로 표시한다", subtitle: "exit.c 731~778행", diagram: D([helper("종료"), zombie("EXIT_ZOMBIE", "accent"), owner("SIGCHLD 받음")], [["helper", "zombie"], ["zombie", "owner"]], ["zombie"]), takeaway: "**helper**는 끝나면 **좀비**가 되고 부모에게 알린다", narration: "helper가 끝나면 좀비로 표시되고 부모에게 SIGCHLD가 간다.", mentions: ["helper", "좀비", "부모"] },
     { label: "거둠", title: "부모의 wait가 PID를 놓는다", subtitle: "wait_task_zombie", diagram: D([helper("종료"), zombie("release_task", "muted"), owner("wait 호출", "accent")], [["owner", "zombie"]], ["owner"]), takeaway: "**wait 호출**이 있어야 PID 칸이 비워진다", narration: "부모의 wait 호출이 EXIT_ZOMBIE를 거두고 release_task가 PID를 놓는다.", mentions: ["부모", "wait 호출", "release_task"] },
-    { label: "자동", title: "SIG_IGN이면 좀비를 남기지 않는다", subtitle: "do_notify_parent", diagram: D([helper("종료"), zombie("남지 않음", "muted"), owner("SIG_IGN", "accent")], [["helper", "zombie"]], ["owner"]), takeaway: "부모가 **SIG_IGN**이면 자동으로 거둔다", narration: "부모가 SIGCHLD를 SIG_IGN으로 두면 좀비가 남지 않음이 POSIX 규칙이다.", mentions: ["부모", "SIG_IGN", "남지 않음"] },
+    { label: "자동", title: "SIG_IGN이면 좀비를 남기지 않는다", subtitle: "do_notify_parent", diagram: D([helper("종료"), zombie("남지 않음", "muted"), owner("SIG_IGN", "accent")], [["helper", "zombie"]], ["owner"]), takeaway: "부모가 **SIG_IGN**이면 자동으로 거둔다", narration: "부모가 SIGCHLD를 SIG_IGN으로 두면 POSIX 규칙에 따라 좀비가 남지 않는다.", mentions: ["부모", "SIG_IGN", "남지 않"] },
     { label: "입양", title: "부모가 먼저 끝나면 고아를 넘긴다", subtitle: "find_new_reaper", diagram: D([helper("고아"), zombie("넘겨짐"), owner("먼저 종료", "warn"), next("subreaper·1번", "accent")], [["zombie", "next"]], ["next"]), takeaway: "고아는 subreaper나 PID 1인 **새 부모**에게 간다", narration: "부모가 먼저 종료하면 같은 스레드 그룹, subreaper, PID 1 순서로 새 부모를 고른다.", mentions: ["새 부모", "subreaper"] },
   ],
 };
@@ -158,10 +158,10 @@ export const SIG_FIXES: ShortExplainerSpec = {
   tag: "고침",
   question: "어느 고침이 무엇을 막나?",
   scenes: [
-    { label: "exec만", title: "python이 PID 1이 되면 다시 버려진다", subtitle: "exec만", diagram: D([term(undefined, "accent"), mid("exec", "PID 1 교체"), app("버려짐 137", "warn")], [["term", "mid"], ["mid", "app"]], ["app"]), takeaway: "**exec**만으로는 처리기 없는 **python**이 못 받는다", narration: "exec 뒤 python이 PID 1이 되고 처리기가 없어 SIGTERM이 버려짐, 137이 남는다.", mentions: ["exec", "python", "SIGTERM"] },
-    { label: "tini만", title: "tini만 붙이면 sh에서 멈춘다", subtitle: "start.sh 그대로", diagram: D([term(), mid("tini·sh", "sh만 받음", "warn"), app("못 받음 143")], [["term", "mid"]], ["mid"]), takeaway: "**tini·sh** 구성은 python에 신호가 닿지 않는다", narration: "tini·sh 구성에서는 tini가 직계 자식인 sh만 받음 상태로 끝나고 python은 SIGTERM 없이 죽는다.", mentions: ["tini·sh", "python", "SIGTERM"] },
+    { label: "exec만", title: "python이 PID 1이 되면 다시 버려진다", subtitle: "exec만", diagram: D([term(undefined, "accent"), mid("exec", "PID 1 교체"), app("버려짐 137", "warn")], [["term", "mid"], ["mid", "app"]], ["app"]), takeaway: "**exec**만으로는 처리기 없는 **python**이 못 받는다", narration: "exec 뒤 python이 PID 1이 되고 처리기가 없어 SIGTERM이 버려지고 137이 남는다.", mentions: ["exec", "python", "SIGTERM"] },
+    { label: "tini만", title: "tini만 붙이면 sh에서 멈춘다", subtitle: "start.sh 그대로", diagram: D([term(), mid("tini·sh", "sh만 받음", "warn"), app("못 받음 143")], [["term", "mid"]], ["mid"]), takeaway: "**tini·sh** 구성은 python에 신호가 닿지 않는다", narration: "tini·sh 구성에서는 tini가 직계 자식인 sh에게만 신호를 보내고, python은 SIGTERM을 받지 못한 채 죽는다.", mentions: ["tini·sh", "python", "SIGTERM"] },
     { label: "함께", title: "tini와 exec를 함께 쓰면 닿는다", subtitle: "또는 tini -g", diagram: D([term(), mid("tini·exec", "신호 전달", "accent"), app("받고 143")], [["term", "mid"], ["mid", "app"]], ["mid"]), takeaway: "**tini·exec**는 닿게 하지만 정리는 못 한다", narration: "tini·exec면 python에 SIGTERM이 닿는다. 처리기가 없으면 요청은 마무리되지 않는다.", mentions: ["tini·exec", "python", "SIGTERM"] },
-    { label: "처리기", title: "앱의 처리기와 wait가 남은 구멍을 막는다", subtitle: "앱 코드 수정", diagram: D([term(), mid("tini·exec", "신호 전달"), app("처리기 정리", "accent"), hz("앱이 wait", "accent")], [["term", "mid"], ["mid", "app"], ["app", "hz"]], ["app", "hz"]), takeaway: "**처리기**로 요청을 마치고 **helper 좀비**는 wait한다", narration: "앱에 처리기 정리를 넣고 helper 좀비는 앱이 wait해야 사라진다.", mentions: ["처리기", "helper 좀비"] },
+    { label: "처리기", title: "앱의 처리기와 wait가 남은 구멍을 막는다", subtitle: "앱 코드 수정", diagram: D([term(), mid("tini·exec", "신호 전달"), app("처리기 정리", "accent"), hz("앱이 wait", "accent")], [["term", "mid"], ["mid", "app"], ["app", "hz"]], ["app", "hz"]), takeaway: "**처리기**로 요청을 마치고 **helper 좀비**는 wait한다", narration: "앱에 처리기를 넣어 요청을 정리하고, helper 좀비는 앱이 wait해야 사라진다.", mentions: ["처리기", "helper 좀비"] },
   ],
 };
 
@@ -205,8 +205,8 @@ export const SIG_LIMITS: ShortExplainerSpec = {
   question: "처리기면 충분할까?",
   scenes: [
     { label: "넘침", title: "정리가 10초를 넘으면 SIGKILL이 온다", subtitle: "137이 남는다", diagram: D([hand("정리 중"), limit("10초 초과", "warn")], [["hand", "limit"]], ["limit"]), takeaway: "**처리기**가 있어도 **유예**를 넘으면 137이다", narration: "처리기의 정리가 유예를 넘으면 10초 초과로 SIGKILL이 온다.", mentions: ["처리기", "유예", "10초 초과"] },
-    { label: "흔적", title: "SIGKILL은 정리 코드를 돌리지 않는다", subtitle: "남는 파일들", diagram: D([hand("실행 안 됨", "muted"), limit("SIGKILL", "warn")], [["hand", "limit"]], ["hand"]), takeaway: "로그 버퍼·임시 파일·잠금 파일이 남을 수 있다", narration: "SIGKILL이 오면 처리기는 실행 안 됨 상태라 버퍼의 로그와 잠금 파일이 남을 수 있다.", mentions: ["SIGKILL", "처리기", "실행 안 됨"] },
-    { label: "먼저 빼기", title: "앞단에서 손님을 먼저 뺀다", subtitle: "유예는 재서 정한다", diagram: D([lb("손님 먼저 뺌", "accent"), hand("남은 요청"), limit("재서 정함")], [["lb", "hand"], ["hand", "limit"]], ["lb"]), takeaway: "**부하 분산**에서 빼고 **유예**를 처리 시간에 맞춘다", narration: "부하 분산에서 먼저 손님을 빼고, 요청 처리 시간을 재서 유예를 정한다.", mentions: ["부하 분산", "유예"] },
+    { label: "흔적", title: "SIGKILL은 정리 코드를 돌리지 않는다", subtitle: "남는 파일들", diagram: D([hand("실행 안 됨", "muted"), limit("SIGKILL", "warn")], [["hand", "limit"]], ["hand"]), takeaway: "로그 버퍼·임시 파일·잠금 파일이 남을 수 있다", narration: "SIGKILL이 오면 처리기는 실행되지 못해 버퍼의 로그와 잠금 파일이 남을 수 있다.", mentions: ["SIGKILL", "처리기", "실행"] },
+    { label: "먼저 빼기", title: "앞단에서 트래픽을 먼저 뺀다", subtitle: "유예는 재서 정한다", diagram: D([lb("요청 먼저 뺌", "accent"), hand("남은 요청"), limit("재서 정함")], [["lb", "hand"], ["hand", "limit"]], ["lb"]), takeaway: "**부하 분산**에서 빼고 **유예**를 처리 시간에 맞춘다", narration: "부하 분산에서 트래픽을 먼저 빼고, 요청 처리 시간을 재서 유예를 정한다.", mentions: ["부하 분산", "유예"] },
   ],
 };
 
@@ -217,7 +217,7 @@ export const SIG_REVIEW: ShortExplainerSpec = {
   tag: "예측",
   question: "바꾸면 결과는 어떨까?",
   scenes: [
-    { label: "trap", title: "trap만 더하면 몇 초 뒤 끝날까", subtitle: "python은 foreground", diagram: D([q("trap", "trap 추가", "몇 초? 몇 번?", 0, "accent"), q("def", "defunct", "다음 질문", 1, "muted"), q("fm", "file-max", "마지막 질문", 2, "muted")], [], ["trap"]), takeaway: "**trap 추가**만 했을 때의 시간과 코드를 예상한다", narration: "start.sh에 trap 추가를 하고 python은 그대로 둔 경우를 예상해 본다.", mentions: ["trap 추가"] },
+    { label: "trap", title: "trap만 더하면 몇 초 뒤 끝날까", subtitle: "python은 foreground", diagram: D([q("trap", "trap 추가", "몇 초? 몇 번?", 0, "accent"), q("def", "defunct", "다음 질문", 1, "muted"), q("fm", "file-max", "마지막 질문", 2, "muted")], [], ["trap"]), takeaway: "**trap 추가**만 했을 때의 시간과 코드를 예상한다", narration: "start.sh에 trap 추가만 하고 python은 그대로 둔 경우를 예상해 본다.", mentions: ["trap 추가"] },
     { label: "좀비", title: "tini 뒤에도 defunct가 늘어난다면", subtitle: "PPID를 본다", diagram: D([q("trap", "trap 추가", "몇 초? 몇 번?", 0), q("def", "defunct", "누가 부모?", 1, "accent")], [], ["def"]), takeaway: "**defunct** 줄의 PPID와 고칠 코드를 예상한다", narration: "defunct 줄이 계속 늘 때 누가 부모인지, 누구의 코드를 고칠지 따져 본다.", mentions: ["defunct", "누가 부모"] },
     { label: "file-max", title: "file-max 로그가 찍혔다면", subtitle: "한도를 올린 뒤", diagram: D([q("trap", "trap 추가", "몇 초? 몇 번?", 0), q("def", "defunct", "누가 부모?", 1), q("fm", "file-max", "어디를 볼까?", 2, "accent")], [], ["fm"]), takeaway: "**file-max** 로그는 프로세스 한도와 다른 문제다", narration: "soft를 올린 뒤에도 file-max 로그가 찍힌 경우, 어디를 볼지 생각해 본다.", mentions: ["file-max", "어디를 볼"] },
   ],

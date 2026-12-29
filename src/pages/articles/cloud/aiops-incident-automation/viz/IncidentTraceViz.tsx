@@ -80,7 +80,7 @@ export default function IncidentTraceViz() {
   return (
     <VizFrame
       eyebrow="새벽 알림 한 건"
-      title="AI가 일하는 칸은 가운데 둘이고, 끝의 세 칸은 사람이 닫는다"
+      title="AI가 일하는 칸은 가운데 둘이고, 끝의 세 칸은 사람이 맡는다"
       description="알림 한 건과 가설 3개는 가정이다. 역할 분리, 10회·20회 예산, 사람이 누르는 버튼, 네 가지 조치는 공개 사례에서 가져왔다."
       note="여러 회사의 공개 사례를 한 흐름으로 이어 붙인 단순화다. 한 회사가 이 순서를 모두 쓴다는 뜻은 아니다."
     >

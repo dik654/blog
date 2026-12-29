@@ -44,7 +44,7 @@ export const DISK_SYMPTOM_SHORT: ShortExplainerSpec = {
         highlight: ["d"],
       },
       takeaway: "**블록**, **inode**, **예약 블록**, **열린 삭제 파일**을 가른다",
-      narration: "바닥날 수 있는 것은 블록, inode, root 몫의 예약 블록, 이름은 지워졌지만 열려 있는 열린 삭제 파일이다. df -h, df -i, du, lsof +L1로 가른다.",
+      narration: "바닥날 수 있는 것은 블록, inode, root 몫의 예약 블록, 이름은 지워졌지만 프로세스가 아직 쥐고 있는 열린 삭제 파일이다. df -h, df -i, du, lsof +L1로 가른다.",
       mentions: ["블록", "inode", "예약 블록", "열린 삭제 파일"],
     },
   ],
@@ -251,7 +251,7 @@ export const DISK_STALL_SHORT: ShortExplainerSpec = {
       subtitle: "네 계정 밖",
       diagram: { nodes: [N("w", "쓰기 멈춤", "공간은 여유", 0, 0, "warn"), N("ro", "읽기 전용", "파일시스템 오류", 0, 1), N("io", "I/O 대기", "느린 디스크", 1, 1)], edges: [go("w", "ro"), go("w", "io")], highlight: ["ro", "io"] },
       takeaway: "**쓰기 멈춤**은 **읽기 전용**이나 **I/O 대기**일 수 있다",
-      narration: "df가 여유인데 쓰기 멈춤이 오면 읽기 전용 전환과 I/O 대기를 후보로 본다. quota는 이 글에서 다루지 않는다.",
+      narration: "df가 여유인데 쓰기 멈춤이 생기면 읽기 전용 전환과 I/O 대기를 후보로 본다. quota는 이 글에서 다루지 않는다.",
       mentions: ["쓰기 멈춤", "읽기 전용", "I/O 대기"],
     },
     {

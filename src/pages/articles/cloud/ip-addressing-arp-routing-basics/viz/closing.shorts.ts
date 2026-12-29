@@ -114,8 +114,8 @@ export const ADDR_LIMITS_SHORT: ShortExplainerSpec = {
         highlight: ["hash", "real"],
       },
       takeaway: "**해시 모형**은 원리용이고 **실제 장비**는 구현마다 다르다",
-      narration: "해시 모형 mod 2는 원리를 보이려는 것이다. 실제 장비는 흐름이 덜 움직이게 다른 방식을 쓰기도 해서 구현마다 다름을 염두에 둔다.",
-      mentions: ["해시 모형", "mod 2", "실제 장비", "구현마다 다름"],
+      narration: "해시 모형 mod 2는 원리를 보이려는 것이다. 실제 장비는 흐름이 덜 움직이게 다른 방식을 쓰기도 해서 구현마다 다르다는 점을 염두에 둔다.",
+      mentions: ["해시 모형", "mod 2", "실제 장비", "구현마다 다"],
     },
     {
       label: "밖",

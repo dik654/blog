@@ -43,8 +43,8 @@ export const AIOPS_OVERVIEW_SHORT: ShortExplainerSpec = {
       subtitle: "3개월 뒤",
       diagram: { nodes: [ovAgent, ovApi, N("auth", "메신저 인증", "무효", 1, 1), N("alert", "장애 알림", "3일 안 옴", 0, 1), N("rule", "규칙 문서", "금지라고 적음", 0, 2), N("long", "긴 세션", "규칙이 밀려남", 1, 2, "warn")], edges: [go("agent", "api"), go("api", "auth"), go("auth", "alert"), go("rule", "long")], highlight: ["rule", "long"] },
       takeaway: "**긴 세션**에서 **규칙 문서**의 금지가 보이는 범위 밖으로 밀렸다",
-      narration: "팀은 규칙 문서에 금지라고 적었지만 3개월 뒤 같은 호출이 또 나왔다. 긴 세션에서 규칙이 밀려남이 원인이었다.",
-      mentions: ["규칙 문서", "긴 세션", "규칙이 밀려남"],
+      narration: "팀은 규칙 문서에 금지라고 적었지만 3개월 뒤 같은 호출이 또 나왔다. 긴 세션에서 규칙이 밀려난 것이 원인이었다.",
+      mentions: ["규칙 문서", "긴 세션", "규칙이 밀려"],
     },
   ],
 };
@@ -67,7 +67,7 @@ export const AIOPS_BOXES_SHORT: ShortExplainerSpec = {
       subtitle: "첫째·둘째 칸",
       diagram: { nodes: [bbAlert, bbOwn], edges: [go("a", "b")], marks: [{ x: 144, y: 110, text: "뒤에 원인·조치·닫기", tone: "muted", anchor: "middle" }], pulses: [ask("a", "b")], highlight: ["a", "b"] },
       takeaway: "**알림** 다음은 **담당자**를 찾는 일이다",
-      narration: "바깥에서 보면 장애 대응은 알림이 울린다로 시작해 누구의 일인지 담당자를 찾는다.",
+      narration: "바깥에서 보면 장애 대응은 알림이 울리면 누구의 일인지 담당자를 찾는 데서 시작한다.",
       mentions: ["알림", "담당자"],
     },
     {
@@ -76,7 +76,7 @@ export const AIOPS_BOXES_SHORT: ShortExplainerSpec = {
       subtitle: "셋째·넷째 칸",
       diagram: { nodes: [bbAlert, bbOwn, bbCause, bbAct], edges: [go("a", "b"), go("b", "c"), go("c", "d")], pulses: [ask("b", "c"), ask("c", "d")], highlight: ["c", "d"] },
       takeaway: "AI는 **원인** 칸에 가장 먼저 들어온다",
-      narration: "원인을 좁힌다는 일이 사람에게 가장 오래 걸리고 틀려도 바로 피해가 없다. 그다음이 조치다.",
+      narration: "원인을 좁히는 일이 사람에게 가장 오래 걸리고 틀려도 바로 피해가 없다. 그다음이 조치다.",
       mentions: ["원인", "조치"],
     },
     {
@@ -85,7 +85,7 @@ export const AIOPS_BOXES_SHORT: ShortExplainerSpec = {
       subtitle: "다섯째 칸",
       diagram: { nodes: [bbAlert, bbOwn, bbCause, bbAct, bbClose], edges: [go("a", "b"), go("b", "c"), go("c", "d"), go("d", "e")], pulses: [ask("d", "e")], highlight: ["e"] },
       takeaway: "**닫기**까지가 다섯 칸이다",
-      narration: "마지막으로 끝났는지 판단해 닫기를 한다. 큰 그림은 이 다섯 칸이면 충분하다.",
+      narration: "마지막으로 끝났는지 판단하는 것이 닫기다. 큰 그림은 이 다섯 칸이면 충분하다.",
       mentions: ["닫기"],
     },
     {
@@ -94,7 +94,7 @@ export const AIOPS_BOXES_SHORT: ShortExplainerSpec = {
       subtitle: "틀리는 모양",
       diagram: { nodes: [bbAlert, N("b", "담당자", "빈칸: 갈 곳 X", 1, 0, "warn"), N("c", "원인", "그럴듯한 오답", 1, 1, "warn"), N("d", "조치", "못 되돌림", 0, 1, "warn"), N("e", "닫기", "조용=수리?", 0, 2, "warn")], edges: [go("a", "b"), go("b", "c"), go("c", "d"), go("d", "e")], highlight: ["b", "c"] },
       takeaway: "**담당자**, **원인**, **조치**, **닫기**는 다르게 틀린다",
-      narration: "담당자가 비면 요약이 갈 곳 X다. 원인은 그럴듯한 오답, 조치는 못 되돌림, 닫기는 조용=수리? 착각이 문제다.",
+      narration: "담당자가 비면 요약은 갈 곳이 없다. 원인은 그럴듯한 오답, 조치는 못 되돌림, 닫기는 조용함을 수리로 착각하는 것이 문제다.",
       mentions: ["담당자", "원인", "조치", "닫기", "그럴듯한 오답", "못 되돌림"],
     },
   ],
@@ -126,7 +126,7 @@ export const AIOPS_SPLIT_SHORT: ShortExplainerSpec = {
       subtitle: "나중의 정답 자료",
       diagram: { nodes: [wAlert, wMap, wEnd], edges: [go("a", "m"), go("m", "e")], pulses: [ask("m", "e")], highlight: ["e"] },
       takeaway: "**종료 3단계**가 조용해진 것과 고친 것을 가른다",
-      narration: "알림이 멈춘 이유를 담당자의 인지, 에러 빈도 감소, 대응 확인 완료로 적는 종료 3단계다[발표].",
+      narration: "알림이 멈춘 이유를 담당자의 인지, 에러 빈도 감소, 대응 확인 완료로 적는 것이 종료 3단계다[발표].",
       mentions: ["종료 3단계"],
     },
     {
@@ -178,7 +178,7 @@ export const AIOPS_NAMES_SHORT: ShortExplainerSpec = {
       subtitle: "골드셋",
       diagram: { nodes: [nAi, nMap, nRole, nGold], edges: [go("a", "m"), go("m", "r"), go("r", "g")], highlight: ["r", "g"] },
       takeaway: "**조사·평가자**의 결론은 **골드셋**으로 채점한다",
-      narration: "조사·평가자와 검증자를 거친 결론을 사람이 정답을 확정한 과거 장애 묶음인 골드셋에 돌려 보는 것이 백테스트다.",
+      narration: "사람이 정답을 확정한 과거 장애 묶음이 골드셋이고, 그 장애를 다시 돌려 조사·평가자와 검증자의 결론을 채점하는 것이 백테스트다.",
       mentions: ["조사·평가자", "검증자", "골드셋", "백테스트"],
     },
     {
@@ -187,7 +187,7 @@ export const AIOPS_NAMES_SHORT: ShortExplainerSpec = {
       subtitle: "3절의 임계",
       diagram: { nodes: [nAi, nMap, nRole, nGold, nPrec, nReach], edges: [go("a", "m"), go("m", "r"), go("r", "g"), go("p", "q", { dir: "both" })], highlight: ["p", "q"] },
       takeaway: "**정밀도**를 올리면 **도달 범위**가 준다",
-      narration: "정밀도는 말한 것 중 맞음, 도달 범위는 말한 비율이다. 3절에서는 범위를 60%(12/20)로 줄여 정밀도를 약 92%로 올렸다.",
+      narration: "정밀도는 말한 것 중 맞음의 비율, 도달 범위는 말한 비율이다. 3절에서는 범위를 60%(12/20)로 줄여 정밀도를 약 92%로 올렸다.",
       mentions: ["정밀도", "도달 범위", "말한 것 중 맞음", "말한 비율"],
     },
     {
@@ -238,7 +238,7 @@ export const AIOPS_SOURCE_SHORT: ShortExplainerSpec = {
       subtitle: "Google SRE",
       diagram: { nodes: [sMeta, sIio, sGoo, sIm], edges: [go("m", "i", { dir: "none", dashed: true }), go("g", "w", { dir: "none", dashed: true })], highlight: ["g", "w"] },
       takeaway: "**Google SRE**의 **닫힌 조치**와 **아임웹**의 **사고 15건**을 견준다",
-      narration: "Google SRE는 완화 조치를 닫힌 조치로 두고 사람이 확인 문구를 친다. 아임웹은 120일의 사고 15건을 적은 경험담이다.",
+      narration: "Google SRE는 완화 조치를 닫힌 조치 집합으로 두고, 실행 전에 사람이 확인 문구를 입력한다. 아임웹은 120일의 사고 15건을 적은 경험담이다.",
       mentions: ["Google SRE", "닫힌 조치", "아임웹", "사고 15건"],
     },
     {
@@ -369,8 +369,8 @@ export const AIOPS_QUIZ_SHORT: ShortExplainerSpec = {
       subtitle: "질문 1",
       diagram: { nodes: [qGate, qWrong], marks: [{ x: 144, y: 110, text: "20건 가운데 18건 발언", tone: "muted", anchor: "middle" }], edges: [go("a", "b")], highlight: ["a", "b"] },
       takeaway: "**임계를 낮춤**이 **틀린 요약**을 늘린다. 적중률은?",
-      narration: "임계를 낮춤으로 18건에 말함, 틀린 요약 3건이 됐다. 적중률과 사람 몫, 담당자의 태도를 예측해 보자.",
-      mentions: ["임계를 낮춤", "18건에 말함", "틀린 요약"],
+      narration: "임계를 낮춰 18건에 말하게 했더니 틀린 요약이 3건이 됐다. 적중률과 사람 몫, 담당자의 태도를 예측해 보자.",
+      mentions: ["임계를 낮", "18건에 말", "틀린 요약"],
     },
     {
       label: "평가",

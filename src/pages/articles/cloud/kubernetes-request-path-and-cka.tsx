@@ -45,12 +45,12 @@ export default function KubernetesRequestPathAndCkaArticle() {
           <ShortExplainer spec={KRP_DECISION_SHORT} />
           <div className="not-prose grid gap-3 md:grid-cols-2">
             {[
-              ["상태", "proposed · 예시 출력만 있으며 대상 환경의 결과는 아직 없다 [?]"],
-              ["소유권", "각 controller가 자기 Condition·Event를 쓰고, 실험자는 원본 증거 묶음만 소유한다 [O][A]"],
-              ["최소 구성", "kubectl + journalctl + crictl + 실제 client 요청으로 시작한다 [A]"],
-              ["가설", "마지막 성공 전환 다음부터 보면 무작위 명령보다 원인 도달 시간이 짧다 [A]"],
-              ["측정", "동일 장애 seed에서 첫 원인 발견 시간·잘못 바꾼 객체 수·복구 확인 시간을 비교한다 [?]"],
-              ["복구·되돌리기", "변경 전 YAML·로그·Event를 보존하고 한 번에 한 owner의 상태만 되돌린다 [A]"],
+              ["상태", "아직 제안 단계다. 예시 출력만 있으며 대상 환경의 결과는 아직 없다"],
+              ["소유권", "각 controller가 자기 Condition·Event를 쓰고, 실험자는 원본 증거 묶음만 소유한다"],
+              ["최소 구성", "kubectl + journalctl + crictl + 실제 client 요청으로 시작한다"],
+              ["가설", "마지막 성공 전환 다음부터 보면 무작위 명령보다 원인 도달 시간이 짧다"],
+              ["측정", "똑같이 주입한 장애에서 첫 원인 발견 시간·잘못 바꾼 객체 수·복구 확인 시간을 비교한다"],
+              ["복구·되돌리기", "변경 전 YAML·로그·Event를 보존하고 한 번에 한 owner의 상태만 되돌린다"],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl border border-border p-4">
                 <strong className="text-sm text-primary">{label}</strong>

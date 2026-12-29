@@ -37,7 +37,7 @@ export const CHECK_SHORT: ShortExplainerSpec = {
       subtitle: "4절",
       diagram: grow(NODES, EDGES, 3, {}),
       takeaway: "**선의 조건**은 길이와 전력 둘이다",
-      narration: "선의 조건은 수직과 가로와 여유를 더한 경로 길이, 그리고 열 전체의 전력이다.",
+      narration: "선의 조건은 수직과 가로와 여유를 더한 경로 길이, 그리고 랙 열 전체의 전력이다.",
       mentions: ["선의 조건", "전력"],
     },
     {

@@ -52,7 +52,7 @@ export default function Boxes() {
         <ShortExplainer spec={ADC_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            부하 분산기(ADC)는 가상 주소 하나로 받은 연결을 뒤쪽 서버에 나누고 TLS를 대신 끝내 주는 장비로, 원리는 <Link to="/cs/cloud/l4-l7-load-balancing#l4-vs-l7">L4와 L7 분산</Link>에 있다. 고를 때는 처리량 표 옆의 두 열이 등급을 가르는데, 한 공급자의 rSeries 세 모델이 보기 좋다.
+            부하 분산기(ADC)는 가상 주소 하나로 받은 연결을 뒤쪽 서버에 나누고 TLS를 대신 끝내 주는 장비로, 원리는 <Link to="/cs/cloud/l4-l7-load-balancing#l4-vs-l7">L4와 L7 분산</Link>에 있다. 고를 때는 처리량 표 옆의 두 열이 등급을 가르는데, 한 공급자의 rSeries 세 모델이 좋은 예다.
           </p>
           <p className="leading-7">
             L4 처리량은 50, 95, 190 Gbps로 약 3.8배 늘지만 TLS 초당 처리(RSA 2K)는 4만 5천, 8만, 20만으로 약 4.4배, 테넌트(분리된 가상 장비) 수는 4, 18, 36으로 9배 늘어난다. 큰 모델을 사는 이유가 대역이 아니라 암호 연산과 팀별 분리인 경우가 많다는 얘기다.

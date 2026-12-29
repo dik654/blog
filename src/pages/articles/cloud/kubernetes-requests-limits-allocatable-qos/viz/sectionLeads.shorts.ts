@@ -26,7 +26,7 @@ export const OVERVIEW_LEAD_SHORT: ShortExplainerSpec = {
       subtitle: "첫째 증상(가정)",
       diagram: { nodes: [POD("Pending"), NODE("CPU 18%")], edges: [{ from: "pod", to: "node" }], highlight: ["pod"] },
       takeaway: "**Pod 하나**가 Pending에서 움직이지 않는다",
-      narration: "(가정) Pod 하나가 Pending인데 노드의 CPU 18%만 쓰이고 있다.",
+      narration: "(가정) Pod 하나가 Pending인데 노드는 CPU 18%만 쓰고 있다.",
       mentions: ["Pod 하나", "Pending", "CPU 18%"],
     },
     {
@@ -80,7 +80,7 @@ export const BLACK_BOX_LEAD_SHORT: ShortExplainerSpec = {
       subtitle: "API 서버가 받는다",
       diagram: { nodes: [SPEC("두 숫자"), API("받아 둠")], edges: [{ from: "spec", to: "api" }], highlight: ["spec", "api"] },
       takeaway: "**Pod spec**에 requests와 limits를 함께 적는다",
-      narration: "Pod spec의 두 숫자는 API 서버가 받아 둠 상태로 둔다.",
+      narration: "Pod spec에 적은 두 숫자를 API 서버가 받아 둠으로써 흐름이 시작된다.",
       mentions: ["Pod spec", "두 숫자", "API 서버", "받아 둠"],
     },
     {
@@ -108,7 +108,7 @@ export const BLACK_BOX_LEAD_SHORT: ShortExplainerSpec = {
         highlight: ["kube"],
       },
       takeaway: "**kubelet**은 limits를 컨테이너의 cgroup에 쓴다",
-      narration: "고른 노드의 kubelet이 limits 씀으로 컨테이너의 cgroup을 만든다.",
+      narration: "고른 노드의 kubelet이 limits 씀 단계에서 컨테이너의 cgroup을 만든다.",
       mentions: ["kubelet", "limits 씀"],
     },
     {
@@ -194,7 +194,7 @@ export const EVICTION_LEAD_SHORT: ShortExplainerSpec = {
       subtitle: "kubelet의 일",
       diagram: { nodes: [LOW("하한 아래"), MGR("Pod를 고름")], edges: [{ from: "low", to: "mgr" }], highlight: ["low", "mgr"] },
       takeaway: "**kubelet**이 Pod를 골라 내보낸다",
-      narration: "노드 메모리의 남은 양이 하한 아래가 되면 kubelet이 Pod를 고름으로 대응한다.",
+      narration: "노드 메모리의 남은 양이 하한 아래가 되면 kubelet이 Pod를 고름으로써 대응한다.",
       mentions: ["노드 메모리", "kubelet", "하한 아래", "Pod를 고름"],
     },
     {
@@ -350,7 +350,7 @@ export const REVIEW_LEAD_SHORT: ShortExplainerSpec = {
       subtitle: "첫째 질문",
       diagram: { nodes: [Q1("하한 100Mi?"), A1("얼마?")], edges: [{ from: "q1", to: "a1" }], highlight: ["q1", "a1"] },
       takeaway: "**노드 몫**을 다시 빼 본다",
-      narration: "evictionHard를 기본값으로, systemReserved를 지우면 노드 몫은? 하한 100Mi?",
+      narration: "evictionHard를 기본값인 하한 100Mi로 되돌리고 systemReserved를 지우면 노드 몫은?",
       mentions: ["노드 몫", "하한 100Mi"],
       textOnly: ["evictionHard", "systemReserved"],
     },

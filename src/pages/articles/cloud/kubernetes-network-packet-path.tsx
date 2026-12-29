@@ -43,7 +43,7 @@ function BoundaryMap() {
   return (
     <figure data-viz="packet-boundary-map" className="not-prose my-8 border-y border-border py-5">
       <figcaption>
-        <p className="text-xs font-bold text-primary">이름 없는 전체 지도</p>
+        <p className="text-xs font-bold text-primary">제품 이름 없는 전체 지도</p>
         <p className="mt-1 text-lg font-semibold">한 요청을 여섯 질문으로만 자른다</p>
       </figcaption>
       <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -125,7 +125,7 @@ function CurrentChangeLedger() {
       verify: "Installation·IPPool·BGPConfiguration·calico/node version",
     },
     {
-      old: "eBPF CNI는 곧바로 kube-proxy를 완전히 대신",
+      old: "eBPF CNI는 곧바로 kube-proxy를 완전히 대신한다",
       now: "대체 여부는 명시적 설정과 kernel·cgroup 지원에 달렸다. Cilium은 socket-level과 per-packet 경로가 달라 관측 지점도 다르다.",
       verify: "cilium status·service list·bpftool cgroup tree",
     },
@@ -140,7 +140,7 @@ function CurrentChangeLedger() {
     <div className="not-prose my-8 space-y-3">
       {rows.map((row, index) => (
         <article key={row.old} className="rounded-xl border border-border bg-background p-4">
-          <p className="text-xs font-bold text-primary">현재화 {index + 1}</p>
+          <p className="text-xs font-bold text-primary">바뀐 점 {index + 1}</p>
           <p className="mt-1 text-sm leading-6 text-muted-foreground line-through decoration-muted-foreground/60">{row.old}</p>
           <p className="mt-3 leading-7 text-foreground">{row.now}</p>
           <p className="mt-3 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">확인할 실물 · {row.verify}</p>
@@ -268,7 +268,7 @@ export default function KubernetesNetworkPacketPathArticle() {
           client 10.244.1.12:43120 → virtual 10.96.20.15:8080 → backend 10.244.2.34:8080
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-8">가정한 client process는 node A의 <code>10.244.1.12</code>에서 <code>GET /items/42</code>를 보낸다. 목적지는 <code>10.96.20.15:8080</code>이고, 준비된 server 가운데 node B의 <code>10.244.2.34:8080</code>가 선택된다. Node A와 B의 물리망 주소는 각각 문서용 대역인 <code>192.0.2.11</code>과 <code>192.0.2.12</code>다.</p>
+          <p className="leading-8">가정한 client process는 node A의 <code>10.244.1.12</code>에서 <code>GET /items/42</code>를 보낸다. 목적지는 <code>10.96.20.15:8080</code>이고, 준비된 server 가운데 node B의 <code>10.244.2.34:8080</code>이 선택된다. Node A와 B의 물리망 주소는 각각 문서용 대역인 <code>192.0.2.11</code>과 <code>192.0.2.12</code>다.</p>
           <p className="leading-8">물리망의 최대 패킷 크기는 <code>1500 B</code>로 가정한다. 원래 패킷을 바깥 헤더로 감싸는 경로라면 그 헤더 몫을 미리 비워야 해서 이 사례의 workload interface는 <code>1450 B</code>를 쓴다. 계산은 7절에서 직접 재현한다.</p>
         </div>
         <p data-stage-bridge="case" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
@@ -306,7 +306,7 @@ sudo crictl inspectp <pod-sandbox-id>`}</code></pre>
         <h2 className="mb-6 text-2xl font-bold">Service는 server가 아니라 backend를 고르는 규칙</h2>
         <ShortExplainer spec={KP_SERVICE} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-8">Client가 <code>10.96.20.15:8080</code>으로 연결해도 그 주소를 가진 별도 process가 요청을 받아 다시 보내지는 않는다. <strong>Service</strong>는 selector와 Ready <strong>EndpointSlice</strong>를 연결할 뿐이고, 새 연결을 backend <code>10.244.2.34:8080</code>로 바꾸는 일은 node의 데이터 플레인이 한다.</p>
+          <p className="leading-8">Client가 <code>10.96.20.15:8080</code>으로 연결해도 그 주소를 가진 별도 process가 요청을 받아 다시 보내지는 않는다. <strong>Service</strong>는 selector와 Ready <strong>EndpointSlice</strong>를 연결할 뿐이고, 새 연결을 backend <code>10.244.2.34:8080</code>으로 바꾸는 일은 node의 데이터 플레인이 한다.</p>
         </div>
         <ServiceRewriteMomentViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -407,7 +407,7 @@ spec:
         </div>
         <MtuFitViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-8">물리망이 한 번에 <code>1500 B</code>까지만 운반하는데 안쪽 packet도 <code>1500 B</code>라면 outer header를 붙일 자리가 없다. IPv4 VXLAN의 <code>50 B</code>와 IPv4 IP-in-IP의 <code>20 B</code>를 같은 회계 경계에서 빼야 fragmentation이나 drop 없이 운반할 수 있다.</p>
+          <p className="leading-8">물리망이 한 번에 <code>1500 B</code>까지만 운반하는데 안쪽 packet도 <code>1500 B</code>라면 outer header를 붙일 자리가 없다. IPv4 VXLAN이면 <code>50 B</code>, IPv4 IP-in-IP면 <code>20 B</code>를 바깥 header 몫으로 먼저 빼야 fragmentation이나 drop 없이 운반할 수 있다.</p>
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">여기서 1500은 node NIC에 적힌 값이 아니라 경로 가운데 가장 작은 한도이며, VLAN tag나 WireGuard처럼 header를 더 붙이는 층이 있으면 그 몫도 같은 자리에서 뺀다. 작은 ping은 되는데 큰 응답만 timeout이면 route가 아니라 이 한도와 ICMP 차단부터 의심한다. 1450은 외울 상수가 아니라 이 경로의 뺄셈 결과다.</p>

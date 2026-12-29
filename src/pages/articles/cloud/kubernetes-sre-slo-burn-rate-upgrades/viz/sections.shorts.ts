@@ -84,7 +84,7 @@ export const SRE_LOOP: ShortExplainerSpec = {
       subtitle: "셋째 칸",
       diagram: { nodes: [L_U, L_M, L_P, L_W], edges: [E("u", "m"), E("m", "p"), E("p", "w")], pulses: [ask("p", "w")], highlight: ["w"] },
       takeaway: "**깨우기**의 기준은 약속이 깨지는 속도다",
-      narration: "약속이 깨질 속도가 되면 깨우기가 일어난다.",
+      narration: "약속이 깨질 속도가 되면 깨우기로 넘어간다.",
       mentions: ["깨우기", "약속"],
     },
     {

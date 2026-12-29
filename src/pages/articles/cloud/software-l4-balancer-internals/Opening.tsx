@@ -26,7 +26,7 @@ export default function Opening() {
             답은 일반 서버로 분산기를 만든 구조에 있다. 부품은 연결 추적표, 모든 분산기가 같게 계산하는 일관 해시 표, 커널을 거치지 않는 패킷 처리 셋이다.
           </p>
           <p className="leading-7">
-            <Link to="/cs/cloud/l4-l7-load-balancing#l4-vs-l7">L4 분산기가 연결을 넘기는 방식</Link>과 <Link to="/cs/cloud/l4-l7-load-balancing#algorithms">해시로 서버를 고르는 규칙</Link>을 본 독자를 가정한다. 그 둘을 먼저 읽어 두어야 한다.
+            <Link to="/cs/cloud/l4-l7-load-balancing#l4-vs-l7">L4 분산기가 연결을 넘기는 방식</Link>과 <Link to="/cs/cloud/l4-l7-load-balancing#algorithms">해시로 서버를 고르는 규칙</Link>을 본 독자를 가정하니, 낯설다면 그 둘부터 읽어야 한다.
           </p>
           <p className="leading-7">
             그림의 핵심은 두 겹이다. 분산기마다 연결표를 두어 이미 시작한 연결을 지키고, 표에 없는 패킷은 모든 분산기가 똑같이 계산하는 해시 표로 같은 서버를 찾는다.

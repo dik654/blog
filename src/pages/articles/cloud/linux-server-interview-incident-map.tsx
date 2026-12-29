@@ -214,7 +214,7 @@ export default function LinuxServerInterviewIncidentMapArticle() {
             uptime이 보여 주는 세 숫자가 부하 평균(load average)이다. CPU를 쓰거나 차례를 기다리는 task의 줄은 실행 대기열(run queue)이라고 하며,
             vmstat의 r 열이 그 길이를 나타낸다.
           </p>
-            <p>신호를 받아도 깨지 않고 디스크 응답이나 일부 lock 같은 사건만 기다리는 잠은 끊김 없는 잠(uninterruptible sleep)인데, ps의 상태 열에 D로 찍혀서 흔히 D state라고 부른다. load는 이 D task를 모두 센다.</p>
+            <p>신호를 받아도 깨지 않고 디스크 응답이나 일부 lock 같은 사건만 기다리는 잠이 깨울 수 없는 잠(uninterruptible sleep)인데, ps의 상태 열에 D로 찍혀서 흔히 D state라고 부른다. load는 이 D task를 모두 센다.</p>
           </div>
           <div className={prose}>
             <p>vmstat의 b 열은 이름이 비슷해도 다른 수로, /proc/stat의 procs_blocked, 곧 I/O 완료를 기다리는 task 수를 보여 준다. 디스크를 기다리는 D task는 대개 b에도 들어가지만 lock을 기다리는 D task는 load만 올리고 b에는 나오지 않는다. 따라서 load는 대략 r과 D의 합이며, D 전체는 ps -eo state의 D를 세어 확인한다.</p>
@@ -302,7 +302,7 @@ export default function LinuxServerInterviewIncidentMapArticle() {
             <p>이 장면은 조건을 보이려고 꾸민 반사실이다. 실제 디스크 대기는 보통 UNINTERRUPTIBLE로 자고, TASK_IDLE로 자는 task는 ps에 D가 아니라 I로 보인다.</p>
             <p>
             화면에 찍는 문자열은 마지막으로 fs/proc/loadavg.c 18–25행이 만든다. avenrun은 시스템 전체에 하나뿐인 값이라, 이 파일을 그대로 보여 주는
-            container 안에서는 container에 준 CPU 몫과 무관한 host 전체의 load가 나온다.
+            컨테이너 안에서는 컨테이너에 준 CPU 몫과 무관한 host 전체의 load가 나온다.
           </p>
           </div>
           {code("contributes-to-load", "잠드는 task를 load에 넣을지 정하는 조건")}
@@ -325,7 +325,7 @@ export default function LinuxServerInterviewIncidentMapArticle() {
             <p>단기 조치는 실패한 첫 관문만 고치는 것이어서, 방화벽이었다면 그 규칙 하나를 되돌린다. 장기 조치로는 그 관문을 바깥에서 검사하는 감시를 단다. 경로를 관문별로 나누는 방법은 <a href="/cs/cloud/cloud-networking-request-path#overview">요청 경로 추적</a>에서 이미 다뤘다.</p>
             <p>
             둘째 문제는 CPU가 50%인데 지연이 두 배가 된 서비스다. 평균 50%는 CPU 32개 중 16개가 완전히 놀 수도 있다는 뜻이라 mpstat로 CPU 하나만
-            100%인지부터 본다. Gregg는 CPU 하나만 뜨거우면 단일 스레드 병목일 수 있다고 적는다. 그다음은 vmstat의 wa와 b, 가상 머신이라면 다른 손님이 빼앗은
+            100%인지부터 본다. Gregg는 CPU 하나만 뜨거우면 단일 스레드 병목일 수 있다고 적는다. 그다음은 vmstat의 wa와 b, 가상 머신이라면 다른 게스트에게 빼앗긴
             시간인 st 차례다.
           </p>
             <p>여기서도 깨끗하면 sar -n TCP,ETCP의 retrans/s로 재전송을 본다. 재전송이 늘면 요청 하나가 재전송 대기 시간만큼 늦어지므로 CPU가 놀아도 지연이 커지기 때문이다. 연결 대기열과 재전송은 <a href="/cs/cloud/linux-tcp-time-wait-ports-backlog#overview">TCP 연결의 한도</a>에서 이어진다.</p>
@@ -359,7 +359,7 @@ export default function LinuxServerInterviewIncidentMapArticle() {
           <h2 className="mb-6 text-2xl font-bold">10. load는 방향만 알려 주고 원인은 다섯 자원의 글이 닫는다</h2>
           <ShortExplainer spec={LMAP_LIMITS} />
           <div className={prose}>
-            <p>load average에는 분명한 한계가 있다. CPU와 디스크 대기를 섞고, TASK_IDLE은 빼며, 감쇠 때문에 늦게 반응하고, container 안에서는 host 전체 값이 보일 수도 있다. Gregg의 결론처럼 같은 서버의 과거 값과 비교하는 추세 지표로 쓰는 편이 안전하다.</p>
+            <p>load average에는 분명한 한계가 있다. CPU와 디스크 대기를 섞고, TASK_IDLE은 빼며, 감쇠 때문에 늦게 반응하고, 컨테이너 안에서는 host 전체 값이 보일 수도 있다. Gregg의 결론처럼 같은 서버의 과거 값과 비교하는 추세 지표로 쓰는 편이 안전하다.</p>
             <p>
             60초 점검도 범위가 정해져 있다. 열 개 명령은 어느 자원인지를 고르는 데까지만 가며, 그 자원 안에서 무엇이 왜 막혔는지는 profile, 추적, 커널 코드로 내려가야
             한다. 이어지는 둘째 질문도 대개 그쪽을 향한다.

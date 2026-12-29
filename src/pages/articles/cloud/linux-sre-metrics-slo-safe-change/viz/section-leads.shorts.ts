@@ -306,7 +306,7 @@ export const SRE_LIMIT_SPEC: ShortExplainerSpec = {
       subtitle: "요청이 적으면 튄다",
       diagram: { nodes: [ALARM("소진율", "accent"), ALARM_GAP("몇 건에 튐"), TICKET("여유 있을 때")], edges: [{ from: "agap", to: "alarm" }, { from: "alarm", to: "ticket" }], highlight: ["alarm"] },
       takeaway: "**경보**의 소진율은 **저트래픽**에서 몇 건에도 튄다",
-      narration: "경보 호출은 소진율에 건다. 임계 경보는 조치할 여유가 있으면 ticket, 없으면 선제 호출이다. 저트래픽 서비스는 몇 건의 실패로도 튀어 최소 요청 수 조건이 필요하다.",
+      narration: "경보 호출은 소진율에 건다. 임계 경보는 조치할 여유가 있으면 ticket, 없으면 선제 호출이다. 저트래픽 서비스는 몇 건의 실패로도 소진율이 튀어 최소 요청 수 조건이 필요하다.",
       mentions: ["경보", "소진율", "저트래픽"],
     },
     {
@@ -383,7 +383,7 @@ export const SRE_REVIEW_SPEC: ShortExplainerSpec = {
         highlight: ["q3"],
       },
       takeaway: "**설치 여부**를 정하는 설정 한 줄을 찾아보자",
-      narration: "RHEL 계열에서 dnf 설치만 하고 설정을 두면 설치 여부는 어느 한 줄이 정할까?",
+      narration: "RHEL 계열에서 dnf-automatic을 dnf 설치만 하고 설정을 그대로 두면, 패키지 설치 여부는 어느 한 줄이 정할까?",
       mentions: ["dnf 설치만", "설치 여부"],
     },
   ],

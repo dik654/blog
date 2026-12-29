@@ -25,7 +25,7 @@ const RANGES: readonly Range[] = [
 
 const SCENES = [
   { label: "r", summary: "r = 8", note: "CPU를 쓰거나 차례를 기다리는 task의 줄, 곧 실행 대기열(run queue)의 길이다. 디스크나 lock을 기다리는 task는 여기에 없다." },
-  { label: "ps의 D", summary: "18 + 4 = 22", note: "디스크 응답이나 일부 lock 같은 사건만 기다리는 끊김 없는 잠이다. 무엇을 기다리든 ps의 상태 열에는 D로 찍히므로 세면 22다." },
+  { label: "ps의 D", summary: "18 + 4 = 22", note: "디스크 응답이나 일부 lock 같은 사건만 기다리는 깨울 수 없는 잠이다. 무엇을 기다리든 ps의 상태 열에는 D로 찍히므로 세면 22다." },
   { label: "vmstat b", summary: "b = 18 · lock 4개 빠짐", note: "b는 /proc/stat의 procs_blocked, 곧 I/O 완료를 기다리는 수다. 디스크를 기다리는 D는 대개 여기에 들어가고(이 그림은 18개 모두로 가정) lock을 기다리는 4개는 나오지 않는다." },
   { label: "load", summary: "8 + 22 = 30", note: "load는 D를 모두 세므로, r과 b만 더하면 26이라 4가 모자란다. 화면의 load는 이 수의 지수 감쇠 평균이라 순간 합과 대략만 맞는다." },
 ];

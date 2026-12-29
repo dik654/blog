@@ -222,7 +222,7 @@ RestartSec=2                    # 기본값은 100ms`}</code></pre>
               { label: "2초 간격", expression: "0.5 + 2", result: "2.5초", reason: "같은 계산을 RestartSec 2초로 다시 한다." },
               { label: "다섯째", expression: "4 × 2.5", result: "10초 → 주소 있음", reason: "다섯째 시작은 아직 허락 범위이며 9초에 생긴 주소로 bind가 성공한다." },
             ]}
-            conclusion="재시작 간격이 짧은 쪽은 창 안을 시작으로 더 빨리 채워 failed로 멈췄고, 간격이 긴 쪽은 주소가 생긴 뒤의 시도로 살아남았다."
+            conclusion="재시작 간격이 짧은 쪽은 창 안의 시작 횟수를 더 빨리 채워 failed로 멈췄고, 간격이 긴 쪽은 주소가 생긴 뒤의 시도로 살아남았다."
             caveats={["수동 systemctl start도 같은 한도를 센다.", "주소가 끝내 오지 않으면 2.5초 간격은 12.5초에 창이 새로 열려 한도에 걸리지 않고 계속 재시작한다."]}
           />
           <ExplainedFormula
@@ -242,7 +242,7 @@ RestartSec=2                    # 기본값은 100ms`}</code></pre>
               { symbol: "T", name: "StartLimitIntervalSec", description: "시작 횟수를 세는 구간의 길이다. 이 예에서는 10초다." },
             ]}
             assumptions={["실행 시간 r이 매번 같다.", "ratelimit.c는 창이 열린 지 T보다 오래 지났을 때만 창을 새로 연다. 정확히 T초는 같은 창이다."]}
-            interpretation="B·p ≤ T이면 서비스는 B번 실패한 뒤 failed로 멈추고 자동 재시작은 더 일어나지 않는다. 이때는 제한 시간이 지나도 자동으로 다시 시작하지 않는다. 제한 시간이 지난 뒤 직접 시작하거나 systemctl reset-failed로 실패 상태와 횟수를 초기화한 뒤 시작할 수 있다. 그보다 늦게 재시작하면 한도에는 걸리지 않지만, 원인이 사라지지 않는 한 끝없이 재시작한다. 한도는 고장 난 서비스를 멈추는 장치이지 기다려 주는 장치가 아니므로, 기다림은 순서 관계로 적어야 한다."
+            interpretation="B·p ≤ T이면 서비스는 B번 실패한 뒤 failed로 멈추며, 제한 시간이 지나도 자동으로는 다시 시작하지 않는다. 제한 시간이 지난 뒤 직접 시작하거나 systemctl reset-failed로 실패 상태와 횟수를 초기화한 뒤 시작할 수 있다. 그보다 늦게 재시작하면 한도에는 걸리지 않지만, 원인이 사라지지 않는 한 끝없이 재시작한다. 한도는 고장 난 서비스를 멈추는 장치이지 기다려 주는 장치가 아니므로, 기다림은 순서 관계로 적어야 한다."
           />
           <div className={prose}>
             <p>

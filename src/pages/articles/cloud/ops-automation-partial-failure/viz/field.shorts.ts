@@ -58,7 +58,7 @@ export const DIAGNOSE_SHORT: ShortExplainerSpec = {
       subtitle: "타이머를 보고, 기록은 손으로 고치지 않는다",
       diagram: { nodes: [SUM, ALL_FAIL(), SAME_DEV(), MOVING(), CHANGED(), SILENT("accent"), DIFF("accent")], highlight: ["silent", "diff"] },
       takeaway: "**조용히 안 돎**은 LAST·서비스 상태, **기록≠장비**는 다시 돌린다",
-      narration: "예약 작업이 조용히 안 돎 상태면 LAST·서비스 상태를 본다. 기록≠장비라면 기록을 고치지 말고 다시 돌려 읽기로 맞춘다.",
+      narration: "예약 작업이 조용히 안 돎 증상이면 LAST·서비스 상태를 본다. 기록≠장비라면 기록을 고치지 말고 다시 돌려 읽기로 맞춘다.",
       mentions: ["조용히 안 돎", "LAST·서비스 상태", "기록≠장비", "다시 돌려 읽기"],
     },
     {
@@ -137,7 +137,7 @@ export const LIMITS_SHORT: ShortExplainerSpec = {
       subtitle: "동시 실행 수가 곧 잘못돼도 되는 수",
       diagram: { nodes: [IDEM(), TIMEOUT(), LOCK(), SCHED(), CHECK(), POOL("warn")], highlight: ["pool"] },
       takeaway: "**작업자 풀**은 돌던 건 못 끊음: 동시 실행 수를 그만큼만 잡는다",
-      narration: "작업자 풀은 실패 한도를 넘어도 돌던 건 못 끊음 상태다. 동시 실행 수는 한꺼번에 잘못돼도 되는 수로 잡는다.",
+      narration: "작업자 풀은 실패 한도를 넘어도 돌던 건 못 끊음이 한계다. 동시 실행 수는 한꺼번에 잘못돼도 되는 수로 잡는다.",
       mentions: ["작업자 풀", "돌던 건 못 끊음"],
     },
   ],

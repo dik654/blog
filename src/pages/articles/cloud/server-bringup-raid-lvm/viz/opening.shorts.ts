@@ -370,7 +370,7 @@ export const BMC_SHORT: ShortExplainerSpec = {
         highlight: ["vmedia"],
       },
       takeaway: "**가상 미디어**로 설치 이미지를 연결해 OS를 원격 설치한다",
-      narration: "가상 미디어는 관리자 쪽의 설치 이미지 연결을 서버 본체가 드라이브처럼 보게 한다. ISO 파일 하나면 현장에 가지 않고 OS를 깐다.",
+      narration: "가상 미디어는 관리자 쪽의 설치 이미지 연결이 서버 본체에는 드라이브처럼 보이게 한다. ISO 파일 하나면 현장에 가지 않고 OS를 깐다.",
       mentions: ["가상 미디어", "설치 이미지 연결", "ISO", "서버 본체"],
     },
     {
@@ -464,7 +464,7 @@ export const BIOS_SHORT: ShortExplainerSpec = {
         highlight: ["boot"],
       },
       takeaway: "**부팅 순서**: 평소에는 OS 디스크 먼저, 네트워크 부팅은 뒤로",
-      narration: "부팅 순서에서는 OS 디스크 먼저 오게 둔다. 네트워크 부팅이 앞에 있으면 재부팅 때 설치 서버가 서버를 다시 밀어 버릴 수 있다.",
+      narration: "부팅 순서에서는 OS 디스크가 먼저 오게 둔다. 네트워크 부팅이 앞에 있으면 재부팅 때 설치 서버가 서버를 다시 밀어 버릴 수 있다.",
       mentions: ["부팅 순서", "OS 디스크 먼저"],
     },
     {
@@ -478,8 +478,8 @@ export const BIOS_SHORT: ShortExplainerSpec = {
         highlight: ["virt"],
       },
       takeaway: "**가상화 기능**은 가상 머신을 올릴 서버라면 미리 켠다",
-      narration: "가상화 기능은 VM 쓸 때 켬이 원칙이다. 꺼진 채 OS를 깔면 가상 머신이 안 떠서, 서비스 중에 재부팅하고 다시 들어와야 한다.",
-      mentions: ["가상화 기능", "VM 쓸 때 켬"],
+      narration: "가상화 기능은 VM 쓸 때 켜는 것이 원칙이다. 꺼진 채 OS를 깔면 가상 머신이 안 떠서, 서비스 중에 재부팅하고 다시 들어와야 한다.",
+      mentions: ["가상화 기능", "VM 쓸 때"],
     },
     {
       label: "전원 정책",
@@ -505,9 +505,9 @@ export const BIOS_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "power", to: "clock", kind: "request" }],
         highlight: ["clock"],
       },
-      takeaway: "**시계**는 UTC로 맞춤: OS가 뜬 뒤에는 시간 동기가 이어받는다",
-      narration: "시계는 UTC로 맞춤이 기준이다. 처음 값이 몇 년씩 틀려 있으면 설치 중 인증서 검사가 실패한다.",
-      mentions: ["시계", "UTC로 맞춤"],
+      takeaway: "**시계**는 UTC로 맞춘다: OS가 뜬 뒤에는 시간 동기가 이어받는다",
+      narration: "시계는 UTC로 맞추는 것이 기준이다. 처음 값이 몇 년씩 틀려 있으면 설치 중 인증서 검사가 실패한다.",
+      mentions: ["시계", "UTC로 맞"],
     },
     {
       label: "기록",

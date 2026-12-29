@@ -55,7 +55,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
               답부터 말하면 requests는 scheduler의 숫자이고 limits는 커널의 숫자다. scheduler는 노드의 실제 사용량을 보지 않는다. 이미 배치된 Pod들의 requests 합을 Allocatable과 비교해 자리를 정하니, 노드가 놀고 있어도 그 합이 차 있으면 Pending이다.
             </p>
             <p>
-              limits는 Pod가 노드에 도착한 뒤 kubelet이 cgroup에 쓰는 값이다. CPU limit은 100ms 주기마다 쓸 수 있는 시간을 정해 두고 넘치면 멈추게 하는 반면, memory limit을 넘치면 커널이 OOM kill로 끝낸다. 둘 다 “limit”인데 하나는 느려지고 하나는 죽는 셈이다.
+              limits는 Pod가 노드에 도착한 뒤 kubelet이 cgroup에 쓰는 값이다. CPU limit은 100ms 주기마다 쓸 수 있는 시간을 정해 두고 넘치면 멈추게 하는 반면, memory limit을 넘으면 커널이 OOM kill로 끝낸다. 둘 다 “limit”인데 하나는 느려지고 하나는 죽는 셈이다.
             </p>
             <p>그렇다면 Allocatable·requests·limits 세 숫자는 어디서 계산되고 어디서 집행될까? Kubernetes v1.37.1 원문과 공식 문서를 따라 한 노드의 장부를 끝까지 추적해 보자.
             </p>

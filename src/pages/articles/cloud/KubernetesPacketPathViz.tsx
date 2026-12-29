@@ -42,7 +42,7 @@ const paths: Record<
   },
   vxlan: {
     label: "다른 노드·VXLAN",
-    summary: "Pod 패킷을 버리지 않고 바깥 UDP/IP 헤더로 감싸 underlay가 아는 node IP 사이로 운반한다.",
+    summary: "원래 Pod 패킷은 그대로 둔 채 바깥 UDP/IP 헤더로 감싸 underlay가 아는 node IP 사이로 운반한다.",
     packet: "inner 10.244.1.12 → 10.244.2.34  |  outer 192.0.2.11:4789 → 192.0.2.12:4789",
     steps: [
       { title: "node A route", address: "10.244.2.34 via vxlan.calico", detail: "목적지 Pod CIDR가 원격 node B에 있음을 확인한다.", evidence: "ip route get 10.244.2.34" },

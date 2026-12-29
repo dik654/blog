@@ -38,8 +38,8 @@ export const IAC_INCIDENT: ShortExplainerSpec = {
         highlight: ["db", "bk"],
       },
       takeaway: "**삭제 명령**은 덮어쓴 **장부 파일**을 따라 움직였다",
-      narration: "옛것으로 덮음 상태의 장부 파일을 두고 삭제 명령이 돌았고, 운영 DB와 자동 백업이 함께 지워졌다.",
-      mentions: ["장부 파일", "삭제 명령", "운영 DB", "자동 백업", "옛것으로 덮음"],
+      narration: "장부 파일을 옛것으로 덮은 상태에서 삭제 명령이 돌았고, 운영 DB와 자동 백업이 함께 지워졌다.",
+      mentions: ["장부 파일", "삭제 명령", "운영 DB", "자동 백업", "옛것으로"],
     },
     {
       label: "복구",
@@ -131,7 +131,7 @@ export const IAC_GUARDS: ShortExplainerSpec = {
         highlight: ["plan"],
       },
       takeaway: "**장부**의 빈칸은 **계획**에서 생성과 삭제가 된다",
-      narration: "장부는 도구가 관리하는 객체 목록이고 실제 클라우드는 비교에 안 낌 상태다. 비어 있으면 전부 새로 만드는 계획이 나오고, 남는 객체는 삭제 계획이 된다.",
+      narration: "장부는 도구가 관리하는 객체 목록이고 실제 클라우드는 비교에 끼지 않는다. 비어 있으면 전부 새로 만드는 계획이 나오고, 남는 객체는 삭제 계획이 된다.",
       mentions: ["장부", "객체 목록", "계획"],
     },
     {
@@ -158,8 +158,8 @@ export const IAC_GUARDS: ShortExplainerSpec = {
         highlight: ["cost", "al"],
       },
       takeaway: "**예산 알림**만으로는 분 단위 **비용**을 못 막는다",
-      narration: "예산 알림은 보통 8~12시간 뒤 갱신되는데, 노출된 키는 5분 안에 쓰였다. 비용은 분 단위 시작이다.",
-      mentions: ["예산 알림", "8~12시간 뒤", "비용", "분 단위 시작"],
+      narration: "예산 알림은 보통 8~12시간 뒤 갱신되는데, 노출된 키는 5분 안에 쓰였다. 비용은 분 단위로 쌓이기 시작한다.",
+      mentions: ["예산 알림", "8~12시간 뒤", "비용", "분 단위"],
     },
   ],
 };
@@ -273,7 +273,7 @@ export const IAC_OPERATIONS: ShortExplainerSpec = {
         highlight: ["lk", "ep"],
       },
       takeaway: "**잠금 켜기**와 **직행 길**이 첫 설정이다",
-      narration: "state 버킷은 버전 관리를 켜고 잠금 켜기를 use_lockfile로 넣는다. 백업은 직행 길인 S3 엔드포인트로 보낸다.",
+      narration: "state 버킷은 버전 관리를 켜고 use_lockfile로 잠금 켜기를 설정한다. 백업은 직행 길인 S3 엔드포인트로 보낸다.",
       mentions: ["state 버킷", "버전 관리", "잠금 켜기", "use_lockfile", "직행 길", "S3 엔드포인트"],
     },
     {
@@ -321,7 +321,7 @@ export const IAC_LIMITS: ShortExplainerSpec = {
         highlight: ["bill", "re"],
       },
       takeaway: "**공개 단가**는 결론이 아니라 계산의 입력값이다",
-      narration: "이 글의 공개 단가는 2026-12-11에 열어 본 값이다. 할인·약정이 붙으면 내 청구서는 다름을 전제로 다시 셈한다.",
+      narration: "이 글의 공개 단가는 2026-12-11에 열어 본 값이다. 할인·약정이 붙은 내 청구서와는 다름을 전제로 다시 셈한다.",
       mentions: ["공개 단가", "2026-12-11", "할인·약정", "내 청구서", "다름"],
     },
     {
@@ -334,8 +334,8 @@ export const IAC_LIMITS: ShortExplainerSpec = {
         highlight: ["pub", "civ"],
       },
       takeaway: "**공공 리전** 값을 **민간 리전** 견적에 쓰지 않는다",
-      narration: "국내 값은 공공 리전의 VAT 별도 단가이고, 민간 리전의 공식 단가는 확인 못 함 상태다.",
-      mentions: ["공공 리전", "VAT 별도", "민간 리전", "확인 못 함"],
+      narration: "국내 값은 공공 리전의 VAT 별도 단가이고, 민간 리전의 공식 단가는 확인 못 했다.",
+      mentions: ["공공 리전", "VAT 별도", "민간 리전", "확인 못"],
     },
     {
       label: "제도",
@@ -368,8 +368,8 @@ export const IAC_REVIEW: ShortExplainerSpec = {
         highlight: ["q"],
       },
       takeaway: "**직행 길로** 옮긴 뒤 **남는 요금**을 먼저 적어 본다",
-      narration: "백업 10TB를 직행 길로 돌리고 NAT 세 개를 그대로 둠이면, 남는 요금은 어느 칸일까? 답은 3절과 7절에 있다.",
-      mentions: ["백업 10TB", "직행 길로", "NAT 세 개", "그대로 둠", "남는 요금", "어느 칸"],
+      narration: "백업 10TB를 직행 길로 돌리고 NAT 세 개를 그대로 두면, 남는 요금은 어느 칸일까? 답은 3절과 7절에 있다.",
+      mentions: ["백업 10TB", "직행 길로", "NAT 세 개", "그대로", "남는 요금", "어느 칸"],
     },
     {
       label: "이사",
@@ -381,8 +381,8 @@ export const IAC_REVIEW: ShortExplainerSpec = {
         highlight: ["q"],
       },
       takeaway: "**사라지는 항**이 있어도 비교는 남는다",
-      narration: "인터넷 10TB를 처리 요금 칸이 없음인 공공 리전으로 옮기면, 사라지는 항은 무엇이고 남는 비교는 무엇일까?",
-      mentions: ["인터넷 10TB", "처리 요금", "칸이 없음", "사라지는 항", "남는 비교"],
+      narration: "인터넷 10TB를 처리 요금 칸이 없는 공공 리전으로 옮기면, 사라지는 항은 무엇이고 남는 비교는 무엇일까?",
+      mentions: ["인터넷 10TB", "처리 요금", "칸이 없", "사라지는 항", "남는 비교"],
     },
     {
       label: "동시",

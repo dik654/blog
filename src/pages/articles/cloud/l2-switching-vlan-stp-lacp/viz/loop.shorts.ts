@@ -171,8 +171,8 @@ export const STP_ROOT_SHORT: ShortExplainerSpec = {
         highlight: ["sw3"],
       },
       takeaway: "스위치 2와 스위치 3 사이 포트를 **막아** 고리를 끊는다",
-      narration: "스위치 2와 스위치 3은 루트인 스위치 1로 곧장 가는 길을 쓴다. 둘 사이의 길은 남으므로 브리지 ID가 큰 스위치 3 쪽 포트를 막음 상태로 둔다. 링크는 Up인 채다.",
-      mentions: ["스위치 2", "스위치 3", "스위치 1", "루트", "막음", "링크는 Up"],
+      narration: "스위치 2와 스위치 3은 루트인 스위치 1로 곧장 가는 길을 쓴다. 둘 사이의 길은 남으므로 브리지 ID가 큰 스위치 3 쪽 포트를 막아 둔다. 링크는 Up인 채다.",
+      mentions: ["스위치 2", "스위치 3", "스위치 1", "루트", "막", "링크는 Up"],
     },
     {
       label: "끊기면",
@@ -214,8 +214,8 @@ export const STP_ROOT_SHORT: ShortExplainerSpec = {
         highlight: ["rogue"],
       },
       takeaway: "**BPDU Guard**가 그 포트를 err-disabled로 끈다",
-      narration: "edge로 지정한 스위치 3의 포트에 누군가 개인 스위치를 꽂았다. BPDU를 보냄과 동시에 BPDU Guard가 그 포트를 err-disabled 상태로 꺼서 고리가 생기는 것을 막는다.",
-      mentions: ["스위치 3", "개인 스위치", "BPDU를 보냄", "BPDU Guard", "err-disabled"],
+      narration: "edge로 지정한 스위치 3의 포트에 누군가 개인 스위치를 꽂았다. 그 스위치가 BPDU를 보내는 순간 BPDU Guard가 그 포트를 err-disabled 상태로 꺼서 고리가 생기는 것을 막는다.",
+      mentions: ["스위치 3", "개인 스위치", "BPDU", "BPDU Guard", "err-disabled"],
     },
   ],
 };

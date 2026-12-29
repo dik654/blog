@@ -36,7 +36,7 @@ export const CDO_SYMPTOM_SHORT: ShortExplainerSpec = {
       subtitle: "복구 지연",
       diagram: { nodes: [ovCode, ovErr, ovDev, ovOps], edges: [go("code", "err"), go("err", "dev")], highlight: ["dev", "ops"] },
       takeaway: "**개발 팀**과 **운영 팀**의 빈칸이 복구를 늦췄다",
-      narration: "개발 팀은 경보와 rollback 권한을 몰랐고, 운영 팀은 바뀐 API 호출과 필요한 권한을 알지 못했다.",
+      narration: "개발 팀은 경보와 롤백 권한을 몰랐고, 운영 팀은 바뀐 API 호출과 필요한 권한을 알지 못했다.",
       mentions: ["개발 팀", "운영 팀", "경보", "API"],
     },
     {

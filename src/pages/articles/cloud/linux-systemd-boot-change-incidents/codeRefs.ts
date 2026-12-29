@@ -18,7 +18,7 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [1494, 1533],
     desc: "커널이 부팅 마지막에 PID 1로 실행할 프로그램을 고르는 순서다.",
     annotations: [
-      { lines: [1494, 1500], color: "sky", note: "initramfs가 있으면 그 안의 /init(162행 기본값)을 먼저 실행한다. 성공하면 이 함수는 돌아오지 않는 대신 0을 돌려주고, 그 프로그램이 PID 1이 된다." },
+      { lines: [1494, 1500], color: "sky", note: "initramfs가 있으면 그 안의 /init(162행 기본값)을 먼저 실행한다. 성공하면 이 함수는 여기서 0을 돌려주고 끝나며, 그 프로그램이 PID 1이 된다." },
       { lines: [1508, 1514], color: "amber", note: "커널 명령행에 init=을 줬다면 그것만 시도하고, 실패하면 다른 후보로 넘어가지 않고 panic한다." },
       { lines: [1516, 1523], color: "emerald", note: "빌드 설정 CONFIG_DEFAULT_INIT이 있으면 아래 네 후보보다 먼저 시도한다." },
       { lines: [1525, 1532], color: "violet", note: "아무 지정이 없으면 /sbin/init, /etc/init, /bin/init, /bin/sh 순서로 시도한다. 대부분의 배포판에서 /sbin/init은 systemd를 가리킨다." },

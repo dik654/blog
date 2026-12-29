@@ -76,8 +76,8 @@ export const LB_PATH_SHORT: ShortExplainerSpec = {
         highlight: ["lb"],
       },
       takeaway: "**부하 분산기**가 요청마다 서버 한 대를 고른다",
-      narration: "VIP로 온 요청은 부하 분산기가 받는다. 분산기는 서버 A, 서버 B, 서버 C 가운데 한 대를 고름으로써 요청을 넘기는데, 이번에는 서버 B다.",
-      mentions: ["VIP", "부하 분산기", "한 대를 고름", "서버 A", "서버 B", "서버 C"],
+      narration: "VIP로 온 요청은 부하 분산기가 받는다. 분산기는 서버 A, 서버 B, 서버 C 가운데 한 대를 골라 요청을 넘기는데, 이번에는 서버 B다.",
+      mentions: ["VIP", "부하 분산기", "한 대","서버 A", "서버 B", "서버 C"],
     },
     {
       label: "검사",
@@ -139,8 +139,8 @@ export const LB_PATH_SHORT: ShortExplainerSpec = {
         highlight: ["drain", "b"],
       },
       takeaway: "**연결 비우기**: 새 연결만 끊고 열린 연결은 기다린다",
-      narration: "서버 B를 점검하려면 연결 비우기부터 건다. 비우는 중인 서버 B는 새 연결만 끊고 열린 연결은 기다림 상태로 두었다가, 다 끝난 뒤에 내린다.",
-      mentions: ["서버 B", "연결 비우기", "비우는 중", "새 연결만 끊고 열린 연결은 기다림"],
+      narration: "서버 B를 점검하려면 연결 비우기부터 건다. 비우는 중인 서버 B는 새 연결만 끊고 열린 연결은 기다렸다가, 다 끝난 뒤에 내린다.",
+      mentions: ["서버 B", "연결 비우기", "비우는 중", "새 연결만 끊고 열린 연결은 기다"],
     },
     {
       label: "응답",
@@ -285,7 +285,7 @@ export const LB_HEALTH_SHORT: ShortExplainerSpec = {
         highlight: ["fail"],
       },
       takeaway: "**연속 3회 실패**면 제외: 5초 × 3 = **15초**",
-      narration: "서버 A가 응답 없음이어도 한 번으로는 빼지 않는다. 연속 3회 실패를 기다리므로 알아채는 데 5초 × 3 = 15초가 걸린다.",
+      narration: "서버 A에서 응답 없음이 나와도 한 번으로는 빼지 않는다. 연속 3회 실패를 기다리므로 알아채는 데 5초 × 3 = 15초가 걸린다.",
       mentions: ["서버 A", "응답 없음", "연속 3회 실패", "5초 × 3 = 15초"],
     },
     {
@@ -299,8 +299,8 @@ export const LB_HEALTH_SHORT: ShortExplainerSpec = {
         highlight: ["out"],
       },
       takeaway: "**목록에서 제외**되기 전 15초는 사용자가 실패를 본다",
-      narration: "연속 3회 실패가 채워지면 서버 A는 목록에서 제외되어 새 요청 안 보냄 상태가 된다. 그 전 15초 동안 서버 A로 간 요청은 실패한다.",
-      mentions: ["연속 3회 실패", "서버 A", "목록에서 제외", "새 요청 안 보냄"],
+      narration: "연속 3회 실패가 채워지면 서버 A는 목록에서 제외되어 더는 새 요청을 받지 않는다. 그 전 15초 동안 서버 A로 간 요청은 실패한다.",
+      mentions: ["연속 3회 실패", "서버 A", "목록에서 제외", "새 요청"],
     },
     {
       label: "복귀",
@@ -327,8 +327,8 @@ export const LB_HEALTH_SHORT: ShortExplainerSpec = {
         highlight: ["drain"],
       },
       takeaway: "점검할 서버에는 **연결 비우기**를 건다",
-      narration: "점검하려고 서버 A를 뺄 때는 연결 비우기를 건다. 부하 분산기는 서버 A에 새 연결만 끊음으로 처리하고 열린 연결은 그대로 둔다.",
-      mentions: ["서버 A", "연결 비우기", "부하 분산기", "새 연결만 끊음"],
+      narration: "점검하려고 서버 A를 뺄 때는 연결 비우기를 건다. 부하 분산기는 서버 A로 가는 새 연결만 끊고 열린 연결은 그대로 둔다.",
+      mentions: ["서버 A", "연결 비우기", "부하 분산기", "새 연결만 끊"],
     },
     {
       label: "내리기",
@@ -349,8 +349,8 @@ export const LB_HEALTH_SHORT: ShortExplainerSpec = {
         highlight: ["wait", "down"],
       },
       takeaway: "**30초 기다림** 뒤에 서버를 내린다",
-      narration: "연결 비우기 뒤에는 30초 기다림을 둔다. 열린 연결 끝냄을 확인하거나 시간이 다 되면 그 뒤에 작업한다. 서버 내림은 맨 마지막이다.",
-      mentions: ["연결 비우기", "30초 기다림", "열린 연결 끝냄", "서버 내림", "그 뒤에 작업"],
+      narration: "연결 비우기를 건 뒤에는 30초 기다림을 둔다. 열린 연결이 모두 끝나거나 시간이 다 되면 서버 내림을 하고, 그 뒤에 작업한다.",
+      mentions: ["연결 비우기", "30초 기다림", "열린 연결", "서버 내림", "그 뒤에 작업"],
     },
   ],
 };
