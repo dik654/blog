@@ -10,16 +10,16 @@ const PAIRS = [0, 1, 2, 3];
 const SUB = "₀₁₂₃₄₅₆₇";
 
 const SCENES = [
-  { label: "입력은 word 8개", summary: "u32 × 8", note: "GpuField는 one, r2, modulus를 각각 little-endian u32 배열로 줍니다. little-endian은 낮은 자리 word가 앞에 온다는 뜻입니다." },
-  { label: "CUDA 경로", summary: "L₃₂ = 8", note: "32-bit limb를 쓰는 CUDA source는 word를 그대로 한 칸씩 옮깁니다. 칸 수는 8개로 입력과 같습니다." },
-  { label: "OpenCL 경로", summary: "L₆₄ = 8 ÷ 2 = 4", note: "인접한 두 word를 64-bit limb 하나로 묶습니다. 칸 안 왼쪽 word가 아래 32bit, 오른쪽 word가 위 32bit입니다. 값은 같은 256bit이고 배열 모양만 다릅니다." },
-  { label: "R²는 그대로, INV는 다시 계산", summary: "INV는 폭마다", note: "modulus를 폭 w로 포장한 가장 낮은 limb p₀가 경로마다 다르므로(테두리 칸) INV도 w=32와 w=64에서 각각 계산합니다. r2 배열은 다시 계산하지 않고 그대로 포장합니다." },
+  { label: "입력은 여덟 칸", summary: "u32 × 8", note: "GpuField에서 one, r2, modulus를 받는다. 세 배열은 32비트 정수를 낮은 자리부터 순서대로 담는다." },
+  { label: "CUDA 경로", summary: "L₃₂ = 8", note: "CUDA 소스는 32비트 정수 하나를 한 칸에 담는다. 입력과 같은 여덟 칸이다." },
+  { label: "OpenCL 경로", summary: "L₆₄ = 8 ÷ 2 = 4", note: "이웃한 두 칸을 하나로 합친다. 왼쪽은 하위 32비트, 오른쪽은 상위 32비트다. 네 칸에 같은 256비트를 담는다." },
+  { label: "R²는 유지하고 INV는 계산한다", summary: "폭마다 다른 INV", note: "법을 나눠 담은 가장 낮은 자리의 폭이 다르다. 테두리 칸의 값으로 32비트와 64비트에서 INV를 따로 구한다. r2는 입력으로 받은 값을 쓴다." },
 ] as const;
 
 const FOOT = [
-  "아직 포장 전입니다.",
-  "m₀ … m₇을 한 칸씩 그대로 씁니다.",
-  "64-bit limb q₀ = m₀ + 2³²·m₁, q₁ = m₂ + 2³²·m₃, …",
+  "아직 입력 배열만 있다.",
+  "m₀부터 m₇까지 한 칸씩 쓴다.",
+  "64비트 q₀ = m₀ + 2³²·m₁, q₁ = m₂ + 2³²·m₃, …",
   "INV_w = −p₀⁻¹ mod 2^w",
 ];
 
@@ -43,27 +43,27 @@ function PairCell({ low, on, strong }: { low: number; on: boolean; strong: boole
 export default function LimbPackingViz() {
   return (
     <SceneShell
-      eyebrow="backend별 포장"
-      title="같은 u32 word 8개가 CUDA에서는 8칸, OpenCL에서는 4칸이 됩니다"
-      description="limb는 큰 수를 나눠 담는 한 칸입니다. 세 줄에서 위아래로 겹치는 칸은 같은 비트 자리입니다. 8개는 이 글의 예이고, 설명하는 경로는 commit 16d38ef의 포장 방식입니다."
-      ariaLabel="u32 word 여덟 개가 CUDA 32비트 limb 여덟 개와 OpenCL 64비트 limb 네 개로 포장되는 모습"
+      eyebrow="장치별 배열"
+      title="같은 32비트 정수 여덟 개를 CUDA는 여덟 칸, OpenCL은 네 칸에 담는다"
+      description="큰 수를 나눠 담는 한 칸을 림(limb)이라고 한다. 세 줄에서 위아래로 겹치는 칸은 같은 비트 자리를 가리킨다. 16d38ef 판의 입력을 여덟 칸으로 둔 예다."
+      ariaLabel="32비트 정수 여덟 개를 CUDA는 32비트 여덟 칸에, OpenCL은 64비트 네 칸에 담는 모습"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0 space-y-4">
           <div className="space-y-1.5">
-            <p className="text-sm font-semibold">GpuField 입력: u32 word</p>
+            <p className="text-sm font-semibold">GpuField가 준 32비트 정수</p>
             <div className="grid grid-cols-8 gap-1">
               {WORDS.map((word) => <Cell key={word} text={`m${SUB[word]}`} on />)}
             </div>
           </div>
           <div className="space-y-1.5">
-            <p className={`text-sm font-semibold ${active === 1 || active === 3 ? "" : "text-muted-foreground"}`}>CUDA source: 32-bit limb 8개</p>
+            <p className={`text-sm font-semibold ${active === 1 || active === 3 ? "" : "text-muted-foreground"}`}>CUDA 소스의 32비트 여덟 칸</p>
             <div className="grid grid-cols-8 gap-1">
               {WORDS.map((word) => <Cell key={word} text={`m${SUB[word]}`} on={active === 1 || active === 3} strong={active === 3 && word === 0} />)}
             </div>
           </div>
           <div className="space-y-1.5">
-            <p className={`text-sm font-semibold ${active >= 2 ? "" : "text-muted-foreground"}`}>OpenCL source: 64-bit limb 4개</p>
+            <p className={`text-sm font-semibold ${active >= 2 ? "" : "text-muted-foreground"}`}>OpenCL 소스의 64비트 네 칸</p>
             <div className="grid grid-cols-8 gap-1">
               {PAIRS.map((pair) => <PairCell key={pair} low={pair * 2} on={active >= 2} strong={active === 3 && pair === 0} />)}
             </div>

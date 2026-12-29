@@ -27,10 +27,10 @@ const SLOTS = [0, 1, 2, 3] as const;
 const THREAD_COLOR: Record<number, string> = { 1: "#0284c7", 2: "#7c3aed" };
 
 const SCENES = [
-  { label: "레코드 한 장", summary: "w₃ × 3 = 15 → a[2]", note: "zkey의 계수 레코드 한 장은 '어느 slot(제약 c)에, 어느 signal s의 witness 값을, 어떤 계수로 곱해 더할지'를 적습니다. 대부분의 칸은 0이라 값이 있는 칸만 레코드로 둡니다(sparse). 숫자는 보통 정수로 바꾼 설명용 예입니다(가정)." },
-  { label: "두 thread가 나눠 처리", summary: "slot 2에 두 thread가 동시에", note: "레코드를 thread 두 개(파랑·보라)에 나눠 주면 서로 다른 thread가 같은 slot 2를 갱신하게 됩니다. 두 덧셈 2와 15가 모두 남아야 a[2] = 17입니다. 보호 없이 동시에 읽고 쓰면 한쪽 덧셈이 덮여 사라질 수 있습니다." },
-  { label: "누가 slot을 맡는지 정함", summary: "a = [8, 0, 17, 7]", note: "현재 source는 공유 slot에 striped mutex를 써서 한 번에 한 thread만 더하게 합니다. GPU로 옮길 때도 atomic, sort-reduce, segmented reduction 중 무엇으로 같은 slot의 덧셈을 모을지 명시해야 합니다." },
-  { label: "B도 같은 방식, 그다음 곱", summary: "a·b = [8, 0, 17, 28]", note: "위 카드가 B 계수 레코드 네 장으로 바뀝니다. 같은 방식으로 b 배열에 모읍니다. 그다음 slot마다 a와 b를 곱해 곱 배열 a·b(본문의 c 배열, slot 번호 c와는 다름)를 만듭니다. 본문의 다음 단계(FFT quotient)가 이 세 배열을 입력으로 받습니다." },
+  { label: "계수 기록 하나", summary: "w₃ × 3 = 15 → a[2]", note: "zkey에 든 한 기록은 어느 제약의 칸에 어느 신호의 값을 어떤 계수로 곱해 더할지 알려 준다. 대부분의 칸은 0이므로 값이 있는 칸만 기록한다. 이 예는 계산을 보이기 위해 정수를 쓴다." },
+  { label: "스레드 둘이 나누어 계산한다", summary: "두 스레드가 2번 칸에 더한다", note: "파란색과 보라색으로 표시한 두 스레드는 같은 2번 칸에 더한다. 2와 15를 모두 더해야 a[2]=17이다. 함께 쓰는 칸을 보호하지 않으면 한쪽이 다른 쪽의 결과를 덮어쓸 수 있다." },
+  { label: "덧셈을 한 번에 하나씩 한다", summary: "a = [8, 0, 17, 7]", note: "이 판은 칸 번호를 기준으로 나눠 둔 잠금을 사용해 스레드 하나씩 더하게 한다. GPU에서도 원자적 덧셈과 정렬 후 합산, 구간별 합산 중 같은 칸의 덧셈을 모을 방법을 정해야 한다." },
+  { label: "B를 더한 뒤 칸마다 곱한다", summary: "a·b = [8, 0, 17, 28]", note: "위 카드는 B의 계수 기록 네 개다. 같은 방식으로 b에 더한다. 그다음 각 칸에서 a와 b를 곱해 배열 c를 만든다. 이 배열은 칸의 번호 c와 구분한다. 다음 단계에서 세 배열로 FFT를 수행한다." },
 ] as const;
 
 function Cell({ value, tone, sub }: { value: string; tone: "plain" | "hit" | "done" | "muted"; sub?: string }) {
@@ -45,7 +45,7 @@ function Cell({ value, tone, sub }: { value: string; tone: "plain" | "hit" | "do
   return (
     <div className={`flex h-11 flex-col items-center justify-center rounded-md border font-mono ${cls}`}>
       <span className="whitespace-nowrap text-sm font-bold">{value}</span>
-      <span className="text-[10px] leading-3 text-muted-foreground">{sub ?? " "}</span>
+      <span className="text-xs leading-3 text-muted-foreground">{sub ?? " "}</span>
     </div>
   );
 }
@@ -54,9 +54,9 @@ export default function CoefficientAccumulateViz() {
   return (
     <SceneShell
       eyebrow="계수 누적"
-      title="흩어진 계수 레코드가 같은 slot으로 모일 때 덧셈의 주인이 필요합니다"
-      description="위는 계수 레코드 네 장(마지막 장면은 B 레코드), 아래 칸은 domain slot 0–3의 누적 배열입니다. witness w = [1, 4, 2, 5]와 계수는 보통 정수로 바꾼 설명용 가정이며, 실제 값은 scalar field 원소입니다."
-      ariaLabel="A 계수 레코드 네 장이 slot 0부터 3에 witness 곱을 더하고, slot 2에서 두 thread가 충돌하며, 이후 b 배열과 곱 a·b를 만드는 과정"
+      title="같은 칸에 더할 두 값이 모두 남아야 한다"
+      description="위에는 계수 기록 네 개, 아래에는 0번부터 3번까지의 칸이 있다. 마지막 장면은 B의 기록이다. 증인 값 w=[1, 4, 2, 5]와 계수는 설명용 정수다. 실제로는 스칼라체 원소를 쓴다."
+      ariaLabel="A 계수 네 개와 증인 값의 곱을 각 칸에 더할 때 두 스레드가 같은 2번 칸을 쓴다. 이어서 b와 곱 a·b를 구한다."
       scenes={SCENES}
       render={(active) => {
         const finalA = active >= 2;
@@ -73,8 +73,8 @@ export default function CoefficientAccumulateViz() {
                     className={`rounded-lg border px-2 py-1.5 text-xs leading-5 ${focus ? "" : "opacity-35"}`}
                     style={{ borderColor: color }}
                   >
-                    <span className="block font-semibold" style={{ color }}>{active === 0 ? "A 레코드" : active === 3 ? `B 레코드 · thread ${record.thread}` : `thread ${record.thread}`}</span>
-                    <span className="block whitespace-nowrap font-mono">slot {record.slot} ← w{record.s}×{record.k}</span>
+                    <span className="block font-semibold" style={{ color }}>{active === 0 ? "A 계수" : active === 3 ? `B · 스레드 ${record.thread}` : `스레드 ${record.thread}`}</span>
+                    <span className="block whitespace-nowrap font-mono">{record.slot}번 ← w{record.s}×{record.k}</span>
                     <span className="block whitespace-nowrap font-mono text-muted-foreground">
                       {WITNESS[record.s as 0 | 1 | 2 | 3]}×{record.k} = +{WITNESS[record.s as 0 | 1 | 2 | 3] * record.k}
                     </span>

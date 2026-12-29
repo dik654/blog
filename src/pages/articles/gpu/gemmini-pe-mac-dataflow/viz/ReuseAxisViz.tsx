@@ -17,7 +17,7 @@ const SCENES = [
     lower: { a: "", top: "", state: "다른 PE", active: false },
     between: "b = 5 그대로 아래로",
     bottom: "",
-    note: "OS에서는 C₀₀의 부분합이 위 PE의 c1에 머뭅니다. a=2는 왼쪽에서, b=5는 위에서 들어와 곱해진 뒤 c1의 11에 더해져 21이 됩니다. a와 b는 그대로 오른쪽과 아래 PE로 흘러갑니다.",
+    note: "출력 고정 방식에서 위 칸의 c1에는 C₀₀의 중간 합이 있다. 왼쪽에서 받은 a=2와 위에서 받은 b=5를 곱해 11에 더하면 21이다. a와 b는 각각 오른쪽과 아래쪽으로 보낸다.",
   },
   {
     label: "OS · 둘째 항",
@@ -27,37 +27,37 @@ const SCENES = [
     lower: { a: "", top: "", state: "다른 PE", active: false },
     between: "b = 7 그대로 아래로",
     bottom: "",
-    note: "다음 reduction 항 3×7이 같은 PE에 도착해 같은 c1에 더해집니다. 부분합은 PE를 떠나지 않습니다. 붙잡힌 부분합이 재사용되는 횟수는 이 출력의 reduction 항 수, 여기서는 2입니다.",
+    note: "같은 c1의 21에 다음 항 3×7을 더한다. 한 출력에 들어가는 항이 두 개이므로 같은 칸을 두 번 쓴다.",
   },
   {
     label: "WS · 위 PE",
     summary: "11 + 2×5 = 21 → 아래로",
     mode: "WS",
-    upper: { a: "a = 2", top: "부분합 11", state: "weight 5 고정", active: true },
-    lower: { a: "", top: "", state: "weight 7 고정 (가정)", active: false },
+    upper: { a: "a = 2", top: "중간 합 11", state: "가중치 5 고정", active: true },
+    lower: { a: "", top: "", state: "가중치 7 고정(가정)", active: false },
     between: "out_b = 21",
     bottom: "",
-    note: "WS에서는 위 PE가 B₀₀=5를 붙잡습니다. 위에서 내려온 부분합 11에 2×5를 더한 21은 PE에 남지 않고 out_b로 아래 PE에 넘어갑니다.",
+    note: "가중치 고정 방식에서 위 칸에는 B₀₀=5가 남는다. 위에서 받은 중간 합 11에 2×5를 더한다. 그 결과 21을 out_b로 아래 칸에 보낸다.",
   },
   {
     label: "WS · 아래 PE",
     summary: "21 + 3×7 = 42",
     mode: "WS",
-    upper: { a: "", top: "", state: "weight 5 고정", active: false },
-    lower: { a: "a = 3", top: "", state: "weight 7 고정 (가정)", active: true },
+    upper: { a: "", top: "", state: "가중치 5 고정", active: false },
+    lower: { a: "a = 3", top: "", state: "가중치 7 고정(가정)", active: true },
     between: "부분합 21",
     bottom: "out_b = 42",
-    note: "아래 PE가 B₁₀=7을 붙잡고 있다고 하면(가정) a=3과 넘어온 21로 21+3×7=42를 만듭니다. 같은 42지만 OS와 달리 부분합이 PE 사이를 이동하며 완성됩니다.",
+    note: "아래 칸에 B₁₀=7을 남겨 두었다고 가정한다. 위 칸에서 받은 21에 3×7을 더하면 42다. 출력 고정 방식과 같은 값을 얻는다. 여기서는 중간 합이 두 칸을 거친다.",
   },
   {
     label: "WS · 출력 행 1",
     summary: "13 + 4×5 = 33 → 아래로",
     mode: "WS",
-    upper: { a: "a = 4", top: "부분합 13", state: "weight 5 재사용", active: true },
-    lower: { a: "행 1의 다음 값", top: "", state: "weight 7 고정 (가정)", active: false },
+    upper: { a: "a = 4", top: "중간 합 13", state: "가중치 5 재사용", active: true },
+    lower: { a: "1행의 다음 값", top: "", state: "가중치 7 고정(가정)", active: false },
     between: "out_b = 33",
     bottom: "",
-    note: "뒤이어 출력 행 1의 a=4와 부분합 13이 같은 위 PE를 지나 13+4×5=33이 됩니다. 5는 다시 읽지 않고 재사용합니다. 아래 PE에서 더할 행 1의 값은 글에 나오지 않아 숫자를 적지 않았습니다.",
+    note: "1행의 a=4와 중간 합 13이 위 칸에 도착한다. 가중치 5를 다시 읽을 필요가 없다. 13에 4×5를 더해 33을 얻는다. 아래 칸에서 더할 1행의 값은 이 예에서 정하지 않았다.",
   },
 ] as const;
 
@@ -109,8 +109,8 @@ export default function ReuseAxisViz() {
   return (
     <SceneShell
       eyebrow="재사용 축"
-      title="OS는 부분합이 한 PE에 머물고, WS는 부분합이 PE 사이를 내려갑니다"
-      description="세로로 이어진 PE 두 칸입니다. 왼쪽 화살표는 activation a, 위 화살표는 OS에서는 weight b, WS에서는 위에서 내려온 부분합(partial sum)입니다. 7은 본문 식의 B₁₀이고, 그 값을 아래 칸이 붙잡는다는 배치는 설명을 위한 가정입니다."
+      title="중간 합이 한 칸에 남을까, 아래 칸으로 갈까?"
+      description="세로로 이웃한 두 칸에서 왼쪽 화살표는 입력 a를 나타낸다. 위에서 내려오는 값은 출력 고정 방식에서는 가중치 b이고 가중치 고정 방식에서는 중간 합이다. 계산 예의 B₁₀=7을 아래 칸에 둔다고 가정한다."
       ariaLabel="같은 C00=42를 OS와 WS가 어디에서 누적하는지 비교"
       scenes={SCENES}
       render={(active) => {
@@ -120,7 +120,7 @@ export default function ReuseAxisViz() {
         const flowColor = isWs ? AMBER : TEAL;
         return (
           <svg viewBox="0 0 360 252" className="mx-auto h-auto w-full max-w-[440px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
-            <text x={8} y={14} fontSize={11} fontWeight={700} fill={stationary}>{isWs ? "WS · 칸에 붙잡힌 것 = weight" : "OS · 칸에 붙잡힌 것 = 부분합"}</text>
+            <text x={8} y={14} fontSize={11} fontWeight={700} fill={stationary}>{isWs ? "WS · 가중치 고정" : "OS · 중간 합 고정"}</text>
             {scene.upper.top && (
               <g>
                 <Arrow x1={MID_X} y1={20} x2={MID_X} y2={UPPER_Y} color={flowColor} />

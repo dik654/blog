@@ -10449,31 +10449,31 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "ec-gpu GpuField interface · commit 16d38ef",
       href: "https://github.com/filecoin-project/ec-gpu/blob/16d38ef6715fb1a4968986d3a5635f8bcac6c984/ec-gpu/src/lib.rs",
-      note: "GpuName/GpuField의 실제 parameter surface이며 trait가 constants·curve security를 증명하지 않음",
+      note: "GpuName과 GpuField가 실제로 제공하는 값의 범위다. 상수의 정확성과 곡선의 보안을 자동으로 증명하지 않는다.",
     },
     {
       kind: "공식 코드",
       label: "ec-gpu SourceBuilder/artifact · commit 16d38ef",
       href: "https://github.com/filecoin-project/ec-gpu/blob/16d38ef6715fb1a4968986d3a5635f8bcac6c984/ec-gpu-gen/src/source.rs",
-      note: "Source assembly와 CUDA fatbin/OpenCL source lifecycle의 pinned implementation",
+      note: "해당 판에서 소스를 모으고 CUDA fatbin과 OpenCL 소스를 만들고 전달하는 과정을 확인한다.",
     },
     {
       kind: "공식 코드",
       label: "ec-gpu Program dispatch · commit 16d38ef",
       href: "https://github.com/filecoin-project/ec-gpu/blob/16d38ef6715fb1a4968986d3a5635f8bcac6c984/ec-gpu-gen/src/program.rs",
-      note: "Feature/environment/device runtime branch의 pinned source이며 backend parity 보장은 아님",
+      note: "선택한 기능과 환경 변수, 장치에 따라 실행 경로를 고르는 코드다. 결과가 같은지는 따로 검증한다.",
     },
     {
       kind: "공식 규격",
       label: "Khronos OpenCL 3.0 Unified Specification",
       href: "https://registry.khronos.org/OpenCL/specs/3.0-unified/html/OpenCL_API.html",
-      note: "OpenCL program build·queue·memory semantics의 official contract",
+      note: "OpenCL 프로그램 빌드와 명령 대기열, 메모리의 동작을 정한 공식 규격이다.",
     },
     {
       kind: "공식 코드",
       label: "bellperson build.rs · commit 728306c",
       href: "https://github.com/filecoin-project/bellperson/blob/728306c8ee52f53dbd55ea02557affcdfb546ae7/build.rs",
-      note: "FFT·G1/G2 multiexp SourceBuilder consumer integration이며 prover 비율·speedup 근거는 아님",
+      note: "벨퍼슨이 SourceBuilder로 FFT와 G1 및 G2의 다중 지수 연산을 등록하는 예다. 증명 시간의 비중과 속도 향상은 이 코드만으로 알 수 없다.",
     },
   ],
   "gpu/gpu-proof-pipeline": [
@@ -10865,20 +10865,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "Circom v2.2.3 · commit ad44e91",
       href: "https://github.com/iden3/circom/tree/ad44e915a12bb047b05745c2884aad9cc8326bc6",
-      note: "R1CS와 C++/WASM witness calculator를 생성하는 pinned compiler이며 GPU scheduler 구현 근거는 아닙니다. GitHub latest release v2.2.3과 2025-10-24 release note를 2026-11-02 확인.",
+      note: "2026년 11월 2일에 확인한 2.2.3판과 2025년 10월 24일자 판올림 기록이다. R1CS와 C++ 및 웹어셈블리 계산기를 생성한다. GPU 실행 계획을 구현한 근거로 쓸 수는 없다.",
     },
     {
       kind: "핵심 논문",
       label:
         "Automating the Parallelization of Zero-Knowledge Protocols · 2023/657",
       href: "https://eprint.iacr.org/2023/657",
-      note: "Dependency/live-variable 기반 parallelization 연구이며 모든 circuit의 GPU speedup이나 Circom 통합 완료를 뜻하지 않습니다. IACR 원문을 2026-11-02 확인.",
+      note: "2026년 11월 2일에 확인한 논문이다. 앞으로 읽을 변수와 의존 관계에 따른 병렬화 연구이며 모든 회로의 GPU 성능이나 서컴 통합을 보장하지 않는다.",
     },
     {
       kind: "공식 가이드",
       label: "CUDA C++ Best Practices Guide 13.4",
-      href: "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
-      note: "Event timing·effective bandwidth·correctness-first reference comparison의 최신 공식 가이드이며 witness scheduler correctness와 고정 occupancy를 보장하지 않습니다. 2026-11-02 확인.",
+      href: "https://docs.nvidia.com/cuda/archive/13.4.1/cuda-c-best-practices-guide/index.html",
+      note: "2026년 11월 2일에 확인한 시간과 유효 대역폭의 측정법, 기준 구현과 먼저 대조하는 절차다. 실행 계획의 정확성이나 고정된 점유율을 보장하지 않는다.",
     },
   ],
   "gpu/icicle-framework": [
@@ -11292,13 +11292,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "iden3 rapidsnark v0.0.8 · commit 2921b0e",
       href: "https://github.com/iden3/rapidsnark/tree/2921b0eb33369f4d329a6902e97959246b802e6c",
-      note: "2026-11-02 확인한 최신 release의 C++·Intel/ARM CPU prover와 WTNS/zkey stage source이며 GPU backend 근거는 아님",
+      note: "2026년 11월 2일 당시 최신판으로 기록한 C++와 인텔 및 ARM용 CPU 증명기와 두 파일의 처리 경로가 근거다. GPU의 지원을 뜻하지 않는다.",
     },
     {
       kind: "공식 문서",
       label: "NVIDIA CUDA C++ Best Practices · Timing",
       href: "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#timing",
-      note: "Async CUDA timing과 synchronization 방법이며 rapidsnark GPU implementation·speedup 보장은 아님",
+      note: "CUDA에서 비동기 실행 시간을 재고 동기화하는 방법이다. 래피드스나크에 GPU 경로가 있거나 성능이 얼마나 높아지는지 알 수는 없다.",
     },
   ],
   "blockchain/impl-plonk": [
@@ -14798,9 +14798,9 @@ export const ARTICLE_EVIDENCE: Readonly<
     },
   ],
   "gpu/gemmini-pe-mac-dataflow": [
-    { kind: "핵심 논문", label: "Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration", href: "https://arxiv.org/abs/1911.09925", note: "Systolic array 가속기 generator를 제안한 DAC 2021 원 논문, 성능 배수는 저자 자기보고" },
-    { kind: "공식 구현", label: "ucb-bar/gemmini — PE.scala · commit 8c3f992", href: "https://github.com/ucb-bar/gemmini/blob/8c3f9923a44a2fe2c7930587be297d6d4f8c09ca/src/main/scala/gemmini/PE.scala", note: "MacUnit·OS/WS port wiring·c1/c2·prop/flip/shift를 고정한 실제 Chisel 소스" },
-    { kind: "공식 문서", label: "Gemmini README — Quick Start · commit 8c3f992", href: "https://github.com/ucb-bar/gemmini/blob/8c3f9923a44a2fe2c7930587be297d6d4f8c09ca/README.md#quick-start", note: "A/B/D의 OS·WS 흐름과 Chipyard·software·Verilator 공식 절차의 고정 근거" },
+    { kind: "핵심 논문", label: "Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration", href: "https://arxiv.org/abs/1911.09925", note: "DAC 2021에서 시스톨릭 배열 가속기 생성기를 제안한 논문이다. 성능은 저자들이 측정한 값이다." },
+    { kind: "공식 구현", label: "ucb-bar/gemmini — PE.scala · commit 8c3f992", href: "https://github.com/ucb-bar/gemmini/blob/8c3f9923a44a2fe2c7930587be297d6d4f8c09ca/src/main/scala/gemmini/PE.scala", note: "같은 판본의 치즐 소스에서 MacUnit과 두 방식의 입출력 배선, c1과 c2, prop과 flip 및 shift의 동작을 확인한다." },
+    { kind: "공식 문서", label: "Gemmini README — Quick Start · commit 8c3f992", href: "https://github.com/ucb-bar/gemmini/blob/8c3f9923a44a2fe2c7930587be297d6d4f8c09ca/README.md#quick-start", note: "같은 판의 공식 안내서에서 두 방식의 A, B, D 흐름과 칩야드 설치, 시험 프로그램과 베릴레이터 준비 절차를 확인한다." },
   ],
   "ai/qwen38-flash-next-architecture": [
     {

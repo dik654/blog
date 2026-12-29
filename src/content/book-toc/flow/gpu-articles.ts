@@ -687,4 +687,43 @@ export const GPU_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "release-gate" },
     ],
   },
+  "ec-gpu-gen": {
+    scenes: [
+      { target: "overview" },
+      { target: "parameter-contract" },
+      { target: "codegen" },
+      { target: "artifact-lifecycle" },
+      { target: "runtime-dispatch" },
+      { target: "release-gate" },
+    ],
+  },
+  "rapidsnark-gpu": {
+    scenes: [
+      { target: "overview" },
+      { target: "input-contract" },
+      { target: "cpu-stage-map" },
+      { target: "gpu-boundary" },
+      { target: "release-gate" },
+    ],
+  },
+  "gpu-witness-gen": {
+    scenes: [
+      { target: "overview" },
+      { target: "dataflow-dag" },
+      { target: "frontier-schedule" },
+      { target: "residency-plan" },
+      { target: "release-gate" },
+    ],
+  },
+  "gemmini-pe-mac-dataflow": {
+    scenes: [
+      { target: "problem" },
+      { target: "mac-unit" },
+      { target: "dataflow" },
+      { target: "double-buffer" },
+      { target: "build" },
+      { target: "boundary" },
+      { target: "paper-gemmini" },
+    ],
+  },
 };

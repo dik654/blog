@@ -18337,7 +18337,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ec-gpu field parameter contract",
     definition:
-      "GpuName/GpuField가 GPU-safe name과 little-endian words의 one·R²·modulus·optional subfield를 제공하고 generator가 backend limb constants를 유도하는 typed boundary입니다.",
+      "GpuName과 GpuField는 커널에서 쓸 이름과 one, R², 법을 낮은 자리부터 담은 배열을 제공한다. 확장체에는 바탕이 되는 유한체 이름도 있다. 생성기는 장치의 한 칸에 맞춰 상수를 만든다.",
     canonicalHref: "/cs/gpu/ec-gpu-gen#parameter-contract",
   },
   "ec-gpu-source-specialization-pipeline": {
@@ -18346,7 +18346,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ec-gpu source specialization pipeline",
     definition:
-      "SourceBuilder가 base/extension fields를 중복 제거하고 field·FFT·multiexp templates의 symbolic names와 constants를 결합해 backend source를 만드는 build-time pipeline입니다.",
+      "SourceBuilder는 기본 유한체와 확장체의 중복을 없앤다. 이름과 상수를 유한체 연산과 FFT, 다중 지수 연산 코드에 채워 장치별 소스를 만든다.",
     canonicalHref: "/cs/gpu/ec-gpu-gen#codegen",
   },
   "ec-gpu-backend-artifact-lifecycle": {
@@ -18355,7 +18355,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ec-gpu backend artifact lifecycle",
     definition:
-      "CUDA 32-bit-limb source를 nvcc fatbin으로 빌드해 embed하는 경로와 OpenCL 64-bit-limb source를 embed해 runtime compile하는 경로의 provenance·cache 경계입니다.",
+      "CUDA는 32비트씩 담은 코드를 nvcc로 컴파일해 fatbin을 넣는다. OpenCL은 64비트씩 담은 소스를 넣고 실행할 때 컴파일한다. 두 경로에서 파일과 캐시를 구별한다.",
     canonicalHref: "/cs/gpu/ec-gpu-gen#artifact-lifecycle",
   },
   "ec-gpu-program-runtime-dispatch": {
@@ -18364,7 +18364,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ec-gpu Program runtime dispatch",
     definition:
-      "Enabled features, EC_GPU_FRAMEWORK와 device capability를 바탕으로 embedded CUDA fatbin을 load하거나 OpenCL source를 compile해 unified Program을 만드는 runtime 선택 경계입니다.",
+      "켜 둔 기능과 EC_GPU_FRAMEWORK, 장치가 지원하는 경로를 확인한다. CUDA fatbin을 읽거나 OpenCL 소스를 컴파일한 뒤 Program으로 실행한다.",
     canonicalHref: "/cs/gpu/ec-gpu-gen#runtime-dispatch",
   },
   "gpu-proof-stage-dag": {
@@ -18877,7 +18877,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU witness signal dataflow DAG",
     definition:
-      "Compiled witness program의 inputs·constants·field operations를 signal producer/consumer DAG로 만들고 cycle·unknown producer를 실행 전에 거절하는 GPU lowering 경계입니다.",
+      "증인 계산의 입력과 상수, 유한체 연산을 값이 오가는 순서대로 잇는다. 순환하거나 어디에서 만든 값인지 정할 수 없으면 실행 전에 거절한다.",
     canonicalHref: "/cs/gpu/gpu-witness-gen#dataflow-dag",
   },
   "gpu-witness-level-frontier-schedule": {
@@ -18886,7 +18886,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU witness level frontier schedule",
     definition:
-      "모든 predecessor가 완료된 witness nodes만 같은 topological level frontier로 묶고 work·span·batch에 따라 CPU/GPU 실행을 선택하는 schedule입니다.",
+      "모든 선행 계산을 끝낸 작업끼리 단계별로 묶는다. 작업량과 최장 경로, 묶음 크기에 따라 CPU와 GPU 중 어디에 맡길지 정한다.",
     canonicalHref: "/cs/gpu/gpu-witness-gen#frontier-schedule",
   },
   "gpu-witness-frontier-residency-plan": {
@@ -18895,7 +18895,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU witness frontier residency plan",
     definition:
-      "마지막 consumer까지 살아 있는 signals, instructions·constants·scratch와 async copy buffers의 device lifetime·peak bytes를 계획하는 방법입니다.",
+      "중간값과 명령, 상수와 임시 공간, 비동기 복사 버퍼를 유지할 시간과 최대 동시 메모리 사용량을 계산한다.",
     canonicalHref: "/cs/gpu/gpu-witness-gen#residency-plan",
   },
   "gpu-witness-release-gate": {
@@ -18904,7 +18904,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU witness verifier-first release gate",
     definition:
-      "CPU witness parity, 전체 constraints와 final proof verification, dependency·field·device failures를 통과한 뒤 verified witness/s와 end-to-end를 비교하는 채택 기준입니다.",
+      "CPU가 만든 증인 값과 전체 제약, 최종 증명을 검증한다. 계산 순서와 유한체, 장치 오류를 점검한 뒤 초당 승인 수와 전체 시간을 비교한다.",
     canonicalHref: "/cs/gpu/gpu-witness-gen#release-gate",
   },
   "icicle-backend-registration-dispatch": {
@@ -19561,7 +19561,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "rapidsnark WTNS · zkey input contract",
     definition:
-      "Pinned rapidsnark에서 Groth16 protocol·scalar prime·variable/public/domain counts·section bounds와 deployment artifact digests를 확인해 WTNS/zkey pair를 승인하는 계약입니다.",
+      "0.0.8판이 그로스16 방식과 법, 변수 수 등을 대조하는 과정에 공개 값과 지점 수, 각 구간의 범위와 승인한 파일의 요약값을 대조하는 조건을 더한 제안이다.",
     canonicalHref: "/cs/gpu/rapidsnark-gpu#input-contract",
   },
   "rapidsnark-cpu-prover-stage-map": {
@@ -19570,7 +19570,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "rapidsnark CPU prover stage map",
     definition:
-      "rapidsnark commit 81eddf1의 CPU MSM A/B/C, ThreadPool coefficient accumulation, FFT quotient, H MSM와 proof assembly dependencies를 기록한 current implementation map입니다.",
+      "2921b0e 판은 CPU에서 A와 B1, B2, C의 MSM과 스레드 풀의 계수 누적, FFT로 몫 계산과 H의 MSM을 거쳐 증명을 조립한다.",
     canonicalHref: "/cs/gpu/rapidsnark-gpu#cpu-stage-map",
   },
   "rapidsnark-gpu-offload-adapter-boundary": {
@@ -19579,7 +19579,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "rapidsnark GPU offload adapter boundary",
     definition:
-      "현재 upstream 기능이 아닌 proposed adapter에서 NTT/MSM field/order/layout, device buffers·residency·event completion·typed failure/fallback을 명시하는 desired implementation 경계입니다.",
+      "GPU를 연결하는 제안에서 NTT와 MSM의 유한체와 순서, 자료 배치, 장치 버퍼를 유지할 기간과 완료 이벤트, 실패 종류 및 CPU 전환 조건을 정한다.",
     canonicalHref: "/cs/gpu/rapidsnark-gpu#gpu-boundary",
   },
   "rapidsnark-hybrid-release-gate": {
@@ -19588,7 +19588,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "rapidsnark hybrid release gate",
     definition:
-      "Pinned CPU reference와 GPU stage parity, independent proof verification, fallback reasons, transfer/queue/kernel/sync·end-to-end·memory를 검사해 hybrid path를 채택하거나 rollback하는 절차입니다.",
+      "CPU와 GPU의 단계별 결과와 별도의 증명 검증, 경로 전환 이유를 확인한다. 전송과 대기, 커널과 동기화 시간, 전체 시간과 메모리를 비교해 채택하거나 이전 판으로 복구한다.",
     canonicalHref: "/cs/gpu/rapidsnark-gpu#release-gate",
   },
   "rust-plonk-circuit-composer-rows": {
@@ -28868,7 +28868,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Systolic PE MAC atom",
     aliases: ["MacUnit", "PE의 원자 연산", "곱셈-누산 유닛"],
     definition:
-      "Systolic array 한 칸(PE)이 공유하는 별도 module로, in_c(누적값)에 in_a·in_b의 곱을 더하는 조합 논리 데이터 경로입니다. WS·OS 두 dataflow가 배선만 바꿔 이 module 하나를 공유하며 실제 cycle timing은 Tile·Mesh 구성과 별개입니다.",
+      "시스톨릭 배열의 한 칸에서 in_a와 in_b를 곱해 in_c에 더하는 조합 논리 회로다. 두 방식이 배선을 바꿔 이 회로를 공유한다. 실제 한 사이클의 길이는 타일과 격자 구성까지 봐야 알 수 있다.",
     canonicalHref: "/cs/gpu/gemmini-pe-mac-dataflow#mac-unit",
   },
   "weight-stationary-dataflow": {
@@ -28878,7 +28878,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Weight-stationary dataflow",
     aliases: ["WS dataflow", "Weight Stationary"],
     definition:
-      "Weight를 PE 레지스터에 고정하고 activation과 incoming partial sum을 흘려, 같은 weight가 서로 다른 output rows에서 재사용되게 하는 systolic array dataflow입니다. 갱신된 partial sum은 out_b를 통해 다음 PE로 이어집니다.",
+      "한 칸의 레지스터에 가중치를 두고 입력과 중간 합을 흘려보낸다. 여러 출력 행에 같은 가중치를 쓴다. 갱신한 중간 합은 out_b로 다음 칸에 보낸다.",
     canonicalHref: "/cs/gpu/gemmini-pe-mac-dataflow#dataflow",
   },
   "output-stationary-dataflow": {
@@ -28888,7 +28888,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Output-stationary dataflow",
     aliases: ["OS dataflow", "Output Stationary"],
     definition:
-      "Partial sum을 PE 레지스터에 고정해 A·B의 reduction 항을 그 위에 누적하는 systolic array dataflow입니다. prop은 c1·c2 중 어느 레지스터가 compute이고 어느 레지스터가 out_c 쪽인지 고릅니다.",
+      "한 칸의 레지스터에 중간 합을 남기고 A와 B에서 받은 값의 곱을 계속 더한다. prop이 c1과 c2 중 계산에 쓸 레지스터와 out_c에 연결할 레지스터를 고른다.",
     canonicalHref: "/cs/gpu/gemmini-pe-mac-dataflow#dataflow",
   },
   "pe-double-buffered-pipelining": {
@@ -28898,7 +28898,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PE double-buffered ping-pong pipelining",
     aliases: ["c1/c2 이중 버퍼링", "propagate/compute flip"],
     definition:
-      "PE가 c1·c2 두 레지스터를 두고 prop 선택에 따라 한쪽을 out_c 쪽에 놓고 다른 쪽을 compute에 쓰는 ping-pong 저장 방식입니다. 역할은 매 사이클 의무적으로 교대하지 않으며, 직전 유효 prop과 달라진 첫 사이클(flip)에만 출력 right-shift offset을 적용합니다.",
+      "처리 요소의 두 레지스터 중 하나를 계산에 쓰고 다른 하나를 out_c에 연결한다. prop이 바뀌면 둘의 역할이 바뀐다. 출력 고정 방식에서는 직전 유효 prop과 달라진 첫 유효 사이클에만 지정한 만큼 오른쪽으로 이동한다.",
     canonicalHref: "/cs/gpu/gemmini-pe-mac-dataflow#double-buffer",
   },
   "systolic-dataflow-arithmetic-reuse": {
@@ -28908,7 +28908,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Systolic dataflow arithmetic reuse",
     aliases: ["PE 재사용", "하드웨어로 굳힌 arithmetic intensity"],
     definition:
-      "Systolic array에서 WS는 weight를 여러 output rows에 재사용하고 OS는 한 output의 partial sum을 reduction 항 사이에 재사용하는 원리입니다. 2M/w 같은 weight-only FLOP/B는 재사용 한 축만 보여 주며 activation·partial sum·scratchpad·DMA를 포함한 전체 arithmetic intensity와 구별해야 합니다.",
+      "가중치 고정 방식은 여러 출력 행에서 같은 가중치를 쓰고 출력 고정 방식은 여러 항을 더할 때 같은 중간 합 자리를 쓴다. 2M/w는 가중치만 세는 비율이다. 전체 연산 집약도에는 입력과 중간 합의 이동, 내부 임시 저장소 보충과 DMA 전송도 반영한다.",
     canonicalHref: "/cs/gpu/gemmini-pe-mac-dataflow#dataflow",
   },
   "qwen4exp-linear-sparse-layer-schedule": {
@@ -73325,42 +73325,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ec-gpu-field-parameter-contract",
     relation: "prerequisite",
     reason:
-      "Typed field snapshot의 modulus words와 one·R²가 canonical serialization과 internal domain을 잇습니다.",
+      "자료형이 준 법과 one, R² 배열을 통해 표준 표현과 장치 내부 표현을 연결한다.",
   },
   {
     from: "base-scalar-field-type-separation",
     to: "ec-gpu-field-parameter-contract",
     relation: "constrains",
     reason:
-      "비슷한 limb 폭의 base/scalar fields도 다른 type name·modulus·constants로 생성합니다.",
+      "한 칸의 폭이 비슷해도 기저체와 스칼라체는 각각 다른 이름과 법, 상수로 생성한다.",
   },
   {
     from: "ec-gpu-field-parameter-contract",
     to: "ec-gpu-source-specialization-pipeline",
     relation: "produces",
     reason:
-      "Resolved field identity와 constants가 named source templates의 입력이 됩니다.",
+      "유한체의 식별 정보와 상수를 정해진 이름의 코드에 채워 넣는다.",
   },
   {
     from: "ec-gpu-source-specialization-pipeline",
     to: "ec-gpu-backend-artifact-lifecycle",
     relation: "produces",
     reason:
-      "Generated backend source가 CUDA fatbin 또는 runtime-compiled OpenCL artifact로 이어집니다.",
+      "생성한 소스는 CUDA fatbin으로 만들거나 OpenCL에서 실행할 때 컴파일한다.",
   },
   {
     from: "ec-gpu-backend-artifact-lifecycle",
     to: "ec-gpu-program-runtime-dispatch",
     relation: "prerequisite",
     reason:
-      "Runtime Program은 build에 embedded된 matching backend artifact를 선택해야 합니다.",
+      "실행 중에 Program을 만들 때는 빌드에 포함한 파일과 일치하는 경로를 선택한다.",
   },
   {
     from: "cuda-host-device-kernel-lifecycle",
     to: "ec-gpu-program-runtime-dispatch",
     relation: "extends",
     reason:
-      "호스트와 장치가 나눠 맡는 단계를 생성된 프로그램의 로드와 컴파일, 실행 환경 선택에 연결한다.",
+      "호스트가 장치의 실행 환경을 고른 뒤 생성한 프로그램을 불러오거나 컴파일하는 순서를 살펴본다.",
   },
   {
     from: "groth16-three-element-proof",
@@ -74290,35 +74290,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-witness-dataflow-dag",
     relation: "prerequisite",
     reason:
-      "Public/private inputs와 auxiliary witness의 의미를 먼저 고정한 뒤 producer program을 구성합니다.",
+      "공개 입력과 비공개 입력, 보조 값의 의미를 정한 뒤 중간값을 만드는 프로그램을 구성한다.",
   },
   {
     from: "gpu-witness-dataflow-dag",
     to: "gpu-witness-level-frontier-schedule",
     relation: "produces",
     reason:
-      "Producer dependencies가 완료된 nodes만 level별 ready frontier가 됩니다.",
+      "선행값이 모두 준비된 점만 같은 단계에서 실행할 수 있다.",
   },
   {
     from: "gpu-witness-level-frontier-schedule",
     to: "gpu-witness-frontier-residency-plan",
     relation: "constrains",
     reason:
-      "Frontier 실행과 마지막 consumer 위치가 signal live intervals와 scratch peak를 정합니다.",
+      "함께 실행할 작업과 마지막으로 값을 읽는 연산에 따라 버퍼를 유지할 기간과 최대 임시 공간이 달라진다.",
   },
   {
     from: "r1cs-bilinear-row",
     to: "gpu-witness-release-gate",
     relation: "evaluates",
     reason:
-      "GPU가 만든 complete witness가 모든 pinned constraint rows를 만족하는지 검사합니다.",
+      "GPU가 계산한 증인 값 전체가 회로에 고정된 모든 제약식을 만족하는지 검사한다.",
   },
   {
     from: "gpu-witness-frontier-residency-plan",
     to: "gpu-witness-release-gate",
     relation: "evaluates",
     reason:
-      "Early reuse·OOM·async race와 peak bytes를 correctness/performance gate에 넣습니다.",
+      "버퍼를 일찍 다시 쓰는 경우와 메모리 부족, 비동기 작업의 순서에 따른 오류를 확인한다. 최대 동시 할당량도 비교한다.",
   },
   {
     from: "cuda-host-device-kernel-lifecycle",
@@ -74997,21 +74997,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rapidsnark-wtns-zkey-input-contract",
     relation: "prerequisite",
     reason:
-      "WTNS와 zkey의 relation/domain compatibility가 pinned quotient computation의 입력 경계를 만듭니다.",
+      "WTNS와 zkey가 같은 관계와 계산 지점에 맞아야 몫 계산에 쓸 수 있다.",
   },
   {
     from: "rapidsnark-wtns-zkey-input-contract",
     to: "rapidsnark-cpu-prover-stage-map",
     relation: "prerequisite",
     reason:
-      "Protocol·prime·count·profile admission을 통과한 pair만 current CPU MSM/FFT prover에 들어갑니다.",
+      "증명 방식과 법, 개수와 설정을 확인한 파일만 CPU의 MSM과 FFT 계산에 사용한다.",
   },
   {
     from: "rapidsnark-cpu-prover-stage-map",
     to: "rapidsnark-gpu-offload-adapter-boundary",
     relation: "extends",
     reason:
-      "Measured CPU NTT/MSM stage outputs가 proposed GPU adapter의 parity and offload boundaries를 정의합니다.",
+      "CPU의 NTT와 MSM 결과 및 시간을 기준으로 GPU에 맡길 범위를 정하고 출력을 대조한다.",
   },
   {
     from: "cuda-host-device-kernel-lifecycle",
@@ -75025,7 +75025,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rapidsnark-hybrid-release-gate",
     relation: "evaluates",
     reason:
-      "CPU parity·typed failures·fallback and transfer/queue/kernel/sync metrics가 GPU adapter adoption을 결정합니다.",
+      "CPU와의 결과 일치와 실패의 종류, CPU 전환 및 전송과 대기, 실행과 동기화 시간에서 GPU 구현을 채택할지 판단한다.",
   },
   {
     from: "cuda-measurement-release-gate",
@@ -85723,13 +85723,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     reason:
       "Gap의 원인이 진짜 overfitting이라고 확인된 뒤에야 regularizer를 골라 ablation으로 비교하는 것이 의미가 있다.",
   },
-  { from: "roofline-arithmetic-intensity", to: "systolic-dataflow-arithmetic-reuse", relation: "prerequisite", reason: "Intensity가 왜 병목을 가르는지 알아야 그것을 회로로 굳힌 systolic 재사용의 의미를 이해할 수 있다." },
+  { from: "roofline-arithmetic-intensity", to: "systolic-dataflow-arithmetic-reuse", relation: "prerequisite", reason: "연산 집약도에 따라 성능을 제한하는 요인이 달라진다. 이 원리로 시스톨릭 배열의 배선이 같은 데이터를 여러 번 쓰도록 만든 이유를 설명할 수 있다." },
   { from: "cuda-gemm-tile-reuse-budget", to: "systolic-dataflow-arithmetic-reuse", relation: "contrasts", reason: "GPU는 프로그램이 타일을 공유 메모리에 올려 다시 쓴다. 처리 소자에서는 레지스터를 잇는 배선으로 값의 재사용 경로를 정할 수 있다." },
-  { from: "gemmini-pe-mac-atom", to: "weight-stationary-dataflow", relation: "prerequisite", reason: "MAC 하나가 있어야 그 MAC이 무엇을 고정할지 정하는 dataflow 선택이 의미를 가집니다." },
-  { from: "gemmini-pe-mac-atom", to: "output-stationary-dataflow", relation: "prerequisite", reason: "같은 MacUnit을 공유하므로 OS도 MAC 원자 연산의 존재를 전제로 배선만 바꿉니다." },
-  { from: "weight-stationary-dataflow", to: "systolic-dataflow-arithmetic-reuse", relation: "produces", reason: "Weight를 고정하면 같은 B[k,j]가 여러 output rows의 activation과 곱해지며 다시 읽지 않고 재사용됩니다." },
-  { from: "output-stationary-dataflow", to: "pe-double-buffered-pipelining", relation: "prerequisite", reason: "출력을 고정해 누적하는 동안 다음 값을 흘려보내려면 레지스터가 최소 두 벌 있어야 충돌이 없습니다." },
-  { from: "pe-double-buffered-pipelining", to: "systolic-dataflow-arithmetic-reuse", relation: "extends", reason: "이중 레지스터가 output 경계와 다음 계산을 겹쳐 저장해 재사용 구간 사이의 정지를 줄입니다." },
+  { from: "gemmini-pe-mac-atom", to: "weight-stationary-dataflow", relation: "prerequisite", reason: "한 칸의 곱셈 누산 회로에서 계산하는 값을 알아야 다음 계산에 남겨 둘 값도 고를 수 있다." },
+  { from: "gemmini-pe-mac-atom", to: "output-stationary-dataflow", relation: "prerequisite", reason: "출력 고정 방식도 같은 MacUnit으로 곱셈 누산을 한다. 중간 합을 남기도록 연결 방식이 달라진다." },
+  { from: "weight-stationary-dataflow", to: "systolic-dataflow-arithmetic-reuse", relation: "produces", reason: "같은 가중치 B[k,j]를 남겨 두면 여러 출력 행의 입력과 차례로 곱할 때마다 가중치를 다시 읽을 필요가 없다." },
+  { from: "output-stationary-dataflow", to: "pe-double-buffered-pipelining", relation: "prerequisite", reason: "한 출력에 계속 더하는 동안 다른 값을 내보내려면 두 값을 서로 덮어쓰지 않도록 적어도 두 레지스터가 필요하다." },
+  { from: "pe-double-buffered-pipelining", to: "systolic-dataflow-arithmetic-reuse", relation: "extends", reason: "두 레지스터를 쓰면 한 결과를 내보내는 동안 다음 계산을 시작할 수 있다. 그만큼 다음 구간으로 넘어갈 때 기다리는 시간이 줄어든다." },
   {
     from: "qwen36-hybrid-layer-schedule",
     to: "qwen4exp-linear-sparse-layer-schedule",

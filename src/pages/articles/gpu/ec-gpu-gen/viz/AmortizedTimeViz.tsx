@@ -5,18 +5,18 @@ import SceneShell from "./SceneShell";
  * 60s/600 runs=100ms, 2s/100 runs=20ms, steady 30ms, 합계 150ms.
  */
 const PARTS = [
-  { name: "Build 분담", formula: "60s ÷ 600 runs", ms: 100, meaning: "source 생성·compile" },
-  { name: "Startup 분담", formula: "2s ÷ 100 runs", ms: 20, meaning: "device 탐색·program load" },
-  { name: "Steady", formula: "warm 상태 그대로", ms: 30, meaning: "transfer·kernel·sync" },
+  { name: "빌드", formula: "60초 ÷ 600회", ms: 100, meaning: "소스 생성과 컴파일" },
+  { name: "초기화", formula: "2초 ÷ 100회", ms: 20, meaning: "장치 확인과 프로그램 불러오기" },
+  { name: "반복 실행", formula: "준비 뒤 한 번의 시간", ms: 30, meaning: "전송과 계산, 동기화" },
 ] as const;
 
 const TOTAL = PARTS.reduce<number>((sum, part) => sum + part.ms, 0);
 
 const SCENES = [
-  { label: "Build 비용 나누기", summary: "60s ÷ 600 = 100ms", note: "같은 artifact로 600번 실행한다면, 한 번 든 build 60초를 600번에 나눠 실행 한 번당 100ms로 셉니다." },
-  { label: "Startup 비용 나누기", summary: "2s ÷ 100 = 20ms", note: "process 하나가 100번 실행한다면, 시작할 때 든 2초를 100번에 나눠 실행 한 번당 20ms로 셉니다." },
-  { label: "Warm 실행 더하기", summary: "+ 30ms", note: "이미 준비된 상태에서 실행 한 번마다 드는 시간은 나눌 것 없이 30ms를 그대로 더합니다." },
-  { label: "실행 한 번의 값", summary: `합계 ${TOTAL}ms`, note: "30ms만 보면 120ms가 빠집니다. 600과 100은 글의 예시 값이고, 실제로는 배포 주기에서 관찰한 값을 넣어야 startup을 큰 수로 숨기지 못합니다." },
+  { label: "빌드 시간을 나눈다", summary: "60s ÷ 600 = 100ms", note: "빌드에 60초가 들고 같은 파일로 600번 실행하면 한 번에 100ms씩 부담한다." },
+  { label: "초기화 시간을 나눈다", summary: "2s ÷ 100 = 20ms", note: "프로세스가 시작할 때 든 2초를 100회에 나누면 한 번에 20ms다." },
+  { label: "한 번의 실행 시간을 더한다", summary: "+ 30ms", note: "준비한 뒤 한 번 실행할 때마다 걸리는 30ms를 더한다." },
+  { label: "한 번의 평균 시간", summary: `합계 ${TOTAL}ms`, note: "30ms만 세면 120ms를 빠뜨린다. 이 예의 600회와 100회는 실제 배포와 실행에서 관찰한 횟수로 바꿔 넣는다." },
 ] as const;
 
 const W = 360;
@@ -29,9 +29,9 @@ export default function AmortizedTimeViz() {
   return (
     <SceneShell
       eyebrow="실행 한 번의 시간"
-      title="30ms처럼 보이는 실행이 run당 150ms가 되는 과정"
-      description="한 번만 드는 비용을 그 비용을 함께 쓰는 실행 수로 나눠 실행 한 번에 배분합니다. 막대 전체가 150ms이고, 진한 칸이 지금 더하는 몫입니다. 숫자는 이 글의 예시입니다."
-      ariaLabel="build, startup, warm 실행 시간이 실행 한 번의 150밀리초로 합쳐지는 과정"
+      title="실행은 30ms인데 한 번에 150ms가 드는 이유"
+      description="한 번만 드는 비용은 같은 파일과 프로세스를 쓴 횟수로 나눈다. 막대 전체가 150ms다. 진하게 표시한 칸이 지금 더하는 몫이다."
+      ariaLabel="빌드와 초기화, 준비 뒤 실행을 합쳐 평균 150밀리초를 구하는 과정"
       scenes={SCENES}
       render={(active) => {
         const shown = PARTS.slice(0, active + 1);
