@@ -15,8 +15,10 @@
 //   6. 장면을 넘기거나 참조 코드를 눌러도 카드 높이·조작 버튼 위치가 2px 넘게 움직이는가
 //   7. 움직이지 않는 점(prefers-reduced-motion)이 글자를 덮는가
 //   8. 참조 코드를 누르면 "[쇼츠 S-…] 제목" 한 줄이 복사되고 "복사됨"이 뜨는가
+//   9. 글자와 바탕의 명도 대비가 4.5 미만이거나 연결선·화살촉·상자 경계의 대비가 3 미만인가
 // 실패가 하나라도 있으면 exit 1.
 import fs from "node:fs";
+import { inspectShortContrast } from "./lib/short-diagram-contrast.mjs";
 import { chromium } from "playwright";
 import { articleHref } from "./lib/route-href.mjs";
 
@@ -208,6 +210,8 @@ for (const width of WIDTHS) {
     await page.screenshot({ path: `${shotsDir}/${route.replace(/[^a-z0-9-]+/gi, "_")}@${width}.png`, fullPage: true });
   }
   const issues = await page.evaluate(inspectScenes, { minSvg: MIN_SVG_PX, minHtml: MIN_HTML_PX, minControls: width < 640 ? MIN_HTML_PX.small : MIN_DESKTOP_CONTROLS_PX, minButton: MIN_BUTTON_PX, minFill: MIN_FILL, maxOffset: MAX_CENTER_OFFSET });
+  const contrast = await page.evaluate(inspectShortContrast);
+  issues.push(...contrast.issues);
   const docWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   if (docWidth > width) issues.push(`페이지가 가로로 넘칩니다(scrollWidth ${docWidth} > ${width})`);
 
@@ -291,7 +295,7 @@ for (const width of WIDTHS) {
     if (!clip.startsWith(`[쇼츠 ${ref}] `)) issues.push(`${id}: 복사된 줄이 "${clip}"입니다`);
     if (Math.abs(after.h - first.h) > STABLE_PX || Math.abs(after.cy - first.cy) > STABLE_PX) issues.push(`${id}: 참조 코드 복사 후 카드 높이·버튼 위치가 움직입니다`);
   }
-  report.widths[width] = { scenes, issues: issues.length };
+  report.widths[width] = { scenes, issues: issues.length, contrast: { minima: contrast.minima, counts: contrast.counts } };
   for (const issue of issues) report.failures.push(`@${width} ${issue}`);
   console.log(`@${width}: 쇼츠 ${figs.length}개, 장면 ${scenes}개, 문제 ${issues.length}`);
   await context.close();

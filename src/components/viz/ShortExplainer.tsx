@@ -34,8 +34,8 @@ const COLOR = {
   cardBorder: "#1e293b",
   text: "#e2e8f0",
   muted: "#94a3b8",
-  faint: "#64748b",
-  line: "#475569",
+  faint: "#7f91ad",
+  line: "#7188a4",
   node: "#111c2e",
   accent: "#fbbf24",
   store: "#34d399",
@@ -45,10 +45,10 @@ const COLOR = {
 } as const;
 
 const TONE_STROKE: Record<ShortTone, string> = {
-  base: "#334155",
+  base: "#61728c",
   accent: COLOR.accent,
   store: COLOR.store,
-  muted: "#1f2a3c",
+  muted: "#586a83",
   warn: COLOR.warn,
 };
 
