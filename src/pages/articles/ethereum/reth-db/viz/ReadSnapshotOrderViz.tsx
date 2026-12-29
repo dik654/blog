@@ -31,65 +31,65 @@ const MEM_AFTER: readonly Cell[] = ["none", "none", "none", "has"];
 
 const SCENES: readonly SceneDef[] = [
   {
-    short: "snap 먼저",
-    label: "DB snapshot 먼저 (뒤바뀐 순서)",
-    summary: "snapshot = 999까지",
-    note: "순서를 뒤집어 DB snapshot부터 엽니다. 이 순간 디스크에는 999까지, memory에는 아직 flush되지 않은 1,000~1,002가 있다고 가정합니다.",
+    short: "디스크부터",
+    label: "디스크의 스냅숏을 먼저 연 경우",
+    summary: "디스크는 999까지",
+    note: "디스크부터 읽는 시점을 정한다. 이때 디스크에는 999까지 있고 메모리에는 아직 옮기지 않은 1,000부터 1,002까지 있다고 가정한다.",
     disk: DISK_BEFORE, mem: MEM_BEFORE, snap: DISK_BEFORE, head: NONE, view: NONE,
-    viewTag: "아직 조합 전", verdict: "snapshot은 열린 순간의 디스크만 봅니다",
+    viewTag: "합치기 전", verdict: "스냅숏을 연 시점의 디스크",
   },
   {
-    short: "flush",
-    label: "그 사이 flush",
+    short: "이동",
+    label: "그사이에 디스크로 이동",
     summary: "1,000~1,001 → 디스크",
-    note: "Snapshot을 연 직후 memory의 1,000~1,001이 디스크로 flush됩니다(가정). 이미 연 snapshot은 999까지 그대로이고, memory에는 1,002만 남습니다.",
+    note: "디스크의 스냅숏을 연 직후에 1,000과 1,001을 메모리에서 디스크로 옮긴다. 스냅숏은 999까지 그대로이고 메모리에는 1,002만 남는다.",
     disk: DISK_AFTER, mem: MEM_AFTER, snap: DISK_BEFORE, head: NONE, view: NONE,
-    viewTag: "아직 조합 전", verdict: "옮겨 간 블록은 snapshot에도 memory에도 없음",
+    viewTag: "합치기 전", verdict: "옮긴 두 블록이 양쪽에서 빠짐",
     bad: true,
   },
   {
-    short: "capture",
-    label: "그다음 memory capture",
+    short: "고정",
+    label: "그다음에 메모리 구간을 고정",
     summary: "999 + 1,002 → 빈 구간",
-    note: "이제 memory head를 capture하면 1,002만 잡힙니다. snapshot의 999까지와 합치면 1,000~1,001이 비는 빈 구간이 생깁니다.",
+    note: "이제 메모리에는 1,002만 있다. 999까지 보이는 디스크와 합치면 1,000과 1,001이 빠진다.",
     disk: DISK_AFTER, mem: MEM_AFTER, snap: DISK_BEFORE, head: MEM_AFTER, view: ["has", "gap", "gap", "has"],
     viewTag: "1,000~1,001 빔", verdict: "두 범위 사이 빈 구간",
     bad: true,
   },
   {
-    short: "head 먼저",
-    label: "memory head 먼저 (Reth 순서)",
-    summary: "head = 1,000~1,002",
-    note: "같은 상황에서 Reth처럼 in-memory canonical head를 먼저 capture합니다. 그 순간 memory에 있던 1,000~1,002가 고정됩니다.",
+    short: "메모리부터",
+    label: "Reth처럼 메모리부터 고정한 경우",
+    summary: "고정 범위 1,000~1,002",
+    note: "같은 상황에서 메모리에 있는 기준 체인의 끝을 먼저 고정한다. 1,000부터 1,002까지가 여기에 속한다.",
     disk: DISK_BEFORE, mem: MEM_BEFORE, snap: NONE, head: MEM_BEFORE, view: NONE,
-    viewTag: "아직 조합 전", verdict: "memory 범위를 먼저 고정",
+    viewTag: "합치기 전", verdict: "메모리 구간부터 고정",
   },
   {
-    short: "같은 flush",
-    label: "같은 flush가 일어나도",
+    short: "같은 이동",
+    label: "같은 두 블록을 옮겨도",
     summary: "1,000~1,001 → 디스크",
-    note: "같은 flush가 일어나도 이미 고정한 head는 1,000~1,002를 그대로 가리킵니다.",
+    note: "같은 두 블록을 옮겨도 앞서 고정한 구간은 여전히 1,000부터 1,002까지다.",
     disk: DISK_AFTER, mem: MEM_AFTER, snap: NONE, head: MEM_BEFORE, view: NONE,
-    viewTag: "아직 조합 전", verdict: "고정한 head는 바뀌지 않음",
+    viewTag: "합치기 전", verdict: "고정한 구간은 그대로",
   },
   {
-    short: "snapshot",
-    label: "그다음 DB snapshot",
+    short: "열기",
+    label: "그다음에 디스크의 스냅숏을 연다",
     summary: "겹침 1,000~1,001 · 빈칸 없음",
-    note: "이제 snapshot은 1,001까지 봅니다. 1,000~1,001은 두 쪽에 겹치고, 겹치는 최신 범위는 memory가 우선합니다. 한 query가 999~1,002를 빈칸 없이 읽습니다.",
+    note: "이제 디스크에서 1,001까지 보인다. 1,000과 1,001은 양쪽에 겹쳐 메모리를 우선한다. 한 번의 조회에서 999부터 1,002까지 빠짐없이 읽는다.",
     disk: DISK_AFTER, mem: MEM_AFTER, snap: DISK_AFTER, head: MEM_BEFORE, view: ["has", "has", "has", "has"],
-    viewTag: "겹침은 memory 우선", verdict: "빈 구간 없이 한 chain frontier",
+    viewTag: "겹치면 메모리 우선", verdict: "빈 구간 없이 한 시점의 값",
   },
 ];
 
 export default function ReadSnapshotOrderViz() {
   return (
     <SceneShell
-      eyebrow="읽기 순서 · memory head와 DB snapshot"
-      title="memory head를 먼저 고정해야 flush가 끼어들어도 빈 구간이 생기지 않습니다"
-      description="위 두 줄은 지금 실제 위치, 가운데 두 줄은 독자가 고정한 범위, 맨 아래 줄은 두 범위를 합쳐 query가 읽는 블록입니다. 앞 세 장면은 순서를 뒤집은 경우, 뒤 세 장면은 본문이 설명하는 Reth 순서입니다."
-      note="디스크 999까지 · memory 1,000~1,002 · 읽는 도중 1,000~1,001 flush는 설명용 가정입니다."
-      ariaLabel="memory head capture와 DB snapshot 열기의 순서에 따라 빈 구간이 생기거나 생기지 않는 과정"
+      eyebrow="메모리와 디스크의 읽기 순서"
+      title="메모리를 먼저 고정하면 옮기는 도중에도 빈 구간이 없다"
+      description="위 두 줄은 지금 자료가 있는 곳이다. 가운데 두 줄은 읽기로 정한 구간이다. 맨 아래는 한 번에 읽을 수 있는 블록을 나타낸다. 앞 세 장면은 순서를 뒤집은 경우이고 뒤 세 장면은 Reth의 순서다."
+      note="디스크에는 999까지, 메모리에는 1,000부터 1,002까지 두고 조회 중에 1,000과 1,001을 디스크로 옮긴다고 가정한다."
+      ariaLabel="메모리 구간과 디스크의 스냅숏을 정하는 순서에 따라 중간에 빠지는 블록이 있을 수 있는 이유"
       scenes={SCENES}
       render={(index) => {
         const scene = SCENES[index];
@@ -99,10 +99,10 @@ export default function ReadSnapshotOrderViz() {
               columns={COLUMNS}
               lanes={[
                 { name: "디스크 (지금)", cells: scene.disk },
-                { name: "Memory (지금)", cells: scene.mem, tag: "아직 flush 안 됨" },
-                { name: "고정한 DB snapshot", cells: scene.snap },
-                { name: "고정한 memory head", cells: scene.head },
-                { name: "query가 읽는 범위", cells: scene.view, tag: scene.viewTag },
+                { name: "현재 메모리", cells: scene.mem, tag: "옮기기 전" },
+                { name: "고정한 디스크", cells: scene.snap },
+                { name: "고정한 메모리", cells: scene.head },
+                { name: "읽을 수 있는 범위", cells: scene.view, tag: scene.viewTag },
               ]}
             />
             <p

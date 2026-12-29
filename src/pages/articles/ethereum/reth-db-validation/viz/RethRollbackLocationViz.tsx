@@ -9,25 +9,25 @@ import VizFrame from "@/components/viz/VizFrame";
  * 장면마다 각 묶음이 어느 저장소에 있는지 보여 주고, cleanup 뒤 binary만 낮춘 상태와
  * 세 저장소를 같은 시점 snapshot으로 함께 되돌린 상태를 비교한다.
  */
-type Cell = "has" | "orig" | "copied" | "cleared" | "none" | "missing";
+type Cell = "has" | "orig" | "copied" | "cleared" | "none" | "missing" | "check";
 
 const GROUPS = [
-  { name: "Account changesets", dest: "static" },
-  { name: "Storage changesets", dest: "static" },
-  { name: "Receipts", dest: "static" },
-  { name: "Transaction hash", dest: "rocks" },
-  { name: "Account history", dest: "rocks" },
-  { name: "Storage history", dest: "rocks" },
+  { name: "계정 변경", dest: "static" },
+  { name: "저장 공간 변경", dest: "static" },
+  { name: "영수증", dest: "static" },
+  { name: "거래 번호", dest: "rocks" },
+  { name: "계정 이력", dest: "rocks" },
+  { name: "저장 공간 이력", dest: "rocks" },
 ] as const;
 
 const SCENES = [
-  { label: "V1 원본", summary: "여섯 묶음 모두 MDBX", binary: "이전 검증 binary", settings: "V1", step: 0, note: "V1 oracle은 모든 자료가 MDBX에 있는 보존 snapshot입니다. 그림은 migration이 옮기는 여섯 묶음과 StorageSettings만 표시합니다. Static files는 block 범위(segment)별 파일 묶음, RocksDB는 별도의 key-value 저장소입니다." },
-  { label: "Static 이관", summary: "02·03 · changesets·receipts", binary: "v2.8.1 · migrate-to-v2", settings: "V1", step: 1, note: "Account·storage changesets와 receipts를 static files로 씁니다. 본문 순서상 MDBX 옛 table을 지우는 것은 06 cleanup이므로 이 시점에는 두 곳에 모두 있습니다." },
-  { label: "RocksDB 이관", summary: "04 · hash·history", binary: "v2.8.1 · migrate-to-v2", settings: "V1", step: 2, note: "Transaction hash와 account/storage history를 RocksDB로 옮깁니다. 이 단계까지도 StorageSettings는 V1입니다." },
-  { label: "Version flip", summary: "05 · StorageSettings V1 → V2", binary: "v2.8.1 · migrate-to-v2", settings: "V2", step: 3, note: "자료 이동이 끝난 뒤에 MDBX의 StorageSettings를 V2로 바꿉니다. 자료 위치는 앞 장면과 같고 버전 표시만 바뀝니다." },
-  { label: "Cleanup", summary: "06 · MDBX 옛 table clear·compact", binary: "v2.8.1 · migrate-to-v2", settings: "V2", step: 4, note: "옮긴 묶음의 MDBX 옛 table을 지우고 compact한 뒤 pipeline이 남은 자료를 rebuild합니다. 이제 여섯 묶음은 static files와 RocksDB에만 있습니다." },
-  { label: "Binary만 낮추기", summary: "자료 위치는 그대로", binary: "이전 검증 binary", settings: "V2", step: 5, note: "Cleanup까지 끝난 뒤 binary만 이전 검증 binary로 바꿔도 저장소 안의 자료는 움직이지 않습니다. V1 oracle처럼 MDBX에 있어야 할 여섯 묶음의 table은 이미 지워졌고 StorageSettings도 V2로 남습니다. 본문이 rollback을 binary만 낮추는 작업이 아니라고 하는 이유입니다." },
-  { label: "같은 시점으로 함께 복원", summary: "세 저장소 snapshot 동시 복원", binary: "이전 검증 binary", settings: "V1", step: 6, note: "Migration 전 MDBX snapshot과 그 시점의 static/RocksDB directories를 함께 복원하면 첫 장면과 같은 배치로 돌아갑니다. 다른 길은 검증된 chain source에서 재구축하는 것입니다. 어느 쪽이든 전체 parity를 확인한 뒤 재진입합니다." },
+  { label: "V1 원본", summary: "여섯 묶음 모두 MDBX", binary: "검증한 이전 판본", settings: "V1", step: 0, note: "옮길 여섯 묶음이 MDBX에 있는 V1 사본을 기준으로 둔다. 정적 파일은 블록 구간별로 묶은 파일이다. RocksDB는 별도의 키와 값 저장소다." },
+  { label: "파일에 복사", summary: "02·03 · 변경 내역과 영수증", binary: "v2.8.1 · migrate-v2", settings: "V1", step: 1, note: "계정과 저장 공간의 변경 내역과 영수증을 정적 파일에 쓴다. 여기서는 영수증도 복사한다고 가정한다. 예전 표를 정리하기 전이라 양쪽에 자료가 있다." },
+  { label: "색인 복사", summary: "04 · 해시와 이력", binary: "v2.8.1 · migrate-v2", settings: "V1", step: 2, note: "거래 해시와 번호, 계정과 저장 공간의 이력 색인을 RocksDB로 옮긴다. 아직 저장 설정은 V1이다." },
+  { label: "버전 변경", summary: "05 · StorageSettings V1 → V2", binary: "v2.8.1 · migrate-v2", settings: "V2", step: 3, note: "자료를 옮긴 뒤 MDBX에서 StorageSettings를 V2로 바꾼다. 자료의 위치는 그대로이고 설정만 바뀐다." },
+  { label: "정리", summary: "06 · MDBX 표와 공간 정리", binary: "v2.8.1 · migrate-v2", settings: "V2", step: 4, note: "옮긴 변경 내역과 색인의 예전 표를 비우고 공간을 정리한다. 영수증은 비울 표의 목록에 없어 별도로 확인한다. 노드를 다시 시작하면 남은 자료를 다시 만든다." },
+  { label: "실행 파일만 교체", summary: "자료 위치는 그대로", binary: "검증한 이전 판본", settings: "V2", step: 5, note: "실행 파일만 바꿔도 비운 표가 다시 채워지지는 않는다. 저장 설정도 V2로 남아 있어 V1에서 읽던 자료를 그대로 찾을 수 없다." },
+  { label: "같은 시점으로 복원", summary: "세 저장소를 함께 복원", binary: "검증한 이전 판본", settings: "V1", step: 6, note: "옮기기 전 MDBX와 그때의 정적 파일, RocksDB 디렉터리를 함께 복원한다. 검증한 체인 자료로 다시 만들 수도 있다. 모든 결과를 대조한 뒤에 요청을 받는다." },
 ] as const;
 
 const LABELS = SCENES.map((scene) => scene.label);
@@ -43,15 +43,16 @@ function cellsFor(step: number, dest: "static" | "rocks"): [Cell, Cell, Cell] {
 }
 
 const CELL_STYLE: Record<Cell, { text: string; cls: string }> = {
+  check: { text: "별도 확인", cls: "border-border text-muted-foreground" },
   has: { text: "있음", cls: "border-foreground/60 font-semibold" },
-  orig: { text: "옛 table 남음", cls: "border-border text-muted-foreground" },
+  orig: { text: "원본 유지", cls: "border-border text-muted-foreground" },
   copied: { text: "옮겨짐", cls: "border-primary font-semibold text-primary" },
   cleared: { text: "지움", cls: "border-dashed border-border text-muted-foreground" },
   missing: { text: "비어 있음", cls: "border-dashed border-amber-600 font-semibold text-amber-700 dark:text-amber-400" },
   none: { text: "—", cls: "border-transparent text-muted-foreground/50" },
 };
 
-const COLUMNS = ["MDBX", "Static files", "RocksDB"] as const;
+const COLUMNS = ["MDBX", "정적 파일", "RocksDB"] as const;
 
 function Matrix({ active }: { active: number }) {
   const scene = SCENES[active];
@@ -60,11 +61,11 @@ function Matrix({ active }: { active: number }) {
     <div className="min-w-0">
       <div className="grid grid-cols-2 gap-2 text-xs">
         <div className={`min-w-0 border px-2 py-1.5 ${warn ? "border-amber-600" : "border-border"}`}>
-          <span className="block text-[10px] text-muted-foreground">Binary</span>
+          <span className="block text-[10px] text-muted-foreground">실행 파일</span>
           <strong className="block break-keep">{scene.binary}</strong>
         </div>
         <div className={`min-w-0 border px-2 py-1.5 ${warn ? "border-amber-600" : scene.settings === "V2" ? "border-primary" : "border-border"}`}>
-          <span className="block text-[10px] text-muted-foreground">MDBX StorageSettings</span>
+          <span className="block text-[10px] text-muted-foreground">MDBX 저장 설정</span>
           <strong className="block">{scene.settings}</strong>
         </div>
       </div>
@@ -75,6 +76,7 @@ function Matrix({ active }: { active: number }) {
         ))}
         {GROUPS.map((group) => {
           const cells = cellsFor(scene.step, group.dest);
+          if (group.name === "영수증" && (scene.step === 4 || scene.step === 5)) cells[0] = "check";
           return [
             <span key={`${group.name}-label`} className="self-center break-keep">{group.name}</span>,
             ...cells.map((cell, column) => (
@@ -94,17 +96,17 @@ export default function RethRollbackLocationViz() {
   const active = scenes.active;
   return (
     <VizFrame
-      eyebrow="Rollback · 자료 위치"
-      title="Binary만 낮추면 옮겨진 자료의 위치는 돌아오지 않습니다"
-      description="행은 migration이 옮기는 자료 묶음, 열은 세 저장소입니다. 장면마다 각 묶음이 어디에 있는지 표시합니다."
-      note="본문 #experiment의 공식 순서를 따른 구조 설명이며, 대상 환경에서 측정한 복구 결과는 없습니다."
+      eyebrow="복구 때 살필 자료 위치"
+      title="실행 파일만 되돌려도 옮겨 쓴 자료는 그대로다"
+      description="행은 옮길 자료 묶음이고 열은 세 저장소다. 단계마다 자료가 있는 곳을 표시한다. 영수증은 정리 단계에서 MDBX의 표를 따로 확인한다."
+      note="중단 시험의 순서를 따른 그림이다. 대상 환경에서 측정한 복구 결과는 아직 없다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="V1에서 V2로 migration하는 동안 자료 묶음의 저장 위치와 rollback 방식 비교"
+        aria-label="V1에서 V2로 옮기는 동안 여섯 묶음의 위치가 바뀌고 복원되는 과정"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
@@ -118,7 +120,7 @@ export default function RethRollbackLocationViz() {
           ))}
         />
         <div className="mt-3 min-w-0">
-          <Matrix active={active} />
+          <StableSceneStack active={active} scenes={SCENES.map((s, i) => <Matrix key={s.label} active={i} />)} />
         </div>
         <StableSceneStack
           active={active}
@@ -129,7 +131,7 @@ export default function RethRollbackLocationViz() {
             </p>
           ))}
         />
-        <AnimatedSceneControls {...scenes} labels={LABELS} controlLabels={["V1", "Static", "Rocks", "Flip", "Cleanup", "Binary만", "복원"]} playLabel="자료 위치 변화 재생" />
+        <AnimatedSceneControls {...scenes} labels={LABELS} controlLabels={["V1", "파일", "색인", "버전", "정리", "실행 파일", "복원"]} playLabel="자료 위치 변화 재생" />
         <StaticSceneList labels={LABELS} notes={NOTES} />
       </div>
     </VizFrame>

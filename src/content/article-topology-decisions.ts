@@ -1075,21 +1075,21 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-db": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "블록 1,000을 기준으로 MDBX·static files·RocksDB의 소유 자료, write route, 순차 commit, startup repair와 한 query의 보이는 frontier까지는 Reth Storage V2의 한 메커니즘 사슬입니다. Migration phase에 fault를 주입하고 rollback·RTO·ADR을 판단하는 작업은 환경별 운영 결정이므로 실무 글로 분리했습니다.",
+      "블록 1,000의 기록을 따라가며 MDBX와 정적 파일, RocksDB에 무엇을 쓰고 어떤 순서로 확정하는지 설명한다. 저장 구조를 바꾼 뒤 같은 기록을 읽을 수 있는지 확인하는 과정은 다음 글에서 다룬다.",
     sharedGate:
-      "개념 글은 MDBX-visible tip 999, static·RocksDB→MDBX commit 순서, 시작 시 ahead prune·behind rebuild와 블록 1,000 query frontier를 같은 설명용 상태로 추적합니다. Migration 성공·성능·운영 승인은 주장하지 않습니다.",
+      "세 곳 중 두 곳에만 썼다면 재시작 뒤 999까지 읽을 수 있어야 한다. 세 곳이 맞을 때만 1,000을 공개하며, 저장 도중 조회할 때도 기준 블록이 같아야 한다.",
     targetRoutes: ["blockchain/reth-db", "blockchain/reth-db-validation"],
   },
   "blockchain/reth-db-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "V1 oracle와 V2 candidate를 같은 chain fixture에 고정하고 official migration phase마다 종료·재시작한 뒤 세 backend parity, rollback, 비용과 ADR을 잇는 하나의 운영 판단입니다. 다시 나누면 같은 run receipt의 fault·복구·결정 연결이 끊깁니다.",
+      "저장 구조를 바꾸기 전에 기준 자료를 남기고 같은 블록을 옮긴 뒤 대조한다. 전환을 중단하거나 이전 상태로 돌릴 때도 기준은 그 기록 한 벌이다.",
     sharedGate:
-      "v2.8.1/SHA·StorageSettings·prune·filesystem·MDBX/static/Rocks snapshot을 고정하고 tip/hash·state root·receipts·indices·Provider query parity를 먼저 통과합니다. 통과한 run에서만 migration 시간·space peak·restart/query latency를 비교하며 결과가 없으면 proposed·미측정으로 남깁니다.",
+      "값을 대조할 두 저장소의 버전과 블록 식별자를 먼저 맞춘다. 블록 하나가 빠질 때와 옛 실행 파일만 돌려놓을 때 어떤 검사가 실패하는지 구분한다.",
   },
   "blockchain/reth-eip1559": {
     action: "split",
@@ -1147,21 +1147,21 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-provider": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "H1000의 account A와 slot K 한 조회에서 state selector, retained memory/history/pending source, memory→DB snapshot 순서, execution overlay와 history fallback, typed failure까지는 한 읽기 메커니즘입니다. Flush·reorg·prune fault와 rollback·SLO·ADR은 대상 환경의 운영 판단이므로 별도 실무 글로 분리했습니다.",
+      "계정 A와 저장 위치 K의 값을 읽을 때 어느 블록의 상태를 골랐는지 추적한다. 읽는 순서와 메모리에 남은 변경 사항을 설명하고 서로 다른 시점의 답이 섞이는지 검사하는 일은 다음 글로 이어진다.",
     sharedGate:
-      "개념 글은 영속 tip 995와 memory 996~1,000, DB balance 10·overlay 7을 같은 H1000 anchor에서 추적하고 account deletion·slot zero·normal absence·StateAtBlockPruned를 구분합니다. 대상 node의 성능이나 release 승인은 주장하지 않습니다.",
+      "저장한 마지막 블록이 995일 때 996부터 1,000까지의 변경을 어디에서 읽는지 확인한다. 같은 블록을 가리키면서 계정 삭제와 저장 값 0, 자료를 읽지 못한 경우를 서로 구분해야 한다.",
     targetRoutes: ["blockchain/reth-provider", "blockchain/reth-provider-validation"],
   },
   "blockchain/reth-provider-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "한 run manifest에서 latest·retained·historical·pending 기준선을 만들고 flush overlap·partial persistence·reorg·prune·missing evidence·restart를 재생한 뒤 격리·rollback·비용·ADR까지 연결하는 하나의 운영 판단입니다. 같은 hash query receipt를 나누면 fault와 최종 결정의 연결이 끊깁니다.",
+      "동일한 요청을 두 경로에서 실행한 뒤 결과가 달라지는 조건을 찾는다. 값의 차이와 오류를 기록하는 일부터 검사 결과를 재사용할 수 있는지 판단하는 일까지 같은 비교에 속한다.",
     sharedGate:
-      "Reth v2.8.1/SHA·Storage V1/V2·prune/persistence·fixture·filesystem·workload를 고정하고 value·root·proof·typed outcome과 restart·rollback parity를 먼저 통과합니다. 통과한 run에서만 p50/p95/p99·CPU·I/O·RTO를 비교하며 현재 결과는 proposed·미측정으로 남깁니다.",
+      "블록 번호가 같아도 해시가 다른 사례를 따로 둔다. 같은 해시에서 다른 시점의 값이 섞이거나 읽기 오류를 값 없음으로 처리하면 그 시험을 통과할 수 없다.",
   },
   "blockchain/reth-pipeline": {
     action: "split",
@@ -6349,15 +6349,15 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/reth-blob-storage": "cbbb1f17985cc5da",
   "blockchain/reth-block-execution": "77fa133df357fac8",
   "blockchain/reth-block-execution-validation": "4479b0d70ff981ab",
-  "blockchain/reth-db": "d397dd05fda974db",
-  "blockchain/reth-db-validation": "4ab6bef85509918b",
+  "blockchain/reth-db": "a77aa741a77b88a8",
+  "blockchain/reth-db-validation": "b296810f495a4e56",
   "blockchain/reth-eip1559": "ab1757df33f2adc3",
   "blockchain/reth-eip1559-validation": "3ea8179a859006f5",
   "blockchain/reth-eip4844": "09ce87a1594b772b",
   "blockchain/reth-payload-builder": "48a9d0d95d3a6849",
   "blockchain/reth-payload-builder-validation": "569231baf54acba1",
-  "blockchain/reth-provider": "ad751b734f11cb4a",
-  "blockchain/reth-provider-validation": "106acbeb888b7288",
+  "blockchain/reth-provider": "b47bc69a45756eec",
+  "blockchain/reth-provider-validation": "e6a178e6b1e5b1ed",
   "blockchain/reth-pipeline": "bec9d13cef13c545",
   "blockchain/reth-pipeline-validation": "72e7498d6f1f9341",
   "blockchain/reth-net": "7be3288fcdac8168",

@@ -12562,7 +12562,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth typed-table codec schema",
     definition:
-      "Logical table마다 key/value Rust type, disk codec·ordering·duplicate policy·schema version과 owner를 함께 고정해 compile-time type과 persisted bytes를 연결하는 계약입니다.",
+      "표마다 키와 값의 Rust 자료형, 저장할 바이트와 정렬 순서, 중복 처리 규칙, 저장 형식의 버전과 담당을 함께 정한다. 그래야 코드의 자료형과 디스크에서 읽은 바이트가 맞는다.",
     canonicalHref: "/cs/blockchain/reth-db#tables",
   },
   "reth-storage-route-lifetime": {
@@ -12571,7 +12571,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth storage route · data lifetime",
     definition:
-      "Storage V2에서 sequential immutable history는 static files, history·lookup index는 RocksDB, canonical state와 공개 checkpoint는 MDBX에 두는 physical routing입니다.",
+      "Storage V2에서 순서대로 읽을 이력은 정적 파일에, 이력과 조회 색인은 RocksDB에 둔다. 현재 상태와 공개할 처리 지점은 MDBX에 둔다.",
     canonicalHref: "/cs/blockchain/reth-db#routing",
   },
   "reth-db-transaction-commit-boundary": {
@@ -12580,7 +12580,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth DB transaction · commit boundary",
     definition:
-      "Static files를 finalize하고 RocksDB batch를 commit한 뒤 MDBX transaction을 마지막에 commit해 MDBX의 보이는 tip보다 앞선 자료를 공개하지 않는 persistence 경계입니다.",
+      "정적 파일을 확정한 뒤 RocksDB에 묶어 둔 작업을 반영한다. 마지막에 MDBX에서 트랜잭션을 확정하므로 공개 지점보다 앞선 디스크 자료는 보이지 않는다.",
     canonicalHref: "/cs/blockchain/reth-db#commit",
   },
   "reth-db-cursor-snapshot-lifetime": {
@@ -12589,7 +12589,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth DB cursor · snapshot lifetime",
     definition:
-      "Seek·range walk의 key ordering과 borrowed bytes가 동일 read/write transaction·storage generation 안에서만 유효하도록 cursor position과 memory lifetime을 제한하는 계약입니다.",
+      "커서로 한 키나 키의 범위를 찾을 때 위치와 바이트를 빌려 쓰는 시간을 제한한다. 순서와 빌린 바이트는 같은 읽기 또는 쓰기 트랜잭션과 저장 세대 안에서만 유효하다.",
     canonicalHref: "/cs/blockchain/reth-db#schema",
   },
   "reth-static-segment-coverage-manifest": {
@@ -12598,7 +12598,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth static-segment coverage manifest",
     definition:
-      "Immutable segment의 kind·block range·row count·codec version·checksum·source generation을 기록하고 copy→verify→publish→retire 순서를 제어하는 ownership record입니다.",
+      "바뀌지 않는 파일 구간의 종류와 블록 범위, 행 수와 변환 규칙의 버전, 검사합과 출처 세대를 기록한다. 복사하고 확인한 뒤 공개하고 이전 자료를 정리하는 순서를 관리한다.",
     canonicalHref: "/cs/blockchain/reth-db#routing",
   },
   "reth-db-crash-migration-release-gate": {
@@ -12607,7 +12607,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth DB crash · migration release gate",
     definition:
-      "Transaction·segment publish·schema migration 각 지점에 crash와 corruption을 주입해 logical rows·canonical state·cursor·restart parity 뒤 layout 변경을 채택하는 절차입니다.",
+      "격리한 사본에서 기록 확정과 구간 공개, 저장 형식의 이전 도중에 중단이나 손상이 생긴 상황을 시험한다. 행과 기준 체인 상태, 커서와 재시작 결과가 맞아야 새 저장 방식을 채택할 수 있다.",
     canonicalHref: "/cs/blockchain/reth-db-validation#experiment",
   },
   "reth-provider-state-selector": {
@@ -12616,7 +12616,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth provider state selector",
     definition:
-      "Latest·historical·pending이 각각 어느 블록 실행 뒤의 상태를 뜻하는지 구분하고, 블록 n을 다시 실행할 입력에는 n−1 실행 뒤 상태가 필요함을 고정하는 선택 계약입니다.",
+      "상태의 종류마다 어느 블록의 실행 결과를 가리키는지 정한다. 블록 n을 다시 실행할 때는 n−1을 실행한 뒤의 상태가 필요하다.",
     canonicalHref: "/cs/blockchain/reth-provider#selector",
   },
   "reth-provider-source-selection": {
@@ -12625,7 +12625,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth provider source selection",
     definition:
-      "선택한 block hash를 retained canonical memory, 영속화된 historical state, pending state 순서에서 찾아 해당 hash에 anchor된 StateProvider를 만드는 분기입니다.",
+      "메모리의 기준 체인과 저장한 과거 자료, 대기 중인 블록 순서로 해시를 찾는다. 해당 해시의 상태를 읽을 수 있도록 준비한다.",
     canonicalHref: "/cs/blockchain/reth-provider#selector",
   },
   "reth-provider-snapshot-order": {
@@ -12634,7 +12634,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth provider snapshot order",
     definition:
-      "Persistence flush와 겹쳐도 memory와 DB 사이에 빠진 범위가 생기지 않도록 canonical memory head를 먼저 capture하고 read-only DB provider를 나중에 여는 snapshot 획득 순서입니다.",
+      "메모리의 기준 체인부터 고정하고 디스크에 읽기 전용으로 접근한다. 도중에 블록을 옮겨도 조회할 구간에 빈 곳이 생기지 않는다.",
     canonicalHref: "/cs/blockchain/reth-provider#snapshot",
   },
   "reth-provider-missing-pruned-outcome": {
@@ -12643,7 +12643,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth provider missing · pruned outcome",
     definition:
-      "정상적인 account·slot 부재, pruning으로 읽을 수 없는 history와 있어야 할 changeset 누락을 서로 다른 결과로 보존하는 조회 계약입니다.",
+      "계정이나 저장 칸의 값이 없는 경우와 과거 이력을 정리한 경우, 있어야 할 변경 내역이 빠진 경우를 서로 다른 결과로 알린다.",
     canonicalHref: "/cs/blockchain/reth-provider#history",
   },
   "reth-provider-overlay-precedence": {
@@ -12652,7 +12652,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth provider overlay precedence",
     definition:
-      "동일 block hash에 anchor된 execution overlay에 account·slot 값이 있으면 이를 우선하고, 기록이 없을 때만 historical fallback이나 DB snapshot으로 내려가는 key별 읽기 순서입니다.",
+      "같은 해시로 맞춘 실행 결과에 계정이나 저장 칸의 기록이 있으면 우선한다. 없을 때만 과거 자료나 디스크의 스냅숏을 본다.",
     canonicalHref: "/cs/blockchain/reth-provider#overlay",
   },
   "reth-bundle-revert-journal": {
@@ -12670,7 +12670,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth historical state reconstruction",
     definition:
-      "Target block의 history 정보가 NotYetWritten·InChangeset·InPlainState 중 어느 출처를 가리키는지 판정하고, 해당 changeset 또는 현재 state table에서 account·slot 값을 읽는 절차입니다.",
+      "대상 블록의 이력에서 NotYetWritten과 InChangeset, InPlainState 등의 구분을 확인한다. 이에 따라 계정이나 저장 칸의 값을 변경 내역이나 현재 상태 표에서 찾는다.",
     canonicalHref: "/cs/blockchain/reth-provider#history",
   },
   "reth-provider-release-gate": {
@@ -12679,7 +12679,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth provider consistency release gate",
     definition:
-      "Flush·partial persistence·reorg·prune·missing evidence·restart를 같은 hash query fixture로 재생해 value·root·proof·typed outcome과 rollback을 확인한 뒤 Provider 변경을 채택하는 절차입니다.",
+      "같은 해시의 시험 자료로 디스크 기록과 부분 저장, 체인 변경과 이력 정리, 자료 부족과 재시작을 재현한다. 값과 루트, 증명과 응답 종류를 대조하고 복구 가능성을 확인한 뒤 조회 코드의 변경을 결정한다.",
     canonicalHref: "/cs/blockchain/reth-provider-validation#experiment",
   },
   "reth-peer-candidate-active-separation": {
@@ -52679,98 +52679,98 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-typed-table-codec-schema",
     relation: "prerequisite",
     reason:
-      "Persisted key/value도 bounded canonical decoder와 schema version을 함께 가져야 합니다.",
+      "저장한 키와 값도 정해진 한도 안에서 표준 형식대로 읽는다. 저장할 때 쓴 구조의 버전도 함께 확인한다.",
   },
   {
     from: "reth-storage-tier-ownership",
     to: "reth-storage-route-lifetime",
     relation: "extends",
     reason:
-      "상위 storage owner 구분을 update 빈도·prune·migration에 따른 concrete backend route로 내립니다.",
+      "각 저장소가 맡은 자료와 갱신 빈도, 정리 방식과 이전 절차를 보고 실제 어느 저장소를 쓸지 결정한다.",
   },
   {
     from: "reth-typed-table-codec-schema",
     to: "reth-db-transaction-commit-boundary",
     relation: "prerequisite",
     reason:
-      "같은 write generation에 넣을 table·key/value bytes와 index dependency를 schema가 정합니다.",
+      "저장 형식에 따라 같은 세대에 함께 쓸 표와 키와 값의 바이트, 함께 고쳐야 할 색인을 정한다.",
   },
   {
     from: "reth-db-transaction-commit-boundary",
     to: "reth-db-cursor-snapshot-lifetime",
     relation: "constrains",
     reason:
-      "Cursor ordering과 borrowed bytes는 열린 transaction·generation 안에서만 유효합니다.",
+      "커서의 순서와 빌린 바이트는 열린 트랜잭션과 해당 세대 안에서만 유효하다.",
   },
   {
     from: "reth-storage-route-lifetime",
     to: "reth-static-segment-coverage-manifest",
     relation: "produces",
     reason:
-      "Immutable history로 이동한 range의 owner와 coverage를 manifest로 공개합니다.",
+      "어떤 범위의 이력을 옮겼고 어느 저장소가 맡는지 목록에 남겨 공개한다.",
   },
   {
     from: "reth-db-transaction-commit-boundary",
     to: "reth-static-segment-coverage-manifest",
     relation: "prerequisite",
     reason:
-      "Source DB generation과 canonical marker가 고정돼야 segment copy·publish 범위를 검증할 수 있습니다.",
+      "원본의 저장 세대와 기준 체인을 가리키는 표시를 고정해야 어느 구간을 복사해 공개할지 확인할 수 있다.",
   },
   {
     from: "reth-typed-table-codec-schema",
     to: "reth-db-crash-migration-release-gate",
     relation: "evaluates",
     reason:
-      "Old/new codec와 migrated row의 logical parity·unknown version failure를 검사합니다.",
+      "새 변환 규칙으로 옮긴 행이 이전과 같은 값을 담는지 확인한다. 모르는 버전은 거절해야 한다.",
   },
   {
     from: "reth-static-segment-coverage-manifest",
     to: "reth-db-crash-migration-release-gate",
     relation: "evaluates",
     reason:
-      "Truncation·checksum·gap·overlap·publish crash 뒤 coverage와 recovery를 검사합니다.",
+      "중간에 잘린 파일과 검사합, 빠지거나 겹친 구간을 점검한다. 공개 도중 멈췄다가 복구해도 필요한 범위를 읽을 수 있는지 확인한다.",
   },
   {
     from: "reth-version-snapshot-receipt",
     to: "reth-db-crash-migration-release-gate",
     relation: "constrains",
     reason:
-      "Binary·schema·backend·sync policy와 rollback snapshot을 하나의 release receipt에 고정합니다.",
+      "한 릴리스의 기록에 실행 파일과 저장 형식, 실제 저장소, 동기화 정책과 되돌릴 때 쓸 사본을 함께 남긴다.",
   },
   {
     from: "reth-provider-consistent-view",
     to: "reth-provider-state-selector",
     relation: "extends",
     reason:
-      "상위 consistent-view invariant를 latest·historical·pending과 선택 block의 after-state 의미로 구체화합니다.",
+      "한 시점을 읽는다는 원칙을 최신 상태와 과거 상태, 대기 중인 상태에 적용한다. 선택한 블록의 거래를 모두 실행한 뒤의 상태가 무엇인지 구분한다.",
   },
   {
     from: "reth-provider-state-selector",
     to: "reth-provider-source-selection",
     relation: "prerequisite",
     reason:
-      "질문의 state 종류와 block hash를 정한 뒤 retained memory·history·pending source를 고릅니다.",
+      "상태 종류와 해시를 정한 뒤 메모리와 과거 자료, 대기 중인 상태를 확인한다.",
   },
   {
     from: "reth-db-transaction-commit-boundary",
     to: "reth-provider-snapshot-order",
     relation: "prerequisite",
     reason:
-      "DB read transaction의 가시 범위와 memory persistence 이동이 겹치므로 snapshot 획득 순서가 필요합니다.",
+      "메모리에서 디스크로 옮기는 동안 데이터베이스에서 읽을 범위가 달라질 수 있어 스냅숏을 얻는 순서를 정한다.",
   },
   {
     from: "reth-provider-source-selection",
     to: "reth-provider-snapshot-order",
     relation: "constrains",
     reason:
-      "Retained memory와 DB를 함께 쓰는 source path에서 memory head를 먼저 capture해 조회 gap을 막습니다.",
+      "메모리와 디스크를 함께 읽을 때 메모리를 먼저 고정해 조회할 블록이 빠지지 않도록 한다.",
   },
   {
     from: "reth-provider-snapshot-order",
     to: "reth-provider-overlay-precedence",
     relation: "constrains",
     reason:
-      "Execution overlay와 DB fallback이 같은 target hash의 memory·DB snapshot 조합에 속해야 합니다.",
+      "실행 결과에 없는 값을 디스크에서 찾을 때도 같은 블록 해시를 기준으로 해야 한다.",
   },
   {
     from: "reth-reorg-unwind-reconciliation",
@@ -52784,35 +52784,35 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-historical-state-reconstruction",
     relation: "prerequisite",
     reason:
-      "History index·changeset·segment의 coverage와 pruning owner가 가능한 복원 경로를 정합니다.",
+      "이력 색인과 변경 내역, 파일 구간이 남아 있는 범위와 누가 어떤 자료를 지우는지에 따라 복원할 방법이 달라진다.",
   },
   {
     from: "reth-provider-state-selector",
     to: "reth-historical-state-reconstruction",
     relation: "constrains",
     reason:
-      "History lookup은 먼저 선택한 block after-state와 hash 범위를 벗어나지 않습니다.",
+      "이력을 읽을 때도 선택한 해시의 블록을 실행한 뒤의 상태를 기준으로 한다.",
   },
   {
     from: "reth-provider-missing-pruned-outcome",
     to: "reth-provider-release-gate",
     relation: "evaluates",
     reason:
-      "Valid absence·prune·corruption·stale view가 candidate에서도 같은 typed outcome인지 검사합니다.",
+      "변경한 구현에서도 값 부재와 이력 정리, 자료 손상과 오래된 조회 시점을 서로 다른 결과로 구분하는지 확인한다.",
   },
   {
     from: "reth-historical-state-reconstruction",
     to: "reth-provider-release-gate",
     relation: "evaluates",
     reason:
-      "Reorg·migration·segment fault 뒤 target value·root·source-tier parity를 검사합니다.",
+      "체인이 바뀌거나 자료를 옮기거나 파일 구간에 문제가 생긴 뒤 대상 값과 상태 루트, 값을 찾은 곳이 맞는지 확인한다.",
   },
   {
     from: "reth-version-snapshot-receipt",
     to: "reth-provider-release-gate",
     relation: "constrains",
     reason:
-      "Provider trait·storage schema·pruning profile·Reth source snapshot을 같은 release receipt에 고정합니다.",
+      "조회 계층의 트레이트와 저장 형식, 정리 설정과 Reth 소스의 판본을 같은 기록에 남긴다.",
   },
   {
     from: "libp2p-tcp-multiaddr-dial",
@@ -66344,7 +66344,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-trie-overlay-state-root",
     relation: "prerequisite",
     reason:
-      "같은 target의 memory overlay와 DB snapshot을 조합해야 overlay와 clean siblings를 안전하게 결합합니다.",
+      "같은 블록을 기준으로 메모리의 변경분과 디스크의 스냅숏을 골라야 바뀌지 않은 이웃 노드를 함께 쓸 수 있다.",
   },
   {
     from: "reth-trie-dirty-prefix-frontier",
@@ -66414,7 +66414,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-pipeline-restart-receipt",
     relation: "prerequisite",
     reason:
-      "Stage output과 checkpoint commit 전후를 구분해야 crash 뒤 replay 또는 reconcile 분기를 고를 수 있습니다.",
+      "단계별 출력과 처리 지점을 언제 확정했는지 알아야 중단 뒤 같은 작업을 다시 할지 저장소의 자료를 맞출지 정할 수 있다.",
   },
   {
     from: "reth-stage-checkpoint-cursor",
@@ -68009,14 +68009,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-rpc-public-state-read",
     relation: "prerequisite",
     reason:
-      "Eth handler는 latest·pending·명시적 BlockId에 맞는 provider view를 사용합니다.",
+      "이더리움 요청을 처리할 때 최신과 대기, 직접 지정한 블록 식별자에 맞는 시점을 고른다.",
   },
   {
     from: "reth-provider-missing-pruned-outcome",
     to: "reth-rpc-public-state-read",
     relation: "constrains",
     reason:
-      "계정 부재의 잔액 0과 block·historical state 제공 실패를 구분합니다.",
+      "없는 계정의 잔액 0과 블록이나 과거 상태를 제공할 수 없는 오류를 구분한다.",
   },
   {
     from: "reth-rpc-two-listener-boundary",
@@ -71500,7 +71500,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "mdbx-dupsort-ordered-multivalue",
     relation: "extends",
     reason:
-      "Logical table codec·comparator·duplicate policy를 MDBX DUPSORT flag와 cursor ordering에 구체화합니다.",
+      "표의 자료형에 따른 변환과 비교, 중복 처리 규칙을 MDBX의 DUPSORT 설정과 커서 순서에 반영한다.",
   },
   {
     from: "mdbx-copy-on-write-meta-commit",
