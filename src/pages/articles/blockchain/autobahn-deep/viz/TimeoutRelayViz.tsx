@@ -22,28 +22,28 @@ const SCENES: readonly TimeoutScene[] = [
   {
     label: "진행 없음 · 첫 Timeout",
     summary: "1개 < f+1",
-    note: "R1이 view 진행이 멈췄다고 보고 Timeout을 보냅니다(누가 먼저인지는 가정). 한 개뿐이면 Byzantine 한 명의 거짓 불만일 수도 있습니다.",
+    note: "이번 뷰의 진행이 멈췄다고 판단해 R1이 먼저 시간 초과 메시지(Timeout)를 보냈다고 가정하자. 한 개만으로는 비잔틴 복제본 한 곳이 보낸 거짓 보고일 가능성이 있다.",
     states: [1, 0, 0, 0],
     tc: false,
   },
   {
-    label: "f+1개 → 정상 불만 확인",
+    label: "f+1개 → 정상 보고 확인",
     summary: "2개 = f+1",
-    note: "Timeout이 둘(f+1)이 되면 Byzantine은 많아야 하나이므로 적어도 하나는 정상 복제본의 불만입니다. 이를 본 다른 복제본도 같은 view의 Timeout을 퍼뜨릴 근거가 생깁니다.",
+    note: "Timeout이 두 개(f+1) 모이면 비잔틴 복제본은 최대 한 곳이므로 적어도 하나는 정상 복제본의 보고다. 이를 본 다른 복제본도 같은 뷰의 Timeout을 퍼뜨릴 근거가 생긴다.",
     states: [1, 1, 0, 0],
     tc: false,
   },
   {
     label: "퍼뜨림 → 2f+1개 → TC",
     summary: "3개 = 2f+1 → TC",
-    note: "R3가 f+1개를 보고 Timeout을 퍼뜨려 셋(2f+1)이 모이면 타임아웃 인증서(TC)가 됩니다. R4는 이 예에서 보내지 않는다고 둡니다(가정).",
+    note: "R3가 f+1개를 보고 Timeout을 퍼뜨려 세 개(2f+1)를 모으면 시간 초과 인증서(TC)가 생긴다. R4는 이 예에서 보내지 않는다고 가정했다.",
     states: [1, 1, 2, 0],
     tc: true,
   },
   {
     label: "TC로 다음 view",
     summary: "새 주 노드가 후보 선택",
-    note: "TC가 다음 view를 여는 표가 됩니다. 새 주 노드는 TC 안의 가장 높은 PrepareQC와 f+1개 보고서에 반복해 나타난 가장 높은 제안을 비교하고, 논문의 우선순위 규칙으로 안전한 후보를 고릅니다.",
+    note: "TC를 근거로 다음 뷰를 연다. 새 주 노드는 TC의 가장 높은 PrepareQC와 f+1개 보고서에 반복해서 나타난 제안 중 가장 높은 것을 비교한다. 논문의 우선순위에 따라 안전한 후보를 고른다.",
     states: [1, 1, 2, 0],
     tc: true,
   },
@@ -59,11 +59,11 @@ const STATE_CLASS: readonly string[] = [
 export default function TimeoutRelayViz() {
   return (
     <AutobahnSceneShell
-      eyebrow="view 교체 · n=4, f=1"
-      title="Timeout이 2개면 퍼지기 시작하고 3개면 다음 view를 엽니다"
-      description="칸 하나가 복제본 하나입니다. 막대의 두 기준선은 f+1=2(정상 불만이 적어도 하나)와 2f+1=3(타임아웃 인증서 TC)입니다."
+      eyebrow="뷰 변경 · n=4, f=1"
+      title="Timeout이 2개면 다른 복제본도 전파하고 3개면 다음 뷰를 연다"
+      description="칸 하나는 복제본 한 곳을 가리킨다. 막대의 f+1=2는 정상 복제본의 보고가 적어도 하나 있는 기준이고 2f+1=3은 시간 초과 인증서(TC)를 만드는 기준이다."
       ariaLabel="Timeout 메시지가 f+1개, 2f+1개를 넘어 TC와 다음 view가 되는 네 장면"
-      playLabel="view 교체 과정 재생"
+      playLabel="뷰 변경 과정 재생"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

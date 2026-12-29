@@ -3,44 +3,44 @@ import ResponsiveVizTable from "@/components/viz/ResponsiveVizTable";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
-const TRACE_LABELS = ["배치 적재", "PoA 인증", "blip 동안 축적", "cut 결정", "빠진 suffix 동기화", "한 줄로 실행"] as const;
+const TRACE_LABELS = ["거래 묶음 전파", "PoA 인증", "통신 중단 중 축적", "끝점 목록 확정", "빠진 구간 수신", "한 줄로 실행"] as const;
 
 const TRACE_STATES = [
   {
-    title: "A 차선의 새 칸 A2에 Alice→Bob 거래 묶음이 실립니다.",
-    now: "A 복제본은 거래 묶음, 차선 위치 2, 이전 칸 A1의 참조를 한 제안에 담아 모든 복제본에 보냅니다.",
-    evidence: "A2가 A1 뒤에 놓여야 한다는 부모 관계와 실제 payload가 전달되기 시작했습니다.",
-    pending: "제안만 보냈을 뿐입니다. 다른 노드가 데이터를 받았다는 증거도, 전체 순서도 아직 없습니다.",
+    title: "Alice가 Bob에게 보내는 거래를 묶어 A 차선의 새 칸 A2에 싣는다.",
+    now: "복제본 A는 거래 묶음과 차선 위치 2, 앞 칸 A1의 참조를 한 제안에 담아 모든 복제본에 보낸다.",
+    evidence: "A2가 A1 다음에 온다는 정보가 거래 원문과 함께 전달되기 시작했다.",
+    pending: "아직 제안만 보냈다. 다른 노드가 데이터를 받았다는 증거도 없고 전체 순서도 정해지지 않았다.",
   },
   {
-    title: "같은 A2를 받은 f+1개 노드의 표가 모여 PoA가 됩니다.",
-    now: "n=4, f=1 예에서는 같은 digest에 대한 서로 다른 두 표가 모이면 A2가 인증된 car가 됩니다.",
-    evidence: "투표자 중 적어도 한 정상 노드가 A2와 그 앞의 차선 이력을 가지고 있습니다.",
-    pending: "PoA는 데이터 회수 가능성의 증거입니다. A2의 전역 순서나 Byzantine 차선의 유일한 fork를 정하지는 않습니다.",
+    title: "같은 A2에 서로 다른 노드 f+1곳이 표를 보내면 PoA가 생긴다.",
+    now: "n=4, f=1이면 같은 요약값에 서로 다른 두 노드가 투표할 때 자동차 A2가 인증을 받는다.",
+    evidence: "투표한 노드 중 적어도 한 곳은 정상이며 A2와 그 앞의 차선 기록을 갖고 있다.",
+    pending: "PoA는 데이터를 다시 받을 곳이 있다는 증거다. A2의 전체 순서나 비잔틴 장애로 갈라진 차선에서 어느 쪽을 선택할지는 아직 알 수 없다.",
   },
   {
-    title: "합의가 잠시 멈춰도 네 차선은 가능한 속도로 계속 전진합니다.",
-    now: "A·B·C는 2번 칸까지, D는 3번 칸까지 인증됩니다. 합의 leader의 정지와 데이터 전파를 묶지 않았기 때문입니다.",
-    evidence: "blip 동안 처리해야 할 데이터가 각 차선의 인증된 이력으로 이미 쌓였습니다.",
-    pending: "차선마다 따로 놓인 기록일 뿐입니다. 어느 끝점까지 한 번에 커밋할지는 정하지 않았습니다.",
+    title: "합의가 잠시 멈춰도 네 차선은 저마다 가능한 속도로 계속 자란다.",
+    now: "A·B·C는 2번 칸까지, D는 3번 칸까지 인증받았다. 주 노드가 합의를 멈춰도 데이터 전파는 별개로 이어진다.",
+    evidence: "잠깐 통신이 불안한 동안에도 각 차선에 인증을 마친 거래가 쌓였다.",
+    pending: "차선별로 기록이 쌓인 상태다. 각 차선의 어느 끝점까지 한 번에 확정할지는 정하지 않았다.",
   },
   {
-    title: "Leader는 모든 데이터를 다시 싣지 않고 네 차선의 끝점 [2,2,2,3]만 제안합니다.",
-    now: "합의는 A2·B2·C2·D3의 digest와 인증 근거를 담은 짧은 cut 하나를 결정합니다.",
-    evidence: "이전 cut 뒤의 backlog 전체를 어떤 끝점까지 포함할지가 한 번에 고정됩니다.",
-    pending: "느린 노드는 cut이 가리키는 payload 일부를 아직 갖고 있지 않을 수 있습니다.",
+    title: "주 노드는 거래를 다시 싣지 않고 네 차선의 끝점 [2,2,2,3]만 제안한다.",
+    now: "A2·B2·C2·D3의 요약값과 인증 근거를 담은 짧은 목록(cut) 하나에 합의한다.",
+    evidence: "이전 목록 뒤에 쌓인 거래를 어디까지 포함할지 한 번에 정했다.",
+    pending: "느린 노드에는 목록이 가리키는 거래 원문 중 일부가 없을 수 있다.",
   },
   {
-    title: "각 노드는 자신에게 빠진 차선의 뒷부분만 병렬로 가져옵니다.",
-    now: "이전 cut [1,1,1,1]과 비교해 A2·B2·C2·D2·D3을 찾고, digest와 부모 연결을 확인합니다.",
-    evidence: "결정된 cut을 실제 거래 묶음과 연결할 수 있는 완전한 suffix가 로컬에 생깁니다.",
-    pending: "payload를 모았어도 모든 노드가 같은 거래 순서로 실행한다는 규칙이 한 단계 남았습니다.",
+    title: "각 노드는 갖고 있지 않은 차선의 뒷부분만 병렬로 받는다.",
+    now: "이전 목록 [1,1,1,1]과 비교해 A2·B2·C2·D2·D3을 찾고 요약값과 부모 연결을 확인한다.",
+    evidence: "이제 각 노드에 확정한 목록과 실제 거래 묶음을 연결하는 뒷부분이 모두 있다.",
+    pending: "거래 원문을 모은 뒤 모든 노드가 같은 순서로 실행할 수 있게 정렬해야 한다.",
   },
   {
-    title: "모든 노드가 같은 zipper 규칙으로 새 suffix를 한 줄의 실행 순서로 만듭니다.",
-    now: "차선과 위치에 대한 결정적 규칙을 적용하고, 이미 실행한 watermark 이하의 칸은 다시 내보내지 않습니다.",
-    evidence: "A2의 Alice→Bob 거래가 다른 차선 거래와 같은 전역 위치에 놓이고 중복 없이 실행으로 넘어갑니다.",
-    pending: "합의 성공은 애플리케이션 실행 성공과 다릅니다. 상태 변경 영수증까지 확인해야 요청이 끝납니다.",
+    title: "모든 노드가 같은 규칙(zipper)으로 새로 받은 뒷부분을 한 줄로 엮어 실행 순서를 정한다.",
+    now: "차선과 위치에 따른 규칙을 똑같이 적용한다. 각 차선에서 마지막으로 실행한 위치(watermark)까지는 다시 출력하지 않는다.",
+    evidence: "모든 노드에서 A2의 Alice→Bob 거래가 전체 거래 중 같은 자리를 차지한다. 실행 단계에는 딱 한 번만 넘어간다.",
+    pending: "합의에 성공한 뒤에도 애플리케이션에서 실행한 결과를 확인해야 한다. 상태 변경 영수증까지 받아야 요청 처리가 끝난다.",
   },
 ] as const;
 
@@ -102,9 +102,9 @@ export function AutobahnLaneCutViz() {
   return (
     <VizFrame
       eyebrow="한 거래 묶음 추적 · n=4, f=1"
-      title="A2에 실린 거래가 네 차선의 전역 순서가 되기까지"
-      description="데이터 전파와 합의를 분리하면 blip 동안 쌓인 backlog를 왜 cut 하나로 따라잡을 수 있는지 봅니다."
-      note="화살표는 각 차선 안의 부모 참조를 뜻합니다. 차선끼리 직접 참조하는 DAG가 아닙니다."
+      title="A2에 실린 거래의 순서를 정하기까지"
+      description="합의가 멈춰도 각 차선에서 데이터를 계속 보내면 쌓인 거래를 끝점 목록 하나로 가리킬 수 있다."
+      note="화살표는 각 차선 안의 부모 참조를 가리킨다. 이 구조는 차선끼리 직접 참조하는 DAG와 다르다."
       documentFlow
       canvasClassName="p-2.5 sm:p-5"
     >
@@ -113,7 +113,7 @@ export function AutobahnLaneCutViz() {
         data-viz-live-only
         tabIndex={0}
         role="group"
-        aria-label="Autobahn에서 A2 거래 묶음이 전역 순서가 되는 여섯 단계"
+        aria-label="Autobahn에서 A2 거래 묶음의 전체 순서를 정하는 여섯 단계"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
@@ -129,8 +129,8 @@ export function AutobahnLaneCutViz() {
 
               <div className={`mt-4 border p-3 transition-colors duration-200 ${scenes.active >= 3 ? "border-primary bg-primary/5" : "border-border bg-muted/20"}`}>
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[10px] font-semibold text-muted-foreground">합의가 정하는 cut</p>
-                  <p className="text-[10px] font-bold text-primary">이전 cut [1,1,1,1]</p>
+                  <p className="text-[10px] font-semibold text-muted-foreground">합의로 정한 끝점 목록</p>
+                  <p className="text-[10px] font-bold text-primary">이전 목록 [1,1,1,1]</p>
                 </div>
                 <div className="mt-2 grid grid-cols-4 gap-1">
                   {[2, 2, 2, 3].map((position, index) => (
@@ -162,18 +162,18 @@ export function AutobahnLaneCutViz() {
 
 export function AutobahnCommitViz() {
   const rows = [
-    ["car PoA", "f+1", "데이터 보유 정상 노드를 적어도 한 명 남김", "전역 순서·fork 부재"],
-    ["PrepareQC", "2f+1 Prep-Vote", "같은 view에서 한 cut만 준비됨", "아직 slow-path commit 아님"],
-    ["slow CommitQC", "2f+1 Confirm-Ack", "다음 view가 복구할 durable 증거", "payload 실행 완료"],
-    ["fast CommitQC", "n Prep-Vote", "gracious interval에서 Confirm 생략", "일부 표만 받은 상태"],
-    ["Timeout Certificate", "2f+1 Timeout", "다음 view를 여는 ticket", "임의의 새 cut 선택"],
+    ["car PoA", "f+1", "정상 보유자 최소 한 명", "전체 순서·분기 없음"],
+    ["PrepareQC", "2f+1 Prep-Vote", "한 뷰에서 한 목록만 준비", "느린 경로의 확정 전"],
+    ["slow CommitQC", "2f+1 Confirm-Ack", "다음 view가 복구할 durable 증거", "거래 원문 실행 완료"],
+    ["fast CommitQC", "n Prep-Vote", "통신이 좋은 구간에서 Confirm 생략", "일부 표만 받은 상태"],
+    ["Timeout Certificate", "2f+1 Timeout", "다음 view를 여는 ticket", "임의로 새 목록 선택"],
   ] as const;
 
   return (
     <VizFrame
       eyebrow="증거의 이름이 다른 이유"
-      title="각 인증서는 다음 단계에 필요한 한 가지 사실만 증명합니다"
-      description="PoA, PrepareQC, CommitQC와 TC를 하나의 ready 값으로 뭉치면 복구 때 무엇이 확정됐는지 잃습니다."
+      title="각 인증서는 다음 단계에 필요한 사실을 하나씩 증명한다"
+      description="PoA, PrepareQC, CommitQC와 TC를 모두 ready 하나로 기록하면 복구할 때 무엇까지 확정했는지 알 수 없다."
       documentFlow
       canvasClassName="p-0"
     >

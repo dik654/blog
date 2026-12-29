@@ -16,23 +16,23 @@ const QUORUM = 3;
 const SCENES = [
   {
     label: "직전 라운드의 인증서",
-    summary: "round 7 · 인증서 4개 (가정)",
-    note: "round 7에서 A·B·C·D의 헤더가 각각 인증서가 됐다고 가정합니다. 인증서 하나가 DAG의 꼭짓점(vertex) 하나입니다. 아직 round 8의 H8은 아무것도 가리키지 않습니다.",
+    summary: "7라운드 · 인증서 4개 (가정)",
+    note: "7라운드에 A·B·C·D의 헤더가 각각 인증됐다고 하자. DAG에서 인증서 하나가 꼭짓점(vertex) 하나다. 8라운드의 H8은 아직 아무것도 가리키지 않는다.",
   },
   {
-    label: "H8이 부모를 적습니다",
-    summary: "부모 power 3 ≥ q=3",
-    note: "A는 round 7 인증서 가운데 A·B·C 세 개를 H8의 parents로 적었다고 가정합니다. n=4, f=1이면 정족수 q=2f+1=3이므로 부모 세 개가 직전 라운드 정족수 power를 이룹니다. 화살표는 H8이 가리키는 부모입니다.",
+    label: "H8에 부모를 기록한다",
+    summary: "부모 투표권 3 ≥ q=3",
+    note: "A가 7라운드 인증서 가운데 A·B·C의 세 개를 H8의 부모로 적었다고 가정한다. n=4, f=1이면 정족수 q=2f+1=3이다. 세 부모의 투표권이 직전 라운드의 정족수를 채운다. 화살표는 H8이 가리키는 부모를 표시한다.",
   },
   {
-    label: "부모가 없으면 멈추고 가져옵니다",
-    summary: "B: Cert(C, r7) 없음 (가정) → fetch",
-    note: "B의 local store에 C의 round 7 인증서가 없다고 가정합니다. B는 투표를 추측하지 않고 H8 처리를 멈춘 뒤 다른 primaries에서 그 인증서를 가져와 같은 H8을 다시 처리합니다.",
+    label: "부모가 없으면 멈추고 가져온다",
+    summary: "B에 Cert(C, r7) 누락 (가정) → 요청",
+    note: "B의 로컬 저장소에 C가 만든 7라운드의 인증서가 없다고 하자. B는 투표를 보류하고 H8 처리를 멈춘다. 다른 대표에게서 빠진 인증서를 받은 뒤 같은 H8을 다시 처리한다.",
   },
   {
-    label: "Cert(H8)이 round 8의 vertex가 됩니다",
-    summary: "A·B·C의 vote 3개 → Cert(H8)",
-    note: "A·B·C의 서로 다른 유효 vote가 같은 H8에 모이면 Cert(H8)이 됩니다. 이 인증서는 H8의 parents를 그대로 담으므로, Cert(H8)에서 화살표를 따라가면 round 7의 세 인증서에 닿습니다. D의 round 7 인증서는 이 H8의 부모가 아닙니다.",
+    label: "Cert(H8)이 8라운드의 꼭짓점이 된다",
+    summary: "A·B·C의 표 3개 → Cert(H8)",
+    note: "같은 H8에 A·B·C의 유효한 표가 하나씩 모이면 Cert(H8)이 생긴다. 인증서에는 H8의 부모가 그대로 담긴다. Cert(H8)에서 화살표를 따라가면 7라운드의 인증서 세 개에 닿는다. D의 7라운드 인증서는 이 H8의 부모에 들지 않는다.",
   },
 ] as const;
 
@@ -149,16 +149,16 @@ export default function ParentQuorumDagViz() {
     <VizFrame
       documentFlow
       eyebrow="부모와 정족수 · n=4, f=1"
-      title="H8은 직전 라운드 인증서를 세 개 이상 가리켜야 DAG에 붙습니다"
-      description="왼쪽 열이 round 7, 오른쪽 열이 round 8입니다. 상자 하나가 인증서(DAG의 꼭짓점)이고, 화살표는 헤더가 parents로 적은 직전 라운드 인증서를 가리킵니다. 어느 세 인증서를 부모로 적었는지는 그림을 위한 가정입니다."
-      note="근거: 본문의 n=4, f=1, q=2f+1=3과 Synchronizer의 누락 부모 처리. 부모 선택과 B의 누락은 (가정)입니다."
+      title="H8이 DAG에 들어가려면 직전 라운드의 인증서를 세 개 이상 가리켜야 한다"
+      description="왼쪽 열은 7라운드, 오른쪽 열은 8라운드다. 상자 하나는 DAG의 꼭짓점인 인증서 하나를 나타낸다. 화살표는 헤더가 부모로 적은 직전 라운드의 인증서를 가리킨다. 어떤 세 인증서를 부모로 삼을지는 예를 위해 가정했다."
+      note="본문의 n=4, f=1, q=2f+1=3과 Synchronizer에서 빠진 부모를 처리하는 규칙을 따랐다. 부모 선택과 B에 자료가 빠진 경우는 가정이다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="H8의 부모 인증서 정족수 확인과 Cert(H8)이 DAG vertex가 되는 네 단계"
+        aria-label="H8이 부모 인증서로 정족수를 채우는지 확인하고 Cert(H8)이 DAG의 꼭짓점이 되는 네 단계"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

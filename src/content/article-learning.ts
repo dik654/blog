@@ -133443,51 +133443,51 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/bft-comparison": {
     entryLevel: false,
     entryNote:
-      "앞선 PBFT·HotStuff 글의 prepared certificate, QC·lock·pacemaker를 같은 요청과 장애에 다시 적용합니다. Autobahn의 lane·cut은 이 글에서 처음 설명합니다.",
+      "앞에서 다룬 PBFT의 준비 인증서와 HotStuff의 QC, 잠금과 페이스메이커를 같은 요청과 장애에 적용한다. Autobahn의 차선과 끝점 목록도 같은 조건에서 살펴본다.",
     coreIdea:
-      "PBFT·HotStuff·Autobahn은 같은 요청과 주 노드 장애에서도 data가 들어오는 위치, commit evidence, 새 주 노드에게 넘기는 상태가 다르므로 인증·커밋·실행의 경계를 맞춘 뒤 비교해야 합니다.",
+      "PBFT와 HotStuff, Autobahn이 같은 요청을 받고 같은 주 노드 장애를 겪어도 데이터가 들어오는 위치와 확정 증거, 새 주 노드에 넘기는 상태는 다르다. 따라서 인증과 확정, 실행 중 어디까지 마쳤는지 확인한 뒤 비교한다.",
     assumedKnowledge: [
       {
         id: "pbft-prepared-commit-local-lifecycle",
-        role: "PBFT의 PRE-PREPARE·PREPARE·COMMIT을 알고 시작합니다.",
+        role: "PBFT의 PRE-PREPARE와 PREPARE, COMMIT을 되짚는다.",
       },
       {
         id: "pbft-stable-checkpoint-watermark",
-        role: "PBFT의 checkpoint와 view change 복구 범위를 알고 시작합니다.",
+        role: "PBFT가 체크포인트와 뷰 변경에서 복구하는 범위를 되짚는다.",
       },
       {
         id: "hotstuff-three-chain-commit",
-        role: "HotStuff의 QC·lock·three-chain commit을 알고 시작합니다.",
+        role: "HotStuff의 QC와 잠금, 세 단계 사슬을 거친 확정을 살핀다.",
       },
       {
         id: "hotstuff-pacemaker-core-separation",
-        role: "HotStuff의 pacemaker와 안전 상태를 구분합니다.",
+        role: "HotStuff의 페이스메이커와 안전성을 지키는 상태를 구분한다.",
       },
       {
         id: "consensus-safety-liveness",
-        role: "충돌 금지와 장애 뒤 진행을 따로 판정합니다.",
+        role: "충돌하는 결정을 막는지와 장애 뒤 다시 진행하는지를 따로 판단한다.",
       },
       {
         id: "bft-honest-quorum-intersection",
-        role: "n=3f+1, q=2f+1의 정상 복제본 교집합을 재사용합니다.",
+        role: "n=3f+1, q=2f+1일 때 두 정족수에 공통으로 참여하는 정상 복제본이 있는지 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "pbft-prepared-view-change",
-        role: "PBFT normal phases와 prepared evidence handoff를 연결합니다.",
+        role: "PBFT의 일반 단계에서 만든 준비 증거를 다음 주 노드가 어떻게 이어받는지 살핀다.",
       },
       {
         id: "hotstuff-chained-qc-pacemaker",
-        role: "Chained QC safety와 pacemaker progress를 분리합니다.",
+        role: "연결된 QC가 지키는 안전성과 페이스메이커가 돕는 진행성을 구분한다.",
       },
       {
         id: "autobahn-lane-cut-recovery",
-        role: "Parallel lane data와 cut ordering·blip recovery를 설명합니다.",
+        role: "각 차선에서 데이터를 병렬로 전파하고 끝점 목록으로 순서를 정해 통신 장애 뒤 회복하는 과정을 설명한다.",
       },
       {
         id: "bft-comparison-envelope",
-        role: "동일 failure/workload 조건의 채택 비교표를 소유합니다.",
+        role: "장애와 부하가 같을 때 어떤 방식을 채택할지 표로 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -133495,46 +133495,46 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pbft-prepared-view-change",
         sectionId: "pbft",
         intuition:
-          "반장을 바꿔도 이전 반에서 충분히 확인된 순서 영수증을 새 반장에게 넘깁니다.",
+          "반장이 바뀌어도 앞에서 충분히 확인한 순서를 영수증으로 남겨 새 반장에게 넘긴다.",
         workedExample:
-          "n=4,f=1에서 pre-prepare와 prepare evidence 뒤 세 commit을 모으고, view change에는 stable checkpoint와 prepared certificate를 넣습니다.",
+          "n=4, f=1이면 PRE-PREPARE와 PREPARE의 근거를 확인한 뒤 COMMIT 세 개를 모은다. 뷰를 바꿀 때는 안정된 체크포인트와 준비 인증서를 보낸다.",
         boundary:
-          "Timeout만으로 prepared evidence를 지우지 않으며 PBFT 성능 차수는 실제 authenticator·payload bytes를 대신하지 않습니다.",
+          "제한 시간이 지났다고 준비 증거를 지우지 않는다. PBFT의 성능을 나타내는 차수만으로 인증자 수와 원문 바이트를 알 수는 없다.",
       },
       {
         id: "hotstuff-chained-qc-pacemaker",
         sectionId: "hotstuff",
         intuition:
-          "다음 block의 QC가 앞 block을 안전하게 이어받는 영수증 사슬을 만듭니다.",
+          "다음 블록에 실린 QC가 앞 블록을 안전하게 이어받는 영수증이 되어 사슬이 생긴다.",
         workedExample:
-          "Leader가 parent QC 위 block을 제안하고 후속 certified descendants가 commit chain을 완성하며 새 leader는 highest QC를 이어받습니다.",
+          "리더가 부모 QC를 담은 블록을 제안한다. 뒤에서 인증을 받은 블록들이 이어져 확정에 필요한 사슬을 완성한다. 새 리더는 가장 높은 유효 QC를 이어받는다.",
         boundary:
-          "Pacemaker는 liveness를 조정할 뿐 lock safety를 대신하지 않고 linear authenticator가 total traffic O(n)을 뜻하지 않습니다.",
+          "페이스메이커는 진행을 조정하며 안전성을 지키려면 잠금 규칙이 필요하다. 인증자 수가 선형으로 늘어도 전체 통신량이 O(n)인 것은 아니다.",
       },
       {
         id: "autobahn-lane-cut-recovery",
         sectionId: "autobahn",
         intuition:
-          "여러 차선에 화물을 미리 쌓고 합의는 각 차선의 어느 지점까지 통과시킬지 정합니다.",
+          "여러 차선에 화물을 미리 쌓아 두고 각 차선의 어디까지 통과시킬지 합의한다.",
         workedExample:
-          "n=4,f=1에서 A7의 f+1표가 PoA가 되고 cut [A7,B5,C8,D6]이 PrepareQC·CommitQC를 거쳐 동기화·실행됩니다.",
+          "n=4, f=1에서 A7이 f+1표를 받으면 PoA가 생긴다. 목록 [A7,B5,C8,D6]이 PrepareQC와 CommitQC를 얻으면 원문을 동기화한 뒤 실행한다.",
         boundary:
-          "PoA는 data 가용성, CommitQC는 cut 합의의 증거입니다. 둘 다 application validity·모든 executor의 즉시 fetch를 보장하지 않습니다.",
+          "PoA는 데이터 가용성을, CommitQC는 끝점 목록에 합의했음을 보여 준다. 어느 쪽도 앱에서의 유효성이나 모든 실행기의 즉시 수신을 보장하지 않는다.",
       },
       {
         id: "bft-comparison-envelope",
         sectionId: "comparison",
-        intuition: "같은 장애 코스와 같은 화물을 달린 결과만 비교합니다.",
+        intuition: "같은 화물과 같은 장애 조건을 적용한 결과만 비교한다.",
         workedExample:
-          "같은 n=4,f=1, 1KiB payload·arrival trace와 blip에서 conflict=0 뒤 latency·recovery·bytes·CPU를 비교합니다.",
+          "n=4, f=1과 1KiB 원문, 같은 도착 기록과 통신 장애를 적용한다. 충돌이 0건인지 확인한 뒤 지연과 회복 시간, 바이트와 CPU를 비교한다.",
         boundary:
-          "서로 다른 논문의 TPS를 hardware·batch·client 위치를 맞추지 않고 배수로 나누지 않습니다.",
+          "장비와 거래 묶음, 클라이언트 위치가 다른 논문의 초당 처리량(TPS)을 배수로 비교하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 선수",
-        relation: "PBFT·HotStuff와 quorum 정본을 재사용합니다.",
+        relation: "PBFT와 HotStuff의 기본 절차와 정족수를 적용한다.",
         concepts: [
           "pbft-prepared-commit-local-lifecycle",
           "pbft-stable-checkpoint-watermark",
@@ -133546,22 +133546,22 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 PBFT",
-        relation: "Prepared evidence와 view change를 연결합니다.",
+        relation: "준비 증거를 뷰 변경 때 어떻게 넘기는지 살핀다.",
         concepts: ["pbft-prepared-view-change"],
       },
       {
         label: "02 HotStuff",
-        relation: "QC chain과 pacemaker를 분리합니다.",
+        relation: "QC 사슬과 페이스메이커가 맡은 일을 구분한다.",
         concepts: ["hotstuff-chained-qc-pacemaker"],
       },
       {
         label: "03 Autobahn",
-        relation: "Lane data와 cut recovery를 구성합니다.",
+        relation: "차선에서 데이터를 퍼뜨리고 끝점 목록으로 복구한다.",
         concepts: ["autobahn-lane-cut-recovery"],
       },
       {
         label: "04 Compare",
-        relation: "같은 fault/workload envelope로 채택합니다.",
+        relation: "장애와 부하 조건을 통일해 채택 여부를 판단한다.",
         concepts: ["bft-comparison-envelope"],
       },
     ],
@@ -133569,13 +133569,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=4,f=1,q=3인 두 commit quorum의 최소 교집합과 honest 최소 수를 계산하세요.",
+          "n=4, f=1, q=3일 때 두 확정 정족수에서 공통 복제본과 공통 정상 복제본은 적어도 몇 대일까?",
         answerChecklist: [
-          "2q-n=2",
-          "f+1",
-          "at most one Byzantine",
-          "at least one honest",
-          "lock rule needed",
+          "2q−n=2다.",
+          "이 값은 f+1이다.",
+          "비잔틴 복제본은 최대 하나다.",
+          "정상 복제본이 적어도 하나 남는다.",
+          "잠금 규칙도 필요하다.",
         ],
         requiredConcepts: ["bft-honest-quorum-intersection"],
         sectionId: "comparison",
@@ -133583,13 +133583,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PBFT request가 prepared와 locally committed가 되는 message evidence를 순서대로 설명하세요.",
+          "PBFT에서 한 요청을 준비한 뒤 한 복제본에서 확정할 때까지 어떤 메시지 근거가 차례로 필요할까?",
         answerChecklist: [
-          "PRE-PREPARE",
-          "PREPARE",
-          "prepared certificate",
-          "COMMIT",
-          "2f+1 commits",
+          "주 노드가 PRE-PREPARE를 보낸다.",
+          "보조 노드가 PREPARE를 보낸다.",
+          "일치하는 준비 인증서를 만든다.",
+          "COMMIT을 보낸다.",
+          "2f+1개의 확정 표를 확인한다.",
         ],
         requiredConcepts: ["pbft-prepared-view-change"],
         sectionId: "pbft",
@@ -133597,13 +133597,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PBFT primary timeout 뒤 새 view가 반드시 넘겨받아야 할 safety evidence를 적으세요.",
+          "PBFT의 주 노드가 응답하지 않아 제한 시간이 지나면 다음 뷰에서 어떤 안전성 근거를 반드시 이어받아야 할까?",
         answerChecklist: [
-          "stable checkpoint",
-          "prepared certificate",
-          "VIEW-CHANGE",
-          "NEW-VIEW",
-          "no timeout unlock",
+          "안정된 체크포인트를 보존한다.",
+          "그 뒤의 준비 인증서를 보존한다.",
+          "VIEW-CHANGE에 담는다.",
+          "NEW-VIEW로 근거를 확인한다.",
+          "제한 시간이 지났다고 잠금을 풀 수 없다.",
         ],
         requiredConcepts: ["pbft-prepared-view-change"],
         sectionId: "pbft",
@@ -133611,13 +133611,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "HotStuff의 parent QC·chained commit·pacemaker가 각각 맡는 역할을 구분하세요.",
+          "HotStuff의 부모 QC와 사슬을 이용한 확정, 페이스메이커는 각각 무슨 역할을 할까?",
         answerChecklist: [
-          "justify proposal",
-          "lock/commit chain",
-          "multiple descendants",
-          "view timeout",
-          "highest QC handoff",
+          "부모 QC로 제안을 뒷받침한다.",
+          "잠금과 확정에 필요한 사슬을 확인한다.",
+          "여러 후속 블록이 연결되어야 한다.",
+          "제한 시간이 지나면 뷰를 바꾼다.",
+          "가장 높은 유효 QC를 넘긴다.",
         ],
         requiredConcepts: ["hotstuff-chained-qc-pacemaker"],
         sectionId: "hotstuff",
@@ -133625,14 +133625,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Autobahn의 lane과 cut이 data dissemination과 order에서 각각 무엇을 정하는지 설명하세요.",
+          "Autobahn의 차선과 끝점 목록은 데이터 전파와 순서 결정에서 각각 무엇을 정할까?",
         answerChecklist: [
-          "replica lane",
-          "certified tip",
-          "parallel data",
-          "cut",
-          "causal prefix",
-          "deterministic order",
+          "각 복제본에 차선이 있다.",
+          "인증된 끝점을 찾는다.",
+          "데이터를 병렬로 전파한다.",
+          "끝점 목록에 합의한다.",
+          "끝점에서 이어지는 앞선 기록을 확인한다.",
+          "거래를 같은 순서로 정렬한다.",
         ],
         requiredConcepts: ["autobahn-lane-cut-recovery"],
         sectionId: "autobahn",
@@ -133640,13 +133640,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Safety와 liveness를 blip 전·중·후 trace에서 따로 판정하세요.",
+          "통신 장애 전과 장애 중, 회복 뒤의 기록에서 안전성과 진행성을 어떻게 나눠 판단할까?",
         answerChecklist: [
-          "conflicting commit zero",
-          "halt allowed",
-          "GST/good interval",
-          "honest leader",
-          "recovery time",
+          "충돌하는 확정은 없어야 한다.",
+          "통신이 끊기면 멈출 수 있다.",
+          "GST 뒤 통신 상태가 좋은 구간을 확인한다.",
+          "주 노드가 정상인지 확인한다.",
+          "회복에 걸린 시간을 잰다.",
         ],
         requiredConcepts: [
           "consensus-safety-liveness",
@@ -133657,13 +133657,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "q=2로 낮춘 n=4 quorum 반례를 만들고 signature만으로 막을 수 없는 이유를 설명하세요.",
+          "n=4에서 q=2로 줄이면 어떤 두 정족수가 겹치지 않을까? 유효한 서명만으로 왜 충돌을 막을 수 없을까?",
         answerChecklist: [
-          "{A,B}/{C,D}",
-          "disjoint",
-          "valid signatures",
-          "equivocation possible",
-          "quorum and lock required",
+          "{A,B}와 {C,D}를 고른다.",
+          "두 집합은 겹치지 않는다.",
+          "서명 자체는 유효할 수 있다.",
+          "같은 자리에 서로 다른 제안이 생길 수 있다.",
+          "정족수와 잠금 규칙이 필요하다.",
         ],
         requiredConcepts: ["bft-honest-quorum-intersection"],
         sectionId: "comparison",
@@ -133671,14 +133671,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "HotStuff의 linear authenticator claim을 payload·timeout certificate·crypto verification 비용과 분리해 측정표를 만드세요.",
+          "HotStuff의 인증자 수가 선형이라는 주장을 원문 전파와 시간 초과 인증서, 서명 검증 비용과 구분해 어떤 표로 측정할까?",
         answerChecklist: [
-          "fixed n/payload/batch",
-          "authenticator count",
-          "payload bytes",
-          "signature CPU",
-          "normal/view change",
-          "not total O(n) claim",
+          "복제본 수 n과 원문 크기, 묶음 단위를 고정한다.",
+          "인증자 수를 센다.",
+          "원문 바이트 수를 기록한다.",
+          "서명을 검증하는 CPU 비용을 잰다.",
+          "정상 경로와 뷰 변경을 나눠 잰다.",
+          "전체 비용이 언제나 O(n)이라는 주장은 성립하지 않는다.",
         ],
         requiredConcepts: [
           "hotstuff-chained-qc-pacemaker",
@@ -133689,14 +133689,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정상 100ms·recovery 8s와 정상 140ms·recovery .8s 후보를 blip 빈도·SLO에 따라 선택하세요.",
+          "평소 100ms에 회복 8초인 후보와 평소 140ms에 회복 0.8초인 후보 중 장애 빈도와 지연 목표(SLO)에 따라 어느 쪽을 고를까?",
         answerChecklist: [
-          "good interval latency",
-          "blip frequency",
-          "backlog",
-          "recovery p99",
-          "safety hard gate",
-          "SLO-dependent choice",
+          "통신이 좋을 때 지연을 잰다.",
+          "장애 빈도를 기록한다.",
+          "밀린 작업량을 확인한다.",
+          "회복 시간의 p99를 비교한다.",
+          "안전성을 통과해야 한다.",
+          "서비스 목표에 따라 선택이 달라진다.",
         ],
         requiredConcepts: [
           "autobahn-lane-cut-recovery",
@@ -133707,15 +133707,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Equivocation·omission·partition·stale QC·restart를 포함한 PBFT/HotStuff/Autobahn paired release gate를 작성하세요.",
+          "같은 위치에 다른 제안이 오거나 메시지가 빠졌을 때, 통신 단절과 오래된 QC, 재시작이 있을 때 PBFT와 HotStuff, Autobahn을 같은 조건에서 어떻게 시험할까?",
         answerChecklist: [
-          "same membership/workload",
-          "same fault schedule",
-          "conflict zero",
-          "state parity",
-          "latency/throughput/bytes/CPU",
-          "recovery",
-          "rollback",
+          "참여자와 작업 부하를 같게 둔다.",
+          "장애 일정도 맞춘다.",
+          "충돌하는 결정이 없어야 한다.",
+          "상태가 같아야 한다.",
+          "지연과 처리량, 바이트와 CPU를 비교한다.",
+          "회복을 확인한다.",
+          "실패하면 되돌릴 절차를 둔다.",
         ],
         requiredConcepts: ["bft-comparison-envelope"],
         sectionId: "comparison",
@@ -133725,31 +133725,31 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Practical Byzantine Fault Tolerance",
         href: "https://pmg.csail.mit.edu/papers/osdi99.pdf",
-        problem: "Byzantine SMR의 practical protocol과 implementation",
-        contribution: "Normal phase·checkpoint·view change와 NFS evaluation",
-        assumptions: "논문의 fixed membership·authentication·workload",
-        evidenceScope: "PBFT protocol과 당시 구현 평가",
-        notClaim: "현대 WAN·weighted BFT의 고정 성능이 아님",
+        problem: "비잔틴 장애를 허용하는 상태 머신 복제의 실용적인 프로토콜과 구현을 다룬다.",
+        contribution: "정상 단계와 체크포인트, 뷰 변경과 NFS 평가를 제시한다.",
+        assumptions: "논문의 고정된 참여자 집합과 인증 방식, 작업 부하를 가정한다.",
+        evidenceScope: "PBFT 프로토콜과 당시 구현 평가에 한정한다.",
+        notClaim: "현재 광역 통신망이나 가중치가 있는 BFT의 고정 성능이 아니다.",
         sectionId: "paper-pbft-comparison",
       },
       {
         title: "HotStuff: BFT Consensus with Linearity and Responsiveness",
         href: "https://arxiv.org/abs/1803.05069v6",
-        problem: "Leader replacement가 단순한 partially synchronous BFT",
+        problem: "부분 동기 환경에서 리더를 간단하게 교체할 수 있는 BFT를 다룬다.",
         contribution: "Chained QC·linear authenticator·pacemaker separation",
-        assumptions: "Authenticated fixed membership과 논문 crypto",
-        evidenceScope: "HotStuff proof와 evaluation",
-        notClaim: "모든 variant의 chain length·total bytes가 동일하지 않음",
+        assumptions: "인증된 고정 참여자 집합과 논문의 암호 기법을 가정한다.",
+        evidenceScope: "HotStuff의 증명과 평가를 다룬다.",
+        notClaim: "모든 변형에서 사슬 길이와 전체 바이트 수가 같지는 않다.",
         sectionId: "paper-hotstuff-comparison",
       },
       {
         title: "Autobahn: Seamless high speed BFT",
         href: "https://arxiv.org/abs/2401.10369v4",
-        problem: "낮은 정상 latency와 blip 회복의 동시 달성",
-        contribution: "Parallel lanes와 cut consensus·hangover evaluation",
-        assumptions: "논문의 partial-synchrony·deployment·fault workload",
-        evidenceScope: "Autobahn v4 §5.1–5.3 construction과 평가",
-        notClaim: "다른 hardware에서 보고 배수가 유지되는 법칙이 아님",
+        problem: "통신이 원활할 때 지연을 줄이고 장애 뒤에는 밀린 작업을 따라잡아야 한다.",
+        contribution: "병렬 차선과 끝점 목록 합의, 장애 여파가 지속되는 시간의 평가를 다룬다.",
+        assumptions: "논문의 부분 동기 조건과 배포 환경, 장애 부하를 가정한다.",
+        evidenceScope: "Autobahn v4의 §5.1–5.3에 설명된 구성과 평가를 다룬다.",
+        notClaim: "논문에 보고한 배수가 다른 장비에서도 유지된다고 일반화할 수 없다.",
         sectionId: "paper-autobahn",
       },
     ],
@@ -134059,39 +134059,39 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/dag-consensus": {
     entryLevel: false,
     entryNote:
-      "앞선 BFT 글의 quorum certificate·total order·결정적 상태 전이를 재사용하고, Alice의 거래 T1 하나를 data 인증부터 실행까지 추적합니다.",
+      "앞에서 다룬 비잔틴 장애 허용 합의의 정족수 인증서와 전체 순서, 결정적인 상태 전이 규칙으로 Alice의 거래 T1이 인증을 받고 실행되기까지 따라간다.",
     coreIdea:
-      "DAG-BFT는 transaction dissemination을 병렬화해 certified causal history를 만들고, 별도 anchor commit과 deterministic linearization으로 하나의 SMR order를 산출합니다.",
+      "DAG를 쓰는 비잔틴 장애 허용 합의에서는 거래를 병렬로 전파해 어떤 기록이 어떤 기록에 앞서는지 인증한다. 이어서 앵커를 확정하고 일관된 규칙으로 기록을 한 줄로 펼쳐 모든 복제본이 실행할 순서를 정한다.",
     assumedKnowledge: [
       {
         id: "bft-quorum-certificate",
-        role: "인증서가 서로 다른 유효 signer의 정족수 증거라는 뜻을 재사용합니다.",
+        role: "서로 다른 서명자가 보낸 유효한 서명으로 정족수를 채웠음을 인증서로 확인한다.",
       },
       {
         id: "total-order-broadcast-contract",
-        role: "모든 정상 복제본이 같은 순서로 전달해야 한다는 계약을 재사용합니다.",
+        role: "모든 정상 복제본은 거래를 같은 순서로 전달해야 한다.",
       },
       {
         id: "smr-deterministic-transition",
-        role: "같은 입력 순서가 같은 state root를 만들어야 한다는 조건을 재사용합니다.",
+        role: "같은 입력 순서로 실행한 결과는 같은 상태 루트가 되어야 한다.",
       },
     ],
     introducedHere: [
       {
         id: "dag-certified-data-availability",
-        role: "Narwhal batch certificate의 범위를 고정합니다.",
+        role: "Narwhal의 거래 묶음 인증서가 무엇을 보장하는지 짚는다.",
       },
       {
         id: "dag-parent-quorum-overlap",
-        role: "2q−n parent overlap과 비보장을 유도합니다.",
+        role: "두 블록의 공통 부모가 적어도 2q−n개인 이유와 이 값만으로 알 수 없는 것을 따진다.",
       },
       {
         id: "dag-anchor-causal-linearization",
-        role: "Bullshark anchor와 deterministic traversal을 설명합니다.",
+        role: "Bullshark의 앵커를 확정하고 정해진 순서대로 기록을 방문한다.",
       },
       {
         id: "dag-order-execution-state-separation",
-        role: "Certified·committed·ordered·executed 상태를 분리합니다.",
+        role: "인증과 확정, 순서 결정과 실행을 별개로 기록한다.",
       },
     ],
     conceptExplanations: [
@@ -134099,50 +134099,50 @@ export const ARTICLE_LEARNING: Readonly<
         id: "dag-certified-data-availability",
         sectionId: "narwhal",
         intuition:
-          "여러 창고가 같은 상자를 보관했다는 영수증을 주문 결정 전에 만듭니다.",
+          "여러 창고가 같은 상자를 보관한다는 영수증을 먼저 모은 뒤 주문 순서를 정한다.",
         workedExample:
-          "Worker가 T1 batch를 전파하고 primary가 batch digest·이전 certificates를 A1에 넣습니다. A1에 2f+1 서명이 모이면 Cert(A1)이 됩니다.",
+          "작업자가 T1이 든 묶음을 전파한다. 대표가 묶음의 요약값과 이전 인증서를 A1에 넣는다. A1에 서명 2f+1개가 모이면 인증서 Cert(A1)이 생긴다.",
         boundary:
-          "Certificate는 total order·application validity·영구 retention·즉시 fetch를 보장하지 않습니다.",
+          "인증서만으로는 전체 순서나 앱의 거래 유효성, 영구 보관이나 즉시 수신을 보장하지 않는다.",
       },
       {
         id: "dag-parent-quorum-overlap",
         sectionId: "narwhal",
-        intuition: "네 개 중 세 개를 두 번 고르면 적어도 두 개가 겹칩니다.",
+        intuition: "네 개 중 세 개를 두 번 고르면 적어도 두 개가 겹친다.",
         workedExample:
-          "n=4,f=1,q=3이면 {A,B,C}와 {B,C,D}의 최소 overlap은 2=f+1입니다.",
+          "n=4, f=1, q=3이면 {A,B,C}와 {B,C,D}에는 최소 2=f+1개가 겹친다.",
         boundary:
-          "Causal connectivity이지 anchor commit·fairness·total order theorem이 아닙니다.",
+          "기록 사이의 인과관계를 연결한다. 앵커 확정이나 공정성, 전체 순서까지 증명하지는 않는다.",
         proofIdea:
-          "Set inclusion-exclusion의 |Px∩Py|≥|Px|+|Py|−n에 q를 대입합니다.",
+          "포함 배제 원리에 따른 |Px∩Py|≥|Px|+|Py|−n에 각 집합의 크기 q를 대입한다.",
         counterexample:
-          "q=2이면 {A,B}와 {C,D}가 겹치지 않고, q=3이어도 독립 x·y의 상대 순서는 정해지지 않습니다.",
+          "q=2면 {A,B}와 {C,D}가 하나도 겹치지 않는다. q=3이라도 서로 독립인 x와 y의 상대 순서는 정해지지 않는다.",
       },
       {
         id: "dag-anchor-causal-linearization",
         sectionId: "bullshark",
         intuition:
-          "공통 기준점을 고른 뒤 그 점에서 거슬러 갈 수 있는 미처리 기록을 같은 정렬 규칙으로 펼칩니다.",
+          "공통 기준점을 정하고 그 점에서 거슬러 올라갈 수 있는 미처리 기록을 같은 정렬 규칙으로 펼친다.",
         workedExample:
-          "부분 동기식 Bullshark에서 A2 anchor가 B3·C3의 f+1표를 얻습니다. A2의 미처리 ancestors를 프로토콜과 구현이 고정한 결정적 규칙으로 펼칩니다.",
+          "부분 동기식 Bullshark에서 앵커 A2가 B3·C3의 지지로 f+1표를 얻는다. A2의 조상 중 아직 처리하지 않은 기록을 프로토콜과 구현에서 정한 순서대로 펼친다.",
         boundary:
-          "구체적인 tie-break는 구현의 자료구조까지 확인해야 하며, local arrival order나 순서가 보장되지 않은 map iteration을 쓰면 state가 갈릴 수 있습니다. 비동기 Bullshark의 wave 규칙과도 섞지 않습니다.",
+          "순위가 같을 때 무엇을 먼저 내는지는 구현의 자료구조까지 확인한다. 각자 받은 순서나 순서가 정해지지 않은 맵의 순회 결과에 따르면 상태가 달라질 수 있다. 비동기 Bullshark의 라운드 묶음 규칙도 따로 봐야 한다.",
       },
       {
         id: "dag-order-execution-state-separation",
         sectionId: "linearization",
         intuition:
-          "창고 입고, 주문 확정, 송장 순서, 실제 배송 완료를 별도 상태로 기록합니다.",
+          "창고 입고와 주문 확정, 송장 순서와 배송 완료를 따로 기록한다.",
         workedExample:
-          "Certificate는 있지만 payload holder가 offline이면 committed anchor 뒤에도 execution이 wait 상태가 됩니다.",
+          "인증서가 있어도 원문 보관 노드가 모두 접속을 끊었다면 앵커를 확정한 뒤에도 실행은 기다려야 한다.",
         boundary:
-          "앞 단계 성공을 뒤 단계 성공으로 승격하지 않고 duplicate apply·prune·restart receipt를 검사합니다.",
+          "각 단계의 완료 여부를 따로 확인한다. 중복 적용과 오래된 자료 정리, 재시작 뒤의 영수증도 검사한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 선수",
-        relation: "Certificate·total order·deterministic apply를 재사용합니다.",
+        relation: "앞에서 배운 인증서와 전체 순서, 상태를 같은 방식으로 갱신하는 규칙을 적용한다.",
         concepts: [
           "bft-quorum-certificate",
           "total-order-broadcast-contract",
@@ -134151,22 +134151,22 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 Data",
-        relation: "Batch availability evidence를 만듭니다.",
+        relation: "거래 묶음을 다시 받을 수 있는 근거를 모은다.",
         concepts: ["dag-certified-data-availability"],
       },
       {
         label: "02 Connect",
-        relation: "Parent quorum overlap을 계산합니다.",
+        relation: "두 부모 집합에서 적어도 몇 개가 겹치는지 계산한다.",
         concepts: ["dag-parent-quorum-overlap"],
       },
       {
         label: "03 Order",
-        relation: "Anchor causal history를 한 줄로 펼칩니다.",
+        relation: "앵커에서 거슬러 갈 수 있는 기록을 한 줄로 펼친다.",
         concepts: ["dag-anchor-causal-linearization"],
       },
       {
         label: "04 Apply",
-        relation: "Order와 execution state를 분리합니다.",
+        relation: "거래 순서가 정해진 상태와 실행을 마친 상태를 구분한다.",
         concepts: ["dag-order-execution-state-separation"],
       },
     ],
@@ -134174,13 +134174,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "DAG vertex·directed edge·round·causal ancestor를 A1→A2 예로 설명하세요.",
+          "A1 다음에 A2를 만든 예에서 DAG의 정점과 부모를 가리키는 간선, 라운드와 조상은 각각 무엇일까?",
         answerChecklist: [
-          "vertex batch/digest",
-          "directed parent edge",
-          "no cycle",
-          "round",
-          "reachable ancestor",
+          "정점에 거래 묶음이나 요약값을 둔다.",
+          "간선은 부모를 가리킨다.",
+          "참조를 따라가도 순환하지 않는다.",
+          "라운드별로 정점을 구분한다.",
+          "참조로 거슬러 갈 수 있는 기록이 조상이다.",
         ],
         requiredConcepts: ["dag-certified-data-availability"],
         sectionId: "overview",
@@ -134188,27 +134188,27 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Narwhal availability certificate가 보장하는 것과 보장하지 않는 것을 구분하세요.",
+          "Narwhal의 가용성 인증서는 무엇을 보장하고 무엇까지는 보장하지 않을까?",
         answerChecklist: [
-          "batch digest",
-          "storage acknowledgements",
-          "retrieval premise",
-          "not total order",
-          "not application validity",
-          "retention/fetch separate",
+          "거래 묶음의 요약값을 확인한다.",
+          "저장 확인 응답을 모은다.",
+          "보관자가 요청에 응답해야 원문을 회수할 수 있다.",
+          "전체 순서를 정하지 않는다.",
+          "앱에서의 유효성을 보장하지 않는다.",
+          "보관 기간과 수신 여부는 별개다.",
         ],
         requiredConcepts: ["dag-certified-data-availability"],
         sectionId: "narwhal",
       },
       {
         level: "basic",
-        question: "n=4,f=1,q=3인 두 parent sets의 최소 overlap을 계산하세요.",
+        question: "n=4, f=1, q=3이면 두 부모 집합에서 적어도 몇 개가 겹칠까?",
         answerChecklist: [
-          "2q-n",
-          "6-4=2",
-          "f+1",
-          "honest overlap ingredient",
-          "not commit",
+          "공통 부모는 최소 2q−n개다.",
+          "6−4=2개다.",
+          "f+1개와 같다.",
+          "공통 부모 중에 정상 작성자의 기록이 남는다.",
+          "앵커를 확정한 것은 아니다.",
         ],
         requiredConcepts: ["dag-parent-quorum-overlap"],
         sectionId: "narwhal",
@@ -134216,13 +134216,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Data dissemination·ordering·execution을 서로 다른 성공 상태로 설명하세요.",
+          "데이터를 퍼뜨리고 순서를 정하고 실행하는 세 단계에서 무엇을 확인해야 각각 성공이라 할 수 있을까?",
         answerChecklist: [
-          "certificate",
-          "anchor commit",
-          "deterministic order",
-          "application apply",
-          "separate receipts",
+          "데이터에 대한 인증서를 만든다.",
+          "앵커를 확정한다.",
+          "정해진 규칙으로 순서를 구한다.",
+          "앱에서 거래를 적용한다.",
+          "단계별 영수증을 구분한다.",
         ],
         requiredConcepts: ["dag-order-execution-state-separation"],
         sectionId: "linearization",
@@ -134230,13 +134230,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "부분 동기식 Bullshark에서 A2 anchor·B3/C3의 edge·causal history가 total order를 만드는 흐름을 설명하세요.",
+          "부분 동기식 Bullshark는 앵커 A2와 B3·C3의 간선, A2의 과거 기록으로 어떻게 전체 순서를 정할까?",
         answerChecklist: [
-          "even-round anchor",
-          "next-round edge vote",
-          "f+1 support",
-          "commit ancestors",
-          "deterministic traversal",
+          "짝수 라운드에 앵커를 정한다.",
+          "다음 라운드의 간선이 한 표다.",
+          "서로 다른 작성자의 지지가 f+1표 필요하다.",
+          "앵커와 조상을 확정한다.",
+          "항상 같은 순서로 기록을 방문한다.",
         ],
         requiredConcepts: ["dag-anchor-causal-linearization"],
         sectionId: "bullshark",
@@ -134244,13 +134244,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Independent x,y를 local arrival order로 적용하면 왜 state가 갈리는지 +10과 ×2 예를 계산하세요.",
+          "독립인 x(+10)와 y(×2)를 받은 순서대로 적용하면 결과가 어떻게 달라질까?",
         answerChecklist: [
-          "x then y=20",
-          "y then x=10",
-          "no causal edge",
-          "arrival differs",
-          "canonical tie-break",
+          "x 다음에 y를 적용하면 20이다.",
+          "y 다음에 x를 적용하면 10이다.",
+          "두 기록 사이에 인과관계를 나타내는 간선이 없다.",
+          "도착한 순서가 다를 수 있다.",
+          "동률을 푸는 기준을 통일한다.",
         ],
         requiredConcepts: ["dag-anchor-causal-linearization"],
         sectionId: "linearization",
@@ -134258,13 +134258,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "q=2 disjoint parent 반례와 q=3이어도 total order가 자동 생성되지 않는 반례를 함께 만드세요.",
+          "q=2일 때 겹치지 않는 두 부모 집합을 고르고 q=3일 때도 전체 순서가 정해지지 않는 경우를 들어 볼까?",
         answerChecklist: [
-          "{A,B}/{C,D}",
-          "zero overlap",
-          "q=3 overlap",
-          "independent vertices",
-          "anchor/tie-break still needed",
+          "{A,B}와 {C,D}를 고른다.",
+          "교집합이 비어 있다.",
+          "q=3이면 부모가 겹친다.",
+          "독립적인 두 정점이 여전히 가능하다.",
+          "앵커와 동률을 푸는 규칙이 필요하다.",
         ],
         requiredConcepts: [
           "dag-parent-quorum-overlap",
@@ -134275,14 +134275,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Certificate만 있고 payload holders가 offline인 execution halt trace의 복구 contract를 작성하세요.",
+          "인증서가 있어도 원문 보관 노드가 접속을 끊어 실행이 멈췄다면 어떤 조건에서 복구할 수 있을까?",
         answerChecklist: [
-          "digest certificate",
-          "missing payload",
-          "retention holders",
-          "fetch deadline",
-          "no apply",
-          "state sync/recovery receipt",
+          "요약값에 대한 인증서가 있다.",
+          "거래 원문이 빠졌다.",
+          "원문을 보관하는 노드를 확인한다.",
+          "수신 기한을 정한다.",
+          "검증 전에는 거래를 적용하지 않는다.",
+          "상태를 동기화하고 복구 영수증을 확인한다.",
         ],
         requiredConcepts: [
           "dag-certified-data-availability",
@@ -134293,14 +134293,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Equivocation·missing parent·payload 지연이 들어온 4-validator DAG에서 어느 상태가 멈추는지 판정하세요.",
+          "검증자 4명의 DAG에서 같은 자리에 다른 블록이 오거나 부모가 빠지거나 원문이 늦어지면 어느 단계가 멈출까?",
         answerChecklist: [
-          "same slot different digest",
-          "certificate validation",
-          "anchor decision separate",
-          "fetch before apply",
-          "deterministic prefix",
-          "duplicate zero",
+          "같은 자리에 서로 다른 요약값이 왔는지 확인한다.",
+          "인증서를 검증한다.",
+          "앵커 결정은 따로 확인한다.",
+          "원문을 받은 뒤 적용한다.",
+          "모두 같은 순서로 처리한 앞부분을 확인한다.",
+          "중복 실행은 없어야 한다.",
         ],
         requiredConcepts: [
           "dag-anchor-causal-linearization",
@@ -134311,14 +134311,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "부분 동기식 Bullshark의 f+1 예시를 전체 비동기 Bullshark에 그대로 적용하면 안 되는 이유를 설명하세요.",
+          "부분 동기식 Bullshark의 f+1표 예를 전체 비동기 Bullshark에 그대로 적용할 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "separate variant",
-          "4-round wave",
-          "steady-state leader",
-          "fallback leader",
-          "randomness",
-          "shared deterministic delivery",
+          "두 버전의 규칙이 다르다.",
+          "비동기 버전은 4라운드를 한 묶음으로 쓴다.",
+          "정상 경로의 리더가 있다.",
+          "대체 경로의 리더가 있다.",
+          "무작위성을 쓴다.",
+          "두 버전 모두 정해진 순서로 전달한다.",
         ],
         requiredConcepts: ["dag-anchor-causal-linearization"],
         sectionId: "comparison",
@@ -134329,33 +134329,33 @@ export const ARTICLE_LEARNING: Readonly<
         title:
           "Narwhal and Tusk: A DAG-based Mempool and Efficient BFT Consensus v4",
         href: "https://arxiv.org/abs/2105.11827v4",
-        problem: "Reliable transaction dissemination과 ordering 병목 분리",
-        contribution: "Narwhal DAG mempool과 HotStuff/Tusk 조합",
-        assumptions: "논문의 authenticated membership·fault·worker·WAN setup",
-        evidenceScope: "Narwhal/Tusk protocol과 평가",
-        notClaim: "보고 TPS가 다른 chain의 상한이 아님",
+        problem: "거래를 안정적으로 퍼뜨리는 일과 순서를 정하는 일이 서로를 늦추지 않게 분리한다.",
+        contribution: "Narwhal의 DAG 거래 대기열을 HotStuff 또는 Tusk와 조합한다.",
+        assumptions: "논문의 인증된 참여자와 장애, 작업자 및 광역 통신망 설정을 따른다.",
+        evidenceScope: "논문의 Narwhal·Tusk 프로토콜과 평가를 다룬다.",
+        notClaim: "논문의 초당 거래량을 다른 체인의 처리량 상한으로 해석하지 않는다.",
         sectionId: "paper-narwhal-tusk",
       },
       {
         title: "Bullshark: The Partially Synchronous Version v1",
         href: "https://arxiv.org/abs/2209.05633v1",
-        problem: "부분 동기식 DAG ordering의 간결한 설명",
-        contribution: "짝수 라운드 anchor·f+1 edge vote·간접 결정",
-        assumptions: "논문의 partial synchrony·fixed validators·DAG 조건",
+        problem: "부분 동기식 DAG에서 순서를 정하는 간단한 규칙을 설명한다.",
+        contribution: "짝수 라운드의 앵커와 간선으로 표시한 f+1표, 간접 결정을 다룬다.",
+        assumptions: "논문의 부분 동기성, 고정 검증자 집합과 DAG 조건을 따른다.",
         evidenceScope:
-          "이 글의 A2 anchor와 B3·C3 edge vote, 간접 anchor 결정 예시",
-        notClaim: "전체 비동기 Bullshark와 같은 wave 규칙이 아님",
+          "이 글의 앵커 A2와 B3·C3의 간선 투표, 간접 앵커 결정 사례에 적용한다.",
+        notClaim: "전체 비동기 Bullshark의 라운드 묶음 규칙과 구분한다.",
         sectionId: "paper-bullshark-partial",
       },
       {
         title: "Bullshark: DAG BFT Protocols Made Practical v3",
         href: "https://arxiv.org/abs/2201.05677v3",
-        problem: "DAG 위 practical Byzantine atomic broadcast",
+        problem: "DAG에서 비잔틴 장애를 견디는 실용적인 원자적 브로드캐스트를 구현한다.",
         contribution:
           "Anchor·4-round wave·synchronous fast path·asynchronous properties",
-        assumptions: "논문 variant별 synchrony·randomness·fault model",
-        evidenceScope: "전체 Bullshark protocol·proof·evaluation",
-        notClaim: "부분 동기식 f+1 예시를 그대로 적용하지 않음",
+        assumptions: "논문의 변형별 동기성과 무작위성, 장애 가정을 따른다.",
+        evidenceScope: "전체 Bullshark 프로토콜과 증명, 평가를 다룬다.",
+        notClaim: "부분 동기식 버전의 f+1표 예를 그대로 적용하지 않는다.",
         sectionId: "paper-bullshark",
       },
     ],
@@ -152019,26 +152019,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/gossipbft": {
     entryLevel: true,
     entryNote:
-      "투표권 A 45·B 34·C 26·D 15인 위원회에서 후보 X의 메시지가 전송된 뒤 79는 실패하고 80부터 단계 정족수가 되는 장면부터 시작합니다.",
+      "위원회의 투표권은 A 45, B 34, C 26, D 15다. 후보 X의 메시지가 도착해도 투표권을 합해 79면 부족하고 80부터 해당 단계의 정족수를 채운다.",
     coreIdea:
-      "GPBFT는 Gossip 전송과 합의 결정을 분리하고, 같은 도메인·단계·값의 투표권이 ceil(2W/3)에 도달할 때마다 justification을 다음 단계로 넘겨 decision certificate를 만듭니다.",
+      "GPBFT는 Gossip으로 메시지를 보내는 일과 합의로 결정을 내리는 일을 구분한다. 같은 서명 도메인과 단계, 값에 모인 투표권이 ceil(2W/3)에 이를 때마다 그 근거를 다음 단계로 넘겨 결정 인증서를 만든다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "gpbft-weighted-strong-quorum",
-        role: "Participant 수가 아니라 power 합으로 ceil(2W/3) strong quorum과 honest intersection을 계산합니다.",
+        role: "참여자별 투표권을 더해 강한 정족수 ceil(2W/3)를 구한다. 두 정족수에 공통으로 참여한 정직한 이들의 투표권도 따진다.",
       },
       {
         id: "gpbft-phase-certificate-transition",
-        role: "QUALITY에서 DECIDE까지 value·bottom·justification의 안전한 전이를 추적합니다.",
+        role: "QUALITY에서 DECIDE까지 값과 bottom, 앞선 투표 근거를 어떤 규칙으로 넘기는지 살핀다.",
       },
       {
         id: "gpbft-base-bottom-recovery",
-        role: "공통 새 chain이 없을 때 base·bottom evidence를 이용해 round를 안전하게 전진합니다.",
+        role: "공통으로 지지하는 새 체인이 없을 때 기준 체인과 bottom의 근거를 이용해 다음 라운드로 넘어간다.",
       },
       {
         id: "gpbft-partial-synchrony-rebroadcast",
-        role: "Best-effort gossip loss와 partial synchrony에서 timeout·rebroadcast liveness를 분리합니다.",
+        role: "Gossip에서 메시지가 유실될 수 있다는 조건과 부분 동기 환경에서 대기 시간과 재전파가 진행성을 돕는 조건을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -152046,56 +152046,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "gpbft-weighted-strong-quorum",
         sectionId: "quorum-phase",
         intuition:
-          "사람 수가 아니라 각 storage provider의 합의 power를 더해 충분한 지지를 판정합니다.",
+          "각 저장 공간 제공자의 합의 투표권을 더해 지지가 충분한지 판단한다. 참여자 수만으로는 알 수 없다.",
         workedExample:
-          "총 power W=120에서 strong quorum은 ceil(2W/3)=80이므로 79는 부족하고 80부터 통과합니다.",
+          "전체 투표권이 W=120이면 강한 정족수는 ceil(2W/3)=80이다. 따라서 79는 부족하고 80부터 통과한다.",
         boundary:
-          "Committee·power table·signing keys가 instance에 결속되고 Byzantine power가 W/3 미만이라는 전제가 필요합니다.",
+          "인스턴스마다 위원회와 투표권 표, 서명 키가 고정돼 있다. 비잔틴 참여자의 투표권은 W/3 미만이어야 한다.",
         counterexample:
-          "다른 프로토콜의 엄격한 2/3 초과 규칙을 가져와 80을 실패로 판정하면 FIP과 구현의 경계값이 달라집니다.",
+          "다른 프로토콜처럼 2/3를 엄격히 넘어야 한다고 보고 80을 실패로 처리하면 FIP과 구현이 정한 경계값에 어긋난다.",
       },
       {
         id: "gpbft-phase-certificate-transition",
         sectionId: "quorum-phase",
         intuition:
-          "각 phase의 충분한 서명이 다음 phase에서 같은 후보를 말할 수 있는 증거가 됩니다.",
+          "각 단계에서 서명을 충분히 모으면 다음 단계에서 같은 후보를 지지할 근거가 된다.",
         workedExample:
-          "Round r의 PREPARE justification이 COMMIT vote를 정당화하고 strong COMMIT evidence가 DECIDE certificate로 이어집니다.",
+          "라운드 r의 PREPARE에서 모은 근거로 COMMIT 표를 보낸다. COMMIT에서 강한 정족수를 채운 증거는 DECIDE 인증서로 이어진다.",
         boundary:
-          "Instance·round·phase·supplemental data·base chain이 맞는 typed votes만 power 집계에 포함합니다.",
+          "메시지 유형에 맞고 인스턴스와 라운드, 단계와 추가 데이터, 기준 체인이 일치하는 표만 집계한다.",
         counterexample:
-          "다른 instance의 valid BLS aggregate를 현재 COMMIT justification으로 재사용하면 replay safety가 깨집니다.",
+          "BLS 집계 서명이 다른 인스턴스에서 유효했더라도 현재 COMMIT의 근거로는 거부해야 표의 재사용을 막을 수 있다.",
       },
       {
         id: "gpbft-base-bottom-recovery",
         sectionId: "recovery",
         intuition:
-          "현재 후보를 안전하게 확정할 근거가 없으면 이번 round에서 특정 값을 결정하지 않겠다는 bottom에 표를 주고 다음 round를 엽니다.",
+          "현재 후보를 안전하게 확정할 근거가 없으면 이번 라운드에는 특정 값을 결정하지 않겠다는 뜻으로 bottom에 투표한다. 정족수를 채우면 다음 라운드를 연다.",
         workedExample:
-          "X의 PREPARE quorum이 불가능해지면 COMMIT(bottom)으로 이동하고, strong bottom evidence 뒤에도 기존 proposal을 보존한 채 CONVERGE에서 안전한 후보를 다시 좁힙니다.",
+          "X가 PREPARE 정족수를 채울 수 없으면 COMMIT(bottom)으로 넘어간다. bottom이 강한 정족수를 채워도 기존 제안은 유지하고 CONVERGE에서 안전한 후보를 다시 좁힌다.",
         boundary:
-          "Bottom은 빈 chain 결정이 아니라 round 안의 no-value vote이며, base chain은 QUALITY 후보 접두사의 안전한 하한입니다.",
+          "bottom은 이번 라운드에 값을 정하지 않겠다는 표다. 빈 체인을 결정했다는 뜻은 아니다. QUALITY에서 후보로 삼는 앞부분은 적어도 기준 체인을 포함해야 한다.",
         counterexample:
-          "Timeout만으로 임의 후보를 결정하거나 base를 바꾸면 다른 honest node가 이미 본 prepared evidence와 충돌할 수 있습니다.",
+          "제한 시간이 지났다는 이유만으로 임의 후보를 정하거나 기준 체인을 바꾸면 다른 정직한 참여자가 이미 확인한 준비 증거와 충돌할 수 있다.",
       },
       {
         id: "gpbft-partial-synchrony-rebroadcast",
         sectionId: "recovery",
         intuition:
-          "Gossip 한 번이 유실될 수 있으므로 phase progress가 없을 때 같은 signed evidence를 다시 퍼뜨립니다.",
+          "Gossip으로 한 번 보낸 메시지는 유실될 수 있다. 현재 단계가 멈추면 서명한 같은 근거를 다시 전파한다.",
         workedExample:
-          "Partition 전에는 PREPARE가 멈춰도 network가 회복되고 honest messages가 bounded delay로 도착하면 rebroadcast로 진행합니다.",
+          "통신이 끊기기 전 PREPARE가 멈췄어도 연결이 회복돼 정직한 노드의 메시지가 정해진 시간 안에 도착하면 재전파를 통해 진행한다.",
         boundary:
-          "Safety는 timing과 분리되지만 liveness는 honest power·eventual delivery·timeouts·instance start 조건에 의존합니다.",
+          "안전성은 전달 시간에 의존하지 않는다. 진행성은 정직한 참여자의 투표권과 메시지가 결국 도착하는지, 대기 시간과 인스턴스 시작 조건에 달렸다.",
         counterexample:
-          "Gossipsub publish success를 모든 participant delivery로 기록하면 missing votes 때문에 멈춘 원인을 숨깁니다.",
+          "GossipSub 발행 성공을 모든 참여자의 수신으로 기록하면 도착하지 않은 표 때문에 진행이 멈춘 원인을 놓친다.",
       },
     ],
     conceptStages: [
       {
         label: "00 model",
         relation:
-          "Weighted BFT quorum·partial synchrony와 GossipSub 전달 정본을 재사용합니다.",
+          "투표권에 가중치를 두는 BFT의 정족수와 부분 동기성, GossipSub 전달 방식을 적용한다.",
         concepts: [
           "bft-honest-quorum-intersection",
           "partial-synchrony-gst",
@@ -152105,12 +152105,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 quorum",
-        relation: "Instance power table에서 strong quorum을 계산합니다.",
+        relation: "인스턴스의 투표권 표로 강한 정족수를 계산한다.",
         concepts: ["gpbft-weighted-strong-quorum"],
       },
       {
         label: "02 phases",
-        relation: "Typed justification으로 phase와 round를 전진시킵니다.",
+        relation: "유형별로 검증한 근거를 이용해 단계와 라운드를 바꾼다.",
         concepts: [
           "gpbft-phase-certificate-transition",
           "gpbft-base-bottom-recovery",
@@ -152118,7 +152118,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 liveness",
-        relation: "Loss·partition·rebroadcast의 진행 조건을 검사합니다.",
+        relation: "메시지 유실과 통신 단절, 재전파가 있을 때의 진행 조건을 살핀다.",
         concepts: ["gpbft-partial-synchrony-rebroadcast"],
       },
     ],
@@ -152126,12 +152126,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GPBFT에서 participant 수 대신 power 합으로 quorum을 세는 이유를 설명하세요.",
+          "GPBFT는 왜 참여자 수를 세지 않고 투표권을 더해 정족수를 판단할까?",
         answerChecklist: [
-          "weighted committee",
-          "total W",
-          "signer power",
-          "not headcount",
+          "위원회 구성원마다 투표권이 다르다.",
+          "전체 투표권 W를 구한다.",
+          "서명자의 투표권을 더한다.",
+          "인원수만 세지 않는다.",
         ],
         requiredConcepts: ["gpbft-weighted-strong-quorum"],
         sectionId: "quorum-phase",
@@ -152139,12 +152139,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "총 power 120에서 79와 80의 strong quorum 판정을 각각 계산하세요.",
+          "전체 투표권이 120이면 79와 80 중 어느 값부터 강한 정족수에 이를까?",
         answerChecklist: [
-          "ceil two-thirds",
-          "79 not enough",
-          "80 enough",
-          "boundary value",
+          "전체 투표권의 3분의 2를 올림한다.",
+          "79는 부족하다.",
+          "80은 충분하다.",
+          "경계값도 통과한다.",
         ],
         requiredConcepts: ["gpbft-weighted-strong-quorum"],
         sectionId: "quorum-phase",
@@ -152152,13 +152152,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "QUALITY·CONVERGE·PREPARE·COMMIT·DECIDE가 어떤 evidence를 넘기는지 설명하세요.",
+          "QUALITY와 CONVERGE, PREPARE와 COMMIT, DECIDE는 각각 어떤 근거를 넘길까?",
         answerChecklist: [
-          "candidate support",
-          "round proposal",
-          "prepare justification",
-          "commit evidence",
-          "decision",
+          "어느 후보가 지지를 받았는지 확인한다.",
+          "해당 라운드의 제안을 정한다.",
+          "PREPARE의 근거를 다음 단계로 넘긴다.",
+          "COMMIT의 근거를 모은다.",
+          "결정을 내린다.",
         ],
         requiredConcepts: ["gpbft-phase-certificate-transition"],
         sectionId: "quorum-phase",
@@ -152166,12 +152166,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Instance·round·phase·supplemental data가 vote replay를 막는 역할을 설명하세요.",
+          "인스턴스와 라운드, 단계와 추가 데이터는 이미 쓴 표를 다시 쓰지 못하게 하는 데 어떤 역할을 할까?",
         answerChecklist: [
-          "typed domain",
-          "same instance",
-          "same round/phase",
-          "same committee context",
+          "메시지 유형별로 서명 범위를 구분한다.",
+          "인스턴스가 같아야 한다.",
+          "라운드와 단계가 같아야 한다.",
+          "같은 위원회 조건을 적용한다.",
         ],
         requiredConcepts: ["gpbft-phase-certificate-transition"],
         sectionId: "quorum-phase",
@@ -152179,12 +152179,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Base chain과 bottom이 conflicting proposals 뒤 recovery에 쓰이는 방식을 설명하세요.",
+          "서로 충돌하는 제안이 나온 뒤 기준 체인과 bottom은 복구에 어떻게 쓰일까?",
         answerChecklist: [
-          "safe fallback",
-          "no arbitrary value",
-          "justification",
-          "next round",
+          "안전한 대체 경로를 쓴다.",
+          "값을 임의로 고르지 않는다.",
+          "앞선 투표 근거를 확인한다.",
+          "다음 라운드로 넘어간다.",
         ],
         requiredConcepts: ["gpbft-base-bottom-recovery"],
         sectionId: "recovery",
@@ -152192,12 +152192,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Gossipsub best-effort delivery와 GPBFT consensus decision을 구분하세요.",
+          "GossipSub의 최선형 전달과 GPBFT의 합의 결정은 어떻게 다를까?",
         answerChecklist: [
-          "message dissemination",
-          "possible loss",
-          "vote validation",
-          "quorum decision",
+          "메시지를 퍼뜨린다.",
+          "전달 중 유실될 수 있다.",
+          "받은 표를 검증한다.",
+          "정족수를 근거로 결정한다.",
         ],
         requiredConcepts: [
           "gossipsub-dual-path",
@@ -152208,12 +152208,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "W=120에서 각각 80인 두 weighted strong quorum의 honest intersection을 수식과 숫자로 보이세요.",
+          "W=120일 때 투표권이 각각 80인 두 정족수의 교집합에 왜 정직한 참여자가 있어야 할까? 식과 숫자로 계산해 보자.",
         answerChecklist: [
-          "80+80−120",
-          "intersection at least 40",
-          "Byzantine less than 40",
-          "honest overlap",
+          "80+80−120을 계산한다.",
+          "적어도 40이 겹친다.",
+          "비잔틴 참여자의 투표권은 40 미만이다.",
+          "공통 참여자 중 정직한 이가 있다.",
         ],
         requiredConcepts: [
           "gpbft-weighted-strong-quorum",
@@ -152224,14 +152224,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Wrong instance·round·phase·base·power table votes를 거절하는 negative suite를 설계하세요.",
+          "인스턴스와 라운드, 단계와 기준 체인, 투표권 표가 다른 표를 잘 거부하는지 어떻게 시험할까?",
         answerChecklist: [
-          "domain fields",
-          "signature",
-          "membership",
-          "power sum",
-          "typed reject",
-          "no state mutation",
+          "서명 범위를 정하는 필드를 확인한다.",
+          "서명을 검증한다.",
+          "위원회 구성원인지 확인한다.",
+          "투표권 합을 계산한다.",
+          "오류 유형을 구분해 거절한다.",
+          "상태는 바꾸지 않는다.",
         ],
         requiredConcepts: ["gpbft-phase-certificate-transition"],
         sectionId: "release",
@@ -152239,13 +152239,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Partition 전후 omission과 rebroadcast를 재생해 safety·liveness를 따로 검사하세요.",
+          "통신 단절 전후의 메시지 누락과 재전파를 재현할 때 안전성과 진행성을 어떻게 따로 검사할까?",
         answerChecklist: [
-          "conflict zero",
-          "stalled round",
-          "GST recovery",
-          "rebroadcast",
-          "eventual decide",
+          "충돌하는 결정이 없어야 한다.",
+          "라운드가 멈춘 시점을 확인한다.",
+          "GST 뒤의 통신 회복을 확인한다.",
+          "필요한 메시지를 다시 전파한다.",
+          "결국 결정에 이르러야 한다.",
         ],
         requiredConcepts: [
           "gpbft-partial-synchrony-rebroadcast",
@@ -152256,14 +152256,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Conflicting EC proposals에서 base·bottom recovery 후 같은 decision으로 수렴하는 test를 설계하세요.",
+          "충돌하는 EC 제안에서 기준 체인과 bottom으로 복구한 뒤 모두 같은 값에 도달하는지 어떻게 확인할까?",
         answerChecklist: [
-          "different proposals",
-          "prepared evidence",
-          "bottom path",
-          "next round",
-          "single decision",
-          "certificate",
+          "서로 다른 제안으로 시작한다.",
+          "준비 단계의 근거를 확인한다.",
+          "bottom을 쓰는 경로를 확인한다.",
+          "다음 라운드로 넘어간다.",
+          "결정은 하나여야 한다.",
+          "인증서를 확인한다.",
         ],
         requiredConcepts: [
           "gpbft-base-bottom-recovery",
@@ -152277,45 +152277,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "FIP-0086 — GossiPBFT Consensus",
         href: "https://github.com/filecoin-project/FIPs/blob/c856d99b126cb52a0436c4838da55ec84495cfa7/FIPS/fip-0086.md#GossiPBFT-Consensus",
         problem:
-          "Filecoin power-weighted committee가 leader 없이 EC-compatible chain prefix를 빠르게 결정해야 합니다.",
+          "Filecoin의 위원회는 투표권에 가중치를 두며 리더 없이 EC와 호환되는 체인의 앞부분을 빠르게 정해야 한다.",
         contribution:
-          "GossiPBFT interface, weighted phases, best-effort broadcast와 partial-synchrony properties를 명시합니다.",
+          "GossiPBFT 인터페이스와 투표권을 반영한 단계, 전달을 보장하지 않는 브로드캐스트와 부분 동기성의 속성을 명시한다.",
         assumptions:
-          "Byzantine QAP가 1/3 미만이고 committee·base chain·broadcast·timing model이 instance에 고정됩니다.",
+          "비잔틴 참여자의 QAP가 1/3 미만이다. 각 인스턴스에 위원회와 기준 체인, 브로드캐스트와 시간 모델이 고정된다.",
         evidenceScope:
-          "FIP-0086 revision c856d99의 GPBFT protocol specification과 stated properties에 한정합니다.",
+          "FIP-0086의 c856d99 버전에서 정의한 GPBFT 규격과 명시한 속성을 다룬다.",
         notClaim:
-          "Current Go API layout, fixed seconds, Gossipsub의 exactly-once delivery 또는 EC fork choice 전체를 보장하지 않습니다.",
+          "현재 Go API의 구성이나 고정된 초 단위 지연, GossipSub의 정확히 한 번 전달, EC의 분기 선택 전체를 보장하지 않는다.",
         sectionId: "paper-fip86-gpbft",
       },
       {
         title: "go-f3 v0.8.15 — gpbft/gpbft.go",
         href: "https://github.com/filecoin-project/go-f3/blob/v0.8.15/gpbft/gpbft.go",
         problem:
-          "Out-of-order·late·invalid votes에서도 instance phase state와 justifications를 안전하게 갱신해야 합니다.",
+          "표가 순서와 다르게 오거나 늦거나 유효하지 않아도 인스턴스의 단계와 투표 근거를 안전하게 갱신해야 한다.",
         contribution:
-          "QUALITY·CONVERGE·PREPARE·COMMIT·DECIDE state, candidate set, timeout과 decision processing을 구현합니다.",
+          "QUALITY와 CONVERGE, PREPARE와 COMMIT, DECIDE의 상태와 후보 집합, 시간 초과와 결정 처리를 구현한다.",
         assumptions:
-          "go-f3 v0.8.15 commit a1f286d, validated power table·signatures·supplemental data를 사용합니다.",
+          "go-f3 v0.8.15의 커밋 a1f286d와 검증된 투표권 표, 서명 및 추가 데이터를 쓴다.",
         evidenceScope:
-          "Pinned implementation의 local GPBFT instance transitions와 tests에 한정합니다.",
+          "고정한 구현에서 한 노드의 GPBFT 인스턴스가 상태를 바꾸는 과정과 관련 시험에 한정한다.",
         notClaim:
-          "Network delivery, deployment manifest correctness 또는 Filecoin EC input validity를 자동 보장하지 않습니다.",
+          "네트워크 전달이나 배포 명세의 정확성, Filecoin EC 입력의 유효성을 자동으로 보장하지 않는다.",
         sectionId: "paper-gof3-gpbft",
       },
       {
         title: "go-f3 v0.8.15 — validator.go and quorumState",
         href: "https://github.com/filecoin-project/go-f3/tree/v0.8.15/gpbft",
         problem:
-          "Weighted duplicate senders·wrong domains·insufficient power를 certificate 집계에서 제외해야 합니다.",
+          "인증서를 만들 때 중복 발신자의 투표권은 한 번만 센다. 서명 범위가 잘못됐거나 투표권이 모자란 경우에는 인증서를 만들지 않는다.",
         contribution:
-          "Power table lookup, quorum state, signature·phase·justification validation과 regression tests를 제공합니다.",
+          "투표권 표 조회와 정족수 상태 관리, 서명과 단계 및 투표 근거 검증, 회귀 시험을 제공한다.",
         assumptions:
-          "v0.8.15 exact power entries, actor IDs, BLS keys와 network name domain을 고정합니다.",
+          "v0.8.15의 정확한 투표권 항목과 액터 ID, BLS 키와 네트워크 이름으로 구분한 서명 도메인을 고정한다.",
         evidenceScope:
-          "Pinned gpbft package의 weighted vote validation과 quorum aggregation에 한정합니다.",
+          "해당 gpbft 패키지에서 가중치를 반영한 표를 검증하고 정족수를 집계하는 부분을 다룬다.",
         notClaim:
-          "Participant economics, old power-table trust 또는 certificate synchronization 전체를 보장하지 않습니다.",
+          "참여자의 경제성이나 오래된 투표권 표를 신뢰할 근거, 인증서 동기화 전체를 보장하지 않는다.",
         sectionId: "paper-gof3-quorum",
       },
     ],
@@ -153683,43 +153683,43 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/narwhal-deep": {
     entryLevel: false,
     entryNote:
-      "앞선 DAG 합의 글의 certified data availability와 order·execution 경계를 재사용하고, 거래 T1이 든 배치 d7 하나를 worker 저장부터 누락 복구까지 추적합니다.",
+      "앞 글에서 데이터의 가용성을 인증하는 과정과 순서 결정, 실행을 구분했다. 이번에는 T1을 담은 묶음 d7을 작업자가 저장하고 나중에 빠진 원문을 다시 받는 과정을 따라간다.",
     coreIdea:
-      "Narwhal은 transaction bytes의 분산 저장과 causal certificate DAG를 ordering에서 분리해, ordering protocol이 작은 certificate references만 처리하면서 필요할 때 payload를 복구하게 합니다.",
+      "Narwhal에서는 여러 노드가 거래 원문을 나눠 저장하고 기록의 선후 관계를 담은 인증서 DAG를 만든다. 순서를 정하는 프로토콜은 작은 인증서 참조만 다루고 필요할 때 원문을 회수할 수 있다.",
     assumedKnowledge: [
       {
         id: "dag-certified-data-availability",
-        role: "Availability certificate가 회수 근거이며 total order가 아니라는 경계를 재사용합니다.",
+        role: "가용성 인증서로는 원문을 회수할 수 있는 근거를 확인한다. 전체 순서는 따로 정한다.",
       },
       {
         id: "dag-parent-quorum-overlap",
-        role: "정족수 교집합과 honest participant가 남는 이유를 재사용합니다.",
+        role: "두 정족수에 겹치는 참여자가 몇 명이고 왜 그중 일부는 정상인지 따진다.",
       },
       {
         id: "dag-anchor-causal-linearization",
-        role: "인증서 DAG를 전체 순서로 바꾸는 일은 별도 합의의 책임이라는 경계를 재사용합니다.",
+        role: "인증서 DAG를 한 줄로 펼쳐 전체 순서를 정하려면 별도의 합의가 필요하다.",
       },
       {
         id: "dag-order-execution-state-separation",
-        role: "Certified·ordered·executed를 다른 상태로 기록하는 원칙을 재사용합니다.",
+        role: "인증과 순서 결정, 실행 여부를 따로 기록한다.",
       },
     ],
     introducedHere: [
       {
         id: "narwhal-worker-primary-batch-boundary",
-        role: "Workers의 payload dissemination과 primary의 digest·header ordering metadata를 분리합니다.",
+        role: "작업자는 거래 원문을 퍼뜨리고 대표는 순서를 정할 때 쓸 요약값과 헤더 정보를 다룬다.",
       },
       {
         id: "narwhal-header-vote-certificate-lifecycle",
-        role: "Previous-round parents가 붙은 header에 quorum votes를 모아 certificate를 만듭니다.",
+        role: "이전 라운드의 부모를 가리키는 헤더에 투표해 정족수를 채우고 인증서를 만든다.",
       },
       {
         id: "narwhal-causal-payload-retrieval",
-        role: "Certificate DAG의 missing parents와 worker payload를 signer·owner 경로에서 복구합니다.",
+        role: "인증서 DAG에서 빠진 부모와 거래 원문을 서명자와 담당 작업자를 통해 복구한다.",
       },
       {
         id: "narwhal-availability-release-envelope",
-        role: "Available·certified·ordered·executed 상태와 retention·GC를 분리해 release합니다.",
+        role: "출시 전에 데이터 가용성과 인증, 순서 결정과 실행을 각각 확인한다. 보관 기간과 오래된 기록 정리도 별도로 점검한다.",
       },
     ],
     conceptExplanations: [
@@ -153727,55 +153727,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "narwhal-worker-primary-batch-boundary",
         sectionId: "worker-header",
         intuition:
-          "큰 상자는 workers가 나누어 보관하고 primary는 상자 digest와 인과관계만 다룹니다.",
+          "큰 상자는 작업자들이 나눠 보관한다. 대표는 상자의 요약값과 기록의 선후 관계만 다룬다.",
         workedExample:
-          "T1이 든 d7은 worker 0끼리 전파되어 저장 확인 정족수를 만들고, primary header에는 (d7, worker 0)과 prior-round certificate parents가 들어갑니다.",
+          "T1을 담은 d7이 0번 작업자들 사이에 퍼져 저장 확인 응답이 정족수를 채운다. 대표가 만든 헤더에는 (d7, 작업자 0)과 부모가 되는 이전 라운드의 인증서가 들어간다.",
         boundary:
-          "Worker 저장 확인 정족수와 primary header vote 정족수는 서로 다른 메시지와 상태입니다.",
+          "작업자들의 저장 확인과 대표들의 헤더 투표는 각각 다른 메시지로 정족수를 채우며 상태도 따로 기록한다.",
         counterexample:
-          "Primary가 digest를 봤다는 사실만으로 header certificate까지 생겼다고 처리하면 서로 다른 두 정족수를 합치게 됩니다.",
+          "대표가 요약값을 받았다고 헤더 인증서가 생긴 것으로 처리하면 두 종류의 정족수를 섞게 된다.",
       },
       {
         id: "narwhal-header-vote-certificate-lifecycle",
         sectionId: "certificate-dag",
         intuition:
-          "같은 header를 충분한 voting power가 서명해야 ordering이 참조할 작은 certificate가 됩니다.",
+          "같은 헤더에 서명한 이들의 투표권이 충분해야 순서를 정할 때 참조할 작은 인증서가 된다.",
         workedExample:
-          "Equal-weight n=4,f=1에서는 서로 다른 3 validators의 valid votes가 certificate quorum입니다.",
+          "n=4, f=1이고 투표권이 같다면 서로 다른 검증자 3명이 유효한 표를 보내야 정족수를 채운다.",
         boundary:
-          "Epoch·round·author·digest·parents와 distinct signer power를 같은 committee snapshot에서 검증합니다.",
+          "같은 시점의 위원회 명부에서 시기와 라운드, 작성자와 요약값, 부모와 서로 다른 서명자들의 투표권을 검증한다.",
         counterexample:
-          "q=2를 허용하면 {A,B}와 {C,D}가 같은 author-round의 다른 headers를 각각 인증할 수 있습니다.",
+          "q=2를 허용하면 {A,B}와 {C,D}가 같은 라운드에 같은 작성자가 낸 다른 헤더를 각각 인증할 수 있다.",
       },
       {
         id: "narwhal-causal-payload-retrieval",
         sectionId: "release",
         intuition:
-          "Certificate가 가리키는 parents와 batch bytes가 local에 없으면 검증 가능한 digest와 worker id를 기준으로 다시 가져옵니다.",
+          "인증서가 가리키는 부모와 거래 묶음 원문이 로컬에 없으면 검증할 수 있는 요약값과 작업자 번호로 다시 찾는다.",
         workedExample:
-          "Cert(H8)을 받은 D는 missing parents를 동기화하고 (d7, worker 0) 경로에서 bytes를 받아 hash를 재검사합니다.",
+          "Cert(H8)을 받은 D는 빠진 부모를 동기화한다. (d7, 작업자 0)을 따라가 원문을 받아 해시를 다시 확인한다.",
         boundary:
-          "Certificate는 적어도 honest storage holder가 있다는 retrieval premise이지 모든 node의 즉시 fetch SLA가 아닙니다.",
+          "인증서는 원문을 보관한 정상 노드가 적어도 한 곳 있다는 근거다. 모든 노드가 원문을 즉시 받는다는 서비스 수준 보장(SLA)은 없다.",
         counterexample:
-          "Digest만 확인하고 worker id를 무시하면 악의적 header가 존재하지 않는 worker 경로를 가리켜 복구를 막을 수 있습니다.",
+          "요약값만 보고 작업자 번호를 검사하지 않으면 잘못된 헤더가 가리키는 곳에 작업자가 없어 복구가 멈출 수 있다.",
       },
       {
         id: "narwhal-availability-release-envelope",
         sectionId: "release",
         intuition:
-          "저장 증거가 생긴 순간과 deterministic order·execution이 끝난 순간을 다른 receipt로 둡니다.",
+          "원문 저장이 확인된 시점과 일관된 규칙으로 순서와 실행을 마친 시점은 서로 다른 영수증으로 남긴다.",
         workedExample:
-          "batch d7을 received→stored quorum→certified→ordered→executed 순으로 추적합니다.",
+          "묶음 d7을 수신하고 저장 확인이 정족수를 채운 뒤 인증과 순서 결정, 실행을 거치는 과정을 추적한다.",
         boundary:
-          "Archived Narwhal commit e67f915의 구현 사실과 paper model을 current Sui 합의 동작으로 확대하지 않습니다.",
+          "보관된 Narwhal 구현의 커밋 e67f915에서 확인한 사실과 논문 모델을 현재 Sui의 합의 방식으로 일반화하지 않는다.",
         counterexample:
-          "Cert(H8) 생성 직후 Bob balance가 바뀌었다고 응답하면 ordering 전 transaction을 실행 완료로 잘못 표시합니다.",
+          "Cert(H8)이 생기자마자 Bob의 잔액이 바뀌었다고 응답하면 순서를 정하기 전인 거래를 실행한 것으로 잘못 알리게 된다.",
       },
     ],
     conceptStages: [
       {
         label: "00 선수",
-        relation: "DAG availability와 order·execution 경계를 재사용합니다.",
+        relation: "앞에서 다룬 DAG의 가용성과 순서 결정, 실행을 구분한다.",
         concepts: [
           "dag-certified-data-availability",
           "dag-parent-quorum-overlap",
@@ -153786,17 +153786,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "01 저장",
         relation:
-          "Workers가 batch bytes를 저장하고 primary에 digest를 전달합니다.",
+          "작업자가 묶음의 원문을 저장하고 대표에게 요약값을 보낸다.",
         concepts: ["narwhal-worker-primary-batch-boundary"],
       },
       {
         label: "02 인증",
-        relation: "Header votes와 parents로 causal certificate DAG를 만듭니다.",
+        relation: "헤더 투표와 부모 참조로 선후 관계를 나타내는 인증서 DAG를 만든다.",
         concepts: ["narwhal-header-vote-certificate-lifecycle"],
       },
       {
         label: "03 복구",
-        relation: "Missing history·payload와 완료 상태 경계를 확인합니다.",
+        relation: "빠진 기록과 원문을 찾고 어느 단계까지 마쳤는지 확인한다.",
         concepts: [
           "narwhal-causal-payload-retrieval",
           "narwhal-availability-release-envelope",
@@ -153807,12 +153807,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Narwhal worker와 primary가 Alice→Bob batch에서 각각 소유하는 data를 구분하세요.",
+          "Alice가 Bob에게 보내는 거래 묶음에서 Narwhal의 작업자와 대표는 각각 무엇을 관리할까?",
         answerChecklist: [
-          "worker payload bytes",
-          "batch digest",
-          "primary header",
-          "separate bottlenecks",
+          "작업자는 거래 묶음의 원문 바이트를 저장한다.",
+          "작업자가 묶음의 요약값을 만든다.",
+          "대표는 그 요약값으로 헤더를 만든다.",
+          "원문 전파와 헤더 처리가 서로를 늦추지 않게 분리한다.",
         ],
         requiredConcepts: ["narwhal-worker-primary-batch-boundary"],
         sectionId: "worker-header",
@@ -153820,13 +153820,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Worker acknowledgement와 primary certificate가 만들어지는 순서를 설명하세요.",
+          "작업자가 저장을 확인하고 대표의 인증서를 만들기까지 어떤 단계를 거칠까?",
         answerChecklist: [
-          "batch dissemination",
-          "worker receipt",
-          "header",
-          "primary votes",
-          "certificate",
+          "묶음을 퍼뜨린다.",
+          "작업자가 저장을 확인한다.",
+          "대표가 헤더를 만든다.",
+          "대표들이 투표한다.",
+          "표가 충분하면 인증서를 만든다.",
         ],
         requiredConcepts: [
           "narwhal-worker-primary-batch-boundary",
@@ -153837,13 +153837,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Narwhal header의 epoch·round·author·payload·parents가 맡는 역할을 설명하세요.",
+          "Narwhal 헤더의 시기와 라운드, 작성자와 원문 정보, 부모는 무엇을 나타낼까?",
         answerChecklist: [
-          "committee domain",
-          "logical round",
-          "single author",
-          "worker digests",
-          "previous certificates",
+          "시기(epoch)로 어느 위원회의 서명인지 확인한다.",
+          "라운드는 논리적인 순서를 나타낸다.",
+          "작성자 한 명을 식별한다.",
+          "원문 필드에 작업자가 보낸 요약값을 넣는다.",
+          "부모 필드는 앞 라운드의 인증서를 가리킨다.",
         ],
         requiredConcepts: ["narwhal-header-vote-certificate-lifecycle"],
         sectionId: "certificate-dag",
@@ -153851,8 +153851,8 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=4,f=1 equal-weight에서 certificate quorum과 두 parent sets의 최소 overlap을 계산하세요.",
-        answerChecklist: ["q=3", "2q-n", "2", "f+1", "not total order"],
+          "n=4, f=1이고 투표권이 같다면 인증서의 정족수는 얼마고 두 부모 집합에서 적어도 몇 개가 겹칠까?",
+        answerChecklist: ["정족수는 q=3이다.", "공통 부모는 최소 2q−n개다.", "계산하면 2개다.", "f+1과 같다.", "이 수만으로 전체 순서가 정해지지는 않는다."],
         requiredConcepts: [
           "narwhal-header-vote-certificate-lifecycle",
           "dag-parent-quorum-overlap",
@@ -153862,14 +153862,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Availability certificate가 보장하는 것과 보장하지 않는 것을 구분하세요.",
+          "가용성 인증서가 있으면 무엇을 보장할 수 있고 무엇을 따로 확인해야 할까?",
         answerChecklist: [
-          "digest integrity",
-          "honest holder premise",
-          "causal parents",
-          "not order",
-          "not execution",
-          "not permanent storage",
+          "요약값으로 무결성을 확인한다.",
+          "정상 보유자가 원문을 보존한다는 가정이 필요하다.",
+          "부모 참조로 인과관계를 잇는다.",
+          "순서를 정하지 않는다.",
+          "실행을 보장하지 않는다.",
+          "영구 저장을 보장하지 않는다.",
         ],
         requiredConcepts: ["narwhal-availability-release-envelope"],
         sectionId: "release",
@@ -153877,13 +153877,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Certificate만 있고 parent나 payload가 local에 없을 때 복구 순서를 설명하세요.",
+          "인증서는 받았지만 부모나 원문이 로컬에 없다면 어떤 순서로 복구할까?",
         answerChecklist: [
-          "verify certificate",
-          "fetch missing parents",
-          "locate workers",
-          "hash payload",
-          "then deliver",
+          "인증서를 검증한다.",
+          "부족한 부모를 가져온다.",
+          "해당 작업자를 찾는다.",
+          "원문을 해시해 요약값을 대조한다.",
+          "확인한 뒤에 전달한다.",
         ],
         requiredConcepts: ["narwhal-causal-payload-retrieval"],
         sectionId: "certificate-dag",
@@ -153891,13 +153891,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Wrong epoch·duplicate signer·invalid parent round·payload digest mismatch negative suite를 설계하세요.",
+          "시기가 다르거나 서명자가 중복된 경우, 부모 라운드나 원문 요약값이 틀린 경우를 어떻게 시험할까?",
         answerChecklist: [
-          "typed domains",
-          "distinct power",
-          "round relation",
-          "digest check",
-          "no state mutation",
+          "서명 대상의 유형과 시기를 구분한다.",
+          "서로 다른 서명자의 투표권만 더한다.",
+          "부모와 자식의 라운드 관계를 확인한다.",
+          "원문의 요약값을 대조한다.",
+          "검증이 실패하면 상태가 바뀌지 않아야 한다.",
         ],
         requiredConcepts: [
           "narwhal-header-vote-certificate-lifecycle",
@@ -153908,13 +153908,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Byzantine author가 payload를 숨겨도 certificate signers에서 복구하는 test를 설계하세요.",
+          "비잔틴 장애가 생긴 작성자가 원문을 주지 않아도 인증서의 다른 서명자에게서 복구할 수 있을지 어떻게 시험할까?",
         answerChecklist: [
-          "quorum signers",
-          "at least honest holder",
-          "request alternatives",
-          "hash parity",
-          "bounded failure",
+          "인증서에 서명해 정족수를 채운 노드를 찾는다.",
+          "적어도 한 곳은 원문을 보관한 정상 노드다.",
+          "다른 보관자에게도 요청한다.",
+          "돌아온 원문의 해시가 같은지 대조한다.",
+          "재시도 한도를 넘기면 실패를 기록한다.",
         ],
         requiredConcepts: ["narwhal-causal-payload-retrieval"],
         sectionId: "certificate-dag",
@@ -153922,13 +153922,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "q=2 disjoint-certificate 반례와 q=3 causal overlap이 total order를 자동 만들지 않는 반례를 작성하세요.",
+          "q=2일 때 서명자가 하나도 겹치지 않는 두 인증서를 만들 수 있고 q=3일 때 부모가 겹쳐도 전체 순서가 정해지지 않는 예는 무엇일까?",
         answerChecklist: [
-          "two disjoint sets",
-          "conflicting headers",
-          "q3 overlap",
-          "independent vertices",
-          "ordering rule needed",
+          "서로 겹치지 않는 두 집합을 고른다.",
+          "두 집합이 충돌하는 헤더를 각각 인증할 수 있다.",
+          "정족수가 3이면 집합이 겹친다.",
+          "서로 독립인 정점이 남을 수 있다.",
+          "순서를 정할 규칙이 따로 필요하다.",
         ],
         requiredConcepts: [
           "narwhal-header-vote-certificate-lifecycle",
@@ -153940,15 +153940,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Crash·restart·GC 뒤 certificate-to-execution release suite를 설계하세요.",
+          "장애와 재시작, 오래된 기록 정리를 거친 뒤 인증서에서 실행까지의 과정을 어떻게 시험할까?",
         answerChecklist: [
-          "pinned epoch",
-          "certificate store",
-          "payload generation",
-          "causal sync",
-          "deterministic order",
-          "state receipt",
-          "rollback",
+          "검증할 시기를 고정한다.",
+          "인증서 저장소를 확인한다.",
+          "원문을 저장한 세대를 확인한다.",
+          "참조를 따라 과거 기록을 동기화한다.",
+          "같은 규칙으로 실행 순서를 구한다.",
+          "상태 변경 영수증을 확인한다.",
+          "복구가 실패하면 안전하게 되돌린다.",
         ],
         requiredConcepts: [
           "narwhal-availability-release-envelope",
@@ -153963,60 +153963,60 @@ export const ARTICLE_LEARNING: Readonly<
           "Narwhal and Tusk: A DAG-based Mempool and Efficient BFT Consensus v4",
         href: "https://arxiv.org/abs/2105.11827v4",
         problem:
-          "Reliable transaction dissemination과 ordering의 leader bottleneck을 분리해야 합니다.",
+          "안정적으로 거래를 전파하는 일과 거래 순서를 정하는 일을 나눠 리더 한 곳에 부하가 몰리지 않게 한다.",
         contribution:
-          "Worker/primary scale-out, availability certificate와 causal DAG mempool을 제시합니다.",
+          "작업자와 대표를 늘려 확장하는 구조와 가용성 인증서, 인과관계를 담은 DAG 기반 거래 대기열을 제시했다.",
         assumptions:
-          "Authenticated committee, n=3f+1, Byzantine faults와 논문의 worker·network model을 사용합니다.",
+          "인증된 위원회와 n=3f+1, 비잔틴 장애, 논문의 작업자와 네트워크 모델을 가정한다.",
         evidenceScope:
-          "Narwhal/Tusk v4 protocol construction과 보안 직관에 한정합니다.",
+          "Narwhal/Tusk v4의 프로토콜 구성과 안전성의 원리를 다룬다.",
         notClaim:
-          "보고 TPS·latency가 다른 hardware나 current Sui protocol의 고정 성능이라는 뜻은 아닙니다.",
+          "논문의 초당 거래량(TPS)과 지연 시간은 다른 장비나 현재 Sui의 고정 성능이 아니다.",
         sectionId: "paper-narwhal-tusk",
       },
       {
         title: "MystenLabs/narwhal commit e67f915 — primary types",
         href: "https://github.com/MystenLabs/narwhal/blob/e67f91530e6bd4ef7808e42f548f07e58764ec5b/types/src/primary.rs",
         problem:
-          "Header·vote·certificate bytes와 검증 domain을 implementation에서 고정해야 합니다.",
+          "코드에서 헤더와 표, 인증서의 바이트 형식과 검증 범위를 고정해야 한다.",
         contribution:
-          "Header, Vote, Certificate structures와 epoch·signature·stake verification을 구현합니다.",
+          "Header와 Vote, Certificate 자료구조와 시기, 서명 및 지분 검증을 구현했다.",
         assumptions:
-          "Archived repository exact commit e67f915와 matching committee/worker cache를 사용합니다.",
+          "보관된 저장소의 커밋 e67f915와 이에 맞는 위원회 및 작업자 캐시를 쓴다.",
         evidenceScope:
-          "Historical Narwhal implementation의 primary message validation에 한정합니다.",
+          "과거 Narwhal 구현에서 대표가 메시지를 검증하는 부분만 다룬다.",
         notClaim:
-          "Maintained current Sui consensus source나 production security support를 나타내지 않습니다.",
+          "유지보수 중인 현재 Sui 합의 코드나 운영 환경의 보안 지원을 나타내지 않는다.",
         sectionId: "paper-narwhal-types-e67",
       },
       {
         title: "MystenLabs/narwhal commit e67f915 — worker quorum waiter",
         href: "https://github.com/MystenLabs/narwhal/blob/e67f91530e6bd4ef7808e42f548f07e58764ec5b/worker/src/quorum_waiter.rs",
         problem:
-          "Payload batch를 여러 workers에 저장하고 충분한 저장 확인 뒤에만 primary 경로로 넘겨야 합니다.",
+          "여러 작업자가 거래 묶음을 저장하고 저장 확인을 충분히 받은 뒤에만 대표에게 넘겨야 한다.",
         contribution:
-          "Batch broadcast, acknowledgement power 합산과 quorum threshold 판정을 구현합니다.",
+          "거래 묶음을 전파하고 응답자의 투표권을 더해 정족수에 이르렀는지 판단하는 절차를 구현했다.",
         assumptions:
-          "Archived e67f915 process topology, storage와 authenticated network configuration을 사용합니다.",
+          "보관된 커밋 e67f915의 프로세스 구성과 저장소, 인증된 네트워크 설정을 쓴다.",
         evidenceScope:
-          "Pinned worker dissemination과 acknowledgement 경로에 한정합니다.",
+          "해당 구현에서 작업자가 원문을 전파하고 저장을 확인하는 경로를 다룬다.",
         notClaim:
-          "Worker quorum이 primary certificate·total order·application execution을 보장한다는 뜻은 아닙니다.",
+          "작업자 측 정족수를 채워도 대표의 인증서나 전체 순서, 앱의 실행은 보장되지 않는다.",
         sectionId: "paper-narwhal-worker-e67",
       },
       {
         title: "MystenLabs/narwhal commit e67f915 — primary synchronizer",
         href: "https://github.com/MystenLabs/narwhal/blob/e67f91530e6bd4ef7808e42f548f07e58764ec5b/primary/src/synchronizer.rs",
         problem:
-          "Header가 먼저 도착하고 parent certificates나 payload가 없을 때 검증 전 vote를 막아야 합니다.",
+          "부모 인증서나 원문보다 헤더가 먼저 도착해도 검증을 마치기 전까지 투표를 보류해야 한다.",
         contribution:
-          "Missing parents와 (BatchDigest, WorkerId) payload를 별도로 찾아 waiter에 동기화를 요청합니다.",
+          "빠진 부모와 (BatchDigest, WorkerId)가 가리키는 원문을 따로 찾고 대기 처리기에 동기화를 요청한다.",
         assumptions:
-          "Archived e67f915 certificate store, payload store와 worker cache를 사용합니다.",
+          "보관된 커밋 e67f915의 인증서 저장소와 원문 저장소, 작업자 캐시를 쓴다.",
         evidenceScope:
-          "Pinned primary-side missing-data detection에 한정합니다.",
+          "고정한 구현에서 대표 쪽이 누락 데이터를 찾는 과정을 다룬다.",
         notClaim:
-          "모든 지연에서 즉시 fetch되거나 permanent retention이 보장된다는 뜻은 아닙니다.",
+          "통신 지연과 무관하게 원문을 즉시 받을 수 있거나 영구 보관한다는 뜻은 아니다.",
         sectionId: "paper-narwhal-sync-e67",
       },
     ],
@@ -154024,43 +154024,43 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/bullshark-deep": {
     entryLevel: false,
     entryNote:
-      "DAG 합의 지도와 Narwhal 상세편에서 인증서가 만들어지는 과정까지 확인한 뒤, 보류된 L2가 L4와 함께 순서에 들어가는 구간만 확대합니다.",
+      "DAG 합의와 Narwhal 상세편에서 인증서를 만드는 과정을 살폈다. 여기서는 보류한 L2가 L4와 함께 순서에 들어가는 과정을 따라간다.",
     coreIdea:
-      "Bullshark는 인증서 DAG의 부모 참조를 앵커 지지로 해석하고, 결정된 앵커에서 도달할 수 있는 이전 앵커와 미처리 인과적 과거를 같은 규칙으로 펼쳐 공통 순서를 만듭니다.",
+      "Bullshark에서는 인증서 DAG의 부모 참조를 앵커를 지지하는 표로 해석한다. 결정한 앵커에서 거슬러 갈 수 있는 이전 앵커와 아직 처리하지 않은 과거 기록을 같은 규칙으로 펼쳐 공통 순서를 만든다.",
     assumedKnowledge: [
       {
         id: "dag-certified-data-availability",
-        role: "인증서가 데이터 회수 근거이지 전체 순서는 아니라는 경계를 재사용합니다.",
+        role: "인증서는 데이터를 다시 받을 근거를 제공한다. 전체 순서는 따로 정한다.",
       },
       {
         id: "narwhal-header-vote-certificate-lifecycle",
-        role: "Bullshark가 입력으로 읽는 인증서와 부모 digest가 만들어지는 과정을 전제로 합니다.",
+        role: "Bullshark가 읽을 인증서와 부모 요약값을 만드는 과정부터 확인한다.",
       },
       {
         id: "dag-anchor-causal-linearization",
-        role: "앵커의 인과적 과거를 공통 순서로 펼친다는 상위 개념을 구현 수준에서 확장합니다.",
+        role: "앵커에서 도달할 수 있는 기록을 공통 순서로 펼치는 과정을 구현에서 확인한다.",
       },
       {
         id: "dag-order-execution-state-separation",
-        role: "합의 순서와 애플리케이션 실행 결과를 구분합니다.",
+        role: "합의로 정한 순서와 애플리케이션이 실행한 결과를 구분한다.",
       },
     ],
     introducedHere: [
       {
         id: "bullshark-wave-leader-support",
-        role: "Rounds를 wave로 묶고 predefined leader에 DAG child support가 충분한지 판정합니다.",
+        role: "여러 라운드를 한 묶음(wave)으로 나누고 미리 정한 리더를 DAG의 자식들이 충분히 지지하는지 판단한다.",
       },
       {
         id: "bullshark-direct-indirect-leader-commit",
-        role: "현재 supported leader와 causal link가 있는 이전 leaders를 순서대로 commit합니다.",
+        role: "현재 지지를 받은 리더가 참조를 따라 도달할 수 있는 이전 리더를 순서대로 확정한다.",
       },
       {
         id: "bullshark-subdag-deterministic-flatten",
-        role: "Committed leader의 uncommitted ancestors를 stable key로 한 번만 linearize합니다.",
+        role: "확정한 리더의 조상 중 미확정 기록만 골라 정해진 기준에 따라 한 번씩 펼친다.",
       },
       {
         id: "bullshark-variant-liveness-envelope",
-        role: "Partially synchronous implementation과 asynchronous paper variant의 전제를 분리합니다.",
+        role: "부분 동기식 구현과 논문의 비동기식 변형이 가정하는 조건을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -154068,55 +154068,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bullshark-wave-leader-support",
         sectionId: "wave-anchor",
         intuition:
-          "몇 round마다 기준 leader를 정하고 다음 round의 certificate edges가 그 leader를 충분히 지지하는지 봅니다.",
+          "여러 라운드마다 기준이 될 리더를 정하고 다음 라운드의 인증서 간선이 그 리더를 충분히 지지하는지 본다.",
         workedExample:
-          "Archived equal-weight n=4,f=1 implementation은 even-round leader가 round+1에서 2=f+1 support를 얻었는지 확인합니다.",
+          "보관된 구현에서 n=4, f=1이고 투표권이 같을 때는 짝수 라운드의 리더가 바로 다음 라운드(현재 라운드+1)에서 2=f+1표를 얻었는지 확인한다.",
         boundary:
-          "Wave length·leader schedule·support threshold는 paper variant와 pinned implementation을 섞지 않습니다.",
+          "라운드 묶음의 길이와 리더 순서, 지지 기준은 논문의 변형과 고정한 구현에서 따로 확인한다.",
         counterexample:
-          "Leader certificate를 local에서 받았다는 사실만으로 support edge 없이 commit하면 다른 nodes의 DAG에서 같은 결론을 낼 근거가 없습니다.",
+          "한 노드가 지지를 나타내는 간선 없이 리더 인증서를 받았다는 이유만으로 확정하면 다른 노드의 DAG에서는 같은 결론을 내릴 근거가 없다.",
       },
       {
         id: "bullshark-direct-indirect-leader-commit",
         sectionId: "wave-anchor",
         intuition:
-          "새로 결정한 leader에서 과거 leader로 이어지는 causal path를 따라 아직 결정하지 않은 anchors를 회수합니다.",
+          "새로 결정한 리더에서 이전 리더로 이어지는 경로를 따라가며 아직 결정하지 않은 앵커를 찾는다.",
         workedExample:
-          "Leader L4가 support를 받고 L2에 도달하면 node는 L2를 먼저, L4를 나중에 commit합니다.",
+          "L4가 충분한 지지를 받고 L2로 이어지는 경로가 있으면 먼저 L2를 확정하고 다음에 L4를 확정한다.",
         boundary:
-          "Direct/indirect terminology와 randomness·synchrony 조건은 해당 Bullshark variant에 귀속합니다.",
+          "직접 결정과 간접 결정의 뜻과 무작위성 및 동기 조건은 해당 Bullshark 변형에서 확인한다.",
         counterexample:
-          "L4만 즉시 출력하고 reachable L2를 뒤늦게 arrival order로 넣으면 replicas의 sequence가 달라질 수 있습니다.",
+          "L4를 먼저 내보내고 여기서 닿는 L2를 나중에 도착한 순서로 끼워 넣으면 복제본 사이에 순서가 달라질 수 있다.",
       },
       {
         id: "bullshark-subdag-deterministic-flatten",
         sectionId: "ordering",
         intuition:
-          "앵커의 새 인과적 과거를 부모 digest 집합의 순서로 방문하고, 이미 커밋한 인증서를 제외한 뒤 round 기준 안정 정렬로 한 번만 펼칩니다.",
+          "앵커의 과거 기록을 부모 요약값 집합의 순서에 따라 방문한다. 이미 확정한 인증서를 뺀 뒤 라운드별로 안정 정렬해 한 번씩만 내보낸다.",
         workedExample:
-          "L2 하위 DAG를 먼저 출력해 last_committed를 갱신한 뒤, L4에서는 새 인과적 suffix만 consensus index에 이어 붙입니다.",
+          "L2의 하위 DAG를 먼저 내보내고 last_committed를 갱신한다. 이어 L4의 과거 중 새로 처리할 뒷부분만 합의 순번에 덧붙인다.",
         boundary:
-          "e67f915에는 별도의 author 정렬이 없으며, BTreeSet 부모 순회·DFS 방문·stable sort_by_key(round)가 함께 순서를 만듭니다.",
+          "e67f915는 작성자 기준으로 따로 정렬하지 않는다. BTreeSet의 부모 순회와 깊이 우선 탐색(DFS), 순서를 유지하는 sort_by_key(round)가 함께 결과를 정한다.",
         counterexample:
-          "로컬 도착 순서나 순서가 보장되지 않은 HashMap 순회를 합의 tie-break로 쓰면 같은 DAG에서도 출력이 달라질 수 있습니다.",
+          "동률을 풀 때 각자 받은 순서나 순서가 정해지지 않은 HashMap 순회를 쓰면 같은 DAG에서도 출력이 달라질 수 있다.",
       },
       {
         id: "bullshark-variant-liveness-envelope",
         sectionId: "release",
         intuition:
-          "Safety와 progress가 어느 network·coin·leader 전제에서 주장되는지 variant 이름과 함께 기록합니다.",
+          "안전성과 진행성이 어떤 통신 상태와 공통 동전, 리더 조건에 의존하는지 변형 이름과 함께 기록한다.",
         workedExample:
-          "Partial-synchrony implementation은 GST 뒤 honest leader/support를 재생하고 asynchronous variant는 논문이 요구한 common coin path를 별도 검사합니다.",
+          "부분 동기식 구현에서는 GST 뒤 정직한 리더와 충분한 지지가 있는 경우를 재현한다. 비동기식 변형은 논문이 요구하는 공통 동전 경로를 별도로 검사한다.",
         boundary:
-          "Archived commit e67f915의 even-round logic을 전체 Bullshark 논문의 모든 variant로 일반화하지 않습니다.",
+          "보관된 커밋 e67f915의 짝수 라운드 규칙을 Bullshark 논문에 나온 모든 변형에 적용하지 않는다.",
         counterexample:
-          "Partition 중 commit이 멈췄다는 이유로 safety 실패라고 하거나, conflict가 없다는 이유로 liveness도 통과했다고 보면 안 됩니다.",
+          "통신이 끊긴 동안 확정이 멈췄다고 안전성이 깨진 것은 아니다. 충돌이 없다는 사실만으로 진행성까지 확인할 수도 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 입력",
-        relation: "Narwhal이 만든 인증서와 부모 digest를 입력으로 받습니다.",
+        relation: "Narwhal이 만든 인증서와 부모 요약값을 받는다.",
         concepts: [
           "dag-certified-data-availability",
           "narwhal-header-vote-certificate-lifecycle",
@@ -154125,13 +154125,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "01 앵커",
         relation:
-          "다음 라운드 작성자의 부모 참조 stake가 임계값을 넘는지 판정합니다.",
+          "다음 라운드에서 리더를 부모로 참조한 작성자들의 지분이 기준을 채웠는지 확인한다.",
         concepts: ["bullshark-wave-leader-support"],
       },
       {
         label: "02 순서",
         relation:
-          "도달할 수 있는 이전 앵커와 미처리 하위 DAG를 오래된 순서로 내보냅니다.",
+          "경로가 이어지는 이전 앵커와 미처리 하위 DAG를 오래된 순서로 내보낸다.",
         concepts: [
           "bullshark-direct-indirect-leader-commit",
           "bullshark-subdag-deterministic-flatten",
@@ -154139,7 +154139,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 경계",
-        relation: "프로토콜 변형의 진행 조건과 합의·실행 상태를 구분합니다.",
+        relation: "변형마다 진행 조건을 살펴보고 합의 상태와 실행 상태를 구분한다.",
         concepts: [
           "bullshark-variant-liveness-envelope",
           "dag-order-execution-state-separation",
@@ -154151,13 +154151,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Narwhal certificate와 Bullshark leader decision이 각각 담당하는 단계를 구분하세요.",
+          "Narwhal의 인증서와 Bullshark의 리더 결정은 각각 어떤 역할을 할까?",
         answerChecklist: [
-          "data availability",
-          "certificate DAG",
-          "leader support",
-          "order",
-          "not execution",
+          "Narwhal은 데이터를 다시 받을 근거를 만든다.",
+          "인증서가 DAG를 이룬다.",
+          "Bullshark는 리더가 받은 지지를 확인한다.",
+          "전체 순서를 정한다.",
+          "실행 여부는 따로 확인한다.",
         ],
         requiredConcepts: [
           "dag-certified-data-availability",
@@ -154168,13 +154168,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Round·wave·predefined leader·support edge의 관계를 설명하세요.",
+          "라운드를 묶고 미리 리더를 정하면 어떤 간선을 지지 표로 셀까?",
         answerChecklist: [
-          "round vertices",
-          "wave grouping",
-          "leader schedule",
-          "children references",
-          "decision evidence",
+          "각 라운드에 정점이 있다.",
+          "여러 라운드를 한 묶음으로 나눈다.",
+          "미리 정한 순서로 리더를 고른다.",
+          "자식의 부모 참조가 지지를 나타낸다.",
+          "지지 표를 모아 결정 근거를 만든다.",
         ],
         requiredConcepts: ["bullshark-wave-leader-support"],
         sectionId: "wave-anchor",
@@ -154182,13 +154182,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Archived n=4,f=1 Bullshark implementation에서 even-round leader의 f+1 support를 계산하세요.",
+          "보관된 Bullshark 구현에서 n=4, f=1일 때 짝수 라운드 리더의 지지 기준 f+1은 얼마일까?",
         answerChecklist: [
-          "validity threshold",
-          "f+1=2",
-          "distinct child authors",
-          "historical committee",
-          "pinned source",
+          "고정 구현의 유효성 기준을 적용한다.",
+          "f+1=2다.",
+          "리더를 가리키는 서로 다른 자식 작성자의 표를 센다.",
+          "당시 위원회 명부를 기준으로 삼는다.",
+          "고정해 둔 소스에서 확인한다.",
         ],
         requiredConcepts: ["bullshark-wave-leader-support"],
         sectionId: "wave-anchor",
@@ -154196,13 +154196,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Direct leader commit과 reachable earlier leader 회수 순서를 설명하세요.",
+          "지지를 받은 리더와 그 리더에서 도달할 수 있는 이전 리더를 어떤 순서로 확정할까?",
         answerChecklist: [
-          "current supported leader",
-          "causal link",
-          "previous leader",
-          "oldest first",
-          "no gap",
+          "지지가 충분한 현재 리더를 찾는다.",
+          "부모를 따라가는 경로를 확인한다.",
+          "이전 리더를 찾는다.",
+          "오래된 리더부터 확정한다.",
+          "이어지는 리더를 빠뜨리지 않는다.",
         ],
         requiredConcepts: ["bullshark-direct-indirect-leader-commit"],
         sectionId: "wave-anchor",
@@ -154210,14 +154210,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "고정 구현이 committed leader의 인증서 하위 DAG를 한 줄로 만드는 단계를 설명하세요.",
+          "고정한 구현은 확정한 리더의 하위 DAG를 어떤 절차로 한 줄로 펼칠까?",
         answerChecklist: [
-          "BTreeSet parents",
-          "DFS",
-          "exclude committed",
-          "GC filter",
-          "stable round sort",
-          "consensus index",
+          "BTreeSet에 부모를 보관한다.",
+          "깊이 우선 탐색(DFS)을 한다.",
+          "이미 확정한 인증서는 뺀다.",
+          "오래된 자료 정리 기준을 적용한다.",
+          "같은 라운드 안의 순서를 유지하며 라운드별로 정렬한다.",
+          "합의 순번을 부여한다.",
         ],
         requiredConcepts: ["bullshark-subdag-deterministic-flatten"],
         sectionId: "ordering",
@@ -154225,13 +154225,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bullshark safety와 liveness의 network assumptions를 따로 설명하세요.",
+          "Bullshark에서 안전성과 진행성은 통신 상태에 대해 각각 무엇을 가정할까?",
         answerChecklist: [
-          "safety under delay",
-          "variant name",
-          "GST or asynchronous coin",
-          "honest power",
-          "eventual progress",
+          "메시지가 늦어도 안전해야 한다.",
+          "어떤 변형을 다루는지 밝힌다.",
+          "GST 뒤의 통신 조건이나 비동기 버전의 공통 동전을 따진다.",
+          "정직한 참여자의 투표권을 확인한다.",
+          "필요한 조건에서 결국 진행해야 한다.",
         ],
         requiredConcepts: [
           "bullshark-variant-liveness-envelope",
@@ -154242,13 +154242,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Unsupported L2와 supported L4가 있을 때 indirect commit 가능 여부를 causal links별로 재생하세요.",
+          "L2의 지지는 모자라고 L4의 지지는 충분할 때 두 앵커 사이의 경로에 따라 L2의 간접 확정 여부는 어떻게 달라질까?",
         answerChecklist: [
-          "L4 support",
-          "L4 reaches L2",
-          "commit L2 then L4",
-          "no link skip",
-          "same output",
+          "L4의 지지를 확인한다.",
+          "L4에서 L2로 갈 수 있는지 확인한다.",
+          "길이 있으면 L2를 먼저 확정하고 L4를 잇는다.",
+          "길이 없으면 이전 앵커를 건너뛴다.",
+          "정상 노드가 같은 순서를 출력한다.",
         ],
         requiredConcepts: ["bullshark-direct-indirect-leader-commit"],
         sectionId: "wave-anchor",
@@ -154256,14 +154256,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 DAG를 다른 도착 순서로 넣어도 e67f915의 출력이 같아지는 근거를 자료구조와 함께 설명하세요.",
+          "같은 DAG가 다른 순서로 도착해도 e67f915의 출력이 같아지는 데 어떤 자료구조와 규칙이 쓰일까?",
         answerChecklist: [
-          "same certificates",
-          "BTreeSet parent digests",
-          "DFS encounter order",
-          "stable sort by round",
-          "dedup",
-          "identical consensus sequence",
+          "같은 인증서 집합을 준다.",
+          "BTreeSet에서 부모 요약값의 순서를 얻는다.",
+          "깊이 우선 탐색에서 만나는 순서를 확인한다.",
+          "같은 라운드의 순서를 유지하며 라운드별로 정렬한다.",
+          "중복을 제거한다.",
+          "합의 순서가 일치하는지 확인한다.",
         ],
         requiredConcepts: ["bullshark-subdag-deterministic-flatten"],
         sectionId: "ordering",
@@ -154271,13 +154271,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Leader omission·Byzantine equivocation·partition에서 safety와 liveness oracle을 분리하세요.",
+          "리더가 제안을 빠뜨리거나 한 작성자가 서로 다른 블록을 보내거나 통신이 끊겼을 때 안전성과 진행성을 어떻게 따로 판단할까?",
         answerChecklist: [
-          "conflict zero",
-          "support validation",
-          "stall allowed",
-          "network recovery",
-          "eventual commit",
+          "충돌하는 결정이 없어야 한다.",
+          "리더의 지지 근거를 검증한다.",
+          "통신이 끊긴 동안에는 멈출 수 있다.",
+          "네트워크 연결을 회복한다.",
+          "진행 조건이 갖춰지면 결국 확정해야 한다.",
         ],
         requiredConcepts: ["bullshark-variant-liveness-envelope"],
         sectionId: "release",
@@ -154285,14 +154285,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Archived source restart·GC와 paper variant를 섞지 않는 release suite를 설계하세요.",
+          "보관된 구현의 재시작과 오래된 자료 정리를 논문의 다른 변형과 구분해 출시 전에 어떻게 시험할까?",
         answerChecklist: [
-          "exact commit",
-          "variant manifest",
-          "last committed map",
-          "DAG reconstruction",
-          "state parity",
-          "rollback",
+          "정확한 커밋을 기록한다.",
+          "어느 변형인지 명시한다.",
+          "마지막으로 확정한 위치를 담은 맵을 확인한다.",
+          "DAG를 복원한다.",
+          "복구 뒤 상태가 같은지 확인한다.",
+          "실패하면 되돌릴 절차를 둔다.",
         ],
         requiredConcepts: [
           "bullshark-variant-liveness-envelope",
@@ -154306,59 +154306,59 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Bullshark: The Partially Synchronous Version v1",
         href: "https://arxiv.org/abs/2209.05633v1",
         problem:
-          "인증서 DAG에서 별도 합의 메시지 없이 앵커와 전체 순서를 결정해야 합니다.",
+          "인증서 DAG에서 별도의 합의 메시지 없이 앵커와 전체 순서를 결정해야 한다.",
         contribution:
-          "짝수 라운드 앵커, 다음 홀수 라운드의 f+1표, 이전 앵커 회수와 결정적 인과 이력 출력을 설명합니다.",
+          "짝수 라운드 앵커와 다음 홀수 라운드의 f+1표로 이전 앵커를 찾고 과거 기록을 항상 같은 순서로 내보내는 방법을 설명한다.",
         assumptions:
-          "n=3f+1, reliable·non-equivocating·complete DAG와 GST 이후 부분 동기 네트워크를 사용합니다.",
-        evidenceScope: "이 글의 L2·L4 앵커와 직접·간접 결정 흐름입니다.",
+          "n=3f+1이고 DAG는 신뢰할 수 있으며 모순이나 누락이 없다고 가정한다. GST 뒤에는 부분 동기 통신 조건을 만족한다.",
+        evidenceScope: "이 글의 L2와 L4를 직접 또는 간접 결정하는 사례에 적용한다.",
         notClaim:
-          "비동기 Bullshark v3의 4라운드 wave와 같은 규칙이라는 뜻은 아닙니다.",
+          "비동기식 Bullshark v3의 4라운드 묶음과 구분한다.",
         sectionId: "paper-bullshark-partial",
       },
       {
         title: "MystenLabs/narwhal commit e67f915 — bullshark.rs",
         href: "https://github.com/MystenLabs/narwhal/blob/e67f91530e6bd4ef7808e42f548f07e58764ec5b/consensus/src/bullshark.rs",
         problem:
-          "Certificate arrival마다 supported leaders와 commit sequence를 deterministic하게 갱신해야 합니다.",
+          "인증서가 도착할 때마다 지지를 받은 리더와 확정 순서를 일관된 규칙으로 갱신해야 한다.",
         contribution:
-          "Even-round leader selection, f+1 support, prior leader recovery와 sub-DAG ordering을 구현합니다.",
+          "짝수 라운드 리더 선택과 f+1표 지지 확인, 이전 리더 찾기와 하위 DAG 정렬을 구현한다.",
         assumptions:
-          "Archived exact commit e67f915의 Committee, ConsensusState와 GC configuration을 사용합니다.",
+          "보관된 커밋 e67f915의 Committee와 ConsensusState, 오래된 자료 정리 설정을 쓴다.",
         evidenceScope:
-          "Historical standalone partially synchronous Bullshark implementation에 한정합니다.",
+          "과거에 단독으로 실행했던 부분 동기식 Bullshark 구현을 다룬다.",
         notClaim:
-          "Paper의 asynchronous variant나 current Sui Mysticeti implementation을 나타내지 않습니다.",
+          "논문의 비동기식 변형이나 현재 Sui의 Mysticeti 구현으로 일반화하지 않는다.",
         sectionId: "paper-bullshark-e67",
       },
       {
         title: "MystenLabs/narwhal commit e67f915 — consensus ordering utils",
         href: "https://github.com/MystenLabs/narwhal/blob/e67f91530e6bd4ef7808e42f548f07e58764ec5b/consensus/src/utils.rs",
         problem:
-          "Committed leader의 하위 DAG를 도착 순서와 무관한 인증서 순서로 펼쳐야 합니다.",
+          "확정한 리더의 하위 DAG를 도착한 순서에 관계없이 같은 순서로 펼쳐야 한다.",
         contribution:
-          "이전 리더 경로 검사와 BTreeSet 부모 순회·DFS·중복 제거·GC 필터·round 안정 정렬을 구현합니다.",
+          "이전 리더 경로를 확인하고 BTreeSet에서 부모를 순회한다. 깊이 우선 탐색(DFS)과 중복 제거, 오래된 자료를 거르는 조건과 라운드별 안정 정렬을 구현한다.",
         assumptions:
-          "e67f915의 Header.parents 자료구조, 검증된 DAG와 일치하는 consensus state를 사용합니다.",
+          "e67f915의 Header.parents 자료구조와 검증한 DAG, 여기에 맞는 합의 상태를 쓴다.",
         evidenceScope:
-          "고정 구현의 leader 회수와 하위 DAG 평탄화 경로에 한정합니다.",
+          "고정한 구현에서 리더를 찾고 하위 DAG를 한 줄로 펼치는 절차를 다룬다.",
         notClaim:
-          "거래 실행 성공, 현재 Sui linearizer나 보편적인 author tie-break를 규정하지 않습니다.",
+          "거래 실행의 성공 여부나 현재 Sui의 정렬 방식, 작성자로 동률을 푸는 보편적인 규칙은 규정하지 않는다.",
         sectionId: "paper-bullshark-utils-e67",
       },
       {
         title: "Bullshark: DAG BFT Protocols Made Practical v3",
         href: "https://arxiv.org/abs/2201.05677v3",
         problem:
-          "비동기 진행을 보존하면서 동기적인 구간에는 낮은 지연의 fast path를 제공해야 합니다.",
+          "비동기 환경에서 진행성을 유지하면서 동기 구간에는 지연을 줄이는 빠른 경로를 제공해야 한다.",
         contribution:
-          "4라운드 wave, steady-state·fallback leaders, vote type과 common coin을 결합합니다.",
+          "4라운드 묶음에 정상 경로와 대체 경로의 리더, 투표 유형과 공통 동전을 결합한다.",
         assumptions:
-          "n=3f+1 authenticated committee, reliable broadcast와 논문의 global perfect coin을 사용합니다.",
+          "n=3f+1인 인증된 위원회와 신뢰할 수 있는 브로드캐스트, 논문의 전역 완전 동전(global perfect coin)을 가정한다.",
         evidenceScope:
-          "비동기 변형의 leader·wave·liveness 경계를 부분 동기식 구현과 구분합니다.",
+          "비동기식 변형의 리더와 라운드 묶음, 진행성 조건을 부분 동기식 구현과 구분한다.",
         notClaim:
-          "e67f915의 standalone bullshark.rs가 이 전체 알고리즘을 구현한다는 뜻은 아닙니다.",
+          "e67f915의 독립 실행 파일 bullshark.rs가 이 알고리즘 전체를 구현했다는 뜻은 아니다.",
         sectionId: "paper-bullshark-full",
       },
     ],
@@ -154366,26 +154366,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/autobahn-deep": {
     entryLevel: true,
     entryNote:
-      "Alice→Bob batch가 한 replica lane의 car가 되고 f+1 PoA를 얻은 뒤, n개 lane tips의 cut으로 합의·동기화·order되는 흐름부터 시작합니다.",
+      "Alice가 Bob에게 보내는 거래 묶음을 한 복제본의 차선에 싣는다. 그 자동차가 f+1표로 PoA를 얻으면 n개 차선의 끝점을 담은 목록으로 합의하고 원문을 동기화해 순서를 정한다.",
     coreIdea:
-      "Autobahn은 replica별 chained lanes가 blip 중에도 data를 전파하게 하고, consensus는 certified tips의 작은 cut만 결정해 backlog 크기와 무관한 agreement cost와 recovery를 노립니다.",
+      "Autobahn의 복제본들은 통신이 잠깐 불안정해도 자기 차선에 데이터를 이어 붙여 퍼뜨릴 수 있다. 합의는 인증된 끝점을 담은 작은 목록만 결정한다. 밀린 거래가 늘어도 합의 비용이 따라 늘지 않도록 해 복구를 돕는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "autobahn-car-poa-lane-chain",
-        role: "Lane position·parent proposal과 f+1 matching votes를 car PoA로 연결합니다.",
+        role: "차선 안의 위치와 부모 제안을 확인하고 일치하는 표 f+1개로 자동차의 PoA를 만든다.",
       },
       {
         id: "autobahn-certified-tip-cut-zip",
-        role: "각 lane의 certified tip vector를 합의하고 새 suffix를 deterministic zipping합니다.",
+        role: "차선별 인증 끝점을 모은 목록에 합의한 뒤 새로 붙은 부분을 같은 규칙으로 엮는다.",
       },
       {
         id: "autobahn-prepare-confirm-fast-view",
-        role: "Prepare/Confirm slow path, all-node fast quorum과 TC view recovery를 분리합니다.",
+        role: "준비와 확인을 거치는 느린 경로, 전원이 투표하는 빠른 경로, TC로 뷰를 바꾸며 복구하는 과정을 구분한다.",
       },
       {
         id: "autobahn-seamless-backlog-release",
-        role: "Blip 중 lane backlog와 cut commit·payload sync·execution을 별도 측정합니다.",
+        role: "통신 장애 중 차선에 밀린 작업량과 목록 확정, 원문 동기화와 실행 시간을 따로 잰다.",
       },
     ],
     conceptExplanations: [
@@ -154393,56 +154393,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "autobahn-car-poa-lane-chain",
         sectionId: "lanes-cut",
         intuition:
-          "각 replica가 자기 차선에서 앞차를 가리키는 batch를 내고 일부 correct holder가 있음을 작은 영수증으로 남깁니다.",
+          "각 복제본은 자기 차선에서 앞 자동차를 가리키며 거래 묶음을 싣는다. 정상 보유자가 있다는 증거를 작은 영수증으로 남긴다.",
         workedExample:
-          "n=4,f=1이면 같은 (lane,position,digest)에 2=f+1 votes가 모여 PoA가 되고 다음 car가 이를 포함합니다.",
+          "n=4, f=1이면 같은 차선과 위치, 요약값에 2=f+1표가 모여 PoA가 된다. 다음 자동차가 이 PoA를 담는다.",
         boundary:
-          "f+1 PoA는 적어도 한 honest holder를 뜻하지만 Byzantine lane의 equivocation을 금지하지 않습니다.",
+          "f+1표로 만든 PoA가 있으면 정상 보유자가 적어도 한 곳 남는다. 비잔틴 장애가 생긴 차선에서 같은 위치에 여러 자동차를 제안할 가능성은 있다.",
         counterexample:
-          "같은 position의 서로 다른 cars가 각각 Byzantine+다른 honest vote를 얻을 수 있으므로 PoA를 non-equivocation QC로 쓰면 안 됩니다.",
+          "같은 위치의 두 자동차에 비잔틴 복제본과 서로 다른 정상 복제본이 각각 투표할 수 있다. PoA는 분기가 없다는 정족수 인증서로 쓸 수 없다.",
       },
       {
         id: "autobahn-certified-tip-cut-zip",
         sectionId: "lanes-cut",
         intuition:
-          "n개 lane 전체를 복사하지 않고 각 lane의 마지막 certified position만 vector로 합의합니다.",
+          "n개 차선의 전체 기록을 복사할 필요 없이 각 차선의 마지막 인증 위치를 모은 목록에 합의한다.",
         workedExample:
-          "Cut [2,2,2,3]이 commit되면 last-commit 이후 각 lane suffix를 lane·position deterministic zipper로 한 sequence에 넣습니다.",
+          "목록 [2,2,2,3]을 확정하면 차선별 마지막 확정 위치 뒤의 새 구간을 차선과 위치에 따른 같은 규칙으로 한 줄로 엮는다.",
         boundary:
-          "Cut vote 전에 payload 전체를 가질 필요는 없지만 execution 전에 missing suffix를 검증해 sync해야 합니다.",
+          "목록에 투표하기 전까지 원문을 모두 받을 필요는 없다. 다만 실행 전에는 빠진 부분을 검증하고 동기화해야 한다.",
         counterexample:
-          "Non-monotonic later cut의 old positions를 다시 출력하면 duplicate transaction이 생깁니다.",
+          "다음 목록이 이전보다 낮은 위치를 가리킬 때 이미 처리한 위치까지 다시 출력하면 거래가 중복된다.",
       },
       {
         id: "autobahn-prepare-confirm-fast-view",
         sectionId: "commit-recovery",
         intuition:
-          "일반 view는 PrepareQC를 Confirm으로 durable하게 만들고, gracious interval의 all-node votes만 second phase를 생략합니다.",
+          "일반 뷰에서는 Confirm으로 여러 노드에 PrepareQC가 남도록 한다. 통신 상태가 좋은 구간에서 모든 노드의 표를 받아야 두 번째 단계를 생략할 수 있다.",
         workedExample:
-          "n=4,f=1에서 slow path는 3 Prep-Votes와 3 Confirm-Acks, fast path는 all 4 Prep-Votes를 요구합니다.",
+          "n=4, f=1이면 느린 경로에는 준비 표(Prep-Vote) 3개와 확인 응답(Confirm-Ack) 3개가 필요하다. 빠른 경로에는 준비 표 4개가 모두 필요하다.",
         boundary:
-          "Fast quorum·PrepareQC·CommitQC·TC는 서로 다른 evidence이며 fixed timeout이나 BLS 사용은 core protocol 전제가 아닙니다.",
+          "빠른 경로의 정족수와 PrepareQC, CommitQC, TC는 각각 증명하는 사실이 다르다. 고정된 제한 시간이나 BLS 사용은 핵심 프로토콜의 필수 조건이 아니다.",
         counterexample:
-          "3 Prep-Votes만으로 fast commit하고 view를 바꾸면 새 leader가 그 proposal evidence를 보지 못할 수 있습니다.",
+          "준비 표 3개만으로 빠른 경로에서 확정하고 뷰를 바꾸면 새 주 노드가 그 제안의 근거를 보지 못할 수 있다.",
       },
       {
         id: "autobahn-seamless-backlog-release",
         sectionId: "release",
         intuition:
-          "Agreement는 backlog 길이가 아니라 lane tips만 다루고, missing data sync는 consensus와 병렬로 진행합니다.",
+          "합의는 밀린 작업의 길이와 관계없이 차선의 끝점만 다룬다. 빠진 데이터의 동기화는 합의와 병렬로 진행한다.",
         workedExample:
-          "3초 blip 동안 각 lane이 20 cars 전진해도 회복 뒤 cut 하나가 80-car frontier를 참조하되 bytes fetch·execution latency는 따로 잽니다.",
+          "통신이 불안한 3초 동안 차선마다 자동차 20개가 더 들어오면 회복 뒤 목록 하나로 80개를 가리킨다. 원문 수신과 실행에 걸리는 시간은 따로 잰다.",
         boundary:
-          "Safety는 synchrony 없이, liveness·seamlessness는 paper의 good interval과 offered-load/network capacity 조건에서 주장합니다.",
+          "동기성이 없어도 안전성은 성립한다. 진행성과 원활한 회복은 논문이 정한 좋은 구간과 유입 부하, 네트워크 용량 조건에서 성립한다.",
         counterexample:
-          "Cut commit 시간만 재고 payload sync가 backlog만큼 지연된 사실을 숨기면 client latency hangover가 남습니다.",
+          "목록을 확정하기까지의 시간만 재면 밀린 작업량에 비례해 원문 동기화가 늦어져 고객이 더 기다린 시간을 놓친다.",
       },
     ],
     conceptStages: [
       {
         label: "00 model",
         relation:
-          "Partial synchrony, finality와 generic lane/cut 정본을 재사용합니다.",
+          "앞에서 배운 부분 동기성과 최종 확정, 차선과 끝점 목록의 개념을 적용한다.",
         concepts: [
           "partial-synchrony-gst",
           "consensus-safety-liveness",
@@ -154451,12 +154451,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 lanes",
-        relation: "Cars와 PoA가 lane histories를 만듭니다.",
+        relation: "자동차와 PoA가 차선별 기록을 만든다.",
         concepts: ["autobahn-car-poa-lane-chain"],
       },
       {
         label: "02 cut",
-        relation: "Certified tips와 consensus evidence를 commit·zip합니다.",
+        relation: "인증을 받은 끝점 목록을 합의 증거에 따라 확정하고 새 구간을 엮는다.",
         concepts: [
           "autobahn-certified-tip-cut-zip",
           "autobahn-prepare-confirm-fast-view",
@@ -154464,7 +154464,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 release",
-        relation: "Blip backlog·sync·execution을 같은 trace로 검증합니다.",
+        relation: "통신 장애로 밀린 작업과 동기화, 실행을 같은 기록에서 검증한다.",
         concepts: [
           "autobahn-seamless-backlog-release",
           "dag-order-execution-state-separation",
@@ -154475,13 +154475,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Autobahn의 lane·car·passenger·PoA·tip을 Alice→Bob batch로 설명하세요.",
+          "Alice가 Bob에게 보내는 거래 묶음에서 차선과 자동차, 승객과 PoA, 끝점은 각각 무엇일까?",
         answerChecklist: [
-          "owner lane",
-          "positioned proposal",
-          "batch passenger",
-          "f+1 votes",
-          "latest certified tip",
+          "각 복제본은 자기 차선을 갖는다.",
+          "차선 안의 위치를 붙인 제안이 자동차다.",
+          "승객은 거래 묶음이다.",
+          "f+1표로 가용성을 증명한다.",
+          "인증받은 가장 최근 자동차가 끝점이다.",
         ],
         requiredConcepts: ["autobahn-car-poa-lane-chain"],
         sectionId: "lanes-cut",
@@ -154489,13 +154489,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=4,f=1에서 car PoA threshold와 honest-holder 하한을 계산하세요.",
+          "n=4, f=1이면 자동차의 PoA에 필요한 표 수와 정상 보유자의 최소 인원은 얼마일까?",
         answerChecklist: [
-          "f+1=2",
-          "distinct votes",
-          "at most one Byzantine",
-          "at least one honest",
-          "not non-equivocation",
+          "f+1=2표가 필요하다.",
+          "서로 다른 복제본의 표를 센다.",
+          "비잔틴 장애는 많아야 한 곳이다.",
+          "정상 보유자가 적어도 한 곳 남는다.",
+          "같은 위치의 자동차가 하나뿐임을 보장하지 않는다.",
         ],
         requiredConcepts: ["autobahn-car-poa-lane-chain"],
         sectionId: "lanes-cut",
@@ -154503,13 +154503,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cut [2,2,2,3]이 commit될 때 각 lane에서 무엇을 새로 order하는지 설명하세요.",
+          "끝점 목록 [2,2,2,3]을 확정할 때 각 차선에서 무엇을 새로 순서에 넣을까?",
         answerChecklist: [
-          "last committed position",
-          "tip vector",
-          "new suffix",
-          "deterministic zip",
-          "dedup",
+          "차선마다 마지막으로 확정한 위치를 확인한다.",
+          "새 목록의 끝점 위치와 대조한다.",
+          "뒤에 새로 붙은 구간만 고른다.",
+          "같은 규칙으로 여러 차선을 한 줄로 엮는다.",
+          "중복 출력을 막는다.",
         ],
         requiredConcepts: ["autobahn-certified-tip-cut-zip"],
         sectionId: "lanes-cut",
@@ -154517,13 +154517,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=4,f=1에서 slow path와 fast path vote thresholds를 비교하세요.",
+          "n=4, f=1일 때 느린 경로와 빠른 경로에는 각각 어떤 표가 몇 개 필요할까?",
         answerChecklist: [
-          "PrepareQC 3",
-          "ConfirmAck 3",
-          "fast all 4",
-          "different durability",
-          "no threshold substitution",
+          "준비 표 3개로 PrepareQC를 만든다.",
+          "느린 경로에서 확인 응답 3개가 필요하다.",
+          "빠른 경로에는 준비 표 4개가 모두 필요하다.",
+          "다음 뷰에서 보존할 증거가 다르다.",
+          "두 기준을 서로 바꿔 쓸 수 없다.",
         ],
         requiredConcepts: ["autobahn-prepare-confirm-fast-view"],
         sectionId: "commit-recovery",
@@ -154531,13 +154531,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TC 형성에서 f+1 timeout relay와 2f+1 certificate의 역할을 구분하세요.",
+          "시간 초과 메시지 f+1개를 보고 전파하는 일과 2f+1개로 TC를 만드는 일은 어떤 차이가 있을까?",
         answerChecklist: [
-          "one honest complaint",
-          "relay",
-          "three timeouts",
-          "advance view",
-          "recover evidence",
+          "정상 복제본의 보고가 적어도 하나 있다.",
+          "다른 복제본도 시간 초과 메시지를 전파한다.",
+          "세 개로 시간 초과 인증서를 만든다.",
+          "다음 뷰를 연다.",
+          "앞선 제안과 인증 근거를 복구한다.",
         ],
         requiredConcepts: ["autobahn-prepare-confirm-fast-view"],
         sectionId: "commit-recovery",
@@ -154545,13 +154545,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cut commit과 payload sync·transaction execution을 같은 완료로 부르면 안 되는 이유를 설명하세요.",
+          "목록 확정과 원문 동기화, 거래 실행의 완료 여부를 왜 따로 확인해야 할까?",
         answerChecklist: [
-          "small cut agreement",
-          "missing lane history",
-          "hash verify",
-          "deterministic order",
-          "application receipt",
+          "짧은 끝점 목록에 합의한다.",
+          "빠진 차선 기록을 받는다.",
+          "해시를 검증한다.",
+          "같은 규칙으로 순서를 정한다.",
+          "앱의 상태 변경 영수증을 확인한다.",
         ],
         requiredConcepts: [
           "autobahn-seamless-backlog-release",
@@ -154562,13 +154562,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 lane position에 두 PoA가 생기는 Byzantine equivocation 반례와 안전한 cut 처리법을 설계하세요.",
+          "같은 차선의 한 위치에 PoA가 둘 생길 수 있는 이유는 무엇이고 이때 끝점 목록을 어떻게 처리해야 안전할까?",
         answerChecklist: [
-          "two digests",
-          "f+1 each possible",
-          "no PoA non-equivocation",
-          "consensus cut one value",
-          "discard other suffix",
+          "같은 위치에 다른 두 요약값이 있을 수 있다.",
+          "각각 f+1표를 받을 수 있다.",
+          "PoA만으로 분기가 없다고 보장할 수 없다.",
+          "끝점 목록에 합의해 한 값을 고른다.",
+          "선택하지 않은 뒷부분은 출력에서 뺀다.",
         ],
         requiredConcepts: [
           "autobahn-car-poa-lane-chain",
@@ -154579,14 +154579,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Fast commit candidate가 view change될 때 highQC·f+1 highProp recovery를 재생하세요.",
+          "빠른 경로의 확정 후보가 있을 때 뷰를 바꾸면 highQC와 f+1개 보고서의 highProp을 어떻게 이용해 복구할까?",
         answerChecklist: [
-          "all-node fast votes",
-          "TC 3",
-          "highQC",
-          "highProp in f+1",
-          "same reproposal",
-          "no conflict",
+          "빠른 경로에는 모두의 준비 표가 필요하다.",
+          "Timeout 3개로 TC를 만든다.",
+          "highQC를 확인한다.",
+          "f+1개 보고에 나온 highProp을 확인한다.",
+          "보존할 제안을 그대로 다시 낸다.",
+          "충돌하는 결정이 없어야 한다.",
         ],
         requiredConcepts: ["autobahn-prepare-confirm-fast-view"],
         sectionId: "commit-recovery",
@@ -154594,14 +154594,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Non-monotonic cuts와 concurrent slots에서 duplicate-free execution fixture를 설계하세요.",
+          "이전보다 낮은 위치가 포함된 목록과 동시에 진행되는 여러 자리에서 중복 실행이 없는지 어떻게 시험할까?",
         answerChecklist: [
-          "per-lane last commit",
-          "old positions ignored",
-          "slot order",
-          "suffix zip",
-          "single execution",
-          "state digest",
+          "차선마다 마지막으로 확정한 위치를 기록한다.",
+          "과거 위치는 건너뛴다.",
+          "자리 순서를 지킨다.",
+          "새로 붙은 부분만 한 줄로 엮는다.",
+          "거래를 한 번만 실행한다.",
+          "상태 요약값이 같은지 본다.",
         ],
         requiredConcepts: ["autobahn-certified-tip-cut-zip"],
         sectionId: "release",
@@ -154609,15 +154609,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Blip 길이와 backlog를 바꿔 safety·liveness·hangover를 분리 측정하는 release suite를 설계하세요.",
+          "통신 장애의 길이와 밀린 거래량을 바꾸며 안전성과 진행성, 회복 뒤 남는 지연을 어떻게 따로 측정할까?",
         answerChecklist: [
-          "conflict zero",
-          "good interval",
-          "offered load",
-          "cut commit",
-          "payload sync",
-          "backlog drain",
-          "rollback",
+          "충돌하는 결정은 없어야 한다.",
+          "통신이 좋은 구간을 구분한다.",
+          "들어오는 부하를 기록한다.",
+          "끝점 목록을 확정한 시각을 잰다.",
+          "원문을 동기화한 시각을 잰다.",
+          "밀린 거래를 모두 처리하는 시간을 잰다.",
+          "실패하면 아직 확정하지 않은 제안과 캐시만 되돌린다.",
         ],
         requiredConcepts: [
           "autobahn-seamless-backlog-release",
@@ -154631,45 +154631,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Autobahn: Seamless high speed BFT",
         href: "https://arxiv.org/abs/2401.10369",
         problem:
-          "Partial synchrony의 blip 뒤 traditional BFT hangover와 DAG BFT good-interval latency를 함께 줄여야 합니다.",
+          "부분 동기 환경에서 짧은 통신 장애 뒤 기존 BFT에 남는 지연과 DAG 기반 BFT가 통신이 안정된 구간에서 보이는 지연을 함께 줄여야 한다.",
         contribution:
-          "Chained lanes, f+1 car PoA, certified tip cuts와 low-latency view-based consensus를 결합합니다.",
+          "연결된 차선과 자동차의 f+1표 PoA, 인증한 끝점을 담은 목록, 뷰를 이용해 지연을 줄인 합의를 결합했다.",
         assumptions:
-          "n=3f+1 authenticated replicas, static Byzantine adversary와 safety에는 synchrony 불필요·liveness에는 good interval을 사용합니다.",
+          "인증된 복제본 n=3f+1대에서 비잔틴 장애를 일으킬 복제본이 고정돼 있다고 가정한다. 안전성에는 동기성이 필요 없지만 진행성에는 통신 상태가 좋은 구간이 필요하다.",
         evidenceScope:
-          "Autobahn protocol, correctness/seamlessness definitions와 paper evaluation에 한정합니다.",
+          "Autobahn 프로토콜과 정확성 및 원활한 복구의 정의, 논문에서 시행한 평가에 한정한다.",
         notClaim:
-          "Legacy fixed timeout·BLS·TPS 숫자나 다른 deployment에서의 speedup을 보편값으로 주장하지 않습니다.",
+          "예전의 특정 타임아웃 값이나 BLS, 초당 처리량(TPS) 수치와 다른 배포 환경의 속도 개선을 보편적인 값으로 주장하지 않는다.",
         sectionId: "paper-autobahn",
       },
       {
         title: "Autobahn paper §5.1 — Lanes and Cars",
         href: "https://arxiv.org/pdf/2401.10369#page=9",
         problem:
-          "Consensus와 독립적으로 data를 전파하면서 arbitrary lane history를 작게 참조해야 합니다.",
+          "합의와 별개로 데이터를 퍼뜨리면서 긴 차선 이력을 작은 끝점 참조로 나타내야 한다.",
         contribution:
-          "In-order parent chaining, f+1 PoA, certified/optimistic tips와 non-blocking sync premise를 정의합니다.",
+          "부모를 순서대로 잇는 방식과 f+1표의 PoA, 인증한 끝점과 미리 제안하는 끝점, 진행을 막지 않는 동기화의 전제를 정의했다.",
         assumptions:
-          "Paper model의 reliable authenticated channels, digest/signature validity와 lane-position voting rules를 사용합니다.",
+          "논문의 인증된 신뢰성 있는 통신 경로와 유효한 요약값 및 서명을 가정하며 차선과 위치에 따른 투표 규칙을 쓴다.",
         evidenceScope:
-          "Autobahn data layer와 proof-of-availability semantics에 한정합니다.",
+          "Autobahn의 데이터 계층과 가용성 증명의 의미를 다룬다.",
         notClaim:
-          "PoA가 reliable broadcast non-equivocation, total order나 permanent storage를 보장하지 않습니다.",
+          "PoA는 신뢰성 있는 브로드캐스트에서 모순된 두 값을 전달하지 않는다는 보장을 주지 않는다. 전체 순서와 영구 보관, 실행 성공도 별도 문제다.",
         sectionId: "paper-autobahn-lanes",
       },
       {
         title: "Autobahn paper §5.2–5.4 — Cut consensus and view change",
         href: "https://arxiv.org/pdf/2401.10369#page=12",
         problem:
-          "Large backlog cut을 low latency로 commit하고 fast/slow evidence를 view change에서 보존해야 합니다.",
+          "밀린 거래를 가리키는 끝점 목록을 빠르게 합의해 확정하고, 뷰를 바꿀 때 빠른 경로와 느린 경로의 증거를 모두 보존해야 한다.",
         contribution:
-          "Prepare/Confirm, all-node fast commit, TC recovery, deterministic lane zipping과 parallel slots를 정의합니다.",
+          "준비와 확인(Prepare/Confirm), 모든 노드가 참여하는 빠른 확정, TC를 통한 복구, 차선을 항상 같은 순서로 엮는 규칙과 병렬 합의 자리를 정의했다.",
         assumptions:
-          "Exact quorum domains, lane-history synchronization과 bounded concurrent-instance policy를 따릅니다.",
+          "논문이 각 정족수에 정한 정확한 적용 범위와 차선 이력 동기화, 동시에 진행하는 합의 수를 제한하는 정책을 따른다.",
         evidenceScope:
-          "Autobahn consensus·view-change·processing algorithms와 proofs에 한정합니다.",
+          "Autobahn의 끝점 목록 합의와 뷰 변경, 처리 알고리즘과 정확성 증명을 다룬다.",
         notClaim:
-          "Cut commit이 payload sync·execution 완료나 모든 load에서 zero hangover를 뜻하지 않습니다.",
+          "끝점 목록을 확정해도 원문 동기화와 실행이 끝나지 않았을 수 있다. 어떤 부하에서나 밀린 작업의 여파가 사라진다는 뜻도 아니다.",
         sectionId: "paper-autobahn-consensus",
       },
     ],
@@ -154677,26 +154677,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/mysticeti": {
     entryLevel: true,
     entryNote:
-      "Alice→Bob shared-object transaction을 담은 signed block이 explicit block certificate 없이 DAG references로 vote·certificate pattern·leader decision을 만드는 순서부터 시작합니다.",
+      "Alice가 Bob에게 공유 객체를 보내는 거래를 서명한 블록에 담는다. 별도 블록 인증서 없이 DAG에서 참조가 지지 표가 되고, 인증 근거가 쌓여 리더를 결정하기까지 따라간다.",
     coreIdea:
-      "Mysticeti-C는 signed block references를 implicit votes로 해석하고 proposer slot을 commit·skip·undecided로 결정해 three-message-round path를 만들며, current Sui는 UniversalCommitter와 deterministic sub-DAG linearizer로 이를 구현합니다.",
+      "Mysticeti-C는 서명한 블록의 참조를 표로 해석한다. 제안자 자리를 확정하거나 건너뛰거나 미결정으로 남겨 메시지 전달 세 번에 결정할 수 있는 경로를 만든다. 이 글에서 확인한 Sui는 UniversalCommitter와 하위 DAG를 같은 순서로 정렬하는 코드로 이를 구현한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "mysticeti-uncertified-support-vote",
-        role: "Signed blocks와 causal support를 explicit block certificate 없는 vote evidence로 해석합니다.",
+        role: "서명한 블록과 부모 참조에서 드러나는 지지를 별도 블록 인증서 없이 투표 근거로 읽는다.",
       },
       {
         id: "mysticeti-direct-indirect-slot-decision",
-        role: "Leader slot을 direct commit/skip 또는 later anchor를 통한 indirect decision으로 판정합니다.",
+        role: "리더 자리는 직접 확정하거나 건너뛴다. 나중 앵커를 통해 간접 결정할 수도 있다.",
       },
       {
         id: "mysticeti-universal-committer-prefix",
-        role: "Multi-leader decisions의 undecided barrier와 longest decided prefix를 보존합니다.",
+        role: "리더가 여럿이면 미결정 자리에서 출력을 멈추고 앞에서부터 결정이 끊기지 않은 가장 긴 구간만 보존한다.",
       },
       {
         id: "mysticeti-subdag-fpc-release",
-        role: "Committed sub-DAG linearization과 fast-path execution/finality receipt를 분리합니다.",
+        role: "확정된 하위 DAG를 한 줄로 정렬하는 과정과 빠른 경로의 실행 및 최종 확정 영수증을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -154704,56 +154704,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "mysticeti-uncertified-support-vote",
         sectionId: "uncertified-votes",
         intuition:
-          "별도 certificate message를 모으지 않고 다음 blocks가 어떤 past block을 처음 지지하는지가 vote가 됩니다.",
+          "다음 블록이 과거의 어느 블록을 처음 지지했는지 보고 표를 센다. 인증서 메시지를 따로 모으지 않는다.",
         workedExample:
-          "Round r+1 block이 leader Lr을 support하고 round r+2 block이 quorum votes를 parent로 가지면 certificate pattern을 이룹니다.",
+          "r+1라운드의 블록이 리더 Lr을 지지하고 r+2라운드의 블록이 정족수를 채운 표를 부모로 두면 인증 근거가 생긴다.",
         boundary:
-          "Block signature·ancestor quorum·round relation·first-supported block 규칙을 검증해야 하며 raw reference 하나는 certificate가 아닙니다.",
+          "블록 서명과 조상의 정족수, 라운드 관계와 첫 지지 규칙을 검증해야 한다. 참조 하나만으로는 인증서가 되지 않는다.",
         counterexample:
-          "Equivocating author의 Lr과 Lr'을 같은 later block이 모두 vote했다고 세면 distinct-author quorum과 single-support 의미가 깨집니다.",
+          "같은 작성자가 한 자리에 낸 Lr과 Lr′을 이후 블록 하나가 동시에 지지했다고 세면 작성자별로 한 후보에만 표를 주는 규칙이 깨진다.",
       },
       {
         id: "mysticeti-direct-indirect-slot-decision",
         sectionId: "decision-linearize",
         intuition:
-          "충분한 commit pattern이면 바로 commit, 충분한 non-support이면 skip하고 애매하면 미래의 decided anchor를 기다립니다.",
+          "확정 근거가 충분하면 직접 확정하고 지지하지 않았다는 근거가 충분하면 건너뛴다. 애매하면 이후 앵커가 결정될 때까지 기다린다.",
         workedExample:
-          "Slot L4d가 quorum certificate patterns를 얻으면 direct commit하고, L2c는 later committed anchor가 certified link를 가질 때만 indirect commit합니다.",
+          "L4d가 인증 근거로 정족수를 채우면 직접 확정한다. L2c는 나중에 확정한 앵커에서 인증된 경로가 이어져야 간접 확정한다.",
         boundary:
-          "Undecided는 실패가 아니라 safety를 위해 output prefix를 멈추는 상태이며 timeout은 liveness 보조입니다.",
+          "미결정은 안전성을 지키기 위해 앞부분 출력이 멈추는 상태다. 실패를 뜻하지는 않는다. 시간 초과는 진행을 돕는다.",
         counterexample:
-          "Undecided L2를 local guess로 skip하고 L3을 출력하면 다른 node가 L2 commit evidence를 보아 sequence가 갈립니다.",
+          "L2가 미결정인데도 한 노드가 임의로 건너뛰고 L3을 내보내면 L2의 확정 근거를 본 다른 노드와 순서가 달라진다.",
       },
       {
         id: "mysticeti-universal-committer-prefix",
         sectionId: "decision-linearize",
         intuition:
-          "여러 leader/round deciders가 낸 결과를 가장 오래된 slot부터 연속으로 확정된 부분까지만 내보냅니다.",
+          "여러 리더와 라운드의 판단 결과를 가장 오래된 자리부터 결정이 끊기지 않은 구간까지만 내보낸다.",
         workedExample:
-          "[commit L1, skip L2, undecided L3, commit L4]이면 consumer에는 L1·L2까지만 결정 prefix로 전달합니다.",
+          "L1 확정, L2 건너뜀, L3 미결정, L4 확정이라면 결과를 사용하는 쪽에는 L1과 L2의 결정까지만 전달한다.",
         boundary:
-          "Leader schedule, number of leaders와 wave length는 versioned protocol config이며 paper의 고정 예를 current mainnet 상수로 일반화하지 않습니다.",
+          "리더 순서와 리더 수, 라운드 묶음 길이는 버전별 프로토콜 설정이다. 논문의 고정된 예를 현재 운영망의 상수로 일반화하지 않는다.",
         counterexample:
-          "L3이 undecided인데 L4 commit을 먼저 externalize하면 나중의 L3 decision이 stable total order 앞에 끼어듭니다.",
+          "L3이 미결정인 채 L4 확정 결과를 먼저 공개하면 이후 L3의 결정이 이미 공개한 순서 앞쪽에 끼어들게 된다.",
       },
       {
         id: "mysticeti-subdag-fpc-release",
         sectionId: "release",
         intuition:
-          "Committed leader ancestors를 stable sub-DAG sequence로 만든 뒤 consensus transaction과 owned-object fast-path receipt를 구분합니다.",
+          "확정된 리더의 조상을 일관된 순서로 정렬한다. 합의를 거친 거래와 소유 객체에서 빠른 경로로 실행한 영수증을 구분한다.",
         workedExample:
-          "Sui current source는 decided leaders를 linearize하고 transaction votes는 별도 tracker에서 conflict·stake를 확인합니다.",
+          "이 글에서 확인한 Sui 소스는 결정한 리더를 한 줄로 정렬한다. 거래에 대한 표는 별도 추적기가 충돌 여부와 지분을 확인한다.",
         boundary:
-          "Mysticeti-C consensus와 Mysticeti-FPC paper fast path, current Sui feature/config를 서로 같은 항상-on path로 보지 않습니다.",
+          "Mysticeti-C 합의와 Mysticeti-FPC 논문의 빠른 경로, 실제 Sui 버전의 기능과 설정을 구분한다. 모두 항상 켜져 있지는 않다.",
         counterexample:
-          "2f+1 fast execution votes를 epoch-final checkpoint나 shared-object consensus commit으로 표시하면 execution과 finality를 섞습니다.",
+          "빠른 실행을 지지한 2f+1표를 시기 말의 체크포인트나 공유 객체의 합의 확정으로 표시하면 실행과 최종 확정을 혼동하게 된다.",
       },
     ],
     conceptStages: [
       {
         label: "00 DAG",
         relation:
-          "Generic certified availability·parent overlap·anchor linearization과 BFT 정본을 재사용합니다.",
+          "앞에서 다룬 데이터 가용성 인증과 공통 부모, 앵커의 과거를 정렬하는 방식과 BFT의 기본 규칙을 적용한다.",
         concepts: [
           "dag-certified-data-availability",
           "dag-parent-quorum-overlap",
@@ -154764,12 +154764,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "01 votes",
         relation:
-          "Uncertified blocks가 support·vote·certificate patterns를 만듭니다.",
+          "별도 인증서가 없는 블록의 참조에서 지지와 투표, 인증 근거를 찾는다.",
         concepts: ["mysticeti-uncertified-support-vote"],
       },
       {
         label: "02 decide",
-        relation: "Direct·indirect commit/skip과 decided prefix를 만듭니다.",
+        relation: "직접 또는 간접적으로 확정하거나 건너뛴 뒤 앞에서부터 연속으로 결정된 구간을 구한다.",
         concepts: [
           "mysticeti-direct-indirect-slot-decision",
           "mysticeti-universal-committer-prefix",
@@ -154778,7 +154778,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 release",
         relation:
-          "Sub-DAG order와 optional fast-path receipt를 분리 검증합니다.",
+          "하위 DAG의 순서와 설정에 따라 쓰는 빠른 경로의 영수증을 별도로 검증한다.",
         concepts: [
           "mysticeti-subdag-fpc-release",
           "dag-order-execution-state-separation",
@@ -154789,13 +154789,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Certified DAG와 Mysticeti uncertified DAG의 block vote evidence 차이를 설명하세요.",
+          "블록마다 인증서를 만드는 DAG와 Mysticeti의 DAG는 블록에 대한 투표 근거를 어떻게 다르게 확인할까?",
         answerChecklist: [
-          "no separate block certificate",
-          "signed block",
-          "causal support",
-          "later certificate pattern",
-          "validation still required",
+          "블록별 인증서를 따로 만들지 않는다.",
+          "서명한 블록을 사용한다.",
+          "부모 참조를 따라 지지를 확인한다.",
+          "나중 블록들에서 인증 근거를 찾는다.",
+          "블록과 참조를 검증해야 한다.",
         ],
         requiredConcepts: [
           "mysticeti-uncertified-support-vote",
@@ -154806,13 +154806,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Block reference가 past leader에 대한 vote가 되기 위한 first-support 규칙을 설명하세요.",
+          "과거 리더를 가리키는 블록 참조가 표로 인정되려면 첫 지지 규칙을 어떻게 적용해야 할까?",
         answerChecklist: [
-          "same slot",
-          "first supported block",
-          "causal ancestry",
-          "equivocation",
-          "one vote per author",
+          "같은 자리에 나온 후보끼리 비교한다.",
+          "처음 지지한 블록을 고른다.",
+          "인과적 과거를 따라간다.",
+          "한 작성자가 서로 다른 블록을 냈는지 살핀다.",
+          "작성자마다 한 표만 센다.",
         ],
         requiredConcepts: ["mysticeti-uncertified-support-vote"],
         sectionId: "uncertified-votes",
@@ -154820,13 +154820,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Direct commit·direct skip·undecided 상태를 각각 어떤 pattern으로 구분하는지 설명하세요.",
+          "어떤 근거가 있으면 직접 확정하거나 건너뛰고 어떤 때는 미결정으로 남길까?",
         answerChecklist: [
-          "commit certificates",
-          "non-vote blame",
-          "quorum power",
-          "insufficient evidence",
-          "no guess",
+          "확정에 필요한 인증 근거를 확인한다.",
+          "지지하지 않았다는 증거(blame)로 건너뛸지 따진다.",
+          "투표권이 정족수를 채웠는지 본다.",
+          "양쪽 근거가 부족하면 미결정으로 둔다.",
+          "추측으로 고르지 않는다.",
         ],
         requiredConcepts: ["mysticeti-direct-indirect-slot-decision"],
         sectionId: "decision-linearize",
@@ -154834,13 +154834,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Undecided older slot이 newer decided slot externalization을 막는 이유를 설명하세요.",
+          "앞선 자리가 미결정이면 뒤에서 결정한 자리도 왜 먼저 공개할 수 없을까?",
         answerChecklist: [
-          "ordered slots",
-          "longest decided prefix",
-          "future indirect decision",
-          "same output",
-          "safety",
+          "정해진 자리 순서를 따른다.",
+          "앞에서부터 결정이 끊기지 않은 가장 긴 구간만 출력한다.",
+          "나중에 간접 결정할 수 있다.",
+          "정상 노드들이 같은 순서를 내보내야 한다.",
+          "미결정 자리에서 멈춰야 안전성을 지킬 수 있다.",
         ],
         requiredConcepts: ["mysticeti-universal-committer-prefix"],
         sectionId: "decision-linearize",
@@ -154848,13 +154848,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Committed leader에서 sub-DAG transaction order를 만드는 단계를 설명하세요.",
+          "확정된 리더에서 출발해 하위 DAG의 거래 순서를 어떻게 구할까?",
         answerChecklist: [
-          "leader ancestors",
-          "exclude committed",
-          "stable sort",
-          "commit digest",
-          "consumer order",
+          "리더의 조상을 모은다.",
+          "이미 확정한 것은 제외한다.",
+          "일관된 순서로 안정 정렬한다.",
+          "확정 기록의 요약값을 확인한다.",
+          "사용하는 쪽에 전달되는 순서를 확인한다.",
         ],
         requiredConcepts: [
           "mysticeti-subdag-fpc-release",
@@ -154865,13 +154865,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Mysticeti-FPC fast execution과 fast-path finality·consensus checkpoint를 구분하세요.",
+          "Mysticeti-FPC에서 빠른 실행과 빠른 경로의 최종 확정, 합의 체크포인트는 어떻게 다를까?",
         answerChecklist: [
-          "transaction votes",
-          "conflict exclusion",
-          "execute receipt",
-          "later checkpoint",
-          "feature/version boundary",
+          "거래에 대한 표를 모은다.",
+          "충돌하는 거래는 함께 처리하지 않는다.",
+          "실행 영수증을 확인한다.",
+          "이후 체크포인트를 확인한다.",
+          "버전과 기능 설정에 따라 범위를 구분한다.",
         ],
         requiredConcepts: ["mysticeti-subdag-fpc-release"],
         sectionId: "release",
@@ -154879,13 +154879,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Equivocating leader blocks와 first-support traversal의 deterministic vote test를 설계하세요.",
+          "같은 자리에 서로 다른 리더 블록이 있을 때 첫 지지를 따라가며 같은 표를 세는지 어떻게 시험할까?",
         answerChecklist: [
-          "same author-round",
-          "two digests",
-          "canonical traversal",
-          "one supported block",
-          "quorum cannot double count",
+          "같은 작성자가 같은 라운드에 낸 블록을 쓴다.",
+          "두 요약값을 구분한다.",
+          "정해진 순서로 참조를 따라간다.",
+          "한 블록만 지지한 것으로 센다.",
+          "정족수에 같은 작성자를 두 번 더할 수 없다.",
         ],
         requiredConcepts: ["mysticeti-uncertified-support-vote"],
         sectionId: "uncertified-votes",
@@ -154893,14 +154893,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Direct undecided slot을 later committed anchor가 indirect commit/skip하는 두 traces를 만드세요.",
+          "미결정 자리를 나중에 확정한 앵커로 간접 확정하는 경우와 건너뛰는 경우는 어떻게 다를까?",
         answerChecklist: [
-          "anchor decided",
-          "certified link present",
-          "indirect commit",
-          "link absent",
-          "indirect skip",
-          "prefix resumes",
+          "이후 앵커가 확정돼야 한다.",
+          "인증된 경로가 있는 경우를 본다.",
+          "있으면 간접 확정한다.",
+          "경로가 없는 경우도 본다.",
+          "없으면 간접적으로 건너뛴다.",
+          "결정한 앞부분의 출력을 재개한다.",
         ],
         requiredConcepts: ["mysticeti-direct-indirect-slot-decision"],
         sectionId: "decision-linearize",
@@ -154908,13 +154908,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Partition·crash leader·GST 회복에서 safety와 liveness를 분리 검사하세요.",
+          "통신 단절과 리더 중단, GST 뒤 회복을 거칠 때 안전성과 진행성을 어떻게 나눠 검사할까?",
         answerChecklist: [
-          "conflict zero",
-          "undecided allowed",
-          "timeout primary",
-          "quorum parents",
-          "eventual decided prefix",
+          "충돌하는 결정이 없어야 한다.",
+          "미결정 상태를 허용한다.",
+          "주 노드가 멈췄을 때 시간 초과를 확인한다.",
+          "부모 정족수를 확인한다.",
+          "결국 처음부터 연속으로 결정한 구간이 늘어야 한다.",
         ],
         requiredConcepts: [
           "mysticeti-universal-committer-prefix",
@@ -154925,15 +154925,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Sui mainnet-v1.82.3 source와 Mysticeti paper의 config 차이를 보존한 release suite를 설계하세요.",
+          "Sui mainnet-v1.82.3 소스와 Mysticeti 논문의 설정 차이를 보존하려면 출시 전에 무엇을 시험할까?",
         answerChecklist: [
-          "exact tag/commit",
-          "protocol config",
-          "block verification",
-          "leader decisions",
-          "subdag digest",
-          "transaction vote mode",
-          "rollback",
+          "정확한 태그와 커밋을 고정한다.",
+          "프로토콜 설정을 기록한다.",
+          "블록을 검증한다.",
+          "리더 결정을 대조한다.",
+          "하위 DAG의 요약값을 비교한다.",
+          "거래 투표 모드를 확인한다.",
+          "실패하면 되돌릴 절차를 둔다.",
         ],
         requiredConcepts: [
           "mysticeti-subdag-fpc-release",
@@ -154948,45 +154948,45 @@ export const ARTICLE_LEARNING: Readonly<
           "Mysticeti: Reaching the Limits of Latency with Uncertified DAGs",
         href: "https://arxiv.org/abs/2310.14821",
         problem:
-          "Certified DAG의 per-block certificate round를 없애면서 low-latency BFT order와 fast path를 만들어야 합니다.",
+          "DAG에서 블록별 인증서에 쓰던 라운드를 없애면서 BFT로 순서를 정하는 지연을 줄이고 빠른 경로도 만들어야 한다.",
         contribution:
-          "Mysticeti-C direct/indirect slot decisions와 DAG-embedded Mysticeti-FPC transaction votes를 제시합니다.",
+          "Mysticeti-C에서 자리를 직접 또는 간접 결정하는 방법과 Mysticeti-FPC에서 거래에 대한 표를 DAG에 담는 방법을 제시했다.",
         assumptions:
-          "n=3f+1 Byzantine committee, authenticated signed blocks와 paper의 synchrony/liveness·object-conflict model을 사용합니다.",
+          "n=3f+1인 위원회의 비잔틴 장애와 인증된 서명 블록을 가정한다. 논문의 동기 조건과 진행성, 객체 충돌 모델을 따른다.",
         evidenceScope:
-          "Mysticeti-C/FPC constructions, safety·liveness arguments와 paper evaluation에 한정합니다.",
+          "Mysticeti-C와 FPC의 구성, 안전성과 진행성의 근거, 논문 평가를 다룬다.",
         notClaim:
-          "Paper throughput·0.5s 결과나 모든 FPC option이 current Sui deployment에서 항상 활성이라는 뜻은 아닙니다.",
+          "논문의 처리량이나 0.5초 결과가 현재 Sui 운영망에도 그대로 적용되거나 모든 FPC 선택 사항이 늘 켜져 있다는 뜻은 아니다.",
         sectionId: "paper-mysticeti",
       },
       {
         title: "Sui mainnet-v1.82.3 — base_committer.rs",
         href: "https://github.com/MystenLabs/sui/blob/mainnet-v1.82.3/consensus/core/src/base_committer.rs",
         problem:
-          "Uncertified DAG에서 leader slot의 support·blame·direct/indirect decision을 deterministic하게 판정해야 합니다.",
+          "블록마다 인증서가 없는 DAG에서 리더 자리에 대한 지지와 비지지 근거, 직접 및 간접 결정을 같은 규칙으로 판단해야 한다.",
         contribution:
-          "Support traversal, vote/certificate patterns, direct commit/skip과 anchor-based indirect decision을 구현합니다.",
+          "지지 경로를 따라가며 투표와 인증 근거를 찾고, 직접 확정과 건너뛰기, 앵커를 이용한 간접 결정을 구현했다.",
         assumptions:
-          "Sui mainnet-v1.82.3 tag commit bf4073918ed33cfa0b09c500658fa116a774bcfd와 matching Committee·ProtocolConfig·DagState를 사용합니다.",
+          "Sui mainnet-v1.82.3 태그의 커밋 bf4073918ed33cfa0b09c500658fa116a774bcfd와 이에 맞는 Committee, ProtocolConfig, DagState를 사용한다.",
         evidenceScope:
-          "Pinned current Sui consensus leader-decision implementation에 한정합니다.",
+          "이 버전의 Sui 합의 코드에서 리더를 결정하는 구현에 한정한다.",
         notClaim:
-          "논문의 모든 pseudocode parameter나 future mainnet configuration을 고정하지 않습니다.",
+          "논문 의사 코드의 모든 매개변수나 앞으로의 운영망 설정까지 고정하지 않는다.",
         sectionId: "paper-sui-committer-v1823",
       },
       {
         title: "Sui mainnet-v1.82.3 — universal committer and linearizer",
         href: "https://github.com/MystenLabs/sui/tree/mainnet-v1.82.3/consensus/core/src",
         problem:
-          "Multiple leader decisions를 contiguous prefix와 duplicate-free committed sub-DAG sequence로 consumer에 전달해야 합니다.",
+          "여러 리더의 결정 중 처음부터 이어진 구간과 중복 없는 확정 하위 DAG의 순서를 결과를 사용하는 쪽에 넘겨야 한다.",
         contribution:
-          "UniversalCommitter, Linearizer, block validation과 transaction vote tracking의 pinned implementation을 제공합니다.",
+          "이 버전의 UniversalCommitter와 Linearizer, 블록 검증과 거래 투표 추적 구현을 살폈다.",
         assumptions:
-          "mainnet-v1.82.3 exact tag, protocol config와 persisted DagState/commit chain을 사용합니다.",
+          "mainnet-v1.82.3 태그와 프로토콜 설정, 저장한 DagState와 확정 기록의 사슬을 사용한다.",
         evidenceScope:
-          "Pinned Sui consensus core의 decision prefix·sub-DAG output·fast-path vote integration에 한정합니다.",
+          "고정한 Sui 합의 코드에서 연속으로 결정된 구간과 하위 DAG 출력, 빠른 경로의 표를 연동하는 부분에 한정한다.",
         notClaim:
-          "Application execution success, checkpoint durability나 모든 feature flag activation을 자동 보장하지 않습니다.",
+          "애플리케이션에서 실행이 성공하거나 체크포인트가 영구 보존되거나 모든 기능이 켜져 있음을 자동으로 보장하지 않는다.",
         sectionId: "paper-sui-linearizer-v1823",
       },
     ],

@@ -17,22 +17,22 @@ const OVERLAP_SCENES = [
   {
     label: "첫 정족수 Q₁",
     summary: "120 중 80",
-    note: "줄 전체가 위원회 투표권 120입니다. 첫 정족수 Q₁이 그중 80을 차지합니다. 왼쪽에 몰아 그린 것은 설명을 위한 배치일 뿐입니다.",
+    note: "줄 전체가 위원회의 투표권 120이다. 그중 첫 정족수 Q₁이 80을 차지한다. 설명을 위해 맨 왼쪽부터 채웠다.",
   },
   {
     label: "둘째 정족수 Q₂",
     summary: "80 + 80 − 120 = 40",
-    note: "Q₂도 80이 필요합니다. Q₁ 바깥에는 40만 남아 있으므로 Q₂를 최대한 오른쪽으로 밀어도 나머지 40은 Q₁ 안에서 가져와야 합니다. 더 겹치게 놓을 수는 있어도 40보다 덜 겹치게 놓을 수는 없습니다.",
+    note: "Q₂에도 80이 필요하다. Q₁ 밖에는 40만 남아 있다. Q₂를 최대한 오른쪽에 놓아도 나머지 40을 Q₁ 안에서 가져와야 한다. 두 정족수가 40보다 많이 겹칠 수는 있지만 덜 겹칠 수는 없다.",
   },
   {
     label: "겹침 안의 정직한 투표권",
     summary: "Byzantine < 40 = W/3",
-    note: "Byzantine 참여자는 규칙을 어기고 임의로 행동할 수 있는 참여자입니다. 전제는 그들의 투표권 합이 W/3, 즉 40보다 작다는 것입니다. 그러면 최소 40인 겹침을 Byzantine 투표권만으로 채울 수 없어서 겹침에는 정직한 투표권이 반드시 들어 있습니다.",
+    note: "비잔틴 참여자는 규칙을 어기고 임의로 행동할 수 있다. 이들의 투표권 합이 W/3, 곧 40보다 작다고 가정한다. 그러면 최소 40이 겹치는 부분을 이들만으로 채울 수 없다. 여기에는 정직한 참여자의 투표권이 반드시 들어 있다.",
   },
   {
     label: "충돌 인증서가 막히는 이유",
     summary: "산술 + 단계 규칙",
-    note: "Q₁이 값 X를, Q₂가 값 Y를 지지하려면 겹침의 정직한 참여자가 양쪽에 서명해야 합니다. 정직한 참여자는 단계 규칙상 충돌 표를 만들지 않으므로 두 인증서가 함께 생기지 않습니다. 겹침 산술만으로는 이 결론이 나오지 않습니다.",
+    note: "Q₁이 X를, Q₂가 이와 충돌하는 Y를 지지하려면 교집합의 정직한 참여자가 양쪽에 서명해야 한다. 정직한 참여자는 단계별 규칙에 따라 충돌 표를 만들지 않으므로 두 인증서가 함께 생기지 않는다. 공통 투표권을 계산하는 것만으로는 이 결론을 얻을 수 없다.",
   },
 ] as const;
 
@@ -40,8 +40,8 @@ export function QuorumOverlapViz() {
   return (
     <SceneShell
       eyebrow="두 정족수의 최소 교집합"
-      title="80짜리 두 정족수는 120 안에서 적어도 40을 공유합니다"
-      description="줄 길이가 투표권입니다. 정족수(quorum)는 같은 라운드·단계·값에 모여야 하는 최소 투표권이고, W=120에서 80입니다."
+      title="전체가 120이면 80씩 모은 두 정족수에 적어도 40이 겹친다"
+      description="줄 길이는 투표권에 비례한다. 정족수(quorum)는 같은 라운드와 단계에서 같은 값에 모여야 하는 최소 투표권이다. W=120이면 80이다."
       ariaLabel="전체 투표권 120 위에서 80짜리 두 정족수가 최소 40을 공유하는 과정"
       scenes={OVERLAP_SCENES}
       render={(active) => {
@@ -91,22 +91,22 @@ const ROUND_SCENES = [
   {
     label: "round 0",
     summary: "QUALITY → PREPARE → COMMIT",
-    note: "첫 round는 QUALITY로 시작합니다. QUALITY는 입력 체인의 어느 접두사까지 충분히 지지받는지 찾아 후보 집합을 만들고, 이어서 PREPARE와 COMMIT 투표를 모읍니다.",
+    note: "첫 라운드의 QUALITY에서 입력 체인의 앞부분이 어디까지 충분한 지지를 얻었는지 확인해 후보 집합을 만든다. 이어서 PREPARE와 COMMIT 표를 모은다.",
   },
   {
-    label: "COMMIT(⊥) → 다음 round",
+    label: "COMMIT(⊥) → 다음 라운드",
     summary: "r → r + 1",
-    note: "bottom(⊥)은 “이번 round에는 특정 후보를 결정하지 않겠다”는 표입니다. COMMIT(⊥)이 strong quorum에 도달하면 결정 없이 같은 loop의 처음으로 돌아가 다음 round를 엽니다.",
+    note: "bottom(⊥)은 “이번 round에는 특정 후보를 결정하지 않겠다”는 표다. COMMIT(⊥)이 강한 정족수를 채우면 결정을 내리지 않고 반복문의 처음으로 돌아가 다음 라운드를 연다.",
   },
   {
-    label: "round 1부터",
+    label: "라운드 1부터",
     summary: "CONVERGE → PREPARE → COMMIT",
-    note: "round 1부터는 QUALITY 자리에 CONVERGE가 들어갑니다. 정당한 후보 가운데 투표권으로 보정한 ticket이 가장 좋은 제안을 골라 흩어진 시각을 좁힙니다. PREPARE와 COMMIT은 그대로 이어집니다.",
+    note: "라운드 1부터는 QUALITY 자리에 CONVERGE가 온다. 허용된 후보 중 투표권에 따라 보정한 티켓이 가장 좋은 제안을 골라 의견을 모은다. PREPARE와 COMMIT은 그대로 이어진다.",
   },
   {
-    label: "loop 바깥의 DECIDE",
+    label: "반복문 밖의 DECIDE",
     summary: "값의 COMMIT 정족수 → DECIDE",
-    note: "어떤 round에서든 값에 대한 strong COMMIT quorum이 생기면 round loop를 빠져나와 DECIDE로 갑니다. DECIDE는 같은 값의 DECIDE strong quorum을 따로 모아 반환할 인증서를 만듭니다.",
+    note: "어느 라운드에서든 특정 값에 대한 COMMIT 표가 강한 정족수를 채우면 반복문을 빠져나와 DECIDE로 간다. 같은 값의 DECIDE 표로 강한 정족수를 따로 채워 반환할 인증서를 만든다.",
   },
 ] as const;
 
@@ -133,10 +133,10 @@ function Arrow({ on }: { on: boolean }) {
 export function RoundStructureViz() {
   return (
     <SceneShell
-      eyebrow="다섯 단계 이름의 자리"
-      title="round loop 안의 세 칸과 loop 바깥의 DECIDE"
-      description="점선 상자가 round 하나를 되풀이하는 loop입니다. 첫 칸만 round 번호에 따라 QUALITY 또는 CONVERGE로 바뀝니다."
-      ariaLabel="GossiPBFT의 round loop 구조와 DECIDE 위치"
+      eyebrow="다섯 단계의 위치"
+      title="매 라운드의 세 칸과 반복문 밖의 DECIDE"
+      description="점선 상자는 라운드를 거듭하는 반복문이다. 첫 칸만 라운드 번호에 따라 QUALITY나 CONVERGE로 달라진다."
+      ariaLabel="GossiPBFT의 라운드 반복과 DECIDE 위치"
       scenes={ROUND_SCENES}
       render={(active) => {
         const inRound = active <= 2;
@@ -146,7 +146,7 @@ export function RoundStructureViz() {
         return (
           <div className="min-w-0 space-y-3">
             <div className="rounded-lg border border-dashed border-[#64748b] p-3">
-              <p className="text-xs font-bold text-muted-foreground">round loop · 현재 {active === 0 ? "r = 0" : active === 1 ? "r = 0 → 1" : active === 2 ? "r ≥ 1" : "빠져나옴"}</p>
+              <p className="text-xs font-bold text-muted-foreground">라운드 반복 · 현재 {active === 0 ? "r = 0" : active === 1 ? "r = 0 → 1" : active === 2 ? "r ≥ 1" : "빠져나옴"}</p>
               <div className="mt-2 flex items-center gap-1.5">
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <Phase name="QUALITY" on={active === 0} dim={qualityDim} />
@@ -161,9 +161,9 @@ export function RoundStructureViz() {
                 ↩ COMMIT(⊥) strong quorum → r + 1, 첫 칸(CONVERGE)으로
               </div>
             </div>
-            <div className={`text-center text-xs font-semibold ${active === 3 ? "text-[#2563eb]" : "text-muted-foreground/50"}`}>↓ 값에 대한 COMMIT strong quorum</div>
+            <div className={`text-center text-xs font-semibold ${active === 3 ? "text-[#2563eb]" : "text-muted-foreground/50"}`}>↓ 값에 대한 COMMIT의 강한 정족수</div>
             <div className="flex items-center gap-1.5">
-              <Phase name="DECIDE (loop 바깥)" on={active === 3} />
+              <Phase name="DECIDE (반복문 밖)" on={active === 3} />
               <Arrow on={active === 3} />
               <Phase name="결정 + 인증서" on={active === 3} />
             </div>

@@ -7,40 +7,40 @@ const TRACE_LABELS = ["L2 보류", "L4 연결", "L4 지지", "이전 앵커", "�
 
 const TRACE_STATES = [
   {
-    title: "라운드 2의 앵커 L2는 인증됐지만, 이 노드에서는 지지표가 하나뿐입니다.",
-    now: "L2는 DAG에 남지만 f+1=2에 못 미쳐 아직 직접 커밋되지 않습니다.",
-    evidence: "L2와 그 인과적 과거가 인증서 DAG에 존재합니다.",
-    pending: "인증서는 앵커 커밋이나 전체 순서를 뜻하지 않습니다.",
+    title: "2라운드의 앵커 L2는 인증을 받았지만 이 노드에서는 지지표가 한 표뿐이다.",
+    now: "L2를 DAG에 남겨 둔다. 지지표가 f+1=2에 못 미치므로 아직 직접 확정하지 못한다.",
+    evidence: "인증서 DAG에 L2와 그 인과적 과거가 남아 있다.",
+    pending: "인증서가 있어도 앵커를 확정하거나 전체 순서를 정한 것은 아니다.",
   },
   {
-    title: "라운드 4의 새 앵커 L4에서 L2까지 인과 경로가 이어집니다.",
-    now: "L4 → 라운드 3 인증서 → L2 경로를 모든 노드가 같은 부모 digest로 확인할 수 있습니다.",
-    evidence: "나중에 L4가 결정되면 L2를 앞에 둘 수 있는 공통 근거가 생겼습니다.",
-    pending: "L4 자체가 아직 지지 임계값을 넘지는 않았습니다.",
+    title: "4라운드의 새 앵커 L4에서 L2까지 참조가 이어진다.",
+    now: "같은 부모 요약값을 사용하므로 어느 노드에서든 L4 → 3라운드 인증서 → L2 경로를 확인할 수 있다.",
+    evidence: "나중에 L4를 결정하면 L2를 앞에 놓을 공통 근거가 생겼다.",
+    pending: "L4 자체는 아직 지지 기준을 채우지 못했다.",
   },
   {
-    title: "라운드 5의 B5와 C5가 L4를 부모로 참조합니다.",
-    now: "서로 다른 작성자의 stake를 더해 support=2를 얻고 validity threshold를 통과합니다.",
-    evidence: "고정 구현에서 L4를 직접 커밋할 조건이 충족됐습니다.",
-    pending: "L4만 먼저 출력하면 이전 앵커와의 순서가 빠질 수 있습니다.",
+    title: "5라운드의 B5와 C5가 L4를 부모로 참조한다.",
+    now: "서로 다른 작성자의 지분을 더하면 support=2다. 지지가 기준값에 도달했다.",
+    evidence: "이 구현에서 L4를 직접 확정할 조건을 갖췄다.",
+    pending: "L4만 먼저 출력하면 이전 앵커가 순서에서 빠질 수 있다.",
   },
   {
-    title: "L4에서 거꾸로 걸어가 아직 커밋하지 않은 이전 앵커를 찾습니다.",
-    now: "L4에서 L2로 가는 경로가 있으므로 목록은 [L4, L2]가 되고, 출력할 때 뒤집어 L2를 먼저 처리합니다.",
-    evidence: "두 노드가 L2를 직접 커밋한 시점이 달라도 앵커 순서는 L2 → L4로 같아집니다.",
-    pending: "앵커 목록만으로 그 사이의 모든 인증서 순서는 아직 정해지지 않았습니다.",
+    title: "L4에서 거슬러 올라가 아직 확정하지 않은 이전 앵커를 찾는다.",
+    now: "L4에서 L2로 가는 길이 있어 목록은 [L4, L2]다. 출력할 때는 목록을 뒤집어 L2부터 처리한다.",
+    evidence: "두 노드가 L2를 직접 확정한 시점이 달라도 앵커 순서는 L2 → L4로 일치한다.",
+    pending: "앵커 목록만으로 그 사이에 있는 모든 인증서의 차례가 정해지지는 않는다.",
   },
   {
-    title: "L2의 과거를 먼저, 이어서 L4의 새 과거만 펼칩니다.",
-    now: "DFS가 부모 digest의 정렬된 집합을 따라가고, 이미 커밋한 작성자·라운드는 제외한 뒤 round 기준 안정 정렬을 적용합니다.",
-    evidence: "도착 순서가 아니라 인증서에 들어 있는 부모 관계로 같은 하위 DAG를 얻습니다.",
-    pending: "이 결과는 인증서 순서이며 거래 실행 성공은 아닙니다.",
+    title: "L2의 과거를 먼저 펼치고 L4의 과거에서 새로 나온 것만 뒤에 붙인다.",
+    now: "DFS로 부모 요약값이 정렬된 집합을 따라간다. 작성자와 라운드를 확인해 이미 확정한 것은 빼고 라운드 기준으로 안정 정렬한다.",
+    evidence: "인증서에 담긴 부모 관계를 따라가므로 도착 순서와 무관하게 같은 하위 DAG를 얻는다.",
+    pending: "여기까지는 인증서의 순서만 얻었다. 거래를 성공적으로 실행했는지는 아직 알 수 없다.",
   },
   {
-    title: "각 인증서에 consensus index를 붙이고 커밋 상태를 저장합니다.",
-    now: "last_committed, 다음 index, 출력 digest를 갱신한 뒤 애플리케이션 계층으로 인증서를 보냅니다.",
-    evidence: "재시작 때 복구할 합의 순서와 커밋 경계가 남습니다.",
-    pending: "가리키는 배치 바이트를 가져와 검증하고 실행하는 단계는 뒤에 남아 있습니다.",
+    title: "인증서마다 합의 인덱스를 부여하고 확정 상태를 저장한다.",
+    now: "last_committed와 다음 인덱스, 출력한 요약값을 갱신한 뒤 애플리케이션에 인증서를 보낸다.",
+    evidence: "재시작할 때 복구할 합의 순서와 어디까지 확정했는지에 관한 기록이 남는다.",
+    pending: "인증서가 가리키는 묶음의 바이트를 받아 검증하고 실행하는 일이 남았다.",
   },
 ] as const;
 
@@ -88,8 +88,8 @@ export function BullsharkCommitTraceViz() {
     <VizFrame
       eyebrow="한 앵커 추적 · n=4, f=1"
       title="보류된 L2가 L4와 함께 한 줄의 순서가 되기까지"
-      description="보관된 e67f915 구현의 부분 동기식 Bullshark 경로를 여섯 단계로 추적합니다."
-      note="설명용 인증서 이름 L2·L4를 사용합니다. 현재 Sui의 합의 구현이나 비동기 Bullshark 변형을 나타내지 않습니다."
+      description="보관된 커밋 e67f915에서 확인한 부분 동기식 Bullshark의 절차를 여섯 단계로 살펴본다."
+      note="L2와 L4는 설명을 위해 붙인 인증서 이름이다. 현재 Sui의 합의 구현이나 비동기식 Bullshark를 그린 것은 아니다."
       documentFlow
       canvasClassName="p-2.5 sm:p-5"
     >
@@ -171,46 +171,46 @@ const DECISION_LABELS = ["DAG 저장", "앵커 후보", "지지 합산", "임계
 
 const DECISION_STATES = [
   {
-    title: "새 인증서를 작성자와 라운드 위치에 넣어 로컬 DAG를 갱신합니다.",
+    title: "새 인증서를 작성자와 라운드에 해당하는 자리에 넣어 자신의 DAG를 갱신한다.",
     code: "dag[certificate.round][certificate.author] = certificate",
-    input: "Narwhal 검증을 통과한 certificate의 round·author·parents입니다.",
-    output: "작성자별 한 칸을 가진 새 DAG 상태가 생깁니다.",
-    guard: "인증서를 저장했다는 사실만으로 합의 출력은 늘지 않습니다.",
+    input: "Narwhal에서 검증한 인증서의 라운드와 작성자, 부모를 확인한다.",
+    output: "작성자마다 한 칸씩 둔 DAG에 새 상태를 기록한다.",
+    guard: "인증서를 저장한 것만으로 합의 순서에 새 항목이 더해지지는 않는다.",
   },
   {
-    title: "방금 받은 홀수 라운드 인증서의 직전 짝수 라운드를 앵커 후보로 봅니다.",
+    title: "방금 받은 홀수 라운드 인증서에서 직전 짝수 라운드를 앵커 후보로 삼는다.",
     code: "leader_round = certificate.round - 1; if invalid: return []",
-    input: "라운드 5 인증서를 받았다면 후보는 라운드 4의 예정된 L4입니다.",
-    output: "확인할 앵커 round와 leader identity가 정해집니다.",
-    guard: "짝수 라운드가 아니거나 L4가 없으면 빈 출력으로 끝납니다.",
+    input: "5라운드 인증서를 받았다면 후보는 4라운드의 리더로 예정된 L4다.",
+    output: "어느 라운드에서 어느 리더를 앵커로 확인할지 정해진다.",
+    guard: "짝수 라운드가 아니거나 L4가 없으면 빈 결과를 돌려준다.",
   },
   {
-    title: "L4를 부모로 가리킨 다음 라운드 작성자의 stake만 더합니다.",
+    title: "다음 라운드에서 L4를 부모로 가리킨 작성자의 지분만 더한다.",
     code: "support = sum(stake(child.author) if L4 in child.parents)",
-    input: "B5와 C5처럼 L4 digest를 parents에 담은 서로 다른 작성자입니다.",
-    output: "Equal-weight 예에서 support=1+1=2가 됩니다.",
-    guard: "같은 인증서의 중복 수신이나 참조하지 않은 child는 세지 않습니다.",
+    input: "B5와 C5처럼 부모 목록에 L4의 요약값을 담은 서로 다른 작성자를 확인한다.",
+    output: "각자 지분이 같은 이 예에서는 support=1+1=2다.",
+    guard: "중복해서 받은 인증서나 L4를 참조하지 않은 자식은 세지 않는다.",
   },
   {
-    title: "지지 power가 validity threshold에 못 미치면 DAG만 보관합니다.",
+    title: "지지 투표권이 기준에 못 미치면 DAG만 보관한다.",
     code: "if support < validity_threshold: return []",
-    input: "고정 구현의 validity threshold와 방금 계산한 support입니다.",
-    output: "2≥2이면 L4 직접 커밋 경로가 열립니다.",
-    guard: "임계값 미달을 임의 timeout이나 먼저 도착한 값으로 보충하지 않습니다.",
+    input: "고정한 구현의 기준값과 방금 계산한 지지 투표권을 비교한다.",
+    output: "2≥2이므로 L4를 직접 확정할 수 있다.",
+    guard: "지지가 모자랄 때 임의의 타임아웃이나 먼저 도착한 값으로 대신할 수 없다.",
   },
   {
-    title: "L4에서 닿는 미커밋 이전 앵커를 찾아 오래된 것부터 놓습니다.",
+    title: "L4에서 닿는 이전 앵커 중 아직 확정하지 않은 것을 찾아 오래된 것부터 놓는다.",
     code: "leaders = reverse(order_leaders_from_current(L4))",
-    input: "L4→round 3 certificates→L2의 검증 가능한 부모 경로입니다.",
-    output: "처리할 앵커 순서가 L2→L4로 고정됩니다.",
-    guard: "L4에서 닿지 않는 L2를 추측해 목록에 끼워 넣지 않습니다.",
+    input: "L4에서 3라운드의 인증서를 거쳐 L2에 닿는 부모 경로를 검증한다.",
+    output: "앵커를 처리할 순서는 L2→L4가 된다.",
+    guard: "L4에서 L2에 닿지 않으면 추측으로 L2를 끼워 넣지 않는다.",
   },
   {
-    title: "각 앵커의 새 인과적 과거에 index를 붙여 저장하고 한 번씩 내보냅니다.",
+    title: "각 앵커의 인과적 과거 중 새로 찾은 인증서에 인덱스를 붙여 저장하고 한 번씩 출력한다.",
     code: "for c in order_dag(leader): persist(index, c.digest); emit(c, index)",
-    input: "정렬된 parents, last_committed, GC 경계와 현재 consensus index입니다.",
-    output: "중복 없는 certificate 순서와 재시작 가능한 커밋 상태가 남습니다.",
-    guard: "Certificate 출력은 payload 회수나 애플리케이션 실행 성공이 아닙니다.",
+    input: "정렬된 부모와 last_committed, GC 경계와 현재 합의 인덱스를 확인한다.",
+    output: "인증서가 중복되지 않는 순서와 재시작에 필요한 확정 상태가 남는다.",
+    guard: "인증서를 출력한 뒤에도 원문 회수 여부와 애플리케이션 실행 결과는 따로 확인해야 한다.",
   },
 ] as const;
 
@@ -223,9 +223,9 @@ export function BullsharkDecisionPseudocodeViz() {
   return (
     <VizFrame
       eyebrow="결정 절차 · 의사코드와 상태를 함께 읽기"
-      title="인증서 하나가 들어와도 조건을 통과한 앵커만 순서를 늘립니다"
-      description="DAG 저장부터 지지 계산, 이전 앵커 회수와 index 저장까지 코드 한 줄의 입력과 결과를 연결합니다."
-      note="MystenLabs/narwhal e67f915의 부분 동기식 standalone Bullshark 경계를 설명용 의사코드로 줄였습니다. 비동기 Bullshark 전체 알고리즘은 아닙니다."
+      title="인증서를 받으면 조건을 채운 앵커만 확인해 순서에 넣는다"
+      description="DAG를 저장하고 지지를 계산한 뒤 이전 앵커를 찾아 인덱스를 저장할 때까지 코드 한 줄씩 입력과 결과를 연결한다."
+      note="MystenLabs/narwhal의 커밋 e67f915에 담긴 부분 동기식 독립 실행 구현을 의사코드로 줄였다. 비동기식 Bullshark 전체를 구현한 코드는 아니다."
       documentFlow
       canvasClassName="p-2.5 sm:p-5"
     >
@@ -249,18 +249,18 @@ export function BullsharkDecisionPseudocodeViz() {
 }
 
 const ORDER_ROWS = [
-  ["부모 탐색", "Certificate.header.parents", "BTreeSet의 digest 순서", "로컬 수신 순서"],
-  ["중복 제외", "already_ordered + last_committed[author]", "이미 방문했거나 같은 작성자·라운드가 커밋됐으면 제외", "인증서를 두 번 출력"],
+  ["부모 탐색", "Certificate.header.parents", "BTreeSet의 요약값 순서", "로컬 수신 순서"],
+  ["중복 제외", "already_ordered + last_committed[author]", "이미 방문했거나 같은 작성자와 라운드가 확정됐으면 제외", "인증서를 두 번 출력"],
   ["GC 경계", "round + gc_depth ≥ last_committed_round", "복구 가능한 범위 안의 인증서만 유지", "삭제된 과거를 추측"],
-  ["최종 배열", "stable sort_by_key(round)", "라운드가 오래된 인증서부터 출력", "author 정렬이 코드에 있다고 가정"],
+  ["최종 배열", "stable sort_by_key(round)", "라운드가 오래된 인증서부터 출력", "작성자 정렬이 코드에 있다고 가정"],
 ] as const;
 
 export function BullsharkOrderingViz() {
   return (
     <VizFrame
       eyebrow="고정 구현의 하위 DAG 평탄화"
-      title="정렬 규칙은 논문 요약이 아니라 실제 자료구조까지 읽어야 합니다"
-      description="e67f915의 order_dag가 참조하는 값과 사용하지 않는 값을 분리했습니다."
+      title="정렬 규칙은 논문과 함께 구현의 자료구조까지 살펴야 알 수 있다"
+      description="e67f915의 order_dag가 어떤 값을 참조하고 무엇을 쓰지 않는지 구분했다."
       documentFlow
       canvasClassName="p-0"
     >
@@ -274,17 +274,17 @@ export function BullsharkOrderingViz() {
 }
 
 const VARIANT_ROWS = [
-  ["부분 동기식 설명 v1", "짝수 라운드 앵커", "다음 홀수 라운드의 f+1 edge", "GST 뒤 timeout이 더는 만료되지 않는 진행"],
-  ["보관된 e67f915 코드", "committee.leader(even round)", "validity_threshold stake + linked()", "위 설명을 구현한 역사적 standalone 코드"],
-  ["비동기 Bullshark v3", "4라운드 wave의 steady-state·fallback leaders", "vote type·2f+1·common coin 경로", "비동기 진행과 동기 구간 fast path"],
+  ["부분 동기식 설명 v1", "짝수 라운드 앵커", "다음 홀수 라운드에 앵커를 가리킨 간선 f+1개", "GST 뒤 더는 시간 초과가 발생하지 않는 구간"],
+  ["보관된 e67f915 코드", "committee.leader(even round)", "validity_threshold stake + linked()", "위 설명에 따른 당시의 독립 실행 구현"],
+  ["비동기 Bullshark v3", "4라운드 묶음의 정상 및 대체 경로 리더", "투표 유형과 2f+1 판정, 공통 동전 이용", "비동기 진행과 동기 구간의 빠른 경로"],
 ] as const;
 
 export function BullsharkVariantViz() {
   return (
     <VizFrame
       eyebrow="변형 경계"
-      title="같은 Bullshark 이름 아래에서도 리더·라운드·진행 조건이 다릅니다"
-      description="이 글의 실행 추적은 가운데 고정 구현에 한정합니다. 비동기 논문의 4라운드 wave를 그 코드에 덧씌우지 않습니다."
+      title="Bullshark의 변형에 따라 리더와 라운드, 진행 조건이 다르다"
+      description="앞에서 살펴본 동작은 가운데 표시한 구현에 한정한다. 비동기식 논문의 4라운드 묶음 규칙을 이 코드에 적용하지 않는다."
       documentFlow
       canvasClassName="p-0"
     >

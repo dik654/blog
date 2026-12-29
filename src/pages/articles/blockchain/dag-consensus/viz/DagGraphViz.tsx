@@ -138,17 +138,17 @@ const OVERLAP_SCENES = [
   {
     label: "A2가 고른 부모",
     summary: "q = 2f+1 = 3개",
-    note: "부모는 다음 라운드 블록이 참조하는 직전 라운드 인증서입니다. A2는 라운드 1의 인증서 넷 가운데 A1·B1·C1 세 개를 가리킵니다.",
+    note: "다음 라운드의 블록이 참조한 직전 라운드 인증서를 부모라고 부른다. A2는 1라운드의 인증서 넷 중 A1·B1·C1 세 개를 가리킨다.",
   },
   {
     label: "B2가 고른 부모",
     summary: "역시 3개 · 다른 조합",
-    note: "B2는 B1·C1·D1을 가리킵니다. 두 블록이 서로 상의하지 않고 각자 세 개를 골라도 규칙은 만족합니다.",
+    note: "B2는 B1·C1·D1을 가리킨다. 두 블록이 서로 상의하지 않고 각각 세 개를 골라도 규칙에 맞는다.",
   },
   {
     label: "반드시 겹치는 부모",
     summary: "3 + 3 − 4 = 2 = f+1",
-    note: "후보는 넷뿐인데 두 집합 크기의 합은 여섯이므로 적어도 두 개(B1·C1)가 겹칩니다. 다만 A1과 D1의 앞뒤는 이 겹침으로 정해지지 않아 별도 ordering 규칙이 필요합니다.",
+    note: "후보는 넷인데 두 집합의 크기를 더하면 여섯이다. 그러므로 적어도 두 개가 겹친다. 여기서는 B1·C1이다. 이 겹침으로는 A1과 D1 중 어느 쪽이 앞서는지 알 수 없어 순서를 따로 정해야 한다.",
   },
 ] as const;
 
@@ -159,8 +159,8 @@ export function DagParentOverlapViz() {
   return (
     <DagSceneShell
       eyebrow="부모 집합 · n=4, f=1"
-      title="두 블록이 각자 부모 세 개를 골라도 둘 이상은 겹칩니다"
-      description="칸 하나가 인증된 블록이고, 화살표는 위 라운드 블록이 아래 라운드 인증서를 참조한다는 뜻입니다. 부모 조합은 본문의 예입니다."
+      title="두 블록이 각각 부모 셋을 고르면 적어도 둘은 겹친다"
+      description="칸 하나가 인증된 블록이다. 화살표는 위 라운드의 블록에서 아래 라운드의 인증서를 가리킨다. 부모는 본문의 예와 같이 골랐다."
       ariaLabel="A2와 B2의 부모 집합과 두 집합의 겹침"
       scenes={OVERLAP_SCENES}
       render={(active) => {
@@ -221,27 +221,27 @@ const VOTE_SCENES = [
   {
     label: "라운드 2의 앵커",
     summary: "짝수 라운드 · 미리 정한 작성자",
-    note: "부분 동기식 Bullshark는 짝수 라운드마다 미리 정한 검증자의 블록을 앵커로 봅니다. 본문의 예처럼 A2로 둡니다.",
+    note: "부분 동기식 Bullshark에서는 짝수 라운드마다 미리 정한 검증자의 블록을 앵커로 삼는다. 여기서는 본문과 같이 A2다.",
   },
   {
-    label: "표 두 개 → 직접 commit",
+    label: "표 두 개로 직접 확정",
     summary: "표 2 ≥ f+1 = 2",
-    note: "라운드 3 블록이 A2를 가리키는 edge 하나가 표 하나입니다. 서로 다른 작성자 B3·C3의 두 표로 A2를 직접 commit합니다.",
+    note: "3라운드 블록에서 A2를 가리키는 간선 하나가 한 표다. 작성자가 서로 다른 B3·C3의 두 표로 A2를 직접 확정한다.",
   },
   {
     label: "표가 하나뿐일 때 (가정)",
     summary: "표 1 < f+1 = 2 → 아직 아님",
-    note: "다른 경우를 가정합니다. 로컬 DAG에서 A2를 가리키는 블록이 B3 하나뿐이면 직접 commit 조건에 못 미칩니다.",
+    note: "이 검증자의 DAG에서 A2를 가리키는 블록이 B3 하나뿐이라고 가정하자. 직접 확정하기에는 표가 부족하다.",
   },
   {
     label: "다음 앵커에서 경로가 있으면",
-    summary: "C4 → B3 → A2 · A2도 commit",
-    note: "라운드 4 앵커 C4가 나중에 결정됐다고 가정합니다. C4에서 A2로 내려가는 경로가 있으면 중간 앵커 A2를 commit합니다.",
+    summary: "C4 → B3 → A2 · A2도 확정",
+    note: "이후 4라운드의 앵커 C4를 결정했다고 하자. C4에서 A2로 내려가는 경로가 있으면 중간 앵커인 A2를 확정한다.",
   },
   {
     label: "경로가 없으면",
     summary: "C4에서 A2에 닿지 않음 · 건너뜀",
-    note: "C4의 부모 A3·C3·D3이 A2를 가리키지 않는다고 가정하면 C4에서 A2로 가는 경로가 없고, A2는 건너뜁니다.",
+    note: "이번에는 C4의 부모 A3·C3·D3이 A2를 가리키지 않는다고 하자. 이때는 C4에서 A2까지 가는 길이 없으므로 A2를 건너뛴다.",
   },
 ] as const;
 
@@ -249,10 +249,10 @@ export function DagAnchorVoteViz() {
   return (
     <DagSceneShell
       eyebrow="앵커 결정 · n=4, f=1"
-      title="앵커를 가리키는 edge가 표가 되고, 표가 모자라면 다음 앵커의 경로로 정합니다"
-      description="위가 높은 라운드입니다. 라운드 3 → 2 화살표는 A2로 가는 표만, 라운드 4 → 3 화살표는 C4의 부모만 그렸습니다. C4와 표가 하나인 경우는 가정입니다."
-      note="부분 동기식 Bullshark의 정상 경로만 그립니다. 전체 비동기 Bullshark의 wave·fallback leader 규칙은 다릅니다."
-      ariaLabel="앵커 A2에 대한 표 세기, 직접 commit, 다음 앵커 경로를 통한 commit 또는 건너뜀"
+      title="앵커를 가리키는 표가 모자라면 다음 앵커에서 오는 경로를 살핀다"
+      description="위로 갈수록 높은 라운드다. 3→2라운드 화살표는 A2에 투표한 것만, 4→3라운드 화살표는 C4의 부모만 그렸다. C4와 한 표만 모인 상황은 설명을 위한 가정이다."
+      note="이 그림은 부분 동기식 Bullshark의 정상 경로를 다룬다. 전체 비동기식 Bullshark는 라운드를 묶고 대체 경로의 리더를 고르는 규칙이 다르다."
+      ariaLabel="앵커 A2의 표를 세어 직접 확정하거나 다음 앵커의 경로를 보고 확정 또는 건너뛰는 과정"
       scenes={VOTE_SCENES}
       render={(active) => {
         const voters = active === 1 ? ["B3", "C3"] : active >= 2 ? ["B3"] : [];
@@ -275,7 +275,7 @@ export function DagAnchorVoteViz() {
           ...voters.map((from) => ({ from, to: "A2", color: pathOn || active <= 2 ? BLUE : GREY })),
           ...c4Parents.map((to) => ({ from: "C4", to, color: pathOn && to === "B3" ? BLUE : GREY, dashed: !(pathOn && to === "B3") })),
         ];
-        const statusText = ["앵커 후보", "직접 commit", "대기", "간접 commit", "건너뜀"][active];
+        const statusText = ["앵커 후보", "직접 확정", "대기", "간접 확정", "건너뜀"][active];
         const statusColor = active === 4 ? RED : active === 2 ? ORANGE : BLUE;
         return (
           <DagGraph
@@ -302,17 +302,17 @@ const LINE_SCENES = [
   {
     label: "A2에서 거슬러 내려가기",
     summary: "닿는 블록: A1 · B1 · C1",
-    note: "앵커 A2가 결정되면 A2에서 edge를 따라 내려가 닿는 블록을 모읍니다. A2의 부모는 A1·B1·C1이고, D1은 A2에서 닿지 않습니다. 더 아래 라운드는 이미 처리했다고 가정합니다.",
+    note: "앵커 A2를 결정하면 여기서 간선을 따라 내려가며 닿는 블록을 모은다. 부모 A1·B1·C1에는 닿지만 D1에는 닿지 않는다. 더 아래 라운드는 이미 처리했다고 가정한다.",
   },
   {
     label: "같은 규칙으로 한 줄",
     summary: "A1 → B1 → C1 → A2",
-    note: "로컬 도착 순서 대신 모든 검증자가 같은 값으로 계산하는 규칙을 씁니다. 여기서는 (라운드, 작성자) 순서를 예로 들었습니다(가정). 실제 tie-break는 구현의 자료구조까지 확인해야 합니다.",
+    note: "도착 시각에 의존하지 않고 검증자 누구나 같은 값으로 계산할 수 있는 규칙을 따른다. 이 예에서는 라운드와 작성자 순으로 정렬한다고 가정했다. 실제로 동률을 푸는 규칙은 구현의 자료구조까지 확인해야 한다.",
   },
   {
     label: "D1은 이번 줄에 없음",
-    summary: "A2에서 닿지 않음 → 이번 prefix 밖",
-    note: "D1은 유효한 인증 블록이지만 A2의 인과적 과거가 아니므로 이번에 펼친 줄에 들어가지 않습니다. 이후 결정된 앵커에서 닿으면 그때 '아직 처리하지 않은 블록'으로 모입니다(가정).",
+    summary: "A2에서 닿지 않아 이번 순서에서 빠짐",
+    note: "D1도 유효한 인증 블록이지만 A2의 인과적 과거에 들어 있지 않다. 그래서 이번 줄에서는 빠진다. 이후에 결정한 앵커에서 D1에 닿는다고 가정하면 그때 '아직 처리하지 않은 블록'으로 모인다.",
   },
 ] as const;
 
@@ -324,8 +324,8 @@ export function DagCausalLineViz() {
   return (
     <DagSceneShell
       eyebrow="선형화 · 앵커 A2"
-      title="앵커에서 닿는 블록만 모아 모두가 같은 한 줄로 펼칩니다"
-      description="위 그림은 A2와 그 부모, 아래 칸은 펼친 실행 순서입니다. 부모 조합은 본문의 예이고 정렬 규칙은 설명용 가정입니다."
+      title="앵커에서 닿는 블록만 모아 모두 같은 순서로 펼친다"
+      description="위에는 A2와 그 부모를, 아래에는 실행 순서를 그렸다. 부모는 본문 사례와 같고 정렬 규칙은 설명을 위한 가정이다."
       ariaLabel="앵커 A2의 인과적 과거를 모으고 결정적 규칙으로 한 줄로 정렬하는 과정"
       scenes={LINE_SCENES}
       render={(active) => {

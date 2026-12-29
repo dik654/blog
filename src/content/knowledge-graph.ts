@@ -15361,7 +15361,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT protocol comparison envelope",
     definition:
-      "Membership·fault bound·timing trace·payload·offered load·batch·crypto·machine과 client 관측점을 같게 고정한 뒤 conflicting commit을 hard gate로, latency·throughput·bytes·CPU·recovery를 비교하는 실험 계약입니다.",
+      "참여자와 장애 상한, 통신 지연 기록, 거래 내용과 유입 부하, 묶음 크기, 암호 방식과 장비, 고객이 응답을 보는 지점을 동일하게 맞춘다. 충돌하는 확정이 생기면 후보에서 제외한다. 그 뒤 지연과 처리량, 전송 바이트와 CPU 사용량, 회복 시간을 비교한다.",
     canonicalHref: "/cs/blockchain/bft-comparison#comparison",
   },
   "pbft-prepared-view-change": {
@@ -15370,7 +15370,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "PBFT prepared certificate · view change",
     definition:
-      "PRE-PREPARE와 sufficient PREPARE로 sequence의 prepared evidence를 만들고 COMMIT으로 결정하며, primary 교체 때 stable checkpoint와 prepared evidence를 NEW-VIEW에 넘겨 이미 안전한 request와 충돌하는 proposal을 막는 PBFT 전환입니다.",
+      "PBFT는 PRE-PREPARE와 필요한 수의 PREPARE로 각 순번의 준비 증거를 만들고 COMMIT으로 결정한다. 주 노드가 바뀌면 안정된 체크포인트와 준비 증거를 NEW-VIEW에 넘겨 이전에 지켜야 할 요청과 충돌하는 제안을 막는다.",
     canonicalHref: "/cs/blockchain/bft-comparison#pbft",
   },
   "hotstuff-chained-qc-pacemaker": {
@@ -15379,7 +15379,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff chained QC · pacemaker",
     definition:
-      "Parent QC로 정당화한 block proposal을 연속 certificate chain으로 pipeline하고 lock·commit rule을 적용하며, pacemaker가 timeout·view를 전진시키되 highest safe QC evidence를 보존하는 HotStuff 구조입니다.",
+      "HotStuff는 부모의 QC로 근거를 제시한 블록을 인증서 사슬로 이어 여러 단계의 처리를 겹치고 잠금과 확정 규칙을 적용한다. 페이스메이커가 시간 초과에 따라 뷰를 진행할 때 가장 높은 안전한 QC의 근거를 보존한다.",
     canonicalHref: "/cs/blockchain/bft-comparison#hotstuff",
   },
   "autobahn-lane-cut-recovery": {
@@ -15388,7 +15388,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Autobahn lane · cut · blip recovery",
     definition:
-      "Replica별 ordered lane에서 data를 병렬 전파하고 consensus가 lane tips의 cut을 결정해 causal prefixes를 포함하며, network blip 중 쌓인 certified backlog를 회복 구간의 order path로 가져오는 구성입니다.",
+      "각 복제본이 자기 차선에 데이터를 차례로 쌓아 병렬로 전파한다. 차선마다 끝점을 골라 목록을 합의하면 그 앞의 기록도 함께 포함한다. 짧은 통신 장애 중에 쌓인 인증된 거래를 회복 구간에서 순서에 넣는다.",
     canonicalHref: "/cs/blockchain/bft-comparison#autobahn",
   },
   "consensus-family-assumption-matrix": {
@@ -15433,7 +15433,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAG certified data-availability boundary",
     definition:
-      "Batch digest와 storage acknowledgements를 certificate vertex에 묶어 ordering 전 payload retrievability의 근거를 만들되 total order·application validity·영구 보관·모든 executor의 즉시 fetch와 구분하는 DAG mempool 경계입니다.",
+      "DAG 기반 거래 대기열에서는 거래 묶음의 요약값과 저장 확인 응답을 인증서가 있는 정점에 담는다. 거래의 순서가 정해지기 전에도 원문을 다시 받을 근거가 생긴다. 전체 순서와 앱에서의 유효성, 영구 보관과 모든 실행기의 즉시 수신은 따로 확인한다.",
     canonicalHref: "/cs/blockchain/dag-consensus#narwhal",
   },
   "dag-parent-quorum-overlap": {
@@ -15442,7 +15442,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAG parent-quorum overlap",
     definition:
-      "Equal-weight n=3f+1에서 같은 round의 두 vertex가 이전 round q=2f+1 certificates를 parent로 고르면 두 parent sets가 최소 2q−n=f+1개를 공유한다는 causal-connectivity 산술이며 anchor commit이나 total order 자체는 아닙니다.",
+      "n=3f+1명 모두의 투표권이 같다고 하자. 같은 라운드의 두 정점이 각각 이전 라운드의 인증서 q=2f+1개를 부모로 고르면 적어도 2q−n=f+1개가 겹친다. 라운드를 잇는 인과관계가 생기지만 앵커 확정이나 전체 순서가 저절로 정해지지는 않는다.",
     canonicalHref: "/cs/blockchain/dag-consensus#narwhal",
   },
   "dag-anchor-causal-linearization": {
@@ -15451,7 +15451,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAG anchor · causal-history linearization",
     definition:
-      "Wave에서 protocol support를 얻은 anchor와 도달 가능한 미commit ancestors를 정하고 round·author·digest처럼 모든 honest node가 공유하는 tie-break로 한 sequence에 펼쳐 local arrival order를 SMR order로 쓰지 않는 방법입니다.",
+      "라운드 묶음에서 규칙에 맞는 지지를 얻은 앵커와 여기서 거슬러 갈 수 있는 미확정 조상을 고른다. 모든 정상 노드가 라운드와 작성자, 요약값 같은 공통 기준으로 동률을 풀어 한 줄로 펼친다. 각자 받은 순서를 그대로 실행에 쓰면 안 된다.",
     canonicalHref: "/cs/blockchain/dag-consensus#bullshark",
   },
   "dag-order-execution-state-separation": {
@@ -15460,7 +15460,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAG certified · committed · ordered · executed state separation",
     definition:
-      "Data certificate 생성, anchor에 의한 causal prefix commit, deterministic vertex/transaction order 산출, application state transition apply를 별도 state와 receipt로 추적해 앞 단계 성공을 뒤 단계 성공으로 오인하지 않는 경계입니다.",
+      "데이터 인증서 발급과 앵커로 과거 기록을 확정하는 단계, 정점과 거래의 순서를 정하는 단계, 앱 상태를 바꾸는 단계를 구분한다. 앞 단계만 마치고 다음 단계도 성공했다고 판단하지 않도록 상태와 영수증을 따로 기록한다.",
     canonicalHref: "/cs/blockchain/dag-consensus#linearization",
   },
   "tendermint-height-round-step-machine": {
@@ -19381,7 +19381,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GPBFT weighted strong quorum",
     definition:
-      "같은 historical power table과 vote domain에서 distinct valid signers의 voting power가 total의 2/3를 엄격히 넘는 GPBFT evidence threshold입니다.",
+      "GPBFT에서 강한 정족수를 채우려면 같은 시점의 투표권 표와 같은 투표 조건을 기준으로 유효한 서명자의 투표권을 한 번씩 더해 전체의 2/3 이상을 확보해야 한다.",
     canonicalHref: "/cs/blockchain/gossipbft#quorum-phase",
   },
   "gpbft-phase-certificate-transition": {
@@ -19390,7 +19390,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GPBFT phase certificate transition",
     definition:
-      "QUALITY·CONVERGE·PREPARE·COMMIT·DECIDE의 각 vote가 이전 justification과 instance·round·phase·base context를 검증해 다음 안전 상태를 여는 전이입니다.",
+      "QUALITY, CONVERGE, PREPARE, COMMIT, DECIDE의 표를 받을 때마다 이전 근거와 인스턴스, 라운드, 단계, 기준 체인을 검증하고 다음 단계로 안전하게 넘어간다.",
     canonicalHref: "/cs/blockchain/gossipbft#quorum-phase",
   },
   "gpbft-base-bottom-recovery": {
@@ -19399,7 +19399,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GPBFT base · bottom recovery",
     definition:
-      "이전 finalized base를 보존하면서 conflicting proposals에 충분한 justification이 없을 때 bottom을 사용해 임의 선택을 피하고 다음 round 수렴을 여는 복구 경로입니다.",
+      "이전에 확정한 기준 체인을 유지한다. 충돌하는 제안 중 어느 것을 고를지 근거가 부족하면 임의로 고르지 않고 bottom에 투표해 다음 라운드에서 의견을 모은다.",
     canonicalHref: "/cs/blockchain/gossipbft#recovery",
   },
   "gpbft-partial-synchrony-rebroadcast": {
@@ -19408,7 +19408,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GPBFT partial-synchrony rebroadcast",
     definition:
-      "Network GST 뒤 bounded delay 구간에서 timeout 증가와 vote·justification rebroadcast로 누락을 복구하되 safety quorum은 낮추지 않는 liveness 경로입니다.",
+      "GST 뒤 메시지 전달 지연에 상한이 생기면 대기 시간을 늘리고 표와 그 근거를 다시 퍼뜨려 누락을 메운다. 안전성에 필요한 정족수는 낮추지 않는다.",
     canonicalHref: "/cs/blockchain/gossipbft#recovery",
   },
   "filecoin-f3-ec-input-finalized-prefix": {
@@ -19931,7 +19931,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Narwhal worker · primary batch boundary",
     definition:
-      "Workers가 payload bytes의 dissemination·storage를 맡고 primary가 payload digests와 causal parent certificates를 header metadata로 조립하는 처리 경계입니다.",
+      "작업자는 원문 바이트를 전파하고 저장한다. 대표는 원문의 요약값과 선후 관계를 나타내는 부모 인증서를 모아 헤더에 넣는다.",
     canonicalHref: "/cs/blockchain/narwhal-deep#worker-header",
   },
   "narwhal-header-vote-certificate-lifecycle": {
@@ -19940,7 +19940,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Narwhal header · vote · certificate lifecycle",
     definition:
-      "Epoch·round·author·payload·parents가 결속된 한 valid header에 distinct committee votes를 모아 ordering이 참조할 certificate vertex를 만드는 lifecycle입니다.",
+      "시기와 라운드, 작성자와 원문 정보, 부모를 묶은 유효한 헤더에 서로 다른 위원들의 표를 모은다. 이렇게 만든 인증서는 순서를 정할 때 참조할 정점이 된다.",
     canonicalHref: "/cs/blockchain/narwhal-deep#certificate-dag",
   },
   "narwhal-causal-payload-retrieval": {
@@ -19949,7 +19949,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Narwhal causal payload retrieval",
     definition:
-      "Certificate를 검증한 뒤 missing parent history와 worker payload bytes를 digest로 찾아 hash 검증하고 downstream ordering에 전달하는 복구 방법입니다.",
+      "인증서를 검증한 뒤 요약값으로 빠진 부모 기록과 작업자가 저장한 원문을 찾는다. 해시를 검증한 뒤 순서를 정하는 쪽에 넘긴다.",
     canonicalHref: "/cs/blockchain/narwhal-deep#certificate-dag",
   },
   "narwhal-availability-release-envelope": {
@@ -19958,7 +19958,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Narwhal availability release envelope",
     definition:
-      "Received·stored quorum·certified·ordered·executed를 별도 receipts로 두고 payload GC와 crash replay가 마지막 실행 경계를 보존하는지 검사하는 채택 기준입니다.",
+      "수신과 저장 확인 정족수 충족, 인증과 순서 결정, 실행에 각각 별도 영수증을 둔다. 오래된 원문을 정리하고 장애 뒤 기록을 재생해도 마지막으로 실행한 위치가 그대로인지 확인한다.",
     canonicalHref: "/cs/blockchain/narwhal-deep#release",
   },
   "bullshark-wave-leader-support": {
@@ -19967,7 +19967,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Bullshark wave leader support",
     definition:
-      "Round certificates를 wave로 묶고 다음-round distinct authors의 causal edges가 predefined leader를 required voting-power threshold만큼 지지하는지 판정하는 evidence입니다.",
+      "라운드별 인증서를 묶고 다음 라운드의 서로 다른 작성자들이 부모 참조로 미리 정한 리더를 지지하는지 본다. 그 작성자들의 투표권이 기준을 채워야 한다.",
     canonicalHref: "/cs/blockchain/bullshark-deep#wave-anchor",
   },
   "bullshark-direct-indirect-leader-commit": {
@@ -19976,7 +19976,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Bullshark direct · indirect leader commit",
     definition:
-      "Current supported leader를 결정하고 그 causal history에 연결된 아직 결정하지 않은 prior leaders를 oldest-first로 회수하는 ordering 방법입니다.",
+      "지지를 받은 현재 리더를 결정하고 그 리더에서 거슬러 갈 수 있는 미결정 리더를 오래된 순서대로 찾는다.",
     canonicalHref: "/cs/blockchain/bullshark-deep#wave-anchor",
   },
   "bullshark-subdag-deterministic-flatten": {
@@ -19985,7 +19985,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Bullshark deterministic sub-DAG flatten",
     definition:
-      "Committed leader의 reachable uncommitted certificates만 모아 stable round·author·digest key로 한 번씩 펼쳐 arrival-order-independent sequence를 만드는 방법입니다.",
+      "확정한 리더에서 닿을 수 있는 미확정 인증서만 모은다. 라운드와 작성자, 요약값 등 정해진 기준에 따라 한 번씩 내보내면 도착 순서와 무관한 결과를 얻는다.",
     canonicalHref: "/cs/blockchain/bullshark-deep#ordering",
   },
   "bullshark-variant-liveness-envelope": {
@@ -19994,7 +19994,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Bullshark variant liveness envelope",
     definition:
-      "Partial-synchrony standalone path와 asynchronous common-coin variant의 network·leader·progress 전제를 구분하고 safety와 eventual commit을 별도 판정하는 경계입니다.",
+      "부분 동기식 독립 실행 경로와 공통 동전을 쓰는 비동기식 변형에서 가정한 통신 조건과 리더, 진행 조건을 구분한다. 안전성과 결국 확정할 수 있는지를 따로 판단한다.",
     canonicalHref: "/cs/blockchain/bullshark-deep#release",
   },
   "autobahn-car-poa-lane-chain": {
@@ -20003,7 +20003,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Autobahn car PoA lane chain",
     definition:
-      "Replica-owned lane에서 position·parent·passenger payload를 가진 cars를 잇고 f+1 matching votes의 PoA로 적어도 한 honest data holder를 남기는 data history입니다.",
+      "복제본마다 자기 차선에 위치와 부모 참조, 승객인 거래 묶음을 담은 자동차를 이어 붙인다. 같은 내용에 대한 f+1개의 표로 PoA를 만들면 정상 보유자가 적어도 한 곳 남는다.",
     canonicalHref: "/cs/blockchain/autobahn-deep#lanes-cut",
   },
   "autobahn-certified-tip-cut-zip": {
@@ -20012,7 +20012,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Autobahn certified-tip cut · zip",
     definition:
-      "각 lane의 selected certified tip vector에 합의한 뒤 last-committed watermark 이후 suffixes를 동기화하고 deterministic하게 섞어 duplicate-free order를 만드는 방법입니다.",
+      "차선마다 인증된 끝점을 하나씩 골라 목록에 합의한다. 각 차선에서 이전에 확정한 위치 뒤에 추가된 부분을 동기화하고 같은 규칙으로 엮어 중복 없는 순서를 만든다.",
     canonicalHref: "/cs/blockchain/autobahn-deep#lanes-cut",
   },
   "autobahn-prepare-confirm-fast-view": {
@@ -20021,7 +20021,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Autobahn Prepare · Confirm · fast-view evidence",
     definition:
-      "2f+1 PrepareQC와 Confirm-Ack CommitQC, all-node fast evidence, f+1 timeout relay와 2f+1 TC를 구분해 view change에서 safe proposal을 복구하는 consensus 경계입니다.",
+      "준비 표 2f+1개의 PrepareQC, 확인 응답 2f+1개의 CommitQC, 전원이 참여한 빠른 경로의 증거를 구분한다. 시간 초과 메시지 f+1개로 전파하고 2f+1개로 TC를 만들어 뷰를 바꿀 때 안전한 제안을 복구한다.",
     canonicalHref: "/cs/blockchain/autobahn-deep#commit-recovery",
   },
   "autobahn-seamless-backlog-release": {
@@ -20030,7 +20030,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Autobahn seamless backlog release",
     definition:
-      "Cut agreement latency와 missing lane sync·backlog drain·deterministic execution latency를 분리해 good interval과 offered-load 조건에서 recovery를 검사하는 채택 기준입니다.",
+      "통신이 원활한 구간과 유입 부하를 정해 놓고 복구를 평가한다. 끝점 목록에 합의하는 시간, 빠진 차선 기록을 받는 시간, 밀린 일을 처리하는 시간과 같은 순서로 실행하는 시간을 구분한다.",
     canonicalHref: "/cs/blockchain/autobahn-deep#release",
   },
   "mysticeti-uncertified-support-vote": {
@@ -20039,7 +20039,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Mysticeti uncertified support · vote",
     definition:
-      "별도 block certificate를 만들지 않고 signed later blocks의 deterministic first-supported causal references를 distinct-author leader vote evidence로 해석하는 규칙입니다.",
+      "별도의 블록 인증서 없이 서명한 후속 블록의 참조를 정해진 순서로 따라가 처음 지지한 블록을 찾는다. 서로 다른 작성자들의 첫 지지를 리더에 대한 표로 해석한다.",
     canonicalHref: "/cs/blockchain/mysticeti#uncertified-votes",
   },
   "mysticeti-direct-indirect-slot-decision": {
@@ -20048,7 +20048,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Mysticeti direct · indirect slot decision",
     definition:
-      "Leader slot을 commit·skip·undecided로 직접 판정하고 undecided older slot을 later decided anchor의 certified link로 indirect commit 또는 skip하는 방법입니다.",
+      "각 리더 자리를 직접 확정하거나 건너뛰거나 미결정으로 둔다. 미결정 자리에 대해서는 나중에 결정한 앵커에서 인증된 경로가 이어지는지 확인해 간접 확정하거나 건너뛴다.",
     canonicalHref: "/cs/blockchain/mysticeti#decision-linearize",
   },
   "mysticeti-universal-committer-prefix": {
@@ -20057,7 +20057,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Mysticeti UniversalCommitter decided prefix",
     definition:
-      "여러 leader deciders의 결과 가운데 oldest slot부터 commit 또는 skip이 연속된 longest decided prefix까지만 외부화하고 undecided gap 뒤 결과를 보류하는 경계입니다.",
+      "여러 리더의 결과에서 가장 오래된 자리부터 확정이나 건너뛰기가 이어지는 가장 긴 구간까지만 공개한다. 중간에 미결정 자리가 나타나면 그 뒤의 결과는 보류한다.",
     canonicalHref: "/cs/blockchain/mysticeti#decision-linearize",
   },
   "mysticeti-subdag-fpc-release": {
@@ -20066,7 +20066,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Mysticeti sub-DAG · FPC release",
     definition:
-      "Committed leader causal sub-DAG의 duplicate-free order와 transaction fast-execution vote receipt, later consensus·checkpoint finality를 구분해 release하는 방법입니다.",
+      "확정된 리더의 과거에 속하는 하위 DAG를 중복 없이 정렬한다. 출시 전에는 이 순서와 빠른 실행에 대한 투표 영수증, 이후의 합의와 체크포인트 확정을 따로 확인한다.",
     canonicalHref: "/cs/blockchain/mysticeti#release",
   },
   "vasp-customer-asset-liability-linkage": {
@@ -70619,7 +70619,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "autobahn-lane-cut-recovery",
     relation: "contrasts",
     reason:
-      "둘 다 data와 order를 분리하지만 Autobahn은 replica별 ordered lane tip의 cut과 blip recovery를 소유합니다.",
+      "두 방식 모두 데이터 전파와 순서 결정을 분리한다. Autobahn에서는 각 복제본의 차선에서 순서대로 이어진 기록의 끝점을 모아 목록을 만들고 잠깐의 통신 장애 뒤 밀린 거래를 따라잡는다.",
   },
   {
     from: "bft-partial-synchrony-progress",
@@ -70633,21 +70633,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bft-comparison-envelope",
     relation: "evaluates",
     reason:
-      "PBFT의 normal/view-change path를 동일 workload와 blip trace에서 비교합니다.",
+      "같은 부하와 통신 장애 기록으로 PBFT가 정상일 때와 뷰를 바꿀 때의 처리 과정을 비교한다.",
   },
   {
     from: "hotstuff-chained-qc-pacemaker",
     to: "bft-comparison-envelope",
     relation: "evaluates",
     reason:
-      "QC chain·pacemaker 비용과 recovery를 같은 client envelope에서 측정합니다.",
+      "클라이언트의 관측 조건을 맞춰 QC 사슬과 페이스메이커에 드는 비용, 회복 시간을 측정한다.",
   },
   {
     from: "autobahn-lane-cut-recovery",
     to: "bft-comparison-envelope",
     relation: "evaluates",
     reason:
-      "Lane throughput과 cut finality·backlog drain을 별도 result로 기록합니다.",
+      "차선 처리량과 끝점 목록 확정, 밀린 일을 따라잡는 시간은 따로 기록한다.",
   },
   {
     from: "distributed-failure-model",
@@ -70724,14 +70724,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dag-parent-quorum-overlap",
     relation: "prerequisite",
     reason:
-      "Distinct valid previous-round certificates를 parent set 원소로 사용합니다.",
+      "직전 라운드의 유효한 인증서 중 서로 다른 것만 부모 집합에 넣는다.",
   },
   {
     from: "dag-parent-quorum-overlap",
     to: "dag-anchor-causal-linearization",
     relation: "prerequisite",
     reason:
-      "Round 사이 causal connectivity가 anchor support와 reachable history 해석의 입력이 됩니다.",
+      "라운드가 인과관계로 연결되어 있어야 앵커에 대한 지지를 확인하고 과거 기록을 따라갈 수 있다.",
   },
   {
     from: "total-order-broadcast-contract",
@@ -70745,14 +70745,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dag-order-execution-state-separation",
     relation: "prerequisite",
     reason:
-      "Data certificate 성공을 order·application apply 성공과 분리해 추적합니다.",
+      "데이터 인증서 발급과 순서 결정, 앱의 실행 결과를 별도로 추적한다.",
   },
   {
     from: "dag-anchor-causal-linearization",
     to: "dag-order-execution-state-separation",
     relation: "produces",
     reason:
-      "Committed causal prefix를 deterministic vertex sequence로 만들어 execution 입력에 넘깁니다.",
+      "확정한 과거 기록의 앞부분을 항상 같은 순서로 펼쳐 실행기에 넘긴다.",
   },
   {
     from: "smr-deterministic-transition",
@@ -74787,21 +74787,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpbft-weighted-strong-quorum",
     relation: "extends",
     reason:
-      "표 무게가 같을 때의 교집합 원리를 당시 투표권에 적용하면 2/3를 엄격히 넘어야 한다.",
+      "모든 표의 무게가 같을 때 쓰던 교집합 원리를 당시 투표권에 적용한다. GPBFT의 강한 정족수는 전체 투표권의 2/3 이상이다.",
   },
   {
     from: "gpbft-weighted-strong-quorum",
     to: "gpbft-phase-certificate-transition",
     relation: "prerequisite",
     reason:
-      "Validated strong quorum justification만 다음 GPBFT phase의 safe vote를 열 수 있습니다.",
+      "강한 정족수를 충족했다는 근거를 검증한 뒤에야 다음 GPBFT 단계에서 안전하게 투표할 수 있다.",
   },
   {
     from: "gpbft-phase-certificate-transition",
     to: "gpbft-base-bottom-recovery",
     relation: "produces",
     reason:
-      "Prepared·committed evidence 부족이나 충돌이 safe value 또는 bottom recovery 경로를 정합니다.",
+      "준비나 확정에 필요한 증거가 부족하거나 충돌하면 해당 단계의 규칙에 따라 안전한 값이나 bottom을 골라 복구한다.",
   },
   {
     from: "gossipsub-dual-path",
@@ -74829,7 +74829,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "filecoin-f3-ec-input-finalized-prefix",
     relation: "produces",
     reason:
-      "GPBFT decision certificate가 다음 F3 instance의 finalized base를 만듭니다.",
+      "GPBFT 결정 인증서는 다음 F3 인스턴스에서 사용할 확정된 기준 체인을 정한다.",
   },
   {
     from: "filecoin-f3-ec-input-finalized-prefix",
@@ -74843,7 +74843,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "filecoin-f3-certificate-chain-catchup",
     relation: "prerequisite",
     reason:
-      "각 certificate의 signatures를 해당 historical power table에서 strict quorum으로 검증합니다.",
+      "각 인증서의 서명을 확인할 때는 해당 시점의 투표권 표를 사용해 정해진 강한 정족수를 채웠는지 검증한다.",
   },
   {
     from: "filecoin-f3-power-table-lookback-binding",
@@ -75214,70 +75214,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "narwhal-worker-primary-batch-boundary",
     relation: "extends",
     reason:
-      "Generic availability evidence를 worker payload bytes와 primary digest metadata의 concrete processing boundary로 구체화합니다.",
+      "데이터를 다시 받을 수 있다는 증거를 작업자가 다루는 원문과 대표가 다루는 요약값 정보로 나눠 살핀다.",
   },
   {
     from: "narwhal-worker-primary-batch-boundary",
     to: "narwhal-header-vote-certificate-lifecycle",
     relation: "produces",
     reason:
-      "Worker storage receipts와 payload digests가 causal parents를 가진 primary header와 certificate의 입력이 됩니다.",
+      "작업자의 저장 영수증과 원문 요약값은 앞선 기록을 참조하는 대표의 헤더와 인증서를 만드는 데 쓰인다.",
   },
   {
     from: "dag-parent-quorum-overlap",
     to: "narwhal-header-vote-certificate-lifecycle",
     relation: "prerequisite",
     reason:
-      "Distinct signer quorum과 previous-round parent overlap이 certificate DAG의 honest causal intersection을 제공합니다.",
+      "서로 다른 서명자가 정족수를 채우고 직전 라운드의 부모가 겹치므로 인증서 DAG의 공통 과거에 정상 검증자의 기록이 남는다.",
   },
   {
     from: "narwhal-header-vote-certificate-lifecycle",
     to: "narwhal-causal-payload-retrieval",
     relation: "produces",
     reason:
-      "Validated certificate의 parent·payload digests가 missing history와 bytes를 찾는 검증 기준이 됩니다.",
+      "검증된 인증서에 담긴 부모와 원문 요약값을 기준으로 빠진 기록과 바이트를 찾아 확인한다.",
   },
   {
     from: "narwhal-causal-payload-retrieval",
     to: "narwhal-availability-release-envelope",
     relation: "evaluates",
     reason:
-      "Crash·GC 뒤 causal parents와 payload hash를 복구해야 ordered·executed receipt로 안전하게 이동할 수 있습니다.",
+      "장애나 오래된 기록 정리 뒤에도 부모 참조와 원문의 해시를 복구해야 순서를 정하고 실행을 마친 증거를 남길 수 있다.",
   },
   {
     from: "dag-order-execution-state-separation",
     to: "narwhal-availability-release-envelope",
     relation: "constrains",
     reason:
-      "Availability certificate를 total order와 application state 변경으로 확대하지 않게 완료 상태를 분리합니다.",
+      "가용성 인증서 발급, 전체 순서 결정, 앱 상태 변경의 완료 여부를 따로 확인한다.",
   },
   {
     from: "dag-parent-quorum-overlap",
     to: "bullshark-wave-leader-support",
     relation: "prerequisite",
     reason:
-      "Validated next-round certificate authors와 causal parent edges가 predefined leader support의 공통 evidence가 됩니다.",
+      "미리 정한 리더가 얻은 지지는 다음 라운드에서 검증을 마친 인증서의 작성자와 부모를 가리키는 간선으로 확인한다.",
   },
   {
     from: "bullshark-wave-leader-support",
     to: "bullshark-direct-indirect-leader-commit",
     relation: "produces",
     reason:
-      "Current supported leader가 reachable earlier leaders를 causal history에서 oldest-first로 회수하는 anchor를 제공합니다.",
+      "지지를 받은 현재 리더는 과거 기록에서 경로가 이어지는 이전 리더를 오래된 순서로 찾는 기준점이 된다.",
   },
   {
     from: "bullshark-direct-indirect-leader-commit",
     to: "bullshark-subdag-deterministic-flatten",
     relation: "produces",
     reason:
-      "결정된 leader sequence가 각 leader의 아직 출력하지 않은 reachable certificate set을 정합니다.",
+      "결정한 리더 순서에 따라 각 리더에서 도달할 수 있는 인증서 중 아직 출력하지 않은 집합이 정해진다.",
   },
   {
     from: "dag-anchor-causal-linearization",
     to: "bullshark-subdag-deterministic-flatten",
     relation: "extends",
     reason:
-      "Generic anchor ancestry ordering을 pinned Bullshark leader와 stable sub-DAG flatten 규칙으로 구체화합니다.",
+      "앵커의 과거를 정렬하는 규칙을 특정 버전의 Bullshark 리더와 하위 DAG를 항상 같은 순서로 펼치는 방식에 적용한다.",
   },
   {
     from: "partial-synchrony-gst",
@@ -75291,28 +75291,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bullshark-variant-liveness-envelope",
     relation: "evaluates",
     reason:
-      "Arrival permutation·restart에서 같은 output digest와 network recovery 뒤 progress를 각각 검사합니다.",
+      "도착 순서를 바꾸거나 재시작해도 출력 요약값이 같은지, 네트워크가 회복된 뒤에 다시 진행하는지 각각 검사한다.",
   },
   {
     from: "autobahn-lane-cut-recovery",
     to: "autobahn-car-poa-lane-chain",
     relation: "extends",
     reason:
-      "Generic lane·cut 정본을 positioned cars와 f+1 honest-holder availability evidence로 구체화합니다.",
+      "차선과 끝점 목록의 원리를 위치가 있는 자동차와 f+1표로 정상 보유자를 확보하는 가용성 증명에 적용한다.",
   },
   {
     from: "autobahn-car-poa-lane-chain",
     to: "autobahn-certified-tip-cut-zip",
     relation: "produces",
     reason:
-      "각 lane의 certified car tips가 consensus cut vector와 missing suffix synchronization의 입력이 됩니다.",
+      "각 차선의 인증된 끝점을 합의할 목록에 넣고 빠진 뒷부분을 동기화할 범위를 정한다.",
   },
   {
     from: "autobahn-certified-tip-cut-zip",
     to: "autobahn-prepare-confirm-fast-view",
     relation: "prerequisite",
     reason:
-      "Leader가 제안한 typed cut이 Prepare·Confirm 또는 all-node fast evidence의 정확한 consensus value입니다.",
+      "리더가 정해진 형식으로 제안한 끝점 목록이 준비와 확인 단계를 거치는 경로나 전원이 참여하는 빠른 경로에서 합의할 값이다.",
   },
   {
     from: "partial-synchrony-gst",
@@ -75326,56 +75326,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "autobahn-seamless-backlog-release",
     relation: "produces",
     reason:
-      "Committed cut evidence가 missing lane suffix sync와 deterministic execution을 시작하는 agreement boundary입니다.",
+      "끝점 목록을 확정했다는 증거가 생기면 빠진 차선 기록을 받아 같은 순서로 실행하는 절차를 시작한다.",
   },
   {
     from: "dag-order-execution-state-separation",
     to: "autobahn-seamless-backlog-release",
     relation: "constrains",
     reason:
-      "Cut commit latency와 payload drain·execution·client receipt를 별도 완료 상태로 측정합니다.",
+      "끝점 목록을 확정하는 시간과 원문을 모두 받는 시간, 거래 실행과 고객 영수증 발급까지 걸리는 시간을 따로 잰다.",
   },
   {
     from: "dag-parent-quorum-overlap",
     to: "mysticeti-uncertified-support-vote",
     relation: "prerequisite",
     reason:
-      "Signed blocks의 previous-round parent quorum과 distinct author power가 implicit vote/certificate pattern의 검증 기반입니다.",
+      "서명한 블록의 직전 라운드 부모가 정족수에 이르는지와 서로 다른 작성자의 투표권을 확인해 블록에 담긴 투표와 인증 근거를 검증한다.",
   },
   {
     from: "mysticeti-uncertified-support-vote",
     to: "mysticeti-direct-indirect-slot-decision",
     relation: "produces",
     reason:
-      "First-support vote와 non-support patterns가 leader slot의 direct commit·skip·undecided 판정을 만듭니다.",
+      "첫 지지와 지지하지 않았다는 증거를 확인해 리더 자리를 직접 확정할지, 건너뛸지, 미결정으로 둘지 판단한다.",
   },
   {
     from: "mysticeti-direct-indirect-slot-decision",
     to: "mysticeti-universal-committer-prefix",
     relation: "produces",
     reason:
-      "여러 slot deciders의 결과를 oldest-first로 모아 undecided gap 전의 contiguous prefix를 계산합니다.",
+      "여러 자리에서 결정한 결과를 오래된 순서대로 모아 첫 미결정 자리 앞까지 연속으로 결정한 구간을 구한다.",
   },
   {
     from: "dag-anchor-causal-linearization",
     to: "mysticeti-subdag-fpc-release",
     relation: "extends",
     reason:
-      "Generic leader ancestry ordering을 current Sui committed sub-DAG linearization과 transaction-vote receipt 경계로 구체화합니다.",
+      "Sui에서 리더의 과거를 정렬하는 원리를 확정된 하위 DAG를 한 줄로 펼치는 규칙에 적용하고 거래 투표 영수증이 증명하는 범위와 구분한다.",
   },
   {
     from: "mysticeti-universal-committer-prefix",
     to: "mysticeti-subdag-fpc-release",
     relation: "produces",
     reason:
-      "Externalize 가능한 contiguous leader prefix만 duplicate-free sub-DAG output과 later execution/finality 경로로 전달합니다.",
+      "결정된 리더 중 앞에서부터 순서가 끊기지 않아 공개할 수 있는 구간만 골라 중복 없이 하위 DAG를 출력하고 이후 실행과 최종 확정 단계로 넘긴다.",
   },
   {
     from: "dag-order-execution-state-separation",
     to: "mysticeti-subdag-fpc-release",
     relation: "constrains",
     reason:
-      "FPC fast execution, consensus order와 checkpoint finality를 같은 완료 receipt로 섞지 않게 합니다.",
+      "FPC를 통한 빠른 실행과 합의 순서, 체크포인트 확정을 확인하는 영수증을 구분한다.",
   },
   {
     from: "vasp-customer-asset-liability-linkage",
@@ -76135,7 +76135,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tusk-coin-selected-leader",
     relation: "prerequisite",
     reason:
-      "Tusk common coin은 임의 bytes가 아니라 검증된 Narwhal certificate DAG의 candidate leader를 선택합니다.",
+      "Tusk의 공통 동전은 검증된 Narwhal 인증서 DAG에서 리더 후보를 고른다. 임의의 바이트를 고를 수는 없다.",
   },
   {
     from: "tusk-coin-selected-leader",
@@ -76156,7 +76156,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tusk-causal-history-total-order",
     relation: "extends",
     reason:
-      "Generic DAG anchor ordering을 Tusk coin leaders·history traversal·stable unoutput-ancestor order로 구체화합니다.",
+      "Tusk에서 공통 동전으로 리더를 고르고 과거를 따라가 미출력 조상을 항상 같은 순서로 정렬하는 과정에 앵커 정렬 규칙을 적용한다.",
   },
   {
     from: "tusk-causal-history-total-order",

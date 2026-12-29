@@ -703,4 +703,62 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "return-map" },
     ],
   },
+  "dag-consensus": {
+    scenes: [
+      { target: "overview" },
+      { target: "narwhal" },
+      { target: "bullshark" },
+      { target: "linearization" },
+      { target: "comparison" },
+    ],
+  },
+  "narwhal-deep": {
+    scenes: [
+      { target: "overview" },
+      { target: "worker-header" },
+      { target: "certificate-dag" },
+      { target: "release" },
+    ],
+  },
+  "bullshark-deep": {
+    scenes: [
+      { target: "overview" },
+      { target: "wave-anchor" },
+      { target: "ordering" },
+      { target: "release" },
+    ],
+  },
+  "autobahn-deep": {
+    scenes: [
+      { target: "overview" },
+      { target: "lanes-cut" },
+      { target: "commit-recovery" },
+      { target: "release" },
+    ],
+  },
+  "mysticeti": {
+    scenes: [
+      { target: "overview" },
+      { target: "uncertified-votes" },
+      { target: "decision-linearize" },
+      { target: "release" },
+    ],
+  },
+  "gossipbft": {
+    scenes: [
+      { target: "overview" },
+      { target: "quorum-phase" },
+      { target: "recovery" },
+      { target: "release" },
+    ],
+  },
+  "bft-comparison": {
+    scenes: [
+      { target: "overview" },
+      { target: "pbft" },
+      { target: "hotstuff" },
+      { target: "autobahn" },
+      { target: "comparison" },
+    ],
+  },
 };

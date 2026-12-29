@@ -22,25 +22,25 @@ const SCENES: readonly PathScene[] = [
   {
     label: "준비 표 3개 → PrepareQC",
     summary: "Prep-Vote 3 = 2f+1",
-    note: "주 노드가 cut을 제안하고 복제본 넷 중 셋(2f+1)의 준비 표가 모이면 PrepareQC가 됩니다. 이것은 '이 view에서 준비된 cut'이라는 증거이지 아직 확정은 아닙니다.",
+    note: "주 노드가 끝점 목록을 제안하고 복제본 넷 중 셋(2f+1)이 준비 표를 보내면 PrepareQC가 생긴다. 이번 뷰에서 이 목록을 준비했다는 증거다. 아직 확정하지는 않았다.",
     prepVotes: 3,
     confirm: "pending",
     confirmAcks: 0,
     result: "PrepareQC (준비됨)",
   },
   {
-    label: "느린 경로: Confirm 한 단계 더",
+    label: "느린 경로에 Confirm 추가",
     summary: "Confirm-Ack 3 = 2f+1 → CommitQC",
-    note: "주 노드가 PrepareQC를 Confirm으로 다시 알리고, 확인 응답 셋이 모이면 느린 CommitQC가 됩니다. 이 사이 여러 정상 노드가 PrepareQC를 저장했으므로 주 노드가 바뀌어도 결정 후보를 복구할 수 있습니다.",
+    note: "주 노드가 Confirm으로 PrepareQC를 다시 알린다. 확인 응답 셋을 모으면 느린 경로의 CommitQC가 생긴다. 그사이 여러 정상 노드가 PrepareQC를 저장해 두므로 주 노드가 바뀌어도 결정 후보를 복구할 수 있다.",
     prepVotes: 3,
     confirm: "sent",
     confirmAcks: 3,
     result: "느린 CommitQC",
   },
   {
-    label: "빠른 경로: 준비 표 4개 전부",
+    label: "빠른 경로에 준비 표 4개",
     summary: "Prep-Vote 4 = n → CommitQC",
-    note: "넷 모두의 준비 표가 모이면 Confirm 단계 없이 곧바로 빠른 CommitQC가 됩니다. 기준(n표)과 재료(준비 표)가 느린 CommitQC(확인 응답 2f+1개)와 다르므로 두 증거를 같은 이름으로 뭉치면 안 됩니다.",
+    note: "넷 모두 준비 표를 보내면 Confirm 단계를 거치지 않고 빠른 경로의 CommitQC를 만든다. 준비 표 n개를 요구하므로 확인 응답 2f+1개로 만든 느린 경로의 CommitQC와 구분해서 기록해야 한다.",
     prepVotes: 4,
     confirm: "skipped",
     confirmAcks: 0,
@@ -78,9 +78,9 @@ function VoteRow({ title, count, threshold, dim, dimLabel = "생략", marks }: {
 export default function CommitPathsViz() {
   return (
     <AutobahnSceneShell
-      eyebrow="cut 확정의 두 경로 · n=4, f=1"
-      title="느린 확정은 확인 응답 3개, 빠른 확정은 준비 표 4개를 셉니다"
-      description="칸 하나가 복제본 한 곳의 표입니다. 주황 테두리는 기준선(3표 = 2f+1, 4표 = n)입니다. Prep-Vote는 제안된 cut에 대한 준비 표, Confirm-Ack는 Confirm 메시지에 대한 확인 응답, view는 주 노드 한 명이 제안을 맡는 회차입니다."
+      eyebrow="끝점 목록을 확정하는 두 경로 · n=4, f=1"
+      title="느린 경로는 확인 응답 3개, 빠른 경로는 준비 표 4개로 확정한다"
+      description="한 칸은 복제본 한 곳의 표다. 주황 테두리는 기준선(3표 = 2f+1, 4표 = n)이다. Prep-Vote는 제안한 목록에 대한 준비 표, Confirm-Ack는 Confirm 메시지에 대한 확인 응답이다. 뷰(view)는 주 노드 한 곳이 제안을 맡는 회차다."
       ariaLabel="PrepareQC, 느린 CommitQC, 빠른 CommitQC가 만들어지는 세 장면"
       playLabel="확정 경로 비교 재생"
       scenes={SCENES}
@@ -88,7 +88,7 @@ export default function CommitPathsViz() {
         const scene = SCENES[active];
         return (
           <div className="min-w-0 space-y-2">
-            <p className="rounded-lg border border-border px-2 py-1.5 text-xs font-semibold">주 노드 → cut 제안</p>
+            <p className="rounded-lg border border-border px-2 py-1.5 text-xs font-semibold">주 노드 → 목록 제안</p>
             <VoteRow title="준비 표 (Prep-Vote)" count={scene.prepVotes} threshold={scene.prepVotes === N ? "n" : "2f+1"} dim={false} marks={[QUORUM, N]} />
             <p className={`rounded-lg border px-2 py-1.5 text-xs font-semibold ${scene.confirm === "sent" ? "border-border" : "border-dashed border-border/60 text-muted-foreground/60"}`}>
               {scene.confirm === "sent" ? "주 노드 → Confirm (PrepareQC를 다시 알림)" : scene.confirm === "pending" ? "Confirm 아직 전 (느린 경로의 다음 단계)" : "Confirm 단계 생략 (빠른 경로)"}

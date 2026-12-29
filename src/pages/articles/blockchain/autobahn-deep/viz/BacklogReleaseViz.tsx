@@ -37,16 +37,16 @@ const SCENES: readonly ReleaseScene[] = [
   {
     label: "3초 정지 동안 쌓임",
     summary: "4차선 × 20대 = 80대",
-    note: "합의가 3초 멈춘 동안에도 네 차선은 각각 자동차 20대씩 전진합니다. 아직 순서에 넣지 못한 자동차가 80대 쌓였습니다. 그래프는 일정하게 쌓인다고 단순화했습니다(가정).",
+    note: "합의가 3초 멈춘 사이 네 차선마다 자동차 20대가 더 들어왔다. 모두 80대의 순서를 정할 차례다. 그래프에서는 자동차가 일정한 속도로 쌓인다고 가정했다.",
     showBlip: true,
     showCommit: false,
     showFast: false,
     showSlow: false,
   },
   {
-    label: "cut 하나가 80대를 가리킴",
-    summary: "cut 메시지: 끝점 4개",
-    note: "cut 하나가 네 차선의 끝점만 담아 80대를 한 번에 순서에 넣으므로 메시지는 80대에 비례해 커지지 않습니다. 그러나 느린 노드가 빠진 자동차를 받고, hash·부모 연결을 확인하고, 실행할 일 80대분은 남습니다.",
+    label: "목록 하나로 80대 지정",
+    summary: "합의 메시지에 끝점 4개",
+    note: "네 차선의 끝점을 담은 목록(cut) 하나에 합의하면 80대를 한꺼번에 순서에 넣는다. 메시지는 80대에 비례해 커지지 않는다. 느린 노드는 빠진 자동차를 받고 해시와 부모 연결을 확인해 80대분의 거래를 실행해야 한다.",
     showBlip: true,
     showCommit: true,
     showFast: false,
@@ -55,7 +55,7 @@ const SCENES: readonly ReleaseScene[] = [
   {
     label: "처리 용량이 유입보다 클 때",
     summary: `80 + (20 − 40) × 4 = ${FAST_END}`,
-    note: "회복 뒤에도 새 거래가 초당 20대 들어오고, 수신·검증·실행을 합친 처리 용량이 초당 40대라고 가정합니다. 매초 20대씩 줄어 4초 뒤에야 남은 일이 0이 됩니다. 커밋 직후가 아니라 이때가 따라잡은 시점입니다.",
+    note: "회복 뒤에도 새 거래가 초당 20대씩 들어오고 수신과 검증, 실행을 합해 초당 40대를 처리한다고 가정하자. 매초 20대씩 줄어 4초가 지나면 밀린 일이 0이 된다. 목록을 확정하고도 이만큼 지나야 따라잡는다.",
     showBlip: true,
     showCommit: true,
     showFast: true,
@@ -64,7 +64,7 @@ const SCENES: readonly ReleaseScene[] = [
   {
     label: "유입이 처리 용량보다 클 때",
     summary: `80 + (20 − 10) × 4 = ${SLOW_END}`,
-    note: "처리 용량이 초당 10대뿐이라면(가정) 매초 10대씩 더 쌓여 4초 뒤 120대가 됩니다. cut은 똑같이 빨리 커밋됐지만 backlog는 줄지 않고 계속 늘어납니다.",
+    note: "초당 10대만 처리할 수 있다고 가정하자. 매초 10대씩 더 쌓여 4초 뒤에는 120대가 남는다. 끝점 목록은 똑같이 빨리 확정했어도 밀린 작업은 계속 늘어난다.",
     showBlip: true,
     showCommit: true,
     showFast: false,
@@ -78,12 +78,12 @@ const Y_TICKS = [0, 40, 80, 120] as const;
 export default function BacklogReleaseViz() {
   return (
     <AutobahnSceneShell
-      eyebrow="blip 뒤 회복 · 숫자는 설명용 가정"
-      title="cut은 끝점 4개로 커밋돼도 쌓인 80대의 일은 따로 줄어듭니다"
-      description="가로축은 시간(초), 세로축은 아직 수신·검증·실행을 끝내지 못한 자동차 수입니다. 0~3초가 합의가 멈춘 구간이고, cut은 3초에 커밋된다고 둡니다(가정)."
-      note="80대는 본문의 예이고, 유입 20대/초와 처리 용량 40대/초·10대/초는 두 갈래를 보이려는 가정입니다."
-      ariaLabel="blip 동안 쌓인 80대가 cut 커밋 뒤 처리 용량에 따라 줄거나 늘어나는 네 장면"
-      playLabel="backlog 변화 재생"
+      eyebrow="통신 회복 뒤 · 예시로 가정한 값"
+      title="끝점 4개로 목록을 확정한 뒤에도 80대를 처리해야 한다"
+      description="가로축은 시간(초), 세로축은 수신과 검증, 실행을 아직 끝내지 못한 자동차 수다. 0~3초에는 합의가 멈추고 3초에 끝점 목록이 확정된다고 가정했다."
+      note="80대는 본문에 나온 수다. 두 경우를 비교하려고 초당 20대가 들어오고 초당 40대 또는 10대를 처리한다고 가정했다."
+      ariaLabel="합의가 멈춘 동안 밀린 80대가 끝점 목록 확정 뒤 처리량에 따라 줄거나 늘어나는 네 장면"
+      playLabel="밀린 작업량 변화 재생"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -108,7 +108,7 @@ export default function BacklogReleaseViz() {
               {scene.showBlip ? <text x={x(3) - 6} y={y(BACKLOG_AT_COMMIT) - 8} textAnchor="end" fontSize="14" fontWeight="700" fill="#2563eb">80대</text> : null}
 
               {scene.showCommit ? <line x1={x(3)} x2={x(3)} y1={y(130)} y2={Y0} stroke="#d97706" strokeWidth={1.25} /> : null}
-              {scene.showCommit ? <text x={x(3) + 6} y={y(118)} fontSize="13" fontWeight="700" fill="#b45309">cut 커밋 · 끝점 4개</text> : null}
+              {scene.showCommit ? <text x={x(3) + 6} y={y(118)} fontSize="13" fontWeight="700" fill="#b45309">목록 확정 · 끝점 4개</text> : null}
 
               {scene.showFast ? <line x1={x(3)} y1={y(BACKLOG_AT_COMMIT)} x2={x(7)} y2={y(FAST_END)} stroke="#16a34a" strokeWidth={1.25} /> : null}
               {scene.showFast ? <circle cx={x(7)} cy={y(FAST_END)} r={4} fill="#16a34a" /> : null}
