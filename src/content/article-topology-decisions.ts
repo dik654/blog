@@ -5227,20 +5227,20 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "crypto/pq-certificates-and-signature-size": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-24",
+    reviewedAt: "2026-12-30",
     rationale:
-      "서명 개수, 14,724바이트 합계, 초기 창·QUIC 한도, 포함 증명 640바이트가 같은 구성 하나에서 이어져 나누면 숫자를 다시 세워야 한다. 키 교환 바이트는 C8, 일정과 목록은 C10이 소유한다.",
+      "인증서 한 묶음의 실제 바이트 수와 전송용 문자열 길이를 차례로 센다. 어디에서 전송량이 늘어나는지 알아야 줄이는 방법과 적용 순서도 고를 수 있다.",
     sharedGate:
-      "본문·장면·연습문제가 5 × 64 + 2 × 32 = 384, 5 × 2,420 + 2 × 1,312 = 14,724, 20,449, 14,600 대비 124, 3,600 대비 11,124, 20 × 32 = 640, 4,372를 같은 값으로 쓰는지로 판정한다.",
+      "서명 길이와 인증서 전체 길이를 구별하고 같은 자료의 원본과 Base64 전송 길이를 각각 계산한다.",
   },
   "crypto/pqc-migration-timelines-and-inventory": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-24",
+    reviewedAt: "2026-12-30",
     rationale:
-      "세 해의 기한, X + Y > Z, 여섯 층의 목록, 민첩성의 칸 계산, 갱신 불가능한 키가 같은 가정(X 10, Y 6, Z 15)으로 이어져 나누면 사례를 다시 세워야 한다. 구현 함정과 표준 지도는 다른 글이 소유한다.",
+      "한 서비스의 인증서와 라이브러리 목록을 만든 뒤 기관별 일정과 교체 기간을 대조한다. 자산을 찾는 단계부터 교체할 순서를 정할 때까지 같은 목록을 쓴다.",
     sharedGate:
-      "본문·장면·연습문제가 10 + 6 = 16 > 15(1년 늦음), 10 + 4 = 14, 2 + 15 = 17 > 15, 2,420 − 128 = 2,292와 18.9배, 2030·2031·2035와 TLS 1.3 2030-01-02를 같은 값으로 쓰는지로 판정한다.",
+      "각 기관의 목표 시점과 예시로 가정한 준비 기간을 구분하고 자산의 담당자와 갱신 시점을 적어 교체 순서를 정한다.",
   },
   "crypto/qkd-distance-nodes-and-device-attacks": {
     action: "keep",
@@ -6634,8 +6634,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/world-model-five-meanings": "f3dfa064af2cce71",
   "cloud/software-l4-balancer-internals": "54d812c4cfb6326e",
   "crypto/hybrid-key-exchange-tls-ssh": "d6361032c48a05fb",
-  "crypto/pq-certificates-and-signature-size": "d3d8f38863787c45",
-  "crypto/pqc-migration-timelines-and-inventory": "bc87fb6caf16b4d1",
+  "crypto/pq-certificates-and-signature-size": "2bacb06d45df2cf5",
+  "crypto/pqc-migration-timelines-and-inventory": "5d3de021aa2902cb",
   "crypto/pqc-standards-map-and-families": "35ab10abd9475eb0",
   "crypto/qkd-distance-nodes-and-device-attacks": "084d70eb648aa4e0",
   "gpu/gpu-fragmentation-bin-packing-and-scale-in": "258ea72900201265",

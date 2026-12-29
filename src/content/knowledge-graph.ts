@@ -47472,7 +47472,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한 번의 TLS 핸드셰이크에 실리는 서명 5개와 공개키 2개",
     aliases: ["Signatures in a TLS handshake", "Certificate chain signature count"],
     definition:
-      "서버를 처음 방문할 때 인증서 사슬의 서명 둘(리프, 중간), 투명성 로그 증거의 서명 둘, 핸드셰이크 서명 하나가 실리고 공개키는 리프와 중간 인증서의 둘입니다. 루트는 클라이언트가 이미 갖고 있어 보내지 않으며 이 구성은 흔한 경우를 가정한 것입니다.",
+      "이 예에서 처음 접속할 때 서버는 리프와 중간 인증서의 서명 둘, 투명성 로그 서명 둘, 핸드셰이크 서명 하나를 보낸다. 공개키는 리프와 중간 인증서에 하나씩 들어 있다. 클라이언트에 이미 있는 루트는 보내지 않는다고 가정한다.",
     canonicalHref: "/cs/crypto/pq-certificates-and-signature-size#count",
   },
   "pq-chain-byte-budget": {
@@ -47482,7 +47482,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "서명을 ML-DSA로 바꾼 인증서 사슬의 바이트: 384에서 14,724로",
     aliases: ["ML-DSA-44 chain size", "Signature bytes in handshake"],
     definition:
-      "서명 5개와 공개키 2개를 Ed25519 원시 크기로 세면 5 × 64 + 2 × 32 = 384바이트이고 ML-DSA-44(서명 2,420, 공개키 1,312)로 세면 5 × 2,420 + 2 × 1,312 = 14,724바이트로 약 38.3배입니다. ML-DSA-65는 20,449바이트이며 이름·확장은 세지 않은 하한입니다.",
+      "서명 5개와 공개키 2개를 Ed25519로 보내면 5 × 64 + 2 × 32 = 384바이트다. ML-DSA-44는 서명이 2,420바이트, 공개키가 1,312바이트이므로 5 × 2,420 + 2 × 1,312 = 14,724바이트다. 약 38.3배다. ML-DSA-65는 20,449바이트다. 모두 이름과 확장을 뺀 하한이다.",
     canonicalHref: "/cs/crypto/pq-certificates-and-signature-size#count",
   },
   "tcp-quic-first-flight-limits": {
@@ -47492,7 +47492,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "TCP 초기 창과 QUIC 3배 한도에 걸리는 인증서 사슬",
     aliases: ["Initial congestion window", "QUIC anti-amplification limit"],
     definition:
-      "연결 직후 TCP는 응답을 기다리지 않고 10 × MSS(MSS 1,460이면 14,600바이트)까지, QUIC 서버는 주소 확인 전에 받은 양의 3배(클라이언트 첫 데이터그램 1,200이면 3,600바이트)까지만 보냅니다. 14,724바이트의 사슬은 앞의 한도를 124바이트, 뒤의 한도를 11,124바이트 넘습니다.",
+      "TCP 초기 창을 10 × MSS로 두고 MSS가 1,460바이트라면 상대의 확인 전까지 14,600바이트를 보낼 수 있다. QUIC 서버는 주소 확인 전 받은 양의 3배까지 보낸다. 첫 데이터그램 1,200바이트만 받았다면 3,600바이트다. 14,724바이트는 두 한도를 각각 124바이트와 11,124바이트 넘는다.",
     canonicalHref: "/cs/crypto/pq-certificates-and-signature-size#bytes",
   },
   "signature-no-retroactive-risk-but-deadline": {
@@ -47502,7 +47502,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "서명은 소급 공격이 없어 덜 급하지만 갱신 못 하는 키에는 기한이 있다는 비대칭",
     aliases: ["Signatures have no store-now-forge-later risk"],
     definition:
-      "키 교환은 녹음해 두었다가 나중에 풀 수 있어 오늘 바꿔야 하지만 서명은 위조하려면 실시간으로 개인키를 구해야 하므로 시급성이 낮습니다. 그러나 양자컴퓨터가 생긴 뒤에도 유효한 부트 롬 검증 키와 루트 인증서는 그 전에 교체해야 하고, 바꿀 주체가 많아 일정이 느립니다.",
+      "이미 확인한 서명에는 예전 통신의 기밀을 지켜야 하는 문제가 그대로 생기지 않는다. 다만 부트 롬에 든 검증 키나 오래 쓰는 루트 인증서는 앞으로도 서명 검증에 쓰인다. 교체에 참여할 곳이 많아 미리 일정을 잡아야 한다.",
     canonicalHref: "/cs/crypto/pq-certificates-and-signature-size#why-slow",
   },
   "merkle-tree-certificate-inclusion-proof": {
@@ -47512,7 +47512,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Merkle Tree Certificates: 서명 대신 포함 증명 20개 해시",
     aliases: ["MTC", "Landmark-relative certificate", "draft-ietf-plants-merkle-tree-certs"],
     definition:
-      "인증 기관이 인증서들을 해시 나무에 넣어 공개 기록으로 남기고 인증서가 서명 대신 나무에 포함됐다는 증명(최대 ceil(log2 n)개 해시)을 담는 초안입니다. 잎이 2^20개면 32바이트 해시 20개로 640바이트이고 클라이언트가 나무 일부를 미리 받아 둔 경우 서명이 없어집니다. 2026-12 기준 09판, 작업 그룹 최종 검토 중입니다.",
+      "인증 기관이 인증서를 해시 나무에 넣고 그 안에 들어 있다는 증명을 보내는 초안이다. 잎이 n개면 해시가 최대 ceil(log2 n)개 필요하다. 잎이 2^20개라면 해시 20개에 32바이트씩 들어 640바이트다. 최신 기준점을 받은 클라이언트에는 인증서의 서명을 생략할 수 있다. 2026-12 기준 09판은 작업 그룹 최종 검토 중이다.",
     canonicalHref: "/cs/crypto/pq-certificates-and-signature-size#mtc",
   },
   "migration-x-plus-y-inequality": {
@@ -47522,7 +47522,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전환 부등식 X + Y > Z: 비밀 기간과 전환 기간의 합을 해독 기계 도착과 견주기",
     aliases: ["Mosca inequality", "X+Y>Z", "Migration time budget"],
     definition:
-      "비밀로 지킬 기간 X와 전환을 끝내는 데 걸리는 기간 Y의 합이 암호를 푸는 양자컴퓨터가 오기까지의 기간 Z보다 길면 전환이 이미 늦었다고 보는 계산입니다. Z는 알 수 없는 가정값이라 요점은 합을 줄일 수 있는 쪽, 주로 Y를 찾는 것입니다. 소급 해독이 문제인 기밀 데이터에 맞는 모형입니다.",
+      "통신 기록의 기밀을 유지할 기간 X와 전환에 걸리는 기간 Y를 더해 일정의 기준으로 가정한 기간 Z와 비교한다. X + Y가 Z보다 크면 계획에 시간이 더 필요하다. 실제 Z는 알 수 없으므로 주로 준비 기간 Y를 줄일 여지를 찾는다. 이미 주고받은 기록도 계속 보호해야 하는 경우의 모형이다.",
     canonicalHref: "/cs/crypto/pqc-migration-timelines-and-inventory#inequality",
   },
   "pqc-deadline-years-2030-2031-2035": {
@@ -47532,7 +47532,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공개된 전환 기한 세 해: 2030 키 설정, 2031 서명, 2035 전부",
     aliases: ["M-26-15 phases", "IR 8547 deprecation 2030 disallow 2035", "NCSC 2028 2031 2035"],
     definition:
-      "미국 OMB 메모 M-26-15(2026-06-24)는 2030-12-31까지 위험 완화, 키 설정 국면(2028~2030), 서명 국면(2031), 2035년 완료를 정하고 TLS 1.3 지원을 2030-01-02로 둡니다. NIST IR 8547(2026-10 최종)은 양자 취약 공개키를 2030년 이후 사용 자제, 2035년 이후 금지로 두고, 영국 NCSC(2025-03)는 2028·2031·2035를 둡니다. 연방 기관에 적용되는 문서입니다.",
+      "미국 연방 기관 대상 OMB 메모 M-26-15(2026-06-24)는 2030-12-31까지 위험 완화, 우선 대상 키 설정 전환(2028~2030), 서명 전환(2031), 2035년 전체 완료를 목표로 한다. TLS 1.3 지원 기한은 2030-01-02다. NIST IR 8547(2026-10 최종)은 해당 공개키 방식의 사용을 2030년 이후 자제하고 2035년 이후 금지하도록 정한다. 영국 NCSC(2025-03)의 권고 시점은 2028·2031·2035년이다.",
     canonicalHref: "/cs/crypto/pqc-migration-timelines-and-inventory#numbers",
   },
   "crypto-inventory-six-layers": {
@@ -47542,7 +47542,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "암호 목록 조사의 여섯 층: 프로토콜, 인증서, 라이브러리, 하드웨어, 저장 데이터, 외부 공급자",
     aliases: ["Cryptographic inventory", "CBOM", "Cryptographic bill of materials"],
     definition:
-      "전환에 앞서 어디에 어떤 암호가 있는지를 프로토콜 설정, 인증서와 키, 라이브러리와 런타임, 하드웨어, 저장 데이터의 키 감싸기, 외부 공급자의 여섯 층에서 찾아 한 표(CBOM)에 모으는 일입니다. 층마다 찾는 도구가 달라 하나의 도구로 끝나지 않으며 어려운 층일수록 전환 기간 Y를 늘립니다.",
+      "프로토콜 설정, 인증서와 키, 라이브러리와 런타임, 하드웨어, 저장 데이터의 키 감싸기, 외부 공급자까지 여섯 범주에서 자산을 찾아 암호 자재 명세서(CBOM)에 모은다. 범주마다 확인할 방법이 달라 한 도구로 조사하기 어렵다. 시간이 오래 걸리는 항목은 전환 기간 Y를 늘린다.",
     canonicalHref: "/cs/crypto/pqc-migration-timelines-and-inventory#layers",
   },
   "crypto-agility-concrete-conditions": {
@@ -47552,7 +47552,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "암호 민첩성의 구체 조건: 설정 선택, 협상, 고정 크기 칸, 갱신 자동화, 하향 방지",
     aliases: ["Cryptographic agility", "Crypto agility"],
     definition:
-      "알고리즘 이름을 코드에서 빼는 것만으로는 부족하고 설정으로 고르고 협상에 새 알고리즘을 끼울 수 있으며, 서명·공개키 크기가 고정 칸에 박혀 있지 않고, 인증서 갱신이 자동이며, 허용 알고리즘만 쓰도록 하향을 막을 수 있어야 합니다. 128바이트 서명 칸은 ML-DSA-44 서명 2,420바이트를 약 18.9배 못 담습니다.",
+      "설정에서 사용할 방식을 정하고 접속 시 협의할 목록에 새 방식을 넣을 수 있어야 한다. 서명과 공개키를 저장할 공간, 인증서 자동 갱신, 승인한 방식만 쓰도록 제한하는 기능도 필요하다. ML-DSA-44 서명은 2,420바이트로, 기존 128바이트 칸의 약 18.9배다.",
     canonicalHref: "/cs/crypto/pqc-migration-timelines-and-inventory#agility",
   },
   "immutable-keys-first-migration": {
@@ -47562,7 +47562,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "갱신할 수 없는 키부터 일정에 올리기",
     aliases: ["Non-updatable keys first", "Boot ROM verification key"],
     definition:
-      "목록의 항목마다 바꿔야 하는가와 바꿀 수 있는가를 묻고, 현장에서 갱신할 수 없는 부트 롬과 펌웨어 검증 키, 오래 쓰는 장비를 전환 기간 Y가 가장 긴 것으로 보아 먼저 일정에 올립니다. 기기 수명이 X인 서명 키는 소급 위험이 없어도 X + Y가 Z를 넘어 출하 시점에 이미 양자내성이어야 합니다.",
+      "교체가 필요한지와 현장 갱신이 가능한지 확인한다. 부트 롬과 펌웨어 검증 키, 장기 사용 장비는 교체 기간 Y가 길어질 수 있어 일찍 일정을 잡는다. 출하 후 갱신할 수 없다면 기기 수명이 X다. X + Y가 가정한 Z를 넘는 예에서는 출하 때부터 양자내성 서명을 확인할 수 있어야 한다.",
     canonicalHref: "/cs/crypto/pqc-migration-timelines-and-inventory#immutable",
   },
   "qkd-fiber-loss-repeaterless-rate-bound": {
@@ -98806,22 +98806,22 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "hybrid-key-share-byte-budget", to: "clienthello-packet-split", relation: "constrains", reason: "클라이언트 값 1,216바이트가 첫 메시지를 MSS 근처까지 키워 분할 여부를 가릅니다." },
   { from: "hybrid-kex-concatenated-secrets", to: "ssh-hybrid-kex-default-and-warning", relation: "extends", reason: "같은 결합 원리를 SSH가 해시 방식으로 적용해 기본값과 경고까지 갔습니다." },
   { from: "hybrid-kex-concatenated-secrets", to: "hybrid-protects-key-exchange-only", relation: "constrains", reason: "결합은 키 교환의 기밀성만 보장하므로 인증 쪽 경계가 따로 남습니다." },
-  { from: "post-quantum-signature-deployment", to: "pq-handshake-signature-count", relation: "prerequisite", reason: "서명이 어떤 크기로 나오고 어디에 검증되는지를 알아야 핸드셰이크에서 몇 개가 실리는지 셀 수 있습니다." },
-  { from: "tls13-transcript-authentication", to: "pq-handshake-signature-count", relation: "prerequisite", reason: "TLS 1.3의 핸드셰이크 서명(CertificateVerify)과 인증서 사슬이 서명 개수의 기준이다." },
-  { from: "pq-handshake-signature-count", to: "pq-chain-byte-budget", relation: "produces", reason: "개수에 알고리즘별 서명·공개키 크기를 곱해 합계를 얻습니다." },
-  { from: "hybrid-key-share-byte-budget", to: "pq-chain-byte-budget", relation: "contrasts", reason: "키 교환 쪽 증가는 1,216바이트대이고 인증 쪽 증가는 그 열 배 넘는 14,724바이트라는 크기 차이가 인증 전환이 느린 한 이유입니다." },
-  { from: "pq-chain-byte-budget", to: "tcp-quic-first-flight-limits", relation: "constrains", reason: "합계가 전송의 시작 규칙(초기 창, QUIC 3배 한도)과 부딪히는 지점을 정합니다." },
-  { from: "hybrid-protects-key-exchange-only", to: "signature-no-retroactive-risk-but-deadline", relation: "extends", reason: "하이브리드가 키 교환만 지킨다는 경계에서 서명 쪽의 시급성과 기한이 다르다는 비대칭이 나옵니다." },
-  { from: "merkle-selective-opening", to: "merkle-tree-certificate-inclusion-proof", relation: "prerequisite", reason: "형제 해시로 루트를 다시 계산해 포함을 확인하는 방법이 인증서 증명의 바탕입니다." },
-  { from: "pq-chain-byte-budget", to: "merkle-tree-certificate-inclusion-proof", relation: "enables", reason: "서명 여럿의 바이트를 해시 경로 하나로 줄여야 한다는 요구에서 이 구조 변경이 나옵니다." },
-  { from: "shor-order-finding-cryptography", to: "migration-x-plus-y-inequality", relation: "prerequisite", reason: "Shor 알고리즘이 있어 해독 기계 도착 Z가 문제가 된다는 위협 배경이 부등식의 전제입니다." },
-  { from: "hybrid-kex-concatenated-secrets", to: "migration-x-plus-y-inequality", relation: "enables", reason: "하이브리드 키 교환은 소급 해독 위험을 지금 줄여 키 교환 쪽 X + Y를 먼저 맞추는 수단입니다." },
-  { from: "signature-no-retroactive-risk-but-deadline", to: "pqc-deadline-years-2030-2031-2035", relation: "extends", reason: "서명이 키 교환보다 한 해 뒤에 놓이는 순서를 소급 위험과 갱신 가능성의 차이와 함께 읽습니다." },
-  { from: "migration-x-plus-y-inequality", to: "pqc-deadline-years-2030-2031-2035", relation: "evaluates", reason: "기관의 해를 외우지 않고 Y를 거꾸로 세어 지금 시작해야 하는 이유로 읽게 해 줍니다." },
-  { from: "pqc-deadline-years-2030-2031-2035", to: "crypto-inventory-six-layers", relation: "prerequisite", reason: "기한에 맞춰 일을 나누려면 먼저 어디에 무엇이 있는지 알아야 하므로 목록 조사가 첫 일입니다." },
-  { from: "pq-chain-byte-budget", to: "crypto-agility-concrete-conditions", relation: "constrains", reason: "서명 2,420바이트와 공개키 1,312바이트가 고정 크기 칸을 넘는 것이 민첩성의 구체 조건 하나를 만듭니다." },
-  { from: "crypto-inventory-six-layers", to: "immutable-keys-first-migration", relation: "produces", reason: "목록의 하드웨어 층에서 갱신 불가능한 키가 나오고 그것이 일정의 맨 앞에 옵니다." },
-  { from: "crypto-agility-concrete-conditions", to: "migration-x-plus-y-inequality", relation: "optimizes", reason: "민첩성이 높을수록 전환 기간 Y가 줄어 같은 Z에서 합이 작아집니다." },
+  { from: "post-quantum-signature-deployment", to: "pq-handshake-signature-count", relation: "prerequisite", reason: "핸드셰이크에 들어가는 서명마다 누가 검증하는지와 몇 바이트인지 확인하고 개수를 센다." },
+  { from: "tls13-transcript-authentication", to: "pq-handshake-signature-count", relation: "prerequisite", reason: "TLS 1.3의 핸드셰이크 서명(CertificateVerify)과 인증서 사슬 안의 서명을 구분해 센다." },
+  { from: "pq-handshake-signature-count", to: "pq-chain-byte-budget", relation: "produces", reason: "서명과 공개키에 각각 알고리즘별 크기를 곱해 더하면 전송량의 하한이 나온다." },
+  { from: "hybrid-key-share-byte-budget", to: "pq-chain-byte-budget", relation: "contrasts", reason: "이 예에서 인증에 쓰는 서명과 공개키는 총 14,724바이트다. 키 교환에서 클라이언트가 보내는 1,216바이트의 열 배가 넘어 전송 한도를 별도로 살펴야 한다." },
+  { from: "pq-chain-byte-budget", to: "tcp-quic-first-flight-limits", relation: "constrains", reason: "합계를 TCP 초기 창과 주소 확인 전 QUIC의 3배 한도에 비교하면 한 번에 보낼 수 있는지 알 수 있다." },
+  { from: "hybrid-protects-key-exchange-only", to: "signature-no-retroactive-risk-but-deadline", relation: "extends", reason: "하이브리드 키 교환을 적용한 뒤에도 인증서 전환은 서명을 검증할 시점과 키 교체 가능 여부를 따로 살핀다." },
+  { from: "merkle-selective-opening", to: "merkle-tree-certificate-inclusion-proof", relation: "prerequisite", reason: "각 단계에서 짝이 되는 해시를 받아 루트를 다시 계산하면 그 나무에 인증서가 들어 있는지 확인할 수 있다." },
+  { from: "pq-chain-byte-budget", to: "merkle-tree-certificate-inclusion-proof", relation: "enables", reason: "여러 서명을 보내는 부담을 덜기 위해 해시 경로로 포함을 확인하는 인증서 형식을 검토한다." },
+  { from: "shor-order-finding-cryptography", to: "migration-x-plus-y-inequality", relation: "prerequisite", reason: "기존 방식을 계속 신뢰할 수 있는 기간을 실제 연도로 단정하기 어려워 전환 계획에서는 Z를 가정으로 둔다." },
+  { from: "hybrid-kex-concatenated-secrets", to: "migration-x-plus-y-inequality", relation: "enables", reason: "기록의 기밀을 오래 유지해야 한다면 하이브리드 키 교환부터 적용할 수 있는지 살펴 X + Y에 필요한 기간을 확보한다." },
+  { from: "signature-no-retroactive-risk-but-deadline", to: "pqc-deadline-years-2030-2031-2035", relation: "extends", reason: "미 연방 우선 대상에서 서명이 키 설정보다 한 해 뒤인 일정을 읽을 때 과거 기록의 기밀과 검증 키의 갱신 가능 여부를 구분한다." },
+  { from: "migration-x-plus-y-inequality", to: "pqc-deadline-years-2030-2031-2035", relation: "evaluates", reason: "기관이 정한 기한에서 전환에 걸리는 Y년을 거슬러 올라가면 준비를 시작할 시점을 정할 수 있다." },
+  { from: "pqc-deadline-years-2030-2031-2035", to: "crypto-inventory-six-layers", relation: "prerequisite", reason: "기한에 맞춰 작업을 나누려면 어디에 무엇이 설치돼 있는지부터 조사해야 한다." },
+  { from: "pq-chain-byte-budget", to: "crypto-agility-concrete-conditions", relation: "constrains", reason: "서명 2,420바이트와 공개키 1,312바이트가 기존 저장 칸을 넘는다면 새 방식을 도입하기 전에 칸의 상한을 조정해야 한다." },
+  { from: "crypto-inventory-six-layers", to: "immutable-keys-first-migration", relation: "produces", reason: "하드웨어를 조사할 때 갱신할 수 없는 검증 키를 찾아 교체 일정을 먼저 정한다." },
+  { from: "crypto-agility-concrete-conditions", to: "migration-x-plus-y-inequality", relation: "optimizes", reason: "제품이 새 방식으로 쉽게 전환할 수 있으면 Y가 짧아져 같은 Z에서도 여유가 늘어난다." },
   { from: "qkd-authenticated-device-boundary", to: "qkd-fiber-loss-repeaterless-rate-bound", relation: "extends", reason: "장치와 중계소의 신뢰 조건을 따지기 전에 거리가 키 속도를 얼마나 깎는지의 물리 상한이 먼저 깔립니다." },
   { from: "qkd-fiber-loss-repeaterless-rate-bound", to: "qkd-twin-field-reach-vs-usable-rate", relation: "contrasts", reason: "직결 상한을 넘는 twin-field도 기록 거리의 키 속도는 낮아 상한과 기록을 함께 읽어야 합니다." },
   { from: "qkd-fiber-loss-repeaterless-rate-bound", to: "qkd-trusted-node-key-exposure", relation: "enables", reason: "직결로는 먼 거리의 속도가 나오지 않아 구간을 나누는 선택이 생기고 그 이음매에 노드의 신뢰가 들어옵니다." },
@@ -98840,8 +98840,8 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "no-cloning-theorem", to: "qkd-fiber-loss-repeaterless-rate-bound", relation: "prerequisite", reason: "신호를 복사해 증폭할 수 없으므로 광섬유에서 빛이 얼마나 손실되는지에 따라 키를 나누는 속도에 한계가 생긴다." },
   { from: "quantum-teleportation", to: "qkd-satellite-link-and-quantum-repeater", relation: "prerequisite", reason: "양자 중계기는 텔레포테이션으로 얽힘을 이어 붙인다." },
   { from: "pqc-standards-status-map", to: "hybrid-kex-concatenated-secrets", relation: "prerequisite", reason: "어느 KEM이 최종 표준인지 알아야 결합할 대상을 고릅니다." },
-  { from: "pqc-key-signature-size-tradeoff", to: "pq-chain-byte-budget", relation: "prerequisite", reason: "서명·키 크기의 절충이 인증서 사슬 바이트 합계의 입력입니다." },
-  { from: "pqc-standards-status-map", to: "pqc-deadline-years-2030-2031-2035", relation: "prerequisite", reason: "표준 상태를 알아야 전환 기한의 대상 알고리즘을 정합니다." },
+  { from: "pqc-key-signature-size-tradeoff", to: "pq-chain-byte-budget", relation: "prerequisite", reason: "서명과 공개키의 길이를 각각 확인해야 인증서 사슬의 전송량을 구할 수 있다." },
+  { from: "pqc-standards-status-map", to: "pqc-deadline-years-2030-2031-2035", relation: "prerequisite", reason: "각 표준의 상태와 적용 범위를 확인해야 전환 기한이 어떤 알고리즘에 해당하는지 판단할 수 있다." },
   { from: "reconstruction-four-moves", to: "pinhole-projection-division", relation: "prerequisite", reason: "큰 그림의 네 일 중 카메라 자리 찾기가 핀홀 투영 계산으로 이어진다." },
   { from: "ray-ambiguity-same-pixel", to: "radiance-field-function", relation: "prerequisite", reason: "한 픽셀이 광선 위 어느 깊이인지 모호하다는 사실이 광선을 따라 적분하는 장 함수의 동기다." },
   { from: "volume-rendering-alpha-compositing", to: "gaussian-splat-front-to-back-compositing", relation: "prerequisite", reason: "NeRF의 알파 합성식을 가우시안이 앞에서 뒤로 순서대로 합성하는 방식으로 옮긴다." },

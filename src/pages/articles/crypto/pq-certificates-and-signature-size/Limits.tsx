@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SECTION_8, SECTION_9 } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 
@@ -47,7 +49,8 @@ export default function Limits() {
   return (
     <>
       <section id="standards" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. 인증서 쪽 문서 번호는 2026년 12월 기준으로 이렇게 갈립니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. 인증서 형식과 TLS 사용 규격의 상태를 구분한다</h2>
+        <ShortExplainer spec={SECTION_8} />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[38rem] border-collapse text-base">
             <thead>
@@ -88,34 +91,35 @@ export default function Limits() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            표의 문서는 인증서에 알고리즘을 담는 방법을 정하는 것이고, 어떤 인증 기관이 언제부터 그 인증서를 발급하고 브라우저가 언제 믿는지는 따로 있습니다. 후자는 이 글이 확인한 문서가 없어서 일정을 적지 않았습니다.
+            표에 든 문서는 인증서에 알고리즘을 표시하거나 TLS에서 사용하는 방법을 다룬다. 인증 기관이 실제로 언제 발급을 시작하고 브라우저가 언제부터 신뢰할지는 별도 문제다. 이 일정은 확인하지 못했다.
           </p>
           <p className="leading-7">
-            NIST IR 8547은 전환 주체에게 인증서 발급 절차가 새 알고리즘을 지원하도록, 그리고 검증과 폐지 방식도 고치도록 요구한다고 적습니다. 인증서 쪽 전환이 알고리즘 교체보다 넓은 일이라는 뜻입니다.
+            NIST IR 8547은 새 알고리즘을 지원하려면 인증서 발급, 검증, 폐지 절차도 바꿔야 한다고 설명한다. 발급할 수 있는지 확인한 뒤에는 받은 인증서를 확인하고 필요할 때 폐지할 수 있는지도 살핀다.
           </p>
         </div>
       </section>
 
       <section id="order" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">9. 통제할 수 있는 곳부터, 갱신할 수 없는 키는 일정에 올려 둡니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">9. 함께 갱신할 곳과 교체 일정을 잡을 곳을 나눈다</h2>
+        <ShortExplainer spec={SECTION_9} />
         <div className={PROSE}>
           <p className="leading-7">
-            판단 기준은 양 끝을 내가 갱신할 수 있는지입니다. 사설 인증 기관과 서비스 사이의 인증은 클라이언트와 서버를 같이 올릴 수 있으니 큰 서명을 받아 보는 시범에 알맞고, 이때 14,724바이트가 실제 환경에서 어디에 걸리는지 재 보는 것이 목적입니다.
+            먼저 클라이언트와 서버를 함께 갱신할 수 있는지 묻는다. 사설 인증 기관을 쓰는 내부 서비스는 양쪽을 함께 바꾸기 쉬워 시범 적용에 알맞다. 이때 14,724바이트라는 하한을 실제 전송량과 비교하고 어느 구간에서 대기 시간이 늘어나는지 잰다.
           </p>
           <p className="leading-7">
-            공개 웹의 서버 인증서는 인증 기관과 브라우저의 일정에 달려 있어 운영자가 앞서 갈 수 있는 부분이 적습니다. 할 수 있는 일은 키 교환을 먼저 켜는 것, 인증서 갱신을 자동화해 알고리즘이 바뀔 때 빨리 따라가게 하는 것, 서명 크기가 걸릴 만한 곳을 미리 점검하는 것입니다.
+            공개 웹에서는 인증 기관과 브라우저의 일정을 함께 봐야 한다. 운영자는 지원되는 키 교환 방식부터 적용하고 인증서 갱신을 자동화할 수 있다. 새 서명을 받기에 부족한 저장 공간이나 전송량 상한도 미리 확인한다.
           </p>
           <p className="leading-7">
-            갱신할 수 없는 곳은 일찍 일정에 올립니다. 부트 롬과 펌웨어 검증 키, 오래 쓰는 루트 인증서가 그렇습니다. 어디에 무엇이 있는지 먼저 알아야 하므로 목록 조사가 순서의 첫 일이고, 그 일정과 방법은 <Link to="/cs/crypto/pqc-migration-timelines-and-inventory">전환 일정과 암호 목록 조사 글</Link>이 이어 받습니다.
+            현장에서 갱신하기 어려운 부트 롬과 펌웨어 검증 키, 오래 쓰는 루트 인증서는 일찍 교체 일정을 잡는다. 어디에 어떤 키가 있는지 정리하는 방법은 <Link to="/cs/crypto/pqc-migration-timelines-and-inventory">전환 일정과 암호 자산 목록 조사</Link>에서 다룬다.
           </p>
         </div>
       </section>
 
       <section id="sources" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. 확인한 것과 확인하지 못한 것</h2>
+        <h2 className="mb-6 text-2xl font-bold">10. 표준에서 확인한 내용과 계산의 한계</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            표준 번호와 크기는 아래 자료를 2026-12-24에 열어 확인했고, 14,724바이트와 640바이트, 4,372바이트는 이 글이 가정한 구성에서 계산한 값입니다. 실제 서버의 인증서 사슬이나 측정값이 아닙니다.
+            표준 번호와 크기는 2026-12-24에 아래 자료에서 확인했다. 14,724바이트와 640바이트, 4,372바이트는 본문에서 가정한 구성을 계산한 값이다. 실제 서버에서 전송량을 측정한 결과는 따로 제시하지 않는다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -130,36 +134,36 @@ export default function Limits() {
         </ul>
         <ProgressiveDetail
           title="확인하지 못한 것"
-          preview="사업자가 측정한 핸드셰이크 느려짐, 브라우저·인증 기관의 일정, 초안의 크기 추정 절, 더 작은 서명 후보의 상태는 열지 못했습니다."
+          preview="사업자가 측정한 지연과 브라우저·인증 기관의 일정, 초안의 크기 추정 부분, 작은 서명 후보의 상태는 확인하지 못했다."
         >
           <div className={PROSE}>
             <p className="leading-7">
-              한 CDN 사업자가 발표한 인증서 사슬의 중앙값, 고장이 나기 시작하는 크기, 핸드셰이크가 느려지는 비율은 사업자 글에 있는 값이고 해당 글에서 이 숫자들을 찾지 못해 옮기지 않았습니다. 특정 타원곡선 인증 기관 키를 가진 사슬을 브라우저가 거부하는 시기의 보도도 루트 프로그램 원문을 확인하지 못해 쓰지 않았습니다.
-            </p>
+            한 CDN 사업자의 원문에서 인증서 사슬 크기의 중앙값과 문제가 생기는 크기, 핸드셰이크가 느려지는 비율을 확인하지 못해 인용하지 않았다. 특정 타원곡선 인증 기관 키를 쓴 사슬을 브라우저가 언제부터 거부할지도 루트 프로그램 원문을 확인하지 못했다.
+          </p>
             <p className="leading-7">
-              Merkle Tree Certificates 초안은 크기 추정 절(6.5절)을 읽지 못했고, FN-DSA와 추가 서명 후보의 크기·상태도 이번에 표준 문서에서 확인하지 못했습니다. 합성 서명 RFC 10073의 총 크기와 DNSSEC·JWT 헤더의 실제 상한도 확인하지 못했습니다.
-            </p>
+            Merkle Tree Certificates 초안의 크기 추정 부분(6.5절), FN-DSA와 추가 서명 후보의 크기·상태도 확인하지 못했다. 합성 서명 RFC 10073의 총 크기와 DNSSEC·JWT 헤더의 실제 상한도 여기서는 따로 제시하지 않는다.
+          </p>
           </div>
         </ProgressiveDetail>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <h2 className="mb-6 text-2xl font-bold">11. 조건을 바꾸면 전송량은 어떻게 달라질까</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            투명성 로그 증거가 없는 구성(서명 3개, 공개키 2개)을 ML-DSA-44로 만들면 합은 몇 바이트일까요? (답: 3 × 2,420 + 2 × 1,312 = 7,260 + 2,624 = 9,884바이트, 2절)
+            투명성 로그의 서명을 빼면 ML-DSA-44의 합은 몇 바이트일까? 2절에서 서명 3개, 공개키 2개만 세면 3 × 2,420 + 2 × 1,312 = 7,260 + 2,624 = 9,884바이트다.
           </p>
           <p className="leading-7">
-            ML-DSA-65로 바꾸면 14,724바이트는 얼마가 되고 TCP 초기 창 14,600을 얼마나 넘을까요? (답: 20,449바이트이고 5,849바이트 넘습니다, 2·3절)
+            ML-DSA-65로 바꾸면 14,724바이트는 얼마가 될까? 2절의 계산을 따르면 20,449바이트다. 3절의 TCP 초기 창 14,600바이트보다 5,849바이트 크다.
           </p>
           <p className="leading-7">
-            나무에 인증서가 2의 10제곱 개라면 포함 증명은 몇 바이트일까요? (답: 해시 10개 × 32 = 320바이트, 6절)
+            인증서가 2의 10제곱 개라면 포함 증명은 몇 바이트일까? 6절의 가정대로 해시 10개 × 32 = 320바이트다.
           </p>
           <p className="leading-7">
-            QUIC 클라이언트가 첫 데이터그램을 1,500바이트로 보내면 서버의 첫 응답 한도는 얼마일까요? (답: 3 × 1,500 = 4,500바이트, 3절)
+            QUIC 클라이언트가 첫 데이터그램으로 1,500바이트를 보냈다면 한도는 얼마일까? 3절과 같은 조건에서 서버는 주소를 확인하기 전까지 3 × 1,500 = 4,500바이트를 보낼 수 있다.
           </p>
           <p className="leading-7">
-            서명에는 소급 공격이 없는데도 서명 전환을 미룰 수 없는 곳은 어디일까요? (답: 갱신할 수 없는 부트 롬·펌웨어 검증 키, 오래 쓰는 루트 인증서, 4·9절)
+            이미 검증을 마친 서명에 과거 통신의 기밀 문제가 없더라도 어디부터 교체 일정을 잡아야 할까? 4절과 9절에서 본 부트 롬과 펌웨어의 갱신할 수 없는 검증 키, 오래 쓰는 루트 인증서다.
           </p>
         </div>
       </section>

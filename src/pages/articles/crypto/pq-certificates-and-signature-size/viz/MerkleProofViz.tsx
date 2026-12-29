@@ -36,12 +36,12 @@ export default function MerkleProofViz() {
   return (
     <VizFrame
       eyebrow="포함 증명"
-      title="잎 하나가 나무에 있다는 증거는 올라가는 길의 형제 해시들입니다"
-      description="파랑이 고른 잎에서 루트까지의 길이고, 주황이 증명으로 보내는 형제 해시입니다. 잎을 바꿔 보면 증명은 언제나 3개입니다."
+      title="고른 잎에서 루트까지 어떤 해시가 필요할까?"
+      description="파란색은 고른 잎에서 루트까지 올라가는 길이다. 주황색은 단계마다 짝을 이뤄야 하는 해시다. 잎이 8개인 이 나무에서는 어떤 잎을 골라도 해시 3개가 필요하다."
     >
       <div className="space-y-3">
         <ChoiceButtons options={LEAF_OPTIONS} value={leaf} onChange={setLeaf} ariaLabel="증명할 잎" />
-        <svg viewBox={`0 0 ${W} 176`} className="mx-auto h-auto w-full max-w-[520px] text-foreground" role="img" aria-label={`잎 ${leaf}번의 포함 증명: ${proof.join(", ")}`}>
+        <svg viewBox={`0 0 ${W} 184`} className="mx-auto h-auto w-full max-w-[520px] text-foreground" role="img" aria-label={`잎 ${leaf}번의 포함 증명: ${proof.join(", ")}`}>
           {[0, 1, 2].flatMap((level) =>
             Array.from({ length: LEAVES / 2 ** level }, (_, j) => {
               const parentJ = Math.floor(j / 2);
@@ -66,10 +66,10 @@ export default function MerkleProofViz() {
               );
             }),
           )}
-          <text x={6} y={172} fontSize={11} fill="currentColor" fillOpacity={0.7}>잎 = 인증서 하나의 해시</text>
+          <text x={6} y={178} fontSize={11} fill="currentColor" fillOpacity={0.7}>잎 = 인증서 하나의 해시</text>
         </svg>
         <p className="min-h-[3rem] text-sm leading-6 text-muted-foreground" aria-live="polite">
-          {leaf}번 잎의 증명은 {proof.join(" · ")} 해시 셋입니다. 이것을 {leaf}번 잎에서부터 차례로 이어 해시해 루트와 같으면 나무 안에 있는 것입니다.
+          {leaf}번 잎과 짝을 이루는 해시는 차례로 {proof.join(" · ")}이다. {leaf}번 잎에서 출발해 매번 왼쪽과 오른쪽의 순서를 지키며 해시를 계산한다. 결과가 미리 받은 루트와 같으면 이 잎이 포함됐음을 확인할 수 있다.
         </p>
       </div>
     </VizFrame>

@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SECTION_1, SECTION_2 } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
@@ -10,32 +12,34 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 키 교환은 켰는데 인증서는 그대로인 서버가 아직 대부분입니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 키 교환을 바꾼 뒤에도 서버 인증서는 그대로일 수 있다</h2>
+        <ShortExplainer spec={SECTION_1} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
-            앞 글처럼 서버에 하이브리드 키 교환을 켰다고 합시다. 보안 점검표의 다음 줄은 인증서도 양자내성으로 바꿨느냐는 질문인데, 답은 대개 아직이고 이유도 단순한 게으름이 아닙니다(설명용 가정 사례입니다).
+            한 사이트가 서버에 하이브리드 키 교환을 켰다고 가정하자. 점검표에는 &ldquo;서버 인증서도 양자내성 서명으로 바꿨는가?&rdquo;라는 질문이 남는다. 접속 기록을 보니 인증서는 여전히 예전 방식이다.
           </p>
           <p className="leading-7">
-            키 교환은 클라이언트와 서버 둘이 합의하면 바꿀 수 있고 값의 크기도 1,000바이트대에서 끝납니다. 인증은 서명이 얼마나 크고 누가 그것을 믿는지에 걸려 있어서, 서명 하나가 2,420바이트이고 한 번의 핸드셰이크에 서명이 다섯 개나 실립니다.
+            키 교환은 클라이언트와 서버가 같은 방식을 지원하면 바꿀 수 있다. 이 예에서 양쪽이 보내는 값은 각각 1,000바이트대다. 인증서를 바꾸려면 발급 기관과 브라우저도 새 서명을 지원해야 한다. ML-DSA-44 서명은 하나에 2,420바이트이고, 이번 접속에는 이런 서명이 다섯 개 들어간다.
           </p>
           <p className="leading-7">
-            이 글은 그 다섯 개를 세는 것에서 시작해 합계가 14,724바이트가 되는 계산, 그것이 패킷과 첫 전송량에 부딪히는 지점, 인증서의 구조를 바꾸는 방법과 표준 번호를 2026년 12월 기준으로 정리합니다.
+            이 사이트가 한 번 연결할 때 보내는 서명과 공개키를 세면 14,724바이트가 나온다. 이 수치를 첫 전송 한도와 비교한 다음, 인증서 구조에 따라 전송량이 어떻게 달라지는지 살펴본다. 문서의 상태는 2026년 12월을 기준으로 삼는다.
           </p>
           <p className="leading-7">
-            ML-DSA가 서명하는 원리는 <Link to="/cs/crypto/post-quantum-signatures">양자내성 서명 글</Link>이, 키 교환 쪽 전환은 <Link to="/cs/crypto/hybrid-key-exchange-tls-ssh">하이브리드 키 교환 글</Link>이 맡습니다. 어떤 알고리즘이 어떤 크기를 갖는지의 지도는 같은 묶음의 <Link to="/cs/crypto/pqc-standards-map-and-families">양자내성암호 지도 글</Link>에 있습니다.
+            관련 글에서 <Link to="/cs/crypto/post-quantum-signatures">양자내성 서명</Link>과 <Link to="/cs/crypto/hybrid-key-exchange-tls-ssh">하이브리드 키 교환</Link>을 각각 다룬다. 알고리즘별 크기는 <Link to="/cs/crypto/pqc-standards-map-and-families">양자내성암호 지도</Link>에서 비교할 수 있다.
           </p>
         </div>
         <ContentBoundary article="pq-certificates-and-signature-size" />
       </section>
 
       <section id="count" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 한 번의 방문에는 서명 5개와 공개키 2개가 실립니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 서명 5개와 공개키 2개를 세면 14,724바이트다</h2>
+        <ShortExplainer spec={SECTION_2} />
         <div className={PROSE}>
           <p className="leading-7">
-            웹사이트에 처음 접속하면 서버는 자기 인증서 사슬을 보냅니다. 사슬은 서버 자신의 인증서(리프)와 그것에 서명한 중간 인증 기관의 인증서로 이루어지고, 맨 위 루트는 클라이언트가 이미 갖고 있어 보내지 않습니다.
+            웹사이트에 처음 접속할 때 서버가 인증서 두 장을 보낸다고 하자. 한 장은 사이트의 인증서인 리프 인증서다. 다른 한 장은 리프에 서명한 중간 인증 기관의 인증서다. 클라이언트에는 최상위 기관의 루트 인증서가 이미 있어 서버가 보내지 않는다.
           </p>
           <p className="leading-7">
-            여기에 인증서가 공개 투명성 로그에 기록됐다는 증거(SCT)가 보통 둘 붙고, 마지막으로 서버가 자기 개인키를 가졌다는 것을 보이는 핸드셰이크 서명(CertificateVerify)이 하나 있습니다. 합치면 일반적인 구성에서 서명 5개와 공개키 2개입니다(구성은 흔한 경우를 가정한 것입니다).
+            여기에 투명성 로그 두 곳이 인증서를 기록하겠다고 서명한 약속인 SCT를 하나씩 붙인다. 서버도 해당 개인키를 갖고 있음을 보이는 서명(CertificateVerify)을 하나 보낸다. 두 인증서 안의 서명까지 합하면 이 구성에는 서명 5개와 공개키 2개가 들어간다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">
@@ -78,47 +82,47 @@ export default function Opening() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            크기는 표준 문서에 있습니다. X.509에서 ML-DSA를 쓰는 방법을 정한 RFC 9881(2025-10, 표준 트랙)의 표에 따르면 ML-DSA-44는 공개키 1,312바이트에 서명 2,420바이트, ML-DSA-65는 1,952와 3,309바이트, ML-DSA-87은 2,592와 4,627바이트입니다.
+            X.509 인증서의 ML-DSA 형식을 정한 RFC 9881(2025-10, 표준 트랙)의 표 2에서 공개키와 서명 길이를 차례로 읽는다. ML-DSA-44는 1,312바이트와 2,420바이트다. ML-DSA-65는 1,952바이트와 3,309바이트이고 ML-DSA-87은 2,592바이트와 4,627바이트다.
           </p>
           <p className="leading-7">
-            기존 알고리즘과 견주면 차이가 드러납니다. Ed25519는 공개키 32바이트에 서명 64바이트(RFC 8032)이고, 인증서 사슬 안에서 흔히 쓰는 ECDSA도 비슷한 크기라 지금까지는 서명 다섯 개가 한 패킷에 쉽게 들어갔습니다.
+            RFC 8032에 따르면 Ed25519의 공개키는 32바이트, 서명은 64바이트다. 이 서명 다섯 개는 320바이트여서 일반적인 패킷 하나에 들어간다. 인증서에 쓰는 ECDSA도 선택한 곡선과 표현 방식에 따라 서명 크기가 이와 비슷할 수 있다.
           </p>
           <p className="leading-7">
-            이 구성은 인증서 확장 같은 나머지 바이트를 세지 않은 값입니다. 그래서 아래 계산은 서명과 공개키만 센 하한이고, 실제 사슬은 이름과 확장이 더해져 이보다 더 큽니다.
+            아래 합계는 같은 방식으로 만든 서명과 공개키만 센 하한이다. 실제 전송량에는 인증서에 적은 이름과 확장 정보, 메시지 포장에 드는 바이트가 더해진다.
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 서명 5개와 공개키 2개의 바이트"
-          question="같은 구성을 기존 알고리즘과 ML-DSA-44, ML-DSA-65로 만들면 서명과 공개키의 합은 각각 몇 바이트인가요?"
-          scope="서명 5개와 공개키 2개만 셉니다. 인증서의 이름·확장·ASN.1 포장, TLS 헤더는 세지 않습니다. 크기는 RFC 9881과 Ed25519의 원시 크기입니다."
+          title="서명 5개와 공개키 2개의 크기"
+          question="같은 구성에 Ed25519, ML-DSA-44, ML-DSA-65를 쓰면 합계는 각각 몇 바이트일까?"
+          scope="서명 5개와 공개키 2개의 원시 크기는 RFC 9881과 RFC 8032를 따른다. 인증서 이름과 확장, ASN.1 포장, TLS 헤더는 제외한다."
           steps={[
             {
               label: "Ed25519",
               expression: "5 × 64 + 2 × 32",
               result: "384바이트",
-              reason: "서명 320바이트와 공개키 64바이트입니다.",
+              reason: "서명 320바이트와 공개키 64바이트이다.",
             },
             {
               label: "ML-DSA-44",
               expression: "5 × 2,420 + 2 × 1,312",
               result: "14,724바이트",
-              reason: "서명 12,100바이트와 공개키 2,624바이트입니다.",
+              reason: "서명 12,100바이트와 공개키 2,624바이트이다.",
             },
             {
               label: "ML-DSA-65",
               expression: "5 × 3,309 + 2 × 1,952",
               result: "20,449바이트",
-              reason: "서명 16,545바이트와 공개키 3,904바이트입니다.",
+              reason: "서명 16,545바이트와 공개키 3,904바이트이다.",
             },
             {
               label: "배율",
               expression: "14,724 ÷ 384",
               result: "약 38.3배",
-              reason: "ML-DSA-44 기준입니다. 키 교환 공개값이 36.5배였던 것과 같은 자릿수이지만 바이트의 절대량이 훨씬 큽니다.",
+              reason: "ML-DSA-44와 Ed25519를 비교한 배율이다. 키 교환의 두 공개값을 합친 크기는 X25519에서 X25519MLKEM768로 바꾸면 36.5배가 된다. 배율은 비슷해도 인증에 쓰는 바이트 수가 훨씬 많다.",
             },
           ]}
-          conclusion="서명과 공개키만으로 384바이트가 14,724바이트가 되고, 한 등급 높은 ML-DSA-65는 2만 바이트를 넘습니다."
-          caveats={["키 교환 쪽은 1,216과 1,120바이트였고 이 글의 합계는 그 6배 가까이 됩니다.", "투명성 로그 증거가 없거나 중간 인증서가 없는 구성은 개수가 달라집니다."]}
+          conclusion="서명과 공개키의 합이 384바이트에서 14,724바이트로 늘어난다. ML-DSA-65를 쓰면 2만 바이트를 넘는다."
+          caveats={["RFC 10024에 나온 키 교환 값은 각각 1,216바이트와 1,120바이트다. 14,724바이트는 이 둘을 합한 크기의 약 6.3배다.", "투명성 로그의 서명이나 중간 인증서를 빼면 개수와 합계도 달라진다."]}
         />
       </section>
     </>

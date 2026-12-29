@@ -55,19 +55,19 @@ export default function CertStackViz() {
   const big = rows[1].total;
   const note =
     big > TCP
-      ? `ML-DSA-44는 ${fmt(big)}바이트로 TCP 초기 창 ${fmt(TCP)}를 ${fmt(big - TCP)}바이트 넘고, QUIC 첫 응답 한도 ${fmt(QUIC)}의 ${(big / QUIC).toFixed(1)}배입니다.`
+      ? `ML-DSA-44는 ${fmt(big)}바이트로 TCP 초기 창 ${fmt(TCP)}를 ${fmt(big - TCP)}바이트 넘고, QUIC 첫 응답 한도 ${fmt(QUIC)}의 ${(big / QUIC).toFixed(1)}배다.`
       : big > QUIC
-        ? `ML-DSA-44는 ${fmt(big)}바이트로 QUIC 첫 응답 한도 ${fmt(QUIC)}를 ${fmt(big - QUIC)}바이트 넘었고, TCP 초기 창 ${fmt(TCP)} 안에는 아직 있습니다.`
-        : `ML-DSA-44는 ${fmt(big)}바이트로 두 한도 안입니다.`;
+        ? `ML-DSA-44는 ${fmt(big)}바이트로 QUIC 첫 응답 한도 ${fmt(QUIC)}를 ${fmt(big - QUIC)}바이트 넘지만 TCP 초기 창 ${fmt(TCP)}보다는 작다.`
+        : `ML-DSA-44는 ${fmt(big)}바이트로 두 한도 안에 들어간다.`;
 
   return (
     <VizFrame
-      eyebrow="바이트가 쌓이는 모양"
-      title="인증서 사슬을 한 조각씩 얹으면 한도를 넘는 자리가 보입니다"
-      description="같은 순서로 서명(파랑)과 공개키(주황)를 쌓은 세 알고리즘의 길이입니다. 축은 선형이라 Ed25519는 거의 보이지 않습니다."
+      eyebrow="첫 전송 한도와 비교"
+      title="어떤 서명을 더할 때 첫 전송 한도를 넘을까?"
+      description="버튼으로 어디까지 더할지 고른다. 세 경우를 같은 눈금으로 그려서 Ed25519의 막대가 아주 짧다."
     >
       <div className="space-y-3">
-        <ChoiceButtons options={STEPS} value={step} onChange={setStep} ariaLabel="얹을 조각" />
+        <ChoiceButtons options={STEPS} value={step} onChange={setStep} ariaLabel="전송량에 더할 항목" />
         <svg viewBox={`0 0 ${W} 200`} className="mx-auto h-auto w-full max-w-[520px] text-foreground" role="img" aria-label="Ed25519, ML-DSA-44, ML-DSA-65의 인증서 사슬 바이트 누적 막대와 QUIC·TCP 한도">
           <line x1={X0 + px(QUIC)} y1={26} x2={X0 + px(QUIC)} y2={192} stroke={RED} strokeWidth={1} strokeDasharray="3 3" />
           <line x1={X0 + px(TCP)} y1={26} x2={X0 + px(TCP)} y2={192} stroke={RED} strokeWidth={1} strokeDasharray="3 3" />
@@ -92,7 +92,7 @@ export default function CertStackViz() {
           })}
         </svg>
         <p className="min-h-[3.5rem] text-sm leading-6 text-muted-foreground" aria-live="polite">{note}</p>
-        <p className="text-xs leading-5 text-muted-foreground">파랑은 서명, 주황은 공개키입니다. 이름과 확장 같은 나머지 바이트는 세지 않은 하한입니다.</p>
+        <p className="text-xs leading-5 text-muted-foreground">파랑은 서명, 주황은 공개키다. 이름과 확장은 뺐다. QUIC은 주소 확인 전 받은 양이 1,200바이트, TCP는 MSS가 1,460바이트이고 초기 창이 10세그먼트라고 가정한다.</p>
       </div>
     </VizFrame>
   );
