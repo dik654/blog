@@ -6091,7 +6091,7 @@
     {
       "route": "blockchain/dydx",
       "publicPath": "cs/blockchain/dydx",
-      "title": "dYdX v4: order gossip에서 deterministic settlement까지",
+      "title": "dYdX v4에서 전파한 주문이 체결로 확정되는 과정",
       "catalogIndex": 606,
       "status": "reviewed",
       "provenance": "assignment:chains",
@@ -6101,7 +6101,7 @@
     {
       "route": "blockchain/hyperliquid",
       "publicPath": "cs/blockchain/hyperliquid",
-      "title": "Hyperliquid: 주문·담보·HIP-3·HIP-4·자금 이동",
+      "title": "Hyperliquid에서 주문과 담보, HIP-3와 HIP-4의 자금 이동을 읽는 법",
       "catalogIndex": 607,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -6111,7 +6111,7 @@
     {
       "route": "blockchain/uniswap-v2",
       "publicPath": "cs/blockchain/uniswap-v2",
-      "title": "Uniswap V2: invariant·LP share·flash settlement",
+      "title": "Uniswap V2에서 두 자산을 교환하고 남은 잔액을 확인하는 법",
       "catalogIndex": 608,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -6121,7 +6121,7 @@
     {
       "route": "blockchain/uniswap-v3",
       "publicPath": "cs/blockchain/uniswap-v3",
-      "title": "Uniswap V3: 가격 구간을 지나는 교환",
+      "title": "Uniswap V3에서 두 가격 구간을 지나며 교환하는 법",
       "catalogIndex": 609,
       "status": "reviewed",
       "provenance": "assignment:chains",
@@ -6131,7 +6131,7 @@
     {
       "route": "blockchain/uniswap-v4",
       "publicPath": "cs/blockchain/uniswap-v4",
-      "title": "Uniswap V4: Unlock과 정산",
+      "title": "Uniswap V4에서 토큰별 차액을 정산하는 법",
       "catalogIndex": 610,
       "status": "reviewed",
       "provenance": "assignment:chains",
@@ -6211,7 +6211,7 @@
     {
       "route": "blockchain/giwa-chain",
       "publicPath": "cs/blockchain/giwa-chain",
-      "title": "GIWA Chain — OP Stack node·derivation·finality 경계",
+      "title": "GIWA 노드에서 거래를 다시 실행하고 확정 범위를 읽는 법",
       "catalogIndex": 618,
       "status": "reviewed",
       "provenance": "assignment:chains",
@@ -7631,7 +7631,7 @@
     {
       "route": "gpu/warp-specialization-and-async-pipelines",
       "publicPath": "cs/gpu/warp-specialization-and-async-pipelines",
-      "title": "Warp specialization 과 asynchronous pipeline: TMA, wgmma, stage ring",
+      "title": "워프 역할을 나눠 복사와 계산을 겹치는 법",
       "catalogIndex": 760,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -7681,7 +7681,7 @@
     {
       "route": "gpu/cuda-kernel-fusion",
       "publicPath": "cs/gpu/cuda-kernel-fusion",
-      "title": "CUDA kernel fusion: 192 MiB를 64 MiB로 줄인 뒤 다시 묻는 것",
+      "title": "커널 세 개를 합치면 요청량이 192MiB에서 64MiB로 줄어드는 이유",
       "catalogIndex": 765,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -7691,7 +7691,7 @@
     {
       "route": "gpu/cutlass-gemm-hierarchy-and-cute-layouts",
       "publicPath": "cs/gpu/cutlass-gemm-hierarchy-and-cute-layouts",
-      "title": "CUTLASS GEMM 계층과 CuTe layout: tile·fragment·swizzle·copy atom",
+      "title": "CUTLASS로 행렬곱을 나누고 CuTe로 각자의 몫을 찾는 법",
       "catalogIndex": 766,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -7701,7 +7701,7 @@
     {
       "route": "gpu/cutlass-collectives-and-tile-schedulers",
       "publicPath": "cs/gpu/cutlass-collectives-and-tile-schedulers",
-      "title": "CUTLASS collective·tile scheduler·Stream-K·cluster",
+      "title": "CUTLASS에서 타일 20개를 블록 8개에 나누는 법",
       "catalogIndex": 767,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
