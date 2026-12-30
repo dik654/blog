@@ -7,7 +7,7 @@ export default function RouteIntro() {
     <section id="overview" className="mb-16 scroll-mt-20 space-y-7">
       <header className="space-y-3">
         <p className="text-sm font-semibold text-primary">먼저 한 GPU의 buffer가 node 밖으로 나가는 길</p>
-        <h2 className="text-3xl font-bold tracking-tight">GPU interconnect는 PCIe·NVLink라는 이름보다 실제 장치 쌍의 경로다</h2>
+        <h2 className="text-3xl font-bold tracking-tight">GPU 버퍼가 실제로 어느 장치를 거치는지 확인한다</h2>
       </header>
       <PathFlowViz />
       <p className="text-lg leading-8 text-foreground/90">

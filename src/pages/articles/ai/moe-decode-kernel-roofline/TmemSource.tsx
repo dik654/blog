@@ -22,7 +22,7 @@ export default function TmemSource() {
     </div>
     <p className="leading-8">원문 예제는 MMA 두 개를 발행한 뒤 commit 한 번으로 완료 알림을 연결한다. 이어 barrier의 phase 0 완료를 반복 확인한다. 따라서 명령을 냈다는 사실만으로 TMEM을 읽거나 이전 tile의 공간을 덮어쓸 수 없다. 실제 pipeline에는 barrier 초기화와 도착수, phase 갱신, TMEM 할당·읽기·해제까지 필요하다. 이 부분 발췌만으로 실행 가능한 전체 kernel이라고 주장하지 않는다.</p>
     <p className="leading-8"><code>tcgen05.mma</code>의 target notes는 <code>sm_100a</code>와 그 문서가 열거한 architecture·family target을 지정한다. <code>sm_120</code>처럼 숫자가 더 크다고 같은 기능을 지원하는 것은 아니다. PTX 9.0은 이전 <code>sm_101a</code> 명칭의 <code>sm_110a</code> 변경도 명시한다. 다른 dtype·shape·qualifier는 각각의 target notes를 확인해야 한다.</p>
-    <p className="leading-8">Hopper의 shared-memory 복사와 128개 thread의 협력 행렬 명령은 <Link to="/cs/gpu/warp-specialization-and-async-pipelines#warpgroup-wgmma">TMA·WGMMA 정본</Link>에서 다룬다. TMEM은 전용 저장 공간이고 TMA는 복사 장치이므로 둘을 혼동하지 않는다.</p>
+    <p className="leading-8">Hopper의 공유 메모리 복사와 스레드 128개가 협력하는 행렬 연산 명령은 <Link to="/cs/gpu/warp-specialization-and-async-pipelines#warpgroup-wgmma">TMA와 WGMMA를 설명한 글</Link>에서 다룬다. TMEM은 전용 저장 공간이고 TMA는 복사 장치이므로 둘을 혼동하지 않는다.</p>
     <CitationBlock source="NVIDIA PTX ISA 9.0 ·CUDA 13.0.2 ·tcgen05.mma, Examples와 Target ISA Notes" citeKey={6} href="https://docs.nvidia.com/cuda/archive/13.0.2/parallel-thread-execution/index.html#tcgen05-mma-instructions-mma">2026-10-04 확인. 사이드바는 공식 예제의 분리된 실물 발췌이며 독립 실행 프로그램이 아니다.</CitationBlock>
     <CodeSidebar codeRefKey={sidebar.codeRefKey} codeRef={sidebar.codeRef} onClose={sidebar.close} onNavigate={sidebar.navigate} codeRefs={refs} fileTrees={{ "ptx-9.0": tree }} projectMetas={{ "ptx-9.0": { id: "ptx-9.0", label: "PTX ISA 9.0 · CUDA 13.0.2", badgeClass: "bg-sky-50 border-sky-300 text-sky-800" } }} />
   </div>;

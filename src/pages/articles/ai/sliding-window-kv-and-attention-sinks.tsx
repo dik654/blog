@@ -50,7 +50,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 입력은 token 수와 창 크기, 출력은 쥐고 있을 block</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 토큰 수와 창 크기로 남겨 둘 블록을 정한다</h2>
           <ShortExplainer spec={SWA_BLACKBOX_HEAD} />
           <div className={prose}>
             <p>KV 관리자는 요청 하나에 대해 지금까지 계산한 token 수 n과 층의 창 크기 W를 안다. 다음 token은 자기 자신과 앞의 W − 1개만 보므로, 그보다 앞선 token의 KV는 이 요청에서 다시 읽히지 않는다. 그래서 관리자의 출력은 아직 쥐어야 할 block 목록과 pool에 돌려줄 block 목록 둘이다.</p>
@@ -60,7 +60,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="small-case" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. 창 8, block 4라면 token 20개에서 block 2개만 쥔다</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. 창 크기가 8이고 블록 크기가 4면 토큰 20개에서 블록 2개만 남긴다</h2>
           <WindowBlockReleaseViz />
           <div className={prose}>
             <p>창 W = 8, block 하나에 token 4개를 담는 작은 모형을 보자. (가정) token 7개를 계산했다면 다음 token은 1~7번과 자기 자신을 본다. 7 − 8 + 1 = 0이라 건너뛸 token이 없어 block 2개를 그대로 둔다.</p>
@@ -84,7 +84,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="ring-buffer" data-teach-level="1" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 고리 버퍼는 가장 오래된 처음 token부터 덮는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. 순환 버퍼는 가장 오래된 토큰부터 덮어쓴다</h2>
           <SinkRingViz />
           <div className={prose}>
             <p>block을 돌려주지 않고 처음부터 칸 W개만 잡아 돌려쓰는 방법도 있다. token p를 칸 p mod W에 쓰면 새 token이 늘 가장 오래된 token을 덮는다. 칸 8개에 token 0~9를 넣으면 8과 9가 0과 1이 있던 칸을 덮는다. TensorRT-LLM 문서는 이 방식을 cyclic KV cache라고 부른다.</p>
@@ -94,7 +94,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="why-sink" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. 합이 1인 softmax는 볼 것이 없어도 어딘가에 무게를 둔다</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. 소프트맥스는 볼 곳이 없어도 가중치의 합을 1로 맞춘다</h2>
           <ShortExplainer spec={SWA_WHYSINK_HEAD} />
           <div className={prose}>
             <p>attention 가중치는 softmax로 만들어 합이 늘 1이다. 지금 token이 앞의 어느 token에도 기댈 필요가 없어도 무게를 0으로 만들 수는 없다. StreamingLLM 논문은 모델이 이 남는 무게를 처음 token들에 몰아 둔다고 설명한다. 처음 token은 autoregressive 학습에서 뒤의 모든 token이 볼 수 있는 자리라 이런 역할을 맡기 쉽다.</p>
@@ -109,7 +109,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="names" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. sink는 softmax 분모의 항 하나로 볼 수 있다</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 어텐션 싱크를 소프트맥스 분모의 항 하나로 볼 수 있다</h2>
           <ShortExplainer spec={SWA_NAMES_HEAD} />
           <div className={prose}>
             <p>이제 이름을 붙이자. 창 밖 block을 pool에 돌려주는 동작은 sliding-window block 반환(sliding-window block release)이다.</p><p>칸 W개를 p mod W로 돌려쓰는 방식은 고리 버퍼(cyclic KV cache, rolling KV cache)다. 남는 attention 무게가 모이는 처음 token은 attention sink이고, sink 몇 개와 최근 창만 남기는 cache는 StreamingLLM cache다.</p>
@@ -137,7 +137,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="trace" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. gpt-oss 요청 하나에서 창 층은 token마다 block 경계를 확인한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. gpt-oss 요청 하나에서 창을 쓰는 층은 토큰마다 블록 경계를 확인한다</h2>
           <ShortExplainer spec={SWA_TRACE_HEAD} />
           <div className={prose}>
             <p>gpt-oss-20b 요청이 vLLM에서 32,767 token까지 계산했다고 하자. 창 층의 관리자는 다음 step 전에 건너뛸 token 수를 32,767 − 128 + 1 = 32,640으로 센다. 16으로 나누면 정확히 2,040이라 앞쪽 block 2,040개가 이미 null block으로 바뀌어 있다.</p>
@@ -150,7 +150,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="vllm-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. vLLM은 n − W + 1을 block 수로 내려 앞쪽을 null block으로 바꾼다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. vLLM은 n − W + 1에서 블록 수를 구해 앞쪽을 빈 블록으로 바꾼다</h2>
           <ShortExplainer spec={SWA_VLLM_HEAD} />
           <div className={prose}>
             <p>vLLM v0.27.1(commit 6e448d0)의 single_type_kv_cache_manager.py 1057–1083행이 SlidingWindowManager의 get_num_skipped_tokens다. 원문 주석은 W = 4, 계산 7개에서 0~3을 건너뛴다는 예를 그림으로 그려 두었고, 식은 max(0, n − W + 1) 한 줄이다.</p>
@@ -167,7 +167,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="trt-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. TensorRT-LLM은 창보다 block 하나 더 쌓일 때 뗀다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. TensorRT-LLM은 창보다 한 블록 더 쌓일 때 앞 블록을 뗀다</h2>
           <ShortExplainer spec={SWA_TRT_HEAD} />
           <div className={prose}>
             <p>TensorRT-LLM(commit 681cff1)의 kvCacheManager.cpp 2274–2290행은 기준을 W + tokensPerBlock으로 둔다. 쥔 token이 그 수 이상이면 맨 앞 block을 떼는 일을 반복한다. W = 128, 기본 block 32 token이면 160이 되는 순간 떼므로 128~159 token 사이를 오간다. vLLM보다 block이 커서 한 번에 떼는 양도 크다.</p>
@@ -188,7 +188,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="streaming-llm" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. StreamingLLM은 sink를 남기고 위치를 cache 안에서 다시 매긴다</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. StreamingLLM은 싱크를 남기고 캐시 안에서 위치를 다시 매긴다</h2>
           <ShortExplainer spec={SWA_STREAMING_HEAD} />
           <div className={prose}>
             <p>StreamingLLM의 cache는 처음 4 token의 sink와 최근 token을 담는 rolling cache 두 부분이다. 논문은 여기에 조건을 하나 더하는데, 위치를 원래 문장 위치가 아니라 cache 안 순서로 매긴다는 것이다. 4절의 cache [0, 1, 2, 3, 6, 7, 8, 9]라면 위치 0~7을 붙인다.</p>
@@ -208,7 +208,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="sink-variants" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">11. 엔진 안의 sink는 서로 다른 세 가지</h2>
+          <h2 className="mb-6 text-2xl font-bold">11. 엔진에서 싱크라고 부르는 세 가지</h2>
           <ShortExplainer spec={SWA_VARIANTS_HEAD} />
           <div className={prose}>
             <p>첫째는 StreamingLLM처럼 실제 처음 token의 KV를 남기는 sink다. 9절에서 본 대로 TensorRT-LLM의 PyTorch backend는 이 경로를 지원하지 않는다.</p>
@@ -236,7 +236,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
         </section>
 
         <section id="boundary" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">12. sink를 남겨도 창 밖 내용은 기억하지 못한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. 싱크를 남겨도 창 밖 내용은 기억하지 못한다</h2>
           <ShortExplainer spec={SWA_BOUNDARY_HEAD} />
           <div className={prose}>
             <p>StreamingLLM 논문은 이 방법이 attention 창을 넓히거나 긴 글의 내용을 더 잘 기억하게 하지 않는다고 분명히 적는다. sink는 분포를 안정시킬 뿐이고, rolling cache에서 밀려난 token의 내용은 사라진다. 긴 문서의 앞부분을 묻는 질문에 답하게 해 주는 방법은 아니다.</p>

@@ -11,12 +11,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "곁가지",
-      title: "지금 비율만 믿으면 어긋날 수 있다",
+      title: "지금의 기울기만으로 다음 점수를 정확히 알 수 있을까?",
       subtitle: "1절 · 경사하강 칸의 곁가지",
       diagram: {
         nodes: [
           { id: "n0", label: "경사하강", role: "본 흐름", x: C[0], y: R[0], tone: "muted" },
-          { id: "n1", label: "볼록·매끄", role: "곁가지 글", x: C[1], y: R[0], tone: "base" },
+          { id: "n1", label: "볼록성", role: "매끄러움", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "확인할 것", role: "선 두 개", x: C[1], y: R[1], tone: "accent" },
         ],
         edges: [{ from: "n0", to: "n1", dashed: true }, { from: "n1", to: "n2" }],
@@ -24,9 +24,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "n1", to: "n2", kind: "payload" }],
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
-      takeaway: "**볼록·매끄** 조건이 한 점의 정보를 넓혀 준다",
-      narration: "8장 최적화의 경사하강 칸에서 갈라지는 곁가지다. 볼록·매끄 조건이 언제 한 걸음을 믿게 하는지 본다.",
-      mentions: ["경사하강", "볼록·매끄"],
+      takeaway: "**볼록성**은 함수의 모양을, **매끄러움**은 기울기의 변화를 제한한다",
+      narration: "경사하강에서 한 걸음 옮길 때 두 조건을 살핀다. 볼록성이 있으면 두 점 사이의 함수값은 두 점을 이은 선보다 높지 않다. 매끄러움은 기울기가 변하는 폭을 제한한다.",
+      mentions: ["경사하강", "볼록성", "매끄러움"],
     },
     {
       label: "두 값",
@@ -49,21 +49,21 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "두 비교",
-      title: "현은 2인데 실제는 1이다",
+      title: "현의 중간 높이는 2이고 같은 위치에서 곡선의 높이는 1이다",
       subtitle: "3절 · 0과 2",
       diagram: {
         nodes: [
           { id: "n0", label: "현의 중간", role: "높이 2", x: C[0], y: R[0], tone: "base" },
           { id: "n1", label: "실제 점수", role: "1", x: C[1], y: R[0], tone: "base" },
-          { id: "n2", label: "접선 예측", role: "1.2와 1.21", x: C[1], y: R[1], tone: "accent" },
+          { id: "n2", label: "접선 예측", role: "1.2, 실제 1.21", x: C[1], y: R[1], tone: "accent" },
         ],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         highlight: ["n2"],
         pulses: [{ from: "n1", to: "n2", kind: "payload" }],
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
-      takeaway: "**현의 중간**과 접선 예측을 비교한다",
-      narration: "현의 중간 2와 실제 점수 1, 접선 예측 1.2와 1.21을 본다.",
+      takeaway: "**현의 중간**과 **접선 예측**을 각각 **실제 점수**와 비교한다",
+      narration: "x=0과 x=2에 해당하는 두 점을 이으면 현의 중간 높이는 2다. 그 아래 x=1에서 실제 점수는 1이다. 이제 1에서 1.1로 옮기면 접선 예측은 1.2지만 실제 점수는 1.21이다.",
       mentions: ["현의 중간", "실제 점수", "접선 예측"],
     },
     {

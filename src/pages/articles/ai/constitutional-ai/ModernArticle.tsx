@@ -12,15 +12,15 @@ export default function ModernArticle() {
     <article className="space-y-16">
       <LlmTrainingLocator
         current="cai"
-        question="자연어 원칙 하나는 초안의 critique·revision·preference label로 어떻게 이어질까?"
+        question="글로 쓴 원칙 하나로 어떻게 초안을 비평하고 고친 뒤 더 나은 응답을 고를까?"
         fixture="확실하지 않은 사실을 꾸미지 말라는 원칙을 근거 없는 의학 답변 초안 하나에 적용해, 위반을 찾고 고치는 길을 따라간다."
         parentHref="/cs/ai/dpo#pair-contract"
-        parentLabel="Chosen·rejected pair가 가져야 할 의미"
+        parentLabel="선택한 응답과 선택하지 않은 응답이 나타내는 것"
       />
       <section id="overview" className="scroll-mt-20 space-y-7">
         <header className="space-y-3">
           <p className="text-sm font-semibold text-primary">원칙 하나를 초안 하나에 적용하는 장면부터</p>
-          <h2 className="text-3xl font-bold tracking-tight">Constitutional AI는 “AI가 판단한다”는 말보다 판단 기준이 어디서 왔는지를 먼저 드러낸다</h2>
+          <h2 className="text-3xl font-bold tracking-tight">Constitutional AI에서 AI는 어떤 기준으로 응답을 판단할까?</h2>
         </header>
         <AlignmentPipelineViz mode="cai" />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -31,7 +31,7 @@ export default function ModernArticle() {
       </section>
 
       <section id="constitution" className="scroll-mt-20 space-y-7">
-        <div className="prose prose-neutral max-w-none dark:prose-invert"><h2>원칙 하나의 형태부터 보고 pipeline을 엮는다</h2></div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert"><h2>원칙 하나를 정하고 판단 과정에 적용한다</h2></div>
         <ShortExplainer spec={CAI_RULE} />
         <TermBreakdown
           title="Constitution 한 항목의 네 부분"
@@ -48,7 +48,7 @@ export default function ModernArticle() {
 
       <section id="evaluation" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>RLAIF가 자동화하는 범위와 사람이 책임질 몫을 나눈다</h2></div>
+          <h2>RLAIF에서 AI가 판단할 부분과 사람이 확인할 부분을 나눈다</h2></div>
         <ShortExplainer spec={CAI_EVAL} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">AI feedback을 쓰면 label을 전부 사람 손으로 만드는 비용을 줄일 수 있다. 하지만 constitution 작성, 원칙 충돌, judge calibration, red-team case, 최종 release 판단은 따로 책임질 일이다. Policy와 judge가 같은 말투를 좋아해 점수만 함께 오르는 실패도 검사한다.</p>

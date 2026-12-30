@@ -45,7 +45,7 @@ export const POWER_HEAT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "포함",
-      title: "벽에서 재면 PSU 손실과 fan도 잡힌다",
+      title: "콘센트에서 재면 PSU 손실과 팬 전력까지 포함된다",
       subtitle: "memory와 drive의 몫까지",
       diagram: chain(POWER_BOXES, 4),
       takeaway: "**실측 입력**에는 주변 부품의 몫도 **함께 잡힘**",
@@ -54,7 +54,7 @@ export const POWER_HEAT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "시점",
-      title: "idle, median, p95, burst를 모두 남긴다",
+      title: "유휴 전력과 중앙값, p95, 순간 최대 전력을 모두 기록한다",
       subtitle: "firmware·power cap·ambient 고정",
       diagram: chain(POWER_BOXES, 5),
       takeaway: "**네 시점**을 같은 조건에서 기록한다",
@@ -116,7 +116,7 @@ export const COOLING_PATH_SHORT: ShortExplainerSpec = {
     },
     {
       label: "확인",
-      title: "구간마다의 값을 같은 trace에서 본다",
+      title: "같은 측정 기록에서 구간별 값을 확인한다",
       subtitle: "leak·fan·pump 고장까지",
       diagram: chain(COOL_BOXES, 6),
       takeaway: "방법 이름보다 **같은 기록**이 먼저다",
@@ -151,7 +151,7 @@ export const RELEASE_GATE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "고장",
-      title: "feed, PSU, fan, pump 가운데 하나를 뺀다",
+      title: "급전 경로·PSU·팬·펌프 중 하나를 제외한다",
       subtitle: "남은 경로로 버티는지",
       diagram: chain(GATE_BOXES, 4),
       takeaway: "일부러 **하나 뺀다**",

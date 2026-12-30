@@ -121,7 +121,7 @@ export default function LinuxProcessSignalsPid1FdsArticle() {
         </section>
 
         <section id="lifecycle" data-teach-level="1" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 끝난 helper도 부모가 읽기 전까지 PID 칸을 붙잡는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. 종료한 보조 프로세스도 부모가 종료 상태를 읽기 전까지 PID를 차지한다</h2>
           <ZombieTableViz />
           <div className={prose}>
             <p>
@@ -139,7 +139,7 @@ export default function LinuxProcessSignalsPid1FdsArticle() {
           </div>
           <CalculationWalkthrough
             title="좀비가 PID 공간을 채우는 시간"
-            question="wait하지 않는 helper가 초당 3개씩 생기면 언제 fork가 실패할까?"
+            question="부모가 wait로 회수하지 않은 보조 프로세스가 초당 3개씩 쌓이면 언제 fork가 실패할까?"
             scope="16 CPU 서버 한 대의 PID 공간 하나만 센다. 다른 프로세스가 쓰는 PID, cgroup pids.max, 컨테이너 런타임의 PID 제한은 넣지 않는다."
             steps={[
               { label: "pid_max", expression: "max(32,768, 1,024 × 16 CPU)", result: "32,768", reason: "커널 pid.c는 CPU당 1,024개로 셈한 값과 기본값 32,768 중 큰 쪽을 쓴다. 16 CPU면 16,384라 기본값이 남는다." },
@@ -222,7 +222,7 @@ $ ps -o pid,comm -p 7
         </section>
 
         <section id="pid1-trace" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. host에서 온 SIGTERM이 PID 1에서 사라지는 경로</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 호스트에서 보낸 SIGTERM이 PID 1에서 사라지는 과정</h2>
           <StopSequenceViz />
           <div className={prose}>
             <p>
@@ -259,7 +259,7 @@ $ ps -o pid,comm -p 7
         </section>
 
         <section id="kernel-signal" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. 커널은 신호를 보내는 순간 init 보호 규칙을 적용한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 커널은 신호를 보낼 때 init 보호 규칙을 적용한다</h2>
           <ShortExplainer spec={SIG_KERNEL} />
           <div className={prose}>
             <p>
@@ -330,7 +330,7 @@ $ ps -o pid,comm -p 7
         </section>
 
         <section id="fixes" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. exec·tini·처리기는 서로 다른 구멍을 막는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. exec와 tini, 신호 처리기는 각각 어떤 문제를 해결할까?</h2>
           <ShortExplainer spec={SIG_FIXES} />
           <div className={prose}>
             <p>
@@ -463,7 +463,7 @@ wait "$child"        # 자식이 정리를 마칠 때까지 다시 기다림`}</
           </div>
           <CalculationWalkthrough
             title="1,001번째 연결에서 EMFILE이 나는 이유"
-            question="soft limit 1,024인 프로세스는 몇 번째 클라이언트 연결부터 accept에 실패할까?"
+            question="파일 수의 소프트 한도가 1,024인 프로세스는 몇 번째 연결부터 accept에 실패할까?"
             scope="server.py 프로세스 하나의 fd 표만 센다. 클라이언트 연결 하나가 fd 하나를 쓴다고 가정하고, 백엔드 DB 연결과 일시적인 파일 열기는 넣지 않는다."
             steps={[
               { label: "쓸 수 있는 번호", expression: "0 ~ (1,024 − 1)", result: "1,024칸", reason: "RLIMIT_NOFILE은 최대 번호보다 하나 큰 값이다." },

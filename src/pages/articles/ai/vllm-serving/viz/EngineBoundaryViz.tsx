@@ -10,7 +10,7 @@ export default function EngineBoundaryViz() {
     <figure data-viz="vllm-engine-boundary" className="not-prose my-12 overflow-hidden rounded-xl border border-border/70 bg-card">
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">RESPONSIBILITY BOUNDARY</p>
-        <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">같은 request ID를 따라가되, 계층마다 가진 state와 latency는 나눠 본다</h3>
+        <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">같은 요청 ID를 따라가며 각 단계의 상태와 지연 시간을 나눠 본다</h3>
       </figcaption>
       <div className="grid gap-3 p-5 sm:p-7">
         {LAYERS.map(([number, title, work, signal]) => (

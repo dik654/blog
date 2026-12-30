@@ -58,7 +58,7 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="text-2xl font-bold mb-6">
-        서버 네트워크는 workload에서 시작한다
+        서버 네트워크를 고르기 전에 어떤 작업을 실행할지 확인한다
       </h2>
       <div className="not-prose my-8">
         <ShortExplainer spec={HW_NETWORK_OVERVIEW_SHORT} />

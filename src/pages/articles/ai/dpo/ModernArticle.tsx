@@ -13,15 +13,15 @@ export default function ModernArticle() {
     <article className="space-y-16">
       <LlmTrainingLocator
         current="dpo"
-        question="같은 질문의 chosen·rejected 두 응답은 어떻게 policy의 직접 학습 신호가 될까?"
-        fixture="같은 prompt에 답한 A·B 중 A가 chosen인 한 pair에서 policy와 reference의 네 log-probability를 비교한다."
+        question="같은 질문에서 선택한 응답과 선택하지 않은 응답으로 정책을 직접 학습하려면 어떻게 할까?"
+        fixture="한 질문에 답한 A와 B 중 A를 골랐다. 학습 중인 정책과 기준 정책이 각 응답에 매긴 로그 확률 네 개를 비교한다."
         parentHref="/cs/ai/reward-design-for-verifiable-rl#names"
         parentLabel="선호·정답·검증 점수를 구분하는 자리"
       />
       <section id="overview" className="scroll-mt-20 space-y-7">
         <header className="space-y-3">
           <p className="text-sm font-semibold text-primary">Direct Preference Optimization(DPO)은 하나의 prompt와 두 response에서 시작한다</p>
-          <h2 className="text-3xl font-bold tracking-tight">DPO는 pair의 선호를 policy log-ratio로 옮긴다</h2>
+          <h2 className="text-3xl font-bold tracking-tight">DPO는 두 정책의 로그 확률비로 응답 간 선호를 나타낸다</h2>
         </header>
         <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -37,7 +37,7 @@ export default function ModernArticle() {
 
       <section id="pair-contract" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>Pair를 loss에 넣기 전에 네 항목을 한 줄씩 검사한다</h2>
+          <h2>응답 쌍으로 손실을 계산하기 전에 네 항목을 확인한다</h2>
         </div>
         <ShortExplainer spec={PAIR_CONTRACT_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -61,7 +61,7 @@ export default function ModernArticle() {
 
       <section id="evaluation" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>마지막에는 pair accuracy 대신 배포 behavior를 다시 본다</h2>
+          <h2>두 응답 중 하나를 맞히는 정확도와 배포 후 행동을 따로 평가한다</h2>
         </div>
         <ShortExplainer spec={EVALUATION_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

@@ -6,7 +6,7 @@ export default function DPO() {
   return (
     <section id="dpo" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        DPO는 pairwise preference를 policy loss로 직접 옮긴다
+        DPO는 두 응답 중 어느 쪽을 선호하는지 손실 함수에 직접 반영한다
       </h2>
 
       <ShortExplainer spec={DPO_HEAD_SHORT} />
@@ -79,7 +79,7 @@ r_-(x)
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>단순한 pipeline이 해결하지 않는 문제</h3>
+        <h3>학습 과정이 단순해져도 남는 문제</h3>
         <p>
           DPO는 offline preference pair의 support 안에서 학습한다. 따라서 현재
           policy가 새롭게 생성하는 response를 그 자리에서 평가하지 않는다. Pair가
@@ -104,7 +104,7 @@ r_-(x)
       >
         <p className="text-xs font-bold text-primary">논문 해설 · DPO</p>
         <h3 className="mt-2 text-base font-bold text-foreground">
-          핵심 아이디어는 reward를 없앤 것이 아니라 optimal policy 안으로 흡수한 것이다
+          최적 정책을 나타내는 식에 보상을 담는다
         </h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           KL-regularized reward maximization의 optimal policy를 reward에 대해 다시 쓴다. 이를 Bradley–Terry preference

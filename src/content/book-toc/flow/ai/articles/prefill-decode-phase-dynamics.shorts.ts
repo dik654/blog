@@ -104,11 +104,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "다섯 번",
-      title: "4→8→12→16→20위치",
+      title: "요청 C에서 지금까지 읽은 위치 수는 4→8→12→16→20이다",
       subtitle: "7절 · 첫 답은 다섯 번째 뒤",
-      diagram: frame({ req: "4위치씩 5번", other: "매번 1개", L1: run("같은 한도 6"), R1: ["left", "남은 입력", "16→0위치"], L3: first("5번째 뒤", "store"), links: ["req>L1"], hi: ["first", "left"] }),
+      diagram: frame({ req: "4위치씩 5번", other: "A·B 각 1개", L1: run("같은 한도 6"), R1: ["left", "남은 입력", "16→0위치"], L3: first("5번째 뒤", "store"), links: ["req>L1"], hi: ["first", "left"] }),
       takeaway: "**첫 답**은 입력을 끝까지 읽은 다섯 번째에야 고른다",
-      narration: "같은 한도 6을 다섯 번 반복하면 남은 입력이 16에서 0으로 준다. 진행 중 요청은 실행마다 출력을 받지만 요청 하나의 첫 답은 다섯 번째 뒤에야 나온다.",
+      narration: "한 번에 쓰는 여섯 자리 중 진행 중 요청 A와 B가 한 자리씩 쓴다. 남은 네 자리는 이번에 들어온 요청 하나인 C에 배정한다. 다섯 번에 걸쳐 C의 남은 입력은 16→12→8→4→0으로 줄고, 다섯 번째에 첫 답을 고른다.",
       mentions: ["남은 입력", "진행 중 요청", "요청 하나", "첫 답"],
     },
     {
@@ -221,10 +221,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "재읽기",
-      title: "20위치를 4씩 나누면 40위치를 읽는다",
+      title: "20위치를 4씩 나누면 앞 기록을 총 40위치만큼 다시 읽는다",
       subtitle: "20절 · 저장과 읽기는 다른 양",
       diagram: frame({ req: "4위치씩", other: "1위치씩", L1: run("조각 5번"), L2: ["store", "저장 KV", "20위치", "store"], R2: ["reread", "누적 읽기", "40위치", "warn"], L3: first("5번째 뒤"), links: ["L1>L2", "req>L1"], hi: ["store", "reread"] }),
-      takeaway: "**저장 KV**는 20위치지만 **누적 읽기**는 40위치다",
+      takeaway: "**저장 KV**는 20위치이고 앞 기록만 센 **누적 읽기**는 40위치다",
       narration: "요청 하나의 조각마다 앞 기록을 한 번씩 읽으면 0+4+8+12+16으로 누적 읽기가 40위치다. 남는 저장 KV는 20위치다. 조각을 작게 하면 다시 읽는 양이 는다.",
       mentions: ["요청 하나", "저장 KV", "누적 읽기"],
     },

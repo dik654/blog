@@ -77,7 +77,7 @@ export default function LinuxTcpTimeWaitPortsBacklogArticle() {
             <p>61번째 초가 되면 첫 초에 묶인 600칸이 풀리면서 다시 47초 동안 600개씩 열리고, 같은 모양이 60초마다 되풀이된다. 평균으로는 초당 28,232 ÷ 60 ≈ 470개가 상한이고 실패는 초당 약 130개지만, 실제로는 매 60초 가운데 약 13초 동안 연결이 전부 막히는 모습으로 나타난다. 요청률을 낮추기 전까지 이 주기는 끝나지 않는다.</p>
           </div>
           <CalculationWalkthrough
-            title="같은 목적지로 가는 출발 포트 장부"
+            title="같은 목적지로 연결할 때 쓰는 출발지 포트 수"
             question="초당 600개를 여는 클라이언트는 언제 포트가 바닥나고, 그 뒤에는 초당 몇 개만 열 수 있을까?"
             scope="출발 IP 10.0.0.5에서 10.0.0.11:8080 하나로 가는 연결만 센다. 클라이언트가 먼저 끊고, 연결이 열려 있는 수 ms는 60초에 비해 무시한다."
             steps={[
@@ -93,7 +93,7 @@ export default function LinuxTcpTimeWaitPortsBacklogArticle() {
         </section>
 
         <section id="close-states" data-teach-level="1" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 닫을 때 오가는 segment 네 개와 마지막에 남는 쪽</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. 연결을 닫을 때 오가는 세그먼트 네 개와 마지막까지 남는 쪽</h2>
           <CloseHandshakeViz />
           <div className={prose}>
             <p>TCP는 양방향을 따로 닫는다. 클라이언트의 FIN은 '나는 더 보낼 것이 없다'는 뜻일 뿐이어서 서버는 보낼 것이 남았다면 계속 보낼 수 있다. 그래서 FIN과 ACK가 방향마다 한 번씩, 모두 네 번 오간다.</p>
@@ -110,7 +110,7 @@ export default function LinuxTcpTimeWaitPortsBacklogArticle() {
         </section>
 
         <section id="why-time-wait" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. TIME_WAIT는 왜 필요할까: 잃어버린 ACK와 늦은 segment</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. 마지막 ACK가 사라지거나 세그먼트가 늦게 올 때 TIME_WAIT가 필요한 이유</h2>
           <div className="not-prose my-6"><ShortExplainer spec={TCP_WHY_WAIT} /></div>
           <div className={prose}>
             <p>
@@ -168,7 +168,7 @@ export default function LinuxTcpTimeWaitPortsBacklogArticle() {
         </section>
 
         <section id="port-search" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. connect()는 짝수 포트부터 훑어 4-tuple이 안 겹치는 첫 포트를 고른다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. connect()는 짝수 포트부터 살펴 4개 항목의 조합이 겹치지 않는 첫 포트를 고른다</h2>
           <PortScanViz />
           <div className={prose}>
             <p>출발 포트를 정하지 않은 connect()는 커널의 __inet_hash_connect로 들어간다. 함수는 출발 IP·목적 IP·목적 포트의 hash로 table_perturb 칸 하나를 고른 뒤 그 칸의 값에 hash를 더해 범위 안의 시작 위치를 정하고, 짝수 포트를 한 바퀴 돌고 나서 홀수 포트를 돈다. 연결이 성공할 때마다 칸의 값이 훑은 거리만큼 앞으로 밀리므로, 같은 목적지라도 다음 연결은 조금 뒤에서 찾기 시작한다.</p>
@@ -309,13 +309,13 @@ export default function LinuxTcpTimeWaitPortsBacklogArticle() {
         </section>
 
         <section id="conntrack" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">11. 중간에 NAT가 있으면 생기는 세 번째 장부, conntrack</h2>
+          <h2 className="mb-6 text-2xl font-bold">11. 중간에 NAT가 있으면 conntrack에도 연결 기록이 남는다</h2>
           <ConntrackTableViz />
           <div className={prose}>
-            <p>클라이언트와 서버 사이에 netfilter NAT를 쓰는 호스트가 있으면 그 호스트는 연결마다 conntrack 항목을 하나 만들어 주소 변환과 응답 경로를 기억한다. Kubernetes Service와 SNAT가 이 장부를 쓰는 경로는 <a href="/cs/cloud/kubernetes-network-packet-path#mtu-egress">Kubernetes 패킷 경로의 MTU·SNAT·conntrack</a>에서 다뤘고, 장부의 크기가 RAM으로 정해지는 방식과 항목이 만들어지는 netfilter 훅은 <a href="/cs/cloud/linux-network-interface-route-netfilter-dns#conntrack">네트워크 기초 글의 conntrack 절</a>에 있다.</p>
+            <p>클라이언트와 서버 사이에 netfilter NAT를 쓰는 호스트가 있으면 그 호스트는 연결마다 conntrack 항목을 하나 만들어 주소 변환과 응답 경로를 기억한다. Kubernetes Service와 SNAT가 이 연결 기록을 쓰는 경로는 <a href="/cs/cloud/kubernetes-network-packet-path#mtu-egress">Kubernetes 패킷 경로의 MTU·SNAT·conntrack</a>에서 다뤘고, 장부의 크기가 RAM으로 정해지는 방식과 항목이 만들어지는 netfilter 훅은 <a href="/cs/cloud/linux-network-interface-route-netfilter-dns#conntrack">네트워크 기초 글의 conntrack 절</a>에 있다.</p>
           </div>
           <div className={prose}>
-            <p>이 장부에도 TIME_WAIT가 있지만 길이가 다르다. 커널 문서의 nf_conntrack_tcp_timeout_time_wait 기본값이 120초라서 600개/초면 항목 72,000개가 남는다. 64비트에서 메모리가 4GiB를 넘으면 nf_conntrack_max 기본값은 262,144이므로 아직은 여유가 있다.</p>
+            <p>conntrack에도 TIME_WAIT가 있지만 상태를 유지하는 시간은 다르다. 커널 문서의 nf_conntrack_tcp_timeout_time_wait 기본값이 120초라서 600개/초면 항목 72,000개가 남는다. 64비트에서 메모리가 4GiB를 넘으면 nf_conntrack_max 기본값은 262,144이므로 아직은 여유가 있다.</p>
             <p>같은 계산으로 초당 약 2,184개를 넘으면 120초 동안 쌓인 항목이 상한에 닿는다. 이때 커널은 먼저 같은 hash 칸의 확인되지 않은 항목을 지워 자리를 만들고, 만들지 못하면 새 연결의 packet을 버리면서 dmesg에 'nf_conntrack: table full, dropping packet'을 찍는다.</p>
             <p>gc도 깨어나 개수가 상한의 95% 아래로 내려갈 때까지 TIME_WAIT·FIN_WAIT·CLOSE 같은 끝나 가는 TCP 항목을 지운다. 그러니 항목 대부분이 TIME_WAIT라면 버려짐은 짧게 몰렸다 풀리고, 상한이 단단한 벽이 되는 것은 ESTABLISHED처럼 지울 수 없는 항목이 table을 채웠을 때다. 어느 쪽이든 애플리케이션이 보는 것은 오류가 아니라 SYN 재전송으로 늦어진 응답이다.</p>
           </div>
@@ -325,7 +325,7 @@ export default function LinuxTcpTimeWaitPortsBacklogArticle() {
         </section>
 
         <section id="triage" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">12. 증상에서 출발해 어느 장부가 찼는지 명령 세 개로 가른다</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. 명령 세 개로 어느 연결 기록이 가득 찼는지 확인한다</h2>
           <TriageTreeViz />
           <div className={prose}>
             <p>'SSH가 안 된다'나 '지연이 두 배'라는 말을 들으면 먼저 어느 쪽의 장부가 찼는지 가른다. 클라이언트에서 connect()가 오류로 끝나는가, 서버에서 응답이 늦는가가 첫 갈림길이다.</p>

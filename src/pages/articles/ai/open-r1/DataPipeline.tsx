@@ -5,7 +5,7 @@ export default function DataPipeline() {
   return (
     <section id="data-pipeline" data-teach-level="artifact" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Reasoning data는 생성된 답보다 다시 검증할 수 있는 lineage가 중요하다
+        생성한 풀이를 다시 검증하려면 출처와 생성 과정을 남겨야 한다
       </h2>
 
       <DataLineageViz />
@@ -20,7 +20,7 @@ export default function DataPipeline() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Dataset 숫자는 generation 수와 unique problem 수를 구분한다</h3>
+        <h3>생성한 풀이 수와 서로 다른 문제 수를 구분한다</h3>
       </div>
 
       <DataFunnelViz />
@@ -33,7 +33,7 @@ export default function DataPipeline() {
           이를 “220k trace를 생성했다”로 줄여 말하면 sampling budget과 selection rate가 사라진다. Problem ID, candidate index, teacher checkpoint, sampling setting을 함께 남겨야 후보 수와 최종 행 수가 구분된다.
         </p>
 
-        <h3>Stricter filtering은 항상 더 좋은 학습 data를 뜻하지 않는다</h3>
+        <h3>검사 기준을 더 엄격하게 세우면 학습 자료의 품질도 높아질까?</h3>
         <p className="leading-8">
           정답 verifier와 길이·format filter를 강하게 걸면 noise는 줄어든다. 그 대신 어렵거나 표현이 다양한 problem까지 함께 사라질 수 있다.
         </p>
@@ -41,7 +41,7 @@ export default function DataPipeline() {
           작은 token budget에서는 깨끗한 subset이 더 빨리 배워지기도 한다. training이 길어지면 넓은 coverage가 다시 중요해지므로, 같은 update token budget에서 filter와 coverage를 ablation한다.
         </p>
 
-        <h3>Contamination은 prompt provenance와 n-gram을 함께 본다</h3>
+        <h3>평가 문항이 섞였는지 확인할 때는 질문의 출처와 n-그램을 함께 살핀다</h3>
         <p className="leading-8">
           지금의 Open-R1 저장소는 benchmark prompt와의 8-gram overlap으로 decontamination하는 script를 제공한다. 재현할 수 있는 기준선이지만 뜻은 같고 표현만 바꾼 paraphrase나 teacher가 외운 풀이까지 걸러내지는 못한다.
         </p>
@@ -49,7 +49,7 @@ export default function DataPipeline() {
           Exact나 n-gram으로 제거한 수는 source, contest, year split과 함께 보고한다. Semantic audit 결과와 benchmark가 공개된 뒤의 problem을 별도 holdout으로 두면 검증이 한층 단단해진다.
         </p>
 
-        <h3>Data release도 executable artifact처럼 versioning한다</h3>
+        <h3>공개한 데이터도 실행 파일처럼 버전을 관리한다</h3>
         <p className="leading-8">
           Dataset revision에는 source license, raw generation pointer, parser와 verifier commit, filter config, 제거 수의 내역, split manifest를 함께 담는다. 그래야 성능 차이가 model update에서 왔는지 data revision에서 왔는지 갈라지고, 다른 팀도 같은 기준으로 SFT와 RL prompt pool을 다시 만들 수 있다.
         </p>

@@ -21,7 +21,7 @@ import { FAST_WEIGHT_IO_SHORT, FAST_WEIGHT_NEED_SHORT, FAST_WEIGHT_NAMES_SHORT, 
 export default function Article(){
   const sidebar=useCodeSidebar();
   return <div className="space-y-16">
-    <LlmArchitectureLocator current="fast" question="고정 크기 기억에서 기존 값을 읽고, 목표와의 차이만 같은 주소에 어떻게 다시 쓸까?" fixture="두 주소와 2×2 기억 행렬로 간섭·delta update·4-token chunk 병렬화를 끝까지 계산한다." parentHref="/cs/ai/linear-attention-and-state-space-models#recurrent-state" parentLabel="고정 크기 recurrent state" />
+    <LlmArchitectureLocator current="fast" question="고정 크기 기억에서 기존 값을 읽고, 목표와의 차이만 같은 주소에 어떻게 다시 쓸까?" fixture="두 주소와 2×2 기억 행렬로 간섭과 델타 갱신을 계산한 뒤 토큰 4개를 묶어 병렬로 계산한다." parentHref="/cs/ai/linear-attention-and-state-space-models#recurrent-state" parentLabel="크기가 고정된 순환 상태" />
     <section id="overview" data-teach-level="S" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">1 · 작은 행렬 하나에 기억을 쓰면 서로 섞일 수 있다</h2>
       <FastWeightMemoryAndChunkwiseRecurrenceViz />
@@ -77,7 +77,7 @@ export default function Article(){
     </section>
     <section id="names" data-teach-level="3" className="scroll-mt-20">
       <span id="memory-gate" className="scroll-mt-20" />
-      <h2 className="mb-6 text-2xl font-bold">6 · Fast weight는 매 문맥에서 바뀌는 기억 행렬이다</h2>
+      <h2 className="mb-6 text-2xl font-bold">6 · 빠른 가중치(Fast weight)는 문맥마다 바뀌는 기억 행렬이다</h2>
       <ShortExplainer spec={FAST_WEIGHT_NAMES_SHORT} />
       <div className="overflow-x-auto"><table className="min-w-[640px] w-full text-left text-sm"><thead><tr><th>이미 본 역할</th><th>이름과 뜻</th><th>이 글의 값·조건</th></tr></thead><tbody><tr><td className="min-w-[180px] p-3">찾아갈 방향·그때 꺼낼 내용</td><td className="min-w-[180px] p-3">Key k · value v</td><td className="min-w-[180px] p-3">(1,0) · (2,0)</td></tr><tr><td className="min-w-[180px] p-3">읽을 때 묻는 방향</td><td className="min-w-[180px] p-3">Query q</td><td className="min-w-[180px] p-3">이번에는 q=k₁</td></tr><tr><td className="min-w-[180px] p-3">두 숫자 묶음의 모든 짝을 곱한 표</td><td className="min-w-[180px] p-3">Outer product, 외적 vkᵀ</td><td className="min-w-[180px] p-3">(0,3)(0.6,0.8)ᵀ</td></tr><tr><td className="min-w-[180px] p-3">문맥 중 계속 고치는 기억</td><td className="min-w-[180px] p-3">Fast weight memory M</td><td className="min-w-[180px] p-3">2×2 행렬</td></tr><tr><td className="min-w-[180px] p-3">주소와 갱신 계수를 만드는 고정 학습값</td><td className="min-w-[180px] p-3">Fast weight programmer의 느린 parameter</td><td className="min-w-[180px] p-3">추론 중 M과 구분</td></tr><tr><td className="min-w-[180px] p-3">현재 읽기와 목표의 차이를 쓰기</td><td className="min-w-[180px] p-3">Delta rule, 차이 갱신</td><td className="min-w-[180px] p-3">(5,0)−(2,1.8)</td></tr><tr><td className="min-w-[180px] p-3">이번 수정 강도·이전 기억 보존량</td><td className="min-w-[180px] p-3">Gate β · decay α</td><td className="min-w-[180px] p-3">기본 β=1, α=1</td></tr><tr><td className="min-w-[180px] p-3">여러 입력을 묶어 계산하는 묶음</td><td className="min-w-[180px] p-3">Chunk · chunkwise recurrence</td><td className="min-w-[180px] p-3">의존성은 묶음 안과 사이에 남음</td></tr></tbody></table></div><div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">M처럼 forward 중 갱신되는 상태를 fast weight memory라고 부른다. 학습이 끝난 고정 parameter와 구별하려는 이름이다. 느린 parameter가 key·value와 계수를 만들고 빠른 상태의 갱신을 지시하는 구도는 fast weight programmer라고 한다.</p>
@@ -97,7 +97,7 @@ export default function Article(){
       </div>
       <TriangularCorrectionViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">병렬화 계산에서는 같은 두 쌍을 초기 기억 M₀=0부터 순서대로 쓴다고 둔다. decay 없이 실제 correction을 u₁,u₂라고 합시다. u₁=β₁v₁이고 u₂=β₂v₂−β₂(k₂·k₁)u₁이다. β=1인 위 사례는 u₁=(2,0), u₂=(−1.2,3)이 된다. 따라서 u₂+0.6u₁=v₂라는 하삼각 연립식으로 한 chunk의 corrections를 구할 수 있다.</p>
+        <p className="leading-8">병렬화 계산에서는 같은 두 쌍을 초기 기억 M₀=0부터 순서대로 쓴다고 둔다. 감쇠가 없을 때 실제 보정량을 u₁,u₂로 둔다. u₁=β₁v₁이고 u₂=β₂v₂−β₂(k₂·k₁)u₁이다. β=1인 위 사례는 u₁=(2,0), u₂=(−1.2,3)이 된다. 따라서 u₂+0.6u₁=v₂라는 하삼각 연립식으로 한 chunk의 corrections를 구할 수 있다.</p>
         <p className="leading-8">대각선 아래만 채우고 나머지는 0인 행렬 L의 항을 Lᵢⱼ=βᵢ(kᵢ·kⱼ)로 놓으면 (I+L)U=diag(β)V다. 부호는 더하기다. 역행렬을 명시적으로 만들 필요는 없고, 앞서 구한 행부터 대입해 푸는 삼각 해법이나 같은 의존성을 행렬곱으로 묶는 변환으로 푼 뒤 chunk 사이에서 상태를 넘긴다. 초기 기억이 0이 아니면 그 읽기 항도 반영한다. gate가 있으면 누적 decay와 축 배치까지 포함해야 한다.</p>
         <p className="leading-8">4096 token을 64개씩 묶으면 chunk는 64개다 (가정). 각 chunk의 끝상태를 64번 계산하며, 다음 chunk로 넘기는 내부 경계는 63개다. chunk 내부 연산과 동기화도 남는다. 전체 길이는 n으로 둔다. 묶음 크기는 C=64이고 기억 폭은 d=128이다. 이때 단순 비용 항 nCd와 nd²의 비는 C/d=0.5다 (가정). 두 항의 규모를 비교한 것일 뿐, 실제 FLOPs가 정확히 50% 증가하거나 64배 빨라진다는 실측 결과가 아니다.</p>
       </div>
@@ -110,7 +110,7 @@ export default function Article(){
       <span id="paper-gated-deltanet" className="scroll-mt-20" />
       <span id="paper-deltanet-parallel" className="scroll-mt-20" />
       <span id="paper-blelloch" className="scroll-mt-20" />
-      <h2 className="mb-6 text-2xl font-bold">8 · 공식 kernel에서 기존 읽기를 빼고 새 목표를 쓴다</h2>
+      <h2 className="mb-6 text-2xl font-bold">8 · 공식 커널은 기존에 읽은 값을 빼고 새 목표를 쓴다</h2>
       <ShortExplainer spec={FAST_WEIGHT_SOURCE_SHORT} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">공식 GDN2 원문의 218–243행에서 b_h가 상태이고 b_b_tile은 key축 erase gate, b_w_tile은 value축 write gate다. 먼저 decay를 곱하고 기존 값을 읽은 뒤, 조절한 새 값에서 그 읽기를 뺀다. 마지막으로 외적을 상태에 더한다.</p>
@@ -132,7 +132,7 @@ export default function Article(){
     </section>
     <section id="limits" data-teach-level="7" className="scroll-mt-20">
       <span id="boundary" className="scroll-mt-20" />
-      <h2 className="mb-6 text-2xl font-bold">10 · 같은 key의 수정과 전체 기억 보존은 다른 조건이다</h2>
+      <h2 className="mb-6 text-2xl font-bold">10 · 같은 키의 값을 고치면서 다른 기억도 보존하려면?</h2>
       <ShortExplainer spec={FAST_WEIGHT_LIMITS_SHORT} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">M의 크기는 고정되어도 많은 key가 겹치면 회상 정보가 손실된다. β=1에서 정확한 대체라는 설명도 단위 key로 쓰고 같은 key로 다시 읽는 조건에서다. 다른 query, 낮은 정밀도, decay, 비단위 norm에서는 조건을 다시 계산해야 한다.</p>

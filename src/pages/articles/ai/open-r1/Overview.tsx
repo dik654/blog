@@ -6,7 +6,7 @@ export default function Overview() {
   return (
     <section id="overview" data-teach-level="big-picture" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Open-R1은 weight보다 공개된 학습 과정을 다시 짠다
+        Open-R1은 공개된 자료로 학습 과정을 어떻게 재현할까?
       </h2>
 
       <ReproductionScopeViz />
@@ -62,10 +62,10 @@ export default function Overview() {
         </p>
         <p className="leading-8">
           Preference alignment의 일반적인 feedback과 policy 경계는{" "}
-          <Link to="/cs/ai/rlhf">RLHF 정본 글</Link>에서 먼저 볼 수 있다. 여기서는 정답을 자동으로 확인할 수 있는 RLVR(Reinforcement Learning with Verifiable Rewards)와 Open-R1의 재현 계약에 집중한다.
+          <Link to="/cs/ai/rlhf">RLHF를 설명한 글</Link>에서 먼저 볼 수 있다. 여기서는 정답을 자동으로 확인할 수 있는 RLVR(Reinforcement Learning with Verifiable Rewards)와 Open-R1의 재현 계약에 집중한다.
         </p>
 
-        <h3>Distillation과 on-policy RL은 data가 생기는 시점부터 다르다</h3>
+        <h3>지식 증류와 온폴리시 강화 학습은 자료를 얻는 시점이 다르다</h3>
         <p className="leading-8">
           Distillation SFT에서는 teacher가 만든 trace dataset을 고정해 두고 student가 그 token sequence를 흉내 낸다. On-policy RL은 다르다. 지금의 student policy가 completion을 만들고, verifier의 reward가 바로 다음 update의 신호가 된다.
         </p>
@@ -73,7 +73,7 @@ export default function Overview() {
           Policy가 달라지면 rollout distribution도 함께 바뀌므로, 고정한 dataset을 학습할 때보다 sampler, trainer, verifier의 version을 맞추는 일이 더 중요하다.
         </p>
 
-        <h3>결과는 model 하나가 아니라 recipe ledger로 남긴다</h3>
+        <h3>학습한 모델과 함께 학습 조건을 기록한다</h3>
         <p className="leading-8">
           Base checkpoint와 dataset revision만 저장해서는 모자란다. Chat template, rollout engine, reward code, optimizer config, evaluation protocol을 같은 ledger에 함께 남긴다.
         </p>

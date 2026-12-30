@@ -60,7 +60,7 @@ export default function SuPowerStackViz() {
   return (
     <SceneShell
       eyebrow="서버 합에서 빠진 몫"
-      title="64-node SU 전력표에 서버 밖의 부하를 하나씩 쌓기"
+      title="64노드 SU 전력표에 서버 밖의 부하를 하나씩 더한다"
       description="막대 길이는 kVA이고 왼쪽부터 쌓인다. 같은 NVIDIA guide의 64-node SU(서버 64대 묶음) 표라서 이 글의 16대 사례와는 규모가 다르다. 비율을 16대에 그대로 옮기지 않고 어떤 행이 빠지는지만 본다."
       ariaLabel="64노드 SU에서 B300 rack, 네트워크 관리 스토리지 rack, CDU, RDHx 전력을 평균과 피크로 쌓은 막대"
       scenes={SCENES}

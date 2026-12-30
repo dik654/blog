@@ -5,7 +5,7 @@ export default function Mtp() {
   return (
     <section id="mtp" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        MTP: forward를 없애지 않고 여러 token에 나눠 쓴다
+        MTP는 한 번의 순전파로 여러 토큰을 검증해 비용을 나눈다
       </h2>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <div className="not-prose my-6">
@@ -90,7 +90,7 @@ export default function Mtp() {
         />
 
         <h3 className="mt-6 mb-3 text-xl font-semibold">
-          수치 오차가 throughput을 뒤집는다
+          수치 오차 때문에 처리량이 오히려 줄어들 수 있다
         </h3>
         <p className="leading-7">
           activation quantization 경로를 바꾸면 수치 오차가 달라지고, 그 탓에 acceptance length가 줄 수 있다. kernel이 빨라져도 iteration당 확정 token이 더 크게 줄면 end-to-end tok/s는 도리어 낮아진다. 그래서 quantization 오차는

@@ -30,7 +30,7 @@ export default function LLMServingCapacityArticle() {
       </section>
       <section id="log-judge" className="mb-16 scroll-mt-20 space-y-5">
         <h2 className="text-3xl font-bold tracking-tight">
-          startup log의 KV cache 두 줄로 몇 명을 받을 수 있는지 어떻게 판단할까?
+          시작 로그에 나온 KV 캐시 두 줄로 동시 요청 수를 어떻게 가늠할까?
         </h2>
         <ShortExplainer spec={LOG_JUDGE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

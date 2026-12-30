@@ -8,7 +8,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  */
 const ZOOM = { path: ["모델 경량화", "4비트 블록", "4비트 아래"], origin: { x: 222, y: 138 } } as const;
 type Box = readonly [label: string, role: string];
-const FIRST: readonly Box[] = [["270억 개", "8GB 카드"], ["배율 포함", "7.17GB"], ["거친 격자", "오차 228배"], ["재학습", "40% 이동"], ["삼진 학습", "곱셈 없음"], ["읽는 시간", "약 36ms"], ["작은 모델", "4비트도 손실"], ["믿을 범위", "조건 확인"]];
+const FIRST: readonly Box[] = [["270억 개", "8GB 카드"], ["배율 포함", "7.17GB"], ["거친 격자", "삼진 228.5배"], ["재학습", "40% 이동"], ["삼진 학습", "내적의 덧뺄셈"], ["읽는 시간", "약 36ms"], ["작은 모델", "4비트도 손실"], ["믿을 범위", "조건 확인"]];
 const SLOTS = [[0, 0], [0, 1], [0, 2], [0, 3], [1, 3], [1, 2], [1, 1], [1, 0]] as const;
 
 /** 판의 앞 count칸을 잇는다. 마지막 칸이 이번 장면의 새 요소다. */
@@ -30,8 +30,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "8GB 카드에는 4.5비트로도 안 들어간다",
       subtitle: "1절 · 270억 개",
       diagram: scene(FIRST, 1),
-      takeaway: "**270억 개**를 2비트 안팎으로",
-      narration: "270억 개를 4.5비트로 담으면 15.2GB라 8GB 카드에 올리려면 2비트 안팎이 필요하다.",
+      takeaway: "가중치 **270억 개**를 8GB에 담으려면 값 하나를 2비트 안팎으로 줄여야 한다",
+      narration: "가중치 270억 개를 값 하나당 4.5비트로 저장하면 약 15.2GB가 든다. 다음 칸의 7.17GB는 2비트로 줄인 뒤 배율까지 포함한 크기다.",
       mentions: ["270억 개"],
     },
     {
@@ -40,16 +40,16 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · 7.17GB",
       diagram: scene(FIRST, 2),
       takeaway: "**배율 포함** 7.17GB가 들어간다",
-      narration: "배율 포함 크기는 7.17GB라 8GB에서 0.8GB만 남는다.",
+      narration: "값 128개가 16비트 배율 하나를 나눠 쓰면 값마다 16÷128=0.125비트가 더 든다. 2비트에 이를 더하면 2.125비트다. 배율 포함 크기는 약 7.17GB이므로 8GB 중 약 0.8GB가 남는다.",
       mentions: ["배율 포함"],
     },
     {
       label: "격자",
-      title: "눈금이 거칠수록 오차가 수십 배씩 는다",
+      title: "같은 네 값을 더 거친 눈금으로 옮기면 오차가 얼마나 커질까?",
       subtitle: "3절 · 네 값",
       diagram: scene(FIRST, 3),
       takeaway: "**거친 격자**는 반올림만으로 부족하다",
-      narration: "거친 격자에 네 값을 옮기면 오차 제곱합이 2비트는 49배, 삼진은 228배다.",
+      narration: "같은 네 값을 4비트로 옮겼을 때 오차 제곱합은 0.00015다. 더 거친 격자에 옮기면 2비트에서는 0.0074로 약 49배, 삼진에서는 0.034275로 228.5배가 된다.",
       mentions: ["거친 격자"],
     },
     {
@@ -63,11 +63,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "삼진",
-      title: "처음부터 삼진으로 배우면 곱셈이 사라진다",
+      title: "가중치가 −1, 0, 1이면 내적을 어떻게 계산할까?",
       subtitle: "5절 · 모델 카드",
       diagram: scene(FIRST, 5),
-      takeaway: "**삼진 학습**은 더하기와 빼기다",
-      narration: "삼진 학습 모델은 내적에서 더하기와 빼기만 남는다.",
+      takeaway: "**삼진 학습**을 거친 모델의 내적은 입력을 더하거나 빼거나 건너뛴다",
+      narration: "삼진 학습으로 얻은 가중치가 1이면 입력을 더하고 −1이면 빼고 0이면 건너뛴다. 실제로 빨라지는지는 이 계산을 지원하는 하드웨어와 커널에 달려 있다.",
       mentions: ["삼진 학습"],
     },
     {

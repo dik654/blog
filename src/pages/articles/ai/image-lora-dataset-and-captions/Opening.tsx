@@ -25,7 +25,7 @@ export default function Opening() {
             모델은 사진에서 컵만 골라 배우지 못하고 찍힌 것을 가리지 않고 한꺼번에 배운다. 그래서 컵과 책상이 늘 함께 나오면 둘이 한 덩어리로 묶이고, 컵을 부르는 순간 책상까지 따라온다. 막는 길은 두 갈래인데, 하나는 사진을 고를 때 배경을 다양하게 맞추는 것이고, 다른 하나는 사진마다 붙이는 설명 글인 캡션에 책상을 적어 두는 것이다.
           </p>
           <p className="leading-7">
-            어댑터를 어느 층에 붙이는지, 메모리가 얼마나 드는지는 <Link to="/cs/ai/image-video-lora-architecture">이미지·영상 LoRA의 구조</Link>와 <Link to="/cs/ai/multi-component-finetuning-vram">학습 때 올라가는 부품</Link> 글에서 다뤘고, LoRA 자체의 수식은 <Link to="/cs/ai/lora-finetuning">LoRA 글</Link>이 정본이다. 여기서는 사진을 몇 장 모아 어떻게 고르고, 캡션에 무엇을 적으며, 학습 결과를 어떤 그림으로 확인하는지를 같은 컵 사례의 숫자로 따라간다.
+            어댑터를 어느 층에 붙이는지, 메모리가 얼마나 드는지는 <Link to="/cs/ai/image-video-lora-architecture">이미지·영상 LoRA의 구조</Link>와 <Link to="/cs/ai/multi-component-finetuning-vram">학습 때 올라가는 부품</Link> 글에서 다뤘고, LoRA 자체의 수식은 <Link to="/cs/ai/lora-finetuning">LoRA 글</Link>에서 살펴볼 수 있다. 여기서는 사진을 몇 장 모아 어떻게 고르고, 캡션에 무엇을 적으며, 학습 결과를 어떤 그림으로 확인하는지를 같은 컵 사례의 숫자로 따라간다.
           </p>
         </div>
         <div className={PROSE}>

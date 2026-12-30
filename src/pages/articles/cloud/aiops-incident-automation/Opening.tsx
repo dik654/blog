@@ -85,7 +85,7 @@ export default function Opening() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 말할지 말지"
+          title="신뢰도가 낮은 요약을 보류하면 틀린 안내가 몇 건 줄어들까?"
           question="하루 알림 20건에 AI 요약을 모두 붙일 때와 신뢰도 임계를 걸 때, 틀린 요약과 사람 몫은 몇 건일까?"
           scope="하루 에러 알림 20건만 센다. 적중률 80%와 임계 뒤 12건 발언, 11건 적중은 계산을 위한 가정이다."
           steps={[

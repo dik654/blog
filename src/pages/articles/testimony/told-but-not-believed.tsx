@@ -75,7 +75,7 @@ export default function ToldButNotBelievedArticle() {
 
       <section id="three-accounts" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 1. 같은 일을 두고 책에 함께 실린 세 설명
+          1. 아르고스의 불참을 두고 한 책에 실린 세 설명
         </h2>
 
         <ShortExplainer spec={ARGOS_THREE_SHORT} />
@@ -160,7 +160,7 @@ export default function ToldButNotBelievedArticle() {
 
       <section id="tags" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 2. 셋을 가르는 꼬리표
+          2. 셋을 가르는 꼬리표
         </h2>
 
         <ShortExplainer spec={ARGOS_TAGS_SHORT} />
@@ -197,7 +197,7 @@ export default function ToldButNotBelievedArticle() {
 
       <section id="two-duties" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 3. 전할 의무와 믿을 의무는 따로
+          3. 전할 의무와 믿을 의무는 따로
         </h2>
 
         <ReportVsBelieveViz />
@@ -256,7 +256,7 @@ export default function ToldButNotBelievedArticle() {
 
       <section id="scope" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 4. 책 전체에 걸린다고 못 박은 규칙
+          4. 헤로도토스가 책 전체에 적용한 원칙
         </h2>
 
         <ShortExplainer spec={ARGOS_SCOPE_SHORT} />
@@ -333,17 +333,17 @@ export default function ToldButNotBelievedArticle() {
 
           <p className="leading-7">
             1. 아르고스가 지휘권을 요구한 같은 행동을 두 설명은 어떻게 다르게 읽을까?{" "}
-            <strong>(답: 부품 1절)</strong>
+            <strong>(답: 1절)</strong>
           </p>
 
           <p className="leading-7">
             2. 세 설명이 한 저자의 모순된 서술로 읽히지 않는 까닭은 무엇일까?{" "}
-            <strong>(답: 부품 2절)</strong>
+            <strong>(답: 2절)</strong>
           </p>
 
           <p className="leading-7">
             3. 이 책의 한 문장을 인용하려면 먼저 무엇을 확인해야 할까?{" "}
-            <strong>(답: 부품 4절)</strong>
+            <strong>(답: 4절)</strong>
           </p>
         </div>
 

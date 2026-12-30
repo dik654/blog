@@ -21,8 +21,7 @@ export default function CnnFoundationArticle() {
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          CNN은 image를 긴 숫자 줄이 아니라 channel과 위치가 있는 측정 grid로
-          읽는다
+          CNN은 이미지를 채널과 위치가 있는 격자로 읽는다
         </h2>
         <CnnOperatorViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -65,14 +64,14 @@ export default function CnnFoundationArticle() {
         <VisionFoundationLocator
           current="cnn"
           question="작은 숫자 창 하나가 어떻게 이미지 전체의 특징 지도가 될까?"
-          fixture="3×3 입력에서 2×2 patch [[1,2],[3,4]]와 kernel [[1,0],[0,−1]]의 첫 출력값 −3을 끝까지 추적한다."
+          fixture="3×3 입력에서 2×2 패치 [[1,2],[3,4]]와 커널 [[1,0],[0,−1]]로 첫 출력값 −3을 구한다."
           parentHref="/cs/ai/neural-network"
           parentLabel="신경망의 입력·가중치·출력"
         />
       </section>
       <section id="local-operator" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Window와 kernel의 같은 좌표를 곱해 output 한 칸을 만든다
+          입력과 커널에서 같은 위치의 값을 곱해 더하면 출력 한 칸이 된다
         </h2>
         <LocalProductViz />
         <ExplainedFormula
@@ -139,8 +138,7 @@ export default function CnnFoundationArticle() {
       </section>
       <section id="shared-kernel" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          같은 kernel을 여러 위치에서 재사용하므로 parameter 수가 resolution과
-          무관하다
+          여러 위치에서 같은 커널을 쓰므로 해상도가 달라도 매개변수 수는 같다
         </h2>
         <ShortExplainer spec={SHARED_KERNEL_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -152,8 +150,7 @@ export default function CnnFoundationArticle() {
       </section>
       <section id="output-geometry" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Output 크기는 kernel span을 놓고 stride 간격으로 셀 수 있는 시작점의
-          수이다
+          커널을 일정 간격으로 옮겨 놓을 수 있는 위치를 세면 출력 크기가 된다
         </h2>
         <OutputGeometryViz />
         <ExplainedFormula

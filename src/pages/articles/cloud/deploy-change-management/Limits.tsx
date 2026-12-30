@@ -11,7 +11,7 @@ export default function Limits() {
   return (
     <>
       <section id="limits" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">9. 되돌릴 수 없는 계층과 이 글 숫자의 경계</h2>
+        <h2 className="mb-6 text-2xl font-bold">9. 되돌리기 어려운 변경과 사례 수치의 한계</h2>
         <div className="mb-6">
           <ShortExplainer spec={DCM_LIMITS_SHORT} />
         </div>

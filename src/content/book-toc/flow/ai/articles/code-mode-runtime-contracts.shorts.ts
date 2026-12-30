@@ -41,7 +41,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "program",
       title: "loop는 돌려도 바깥은 그대로다",
-      subtitle: "1절 · 비결정성은 남는다",
+      subtitle: "00절 · 비결정성은 남는다",
       diagram: upto(3),
       takeaway: "**program**의 loop는 되풀이돼도 API 응답은 다를 수 있다",
       narration: "요청 하나가 많은 도구 칸에서 갈라진다. 모델이 쓴 program을 runtime이 loop로 실행해도 issue API의 응답과 시간은 매번 다를 수 있다.",
@@ -50,7 +50,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "권한",
       title: "타입 검사가 권한을 주지 않는다",
-      subtitle: "2절 · 연결한 것만 부른다",
+      subtitle: "01절 · 연결한 것만 부른다",
       diagram: upto(4),
       takeaway: "**허용 도구**만 program에 연결한다",
       narration: "허용 도구는 repo의 read와 write뿐이고 shell과 임의 network는 연결하지 않는다. 컴파일이 됐다고 이 범위가 정해지지는 않는다.",
@@ -59,7 +59,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "결과",
       title: "내보낼 때 다시 거른다",
-      subtitle: "3절 · 행과 byte를 함께",
+      subtitle: "02절 · 행과 byte를 함께",
       diagram: upto(5),
       takeaway: "**결과 제한**은 행 수와 byte를 함께 건다",
       narration: "결과 제한은 50행·32KiB처럼 두 한도를 함께 둔다. 행 수만 보면 한 행에 큰 값을 실어 보낼 수 있다.",
@@ -68,7 +68,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "재시도",
       title: "#103이 끊기면 다 다시 돌리지 않는다",
-      subtitle: "4절 · receipt부터 확인",
+      subtitle: "03절 · receipt부터 확인",
       diagram: upto(6),
       takeaway: "**재시도 집합**에는 #104·#105만 남는다",
       narration: "#101과 #102는 성공했고 #103은 결과를 모른다. 재시도 집합에는 시작하지 않은 #104·#105만 남고, #103은 receipt를 먼저 조회한다.",
@@ -78,7 +78,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "한도",
       title: "시간을 끊고 error로 고치게 한다",
-      subtitle: "5절 · 예산 안에서",
+      subtitle: "04절 · 예산 안에서",
       diagram: upto(7),
       takeaway: "**실행 한도**는 시간과 재시도 횟수를 묶는다",
       narration: "실행 한도는 부를 수 있는 API와 timeout 5초 같은 시간을 정한다. error를 모델에 돌려줘 program을 고치되 재시도 횟수는 예산으로 막는다.",

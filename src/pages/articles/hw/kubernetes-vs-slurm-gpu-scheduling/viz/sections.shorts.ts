@@ -102,7 +102,7 @@ export const SCHED_PICTURE_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "학습",
-      title: "학습은 여러 노드의 process를 한 시점에 띄운다",
+      title: "여러 노드에서 학습 프로세스를 동시에 실행한다",
       subtitle: "끝이 있는 작업",
       diagram: { nodes: [train("accent"), together], edges: [{ from: "train", to: "same" }], pulses: [{ from: "train", to: "same", kind: "request" }], highlight: ["train", "same"] },
       takeaway: "**대규모 학습**은 **여러 노드**가 함께 떠야 한다",
@@ -141,7 +141,7 @@ export const SCHED_NEED_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "일부",
-      title: "일부만 실행되면 먼저 뜬 process도 기다린다",
+      title: "일부만 시작하면 먼저 실행한 프로세스도 기다린다",
       subtitle: "같은 communicator",
       diagram: { nodes: [first("상대를 기다림", "warn"), late("아직 대기", "muted")], edges: [{ from: "first", to: "late", dir: "none", dashed: true }], highlight: ["first"] },
       takeaway: "**뜬 rank**는 **남은 rank**가 올 때까지 멈춘다",
@@ -150,7 +150,7 @@ export const SCHED_NEED_SHORT: ShortExplainerSpec = {
     },
     {
       label: "gang",
-      title: "함께 시작해야 한다는 요구가 gang scheduling이다",
+      title: "여러 작업을 함께 시작하도록 배정하는 방식을 갱 스케줄링이라고 한다",
       subtitle: "모두 준비되면 시작",
       diagram: { nodes: [first("함께 시작", "accent"), late("함께 시작", "accent"), box("gang", "gang 조건", "모두 준비될 때", 1, 0, "accent")], edges: [{ from: "gang", to: "first" }], pulses: [{ from: "gang", to: "first", kind: "request" }], highlight: ["gang"] },
       takeaway: "**gang 조건**은 **함께 시작**을 요구한다",
@@ -159,7 +159,7 @@ export const SCHED_NEED_SHORT: ShortExplainerSpec = {
     },
     {
       label: "배치",
-      title: "노드 수가 맞아도 fabric과 rail이 어긋날 수 있다",
+      title: "노드 수가 맞아도 통신망과 레일 배치가 어긋날 수 있다",
       subtitle: "topology까지 본다",
       diagram: { nodes: [first("함께 시작"), late("함께 시작"), box("gang", "gang 조건", "모두 준비될 때", 1, 0), box("fab", "같은 fabric", "GPU·NIC rail", 1, 1, "accent"), box("label", "틀린 label", "성능이 안 남", 1, 2, "warn")], edges: [{ from: "gang", to: "fab" }, { from: "fab", to: "label", dir: "none", dashed: true }], highlight: ["fab", "label"] },
       takeaway: "**같은 fabric**을 모르면 할당돼도 **성능이 안 남**",
@@ -182,7 +182,7 @@ export const SCHED_NAMES_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "Slurm",
-      title: "Slurm은 allocation을 주고 그 안에서 step을 돌린다",
+      title: "Slurm은 자원을 할당하고 그 안에서 작업 단계를 실행한다",
       subtitle: "sbatch와 srun",
       diagram: { nodes: [slurm("accent"), step("accent")], edges: [{ from: "slurm", to: "step" }], pulses: [{ from: "slurm", to: "step", kind: "request" }], highlight: ["slurm", "step"] },
       takeaway: "**allocation** 안에서 **job step**이 실행된다",
@@ -191,7 +191,7 @@ export const SCHED_NAMES_SHORT: ShortExplainerSpec = {
     },
     {
       label: "경계",
-      title: "partition은 노드를 정책별로 묶은 대기열이다",
+      title: "파티션은 노드를 정책별로 묶은 대기열이다",
       subtitle: "대기열 경계",
       diagram: { nodes: [slurm(), step(), part], edges: [{ from: "slurm", to: "step" }, { from: "step", to: "part", dir: "none", dashed: true }], highlight: ["part"] },
       takeaway: "**partition**은 **정책별 대기열**을 가른다",
@@ -200,7 +200,7 @@ export const SCHED_NAMES_SHORT: ShortExplainerSpec = {
     },
     {
       label: "Pod",
-      title: "Kubernetes는 Pod를 묶음으로, Job을 완료까지로 본다",
+      title: "Kubernetes에서 Pod는 실행 단위이고 Job은 완료까지 관리한다",
       subtitle: "서비스는 Deployment",
       diagram: { nodes: [slurm(), step(), part, kube("accent"), box("dep", "Deployment", "계속 서비스", 0, 1, "accent")], edges: [{ from: "k8s", to: "dep" }, { from: "slurm", to: "step" }], highlight: ["k8s", "dep"] },
       takeaway: "**Pod·Job**과 **Deployment**는 쓰임이 다르다",
@@ -231,7 +231,7 @@ export const SCHED_CHOICE_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "형태",
-      title: "끝나는 batch인지 계속 받는 service인지 묻는다",
+      title: "끝나는 배치 작업인지 계속 요청을 받는 서비스인지 확인한다",
       subtitle: "첫째 질문",
       diagram: { nodes: [q1("accent"), box("kind", "작업 형태", "끝남 또는 지속", 0, 1)], edges: [{ from: "q1", to: "kind" }], pulses: [{ from: "q1", to: "kind", kind: "request" }], highlight: ["q1"] },
       takeaway: "**첫째 질문**은 **작업 형태**를 가른다",
@@ -240,7 +240,7 @@ export const SCHED_CHOICE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "묶음",
-      title: "공동 시작과 MPI·NCCL, queue fairness를 확인한다",
+      title: "동시 시작과 MPI·NCCL, 대기열의 공정성을 확인한다",
       subtitle: "이어서 서비스 API",
       diagram: { nodes: [q1(), box("kind", "작업 형태", "끝남 또는 지속", 1, 0), q2("accent"), q3("accent")], edges: [{ from: "q1", to: "q2" }, { from: "q2", to: "q3" }], highlight: ["q2", "q3"] },
       takeaway: "**둘째 질문**은 묶음, **셋째 질문**은 서비스를 본다",
@@ -281,7 +281,7 @@ export const SCHED_SLURM_SHORT: ShortExplainerSpec = {
     },
     {
       label: "16노드",
-      title: "A·B에 8노드씩 주고 C·D는 pending에 둔다",
+      title: "A·B에 8노드씩 주고 C·D는 대기시킨다",
       subtitle: "이 사례의 기본 동작",
       diagram: { nodes: [core, give(), exec(), race(), box("ab", "A·B", "8노드씩", 0, 1, "accent"), box("cd", "C·D", "pending", 0, 2, "muted")], edges: [{ from: "core", to: "ab" }, { from: "ab", to: "cd", dir: "none", dashed: true }], pulses: [{ from: "core", to: "ab", kind: "payload" }], highlight: ["ab", "cd"] },
       takeaway: "**A·B**는 받고 **C·D**는 **pending**이다",

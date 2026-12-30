@@ -27,7 +27,7 @@ export default function Foundations() {
       </section>
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. token과 대화 번호가 들어가고 다음 token 점수가 나온다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 토큰과 대화 번호를 넣으면 다음 토큰의 점수가 나온다</h2>
         <ShortExplainer spec={LC_BLACKBOX} />
         <div className={prose}>
           <p>
@@ -117,7 +117,7 @@ export default function Foundations() {
       </section>
 
       <section id="request-trace" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. B의 decode 한 step을 cell 찾기부터 mask까지</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. B의 토큰 하나를 생성할 때 빈칸을 찾고 마스크를 씌우는 과정</h2>
         <ShortExplainer spec={LC_TRACE} />
         <div className={prose}>
           <p>

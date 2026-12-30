@@ -9,7 +9,7 @@ export default function Forward() {
   return (
     <section id="forward" data-teach-level="5" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        5. XOR 네 상태를 행렬 하나로 묶어 같은 길로 통과시키기
+        5. XOR의 네 상태를 행렬 하나에 담아 한꺼번에 계산한다
       </h2>
 
       <ShortExplainer spec={FORWARD_HEAD_SHORT} />

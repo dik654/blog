@@ -22,7 +22,10 @@ function focus(active: number, roles: Partial<Record<number, string>> = {}) {
     role: roles[i] ?? slot.role,
     tone: i === active ? "accent" : i < active ? "base" : "muted",
   }));
-  const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 분류 결과를 회귀에 넣지 않는다. 행에서 회귀로 바로 그은 선은 분류 칸을 지난다.
+  const edges = active === 3
+    ? []
+    : SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
   const last = edges[edges.length - 1];
   return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[active].id] };
 }
@@ -63,9 +66,9 @@ export const METRICS_FLOW_SHORT: ShortExplainerSpec = {
       label: "4.3",
       title: "큰 오차 하나를 어떻게 셀지가 답을 바꾼다",
       subtitle: "4.3 · 배송 지연 네 건",
-      diagram: focus(3, { 0: "숫자를 예측", 3: "0분 대 25분" }),
+      diagram: focus(3, { 0: "배송 지연 시간", 3: "0분 대 25분" }),
       takeaway: "**회귀 채점**은 비용에 따라 좋은 예측이 달라진다",
-      narration: "지연이 [0,0,0,100]분일 때 MAE는 0분 예측을, RMSE는 25분 예측을 더 낫게 본다. 회귀 채점은 이 선택을 비용에서 정한다.",
+      narration: "배송 네 건의 지연 시간이 [0,0,0,100]분일 때 MAE는 0분 예측을, RMSE는 25분 예측을 더 낫게 본다. 회귀 채점은 이 선택을 비용에서 정한다.",
       mentions: ["회귀 채점"],
     },
   ] satisfies ShortScene[]).map(withBranches("metrics")),

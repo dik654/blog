@@ -15,7 +15,9 @@ const steps: ShortNode[] = [
 // 장의 순서는 읽는 순서다. 화살표는 그 장에서 열어 볼 계산을 가리킨다.
 function focus(index: number, role: string) {
   const nodes = steps.map((step, i): ShortNode => i === index ? { ...step, role, tone: "accent" } : { ...step, tone: i === 0 ? "base" : "muted" });
-  const edge = index ? { from: steps[index - 1].id, to: steps[index].id } : null;
+  // 입력을 행렬로 모을 때는 두 문제에서 다시 시작한다. 분류의 확률은 회귀 기울기에서 나오지 않는다.
+  const from = index === 2 ? "x" : steps[index - 1]?.id;
+  const edge = index && index !== 4 ? { from, to: steps[index].id } : null;
   return {
     nodes, edges: edge ? [edge] : [], pulses: edge ? [{ ...edge, kind: "request" as const }] : [],
     zoom: { path: ["1권 이론", "왜 되나"], origin: { x: 222, y: 99 } },
@@ -48,15 +50,15 @@ export const THEORY_WHY_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "4장 · 같은 계산을 여러 입력에 적용하기",
       diagram: focus(2, "입력 2행 1열"),
       takeaway: "**벡터와 행렬**로 쓰면 두 행에 같은 수를 곱할 수 있다",
-      narration: "벡터와 행렬로 두 문제를 묶는다. 입력 2행 1열에 1과 2를 차례로 넣으면, 한 번의 계산에서 두 예측을 얻는다.",
+      narration: "두 문제를 묶어 입력 2행 1열에 1과 2를 담는다. 벡터와 행렬을 쓰면 두 입력에 같은 수를 곱해 두 예측을 한꺼번에 얻을 수 있다.",
       mentions: ["벡터와 행렬", "두 문제", "입력 2행 1열"],
     },
     {
       label: "5장", title: "곱하는 수를 키울 때 손실이 줄어드는지 본다",
       subtitle: "5장 · 변화의 방향과 크기 읽기",
-      diagram: focus(3, "현재 값 −2.5"),
+      diagram: focus(3, "평균 −2.5"),
       takeaway: "이 지점의 **기울기**는 음수라서 조금 키우면 손실이 줄어든다",
-      narration: "두 문제의 손실을 평균해 구한 기울기는 마이너스 2.5다. 현재 위치에서는 곱하는 수를 조금 키우는 방향이 유리하다.",
+      narration: "두 문제에서 오차를 각각 제곱해 절반을 취하면 손실은 0.5와 2다. 곱하는 수에 대한 기울기는 각각 −1과 −4로, 평균은 −2.5다. 지금은 곱하는 수를 조금 키우는 편이 손실을 줄인다.",
       mentions: ["두 문제", "기울기"],
     },
     {
@@ -64,7 +66,7 @@ export const THEORY_WHY_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "6장 · 정답의 확률이 낮을 때 손실이 커지는 이유",
       diagram: focus(4, "정답 확률 → 손실"),
       takeaway: "**확률과 로그**는 분류기의 답을 손실로 바꾸는 데 쓰인다",
-      narration: "이번에는 분류 문제로 바꿔 보자. 확률과 로그를 쓰면 모델이 정답에 작은 확률을 줄수록 더 큰 벌점을 줄 수 있다.",
+      narration: "이번에는 분류 문제를 보자. 모델이 정답에 낮은 확률을 줄수록 벌점이 커지도록 손실을 정할 수 있다. 그 원리를 이해하려고 확률과 로그를 먼저 익힌다.",
       mentions: ["확률과 로그"],
     },
     {
@@ -80,7 +82,7 @@ export const THEORY_WHY_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "8장 · 기울기와 학습률로 한 걸음 정하기",
       diagram: focus(6, "1 → 1.25"),
       takeaway: "**최적화** 규칙이 실제로 움직일 거리를 정한다",
-      narration: "두 문제로 돌아간다. 기울기 −2.5에 학습률 0.1을 곱해 현재 수 1에서 빼면 1.25다. 이 최적화 규칙으로 고친 수를 다음 예측에 쓴다.",
+      narration: "처음의 두 문제로 돌아가 최적화 규칙을 적용한다. 기울기 −2.5에 학습률 0.1을 곱해 현재 수 1에서 빼면 1.25다. 8장에서는 시작값을 3으로 둔 별도 예로 갱신 방법을 비교한다.",
       mentions: ["두 문제", "기울기", "최적화"],
     },
   ],

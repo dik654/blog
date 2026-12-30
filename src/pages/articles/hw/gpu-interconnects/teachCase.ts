@@ -4,18 +4,18 @@ import type { HardwareTeachCase } from "../HardwareTeachOpening";
 export const interconnectCase: HardwareTeachCase = {
   incidentTitle: "GPU 여덟 개 중 한 쌍만 다섯 배 느렸다",
   incident: [
-    "(가정) 8-GPU 노드에서 대부분의 peer copy는 정상인데 GPU 4와 5 사이만 지연이 다섯 배였다. 두 장치가 직접 연결됐다고 믿었지만, 실제 data는 host의 더 먼 경계를 돌아가고 있었다.",
-    "장치 이름에 빠른 link가 적혀 있다고 해서 특정 pair가 그 길을 쓴다는 뜻은 아니다. 그러니 buffer 하나가 출발 장치에서 peer GPU나 network adapter에 닿기까지 지나가는 실제 topology를 들여다봐야 한다.",
+    "GPU 8장이 있는 노드에서 장치 간 복사는 대부분 정상이었지만 GPU 4와 5 사이만 지연이 다섯 배였다(가정). 두 장치가 직접 연결됐다고 생각했는데 실제로는 데이터가 호스트 쪽으로 멀리 돌아갔다.",
+    "장치가 빠른 링크를 지원해도 특정 GPU 쌍이 그 길을 쓴다고 단정할 수 없다. 버퍼 하나가 출발 장치에서 상대 GPU나 네트워크 어댑터에 도착하기까지 어떤 장치를 거치는지 확인한다.",
   ],
-  pathTitle: "Buffer 하나가 장치 안, 보드 안, host 밖의 경계를 지난다",
+  pathTitle: "버퍼 하나를 옮길 때 장치 안과 보드 안, 호스트 밖을 구분한다",
   path: [
-    "같은 가속기 묶음 안에서 옮길 때와 host 확장 통로를 지날 때는 길이 다르다. 상대가 다른 node에 있으면 network adapter와 fabric 경로까지 더해진다.",
-    "Scheduler의 rank 배치가 이 물리 경로와 어긋나면 가장 먼 pair 때문에 collective 전체가 기다리게 된다. 그래서 연결 가능성, 실제로 고른 경로, 측정한 bandwidth는 따로 확인한다.",
+    "같은 가속기 묶음 안에서 옮길 때와 호스트의 확장 통로를 지날 때는 경로가 다르다. 상대가 다른 노드에 있으면 네트워크 어댑터와 통신망까지 거친다.",
+    "스케줄러가 물리 경로와 맞지 않게 랭크를 배치하면 가장 먼 장치 쌍 때문에 집단 통신 전체가 기다릴 수 있다. 연결 가능 여부와 실제 선택한 경로, 측정한 대역폭을 따로 확인한다.",
   ],
-  numberTitle: "일곱 쌍이 20µs여도 한 쌍이 100µs면 barrier는 그 쌍을 기다린다",
+  numberTitle: "일곱 쌍이 20µs에 끝나도 한 쌍이 100µs 걸리면 동기화 지점에서 기다린다",
   numbers: [
     "(가정) 동시에 끝나야 하는 여덟 전송(GPU 한 쌍마다 전송 하나) 가운데 일곱 개가 20µs, 하나가 100µs라면, 해당 단계는 약 100µs보다 빨리 끝날 수 없다.",
-    "평균 pair latency 30µs에는 이 병목이 가려진다. 뒤의 본문에서는 경로에 PCIe, NVLink·NVSwitch, NUMA와 GPU–NIC locality라는 이름을 붙인다.",
+    "장치 쌍의 평균 지연 30µs만 보면 이 병목을 놓친다. 이어서 PCIe, NVLink·NVSwitch, NUMA와 GPU–NIC 사이의 물리적 거리(locality)를 살펴본다.",
   ],
   steps: [
     { role: "출발 장치에서 buffer를 읽는다", result: "Peer 접근이 되는지와 장치 안 연결을 확인한다." },

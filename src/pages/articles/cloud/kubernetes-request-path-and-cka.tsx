@@ -41,7 +41,7 @@ export default function KubernetesRequestPathAndCkaArticle() {
         <CkaResourceMap />
         <CkaInteractiveLab />
         <section id="practice-decision" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. 실험 기록: 첫 실패 경계를 찾는 순서를 기본 진단법으로</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 첫 실패 지점을 찾는 절차를 기본 진단법으로 정한 이유</h2>
           <ShortExplainer spec={KRP_DECISION_SHORT} />
           <div className="not-prose grid gap-3 md:grid-cols-2">
             {[

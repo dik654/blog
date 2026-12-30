@@ -8,7 +8,7 @@ export default function Impact() {
   return (
     <section id="impact" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        잔차 연결은 널리 쓰이지만 이유는 하나가 아니다
+        잔차 연결을 널리 쓰는 여러 이유
       </h2>
 
       <ShortExplainer spec={IMPACT_HEAD_SHORT} />
@@ -49,7 +49,7 @@ export default function Impact() {
       <ResidualPathsViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>“얕은 network의 ensemble”은 유용한 후속 관점이지 정의가 아니다</h3>
+        <h3>잔차 네트워크를 얕은 네트워크의 앙상블로 해석하는 관점</h3>
         <p className="leading-8">
           Shortcut을 고르는 여러 computational path로 network를 전개하면 짧은 path가 gradient에 기여한다는 분석이 나온다. Residual 구조의
           직관을 넓히는 결과이지만, 이 전개는 shortcut이 identity일 때 성립하는 관점이다.
@@ -71,7 +71,7 @@ export default function Impact() {
         </div>
 
         <h3>
-          Backbone을 고를 때는 stage feature와 deployment 비용을 함께 본다
+          기반 모델을 고를 때는 단계별 특징과 배포 비용을 함께 본다
         </h3>
         <p className="leading-8">
           Classification top-1만 비교하지 않고 downstream head가 필요한
@@ -81,8 +81,8 @@ export default function Impact() {
         <p className="leading-8">
           Pretrained
           checkpoint를 쓸 때는 resize·crop·mean·std 전처리와 model variant를
-          함께 가져와야 한다. CNN 전체의 inductive bias와 modern architecture
-          선택은 <Link to="/cs/ai/cnn">CNN 정본 글</Link>에서, transformer backbone과의
+          함께 가져와야 한다. CNN의 귀납적 편향과 최신 구조를 고르는
+          방법은 <Link to="/cs/ai/cnn">CNN 글</Link>에서, 트랜스포머 기반 모델과의
           비교는 <Link to="/cs/ai/vision-transformer">Vision Transformer</Link>에서
           이어진다.
         </p>

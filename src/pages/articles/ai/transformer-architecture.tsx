@@ -19,12 +19,12 @@ export default function TransformerArchitecture() {
     <div className="space-y-12">
       <NlpFoundationLocator
         current="transformer"
-        question="순차 recurrent state 없이도 모든 token 위치가 필요한 정보를 읽고, 각 위치의 feature를 바꿀 수 있을까?"
-        fixture="[BOS, 나는, 밥을] 세 token을 ID·position·causal mask에서 시작해 attention → residual → FFN → vocabulary logits까지 추적한다."
+        question="트랜스포머는 앞 위치의 계산을 기다리지 않고 어떻게 필요한 정보를 모을까?"
+        fixture="[BOS, 나는, 밥을] 세 토큰의 번호와 위치, 인과 마스크부터 시작한다. 어텐션과 잔차 연결, FFN을 거쳐 어휘별 점수가 나오는 과정을 따라간다."
         parentHref="/cs/ai/attention-theory#self-attention"
-        parentLabel="Q·K·V로 필요한 위치를 읽는 self-attention"
+        parentLabel="Q·K·V로 필요한 위치를 읽는 셀프 어텐션"
         secondaryHref="/cs/ai/tokenizer#token-id-embedding-matrix"
-        secondaryLabel="Token ID와 embedding row의 계약"
+        secondaryLabel="토큰 번호로 임베딩 행렬에서 행 찾기"
       />
       <Overview />
       <DataPrep />

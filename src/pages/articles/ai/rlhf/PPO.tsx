@@ -10,17 +10,17 @@ export default function PPO() {
   return (
     <section id="ppo" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        PPO-RLHF는 online response에서 constrained policy update를 반복한다
+        PPO-RLHF는 새로 만든 응답으로 정책을 갱신할 때마다 변화 폭을 제한한다
       </h2>
 
       <ShortExplainer spec={PPO_HEAD_SHORT} />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-          PPO-RLHF는 현재 policy가 직접 response를 sample한다는 점에서 갈린다. Reward model이 완성된 response에 점수를 주고 reference
-          policy에서 멀어진 정도를 penalty로 뺀다. value function은 token trajectory의 baseline을 추정한다. 이
-          sample–score–update loop 덕분에 현재 policy의 support를 따라갈 수 있다. 대신 generation engine과 학습 cluster를 함께 운영해야
-          한다.
+          PPO를 쓰는 RLHF에서는 현재 정책으로 직접 응답을 생성한다. 보상 모델은 완성된 답에 점수를 준다. 기준 정책에서 멀어진 정도에 따라 벌점을 빼고, 가치 함수는 토큰을 차례로 뽑는 과정에서 기대할 수 있는 보상의 기준값을 추정한다.
+        </p>
+        <p className="leading-7">
+          응답 생성과 채점, 정책 갱신을 반복하면 현재 정책이 실제로 내놓는 답을 따라가며 학습할 수 있다. 그만큼 응답 생성 엔진과 학습용 클러스터를 함께 운영해야 한다.
         </p>
       </div>
 
@@ -92,7 +92,7 @@ L^{CLIP}
       <GaeWeightViz />
 
       <ExplainedFormula
-        question="Sequence 끝에서만 나오는 reward를 각 token의 advantage Â_t로 어떻게 나누나요?"
+        question="마지막에만 받는 보상을 각 토큰의 어드밴티지 Â_t에 어떻게 반영할까?"
         idea={<>먼저 각 step의 TD residual(실제로 받은 보상과 다음 state 가치의 합에서 현재 state 가치 예측을 뺀 값)을 구한다. 뒤쪽 residual을 γλ로 할인해 재귀적으로 누적하면, λ 하나로 bias(짧게 자름)와 variance(멀리까지 봄)를 조절할 수 있는 advantage 추정치가 된다.</>}
         formula={String.raw`\delta_t=r_t+\gamma V(s_{t+1})-V(s_t),\qquad \hat A_t=\sum_{l=0}^{\infty}(\gamma\lambda)^l\delta_{t+l}`}
         annotatedFormula={String.raw`\begin{aligned}
@@ -116,11 +116,12 @@ L^{CLIP}
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>네 역할과 네 벌의 full model은 같은 말이 아니다</h3>
+        <h3>모델이 맡는 역할이 네 가지면 모델도 네 개가 필요할까?</h3>
         <p>
-          Policy, value, reward와 reference는 논리적으로 구분된다. 구현은 다를 수 있다. value head가 policy backbone을 공유하거나 frozen
-          model을 sharding하고 reference log-prob을 미리 계산하는 경우도 있다. Memory cost는 역할의 개수가 아니라 trainable parameter와
-          optimizer state, activation, rollout KV cache, reference cache를 기준으로 계산해야 한다.
+          정책과 가치 함수, 보상 모델과 기준 정책은 서로 다른 일을 한다. 구현할 때는 가치 예측 층과 정책이 본체를 공유할 수 있다. 고정된 모델을 여러 장치에 나눠 놓거나 기준 정책의 로그 확률을 미리 계산하기도 한다.
+        </p>
+        <p>
+          메모리를 추산할 때는 학습할 매개변수와 최적화기 상태, 중간 활성값을 센다. 응답을 생성할 때 쓰는 KV 캐시와 기준 정책의 계산 결과를 저장하는 공간도 더한다.
         </p>
         <p>
           PPO 원 논문이 제안한 것은 interaction에서 sample한 data와 clipped surrogate를 반복 최적화하는 일반 RL algorithm이다. LLM의
@@ -135,7 +136,7 @@ L^{CLIP}
       >
         <p className="text-xs font-bold text-primary">논문 해설 · PPO</p>
         <h3 className="mt-2 text-base font-bold text-foreground">
-          PPO 원 논문의 기여와 LLM RLHF에서 추가된 층은 구분해야 한다
+          PPO 원 논문이 제안한 방법과 언어 모델의 RLHF에서 더한 요소
         </h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           PPO는 old policy에서 모은 trajectory를 여러 minibatch epoch에 재사용할

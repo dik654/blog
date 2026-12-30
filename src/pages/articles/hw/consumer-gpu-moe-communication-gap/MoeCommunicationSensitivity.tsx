@@ -5,17 +5,17 @@ import MoeCommunicationSensitivityViz from "./viz/MoeCommunicationSensitivityViz
 export default function MoeCommunicationSensitivity() {
   return (
     <section id="moe-communication-sensitivity" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">Expert parallel은 라우팅 의존 통신을 critical path에 더한다</h2>
+      <h2 className="mb-6 text-2xl font-bold">전문가 병렬화에서는 토큰을 어디로 보내느냐에 따라 통신 대기가 달라진다</h2>
       <div className="not-prose"><MoeCommunicationSensitivityViz /></div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3 id="sparse-compute-dense-memory" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">연산은 일부 expert만, 저장은 전체 expert를 기준으로 한다</h3>
+        <h3 id="sparse-compute-dense-memory" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">계산에는 일부 전문가만 쓰지만 저장 공간은 전체 전문가를 기준으로 정한다</h3>
         <p className="leading-7">
           MoE FFN은 토큰마다 top-k expert만 계산하므로 같은 총 파라미터의 dense 모델보다 토큰당 FLOPs를 줄일 수 있지만, 다음 토큰이 어느 expert를 고를지 미리 확정할 수 없어서 serving 중에는 전체 expert 가중치를 접근 가능한
           메모리에 두어야 한다. 즉 연산량은 활성 expert 수를, 가중치 용량은 전체 expert 수를 기준으로 계산하며, 이 경계는{" "}
           <a href="/cs/ai/model-vram-budgeting#moe-vram-serving-tradeoff">모델 VRAM 예산 글</a>에서 더 계산한다.
         </p>
 
-        <h3 id="expert-parallel-all-to-all" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">GPU를 나누면 dispatch와 combine이 생긴다</h3>
+        <h3 id="expert-parallel-all-to-all" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">전문가를 여러 GPU에 나누면 토큰을 보내고 결과를 모아야 한다</h3>
         <p className="leading-7">
           Expert parallel(EP)은 각 GPU가 expert 일부만 보유하게 한다. Router가 고른 expert가 다른 GPU에 있으면 activation을
           그 rank로 보내는 dispatch가 먼저 발생한다. Expert 계산 뒤에는 결과를 원래 토큰 순서로 돌려보내는 combine이
@@ -31,7 +31,7 @@ export default function MoeCommunicationSensitivity() {
           함께 봐야 한다.
         </p>
 
-        <h3 id="why-interconnect-matters-more" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">Dense와 MoE는 통신량을 정하는 변수가 다르다</h3>
+        <h3 id="why-interconnect-matters-more" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">밀집 모델과 MoE는 통신량을 결정하는 요인이 다르다</h3>
         <p className="leading-7">
           Dense TP의 all-reduce는 라우팅과 무관하지만 TP degree와 collective 알고리즘에 따라 wire traffic이 달라진다.
           EP all-to-all은 여기에 토큰 수, top-k, expert 배치와 load balance가 더 들어간다.

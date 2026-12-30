@@ -88,7 +88,7 @@ export default function Lineage() {
       </section>
 
       <section id="actor-critic" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. Dreamer는 상상 궤적으로 배우와 평가자를 배운다: 계획 대신 정책</h2>
+        <h2 className="mb-6 text-2xl font-bold">10. Dreamer는 상상한 궤적으로 행동 정책과 가치 함수를 학습한다</h2>
         <ShortExplainer spec={DREAMER_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

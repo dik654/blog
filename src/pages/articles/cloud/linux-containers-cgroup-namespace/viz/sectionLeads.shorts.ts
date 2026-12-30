@@ -93,7 +93,7 @@ export const KUBELET_LEAD_SHORT: ShortExplainerSpec = {
     },
     {
       label: "weight",
-      title: "shares를 cpu.weight 범위에 눌러 넣는다",
+      title: "shares를 cpu.weight의 범위에 맞춰 환산한다",
       subtitle: "범위 1~10000",
       diagram: {
         nodes: [SPEC("requests 500m"), SHARES("512"), MAX("limit은?", "muted"), WEIGHT("20", "accent")],
@@ -107,7 +107,7 @@ export const KUBELET_LEAD_SHORT: ShortExplainerSpec = {
     },
     {
       label: "상한",
-      title: "limits는 100ms마다의 quota가 된다",
+      title: "limits로 100ms마다 쓸 수 있는 CPU 시간을 정한다",
       subtitle: "500m은 50000µs",
       diagram: {
         nodes: [SPEC("limits 500m"), SHARES("512"), WEIGHT("20"), MAX("50000 100000", "accent")],

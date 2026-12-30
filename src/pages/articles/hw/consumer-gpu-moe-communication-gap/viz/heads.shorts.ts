@@ -111,7 +111,7 @@ export const CONSUMER_WHY_HEAD: ShortExplainerSpec = {
   scenes: [
     {
       label: "장치별",
-      title: "allocation은 장치마다 따로다",
+      title: "메모리는 장치마다 따로 할당한다",
       subtitle: "합계 착시",
       diagram: {
         nodes: [N("n0", "총 VRAM", "64GB", C[0], R[0], "warn"), N("n1", "장치별 fit", "각 32GB", C[1], R[1], "accent")],
@@ -125,7 +125,7 @@ export const CONSUMER_WHY_HEAD: ShortExplainerSpec = {
     },
     {
       label: "통신",
-      title: "원격 expert가 통신을 되풀이한다",
+      title: "다른 GPU의 전문가를 쓸 때마다 통신이 일어난다",
       subtitle: "PCIe 그대로",
       diagram: {
         nodes: [N("n0", "장치별 fit", "각 32GB", C[1], R[0]), N("n1", "원격 expert", "되풀이", C[1], R[1], "accent")],
@@ -189,7 +189,7 @@ export const CONSUMER_NAMES_HEAD: ShortExplainerSpec = {
     },
     {
       label: "신호",
-      title: "장치 오류와 throttle을 읽는다",
+      title: "장치 오류와 성능 제한 여부를 확인한다",
       subtitle: "운영",
       diagram: {
         nodes: [N("n0", "All-to-all", "흩고 모음", C[1], R[1]), N("n1", "Xid·throttle", "운영 신호", C[0], R[0], "warn")],
@@ -261,7 +261,7 @@ export const CONSUMER_FIELD_HEAD: ShortExplainerSpec = {
   scenes: [
     {
       label: "묶기",
-      title: "용량·경로·열·오류를 한 run에",
+      title: "같은 실행에서 용량·경로·열·오류를 확인한다",
       subtitle: "증거",
       diagram: {
         nodes: [N("n0", "버전·전력", "manifest", C[0], R[0]), N("n1", "경로 측정", "nvbandwidth", C[1], R[1], "accent")],

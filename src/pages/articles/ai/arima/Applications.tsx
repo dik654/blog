@@ -7,7 +7,7 @@ export default function Applications() {
   return (
     <section id="applications" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        계절성과 외생 변수를 더하되 forecast 시점의 정보 경계를 지킨다
+        계절성과 외생 변수를 더할 때도 예측 시점에 아는 정보만 쓴다
       </h2>
 
       <ExtensionChoiceViz />
@@ -43,7 +43,7 @@ export default function Applications() {
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Exogenous variable은 예측 시점에 실제로 이용할 수 있어야 한다</h3>
+        <h3>외생 변수는 예측하는 시점에 실제로 쓸 수 있어야 한다</h3>
         <p>
           회귀식에 ARIMA error를 결합하는 dynamic regression은 가격, 날씨, 행사처럼 target 밖의 정보를 사용할 수 있다. 그러나 test period의 실제
           weather나 확정되지 않은 promotion 결과를 그대로 넣으면 future leakage가 된다.

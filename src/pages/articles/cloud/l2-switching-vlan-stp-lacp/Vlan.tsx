@@ -34,7 +34,7 @@ export default function Vlan() {
   return (
     <>
       <section id="vlan-config" data-teach-level="1" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 포트를 VLAN에 넣고 세 곳을 확인한 뒤 저장하기</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 포트를 VLAN에 추가하고 세 곳을 확인한 뒤 저장한다</h2>
         <ShortExplainer spec={VLAN_VERIFY_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -66,7 +66,7 @@ export default function Vlan() {
       </section>
 
       <section id="trunk-mismatch" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. trunk 양쪽이 어긋날 때 조용히 죽는 VLAN 하나</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 트렁크 양쪽의 설정이 어긋나면 특정 VLAN만 끊길 수 있다</h2>
         <ShortExplainer spec={TRUNK_MISMATCH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

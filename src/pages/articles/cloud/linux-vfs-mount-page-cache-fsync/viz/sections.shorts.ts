@@ -111,7 +111,7 @@ export const VFS_DIRTY: ShortExplainerSpec = {
     },
     {
       label: "나이",
-      title: "30초 넘은 page를 flusher가 쓴다",
+      title: "백그라운드 쓰기 스레드가 30초 넘은 페이지를 기록한다",
       subtitle: "5초마다 점검",
       diagram: { nodes: [APP("다음 일"), CACHE("30초 넘음"), FL("5초마다", "accent"), DISK], edges: [E("app", "cache"), E("cache", "fl"), E("fl", "disk")], pulses: [data("fl", "disk")], highlight: ["fl", "disk"] },
       takeaway: "**flusher**는 30~35초 사이에 **디스크**로 보낸다",
@@ -152,7 +152,7 @@ export const VFS_FSYNC: ShortExplainerSpec = {
   scenes: [
     {
       label: "데이터",
-      title: "먼저 그 파일의 dirty page를 쓴다",
+      title: "먼저 그 파일에서 수정한 페이지를 쓴다",
       subtitle: "첫째 대기",
       diagram: { nodes: [F_APP("부름"), S1("writeback 대기", "accent")], edges: [E("app", "s1")], pulses: [data("app", "s1")] },
       takeaway: "**① 데이터**가 장치에 갈 때까지 기다린다",

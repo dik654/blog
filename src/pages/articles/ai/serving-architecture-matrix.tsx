@@ -28,13 +28,18 @@ export default function ServingArchitectureMatrixArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 같은 GPU 8장에 긴 대화가 1개 들어가는 모델과 140개 들어가는 모델이 있다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 같은 GPU 8장에 대화 1개와 136개, 왜 차이가 날까?</h2>
         <ShortExplainer spec={SAM_OVERVIEW_HEAD} />
         <div className={prose}>
           <p className="text-lg leading-8">
             96GB급 GPU 8장을 꽂은 서버 한 대를 떠올려 보자. 여기에 모델을 올리고 128K token짜리 문맥을 붙든 채 일하는 코딩 에이전트를 동시에 몇 개 둘 수 있는지 세어
             보면 모델마다 결과가 크게 갈린다. 이 글의 계산으로 Kimi K2.5는 약 1개, Llama 3.1 405B는 3개, Qwen3-235B-A22B는 9개이고,
-            Qwen3.6-35B-A3B는 140개가 넘는다.
+            Qwen3.6-35B-A3B는 136개다.
+          </p>
+          <p>
+            이 예에서는 GPU마다 Qwen3.6-35B-A3B를 한 벌씩 올린다. 한 장에 남은 48.9GB를 에이전트 하나에 필요한 2.75GB로
+            나누면 17개가 들어간다. 18개에는 49.5GB가 필요하다. 이 배치에서는 GPU마다 남은 공간을 따로 쓰므로
+            한 장에 온전히 들어가는 17개에 8을 곱해 136개로 센다.
           </p>
           <p>크기 차이만으로는 이 순서가 설명되지 않는다. K2.5는 token 하나가 GPU에 남기는 기록이 Llama 405B의 7분의 1 정도인데도 받을 수 있는 에이전트 수는 더 적다. 남은 메모리의 크기만이 아니라 그 기록을 8장에 어떻게 나눠 놓을 수 있는지가 다르기 때문이다.</p>
           <p>
@@ -52,7 +57,7 @@ export default function ServingArchitectureMatrixArticle() {
       </section>
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. config 한 장과 GPU 사양을 넣으면 다섯 숫자가 나온다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 모델 설정과 GPU 사양을 넣으면 다섯 숫자가 나온다</h2>
         <ServingArchitectureMatrixViz />
         <div className={prose}>
           <p>바깥에서 보면 이 계산은 입력 두 개와 출력 다섯 개짜리 상자다. 첫 입력은 Hugging Face 저장소의 config.json과 체크포인트 파일 크기인데, 층 수와 hidden 폭, 기록을 남기는 head 수와 폭, expert 수와 token마다 고르는 expert 수가 모두 이 파일에 있다.</p>
@@ -77,7 +82,7 @@ export default function ServingArchitectureMatrixArticle() {
       </section>
 
       <section id="small-case" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. Kimi K2.5 한 행을 config에서 끝까지 계산한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. Kimi K2.5의 설정으로 표 한 행을 끝까지 계산한다</h2>
         <ExpertUnionViz />
         <div className={prose}>
           <p>K2.5의 config.json에는 층 61개, hidden 폭 7,168, attention head 64개가 있다. 기록 쪽 값은 kv_lora_rank 512와 qk_rope_head_dim 64이고, expert 쪽은 routed expert 384개 가운데 token마다 8개를 고르며 공유 expert 1개를 늘 쓴다. 첫 층만 dense라 MoE 층은 60개이고, 공식 INT4 체크포인트 파일은 합계 595.2GB다.</p>
@@ -427,7 +432,7 @@ export default function ServingArchitectureMatrixArticle() {
       </section>
 
       <section id="limits" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 표가 맞아도 kernel 지원과 측정 속도는 따로 확인해야 한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 표의 값이 맞아도 커널 지원과 실제 속도는 따로 확인한다</h2>
         <TokenTimeViz />
         <div className={prose}>
           <p>다섯 숫자는 이 구조가 이 장비에 들어갈 수 있는지를 알려 줄 뿐, 엔진이 그 경로를 이 GPU에서 제대로 실행하는지까지는 알려 주지 않는다. RTX PRO 6000은 SM120 계열이라 데이터센터 Blackwell과 kernel 지원이 다르고, 근거 문서가 확인한 열린 버그만 해도 몇 개는 행 하나를 통째로 막는다.</p>

@@ -45,7 +45,7 @@ export const awsClfData: CloudCertificationArticleData = {
       "Security Group은 자원 경계의 상태 기반 규칙이라, 들어온 요청을 기억해 두었다가 그 응답은 규칙을 다시 묻지 않고 내보낸다. 서브넷 경계의 Network ACL은 요청을 기억하지 않는 양방향 규칙이어서 들어오는 규칙과 나가는 규칙을 각각 맞춰야 응답까지 통과한다.",
       "Reserved Instances와 Savings Plans는 적용 대상과 유연성을 따로 확인하고, Spot은 중단될 수 있음을 받아들이는 작업에 쓴다. 가격을 깎아 준다는 공통점만으로 같은 답이라 여기지 않는다.",
     ] },
-    { id: "limits", level: "7", title: "10. 덤프 암기 대신 공식 연습과 오답 규칙", bridge: "비교 규칙까지 손에 넣었다면 시험 직전에 무엇을 반복하고 무엇을 믿지 않을지가 남는다.", paragraphs: [
+    { id: "limits", level: "7", title: "10. 공식 연습 문제를 풀고 오답의 원인을 정리한다", bridge: "비교 규칙까지 손에 넣었다면 시험 직전에 무엇을 반복하고 무엇을 믿지 않을지가 남는다.", paragraphs: [
       "실제 시험 문항을 빼냈다는 덤프는 최신인지, 정확한지 검증하기 어려운 데다 개념의 빈틈까지 가린다. 범위는 AWS 공식 연습 자료와 가이드의 과제 문장으로 확인하고, 틀린 이유는 역할·시점·책임의 규칙으로 고쳐 둔다.",
       "합격선은 환산 점수 700이고 영역마다 따로 통과할 필요는 없다. 그렇다고 비중이 낮은 영역을 버릴 일은 아니어서, 큰 영역을 먼저 끝내되 작은 영역의 확실한 기본 문제도 놓치지 않는다.",
     ] },
@@ -55,7 +55,7 @@ export const awsClfData: CloudCertificationArticleData = {
     { actor: "보호와 구축", movement: "책임을 나누고 실행·저장·망 서비스를 고른다.", receives: "보안 30% + 기술 34%" },
     { actor: "비용과 지원", movement: "예상·실제·경보를 나누고 지원 경로를 고른다.", receives: "청구·요금·지원 12%" },
   ] },
-  numericCase: { title: "CLF-C02 시간 장부", steps: [
+  numericCase: { title: "CLF-C02 시간 배분", steps: [
     { label: "전체", value: "65문항", detail: "채점 50 + 미채점 15" },
     { label: "시간", value: "90분", detail: "5,400초" },
     { label: "평균", value: "약 83초", detail: "문항당 5,400 ÷ 65" },
@@ -255,7 +255,7 @@ export const awsDeveloperCloudOpsData: CloudCertificationArticleData = {
     { code: "if 비슷함: 공고_빈도와_경험_빈칸으로_결정", note: "채용 목표와 부족한 증거를 우선한다." },
     { code: "공통_실습 = 이벤트_API + 단계_배포 + 경보 + 복구", note: "첫 시험 뒤 두 번째 경로에 재사용한다." },
   ], output: "첫 시험 + 공통 실습 + 다음 시험으로 넘길 항목", repeatUntil: "목표 직무가 바뀌거나 최근 업무 비중이 달라질 때 다시 계산한다." },
-  examScope: { title: "두 Associate 시험의 공식 무게 중심", asOf: "AWS 공식 DVA-C03·SOA-C03 Exam Guide, 2026년 11월 2일 확인 (DVA-C02는 2026-11-30 마지막 응시)", domains: [
+  examScope: { title: "두 Associate 시험의 출제 비중", asOf: "AWS 공식 DVA-C03·SOA-C03 Exam Guide, 2026년 11월 2일 확인 (DVA-C02는 2026-11-30 마지막 응시)", domains: [
     { name: "DVA · Development", weight: "30%", focus: "서비스 API와 애플리케이션 기능을 구현하고 AI 보조 개발 도구를 활용한다." },
     { name: "DVA · Security/Test/Optimize", weight: "70%", focus: "보안 26%, 시험·배포 22%, 문제 해결·최적화 22%를 함께 본다." },
     { name: "SOA · Observe/Reliability/Automation", weight: "66%", focus: "관측·개선, 연속성, 프로비저닝·자동화가 각각 22%다." },

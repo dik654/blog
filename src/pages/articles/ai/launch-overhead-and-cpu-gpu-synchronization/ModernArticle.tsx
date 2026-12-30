@@ -117,7 +117,7 @@ export default function LaunchOverheadArticle(){const sidebar=useCodeSidebar();c
 <p><code>A.wait_stream(B)</code>는 CPU가 B의 답을 읽는 호출이 아니다. B에 완료 표시인 event를 기록하고 A의 이후 작업이 그 표시를 기다리게 잇는 일이라, CPU는 이후 코드를 계속 진행할 수 있다. 호출 뒤에 B에 새로 추가한 작업까지 자동으로 기다리는 것도 아니다.</p>
 <p>그러니 “동기화가 queue를 모두 비운다”는 설명은 너무 넓다. 어떤 CPU 대기는 A의 선행 작업만 대상으로 하고, 어떤 의존성은 CPU를 세우지 않고 GPU 실행열끼리 잇는다. wait라는 단어를 만나면 누가 무엇의 완료를 기다리는지부터 확인한다.</p>
 </div>{code("stream-wait","PyTorch · wait_stream의 기록과 의존성 연결")}</section>
-<section id="source-events" data-teach-level="6" className="scroll-mt-24"><h2 className="mb-5 text-2xl font-bold">14. wait와 synchronize가 닿는 서로 다른 native 함수</h2><EventPathsViz /><div className={prose}>
+<section id="source-events" data-teach-level="6" className="scroll-mt-24"><h2 className="mb-5 text-2xl font-bold">14. wait와 synchronize가 각각 호출하는 네이티브 함수</h2><EventPathsViz /><div className={prose}>
 <p>Event는 어느 실행 지점까지 끝났는지 표시하는 객체다. Python <code>event.wait(A)</code>가 native의 wait에 A를 넘기면 연결된 C++ 함수가 <code>CUDAEvent.block(A)</code>를 부르고, 그 안의 <code>cudaStreamWaitEvent</code>가 A의 작업 순서를 잇는다. block이라는 메서드 이름만 보고 CPU를 세운다고 판단하면 이 경로를 잘못 읽는다.</p>
 </div>{code("event-python","PyTorch · Event의 record·wait·synchronize")}{code("event-native","PyTorch · Python 메서드와 C++ 연결")}{code("event-wait","PyTorch · block이 실행열에 넣는 의존성")}<div className={prose}>
 <p><code>event.synchronize()</code>는 다른 경로로 간다. 이미 만든 event라면 <code>cudaEventSynchronize</code>를 불러 그 지점이 완료될 때까지 CPU가 기다린다. A의 마지막 작업 뒤에 기록한 event는 이 가정에서 26 μs까지의 A를 가리키며, 별개의 B가 50 μs까지 돌고 있다고 그 범위가 장치 전체로 넓어지지는 않는다.</p>

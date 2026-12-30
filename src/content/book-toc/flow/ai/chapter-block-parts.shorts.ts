@@ -8,7 +8,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
  * 숫자는 모두 해당 글에 있는 값이다: 10.1은 L=4096·L′=32768·s=8, 10.2는 (2,−3)과 (0.731059,−0.268941)을 곱한 (1.462117,0.806824), 10.3은 n=4일 때 16MiB가 64MiB.
  * 주인공 ‘토큰 벡터’는 앞 장의 어텐션 블록에 들어온 토큰 하나의 숫자 묶음이다. 이 장에서는 위치를 얻고(10.1), 게이트를 지나고(10.2), 층 사이 통로를 흐른다(10.3).
  * 무대 틀: 상자 4개를 시계 방향 한 길로 처음부터 모두 놓는다(토큰 벡터 C0·R0 → 위치 확장 C1·R0 → 게이트 활성화 C1·R1 → 잔차 통로 C0·R1).
- * 장면은 도입 1 + 글 3 = 4개이고, 장면마다 켜지는 칸은 하나라 이전 칸은 흐리게 남고 이어진 선만 늘어난다.
+ * 장면은 도입 1 + 글 3 = 4개이고, 세 부품에 각각 어떤 입력이 들어가는지 보여 준다.
  */
 const ZOOM = { path: ["1권 이론", "트랜스포머", "블록의 부품"], origin: { x: 222, y: 99 } } as const;
 
@@ -27,7 +27,7 @@ function scene(index: number, tokenRole: string, activeRole?: string) {
     if (i === 0) return { ...slot, role: tokenRole, tone: "base" };
     return { ...slot, role: i === index && activeRole ? activeRole : ROLES[i - 1], tone: i === index ? "accent" : "muted" };
   });
-  const edges = SLOTS.slice(1, index + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  const edges = index ? [{ from: SLOTS[0].id, to: SLOTS[index].id }] : [];
   const last = edges[edges.length - 1];
   return {
     nodes,

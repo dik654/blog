@@ -28,7 +28,7 @@ export default function MoeVramServingTradeoff() {
   return (
     <section id="moe-vram-serving-tradeoff" className="scroll-mt-20 space-y-7">
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h2>MoE가 active만 읽는 것은 batch 1뿐이다</h2>
+        <h2>MoE에서 배치 크기가 1을 넘으면 어떤 가중치를 읽을까?</h2>
       </div>
       <ExpertUnionReadViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">

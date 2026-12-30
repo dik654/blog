@@ -6,7 +6,7 @@ import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../../c
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/inference-optimization-layers(2권 1부 32.6). 장 층(chapter:run-measure-size)의 "최적화 비교" 칸(C1·R3)을 확대한 그림이다.
+ * 글 머리 큰 그림: ai/inference-optimization-layers(2권 1부 1장 1.6). 장 층(chapter:run-measure-size)의 "최적화 비교" 칸(C1·R3)을 확대한 그림이다.
  * 무대 틀: 요청 하나(분홍 점)는 C0·R0, 걸린 시간은 C1·R0, 100 ms 시간표 네 칸은 가운데 두 줄에 늘 있고, 맨 아래 줄만 그 절이 다루는 것으로 바뀐다.
  * 숫자는 모두 글의 값(대부분 설명용 가정)이다.
  */
@@ -43,7 +43,7 @@ function scene(label: string, title: string, subtitle: string, times: Times, hot
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-infer-opt",
-  tag: "32.6 최적화",
+  tag: "1.6 최적화",
   question: "무엇이 얼마나 줄었나?",
   scenes: [
     scene("세 질문", "계산이 빨라져도 답은 그만큼 안 빨라진다", "1절 · 시간·일·돈을 나눈다", BASE, [], [["x", "최적화 비교", "무엇이 줄까", "accent"]],

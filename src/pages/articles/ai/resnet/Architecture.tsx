@@ -18,7 +18,7 @@ export default function Architecture({
   return (
     <section id="architecture" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        두 block은 같은 잔차 원리를 다른 계산 모양으로 구현한다
+        두 블록이 같은 잔차 원리를 어떻게 다르게 구현할까?
       </h2>
 
       <ShortExplainer spec={ARCHITECTURE_HEAD_SHORT} />
@@ -47,7 +47,7 @@ export default function Architecture({
       <BottleneckCostViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Bottleneck은 parameter를 무조건 줄이는 장치가 아니다</h3>
+        <h3>병목 블록을 쓰면 항상 매개변수가 줄어들까?</h3>
         <p className="leading-8">
           단순 bottleneck 하나를 생각해 보자. input·output channel이 C, 내부 width가 B라면 두 1×1 convolution은 각각 CB
           parameter를, 가운데 3×3은 9B² parameter를 쓴다. 비용은 B를 얼마나 줄였는지와 output expansion에 달려 있으므로, 1×1이 있다고
@@ -188,7 +188,7 @@ y_i&=\underbrace{\gamma\hat x_i+\beta}_{\text{학습 가능한 scale·shift로 �
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Post-activation과 pre-activation은 activation 위치가 다르다</h3>
+        <h3>사후 활성화와 사전 활성화는 활성화 함수를 적용하는 위치가 다르다</h3>
         <p className="leading-8">
           Original ResNet v1은 residual과 shortcut을 더한 뒤 ReLU를 적용한다.
         </p>
@@ -241,7 +241,7 @@ y_i&=\underbrace{\gamma\hat x_i+\beta}_{\text{학습 가능한 scale·shift로 �
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3>
-          구현에서는 stride 위치와 zero initialization까지 version 차이를 본다
+          구현 버전에 따라 이동 간격을 적용하는 위치와 0으로 초기화하는 부분이 다르다
         </h3>
         <p className="leading-8">
           Torchvision의 현재 Bottleneck은 ResNet v1.5 변형을 쓴다. 원 논문 표기와 달리 stride가 첫 1×1이 아니라 3×3 convolution에

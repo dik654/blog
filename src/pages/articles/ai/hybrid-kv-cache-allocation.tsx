@@ -14,7 +14,7 @@ export default function HybridKVCacheAllocationArticle() {
       <section id="overview" className="mb-16 scroll-mt-20 space-y-5">
         <p className="text-sm font-semibold text-primary">Visibility ≠ allocation</p>
         <h2 className="text-3xl font-bold tracking-tight">
-          8개 layer는 32,768칸을 잡을까, 14,336칸만 잡을까?
+          8개 층은 32,768칸을 잡을까, 14,336칸만 잡을까?
         </h2>
         <HybridKvCaseViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

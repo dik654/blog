@@ -6,7 +6,7 @@ import EndpointViz from "./viz/EndpointViz";
 export default function ServiceGap() {
   return (
     <section id="service-abstraction-gap" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">기본 Service는 어느 모델 서버가 바쁜지 모른다</h2>
+      <h2 className="mb-6 text-2xl font-bold">쿠버네티스의 기본 Service는 어느 모델 서버가 바쁜지 모른다</h2>
       <EndpointViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">

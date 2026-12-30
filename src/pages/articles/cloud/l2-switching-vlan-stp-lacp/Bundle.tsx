@@ -31,7 +31,7 @@ export default function Bundle() {
   return (
     <>
       <section id="lacp" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">9. 묶은 링크가 흐름마다 고르는 선 하나</h2>
+        <h2 className="mb-6 text-2xl font-bold">9. 묶은 링크 중 어느 선을 쓸지 흐름마다 정한다</h2>
         <ShortExplainer spec={LINK_BUNDLE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -39,7 +39,7 @@ export default function Bundle() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 흐름 셋이 타는 선"
+          title="흐름 세 개가 어느 링크를 쓰는지 계산한다"
           question="10G 선 두 개를 묶었을 때 흐름 세 개는 각각 어느 선을 탈까?"
           scope="해시 값 6, 9, 14는 설명용 가정이다. 실제 값은 주소와 포트 번호, 장비가 쓰는 해시 방식에 따라 달라진다."
           steps={[

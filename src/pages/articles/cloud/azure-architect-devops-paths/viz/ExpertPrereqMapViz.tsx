@@ -76,7 +76,7 @@ export default function ExpertPrereqMapViz() {
   return (
     <SceneShell
       eyebrow="Expert 자격의 선행 조건"
-      title="Expert 자격은 시험 하나가 아니라 두 조건을 함께 채워야 나온다"
+      title="전문가 자격을 받으려면 두 조건을 모두 충족해야 한다"
       description="왼쪽은 시험, 가운데는 Associate 자격, 오른쪽은 Expert 자격이다. AZ-104는 Administrator Associate를 얻는 시험이고, AZ-204는 Developer Associate를 얻던 시험이었다. 6절 기준이며 조건은 바뀔 수 있다."
       ariaLabel="Solutions Architect Expert와 DevOps Engineer Expert의 선행 자격, AZ-204 폐지와 AI-200 확인 대기"
       scenes={SCENES}

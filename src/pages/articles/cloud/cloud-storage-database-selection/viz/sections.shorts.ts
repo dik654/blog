@@ -150,7 +150,7 @@ export const CSTORE_NAMES_SHORT: ShortExplainerSpec = {
     },
     {
       label: "Azure",
-      title: "같은 역할 축에 Azure 이름이 놓인다",
+      title: "역할별로 Azure 서비스를 비교한다",
       subtitle: "Azure",
       diagram: { nodes: nm(false), highlight: ["obj", "rel"] },
       takeaway: "역할은 같고 **Azure SQL** 같은 이름이 다르다",
@@ -281,7 +281,7 @@ const zOrder = N("order", "주문 거래", "Azure SQL", 0, 1, "accent");
 export const CSTORE_AZURE_SHORT: ShortExplainerSpec = {
   id: "cstore-azure",
   tag: "9절 Azure",
-  question: "Azure에서는 어디에?",
+  question: "Azure에서는 어디에 저장할까?",
   scenes: [
     {
       label: "사진·디스크",

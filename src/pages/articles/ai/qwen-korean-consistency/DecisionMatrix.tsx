@@ -110,7 +110,7 @@ export default function DecisionMatrix() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>2. 제약에 맞는 candidate 하나와 baseline 비교</h3>
+        <h3>2. 제약에 맞는 후보 하나를 기준 모델과 비교한다</h3>
         <p>
           Weight access가 없는데 당장 실패를 막아야 하면 prompt와 bounded runtime guard가 현실적인 후보다. 오픈웨이트에서 특정 문자군만 되풀이해 지나치게
           생성되면 Smoothie 변환본을 base와 비교한다.
@@ -127,14 +127,14 @@ export default function DecisionMatrix() {
           더한다.
         </p>
 
-        <h3>3. offline 근거가 운영에서도 유지되는지 보는 canary</h3>
+        <h3>3. 소규모 배포로 사전 평가 결과가 실제 환경에서도 유지되는지 확인한다</h3>
         <p>
           Offline을 통과했다고 전체 배포가 승인된 것은 아니다. Version을 pin한 candidate를 작은 traffic에 canary로 보내고, 언어 오류와 정답, 예외 보존,
           latency를 baseline과 동시에 관찰한다. Judge가 개입하는 요청 비율과 human review 결과도 별도 metric으로 남겨,
           detector가 조용히 정상 응답을 막고 있지 않은지 확인한다.
         </p>
 
-        <h3>4. 배포 전에 수치와 action으로 묶는 rollback 기준</h3>
+        <h3>4. 배포 전에 어떤 수치에서 어떻게 되돌릴지 정한다</h3>
         <p>
           예를 들어 unexpected leakage가 목표 아래여도 번역 예외 보존율이나 핵심 task accuracy가 사전 등록한 floor 밑으로 내려가면
           rollback한다. Runtime guard의 p95 latency나 review queue가 한도를 넘을 때의 action도 같이 정해 둔다.
@@ -144,7 +144,7 @@ export default function DecisionMatrix() {
           checkpoint·prompt·checker schema를 보존하고 route만 되돌릴 수 있어야 사고 중에 새 모델을 다시 빌드하지 않아도 된다.
         </p>
 
-        <h3>중복 차단이 아니라 책임 분담이 기준인 조합</h3>
+        <h3>여러 방법을 함께 쓸 때 각 방법이 맡을 역할</h3>
         <p>
           Prompt는 기본 정책을 설명하고, model intervention은 되풀이되는 분포 문제를 줄이며, runtime guard는 드물게 남는 실패를 감지한다. 세 층이 모두 “외국
           문자를 삭제”하도록 만들면 정상 번역이 여러 번 망가지고 원인도 찾기 어려워진다. 각 층의 입력과 출력, metric, fallback을 문서로 남긴 뒤 목표를 달성한 가장

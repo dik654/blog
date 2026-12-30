@@ -10,7 +10,7 @@ export default function Ports() {
   return (
     <section id="ports" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        8개 물리 OSFP와 16개 논리 endpoint를 구별한다
+        물리 OSFP 포트 8개와 논리 연결점 16개를 구분한다
       </h2>
         <div className="not-prose my-6">
           <ShortExplainer spec={PORT_SPLIT_SHORT} />
@@ -109,9 +109,8 @@ mlxconfig -d <device> set NUM_OF_PF=2
             citeKey={2}
             href={B300_SWITCHLESS_SOURCE_LINKS.dgx.href}
           >
-            여덟 ConnectX-8 OSFP와 두 BlueField-3 DPU의 제품 경계를 확인하는
-            정본이다. 본문의 BDF·mlx5 번호는 이 문서가 고정해 보장하는 값이 아니라
-            장비별 inventory에서 확인할 값이다.
+            이 문서에서 ConnectX-8 OSFP 여덟 개와 BlueField-3 DPU 두 개의 구성을 확인한다.
+            본문의 BDF·mlx5 번호는 고정된 값이 아니므로 장비별 목록에서 확인한다.
           </CitationBlock>
         </div>
       </div>

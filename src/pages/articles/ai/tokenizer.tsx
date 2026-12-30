@@ -10,10 +10,10 @@ export default function TokenizerArticle() {
     <div>
       <NlpFoundationLocator
         current="tokenizer"
-        question="화면의 문자열이 어떤 규칙을 거쳐 model이 읽는 ID가 되고, 그 ID는 왜 checkpoint와 함께 움직여야 할까?"
-        fixture="‘Ａ각!’을 NFKC → 구두점 분리 → vocabulary lookup → BOS·EOS 순서로 바꾸어 [1,10,20,30,2]까지 추적한다."
+        question="화면의 글자는 어떻게 모델이 읽는 번호가 될까? 토크나이저와 모델을 왜 함께 관리할까?"
+        fixture="‘Ａ각!’을 NFKC로 정규화하고 구두점을 분리한다. 어휘표에서 번호를 찾고 BOS와 EOS를 붙이면 [1,10,20,30,2]가 된다."
         parentHref="/cs/ai/text-unicode-encoding"
-        parentLabel="문자·Unicode·UTF-8의 서로 다른 좌표"
+        parentLabel="문자와 유니코드 번호, UTF-8 바이트의 관계"
         secondaryHref="/cs/ai/neural-network"
         secondaryLabel="벡터를 층 계산에 넣는 신경망 기초"
       />

@@ -8,7 +8,7 @@ export default function RewardModel() {
   return (
     <section id="reward-model" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Reward model은 상대 선호를 scalar score로 압축한다
+        보상 모델은 두 응답을 비교한 결과로 응답마다 점수 하나를 매긴다
       </h2>
 
       <ShortExplainer spec={REWARD_MODEL_HEAD_SHORT} />
@@ -60,16 +60,17 @@ p_+
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Scalar reward가 숨기는 것</h3>
+        <h3>보상을 점수 하나로 나타내면 무엇이 빠질까?</h3>
         <p>
           도움됨, 사실성, style과 safety를 한 숫자로 합치면 서로 다른 failure mode가 같은 score에 묻힐 수 있다. Response 순서, 길이와
           formatting처럼 정답과 우연히 함께 나타난 feature도 reward shortcut이 된다. 그래서 response 순서를 무작위화하고 annotator 간
           agreement를 확인한다. category별 held-out set에서는 reward accuracy를 따로 본다.
         </p>
         <p>
-          Reward hacking은 optimization이 실제 품질보다 reward model의 빈틈을 더 빠르게 찾는 현상이다. Training pair에서 accuracy가
-          높더라도 policy가 distribution 밖의 response를 생성하기 시작하면 scorer가 extrapolation을 잘한다는 보장이 없다. 현재 policy
-          sample을 사람이 다시 살피고 reward margin과 independent quality metric이 함께 오르는지 확인해야 한다.
+          보상 점수가 실제 응답 품질보다 빠르게 오른다면 모델이 채점 기준의 빈틈을 이용하는지 살핀다. 이를 보상 해킹(reward hacking)이라고 한다. 학습용 응답 쌍을 정확히 채점해도 정책이 낯선 유형의 답을 만들기 시작하면 같은 정확도를 기대하기 어렵다.
+        </p>
+        <p>
+          현재 정책이 생성한 답을 사람이 다시 읽어 본다. 선호한 답과 나머지 답의 보상 점수 차이가 커질 때, 별도로 측정한 품질도 함께 오르는지 확인한다.
         </p>
       </div>
     </section>

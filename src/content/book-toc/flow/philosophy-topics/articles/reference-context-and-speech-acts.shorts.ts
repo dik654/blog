@@ -5,16 +5,16 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: philosophy-topics/reference-context-and-speech-acts(2권 1부 2장 2.1절).
  * 장 층(chapter:ph-language)의 "말의 효력" 칸(222,25)을 확대한 그림이다. 앞뒤 칸에는 "갚겠다는 한마디 → 약속이 되는 조건"이 오간다.
- * 주인공 "주장 한 줄"(왼쪽 위, accent)은 장 그림과 같고, 둘째 줄만 절마다 지금 따질 주장으로 바뀐다.
+ * 장 그림의 "말 한마디"(왼쪽 위, accent)를 유지하고, 둘째 줄에는 절마다 살펴볼 말을 적는다.
  * 100명의 60:40은 글의 가정이다. 8번 장면의 분석은 러셀의 기술 이론을 글이 요약한 것이다.
  */
 const ZOOM = { path: ["2권 주제와 전통", "말과 경험", "말의 효력"], origin: { x: 222, y: 25 } } as const;
 type Cell = [label: string, role: string, tone?: ShortNode["tone"]];
 
-/** 주장에서 시작해 오른쪽 → 아래 → 왼쪽으로 한 칸씩 따라가는 배치. */
-function path(claim: string, a: Cell, b: Cell, c?: Cell) {
+/** 말 한마디에서 시작해 오른쪽 → 아래 → 왼쪽으로 한 칸씩 따라가는 배치. */
+function path(utterance: string, a: Cell, b: Cell, c?: Cell) {
   const node = (id: string, [label, role, tone]: Cell, x: number, y: number): ShortNode => ({ id, label, role, x, y, tone: tone ?? "base" });
-  const nodes = [node("req", ["주장 한 줄", claim, "accent"], C[0], R[0]), node("a", a, C[1], R[0]), node("b", b, C[1], R[1])];
+  const nodes = [node("req", ["말 한마디", utterance, "accent"], C[0], R[0]), node("a", a, C[1], R[0]), node("b", b, C[1], R[1])];
   if (c) nodes.push(node("c", c, C[0], R[1]));
   return {
     nodes,
@@ -36,8 +36,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 앞 대화에 따라",
       diagram: path("은행 앞 6시", ["대출 이야기", "금융기관"], ["단풍 이야기", "은행나무"]),
       takeaway: "**대출 이야기**냐 **단풍 이야기**냐에 따라 갈 곳이 다르다",
-      narration: "은행 앞에서 만나자는 주장 한 줄이 왔다. 대출 이야기 뒤라면 금융기관이, 단풍 이야기 뒤라면 은행나무가 떠오른다.",
-      mentions: ["주장 한 줄", "대출 이야기", "단풍 이야기"],
+      narration: "친구가 ‘은행 앞에서 여섯 시에 만나’라고 보냈다. 같은 말 한마디도 대출 이야기 뒤에는 금융기관을, 단풍 이야기 뒤에는 은행나무를 떠올리게 한다.",
+      mentions: ["말 한마디", "대출 이야기", "단풍 이야기"],
     },
     {
       label: "네 층",

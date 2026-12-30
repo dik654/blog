@@ -13,7 +13,7 @@ const D = (nodes: ShortNode[], from: string, to: string, highlight: string[]): S
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-kv-quant",
   tag: "3장 곁가지",
-  question: "KV를 8비트로 두면?",
+  question: "KV를 더 적은 비트로 저장하면 용량과 오차가 어떻게 달라질까?",
   scenes: [
     {
       label: "갈라짐",
@@ -134,7 +134,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "점검",
-      title: "답을 보기 전에 세 가지를 예상한다",
+      title: "최댓값과 저장 형식, 묶는 방향을 바꾸면 어떻게 될까?",
       subtitle: "14절 · 예측",
       diagram: {
         nodes: [
@@ -146,8 +146,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "q0", to: "q1", kind: "request" }, { from: "q1", to: "q2", kind: "request" }],
         highlight: ["q2"], zoom: ZOOM,
       },
-      takeaway: "**묶는 방향** 까지 세 가지를 예상한다",
-      narration: "최댓값이 16.0일 때, q8_0 KV로 pool을 채울 때, 묶는 방향을 바꿀 때를 먼저 예상해 본다.",
+      takeaway: "2비트로 저장할 때는 값이 큰 채널의 위치와 **묶는 방향**을 함께 본다",
+      narration: "최댓값을 4.0에서 16.0으로 바꾸면 12.0과 0.47 중 어느 쪽의 오차가 커질까? 40GiB를 q8_0 KV로 채우면 몇 토큰이 들어갈까? 키와 값을 모두 토큰 방향으로 묶으면 왜 불리할까?",
       mentions: ["묶는 방향"],
     },
   ],

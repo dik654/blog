@@ -29,7 +29,8 @@ function scene(index: number, reqRole: string, activeRole?: string) {
     if (i === 0) return { ...slot, role: reqRole, tone: index === 0 ? "accent" : "base" };
     return { ...slot, role: i === index && activeRole ? activeRole : ROLES[i - 1], tone: i === index ? "accent" : "muted" };
   });
-  const edges = SLOTS.slice(1, index + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 여섯 장은 한 요청의 연속 처리 단계가 아니다. 아래쪽 칸까지 직선을 그리면 다른 칸을 지난다.
+  const edges = index > 0 && index <= 3 ? [{ from: "req", to: SLOTS[index].id }] : [];
   const last = edges[edges.length - 1];
   return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[index].id] };
 }
@@ -41,45 +42,45 @@ export const THEORY_EXTEND_FLOW_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "요청 하나",
-      title: "요청 하나가 기본 구조를 고쳐 쓰는 여섯 장을 차례로 지나간다",
-      subtitle: "부의 흐름: 출력 형식에서 모델 구조까지",
+      title: "출력 형식과 문맥 길이, 비용에 따라 필요한 방법이 달라진다",
+      subtitle: "출력 조건부터 실제 모델의 부품 조합까지",
       diagram: scene(0, "한 건"),
-      takeaway: "**요청 하나**가 기본 구조를 고쳐 쓰는 여섯 장을 지난다",
-      narration: "5부는 출력 형식, 긴 문맥, 전문가 분할처럼 기본 구조를 고쳐 쓰는 방법을 다룬다. 요청 하나를 놓고 구조를 어디서 어떻게 바꾸는지 여섯 장을 따라간다.",
+      takeaway: "**요청 하나**를 처리할 때 무엇이 문제인지 먼저 가린다",
+      narration: "요청 하나가 정해진 형식을 지켜야 할 때와 긴 문맥을 읽어야 할 때는 필요한 방법이 다르다. 토큰마다 계산할 전문가를 고르는 일, 생각에 쓸 비용을 따지는 일, 모델의 크기와 구조를 정하는 일도 각각의 예로 살펴본다.",
       mentions: ["요청 하나", "긴 문맥"],
     },
     {
       label: "14장",
       title: "문법으로 허용 토큰을 걸러 JSON 같은 형식을 지키게 한다",
-      subtitle: "다음 층에서 확대: 14장의 본문 절 세 개",
-      diagram: scene(1, "형식 요청"),
+      subtitle: "14장 · 문법과 토큰 마스크, 요청별 검사",
+      diagram: scene(1, "JSON 배열"),
       takeaway: "**출력 형식**은 문법으로 허용 토큰을 걸러 지킨다",
-      narration: "14장은 문법으로 다음에 올 수 있는 토큰만 남겨 모델이 JSON 같은 형식을 어기지 못하게 하는 방법이다. 본문은 문법, 토크나이저와 마스크, 서빙 세 글이다.",
+      narration: "JSON 배열을 쓰는 중이라면 문법에 맞는 다음 토큰만 후보로 남긴다. 출력 형식을 지키려면 서버도 요청마다 문법을 어디까지 읽었는지 따로 기억해야 한다.",
       mentions: ["출력 형식"],
     },
     {
       label: "15장",
-      title: "기록이 길이에 비례해 늘지 않게 어텐션을 바꾼다",
-      subtitle: "다음 층에서 확대: 15장의 본문 절 두 개",
-      diagram: scene(2, "긴 문맥", "압축·범위 제한"),
+      title: "기록을 압축하거나 읽을 위치를 줄인다",
+      subtitle: "15장 · 고정 크기의 상태와 일부 위치만 보는 어텐션",
+      diagram: scene(2, "길어진 기록", "압축·범위 제한"),
       takeaway: "**긴 문맥**은 기록을 압축하거나 볼 범위를 제한한다",
-      narration: "15장은 문맥이 길어져도 어텐션의 기록이 같이 불어나지 않게 하는 방법이다. 첫 글은 기록을 고정 크기 state로 눌러 담는 선형 어텐션과 SSM이고, 둘째 글은 볼 토큰을 창과 희소 패턴으로 미리 줄이는 방법이다.",
+      narration: "긴 문맥을 다루는 첫 방법은 선형 어텐션이나 SSM으로 이전 기록을 고정 크기의 상태에 담는 것이다. 다른 방법은 기록을 그대로 두되 최근 토큰이나 미리 정한 위치만 골라 읽는 것이다.",
       mentions: ["긴 문맥"],
     },
     {
       label: "16장",
       title: "토큰마다 일부 전문가만 계산해 크기와 비용을 분리한다",
-      subtitle: "다음 층에서 확대: 16장의 본문 절 하나",
-      diagram: scene(3, "전문가 선택"),
+      subtitle: "16장 · Mixture-of-Experts가 고르는 전문가",
+      diagram: scene(3, "FFN 앞의 토큰"),
       takeaway: "**전문가 분할**은 모델 크기와 계산 비용을 분리한다",
-      narration: "16장은 모델을 여러 전문가로 나누고 토큰마다 일부만 계산하게 하는 구조다. 이렇게 하면 모델의 크기와 한 토큰의 계산 비용을 따로 키울 수 있다. 본문은 Mixture-of-Experts 한 글이다.",
+      narration: "전문가 분할은 모델 안에 여러 전문가를 두고 토큰마다 일부만 골라 계산한다. 전체 모델을 키워도 토큰 하나를 처리하는 계산량이 같은 비율로 늘지는 않는다.",
       mentions: ["전문가 분할", "일부"],
     },
     {
       label: "17장",
       title: "생각 토큰과 노력 설정이 비용과 지연에 주는 영향을 센다",
-      subtitle: "다음 층에서 확대: 17장의 본문 절 세 개",
-      diagram: scene(4, "생각 더 씀"),
+      subtitle: "17장 · 모델 효율과 생각 토큰, 풀어낸 과제당 비용",
+      diagram: scene(4, "과제 한 건"),
       takeaway: "**생각 비용**은 풀린 과제 하나당 값으로 센다",
       narration: "17장은 답하기 전에 쓰는 생각 토큰과 노력 설정이 비용과 지연에 미치는 영향을 다룬다. 이득이 나오는 곳을 짚은 뒤, 풀린 과제 하나당 값으로 작은 모델과 큰 모델을 견준다.",
       mentions: ["생각 비용"],
@@ -87,19 +88,19 @@ export const THEORY_EXTEND_FLOW_SHORT: ShortExplainerSpec = {
     {
       label: "18장",
       title: "단어표·깊이·폭·맥락 저장량으로 작은 모델의 예산을 계산한다",
-      subtitle: "다음 층에서 확대: 18장의 본문 절 하나",
-      diagram: scene(5, "작은 모델로"),
+      subtitle: "18장 · 작은 언어 모델의 설계 예산",
+      diagram: scene(5, "크기 한도"),
       takeaway: "**작은 모델**은 무엇을 줄였는지로 예산을 센다",
-      narration: "18장은 수억에서 수십억 파라미터 모델이 단어표, 깊이, 폭, 맥락 저장량에서 무엇을 줄여 만들어지는지 예산으로 계산한다. 본문은 작은 언어 모델 설계 한 글이다.",
+      narration: "수억에서 수십억 개의 매개변수를 가진 작은 모델을 설계한다. 예산에 맞추려면 단어표, 깊이와 폭, 문맥을 저장할 공간을 각각 얼마나 줄일지 계산한다.",
       mentions: ["작은 모델", "예산"],
     },
     {
       label: "19장",
       title: "앞 장의 부품이 실제 모델에서 어떻게 조합되는지 읽는다",
-      subtitle: "다음 층에서 확대: 19장의 본문 절 두 개",
-      diagram: scene(6, "구조 읽기"),
+      subtitle: "19장 · Kimi K3와 Motif 3의 구조",
+      diagram: scene(6, "모델별 토큰 처리"),
       takeaway: "**모델 구조**는 앞 장의 부품을 한 모델에 조합한다",
-      narration: "19장은 앞 장들의 부품이 실제 모델에서 어떻게 함께 쓰이는지 읽는다. 본문은 Kimi K3와 Motif 3의 구조 두 글이다.",
+      narration: "두 모델 구조를 따로 살펴본다. Kimi K3와 Motif 3에서 토큰 하나를 처리할 때 과거 토큰, 이전 층, 전문가 사이에 어떤 정보가 오가는지 따라가며 각 부품의 역할을 확인한다.",
       mentions: ["모델 구조", "부품"],
     },
   ],

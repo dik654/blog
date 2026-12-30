@@ -31,9 +31,9 @@ export default function LlmAsAJudgeArticle() {
         <PositionBiasViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            같은 질문에 대한 답변 A와 B를 judge model에 넣어 본다. A를 먼저 보여 준 첫 판정에서
-            judge는 A를 승자로 골랐는데, 두 답변의 내용은 그대로 둔 채 순서만 바꿔 B를 앞자리에
-            놓자 이번에는 B를 골랐다.
+            같은 질문에 대한 두 답변 A와 B를 평가 모델에 보여 준다.
+            A를 앞에 놓으니 모델은 A를 골랐다.
+            답변의 내용은 그대로 두고 B를 앞에 놓자 이번에는 B를 골랐다.
           </p>
           <p className="font-semibold">그림을 넘기기 전에 세 가지를 예측해 보자.</p>
           <ol>
@@ -58,34 +58,34 @@ export default function LlmAsAJudgeArticle() {
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            이렇게 사람 대신 model이 점수나 승패를 정하는 방법이 LLM-as-a-judge다.{" "}
+            이렇게 언어 모델에 답변의 점수나 승패를 정하게 하는 방법을 LLM-as-a-judge라고 한다.{" "}
             <Link to="/cs/ai/llm-evaluation-criteria-and-methods#pointwise-pairwise-ranking">앞
-            글</Link>의 비교 방식에 judge model을 끼워 넣은 뒤, rubric과 순서 교환으로 판정 조건을
-            고정하고 사람 평가와 얼마나 맞는지까지 확인한다.
+            글</Link>에서 본 비교 방식으로 모델이 두 답변을 평가한다. 평가 기준을 미리 정하고 순서도 바꿔 가며
+            사람의 판단과 얼마나 일치하는지 확인한다.
           </p>
         </div>
       </section>
 
       <section id="rubric" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Evaluation Rubric 은 judge 에게 무엇을 볼지 적어 주는 지시문이다
+          평가표에는 무엇을 어떤 순서로 볼지 적는다
         </h2>
         <ShortExplainer spec={RUBRIC_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Evaluation rubric 은 정확성·관련성·깊이 같은 어떤 기준을, 어떤 순서와 척도로 볼지
-            judge 에게 미리 적어 주는 지시문이다. Rubric 없이 "어느 쪽이 더 나은가요"만 물으면
-            judge 는 길이나 어조 같은 표면 특징에 기대기 쉽다.
+            평가표(Evaluation Rubric)는 정확성, 관련성, 깊이 중 무엇부터 살펴볼지,
+            점수는 어떤 척도로 매길지 평가 모델에 미리 알려 주는 지시문이다.
+            “어느 쪽이 더 나은가요?”라고만 물으면 모델은 답의 길이나 어조에 기대기 쉽다.
           </p>
           <p>
-            G-Eval 은 rubric 설계 쪽에서 답을 찾았다. 평가 기준을 단계별 질문으로 풀어 쓰고, judge 가
-            그 순서대로 생각을 적은 다음(chain-of-thought) 정해진 양식에 점수를 채우게 한다(form-filling).
-            요약 품질 평가에서 사람과의 Spearman 상관이 0.514 였고, 이전 자동 metric 들을 앞섰다.
+            G-Eval은 평가 기준을 단계별 질문으로 풀어 쓴다. 모델은 그 순서대로 판단 과정을 적고
+            정해진 양식에 점수를 채운다. 요약 품질을 평가한 결과 사람의 점수와 스피어만 순위 상관계수가
+            0.514로, 비교한 기존 자동 평가 지표보다 높았다.
           </p>
           <p>
-            다만 rubric 이 있다고 해서 judge 가 그것을 실제로 따르는 것은 아니다. 다음 절의
-            position·verbosity·self-preference bias 는 모두 rubric 이 있는 상태에서도 관찰된
-            현상이다.
+            평가표가 있어도 모델이 그 기준을 따르는지 확인해야 한다. 답을 보여 준 순서나 길이,
+            답을 쓴 모델의 계열에 따라 판정이 달라지는 현상은 평가표를 받은 상태에서도 나타났다.
+            먼저 두 답을 보여 주는 순서만 바꿔 본다.
           </p>
         </div>
         <div id="paper-geval" className="not-prose my-8 scroll-mt-24">
@@ -110,14 +110,14 @@ export default function LlmAsAJudgeArticle() {
 
       <section id="position-bias" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Position Bias 는 순서만 바꿔도 같은 답의 판정이 달라지는 편향이다
+          같은 답인데 순서를 바꾸면 판정도 달라질까?
         </h2>
         <PositionConsistencyViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Judge bias 는 답의 실제 품질과 상관없이 judge 의 판정을 한쪽으로 기울이는 체계적
-            오차다. 가장 뚜렷한 것이 position bias 인데, 같은 두 답변을 A·B 순서만 바꿔 다시
-            넣어도 judge 의 승자가 바뀐다.
+            답변의 품질과 관계없이 평가 모델의 판정이 한쪽으로 기울면 이를 평가 편향(judge bias)이라고 한다.
+            앞의 A와 B처럼 내용이 같은 답을 보여 주는 순서만 바꿔도 승자가 달라지는 경우가 있다.
+            이런 현상을 위치 편향(position bias)이라고 한다.
           </p>
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -168,15 +168,15 @@ export default function LlmAsAJudgeArticle() {
 
       <section id="verbosity-self-preference" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Verbosity Bias 는 긴 답을, Self-Preference Bias 는 제 계열의 답을 편든다
+          긴 답이나 자기와 같은 계열의 모델이 쓴 답을 선호할까?
         </h2>
         <ShortExplainer spec={BIAS_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Rubric 이 요구하는 품질과 상관없이 더 길고 장황한 답을 judge 가 우대하는 것이
-            verbosity bias, judge 가 자신과 같은 model 계열이 낸 답을 우대하는 것이
-            self-preference bias 다. 둘 다 <Link to="#paper-mtbench">앞 절 MT-Bench 실험</Link>
-            에서 함께 측정됐다.
+            답변이 얼마나 좋은지와 관계없이 긴 답을 더 높게 평가하는 경향을 장황성 편향(verbosity bias)이라고 한다.
+            평가 모델이 자기와 같은 계열의 모델이 쓴 답을 더 높게 평가하는 경향은 자기 선호 편향(self-preference bias)이다.
+            <Link to="#paper-mtbench">앞 절의 MT-Bench 실험</Link>에서는 두 편향이
+            얼마나 나타나는지 함께 측정했다.
           </p>
           <p>
             반복 목록으로 분량만 늘리고 내용은 비슷하게 만든 공격 답변에 GPT-4 judge 는 8.7% 만
@@ -214,30 +214,30 @@ export default function LlmAsAJudgeArticle() {
 
       <section id="calibration" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Judge Calibration 은 human agreement 로 judge 를 사람 기준에 맞추는 작업이다
+          모델의 판정을 사람의 평가와 대조한다
         </h2>
         <ShortExplainer spec={CALIB_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Judge calibration 은 judge 의 판정을 그대로 믿지 않는 데서 출발한다. 사람이 매긴 기준과
-            얼마나 일치하는지(agreement rate, 상관계수)를 먼저 재고, 그 결과를 보며 이 judge 를 쓸지,
-            rubric 을 고칠지, 비대칭을 어떻게 보정할지 정한다.
+            평가 모델을 보정할 때는 우선 같은 답에 사람과 모델이 내린 판단을 대조한다.
+            승패가 얼마나 자주 일치하는지, 점수 사이에 어떤 상관관계가 있는지 잰다.
+            결과를 보고 이 모델을 계속 쓸지, 평가표를 바꿀지, 어느 쪽으로 기우는 판정을 어떻게 보정할지 정한다.
           </p>
           <p>
-            앞에서 본 숫자들이 바로 calibration 의 결과다. GPT-4 judge 는 MT-Bench 에서 사람과 85%,
-            Chatbot Arena 에서 87%(단일 답변 채점은 95%) 일치했고, G-Eval 은 요약에서 사람과
-            Spearman 0.514 를 기록했다.
+            GPT-4의 판정은 MT-Bench에서 사람과 85% 일치했다.
+            Chatbot Arena에서는 일치율이 87%였고, 단일 답변을 채점할 때는 95%였다.
+            G-Eval의 요약 평가 점수와 사람이 매긴 점수의 스피어만 순위 상관계수는 0.514였다.
           </p>
           <p>
-            같은 MT-Bench 조건에서 잰 사람-사람 일치율 81% 보다 85% 가 높으니, judge 는 적어도 사람
-            두 명이 서로 맞는 정도만큼은 믿을 만하다. 87%·95% 는 데이터나 채점 방식이 달라 이 81% 와
-            바로 견줄 수 없다. 그렇다고 언제나 옳다는 보장까지 해 주는 숫자는 아니다.
+            같은 MT-Bench 조건에서 평가자 두 사람의 일치율은 81%였다. 사람과 모델 사이의 일치율 85%가 더 높았지만,
+            두 평가자가 같은 답을 골라도 그 답이 틀릴 수 있다. 앞서 본 87%와 95%는 자료나 채점 방식이 달라
+            이 81%와 직접 비교하기 어렵다.
           </p>
           <p>
-            Calibration 은 세 조각을 함께 쓴다. Rubric 으로 볼 기준을 고정하고, 순서를 두 번 돌려
-            position bias 를 상쇄한 뒤, 사람 labeled sample 로 agreement rate 를 주기적으로 다시
-            확인한다. 셋 중 하나만 있으면 judge 의 판정이 특정 task·model 조합에서만 우연히 맞을
-            위험이 남는다.
+            먼저 평가표로 채점 기준을 고정한다. 같은 답변을 순서를 바꿔 두 번 보여 주고,
+            순서에 따라 판정이 달라지면 한쪽으로 성급히 결론 내리지 않는다.
+            사람이 직접 채점한 표본으로 일치율도 주기적으로 다시 잰다.
+            그래야 특정 과제와 모델의 조합에서만 우연히 판정이 맞아떨어진 경우를 알아챌 수 있다.
           </p>
         </div>
         <TermBreakdown

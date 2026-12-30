@@ -6,7 +6,7 @@ export default function FragmentationViz() {
     <figure data-viz="paged-kv-fragmentation" className="not-prose my-12 overflow-hidden rounded-xl border border-border/70 bg-card">
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">VARIABLE-LENGTH KV STATE</p>
-        <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">최대 길이 예약 대신 request 길이를 따라 늘어나는 fixed-size block</h3>
+        <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">요청 길이에 맞춰 고정 크기 블록을 하나씩 늘린다</h3>
       </figcaption>
       <div className="grid gap-6 p-5 sm:p-7 grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))]">
         <article className="min-w-0 rounded-lg border bg-background p-5">

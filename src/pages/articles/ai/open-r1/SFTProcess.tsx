@@ -13,7 +13,7 @@ export default function SFTProcess() {
   return (
     <section id="sft-process" data-teach-level="mechanism" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        SFT는 정답 규칙보다 teacher trace의 token distribution을 학습한다
+        SFT는 교사 모델이 생성한 풀이에서 토큰의 분포를 배운다
       </h2>
 
       <SFTBoundaryViz />
@@ -26,9 +26,9 @@ export default function SFTProcess() {
           그렇다고 SFT trace가 faithful한 내부 추론을 증명하지는 않는다. Final answer가 맞다는 verifier 판정이 중간 설명의 모든 문장이 옳다는 보증은 아니다. Student는 teacher가 자주 쓰는 표현·길이·형식의 shortcut까지 함께 배울 수 있다.
         </p>
         <p className="leading-8">
-          일반 SFT의 response-only loss·teacher forcing·packing 경계는
-          <a href="/cs/ai/supervised-fine-tuning"> SFT 정본 글</a>이 소유하고,
-          teacher가 생성한 문자열을 student tokenizer로 다시 encode하는 일반
+          응답에만 손실을 매기는 방법과 정답을 입력으로 쓰는 방법, 예시를 묶을 때 지킬 경계는
+          <a href="/cs/ai/supervised-fine-tuning"> SFT 글</a>에서,
+          교사 모델이 만든 문자열을 학생 모델의 토크나이저로 다시 변환하는
           원리는 <a href="/cs/ai/knowledge-distillation">지식 증류 글</a>에서 다룬다. 이 절은 그 두 원리를 Open-R1 reasoning trace에 적용할 때 chat template·EOS·길이 budget이 어떻게 재현 조건이 되는지에 집중한다.
         </p>
       </div>
@@ -103,7 +103,7 @@ Z&=\underbrace{\sum_{t=1}^{T}m_t}_{\text{학습할 token 수}}\\
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Cold start는 필수가 아니라 reward accessibility 선택이다</h3>
+        <h3>처음부터 보상을 받을 수 있는지 살펴보고 예비 학습을 결정한다</h3>
         <p className="leading-8">
           R1-Zero의 특징은 SFT 없이 base model에 RL을 적용한 데 있다. 다만 초기 policy가 parser가 읽을 만한 답이나 code를 거의 만들지 못하면 reward는 대부분 0이다.
         </p>
@@ -111,7 +111,7 @@ Z&=\underbrace{\sum_{t=1}^{T}m_t}_{\text{학습할 token 수}}\\
           이럴 때 작은 cold-start SFT는 “정답을 가르친다”기보다 verifier가 가려낼 수 있는 output 영역으로 policy를 옮기는 일이다. verifiable output을 이미 충분히 만드는 base model이라면 SFT 없이 RL이 일으키는 변화를 관찰하기도 한다.
         </p>
 
-        <h3>YAML 숫자를 복사하기 전에 token budget을 다시 계산한다</h3>
+        <h3>YAML 설정값을 가져오기 전에 쓸 수 있는 토큰 수를 다시 계산한다</h3>
       </div>
 
       <GlobalBatchViz />

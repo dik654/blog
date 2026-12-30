@@ -62,7 +62,7 @@ export default function LoadGapViz() {
     <SceneShell
       eyebrow="세 숫자 다시 읽기"
       title="바쁜 CPU 0.8개와 load 3 사이의 2.2개는 어디 있을까"
-      description="두 막대의 한 칸은 CPU 또는 task 하나다. load는 R(실행 가능)과 D(깨울 수 없는 잠)를 센다."
+      description="칸 하나는 CPU 한 개 또는 작업 하나다. 부하 계산에는 R(실행 가능)과 D(깨울 수 없는 대기)가 들어간다."
       ariaLabel="CPU 사용률, load average, 그 차이와 압축 작업의 몫"
       scenes={SCENES}
       render={(active) => (

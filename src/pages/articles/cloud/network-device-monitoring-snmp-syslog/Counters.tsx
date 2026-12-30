@@ -22,7 +22,7 @@ export default function Counters() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 두 표본에서 사용률까지"
+          title="두 표본으로 포트 사용률을 계산한다"
           question="5분 간격으로 읽은 누적 바이트 두 값에서 그 5분의 평균 속도와 사용률은 얼마일까?"
           scope="한 방향(받는 쪽)만 센다. 두 번 읽은 사이에 카운터가 한 바퀴 돌지 않았고 장비가 재부팅되지 않았다고 본다."
           steps={[
@@ -62,7 +62,7 @@ export default function Counters() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 한 바퀴에 걸리는 시간"
+          title="카운터가 한 바퀴 도는 데 걸리는 시간"
           question="받은 바이트를 세는 32비트 카운터는 선이 가득 찼을 때 몇 초에 한 바퀴를 돌까?"
           scope="선이 계속 가득 차 있다고 보는 가장 빠른 경우다. 실제 사용률이 낮으면 그만큼 오래 걸린다."
           steps={[

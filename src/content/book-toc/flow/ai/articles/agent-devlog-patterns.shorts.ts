@@ -1,7 +1,7 @@
 // 장면 1 overview, 장면 2 question-owner, 장면 3 promotion, 장면 4 agent-review
 /**
  * 글 머리 큰 그림: ai/agent-devlog-patterns(3권 8장의 사례 글). 장 흐름(chapter-memory)의 "세션 너머" 칸(C1·R0)에서 갈라지는 글이라 zoom.origin이 그 칸 가운데(222, 25)다.
- * 주인공 "요청 하나"는 장 그림과 같은 C0·R0에 있고, 구체물 run-1842 사건이 원문 → 정본 → 승격 → 검토를 지난다.
+ * 주인공 "실행 기록"은 장 그림과 같은 C0·R0에 있고, 구체물 run-1842 사건이 원문 → 정본 → 승격 → 검토를 지난다.
  */
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
@@ -9,7 +9,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 const ZOOM = { path: ["3권 에이전트", "세션 너머", "갈라짐"], origin: { x: 222, y: 25 } } as const;
 
 const NODES: readonly ShortNode[] = [
-  { id: "req", label: "요청 하나", role: "테스트 고쳐 줘", x: C[0], y: R[0] },
+  { id: "req", label: "실행 기록", role: "작업 원문", x: C[0], y: R[0] },
   { id: "main", label: "세션 너머", role: "8장의 본 흐름", x: C[1], y: R[0] },
   { id: "br", label: "관찰과 해석", role: "run-1842", x: C[1], y: R[1] },
   { id: "one", label: "정본 하나", role: "질문마다", x: C[0], y: R[1] },
@@ -46,8 +46,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 관찰과 해석을 나눔",
       diagram: frame(["req", "main", "br"], "br"),
       takeaway: "**관찰과 해석**을 먼저 나눈다",
-      narration: "요청 하나가 겪은 일을 다음 세션에 남기려 한다. run-1842의 원문을 먼저 고정하고 원인 해석은 따로 둔다.",
-      mentions: ["요청 하나", "run-1842", "해석"],
+      narration: "다음 세션에서 참고할 실행 기록을 남긴다. run-1842의 원문을 먼저 고정하고 원인 해석은 따로 둔다.",
+      mentions: ["실행 기록", "run-1842", "해석"],
     },
     {
       label: "정본",

@@ -31,10 +31,10 @@ export default function ModernArticle() {
         question="이미지에서 컵을 찾은 결과가 실제 로봇의 안전한 움직임이 되려면 어떤 계약을 더 통과해야 할까?"
         fixture="‘컵을 집어’라는 한 요청이 의미·3D 좌표·행동·제어·재관측을 통과하는 과정을 따라간다."
         parentHref="/cs/ai/multimodal-retrieval-and-visual-grounding#grounding"
-        parentLabel="문장과 이미지 영역을 연결하는 grounding"
+        parentLabel="문장과 이미지 영역을 연결하는 그라운딩"
       />
       <section id="overview" className="scroll-mt-20 space-y-7">
-        <h2 className="text-2xl font-bold">컵을 알아보는 것과 집는 것 사이에는 다섯 개의 실행 계약이 있다</h2>
+        <h2 className="text-2xl font-bold">컵을 알아본 로봇이 컵을 집기까지 맞춰야 할 다섯 가지 조건</h2>
         <EmbodimentGapViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
@@ -125,7 +125,7 @@ export default function ModernArticle() {
 
       <section id="action-interface" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>1단계 · 로봇이 소비할 행동 인터페이스를 먼저 맞춘다</h2>
+          <h2>1단계 · 로봇이 받을 행동 값의 형식부터 맞춘다</h2>
         </div>
         <ShortExplainer spec={ACTION_INTERFACE_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -143,8 +143,8 @@ export default function ModernArticle() {
           </p>
           <p className="leading-8">
             이 순서는 세대 교체가 아니다. 다중 모드(multimodal) 행동을 표현하는 능력, 반복 표본 추출의 비용,
-            제어 주기, 시연 수가 함께 맞아야 한다. flow matching의 일반 목적함수는
-            <Link to="/cs/ai/diffusion-continuous-time#flow-matching">별도 정본 글</Link>에서 재사용한다.
+            제어 주기, 시연 수가 함께 맞아야 한다. 플로 매칭의 일반 목적 함수는
+            <Link to="/cs/ai/diffusion-continuous-time#flow-matching">연속 시간 확산의 플로 매칭 절</Link>에서 설명한다.
           </p>
           <p className="leading-8">
             언어 지시를 로봇 행동으로 옮기려면 서로 다른 세 grounding을 구분해야 한다. language grounding은
@@ -232,7 +232,7 @@ export default function ModernArticle() {
 
       <section id="embodiment-alignment" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>2단계 · 여러 로봇으로 하는 사전학습은 적응의 시작점을 바꿀 뿐이다</h2>
+          <h2>2단계 · 여러 로봇으로 사전 학습하면 새 로봇에 적응하는 출발점이 달라진다</h2>
         </div>
         <ShortExplainer spec={EMBODIMENT_ALIGNMENT_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -301,7 +301,7 @@ export default function ModernArticle() {
 
       <section id="system-boundary" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>3단계 · 파운데이션 모델과 기존 로봇 스택은 일을 어떻게 나눌까</h2>
+          <h2>3단계 · 파운데이션 모델과 기존 로봇 제어기는 어떻게 일을 나눌까?</h2>
         </div>
         <SystemBoundaryViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -447,7 +447,7 @@ p_w&=\underbrace{T_{wc}p_c}_{\text{world·map frame으로 변환}}
 
       <section id="closed-loop-release" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>5단계 · 출시는 closed-loop trajectory로 판정한다</h2>
+          <h2>5단계 · 실행과 관측을 반복한 기록으로 출시 여부를 판단한다</h2>
         </div>
         <ControlTickViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

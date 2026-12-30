@@ -19,7 +19,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 옆 서버는 되는데 다른 망만 안 될 때</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 옆 서버에는 연결되는데 다른 망에만 연결되지 않는 이유</h2>
         <ShortExplainer spec={ADDR_SUMMARY_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -38,7 +38,7 @@ export default function Opening() {
       </section>
 
       <section id="arp-resolve" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. ARP, IP 주소의 주인에게 MAC을 묻는 법</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. ARP는 IP 주소를 쓰는 장치에 MAC 주소를 묻는다</h2>
         <ShortExplainer spec={ARP_RESOLVE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -67,7 +67,7 @@ export default function Opening() {
       </section>
 
       <section id="subnet-calc" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 접두 길이가 1 늘면 망은 반으로 쪼개진다</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 접두 길이가 1 늘면 주소 공간이 반으로 나뉜다</h2>
         <ShortExplainer spec={SUBNET_SPLIT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

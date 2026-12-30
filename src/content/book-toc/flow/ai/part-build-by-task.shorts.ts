@@ -21,7 +21,8 @@ function focus(active: number, roles: Partial<Record<number, string>> = {}) {
     role: roles[i] ?? slot.role,
     tone: i === active ? "accent" : i < active ? "base" : "muted",
   }));
-  const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 표, 사진, 문장은 각각 다른 과제의 입력이다.
+  const edges = active > 0 && active <= 3 ? [{ from: SLOTS[0].id, to: SLOTS[active].id }] : [];
   const last = edges[edges.length - 1];
   return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[active].id] };
 }
@@ -33,11 +34,11 @@ export const BUILD_BY_TASK_FLOW_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "입력",
-      title: "데이터를 읽고 검증을 정한 뒤 과제를 만난다",
+      title: "표와 사진, 문장을 각각 어떤 모델로 처리할까?",
       subtitle: "표와 사진, 문장",
       diagram: focus(0),
-      takeaway: "**요청 하나**의 모양이 모델을 고르는 출발점이다",
-      narration: "1부에서 데이터와 검증 방법을 정했다. 이제 요청 하나가 표 한 줄, 사진 한 장, 문장 하나로 모양을 바꿔 들어오고, 모양마다 잘 맞는 모델이 달라진다.",
+      takeaway: "**요청 하나**에 담긴 입력과 원하는 출력부터 확인한다",
+      narration: "1부에서 익힌 검증 방법을 세 과제에 적용한다. 요청 하나의 입력이 표 한 줄인지, 사진 한 장인지, 문장 하나인지에 따라 필요한 출력과 모델이 달라진다.",
       mentions: ["요청 하나"],
     },
     {
@@ -55,7 +56,7 @@ export const BUILD_BY_TASK_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "다음 층에서 확대: 9장의 글 여섯 편",
       diagram: focus(2, { 0: "사진 한 장" }),
       takeaway: "**이미지 분류**는 데이터 경계부터 백본 선택까지 간다",
-      narration: "9장에서는 사진 한 장이 들어온다. 이미지 분류는 같은 대상이 학습과 검증에 섞이지 않게 나눈 다음 비용과 확률 판정, 백본 선택을 차례로 다룬다.",
+      narration: "이미지 분류의 예로 상품 사진 한 장을 받는다. 보정해 합친 신발 확률이 .6935라면 자동 분류 기준 .700에 못 미쳐 검토를 기다린다. 같은 상품이 학습과 검증에 섞이지 않도록 먼저 나누고, 사진을 처리하는 비용과 백본을 고르는 기준도 따진다.",
       mentions: ["이미지 분류", "사진 한 장"],
     },
     {
@@ -64,7 +65,7 @@ export const BUILD_BY_TASK_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "다음 층에서 확대: 10장의 글 여섯 편",
       diagram: focus(3, { 0: "문장 하나" }),
       takeaway: "**임베딩 검색**은 가까움의 뜻을 학습으로 정한다",
-      narration: "10장의 입력은 문장 하나다. 임베딩 검색은 문장을 벡터로 바꾸고 무엇이 가까워야 하는지 가르친 뒤, 많은 문서에서 찾고 채점한다.",
+      narration: "임베딩 검색의 한 예로 문장 하나를 받아 가까운 문서를 찾는다. 어떤 문서가 가까워야 하는지 가르치고, 정답 문서를 몇 개 찾았는지와 각각 몇 위에 나왔는지 확인한다.",
       mentions: ["임베딩 검색", "문장 하나"],
     },
   ],

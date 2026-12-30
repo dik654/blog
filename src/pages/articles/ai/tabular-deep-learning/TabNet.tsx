@@ -37,6 +37,12 @@ u^{(s)}&=\underbrace{P^{(s-1)}}_{\text{앞서 쓴 이력}}\odot\underbrace{h_s(a
 M^{(s)}&=\underbrace{\operatorname{sparsemax}\!\left(u^{(s)}\right)}_{\text{합 1, 일부는 정확히 0}},\\
 x^{(s)}&=\underbrace{M^{(s)}\odot x}_{\text{이번 step이 읽을 입력}}.
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          u^{(s)}=\underbrace{P^{(s-1)}}_{\text{앞서 쓴 이력}}\\[7pt]
+          {}\odot\underbrace{h_s(a^{(s-1)})}_{\text{직전 context의 score}},\\[10pt]
+          M^{(s)}=\underbrace{\operatorname{sparsemax}\!\left(u^{(s)}\right)}_{\text{합 1, 일부는 정확히 0}},\\[10pt]
+          x^{(s)}=\underbrace{M^{(s)}\odot x}_{\text{이번 step이 읽을 입력}}.
+        \end{gathered}`}
         operations={[
           {
             expression: String.raw`P^{(s-1)}\odot h_s(a^{(s-1)})`,
@@ -116,6 +122,11 @@ P^{(s)}&=P^{(s-1)}\odot\left(\gamma-M^{(s)}\right).
 P^{(0)}&=\underbrace{\mathbf 1}_{\text{모든 feature 동일 출발}},\\
 P^{(s)}&=\underbrace{P^{(s-1)}}_{\text{지금까지 남은 prior}}\odot\underbrace{\left(\gamma-M^{(s)}\right)}_{\text{이번에 쓴 만큼 깎음}}.
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          P^{(0)}=\underbrace{\mathbf 1}_{\text{모든 feature 동일 출발}},\\[10pt]
+          P^{(s)}=\underbrace{P^{(s-1)}}_{\text{지금까지 남은 prior}}\\[7pt]
+          {}\odot\underbrace{\left(\gamma-M^{(s)}\right)}_{\text{이번에 쓴 만큼 깎음}}.
+        \end{gathered}`}
         operations={[
           {
             expression: String.raw`\mathbf 1`,

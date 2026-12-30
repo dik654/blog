@@ -49,8 +49,8 @@ export default function WritePathViz() {
   return (
     <VizFrame
       eyebrow="Write path · 100 MiB · ext4 data=ordered"
-      title="write()는 page cache에 적고 돌아오며, 디스크에 닿는 때는 만료 아니면 fsync뿐이다"
-      description="100 MiB가 지금 어디에 있는지를 세 칸으로 나눠 보인다. 왼쪽부터 page cache의 dirty page, 장치로 가는 중, 디스크에 닿은 양이다."
+      title="이 예에서 write()는 페이지 캐시에 쓴 뒤 반환하고, 만료되거나 fsync를 부르면 디스크에 쓴다"
+      description="100 MiB 중 페이지 캐시에 남은 양과 전송 중인 양, 디스크에 도착한 양을 왼쪽부터 표시한다."
       note="(가정) dirtyable 메모리 12,288 MiB, dirty_background_ratio 10, dirty_expire_centisecs 3000, dirty_writeback_centisecs 500, ext4 기본 옵션(data=ordered, commit=5, delalloc), 장치 500 MB/s."
     >
       <div
@@ -58,7 +58,7 @@ export default function WritePathViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="100 MiB 쓰기가 page cache에서 디스크로 가는 경로"
+        aria-label="페이지 캐시에서 디스크까지 100 MiB가 이동하는 경로"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

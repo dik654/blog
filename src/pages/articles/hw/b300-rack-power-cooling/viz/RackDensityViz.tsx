@@ -11,8 +11,8 @@ const BAND_LOW = 30;
 const BAND_HIGH = 40;
 
 const LAYOUTS = [
-  { key: "dc", title: "DC 고밀도 · rack당 4대", racks: 4, perRack: 4, color: "#2563eb" },
-  { key: "ac", title: "AC 저밀도 · rack당 2대", racks: 8, perRack: 2, color: "#0f766e" },
+  { key: "dc", title: "DC 고밀도 · 랙당 4대", racks: 4, perRack: 4, color: "#2563eb" },
+  { key: "ac", title: "AC 저밀도 · 랙당 2대", racks: 8, perRack: 2, color: "#0f766e" },
 ] as const;
 
 const BARS = [
@@ -78,7 +78,7 @@ export default function RackDensityViz() {
   return (
     <SceneShell
       eyebrow="같은 16대, 다른 rack 수"
-      title="서버 16대를 rack에 몇 대씩 넣느냐가 rack당 kW를 정한다"
+      title="서버 16대를 랙에 몇 대씩 넣느냐에 따라 랙당 전력(kW)이 달라진다"
       description="작은 칸 하나가 B300 서버 한 대다. 아래 막대는 rack 하나가 받는 전력(kW)으로, 3절의 NVIDIA 공개 planning 값(25°C 공급 공기 기준 추정)을 그대로 곱한 것이다. 스위치·스토리지·냉각 장치 전력은 들어 있지 않다."
       ariaLabel="16대를 rack당 4대로 넣은 DC 고밀도안과 2대로 넣은 AC 저밀도안의 rack 수와 rack당 전력 비교"
       scenes={SCENES}

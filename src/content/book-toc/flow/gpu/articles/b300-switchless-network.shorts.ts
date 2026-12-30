@@ -15,7 +15,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "사건",
       title: "표시등이 켜져도 상대가 틀릴 수 있다",
-      subtitle: "1절 · 잘못 꽂힌 케이블",
+      subtitle: "잘못 꽂힌 케이블",
       diagram: {
         nodes: [N("n0", "집합 통신", "갈라짐", C[0], R[0], "muted"), N("n1", "노드 7 케이블", "노드 6에", C[1], R[0], "warn"), N("n2", "전체 작업", "시작 못 함", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -29,7 +29,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "경로",
       title: "라벨에서 collective까지 잇는다",
-      subtitle: "2절 · 끊김 없는 사슬",
+      subtitle: "끊김 없는 사슬",
       diagram: {
         nodes: [N("n0", "OSFP 라벨", "섀시", C[0], R[0]), N("n1", "RDMA device", "PCI·netdev", C[1], R[0], "accent"), N("n2", "collective", "GID·HCA", C[1], R[1])],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -43,7 +43,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "숫자",
       title: "8노드는 케이블 28개와 포트 7개다",
-      subtitle: "3절 · 8×7÷2",
+      subtitle: "8×7÷2",
       diagram: {
         nodes: [N("n0", "8노드", "완전연결", C[0], R[0]), N("n1", "케이블 28개", "물리", C[1], R[0], "accent"), N("n2", "논리 56개", "400G", C[1], R[1], "store")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -57,7 +57,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "세 관문",
       title: "세 관문을 차례로 통과한다",
-      subtitle: "4절 · 배선·식별·확장",
+      subtitle: "배선·식별·확장",
       diagram: {
         nodes: [N("n0", "배선 고정", "원장 하나", C[0], R[0]), N("n1", "경로 식별", "/30·GID", C[1], R[0], "accent"), N("n2", "넓혀 가기", "2→4→8", C[1], R[1], "store")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -71,7 +71,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "이유",
       title: "중앙 스위치가 없으면 오배선이 곧 변경",
-      subtitle: "5절 · 우회 없음",
+      subtitle: "우회 없음",
       diagram: {
         nodes: [N("n0", "중앙 스위치", "없음", C[0], R[0], "muted"), N("n1", "오배선", "곧 topology", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }],
@@ -85,7 +85,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "이름",
       title: "구조와 설정에 이름을 붙인다",
-      subtitle: "6절 · switchless",
+      subtitle: "switchless",
       diagram: {
         nodes: [N("n0", "Full mesh", "스위치 없이", C[0], R[0]), N("n1", "Port split", "2×400G", C[1], R[0], "accent"), N("n2", "GID 선택", "peer 기준", C[1], R[1])],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -99,7 +99,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "내부",
       title: "본문은 케이블에서 검증까지 내려간다",
-      subtitle: "7절 · 내부를 연다",
+      subtitle: "내부를 연다",
       diagram: {
         nodes: [N("n0", "케이블 원장", "양 끝", C[0], R[0]), N("n1", "주소 생성", "/30", C[1], R[0]), N("n2", "검증", "collective", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -113,7 +113,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "맡는 일",
       title: "스위치의 일을 host와 운영이 맡는다",
-      subtitle: "8절 · 책임 이동",
+      subtitle: "책임 이동",
       diagram: {
         nodes: [N("n0", "스위치 일", "발견·우회", C[0], R[0], "muted"), N("n1", "host 설정", "원장", C[1], R[0], "accent"), N("n2", "운영 절차", "장애 지도", C[1], R[1])],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -127,7 +127,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "포트",
       title: "물리 8개가 논리 16개가 된다",
-      subtitle: "9절 · port split",
+      subtitle: "port split",
       diagram: {
         nodes: [N("n0", "OSFP 8개", "800G", C[0], R[0]), N("n1", "논리 16개", "400G", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n1" }],
@@ -141,7 +141,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "규모",
       title: "노드가 늘면 pair 대역폭이 줄어든다",
-      subtitle: "10절 · c(N−1)≤8",
+      subtitle: "c(N−1)≤8",
       diagram: {
         nodes: [N("n0", "2노드", "pair당 8개", C[0], R[0]), N("n1", "4노드", "pair당 2개", C[1], R[0]), N("n2", "8노드", "pair당 1개", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -155,7 +155,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "주소",
       title: "논리 링크마다 /30 하나를 준다",
-      subtitle: "11절 · 노드 3↔7",
+      subtitle: "노드 3↔7",
       diagram: {
         nodes: [N("n0", "노드 3↔7", "a=3 b=7", C[0], R[0]), N("n1", "10.137.1.0/30", "link 1", C[1], R[0], "accent"), N("n2", "10.137.2.0/30", "link 2", C[1], R[1])],
         edges: [{ from: "n0", to: "n1" }, { from: "n0", to: "n2" }],
@@ -169,7 +169,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "GID",
       title: "상대와 같은 /30의 GID를 고른다",
-      subtitle: "12절 · NCCL",
+      subtitle: "NCCL",
       diagram: {
         nodes: [N("n0", "상대 GID", "10.137.2.2", C[0], R[0]), N("n1", "local GID", "같은 /30", C[1], R[0], "accent"), N("n2", "QP 생성", "의도한 길", C[1], R[1])],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -183,7 +183,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "측정",
       title: "측정값은 800GB/s 상한과 견준다",
-      subtitle: "13절 · busbw",
+      subtitle: "busbw",
       diagram: {
         nodes: [N("n0", "800GB/s", "16×400G", C[0], R[0], "accent"), N("n1", "busbw", "직접 측정", C[1], R[0]), N("n2", "비율", "검산값", C[1], R[1], "store")],
         edges: [{ from: "n0", to: "n2" }, { from: "n1", to: "n2" }],
@@ -197,7 +197,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "경계",
       title: "실험 직결망은 지원 범위 밖일 수 있다",
-      subtitle: "14절 · 운영",
+      subtitle: "운영",
       diagram: {
         nodes: [N("n0", "비검증 cable", "link-up", C[0], R[0], "warn"), N("n1", "vendor 지원", "범위 변동", C[1], R[0]), N("n2", "switched", "자동 우회", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -211,7 +211,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "드릴",
       title: "peer와 NCCL 선택을 대조한다",
-      subtitle: "15절 · 현장",
+      subtitle: "현장",
       diagram: {
         nodes: [N("n0", "정상 판독", "28 edge", C[0], R[0], "accent"), N("n1", "실패 판독", "peer 틀림", C[1], R[0], "warn"), N("n2", "케이블 수정", "2노드부터", C[1], R[1])],
         edges: [{ from: "n1", to: "n2" }, { from: "n0", to: "n1" }],

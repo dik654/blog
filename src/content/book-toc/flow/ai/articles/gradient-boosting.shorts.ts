@@ -4,11 +4,11 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: ai/gradient-boosting(4권 8장 8.1). 장 층의 "부스팅" 칸(C1·R0)을 확대한 그림이다.
- * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 55㎡ 집의 예측이다. 숫자는 모두 글에 있는 값(글의 가정)이다.
+ * 주인공 ‘집값 예측’(분홍 원 점, C0·R0)은 55㎡ 집의 예측이다. 숫자는 모두 글에 있는 값(글의 가정)이다.
  */
 const ZOOM = { path: ["4권 만들기", "표 데이터", "부스팅"], origin: { x: 222, y: 25 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const P = (role: string) => N("req", "요청 하나", role, C[0], R[0], "accent");
+const P = (role: string) => N("req", "집값 예측", role, C[0], R[0], "accent");
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-gbm",
@@ -20,9 +20,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "55㎡ 집의 예측에 새 나무를 더한다",
       subtitle: "잎 하나의 값만 쓴다",
       diagram: { nodes: [P("55㎡ 집 4억"), N("tree", "새 트리", "잎에서 2.4", C[1], R[1], "accent")], edges: [{ from: "tree", to: "req" }], pulses: [{ from: "tree", to: "req", kind: "payload" }], zoom: ZOOM, highlight: ["tree"] },
-      takeaway: "**요청 하나**는 **새 트리**의 잎 하나를 고른다",
-      narration: "요청 하나는 지금 4억이라고 예측한 55㎡ 집이다. 새 트리는 이 집이 들어간 잎에서 2.4를 내고, 그 일부만 더해 4.48억으로 고친다.",
-      mentions: ["요청 하나", "새 트리"],
+      takeaway: "**새 트리**의 잎에서 얻은 값으로 **집값 예측**을 고친다",
+      narration: "현재 집값 예측이 4억인 55㎡ 집을 보자. 새 트리는 이 집이 들어간 잎에서 2.4를 내고, 그 일부만 더해 4.48억으로 고친다.",
+      mentions: ["집값 예측", "새 트리"],
     },
     {
       label: "방향",

@@ -17,7 +17,7 @@ export default function CnnReceptiveArticle() {
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Receptive field는 출력 하나에 연결된 입력 범위다
+          수용 영역은 출력 하나에 연결된 입력의 범위다
         </h2>
         <ReceptiveFieldViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -55,15 +55,15 @@ export default function CnnReceptiveArticle() {
         <ContentBoundary article="cnn-receptive-fields" />
         <VisionFoundationLocator
           current="receptive"
-          question="위쪽 feature 한 칸은 원본 이미지의 몇 칸을 읽을 수 있을까?"
-          fixture="Stride 1인 3×3 layer 세 개를 쌓으면 이론상 범위가 3→5→7로 커진다. 이 값을 계산한 뒤 실제 영향과 구분한다."
+          question="위층의 특징 한 칸은 원본 이미지 몇 칸을 읽을 수 있을까?"
+          fixture="이동 간격이 1인 3×3 층 세 개를 쌓으면 이론상 범위가 3→5→7로 커진다. 이 값을 계산한 뒤 실제 영향 범위와 구분한다."
           parentHref="/cs/ai/cnn#output-geometry"
-          parentLabel="CNN의 output 좌표와 크기"
+          parentLabel="CNN의 출력 좌표와 크기"
         />
       </section>
       <section id="theoretical" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Layer마다 stride와 kernel span을 누적하는 방법
+          층마다 이동 간격과 커널이 덮는 폭을 누적하는 방법
         </h2>
         <StackedSpanViz />
         <ExplainedFormula
@@ -121,7 +121,7 @@ export default function CnnReceptiveArticle() {
       </section>
       <section id="effective" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          실제 영향은 gradient나 perturbation으로 재야 드러난다
+          기울기를 재거나 입력을 조금씩 바꿔 실제 영향을 확인한다
         </h2>
         <ShortExplainer spec={EFFECTIVE_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -147,8 +147,7 @@ export default function CnnReceptiveArticle() {
       </section>
       <section id="dilation" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Dilation은 span을 넓히지만 중간 좌표를 모두 읽는 dense kernel은
-          아니다
+          팽창 합성곱은 입력을 건너뛰며 더 넓은 영역을 읽는다
         </h2>
         <DilationGapViz />
         <TermBreakdown

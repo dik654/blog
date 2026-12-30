@@ -17,7 +17,7 @@ export default function Training({
   return (
     <section id="training" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        noise는 target에만 섞고, reference는 clean한 채로 이어붙인다
+        대상에만 잡음을 섞고 참조 이미지는 원래 상태로 이어 붙인다
       </h2>
 
       <ShortExplainer spec={TRAINING_HEAD_SHORT} />
@@ -92,7 +92,7 @@ export default function Training({
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Reference를 '과거'로 명시하는 negative position</h3>
+        <h3>음의 위치로 참조 이미지가 과거에 있음을 표시한다</h3>
       </div>
 
       <NegativePositionViz />

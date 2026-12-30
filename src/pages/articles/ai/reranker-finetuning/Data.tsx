@@ -39,7 +39,7 @@ export default function Data() {
           </p>
         </div>
         <div className="not-prose my-6">
-          <table className="w-full border-collapse text-sm sm:text-base">
+          <table className="w-full border-collapse text-sm wrap-anywhere sm:text-base">
             <caption className="pb-2 text-left text-sm text-muted-foreground">리랭커 학습 자료의 세 모양 (출력 형식 이름은 mine_hard_negatives 소스, 손실 짝은 손실 개요 문서 기준)</caption>
             <thead>
               <tr className="border-b text-left">

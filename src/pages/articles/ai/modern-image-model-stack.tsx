@@ -21,7 +21,7 @@ export default function ModernImageModelStackArticle() {
       <DiffusionLearningLocator current="stack" />
       <section id="system-map" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          현대 이미지 생성 모델은 모델 하나가 아니라 시스템이다
+          이미지 한 장을 만들기까지 어떤 구성 요소가 필요할까?
         </h2>
         <ModernImageStackViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -51,7 +51,7 @@ export default function ModernImageModelStackArticle() {
 
       <section id="component-contract" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          component마다 tensor와 정보의 경계를 명시적으로 넘겨야 한다
+          구성 요소 사이에서 어떤 텐서와 정보를 주고받을지 정한다
         </h2>
         <SamplingLoopViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -188,7 +188,7 @@ z_0&=\underbrace{\operatorname{Solve}(z_1,v_\theta,c)}_{\text{noise에서 data l
           월드모델에는 시간·행동·검증 루프가 더 필요하다
         </h2>
         <WorldModelLoopViz />
-        <p className="my-5 leading-8"><Link to="/cs/ai/world-model-latent-planning">월드모델 계획 정본</Link>은 위치 0에서 목표 2로 가는 네 후보를 비교한 뒤, 예측 1.0 대신 실제 관측 0.8에서 다시 계획한다. LeWM의 공식 rollout 코드와 JEPA의 표현 붕괴, 짧은 예측으로 먼 목표를 판단할 때의 한계도 같은 흐름에서 다룬다.</p>
+        <p className="my-5 leading-8"><Link to="/cs/ai/world-model-latent-planning">월드모델의 계획 과정을 설명한 글</Link>에서는 위치 0에서 목표 2로 가는 네 후보를 비교한 뒤, 예측 1.0 대신 실제 관측 0.8에서 다시 계획한다. LeWM의 공식 rollout 코드와 JEPA의 표현 붕괴, 짧은 예측으로 먼 목표를 판단할 때의 한계도 같은 흐름에서 다룬다.</p>
         <p className="my-5 leading-8">월드모델이라는 말이 실제로 가리키는 다섯 가지 대상은 <Link to="/cs/ai/world-model-five-meanings">월드모델의 다섯 가지 의미</Link>에서 구분한다.</p>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>

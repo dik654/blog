@@ -4,7 +4,7 @@ export default function PromptLevel() {
   return (
     <section id="prompt-level" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        출력 정책은 알려 주되 weight는 바꾸지 않는 프롬프트
+        가중치를 그대로 두고 프롬프트로 응답 규칙을 알려 준다
       </h2>
       <div className="not-prose my-8">
         <PromptLevelViz />
@@ -62,7 +62,7 @@ translation에는 사용자가 요청한 대상만 지정 언어로 번역한다
           사라진” 후보가 좋아 보일 수 있다.
         </p>
 
-        <h3>한 사례를 길이와 문맥 slice로 넓히기</h3>
+        <h3>길이와 문맥을 달리해 같은 사례를 다시 시험하기</h3>
         <p>
           평가 주제는 그대로 두고 요구 길이와 주변 문맥만 달리하면 프롬프트의 약한 지점이 잘 드러난다. 이를테면 같은 나눗셈 문제에 한 줄 근거와 긴 검산을 각각 요구하고, 수식
           표기나 중국어 번역 예외를 넣거나 뺀 paired slice를 만든다. 정답은 늘 3,200원이므로 언어 정책을 바꾸다가 과제 정확도가 달라졌는지도 바로 확인된다.

@@ -92,7 +92,7 @@ export default function Training() {
         </div>
       </section>
 
-      <section id="terms" data-teach-level="5" className="scroll-mt-20">
+      <section id="terms" data-article-main data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 이용 조건: 기반 모델, LoRA, 그 출력, 그리고 사진 쪽</h2>
         <ShortExplainer spec={LORA_TERMS} />
         <div className={PROSE}>

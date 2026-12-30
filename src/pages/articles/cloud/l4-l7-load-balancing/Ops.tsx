@@ -24,7 +24,7 @@ export default function Ops() {
   return (
     <>
       <section id="sticky" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 같은 사용자를 같은 서버로: 얻는 것과 잃는 것</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 같은 사용자를 같은 서버로 보낼 때의 장단점</h2>
         <ShortExplainer spec={LB_STICKY_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

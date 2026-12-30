@@ -99,7 +99,7 @@ export default function ClaimPodsViz() {
   return (
     <SceneShell
       eyebrow="ClaimPods"
-      title="ReplicaSet은 소유와 selector 두 질문으로 Pod를 나누고 개수만 맞춘다"
+      title="ReplicaSet은 소유 관계와 선택자에 따라 Pod를 구분해 개수를 맞춘다"
       description="replicas 3, selector app=web인 ReplicaSet 하나다. 네 칸은 '이 ReplicaSet이 ownerReferences에 적혀 있나' × 'selector에 맞나'이고, 칩은 Pod다. 파랑은 소유된 Pod, 주황은 라벨을 바꾼 Pod, 점선 테두리는 이번 reconcile이 만들거나(파랑) 지우는(빨강, 직접 만든 bare Pod M) Pod다. 청록 테두리 칸이 이번 장면에서 Pod가 지나간 갈래다."
       note="장면 2와 3은 따로 일어나는 두 사례다. 장면 2의 C는 release 직후 위치이고, 그 뒤에 새 Pod D가 소유 칸에 들어온다."
       ariaLabel="소유 여부와 selector 일치로 Pod를 나누는 네 갈래와 라벨 변경, bare Pod 입양 사례"

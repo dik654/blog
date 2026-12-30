@@ -5,13 +5,13 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: ai/context-engineering(3권 5장). 장 층(chapter:context-window)의 "차오른 창" 칸(C1·R0)을 확대한 그림이다.
- * 주인공은 요청 하나(속이 빈 분홍 원, C0·R0)이고 1·2장의 "테스트 고쳐 줘"가 40턴이 된 것이다.
+ * 주인공은 대화 기록(속이 빈 분홍 원, C0·R0)이고 1·2장의 "테스트 고쳐 줘"가 40턴이 된 것이다.
  * 숫자는 모두 글의 설명용 가정이다(954, 300, 1,200, 60,954, 17,294, 3,954, 120, 2,520, 1,500, 667번째 턴).
  */
 const ZOOM = { path: ["3권 에이전트", "창 관리", "차오른 창"], origin: { x: 222, y: 25 } } as const;
 type Tone = ShortNode["tone"];
 const N = (id: string, label: string, role: string, x: number, y: number, tone: Tone = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");
+const REQ = (role: string): ShortNode => N("req", "대화 기록", role, C[0], R[0], "accent");
 const ask = (from: string, to: string) => [{ from, to, kind: "request" as const }];
 const move = (from: string, to: string) => [{ from, to, kind: "payload" as const }];
 
@@ -32,8 +32,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["in"],
       },
       takeaway: "**다음 입력**이 60,954토큰까지 불었다",
-      narration: "실패한 테스트 고치기가 40턴을 넘겼다. 요청 하나의 다음 입력은 60,954토큰이고, 이 창에서 무엇부터 덜지가 글의 질문이다.",
-      mentions: ["요청 하나", "다음 입력"],
+      narration: "실패한 테스트 고치기가 40턴을 넘겼다. 대화 기록을 다시 실은 다음 입력은 60,954토큰이고, 이 창에서 무엇부터 덜지가 글의 질문이다.",
+      mentions: ["대화 기록", "다음 입력"],
     },
     {
       label: "창",
@@ -52,8 +52,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["fix", "add"],
       },
       takeaway: "**고정 앞부분** 위에 턴마다 1,500토큰이 쌓인다",
-      narration: "모델은 호출 사이에 기억이 없어서 요청 하나가 고정 앞부분 954토큰과 지난 기록을 모두 싣는다. 턴마다 쌓임분은 모델이 낸 글 300과 도구가 돌려준 1,200이다.",
-      mentions: ["요청 하나", "고정 앞부분", "턴마다 쌓임"],
+      narration: "모델은 호출 사이에 기억이 없어서 고정 앞부분 954토큰과 대화 기록을 매번 보낸다. 턴마다 쌓임분은 모델이 낸 글 300과 도구가 돌려준 1,200이다.",
+      mentions: ["대화 기록", "고정 앞부분", "턴마다 쌓임"],
     },
     {
       label: "장부",
@@ -134,8 +134,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["dec", "memo"],
       },
       takeaway: "**6턴째 결정**은 **메모 파일**에도 남긴다",
-      narration: "요약본이 6턴째 결정 한 줄을 빠뜨리면 요청 하나는 그 결정을 모른 채 이어진다. 결정을 메모 파일에 적어 두면 필요할 때 다시 읽는다.",
-      mentions: ["요약본", "6턴째 결정", "요청 하나", "메모 파일"],
+      narration: "요약본이 6턴째 결정 한 줄을 빠뜨리면 대화 기록에서 그 결정을 찾을 수 없다. 결정을 메모 파일에 적어 두면 필요할 때 다시 읽는다.",
+      mentions: ["요약본", "6턴째 결정", "대화 기록", "메모 파일"],
     },
     {
       label: "식별자",
@@ -154,8 +154,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["path", "read"],
       },
       takeaway: "전문 14,400 대신 **2,520토큰**만 싣는다",
-      narration: "파일 12개를 전문으로 읽으면 14,400토큰이지만, 요청 하나가 경로 12개만 들면 120토큰이고 둘만 읽으면 2,520토큰이다(가정).",
-      mentions: ["요청 하나", "경로 12개", "2,520 토큰"],
+      narration: "파일 12개를 전문으로 읽으면 14,400토큰이지만, 대화 기록에 경로 12개만 담으면 120토큰이고 둘만 읽으면 2,520토큰이다(가정).",
+      mentions: ["대화 기록", "경로 12개", "2,520 토큰"],
     },
     {
       label: "고르기",
@@ -174,8 +174,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["clear", "sub"],
       },
       takeaway: "먼저 **결과 지우기**, 모자라면 요약으로 간다",
-      narration: "요청 하나를 줄이는 길은 결과 지우기, 요약본, 하위 창에 맡기기다. 차례로 결과 내용, 요약에 없는 것, 탐색 과정을 잃는다.",
-      mentions: ["요청 하나", "결과 지우기", "요약본", "하위 창"],
+      narration: "대화 기록을 줄이는 길은 결과 지우기, 요약본, 하위 창에 맡기기다. 차례로 결과 내용, 요약에 없는 것, 탐색 과정을 잃는다.",
+      mentions: ["대화 기록", "결과 지우기", "요약본", "하위 창"],
     },
     {
       label: "큰 창",
@@ -193,8 +193,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["big", "recall"],
       },
       takeaway: "넘침이 아니라 **회상 저하**와 매번 내는 값 때문이다",
-      narration: "1M 토큰 창은 667번째 턴에야 넘친다. 그래도 요청 하나가 길수록 회상 저하가 생기고, 값은 매번 창 전체에 붙는다.",
-      mentions: ["1M 토큰 창", "요청 하나", "회상 저하"],
+      narration: "1M 토큰 창은 667번째 턴에야 넘친다. 그래도 대화 기록이 길수록 회상 저하가 생기고, 값은 매번 창 전체에 붙는다.",
+      mentions: ["1M 토큰 창", "대화 기록", "회상 저하"],
     },
   ],
 };

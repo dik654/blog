@@ -17,7 +17,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "고정 기억",
         title: "Kimi K3 칸에서 갈라져 과거를 읽는 축만 확대한다",
-        subtitle: "1절 · 19장의 곁가지",
+        subtitle: "00절 · 19장의 곁가지",
         add: [
           ["req", "토큰 하나", "value 4", 0, 0],
           ["kimi", "Kimi K3", "19장의 칸", 1, 0, "muted"],
@@ -31,7 +31,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "남기는 비율",
         title: "한 step의 하한이 있어도 곱이 쌓이면 작아진다",
-        subtitle: "2절 · 100번 곱한 값",
+        subtitle: "01절 · 100번 곱한 값",
         add: [["decay", "남기는 비율", "0.9를 100번", 0, 1]],
         link: [["state", "decay"]],
         focus: ["decay"],
@@ -41,7 +41,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "원문 조회",
         title: "세 KDA 층마다 MLA 한 층이 token 기억을 직접 읽는다",
-        subtitle: "3절 · 69층과 24층",
+        subtitle: "02절 · 69층과 24층",
         add: [["mla", "MLA 보강", "MLA 24층", 0, 2]],
         link: [["decay", "mla"]],
         focus: ["mla"],
@@ -51,7 +51,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "순서",
         title: "위치 embedding이 없어도 쓰는 순서가 state에 남는다",
-        subtitle: "4절 · NoPE",
+        subtitle: "03절 · NoPE",
         add: [["order", "순서 신호", "A→B≠B→A", 1, 2]],
         link: [["mla", "order"]],
         focus: ["order"],

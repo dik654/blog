@@ -7,7 +7,7 @@ export default function VramBudgetingComponents() {
   return (
     <section id="vram-budgeting-components" className="scroll-mt-20 space-y-7">
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h2>바닥을 채우는 세 결정: 상주·길이·cache</h2>
+        <h2>최소 메모리를 정하는 가중치와 문맥 길이, 캐시</h2>
       </div>
       <ShortExplainer spec={CHOICES_SHORT} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -16,7 +16,7 @@ export default function VramBudgetingComponents() {
         </p>
 
         <h3 id="model-residency" className="scroll-mt-20">
-          model residency: weight는 통째로 올라가야 한다
+          가중치 전체를 메모리에 올리는 경우
         </h3>
         <p className="leading-8">
           model residency는 request path가 도는 동안 그 경로가 참조하는 weight 전체가 GPU 메모리에 함께 있어야 한다는 조건이다. Mixed FP8 Qwen의 28.75GiB는 48GiB 카드 하나에 올려 둘 수 있지만 BF16 51.75GiB는 그대로는 올릴 수조차 없다.
@@ -26,7 +26,7 @@ export default function VramBudgetingComponents() {
         </p>
 
         <h3 id="full-context" className="scroll-mt-20">
-          full context: 최대 길이를 그대로 넣는 가정
+          문맥을 최대 길이까지 채우는 경우
         </h3>
         <p className="leading-8">
           모델이 공식으로 지원한다고 밝힌 최대 길이를 budgeting에 그대로 넣는 것이 full context 가정이다. &ldquo;지원한다&rdquo;는 문구와 &ldquo;그 길이에서 known floor가 GPU에 들어간다&rdquo;는 말은 서로 다른 주장이다.
@@ -36,7 +36,7 @@ export default function VramBudgetingComponents() {
         </p>
 
         <h3 id="cache-optimization" className="scroll-mt-20">
-          cache optimization: KV dtype을 낮춰 줄이기
+          KV 캐시의 자료형을 바꿔 저장 크기를 줄이는 경우
         </h3>
         <p className="leading-8">
           이 KV 항 자체를 줄이는 선택이 cache optimization이고, 가장 직접적인 방법은 KV cache의 dtype을 낮추는 것이다. BF16의 64KiB/token을 FP8로 저장하면 32KiB/token이 되어 262K KV가 16GiB에서 8GiB로 절반이 된다.

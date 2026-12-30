@@ -8,7 +8,7 @@ export default function Multiplicative() {
   return (
     <section id="multiplicative" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Dot-product attention: score를 행렬 곱으로 계산하기
+        내적 어텐션은 행렬 곱으로 점수를 구한다
       </h2>
       <ShortExplainer spec={MULTIPLICATIVE_HEAD_SHORT} />
 
@@ -24,7 +24,7 @@ export default function Multiplicative() {
       <AttentionScoreChoiceViz />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>세 score 함수의 차이</h3>
+        <h3>세 가지 점수 함수의 차이</h3>
       </div>
 
       <ExplainedFormula

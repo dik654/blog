@@ -33,22 +33,28 @@ interface Frame {
 }
 
 function frame({ req, active, activeRole, other, detail, all }: Frame): ShortDiagram {
-  const cells = CELLS.map((cell, i) =>
-    N(cell.id, cell.label, i === active && activeRole ? activeRole : cell.role, cell.x, cell.y, i === active ? "accent" : all ? "base" : "muted"),
-  );
+  const cells = CELLS.map((cell, i) => {
+    if (cell.id === "budget" && (active === 1 || active === 2)) {
+      return N(cell.id, cell.label, active === 1 ? "8−2=6" : "6−2=4", cell.x, cell.y);
+    }
+    return N(cell.id, cell.label, i === active && activeRole ? activeRole : cell.role, cell.x, cell.y, i === active ? "accent" : all ? "base" : "muted");
+  });
   const nodes: ShortNode[] = [
     N("req", "요청 하나", req, C[0], R[0], "accent"),
     ...cells,
     N("other", "진행 중 요청", other, C[1], R[2], "muted"),
     ...(detail ? [N("detail", detail.label, detail.role, C[0], R[2], "store")] : []),
   ];
-  // 분홍 점은 요청 하나가 앞 칸에서 지금 칸으로 옮겨 가는 길만 지난다. 정리 장면에서는 마지막 칸에서 KV 기록으로 내려간다.
-  const path = ["req", ...CELLS.map((cell) => cell.id)];
-  const link = active !== undefined ? { from: path[active], to: path[active + 1] } : all ? { from: "phase", to: "detail" } : undefined;
+  // 세 예의 한도는 각각 5, 8, 6이다. 새 입력에서 출발하고 마지막 장면에서만 전체 순서를 잇는다.
+  const path = all ? ["req", "budget", "assign", "phase", "detail"]
+    : active === 2 ? ["req", "budget", "phase", "detail"]
+    : active === 1 ? ["req", "budget", "assign"]
+    : active === undefined ? [] : ["req", CELLS[active].id];
+  const edges = path.slice(1).map((to, i) => ({ from: path[i], to }));
   return {
     nodes,
-    edges: link ? [link] : [],
-    pulses: link ? [{ ...link, kind: "request" }] : [],
+    edges,
+    pulses: (all ? edges.slice(-1) : edges).map((edge) => ({ ...edge, kind: edge.to === "detail" ? "payload" : "request" })),
     highlight: active !== undefined ? [CELLS[active].id] : all ? ["detail"] : ["req"],
     zoom: ZOOM,
   };
@@ -72,9 +78,9 @@ export const INSIDE_ONE_STEP_FLOW_SHORT: ShortExplainerSpec = {
       label: "토큰 예산",
       title: "5조각 중 2를 먼저 쓰면 3조각이 남는다",
       subtitle: "2.1절 · vLLM Scheduler",
-      diagram: frame({ req: "입력 12조각", active: 0, activeRole: "5−1−1=3", other: "1조각씩" }),
+      diagram: frame({ req: "입력 12조각", active: 0, activeRole: "5−1−1=3", other: "둘이 1조각씩" }),
       takeaway: "**토큰 예산** 5에서 **요청 하나**의 이번 몫은 3이다",
-      narration: "한 번의 상한이 5조각일 때 진행 중 요청 둘이 1조각씩 가져간다. 남는 3조각이 입력 12조각인 요청 하나의 몫이 되며, 이 토큰 예산과 함께 순서와 저장 공간이 모자랄 때 누구를 잠시 뺄지도 정해야 한다. 숫자는 설명용 가정이다.",
+      narration: "한 번에 처리할 수 있는 양은 총 5조각이다. 진행 중 요청 둘이 1조각씩 가져간다. 새 요청 하나의 입력은 12조각이고 한 번에 최대 4조각까지 읽을 수 있지만, 이번 토큰 예산에서 남은 몫은 3조각이다. 처리 순서와 저장 공간이 모자랄 때 누구를 잠시 뺄지도 정해야 한다. 숫자는 설명용 가정이다.",
       mentions: ["토큰 예산", "요청 하나", "진행 중 요청"],
       textOnly: ["저장 공간"], // 2.1의 선점 조건이다. 상자는 다음 장면(세 가지 조건)에서 그린다.
     },
@@ -82,17 +88,17 @@ export const INSIDE_ONE_STEP_FLOW_SHORT: ShortExplainerSpec = {
       label: "스텝 배정",
       title: "8토큰 중 2를 쓰면 새 요청은 6을 받는다",
       subtitle: "2.2절 · Scheduling step 해부",
-      diagram: frame({ req: "입력 10토큰", active: 1, activeRole: "1+1+6=8", other: "1토큰씩", detail: { label: "저장 공간", role: "없으면 못 받음" } }),
+      diagram: frame({ req: "입력 10토큰", active: 1, activeRole: "1+1+6=8", other: "둘이 1토큰씩", detail: { label: "저장 공간", role: "없으면 못 받음" } }),
       takeaway: "**스텝 배정**은 토큰·자리·**저장 공간**을 모두 통과해야 한다",
       narration: "이번 사례의 한도는 8토큰이다. 진행 중 요청 둘이 2토큰을 쓰고 입력 10토큰인 요청 하나가 6토큰을 받아 스텝 배정 목록에 오른다. 토큰이 남아도 요청 자리나 저장 공간이 없으면 목록에 들지 못한다.",
       mentions: ["스텝 배정", "저장 공간", "요청 하나", "진행 중 요청"],
     },
     {
       label: "읽기·생성",
-      title: "20위치를 4씩 읽으면 다섯 번째에 끝난다",
+      title: "6자리 중 2자리를 먼저 쓰면 새 입력 20자리를 다섯 번에 읽는다",
       subtitle: "2.3절 · Prefill과 decode의 간섭",
-      diagram: frame({ req: "입력 20위치", active: 2, activeRole: "4위치씩 5번", other: "1위치씩", detail: { label: "첫 출력", role: "다섯 번째에" } }),
-      takeaway: "**읽기·생성**이 섞이면 **첫 출력**은 다섯 번째에 나온다",
+      diagram: frame({ req: "입력 20위치", active: 2, activeRole: "4위치씩 5번", other: "둘이 1위치씩", detail: { label: "첫 출력", role: "다섯 번째에" } }),
+      takeaway: "이 **읽기·생성** 예에서 **첫 출력**은 다섯 번째에 나온다",
       narration: "한도 6에서 진행 중 요청 둘이 답을 1위치씩 이어 쓰면, 요청 하나는 4위치씩만 읽는다. 읽기·생성이 한 실행에 섞인 채 4→8→12→16→20위치로 나아가고 다섯 번째에야 첫 출력을 고를 수 있다. 조각을 키울지는 양쪽 지연을 재서 정한다.",
       mentions: ["읽기·생성", "첫 출력", "요청 하나", "진행 중 요청"],
     },

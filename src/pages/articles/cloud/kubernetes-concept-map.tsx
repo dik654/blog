@@ -68,7 +68,7 @@ export default function KubernetesConceptMapArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. Pod 하나가 요청을 받기까지의 전체 길</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. Pod 하나가 사용자 요청을 받기까지</h2>
         <SharedRecordViz />
         <KubernetesSeriesLocator
           current="map"
@@ -104,7 +104,7 @@ export default function KubernetesConceptMapArticle() {
       </section>
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. replicas를 2에서 3으로 늘려도 아직 그대로인 용량</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. replicas를 2에서 3으로 늘려도 처리 용량이 바로 늘지 않는 이유</h2>
         <CapacityGapViz />
         <div className={prose}>
           <p>
@@ -117,7 +117,7 @@ export default function KubernetesConceptMapArticle() {
       </section>
 
       <section id="map" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 장면을 넘기며 찾는 첫 실패 지점</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 단계별로 처음 실패한 지점을 찾는다</h2>
         <ConceptOwnerMapViz />
         <div className={prose}>
           <p>
@@ -127,7 +127,7 @@ export default function KubernetesConceptMapArticle() {
       </section>
 
       <section id="questions" data-teach-level="1" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 막힌 단계에서 필요한 정보만 더 확대</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 멈춘 단계에서 필요한 정보를 더 살펴본다</h2>
         <KubernetesBranchMapViz />
         <div className={prose}>
           <p>
@@ -143,7 +143,7 @@ export default function KubernetesConceptMapArticle() {
       </section>
 
       <section id="reading-order" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 전체를 한 번 본 다음에는 막힌 부분만</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 전체 경로를 확인한 뒤 막힌 단계부터 읽는다</h2>
         <ShortExplainer spec={MAP_READING_ORDER} />
         <div className={prose}>
           <p>
@@ -162,7 +162,7 @@ export default function KubernetesConceptMapArticle() {
       </section>
 
       <section id="failure-index" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 공개 장애 여섯 건에서 비어 있던 개념</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 공개 장애 여섯 건을 이해하는 데 필요한 개념</h2>
         <ShortExplainer spec={MAP_INCIDENTS} />
         <div className={prose}>
           <p>
@@ -204,7 +204,7 @@ export default function KubernetesConceptMapArticle() {
       </section>
 
       <section id="interview-index" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 공개 질문과 CKA 비중을 글에 놓아 보면 드러나는 빈 칸</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 공개 질문과 CKA 출제 비중으로 놓친 주제를 찾는다</h2>
         <ShortExplainer spec={MAP_EXAM_INDEX} />
         <div className={prose}>
           <p>

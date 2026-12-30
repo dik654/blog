@@ -74,7 +74,7 @@ export default function LinuxContainersCgroupNamespaceArticle() {
         </section>
 
         <section id="small-case" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. 50ms짜리 quota는 4 스레드가 12.5ms 만에 다 쓰고, 나머지 87.5ms는 멈춘다</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. 스레드 4개가 동시에 50ms 할당량을 12.5ms 만에 써서 87.5ms 동안 멈추는 예</h2>
           <CpuQuotaThrottleViz />
           <div className={prose}>
             <p>
@@ -105,7 +105,7 @@ export default function LinuxContainersCgroupNamespaceArticle() {
         </section>
 
         <section id="names" data-teach-level="1" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 한도를 적는 디렉터리가 cgroup, 비율은 weight, 상한은 max</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. cgroup에서 weight는 상대 비중을, max는 상한을 정한다</h2>
           <WeightVsMaxViz />
           <div className={prose}>
             <p>
@@ -132,7 +132,7 @@ export default function LinuxContainersCgroupNamespaceArticle() {
         </section>
 
         <section id="kubelet-translation" data-teach-level="2" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. kubelet은 requests를 weight로, limits를 max로 번역한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. kubelet은 CPU requests를 weight로, limits를 max로 바꾼다</h2>
           <ShortExplainer spec={KUBELET_LEAD_SHORT} />
           <div className={prose}>
             <p>
@@ -193,7 +193,7 @@ export default function LinuxContainersCgroupNamespaceArticle() {
         </section>
 
         <section id="memory-high-max" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. memory.high는 느리게 만들고, memory.max는 죽인다</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. memory.high를 넘으면 느려지고 memory.max에서 회수에 실패하면 OOM이 발생한다</h2>
           <MemoryLinesViz />
           <div className={prose}>
             <p>
@@ -225,7 +225,7 @@ export default function LinuxContainersCgroupNamespaceArticle() {
         </section>
 
         <section id="psi" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. 쓴 양을 세는 사용률, 멈춘 시간을 세는 PSI</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 사용률은 사용한 양을, PSI는 대기한 시간을 보여 준다</h2>
           <PsiSomeFullViz />
           <div className={prose}>
             <p>
@@ -251,7 +251,7 @@ export default function LinuxContainersCgroupNamespaceArticle() {
         </section>
 
         <section id="namespaces" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. 번호판 여덟 종류를 바꿔도 양은 그대로인 namespace</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 네임스페이스 여덟 종류는 보이는 범위를 바꿔도 자원량은 바꾸지 않는다</h2>
           <NsproxySlotsViz />
           <div className={prose}>
             <p>
@@ -334,7 +334,7 @@ export default function LinuxContainersCgroupNamespaceArticle() {
         </section>
 
         <section id="kernel-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 실행 시간을 빼고, 통에서 slice를 받고, 못 받으면 run queue를 내리는 원문</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 커널은 할당한 CPU 시간을 다 쓰면 실행 대기열을 어떻게 멈출까?</h2>
           <SliceBucketViz />
           <div className={prose}>
             <p>

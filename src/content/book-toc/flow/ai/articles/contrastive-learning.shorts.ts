@@ -10,11 +10,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "개요",
-      title: "사진 세 장의 관계가 서로 다르다",
+      title: "기준 사진 한 장을 다른 사진 세 장과 비교한다",
       subtitle: "1절 · 당길 것과 밀 것",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "SKU-42 정면", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "기준 사진", "role": "SKU-42 정면", "x": 2, "y": 2, "tone": "base"},
           {"id": "pos", "label": "밝은 crop", "role": "같은 상품", "x": 158, "y": 2, "tone": "base"},
           {"id": "neg", "label": "SKU-77", "role": "다른 상품", "x": 158, "y": 76, "tone": "accent"},
           {"id": "unk", "label": "판매자 사진", "role": "중복 여부 모름", "x": 2, "y": 76, "tone": "muted"},
@@ -24,9 +24,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["neg"],
         zoom: ZOOM,
       },
-      takeaway: "**SKU-77**은 밀고, 모르는 사진은 판단을 미룬다",
-      narration: "요청 하나가 SKU-42 정면 사진이다. 밝게 찍은 밝은 crop은 가까워져야 하고 SKU-77은 멀어져야 하며, 중복이 확인되지 않은 판매자 사진은 아직 모른다.",
-      mentions: ["요청 하나", "SKU-42 정면", "밝은 crop", "SKU-77", "판매자 사진"],
+      takeaway: "다른 상품인 **SKU-77**은 멀게 두고, 확인이 안 된 사진은 판단을 미룬다",
+      narration: "SKU-42 정면 사진을 기준으로 삼는다. 같은 상품의 밝은 사진에서 잘라 낸 부분(밝은 crop)은 기준 사진과 가깝게, 다른 상품인 SKU-77은 멀게 둔다. 판매자 사진이 같은 상품인지 확인되지 않았다면 판단을 미룬다.",
+      mentions: ["SKU-42 정면", "밝은 crop", "SKU-77", "판매자 사진"],
     },
     {
       label: "관계 기록",
@@ -34,7 +34,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · 업무상 관계",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "SKU-42 정면", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "기준 사진", "role": "SKU-42 정면", "x": 2, "y": 2, "tone": "base"},
           {"id": "pos", "label": "밝은 crop", "role": "같은 상품", "x": 158, "y": 2, "tone": "base"},
           {"id": "neg", "label": "SKU-77", "role": "다른 상품", "x": 158, "y": 76, "tone": "base"},
           {"id": "unk", "label": "판매자 사진", "role": "중복 여부 모름", "x": 2, "y": 76, "tone": "base"},
@@ -55,7 +55,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · 길이 1인 vector",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "SKU-42 정면", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "기준 사진", "role": "SKU-42 정면", "x": 2, "y": 2, "tone": "base"},
           {"id": "pos", "label": "밝은 crop", "role": "같은 상품", "x": 158, "y": 2, "tone": "base"},
           {"id": "unk", "label": "판매자 사진", "role": "중복 여부 모름", "x": 2, "y": 76, "tone": "muted"},
           {"id": "rec", "label": "pair 기록", "role": "근거와 변환", "x": 2, "y": 150, "tone": "base"},
@@ -77,7 +77,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · pair, triplet, label",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "SKU-42 정면", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "기준 사진", "role": "SKU-42 정면", "x": 2, "y": 2, "tone": "base"},
           {"id": "pos", "label": "밝은 crop", "role": "같은 상품", "x": 158, "y": 2, "tone": "base"},
           {"id": "unk", "label": "판매자 사진", "role": "중복 여부 모름", "x": 2, "y": 76, "tone": "muted"},
           {"id": "rec", "label": "pair 기록", "role": "근거와 변환", "x": 2, "y": 150, "tone": "base"},
@@ -94,25 +94,25 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       mentions: ["pair 기록", "다음 objective"],
     },
     {
-      label: "지도",
-      title: "관계, 불변성, 표현으로 닫는다",
-      subtitle: "5절 · 부모 지도",
+      label: "기록",
+      title: "사진을 짝지은 근거와 학습에 쓸 표현을 남긴다",
+      subtitle: "5절 · 관계, 불변성, 표현",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "SKU-42 정면", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "기준 사진", "role": "SKU-42 정면", "x": 2, "y": 2, "tone": "base"},
           {"id": "unk", "label": "판매자 사진", "role": "중복 여부 모름", "x": 2, "y": 76, "tone": "muted"},
           {"id": "rec", "label": "pair 기록", "role": "근거와 변환", "x": 2, "y": 150, "tone": "base"},
           {"id": "nxt", "label": "다음 objective", "role": "관계 형식별", "x": 2, "y": 224, "tone": "base"},
-          {"id": "ret", "label": "관계·표현", "role": "지도에 되돌림", "x": 158, "y": 224, "tone": "accent"},
+          {"id": "ret", "label": "관계·표현", "role": "학습 기록", "x": 158, "y": 224, "tone": "accent"},
         ],
         edges: [{"from": "req", "to": "unk"}, {"from": "unk", "to": "rec"}, {"from": "rec", "to": "nxt"}, {"from": "nxt", "to": "ret"}],
         pulses: [{ "from": "nxt", "to": "ret", "kind": "payload" as const }],
         highlight: ["ret"],
         zoom: ZOOM,
       },
-      takeaway: "**지도에 되돌림**은 세 근거를 남기는 일이다",
-      narration: "관계·표현을 지도에 적는다. 업무상 관계의 근거, 변환을 견디는지 본 반례, h에서 z까지의 handoff가 pair 기록과 함께 남아야 한다.",
-      mentions: ["pair 기록", "관계·표현", "지도에 되돌림"],
+      takeaway: "**학습 기록**에는 사진의 관계와 변환 조건, 사용할 표현을 남긴다",
+      narration: "사진 두 장의 관계를 정한 근거를 적고, 사진을 변환해도 그 관계가 유지되는지 반례로 확인한다. 인코더가 만든 h와 손실을 계산할 때 비교하는 z를 구분하고 실제 검색에 어느 표현을 쓸지도 기록한다.",
+      mentions: ["학습 기록", "관계", "표현"],
     },
   ],
 };

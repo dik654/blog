@@ -13,7 +13,7 @@ const D = (nodes: ShortNode[], from: string, to: string, highlight: string[]): S
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-multimodal",
   tag: "3장 곁가지",
-  question: "사진 질문 넷은?",
+  question: "같은 사진에 질문이 네 개 오면 사진을 몇 번 처리할까?",
   scenes: [
     {
       label: "갈라짐",
@@ -35,11 +35,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "자리 수",
-      title: "1,024 사진은 1,369자리다",
+      title: "한 변이 1,024픽셀인 정사각형 사진은 1,369자리를 쓴다",
       subtitle: "3절 · patch",
       diagram: D([N("p", "사진 P", "질문 4개", 0, 0, "accent"), N("q", "질문 넷", "A·B·C·D", 0, 1, "base"), N("e", "encoder", "조각→embedding", 1, 1, "base"), N("t", "1,369자리", "74×74÷4", 1, 0, "store")], "p", "t", ["t"]),
       takeaway: "**1,369자리**가 생긴다",
-      narration: "1,024 사진을 1,036 픽셀로 맞추면 patch 5,476개, 2×2로 묶어 1,369자리다.",
+      narration: "사진의 가로와 세로를 각각 1,024픽셀에서 1,036픽셀로 맞춘다. 조각이 한 줄에 74개씩 74줄로 모두 5,476개다. 이웃한 조각을 2×2로 묶으면 1,369자리가 된다.",
       mentions: ["1,369자리"],
     },
     {
@@ -110,8 +110,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "9자리 때문에 1,369개를 다시 계산한다",
       subtitle: "11절 · 수명 차이",
       diagram: D([N("p", "사진 P", "질문 4개", 0, 0, "accent"), N("t", "1,369자리", "74×74÷4", 1, 0, "store"), N("h", "mm hash", "사진 이름", 0, 1, "accent"), N("c", "encoder cache", "hash별 보관", 1, 2, "base"), N("r", "R2", "hit 1,376", 1, 1, "accent"), N("b", "1,369 다시", "9자리 때문", 0, 2, "warn")], "b", "c", ["b"]),
-      takeaway: "**encoder cache**에 없으면 전체를 다시",
-      narration: "hit이 1,376에서 끝나 9자리가 남는데 encoder cache에 P가 지워졌으면 1,369개를 모두 다시 encode한다.",
+      takeaway: "**encoder cache**에 사진이 없으면 1,369자리를 다시 계산한다",
+      narration: "R2가 앞의 1,376토큰을 재사용해도 사진의 마지막 9자리가 남는다. encoder cache에서 사진 P의 결과가 지워졌다면 1,369자리를 모두 다시 계산한다.",
       mentions: ["encoder cache"],
     },
     {
@@ -143,7 +143,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "점검",
-      title: "답을 보기 전에 세 가지를 예상한다",
+      title: "사진 크기와 재사용 범위가 달라지면 얼마나 더 계산할까?",
       subtitle: "15절 · 예측",
       diagram: {
         nodes: [
@@ -155,8 +155,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "q0", to: "q1", kind: "request" }, { from: "q1", to: "q2", kind: "request" }],
         highlight: ["q2"], zoom: ZOOM,
       },
-      takeaway: "**남는 예산** 까지 세 경계를 예상한다",
-      narration: "더 큰 사진, 다른 사진의 KV 구분, hit이 1,376에서 끝난 뒤의 남는 예산을 먼저 예상해 본다.",
+      takeaway: "사진을 다시 처리할 때 **남는 예산**이 충분한지 확인한다",
+      narration: "더 큰 사진은 몇 자리를 쓸까? 다른 사진을 보낸 요청도 첫 블록을 함께 쓰는 이유는 무엇일까? 1,376토큰까지 재사용한 뒤 사진 전체를 다시 처리해야 한다면 남는 예산으로 충분할까?",
       mentions: ["남는 예산"],
     },
   ],

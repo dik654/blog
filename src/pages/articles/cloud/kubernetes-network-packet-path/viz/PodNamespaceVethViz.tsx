@@ -72,7 +72,7 @@ export default function PodNamespaceVethViz() {
   return (
     <SceneShell
       eyebrow="Pod의 안과 밖"
-      title="한 host 안에 eth0이 여럿 있어도 괜찮은 구조"
+      title="같은 호스트에서 eth0을 여러 개 쓸 수 있는 이유"
       description="바깥 칸이 node의 host이고, 파란 테두리 칸 하나가 Pod의 network namespace(별도 network view)다. 주소는 이 글의 사례이며 두 번째 Pod는 설명용 가정이다."
       ariaLabel="host 안의 두 Pod가 network namespace, pause container, veth pair로 나뉘고 이어지는 구조"
       scenes={SCENES}

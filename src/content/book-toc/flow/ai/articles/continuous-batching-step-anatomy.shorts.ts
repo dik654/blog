@@ -97,11 +97,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "둘째 실행",
-      title: "C를 마치고 D를 받아 다시 8이 된다",
+      title: "C의 입력을 마저 읽고 D에 2토큰을 배정한다",
       subtitle: "8절 · 실행마다 다른 조합",
-      diagram: diagram([REQ("남은 4"), BUDGET("8→8→4"), LIST("A1 B1 C4 D2"), OTHER("1씩"), X("d", "새 요청 D", "입력 2토큰", "accent")], "d", "list", ["d"]),
+      diagram: diagram([REQ("남은 4"), BUDGET("8→6→2→0"), LIST("A1 B1 C4 D2"), OTHER("1씩"), X("d", "새 요청 D", "입력 2토큰", "accent")], "d", "list", ["d"]),
       takeaway: "**새 요청 D**가 남은 2를 써 합이 다시 8이다",
-      narration: "둘째 실행에서 요청 하나가 남은 4를 읽고 새 요청 D가 2를 받아 배정 목록이 A1 B1 C4 D2가 된다. 셋째는 네 요청이 1씩이라 4다.",
+      narration: "둘째 실행에서는 8토큰 중 A와 B에 요청 하나당 1토큰씩 배정한다. C에는 남은 입력 4토큰을 배정한다. 새 요청 D가 마지막 2토큰을 받아 배정 목록은 A1 B1 C4 D2가 된다. 세 번의 실행에서 배정한 합계는 차례로 8, 8, 4다.",
       mentions: ["요청 하나", "새 요청 D", "배정 목록"],
     },
     {

@@ -17,7 +17,7 @@ function PaperReadingNotes() {
     <section id="paper-reading-notes" className="mb-16 scroll-mt-20 space-y-5">
       <header>
         <p className="text-sm font-semibold text-primary">논문을 결과보다 가정부터 읽기</p>
-        <h2 className="mt-2 text-2xl font-bold">Superposition·SAE 품질·steering은 서로 다른 근거 층이다</h2>
+        <h2 className="mt-2 text-2xl font-bold">중첩 가설과 SAE의 품질, 행동 변화는 각각 어떻게 검증할까?</h2>
       </header>
       <ShortExplainer spec={PAPER_HEAD_SHORT} />
       <p>

@@ -60,7 +60,7 @@ export default function System() {
   return (
     <>
       <section id="partition-lvm" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. 파티션은 왜 나누고 LVM은 무엇을 해 주나</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. 파티션을 나누는 이유와 LVM의 역할</h2>
         <ShortExplainer spec={LVM_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

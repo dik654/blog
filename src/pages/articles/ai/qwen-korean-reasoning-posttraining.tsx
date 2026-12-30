@@ -8,7 +8,7 @@ export default function QwenKoreanReasoningPosttrainingArticle() {
     <article className="space-y-12">
       <QwenPosttrainingLocator />
       <section id="overview" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">규칙으로 고치지 않고 policy를 다시 학습하는 실험</h2>
+        <h2 className="mb-6 text-2xl font-bold">한국어로 추론하는 정책을 다시 학습하는 실험</h2>
         <div className="not-prose mb-6">
           <RLApproachViz />
         </div>

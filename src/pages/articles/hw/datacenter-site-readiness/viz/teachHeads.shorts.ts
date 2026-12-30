@@ -49,8 +49,8 @@ export const SITE_PATH_SHORT: ShortExplainerSpec = {
   question: "장비는 어디를 지날까?",
   scenes: [
     { label: "경로", title: "포장된 장비가 문과 승강기를 지난다", subtitle: "하역장에서 출발", diagram: chain([dock, way]), takeaway: "**문·승강 경로**를 먼저 지나야 한다", narration: "하역장의 포장된 장비는 문과 회전 반경, 엘리베이터가 있는 문·승강 경로를 지난다.", mentions: ["하역장", "문·승강 경로"] },
-    { label: "고정", title: "최종 자리에서 rack에 고정한다", subtitle: "설치실", diagram: chain([dock, way, rack]), takeaway: "**rack 고정**까지가 옮기는 일이다", narration: "정해진 자리에 도착하면 rack 고정을 한다.", mentions: ["rack 고정"] },
-    { label: "연결", title: "전원과 network, air·water가 닿아야 한다", subtitle: "유지보수 공간 포함", diagram: chain([dock, way, rack, feed]), takeaway: "**전원·망·냉각**과 정비 공간이 남아야 한다", narration: "전원·망·냉각이 닿고 정비 공간까지 남아야 가동할 수 있다.", mentions: ["전원·망·냉각", "정비 공간"] },
+    { label: "고정", title: "설치 위치에서 장비를 랙에 고정한다", subtitle: "설치실", diagram: chain([dock, way, rack]), takeaway: "**rack 고정**까지가 옮기는 일이다", narration: "정해진 자리에 도착하면 rack 고정을 한다.", mentions: ["rack 고정"] },
+    { label: "연결", title: "전원과 네트워크, 공기나 냉각수가 닿아야 한다", subtitle: "유지보수 공간 포함", diagram: chain([dock, way, rack, feed]), takeaway: "**전원·망·냉각**과 정비 공간이 남아야 한다", narration: "전원·망·냉각이 닿고 정비 공간까지 남아야 가동할 수 있다.", mentions: ["전원·망·냉각", "정비 공간"] },
     { label: "중지", title: "승인되지 않은 항목은 넘어가지 않는다", subtitle: "한 revision의 도면", diagram: chain([dock, way, rack, feed, hold]), takeaway: "**hold point**에서는 반입·통전을 멈춘다", narration: "구간마다 담당자가 다르므로 한 도면에 hold point를 둔다. 승인 전에는 반입·통전을 중지한다.", mentions: ["hold point"] },
   ],
 };

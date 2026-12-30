@@ -1,32 +1,50 @@
+import { useId } from "react";
 import SceneShell from "./SceneShell";
 
-/**
- * 본문 대응: #world-model-boundary — text-to-image는 c → x 한 번, 월드모델은 (sₜ, aₜ) → sₜ₊₁을 반복하고
- * 1-step과 32-step rollout 오차를 나눠 보며, 실제 controller·sensor 관측으로 닫힌 고리를 만든다.
- * 닫힌 고리의 숫자는 본문이 소개한 정본 글 사례(위치 0 → 목표 2, 예측 1.0, 관측 0.8)이며 차이 0.2는 그 뺄셈이다.
- * 정본 글(world-model-latent-planning #4)은 차이 자체가 아니라 관측 0.8을 새 출발점으로 다시 계획하므로 되먹임 화살표는 관측에서 계획으로 간다.
- */
-const ACCENT = "#2563eb";
-const MUTED = "#94a3b8";
-const TEXT = "#64748b";
-const WARN = "#d97706";
+// #world-model-boundary. 가로 위치는 그림 폭의 비율로, 세로 위치는 글자 크기에 맞춰 정한다.
+const ACCENT = "#1d4ed8";
+const MUTED = "#64748b";
+const TEXT = "#334155";
+const WARN = "#92400e";
 
 const SCENES = [
-  { label: "Text-to-image: 한 번 생성하고 끝", summary: "c → x", note: "조건 c에 맞는 sample x 한 장을 만들면 일이 끝난다. 그 x가 다음 입력으로 다시 들어가지 않으므로, 한 장이 사실적이어도 다음 frame에서 물체가 남아 있다는 보장은 없다." },
-  { label: "월드모델: 행동을 받아 다음 상태를 예측", summary: "(sₜ, aₜ) → sₜ₊₁", note: "월드모델은 현재 상태 sₜ와 행동 aₜ가 주어졌을 때 다음 상태 sₜ₊₁의 분포를 예측한다. 그래서 appearance는 같고 action만 다른 쌍으로 action sensitivity를 따로 확인한다." },
-  { label: "Rollout: 예측이 다음 입력이 된다", summary: "1-step vs 32-step", note: "길게 굴리면 앞 step의 예측 ŝ가 다음 step의 입력이 된다. 그래서 rollout이 길어질 때 error가 누적되는지를 1-step error와 32-step error로 나눠 확인한다." },
-  { label: "Closed loop: 관측으로 다시 닫는다", summary: "1.0 − 0.8 = 0.2", note: "Physical AI에서는 계획한 행동을 실제 controller가 실행하고 sensor 관측과 예측을 비교한다. 정본 글의 예에서 예측 1.0과 관측 0.8은 0.2만큼 어긋나고, 다음 계획은 예측 1.0이 아니라 관측 0.8에서 다시 시작한다." },
+  {
+    label: "그림 한 장 만들기",
+    summary: "c → x",
+    note: "조건 c로 그림 x를 한 장 만들면 끝이다. x를 다시 입력하지 않으므로 다음 장면에도 물체가 남는다는 보장은 없다.",
+  },
+  {
+    label: "행동의 결과 예측하기",
+    summary: "(sₜ, aₜ) → sₜ₊₁",
+    note: "월드모델은 다음 상태의 분포를 예측한다. 같은 장면에서 행동 aₜ만 바꿔 예측한 분포가 달라지는지 본다.",
+  },
+  {
+    label: "예측을 다음 입력으로 쓰기",
+    summary: "1단계와 32단계",
+    note: "앞서 예측한 ŝ를 다음 입력으로 쓴다. 한 단계 뒤와 32단계 뒤의 오차를 비교하면 오차가 쌓이는지 알 수 있다.",
+  },
+  {
+    label: "관측값으로 다시 계획하기",
+    summary: "1.0 − 0.8 = 0.2",
+    note: "위치 0에서 목표 2로 움직일 때 예측은 1.0, 센서로 잰 위치는 0.8이다. 다음 계획은 관측값 0.8에서 시작한다.",
+  },
 ] as const;
 
+// 폭이 좁아도 14px 글자를 유지한다. 넓은 곳에서는 글자와 행 간격을 함께 키운다.
+function row(y: number) {
+  return `${y / 14}em`;
+}
+
 function Box({ x, y, w, title, sub, on = false }: { x: number; y: number; w: number; title: string; sub?: string; on?: boolean }) {
+  const middle = `${x + w / 2}%`;
   return (
     <g>
-      <rect x={x} y={y} width={w} height={sub ? 40 : 30} rx={8} fill="none" stroke={on ? ACCENT : MUTED} strokeWidth={on ? 1.25 : 1} />
-      <text x={x + w / 2} y={y + (sub ? 17 : 19)} textAnchor="middle" fontSize={13} fontWeight={700} fill={on ? ACCENT : TEXT}>
+      <rect x={`${x}%`} y={row(y)} width={`${w}%`} height={row(sub ? 52 : 36)} rx={8} fill="none" stroke={on ? ACCENT : MUTED} strokeWidth={on ? 1.25 : 1} />
+      <text x={middle} y={row(y + (sub ? 21 : 23))} textAnchor="middle" fontWeight={700} fill={on ? ACCENT : TEXT}>
         {title}
       </text>
       {sub && (
-        <text x={x + w / 2} y={y + 32} textAnchor="middle" fontSize={11} fill={TEXT}>
+        <text x={middle} y={row(y + 41)} textAnchor="middle" fill={TEXT}>
           {sub}
         </text>
       )}
@@ -34,15 +52,16 @@ function Box({ x, y, w, title, sub, on = false }: { x: number; y: number; w: num
   );
 }
 
-function Arrow({ x1, y1, x2, y2, color = MUTED }: { x1: number; y1: number; x2: number; y2: number; color?: string }) {
-  const angle = Math.atan2(y2 - y1, x2 - x1);
-  const head = 6;
-  const left = `${x2 - head * Math.cos(angle - 0.45)},${y2 - head * Math.sin(angle - 0.45)}`;
-  const right = `${x2 - head * Math.cos(angle + 0.45)},${y2 - head * Math.sin(angle + 0.45)}`;
+function Arrow({ x1, y1, x2, y2, color = MUTED, dashed = false }: { x1: number; y1: number; x2: number; y2: number; color?: string; dashed?: boolean }) {
+  const id = useId();
   return (
     <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={1} />
-      <polygon points={`${x2},${y2} ${left} ${right}`} fill={color} />
+      <defs>
+        <marker id={id} markerWidth={7} markerHeight={8} refX={7} refY={4} orient="auto">
+          <path d="M0 0 7 4 0 8Z" fill={color} />
+        </marker>
+      </defs>
+      <line x1={`${x1}%`} y1={row(y1)} x2={`${x2}%`} y2={row(y2)} stroke={color} strokeDasharray={dashed ? "4 3" : undefined} markerEnd={`url(#${id})`} />
     </g>
   );
 }
@@ -50,17 +69,11 @@ function Arrow({ x1, y1, x2, y2, color = MUTED }: { x1: number; y1: number; x2: 
 function OneShot() {
   return (
     <g>
-      <Box x={20} y={80} w={70} title="조건 c" />
-      <Arrow x1={90} y1={95} x2={132} y2={95} />
-      <Box x={134} y={75} w={92} title="생성 모델" sub="한 번 sampling" on />
-      <Arrow x1={226} y1={95} x2={268} y2={95} />
-      <Box x={270} y={80} w={70} title="image x" />
-      <text x={305} y={136} textAnchor="middle" fontSize={12} fill={TEXT}>
-        여기서 끝
-      </text>
-      <text x={180} y={170} textAnchor="middle" fontSize={12} fill={TEXT}>
-        x는 다음 입력으로 돌아가지 않음
-      </text>
+      <Box x={4} y={64} w={24} title="조건" sub="글 c" />
+      <Arrow x1={28} y1={90} x2={37} y2={90} />
+      <Box x={37} y={64} w={26} title="생성 모델" sub="한 번" on />
+      <Arrow x1={63} y1={90} x2={72} y2={90} />
+      <Box x={72} y={64} w={24} title="그림 x" sub="한 장" />
     </g>
   );
 }
@@ -68,57 +81,41 @@ function OneShot() {
 function OneStep() {
   return (
     <g>
-      <Box x={14} y={50} w={78} title="상태 sₜ" />
-      <Box x={14} y={120} w={78} title="행동 aₜ" on />
-      <Arrow x1={92} y1={65} x2={132} y2={88} />
-      <Arrow x1={92} y1={135} x2={132} y2={110} />
-      <Box x={134} y={80} w={92} title="월드모델" sub="전이 예측" on />
-      <Arrow x1={226} y1={100} x2={262} y2={100} />
-      <Box x={264} y={80} w={84} title="sₜ₊₁ 분포" sub="다음 상태" />
-      <text x={180} y={186} textAnchor="middle" fontSize={12} fill={TEXT}>
-        aₜ만 바꾼 쌍으로 sₜ₊₁ 변화를 확인
-      </text>
+      <Box x={4} y={22} w={24} title="상태 sₜ" />
+      <Box x={4} y={122} w={24} title="행동 aₜ" on />
+      <Arrow x1={28} y1={40} x2={37} y2={79} />
+      <Arrow x1={28} y1={140} x2={37} y2={101} />
+      <Box x={37} y={64} w={26} title="월드모델" sub="전이 예측" on />
+      <Arrow x1={63} y1={90} x2={70} y2={90} />
+      <Box x={70} y={64} w={26} title="다음 상태" sub="sₜ₊₁ 분포" />
     </g>
   );
 }
 
 const CHAIN = [
-  { x: 10, label: "s₀" },
-  { x: 82, label: "ŝ₁" },
-  { x: 154, label: "ŝ₂" },
-  { x: 290, label: "ŝ₃₂" },
+  { x: 4, label: "s₀", action: "a₀" },
+  { x: 27, label: "ŝ₁", action: "a₁" },
+  { x: 50, label: "ŝ₂", action: "a₂" },
+  { x: 81, label: "ŝ₃₂", action: null },
 ] as const;
 
 function Rollout() {
   return (
-    <g>
+    <g textAnchor="middle" fill={TEXT}>
       {CHAIN.map((node, index) => (
         <g key={node.label}>
-          <rect x={node.x} y={70} width={60} height={30} rx={8} fill="none" stroke={index === 0 ? MUTED : ACCENT} strokeWidth={1} />
-          <text x={node.x + 30} y={90} textAnchor="middle" fontSize={13} fontWeight={700} fill={index === 0 ? TEXT : ACCENT}>
-            {node.label}
-          </text>
-          {index < 3 && <text x={node.x + 30} y={58} textAnchor="middle" fontSize={11} fill={TEXT}>a{["₀", "₁", "₂"][index]}</text>}
+          <Box x={node.x} y={36} w={15} title={node.label} on={index > 0} />
+          {node.action && <text x={`${node.x + 7.5}%`} y={row(24)}>{node.action}</text>}
         </g>
       ))}
-      <Arrow x1={70} y1={85} x2={80} y2={85} color={ACCENT} />
-      <Arrow x1={142} y1={85} x2={152} y2={85} color={ACCENT} />
-      <line x1={214} y1={85} x2={276} y2={85} stroke={ACCENT} strokeWidth={1} strokeDasharray="3 3" />
-      <Arrow x1={276} y1={85} x2={288} y2={85} color={ACCENT} />
-      <text x={250} y={78} textAnchor="middle" fontSize={12} fill={TEXT}>
-        …
-      </text>
-      <line x1={40} y1={112} x2={112} y2={112} stroke={WARN} strokeWidth={1} />
-      <text x={76} y={128} textAnchor="middle" fontSize={12} fontWeight={700} fill={WARN}>
-        1-step error
-      </text>
-      <line x1={40} y1={150} x2={320} y2={150} stroke={WARN} strokeWidth={1} />
-      <text x={180} y={166} textAnchor="middle" fontSize={12} fontWeight={700} fill={WARN}>
-        32-step rollout error
-      </text>
-      <text x={180} y={190} textAnchor="middle" fontSize={11} fill={TEXT}>
-        ŝ는 실제 관측이 아니라 모델의 앞선 예측
-      </text>
+      <Arrow x1={19} y1={54} x2={27} y2={54} color={ACCENT} />
+      <Arrow x1={42} y1={54} x2={50} y2={54} color={ACCENT} />
+      <Arrow x1={65} y1={54} x2={81} y2={54} color={ACCENT} dashed />
+      <text x="73%" y={row(42)}>…</text>
+      <line x1="11.5%" y1={row(88)} x2="34.5%" y2={row(88)} stroke={WARN} />
+      <text x="23%" y={row(109)} fontWeight={700} fill={WARN}>1단계 오차</text>
+      <line x1="11.5%" y1={row(128)} x2="88.5%" y2={row(128)} stroke={WARN} />
+      <text x="50%" y={row(149)} fontWeight={700} fill={WARN}>32단계 오차</text>
     </g>
   );
 }
@@ -126,25 +123,23 @@ function Rollout() {
 function ClosedLoop() {
   return (
     <g>
-      <Box x={14} y={24} w={96} title="계획" sub="위치 0 → 목표 2" on />
-      <Arrow x1={110} y1={44} x2={142} y2={44} />
-      <Box x={144} y={24} w={88} title="controller" sub="행동 실행" />
-      <Arrow x1={232} y1={44} x2={262} y2={44} />
-      <Box x={264} y={24} w={84} title="실제 세계" />
-      <Arrow x1={306} y1={64} x2={306} y2={104} />
-      <Box x={252} y={106} w={96} title="sensor 관측" sub="관측값 0.8" on />
-      <Box x={124} y={106} w={100} title="월드모델 예측" sub="예측값 1.0" />
-      <Arrow x1={92} y1={64} x2={150} y2={104} />
-      <line x1={196} y1={146} x2={226} y2={156} stroke={WARN} strokeWidth={1} />
-      <line x1={278} y1={146} x2={248} y2={156} stroke={WARN} strokeWidth={1} />
-      <text x={237} y={168} textAnchor="middle" fontSize={12} fontWeight={700} fill={WARN}>
-        차이 0.2
-      </text>
-      <polyline points="330,146 330,178 34,178 34,70" fill="none" stroke={ACCENT} strokeWidth={1} />
-      <Arrow x1={34} y1={80} x2={34} y2={66} color={ACCENT} />
-      <text x={182} y={194} textAnchor="middle" fontSize={12} fontWeight={700} fill={ACCENT}>
-        다음 계획은 관측 0.8에서 시작
-      </text>
+      <Box x={4} y={6} w={24} title="계획" sub="0 → 2" on />
+      <Arrow x1={28} y1={32} x2={36} y2={32} />
+      <Box x={36} y={6} w={26} title="제어기" sub="행동 실행" />
+      <Arrow x1={62} y1={32} x2={70} y2={32} />
+      <Box x={70} y={6} w={26} title="실제 세계" sub="위치 변화" />
+      <Arrow x1={83} y1={58} x2={83} y2={84} />
+      <Box x={70} y={84} w={26} title="센서 관측" sub="0.8" on />
+      <Box x={36} y={84} w={26} title="모델 예측" sub="1.0" />
+      <Arrow x1={23} y1={58} x2={42} y2={84} />
+      <line x1="49%" y1={row(136)} x2="55%" y2={row(145)} stroke={WARN} />
+      <line x1="83%" y1={row(136)} x2="77%" y2={row(145)} stroke={WARN} />
+      <text x="66%" y={row(160)} textAnchor="middle" fontWeight={700} fill={WARN}>차이 0.2</text>
+      <g stroke={ACCENT}>
+        <line x1="92%" y1={row(136)} x2="92%" y2={row(174)} />
+        <line x1="92%" y1={row(174)} x2="12%" y2={row(174)} />
+      </g>
+      <Arrow x1={12} y1={174} x2={12} y2={58} color={ACCENT} />
     </g>
   );
 }
@@ -152,18 +147,26 @@ function ClosedLoop() {
 export default function WorldModelLoopViz() {
   return (
     <SceneShell
-      eyebrow="생성에서 전이로"
-      title="월드모델은 자기 예측을 다시 입력으로 받고, 결국 관측으로 고리를 닫는다"
-      description="왼쪽에서 오른쪽은 처리 순서이다. s는 상태(state), a는 행동(action), ŝ는 모델이 예측한 상태이다."
-      ariaLabel="text-to-image 한 번 생성, 월드모델 한 step, rollout 누적, closed loop 비교"
+      eyebrow="이미지 생성과 상태 변화"
+      title="월드모델로 예측하고 관측값으로 계획을 고친다"
+      description="s는 상태, a는 행동, ŝ는 모델이 예측한 상태다."
+      ariaLabel="그림 한 장 생성, 다음 상태 예측, 연속 예측, 관측 후 다시 계획하기"
       scenes={SCENES}
       render={(active) => (
-        <svg viewBox="0 0 360 200" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-          {active === 0 && <OneShot />}
-          {active === 1 && <OneStep />}
-          {active === 2 && <Rollout />}
-          {active === 3 && <ClosedLoop />}
-        </svg>
+        <div className="mx-auto max-w-[560px]" style={{ containerType: "inline-size" }}>
+          <svg
+            width="100%"
+            height={row(180)}
+            style={{ display: "block", fontSize: "clamp(14px, 3.5cqi, 20px)" }}
+            role="img"
+            aria-label={`${SCENES[active].label} · ${SCENES[active].summary}`}
+          >
+            {active === 0 && <OneShot />}
+            {active === 1 && <OneStep />}
+            {active === 2 && <Rollout />}
+            {active === 3 && <ClosedLoop />}
+          </svg>
+        </div>
       )}
     />
   );

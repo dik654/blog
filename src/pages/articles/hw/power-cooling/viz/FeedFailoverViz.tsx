@@ -30,7 +30,7 @@ export default function FeedFailoverViz() {
   return (
     <SceneShell
       eyebrow="한 경로를 잃은 뒤"
-      title="한 feed가 끊기면 남은 경로 하나가 rack 부하를 다 받는다"
+      title="전원 한쪽이 끊기면 남은 경로가 랙 부하를 모두 떠맡는다"
       description="feed는 rack에 전기를 대는 독립 경로 하나다. 막대는 각 경로가 실은 부하(kW)이고 점선은 남은 경로 하나의 허용치 12kW인데, A도 같은 12kW라고 본다(가정). 10.5kW는 rack의 p95 부하, 곧 측정한 시간의 95%가 이 값 이하인 부하다. 정상 때 반씩 나눠 진다는 점도 설명용 가정이다(가정)."
       ariaLabel="A와 B 두 전원 경로 중 A를 잃었을 때 B에 몰리는 10.5킬로와트와 12킬로와트 허용치, 1.5킬로와트 여유"
       scenes={SCENES}

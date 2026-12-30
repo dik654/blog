@@ -11,7 +11,7 @@ const ZOOM = { path: ["2권 추론", "KV 자리", "받고 내보내기"], origin
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-multi-adapter",
   tag: "3장 곁가지",
-  question: "base 하나로 고객 천 명은?",
+  question: "기본 모델 한 벌로 고객 천 명의 어댑터를 어떻게 바꿔 쓸까?",
   scenes: [
     {
       label: "갈라짐",
@@ -303,7 +303,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "점검",
-      title: "답을 보기 전에 세 가지를 예상한다",
+      title: "요청을 묶고 메모리를 나누고 결과를 재사용할 때 무엇을 확인할까?",
       subtitle: "15절 · 예측",
       diagram: {
         nodes: [
@@ -315,8 +315,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "q0", to: "q1", kind: "request" }, { from: "q1", to: "q2", kind: "request" }],
         highlight: ["q2"], zoom: ZOOM,
       },
-      takeaway: "**cache key** 까지 세 경계를 예상한다",
-      narration: "번호 다섯 개의 시작 위치, 슬롯의 빈칸, cache key에 표의 정체가 빠진 경우를 먼저 예상해 본다.",
+      takeaway: "같은 입력이라도 어떤 표를 썼는지 **cache key**로 구별한다",
+      narration: "번호 다섯 개를 같은 번호끼리 모으면 각 묶음은 어디서 시작할까? 랭크 16인 어댑터 하나와 랭크 4인 어댑터 셋을 같은 크기의 슬롯에 넣으면 몇 MiB가 빌까? 소프트 프롬프트의 표를 구별하는 정보가 cache key에 없으면 어떻게 될까?",
       mentions: ["cache key"],
     },
   ],

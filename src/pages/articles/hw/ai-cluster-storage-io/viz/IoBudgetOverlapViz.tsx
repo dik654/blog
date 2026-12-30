@@ -60,7 +60,7 @@ export default function IoBudgetOverlapViz() {
   return (
     <SceneShell
       eyebrow="학습 한 회차의 I/O 예산"
-      title="dataset read와 checkpoint가 겹치느냐에 따라 최고점이 다르다"
+      title="데이터셋 읽기와 체크포인트 저장이 겹치면 최대 부하가 달라진다"
       description="세로축은 GB/s 처리량이며 0부터 비례한다. 가로축은 시간 순서만 뜻하고 burst의 위치와 간격은 설명용이다(가정). 셋째 장면부터 왼쪽 burst는 겹치지 않는 경우, 오른쪽은 겹치는 경우다."
       ariaLabel="dataset read 128GB/s와 checkpoint 66.7GB/s가 겹칠 때와 아닐 때의 처리량, 200GB/s 기준선, 70% 운영 여유"
       scenes={SCENES}

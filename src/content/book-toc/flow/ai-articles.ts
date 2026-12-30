@@ -541,7 +541,7 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
     scenes: [{ target: "overview" }, { target: "state-update" }, { target: "reset-placement" }, { target: "budget" }],
   },
   "image-lora-dataset-and-captions": {
-    scenes: [{ target: "overview" }, { target: "kinds" }, { target: "pick" }, { target: "captions" }, { target: "draft" }, { target: "steps" }, { target: "grid" }, { target: "sources-check" }],
+    scenes: [{ target: "overview" }, { target: "kinds" }, { target: "pick" }, { target: "captions" }, { target: "draft" }, { target: "steps" }, { target: "grid" }, { target: "terms" }, { target: "sources-check" }],
   },
   "imitation-learning-and-policy-generalization": {
     scenes: [{ target: "overview" }, { target: "imitation-and-behavior-cloning" }, { target: "embodied-data-scaling" }, { target: "policy-generalization-taxonomy" }, { target: "sim-to-real-and-domain-randomization" }, { target: "comparison-and-boundary" }],
@@ -1399,7 +1399,7 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
     scenes: [{ target: "overview" }, { target: "triples" }, { target: "domain" }, { target: "open-world" }, { target: "fit" }, { target: "shacl" }, { target: "sparql" }, { target: "quantity" }, { target: "order" }, { target: "vocab" }, { target: "sources-check" }],
   },
   "response-distillation-practice": {
-    scenes: [{ target: "overview" }, { target: "kinds" }, { target: "steps" }, { target: "disagree" }, { target: "rationale" }, { target: "human-eval" }, { target: "wins" }, { target: "sources-check" }],
+    scenes: [{ target: "overview" }, { target: "kinds" }, { target: "steps" }, { target: "disagree" }, { target: "rationale" }, { target: "human-eval" }, { target: "terms" }, { target: "wins" }, { target: "sources-check" }],
   },
   "on-policy-distillation": {
     scenes: [{ target: "overview" }, { target: "state-mismatch" }, { target: "teacher-feedback" }, { target: "multi-teacher" }, { target: "motif-mopd-case" }, { target: "release-gate" }],

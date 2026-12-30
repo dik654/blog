@@ -15,13 +15,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "같은 8장인데 에이전트 수가 갈린다",
       subtitle: "1절 · 갈라짐",
       diagram: {
-        nodes: [N("n0", "배치 고르기", "갈라짐", C[0], R[0], "muted"), N("n1", "Kimi K2.5", "약 1개", C[1], R[0], "warn"), N("n2", "Qwen3.6-35B", "140개 넘음", C[1], R[1], "accent")],
+        nodes: [N("n0", "배치 고르기", "갈라짐", C[0], R[0], "muted"), N("n1", "Kimi K2.5", "약 1개", C[1], R[0], "warn"), N("n2", "Qwen3.6-35B", "136개", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
-      takeaway: "같은 노드에서 **1개**와 **140개**로 갈린다",
-      narration: "여러 GPU로 나누는 장의 배치 고르기 칸에서 갈라짐. 8장 서버에서 Kimi K2.5는 약 1개, Qwen3.6-35B는 140개가 넘는다.",
+      takeaway: "같은 서버라도 모델에 따라 128K 대화가 **1개**에서 **136개**까지 들어간다",
+      narration: "배치 고르기 단계에서 GPU 8장에 128K 대화를 몇 개 올려 둘지 비교한다. 기본 설정에서 Kimi K2.5는 1개가 들어간다. Qwen3.6-35B-A3B는 한 장에 17개씩 총 136개가 들어간다.",
       mentions: ["배치 고르기", "Kimi K2.5", "Qwen3.6-35B"],
     },
     {
@@ -82,16 +82,16 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "대입",
-      title: "8장 노드에 여섯 모델을 넣는다",
+      title: "여섯 모델을 하나씩 놓고 128K 대화가 몇 개씩 들어갈지 계산한다",
       subtitle: "6절 · 배치",
       diagram: {
-        nodes: [N("n0", "기본 배치", "K2.5 1개", C[0], R[0]), N("n1", "DCP8·FP8", "21개", C[1], R[0], "accent"), N("n2", "2노드 PP", "171개", C[1], R[1])],
+        nodes: [N("n0", "기본 배치", "K2.5 1개", C[0], R[0]), N("n1", "DCP8·FP8", "약 21개분", C[1], R[0], "accent"), N("n2", "2노드 PP", "약 171개분", C[1], R[1])],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
-      takeaway: "**2노드 PP**는 자리를 늘리되 속도는 그대로",
-      narration: "K2.5는 기본 배치 1개에서 DCP8·FP8 21개, 2노드 PP 171개가 된다.",
+      takeaway: "**2노드 PP**로 저장 공간이 늘어도 한 요청의 처리 속도까지 오르지는 않는다",
+      narration: "K2.5는 기본 배치에서 긴 대화 1개가 들어간다. DCP8·FP8로 바꾸면 약 21개분, 여기에 2노드 PP를 적용하면 약 171개분의 공간이 생긴다. 요청 하나는 두 노드를 차례로 지난다.",
       mentions: ["기본 배치", "DCP8·FP8", "2노드 PP"],
     },
     {

@@ -28,7 +28,7 @@ export default function Dispatch() {
       </section>
 
       <section id="trace" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 한 Job의 여정: 복사, 먼저 수락, 삭제, 실행</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. Job을 복사하고, 먼저 수락한 곳만 남겨 실행한다</h2>
         <ShortExplainer spec={MULTIKUEUE_DISPATCH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -79,7 +79,7 @@ export default function Dispatch() {
       </section>
 
       <section id="modes" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 한꺼번에 보낼지 묶음으로 보낼지는 dispatcher가 정한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 디스패처가 작업을 한꺼번에 보낼지 묶음으로 보낼지 정한다</h2>
         <ShortExplainer spec={MULTIKUEUE_INCREMENTAL_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

@@ -28,7 +28,7 @@ export default function LongContextScope() {
   return (
     <section id="long-context-scope" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Long-context modeling은 위치·메모리·평가 세 문제로 나뉜다
+        긴 문맥을 다루려면 위치와 메모리, 평가 문제를 따로 풀어야 한다
       </h2>
 
       <ShortExplainer spec={SCOPE_HEAD_SHORT} />

@@ -5,7 +5,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/llm-training-stages(1권 4부 12장 12.1절). 장 층(chapter-training-stages)의 "학습 단계" 칸(C1·R0)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(5개, 순서 그대로): 위 주석의 목록과 같다. mid-training은 pretraining 절 안의 h3라 장면이 아니다.
- * 무대 틀: 주인공 "코딩 요청"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에서 말뭉치로 시작하고, 상자 하나씩 같은 길(C0·R0 → C1·R0 → C1·R1 → C0·R1 → …)을 따라 늘어난다.
+ * 무대 틀: 주인공 "코딩 모델"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에서 말뭉치로 시작하고, 상자 하나씩 같은 길(C0·R0 → C1·R0 → C1·R1 → C0·R1 → …)을 따라 늘어난다.
  * 장면 하나가 새 상자 1~2개를 더하고, 마지막 상자가 이번 장면의 새 요소다.
  * 숫자는 모두 글에 있는 값이다: 세 예측의 답 예·예·아니요, code 비중 10%를 40%로 올리고 수백억 token을 더 학습, 사후 학습 신호 SFT·선호·RLVR·OPD.
  * 질문 하나: 같은 코딩 능력은 어느 단계가 바꾸나?
@@ -24,7 +24,7 @@ const SLOTS = [
   { id: "s7", x: C[0], y: R[3] },
 ] as const;
 
-/** 코딩 요청(req)에서 시작해 s1→s2→…로 이어지는 같은 길. `steps`는 지금까지 놓인 상자 전부, 새 상자는 `added`개다. */
+/** 코딩 모델(req)에서 시작해 s1→s2→…로 이어지는 같은 길. `steps`는 지금까지 놓인 상자 전부, 새 상자는 `added`개다. */
 function scene(
   label: string,
   title: string,
@@ -35,7 +35,7 @@ function scene(
   narration: string,
   mentions: readonly string[],
 ) {
-  const nodes: ShortNode[] = [{ id: "req", label: "코딩 요청", role: "말뭉치로 시작", x: C[0], y: R[0], tone: "base" }];
+  const nodes: ShortNode[] = [{ id: "req", label: "코딩 모델", role: "학습과 실행", x: C[0], y: R[0], tone: "base" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i >= steps.length - added ? "accent" : "base") });
@@ -60,7 +60,7 @@ function scene(
 }
 
 const STATE: Spec = ["바뀌는 상태", "가중치·실행 조건"];
-const PREDICT: Spec = ["세 예측", "예·예·아니요"];
+const PREDICT: Spec = ["세 질문의 답", "예·예·아니요"];
 const NEXT: Spec = ["다음 token", "−log p 평균"];
 const CONTINUED: Spec = ["이어 학습", "code 10% → 40%"];
 const POST: Spec = ["사후 학습", "SFT·RLVR·OPD"];
@@ -70,22 +70,22 @@ const TEST: Spec = ["개입 실험", "같은 budget"];
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-llm-training-stages",
   tag: "LLM 학습 단계",
-  question: "같은 코딩 능력은 어느 단계가 바꾸나?",
+  question: "어떤 단계에서 코딩 모델의 가중치가 바뀔까?",
   scenes: [
     scene(
       "문제",
-      "같은 코딩 능력도 바꾸는 자리가 다르다",
-      "1절 · 세 예측으로 경계 긋기",
+      "모델을 학습시킬 때와 도구를 붙일 때 무엇이 달라질까?",
+      "도입 · 가중치와 학습 목표에 관한 세 질문",
       [STATE, PREDICT],
       2,
-      "**세 예측**의 답은 예, 예, 아니요다",
-      "코딩 요청 하나가 말뭉치에서 학습되고, 피드백으로 행동이 조정된 뒤, 실행 환경에서 동작한다. 그 사이에 바뀌는 상태가 가중치인지 실행 조건인지를 세 예측으로 묻는다. 사전학습과 같은 목표를 이어 가는 학습은 가중치를 바꾸고, shell과 verifier를 붙이는 harness는 바꾸지 않는다. 실행 기록을 나중에 학습에 쓰는 일은 별도의 학습 run이다.",
-      ["코딩 요청", "바뀌는 상태", "세 예측"],
+      "**코딩 모델**에 도구만 붙여도 가중치가 바뀔까?",
+      "코딩 모델을 사전 학습시키면 가중치가 바뀔까? 같은 목표로 코드를 더 많이 학습할 수 있을까? 셸과 검증기를 붙이는 것만으로도 가중치가 바뀔까? 세 질문의 답은 예, 예, 아니요다. 실행 기록을 모아 다시 학습시키는 일은 별도 단계다.",
+      ["코딩 모델", "세 질문의 답"],
     ),
     scene(
       "사전학습",
       "다음 token 손실로 시작해 같은 목표로 이어 간다",
-      "2절 · 사전학습과 mid-training",
+      "1절 · 사전 학습과 이어 학습",
       [STATE, PREDICT, NEXT, CONTINUED],
       2,
       "**다음 token** 손실은 두고 **code 10% → 40%**로 이어 간다",
@@ -95,7 +95,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     scene(
       "사후 학습",
       "사후 학습은 신호가 서로 다른 방법의 묶음이다",
-      "3절 · 좋은 응답, 선호, 검증 결과",
+      "2절 · 사후 학습에 쓰는 응답과 피드백",
       [STATE, PREDICT, NEXT, CONTINUED, POST],
       1,
       "**사후 학습**은 방법마다 받는 신호가 다르다",
@@ -105,7 +105,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     scene(
       "에이전트",
       "sample이 turn마다 길어지는 기록이 된다",
-      "4절 · action과 observation의 열",
+      "3절 · 에이전트의 행동과 관찰",
       [STATE, PREDICT, NEXT, CONTINUED, POST, TRAJ],
       1,
       "**trajectory**는 action과 observation이 이어진 기록이다",
@@ -115,7 +115,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     scene(
       "한계",
       "어느 한계인지는 개입 실험으로 가린다",
-      "5절 · soft limit과 hard limit",
+      "4절 · 조건을 바꿔도 남는 한계",
       [STATE, PREDICT, NEXT, CONTINUED, POST, TRAJ, TEST],
       1,
       "**개입 실험**은 **같은 budget**으로 맞춰 비교한다",

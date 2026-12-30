@@ -86,7 +86,7 @@ export default function DnsSearchNdotsViz() {
   return (
     <VizFrame
       eyebrow="resolv.conf search · ndots"
-      title="점이 ndots보다 적으면 search 목록을 다 붙여 본 뒤에야 그대로 묻는다"
+      title="점이 ndots보다 적으면 search 목록을 먼저 적용한 뒤 원래 이름을 질의한다"
       description="왼쪽은 붙이는 search 항목(마지막 행은 이름 그대로), 오른쪽 두 칸은 A·AAAA 질의다. 빨강은 NXDOMAIN, 초록은 응답, 회색은 보내지 않은 질의다."
       note="(가정) Pod가 네임스페이스 test에 있고 kubelet이 쓴 resolv.conf는 search test.svc.cluster.local svc.cluster.local cluster.local / options ndots:5다. 호스트 search 도메인은 없다고 둔다. A·AAAA 동시 질의는 glibc 기본 동작이다."
     >

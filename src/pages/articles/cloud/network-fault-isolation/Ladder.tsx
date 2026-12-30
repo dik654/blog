@@ -13,7 +13,7 @@ export default function Ladder() {
   return (
     <>
       <section id="small-case" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 주소 하나로 내려가는 여섯 칸</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 주소 하나로 여섯 단계를 확인한다</h2>
         <ShortExplainer spec={LADDER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -64,7 +64,7 @@ $ curl -v https://app.example.com/
       </section>
 
       <section id="reach-split" data-teach-level="1" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 어디까지 되는가가 남기는 후보</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 마지막으로 성공한 단계에서 원인 후보를 좁힌다</h2>
         <ShortExplainer spec={SPLIT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

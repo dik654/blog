@@ -9,7 +9,7 @@ export default function VAELoss() {
   return (
     <section id="vae-loss" data-teach-level="1" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        ELBO는 data fit과 posterior regularization을 한 식에 묶는다
+        ELBO는 데이터 적합도와 사후 분포의 제약을 한 식에 묶는다
       </h2>
 
       <ShortExplainer spec={VAE_LOSS_HEAD_SHORT} />
@@ -53,6 +53,12 @@ export default function VAELoss() {
           \ell_{\mathrm G}
           &=\sum_i\underbrace{\frac{(x_i-\mu_i)^2}{2s^2}}_{\text{분산으로 나눈 오차}}+\underbrace{C}_{\text{gradient 무관}}
         \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \ell_{\mathrm B}=\underbrace{-\sum_i x_i\log\pi_i}_{\text{x=1인 위치의 비용}}\\[10pt]
+          \quad\underbrace{-\sum_i(1-x_i)\log(1-\pi_i)}_{\text{x=0인 위치의 비용}}\\[10pt]
+          \ell_{\mathrm G}=\sum_i\underbrace{\frac{(x_i-\mu_i)^2}{2s^2}}_{\text{분산으로 나눈 오차}}\\[9pt]
+          {}+\underbrace{C}_{\text{gradient 무관}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`-\sum_i x_i\log\pi_i`, annotation: ["pixel i가 1인데 sigmoid 확률 pi_i가", "낮을수록 -log pi_i가 커짐", "BCE의 앞 절반"] },
           { expression: String.raw`-\sum_i(1-x_i)\log(1-\pi_i)`, annotation: ["pixel i가 0인데 pi_i가 높을수록 커짐", "두 합이 Bernoulli -log p(x|z) = BCE"] },
@@ -88,6 +94,13 @@ export default function VAELoss() {
           \mathcal L(x)&=\underbrace{D(x)-R(x)}_{\text{ELBO}} \\
           \log p_\theta(x)&\ge\underbrace{\mathcal L(x)}_{\text{evidence의 하한}}
         \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          D(x)=\underbrace{\mathbb E_{q_\phi(z\mid x)}[\log p_\theta(x\mid z)]}_{\text{z로 x를 설명한 정도}}\\[10pt]
+          R(x)\\[2pt]
+          =\underbrace{\operatorname{KL}\!\left(q_\phi(z\mid x)\,\|\,p(z)\right)}_{\text{prior에서 벗어난 비용}}\\[10pt]
+          \mathcal L(x)=\underbrace{D(x)-R(x)}_{\text{ELBO}}\\[10pt]
+          \log p_\theta(x)\ge\underbrace{\mathcal L(x)}_{\text{evidence의 하한}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`\mathbb E_{q_\phi(z\mid x)}
           [\log p_\theta(x\mid z)]`, annotation: ["encoder posterior에서 뽑은 z로", "decoder가 x를 얼마나 잘 설명하는지", "reparameterized sample로 근사"] },
@@ -105,7 +118,7 @@ export default function VAELoss() {
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Diagonal Gaussian의 KL은 closed form으로 계산한다</h3>
+        <h3>공분산이 대각 행렬인 가우스 분포의 KL 발산은 닫힌식으로 구한다</h3>
         <p>
           Prior가 <code>N(0,I)</code>이고 encoder posterior가 diagonal Gaussian이면
           KL term은 sampling 없이 직접 계산할 수 있다. Reconstruction expectation만
@@ -135,6 +148,13 @@ export default function VAELoss() {
           1+\underbrace{\log\sigma_j^2-\sigma_j^2}_{\text{분산이 1에서 벗어난 비용}}-\underbrace{\mu_j^2}_{\text{중심이 0에서 벗어난 비용}}
           \right)
         \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \operatorname{KL}(q\|p)\\[2pt]
+          =\underbrace{\sum_j K_j}_{\text{latent 축별 비용의 합}}\\[11pt]
+          K_j\\[2pt]
+          =-\frac12\left(\begin{gathered}1+\underbrace{\log\sigma_j^2-\sigma_j^2}_{\substack{\text{분산이 1에서}\\[2pt]\text{벗어난 비용}}}\\[9pt]
+          {}-\underbrace{\mu_j^2}_{\substack{\text{중심이 0에서}\\[2pt]\text{벗어난 비용}}}\end{gathered}\right)
+        \end{gathered}`}
         operations={[
           { expression: String.raw`\sum_j K_j`, annotation: ["diagonal covariance라 축끼리 독립", "latent dimension j마다 KL을 더함", "sampling 없이 closed form"] },
           { expression: String.raw`\mu_j^2`, annotation: ["posterior 중심이 prior mean 0에서", "멀어질수록 커지는 mean penalty"] },

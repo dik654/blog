@@ -21,7 +21,7 @@ const SOURCES: ReadonlyArray<{ label: string; href: string; note: string }> = [
 export default function Decision() {
   return (
     <>
-      <section id="terms" data-teach-level="4" className="scroll-mt-20">
+      <section id="terms" data-article-main data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 교사 답으로 학습해도 되나: 읽을 곳과 남길 기록</h2>
         <ShortExplainer spec={RD_TERMS_SHORT} />
         <div className={PROSE}>

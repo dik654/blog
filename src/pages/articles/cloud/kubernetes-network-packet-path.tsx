@@ -233,7 +233,7 @@ export default function KubernetesNetworkPacketPathArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">한 번에 한 경계씩 봐야 첫 실패가 보인다</h2>
+        <h2 className="mb-6 text-2xl font-bold">한 단계씩 확인하면 처음 실패한 곳을 찾을 수 있다</h2>
         <ShortExplainer spec={KP_OVERVIEW} />
         <KubernetesSeriesLocator current="network" question="Service 주소로 보낸 한 요청은 어느 준비된 Pod까지 어떤 경계를 지나갈까?" bridge="Ready가 된 checkout Pod까지 실제 요청이 이동하는 마지막 단계를 확대한다." />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -246,7 +246,7 @@ export default function KubernetesNetworkPacketPathArticle() {
       </section>
 
       <section id="map" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">주소 확인에서 서버 응답까지, 여섯 경계</h2>
+        <h2 className="mb-6 text-2xl font-bold">주소 확인부터 서버 응답까지 패킷이 지나는 여섯 단계</h2>
         <ShortExplainer spec={KP_MAP} />
         <BoundaryMap />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -259,7 +259,7 @@ export default function KubernetesNetworkPacketPathArticle() {
       </section>
 
       <section id="case" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">사건: 세 주소를 지나는 GET 한 건</h2>
+        <h2 className="mb-6 text-2xl font-bold">GET 요청 한 건이 주소 세 개를 거치는 과정</h2>
         <ShortExplainer spec={KP_CASE} />
         <KubernetesPacketPathViz />
         <div className="not-prose my-7 overflow-x-auto rounded-xl border border-border bg-muted/10 p-4 font-mono text-sm leading-7">
@@ -277,7 +277,7 @@ export default function KubernetesNetworkPacketPathArticle() {
       </section>
 
       <section id="pod-boundary" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Pod는 어떻게 자기 주소를 갖나: namespace에서 veth까지</h2>
+        <h2 className="mb-6 text-2xl font-bold">Pod는 네임스페이스와 veth를 통해 어떻게 자체 주소를 쓸까?</h2>
         <PodNamespaceVethViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">같은 host의 두 process가 모두 <code>eth0</code>이라는 이름을 써도 충돌하지 않으려면 process 묶음마다 별도 network view가 있어야 한다. Linux의 <strong>network namespace</strong>가 interface·route·neighbor table을 나눠 주고, Pod 안의 여러 container는 이 view를 함께 써서 같은 IP와 loopback을 공유한다.</p>
@@ -303,7 +303,7 @@ sudo crictl inspectp <pod-sandbox-id>`}</code></pre>
       </section>
 
       <section id="service-path" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Service는 server가 아니라 backend를 고르는 규칙</h2>
+        <h2 className="mb-6 text-2xl font-bold">Service는 요청을 받을 백엔드를 어떻게 고를까?</h2>
         <ShortExplainer spec={KP_SERVICE} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">Client가 <code>10.96.20.15:8080</code>으로 연결해도 그 주소를 가진 별도 process가 요청을 받아 다시 보내지는 않는다. <strong>Service</strong>는 selector와 Ready <strong>EndpointSlice</strong>를 연결할 뿐이고, 새 연결을 backend <code>10.244.2.34:8080</code>으로 바꾸는 일은 node의 데이터 플레인이 한다.</p>
@@ -338,7 +338,7 @@ cilium service list`}</code></pre>
       </section>
 
       <section id="calico-path" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Calico 경로: 같은 노드·직접 라우팅·두 overlay</h2>
+        <h2 className="mb-6 text-2xl font-bold">Calico의 같은 노드 경로와 직접 라우팅, 두 가지 오버레이</h2>
         <CalicoPathMapViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">같은 node의 두 Pod는 host route와 두 veth를 지나므로 물리 NIC나 tunnel이 필요 없다. 다른 node라면 선택지가 갈리는데, underlay가 Pod CIDR route를 알 수 있으면 원래 packet을 직접 보내고, 알 수 없으면 node IP 사이의 outer packet으로 감싼다.</p>
@@ -364,8 +364,8 @@ spec:
           title="역할을 이름과 다시 연결하기"
           items={[
             { term: "Felix", description: "각 node에서 interface·route·ACL 상태를 Linux 또는 eBPF 데이터 플레인에 맞춘다.", example: "10.244.2.0/24가 node B에 있다는 route를 설치한다.", boundary: "모든 cluster route를 반드시 BGP로 배포하는 단일 구성요소라는 뜻은 아니다." },
-            { term: "BGP route distribution", description: "Pod CIDR의 도달 경로를 node나 외부 router 사이에 알린다.", example: "node A가 10.244.1.0/24, node B가 10.244.2.0/24를 광고한다.", boundary: "VXLAN-only 내부 overlay에는 반드시 필요하지 않다." },
-            { term: "Encapsulation", description: "Underlay가 모르는 Pod packet을 node IP 사이의 outer packet 안에 넣는다.", example: "10.244.1.12→10.244.2.34를 192.0.2.11→192.0.2.12 UDP 4789 안에 넣는다.", boundary: "암호화와 같은 뜻이 아니며 기밀성이 필요하면 별도 기능을 검토한다." },
+            { term: "BGP route distribution", description: "노드나 외부 라우터 사이에 Pod CIDR로 가는 경로를 알린다.", example: "node A가 10.244.1.0/24, node B가 10.244.2.0/24를 광고한다.", boundary: "VXLAN-only 내부 overlay에는 반드시 필요하지 않다." },
+            { term: "Encapsulation", description: "물리망에서 직접 전달할 수 없는 Pod 패킷을 노드 IP 사이의 패킷으로 감싼다.", example: "10.244.1.12→10.244.2.34를 192.0.2.11→192.0.2.12 UDP 4789 안에 넣는다.", boundary: "암호화와 같은 뜻이 아니며 기밀성이 필요하면 별도 기능을 검토한다." },
           ]}
         />
         <CitationBlock source="Calico 3.33 · Overlay networking" citeKey={3} href="https://docs.tigera.io/calico/latest/networking/configuring/vxlan-ipip">
@@ -380,7 +380,7 @@ spec:
       </section>
 
       <section id="mtu-egress" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">MTU와 외부 송신: header를 더한 만큼 안쪽이 줄어든다</h2>
+        <h2 className="mb-6 text-2xl font-bold">헤더가 늘어나면 같은 MTU에서 보낼 수 있는 데이터가 줄어든다</h2>
         <ShortExplainer spec={KP_MTU} />
         <div className="not-prose my-6">
           <div className="grid gap-3 sm:hidden">
@@ -426,7 +426,7 @@ spec:
       </section>
 
       <section id="policy-dataplane" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">정책 선언과 실제 집행 코드는 따로 본다</h2>
+        <h2 className="mb-6 text-2xl font-bold">정책 선언과 실제로 적용하는 코드를 따로 확인한다</h2>
         <ShortExplainer spec={KP_POLICY} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8"><strong>NetworkPolicy</strong>는 어떤 endpoint 사이의 ingress·egress를 허용할지 선언한다. YAML 자체가 packet을 막지는 않는다. cluster의 network plugin이 이를 지원하고 실제 node 데이터 플레인에 프로그램해야 효력이 생긴다.</p>
@@ -467,7 +467,7 @@ spec:
       </section>
 
       <section id="edge-mesh" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">외부 진입과 service mesh가 CNI 뒤에 더하는 경계</h2>
+        <h2 className="mb-6 text-2xl font-bold">외부 요청이 게이트웨이와 서비스 메시를 거치는 경로</h2>
         <EdgeMeshHopsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8"><strong>NodePort</strong>는 node IP의 정해진 port에서 Service backend 선택으로 들어가는 문이다. <strong>LoadBalancer</strong>는 cloud load balancer나 MetalLB 같은 구현이 외부 주소를 node 또는 Pod 경로와 잇는다. MetalLB의 layer 2 mode와 BGP mode는 외부에서 그 주소까지 오는 방법일 뿐, cluster 안의 Service backend 선택 전체를 대신하지 않는다.</p>
@@ -495,7 +495,7 @@ spec:
       </section>
 
       <section id="evidence" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">검증: 선언과 packet을 같은 시각에 맞춘다</h2>
+        <h2 className="mb-6 text-2xl font-bold">같은 시각의 설정과 패킷을 대조한다</h2>
         <ShortExplainer spec={KP_EVIDENCE} />
         <CaptureReadingViz />
         <EvidenceRunbook />
@@ -544,7 +544,7 @@ kubectl -n shop exec client -- \
       </section>
 
       <section id="limits" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">한계: 버전 표보다 실제 cluster state가 먼저다</h2>
+        <h2 className="mb-6 text-2xl font-bold">버전 표만으로 알 수 없는 실제 클러스터 상태</h2>
         <ShortExplainer spec={KP_LIMITS} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">확인 기준은 2026-10-08의 Kubernetes v1.37, Calico 3.33, Cilium 1.20 stable 문서(확인일 1.20.2)와 Gateway API v1.6 Standard channel(getting-started 문서는 v1.6.1 manifest, 최신 release는 v1.6.3)이다. 이 버전들을 한 cluster에서 조합해 검증했다는 뜻은 아니며, 실제 배포판의 지원 matrix와 upgrade note가 우선한다.</p>

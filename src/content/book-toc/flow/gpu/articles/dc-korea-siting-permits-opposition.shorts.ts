@@ -4,7 +4,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: gpu/dc-korea-siting-permits-opposition. 장 층(chapter:datacenter-korea)의 "인허가·주민" 칸(C0·R1)을 확대한 그림이다.
- * 장면 i ↔ 본문 절(8개, 순서 그대로): 위 주석의 목록과 같다. 무대 틀: 요청 하나(분홍 원)는 C0·R0에 있고 허가받은 터의 착공신고가 C1·R0에서 이어진다.
+ * 장면 i ↔ 본문 절(8개, 순서 그대로): 위 주석의 목록과 같다. 무대 틀: 센터 부지(분홍 원)는 C0·R0에 있고 허가받은 터의 착공신고가 C1·R0에서 이어진다.
  * 숫자는 모두 글에 있는 값이고 3mG는 (가정)이다. 첫 장면은 장 층의 "착공신고 반려" 상태에서 시작한다.
  */
 const ZOOM = { path: ["2권 추론", "운영", "한국 계약"], origin: { x: 66, y: 173 } } as const;
@@ -13,7 +13,7 @@ const n = (id: string, label: string, role: string, x: number, y: number, tone?:
 type Edge = readonly [string, string];
 type Mark = readonly [x: number, y: number, text: string, tone?: Tone];
 
-/** 주인공 "요청 하나"는 C0·R0에 늘 있고 마지막 선 위로 분홍 원 점이 흐른다. */
+/** 주인공 "센터 부지"는 C0·R0에 늘 있고 마지막 선 위로 분홍 원 점이 흐른다. */
 function scene(
   label: string,
   title: string,
@@ -33,7 +33,7 @@ function scene(
     title,
     subtitle,
     diagram: {
-      nodes: [n("req", "요청 하나", reqRole, C[0], R[0]), ...rest],
+      nodes: [n("req", "센터 부지", reqRole, C[0], R[0]), ...rest],
       edges: edges.map(([from, to]) => ({ from, to })),
       pulses: last ? [{ from: last[0], to: last[1], kind: "request" as const }] : [],
       marks: marks.map(([x, y, text, tone]) => ({ x, y, text, tone: tone ?? ("muted" as const), anchor: "middle" as const })),
@@ -78,8 +78,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       [["city", "work"]],
       ["work", "city"],
       "**착공신고** 반려: 허가를 받아도 공사가 멈춘다",
-      "요청 하나가 실릴 센터는 허가를 받고도 착공신고에서 막힐 수 있다. 2024년 김포와 고양의 시청은 보완이 미흡하다며 신고를 반려했다.",
-      ["요청 하나", "착공신고", "반려", "시청"],
+      "센터 부지에 건물을 지을 허가를 받아도 착공신고에서 막힐 수 있다. 2024년 김포와 고양의 시청은 보완이 미흡하다며 신고를 반려했다.",
+      ["센터 부지", "착공신고", "반려", "시청"],
     ),
     scene(
       "허가·신고",
@@ -134,7 +134,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "소형",
       "주택가의 작은 센터가 쟁점이 됐다",
       "6절 · 수전 4.98MW",
-      "서버에 실림",
+      "주택가와 거리",
       [WORK, SMALL, GATE],
       [["gate", "small"], ["small", "work"]],
       ["small", "gate"],

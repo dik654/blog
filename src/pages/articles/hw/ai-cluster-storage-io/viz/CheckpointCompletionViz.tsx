@@ -56,7 +56,7 @@ export default function CheckpointCompletionViz() {
   return (
     <SceneShell
       eyebrow="checkpoint의 완료 조건"
-      title="계산이 다시 돌아도 checkpoint 세대는 아직 미완성일 수 있다"
+      title="계산을 재개해도 체크포인트는 아직 저장 중일 수 있다"
       description="Checkpoint는 나중에 다시 시작할 수 있도록 학습 상태를 저장한 한 세대이고, shard는 rank(process) 하나가 쓰는 조각이다. 칸 하나가 shard 하나, 한 줄 8칸이 node 하나다(16 node × 8 rank)."
       ariaLabel="checkpoint 한 세대가 계산 재개, shard 128개, 목록 공개, restart 확인을 거쳐 완료되는 순서"
       scenes={SCENES}

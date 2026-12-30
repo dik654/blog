@@ -4,13 +4,13 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: ai/agent-memory-lifecycle(3권 8장). 장 그림의 "세션 너머" 칸(C1·R0)을 확대한 그림이다.
- * 주인공 "요청 하나"(속이 빈 분홍 원)는 장 그림과 같은 C0·R0에 있다. 값이 옮겨 가는 것은 하늘색 네모다.
+ * 주인공 "테스트 수정"(속이 빈 분홍 원)는 장 그림과 같은 C0·R0에 있다. 값이 옮겨 가는 것은 하늘색 네모다.
  * 숫자는 글에 있는 설명용 가정(8턴, 120,000, 3,050)이거나 글의 평가 조건에서 나온 값(57개 중 41개)이다.
  * 질문 하나: 어제 알아낸 것을 오늘 새 세션은 어떻게 알까?
  */
 const ZOOM = { path: ["3권 에이전트", "창 관리", "세션 너머"], origin: { x: 222, y: 25 } } as const;
 
-const req = (role: string): ShortNode => ({ id: "req", label: "요청 하나", role, x: C[0], y: R[0], tone: "accent" });
+const req = (role: string): ShortNode => ({ id: "req", label: "테스트 수정", role, x: C[0], y: R[0], tone: "accent" });
 const box = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: ShortNode["tone"] = "base"): ShortNode =>
   ({ id, label, role, x: C[col], y: R[row], tone });
 
@@ -24,22 +24,22 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "어제 알아낸 것이 새 세션에는 없다",
       subtitle: "1절 · 8턴이 사라짐",
       diagram: {
-        nodes: [req("테스트 고쳐 줘"), box("old", "어제 세션", "8턴 헤맴", 1, 0, "muted"), box("new", "새 세션", "빈 창", 1, 1, "warn")],
+        nodes: [req("연결 오류"), box("old", "어제 세션", "8턴 헤맴", 1, 0, "muted"), box("new", "새 세션", "빈 창", 1, 1, "warn")],
         edges: [{ from: "req", to: "old", dir: "none" }, { from: "req", to: "new" }],
         pulses: [{ from: "req", to: "new", kind: "request" }],
         highlight: ["new"],
         zoom: ZOOM,
       },
       takeaway: "**새 세션**은 같은 실패를 처음부터 다시 만난다",
-      narration: "요청 하나를 어제 세션은 8턴 걸려 풀었지만, 오늘 새 세션은 빈 창에서 시작해 같은 연결 오류를 만난다(가정).",
-      mentions: ["요청 하나", "어제 세션", "새 세션"],
+      narration: "어제 세션에서는 테스트 수정에 8턴이 걸렸다. 오늘 새 세션은 빈 창에서 시작해 같은 연결 오류를 만난다(가정).",
+      mentions: ["테스트 수정", "어제 세션", "새 세션"],
     },
     {
       label: "메모",
       title: "한 줄 메모를 파일에 적어 건넨다",
       subtitle: "2절 · 메모 60 token",
       diagram: {
-        nodes: [req("테스트 고쳐 줘"), box("memo", "메모 파일", "DB 먼저 띄움", 0, 1, "store"), box("new", "새 세션", "메모를 읽음", 1, 1, "accent")],
+        nodes: [req("연결 오류"), box("memo", "메모 파일", "DB 먼저 띄움", 0, 1, "store"), box("new", "새 세션", "메모를 읽음", 1, 1, "accent")],
         edges: [{ from: "memo", to: "new" }, { from: "req", to: "memo", dir: "none" }],
         pulses: [{ from: "memo", to: "new", kind: "payload" }],
         highlight: ["memo"],
@@ -61,7 +61,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "맨 위 **주입 색인**은 작고 모든 세션이 읽는다",
-      narration: "아래의 기록과 메모는 양이 많고 드물게 읽힌다. 주제별 정리 표현 위에 주입 색인이 놓여, 요청 하나를 맡은 세션이 처음부터 받는 것은 색인뿐이다.",
+      narration: "아래의 기록과 메모는 양이 많고 드물게 읽힌다. 주제별 정리 표현 위에 주입 색인이 놓여, 테스트 수정을 맡은 세션이 처음부터 받는 것은 색인뿐이다.",
       mentions: ["주입 색인", "정리 표현", "기록", "메모"],
     },
     {

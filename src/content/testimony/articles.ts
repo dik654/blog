@@ -20,7 +20,7 @@ export const testimonyArticles: Article[] = [
       },
       {
         id: "events",
-        title: "3. 사건은 자기 인상조차 믿지 않고 시험했다",
+        title: "3. 투키디데스는 직접 본 일도 다시 확인했다",
       },
       {
         id: "why-they-diverge",
@@ -28,7 +28,7 @@ export const testimonyArticles: Article[] = [
       },
       {
         id: "handoff",
-        title: "다음은 믿지 않으면서 적는 경우",
+        title: "책에 적은 이야기를 저자는 모두 믿었을까?",
       },
     ],
     component: () =>
@@ -45,19 +45,19 @@ export const testimonyArticles: Article[] = [
       },
       {
         id: "three-accounts",
-        title: "부품 1. 같은 일을 두고 책에 함께 실린 세 설명",
+        title: "1. 아르고스의 불참을 두고 한 책에 실린 세 설명",
       },
       {
         id: "tags",
-        title: "부품 2. 셋을 가르는 꼬리표",
+        title: "2. 셋을 가르는 꼬리표",
       },
       {
         id: "two-duties",
-        title: "부품 3. 전할 의무와 믿을 의무는 따로",
+        title: "3. 전할 의무와 믿을 의무는 따로",
       },
       {
         id: "scope",
-        title: "부품 4. 책 전체에 걸린다고 못 박은 규칙",
+        title: "4. 헤로도토스가 책 전체에 적용한 원칙",
       },
       {
         id: "handoff",

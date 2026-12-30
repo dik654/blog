@@ -6,7 +6,7 @@ import WindowStrideViz from "./viz/WindowStrideViz";
 export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">과거 6개 step은 입력이고 다음 3개 step은 target이다</h2>
+      <h2 className="mb-6 text-2xl font-bold">과거 6개 시점의 값으로 다음 3개 시점의 값을 예측한다</h2>
       <ForecastWindowViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="text-lg leading-8">
@@ -43,7 +43,7 @@ export default function Overview() {
         interpretation="L과 H는 단순한 tensor 크기가 아니라 모델이 볼 수 있는 원인 구간과 운영에서 답해야 하는 미래 구간이다. 계절 주기보다 L이 짧다면 lag feature를 추가하거나 window를 늘리는 선택이 필요하다."
       />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Window가 길수록 기억력이 좋아지는 것은 아니다</h3>
+        <h3>입력 구간을 늘리면 더 오래 기억할까?</h3>
         <p>
             Look-back을 늘리면 더 오래된 관측을 제공하지만 sequence 길이와 optimization path도 함께 늘어난다. 필요한 계절 주기와 지연 효과가 들어오지 않으면
             under-specification이다. 관련 없는 오래된 구간까지 넣으면 계산량과 분산이 커진다. domain에서 가능한 원인 구간을 후보로 정한 뒤 같은 rolling-

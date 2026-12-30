@@ -37,8 +37,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "접기",
       title: "호환 문자 접기는 ㅋㅋㅋ의 코드를 바꿔 놓는다",
       subtitle: "학습 본문에는 걸지 않는다",
-      takeaway: "**NFKC** 는 중복·정답 비교에만",
-      narration: "NFKC는 ㅋ을 조합용 초성으로 바꾼다. 학습 본문과 사용자 입력에는 NFC만 걸고 NFKC는 비교할 때 옆에 계산한다.",
+      takeaway: "**NFKC**는 중복을 찾거나 정답을 비교할 때만 쓴다",
+      narration: "NFKC는 ㅋ을 조합용 초성으로 바꾼다. 이 예에서는 학습 본문과 사용자 입력에 NFC만 적용한다. NFKC를 적용한 값은 비교용으로 따로 둔다.",
       mentions: ["NFKC"],
     },
     {

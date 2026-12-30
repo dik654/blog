@@ -110,7 +110,7 @@ export const SIG_NAMES: ShortExplainerSpec = {
   scenes: [
     { label: "reaper", title: "고아를 넘겨받아 거두는 쪽", subtitle: "namespace마다 하나", diagram: D([reaper("고아를 wait", "accent"), init("child_reaper")], [["init", "reaper"]], ["reaper"]), takeaway: "**PID 1**이 그 namespace의 **reaper**다", narration: "고아가 된 자식을 wait해 주는 reaper는 namespace에서는 PID 1이다.", mentions: ["reaper", "PID 1"] },
     { label: "보호", title: "PID 1에는 UNKILLABLE이 붙는다", subtitle: "처리기 없는 신호를 버린다", diagram: D([reaper("고아를 wait"), init("UNKILLABLE", "accent")], [["init", "reaper"]], ["init"]), takeaway: "**UNKILLABLE**은 처리기 없는 신호를 막는다", narration: "커널은 PID 1에 UNKILLABLE을 붙여 처리기를 등록하지 않은 신호를 넘기지 않는다.", mentions: ["PID 1", "UNKILLABLE"] },
-    { label: "fd 이름", title: "Too many open files는 둘 중 하나다", subtitle: "프로세스와 서버 전체", diagram: D([reaper("고아를 wait", "muted"), init("UNKILLABLE", "muted"), emfile("프로세스", "accent"), enfile("서버 전체", "accent")], [], ["emfile", "enfile"]), takeaway: "**EMFILE**은 프로세스, **ENFILE**은 서버 전체 한도다", narration: "프로세스 한도를 넘으면 EMFILE, 서버 전체의 file-max를 넘으면 ENFILE이 난다.", mentions: ["EMFILE", "ENFILE"] },
+    { label: "fd 이름", title: "Too many open files를 일으키는 두 가지 한도", subtitle: "프로세스와 서버 전체", diagram: D([reaper("고아를 wait", "muted"), init("UNKILLABLE", "muted"), emfile("프로세스", "accent"), enfile("서버 전체", "accent")], [], ["emfile", "enfile"]), takeaway: "**EMFILE**은 프로세스, **ENFILE**은 서버 전체 한도다", narration: "프로세스 한도를 넘으면 EMFILE, 서버 전체의 file-max를 넘으면 ENFILE이 난다.", mentions: ["EMFILE", "ENFILE"] },
   ],
 };
 

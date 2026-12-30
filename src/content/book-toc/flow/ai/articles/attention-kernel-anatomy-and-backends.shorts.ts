@@ -39,7 +39,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "어텐션 커널에서 갈라짐",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "여덟 값 평균", 0, 0, "accent"),
+          N("a", "어텐션 입력", "여덟 값 평균", 0, 0, "accent"),
           N("b", "미래 가림", "앞만 본다", 1, 1, "accent"),
         ],
         edges: [{ from: "a", to: "b" }],
@@ -47,8 +47,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["a", "b"], zoom: ZOOM,
       },
       takeaway: "**미래 가림**을 지킨 채 빨라져야 한다",
-      narration: "어텐션 커널에서 갈라져, 요청 하나의 여덟 값을 미래 가림 조건으로 섞어 4.5가 지켜지는지 본다.",
-      mentions: ["요청 하나", "미래 가림"],
+      narration: "어텐션 입력으로 여덟 값을 넣고 미래 가림을 적용해도 마지막 출력이 4.5인지 확인한다.",
+      mentions: ["어텐션 입력", "미래 가림"],
     },
     {
       label: "계약",
@@ -56,7 +56,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · 입력과 출력",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "1~8→4.5", 0, 0, "accent"),
+          N("a", "어텐션 입력", "1~8→4.5", 0, 0, "accent"),
           N("b", "미래 가림", "둘째 1.5", 1, 1, "base"),
         ],
         edges: [{ from: "a", to: "b" }],
@@ -64,8 +64,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["a"], zoom: ZOOM,
       },
       takeaway: "**여덟 값**과 가림이 답을 정한다",
-      narration: "요청 하나의 값 1~8을 섞은 마지막 출력은 4.5이고, 미래 가림이 있는 둘째 위치의 출력은 1.5다.",
-      mentions: ["요청 하나", "미래 가림"],
+      narration: "어텐션 입력의 값 1~8을 섞은 마지막 출력은 4.5이고, 미래 가림이 있는 둘째 위치의 출력은 1.5다.",
+      mentions: ["어텐션 입력", "미래 가림"],
     },
     {
       label: "조각",
@@ -73,7 +73,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · 둘씩 묶기",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "1~8→4.5", 0, 0, "base"),
+          N("a", "어텐션 입력", "1~8→4.5", 0, 0, "base"),
           N("b", "미래 가림", "둘째 1.5", 1, 1, "base"),
           N("c", "2×2 조각", "16→10", 0, 1, "accent"),
         ],
@@ -91,7 +91,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · 남길 상태",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "1~8→4.5", 0, 0, "base"),
+          N("a", "어텐션 입력", "1~8→4.5", 0, 0, "base"),
           N("b", "미래 가림", "둘째 1.5", 1, 1, "base"),
           N("c", "2×2 조각", "16→10", 0, 1, "base"),
           N("d", "남길 상태", "합·개수", 1, 0, "accent"),
@@ -110,7 +110,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "5절 · 목적과 비용",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "1~8→4.5", 0, 0, "base"),
+          N("a", "어텐션 입력", "1~8→4.5", 0, 0, "base"),
           N("b", "미래 가림", "둘째 1.5", 1, 1, "base"),
           N("c", "2×2 조각", "나눈 일감", 0, 1, "base"),
           N("d", "남길 상태", "합치기 비용", 1, 0, "accent"),
@@ -129,7 +129,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "6절 · 코드의 이름",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "accent"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "accent"),
           N("b", "미래 가림", "causal", 1, 1, "accent"),
           N("c", "2×2 조각", "tile", 0, 1, "accent"),
           N("d", "남길 상태", "합치기 비용", 1, 0, "store"),
@@ -139,8 +139,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["a", "b", "c"], zoom: ZOOM,
       },
       takeaway: "**2×2 조각**의 이름은 tile이다",
-      narration: "요청 하나의 값은 코드에서 Q·K·V가 되고 미래 가림은 causal mask, 조각은 tile이라 부른다.",
-      mentions: ["요청 하나", "미래 가림", "Q·K·V", "causal"],
+      narration: "코드에서 어텐션 입력은 Q·K·V이고 미래 가림은 causal mask, 조각은 tile이라 부른다.",
+      mentions: ["어텐션 입력", "미래 가림", "Q·K·V", "causal"],
     },
     {
       label: "계산량",
@@ -148,7 +148,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "7절 · 두 곱과 지수",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "causal", 1, 1, "base"),
           N("c", "2×2 조각", "32 FLOP·exp 4", 0, 1, "accent"),
           N("d", "남길 상태", "합치기 비용", 1, 0, "store"),
@@ -167,7 +167,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "8절 · 원래 위치 7",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "accent"),
           N("c", "2×2 조각", "10조각 40칸", 0, 1, "accent"),
           N("d", "남길 상태", "합치기 비용", 1, 0, "store"),
@@ -186,7 +186,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "9절 · 3·3·2 분할",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "10조각 40칸", 0, 1, "base"),
           N("d", "남길 상태", "3/8·3/8·2/8", 1, 0, "accent"),
@@ -205,7 +205,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "10절 · split-KV",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "10조각 40칸", 0, 1, "base"),
           N("d", "남길 상태", "3/8·3/8·2/8", 1, 0, "store"),
@@ -225,7 +225,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "11절 · 이동량",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "512 FLOP", 0, 1, "base"),
           N("d", "남길 상태", "3/8·3/8·2/8", 1, 0, "store"),
@@ -246,7 +246,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "12절 · 큰 장부",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "512 FLOP", 0, 1, "base"),
           N("d", "남길 상태", "3/8·3/8·2/8", 1, 0, "store"),
@@ -267,7 +267,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "13절 · warp 배치",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "512 FLOP", 0, 1, "base"),
           N("d", "남길 상태", "행을 나눔", 1, 0, "accent"),
@@ -288,7 +288,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "14절 · 행렬곱과 지수",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "곱·지수 겹침", 0, 1, "accent"),
           N("d", "남길 상태", "행을 나눔", 1, 0, "store"),
@@ -309,7 +309,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "15절 · 일감 순서",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "곱·지수 겹침", 0, 1, "base"),
           N("d", "남길 상태", "종료 5→4", 1, 0, "accent"),
@@ -330,7 +330,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "16절 · 두 층의 선택",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "곱·지수 겹침", 0, 1, "base"),
           N("d", "남길 상태", "종료 5→4", 1, 0, "store"),
@@ -352,7 +352,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "17절 · vLLM",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "곱·지수 겹침", 0, 1, "base"),
           N("d", "남길 상태", "종료 5→4", 1, 0, "store"),
@@ -374,7 +374,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "18절 · autotune",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "곱·지수 겹침", 0, 1, "base"),
           N("d", "남길 상태", "종료 5→4", 1, 0, "store"),
@@ -397,7 +397,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "19절 · STAGE 1·2",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "Q·K·V", 0, 0, "base"),
+          N("a", "어텐션 입력", "Q·K·V", 0, 0, "base"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "곱·지수 겹침", 0, 1, "base"),
           N("d", "남길 상태", "종료 5→4", 1, 0, "store"),
@@ -420,7 +420,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "20절 · 검증",
       diagram: {
         nodes: [
-          N("a", "요청 하나", "같은 입력", 0, 0, "accent"),
+          N("a", "어텐션 입력", "같은 입력", 0, 0, "accent"),
           N("b", "미래 가림", "36칸, 7번", 1, 1, "base"),
           N("c", "2×2 조각", "곱·지수 겹침", 0, 1, "base"),
           N("d", "남길 상태", "종료 5→4", 1, 0, "store"),
@@ -439,7 +439,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "점검",
-      title: "답을 보기 전에 세 가지를 예상한다",
+      title: "계산을 나눠도 마지막 값이 4.5가 되려면 무엇을 지켜야 할까?",
       subtitle: "21절 · 예측",
       diagram: {
         nodes: [
@@ -451,8 +451,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "q0", to: "q1", kind: "request" }, { from: "q1", to: "q2", kind: "request" }],
         highlight: ["q2"], zoom: ZOOM,
       },
-      takeaway: "**보존 조건** 은 나눠도 그대로다",
-      narration: "조각을 건너뛰거나 계산을 나눠도 마지막 답 4.5가 유지되려면 무엇을 보존해야 하는지 먼저 예상해 본다.",
+      takeaway: "**보존 조건**은 위치의 정렬과 각 부분의 비중이다",
+      narration: "마지막 위치는 여덟 값을 모두 읽어 36÷8=4.5를 낸다. 계산을 세 부분으로 나누면 각 부분이 차지하는 비중은 3/8, 3/8, 2/8이다. 세 평균에 이 비중을 곱해 더해야 4.5가 나온다.",
       mentions: ["보존 조건"],
     },
   ],

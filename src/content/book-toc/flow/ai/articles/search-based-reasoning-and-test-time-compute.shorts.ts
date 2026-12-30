@@ -4,12 +4,12 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: ai/search-based-reasoning-and-test-time-compute(3권 1부 4장). 장 층의 "더 생각하기" 칸을 확대한 그림이다.
- * 주인공 "요청 하나"(4·7·8·8로 24 만들기)는 왼쪽 위에 그대로 있고, 같은 생성 8번을 쓰는 방법이 절마다 붙는다.
+ * 주인공 "수식 문제"(4·7·8·8로 24 만들기)는 왼쪽 위에 그대로 있고, 같은 생성 8번을 쓰는 방법이 절마다 붙는다.
  */
 const ZOOM = { path: ["3권 에이전트", "루프 돌리기", "더 생각하기"], origin: { x: 222, y: 25 } } as const;
 
 const SLOT = {
-  req: { label: "요청 하나", x: C[0], y: R[0] },
+  req: { label: "수식 문제", x: C[0], y: R[0] },
   budget: { label: "생성 예산", x: C[0], y: R[1] },
   ver: { label: "verifier", x: C[1], y: R[0] },
   best: { label: "Best-of-N", x: C[1], y: R[1] },
@@ -56,9 +56,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "4·7·8·8로 24를 만들 기회가 8번이다",
       subtitle: "1절 · 후보를 어디서 평가하나",
       diagram: diagram(START, ["req", "budget"], "req", "budget"),
-      takeaway: "**요청 하나**에 **생성 예산** 8번이 있다",
-      narration: "요청 하나는 4·7·8·8로 24를 만드는 일이다. 생성 예산 8번을 어디에 쓰느냐에 따라 방법이 갈린다.",
-      mentions: ["요청 하나", "생성 예산"],
+      takeaway: "**수식 문제** 하나에 쓸 **생성 예산**은 8번이다",
+      narration: "4·7·8·8로 24를 만드는 수식 문제를 푼다. 생성 예산 8번을 어디에 쓰느냐에 따라 방법이 갈린다.",
+      mentions: ["수식 문제", "생성 예산"],
     },
     {
       label: "병렬",

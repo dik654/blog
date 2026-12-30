@@ -20,7 +20,7 @@ interface SkewScene {
 }
 
 const SCENES: readonly SkewScene[] = [
-  { label: "허용 범위는 apiserver 를 따라간다", summary: "apiserver N 기준", api: 0, target: null, rejected: false, cm: 0, kubelet: -3, proxy: -2, bad: false, note: "kubelet 은 N−3까지 뒤처져도 되지만 N보다 새로울 수는 없다. 점의 시작 위치는 규칙을 보이려는 가정이다." },
+  { label: "허용되는 버전 차이는 API 서버를 기준으로 정한다", summary: "apiserver N 기준", api: 0, target: null, rejected: false, cm: 0, kubelet: -3, proxy: -2, bad: false, note: "kubelet 은 N−3까지 뒤처져도 되지만 N보다 새로울 수는 없다. 점의 시작 위치는 규칙을 보이려는 가정이다." },
   { label: "두 단계를 한 번에 뛰면", summary: "N → N+2 · 거부", api: 0, target: 2, rejected: true, cm: 0, kubelet: -3, proxy: -2, bad: false, note: "kubeadm(이 규칙을 집행하는 도구)은 한 번에 minor 1단계만 올린다. 정식 릴리스면 Mandatory 오류, CI 버전이면 강제 실행(-f)으로 넘길 수 있는 Skippable 오류가 난다." },
   { label: "N+1 도 아직 막힌다", summary: "N+1 > (N−3) + 3 · 오류", api: 0, target: 1, rejected: true, cm: 0, kubelet: -3, proxy: -2, bad: true, note: "점선이 N+1일 때의 허용 범위다. N−3 kubelet 은 그 밖이라 kubeadm 의 kubelet 검사(detectTooOldKubelets)가 오류를 돌려준다." },
   { label: "그 노드부터 올린다", summary: "kubelet N−3 → N−2", api: 0, target: 1, rejected: false, cm: 0, kubelet: -2, proxy: -2, bad: false, note: "노드를 drain(Pod 를 비움)한 뒤 kubelet 을 올린다. 이제 N+1 > (N−2) + 3이 거짓이라 점선 범위 안에 든다." },

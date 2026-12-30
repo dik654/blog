@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
  * 장면 i ↔ 본문 글: 28.1 scene-3d-big-picture, 28.2 camera-geometry-triangulation, 28.3 nerf-volume-rendering, 28.4 gaussian-splatting, 28.5 feedforward-3d-reconstruction (맨 앞 장면은 도입, target null).
  * 숫자는 글에 있는 값만 썼다: 사진 120장(설명용 가정), 28.2는 시차 40px → 5m(f=1000px, 간격 0.2m), 28.3은 표본 네 개로 광선 하나의 색, 28.4는 조각 하나 59개 숫자와 134 FPS(논문 보고값), 28.5는 픽셀 (740, 320) → 점 (0.5, −0.2, 5.0)과 0.2초(논문 보고값).
  * 주인공 ‘사진 120장’은 방을 한 바퀴 돌며 찍은 사진 묶음을 담은 분홍 원 점이다. 깊이가 빠진 사진에서 시작해 카메라 자리와 깊이를 되찾고(28.2), 함수(28.3)나 조각(28.4)으로 저장되거나 한 번의 순전파로 3D 점이 된다(28.5).
- * 무대 틀: 상자 6개를 한 길로 처음부터 모두 놓는다(사진 120장 C0·R0 → 저장 방식 지도 C1·R0 → 카메라·깊이 C1·R1 → NeRF C0·R1 → 가우시안 C0·R2 → 한 번에 예측 C1·R2). 장면은 도입 1 + 글 5 = 6개로 한도 9 안이다.
+ * 카메라 위치를 아는 사진은 NeRF와 가우시안 예에 각각 쓴다. 마지막 예는 사진 몇 장의 픽셀에서 바로 점을 예측한다.
  */
 const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "사진에서 3D 장면으로"], origin: { x: 66, y: 173 } } as const;
 
@@ -25,9 +25,15 @@ const ROLES = ["네 번의 일", "깊이 되찾기", "함수로 저장", "조각
 function scene(index: number, photosRole: string, activeRole?: string) {
   const nodes = SLOTS.map((slot, i): ShortNode => {
     if (i === 0) return { ...slot, role: photosRole, tone: "base" };
+    if (slot.id === "camera" && index >= 3) {
+      const role = index === 5 ? "픽셀 (740, 320)" : index === 4 ? "카메라 위치" : "광선 하나";
+      return { ...slot, role, tone: "base" };
+    }
     return { ...slot, role: i === index && activeRole ? activeRole : i === 5 ? "순전파 한 번" : ROLES[i - 1], tone: i === index ? "accent" : "muted" };
   });
-  const edges = SLOTS.slice(1, index + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  const edges = index >= 3
+    ? [{ from: "photos", to: "camera" }, { from: "camera", to: SLOTS[index].id }]
+    : index ? [{ from: "photos", to: SLOTS[index].id }] : [];
   const last = edges[edges.length - 1];
   return {
     nodes,
@@ -74,7 +80,7 @@ export const SCENE_3D_FLOW_SHORT: ShortExplainerSpec = {
       label: "NeRF",
       title: "장면을 함수로 저장하고 광선 하나를 표본 네 개로 읽는다",
       subtitle: "28.3절 · 볼륨 렌더링",
-      diagram: scene(3, "광선 하나", "표본 네 개"),
+      diagram: scene(3, "같은 방의 사진", "표본 네 개"),
       takeaway: "**NeRF**는 위치와 방향을 넣으면 밀도와 색이 나오는 함수로 장면을 저장한다",
       narration: "삼각형은 반투명한 것과 광택을 담지 못해서 NeRF는 위치와 보는 방향을 받아 밀도와 색을 내는 함수를 저장한다. 광선 위의 표본 네 개를 앞에서 뒤로 쌓으면 한 픽셀의 색과 깊이가 나온다. 학습은 렌더한 사진과 찍은 사진을 비교해 함수를 고치는 일이다.",
       mentions: ["NeRF"],
@@ -83,7 +89,7 @@ export const SCENE_3D_FLOW_SHORT: ShortExplainerSpec = {
       label: "가우시안",
       title: "조각 하나는 59개 숫자이고 화면에 던져 붙인다",
       subtitle: "28.4절 · 가우시안 스플래팅",
-      diagram: scene(4, "조각 59개 숫자", "타원체 목록"),
+      diagram: scene(4, "같은 방의 사진", "조각당 숫자 59개"),
       takeaway: "**가우시안** 방식은 반투명한 타원체를 던져 붙여 실시간으로 그린다",
       narration: "장면을 함수가 아니라 반투명한 타원체의 목록으로 저장한다. 조각 하나가 위치, 크기, 회전, 투명도, 색 계수까지 59개 숫자이고, 그리는 쪽은 광선을 쏘지 않고 타원체를 화면에 던진다. 논문은 한 장면에서 134 FPS를 보고하지만 파일이 커지고 덜 본 곳에서 깨진다.",
       mentions: ["가우시안"],

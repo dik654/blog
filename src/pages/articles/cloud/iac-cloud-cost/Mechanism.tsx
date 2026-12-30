@@ -13,7 +13,7 @@ export default function Mechanism() {
   return (
     <>
       <section id="why-two" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 왜 칸마다 보호 장치를 둘까</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 변경 단계마다 확인 절차를 두는 이유</h2>
         <ShortExplainer spec={IAC_GUARDS} />
         <div className={`${PROSE} mb-6`}>
           <p className="text-lg leading-8">
@@ -50,7 +50,7 @@ export default function Mechanism() {
       </section>
 
       <section id="names" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 장부·관문·알림의 표준 이름</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 상태 파일과 변경 승인, 비용 알림을 가리키는 용어</h2>
         <ShortExplainer spec={IAC_NAMES} />
         <div className={`${PROSE} mb-6`}>
           <p className="text-lg leading-8">하는 일은 앞에서 정했으니 이제 이름과 기본값만 맞추면 된다.</p>
@@ -138,7 +138,7 @@ export default function Mechanism() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 인터넷으로 나가는 10TB"
+          title="인터넷으로 내보낸 10TB의 비용"
           question="같은 10TB가 NAT 세 개를 지나 인터넷으로 나가면 서울, 버지니아, 국내 공공 리전에서 한 달 요금은 얼마일까?"
           scope="NAT 세 개와 인터넷 송신만 센다. 1개월 730시간, 1TB 1,024GB, 환율 1달러 1,400원은 가정이다. 국내 공공 리전은 VAT 별도 표기 단가다."
           steps={[

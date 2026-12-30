@@ -4,7 +4,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: ai/rectifier-activations. 장면 i ↔ 본문 절(위 주석, 순서 그대로).
- * 장 흐름 7장의 활성화 함수 칸(C0·R1, 66·99)에서 갈라지는 곁가지다. 주인공은 장 흐름의 숫자 묶음이고 이 글의 값은 (−2,3)과 뒤 변화율 4다.
+ * 장 흐름 7장의 활성화 함수 칸(C0·R1, 66·99)에서 갈라지는 곁가지다. 주인공은 장 흐름의 층 사이 점수이고 이 글의 값은 (−2,3)과 뒤 변화율 4다.
  */
 const ZOOM = { path: ["1권 이론", "신경망과 역전파", "Rectifier"], origin: { x: 66, y: 196 } } as const;
 
@@ -18,7 +18,7 @@ const SLOTS = [
 ] as const;
 
 function scene(label: string, title: string, subtitle: string, reqRole: string, steps: readonly Spec[], takeaway: string, narration: string, mentions: readonly string[], textOnly: readonly string[] = []) {
-  const nodes: ShortNode[] = [{ id: "req", label: "숫자 묶음", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
+  const nodes: ShortNode[] = [{ id: "req", label: "층 사이 점수", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
@@ -56,8 +56,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "−2, 3",
       [["ReLU", "→ 0, 3"], ["지운 값", "반응 없음", "warn"]],
       "**ReLU**로 지운 값은 신호도 함께 잃는다",
-      "7장 흐름의 활성화 함수 칸에서 갈라진 곁가지다. 숫자 묶음 (−2,3)의 음수만 0으로 바꾸면 ReLU의 결과는 (0,3)이고, −2를 조금 움직여도 출력에는 지운 값의 흔적이 없다(가정).",
-      ["ReLU", "숫자 묶음", "지운 값"],
+      "7장 흐름의 활성화 함수 칸에서 갈라진 곁가지다. 층 사이 점수 (−2,3)의 음수만 0으로 바꾸면 ReLU의 결과는 (0,3)이고, −2를 조금 움직여도 출력에는 지운 값의 흔적이 없다(가정).",
+      ["ReLU", "층 사이 점수", "지운 값"],
       ["결과", "출력"],
     ),
     scene(

@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/kv-cache-fundamentals(2권 1부 1장 32.1). 장 층(chapter:run-measure-size)의 "KV 기록" 칸(C1·R0)을 확대한 그림이다.
+ * 글 머리 큰 그림: ai/kv-cache-fundamentals(2권 1부 1장 1.1). 장 층(chapter:run-measure-size)의 "KV 기록" 칸(C1·R0)을 확대한 그림이다.
  * 장면 i ↔ 본문 절: 위 주석의 목록과 같다.
  * 무대 틀: 요청 하나(분홍 원)는 C0·R0, KV 기록은 C1·R0에 모든 장면에서 있고, 그 절이 다루는 것 둘까지를 아래 줄에 놓는다.
  * 숫자는 모두 글에 있는 값이다.

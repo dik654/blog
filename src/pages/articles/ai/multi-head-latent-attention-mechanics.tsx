@@ -25,13 +25,13 @@ export default function MultiHeadLatentAttentionMechanicsArticle() {
     <div id="overview" className="space-y-16">
       <LlmArchitectureLocator
         current="mla"
-        question="과거 token의 key·value를 모두 저장하지 않고도 같은 attention 결과를 어떻게 계산할까?"
-        fixture="DeepSeek-V2의 512차원 latent와 64차원 위치 key가 decode 한 step을 통과하는 과정을 본다."
+        question="과거 토큰의 키와 값을 모두 저장하지 않고 같은 어텐션 결과를 어떻게 계산할까?"
+        fixture="DeepSeek-V2가 512차원 잠재 벡터와 64차원 위치 키로 토큰 하나를 생성하는 과정을 본다."
         parentHref="/cs/ai/kv-cache-fundamentals#kv-shape"
-        parentLabel="Q·K·V와 token별 KV 기록"
+        parentLabel="Q·K·V와 토큰별 KV 기록"
       />
       <section id="problem" data-calculation-explained className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">MLA 는 decode 에서 key·value 를 복원하지 않고 latent 를 그대로 쓴다
+        <h2 className="mb-6 text-2xl font-bold">MLA는 토큰을 생성할 때 키와 값을 복원하지 않고 압축한 잠재 벡터를 쓴다
         </h2>
         <MultiHeadLatentAttentionMechanicsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -63,7 +63,7 @@ export default function MultiHeadLatentAttentionMechanicsArticle() {
       </section>
 
       <section id="kv-projection" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Down/up-projection 이 저차원 latent 병목을 만든다
+        <h2 className="mb-6 text-2xl font-bold">차원을 줄였다가 다시 늘리는 사이에 저차원 잠재 벡터를 둔다
         </h2>
         <LatentBottleneckViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -113,7 +113,7 @@ export default function MultiHeadLatentAttentionMechanicsArticle() {
       </section>
 
       <section id="decoupled-rope" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">RoPE 는 압축된 key 에 바로 곱하지 못해 위치 전용의 작은 경로로 분리된다
+        <h2 className="mb-6 text-2xl font-bold">압축한 키에 RoPE를 바로 적용할 수 없어 위치만 따로 처리한다
         </h2>
         <RotationFoldViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -158,7 +158,7 @@ export default function MultiHeadLatentAttentionMechanicsArticle() {
       </section>
 
       <section id="content-position" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">최종 attention 점수는 content 끼리의 내적과 위치끼리의 내적을 더한 값이다
+        <h2 className="mb-6 text-2xl font-bold">내용 벡터끼리의 내적과 위치 벡터끼리의 내적을 더해 어텐션 점수를 구한다
         </h2>
         <ConcatDotViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -188,7 +188,7 @@ export default function MultiHeadLatentAttentionMechanicsArticle() {
 
       <section id="weight-absorption" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          결합법칙으로 up-projection 을 옮겨 접는 weight absorption
+          결합법칙으로 차원을 늘리는 투영 행렬을 다른 가중치에 합친다
         </h2>
         <AbsorptionRegroupViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -245,7 +245,7 @@ export default function MultiHeadLatentAttentionMechanicsArticle() {
       </section>
 
       <section id="boundary" data-calculation-explained className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Absorption 은 메모리 왕복을 줄이는 대신 head당 곱셈을 늘리는 교환이다
+        <h2 className="mb-6 text-2xl font-bold">가중치를 합치면 메모리를 덜 오가고 헤드당 곱셈은 늘어난다
         </h2>
         <TradeoffPathViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

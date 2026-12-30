@@ -53,7 +53,7 @@ export default function ConntrackPinViz() {
     <SceneShell
       eyebrow="연결 상태"
       title="규칙을 바꿔도 기존 연결이 그대로 가는 것처럼 보이는 이유"
-      description="위 두 칸은 node가 들고 있는 규칙과 conntrack 장부이고, 아래 두 칸은 그 위를 지나가는 연결이다. 주소는 3절 사례다."
+      description="위 두 칸은 노드의 규칙과 conntrack 기록이고 아래 두 칸은 노드를 지나는 연결이다. 주소는 3절의 사례를 쓴다."
       ariaLabel="규칙 변경 전후에 기존 연결과 새 연결이 서로 다른 근거로 목적지를 정하는 과정"
       scenes={SCENES}
       render={(scene) => {

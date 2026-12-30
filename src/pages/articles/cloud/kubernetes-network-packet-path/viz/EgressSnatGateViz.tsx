@@ -100,7 +100,7 @@ export default function EgressSnatGateViz() {
               ) : (
                 <>
                   <Gate question="natOutgoing이 켜져 있는가?" answer={item.gate1} pass={item.gate1 === "켜짐"} />
-                  <Gate question="목적지가 모든 pool 밖인가?" answer={item.gate2} pass={item.gate2 === "밖"} />
+                  <Gate question="목적지가 모든 주소 풀 밖에 있을까?" answer={item.gate2} pass={item.gate2 === "밖"} />
                 </>
               )}
             </div>

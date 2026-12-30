@@ -14,12 +14,14 @@ const slots: ShortNode[] = [
 function change(index: number, input: string, output: string): ShortDiagram {
   const nodes = slots.map((node, i): ShortNode => ({
     ...node,
-    role: i === index ? output : i === 0 ? input : node.role,
+    role: i === index ? output : i === 0 ? input : index === 4 && i === 3 ? "하나당 16B" : node.role,
     tone: i === index ? "accent" : i === 0 || (index === 4 && i === 3) ? "base" : "muted",
   }));
-  const edge = { from: index === 4 ? "adam" : "start", to: slots[index].id };
+  const edges = index === 4
+    ? [{ from: "start", to: "adam" }, { from: "adam", to: "bytes" }]
+    : index ? [{ from: "start", to: slots[index].id }] : [];
   return {
-    nodes, edges: index ? [edge] : [], pulses: index ? [{ ...edge, kind: "request" }] : [],
+    nodes, edges, pulses: edges.map((edge) => ({ ...edge, kind: "request" })),
     highlight: [slots[index].id],
     zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 222, y: 247 } },
   };
@@ -62,11 +64,11 @@ export const OPTIMIZATION_FLOW_SHORT: ShortExplainerSpec = {
       mentions: ["Adam", "기울기 2, −2", "매개변수 θ", "2.905263"],
     },
     {
-      label: "메모리", title: "매개변수마다 다섯 값을 남긴다",
+      label: "메모리", title: "매개변수당 16B씩, 1,000개에 16,000B가 든다",
       subtitle: "8.4절 · 혼합 정밀도 Adam의 예",
       diagram: change(4, "1,000개", "모델 상태 16,000B"),
       takeaway: "**학습 메모리**에는 모델 상태 외에 중간 출력도 들어간다",
-      narration: "이번 Adam 구성은 매개변수 1,000개에 대해 가중치와 기울기, 정밀한 원본과 두 평균을 보관한다. 학습 메모리를 셀 때는 모델 상태 16,000B에 중간 출력과 작업 공간을 더한다.",
+      narration: "이번 Adam 구성은 매개변수마다 가중치와 기울기, 정밀한 원본과 두 평균을 보관한다. 다섯 값을 합치면 16B다. 매개변수 1,000개에 16,000B가 든다. 학습 메모리를 셀 때는 이 모델 상태에 중간 출력과 작업 공간을 더한다.",
       mentions: ["Adam", "1,000개", "학습 메모리", "16,000B"],
     },
   ].map(withBranches("optimization")),

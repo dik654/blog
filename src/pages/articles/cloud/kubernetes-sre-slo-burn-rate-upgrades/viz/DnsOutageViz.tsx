@@ -8,7 +8,7 @@ import { Arrow, Box } from "./svgParts";
  */
 const SCENES = [
   { label: "이름 하나가 질의 열 번", summary: "외부 이름 1개 → DNS 질의 10번", note: "Pod의 ndots:5 때문에 점이 5개 미만인 외부 이름은 search 도메인을 먼저 붙여 본다. Node.js가 결과를 캐시하지 않아 조회마다 이 일이 반복됐다." },
-  { label: "CoreDNS 메모리가 limit 을 넘음", summary: "limit 100Mi 초과 → OOMKill", note: "질의가 늘자 CoreDNS 메모리가 limit 100Mi를 넘었고, Pod들이 동시에 강제 종료(OOMKill)됐다." },
+  { label: "CoreDNS 메모리 사용량이 한도를 넘음", summary: "limit 100Mi 초과 → OOMKill", note: "질의가 늘자 CoreDNS 메모리가 limit 100Mi를 넘었고, Pod들이 동시에 강제 종료(OOMKill)됐다." },
   { label: "되살아나도 다시 죽음", summary: "재시작 → 같은 부하 → OOMKill", note: "다시 떠도 같은 부하를 받아 또 죽었다. cluster 안의 이름 해석이 모두 멎은 채 고객은 한 시간 넘게 오류 페이지를 봤다." },
   { label: "감시도 같은 DNS 에 묶여 있음", summary: "monitoring 함께 멈춤 → 호출 지연", note: "cluster 안의 monitoring도 cluster DNS에 의존한 탓에 함께 멈췄고, 당직자 호출이 늦어졌다. DNS 장애의 다음 단계가 아니라 그 장애와 함께 벌어진 일인데, 앞 장면에서 표시하지 않았을 뿐이다." },
   { label: "회복과 후속 조치", summary: "limit 2000Mi · cluster 밖 경보", note: "limit을 2000Mi로 올린 뒤에야 회복됐다. 후속 조치에는 cluster 밖에서의 경보와 호출 실패 시 직접 escalation이 들어갔다." },

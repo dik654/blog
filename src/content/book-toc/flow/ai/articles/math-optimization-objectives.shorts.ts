@@ -49,7 +49,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "남는 답",
-      title: "3을 빼면 점수 3인 2가 남는다",
+      title: "0부터 2까지만 허용하면 x=2에서 최저 점수 3을 얻는다",
       subtitle: "3절 · 네 후보",
       diagram: {
         nodes: [

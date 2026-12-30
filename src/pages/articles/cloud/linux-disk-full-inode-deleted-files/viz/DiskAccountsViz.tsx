@@ -124,7 +124,7 @@ export default function DiskAccountsViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="블록과 inode 장부"
+        aria-label="블록과 inode 사용량"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

@@ -117,7 +117,7 @@ export default function KubernetesPodToNodeSchedulerKubeletNotReadyArticle() {
         </section>
 
         <section id="kubelet-watch" data-teach-level="1" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 자기 이름이 적힌 Pod만 읽고 상태를 다시 적는 kubelet</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. kubelet은 자기 노드에 배정된 Pod를 읽고 상태를 보고한다</h2>
           <ShortExplainer spec={KUBELET_LEAD_SHORT} />
           <div className={prose}>
             <p>
@@ -189,7 +189,7 @@ export default function KubernetesPodToNodeSchedulerKubeletNotReadyArticle() {
         </section>
 
         <section id="notready-clock" data-teach-level="3" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. 마지막 갱신 + 50초에 Unknown, 다시 300초 뒤 삭제 시작</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 마지막 갱신에서 50초 뒤 Unknown이 되고 300초가 더 지나면 삭제를 요청한다</h2>
           <NodeFailureClockViz />
           <div className={prose}>
             <p>
@@ -228,7 +228,7 @@ export default function KubernetesPodToNodeSchedulerKubeletNotReadyArticle() {
         </section>
 
         <section id="taints-eviction" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. NotReady는 상태가 아니라 "마지막 보고 뒤 얼마나 지났나"의 결과다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 마지막 상태 보고가 늦어질 때 노드가 NotReady로 보이는 이유</h2>
           <ShortExplainer spec={TAINTS_LEAD_SHORT} />
           <NotReadyBranchViz />
           <div className={prose}>
@@ -267,7 +267,7 @@ export default function KubernetesPodToNodeSchedulerKubeletNotReadyArticle() {
         </section>
 
         <section id="source-scheduler" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. scheduler 원문: 네 분기로 고르고 Binding 하나를 쓴다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 스케줄러가 네 갈래로 노드를 고르고 Binding을 남기는 과정</h2>
           <ShortExplainer spec={SOURCE_SCHED_LEAD_SHORT} />
           <div className={prose}>
             <p>
@@ -289,7 +289,7 @@ export default function KubernetesPodToNodeSchedulerKubeletNotReadyArticle() {
         </section>
 
         <section id="source-kubelet" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. kubelet 원문: selector 하나로 Pod를 받고 10초마다 Lease 갱신</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. kubelet은 선택자 하나로 Pod를 받고 10초마다 Lease를 갱신한다</h2>
           <ShortExplainer spec={SOURCE_KUBELET_LEAD_SHORT} />
           <div className={prose}>
             <p>
@@ -315,7 +315,7 @@ export default function KubernetesPodToNodeSchedulerKubeletNotReadyArticle() {
         </section>
 
         <section id="source-nlc" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 컨트롤러 원문: probe 시각, 50초 비교, taint 표</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 컨트롤러가 마지막 확인 시각과 50초 기준을 비교해 테인트를 정하는 과정</h2>
           <ShortExplainer spec={SOURCE_NLC_LEAD_SHORT} />
           <div className={prose}>
             <p>

@@ -11,7 +11,7 @@ const TEXT = "#64748b";
 const SCENES = [
   { label: "SQS: 보관하고, 소비자가 가져간다", summary: "보관 → 가져감", note: "보낸 작업은 큐에 보관된다. 받는 쪽에 밀어 넣는 방식이 아니라 소비자가 큐에서 작업을 가져간다." },
   { label: "SNS: 한 메시지를 여러 구독자에게", summary: "1개 → 구독자마다 1개씩", note: "구독자는 이 메시지를 받겠다고 등록한 대상이다. 메시지 하나가 등록된 구독자 모두에게 각각 전달된다. 구독자 셋은 가정이다." },
-  { label: "Kinesis: 순서 있는 흐름 처리", summary: "1 → 2 → 3 → 4 순서", note: "데이터가 들어온 순서대로 이어진 흐름(스트림)을 소비자가 그 순서 그대로 처리한다. 본문 표현대로 순서 있는 스트림 처리에 맞는다." },
+  { label: "Kinesis는 순서가 있는 데이터를 처리한다", summary: "1 → 2 → 3 → 4 순서", note: "데이터가 들어온 순서대로 이어진 흐름(스트림)을 소비자가 그 순서 그대로 처리한다. 본문 표현대로 순서 있는 스트림 처리에 맞는다." },
 ] as const;
 
 function Box({ x, y, w, h, label, strong = false }: { x: number; y: number; w: number; h: number; label: string; strong?: boolean }) {

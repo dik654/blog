@@ -33,7 +33,7 @@ const E_SS = { from: "sent", to: "step" } as const;
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-token-big",
   tag: "1.1 큰 그림",
-  question: "문장 한 줄은 어떤 길을 지나 토큰 하나가 되고, 서버는 그 길을 어떻게 쓸까?",
+  question: "서버는 입력 문장을 어떻게 읽고 다음 토큰 하나를 고를까?",
   scenes: [
     {
       label: "대기줄",
@@ -48,7 +48,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["q"],
       },
       takeaway: "**문장**은 글자 그대로 들어와 **대기줄**에 선다",
-      narration: "설명용 문장 '오늘 날씨 어때?'가 서버에 도착하면 먼저 대기줄에 선다. 이 줄에서 시작해 번호와 벡터를 거쳐 토큰 하나가 되고, 한 번 돌 때마다 토큰이 하나씩 나오는 길을 따라간다.",
+      narration: "설명용 문장 '오늘 날씨 어때?'가 서버에 도착하면 먼저 대기줄에 선다. 차례가 오면 문장을 여러 조각으로 나누고 각 조각의 번호로 벡터를 찾는다. 모델은 이 벡터들을 바탕으로 다음에 이어 쓸 조각을 하나 고른다.",
       mentions: ["문장", "대기줄"],
     },
     {
@@ -205,17 +205,17 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "한계",
-      title: "지도는 길만 그렸고 숫자 계산에는 더 필요하다",
-      subtitle: "12절 · 이 지도가 일부러 그리지 않은 것",
+      title: "문장을 넣고 한 바퀴 돌면 다음 토큰 하나가 나온다",
+      subtitle: "12절 · 그림에서 생략한 계산",
       diagram: {
-        nodes: [SENT("토큰 하나로"), QUEUE, TOK, EMB, LAYER(), NEXT("accent"), CACHE, STEP],
+        nodes: [SENT("다음 토큰 예측"), QUEUE, TOK, EMB, LAYER(), NEXT("accent"), CACHE, STEP],
         edges: [E_SQ, E_QT, E_TE, E_EL, E_LN, E_LC, E_SS],
-        marks: [{ x: 66, y: 136, text: "샘플링 없음", tone: "warn" }, { x: 214, y: 136, text: "RoPE 없음", tone: "warn", anchor: "end" }],
+        marks: [{ x: 66, y: 136, text: "샘플링 생략", tone: "warn" }, { x: 214, y: 136, text: "RoPE 생략", tone: "warn", anchor: "end" }],
         zoom: ZOOM,
         highlight: ["next"],
       },
-      takeaway: "**RoPE**와 **샘플링**은 순서를 안 바꿔 뺐지만 계산에는 필요하다",
-      narration: "이 지도는 문장이 토큰 하나가 되는 길만 그렸다. RoPE, 정규화, 헤드를 이어 붙이는 단계, 샘플링 규칙은 순서를 바꾸지 않아 뺐지만 실제 숫자를 계산할 때는 필요하다. 한 번 돌면 토큰 하나가 나온다는 것이 다음 글로 넘어가는 결론이다.",
+      takeaway: "그림에서는 **RoPE**와 **샘플링**의 세부 계산을 생략했다",
+      narration: "이 예에서 다음 토큰 하나를 고를 때는 RoPE와 정규화, 헤드의 출력을 이어 붙이는 과정과 샘플링 규칙도 필요하다. 다음 글에서는 처음으로 돌아가 토크나이저가 문장을 토큰 번호로 바꾸는 과정을 살펴본다.",
       mentions: ["RoPE", "샘플링", "토큰 하나"],
     },
   ],

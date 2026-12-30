@@ -66,7 +66,7 @@ export default function NodeFailureVolumeClockViz() {
   return (
     <VizFrame
       eyebrow="노드 장애와 RWO 볼륨의 시계"
-      title="Pod를 바로 따라가지 못하는 볼륨, 강제 분리는 unhealthy 노드에서 6분 뒤"
+      title="노드 장애 뒤 볼륨의 강제 분리까지 6분을 기다리는 조건"
       description="위 막대는 노드 장애 뒤 흐른 시간, 아래 두 상자는 attach-detach 컨트롤러가 보는 두 노드의 상태다. MountedByNode에는 죽은 노드가 마지막으로 보고한 값이 그대로 남는다."
       note="50 s·300 s·6 min은 kube-controller-manager·kube-apiserver admission·attach-detach 컨트롤러의 기본값이다. 350초의 Pod 강제 삭제와 합산 시각은 가정이며 실측이 아니다."
     >

@@ -11,7 +11,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 const ZOOM = { path: ["클러스터", "고르기", "스케줄러"], origin: { x: 222, y: 25 } } as const;
 type Tone = ShortNode["tone"];
 const box = (id: string, label: string, col: 0 | 1, row: 0 | 1 | 2 | 3) => (role: string, tone: Tone = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
-const REQ = box("req", "요청 하나", 0, 0);
+const REQ = box("req", "GPU 작업", 0, 0);
 const SCHED = box("sched", "스케줄러", 1, 0);
 const NODES = box("nodes", "노드 16대", 0, 1);
 const QUEUE = box("queue", "대기열", 1, 1);
@@ -30,15 +30,15 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "두 대씩 먼저 잡게 했더니 아무 작업도 시작하지 못한다",
       subtitle: "8대가 잡힌 채 기다린다",
       diagram: {
-        nodes: [REQ("8노드 작업 넷", "accent"), SCHED("8노드씩 둘"), NODES("8대 잡고 대기", "warn")],
+        nodes: [REQ("8노드씩 4개", "accent"), SCHED("8노드씩 둘"), NODES("8대 잡고 대기", "warn")],
         edges: [{ from: "req", to: "sched" }],
         pulses: [{ from: "req", to: "sched", kind: "request" }],
         zoom: ZOOM,
         highlight: ["nodes"],
       },
       takeaway: "**노드 16대** 가운데 **8대 잡고 대기**, 시작한 작업은 없다",
-      narration: "(가정) 8노드 작업 넷이 한꺼번에 들어온다. 작업마다 두 대씩 먼저 잡게 하면 노드 16대 중 8대가 할당된 채로 모두 기다린다.",
-      mentions: ["8노드 작업 넷", "노드 16대"],
+      narration: "(가정) 8노드씩 4개이 한꺼번에 들어온다. 작업마다 두 대씩 먼저 잡게 하면 노드 16대 중 8대가 할당된 채로 모두 기다린다.",
+      mentions: ["8노드씩 4개", "노드 16대"],
     },
     {
       label: "생애",

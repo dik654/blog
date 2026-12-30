@@ -22,7 +22,7 @@ export default function Runtime() {
   return (
     <section id="runtime" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        kernel이 빨라지면 runtime이 다음 병목이 된다
+        커널이 빨라지면 실행 환경이 다음 병목이 된다
       </h2>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <div className="not-prose mb-8">

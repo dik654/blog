@@ -10,7 +10,7 @@ export default function FeedForward() {
   return (
     <section id="transformer-block" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Block 하나는 token과 feature를 어떤 순서로 섞을까?
+        블록 하나에서 토큰 사이의 정보와 토큰 안의 특징은 어떤 순서로 섞일까?
       </h2>
 
       <ShortExplainer spec={BLOCK_HEAD_SHORT} />
@@ -19,8 +19,7 @@ export default function FeedForward() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3 id="ffn-block" className="scroll-mt-20">
-          FFN은 attention이 섞은 token을 각 위치 안에서 다시 비선형으로
-          가공한다
+          FFN은 어텐션이 모은 정보를 각 위치에서 비선형으로 가공한다
         </h3>
         <p className="leading-8">
           Attention 뒤의 FFN은 각 token 위치에 같은 parameter를 적용한다.
@@ -30,7 +29,7 @@ export default function FeedForward() {
         <p className="leading-8">
           Residual은 입력과 update를 더하므로 sublayer output shape가 d_model로
           돌아와야 한다. ReLU·GELU·SwiGLU의 함수와 gate 차이는
-          <Link to="/cs/ai/activation-functions"> Activation 정본 글</Link>에서
+          <Link to="/cs/ai/activation-functions"> 활성화 함수를 설명한 글</Link>에서
           이어진다.
         </p>
       </div>
@@ -47,6 +46,10 @@ export default function FeedForward() {
         }
         formula={String.raw`\operatorname{FFN}(x_t)=W_2\,\phi(W_1x_t+b_1)+b_2`}
         annotatedFormula={String.raw`\operatorname{FFN}(x_t)=\underbrace{W_2}_{\text{d\_ff→d\_model 복귀}}\,\underbrace{\phi}_{\text{비선형 선택}}(\underbrace{W_1x_t+b_1}_{\text{d\_model→d\_ff 확장}})+b_2`}
+        mobileFormula={String.raw`\begin{gathered}
+          \operatorname{FFN}(x_t)=\underbrace{W_2}_{\substack{\text{d\_ff→d\_model}\\[2pt]\text{복귀}}}\\[9pt]
+          \,\underbrace{\phi}_{\text{비선형 선택}}(\underbrace{W_1x_t+b_1}_{\substack{\text{d\_model→d\_ff}\\[2pt]\text{확장}}})+b_2
+        \end{gathered}`}
         operations={[
           { expression: String.raw`W_1x_t+b_1`, annotation: ["token 하나의 feature를 d_ff로 넓힘", "d_model=4, d_ff=8이면 4·8+8개", "parameter"] },
           { expression: String.raw`\phi`, annotation: ["원 논문은 ReLU로 넓힌 feature를", "비선형으로 고른다"] },
@@ -116,7 +119,7 @@ export default function FeedForward() {
         </p>
 
         <h3 id="model-shape" className="scroll-mt-20">
-          Model 크기는 width·depth 두 축으로 자란다
+          모델의 폭과 깊이를 늘리면 어떻게 커질까?
         </h3>
         <p className="leading-8">
           Model 크기는 폭(width)과 깊이(depth)라는 서로 다른 두 축으로
@@ -150,7 +153,7 @@ export default function FeedForward() {
         </p>
 
         <h3 id="residual-stream" className="scroll-mt-20">
-          Residual 덧셈이 쌓여 만드는 공유 통로가 residual stream이다
+          잔차를 계속 더해 층 사이에 정보를 전달한다
         </h3>
         <p className="leading-8">
           Residual connection은 sublayer가 낸 update F(x)로 state를 덮어 쓰지 않는다. 입력 x에 그대로 더해 y=x+F(x)를 만드는
@@ -190,6 +193,11 @@ export default function FeedForward() {
         }
         formula={String.raw`\begin{aligned}y_{\mathrm{pre}}&=x+F(\operatorname{Norm}(x))\\y_{\mathrm{post}}&=\operatorname{Norm}(x+F(x))\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}y_{\mathrm{pre}}&=\underbrace{x}_{\text{정규화 안 된 stream}}+F(\underbrace{\operatorname{Norm}(x)}_{\text{입력만 정규화}})\\y_{\mathrm{post}}&=\underbrace{\operatorname{Norm}(x+F(x))}_{\text{더한 결과를 정규화}}\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          y_{\mathrm{pre}}=\underbrace{x}_{\text{정규화 안 된 stream}}\\[8pt]
+          {}+F(\underbrace{\operatorname{Norm}(x)}_{\text{입력만 정규화}})\\[10pt]
+          y_{\mathrm{post}}=\underbrace{\operatorname{Norm}(x+F(x))}_{\text{더한 결과를 정규화}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`x+F(\operatorname{Norm}(x))`, annotation: ["pre-norm: sublayer 입력만 정규화하고", "update는 원래 x에 그대로 더함", "많은 deep model이 쓰는 배치"] },
           { expression: String.raw`\operatorname{Norm}(x+F(x))`, annotation: ["post-norm: 더한 뒤 stream 자체를", "정규화, 원 Transformer의 배치", "순서가 바뀌면 forward·Jacobian 모두 달라짐"] },
@@ -222,7 +230,7 @@ export default function FeedForward() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3 id="rmsnorm" className="scroll-mt-20">
-          Norm 자리에는 대부분 LayerNorm이 아니라 RMSNorm이 들어간다
+          최근 모델은 정규화에 LayerNorm보다 RMSNorm을 많이 쓴다
         </h3>
         <p className="leading-8">
           위 식의 Norm 자리에 실제로 들어가는 함수는 오늘날 대부분 LayerNorm이
@@ -244,6 +252,11 @@ export default function FeedForward() {
         }
         formula={String.raw`\operatorname{RMSNorm}(x)=\frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d}x_i^2+\epsilon}}\odot\gamma`}
         annotatedFormula={String.raw`\operatorname{RMSNorm}(x)=\frac{x}{\underbrace{\sqrt{\frac{1}{d}\sum_{i=1}^{d}x_i^2+\epsilon}}_{\text{제곱평균 정규화}}}\odot\underbrace{\gamma}_{\text{학습 가능한 scale}}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \operatorname{RMSNorm}(x)\\[2pt]
+          =\frac{x}{\underbrace{\sqrt{\frac{1}{d}\sum_{i=1}^{d}x_i^2+\epsilon}}_{\text{제곱평균 정규화}}}\\[10pt]
+          {}\odot\underbrace{\gamma}_{\text{학습 가능한 scale}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`\frac{1}{d}\sum_{i=1}^{d}x_i^2`, annotation: ["Feature별 제곱을 평균 내", "vector 전체 크기의 척도를 만든다"] },
           { expression: String.raw`\odot\gamma`, annotation: ["정규화된 vector에", "feature별 학습 가능한 scale을 곱한다"] },

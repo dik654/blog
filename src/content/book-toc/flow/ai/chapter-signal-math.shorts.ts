@@ -8,7 +8,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
  * 숫자는 모두 해당 글에 있는 값이다: 22.1은 (3,4)를 네 번 돌려 되돌아오기와 X₁=12+16i, 22.2는 1, 2, 3, 4의 결과 (10,0), (−2,2), (−2,0), (−2,−2),
  * 22.3은 1에서 0.5, 0.25와 네 번으로 나눈 끝값 0.31640625.
  * 세 글의 예시 값은 서로 다르다. 주인공 ‘신호 값’은 앞 장들의 분홍 원 점(숫자 묶음)을 이어받아 이 장의 구체물(점의 위치, 표본 네 개, 남은 양)로 이름만 바꾼 것이다.
- * 무대 틀: 신호 값 C0·R0, 절 상자는 시계 방향으로 굽는 같은 길(C1·R0, C1·R1, C0·R1)에 처음부터 놓고, 켜진 칸만 accent로 남기며 이어진 선만 늘어난다.
+ * 무대 틀: 신호 값 C0·R0, 절 상자는 시계 방향으로 굽는 같은 길(C1·R0, C1·R1, C0·R1)에 처음부터 놓고, 미분방정식은 새로 주어진 양에서 출발한다.
  */
 const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "주파수와 연속 시간의 수학"], origin: { x: 222, y: 99 } } as const;
 const BUNDLE = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "signal", label: "신호 값", role, x: C[0], y: R[0], tone });
@@ -69,12 +69,8 @@ export const SIGNAL_MATH_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "22.3절 · 지금의 변화율로 조금 뒤의 값을 구하기",
       diagram: {
         nodes: [BUNDLE("남은 양 1", "base"), ROT(), FFT(), ODE("accent", "1 → 0.5 → 0.25")],
-        edges: [
-          { from: "signal", to: "rot" },
-          { from: "rot", to: "fft" },
-          { from: "fft", to: "ode" },
-        ],
-        pulses: [{ from: "fft", to: "ode", kind: "request" }],
+        edges: [{ from: "signal", to: "ode" }],
+        pulses: [{ from: "signal", to: "ode", kind: "request" }],
         zoom: ZOOM,
         highlight: ["ode"],
       },

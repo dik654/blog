@@ -6,15 +6,19 @@ import PinballLossViz from "./viz/PinballLossViz";
 export default function Training() {
   return (
     <section id="training" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">누출은 window 모양이 아니라 정보의 시점으로 판정한다</h2>
+      <h2 className="mb-6 text-2xl font-bold">미래 정보가 섞였는지는 각 정보를 알 수 있었던 시점으로 판단한다</h2>
       <LeakageBoundaryViz />
       <RollingFoldViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-            전체 시계열로 scaler를 fit하거나 window를 먼저 만든 뒤 무작위로 나누면 미래 구간의 level과 target이 train에 섞인다. 먼저 raw timeline에
-            cutoff를 긋는다. 결측 처리·scaler·feature selection은 각 rolling fold의 train 구간으로만 fit한다. 다만 validation의 첫
-            origin이 train 마지막 L step을 history로 사용하는 것은 정상이다. 과거를 가져오는 것과 미래의 통계를 미리 아는 것은 다른 문제다.
-          </p>
+          시계열 전체로 정규화 기준을 정하면 미래 구간의 값이 학습에 섞인다. 관측 구간을 겹쳐 만든 뒤 무작위로 나눠도 미래의 정답이 학습 자료에 들어갈 수 있다.
+        </p>
+        <p className="leading-7">
+          원래 시간축에 먼저 기준선을 긋는다. 기준 시점을 옮길 때마다 해당 학습 구간만 써서 결측값 처리 방식과 정규화 기준을 정하고 특성을 고른다.
+        </p>
+        <p className="leading-7">
+          검증 첫 시점에서 바로 앞의 L개 관측값을 읽어도 된다. 이 값은 이미 알고 있는 과거다. 아직 관측하지 않은 미래 구간의 통계까지 미리 쓰면 안 된다.
+        </p>
       </div>
       <ExplainedFormula
         question="Validation의 크기와 평균을 보지 않고 feature scale을 어떻게 맞출까?"
@@ -33,7 +37,7 @@ export default function Training() {
         interpretation="Validation 값이 train 범위를 벗어나 z가 크게 나오는 것은 누출이 아니라 distribution shift의 신호다. 이를 validation 자체 통계로 다시 정규화하면 운영에서 알 수 없는 정보를 쓰게 된다."
       />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Loss는 어떤 point 또는 distribution을 예측하는지 정한다</h3>
+        <h3>손실 함수에 따라 어떤 대표값이나 분포를 예측할지가 달라진다</h3>
         <p>MSE를 최소화한 point forecast가 겨냥하는 것은 조건부 평균이고, MAE라면 조건부 중앙값이다. 수요처럼 비대칭 비용이 있거나 prediction interval이 필요하면 여러 quantile의 pinball loss나 명시적인 likelihood를 사용한다. Horizon별 중요도가 다르면 평균 하나로 뭉개지 말고 weight와 horizon별 error를 함께 공개한다.</p>
       </div>
       <PinballLossViz />
@@ -55,8 +59,13 @@ export default function Training() {
         interpretation="Point RMSE가 좋아도 interval coverage가 맞는다는 뜻은 아니다. 여러 quantile을 예측했다면 empirical coverage와 interval width를 rolling origin별로 함께 측정한다."
       />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Gradient clipping은 원인을 가리는 만능 설정이 아니다</h3>
-        <p>긴 sequence에서 norm clipping은 exploding gradient를 제한할 수 있지만 <code>max_norm=1.0</code>이 모든 데이터의 정답은 아니다. Clip 전 norm과 clip 발생 비율을 기록하고, 거의 매 step 잘린다면 learning rate·initialization·sequence 길이·loss scale을 다시 살펴야 한다. Checkpoint 역시 train loss가 아니라 사전에 고정한 validation origin의 목표 metric으로 선택한다.</p>
+        <h3>기울기의 크기를 제한해도 문제가 생긴 원인은 따로 확인해야 한다</h3>
+        <p>
+          긴 수열을 학습할 때 기울기의 크기를 제한하면 기울기가 폭증하는 현상을 줄일 수 있다. <code>max_norm=1.0</code>을 모든 자료에 적용하기는 어렵다. 제한 전의 크기와 잘린 비율부터 기록한다.
+        </p>
+        <p>
+          거의 매 단계에서 잘리면 학습률과 초기화 방식, 수열 길이와 손실의 크기 배율을 다시 살핀다. 저장한 모델 중 하나를 고를 때는 미리 정해 둔 검증 시점의 목표 지표를 쓴다. 학습 손실만으로 고르지 않는다.
+        </p>
       </div>
     </section>
   );

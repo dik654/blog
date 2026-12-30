@@ -143,9 +143,9 @@ export default function NetworkScale() {
             NUMA에 맞춰 줄 장치가 없다(추론). 이 점도 수락 단계에서 확인한다.
           </p>
           <p>
-            복제본을 묶는 그룹 개념은{" "}
+            복제본을 그룹으로 묶는 방법은{" "}
             <Link to="/cs/ai/onprem-k8s-inference-platform#group-replica">온프레미스 추론 플랫폼의 그룹 단위 복제본</Link>
-            이 정본이다. 여기서는 그 위에 PCIe 노드 하나의 조건만 얹는다.
+            에서 다룬다. 여기서는 PCIe 노드 한 대를 구성할 조건만 살펴본다.
           </p>
         </div>
         <CitationBlock

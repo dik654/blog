@@ -26,7 +26,7 @@ const hidden: Cell = ["은닉 상태", "h ≈ 0.44", "store"];
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-lstm",
   tag: "20.3 LSTM",
-  question: "셀에는 1.375를 남기면서 밖으로는 왜 0.44만 보낼까?",
+  question: "LSTM은 셀에 남길 값과 밖으로 내보낼 값을 어떻게 정할까?",
   scenes: [
     {
       label: "두 상태",

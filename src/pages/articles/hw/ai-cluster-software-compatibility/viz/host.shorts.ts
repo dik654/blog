@@ -7,7 +7,7 @@ const N = (id: string, label: string, role: string, x: number, y: number, tone: 
 export const COMPAT_HOST_SHORT: ShortExplainerSpec = {
   id: "cmp-host",
   tag: "5절 경계",
-  question: "digest면 충분할까?",
+  question: "이미지 다이제스트만 고정하면 될까?",
   scenes: [
     {
       label: "고정",

@@ -151,9 +151,9 @@ export default function Enforcer() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3>문자열 분류는 sandbox를 대신하지 못한다</h3>
-<p>Pinned tools dispatch는 존재하는 path를 canonicalize하고 workspace 밖 symlink나 absolute path를 높은 mode로 분류하려고 한다. Bash도 알려진 read 계열 command와 path를 보수적으로 검사한다.</p>
+<p>이 버전에서 도구를 호출하는 코드는 이미 있는 경로를 정규화한다. 작업 공간 바깥을 가리키는 심볼릭 링크나 절대 경로에는 더 높은 권한이 필요한지 판단한다. Bash에서는 알려진 읽기 명령과 경로도 보수적으로 검사한다.</p>
         <p>그러나 shell language 전체를 이해하는 parser는 아니며 source 스스로 heuristic의 한계를 남긴다. Missing path, TOCTOU, interpreter, redirect, 새 shell syntax에는 계속 negative test가 필요하다.</p>
-<p>TOCTOU(time-of-check to time-of-use)는 path나 policy를 확인한 뒤 실제 사용 직전에 대상이 바뀌는 문제다. 안전한 목표 설계에서는 승인한 canonical arguments와 policy generation을 digest로 묶고 executor 직전에 다시 검증한다.</p>
+<p>경로나 정책을 확인한 시점과 실제 사용하는 시점 사이에 대상이 달라지는 문제가 TOCTOU(time-of-check to time-of-use)다. 이를 막기 위한 설계에서는 승인할 때 정규화한 인수와 정책 버전으로 요약값을 만들고 실행 직전에 다시 대조한다.</p>
         <p>File handle 기반 API, sandbox, non-root OS identity, egress 제한도 마지막 경계로 남는다. 다만 이 재검증 protocol은 pinned enforcer의 완성된 기능이 아니라 hardening 요구사항이다.</p>
 
         <h3>crash가 나도 실행 성공과 승인 소비는 이어져야 한다</h3>
@@ -201,7 +201,7 @@ export default function Enforcer() {
             <p><strong>문제:</strong> PermissionPolicy 결과와 동적으로 계산한 required mode를 executor 앞의 Allowed·Denied로 바꿔야 한다.</p>
             <p><strong>핵심 아이디어·기여:</strong> Pinned source는 EnforcementResult, 일반 check, explicit required-mode check와 file-write·bash helper를 제공한다.</p>
             <p><strong>전제·조건:</strong> 같은 commit의 PermissionPolicy, registry composition과 caller의 Prompt approval 흐름을 함께 읽어야 한다.</p>
-            <p><strong>근거 범위:</strong> 해당 snapshot의 allow/deny result, helper와 Prompt deferral seam이다.</p>
+            <p><strong>확인한 범위</strong> 이 버전에서 허용과 거절을 돌려주는 방식과 보조 함수, 사용자에게 물을 결정을 다음 단계로 미루는 지점을 확인했다.</p>
             <p><strong>비주장:</strong> Enforcer가 모든 path에 필수이고 Prompt가 자체 승인이며 path·shell·network escape를 완전히 막는다는 뜻은 아니다.</p>
           </div>
         </CitationBlock>
@@ -247,7 +247,7 @@ export default function Enforcer() {
             <p><strong>문제:</strong> 넓은 boolean flag 하나로는 human approval을 담을 수 없다. 그래서 action, resource, actor, executor, expiry, use count가 있는 lifecycle로 표현해야 한다.</p>
             <p><strong>핵심 아이디어·기여:</strong> Pinned source는 ApprovalScope, typed status와 in-memory ledger의 insert·verify·consume·revoke, scope/executor/replay 검사를 제공한다.</p>
             <p><strong>전제·조건:</strong> Commit b71afdd…의 module export와 call-site를 함께 검색하고, standalone ledger의 behavior만 현재 사실로 취급한다.</p>
-            <p><strong>근거 범위:</strong> 해당 snapshot의 token scope, executor binding, expiry, maximum-use lifecycle과 typed error다.</p>
+            <p><strong>확인한 범위</strong> 이 버전에서 정한 토큰의 적용 범위와 실행기 연결 방식, 만료와 최대 사용 횟수, 오류 유형을 확인했다.</p>
             <p><strong>비주장:</strong> Ledger가 PermissionPolicy·dispatch에 이미 연결됐거나 restart-safe durable approval, distributed revocation, exactly-once consume을 제공한다는 뜻은 아니다.</p>
           </div>
         </CitationBlock>

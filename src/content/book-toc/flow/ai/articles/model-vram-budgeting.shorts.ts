@@ -4,7 +4,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/model-vram-budgeting(2권 1부 32.4). 장 층(chapter:run-measure-size)의 "VRAM 계산" 칸(C0·R2)을 확대한 그림이다.
+ * 글 머리 큰 그림: ai/model-vram-budgeting(2권 1부 1장 1.4). 장 층(chapter:run-measure-size)의 "VRAM 계산" 칸(C0·R2)을 확대한 그림이다.
  * 무대 틀: 요청 하나(분홍 점)는 C0·R0, GPU는 C1·R0, "VRAM 계산"(지금까지의 바닥값)은 C0·R2에 있고, 그 절이 다루는 두 가지를 아래에 놓는다.
  * 숫자는 모두 글의 값이다. MoE 장면의 80B·Kimi 값은 Qwen 27B와 다른 모델의 사례다.
  */
@@ -38,12 +38,12 @@ const CARD = ["48GiB 카드", "GPU 한 장"] as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-vram",
-  tag: "32.4 VRAM",
+  tag: "1.4 VRAM",
   question: "48GiB에 들어갈까?",
   scenes: [
     {
       label: "첫 계산",
-      title: "27B의 BF16 바닥 54GB는 첫 줄 계산이다",
+      title: "원소가 27B라면 BF16 가중치만 약 54GB다",
       subtitle: "1절 · 적재 판정의 출발",
       diagram: at("길이가 는다", "바닥 54GB", CARD),
       takeaway: "**바닥 54GB**는 **48GiB 카드**를 벌써 넘는다",
@@ -52,8 +52,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "dtype",
-      title: "원소 수는 같고 byte 폭이 총량을 바꾼다",
-      subtitle: "2절 · parameter와 dtype",
+      title: "같은 원소도 저장 형식에 따라 필요한 메모리가 달라진다",
+      subtitle: "2절 · 실제 원소 27.781B를 BF16으로 저장하면 55.56GB, 약 51.75GiB다",
       diagram: at("아직 없음", "28.75 GiB", CARD, [["bf", "BF16 원본", "51.75 GiB", "warn"], ["mix", "혼합 FP8", "28.75 GiB", "accent"]]),
       takeaway: "**혼합 FP8**은 28.75 GiB라 카드에 들어간다",
       narration: "원소 27.781B를 모두 2 byte로 저장한 BF16 원본은 51.75 GiB다. 대부분을 1 byte로 바꾼 혼합 FP8은 28.75 GiB라 요청 하나를 받기 전 카드에 올라간다.",
@@ -118,8 +118,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "남는 여유와 peak 기록으로 적재를 판정한다",
       subtitle: "9절 · 다음 글로",
       diagram: at("받을지 판정", "44.89 GiB", CARD, [["left", "남은 칸", "3.11 GiB", "accent"], ["peak", "peak 기록", "warmup 뒤"]]),
-      takeaway: "**남은 칸** 3.11 GiB는 여유라고 확인된 적이 없다",
-      narration: "48 GiB에서 바닥 44.89 GiB를 뺀 남은 칸은 3.11 GiB다. workspace가 여기 드는지는 warmup 뒤 peak 기록으로 확인한다. 요청 하나를 몇 개까지 받을지는 다음 글의 몫이다.",
+      takeaway: "**남은 칸** 3.11 GiB에 작업 공간도 들어가야 한다",
+      narration: "48 GiB에서 지금까지 합산한 44.89 GiB를 빼면 남은 칸은 3.11 GiB다. 작업 공간까지 들어가는지는 예열 후의 최대 사용량인 peak 기록으로 확인한다. 다음 글에서는 요청 하나에 필요한 공간을 기준으로 동시 요청 수를 따진다.",
       mentions: ["남은 칸", "peak 기록", "요청 하나"],
     },
   ],

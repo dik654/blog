@@ -99,7 +99,7 @@ export default function FdTableViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="fd 표가 soft limit까지 차는 과정"
+        aria-label="파일 디스크립터 표가 소프트 한도까지 차는 과정"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

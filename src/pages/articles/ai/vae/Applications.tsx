@@ -25,7 +25,7 @@ export default function Applications() {
   return (
     <section id="applications" data-teach-level="3" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        변형 모델은 latent 표현과 생성 조건을 바꾼다
+        변형 모델은 잠재 표현과 생성 조건을 바꾼다
       </h2>
 
       <ShortExplainer spec={APPLICATIONS_HEAD_SHORT} />
@@ -60,7 +60,7 @@ export default function Applications() {
       </figure>
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>VQ-VAE와 latent diffusion은 같은 “VAE”라는 말로 묶지 않는다</h3>
+        <h3>VQ-VAE와 잠재 확산에서 오토인코더가 하는 일은 어떻게 다를까?</h3>
         <p>
           VQ-VAE는 codebook의 discrete latent를 사용하며 perceptual quality와 autoregressive prior 같은 후속 설계를 가능하게 했지만
           quantization 하나가 blurry output을 자동으로 해결하는 것은 아니다.

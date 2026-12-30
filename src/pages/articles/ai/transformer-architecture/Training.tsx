@@ -10,7 +10,7 @@ export default function Training() {
   return (
     <section id="training" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Training recipe는 architecture 밖의 부록이 아니라 재현 결과의 일부다
+        같은 구조로 학습 결과를 재현하려면 무엇까지 맞춰야 할까?
       </h2>
 
       <ShortExplainer spec={TRAINING_HEAD_SHORT} />
@@ -43,7 +43,16 @@ export default function Training() {
           </>
         }
         formula={String.raw`\mathrm{lr}(t)=d_{\mathrm{model}}^{-0.5}\cdot\min\!\left(t^{-0.5},\,t\cdot t_{\mathrm{warmup}}^{-1.5}\right)`}
-        annotatedFormula={String.raw`\mathrm{lr}(t)=\underbrace{d_{\mathrm{model}}^{-0.5}}_{\text{model 폭에 따라 전체 크기 조정}}\cdot\min\Big(\underbrace{t^{-0.5}}_{\text{warmup 이후 역제곱근 감쇠}},\;\underbrace{t\cdot t_{\mathrm{warmup}}^{-1.5}}_{\text{warmup 동안 선형 증가}}\Big)`}
+        annotatedFormula={String.raw`\begin{gathered}
+          \mathrm{lr}(t)=\underbrace{d_{\mathrm{model}}^{-0.5}}_{\text{model 폭에 따라 전체 크기 조정}}\\[9pt]
+          {}\cdot\min\Big(\underbrace{t^{-0.5}}_{\text{warmup 이후 역제곱근 감쇠}},\;\underbrace{t\cdot t_{\mathrm{warmup}}^{-1.5}}_{\text{warmup 동안 선형 증가}}\Big)
+        \end{gathered}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \mathrm{lr}(t)\\[2pt]
+          =\underbrace{d_{\mathrm{model}}^{-0.5}}_{\text{model 폭에 따라 전체 크기 조정}}\\[9pt]
+          {}\cdot\min\Big(\underbrace{t^{-0.5}}_{\text{warmup 이후 역제곱근 감쇠}},\\[9pt]
+          \;\underbrace{t\cdot t_{\mathrm{warmup}}^{-1.5}}_{\text{warmup 동안 선형 증가}}\Big)
+        \end{gathered}`}
         operations={[
           {
             expression: String.raw`d_{\mathrm{model}}^{-0.5}`,
@@ -116,7 +125,7 @@ export default function Training() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3>
-          Mixed precision의 절약률은 parameter dtype 하나로 결정되지 않는다
+          혼합 정밀도로 아낄 수 있는 메모리는 매개변수의 자료형만으로 정해지지 않는다
         </h3>
         <p className="leading-8">
           Model weight 외에도 gradient, optimizer moment, master weight,
@@ -125,11 +134,11 @@ export default function Training() {
         <p className="leading-8">
           BF16·FP16·FP8을 써도 전체 memory가 정확히 절반이나 4분의 1이 되지는
           않는다. Loss scaling과 accumulation precision도 함께 봐야 한다.
-          Optimizer update는
-          <Link to="/cs/ai/optimizers"> Optimizer 정본 글</Link>에서 이어진다.
+          매개변수를 갱신하는 과정은
+          <Link to="/cs/ai/optimizers"> 최적화 알고리즘을 다룬 글</Link>에서 설명한다.
         </p>
 
-        <h3>Distributed strategy는 model 의미보다 tensor 소유권을 바꾼다</h3>
+        <h3>분산 방식에 따라 각 장치가 맡는 텐서가 달라진다</h3>
         <p className="leading-8">
           data parallel은 sample을, tensor parallel은 layer tensor를, pipeline parallel은 layer 구간을 나누고 MoE는 expert
           routing communication을 추가한다. 같은 global batch·optimizer state·randomness를 재현하려면 실험 metadata의 범위가

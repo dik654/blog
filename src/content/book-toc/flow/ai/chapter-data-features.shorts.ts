@@ -23,7 +23,8 @@ function focus(active: number, roles: Partial<Record<number, string>> = {}) {
     role: roles[i] ?? slot.role,
     tone: i === active ? "accent" : i < active ? "base" : "muted",
   }));
-  const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 배송 기록, 고객, 상품 사진, 양성 비율은 서로 다른 예다. 마지막 칸으로 가는 직선은 사진 칸을 지난다.
+  const edges = active > 0 && active < 4 ? [{ from: "row", to: SLOTS[active].id }] : [];
   const last = edges[edges.length - 1];
   return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[active].id] };
 }
@@ -55,16 +56,16 @@ export const DATA_FEATURES_FLOW_SHORT: ShortExplainerSpec = {
       label: "1.2",
       title: "예측 순간에 알 수 있는 값만 한 행에 담는다",
       subtitle: "1.2 · 연체 예측 예시",
-      diagram: focus(2, { 0: "값으로 바뀜", 2: "거래 12건만" }),
+      diagram: focus(2, { 0: "C-1042의 연체", 2: "거래 12건·등급 B" }),
       takeaway: "**값 만들기**는 기준 시각 뒤의 결과를 뺀다",
-      narration: "8월 1일 09:00에 연체를 예측한다면 그때까지 도착한 거래 12건과 신용등급은 쓴다. 값 만들기에서 뒤늦게 생긴 처리 결과는 제외한다.",
+      narration: "8월 1일 09:00에 연체를 예측한다면 그때까지 도착한 거래 12건과 신용등급 B는 쓴다. 값 만들기에서 뒤늦게 생긴 처리 결과는 제외한다.",
       mentions: ["값 만들기"],
     },
     {
       label: "1.3",
       title: "사진을 뒤집으면 상자 좌표도 옮긴다",
       subtitle: "1.3 · 640×480 사진 예시",
-      diagram: focus(3, { 0: "변형을 더함", 3: "정답도 옮김" }),
+      diagram: focus(3, { 0: "상품 사진 한 장", 3: "상자도 좌우 반전" }),
       takeaway: "**허용 변화**는 정답의 뜻이 유지되는 범위다",
       narration: "상품 사진을 좌우로 뒤집으면 상품은 같아도 상자의 가로 좌표가 달라진다. 허용 변화는 입력과 정답에 같은 변환을 적용하는 약속이다.",
       mentions: ["허용 변화"],
@@ -73,7 +74,7 @@ export const DATA_FEATURES_FLOW_SHORT: ShortExplainerSpec = {
       label: "1.4",
       title: "95%를 맞혀도 양성은 하나도 못 찾을 수 있다",
       subtitle: "1.4 · 1,000명 중 50명",
-      diagram: focus(4, { 0: "드문 정답 확인", 4: "recall 0" }),
+      diagram: focus(4, { 0: "1,000명 중 한 명", 4: "재현율 0" }),
       takeaway: "**드문 양성** 앞에서는 정확도만 보면 안 된다",
       narration: "1,000명 가운데 양성이 50명일 때 모두 음성이라고 답하면 정확도는 95%다. 드문 양성을 찾는 비율인 recall은 0에 머문다.",
       mentions: ["드문 양성"],

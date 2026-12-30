@@ -41,7 +41,7 @@ export default function SplitFitViz() {
     <SceneShell
       eyebrow="합계와 장치별 여유"
       title="64GB에 60GB가 들어가 보여도 장치마다 남는 건 2GB다"
-      description="막대 길이는 같은 GB 눈금입니다. (가정) 60GB weight를 32GB 두 장에 반씩 나눈 경우를 그대로 씁니다."
+      description="모든 막대에 같은 GB 눈금을 쓴다. 용량이 32GB인 카드 두 장에 60GB 가중치를 절반씩 나눠 담는다고 가정한다."
       ariaLabel="합계 64GB와 장치별 32GB 두 개에서 60GB weight를 넣은 뒤 남는 용량 비교"
       scenes={SCENES}
       render={(active) => {

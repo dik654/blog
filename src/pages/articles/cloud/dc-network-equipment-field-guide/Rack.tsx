@@ -13,7 +13,7 @@ export default function Rack() {
   return (
     <>
       <section id="rack-math" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">12. 랙 하나를 계산해 보면</h2>
+        <h2 className="mb-6 text-2xl font-bold">12. 랙 하나에 필요한 장비와 비용을 계산한다</h2>
         <ShortExplainer spec={RACK_MATH_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -76,7 +76,7 @@ export default function Rack() {
       </section>
 
       <section id="scale-examples" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">13. 규모가 바뀌면 장비 수는 어떻게 될까</h2>
+        <h2 className="mb-6 text-2xl font-bold">13. 망의 규모에 따라 장비 수가 어떻게 달라질까?</h2>
         <ShortExplainer spec={SCALE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

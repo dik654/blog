@@ -30,7 +30,7 @@ export default function KVCapacityViz() {
           KV growth proxy
         </p>
         <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
-          아래 곡선은 allocator가 local block을 실제로 회수할 때의 이론값이다
+          할당기가 국소 어텐션 층의 블록을 회수한다고 가정한 이론값
         </h3>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
           Attention topology만 비교하는 layer-token 지표이며 실제 capacity가 아니다. 실제 VRAM은 layer별 KV shape와 cache dtype을 곱하고, hybrid

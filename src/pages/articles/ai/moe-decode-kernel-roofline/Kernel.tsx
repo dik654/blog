@@ -27,7 +27,7 @@ export default function Kernel() {
         </p>
 
         <h3 className="mt-8 mb-3 text-xl font-semibold">
-          2. tcgen05와 TMEM pipeline
+          2. tcgen05와 TMEM이 계산을 이어 가는 방법
         </h3>
         <div className="not-prose my-6">
           <TmemOverlapViz />
@@ -37,7 +37,7 @@ export default function Kernel() {
         </p>
         <TmemSource />
 
-        <h3 className="mt-8 mb-3 text-xl font-semibold">3. PQ-GEMM fusion</h3>
+        <h3 className="mt-8 mb-3 text-xl font-semibold">3. PQ-GEMM으로 양자화와 행렬 곱을 합친다</h3>
         <p className="leading-7">
           PQ-GEMM은 activation quantization과 GEMM을 같은 pipeline에 넣는
           구성을 가리키는 이 글의 약칭으로, 중간 activation의 HBM write/read와 kernel launch를 줄이려는 시도다.

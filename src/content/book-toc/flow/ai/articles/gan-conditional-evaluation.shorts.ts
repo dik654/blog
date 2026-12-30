@@ -17,7 +17,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "조건",
         title: "조건 c를 만드는 쪽과 가려내는 쪽에 똑같이 준다",
-        subtitle: "1절 · 24장에서 갈라짐",
+        subtitle: "00절 · 24장에서 갈라짐",
         add: [
           ["dyn", "학습 역학", "24장의 칸", 0, 0, "muted"],
           ["c", "조건 c", "고양이", 1, 0],
@@ -31,7 +31,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "FID",
         title: "특징의 중심과 퍼짐을 비교해 거리 하나를 낸다",
-        subtitle: "2절 · N(0,1)과 N(2,1)",
+        subtitle: "01절 · N(0,1)과 N(2,1)",
         add: [["fid", "FID", "평균 차² 4", 0, 1]],
         link: [["pair", "fid"]],
         focus: ["fid"],
@@ -41,7 +41,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "두 비율",
         title: "품질과 목표를 덮은 범위를 따로 센다",
-        subtitle: "3절 · mode 8개 중 2개",
+        subtitle: "02절 · mode 8개 중 2개",
         add: [["pr", "품질과 범위", "8곳 중 2곳", 0, 2]],
         link: [["fid", "pr", "dashed"]],
         focus: ["pr"],
@@ -51,7 +51,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "평가 계약",
         title: "입력·특징 추출기·기준·비용을 먼저 고정한다",
-        subtitle: "4절 · 비교의 조건",
+        subtitle: "03절 · 비교의 조건",
         add: [["plan", "평가 계약", "다섯 항목", 1, 2, "store"]],
         link: [["pr", "plan"]],
         focus: ["plan"],

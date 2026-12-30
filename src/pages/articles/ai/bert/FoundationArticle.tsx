@@ -17,17 +17,16 @@ export default function BertFoundationArticle() {
     <div className="space-y-16">
       <NlpFoundationLocator
         current="bert"
-        question="입력 전체가 이미 주어졌을 때, 각 token 위치를 양쪽 문맥이 반영된 state로 어떻게 다시 표현할까?"
+        question="입력 전체를 알고 있을 때 각 토큰의 상태에 양쪽 문맥을 어떻게 반영할까?"
         fixture="‘은행에서 대출을 받았다’의 ‘대출’ 위치가 왼쪽 ‘은행’과 오른쪽 ‘받았다’를 모두 읽되 PAD는 읽지 않는 과정을 추적한다."
         parentHref="/cs/ai/transformer-architecture#attention-boundary"
-        parentLabel="Transformer의 source·visibility 계약"
+        parentLabel="트랜스포머의 입력과 참조 범위"
         secondaryHref="/cs/ai/tokenizer#wordpiece"
-        secondaryLabel="WordPiece와 special-token ID"
+        secondaryLabel="WordPiece와 특수 토큰 ID"
       />
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          BERT는 문장을 생성하기보다 주어진 입력의 각 위치를 양쪽 문맥으로 다시
-          표현한다
+          BERT는 양쪽 문맥을 읽고 각 위치의 토큰을 다시 표현한다
         </h2>
         <BertVisibilityViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -71,7 +70,7 @@ export default function BertFoundationArticle() {
       </section>
       <section id="visibility" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          어떤 key를 읽을지는 visibility mask가 먼저 정한다
+          마스크가 각 질의에서 읽을 수 있는 키를 정한다
         </h2>
         <BertMaskGridViz />
         <ExplainedFormula
@@ -132,7 +131,7 @@ export default function BertFoundationArticle() {
           assumptions={[
             "입력 전체가 이미 관측되어 있다.",
             "PAD key는 모든 query에서 제외한다.",
-            "여러 head·projection은 self-attention 정본을 재사용한다.",
+            "여러 헤드와 투영은 셀프 어텐션을 설명할 때와 같은 방식으로 계산한다.",
           ]}
           interpretation="Length 5의 실제 token sequence에서 query 2는 0…4를 모두 볼 수 있다. 마지막 두 slot이 PAD라면 0…2만 남는다."
         />
@@ -152,7 +151,7 @@ export default function BertFoundationArticle() {
       </section>
       <section id="encoder-boundary" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          양방향은 두 방향으로 문장을 생성한다는 뜻이 아니다
+          양방향으로 읽는 방법과 한 토큰씩 생성하는 방법은 어떻게 다를까?
         </h2>
         <ShortExplainer spec={BOUNDARY_HEAD_SHORT} />
         <TermBreakdown
@@ -182,8 +181,7 @@ export default function BertFoundationArticle() {
       </section>
       <section id="paper-bert" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          원 논문의 주장은 pretraining recipe와 downstream transfer 범위 안에서
-          읽는다
+          원 논문의 결과를 사전 학습 조건과 전이 과제에 맞춰 읽는다
         </h2>
         <ShortExplainer spec={PAPER_HEAD_SHORT} />
         <div className="not-prose">

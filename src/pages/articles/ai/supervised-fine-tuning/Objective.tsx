@@ -7,7 +7,7 @@ import ReductionWeightViz from "./viz/ReductionWeightViz";
 export default function Objective() {
   return (
     <section id="response-loss" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">Response-only loss는 prompt를 읽게 하되 prompt token을 정답으로 채점하지 않는다</h2>
+      <h2 className="mb-6 text-2xl font-bold">프롬프트까지 읽고 응답 토큰만 골라 손실을 계산한다</h2>
       <ShortExplainer spec={LOSS_HEAD_SHORT} />
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p>
             response를 예측하려면 model은 prompt token을 attention context로 읽어야 한다. 그래도 loss mask를 response 위치에만 1로

@@ -1,4 +1,4 @@
-// 장면 1 overview, 장면 2 kinds, 장면 3 pick, 장면 4 captions, 장면 5 draft, 장면 6 steps, 장면 7 grid, 장면 8 sources-check
+// 장면 1 overview, 장면 2 kinds, 장면 3 pick, 장면 4 captions, 장면 5 draft, 장면 6 steps, 장면 7 grid, 장면 8 terms, 장면 9 sources-check
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 import { branchSteps } from "../../../../../pages/articles/ai/shared/branchShortSteps.ts";
 
@@ -16,8 +16,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     [
       {
         label: "갈림",
-        title: "붙일 자리 칸에서 갈라져 넣을 자료를 본다",
-        subtitle: "1절 · 26장의 곁가지",
+        title: "컵 사진을 보여 줬는데 왜 책상까지 그릴까?",
+        subtitle: "1절 · 컵과 배경",
         add: [
           ["site", "붙일 자리", "26장의 칸", 0, 0, "muted"],
           ["cup", "컵 사진", "후보 40장", 1, 1],
@@ -60,7 +60,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "초벌",
         title: "초벌은 기계가 쓰고 사람이 고친다",
-        subtitle: "5절 · 검수가 값",
+        subtitle: "5절 · 검수에 걸리는 시간",
         roles: { cap: "초벌과 검수" },
         focus: ["cap"],
         takeaway: "**캡션** 값은 호출보다 검수 시간이 정한다",
@@ -87,11 +87,20 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         narration: "검증 격자는 컵이 닮는 정도와 책상이 돌아오는지를 한 열에서 함께 읽게 해 준다.",
       },
       {
-        label: "근거",
-        title: "읽은 것과 열지 못한 것을 가른다",
-        subtitle: "8절 · 가정과 확인",
-        add: [["scope", "확인 범위", "원문과 가정", 0, 3, "warn"]],
+        label: "조건",
+        title: "컵 사진과 모델에 붙은 이용 조건을 나눠 본다",
+        subtitle: "8절 · 사진과 모델의 이용 조건",
+        add: [["scope", "확인 범위", "이용 조건", 0, 3, "warn"]],
         link: [["grid", "scope"]],
+        focus: ["scope"],
+        takeaway: "사진과 모델은 이용 조건의 **확인 범위**가 다르다",
+        narration: "컵 사진과 기반 모델, 학습한 LoRA, 결과물을 구분한다. 대상마다 어떤 문서를 읽었는지 확인 범위를 적는다.",
+      },
+      {
+        label: "근거",
+        title: "직접 읽은 원문과 확인하지 못한 자료를 구분한다",
+        subtitle: "9절 · 가정과 확인",
+        roles: { scope: "원문과 가정" },
         focus: ["scope"],
         takeaway: "**확인 범위** 밖의 조문은 열지 못했다",
         narration: "FLUX.1-dev의 LICENSE 본문과 저작권·초상·개인정보 조문은 열지 못했고, 사진 장수와 단가는 설명용 가정이다. 이용 조건은 확인 범위 안에서만 읽는다.",

@@ -217,7 +217,7 @@ export default function InferenceEngineDesignAxesArticle() {
         </section>
 
         <section id="reuse" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. 같은 system prompt 1,000 token, 얼마나 다시 쓸까</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 같은 시스템 프롬프트 1,000토큰 중 얼마나 다시 쓸까?</h2>
           <PrefixReuseUnitViz />
           <div className={prose}>
             <p>
@@ -250,7 +250,7 @@ export default function InferenceEngineDesignAxesArticle() {
         </section>
 
         <section id="overlap" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. 세 엔진의 CPU 준비는 GPU 계산 뒤에 숨고 결과는 한 step 늦다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 세 엔진은 CPU 준비와 GPU 계산을 겹치고 결과를 한 단계 늦게 읽는다</h2>
           <OverlapStepViz />
           <div className={prose}>
             <p>
@@ -281,7 +281,7 @@ export default function InferenceEngineDesignAxesArticle() {
         </section>
 
         <section id="kernels" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. 서로 빌려 쓰는 attention kernel</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. 서로 빌려 쓰는 어텐션 커널</h2>
           <ShortExplainer spec={KERNELS_HEAD_SHORT} />
           <div className={prose}>
             <p>

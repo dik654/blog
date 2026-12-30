@@ -18,7 +18,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "사건",
       title: "rank 하나가 달라 모두가 멈췄다",
-      subtitle: "1절 · (가정) 16개 rank",
+      subtitle: "(가정) 16개 rank",
       diagram: {
         nodes: [N("req", "메시지 하나", "16개 rank", C[0], R[0], "accent"), N("odd", "rank 하나", "크기·순서 다름", C[1], R[0], "warn"), N("to", "timeout", "15개 대기", C[1], R[1], "warn")],
         edges: [{ from: "req", to: "odd" }, { from: "odd", to: "to" }],
@@ -33,7 +33,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "경로",
       title: "조각이 합쳐진 뒤 모두에게 돌아간다",
-      subtitle: "2절 · 이름 없는 경로",
+      subtitle: "이름 없는 경로",
       diagram: {
         nodes: [N("req", "메시지 하나", "각자의 조각", C[0], R[0], "accent"), N("ring", "이웃과 합침", "부분 결과", C[1], R[0]), N("done", "모두 완료", "최종 결과", C[1], R[2])],
         edges: [{ from: "req", to: "ring" }, { from: "ring", to: "done" }],
@@ -48,7 +48,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "숫자",
       title: "하나가 늦으면 16개가 그때까지 기다린다",
-      subtitle: "3절 · (가정) rank 13만 2.2초",
+      subtitle: "(가정) rank 13만 2.2초",
       diagram: {
         nodes: [N("req", "메시지 하나", "16개 rank", C[0], R[0], "accent"), N("slow", "rank 13", "2.2초", C[1], R[0], "warn"), N("rest", "나머지 15", "0.2초 준비", C[0], R[1]), N("done", "모두 완료", "2.2초 이후", C[1], R[2])],
         edges: [{ from: "req", to: "slow" }, { from: "req", to: "rest" }, { from: "slow", to: "done" }, { from: "rest", to: "done" }],
@@ -63,7 +63,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "관문",
       title: "한 작업이 세 관문을 차례로 지난다",
-      subtitle: "4절 · 계약, 합침, 반환",
+      subtitle: "계약, 합침, 반환",
       diagram: {
         nodes: [N("req", "메시지 하나", "16개 rank", C[0], R[0], "accent"), N("deal", "같은 계약", "1 관문", C[1], R[0]), N("ring", "조각 합치기", "2 관문", C[1], R[1]), N("done", "모두 완료", "3 관문", C[1], R[2])],
         edges: [{ from: "req", to: "deal" }, { from: "deal", to: "ring" }, { from: "ring", to: "done" }],
@@ -78,7 +78,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "왜",
       title: "앞 관문이 통과해도 뒤는 장담 못 한다",
-      subtitle: "5절 · 계약과 algorithm",
+      subtitle: "계약과 algorithm",
       diagram: {
         nodes: [N("req", "메시지 하나", "16개 rank", C[0], R[0], "accent"), N("deal", "같은 계약", "하나만 틀려도", C[1], R[0], "warn"), N("ring", "조각 합치기", "길이 바뀜", C[1], R[1]), N("done", "모두 완료", "3 관문", C[1], R[2]), N("wire", "link 사용량", "따로 읽음", C[0], R[2], "accent")],
         edges: [{ from: "req", to: "deal" }, { from: "deal", to: "ring" }, { from: "ring", to: "done" }, { from: "ring", to: "wire" }],
@@ -93,7 +93,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "이름",
       title: "역할에 표준 이름을 붙인다",
-      subtitle: "6절 · 역할과 이름",
+      subtitle: "역할과 이름",
       diagram: {
         nodes: [N("req", "메시지 하나", "16개 rank", C[0], R[0], "accent"), N("deal", "Rank 번호", "communicator", C[1], R[0]), N("ring", "All-reduce", "합쳐 돌려줌", C[1], R[1]), N("nccl", "NCCL", "실행 library", C[1], R[2], "accent")],
         edges: [{ from: "req", to: "deal" }, { from: "deal", to: "ring" }, { from: "ring", to: "nccl" }],
@@ -108,7 +108,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "내부",
       title: "규모를 넓혀 가며 함께 승인한다",
-      subtitle: "7절 · 내부 열기",
+      subtitle: "내부 열기",
       diagram: {
         nodes: [N("req", "메시지 하나", "16개 rank", C[0], R[0], "accent"), N("ring", "All-reduce", "같은 연산", C[1], R[1]), N("grow", "1→2→4", "전체 node로", C[1], R[0], "accent"), N("done", "함께 승인", "정확성·counter", C[1], R[2], "accent")],
         edges: [{ from: "req", to: "grow" }, { from: "grow", to: "ring" }, { from: "ring", to: "done" }],
@@ -123,7 +123,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "노드 경로",
       title: "같은 계약으로 들어와 노드 안팎을 지난다",
-      subtitle: "8절 · rank 계약과 경로",
+      subtitle: "rank 계약과 경로",
       diagram: {
         nodes: [N("req", "메시지 하나", "조각을 냄", C[0], R[0], "accent"), N("local", "노드 안", "NVLink·PCIe", C[0], R[1]), N("fab", "노드 밖", "HCA·fabric", C[1], R[1]), N("done", "모두 완료", "합이 모임", C[1], R[2])],
         edges: [{ from: "req", to: "local" }, { from: "local", to: "fab" }, { from: "fab", to: "done" }],
@@ -138,7 +138,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "측정",
       title: "완료 시간의 지표와 link 부하를 가른다",
-      subtitle: "9절 · algbw·busbw·NVLS",
+      subtitle: "algbw·busbw·NVLS",
       diagram: {
         nodes: [N("req", "메시지 하나", "16개 rank", C[0], R[0], "accent"), N("local", "노드 안", "NVLink·PCIe", C[0], R[1]), N("fab", "노드 밖", "HCA·fabric", C[1], R[1]), N("done", "모두 완료", "합이 모임", C[1], R[2]), N("alg", "algbw", "400GB/s", C[0], R[2]), N("bus", "busbw", "750GB/s", C[0], R[3], "accent")],
         edges: [{ from: "req", to: "local" }, { from: "local", to: "fab" }, { from: "fab", to: "done" }, { from: "done", to: "alg" }, { from: "alg", to: "bus" }],
@@ -153,7 +153,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "드릴",
       title: "log에서 어느 transport로 합쳤는지 읽는다",
-      subtitle: "10절 · 정상과 실패",
+      subtitle: "정상과 실패",
       diagram: {
         nodes: [N("req", "메시지 하나", "16개 rank", C[0], R[0], "accent"), N("ok", "NET/IB", "값 오류 0", C[1], R[0], "base"), N("bad", "NET/Socket", "rank 13 대기", C[1], R[1], "warn")],
         edges: [{ from: "req", to: "ok" }, { from: "ok", to: "bad" }],

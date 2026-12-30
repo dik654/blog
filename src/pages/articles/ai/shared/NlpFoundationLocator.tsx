@@ -78,7 +78,7 @@ export function NlpFoundationLocator({
         })}
       </nav>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start">
+      <div className="mt-4 grid grid-cols-1 gap-4 wrap-anywhere lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start">
         <div>
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">개념</span>
           <p className="mt-3 break-keep text-base font-bold leading-7">{question}</p>

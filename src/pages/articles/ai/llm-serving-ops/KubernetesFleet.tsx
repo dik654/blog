@@ -15,7 +15,7 @@ export default function KubernetesFleet() {
   return (
     <section id="k8s-gpu-fleet" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Pod 수가 아니라 Ready 상태의 model capacity를 센다
+        요청을 받을 준비가 된 모델의 처리 용량을 센다
       </h2>
 
       <ShortExplainer spec={FLEET_FLOW_SHORT} />
@@ -34,7 +34,7 @@ export default function KubernetesFleet() {
       <FleetCapacityViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Placement는 GPU 개수보다 구체적으로 적는다</h3>
+        <h3>모델을 배치할 때 GPU 개수 외에 무엇을 지정해야 할까?</h3>
         <p className="leading-8">
           <code>nvidia.com/gpu: 1</code>은 개수만 말할 뿐 model에 필요한 memory, compute capability, MIG profile, multi-GPU topology를 보장하지 않는다.</p>
         <p className="leading-8">
@@ -54,7 +54,7 @@ export default function KubernetesFleet() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>평균 사용률이 말해 주지 않는 것, queue</h3>
+        <h3>평균 사용률로 알 수 없는 대기열의 상태</h3>
         <p className="leading-8">
           LLM request는 prompt와 output 길이가 제각각이라 service time의 분산이 크다. GPU utilization이 높지 않아도 긴 prefill이 decode를 늦추거나 KV budget 때문에 새 sequence가 waiting에 남을 수 있고, 거꾸로 utilization이 높아도 TTFT와 TPOT 서비스 목표(SLO)를 지키고 있다면 당장 scale할 까닭은 없다.</p>
         <p className="leading-8">
@@ -103,7 +103,7 @@ export default function KubernetesFleet() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3 id="paper-little-law" className="scroll-mt-20">
-          Little의 원 논문이 보장한 것: 안정된 긴 구간의 세 평균은 이어져 있다
+          리틀의 법칙은 안정된 긴 구간에서 세 평균을 잇는다
         </h3>
       </div>
 
@@ -120,7 +120,7 @@ export default function KubernetesFleet() {
           특정 queue discipline이나 service-time 분포를 요구하지 않는 것이 장점이지만, 평균들이 유한하고 장기적으로 안정된 경계여야 한다. 장애로 queue가 계속 불어 arrival와 departure의 균형이 깨진 구간이나, window 끝의 미완료 요청을 마음대로 뺀 데이터에는 그대로 쓰면 안 된다. Little's law만으로 p99 queue time이나 필요한 replica 수가 나오지도 않는다.
         </p>
 
-        <h3>Scale이 SLO보다 느리면 반응형 autoscaling만으로는 늦다</h3>
+        <h3>증설에 걸리는 시간이 목표 응답 시간보다 길면 미리 용량을 확보해야 한다</h3>
         <p className="leading-8">
           GPU node 확보부터 model readiness까지 10분이 걸리는데 traffic spike가 1분 만에 SLO를 소진한다면, HPA threshold를 아무리 정교하게 맞춰도 새 capacity는 늦게 온다. 최소 warm replica, 예약 node, weight cache, 예측형 provisioning 가운데 필요한 장치를 두고, scale path의 단계별 시간을 histogram으로 남겨 어느 구간이 줄었는지 확인한다.
         </p>

@@ -8,7 +8,7 @@ export default function SkipConnection() {
   return (
     <section id="skip-connection" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        입력 보존 경로는 순전파와 역전파에서 각각 어떻게 갈라질까
+        입력을 보존하는 경로는 순전파와 역전파에서 어떻게 갈라질까?
       </h2>
 
       <ShortExplainer spec={SKIP_HEAD_SHORT} />
@@ -118,7 +118,7 @@ export default function SkipConnection() {
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Element-wise addition에는 엄격한 tensor contract가 있다</h3>
+        <h3>원소끼리 더하려면 텐서의 각 축을 어떻게 맞춰야 할까?</h3>
         <p className="leading-8">
           Residual output과 shortcut은 batch를 제외한 spatial·channel shape가 같아야 더할 수 있다. Stage transition에서는
           projection을 쓰는 경우가 흔하다.

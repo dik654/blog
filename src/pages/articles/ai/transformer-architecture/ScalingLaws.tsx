@@ -7,8 +7,7 @@ export default function ScalingLaws() {
   return (
     <section id="scaling-laws" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Scaling law는 model 크기 정답표가 아니라 관측 범위 안에서 예산을
-        배분하는 경험 모델이다
+        스케일링 법칙으로 관측한 범위 안에서 학습 예산을 나눠 본다
       </h2>
 
       <ShortExplainer spec={SCALING_HEAD_SHORT} />
@@ -59,6 +58,11 @@ export default function ScalingLaws() {
         }
         formula={String.raw`L(N,D)\approx L_\infty+aN^{-\alpha}+bD^{-\beta}`}
         annotatedFormula={String.raw`L(N,D)\approx\underbrace{L_\infty}_{\text{scale로 못 없앨 바닥}}+\underbrace{aN^{-\alpha}}_{\text{model 크기 부족분}}+\underbrace{bD^{-\beta}}_{\text{data 부족분}}`}
+        mobileFormula={String.raw`\begin{gathered}
+          L(N,D)\approx\underbrace{L_\infty}_{\text{scale로 못 없앨 바닥}}\\[8pt]
+          {}+\underbrace{aN^{-\alpha}}_{\text{model 크기 부족분}}\\[8pt]
+          {}+\underbrace{bD^{-\beta}}_{\text{data 부족분}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`L_\infty`, annotation: ["model·data가 무한해도 남는 loss","data 분포와 objective가 정하는 바닥"] },
           { expression: String.raw`aN^{-\alpha}`, annotation: ["parameter가 모자라 생기는 loss","N을 키우면 power law로 줄어든다","a·α는 실험 family에 fit한 값"] },

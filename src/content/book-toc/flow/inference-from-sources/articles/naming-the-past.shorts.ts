@@ -36,7 +36,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "자기 이름",
       title: "돌은 자기를 법전이라 부르지 않는다",
-      subtitle: "1절 · 두 이름",
+      subtitle: "두 이름",
       diagram: {
         nodes: [RECORD("함무라비 비문"), SELF("accent"), OURS()],
         edges: [NAMED, LATER],
@@ -51,7 +51,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "네 이름",
       title: "한 대상에 이름이 넷 붙었다",
-      subtitle: "2절 · 네 이름",
+      subtitle: "1절 · 네 이름",
       diagram: {
         nodes: [RECORD("끝 문장"), SELF(), OTHER("accent"), OURS()],
         edges: [NAMED, ALSO, LATER],
@@ -66,7 +66,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "기대",
       title: "법전이라는 말이 네 기대를 부른다",
-      subtitle: "3절 · 네 기대",
+      subtitle: "2절 · 네 기대",
       diagram: {
         nodes: [RECORD("끝 문장"), SELF(), OTHER(), OURS("accent"), EXPECT("accent")],
         edges: [NAMED, ALSO, LATER, ADDS],
@@ -81,7 +81,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "번호",
       title: "장과 조항 번호도 뒷사람의 것",
-      subtitle: "4절 · 붙은 틀",
+      subtitle: "3절 · 붙은 틀",
       diagram: {
         nodes: [RECORD("끝 문장"), SELF(), OTHER(), OURS(), NUMBER("accent"), EXPECT()],
         edges: [NAMED, ALSO, LATER, ADDS, SHAPED],
@@ -95,7 +95,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "번역어",
       title: "본문의 낱말도 누군가 고른 것",
-      subtitle: "5절 · 번역어",
+      subtitle: "4절 · 번역어",
       diagram: {
         nodes: [RECORD("끝 문장"), SELF(), OTHER(), OURS(), NUMBER(), EXPECT(), TRANS("accent")],
         edges: [NAMED, ALSO, LATER, ADDS, SHAPED, WORDS],
@@ -109,7 +109,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "판정",
       title: "이름은 쓰되 출처는 따로 적는다",
-      subtitle: "6절 · 세 분류",
+      subtitle: "세 분류",
       diagram: {
         nodes: [RECORD("주장 앞에"), SELF(), OTHER(), OURS(), NUMBER(), EXPECT(), TRANS(), SOURCE("store")],
         edges: [NAMED, ALSO, LATER, ADDS, SHAPED, WORDS, CHECK, JOIN],

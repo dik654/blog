@@ -39,7 +39,7 @@ export default function KernelFlowViz() {
     <SceneShell
       eyebrow="다섯 칸 지도"
       title="read() 한 번은 문을 지나 잠들고, 깨어나 다시 줄에 선다"
-      description="위 줄은 read를 부른 task의 호출이 어느 쪽 코드에 와 있는지, 아래 줄은 그 task가 어디 있는지를 보인다. (가정) 그림을 줄이려고 CPU를 하나만 그렸다."
+      description="위쪽은 read 호출이 실행되는 코드 위치, 아래쪽은 호출한 작업의 위치다. 그림에는 CPU 하나만 있다고 가정했다."
       ariaLabel="read 호출이 사용자 코드, 커널 코드, 잠, 줄로 옮겨 가는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

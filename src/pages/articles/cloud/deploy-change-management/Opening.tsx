@@ -13,7 +13,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 코드는 천천히 나갔는데 파일 하나가 전 세계로</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 코드는 단계별로 배포했는데 설정 파일 하나는 전 세계에 동시에 퍼졌다</h2>
         <div className="mb-6">
           <ShortExplainer spec={DCM_FILE_SHORT} />
         </div>
@@ -43,7 +43,7 @@ export default function Opening() {
       </section>
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 사용자에게 닿기까지의 네 걸음</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 코드가 사용자에게 전달되기까지 네 단계</h2>
         <div className="mb-6">
           <ShortExplainer spec={DCM_STEPS_SHORT} />
         </div>
@@ -73,7 +73,7 @@ export default function Opening() {
       </section>
 
       <section id="small-case" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 5%에게 20%가 실패해도 전체 화면은 1%</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 사용자 5% 중 20%가 실패해도 전체 실패율은 1%다</h2>
         <CanaryDilutionViz />
         <div className={`${PROSE} mt-6`}>
           <p className="text-lg leading-8">
@@ -93,7 +93,7 @@ export default function Opening() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 새 버전 몫의 오류"
+          title="새 버전에서 발생한 오류의 비율"
           question="5% 카나리의 20% 실패는 전체 화면에서 얼마로 보이고, 새벽에는 판정까지 얼마나 기다려야 할까?"
           scope="서비스 하나의 분당 요청과 오류만 센다. 평소 오류는 0, 전체 경보선은 3%로 둔다(가정)."
           steps={[

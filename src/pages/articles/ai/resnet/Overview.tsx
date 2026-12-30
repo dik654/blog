@@ -7,7 +7,7 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        깊어졌는데 학습 오차도 나빠졌다
+        층을 더 쌓았는데 학습 오차도 커졌다
       </h2>
 
       <DegradationViz />
@@ -33,9 +33,9 @@ export default function Overview() {
           것이다.
         </p>
         <p className="leading-8">
-          CNN의 convolution과 receptive field는
-          <Link to="/cs/ai/cnn"> CNN 정본 글</Link>에서 이어지고, residual
-          parameterization과 tensor shape·gradient의 경계는 여기서 다룬다.
+          CNN의 합성곱과 수용 영역은
+          <Link to="/cs/ai/cnn"> CNN 글</Link>에서 설명한다. 여기서는 잔차를
+          매개변수로 표현하는 방법과 텐서의 모양, 기울기의 경로를 살핀다.
         </p>
       </div>
 

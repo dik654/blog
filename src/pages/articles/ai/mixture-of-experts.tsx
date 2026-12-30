@@ -270,13 +270,13 @@ export default function MixtureOfExpertsArticle() {
     <>
       <LlmArchitectureLocator
         current="moe"
-        question="전체 parameter를 모두 계산하지 않고 token마다 필요한 FFN expert만 어떻게 활성화할까?"
-        fixture="expert 4개 중 Top-2를 고르는 한 token을 따라 router score·dispatch·weighted combine을 구분한다."
+        question="토큰마다 필요한 FFN 전문가만 어떻게 활성화할까?"
+        fixture="전문가 4개 중 상위 2개를 고르는 토큰 하나를 따라가며 라우터 점수 계산과 토큰 배정, 결과의 가중합을 구분한다."
         parentHref="/cs/ai/transformer-architecture#ffn-block"
-        parentLabel="모든 token이 같은 경로를 지나는 dense FFN"
+        parentLabel="모든 토큰이 같은 경로를 지나는 밀집 FFN"
       />
       <section id="overview" className="mb-16 scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">MoE는 모든 token에 더 큰 계산을 쓰지 않고 model capacity를 늘리는 방법이다</h2>
+        <h2 className="mb-6 text-2xl font-bold">MoE는 토큰마다 일부 전문가만 써서 모델 용량을 늘린다</h2>
         <DenseVsMoeViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
@@ -333,7 +333,7 @@ export default function MixtureOfExpertsArticle() {
       </section>
 
       <section id="routing" className="mb-16 scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Router는 logit을 만들고, Top-k는 실제 계산 경로를 정한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">라우터가 로짓을 계산하면 상위 k개 전문가가 토큰을 처리한다</h2>
         <ShortExplainer spec={ROUTING_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">
@@ -390,7 +390,7 @@ export default function MixtureOfExpertsArticle() {
         />
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h3>선택된 token은 expert별로 모았다가 다시 원래 순서로 돌아온다</h3>
+          <h3>토큰을 전문가별로 모아 처리한 뒤 원래 순서로 돌려놓는다</h3>
         </div>
 
         <DispatchCombineViz />
@@ -402,7 +402,7 @@ export default function MixtureOfExpertsArticle() {
           <p className="leading-8">
             여러 장치에 expert가 나뉘면 이 재배치가 all-to-all network communication이 된다.
           </p>
-          <h3>Token routing과 sequence routing은 다른 문제다</h3>
+          <h3>토큰마다 전문가를 고를 때와 시퀀스마다 고를 때는 무엇이 달라질까?</h3>
           <p className="leading-8">
             한 문장의 앞 token과 뒤 token은 같은 layer에서도 서로 다른 expert를 선택할 수 있고, 같은 token이 layer마다 다른 expert로 이동하는 것도 가능하다. 그래서 “코드 질문이 코드 expert 하나로 간다”는 설명은 직관으로는 쓸 수 있어도 실제 routing contract가 되지는 못한다.
           </p>
@@ -410,7 +410,7 @@ export default function MixtureOfExpertsArticle() {
       </section>
 
       <section id="load-balancing" className="mb-16 scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">좋은 routing은 점수가 큰 expert만 고르는 것과 load를 감당하는 것을 함께 만족해야 한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">점수가 높은 전문가를 고르면서 각 전문가가 감당할 부하도 살핀다</h2>
         <ShortExplainer spec={LOAD_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">
@@ -521,7 +521,7 @@ L_{\rm aux}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{두 값이 모두 
           interpretation="한 expert가 모든 token을 받으면 Σf_iP_i=1이 되어 L_aux=αN으로 균등 상태보다 N배 커진다 — 이 penalty가 router의 쏠림을 억제한다."
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h3>Auxiliary loss, routing bias, capacity는 서로 다른 개입 지점이다</h3>
+          <h3>보조 손실과 라우팅 편향, 처리 용량은 각각 어디에 작용할까?</h3>
           <p className="leading-8">
             균형 항을 language-model loss에 더해 router gradient를 바꾸는 쪽이 auxiliary load-balancing loss다. 반면 auxiliary-loss-free 방식의 routing bias는 선택 score에 별도 bias를 더하고 실제 mixture weight에서는 제외하는 식으로 분배만 조정할 수 있다.
           </p>
@@ -546,7 +546,7 @@ L_{\rm aux}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{두 값이 모두 
       </section>
 
       <section id="system-cost" className="mb-16 scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Parameter와 비용은 네 장부로 나눠 본다</h2>
+        <h2 className="mb-6 text-2xl font-bold">매개변수 수와 비용을 네 항목으로 나눠 비교한다</h2>
         <ShortExplainer spec={COST_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">
@@ -641,7 +641,7 @@ L_{\rm aux}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{두 값이 모두 
         </div>
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h3>Serving에서는 average보다 tail과 locality를 본다</h3>
+          <h3>서비스에서는 오래 걸리는 요청과 데이터가 모이는 위치를 살핀다</h3>
           <p className="leading-8">
             Batch가 작으면 선택된 expert마다 token이 몇 개 없어 GEMM 효율이 떨어진다. 반대로 batch가 커지면 all-to-all payload와 hot expert queue가 커질 수 있다.
           </p>
@@ -656,7 +656,7 @@ L_{\rm aux}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{두 값이 모두 
       </section>
 
       <section id="evolution" className="mb-16 scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">최근 설계는 더 많은 expert보다 중복을 줄이고 조합을 세밀하게 만드는 쪽으로 확장됐다</h2>
+        <h2 className="mb-6 text-2xl font-bold">전문가 사이의 중복을 줄이고 더 세밀하게 조합하는 방법</h2>
         <ShortExplainer spec={EVOLUTION_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">
@@ -680,11 +680,11 @@ L_{\rm aux}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{두 값이 모두 
         </PaperNote>
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h3>Kimi K3의 LatentMoE는 이 정본 위에서 읽는다</h3>
+          <h3>Kimi K3의 LatentMoE는 전문가가 받는 입력의 차원을 줄인다</h3>
           <p className="leading-8">
             Kimi K3는 routed/shared expert 구분에 더해 expert가 받는 표현을 작은 latent dimension으로 내렸다가 다시 올리는 LatentMoE를 쓴다. 이는 MoE의 기본 정의가 아니라 K3가 width 방향의 비용을 다시 배분한 확장이다. KDA·Attention Residuals와 함께 어떤 계산을 줄이고 무엇을 추가했는지는 <Link to="/cs/ai/kimi-k3-architecture#axes">Kimi K3 아키텍처 글</Link>에서 이어서 다룬다.
           </p>
-          <h3>모델을 비교할 때 남겨야 할 최소 ledger</h3>
+          <h3>모델 비교에 꼭 필요한 기록</h3>
           <p className="leading-8">
             전체·활성 parameter, routed/shared expert 수, Top-k, expert FFN shape, router normalization과 bias를 함께 기록한다. Capacity·overflow policy, auxiliary loss, expert-parallel topology, per-expert token histogram도 같은 장부에 남긴다.
           </p>

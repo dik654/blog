@@ -104,7 +104,7 @@ export const RDMA_NUMBER_SHORT: ShortExplainerSpec = {
 export const RDMA_WHY_SHORT: ShortExplainerSpec = {
   id: "rdma-why",
   tag: "관문을 나누는 이유",
-  question: "copy가 줄면 끝일까?",
+  question: "복사가 줄어들면 충분할까?",
   scenes: scenes(
     [
       ["copy", "CPU copy", "줄어든다", 0, 0],

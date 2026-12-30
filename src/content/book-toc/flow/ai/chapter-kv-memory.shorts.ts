@@ -25,9 +25,12 @@ const ROLES = ["기록을 16칸씩", "자리를 셈", "같은 기록 재사용",
 function scene(index: number, reqRole: string, activeRole?: string) {
   const nodes = SLOTS.map((slot, i): ShortNode => {
     if (i === 0) return { ...slot, role: reqRole, tone: "accent" };
+    if (index >= 3 && slot.id === "block") return { ...slot, role: "묶음 크기 확인", tone: "muted" };
     return { ...slot, role: i === index && activeRole ? activeRole : ROLES[i - 1], tone: i === index ? "accent" : "muted" };
   });
-  const edges = SLOTS.slice(1, index + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 16칸 블록 예의 경계를 앞부분 공유 예에 적용하면 여섯 자리를 그대로 쓸 수 없다.
+  const path = SLOTS.slice(0, index + 1).filter((slot) => index < 3 || slot.id !== "block");
+  const edges = path.slice(1).map((slot, i) => ({ from: path[i].id, to: slot.id }));
   const last = edges[edges.length - 1];
   return {
     nodes,
@@ -72,11 +75,11 @@ export const KV_MEMORY_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "공유",
-      title: "앞 여섯 자리가 같으면 그 기록은 한 벌만 둔다",
+      title: "한 자리씩 공유할 수 있으면 공통 여섯 자리는 한 벌만 둔다",
       subtitle: "3.3절 · 프리픽스 캐시",
       diagram: scene(3, "앞 6자리 같음", "16자리 대신 10"),
       takeaway: "**앞부분 공유**는 같은 처음 구간만 다시 계산하지 않는다",
-      narration: "여덟 자리 입력 두 개가 앞 여섯 자리까지 같으면, 공통 여섯 자리 한 벌과 서로 다른 끝 두 벌을 더해 10자리만 보관한다. 새 요청 하나는 남아 있는 기록을 찾아 잠근 뒤 달라진 두 자리부터 계산한다. 네 자리 묶음으로 찾는 방식이라면 재사용은 앞 네 자리에서 끝난다.",
+      narration: "이번에는 같은 범위 안에서 한 자리씩 공유할 수 있다고 가정한다. 여덟 자리 입력 두 개가 앞 여섯 자리까지 같으면, 공통 여섯 자리 한 벌과 서로 다른 끝 두 벌을 더해 10자리만 보관한다. 새 요청 하나는 남아 있는 기록을 찾아 잠근 뒤 달라진 두 자리부터 계산한다. 네 자리 묶음으로 찾는 방식이라면 재사용은 앞 네 자리에서 끝난다.",
       mentions: ["앞부분 공유", "요청 하나"],
     },
     {

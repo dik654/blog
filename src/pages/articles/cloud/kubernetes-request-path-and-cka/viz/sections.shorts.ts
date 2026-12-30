@@ -128,7 +128,7 @@ export const KRP_TRACE_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "읽기",
-      title: "context를 고정하고 condition을 읽는다",
+      title: "실행 환경을 고정하고 상태 조건을 확인한다",
       subtitle: "첫 false 찾기",
       diagram: { nodes: [meCtx, meCond], edges: [ME_EDGES[0]], highlight: ["cond"] },
       takeaway: "**PodScheduled**가 False면 node를 고르기 전에 막혔다",
@@ -137,7 +137,7 @@ export const KRP_TRACE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "배치",
-      title: "request를 고친 뒤 node 이름을 확인한다",
+      title: "자원 요청량을 고친 뒤 노드 이름을 확인한다",
       subtitle: "requests 합과 Allocatable",
       diagram: { nodes: [meCtx, meCond, meNode], edges: ME_EDGES.slice(0, 2), highlight: ["node"] },
       takeaway: "고친 뒤 새 Pod에 **nodeName**이 생기는지 본다",
@@ -187,7 +187,7 @@ export const KRP_SOURCE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "경계",
-      title: "배포판의 log 위치까지 같다고 보지 않는다",
+      title: "배포판마다 로그 위치가 다를 수 있다",
       subtitle: "가정하지 않는 것",
       diagram: { nodes: [soDoc, soApi, soSch, soKub, N("dist", "배포판", "위치·log 다름", 0, 1, "warn")], edges: [go("doc", "api"), go("api", "sch", { dir: "none" }), go("sch", "kub", { dir: "none" }), go("doc", "dist", { dashed: true })], highlight: ["dist"] },
       takeaway: "**배포판**마다 process 위치와 log 경로는 다를 수 있다",
@@ -196,7 +196,7 @@ export const KRP_SOURCE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "건강",
-      title: "component 건강과 workload 건강은 따로다",
+      title: "구성 요소와 실제 작업의 상태를 따로 확인한다",
       subtitle: "분리해 기록",
       diagram: { nodes: [soDoc, soApi, soSch, soKub, N("dist", "배포판", "위치·log 다름", 0, 1), N("work", "workload", "따로 실패", 0, 2, "warn")], edges: [go("doc", "api"), go("api", "sch", { dir: "none" }), go("sch", "kub", { dir: "none" }), go("doc", "dist", { dashed: true })], highlight: ["work"] },
       takeaway: "**API server**가 건강해도 **workload**는 실패할 수 있다",
@@ -274,7 +274,7 @@ export const KRP_LIMITS_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "시험",
-      title: "시험에서 고친 것은 cluster 하나다",
+      title: "시험에서 고친 대상은 클러스터 하나다",
       subtitle: "명령줄 검증",
       diagram: { nodes: [liLab, liProd], edges: [go("lab", "prod", { dashed: true, dir: "none" })], highlight: ["lab"] },
       takeaway: "**시험 lab**의 성공이 **production** 경력은 아니다",

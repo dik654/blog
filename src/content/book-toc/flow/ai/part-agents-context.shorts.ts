@@ -22,7 +22,8 @@ function focus(active: number, roles: Partial<Record<number, string>> = {}) {
     role: roles[i] ?? slot.role,
     tone: i === active ? "accent" : i < active ? "base" : "muted",
   }));
-  const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 창을 줄인 결과가 캐시 비용의 입력은 아니다. 마지막은 새 세션의 별도 사례다.
+  const edges = active > 0 && active <= 3 ? [{ from: SLOTS[0].id, to: SLOTS[active].id }] : [];
   const last = edges[edges.length - 1];
   return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[active].id] };
 }
@@ -38,25 +39,25 @@ export const AGENTS_CONTEXT_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "부의 흐름: 창과 세션 너머",
       diagram: focus(0, { 0: "40턴으로 길어짐" }),
       takeaway: "**요청 하나**에 지난 기록이 매번 따라온다",
-      narration: "실패한 테스트를 고치는 요청 하나가 길어졌다. 2부는 차오르는 창, 되풀이하는 값, 늘어난 도구, 끝난 세션을 차례로 본다.",
+      narration: "실패한 테스트를 고쳐 달라는 요청 하나로 시작한 작업이 40턴까지 이어진다고 하자. 한 번에 담을 수 있는 양과 같은 입력을 여러 번 보낼 때 드는 비용을 나눠 본다. 이어서 도구가 많거나 새 세션이 시작됐을 때 필요한 기록을 고른다.",
       mentions: ["요청 하나"],
     },
     {
       label: "5장",
-      title: "40턴 뒤 창은 60,954토큰이 된다",
+      title: "40턴 뒤 60,954토큰에서 오래된 결과를 덜어 낸다",
       subtitle: "다음 층에서 확대: 5장의 글",
-      diagram: focus(1, { 0: "도구 결과 쌓임", 1: "60,954 토큰" }),
+      diagram: focus(1, { 0: "60,954토큰", 1: "17,294토큰 남음" }),
       takeaway: "**차오른 창**에서는 오래된 도구 결과부터 덜어 낸다",
-      narration: "5장에서 요청 하나는 60,954토큰까지 커진다(가정). 차오른 창을 지우기, 요약, 식별자로 줄이는 길을 비교한다.",
+      narration: "첫 입력은 954토큰이다. 40턴을 마친 뒤 보내는 요청 하나에는 60,954토큰이 들어간다. 차오른 창을 줄이는 예에서는 최근 결과 3개는 그대로 두고 오래된 37개를 짧은 표시로 바꿔 17,294토큰만 남긴다. 요약하거나 식별자를 남기는 방법도 비교한다.",
       mentions: ["요청 하나", "차오른 창", "60,954"],
     },
     {
       label: "6장",
-      title: "같은 앞부분은 캐시에서 다시 읽는다",
+      title: "같은 앞부분을 다시 읽는 비용을 계산한다",
       subtitle: "다음 층에서 확대: 6장의 글",
-      diagram: focus(2, { 0: "매 턴 다시 감", 2: "읽기 0.1배" }),
-      takeaway: "**앞부분 캐시**는 되풀이되는 입력의 값을 낮춘다",
-      narration: "덜어 내도 창은 매 턴 다시 간다. 앞부분 캐시는 바뀌지 않은 글을 읽기 0.1배로 내게 하므로, 무엇을 앞에 놓을지가 정해진다.",
+      diagram: focus(2, { 0: "첫 입력 2,454", 2: "읽기 단가 0.1배" }),
+      takeaway: "**앞부분 캐시**는 같은 입력을 다시 읽는 비용을 줄인다",
+      narration: "기록을 덜어 내기 전으로 돌아간다. 이번에는 첫 턴을 마친 뒤의 2,454토큰부터 40번을 세므로 입력 합계는 1,268,160토큰이다. 앞부분 캐시의 쓰기 단가가 기본의 1.25배, 읽기가 0.1배이고 매번 적중한다면 비용은 기본 단가로 약 196,913토큰을 보낸 만큼이다.",
       mentions: ["앞부분 캐시", "0.1배"],
     },
     {
@@ -65,16 +66,16 @@ export const AGENTS_CONTEXT_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "다음 층에서 확대: 7장의 글",
       diagram: focus(3, { 0: "도구가 늘어남", 3: "도구 64개" }),
       takeaway: "**많은 도구**는 찾아서 싣고 코드로 부른다",
-      narration: "도구 서버를 더 붙이면 도구 64개의 정의가 창에 실린다. 많은 도구를 다루는 장은 정의는 찾아 싣고 큰 결과는 프로그램 안에서 거른다.",
+      narration: "이번에는 캐시 없이 도구 64개의 정의가 차지하는 몫을 센다. 많은 도구 중 필요한 정의만 찾아 실으면 40번의 요청에서 398,160토큰이 61,710토큰으로 줄어든다. 큰 실행 결과는 별도로 코드에서 거른다.",
       mentions: ["많은 도구", "도구 64개"],
     },
     {
       label: "8장",
       title: "새 세션은 어제 알아낸 것을 모른다",
       subtitle: "다음 층에서 확대: 8장의 글",
-      diagram: focus(4, { 0: "새 세션", 4: "색인만 싣기" }),
-      takeaway: "**세션 너머**에는 적어 둔 것만 건너간다",
-      narration: "창은 세션과 함께 사라진다. 세션 너머로 넘길 것은 파일에 적고, 새 세션에는 색인만 싣고 본문은 필요할 때 읽는다.",
+      diagram: focus(4, { 0: "새 세션", 4: "색인·메모 두 개" }),
+      takeaway: "**세션 너머**로 가져갈 메모를 색인에서 찾는다",
+      narration: "어제 여덟 턴에 걸쳐 알아낸 내용도 새 세션의 창에는 없다. 세션 너머로 남긴 메모 300개를 90개로 정리한다. 색인부터 읽고 필요한 메모 두 개의 본문만 더 읽으면 3,050토큰이 든다.",
       mentions: ["세션 너머", "색인", "새 세션"],
     },
   ],

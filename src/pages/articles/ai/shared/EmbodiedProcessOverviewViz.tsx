@@ -5,13 +5,13 @@ import VizFrame from "@/components/viz/VizFrame";
 const CONFIG = {
   action: {
     eyebrow: "행동 표현의 전체 흐름",
-    title: "같은 움직임도 표현 방법에 따라 학습과 실행 방식이 달라집니다",
-    description: "20cm 이동 범위의 한 축을 실제 숫자로 따라가며 연속값·토큰·행동 묶음·재관측을 연결합니다.",
+    title: "같은 움직임도 표현 방법에 따라 학습과 실행 방식이 달라진다",
+    description: "한 축에서 20cm를 움직일 수 있는 로봇을 예로 들어 연속값과 토큰, 행동 묶음, 재관측을 살핀다.",
     scenes: [
-      { label: "실행 계약", input: "Δx 범위 −0.10m…+0.10m", operation: "로봇이 소비할 단위·좌표계·주기를 고정", output: "action 축 하나의 계약", note: "표현 방법을 고르기 전에 실제 로봇이 어떤 값을 어떤 주기로 받을지 먼저 고정합니다." },
-      { label: "토큰 변환", input: "a=+0.02m · B=256", operation: "floor(((0.02+0.10)/0.20)×255)", output: "bin 153", note: "연속값을 토큰으로 바꾸면 언어모델의 분류 head를 재사용할 수 있지만 bin보다 작은 차이는 사라집니다." },
-      { label: "행동 묶음", input: "12 timestep · k=6", operation: "한 번에 a₀…a₅를 예측하고 두 번 호출", output: "model call 12회 → 2회", note: "호출 수는 줄지만 여섯 step 동안 환경이 바뀌면 처음 계획이 낡을 수 있습니다." },
-      { label: "재관측", input: "t=3에서 물체 위치 변화", operation: "새 chunk를 예측하고 겹친 action을 가중 평균", output: "수정된 a₃만 실행", note: "표현은 예측값의 모양을 정하고, closed-loop 실행은 새 관측을 언제 반영할지 정합니다." },
+      { label: "실행 계약", input: "Δx 범위 −0.10m…+0.10m", operation: "로봇이 쓸 단위와 좌표계, 주기를 고정", output: "한 축의 행동 범위와 단위", note: "표현 방법을 고르기 전에 로봇이 어떤 값을 어떤 주기로 받을지 정한다." },
+      { label: "토큰 변환", input: "a=+0.02m · B=256", operation: "floor(((0.02+0.10)/0.20)×255)", output: "153번 구간", note: "연속값을 토큰으로 바꾸면 언어 모델의 분류 헤드를 다시 쓸 수 있다. 같은 구간에 든 값의 차이는 사라진다." },
+      { label: "행동 묶음", input: "12단계 · k=6", operation: "한 번에 a₀…a₅를 예측하고 두 번 호출", output: "모델 호출 12회 → 2회", note: "호출 횟수는 줄지만 여섯 단계 동안 환경이 바뀌면 처음 세운 계획이 더는 맞지 않을 수 있다." },
+      { label: "재관측", input: "t=3에서 물체 위치 변화", operation: "새 묶음을 예측하고 겹친 행동을 가중 평균", output: "수정된 a₃만 실행", note: "행동 표현은 예측값의 형태를 정하고 폐루프 실행 방식은 새 관측을 언제 반영할지 정한다." },
     ],
   },
   imitation: {

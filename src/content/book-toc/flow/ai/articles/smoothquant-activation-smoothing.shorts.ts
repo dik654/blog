@@ -24,7 +24,7 @@ function scene(board: readonly Box[], count: number) {
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-smoothquant",
   tag: "28장 더 읽기",
-  question: "64 하나를 어떻게 하나?",
+  question: "입력값을 줄이면서 가중치와의 곱을 어떻게 유지할까?",
   scenes: [
     {
       label: "문제",

@@ -49,6 +49,12 @@ export default function InputEmbedding() {
         }
         formula={String.raw`\begin{aligned}PE(pos,2i)&=\sin(pos/10000^{2i/d})\\PE(pos,2i+1)&=\cos(pos/10000^{2i/d})\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}PE(pos,2i)&=\underbrace{\sin(pos/10000^{2i/d})}_{\text{짝수 차원: sin 좌표}}\\PE(pos,2i+1)&=\underbrace{\cos(pos/10000^{2i/d})}_{\text{홀수 차원: 같은 주파수 cos}}\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          PE(pos,2i)\\[2pt]
+          =\underbrace{\sin(pos/10000^{2i/d})}_{\text{짝수 차원: sin 좌표}}\\[11pt]
+          PE(pos,2i+1)\\[2pt]
+          =\underbrace{\cos(pos/10000^{2i/d})}_{\text{홀수 차원: 같은 주파수 cos}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`\sin(pos/10000^{2i/d})`, annotation: ["2i번 차원은 position을 10000^(2i/d)로","나눈 각도의 sin을 쓴다"] },
           { expression: String.raw`\cos(pos/10000^{2i/d})`, annotation: ["바로 옆 2i+1번 차원은 같은 각도의 cos","sin·cos 쌍이라 offset을 회전처럼 표현"] },
@@ -92,7 +98,7 @@ export default function InputEmbedding() {
           품질이 유지된다고 결론 내리지 않는다. 학습 길이, position scaling,
           attention layer 구성과 lost in the middle 평가를 함께 봐야 한다.
           RoPE의 relative phase와 YaRN 확장 수식은{" "}
-          <Link to="/cs/ai/yarn-rope-extension">RoPE·YaRN 정본 글</Link>
+          <Link to="/cs/ai/yarn-rope-extension">RoPE와 YaRN을 설명한 글</Link>
           에서 이어진다.
         </p>
       </div>

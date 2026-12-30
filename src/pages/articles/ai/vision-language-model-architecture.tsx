@@ -127,7 +127,7 @@ export default function VisionLanguageModelArchitectureArticle() {
 
       <section id="projector" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Projector는 차원을 맞추고, 학습은 의미 대응을 맞춘다
+          투영층은 차원을 맞추고 학습은 의미를 맞춘다
         </h2>
         <ShortExplainer spec={PROJECTOR_HEAD_SHORT} />
         <ExplainedFormula

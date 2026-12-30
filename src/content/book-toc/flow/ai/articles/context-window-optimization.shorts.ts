@@ -1,14 +1,14 @@
 // 장면 1 overview, 장면 2 budget, 장면 3 relevance, 장면 4 position, 장면 5 cache, 장면 6 compression
 /**
  * 글 머리 큰 그림: ai/context-window-optimization(3권 6장의 더 읽기 글). 장 흐름(chapter-cache-and-cost)의 "창 배치" 칸(C1·R1)에서 갈라지는 글이라 zoom.origin이 그 칸 가운데(222, 99)다.
- * 주인공 "요청 하나"(속이 빈 분홍 원)는 장 그림과 같은 C0·R0에 있다. 아래로 그 요청의 창을 검사하는 것을 한 칸씩 더한다.
+ * 주인공 "문맥 창"(속이 빈 분홍 원)은 장 그림과 같은 C0·R0에 있다. 아래로 문맥 창을 검사하는 과정을 한 칸씩 더한다.
  */
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 const ZOOM = { path: ["3권 에이전트", "창 배치", "갈라짐"], origin: { x: 66, y: 99 } } as const;
 const NODES: readonly ShortNode[] = [
-  { id: "req", label: "요청 하나", role: "128k 창", x: C[0], y: R[0] },
+  { id: "req", label: "문맥 창", role: "한도 128k", x: C[0], y: R[0] },
   { id: "main", label: "창 배치", role: "6장의 본 흐름", x: C[1], y: R[0], tone: "base" },
   { id: "br", label: "창 검사", role: "세 가지 문제", x: C[1], y: R[1] },
   { id: "budget", label: "token 장부", role: "118k · 10k", x: C[0], y: R[1] },
@@ -47,8 +47,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 들어간다고 쓰이는 것은 아니다",
       diagram: upto(3),
       takeaway: "**창 검사**는 용량, 활용, 재사용을 따로 본다",
-      narration: "요청 하나가 창 배치까지 왔다. 여기서 갈라져 창 검사로 간다. 128k 안에 들어갔다는 사실과 근거가 쓰인다는 사실은 세 가지 문제로 나뉜다.",
-      mentions: ["요청 하나", "창 배치", "창 검사", "세 가지"],
+      narration: "창 배치를 마치면 창 검사에 들어간다. 문맥 창의 한도인 128k에 들어가는지부터 근거가 쓰이는지까지 세 가지로 나눠 점검한다.",
+      mentions: ["문맥 창", "창 배치", "창 검사", "세 가지"],
     },
     {
       label: "장부",

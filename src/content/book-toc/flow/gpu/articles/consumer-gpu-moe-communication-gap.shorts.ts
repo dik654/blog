@@ -15,7 +15,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "사건",
       title: "가중치는 들어갔는데 토큰이 기다린다",
-      subtitle: "1절 · 실패 장면",
+      subtitle: "실패 장면",
       diagram: {
         nodes: [N("n0", "인터커넥트", "갈라짐", C[0], R[0], "muted"), N("n1", "32GB 카드 둘", "60GB 모델", C[1], R[0], "accent"), N("n2", "토큰 대기", "좁은 통로", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -29,7 +29,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "경로",
       title: "토큰이 흩어졌다가 다시 모인다",
-      subtitle: "2절 · 이름 없는 경로",
+      subtitle: "이름 없는 경로",
       diagram: {
         nodes: [N("n0", "32GB 카드 둘", "60GB 모델", C[0], R[0], "accent"), N("n1", "조각 선택", "token마다", C[1], R[0]), N("n2", "다시 모음", "결과 합류", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -43,7 +43,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "숫자",
       title: "장치마다 2GB만 남는다",
-      subtitle: "3절 · 32 − 30",
+      subtitle: "32 − 30",
       diagram: {
         nodes: [N("n0", "32GB 카드 둘", "60GB 모델", C[0], R[0], "accent"), N("n1", "장치당 30GB", "반씩", C[1], R[0]), N("n2", "여유 2GB", "상태·buffer", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -57,7 +57,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "세 관문",
       title: "세 관문을 차례로 통과한다",
-      subtitle: "4절 · 배치·전송·감시",
+      subtitle: "배치·전송·감시",
       diagram: {
         nodes: [N("n0", "배치", "장치별", C[0], R[0]), N("n1", "전송", "layer마다", C[1], R[0], "accent"), N("n2", "감시", "장시간", C[1], R[1], "store")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -71,7 +71,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "이유",
       title: "앞 관문 통과가 뒤 통과는 아니다",
-      subtitle: "5절 · 합계의 함정",
+      subtitle: "합계의 함정",
       diagram: {
         nodes: [N("n0", "합계 64GB", "착시", C[0], R[0], "warn"), N("n1", "장치별 판정", "각자 fit", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n1" }],
@@ -85,7 +85,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "이름",
       title: "역할에 표준 이름을 붙인다",
-      subtitle: "6절 · MoE·all-to-all",
+      subtitle: "MoE·all-to-all",
       diagram: {
         nodes: [N("n0", "MoE", "일부만 계산", C[0], R[0]), N("n1", "All-to-all", "흩고 모으기", C[1], R[0], "accent"), N("n2", "Xid·throttle", "운영 신호", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -99,7 +99,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "내부",
       title: "내부 부품과 소프트웨어를 연다",
-      subtitle: "7절 · 세 관문의 실물",
+      subtitle: "세 관문의 실물",
       diagram: {
         nodes: [N("n0", "32GB 카드 둘", "60GB 모델", C[0], R[0], "accent"), N("n1", "PCIe·NVLink", "실제 경로", C[1], R[0], "accent"), N("n2", "실행 소프트웨어", "NCCL 등", C[1], R[1], "store")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -113,7 +113,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "질문",
       title: "용량인가 통신인가를 먼저 가른다",
-      subtitle: "8절 · 한 장의 용량",
+      subtitle: "한 장의 용량",
       diagram: {
         nodes: [N("n0", "첫 질문", "무엇이 막혔나", C[0], R[0], "accent"), N("n1", "용량 병목", "더 큰 메모리", C[1], R[0]), N("n2", "통신 병목", "경계 덜 넘기", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n0", to: "n2" }],
@@ -127,7 +127,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "용량",
       title: "용량과 대역폭은 정해지는 법이 다르다",
-      subtitle: "9절 · 칩 수와 버스",
+      subtitle: "칩 수와 버스",
       diagram: {
         nodes: [N("n0", "칩 수", "8→16개", C[0], R[0]), N("n1", "32GB", "용량 2배", C[1], R[0], "accent"), N("n2", "640GB/s", "버스 그대로", C[1], R[1], "muted")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -141,7 +141,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "링크",
       title: "링크 사양은 대조하고 경로는 잰다",
-      subtitle: "10절 · 9.4배",
+      subtitle: "9.4배",
       diagram: {
         nodes: [N("n0", "NVLink", "600GB/s", C[0], R[0]), N("n1", "PCIe", "64GB/s", C[1], R[0], "warn"), N("n2", "약 9.4배", "명목 비율", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n2" }, { from: "n1", to: "n2" }],
@@ -155,7 +155,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "민감도",
       title: "라우팅 의존 통신이 긴 경로가 된다",
-      subtitle: "11절 · EP",
+      subtitle: "EP",
       diagram: {
         nodes: [N("n0", "dispatch", "토큰 보냄", C[0], R[0]), N("n1", "expert 계산", "다른 GPU", C[1], R[0]), N("n2", "combine", "결과 회수", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -169,7 +169,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "복구",
       title: "링크를 못 넓히면 보낼 것을 줄인다",
-      subtitle: "12절 · 네 레버",
+      subtitle: "네 레버",
       diagram: {
         nodes: [N("n0", "Expert 배치", "원격 줄임", C[0], R[0], "accent"), N("n1", "통신 정밀도", "byte 줄임", C[1], R[0]), N("n2", "겹치기", "대기 가림", C[1], R[1])],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -183,7 +183,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "판정",
       title: "라이선스부터 SLO까지 순서로 판정한다",
-      subtitle: "13절 · 출시 여부",
+      subtitle: "출시 여부",
       diagram: {
         nodes: [N("n0", "라이선스", "2.8조", C[0], R[0], "warn"), N("n1", "용량·경로", "측정", C[1], R[0], "accent"), N("n2", "SLO", "p99까지", C[1], R[1])],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -197,7 +197,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "드릴",
       title: "명령으로 정상과 실패를 확인한다",
-      subtitle: "14절 · 현장",
+      subtitle: "현장",
       diagram: {
         nodes: [N("n0", "정상 판독", "오류 0", C[0], R[0], "accent"), N("n1", "실패 판독", "Xid·91C", C[1], R[0], "warn"), N("n2", "승인 보류", "재검증", C[1], R[1])],
         edges: [{ from: "n0", to: "n2" }, { from: "n1", to: "n2" }],

@@ -37,7 +37,7 @@ export default function SubnetPrefixMaskViz() {
   return (
     <SceneShell
       eyebrow="prefix 길이"
-      title="비교 범위를 /16으로 넓히면 다른 cable의 주소도 통과한다"
+      title="비교 범위를 /16으로 넓히면 다른 케이블의 주소도 통과한다"
       description="prefix 길이 p는 주소 32bit 가운데 앞에서부터 비교할 bit 수이고, 나머지(host bit)는 0으로 지운 뒤 비교한다. 칸 하나가 1bit이며 앞 두 octet 10.20은 숫자로 줄였다. 주소는 설명용 값이다(가정)."
       ariaLabel="같은 주소 세 개를 /16과 /30 prefix로 잘랐을 때 network 주소 비교"
       scenes={SCENES}

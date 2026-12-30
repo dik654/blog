@@ -4,11 +4,11 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: ai/vision-backbone-selection(4권 9장 9.6). 장 층의 "백본 선택" 칸(C1·R3)을 확대한 그림이다.
- * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 운동화 사진을 올리면 같은 상품 식별자를 순위로 돌려주는 기능(글의 예)이다.
+ * 주인공 ‘상품 검색’(분홍 원 점, C0·R0)은 운동화 사진을 올리면 같은 상품 식별자를 순위로 돌려주는 기능(글의 예)이다.
  */
 const ZOOM = { path: ["4권 만들기", "이미지 분류", "백본 선택"], origin: { x: 222, y: 250 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const req = (role: string, tone: ShortNode["tone"] = "accent") => N("req", "요청 하나", role, C[0], R[0], tone);
+const req = (role: string, tone: ShortNode["tone"] = "accent") => N("req", "상품 검색", role, C[0], R[0], tone);
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-backbone",
@@ -20,9 +20,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "상품 사진 한 장이 선택의 출발이다",
       subtitle: "이미지→상품 순위",
       diagram: { nodes: [req("운동화 사진"), N("contract", "선택 계약", "입력·출력", C[1], R[1], "accent")], edges: [{ from: "req", to: "contract" }], pulses: [{ from: "req", to: "contract", kind: "payload" }], zoom: ZOOM, highlight: ["contract"] },
-      takeaway: "**요청 하나**의 **선택 계약**이 점수표보다 먼저다",
-      narration: "요청 하나는 운동화 사진을 올리면 같은 상품을 순위로 돌려주는 기능이다. 선택 계약은 입력 이미지, 출력 순위다.",
-      mentions: ["요청 하나", "선택 계약"],
+      takeaway: "**상품 검색**에 맞는 **선택 계약**을 점수표보다 먼저 정한다",
+      narration: "운동화 사진을 올려 같은 상품을 찾는 상품 검색 기능을 만든다. 선택 계약에 입력은 이미지, 출력은 순위라고 적는다.",
+      mentions: ["상품 검색", "선택 계약"],
     },
     {
       label: "목표",

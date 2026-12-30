@@ -37,7 +37,7 @@ export default function LoadCounterScopeViz() {
   return (
     <SceneShell
       eyebrow="네 숫자의 범위"
-      title="r, D, b, load는 같은 task를 서로 다른 범위로 센다"
+      title="r, D, b, load가 같은 작업을 세는 기준은 서로 다르다"
       description="칸 하나가 task다. 파랑은 CPU 줄, 주황은 디스크를 기다리는 D, 진한 갈색은 lock을 기다리는 D를 나타낸다. 아래 막대는 각 숫자가 세는 칸이다. 칸 30개와 그 배분은 설명용 가정이다(가정)."
       ariaLabel="task 30개 중 r, ps D, vmstat b, load가 세는 범위"
       scenes={SCENES}

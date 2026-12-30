@@ -67,7 +67,7 @@ export default function SglangRuntimeAnatomyArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 스케줄러가 매 step 정하는 세 가지</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 스케줄러가 매 단계에서 정하는 세 가지</h2>
           <ShortExplainer spec={SGL_BLACKBOX} />
           <div className={prose}>
             <p>
@@ -301,7 +301,7 @@ export default function SglangRuntimeAnatomyArticle() {
         </section>
 
         <section id="ratio-decay" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 비율은 step마다 0.001003씩 내려가 0.098에서 멈춘다</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 비율은 단계마다 0.001003씩 내려가 0.098에서 멈춘다</h2>
           <RatioRetractViz />
           <div className={prose}>
             <p>
@@ -383,7 +383,7 @@ export default function SglangRuntimeAnatomyArticle() {
         </section>
 
         <section id="overlap-loop" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">12. CPU는 한 batch 앞서 고르고 결과는 한 step 늦게 읽는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. CPU는 한 묶음 앞서 고르고 결과는 한 단계 늦게 읽는다</h2>
           <OverlapTimelineViz />
           <div className={prose}>
             <p>
@@ -428,7 +428,7 @@ export default function SglangRuntimeAnatomyArticle() {
         </section>
 
         <section id="overlap-edges" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">13. 길이로 끝날 요청은 미리 빼고, EOS로 끝날 요청은 한 token 더 계산한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">13. 길이로 끝날 요청은 미리 빼고 EOS로 끝날 요청은 토큰 하나를 더 계산한다</h2>
           <ShortExplainer spec={SGL_EDGE} />
           <div className={prose}>
             <p>
@@ -462,7 +462,7 @@ export default function SglangRuntimeAnatomyArticle() {
         </section>
 
         <section id="backends" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">14. attention 커널은 갈아 끼우는 부품, 엔진의 성격은 장부</h2>
+          <h2 className="mb-6 text-2xl font-bold">14. 어텐션 커널을 바꿔도 요청과 기록을 관리하는 규칙은 엔진에 남는다</h2>
           <ShortExplainer spec={SGL_BACKEND} />
           <div className={prose}>
             <p>

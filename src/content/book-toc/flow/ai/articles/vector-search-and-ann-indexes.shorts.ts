@@ -14,7 +14,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 질문 하나",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색어", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
           {"id": "docs", "label": "문서 100만 개", "role": "정답 doc-104", "x": 158, "y": 2, "tone": "accent"},
           {"id": "io", "label": "입력과 출력", "role": "k개를 돌려줌", "x": 2, "y": 76, "tone": "muted"},
         ],
@@ -24,8 +24,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**문서 100만 개**를 다 보면 느리고 덜 보면 놓친다",
-      narration: "요청 하나가 검색어 q-17 배터리 충전 오류라고 하자. 문서 100만 개 가운데 정답은 doc-104인데, 전부 보지 않고도 찾을 수 있는지가 질문이다.",
-      mentions: ["요청 하나", "충전 오류", "문서 100만 개"],
+      narration: "검색어 q-17은 ‘배터리 충전 오류’다. 문서 100만 개 가운데 정답은 doc-104인데, 전부 보지 않고도 찾을 수 있는지가 질문이다.",
+      mentions: ["검색어", "충전 오류", "문서 100만 개"],
     },
     {
       label: "입출력",
@@ -33,7 +33,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · 가정한 설정",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색어", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
           {"id": "docs", "label": "문서 100만 개", "role": "정답 doc-104", "x": 158, "y": 2, "tone": "base"},
           {"id": "io", "label": "입력과 출력", "role": "k개를 돌려줌", "x": 2, "y": 76, "tone": "accent"},
         ],
@@ -52,7 +52,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · 임베딩 공간",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색어", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
           {"id": "docs", "label": "문서 100만 개", "role": "정답 doc-104", "x": 158, "y": 2, "tone": "base"},
           {"id": "io", "label": "입력과 출력", "role": "k개를 돌려줌", "x": 2, "y": 76, "tone": "base"},
           {"id": "sp", "label": "좌표 768개", "role": "같은 모델", "x": 158, "y": 76, "tone": "accent"},
@@ -72,7 +72,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · exact와 ANN",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색어", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
           {"id": "sp", "label": "좌표 768개", "role": "같은 모델", "x": 158, "y": 76, "tone": "base"},
           {"id": "ex", "label": "전수 비교", "role": "100만 번", "x": 2, "y": 150, "tone": "base"},
           {"id": "ivf", "label": "IVF 구역", "role": "10개만 열기", "x": 158, "y": 150, "tone": "accent"},
@@ -92,7 +92,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "5절 · IVF와 PQ",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색어", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
           {"id": "sp", "label": "좌표 768개", "role": "같은 모델", "x": 158, "y": 76, "tone": "base"},
           {"id": "ivf", "label": "IVF 구역", "role": "10개만 열기", "x": 158, "y": 150, "tone": "base"},
           {"id": "pq", "label": "PQ 코드", "role": "8바이트", "x": 2, "y": 224, "tone": "accent"},
@@ -112,7 +112,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "6절 · 정규화",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색어", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
           {"id": "sp", "label": "좌표 768개", "role": "같은 모델", "x": 158, "y": 76, "tone": "base"},
           {"id": "met", "label": "거리 기준", "role": "길이 1로", "x": 2, "y": 150, "tone": "accent"},
         ],
@@ -131,7 +131,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "7절 · 계산의 경계",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색어", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
           {"id": "sp", "label": "좌표 768개", "role": "같은 모델", "x": 158, "y": 76, "tone": "base"},
           {"id": "ivf", "label": "IVF 구역", "role": "10개만 열기", "x": 158, "y": 150, "tone": "base"},
           {"id": "src", "label": "FAISS 소스", "role": "v1.15.1", "x": 158, "y": 224, "tone": "accent"},
@@ -151,7 +151,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "8절 · 두 손실",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색어", "role": "충전 오류", "x": 2, "y": 2, "tone": "base"},
           {"id": "sp", "label": "좌표 768개", "role": "같은 모델", "x": 158, "y": 76, "tone": "base"},
           {"id": "ivf", "label": "IVF 구역", "role": "10개만 열기", "x": 158, "y": 150, "tone": "base"},
           {"id": "lost", "label": "놓친 정답", "role": "복구 못 함", "x": 158, "y": 224, "tone": "warn"},

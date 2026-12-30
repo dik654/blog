@@ -8,10 +8,10 @@ export default function RLHFArticle() {
     <div className="space-y-16">
       <LlmTrainingLocator
         current="rlhf"
-        question="같은 prompt의 두 response에 남긴 선호는 어떻게 reward와 policy update가 될까?"
-        fixture="Response A·B의 pairwise label이 reward model의 점수가 되고, 현재 policy가 새로 만든 response를 PPO가 갱신하는 경로를 따라간다."
+        question="한 질문에 답한 두 응답 중 하나를 고르면 보상과 정책이 어떻게 바뀔까?"
+        fixture="응답 A와 B를 비교한 결과로 보상 모델이 점수를 매기는 법을 배운다. 이어서 현재 정책이 새로 만든 응답으로 PPO가 정책을 갱신하는 과정을 살핀다."
         parentHref="/cs/ai/supervised-fine-tuning#evaluation"
-        parentLabel="Demonstration 학습 뒤의 행동 평가"
+        parentLabel="모범 응답을 학습한 뒤의 행동 평가"
       />
       <Overview />
       <RewardModel />

@@ -33,7 +33,7 @@ export default function LatentDiffusionGuidanceArticle() {
         <LearningHeader
           n="00"
           kicker="먼저 복원할 공간을 바꾼다"
-          title="잠재 디퓨전은 픽셀을 버리는 것이 아니라 손실이 있는 통로를 앞에 둔다"
+          title="잠재 확산에서는 픽셀을 압축할 때 일부 정보가 사라진다"
         />
         <ShortExplainer spec={COMPRESSION_HEAD_SHORT} />
         <p className="text-lg leading-8">
@@ -106,7 +106,7 @@ N_{\rm latent}&=\underbrace{H_zW_z=HW/f^2}_{\text{위치 수를 계산}}
         <LearningHeader
           n="01"
           kicker="부품마다 기록을 남긴다"
-          title="잠재 디퓨전 파이프라인은 갈아 끼울 수 있는 네 계약으로 읽는다"
+          title="잠재 확산의 네 구성 요소를 바꿀 때 어떤 입출력을 맞춰야 할까?"
         />
         <LatentPipelineViz />
         <LearningTerm
@@ -286,7 +286,7 @@ g_c&=\underbrace{w\,d_c}_{\text{조건 방향을 w배}}\\
         <LearningHeader
           n="03"
           kicker="좋아 보이는 한 장에서 출시 판정까지"
-          title="조건부 생성의 출시 판정은 품질·포괄·조건·비용을 따로 본다"
+          title="출시 전에는 품질과 분포의 포괄 범위, 조건 충족 여부와 비용을 따진다"
         />
         <ShortExplainer spec={EVALUATION_HEAD_SHORT} />
         <LearningTerm

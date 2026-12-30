@@ -6,7 +6,7 @@ export default function SchedulerContractViz() {
     <figure data-viz="scheduler-decision-contract" className="not-prose my-12 overflow-hidden rounded-xl border border-border/70 bg-card">
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">SCHEDULER CONTRACT</p>
-        <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">요청 상태와 자원 snapshot이 한 번 실행할 batch 계약이 된다</h3>
+        <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">요청의 진행 상태와 남은 자원으로 한 번에 실행할 묶음을 정한다</h3>
       </figcaption>
       <div className="grid gap-4 p-5 sm:p-7 lg:grid-cols-[1fr_3rem_1.05fr_3rem_1fr] lg:items-center">
         <article className="min-w-0 rounded-lg border bg-background p-5">

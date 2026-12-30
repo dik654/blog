@@ -59,7 +59,7 @@ export default function ReadPathLayersViz() {
   return (
     <SceneShell
       eyebrow="한 요청의 kernel 경로"
-      title="4MiB read는 page cache에서 끝나거나 장치 queue까지 내려간다"
+      title="4MiB 읽기 요청은 페이지 캐시에서 끝나거나 장치 큐까지 내려간다"
       description="칸 하나가 Linux의 한 층이고 요청은 위에서 아래로 내려간다. 파란 칸은 이번 요청이 지나간 층이며, 오른쪽에는 그 층을 보는 도구를 적었다."
       ariaLabel="4MiB read가 process, page cache, filesystem, blk-mq, driver를 지나는 경로와 관측 도구"
       scenes={SCENES}

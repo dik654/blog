@@ -9,7 +9,7 @@ import {
 export const networkingRequestPathData: CloudCertificationArticleData = {
   engineeringDepth: networkingRequestPathDepth,
   sections: [
-    { id: "overview", level: "S", title: "1. 서버는 멀쩡한데 왜 5초 뒤 timeout일까", bridge: "같은 증상을 만드는 관문은 여러 개라서, 제품명은 잠시 접어 두고 요청 하나가 처음 막히는 지점부터 찾는다.", paragraphs: [
+    { id: "overview", level: "S", title: "1. 서버는 정상인데 왜 5초 뒤에 시간이 초과될까?", bridge: "같은 증상을 만드는 관문은 여러 개라서, 제품명은 잠시 접어 두고 요청 하나가 처음 막히는 지점부터 찾는다.", paragraphs: [
       "(가정) `shop.example`의 서버 상태는 정상이고 443 규칙도 보이는데, 브라우저 요청은 5초 뒤 timeout이 났다. 게다가 어떤 client는 공개 주소를, 다른 client는 사설 주소를 받았고 backend 상태 검사까지 실패하고 있었다.",
       "‘네트워크 문제’라는 이름만 붙여서는 어느 설정을 고칠지 정할 수 없다. 그래서 이름이 주소로 바뀌는 순간부터 다음 길 선택, 통과 허용, 앞문의 대상 선택, 응답이 돌아오는 길까지 같은 요청을 한 관문씩 따라간다.",
     ] },
@@ -123,7 +123,7 @@ export const computeSelectionData: CloudCertificationArticleData = {
       "운영체제 제어와 긴 프로세스가 필요하면 EC2가 후보다. 컨테이너 이미지가 있고 클러스터 제어까지 필요하면 ECS나 EKS를, 단순 웹 컨테이너라면 더 관리된 실행 서비스를 비교하며, 짧은 이벤트 처리와 들쭉날쭉한 수요에는 Lambda가 후보가 된다.",
       "Lambda를 고를 때 살필 것은 실행 시간, 동시성, 시작 지연, 연결 재사용이다. EKS는 이식성과 제어를 주는 대신 클러스터와 애드온을 운영하는 부담이 생긴다.",
     ] },
-    { id: "comparison", level: "6", title: "9. Azure도 같은 축으로: VM부터 Functions까지", bridge: "두 공급자를 같은 축에 놓았지만, 표 위에서 고른 것이 끝은 아니다.", paragraphs: [
+    { id: "comparison", level: "6", title: "9. Azure의 VM과 Functions도 같은 기준으로 비교한다", bridge: "두 공급자를 같은 축에 놓았지만, 표 위에서 고른 것이 끝은 아니다.", paragraphs: [
       "운영체제 제어가 필요하면 Azure VM이, 웹 런타임과 배포 슬롯이 중요하면 App Service가 후보다. 컨테이너 단위 자동 확장과 이벤트 기반 실행을 원하면 Container Apps를, 함수 단위로 이벤트를 처리하려면 Azure Functions를 비교한다.",
       "AKS는 Kubernetes API와 생태계가 꼭 필요할 때 선택한다. 단일 서비스 몇 개를 올리면서 클러스터부터 고르면 운영 복잡도가 요구보다 커질 수 있다.",
     ] },
@@ -257,7 +257,7 @@ export const storageDatabaseSelectionData: CloudCertificationArticleData = {
 export const reliabilityObservabilityIacData: CloudCertificationArticleData = {
   engineeringDepth: reliabilityObservabilityIacDepth,
   sections: [
-    { id: "overview", level: "S", title: "1. 경보는 초록색이었는데 고객 주문은 47분 동안 멈췄다", bridge: "자원 지표는 멀쩡했는데 사용자는 실패했으니, 목표·관측·변경·복구가 어디서 끊겼는지부터 찾는다.", paragraphs: [
+    { id: "overview", level: "S", title: "1. 경보는 정상이었지만 고객 주문은 47분 동안 멈췄다", bridge: "자원 지표는 멀쩡했는데 사용자는 실패했으니, 목표·관측·변경·복구가 어디서 끊겼는지부터 찾는다.", paragraphs: [
       "(가정) CPU와 메모리 경보는 내내 정상 범위였는데, 결제를 마친 주문의 확정 요청은 47분 동안 실패했다. 백업은 매일 만들어졌지만 마지막 복구 연습이 없었고, 급히 손으로 고친 내용은 다음 배포에서 다시 덮였다.",
       "복제본이나 대시보드를 몇 개 두었는지는 이 사건의 완료 조건이 되지 못한다. 허용할 중단과 데이터 손실을 숫자로 먼저 정한 뒤, 사용자의 실패를 보는 신호에서 변경 이력과 복구 사본, 실제 전환까지를 같은 시간축에 이어 놓아야 한다.",
     ] },
@@ -273,7 +273,7 @@ export const reliabilityObservabilityIacData: CloudCertificationArticleData = {
       "지표는 오류율·지연·용량처럼 시간에 따라 모은 숫자라서 이상을 빨리 드러낸다. 로그에는 한 사건의 문맥이 남고, 분산 추적은 요청 하나가 여러 서비스를 거칠 때 어느 구간에서 느려졌는지를 이어 보여 준다.",
       "그렇다고 모든 로그를 영원히 쌓아 두면 비용과 개인정보 위험이 커진다. 조사와 규제에 필요한 기간, 검색할 필드, 민감 정보 제거와 보관 층을 정해 둔다.",
     ] },
-    { id: "need", level: "2", title: "5. 기억에 기댄 설정 대신, 같은 입력으로 다시 만들기", bridge: "볼 자료가 정해졌다. 그런데 복구할 때 환경을 다시 만드는 방법은 왜 코드여야 할까?", paragraphs: [
+    { id: "need", level: "2", title: "5. 같은 입력으로 설정을 다시 만드는 방법", bridge: "볼 자료가 정해졌다. 그런데 복구할 때 환경을 다시 만드는 방법은 왜 코드여야 할까?", paragraphs: [
       "운영 화면에서 손으로 바꾼 설정은 누가 무엇을 바꿨는지 놓치기 쉽다. 자원이 어떤 상태여야 하는지를 파일에 적고 검토하며 버전을 관리하면, 개발·시험·운영 환경의 차이가 줄고 지워진 뒤에도 다시 만들 수 있다.",
       "다만 코드로 만들었다는 것만으로 안전해지지는 않는다. 상태 파일의 비밀, 삭제 계획, 공급자 버전, 실제 환경의 수동 변경까지 관리해야 하므로 적용 전에 변경 계획을 검토하고 작은 환경에서 시험한다.",
     ] },
@@ -285,7 +285,7 @@ export const reliabilityObservabilityIacData: CloudCertificationArticleData = {
       "5분 오류율이 기준을 넘으면 담당자에게 경보가 간다. 담당자는 최근 배포와 의존 서비스 지표를 견주고 요청 추적으로 느린 구간을 찾으며, 되돌리거나 대체 위치로 전환한 뒤에는 사용자가 보는 오류율을 다시 확인한다.",
       "복구 시간이 60분을 넘었거나 15분보다 많은 주문을 잃었다면 원인을 기록하고 설계를 고친다. 경보 수를 줄이는 데서 그치지 않고 목표를 지키는 고리 전체를 손본다.",
     ] },
-    { id: "source", level: "5", title: "8. AWS Well-Architected: 여섯 관점의 균형", bridge: "장애 한 건의 운영 고리는 만들었다. AWS의 설계 검토는 왜 서비스 정답표가 아닐까?", paragraphs: [
+    { id: "source", level: "5", title: "8. AWS Well-Architected의 여섯 관점은 어떻게 균형을 맞출까?", bridge: "장애 한 건의 운영 고리는 만들었다. AWS의 설계 검토는 왜 서비스 정답표가 아닐까?", paragraphs: [
       "AWS Well-Architected Framework는 운영 우수성, 보안, 안정성, 성능 효율, 비용 최적화, 지속 가능성이라는 여섯 기둥으로 설계를 검토한다. 한 기둥을 높이려는 선택이 다른 기둥의 비용을 키우기도 한다.",
       "다른 지역에 복제본을 상시 두는 경우를 보면, 복구 시간은 줄일 수 있어도 비용과 데이터 이동, 운영 복잡도가 늘어난다. 그래서 요구된 RPO와 RTO가 그 비용을 정당화하는지를 따진다.",
     ] },

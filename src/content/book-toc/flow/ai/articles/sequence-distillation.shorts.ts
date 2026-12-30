@@ -29,7 +29,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "문장",
       title: "logit을 못 받으면 문장을 받아 학습한다",
-      subtitle: "1절 · 글자가 학습 데이터",
+      subtitle: "글자가 학습 데이터",
       diagram: scene(1),
       takeaway: "**teacher 문장**이 student의 target이 된다",
       narration: "지식 증류에서 갈라진 길이다. logit을 볼 수 없거나 tokenizer가 다르면 teacher 문장만 받아 온다.",
@@ -38,7 +38,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "분할",
       title: "student의 사전으로 다시 잘라 응답만 배운다",
-      subtitle: "2절 · 응답 칸만 mask 1",
+      subtitle: "01절 · 응답 칸만 mask 1",
       diagram: scene(2),
       takeaway: "**다시 자르기** 뒤 응답 위치만 더한다",
       narration: "같은 글자도 tokenizer마다 다르게 잘린다. 다시 자르기를 하고 응답 칸의 loss만 모은다.",
@@ -47,7 +47,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "이력",
       title: "어디서 어떻게 남은 문장인지 적어 둔다",
-      subtitle: "3절 · 통과율과 비율 차이",
+      subtitle: "02절 · 통과율과 비율 차이",
       diagram: scene(3),
       takeaway: "**생성 이력**이 없으면 되짚을 수 없다",
       narration: "prompt 출처, teacher, sampling, filter 결과를 생성 이력으로 남기고 slice 비율이 목표와 얼마나 다른지 본다.",
@@ -56,7 +56,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "검증",
       title: "내보내기 전에 따로 검증한다",
-      subtitle: "4절 · 겹침과 품질",
+      subtitle: "03절 · 겹침과 품질",
       diagram: scene(4),
       takeaway: "**release** 전에 student만의 품질을 잰다",
       narration: "합성 데이터는 겹침과 slice 비율, student만의 품질을 확인한 뒤 release한다.",

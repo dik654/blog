@@ -12,7 +12,7 @@ export default function LanguageModel() {
   return (
     <>
     <section id="language-model" className="mb-20 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">RNN language model: context를 state로 접어 다음 token을 예측한다</h2>
+      <h2 className="mb-6 text-2xl font-bold">RNN 언어 모델은 문맥을 상태에 담아 다음 토큰을 예측한다</h2>
       <RNNLanguageFlowViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p>
@@ -44,7 +44,7 @@ export default function LanguageModel() {
 
       <div id="paper-rnn-lm" className="not-prose mt-8 scroll-mt-24 border-l border-border/80 pl-4">
         <p className="text-xs font-bold text-primary">논문 해설 · Recurrent Neural Network Based Language Model</p>
-        <h3 className="mt-2 text-base font-bold">고정 n-gram 대신 recurrent state로 가변 길이 문맥을 조건화했다</h3>
+        <h3 className="mt-2 text-base font-bold">길이가 다른 문맥도 순환 상태에 담아 다음 토큰을 예측한다</h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Mikolov 등의 모델은 이전 word와 hidden state로 다음 word distribution을 만들었고, 당시 speech-recognition language-model
           평가에서 n-gram·feed-forward baseline과 견줬다.
@@ -84,7 +84,7 @@ p_t&=\underbrace{\operatorname{softmax}(z_t)}_{\text{score를 합 1의 probabili
 
     </section>
     <section id="loss" className="mb-20 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">정답 확률만 모아 평균 손실과 perplexity로</h2>
+      <h2 className="mb-6 text-2xl font-bold">정답 확률을 모아 평균 손실과 퍼플렉시티를 구한다</h2>
       <MaskedNllAverageViz />
 
       <ExplainedFormula
@@ -110,7 +110,7 @@ p_t&=\underbrace{\operatorname{softmax}(z_t)}_{\text{score를 합 1의 probabili
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Perplexity는 tokenization까지 같을 때 비교한다</h3>
+        <h3>퍼플렉시티를 비교하려면 토큰을 나누는 방식까지 같아야 한다</h3>
         <p>
           perplexity는 평균 negative log-likelihood의 exponential이다. 분포가 균등한
           단순한 경우라면 “똑같이 헷갈리는 후보 수”로 떠올려도 되지만, 일반
@@ -119,8 +119,8 @@ p_t&=\underbrace{\operatorname{softmax}(z_t)}_{\text{score를 합 1의 probabili
         <p>
           Token 하나가 담는 문자열 길이는 tokenizer마다 다르다. 그래서 vocabulary와
           tokenization이 다른 PPL을 숫자만으로 비교하면 공정하지 않다.
-          평균 negative log-likelihood가 무엇을 재는지는{" "}
-          <Link to="/cs/ai/cross-entropy#cross-entropy">cross-entropy 정본 글</Link>에서 probability·log부터 이어서 읽을 수 있다.
+          음의 로그 우도를 평균한 값이 무엇을 재는지는{" "}
+          <Link to="/cs/ai/cross-entropy#cross-entropy">교차 엔트로피 글</Link>에서 확률과 로그부터 살펴볼 수 있다.
         </p>
       </div>
 
@@ -149,9 +149,9 @@ p_t&=\underbrace{\operatorname{softmax}(z_t)}_{\text{score를 합 1의 probabili
           실수가 이후 state와 입력 분포를 바꾼다.
         </p>
         <p>
-          이 어긋남을 exposure bias라고 부른다. Teacher forcing으로 학습했다는 사실과
-          inference 품질은 따로 평가해야 하며, 이 train–inference 경계의 정본 설명은{" "}
-          <Link to="/cs/ai/supervised-fine-tuning#teacher-forcing">teacher forcing·exposure bias 글</Link>에 모았다.
+          이 어긋남을 노출 편향(exposure bias)이라고 한다. 정답을 앞선 입력으로 주며 학습하더라도
+          추론 품질은 따로 평가해야 한다. 그 이유는{" "}
+          <Link to="/cs/ai/supervised-fine-tuning#teacher-forcing">정답 입력과 노출 편향을 설명한 절</Link>에서 살펴볼 수 있다.
         </p>
       </div>
 

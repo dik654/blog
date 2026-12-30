@@ -13,7 +13,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 분산기 한 대를 점검하러 뺐더니 연결이 끊겼다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 부하 분산기 한 대를 점검하려고 뺐더니 연결이 끊겼다</h2>
         <ShortExplainer spec={SOFT_LB_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -50,7 +50,7 @@ export default function Opening() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 분산기가 3대에서 4대가 되면"
+          title="분산기가 3대에서 4대로 늘어날 때의 계산"
           question="해시 0~11인 연결 열두 개 가운데 몇 개가 다른 분산기로 갈까?"
           scope="라우터가 해시를 분산기 수로 나눈 나머지로 고른다고 가정한다(라우터마다 방식이 다르다)."
           steps={[

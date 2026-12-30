@@ -38,7 +38,7 @@ func computeBlockHashes(request *scheduling.InferenceRequest, tokens []uint32, b
 export default function TwoLevelScheduling() {
   return (
     <section id="two-level-scheduling" data-calculation-explained className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">선택기는 요청마다 한 번, 엔진은 출력 token마다 다시 고른다</h2>
+      <h2 className="mb-6 text-2xl font-bold">선택기는 요청마다 한 번, 엔진은 출력 토큰마다 다시 고른다</h2>
       <ShortExplainer spec={TWO_LEVEL} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">

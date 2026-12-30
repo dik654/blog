@@ -5,8 +5,8 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/attention-theory(1권 3부 9장 9.1절). 장 층(chapter:attention-transformer)의 "어텐션 이론" 칸(C1·R0)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(4개, 순서 그대로): 위 주석의 목록과 같다.
- * 무대 틀: 주인공 "숫자 묶음"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고, 이 글에서는 질의 하나와 키 둘의 점수 log 2와 0이다.
- * 첫 장면은 장 층의 해당 장면 상태(숫자 묶음 log 2·0, "어텐션 이론" 칸이 켜짐)와 같다.
+ * 무대 틀: 주인공 "질의와 키"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있고, 이 글에서는 질의 하나와 키 둘의 점수 log 2와 0이다.
+ * 첫 장면은 장 층의 해당 장면 상태(질의와 키 log 2·0, "어텐션 이론" 칸이 켜짐)와 같다.
  * 숫자는 모두 글에 있는 값이다: 점수 (log 2, 0), 비중 (2/3, 1/3), 값 (3, 0)·(0, 6), 섞은 값 (2, 2),
  * 성분 평균 0·분산 1·독립이라는 가정에서 내적의 분산 dₖ와 √dₖ 나눗셈, n×n 점수표.
  * 질문 하나: decoder가 마지막 상태 하나 대신 필요한 위치를 매번 다시 고를 수 있을까?
@@ -22,7 +22,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 숫자 묶음(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 질의와 키(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
 function scene(
   label: string,
   title: string,
@@ -33,7 +33,7 @@ function scene(
   narration: string,
   mentions: readonly string[],
 ) {
-  const nodes: ShortNode[] = [{ id: "req", label: "숫자 묶음", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
+  const nodes: ShortNode[] = [{ id: "req", label: "질의와 키", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
@@ -69,8 +69,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "점수 log 2·0",
       [["비중 2/3·1/3", "exp 비율 2:1"], ["섞은 값", "(2, 2)"]],
       "**점수→비중→가중합**이 어텐션 전체의 공통 경로다",
-      "숫자 묶음 하나가 키 둘과 견주어 점수 log 2와 0을 얻으면 softmax가 비중 2/3과 1/3을 만든다. 값 (3, 0)과 (0, 6)을 이 비중으로 섞으면 섞은 값은 (2, 2)가 된다. 비중이 작은 값도 1/3만큼은 남는다.",
-      ["숫자 묶음", "비중 2/3·1/3", "섞은 값"],
+      "질의와 키 둘을 각각 비교해 점수 log 2와 0을 얻으면 softmax가 비중 2/3과 1/3을 만든다. 값 (3, 0)과 (0, 6)을 이 비중으로 섞으면 섞은 값은 (2, 2)가 된다. 비중이 작은 값도 1/3만큼은 남는다.",
+      ["질의와 키", "비중 2/3·1/3", "섞은 값"],
     ),
     scene(
       "더하는 점수",
@@ -80,7 +80,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       [["공통 공간", "두 상태를 투영"], ["작은 신경망", "tanh와 v_a"]],
       "**작은 신경망**이 정렬 점수를 학습한다",
       "차원이 다른 decoder 상태와 encoder 상태를 W_q와 W_k로 같은 공간에 옮겨 더한다. 더한 값에 tanh를 씌우고 v_a가 점수 하나로 읽는다. 이 점수가 softmax를 거쳐 비중이 되고 encoder 상태를 그 비중으로 섞는다.",
-      ["숫자 묶음", "공통 공간", "작은 신경망"],
+      ["질의와 키", "공통 공간", "작은 신경망"],
     ),
     scene(
       "내적",
@@ -90,7 +90,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       [["내적 점수", "곱해서 더함"], ["√dₖ 나눗셈", "분산을 되돌림"]],
       "차원이 커지면 점수가 벌어지므로 **√dₖ로 나눈다**",
       "질의와 키의 마지막 차원이 같으면 곱해서 더한 내적 점수를 바로 쓴다. 성분의 평균이 0, 분산이 1이고 서로 독립이라는 가정에서 내적의 분산은 dₖ라서 차원이 커질수록 softmax가 뾰족해진다. √dₖ 나눗셈이 이 효과를 줄인다.",
-      ["숫자 묶음", "내적 점수", "√dₖ 나눗셈"],
+      ["질의와 키", "내적 점수", "√dₖ 나눗셈"],
     ),
     scene(
       "셀프 어텐션",
@@ -100,7 +100,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       [["Q·K·V", "X의 세 투영"], ["head 여럿", "각자 읽고 합침"], ["n×n 점수표", "칸이 제곱으로"]],
       "**n×n 점수표**가 병렬화의 대가이자 긴 문맥 비용이다",
       "질의와 키와 값이 모두 같은 입력 X의 서로 다른 선형 투영에서 나온다. head 여럿이 각자 읽은 결과를 이어 붙이면 토큰마다 새 표현이 된다. 모든 위치의 점수를 한꺼번에 계산하지만 점수표는 n×n으로 커진다.",
-      ["숫자 묶음", "Q·K·V", "head 여럿", "n×n 점수표"],
+      ["질의와 키", "Q·K·V", "head 여럿", "n×n 점수표"],
     ),
   ],
 };

@@ -21,7 +21,7 @@ export default function GanTrainingDynamicsArticle() {
       <section id="alternating" className="space-y-6">
         <Header
           n="00"
-          title="먼저 D만 update하고, 다음에는 D를 통과해 G만 update한다"
+          title="판별기 D를 먼저 갱신한 뒤 D를 거쳐 생성기 G만 갱신한다"
         />
         <ShortExplainer spec={ALTERNATING_HEAD_SHORT} />
         <AdversarialDynamicsViz />
@@ -40,7 +40,7 @@ export default function GanTrainingDynamicsArticle() {
       <section id="gradient-path" className="space-y-6">
         <Header
           n="01"
-          title="Detach는 tensor를 버리는 것이 아니라 이번 step의 parameter 경계를 정한다"
+          title="detach는 이번 단계에서 기울기를 어디까지 전달할지 정한다"
         />
         <ShortExplainer spec={GRADIENT_PATH_HEAD_SHORT} />
         <GradientPathViz />
@@ -108,7 +108,7 @@ export default function GanTrainingDynamicsArticle() {
       <section id="game-dynamics" className="space-y-6">
         <Header
           n="02"
-          title="움직이는 상대 때문에 loss 감소와 game convergence는 다른 주장이다"
+          title="상대가 계속 바뀔 때 손실이 줄었다고 두 모델이 균형에 도달했다고 볼 수 있을까?"
         />
         <ShortExplainer spec={GAME_DYNAMICS_HEAD_SHORT} />
         <Term
@@ -177,7 +177,7 @@ export default function GanTrainingDynamicsArticle() {
       <section id="mode-collapse" className="space-y-6">
         <Header
           n="03"
-          title="Mode collapse는 선명함이 아니라 target 영역을 덜 덮는 failure다"
+          title="모드 붕괴가 일어나면 결과가 선명해도 목표 분포 일부만 재현한다"
         />
         <ShortExplainer spec={MODE_COLLAPSE_HEAD_SHORT} />
         <Term

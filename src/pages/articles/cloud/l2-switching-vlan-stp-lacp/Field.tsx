@@ -22,7 +22,7 @@ export default function Field() {
   return (
     <>
       <section id="triage" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. 같은 VLAN인데 안 닿을 때 좁히는 순서</h2>
+        <h2 className="mb-6 text-2xl font-bold">11. 같은 VLAN 안에서 연결이 안 될 때 원인을 좁히는 순서</h2>
         <ShortExplainer spec={L2_TRIAGE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

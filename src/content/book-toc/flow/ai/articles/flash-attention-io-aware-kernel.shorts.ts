@@ -4,12 +4,12 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: ai/flash-attention-io-aware-kernel(2권 1부 4장 4.3절). 장 층(chapter:kernel-runtime)의 "어텐션 커널" 칸(C0·R1)을 확대한 그림이다.
- * 주인공은 "요청 하나"(문장 속 한 위치가 앞의 네 위치를 참고)이고 장 층과 같은 자리(C0·R0)에 있다.
+ * 주인공은 "질의 하나"(문장 속 한 위치가 앞의 네 위치를 참고)이고 장 층과 같은 자리(C0·R0)에 있다.
  * 숫자는 모두 글에 있는 가정 값이다.
  */
 const ZOOM = { path: ["2권 추론", "서버 한 대", "제출·커널"], origin: { x: 66, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string) => N("req", "요청 하나", role, C[0], R[0], "accent");
+const REQ = (role: string) => N("req", "질의 하나", role, C[0], R[0], "accent");
 const SCORES = (role: string, tone?: ShortNode["tone"]) => N("s", "점수 네 개", role, C[1], R[0], tone);
 const M = (role: string, tone?: ShortNode["tone"]) => N("m", "기준값", role, C[0], R[1], tone ?? "store");
 const VALUES = (role: string, tone?: ShortNode["tone"]) => N("v", "값 네 개", role, C[1], R[1], tone);
@@ -29,7 +29,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "질문",
-      title: "네 위치를 참고하는 요청 하나의 답은 7.376113이다",
+      title: "네 위치를 참고하는 질의 하나의 답은 7.376113이다",
       subtitle: "1절 · 같은 답, 적은 왕복",
       diagram: {
         nodes: [REQ("네 위치 참고"), SCORES("1, 3, 2, 5", "accent"), OUT("구할 답", "7.376113")],
@@ -39,8 +39,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s", "o"],
       },
       takeaway: "**점수 네 개**를 다 적어 두지 않고 **구할 답**에 닿는다",
-      narration: "문장 속 한 위치가 앞의 네 위치를 얼마나 참고할지 정하는 요청 하나를 따라간다. 이미 계산한 점수 네 개는 1, 3, 2, 5이고 구할 답은 7.376113이다. 점수 전체를 메모리에 적지 않고도 이 답이 나오는지가 이 글의 질문이다. 사례는 가정이다.",
-      mentions: ["요청 하나", "점수 네 개", "구할 답"],
+      narration: "문장 속 한 위치에서 나온 질의 하나가 앞의 네 위치를 얼마나 참고할지 계산한다. 이미 계산한 점수 네 개는 1, 3, 2, 5이고 구할 답은 7.376113이다. 점수 전체를 메모리에 적지 않고도 이 답이 나오는지가 이 글의 질문이다. 사례는 가정이다.",
+      mentions: ["질의 하나", "점수 네 개", "구할 답"],
     },
     {
       label: "입출력",

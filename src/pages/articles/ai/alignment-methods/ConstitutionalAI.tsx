@@ -5,7 +5,7 @@ export default function ConstitutionalAI() {
   return (
     <section id="constitutional-ai" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Constitutional AI는 feedback 기준을 자연어 원칙으로 드러낸다
+        Constitutional AI는 판단 기준을 글로 적은 원칙으로 제시한다
       </h2>
       <CaiTwoPhaseViz />
 
@@ -82,7 +82,7 @@ export default function ConstitutionalAI() {
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>RLAIF가 label 비용을 없애 주는 마법은 아니다</h3>
+        <h3>RLAIF에서도 평가 자료를 만드는 데 비용이 든다</h3>
         <p>
           Reinforcement Learning from AI Feedback(RLAIF)은 AI evaluator의 preference를 reward model이나 direct preference objective에 쓸 수 있게 한다. 그래도 constitution 작성, 원칙이 부딪힐 때의 순서, evaluator calibration, seed prompt, 최종 평가에는 여전히 사람이 판단해야 한다. <a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noreferrer">CAI 원 논문</a>도 self-critique·revision을 하는 supervised phase와 AI preference model을 쓰는 RL phase를 나눈다. 그러니 CAI를 loss 하나로 보거나 “human oversight가 없는 학습”으로 넓혀 읽으면 실제 pipeline을 놓친다.
         </p>
@@ -97,7 +97,7 @@ export default function ConstitutionalAI() {
       >
         <p className="text-xs font-bold text-primary">논문 해설 · Constitutional AI</p>
         <h3 className="mt-2 text-base font-bold text-foreground">
-          핵심 기여는 판단 기준의 provenance를 자연어 원칙으로 드러낸 것이다
+          판단 기준이 어디에서 왔는지 글로 적은 원칙에서 확인할 수 있다
         </h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Supervised phase에서는 model이 원칙에 따라 harmful response를 critique하고 revise하며, RL phase에서는 AI가 만든 preference signal을 쓴다. Constitution은 기준을 추적할 수 있게 해 주지만 원칙 충돌, evaluator bias, 마지막 human oversight까지 저절로 풀어 주지는 않는다.

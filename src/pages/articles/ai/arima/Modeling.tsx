@@ -8,7 +8,7 @@ export default function Modeling() {
   return (
     <section id="modeling" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        ACF와 AIC는 후보를 만들고 미래 구간과 residual이 결론을 낸다
+        ACF와 AIC로 후보를 고른 뒤 미래 구간의 예측 결과와 잔차를 확인한다
       </h2>
 
       <ShortExplainer spec={MODELING_HEAD_SHORT} />
@@ -43,7 +43,7 @@ export default function Modeling() {
       <AcfPacfViz />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>ACF와 PACF는 식별 규칙이 아니라 diagnostic이다</h3>
+        <h3>ACF와 PACF는 후보를 진단하는 데 쓴다</h3>
         <p>
           ACF(autocorrelation function)는 lag k까지 전파된 전체 correlation을, PACF(partial autocorrelation function)는
           그 사이 lag들의 선형 영향을 통제한 direct correlation을 본다. </p>

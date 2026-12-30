@@ -134,7 +134,7 @@ export default function LinuxNetworkInterfaceRouteNetfilterDnsArticle() {
         </section>
 
         <section id="veth-bridge" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. veth는 짝에게, bridge는 MAC 표에 적힌 포트로</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. veth는 짝으로 보내고 브리지는 MAC 주소표에서 포트를 고른다</h2>
           <VethBridgeViz />
           <div className={prose}>
             <p>
@@ -159,7 +159,7 @@ export default function LinuxNetworkInterfaceRouteNetfilterDnsArticle() {
         </section>
 
         <section id="routing" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. 규칙이 표를 고르고, 표에서는 가장 긴 prefix가 이긴다</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 규칙으로 라우팅 표를 고르고 가장 긴 접두사가 일치하는 경로를 찾는다</h2>
           <LongestPrefixViz />
           <div className={prose}>
             <p>
@@ -325,7 +325,7 @@ export default function LinuxNetworkInterfaceRouteNetfilterDnsArticle() {
         </section>
 
         <section id="kernel-source" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. Pod 패킷 하나를 원문으로 끝까지</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 소스 코드에서 Pod 패킷 하나가 지나는 경로를 따라간다</h2>
           <PacketTraceViz />
           <div className={prose}>
             <p>

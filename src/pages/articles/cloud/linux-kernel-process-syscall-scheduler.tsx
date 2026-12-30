@@ -46,7 +46,7 @@ export default function LinuxKernelProcessSyscallSchedulerArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 부탁하는 프로그램, 상태를 매기는 커널, CPU를 나누는 스케줄러</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 프로그램이 요청하면 커널은 상태를 기록하고 스케줄러는 CPU 시간을 배분한다</h2>
           <KernelFlowViz />
           <div className={prose}>
             <p>
@@ -62,7 +62,7 @@ export default function LinuxKernelProcessSyscallSchedulerArticle() {
         </section>
 
         <section id="syscall-case" data-teach-level="0" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. 번호 0을 rax에 싣고 문을 두드리는 read(3, buf, 4096)</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. read(3, buf, 4096)를 호출할 때 rax에 번호 0을 넣는 이유</h2>
           <SyscallRegisterViz />
           <div className={prose}>
             <p>
@@ -124,7 +124,7 @@ export default function LinuxKernelProcessSyscallSchedulerArticle() {
         </section>
 
         <section id="states" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. 상태는 R·S·D·Z 넷, load가 세는 것은 R과 D</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. R·S·D·Z 중 시스템 부하에 포함되는 상태는 R과 D다</h2>
           <TaskStateViz />
           <div className={prose}>
             <p>
@@ -149,7 +149,7 @@ export default function LinuxKernelProcessSyscallSchedulerArticle() {
         </section>
 
         <section id="weights" data-teach-level="3" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. nice 한 단계는 가중치 1.25배, nice 5는 nice 0의 24.7%</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. nice 한 단계의 가중치 비는 약 1.25배이고 nice 0과 겨룬 nice 5의 CPU 몫은 24.7%다</h2>
           <WeightShareViz />
           <div className={prose}>
             <p>
@@ -189,7 +189,7 @@ export default function LinuxKernelProcessSyscallSchedulerArticle() {
         </section>
 
         <section id="eevdf" data-teach-level="4" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. 덜 받은 작업 중 가장 이른 가상 마감, EEVDF의 선택</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. EEVDF는 덜 배정받은 작업 중 가상 마감이 가장 이른 작업을 고른다</h2>
           <EevdfPickViz />
           <div className={prose}>
             <p>
@@ -226,7 +226,7 @@ export default function LinuxKernelProcessSyscallSchedulerArticle() {
             </p>
           </div>
           <AlgorithmBlock
-            title="틱마다 vruntime을 올리고, 전환 때 자격 있는 최단 마감을 고르는 순서"
+            title="실행 시간을 반영한 뒤 자격이 되는 작업 중 가상 마감이 가장 이른 작업을 고른다"
             input={["A: w = 1024, v = 0, deadline = 0.75", "B: w = 335, v = 0, deadline = 2.29", "slice = 0.75 ms (sysctl_sched_base_slice)", "curr = A (처음 고른 작업)"]}
             steps={[
               { code: "delta = now - curr.exec_start", note: "틱이 울려 A가 0.75 ms를 썼다." },
@@ -250,7 +250,7 @@ export default function LinuxKernelProcessSyscallSchedulerArticle() {
         </section>
 
         <section id="kernel-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. 원문에서 보는 가상 시간, 자격 판정, 최단 마감</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 커널 코드에서 가상 시간과 실행 자격, 가장 이른 마감을 확인한다</h2>
           <ShortExplainer spec={LKP_SOURCE} />
           <div className={prose}>
             <p>

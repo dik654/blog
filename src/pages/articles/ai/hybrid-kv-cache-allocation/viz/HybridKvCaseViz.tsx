@@ -7,7 +7,7 @@ export default function HybridKvCaseViz() {
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">T=4,096 · W=1,024 · 8 layers</p>
         <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
-          같은 local attention도 block을 돌려줄 때만 14,336 layer-token이 된다
+          같은 국소 어텐션도 블록을 돌려줘야 전체 사용량이 14,336칸으로 줄어든다
         </h3>
       </figcaption>
       <div className="grid gap-4 p-5 sm:p-7 lg:grid-cols-[1fr_auto_1fr] lg:items-center">

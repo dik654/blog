@@ -17,7 +17,7 @@ export default function Applications({
   return (
     <section id="applications" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        ID-LoRA: identity guidance와 two-stage 생성은 무엇을 더할까
+        ID-LoRA는 인물의 특징을 유지하는 안내와 두 단계 생성으로 무엇을 더할까?
       </h2>
 
       <ShortExplainer spec={IDENTITY_HEAD_SHORT} />
@@ -89,7 +89,7 @@ export default function Applications({
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Identity guidance 비용을 two-stage로 나눠 감당한다</h3>
+        <h3>인물의 특징을 유지하는 데 드는 계산을 두 단계에 나눈다</h3>
         <p>
           identity guidance는 매 denoising step(잡음을 한 겹씩 걷어 내는 단계)마다 reference 없는 예측을 한 번 더 계산해야 해서 비용이 크다. 그래서
           ID-LoRA는 이 비용을 전체 생성 과정에 걸쳐 부담하지 않고, identity가 자리 잡는 초반 단계에만 집중시키는 two-stage serving(두 단계로 나눠 내보내는 방식)으로 나눈다.

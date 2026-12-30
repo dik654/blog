@@ -16,7 +16,7 @@ export default function SelfAttention({
   return (
     <section id="self-attention" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Self-attention: 같은 sequence 안에서 정보를 주고받기
+        셀프 어텐션은 같은 입력 안의 위치끼리 정보를 주고받는다
       </h2>
       <ShortExplainer spec={SELF_HEAD_SHORT} />
 
@@ -32,7 +32,7 @@ export default function SelfAttention({
       <SelfAttentionTensorViz />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Q, K, V는 같은 값이 아니라 같은 입력에서 나온다</h3>
+        <h3>같은 입력에서 Q, K, V를 각각 구한다</h3>
       </div>
 
       <ExplainedFormula
@@ -67,7 +67,7 @@ export default function SelfAttention({
           <code>W_V</code>를 사용한다.
         </p>
 
-        <h3>Multi-head는 여러 투영을 병렬로 학습한다</h3>
+        <h3>여러 헤드는 서로 다른 투영을 나란히 학습한다</h3>
       </div>
 
       <ExplainedFormula

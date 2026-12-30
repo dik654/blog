@@ -135,7 +135,7 @@ T_{prefill,total} &\approx \sum_{j=1}^{C}T_{model}(c_j)
       >
         <span id="hol-blocking" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">
-          10. priority가 앞서도 공간 검사는 남는다
+          10. 우선순위가 높아도 공간이 있는지 확인한다
         </h2>
         <ShortExplainer spec={VS_PRIORITY} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

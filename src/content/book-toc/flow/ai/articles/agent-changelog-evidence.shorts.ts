@@ -1,8 +1,8 @@
 // 장면 1 overview, 장면 2 black-box, 장면 3 small-case, 장면 4 inside-entry, 장면 5 why-entry, 장면 6 entry-terms, 장면 7 publication, 장면 8 entry-source, 장면 9 links, 장면 10 entry-limits
 /**
  * 글 머리 큰 그림: ai/agent-changelog-evidence(3권 8장의 곁가지 글). 빈 결과 덮어쓰기를 고친 항목 하나가 절을 지나며 Unreleased에서 버전 절로 간다.
- * 장 흐름의 "세션 너머" 칸(C1·R0)에서 갈라지는 글이라 zoom.origin이 그 칸 가운데(222, 25)다. 주인공 "요청 하나"는 장 그림과 같은 이름·모양·색으로 남는다.
- * 첫 장면 뒤로는 요청 하나와 구체물 "수정 항목"이 그대로 있고, 절마다 상자 둘이 그 구체물에 무슨 일이 생기는지 보인다. 숫자는 글에 있는 값(설명용 가정 포함)만 쓴다.
+ * 장 흐름의 "세션 너머" 칸(C1·R0)에서 갈라지는 글이라 zoom.origin이 그 칸 가운데(222, 25)다. 주인공 "수정 내역"은 장 그림에서 이어지는 분홍 원이다.
+ * 첫 장면 뒤로는 수정 내역과 해당 "수정 항목"이 그대로 있고, 절마다 상자 둘이 그 구체물에 무슨 일이 생기는지 보인다. 숫자는 글에 있는 값(설명용 가정 포함)만 쓴다.
  */
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
@@ -11,7 +11,7 @@ const ZOOM = { path: ["3권 에이전트", "세션 너머", "갈라짐"], origin
 
 type Pair = readonly [label: string, role: string];
 
-/** 요청 하나 → 구체물 → 이번 절의 두 상자. */
+/** 수정 내역 → 구체물 → 이번 절의 두 상자. */
 function scene(label: string, title: string, subtitle: string, thingRole: string, a: Pair, b: Pair, takeaway: string, narration: string, mentions: readonly string[]) {
   return {
     label,
@@ -19,7 +19,7 @@ function scene(label: string, title: string, subtitle: string, thingRole: string
     subtitle,
     diagram: {
       nodes: [
-        { id: "req", label: "요청 하나", role: "바뀐 것 알려 줘", x: C[0], y: R[0] },
+        { id: "req", label: "수정 내역", role: "바뀐 동작", x: C[0], y: R[0] },
         { id: "thing", label: "수정 항목", role: thingRole, x: C[0], y: R[1], tone: "base" as const },
         { id: "a", label: a[0], role: a[1], x: C[1], y: R[1], tone: "base" as const },
         { id: "b", label: b[0], role: b[1], x: C[1], y: R[2], tone: "accent" as const },
@@ -46,7 +46,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 사용자가 알 것",
       diagram: {
         nodes: [
-          { id: "req", label: "요청 하나", role: "테스트 고쳐 줘", x: C[0], y: R[0] },
+          { id: "req", label: "수정 내역", role: "덮어쓰기 수정", x: C[0], y: R[0] },
           { id: "main", label: "세션 너머", role: "메모와 색인", x: C[1], y: R[0], tone: "base" },
           { id: "thing", label: "수정 항목", role: "덮어쓰기 오류", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -56,8 +56,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["thing"],
       },
       takeaway: "**수정 항목**은 달라진 동작을 알려 준다",
-      narration: "요청 하나가 세션 너머로 왔다. 여기서 갈라져 빈 결과 덮어쓰기를 고친 수정 항목 하나를 따라간다.",
-      mentions: ["요청 하나", "세션 너머", "수정 항목"],
+      narration: "빈 결과로 기존 기록을 덮어쓰던 동작을 고쳤다. 세션 너머에 남길 수정 내역으로 이 수정 항목을 따라간다.",
+      mentions: ["수정 내역", "세션 너머", "수정 항목"],
     },
     scene("순서", "영향, 검사, 공개 상태를 잇는다", "2절 · 싣는 순서", "덮어쓰기 차단", ["영향 선택", "누가 알아야"], ["공개 확인", "날짜·버전"], "**영향 선택** 다음에 검사, 그리고 **공개 확인**", "수정 항목은 영향 선택에서 시작해 검사를 거치고, 공개 확인 뒤에 날짜와 버전을 붙인다.", ["수정 항목", "영향 선택", "공개 확인"]),
     scene("사례", "빈 결과가 기록 12개를 지웠다", "3절 · 4가지 검사", "12개 보존", ["빈 결과 0개", "보존"], ["불완전 5개", "보존"], "**빈 결과 0개**와 **불완전 5개**는 보존한다", "수정 항목의 사례에서 빈 결과 0개와 불완전 5개는 기존 12개를 보존하고, 검증한 전체 12개만 교체한다. 설명용 가정이다.", ["빈 결과 0개", "불완전 5개", "수정 항목"]),

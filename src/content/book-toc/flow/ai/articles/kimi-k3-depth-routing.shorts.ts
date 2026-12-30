@@ -17,7 +17,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "직전 통로",
         title: "Kimi K3 칸에서 갈라져 층을 건너는 축만 확대한다",
-        subtitle: "1절 · 19장의 곁가지",
+        subtitle: "00절 · 19장의 곁가지",
         add: [
           ["req", "토큰 하나", "층을 지남", 0, 0],
           ["kimi", "Kimi K3", "19장의 칸", 1, 0, "muted"],
@@ -31,7 +31,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "층 고르기",
         title: "현재 층의 query가 앞선 층을 골라 섞는다",
-        subtitle: "2절 · 0.5, 0.3, 0.2",
+        subtitle: "01절 · 0.5, 0.3, 0.2",
         add: [["pick", "층 고르기", "5·3·2 비율", 0, 1]],
         link: [["res", "pick"]],
         focus: ["pick"],
@@ -41,7 +41,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "block 묶기",
         title: "93층을 12층씩 묶으면 오래 두는 source가 9개다",
-        subtitle: "3절 · 8 block과 embedding",
+        subtitle: "02절 · 8 block과 embedding",
         add: [["block", "block 묶기", "source 9개", 0, 2]],
         link: [["pick", "block"]],
         focus: ["block"],
@@ -51,7 +51,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "비용 경계",
         title: "세밀하게 고를 자유와 저장 비용을 함께 적는다",
-        subtitle: "4절 · 93d 대 9d",
+        subtitle: "03절 · 93d 대 9d",
         add: [["cost", "비용 경계", "93d 대 9d", 1, 2, "warn"]],
         link: [["block", "cost"]],
         focus: ["cost"],

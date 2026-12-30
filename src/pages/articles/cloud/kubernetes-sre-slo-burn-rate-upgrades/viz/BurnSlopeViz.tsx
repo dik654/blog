@@ -23,7 +23,7 @@ export default function BurnSlopeViz() {
   return (
     <SceneShell
       eyebrow="budget이 줄어드는 기울기"
-      title="burn rate 는 한 달 budget 이 줄어드는 기울기"
+      title="소진율은 한 달 오류 예산이 줄어드는 속도다"
       description="가로는 30일, 세로는 남은 budget이다. Page는 사람을 곧바로 호출하는 경보, Ticket은 다음 근무일에 볼 일감이다. 빨간 선이 Page, 회색 선이 Ticket, 파란 선은 5분 창 값이다."
       note="각 선은 그 속도가 계속된다고 가정한 연장선이다."
       ariaLabel="burn rate별 남은 budget의 감소 속도"

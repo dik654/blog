@@ -32,10 +32,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   tag: "10장 갈라짐 · 실행",
   question: "hook이 막으면?",
   scenes: [
-    { label: "검문", title: "절차 꾸러미에서 갈라져 검문을 본다", subtitle: "1절 · tool 실행에 끼어든다", diagram: view(3, "ev"), takeaway: "**요청 하나**는 executor 전에 PreToolUse를 지난다", narration: "요청 하나가 git push를 하려 한다. 절차 꾸러미에서 갈라져 PreToolUse 검문을 본다.", mentions: ["요청 하나", "절차 꾸러미", "PreToolUse", "git push"] },
-    { label: "전달", title: "command는 JSON을 받아 차례로 돈다", subtitle: "2절 · matcher와 순차 실행", diagram: view(4, "proto"), takeaway: "**JSON 전달** 뒤 exit와 stdout으로 답한다", narration: "맞는 command에 JSON 전달을 하고 sh -lc로 하나씩 실행한다.", mentions: ["JSON 전달", "sh -lc"] },
-    { label: "합성", title: "뒤 값이 덮고 Deny에서 멈춘다", subtitle: "3절 · Ask 뒤 Deny", diagram: view(5, "merge"), takeaway: "**결과 합성**은 가장 엄격한 값 고르기가 아니다", narration: "첫 hook의 Ask 뒤에 Deny가 오면 결과 합성이 거기서 끝나고 executor는 불리지 않는다.", mentions: ["결과 합성", "Deny"] },
-    { label: "취소", title: "child를 끝내도 자손은 남을 수 있다", subtitle: "4절 · kill과 wait의 범위", diagram: view(6, "cancel"), takeaway: "**취소**가 외부 effect까지 지우지는 않는다", narration: "취소하면 child kill 뒤 wait하지만 background 자손과 외부 변경은 따로 확인한다.", mentions: ["취소", "child kill"] },
-    { label: "배포", title: "깨진 입력으로 먼저 시험한다", subtitle: "5절 · 호출 수와 정리", diagram: view(7, "gate"), takeaway: "**배포 검사**는 새는 실행이 없는지 센다", narration: "배포 검사는 같은 조건에서 base와 candidate의 executor 호출 수와 정리 상태를 견준다.", mentions: ["배포 검사", "base", "candidate"] },
+    { label: "검문", title: "절차 꾸러미에서 갈라져 검문을 본다", subtitle: "tool 실행에 끼어든다", diagram: view(3, "ev"), takeaway: "**요청 하나**는 executor 전에 PreToolUse를 지난다", narration: "요청 하나가 git push를 하려 한다. 절차 꾸러미에서 갈라져 PreToolUse 검문을 본다.", mentions: ["요청 하나", "절차 꾸러미", "PreToolUse", "git push"] },
+    { label: "전달", title: "command는 JSON을 받아 차례로 돈다", subtitle: "01절 · matcher와 순차 실행", diagram: view(4, "proto"), takeaway: "**JSON 전달** 뒤 exit와 stdout으로 답한다", narration: "맞는 command에 JSON 전달을 하고 sh -lc로 하나씩 실행한다.", mentions: ["JSON 전달", "sh -lc"] },
+    { label: "합성", title: "뒤 값이 덮고 Deny에서 멈춘다", subtitle: "02절 · Ask 뒤 Deny", diagram: view(5, "merge"), takeaway: "**결과 합성**은 가장 엄격한 값 고르기가 아니다", narration: "첫 hook의 Ask 뒤에 Deny가 오면 결과 합성이 거기서 끝나고 executor는 불리지 않는다.", mentions: ["결과 합성", "Deny"] },
+    { label: "취소", title: "child를 끝내도 자손은 남을 수 있다", subtitle: "03절 · kill과 wait의 범위", diagram: view(6, "cancel"), takeaway: "**취소**가 외부 effect까지 지우지는 않는다", narration: "취소하면 child kill 뒤 wait하지만 background 자손과 외부 변경은 따로 확인한다.", mentions: ["취소", "child kill"] },
+    { label: "배포", title: "깨진 입력으로 먼저 시험한다", subtitle: "04절 · 호출 수와 정리", diagram: view(7, "gate"), takeaway: "**배포 검사**는 새는 실행이 없는지 센다", narration: "배포 검사는 같은 조건에서 base와 candidate의 executor 호출 수와 정리 상태를 견준다.", mentions: ["배포 검사", "base", "candidate"] },
   ],
 };

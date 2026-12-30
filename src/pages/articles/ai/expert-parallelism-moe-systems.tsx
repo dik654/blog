@@ -49,17 +49,17 @@ export default function Article(){
       <p data-stage-bridge="overview" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">작업과 목적지가 정해졌으니, 입출력과 완료 조건부터 확인하자.</p>
     </section>
     <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">2 · 입력·expert 번호·가중치를 받아 결합 결과를 돌려준다</h2>
+      <h2 className="mb-6 text-2xl font-bold">2 · 입력과 전문가 번호, 가중치를 받아 결합한 결과를 돌려준다</h2>
       <ShortExplainer spec={EP_CONTRACT_HEAD} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">입력은 token마다의 hidden vector와 top-k expert 번호, 결합 가중치이고, 출력은 고른 expert들이 계산한 결과의 가중합이다. 장치 배치를 바꾸기 전과 후를 비교하려면 expert weight와 routing이 그대로여야 한다.</p>
-        <p className="leading-8">여기서는 hidden 폭 4096, FP16, top-2를 가정한다. Expert 내부 계산과 router 학습은 <Link to="/cs/ai/mixture-of-experts">MoE 구조</Link>와 <Link to="/cs/ai/moe-routing-and-load-balancing">routing·부하 균형 정본</Link>으로 넘기고, 이 글은 정해진 배정이 장치와 통신을 통과하는 경로만 맡는다.</p>
+        <p className="leading-8">여기서는 은닉 차원 4096, FP16, 상위 2개 선택을 가정한다. 전문가 내부의 계산과 라우터 학습은 <Link to="/cs/ai/mixture-of-experts">MoE 구조</Link>와 <Link to="/cs/ai/moe-routing-and-load-balancing">라우팅과 부하 분산</Link>에서 다룬다. 여기서는 배정이 끝난 토큰이 장치 사이를 어떻게 오가는지 살핀다.</p>
       </div>
 
       <p data-stage-bridge="black-box" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">결과의 계약을 정했으니 이제 token 하나의 바이트를 셀 차례다.</p>
     </section>
     <section id="case" data-teach-level="0" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">3 · token 37은 8192바이트를 두 곳에 보낸다</h2>
+      <h2 className="mb-6 text-2xl font-bold">3 · 토큰 37의 입력 8192바이트를 두 곳에 각각 보낸다</h2>
       <ExpertRouteCaseViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">4096개 값 × 2B = 8192B, 곧 8KiB다. Expert 13과 42가 서로 다른 GPU에 있으니 token 37의 입력은 8KiB씩 모두 16KiB가 움직이고, 결과 폭이 같다면 돌아오는 값도 합계 16KiB다.</p>
@@ -79,7 +79,7 @@ export default function Article(){
     </section>
     <section id="need" data-teach-level="2" className="scroll-mt-20">
       <span id="problem" className="scroll-mt-20" />
-      <h2 className="mb-6 text-2xl font-bold">5 · weight를 나눈 절약과 token 이동을 함께 계산한다</h2>
+      <h2 className="mb-6 text-2xl font-bold">5 · 가중치를 나눠 절약한 메모리와 토큰 이동량을 함께 계산한다</h2>
       <ShortExplainer spec={EP_NEED_HEAD} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">폭 4096, 중간 폭 11008인 expert의 행렬 3개를 FP16으로 저장하면 약 258MiB이고, 64개면 16.125GiB라 8개 GPU에 나누면 장당 2.016GiB쯤 된다. 다만 이 계산은 expert weight만 센 것이어서 attention과 runtime 공간은 따로다.</p>
@@ -90,7 +90,7 @@ export default function Article(){
     </section>
     <section id="names" data-teach-level="3" className="scroll-mt-20">
       <span id="sharding" className="scroll-mt-20" />
-      <h2 className="mb-6 text-2xl font-bold">6 · Expert parallelism은 expert의 배치 축을 나눈다</h2>
+      <h2 className="mb-6 text-2xl font-bold">6 · 전문가 병렬화는 전문가를 여러 장치에 나눠 배치한다</h2>
       <ShortExplainer spec={EP_NAMES_HEAD} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">expert를 장치에 나눠 놓는 방식이 expert parallelism이다. Expert 하나가 너무 크면 그 안의 행렬을 tensor parallel로 다시 나눌 수 있고, data parallel은 다른 입력을 처리하는 복제 실행의 축이다. 실제 배치는 이 축들을 섞으므로 EP와 DP 숫자를 무조건 곱해 GPU 수로 읽어서는 안 된다.</p>
@@ -150,7 +150,7 @@ export default function Article(){
       <span id="paper-switch" className="scroll-mt-20" />
       <span id="paper-deepspeed-moe" className="scroll-mt-20" />
       <span id="paper-deepseek-v3" className="scroll-mt-20" />
-      <h2 className="mb-6 text-2xl font-bold">9 · 전송 공유와 expert 복제는 서로 다른 비용을 바꾼다</h2>
+      <h2 className="mb-6 text-2xl font-bold">9 · 전송을 공유할 때와 전문가를 복제할 때 달라지는 비용</h2>
       <NodeVisitViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">8개 node에 top-8을 독립 균등 배정한다고 단순화하면 방문 node의 기대 개수는 8×(1−(7/8)⁸)≈5.251이다. 같은 node의 expert들이 입력 하나를 나눠 쓸 수 있다면 node 사이 입력 복사 수가 expert 수 8보다 적어질 수 있다. 선택을 node 4개 이내로 묶으면 이 상한도 줄지만, 품질이 같은지는 따로 검증해야 한다.</p>
@@ -185,11 +185,11 @@ export default function Article(){
       <p data-stage-bridge="comparison" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">제한·복제·겹침이 바꾸는 것은 서로 달랐다. 남은 일은 측정 조건을 고정하는 것이다.</p>
     </section>
     <section id="limits" data-teach-level="7" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">10 · 작은 decode에서는 고정 지연이 남는다</h2>
+      <h2 className="mb-6 text-2xl font-bold">10 · 디코딩할 토큰이 적어도 고정 지연은 남는다</h2>
       <ShortExplainer spec={EP_LIMITS_HEAD} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">2048개를 32개 token으로 줄이면 논리 dispatch는 512KiB가 된다. 전송량과 expert 계산은 줄어도 count 교환·launch·동기화의 고정 비용은 같은 비율로 줄지 않는다. batch가 절반이 됐다는 이유만으로 메모리 병목이 됐다고 판정하지 말고 실제 분해 시간을 확인해야 한다.</p>
-        <p className="leading-8">측정 기록에는 모델·routing 분포·dtype·padding과 GPU·node·NIC, 단방향 유효 대역폭, 라이브러리 commit, 평균·p99 완료시간을 남긴다. 평균 균형이 좋아도 순간 hot expert가 꼬리를 늦출 수 있다. 이어서 <Link to="/cs/gpu/gpu-collective-network">collective 통신 정본</Link>과 <Link to="/cs/ai/serving-benchmark-methodology">서빙 측정 정본</Link>을 읽으면 된다.</p>
+        <p className="leading-8">측정 기록에는 모델·routing 분포·dtype·padding과 GPU·node·NIC, 단방향 유효 대역폭, 라이브러리 commit, 평균·p99 완료시간을 남긴다. 평균 균형이 좋아도 순간 hot expert가 꼬리를 늦출 수 있다. 이어서 <Link to="/cs/gpu/gpu-collective-network">집단 통신을 설명한 글</Link>과 <Link to="/cs/ai/serving-benchmark-methodology">추론 서비스의 성능 측정 방법</Link>을 살펴볼 수 있다.</p>
         <p className="leading-8">거꾸로 EP가 이득을 내는 조건도 batch에서 나온다. 동시 요청이 늘면 한 layer가 읽는 expert가 합집합으로 늘고 expert마다 들어오는 token도 늘어 expert 행렬곱(GEMM)이 찬다. batch가 작으면 expert마다 token이 몇 개뿐이라 교환의 고정 비용만 남는다.</p>
         <p className="leading-8">공개 수치가 그 운영점을 보여 준다. vLLM 블로그의 wide-EP는 H200 한 장당 출력 약 2,200 tok/s였는데 차트 조건이 EP rank당 동시 요청 256개였으니, 요청 하나로 나누면 약 8.6 tok/s다(계산).</p>
         <p className="leading-8">GPU당 처리량 헤드라인은 이처럼 요청당 한 자릿수 속도에서 나오곤 한다. 요청당 속도에 서비스 목표(SLO)를 건 서빙이라면 그 운영점이 SLO 안에 있는지부터 확인하자. batch와 expert 합집합의 계산은 <Link to="/cs/ai/model-vram-budgeting#moe-vram-serving-tradeoff">MoE decode read 장부</Link>에 있다.</p>

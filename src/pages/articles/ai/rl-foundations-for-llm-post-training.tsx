@@ -21,14 +21,14 @@ export default function RlFoundationsForLlmPostTrainingArticle() {
     <div id="overview" className="space-y-16">
       <LlmTrainingLocator
         current="rl"
-        question="마지막 reward +1은 앞의 token 선택들에 얼마씩 돌아갈까?"
-        fixture="Reward가 [0, 0, 0, 0, 1]인 5-step trajectory와 γ=0.9를 고정하고, return Gₜ를 끝에서부터 계산해 본다."
+        question="마지막에 받은 보상 +1은 앞선 토큰 선택에 얼마씩 돌아갈까?"
+        fixture="보상이 [0, 0, 0, 0, 1]인 5단계에서 할인율을 γ=0.9로 두고 누적 보상 Gₜ를 끝에서부터 계산한다."
         parentHref="/cs/ai/rlhf#ppo"
-        parentLabel="PPO가 policy를 갱신하는 자리"
+        parentLabel="PPO가 정책을 갱신하는 단계"
       />
       <section id="problem" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Policy Gradient는 Return의 Credit을 Action 확률 변화로 바꾼다
+          정책 기울기는 누적 보상에 따라 행동을 선택할 확률을 어떻게 바꿀까?
         </h2>
         <RlFoundationsForLlmPostTrainingViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -50,7 +50,7 @@ export default function RlFoundationsForLlmPostTrainingArticle() {
 
       <section id="return" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Return은 지금부터 받을 reward를 할인해 더한 값이다
+          누적 보상은 지금부터 받을 보상을 할인해 더한 값이다
         </h2>
         <ShortExplainer spec={RLF_RETURN} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -77,7 +77,7 @@ export default function RlFoundationsForLlmPostTrainingArticle() {
 
       <section id="on-vs-off-policy" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          On-policy는 지금 policy의 데이터만 쓰고, off-policy는 남의 데이터도 쓴다
+          현재 정책으로 얻은 표본만 쓸 때와 다른 정책의 표본까지 쓸 때는 무엇이 다를까?
         </h2>
         <OnOffPolicyDataViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -108,7 +108,7 @@ export default function RlFoundationsForLlmPostTrainingArticle() {
 
       <section id="policy-gradient" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Policy gradient theorem이 return을 log-prob 기울기로 옮긴다
+          정책 기울기 정리는 누적 보상과 행동의 로그 확률 기울기를 연결한다
         </h2>
         <ShortExplainer spec={RLF_PG} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -162,7 +162,7 @@ export default function RlFoundationsForLlmPostTrainingArticle() {
 
       <section id="credit-assignment" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Credit assignment는 return 하나를 여러 action에 나누는 문제다
+          여러 행동이 함께 만든 누적 보상에서 각 행동의 기여도를 어떻게 가릴까?
         </h2>
         <ShortExplainer spec={RLF_CREDIT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

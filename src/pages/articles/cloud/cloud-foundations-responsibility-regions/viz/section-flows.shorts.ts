@@ -156,7 +156,7 @@ const P_CAP = N("cap", "수와 상한", "확장·비용", C[0], R[3]);
 export const CF_MECHANISM: ShortExplainerSpec = {
   id: "cf-table",
   tag: "7절 책임표",
-  question: "빈칸을 어떻게 없애나?",
+  question: "모자란 용량은 어떻게 채울까?",
   scenes: [
     {
       label: "층",

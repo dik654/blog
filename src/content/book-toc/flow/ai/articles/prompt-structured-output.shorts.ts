@@ -1,13 +1,13 @@
 // 장면 1 overview, 장면 2 structured-output, 장면 3 output-paths, 장면 4 json-mode-boundary, 장면 5 output-measurement, 장면 6 output-release
 /**
- * 글 머리 큰 그림: ai/prompt-structured-output(3권 2장의 더 읽기 글. 장 흐름(chapter-tool-contract)의 "도구 계약" 칸에서 갈라진다. 요청 하나의 답 문자열이 검증을 지나 record나 분명한 끝 상태가 된다.)
+ * 글 머리 큰 그림: ai/prompt-structured-output(3권 2장의 더 읽기 글. 장 흐름(chapter-tool-contract)의 "도구 계약" 칸에서 갈라진다. 모델이 낸 답 문자열이 검증을 지나 record나 분명한 끝 상태가 된다.)
  */
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 const ZOOM = { path: ["3권 에이전트", "도구 계약", "갈라짐"], origin: { x: 222, y: 25 } } as const;
 const NODES: Record<string, ShortNode> = {
-  req: { id: "req", label: "요청 하나", role: "JSON으로 답해", x: C[0], y: R[0] },
+  req: { id: "req", label: "답 문자열", role: "JSON 형식", x: C[0], y: R[0] },
   main: { id: "main", label: "도구 계약", role: "2장의 본 흐름", x: C[1], y: R[0] },
   br: { id: "br", label: "출력 검증", role: "문자열→record", x: C[1], y: R[1] },
   c: { id: "c", label: "record 계약", role: "필드와 타입", x: C[0], y: R[1] },
@@ -45,8 +45,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 검증 경계",
       diagram: draw(["req", "main", "br"], ["req", "main", "br"]),
       takeaway: "**출력 검증**은 문자열을 record로 바꾸는 길이다",
-      narration: "요청 하나가 도구 계약에서 갈라져 출력 검증을 본다. 답 문자열은 문법, 구조, 업무 규칙, 보정의 문을 지난다.",
-      mentions: ["요청 하나", "도구 계약", "출력 검증"],
+      narration: "도구 계약에 맞춰 모델의 답 문자열을 검사한다. 출력 검증은 문법, 구조, 업무 규칙, 보정의 문을 지난다.",
+      mentions: ["답 문자열", "도구 계약", "출력 검증"],
     },
     {
       label: "계약",

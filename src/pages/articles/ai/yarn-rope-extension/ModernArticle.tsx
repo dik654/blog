@@ -22,7 +22,7 @@ function DeploymentAndPapers() {
       <section id="implementation" className="mb-16 scroll-mt-20 space-y-6">
         <header>
           <p className="text-sm font-semibold text-primary">구현과 채택 조건</p>
-          <h2 className="mt-2 text-2xl font-bold">Model config·library version·평가 길이를 함께 고정한다</h2>
+          <h2 className="mt-2 text-2xl font-bold">모델 설정과 라이브러리 버전, 평가할 문맥 길이를 함께 고정한다</h2>
         </header>
         <ShortExplainer spec={IMPLEMENTATION_HEAD_SHORT} />
         <p>
@@ -54,7 +54,7 @@ function DeploymentAndPapers() {
       </section>
 
       <section id="paper-reading-notes" className="mb-16 scroll-mt-20 space-y-5">
-        <header><p className="text-sm font-semibold text-primary">근거 지도</p><h2 className="mt-2 text-2xl font-bold">RoPE → PI → YaRN에서 바뀐 질문을 구분한다</h2></header>
+        <header><p className="text-sm font-semibold text-primary">근거 지도</p><h2 className="mt-2 text-2xl font-bold">RoPE에서 PI와 YaRN으로 넘어가며 어떤 문제가 달라졌을까?</h2></header>
         <ShortExplainer spec={PAPERS_HEAD_SHORT} />
 
         <div id="paper-roformer">
@@ -106,10 +106,10 @@ export default function ModernYarnRopeArticle() {
     <article>
       <LlmArchitectureLocator
         current="yarn"
-        question="학습 때 보지 못한 위치를 기존 RoPE checkpoint가 어떻게 해석하게 만들까?"
-        fixture="원리는 4K checkpoint를 32K로 늘리는 factor 8 예시로 계산하고, 배포 설정은 32K checkpoint를 128K로 늘리는 factor 4 사례로 확인한다."
+        question="기존 RoPE 모델이 학습 때 보지 못한 위치를 어떻게 처리할 수 있을까?"
+        fixture="문맥을 4K에서 32K로 8배 늘리는 예로 원리를 계산한다. 배포 설정은 32K에서 128K로 4배 늘리는 별도 사례로 확인한다."
         parentHref="/cs/ai/transformer-architecture#position-information"
-        parentLabel="Transformer 입력에 위치 정보를 넣는 자리"
+        parentLabel="트랜스포머가 입력에 위치 정보를 넣는 곳"
       />
       <Overview />
       <ContentBoundary article="yarn-rope-extension" />

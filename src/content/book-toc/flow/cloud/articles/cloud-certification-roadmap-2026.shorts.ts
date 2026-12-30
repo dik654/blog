@@ -4,7 +4,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: cloud/cloud-certification-roadmap-2026(Cloud 1권 1부 1장 1.1). 장 그림의 "학습 순서" 칸(C1·R0)을 확대한다.
- * 계약: .ops-logs/flow_cloud_ch1_contract.md. 주인공 "요청 하나"(req, C0·R0)의 첫 role은 "사설 저장소 403"이다.
+ * 계약: .ops-logs/flow_cloud_ch1_contract.md. 주인공 "학습 과제"(req, C0·R0)의 첫 role은 "사설 저장소 403"이다.
  * 숫자는 모두 글에 있는 값이다.
  */
 const ZOOM = { path: ["Cloud", "책임과 경로", "학습 순서"], origin: { x: 222, y: 25 } } as const;
@@ -31,7 +31,7 @@ function scene(
   mentions: readonly string[],
   textOnly?: readonly string[],
 ): ShortScene {
-  const nodes: ShortNode[] = [{ id: "req", label: "요청 하나", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
+  const nodes: ShortNode[] = [{ id: "req", label: "학습 과제", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   for (const [slot, [id, name, role, tone]] of boxes) nodes.push({ id, label: name, role, x: AT[slot][0], y: AT[slot][1], tone: tone ?? "base" });
   const edges = links.map(([from, to]) => ({ from, to }));
   const last = edges[edges.length - 1];
@@ -54,14 +54,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     scene(
       "멈춤",
-      "403 질문에서 서비스 이름은 떠올라도 순서가 없다",
+      "403 오류를 보면 무엇부터 확인할까?",
       "1절 · 멈춘 질문",
       "사설 저장소 403",
       [["a", ["name", "서비스 이름", "기억남"]], ["b", ["order", "확인 순서", "설명 못함", "warn"]]],
       [["req", "name"], ["name", "order"]],
       "빠진 것은 요청을 따라가는 **확인 순서**다",
-      "(가정) 사설 저장소를 읽는 요청 하나가 403으로 실패하면 어디부터 볼까? 서비스 이름은 기억나는데 확인 순서를 설명하지 못했다.",
-      ["요청 하나", "403", "서비스 이름", "확인 순서"],
+      "첫 학습 과제는 사설 저장소를 읽는 요청이 403으로 실패한 경우다(가정). 서비스 이름은 기억나도 확인 순서를 설명하기는 어렵다.",
+      ["학습 과제", "403", "서비스 이름", "확인 순서"],
     ),
     scene(
       "역할",

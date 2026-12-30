@@ -213,13 +213,13 @@ export default function ContrastiveLearningFoundationArticle() {
       </section>
 
       <section id="return-map" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-5 text-2xl font-bold">부모 지도에 되돌려 놓기</h2>
+        <h2 className="mb-5 text-2xl font-bold">사진의 관계와 변환 조건, 표현을 어떻게 기록할까?</h2>
         <ShortExplainer spec={RETURN_SHORT} />
         <div className="not-prose grid gap-px bg-border p-px sm:grid-cols-3">
           {[
             ["관계", "positive · negative · unknown", "업무상 의미와 근거"],
             ["불변성", "target · transformation revision", "반례로 보존 여부 확인"],
-            ["표현", "x → h → z̃ → z", "h와 loss 공간의 handoff"],
+            ["표현", "x → h → z̃ → z", "인코더 출력 h와 손실 계산에 쓰는 z 구분"],
           ].map(([label, path, result]) => (
             <div key={label} className="min-w-0 bg-background px-4 py-4">
               <span className="text-[10px] font-bold text-primary">{label}</span>

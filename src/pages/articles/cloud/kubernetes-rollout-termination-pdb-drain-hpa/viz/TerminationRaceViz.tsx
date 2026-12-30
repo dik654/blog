@@ -51,8 +51,8 @@ export default function TerminationRaceViz() {
   return (
     <VizFrame
       eyebrow="Pod 종료의 두 시계"
-      title="SIGTERM과 endpoint 제거는 같은 순간 출발하므로, preStop이 전파 시간을 벌어야 5xx가 없다"
-      description="위 막대는 30초 예산이고 아래 두 줄은 노드의 kubelet과 컨트롤 플레인이 같은 시각에 하는 일이다. 맨 아래는 그 순간 들어오는 연결의 운명."
+      title="preStop으로 SIGTERM을 늦추면 왜 5xx가 줄어들까?"
+      description="위 막대는 30초 예산이고 아래 두 줄은 노드의 kubelet과 컨트롤 플레인이 같은 시각에 하는 일이다. 맨 아래는 그 순간 들어온 연결이 어떻게 처리되는지 보여 준다."
       note="30초 예산과 최소 2초는 v1.37.1 기본값이다. preStop 5초와 규칙 전파 3초는 설명용 가정이며 실측이 아니다."
     >
       <div

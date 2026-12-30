@@ -31,7 +31,8 @@ return <div className="space-y-16">
 <h2 className="mb-6 text-2xl font-bold">3. 10%를 돌려보내는 1 V 입력</h2>
 <ShortExplainer spec={FBK_CASE} />
 <div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
-      <p className="leading-7">모든 수치는 교육용 <strong>가정</strong>이다. 장치는 들어온 차이를 100배 키우고, 돌아오는 몫은 출력의 10%다. 1 V 입력에 출력이 9.0909 V라면 되돌아오는 값은 0.90909 V, 남은 차이는 0.090909 V이며, 이 차이를 100배 하면 다시 9.0909 V가 된다.</p>
+      <p className="leading-7">모든 수치는 교육용 <strong>가정</strong>이다. 장치는 들어온 차이를 100배 키우고, 돌아오는 몫은 출력의 10%다. 입력이 1 V일 때 출력이 100/11 V라고 가정해 보자. 출력의 10%인 10/11 V가 돌아오므로 입력과의 차이는 1/11 V다. 이 차이를 100배 하면 처음 가정한 100/11 V가 나온다.</p>
+      <p className="leading-7">소수로 나타내면 출력은 약 9.0909 V, 돌아온 전압은 약 0.90909 V, 남은 차이는 약 0.090909 V다. 반올림한 값을 다시 빼면 끝자리가 달라지므로 검산할 때는 분수를 쓴다.</p>
       <p className="leading-7">정확히 10 V라고 두면 어떻게 될까? 돌아온 값이 1 V라서 차이가 0 V가 되는데, 이 장치는 차이가 0이면 출력도 0으로 계산하므로 10 V라는 가정과 맞지 않는다. 유한한 100배 장치에는 출력을 유지할 작은 차이가 남아야 하는 셈이다.</p>
       <p className="leading-7">같은 장치에서 돌아오는 몫만 50%로 바꾸면 출력은 약 1.96 V로 낮아진다. 되돌리는 양을 늘릴수록 무조건 더 큰 출력을 얻는다는 추측을 뒤에서 같은 식으로 확인해 보자.</p>
     </div>
@@ -39,8 +40,13 @@ return <div className="space-y-16">
 
 <section id="picture" data-teach-level="1" className="scroll-mt-20">
 <h2 className="mb-6 text-2xl font-bold">4. 비교하는 곳과 되돌리는 길</h2>
-<NumericPath title="안정된 값의 검산 (가정)" steps={[{"label": "비교", "value": "1−0.90909 V", "detail": "약 0.090909 V가 남는다."}, {"label": "키우기", "value": "0.090909×100", "detail": "약 9.0909 V를 낸다."}, {"label": "되돌리기", "value": "9.0909×0.1", "detail": "약 0.90909 V가 비교로 돌아온다."}]} /><div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
-      <p className="leading-7">세 칸의 숫자를 이어 보면 처음 비교에서 뺀 값과 마지막에 되돌려 얻은 값이 같다. 이 두 값이 일치해야 처음 정한 출력이 회로의 조건을 만족한다. 반올림한 소수에는 작은 차이가 남으므로 유도는 분수로 하고 반올림은 마지막에 한다.</p>
+<NumericPath title="안정된 값의 검산 (가정)" steps={[
+  { label: "비교", value: "1 V − 10/11 V", detail: "1/11 V, 약 0.090909 V가 남는다." },
+  { label: "키우기", value: "1/11 V × 100", detail: "출력은 100/11 V, 약 9.0909 V다." },
+  { label: "되돌리기", value: "100/11 V × 0.1", detail: "10/11 V, 약 0.90909 V가 돌아온다." },
+]} />
+<div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
+      <p className="leading-7">세 칸의 숫자를 이어 보면 처음 비교에서 뺀 값과 마지막에 되돌려 얻은 값이 같다. 이 두 값이 일치해야 처음 정한 출력이 회로의 조건을 만족한다. 소수로 표시할 때만 마지막에 반올림한다.</p>
       <p className="leading-7">출력을 결정하는 것은 키우는 장치의 100 하나가 아니어서, 돌아오는 비율과 비교의 빼기 부호까지 함께 정해야 한다. 각 역할을 빠뜨리면 계산이 어떻게 달라질까?</p>
     </div>
 </section>

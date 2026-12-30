@@ -34,7 +34,7 @@ function scene(label: string, title: string, subtitle: string, hero: string, fir
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-rank-art",
   tag: "4.1 더 읽기",
-  question: "목록을 어떻게 채점?",
+  question: "검색 결과의 순서를 어떻게 채점할까?",
   scenes: [
     scene("갈라짐", "검색 목록은 한 덩어리로 채점한다", "1절 · 평가 계약에서", "A·B·C", ["평가 계약", "행동과 단위"], ["목록 하나", "k=3"], "**목록 하나**가 평가 단위다", "검색 한 번은 평가 계약에서 갈라져, 관련도 3·0·2가 붙은 목록 하나로 채점한다.", ["평가 계약", "목록 하나"]),
     scene("판정", "미판정 D를 0점이라 하지 않는다", "2절 · 판정 집합", "D·A·C", ["미판정 D", "관련도 모름"], ["추가 판정", "D = 3"], "**추가 판정**으로 판정 집합부터 확정한다", "검색 한 번에 새로 올라온 미판정 D는 추가 판정 뒤에 채점한다.", ["미판정 D", "추가 판정"]),

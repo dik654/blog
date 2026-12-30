@@ -7,7 +7,7 @@ const ZOOM = { path: ["줄이고 짜기", "학습 엔진", "자동 미분"], ori
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-dz-autodiff",
   tag: "자동 미분",
-  question: "gradient 12는 어디서?",
+  question: "자동 미분으로 기울기를 구하려면 어떤 계산을 기록해야 할까?",
   scenes: [
     {
       label: "이력",
@@ -69,15 +69,15 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "2차",
-      title: "backward도 기록하면 한 번 더 미분된다",
+      title: "기울기를 구한 과정까지 기록하면 한 번 더 미분할 수 있다",
       subtitle: "4절 · 예제는 y=x³, x=2",
       diagram: {
         nodes: [
-          { id: "w", label: "가중치 하나", role: "x = 3", x: C[0], y: R[0], tone: "base" },
-          { id: "hist", label: "계산 이력", role: "x² 두 갈래", x: C[1], y: R[0], tone: "base" },
-          { id: "y", label: "출력 y", role: "18", x: C[1], y: R[1], tone: "base" },
-          { id: "grad", label: "x의 기울기", role: "6+6 = 12", x: C[0], y: R[1], tone: "base" },
-          { id: "again", label: "다시 미분", role: "x³의 g₂ = 12", x: C[0], y: R[2], tone: "accent" },
+          { id: "w", label: "가중치 하나", role: "x = 2", x: C[0], y: R[0], tone: "base" },
+          { id: "hist", label: "계산 이력", role: "y = x³", x: C[1], y: R[0], tone: "base" },
+          { id: "y", label: "출력 y", role: "2³ = 8", x: C[1], y: R[1], tone: "base" },
+          { id: "grad", label: "x의 기울기", role: "3x² = 12", x: C[0], y: R[1], tone: "base" },
+          { id: "again", label: "다시 미분", role: "6x = 12", x: C[0], y: R[2], tone: "accent" },
         ],
         edges: [{ from: "w", to: "hist" }, { from: "hist", to: "y" }, { from: "y", to: "grad" }, { from: "grad", to: "again" }],
         pulses: [{ from: "grad", to: "again", kind: "request" }],
@@ -85,7 +85,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**다시 미분**하려면 첫 기울기에도 creator가 필요하다",
-      narration: "이 절은 y=x³, x=2로 바꿔 본다. create_graph를 켜면 기울기 3x²=12를 만든 곱셈까지 기록되어, 다시 미분해 6x=12를 얻는다.",
+      narration: "이번에는 x=2를 세제곱해 y=8을 얻는다. create_graph를 켜면 첫 기울기 3x²=12를 구한 연산도 기록한다. 이 식을 다시 미분하면 6x=12다. 값은 우연히 같지만 두 식은 다르다.",
       mentions: ["다시 미분"],
     },
     {
@@ -107,7 +107,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "연산에서 출력으로는 **Weak 출력**만 둔다",
-      narration: "출력 변수와 연산이 서로를 강하게 붙잡으면 메모리에 남는다. Weak 출력으로 두면 사용자가 y를 버릴 때 계산 그래프도 함께 해제된다.",
+      narration: "두 제곱을 더해 y=18을 얻은 예로 돌아가자. 출력 변수와 연산이 서로를 강하게 참조하면 메모리에 남는다. 연산이 출력을 약하게 참조하면 사용자가 y를 버릴 때 계산 그래프도 함께 해제될 수 있다.",
       mentions: ["Weak 출력"],
     },
   ],

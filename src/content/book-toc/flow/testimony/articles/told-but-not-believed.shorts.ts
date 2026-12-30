@@ -29,7 +29,7 @@ const chain = [
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "hi-argos",
   tag: "1.2 전언과 믿음",
-  question: "믿지 않는 말도 왜 적나?",
+  question: "기록하면 믿었다는 뜻일까?",
   scenes: [
     {
       label: "불참",
@@ -78,7 +78,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "두 의무",
-      title: "전하되 다 믿지는 않는다",
+      title: "전한 이야기를 모두 믿을 의무는 없다",
       subtitle: "7권 152절",
       diagram: {
         nodes: [rec("아르고스 불참"), argos(), hellas(), invite(), tag(), tell("accent"), believe("warn")],
@@ -88,7 +88,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**전할 의무**는 있고 **믿을 의무**는 없다",
-      narration: "저자는 전해지는 것을 전할 의무가 있지만 다 믿을 의무는 없다고 적는다. 전할 의무와 믿을 의무를 갈랐기에 믿지 않는 말도 책에 남는다.",
+      narration: "저자는 전해지는 것을 전할 의무가 있지만 다 믿을 의무는 없다고 적는다. 전할 의무와 믿을 의무를 구별하면 저자가 믿지 않는 말도 기록에 남을 수 있다.",
       mentions: ["전할 의무", "믿을 의무"],
     },
     {

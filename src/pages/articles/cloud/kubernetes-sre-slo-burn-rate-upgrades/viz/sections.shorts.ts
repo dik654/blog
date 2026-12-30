@@ -33,7 +33,7 @@ export const SRE_OVERVIEW: ShortExplainerSpec = {
     },
     {
       label: "감시",
-      title: "감시가 cluster 안에 있어 함께 멈췄다",
+      title: "클러스터 안에 있던 감시 시스템도 함께 멈췄다",
       subtitle: "호출 지연",
       diagram: { nodes: [O_DNS, O_USER, O_Q, O_MON, O_CALL], edges: [E("q", "dns"), E("dns", "user"), E("q", "mon"), E("mon", "call")], highlight: ["mon"] },
       takeaway: "**monitoring**이 함께 멈춰 **당직자** 호출이 늦었다",
@@ -194,7 +194,7 @@ export const SRE_SYMPTOM: ShortExplainerSpec = {
     },
     {
       label: "쓰기",
-      title: "타임아웃은 webhook 호출에서 났다",
+      title: "웹훅을 호출하다 시간이 초과됐다",
       subtitle: "Reddit 첫 층",
       diagram: { nodes: [S_PEND, S_IP, S_LAT, S_CFS, S_WR, S_HOOK], edges: [E("pend", "ip"), E("lat", "cfs"), E("wr", "hook")], pulses: [ask("wr", "hook")], highlight: ["wr", "hook"] },
       takeaway: "**webhook**을 지우자 타임아웃은 사라졌다",

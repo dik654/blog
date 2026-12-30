@@ -13,7 +13,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 장부를 잃은 도구가 운영 데이터베이스를 지운 날</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 상태 파일을 잃은 도구가 운영 데이터베이스를 지운 날</h2>
         <ShortExplainer spec={IAC_INCIDENT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -37,7 +37,7 @@ export default function Opening() {
       </section>
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 코드 한 줄이 청구서 한 줄이 되기까지, 다섯 칸</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 코드 한 줄이 청구서에 반영되기까지 다섯 단계</h2>
         <ShortExplainer spec={IAC_FIVE_CELLS} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -82,7 +82,7 @@ export default function Opening() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 관문을 지나는 백업 10TB"
+          title="게이트웨이를 거친 백업 10TB의 비용"
           question="서울 리전에서 매달 10TB를 같은 리전 저장소로 백업할 때 관문 요금은 얼마이고, 직행 길로 돌리면 얼마가 남을까?"
           scope="관문 세 개(가용 영역마다 하나)와 그 관문을 지나는 백업 10TB만 센다. 1개월은 730시간, 1TB는 1,024GB로 둔다."
           steps={[

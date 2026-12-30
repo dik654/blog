@@ -18,9 +18,9 @@ export default function ResNetArticle() {
       <VisionFoundationLocator
         current="resnet"
         question="깊은 CNN이 얕은 CNN보다 학습 오차까지 나빠질 때 입력을 보존하는 길은 무엇을 바꿀까?"
-        fixture="scalar x=5와 residual F(x)=−1을 더해 y=4를 만들고, upstream gradient 2가 shortcut과 residual Jacobian 0.25를 거쳐 2.5가 되는 과정을 추적한다."
+        fixture="스칼라 입력 x=5와 잔차 F(x)=−1을 더해 y=4를 만든다. 위층에서 온 기울기 2가 지름길과 잔차의 야코비안 0.25를 거쳐 2.5가 되는 과정을 따라간다."
         parentHref="/cs/ai/cnn"
-        parentLabel="CNN의 지역 계산과 feature map"
+        parentLabel="CNN의 국소 계산과 특징 맵"
       />
       <Overview />
       <SkipConnection />

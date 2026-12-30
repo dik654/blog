@@ -76,7 +76,7 @@ export default function Boxes() {
       </section>
 
       <section id="nic-dpu" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">9. NIC에서 DPU까지, 값의 계단</h2>
+        <h2 className="mb-6 text-2xl font-bold">9. NIC와 DPU의 기능에 따라 가격이 달라진다</h2>
         <ShortExplainer spec={NIC_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

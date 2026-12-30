@@ -7,7 +7,7 @@ import { LB_FORWARD_SHORT } from "./viz/sections.shorts";
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
 
-const POPULATE = `# (설명용 의사 코드) 서버 N대의 선호 순서로 크기 M짜리 표를 채웁니다
+const POPULATE = `# (설명용 의사 코드) 서버 N대의 선호 순서에 따라 크기 M짜리 표를 채운다
 for 서버 i:  next[i] = 0                 # 서버 i가 다음에 볼 선호 순서의 자리
 for 칸 j:    entry[j] = 비어 있음
 n = 0                                    # 지금까지 채운 칸 수
@@ -42,7 +42,7 @@ export default function Table() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 표 7칸을 채우고 서버 B를 빼기"
+          title="표 7칸을 채우고 서버 B를 뺀 뒤 비교한다"
           question="서버 A·B·C의 선호 순서로 7칸을 채우면 표는 어떻게 되고, B를 빼면 몇 칸이 바뀔까?"
           scope="M=7, (offset, skip)는 A (3,4), B (0,2), C (3,1)이다. 이 값은 논문의 작은 예와 같고 이름만 A·B·C로 붙였다."
           steps={[

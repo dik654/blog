@@ -111,8 +111,8 @@ assumptions={["실수 좌표와 열벡터를 사용하며 입력 순서를 고�
 <p>원래 A로 돌아와 입력의 둘째 칸만 두 배로 만드는 B=diag(1,2)를 먼저 적용하자. x=(4,2)는 B를 거쳐 (4,4), A를 거쳐 (12,12)가 된다. 순서를 바꾸면 먼저 Ax=(10,8)이 되고, 다음 B가 (10,16)을 만든다. 따라서 AB와 BA는 같지 않다.</p>
 <ExplainedFormula question="왜 두 표의 가운데 크기가 맞아야 곱할 수 있을까?" idea="B가 만든 중간 좌표를 A가 빠짐없이 읽는다. AB의 한 칸은 A의 한 행과 B의 한 열이 중간 좌표를 통해 연결한 기여의 합이다."
 formula={String.raw`A\in\mathbb R^{p\times m},\ B\in\mathbb R^{m\times n}\quad\Longrightarrow\quad(AB)_{ij}=\sum_{r=1}^{m}A_{ir}B_{rj},\quad AB\in\mathbb R^{p\times n}`}
-annotatedFormula={String.raw`\underbrace{A}_{p\times m}\underbrace{B}_{m\times n}=\underbrace{AB}_{p\times n},\qquad(AB)_{ij}=\sum_{r=1}^{m}\underbrace{A_{ir}B_{rj}}_{\text{중간 칸 r을 거친 기여}}`}
-mobileFormula={String.raw`\begin{gathered}\underbrace{A}_{p\times m}\underbrace{B}_{m\times n}=\underbrace{AB}_{p\times n}\\[8pt](AB)_{ij}=\sum_{r=1}^{m}\underbrace{A_{ir}B_{rj}}_{\text{중간 칸 }r\text{의 기여}}\end{gathered}`}
+annotatedFormula={String.raw`\underbrace{A}_{p\times m}\;\underbrace{B}_{m\times n}=\underbrace{AB}_{p\times n},\qquad(AB)_{ij}=\sum_{r=1}^{m}\underbrace{A_{ir}B_{rj}}_{\text{중간 칸 r을 거친 기여}}`}
+mobileFormula={String.raw`\begin{gathered}\underbrace{A}_{p\times m}\;\underbrace{B}_{m\times n}=\underbrace{AB}_{p\times n}\\[8pt](AB)_{ij}=\sum_{r=1}^{m}\underbrace{A_{ir}B_{rj}}_{\text{중간 칸 }r\text{의 기여}}\end{gathered}`}
 operations={[{expression:String.raw`AB=\begin{bmatrix}2&2\\1&4\end{bmatrix}`,annotation:["B가 둘째 입력을 두 배로 만들어 A의 둘째 열 기여가 두 배가 된다."]},{expression:String.raw`BA=\begin{bmatrix}2&1\\2&4\end{bmatrix}`,annotation:["A의 출력을 B가 바꾸므로 이번에는 둘째 행이 두 배가 된다."]}]}
 terms={[{symbol:"r",name:"중간 좌표",description:"B의 출력이면서 A의 입력인 같은 칸을 가리킨다."},{symbol:"AB",name:"합성한 행렬",description:"입력에는 B가 먼저, A가 다음으로 작용한다."},{symbol:"p×n",name:"최종 크기",description:"n칸 입력을 p칸 출력으로 보내는 표다."}]}
 assumptions={["공유하는 가운데 차원이 같아야 한다.","각 축의 자료 의미도 같아야 실제 계산을 연결할 수 있다."]} interpretation="A가 3×2이고 B가 2×4라면 AB는 3×4다. BA는 가운데 4와 3이 달라 정의되지 않는다. 정사각 행렬의 작은 사례와 일반 크기를 모두 확인한다." />
@@ -140,7 +140,7 @@ assumptions={["정확한 실수 계산에서 열 사이의 의존 관계를 판�
 <ExplainedFormula question="같은 (4,2)가 SVD의 세 단계를 지나면 어떤 값이 될까?" idea="입력을 두 기준 방향으로 잰 뒤 첫 성분만 3배로 늘린다. 두 출력 방향으로 합치면 직접 계산한 (10,8)이 돌아온다."
 formula={String.raw`A=U\Sigma V^\top,\qquad Ax=U\bigl(\Sigma(V^\top x)\bigr),\qquad\sigma_1\ge\sigma_2\ge\cdots\ge0`}
 annotatedFormula={String.raw`\begin{gathered}A=U\Sigma V^\top,\qquad Ax=U\bigl(\Sigma(V^\top x)\bigr),\qquad\sigma_1\ge\sigma_2\ge\cdots\ge0\\[8pt]\begin{bmatrix}4\\2\end{bmatrix}\xrightarrow{V^\top}\underbrace{\begin{bmatrix}3\sqrt2\\\sqrt2\end{bmatrix}}_{\text{두 기준으로 잰 값}}\xrightarrow{\Sigma}\underbrace{\begin{bmatrix}9\sqrt2\\\sqrt2\end{bmatrix}}_{\text{각각 3배와 1배}}\xrightarrow{U}\begin{bmatrix}10\\8\end{bmatrix}\end{gathered}`}
-mobileFormula={String.raw`\begin{gathered}A=U\Sigma V^\top,\quad \sigma_1\ge\sigma_2\ge\cdots\ge0\\[8pt]Ax=U\bigl(\Sigma(V^\top x)\bigr)\\[8pt]V^\top\begin{bmatrix}4\\2\end{bmatrix}=\underbrace{\begin{bmatrix}3\sqrt2\\\sqrt2\end{bmatrix}}_{\text{두 기준으로 잰 값}}\\[8pt]\Sigma\begin{bmatrix}3\sqrt2\\\sqrt2\end{bmatrix}=\underbrace{\begin{bmatrix}9\sqrt2\\\sqrt2\end{bmatrix}}_{\text{각각 3배와 1배}}\\[8pt]U\begin{bmatrix}9\sqrt2\\\sqrt2\end{bmatrix}=\begin{bmatrix}10\\8\end{bmatrix}\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}A=U\Sigma V^\top\\[5pt]\sigma_1\ge\sigma_2\ge\cdots\ge0\\[8pt]Ax=U\bigl(\Sigma(V^\top x)\bigr)\\[8pt]V^\top\begin{bmatrix}4\\2\end{bmatrix}=\underbrace{\begin{bmatrix}3\sqrt2\\\sqrt2\end{bmatrix}}_{\text{기준별 성분}}\\[8pt]\Sigma\begin{bmatrix}3\sqrt2\\\sqrt2\end{bmatrix}=\underbrace{\begin{bmatrix}9\sqrt2\\\sqrt2\end{bmatrix}}_{\text{각각 3배와 1배}}\\[8pt]U\begin{bmatrix}9\sqrt2\\\sqrt2\end{bmatrix}=\begin{bmatrix}10\\8\end{bmatrix}\end{gathered}`}
 operations={[{expression:String.raw`Q=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}`,annotation:["두 열은 직각이며 길이가 1이다."]},{expression:String.raw`(4+2)/\sqrt2=3\sqrt2`,annotation:["함께 움직이는 방향의 계수를 잰다."]},{expression:String.raw`(4-2)/\sqrt2=\sqrt2`,annotation:["서로 벌어지는 방향의 계수를 잰다."]}]}
 terms={[{symbol:"V",name:"입력의 특이벡터",description:"입력 공간에서 성분을 잴 정규직교 방향들을 열로 모은다."},{symbol:String.raw`\Sigma`,name:"특잇값의 대각 행렬",description:"각 방향의 배율을 큰 순서로 놓는다. 값은 음수가 아니다."},{symbol:"U",name:"출력의 특이벡터",description:"배율을 적용한 성분을 출력 공간에서 합칠 방향들이다."}]}
 assumptions={["유한 차원 실수 행렬을 사용한다. 복소수에서는 전치 대신 켤레전치를 쓴다.","U와 V가 같은 것은 이번 대칭 양의 정부호 예제의 성질이며 일반 SVD의 조건은 아니다."]} interpretation="Σ의 작용은 성분별 배율 적용이다. 대각 행렬 전체를 만들어 밀집 행렬 곱을 할 필요는 없다. 길이와 각도를 보존하는 단계와 길이를 바꾸는 단계를 분리했다." />
@@ -148,7 +148,7 @@ assumptions={["유한 차원 실수 행렬을 사용한다. 복소수에서는 �
 <p>한 쌍 uᵢ, vᵢ의 부호를 함께 뒤집어도 (−uᵢ)(−vᵢ)ᵀ=uᵢvᵢᵀ다. 같은 특잇값이 반복되는 부분에서는 입력과 출력의 기준들을 같은 직교변환으로 바꿔도 합친 행렬이 유지된다. 개별 열의 부호나 좌표를 유일한 의미로 해석할 수는 없다. 예를 들어 diag(5,2)는 처음부터 좌표축이 기준이고 배율은 5와 2다.</p>
 </section>
 <section id="svd-shapes" data-teach-level="5" className="space-y-6">
-<h2 className="text-2xl font-bold">11 · reduced는 모양을 줄이며 0인 특잇값도 남을 수 있다</h2>
+<h2 className="text-2xl font-bold">11 · 축소형 SVD에서도 0인 특잇값이 남을 수 있다</h2>
 <ShortExplainer spec={MM_SHAPES_SHORT} />
 <p>PyTorch 2.8의 torch.linalg.svd는 U, S, Vh를 반환한다. 실수에서 Vh는 Vᵀ다. S는 특잇값을 담은 길이 q=min(m,n)의 목록이며 대각 행렬 자체가 아니다. 기본 설정인 full_matrices=True와 False는 U와 Vh의 크기를 다르게 정한다.</p>
 <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-3">3×2 입력의 설정</th><th className="p-3">U</th><th className="p-3">S</th><th className="p-3">Vh</th></tr></thead><tbody>{[["full_matrices=True","3×3","길이 2","2×2"],["full_matrices=False","3×2","길이 2","2×2"]].map((row,i)=><tr className="border-t border-border" key={i}>{row.map((cell,j)=><td className="p-3" key={j}>{cell}</td>)}</tr>)}</tbody></table></div>
@@ -166,6 +166,12 @@ assumptions={["유한 차원 실수 행렬을 사용한다. 복소수에서는 �
 <ExplainedFormula question="방향을 k개까지 남길 때 표의 제곱 오차를 가장 작게 만드는 선택은 무엇일까?" idea="큰 특잇값부터 남긴 근사는 버린 값들의 제곱합을 오차로 갖는다. 같은 rank 제한을 가진 모든 행렬과 비교해도 이보다 작아질 수 없다는 것이 Eckart–Young 정리다."
 formula={String.raw`A_k=\sum_{i=1}^{k}\sigma_i u_i v_i^\top,\qquad\min_{\operatorname{rank}(B)\le k}\lVert A-B\rVert_F^2=\lVert A-A_k\rVert_F^2=\sum_{i>k}\sigma_i^2`}
 annotatedFormula={String.raw`\begin{gathered}\begin{gathered}A_k=\sum_{i=1}^{k}\sigma_i u_i v_i^\top\\\min_{\operatorname{rank}(B)\le k}\lVert A-B\rVert_F^2=\lVert A-A_k\rVert_F^2\\=\sum_{i>k}\sigma_i^2\end{gathered}\\[8pt]\underbrace{A_1=3q_1q_1^\top}_{\text{큰 방향 하나 보존}},\qquad\underbrace{\lVert A-A_1\rVert_F^2=1^2}_{\text{버린 배율의 제곱}}\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}
+  \begin{gathered}A_k=\sum_{i=1}^{k}\sigma_i u_i v_i^\top\\\min_{\operatorname{rank}(B)\le k}\lVert A-B\rVert_F^2\\[4pt]
+  =\lVert A-A_k\rVert_F^2\\=\sum_{i>k}\sigma_i^2\end{gathered}\\[8pt]
+  \underbrace{A_1=3q_1q_1^\top}_{\text{큰 방향 하나 보존}},\\[9pt]
+  \underbrace{\lVert A-A_1\rVert_F^2=1^2}_{\text{버린 배율의 제곱}}
+\end{gathered}`}
 operations={[{expression:String.raw`0.5^2+(-0.5)^2+(-0.5)^2+0.5^2=1`,annotation:["이번 차이 표의 네 칸을 직접 제곱해 더한다."]},{expression:String.raw`0.4^2+0.1^2=0.17`,annotation:["특잇값 8, 3, 0.4, 0.1에서 두 방향을 남긴 다른 사례의 제곱 오차다."]}]}
 terms={[{symbol:"Aₖ",name:"상위 방향 근사",description:"큰 순서의 k개 성분을 남긴다. 0이 포함되면 rank는 k보다 작을 수 있다."},{symbol:String.raw`\lVert\cdot\rVert_F`,name:"프로베니우스 노름",description:"모든 칸의 제곱합에 제곱근을 취한다."},{symbol:String.raw`\sum_{i>k}\sigma_i^2`,name:"생략한 제곱합",description:"남기지 않은 서로 직교하는 성분들의 오차가 더해진다."}]}
 assumptions={["전체 실수 행렬을 알고 정확한 SVD를 사용한다.","추가 제약이 없는 rank≤k 행렬들을 같은 노름으로 비교한다. 0≤k≤min(m,n)이다.","희소성·음이 아닌 값·분류 성능 같은 다른 목표의 최적성을 보장하지 않는다."]} interpretation="배율 8과 3을 남기면 제곱 오차는 0.17이다. 8과 0.4만 남기면 3²+0.1²=9.01이다. 이런 비교는 직관을 주고, 모든 다른 rank 제한 후보에 대한 증명은 아래에서 확인한다." />
@@ -190,7 +196,7 @@ assumptions={["전체 실수 행렬을 알고 정확한 SVD를 사용한다.","�
 <div id="paper-svd-lecture"><CitationBlock source="MIT 18.06SC · Lecture 29 요약, 1–2쪽" citeKey={3} href={MIT_SVD}>실제 관계 Avᵢ=σᵢuᵢ와 AᵀA를 확인했다. 모든 실수 행렬에서 U=V라는 주장은 하지 않으며 이번 대칭 행렬의 같은 두 방향을 대입했다.</CitationBlock></div>
 </section>
 <section id="source-code" data-teach-level="6" className="space-y-6">
-<h2 className="text-2xl font-bold">14 · PyTorch의 실제 분기는 입력 모양과 bias를 확인한다</h2>
+<h2 className="text-2xl font-bold">14 · PyTorch는 입력 모양과 편향 유무에 따라 계산 경로를 고른다</h2>
 <ShortExplainer spec={MM_CODE_SHORT} />
 <p>PyTorch v2.8.0의 고정 revision ba56102387ef21a3b04b357e5b183d48f0afefc7에서 aten/src/ATen/native/Linear.cpp를 보자. 68행부터의 linear는 입력 차원, 특수 처리 경로, bias 유무를 검사한다. 모든 입력에서 한 종류의 행렬·벡터 곱을 바로 호출하는 구조가 아니다.</p>
 <CodeViewButton label="실제 Linear.cpp의 분기와 행렬 곱 보기" onClick={()=>sidebar.open("linear-branch",matrixCodeRefs["linear-branch"])} />

@@ -37,7 +37,7 @@ export default function KvCacheQuantizationArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 쓰는 kernel과 읽는 kernel 사이에 scale 하나가 끼어든다</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 쓰기 커널과 읽기 커널이 배율 하나를 공유한다</h2>
       <ShortExplainer spec={SPEC_BOX} />
           <div className={prose}>
             <p>
@@ -50,7 +50,7 @@ export default function KvCacheQuantizationArticle() {
         </section>
 
         <section id="small-case" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. token 하나의 KV는 128KiB에서 64KiB가 된다</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. 토큰 하나의 KV는 128KiB에서 64KiB로 줄어든다</h2>
           <KvByteLedgerViz />
           <div className={prose}>
             <p>층 32개, KV head 8개, head 폭 128인 GQA 모델을 가정한다. (가정) query head는 더 많지만 KV를 저장하는 head는 8개뿐이라는 점이 GQA다. token 하나가 한 층에 남기는 칸은 K head 8개와 V head 8개다.</p>
@@ -101,7 +101,7 @@ export default function KvCacheQuantizationArticle() {
         </section>
 
         <section id="names" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. 쓰기 양자화와 읽기 역양자화 사이의 비율을 scale이라고 부른다</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 양자화해 쓰고 역양자화해 읽을 때 쓰는 비율을 배율이라고 한다</h2>
       <ShortExplainer spec={SPEC_NAMES} />
           <div className={prose}>
             <p>KV를 낮은 정밀도로 보관하는 방법 전체를 KV cache 양자화(KV cache quantization)라고 한다. 값을 나눠 8비트에 넣는 쓰기 단계가 양자화(quantize), 저장값에 곱해 계산용 형식으로 되돌리는 읽기 단계가 역양자화(dequantize)이다.</p>
@@ -134,7 +134,7 @@ export default function KvCacheQuantizationArticle() {
         </section>
 
         <section id="granularity" data-teach-level="4" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. scale을 잘게 둘수록 오차는 줄고 부가 저장량은 늘어난다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 배율을 잘게 나눠 두면 오차는 줄고 추가 저장량은 늘어난다</h2>
           <ScaleGranularityViz />
           <div className={prose}>
             <p>4절의 사례에서 12.0을 망가뜨린 것은 scale이 하나뿐이라는 사실이었다. 큰 값과 작은 값이 같은 scale을 쓰면 둘 중 하나는 불리하다. scale을 여러 개 두어 값이 비슷한 원소끼리 묶으면 이 충돌이 줄어든다. 대신 scale도 메모리에 저장해야 한다.</p>
@@ -157,7 +157,7 @@ export default function KvCacheQuantizationArticle() {
         </section>
 
         <section id="trace" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. token 하나의 key는 보정, 쓰기, 읽기 세 번 scale을 만난다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 토큰 하나의 키를 보정하고 쓰고 읽을 때 배율이 세 번 등장한다</h2>
       <ShortExplainer spec={SPEC_TRACE} />
           <div className={prose}>
             <p>vLLM에 kv_cache_dtype=fp8과 calculate_kv_scales=True를 주었다고 하자. 서버가 뜰 때 warmup으로 첫 batch를 한 번 실행한다. 각 attention 층은 이 batch의 key에서 가장 큰 절댓값 4.0을 찾아 k_scale = 4.0 ÷ 200 = 0.02를 정하고 다시는 계산하지 않는다.</p>
@@ -167,7 +167,7 @@ export default function KvCacheQuantizationArticle() {
         </section>
 
         <section id="scale-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. vLLM은 첫 batch의 최댓값을 200 자리에 놓는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. vLLM은 첫 배치의 최댓값이 200에 해당하도록 배율을 정한다</h2>
       <ShortExplainer spec={SPEC_SOURCE} />
           <div className={prose}>
             <p>vLLM v0.27.1(commit 6e448d0)의 attention.py 124–150행은 scale을 따로 정하지 않은 층에 k·v scale 1.0을 넣는다. 같은 함수가 envs.py의 상수를 읽어 k_range 200, v_range 100을 붙인다. 보정 없이 fp8만 켜면 5절의 비율 1 경로다.</p>
@@ -189,7 +189,7 @@ export default function KvCacheQuantizationArticle() {
         </section>
 
         <section id="write-kernel" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 쓰기 kernel은 주소 계산을 그대로 두고 값만 바꾼다</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 쓰기 커널은 주소 계산을 그대로 두고 값만 바꾼다</h2>
       <ShortExplainer spec={SPEC_KERNEL} />
           <div className={prose}>
             <p>cache_kernels.cu의 reshape_and_cache_flash_kernel(314–399행)은 token 하나를 thread block 하나가 맡는다. 327–344행이 slot_mapping으로 block과 위치를 구해 목적지 포인터를 만든다. 이 부분에는 양자화가 없다. KV 양자화를 켜도 PagedAttention의 주소 체계는 바뀌지 않는다는 뜻이다.</p>
@@ -211,7 +211,7 @@ export default function KvCacheQuantizationArticle() {
         </section>
 
         <section id="engines" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">11. 엔진마다 scale을 두는 단위가 다르다</h2>
+          <h2 className="mb-6 text-2xl font-bold">11. 엔진마다 배율을 정하는 단위가 다르다</h2>
       <ShortExplainer spec={SPEC_ENGINES} />
           <div className={prose}>
             <p>
@@ -237,7 +237,7 @@ export default function KvCacheQuantizationArticle() {
         </section>
 
         <section id="kivi" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">12. key와 value는 큰 값이 몰리는 방향이 달라 다르게 묶는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. 키와 값은 큰 수가 몰리는 방향이 달라 다르게 묶는다</h2>
       <ShortExplainer spec={SPEC_KIVI} />
           <div className={prose}>
             <p>8비트에서는 scale 하나로도 버틸 만하지만 2비트까지 내리면 칸이 네 개뿐이라 묶는 방법이 결과를 가른다. KIVI(ICML 2024)는 Llama-2-13B와 Falcon-7B의 KV 크기를 그려 보고 key에는 몇몇 고정된 채널에 아주 큰 값이 있고 value에는 뚜렷한 패턴이 없다고 보고한다.</p>

@@ -35,7 +35,7 @@ export default function Summary({
   return (
     <section id="next-reading" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Transformer를 한 문장으로 묶고 다음 글로 넘어가기
+        트랜스포머의 계산을 정리하고 다음 글을 고른다
       </h2>
 
       <ShortExplainer spec={NEXT_HEAD_SHORT} />

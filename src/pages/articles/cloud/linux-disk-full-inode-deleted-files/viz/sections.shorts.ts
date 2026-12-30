@@ -76,7 +76,7 @@ export const DISK_TWO_RESOURCES_SHORT: ShortExplainerSpec = {
     },
     {
       label: "두 장부",
-      title: "df와 du는 다른 장부를 읽는다",
+      title: "df와 du는 서로 다른 기준으로 공간을 센다",
       subtitle: "이름 없는 파일은 df에만",
       diagram: { nodes: [N("w", "df", "statfs 빈칸", 0, 0, "accent"), N("x", "du", "이름 따라 합산", 1, 0, "accent"), N("blk", "파일시스템", "전체 빈칸", 0, 1), N("ino", "디렉터리", "이름 있는 것", 1, 1), N("y", "열린 삭제 파일", "df에만 보임", 0, 2, "warn")], edges: [go("w", "blk"), go("x", "ino"), go("y", "blk")], highlight: ["y"] },
       takeaway: "**열린 삭제 파일**은 **df**에는 있고 **du**에는 없다",
@@ -112,7 +112,7 @@ export const DISK_FORMAT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "inode",
-      title: "16,384 byte마다 inode 하나",
+      title: "16,384바이트마다 inode 하나",
       subtitle: "6,553,600개, 나중에 못 바꿈",
       diagram: { nodes: [N("d", "100GiB", "ext4 포맷", 0, 0), N("blk", "블록 26,214,400", "4KiB 칸", 0, 1), N("r", "예약 5GiB", "root·resuid", 0, 2), N("i", "inode 655만", "6,553,600개", 1, 1, "store")], edges: [go("d", "blk"), go("d", "i"), go("blk", "r")], highlight: ["i"] },
       takeaway: "**inode 655만** 개는 포맷할 때 정해진다",
@@ -121,7 +121,7 @@ export const DISK_FORMAT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "손익분기",
-      title: "평균 16KiB가 두 장부의 경계",
+      title: "평균 파일 크기 16KiB를 기준으로 먼저 부족해지는 자원이 달라진다",
       subtitle: "작으면 inode 먼저",
       diagram: { nodes: [N("d", "100GiB", "ext4 포맷", 0, 0), N("blk", "블록 26,214,400", "4KiB 칸", 0, 1), N("r", "예약 5GiB", "root·resuid", 0, 2), N("i", "inode 655만", "6,553,600개", 1, 1), N("be", "평균 16KiB", "손익분기", 1, 2, "accent")], edges: [go("blk", "be"), go("i", "be")], highlight: ["be"] },
       takeaway: "**평균 16KiB**보다 작은 파일이 많으면 inode가 먼저 끝난다",
@@ -319,7 +319,7 @@ export const DISK_REVIEW_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "ln",
-      title: "rm 전에 hard link를 만들었다면",
+      title: "rm 전에 하드 링크를 만들었다면",
       subtitle: "문제 1",
       diagram: { nodes: [N("a", "app.log", "30GiB", 0, 0), N("k", "keep.log", "ln으로 추가", 1, 0, "accent"), N("i", "같은 inode", "링크 수?", 0, 1)], edges: [go("a", "i"), go("k", "i")], highlight: ["k"] },
       takeaway: "**keep.log**가 있을 때 df, du, lsof +L1을 예상한다",

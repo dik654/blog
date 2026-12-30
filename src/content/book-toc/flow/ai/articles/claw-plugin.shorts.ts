@@ -30,7 +30,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "plugin",
       title: "꾸러미 하나가 host에 코드를 들인다",
-      subtitle: "1절 · 공급망 경계",
+      subtitle: "공급망 경계",
       diagram: {
         nodes: [...BASE, { ...PLUG, tone: "accent" }],
         edges: E1,
@@ -45,7 +45,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "등록",
       title: "enabled tool 이름은 함께 충돌 검사한다",
-      subtitle: "2절 · manifest와 registry",
+      subtitle: "01절 · manifest와 registry",
       diagram: {
         nodes: [...BASE, PLUG, { ...REG, tone: "accent" }],
         edges: E2,
@@ -60,7 +60,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "실행",
       title: "권한 label은 선언이고 차단은 따로다",
-      subtitle: "3절 · tool 실행",
+      subtitle: "02절 · tool 실행",
       diagram: {
         nodes: [...BASE, PLUG, REG, { ...PROC, tone: "warn" }],
         edges: E3,
@@ -75,7 +75,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "수명",
       title: "켜는 순서와 끄는 순서는 반대다",
-      subtitle: "4절 · lifecycle",
+      subtitle: "03절 · lifecycle",
       diagram: {
         nodes: [...BASE, PLUG, REG, PROC, { ...LIFE, tone: "accent" }],
         edges: E4,
@@ -90,7 +90,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "배포",
       title: "같은 identity로 묶어 검사한 뒤 배포한다",
-      subtitle: "5절 · 배포 검사",
+      subtitle: "04절 · 배포 검사",
       diagram: {
         nodes: [...BASE, PLUG, REG, PROC, LIFE, { id: "gate", label: "배포 검사", role: "receipt 비교", x: C[1], y: R[3], tone: "accent" }],
         edges: [...E4, { from: "life", to: "gate" }],

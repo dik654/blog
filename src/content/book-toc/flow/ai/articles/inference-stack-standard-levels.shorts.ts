@@ -38,7 +38,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "세 수준",
       title: "아래 둘은 옮겨지고 위층은 새로 짠다",
-      subtitle: "2절 · 표준의 세 수준",
+      subtitle: "1절 · 표준의 세 수준",
       diagram: diagram([SVC("A에서 B로"), POOL("옮겨짐"), PICK("옮겨짐"), OPS("새로 짬")], "pool", "pick", ["pick", "ops"]),
       takeaway: "**파드 선택기**는 옮겨지고 **운영 선언**은 다시 짠다",
       narration: "요청마다 파드를 고르는 파드 선택기는 두 곳에서 공통이다. 무엇을 얼마나 띄울지 적는 운영 선언과 인증·용량 확보는 공급자마다 다르다.",
@@ -47,7 +47,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "엔진",
       title: "보낼 곳과 토큰 만들기는 다른 결정이다",
-      subtitle: "3절 · 스택과 엔진",
+      subtitle: "2절 · 스택과 엔진",
       diagram: diagram([SVC("A에서 B로"), POOL("옮겨짐"), PICK("보낼 곳 결정"), OPS("새로 짬"), ENG("토큰 생성", "accent")], "pick", "eng", ["eng"]),
       takeaway: "**엔진**은 선택기와 따로 고른다",
       narration: "파드 선택기는 엔진이 내보내는 지표만 읽고 보낼 곳을 정한다. 파드 안에서 토큰을 만드는 것은 엔진이라 vLLM이나 SGLang을 따로 고를 수 있다.",
@@ -56,7 +56,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "적중률",
       title: "어디로 보내느냐가 다시 계산할 양을 정한다",
-      subtitle: "4절 · 캐시를 보고 보내기",
+      subtitle: "3절 · 캐시를 보고 보내기",
       diagram: diagram([SVC("A에서 B로"), POOL("옮겨짐"), PICK("캐시를 봄", "accent"), OPS("새로 짬"), ENG("토큰 생성"), EXTRA("work", "다시 계산", "87.5→20%", C[0], "accent")], "pick", "work", ["work"]),
       takeaway: "**다시 계산**할 몫이 87.5→20%로 준다",
       narration: "복제본 여덟에 같은 앞부분을 쓰는 요청이 다섯인 구성이라면, 파드 선택기가 캐시를 보고 모을 때 다시 계산할 몫이 87.5퍼센트에서 20퍼센트로 준다. 어림값이다.",
@@ -65,7 +65,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "버전",
       title: "검증된 것은 버전 하나가 아니라 조합이다",
-      subtitle: "5절 · 버전 핀",
+      subtitle: "4절 · 버전 핀",
       diagram: diagram([SVC("A에서 B로"), POOL("옮겨짐"), PICK("캐시를 봄"), OPS("새로 짬"), ENG("버전 고정"), EXTRA("combo", "검증 조합", "통째로 핀", C[1], "store")], "eng", "combo", ["combo"]),
       takeaway: "**검증 조합**을 통째로 핀한다",
       narration: "릴리스가 확인한 것은 구성 요소 각각이 아니라 함께 돌려 본 묶음이라고 이 글은 가정한다. 옮긴 곳에서도 검증 조합을 그대로 핀하고, 엔진만 따로 올리지 않는다.",
@@ -74,7 +74,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "경계",
       title: "표준은 클러스터 하나 안에서 끝난다",
-      subtitle: "6절 · 아직 없는 것",
+      subtitle: "아직 없는 것",
       diagram: diagram([SVC("B에 올라감"), POOL("한 클러스터"), PICK("캐시를 봄"), OPS("새로 짬"), ENG("버전 고정"), EXTRA("link", "리전 연결", "직접 만듦", C[1], "warn")], "eng", "link", ["link"]),
       takeaway: "**리전 연결**은 옮긴 뒤에도 직접 만든다",
       narration: "풀 선언은 클러스터 하나 안의 자원이다. 다른 클러스터의 풀을 가리키는 리전 연결에는 아직 공개 표준이 없어서 추론 서비스를 운영하는 쪽이 만든다.",

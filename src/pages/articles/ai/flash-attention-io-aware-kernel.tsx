@@ -83,7 +83,7 @@ export default function Article(){
     </section>
     <section id="names" data-teach-level="3" className="scroll-mt-20">
       <span id="io-aware" className="scroll-mt-20" />
-      <h2 className="mb-6 text-2xl font-bold">6 · FlashAttention은 attention 행렬의 저장을 피하는 구현이다</h2>
+      <h2 className="mb-6 text-2xl font-bold">6 · FlashAttention은 어텐션 행렬 전체를 저장하지 않고 계산한다</h2>
       <ShortExplainer spec={NAME_MAP} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">이제 먼저 해 본 계산에 이름을 붙인다. 관심 위치가 다른 위치의 값을 가중평균하는 연산이 attention인데, 역할과 이름을 한 줄씩 이어 두면 코드의 약자가 무엇을 저장하는지 읽힌다.</p>
@@ -149,7 +149,7 @@ export default function Article(){
         <p className="leading-8">실제 조건은 고정 원문의 SoftmaxSm100.update_row_max_from_local에 있다. 점수를 이미 조정한 이 사례에서는 (3−5)log₂e≈−2.885390을 계산한다. 임계값을 3이라 가정하면 −2.885390≥−3이라 기준 3과 배율 1을 유지하고, 임계값 2에서는 조건이 거짓이라 기준 5와 배율 e⁻²를 반환한다.</p>
         <p className="leading-8">이 임계값의 단위는 2의 지수라서 자연지수 점수의 차이 2와 곧바로 비교할 수 없다. 기본값 0에서는 양의 임계값 검사 자체를 끄고, 양의 임계값과 차이가 정확히 같으면 코드의 ≥ 때문에 유지 분기로 간다. 논문의 식 (6)만 보면 놓치기 쉬운 단위와 경계다.</p>
         <p className="leading-8">이 분기는 원문 함수 몸체를 그대로 뽑아 타입 표기와 컴파일 장식만 걷어 내고 실행해 봤다. 컴파일 시 조건은 보통의 참·거짓 값으로, 지수 함수는 Python의 2의 거듭제곱으로 대신했다. 기준 3·5의 분기는 확인했지만 GPU의 근사 지수나 병렬 실행, 전체 커널 속도를 재현한 검사는 아니다.</p>
-        <p className="leading-8">FA4는 이런 조건부 기준 갱신을 지수 계산, 행렬곱, 가까운 저장 공간의 이동과 함께 설계한다. 각 역할의 이름은 아래에서 따로 잇고, <Link to="/cs/ai/moe-decode-kernel-roofline#tmem-official-source">tcgen05·TMEM 실제 명령</Link>과 <Link to="/cs/gpu/warp-specialization-and-async-pipelines">Hopper의 TMA·WGMMA</Link>는 각 정본에서 다룬다.</p>
+        <p className="leading-8">FA4는 이런 조건부 기준 갱신을 지수 계산, 행렬곱, 가까운 저장 공간의 이동과 함께 설계한다. 아래에서 각 역할의 이름을 살펴본다. <Link to="/cs/ai/moe-decode-kernel-roofline#tmem-official-source">tcgen05·TMEM 실제 명령</Link>과 <Link to="/cs/gpu/warp-specialization-and-async-pipelines">Hopper의 TMA·WGMMA</Link>는 각각 연결한 글에서 더 자세히 다룬다.</p>
         <p className="leading-8">행렬 연산 장치만 빨라진다고 전체 attention이 같은 배율로 빨라지지는 않는다. 가정상 10시간 가운데 행렬곱 5시간을 절반으로 줄여도 총 7.5시간, 약 1.33배에 그친다. 그래서 FA4는 나머지 지수·이동·동기화가 실행 경로에 얼마나 남느냐를 묻는다.</p>
       </div>
 <CodeViewButton label="기준 3을 유지할지 고르는 실제 분기" onClick={() => sidebar.open("conditional",codeRefs.conditional)}/>
@@ -165,11 +165,11 @@ export default function Article(){
     </section>
     <section id="limits" data-teach-level="7" className="scroll-mt-20">
       <span id="boundary" className="scroll-mt-20" />
-      <h2 className="mb-6 text-2xl font-bold">10 · 같은 shape와 오차 기준으로 시간을 재야 한다</h2>
+      <h2 className="mb-6 text-2xl font-bold">10 · 텐서의 모양과 오차 기준을 맞춰 시간을 잰다</h2>
       <ShortExplainer spec={CHECK_LIMITS} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">비교할 때는 batch·head·sequence·head dim, causal mask, dtype, dropout, forward/backward와 backend 버전을 고정하고, warmup·동기화·반복 측정도 똑같이 맞춘다. 네 점수를 CPU로 검산한 것은 GPU 성능 재현이 아니다.</p>
-        <p className="leading-8">긴 prefill과 query 하나짜리 decode는 쓸 수 있는 병렬성도 KV 이동도 다르다. <Link to="/cs/ai/attention-kernel-anatomy-and-backends">backend 선택 정본</Link>에서 지원 shape를 확인하고 <Link to="/cs/gpu/gpu-memory-hierarchy-and-roofline">메모리와 연산 상한</Link>을 실제 counter와 견준다.</p>
+        <p className="leading-8">긴 입력을 읽을 때와 질의 하나로 다음 토큰을 만들 때는 병렬로 처리할 수 있는 양과 KV 이동량이 다르다. <Link to="/cs/ai/attention-kernel-anatomy-and-backends">백엔드 선택을 다룬 글</Link>에서 지원하는 텐서의 모양을 확인하고 <Link to="/cs/gpu/gpu-memory-hierarchy-and-roofline">메모리와 연산 상한</Link>을 실제 성능 카운터의 측정값과 견준다.</p>
         <p className="leading-8">예측해 보자. 모든 점수에 100을 더하면 출력이 변할까? mask가 같고 실수 계산이 정확하다면 변하지 않는데, 그 까닭은 7절의 공통 기준 이동식으로 돌아가 설명할 수 있어야 한다.</p>
       </div>
 

@@ -34,7 +34,7 @@ export default function Observability() {
   return (
     <section id="observability-aiops" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        관측은 dashboard가 아니라 다음 결정을 재현하는 기록이다
+        운영 결정을 재현하려면 어떤 관측값을 남겨야 할까?
       </h2>
 
       <SignalControlViz />
@@ -51,7 +51,7 @@ export default function Observability() {
       <figure data-viz="serving-signal-evidence-ledger" className="not-prose my-10 overflow-hidden rounded-xl border border-border/70 bg-card">
         <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
           <p className="text-xs font-bold text-primary">TRACE-ALIGNED SIGNALS</p>
-          <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">계층별 신호를 같은 request·artifact·workload 축에 맞춘다</h3>
+          <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">계층별 관측값을 같은 요청과 배포 파일, 작업 부하에 맞춰 비교한다</h3>
         </figcaption>
         <div className="grid gap-3 p-5 sm:p-7 lg:grid-cols-5">
           {signals.map(([layer, metric, question], index) => (
@@ -68,12 +68,12 @@ export default function Observability() {
       </figure>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>SLO는 평균보다 workload와 percentile을 먼저 고정한다</h3>
+        <h3>서비스 수준 목표를 정할 때는 요청 특성과 백분위수부터 정한다</h3>
         <p className="leading-8">
           Interactive chat의 TTFT와 batch summarization의 완료 시간은 같은 SLO가 아니다. Model alias, priority, prompt/output length bucket, streaming 여부별로 어떤 요청을 valid event로 셀지 정하고, 그중 기준을 만족한 비율을 SLI로 삼는다. 취소도 client가 떠난 것과 server가 deadline을 넘긴 것을 나눠야 실패율이 왜곡되지 않는다.
         </p>
 
-        <h3>Page는 GPU 상태가 아니라 error budget이 닳는 속도에 건다</h3>
+        <h3>오류 예산을 소진하는 속도에 따라 담당자를 호출한다</h3>
         <p className="leading-8">
           GPU utilization과 waiting request는 진단과 scale에 쓸모가 있지만, 사용자에게 영향이 없는데도 당직자를 깨울 수 있다. 그래서 paging은 TTFT·completion·error 같은 SLO event가 허용 실패 비율을 얼마나 빨리 써 버리는지에 건다.</p>
         <p className="leading-8">
@@ -125,7 +125,7 @@ export default function Observability() {
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>자동화는 observe–decide–act–verify가 닫혀야 한다</h3>
+        <h3>자동으로 조치한 뒤 결과를 다시 확인한다</h3>
         <p className="leading-8">
           <em>closed-loop</em>는 업계에서 그대로 쓰는 제어 용어라 억지로 옮기지 않는다. Metric을 보고 scale이나 route를 바꿨다면 같은 workload와 SLI에서 나아졌는지 다시 재고, 효과가 없거나 부작용이 생기면 중단하거나 rollback해야 한다는 뜻이다. 단순 threshold action도 자동화이긴 하지만 결과를 되먹이지 않으면 closed-loop가 아니다.
         </p>

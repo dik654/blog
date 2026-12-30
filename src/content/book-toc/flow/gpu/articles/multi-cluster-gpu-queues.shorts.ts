@@ -1,13 +1,13 @@
 // 장면 1 overview, 장면 2 borrow-vs-dispatch, 장면 3 roles, 장면 4 trace, 장면 5 modes, 장면 6 data, 장면 7 limits
 /**
  * 글 머리 큰 그림: gpu/multi-cluster-gpu-queues. 11장(스케줄러·스토리지·노드) 흐름의 "스케줄러" 칸에서 갈라지는 곁가지 글이다.
- * 주인공 "요청 하나"(24장 Job)는 장 층과 같은 자리(C0·R0)에 있다. 빈 GPU·데이터·대역 값은 본문의 설명용 가정이다.
+ * 주인공 "GPU 작업"(24장 Job)는 장 층과 같은 자리(C0·R0)에 있다. 빈 GPU·데이터·대역 값은 본문의 설명용 가정이다.
  */
 import type { ShortExplainerSpec, ShortNode, ShortTone } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: ShortTone = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
-const REQ = (role: string) => N("req", "요청 하나", role, 0, 0, "accent");
+const REQ = (role: string) => N("req", "GPU 작업", role, 0, 0, "accent");
 const CH = N("ch", "스케줄러", "11장의 칸", 1, 0, "muted");
 const ZOOM = { path: ["2권 추론", "스케줄러", "큐 여럿"], origin: { x: 222, y: 25 } } as const;
 
@@ -21,21 +21,21 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "24장짜리 Job 앞에 클러스터가 셋이다",
       subtitle: "1절 · 스케줄러 칸에서 갈라짐",
       diagram: {
-        nodes: [REQ("24장 Job"), CH, N("pick", "클러스터 셋", "16·28·8장", 1, 1, "accent")],
+        nodes: [REQ("24장 동시 사용"), CH, N("pick", "클러스터 셋", "16·28·8장", 1, 1, "accent")],
         edges: [{ from: "req", to: "ch" }, { from: "ch", to: "pick", label: "갈라짐", dashed: true }],
         zoom: ZOOM,
         highlight: ["pick"],
       },
-      takeaway: "**요청 하나**를 어느 곳에 낼지가 새 물음이다",
-      narration: "이 글은 11장의 스케줄러 칸에서 갈라진다. 요청 하나는 24장이 동시에 있어야 시작하는 Job이고, 빈 GPU가 16·28·8장인 클러스터 셋 앞에 있다(설명용 가정).",
-      mentions: ["스케줄러", "요청 하나", "클러스터 셋"],
+      takeaway: "**GPU 작업**을 어느 클러스터에 보낼지 정한다",
+      narration: "11장의 스케줄러에서 GPU 작업 한 건을 따라간다. 24장이 동시에 있어야 시작하는 Job이다. 클러스터 셋에 빈 GPU가 각각 16·28·8장 있다(설명용 가정).",
+      mentions: ["스케줄러", "GPU 작업", "클러스터 셋"],
     },
     {
       label: "두 가지",
       title: "몫을 빌리는 일과 일을 보내는 일은 다르다",
       subtitle: "2절 · cohort와 MultiKueue",
       diagram: {
-        nodes: [REQ("보낼 곳 필요"), CH, N("borrow", "빌려 쓰기", "몫이 움직임", 0, 1), N("send", "보내기", "일이 움직임", 1, 1, "accent")],
+        nodes: [REQ("실행 위치 선택"), CH, N("borrow", "빌려 쓰기", "몫이 움직임", 0, 1), N("send", "보내기", "일이 움직임", 1, 1, "accent")],
         edges: [{ from: "req", to: "borrow" }, { from: "borrow", to: "send", dir: "none", dashed: true }],
         zoom: ZOOM,
         highlight: ["send"],
@@ -49,15 +49,15 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "관리하는 곳과 실행하는 곳이 나뉜다",
       subtitle: "3절 · 관리와 작업 클러스터",
       diagram: {
-        nodes: [REQ("한 곳에 냄"), CH, N("mgr", "관리 클러스터", "연결·동기화", 0, 1, "accent"), N("work", "작업 클러스터", "실제 실행", 1, 1)],
+        nodes: [REQ("한 곳에 제출"), CH, N("mgr", "관리 클러스터", "연결·동기화", 0, 1, "accent"), N("work", "작업 클러스터", "실제 실행", 1, 1)],
         edges: [{ from: "req", to: "mgr" }, { from: "mgr", to: "work", dir: "both" }],
         pulses: [{ from: "req", to: "mgr", kind: "request" }],
         zoom: ZOOM,
         highlight: ["mgr", "work"],
       },
-      takeaway: "**관리 클러스터**는 잇고 **작업 클러스터**가 돌린다",
-      narration: "요청 하나는 관리 클러스터에 낸다. 관리 클러스터는 연결을 유지하며 객체를 만들고 지켜보고, 독립된 Kueue인 작업 클러스터가 실제로 실행한다.",
-      mentions: ["관리 클러스터", "작업 클러스터", "요청 하나"],
+      takeaway: "**관리 클러스터**가 연결하고 **작업 클러스터**가 실행한다",
+      narration: "GPU 작업을 관리 클러스터에 제출한다. 관리 클러스터는 연결을 유지하며 객체를 만들고 상태를 지켜본다. 각 작업 클러스터는 독립된 Kueue를 두고 작업을 실행한다.",
+      mentions: ["관리 클러스터", "작업 클러스터", "GPU 작업"],
     },
     {
       label: "여정",
@@ -114,8 +114,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["first", "one"],
       },
       takeaway: "**먼저 받는 곳**과 **관리 한 곳**이 약점이다",
-      narration: "먼저 받는 곳이 이기므로 요청 하나의 위치 제약은 실행하는 쪽의 배치 설정이 풀어야 한다. 새 일을 보내는 길이 관리 한 곳에 몰린다는 위험은 이 글의 읽기다.",
-      mentions: ["먼저 받는 곳", "요청 하나", "관리 한 곳"],
+      narration: "먼저 받는 곳이 GPU 작업을 실행하므로 위치 제약은 실행할 쪽의 배치 설정에 반영한다. 새 작업이 관리 한 곳에 몰릴 수 있다는 점도 이 글에서 짚은 위험이다.",
+      mentions: ["먼저 받는 곳", "GPU 작업", "관리 한 곳"],
     },
   ],
 };

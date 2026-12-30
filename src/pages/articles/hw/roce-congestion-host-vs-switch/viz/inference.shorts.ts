@@ -50,7 +50,7 @@ export const ROCE_INFERENCE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "KV 전달",
-      title: "prefill 서버가 KV 캐시를 decode 서버로 보낸다",
+      title: "프리필 서버가 KV 캐시를 디코딩 서버로 보낸다",
       subtitle: "도착해야 첫 토큰이 나온다",
       diagram: {
         nodes: [

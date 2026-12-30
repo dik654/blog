@@ -36,7 +36,7 @@ export default function ParallelismStrategyAndPlacementArticle() {
       <ParallelExecutionSeriesLocator current="placement" />
       <section id="strategy" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          GPU 16장을 어느 축에 몇 장씩 줄 것인가
+          GPU 16장을 어느 축에 몇 장씩 배정할까?
         </h2>
         <ParallelismStrategyAndPlacementViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -65,7 +65,7 @@ export default function ParallelismStrategyAndPlacementArticle() {
 
       <section id="fabric-tiers" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          node 안과 node 밖, 대역폭이 18배 갈린다
+          예시에서 노드 안과 밖의 대역폭은 18배 차이가 난다
         </h2>
         <ShortExplainer spec={FABRIC_TIERS_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -134,7 +134,7 @@ export default function ParallelismStrategyAndPlacementArticle() {
 
       <section id="placement" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          통신이 잦은 축을 빠른 link에 놓는다
+          통신이 잦은 축에는 빠른 연결을 배정한다
         </h2>
         <PlacementMapViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -186,7 +186,7 @@ export default function ParallelismStrategyAndPlacementArticle() {
 
       <section id="scaling" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          strong scaling은 같은 일을 빨리, weak scaling은 같은 시간에 더 많이
+          일의 양을 고정할 때와 GPU마다 일을 늘릴 때의 확장 효율
         </h2>
         <ScalingViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -251,7 +251,7 @@ export default function ParallelismStrategyAndPlacementArticle() {
 
       <section id="overlap-bottleneck" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          통신 대 계산 비율이 1을 넘으면 GPU를 더 넣어도 소용없다
+          통신 시간과 계산 시간의 비율이 1을 넘으면 GPU를 늘려도 효과가 있을까?
         </h2>
         <RatioEfficiencyViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -319,7 +319,7 @@ export default function ParallelismStrategyAndPlacementArticle() {
 
       <section id="procedure" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          TP·PP·DP의 degree를 고르는 순서
+          TP·PP·DP에 쓸 장치 수를 고르는 순서
         </h2>
         <DegreeSearchViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

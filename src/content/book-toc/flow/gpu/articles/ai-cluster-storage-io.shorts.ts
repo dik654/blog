@@ -16,7 +16,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "8노드씩 자리를 받은 작업에서",
       diagram: {
         nodes: [
-          { id: "a", label: "요청 하나", role: "8TB 저장", x: C[0], y: R[0], tone: "accent" },
+          { id: "a", label: "체크포인트", role: "8TB 저장", x: C[0], y: R[0], tone: "accent" },
           { id: "b", label: "스케줄러", role: "8노드씩 둘", x: C[1], y: R[0], tone: "muted" },
           { id: "c", label: "스토리지", role: "복원까지 확인", x: C[1], y: R[1], tone: "accent" },
           { id: "d", label: "저장 실패", role: "node 상실", x: C[0], y: R[1], tone: "warn" },
@@ -27,16 +27,16 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**스토리지**의 **저장 실패**에서 시작한다",
-      narration: "자리를 받은 작업을 따라 스토리지까지 왔다. (가정) 8TB를 저장하던 중 node 하나가 사라져, 그 세대의 checkpoint로는 재시작하지 못했다.",
+      narration: "자리를 배정받은 작업이 스토리지에 8TB를 저장하던 중 노드 하나가 사라졌다. 그때 남긴 체크포인트로는 작업을 다시 시작하지 못했다(가정).",
       mentions: ["스토리지", "저장 실패"],
     },
     {
       label: "네 구간",
-      title: "요청이 지나는 책임 구간은 넷이다",
+      title: "입출력 요청은 네 구간을 지난다",
       subtitle: "제품명 없이 나눈다",
       diagram: {
         nodes: [
-          { id: "a", label: "요청 하나", role: "맡기는 쪽", x: C[0], y: R[0], tone: "accent" },
+          { id: "a", label: "입출력 요청", role: "맡기는 쪽", x: C[0], y: R[0], tone: "accent" },
           { id: "b", label: "위치 찾기", role: "cache·파일", x: C[1], y: R[0], tone: "base" },
           { id: "c", label: "옮기기", role: "queue·원격", x: C[1], y: R[1], tone: "base" },
           { id: "d", label: "남기기", role: "copy·shard", x: C[0], y: R[1], tone: "store" },
@@ -46,9 +46,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["b", "d"],
         zoom: ZOOM,
       },
-      takeaway: "**요청 하나**가 **남기기**까지 네 구간을 간다",
-      narration: "요청 하나는 맡기는 쪽에서 위치 찾기, 옮기기, 남기기를 차례로 지난다.",
-      mentions: ["요청 하나", "위치 찾기", "옮기기", "남기기"],
+      takeaway: "**입출력 요청**은 데이터를 **남기기**까지 네 구간을 거친다",
+      narration: "입출력 요청을 맡기는 쪽에서 출발해 위치 찾기, 옮기기, 남기기 순으로 담당이 바뀐다.",
+      mentions: ["입출력 요청", "위치 찾기", "옮기기", "남기기"],
     },
     {
       label: "요청 수",
@@ -56,7 +56,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "client 16개, 4MiB read (가정)",
       diagram: {
         nodes: [
-          { id: "a", label: "요청 하나", role: "4MiB read", x: C[0], y: R[0], tone: "accent" },
+          { id: "a", label: "읽기 요청", role: "4MiB read", x: C[0], y: R[0], tone: "accent" },
           { id: "b", label: "8GiB/s", role: "초당 2,048개", x: C[1], y: R[0], tone: "accent" },
           { id: "c", label: "평균 4ms", role: "약 8.2개 진행", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -75,7 +75,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "세 저장 역할",
       diagram: {
         nodes: [
-          { id: "a", label: "요청 하나", role: "읽을 조각", x: C[0], y: R[0], tone: "accent" },
+          { id: "a", label: "읽기 요청", role: "읽을 조각", x: C[0], y: R[0], tone: "accent" },
           { id: "b", label: "node 복사본", role: "다시 만듦", x: C[1], y: R[0], tone: "base" },
           { id: "c", label: "공동 tree", role: "여럿이 씀", x: C[1], y: R[1], tone: "base" },
           { id: "d", label: "장기 원본", role: "key·version", x: C[0], y: R[1], tone: "store" },
@@ -95,7 +95,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "shard, 목록, restart",
       diagram: {
         nodes: [
-          { id: "a", label: "요청 하나", role: "8TB 저장", x: C[0], y: R[0], tone: "accent" },
+          { id: "a", label: "체크포인트", role: "8TB 저장", x: C[0], y: R[0], tone: "accent" },
           { id: "b", label: "rank shard", role: "모두 쓰기", x: C[1], y: R[0], tone: "base" },
           { id: "c", label: "세대 목록", role: "공개", x: C[1], y: R[1], tone: "base" },
           { id: "d", label: "restart", role: "읽어야 완료", x: C[0], y: R[1], tone: "store" },
@@ -115,7 +115,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "cache·shared FS·object",
       diagram: {
         nodes: [
-          { id: "a", label: "요청 하나", role: "read·write", x: C[0], y: R[0], tone: "accent" },
+          { id: "a", label: "입출력 요청", role: "read·write", x: C[0], y: R[0], tone: "accent" },
           { id: "b", label: "NVMe cache", role: "node 안", x: C[1], y: R[0], tone: "base" },
           { id: "c", label: "shared FS", role: "file tree", x: C[1], y: R[1], tone: "base" },
           { id: "d", label: "object", role: "원본·version", x: C[0], y: R[1], tone: "base" },
@@ -135,7 +135,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4MiB가 바뀌는 과정",
       diagram: {
         nodes: [
-          { id: "a", label: "요청 하나", role: "pread64", x: C[0], y: R[0], tone: "accent" },
+          { id: "a", label: "읽기 호출", role: "pread64", x: C[0], y: R[0], tone: "accent" },
           { id: "b", label: "page cache", role: "miss면 queue", x: C[1], y: R[0], tone: "base" },
           { id: "c", label: "GPU batch", role: "decode·copy", x: C[1], y: R[1], tone: "accent" },
           { id: "d", label: "manifest", role: "shard 뒤 공개", x: C[0], y: R[1], tone: "store" },
@@ -155,7 +155,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "같은 시각의 두 관측",
       diagram: {
         nodes: [
-          { id: "a", label: "요청 하나", role: "느린 4MiB", x: C[0], y: R[0], tone: "accent" },
+          { id: "a", label: "읽기 요청", role: "느린 4MiB", x: C[0], y: R[0], tone: "accent" },
           { id: "b", label: "strace", role: "syscall·fsync", x: C[1], y: R[0], tone: "base" },
           { id: "c", label: "iostat -x", role: "await·queue", x: C[1], y: R[1], tone: "base" },
           { id: "d", label: "첫 대기", role: "queue 특정", x: C[0], y: R[1], tone: "accent" },
@@ -175,7 +175,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "interface와 구현은 따로",
       diagram: {
         nodes: [
-          { id: "a", label: "요청 하나", role: "같은 목록", x: C[0], y: R[0], tone: "accent" },
+          { id: "a", label: "시험 조건", role: "같은 목록", x: C[0], y: R[0], tone: "accent" },
           { id: "b", label: "공개 범위", role: "interface", x: C[1], y: R[0], tone: "base" },
           { id: "c", label: "분리 시험", role: "fio·IOR·mdtest", x: C[1], y: R[1], tone: "base" },
           { id: "d", label: "실제 replay", role: "마지막 판정", x: C[0], y: R[1], tone: "accent" },
@@ -195,7 +195,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "채택의 마지막 조건",
       diagram: {
         nodes: [
-          { id: "a", label: "요청 하나", role: "장애 뒤", x: C[0], y: R[0], tone: "accent" },
+          { id: "a", label: "복원 시험", role: "장애 뒤", x: C[0], y: R[0], tone: "accent" },
           { id: "b", label: "rebuild 중", role: "p99 유지", x: C[1], y: R[0], tone: "base" },
           { id: "c", label: "restore", role: "다른 node 수", x: C[1], y: R[1], tone: "accent" },
           { id: "d", label: "저장 완료", role: "복원까지 확인", x: C[0], y: R[1], tone: "store" },

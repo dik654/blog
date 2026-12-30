@@ -157,7 +157,7 @@ const BIND = (role: string, tone: Tone = "store") => N("bind", "Binding", role, 
 export const SOURCE_SCHED_LEAD_SHORT: ShortExplainerSpec = {
   id: "k8sn-sched",
   tag: "schedulePod",
-  question: "원문은 어떻게 고를까?",
+  question: "코드에서는 어떤 순서로 고를까?",
   scenes: [
     {
       label: "거르기",
@@ -197,7 +197,7 @@ const SYNC = (role: string, tone: Tone = "base") => N("sync", "sync 루프", rol
 export const SOURCE_KUBELET_LEAD_SHORT: ShortExplainerSpec = {
   id: "k8sn-kubesrc",
   tag: "kubelet 원문",
-  question: "원문 어디가 일할까?",
+  question: "어떤 코드가 실행될까?",
   scenes: [
     {
       label: "받기",
@@ -339,7 +339,7 @@ export const REVIEW_LEAD_SHORT: ShortExplainerSpec = {
     },
     {
       label: "엇갈림",
-      title: "status는 끊기고 Lease만 오면",
+      title: "상태 보고는 끊기고 Lease만 갱신된다면",
       subtitle: "문제 3",
       diagram: { nodes: [Q1("삭제 시각?"), Q2("축출 속도?"), Q3("Ready는?", "accent"), CASE("worker 셋")], edges: [{ from: "case", to: "q1" }, { from: "case", to: "q2" }, { from: "case", to: "q3" }], highlight: ["q3"] },
       takeaway: "**문제 3**은 Ready 값과 스케줄 가능 여부를 묻는다",

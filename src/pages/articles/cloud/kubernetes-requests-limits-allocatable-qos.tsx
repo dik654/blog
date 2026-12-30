@@ -109,7 +109,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
         </section>
 
         <section id="scheduling-sum" data-teach-level="1" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 노드가 18%만 써도 requests 합이 차면 Pending</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. CPU 사용률이 18%여도 requests의 합이 한도에 이르면 Pod는 Pending으로 남는다</h2>
           <AllocatableLedgerViz />
           <div className={prose}>
             <p>
@@ -131,7 +131,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
         </section>
 
         <section id="names" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. 예약은 requests, 상한은 limits, 노드 몫은 Allocatable</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. requests와 limits는 Pod의 자원을 정하고 Allocatable은 노드가 내줄 수 있는 양을 나타낸다</h2>
           <ShortExplainer spec={NAMES_LEAD_SHORT} />
           <div className={prose}>
             <p>앞에서 본 숫자에 표준 이름을 붙여 보자. 컨테이너가 확보해 달라는 양이 requests로, scheduler의 Filter 단계와 노드 장부에만 쓰인다. 컨테이너가 넘을 수 없는 양인 limits는 kubelet이 cgroup에 쓰고, 노드가 Pod 전체에 내주는 양인 Allocatable은 Capacity에서 예약과 eviction 하한을 뺀 값이다.</p>
@@ -149,7 +149,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
         </section>
 
         <section id="cpu-throttle" data-teach-level="3" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. CPU limit 500m은 100ms마다 50ms, 스레드 4개면 12.5ms 만에 끝</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. CPU 한도 500m은 100ms마다 50ms이고 스레드 4개가 동시에 쓰면 12.5ms 만에 소진된다</h2>
           <ThrottlePeriodViz />
           <div className={prose}>
             <p>
@@ -168,7 +168,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
           </div>
           <CalculationWalkthrough
             title="limit 500m · request 500m이 cgroup 값이 되는 과정"
-            question="kubelet은 500m을 커널의 어떤 숫자로 바꾸고, 스레드 4개는 몇 ms 만에 quota를 다 쓸까?"
+            question="kubelet이 500m을 어떤 커널 설정값으로 바꾸며, 스레드 4개는 할당량을 몇 ms 만에 소진할까?"
             scope="helpers_linux.go의 MilliCPUToQuota·MilliCPUToShares와 cgroup_manager_linux.go의 getCPUWeight를 기본 period 100ms로 따라간다. 스레드가 쉬지 않고 돈다는 것은 가정이다."
             steps={[
               { label: "quota", expression: "500 × 100,000 ÷ 1,000", result: "50,000μs", reason: "limit은 μs 단위의 CPU 시간이 된다. 최소값이 1,000μs라서 10m 아래 limit은 10m처럼 동작한다." },
@@ -187,7 +187,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
         </section>
 
         <section id="memory-limit" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. memory limit은 멈추는 대신 137로 끝낸다. 다만 바로는 아니다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 메모리 한도를 넘은 직후가 아니라 나중에 종료 코드 137이 나타날 수 있는 이유</h2>
           <MemoryLimitPathViz />
           <div className={prose}>
             <p>
@@ -218,7 +218,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
         </section>
 
         <section id="eviction-order" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. 노드가 모자라면 requests를 넘긴 Pod부터. QoS 순서가 아니다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 노드에 자원이 부족할 때 요청량을 초과한 Pod와 QoS의 관계</h2>
           <ShortExplainer spec={EVICTION_LEAD_SHORT} />
           <div className={prose}>
             <p>
@@ -253,7 +253,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
         </section>
 
         <section id="admission" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. Deployment는 있는데 Pod가 없다면, admission의 403일 수 있다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. Deployment가 있어도 등록 요청이 403으로 거절되면 Pod가 만들어지지 않는다</h2>
           <AdmissionPathViz />
           <div className={prose}>
             <p>requests·limits는 Pod가 API 서버에 들어오는 순간에도 검사를 받는다. namespace에 LimitRange가 있으면 admission controller가 빠진 request·limit을 기본값으로 채우고, 범위를 벗어난 값은 403 Forbidden으로 거절한다. 검사는 Pod admission 때만 하니 LimitRange를 나중에 바꿔도 이미 도는 Pod는 그대로다.</p>
@@ -268,7 +268,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
         </section>
 
         <section id="source-trace" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 원문: requests를 빼서 비교하고, limit은 μs로 바꾸고, 하한은 기본값으로</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 소스 코드에서 자원 요청량과 가용량을 비교하고 상한을 μs로 환산하는 과정</h2>
           <ShortExplainer spec={SOURCE_LEAD_SHORT} />
           <div className={prose}>
             <p>4절의 판정은 Kubernetes v1.37.1의 pkg/scheduler/framework/plugins/noderesources/fit.go에 있는 fitsRequest(710행)다.

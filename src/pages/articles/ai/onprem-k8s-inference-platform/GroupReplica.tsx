@@ -6,7 +6,7 @@ import RolloutCapacityViz from "./viz/RolloutCapacityViz";
 export default function GroupReplica() {
   return (
     <section id="group-replica" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">큰 모델에서는 복제본 하나가 여러 Pod 묶음이다</h2>
+      <h2 className="mb-6 text-2xl font-bold">큰 모델에서는 파드(Pod) 여러 개가 복제본 하나를 이룬다</h2>
       <GroupViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">

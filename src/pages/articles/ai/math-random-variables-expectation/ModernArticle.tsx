@@ -87,7 +87,7 @@ assumptions={["이 글의 Ω는 유한하며 각 결과에 숫자 하나를 배�
 <ExplainedFormula question="기록별 확률에서 값별 확률로 옮길 때 무엇을 합할까?" idea="먼저 원하는 숫자로 가는 입력만 고른다. 그 입력들에 원래 배정된 비중을 더하면 값의 확률이 된다."
 formula={String.raw`p_X(x)=P(X=x)=\sum_{\omega:X(\omega)=x}P(\{\omega\})`}
 annotatedFormula={String.raw`\begin{gathered}p_X(x)=P(X=x)=\sum_{\underbrace{\omega:X(\omega)=x}_{\text{같은 값으로 가는 기록}}}\underbrace{P(\{\omega\})}_{\text{원래 비중}}\\p_X(1)=P(\{HT\})+P(\{TH\})=\frac14+\frac14=\frac12\end{gathered}`}
-mobileFormula={String.raw`\begin{gathered}p_X(x)=P(X=x)\\[8pt]=\sum_{\underbrace{\omega:X(\omega)=x}_{\text{같은 값으로 가는 기록}}}\underbrace{P(\{\omega\})}_{\text{원래 비중}}\\[8pt]p_X(1)=P(\{HT\})+P(\{TH\})\\[8pt]=\frac14+\frac14=\frac12\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}p_X(x)=P(X=x)\\[8pt]=\sum_{\underbrace{\omega:X(\omega)=x}_{\text{같은 값을 내는 기록}}}\underbrace{P(\{\omega\})}_{\text{원래 비중}}\\[8pt]p_X(1)=P(\{HT\})\\[3pt]{}+P(\{TH\})\\[8pt]=\frac14+\frac14=\frac12\end{gathered}`}
 operations={[{expression:String.raw`p_X(0)+p_X(1)+p_X(2)=1/4+1/2+1/4=1`,annotation:["어느 기록도 잃거나 중복하지 않았으므로 값별 확률의 합도 1이다."]}]}
 terms={[{symbol:"pₓ(x)",name:"값의 확률",description:"X가 숫자 x인 사건의 확률이다."}]}
 assumptions={["점확률을 합하는 마지막 식은 이산 표본공간에 적용한다.","연속 모형에서는 개별 점의 확률을 모두 더하는 이 식으로 대신하지 않는다."]} interpretation="값 1의 확률이 더 큰 이유는 숫자 1 자체의 성질이 아니라 그 값으로 들어오는 원래 기록들의 비중이다." />
@@ -123,7 +123,7 @@ assumptions={["유한 표본공간의 합이다. 일반 이산 변수의 유한 
 <ExplainedFormula question="독립이 아닌데도 합과 고정 배수를 밖으로 꺼낼 수 있는 이유는 무엇일까?" idea="같은 기록의 비중을 곱한 합에서 분배법칙을 쓴다. 결합확률을 두 확률의 곱으로 바꾸는 단계는 없다."
 formula={String.raw`\mathbb E[aX+bY]=a\mathbb E[X]+b\mathbb E[Y]`}
 annotatedFormula={String.raw`\begin{gathered}\mathbb E[aX+bY]=\sum_\omega\bigl(aX(\omega)+bY(\omega)\bigr)P(\{\omega\})\\=a\underbrace{\sum_\omega X(\omega)P(\{\omega\})}_{\mathbb E[X]}+b\underbrace{\sum_\omega Y(\omega)P(\{\omega\})}_{\mathbb E[Y]}\\\mathbb E[2X+3Y]=2\cdot1+3\cdot1=5\end{gathered}`}
-mobileFormula={String.raw`\begin{gathered}\mathbb E[aX+bY]\\[8pt]=\sum_\omega(aX(\omega)+bY(\omega))P(\{\omega\})\\[8pt]=a\underbrace{\sum_\omega X(\omega)P(\{\omega\})}_{\mathbb E[X]}\\[8pt]{}+b\underbrace{\sum_\omega Y(\omega)P(\{\omega\})}_{\mathbb E[Y]}\\[8pt]\mathbb E[2X+3Y]=2\cdot1+3\cdot1=5\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}\mathbb E[aX+bY]\\[8pt]=\sum_\omega(aX(\omega){+}bY(\omega))\\[3pt]{}\qquad\cdot P(\{\omega\})\\[8pt]=a\underbrace{\sum_\omega X(\omega)P(\{\omega\})}_{\mathbb E[X]}\\[8pt]{}+b\underbrace{\sum_\omega Y(\omega)P(\{\omega\})}_{\mathbb E[Y]}\\[8pt]\mathbb E[2X+3Y]\\[4pt]=2\cdot1+3\cdot1=5\end{gathered}`}
 operations={[{expression:String.raw`\mathbb E[2X+3]=2\mathbb E[X]+3=5`,annotation:["상수 3은 어느 기록에서도 같고 전체 비중의 합은 1이므로 평균도 3이다."]}]}
 terms={[{symbol:"a,b",name:"고정된 배수",description:"결과에 따라 바뀌지 않는 상수다."}]}
 assumptions={["관련 변수의 절댓값 기댓값이 유한하다.","X와 Y의 독립은 필요하지 않다. 결과에 따라 바뀌는 계수를 그대로 밖으로 꺼내지는 않는다."]} interpretation="유한한 표에서는 각 행의 덧셈을 두 열의 합으로 분배하는 대수다. 일반 경우에도 적분 가능성이라는 조건 아래 같은 선형성을 쓴다." />

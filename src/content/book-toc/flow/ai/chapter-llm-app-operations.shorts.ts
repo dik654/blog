@@ -23,7 +23,8 @@ function focus(active: number, roles: Partial<Record<number, string>> = {}) {
     role: roles[i] ?? slot.role,
     tone: i === active ? "accent" : i < active ? "base" : "muted",
   }));
-  const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 캐시 적중으로 생성이 생략된 요청과 생성에 900ms가 걸린 요청을 잇지 않는다.
+  const edges = active === 1 || active === 2 ? [{ from: "req", to: SLOTS[active].id }] : [];
   const last = edges[edges.length - 1];
   return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[active].id] };
 }
@@ -55,18 +56,18 @@ export const LLM_APP_OPERATIONS_FLOW_SHORT: ShortExplainerSpec = {
       label: "13.2",
       title: "뜻이 같은 질문에는 저장한 답을 다시 쓴다",
       subtitle: "13.2 · key, 기준, 만료",
-      diagram: focus(2, { 0: "언제까지 환불?" }),
+      diagram: focus(2, { 0: "언제까지 환불?", 2: "모델 호출 생략" }),
       takeaway: "**응답 캐시**는 아낀 만큼 오답도 살핀다",
-      narration: "저장해 둔 환불 기간 질문과 새 질문의 유사도가 기준을 넘는다. 응답 캐시는 검색과 모델 호출을 건너뛰지만, 기준을 낮추거나 오래 두면 틀린 답이 나간다.",
+      narration: "저장해 둔 환불 기간 질문과 새 질문의 유사도는 0.97로 기준 0.95를 넘는다. 응답 캐시는 검색과 모델 호출을 건너뛰지만, 기준을 낮추거나 오래 두면 틀린 답이 나간다.",
       mentions: ["응답 캐시", "환불"],
     },
     {
       label: "13.3",
       title: "요청 하나의 시간을 구간으로 나눠 본다",
       subtitle: "13.3 · trace와 drift",
-      diagram: focus(3),
+      diagram: focus(3, { 0: "총 1,680ms", 3: "마지막 생성 900ms" }),
       takeaway: "**운영 관측**은 느린 구간부터 가리킨다",
-      narration: "1,680ms가 걸린 요청을 펼치면 마지막 생성이 900ms다. 운영 관측은 구간마다 시간을 남기고, 입력과 품질이 시간이 지나며 달라지는지도 본다.",
+      narration: "이번에는 모델이 새로 답한 요청을 본다. 전체 1,680ms 중 마지막 생성에 900ms가 걸렸다. 운영 관측은 구간마다 시간을 남기고, 입력과 품질이 시간이 지나며 달라지는지도 본다.",
       mentions: ["운영 관측"],
     },
     {

@@ -7,7 +7,7 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Attention은 필요한 정보를 그때그때 다시 고르는 방법이다
+        어텐션은 매번 필요한 정보를 다시 고른다
       </h2>
       <AttentionPipelineViz />
 
@@ -31,7 +31,7 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>모든 attention이 공유하는 세 단계</h3>
+        <h3>어텐션의 세 가지 공통 단계</h3>
         <p>
           먼저 query와 각 key가 얼마나 관련 있는지 score를 계산한다. 그 score를 softmax로 정규화하면 합이 1인 weight가 된다. 마지막으로 같은 위치의
           value를 가중합해 현재 query에 필요한 context를 만든다. 여기서 query는 “무엇을 찾는가”, key는 “각 위치가 어떤 정보를 대표하는가”, value는

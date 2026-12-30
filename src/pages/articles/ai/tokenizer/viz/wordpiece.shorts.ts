@@ -47,12 +47,17 @@ export const WORDPIECE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "UNK",
-      title: "끝까지 못 덮으면 단어 전체가 UNK가 될 수 있다",
-      subtitle: "실패했을 때의 정책도 입력 계약이다",
-      diagram: { nodes: [WORD, RANGE, LIST, C0, C2, C7, UNK], edges: [{ from: "c7", to: "unk", dashed: true }], highlight: ["unk"] },
-      takeaway: "남은 글자를 못 덮으면 앞 조각을 버리고 **[UNK]**가 된다",
-      narration: "남은 글자를 덮는 조각이 없으면 전통적인 BERT 방식은 앞에서 찾은 조각도 버리고 단어 전체를 [UNK]로 바꿀 수 있다. 바이트 대체가 있는 tokenizer와 다르므로 vocabulary에 없는 글자를 직접 넣어 확인한다.",
-      mentions: ["[UNK]", "단어"],
+      title: "남은 ness를 읽을 조각이 없다면 어떻게 될까?",
+      subtitle: "다른 어휘표로 unhappiness를 읽는 예",
+      diagram: {
+        nodes: [WORD, RANGE, LIST, C0, C2, N("c7", "커서 7", "맞는 조각 없음", C[1], R[2], "warn"), UNK],
+        edges: [{ from: "word", to: "range" }, { from: "range", to: "c0" }, { from: "c0", to: "c2" }, { from: "c2", to: "c7" }, { from: "c7", to: "unk", dashed: true }],
+        pulses: [{ from: "c7", to: "unk", kind: "request" }],
+        highlight: ["c7", "unk"],
+      },
+      takeaway: "전통적인 BERT 방식은 **단어** 전체를 **[UNK]** 하나로 바꿀 수 있다",
+      narration: "다른 어휘표에서 un과 ##happi까지 찾았지만 커서 7에서 남은 ness를 읽을 조각이 없다고 하자. 전통적인 BERT 방식은 앞서 찾은 조각도 버리고 단어 전체를 [UNK]로 바꿀 수 있다. 바이트로 대체하는 방식과 결과가 다를 수 있으므로 어휘표에 없는 글자도 넣어 확인한다.",
+      mentions: ["커서 7", "[UNK]", "단어"],
     },
   ],
 };

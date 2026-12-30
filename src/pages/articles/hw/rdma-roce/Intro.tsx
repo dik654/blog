@@ -7,7 +7,7 @@ export default function Intro() {
     <section id="overview" className="mb-16 scroll-mt-20 space-y-7">
       <header className="space-y-3">
         <p className="text-sm font-semibold text-primary">먼저 등록한 memory 범위 하나와 NIC의 DMA를 본다</p>
-        <h2 className="text-3xl font-bold tracking-tight">RDMA는 CPU를 없애지 않고 control과 반복 data movement를 나눈다</h2>
+        <h2 className="text-3xl font-bold tracking-tight">RDMA에서는 CPU의 제어와 반복적인 데이터 전송을 분리한다</h2>
       </header>
       <ShortExplainer spec={RDMA_OVERVIEW_SHORT} />
       <p className="text-lg leading-8 text-foreground/90">

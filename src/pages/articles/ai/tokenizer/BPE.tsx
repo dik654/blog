@@ -22,7 +22,7 @@ export default function BPE() {
         idea={<>현재 corpus segmentation에서 이웃한 symbol pair의 발생 횟수를 모두 센 뒤 가장 많은 pair를 고른다. 병합하면 corpus 표현이 바뀌므로 다음 round의 count도 달라진다.</>}
         formula={String.raw`(a^*,b^*)=\arg\max_{(a,b)\in\mathcal P}\operatorname{count}_{\mathcal C}(a,b)`}
         annotatedFormula={String.raw`\underbrace{(a^*,b^*)}_{\text{새 token이 될 pair}}=\underbrace{\arg\max_{(a,b)\in\mathcal P}}_{\text{인접 pair 중 1등}}\underbrace{\operatorname{count}_{\mathcal C}(a,b)}_{\text{corpus 등장 횟수}}`}
-        mobileFormula={String.raw`\underbrace{(a^*,b^*)}_{\text{합칠 쌍}}=\underbrace{\arg\max_{(a,b)\in\mathcal P}}_{\text{최빈 쌍}}\underbrace{\operatorname{count}_{\mathcal C}(a,b)}_{\text{등장 횟수}}`}
+        mobileFormula={String.raw`\begin{gathered}\underbrace{(a^*,b^*)}_{\text{합칠 쌍}}\\[10pt]=\underbrace{\arg\max_{(a,b)\in\mathcal P}}_{\text{최빈 쌍}}\underbrace{\operatorname{count}_{\mathcal C}(a,b)}_{\text{등장 횟수}}\end{gathered}`}
         operations={[
           { expression: String.raw`(a^*,b^*)`, annotation: ["고른 pair는 새 symbol ab가 되어", "vocabulary에 항목 하나로 추가된다"] },
           { expression: String.raw`\arg\max_{(a,b)\in\mathcal P}`, annotation: ["현재 segmentation에서 실제로", "이웃한 pair 후보 가운데 1등을 고른다"] },
@@ -37,7 +37,7 @@ export default function BPE() {
         interpretation="BPE는 merge 당시의 local frequency를 보존한다. token의 형태소성이나 downstream 효용을 직접 최적화하는 식은 아니어서, corpus와 pre-tokenizer가 바뀌면 merge 결과도 달라진다."
       />
       <div className={PROSE}>
-        <h3 id="byte-level-tokenization" className="scroll-mt-20">byte 단위 토큰화는 기본 글자를 byte 256개로 고정한다</h3>
+        <h3 id="byte-level-tokenization" className="scroll-mt-20">바이트 단위 토큰화는 256가지 바이트에서 시작한다</h3>
         <p className="leading-7">
           byte-level tokenization은 character나 subword 대신 UTF-8 byte 값 0~255를 초기 alphabet으로 삼는다. 어떤 입력이든 결국 byte 열로 표현되므로, training vocabulary에 없던 문자열도 처음부터 알려진 256개 base token만으로 완전히 표현할 수 있다. unknown 문자를 위한 fallback 규칙이 따로 필요 없어 UNK 비율이 정확히 0이 된다.
         </p>

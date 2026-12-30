@@ -12,7 +12,7 @@ export default function Protocols() {
   return (
     <>
       <section id="snmp" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 묻는 길과 알리는 길: SNMP polling과 trap</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. SNMP는 주기적으로 묻는 폴링과 장비가 알리는 트랩을 함께 쓴다</h2>
         <ShortExplainer spec={SNMP_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -93,7 +93,7 @@ export default function Protocols() {
       </section>
 
       <section id="syslog" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. syslog: 사건의 글은 장비 밖 한곳으로</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. syslog로 여러 장비의 기록을 한곳에 모은다</h2>
         <ShortExplainer spec={SYSLOG_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

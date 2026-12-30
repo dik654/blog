@@ -40,7 +40,7 @@ export default function Opening() {
       </section>
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 숫자가 모이고 걸러져 사람을 깨우기까지 여섯 칸</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 지표를 모으고 걸러 담당자를 호출하기까지 여섯 단계</h2>
         <ShortExplainer spec={BLACKBOX_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -86,7 +86,7 @@ export default function Opening() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 라벨 하나가 만든 줄"
+          title="라벨 하나를 추가하면 시계열이 몇 개 더 생길까?"
           question="user_id 라벨 하나를 더하면 저장소 메모리는 얼마가 될까?"
           scope="주문 API의 요청 수 지표 하나와 그 지표를 모으는 저장소 한 대만 센다. 같은 저장소의 다른 지표는 계산에서 뺀다."
           steps={[

@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/serving-latency-metrics-and-slo(2권 1부 32.3). 장 층(chapter:run-measure-size)의 "지연 측정" 칸(C0·R1)을 확대한 그림이다.
+ * 글 머리 큰 그림: ai/serving-latency-metrics-and-slo(2권 1부 1장 1.3). 장 층(chapter:run-measure-size)의 "지연 측정" 칸(C0·R1)을 확대한 그림이다.
  * 무대 틀: 주인공 "요청 하나"(분홍 원)는 C0·R0에 있고, 첫 장면은 장 층 상태(보낸 시각 0초, 아래 "지연 측정" 200ms 멈춤)에서 시작한다.
  * 나머지 상자는 오른쪽 위 → 오른쪽 아래 → 왼쪽 → 셋째 줄 길을 따라 놓이고, 장면마다 같은 요청의 기록이 다음 모양으로 바뀐다.
  * 숫자는 모두 글의 값(대부분 설명용 가정)이다.
@@ -38,7 +38,7 @@ function scene(label: string, title: string, subtitle: string, reqRole: string, 
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-latency-slo",
-  tag: "32.3 지연 측정",
+  tag: "1.3 지연 측정",
   question: "요청은 어디서 늦나?",
   scenes: [
     {

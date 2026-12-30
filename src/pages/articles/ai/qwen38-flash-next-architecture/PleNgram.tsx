@@ -8,7 +8,7 @@ import DilatedConvStateViz from "./viz/DilatedConvStateViz";
 export default function PleNgram({ onCodeRef }: { onCodeRef: (key: string, ref: CodeRef) => void }) {
   return (
     <section id="ple-ngram" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">한 층에만 붙은 n-gram 임베딩, 표는 51B</h2>
+      <h2 className="mb-6 text-2xl font-bold">한 층에만 붙은 n-그램 임베딩 표의 크기는 51B다</h2>
       <PleNgramViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">

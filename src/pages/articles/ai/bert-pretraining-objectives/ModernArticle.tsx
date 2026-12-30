@@ -13,17 +13,16 @@ export default function BertObjectivesArticle() {
     <div className="space-y-16">
       <NlpFoundationLocator
         current="objective"
-        question="NSP·SOP·RTD가 모두 encoder pretraining이라면, 실제로 달라지는 정답 단위와 negative example은 무엇일까?"
-        fixture="A→B, B→A, generator가 바꾼 token 세 사례를 sequence label과 token label로 나누어 추적한다."
+        question="인코더를 사전 학습하는 NSP·SOP·RTD는 어떤 단위로 정답을 붙이고 오답 예시를 어떻게 만들까?"
+        fixture="A→B, B→A, 생성기가 바꾼 토큰 세 사례에서 문장 쌍에 붙는 라벨과 토큰에 붙는 라벨을 구분한다."
         parentHref="/cs/ai/bert-mlm-corruption#objective"
-        parentLabel="선택된 token 위치에서 계산하는 MLM objective"
+        parentLabel="선택한 토큰 위치에서 계산하는 MLM의 학습 목표"
         secondaryHref="/cs/ai/bert#visibility"
-        secondaryLabel="공통으로 재사용하는 양방향 encoder"
+        secondaryLabel="공통으로 쓰는 양방향 인코더"
       />
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          BERT 후속 objective는 label을 붙이는 위치와 negative를 만드는 방법이
-          다르다
+          BERT 이후의 학습 목표는 정답을 붙일 위치와 오답 예시를 만드는 방식이 다르다
         </h2>
         <BertObjectiveViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -39,7 +38,7 @@ export default function BertObjectivesArticle() {
       </section>
       <section id="nsp-sop" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          NSP는 다음/random 문서를, SOP는 같은 문서의 정상/역순을 분류한다
+          NSP는 다음 문장인지, SOP는 같은 문서에서 순서를 바꿨는지 구별한다
         </h2>
         <PairConstructionViz />
         <TermBreakdown
@@ -72,6 +71,11 @@ export default function BertObjectivesArticle() {
           }
           formula={String.raw`L_{pair}=-y\log p-(1-y)\log(1-p)`}
           annotatedFormula={String.raw`\begin{aligned}p&=\underbrace{\sigma(w^\top h_{\mathrm{CLS}}+b)}_{\text{CLS state를 pair label 확률로 변환}}\\L_{\mathrm{pair}}&=\underbrace{-y\log p}_{\text{positive pair가 낮으면 penalty}}\\&\quad\underbrace{-(1-y)\log(1-p)}_{\text{negative pair가 높으면 penalty}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{aligned}
+            p&=\underbrace{\sigma(w^\top h_{\mathrm{CLS}}+b)}_{\substack{\text{CLS state를}\\[2pt]\text{pair label 확률로 변환}}}\\[9pt]
+            L_{\mathrm{pair}}&=\underbrace{-y\log p}_{\substack{\text{positive pair가}\\[2pt]\text{낮으면 penalty}}}\\[9pt]
+            &\quad\underbrace{-(1-y)\log(1-p)}_{\substack{\text{negative pair가}\\[2pt]\text{높으면 penalty}}}
+          \end{aligned}`}
           operations={[
             {
               expression: String.raw`w^\top h_{\mathrm{CLS}}+b`,
@@ -120,7 +124,7 @@ export default function BertObjectivesArticle() {
       </section>
       <section id="rtd" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          RTD는 각 위치에서 generator가 바꾼 token인지 검사한다
+          RTD는 각 위치의 토큰이 생성기가 바꾼 것인지 판별한다
         </h2>
         <ShortExplainer spec={BPO_RTD} />
         <TermBreakdown
@@ -157,6 +161,11 @@ export default function BertObjectivesArticle() {
           }
           formula={String.raw`L_{RTD}=\sum_i BCE(r_i,D_i(\widetilde x))`}
           annotatedFormula={String.raw`\begin{aligned}r_i&=\underbrace{\mathbf1[\widetilde x_i=x_i]}_{\text{현재 input token이 원본인지 label 생성}}\\d_i&=\underbrace{D_\theta(\widetilde x)_i}_{\text{각 위치의 original 확률 예측}}\\L_{\mathrm{RTD}}&=\underbrace{\sum_{i\in V}\operatorname{BCE}(r_i,d_i)}_{\text{eligible 위치의 binary signal을 누적}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{aligned}
+            r_i&=\underbrace{\mathbf1[\widetilde x_i=x_i]}_{\substack{\text{현재 input token이}\\[2pt]\text{원본인지 label 생성}}}\\[9pt]
+            d_i&=\underbrace{D_\theta(\widetilde x)_i}_{\substack{\text{각 위치의}\\[2pt]\text{original 확률 예측}}}\\[9pt]
+            L_{\mathrm{RTD}}&=\underbrace{\sum_{i\in V}\operatorname{BCE}(r_i,d_i)}_{\substack{\text{eligible 위치의}\\[2pt]\text{binary signal을 누적}}}
+          \end{aligned}`}
           operations={[
             {
               expression: String.raw`\mathbf1[\widetilde x_i=x_i]`,
@@ -207,7 +216,7 @@ export default function BertObjectivesArticle() {
       </section>
       <section id="comparison" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Model family 전체 결과를 objective 하나의 효과로 줄여 읽지 않는다
+          모델 사이의 성능 차이를 학습 목표 하나로 설명할 수 있을까?
         </h2>
         <ShortExplainer spec={BPO_COMPARE} />
         <TermBreakdown

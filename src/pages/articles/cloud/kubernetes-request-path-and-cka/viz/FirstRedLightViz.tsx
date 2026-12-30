@@ -16,21 +16,21 @@ const TRANSITIONS = [
 
 const SCENES = [
   {
-    label: "Pod에 node 이름이 없음",
+    label: "Pod에 노드 이름이 없음",
     summary: "첫 빨간불 · 2번 전환",
     red: 1,
     look: "배치 condition과 event",
     note: "아직 실행할 자리를 고르지 못했으니 container log를 볼 때가 아니다. 뒤의 Pending Pod 추적 실습 예시 출력(실측 아님)에서 세 번째 checkout Pod는 PodScheduled=False와 Insufficient cpu로 이 전환에서 멈춘다.",
   },
   {
-    label: "node는 정해졌지만 실행 공간이 없음",
+    label: "노드 배정 뒤 실행 공간이 없음",
     summary: "첫 빨간불 · 3번 전환",
     red: 2,
     look: "node 안의 실행 담당자",
     note: "배치까지는 성공했다. sandbox는 container가 돌 실행 공간인데, 이것이 없으면 node 안의 실행 담당자와 runtime을 본다.",
   },
   {
-    label: "container는 돌지만 준비 확인 실패",
+    label: "컨테이너 실행 뒤 준비 검사 실패",
     summary: "첫 빨간불 · 5번 전환",
     red: 4,
     look: "애플리케이션과 그 의존 서비스",

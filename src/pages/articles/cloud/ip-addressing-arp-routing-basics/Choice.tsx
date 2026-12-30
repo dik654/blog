@@ -31,7 +31,7 @@ export default function Choice() {
   return (
     <>
       <section id="route-choice" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">9. 경로가 겹칠 때: 가장 길게 맞는 것부터</h2>
+        <h2 className="mb-6 text-2xl font-bold">9. 경로가 겹치면 목적지 주소와 가장 길게 일치하는 경로를 고른다</h2>
         <ShortExplainer spec={ROUTE_CHOICE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -79,7 +79,7 @@ export default function Choice() {
       </section>
 
       <section id="ecmp" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. 비용이 같은 길은 흐름 단위로 나눠 쓴다</h2>
+        <h2 className="mb-6 text-2xl font-bold">10. 비용이 같은 경로는 흐름별로 나눠 쓴다</h2>
         <ShortExplainer spec={ECMP_FLOWS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

@@ -5,11 +5,11 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
  * 2부 5장 ‘변화율과 기울기’ 흐름. 부 층 5장 칸(C0·R1)의 확대다: zoom.origin이 그 상자 가운데(66, 99)이고 경로는 "1권 이론 › 왜 되나 › 변화율과 기울기"이다.
  * 장면 i ↔ 본문 절: 5.1 math-functions-composition, 5.2 math-functions-derivatives-gradients, 5.3 math-gradients-jacobians (맨 앞 장면은 도입, target null).
  * 숫자는 모두 해당 글에 있는 값이다: 5.1은 2→7→49, 5.2는 x=3에서의 변화율 6과 두 단계의 배율 14×3=42, 5.3은 (2, −1)에서 입력별 변화율 4와 3.
- * 세 글의 예시 값은 서로 다르다. 주인공 ‘숫자 묶음’은 같은 분홍 원 점으로 이어지고 칸마다 값만 바뀐다.
- * 무대 틀: 숫자 묶음은 C0·R0, 절 상자는 시계 방향으로 굽는 같은 길(C1·R0, C1·R1, C0·R1)에 놓는다.
+ * 세 글의 예시 값은 서로 다르다. 주인공 ‘입력값’은 같은 분홍 원 점으로 이어지고 칸마다 값만 바뀐다.
+ * 무대 틀: 입력값은 C0·R0, 절 상자는 시계 방향으로 굽는 같은 길(C1·R0, C1·R1, C0·R1)에 놓는다.
  */
 const ZOOM = { path: ["1권 이론", "왜 되나", "변화율과 기울기"], origin: { x: 66, y: 99 } } as const;
-const BUNDLE = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "bundle", label: "숫자 묶음", role, x: C[0], y: R[0], tone });
+const BUNDLE = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "bundle", label: "입력값", role, x: C[0], y: R[0], tone });
 const COMP = (tone: ShortNode["tone"] = "muted", role = "계산을 이어 붙이기"): ShortNode => ({ id: "comp", label: "함수와 합성", role, x: C[1], y: R[0], tone });
 const DERIV = (tone: ShortNode["tone"] = "muted", role = "작은 변화의 배율"): ShortNode => ({ id: "deriv", label: "미분·연쇄법칙", role, x: C[1], y: R[1], tone });
 const GRAD = (tone: ShortNode["tone"] = "muted", role = "입력이 여럿일 때"): ShortNode => ({ id: "grad", label: "기울기·야코비안", role, x: C[0], y: R[1], tone });
@@ -20,12 +20,12 @@ export const DERIVATIVES_FLOW_SHORT: ShortExplainerSpec = {
   question: "입력을 조금 바꾸면 결과는 얼마나 달라지고, 입력이 여러 개일 때는 어떻게 나눠 읽을까?",
   scenes: [
     {
-      label: "숫자 묶음",
+      label: "입력값",
       title: "계산을 이어 붙인 뒤 작은 변화가 어떻게 전해지는지 본다",
       subtitle: "장의 흐름: 계산 잇기, 변화율, 입력이 여럿일 때",
-      diagram: { nodes: [BUNDLE("입력"), COMP(), DERIV(), GRAD()], zoom: ZOOM, highlight: ["bundle"] },
+      diagram: { nodes: [BUNDLE("하나 또는 여럿"), COMP(), DERIV(), GRAD()], zoom: ZOOM, highlight: ["bundle"] },
       takeaway: "**입력**을 계산에 넣고, 그 입력을 조금 바꾼 효과를 읽는다",
-      narration: "4장에서 묶은 숫자를 이제 계산에 넣는다. 이 장은 계산 두 개를 잇는 함수 합성, 입력을 조금 바꿨을 때 결과가 몇 배로 달라지는지 재는 미분, 입력이 여러 개일 때 그 비율을 모으는 기울기를 차례로 지난다.",
+      narration: "4장에서는 벡터를 다뤘다. 이제 함수에 수 하나를 넣고, 입력이 여럿인 경우로 넓힌다. 이 장은 계산 두 개를 잇는 함수 합성, 입력을 조금 바꿨을 때 결과가 몇 배로 달라지는지 재는 미분, 입력이 여러 개일 때 그 비율을 모으는 기울기를 차례로 지난다.",
       mentions: ["미분", "기울기"],
     },
     {
@@ -45,12 +45,12 @@ export const DERIVATIVES_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "미분·연쇄법칙",
-      title: "x=3에서 변화율은 6이고 두 단계를 지나면 배율이 곱해진다",
+      title: "제곱 함수의 기울기는 3에서 6, 합성 함수의 기울기는 2에서 42다",
       subtitle: "5.2절 · 한 점 주변의 배율과 연쇄법칙",
       diagram: {
-        nodes: [BUNDLE("3", "base"), COMP(), DERIV("accent", "배율 6, 14×3=42"), GRAD()],
-        edges: [{ from: "bundle", to: "comp" }, { from: "comp", to: "deriv" }],
-        pulses: [{ from: "comp", to: "deriv", kind: "payload" }],
+        nodes: [BUNDLE("3을 제곱", "base"), COMP("base", "2→7→49"), DERIV("accent", "배율 6, 14×3=42"), GRAD()],
+        edges: [{ from: "bundle", to: "deriv" }, { from: "comp", to: "deriv" }],
+        pulses: [{ from: "bundle", to: "deriv", kind: "payload" }, { from: "comp", to: "deriv", kind: "payload" }],
         zoom: ZOOM,
         highlight: ["deriv"],
       },
@@ -64,8 +64,8 @@ export const DERIVATIVES_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "5.3절 · 입력이 여럿일 때 변화율 모으기",
       diagram: {
         nodes: [BUNDLE("(2, −1)", "base"), COMP(), DERIV(), GRAD("accent", "기울기 (4, 3)")],
-        edges: [{ from: "bundle", to: "comp" }, { from: "comp", to: "deriv" }, { from: "deriv", to: "grad" }],
-        pulses: [{ from: "deriv", to: "grad", kind: "payload" }],
+        edges: [{ from: "bundle", to: "grad" }],
+        pulses: [{ from: "bundle", to: "grad", kind: "payload" }],
         zoom: ZOOM,
         highlight: ["grad"],
       },

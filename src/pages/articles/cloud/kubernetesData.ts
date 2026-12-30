@@ -160,7 +160,7 @@ export const kubernetesRequestPathAndCkaData: CloudCertificationArticleData = {
       "replicas: 3이라는 요청을 보내면 첫 담당자가 형식과 권한을 검사해 저장합니다. 다음 담당자는 부족한 Pod를 만들고, 배치 담당자는 실행할 node를 고릅니다. 선택된 node의 담당자는 image를 받아 container를 만들며, 네트워크와 저장장치 담당자가 주소와 volume을 붙입니다.",
       "container가 시작됐다는 사실과 요청을 받을 준비가 됐다는 사실은 다릅니다. 준비 확인을 통과한 Pod 주소만 실제 요청 대상 목록에 들어갑니다. 따라서 각 전환에서 담당자, 성공 조건, 확인할 기록을 따로 봐야 합니다.",
     ] },
-    { id: "case", level: "0", title: "3. 계획 105 req/s가 현실에서는 70 req/s", bridge: "용량이 빈 것은 알았다. 이제 세 번째 Pod가 요청 저장부터 요청 대상 등록까지 이어지는 전환(단계) 가운데 어디서 멈췄는지 찾는 순서를 정할 차례다.", paragraphs: [
+    { id: "case", level: "0", title: "3. 계획 용량 105 req/s와 실제 처리 용량 70 req/s의 차이", bridge: "용량이 빈 것은 알았다. 이제 세 번째 Pod가 요청 저장부터 요청 대상 등록까지 이어지는 전환(단계) 가운데 어디서 멈췄는지 찾는 순서를 정할 차례다.", paragraphs: [
       "(가정) 측정해 보니 Pod 하나가 초당 35건을 처리한다면, 세 개가 다 Ready일 때 계획 용량은 3×35=105건이다. Ready가 둘이면 2×35=70건이어서, 들어오는 90건 가운데 20건은 바로 처리되지 못하고 큐나 거절로 밀린다.",
       "이 셈은 요청이 고르게 나뉘고 세 Pod가 같다는 가정 위의 첫 점검일 뿐 대기열 모형은 아니다. 그래도 ‘두 개는 살아 있다’와 ‘현재 부하를 감당한다’가 다른 주장이라는 것은 이 세 줄로 충분히 드러난다.",
     ] },
@@ -176,38 +176,38 @@ export const kubernetesRequestPathAndCkaData: CloudCertificationArticleData = {
       "API server는 사용자와 모든 component가 쓰는 HTTP API의 중심이고 object의 직렬화된 상태는 etcd에 저장됩니다. scheduler는 아직 node가 없는 Pod를 보고 조건에 맞는 node를 골라 binding을 기록합니다. kubelet은 각 node에서 PodSpec에 맞는 container가 실행되고 건강한지 유지하는 agent입니다.",
       "이 셋은 서로 메모리를 공유하지 않고 API object와 watch로만 조정합니다. 그래서 진단할 때도 내가 보낸 manifest보다 server가 저장해 돌려주는 object, condition과 event를 먼저 읽습니다.",
     ] },
-    { id: "mechanism", level: "4", title: "7. Pending Pod 한 개를 client 성공까지 추적하기", bridge: "공식 문서는 각 component의 책임을 어디까지 적어 둘까? 같은 사건에 대입해 보자.", paragraphs: [
+    { id: "mechanism", level: "4", title: "7. Pending 상태인 Pod 하나를 따라 클라이언트의 요청이 성공할 때까지 확인한다", bridge: "공식 문서에서 각 구성 요소의 역할을 확인하고 앞의 사례에 적용한다.", paragraphs: [
       "먼저 context와 namespace를 확인하고 Deployment·Pod condition·event를 읽는다. PodScheduled=False와 Insufficient cpu가 보이면 image나 network 문제가 아니라 scheduler가 node를 고르기 전에 막힌 것이어서, request나 node capacity를 고친 뒤 새 Pod에 node 이름이 생기는지 확인한다.",
       "이때 scheduler가 비교하는 것은 사용량이 아니라 requests 합과 Allocatable이며, 그 계산은 [requests와 limits 글](/cs/cloud/kubernetes-requests-limits-allocatable-qos#allocatable)에 있다. nodeName이 없는 Pending과 ContainerCreating에서 멈춘 Pending을 가르는 기준은 [Pod 상태와 Event 글](/cs/cloud/kubernetes-pod-states-crashloop-probes-events#pending-two-kinds)이 맡는다.",
       "node가 정해진 뒤에는 kubelet이 container runtime interface(CRI), network plugin(CNI), storage driver(CSI)를 통해 sandbox·주소·volume을 준비한다. 마지막으로 readiness가 통과해 EndpointSlice에 주소가 실리고, 실제 client 요청이 목표 지연 안에 성공해야 사건이 닫힌다.",
       "반대 방향에도 시계가 있다. Pod가 종료될 때 EndpointSlice에서 빠지는 시각과 SIGTERM이 닿는 시각이 어긋나는 경주는 [종료와 롤아웃 글](/cs/cloud/kubernetes-rollout-termination-pdb-drain-hpa#race-and-budget)에서 잰다.",
     ] },
-    { id: "source", level: "5", title: "8. 공식 architecture를 같은 사건의 증거 위치에 대입하기", bridge: "같은 경로를 반복해서 고장 내고 고치는 연습은 CKA 범위와 어떻게 맞물릴까?", paragraphs: [
+    { id: "source", level: "5", title: "8. 공식 구성도에서 장애를 확인할 위치를 찾는다", bridge: "같은 경로를 반복해서 고장 내고 고치는 연습은 CKA 범위와 어떻게 맞물릴까?", paragraphs: [
       "공식 Components 문서는 API server를 HTTP API의 중심, scheduler를 미배치 Pod의 node 선택자, kubelet을 node에서 Pod와 container를 유지하는 agent로 설명한다. 이 설명으로 전환마다 owner를 정하되, 특정 배포판의 process 위치와 log 경로까지 같다고 가정하지는 않는다.",
       "API server readiness가 통과해도 worker runtime과 application은 실패할 수 있고, 반대로 control plane이 잠시 중단돼도 이미 실행 중인 container가 곧바로 모두 종료되는 것은 아니다. 그래서 component health와 workload health는 분리해 기록한다.",
       "노드가 NotReady로 바뀐 뒤 그 위의 Pod가 다른 노드로 옮겨가기까지 50초와 300초가 어떻게 쌓이는지는 [Pod가 Node에 오르고 떨어지는 시계](/cs/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready#notready-clock)에서 볼 수 있다.",
     ] },
-    { id: "comparison", level: "6", title: "9. CKA v1.37 범위를 장애 lab 순서로", bridge: "끝으로, 시험에서 고친 cluster 하나와 현장 책임 사이의 경계를 정해 보자.", paragraphs: [
+    { id: "comparison", level: "6", title: "9. CKA v1.37 시험 범위에 맞춰 장애 실습 순서를 정한다", bridge: "시험에서 확인한 역량과 현장에서 추가로 맡을 책임을 구분한다.", paragraphs: [
       "2026-10-23 Linux Foundation 공식 페이지 기준으로 CKA는 Kubernetes v1.37을 쓰는 2시간 performance-based 시험이다. 영역은 Troubleshooting 30%, Cluster Architecture·Installation·Configuration 25%, Services·Networking 20%, Workloads·Scheduling 15%, Storage 10%로 나뉜다.",
       "같은 다섯 영역을 운영 질문과 공개 장애 사례로 다시 묶은 색인은 [개념 지도의 공개 질문 색인](/cs/cloud/kubernetes-concept-map#interview-index)에 있다.",
       "입문 강의가 object와 application 전체 지도를 준다면, CKA 학습은 여기에 제한 시간 안에 상태를 확인하고 실제로 고치는 반복을 더한다. 연습할 때는 Service·CoreDNS·Gateway API를 client 경로에, kubeadm·HA·etcd를 control-plane lifecycle에, volume을 Pod 실행 경로의 storage 전환에 놓는다.",
     ] },
-    { id: "limits", level: "7", title: "10. 시험에서 고친 cluster 하나는 production 운영 경력이 아니다", bridge: "남겨야 할 것은 상태 이름을 외우는 일이 아니라, 마지막 성공 전환 다음을 증거로 찾는 습관이다.", paragraphs: [
+    { id: "limits", level: "7", title: "10. 시험에서 다룬 클러스터와 실제 서비스 운영은 책임 범위가 다르다", bridge: "남겨야 할 것은 상태 이름을 외우는 일이 아니라, 마지막 성공 전환 다음을 증거로 찾는 습관이다.", paragraphs: [
       "CKA는 명령줄에서 실제 작업을 푸는 좋은 검증이다. 하지만 조직의 변경 승인, 공급자 지원 경계, 장기 용량, backup 보관, 보안 사고와 대규모 upgrade 경험까지 자동으로 증명하지는 않으므로, 시험 lab과 별도로 변경 전 증거, rollback, 사용자 인수 확인을 남긴다.",
       "GPU cluster에서는 한 단계 더 내려간다. device plugin과 GPU Operator가 node software를 준비해도 multi-node collective, RDMA, topology-aware placement와 gang scheduling은 별도로 검증해야 한다. 이 범위는 Kubernetes·Slurm 선택 글과 AI cluster software compatibility 글로 이어진다.",
     ] },
   ],
   overviewFlow: { title: "원하는 개수에서 client 성공까지", steps: [
-    { actor: "API server · etcd", movement: "세 개를 원한다는 요청을 검사해 저장한다.", receives: "읽을 수 있는 desired state" },
-    { actor: "scheduler · kubelet", movement: "미배치 Pod에 node를 정하고 container·network·volume을 준비한다.", receives: "실행 중인 container" },
-    { actor: "readiness · Service", movement: "probe를 통과한 주소만 EndpointSlice에 싣고 client 요청을 보낸다.", receives: "사용자 성공과 지연" },
+    { actor: "API 서버 · etcd", movement: "세 개를 원한다는 요청을 검사해 저장한다.", receives: "저장된 목표 상태" },
+    { actor: "scheduler · kubelet", movement: "아직 배치하지 않은 Pod의 노드를 정하고 컨테이너·네트워크·볼륨을 준비한다.", receives: "실행 중인 컨테이너" },
+    { actor: "readiness · Service", movement: "준비 검사를 통과한 주소로 클라이언트 요청이 가는지 EndpointSlice에서 확인한다.", receives: "사용자 성공과 지연" },
   ] },
-  numericCase: { title: "세 개 중 두 개만 준비된 용량 장부", steps: [
-    { label: "계획 용량", value: "105 req/s", detail: "3개 × process당 35 req/s (가정)" },
+  numericCase: { title: "Pod 세 개 중 두 개만 준비됐을 때의 처리 용량", steps: [
+    { label: "계획 용량", value: "105 req/s", detail: "3개 × 프로세스당 35 req/s (가정)" },
     { label: "실제 용량", value: "70 req/s", detail: "Ready 2개 × 35 req/s (가정)" },
-    { label: "입력과 차이", value: "20 req/s", detail: "90 - 70, queue·거절 후보 (가정)" },
+    { label: "입력과 차이", value: "20 req/s", detail: "90 - 70, 대기하거나 거절될 요청(가정)" },
   ] },
-  decision: { title: "상태별 첫 조사 위치", question: "마지막으로 성공한 전환은 어디일까?", options: [
+  decision: { title: "상태별로 먼저 확인할 곳", question: "마지막으로 성공한 전환은 어디일까?", options: [
     { signal: "Pod가 Pending이고 nodeName이 없다.", choose: "배치 condition과 event", why: "resource·affinity·taint·volume binding 조건부터 본다." },
     { signal: "Node는 정해졌지만 ContainerCreating에서 멈췄다.", choose: "kubelet·runtime·network·volume", why: "sandbox, image, mount와 node plugin의 경계를 확인한다." },
     { signal: "Pod는 Running이지만 Ready가 아니거나 client만 실패한다.", choose: "probe → endpoint → DNS·route", why: "process가 실행되는지와 traffic을 받을 수 있는지를 분리한다." },
@@ -217,7 +217,7 @@ export const kubernetesRequestPathAndCkaData: CloudCertificationArticleData = {
     { term: "Scheduler", description: "아직 node가 없는 Pod를 조건에 맞는 node에 binding합니다.", example: "CPU request를 만족하지 못하면 PodScheduled=False로 남습니다.", boundary: "배치 뒤 container가 실제로 실행됐다는 뜻은 아닙니다." },
     { term: "Kubelet", description: "각 node에서 PodSpec에 맞는 container와 health를 유지하는 agent입니다.", example: "Runtime에 sandbox 생성을 요청하고 probe 결과를 status로 보고합니다.", boundary: "여러 node 중 어느 node를 고르는 기본 scheduler 역할과 다릅니다." },
   ] },
-  algorithm: { title: "Pod에서 client까지 첫 실패 경계 찾기", input: ["cluster context", "namespace=shop", "workload=checkout", "증상=p95 2.1s"], steps: [
+  algorithm: { title: "Pod부터 클라이언트까지 처음 실패한 단계 찾기", input: ["cluster context", "namespace=shop", "workload=checkout", "증상=p95 2.1s"], steps: [
     { code: "context와 namespace를 먼저 출력한다", note: "다른 cluster를 고치는 실수를 막는다." },
     { code: "desired·current·ready replica를 비교한다", note: "control loop가 어느 개수에서 멈췄는지 보인다." },
     { code: "Pod condition과 event에서 첫 false를 찾는다", note: "Pending·Creating·NotReady를 owner 경계로 바꿔 읽는다." },

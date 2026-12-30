@@ -43,7 +43,7 @@ export function DistributionalMapReturn() {
       <p className="text-[10px] font-bold text-primary">언어 표현 지도에 되돌려 놓기</p>
       <p className="mt-2 break-keep text-base font-bold leading-7">단어 벡터는 뜻을 담아 두는 저장소가 아니라 corpus·context·weighting·compression을 거친 측정 결과다.</p>
       <p className="mt-2 text-xs leading-6 text-muted-foreground">다음 글은 이 행렬을 먼저 만들지 않고 local pair를 예측하면서 비슷한 통계를 학습하는 Word2Vec을 따라간다.</p>
-      <Link to="/cs/ai/word2vec" className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">Word2Vec 정본으로 이어가기 →</Link>
+      <Link to="/cs/ai/word2vec" className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">Word2Vec 글로 이어가기 →</Link>
     </aside>
   );
 }

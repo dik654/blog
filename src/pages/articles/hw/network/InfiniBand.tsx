@@ -51,7 +51,7 @@ export default function InfiniBand() {
   return (
     <section id="infiniband" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        InfiniBand와 GPU collective fabric
+        InfiniBand로 GPU 집단 통신망을 구성하고 검수한다
       </h2>
       <div className="not-prose mb-8">
         <ShortExplainer spec={COLL_IB_SHORT} />
@@ -104,7 +104,7 @@ export default function InfiniBand() {
         </div>
 
         <h3 className="mt-8 mb-3 text-xl font-semibold">
-          NDR·XDR 이름만으로 포트 bandwidth를 읽지 않는다
+          NDR·XDR이라는 이름만으로 포트 대역폭을 정할 수 없다
         </h3>
         <p className="leading-7">
           InfiniBand data rate 세대는 lane 속도를 포함한 규격 이름이다. 실제
@@ -121,7 +121,7 @@ export default function InfiniBand() {
           id="nccl-bandwidth-boundary"
           className="mt-8 mb-3 scroll-mt-24 text-xl font-semibold"
         >
-          노드 안과 밖의 topology를 함께 본다
+          노드 안팎의 연결 구조를 보고 algbw·busbw와 실제 전송량을 구분한다
         </h3>
         <div className="not-prose my-6">
           <CollectiveFabricViz />
@@ -205,7 +205,7 @@ export default function InfiniBand() {
           id="nvls-in-switch-reduction"
           className="mt-8 mb-3 scroll-mt-24 text-xl font-semibold"
         >
-          Switch가 더하기를 맡으면 busbw가 link 속도를 넘는다
+          스위치가 덧셈을 맡으면 busbw가 링크 속도를 넘을 수 있다
         </h3>
         <p className="leading-7">
           위 보정 계수 2(n−1)/n은 GPU들이 조각을 서로 보내고 받아 직접 더한다는 가정에서 나온다. nccl-tests 문서도 이 식이 ring이든 tree든

@@ -101,7 +101,7 @@ operations={[{expression:String.raw`|-2+2i|^2=(-2)^2+2^2=8`,annotation:["복소�
 terms={[{symbol:"|X[k]|^2",name:"계수의 제곱 크기",description:"물리적 전력의 단위로 읽으려면 표본률과 정규화 규약까지 밝혀야 한다."}]}
 assumptions={["7절의 DFT 배율을 유지한다."]} interpretation="이 Parseval 관계는 에너지 장부가 맞는지 확인하는 방법이다. 제곱합 하나만 같다고 두 입력이 같아지는 것은 아니다." />
 </section>
-<section id="nyquist-boundary" data-teach-level="6" className="space-y-6"><h2 className="text-2xl font-bold">9 · bin의 번호와 실제 진동수를 구별한다</h2>
+<section id="nyquist-boundary" data-teach-level="6" className="space-y-6"><h2 className="text-2xl font-bold">9 · 주파수 구간의 번호와 실제 진동수를 구별한다</h2>
 <BinRotationViz />
 <p>표본률 8 Hz, 길이 4라면 인접한 bin의 간격은 8/4=2 Hz이다. 전체 복소 출력을 음수 주파수까지 표기하는 흔한 규약에서는 네 bin을 0, 2, −4, −2 Hz로 읽는다. 마지막 자리를 6 Hz라고 적어도 표본 위의 회전은 −2 Hz와 같으므로 별개로 구별한 성분이 아니다.</p>
 <p>짝수 길이의 가운데 bin은 −4 Hz와 +4 Hz가 같은 표본 회전이다. 실수 입력의 절반 스펙트럼은 이를 +4 Hz로 표시할 수 있지만 두 독립 bin이 있는 것은 아니다. 홀수 길이에는 정확히 표본률의 절반인 bin이 없고, 실수 입력의 DC와 짝수 길이의 이 가운데 계수는 실수이다.</p>

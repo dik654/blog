@@ -18,7 +18,7 @@ export default function AdversarialDensityRatiosArticle() {
       <section id="overview" className="scroll-mt-20">
         <span id="two-sources" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">
-          GAN은 두 sample source를 가려내는 문제에서 출발한다
+          GAN은 표본이 두 곳 중 어디에서 왔는지 가리는 문제에서 출발한다
         </h2>
         <AdversarialRatioViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -58,7 +58,7 @@ export default function AdversarialDensityRatiosArticle() {
 
       <section id="optimal-ratio" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          두 density의 합으로 나누는 이유: source 확률로 정규화하기
+          왜 실제 데이터의 확률 밀도를 두 밀도의 합으로 나눌까?
         </h2>
         <RealShareViz />
         <ExplainedFormula
@@ -117,7 +117,7 @@ export default function AdversarialDensityRatiosArticle() {
 
       <section id="training-boundary" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          이상적 ratio와 실제 alternating training은 따로 본다
+          이론상 최적인 비율과 실제로 번갈아 학습하는 과정을 구분한다
         </h2>
         <ShortExplainer spec={RATIO_TRAINING} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

@@ -22,7 +22,7 @@ export default function KimiK3ArchitectureArticle() {
       <section id="overview" className="space-y-6 scroll-mt-20">
         <header className="space-y-3">
           <p className="text-xs font-black tracking-[0.18em] text-primary">00 · 모델 이름보다 먼저 볼 것</p>
-          <h2 className="text-2xl font-black leading-tight sm:text-3xl">K3는 크기 하나가 아니라 세 개의 정보 이동 축을 다시 설계한 모델이다</h2>
+          <h2 className="text-2xl font-black leading-tight sm:text-3xl">K3는 세 방향에서 정보가 오가는 방식을 바꿨다</h2>
         </header>
         <AxisViz />
         <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">2.8T라는 숫자부터 외우면 architecture가 보이지 않는다. 먼저 한 token이 <strong>과거 token</strong>, <strong>이전 layer</strong>, <strong>expert</strong> 사이를 어떻게 이동하는지만 분리한다.</p>
@@ -32,7 +32,7 @@ export default function KimiK3ArchitectureArticle() {
       <section id="axes" className="space-y-6">
         <header className="space-y-3">
           <p className="text-xs font-black tracking-[0.18em] text-primary">01 · 각 축에 질문 하나씩</p>
-          <h2 className="text-2xl font-black leading-tight sm:text-3xl">세 글로 분리해 배운 뒤에만 전체 구조로 다시 조합한다</h2>
+          <h2 className="text-2xl font-black leading-tight sm:text-3xl">세 가지 방법이 전체 구조에서 어떻게 맞물릴까?</h2>
         </header>
         <ShortExplainer spec={AXES_HEAD_SHORT} />
         <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">Sequence 글은 과거를 어떻게 기억하는지, depth 글은 앞선 표현을 어떻게 고르는지, width 글은 어느 expert를 어떤 폭으로 계산하는지에 답한다.</p>
@@ -52,7 +52,7 @@ export default function KimiK3ArchitectureArticle() {
       <section id="configuration" className="space-y-6">
         <header className="space-y-3">
           <p className="text-xs font-black tracking-[0.18em] text-primary">02 · 공식 숫자를 흐름으로 읽기</p>
-          <h2 className="text-2xl font-black leading-tight sm:text-3xl">69 KDA와 24 MLA는 93개 hybrid block이 아니라 93개 main layer다</h2>
+          <h2 className="text-2xl font-black leading-tight sm:text-3xl">KDA 69층과 MLA 24층을 합하면 본체는 모두 93층이다</h2>
         </header>
         <LayerStackViz />
         <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">공개 구성은 23개의 <code>3 KDA + 1 MLA</code> block 뒤에 마지막 MLA 하나를 둔다. 이 구성을 식으로 쓰면 component 수의 장부가 된다.</p>
@@ -120,7 +120,7 @@ export default function KimiK3ArchitectureArticle() {
       <section id="evidence" className="space-y-6">
         <header className="space-y-3">
           <p className="text-xs font-black tracking-[0.18em] text-primary">04 · 무엇이 사실이고 무엇이 해석인가</p>
-          <h2 className="text-2xl font-black leading-tight sm:text-3xl">Configuration·component 실험·전체 scaling claim을 같은 근거로 읽지 않는다</h2>
+          <h2 className="text-2xl font-black leading-tight sm:text-3xl">설정값과 부분 실험만으로 전체 모델의 확장 효과까지 알 수 있을까?</h2>
         </header>
         <ShortExplainer spec={EVIDENCE_HEAD_SHORT} />
         <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">숫자가 정확해 보여도 claim의 범위는 다르다. 공식 config는 재현 사실이고, 작은 model의 ablation은 제한된 비교이며, 2.5×는 architecture·data·training을 합친 전체 결과다.</p>

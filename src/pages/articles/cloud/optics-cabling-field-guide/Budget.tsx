@@ -7,7 +7,7 @@ import { PROSE, RefTable } from "./parts";
 export default function Budget() {
   return (
     <section id="link-budget" data-teach-level="5" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">3. 500m라고 적혀 있어도 닿지 않는 이유: 손실 예산</h2>
+      <h2 className="mb-6 text-2xl font-bold">3. 500m 사양의 광 모듈도 손실 예산을 넘으면 연결되지 않는다</h2>
         <ShortExplainer spec={BUDGET_SHORT} />
       <div className={PROSE}>
         <p className="text-lg leading-8">

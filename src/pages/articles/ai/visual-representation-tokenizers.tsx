@@ -20,7 +20,7 @@ export default function VisualRepresentationTokenizersArticle() {
       <DiffusionLearningLocator current="representation" />
       <section id="objective" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          image를 token으로 줄일 때 무엇이 남는가
+          이미지를 토큰으로 압축하면 어떤 정보가 남을까?
         </h2>
         <VisualRepresentationMap />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -42,7 +42,7 @@ export default function VisualRepresentationTokenizersArticle() {
 
       <section id="reconstruction" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Reconstruction latent: 계산량을 줄인 대가로 생기는 복원 상한
+          잠재 표현을 압축하면 계산은 줄지만 복원할 수 있는 정보도 줄어든다
         </h2>
         <LatentGridViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -97,7 +97,7 @@ N_z&=\underbrace{\frac{H}{f}\frac{W}{f}}_{\substack{\text{두 공간축을 각�
 
       <section id="semantic" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Semantic encoder: pixel 복사 대신 task에 필요한 불변성 배우기
+          의미 인코더는 과제와 무관한 변화에 흔들리지 않는 표현을 배운다
         </h2>
         <InvarianceViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -149,7 +149,7 @@ N_z&=\underbrace{\frac{H}{f}\frac{W}{f}}_{\substack{\text{두 공간축을 각�
 
       <section id="world-state" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          월드모델의 state는 행동의 결과를 예측할 수 있어야 한다
+          월드모델의 상태로 행동의 결과를 예측할 수 있어야 한다
         </h2>
         <ShortExplainer spec={VIS_REP_STATE} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

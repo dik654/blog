@@ -29,8 +29,8 @@ export default function CgroupChargeViz() {
   return (
     <SceneShell
       eyebrow="cgroup 청구"
-      title="한도 안의 cache가 바닥나면 16번 더 시도한 뒤 cgroup 안에서 죽인다"
-      description="막대 전체가 memory.max 2,048 MiB다. A는 앱, B는 로그 수집기, 파랑은 로그 파일 cache다."
+      title="회수할 캐시가 없으면 16번 더 시도한 뒤 그룹 안의 프로세스를 종료한다"
+      description="막대 전체는 memory.max로 정한 2,048 MiB다. A는 앱, B는 로그 수집기, 파란색은 로그 파일 캐시다."
       note="노드에 빈 RAM이 10 GiB 있어도 이 cgroup의 OOM은 막지 못한다. page table과 공유 page는 7절 가정대로 상쇄된다."
       ariaLabel="memory.max 2 GiB cgroup의 청구, 회수, 재시도, OOM 순서"
       scenes={SCENES}

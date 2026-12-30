@@ -58,7 +58,7 @@ export default function Overview() {
       <ContentBoundary article="qwen-korean-consistency" />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>문자열이 다음 token으로 바뀌는 경로</h3>
+        <h3>문자열에서 다음 토큰을 고르기까지</h3>
         <p>
           계산 경로를 보기 전에 화면의 글자, Unicode 번호, tokenizer token을 같은
           단위로 취급하지 않도록 해야 한다. 아래 세 단위는 서로 이어지지만 어느 것도
@@ -108,7 +108,7 @@ export default function Overview() {
           자체를 다시 학습한다.
         </p>
 
-        <h3>서로 다른 출력인 reasoning과 final</h3>
+        <h3>풀이와 최종 답변을 따로 살피는 이유</h3>
         <p>
           연구 논문은 흔히 응답을 reasoning trace와 final answer로 나눠 평가한다.
           고정 사례라면 계산 근거를 적은 연구용 trace, “3,200원”이라는 최종
@@ -120,7 +120,7 @@ export default function Overview() {
           필드다. 제품에서는 숨겨진 chain-of-thought 공개를 요구하지 말고 정답과 짧고 검증할 수 있는 근거를 요청하면 된다.
         </p>
 
-        <h3>기반 개념을 설명한 정본 글</h3>
+        <h3>기초 개념을 설명한 글</h3>
         <p>
           아래 개념까지 여기서 다시 정의하면 설명이 겹치고 고칠 곳도 흩어진다. 낯선 항목만 먼저 읽고 돌아오면 뒤 절의 수식이 어느 계산을 바꾸는지 따라갈 수 있다.
         </p>
@@ -163,7 +163,7 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>실패를 네 label로 기록하기</h3>
+        <h3>실패를 네 유형으로 구분해 기록하기</h3>
         <p>
           개입하기 전에 문자 혼용, 구간 전환, reasoning/final 불일치, 정상 예외를 따로 label해 저장한다. 길이·도메인·sampling 조건도 함께 적어 두어야 프롬프트가
           약해서인지, 특정 입력이 다른 언어를 끌어낸 것인지, 모델 version이 바뀐 탓인지 재현할 수 있다. 다음 절은 가장 값싼 입력 정책부터 시작하지만 어떤 방법도 이 관찰을

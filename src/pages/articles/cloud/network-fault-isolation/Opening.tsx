@@ -36,7 +36,7 @@ export default function Opening() {
       </section>
 
       <section id="scope" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 장비를 만지기 전에 물을 세 가지</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 장비 설정을 바꾸기 전에 물을 세 가지</h2>
         <ShortExplainer spec={SCOPE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

@@ -6,7 +6,7 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        빠른 inference engine을 안정적인 서비스로 바꾸는 제어면
+        빠른 추론 엔진을 안정적으로 운영하려면 무엇을 제어해야 할까?
       </h2>
 
       <ServingContractViz />

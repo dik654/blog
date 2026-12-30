@@ -85,7 +85,7 @@ export const BLACK_BOX_LEAD_SHORT: ShortExplainerSpec = {
     },
     {
       label: "고르기",
-      title: "scheduler는 requests만 읽는다",
+      title: "스케줄러는 자원 요청량을 읽는다",
       subtitle: "노드 고르기",
       diagram: {
         nodes: [SPEC("두 숫자"), API("받아 둠"), SCH("requests만", "accent")],
@@ -300,7 +300,7 @@ export const BOUNDARY_LEAD_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "장부",
-      title: "장부가 차도 노드는 비어 있을 수 있다",
+      title: "요청량이 한도에 닿아도 CPU 사용률은 낮을 수 있다",
       subtitle: "예약과 사용",
       diagram: { nodes: [BOOK("가득 참"), USE("낮을 수 있음")], highlight: ["book", "use"] },
       takeaway: "**requests 장부**는 **실제 사용량**이 아니다",

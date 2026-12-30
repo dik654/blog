@@ -6,7 +6,7 @@ export const ARTICLE_FLOW_SPEC = {
   id: "flow-tva",
   ...chain({
     tag: "총량 대 활성량",
-    question: "671B는 얼마나 무겁나?",
+    question: "전체 매개변수 중 토큰 하나를 처리할 때 쓰는 몫은 얼마일까?",
     zoom: { path: ["1권 이론", "넓히기", "효율과 생각"], origin: { x: 222, y: 25 } },
     branch: true,
     nodes: [
@@ -38,9 +38,9 @@ export const ARTICLE_FLOW_SPEC = {
       { label: "비대칭", title: "읽을 때 8B, 쓸 때 16B", subtitle: "6절 · 카드 한 곳의 구조", show: 7, on: ["asym"],
         takeaway: "**입출력**의 활성량을 나눈다",
         narration: "입출력이 다르게 켜진다. 입력 10만·출력 1,000토큰 가정에서 활성 × 토큰 수의 합이 50.5%다.", mentions: ["입출력"] },
-      { label: "점수", title: "총량이 사 오는 것과 받는 값", subtitle: "7절 · 점수와 서빙 비용", show: 8, on: ["score"],
+      { label: "점수", title: "매개변수가 더 많으면 점수와 서빙 비용은 어떻게 달라질까?", subtitle: "7절 · 점수와 서빙 비용", show: 8, on: ["score"],
         takeaway: "**점수·비용**은 따로 확인해야 한다",
-        narration: "점수·비용을 보면 사실 점수는 총량을 따라가지만 코드 점수는 섞이고, 메모리와 통신 비용은 돌아온다.", mentions: ["점수·비용"] },
+        narration: "모델 세 종을 비교하니 사실을 묻는 SimpleQA 점수는 총량이 클수록 높았다. 코드 점수는 순서가 달랐다. 토큰마다 일부만 계산해도 전체 가중치를 저장하고 장치 사이에서 데이터를 주고받는 비용은 남는다.", mentions: ["점수·비용"] },
     ],
   }),
 };

@@ -80,7 +80,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
     <>
       <div className="space-y-16">
         <section id="overview" data-teach-level="S" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">1. 배포 때마다 튀는 5xx와 멈춰 선 노드 교체</h2>
+          <h2 className="mb-6 text-2xl font-bold">1. 배포 때마다 5xx 오류가 늘고 노드 교체가 멈추는 이유</h2>
           <LifecycleIncidentViz />
           <KubernetesSeriesLocator current="lifecycle" question="Pod가 교체될 때 가용 개수와 요청 경로는 어떤 제어 장치가 함께 지킬까?" bridge="준비된 Pod가 배포·종료·확장으로 바뀔 때 가용 수가 어떻게 유지되는지 본다." />
           <div className={prose}>
@@ -106,7 +106,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 네 조절기가 함께 읽는 값: 지금 Ready인 Pod 수</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 네 가지 조정 기능이 공통으로 확인하는 Ready 상태의 Pod 수</h2>
           <ShortExplainer spec={SHARED_READY_SPEC} />
           <div className={prose}>
             <p>
@@ -131,7 +131,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
         </section>
 
         <section id="small-case" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. replicas 4에 25%면 최소 3개 Ready, 최대 5개</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. 복제본 4개와 25% 설정에서 가용 Pod는 최소 3개, 배포 중 목표는 최대 5개다</h2>
           <RolloutBoundsViz replicas={4} />
           <div className={prose}>
             <p>
@@ -168,7 +168,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
         </section>
 
         <section id="termination-flow" data-teach-level="1" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 삭제 한 번에 함께 출발하는 두 시계</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. Pod 삭제와 함께 시작하는 종료 절차와 경로 변경</h2>
           <TerminationRaceViz />
           <div className={prose}>
             <p>
@@ -203,7 +203,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
         </section>
 
         <section id="race-and-budget" data-teach-level="2" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. preStop이 번 전파 시간만큼 줄어드는 예산</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. preStop으로 전파 시간을 확보하면 종료까지 남은 시간은 줄어든다</h2>
           <GraceBudgetViz />
           <div className={prose}>
             <p>
@@ -246,7 +246,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
         </section>
 
         <section id="kubelet-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. 예산을 고르고 빼고 2초를 남기는 원문</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 종료 유예 시간을 계산하고 2초를 남기는 코드</h2>
           <ShortExplainer spec={SOURCE_SPEC} />
           <div className={prose}>
             <p>
@@ -309,7 +309,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
         </section>
 
         <section id="pdb-drain" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. PDB가 막는 길은 Eviction API 하나</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. PDB는 Eviction API를 거치는 퇴거를 제한한다</h2>
           <DrainRetryViz />
           <div className={prose}>
             <p>
@@ -425,7 +425,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
         </section>
 
         <section id="boundary" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 같은 Ready를 읽어도 서로를 지켜 주지는 않는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 같은 Ready 상태를 확인해도 조정 기능끼리 서로 보호하지 못하는 이유</h2>
           <ShortExplainer spec={BOUNDARY_SPEC} />
           <div className={prose}>
             <p>

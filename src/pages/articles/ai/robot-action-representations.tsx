@@ -25,13 +25,13 @@ export default function RobotActionRepresentationsArticle() {
       <EmbodiedVisionLocator
         current="action"
         question="같은 로봇 움직임을 연속값·토큰·행동 묶음 중 무엇으로 표현해야 할까?"
-        fixture="20cm 범위에서 +2cm를 움직이는 한 축을 256개 bin과 6-step chunk로 바꾸며 손실되는 정보와 호출 수를 계산한다."
+        fixture="20cm 범위에서 +2cm 움직이는 예로 256개 구간과 6단계 행동 묶음을 쓸 때의 정보 손실과 호출 횟수를 계산한다."
         parentHref="/cs/ai/vla-embodiment-gap#action-interface"
-        parentLabel="로봇이 소비할 action interface"
+        parentLabel="로봇이 받는 행동 값의 형식"
       />
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          행동 표현은 연속값과 토큰 사이에서 고르는 일이다
+          행동을 연속값으로 낼지 토큰으로 낼지 고른다
         </h2>
         <EmbodiedProcessOverviewViz variant="action" />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -52,7 +52,7 @@ export default function RobotActionRepresentationsArticle() {
 
       <section id="continuous-vs-discrete" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          실수로 낼까, bin 하나를 고를까
+          실수로 낼까, 나눠 놓은 구간 하나를 고를까?
         </h2>
         <ShortExplainer spec={CONTINUOUS_DISCRETE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -74,7 +74,7 @@ export default function RobotActionRepresentationsArticle() {
 
       <section id="pose-and-text-actions" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          6-DoF pose는 숫자 6개이고, coordinate-as-text는 그 숫자를 문자열로 바꾼다
+          6자유도 자세를 나타내는 숫자 6개를 문자열로 바꿀 수 있다
         </h2>
         <ShortExplainer spec={POSE_TEXT_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -153,7 +153,7 @@ b&=\underbrace{\left\lfloor r\,(B-1) \right\rfloor}_{\text{bin 개수를 곱하�
 
       <section id="action-chunking" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Action chunking은 k개 timestep을 한 번에 묶어 호출 수와 오차를 함께 줄인다
+          앞으로 k단계의 행동을 한 번에 예측하면 호출 횟수와 오차가 어떻게 달라질까?
         </h2>
         <RobotActionRepresentationsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -209,7 +209,7 @@ b&=\underbrace{\left\lfloor r\,(B-1) \right\rfloor}_{\text{bin 개수를 곱하�
 
       <section id="diffusion-and-flow-heads" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          평균 대신 분포에서 표본을 뽑는 diffusion·flow head
+          확산과 플로 방식의 출력 헤드는 행동 분포에서 표본을 뽑는다
         </h2>
         <ShortExplainer spec={DIFFUSION_FLOW_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -303,7 +303,7 @@ L^{\tau}(\theta)&=\underbrace{\mathbb{E}\left\|v_\theta(A_t^{\tau},o_t)-u\right\
 
       <section id="comparison-and-boundary" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          어느 방법이 맞는지는 sampling 비용과 chunk 길이의 trade-off로 정해진다
+          표본 추출 비용과 한 묶음의 길이를 함께 따져 방법을 고른다
         </h2>
         <ShortExplainer spec={COMPARE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

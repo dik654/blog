@@ -45,9 +45,9 @@ const done = N("done", "상대의 확인", "완료 시각");
 export const NET_PATH_SHORT: ShortExplainerSpec = {
   id: "net-path",
   tag: "망 기초",
-  question: "data는 어디를 지날까?",
+  question: "데이터는 어디를 지날까?",
   scenes: [
-    { label: "자르기", title: "data는 작게 잘려 다음 길을 고른다", subtitle: "이름 붙이기 전의 경로", diagram: chain([data, way], "payload"), takeaway: "**보낼 data**마다 **다음 길**이 정해진다", narration: "보낼 data는 작은 단위로 잘려 interface와 다음 길을 고른다.", mentions: ["보낼 data", "다음 길"] },
+    { label: "자르기", title: "데이터가 작은 단위로 나뉘어 다음 경로를 따른다", subtitle: "이름 붙이기 전의 경로", diagram: chain([data, way], "payload"), takeaway: "**보낼 data**마다 **다음 길**이 정해진다", narration: "보낼 data는 작은 단위로 잘려 interface와 다음 길을 고른다.", mentions: ["보낼 data", "다음 길"] },
     { label: "대기", title: "같은 출구에 몰리면 줄이 선다", subtitle: "여러 flow가 한 곳으로", diagram: chain([data, way, queue], "payload"), takeaway: "**출구 queue**에서 기다림이 생긴다", narration: "여러 flow가 같은 출구에 몰리면 출구 queue가 생긴다.", mentions: ["출구 queue"] },
     { label: "재전송", title: "오류나 혼잡을 만나면 다시 보낸다", subtitle: "속도를 늦추기도 한다", diagram: chain([data, way, queue, redo]), takeaway: "**다시 보냄**도 완료 시간에 들어간다", narration: "오류나 혼잡을 만나면 다시 보냄이 일어나거나 속도를 늦춘다.", mentions: ["다시 보냄"] },
     { label: "확인", title: "상대가 받았다는 확인까지가 한 번이다", subtitle: "application 시각 · port counter", diagram: chain([data, way, queue, redo, done]), takeaway: "**상대의 확인** 시각과 counter를 나란히 놓는다", narration: "상대의 확인이 돌아온 application 완료 시각과 port counter를 같은 구간에 놓는다.", mentions: ["상대의 확인", "완료 시각"] },
@@ -64,7 +64,7 @@ export const NET_NUMBER_SHORT: ShortExplainerSpec = {
   tag: "망 기초",
   question: "400Gb/s는 몇 GB?",
   scenes: [
-    { label: "나누기", title: "bit를 byte로 바꾸면 초당 50GB다", subtitle: "400 ÷ 8", diagram: chain([wire, byte]), takeaway: "**400Gb/s**는 **50GB/s**다", narration: "400Gb/s를 8로 나누면 50GB/s다. 선로에 적힌 값이다.", mentions: ["400Gb/s", "50GB/s"] },
+    { label: "나누기", title: "비트를 바이트로 환산하면 초당 50GB다", subtitle: "400 ÷ 8", diagram: chain([wire, byte]), takeaway: "**400Gb/s**는 **50GB/s**다", narration: "400Gb/s를 8로 나누면 50GB/s다. 선로에 적힌 값이다.", mentions: ["400Gb/s", "50GB/s"] },
     { label: "빠진 값", title: "아직 빼지 않은 비용이 있다", subtitle: "protocol·동시 traffic", diagram: chain([wire, byte, cost]), takeaway: "50GB/s는 **아직 안 뺀 것**이 남은 값이다", narration: "framing·protocol·흐름 제어와 동시 traffic은 아직 안 뺀 것이다.", mentions: ["아직 안 뺀 것"] },
     { label: "협상", title: "100Gb/s로 맺으면 출발점이 줄어든다", subtitle: "100 ÷ 8", diagram: chain([wire, byte, cost, low]), takeaway: "**100Gb/s 협상**이면 **12.5GB/s**에서 출발한다", narration: "100Gb/s 협상이 되면 출발점부터 12.5GB/s로 줄어든다.", mentions: ["100Gb/s 협상", "12.5GB/s"] },
   ],
@@ -115,7 +115,7 @@ export const NET_MECHANISM_SHORT: ShortExplainerSpec = {
   scenes: [
     { label: "트래픽", title: "먼저 보내는 모양과 실제 속도를 잰다", subtitle: "서버 네트워크 절", diagram: chain([load, good]), takeaway: "**트래픽 표**와 goodput부터 잡는다", narration: "누가 누구에게 보내는지 트래픽 표를 만들고 goodput을 잰다.", mentions: ["트래픽 표", "goodput"] },
     { label: "링크", title: "양 끝의 링크 조건을 맞춘다", subtitle: "Ethernet 절", diagram: chain([load, good, link]), takeaway: "**링크 조건**은 양 끝에서 같아야 한다", narration: "lane·PHY·FEC·module·매체의 링크 조건을 양 끝에서 맞춘다.", mentions: ["링크 조건"] },
-    { label: "fabric", title: "여러 링크가 만나면 uplink 합을 잰다", subtitle: "leaf-spine", diagram: chain([load, good, link, fabric]), takeaway: "**leaf-spine**은 장애 상태까지 계산한다", narration: "leaf-spine에서는 host 용량과 살아 있는 uplink 합을 견준다.", mentions: ["leaf-spine", "uplink 합"] },
-    { label: "판정", title: "같은 구간의 counter와 p99로 판정한다", subtitle: "CRC·FEC·drop·재전송", diagram: chain([load, good, link, fabric, watch]), takeaway: "**counter**를 p99와 함께 읽는다", narration: "가동한 뒤에는 CRC·FEC·drop·retransmit counter를 payload 완료율, p99와 함께 본다.", mentions: ["counter", "p99"] },
+    { label: "fabric", title: "여러 링크가 모이면 상향 링크의 대역폭을 합산한다", subtitle: "leaf-spine", diagram: chain([load, good, link, fabric]), takeaway: "**leaf-spine**은 장애 상태까지 계산한다", narration: "leaf-spine에서는 host 용량과 살아 있는 uplink 합을 견준다.", mentions: ["leaf-spine", "uplink 합"] },
+    { label: "판정", title: "같은 구간의 카운터와 p99로 판정한다", subtitle: "CRC·FEC·drop·재전송", diagram: chain([load, good, link, fabric, watch]), takeaway: "**counter**를 p99와 함께 읽는다", narration: "가동한 뒤에는 CRC·FEC·drop·retransmit counter를 payload 완료율, p99와 함께 본다.", mentions: ["counter", "p99"] },
   ],
 };

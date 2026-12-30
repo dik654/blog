@@ -12,7 +12,7 @@ export default function Measurement() {
   return (
     <section id="measurement" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        µs·TB/s·tok/s를 한 숫자로 섞지 않고 읽는 법
+        µs·TB/s·tok/s가 각각 무엇을 재는지 구분한다
       </h2>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <div className="not-prose mb-8">

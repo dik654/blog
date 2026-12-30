@@ -20,7 +20,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "출발",
       title: "강제할 곳이 있으면 한 번의 약속도 선다",
-      subtitle: "1절 · 물건을 대기로 한 약속 (가정)",
+      subtitle: "물건을 대기로 한 약속 (가정)",
       diagram: {
         nodes: [CASE("물건 대기 약속"), N("state", "강제할 곳", "국가 안에 있음", C[1], R[0]), N("limit", "아무 약속?", "그렇지 않다", C[1], R[1], "warn")],
         edges: [{ from: "req", to: "state" }, { from: "state", to: "limit" }],
@@ -35,7 +35,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "거르기",
       title: "네 가지 체를 지나야 힘이 붙는다",
-      subtitle: "2절 · 지켜 주는 약속",
+      subtitle: "1절 · 지켜 주는 약속",
       diagram: {
         nodes: [CASE("물건 대기 약속"), N("sieve", "네 가지 체", "합의~적법성", C[1], R[0], "accent"), N("force", "법의 힘", "어기면 따짐", C[1], R[1])],
         edges: [{ from: "req", to: "sieve" }, { from: "sieve", to: "force" }],
@@ -50,7 +50,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "구제",
       title: "지키게 할까, 돈을 물릴까",
-      subtitle: "3절 · 나라마다 범위가 다르다",
+      subtitle: "2절 · 나라마다 범위가 다르다",
       diagram: {
         nodes: [CASE("약속을 어겼다"), N("force", "법의 힘", "구제를 고름", C[1], R[0]), N("money", "돈 물리기", "기본 구제", C[1], R[1], "accent"), N("act", "이행 시키기", "예외", C[0], R[1])],
         edges: [{ from: "force", to: "money" }, { from: "force", to: "act" }],
@@ -64,7 +64,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "배상액",
       title: "배상이 100인지 150인지가 선택을 가른다",
-      subtitle: "4절 · 상대 이익 100, 비용 130 (가정)",
+      subtitle: "3절 · 상대 이익 100, 비용 130 (가정)",
       diagram: {
         nodes: [CASE("이행 비용 130"), N("money", "배상 100", "파기를 고름", C[1], R[0], "accent"), N("act", "배상 150", "이행을 고름", C[1], R[1], "warn"), N("gain", "상대 이익", "100", C[0], R[1])],
         edges: [{ from: "req", to: "money" }, { from: "req", to: "act" }],
@@ -78,7 +78,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "빈칸",
       title: "다 적지 못한 자리는 기본값이 메운다",
-      subtitle: "5절 · 계약의 빈칸",
+      subtitle: "4절 · 계약의 빈칸",
       diagram: {
         nodes: [CASE("적지 못한 일"), N("money", "계약의 빈칸", "반드시 남음", C[1], R[0], "accent"), N("act", "기본값", "대부분의 합의", C[1], R[1]), N("own", "다르게 적음", "적은 쪽 우선", C[0], R[1])],
         edges: [{ from: "money", to: "act" }, { from: "own", to: "act", dashed: true, dir: "none" }],
@@ -92,7 +92,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "범위",
       title: "약속의 힘은 상대에게만 미친다",
-      subtitle: "6절 · 다음 글은 재산",
+      subtitle: "다음 글은 재산",
       diagram: {
         nodes: [CASE("두 사람의 약속"), N("money", "약속 상대", "배상을 물림", C[1], R[0]), N("act", "제삼자", "계약 못 들이댐", C[1], R[1], "warn"), N("gain", "재산의 권리", "누구에게나", C[0], R[2], "accent")],
         edges: [{ from: "req", to: "money" }, { from: "req", to: "act", dashed: true }],

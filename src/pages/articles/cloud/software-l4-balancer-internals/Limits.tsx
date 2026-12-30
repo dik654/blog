@@ -43,7 +43,7 @@ export default function Limits() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 10Gbps 링크가 초당 몇 패킷인가"
+          title="10Gbps 링크는 초당 패킷을 몇 개 보낼까?"
           question="IP 패킷이 100바이트일 때와 1,500바이트일 때 초당 몇 개를 처리해야 할까?"
           scope="이더넷 머리 14바이트, 검사 값 4바이트, 앞머리 8바이트, 프레임 사이 간격 12바이트로 패킷마다 38바이트가 더 붙는다고 계산한다."
           steps={[
@@ -81,7 +81,7 @@ export default function Limits() {
       </section>
 
       <section id="limits" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 칸 수와 연결표 크기는 정할 값이고, 긴 연결은 따로 비워야 한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 해시 표와 연결표의 크기를 정하고 긴 연결은 따로 비운다</h2>
         <ShortExplainer spec={LB_LIMITS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

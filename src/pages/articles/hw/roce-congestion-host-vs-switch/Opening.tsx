@@ -14,7 +14,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 같은 RoCE 얘기인데 왜 한쪽은 스위치를 만지라 하고 한쪽은 몰라도 된다 할까</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. RoCE 혼잡 제어에서 스위치 설정이 필요할 때와 서버만 조정할 때는 언제일까?</h2>
         <ShortExplainer spec={ROCE_WHO_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -64,7 +64,7 @@ export default function Opening() {
       </section>
 
       <section id="worked-example" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 숫자로 따라가기: 300Gbps가 쌓이면 버퍼는 80µs 만에 찬다</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 300Gbps가 쌓이면 버퍼는 80µs 만에 찬다</h2>
         <ShortExplainer spec={ROCE_QUEUE_LADDER_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">

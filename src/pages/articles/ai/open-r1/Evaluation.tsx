@@ -6,7 +6,7 @@ export default function Evaluation() {
   return (
     <section id="evaluation" data-teach-level="evidence" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Reasoning score는 model만의 숫자가 아니다
+        풀이 점수는 모델 외에 어떤 조건에 따라 달라질까?
       </h2>
 
       <EvaluationContractViz />
@@ -125,7 +125,7 @@ c_{n,k}&=\underbrace{\mathbf 1[V(q_n,o_{n,k})=1]}_{\text{verifier 통과면 1}}\
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Accuracy와 reasoning cost를 같은 frontier에서 본다</h3>
+        <h3>같은 정확도를 얻는 데 드는 추론 비용을 비교한다</h3>
         <p className="leading-8">
           Held-out accuracy가 좋아져도 output이 지나치게 길어지거나 invalid answer, verifier timeout, serving cost가 늘기도 한다.
         </p>
@@ -133,7 +133,7 @@ c_{n,k}&=\underbrace{\mathbf 1[V(q_n,o_{n,k})=1]}_{\text{verifier 통과면 1}}\
           Problem마다 output token, time-to-answer, parse failure, accuracy를 함께 보면, 정확도가 같을 때 더 짧고 안정적인 policy를 가려낼 수 있다. Response length가 늘었다고 reasoning 능력이 늘었다고 읽지는 않는다.
         </p>
 
-        <h3>학습 성공과 serving 성공은 별도 검증 단계다</h3>
+        <h3>학습 결과와 실제 서비스 성능을 따로 검증한다</h3>
         <p className="leading-8">
           Training evaluation을 통과한 뒤에도 production chat template, stop token, quantization, runtime이 generation distribution을 바꿀 수 있다.
         </p>

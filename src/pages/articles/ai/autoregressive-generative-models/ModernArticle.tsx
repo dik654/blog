@@ -18,7 +18,7 @@ export default function AutoregressiveGenerativeModelsArticle() {
       <section id="overview" className="scroll-mt-20">
         <span id="sequence" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">
-          자기회귀 모델은 sequence를 왼쪽부터 한 칸씩 만든다
+          자기회귀 모델은 왼쪽부터 한 칸씩 순서대로 생성한다
         </h2>
         <AutoregressiveFactorViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -59,7 +59,7 @@ export default function AutoregressiveGenerativeModelsArticle() {
 
       <section id="factorization" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          conditional을 이어 붙여야 joint probability가 된다
+          조건부 확률을 차례로 곱해 결합 확률을 구한다
         </h2>
         <ProbabilityPathViz />
         <ExplainedFormula
@@ -122,7 +122,7 @@ export default function AutoregressiveGenerativeModelsArticle() {
 
       <section id="train-sample" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          학습은 정답 prefix를 알고 시작하지만 sampling은 앞 결과를 기다린다
+          학습할 때는 앞의 정답을 알지만 생성할 때는 앞선 결과를 기다린다
         </h2>
         <TrainVsSampleViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -141,7 +141,7 @@ export default function AutoregressiveGenerativeModelsArticle() {
 
       <section id="boundary" className="scroll-mt-20">
         <h2 className="mb-4 text-2xl font-bold">
-          Ordering·exposure·latency를 함께 기록한다
+          생성 순서와 노출 편향, 지연 시간을 함께 기록한다
         </h2>
         <ShortExplainer spec={BOUNDARY_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

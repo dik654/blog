@@ -53,7 +53,7 @@ export const REGISTRY_REPRODUCTION_FLOW_SHORT: ShortExplainerSpec = {
       label: "7.2",
       title: "움직이는 별명 대신 승인한 버전을 적는다",
       subtitle: "7.2 · v21 승인 예시",
-      diagram: focus(2, { 0: "모델에 남음", 2: "v21로 고정" }),
+      diagram: focus(2, { 0: "추론에 쓰임", 2: "run-27 → v21" }),
       takeaway: "**모델 등록**은 배포 중인 파일까지 대조한다",
       narration: "run-27의 파일 묶음은 v21로 등록된다. 모델 등록 뒤에는 승인 기록과 실행 중인 endpoint의 파일이 같은지 끝까지 확인한다.",
       mentions: ["모델 등록"],

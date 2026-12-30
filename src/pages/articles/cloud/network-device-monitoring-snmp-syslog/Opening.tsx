@@ -36,7 +36,7 @@ export default function Opening() {
       </section>
 
       <section id="baseline" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 적어 둔 숫자는 지난 값과 견줘야 읽힌다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 장비 수치는 이전 값과 비교해 해석한다</h2>
         <ShortExplainer spec={BASELINE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

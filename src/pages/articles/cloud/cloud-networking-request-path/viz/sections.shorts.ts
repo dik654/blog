@@ -18,11 +18,11 @@ const ov = {
 export const CNET_SYMPTOM_SHORT: ShortExplainerSpec = {
   id: "cnet-symptom",
   tag: "1절 증상",
-  question: "왜 timeout이 날까?",
+  question: "왜 시간 초과가 생길까?",
   scenes: [
     {
       label: "증상",
-      title: "서버는 정상, 443 규칙도 보이는데 timeout",
+      title: "서버가 정상이고 443 규칙도 보이는데 시간이 초과된다",
       subtitle: "5초 뒤(가정)",
       diagram: { nodes: [ov.req("5초 timeout"), ov.app("상태 정상", "store"), N("rule", "443 규칙", "열려 보임", 0, 1)], edges: [go("req", "app", { dashed: true })], highlight: ["req"] },
       takeaway: "**서버** 상태가 정상이어도 **요청 하나**는 실패할 수 있다",
@@ -31,7 +31,7 @@ export const CNET_SYMPTOM_SHORT: ShortExplainerSpec = {
     },
     {
       label: "단서",
-      title: "주소가 client마다 다르고 상태 검사가 실패한다",
+      title: "클라이언트마다 주소가 다르고 상태 검사가 실패한다",
       subtitle: "단서 둘",
       diagram: {
         nodes: [ov.req("5초 timeout"), ov.app("상태 정상", "store"), N("rule", "443 규칙", "열려 보임", 0, 1), N("addr", "받은 주소", "공개·사설 섞임", 1, 1, "warn"), N("check", "상태 검사", "실패", 1, 2, "warn")],
@@ -280,7 +280,7 @@ export const CNET_AWS_SHORT: ShortExplainerSpec = {
 export const CNET_AZURE_SHORT: ShortExplainerSpec = {
   id: "cnet-azure",
   tag: "9절 Azure",
-  question: "Azure는 무엇을 볼까?",
+  question: "Azure에서는 무엇을 볼까?",
   scenes: [
     {
       label: "규칙",

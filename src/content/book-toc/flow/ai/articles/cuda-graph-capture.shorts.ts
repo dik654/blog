@@ -20,7 +20,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "제출과 대기에서 갈라짐",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "계산 네 번", 0, 0, "base"),
+          N("req", "연산 순서", "계산 네 번", 0, 0, "base"),
           N("cpu", "CPU 제출", "하나씩 전달", 0, 1, "accent"),
         ],
         edges: [{ from: "req", to: "cpu" }],
@@ -28,8 +28,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["cpu"], zoom: ZOOM,
       },
       takeaway: "**CPU 제출**이 작업 네 개를 하나씩 건넨다",
-      narration: "요청 하나의 계산 네 번을 시킬 때 CPU 제출이 매번 일을 설명하는 동안 계산 장치가 비어 있을 수 있다.",
-      mentions: ["CPU 제출", "요청 하나"],
+      narration: "같은 연산 순서로 계산 네 번을 시킨다. CPU 제출 단계에서 매번 연산을 준비하는 동안 계산 장치가 빌 수 있다.",
+      mentions: ["CPU 제출", "연산 순서"],
     },
     {
       label: "세 자리",
@@ -37,7 +37,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · 저장과 실행",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "계산 네 번", 0, 0, "base"),
+          N("req", "연산 순서", "계산 네 번", 0, 0, "base"),
           N("cpu", "CPU 제출", "목록 한 번 지정", 0, 1, "base"),
           N("list", "작업 목록", "네 작업", 1, 0, "accent"),
         ],
@@ -46,8 +46,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["list"], zoom: ZOOM,
       },
       takeaway: "**작업 목록**은 저장일 뿐 계산 결과가 아니다",
-      narration: "작업 목록에는 무엇을 읽고 다음에 무엇을 할지가 담긴다. 요청 하나가 새 값을 넣어도 실행하기 전에는 답이 없다.",
-      mentions: ["작업 목록", "요청 하나"],
+      narration: "작업 목록에는 무엇을 읽고 다음에 무엇을 할지가 담긴다. 연산 순서를 저장해도 새 입력으로 실행하기 전에는 답이 나오지 않는다.",
+      mentions: ["작업 목록", "연산 순서"],
     },
     {
       label: "22",
@@ -55,7 +55,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · +1, ×2, +3, ×2",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 3", 0, 0, "base"),
+          N("req", "연산 순서", "입력 3", 0, 0, "base"),
           N("cpu", "CPU 제출", "3 μs씩·끝 14 μs", 0, 1, "base"),
           N("list", "작업 목록", "네 작업", 1, 0, "store"),
           N("gpu", "GPU 계산", "4→8→11→22", 1, 1, "accent"),
@@ -74,7 +74,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · 겹치는 시간표",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 3", 0, 0, "base"),
+          N("req", "연산 순서", "입력 3", 0, 0, "base"),
           N("cpu", "CPU 제출", "목록 2 μs", 0, 1, "accent"),
           N("list", "작업 목록", "네 작업", 1, 0, "store"),
           N("gpu", "GPU 계산", "14→10 μs", 1, 1, "accent"),
@@ -93,7 +93,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "5절 · 주소와 순서",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 3", 0, 0, "base"),
+          N("req", "연산 순서", "입력 3", 0, 0, "base"),
           N("cpu", "CPU 제출", "준비 생략", 0, 1, "base"),
           N("list", "작업 목록", "네 작업", 1, 0, "store"),
           N("gpu", "GPU 계산", "14→10 μs", 1, 1, "base"),
@@ -113,7 +113,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "6절 · 캡처와 재생",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 3", 0, 0, "base"),
+          N("req", "연산 순서", "입력 3", 0, 0, "base"),
           N("cpu", "CPU 제출", "재생 요청", 0, 1, "base"),
           N("list", "작업 목록", "CUDA Graph", 1, 0, "accent"),
           N("gpu", "GPU 계산", "14→10 μs", 1, 1, "base"),
@@ -133,7 +133,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "7절 · 끝까지 추적",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 3", 0, 0, "base"),
+          N("req", "연산 순서", "입력 3", 0, 0, "base"),
           N("cpu", "CPU 제출", "graph 2 μs", 0, 1, "base"),
           N("list", "작업 목록", "CUDA Graph", 1, 0, "store"),
           N("gpu", "GPU 계산", "22는 10 μs", 1, 1, "accent"),
@@ -153,7 +153,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "8절 · 시간을 더하지 않기",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 3", 0, 0, "base"),
+          N("req", "연산 순서", "입력 3", 0, 0, "base"),
           N("cpu", "CPU 제출", "L=2 μs", 0, 1, "accent"),
           N("list", "작업 목록", "CUDA Graph", 1, 0, "store"),
           N("gpu", "GPU 계산", "E=3 μs", 1, 1, "accent"),
@@ -173,7 +173,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "9절 · 정적 재생",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 5", 0, 0, "base"),
+          N("req", "연산 순서", "입력 5", 0, 0, "base"),
           N("cpu", "CPU 제출", "L=2 μs", 0, 1, "base"),
           N("list", "작업 목록", "CUDA Graph", 1, 0, "store"),
           N("gpu", "GPU 계산", "답 30", 1, 1, "base"),
@@ -193,7 +193,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "10절 · 정의와 준비",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 5", 0, 0, "base"),
+          N("req", "연산 순서", "입력 5", 0, 0, "base"),
           N("cpu", "CPU 제출", "매회 제출", 0, 1, "base"),
           N("list", "작업 목록", "정의→실행 객체", 1, 0, "accent"),
           N("gpu", "GPU 계산", "답 30", 1, 1, "base"),
@@ -213,7 +213,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "11절 · 카운터는 1",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 5", 0, 0, "base"),
+          N("req", "연산 순서", "입력 5", 0, 0, "base"),
           N("cpu", "CPU 제출", "매회 제출", 0, 1, "base"),
           N("list", "작업 목록", "stream에서 기록", 1, 0, "store"),
           N("gpu", "GPU 계산", "답 30", 1, 1, "base"),
@@ -234,7 +234,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "12절 · vLLM",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 5", 0, 0, "base"),
+          N("req", "연산 순서", "입력 5", 0, 0, "base"),
           N("cpu", "CPU 제출", "캡처 1·재생 2", 0, 1, "base"),
           N("list", "작업 목록", "stream에서 기록", 1, 0, "store"),
           N("gpu", "GPU 계산", "답 30", 1, 1, "base"),
@@ -256,7 +256,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "13절 · padding",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "5토큰", 0, 0, "accent"),
+          N("req", "연산 순서", "5토큰", 0, 0, "accent"),
           N("cpu", "CPU 제출", "캡처 1·재생 2", 0, 1, "base"),
           N("list", "작업 목록", "stream에서 기록", 1, 0, "store"),
           N("gpu", "GPU 계산", "답 30", 1, 1, "base"),
@@ -278,7 +278,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "14절 · 키 선택",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "mixed 5", 0, 0, "base"),
+          N("req", "연산 순서", "mixed 5", 0, 0, "base"),
           N("cpu", "CPU 제출", "캡처 1·재생 2", 0, 1, "base"),
           N("list", "작업 목록", "stream에서 기록", 1, 0, "store"),
           N("gpu", "GPU 계산", "답 30", 1, 1, "base"),
@@ -300,7 +300,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "15절 · 다른 기능과 구별",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "mixed 5", 0, 0, "base"),
+          N("req", "연산 순서", "mixed 5", 0, 0, "base"),
           N("cpu", "CPU 제출", "캡처 1·재생 2", 0, 1, "base"),
           N("list", "작업 목록", "stream에서 기록", 1, 0, "store"),
           N("gpu", "GPU 계산", "답 30", 1, 1, "base"),
@@ -322,7 +322,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "16절 · 수명 조건",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "mixed 5", 0, 0, "base"),
+          N("req", "연산 순서", "mixed 5", 0, 0, "base"),
           N("cpu", "CPU 제출", "캡처 1·재생 2", 0, 1, "base"),
           N("list", "작업 목록", "stream에서 기록", 1, 0, "store"),
           N("gpu", "GPU 계산", "답 30", 1, 1, "base"),
@@ -345,7 +345,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "17절 · 반복 횟수",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "mixed 5", 0, 0, "base"),
+          N("req", "연산 순서", "mixed 5", 0, 0, "base"),
           N("cpu", "CPU 제출", "11회부터 이득", 0, 1, "accent"),
           N("list", "작업 목록", "준비 40 μs", 1, 0, "accent"),
           N("gpu", "GPU 계산", "답 30", 1, 1, "base"),
@@ -368,7 +368,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "18절 · V100 글",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "mixed 5", 0, 0, "base"),
+          N("req", "연산 순서", "mixed 5", 0, 0, "base"),
           N("cpu", "CPU 제출", "kernel당 3.4 μs", 0, 1, "accent"),
           N("list", "작업 목록", "준비 40 μs", 1, 0, "store"),
           N("gpu", "GPU 계산", "kernel 2.9 μs", 1, 1, "accent"),
@@ -391,7 +391,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "19절 · PyGraph·Foundry",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "입력 5", 0, 0, "base"),
+          N("req", "연산 순서", "입력 5", 0, 0, "base"),
           N("cpu", "CPU 제출", "kernel당 3.4 μs", 0, 1, "base"),
           N("list", "작업 목록", "준비 40 μs", 1, 0, "store"),
           N("gpu", "GPU 계산", "kernel 2.9 μs", 1, 1, "base"),
@@ -414,7 +414,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "20절 · 두 판정",
       diagram: {
         nodes: [
-          N("req", "요청 하나", "같은 답 22", 0, 0, "accent"),
+          N("req", "연산 순서", "같은 답 22", 0, 0, "accent"),
           N("cpu", "CPU 제출", "kernel당 3.4 μs", 0, 1, "base"),
           N("list", "작업 목록", "padding 포함", 1, 0, "store"),
           N("gpu", "GPU 계산", "kernel 2.9 μs", 1, 1, "base"),

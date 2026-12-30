@@ -23,13 +23,13 @@ export default function HyperConnectionsResidualStreamsArticle() {
       <LlmArchitectureLocator
         current="residual"
         question="층 사이 신호 통로를 여러 갈래로 늘릴 때 깊이가 커져도 크기를 어떻게 안정적으로 유지할까?"
-        fixture="두 stream의 mixing 행렬을 1·8·16·32회 곱해 doubly-stochastic 제약 유무에 따른 norm을 비교한다."
+        fixture="두 경로를 섞는 행렬을 1·8·16·32회 곱한다. 이중 확률 행렬로 제한했을 때와 제한하지 않았을 때의 노름을 비교한다."
         parentHref="/cs/ai/resnet#skip-connection"
-        parentLabel="입력을 그대로 보존하는 residual connection"
+        parentLabel="입력을 그대로 보존하는 잔차 연결"
       />
       <section id="problem" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          residual stream 하나는 층 사이 신호가 지나는 유일한 통로다
+          잔차 경로가 하나라면 모든 층이 같은 통로로 신호를 주고받는다
         </h2>
         <ShortExplainer spec={PROBLEM_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -82,7 +82,7 @@ export default function HyperConnectionsResidualStreamsArticle() {
 
       <section id="streams" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Hyper-connection은 hidden vector를 n개로 복제해 나란히 흘려보낸다
+          하이퍼 연결은 은닉 벡터를 n개로 복제해 나란히 전달한다
         </h2>
         <ShortExplainer spec={STREAMS_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -123,7 +123,7 @@ export default function HyperConnectionsResidualStreamsArticle() {
 
       <section id="mixing" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          층은 n개 stream을 어떻게 읽고, 섞고, 다시 쓸까?
+          각 층은 n개의 경로에서 신호를 어떻게 읽고 섞고 다시 쓸까?
         </h2>
         <ReadMixWriteViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -171,7 +171,7 @@ export default function HyperConnectionsResidualStreamsArticle() {
 
       <section id="stability" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          mixing 행렬이 doubly-stochastic이 아니면 층을 쌓을수록 신호가 폭발한다
+          여러 층에서 신호를 섞을 때 크기가 지나치게 커지는 일을 어떻게 막을까?
         </h2>
         <HyperConnectionsResidualStreamsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -229,7 +229,7 @@ export default function HyperConnectionsResidualStreamsArticle() {
 
       <section id="boundary" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          doubly-stochastic 제약은 안정성의 충분조건일 뿐 최적화의 보증은 아니다
+          이중 확률 행렬로 신호 전달을 안정시켜도 최적화가 잘된다고 보장할 수 없다
         </h2>
         <ShortExplainer spec={BOUNDARY_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

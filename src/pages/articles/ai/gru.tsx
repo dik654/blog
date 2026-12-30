@@ -11,11 +11,11 @@ export default function GRUArticle() {
 
   return (
     <article className="space-y-14">
-      <RnnTrackLocator current="gates" question="cell state를 따로 두지 않고 reset과 update 두 gate로 하나의 hidden state를 어떻게 갱신할까?" fixture="hprev=(2,−1)에 reset mask (0,.5)를 적용해 candidate용 history를 만든 뒤, z=.25로 기존 state와 candidate를 보간해 본다." parentHref="/cs/ai/rnn#overview" parentLabel="현재 입력과 직전 hidden을 합치는 recurrent transition" secondaryHref="/cs/ai/lstm" secondaryLabel="cell state와 세 gate로 경로를 나눈 LSTM" />
+      <RnnTrackLocator current="gates" question="GRU는 셀 상태를 따로 두지 않고 리셋 게이트와 갱신 게이트로 은닉 상태 하나를 어떻게 바꿀까?" fixture="hprev=(2,−1)에 리셋 마스크 (0,.5)를 적용해 후보를 만들 때 쓸 과거 정보를 구한다. 이어서 z=.25로 기존 상태와 후보를 보간한다." parentHref="/cs/ai/rnn#overview" parentLabel="현재 입력과 직전 은닉 상태를 합치는 순환 계산" secondaryHref="/cs/ai/lstm" secondaryLabel="셀 상태와 게이트 세 개로 경로를 나눈 LSTM" />
       <section id="overview" className="scroll-mt-20 space-y-4">
         <p className="text-sm font-semibold text-primary">One gate at a time</p>
         <h2 className="text-3xl font-bold tracking-tight">
-          Reset으로 candidate를 만들고 update로 기존 state와 섞는다
+          리셋 게이트로 후보를 만들고 갱신 게이트로 기존 상태와 섞는다
         </h2>
         <ShortExplainer spec={GRU_GATES} />
         <p className="text-lg leading-8 text-foreground/90">

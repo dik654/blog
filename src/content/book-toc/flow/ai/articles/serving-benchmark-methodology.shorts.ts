@@ -14,7 +14,7 @@ const N = (id: string, label: string, role: string, x: number, y: number, tone: 
 const Q = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");
 const load = (role: string, tone: Tone = "muted") => N("load", "부하 측정", role, C[0], R[1], tone);
 const cond = (label: string, role: string) => N("cond", label, role, C[1], R[1]);
-const scope = N("scope", "잰 경계", "클라이언트→답", C[1], R[2]);
+const scope = N("scope", "측정 범위", "클라이언트→답", C[1], R[2]);
 const warm = N("warm", "준비 표본", "6.8초 따로", C[0], R[2]);
 const steady = N("steady", "정상 구간", "평균 0.814초", C[0], R[3]);
 
@@ -31,7 +31,7 @@ const e = {
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-serving-bench",
   tag: "44.2 부하 측정",
-  question: "어디서 꺾일까?",
+  question: "요청이 얼마나 몰리면 응답 시간이 급격히 늘어날까?",
   scenes: [
     {
       label: "조건",
@@ -59,9 +59,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["scope"],
       },
-      takeaway: "**잰 경계**와 **입력 분포**를 먼저 정한다",
-      narration: "요청 하나를 클라이언트가 보내고 답을 받기까지 재는 것이 잰 경계다. 여기에 입력 분포를 더해 적어야 두 결과를 견줄 수 있다.",
-      mentions: ["요청 하나", "잰 경계", "입력 분포"],
+      takeaway: "**측정 범위**와 **입력 분포**를 먼저 정한다",
+      narration: "여기서는 클라이언트가 요청 하나를 보낸 순간부터 답을 받을 때까지 잰다. 두 결과를 비교하려면 측정 범위와 입력 분포부터 맞춘다.",
+      mentions: ["요청 하나", "측정 범위", "입력 분포"],
     },
     {
       label: "구간",

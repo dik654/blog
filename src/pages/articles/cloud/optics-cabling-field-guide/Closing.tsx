@@ -11,7 +11,7 @@ export default function Closing() {
   return (
     <>
       <section id="console-oob" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. 망이 죽은 날 스위치에 닿는 선</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. 서비스 망이 끊겨도 스위치에 접속할 수 있는 연결선</h2>
         <ShortExplainer spec={CONSOLE_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">

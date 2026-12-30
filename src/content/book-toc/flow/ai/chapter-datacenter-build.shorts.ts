@@ -21,11 +21,11 @@ const SLOTS = [
   { id: "build", label: "공사 일정", x: C[0], y: R[3], role: "발주와 시운전", done: "34개월" },
 ];
 
-/** active번째 칸을 켠다(0이면 도입). 지난 칸은 글에서 나온 값(done)을 남기고, 뒤 칸은 muted다. */
+/** active번째 칸을 켠다(0이면 도입). 계산의 가정이나 단위가 달라지는 앞 예의 수치는 남기지 않는다. */
 function scene(active: number, rackRole: string) {
   const nodes = SLOTS.map(({ done, role, ...slot }, i): ShortNode => {
     const tone: Tone = i === active ? "accent" : i < active ? "base" : "muted";
-    return { ...slot, role: i === 0 ? rackRole : i <= active ? done : role, tone };
+    return { ...slot, role: i === 0 ? rackRole : i === active ? done : role, tone };
   });
   const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
   const last = edges[edges.length - 1];
@@ -84,11 +84,11 @@ export const DATACENTER_BUILD_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "물",
-      title: "열 1MW를 한 시간 증발로 버리면 1,488L가 사라진다",
+      title: "냉각탑에서 열 1MW를 내보내면 한 시간에 물 약 1,488L가 증발한다",
       subtitle: "15.5절 · 증발, 농축 배수, 건식",
       diagram: scene(5, "열 1MW 버림"),
       takeaway: "**냉각 물**은 열을 마지막에 어디로 버리느냐가 정한다",
-      narration: "건물 밖으로 나온 열을 냉각탑에서 증발로 버리면 열 1MW에 한 시간 1,488L 증발이 생긴다. 건식 냉각기를 쓰면 냉각 물은 아끼는 대신 전력과 더운 날의 보조 설비를 내놓아야 한다.",
+      narration: "앞에서 구한 분당 144L는 배관을 도는 물의 양이다. 이번에는 냉각탑에서 열 1MW를 증발로 내보낸다고 가정한다. 한 시간 동안 증발하는 물은 약 1,488L다. 건식 냉각기를 쓰면 냉각 물은 아끼는 대신 전력과 더운 날의 보조 설비를 내놓아야 한다.",
       mentions: ["냉각 물", "1MW", "1,488L"],
     },
     {
@@ -97,7 +97,7 @@ export const DATACENTER_BUILD_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "15.6절 · 50V 버스바의 한계",
       diagram: scene(6, "랙 1MW로 가면"),
       takeaway: "**직류 전력**은 전압을 올려 전류와 발열을 줄인다",
-      narration: "랙 전력이 1MW로 가면(가정) 50V 버스바에는 20,000A가 흐르지만 800V에서는 1,250A다. 직류 전력의 전압을 올리면 변환 장치를 랙 옆으로 빼는 구성이 따라온다.",
+      narration: "이번 1MW는 랙에 공급할 전력이다. 이 전력을 가정하면 50V 버스바에는 20,000A가 흐르지만 800V에서는 1,250A다. 직류 전력의 전압을 올리면 변환 장치를 랙 옆으로 빼는 구성이 따라온다.",
       mentions: ["직류 전력", "1MW", "800V", "1,250A"],
     },
     {

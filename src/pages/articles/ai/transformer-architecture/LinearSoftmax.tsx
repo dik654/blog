@@ -8,7 +8,7 @@ export default function LinearSoftmax() {
   return (
     <section id="output-head" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Hidden state가 logits를 거쳐 다음 token이 되는 길
+        은닉 상태에서 어휘별 점수를 구하고 다음 토큰을 고른다
       </h2>
 
       <ShortExplainer spec={OUTPUT_HEAD_SHORT} />
@@ -47,6 +47,13 @@ export default function LinearSoftmax() {
         }
         formula={String.raw`\begin{aligned}z_t&=h_tW_{\mathrm{vocab}}+b\\p_t&=\operatorname{softmax}(z_t)\\\mathcal L&=-\sum_t m_t\log p_t(y_t^*)\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}\underbrace{z_t}_{\text{vocabulary별 score}}&=\underbrace{h_t}_{\text{위치 t 최종 표현}}W_{\mathrm{vocab}}+b\\p_t&=\underbrace{\operatorname{softmax}(z_t)}_{\text{다음 token 분포}}\\\mathcal L&=-\sum_t \underbrace{m_t}_{\text{학습할 target만 1}}\log \underbrace{p_t(y_t^*)}_{\text{실제 다음 token 확률}}\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \underbrace{z_t}_{\text{vocabulary별 score}}\\[9pt]
+          =\underbrace{h_t}_{\text{위치 t 최종 표현}}W_{\mathrm{vocab}}+b\\[11pt]
+          p_t=\underbrace{\operatorname{softmax}(z_t)}_{\text{다음 token 분포}}\\[11pt]
+          \mathcal L=-\sum_t \underbrace{m_t}_{\text{학습할 target만 1}}\\[8pt]
+          \log \underbrace{p_t(y_t^*)}_{\text{실제 다음 token 확률}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`h_tW_{\mathrm{vocab}}+b`, annotation: ["position t의 d_model 표현을", "vocabulary 크기의 logit으로 투영"] },
           { expression: String.raw`\operatorname{softmax}(z_t)`, annotation: ["y<t가 주어졌을 때 다음 token으로", "올 후보들의 합이 1인 분포"] },
@@ -95,6 +102,11 @@ export default function LinearSoftmax() {
         }
         formula={String.raw`q'(k)=(1-\epsilon)\cdot\mathbf 1[k=y^*]+\frac{\epsilon}{K},\qquad \mathcal L_{\mathrm{ls}}=-\sum_k q'(k)\log p(k)`}
         annotatedFormula={String.raw`q'(k)=\underbrace{(1-\epsilon)\cdot\mathbf 1[k=y^*]}_{\text{정답 token에 1보다 살짝 작은 확률}}+\underbrace{\frac{\epsilon}{K}}_{\text{정답 포함 모든 token에 균등 분산}}`}
+        mobileFormula={String.raw`\begin{gathered}
+          q'(k)\\[2pt]
+          =\underbrace{(1-\epsilon)\cdot\mathbf 1[k=y^*]}_{\text{정답 token에 1보다 살짝 작은 확률}}\\[9pt]
+          {}+\underbrace{\frac{\epsilon}{K}}_{\text{정답 포함 모든 token에 균등 분산}}
+        \end{gathered}`}
         operations={[
           {
             expression: String.raw`(1-\epsilon)\cdot\mathbf 1[k=y^*]`,
@@ -140,9 +152,9 @@ export default function LinearSoftmax() {
         <p className="leading-8">
           Input embedding과 output projection의 weight를 공유하는 weight tying도
           흔하지만 필수는 아니고, vocabulary가 커지면 LM head
-          parameter·communication·softmax 비용도 커진다. Cross-entropy와
-          log-sum-exp 안정화는
-          <Link to="/cs/ai/cross-entropy"> Cross-entropy 정본 글</Link>에서 자세히
+          parameter·communication·softmax 비용도 커진다. 교차 엔트로피와
+          log-sum-exp를 안정적으로 계산하는 방법은
+          <Link to="/cs/ai/cross-entropy"> 교차 엔트로피 글</Link>에서 자세히
           다룬다.
         </p>
       </div>

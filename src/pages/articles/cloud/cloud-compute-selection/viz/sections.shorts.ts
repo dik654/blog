@@ -181,7 +181,7 @@ export const CSEL_NAMES_SHORT: ShortExplainerSpec = {
     },
     {
       label: "Azure",
-      title: "Azure 이름도 같은 자리에 온다",
+      title: "Azure 서비스도 같은 기준으로 고른다",
       subtitle: "Azure 대응",
       diagram: { nodes: [nm("vm", "가상 머신", "Virtual Machines, VM Scale Sets", 0, "accent"), nm("ct", "컨테이너", "Container Apps, AKS", 1, "accent"), nm("paas", "PaaS", "App Service", 2, "accent"), nm("fn", "서버리스 함수", "Functions", 3, "accent")] },
       takeaway: "이름보다 **맡기는 운영 층**을 먼저 기억한다",
@@ -300,11 +300,11 @@ const azNeed4 = N("n4", "함수 단위", "이벤트 처리", 0, 3);
 export const CSEL_AZURE_SHORT: ShortExplainerSpec = {
   id: "csel-azure",
   tag: "9절 Azure",
-  question: "Azure에서는 무엇이 후보?",
+  question: "Azure에서는 어떤 서비스가 후보일까?",
   scenes: [
     {
       label: "VM·웹",
-      title: "OS 제어면 VM, 웹 런타임이면 App Service",
+      title: "운영체제를 직접 관리하려면 VM, 웹 실행 환경이 필요하면 App Service",
       subtitle: "같은 축",
       diagram: { nodes: [azNeed1, azNeed2, azNeed3, azNeed4, N("vm", "Azure VM", "가상 머신", 1, 0, "accent"), N("app", "App Service", "관리형 웹", 1, 1, "accent")], edges: [go("n1", "vm"), go("n2", "app")], highlight: ["vm", "app"] },
       takeaway: "**Azure VM**과 **App Service**는 맡길 층이 다르다",

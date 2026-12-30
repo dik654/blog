@@ -12,13 +12,13 @@ export default function ModernArticle() {
     <article className="space-y-16">
       <LlmTrainingLocator
         current="orpo"
-        question="Chosen을 모방하는 loss와 rejected에서 멀어지는 loss는 한 단계에서 어떻게 합쳐질까?"
-        fixture="같은 prompt의 chosen·rejected pair 하나를 두고, chosen NLL과 두 응답의 odds-ratio 항이 각각 어디에 작용하는지 따라간다."
+        question="선택한 응답을 모방하는 손실과 두 응답의 차이를 벌리는 손실은 어떻게 합칠까?"
+        fixture="한 질문에 답한 두 응답 중 하나를 고른다. 선택한 응답의 음의 로그 우도와 두 응답의 오즈비가 각각 어디에 작용하는지 살핀다."
         parentHref="/cs/ai/supervised-fine-tuning#response-loss"
-        parentLabel="Chosen response의 token likelihood를 높이는 SFT"
+        parentLabel="선택한 응답의 토큰을 낼 확률을 높이는 SFT"
       />
       <section id="overview" className="scroll-mt-20 space-y-7">
-        <header className="space-y-3"><p className="text-sm font-semibold text-primary">Chosen을 따라가는 힘과 rejected에서 멀어지는 힘</p><h2 className="text-3xl font-bold tracking-tight">ORPO는 SFT와 preference를 없애지 않고 같은 training stage에서 함께 쓴다</h2></header>
+        <header className="space-y-3"><p className="text-sm font-semibold text-primary">Chosen을 따라가는 힘과 rejected에서 멀어지는 힘</p><h2 className="text-3xl font-bold tracking-tight">ORPO는 모범 응답을 따라 하면서 어떤 응답을 더 선호하는지도 배운다</h2></header>
         <AlignmentPipelineViz mode="orpo" />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8"><strong>SFT term</strong>은 chosen response의 token likelihood를 높인다. 그런데 chosen을 모방하기만 해서는 같은 prompt의 rejected response를 명시적으로 낮추지는 않는다. ORPO가 여기에 <strong>odds-ratio preference term</strong>을 더해 두 response의 상대 간격을 벌리는 이유다.</p>
@@ -31,7 +31,7 @@ export default function ModernArticle() {
       </section>
 
       <section id="pair-contract" className="scroll-mt-20 space-y-7">
-        <div className="prose prose-neutral max-w-none dark:prose-invert"><h2>ORPO에도 pair가 필요하다</h2></div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert"><h2>ORPO에는 왜 응답 쌍이 필요할까?</h2></div>
         <ShortExplainer spec={ORPO_PAIR} />
         <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="leading-8">Reference-free와 pair-free를 혼동하면 안 된다. ORPO의 example 하나에는 같은 prompt의 chosen과 rejected가 모두 들어간다.</p></div>
         <TermBreakdown title="한 stage에서 서로 다른 두 signal"
@@ -46,7 +46,7 @@ export default function ModernArticle() {
       <ORPOObjective />
 
       <section id="evaluation" className="scroll-mt-20 space-y-7">
-        <div className="prose prose-neutral max-w-none dark:prose-invert"><h2>Reference forward를 아낀 양과 전체 training 비용은 다르다</h2></div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert"><h2>기준 모델의 계산을 생략하면 전체 학습 비용은 얼마나 줄어들까?</h2></div>
         <ShortExplainer spec={ORPO_EVAL} />
         <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="leading-8">Reference model forward가 없어져도 학습하는 policy의 optimizer state·activation·checkpointing 비용은 남는다. 그래서 같은 base·pair·token budget에서 peak memory, step time, chosen quality, rejected margin, safety regression을 함께 잰다.</p></div>
         <div id="paper-orpo-implementation" className="scroll-mt-20"><CitationBlock source="Hong et al. · ORPO" citeKey={2} type="paper" href="https://arxiv.org/abs/2403.07691"><p><strong>문제:</strong> SFT 뒤에 reference 기반 preference stage를 따로 돌리는 복잡성을 줄인다.</p><p><strong>핵심 기여:</strong> Chosen NLL과 odds-ratio preference term을 objective 하나에 담는다.</p><p><strong>전제:</strong> 같은 prompt의 chosen·rejected pair가 있고 sequence likelihood를 안정적으로 계산할 수 있어야 한다.</p><p><strong>근거 범위:</strong> 논문이 다룬 model 규모·dataset·benchmark 범위다.</p><p><strong>비주장:</strong> 큰 model이라면 언제나 더 싸거나 낫다는 결론은 아니다.</p></CitationBlock></div>

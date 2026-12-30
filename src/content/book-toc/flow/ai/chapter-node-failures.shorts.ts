@@ -17,13 +17,15 @@ const SLOTS = [
 ] as const;
 const ROLES = ["GPU 128장", "분류하고 격리", "ETTR로 잰다", "복제본을 뺀다"];
 
-/** active번째 칸을 켠다(0이면 도입). 앞 칸은 base, 뒤 칸은 muted이고 선은 켜진 칸까지만 이어진다. */
+/** active번째 칸을 켠다(0이면 도입). 학습 작업의 진도 비율과 추론 복제본의 대응을 구분한다. */
 function scene(active: number, roles: Partial<Record<number, string>> = {}) {
   const nodes = SLOTS.map((slot, i): ShortNode => {
     const tone: Tone = i === active ? "accent" : i < active ? "base" : "muted";
     return { ...slot, role: roles[i] ?? ROLES[i], tone };
   });
-  const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  const edges = active === 3
+    ? [{ from: "fix", to: "job" }, { from: "fix", to: "ettr" }, { from: "fix", to: "serve" }]
+    : SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
   const last = edges[edges.length - 1];
   return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[active].id] };
 }
@@ -46,18 +48,18 @@ export const NODE_FAILURES_FLOW_SHORT: ShortExplainerSpec = {
       label: "고장 복구",
       title: "원인을 밝히기 전에 노드를 빼고 이어 간다",
       subtitle: "14.1절 · 분류, 격리, ETTR",
-      diagram: scene(2, { 0: "노드를 뺀 뒤 재개", 2: "0.71 → 0.92" }),
+      diagram: scene(2, { 0: "GPU 한 장 고장", 1: "노드 교체 후 재개", 2: "0.71 → 0.92" }),
       takeaway: "**고장 복구**가 빨라지면 **진도 비율**이 오른다",
       narration: "값싼 점검부터 써서 의심 노드를 먼저 빼고 예비 노드로 이어 간다. 평균 고장 간격이 1.8시간일 때 고장 한 번의 손실을 45분에서 10분으로 줄이면 진도 비율은 약 0.71에서 0.92로 오른다. 손실 시간은 설명용 가정이다.",
       mentions: ["고장 복구", "진도 비율", "0.71", "0.92"],
     },
     {
       label: "추론",
-      title: "추론 서비스는 죽은 복제본만 빼고 계속 받는다",
+      title: "복제본이 독립적으로 돌면 고장 난 쪽을 빼고 나머지가 요청을 받는다",
       subtitle: "14.1절 끝 · 학습 근거의 한계",
-      diagram: scene(3, { 0: "노드를 뺀 뒤 재개", 2: "0.71 → 0.92" }),
+      diagram: scene(3, { 0: "노드 교체 후 재개", 1: "GPU 한 장 고장", 2: "학습 0.71 → 0.92" }),
       takeaway: "**추론 서빙**에는 학습의 복구 순서를 그대로 옮기지 않는다",
-      narration: "위 근거는 모두 큰 학습 작업에서 나왔다. 복제본이 따로 도는 추론 서빙은 한 GPU가 죽어도 나머지가 요청을 받으므로, 복구란 죽은 복제본을 빼고 요청을 돌리는 일이다.",
+      narration: "진도 비율 0.71과 0.92는 대규모 학습 작업을 가정한 값이다. 복제본이 따로 도는 추론 서빙은 한 GPU가 죽어도 나머지가 요청을 받으므로, 복구란 죽은 복제본을 빼고 요청을 돌리는 일이다.",
       mentions: ["추론 서빙", "복제본"],
     },
   ],

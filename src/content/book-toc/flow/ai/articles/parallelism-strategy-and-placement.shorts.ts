@@ -5,14 +5,14 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/parallelism-strategy-and-placement(2권 2부 5장 5.2절). 장 층(chapter:split-across-gpus)의 "배치 고르기" 칸(C1·R1)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(6개, 순서 그대로): 위 주석의 목록과 같다. 장 계약은 .ops-logs/flow_ch36_contract.md의 5.2.
- * 무대 틀: 주인공 "요청 하나"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있고 "배치 고르기" 칸도 장 층과 같은 자리다.
+ * 무대 틀: 주인공 "추론 배치"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있고 "배치 고르기" 칸도 장 층과 같은 자리다.
  * 숫자는 모두 글에 있는 값이다: 70B FP16 140 GB, 80 GB GPU 8장 node 두 대, decode batch 64, 900 GB/s · 50 GB/s,
  * TPOT A 11 ms · C 6.3 ms, 통신 8.4 ms · 1.1 ms, 효율 83% · 24%, 비율 3.2 · 0.21, 최소 5장, TP 8 × DP 2.
  * 질문 하나: 16장을 어느 축에 몇 장씩, 어느 GPU에 놓을까?
  */
 const ZOOM = { path: ["2권 추론", "GPU 여러 장", "배치 고르기"], origin: { x: 222, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = N("req", "요청 하나", "batch 64", C[0], R[0], "accent");
+const REQ = N("req", "추론 배치", "batch 64 decode", C[0], R[0], "accent");
 const PLACE = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => N("place", "배치 고르기", role, C[1], R[1], tone);
 const AXIS = N("axis", "나누는 축", "통신량이 다름", C[1], R[0], "muted");
 const IN = (tone: ShortNode["tone"] = "base") => N("nv", "node 안", "900 GB/s", C[0], R[1], tone);
@@ -36,8 +36,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["place", "mesh"],
       },
       takeaway: "**배치 고르기**는 16장을 어느 축에 몇 장 줄지 정한다",
-      narration: "70B FP16은 weight가 140 GB라 80 GB GPU 한 장에 담기지 않아서, 8장짜리 node 두 대의 16장에 나눠 올린다. 요청 하나를 받는 모양은 후보 셋이며, TP 16, TP 8 × PP 2, TP 8 × DP 2다.",
-      mentions: ["요청 하나", "후보 셋", "TP 16"],
+      narration: "70B FP16은 weight가 140 GB라 80 GB GPU 한 장에 담기지 않아서, 8장짜리 node 두 대의 16장에 나눠 올린다. 같은 추론 배치를 처리할 GPU 구성은 후보 셋이다. TP 16, TP 8 × PP 2, TP 8 × DP 2다.",
+      mentions: ["추론 배치", "후보 셋", "TP 16"],
       // TP 8·DP 2는 후보 B·C의 이름으로만 부른다. 상자는 절차 장면에서 그린다.
       textOnly: ["TP 8", "DP 2"],
     },

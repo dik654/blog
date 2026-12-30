@@ -11,7 +11,7 @@ const ZOOM = { path: ["1권 이론", "순환 신경망", "상태 갱신"], origi
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-rnn-lm",
   tag: "RNN 언어 모델",
-  question: "다음 token은 무엇일까?",
+  question: "지금까지 읽은 말로 다음 토큰의 확률을 어떻게 구할까?",
   scenes: branchSteps(
     [
       {
@@ -40,13 +40,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       },
       {
         label: "손실",
-        title: "정답 확률만 골라 평균을 내고 exp로 되돌린다",
+        title: "정답 확률의 음의 로그를 평균해 손실을 구한다",
         subtitle: "3절 · NLL과 perplexity",
         add: [["loss", "평균 손실", "0.82", 0, 2]],
         link: [["prob", "loss"]],
         focus: ["loss"],
-        takeaway: "**평균 손실**은 padding을 빼고 센다",
-        narration: "짝 셋마다 정답의 다음 확률만 꺼내 −log를 취한다. 가정한 0.50, 0.68, 0.25의 평균 손실은 0.82이고, padding 칸은 분모에 넣지 않는다.",
+        takeaway: "패딩을 뺀 **평균 손실**에 지수 함수를 적용하면 퍼플렉시티가 된다",
+        narration: "정답 토큰 세 개에 준 확률을 0.50, 0.68, 0.25로 가정한다. 각 확률에 자연로그를 취하고 부호를 바꿔 평균하면 평균 손실은 약 0.82다. 패딩은 손실의 합과 토큰 수에서 모두 뺀다.",
       },
       {
         label: "생성",

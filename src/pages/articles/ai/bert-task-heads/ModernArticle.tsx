@@ -14,16 +14,16 @@ export default function BertTaskHeadsArticle() {
     <div className="space-y-16">
       <NlpFoundationLocator
         current="heads"
-        question="같은 BERT output [B,L,H]에서 문장 분류·NER·정답 span·검색 점수는 각각 어느 state와 축을 읽어야 할까?"
-        fixture="Sequence [B,C], token [B,L,C], span start·end [B,L], retrieval vector·pair score로 output shape를 나눈다."
+        question="같은 BERT 출력 [B,L,H]에서 문장 분류와 개체명 인식(NER), 정답 구간과 검색 점수를 구할 때 각각 어느 상태와 축을 읽을까?"
+        fixture="출력 형태를 문장 [B,C], 토큰 [B,L,C], 구간의 시작과 끝 [B,L], 검색 벡터와 문장 쌍의 점수로 나누어 본다."
         parentHref="/cs/ai/bert#encoder-boundary"
-        parentLabel="BERT가 만드는 contextual token state"
+        parentLabel="문맥을 반영한 BERT의 토큰 상태"
         secondaryHref="/cs/ai/bert-input-packing#boundary"
-        secondaryLabel="Truncation과 label alignment의 입력 경계"
+        secondaryLabel="입력을 자르고 라벨 위치를 맞추는 방법"
       />
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Fine-tuning은 task의 답 단위와 읽을 BERT state를 맞추는 일이다
+          미세 조정에서는 과제가 요구하는 답의 단위에 맞춰 BERT 상태를 읽는다
         </h2>
         <BertTaskHeadViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -67,7 +67,7 @@ export default function BertTaskHeadsArticle() {
       </section>
       <section id="task-head" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Sequence head는 CLS state를 label axis로 투영한다
+          문장 분류기는 CLS 상태에서 정답 후보별 점수를 구한다
         </h2>
         <ShortExplainer spec={BTH_HEAD} />
         <ExplainedFormula
@@ -79,6 +79,11 @@ export default function BertTaskHeadsArticle() {
           }
           formula={String.raw`p(y\mid x)=softmax(W_c h_{CLS}+b_c)`}
           annotatedFormula={String.raw`\begin{aligned}h_{\mathrm{seq}}&=\underbrace{H[:,0,:]}_{\text{각 sequence의 CLS row 선택}}\\z&=\underbrace{W_c h_{\mathrm{seq}}+b_c}_{\text{hidden axis를 class logits로 투영}}\\p(y\mid x)&=\underbrace{\operatorname{softmax}(z)}_{\text{class score를 합이 1인 확률로 변환}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{aligned}
+            h_{\mathrm{seq}}&=\underbrace{H[:,0,:]}_{\substack{\text{각 sequence의}\\[2pt]\text{CLS row 선택}}}\\[9pt]
+            z&=\underbrace{W_c h_{\mathrm{seq}}+b_c}_{\substack{\text{hidden axis를}\\[2pt]\text{class logits로 투영}}}\\[9pt]
+            p(y\mid x)&=\underbrace{\operatorname{softmax}(z)}_{\substack{\text{class score를}\\[2pt]\text{합이 1인 확률로 변환}}}
+          \end{aligned}`}
           operations={[
             {
               expression: String.raw`H[:,0,:]`,
@@ -126,7 +131,7 @@ export default function BertTaskHeadsArticle() {
       </section>
       <section id="token-span" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Token과 span task는 sequence length 축을 보존한다
+          토큰과 구간을 예측할 때는 입력의 위치를 그대로 유지한다
         </h2>
       <HeadAxisViz />
         <ExplainedFormula
@@ -139,6 +144,11 @@ export default function BertTaskHeadsArticle() {
           }
           formula={String.raw`Z_{NER}=HW_{tok},\quad s=Hw_s,\quad e=Hw_e`}
           annotatedFormula={String.raw`\begin{aligned}Z_{\mathrm{NER}}&=\underbrace{H W_{\mathrm{tok}}}_{\text{각 token state를 C label로 투영}}\\s&=\underbrace{H w_s}_{\text{각 위치의 answer-start score}}\\e&=\underbrace{H w_e}_{\text{각 위치의 answer-end score}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{aligned}
+            Z_{\mathrm{NER}}&=\underbrace{H W_{\mathrm{tok}}}_{\substack{\text{각 token state를}\\[2pt]\text{C label로 투영}}}\\[9pt]
+            s&=\underbrace{H w_s}_{\substack{\text{각 위치의}\\[2pt]\text{answer-start score}}}\\[9pt]
+            e&=\underbrace{H w_e}_{\substack{\text{각 위치의}\\[2pt]\text{answer-end score}}}
+          \end{aligned}`}
           operations={[
             {
               expression: String.raw`H W_{\mathrm{tok}}`,
@@ -189,8 +199,7 @@ export default function BertTaskHeadsArticle() {
       </section>
       <section id="retrieval" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Cross-encoder는 pair interaction을, bi-encoder는 vector 재사용을
-          고른다
+          교차 인코더는 두 입력을 함께 읽고 이중 인코더는 각 벡터를 재사용한다
         </h2>
       <RetrievalCostViz />
         <TermBreakdown

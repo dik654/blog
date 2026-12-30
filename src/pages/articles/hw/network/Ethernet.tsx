@@ -6,22 +6,22 @@ import LeafSpinePathViz from "./viz/LeafSpinePathViz";
 const layers = [
   {
     layer: "MAC rate",
-    question: "port가 광고하는 10/25/50/100/200/400/800 Gb/s",
+    question: "포트가 알리는 속도 10/25/50/100/200/400/800 Gb/s",
     caveat: "payload goodput과 동일하지 않음",
   },
   {
     layer: "lane·PHY·FEC",
-    question: "lane 수·lane rate·encoding·필수 FEC 조합",
+    question: "레인 수와 속도, 인코딩, 필수 FEC 조합",
     caveat: "양 끝 설정이 다르면 link가 올라오지 않거나 error 증가",
   },
   {
     layer: "module·media",
-    question: "DAC·AOC·optic, fiber type·reach·wavelength·polarity",
+    question: "DAC·AOC·광 모듈, 광섬유 종류·거리·파장·극성",
     caveat: "같은 cage 모양만으로 호환되지 않음",
   },
   {
     layer: "fabric",
-    question: "breakout·LAG·ECMP·MTU·oversubscription·routing",
+    question: "포트 분할·LAG·ECMP·MTU·초과 구독률·라우팅",
     caveat: "단일 link가 빨라도 uplink와 path가 막힐 수 있음",
   },
 ];
@@ -53,7 +53,7 @@ export default function Ethernet() {
   return (
     <section id="ethernet" className="mb-16 scroll-mt-20">
       <h2 className="text-2xl font-bold mb-6">
-        Ethernet 링크와 leaf-spine fabric
+        이더넷 링크를 리프·스파인 구조로 연결한다
       </h2>
       <div className="not-prose mb-8">
         <EthernetFabricViz />
@@ -84,7 +84,7 @@ export default function Ethernet() {
         </div>
 
         <h3 id="fabric-oversubscription" className="scroll-mt-24 text-xl font-semibold mt-8 mb-3">
-          leaf-spine의 실제 capacity
+          리프·스파인 구조에서 실제로 쓸 수 있는 대역폭
         </h3>
         <LeafSpinePathViz />
         <p className="leading-7">
@@ -96,7 +96,7 @@ export default function Ethernet() {
           queue도 함께 계산한다. 필요하면 workload placement를 fabric topology에 맞춰 cross-leaf traffic 자체를 줄인다.
         </p>
         <ExplainedFormula
-          question="Leaf에 host-facing bandwidth가 많아도 uplink가 부족한 상태를 어떻게 수치로 나타내는가?"
+          question="리프 스위치에서 서버 쪽 대역폭에 비해 상향 링크가 얼마나 부족한지 어떻게 나타낼까?"
           idea={
             <p>
               동시에 fabric으로 향할 수 있는 host port 용량을 모두 더한 뒤, 지금 살아 있는 uplink 용량의 합으로 나눈다. 장애 순간의 병목은 정상 상태와
@@ -129,7 +129,7 @@ export default function Ethernet() {
         />
 
         <h3 className="text-xl font-semibold mt-8 mb-3">
-          cable BOM도 software BOM처럼 고정한다
+          소프트웨어처럼 케이블도 부품 목록을 고정한다
         </h3>
         <div data-viz="ethernet-media-qualification-ledger" className="not-prose my-6 overflow-hidden rounded-lg border border-border/70">
           <div className="hidden grid-cols-[0.7fr_1fr_1.7fr] gap-3 border-b bg-muted/30 px-4 py-3 text-xs font-semibold text-muted-foreground md:grid">

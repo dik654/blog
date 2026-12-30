@@ -66,7 +66,7 @@ export default function Overview() {
         <p>사용자가 “로그인 버튼이 401을 반환하니 원인을 찾아 최소 수정하고 deterministic test로 확인해 줘”라고 요청했다고 하자. 모델은 source를 읽고 검색한 뒤 <code>src/auth.ts</code>를 고치고 test를 실행하자고 제안할 수 있다. 그러나 모델의 tool call은 <strong>실행 제안</strong>일 뿐, 사용자가 그 file write와 process 실행을 모두 승인했다는 증거는 아니다.</p>
 <p>Authorization은 “이 주체가 이 resource에 이 action을 해도 되는가”를 판정하는 일이다. 인증된 사용자라고 해서 모든 작업이 허용되는 것은 아니며, 모델이 그럴듯한 이유를 댔다고 권한이 생기는 것도 아니다.</p>
         <p>그래서 model proposal과 host enforcement부터 분리해야 한다. Tool의 schema·dispatch는{" "} <a href="/cs/ai/claw-tool-system">도구 시스템</a>, 실제 Bash semantics는{" "} <a href="/cs/ai/claw-bash">Bash 경계</a>, OS 격리는{" "} <a href="/cs/ai/agent-sandbox-security">에이전트 sandbox 보안</a>에서 이어서 다룬다.</p>
-        <p>이 글의 구현 설명은 Claw Code의 pinned commit <code>b71afdd…</code>에만 해당한다. 아래 흐름에서 <strong>PINNED</strong>는 source에서 확인한 동작이고, <strong>HARDENING</strong>은 안전한 배포를 위해 추가로 갖춰야 할 계약이다. 특히 outer authority ceiling과 durable receipt는 현재 <code>PermissionPolicy</code>가 완성해 둔 기능이 아니다.</p>
+        <p>구현 설명은 Claw Code의 커밋 <code>b71afdd…</code>에 한정한다. 그림의 <strong>PINNED</strong>는 코드로 확인한 동작이고, <strong>HARDENING</strong>은 배포 전에 추가로 갖춰야 할 조건이다. 외부에서 정한 권한 상한과 재시작 후에도 남는 기록은 이 버전의 <code>PermissionPolicy</code>가 아직 완전히 제공하지 않는다.</p>
         <p>아래 그림을 넘기기 전에 세 가지를 예측해 보자.</p>
         <ol>
           <li>모델이 올바른 <code>edit_file</code> 호출을 만들면 그 호출 자체가 <code>src/auth.ts</code> 쓰기 권한도 만들까?</li>
@@ -127,7 +127,7 @@ export default function Overview() {
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3>Policy의 Allow와 실제 성공은 다르다</h3>
 <p>Policy가 Allow를 반환했다는 말은 runtime이 실행을 시도해도 된다는 뜻이다. 파일이 read-only이거나 sandbox가 network를 막으면 executor는 여전히 실패할 수 있다.</p>
-        <p>반대로 Deny가 나왔다면 executor 자체를 시작하지 않아야 한다. 그래서 permission decision, effect result, deterministic test receipt를 서로 다른 artifact로 연결해야 한다.</p>
+        <p>Deny로 거절한 경우에는 실행기를 시작하지 않는다. 따라서 권한 결정과 실제 작업 결과, 같은 조건에서 재현할 수 있는 검사 결과를 각각 기록해 서로 연결한다.</p>
       </div>
 
       <div

@@ -3,12 +3,12 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 // 글 머리 큰 그림: ai/inference-runtime-anatomy (2권 1부 4장 "실행 준비" 칸의 확대, 원점 (222, 25)).
 // 장면 1 process-anatomy, 장면 2 loading, 장면 3 memory-plan, 장면 4 startup-procedure, 장면 5 warmup, 장면 6 backend.
-// 주인공은 아직 오기 전인 "요청 하나"(분홍 원, C0·R0)이고, 70B FP16·TP 8·80 GB 숫자는 모두 본문의 설명용 가정 값이다.
+// 주인공은 요청을 받을 "런타임"(분홍 원, C0·R0)이고, 70B FP16·TP 8·80 GB 숫자는 모두 본문의 설명용 가정 값이다.
 const ZOOM = { path: ["2권 추론", "서버 한 대", "실행 준비"], origin: { x: 222, y: 25 } } as const;
 
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: ShortNode["tone"] = "base"): ShortNode =>
   ({ id, label, role, x: C[col], y: R[row], tone });
-const REQ = (role: string): ShortNode => N("req", "요청 하나", role, 0, 0, "accent");
+const REQ = (role: string): ShortNode => N("req", "런타임", role, 0, 0, "accent");
 const API = N("api", "API 서버", "토큰화·전송", 1, 0);
 const CORE = (tone: ShortNode["tone"] = "base"): ShortNode => N("core", "EngineCore", "워커를 지휘", 1, 1, tone);
 const CKPT = N("ckpt", "체크포인트", "140 GB", 0, 1);
@@ -31,16 +31,16 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "분리", title: "요청이 오기 전에 프로세스를 먼저 나눈다",
       subtitle: "API 서버와 EngineCore",
-      diagram: { nodes: [REQ("아직 안 옴"), API, CORE("accent")], edges: SPLIT, highlight: ["api", "core"], zoom: ZOOM },
+      diagram: { nodes: [REQ("요청 도착 전"), API, CORE("accent")], edges: SPLIT, highlight: ["api", "core"], zoom: ZOOM },
       takeaway: "**API 서버**와 **EngineCore**는 서로 다른 프로세스다",
-      narration: "요청 하나가 오기 전에 런타임은 프로세스부터 나눈다. API 서버가 토큰화와 전송을 맡고, EngineCore는 스케줄러와 KV 상태를 쥔다. 둘은 ZMQ로 이어지고 EngineCore 아래에 GPU마다 워커가 하나씩 붙는다.",
-      mentions: ["요청 하나", "API 서버", "EngineCore", "ZMQ"],
+      narration: "첫 요청이 오기 전에 런타임은 프로세스부터 나눈다. API 서버가 토큰화와 전송을 맡고, EngineCore는 스케줄러와 KV 상태를 쥔다. 둘은 ZMQ로 이어지고 EngineCore 아래에 GPU마다 워커가 하나씩 붙는다.",
+      mentions: ["런타임", "API 서버", "EngineCore", "ZMQ"],
     },
     {
       label: "적재", title: "140 GB를 GPU 8장에 나누면 장당 17.5 GB다",
       subtitle: "70B FP16 · TP 8을 가정",
       diagram: {
-        nodes: [REQ("아직 안 옴"), API, CORE(), CKPT, GPU()], edges: LOAD,
+        nodes: [REQ("요청 도착 전"), API, CORE(), CKPT, GPU()], edges: LOAD,
         pulses: [{ from: "ckpt", to: "gpu", kind: "payload" }], highlight: ["ckpt", "gpu"], zoom: ZOOM,
       },
       takeaway: "**GPU 한 장**에 남는 가중치는 **17.5 GB**다",
@@ -51,7 +51,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "예산", title: "72 GB에서 빼고 남은 49 GB가 KV 몫이다",
       subtitle: "80 GB GPU, 사용 비율 0.9",
       diagram: {
-        nodes: [REQ("아직 안 옴"), API, CORE(), CKPT, GPU(), PEAK, KV], edges: PLAN,
+        nodes: [REQ("요청 도착 전"), API, CORE(), CKPT, GPU(), PEAK, KV], edges: PLAN,
         pulses: [{ from: "gpu", to: "peak", kind: "payload" }, { from: "peak", to: "kv", kind: "payload" }],
         highlight: ["peak", "kv"], zoom: ZOOM,
       },
@@ -63,7 +63,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "순서", title: "자리의 주소를 먼저 잡고 그래프를 기록한다",
       subtitle: "고정 KV pool의 준비 순서",
       diagram: {
-        nodes: [REQ("아직 안 옴"), API, CORE(), CKPT, GPU(), PEAK, KV, GRAPH("주소 뒤 기록", "accent")], edges: FIXED,
+        nodes: [REQ("요청 도착 전"), API, CORE(), CKPT, GPU(), PEAK, KV, GRAPH("주소 뒤 기록", "accent")], edges: FIXED,
         pulses: [{ from: "kv", to: "graph", kind: "request" }], highlight: ["graph"], zoom: ZOOM,
       },
       takeaway: "**KV 몫**의 주소가 정해진 뒤에 **CUDA 그래프**를 뜬다",
@@ -74,18 +74,18 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "예열", title: "처음 겪을 일을 미리 겪고 나서 ready를 낸다",
       subtitle: "warmup 뒤에 요청을 받는다",
       diagram: {
-        nodes: [REQ("ready 뒤 받음"), API, CORE(), CKPT, GPU(), PEAK, KV, GRAPH("미리 실행")], edges: [{ from: "req", to: "api" }, ...FIXED],
+        nodes: [REQ("ready 뒤 처리"), API, CORE(), CKPT, GPU(), PEAK, KV, GRAPH("미리 실행")], edges: [{ from: "req", to: "api" }, ...FIXED],
         pulses: [{ from: "req", to: "api", kind: "request" }], highlight: ["graph"], zoom: ZOOM,
       },
-      takeaway: "**ready** 뒤의 **요청 하나**는 준비 비용을 덜 떠안는다",
-      narration: "선택한 shape를 가짜 입력으로 실행해 kernel 적재와 compile, CUDA 그래프 기록을 앞당긴다. 이 준비를 끝내고 ready를 내면 요청 하나가 겪는 준비 비용이 줄어든다. 입력 길이와 대기열에 따른 지연 차이는 그대로 남는다.",
-      mentions: ["CUDA 그래프", "ready", "요청 하나"],
+      takeaway: "**런타임**이 미리 준비하면 **ready** 뒤 첫 요청의 부담이 줄어든다",
+      narration: "선택한 shape를 가짜 입력으로 실행해 kernel 적재와 compile, CUDA 그래프 기록을 앞당긴다. 런타임이 이 준비를 마치고 ready를 알리면 첫 요청을 처리할 때 준비 비용이 줄어든다. 입력 길이와 대기열에 따른 지연 차이는 그대로 남는다.",
+      mentions: ["CUDA 그래프", "ready", "런타임"],
     },
     {
       label: "백엔드", title: "같은 모델 코드가 GPU에 맞는 커널을 고른다",
       subtitle: "backend와 호환 층",
       diagram: {
-        nodes: [REQ("ready 뒤 받음"), API, CORE(), BACKEND, GPU(), PEAK, KV, GRAPH("미리 실행")],
+        nodes: [REQ("ready 뒤 처리"), API, CORE(), BACKEND, GPU(), PEAK, KV, GRAPH("미리 실행")],
         edges: [{ from: "req", to: "api" }, ...SPLIT, { from: "core", to: "backend" }, { from: "backend", to: "gpu" }, { from: "gpu", to: "peak" }, { from: "peak", to: "kv" }, { from: "kv", to: "graph" }],
         pulses: [{ from: "backend", to: "gpu", kind: "request" }], highlight: ["backend"], zoom: ZOOM,
       },

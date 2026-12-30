@@ -171,7 +171,7 @@ const W3 = N("w3", "회수", "1181행", C[1], R[2], "store");
 export const PVC_SOURCE: ShortExplainerSpec = {
   id: "pvc-source",
   tag: "원문 v1.37.1",
-  question: "원문은 어떤 순서일까?",
+  question: "코드의 실행 순서는?",
   scenes: [
     {
       label: "찾기",

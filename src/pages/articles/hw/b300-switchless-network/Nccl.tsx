@@ -10,7 +10,7 @@ export default function Nccl() {
   return (
     <section id="nccl" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        NCCL은 상대 논리 링크에 맞는 local GID를 골라야 한다
+        NCCL은 상대 링크에 맞는 로컬 GID를 선택해야 한다
       </h2>
         <div className="not-prose my-6">
           <GidPrefixViz />
@@ -45,7 +45,7 @@ export default function Nccl() {
           않으므로, 이 글의 주소 계약은 비교 단위를 /30으로 고정한다.
         </p>
         <ExplainedFormula
-          question="Remote peer에 닿는 local RoCE v2 GID를 어떤 조건으로 고르는가?"
+          question="상대 장치에 닿을 수 있는 로컬 RoCE v2 GID를 어떻게 고를까?"
           idea={
             <p>
               Remote GID에서 IPv4를 복원한 다음, local GID table에서 IPv4 family와
@@ -87,7 +87,7 @@ export default function Nccl() {
           interpretation="노드 3↔7의 10.137.1.0/30과 10.137.2.0/30은 /16에서는 같은 후보 집합이다. /30은 후보를 logical link 하나로 좁혀 first-match 구현이 의도한 path를 고르게 한다."
         />
         <h3 id="nccl-rail-contract" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">
-          GID 선택과 HCA·rail 선택은 서로 다른 단계다
+          주소를 고르는 단계와 HCA·레일을 고르는 단계는 다르다
         </h3>
         <div
           data-viz="switchless-nccl-env-ledger"

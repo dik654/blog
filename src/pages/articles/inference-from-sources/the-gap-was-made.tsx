@@ -24,7 +24,7 @@ export default function TheGapWasMadeArticle() {
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          65조 다음이 100조다
+          이 판본에서는 65조 다음이 100조다
         </h2>
         <ErasedColumnsViz />
 
@@ -65,7 +65,7 @@ export default function TheGapWasMadeArticle() {
 
       <section id="how-it-vanished" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 1. 깨진 것이 아니라 긁어내고 다시 다듬은 자리
+          1. 깨진 것이 아니라 긁어내고 다시 다듬은 자리
         </h2>
         <div className="not-prose mb-8">
           <ShortExplainer spec={GAP_STONE_SHORT} />
@@ -119,7 +119,7 @@ export default function TheGapWasMadeArticle() {
 
       <section id="the-numbering" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 2. 조항 번호 안에 든 추정값
+          2. 조항 번호 안에 든 추정값
         </h2>
 
         <NumberGapViz />
@@ -185,7 +185,7 @@ export default function TheGapWasMadeArticle() {
 
       <section id="what-was-lost" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 3. 주제는 알아도 내용은 모른다
+          3. 주제는 알아도 내용은 모른다
         </h2>
         <div className="not-prose mb-8">
           <ShortExplainer spec={GAP_LOST_SHORT} />
@@ -260,7 +260,7 @@ export default function TheGapWasMadeArticle() {
 
       <section id="copies" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 4. 돌아온 세 조항은 왜 따로 실렸을까
+          4. 돌아온 세 조항은 왜 따로 실렸을까
         </h2>
         <CopyPathViz />
 
@@ -350,17 +350,17 @@ export default function TheGapWasMadeArticle() {
 
           <p className="leading-7">
             1. 이 공백이 우연한 소실이 아니라는 것은 무엇으로 알 수 있을까?{" "}
-            <strong>(답: 부품 1절)</strong>
+            <strong>(답: 1절)</strong>
           </p>
 
           <p className="leading-7">
             2. "제100조"라는 번호를 인용할 때 함께 인용되는 것은 무엇일까?{" "}
-            <strong>(답: 부품 2절)</strong>
+            <strong>(답: 2절)</strong>
           </p>
 
           <p className="leading-7">
             3. 돌아온 세 조항을 다른 조항과 섞지 않은 까닭은 무엇일까?{" "}
-            <strong>(답: 부품 4절)</strong>
+            <strong>(답: 4절)</strong>
           </p>
         </div>
 

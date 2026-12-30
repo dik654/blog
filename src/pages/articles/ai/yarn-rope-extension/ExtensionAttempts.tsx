@@ -35,7 +35,7 @@ export default function ExtensionAttempts() {
   return (
     <section id="extension-attempts" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        PI와 NTK-aware scaling은 무엇을 늘릴지 다르게 선택했다
+        PI와 NTK 방식은 각각 무엇을 조절해 문맥을 늘릴까?
       </h2>
 
       <ShortExplainer spec={ATTEMPTS_HEAD_SHORT} />
@@ -79,7 +79,7 @@ export default function ExtensionAttempts() {
           고주파까지 압축되는 trade-off가 여기서 생긴다.
         </p>
 
-        <h3>NTK-aware scaling은 RoPE base를 바꾼다</h3>
+        <h3>NTK 방식은 RoPE의 밑을 바꾼다</h3>
         <p>
           NTK-aware scaling은 position index를 줄이는 대신 RoPE base를 키워 inverse frequency를 조정한다. 지수적으로 배열된
           frequency에 base 변경이 다르게 반영되므로 고주파는 상대적으로 덜 바뀌고 저주파는 더 느려진다. 이 아이디어는 커뮤니티 구현에서 시작해 여러 inference

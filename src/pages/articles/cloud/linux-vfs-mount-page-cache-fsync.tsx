@@ -87,7 +87,7 @@ export default function LinuxVfsMountPageCacheFsyncArticle() {
         </section>
 
         <section id="vfs-objects" data-teach-level="0" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. 경로 하나가 dentry 넷, 파일 inode 하나, file 하나로</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. 경로 하나를 여는 데 dentry 넷과 파일 inode 하나, file 하나가 쓰인다</h2>
           <VfsObjectsViz />
           <div className={prose}>
             <p>
@@ -123,7 +123,7 @@ export default function LinuxVfsMountPageCacheFsyncArticle() {
         </section>
 
         <section id="mount" data-teach-level="1" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 어느 dentry에 어느 파일시스템이 얹혔나: mount 표</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. 마운트 표에서 dentry와 파일 시스템의 연결을 확인한다</h2>
           <MountTreeViz />
           <div className={prose}>
             <p>
@@ -162,7 +162,7 @@ export default function LinuxVfsMountPageCacheFsyncArticle() {
         </section>
 
         <section id="overlayfs" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. lower의 파일을 처음 고치면 통째로 복사된다: overlayfs</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. OverlayFS는 하위 계층의 파일을 처음 수정할 때 통째로 복사한다</h2>
           <ShortExplainer spec={VFS_OVERLAY} />
           <div className={prose}>
             <p>
@@ -202,7 +202,7 @@ export default function LinuxVfsMountPageCacheFsyncArticle() {
         </section>
 
         <section id="dirty-pages" data-teach-level="3" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. dirty page는 30초·10%에서 내려가고, 앱은 20%에서 멈춘다</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 수정한 페이지를 쓸 때 30초·10%·20%가 각각 무엇을 뜻할까?</h2>
           <ShortExplainer spec={VFS_DIRTY} />
           <div className={prose}>
             <p>
@@ -229,7 +229,7 @@ export default function LinuxVfsMountPageCacheFsyncArticle() {
           </div>
           <CalculationWalkthrough
             title="가용 12,288 MiB 서버의 두 한계선"
-            question="dirty page가 얼마나 쌓이면 flusher가 깨어나고, 얼마에서 앱이 멈출까?"
+            question="변경한 페이지가 얼마나 쌓이면 백그라운드 쓰기가 시작되고 앱이 멈출까?"
             scope="mm/page-writeback.c의 global_dirtyable_memory와 domain_dirty_limits를 MiB 단위로 따라간다. (가정) 빈 page − 예약 + file LRU = 12,288 MiB, page 4 KiB, dirty_background_ratio 10, dirty_ratio 20, bytes 설정 없음, 일반 작업."
             steps={[
               { label: "가용 page 수", expression: "12,288 MiB × 256 page/MiB", result: "3,145,728 page", reason: "이것이 분모다. RAM 16 GiB가 아니라 dirty가 될 수 있는 자리만 센다." },
@@ -251,7 +251,7 @@ export default function LinuxVfsMountPageCacheFsyncArticle() {
         </section>
 
         <section id="fsync" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. fsync가 기다리는 셋: writeback, 저널 commit, 장치 flush</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. fsync는 데이터 쓰기와 저널 커밋, 장치 캐시 비우기를 기다린다</h2>
           <ShortExplainer spec={VFS_FSYNC} />
           <div className={prose}>
             <p>
@@ -345,7 +345,7 @@ export default function LinuxVfsMountPageCacheFsyncArticle() {
         </section>
 
         <section id="block-iostat" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. await에는 대기열이 들어 있고, %util은 SSD의 포화를 말하지 않는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. await에는 대기 시간이 포함되고 %util만으로는 SSD 포화를 판단하기 어렵다</h2>
           <BlockQueueViz />
           <div className={prose}>
             <p>

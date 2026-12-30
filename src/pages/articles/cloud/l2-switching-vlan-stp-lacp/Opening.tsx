@@ -24,7 +24,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 같은 스위치에 꽂았는데 옆 서버에 안 닿을 때</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 같은 스위치에 연결한 서버끼리 통신이 안 되는 이유</h2>
         <ShortExplainer spec={L2_SUMMARY_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -46,7 +46,7 @@ export default function Opening() {
       </section>
 
       <section id="mac-learning" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 스위치는 출발지를 배우고 목적지를 찾는다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 스위치는 출발지 주소를 학습하고 목적지 주소를 찾는다</h2>
         <ShortExplainer spec={MAC_LEARN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -71,7 +71,7 @@ export default function Opening() {
       </section>
 
       <section id="vlan-tag" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. VLAN은 flooding의 경계, trunk는 번호표를 붙이는 선</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. VLAN은 플러딩 범위를 정하고 트렁크는 VLAN 태그를 전달한다</h2>
         <ShortExplainer spec={VLAN_TAG_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

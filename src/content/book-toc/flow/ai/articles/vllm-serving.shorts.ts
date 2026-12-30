@@ -4,7 +4,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/vllm-serving(2권 1부 32.2). 장 층(chapter:run-measure-size)의 "vLLM 입문" 칸(C1·R1)을 확대한 그림이다.
+ * 글 머리 큰 그림: ai/vllm-serving(2권 1부 1장 1.2). 장 층(chapter:run-measure-size)의 "vLLM 입문" 칸(C1·R1)을 확대한 그림이다.
  * 무대 틀: 요청 하나(분홍 점, 사례의 A)는 C0·R0, 고르는 곳과 계산하는 곳은 오른쪽 위, 맨 아래 줄은 요청별 기록이다.
  * 숫자는 모두 글의 값(대부분 설명용 가정)이다.
  */
@@ -24,7 +24,7 @@ const GO = [{ from: "req", to: "pick", kind: "request" as const }];
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-vllm-serving",
-  tag: "32.2 vLLM",
+  tag: "1.2 vLLM",
   question: "요청을 어떻게 다시 묶나?",
   scenes: [
     {

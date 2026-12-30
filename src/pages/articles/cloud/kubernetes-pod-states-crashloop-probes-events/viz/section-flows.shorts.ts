@@ -72,7 +72,7 @@ export const PODSTATE_SOURCE: ShortExplainerSpec = {
     },
     {
       label: "장부",
-      title: "설정을 읽어 장부를 만든다",
+      title: "설정을 읽어 대기 시간을 기록한다",
       subtitle: "만료를 600초로 덮음",
       diagram: { nodes: [S_CONST, S_GATE, S_BOOK], edges: [{ from: "const", to: "gate" }, { from: "gate", to: "book" }], pulses: [{ from: "gate", to: "book", kind: "request" }], highlight: ["gate", "book"] },
       takeaway: "**설정 함수**가 고른 값으로 **backoff 장부**를 만든다",
@@ -81,7 +81,7 @@ export const PODSTATE_SOURCE: ShortExplainerSpec = {
     },
     {
       label: "판정",
-      title: "doBackOff가 장부를 보고 띄울지 정한다",
+      title: "doBackOff는 대기 기록에 따라 재시작 여부를 정한다",
       subtitle: "kuberuntime_manager.go",
       diagram: { nodes: [S_CONST, S_GATE, S_BOOK, S_DO], edges: [{ from: "const", to: "gate" }, { from: "gate", to: "book" }, { from: "book", to: "do" }], pulses: [{ from: "book", to: "do", kind: "payload" }], highlight: ["do"] },
       takeaway: "**doBackOff**는 FinishedAt부터 창 안인지 본다",

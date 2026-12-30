@@ -14,15 +14,15 @@ export default function BertMlmArticle() {
       <NlpFoundationLocator
         current="mlm"
         question="양쪽 문맥을 볼 수 있는 인코더가 정답 토큰을 그대로 복사하지 못하게 하면서, 원래 ID를 어떻게 복원하게 할까?"
-        fixture="선택 가능한 토큰 10,000개에서 15%를 고르고, 그 안을 MASK 1,200·random 150·unchanged 150의 기대값으로 나눈다."
+        fixture="후보 토큰 10,000개 중 15%를 고른다. 기대 개수는 MASK 1,200개, 무작위 교체 150개, 원본 유지 150개다."
         parentHref="/cs/ai/bert-input-packing#aligned-tensors"
-        parentLabel="BERT에 들어가는 정렬된 input tensor"
+        parentLabel="BERT에 맞춰 정렬한 입력 텐서"
         secondaryHref="/cs/ai/cross-entropy#cross-entropy"
-        secondaryLabel="정답 token probability의 negative log loss"
+        secondaryLabel="정답 토큰의 음의 로그 우도"
       />
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          MLM은 정답 위치를 고른 뒤 모델이 볼 입력만 오염시킨다
+          마스크 언어 모델은 정답 위치를 고른 뒤 모델이 볼 입력만 바꾼다
         </h2>
         <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -78,6 +78,12 @@ export default function BertMlmArticle() {
           }
           formula={String.raw`E[N_b]=N\cdot .15\cdot \pi_b`}
           annotatedFormula={String.raw`\begin{aligned}\mathbb E[N_M]&=\underbrace{N\cdot0.15}_{\text{전체에서 target 위치를 먼저 선택}}\\\mathbb E[N_{\mathrm{mask}}]&=\underbrace{\mathbb E[N_M]\cdot0.80}_{\text{선택 위치의 MASK branch}}\\\mathbb E[N_{\mathrm{random}}]&=\underbrace{\mathbb E[N_M]\cdot0.10}_{\text{선택 위치의 random branch}}\\\mathbb E[N_{\mathrm{same}}]&=\underbrace{\mathbb E[N_M]\cdot0.10}_{\text{선택 위치의 unchanged branch}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{aligned}
+            \mathbb E[N_M]&=\underbrace{N\cdot0.15}_{\substack{\text{전체에서 target}\\[2pt]\text{위치를 먼저 선택}}}\\[9pt]
+            \mathbb E[N_{\mathrm{mask}}]&=\underbrace{\mathbb E[N_M]\cdot0.80}_{\substack{\text{선택 위치의}\\[2pt]\text{MASK branch}}}\\[9pt]
+            \mathbb E[N_{\mathrm{random}}]&=\underbrace{\mathbb E[N_M]\cdot0.10}_{\substack{\text{선택 위치의}\\[2pt]\text{random branch}}}\\[9pt]
+            \mathbb E[N_{\mathrm{same}}]&=\underbrace{\mathbb E[N_M]\cdot0.10}_{\substack{\text{선택 위치의}\\[2pt]\text{unchanged branch}}}
+          \end{aligned}`}
           operations={[
             {
               expression: String.raw`N\cdot0.15`,
@@ -150,6 +156,11 @@ export default function BertMlmArticle() {
           }
           formula={String.raw`L=-\sum_{i\in M}\log p_\theta(x_i\mid\widetilde x)`}
           annotatedFormula={String.raw`\begin{aligned}p_i&=\underbrace{p_\theta(x_i\mid\widetilde x)}_{\text{오염된 전체 문맥에서 원 token 확률}}\\\ell_i&=\underbrace{-\log p_i}_{\text{정답 확률이 작을수록 큰 penalty}}\\L_{\mathrm{MLM}}&=\underbrace{\sum_{i\in M}\ell_i}_{\text{선택된 target 위치만 누적}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{aligned}
+            p_i&=\underbrace{p_\theta(x_i\mid\widetilde x)}_{\substack{\text{오염된 전체 문맥에서}\\[2pt]\text{원 token 확률}}}\\[9pt]
+            \ell_i&=\underbrace{-\log p_i}_{\substack{\text{정답 확률이 작을수록}\\[2pt]\text{큰 penalty}}}\\[9pt]
+            L_{\mathrm{MLM}}&=\underbrace{\sum_{i\in M}\ell_i}_{\substack{\text{선택된 target}\\[2pt]\text{위치만 누적}}}
+          \end{aligned}`}
           operations={[
             {
               expression: String.raw`p_\theta(x_i\mid\widetilde x)`,
@@ -199,7 +210,7 @@ export default function BertMlmArticle() {
       </section>
       <section id="boundary" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          동적 마스킹·random 토큰 정책·특수 토큰 제외를 recipe로 남긴다
+          마스크를 다시 뽑는 시점과 무작위 토큰 선택법, 특수 토큰 제외 규칙을 기록한다
         </h2>
         <ShortExplainer spec={BOUNDARY_HEAD_SHORT} />
         <div id="paper-bert-mlm" className="not-prose">

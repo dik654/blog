@@ -129,7 +129,7 @@ export default function KubernetesPvcPvStorageClassCsiArticle() {
         </section>
 
         <section id="wffc" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. WaitForFirstConsumer: 스케줄러가 PVC에 노드 이름을 적어 주는 약속</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. WaitForFirstConsumer를 쓰면 스케줄러가 PVC에 노드 이름을 기록한다</h2>
           <ShortExplainer spec={PVC_WFFC} />
           <div className={prose}>
             <p>3절에서 순서를 뒤집은 장치는 어떻게 움직일까? PV 컨트롤러는 묶이지 않은 PVC를 볼 때마다 StorageClass의 volumeBindingMode를 읽는다.</p>
@@ -166,7 +166,7 @@ export default function KubernetesPvcPvStorageClassCsiArticle() {
         </section>
 
         <section id="controller-source" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. 원문은 PV를 찾고, 없으면 기다리거나 만들고, 찾으면 네 번 저장한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 쿠버네티스가 PV를 찾고 바인딩 정보를 네 번에 걸쳐 저장하는 과정</h2>
           <ShortExplainer spec={PVC_SOURCE} />
           <div className={prose}>
             <p>묶이지 않은 PVC를 처리하는 본체는 Kubernetes v1.37.1 pkg/controller/volume/persistentvolume/pv_controller.go의 syncUnboundClaim(332행부터)이다.</p>
@@ -193,7 +193,7 @@ export default function KubernetesPvcPvStorageClassCsiArticle() {
         </section>
 
         <section id="node-failure" data-teach-level="5" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. 노드가 죽으면 unhealthy 판정 뒤 6분을 더 기다려야 떨어지는 디스크</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 노드 장애 뒤 디스크 분리에 6분의 대기 조건이 붙는 이유</h2>
           <NodeFailureVolumeClockViz />
           <div className={prose}>
             <p>1절의 두 번째 사건을 보자. (가정) worker-a에서 StatefulSet의 PostgreSQL Pod가 돌던 중에 kubelet이 멈췄다.</p>
@@ -247,7 +247,7 @@ export default function KubernetesPvcPvStorageClassCsiArticle() {
         </section>
 
         <section id="reclaim-protection" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. PVC를 지워도 디스크가 남을지는 PV를 누가 만들었는지에 달렸다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. PVC를 지운 뒤 디스크가 남을지는 PV의 회수 정책에 달려 있다</h2>
           <ReclaimPathsViz />
           <div className={prose}>
             <p>같은 PV라도 기본값이 갈리는 자리가 있다. 관리자가 직접 만든 PV는 reclaimPolicy를 비우면 Retain이고(core/v1 defaults.go 328~330행), StorageClass가 동적으로 만든 PV는 클래스의 reclaimPolicy를 따르되 클래스에 적지 않으면 Delete다.</p>
@@ -267,7 +267,7 @@ export default function KubernetesPvcPvStorageClassCsiArticle() {
         </section>
 
         <section id="boundary" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. PVC가 Bound여도 데이터 복구와 중복 쓰기는 보장되지 않는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. PVC가 Bound여도 데이터 복구와 중복 쓰기 방지는 별개다</h2>
           <ShortExplainer spec={PVC_LIMITS} />
           <div className={prose}>
             <p>PVC의 <code>Bound</code>는 PVC와 PV 객체가 서로를 가리킨다는 뜻이다. 백엔드 디스크가 건강한지, 파일시스템이 손상되지 않았는지, 백업에서 복원할 수 있는지까지는 이 상태에 담기지 않는다.</p>

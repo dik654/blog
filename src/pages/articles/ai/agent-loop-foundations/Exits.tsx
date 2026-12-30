@@ -154,7 +154,8 @@ export default function Exits() {
             <p className="leading-7">열어 본 것은 Anthropic의 도구 사용 개요, 도구 호출 처리, 멈춤 이유 문서와 "Building effective agents" 글이다. 여기에 OpenAI Agents SDK의 실행 문서와 ReAct 논문 초록을 더했고, 모두 2026-12-24에 열었다.</p>
             <p className="leading-7">멈춤 이유 문서는 길어서 앞부분의 표와 pause_turn 절만 읽었고, 나머지 값(server_timeout, schema_enforcement_failed 등)은 풀지 않았다. 다른 제공사의 루프와 상한 기본값, 도구 호출 수 제한은 열어 보지 못해 쓰지 않았다.</p>
             <p className="leading-7">
-              토큰 수, 턴 상한 6, 예산 20,000은 설명을 위한 가정이지 실측이 아니다.            </p>
+              토큰 수와 최대 6턴, 예산 20,000은 흐름을 설명하기 위해 가정한 값이다. 실측한 사용량이나 특정 모델의 요금을 나타내지는 않는다.
+            </p>
           </div>
         </ProgressiveDetail>
       </section>

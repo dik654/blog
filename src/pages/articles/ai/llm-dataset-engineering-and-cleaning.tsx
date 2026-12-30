@@ -31,10 +31,10 @@ export default function LlmDatasetEngineeringAndCleaningArticle() {
     <div id="overview" className="space-y-16">
       <LlmTrainingLocator
         current="data"
-        question="웹 문서 하나는 어떤 검사와 혼합을 거쳐 실제 pretraining batch가 될까?"
-        fixture="저품질·중복·평가 문항이 섞인 가상의 문서 여덟 개를 source 선택·filtering·dedup·contamination 검사·mixture 순서로 따라간다."
+        question="웹 문서 하나가 사전 학습에 쓰이기까지 어떤 검사를 거쳐 다른 문서와 섞일까?"
+        fixture="예시 문서 여덟 개에서 출처를 확인하고 품질이 낮거나 중복된 문서와 평가 문항을 걸러 낸 뒤 남은 문서를 섞는다."
         parentHref="/cs/ai/llm-training-stages#pretraining"
-        parentLabel="Pretraining이 소비하는 데이터 분포"
+        parentLabel="사전 학습 자료의 분포"
       />
       <section id="problem" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
@@ -65,7 +65,7 @@ export default function LlmDatasetEngineeringAndCleaningArticle() {
 
       <section id="pipeline" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Dataset engineering: source부터 curriculum까지 잇는 파이프라인
+          출처를 고른 문서가 학습 자료가 되기까지
         </h2>
         <DocumentTraceViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -109,7 +109,7 @@ export default function LlmDatasetEngineeringAndCleaningArticle() {
 
       <section id="quality" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          문서를 지우고 고치고 통일하는 quality 기준
+          어떤 문서를 빼고 어떤 표기를 통일할까?
         </h2>
         <ShortExplainer spec={QUALITY_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -145,7 +145,7 @@ export default function LlmDatasetEngineeringAndCleaningArticle() {
 
       <section id="dedup-contamination" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Dedup은 내부 중복, contamination 검사는 benchmark 겹침
+          학습 자료 안의 중복을 없애고 평가 문항과 겹치는지도 확인한다
         </h2>
         <ShortExplainer spec={DEDUP_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -218,7 +218,7 @@ export default function LlmDatasetEngineeringAndCleaningArticle() {
 
       <section id="annotation" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          label을 누가 붙이느냐: human annotation과 model annotation
+          사람이 붙인 라벨과 모델이 붙인 라벨은 어떻게 다를까?
         </h2>
         <LabelSourceViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -256,7 +256,7 @@ export default function LlmDatasetEngineeringAndCleaningArticle() {
 
       <section id="mixture" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Mixture 비율과 curriculum 순서, 그리고 diversity 검증
+          자료를 섞는 비율과 학습 순서를 정한 뒤 빠진 유형이 없는지 확인한다
         </h2>
         <ShortExplainer spec={MIXTURE_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

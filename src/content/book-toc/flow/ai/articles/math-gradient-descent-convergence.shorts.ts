@@ -144,7 +144,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "안정 구간",
-      title: "배율이 1보다 작아야 0으로 간다",
+      title: "4에서 출발하면 배율의 절댓값이 1보다 작아야 0으로 간다",
       subtitle: "8절 · 0<η<2",
       diagram: {
         nodes: [
@@ -158,7 +158,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
       takeaway: "**수렴 구간**은 이 함수에서 0<η<2다",
-      narration: "배율 크기가 1보다 작으면 0으로 가고 왕복·발산이면 못 간다.",
+      narration: "배율 크기 |1−η|로 수렴과 왕복·발산을 구별한다. 4에서 출발하면 η=2에서 4와 −4를 오가고 η>2에서는 0에서 점점 멀어진다. 처음부터 0이면 항상 0에 머문다.",
       mentions: ["배율 크기", "수렴 구간", "왕복·발산"],
     },
     {
@@ -169,15 +169,15 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         nodes: [
           { id: "n0", label: "한 번 감소", role: "‖g‖²/(2L)", x: C[0], y: R[0], tone: "base" },
           { id: "n1", label: "오차 비율", role: "1−μ/L=3/4", x: C[1], y: R[0], tone: "base" },
-          { id: "n2", label: "네 번 뒤", role: "81/256 이하", x: C[1], y: R[1], tone: "accent" },
+          { id: "n2", label: "네 번 뒤", role: "≤ 81/256배", x: C[1], y: R[1], tone: "accent" },
         ],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         highlight: ["n2"],
         pulses: [{ from: "n1", to: "n2", kind: "payload" }],
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
-      takeaway: "**네 번 뒤** 오차는 81/256 이하다",
-      narration: "한 번 감소와 오차 비율을 이어 네 번 뒤의 경계를 얻는다.",
+      takeaway: "**네 번 뒤** 오차는 초기 오차의 81/256 이하다",
+      narration: "한 번 감소할 때마다 이전 오차의 3/4 이하가 남는다고 하자. 네 번 뒤에는 오차 비율의 상한이 (3/4)⁴, 곧 81/256이다.",
       mentions: ["한 번 감소", "오차 비율", "네 번 뒤"],
     },
     {

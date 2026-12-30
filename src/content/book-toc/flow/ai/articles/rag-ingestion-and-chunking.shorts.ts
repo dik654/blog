@@ -14,7 +14,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · v16에서 v17로",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "규정 원문", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
           {"id": "old", "label": "v16 조각", "role": "이제 빠질 것", "x": 158, "y": 2, "tone": "warn"},
           {"id": "src", "label": "공식 자료", "role": "확인한 범위", "x": 2, "y": 76, "tone": "muted"},
         ],
@@ -24,8 +24,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**v16 조각**은 검색에서 빠져야 한다",
-      narration: "요청 하나가 환불 규정 v17이다. 질문은 v17을 찾고 인용은 원문 위치를 가리켜야 하며, v16 조각은 더 검색되면 안 된다.",
-      mentions: ["요청 하나", "v16 조각"],
+      narration: "새로 들어온 환불 규정 원문은 v17이다. 질문이 오면 v17을 찾고, 인용할 때는 원문 위치를 가리켜야 한다. v16 조각은 더 검색되면 안 된다.",
+      mentions: ["규정 원문", "v16 조각"],
     },
     {
       label: "파싱",
@@ -33,7 +33,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · 구조 보존",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "규정 원문", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
           {"id": "old", "label": "v16 조각", "role": "이제 빠질 것", "x": 158, "y": 2, "tone": "muted"},
           {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "accent"},
         ],
@@ -52,7 +52,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · 고정 경계",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "규정 원문", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
           {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "base"},
           {"id": "cut", "label": "고정 조각", "role": "500·겹침 50", "x": 158, "y": 150, "tone": "accent"},
         ],
@@ -71,7 +71,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · 의미 경계",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "규정 원문", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
           {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "base"},
           {"id": "cut", "label": "고정 조각", "role": "500·겹침 50", "x": 158, "y": 150, "tone": "muted"},
           {"id": "sem", "label": "의미 경계", "role": "거리 95%", "x": 2, "y": 150, "tone": "accent"},
@@ -91,7 +91,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "5절 · contextual",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "규정 원문", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
           {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "base"},
           {"id": "cut", "label": "고정 조각", "role": "500·겹침 50", "x": 158, "y": 150, "tone": "base"},
           {"id": "ctx", "label": "문맥 prefix", "role": "50~100 token", "x": 2, "y": 224, "tone": "accent"},
@@ -111,7 +111,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "6절 · 증분 반영",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "규정 원문", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
           {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "base"},
           {"id": "cut", "label": "고정 조각", "role": "500·겹침 50", "x": 158, "y": 150, "tone": "base"},
           {"id": "ctx", "label": "문맥 prefix", "role": "50~100 token", "x": 2, "y": 224, "tone": "base"},
@@ -132,7 +132,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "7절 · 확인한 것",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "규정 원문", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
           {"id": "src", "label": "공식 자료", "role": "확인한 범위", "x": 2, "y": 76, "tone": "accent"},
           {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "base"},
           {"id": "cut", "label": "고정 조각", "role": "500·겹침 50", "x": 158, "y": 150, "tone": "base"},

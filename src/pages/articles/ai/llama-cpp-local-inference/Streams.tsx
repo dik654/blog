@@ -11,7 +11,7 @@ interface Props {
 export default function Streams({ code }: Props) {
   return (
     <section id="streams" data-teach-level="6" data-calculation-explained className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">10. slot마다 나눌까, 배열 하나로 둘까</h2>
+      <h2 className="mb-6 text-2xl font-bold">10. 슬롯마다 나눌까, 배열 하나로 둘까?</h2>
       <KvStreamSplitViz />
       <div className={prose}>
         <p>

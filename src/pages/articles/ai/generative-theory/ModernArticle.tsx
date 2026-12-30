@@ -99,7 +99,7 @@ export default function GenerativeTheoryArticle() {
 
       <section id="evaluation" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Likelihood는 평가 축 하나일 뿐, 생성 품질 전체가 아니다
+          우도만으로는 생성 품질을 어디까지 평가할 수 있을까?
         </h2>
         <LikelihoodToNllViz />
         <ExplainedFormula

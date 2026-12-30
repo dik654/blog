@@ -110,7 +110,7 @@ function PathMap({ kind, subnet, addresses }: { kind: Kind; subnet: string; addr
   const wrapped = kind === "ipip" || kind === "vxlan";
   const across = !same;
   return (
-    <svg viewBox="0 0 360 172" className="mx-auto h-auto w-full max-w-[620px]" role="img" aria-label="두 node와 물리망 위의 packet 경로">
+    <svg viewBox="0 0 360 172" className="mx-auto h-auto w-full max-w-[620px]" role="img" aria-label="두 노드와 물리망을 지나는 패킷 경로">
       <text x={8} y={14} fontSize={12} fontWeight={700} fill={TEXT}>{addresses ? "node A · 192.0.2.11" : "node A"}</text>
       <text x={196} y={14} fontSize={12} fontWeight={700} fill={TEXT}>{addresses ? "node B · 192.0.2.12" : "node B"}</text>
       <rect x={6} y={20} width={160} height={106} rx={6} fill="none" stroke={LINE} strokeWidth={1} />

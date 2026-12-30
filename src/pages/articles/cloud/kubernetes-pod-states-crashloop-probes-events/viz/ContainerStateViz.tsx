@@ -32,7 +32,7 @@ export default function ContainerStateViz() {
   return (
     <SceneShell
       eyebrow="한 컨테이너의 기록"
-      title="STATUS 열은 state 안의 reason을 꺼내 보여 준다"
+      title="STATUS 열에는 상태에 기록된 reason이 표시된다"
       description="바깥 칸이 Pod의 status.containerStatuses[] 한 항목이다. state는 현재, lastState는 직전 상태이고 아래 칸이 kubectl이 표시하는 값이다. 컨테이너 하나로 그렸다(가정)."
       ariaLabel="대기, 실행, 다시 대기와 OOM 경로에서 state, lastState, STATUS 값의 변화"
       scenes={SCENES}

@@ -125,7 +125,7 @@ export default function MultimodalServingPipelineArticle() {
         </section>
 
         <section id="kv-footprint" data-teach-level="1" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 그 자리마다 text token 하나와 같은 KV를 쓴다</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. 각 자리에서 텍스트 토큰 하나와 같은 크기의 KV를 쓴다</h2>
       <KvFootprintViz />
           <div className={prose}>
             <p>
@@ -227,7 +227,7 @@ export default function MultimodalServingPipelineArticle() {
         </section>
 
         <section id="trace" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. R2의 사진이 encoder를 건너뛰는 경로를 따라간다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. R2의 사진이 인코더를 건너뛰는 경로를 따라간다</h2>
           <R2TraceViz />
           <div className={prose}>
             <p>
@@ -250,7 +250,7 @@ export default function MultimodalServingPipelineArticle() {
         </section>
 
         <section id="encoder-cache" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. encoder cache는 사진마다 지금 쓰는 요청을 센다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 인코더 캐시는 사진마다 지금 쓰는 요청을 센다</h2>
           <EncoderCacheRefViz />
           <div className={prose}>
             <p>
@@ -277,7 +277,7 @@ export default function MultimodalServingPipelineArticle() {
         </section>
 
         <section id="encoder-budget" data-teach-level="5" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. encoder 예산이 다 차면 그 사진 앞에서 멈춘다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. 인코더 예산을 다 쓰면 그 사진 앞에서 멈춘다</h2>
       <EncoderScheduleViz />
           <div className={prose}>
             <p>
@@ -346,7 +346,7 @@ export default function MultimodalServingPipelineArticle() {
         </section>
 
         <section id="prefix-key" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. prefix cache 열쇠에는 사진 hash와 위치가 들어간다</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 접두사 캐시의 키에는 사진 해시와 위치가 들어간다</h2>
       <PrefixKeyViz />
           <div className={prose}>
             <p>
@@ -384,7 +384,7 @@ export default function MultimodalServingPipelineArticle() {
         </section>
 
         <section id="partial-hit" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">11. hit이 사진 중간에서 끝나면 사진 전체를 다시 encode할 수 있다</h2>
+          <h2 className="mb-6 text-2xl font-bold">11. 캐시가 사진 중간까지만 맞으면 사진 전체를 다시 인코딩할 수 있다</h2>
       <ShortExplainer spec={SPEC_HIT} />
           <div className={prose}>
             <p>
@@ -405,7 +405,7 @@ export default function MultimodalServingPipelineArticle() {
         </section>
 
         <section id="placement" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">12. CPU 전처리 cache와 encoder 배치는 다른 손잡이다</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. CPU의 전처리 캐시와 인코더의 배치 크기는 따로 조정한다</h2>
           <EncoderPlacementViz />
           <div className={prose}>
             <p>
@@ -462,7 +462,7 @@ export default function MultimodalServingPipelineArticle() {
         </section>
 
         <section id="boundary" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">14. 자리 수와 cache 크기는 모델과 설정마다 다시 센다</h2>
+          <h2 className="mb-6 text-2xl font-bold">14. 자리 수와 캐시 크기는 모델과 설정마다 다시 센다</h2>
       <ShortExplainer spec={SPEC_BOUND} />
           <div className={prose}>
             <p>

@@ -105,7 +105,7 @@ export default function MemoryLedgerViz() {
   return (
     <VizFrame
       eyebrow="Memory ledger · 16 GiB"
-      title="앱이 커지면 page cache가 비켜 주고, 비켜 줄 cache가 없으면 OOM"
+      title="앱이 커지면 페이지 캐시를 회수하고 메모리가 계속 부족하면 OOM이 생길 수 있다"
       description="막대 하나가 서버의 RAM 16,384 MiB다. 빨강은 앱이 직접 쓰는 메모리, 파랑은 파일을 담아 둔 page cache, 가장 옅은 칸은 아직 아무도 쓰지 않은 page다."
       note="swap이 없는 서버를 가정했다. 커널 예약 160 MiB, zone low watermark 합 64 MiB, 앱이 자주 읽는 파일 1,024 MiB는 설명용 값이다."
     >
@@ -114,7 +114,7 @@ export default function MemoryLedgerViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="16 GiB 서버의 메모리 장부 변화"
+        aria-label="16 GiB 서버의 메모리 사용량 변화"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

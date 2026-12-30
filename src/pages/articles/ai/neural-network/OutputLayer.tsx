@@ -13,7 +13,7 @@ export default function OutputLayer() {
       className="mb-16 scroll-mt-20"
     >
       <h2 className="mb-6 text-2xl font-bold">
-        6. 마지막 숫자, 예측하려는 사건에 맞춰 읽기
+        6. 예측할 사건에 맞춰 마지막 숫자의 뜻을 정한다
       </h2>
 
       <ShortExplainer spec={OUTPUT_HEAD_SHORT} />

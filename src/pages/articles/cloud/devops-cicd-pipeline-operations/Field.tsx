@@ -46,7 +46,7 @@ export default function Field() {
   return (
     <>
       <section id="source" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 공식 문서와 원문이 실제로 말하는 것</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 공식 문서와 사례 원문에서 확인할 수 있는 사실</h2>
         <div className="mb-6">
           <ShortExplainer spec={CICD_SOURCE_SHORT} />
         </div>
@@ -182,7 +182,7 @@ export default function Field() {
             고장 난 날의 기록이 무서운 것은 성공으로 끝났다는 점이다. 테스트는 모두 통과했지만 캐시 복원이 새로 받기보다 느렸고, 샤드 하나가 14분을 붙잡았으며, 재시도 3번이 흔들림을 덮은 데다 예상 밖 송신까지 있었다. 그래서 성공 여부가 아니라 단계별 시간과 송신 목적지를 본다.
           </p>
 
-          <h3 className="mt-8 text-xl font-semibold">흔들리는 테스트는 격리해 주인에게</h3>
+          <h3 className="mt-8 text-xl font-semibold">결과가 일정하지 않은 테스트는 격리하고 담당자를 정한다</h3>
           <p className="leading-7">
             Slack 모바일 팀은 개발자 120명 이상이 주당 PR 550건 이상을 올리던 2020년에 main 안정성이 약 20%였고, 실패 하나를 사람이 분류하는 데 약 28분이 들었다. 개발자는 자기 PR을 병합하고 싶어 하지 상관없는 테스트를 조사하고 싶어 하지 않는다는 것이 출발점이었다.
           </p>

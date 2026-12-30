@@ -31,7 +31,7 @@ function scene(step: Step): ShortScene {
     subtitle: step.section,
     diagram: {
       nodes: [
-        N("req", ["요청 하나", step.req], 0, 0, "accent"),
+        N("req", ["반복 작업", step.req], 0, 0, "accent"),
         N("cpu", ["CPU", step.cpu], 1, 0, "base"),
         N("gpu", ["GPU", step.gpu], 1, 1, "base"),
         N("l", step.left, 0, 2, "store"),
@@ -52,7 +52,7 @@ const STEPS: readonly Step[] = [
   { label: "빈 시간", title: "계산이 빨라도 다음 일이 늦으면 GPU는 빈다", section: "1절 · 누가 기다리나", req: "같은 계산 세 회", cpu: "일을 정해 전달", gpu: "전달받아 계산",
     left: ["전달 빠름?", "마지막 시각"], right: ["긴 계산", "거의 같은 끝"],
     takeaway: "**CPU**와 **GPU** 가운데 누가 기다리는지부터 본다",
-    narration: "요청 하나의 계산을 CPU가 전달하고 GPU가 실행한다. 다음 지시 준비가 늦으면 GPU가 빈다. 반대로 긴 계산에서는 전달이 빨라도 거의 같은 끝에 닿는다.", mentions: ["요청 하나", "CPU", "GPU", "긴 계산"] },
+    narration: "반복 작업에서 CPU가 연산을 넘기고 GPU가 실행한다. 다음 지시 준비가 늦으면 GPU가 빈다. 반대로 긴 계산에서는 전달이 빨라도 거의 같은 끝에 닿는다.", mentions: ["반복 작업", "CPU", "GPU", "긴 계산"] },
   { label: "두 기록", title: "지시가 갔다고 답이 생긴 것은 아니다", section: "2절 · 전달과 완료", req: "세 부분을 지남", cpu: "다음 작업 전달", gpu: "순서대로 실행",
     left: ["전달한 일", "지시만 받음"], right: ["끝난 일", "답까지 계산"],
     takeaway: "답을 읽으려면 **끝난 일**인지 확인해야 한다",
@@ -60,7 +60,7 @@ const STEPS: readonly Step[] = [
   { label: "사례", title: "값 3이 1을 더하고 2를 곱해 38이 된다", section: "3절 · 두 연산 세 회(가정)", req: "3에서 시작", cpu: "회마다 2 μs 준비", gpu: "계산마다 2 μs",
     left: ["첫 회", "3 → 4 → 8"], right: ["셋째 회", "18 → 19 → 38"],
     takeaway: "**첫 회**의 답 8이 다시 들어가 **셋째 회**에 38이 된다",
-    narration: "(가정) 요청 하나를 +1과 ×2 두 연산 세 회로 계산한다. 첫 회는 3 → 4 → 8이고 셋째 회는 18 → 19 → 38이다. 지시 하나의 전달에는 3 μs가 든다.", mentions: ["요청 하나", "첫 회", "셋째 회"] },
+    narration: "(가정) 반복 작업은 +1과 ×2 두 연산을 세 회 실행한다. 첫 회는 3 → 4 → 8이고 셋째 회는 18 → 19 → 38이다. 지시 하나의 전달에는 3 μs가 든다.", mentions: ["반복 작업", "첫 회", "셋째 회"] },
   { label: "시간표", title: "같은 답이 26 μs에도, 30 μs에도 나온다", section: "4절 · 빈 구간", req: "마지막 답 38", cpu: "지시를 보냄", gpu: "계산 합 12 μs",
     left: ["미리 전달", "10·18·26 μs"], right: ["매회 확인", "10·20·30 μs"],
     takeaway: "**매회 확인**하면 마지막 답이 4 μs 늦다",

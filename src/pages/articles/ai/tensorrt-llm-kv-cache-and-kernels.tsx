@@ -39,7 +39,7 @@ export default function TensorrtLlmKvCacheAndKernelsArticle() {
       <ExecutionKernelSeriesLocator current="trtllm" />
       <div className="space-y-16">
         <section id="overview" data-teach-level="S" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">1. 같은 KV pool인데 한쪽은 4개, 다른 쪽은 10개</h2>
+          <h2 className="mb-6 text-2xl font-bold">1. KV 저장 공간은 같은데 한쪽은 4개, 다른 쪽은 10개다</h2>
           <ShortExplainer spec={TRT_OVERVIEW} />
           <div className={prose}>
             <p>
@@ -67,7 +67,7 @@ export default function TensorrtLlmKvCacheAndKernelsArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 엔진이 매 step 정하는 네 가지</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 엔진이 매 단계에서 정하는 네 가지</h2>
           <ShortExplainer spec={TRT_BLACKBOX} />
           <div className={prose}>
             <p>
@@ -262,7 +262,7 @@ export default function TensorrtLlmKvCacheAndKernelsArticle() {
         </section>
 
         <section id="pool-layout" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. block에 모든 층을 담느냐가 복사 횟수를 가른다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. 한 블록에 모든 층을 담느냐에 따라 복사 횟수가 달라진다</h2>
           <PoolLayoutViz />
           <div className={prose}>
             <p>
@@ -345,7 +345,7 @@ export default function TensorrtLlmKvCacheAndKernelsArticle() {
         </section>
 
         <section id="retention" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">11. 오래된 system prompt도 우선순위가 높으면 남는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">11. 오래된 시스템 프롬프트도 우선순위가 높으면 남는다</h2>
           <RetentionTierViz />
           <div className={prose}>
             <p>
@@ -400,7 +400,7 @@ export default function TensorrtLlmKvCacheAndKernelsArticle() {
         </section>
 
         <section id="attention-op" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">12. RoPE와 KV 쓰기를 attention 앞의 한 kernel에</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. 어텐션 전에 커널 하나로 RoPE 적용과 KV 쓰기를 마친다</h2>
           <AttentionPathViz />
           <div className={prose}>
             <p>
@@ -439,7 +439,7 @@ export default function TensorrtLlmKvCacheAndKernelsArticle() {
         </section>
 
         <section id="xqa" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">13. KV head 하나를 query 8개가 함께 읽는 생성 단계</h2>
+          <h2 className="mb-6 text-2xl font-bold">13. 생성 단계에서는 질의 8개가 KV 헤드 하나를 함께 읽는다</h2>
           <XqaGroupViz />
           <div className={prose}>
             <p>
@@ -503,7 +503,7 @@ export default function TensorrtLlmKvCacheAndKernelsArticle() {
         </section>
 
         <section id="shared-kernels" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">14. kernel은 빌려 쓰고 정책은 엔진에 남는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">14. 커널을 빌려 써도 정책은 엔진에 남는다</h2>
           <ShortExplainer spec={TRT_SHARED} />
           <div className={prose}>
             <p>

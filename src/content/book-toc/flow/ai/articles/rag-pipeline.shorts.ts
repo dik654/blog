@@ -14,7 +14,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 답에서 원문까지",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "doc", "label": "원문 v17", "role": "권한과 함께", "x": 158, "y": 2, "tone": "accent"},
           {"id": "ch", "label": "chunk", "role": "원문 위치", "x": 158, "y": 76, "tone": "muted"},
         ],
@@ -24,8 +24,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "답의 주장은 **원문 v17**까지 거슬러 올라가야 한다",
-      narration: "요청 하나가 지난달에 바뀐 환불 규정을 묻는다. 모델 파라미터만으로는 확인하기 어려워, 원문 v17을 찾아 모델 입력에 넣고 주장과 잇는다.",
-      mentions: ["요청 하나", "원문 v17"],
+      narration: "환불 질문에 답하려면 지난달에 바뀐 환불 규정을 알아야 한다. 모델 파라미터만으로는 확인하기 어려워, 원문 v17을 찾아 모델 입력에 넣고 주장과 잇는다.",
+      mentions: ["환불 질문", "원문 v17"],
     },
     {
       label: "검색 단위",
@@ -33,7 +33,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · chunk",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "doc", "label": "원문 v17", "role": "권한과 함께", "x": 158, "y": 2, "tone": "base"},
           {"id": "ch", "label": "chunk", "role": "원문 위치", "x": 158, "y": 76, "tone": "accent"},
         ],
@@ -52,7 +52,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · version tuple",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "doc", "label": "원문 v17", "role": "권한과 함께", "x": 158, "y": 2, "tone": "base"},
           {"id": "ch", "label": "chunk", "role": "원문 위치", "x": 158, "y": 76, "tone": "base"},
           {"id": "sp", "label": "검색 공간", "role": "같은 tuple", "x": 158, "y": 150, "tone": "accent"},
@@ -72,7 +72,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · 후보 선택",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "doc", "label": "원문 v17", "role": "권한과 함께", "x": 158, "y": 2, "tone": "base"},
           {"id": "ch", "label": "chunk", "role": "원문 위치", "x": 158, "y": 76, "tone": "base"},
           {"id": "sp", "label": "검색 공간", "role": "같은 tuple", "x": 158, "y": 150, "tone": "base"},
@@ -93,7 +93,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "5절 · token 장부",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "sp", "label": "검색 공간", "role": "같은 tuple", "x": 158, "y": 150, "tone": "base"},
           {"id": "cand", "label": "후보", "role": "허가된 것만", "x": 2, "y": 150, "tone": "base"},
           {"id": "ctx", "label": "문맥", "role": "4,992 token", "x": 2, "y": 224, "tone": "accent"},
@@ -113,7 +113,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "6절 · 나눠 평가",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 규정은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "sp", "label": "검색 공간", "role": "같은 tuple", "x": 158, "y": 150, "tone": "base"},
           {"id": "cand", "label": "후보", "role": "허가된 것만", "x": 2, "y": 150, "tone": "base"},
           {"id": "ctx", "label": "문맥", "role": "4,992 token", "x": 2, "y": 224, "tone": "base"},

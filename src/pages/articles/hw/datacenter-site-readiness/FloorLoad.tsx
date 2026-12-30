@@ -64,7 +64,7 @@ export default function FloorLoad() {
       />
 
       <h3 id="load-arithmetic" className="mt-10 mb-3 scroll-mt-24 text-xl font-semibold">
-        숫자를 한 번 넣어 보면
+        랙 무게와 바닥 면적으로 하중을 계산한다
       </h3>
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-7">

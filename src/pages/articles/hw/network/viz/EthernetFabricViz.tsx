@@ -7,7 +7,7 @@ import {
 export default function EthernetFabricViz() {
   return (
     <HardwareViz
-      title="Ethernet link는 port 모양이 아니라 compatibility chain"
+      title="이더넷 링크는 포트부터 전송 경로까지 호환돼야 한다"
       description="양 끝의 MAC rate부터 media까지 모두 맞아야 link가 성립하고, 그 뒤에는 함께 쓰는 fabric capacity를 따로 확인한다."
     >
       <div className="grid min-w-0 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">

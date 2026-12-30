@@ -5,8 +5,7 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Transformer의 출발점은 attention이 아니라 sequence 계산 경로를 바꾼
-        것이다
+        트랜스포머는 학습할 때 여러 토큰을 한꺼번에 처리한다
       </h2>
 
       <TransformerBlockViz />
@@ -32,7 +31,7 @@ export default function Overview() {
         </p>
 
         <h3 id="decoder-only" className="scroll-mt-20">
-          Decoder-only Transformer가 오늘날 LLM의 표준 architecture다
+          오늘날 대형 언어 모델은 주로 디코더만 쓴다
         </h3>
         <p className="leading-8">
           Decoder-only Transformer는 encoder 없이 causal self-attention만 쌓는다. 지금까지 나온 token만 보고 다음 token 확률을 내는
@@ -58,7 +57,7 @@ export default function Overview() {
         className="not-prose mt-8 scroll-mt-24 border-l border-border/80 pl-4"
       >
         <p className="text-xs font-bold text-primary">논문 해설 · Attention Is All You Need</p>
-        <h3 className="mt-2 text-base font-bold">Recurrence 없는 sequence 경로를 만들었다</h3>
+        <h3 className="mt-2 text-base font-bold">앞 시점의 순환 상태를 기다릴 필요가 없다</h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           원 논문은 encoder–decoder machine translation에서 self-attention과 cross-attention, position-wise
           FFN·residual·normalization을 결합해 recurrence와 convolution 없이 sequence를 처리했다.
@@ -70,14 +69,14 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>이 글은 block을 외우는 대신 실행 계약을 따라간다</h3>
+        <h3>입력부터 출력까지 어떤 값이 오갈까?</h3>
         <p className="leading-8">
           먼저 문자열이 아니라 token ID와 mask에서 시작해 위치 신호를 넣는다. 그다음 Q·K·V의 source와 visibility를 고정한 뒤
           attention·FFN·residual·norm을 지나 logits와 loss로 나간다.
         </p>
         <p className="leading-8">
-          마지막에는 같은 architecture라도 결과를 바꾸는 training recipe와 scaling law의 적용 범위를 따로 떼어 본다.
-          Attention score의 상세 유도와 tokenizer algorithm은 각 정본 글에서 이어진다.
+          마지막에는 같은 구조에서도 결과를 바꾸는 학습 조건과 스케일링 법칙의 적용 범위를 따로 살핀다.
+          어텐션 점수를 유도하는 과정과 토크나이저의 처리 규칙은 각각 해당 주제를 다룬 글에서 자세히 설명한다.
         </p>
       </div>
     </section>

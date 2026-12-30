@@ -111,7 +111,7 @@ export default function Article(){
       <p data-stage-bridge="mechanism" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">모델 안의 탐색과 실제 행동 수를 분리했다. 공식 원문의 rollout과 cost를 본다.</p>
     </section>
     <section id="source" data-teach-level="5" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">8 · 공식 rollout은 예측 표현을 다음 입력에 붙인다</h2>
+      <h2 className="mb-6 text-2xl font-bold">8 · 공식 구현은 예측한 표현을 다음 입력에 붙여 계산을 이어 간다</h2>
       <RolloutConcatViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">논문 저자의 le-wm commit 8edfeb3에서 rollout은 predictor가 낸 다음 latent를 emb에 이어 붙인다. criterion은 마지막 예측과 목표의 좌표별 제곱 차이를 합해 후보마다 비용 하나를 만든다. 이름이 mse_loss여도 reduction="none" 뒤에 sum을 하므로 단순 평균으로 읽으면 안 된다.</p>

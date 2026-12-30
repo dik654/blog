@@ -13,7 +13,7 @@ export default function Overview() {
         question="위치를 찍지 않고 이름만 주었을 때, 같은 개념의 모든 개체와 ‘없음’을 어떻게 함께 답할까?"
         fixture="버스 네 대가 있는 한 이미지에 점·‘버스’·‘소방차’ 프롬프트를 차례로 넣어 출력이 어떻게 달라지는지 따라간다."
         parentHref="/cs/ai/multimodal-retrieval-and-visual-grounding#grounding"
-        parentLabel="문장과 이미지 영역을 연결하는 grounding"
+        parentLabel="문장과 이미지 영역을 연결하는 그라운딩"
       />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">

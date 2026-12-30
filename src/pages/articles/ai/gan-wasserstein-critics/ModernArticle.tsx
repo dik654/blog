@@ -15,7 +15,7 @@ export default function WassersteinCriticsArticle() {
       <section id="lipschitz" className="space-y-6">
         <Header
           n="00"
-          title="Lipschitz 제약: critic score는 입력 거리보다 빨리 변하지 못한다"
+          title="1-립시츠 제약에서는 평가 점수 차이가 두 입력 사이의 거리를 넘지 못한다"
         />
         <WassersteinConstraintViz />
         <p className="text-lg leading-8">
@@ -84,7 +84,7 @@ d_f&\le b_x
       <section id="wasserstein-dual" className="space-y-6">
         <Header
           n="01"
-          title="Wasserstein dual은 mass 이동 비용을 제한된 critic의 평균 차이로 바꾼다"
+          title="바서슈타인 쌍대식은 질량을 옮기는 비용을 평가 함수의 평균 차이로 나타낸다"
         />
         <CriticGapViz />
         <Term
@@ -159,7 +159,7 @@ W_1(p_r,p_g)&=\underbrace{\sup_{\lVert f\rVert_L\le1}\Delta_f}_{\text{slope 제�
       <section id="gradient-penalty" className="space-y-6">
         <Header
           n="02"
-          title="Gradient penalty는 전체 공간이 아니라 sampled real–fake path의 slope를 잰다"
+          title="기울기 페널티는 실제 표본과 생성 표본을 이은 경로에서 뽑은 점의 기울기를 잰다"
         />
         <GradientPenaltyViz />
         <p className="text-lg leading-8">
@@ -264,7 +264,7 @@ e(\widehat x)&=\underbrace{(s(\widehat x)-1)^2}_{\text{target 1과의 square dev
       <section id="spectral-normalization" className="space-y-6">
         <Header
           n="03"
-          title="Spectral normalization은 weight가 vector를 확대하는 최대 배율을 제한한다"
+          title="스펙트럼 정규화는 가중치가 벡터를 키우는 최대 배율을 제한한다"
         />
         <SpectralNormViz />
         <Term

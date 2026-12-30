@@ -33,7 +33,7 @@ export default function VethBridgeViz() {
   return (
     <SceneShell
       eyebrow="veth · bridge"
-      title="veth는 짝에게 건네고, bridge는 표를 보고 갈 곳을 고른다"
+      title="veth는 짝으로 보내고 브리지는 주소표에서 목적지를 찾는다"
       description="Pod 하나에 veth 쌍 하나가 꽂힌다. Pod를 셋으로 그린 것은 가정이며, 파란 선이 이번 장면의 프레임 경로다."
       ariaLabel="Pod와 cni0 bridge 사이의 프레임 전달 경로"
       scenes={SCENES}

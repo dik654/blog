@@ -41,7 +41,7 @@ export default function RoundTripViz() {
       eyebrow="한 바퀴의 기준"
       title="무엇을 비교하느냐에 따라 ‘돌아왔다’의 뜻이 달라진다"
       description="왼쪽에서 출발해 오른쪽 값과 비교한다. 굵은 두 칸이 검사마다 같아야 하거나 구별해야 할 대상이다."
-      note="b는 byte 열, s는 문자열, N은 선택한 정규화이며 이 사례에서는 NFC다. 등식은 검사할 계약이고, 11·10 byte와 번호 4개는 이 글의 원문 Aé가😀에서 센 값이다."
+      note={"b는 바이트열, s는 문자열, N은 선택한 정규화다. 여기서는 NFC를 쓴다. 원문 Ae\u0301가😀는 11바이트다. NFC로 e와 악센트를 합치면 코드 포인트 4개, 10바이트가 된다."}
       ariaLabel="원시 byte, 정규형, 재정규화, 전체 경로, 자소군 검사의 비교 대상"
       scenes={SCENES}
       render={(active) => {

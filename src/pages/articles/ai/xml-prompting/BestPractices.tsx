@@ -33,9 +33,9 @@ export default function BestPractices() {
           입력 delimiter와 output serialization이 같은 형식일 필요도 없다. 여러 문서는 XML tag로 나눠 model에 넣고 결과는 native JSON structured output으로 받아도 된다.
         </p>
         <p>
-          prompt의 request contract는
-          <Link to="/cs/ai/prompt-engineering"> prompt engineering 글</Link>에서, demonstration 고르기는
-          <Link to="/cs/ai/prompt-few-shot"> few-shot 글</Link>에서 다룬다. 여기서 맡는 것은 그 contract를 XML로 옮기고 안전하게 받아 쓰는 부분이다.
+          요청에 어떤 정보를 넣을지는 <Link to="/cs/ai/prompt-engineering">프롬프트 설계 글</Link>에서 다룬다.
+          <Link to="/cs/ai/prompt-few-shot">예시를 고르는 글</Link>에서는 모델에 보여 줄 사례를 정한다.
+          여기서는 그 요청을 XML로 표현하고 응답을 확인하는 과정을 살펴본다.
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export default function BestPractices() {
           P95 latency와 token cost도 운영 예산 안에 들어와야 한다. 기준은 canary traffic에서 다시 확인하고, 어기면 이전 prompt와 parser, model version으로 되돌릴 수 있어야 한다.
         </p>
         <p>
-          model이든 provider든 바뀌면 같은 regression suite를 다시 돌린다. 특정 Claude version에 권장된 XML pattern이 다른 model에도 같은 효과를 낸다고 가정할 수는 없다. tokenizer와 chat template, native structured output 기능이 달라지면 비용과 실패 양상도 함께 바뀐다.
+          모델이나 제공업체가 바뀌면 같은 사례로 회귀 테스트를 다시 한다. 특정 Claude 버전에서 권장하는 XML 형식이 다른 모델에도 같은 효과를 내리라는 보장은 없다. 토크나이저나 대화 틀, 모델이 지원하는 구조화 출력 기능이 달라지면 비용과 오류의 양상도 달라진다.
         </p>
         <p>
           실패 사례를 prompt 문구로 덮기 전에 framing, parser, schema, domain, policy 가운데 어느 단계의 문제인지 가려야 다음 변경의 범위가 작게 유지된다.

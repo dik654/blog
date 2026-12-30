@@ -6,20 +6,20 @@ import type { EngineeringDepthData } from "../../cloud/EngineeringDepthBlocks";
 import type { HardwareTeachCase } from "../HardwareTeachOpening";
 
 export const rdmaTeachCase: HardwareTeachCase = {
-  incidentTitle: "포트는 ACTIVE였는데 두 node의 memory transfer는 시작되지 않았다",
+  incidentTitle: "포트는 ACTIVE였지만 두 노드 사이의 메모리 전송이 시작되지 않았다",
   incident: [
-    "(가정) 두 network adapter의 link 상태는 모두 ACTIVE였다. 그런데 한쪽이 고른 주소 종류가 다른 쪽 설정과 달라 연결이 만들어지지 않았고, 상위 library는 느린 socket 경로로 물러났다.",
-    "Remote memory access는 ‘CPU를 쓰지 않는 빠른 network’라는 한 문장으로 끝나지 않는다. CPU가 memory 범위와 권한, queue를 준비해 두면 adapter가 그 계약 안에서 data를 옮긴 뒤 완료를 알리는 경로이기 때문이다.",
+    "두 네트워크 어댑터의 링크 상태가 모두 ACTIVE였다(가정). 한쪽에서 고른 주소 종류가 상대 쪽 설정과 달라 연결되지 않았다. 상위 라이브러리는 더 느린 소켓 경로로 전환했다.",
+    "원격 메모리 접근에서도 CPU가 메모리 범위와 접근 권한, 큐를 준비한다. 어댑터는 정해진 범위에서 데이터를 옮긴 뒤 완료를 알린다.",
   ],
-  pathTitle: "memory를 등록하고 열쇠와 주소, 줄과 완료 위치부터 맞춘다",
+  pathTitle: "메모리를 등록하고 키와 주소, 작업 큐와 완료 큐를 확인한다",
   path: [
-    "보내고 받을 memory의 범위를 고정하고 접근 권한을 나타내는 값을 만든다. 두 endpoint가 주소와 route를 합의하고 나면 작업을 queue에 넣고 adapter가 남긴 완료 기록을 읽는다.",
-    "Loss와 congestion 정책은 host 바깥의 fabric까지 맞아야 한다. 그래서 port가 켜진 것, verbs transfer가 성공한 것, GPU collective가 그 경로를 고른 것은 세 단계로 나눠 본다.",
+    "데이터를 주고받을 메모리 범위를 고정하고 접근 권한을 나타내는 값을 만든다. 양쪽에서 주소와 경로를 맞춘 뒤 작업을 큐에 넣고 어댑터가 남긴 완료 기록을 읽는다.",
+    "손실과 혼잡을 처리하는 정책은 호스트 밖의 통신망까지 맞아야 한다. 포트가 켜졌는지, verbs 전송이 성공했는지, GPU 집단 통신이 그 경로를 선택했는지 세 단계로 나눠 본다.",
   ],
-  numberTitle: "Link 400Gb/s와 payload 0Gb/s가 동시에 관측될 수 있다",
+  numberTitle: "링크 속도가 400Gb/s여도 실제 데이터 전송률은 0Gb/s일 수 있다",
   numbers: [
-    "(가정) 물리 link는 400Gb/s로 올라왔는데 주소가 어긋나 첫 요청이 연결 전에 실패하면 application payload는 0이다. nominal rate(표기 속도)를 정상의 증거로 쓰지 않는 까닭이다.",
-    "다음 본문에서는 등록된 memory, key, queue pair, completion, GID와 RoCEv2에 이름을 붙이고, 명령 출력에서 실패 경계를 찾는다.",
+    "물리 링크가 400Gb/s로 연결돼도 주소가 어긋나 첫 요청이 연결 전에 실패하면 애플리케이션이 전송한 데이터는 0이다(가정). 표기 속도만으로 정상 동작을 판단하기 어려운 이유다.",
+    "이어서 등록한 메모리와 키, 큐 쌍, 완료 기록, GID와 RoCEv2의 역할을 살펴보고 명령 출력에서 처음 실패한 지점을 찾는다.",
   ],
   steps: [
     { role: "Memory 범위와 접근 권한을 등록한다", result: "Adapter가 접근해도 되는 주소와 그 수명을 고정한다." },
@@ -43,8 +43,8 @@ const checkedAt = "2026-10-08";
 export const rdmaFieldLab: EngineeringDepthData = {
   ledgers: [{
     section: "mechanism",
-    title: "RDMA 경로를 link·GID·route·verbs·application으로 여는 원장",
-    question: "NIC가 ACTIVE인 것과 두 GPU node 사이 RDMA가 동작하는 것을 구분하는가?",
+    title: "RDMA 링크부터 GID·경로·verbs·애플리케이션까지 확인하는 표",
+    question: "NIC가 ACTIVE인 상태와 GPU 노드 두 대 사이에서 RDMA가 동작하는 상태를 구분하는가?",
     columns: ["층", "실물에서 확인할 것", "증거", "판정"],
     rows: [["device", "HCA·port·firmware·link", "rdma/ibv", "device 준비"], ["address", "GID·RoCE version·VLAN·route", "show_gids/ip", "peer 선택"], ["fabric", "PFC/ECN·loss·counter", "switch/NIC telemetry", "무손실 동작"], ["transfer", "verbs bandwidth·latency·error", "perftest", "NCCL 전 단계 승인"]],
     conclusion: "RDMA는 NIC 기능 하나로 끝나지 않고, host와 fabric의 주소·queue·loss 정책이 끝까지 맞아야 하는 경로다.",
@@ -52,8 +52,8 @@ export const rdmaFieldLab: EngineeringDepthData = {
   evidence: [{
     section: "source",
     eyebrow: "실물 확인",
-    title: "NCCL에 앞서 두 host의 verbs 경로를 따로 검증한다",
-    question: "socket fallback을 collective 성공으로 잘못 승인하지 않을 수 있는가?",
+    title: "NCCL을 실행하기 전에 두 호스트 사이의 verbs 경로를 따로 검증한다",
+    question: "소켓 전송으로 전환된 결과를 집단 통신 시험 통과로 잘못 판정하지는 않을까?",
     body: "server와 client에서 같은 device·port·GID index를 기록한다. `ib_write_bw`는 한쪽을 server로 먼저 띄운 다음 소유한 peer에서 실행한다.",
     language: "shell",
     command: "rdma link show\nibv_devinfo -v\nshow_gids\n# peer A: ib_write_bw -d <dev> -i <port> --report_gbits\n# peer B: ib_write_bw -d <dev> -i <port> --report_gbits <peer-ip>",

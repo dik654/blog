@@ -11,7 +11,7 @@ const SOURCES: { label: string; href: string; note: string }[] = [
   { label: "arXiv 2603.23971 (초록)", href: "https://arxiv.org/abs/2603.23971", note: "8종 모델·12종 과제, 모델 쌍의 32퍼센트에서 가격 역전, 최대 28배, 80퍼센트 싼데 38퍼센트 비쌈, 반복 실행의 생각 토큰 최대 9.7배. 2026-05-28 개정판 기준" },
   { label: "arXiv 2408.03314 (초록)", href: "https://arxiv.org/abs/2408.03314", note: "같은 연산량에서 작은 모델이 14배 큰 모델을 넘는 조건(작은 모델이 어느 정도 푸는 문제)" },
   { label: "Epoch AI · The plunging price of thought", href: "https://epoch.ai/publications/the-plunging-price-of-thought", note: "2026-09-22 게시(9-23 갱신). 본문 확인: 문턱 방식, 분기 47퍼센트 하락(연 약 13배), 최고 성능 등장 직후 연 약 75배와 2년 뒤 연 약 4.7배, 저자가 적은 한계" },
-  { label: "Claude Platform Docs · Thinking pricing", href: "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing", note: "생각은 출력 토큰으로 청구(앞 글이 정본)" },
+  { label: "Claude Platform Docs · Thinking pricing", href: "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing", note: "추론 토큰은 출력 토큰으로 청구한다." },
 ];
 
 /** 본문 대응: many-tries(7절) → price-trend(8절) → sources(9절) → prediction-questions(10절). */

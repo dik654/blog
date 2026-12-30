@@ -61,7 +61,7 @@ export default function PowerSizing() {
       />
 
       <h3 id="redundancy" className="mt-10 mb-3 scroll-mt-24 text-xl font-semibold">
-        이중화 표기가 말하는 감당 범위
+        이중화 표기로 어느 범위의 장애까지 견디는지 확인한다
       </h3>
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-7">

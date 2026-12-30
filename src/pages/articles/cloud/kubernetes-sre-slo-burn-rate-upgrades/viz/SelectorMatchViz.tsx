@@ -21,8 +21,8 @@ export default function SelectorMatchViz() {
   return (
     <SceneShell
       eyebrow="Reddit 2023-03-14"
-      title="label 이름 하나가 사라지자 selector 가 노드 0개를 가리켰다"
-      description="selector는 label로 대상을 고르는 조건이라 label이 없어지면 고를 대상도 없어진다. 노드 세 개는 그림을 위해 임의로 고른 수다."
+      title="라벨 이름 하나가 사라져 선택자에 맞는 노드가 0개가 됐다"
+      description="선택자는 라벨로 대상을 고른다. 필요한 라벨이 사라지면 조건에 맞는 대상도 사라진다. 노드 세 개는 그림을 위해 가정한 수다."
       ariaLabel="master label 제거로 selector 매칭이 0개가 되어 경로 전파가 멈추는 순서"
       scenes={SCENES}
       render={(active) => {

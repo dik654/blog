@@ -83,7 +83,7 @@ export default function NumericalPrecisionArticle(){const sidebar=useCodeSidebar
 <p>이 글에서 FP16은 IEEE binary16, FP32는 binary32를 뜻한다. BF16은 뒤에서 비교할 별도의 16 bit 형식이다. 이름에 든 bit 수가 같아도 저장할 수 있는 자리의 배치가 같지는 않다.</p>
 </section>
 <section id="precision" data-teach-level="4" className="space-y-6">
-<h2 className="text-2xl font-bold">7 · 저장하는 소수부 10 bit에 숨은 1이 더해진다</h2><GapPerRangeViz />
+<h2 className="text-2xl font-bold">7 · 저장하는 소수부 10비트에 숨은 1이 더해진다</h2><GapPerRangeViz />
 <p>양의 정규수는 (1+소수부)×2ᴱ로 적는다. 앞의 1은 정규화하면 늘 있으므로 따로 저장하지 않는다. 저장한 소수부의 비트 수를 f라 하면, 이 1까지 센 이진 정밀도는 p=f+1이라 두 값을 구별해야 한다. FP16은 f=10이지만 p=11이다.</p>
 
 <ExplainedFormula question="자리 간격과 반올림 한 번의 오차는 같은 값일까?" idea="[1,2)에서 소수부를 한 칸 올리면 2의 −f제곱만큼 움직인다. 최근접 반올림은 대개 그 반 칸 안에서 고른다."
@@ -127,7 +127,7 @@ assumptions={["q₁₆마다 최근접 짝수 반올림을 한다.","다른 형�
 <p>이 함수는 너무 큰 유한 값을 저장하려 하면 <code>OverflowError</code>를 낸다. 모든 연산 API가 같은 상황에서 무조건 무한대를 돌려주는 것은 아니다. 0, 무한대, NaN의 별도 분기와 subnormal 처리는 원문에 함께 있으며, 지금의 양의 정규수 경로와는 구분해 읽는다.</p>
 </section>
 <section id="formats" data-teach-level="6" className="space-y-6">
-<h2 className="text-2xl font-bold">11 · 같은 16 bit라도 촘촘함과 범위가 다르다</h2><FormatTradeoffViz />
+<h2 className="text-2xl font-bold">11 · 같은 16비트라도 표현 범위와 값 사이의 간격이 다르다</h2><FormatTradeoffViz />
 <p>아래 표의 정밀도 p에는 숨은 1이 들어 있다. p×log₁₀2는 정보량을 십진 자릿수로 바꾼 대략의 크기일 뿐, 모든 십진 입력을 그만큼 정확히 지킨다는 보장이 아니다. 부호 bit는 세 형식 모두 1개다.</p>
 <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{["형식","지수 / 소수부 bit","정밀도 p / 십진 환산","1의 위쪽 간격","최대 유한값"].map(s=><th key={s} className="p-3">{s}</th>)}</tr></thead><tbody>{[
 ["FP32","8 / 23","24 / 약 7.22","2⁻²³","(2−2⁻²³)2¹²⁷"],

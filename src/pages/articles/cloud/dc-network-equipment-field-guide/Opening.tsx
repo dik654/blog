@@ -12,7 +12,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 견적서의 모델명 한 줄에서 무엇이 읽힐까</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 견적서의 모델명 한 줄에서 무엇을 알 수 있을까?</h2>
         <ShortExplainer spec={OVERVIEW_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -35,7 +35,7 @@ export default function Opening() {
       </section>
 
       <section id="slots" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 장비를 가르는 기준은 놓이는 자리</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 설치 위치에 따라 필요한 장비가 달라진다</h2>
         <ShortExplainer spec={SLOTS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

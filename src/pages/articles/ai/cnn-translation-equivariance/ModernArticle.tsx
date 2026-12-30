@@ -16,15 +16,15 @@ export default function CnnEquivarianceArticle() {
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          입력을 옮기면 feature도 같은 만큼 옮겨진다
+          입력을 옮기면 특징도 같은 만큼 옮겨질까?
         </h2>
         <EquivarianceViz />
         <VisionFoundationLocator
           current="equivariance"
           question="이미지 속 무늬를 한 칸 옮기면 CNN의 반응도 정확히 한 칸 옮겨질까?"
-          fixture="같은 stride-1 kernel에서 pattern 위치 x=1과 x=2를 비교하고, stride 2에서 등식이 깨지는 반례까지 따라가 본다."
+          fixture="이동 간격이 1인 같은 커널로 패턴의 위치가 x=1일 때와 x=2일 때를 비교한다. 이동 간격이 2일 때 등식이 깨지는 반례도 본다."
           parentHref="/cs/ai/cnn#shared-kernel"
-          parentLabel="CNN의 shared kernel"
+          parentLabel="CNN이 여러 위치에서 공유하는 커널"
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
@@ -57,7 +57,7 @@ export default function CnnEquivarianceArticle() {
       </section>
       <section id="equivariance" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          공유한 stride-1 kernel은 이동을 output에 그대로 넘긴다
+          이동 간격이 1인 커널을 공유하면 입력의 이동이 출력에 그대로 반영된다
         </h2>
         <ShortExplainer spec={EQV_PROOF_SHORT} />
         <ExplainedFormula
@@ -109,7 +109,7 @@ export default function CnnEquivarianceArticle() {
       </section>
       <section id="counterexamples" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Stride와 경계가 한 pixel 이동 관계를 깨는 경우
+          이동 간격과 경계 때문에 한 픽셀씩 옮긴 결과가 어긋나는 경우
         </h2>
         <ShiftGridViz />
         <TermBreakdown
@@ -140,7 +140,7 @@ export default function CnnEquivarianceArticle() {
       </section>
       <section id="release" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Shift test는 위치와 이동량을 나눠 잰다
+          이동 실험에서는 위치와 이동량을 나눠 잰다
         </h2>
         <ShortExplainer spec={EQV_TEST_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

@@ -39,7 +39,7 @@ export default function VllmCapacityLogViz() {
           (가정) 남은 KV 예산 80 GiB · max_model_len 65,536 · BF16
         </p>
         <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
-          공개 config의 token당 byte로 N을 구하면 두 로그 줄은 나눗셈으로 이어진다
+          공개 설정에서 토큰당 바이트 수로 N을 구하면 로그 두 줄이 나눗셈으로 이어진다
         </h3>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
           자기 서버 로그에서는 <span className="font-mono">GPU KV cache size ÷ 65,536</span>을 보고된 배수와 비교한다. 아래 값은 그 로그가 찍힐 때 기대할 숫자를 byte에서 거꾸로 구한 것이다.

@@ -4,25 +4,25 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: ai/image-probability-decisions(4권 9장 9.4). 장 층의 "확률 판정" 칸(C0·R2)을 확대한 그림이다.
- * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 예측 pred-184다. 점수 (4, 2, 0)과 결합 확률 .6935, 기준 .700은 글의 가정이다.
+ * 주인공 ‘분류 예측’(분홍 원 점, C0·R0)은 예측 pred-184다. 점수 (4, 2, 0)과 결합 확률 .6935, 기준 .700은 글의 가정이다.
  */
 const ZOOM = { path: ["4권 만들기", "이미지 분류", "확률 판정"], origin: { x: 222, y: 138 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const req = (role: string, tone: ShortNode["tone"] = "accent") => N("req", "요청 하나", role, C[0], R[0], tone);
+const req = (role: string, tone: ShortNode["tone"] = "accent") => N("req", "분류 예측", role, C[0], R[0], tone);
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-imgprob",
   tag: "9.4 확률 판정",
-  question: "점수가 어떻게 행동 되나?",
+  question: "분류 점수를 보고 자동 처리할지 검토를 기다릴지 어떻게 정할까?",
   scenes: [
     {
       label: "점수",
       title: "raw score는 아직 확률도 행동도 아니다",
       subtitle: "(4, 2, 0)",
       diagram: { nodes: [req("점수 4·2·0"), N("act", "판정 경로", "네 결정", C[1], R[1], "accent")], edges: [{ from: "req", to: "act" }], pulses: [{ from: "req", to: "act", kind: "payload" }], zoom: ZOOM, highlight: ["act"] },
-      takeaway: "**요청 하나**는 네 단계를 거쳐야 행동이 된다",
-      narration: "요청 하나는 예측 pred-184다. 신발 점수가 가장 크지만 판정 경로를 거쳐야 업무 행동이 정해진다.",
-      mentions: ["요청 하나", "판정 경로"],
+      takeaway: "**분류 예측**에서 실제 처리까지 네 단계를 거친다",
+      narration: "분류 예측 pred-184를 보자. 신발 점수가 가장 크지만 판정 경로를 거쳐야 업무 행동이 정해진다.",
+      mentions: ["분류 예측", "판정 경로"],
     },
     {
       label: "온도",
@@ -65,8 +65,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "판정 경로를 질문 셋으로 되짚는다",
       subtitle: "온도·결합·행동",
       diagram: { nodes: [req("신발 top", "muted"), N("act", "판정 경로", "네 결정", C[1], R[1]), N("data", "자료 분리", "test는 한 번", C[0], R[2], "muted"), N("mix", "결합 확률", ".6935", C[1], R[2], "muted"), N("check", "확인 질문", "세 가지", C[0], R[3], "accent")], edges: [{ from: "data", to: "check" }], zoom: ZOOM, highlight: ["check"] },
-      takeaway: "**확인 질문** 셋이 경로를 다시 걷게 한다",
-      narration: "확인 질문은 온도를 왜 한 건으로 고르면 안 되는지, .725를 어떻게 냈는지, 왜 자동 분류되지 않는지다.",
+      takeaway: "**확인 질문** 세 가지로 보정과 결합, 판정을 되짚는다",
+      narration: "확인 질문은 세 가지다. 한 사례만 보고 온도를 정하면 왜 안 될까? 평균 확률 .725는 어떻게 구했을까? 신발일 확률이 가장 높아도 자동 분류를 보류한 이유는 무엇일까?",
       mentions: ["확인 질문"],
     },
   ],

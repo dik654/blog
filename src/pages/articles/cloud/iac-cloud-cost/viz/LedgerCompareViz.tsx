@@ -24,7 +24,7 @@ const same = (names: readonly string[]): Item[] => names.map((name) => ({ name, 
 
 const SCENES: readonly Scene[] = [
   {
-    label: "장부가 맞을 때",
+    label: "상태 파일이 맞을 때",
     code: same(BASE),
     ledger: same(BASE),
     real: same(BASE),
@@ -32,7 +32,7 @@ const SCENES: readonly Scene[] = [
     danger: false,
   },
   {
-    label: "장부가 비었을 때",
+    label: "상태 파일이 비었을 때",
     code: same(BASE),
     ledger: BASE.map((name) => ({ name, mark: "missing" })),
     real: same(BASE),
@@ -40,7 +40,7 @@ const SCENES: readonly Scene[] = [
     danger: true,
   },
   {
-    label: "장부에만 있는 객체",
+    label: "상태 파일에만 있는 객체",
     code: same(BASE),
     ledger: [...same(BASE), { name: "옛 사이트", mark: "extra" }],
     real: [...same(BASE), { name: "옛 사이트", mark: "extra" }],
@@ -92,7 +92,7 @@ export default function LedgerCompareViz() {
   return (
     <VizFrame
       eyebrow="코드, 장부, 실제 클라우드"
-      title="도구는 실제가 아니라 코드와 장부의 차이로 계획을 세운다"
+      title="코드와 상태 파일의 차이가 실행 계획에 미치는 영향"
       description="객체 이름은 설명을 위한 예다(가정). 실제 계획 출력은 8절에서 예시 출력으로 본다."
       note="새로 고침(refresh)으로 실제 속성을 읽는 단계는 생략하고, 무엇을 관리 대상으로 삼는지만 단순화한 그림이다."
     >
@@ -101,7 +101,7 @@ export default function LedgerCompareViz() {
         role="group"
         tabIndex={0}
         onKeyDown={scene.onKeyDown}
-        aria-label="코드와 장부와 실제가 어긋날 때 도구가 세우는 계획"
+        aria-label="코드와 상태 파일, 실제 자원이 어긋나면 계획이 어떻게 달라질까?"
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <StableSceneStack

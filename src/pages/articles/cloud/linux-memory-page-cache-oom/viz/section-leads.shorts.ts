@@ -34,7 +34,7 @@ export const OVERVIEW_LEAD_SHORT: ShortExplainerSpec = {
       },
       {
         label: "결말",
-        title: "회수할 것이 바닥나면 하나를 죽인다",
+        title: "메모리를 더 회수할 수 없으면 종료할 프로세스를 고른다",
         subtitle: "128 + 9 = 137",
         diagram: { nodes: [alarm, exit, ask, oom], edges: [{ from: "alarm", to: "ask" }, { from: "oom", to: "exit" }], pulses: [{ from: "oom", to: "exit", kind: "request" }], highlight: ["oom"] },
         takeaway: "**OOM killer**가 보낸 **SIGKILL**은 137을 남긴다",
@@ -61,7 +61,7 @@ export const NAMES_LEAD_SHORT: ShortExplainerSpec = {
     return [
       {
         label: "백그라운드",
-        title: "빈 page가 줄면 kswapd가 먼저 비운다",
+        title: "빈 페이지가 줄면 kswapd가 먼저 회수한다",
         subtitle: "low watermark 아래",
         diagram: { nodes: [low, kswapd], edges: first, pulses: [{ from: "low", to: "kswapd", kind: "request" }], highlight: ["kswapd"] },
         takeaway: "**kswapd**는 뒤에서 page를 **회수**한다",
@@ -121,7 +121,7 @@ export const KERNEL_SOURCE_LEAD_SHORT: ShortExplainerSpec = {
       },
       {
         label: "점수",
-        title: "oom_badness가 page 수에 adj를 더한다",
+        title: "oom_badness는 페이지 수에 adj에 따른 보정값을 더한다",
         subtitle: "193–239행",
         diagram: { nodes: [start, range, score], edges: [{ from: "range", to: "score" }], pulses: [{ from: "range", to: "score", kind: "payload" }], highlight: ["score"] },
         takeaway: "**점수 계산**은 RSS·swap·page table에 adj를 더한다",
@@ -225,7 +225,7 @@ export const BOUNDARY_LEAD_SHORT: ShortExplainerSpec = {
       },
       {
         label: "한도",
-        title: "high는 늦추고 max는 안에서 죽인다",
+        title: "high를 넘으면 느려지고 max에서 회수에 실패하면 그룹 안에서 OOM이 발생한다",
         subtitle: "경보 받을 시간",
         diagram: { nodes: [watch, events, high, max], edges: limits, highlight: ["high", "max"] },
         takeaway: "**memory.high**를 **memory.max**보다 조금 낮게 둔다",

@@ -12,13 +12,13 @@ export default function ModernArticle() {
     <article className="space-y-16">
       <LlmTrainingLocator
         current="kto"
-        question="짝이 없는 response별 좋아요·싫어요는 어떻게 policy update가 될까?"
-        fixture="노출된 응답 하나에 thumbs-up이나 thumbs-down이 붙은 기록을, policy/reference log-ratio와 KL 기준점의 양쪽에 놓아 본다."
+        question="응답마다 따로 받은 좋아요와 싫어요로 정책을 어떻게 갱신할까?"
+        fixture="독자가 본 응답 하나에 좋아요나 싫어요를 남겼다. 학습 중인 정책과 기준 정책의 로그 확률비를 KL 기준점과 비교한다."
         parentHref="/cs/ai/dpo#pair-contract"
-        parentLabel="같은 prompt의 두 응답을 비교하는 DPO"
+        parentLabel="같은 질문에 답한 두 응답을 비교하는 DPO"
       />
       <section id="overview" className="scroll-mt-20 space-y-7">
-        <header className="space-y-3"><p className="text-sm font-semibold text-primary">한 response에 붙은 좋아요 하나부터</p><h2 className="text-3xl font-bold tracking-tight">KTO는 pair를 억지로 만들지 않고, binary feedback을 기준점의 양쪽에서 배운다</h2></header>
+        <header className="space-y-3"><p className="text-sm font-semibold text-primary">한 response에 붙은 좋아요 하나부터</p><h2 className="text-3xl font-bold tracking-tight">KTO는 응답을 짝짓지 않고 좋아요와 싫어요를 기준점 양쪽에서 학습한다</h2></header>
         <AlignmentPipelineViz mode="kto" />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8"><strong>Binary feedback</strong>은 response 하나에 desirable이나 undesirable label을 붙인 기록이다. 같은 prompt의 두 답이 함께 있어야 하는 pairwise preference와는 생김새가 다르다.</p>
@@ -30,7 +30,7 @@ export default function ModernArticle() {
       </section>
 
       <section id="binary-feedback" className="scroll-mt-20 space-y-7">
-        <div className="prose prose-neutral max-w-none dark:prose-invert"><h2>좋아요·싫어요 log가 곧 품질 label은 아니다</h2></div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert"><h2>좋아요와 싫어요 기록만으로 응답 품질을 판단하기 어려운 이유</h2></div>
         <ShortExplainer spec={KTO_LOG} />
         <TermBreakdown title="Binary log를 학습 data로 바꾸기 전에 분리할 항목"
           items={[
@@ -44,7 +44,7 @@ export default function ModernArticle() {
       <KTOObjective />
 
       <section id="evaluation" className="scroll-mt-20 space-y-7">
-        <div className="prose prose-neutral max-w-none dark:prose-invert"><h2>Pair 수집 비용이 줄어도 logging 계약은 더 엄격해진다</h2></div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert"><h2>응답을 짝지을 필요가 줄면 어떤 정보를 더 꼼꼼하게 기록해야 할까?</h2></div>
         <ShortExplainer spec={KTO_EVAL} />
         <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="leading-8">
             Feedback propensity와 class balance는 user·surface·position별로 기록하고, reference revision과 KL estimate는 time split에서 고정한다. Offline utility가 좋아졌더라도 pairwise human audit, 사실성, over-refusal, capability regression은 별도 holdout에서 다시 확인한다.

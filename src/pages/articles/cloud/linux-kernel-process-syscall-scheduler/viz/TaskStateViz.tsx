@@ -76,7 +76,7 @@ export default function TaskStateViz() {
     <VizFrame
       eyebrow="Task states · 5 tasks · 2 CPUs"
       title="CPU에 올라가는 것은 R 가운데 뽑힌 것이고, load에 세는 것은 R과 D다"
-      description="왼쪽 다섯 줄이 task이고 글자가 /proc/PID/status의 State다. 오른쪽 위 두 칸이 CPU, 그 아래가 run queue."
+      description="왼쪽 다섯 줄은 작업이고 글자는 /proc/PID/status의 State다. 오른쪽 위 두 칸은 CPU이고 그 아래는 실행 대기열이다."
       note="(가정) 스레드 네 개와 자식 프로세스 하나를 둔 웹 서버다. 상태 글자는 fs/proc/array.c의 task_state_array, 비트 값은 include/linux/sched.h를 따른다."
     >
       <div

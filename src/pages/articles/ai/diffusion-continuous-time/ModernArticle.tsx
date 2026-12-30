@@ -26,7 +26,7 @@ export default function ContinuousDiffusionArticle() {
         <LearningHeader
           n="00"
           kicker="먼저 무작위 경로부터 정의한다"
-          title="역방향 SDE에는 시간을 뒤집는 것만이 아니라 밀도가 높은 쪽의 방향이 필요하다"
+          title="역방향 SDE에서 시간을 거꾸로 따라가려면 밀도가 높아지는 방향을 알아야 한다"
         />
         <ShortExplainer spec={REVERSE_SDE_HEAD_SHORT} />
         <p className="text-lg leading-8">

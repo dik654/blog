@@ -6,7 +6,7 @@ export default function Additive() {
   return (
     <section id="additive" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Additive attention: 작은 신경망으로 정렬 점수 만들기
+        덧셈 어텐션은 작은 신경망으로 정렬 점수를 구한다
       </h2>
       <ShortExplainer spec={ADDITIVE_HEAD_SHORT} />
 
@@ -20,7 +20,7 @@ export default function Additive() {
       </div>
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Score에서 context까지</h3>
+        <h3>정렬 점수에서 문맥 벡터까지</h3>
       </div>
 
       <ExplainedFormula
@@ -53,7 +53,7 @@ export default function Additive() {
           차지하는 상대적인 비중이다.
         </p>
 
-        <h3>정렬을 배우지만, 설명 자체는 아니다</h3>
+        <h3>정렬 가중치만으로 판단의 이유를 알 수 있을까?</h3>
         <p>
           번역 모델을 별도의 단어 정렬 label 없이 학습해도 attention weight에서 source와 target의 대응 패턴이 나타날 수 있다. 다만 weight가 크다는
           사실은 모델의 인과적 판단 근거를 모두 설명해 주지 못한다. Attention map은 유용한 진단 신호까지다. 완전한 explanation으로 취급하지 않는 편이 안전하다.

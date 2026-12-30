@@ -5,7 +5,7 @@ export default function AEvsVAE() {
   return (
     <section id="ae-vs-vae" data-teach-level="B" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Autoencoder와 VAE는 latent code에 묻는 질문이 다르다
+        오토인코더와 VAE가 잠재 표현에 요구하는 것은 어떻게 다를까?
       </h2>
 
       <LatentContractViz />
@@ -41,6 +41,11 @@ export default function AEvsVAE() {
           &=\underbrace{\mathcal N\!\left(\mu_\phi(x),\Sigma_\phi(x)\right)}_{\text{input당 분포 하나}} \\
           \Sigma_\phi(x)&=\underbrace{\operatorname{diag}\!\left(\sigma_\phi^2(x)\right)}_{\text{축 사이 covariance 0}}
         \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \text{AE: }z=\underbrace{f_\phi(x)}_{\text{input당 code 한 점}}\\[10pt]\text{VAE: }q_\phi(z\mid x)\\[2pt]
+          =\underbrace{\mathcal N\!\left(\mu_\phi(x),\Sigma_\phi(x)\right)}_{\text{input당 분포 하나}}\\[10pt]
+          \Sigma_\phi(x)=\underbrace{\operatorname{diag}\!\left(\sigma_\phi^2(x)\right)}_{\text{축 사이 covariance 0}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`f_\phi(x)`, annotation: ["같은 x는 항상 같은 latent 점으로", "prior와 비교할 대상이 없어", "random sampling 생성이 보장되지 않음"] },
           { expression: String.raw`\mathcal N\!\left(\mu_\phi(x),\Sigma_\phi(x)\right)`, annotation: ["encoder가 중심 mu와 covariance를 출력", "prior p(z)와 KL로 비교할 수 있어", "sampling objective를 세울 수 있음"] },

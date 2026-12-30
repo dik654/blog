@@ -10,7 +10,7 @@ export default function YarnMethod() {
   return (
     <section id="yarn-method" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        YaRN은 frequency band와 attention scale을 함께 조정한다
+        YaRN은 주파수 대역과 어텐션 점수의 크기를 함께 조절한다
       </h2>
 
       <ShortExplainer spec={YARN_HEAD_SHORT} />
@@ -57,7 +57,7 @@ export default function YarnMethod() {
       <YarnBandDecisionViz />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>두 번째 구성 요소는 attention scaling이다</h3>
+        <h3>두 번째로 어텐션 점수의 크기를 조절한다</h3>
         <p>
           Sequence가 길어지면 한 query가 비교할 key가 늘면서 attention
           distribution의 entropy가 달라질 수 있다. YaRN은 RoPE의 cosine·sine

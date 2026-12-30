@@ -7,7 +7,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 const ZOOM = { path: ["3권 에이전트", "더 생각하기", "갈라짐"], origin: { x: 222, y: 25 } } as const;
 const NODES: Record<string, ShortNode> = {
-  req: { id: "req", label: "요청 하나", role: "답이 필요한 문제", x: C[0], y: R[0] },
+  req: { id: "req", label: "풀이 과정", role: "답이 나오는 길", x: C[0], y: R[0] },
   main: { id: "main", label: "더 생각하기", role: "4장의 본 흐름", x: C[1], y: R[0] },
   br: { id: "br", label: "풀이와 판정", role: "셋을 분리", x: C[1], y: R[1] },
   s: { id: "s", label: "중간 풀이", role: "식과 상태", x: C[0], y: R[1] },
@@ -41,8 +41,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 풀이 경계",
       diagram: draw(["req", "main", "br"], ["req", "main", "br"]),
       takeaway: "**풀이와 판정**을 섞지 않는 것이 출발점이다",
-      narration: "요청 하나가 더 생각하기에서 갈라져 풀이와 판정을 본다. 풀이 문장, 답, 바깥의 판정을 따로 둔다.",
-      mentions: ["요청 하나", "더 생각하기", "풀이와 판정"],
+      narration: "더 생각하기에서 살펴본 풀이와 판정을 구분한다. 풀이 과정을 적은 문장, 최종 답, 외부에서 내린 판정은 서로 다르다.",
+      mentions: ["풀이 과정", "더 생각하기", "풀이와 판정"],
     },
     {
       label: "풀이",

@@ -43,7 +43,7 @@ export default function Overview() {
       </div>
 
       <h3 id="delivery-path" className="mt-10 mb-3 scroll-mt-24 text-xl font-semibold">
-        설치 자리가 버텨도 거기까지 못 가면 소용없다
+        설치 장소뿐 아니라 반입 경로도 하중을 견뎌야 한다
       </h3>
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-7">

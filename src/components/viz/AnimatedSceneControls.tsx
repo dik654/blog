@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from "react";
+
 export function AnimatedSceneControls({
   labels,
   active,
@@ -9,6 +11,7 @@ export function AnimatedSceneControls({
   controlLabels,
   className = "",
   compact = false,
+  keepStepFocus = false,
 }: {
   labels: readonly string[];
   active: number;
@@ -20,9 +23,24 @@ export function AnimatedSceneControls({
   controlLabels?: readonly string[];
   className?: string;
   compact?: boolean;
+  keepStepFocus?: boolean;
 }) {
-  const previous = () => setActive(Math.max(0, active - 1));
-  const next = () => setActive(Math.min(labels.length - 1, active + 1));
+  const prevButton = useRef<HTMLButtonElement>(null);
+  const nextButton = useRef<HTMLButtonElement>(null);
+  const restoreArrow = useRef<HTMLButtonElement | null>(null);
+  // 두 장면뿐이면 반대쪽 화살표도 아직 비활성 상태다. 화면을 갱신한 뒤에 초점을 옮긴다.
+  useLayoutEffect(() => {
+    restoreArrow.current?.focus({ preventScroll: true });
+    restoreArrow.current = null;
+  }, [active]);
+  const step = (offset: -1 | 1) => {
+    const index = Math.max(0, Math.min(active + offset, labels.length - 1));
+    if (keepStepFocus && (index === 0 || index === labels.length - 1)) {
+      const [from, to] = offset === 1 ? [nextButton, prevButton] : [prevButton, nextButton];
+      if (from.current === document.activeElement) restoreArrow.current = to.current;
+    }
+    setActive(index);
+  };
 
   return (
     <div
@@ -39,7 +57,8 @@ export function AnimatedSceneControls({
         </span>
         <button
           type="button"
-          onClick={previous}
+          ref={prevButton}
+          onClick={() => step(-1)}
           disabled={active === 0}
           aria-label="이전 장면"
           title="이전 장면"
@@ -69,7 +88,8 @@ export function AnimatedSceneControls({
         </button>
         <button
           type="button"
-          onClick={next}
+          ref={nextButton}
+          onClick={() => step(1)}
           disabled={active === labels.length - 1}
           aria-label="다음 장면"
           title="다음 장면"

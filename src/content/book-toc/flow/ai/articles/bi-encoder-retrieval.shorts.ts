@@ -14,7 +14,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 읽는 방식 둘",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "새 질문 하나", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색 질문", "role": "새 질문 하나", "x": 2, "y": 2, "tone": "base"},
           {"id": "cr", "label": "함께 읽기", "role": "pair 10,000번", "x": 158, "y": 2, "tone": "warn"},
           {"id": "idx", "label": "문서 벡터", "role": "미리 저장", "x": 158, "y": 76, "tone": "accent"},
         ],
@@ -24,8 +24,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**문서 벡터**를 미리 만들면 질문마다 다시 읽지 않는다",
-      narration: "요청 하나가 새 질문이고 문서가 10,000개라고 하자. 함께 읽기 방식은 질문마다 pair 10,000번을 계산하지만, 이중 인코더는 문서 벡터를 미리 저장한다.",
-      mentions: ["요청 하나", "함께 읽기", "pair 10,000번", "문서 벡터", "미리 저장"],
+      narration: "새 검색 질문과 문서 10,000개가 있다고 하자. 함께 읽기 방식은 질문마다 pair 10,000번을 계산하지만, 이중 인코더는 문서 벡터를 미리 저장한다.",
+      mentions: ["검색 질문", "함께 읽기", "pair 10,000번", "문서 벡터", "미리 저장"],
     },
     {
       label: "색인",
@@ -33,7 +33,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · offline과 online",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "새 질문 하나", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색 질문", "role": "새 질문 하나", "x": 2, "y": 2, "tone": "base"},
           {"id": "idx", "label": "문서 벡터", "role": "미리 저장", "x": 158, "y": 76, "tone": "base"},
           {"id": "q", "label": "질문 벡터", "role": "요청 때 1번", "x": 2, "y": 76, "tone": "accent"},
         ],
@@ -52,7 +52,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · 상한",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "새 질문 하나", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색 질문", "role": "새 질문 하나", "x": 2, "y": 2, "tone": "base"},
           {"id": "idx", "label": "문서 벡터", "role": "미리 저장", "x": 158, "y": 76, "tone": "base"},
           {"id": "q", "label": "질문 벡터", "role": "요청 때 1번", "x": 2, "y": 76, "tone": "base"},
           {"id": "c5", "label": "후보 5개", "role": "A D E F G", "x": 2, "y": 150, "tone": "accent"},
@@ -73,7 +73,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · 두 번 읽기",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "새 질문 하나", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "검색 질문", "role": "새 질문 하나", "x": 2, "y": 2, "tone": "base"},
           {"id": "idx", "label": "문서 벡터", "role": "미리 저장", "x": 158, "y": 76, "tone": "base"},
           {"id": "q", "label": "질문 벡터", "role": "요청 때 1번", "x": 2, "y": 76, "tone": "base"},
           {"id": "c5", "label": "후보 5개", "role": "A D E F G", "x": 2, "y": 150, "tone": "base"},
@@ -85,7 +85,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**재정렬**은 후보 안의 위쪽 순서만 고친다",
-      narration: "첫 검색은 제한된 후보 5개 안에 정답을 담고, 재정렬이 질문과 문서를 함께 읽어 위쪽 순서를 고친다. k를 키우면 recall과 지연이 함께 는다.",
+      narration: "이중 인코더로 후보 5개를 고른다. 재정렬 모델은 질문과 각 후보를 함께 읽고 순서를 바꾼다. 이미 빠진 B와 C는 되살릴 수 없다. 후보 수 k를 늘리면 놓친 정답을 더 담을 수 있지만 비교할 문서도 늘어난다.",
       mentions: ["후보 5개", "재정렬"],
     },
   ],

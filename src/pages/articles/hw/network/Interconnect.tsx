@@ -12,7 +12,7 @@ export default function Interconnect() {
   return (
     <section id="interconnect" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        PCIe·NVLink에서 NIC·fabric까지, 장치 밖의 경로
+        PCIe와 NVLink에서 NIC와 통신망까지 어떤 경로를 거칠까?
       </h2>
       <ShortExplainer spec={INTERCONNECT_HEAD_SHORT} />
       <div className="mb-7 rounded-2xl border border-primary/25 bg-primary/5 p-5">
@@ -24,7 +24,7 @@ export default function Interconnect() {
       <InterconnectPathViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <div id="one-buffer-trace" className="scroll-mt-24">
-          <h3>먼저 1 GiB를 원격 GPU까지 보내 보자</h3>
+          <h3>1 GiB를 원격 GPU까지 보낼 때 거치는 경로</h3>
           <p>
             출발 GPU에서 같은 host의 HCA까지는 PCIe 경로를 탄다. 거기서 HCA가 packet을 만들어 400 Gb/s network로 내보내면 상대 HCA가 받은 data를 remote GPU memory에 놓는데, GPUDirect RDMA 조건이 맞지 않으면 host memory를 거치는 별도 copy가 끼어들 수 있다.
           </p>
@@ -42,7 +42,7 @@ export default function Interconnect() {
           </p>
         </div>
         <div id="pcie-transaction-bandwidth-latency" className="scroll-mt-24">
-          <h3>PCIe 숫자는 한 방향 raw 상한부터 구한다</h3>
+          <h3>PCIe의 한 방향 전송 상한과 실제 데이터 속도를 구분한다</h3>
           <p>
             PCIe는 GPU, NIC와 CPU root complex를 잇는 범용 transaction fabric이다. GPU kernel이 끝났더라도 결과가 다른 device로 가려면 이 경로의 lane·switch·root를 통과해야 한다.
           </p>
@@ -51,7 +51,7 @@ export default function Interconnect() {
             사양표의 GT/s는 초당 byte가 아니어서, lane 수와 encoding 효율을 적용해 한 방향 raw byte/s로 바꿔야 비교할 수 있다. 실제로 payload가 얼마나 완료되는지는 그것과 따로 잰다.
           </p>
           <ExplainedFormula
-            question="PCIe link의 raw transfer rate에서 한 방향 byte/s 상한을 어떻게 계산하는가?"
+            question="PCIe 링크의 원시 전송률로 한 방향 초당 바이트 수의 상한을 어떻게 계산할까?"
             idea={
               <p>
                 Lane당 transfer rate에 lane 수를 곱하고 physical encoding
@@ -104,7 +104,7 @@ export default function Interconnect() {
           />
         </div>
         <div id="pcie-topology-peer-path" className="scroll-mt-24">
-          <h3>같은 x16인데 peer path가 다른 까닭은 topology</h3>
+          <h3>같은 x16이라도 스위치와 루트, NUMA 배치에 따라 경로가 달라진다</h3>
           <PcieTopologyPathViz />
           <p>
             두 GPU가 같은 PCIe switch 아래 있으면 peer transaction이 그 switch에서 바로 전달될 수 있다. 서로 다른 CPU root complex에 있다면 host bridge나 inter-socket 경계를 더 지나야 하며, platform에 따라서는 peer access가 제한되기도 한다.
@@ -118,8 +118,7 @@ export default function Interconnect() {
         </div>
         <div id="nvlink-device-fabric-boundary" className="scroll-mt-24">
           <h3>
-            NVLink는 PCIe를 없애는 이름이 아니라 지원 peer 사이의 별도
-            경로
+            NVLink는 지원하는 장치 사이에 PCIe와 별도의 경로를 제공한다
           </h3>
           <p>
             지원 GPU의 scale-up domain은 NVLink의 link 수와 세대, NVSwitch 유무가 정한다. NVIDIA가 공개하는 GPU당 aggregate bandwidth를 한 GPU pair의 편도 copy goodput이나 application 처리량으로 읽으면 안 된다.
@@ -131,7 +130,7 @@ export default function Interconnect() {
           </p>
         </div>
         <div id="interconnect-measurement-order" className="scroll-mt-24">
-          <h3>측정 순서: 연결표 → 허용 여부 → 실제 전송</h3>
+          <h3>연결표와 허용 여부를 확인한 뒤 실제 전송을 측정한다</h3>
           <ol>
             <li><strong>Inventory:</strong> BDF, negotiated speed·width, GPU–GPU·GPU–NIC topology와 NUMA affinity를 저장한다.</li>
             <li><strong>Capability:</strong> 이 pair가 PCIe P2P, NVLink P2P, GPUDirect RDMA를 지원하는가, 현재 정책이 허용하는가를 확인한다.</li>

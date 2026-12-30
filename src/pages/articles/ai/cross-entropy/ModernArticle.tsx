@@ -92,7 +92,7 @@ export default function CrossEntropyArticle(){const sidebar=useCodeSidebar();ret
 <h2 className="text-2xl font-bold">7 · 한 글자의 확률을 비용으로 바꾼다</h2>
 <ShortExplainer spec={LOGCOST_HEAD_SHORT} />
 <p>두 번째 표 Q=(1/4,1/4,1/2)에서 A와 B의 정보량은 2 bit, C는 1 bit다. 독립인 A·C의 정보량은 3 bit이고, 일반적인 순서 자료에서는 Q(앞부분)와 Q(다음 글자|앞부분)를 곱한 뒤 로그를 취한다.</p>
-<ExplainedFormula question="한 사건과 두 사건의 비용은 어떻게 연결되나요?" idea="확률에 음의 로그를 취하면 곱이 합으로 바뀐다. 독립이 아니면 두 번째 확률을 조건부 확률로 적는다." formula={String.raw`I_Q(x)=-\log_b Q(x)`}
+<ExplainedFormula question="한 사건과 두 사건의 비용은 어떻게 연결될까?" idea="확률에 음의 로그를 취하면 곱이 합으로 바뀐다. 독립이 아니면 두 번째 확률을 조건부 확률로 적는다." formula={String.raw`I_Q(x)=-\log_b Q(x)`}
 annotatedFormula={String.raw`\begin{gathered}I_Q(x)=-\log_b Q(x),\quad b>1\\I_Q(x_1,x_2)=-\log_b Q(x_1)-\log_b Q(x_2\mid x_1)\\I_Q(A,C)=-\log_2(1/8)=2+1=3\ \mathrm{bit}\end{gathered}`}
 operations={[{expression:String.raw`-\log_2(1/4)=2`,annotation:["1/4는 2의 −2제곱이고, 음의 부호를 붙이면 비용 2가 된다."]}]}
 terms={[{symbol:"b",name:"로그의 밑",description:"1보다 큰 고정 밑이다. 밑 2와 자연로그는 단위가 다르다."}]}
@@ -103,7 +103,7 @@ assumptions={["관측한 사건의 Q가 양수일 때 유한한 한 사건 비�
 <h2 className="text-2xl font-bold">8 · 실제 비중의 평균과 관측한 네 값의 평균을 구별한다</h2>
 <ShortExplainer spec={EXPECTATION_HEAD_SHORT} />
 <p>알고 있는 P로 비용을 평균내면 실제 규칙에서의 기댓값이고, 이번 네 기록으로 평균내면 관측 자료의 경험 위험이다. 주 사례에서는 관측 비중이 P와 같아 두 값이 일치하지만, 다른 네 기록을 얻으면 경험 위험은 달라질 수 있다.</p>
-<ExplainedFormula question="같은 비용을 모집단과 자료에서 어떻게 평균내나요?" idea="모집단은 각 사건의 확률로 가중하고, 자료에서는 실제로 관측한 비용을 횟수로 나눈다." formula={String.raw`R(\theta)=\mathbb E_P[\ell_\theta],\quad\widehat R_n(\theta)=\frac1n\sum_{i=1}^n\ell_\theta(x_i,y_i)`}
+<ExplainedFormula question="모집단과 관측 자료에서 같은 비용의 평균을 어떻게 구할까?" idea="모집단은 각 사건의 확률로 가중하고, 자료에서는 실제로 관측한 비용을 횟수로 나눈다." formula={String.raw`R(\theta)=\mathbb E_P[\ell_\theta],\quad\widehat R_n(\theta)=\frac1n\sum_{i=1}^n\ell_\theta(x_i,y_i)`}
 annotatedFormula={String.raw`\begin{gathered}R(\theta)=\mathbb E_P[\ell_\theta],\quad \widehat R_n(\theta)=\frac1n\sum_{i=1}^n\ell_\theta(x_i,y_i)\\R=\tfrac12\cdot2+\tfrac14\cdot2+\tfrac14\cdot1=1.75\ \mathrm{bit}\\\widehat R_4=\underbrace{(2+2+2+1)/4}_{\text{이번 네 관측}}=1.75\ \mathrm{bit}\end{gathered}`}
 operations={[{expression:String.raw`(0.2+0.5+0.8)/3=0.5`,annotation:["별도의 세 관측 비용이 이 값들이라면 그 자료의 평균은 0.5이다. 환경 전체의 평균과 같다는 뜻은 아니다."]}]}
 terms={[{symbol:"θ",name:"매개변수",description:"예측 확률과 각 관측의 비용을 정하는 모델의 값이다."}]}
@@ -111,10 +111,10 @@ assumptions={["자료 평균을 같은 모집단의 추정값으로 읽으려면
 <p>분류 입력마다 예측표가 달라지면 Qθ(y|x)를 사용한다. 같은 사진 x에 어떤 정답 y가 나오는지의 조건부 비용을 전체 자료 분포로 평균내는 것이고, 지금의 고정 세 글자 표는 그 구조를 손으로 계산하기 위한 작은 경우다.</p>
 </section>
 <section id="entropy" data-teach-level="4" className="space-y-6">
-<h2 className="text-2xl font-bold">9 · 원래 규칙에 맞춘 평균 길이는 1.5 bit다</h2>
+<h2 className="text-2xl font-bold">9 · 원래 규칙에 맞춘 평균 길이는 1.5비트다</h2>
 <ShortExplainer spec={ENTROPY_HEAD_SHORT} />
 <p>P에 맞춘 첫 번째 표의 길이는 1, 2, 2이고 실제 비중으로 평균하면 1.5 bit이며, 이것이 이 분포의 엔트로피다. 완벽하게 P를 알고 있어도 다음 글자가 반드시 A라고 정해지는 것은 아니므로 평균 비용이 0이 되지 않는다.</p>
-<ExplainedFormula question="분포 자체의 불확실성은 어떻게 계산하나요?" idea="평균을 내는 비중과 로그 안의 확률을 모두 실제 분포 P에서 가져온다." formula={String.raw`H(P)=-\sum_x P(x)\log_b P(x)`}
+<ExplainedFormula question="분포 자체의 불확실성은 어떻게 계산할까?" idea="평균을 내는 비중과 로그 안의 확률을 모두 실제 분포 P에서 가져온다." formula={String.raw`H(P)=-\sum_x P(x)\log_b P(x)`}
 annotatedFormula={String.raw`\begin{gathered}H(P)=\mathbb E_P[-\log_b P(X)]=-\sum_x P(x)\log_b P(x)\\H(P)=\tfrac12\cdot1+\tfrac14\cdot2+\tfrac14\cdot2=1.5\ \mathrm{bit}\\=1.5\ln2\approx1.039721\ \mathrm{nat}\end{gathered}`}
 operations={[{expression:String.raw`0\log 0:=0`,annotation:["발생 확률이 0인 사건의 항은 극한값 0으로 정한다."]}]}
 terms={[{symbol:"H(P)",name:"이산 엔트로피",description:"정해진 글자 집합과 확률에 대한 평균 정보량이다."}]}
@@ -122,10 +122,10 @@ assumptions={["유한한 글자 집합을 다룬다.","연속 확률밀도의 �
 <p>이 값은 글자의 사실성이나 인간에게 주는 중요도를 재지 않는다. 문장의 비용을 말하려면 어떤 단위로 글자를 나누고 앞 문맥에 따라 어떤 분포를 쓰는지부터 고정해야 한다.</p>
 </section>
 <section id="cross-entropy" data-teach-level="4" className="space-y-6">
-<h2 className="text-2xl font-bold">10 · 예측표 Q를 쓰면 평균 비용이 1.75 bit다</h2>
+<h2 className="text-2xl font-bold">10 · 예측표 Q를 쓰면 평균 비용이 1.75비트다</h2>
 <ShortExplainer spec={CROSSENTROPY_HEAD_SHORT} />
 <p>교차 엔트로피는 실제 비중 P를 그대로 두고 비용만 Q에서 가져온 평균이며, 두 번째 코드 표의 평균 1.75 bit가 그 값이다. 분류의 한 정답만 관측하면 해당 정답 확률의 음의 로그 하나가 남는다.</p>
-<ExplainedFormula question="같은 네 관측의 평균 비용과 우도는 어떻게 이어지나요?" idea="각 글자 확률의 곱에 음의 로그를 취하면 비용의 합이 된다. 평균을 원하면 고정 관측 수로 한 번 더 나눈다." formula={String.raw`H(P,Q)=-\sum_xP(x)\log_bQ(x)`}
+<ExplainedFormula question="같은 네 관측의 평균 비용과 우도는 어떻게 이어질까?" idea="각 글자 확률의 곱에 음의 로그를 취하면 비용의 합이 된다. 평균을 원하면 고정 관측 수로 한 번 더 나눈다." formula={String.raw`H(P,Q)=-\sum_xP(x)\log_bQ(x)`}
 annotatedFormula={String.raw`\begin{gathered}H(P,Q)=\mathbb E_P[-\log_bQ(X)]\\Q(A)Q(A)Q(B)Q(C)=\tfrac14\tfrac14\tfrac14\tfrac12=\tfrac1{128}\\-\log_2(1/128)=7,\qquad H(P,Q)=7/4=1.75\ \mathrm{bit}\\H(P,Q)=\tfrac74\ln2\approx1.213008\ \mathrm{nat}\end{gathered}`}
 operations={[{expression:String.raw`-\log \prod_i Q_\theta(y_i\mid x_i)=-\sum_i\log Q_\theta(y_i\mid x_i)`,annotation:["모델이 정한 조건부 표본 분해를 적용한 것이다. 자기회귀 자료라면 앞 문맥에 조건부인 확률들의 곱을 사용한다."]}]}
 terms={[{symbol:"NLL",name:"음의 로그 우도",description:"이 자료의 합계는 7ln2 nat이며 평균과 구별한다."}]}
@@ -133,10 +133,10 @@ assumptions={["고정 자료와 같은 모델군, 같은 우도 분해를 비교
 <p>다른 두 관측의 정답 확률 0.8과 0.5도 곱은 0.4, 합계 NLL은 −ln0.4≈0.916291 nat, 평균은 약 0.458145 nat이다. 정규화 벌점 등을 별도로 더했다면 손실의 단위만 바꾸면서 벌점 계수를 그대로 둘 때 전체 최적점은 달라질 수 있다.</p>
 </section>
 <section id="kl-divergence" data-teach-level="4" className="space-y-6">
-<h2 className="text-2xl font-bold">11 · 추가된 0.25 bit는 어느 방향의 차이인가</h2>
+<h2 className="text-2xl font-bold">11 · 추가된 0.25비트는 어느 방향의 차이일까?</h2>
 <AreaLedgerViz />
 <p>여기서 P에 Q를 사용한 추가 비용은 1.75−1.5=0.25 bit다. A는 실제보다 낮은 확률을 받아 양의 추가 비용을 만들고 C는 높은 확률을 받아 음의 추가 비용을 만들며, P로 평균한 합이 KL 발산이다.</p>
-<ExplainedFormula question="교차 엔트로피에서 원래 불확실성을 빼면 무엇이 남나요?" idea="두 로그의 차이를 확률 비율의 로그로 합친다. 평균을 내는 분포 P는 유지한다." formula={String.raw`D_{\mathrm{KL}}(P\Vert Q)=\sum_x P(x)\log_b\frac{P(x)}{Q(x)}=H(P,Q)-H(P)`}
+<ExplainedFormula question="교차 엔트로피에서 원래 불확실성을 빼면 무엇이 남을까?" idea="두 로그의 차이를 확률 비율의 로그로 합친다. 평균을 내는 분포 P는 유지한다." formula={String.raw`D_{\mathrm{KL}}(P\Vert Q)=\sum_x P(x)\log_b\frac{P(x)}{Q(x)}=H(P,Q)-H(P)`}
 annotatedFormula={String.raw`\begin{gathered}D_{\mathrm{KL}}(P\Vert Q)=\sum_xP(x)\log_b\frac{P(x)}{Q(x)}=H(P,Q)-H(P)\ge0\\D_{\mathrm{KL}}=\tfrac12\cdot1+\tfrac14\cdot0+\tfrac14\cdot(-1)=\tfrac14\ \mathrm{bit}\\=\tfrac14\ln2\approx0.173287\ \mathrm{nat}\end{gathered}`}
 operations={[{expression:String.raw`H(P,Q)=H(P)+D_{\mathrm{KL}}(P\Vert Q)`,annotation:["고정 P에 대해 Q를 바꾸면 H(P)는 그대로이다. 이때 CE 최소화와 이 방향의 KL 최소화가 같다."]}]}
 terms={[{symbol:String.raw`P\Vert Q`,name:"평가 방향",description:"P에서 나온 사건을 Q로 평가한다. 두 역할을 교환하면 일반적으로 값이 달라진다."}]}
@@ -150,7 +150,7 @@ assumptions={["여기서는 유한 집합이며 P가 양수인 곳에 Q도 양�
 <h2 className="text-2xl font-bold">12 · 같은 비용을 줄일 로짓의 방향을 구한다</h2>
 <SoftmaxPipelineViz />
 <p>확률을 만들기 전의 로짓을 z=(0,0,ln2)로 놓으면 지수는 1,1,2이고 합 4로 나눈 확률은 Q=(1/4,1/4,1/2)이며, 이 정규화가 softmax다. 자연로그 CE에서 정답 A 하나의 기울기는 Q−(1,0,0)=(−3/4,1/4,1/2)이다.</p>
-<ExplainedFormula question="서로 연결된 세 확률을 미분하면 왜 Q−y가 남나요?" idea="softmax의 각 확률은 모든 로짓에 의존한다. 그 미분에 CE의 −yᵢ/Qᵢ를 곱해 합하고 정답 비중의 합 1을 사용한다." formula={String.raw`\frac{\partial L}{\partial z_j}=Q_j-y_j`}
+<ExplainedFormula question="서로 연결된 세 확률을 미분하면 왜 Q−y가 남을까?" idea="softmax의 각 확률은 모든 로짓에 의존한다. 그 미분에 CE의 −yᵢ/Qᵢ를 곱해 합하고 정답 비중의 합 1을 사용한다." formula={String.raw`\frac{\partial L}{\partial z_j}=Q_j-y_j`}
 annotatedFormula={String.raw`\begin{gathered}Q_i=\frac{e^{z_i}}{\sum_k e^{z_k}},\quad L=-\sum_i y_i\ln Q_i\\\frac{\partial Q_i}{\partial z_j}=Q_i(\delta_{ij}-Q_j)\\\frac{\partial L}{\partial z_j}=-\sum_i y_i(\delta_{ij}-Q_j)=Q_j-y_j\\\text{정답 A}:\quad \nabla_zL=(-3/4,1/4,1/2)\end{gathered}`}
 operations={[{expression:String.raw`\tfrac14\sum_{t=1}^4(Q-y^{(t)})=Q-P=(-1/4,0,1/4)`,annotation:["네 관측에 같은 로짓을 공유한다는 가정이다. 각 행의 로짓이 별도 변수라면 행별 기울기에 1/4가 붙는다."]}]}
 terms={[{symbol:"δᵢⱼ",name:"같은 좌표 표시",description:"i=j이면 1, 다르면 0이다."},{symbol:"y",name:"정답 비중",description:"한 정답만 1인 one-hot 또는 합이 1인 확률 배열이다."}]}
@@ -185,7 +185,7 @@ assumptions={["자연로그, 클래스 가중치 없음, 정답 비중의 합 1�
 <h2 className="text-2xl font-bold">15 · 큰 수를 먼저 빼야 작은 차이가 남는다</h2>
 <ShortExplainer spec={STABLE_HEAD_SHORT} />
 <p>같은 commit의 CPU LogSoftmaxKernelImpl.h는 각 행의 최댓값을 찾고, 이를 뺀 값의 지수를 합한 뒤 로그를 취한다. 83–95행의 주석과 실제 식은 x−max−log(sum) 순서를 유지하라고 말하는데, 큰 max에 작은 log(sum)을 먼저 더하면 작은 차이가 사라질 수 있기 때문이다.</p>
-<ExplainedFormula question="정답 확률을 먼저 만들지 않고 비용을 어떻게 계산하나요?" idea="최댓값을 먼저 빼 지수의 입력을 0 이하로 만들고, 작은 값들의 로그 합에서 정답의 이동된 로짓을 뺀다." formula={String.raw`L=\log\sum_j e^{z_j-m}-(z_y-m),\quad m=\max_j z_j`}
+<ExplainedFormula question="정답 확률을 먼저 구하지 않고 비용을 어떻게 계산할까?" idea="최댓값을 먼저 빼 지수의 입력을 0 이하로 만들고, 작은 값들의 로그 합에서 정답의 이동된 로짓을 뺀다." formula={String.raw`L=\log\sum_j e^{z_j-m}-(z_y-m),\quad m=\max_j z_j`}
 annotatedFormula={String.raw`\begin{gathered}m=\max_j z_j,\quad S=\sum_j e^{z_j-m}\\\log Q_j=(z_j-m)-\log S,\qquad L=\log S-(z_y-m)\\z=(0,0,\ln2):\quad S=\tfrac12+\tfrac12+1=2\\L_A=\ln2-(-\ln2)=\ln4\end{gathered}`}
 operations={[{expression:String.raw`z=(1000,999),\ y=0:\quad L=\ln(1+e^{-1})\approx0.313262`,annotation:["첫 클래스를 정답으로 두는 별도 예이다. 최댓값을 빼면 0과 −1이 되어 직접 exp(1000)을 계산하지 않는다."]}]}
 terms={[{symbol:"S",name:"이동한 지수의 합",description:"세 글자 사례에서는 2이며 단위가 없다."}]}
@@ -213,7 +213,7 @@ assumptions={["유한한 로짓과 명시한 계산 형식을 가정한다.","Na
 <h2 className="text-2xl font-bold">17 · 관측값의 모양을 정한 뒤 손실을 고른다</h2>
 <ShortExplainer spec={CEVSMSE_HEAD_SHORT} />
 <p>세 글자 중 하나를 관측하는 이 문제는 categorical 분포이고, 각 정답의 확률을 읽으면 CE가 나온다. 연속 측정값을 예측 평균 주변의 Gaussian 분포로 모델링한다면 같은 음의 로그 원칙에서 제곱 오차가 나온다.</p>
-<ExplainedFormula question="CE와 MSE는 어떤 관측 가정에서 나오나요?" idea="관측 분포의 확률 또는 밀도를 먼저 쓰고 음의 로그를 취한다. Gaussian에서는 제곱 잔차와 분산 항이 남는다." formula={String.raw`-\ln p(y\mid\mu,\sigma^2)=\frac{(y-\mu)^2}{2\sigma^2}+\frac12\ln(2\pi\sigma^2)`}
+<ExplainedFormula question="CE와 MSE는 어떤 관측 가정에서 나올까?" idea="관측 분포의 확률 또는 밀도를 먼저 쓰고 음의 로그를 취한다. Gaussian에서는 제곱 잔차와 분산 항이 남는다." formula={String.raw`-\ln p(y\mid\mu,\sigma^2)=\frac{(y-\mu)^2}{2\sigma^2}+\frac12\ln(2\pi\sigma^2)`}
 annotatedFormula={String.raw`\begin{gathered}L_{\rm Gaussian}=\frac{(y-\mu)^2}{2\sigma^2}+\frac12\ln(2\pi\sigma^2)\\\sigma^2\text{ 고정}:\quad L=\frac{\mathrm{squared\ error}}{2\sigma^2}+\text{상수}\\L_{\rm categorical}=-\ln Q_y,\qquad L_A=\ln4\end{gathered}`}
 operations={[{expression:String.raw`\sigma^2\text{ 학습}\ \Rightarrow\ \tfrac12\ln\sigma^2\text{ 항 유지}`,annotation:["분산이 매개변수라면 이 항은 더 이상 상수가 아니다."]}]}
 terms={[{symbol:"μ",name:"예측 평균",description:"연속 관측값의 중심이다."},{symbol:"σ²",name:"관측 분산",description:"양수이며 고정인지 학습하는지 명시해야 한다."}]}

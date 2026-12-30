@@ -38,7 +38,7 @@ export default function ReleaseSnapshotViz() {
   return (
     <SceneShell
       eyebrow="움직이는 값과 고정 행"
-      title="같은 문서 안에서 갈라지는 저장소 값과 release 행"
+      title="같은 문서에서 저장소 버전과 릴리스 버전이 다르다"
       description="가로는 날짜 순서이고 간격은 실제 기간에 비례하지 않는다. 위 줄은 지금 설치하면 받는 current repository, 아래 줄은 release가 함께 검증한 고정 행이다."
       ariaLabel="DGX OS 7.6.0 release snapshot과 current repository의 GPU driver 값 비교"
       scenes={SCENES}

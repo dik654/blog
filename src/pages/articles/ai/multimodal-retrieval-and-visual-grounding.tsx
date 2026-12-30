@@ -47,7 +47,7 @@ export default function MultimodalRetrievalAndVisualGroundingArticle() {
 
       <section id="similarity" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Cosine similarity로 후보 세 장의 순서 정하기
+          코사인 유사도로 후보 세 장의 순서를 정한다
         </h2>
         <CosinePlaneViz />
         <ExplainedFormula

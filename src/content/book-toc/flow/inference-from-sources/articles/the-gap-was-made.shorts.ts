@@ -15,7 +15,7 @@ const down = (dashed = false) => [
 ];
 
 const overview: ShortDiagram = {
-  nodes: [record("65조"), at(0, 1, ["hole", "빈 번호", "66~99", "warn"]), at(0, 2, ["next", "100조", "바로 다음 줄", "store"])],
+  nodes: [record("65조"), at(0, 1, ["hole", "빈 번호", "66~99", "warn"]), at(0, 2, ["next", "100조", "판본의 다음 번호", "store"])],
   edges: down(true),
   pulses: [{ from: "record", to: "hole", kind: "request" }],
   highlight: ["hole"],
@@ -26,7 +26,7 @@ const vanished: ShortDiagram = {
   nodes: [
     record("65조"),
     at(0, 1, ["hole", "다섯 단", "긁고 다듬음", "warn"]),
-    at(0, 2, ["next", "100조", "바로 다음 줄", "store"]),
+    at(0, 2, ["next", "100조", "판본의 다음 번호", "store"]),
     at(1, 1, ["unwritten", "새 글", "새기지 않음", "muted"]),
   ],
   edges: [...down(true), { from: "hole", to: "unwritten", dir: "none" }],
@@ -94,16 +94,16 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "건너뜀",
       title: "65조에서 100조로 건너뛴 까닭",
-      subtitle: "1절 · 빈 번호",
+      subtitle: "빈 번호",
       diagram: overview,
-      takeaway: "**65조** 다음 줄이 **100조**다",
-      narration: "돌의 기록 한 줄을 따라가면 65조 다음에 곧바로 100조가 나온다. 66~99라는 빈 번호는 어디에서 생겼을까?",
+      takeaway: "이 판본에서는 **65조** 다음이 **100조**다",
+      narration: "이 판본에 실린 기록 한 줄을 따라가 보자. 편집자는 65조 다음에 곧바로 100조를 붙였다. 66~99라는 빈 번호는 어디에서 생겼을까?",
       mentions: ["기록 한 줄", "65조", "100조", "빈 번호", "66~99"],
     },
     {
       label: "지움",
       title: "깨진 것이 아니라 긁어낸 자리다",
-      subtitle: "2절 · 사라진 방식",
+      subtitle: "1절 · 사라진 방식",
       diagram: vanished,
       takeaway: "**다섯 단**을 긁고 다듬었지만 새 글은 없다",
       narration: "앞면의 다섯 단은 긁어낸 뒤 매끄럽게 다듬어졌다. 그 자리에 새 글은 새기지 않았으므로 지웠다는 흔적만 남았다.",
@@ -112,7 +112,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "번호",
       title: "100이라는 번호에는 추정이 들어 있다",
-      subtitle: "3절 · 조항 번호",
+      subtitle: "2절 · 조항 번호",
       diagram: numbering,
       takeaway: "**100조**는 셰일의 추정을 따라 붙인 번호다",
       narration: "편집자는 사라진 부분을 35개 조항으로 본 셰일의 추정을 따라 100조부터 다시 시작했다. 빠진 번호 34개는 직접 센 조항 수가 아니다.",
@@ -121,7 +121,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "주제",
       title: "주제는 알아도 내용은 모른다",
-      subtitle: "4절 · 말할 수 있는 선",
+      subtitle: "3절 · 말할 수 있는 선",
       diagram: lost,
       takeaway: "**주제 셋**은 적을 수 있고 **조항 내용**은 모른다",
       narration: "편집자 주에는 사라진 부분의 주제 셋이 적혀 있다. 그러나 그 조항 내용이 누구에게 유리했는지는 이 자리에서 알 수 없다.",
@@ -130,7 +130,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "사본",
       title: "돌아온 세 조항은 따로 실렸다",
-      subtitle: "5절 · 전해진 경로",
+      subtitle: "4절 · 전해진 경로",
       diagram: copies,
       takeaway: "**사본**에서 온 **세 조항**은 경로가 다르다",
       narration: "기원전 7세기에 만든 사본에서 알려진 세 조항은 본문 끝에 따로 실렸다. 원본 자리가 지워져서 돌의 글자와 대어 볼 수는 없다.",
@@ -139,7 +139,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "이름",
       title: "다음은 우리가 붙인 이름이다",
-      subtitle: "6절 · 읽는 쪽의 몫",
+      subtitle: "읽는 쪽의 몫",
       diagram: handoff,
       takeaway: "**법전**은 우리가 부르는 이름이다",
       narration: "이 돌의 글을 우리는 법전이라고 부른다. 글이 스스로를 무엇이라고 부르는지는 따로 적혀 있는데, 그 차이가 다음 글의 질문이다.",

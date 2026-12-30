@@ -65,7 +65,7 @@ export const POWER_WHY_SHORT: ShortExplainerSpec = {
   tag: "전력·냉각",
   question: "앞이 통과면 끝일까?",
   scenes: [
-    { label: "상류", title: "upstream이 같으면 독립 경로가 아니다", subtitle: "cable 수만으로는 모른다", diagram: chain([cable, up]), takeaway: "**A/B cable**이 **같은 상류**에 묶일 수 있다", narration: "A/B cable이 있어도 같은 상류에 묶이면 독립된 경로가 아니다.", mentions: ["A/B cable", "같은 상류"] },
+    { label: "상류", title: "상위 전원이 같으면 독립 경로가 아니다", subtitle: "cable 수만으로는 모른다", diagram: chain([cable, up]), takeaway: "**A/B cable**이 **같은 상류**에 묶일 수 있다", narration: "A/B cable이 있어도 같은 상류에 묶이면 독립된 경로가 아니다.", mentions: ["A/B cable", "같은 상류"] },
     { label: "상한", title: "한쪽을 잃은 값으로 상한을 다시 계산한다", subtitle: "남는 최소 허용치", diagram: chain([cable, up, cap]), takeaway: "**랙 상한**은 남는 허용치로 정한다", narration: "한쪽을 잃은 뒤 남는 최소 허용치로 랙 상한을 다시 계산해야 한다.", mentions: ["랙 상한", "최소 허용치"] },
     { label: "냉각", title: "냉각도 하나가 빠진 상태를 본다", subtitle: "전력 부하와 같은 시간창", diagram: chain([cable, up, cap, cool]), takeaway: "**냉각 상실** 뒤 잔열의 길을 확인한다", narration: "fan·pump·door·CDU 가운데 하나가 빠지는 냉각 상실 뒤에 잔열이 어느 경로로 가는지를 전력 부하와 같은 시간창에서 본다.", mentions: ["냉각 상실", "fan", "CDU"] },
   ],
@@ -100,7 +100,7 @@ export const POWER_MECHANISM_SHORT: ShortExplainerSpec = {
   question: "안에서는 무엇을 볼까?",
   scenes: [
     { label: "입력", title: "먼저 서버에 실제로 들어간 전력을 잰다", subtitle: "입력 전력 절", diagram: chain([watt, room]), takeaway: "**입력 전력**이 곧 방의 열 예산이다", narration: "작업을 돌리며 잰 입력 전력으로 방의 열을 잡는다.", mentions: ["입력 전력", "방의 열"] },
-    { label: "여유", title: "feed 하나를 잃은 뒤의 여유를 센다", subtitle: "랙 전원 이중화 절", diagram: chain([watt, room, feed]), takeaway: "**남는 전력**은 feed 상실 상태에서 센다", narration: "feed 상실 뒤의 남는 전력을 계산한다.", mentions: ["남는 전력", "feed 상실"] },
+    { label: "여유", title: "전원 한쪽이 끊긴 뒤 남은 용량을 계산한다", subtitle: "랙 전원 이중화 절", diagram: chain([watt, room, feed]), takeaway: "**남는 전력**은 feed 상실 상태에서 센다", narration: "feed 상실 뒤의 남는 전력을 계산한다.", mentions: ["남는 전력", "feed 상실"] },
     { label: "열", title: "칩의 열이 시설까지 가는 길을 본다", subtitle: "냉각 경로 절", diagram: chain([watt, room, feed, path]), takeaway: "**냉각 경로**에서 막힌 구간을 찾는다", narration: "냉각 경로를 칩에서 시설로 따라가며 막힌 구간을 찾는다.", mentions: ["냉각 경로"] },
     { label: "판정", title: "고장을 넣은 시험으로 채택한다", subtitle: "release gate 절", diagram: chain([watt, room, feed, path, gate]), takeaway: "**채택 시험**은 고장을 넣고 본다", narration: "마지막 채택 시험에서는 고장을 넣고 전력·온도·작업 결과를 같은 시각에 적는다.", mentions: ["채택 시험"] },
   ],

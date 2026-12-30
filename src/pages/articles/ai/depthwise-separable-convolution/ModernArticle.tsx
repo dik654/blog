@@ -16,15 +16,15 @@ export default function DepthwiseArticle() {
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Depthwise separable convolution: 공간을 찾는 일과 channel을 섞는 일을 나누기
+          깊이별 분리 합성곱은 공간에서 특징을 찾는 일과 채널을 섞는 일을 나눈다
         </h2>
         <DepthwiseViz />
         <VisionFoundationLocator
           current="depthwise"
           question="공간 무늬를 찾는 계산과 채널을 섞는 계산을 나누면 얼마나 줄어들까?"
-          fixture="k=3, Cin=32, Cout=64인 한 출력 위치에서 dense 18,432 MAC와 분리 연산 2,336 MAC를 같은 조건으로 비교한다."
+          fixture="k=3, Cin=32, Cout=64로 둔다. 출력 한 위치에서 일반 합성곱 18,432 MAC와 분리 합성곱 2,336 MAC를 비교한다."
           parentHref="/cs/ai/cnn#local-operator"
-          parentLabel="CNN의 지역 cross-correlation"
+          parentLabel="CNN의 국소 교차상관"
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
@@ -60,7 +60,7 @@ export default function DepthwiseArticle() {
       </section>
       <section id="cost" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Dense의 k²CinCout을 k²Cin과 CinCout 두 항으로 나누기
+          일반 합성곱의 k²CinCout에 해당하는 계산을 k²Cin과 CinCout 두 단계로 바꾼다
         </h2>
         <ChannelReadMapViz />
         <ExplainedFormula
@@ -121,7 +121,7 @@ export default function DepthwiseArticle() {
       </section>
       <section id="runtime" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          MAC 0.127이 latency 0.127을 보장하지는 않는다
+          연산량 비율이 0.127이면 지연 시간도 0.127배가 될까?
         </h2>
         <ShortExplainer spec={DWS_RUN_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -132,7 +132,7 @@ export default function DepthwiseArticle() {
       </section>
       <section id="paper-mobilenet" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          MobileNet evidence를 읽는 범위: 정확도–resource trade-off
+          MobileNet 실험에서 정확도와 자원 사용량을 함께 읽는 방법
         </h2>
         <ShortExplainer spec={DWS_PAPER_SHORT} />
         <div className="not-prose">

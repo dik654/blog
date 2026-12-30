@@ -103,7 +103,7 @@ export default function FourTupleViz() {
     <SceneShell
       eyebrow="연결의 이름표"
       title="연결은 네 값으로 찾고, 클라이언트가 고르는 값은 출발 포트뿐이다"
-      description="칸 한 줄이 연결 하나다. handshake는 연결을 여는 인사 절차다. 주소는 3절의 사례이고 포트 번호와 10.0.0.12는 예시다(가정)."
+      description="가로 한 줄은 연결 하나다. 핸드셰이크는 연결을 여는 절차다. 주소는 3절 사례를 쓰고 포트 번호와 10.0.0.12는 예시로 가정했다."
       ariaLabel="4-tuple의 네 값과 클라이언트, 서버의 포트 사용 차이"
       scenes={SCENES}
       render={(active) => <StableSceneStack active={active === 4 ? 1 : 0} scenes={[<TupleTable key="table" active={active} />, <ServerSide key="server" />]} />}

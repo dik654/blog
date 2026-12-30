@@ -26,7 +26,7 @@ export default function LiteLLMGateway({
   return (
     <section id="litellm-gateway" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Gateway는 API 번역기보다 요청 정책의 경계에 가깝다
+        게이트웨이에서 요청을 어떻게 처리할지 정한다
       </h2>
 
       <ShortExplainer spec={GATEWAY_FLOW_SHORT} />
@@ -54,7 +54,7 @@ export default function LiteLLMGateway({
       <figure data-viz="gateway-routing-contract-ledger" className="not-prose my-10 overflow-hidden rounded-xl border border-border/70 bg-card">
         <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
           <p className="text-xs font-bold text-primary">ELIGIBILITY BEFORE RANKING</p>
-          <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">후보 model끼리 견주기 전에 네 가지 계약 축부터 통과시킨다</h3>
+          <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">후보 모델을 비교하기 전에 네 가지 필수 조건부터 확인한다</h3>
         </figcaption>
         <div className="grid gap-3 p-5 sm:grid-cols-2 sm:p-7">
           {contractRows.map(([name, value], index) => (
@@ -70,7 +70,7 @@ export default function LiteLLMGateway({
       </figure>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Retry 횟수보다 먼저, 전체 deadline의 주인을 한곳에 둔다</h3>
+        <h3>재시도 횟수를 정하기 전에 전체 요청의 마감 시간을 한곳에서 관리한다</h3>
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -179,7 +179,7 @@ T_{\mathrm{backoff}}+\widehat T_{\mathrm{attempt}}&<D_{\mathrm{remain}}
       <RetryBoundaryViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Streaming과 tool side effect가 바꾸는 retry 경계</h3>
+        <h3>응답을 전송하거나 도구로 외부 상태를 바꾼 뒤에도 재시도할 수 있을까?</h3>
         <p className="leading-8">
           연결이 아예 맺어지지 않았다고 확인되면 다시 보내기 쉽다. stream 일부가 이미 client에 갔거나 tool이 결제를 실행했을지도 모른다면, 같은 prompt를 다시 보내는 순간 출력이나 작업이 중복된다. 이때는 idempotency key와 tool execution ledger로 완료 여부부터 확인하고, 확인할 수 없으면 자동 retry 대신 결과가 불확실하다고 분명히 돌려줘야 한다.
         </p>

@@ -14,7 +14,7 @@ export default function Mechanism() {
   return (
     <>
       <section id="why-two" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 깨우는 알림과 감시자를 지키는 신호는 따로</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 담당자를 깨울 알림과 감시 장치를 점검할 신호를 구분한다</h2>
         <ShortExplainer spec={WHY_TWO_SHORT} />
         <div className={`${PROSE} mt-6 mb-6`}>
           <p className="text-lg leading-8">
@@ -37,7 +37,7 @@ export default function Mechanism() {
             <Link to="/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#symptom-cause">증상과 원인</Link>).
           </p>
 
-          <h3 className="mt-8 text-xl font-semibold">등급은 분류가 아니라 몇 명을 부를지의 문제</h3>
+          <h3 className="mt-8 text-xl font-semibold">장애 등급에 따라 호출할 인원을 정한다</h3>
           <p className="leading-7">
             깨운 다음에는 등급을 정하는데, 등급은 정확한 분류가 아니라 누구를 부르고 누구에게 알리고 회고를 쓸지 정하는 스위치다. 그래서 한 호출 서비스의 대응 지침은 항상 최악을 가정하라고 하며, 등급을 따지는 10분 사이에 장애가 SEV-1로 커진다고 경고한다.
           </p>
@@ -137,7 +137,7 @@ export default function Mechanism() {
       </section>
 
       <section id="trace" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 밤 11시 10분, 저장소가 죽은 뒤의 40분</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 밤 11시 10분에 저장소가 멈춘 뒤 40분 동안 벌어진 일</h2>
         <NightTimelineViz />
         <div className={`${PROSE} mt-6`}>
           <p className="text-lg leading-8">
@@ -165,7 +165,7 @@ export default function Mechanism() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 그날 밤의 시간"
+          title="그날 밤 장애 대응에 걸린 시간"
           question="바깥 감시자가 있을 때와 없을 때 탐지까지 얼마나 차이가 나고, 이 장애는 몇 분짜리 경보로 남을까?"
           scope="저장소가 처음 죽은 23:10부터 경보가 해제된 23:50까지와, 바깥 감시자가 없었다면 사람이 알아챘을 다음 날 출근 시각만 센다."
           steps={[

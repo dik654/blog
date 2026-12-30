@@ -41,7 +41,7 @@ export default function RuntimeGuard() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>1단계: 관찰할 수 있는 사실만 돌려주는 deterministic checker</h3>
+        <h3>1단계에서 규칙으로 확인할 수 있는 사실만 기록한다</h3>
         <p>
           Unicode range, script run 길이, 허용된 출력 field 밖의 문자 위치처럼
           같은 입력에 늘 같은 결과를 내는 규칙은 빠르고 설명하기 쉽다.
@@ -76,7 +76,7 @@ function findHanSpans(fields): ScriptFinding[] { /* ... */ }`}
           <code>rationale</code>에 있으면 judge 대상으로 보낸다.
         </p>
 
-        <h3>2단계: false positive와 false negative 함께 보정하기</h3>
+        <h3>2단계에서 오탐과 누락을 함께 줄이도록 기준을 조정한다</h3>
         <p>
           임계값은 감으로 정하지 않고, 사람이 label한 calibration set에서 confusion matrix를 계산해 정한다. 번역·인용·고유명사처럼 허용 외국어가 많은 slice와
           예기치 않은 문자·구간 전환 slice를 함께 넣어야, 탐지율을 올리다 정상 응답을 지나치게 막는 문제가 보인다.
@@ -98,7 +98,7 @@ function findHanSpans(fields): ScriptFinding[] { /* ... */ }`}
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>3단계: 애매한 응답만 judge의 구조화 판정으로</h3>
+        <h3>3단계에서 모호한 응답만 모델에 맡겨 정해진 형식으로 판정받는다</h3>
         <p>
           Judge에는 원래 요청, 출력 field, checker findings, 허용 예외를 함께 준다. 자유로운 평문 대신 versioned schema로 판정하게 하면
           runtime이 문자열을 다시 추측하지 않고 분기할 수 있다. 적어도 verdict, 위반 유형, span, confidence, 권장 action은 나누고, schema를 채우지 못한
@@ -126,7 +126,7 @@ function findHanSpans(fields): ScriptFinding[] { /* ... */ }`}
           human review를 위험도에 맞춰 섞는다.
         </p>
 
-        <h3>4단계: 상한 뒤 degrade나 review로 끝나는 retry</h3>
+        <h3>4단계에서 재시도 한도에 이르면 기능을 줄이거나 검토를 요청한다</h3>
         <p>
           같은 prompt와 같은 sampling으로 끝없이 다시 생성하면 같은 실패와 비용만
           되풀이된다. 재시도할 때는 위반 field와 허용 예외를 짧게 알려 주고 횟수를

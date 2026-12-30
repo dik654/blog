@@ -27,14 +27,20 @@ const ROLES = ["확률을 매기기", "앞에서 뒤로 곱하기", "숨은 원�
 function scene(index: number, bundleRole: string, activeRole?: string) {
   const nodes = SLOTS.map((slot, i): ShortNode => {
     if (i === 0) return { ...slot, role: bundleRole, tone: "base" };
+    if (index === 4 && slot.id === "latent") return { ...slot, role: "표본 z는 32×16", tone: "base" };
     return { ...slot, role: i === index && activeRole ? activeRole : ROLES[i - 1], tone: i === index ? "accent" : "muted" };
   });
-  const edges = SLOTS.slice(1, index + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 앞 칸의 조건부 확률을 곱하는 방법과 숨은 원인별 몫을 더하는 방법을 대조한다.
+  const edges = SLOTS.slice(1, index + 1).map((slot, i) =>
+    slot.id === "latent"
+      ? { from: "autoregressive", to: "latent", dir: "none" as const, label: "다른 방법" }
+      : { from: SLOTS[i].id, to: slot.id },
+  );
   const last = edges[edges.length - 1];
   return {
     nodes,
     edges,
-    pulses: last ? [{ ...last, kind: "request" as const }] : [],
+    pulses: last ? [{ from: last.from, to: last.to, kind: "request" as const }] : [],
     zoom: ZOOM,
     highlight: [SLOTS[index].id],
   };
@@ -65,7 +71,7 @@ export const GENERATIVE_BASICS_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "자기회귀",
-      title: "첫 값 .6에 이어 둘째 값 .5가 나올 확률을 곱하면 두 칸짜리 열은 .3이다",
+      title: "열 (1, 0)이 나올 확률은 .6에 .5를 곱한 .3이다",
       subtitle: "23.2절 · 조건부 확률을 이어 붙이기",
       diagram: scene(2, "열 (1, 0)", "p = .6 × .5 = .3"),
       takeaway: "**자기회귀 모델**은 조건부 확률을 곱해 열 전체의 확률을 만든다",
@@ -85,9 +91,9 @@ export const GENERATIVE_BASICS_FLOW_SHORT: ShortExplainerSpec = {
       label: "VAE",
       title: "배치 32와 차원 16의 텐서로 숨은 원인을 학습하고 KL이 0에 붙지 않는지 본다",
       subtitle: "23.4절 · 인코더·디코더로 ELBO를 학습하기",
-      diagram: scene(4, "배치 32×16", "KL 0.40, 0.30"),
+      diagram: scene(4, "관측값 32개", "KL 0.40, 0.30"),
       takeaway: "**VAE**는 신경망 인코더로 사후 분포를 근사하고 ELBO를 학습한다",
-      narration: "VAE에서 인코더는 사후 분포를 근사하고 디코더는 숨은 원인에서 관측값을 만든다. 배치 32와 잠재 차원 16이면 평균, 분산, 표본, 입력 쪽 텐서가 모두 32×16이다. 표본을 뽑는 무작위성은 입력 잡음으로 옮겨 기울기가 지나가게 한다. 학습이 끝나도 두 차원의 KL이 (0.40, 0.30)인 체크포인트와 (0.001, 0.002)인 체크포인트는 다르다. 뒤쪽은 잠재 변수를 거의 쓰지 않는 posterior collapse다.",
+      narration: "VAE에서 인코더는 사후 분포를 근사하고 디코더는 숨은 원인에서 관측값을 만든다. 관측값 32개를 한 번에 넣고 잠재 차원을 16으로 정한다. 32×16은 평균과 로그 분산, 잡음, 잠재 표본의 크기다. 표본을 뽑는 무작위성은 입력 잡음으로 옮겨 기울기가 지나가게 한다. 다른 예에서 두 차원의 KL이 (0.40, 0.30)인 모델과 (0.001, 0.002)인 모델을 비교한다. 둘째 모델에서 잠재 표본을 사전 분포에서 뽑은 값으로 바꿔도 검증 자료의 복원 결과가 거의 같다면 잠재 변수를 쓰지 않는 현상인 posterior collapse를 의심할 수 있다.",
       mentions: ["VAE", "KL"],
     },
   ].map(withBranches("generative-basics")),

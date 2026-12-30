@@ -21,7 +21,7 @@ export default function NormalizingFlowsArticle() {
       <section id="overview" className="scroll-mt-20">
         <span id="bijection" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">
-          Normalizing flow: 쉬운 분포를 되돌릴 수 있게 휘어 data 분포를 만든다
+          정규화 흐름은 단순한 분포에 가역 변환을 적용해 데이터 분포를 만든다
         </h2>
         <FlowChangeViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -72,7 +72,7 @@ export default function NormalizingFlowsArticle() {
 
       <section id="change-of-variables" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Jacobian을 곱하는 이유는 probability mass를 지키기 위해서다
+          확률 질량을 보존하려면 왜 역변환의 야코비 행렬식에 절댓값을 취해 곱할까?
         </h2>
         <DensityStretchViz />
         <ExplainedFormula
@@ -151,7 +151,7 @@ export default function NormalizingFlowsArticle() {
 
       <section id="failure-boundary" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Exact likelihood의 대가, 가역성 제약
+          우도를 정확히 계산하려면 변환을 되돌릴 수 있어야 한다
         </h2>
         <FoldingBranchViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

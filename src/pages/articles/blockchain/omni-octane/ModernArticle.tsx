@@ -108,7 +108,17 @@ export default function ModernOctaneArticle() {
             question="예시 build는 PrepareProposal의 10초 한도 안에 끝날까?"
             idea={<>한 번의 시도에서 FCU, 설정한 대기, payload 수신, 거래 인코딩에 걸린 시간을 더한다. 아래 네 수치는 설명용 가정이며 실제 배포에서 잰 값이 아니다.</>}
             formula={String.raw`T_{prepare}=0.15+0.40+0.20+0.05=0.80\ \mathrm{s}<10\ \mathrm{s}`}
-            annotatedFormula={String.raw`\underbrace{T_{prepare}}_{\text{제안 준비}}=\underbrace{0.15}_{\text{FCU}}+\underbrace{0.40}_{\text{build delay}}+\underbrace{0.20}_{\text{getPayload}}+\underbrace{0.05}_{\text{encode}}=\underbrace{0.80\ \mathrm{s}}_{\text{가정한 한 번의 시도}}<\underbrace{10\ \mathrm{s}}_{\text{고정 코드의 context 한도}}`}
+            annotatedFormula={String.raw`\begin{gathered}
+              \underbrace{T_{prepare}}_{\text{제안 준비}}=\underbrace{0.15}_{\text{FCU}}+\underbrace{0.40}_{\text{build delay}}+\underbrace{0.20}_{\text{getPayload}}+\underbrace{0.05}_{\text{encode}}\\[10pt]
+              =\underbrace{0.80\ \mathrm{s}}_{\text{가정한 한 번의 시도}}<\underbrace{10\ \mathrm{s}}_{\text{고정 코드의 context 한도}}
+            \end{gathered}`}
+            mobileFormula={String.raw`\begin{gathered}
+              \underbrace{T_{prepare}}_{\text{제안 준비}}=\underbrace{0.15}_{\text{FCU}}\\[8pt]
+              {}+\underbrace{0.40}_{\text{build delay}}+\underbrace{0.20}_{\text{getPayload}}\\[8pt]
+              {}+\underbrace{0.05}_{\text{encode}}\\[10pt]
+              =\underbrace{0.80\ \mathrm{s}}_{\text{가정한 한 번의 시도}}\\[8pt]
+              <\underbrace{10\ \mathrm{s}}_{\text{고정 코드의 context 한도}}
+            \end{gathered}`}
             operations={[
               { expression: String.raw`0.15+0.40`, annotation: ["FCU 응답과 설정한 대기", "0.55초까지 사용"] },
               { expression: String.raw`+0.20+0.05`, annotation: ["payload 수신과 거래 인코딩", "합계 0.80초"] },
@@ -172,7 +182,16 @@ export default function ModernOctaneArticle() {
             question="무엇이 갖춰져야 P101이 이 노드의 canonical 실행 head가 될까?"
             idea={<>후보 판정과 합의 commit을 따로 기록하고, commit된 P101에 대한 Finalize의 FCU가 VALID일 때 자기 노드의 canonical 포인터를 바꾼다.</>}
             formula={String.raw`Commit(B_{101})\land FCU_3(EP_{101})=VALID\Rightarrow(head,safe,finalized)=(EP_{101},EP_{101},EP_{101})`}
-            annotatedFormula={String.raw`\underbrace{Commit(B_{101})}_{\text{합의 순서 확정}}\land\underbrace{FCU_3(EP_{101})=VALID}_{\text{로컬 canonical 갱신 성공}}\Rightarrow\underbrace{(head,safe,finalized)}_{\text{세 로컬 포인터}}=\underbrace{(EP_{101},EP_{101},EP_{101})}_{\text{같은 payload 해시}}`}
+            annotatedFormula={String.raw`\begin{gathered}
+              \underbrace{Commit(B_{101})}_{\text{합의 순서 확정}}\land\underbrace{FCU_3(EP_{101})=VALID}_{\text{로컬 canonical 갱신 성공}}\\[10pt]
+              \Rightarrow\underbrace{(head,safe,finalized)}_{\text{세 로컬 포인터}}=\underbrace{(EP_{101},EP_{101},EP_{101})}_{\text{같은 payload 해시}}
+            \end{gathered}`}
+            mobileFormula={String.raw`\begin{gathered}
+              \underbrace{Commit(B_{101})}_{\text{합의 순서 확정}}\\[9pt]
+              {}\land\underbrace{FCU_3(EP_{101})=VALID}_{\text{로컬 canonical 갱신 성공}}\\[10pt]
+              \Rightarrow\underbrace{(head,safe,finalized)}_{\text{세 로컬 포인터}}\\[9pt]
+              =\underbrace{(EP_{101},EP_{101},EP_{101})}_{\text{같은 payload 해시}}
+            \end{gathered}`}
             operations={[
               { expression: String.raw`Commit(B_{101})`, annotation: ["validator 정족수의 합의 확인", "EVM 실행 판정을 대신하지 않음"] },
               { expression: String.raw`FCU_3(EP_{101})=VALID`, annotation: ["Finalize 경로에서 받은 로컬 Engine 확인", "SYNCING이면 재시도"] },
@@ -235,7 +254,16 @@ export default function ModernOctaneArticle() {
             question="관찰한 이벤트 5개 중 분기 4개만 상태에 쓰였다면 무엇을 남겨야 할까?"
             idea={<>같은 블록 해시와 같은 processor 구성에서 관찰한 이벤트 수, 실제로 부모 상태에 합친 분기 수, 실패한 이벤트의 식별 정보를 함께 남긴다.</>}
             formula={String.raw`C_{event}={4\over5}=0.8,\qquad N_{failed}=5-4=1`}
-            annotatedFormula={String.raw`\underbrace{C_{event}}_{\text{이벤트 적용 비율}}={\underbrace{4}_{\text{Write된 branch}}\over\underbrace{5}_{\text{관찰한 event}}}=\underbrace{0.8}_{\text{부분 적용}},\qquad\underbrace{N_{failed}}_{\text{다시 맞춰 볼 대상}}=5-4=\underbrace{1}_{\text{실패한 event}}`}
+            annotatedFormula={String.raw`\begin{gathered}
+              \underbrace{C_{event}}_{\text{이벤트 적용 비율}}={\underbrace{4}_{\text{Write된 branch}}\over\underbrace{5}_{\text{관찰한 event}}}=\underbrace{0.8}_{\text{부분 적용}},\\[11pt]
+              \underbrace{N_{failed}}_{\text{다시 맞춰 볼 대상}}=5-4=\underbrace{1}_{\text{실패한 event}}
+            \end{gathered}`}
+            mobileFormula={String.raw`\begin{gathered}
+              \underbrace{C_{event}}_{\text{이벤트 적용 비율}}\\[8pt]
+              ={\underbrace{4}_{\text{Write된 branch}}\over\underbrace{5}_{\text{관찰한 event}}}=\underbrace{0.8}_{\text{부분 적용}},\\[11pt]
+              \underbrace{N_{failed}}_{\text{다시 맞춰 볼 대상}}\\[8pt]
+              =5-4=\underbrace{1}_{\text{실패한 event}}
+            \end{gathered}`}
             operations={[
               { expression: String.raw`4/5`, annotation: ["같은 블록에서 관찰한 이벤트", "성공한 분기의 비율 0.8"] },
               { expression: String.raw`5-4`, annotation: ["Write되지 않은 이벤트 1개", "블록·log index·processor로 식별"] },

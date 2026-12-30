@@ -17,7 +17,7 @@ export default function Routing() {
   return (
     <>
       <section id="route-sources" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 경로는 누가 적어 넣을까</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 라우팅 표의 경로는 누가 추가할까?</h2>
         <ShortExplainer spec={STATIC_DYNAMIC_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -45,7 +45,7 @@ export default function Routing() {
       </section>
 
       <section id="ospf-bgp" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. OSPF의 지도, BGP의 지나온 길</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. OSPF는 연결 구조를 보고 BGP는 거쳐 온 경로를 본다</h2>
         <ShortExplainer spec={OSPF_BGP_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

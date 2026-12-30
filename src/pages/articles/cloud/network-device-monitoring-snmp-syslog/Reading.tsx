@@ -14,7 +14,7 @@ export default function Reading() {
   return (
     <>
       <section id="thresholds" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. 임계치: 평소 범위 위에, 지속 시간과 함께</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. 경보를 울릴 때는 평소 범위와 초과 지속 시간을 함께 본다</h2>
         <ShortExplainer spec={THRESHOLD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -61,7 +61,7 @@ export default function Reading() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 10밀리초 몰림 한 번"
+          title="10밀리초 동안 트래픽이 몰릴 때의 계산"
           question="서버 셋이 10밀리초 동안 한 포트로 동시에 보내면 얼마가 버려질까?"
           scope="세 서버가 각자 1 Gbps로 보내고, 나가는 포트는 1 Gbps, 그 포트의 버퍼는 1 MB이며 처음에 비어 있다고 본다(버퍼 크기는 가정)."
           steps={[

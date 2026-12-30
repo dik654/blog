@@ -85,7 +85,7 @@ export const L2_SUMMARY_SHORT: ShortExplainerSpec = {
     },
     {
       label: "VLAN 경계",
-      title: "flooding은 VLAN 안에서만 퍼진다",
+      title: "플러딩은 같은 VLAN 안에서만 일어난다",
       subtitle: "같은 스위치에 꽂혀도 VLAN이 다르면 가지 않는다",
       diagram: {
         nodes: [S_A, S_TABLE, S_SW, S_B, S_C, S_NEXT],

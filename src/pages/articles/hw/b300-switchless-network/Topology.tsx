@@ -26,7 +26,7 @@ export default function Topology() {
   return (
     <section id="topology" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        노드 수가 늘면 케이블은 제곱에 가깝게 늘고 pair 대역폭은 줄어든다
+        노드 8대를 모두 직접 연결하는 데 케이블 28개가 필요한 이유
       </h2>
         <div className="not-prose my-6">
           <TopologyViz />
@@ -38,7 +38,7 @@ export default function Topology() {
           DGX B300의 물리 OSFP는 8개뿐이라 c·(N−1)≤8을 넘길 수 없다.
         </p>
         <ExplainedFormula
-          question="Node 수를 늘릴 때 cable 수와 node당 port 수는 얼마나 빨리 늘어나는가?"
+          question="노드가 늘면 케이블 수와 노드당 포트 수가 얼마나 늘어날까?"
           idea={
             <p>
               Full mesh의 node pair 수는 조합 N choose 2다. Pair마다 cable c개를 놓으니 전체 cable 수에는 c를 곱하고, 한 node는 나머지

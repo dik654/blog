@@ -11,10 +11,10 @@ export default function SupervisedFineTuningArticle() {
     <div className="space-y-16">
       <LlmTrainingLocator
         current="sft"
-        question="Prompt와 response를 이어 붙인 sequence에서 어떤 token만 정답으로 채점할까?"
-        fixture="메시지 하나를 chat template·response mask·teacher forcing·packed batch로 바꾸는 동안 입력과 target의 경계를 따라간다."
+        question="프롬프트와 응답을 이은 토큰 중 무엇을 정답으로 채점할까?"
+        fixture="메시지에 대화 형식을 적용하고 응답에만 채점 표시를 붙인다. 정답 토큰을 입력으로 쓸 때와 여러 예시를 묶을 때 입력과 정답의 경계를 살핀다."
         parentHref="/cs/ai/llm-training-stages#post-training"
-        parentLabel="Post-training의 demonstration feedback"
+        parentLabel="모범 응답을 보여 주는 사후 학습"
       />
       <Overview />
       <DataContract />

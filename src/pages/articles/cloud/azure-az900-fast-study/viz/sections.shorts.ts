@@ -217,7 +217,7 @@ export const AZ900_TOOLS_SHORT: ShortExplainerSpec = {
     },
     {
       label: "공급자",
-      title: "Azure 쪽 문제를 알리는 곳",
+      title: "Azure 서비스의 문제를 알리는 곳",
       subtitle: "계획된 유지 관리도",
       diagram: { nodes: [Q1, ADV, Q2, POL, Q3, LCK, SH], edges: [E("q1", "adv"), E("q2", "pol"), E("q3", "lck")], highlight: ["sh"] },
       takeaway: "**Service Health**는 Azure 서비스·리전의 문제다",

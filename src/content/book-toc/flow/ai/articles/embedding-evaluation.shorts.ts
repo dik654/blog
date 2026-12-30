@@ -14,7 +14,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 평가의 출발",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "연차는 며칠?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "평가 질문", "role": "연차는 며칠?", "x": 2, "y": 2, "tone": "base"},
           {"id": "a", "label": "문서 A", "role": "정책 원문", "x": 158, "y": 2, "tone": "accent"},
           {"id": "b", "label": "문서 B", "role": "직원 FAQ", "x": 158, "y": 76, "tone": "accent"},
         ],
@@ -24,8 +24,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**문서 A**와 **문서 B**가 모두 답일 수 있다",
-      narration: "요청 하나가 연차는 며칠인가라는 질문이다. 정책 원문 문서 A와 직원 FAQ 문서 B가 모두 답이 된다.",
-      mentions: ["요청 하나", "문서 A", "정책 원문", "문서 B", "직원 FAQ"],
+      narration: "평가 질문은 ‘연차는 며칠인가?’다. 정책 원문 문서 A와 직원 FAQ 문서 B가 모두 답이 된다.",
+      mentions: ["평가 질문", "문서 A", "정책 원문", "문서 B", "직원 FAQ"],
     },
     {
       label: "라벨",
@@ -33,7 +33,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · multi-positive",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "연차는 며칠?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "평가 질문", "role": "연차는 며칠?", "x": 2, "y": 2, "tone": "base"},
           {"id": "a", "label": "문서 A", "role": "정책 원문", "x": 158, "y": 2, "tone": "base"},
           {"id": "b", "label": "문서 B", "role": "직원 FAQ", "x": 158, "y": 76, "tone": "base"},
           {"id": "lab", "label": "정답 집합", "role": "판 고정", "x": 2, "y": 76, "tone": "accent"},
@@ -53,7 +53,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · Recall과 NDCG",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "연차는 며칠?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "평가 질문", "role": "연차는 며칠?", "x": 2, "y": 2, "tone": "base"},
           {"id": "lab", "label": "정답 집합", "role": "판 고정", "x": 2, "y": 76, "tone": "base"},
           {"id": "rec", "label": "Recall .75", "role": "4개 중 3개", "x": 2, "y": 150, "tone": "accent"},
           {"id": "nd", "label": "NDCG", "role": "순위까지", "x": 158, "y": 150, "tone": "accent"},
@@ -73,7 +73,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · Pareto",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "연차는 며칠?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "평가 질문", "role": "연차는 며칠?", "x": 2, "y": 2, "tone": "base"},
           {"id": "lab", "label": "정답 집합", "role": "판 고정", "x": 2, "y": 76, "tone": "base"},
           {"id": "rec", "label": "Recall .75", "role": "4개 중 3개", "x": 2, "y": 150, "tone": "base"},
           {"id": "gate", "label": "필수 slice", "role": "먼저 통과", "x": 2, "y": 224, "tone": "accent"},

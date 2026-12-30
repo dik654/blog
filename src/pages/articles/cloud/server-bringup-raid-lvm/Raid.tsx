@@ -43,7 +43,7 @@ export default function Raid() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 4TB 디스크 4개의 쓸 수 있는 용량"
+          title="4TB 디스크 4개로 실제 쓸 수 있는 용량"
           question="같은 디스크 네 개를 수준마다 다르게 묶으면 몇 TB를 쓰고 몇 개 고장을 견딜까?"
           scope="디스크 한 개를 4TB로 두고, 파일 시스템과 묶음 정보가 쓰는 몇 퍼센트는 빼고 센다."
           steps={[
@@ -89,7 +89,7 @@ export default function Raid() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 재구성에 걸리는 시간"
+          title="재구성에 걸리는 시간"
           question="4TB 디스크 한 개를 다시 채우는 데 얼마나 걸릴까?"
           scope="쓰는 속도를 초당 150MB로 두고(가정), 서비스 요청이 없다고 본다. 실제 속도는 디스크와 부하에 따라 다르다."
           steps={[
@@ -120,7 +120,7 @@ export default function Raid() {
       </section>
 
       <section id="hw-sw-raid" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 누가 묶는가: 컨트롤러 카드와 Linux md</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 컨트롤러 카드와 Linux md는 디스크를 어떻게 묶을까?</h2>
         <ShortExplainer spec={RAID_HW_SW_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

@@ -40,7 +40,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
       <ParallelExecutionSeriesLocator current="axes" />
       <section id="axes" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          네 parallel 축, 자르는 차원이 다르면 통신도 다르다
+          네 가지 병렬화 방식은 나누는 차원에 따라 통신도 달라진다
         </h2>
         <ShortExplainer spec={AXES_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -71,7 +71,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
 
       <section id="tensor-parallel" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          TP: 열로 자르고 행으로 자르면 layer 당 all-reduce 두 번
+          텐서 병렬화로 열과 행을 나누면 층마다 두 번씩 올리듀스를 실행한다
         </h2>
         <TensorAndPipelineParallelInferenceViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -139,7 +139,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
 
       <section id="collectives" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          All-reduce 는 두 collective 의 합, 비용은 α + n/B
+          올리듀스는 두 집단 통신으로 나뉜다. 통신 비용은 α + n/B로 추정한다
         </h2>
         <ShortExplainer spec={COLLECTIVES_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -217,7 +217,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
 
       <section id="pipeline-parallel" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          PP: 가장 적은 통신, 대가는 bubble 과 decode latency
+          파이프라인 병렬화는 통신량이 적지만 빈 시간이 생겨 디코딩이 늦어진다
         </h2>
         <ShortExplainer spec={PIPELINE_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -260,7 +260,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
             PP 가
             지키는 것은 동시 요청이 많아 microbatch 가 채워질 때의 throughput 이다. 한 요청의 속도는 PP 로 빨라지지 않는다.
           </p>
-          <h3>MoE 의 stage 경계는 token 당 14 KiB, PP 가 늘리는 것은 용량</h3>
+          <h3>이 MoE 예에서는 단계 사이에 토큰당 14 KiB를 보내고 더 큰 모델을 수용한다</h3>
           <p>
             Decode 에서 stage 경계를 넘는 것은 token 하나의 hidden vector 뿐이다. hidden 이 7168 인 Kimi K2.5 와 DeepSeek-R1 은 BF16 으로
             14,336 byte, 약 14 KiB 다. 1T 급 MoE 라도 이 값은 expert 수와 무관하다.
@@ -338,7 +338,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
 
       <section id="data-parallel" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          DP 는 왜 replica 수만큼 빨라질까
+          복제본 수에 따라 처리량은 얼마나 늘까?
         </h2>
         <ShortExplainer spec={DATA_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -372,7 +372,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
 
       <section id="sequence-context-parallel" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Token 축을 자르는 context parallel, KV 전송을 숨긴다
+          문맥 병렬화는 토큰을 나누고 KV 전송과 계산을 겹친다
         </h2>
         <ShortExplainer spec={CONTEXT_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -450,7 +450,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
 
       <section id="decode-impact" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Decode 의 TPOT 은 byte 보다 layer 마다 붙는 latency 가 가른다
+          디코딩에서는 층마다 더해지는 통신 지연이 토큰당 출력 시간(TPOT)에 큰 영향을 준다
         </h2>
         <DecodeTpotSplitViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -502,7 +502,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
           </p>
         </ProgressiveDetail>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h3>PCIe node 의 61 층 MoE, token 마다 동기화 122 번</h3>
+          <h3>PCIe 노드에서 61층 MoE는 토큰마다 122번 동기화한다</h3>
           <p>
             지금까지는 NVLink 안의 70B dense 였다. 같은 셈을 NVLink 없이 PCIe 로만 이은 8 장 node 와 MoE 로 옮기면 숫자가 달라진다. Kimi K2.5 와 DeepSeek-R1 은 61 층이라 token 하나에 all-reduce 가 2 × 61 = 122 번 필요하다.
           </p>

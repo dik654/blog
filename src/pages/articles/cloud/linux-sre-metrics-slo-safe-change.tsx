@@ -59,7 +59,7 @@ export default function LinuxSreMetricsSloSafeChangeArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 서버 운영을 이루는 세 고리: 관측·변경·노동</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 서버 운영에는 관측과 변경, 반복 작업이 함께 따른다</h2>
           <ThreeLoopsViz />
           <div className={prose}>
             <p>
@@ -194,7 +194,7 @@ export default function LinuxSreMetricsSloSafeChangeArticle() {
         </section>
 
         <section id="names" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. SLI·소진율, canary·drift, toil이라는 이름</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. SLI와 소진율, 카나리 배포와 설정 차이, 반복 작업을 구분한다</h2>
           <ShortExplainer spec={SRE_NAMES_SPEC} />
           <div className={prose}>
             <p>
@@ -230,7 +230,7 @@ export default function LinuxSreMetricsSloSafeChangeArticle() {
         </section>
 
         <section id="change-path" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. Datadog의 변경 경로는 둘, 둘째 경로에는 문이 없었다</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. Datadog의 두 변경 경로 중 한쪽에는 검증 절차가 없었다</h2>
           <TwoPathsViz />
           <div className={prose}>
             <p>
@@ -274,7 +274,7 @@ export default function LinuxSreMetricsSloSafeChangeArticle() {
         </section>
 
         <section id="staged-rollout" data-teach-level="4" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. 1% → 10% → 50%, 문이 있으면 영향 범위가 거기서 멈춘다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 1% → 10% → 50%로 배포하며 단계마다 장애 확산을 막는다</h2>
           <StagedRolloutViz />
           <div className={prose}>
             <p>
@@ -401,7 +401,7 @@ export default function LinuxSreMetricsSloSafeChangeArticle() {
         </section>
 
         <section id="toil" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 패치도 toil, toil을 없앤 자동화도 문을 거쳐야 하는 변경</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 반복 작업을 줄이는 자동화에도 패치와 같은 변경 검토가 필요하다</h2>
           <ShortExplainer spec={SRE_TOIL_SPEC} />
           <div className={prose}>
             <p>

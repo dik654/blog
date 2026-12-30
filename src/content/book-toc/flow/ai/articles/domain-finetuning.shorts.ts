@@ -14,7 +14,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 상태의 위치",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "old", "label": "이전 규정", "role": "근거 없는 답", "x": 158, "y": 2, "tone": "warn"},
           {"id": "dg", "label": "상태 위치", "role": "네 곳으로 나눔", "x": 2, "y": 76, "tone": "muted"},
         ],
@@ -23,9 +23,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["old"],
         zoom: ZOOM,
       },
-      takeaway: "먼저 바꿀 것은 weight가 아니라 **요청 하나**의 context다",
-      narration: "2026년 환불 조항을 묻는 요청 하나에 base model이 이전 규정으로 답한다. 이 사례에서 먼저 바꿀 것은 weight가 아니라 요청 시점에 넣는 최신 문서다.",
-      mentions: ["요청 하나", "이전 규정"],
+      takeaway: "**환불 질문**에 답할 때 참고할 문서부터 바꾼다",
+      narration: "2026년 환불 조항을 물었는데 base model이 이전 규정으로 답한다. 이 사례에서 먼저 바꿀 것은 weight가 아니라 요청 시점에 넣는 최신 문서다.",
+      mentions: ["환불 질문", "이전 규정"],
     },
     {
       label: "진단",
@@ -33,7 +33,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · 네 상태 위치",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "doc", "label": "현재 문서", "role": "RAG로 넣음", "x": 158, "y": 2, "tone": "base"},
           {"id": "dg", "label": "상태 위치", "role": "네 곳으로 나눔", "x": 2, "y": 76, "tone": "accent"},
         ],
@@ -52,7 +52,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · SFT와 PEFT",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "doc", "label": "현재 문서", "role": "RAG로 넣음", "x": 158, "y": 2, "tone": "base"},
           {"id": "dg", "label": "상태 위치", "role": "네 곳으로 나눔", "x": 2, "y": 76, "tone": "base"},
           {"id": "axis", "label": "두 축", "role": "목표와 범위", "x": 158, "y": 76, "tone": "accent"},
@@ -72,7 +72,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · hard requirement",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "dg", "label": "상태 위치", "role": "네 곳으로 나눔", "x": 2, "y": 76, "tone": "base"},
           {"id": "cand", "label": "후보 5개", "role": "조건으로 거름", "x": 2, "y": 150, "tone": "base"},
           {"id": "rag", "label": "RAG", "role": "cost 2", "x": 158, "y": 150, "tone": "accent"},
@@ -92,7 +92,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "5절 · evidence gate",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "dg", "label": "상태 위치", "role": "네 곳으로 나눔", "x": 2, "y": 76, "tone": "base"},
           {"id": "cand", "label": "후보 5개", "role": "조건으로 거름", "x": 2, "y": 150, "tone": "base"},
           {"id": "rag", "label": "RAG", "role": "cost 2", "x": 158, "y": 150, "tone": "muted"},
@@ -113,7 +113,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "6절 · 세 갈래 글",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "dg", "label": "상태 위치", "role": "네 곳으로 나눔", "x": 2, "y": 76, "tone": "base"},
           {"id": "cand", "label": "후보 5개", "role": "조건으로 거름", "x": 2, "y": 150, "tone": "base"},
           {"id": "rag", "label": "RAG", "role": "cost 2", "x": 158, "y": 150, "tone": "base"},
@@ -134,7 +134,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "7절 · 각 메커니즘",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "dg", "label": "상태 위치", "role": "네 곳으로 나눔", "x": 2, "y": 76, "tone": "base"},
           {"id": "cand", "label": "후보 5개", "role": "조건으로 거름", "x": 2, "y": 150, "tone": "base"},
           {"id": "paper", "label": "논문 4편", "role": "메커니즘 근거", "x": 2, "y": 224, "tone": "accent"},
@@ -154,7 +154,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "8절 · 세 질문",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "환불 질문", "role": "환불 조항은?", "x": 2, "y": 2, "tone": "base"},
           {"id": "dg", "label": "상태 위치", "role": "네 곳으로 나눔", "x": 2, "y": 76, "tone": "base"},
           {"id": "cand", "label": "후보 5개", "role": "조건으로 거름", "x": 2, "y": 150, "tone": "base"},
           {"id": "paper", "label": "논문 4편", "role": "메커니즘 근거", "x": 2, "y": 224, "tone": "muted"},

@@ -33,7 +33,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
     <>
       <div className="space-y-16">
         <section id="overview" data-teach-level="S" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">1. 메모리 90% 경보는 틀렸는데 컨테이너는 왜 137로 죽었을까?</h2>
+          <h2 className="mb-6 text-2xl font-bold">1. 메모리 90% 경보는 빗나갔는데 컨테이너는 왜 137로 종료됐을까?</h2>
           <ShortExplainer spec={OVERVIEW_LEAD_SHORT} />
           <div className={prose}>
             <p>
@@ -50,7 +50,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 주소를 먼저 받고 물리 page는 처음 쓸 때</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 주소를 먼저 받고 물리 페이지는 처음 쓸 때 할당받는다</h2>
           <AddressPageViz />
           <div className={prose}>
             <p>
@@ -66,7 +66,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
         </section>
 
         <section id="small-case" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. 빈 page 1.5 GiB인 서버가 새 프로그램에 줄 수 있는 10.7 GiB</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. 빈 페이지가 1.5 GiB인 서버에서 새 프로그램이 쓸 수 있는 메모리가 10.7 GiB인 이유</h2>
           <MemoryCountsViz />
           <div className={prose}>
             <p>(가정) swap이 없는 16,384 MiB 서버의 장부다. 앱이 직접 쓰는 메모리가 4,608 MiB, 커널 내부 몫이 512 MiB, 회수할 수 있는 커널 캐시(slab)가 512 MiB, 파일 내용을 담은 page cache가 9,216 MiB이고, 아무도 쓰지 않는 빈 page가 1,536 MiB다.</p>
@@ -80,7 +80,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
           </div>
           <CalculationWalkthrough
             title="available 10,976 MiB가 나오는 과정"
-            question="빈 page가 1,536 MiB뿐인 16 GiB 서버에서 새 프로그램은 얼마를 swap 없이 받을 수 있을까?"
+            question="빈 페이지가 1,536 MiB뿐인 16 GiB 서버에서 새 프로그램은 스왑 없이 메모리를 얼마나 쓸 수 있을까?"
             scope="mm/show_mem.c의 si_mem_available 식을 MiB 단위로 따라간다. 커널 예약(totalreserve_pages) 160 MiB와 zone low watermark 합 64 MiB는 가정이다. page cache 9,216 MiB가 모두 file LRU에 있고 tmpfs는 없다고 본다."
             steps={[
               { label: "빈 page", expression: "1,536 − 160", result: "1,376 MiB", reason: "MemFree에서 커널이 비상용으로 남겨 두는 예약분을 뺀다." },
@@ -107,7 +107,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
         </section>
 
         <section id="pressure" data-teach-level="1" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 앱이 커지면 cache가 줄고, 필요한 파일까지 비우면 느려진다</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. 앱이 커지면 캐시가 줄고 필요한 파일까지 비우면 느려진다</h2>
           <MemoryLedgerViz />
           <div className={prose}>
             <p>
@@ -132,7 +132,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
         </section>
 
         <section id="names" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. 비우는 일은 회수, 그 대기 시간은 PSI, 마지막 수단은 OOM killer</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. 메모리를 회수하는 동안 생긴 대기는 PSI로 확인하고 OOM 킬러는 마지막에 작동한다</h2>
           <ShortExplainer spec={NAMES_LEAD_SHORT} />
           <div className={prose}>
             <p>
@@ -156,7 +156,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
         </section>
 
         <section id="virtual-overcommit" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. 넉넉한 약속의 대가를 OOM으로 치르는 커널</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 물리 메모리보다 큰 가상 메모리를 허용하면 왜 OOM이 발생할 수 있을까?</h2>
           <OvercommitViz />
           <div className={prose}>
             <p>
@@ -184,7 +184,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
         </section>
 
         <section id="oom-score" data-teach-level="4" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. OOM killer는 page를 가장 많이 쓰는 프로세스를 고르고 adj로 보정한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. OOM 킬러는 페이지 사용량과 adj를 반영한 점수로 프로세스를 고른다</h2>
           <OomScoreViz />
           <div className={prose}>
             <p>
@@ -232,7 +232,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
         </section>
 
         <section id="reclaim-path" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. cgroup은 자기 page만 회수해 보고, 16번 실패하면 자기 안에서만 죽인다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. cgroup 안에서 메모리 회수를 16번 재시도해도 실패하면 같은 그룹 안에서 OOM이 발생한다</h2>
           <CgroupChargeViz />
           <div className={prose}>
             <p>cgroup 안에서 page를 새로 쓸 때마다 커널은 그 page를 cgroup에 청구(charge)하고, 청구 뒤에도 memory.max 아래면 그대로 통과시킨다. 넘으면 노드 전체가 아니라 그 cgroup의 page만 회수한다. 노드에 빈 RAM이 10 GiB 있어도 이 cgroup의 OOM은 막지 못한다.</p>
@@ -246,7 +246,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
             <p>아래 의사코드는 이 청구 경로를 한 줄씩 펼친 것이며, 각 줄의 설명에 A가 1,536 MiB에서 한 번 더 청구할 때의 값을 적었다.</p>
           </div>
           <AlgorithmBlock
-            title="cgroup에 page를 청구하다 OOM까지 가는 순서"
+            title="cgroup의 페이지 할당 요청이 OOM으로 이어지는 과정"
             input={[
               "need: 이번에 청구할 page 수 (A의 다음 할당)",
               "usage = 2,048 MiB, max = 2,048 MiB (memory.max)",
@@ -274,7 +274,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
         </section>
 
         <section id="kernel-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. 원문에서 점수를 세고, 범위를 정하고, 최댓값에 SIGKILL을 보내기까지</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. 커널이 점수와 적용 범위를 정해 최고점 프로세스에 SIGKILL을 보내는 과정</h2>
           <ShortExplainer spec={KERNEL_SOURCE_LEAD_SHORT} />
           <div className={prose}>
             <p>Linux v6.12 mm/oom_kill.c의 oom_badness(193–239행)가 7절의 식이다. 207–212행은 init과 커널 스레드처럼 죽일 수 없거나 주소 공간이 없는 작업을, 219–225행은 adj가 −1000이거나 이미 정리된(MMF_OOM_SKIP) 또는 vfork 중인 작업을 LONG_MIN으로 돌려 계산을 건너뛴다.</p>
@@ -316,7 +316,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
         </section>
 
         <section id="kubernetes-qos" data-teach-level="6" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">11. 노드 전체 OOM에서는 kubelet이 정한 adj가 크기보다 먼저 순서를 정한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">11. 노드 전체에서 OOM이 나면 kubelet의 adj가 메모리 사용량보다 크게 작용할 수 있다</h2>
           <AdjOverwhelmViz />
           <div className={prose}>
             <p>cgroup 하나의 OOM에서는 같은 컨테이너 안 프로세스들이 같은 adj를 받아 크기가 순서를 정했다. 노드 전체가 모자란 전역 OOM에서는 이야기가 달라지는데, kubelet이 컨테이너 프로세스마다 QoS class에 따라 oom_score_adj를 다르게 쓰기 때문이다. requests와 limits로 QoS class가 정해지는 과정은 <a href="/cs/cloud/kubernetes-request-path-and-cka#overview">Kubernetes 요청 경로</a>에서 본다. 커널 OOM보다 먼저 움직이는 kubelet의 node-pressure eviction은 QoS가 아니라 requests 초과 여부와 Priority로 순서를 정하며, 그 규칙은 <a href="/cs/cloud/kubernetes-requests-limits-allocatable-qos#eviction-order">requests와 limits 글</a>에 있다.</p>
@@ -327,7 +327,7 @@ export default function LinuxMemoryPageCacheOomArticle() {
           </div>
           <CalculationWalkthrough
             title="16 GiB 노드 전역 OOM의 세 후보"
-            question="Burstable X(3 GiB 사용), Guaranteed Y(6 GiB 사용), BestEffort Z(0.5 GiB 사용) 가운데 누가 먼저 죽을까?"
+            question="Burstable X(3 GiB 사용), Guaranteed Y(6 GiB 사용), BestEffort Z(0.5 GiB 사용) 중 어느 쪽이 먼저 종료될까?"
             scope="swap 없는 16 GiB 노드, page table은 무시한다. X의 memory request는 1 GiB다. kubelet이 eviction으로 먼저 메모리를 되찾지 못해 노드 OOM이 난 경우만 센다."
             steps={[
               { label: "adj 한 칸", expression: "⌊4,194,304 ÷ 1000⌋", result: "4,194 page", reason: "전역 OOM의 totalpages는 RAM 16 GiB 전체다." },

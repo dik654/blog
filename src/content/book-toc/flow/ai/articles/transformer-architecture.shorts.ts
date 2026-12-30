@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/transformer-architecture(1권 3부 9장 9.2절). 장 층(chapter:attention-transformer)의 "트랜스포머" 칸(C1·R1)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(9개, 순서 그대로): 위 주석의 목록과 같다. 마지막 절 next-reading(Summary.tsx)은 audit-article-head의 COMMON_END에 없는
  * 본문 절이라(forward pass 조립과 다음 읽기를 담은 실제 절) 장면에서 빼지 않고 9번째 장면으로 둔다.
- * 무대 틀: 주인공 "숫자 묶음"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 토큰 셋 [BOS, 나는, 밥을]이다.
+ * 무대 틀: 주인공 "토큰 줄"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 토큰 셋 [BOS, 나는, 밥을]이다.
  * 첫 장면은 장 층의 해당 장면 상태(토큰 셋, "트랜스포머" 칸이 켜짐)와 같다.
  * 숫자는 모두 글에 있는 값이다: 어휘 128,000개, 토큰 셋, 점수 1.0·2.0·−∞와 확률 0.269·0.731·0, d_model=4096·head 32개·head dimension 128,
  * FFN d_model=4·d_ff=8의 파라미터 76개, layer 32개와 약 70억 개, 학습률 warmup 4000 step, label smoothing·dropout 0.1, Chinchilla 70B와 1.4T token(parameter당 약 20 token).
@@ -23,7 +23,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 숫자 묶음(req)에서 시작해 s1→s2→s3으로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 토큰 줄(req)에서 시작해 s1→s2→s3으로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
 function scene(
   label: string,
   title: string,
@@ -34,7 +34,7 @@ function scene(
   narration: string,
   mentions: readonly string[],
 ) {
-  const nodes: ShortNode[] = [{ id: "req", label: "숫자 묶음", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
+  const nodes: ShortNode[] = [{ id: "req", label: "토큰 줄", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
@@ -70,8 +70,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "[BOS, 나는, 밥을]",
       [["순차 계산", "앞 상태를 기다림", "muted"], ["행렬 계산", "전 위치 병렬"]],
       "**행렬 계산**은 위치 사이의 대기를 없앤다",
-      "순차 계산은 앞 time step의 상태가 준비되어야 다음 token을 처리한다. 트랜스포머는 학습할 때 숫자 묶음 [BOS, 나는, 밥을]의 모든 위치를 행렬로 놓고 attention으로 필요한 위치를 직접 모은다. 다만 점수표가 n×n이라 긴 context는 비용이 커진다.",
-      ["숫자 묶음", "순차 계산", "행렬 계산"],
+      "순차 계산은 앞 time step의 상태가 준비되어야 다음 token을 처리한다. 트랜스포머는 학습할 때 토큰 줄 [BOS, 나는, 밥을]의 모든 위치를 행렬로 놓고 attention으로 필요한 위치를 직접 모은다. 다만 점수표가 n×n이라 긴 context는 비용이 커진다.",
+      ["토큰 줄", "순차 계산", "행렬 계산"],
     ),
     scene(
       "입력",

@@ -10,7 +10,7 @@ export default function NeuralApproach() {
   return (
     <section id="neural-approach" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        SGNS는 같은 관측쌍을 예측 과제로 압축한다
+        SGNS는 관측한 단어 쌍을 구별하는 법을 배운다
       </h2>
 
       <ShortExplainer spec={DISTRIBUTIONAL_SGNS_SHORT} />
@@ -41,8 +41,8 @@ export default function NeuralApproach() {
           </>
         }
         formula={String.raw`u_w^\top v_c\approx \operatorname{PMI}(w,c)-\log k`}
-        annotatedFormula={String.raw`\underbrace{u_w^\top v_c}_{\text{학습된 pair score}}\approx \underbrace{\operatorname{PMI}(w,c)}_{\text{실제 동시출현 연관}}\underbrace{-\log k}_{\text{negative 수만큼 이동}}`}
-        mobileFormula={String.raw`\underbrace{u_w^\top v_c}_{\text{두 벡터의 내적}}\approx\underbrace{\operatorname{PMI}(w,c)}_{\text{동시 출현 연관도}}\underbrace{-\log k}_{\text{점수 이동}}`}
+        annotatedFormula={String.raw`\underbrace{u_w^\top v_c}_{\text{학습된 pair score}}\approx \underbrace{\operatorname{PMI}(w,c)}_{\text{실제 동시출현 연관}}\;\underbrace{-\log k}_{\text{negative 수만큼 이동}}`}
+        mobileFormula={String.raw`\begin{gathered}\underbrace{u_w^\top v_c}_{\text{두 벡터의 내적}}\\[10pt]\approx\underbrace{\operatorname{PMI}(w,c)}_{\text{동시 출현 연관도}}\;\underbrace{-\log k}_{\text{점수 이동}}\end{gathered}`}
         operations={[
           { expression: String.raw`u_w^\top v_c`, annotation: ["target row와 context row의 내적이","SGNS optimum에서 가까워지는 값"] },
           { expression: String.raw`\operatorname{PMI}(w,c)`, annotation: ["pair가 독립 baseline보다","얼마나 자주 함께 나오는지"] },
@@ -119,7 +119,7 @@ export default function NeuralApproach() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3>
-          Static embedding에서 contextual representation으로 무엇이 달라졌나
+          단어마다 벡터 하나를 쓸 때와 문맥에 따라 바꿀 때의 차이
         </h3>
         <p className="leading-8">
           static embedding은 “bank”에 vector 하나를 주므로 금융기관과 강둑
@@ -138,14 +138,14 @@ export default function NeuralApproach() {
           CBOW·Skip-gram·negative sampling의 상세 계산
         </p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          여기서는 count와 prediction objective의 이론적 연결까지만 다룬다. 실제 pair 생성, gradient update, embedding table 사용은
-          Word2Vec 정본에서 이어진다.
+          여기까지는 함께 나온 횟수와 예측 목표가 어떻게 이어지는지 살펴봤다. 실제로 단어 쌍을 만들고 기울기로 가중치를 갱신하며 임베딩 표를 읽는 과정은
+          Word2Vec을 설명한 글에서 이어진다.
         </p>
         <Link
           to="/cs/ai/word2vec"
           className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline"
         >
-          Word2Vec 정본 글로 이동 →
+          Word2Vec 학습 과정 보기 →
         </Link>
       </div>
 

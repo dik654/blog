@@ -23,13 +23,13 @@ export default function DifferentialAttentionArticle() {
     <div id="overview" className="space-y-16">
       <LlmArchitectureLocator
         current="differential"
-        question="두 attention 분포에 공통으로 퍼진 점수를 빼면 필요한 위치가 어떻게 남을까?"
-        fixture="같은 4개 key에 A1=[0.10, 0.10, 0.70, 0.10], A2=[0.25, 0.25, 0.25, 0.25], λ=0.8을 적용한다."
+        question="두 어텐션 분포에 공통으로 퍼진 점수를 빼면 필요한 위치에 얼마나 남을까?"
+        fixture="같은 키 4개에 A1=[0.10, 0.10, 0.70, 0.10], A2=[0.25, 0.25, 0.25, 0.25], λ=0.8을 적용한다."
         parentHref="/cs/ai/attention-theory#multiplicative"
-        parentLabel="한 분포를 만드는 scaled dot-product attention"
+        parentLabel="한 분포를 만드는 스케일 내적 어텐션"
       />
       <section id="problem" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">표준 attention 은 무관한 context 에도 상당한 점수를 나눠 준다
+        <h2 className="mb-6 text-2xl font-bold">표준 어텐션은 관련 없는 문맥에도 상당한 점수를 준다
         </h2>
         <DifferentialAttentionViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -55,7 +55,7 @@ export default function DifferentialAttentionArticle() {
       </section>
 
       <section id="paired-maps" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Query 와 key 를 절반씩 나눠 독립적인 두 attention map 을 만든다
+        <h2 className="mb-6 text-2xl font-bold">질의와 키를 절반씩 나눠 서로 독립적인 어텐션 분포 두 개를 만든다
         </h2>
         <ShortExplainer spec={DIFF_PAIRS_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -89,7 +89,7 @@ export default function DifferentialAttentionArticle() {
       </section>
 
       <section id="mechanism" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">λ 로 스케일한 noise map 을 signal map 에서 빼면 음수 점수가 나온다
+        <h2 className="mb-6 text-2xl font-bold">신호 분포에서 λ를 곱한 잡음 분포를 빼면 점수가 음수가 될 수 있다
         </h2>
         <ShortExplainer spec={DIFF_MECHANISM_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -176,7 +176,7 @@ export default function DifferentialAttentionArticle() {
       </section>
 
       <section id="properties" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">공통 성분을 지운 결과로 정답 span 에 더 많은 점수가 남는다
+        <h2 className="mb-6 text-2xl font-bold">공통 성분을 빼면 정답 구간에 점수가 얼마나 더 집중될까?
         </h2>
         <ShortExplainer spec={DIFF_RESULTS_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -209,7 +209,7 @@ export default function DifferentialAttentionArticle() {
       </section>
 
       <section id="boundary" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Noise 를 지우는 축과 KV cache 를 압축하는 축은 서로 다른 병목을 푼다
+        <h2 className="mb-6 text-2xl font-bold">잡음을 지울 때와 KV 캐시를 압축할 때는 해결하는 문제가 다르다
         </h2>
         <ShortExplainer spec={DIFF_BOUNDARY_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

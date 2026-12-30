@@ -68,7 +68,7 @@ export const SB_NETWORKD: ShortExplainerSpec = {
     },
     {
       label: "분류",
-      title: "protocol이 kernel인 줄만 커널 것이다",
+      title: "프로토콜이 kernel인 규칙만 커널이 추가한 것으로 본다",
       subtitle: "나머지는 남의 규칙",
       diagram: { nodes: [CONF("기본 true"), ENUM("7줄 받음"), SORT("남의 것 5줄", "accent")], edges: [{ from: "conf", to: "enum" }, { from: "enum", to: "sort" }], pulses: [{ from: "enum", to: "sort", kind: "payload" }], highlight: ["sort"] },
       takeaway: "**출처 분류**에서 7줄 중 **남의 것 5줄**이 나온다",

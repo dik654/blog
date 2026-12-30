@@ -5,7 +5,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: gpu/ai-infrastructure-commissioning-acceptance(2권 3부 12장). 장 층(flow-facility)의 "검수" 칸(C1·R1)을 확대한 그림이다.
- * 무대 틀: 주인공 "요청 하나"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있고, 이 요청을 받을 16노드의 검수 증거가 절을 지나며 바뀐다.
+ * 무대 틀: 주인공 "검수 대상"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고, 16노드의 검수 증거가 절을 지나며 바뀐다.
  * 숫자는 글에 있는 값(가정)이다: 16노드 × 4묶음 = 64개. 아래 "인수 서명" 상자는 거절에서 시작해 증거가 쌓이는 동안 대기한다.
  */
 const ZOOM = { path: ["2권 추론", "시설·검수", "검수"], origin: { x: 222, y: 99 } } as const;
@@ -24,7 +24,7 @@ function scene(
   mentions: readonly string[],
 ): ShortScene {
   const nodes: ShortNode[] = [
-    { id: "req", label: "요청 하나", role: "받을 준비", x: C[0], y: R[0], tone: "base" },
+    { id: "req", label: "검수 대상", role: "GPU 클러스터", x: C[0], y: R[0], tone: "base" },
     { id: "n16", label: "16노드", role: nodes16, x: C[1], y: R[0], tone: "base" },
     ...boxes.map(([id, l, role, col, row, tone]) => ({ id, label: l, role, x: C[col], y: R[row], tone: tone ?? "accent" })),
     { id: "sign", label: "인수 서명", role: sign[0], x: C[1], y: R[3], tone: sign[1] },
@@ -60,7 +60,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       [["gap", "증거 없음", "원문·기록", 0, 1, "warn"]],
       ["거절", "warn"],
       "**16노드**가 켜져도 **증거 없음**이면 **인수 서명**은 없다",
-      "(가정) 16노드가 모두 켜져도 고객 작업은 목표 시간 안에 끝나지 않았고, 어떤 조합으로 시험했는지도 남지 않았다. 증거가 없으면 인수 서명을 할 수 없어 고객 요청을 맡기지 못한다.",
+      "(가정) 검수 대상인 16노드가 모두 켜졌지만 고객 작업은 목표 시간 안에 끝나지 않았다. 어떤 조합으로 시험했는지도 남지 않아 고객은 인수 서명을 거절했다.",
       ["16노드", "증거 없음", "인수 서명"],
     ),
     scene(
@@ -159,8 +159,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       [["soak", "soak 시험", "열·link", 0, 1], ["re", "재검증", "patch 뒤", 1, 1]],
       ["운영 인수", "store"],
       "**soak 시험**과 **재검증**까지 정해야 **인수 서명**이다",
-      "짧은 benchmark는 장시간 열 포화나 간헐 link 오류, checkpoint 복구를 다 보여 주지 않는다. soak 시험과 patch 뒤 재검증, 감시 문턱을 운영 계획에 넣고 인수 서명을 해야 16노드가 요청 하나를 맡는다.",
-      ["soak 시험", "재검증", "인수 서명", "16노드", "요청 하나"],
+      "짧은 시험에서는 열이 쌓이거나 연결이 가끔 끊기는 문제와 체크포인트 복구 여부가 드러나지 않을 수 있다. 검수 대상인 16노드의 soak 시험과 패치 뒤 재검증, 감시 기준을 운영 계획에 넣고 인수 서명을 한다.",
+      ["soak 시험", "재검증", "인수 서명", "16노드", "검수 대상"],
     ),
   ],
 };

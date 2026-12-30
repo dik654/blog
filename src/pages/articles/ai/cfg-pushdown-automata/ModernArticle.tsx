@@ -71,7 +71,7 @@ export default function CfgPushdownAutomataArticle() {
 
       <section id="regular-cfg-hierarchy" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          정규언어는 finite automaton이 알아보는 만큼만 표현하므로 CFG보다 좁다
+          유한 오토마타가 인식하는 정규 언어는 문맥 자유 언어보다 범위가 좁다
         </h2>
         <ShortExplainer spec={CFG_REGULAR} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -89,7 +89,7 @@ export default function CfgPushdownAutomataArticle() {
 
       <section id="cfg-recursion" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          CFG는 nonterminal 하나를 앞뒤 문맥과 상관없이 펼친다
+          문맥 자유 문법은 앞뒤 문맥과 상관없이 비단말 기호 하나를 펼친다
         </h2>
         <ShortExplainer spec={CFG_RECURSION} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -103,7 +103,7 @@ export default function CfgPushdownAutomataArticle() {
 
       <section id="pda-stack" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          PDA는 control state에 stack을 붙여 열린 구조를 기억한다
+          푸시다운 오토마타는 스택에 아직 닫히지 않은 구조를 기억한다
         </h2>
         <CfgToPdaTraceViz />
         <ExplainedFormula
@@ -194,7 +194,7 @@ export default function CfgPushdownAutomataArticle() {
 
       <section id="lr-glr-parsing" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          LR parsing은 stack 하나로, GLR parsing은 여러 stack으로 PDA를 구현한다
+          LR 파서는 스택 하나로, GLR 파서는 여러 스택으로 문법 구조를 추적한다
         </h2>
         <GlrForkViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -215,7 +215,7 @@ export default function CfgPushdownAutomataArticle() {
       <section id="implementation-boundary" className="scroll-mt-20">
         <span id="parser-bridge" className="scroll-mt-20" />
         <h2 className="mb-5 text-2xl font-bold">
-          PDA는 원리를 설명하고, parser 구현은 더 많은 상태를 들고 있다
+          실제 파서는 푸시다운 오토마타 외에 어떤 상태를 더 관리할까?
         </h2>
         <ShortExplainer spec={CFG_IMPL} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

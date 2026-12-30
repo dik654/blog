@@ -7,7 +7,7 @@ export default function Intro() {
     <section id="overview" className="mb-16 scroll-mt-20 space-y-7">
       <header className="space-y-3">
         <p className="text-sm font-semibold text-primary">먼저 rank 하나가 collective에 내놓는 buffer를 본다</p>
-        <h2 className="text-3xl font-bold tracking-tight">GPU collective network는 rank 계약과 실제 경로를 함께 잰다</h2>
+        <h2 className="text-3xl font-bold tracking-tight">GPU 집단 통신에서는 참여 조건과 실제 전송 경로를 함께 확인한다</h2>
       </header>
       <ShortExplainer spec={COLL_OVERVIEW_SHORT} />
       <p className="text-lg leading-8 text-foreground/90">

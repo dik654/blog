@@ -4,9 +4,9 @@ import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 2권 4부 18장 ‘다른 엔진과 특정 모델’ 흐름. 부 그림 18장 칸(C1·R2)의 확대다: zoom.origin이 그 칸 가운데(222, 173)이다.
- * 장면 i ↔ 본문 절: 49.1 inference-engine-design-axes (앞은 도입, 뒤는 정리이고 둘 다 target null).
+ * 장면 i ↔ 본문 절: 18.1 inference-engine-design-axes (앞은 도입, 뒤는 정리이고 둘 다 target null).
  * 사례 글은 1차 범위에서 그리지 않는다. 갈라지는 칸은 .ops-logs/flow_ch49_contract.md에 적었다.
- * 숫자는 49.1 글의 설명용 가정(KV 공간 4,096칸, 입력 200·상한 1,000)에서 나온 값이다. SGLang은 첫 판정 값이다.
+ * 숫자는 18.1 글의 설명용 가정(KV 공간 4,096칸, 입력 200·상한 1,000)에서 나온 값이다. SGLang은 첫 판정 값이다.
  * 무대 틀: 요청 하나는 C0·R0의 분홍 원 점, 글 칸은 C1·R0.
  */
 const ZOOM = { path: ["2권 추론", "운영", "엔진·모델"], origin: { x: 222, y: 247 } } as const;
@@ -36,7 +36,7 @@ export const ENGINES_AND_MODELS_FLOW_SHORT: ShortExplainerSpec = {
     {
       label: "엔진 비교",
       title: "같은 4,096칸에서 받는 수가 갈린다",
-      subtitle: "49.1절 · 추론 엔진 비교",
+      subtitle: "18.1절 · 추론 엔진 비교",
       diagram: {
         nodes: [REQ("같은 요청"), CELL("다섯 결정", "accent")],
         edges: [{ from: "req", to: "c1" }],
@@ -52,7 +52,7 @@ export const ENGINES_AND_MODELS_FLOW_SHORT: ShortExplainerSpec = {
     {
       label: "고르기",
       title: "작업의 모양이 어느 결정을 볼지 정한다",
-      subtitle: "49.1절에서 얻는 판단 기준",
+      subtitle: "18.1절에서 얻는 판단 기준",
       diagram: {
         nodes: [REQ("내 작업의 요청", "base"), CELL("고를 기준", "accent")],
         edges: [{ from: "c1", to: "req" }],

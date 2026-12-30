@@ -212,7 +212,7 @@ const sOw = N("o", "OWASP", "과도한 권한", 1, 2);
 export const AIOPS_SOURCE_SHORT: ShortExplainerSpec = {
   id: "aiops-source",
   tag: "7절 원문",
-  question: "원문은 무엇을 말했나?",
+  question: "원문은 무엇을 확인했을까?",
   scenes: [
     {
       label: "침묵",
@@ -344,7 +344,7 @@ export const AIOPS_LIMITS_SHORT: ShortExplainerSpec = {
     },
     {
       label: "숫자",
-      title: "이 글의 숫자에도 경계가 있다",
+      title: "이 사례의 수치를 다른 환경에 적용할 때의 한계",
       subtitle: "가정과 표본",
       diagram: { nodes: [lAct, lWho, lHuman, lOwn, N("log", "로그 문자열", "바깥에서 옴", 0, 2), N("clean", "정화·치환", "양방향 막기", 1, 2), N("num", "적중 80%", "가정", 0, 3, "warn"), N("samp", "26건·20건", "다른 사건", 1, 3, "warn")], edges: [go("a", "h"), go("w", "o"), go("log", "clean")], highlight: ["num", "samp"] },
       takeaway: "**적중 80%**는 가정이고 **26건·20건**은 다른 사건이다",

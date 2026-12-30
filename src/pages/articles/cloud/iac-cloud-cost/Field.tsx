@@ -169,14 +169,14 @@ export default function Field() {
       </section>
 
       <section id="operations" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. 꺼진 기본값은 켜고, 늦은 알림 앞에는 탐지를</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. 기본 설정을 확인하고 청구 알림보다 먼저 비용 증가를 감지한다</h2>
         <ShortExplainer spec={IAC_OPERATIONS} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             7절의 원문에서 기본값과 지연을 확인했으니, 운영에서 할 일은 그 기본값을 바꾸고 지연을 메우는 것이다. 설정에서 출발해 매일 돌리는 점검과 한 사고의 기록을 거쳐 비용 쪽 감시까지 가 보자.
           </p>
 
-          <h3 className="mt-8 text-xl font-semibold">장부 저장소와 직행 길 설정</h3>
+          <h3 className="mt-8 text-xl font-semibold">상태 저장소와 직접 변경 경로를 설정한다</h3>
           <p className="leading-7">
             아래 코드는 운영 네트워크 state를 버전 관리를 켠 버킷에 두고 잠금을 켠 설정, 그리고 3절의 백업을 NAT 대신 보낼 게이트웨이 엔드포인트다. 버킷 이름은 예시다.
           </p>
@@ -190,7 +190,7 @@ export default function Field() {
             반대로 너무 잘게 나누면 state끼리 값을 주고받는 순서를 사람이 기억해야 하고, 출력값 이름 하나만 바꿔도 다른 쪽이 조용히 깨진다. 공식 문서는 나누는 이점만 다루고 상한은 제시하지 않으므로 이 비용은 운영자가 직접 재야 한다.
           </p>
 
-          <h3 className="mt-8 text-xl font-semibold">매일 돌리는 drift 점검</h3>
+          <h3 className="mt-8 text-xl font-semibold">선언한 설정과 실제 설정의 차이를 매일 확인한다</h3>
           <p className="leading-7">
             매일 새벽 plan을 -detailed-exitcode로 돌리고 종료 코드 2가 나오면 알림을 보낸다. 아래 첫 출력은 장부가 맞는 날의 모습이고, 둘째는 장부 없이 새 컴퓨터에서 돌린 경우다.
           </p>
@@ -207,7 +207,7 @@ export default function Field() {
             plan을 읽다가 DB, 디스크, 버킷 같은 상태 있는 리소스에 -/+ 교체 표시나 must be replaced가 보이면 무조건 멈춤 신호다. 리뷰한 plan은 -out으로 저장해 그 파일 그대로 apply해야 리뷰한 것과 다른 일이 일어나지 않는다.
           </p>
 
-          <h3 className="mt-8 text-xl font-semibold">장부 사고 한 건을 끝까지 따라가는 기록</h3>
+          <h3 className="mt-8 text-xl font-semibold">상태 파일과 관련된 사고의 진행 기록</h3>
           <p className="leading-7">
             1절의 사고를 공개된 글의 순서대로 옮기면 아래와 같다(경험담). 증상에서 재발 방지까지가 각각 다른 칸의 보호 장치에 대응한다.
           </p>
@@ -222,7 +222,7 @@ export default function Field() {
             삭제 보호를 양쪽에 거는 데는 이유가 있다. 공식 문서에 따르면 도구의 prevent_destroy는 리소스 블록을 코드에서 지우는 순간 보호도 함께 사라진다. 코드 정리 PR이 보호 해제 PR이 될 수 있는 셈이라, 그 빈틈은 클라우드 API 쪽 삭제 보호가 막는다.
           </p>
 
-          <h3 className="mt-8 text-xl font-semibold">늦은 청구 알림 앞에 두는 감시</h3>
+          <h3 className="mt-8 text-xl font-semibold">청구 알림이 오기 전에 비용 증가를 감지하는 방법</h3>
           <p className="leading-7">
             예산 알림이 12시간 늦게 오면 그 사이에 얼마가 쌓일까? 시간당 4달러짜리 서버(가정) 100대가 떴다면 시간당 400달러이고, 갱신 12시간에 야간 대응 6시간을 더한 18시간이면 7,200달러다.
           </p>
@@ -239,7 +239,7 @@ export default function Field() {
             가장 확실한 방법은 새어 나갈 장기 키를 아예 만들지 않는 것이다. 사람은 SSO로 몇 시간짜리 세션을 받고 자동 빌드는 OIDC로 역할을 맡아 짧은 토큰을 받게 하면, 어딘가 박힌 키를 찾아 회전하는 일 자체가 사라진다.
           </p>
 
-          <h3 className="mt-8 text-xl font-semibold">새 계정과 새 state를 만들 때의 점검표</h3>
+          <h3 className="mt-8 text-xl font-semibold">새 계정과 상태 파일을 만들 때의 점검표</h3>
           <ol>
             <li>state 버킷에 버전 관리와 암호화를 켜고, 백엔드 설정에 use_lockfile = true를 넣었는지 확인한다.</li>
             <li>state 버킷 읽기 권한을 비밀 저장소와 같은 수준으로 좁히고 접근 감사 로그를 켠다.</li>

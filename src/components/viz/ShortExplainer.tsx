@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode, type Ref } from "react";
 import { useParams } from "react-router-dom";
 import { pulseLegend } from "./short-explainer-legend.ts";
 import { motion, useInView, useReducedMotion } from "framer-motion";
@@ -6,9 +6,8 @@ import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/Animate
 import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import { ARTICLE_HEAD_SCENE_MAX, checkShortExplainer, shortSceneRef } from "./short-explainer-check.ts";
-import { SHORT_ARROW, layoutShortDiagram, zoomOrigin, type LaidText } from "./short-explainer-layout.ts";
+import { SHORT_ARROW, layoutShortScenes, zoomOrigin, type LaidText, type ShortLayout } from "./short-explainer-layout.ts";
 import {
-  SHORT_VIEW_HEIGHT,
   SHORT_VIEW_WIDTH,
   type ShortDiagram,
   type ShortExplainerSpec,
@@ -152,12 +151,16 @@ function textColor(text: LaidText) {
 
 function Diagram({
   diagram,
+  layout,
+  stageHeight,
   animate,
   active,
   zoomEnter,
   title,
 }: {
   diagram: ShortDiagram;
+  layout: ShortLayout;
+  stageHeight: number;
   animate: boolean;
   active: boolean;
   /** 앞 장면과 확대 경로가 달라 이번 장면에서 확대해 들어가는가 */
@@ -165,7 +168,6 @@ function Diagram({
   title: string;
 }) {
   const markerId = useId().replace(/:/g, "");
-  const layout = layoutShortDiagram(diagram);
   const { view } = layout;
   const zoom = diagram.zoom;
   const { x: originX, y: originY } = zoomOrigin(view, zoom);
@@ -237,7 +239,7 @@ function Diagram({
       data-fit={layout.fit.toFixed(3)}
       data-zoom-from={zoomEnter && zoom?.sourceView ? [originX, originY].join(" ") : undefined}
       className="mx-auto block h-auto w-full max-w-[360px]"
-      style={{ aspectRatio: `${SHORT_VIEW_WIDTH} / ${SHORT_VIEW_HEIGHT}` }}
+      style={{ aspectRatio: `${SHORT_VIEW_WIDTH} / ${stageHeight}` }}
     >
       <defs>
         <marker id={markerId} viewBox="0 0 10 10" refX={10} refY={5} markerWidth={SHORT_ARROW} markerHeight={SHORT_ARROW} markerUnits="userSpaceOnUse" orient="auto">
@@ -289,6 +291,8 @@ function Legend({ kinds }: { kinds: ReadonlySet<ShortPulseKind> }) {
 
 function SceneCard({
   spec,
+  layout,
+  stageHeight,
   scene,
   index,
   animate,
@@ -299,6 +303,8 @@ function SceneCard({
   articleHead,
 }: {
   articleHead: boolean;
+  layout: ShortLayout;
+  stageHeight: number;
   zoomEnter: boolean;
   spec: ShortExplainerSpec;
   scene: ShortScene;
@@ -310,16 +316,25 @@ function SceneCard({
 }) {
   const zoom = scene.diagram.zoom;
   const diagram = (
-    <Diagram diagram={scene.diagram} animate={animate} active={active} zoomEnter={zoomEnter} title={`${spec.question} — 장면 ${index + 1}: ${scene.title}`} />
+    <Diagram
+      diagram={scene.diagram}
+      layout={layout}
+      stageHeight={stageHeight}
+      animate={animate}
+      active={active}
+      zoomEnter={zoomEnter}
+      title={`${spec.question} — 장면 ${index + 1}: ${scene.title}`}
+    />
   );
   return (
     <div
+      data-article-scene={articleHead ? "" : undefined}
       className={articleHead
         ? "flex min-w-0 flex-col gap-2 @min-[540px]:grid @min-[540px]:grid-cols-[minmax(288px,55%)_minmax(0,1fr)] @min-[540px]:gap-x-5"
         : "flex min-w-0 flex-col gap-2.5 sm:gap-3"}
     >
       {articleHead && diagram}
-      <div className={articleHead ? "flex min-w-0 flex-col gap-2 self-center @min-[540px]:gap-3" : "contents"}>
+      <div className={articleHead ? "flex min-w-0 max-w-full flex-col gap-2 self-center @min-[540px]:gap-3" : "contents"}>
         <div>
           <p data-se-text="title" className="text-[20px] font-black leading-7" style={{ color: COLOR.text }}>
             {scene.title}
@@ -462,12 +477,31 @@ function useSpeech(enabled: boolean, text: string) {
   }, [enabled, text]);
 }
 
+// 짧은 화면에서 브라우저가 탭으로 찾은 버튼만 드러내면 그림 첫 줄이
+// 고정 머리글 뒤에 숨는다. 버튼까지 함께 보일 때에만 가려진 만큼 되돌린다.
+function showKeyboardScene({ currentTarget, target }: FocusEvent<HTMLDivElement>) {
+  if (target !== currentTarget && !target.closest("[data-viz-mobile-controls]")) return;
+  requestAnimationFrame(() => {
+    if (!target.matches(":focus-visible")) return;
+    const controls = currentTarget.querySelector("[data-viz-mobile-controls]");
+    if (!controls?.getClientRects().length) return;
+    const image = currentTarget.querySelector('.article-scenes > :not([inert]) svg[role="img"]');
+    if (!image) return;
+    const header = document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0;
+    const distance = Math.ceil(header + 2 - image.getBoundingClientRect().top);
+    if (distance > 0 && controls.getBoundingClientRect().bottom + distance <= window.innerHeight) {
+      window.scrollBy({ top: -distance, behavior: "instant" });
+    }
+  });
+}
+
 export default function ShortExplainer({
   spec,
   autoPlay = true,
   articleHead = false,
   showZoomPath = !articleHead,
   initialScene = 0,
+  playbackRef,
   onSceneChange,
 }: {
   spec: ShortExplainerSpec;
@@ -479,9 +513,16 @@ export default function ShortExplainer({
   showZoomPath?: boolean;
   /** 처음 보일 장면 번호(생략하면 첫 장면). 책 목차의 "지금 위치"가 쓴다. */
   initialScene?: number;
+  /** 절로 가는 버튼이 가리키는 장면을 독자가 누르기 전에 바꾸지 않는다. */
+  playbackRef?: Ref<{ pause: () => void }>;
   /** 보이는 장면이 바뀔 때 부르는 알림. 카드 밖에서 장면마다 다른 줄(예: 이 장면의 글 링크)을 그릴 때 쓴다. */
   onSceneChange?: (index: number) => void;
 }) {
+  const articlePlayer = articleHead && !showZoomPath;
+  const { layouts, height } = useMemo(
+    () => layoutShortScenes(spec.scenes.map((item) => item.diagram), articlePlayer),
+    [spec.scenes, articlePlayer],
+  );
   const durations = spec.scenes.map(sceneDurationMs);
   const [interval, setIntervalMs] = useState(durations[0]);
   const scene = useAnimatedScenes(spec.scenes.length, interval, { loop: false, initialActive: initialScene, scenesStacked: true });
@@ -490,6 +531,12 @@ export default function ShortExplainer({
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { amount: 0.2 });
   const startedRef = useRef(false);
+  useImperativeHandle(playbackRef, () => ({
+    pause() {
+      startedRef.current = true;
+      setPlaying(false);
+    },
+  }), [setPlaying]);
   const [speak, setSpeak] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
 
@@ -555,6 +602,11 @@ export default function ShortExplainer({
       {speak ? "읽기 끄기" : "읽어 주기"}
     </button>
   );
+  const count = (
+    <span data-scene-count data-se-text="small" className="shrink-0 whitespace-nowrap text-[14px] tabular-nums" style={{ color: COLOR.faint }}>
+      {ordinal}/{spec.scenes.length}
+    </span>
+  );
   const toolbar = (
     <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">
       {articleHead ? speechButton : (
@@ -571,9 +623,7 @@ export default function ShortExplainer({
         <SceneRefChip refCode={refCode} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`}>
           {refCode.slice(0, refCode.lastIndexOf("-") + 1)}{ordinal}
         </SceneRefChip>
-        <span data-scene-count data-se-text="small" className="shrink-0 whitespace-nowrap text-[14px] tabular-nums" style={{ color: COLOR.faint }}>
-          {ordinal}/{spec.scenes.length}
-        </span>
+        {!articlePlayer && count}
       </div>
     </div>
   );
@@ -583,9 +633,11 @@ export default function ShortExplainer({
       <div data-viz-canvas className={articleHead ? "min-w-0" : "min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-1 sm:px-5 sm:py-3"}>
         <div
           ref={rootRef}
+          data-article-player={articlePlayer ? "" : undefined}
           id={scene.playbackId}
           role="group"
           tabIndex={0}
+          onFocus={articlePlayer ? showKeyboardScene : undefined}
           onKeyDown={scene.onKeyDown}
           aria-label={`쇼츠형 설명: ${spec.question}`}
           className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
@@ -606,7 +658,8 @@ export default function ShortExplainer({
               </p>
               {!articleHead && speechButton}
             </div>
-            <div className="flex gap-1" aria-hidden="true">
+            <div data-article-progress={articlePlayer ? "" : undefined} className="flex items-center gap-1" aria-hidden={!articlePlayer}>
+              {articlePlayer && count}
               {spec.scenes.map((_, i) => (
                 <div key={i} className="h-1 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: "#1e293b" }}>
                   {i < active && <div className="h-full w-full" style={{ backgroundColor: COLOR.accent }} />}
@@ -627,13 +680,15 @@ export default function ShortExplainer({
               ))}
             </div>
             <StableSceneStack
-              className={articleHead ? "@container" : undefined}
+              className={articleHead ? "@container article-scenes" : undefined}
               active={active}
               scenes={spec.scenes.map((s, i) => (
                 <SceneCard
                   key={s.label}
                   spec={spec}
                   scene={s}
+                  layout={layouts[i]}
+                  stageHeight={height}
                   index={i}
                   active={i === active}
                   animate={animate && i === active}
@@ -646,7 +701,7 @@ export default function ShortExplainer({
             />
             {articleHead && toolbar}
           </div>
-          <AnimatedSceneControls {...scene} labels={labels} />
+          <AnimatedSceneControls {...scene} labels={labels} keepStepFocus={articlePlayer} />
           <StaticSceneList labels={labels} notes={notes} />
         </div>
       </div>

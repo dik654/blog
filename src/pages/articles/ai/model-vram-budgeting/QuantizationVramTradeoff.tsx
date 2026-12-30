@@ -13,7 +13,7 @@ export default function QuantizationVramTradeoff() {
   return (
     <section id="quantization-vram-tradeoff" className="scroll-mt-20 space-y-7">
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h2>Q8과 NVFP4, payload에 scale을 얹은 두 폭</h2>
+        <h2>Q8과 NVFP4에서 배율을 저장하는 데 드는 추가 공간</h2>
       </div>
       <BlockScaleBitsViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">

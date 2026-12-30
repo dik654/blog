@@ -144,9 +144,9 @@ export default function Motif3ArchitectureArticle() {
           interpretation="네 stream은 네 개의 독립 모델이 아니다. 같은 layer 안에서 정보가 지나갈 residual width를 늘리고, 제약된 mixing으로 update source를 다시 배치한다."
         />
         <p className="text-sm leading-7 text-muted-foreground">
-          H_res를 doubly-stochastic 행렬로 제한하는 원리와, 이 제약이 없을 때 층을 쌓을수록 신호가 폭발하는 이유는
-          <Link className="text-primary hover:underline" to="/cs/ai/hyper-connections-residual-streams"> hyper-connection·mHC 글</Link>이
-          정본으로 다룬다. 이 절이 맡는 것은 그 위에 얹은 post multiplier 2→1 annealing, 곧 Motif 3 고유의 변형뿐이다.
+          H_res를 이중 확률 행렬로 제한하는 원리와 이 제약이 없을 때 신호가 급격히 커질 수 있는 이유는
+          <Link className="text-primary hover:underline" to="/cs/ai/hyper-connections-residual-streams"> 하이퍼 연결과 mHC를 설명한 글</Link>에서
+          다룬다. 여기서는 Motif 3에서 후단 배율을 2에서 1로 서서히 낮추는 방법을 살핀다.
         </p>
       </section>
 

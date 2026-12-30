@@ -14,7 +14,7 @@ export default function GRPOProcess({
   return (
     <section id="grpo-process" data-teach-level="mechanism" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        GRPO는 현재 policy의 completion을 같은 prompt 안에서 상대 비교한다
+        GRPO는 현재 정책이 같은 질문에 내놓은 응답끼리 비교한다
       </h2>
 
       <OnlineLoopViz />
@@ -103,7 +103,7 @@ export default function GRPOProcess({
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Advantage가 정해져도 policy를 얼마나 움직일지는 별도 문제다</h3>
+        <h3>행동의 상대적 이점을 구한 뒤 정책을 얼마나 바꿀지 정한다</h3>
       </div>
 
       <ClipSurrogateViz />
@@ -185,7 +185,7 @@ c_{i,t}&=\underbrace{\operatorname{clip}(\rho_{i,t},1-\epsilon,1+\epsilon)}_{\te
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>긴 reasoning에서는 loss normalization도 학습 신호다</h3>
+        <h3>긴 풀이에서는 손실을 정규화하는 방식도 학습에 영향을 준다</h3>
       </div>
 
       <LossAggregationViz />
@@ -195,7 +195,7 @@ c_{i,t}&=\underbrace{\operatorname{clip}(\rho_{i,t},1-\epsilon,1+\epsilon)}_{\te
           처음의 sample-level aggregation이 response length bias를 만들 수 있다는 후속 분석이 나오자, DAPO는 group 전체의 active token 수로 나누는 token-level aggregation을, Dr. GRPO는 고정한 최대 길이로 나누는 방식을 내놓았다. 지금의 TRL 문서도 여러 <code>loss_type</code>을 구분하므로, 과거 recipe와 최신 default를 같은 GRPO로 뭉뚱그리지 않는다.
         </p>
 
-        <h3>Rollout engine과 trainer가 다른 확률을 계산할 수 있다</h3>
+        <h3>응답을 만들 때와 학습할 때 계산한 확률이 다를 수 있다</h3>
         <p className="leading-8">
           vLLM이 sampling한 token의 log-probability와 training framework가 다시 계산한 값은 kernel, precision, 구현 차이 때문에 어긋나기 쉽다. 그러면 이름은 on-policy라도 실제 update에는 distribution mismatch가 생긴다.
         </p>

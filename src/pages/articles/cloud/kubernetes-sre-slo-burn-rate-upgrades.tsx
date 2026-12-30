@@ -51,7 +51,7 @@ function PostmortemRecordViz() {
     ["후속", "담당자·기한·검증 방법"],
   ];
   return (
-    <figure className="not-prose my-6" aria-label="한 장애가 postmortem 기록으로 바뀌는 구조">
+    <figure className="not-prose my-6" aria-label="장애 사례 한 건을 회고 보고서로 정리하는 과정">
       <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
         {items.map(([label, value]) => (
           <div key={label} className="bg-background p-4">
@@ -97,7 +97,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 재고, 약속하고, 깨우고, 바꾸고, 배우는 다섯 칸의 운영 고리</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 측정부터 장애 회고까지 다섯 단계로 운영한다</h2>
           <ShortExplainer spec={SRE_LOOP} />
           <div className={prose}>
             <p>
@@ -115,10 +115,10 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="small-case" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. 30일 99.9%는 43.2분, 곧 259만 번의 실패를 허락한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. 초당 1,000건씩 30일간 성공률 99.9%를 지키려면 전면 중단은 43.2분, 실패는 약 259만 건까지다</h2>
           <figure className="not-prose my-6">
-            <svg viewBox="0 0 480 96" className="h-auto w-full" role="img" aria-label="30일 error budget 2,592,000개 가운데 10분 장애가 쓴 90,000개">
-              <text x="0" y="12" fontSize="10" fontWeight="700" className="fill-foreground">30일 budget = 0.1% × 25억 9,200만 요청 = 2,592,000개</text>
+            <svg viewBox="0 0 480 96" className="h-auto w-full" role="img" aria-label="30일 오류 예산 2,592,000개 가운데 10분 장애가 쓴 90,000개">
+              <text x="0" y="12" fontSize="10" fontWeight="700" className="fill-foreground">30일 오류 예산 = 0.1% × 25억 9,200만 요청 = 2,592,000개</text>
               <rect x="0" y="20" width="480" height="26" rx="4" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="1" />
               <rect x="0" y="20" width="16.7" height="26" rx="2" fill="#dc2626" />
               <line x1="16.7" y1="20" x2="16.7" y2="62" stroke="#dc2626" strokeWidth="1" strokeDasharray="2 2" />
@@ -157,7 +157,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="burn-rate" data-teach-level="1" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 한 시간 창의 2.5% 오류는 허용 속도의 25배, Page의 문턱은 14.4배</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. 한 시간 오류율 2.5%는 허용 속도의 25배로 호출 기준 14.4배를 넘는다</h2>
           <BurnSlopeViz />
           <div className="not-prose my-6 grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center" aria-label="burn rate와 Page 임계값 계산">
             <div className="rounded-xl border border-border p-4 text-center">
@@ -190,8 +190,8 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
             </p>
           </div>
           <ExplainedFormula
-            question="어떤 창에서 burn rate 몇 배가 budget 몇 %를 쓸까?"
-            idea="burn rate는 허용 속도의 배수이고, 창 길이를 SLO 기간으로 나눈 비율에 이 배수를 곱한 만큼 budget을 쓴다."
+            question="측정 구간과 소진율에 따라 오류 예산을 몇 % 쓰게 될까?"
+            idea="소진율은 허용한 속도의 몇 배로 오류 예산을 쓰는지 나타낸다. 측정 구간의 길이를 SLO 기간으로 나눈 값에 이 배수를 곱하면 그동안 쓴 예산의 비율이 나온다."
             formula={"\\text{consumed}=\\text{burn rate}\\times\\frac{\\text{window}}{\\text{period}}"}
             annotatedFormula={"\\underbrace{\\text{consumed}}_{\\text{budget 중 쓴 비율}}=\\underbrace{\\text{burn rate}}_{\\text{실패율}\\div(1-\\text{SLO})}\\times\\underbrace{\\frac{\\text{window}}{\\text{period}}}_{\\text{창이 기간에서 차지하는 몫}}"}
             operations={[
@@ -201,7 +201,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
             ]}
             terms={[
               { symbol: "\\text{window}", name: "경보 창", description: "실패율을 평균 내는 시간 길이. 1시간, 6시간, 3일처럼 SLO 기간보다 훨씬 짧다." },
-              { symbol: "\\text{period}", name: "SLO 기간", description: "budget을 세는 전체 기간으로, 이 글에서는 30일 = 720시간이다." },
+              { symbol: "\\text{period}", name: "SLO 기간", description: "오류 예산을 계산하는 전체 기간이다. 이 글에서는 30일 = 720시간이다." },
               { symbol: "1-\\text{SLO}", name: "허용 실패 비율", description: "99.9%면 0.001이다. 임계값은 burn rate × 0.001로 적는다." },
             ]}
             assumptions={["창 안에서 트래픽이 일정하다고 본다. 트래픽이 적은 새벽에는 같은 실패 수가 더 높은 비율로 보인다."]}
@@ -209,7 +209,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
           />
           <CalculationWalkthrough
             title="Workbook Table 5-8의 세 줄을 다시 계산하기"
-            question="2% in 1h, 5% in 6h, 10% in 3d는 각각 burn rate 몇 배일까?"
+            question="1시간에 2%, 6시간에 5%, 3일에 10%를 쓰면 각각 소진율이 몇 배일까?"
             scope="SLO 기간 30일 = 720시간. 소비 비율을 먼저 정하고 burn rate를 거꾸로 구한다."
             steps={[
               { label: "Page · 1시간", expression: "0.02 × 720 ÷ 1", result: "14.4", reason: "한 시간에 budget 2%를 쓰는 속도다. 이대로면 50시간, 약 2일 만에 budget이 끝난다." },
@@ -228,7 +228,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="names" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. 재는 것은 SLI, 약속은 SLO, 허용량은 budget, 속도는 burn rate</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. SLI와 SLO로 오류 예산과 소진율을 구한다</h2>
           <ShortExplainer spec={SRE_NAMES} />
           <div className={prose}>
             <p>
@@ -255,7 +255,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="multiwindow" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. 긴 창은 충분히 많이 썼는지, 짧은 창은 아직 쓰고 있는지를 따로 묻는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 긴 구간에서는 누적 소진량을, 짧은 구간에서는 계속 소진 중인지 확인한다</h2>
           <BurnRateWindowViz />
           <div className={prose}>
             <p>
@@ -284,7 +284,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="symptom-cause" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. 깨우는 기준은 증상에, 원인 지표는 깨어난 뒤에</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 사용자 증상으로 담당자를 호출하고 원인 지표로 문제를 좁힌다</h2>
           <ShortExplainer spec={SRE_SYMPTOM} />
           <div className={prose}>
             <p>
@@ -334,7 +334,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="budget-policy" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. budget이 남으면 배포하고, 바닥나면 멈춰 복원력에 쓴다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 오류 예산을 다 쓰면 배포를 멈추고 복원력을 높인다</h2>
           <BudgetLedgerViz />
           <div className={prose}>
             <p>
@@ -367,7 +367,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="upgrade-skew" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. 업그레이드는 API server부터 한 단계씩, kubelet은 세 단계까지 뒤처져도 된다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. 업그레이드는 API 서버부터 한 단계씩 하고 kubelet은 최대 세 단계 뒤처질 수 있다</h2>
           <VersionSkewViz />
           <div className={prose}>
             <p>
@@ -423,7 +423,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="toil" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 손으로 반복하는 복구는 toil, controller의 몫</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 반복하는 수동 복구를 컨트롤러에 맡기는 이유</h2>
           <ToilLoopViz />
           <div className={prose}>
             <p>
@@ -462,7 +462,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="postmortem" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">11. postmortem은 사람이 아니라 시스템을 고친다, 기준은 사고 전에</h2>
+          <h2 className="mb-6 text-2xl font-bold">11. 어떤 장애를 회고할지 미리 정하고 시스템 개선에 집중한다</h2>
           <PostmortemRecordViz />
           <div className={prose}>
             <p>
@@ -492,7 +492,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
         </section>
 
         <section id="boundary" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">12. ADR 초안: 사용자 영향으로 경보를 열고 원인 지표로 복구를 판단한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. 경보는 사용자 영향에, 배포는 남은 오류 예산에 맞추는 운영 방안</h2>
           <ShortExplainer spec={SRE_DECISION} />
           <div className="not-prose grid gap-3 md:grid-cols-2">
             {[

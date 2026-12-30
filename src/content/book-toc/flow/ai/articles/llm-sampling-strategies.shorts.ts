@@ -8,7 +8,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 구체물: 문장(속이 빈 분홍 원, 장 그림과 같은 C0·R0 자리)이 다섯 토큰의 분포 [0.50, 0.20, 0.15, 0.10, 0.05]로 나와
  * 온도로 모양이 바뀌고, top-k 또는 top-p로 잘리고, 마지막에 토큰 하나로 고른다.
  * 장 그림 칸 "샘플링"(장의 세 번째 칸, C0·R1)을 확대한 것이라 zoom.origin이 그 칸 가운데(66, 99)이고 경로가 "1권 이론 › 토큰 하나 › 샘플링"이다.
- * 앞 칸(tokenizer)에서 번호 열을 받아 모델이 낸 분포가 이 글의 입력이고, 다음 칸에 고른 토큰 하나를 넘긴다.
+ * 모델이 낸 확률 분포에서 토큰 하나를 뽑는다. 마지막 장면에서는 이 선택과 완성된 후보들 중 답 하나를 고르는 일을 비교한다.
  * 본문 대응: 장면 순서와 숫자는 각 절(problem·temperature·top-k·top-p·test-time-compute)의 예시와 같다. 숫자는 모두 글의 설명용 값이다.
  */
 const ZOOM = { path: ["1권 이론", "토큰 하나", "샘플링"], origin: { x: 66, y: 99 } } as const;
@@ -91,18 +91,23 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "연산",
-      title: "추론에서 연산을 더 쓰면 후보를 여러 개 뽑아 하나를 고를 수 있다",
-      subtitle: "Test-time compute 절 · 연산을 더 쓴다",
+      title: "토큰을 하나 고르는 일과 답을 하나 고르는 일은 다르다",
+      subtitle: "추론할 때 계산을 더 쓰는 예",
       diagram: {
-        nodes: [SENT("토큰 하나"), TOPP(), N("many", "후보 여러 개", "연산을 더 씀", C[0], R[3], "accent"), N("pick", "다음 토큰", "고른 토큰 하나", C[1], R[3], "store")],
-        edges: [{ from: "topp", to: "pick", label: "하나 뽑음" }, { from: "many", to: "pick" }],
+        nodes: [
+          SENT("한 단계의 분포"),
+          N("token", "다음 토큰", "하나 뽑기", C[1], R[0], "store"),
+          N("many", "답 후보 여러 개", "top-p=0.9", C[0], R[1], "accent"),
+          N("pick", "선택한 답", "하나 고르기", C[1], R[1], "store"),
+        ],
+        edges: [{ from: "sent", to: "token" }, { from: "many", to: "pick" }],
         pulses: [{ from: "many", to: "pick", kind: "request" }],
         zoom: ZOOM,
-        highlight: ["many", "pick"],
+        highlight: ["token", "pick"],
       },
-      takeaway: "**후보 여러 개**에 연산을 더 써서 **다음 토큰**의 품질을 산다",
-      narration: "같은 top-p=0.9 설정으로 후보를 하나만 뽑을 수도, 여러 개 뽑아 그중 하나를 고를 수도 있다. Snell 외(2024)는 난이도에 맞춘 배분이 고정 배분보다 최대 4배 효율적이라고 보고했고, 고르는 방법은 다음 글이 다룬다.",
-      mentions: ["top-p", "후보 여러 개", "다음 토큰"],
+      takeaway: "**답 후보 여러 개**를 만들어 비교할 수도 있다",
+      narration: "문장을 이어 갈 때는 한 단계마다 다음 토큰 하나를 뽑는다. 같은 top-p=0.9 설정으로 답 후보 여러 개를 만들어 비교할 수도 있다. Snell 외(2024)는 문제 난이도에 맞춰 계산량을 나눈 전략의 효율이 고정 배분보다 최대 4배 높았다고 보고했다.",
+      mentions: ["문장", "다음 토큰", "답 후보 여러 개"],
     },
   ],
 };

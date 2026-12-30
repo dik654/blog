@@ -7,7 +7,7 @@ export default function ServingDeployment() {
   return (
     <section id="serving-deployment" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        배포 완료는 process 시작이 아니라 안전한 traffic 전환이다
+        새 모델로 요청을 안전하게 넘겨야 배포가 끝난다
       </h2>
 
       <DeploymentLifecycleViz />
@@ -23,7 +23,7 @@ export default function ServingDeployment() {
 
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Startup, readiness, liveness는 서로 다른 검사다</h3>
+        <h3>시작과 준비, 생존 여부는 서로 다른 검사로 확인한다</h3>
         <p className="leading-8">
           Kubernetes는 startup probe가 성공하기 전까지 readiness와 liveness probe를 돌리지 않는다.</p>
         <p className="leading-8">
@@ -75,20 +75,20 @@ T_{\mathrm{start}}&\approx T_{\mathrm{delay}}\\
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Readiness는 첫 admission뿐 아니라 overload와 drain에도 쓴다</h3>
+        <h3>준비 상태 검사는 첫 요청을 받을 때와 과부하가 생기거나 요청을 비울 때도 쓴다</h3>
         <p className="leading-8">
           Readiness endpoint가 확인할 것은 HTTP process의 응답이 아니라 model·tokenizer·worker가 같은 version으로 준비돼 새 요청을 받을 수 있는지다.</p>
         <p className="leading-8">
           종료할 때는 새 admission부터 막고, EndpointSlice와 load balancer에 전파될 시간을 둔 뒤 진행 중인 stream에 grace period를 준다. 강제 종료까지 남은 시간보다 stream 수명이 길 수 있다면 application-level cancellation과 resume 정책도 필요하다.
         </p>
 
-        <h3>Canary에서는 오류율과 함께 behavior·capacity 회귀도 본다</h3>
+        <h3>소규모 배포에서는 오류율과 모델 행동, 처리 용량을 함께 본다</h3>
         <p className="leading-8">
           새 artifact의 smoke test는 schema, tool call, 대표 context, stop condition을 검사한다. Canary traffic에서는 같은 workload bucket의 TTFT·TPOT·error·output format·quality proxy와 tokens/GPU-second를 이전 version과 견준다. 성공률만 보면 tokenizer 변경이나 KV capacity 감소처럼 늦게 드러나는 회귀를 놓칠 수 있다.
         </p>
 
         <h3>
-          HPA는 metric을 replica 비율로 바꾸는 intermittent control loop다
+          HPA는 지표를 주기적으로 읽어 복제본 수를 조정한다
         </h3>
         <p className="leading-8">
           Kubernetes HPA는 기본적으로 일정 주기마다 metric을 읽어 현재 replica 수에 비율을 곱한다. <code>autoscaling/v2</code>는 custom metric을 쓸 수 있어 CPU 대신 waiting requests나 queue time을 걸 수 있는데, 그 metric은 replica가 늘면 줄어드는 성질이어야 한다.</p>

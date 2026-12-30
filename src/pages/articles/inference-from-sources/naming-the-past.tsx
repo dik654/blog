@@ -58,7 +58,7 @@ export default function NamingThePastArticle() {
 
       <section id="four-names" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 1. 한 대상에 붙은 네 이름
+          1. 한 대상에 붙은 네 이름
         </h2>
         <FourNamesViz />
 
@@ -121,7 +121,7 @@ export default function NamingThePastArticle() {
 
       <section id="what-the-name-adds" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 2. 법전이라는 이름에서 떠올릴 네 기대
+          2. 법전이라는 이름에서 떠올릴 네 기대
         </h2>
         <WhatTheNameAddsViz />
 
@@ -162,7 +162,7 @@ export default function NamingThePastArticle() {
 
       <section id="imposed-structure" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 3. 장과 조항 번호는 누가 붙였을까
+          3. 장과 조항 번호는 누가 붙였을까
         </h2>
         <ShortExplainer spec={NAMING_NUMBER_SHORT} />
 
@@ -220,7 +220,7 @@ export default function NamingThePastArticle() {
 
       <section id="translated-words" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 4. 번역어가 조용히 하는 같은 일
+          4. 번역어를 고르면 옛 신분이 어떻게 달리 보일까?
         </h2>
         <ShortExplainer spec={NAMING_TRANS_SHORT} />
 
@@ -289,16 +289,16 @@ export default function NamingThePastArticle() {
           </h3>
 
           <p className="leading-7">
-            1. 이 대상에 붙은 네 이름을 붙은 순서대로 쓰고, 각각 누가 붙였는지 써 보자. <strong>(답: 부품 1절)</strong>
+            1. 이 대상에 붙은 네 이름을 붙은 순서대로 쓰고, 각각 누가 붙였는지 써 보자. <strong>(답: 1절)</strong>
           </p>
 
           <p className="leading-7">
-            2. 법전이라는 표제에서 떠올릴 네 질문 가운데 사료가 직접 답하는 것은 무엇일까? <strong>(답: 부품 2절)</strong>
+            2. 법전이라는 표제에서 떠올릴 네 질문 가운데 사료가 직접 답하는 것은 무엇일까? <strong>(답: 2절)</strong>
           </p>
 
           <p className="leading-7">
             3. 번역어가 이름보다 알아채기 어려운 까닭은 무엇일까?{" "}
-            <strong>(답: 부품 4절)</strong>
+            <strong>(답: 4절)</strong>
           </p>
         </div>
 

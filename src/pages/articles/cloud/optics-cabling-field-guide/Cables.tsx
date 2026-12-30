@@ -9,7 +9,7 @@ export default function Cables() {
   return (
     <>
       <section id="copper-ladder" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. DAC로 될까, AOC까지 가야 할까</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. DAC로 충분할까, AOC를 써야 할까?</h2>
         <ShortExplainer spec={LADDER_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">

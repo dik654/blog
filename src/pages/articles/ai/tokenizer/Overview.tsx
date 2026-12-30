@@ -22,12 +22,12 @@ export default function Overview() {
       <ShortExplainer spec={UNITS_SHORT} />
       <div className={PROSE}>
         <p>
-          이 차이가 낯설다면 <Link to="/cs/ai/text-unicode-encoding">문자·Unicode·UTF-8 정본 글</Link>에서 bit와 byte부터 확인할 수 있다. NFKC는 폭이나 위첨자 같은 compatibility 차이를 합쳐 주므로 검색에는 유용하지만, code나 식별자처럼 원문을 그대로 복원해야 하는 작업에서는 의미 있는 차이까지 지울 수 있다.
+          <Link to="/cs/ai/text-unicode-encoding">문자와 UTF-8</Link>에서 비트와 바이트부터 살펴볼 수 있다. NFKC는 글자 폭이나 위첨자처럼 표기가 달라도 같은 문자로 취급할 수 있는 것들을 하나로 합친다. 검색에는 유용하지만 코드나 식별자처럼 원문을 그대로 복원해야 할 때는 의미 있는 차이까지 지울 수 있다.
         </p>
         <p>
           <a href="https://www.unicode.org/reports/tr15/" target="_blank" rel="noreferrer">Unicode normalization 규격</a>은 canonical equivalence와 compatibility equivalence를 구분한다. normalizer를 바꾸면 token 수만이 아니라 원문 offset, span label, exact round-trip도 달라질 수 있으므로 목적에 맞는 보존 계약을 먼저 정한다.
         </p>
-        <h3 id="token-id-embedding-matrix" className="scroll-mt-20">Token ID는 vocabulary 색인이고 embedding matrix는 그 표다</h3>
+        <h3 id="token-id-embedding-matrix" className="scroll-mt-20">토큰 번호로 임베딩 행렬에서 해당 행을 찾는다</h3>
         <p className="leading-7">
           tokenizer는 고정한 vocabulary 안에서 token마다 정수 색인을 매긴다. 이것이 token ID다. vocabulary가 128,000개 항목이면 ID는 0부터 127,999까지이고, 같은 문자열이라도 tokenizer 버전이 바뀌면 다른 ID를 받을 수 있다.
         </p>

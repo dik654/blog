@@ -35,7 +35,7 @@ export default function Address() {
   return (
     <>
       <section id="mask-gateway" data-teach-level="1" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 마스크나 게이트웨이를 잘못 넣으면 일부만 안 된다</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 마스크나 게이트웨이 설정이 틀리면 일부 주소에만 연결되지 않는다</h2>
         <ShortExplainer spec={WRONG_MASK_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

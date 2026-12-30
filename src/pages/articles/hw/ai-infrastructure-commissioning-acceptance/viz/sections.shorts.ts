@@ -151,7 +151,7 @@ export const ACC_CSAP_SHORT: ShortExplainerSpec = {
 export const ACC_SOAK_SHORT: ShortExplainerSpec = {
   id: "acc-soak",
   tag: "운영 위험",
-  question: "pass 뒤에 남는 것은?",
+  question: "시험 통과 뒤 무엇을 남길까?",
   scenes: chain([
     ["한 번 pass", "짧은 측정", "초기 기준선을 얻었다", "benchmark", "**한 번 pass**는 기준선일 뿐이다", "짧은 benchmark의 한 번 pass는 초기 성능 기준선이다."],
     ["남는 위험", "열·link", "시간이 지나야 보인다", "ECC·checkpoint", "**남는 위험**이 따로 있다", "장시간 열 포화, 간헐 ECC·link 오류, checkpoint 복구, patch 뒤 성능 후퇴는 남는 위험이다.", "warn"],

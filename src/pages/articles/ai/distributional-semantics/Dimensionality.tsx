@@ -9,7 +9,7 @@ export default function Dimensionality() {
   return (
     <section id="dimensionality" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        넓고 희소한 행렬을 SVD로 공유 방향에 압축하면 무엇이 남을까?
+        차원이 크고 희소한 행렬을 SVD로 압축하면 어떤 차이가 사라질까?
       </h2>
 
       <ShortExplainer spec={DISTRIBUTIONAL_SVD_SHORT} />
@@ -25,10 +25,10 @@ export default function Dimensionality() {
           matrix에 적용한 것이다.
         </p>
         <p>
-          matrix·rank·SVD 자체의 계산과 Eckart–Young 정리의 전제가 낯설면
-          <Link to="/cs/ai/math-matrices-svd"> 행렬·SVD 정본</Link>에서 2×2 예부터
-          확인하면 된다. 여기서는 이미 정의된 factorization을 word–context
-          measurement에 적용할 때 생기는 의미와 평가 경계에 집중한다.
+          행렬의 랭크와 SVD 계산, Eckart–Young 정리의 전제가 낯설면
+          <Link to="/cs/ai/math-matrices-svd"> 행렬과 SVD를 설명한 글</Link>에서 2×2 예부터
+          확인할 수 있다. 여기서는 단어와 문맥을 센 행렬을 분해했을 때
+          무엇을 알 수 있고 어떤 차이가 사라지는지 살핀다.
         </p>
       </div>
 

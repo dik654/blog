@@ -48,7 +48,7 @@ export default function LoadEmaViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="load average 고정소수점 감쇠"
+        aria-label="부하 평균이 고정소수점 계산으로 줄어드는 과정"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

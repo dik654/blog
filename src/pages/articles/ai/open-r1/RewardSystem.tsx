@@ -12,7 +12,7 @@ export default function RewardSystem({
   return (
     <section id="reward-system" data-teach-level="failure" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Verifiable reward는 답을 자동 채점할 뿐 reasoning 전체를 증명하지 않는다
+        답을 자동 채점하면 풀이 과정까지 검증할 수 있을까?
       </h2>
 
       <RewardBoundaryViz />
@@ -76,13 +76,13 @@ export default function RewardSystem({
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3>
-          Format reward는 accessibility를 돕지만 correctness를 대체하지 않는다
+          형식에 보상을 주면 채점하기 쉬워지지만 정답 여부는 따로 확인해야 한다
         </h3>
         <p className="leading-8">
           <code>&lt;think&gt;</code>·<code>&lt;answer&gt;</code> tag를 맞추면 parsing과 evaluation은 쉬워진다. 그러나 tag 안에 긴 text가 있다고 그 과정이 faithful하거나 정답에 기여했다는 뜻은 아니다. Correctness와 format은 나눠 보고하고, 빈 answer·반복 token·쓸데없이 긴 trace가 형식 점수를 얻는 shortcut은 adversarial example로 검사한다.
         </p>
 
-        <h3>Code reward는 sandbox를 training system의 일부로 만든다</h3>
+        <h3>코드 실행 결과로 보상을 줄 때는 격리된 실행 환경도 학습에 필요하다</h3>
         <p className="leading-8">
           Open-R1은 competitive programming solution을 test case로 실행하는 reward와 여러 sandbox provider를 지원한다. 이때 timeout, network egress, filesystem, secret, nondeterminism도 reward 함수의 일부가 된다.
         </p>
@@ -91,7 +91,7 @@ export default function RewardSystem({
           <a href="/cs/ai/agent-sandbox-security">에이전트 sandbox 보안</a>에서 이어진다.
         </p>
 
-        <h3>Reward hacking은 높은 점수와 목표 달성을 분리해서 찾는다</h3>
+        <h3>높은 보상을 받은 응답이 실제 목표를 달성했는지 살핀다</h3>
         <p className="leading-8">
           Training reward와 held-out verifier 성능이 함께 오르는지 본다. 다른 parser, 더 강한 hidden test, 사람이 검토한 sample로도 교차 확인한다. 특히 answer length, zero-variance group, parse failure, reward component별 분포를 보면, policy가 문제를 더 잘 푸는 대신 채점기의 빈틈을 배우는 징후가 드러난다.
         </p>

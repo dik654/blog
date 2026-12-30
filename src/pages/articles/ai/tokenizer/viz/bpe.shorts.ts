@@ -12,7 +12,7 @@ const COUNT: ShortNode = N("count", "쌍 세기", "이웃 쌍 빈도", C[1], R[1
 const R0: ShortNode = N("r0", "rank 0", "e r → er", C[0], R[1], "store");
 const R1: ShortNode = N("r1", "rank 1", "l o → lo", C[0], R[2], "store");
 const R2: ShortNode = N("r2", "rank 2", "lo w → low", C[1], R[2], "store");
-const BASE: ShortNode = N("base", "시작 알파벳", "바이트 256개", C[1], R[3], "accent");
+const BASE: ShortNode = N("base", "시작 알파벳", "바이트 256개", C[1], R[0], "base");
 
 export const BPE_SHORT: ShortExplainerSpec = {
   id: "tokenizer-bpe",
@@ -58,12 +58,23 @@ export const BPE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "바이트 시작",
-      title: "시작 알파벳을 바이트 256개로 고정한다",
-      subtitle: "어떤 입력도 UNK가 없다",
-      diagram: { nodes: [SEQ("‘안’ EC 95 88"), CORPUS, COUNT, R0, R1, R2, BASE], edges: [{ from: "base", to: "r2", dashed: true }], pulses: [{ from: "base", to: "r2", kind: "payload" }], highlight: ["base"] },
-      takeaway: "**시작 알파벳**이 바이트면 UNK 비율이 0이다",
-      narration: "시작 알파벳을 문자가 아니라 UTF-8 바이트 256개로 고정하면 어떤 입력도 표현되어 UNK 비율이 정확히 0이다. 글자 열은 ‘안’의 EC 95 88 세 바이트에서 출발하고, 드문 글자는 병합 기회가 적어 길게 남을 수 있다.",
-      mentions: ["시작 알파벳", "EC 95 88", "글자 열"],
+      title: "‘안’의 세 바이트를 두 번 합쳐 한 토큰으로 만든다",
+      subtitle: "EC와 95를 먼저 합치는 병합표를 가정한다",
+      diagram: {
+        nodes: [
+          SEQ("‘안’ 한 글자"),
+          BASE,
+          N("bytes", "UTF-8", "EC 95 88", C[1], R[1]),
+          N("r0", "두 토큰", "EC95 · 88", C[0], R[1], "store"),
+          N("r1", "한 토큰", "EC9588", C[0], R[2], "accent"),
+        ],
+        edges: [{ from: "seq", to: "bytes" }, { from: "base", to: "bytes", dashed: true }, { from: "bytes", to: "r0" }, { from: "r0", to: "r1" }],
+        pulses: [{ from: "r0", to: "r1", kind: "payload" }],
+        highlight: ["r0", "r1"],
+      },
+      takeaway: "첫 병합 뒤에는 **두 토큰**, 둘째 병합 뒤에는 **한 토큰**이 남는다",
+      narration: "시작 알파벳에 바이트 256개가 모두 있으면 어떤 입력도 표현할 수 있어 UNK 비율이 0이다. ‘안’을 UTF-8로 쓰면 EC 95 88이다. 이 예에서는 첫 병합으로 EC와 95를 합치고, 둘째 병합으로 EC95와 88을 합친다. 드문 글자는 병합 기회가 적어 여러 토큰으로 남을 수 있다.",
+      mentions: ["시작 알파벳", "UTF-8", "EC 95 88", "두 토큰", "한 토큰"],
     },
   ],
 };

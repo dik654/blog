@@ -259,7 +259,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "svd-shapes",
-    "title": "11 · reduced는 모양을 줄이며 0인 특잇값도 남을 수 있다"
+    "title": "11 · 축소형 SVD에서도 0인 특잇값이 남을 수 있다"
   },
   {
     "id": "low-rank",
@@ -271,7 +271,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "source-code",
-    "title": "14 · PyTorch의 실제 분기는 입력 모양과 bias를 확인한다"
+    "title": "14 · PyTorch는 입력 모양과 편향 유무에 따라 계산 경로를 고른다"
   },
   {
     "id": "applications",
@@ -379,7 +379,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "precision",
-    "title": "7 · 저장하는 소수부 10 bit에 숨은 1이 더해진다"
+    "title": "7 · 저장하는 소수부 10비트에 숨은 1이 더해진다"
   },
   {
     "id": "rounding-trace",
@@ -395,7 +395,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "formats",
-    "title": "11 · 같은 16 bit라도 촘촘함과 범위가 다르다"
+    "title": "11 · 같은 16비트라도 표현 범위와 값 사이의 간격이 다르다"
   },
   {
     "id": "stability",
@@ -503,12 +503,12 @@ export const dlFoundationArticles: Article[] = [
     subcategory: "ai-foundations",
     sections: [
       { id: "overview", title: "화면의 한 글자와 저장 단위 구분" },
-      { id: "bits-bytes", title: "Bit와 byte" },
-      { id: "code-points", title: "Code point와 grapheme cluster" },
-      { id: "utf-8", title: "UTF-8 encoding" },
-      { id: "normalization", title: "Unicode normalization" },
-      { id: "offsets", title: "Offset 좌표와 round-trip" },
-      { id: "applications", title: "Tokenizer로 연결" },
+      { id: "bits-bytes", title: "비트와 바이트" },
+      { id: "code-points", title: "코드 포인트와 문자소 묶음" },
+      { id: "utf-8", title: "UTF-8로 부호화하기" },
+      { id: "normalization", title: "유니코드 정규화" },
+      { id: "offsets", title: "변환 전후의 위치와 원문 복원" },
+      { id: "applications", title: "토크나이저와 모델 입력" },
     ],
     component: () => import("@/pages/articles/ai/text-unicode-encoding"),
   },
@@ -1184,7 +1184,7 @@ export const dlFoundationArticles: Article[] = [
     subcategory: "ai-foundations",
     sections: [
       { id: "overview", title: "선형 결정 경계에서 시작하기" },
-      { id: "convergence", title: "수렴 정리의 전제와 margin" },
+      { id: "convergence", title: "수렴 정리의 전제와 분류 여유" },
       { id: "logic-gates", title: "논리 회로 구현" },
       { id: "limitation", title: "퍼셉트론의 한계" },
       { id: "multilayer", title: "다층 퍼셉트론" },
@@ -1196,10 +1196,10 @@ export const dlFoundationArticles: Article[] = [
     title: "신경망: 퍼셉트론에서 다층 네트워크로",
     subcategory: "ai-foundations",
     sections: [
-      { id: "overview", title: "함수 합성과 learned representation" },
-      { id: "activation", title: "Affine collapse와 비선형성" },
-      { id: "forward", title: "Tensor shape와 signal scale" },
-      { id: "output-layer", title: "Target의 확률 계약" },
+      { id: "overview", title: "함수 합성으로 새 좌표 학습하기" },
+      { id: "activation", title: "비선형 계산이 필요한 이유" },
+      { id: "forward", title: "텐서의 모양과 신호의 크기" },
+      { id: "output-layer", title: "예측 대상과 확률" },
       { id: "mnist", title: "MNIST 실험과 일반화 진단" },
     ],
     component: () => import("@/pages/articles/ai/neural-network"),
@@ -1395,7 +1395,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "tape",
-    "title": "7. 실제 backward에 필요한 값만 저장한다"
+    "title": "7. 역전파에 필요한 값만 저장한다"
   },
   {
     "id": "trace",
@@ -1411,15 +1411,15 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "source-backward",
-    "title": "11. 공식 backward에 돌아온 13을 넣으면 입력별 세 답이 나온다"
+    "title": "11. 공식 예제의 backward에 13을 넣으면 입력별 기울기 세 개가 나온다"
   },
   {
     "id": "save-recompute",
-    "title": "12. 기록을 버리거나 바꿀 때는 같은 forward를 재현해야 한다"
+    "title": "12. 저장한 값을 버리거나 바꾸면 같은 순전파를 재현해야 한다"
   },
   {
     "id": "boundaries",
-    "title": "13. 한 그래프의 경로 합과 여러 backward 호출의 저장 정책을 구별한다"
+    "title": "13. 한 그래프에서 기울기를 더하는 규칙과 여러 번 호출할 때의 누적 방식을 구분한다"
   }
 ],
     component: () => import("@/pages/articles/ai/reverse-mode-autodiff"),
@@ -1451,7 +1451,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "names",
-    "title": "6. Logit은 점수이고 softmax는 공동 몫을 만드는 계산이다"
+    "title": "6. 소프트맥스는 로짓을 합이 1인 확률로 바꾼다"
   },
   {
     "id": "trace",
@@ -1467,7 +1467,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "output-boundary",
-    "title": "10. 합이 1이라는 조건과 실제 정답률은 다른 질문입니다"
+    "title": "10. 합이 1이라는 조건과 실제 정답률은 다른 질문이다"
   }
 ],
     component: () => import("@/pages/articles/ai/softmax"),
@@ -1519,11 +1519,11 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "source-code",
-    "title": "11. 공식 코드의 weight 저장 방향을 바꾸면 같은 gradient가 나온다"
+    "title": "11. 공식 코드에 맞춰 가중치의 저장 방향을 바꾸면 같은 기울기가 나온다"
   },
   {
     "id": "boundaries",
-    "title": "12. Gradient 계산이 끝났다고 학습의 다음 단계까지 검증된 것은 아니다"
+    "title": "12. 기울기를 구한 뒤에는 학습의 다음 단계도 따로 검증한다"
   }
 ],
     component: () => import("@/pages/articles/ai/backprop-optimization"),
@@ -1773,15 +1773,15 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "entropy",
-    "title": "9 · 원래 규칙에 맞춘 평균 길이는 1.5 bit다"
+    "title": "9 · 원래 규칙에 맞춘 평균 길이는 1.5비트다"
   },
   {
     "id": "cross-entropy",
-    "title": "10 · 예측표 Q를 쓰면 평균 비용이 1.75 bit다"
+    "title": "10 · 예측표 Q를 쓰면 평균 비용이 1.75비트다"
   },
   {
     "id": "kl-divergence",
-    "title": "11 · 추가된 0.25 bit는 어느 방향의 차이인가"
+    "title": "11 · 추가된 0.25비트는 어느 방향의 차이일까?"
   },
   {
     "id": "softmax-ce-gradient",
@@ -1861,7 +1861,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "nyquist-boundary",
-    "title": "9 · bin의 번호와 실제 진동수를 구별한다"
+    "title": "9 · 주파수 구간의 번호와 실제 진동수를 구별한다"
   },
   {
     "id": "window",

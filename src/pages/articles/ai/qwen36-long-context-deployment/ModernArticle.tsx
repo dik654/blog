@@ -63,7 +63,7 @@ export default function ModernArticle() {
       <InferenceDeploymentSeriesLocator current="long-context" />
       <section id="overview" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>긴 문맥은 길이 숫자 하나가 아니라 세 가지 문제다</h2>
+          <h2>긴 문맥을 쓸 때는 위치와 메모리, 검색을 따로 확인한다</h2>
         </div>
 
         <ShortExplainer spec={Q36L_THREE_SHORT} />
@@ -139,7 +139,7 @@ export default function ModernArticle() {
 
       <section id="position-modal" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>head의 어느 칸에 위치를 넣을까</h2>
+          <h2>어텐션 헤드의 어느 칸에 위치 정보를 넣을까?</h2>
         </div>
 
         <PartialRopeHeadViz />
@@ -281,7 +281,7 @@ d_{rope}
 
       <section id="memory-profile" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>48 GiB에서 weight를 넣고 남는 칸</h2>
+          <h2>48 GiB에 가중치를 넣으면 얼마나 남을까?</h2>
         </div>
 
         <VramGridViz />
@@ -290,8 +290,8 @@ d_{rope}
           <p className="leading-8">
             Qwen3.6 공식 BF16(숫자당 2byte) payload는 51.75 GiB라서 48 GiB 한 장에는 KV를 따지기도
             전에 들어가지 않는다. 공식 mixed-FP8 payload라면 약 28.75 GiB다. 가중치 byte와
-            GB·GiB를 계산하는 일반 절차의 정본은{" "}
-            <Link to="/cs/ai/model-vram-budgeting">모델 VRAM 계산</Link>이다.
+            GB와 GiB로 용량을 계산하는 방법은{" "}
+            <Link to="/cs/ai/model-vram-budgeting">모델 VRAM 계산</Link>에서 다룬다.
           </p>
         </div>
 
@@ -402,7 +402,7 @@ M_{free}
 
       <section id="release-check" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>지원 길이를 승인하는 네 가지 기록</h2>
+          <h2>지원할 문맥 길이를 정하는 네 가지 기록</h2>
         </div>
         <ShortExplainer spec={Q36L_RELEASE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

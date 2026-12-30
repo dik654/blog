@@ -26,14 +26,14 @@ export default function SparseWindowedAttentionPatternsArticle() {
     <div id="overview" className="space-y-16">
       <LlmArchitectureLocator
         current="sparse"
-        question="n×n attention 연결 가운데 어떤 (query, key) 쌍을 계산하지 않아도 될까?"
-        fixture="10×10 causal mask에서 dense 55칸, window 27칸, window+global 34칸을 같은 좌표로 비교한다."
+        question="n×n 어텐션에서 어떤 질의와 키의 쌍을 계산하지 않아도 될까?"
+        fixture="10×10 인과 마스크에서 전체 55칸, 창 안의 27칸, 창에 전역 연결을 더한 34칸을 같은 좌표로 비교한다."
         parentHref="/cs/ai/attention-theory#self-attention"
-        parentLabel="모든 과거 key를 보는 self-attention mask"
+        parentLabel="과거의 모든 키를 보는 셀프 어텐션 마스크"
       />
       <section id="problem" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Attention은 어디를 볼지 window·sparse·hybrid로 미리 정해 비용을 줄인다
+          어텐션에서 볼 위치를 미리 정해 계산 비용을 줄인다
         </h2>
         <SparseWindowedAttentionPatternsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -65,7 +65,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
 
       <section id="window" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          최근 w개만 보는 sliding-window attention, layer를 쌓아 범위를 넓힌다
+          최근 w개만 보는 슬라이딩 윈도 어텐션도 층을 쌓으면 더 멀리 본다
         </h2>
         <ReceptiveFieldStackViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -133,7 +133,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
 
       <section id="sparse-global" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          window가 못 닿는 거리에 global token 몇 개가 지름길을 놓는다
+          전역 토큰 몇 개로 창 밖의 먼 위치까지 연결한다
         </h2>
         <ShortExplainer spec={SPARSE_GLOBAL_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -215,7 +215,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
 
       <section id="hybrid" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          local과 global을 token이 아니라 layer 단위로 나누는 hybrid attention
+          혼합 어텐션은 가까운 곳을 보는 층과 전체를 보는 층을 나눈다
         </h2>
         <HybridKvTotalViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -274,7 +274,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
 
       <section id="boundary" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          고정 패턴은 설계자가 정하고, Native Sparse Attention은 model이 고른다
+          고정 패턴은 설계자가 정하고 Native Sparse Attention은 모델이 학습해 고른다
         </h2>
         <NsaBranchesViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

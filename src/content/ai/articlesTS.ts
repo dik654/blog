@@ -18,10 +18,10 @@ export const tsArticles: Article[] = [
     title: "LSTM 시계열 예측: window 설계부터 검증까지",
     subcategory: "ai-timeseries",
     sections: [
-      { id: "overview", title: "Forecast contract와 window" },
-      { id: "cell-architecture", title: "Tensor·state·horizon 계약" },
+      { id: "overview", title: "예측 조건과 입력 구간" },
+      { id: "cell-architecture", title: "텐서와 상태, 예측 범위" },
       { id: "training", title: "누출 없는 학습" },
-      { id: "applications", title: "Rolling 평가와 모델 선택" },
+      { id: "applications", title: "예측 시점을 옮겨 가며 모델 평가하기" },
     ],
     component: () => import("@/pages/articles/ai/lstm-timeseries"),
   },

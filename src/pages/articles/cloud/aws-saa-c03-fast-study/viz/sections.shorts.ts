@@ -143,7 +143,7 @@ export const SAA_NEED_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "큐",
-      title: "큐가 폭증을 대신 받는다",
+      title: "큐가 요청을 임시로 보관한다",
       subtitle: "처리할 시간 벌기",
       diagram: {
         nodes: [N("burst", "트래픽 폭증", "짧은 순간", 0, 0), N("q", "큐", "쌓아 둠", 1, 0, "accent"), N("work", "작업자", "차례로 처리", 1, 1)],
@@ -330,7 +330,7 @@ export const SAA_COMPARE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "메시징",
-      title: "SQS, SNS, Kinesis의 방향",
+      title: "SQS, SNS, Kinesis는 데이터를 어디로 보낼까?",
       subtitle: "가져감·밀어냄·순서",
       diagram: {
         nodes: [N("az", "다중 AZ", "고가용성", 0, 0), N("rr", "읽기 복제본", "읽기 확장", 0, 1), N("bk", "백업", "과거 시점", 1, 0), N("rep", "복제", "현재 상태", 1, 1), N("nat", "NAT Gateway", "나가는 출구", 0, 2), N("lb", "Load Balancer", "들어오는 앞문", 1, 2), N("sqs", "SQS·SNS", "가져감·밀어냄", 0, 3, "accent"), N("kin", "Kinesis", "순서 스트림", 1, 3, "accent")],

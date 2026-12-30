@@ -42,7 +42,7 @@ export default function KVCache() {
     <>
     <section id="kv-cache" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Local attention은 읽는 범위를, allocator는 보관하는 범위를 줄인다
+        국소 어텐션은 읽는 범위를 줄이고 할당기는 보관 범위를 줄인다
       </h2>
       <ShortExplainer spec={SPEC_HYBRID_KV_HEAD} />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
@@ -135,7 +135,7 @@ r_l(T) &= T && [\mathrm{L_F}]
 
     <section id="spec-vllm-hybrid" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        구조상 절감과 runtime 절감은 별개다
+        실행 중에도 메모리를 그만큼 아낄 수 있을까?
       </h2>
       <ShortExplainer spec={SPEC_HYBRID_RUNTIME_HEAD} />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
@@ -183,7 +183,7 @@ r_l(T) &= T && [\mathrm{L_F}]
           <p><strong>일반화 금지:</strong> 임의 hybrid model의 local block 회수가 자동 지원된다는 뜻은 아니다.</p>
         </CitationBlock>
         <h3 id="paper-pagedattention" className="scroll-mt-20">
-          PagedAttention은 연속 예약을 block table로 바꾼다
+          PagedAttention은 블록 표로 흩어진 공간을 관리한다
         </h3>
         <p>
           <a href="https://arxiv.org/abs/2309.06180">PagedAttention 논문</a>은

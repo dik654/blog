@@ -183,7 +183,7 @@ export default function ReconcileRolloutViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Deployment 롤아웃과 Pod 복구의 reconcile 장면"
+        aria-label="Deployment 롤아웃과 Pod 복구 과정에서 상태를 맞추는 단계"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

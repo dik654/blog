@@ -4373,7 +4373,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
   "point-to-point-subnet-manifest": { id: "point-to-point-subnet-manifest", kind: "method", domain: "distributed-systems", label: "물리 edge·논리 subnet manifest", definition: "물리 케이블의 양끝과 split된 두 논리 링크의 PF·netdev·RDMA device·고유 /30을 하나의 topology revision에서 생성하고 검증하는 방법이다.", canonicalHref: "/cs/gpu/b300-switchless-network#addressing" },
   "peer-aware-gid-selection": { id: "peer-aware-gid-selection", kind: "method", domain: "distributed-systems", label: "Peer-aware RoCE GID selection", definition: "Remote IPv4-mapped GID와 같은 /30에 있고 설정한 RoCE v2인 local GID entry를 골라 direct logical link에 맞는 source GID index를 정하는 방법이다(표준 NCCL에 없는 설계 가정).", canonicalHref: "/cs/gpu/b300-switchless-network#peer-aware-gid-selection" },
   "nccl-direct-rail-selection": { id: "nccl-direct-rail-selection", kind: "method", domain: "distributed-systems", label: "NCCL direct-rail selection", definition: "실제로 연결된 HCA를 exact allowlist로 제한하고 ring/tree가 같은 rail을 유지하게 하되, 이 adapter 선택을 peer-aware GID 선택과 별도 단계로 검증하는 계약이다.", canonicalHref: "/cs/gpu/b300-switchless-network#nccl-rail-contract" },
-  "switchless-collective-measurement-boundary": { id: "switchless-collective-measurement-boundary", kind: "metric", domain: "distributed-systems", label: "Switchless collective 측정 경계", definition: "2노드 max-width fixture의 nominal line-rate 합·nccl-tests busbw·wire counter를 구분하고 그 결과를 8노드 full mesh나 다른 collective로 외삽하지 않는 측정 규율이다.", canonicalHref: "/cs/gpu/b300-switchless-network#measurement" },
+  "switchless-collective-measurement-boundary": { id: "switchless-collective-measurement-boundary", kind: "metric", domain: "distributed-systems", label: "Switchless collective 측정 경계", definition: "두 노드를 최대 폭으로 연결한 예에서 링크별 표시 속도의 합과 nccl-tests의 busbw, 포트에서 센 실제 바이트 수를 따로 확인한다. 8노드를 서로 직접 연결하거나 집단 연산을 바꾸면 다시 재야 한다.", canonicalHref: "/cs/gpu/b300-switchless-network#measurement" },
   "switchless-failure-domain": { id: "switchless-failure-domain", kind: "concept", domain: "distributed-systems", label: "Switchless physical-edge failure domain", definition: "물리 케이블 하나의 장애가 그 안의 두 논리 링크와 특정 node pair를 함께 제거하며, 별도 wiring·route·communicator 재구성 없이는 자동 우회하지 않는 운영 경계다.", canonicalHref: "/cs/gpu/b300-switchless-network#operations" },
   "process-container-resource-boundary": {
     id: "process-container-resource-boundary",
@@ -62372,7 +62372,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "switchless-collective-measurement-boundary",
     relation: "extends",
     reason:
-      "일반 nccl-tests 지표를 16×400G line-rate 합·NIC counter·자체 측정값과 분리한 B300 ledger로 확장한다.",
+      "B300 두 노드에서 nccl-tests 지표를 해석할 때 16×400Gb/s의 합산 속도와 네트워크 카드의 전송 기록, 직접 잰 값을 함께 비교한다.",
   },
   {
     from: "nccl-direct-rail-selection",
@@ -97178,7 +97178,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "b300-port-split-identity", to: "switchless-fullmesh-port-budget", relation: "produces", reason: "실제 사용 가능한 물리 OSFP 수가 full-mesh 규모의 상한을 만든다." },
   { from: "roce-v2-gid-routing", to: "peer-aware-gid-selection", relation: "prerequisite", reason: "Netdev IP와 GID index가 QP source path를 정하는 원리를 다시 쓴다." },
   { from: "point-to-point-subnet-manifest", to: "peer-aware-gid-selection", relation: "produces", reason: "고유 /30이 remote peer와 같은 local GID를 식별한다." },
-  { from: "nccl-algbw-busbw-boundary", to: "switchless-collective-measurement-boundary", relation: "prerequisite", reason: "Busbw를 wire payload와 구분해야 787.211GB/s를 올바르게 읽는다." },
+  { from: "nccl-algbw-busbw-boundary", to: "switchless-collective-measurement-boundary", relation: "prerequisite", reason: "nccl-tests에서 계산한 busbw와 선로에 실제로 흐른 데이터의 양을 구분해야 합산 속도에 대한 비율을 해석할 수 있다." },
   { from: "switchless-failure-domain", to: "switchless-collective-measurement-boundary", relation: "evaluates", reason: "정상 결과뿐 아니라 link-loss 뒤 영향과 복구를 같은 acceptance에 넣는다." },
   { from: "cfd-conservation-law-system", to: "finite-volume-cell-balance", relation: "produces", reason: "영역의 보존식을 셀별로 나누고 이웃과 공유하는 면을 지난 양을 기록한다." },
   { from: "cfd-stencil-neighborhood", to: "cfd-gpu-memory-mapping", relation: "produces", reason: "격자의 연결 구조에 따라 필요한 셀을 찾아 읽고 이웃 장치의 경곗값을 주고받는다." },

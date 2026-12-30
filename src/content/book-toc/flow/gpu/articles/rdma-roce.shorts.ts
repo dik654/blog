@@ -18,7 +18,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "사건",
       title: "port는 ACTIVE인데 전송이 안 됐다",
-      subtitle: "1절 · (가정) 주소 불일치",
+      subtitle: "(가정) 주소 불일치",
       diagram: {
         nodes: [N("req", "메시지 하나", "보낼 메모리", C[0], R[0], "accent"), N("port", "port ACTIVE", "두 adapter", C[1], R[0]), N("fail", "연결 실패", "주소 종류 다름", C[1], R[1], "warn")],
         edges: [{ from: "req", to: "port" }, { from: "port", to: "fail" }],
@@ -33,7 +33,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "준비",
       title: "memory와 queue부터 맞춘다",
-      subtitle: "2절 · 이름 없는 경로",
+      subtitle: "이름 없는 경로",
       diagram: {
         nodes: [N("req", "메시지 하나", "보낼 메모리", C[0], R[0], "accent"), N("mr", "메모리 등록", "범위·권한", C[1], R[0]), N("queue", "작업 queue", "완료 기록", C[1], R[1])],
         edges: [{ from: "req", to: "mr" }, { from: "mr", to: "queue" }],
@@ -48,7 +48,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "숫자",
       title: "400Gb/s link에 payload는 0이다",
-      subtitle: "3절 · (가정) 400Gb/s와 0",
+      subtitle: "(가정) 400Gb/s와 0",
       diagram: {
         nodes: [N("req", "메시지 하나", "보낼 메모리", C[0], R[0], "accent"), N("port", "물리 link", "400Gb/s", C[1], R[0]), N("fail", "app payload", "0Gb/s", C[1], R[1], "warn")],
         edges: [{ from: "req", to: "port" }, { from: "port", to: "fail" }],
@@ -63,7 +63,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "관문",
       title: "한 작업이 세 관문을 차례로 지난다",
-      subtitle: "4절 · 등록, 연결, 완료",
+      subtitle: "등록, 연결, 완료",
       diagram: {
         nodes: [N("req", "메시지 하나", "보낼 메모리", C[0], R[0], "accent"), N("mr", "메모리 등록", "1 관문", C[1], R[0]), N("port", "주소 연결", "2 관문", C[1], R[1]), N("cq", "완료·오류", "3 관문", C[1], R[2], "accent")],
         edges: [{ from: "req", to: "mr" }, { from: "mr", to: "port" }, { from: "port", to: "cq" }],
@@ -78,7 +78,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "왜",
       title: "copy는 줄어도 CPU의 통제는 남는다",
-      subtitle: "5절 · 책임과 fabric",
+      subtitle: "책임과 fabric",
       diagram: {
         nodes: [N("req", "메시지 하나", "보낼 메모리", C[0], R[0], "accent"), N("mr", "메모리 등록", "수명 관리", C[1], R[0]), N("port", "fabric 정책", "loss·혼잡", C[1], R[1], "warn"), N("cq", "완료·오류", "복구 판단", C[1], R[2]), N("cpu", "CPU 통제", "control 담당", C[0], R[1], "accent")],
         edges: [{ from: "req", to: "mr" }, { from: "mr", to: "port" }, { from: "port", to: "cq" }, { from: "cpu", to: "mr" }],
@@ -93,7 +93,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "이름",
       title: "역할에 표준 이름을 붙인다",
-      subtitle: "6절 · 역할과 이름",
+      subtitle: "역할과 이름",
       diagram: {
         nodes: [N("req", "메시지 하나", "보낼 메모리", C[0], R[0], "accent"), N("mr", "MR key", "등록 메모리", C[1], R[0]), N("qp", "QP·CQ", "작업과 완료", C[1], R[1], "accent"), N("gid", "RoCEv2·GID", "Ethernet", C[1], R[2], "accent")],
         edges: [{ from: "req", to: "mr" }, { from: "mr", to: "qp" }, { from: "qp", to: "gid" }],
@@ -108,7 +108,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "내부",
       title: "verbs를 통과한 뒤 위로 올라간다",
-      subtitle: "7절 · 내부 열기",
+      subtitle: "내부 열기",
       diagram: {
         nodes: [N("req", "메시지 하나", "보낼 메모리", C[0], R[0], "accent"), N("gid", "RoCEv2·GID", "같은 주소", C[1], R[2]), N("verbs", "2-node verbs", "먼저 통과", C[1], R[0], "accent"), N("app", "NCCL·앱", "그다음", C[1], R[1], "accent")],
         edges: [{ from: "req", to: "verbs" }, { from: "verbs", to: "app" }, { from: "gid", to: "app" }],
@@ -123,7 +123,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "분업",
       title: "CPU가 등록해 두면 NIC가 직접 옮긴다",
-      subtitle: "8절 · control과 data path",
+      subtitle: "control과 data path",
       diagram: {
         nodes: [N("req", "메시지 하나", "보낼 메모리", C[0], R[0], "accent"), N("mr", "메모리 등록", "4KiB·R42", C[1], R[0], "store"), N("nic", "NIC DMA", "직접 옮김", C[1], R[1])],
         edges: [{ from: "req", to: "mr" }, { from: "mr", to: "nic" }],
@@ -138,7 +138,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "RoCE",
       title: "GID를 맞춰 건너고 완료 기록을 읽는다",
-      subtitle: "9절 · RoCE v2와 GPUDirect",
+      subtitle: "RoCE v2와 GPUDirect",
       diagram: {
         nodes: [N("req", "메시지 하나", "RoCE로 건넘", C[0], R[0], "accent"), N("mr", "메모리 등록", "4KiB·R42", C[1], R[0], "store"), N("gid", "GID 선택", "10.20.30.1", C[0], R[1]), N("nic", "NIC DMA", "직접 옮김", C[1], R[1]), N("cq", "완료 기록", "380Gb/s", C[1], R[2], "accent")],
         edges: [{ from: "req", to: "mr" }, { from: "mr", to: "nic" }, { from: "gid", to: "nic" }, { from: "nic", to: "cq" }],
@@ -153,7 +153,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "드릴",
       title: "두 host의 verbs 길을 먼저 검증한다",
-      subtitle: "10절 · 정상과 실패",
+      subtitle: "정상과 실패",
       diagram: {
         nodes: [N("req", "메시지 하나", "보낼 메모리", C[0], R[0], "accent"), N("ok", "GID index 3", "RoCE v2", C[1], R[0], "base"), N("bad", "v1 ↔ v2", "GID 불일치", C[1], R[1], "warn")],
         edges: [{ from: "req", to: "ok" }, { from: "ok", to: "bad" }],

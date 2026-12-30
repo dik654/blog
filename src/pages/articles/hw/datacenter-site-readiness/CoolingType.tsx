@@ -65,7 +65,7 @@ export default function CoolingType() {
       />
 
       <h3 id="airflow-direction" className="mt-10 mb-3 scroll-mt-24 text-xl font-semibold">
-        섀시 기류 방향과 랙 배치
+        섀시의 공기 흐름과 랙 배치가 맞아야 한다
       </h3>
       <AisleAirflowViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">

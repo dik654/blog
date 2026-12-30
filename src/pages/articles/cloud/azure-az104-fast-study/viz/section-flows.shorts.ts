@@ -25,7 +25,7 @@ export const AZ104_OVERVIEW: ShortExplainerSpec = {
   scenes: [
     {
       label: "증상",
-      title: "VM은 running인데 요청은 timeout이다",
+      title: "VM은 실행 중인데 요청 시간이 초과된다",
       subtitle: "(가정) 사설 연결은 있다",
       diagram: { nodes: [app(), pub(), priv()], edges: [{ from: "app", to: "pub" }], pulses: [send("app", "pub")], highlight: ["pub"] },
       takeaway: "**VM 앱**이 **공개 주소**로 요청을 보냈다",

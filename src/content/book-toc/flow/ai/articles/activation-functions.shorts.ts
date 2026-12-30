@@ -5,7 +5,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/activation-functions(1권 2부 7장 7.3절). 장 층(chapter:neural-networks)의 "활성화 함수" 칸(C0·R1)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(11개, 순서 그대로): 위 주석의 목록과 같다. 장 계약은 .ops-logs/flow_ch7_contract.md의 7.3.
- * 무대 틀: 주인공 "숫자 묶음"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 입력 2다. 첫 장면은 장 층의 해당 장면 상태(입력 2, 활성화 함수 칸이 켜짐)와 같다.
+ * 무대 틀: 주인공 "층 사이 점수"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 입력 2다. 첫 장면은 장 층의 해당 장면 상태(입력 2, 활성화 함수 칸이 켜짐)와 같다.
  * 숫자는 모두 글에 있는 값이다: 입력 2의 높이 0.880797과 기울기 0.104994, 뒤 변화율 3과 곱한 0.314981, 입력 0의 0.5와 0.25,
  * 입력 10의 0.999955와 0.000045, W=1·b=0일 때 dW 0.629962·db 0.314981, 계단 2→1·−2→0, Tanh 2→0.964028·기울기 0.070651·0.211952.
  * 질문 하나: 값을 어떻게 바꾸고, 그 자리의 변화율은 어떻게 돌려보낼까?
@@ -21,7 +21,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 숫자 묶음(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 층 사이 점수(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
 function scene(
   label: string,
   title: string,
@@ -33,7 +33,7 @@ function scene(
   mentions: readonly string[],
   textOnly: readonly string[] = [],
 ) {
-  const nodes: ShortNode[] = [{ id: "req", label: "숫자 묶음", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
+  const nodes: ShortNode[] = [{ id: "req", label: "층 사이 점수", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
@@ -71,7 +71,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       [["활성화 함수", "2 → 0.880797"], ["뒤 변화율", "3이 돌아옴"]],
       "다음 계산에 건넬 값과 **뒤 변화율**을 함께 정한다",
       "한 계산이 만든 입력 2를 다음 계산에 쓸 0과 1 사이의 비율로 바꾸면 약 0.880797이 된다(가정). 그런데 답이 틀렸을 때 앞의 2를 얼마나 움직여야 하는지도 알아야 해서, 뒤 계산이 보낸 변화율 3까지 이 함수가 받아 앞 계산으로 돌려보낸다.",
-      ["숫자 묶음", "활성화 함수", "뒤 변화율"],
+      ["층 사이 점수", "활성화 함수", "뒤 변화율"],
     ),
     scene(
       "상자",

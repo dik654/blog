@@ -22,7 +22,10 @@ function focus(active: number, roles: Partial<Record<number, string>> = {}) {
     role: roles[i] ?? slot.role,
     tone: i === active ? "accent" : i < active ? "base" : "muted",
   }));
-  const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 테스트 도구 네 개를 쓰는 사례와 24 만들기는 각각 새로 시작한다.
+  const edges = active === 2 ? [{ from: "req", to: "c2" }]
+    : active === 4 ? []
+    : SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
   const last = edges[edges.length - 1];
   return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[active].id] };
 }
@@ -43,20 +46,20 @@ export const AGENTS_LOOP_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "1장",
-      title: "도구 하나를 쥐면 호출이 네 번으로 늘어난다",
+      title: "테스트를 세 번 실행하고 네 번째 모델 호출에서 답을 받는다",
       subtitle: "다음 층에서 확대: 1장의 글",
       diagram: focus(1, { 0: "호출 4번" }),
       takeaway: "**도구 루프**는 도구 요청 없는 답이나 상한에서 끝난다",
-      narration: "1장에서 요청 하나는 모델 호출 4번과 도구 실행 3번을 거쳐 글로 된 답에 닿는다. 이 도구 루프를 쥐고 상한을 두는 쪽은 내 코드다.",
+      narration: "실패한 테스트를 고쳐 달라는 요청 하나를 예로 든다. 이 도구 루프에서는 모델 호출 4번 중 앞의 세 번에 프로그램이 테스트를 실행하고 도구 결과를 붙인다. 마지막에는 모델이 글로 답한다. 실행 횟수의 상한은 프로그램이 정한다.",
       mentions: ["요청 하나", "도구 루프", "호출 4번"],
     },
     {
       label: "2장",
       title: "도구가 넷이 되면 틀린 호출이 세 가지로 나온다",
       subtitle: "다음 층에서 확대: 2장의 글",
-      diagram: focus(2, { 0: "도구 넷" }),
+      diagram: focus(2, { 0: "도구 넷", 2: "호출 오류 세 가지" }),
       takeaway: "**도구 계약**은 틀린 호출마다 잡는 자리를 정한다",
-      narration: "2장의 별도 테스트 고치기 사례를 도구 넷으로 하면 인자 누락, 엉뚱한 도구, 틀린 값이 나온다. 도구 계약은 이 셋을 어디서 잡을지 정한다.",
+      narration: "테스트를 고치는 다른 예에서는 도구 넷을 쓴다. 인자를 빠뜨리거나 엉뚱한 도구를 고르거나 값이 틀릴 수 있다. 도구 계약에서 각 오류를 어디서 확인할지 정한다.",
       mentions: ["도구 계약", "도구 넷"],
     },
     {
@@ -70,11 +73,11 @@ export const AGENTS_LOOP_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "4장",
-      title: "한 번의 답 대신 후보를 여럿 만들어 고른다",
+      title: "생성 여덟 번을 어디에 쓸지 비교한다",
       subtitle: "다음 층에서 확대: 4장의 글",
-      diagram: focus(4, { 0: "생성 8번 예산" }),
+      diagram: focus(4, { 0: "생성 8번 예산", 4: "24 만들기" }),
       takeaway: "**더 생각하기**는 검증 신호가 있어야 값을 한다",
-      narration: "4장의 글은 4·7·8·8로 24 만들기를 생성 8번 예산으로 푼다. 더 생각하기의 방법은 후보를 한꺼번에 만들기, 가지를 치며 찾기, 스스로 고치기다.",
+      narration: "이번 과제는 4·7·8·8로 24 만들기다. 더 생각하기에서는 생성 8번 예산으로 답을 여럿 만들어 고르거나, 중간식을 평가해 가지를 치거나, 첫 답을 다시 고친다.",
       mentions: ["더 생각하기", "8번 예산"],
     },
   ],

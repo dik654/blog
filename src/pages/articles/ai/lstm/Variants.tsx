@@ -17,7 +17,7 @@ export default function Variants({
   return (
     <>
     <section id="state-update" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">Reset→candidate→update를 순서대로 조합한다</h2>
+      <h2 className="mb-6 text-2xl font-bold">과거 정보를 걸러 후보를 만든 뒤 은닉 상태를 갱신한다</h2>
       <GRUFlowViz />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
@@ -95,7 +95,7 @@ h_t
 
     </section>
     <section id="reset-placement" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">reset은 행렬곱 앞일까, 뒤일까</h2>
+      <h2 className="mb-6 text-2xl font-bold">리셋 게이트는 행렬 곱 앞에 둘까, 뒤에 둘까?</h2>
       <ResetPlacementViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p>
@@ -144,7 +144,7 @@ M_{\rm state}^{\rm LSTM}&=\underbrace{2H\,B}_{\text{cell·hidden 2H개 × B byte
 
       <div id="paper-gru" className="not-prose mt-8 scroll-mt-24 border-l border-border/80 pl-4">
         <p className="text-xs font-bold text-primary">논문 해설 · Learning Phrase Representations using RNN Encoder–Decoder</p>
-        <h3 className="mt-2 text-base font-bold">GRU는 state와 gate를 다시 설계한 unit이다</h3>
+        <h3 className="mt-2 text-base font-bold">GRU는 상태와 게이트의 구성을 어떻게 바꿨을까?</h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Cho 등은 phrase representation을 학습하는 encoder–decoder와 reset·update gate를 가진 hidden unit을 제안했다. 논문의
           machine-translation phrase scoring 결과가 뒷받침하는 것은 그 pipeline까지다. 모든 sequence task에서 GRU가 LSTM보다 작고
@@ -154,7 +154,7 @@ M_{\rm state}^{\rm LSTM}&=\underbrace{2H\,B}_{\text{cell·hidden 2H개 × B byte
 
       <div id="paper-recurrent-comparison" className="not-prose mt-6 scroll-mt-24 border-l border-border/80 pl-4">
         <p className="text-xs font-bold text-primary">논문 해설 · An Empirical Exploration of Recurrent Network Architectures</p>
-        <h3 className="mt-2 text-base font-bold">같은 예산과 task에서 architecture를 비교한다</h3>
+        <h3 className="mt-2 text-base font-bold">같은 예산으로 같은 과제를 풀 때 두 구조를 비교한다</h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           대규모 empirical comparison은 LSTM·GRU와 여러 gated architecture를 다양한 task에서 견줘, 어떤 unit도 모든 조건에서 일관되게 앞서지는
           않는다는 것을 보였다. 이 결론도 논문이 탐색한 configuration과 task distribution 안에서 선다. 현재 hardware kernel과 현대
@@ -163,7 +163,7 @@ M_{\rm state}^{\rm LSTM}&=\underbrace{2H\,B}_{\text{cell·hidden 2H개 × B byte
       </div>
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Architecture 이름보다 deployment contract를 비교한다</h3>
+        <h3>실제 배포 환경에서 맞춰야 할 조건을 비교한다</h3>
         <p>
           LSTM과 GRU는 timestep끼리 의존해 training을 병렬로 돌리기 어렵지만, 그 대신
           streaming inference에서는 고정 크기 state만 넘기면 된다.

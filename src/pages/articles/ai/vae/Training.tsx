@@ -26,7 +26,7 @@ export default function Training({
   return (
     <section id="training" data-teach-level="2" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        학습이 수렴해도 latent variable을 실제로 쓰는지 확인한다
+        학습이 수렴한 뒤 모델이 잠재 변수를 실제로 쓰는지 확인한다
       </h2>
 
       <ShortExplainer spec={TRAINING_HEAD_SHORT} />
@@ -44,7 +44,7 @@ export default function Training({
 
       <figure
         data-viz="vae-training-loop"
-        className="not-prose my-8 grid gap-4 rounded-xl border border-border/75 bg-card p-4 sm:grid-cols-2 sm:p-6"
+        className="not-prose my-8 grid grid-cols-1 gap-4 rounded-xl border border-border/75 bg-card p-4 wrap-anywhere sm:grid-cols-2 sm:p-6"
       >
         {loop.map(([title, body], index) => (
           <div key={title} className="rounded-xl border bg-background p-4">
@@ -100,7 +100,7 @@ export default function Training({
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Posterior collapse를 진단한다</h3>
+        <h3>사후 분포의 붕괴를 어떻게 진단할까?</h3>
         <p>
           평균 KL만 보지 말고 dimension별 KL과 active unit 수를 함께 본다. encoder를 제거했을 때 reconstruction이 얼마나 변하는지도 확인한다.
           KL warm-up과 free bits, decoder capacity 조절은 collapse를 완화할 수 있다. 각 방법이 ELBO와 representation에 주는
@@ -159,7 +159,7 @@ export default function Training({
         </p>
 
         <h3>
-          더 tight한 likelihood bound가 필요하면 importance sample을 늘린다
+          우도와 하한의 차이를 줄이려면 중요도 표본 수를 늘린다
         </h3>
         <p>
           IWAE는 같은 encoder에서 latent를 여러 번 뽑고 joint-to-proposal importance weight의 평균으로 lower bound를 구성한다. K가

@@ -124,7 +124,7 @@ export function SmoothieQwenLocator() {
     <Locator
       current="출력층 보정"
       track="논문 읽기"
-      question="Smoothie-Qwen은 token 위험도를 어떻게 lm_head 행의 배율로 바꿀까? 생성 확률은 왜 같은 비율로 줄지 않을까?"
+      question="Smoothie-Qwen은 토큰의 위험 점수를 어떻게 lm_head의 행 배율로 바꿀까? 생성 확률은 왜 같은 비율로 줄지 않을까?"
       anchor="오류·정상 예외 분류"
       anchorHref="/cs/ai/qwen-korean-consistency#overview"
     />
@@ -136,7 +136,7 @@ export function QwenPosttrainingLocator() {
     <Locator
       current="정책 재학습"
       track="논문 읽기"
-      question="한국어 SFT와 oracle-guided Dr.GRPO는 각각 어떤 데이터를 만들고 어느 weight를 바꿀까?"
+      question="한국어 SFT와 정답 판정기를 쓰는 Dr.GRPO는 각각 어떤 자료를 만들고 어느 가중치를 바꿀까?"
       anchor="오류·정상 예외 분류"
       anchorHref="/cs/ai/qwen-korean-consistency#overview"
     />

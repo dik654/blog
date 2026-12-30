@@ -122,7 +122,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "점검",
-      title: "답을 보기 전에 세 가지를 예상한다",
+      title: "여덟 칸이 차면 어떤 값을 남길까?",
       subtitle: "13절 · 예측",
       diagram: {
         nodes: [
@@ -134,8 +134,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "q0", to: "q1", kind: "request" }, { from: "q1", to: "q2", kind: "request" }],
         highlight: ["q2"], zoom: ZOOM,
       },
-      takeaway: "**sink block** 까지 세 경계를 예상한다",
-      narration: "창 8의 block 수, 여덟 칸에 남는 token, sink block만 남기는 수정의 한계를 먼저 예상해 본다.",
+      takeaway: "**sink block**만 남겨도 같은 결과가 나올지 따져 본다",
+      narration: "창 W = 8에서 15토큰을 처리하면 네 칸짜리 블록을 몇 개 돌려줄까? 여덟 칸에 0번부터 11번까지 넣되 처음 네 칸을 고정하면 무엇이 남을까? sink block을 보관하는 것만으로는 왜 부족할까?",
       mentions: ["sink block"],
     },
   ],

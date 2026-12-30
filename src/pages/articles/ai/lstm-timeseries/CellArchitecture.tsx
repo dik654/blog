@@ -7,10 +7,15 @@ import StateLifetimeViz from "./viz/StateLifetimeViz";
 export default function CellArchitecture() {
   return (
     <section id="cell-architecture" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">Tensor shape와 state의 수명을 함께 설계한다</h2>
+      <h2 className="mb-6 text-2xl font-bold">텐서의 모양과 상태를 유지할 기간을 함께 정한다</h2>
       <TensorContractViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <p className="leading-7">PyTorch에서 <code>batch_first=true</code>라면 입력은 보통 <code>[B, L, F]</code>지만 hidden·cell state는 여전히 <code>[layers × directions, B, hidden]</code> 순서다. Shape가 맞는 것만으로는 부족하다. Batch 축에 서로 다른 설비나 고객이 섞였다면 한 sample의 마지막 state를 다른 sample로 넘기지 않아야 하고, stateful streaming이라면 entity와 session 경계에서 반드시 reset해야 한다.</p>
+        <p className="leading-7">
+          PyTorch에서 <code>batch_first=true</code>로 설정하면 입력의 축은 보통 <code>[B, L, F]</code> 순서다. 이때도 은닉 상태와 셀 상태의 기본 순서는 <code>[layers × directions, B, hidden]</code>이다.
+        </p>
+        <p className="leading-7">
+          축이 맞아도 배치에 서로 다른 설비나 고객이 섞여 있다면 주의해야 한다. 한 표본의 마지막 상태를 다른 표본에 넘기지 않는다. 상태를 유지하며 연속으로 예측할 때는 대상이나 세션이 바뀌는 지점에서 상태를 초기화한다.
+        </p>
       </div>
       <OutputReadViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
@@ -20,10 +25,10 @@ export default function CellArchitecture() {
         <p className="text-xs font-bold text-primary">공식 문서 읽기 · Tensor와 state shape</p>
         <p className="mt-2 text-sm font-semibold">torch.nn.LSTM API contract</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          PyTorch 문서는 input·output·hidden·cell tensor의 축, <code>batch_first</code>, direction과
-          projection이 shape를 어떻게 바꾸는지 정의한다. 이는 API의 계산 계약일 뿐 entity별
-          state reset·forecast cutoff·feature availability까지 대신 정해 주지는 않는다. 특정 PyTorch
-          version의 shape를 다른 framework나 custom kernel에 그대로 적용해서도 안 된다.
+          PyTorch 문서는 입력과 출력, 은닉 상태와 셀 상태를 담은 텐서의 축을 정의한다. <code>batch_first</code>와 처리 방향, 투영 설정에 따라 각 축의 크기나 순서가 어떻게 바뀌는지도 설명한다.
+        </p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          대상별로 언제 상태를 초기화하고 어느 시점까지의 특성을 예측에 쓸지는 사용자가 정한다. 특정 PyTorch 버전의 축 규칙을 다른 프레임워크나 직접 만든 커널에 그대로 적용할 수 없다.
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html" target="_blank" rel="noreferrer">공식 API의 입력·출력·state shape 보기</a>
       </div>
@@ -46,17 +51,18 @@ export default function CellArchitecture() {
         interpretation="Direct 방식은 horizon을 병렬로 예측해 exposure bias를 줄이지만 임의 길이로 늘릴 수 없다. Recursive 방식은 유연한 대신 training의 teacher-forced prefix와 inference의 model-generated prefix 차이, 그리고 오차 누적을 backtest에서 그대로 재현해야 한다."
       />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Stateful serving은 state의 소유자와 version을 함께 저장한다</h3>
+        <h3>상태를 유지하는 서비스는 누구의 상태인지와 버전을 함께 저장한다</h3>
       </div>
       <StateLifetimeViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p>
-          Stateful online LSTM은 <code>entity_id</code>와 session을 key로 hidden·cell state,
-          model revision, 마지막 event time을 함께 저장해야 한다. Replica migration에서는 같은
-          version의 state를 한 번만 handoff하며, session 종료·긴 gap·model 교체·entity 변경 때는
-          명시적으로 reset한다. Test에서는 A state를 B에 주입하거나 stale revision을 읽는 negative
-          fixture와 migration 중 duplicate·missing handoff를 만드는데, output과 audit receipt가 예상대로
-          실패하는지가 확인 대상이다.
+          이전 상태를 이어 쓰는 온라인 LSTM은 <code>entity_id</code>와 세션을 키로 삼는다. 이 키에 은닉 상태와 셀 상태, 모델 버전, 마지막 사건 시각을 함께 저장한다.
+        </p>
+        <p>
+          다른 복제본으로 옮길 때는 같은 버전의 상태를 한 번만 넘긴다. 세션이 끝나거나 관측이 오랫동안 끊긴 뒤에는 상태를 초기화한다. 모델을 교체하거나 대상이 바뀐 때도 마찬가지다.
+        </p>
+        <p>
+          시험에서는 A의 상태를 B에 넘기거나 이전 모델 버전의 상태를 읽어 본다. 이동 중 상태를 두 번 넘기거나 빠뜨리는 경우도 재현한다. 각각에서 잘못된 출력을 막고 감사 기록에 예상한 실패 사유를 남겼는지 확인한다.
         </p>
       </div>
     </section>

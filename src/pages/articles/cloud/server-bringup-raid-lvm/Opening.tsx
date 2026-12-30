@@ -23,7 +23,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 새 서버의 설치 화면에 디스크가 이상하게 보인다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 새 서버의 설치 화면에 디스크가 예상과 다르게 보인다</h2>
         <ShortExplainer spec={BRINGUP_SUMMARY_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -67,7 +67,7 @@ export default function Opening() {
       </section>
 
       <section id="bmc" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. BMC: OS가 없어도 응답하는 두 번째 입구</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. BMC가 있으면 운영체제가 없어도 서버에 접속할 수 있다</h2>
         <ShortExplainer spec={BMC_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

@@ -43,7 +43,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "갈라짐",
       title: "MCP 연결에서 갈라져 Claw의 구현을 본다",
-      subtitle: "1절 · discovery와 호출",
+      subtitle: "discovery와 호출",
       diagram: {
         nodes: [
           { id: "req", label: "요청 하나", role: "티켓 등록해 줘", x: C[0], y: R[0] },
@@ -59,9 +59,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       narration: "요청 하나가 MCP 연결까지 왔다. 여기서 갈라져 Claw가 docs 서버의 search 도구를 찾아 부르는 과정을 본다.",
       mentions: ["요청 하나", "MCP 연결", "docs 서버"],
     },
-    scene("준비", "설정을 읽었다고 Ready는 아니다", "2절 · 01 lifecycle", "stdio 자식", ["initialize", "legacy 합의"], ["발견", "tools/list"], "**initialize** 뒤에야 **발견**할 수 있다", "docs 서버를 stdio 자식 process로 띄우고 initialize에 성공해야 발견으로 넘어간다. 최신 modern 경로는 다르다.", ["docs 서버", "initialize", "발견"]),
-    scene("응답", "ID가 다르면 답이 아니다", "3절 · 02 frame과 ID", "request id 3", ["84 byte", "frame 읽기"], ["응답 id 3", "같아야 수용"], "**84 byte**를 읽어도 **응답 id 3**이어야 한다", "docs 서버의 frame 84 byte를 읽고 version을 본 뒤, 기다리던 request id 3과 같은 응답 id 3만 받는다.", ["docs 서버", "84 byte", "응답 id 3"]),
-    scene("이름", "model에는 qualified name으로", "4절 · 03 bridge", "새 도구 이름", ["generation 7", "process 구분"], ["schema a91…", "계약 digest"], "**generation 7**을 남겨야 실행 주체를 안다", "docs 서버의 search는 mcp__docs__search가 된다. 호출 receipt에는 generation 7과 schema a91…를 남긴다.", ["docs 서버", "generation 7", "schema a91…"]),
-    scene("재시도", "timeout 뒤에도 효과는 남을 수 있다", "5절 · 04 degraded", "timeout", ["id 4 retry", "새 식별자"], ["늦은 id 3", "구분해 처리"], "**늦은 id 3**은 **id 4 retry**와 구분한다", "docs 서버가 늦으면 id 4 retry를 보낸다. 뒤늦게 온 늦은 id 3은 다른 ID라 구분된다. write라면 effect receipt가 필요하다.", ["docs 서버", "id 4 retry", "늦은 id 3"]),
+    scene("준비", "설정을 읽었다고 Ready는 아니다", "01절 · lifecycle", "stdio 자식", ["initialize", "legacy 합의"], ["발견", "tools/list"], "**initialize** 뒤에야 **발견**할 수 있다", "docs 서버를 stdio 자식 process로 띄우고 initialize에 성공해야 발견으로 넘어간다. 최신 modern 경로는 다르다.", ["docs 서버", "initialize", "발견"]),
+    scene("응답", "ID가 다르면 답이 아니다", "02절 · frame과 ID", "request id 3", ["84 byte", "frame 읽기"], ["응답 id 3", "같아야 수용"], "**84 byte**를 읽어도 **응답 id 3**이어야 한다", "docs 서버의 frame 84 byte를 읽고 version을 본 뒤, 기다리던 request id 3과 같은 응답 id 3만 받는다.", ["docs 서버", "84 byte", "응답 id 3"]),
+    scene("이름", "model에는 qualified name으로", "03절 · bridge", "새 도구 이름", ["generation 7", "process 구분"], ["schema a91…", "계약 digest"], "**generation 7**을 남겨야 실행 주체를 안다", "docs 서버의 search는 mcp__docs__search가 된다. 호출 receipt에는 generation 7과 schema a91…를 남긴다.", ["docs 서버", "generation 7", "schema a91…"]),
+    scene("재시도", "timeout 뒤에도 효과는 남을 수 있다", "04절 · degraded", "timeout", ["id 4 retry", "새 식별자"], ["늦은 id 3", "구분해 처리"], "**늦은 id 3**은 **id 4 retry**와 구분한다", "docs 서버가 늦으면 id 4 retry를 보낸다. 뒤늦게 온 늦은 id 3은 다른 ID라 구분된다. write라면 effect receipt가 필요하다.", ["docs 서버", "id 4 retry", "늦은 id 3"]),
   ],
 };

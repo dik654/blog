@@ -11,7 +11,7 @@ export default function ReparamTrick() {
   return (
     <section id="reparam-trick" data-teach-level="0" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Reparameterization은 sampling의 randomness를 입력 noise로 옮긴다
+        재매개변수화는 표본 추출의 무작위성을 입력 잡음으로 옮긴다
       </h2>
 
       <ReparamPathViz />
@@ -48,6 +48,13 @@ export default function ReparamTrick() {
           \epsilon&\sim\underbrace{\mathcal N(0,I)}_{\text{phi와 무관한 noise}} \\
           z&=\underbrace{\mu_\phi(x)}_{\text{latent 중심}}+\underbrace{\sigma_\phi(x)\odot\epsilon}_{\text{축별로 늘린 noise}}
         \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \ell_\phi(x)=\underbrace{\log\sigma_\phi^2(x)}_{\text{log-variance 출력}}\\[10pt]
+          \sigma_\phi(x)=\underbrace{\exp\!\left(\tfrac12\ell_\phi(x)\right)}_{\text{항상 양수인 표준편차}}\\[10pt]
+          \epsilon\sim\underbrace{\mathcal N(0,I)}_{\text{phi와 무관한 noise}}\\[10pt]
+          z=\underbrace{\mu_\phi(x)}_{\text{latent 중심}}\\[9pt]
+          {}+\underbrace{\sigma_\phi(x)\odot\epsilon}_{\text{축별로 늘린 noise}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`\log\sigma_\phi^2(x)`, annotation: ["encoder는 분산 대신 log-variance를 출력", "양수 제약 없이 넓은 범위를 다룸"] },
           { expression: String.raw`\exp\!\left(\tfrac12\ell_\phi(x)\right)`, annotation: ["log-variance의 절반을 exp하면", "표준편차 sigma가 항상 양수로 복원"] },
@@ -75,7 +82,7 @@ export default function ReparamTrick() {
       </figure>
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Decoder output은 data distribution과 맞아야 한다</h3>
+        <h3>디코더의 출력은 데이터 분포와 맞아야 한다</h3>
         <p>
           Binary data에는 Bernoulli probability, real-valued data에는 Gaussian의
           mean과 variance, category에는 categorical logits처럼

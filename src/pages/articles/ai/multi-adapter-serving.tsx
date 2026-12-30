@@ -58,7 +58,7 @@ export default function MultiAdapterServingArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 요청은 입력과 adapter 이름을 함께 가져온다</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 요청에 입력과 어댑터 이름을 함께 보낸다</h2>
           <ShortExplainer spec={MA_BLACKBOX} />
           <div className={prose}>
             <p>
@@ -74,7 +74,7 @@ export default function MultiAdapterServingArticle() {
         </section>
 
         <section id="small-case" data-teach-level="0" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. adapter 하나는 26 MiB, 천 개면 base보다 크다</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. 어댑터 하나는 26 MiB이지만 천 개면 기반 모델보다 크다</h2>
           <AdapterLedgerViz />
           <div className={prose}>
             <p>
@@ -113,7 +113,7 @@ export default function MultiAdapterServingArticle() {
         </section>
 
         <section id="batch-picture" data-teach-level="1" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 같은 adapter를 쓰는 token끼리 모으면 adapter를 한 번만 읽는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. 같은 어댑터를 쓰는 토큰끼리 모으면 어댑터를 한 번만 읽는다</h2>
           <SegmentBatchViz />
           <div className={prose}>
             <p>
@@ -134,7 +134,7 @@ export default function MultiAdapterServingArticle() {
         </section>
 
         <section id="why-three" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. 한 batch에 섞는 순간 kernel, 메모리, 적재가 함께 문제가 된다</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. 한 배치에 여러 어댑터를 섞으면 커널과 메모리, 적재를 함께 고려해야 한다</h2>
           <ShortExplainer spec={MA_WHYTHREE} />
           <div className={prose}>
             <p>
@@ -153,7 +153,7 @@ export default function MultiAdapterServingArticle() {
         </section>
 
         <section id="names" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. 줄이는 곱, 펼치는 곱, 공용 page, 두 층의 cache에 붙은 이름</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 차원을 줄이고 늘리는 두 곱셈과 공유 페이지, 두 단계 캐시의 이름</h2>
           <ShortExplainer spec={MA_NAMES} />
           <div className={prose}>
             <p>
@@ -178,7 +178,7 @@ export default function MultiAdapterServingArticle() {
         </section>
 
         <section id="request-trace" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. 처음 보는 adapter C 요청 하나를 끝까지 따라가기</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 처음 보는 어댑터 C의 요청 하나를 끝까지 따라가기</h2>
           <ShortExplainer spec={MA_TRACE} />
           <div className={prose}>
             <p>
@@ -217,7 +217,7 @@ export default function MultiAdapterServingArticle() {
 
         <section id="kernel-source" data-teach-level="5" className="scroll-mt-20">
           <span id="paper-punica" className="scroll-mt-20" />
-          <h2 className="mb-6 text-2xl font-bold">8. 실제 kernel은 정렬 표로 구간을 나누고 메모리 읽기에 묶인다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 실제 커널은 정렬 표로 구간을 나누고 메모리 읽기 속도에 영향을 받는다</h2>
           <ShortExplainer spec={MA_KERNEL} />
           <div className={prose}>
             <p>
@@ -275,7 +275,7 @@ export default function MultiAdapterServingArticle() {
 
         <section id="memory" data-teach-level="5" className="scroll-mt-20">
           <span id="paper-slora" className="scroll-mt-20" />
-          <h2 className="mb-6 text-2xl font-bold">9. 고정 슬롯은 최대 rank만큼, Unified Paging은 실제 rank만큼 잡는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. 고정 슬롯은 최대 랭크만큼, 통합 페이징은 실제 랭크만큼 공간을 잡는다</h2>
           <AdapterMemoryViz />
           <div className={prose}>
             <p>
@@ -362,7 +362,7 @@ export default function MultiAdapterServingArticle() {
         </section>
 
         <section id="admission" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">11. scheduler는 KV와 함께 adapter 자리도 세고 들인다</h2>
+          <h2 className="mb-6 text-2xl font-bold">11. 스케줄러는 KV와 어댑터의 자리를 함께 확인해 요청을 받는다</h2>
           <AdmissionCountViz />
           <div className={prose}>
             <p>
@@ -397,7 +397,7 @@ export default function MultiAdapterServingArticle() {
 
         <section id="prompt-tuning" data-teach-level="6" className="scroll-mt-20">
           <span id="paper-prompt-tuning" className="scroll-mt-20" />
-          <h2 className="mb-6 text-2xl font-bold">12. prompt tuning은 가중치 대신 입력 앞에 학습된 token 20개를 붙인다</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. 프롬프트 튜닝은 입력 앞에 학습한 토큰 20개를 붙인다</h2>
           <SoftPromptKvViz />
           <div className={prose}>
             <p>
@@ -454,7 +454,7 @@ export default function MultiAdapterServingArticle() {
         </section>
 
         <section id="cache-key" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">13. prefix cache의 key에는 adapter와 가상 token의 정체가 들어가야 한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">13. 접두사 캐시의 키로 어댑터와 가상 토큰을 구별해야 한다</h2>
           <CacheKeyViz />
           <div className={prose}>
             <p>
@@ -479,7 +479,7 @@ export default function MultiAdapterServingArticle() {
         </section>
 
         <section id="boundary" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">14. 수가 맞아도 지연, rank 차이, 품질은 따로 확인한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">14. 개수가 맞아도 지연 시간과 랭크 차이, 품질은 따로 확인한다</h2>
           <ShortExplainer spec={MA_BOUNDARY} />
           <div className={prose}>
             <p>

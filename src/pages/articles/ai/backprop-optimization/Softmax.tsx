@@ -47,7 +47,7 @@ export default function Softmax(){return <div className="space-y-16">
 <ShortExplainer spec={WHY_HEAD_SHORT} />
 <p className="leading-8">지수는 입력이 커질수록 양수가 커지는 함수다. 두 점수의 차이가 ln 2이면 양수 값의 비율은 2배가 된다. 같은 수를 두 점수에 더해도 차이는 그대로여서 마지막 비율도 같다. 점수의 원점에 매이지 않고 상대 차이를 읽는 데 맞는 성질이다.</p><p className="leading-8">양수로 바꾸는 다른 함수도 만들 수 있지만, 그 계산이 모두 같은 학습 성질을 가지는 것은 아니다. 지수를 쓰면 정답 확률의 로그를 계산할 때 지수와 로그가 상쇄되는 부분이 생겨 학습 오차를 다루기 편하다. 그 손실과 미분은 <a href="/cs/ai/cross-entropy" className="text-primary underline">교차 엔트로피</a>에서 따로 연결한다.</p><p className="leading-8">고른 함수가 무엇을 보존하는지 확인했다. 이제 제한 없는 점수에서 몫까지 가는 전체 계산에 이름을 붙인다.</p>
 </section>
-<section id="names" data-teach-level="3" className="space-y-6"><h2 className="text-2xl font-bold">6. Logit은 점수이고 softmax는 공동 몫을 만드는 계산이다</h2>
+<section id="names" data-teach-level="3" className="space-y-6"><h2 className="text-2xl font-bold">6. 소프트맥스는 로짓을 합이 1인 확률로 바꾼다</h2>
 <ShortExplainer spec={NAMES_HEAD_SHORT} />
 <p className="leading-8">확률로 바꾸기 전의 제한 없는 점수를 logit이라고 부른다. 각 logit을 지수로 바꾸고 그 합으로 나누는 함수는 softmax라고 한다. 이 함수가 만드는 확률은 후보 중 하나가 답인 categorical distribution, 곧 범주형 분포를 뜻한다.</p><p className="leading-8">앞 예의 ln 2와 0은 logits이고, 2와 1은 지수를 취한 양수 값이며, 2/3과 1/3은 확률이다. 이 세 종류의 숫자를 같은 뜻으로 부르면 softmax에 이미 확률을 또 넣는 실수를 찾기 어렵다.</p><p className="leading-8">이름을 붙인 뒤에도 계산은 바뀌지 않는다. 원래 두 logits를 끝까지 추적하고, 컴퓨터에서 큰 수를 다루는 방법까지 이어 본다.</p>
 </section>

@@ -36,7 +36,12 @@ export default function FTTransformer() {
           </>
         }
         formula={String.raw`T^{(\mathrm{num})}_{i,j}=b_j+x^{(\mathrm{num})}_{i,j}w_j\in\mathbb R^d`}
-        annotatedFormula={String.raw`\underbrace{T^{(\mathrm{num})}_{i,j}}_{\text{column j의 token}}=\underbrace{b_j}_{\text{column 정체성}}+\underbrace{x^{(\mathrm{num})}_{i,j}}_{\text{값의 크기}}\underbrace{w_j}_{\text{column 전용 방향}}\in\mathbb R^d`}
+        annotatedFormula={String.raw`\underbrace{T^{(\mathrm{num})}_{i,j}}_{\text{column j의 token}}=\underbrace{b_j}_{\text{column 정체성}}+\underbrace{x^{(\mathrm{num})}_{i,j}}_{\text{값의 크기}}\;\underbrace{w_j}_{\text{column 전용 방향}}\in\mathbb R^d`}
+        mobileFormula={String.raw`\begin{gathered}
+          \underbrace{T^{(\mathrm{num})}_{i,j}}_{\text{column j의 token}}=\underbrace{b_j}_{\text{column 정체성}}\\[9pt]
+          {}+\underbrace{x^{(\mathrm{num})}_{i,j}}_{\text{값의 크기}}\quad\underbrace{w_j}_{\text{column 전용 방향}}\\[8pt]
+          \in\mathbb R^d
+        \end{gathered}`}
         operations={[
           {
             expression: String.raw`x^{(\mathrm{num})}_{i,j}w_j`,
@@ -105,6 +110,12 @@ T^{(\mathrm{cat})}_{i,j}&=b_j+\underbrace{E_j[c_{i,j}]}_{\text{category vector �
 T_i&=\operatorname{stack}\!\left(\underbrace{[\mathrm{CLS}]}_{\text{row 요약 자리}},\underbrace{T_{i,1},\ldots,T_{i,k}}_{\text{feature token k개}}\right),\\
 T_i&\in\underbrace{\mathbb R^{(k+1)\times d}}_{\text{Transformer 입력}}.
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          T^{(\mathrm{cat})}_{i,j}=b_j+\underbrace{E_j[c_{i,j}]}_{\text{category vector 조회}},\\[10pt]
+          T_i=\operatorname{stack}\!\left(\begin{gathered}\underbrace{[\mathrm{CLS}]}_{\text{row 요약 자리}},\\[8pt]
+          \underbrace{T_{i,1},\ldots,T_{i,k}}_{\text{feature token k개}}\end{gathered}\right),\\[10pt]
+          T_i\in\underbrace{\mathbb R^{(k+1)\times d}}_{\text{Transformer 입력}}.
+        \end{gathered}`}
         operations={[
           {
             expression: String.raw`E_j[c_{i,j}]`,

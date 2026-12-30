@@ -83,6 +83,7 @@ export default function ComplexNumbersArticle(){const sidebar=useCodeSidebar();r
 <ExplainedFormula question="원 크기가 달라도 같은 회전량을 어떻게 재나?" idea="호 길이와 반지름의 단위를 맞춘 뒤 나누면 크기가 약분된다. 한 바퀴의 비율이 2π이므로 반 바퀴는 π, 1/4바퀴는 π/2다."
 formula={String.raw`\begin{gathered}\theta=s/r\\2\pi\ \mathrm{rad}=360^\circ,\quad\pi\ \mathrm{rad}=180^\circ\end{gathered}`}
 annotatedFormula={String.raw`\begin{gathered}\begin{gathered}\theta=s/r\\2\pi\ \mathrm{rad}=360^\circ,\quad\pi\ \mathrm{rad}=180^\circ\end{gathered}\\[8pt]\theta=\frac{\underbrace{5\pi/2}_{\text{지나간 호}}}{\underbrace{5}_{\text{반지름}}}=\pi/2\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}\begin{gathered}\theta=s/r\\2\pi\ \mathrm{rad}=360^\circ\\[5pt]\pi\ \mathrm{rad}=180^\circ\end{gathered}\\[8pt]\theta=\frac{\underbrace{5\pi/2}_{\text{지나간 호}}}{\underbrace{5}_{\text{반지름}}}=\pi/2\end{gathered}`}
 operations={[{expression:"s/r",annotation:["같은 단위의 길이를 나누므로 원의 크기가 사라진다.","반지름 2에서 호 길이 π이면 역시 π/2 rad, 즉 90°다."]}]}
 terms={[{symbol:"s",name:"방향을 붙인 호 길이",description:"양의 방향으로 지나간 길이를 양수로 둔다."},{symbol:"r",name:"반지름",description:"0보다 큰 원의 크기다."},{symbol:"θ",name:"라디안 각도",description:"누적 각도는 한 바퀴를 넘어갈 수 있다."}]}
 assumptions={["두 길이는 같은 단위이며 r>0이다.","도 단위의 숫자를 라디안 입력에 그대로 넣지 않는다."]} interpretation="180°를 라디안 함수에 넣으려면 π로 바꾼다. 숫자 180을 그대로 넣으면 180 rad라는 훨씬 큰 이동량이 된다." />
@@ -95,6 +96,7 @@ assumptions={["두 길이는 같은 단위이며 r>0이다.","도 단위의 숫�
 <ExplainedFormula question="가로와 세로 좌표가 왜 항상 제곱합 1을 만드나?" idea="반지름 1인 원의 좌표를 두 함수의 값으로 정했다. 원점까지의 제곱거리가 1이라는 조건을 그대로 쓴다."
 formula={String.raw`u(\theta)=(\cos\theta,\sin\theta),\qquad\cos^2\theta+\sin^2\theta=1`}
 annotatedFormula={String.raw`\begin{gathered}u(\theta)=(\cos\theta,\sin\theta),\qquad\cos^2\theta+\sin^2\theta=1\\[8pt](3/5)^2+(4/5)^2=9/25+16/25=1\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}u(\theta)=(\cos\theta,\sin\theta)\\[5pt]\cos^2\theta+\sin^2\theta=1\\[8pt](3/5)^2+(4/5)^2\\[3pt]=9/25+16/25=1\end{gathered}`}
 operations={[{expression:String.raw`5u(\phi)=(3,4)`,annotation:["방향을 담은 두 좌표에 원래 길이 5를 곱하면 사례의 점으로 돌아온다."]}]}
 terms={[{symbol:"u(θ)",name:"단위원의 점",description:"길이 1이고 방향이 θ인 좌표 쌍이다."},{symbol:"cos θ",name:"가로 좌표",description:"오른쪽이면 양수, 왼쪽이면 음수다."},{symbol:"sin θ",name:"세로 좌표",description:"위쪽이면 양수, 아래쪽이면 음수다."}]}
 assumptions={["각도는 양의 가로축에서 반시계로 잰 라디안이다.","직각삼각형 내부의 예각에만 한정하지 않고 원 전체와 여러 바퀴로 확장한다."]} interpretation="길이 r인 회전은 r cos θ와 r sin θ로 적는다. 가로 그림자 하나만으로 원의 위·아래를 항상 구분할 수는 없다." />
@@ -109,6 +111,7 @@ assumptions={["각도는 양의 가로축에서 반시계로 잰 라디안이다
 <ExplainedFormula question="두 좌표를 묶어도 길이와 반사를 계산할 수 있나?" idea="i의 제곱을 −1로 계산하면 켤레와의 곱에서 교차항이 지워져 두 좌표의 제곱합만 남는다."
 formula={String.raw`\begin{gathered}z=a+bi,\quad i^2=-1,\quad\bar z=a-bi\\|z|=\sqrt{a^2+b^2},\qquad z\bar z=|z|^2\end{gathered}`}
 annotatedFormula={String.raw`\begin{gathered}\begin{gathered}z=a+bi,\quad i^2=-1,\quad\bar z=a-bi\\|z|=\sqrt{a^2+b^2},\qquad z\bar z=|z|^2\end{gathered}\\[8pt](3+4i)(3-4i)=9-16i^2=25,\qquad |3+4i|=5\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}\begin{gathered}z=a+bi\\[5pt]i^2=-1\\[5pt]\bar z=a-bi\\|z|=\sqrt{a^2+b^2}\\[5pt]z\bar z=|z|^2\end{gathered}\\[8pt](3+4i)(3-4i)\\[3pt]=9-16i^2=25\\[5pt]|3+4i|=5\end{gathered}`}
 operations={[{expression:"a-bi",annotation:["세로 좌표의 부호를 바꾸므로 가로축에 대한 반사다.","3+4i의 켤레는 3−4i다. 모든 점에 같은 각도를 더하는 회전과는 다르다."]}]}
 terms={[{symbol:"|z|",name:"크기",description:"두 좌표가 정하는 원점까지의 길이다."},{symbol:"z̄",name:"켤레",description:"허수부의 부호를 바꾼 복소수다."}]}
 assumptions={["a,b는 실수이며 두 축의 단위를 맞춘다.","0의 크기는 0이지만 방향을 유일하게 정할 수는 없다."]} interpretation="두 번의 1/4바퀴 회전은 −z이고 켤레는 z̄다. 사례에서는 각각 −3−4i와 3−4i로 다른 점이다." />
@@ -135,6 +138,7 @@ assumptions={["지수 급수의 절대수렴에서 짝수·홀수 부분급수�
 <ExplainedFormula question="지수에 각도를 넣으면 왜 회전한 점이 나오나?" idea="지수 급수의 실수 항과 허수 항이 단위원의 가로와 세로 좌표다. 두 좌표에 길이 r을 곱하면 원하는 반지름의 점이 된다."
 formula={String.raw`e^{i\theta}=\cos\theta+i\sin\theta,\qquad re^{i\theta}=r\cos\theta+ir\sin\theta`}
 annotatedFormula={String.raw`\begin{gathered}e^{i\theta}=\cos\theta+i\sin\theta,\qquad re^{i\theta}=r\cos\theta+ir\sin\theta\\[8pt]e^{i\pi/2}=0+i=i,\qquad(3+4i)e^{i\pi/2}=-4+3i\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}e^{i\theta}=\cos\theta+i\sin\theta\\[5pt]re^{i\theta}=r\cos\theta+ir\sin\theta\\[8pt]e^{i\pi/2}=0+i=i\\[5pt](3+4i)e^{i\pi/2}=-4+3i\end{gathered}`}
 operations={[{expression:String.raw`|e^{i\theta}|^2=\cos^2\theta+\sin^2\theta=1`,annotation:["실수 각도 θ일 때 회전 배율의 길이는 1이다.","따라서 사례의 길이 5는 그대로 남는다."]}]}
 terms={[{symbol:"r",name:"크기 배율",description:"0 이상이며 사례에서는 5다."},{symbol:"θ",name:"위상",description:"0이 아닌 점의 방향이며 2π 차이까지 같은 방향이다."}]}
 assumptions={["평면 회전으로 해석할 때 θ는 실수 라디안이다.","0에서는 어느 각도를 넣어도 r=0 때문에 같은 점이라 위상이 유일하지 않다."]} interpretation="180°는 π rad이므로 e^{iπ}=−1이다. e^{i180}에 숫자 180을 그대로 넣으면 약 −0.59846−0.80115i이며 −1이 아니다." />
@@ -144,6 +148,7 @@ assumptions={["평면 회전으로 해석할 때 θ는 실수 라디안이다.",
 <ExplainedFormula question="두 회전을 곱하면 길이와 방향은 어떻게 합쳐지나?" idea="각 좌표의 곱을 전개한 뒤 삼각함수의 덧셈식을 쓰면 크기는 곱해지고 각도는 더해진다."
 formula={String.raw`(r_1e^{i\theta_1})(r_2e^{i\theta_2})=r_1r_2e^{i(\theta_1+\theta_2)}`}
 annotatedFormula={String.raw`\begin{gathered}(r_1e^{i\theta_1})(r_2e^{i\theta_2})=r_1r_2e^{i(\theta_1+\theta_2)}\\[8pt](2e^{i\pi/3})(3e^{-i\pi/6})=6e^{i\pi/6}=3\sqrt3+3i\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}(r_1e^{i\theta_1})(r_2e^{i\theta_2})\\[3pt]=r_1r_2e^{i(\theta_1+\theta_2)}\\[8pt](2e^{i\pi/3})(3e^{-i\pi/6})\\[3pt]=6e^{i\pi/6}=3\sqrt3+3i\end{gathered}`}
 operations={[{expression:"r_1r_2",annotation:["크기 2와 3을 곱해 6이다."]},{expression:String.raw`\theta_1+\theta_2`,annotation:["각도 π/3과 −π/6을 더해 π/6이다. 2π의 정수배 차이는 같은 방향이다."]}]}
 terms={[{symbol:"r₁,r₂",name:"두 크기",description:"회전과 함께 적용할 길이 배율이다."},{symbol:"θ₁,θ₂",name:"두 각도",description:"같은 양의 방향과 라디안 단위를 쓴다."}]}
 assumptions={["r₁,r₂는 0 이상이며 방향을 따로 읽을 때는 0이 아닌 값이다."]} interpretation="사례에서는 3+4i=5e^{iφ}에 1e^{iπ/2}를 곱한다. 길이 5는 유지되고 방향 φ에 π/2를 더한다." />
@@ -161,6 +166,7 @@ assumptions={["r₁,r₂는 0 이상이며 방향을 따로 읽을 때는 0이 �
 <ExplainedFormula question="한 칸 회전을 반복한 N개 방향을 어떻게 적나?" idea="각도 −2π/N을 n번 더해 n번째 방향을 얻는다. N번 더하면 −2π여서 처음 방향이다."
 formula={String.raw`\omega_N=e^{-i2\pi/N},\qquad\omega_N^{kn}=e^{-i2\pi kn/N},\qquad\omega_N^N=1`}
 annotatedFormula={String.raw`\begin{gathered}\omega_N=e^{-i2\pi/N},\qquad\omega_N^{kn}=e^{-i2\pi kn/N},\qquad\omega_N^N=1\\[8pt]\omega_4=-i,\qquad(\omega_4^0,\omega_4^1,\omega_4^2,\omega_4^3)=(1,-i,-1,i)\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}\omega_N=e^{-i2\pi/N}\\[5pt]\omega_N^{kn}=e^{-i2\pi kn/N}\\[5pt]\omega_N^N=1\\[8pt]\omega_4=-i\\[5pt](\omega_4^0,\omega_4^1,\omega_4^2,\omega_4^3)\\[3pt]=(1,-i,-1,i)\end{gathered}`}
 operations={[{expression:String.raw`\omega_N^{k+N/2}=-\omega_N^k`,annotation:["N이 짝수이면 N/2칸 더 돈 방향은 반대 부호다.","N=4에서는 1과 −1, −i와 i가 짝이다. FFT에서 같은 중간값을 더하고 빼는 재사용으로 이어진다."]}]}
 terms={[{symbol:"N",name:"한 바퀴의 칸 수",description:"양의 정수다. 본문 사례는 4다."},{symbol:"ωN",name:"시계 방향 한 칸",description:"푸리에 변환의 부호 약속을 여기서 고정한다."},{symbol:"kn",name:"누적 칸 수",description:"k칸씩 n번 이동한 양이다."}]}
 assumptions={["k,n은 정수다. 반 바퀴 관계에는 짝수 N이 필요하다.","다른 문서가 반대 부호를 쓰면 역변환까지 일관되게 바꿔야 한다."]} interpretation="k에 N을 더하면 같은 방향들이 나온다. 네 표본만으로 k=0과 k=4의 회전을 구분할 수 없는 이유다." />

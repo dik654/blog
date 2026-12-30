@@ -26,7 +26,10 @@ function focus(active: number, note: string) {
     ...slot,
     tone: i === active ? "accent" : i < active ? "base" : "muted",
   }));
-  const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 가지치기와 증류는 독립적으로도 쓸 수 있다. 마지막에는 단일·결합 후보를 함께 비교한다.
+  const edges = active >= 5
+    ? []
+    : SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
   const last = edges[edges.length - 1];
   return {
     nodes,
@@ -101,7 +104,7 @@ export const COMPRESSION_FLOW_SHORT: ShortExplainerSpec = {
       label: "28.6",
       title: "줄이는 대신 아예 지우는 길도 있다",
       subtitle: "28.6 · 10개 중 4개",
-      diagram: focus(5, "남길지 0·1"),
+      diagram: focus(5, "10개 중 4개"),
       takeaway: "**가지치기**의 0은 계산을 저절로 빼지 않는다",
       narration: "가지치기는 남길 자리를 0과 1의 mask로 적는다. 10개 중 4개를 남겨도 dense kernel로 돌리면 계산 모양은 그대로다.",
       mentions: ["가지치기"],
@@ -110,7 +113,7 @@ export const COMPRESSION_FLOW_SHORT: ShortExplainerSpec = {
       label: "28.7",
       title: "큰 모델의 판단을 작은 모델이 배운다",
       subtitle: "28.7 · 온도 T",
-      diagram: focus(6, "새 가중치로"),
+      diagram: focus(6, "큰 모델의 답"),
       takeaway: "**지식 증류**는 작은 모델 단독으로 평가한다",
       narration: "지식 증류는 teacher의 출력 분포를 student의 목표로 삼는다. 온도를 올리면 작게 묻혀 있던 class 관계가 드러난다.",
       mentions: ["지식 증류"],
@@ -119,7 +122,7 @@ export const COMPRESSION_FLOW_SHORT: ShortExplainerSpec = {
       label: "28.8",
       title: "여러 방법은 같은 조건에서 함께 잰다",
       subtitle: "28.8 · 배포 기준 먼저",
-      diagram: focus(7, "승인할 후보"),
+      diagram: focus(7, "단일·결합"),
       takeaway: "**함께 비교**해야 겹친 효과가 보인다",
       narration: "함께 비교할 때는 배포 기준을 먼저 정하고 baseline, 단일 방법, 결합 후보를 같은 workload에 올린다. 순서를 바꾸면 결과도 달라질 수 있다.",
       mentions: ["함께 비교"],

@@ -6,11 +6,11 @@ import { withBranches } from "./chapter-branches.ts";
  * 장 층(2권 2부 6장 서버 안의 길) 흐름. 부 층 6장 장면(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로가 "2권 추론 › GPU 여러 장 › 서버 안"이다.
  * 장면 i ↔ 본문 절: 장면 2 = gpu/gpu-interconnects (장면 1 도입, 장면 3 정리, 둘 다 target null). 본문 절 글이 하나라 장면은 셋이다.
  * 숫자는 해당 글의 (가정) 사례와 raw 상한 계산 값이다.
- * 무대 틀: 요청 하나는 위 층과 같은 자리(C0·R0)와 같은 분홍 원 점이다.
+ * 무대 틀: 데이터 전송은 위 층과 같은 자리(C0·R0)와 같은 분홍 원 점이다.
  */
 const ZOOM = { path: ["2권 추론", "GPU 여러 장", "서버 안"], origin: { x: 222, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => N("req", "요청 하나", role, C[0], R[0], tone);
+const REQ = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => N("req", "데이터 전송", role, C[0], R[0], tone);
 const PATH = (role: string, tone: ShortNode["tone"]): ShortNode => N("path", "GPU 사이 길", role, C[1], R[0], tone);
 
 export const INSIDE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
@@ -30,8 +30,8 @@ export const INSIDE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
         highlight: ["wait"],
       },
       takeaway: "**단계 완료**는 가장 느린 쌍에 맞춰진다",
-      narration: "(가정) 나눠 맡은 요청 하나의 한 단계에서 동시에 끝나야 하는 전송 여덟 개 중 일곱은 20µs, 하나는 100µs다. 평균은 30µs인데 단계 완료는 100µs보다 빠를 수 없다. 그래서 GPU 사이 길을 쌍마다 본다.",
-      mentions: ["요청 하나", "단계 완료", "GPU 사이 길"],
+      narration: "(가정) 한 단계에서 동시에 끝나야 하는 데이터 전송 여덟 개 중 일곱은 20µs, 하나는 100µs다. 평균은 30µs인데 단계 완료는 100µs보다 빠를 수 없다. 그래서 GPU 사이 길을 쌍마다 본다.",
+      mentions: ["데이터 전송", "단계 완료", "GPU 사이 길"],
     },
     {
       label: "두 길",
@@ -60,8 +60,8 @@ export const INSIDE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
         highlight: ["check", "meas"],
       },
       takeaway: "**실제 전송**을 쌍마다 재야 길이 증명된다",
-      narration: "요청 하나가 지날 길은 연결표·허용 여부를 먼저 적고, 그다음 실제 전송의 지연과 대역폭을 쌍마다 잰다. 연결표에 이름이 있다고 속도까지 보장되지는 않는다.",
-      mentions: ["요청 하나", "연결표·허용", "실제 전송"],
+      narration: "데이터 전송 경로를 찾으려면 연결표·허용 여부를 먼저 적고, 그다음 실제 전송의 지연과 대역폭을 쌍마다 잰다. 연결표에 이름이 있다고 속도까지 보장되지는 않는다.",
+      mentions: ["데이터 전송", "연결표·허용", "실제 전송"],
     },
   ] satisfies ShortScene[]).map(withBranches("inside-server")),
 };

@@ -22,7 +22,7 @@ import { ARTICLE_FLOWS } from "../src/content/book-toc/flow/article-flows.ts";
 import { BOOK_FLOWS } from "../src/content/book-toc/flow/index.ts";
 import { BOOK_BRANCHES } from "../src/content/book-toc/flow/branches.ts";
 import { articlePositions } from "./lib/book-positions.mjs";
-import { createArticleHeadChecks } from "./lib/article-head-dom.mjs";
+import { checkArticleSectionNumber, createArticleHeadChecks } from "./lib/article-head-dom.mjs";
 import { articleHref } from "./lib/route-href.mjs";
 
 const args = process.argv.slice(2);
@@ -184,6 +184,7 @@ async function measureViewport(page, result, vp) {
           return dom.arrival(target);
         }, id);
         if (!box.arrival) throw Error("이동 뒤 절 제목이나 첫 그림의 위치가 바뀌었다");
+        checkArticleSectionNumber(box, box.arrival);
       } catch (error) {
         result.failures.push(`${tag} 장면 ${index + 1} → #${id} 이동 실패. ${error.message.split("\n")[0]}`);
         break;

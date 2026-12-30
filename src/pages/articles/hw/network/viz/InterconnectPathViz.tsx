@@ -22,7 +22,7 @@ const PATHS: Record<PathKey, Path> = {
   nvlink: {
     label: "같은 NVLink domain",
     shortLabel: "NVLink 내부",
-    question: "두 GPU가 같은 NVLink·NVSwitch domain에 있고 peer access도 켜졌다면?",
+    question: "두 GPU가 같은 NVLink·NVSwitch 연결 범위에 있고 장치 간 직접 접근도 가능하다면?",
     answer: "GPU memory 사이 전용 scale-up path를 쓸 수 있다. 다만 제품의 GPU당 aggregate 사양이 이 복사 한 번의 편도 goodput은 아니다.",
     floor: "전송 시간은 이 GPU pair의 실제 P2P bandwidth로 계산",
     stages: [
@@ -46,7 +46,7 @@ const PATHS: Record<PathKey, Path> = {
   remote: {
     label: "다른 host의 remote GPU",
     shortLabel: "원격 GPU",
-    question: "GPU는 PCIe 5.0 x16, 두 host 사이는 400 Gb/s network라면?",
+    question: "GPU는 PCIe 5.0 x16으로, 두 호스트는 400 Gb/s 네트워크로 연결됐다면?",
     answer: "Source GPU에서 HCA로 나간 data는 network와 remote HCA를 지나야 한다. 이 예에서는 50 GB/s인 network 선로가 63 GB/s PCIe보다 먼저 상한을 만든다.",
     floor: "이상적 하한 약 21.5 ms · 1 GiB ÷ 50 GB/s",
     stages: [

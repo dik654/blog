@@ -7,7 +7,7 @@ const N = (id: string, label: string, role: string, x: number, y: number, tone: 
 export const COMPAT_PROFILE_SHORT: ShortExplainerSpec = {
   id: "cmp-profile",
   tag: "9절 profile",
-  question: "어느 profile을 고를까?",
+  question: "어떤 프로필을 고를까?",
   scenes: [
     {
       label: "기능",

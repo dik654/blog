@@ -13,7 +13,7 @@ export default function ServingContractViz() {
       eyebrow="Serving contract"
       title="요청 하나의 지연과 실패를 계층별로 나눈다"
       description="요청은 아래 경로를 따라 움직이고, 계층마다 남긴 timestamp와 상태는 같은 request ID로 관측 계층에 다시 모인다."
-      note="Runtime 내부의 batching·scheduler·KV cache 원리는 vLLM 정본 글의 몫이다. 여기서는 그 신호를 배포·routing·autoscaling 결정에 잇는다."
+      note="요청을 묶고 실행 순서를 정하는 방법과 KV 캐시의 원리는 vLLM 글에서 다룬다. 여기서는 그 결과를 배포와 요청 배분, 자동 증설에 어떻게 반영하는지 살핀다."
     >
       <div className="grid gap-4 md:grid-cols-4">
         {path.map(([title, body], index) => (

@@ -5,15 +5,15 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/math-exponents-logarithms(1권 2부 6장 6.1절). 장 층(chapter:probability)의 "지수·로그" 칸(C1·R0)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(14개, 순서 그대로): 위 주석의 목록과 같다.
- * 무대 틀: 주인공 "숫자 묶음"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 "절반씩 세 번"이다(6.2절의 네 기록, 6.3절의 0·1·2, 6.4절의 3·2·2·1과 다르다).
- * 첫 장면은 장 층의 해당 장면 상태(숫자 묶음 C0·R0, "지수·로그" 칸이 켜지고 역할 "1/8 ↔ 지수 −3")와 같다.
+ * 무대 틀: 주인공 "앞면 확률"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 "절반씩 세 번"이다(6.2절의 네 기록, 6.3절의 0·1·2, 6.4절의 3·2·2·1과 다르다).
+ * 첫 장면은 장 층의 해당 장면 상태(앞면 확률 C0·R0, "지수·로그" 칸이 켜지고 역할 "1/8 ↔ 지수 −3")와 같다.
  * 숫자는 모두 글에 있는 값이다: 시작 1, 배율 1/2, 세 번이면 1/8, 밑 2의 지수 −3(밑 1/2이면 3), 1/2×1/4=1/8과 1+2=3, 2⁻³=1/8,
  * 독립 가정 대 한 번 복사하면 1/2, 2000번의 곱은 float에서 0.0이지만 2000·ln(0.5)≈−1386.294361은 남음, log-sum-exp·log1p.
  * 질문 하나: 긴 곱을 어떻게 안전하게 다룰까?
  */
 const ZOOM = { path: ["1권 이론", "왜 되나", "확률과 로그"], origin: { x: 222, y: 25 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => N("req", "숫자 묶음", role, C[0], R[0], tone);
+const REQ = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => N("req", "앞면 확률", role, C[0], R[0], tone);
 const S1 = (label: string, role: string, tone: ShortNode["tone"] = "base") => N("s1", label, role, C[1], R[0], tone);
 const S2 = (label: string, role: string, tone: ShortNode["tone"] = "base") => N("s2", label, role, C[1], R[1], tone);
 const S3 = (label: string, role: string, tone: ShortNode["tone"] = "base") => N("s3", label, role, C[0], R[1], tone);
@@ -36,8 +36,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s1", "s2"],
       },
       takeaway: "**1/8**과 **지수 −3**은 같은 양의 두 기록이다",
-      narration: "숫자 묶음에 절반을 세 번 곱하면 1, 1/2, 1/4, 1/8이 되고 줄인 횟수는 하나씩 늘어난다. 이 두 기록을 서로 바꾸는 계산이 지수·로그다. 세 가지 예측의 답은 예, 예, 아니요로, 1/8과 지수 −3은 맞고 복사한 결과의 1/8은 틀린다.",
-      mentions: ["숫자 묶음", "지수·로그", "세 가지 예측"],
+      narration: "동전을 던질 때마다 앞면 확률이 절반이고 각 결과가 독립이라고 하자. 처음 확률을 1로 놓고 한 번씩 더 던질 때마다 모두 앞면일 확률을 적으면 1/2, 1/4, 1/8이다. 곱한 횟수와 남은 확률 사이를 오가는 계산이 지수·로그다. 세 가지 예측의 답은 예, 예, 아니요로, 1/8과 지수 −3은 맞고 복사한 결과의 1/8은 틀린다.",
+      mentions: ["앞면 확률", "지수·로그", "세 가지 예측"],
     },
     {
       label: "상자",
@@ -51,8 +51,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s2", "s3"],
       },
       takeaway: "**세 번 적용**하면 남은 값 1/8, 횟수 3을 얻는다",
-      narration: "숫자 묶음의 시작값은 1, 매번 곱할 값은 1/2, 적용할 횟수는 3이다. 1/2은 측정값이 아니라 설명을 위해 정한 공정한 동전의 확률이다(가정). 거꾸로 남은 값 1/8에서 되짚기를 하면 1→1/2→1/4→1/8이어서 답은 3이다.",
-      mentions: ["숫자 묶음", "세 번 적용", "되짚기"],
+      narration: "시작값 1에 앞면 확률 1/2을 곱한다. 이 계산을 세 번 적용하므로 곱한 횟수는 3이다. 1/2은 측정값이 아니라 설명을 위해 정한 공정한 동전의 확률이다(가정). 거꾸로 남은 값 1/8에서 되짚기를 하면 1→1/2→1/4→1/8이어서 답은 3이다.",
+      mentions: ["앞면 확률", "세 번 적용", "되짚기"],
     },
     {
       label: "사례",
@@ -96,8 +96,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s1", "s3"],
       },
       takeaway: "**횟수 기록**은 2000과 2001의 차이 1을 남긴다",
-      narration: "숫자 묶음을 절반으로 2000번 줄인 양은 작은 소수로 직접 쓰는 대신 횟수 2000으로 보관할 수 있고, 2001번은 두 횟수의 차이 1에서 읽는다. 같은 양의 다른 기록이다. 1/3은 1과 2 사이라 횟수를 정수에만 묶을 수 없다.",
-      mentions: ["숫자 묶음", "횟수 기록", "1/3"],
+      narration: "앞면 확률을 2000번 곱한 값은 작은 소수로 직접 쓰는 대신 횟수 2000으로 보관할 수 있고, 2001번은 두 횟수의 차이 1에서 읽는다. 같은 양의 다른 기록이다. 1/3은 1과 2 사이라 횟수를 정수에만 묶을 수 없다.",
+      mentions: ["앞면 확률", "횟수 기록", "1/3"],
     },
     {
       label: "이름",
@@ -231,8 +231,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s1", "s2", "s3"],
       },
       takeaway: "로그는 **입력 조건**을 만족할 때만 곱을 합으로 바꾼다",
-      narration: "숫자 묶음을 한 번 던진 결과를 세 칸에 복사하면 복사 결과는 각 칸은 1/2이어도 모두 앞면일 확률은 1/2이라 1/8로 곱할 수 없다. 밑 1/2로 바꾸면 값의 부호가 뒤집힌다. 이미 0이 된 곱에 math.log를 적용하면 ValueError가 난다.",
-      mentions: ["숫자 묶음", "복사 결과", "밑 1/2", "0이 된 곱"],
+      narration: "동전을 한 번 던진 결과를 세 칸에 복사하자. 복사 결과는 세 칸이 똑같다. 각 칸의 앞면 확률이 1/2이면 세 칸이 모두 앞면일 확률도 1/2이므로 곱해서 1/8로 계산할 수 없다. 밑 1/2로 바꾸면 값의 부호가 뒤집힌다. 이미 0이 된 곱에 math.log를 적용하면 ValueError가 난다.",
+      mentions: ["앞면 확률", "복사 결과", "밑 1/2", "0이 된 곱"],
     },
   ],
 };

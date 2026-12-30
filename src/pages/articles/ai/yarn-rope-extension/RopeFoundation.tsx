@@ -29,7 +29,7 @@ export default function RopeFoundation() {
   return (
     <section id="rope-foundation" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        RoPE는 query와 key를 위치에 따라 회전시킨다
+        RoPE는 위치에 따라 질의와 키를 회전시킨다
       </h2>
 
       <ShortExplainer spec={ROPE_HEAD_SHORT} />
@@ -98,7 +98,7 @@ export default function RopeFoundation() {
           않고 cosine·sine과 원소별 연산으로 같은 계산을 수행한다.
         </p>
 
-        <h3>하나의 회전이 아니라 여러 frequency band다</h3>
+        <h3>서로 다른 주파수로 회전한다</h3>
         <p>
           Head dimension이 <M>{"d"}</M>이고 model config의 base가
           <M>{"b"}</M>라면, 보통 각 2차원 쌍의 inverse frequency를 다음처럼
@@ -154,7 +154,7 @@ export default function RopeFoundation() {
       </figure>
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>확장 문제는 frequency마다 다르게 나타난다</h3>
+        <h3>주파수에 따라 문맥을 늘릴 때 생기는 문제도 다르다</h3>
         <p>
           학습 context 안에서 여러 번 회전한 고주파 차원과 한 바퀴도 완성하지 못한 저주파 차원은 학습 범위 밖에서 같은 방식으로 움직이지 않는다. 모든 frequency를 동일하게
           늘리면 가까운 token의 위치 해상도까지 희생하기 쉽고 아무것도 바꾸지 않으면 저주파가 낯선 각도로 extrapolation된다. 이후 방법들의 차이는 이 frequency

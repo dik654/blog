@@ -4,14 +4,14 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: gpu/b300-rack-power-cooling. 장 층(2권 3부 12장 시설·검수)의 "전력·냉각" 칸(C1·R0)을 확대한 그림이다.
- * 무대 틀: 주인공 "요청 하나"(분홍 원)는 장 그림과 같은 자리(C0·R0)에 있고, 그 요청을 처리할 서버 16대의 전력을 따라간다.
+ * 무대 틀: 주인공 GPU 서버 16대(분홍 원)는 장 그림과 같은 자리(C0·R0)에 있고, 배치에 따라 달라지는 랙별 전력을 따라간다.
  * 숫자는 모두 글에 있는 값이다. 질문 하나: 고른 서버 16대를 랙에서 켜고 식힐 수 있는가?
  */
 const ZOOM = { path: ["클러스터", "시설·검수", "전력·냉각"], origin: { x: 222, y: 25 } } as const;
 
 type Role = readonly [role: string, tone?: ShortNode["tone"]];
 const SLOTS = [
-  { id: "req", label: "요청 하나", x: C[0], y: R[0] },
+  { id: "req", label: "GPU 서버", x: C[0], y: R[0] },
   { id: "pwr", label: "전력·냉각", x: C[1], y: R[0] },
   { id: "feed", label: "시설 전원", x: C[0], y: R[1] },
   { id: "rack", label: "랙", x: C[1], y: R[1] },
@@ -43,7 +43,7 @@ function diagram(roles: Partial<Record<SlotId, Role>>, highlight: readonly SlotI
   return { nodes, edges, pulses, zoom: ZOOM, highlight: [...highlight] };
 }
 
-const R1 = { req: ["16대 앞에"], pwr: ["한 장부"], rack: ["4대, 빠듯함", "warn"] } as const;
+const R1 = { req: ["16대 배치"], pwr: ["한 장부"], rack: ["4대, 빠듯함", "warn"] } as const;
 const R2 = { ...R1, rack: ["4대를 올림"], feed: ["UPS·feed"], heat: ["공기·물로"] } as const;
 const R3 = { ...R2, sum: ["232/304kW"] } as const;
 const R4 = { ...R3, dc: ["피크 76kW", "warn"], ac: ["39.4kW"] } as const;
@@ -64,9 +64,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "랙에 자리는 있는데 네 번째 서버를 못 켠다",
       subtitle: "1절 · 빈 U는 보장이 아니다",
       diagram: diagram(R1, ["pwr", "rack"], ["req", "pwr"]),
-      takeaway: "**요청 하나**를 받으려면 **전력·냉각**부터 맞아야 한다",
-      narration: "GPU 서버를 랙에 올리면 자리는 맞아도 피크에서 급전이 빠듯해진다. 그래서 전력·냉각을 따로 나누지 않고 한 장부에서 본다.",
-      mentions: ["요청 하나", "전력·냉각", "한 장부"],
+      takeaway: "**GPU 서버** 16대를 켜려면 랙마다 **전력·냉각** 여유가 있어야 한다",
+      narration: "GPU 서버 네 대가 랙에 들어가도 전력 사용량이 가장 클 때는 급전이 빠듯해진다. 랙별로 전력·냉각 조건을 한 장부에 적어 함께 확인한다.",
+      mentions: ["GPU 서버", "전력·냉각", "한 장부"],
     },
     {
       label: "경로",

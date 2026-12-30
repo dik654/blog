@@ -62,7 +62,7 @@ export const IC_INCIDENT_SHORT: ShortExplainerSpec = {
 export const IC_WHY_SHORT: ShortExplainerSpec = {
   id: "gi-head-why",
   tag: "관문을 나누는 이유",
-  question: "같은 node면 같을까?",
+  question: "같은 노드면 경로도 같을까?",
   scenes: scenes(
     [
       ["node", "같은 node", "GPU pair들", 0, 0],

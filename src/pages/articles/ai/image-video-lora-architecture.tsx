@@ -28,7 +28,7 @@ export default function ImageVideoLoraArchitectureArticle() {
       <GenerativeControlLocator current="scope" />
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          LoRA 수식은 같아도 학습 능력은 원래 모델의 구조가 정한다
+          LoRA 수식이 같아도 원래 모델의 구조에 따라 배울 수 있는 것이 달라진다
         </h2>
         <AdapterScopeMap />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -74,7 +74,7 @@ export default function ImageVideoLoraArchitectureArticle() {
 
       <section id="image-scope" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          이미지 LoRA는 어디에 붙일까: denoiser 안의 실제 module부터 찾는다
+          이미지 LoRA를 붙일 층은 잡음을 제거하는 모델 안에서 찾는다
         </h2>
         <ShortExplainer spec={IMAGE_SCOPE_HEAD_SHORT} />
         <ImagePipelineScopeViz />
@@ -151,7 +151,7 @@ export default function ImageVideoLoraArchitectureArticle() {
 
       <section id="video-scope" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          영상 LoRA에서는 “무엇이 움직이는가”를 별도 경로로 따라간다
+          영상 LoRA에서는 무엇이 움직이는지 별도 경로로 추적한다
         </h2>
         <ShortExplainer spec={VIDEO_SCOPE_HEAD_SHORT} />
         <SpaceTimeAttentionViz />
@@ -238,7 +238,7 @@ export default function ImageVideoLoraArchitectureArticle() {
 
       <section id="training-evaluation" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          한 장의 품질이 아니라 clip 전체와 붙인 범위를 함께 검증한다
+          영상 전체의 품질과 LoRA를 붙인 범위를 함께 확인한다
         </h2>
         <ShortExplainer spec={TRAINING_HEAD_SHORT} />
         <FpsMotionViz />

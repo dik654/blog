@@ -5,13 +5,13 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/lora-finetuning (4권 12장 12.1).
  * 질문 하나: 큰 가중치를 두고 무엇만 배울까?
- * 구체물: 요청 하나(글의 7B base와 20M adapter). 장 그림과 같은 분홍 원·C0·R0이다.
+ * 구체물: 학습 입력(글의 7B base와 20M adapter). 장 그림과 같은 분홍 원·C0·R0이다.
  * 장 그림의 칸 "LoRA 원리"(C1·R0)를 확대한 것이라 zoom.origin이 그 칸 가운데(222, 25)다.
  * 숫자는 모두 글의 설명용 가정 값이다.
  */
 const ZOOM = { path: ["4권 만들기", "LoRA 맞춤", "LoRA 원리"], origin: { x: 222, y: 25 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");
+const REQ = (role: string): ShortNode => N("req", "학습 입력", role, C[0], R[0], "accent");
 const D = (d: ShortDiagram): ShortDiagram => ({ ...d, zoom: ZOOM });
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
@@ -30,8 +30,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["base", "ad"],
       }),
       takeaway: "**고정 base**도 지나고 **adapter**만 고친다",
-      narration: "요청 하나가 고정 base와 adapter를 모두 지난다. 바뀌어 저장되는 것은 adapter 2천만 개뿐이고 base 계산은 그대로 남는다. 수치는 가정이다.",
-      mentions: ["요청 하나", "고정 base", "adapter"],
+      narration: "학습 입력은 고정 base와 adapter를 모두 지난다. 바뀌어 저장되는 것은 adapter 2천만 개뿐이고 base 계산은 그대로 남는다. 수치는 가정이다.",
+      mentions: ["학습 입력", "고정 base", "adapter"],
     },
     {
       label: "좁은 통로",

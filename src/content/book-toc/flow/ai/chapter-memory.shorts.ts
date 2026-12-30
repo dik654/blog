@@ -5,11 +5,11 @@ import { withBranches } from "./chapter-branches.ts";
 /**
  * 장 흐름(3권 8장). 부 그림의 8장 칸 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
  * 본문 대응: agent-memory-lifecycle. 숫자는 그 글의 설명용 가정이다.
- * 주인공 ‘요청 하나’는 분홍 원 점. 사례 글 다섯 편은 주 흐름에 넣지 않는다.
+ * 주인공 ‘테스트 수정’은 분홍 원 점. 사례 글 다섯 편은 주 흐름에 넣지 않는다.
  */
 const ZOOM = { path: ["3권 에이전트", "창 관리", "세션 너머"], origin: { x: 66, y: 173 } } as const;
 const SLOTS = [
-  { id: "req", label: "요청 하나", role: "테스트 고쳐 줘", x: C[0], y: R[0] },
+  { id: "req", label: "테스트 수정", role: "연결 오류", x: C[0], y: R[0] },
   { id: "main", label: "세션 너머", role: "메모와 색인", x: C[1], y: R[0] },
   { id: "out", label: "새 세션", role: "색인을 읽음", x: C[1], y: R[1] },
   { id: "next", label: "MCP 연결", role: "9장 남의 도구", x: C[0], y: R[1] },
@@ -37,9 +37,9 @@ export const MEMORY_FLOW_SHORT: ShortExplainerSpec = {
       title: "어제 8턴 걸려 알아낸 것이 사라졌다",
       subtitle: "창은 세션과 함께 닫힌다",
       diagram: focus(0, { 0: "8턴이 사라짐" }),
-      takeaway: "**요청 하나**가 같은 실패를 다시 만난다",
-      narration: "어제는 DB를 먼저 띄워야 한다는 것을 8턴 걸려 알아냈다. 오늘 새로 보낸 요청 하나에는 그 사실이 없다(가정 사례).",
-      mentions: ["요청 하나", "8턴"],
+      takeaway: "어제의 기록이 없으면 **테스트 수정**을 처음부터 다시 한다",
+      narration: "어제 테스트 수정에 8턴을 쓰고 나서야 DB를 먼저 띄워야 한다는 사실을 알아냈다. 오늘 새 세션에는 그 기록이 없다(가정 사례).",
+      mentions: ["테스트 수정", "8턴"],
     },
     {
       label: "적어 두기",
@@ -52,11 +52,11 @@ export const MEMORY_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "싣기",
-      title: "메모 300개도 3,050토큰으로 싣는다",
+      title: "메모 90개의 색인과 본문 2개를 읽는 데 3,050토큰이 든다",
       subtitle: "다음 부는 도구를 붙인다",
-      diagram: focus(3, { 1: "90개로 정리", 2: "3,050 토큰" }),
+      diagram: focus(3, { 1: "90개 색인·본문 2", 2: "3,050 토큰" }),
       takeaway: "**새 세션**은 색인과 필요한 본문만 읽는다",
-      narration: "전부 실으면 120,000토큰이지만, 90개로 정리한 색인과 메모 2개면 새 세션의 몫은 3,050토큰이다. 다음 부의 9장은 MCP 연결로 남의 도구를 붙인다.",
+      narration: "메모 300개를 전부 실으면 120,000토큰이 든다. 90개로 정리한 뒤 새 세션에 색인 2,250토큰과 필요한 메모 두 개의 본문 800토큰만 싣는다. 합하면 3,050토큰이다. 다음 부의 9장은 MCP 연결로 남의 도구를 붙인다.",
       mentions: ["새 세션", "3,050", "MCP 연결"],
     },
   ] satisfies ShortScene[]).map(withBranches("memory")),

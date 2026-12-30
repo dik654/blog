@@ -23,9 +23,12 @@ function diagram(label: string, role: string, active: number | null, value?: str
   const req: ShortNode = { id: "req", label, role, x: C[0], y: R[0], tone: "accent" };
   const cells: ShortNode[] = CELLS.map((cell, i) => ({ ...cell, role: i === active && value ? value : cell.role, tone: i === active ? "accent" : "muted" }));
   if (active === null) return { nodes: [req, ...cells], zoom: ZOOM, highlight: ["req"] };
-  const from = active === 0 ? "req" : CELLS[active - 1].id;
+  // 마지막 장면의 2.2초는 혼잡으로 늘어난 전송 시간이 아니라 한 참여자의 준비 시간이다.
   const to = CELLS[active].id;
-  return { nodes: [req, ...cells], edges: [{ from, to }], pulses: [{ from, to, kind: "request" }], zoom: ZOOM, highlight: [to] };
+  const edges = active === 3
+    ? [{ from: "req", to: "c2" }, { from: "c2", to }]
+    : [{ from: "req", to }];
+  return { nodes: [req, ...cells], edges, pulses: edges.map((edge) => ({ ...edge, kind: "request" })), zoom: ZOOM, highlight: [to] };
 }
 
 export const BETWEEN_SERVERS_FLOW_SHORT: ShortExplainerSpec = {
@@ -65,17 +68,17 @@ export const BETWEEN_SERVERS_FLOW_SHORT: ShortExplainerSpec = {
       title: "여럿이 한곳에 보내면 스위치 큐가 차고 누군가 늦춰야 한다",
       subtitle: "8.3절 · RoCE 혼잡 제어",
       diagram: diagram("메시지 하나", "넷이 한곳에", 2, "80µs면 가득"),
-      takeaway: "**혼잡 제어**는 스위치가 멈추거나 서버가 덜 보내는 일이다",
-      narration: "메시지 하나를 서버 넷이 같은 수신자에게 함께 보내면 스위치 큐부터 찬다. 300Gbps가 넘치고 큐가 3MB라면 80µs 만에 가득 차므로(가정), 앞 링크를 멈추거나 표시를 받은 서버가 속도를 줄이는 혼잡 제어가 필요하다.",
+      takeaway: "**혼잡 제어**로 앞 링크를 잠시 멈추거나 송신 속도를 낮춘다",
+      narration: "서버 넷이 같은 수신자에게 메시지 하나씩을 동시에 보내면 스위치 큐부터 찬다. 300Gbps가 넘치고 큐가 3MB라면 80µs 만에 가득 차므로(가정), 앞 링크를 멈추거나 표시를 받은 서버가 속도를 줄이는 혼잡 제어가 필요하다.",
       mentions: ["메시지 하나", "혼잡 제어", "80µs"],
     },
     {
       label: "집합 통신",
       title: "모든 rank가 조각을 주고받고 가장 늦은 곳이 끝을 정한다",
       subtitle: "8.4절 · Rank · Fabric · NCCL",
-      diagram: diagram("메시지 하나", "16개 rank", 3, "2.2초가 결정"),
-      takeaway: "**집합 통신**은 가장 늦은 rank가 끝날 때 끝난다",
-      narration: "메시지 하나는 이제 16개 rank가 각자 낸 조각을 합치는 일이 된다. 15개가 0.2초에 준비해도 하나가 2.2초 걸리면 단계는 2.2초 전에 끝나지 않는다(가정). 그래서 집합 통신은 노드 안과 밖의 길을 함께 잰다.",
+      diagram: diagram("메시지 하나", "16개 rank", 3, "최소 2.2초"),
+      takeaway: "**집합 통신**은 마지막 rank가 준비되기 전에 끝날 수 없다",
+      narration: "이번에는 서버 사이로 데이터를 주고받는 16개 rank가 각자 낸 조각을 합쳐 메시지 하나를 만든다. 15개가 0.2초에 준비해도 rank 13이 2.2초 걸리면 단계는 2.2초 전에 끝나지 않는다(가정). 그래서 집합 통신은 노드 안과 밖의 길을 함께 잰다.",
       mentions: ["메시지 하나", "집합 통신", "16개 rank", "2.2초"],
     },
   ] satisfies ShortScene[]).map(withBranches("between-servers")),

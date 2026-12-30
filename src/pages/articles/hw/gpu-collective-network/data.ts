@@ -6,15 +6,15 @@ import type { EngineeringDepthData } from "../../cloud/EngineeringDepthBlocks";
 import type { HardwareTeachCase } from "../HardwareTeachOpening";
 
 export const collectiveTeachCase: HardwareTeachCase = {
-  incidentTitle: "열다섯 rank는 도착했는데 하나가 달라 모두가 기다렸다",
+  incidentTitle: "열다섯 프로세스는 준비를 마쳤지만 한 곳에서 조건이 달라 모두 기다렸다",
   incident: [
-    "(가정) 16개 process가 같은 합계 연산에 들어갔다. Rank 하나만 buffer 크기나 호출 순서가 달랐고, 나머지 열다섯 개는 완료를 기다리다가 timeout이 났다.",
-    "여러 GPU의 공동 연산은 큰 파일 하나를 옮기는 일과 다르다. 모든 참여자가 같은 연산·개수·자료형·순서에 합의한 다음 node 안팎의 실제 경로를 지나 결과를 함께 받아야 끝난다.",
+    "프로세스 16개가 같은 합계 연산을 시작했다(가정). 랭크 하나만 버퍼 크기나 호출 순서가 달라서 나머지 열다섯 개는 완료를 기다리다 제한 시간을 넘겼다.",
+    "여러 GPU의 공동 연산은 큰 파일 하나를 옮기는 일과 다르다. 모든 참여자가 연산과 원소 수, 자료형, 호출 순서를 맞춰야 한다. 그 뒤 데이터가 노드 안팎의 경로를 지나 모두에게 도착해야 연산이 끝난다.",
   ],
   pathTitle: "각자의 조각이 옮겨 다니며 합쳐진 뒤 다시 모두에게 돌아간다",
   path: [
-    "한 process의 buffer는 이웃으로 건너가 부분 결과와 합쳐진다. 정해진 순서대로 이 과정을 되풀이하면 모든 참여자가 최종 결과를 손에 쥔다.",
-    "Algorithm은 message 크기와 topology를 보고 길을 바꿀 수 있다. 그래서 가장 느린 rank, socket fallback, rail 하나의 오류가 전체 완료 시간을 정해 버리기도 한다.",
+    "한 프로세스의 버퍼에 담긴 데이터가 이웃 프로세스로 건너가 그곳의 부분 결과와 합쳐진다. 정해진 순서대로 이 과정을 되풀이하면 모든 참여자가 최종 결과를 손에 쥔다.",
+    "알고리즘은 메시지 크기와 연결 구조에 따라 경로를 바꿀 수 있다. 가장 느린 랭크, 소켓 전송으로의 전환, 레일 하나의 오류가 전체 완료 시간을 결정하기도 한다.",
   ],
   numberTitle: "16개 중 하나가 2초 늦으면 완료도 적어도 2초 늦는다",
   numbers: [
@@ -43,8 +43,8 @@ const checkedAt = "2026-10-08";
 export const collectiveFieldLab: EngineeringDepthData = {
   ledgers: [{
     section: "mechanism",
-    title: "collective를 2→4→전체 node로 확대하는 원장",
-    question: "처음 실패한 규모와 rank, transport를 남겨 두고 원인을 좁히는가?",
+    title: "집단 통신 시험을 2노드에서 4노드, 전체 노드로 확대한다",
+    question: "처음 실패한 규모와 랭크, 전송 방식을 기록해 원인을 좁히는가?",
     columns: ["층", "실물에서 확인할 것", "증거", "판정"],
     rows: [["1 node", "GPU/NVLink correctness", "DCGM·P2P", "scale-up 승인"], ["2 nodes", "RDMA와 rank 연결", "NCCL log·all-reduce", "첫 scale-out 승인"], ["4→전체", "rail·switch·contention", "size sweep·counter", "확장성"], ["application", "step time·checkpoint·error", "training trace", "업무 acceptance"]],
     conclusion: "NCCL test는 network의 종착점이 아니다. Application으로 올라가기 전에 collective path만 따로 떼어 보는 중간 acceptance다.",
@@ -52,8 +52,8 @@ export const collectiveFieldLab: EngineeringDepthData = {
   evidence: [{
     section: "source",
     eyebrow: "실물 확인",
-    title: "bandwidth보다 transport와 정확성을 먼저 본다",
-    question: "높은 숫자 하나에 그치지 않고 모든 rank가 의도한 RDMA path를 썼는지 확인하는가?",
+    title: "대역폭을 재기 전에 전송 방식과 결과의 정확성을 확인한다",
+    question: "모든 랭크가 의도한 RDMA 경로를 썼는지 확인하는가?",
     body: "rank마다 log를 다른 파일에 저장하고 message size sweep을 돌린다. debug override는 문제를 푼 뒤 production config에서 지운다.",
     language: "shell",
     command: "export NCCL_DEBUG=INFO\nexport NCCL_DEBUG_SUBSYS=INIT,NET,GRAPH\nexport NCCL_DEBUG_FILE=/var/tmp/nccl.%h.%p.log\nsrun -N2 --gpus-per-node=8 <nccl-tests> all_reduce_perf_mpi -b 8M -e 16G -f 2 -g 8",
@@ -65,7 +65,7 @@ export const collectiveFieldLab: EngineeringDepthData = {
     { label: "NVIDIA nccl-tests", href: "https://github.com/NVIDIA/nccl-tests", claim: "collective correctness와 out-of-place bandwidth를 node/GPU 규모별로 측정하는 공식 test를 확인했다.", checkedAt },
     { label: "NVIDIA NCCL setup", href: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/setup.html", claim: "NCCL이 process launcher가 아니며 network/plugin/shared memory 조건이 따로 필요함을 확인했다.", checkedAt },
     { label: "NVIDIA B300 deployment guide", href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html", claim: "Slurm 환경에서 B300 cluster의 NCCL all-reduce 검증 명령과 순서를 확인했다.", checkedAt },
-    { label: "Clio Labs · Multi-node GPU training 장애 사례", href: "https://blog.cliolabs.dev/blog/debugging-multi-node-gpu-training/", claim: "collective 실패를 GPU 수치 하나로 보지 않고 launcher·interface·container·host 경계로 좁힌 현장 사례를 참고했다. 명령과 환경 변수의 정본은 NVIDIA 문서다.", checkedAt },
+    { label: "Clio Labs · Multi-node GPU training 장애 사례", href: "https://blog.cliolabs.dev/blog/debugging-multi-node-gpu-training/", claim: "collective 실패를 GPU 수치 하나로 보지 않고 launcher·interface·container·host 경계로 좁힌 현장 사례를 참고했다. 명령과 환경 변수의 의미는 NVIDIA 문서에서 확인했다.", checkedAt },
     { label: "rdma-core", href: "https://github.com/linux-rdma/rdma-core", claim: "RDMA userspace library와 rdma/ibverbs 진단 도구의 upstream 구현을 확인했다.", checkedAt },
   ],
 };

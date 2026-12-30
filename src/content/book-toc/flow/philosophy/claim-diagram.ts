@@ -14,9 +14,9 @@ export function claimDiagram(tests: readonly [Test, Test, Test?], zoom?: ShortZo
     { id: "second", x: C[1], y: R[1] },
     { id: "third", x: C[0], y: R[1] },
   ] as const;
-  return (step: number, claim: string, comparison: Comparison): ShortDiagram => {
+  return (step: number, claim: string, comparison: Comparison, label = "주장 한 줄"): ShortDiagram => {
     const nodes: ShortNode[] = [
-      { id: "claim", x: C[0], y: R[0], label: "주장 한 줄", role: claim, tone: "accent" },
+      { id: "claim", x: C[0], y: R[0], label, role: claim, tone: "accent" },
     ];
     for (const [i, test] of tests.entries()) {
       if (!test) continue;

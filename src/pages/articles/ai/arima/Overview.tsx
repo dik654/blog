@@ -35,7 +35,7 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>ARMA가 다루는 대상은 weakly stationary series다</h3>
+        <h3>ARMA는 약한 정상성을 만족하는 시계열을 다룬다</h3>
         <p>
           Weak stationarity(약정상성)는 평균과 분산이 시간에 따라 일정하고 두 시점의 covariance가 달력상의 절대 위치보다 lag에만 의존한다는 second-order
           가정이다. 모든 joint distribution이 shift에 불변인 strict stationarity보다 약하다. 실제 ARIMA 계산은 이 평균·공분산 구조를 기준으로

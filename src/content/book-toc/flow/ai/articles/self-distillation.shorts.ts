@@ -29,7 +29,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "세대",
       title: "teacher와 student를 세대로 나눈다",
-      subtitle: "1절 · 같은 계열의 새 모델",
+      subtitle: "같은 계열의 새 모델",
       diagram: scene(1),
       takeaway: "**이전 세대**를 얼려 teacher로 쓴다",
       narration: "지식 증류에서 갈라진 길이다. 같은 계열의 이전 세대를 freeze해 teacher로 삼는다.",
@@ -38,7 +38,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "계약",
       title: "새로 시작한 student만 갱신한다",
-      subtitle: "2절 · 정답과 soft target",
+      subtitle: "01절 · 정답과 soft target",
       diagram: scene(2),
       takeaway: "**새 세대**는 승인 뒤에 teacher가 된다",
       narration: "새 세대는 새 초기값에서 정답과 이전 세대 신호를 함께 배운다.",
@@ -47,7 +47,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "점검",
       title: "닮음과 정답 품질을 따로 잰다",
-      subtitle: "3절 · +5%p와 −1%p",
+      subtitle: "02절 · +5%p와 −1%p",
       diagram: scene(3),
       takeaway: "**상속 점검**의 예는 R=6%p다",
       narration: "teacher와의 일치가 5%p 오르고 accuracy가 1%p 내리면 상속 점검 값 R은 6%p다.",
@@ -56,7 +56,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "중단",
       title: "조건을 못 넘으면 직전 모델로 돌아간다",
-      subtitle: "4절 · 평균·slice·R",
+      subtitle: "03절 · 평균·slice·R",
       diagram: scene(4),
       takeaway: "**중단 판단**은 세 조건으로 한다",
       narration: "평균 개선, 가장 나쁜 slice, R의 세 조건으로 중단 판단을 내린다.",

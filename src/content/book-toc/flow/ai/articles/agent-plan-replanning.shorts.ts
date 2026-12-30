@@ -1,7 +1,7 @@
 // 장면 1 overview, 장면 2 black-box, 장면 3 small-case, 장면 4 inside-plan, 장면 5 why-plan, 장면 6 planning-and-plan-mode, 장면 7 executable-plan, 장면 8 reflection, 장면 9 plan-boundaries
 /**
  * 글 머리 큰 그림: ai/agent-plan-replanning(3권 14장 곁가지). 장 흐름(chapter:long-running)의 '실행 계약' 칸에서 갈라진다.
- * 주인공 '요청 하나'는 장 흐름과 같은 이름이다. 작업 A~D와 버전 3·4는 글의 가정이다.
+ * 첫 칸은 다시 검토할 작업 계획이다. 작업 A~D와 버전 3·4는 글의 가정이다.
  */
 import type { ShortEdge, ShortExplainerSpec, ShortNode, ShortScene, ShortTone } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
@@ -29,7 +29,7 @@ function steps(list: readonly Step[]): ShortScene[] {
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-replan", tag: "14장 재계획", question: "전제가 바뀌면?",
   scenes: steps([
-    { label: "갈라짐", title: "검사까지 끝났는데 자료가 바뀌었다", sub: "14장 실행 계약 칸", add: [["req", "요청 하나", "코드 작업", 0, 1], ["src", "자료 버전", "3 → 4", 1, 0, "warn"]], link: [["src", "req"]], take: "**자료 버전**이 바뀌면 무엇을 다시 할까", say: "14장 실행 계약 칸에서 갈라지는 글이다. 요청 하나를 검사까지 끝냈는데 처음 읽은 자료 버전이 3에서 4로 바뀌었다.", m: ["요청 하나", "자료 버전"] },
+    { label: "갈라짐", title: "검사까지 끝났는데 자료가 바뀌었다", sub: "14장 실행 계약 칸", add: [["req", "작업 계획", "코드 작업", 0, 1], ["src", "자료 버전", "3 → 4", 1, 0, "warn"]], link: [["src", "req"]], take: "**자료 버전**이 바뀌면 무엇을 다시 할까", say: "14장 실행 계약 칸에서 갈라지는 글이다. 작업 계획대로 검사까지 마쳤는데 처음 읽은 자료 버전이 3에서 4로 바뀌었다.", m: ["작업 계획", "자료 버전"] },
     { label: "연결", title: "무엇을 읽어 무엇을 만드는지 잇는다", sub: "입력에서 결과로", add: [["link", "입력 연결", "읽음→만듦", 1, 1]], link: [["src", "link"]], take: "**입력 연결**로 영향을 따라간다", say: "각 작업이 읽은 입력과 만든 결과를 입력 연결로 남기면 변경의 영향을 따라갈 수 있다.", m: ["입력 연결"] },
     { label: "네 작업", title: "A→B→C와 따로 노는 D, 모두 네 개", sub: "가정", add: [["abc", "A·B·C", "자료에 의존", 0, 2], ["d", "D", "무관한 화면", 0, 0, "muted"]], link: [["link", "abc"]], take: "**A·B·C**는 자료에, **D**는 무관", say: "A는 자료를 읽고 B는 파일을 만들며 C는 검사한다. A·B·C는 이어져 있고 D는 자료와 무관한 안내 화면이다.", m: ["A·B·C", "D"] },
     { label: "작업 칸", title: "작업마다 입력·담당·결과·근거를 둔다", sub: "완료는 검사와 함께", add: [["card", "작업 기록", "담당·완료 근거", 1, 2, "store"]], link: [["abc", "card"]], take: "**작업 기록**이 완료의 근거다", say: "작업 기록에는 입력 버전과 담당자, 만들 결과, 통과해야 할 검사를 적는다. 완료 표시는 검사 결과와 함께 바뀐다.", m: ["작업 기록"] },

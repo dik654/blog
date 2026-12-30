@@ -24,7 +24,7 @@ export const COLL_OVERVIEW_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "계약",
-      title: "모든 rank가 같은 계약으로 들어와야 시작한다",
+      title: "모든 랭크의 실행 조건이 같아야 시작한다",
       subtitle: "연산·개수·자료형·순서",
       diagram: d([RANK, DEAL, STUCK], [{ from: "rank", to: "deal" }, { from: "deal", to: "stuck" }], "rank", "deal", ["rank", "deal"]),
       takeaway: "**호출 계약**이 어긋나면 전체가 멈춘다",
@@ -42,7 +42,7 @@ export const COLL_OVERVIEW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "노드 밖",
-      title: "노드를 넘으면 HCA와 fabric이 이어받는다",
+      title: "노드를 넘으면 HCA와 통신망이 이어받는다",
       subtitle: "remote path",
       diagram: d([RANK, DEAL, LOCAL, FAB], [{ from: "rank", to: "deal" }, { from: "rank", to: "local" }, { from: "local", to: "fab" }], "local", "fab", ["fab"]),
       takeaway: "**노드 밖** 길까지 하나의 작업이다",
@@ -51,7 +51,7 @@ export const COLL_OVERVIEW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "완료",
-      title: "모두가 결과를 받고, 지표는 counter와 따로 읽는다",
+      title: "모든 참여자가 결과를 받은 뒤 성능 지표와 카운터를 구분해 읽는다",
       subtitle: "algbw · busbw · counter",
       diagram: d([RANK, DEAL, LOCAL, FAB, DONE, METER], [{ from: "rank", to: "deal" }, { from: "rank", to: "local" }, { from: "local", to: "fab" }, { from: "fab", to: "done" }, { from: "done", to: "meter" }], "fab", "done", ["done", "meter"]),
       takeaway: "**모두 완료**가 돼야 끝이다",

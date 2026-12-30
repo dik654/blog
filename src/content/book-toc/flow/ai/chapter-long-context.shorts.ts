@@ -8,7 +8,7 @@ import { withBranches } from "./chapter-branches.ts";
  * 숫자는 모두 해당 글에 있는 값이다: 15.1은 d=128, 64K 토큰에서 어텐션 KV 32 MiB와 고정 state 64 KiB, state 원소 16,384개(128×128),
  * 15.2는 10×10 인과 마스크에서 전부 보면 55칸, 창이면 27칸, 창+전역이면 34칸, 창 4096과 길이 32,768에서 계산이 8분의 1.
  * 주인공 ‘토큰 기록’은 부 그림의 분홍 원(요청 하나)이 이 장에서 길게 쌓인 토큰들의 기록으로 이어진 것이다.
- * 무대 틀: 상자 3개를 한 길로 처음부터 모두 놓는다(토큰 기록 C0·R0 → 선형·SSM C1·R0 → 창·희소 C1·R1). 장면은 도입 1 + 글 2 = 3개이고 켜진 칸만 accent로 둔다.
+ * 기록을 압축할 때의 검색 한계가 두 번째 방법을 소개하는 계기다. 압축한 값을 창에 넣지는 않는다.
  */
 const ZOOM = { path: ["1권 이론", "넓히기", "긴 문맥"], origin: { x: 222, y: 99 } } as const;
 const REC = (role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: "rec", label: "토큰 기록", role, x: C[0], y: R[0], tone });
@@ -47,10 +47,13 @@ export const LONG_CONTEXT_FLOW_SHORT: ShortExplainerSpec = {
     {
       label: "창·희소",
       title: "10×10 마스크에서 55칸을 27칸으로 줄이고 먼 곳은 전역 토큰이 잇는다",
-      subtitle: "15.2절 · 어디를 볼지 미리 정하기",
+      subtitle: "15.2절 · 기록은 그대로 두고 읽을 범위만 줄이기",
       diagram: {
-        nodes: [REC("기록 그대로"), S1(), S2("accent", "55칸→27칸")],
-        edges: [{ from: "mix", to: "win" }],
+        nodes: [REC("길게 쌓임"), S1("base", "압축과 검색 한계"), S2("accent", "55칸→27칸")],
+        edges: [
+          { from: "rec", to: "mix" },
+          { from: "mix", to: "win", dir: "none", label: "다른 방법" },
+        ],
         pulses: [{ from: "mix", to: "win", kind: "request" }],
         zoom: ZOOM,
         highlight: ["win"],

@@ -84,7 +84,10 @@ export function mainSectionIds(articleFile) {
         // 같은 파일의 지역 컴포넌트가 h2를 그리면 그 컴포넌트도 절 제목으로 본다.
         const drawsHeading = blocks.filter((b) => !b.isDefault && /^[A-Z]/.test(b.name) && /<h2\b/.test(b.text)).map((b) => b.name);
         const heading = after.search(new RegExp(`<(?:h2|[A-Za-z]*Head(?:er)?${drawsHeading.map((n) => `|${n}`).join("")})\\b`));
-        if (heading >= 0 && (nextSection < 0 || heading < nextSection) && !COMMON_END.test(id) && !ids.includes(id)) ids.push(id);
+        // terms가 이용 조건을 가리키는 등 글쓴이가 본문으로 표시한 절은 공통 끝 절과 id가 같아도 포함한다.
+        const opening = text.slice(m.index, text.indexOf(">", m.index) + 1);
+        const main = !COMMON_END.test(id) || /\sdata-article-main(?=[\s>])/.test(opening);
+        if (main && heading >= 0 && (nextSection < 0 || heading < nextSection) && !ids.includes(id)) ids.push(id);
       } else if (blocks.some((b) => b.name === m[3])) {
         visit(file, m[3]);
       } else if (imports.has(m[3])) {

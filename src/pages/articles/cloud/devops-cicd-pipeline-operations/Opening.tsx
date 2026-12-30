@@ -93,7 +93,7 @@ export default function Opening() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 흔들리는 테스트의 곱셈"
+          title="결과가 일정하지 않은 테스트가 늘어날 때의 계산"
           question="0.1%씩 흔들리는 테스트 1,000개가 있는 PR은 얼마나 자주 빨간불을 볼까?"
           scope="테스트마다 독립적으로 0.1% 확률로 코드와 무관하게 실패한다고 가정한다. 진짜 버그는 따로 하나만 센다."
           steps={[

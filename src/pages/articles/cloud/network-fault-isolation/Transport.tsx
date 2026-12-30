@@ -14,7 +14,7 @@ export default function Transport() {
   return (
     <>
       <section id="syn-rst" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 바로 거절당할까, 한참 뒤에 포기할까</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 연결이 즉시 거절될 때와 한참 뒤에 끊길 때의 차이</h2>
         <ShortExplainer spec={SYN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -28,7 +28,7 @@ export default function Transport() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · timed out까지 걸리는 시간"
+          title="시간 초과로 표시되기까지 걸리는 시간"
           question="Linux 클라이언트는 답 없는 SYN을 몇 초 동안 붙들고 있을까?"
           scope="Linux 기본값(tcp_syn_retries 6, 첫 재전송 대기 1초)이다. 프로그램이 자체 시간 제한을 두면 그보다 먼저 끝난다."
           steps={[
@@ -95,7 +95,7 @@ $ nstat -az TcpExtListenOverflows TcpExtListenDrops`}</pre>
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 한 조각에 싣는 데이터와 확인용 ping 크기"
+          title="한 조각에 실을 데이터와 확인용 ping 크기 계산"
           question="MTU 1500과 1400에서 TCP 한 조각의 데이터는 각각 몇 바이트이고, 1400을 확인하는 ping 크기는 얼마일까?"
           scope="IPv4, 옵션 없는 IP 헤더 20바이트와 TCP 헤더 20바이트 기준이다. TCP 옵션을 쓰면 실제 데이터는 조금 더 줄어든다."
           steps={[

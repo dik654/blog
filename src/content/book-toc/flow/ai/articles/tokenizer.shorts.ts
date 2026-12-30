@@ -16,12 +16,12 @@ const SENT = (role: string): ShortNode => N("req", "문장", role, C[0], R[0], "
 export const TOKENIZER_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-tokenizer",
   tag: "토크나이저 한 판",
-  question: "토크나이저는 ‘Ａ각!’을 어떻게 토큰 번호로 바꿀까?",
+  question: "문장은 어떻게 토큰 번호가 될까?",
   scenes: [
     {
       label: "토큰 번호",
-      title: "문장을 조각으로 나누고 각 조각의 번호를 찾는다",
-      subtitle: "1절 · 모델이 토큰 번호로 읽는 값",
+      title: "‘Ａ각!’을 세 조각으로 나눠 각각의 번호를 찾는다",
+      subtitle: "1절 · NFKC 정규화로 전각 Ａ를 A로 바꾼다",
       diagram: {
         nodes: [SENT("Ａ각!"), N("norm", "정규화", "A각!", C[1], R[0]), N("ids", "토큰 번호", "1,10,20,30,2", C[1], R[1], "accent"), N("row", "임베딩 행", "번호가 가리키는 곳", C[0], R[1], "store")],
         edges: [{ from: "req", to: "norm" }, { from: "norm", to: "ids" }, { from: "ids", to: "row" }],
@@ -29,8 +29,8 @@ export const TOKENIZER_FLOW_SHORT: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["ids", "row"],
       },
-      takeaway: "모델은 **토큰 번호**로 **임베딩 행**을 찾는다",
-      narration: "예시 문장 ‘Ａ각!’에 정규화를 적용하면 폭이 넓은 Ａ가 A로 바뀐다. 이 예시에서 A, 각, !의 토큰 번호는 10, 20, 30이다. 처음과 끝을 알리는 1과 2를 붙이면 모델은 다섯 번호에 해당하는 임베딩 행을 읽는다.",
+      takeaway: "모델은 **토큰 번호** 다섯 개로 **임베딩 행**을 찾는다",
+      narration: "문장 ‘Ａ각!’에 NFKC 정규화를 적용하면 전각 Ａ가 A로 바뀐다. 느낌표를 따로 떼고 어휘표에서 각 조각의 토큰 번호를 찾는다. 이 예에서 ‘A’는 10, ‘각’은 20, 느낌표는 30이다. 시작 번호 1과 끝 번호 2를 붙이면 모델은 다섯 번호에 해당하는 임베딩 행을 읽는다.",
       mentions: ["문장", "정규화", "토큰 번호", "임베딩 행"],
     },
     {

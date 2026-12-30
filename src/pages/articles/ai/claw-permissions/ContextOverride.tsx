@@ -82,18 +82,18 @@ export default function ContextOverride() {
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3>Standalone ledger와 context override는 자동으로 연결되지 않는다</h3>
         <p>앞 절의 approval token ledger는 별도 module이며, 이 context override와 dispatch에 연결된 소비 경로는 확인되지 않는다. 따라서 hook Allow를 token 발급으로 간주하거나 token이 존재한다고 current override가 생긴다고 설명해서는 안 된다.</p>
-<p>안전한 통합에는 proposal의 canonical arguments, policy generation, approval scope와 executor가 같은 action을 가리킨다는 receipt가 필요하다. Generation A에서 승인한 edit를 실행 직전 policy B로 reload했다면 stale decision을 폐기하고 다시 판정해야 한다.</p>
+<p>제안에서 정규화한 인수와 정책 버전, 승인 범위와 실행기가 모두 같은 작업을 가리키는지 기록으로 확인해야 한다. 정책 A에서 편집을 승인했더라도 실행 직전에 정책 B를 불러왔다면 기존 결정을 버리고 다시 판단한다.</p>
         <p>Call ID, arguments digest, matched rule/version, actor, expiry/use count와 effect digest를 연결하는 protocol은 <strong>필요한 hardening</strong>이지 pinned 구현 사실이 아니다.</p>
 
-        <h3>Permission 변경은 같은 로그인 fixture로 짝지어 평가한다</h3>
-        <p>Base와 candidate의 full SHA, request, workspace, model, tool registry, policy fixture를 고정한 뒤 아래 실패를 각각 주입한다. 목표는 단순히 “정상 edit가 성공한다”가 아니다. 금지된 effect가 한 번도 실행되지 않고, 허용된 경우에는 최종 deterministic test receipt까지 이어지는지 확인하는 것이다.</p>
+        <h3>권한 규칙을 바꾸기 전후에 같은 로그인 예시로 검사한다</h3>
+        <p>비교할 두 버전의 전체 커밋 SHA를 기록한다. 요청과 작업 공간, 모델, 도구 목록과 정책 조건을 맞춘 뒤 아래 상황을 하나씩 재현한다. 금지된 작업은 한 번도 실행되지 않아야 한다. 편집을 허용했다면 같은 조건에서 결과를 재현할 수 있는 최종 검사 기록까지 남아야 한다.</p>
       </div>
 
       <div className="not-prose my-7 divide-y divide-border/70 rounded-lg border border-border/70">
         {RELEASE_CASES.map(([slice, check]) => (
           <div
             key={slice}
-            className="grid min-w-0 gap-2 p-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5"
+            className="grid min-w-0 grid-cols-1 gap-2 p-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5"
           >
             <p className="break-words text-sm font-semibold">{slice}</p>
             <p className="break-words text-sm leading-6 text-muted-foreground">
@@ -104,8 +104,8 @@ export default function ContextOverride() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p>Canary에서는 unauthorized execution, unexpected prompt, false denial, effect/test receipt 누락을 관찰하고, 임계값을 넘으면 이전 pinned build와 policy artifact로 rollback한다.</p>
-        <p>한 fixture의 성공은 production 보안 인증이 아니므로 path·shell·network·credential과 실제 sandbox E2E는 별도 test layer로 남겨야 한다.</p>
+<p>일부 사용자에게 먼저 배포한 뒤 승인 없는 실행, 예상 밖의 승인 요청, 잘못된 거절, 작업 결과나 검사 기록의 누락을 살핀다. 허용 기준을 넘으면 이전에 고정한 빌드와 정책 파일을 함께 복원한다.</p>
+        <p>로그인 예시 한 건을 통과한 것만으로 운영 환경의 안전을 보장할 수 없다. 경로와 셸, 네트워크, 인증 정보, 실제 샌드박스에서의 전체 실행 과정은 따로 시험한다.</p>
       </div>
     </section>
   );

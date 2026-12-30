@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 /** ../../network/viz/NetworkLearningFlowViz의 interconnect 흐름만 옮긴 평서체 사본이다. */
 type Step = { code: string; title: string; detail: string; kind: "memory" | "switch" | "link" | "receipt" };
 
-const FLOW: { caption: string; steps: Step[] } = { caption: "GPU buffer에서 peer 또는 HCA까지, 실제 path를 한 구간씩 연다", steps: [
+const FLOW: { caption: string; steps: Step[] } = { caption: "GPU 버퍼에서 상대 장치나 HCA까지 실제 경로를 확인한다", steps: [
     { code: "VRAM", title: "GPU memory", detail: "전송할 buffer와 stream dependency", kind: "memory" },
     { code: "LOCAL", title: "NVLink · PCIe", detail: "지원 peer와 transaction link", kind: "link" },
     { code: "TOPO", title: "Switch · root", detail: "NUMA·ACS·IOMMU가 바꾸는 path", kind: "switch" },

@@ -6,20 +6,20 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
  * 장면 i ↔ 본문 절: 17.1 dc-power-intake-path, 17.2 dc-power-usage-billing, 17.3 dc-cooling-operations,
  * 17.4 dc-rack-floor-practice, 17.5 dc-incident-response (맨 앞 장면은 도입, target null).
  * 숫자는 모두 해당 글의 값이고, 가정·예시값은 narration에 밝힌다. 다섯 글의 사례는 서로 다른 방과 사건이다.
- * 무대 틀: 요청 하나는 위 층과 같은 자리(C0·R0), 다섯 칸은 한 길(C1·R0 → C1·R1 → C0·R1 → C0·R2 → C1·R2), 글이 남긴 값은 아래 한 자리(C0·R3)에 둔다.
+ * 무대 틀: 서버 랙은 위 층과 같은 자리(C0·R0), 다섯 칸은 한 길(C1·R0 → C1·R1 → C0·R1 → C0·R2 → C1·R2), 글이 남긴 값은 아래 한 자리(C0·R3)에 둔다.
  */
 const ZOOM = { path: ["2권 추론", "운영", "센터 운영"], origin: { x: 222, y: 173 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "muted"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");
-const POWER = (tone: ShortNode["tone"] = "muted"): ShortNode => N("power", "전기 경로", "함께 죽는 곳", C[1], R[0], tone);
-const BILL = (tone: ShortNode["tone"] = "muted"): ShortNode => N("bill", "전기 요금", "양과 최대치", C[1], R[1], tone);
-const COOL = (tone: ShortNode["tone"] = "muted"): ShortNode => N("cool", "냉각 운영", "열을 빼기", C[0], R[1], tone);
+const REQ = (role: string, label = "서버 랙"): ShortNode => N("req", label, role, C[0], R[0], "accent");
+const POWER = (tone: ShortNode["tone"] = "muted"): ShortNode => N("power", "전기 경로", tone === "accent" ? "남은 줄 한도 24A" : "공통 장애점", C[1], R[0], tone);
+const BILL = (tone: ShortNode["tone"] = "muted"): ShortNode => N("bill", "전기 요금", tone === "accent" ? "사용량·15분 피크" : "양과 최대치", C[1], R[1], tone);
+const COOL = (tone: ShortNode["tone"] = "muted"): ShortNode => N("cool", "냉각 운영", tone === "accent" ? "20°C에서 32°C" : "열을 빼기", C[0], R[1], tone);
 const RACK = (tone: ShortNode["tone"] = "muted"): ShortNode => N("rack", "랙 앞 실무", "꽂고 태우기", C[0], R[2], tone);
 const INCIDENT = (tone: ShortNode["tone"] = "muted"): ShortNode => N("incident", "장애 대응", "순서 지키기", C[1], R[2], tone);
 const OUT = (id: string, label: string, role: string): ShortNode => N(id, label, role, C[0], R[3], "store");
 const E1 = { from: "req", to: "power" };
 const E2 = { from: "power", to: "bill" };
-const E3 = { from: "bill", to: "cool" };
+const E3 = { from: "req", to: "cool" };
 const E4 = { from: "cool", to: "rack" };
 const E5 = { from: "rack", to: "incident" };
 
@@ -30,30 +30,30 @@ export const DATACENTER_OPERATIONS_FLOW_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "랙",
-      title: "장비가 들어온 랙이 요청 하나를 계산한다",
+      title: "서버 랙을 가동하면 전원과 냉각부터 살핀다",
       subtitle: "장의 흐름: 전기에서 대응까지",
       diagram: {
-        nodes: [REQ("랙에서 계산"), POWER(), BILL(), COOL(), RACK(), INCIDENT()],
+        nodes: [REQ("가동 중"), POWER(), BILL(), COOL(), RACK(), INCIDENT()],
         zoom: ZOOM,
         highlight: ["req"],
       },
-      takeaway: "**요청 하나**를 계산하는 랙은 사람이 계속 돌봐야 한다",
-      narration: "요청 하나를 계산하는 랙은 장비를 들여놓은 뒤에도 손이 간다. 이 장은 전기 경로, 전기 요금, 냉각 운영, 랙 앞 실무, 장애 대응을 차례로 본다.",
-      mentions: ["요청 하나", "전기 경로", "전기 요금", "냉각 운영", "랙 앞 실무", "장애 대응"],
+      takeaway: "**서버 랙**은 전원이 들어온 뒤에도 계속 돌봐야 한다",
+      narration: "서버 랙을 계속 돌리려면 전기와 냉각을 살피고 장애에도 대비해야 한다. 이 장은 전기 경로, 전기 요금, 냉각 운영, 랙 앞 실무, 장애 대응을 차례로 본다.",
+      mentions: ["서버 랙", "전기 경로", "전기 요금", "냉각 운영", "랙 앞 실무", "장애 대응"],
     },
     {
       label: "전기",
       title: "60%씩 쓰던 두 줄은 한쪽이 끊기면 120%가 된다",
       subtitle: "17.1절 · 전기 인입 경로",
       diagram: {
-        nodes: [REQ("전기가 필요"), POWER("accent"), BILL(), COOL(), RACK(), INCIDENT(), OUT("limit", "한 줄 한도", "30A 중 12A")],
+        nodes: [REQ("A·B 두 줄", "랙 하나"), POWER("accent"), BILL(), COOL(), RACK(), INCIDENT(), OUT("limit", "한 줄 한도", "30A 중 12A")],
         edges: [E1],
         pulses: [{ from: "req", to: "power", kind: "request" }],
         zoom: ZOOM,
         highlight: ["power", "limit"],
       },
       takeaway: "**전기 경로**는 둘로 나눠도 남은 줄이 버텨야 산다",
-      narration: "랙에 전기가 오는 전기 경로는 A와 B 두 줄이다. 30A 줄 두 개에 18A씩 실은 랙은 한쪽이 끊기면 남은 줄에 36A가 걸려 함께 꺼진다. 그래서 평소 한 줄 한도는 정격의 40%인 12A다. 랙 전류는 설명용 가정이다.",
+      narration: "랙 하나에 전기를 공급하는 전기 경로는 A와 B 두 줄이다. 30A 줄 두 개에 18A씩 실은 랙은 한쪽이 끊기면 남은 줄에 36A가 걸려 함께 꺼진다. 남은 줄이 오래 감당할 전류를 정격의 80%인 24A로 잡아 보자. 평소에는 둘이 반씩 나누므로 한 줄 한도는 정격의 40%인 12A다. 랙 전류와 한도는 설명용 가정이다.",
       mentions: ["전기 경로", "한 줄 한도"],
     },
     {
@@ -61,7 +61,7 @@ export const DATACENTER_OPERATIONS_FLOW_SHORT: ShortExplainerSpec = {
       title: "하루의 15분이 1년 가까이 청구서에 남는다",
       subtitle: "17.2절 · 전기요금",
       diagram: {
-        nodes: [REQ("전기를 쓴다"), POWER(), BILL("accent"), COOL(), RACK(), INCIDENT(), OUT("charge", "월 청구액", "약 1,555만 원")],
+        nodes: [REQ("GPU 방", "서버 10대"), POWER(), BILL("accent"), COOL(), RACK(), INCIDENT(), OUT("charge", "월 청구액", "약 1,555만 원")],
         edges: [E1, E2],
         pulses: [{ from: "power", to: "bill", kind: "request" }],
         zoom: ZOOM,
@@ -76,9 +76,9 @@ export const DATACENTER_OPERATIONS_FLOW_SHORT: ShortExplainerSpec = {
       title: "찬물이 끊긴 400kW 방은 공기만 보면 2분 만에 32°C다",
       subtitle: "17.3절 · 냉각 운영",
       diagram: {
-        nodes: [REQ("열이 난다"), POWER(), BILL(), COOL("accent"), RACK(), INCIDENT(), OUT("margin", "남는 시간", "약 2분")],
-        edges: [E1, E2, E3],
-        pulses: [{ from: "bill", to: "cool", kind: "request" }],
+        nodes: [REQ("빠질 곳이 없음", "400kW 방의 열"), POWER(), BILL(), COOL("accent"), RACK(), INCIDENT(), OUT("margin", "남는 시간", "약 2분")],
+        edges: [E3],
+        pulses: [{ from: "req", to: "cool", kind: "request" }],
         zoom: ZOOM,
         highlight: ["cool", "margin"],
       },
@@ -91,9 +91,9 @@ export const DATACENTER_OPERATIONS_FLOW_SHORT: ShortExplainerSpec = {
       title: "서버 32대를 받으면 꽂고 닦을 끝이 704개다",
       subtitle: "17.4절 · 랙 앞 실무",
       diagram: {
-        nodes: [REQ("랙을 손본다"), POWER(), BILL(), COOL(), RACK("accent"), INCIDENT(), OUT("ends", "손 갈 끝", "704개")],
-        edges: [E1, E2, E3, E4],
-        pulses: [{ from: "cool", to: "rack", kind: "request" }],
+        nodes: [REQ("손이 닿는 것", "서버 32대"), POWER(), BILL(), COOL(), RACK("accent"), INCIDENT(), OUT("ends", "손 갈 끝", "704개")],
+        edges: [E3, E4, { from: "rack", to: "ends" }],
+        pulses: [{ from: "cool", to: "rack", kind: "request" }, { from: "rack", to: "ends", kind: "payload" }],
         zoom: ZOOM,
         highlight: ["rack", "ends"],
       },
@@ -106,9 +106,9 @@ export const DATACENTER_OPERATIONS_FLOW_SHORT: ShortExplainerSpec = {
       title: "배터리를 옮기던 밤, 18칸 가운데 2칸만 채워졌다",
       subtitle: "17.5절 · 장애 대응",
       diagram: {
-        nodes: [REQ("서비스가 걸림"), POWER(), BILL(), COOL(), RACK(), INCIDENT("accent"), OUT("boxes", "채운 칸", "18칸 중 2칸")],
-        edges: [E1, E2, E3, E4, E5],
-        pulses: [{ from: "rack", to: "incident", kind: "request" }],
+        nodes: [REQ("랙 8개 이전", "배터리 작업"), POWER(), BILL(), COOL(), RACK(), INCIDENT("accent"), OUT("boxes", "채운 칸", "18칸 중 2칸")],
+        edges: [E3, E4, E5, { from: "incident", to: "boxes" }],
+        pulses: [{ from: "rack", to: "incident", kind: "request" }, { from: "incident", to: "boxes", kind: "payload" }],
         zoom: ZOOM,
         highlight: ["incident", "boxes"],
       },

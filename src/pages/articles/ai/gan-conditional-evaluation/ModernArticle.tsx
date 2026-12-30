@@ -16,7 +16,7 @@ export default function GanConditionalEvaluationArticle() {
       <section id="conditioning" className="space-y-6">
         <Header
           n="00"
-          title="Condition c는 generator의 주문이면서 discriminator가 검사할 pairing이다"
+          title="생성기는 조건 c에 맞춰 만들고 판별기는 결과가 조건에 맞는지 검사한다"
         />
         <GanEvaluationViz />
         <p className="text-lg leading-8">
@@ -102,7 +102,7 @@ export default function GanConditionalEvaluationArticle() {
       <section id="fid" className="space-y-6">
         <Header
           n="01"
-          title="FID는 raw pixel이 아니라 고정 feature의 중심과 퍼짐을 비교한다"
+          title="FID는 같은 방법으로 추출한 특징의 평균과 공분산을 비교한다"
         />
         <FidGapViz />
         <Term
@@ -174,7 +174,7 @@ export default function GanConditionalEvaluationArticle() {
       <section id="precision-recall" className="space-y-6">
         <Header
           n="02"
-          title="Generative precision은 품질을, recall은 target coverage를 묻는다"
+          title="생성 정밀도는 품질을, 재현율은 목표 분포를 얼마나 고루 덮는지 묻는다"
         />
         <PrecisionRecallModesViz />
         <Term
@@ -257,7 +257,7 @@ R_{\rm gen}&=\underbrace{\frac{|R\cap \operatorname{cover}(G)|}{|R|}}_{\text{tar
       <section id="evaluation-protocol" className="space-y-6">
         <Header
           n="03"
-          title="평가 계약은 metric 이름보다 입력·기준·비용을 먼저 고정한다"
+          title="평가 지표를 고르기 전에 입력과 기준, 비용을 정한다"
         />
         <ShortExplainer spec={EVAL_PROTOCOL} />
         <ul className="space-y-3 leading-7">

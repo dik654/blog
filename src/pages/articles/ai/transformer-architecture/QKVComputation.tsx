@@ -16,8 +16,7 @@ export default function QKVComputation({
   return (
     <section id="attention-boundary" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Attention 계약: Q의 위치가 어떤 K·V source를 읽을 수 있는지 mask가
-        결정한다
+        마스크는 각 질의(Q)가 어느 위치의 키(K)와 값(V)을 읽을지 정한다
       </h2>
 
       <ShortExplainer spec={ATTENTION_HEAD_SHORT} />
@@ -32,9 +31,9 @@ export default function QKVComputation({
         </p>
         <p className="leading-8">
           Cross-attention에서는 Q가 decoder에서 오지만 K·V는 encoder output에서
-          온다. Attention score·multi-head의 상세 유도는
-          <Link to="/cs/ai/attention-theory"> Attention 이론 정본 글</Link>이
-          맡는다.
+          온다. 어텐션 점수를 구하는 과정과 여러 헤드로 나누는 방법은
+          <Link to="/cs/ai/attention-theory"> 어텐션 이론 글</Link>에서
+          자세히 다룬다.
         </p>
       </div>
 
@@ -90,7 +89,7 @@ export default function QKVComputation({
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3 id="attention-logit-matrix" className="scroll-mt-20">
-          Attention logit은 softmax 이전, matrix는 이후 확률표다
+          소프트맥스는 어텐션 점수를 확률로 바꾼다
         </h3>
         <p className="leading-8">
           Softmax에 들어가기 전의 scaled dot-product 원값을 attention logit이라 부른다. 거기에 mask를 더한 뒤 row마다 softmax를 적용해 합이
@@ -114,7 +113,7 @@ export default function QKVComputation({
         </p>
 
         <h3 id="attention-head-dimension" className="scroll-mt-20">
-          Head dimension은 d_model을 head 수로 나눈 몫이다
+          헤드 하나의 차원은 d_model을 헤드 수로 나눈 값이다
         </h3>
         <p className="leading-8">
           Multi-head attention은 d_model을 head 수만큼 나눠 각 head가 그
@@ -141,6 +140,10 @@ export default function QKVComputation({
         }
         formula={String.raw`\begin{aligned}\operatorname{cost}_{\mathrm{attn}}&=O(n^2d)\\\operatorname{memory}_{\mathrm{scores}}&=O(n^2)\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}\operatorname{cost}_{\mathrm{attn}}&=\underbrace{O(n^2d)}_{\text{모든 쌍의 dot product}}\\\operatorname{memory}_{\mathrm{scores}}&=\underbrace{O(n^2)}_{\text{n×n 확률표}}\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \operatorname{cost}_{\mathrm{attn}}=\underbrace{O(n^2d)}_{\substack{\text{모든 쌍의}\\[2pt]\text{dot product}}}\\[9pt]
+          \operatorname{memory}_{\mathrm{scores}}=\underbrace{O(n^2)}_{\text{n×n 확률표}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`O(n^2d)`, annotation: ["query n개 × key n개 쌍마다","폭 d짜리 dot product를 계산한다","n이 2배면 계산은 4배"] },
           { expression: String.raw`O(n^2)`, annotation: ["QKᵀ score와 attention probability가","n×n tensor로 materialize된다","projection·FFN과 달리 n²로 증가"] },

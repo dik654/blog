@@ -34,7 +34,7 @@ export const HW_NETWORK_OVERVIEW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "goodput",
-      title: "포트에 적힌 값은 상한이고 goodput은 따로 잰다",
+      title: "포트 사양은 상한이므로 유효 전송률을 따로 측정한다",
       subtitle: "800Gb/s · 80GB를 1.1초에(가정)",
       diagram: {
         nodes: [matrix, one, all, on(goodput)],
@@ -62,7 +62,7 @@ export const HW_NETWORK_OVERVIEW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "첫 측정",
-      title: "애플리케이션 구간과 스위치 counter를 한 시간축에 놓는다",
+      title: "같은 시각의 애플리케이션 기록과 스위치 카운터를 대조한다",
       subtitle: "바이트 · 완료 시간 · 대기 · drop",
       diagram: {
         nodes: [matrix, one, all, goodput, classes, on(measure)],

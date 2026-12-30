@@ -5,15 +5,15 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/math-functions-composition(1권 2부 5장 5.1절). 장 층(chapter:derivatives)의 "함수와 합성" 칸(C1·R0)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(10개, 순서 그대로): 위 주석의 목록과 같다.
- * 무대 틀: 주인공 "숫자 묶음"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 2다(5.2절의 3, 5.3절의 (2, −1)과 다르다).
- * 첫 장면은 장 층의 해당 장면 상태(숫자 묶음 2, "함수와 합성" 칸에 2→7→49가 켜짐)와 같다.
+ * 무대 틀: 주인공 "입력값"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 2다(5.2절의 3, 5.3절의 (2, −1)과 다르다).
+ * 첫 장면은 장 층의 해당 장면 상태(입력값 2, "함수와 합성" 칸에 2→7→49가 켜짐)와 같다.
  * 숫자는 모두 글에 있는 값이다: g(x)=3x+1, f(u)=u², 2→7→49, 순서를 바꾸면 2→4→13, 공역 대 치역(제곱은 0 이상), √x는 x≥0,
  * 교재 정의 (f∘g)(x)=f(g(x)), 딥러닝 책 연결식에 같은 2를 넣으면 7→49→49(가정), 결합법칙은 성립하고 교환법칙은 아니다.
  * 질문 하나: 계산 둘을 이을 때 무엇을 확인해야 할까?
  */
 const ZOOM = { path: ["1권 이론", "변화율과 기울기", "함수와 합성"], origin: { x: 222, y: 25 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string): ShortNode => N("req", "숫자 묶음", role, C[0], R[0], "accent");
+const REQ = (role: string): ShortNode => N("req", "입력값", role, C[0], R[0], "accent");
 const S1 = (label: string, role: string, tone: ShortNode["tone"] = "base") => N("s1", label, role, C[1], R[0], tone);
 const S2 = (label: string, role: string, tone: ShortNode["tone"] = "base") => N("s2", label, role, C[1], R[1], tone);
 const S3 = (label: string, role: string, tone: ShortNode["tone"] = "base") => N("s3", label, role, C[0], R[1], tone);
@@ -35,8 +35,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s1", "s2"],
       },
       takeaway: "**2→7→49**와 순서를 바꾼 **2→4→13**은 결과가 다르다",
-      narration: "숫자 묶음 2에 세 배 하고 1을 더한 뒤 제곱하면 2→7→49를 지난다. 순서를 바꿔 제곱을 먼저 하면 2→4→13이 되어 결과가 달라진다. 계산을 이을 때는 무엇을 먼저 계산하는지와 그 결과를 다음 계산이 받을 수 있는지를 확인해야 한다.",
-      mentions: ["숫자 묶음", "2→7→49", "2→4→13"],
+      narration: "입력값 2를 세 배로 늘려 1을 더한 뒤 제곱하면 2→7→49를 지난다. 순서를 바꿔 제곱을 먼저 하면 2→4→13이 되어 결과가 달라진다. 계산을 이을 때는 무엇을 먼저 계산하는지와 그 결과를 다음 계산이 받을 수 있는지를 확인해야 한다.",
+      mentions: ["입력값", "2→7→49", "2→4→13"],
     },
     {
       label: "상자",
@@ -50,8 +50,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s2"],
       },
       takeaway: "**계산 장치**의 안쪽은 모르고 **출력** 49만 보인다",
-      narration: "숫자 묶음 2를 계산 장치 하나에 넣었더니 49가 나왔다고 하자(가정). 바깥에서는 시작값과 결과만 보이므로 안쪽에서 몇 번 계산했는지는 아직 알 수 없다. 받는 값과 돌려주는 값은 모두 실수 하나라고 약속한다(가정).",
-      mentions: ["숫자 묶음", "계산 장치", "출력"],
+      narration: "입력값 2를 계산 장치 하나에 넣었더니 49가 나왔다고 하자(가정). 바깥에서는 시작값과 결과만 보이므로 안쪽에서 몇 번 계산했는지는 아직 알 수 없다. 받는 값과 돌려주는 값은 모두 실수 하나라고 약속한다(가정).",
+      mentions: ["입력값", "계산 장치", "출력"],
     },
     {
       label: "사례",
@@ -65,8 +65,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s1", "s2"],
       },
       takeaway: "**첫 규칙**이 7을 만들고 **둘째 규칙**이 7×7=49를 낸다",
-      narration: "안에는 두 규칙이 들어 있다. 첫 규칙은 숫자 묶음 2를 세 배 하고 1을 더해 3×2+1=7을 만들고, 둘째 규칙은 받은 수를 자기 자신과 곱해 7×7=49를 낸다. 두 단계로 나누면 첫 계산이 7을 만들었는지와 둘째 계산이 그 7을 받았는지를 따로 검사할 수 있다.",
-      mentions: ["숫자 묶음", "첫 규칙", "둘째 규칙"],
+      narration: "안에는 두 규칙이 들어 있다. 첫 규칙은 입력값 2를 세 배 하고 1을 더해 3×2+1=7을 만들고, 둘째 규칙은 받은 수를 자기 자신과 곱해 7×7=49를 낸다. 두 단계로 나누면 첫 계산이 7을 만들었는지와 둘째 계산이 그 7을 받았는지를 따로 검사할 수 있다.",
+      mentions: ["입력값", "첫 규칙", "둘째 규칙"],
     },
     {
       label: "그림",
@@ -95,8 +95,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["s2", "s3"],
       },
       takeaway: "49와 13의 차이는 **연결 순서**이고 **허용 범위**는 따로 확인한다",
-      narration: "숫자 묶음 2라도 제곱부터 하면 4가 되고 그 뒤 세 배 하고 1을 더하면 13이다. 차이는 계산 실수가 아니라 연결 순서에서 나온다. 다음 단계가 음이 아닌 수만 받는다면 첫 단계가 만든 수가 그 범위에 드는지도 확인해야 한다.",
-      mentions: ["숫자 묶음", "허용 범위"],
+      narration: "같은 입력값 2라도 제곱부터 하면 4가 되고 그 뒤 세 배 하고 1을 더하면 13이다. 차이는 계산 실수가 아니라 연결 순서에서 나온다. 다음 단계가 음이 아닌 수만 받는다면 첫 단계가 만든 수가 그 범위에 드는지도 확인해야 한다.",
+      mentions: ["입력값", "허용 범위"],
     },
     {
       label: "이름",

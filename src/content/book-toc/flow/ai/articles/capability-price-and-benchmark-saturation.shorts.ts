@@ -6,7 +6,7 @@ export const ARTICLE_FLOW_SPEC = {
   id: "flow-cap-price",
   ...chain({
     tag: "가격과 점수",
-    question: "13배를 믿어도 되나?",
+    question: "같은 성능 기준을 넘긴 모델의 최저 요금이 13분의 1이 되면 내 비용도 그만큼 줄까?",
     zoom: { path: ["1권 이론", "넓히기", "효율과 생각"], origin: { x: 222, y: 173 } },
     branch: true,
     nodes: [
@@ -23,9 +23,9 @@ export const ARTICLE_FLOW_SPEC = {
       { label: "갈림", title: "예산 회의의 13분의 1", subtitle: "17장 과제당 비용 칸의 곁가지", show: 3, on: ["trend"],
         takeaway: "**문턱 추세**를 그대로 옮기기 전에 확인한다",
         narration: "17장의 과제당 비용 칸에서 갈라진다. 문턱 추세의 연 13배를 내 예산에 써도 되는지 묻는다.", mentions: ["과제당 비용", "문턱 추세"] },
-      { label: "환산", title: "분기 47%를 네 번 곱한다", subtitle: "2절 · 43~58%면 9.5~32배", show: 3, on: ["trend"], set: { trend: "연 12.7배" },
+      { label: "환산", title: "분기마다 47% 내리면 남는 비율 0.53을 네 번 곱한다", subtitle: "2절 · 43~58%면 9.5~32배", show: 3, on: ["trend"], set: { trend: "연 12.7배" },
         takeaway: "**문턱 추세**는 방법에 따라 크게 흔들린다",
-        narration: "문턱 추세를 연으로 옮기면 약 12.7배이고 범위는 9.5배에서 32배다.", mentions: ["문턱 추세"] },
+        narration: "문턱 추세는 일정 점수를 넘긴 모델 중 가장 싼 요금이 어떻게 바뀌는지 보여 준다. 분기마다 47% 내리면 1년 뒤에는 처음의 약 7.89%가 남는다. 처음 요금을 이 값으로 나누면 약 12.7배다. 하락률을 43~58%로 바꾸면 9.5배에서 32배까지 달라진다.", mentions: ["문턱 추세"] },
       { label: "고정", title: "같은 모델끼리면 훨씬 느리다", subtitle: "3절 · 자연로그 가정", show: 3, on: ["same"],
         takeaway: "**고정 기준**이 다르면 답도 다르다",
         narration: "고정 기준을 같은 모델로 두면 연 6.8퍼센트, 품질 보정 지수는 약 40퍼센트다.", mentions: ["고정 기준"] },

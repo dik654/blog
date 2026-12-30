@@ -7,12 +7,12 @@ const ZOOM = { path: ["줄이고 짜기", "학습 엔진", "학습 루프"], ori
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-dz-nn",
   tag: "학습 루프",
-  question: "가중치 9개를 어떻게 갱신할까?",
+  question: "가중치와 편향을 합친 매개변수 9개를 어떻게 갱신할까?",
   scenes: [
     {
       label: "등록",
-      title: "모델의 가중치를 빠짐없이, 한 번씩 센다",
-      subtitle: "1절 · 4×2 입력, 출력 3개",
+      title: "모델의 가중치와 편향을 빠짐없이 한 번씩 센다",
+      subtitle: "1절 · 4×2 입력, 4×3 출력",
       diagram: {
         nodes: [
           { id: "w", label: "가중치 하나", role: "9개 중 하나", x: C[0], y: R[0], tone: "base" },
@@ -25,12 +25,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**파라미터 목록**이 갱신 대상을 정한다",
-      narration: "가중치 하나를 갱신하려면 먼저 모델에서 그것을 찾을 수 있어야 한다. 파라미터 목록은 weight 6개와 bias 3개, 모두 9개를 중복 없이 담는다.",
+      narration: "가중치 하나를 두 번 갱신하지 않도록 같은 매개변수는 한 번만 등록한다. 파라미터 목록에는 가중치 6개와 편향 3개를 합쳐 9개가 들어간다.",
       mentions: ["가중치 하나", "파라미터 목록"],
     },
     {
       label: "층",
-      title: "표본 4개가 출력 3개로 바뀐다",
+      title: "표본 4개에서 각각 2개씩 읽고 3개씩 출력한다",
       subtitle: "2절 · 2×3 weight",
       diagram: {
         nodes: [

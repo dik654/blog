@@ -49,7 +49,7 @@ export default function DirtyThresholdViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="dirty page 합계가 세 한계선을 넘는 과정"
+        aria-label="변경한 페이지의 총량이 세 기준선을 넘는 과정"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

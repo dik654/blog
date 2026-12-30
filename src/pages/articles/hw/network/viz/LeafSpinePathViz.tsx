@@ -89,7 +89,7 @@ export default function LeafSpinePathViz() {
   return (
     <NetworkSceneShell
       eyebrow="Leaf-spine 경로"
-      title="1.00:1 fabric도 넘치는 때: hash 쏠림과 uplink 장애"
+      title="1.00:1 통신망에서도 해시 쏠림과 상향 링크 장애로 혼잡이 생긴다"
       description="같은 구성의 leaf 2개와 spine 4개(가정)를 그렸다. 빨간 실선은 200G보다 많은 요구를 받는 링크, 빨간 점선은 고장 난 링크다. 막대는 leaf A에서 spine으로 나가는 uplink 4개의 요구량이고 점선은 uplink 한 개의 용량 200G다. 앞 절 그림의 host 8 × 100G·uplink 4 × 200G 사례를 그대로 쓴다."
       ariaLabel="leaf-spine fabric에서 같은 leaf 통신, cross-leaf 경로, 균등 분배, hash 불균형, uplink 장애 비교"
       scenes={SCENES}

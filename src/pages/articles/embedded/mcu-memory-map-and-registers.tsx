@@ -108,9 +108,10 @@ return <div className="space-y-16">
 <h2 className="mb-6 text-2xl font-bold">14. 출력 래치 읽기와 핀 입력 읽기의 차이</h2>
 <ReadbackViz />
 <div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
-   <p className="leading-7"><code>GPIO_OUT</code>를 읽으면 마지막에 설정한 출력 래치 값이 돌아온다. 실제 핀 입력을 샘플링하는 곳은 별도 레지스터인 <code>GPIO_IN</code>이다. 외부 회로, 패드 설정, 핀 기능이 다르면 래치가 1이어도 핀에서 예상한 전압을 보지 못할 수 있다. 주소에 쓰기가 성공했다고 장치가 실제로 반응했다고 결론 내리지 않는다.</p>
+   <p className="leading-7">앞의 두 코어 예시에서 <code>GPIO_OUT</code>을 읽으면 출력 래치 전체 값은 <code>0x61</code>이다. 이 가운데 GPIO5에 해당하는 5번 비트가 1이다.</p>
+   <p className="leading-7">실제 핀 입력은 별도 레지스터인 <code>GPIO_IN</code>에서 읽는다. 외부 회로, 패드 설정, 핀 기능에 따라 5번 비트에 1을 저장해도 GPIO5 핀의 전압은 예상과 다를 수 있다. 레지스터에 값을 썼다는 사실만으로 장치가 실제로 반응했다고 단정할 수 없다.</p>
    <p className="leading-7">SET·CLR 같은 별도 주소를 쓰면, 출력 레지스터를 읽어 고친 뒤 다시 쓰는 사이에 다른 코어가 같은 값을 바꾸는 충돌도 피하는 데 도움이 된다. 그래도 RP2040의 두 코어가 함께 만지는 핀이라면 누가 소유하는지는 따로 정해야 한다.</p>
-   <p className="leading-7"><strong>읽고 나서 예측해 보자.</strong> GPIO5 마스크는? (답: 8절) OUT_SET 주소는? (답: 7절) OUT 값이 1인데 핀에 전압이 없을 수 있는 까닭은? (답: 9·14절)</p>
+   <p className="leading-7"><strong>읽고 나서 예측해 보자.</strong> GPIO5 마스크는? (답: 8절) OUT_SET 주소는? (답: 7절) GPIO_OUT의 5번 비트가 1이어도 핀 전압이 예상과 다를 수 있는 까닭은? (답: 9·14절)</p>
    <p className="leading-7"><Link to="/electronics/semiconductors/yield-defect-and-packaging#package">앞 글에서 출하된 칩</Link>을 이제 펌웨어가 제어한다. 다음 글에서는 입력 신호가 들어왔을 때 CPU가 언제 대응하는지를 센다.</p>
   </div>
 </section>

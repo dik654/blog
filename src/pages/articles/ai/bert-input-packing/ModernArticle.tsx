@@ -12,16 +12,16 @@ export default function BertInputPackingArticle() {
     <div className="space-y-16">
       <NlpFoundationLocator
         current="packing"
-        question="한 문장 쌍을 BERT가 읽을 때, token ID 외에 왜 position·segment·padding tensor가 같은 길이로 필요할까?"
+        question="BERT로 문장 쌍을 읽을 때 위치와 문장 구분, 패딩 정보를 왜 토큰 ID와 같은 길이로 맞출까?"
         fixture="[CLS] A [SEP] B [SEP] [PAD] 한 줄에 input_ids·position_ids·token_type_ids·attention_mask 네 줄을 맞춘다."
         parentHref="/cs/ai/bert#visibility"
-        parentLabel="BERT encoder가 실제 token key를 읽는 범위"
+        parentLabel="BERT 인코더가 실제 토큰의 키를 읽는 범위"
         secondaryHref="/cs/ai/tokenizer#overview"
-        secondaryLabel="Tokenizer와 checkpoint의 ID 계약"
+        secondaryLabel="토크나이저와 체크포인트가 공유하는 ID"
       />
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          BERT input은 token 한 줄이 아니라 같은 길이의 네 tensor다
+          BERT에 넣을 토큰과 위치, 문장 구분, 마스크의 길이를 맞춘다
         </h2>
         <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -67,7 +67,7 @@ export default function BertInputPackingArticle() {
       </section>
       <section id="special-tokens" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Special token은 순서와 경계를 표시하고 PAD는 내용이 아니다
+          특수 토큰은 순서와 경계를 표시하고 PAD는 빈자리를 채운다
         </h2>
         <ShortExplainer spec={SPECIAL_TOKENS_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -81,7 +81,7 @@ export default function BertInputPackingArticle() {
       </section>
       <section id="aligned-tensors" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          세 embedding row를 더한 뒤 padding은 attention logit에서 제거한다
+          임베딩 세 개를 더하고 어텐션 점수에서 패딩 위치를 가린다
         </h2>
         <AlignedSlotsViz />
         <ExplainedFormula
@@ -95,6 +95,13 @@ export default function BertInputPackingArticle() {
           }
           formula={String.raw`e_i=E_{tok}[x_i]+E_{pos}[i]+E_{seg}[s_i]`}
           annotatedFormula={String.raw`\begin{aligned}e_i^{\mathrm{token}}&=\underbrace{E_{\mathrm{tok}}[x_i]}_{\text{vocabulary ID의 의미 row 조회}}\\e_i^{\mathrm{position}}&=\underbrace{E_{\mathrm{pos}}[i]}_{\text{현재 slot의 순서 row 조회}}\\e_i^{\mathrm{segment}}&=\underbrace{E_{\mathrm{seg}}[s_i]}_{\text{A·B 소속 row 조회}}\\e_i&=\underbrace{e_i^{\mathrm{token}}+e_i^{\mathrm{position}}+e_i^{\mathrm{segment}}}_{\text{세 정보를 같은 hidden 좌표에 결합}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}
+            \begin{aligned}e_i^{\mathrm{token}}&=\underbrace{E_{\mathrm{tok}}[x_i]}_{\substack{\text{vocabulary ID의}\\[2pt]\text{의미 row 조회}}}\\[9pt]
+            e_i^{\mathrm{position}}&=\underbrace{E_{\mathrm{pos}}[i]}_{\substack{\text{현재 slot의}\\[2pt]\text{순서 row 조회}}}\\[9pt]
+            e_i^{\mathrm{segment}}&=\underbrace{E_{\mathrm{seg}}[s_i]}_{\substack{\text{A·B 소속}\\[2pt]\text{row 조회}}}\end{aligned}\\[10pt]
+            e_i\\[2pt]
+            =\underbrace{e_i^{\mathrm{token}}+e_i^{\mathrm{position}}+e_i^{\mathrm{segment}}}_{\substack{\text{세 정보를 같은}\\[2pt]\text{hidden 좌표에 결합}}}
+          \end{gathered}`}
           operations={[
             {
               expression: String.raw`E_{\mathrm{tok}}[x_i]`,
@@ -146,7 +153,7 @@ export default function BertInputPackingArticle() {
       </section>
       <section id="boundary" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Truncation·padding side·type-vocab은 checkpoint별 입력 계약이다
+          체크포인트마다 자르는 규칙과 패딩 방향, 문장 구분 번호를 확인한다
         </h2>
         <ShortExplainer spec={BOUNDARY_HEAD_SHORT} />
         <TermBreakdown

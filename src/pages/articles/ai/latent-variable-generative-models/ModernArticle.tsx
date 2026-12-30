@@ -18,7 +18,7 @@ export default function LatentVariableGenerativeModelsArticle() {
       <section id="overview" className="scroll-mt-20">
         <span id="latent-cause" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">
-          Latent variable은 관측하지 못한 생성 원인이다
+          잠재 변수는 관측값을 만든 원인 중 직접 볼 수 없는 부분을 나타낸다
         </h2>
         <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -125,7 +125,7 @@ export default function LatentVariableGenerativeModelsArticle() {
 
       <section id="elbo" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Posterior가 어려우면 q(z|x)를 계산 가능한 발판으로 둔다
+          사후 분포를 직접 구하기 어려울 때 q(z|x)로 근사한다
         </h2>
         <ShortExplainer spec={ELBO_HEAD_SHORT} />
         <ExplainedFormula
@@ -250,7 +250,7 @@ p_\theta(x)&=\underbrace{\int p_\theta(x,z)\,dz}_{\text{직접 계산 불가능�
 
       <section id="paper-aevb" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          원문 근거: Auto-Encoding Variational Bayes
+          근거 논문 《Auto-Encoding Variational Bayes》
         </h2>
         <ShortExplainer spec={PAPER_HEAD_SHORT} />
         <CitationBlock

@@ -9,7 +9,7 @@ export default function Buying() {
   return (
     <>
       <section id="compat" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 호환 광을 꽂아도 되는지: 동작과 지원은 따로 묻는다</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 호환 광 모듈은 동작 여부와 제조사 지원 여부를 따로 확인한다</h2>
         <ShortExplainer spec={COMPAT_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -31,7 +31,7 @@ export default function Buying() {
       </section>
 
       <section id="price-distance" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 속도·거리·구리에 따라 값이 움직이는 모양</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 속도와 거리, 구리선 사용 여부에 따라 비용이 달라진다</h2>
         <ShortExplainer spec={PRICE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

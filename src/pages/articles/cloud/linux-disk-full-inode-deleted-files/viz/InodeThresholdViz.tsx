@@ -39,7 +39,7 @@ export default function InodeThresholdViz() {
   return (
     <SceneShell
       eyebrow="먼저 끝나는 장부"
-      title="평균 파일 크기가 먼저 끝나는 장부를 정한다"
+      title="평균 파일 크기에 따라 먼저 소진되는 자원이 다르다"
       description="위 눈금은 평균 파일 크기, 아래 두 막대는 파일이 쌓이다가 한쪽이 먼저 다 찬 순간의 사용량이다. 앞 문단의 가정대로 메타데이터는 0으로 두고, 예약 5%도 빼지 않은 100GiB 전체로 계산한다."
       ariaLabel="평균 파일 크기에 따라 inode와 블록 중 먼저 바닥나는 쪽"
       scenes={SCENES}

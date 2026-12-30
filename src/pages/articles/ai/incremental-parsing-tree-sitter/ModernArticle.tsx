@@ -20,7 +20,7 @@ export default function IncrementalParsingTreeSitterArticle() {
       <section id="overview" className="scroll-mt-20">
         <span id="source-tree" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">
-          Tree-sitter는 이미 있는 source를 tree로 바꾼다
+          Tree-sitter는 이미 작성한 소스 코드를 구문 트리로 바꾼다
         </h2>
         <IncrementalParserViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -60,7 +60,7 @@ export default function IncrementalParsingTreeSitterArticle() {
       <section id="lexer-fsm-foundation" className="scroll-mt-20">
         <span id="fsm-dfa-nfa" className="scroll-mt-20" />
         <h2 className="mb-5 text-2xl font-bold">
-          Lexer는 DFA·NFA로 컴파일한 패턴으로 문자열을 token으로 바꾼다
+          어휘 분석기는 DFA와 NFA로 변환한 패턴을 이용해 문자열을 토큰으로 나눈다
         </h2>
         <LexerAutomatonViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -100,7 +100,7 @@ export default function IncrementalParsingTreeSitterArticle() {
 
       <section id="incremental-update" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          바뀌지 않은 subtree를 다시 써서 feedback을 빠르게 갱신한다
+          바뀌지 않은 하위 트리를 다시 써서 편집 결과를 빠르게 반영한다
         </h2>
         <SubtreeReuseViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -112,7 +112,7 @@ export default function IncrementalParsingTreeSitterArticle() {
 
       <section id="error-recovery" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          편집하다 깨진 source에서도 쓸 수 있는 tree가 필요하다
+          편집 도중 문법이 깨져도 쓸 수 있는 구문 트리가 필요하다
         </h2>
         <ErrorRecoveryViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -130,7 +130,7 @@ export default function IncrementalParsingTreeSitterArticle() {
 
       <section id="decoder-boundary" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Parser와 decoder matcher는 문법을 함께 써도 입출력이 다르다
+          같은 문법을 쓰는 파서와 디코더의 검사기는 입출력이 다르다
         </h2>
         <ShortExplainer spec={INC_DECODER} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

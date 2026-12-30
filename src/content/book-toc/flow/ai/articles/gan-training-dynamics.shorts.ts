@@ -65,7 +65,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     scene(
       "번갈아",
       "먼저 D만 고치고, 다음에는 D를 통과해 G만 고친다",
-      "1절 · 두 optimizer의 순서",
+      "00절 · 두 optimizer의 순서",
       "배치 64, z 64×128",
       [["D step", "값만 쓰고 D 갱신"], ["G step", "D 통과, G 갱신"]],
       "**G step**은 D weight를 고정한 채 D를 통과한다",
@@ -75,7 +75,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     scene(
       "기울기 경로",
       "detach는 이번 step에서 어느 parameter까지 기울기가 가는지 정한다",
-      "2절 · detach와 Jacobian",
+      "01절 · detach와 Jacobian",
       "G(z) 64×3×64×64",
       [["detach", "값만 쓰고 끊음"], ["D 입력 기울기", "∂loss/∂x̃ 유지"], ["Jᵀ", "θ로 당겨 옴", "accent"]],
       "**Jᵀ**가 D의 방향을 generator parameter로 옮긴다",
@@ -85,7 +85,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     scene(
       "움직이는 상대",
       "각자 올바르게 움직여도 평형 주위를 돌 수 있다",
-      "3절 · loss 감소와 game 수렴",
+      "02절 · loss 감소와 game 수렴",
       "움직이는 상대",
       [["x 갱신", "x−ηy"], ["y 갱신", "y+ηx"], ["평형 주위 회전", "TTUR는 local"]],
       "**loss 감소**와 game 수렴은 다른 주장이다",
@@ -95,7 +95,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     scene(
       "몰림 진단",
       "mode 8개 중 2개에 95%가 몰리면 collapse를 의심한다",
-      "4절 · quality, coverage, dynamics",
+      "03절 · quality, coverage, dynamics",
       "10,000 sample",
       [["8개 mode", "같은 크기"], ["95% 몰림", "2개에 몰림", "warn"], ["진단 세 줄", "품질·범위·움직임"]],
       "**mode collapse**는 선명함이 아니라 덜 덮는 실패다",

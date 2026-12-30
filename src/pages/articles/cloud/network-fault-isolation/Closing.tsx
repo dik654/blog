@@ -23,7 +23,7 @@ export default function Closing() {
   return (
     <>
       <section id="incident-record" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. 고친 뒤에 적는 일곱 칸</h2>
+        <h2 className="mb-6 text-2xl font-bold">11. 장애를 해결한 뒤 남길 일곱 가지 기록</h2>
         <ShortExplainer spec={RECORD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

@@ -10,19 +10,19 @@ type Focus = "aws" | "azure" | "expert" | "dates";
 
 const SCENES = [
   {
-    label: "AWS: 입구 하나, 역할 세 갈래",
+    label: "AWS 기초 자격에서 세 직무로 갈라진다",
     summary: "CLF-C02 → SAA · DVA · SOA",
     focus: "aws",
     note: "기초 입구인 CLF-C02를 지나면 맡을 결정에 따라 설계는 SAA-C03, 개발은 DVA-C03, 운영은 SOA-C03으로 갈린다. 점선은 ‘이어진다’는 뜻일 뿐 반드시 거쳐야 한다는 뜻은 아니어서, 4절처럼 서버·네트워크를 운영해 봤다면 입구를 건너뛰고 관리·설계 시험으로 바로 갈 수 있다.",
   },
   {
-    label: "Azure: 입구 하나, 역할 네 갈래",
+    label: "Azure 기초 자격에서 네 직무로 갈라진다",
     summary: "AZ-900 → AZ-104 · AI-200 · Expert · AZ-400",
     focus: "azure",
     note: "Azure에서는 AZ-900이 기초 입구, AZ-104가 관리 실무다. 그 뒤는 AI 백엔드 개발의 AI-200, 설계의 Solutions Architect Expert, DevOps의 AZ-400으로 이어진다.",
   },
   {
-    label: "설계 Expert에는 시험 두 개",
+    label: "Azure 설계 전문가 자격을 얻는 두 조건",
     summary: "AZ-104 자격 + AZ-305",
     focus: "expert",
     note: "AZ-305에 합격해도 그것만으로는 Solutions Architect Expert가 되지 않는다. 공식 자격 페이지가 Azure Administrator Associate(AZ-104로 얻는 자격)를 선행 자격, 즉 먼저 갖고 있어야 하는 자격으로 요구하기 때문이다. DevOps Engineer Expert도 AZ-400만으로는 나오지 않고 Associate 자격(현재는 AZ-104가 현실적)이 선행 자격이라서, 시험 코드와 자격 취득 조건은 따로 확인해야 한다.",

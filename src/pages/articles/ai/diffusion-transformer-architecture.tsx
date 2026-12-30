@@ -22,7 +22,7 @@ export default function DiffusionTransformerArchitectureArticle() {
       <DiffusionLearningLocator current="transformer" />
       <section id="latent-patches" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          DiT는 이미지를 쓰는 LLM이 아니라 잡음 낀 latent를 복원하는 Transformer다
+          DiT는 잡음이 섞인 잠재 표현을 복원하는 트랜스포머다
         </h2>
         <DiffusionTransformerBlockViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -83,7 +83,7 @@ C_{\mathrm{attn}}&\propto\underbrace{N^2}_{\text{모든 token pair}}\underbrace{
 
       <section id="conditioned-block" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          시간 조건은 지금 latent가 얼마나 망가졌는지에 맞춰 블록의 계산을 바꾼다
+          시간 조건은 잠재 표현에 잡음이 얼마나 섞였는지에 따라 블록의 계산을 바꾼다
         </h2>
         <ShortExplainer spec={CONDITIONED_BLOCK_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -133,7 +133,7 @@ C_{\mathrm{attn}}&\propto\underbrace{N^2}_{\text{모든 token pair}}\underbrace{
 
       <section id="multimodal-streams" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          single·dual·joint stream은 글과 그림이 만나는 자리를 서로 다르게 잡는다
+          단일·이중·결합 경로에서 글과 그림은 어디서 만날까?
         </h2>
         <StreamTopologyViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -187,7 +187,7 @@ C_{\mathrm{attn}}&\propto\underbrace{N^2}_{\text{모든 token pair}}\underbrace{
 
       <section id="runtime-boundary" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          backbone이 빨라져도 여러 번 호출하는 sampling 비용은 따로 남는다
+          기본 모델이 빨라져도 표본을 뽑을 때 여러 번 호출하는 비용은 남는다
         </h2>
         <SamplingCostViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

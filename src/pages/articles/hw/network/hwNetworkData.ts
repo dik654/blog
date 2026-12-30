@@ -11,16 +11,16 @@ export const networkTeachCase: HardwareTeachCase = {
   incidentTitle: "링크는 UP인데 실제 전송은 기대치의 4분의 1",
   incident: [
     "(가정) 양쪽 포트 화면에는 연결됨이 떴지만, 400Gb/s로 설계한 경로가 100Gb/s로 협상됐다. 그와 함께 CRC 오류와 재전송이 늘면서 애플리케이션의 p99도 길어졌다.",
-    "서버 네트워크는 케이블 속도 하나로 설명되지 않는다. 한 workload의 message는 host 통로와 NIC, 여러 switch와 queue를 지나 상대 process에서 끝나므로, 어디서 기다리고 어디서 다시 보내졌는지를 따라가야 한다.",
+    "메시지는 호스트 내부의 통로와 NIC, 여러 스위치와 대기열을 지나 상대 프로세스에 도착한다. 케이블 속도에 더해 어디서 대기하고 어디서 재전송했는지 확인한다.",
   ],
-  pathTitle: "Message는 포장되고, 길을 고르고, 줄을 선 뒤 확인을 받는다",
+  pathTitle: "메시지는 패킷으로 나뉘어 전송 경로와 대기열을 거친 뒤 수신 확인을 받는다",
   path: [
-    "보낼 data는 작은 단위로 잘려 interface와 다음 길을 고른다. 여러 flow가 같은 출구에 몰리면 queue가 생기고, 오류나 혼잡을 만나면 다시 보내거나 속도를 늦춘다.",
-    "그러니 link rate와 유효 payload, 평균과 tail, 정상 상태와 incast·link failure는 따로 봐야 한다. Application 완료 시각과 port counter도 같은 구간에 나란히 놓는다.",
+    "보낼 데이터를 작은 단위로 나눈 뒤 인터페이스와 다음 경로를 선택한다. 여러 흐름이 같은 출구에 몰리면 대기열이 생긴다. 오류나 혼잡이 발생하면 다시 보내거나 속도를 늦춘다.",
+    "링크 속도와 유효 데이터 전송률, 평균 지연과 꼬리 지연을 구분한다. 정상일 때와 여러 송신자가 한 수신자에게 몰리거나 링크에 장애가 난 경우를 따로 본다. 같은 구간의 애플리케이션 완료 시각과 포트 카운터를 대조한다.",
   ],
-  numberTitle: "400Gb/s는 선로에 적힌 값으로 초당 50GB",
+  numberTitle: "400Gb/s를 바이트 단위로 환산하면 초당 50GB다",
   numbers: [
-    "400Gb/s를 8로 나누면 50GB/s지만, framing·protocol·흐름 제어와 동시 traffic을 아직 빼지 않은 값이다. 100Gb/s로 협상되면 출발점부터 12.5GB/s로 줄어든다.",
+    "400Gb/s를 8로 나누면 50GB/s다. 여기에는 프레임 구성과 프로토콜, 흐름 제어에 쓰는 몫과 동시에 오가는 다른 트래픽도 포함된다. 링크가 100Gb/s로 협상되면 이론상 상한부터 12.5GB/s로 줄어든다.",
     "아래에서는 이 경로에 Ethernet, route, queue, oversubscription, goodput이라는 이름을 붙이고 실제 counter로 범위를 좁힌다.",
   ],
   steps: [
@@ -44,8 +44,8 @@ export const networkHwFieldLab: EngineeringDepthData = {
   ledgers: [
     {
       section: "mechanism",
-      title: "링크 up에서 실제 request까지 이어지는 네트워크 원장",
-      question: "속도·MTU·loss·route·socket을 같은 flow에서 확인하는가?",
+      title: "링크 연결부터 실제 요청까지 확인하는 기록표",
+      question: "같은 흐름에서 속도·MTU·손실·경로·소켓을 확인하는가?",
       columns: ["층", "실물에서 확인할 것", "증거", "판정"],
       rows: [
         ["link", "speed·duplex·FEC·error", "ethtool", "physical/link health"],
@@ -61,7 +61,7 @@ export const networkHwFieldLab: EngineeringDepthData = {
       section: "source",
       eyebrow: "실물 확인",
       title: "인터페이스 한 개에서 물리 오류와 TCP 재전송을 잇기",
-      question: "bandwidth가 낮을 때 cable·MTU·congestion·application 중 무엇부터 볼지 정할 수 있는가?",
+      question: "대역폭이 낮을 때 케이블·MTU·혼잡·애플리케이션 중 무엇부터 점검할지 정할 수 있는가?",
       body: "iperf3는 자신이 소유한 두 endpoint 사이에서만 돌리고 production traffic과 분리한다. 비교할 값은 실행 전후의 counter 차이(delta)다.",
       language: "shell",
       command: "ethtool <iface>\nethtool -S <iface> | grep -Ei 'err|drop|discard|crc|fec'\nip -s link show dev <iface>\nip route get <peer-ip>\nss -ti dst <peer-ip>\niperf3 -c <peer-ip> -P 8 -t 30 --json",

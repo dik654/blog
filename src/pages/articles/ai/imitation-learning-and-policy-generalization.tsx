@@ -41,7 +41,7 @@ export default function ImitationLearningAndPolicyGeneralizationArticle() {
 
       <section id="imitation-and-behavior-cloning" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Demonstration을 supervised label처럼 맞히는 behavior cloning
+          행동 복제는 시연한 행동을 정답으로 삼아 배운다
         </h2>
         <ShortExplainer spec={IL_BC_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -106,7 +106,7 @@ L(\theta)&=\underbrace{\mathbb{E}\,\ell(\hat a,a)}_{\text{모든 쌍에서 예�
 
       <section id="embodied-data-scaling" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          21개 기관 데이터를 100만 trajectory로 합치는 embodied data scaling
+          21개 기관의 자료를 모아 로봇 행동 궤적 100만 개를 만든다
         </h2>
         <ShortExplainer spec={IL_SCALE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -142,7 +142,7 @@ L(\theta)&=\underbrace{\mathbb{E}\,\ell(\hat a,a)}_{\text{모든 쌍에서 예�
 
       <section id="policy-generalization-taxonomy" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Compositional과 OOD generalization, 서로 다른 실패 지점
+          익숙한 요소의 새 조합과 학습 분포 밖의 상황에서 실패하는 이유는 다르다
         </h2>
         <ImitationLearningAndPolicyGeneralizationViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -191,7 +191,7 @@ L(\theta)&=\underbrace{\mathbb{E}\,\ell(\hat a,a)}_{\text{모든 쌍에서 예�
 
       <section id="sim-to-real-and-domain-randomization" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Sim의 색상·질감·조명을 흔들어 real gap을 줄이는 domain randomization
+          모의 환경의 색과 질감, 조명을 무작위로 바꿔 실제 환경과의 차이를 줄인다
         </h2>
         <ShortExplainer spec={IL_SIM_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

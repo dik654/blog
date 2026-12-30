@@ -57,7 +57,7 @@ export default function FeedLossViz() {
   return (
     <SceneShell
       eyebrow="한 feed를 잃은 상태"
-      title="피크 76kW rack에서 급전 하나가 빠지면 남은 쪽이 전부 받는다"
+      title="랙이 최대 76kW를 쓸 때 전원 한쪽이 끊기면 남은 쪽이 모두 공급한다"
       description="3절의 DC 고밀도 rack(B300 4대, 피크 76kW) 하나를 따라가 보자. 회로 용량의 기준은 정상 합계가 아니라 한 경로를 잃은 상태다."
       ariaLabel="A B 두 급전 경로 중 하나를 잃었을 때 남은 경로가 rack 피크를 모두 받고 전류가 회로 사용 한도를 넘는 과정"
       scenes={SCENES}

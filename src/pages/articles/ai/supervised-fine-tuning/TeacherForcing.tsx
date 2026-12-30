@@ -5,7 +5,7 @@ import TeacherForcingGapViz from "./viz/TeacherForcingGapViz";
 export default function TeacherForcing() {
   return (
     <section id="teacher-forcing" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">Teacher forcing은 정답 prefix에서 학습하지만 inference는 model이 만든 prefix에서 진행된다</h2>
+      <h2 className="mb-6 text-2xl font-bold">학습할 때는 앞의 정답을 읽고 추론할 때는 앞서 생성한 토큰을 읽는다</h2>
       <ShortExplainer spec={TF_HEAD_SHORT} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>

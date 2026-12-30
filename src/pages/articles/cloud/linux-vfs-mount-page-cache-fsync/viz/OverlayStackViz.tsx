@@ -26,7 +26,7 @@ export default function OverlayStackViz() {
     <SceneShell
       eyebrow="overlayfs"
       title="layer가 쌓이는 순서와 위쪽이 아래쪽을 가리는 모습"
-      description="가로줄이 layer이고 세로줄이 파일이다. 맨 윗줄 /merged가 프로그램이 보는 결과다."
+      description="가로줄은 계층이고 세로줄은 파일이다. 맨 윗줄 /merged가 프로그램이 보는 결과다."
       ariaLabel="overlayfs의 merged, upper, lower 층과 파일 가림"
       scenes={SCENES}
       render={(active) => {

@@ -72,7 +72,7 @@ export default function Capacity() {
   return (
     <section id="capacity" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        KV pool byte를 바로 사용자 수로 부르지 않는다
+        KV 캐시 크기만으로 사용자 수를 알 수 있을까?
       </h2>
       <ShortExplainer spec={CAPACITY_FLOW_SHORT} />
 
@@ -104,7 +104,7 @@ export default function Capacity() {
         </p>
 
         <h3 id="capacity-sliding" className="scroll-mt-20">
-          sliding-window 층을 회수하느냐가 같은 byte에서 배수를 9.5배 가른다
+          창 밖의 기록을 회수하면 같은 용량에서 왜 9.5배의 차이가 날까?
         </h3>
       </div>
       <ShortExplainer spec={CACHE_GROUP_SHORT} />
@@ -123,7 +123,7 @@ export default function Capacity() {
           자기 서버에서는 startup log의 hybrid manager 관련 경고, 생성된 cache group 수, context를 늘릴 때 allocated block 수의 기울기를 읽으면 어느 쪽인지 확인할 수 있다.
         </p>
 
-        <h3>max_model_len을 줄이면 배수가 얼마나 늘까?</h3>
+        <h3>max_model_len을 줄이면 수용량은 몇 배로 늘까?</h3>
         <p>
           full 할당에서는 예산이 고정이므로 요청 하나의 <code>max_model_len</code>을 절반(32,768)으로 줄이면 배수가 정확히 두 배가 된다(1.45×→2.91×). 회수하는 경우에는 local 몫이 이미 context와 무관해서, 5.78 GiB가 3.28 GiB로 줄고 배수는 13.84×→24.38×, 곧 1.76배만 늘어난다.
         </p>
@@ -320,7 +320,7 @@ C_{direct} &= \frac{N_{log}}{L_{max}} \\
           Per-replica VRAM budget
         </p>
         <h3 className="mt-2 text-lg font-bold">
-          총 KV token 수는 토큰당 shape와 남은 memory를 함께 측정해야 설명된다
+          총 KV 토큰 수를 구하려면 토큰당 저장 크기와 남은 메모리를 함께 잰다
         </h3>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {BUDGET.map(([label, detail], index) => (
@@ -348,7 +348,7 @@ C_{direct} &= \frac{N_{log}}{L_{max}} \\
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3 id="capacity-admission" className="scroll-mt-20">
-          수용 인원은 최대 context 하나가 아니라 요청 길이 분포로 정한다
+          동시에 받을 수 있는 요청 수는 요청 길이의 분포에 따라 달라진다
         </h3>
         <p>
           모든 사용자에게 65,536 token을 예약하지는 않는다. 서비스 로그의 input·output token 길이 분포(p50·p95), multimodal token 수, prefix-cache hit rate를 workload trace로 만들고 동시에 active한 요청의 KV 합이 예산을 넘지 않도록 admission policy를 정하는 것이다.

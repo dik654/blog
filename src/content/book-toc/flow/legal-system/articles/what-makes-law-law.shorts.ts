@@ -58,7 +58,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "두 요구",
         title: "고지서와 개인 문자가 모두 10만 원을 요구한다",
-        subtitle: "1절 · 사례와 금액은 가정",
+        subtitle: "사례와 금액은 가정",
         takeaway: "돈을 요구하고 **불이익**이 따르는 것은 두 쪽이 같다",
         narration: "시청 고지서는 공개된 속도 규칙을 넘었다며 10만 원을 부과한다. 담당 공무원의 개인 문자는 내 계좌로 10만 원을 보내지 않으면 차를 가져가겠다고 한다. 힘의 크기만으로는 둘을 가를 수 없다.",
         mentions: ["시청 고지서", "개인 문자"],
@@ -71,7 +71,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "권한 경로",
         title: "차이는 권한을 확인할 공개된 경로에 있다",
-        subtitle: "2절 · 누가, 어떤 조건과 절차로",
+        subtitle: "1절 · 누가, 어떤 조건과 절차로",
         takeaway: "힘이 아니라 **권한과 절차**를 확인할 수 있는지를 본다",
         narration: "시청 고지서는 누가 어떤 조건에서 얼마를 어떤 절차로 부과할 수 있는지 미리 정한 규칙을 가리킨다. 개인 문자에는 그렇게 따라가 볼 권한과 절차가 없다. 담당자도 그 범위를 넘을 수 없다.",
         mentions: ["권한과 절차", "개인 문자"],
@@ -84,7 +84,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "근거 사슬",
         title: "고지서에서 위로 올라가면 공직 관행에 닿는다",
-        subtitle: "3절 · 하트의 승인 규칙",
+        subtitle: "2절 · 하트의 승인 규칙",
         takeaway: "마지막 기준은 비밀 문서가 아니라 **공직 관행**이다",
         narration: "고지서의 근거는 시 규칙, 법률, 헌법 같은 상위 규칙으로 이어진다. 하트의 설명에서는 공직자가 무엇을 법의 기준으로 실제 쓰는지에서 질문이 멈춘다. 그 공직 관행이 승인의 규칙이다.",
         mentions: ["상위 규칙", "공직 관행", "승인의 규칙"],
@@ -97,7 +97,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "법치 조건",
         title: "근거가 있어도 숨긴 규칙에는 행동을 맞출 수 없다",
-        subtitle: "4절 · 풀러의 여덟 원칙",
+        subtitle: "3절 · 풀러의 여덟 원칙",
         takeaway: "**법치의 조건**은 미리 알고 고를 수 있는지를 본다",
         narration: "시의회가 적법하게 만든 규칙이라도 숨겨 두었다가 단속 뒤에 공개하면 운전자는 피할 수 없다. 숨긴 규칙 말고도 흐린 문장, 소급 적용, 문서와 다른 집행이 법치의 조건을 약하게 만든다.",
         mentions: ["법치의 조건", "숨긴 규칙"],
@@ -110,7 +110,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "세 판단",
         title: "효력, 법치, 정당성을 따로 적는다",
-        subtitle: "5절 · 서로 대신하지 않는 답",
+        subtitle: "4절 · 서로 대신하지 않는 답",
         takeaway: "앞의 둘을 통과해도 **도덕적 정당성**은 자동이 아니다",
         narration: "법적 효력은 권한의 근거를 묻고, 법치의 조건은 미리 행동을 맞출 수 있는지를 묻는다. 도덕적 정당성은 속도와 금액이 공정한지, 복종할 도덕적 이유가 있는지를 따로 묻는다.",
         mentions: ["법적 효력", "법치의 조건", "도덕적 정당성"],
@@ -123,7 +123,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "남는 질문",
         title: "법이라고 확인해도 적용과 복종은 남는다",
-        subtitle: "6절 · 이 글이 닿는 범위",
+        subtitle: "5절 · 이 글이 닿는 범위",
         takeaway: "**해석 질문**과 **복종 의무**는 따로 풀어야 한다",
         narration: "법적 효력과 법치의 조건을 확인해도 62km가 측정 오차를 고려해도 위반인지 하는 해석 질문이 남는다. 도덕적 정당성과 이어지는 복종 의무도 법적 효력만으로는 정해지지 않는다.",
         mentions: ["해석 질문", "복종 의무"],
@@ -136,7 +136,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "새 사례",
         title: "권한 없는 집행이라면 세 칸을 다시 채운다",
-        subtitle: "7절 · 직접 판정해 보기",
+        subtitle: "6절 · 직접 판정해 보기",
         takeaway: "**새 사례**에서도 세 판단을 한 문장에 섞지 않는다",
         narration: "이번에는 권한 없는 공무원이 공개되고 분명한 규칙을 만들어 집행한 새 사례다. 법적 효력, 법치의 조건, 도덕적 정당성에 각각 어떤 답을 적을지 먼저 예측해 본다.",
         mentions: ["새 사례", "법적 효력", "도덕적 정당성"],

@@ -10,7 +10,7 @@ import { withBranches } from "./chapter-branches.ts";
  */
 const ZOOM = { path: ["2권 추론", "GPU 여러 장", "나누기"], origin: { x: 222, y: 25 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => N("req", "요청 하나", role, C[0], R[0], tone);
+const REQ = (role: string, label = "요청 하나", tone: ShortNode["tone"] = "accent"): ShortNode => N("req", label, role, C[0], R[0], tone);
 const AXIS = (role: string, tone: ShortNode["tone"]): ShortNode => N("axis", "나누는 축", role, C[1], R[0], tone);
 const PLACE = (role: string, tone: ShortNode["tone"]): ShortNode => N("place", "배치 고르기", role, C[1], R[1], tone);
 
@@ -45,17 +45,17 @@ export const SPLIT_ACROSS_GPUS_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "배치",
-      title: "node 두 대에서는 TP 8 × DP 2가 이긴다",
+      title: "70B 모델을 노드 두 대에 놓은 예에서 토큰당 11 ms가 6.3 ms로 준다",
       subtitle: "5.2절 · Parallelism 전략과 placement",
       diagram: {
-        nodes: [REQ("batch 64 decode"), AXIS("TP·PP·DP·CP", "muted"), PLACE("TP 8 × DP 2", "accent"), N("send", "TP 8 통신", "node 안에 둠", C[0], R[1], "muted"), N("tpot", "토큰 시간", "11 → 6.3 ms", C[0], R[2], "store")],
-        edges: [{ from: "axis", to: "place" }, { from: "place", to: "send" }, { from: "send", to: "tpot" }],
-        pulses: [{ from: "axis", to: "place", kind: "request" }],
+        nodes: [REQ("batch 64 decode", "추론 배치"), AXIS("TP·PP·DP·CP", "muted"), PLACE("TP 8 × DP 2", "accent"), N("send", "TP 8 통신", "node 안에 둠", C[0], R[1], "muted"), N("tpot", "토큰 시간", "11 → 6.3 ms", C[0], R[2], "store")],
+        edges: [{ from: "req", to: "place" }, { from: "axis", to: "place" }, { from: "place", to: "send" }, { from: "send", to: "tpot" }],
+        pulses: [{ from: "req", to: "place", kind: "request" }, { from: "send", to: "tpot", kind: "payload" }],
         zoom: ZOOM,
         highlight: ["place", "tpot"],
       },
       takeaway: "**배치 고르기**가 토큰 시간을 11 ms에서 6.3 ms로 줄인다",
-      narration: "8장짜리 node 두 대에서 TP 16은 통신이 node를 넘어 토큰 시간이 11 ms가 된다. 배치 고르기에서 TP 8을 node 안에 두고 DP 2로 복제하면 6.3 ms다. 값은 decode batch 64를 놓은 계산 예시다.",
+      narration: "GPU 8장씩을 갖춘 노드 두 대에서 70B 모델로 답을 생성한다. 배치 크기는 64로 가정한다. TP 16은 통신이 노드 경계를 넘어 토큰 시간이 11 ms다. TP 8을 노드 안에 두면 PP 2와 DP 2 모두 약 6.3 ms가 걸린다. 이 모델은 한 노드에 들어가므로 복제본 두 개가 요청을 나눠 맡는 DP 2를 택한다.",
       mentions: ["배치 고르기", "토큰 시간", "TP 8"],
     },
   ] satisfies ShortScene[]).map(withBranches("split-across-gpus")),

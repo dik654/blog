@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { chromium } from "playwright";
-import { createArticleHeadChecks } from "./lib/article-head-dom.mjs";
+import { mainSectionIds } from "./lib/article-section-ids.mjs";
+import { checkArticleSectionNumber, createArticleHeadChecks } from "./lib/article-head-dom.mjs";
 
 const expected = { input: "받은 값", label: "값 갱신", output: "다음 상태" };
 const html = `<!DOCTYPE html>
@@ -46,6 +47,18 @@ const html = `<!DOCTYPE html>
   <section id="sources"><h2>공통 절</h2></section>
 </div></article></div>`;
 
+test("공통 용어집과 id가 같은 이용 조건도 본문의 순서대로 센다", () => {
+  for (const [slug, before, after] of [
+    ["image-lora-dataset-and-captions", "grid", "sources-check"],
+    ["response-distillation-practice", "human-eval", "wins"],
+  ]) {
+    const ids = mainSectionIds("src/pages/articles/ai/" + slug + ".tsx");
+    const index = ids.indexOf("terms");
+    assert.ok(index > 0);
+    assert.deepEqual(ids.slice(index - 1, index + 2), [before, "terms", after]);
+  }
+});
+
 test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
@@ -72,6 +85,45 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
     assert.deepEqual((await sections(dom)).sectionIds, ["first", "second"]);
     assert.equal((await arrival(dom)).titleTop, 80);
     assert.equal((await arrival(dom, "second")).target, "second");
+  });
+  await t.test("terms가 본문 절이면 그림과 이동을 확인하고 공통 용어집은 제외한다", async () => {
+    const main = await setup(() => {
+      const entry = document.getElementById("second");
+      entry.id = "terms";
+      entry.setAttribute("data-article-main", "");
+    });
+    assert.deepEqual((await sections(main)).sectionIds, ["first", "terms"]);
+    assert.equal((await sections(main)).sectionsWithoutHeadViz, 0);
+    assert.equal((await arrival(main, "terms")).target, "terms");
+    const glossary = await setup(() => { document.getElementById("second").id = "terms"; });
+    assert.deepEqual((await sections(glossary)).sectionIds, ["first"]);
+  });
+  await t.test("표시된 절 번호를 실제 이동한 본문과 대조한다", async () => {
+    const dom = await setup(() => {
+      document.querySelector("figure").insertAdjacentHTML("beforeend", '<p data-se-text="subtitle">3절 · 연설</p>');
+      document.querySelector("#first h2").textContent = "부품 2. 연설을 기록하는 법";
+    });
+    const box = await scene(dom);
+    const landed = await arrival(dom);
+    assert.equal(box.sectionNumber, 3);
+    assert.equal(landed.sectionNumber, 2);
+    assert.throws(() => checkArticleSectionNumber(box, landed), /3절.*2절/);
+  });
+  await t.test("두 자리 표지의 00은 번호로 읽고 소수는 번호에서 제외한다", async () => {
+    const dom = await setup(() => {
+      document.querySelector("figure").insertAdjacentHTML("beforeend", '<p data-se-text="subtitle">00절 · 도입</p>');
+      const title = document.querySelector("#first h2");
+      title.textContent = "1.5초가 걸리는 과정";
+      title.insertAdjacentHTML("beforebegin", "<span>00 · 첫 질문</span>");
+    });
+    const box = await scene(dom);
+    const landed = await arrival(dom);
+    assert.equal(box.sectionNumber, 0);
+    assert.equal(landed.sectionNumber, 0);
+    checkArticleSectionNumber(box, landed);
+    await page.locator("#first h2").evaluate((h) => h.previousElementSibling.remove());
+    assert.equal((await arrival(dom)).sectionNumber, null);
+    checkArticleSectionNumber({ sectionNumber: null }, landed);
   });
   await t.test("미등록 글에는 위치 띠를 요구하지 않는다", async () => {
     const dom = await setup(() => document.querySelector("[data-article-head]").remove());

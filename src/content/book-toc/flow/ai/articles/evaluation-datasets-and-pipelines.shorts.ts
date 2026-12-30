@@ -20,7 +20,7 @@ function draw(items: readonly (readonly [string, string])[], shown: number, hot:
   return { nodes, edges, pulses: last ? [{ from: last.from, to: last.to, kind: "request" as const }] : [], highlight: [`n${hot}`], zoom: ZOOM };
 }
 
-const ARTICLE_FLOW_SPEC_ITEMS = [["요청 하나", "평가 표본"], ["결과 검증", "15장의 흐름"], ["표본 200개", "전체 90%"], ["coverage", "code 25%"], ["경계 사례", "20개, 10%"], ["실패 slice", "기타 72%"], ["harness", "자동 채점"], ["배포 관문", "shadow·A/B"]] as const;
+const ARTICLE_FLOW_SPEC_ITEMS = [["평가 표본", "과제별 구성"], ["결과 검증", "15장의 흐름"], ["표본 200개", "전체 90%"], ["coverage", "code 25%"], ["경계 사례", "20개, 10%"], ["실패 slice", "기타 72%"], ["harness", "자동 채점"], ["배포 관문", "shadow·A/B"]] as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-golden",
@@ -33,8 +33,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 평균 90%의 빈틈",
       diagram: draw(ARTICLE_FLOW_SPEC_ITEMS, 3, 2),
       takeaway: "**표본 200개**가 무엇을 담았는지가 판정을 가른다",
-      narration: "요청 하나의 결과 검증에서 갈라져, 표본 200개의 전체 90%가 무엇을 가리는지 본다.",
-      mentions: ["요청 하나", "결과 검증", "표본 200개", "전체 90%"],
+      narration: "결과 검증에 쓴 평가 표본 200개에서 전체 90%가 어떤 차이를 가리는지 살핀다.",
+      mentions: ["평가 표본", "결과 검증", "표본 200개", "전체 90%"],
     },
     {
       label: "구성",

@@ -30,7 +30,7 @@ const scenarios: readonly Scenario[] = [
   {
     id: "scheduling",
     domain: "Workloads & Scheduling",
-    title: "Pending Pod의 첫 실패 전환 복구하기",
+    title: "Pending 상태의 Pod가 처음 멈춘 곳을 찾아 복구한다",
     timeboxMinutes: 8,
     task: "shop namespace의 checkout Deployment는 replica 3개를 원하지만 2개만 Ready다. 원인을 증거로 확인하고, CPU request를 250m·memory request를 256Mi로 고쳐 3개가 모두 Ready가 되게 해 보자.",
     acceptance: ["올바른 context를 확인했다.", "PodScheduled=False의 원인을 확인했다.", "Deployment request를 수정했다.", "rollout이 완료됐음을 검증했다."],
@@ -58,7 +58,7 @@ const scenarios: readonly Scenario[] = [
   {
     id: "runtime",
     domain: "Troubleshooting",
-    title: "NotReady node의 runtime 경계 복구하기",
+    title: "NotReady 노드에서 런타임을 복구한다",
     timeboxMinutes: 10,
     task: "worker-2가 NotReady이고 새 Pod의 sandbox 생성이 실패한다. API object에서 host service까지 원인을 좁히고 containerd를 복구한 뒤 node가 Ready가 되는지 확인해 보자.",
     acceptance: ["현재 context를 확인했다.", "Node condition과 kubelet message를 읽었다.", "worker-2에서 containerd 상태를 확인했다.", "containerd를 복구했다.", "API에서 Ready condition을 검증했다."],
@@ -402,7 +402,7 @@ export default function CkaInteractiveLab() {
                 autoComplete="off"
                 spellCheck={false}
                 className="min-h-11 min-w-0 flex-1 rounded-md border border-slate-700 bg-slate-950 px-3 font-mono text-sm text-slate-100 outline-none focus:border-cyan-400"
-                aria-label="CKA simulator 명령 입력"
+                aria-label="CKA 모의 실습 명령 입력"
                 placeholder="kubectl config current-context"
               />
               <button type="submit" className="min-h-11 shrink-0 rounded-md bg-cyan-500 px-4 text-sm font-bold text-slate-950">실행</button>

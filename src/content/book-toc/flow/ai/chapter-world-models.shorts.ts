@@ -23,8 +23,17 @@ const SLOTS = [
   { id: "video", label: "조작 영상", role: "방향키 한 번", x: C[0], y: R[3] },
 ] as const;
 
-/** index번째 칸(1~8)을 켠다. 0이면 도입으로 첫 칸만 base이다. 켜진 칸 이전은 base, 이후는 muted이다. */
+/** 마지막 영상 갈래는 방향키 입력에서 새로 시작한다. */
 function scene(index: number) {
+  if (index === 8) {
+    const nodes = SLOTS.map((slot): ShortNode => {
+      if (slot.id === "action") return { ...slot, role: "방향키 한 번", tone: "base" };
+      if (slot.id === "video") return { ...slot, role: "다음 프레임", tone: "accent" };
+      return { ...slot, tone: "muted" };
+    });
+    const edge = { from: "action", to: "video" };
+    return { nodes, edges: [edge], pulses: [{ ...edge, kind: "request" as const }], zoom: ZOOM, highlight: ["video"] };
+  }
   const nodes = SLOTS.map((slot, i): ShortNode => ({
     ...slot,
     tone: index === 0 ? (i === 0 ? "base" : "muted") : i + 1 === index ? "accent" : i + 1 < index ? "base" : "muted",

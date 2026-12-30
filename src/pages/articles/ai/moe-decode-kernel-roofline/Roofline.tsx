@@ -15,7 +15,7 @@ export default function Roofline() {
   return (
     <section id="roofline" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        먼저 연산량이 아니라 데이터 이동량을 계산한다
+        가중치를 읽는 데 필요한 데이터 이동량부터 계산한다
       </h2>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <div className="not-prose my-6">

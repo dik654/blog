@@ -336,7 +336,7 @@ export default function ModernFilecoinProofs() {
             Verifier는 proof 길이만 보지 않습니다. 원래 질문을 다음처럼 다시
             만듭니다.
           </p>
-          <ul className="grid gap-3 sm:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 wrap-anywhere sm:grid-cols-3">
             <li className="rounded-lg border border-border p-4">
               <strong>PoRep</strong>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -524,7 +524,7 @@ export default function ModernFilecoinProofs() {
             성공 사례만으로는 새 버전을 채택하지 않습니다. Claim별로 한 조건씩
             틀린 표본을 넣습니다.
           </p>
-          <ul className="grid gap-3 sm:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 wrap-anywhere sm:grid-cols-3">
             <li className="rounded-lg border border-border p-4">
               <strong>PoRep</strong>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">

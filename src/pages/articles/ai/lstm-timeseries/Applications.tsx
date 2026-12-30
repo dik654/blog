@@ -6,7 +6,7 @@ import MaseViz from "./viz/MaseViz";
 export default function Applications() {
   return (
     <section id="applications" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">모델 선택은 같은 forecast origin에서 끝난다</h2>
+      <h2 className="mb-6 text-2xl font-bold">같은 시점에서 예측한 결과를 비교해 모델을 고른다</h2>
       <ModelChoiceViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
@@ -48,35 +48,43 @@ export default function Applications() {
         <p className="text-xs font-bold text-primary">논문 읽기 · Scale-free forecast error</p>
         <p className="mt-2 text-sm font-semibold">Another Look at Measures of Forecast Accuracy</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Hyndman과 Koehler는 scale·zero·out-of-sample 비교에서 기존 percentage metric이 보이는 문제를 정리한 뒤 train naive
-          error로 absolute error를 나누는 MASE를 제안했다. 이 지표는 분모가 0이 아닌 같은 series·seasonality·training fold에서 비교한다는
-          전제 위에 서 있다. horizon별 위험·bias·interval calibration은 MASE 하나가 감당하는 범위 밖이다.
+          자료마다 단위가 다르거나 값이 0일 때, 또 학습에 쓰지 않은 구간에서 예측을 비교할 때 백분율 오차에 어떤 문제가 생길까? Hyndman과 Koehler는 이런 문제를 짚고 평균 절대 오차를 학습 구간의 단순 예측 오차로 나눈 MASE를 제안했다.
+        </p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          같은 시계열에서 계절 주기와 학습 구간을 맞춰야 한다. 분모가 0이면 MASE를 구할 수 없다. 예측 거리에 따른 위험과 한쪽으로 치우치는 정도, 예측 구간이 실제 값을 기대한 비율로 담는지는 따로 확인한다.
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://doi.org/10.1016/j.ijforecast.2006.03.001" target="_blank" rel="noreferrer">원 논문의 metric 비교와 MASE 정의 보기</a>
       </div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>LSTM이 맞는 조건은 sample 수 하나로 정해지지 않는다</h3>
+        <h3>표본 수 외에 어떤 조건에서 LSTM이 적합할까?</h3>
         <p>
-            LSTM은 관측이 한 점씩 들어올 때 state를 순차 갱신하거나 여러 series가 공유하는 비선형 동역학을 학습할 때 쓸모가 있다. 긴 sequence의 병렬 학습에는
-            불리하고 state를 오래 유지하면 entity 경계와 distribution shift를 관리해야 한다. “10만 건 이하면 LSTM” 같은 고정 기준을 세우는 대신
-            series 수와 frequency, horizon, feature availability, serving state를 함께 본다.
-          </p>
-        <p>DLinear 연구는 단순한 linear baseline이 여러 장기 예측 benchmark에서 당시 Transformer 계열을 앞설 수 있음을 보였고, PatchTST는 patching과 channel independence로 강한 결과를 제시했다. 어느 architecture가 영구히 우월하다는 뜻이 아니라 evaluation protocol과 inductive bias가 순위를 바꾼다는 증거다. Self-attention의 계산은 <Link to="/cs/ai/attention-theory">Attention 이론 글</Link>에서 이어서 볼 수 있다.</p>
+          관측값이 하나씩 들어올 때마다 상태를 갱신하려면 LSTM이 유용하다. 여러 시계열에 공통으로 나타나는 비선형 변화도 학습할 수 있다. 다만 긴 구간을 병렬로 학습하기 어렵고 상태를 오래 보존하면 대상이 바뀌는 시점과 자료 분포의 변화에 주의해야 한다.
+        </p>
+        <p>
+          “10만 건 이하면 LSTM”처럼 관측값 개수만으로 고를 수는 없다. 시계열이 몇 개인지, 얼마나 자주 값이 들어오는지, 몇 시점 뒤를 예측할지 살핀다. 실제 예측할 때 어떤 입력과 이전 상태를 쓸 수 있는지도 확인한다.
+        </p>
+        <p>
+          여러 장기 예측 시험에서 단순한 선형 모델인 DLinear가 당시의 트랜스포머 계열을 앞섰다. PatchTST는 연속 시점을 묶고 채널별로 독립적으로 처리해 좋은 결과를 얻었다.
+        </p>
+        <p>
+          평가 절차를 바꾸거나 모델에 어떤 가정을 담느냐에 따라 순위가 달라질 수 있다. 어느 구조가 늘 우월하다고 단정할 수 없다. 셀프 어텐션의 계산은 <Link to="/cs/ai/attention-theory">어텐션 이론</Link>에서 이어서 본다.
+        </p>
         <p>결론적으로 LSTM의 채택 근거는 이름이나 parameter 수가 아니라, naive·seasonal naive·<Link to="/cs/ai/arima">ARIMA</Link>·단순 learned baseline을 같은 origin과 latency·memory budget에서 일관되게 이기는지에 있다. 평균 점수가 좋아도 구조 변화 구간이나 중요한 horizon에서 실패한다면 운영 모델로는 부족하다.</p>
         <p>
-            Release gate에서는 동일 origin별 error를 paired bootstrap이나 series별 분포로 비교한다. MASE·MAE·interval coverage뿐
-            아니라 p95 latency·peak memory도 함께 남긴다. Candidate가 중요한 horizon·event slice에서 hard guardrail을 통과하면 제한된
-            canary로 배포한다. error·coverage·state-reset 위반이 기준을 넘으면 이전 model과 transform artifact로 rollback한다.
-          </p>
+          배포 전에는 같은 시점에서 시작한 두 예측의 오차를 한 쌍으로 비교한다. 쌍을 유지해 다시 뽑는 부트스트랩을 쓰거나 시계열별 오차 분포를 살핀다. MASE와 MAE, 예측 구간이 실제 값을 담은 비율을 기록하고 지연 시간의 95백분위수(p95)와 최대 메모리 사용량도 잰다.
+        </p>
+        <p>
+          중요한 예측 거리와 사건별 구간에서 필수 기준을 통과한 모델을 일부 요청에만 먼저 적용한다. 오차나 구간 포함률, 상태 초기화 위반이 허용 범위를 벗어나면 이전 모델과 그 모델에 맞는 변환 설정으로 함께 되돌린다.
+        </p>
       </div>
       <div id="paper-dlinear" className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4">
         <p className="text-xs font-bold text-primary">논문 읽기 · 단순 learned baseline</p>
         <p className="mt-2 text-sm font-semibold">Are Transformers Effective for Time Series Forecasting?</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Zeng 등이 만든 DLinear는 입력 trend와 remainder에 단순 linear projection을 적용한다. 이 model을 같은 장기 예측 benchmark에서
-          비교하면서 복잡한 architecture의 우위가 평가 protocol에 민감하다는 문제를 제기했다. 다만 이 결과가 성립하는 범위는 논문의 dataset·look-
-          back·horizon·normalization 조건까지다. 모든 시계열과 운영 조건으로 넓히면 linear model이 LSTM·Transformer보다 낫다는 결론까지는
-          나오지 않는다.
+          Zeng 등의 DLinear는 입력을 추세와 나머지로 나눈 뒤 각각에 단순한 선형 변환을 적용한다. 같은 장기 예측 시험에서 이 모델과 복잡한 모델을 겨뤄 보니 평가 절차가 결과에 큰 영향을 미쳤다.
+        </p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          논문에서 사용한 자료, 과거를 읽는 길이, 예측 거리와 정규화 조건까지가 근거의 범위다. 모든 시계열과 운영 환경에서 선형 모델이 LSTM이나 트랜스포머보다 낫다는 결론은 내릴 수 없다.
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://arxiv.org/abs/2205.13504" target="_blank" rel="noreferrer">원 논문의 DLinear 구조와 비교 조건 보기</a>
       </div>
@@ -84,9 +92,10 @@ export default function Applications() {
         <p className="text-xs font-bold text-primary">논문 읽기 · Patch-based Transformer</p>
         <p className="mt-2 text-sm font-semibold">A Time Series is Worth 64 Words</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Nie 등이 제안한 PatchTST는 연속 시점을 patch token으로 묶고 channel-independent encoder를 쓰는데, 이 구조가 긴 look-back의
-          token 수와 representation을 바꾼다. 보고된 장기 예측 성능은 논문의 multivariate benchmark·patch·normalization·training
-          recipe 범위의 결과다. 그렇다고 모든 cross-channel interaction이 불필요해지거나 실시간 latency가 저절로 낮아지지는 않는다.
+          Nie 등이 제안한 PatchTST는 연속한 여러 시점을 패치 토큰 하나로 묶고 인코더가 각 채널을 독립적으로 처리하게 한다. 긴 과거를 입력할 때 토큰 수와 각 토큰이 나타내는 내용이 함께 달라진다.
+        </p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          논문이 보고한 장기 예측 결과는 해당 다변량 자료와 패치 구성, 정규화 및 학습 조건에서 나왔다. 채널 간 상호작용이 언제나 불필요하다거나 실시간 지연도 줄어든다고 볼 수 없다.
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://arxiv.org/abs/2211.14730" target="_blank" rel="noreferrer">원 논문의 patching·channel independence·실험 보기</a>
       </div>

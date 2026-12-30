@@ -53,8 +53,8 @@ export default function ProbeStormViz() {
   return (
     <VizFrame
       eyebrow="Probe storm"
-      title="liveness가 공용 의존성을 보면 의존성 장애가 전 replica 재시작으로 커진다"
-      description="왼쪽은 DB, 가운데는 replica 세 개, 오른쪽은 Service가 보낼 수 있는 EndpointSlice 주소 수다."
+      title="livenessProbe가 공용 서비스까지 검사하면 그 서비스의 장애로 모든 복제본이 재시작할 수 있다"
+      description="왼쪽은 DB, 가운데는 복제본 세 개, 오른쪽은 Service가 요청을 보낼 수 있는 EndpointSlice 주소 수다."
       note="replica 3개·DB 30초 장애는 가정이고, 10초 주기·실패 3회·timeout 1초는 probe 기본값, 10·20초는 CrashLoopBackOff 시작 대기다."
     >
       <div

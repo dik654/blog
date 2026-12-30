@@ -1,5 +1,5 @@
 // 장면 1 overview, 장면 2 batch, 장면 3 objective, 장면 4 temperature, 장면 5 return-map
-/** 글 머리 큰 그림: ai/simclr-infonce. 10장 대조 학습 글의 곁가지다. 구체물은 요청 하나(원본 A의 view A₁)이고 수치는 본문의 설명용 가정이다. */
+/** 글 머리 큰 그림: ai/simclr-infonce. 10장 대조 학습 글의 곁가지다. 구체물은 변환 사진(원본 A의 view A₁)이고 수치는 본문의 설명용 가정이다. */
 import type { ShortExplainerSpec, ShortNode, ShortZoom } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
@@ -16,7 +16,7 @@ const SLOTS = [
 
 /** 첫 상자에서 시작해 상자를 하나씩 잇는다. on은 이번 장면에서 강조할 상자 번호(0부터)이고, 생략하면 마지막 상자다. */
 function flow(role: string, boxes: readonly Box[], on = boxes.length - 1) {
-  const nodes: ShortNode[] = [{ id: "start", label: "요청 하나", role, x: C[0], y: R[0], tone: on < 0 ? "accent" : "base" }];
+  const nodes: ShortNode[] = [{ id: "start", label: "변환 사진", role, x: C[0], y: R[0], tone: on < 0 ? "accent" : "base" }];
   boxes.forEach(([label, r], i) => nodes.push({ id: SLOTS[i].id, label, role: r, x: SLOTS[i].x, y: SLOTS[i].y, tone: i === on ? "accent" : "base" }));
   const edges = boxes.map((_, i) => ({ from: i === 0 ? "start" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const active = on >= 0 ? edges[on] : undefined;
@@ -34,7 +34,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · batch의 모양",
       diagram: flow("view A₁", [["view 6개", "원본 3개×2"]]),
       takeaway: "**view 6개**가 encoder에 들어간다",
-      narration: "요청 하나인 view A₁은 원본 A에서 나온다. 원본 A·B·C를 두 번씩 변환하면 view 6개가 encoder 입력이 된다.",
+      narration: "변환 사진 view A₁은 원본 A에서 나온다. 원본 A·B·C를 두 번씩 변환하면 view 6개가 encoder 입력이 된다.",
       mentions: ["view A₁", "view 6개"],
     },
     {

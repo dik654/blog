@@ -187,7 +187,7 @@ export default function ModernArticle() {
       </section>
 
       <section id="attention-kv" className="scroll-mt-20 space-y-7">
-        <h2 className="text-2xl font-bold">과거 token의 기록을 query가 직접 다시 읽는 attention</h2>
+        <h2 className="text-2xl font-bold">어텐션에서는 현재 질의로 과거 토큰의 기록을 직접 읽는다</h2>
         <GqaKvBytesViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">
@@ -335,7 +335,7 @@ M_{KV}(T)
       </section>
 
       <section id="deltanet-state" className="scroll-mt-20 space-y-7">
-        <h2 className="text-2xl font-bold">같은 크기의 matrix를 틀린 만큼만 고쳐 쓰는 DeltaNet</h2>
+        <h2 className="text-2xl font-bold">DeltaNet은 크기가 같은 행렬을 예측이 틀린 만큼만 고친다</h2>
         <ShortExplainer spec={Q36_DELTANET_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">
@@ -487,7 +487,7 @@ M_\Delta
 
         <div id="division-of-labor" className="scroll-mt-20 space-y-7">
           <div className="prose prose-neutral max-w-none dark:prose-invert">
-            <h3>DeltaNet의 state가 압축하는 것은 token이 아니라 key-value 연관</h3>
+            <h3>DeltaNet은 키와 값의 관계를 상태에 압축한다</h3>
             <p className="leading-8">
               48개 state head는 각각 128×128 association matrix 하나만 붙들고
               있다. 새 token이 오면 그 위에 prediction error만 덧써 표현을

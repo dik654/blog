@@ -154,14 +154,14 @@ export default function SpeechesWereReconstructedArticle() {
 
       <section id="events" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          3. 사건은 자기 인상조차 믿지 않고 시험했다
+          3. 투키디데스는 직접 본 일도 다시 확인했다
         </h2>
         <div className="mb-8">
           <ShortExplainer spec={EVENT_SPEC} />
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">
-            같은 문단의 뒷부분에서는 방법이 반대로 간다. 저자는 사건의 서술을 손에 닿는 첫 출처에서 가져오는 것을 스스로에게 허락하지 않았고, <strong>자기 자신의 인상조차 믿지 않았다</strong>고 써 둔다. 대신 자기가 본 것과 남이 자기를 위해 본 것에 기대되, 보고의 정확함을 할 수 있는 한 엄하고 자세하게 시험했다고 한다.
+            같은 문단 뒷부분에서 투키디데스는 사건을 어떻게 기록했는지 밝힌다. 처음 들은 이야기를 그대로 옮기지 않았고, <strong>자기 자신의 인상조차 믿지 않았다</strong>고 쓴다. 직접 본 일과 남이 목격해 전한 일이 얼마나 정확한지 가능한 한 꼼꼼하게 따졌다고 한다.
           </p>
         </div>
 
@@ -251,18 +251,18 @@ export default function SpeechesWereReconstructedArticle() {
 
       <section id="handoff" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          다음은 믿지 않으면서 적는 경우
+          책에 적은 이야기를 저자는 모두 믿었을까?
         </h2>
         <div className="mb-8">
           <ShortExplainer spec={HANDOFF_SPEC} />
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">
-            이 글의 저자는 두 칸을 나누고 각각의 만듦새를 밝혔다. 그런데 같은 시대의 다른 역사가는 한 걸음 더 나아가, 들은 것을 적을 의무는 있지만 믿을 의무는 없다고 쓴다. 그러고는 이 말이 자기 책의 모든 이야기에 해당한다고 덧붙인다.
+            투키디데스는 연설을 어떻게 다시 쓰고 사건을 어떻게 확인했는지 밝혔다. 같은 시대의 역사가 헤로도토스는 들은 것을 전할 의무는 있지만 모두 믿을 의무는 없다고 쓴다. 이 원칙은 자기 책에 실린 모든 이야기에 해당한다고 덧붙인다.
           </p>
 
           <p className="leading-7">
-            적은 사람이 스스로 믿지 않는 이야기가 책에 실려 있다면 그것은 무엇을 뜻할까? 읽는 쪽은 그런 문장을 어떻게 다뤄야 할까? 다음 글이 그 물음을 맡는다.
+            헤로도토스는 아르고스가 그리스 연합에 참여하지 않은 까닭을 세 가지나 적었다. 그가 직접 내린 판단과 다른 사람에게서 들은 이야기를 어떻게 구별할 수 있을까?
           </p>
 
           <h3 className="mt-10 mb-4 text-lg font-bold">

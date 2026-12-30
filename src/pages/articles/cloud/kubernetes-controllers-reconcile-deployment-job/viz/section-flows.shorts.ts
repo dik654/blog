@@ -33,7 +33,7 @@ export const CTRL_OVERVIEW: ShortExplainerSpec = {
     },
     {
       label: "롤아웃",
-      title: "image를 바꾸면 Pod가 잠깐 넷이 된다",
+      title: "이미지를 바꾸면 Pod가 잠시 네 개가 된다",
       subtitle: "ReplicaSet은 두 개",
       diagram: { nodes: [O_DEL, O_NEW, O_THREE, O_IMG, O_FOUR], edges: [{ from: "del", to: "new" }, { from: "img", to: "four" }], pulses: [{ from: "img", to: "four", kind: "request" }], highlight: ["img", "four"] },
       takeaway: "**image v2** 롤아웃 중에는 **Pod 4개**가 보인다",
@@ -64,7 +64,7 @@ const S_CLAIM = N("claim", "claimPods", "먼저 거침", C[0], R[3]);
 export const CTRL_SRC_RS: ShortExplainerSpec = {
   id: "ctl-src-rs",
   tag: "8절 ReplicaSet 원문",
-  question: "원문은 무슨 순서일까?",
+  question: "컨트롤러는 어떤 순서로 실행될까?",
   scenes: [
     {
       label: "계산",
@@ -108,7 +108,7 @@ const D_COND = N("cond", "조건 기록", "600초 뒤", C[1], R[2], "warn");
 export const CTRL_SRC_DEPLOY: ShortExplainerSpec = {
   id: "ctl-src-deploy",
   tag: "9절 Deployment 원문",
-  question: "원문은 무엇을 하나?",
+  question: "이 코드는 어떤 일을 할까?",
   scenes: [
     {
       label: "세대",

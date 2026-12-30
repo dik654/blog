@@ -12,6 +12,19 @@ const focus = snakeFlow({ path: ["4권 만들기", "도메인 맞춤"], origin: 
   ["자료 거르기", "15장"],
 ]);
 
+// 모델을 고르는 사례와 토큰을 세는 사례는 입력이 서로 다르다.
+function example(active: 2 | 3, label: string, input: string, result: string) {
+  const diagram = focus(active, { 0: input, [active]: result });
+  const edge = { from: "s0", to: "s" + active };
+  return {
+    ...diagram,
+    nodes: diagram.nodes.map((node, i) => i === 0 ? { ...node, label } : node),
+    edges: [edge],
+    pulses: [{ ...edge, kind: "request" as const }],
+    highlight: [edge.from, edge.to],
+  };
+}
+
 export const ADAPT_DECIDE_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-decide",
   tag: "14장 정하기",
@@ -29,7 +42,7 @@ export const ADAPT_DECIDE_FLOW_SHORT: ShortExplainerSpec = {
     {
       label: "14.1",
       title: "틀린 46건을 이유별로 나눠 수단을 고른다",
-      subtitle: "프로젝트 지도 글에서 확대",
+      subtitle: "14.1 · 오답 46건의 원인",
       diagram: focus(1, { 0: "46건 틀림", 1: "46건 나누기" }),
       takeaway: "**프로젝트 지도**는 결핍마다 다른 수단을 고른다",
       narration: "프로젝트 지도는 도서관 규정 도우미가 100문항 가운데 46건을 틀렸다고 가정한다. 지식과 형식과 능력으로 나누면 고칠 수단이 갈린다.",
@@ -38,19 +51,19 @@ export const ADAPT_DECIDE_FLOW_SHORT: ShortExplainerSpec = {
     {
       label: "14.2",
       title: "라이선스부터 읽고 후보를 여섯에서 둘로 줄인다",
-      subtitle: "모델 고르기 글에서 확대",
-      diagram: focus(2, { 0: "후보를 거름", 2: "여섯에서 둘" }),
-      takeaway: "**모델 고르기**는 값싼 확인부터 한다",
+      subtitle: "14.2 · 후보 6개에서 2개로",
+      diagram: example(2, "공개 모델", "후보 6개", "남은 후보 2개"),
+      takeaway: "**모델 고르기**에서는 라이선스부터 확인한다",
       narration: "모델 고르기에서는 라이선스, 메모리, 한국어 토큰, 템플릿 순서로 거른다. 가상 후보 여섯 가운데 남은 둘만 내 평가셋으로 견준다.",
       mentions: ["모델 고르기"],
     },
     {
       label: "14.3",
       title: "600자 문서가 512토큰 칸에 드는지 세어 본다",
-      subtitle: "토큰 세기 글에서 확대",
-      diagram: focus(3, { 0: "토큰으로 셈", 3: "칸에 드는지" }),
+      subtitle: "14.3 · 600자 문서와 512토큰 한도",
+      diagram: example(3, "600자 문서", "후보별 어휘", "512토큰 한도"),
       takeaway: "**토큰 세기**로 어휘가 내 글에 맞는지 본다",
-      narration: "토큰 세기는 내 분야의 용어와 문서를 후보 토크나이저에 넣어 보는 일이다. 글자당 토큰이 많으면 같은 문서가 512토큰에서 잘린다.",
+      narration: "토큰 세기는 내 분야의 용어와 문서를 후보 토크나이저마다 넣어 보는 일이다. 한국어 세 문장에서 잰 글자당 토큰 수로 600자 문서가 512토큰 안에 들어갈지 가늠해 본다.",
       mentions: ["토큰 세기"],
     },
     {

@@ -9,7 +9,7 @@ export default function Distributional() {
   return (
     <section id="distributional" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Context를 정의하고 세는 순간 정해지는 representation의 inductive bias
+        어떤 문맥을 셀지 정하면 벡터에 담길 정보도 달라진다
       </h2>
 
       <ShortExplainer spec={DISTRIBUTIONAL_CONTEXT_SHORT} />
@@ -82,7 +82,7 @@ export default function Distributional() {
       <WeightingViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Raw count가 association보다 frequency를 크게 반영하는 문제</h3>
+        <h3>두 단어가 함께 나온 횟수만 세면 흔한 단어가 유리하다</h3>
         <p className="leading-8">
           “the”처럼 어디에나 나오는 context는 많은 row에서 count가 크다. PMI는 실제 joint probability를 w와 c가 독립일 때의 기대값과 견주어, 단순
           빈도 대신 pair가 얼마나 뜻밖인지를 잰다. PPMI는 믿기 어려운 negative association을 0으로 자르는데, rare pair의 noisy high PMI와
@@ -101,6 +101,12 @@ export default function Distributional() {
         }
         formula={String.raw`\begin{aligned}\operatorname{PMI}(w,c)&=\log\frac{P(w,c)}{P(w)P(c)}\\\operatorname{PPMI}(w,c)&=\max(0,\operatorname{PMI}(w,c))\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}\operatorname{PMI}(w,c)&=\underbrace{\log\frac{P(w,c)}{P(w)P(c)}}_{\text{독립 기대 대비 log 비율}}\\\operatorname{PPMI}(w,c)&=\underbrace{\max(0,\operatorname{PMI}(w,c))}_{\text{음수 association 절단}}\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \operatorname{PMI}(w,c)\\[2pt]
+          =\underbrace{\log\frac{P(w,c)}{P(w)P(c)}}_{\text{독립 기대 대비 log 비율}}\\[11pt]
+          \operatorname{PPMI}(w,c)\\[2pt]
+          =\underbrace{\max(0,\operatorname{PMI}(w,c))}_{\text{음수 association 절단}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`\log\frac{P(w,c)}{P(w)P(c)}`, annotation: ["실제 joint를 독립 기대 P(w)P(c)로 나눔","(4/19)÷((7/19)²)=76/49","log(76/49)≈0.439"] },
           { expression: String.raw`\max(0,\operatorname{PMI}(w,c))`, annotation: ["기대보다 드문 pair의 음수 PMI는 0으로","신뢰하기 어려운 negative association 제거","0.439는 양수라 PPMI도 0.439"] },

@@ -5,7 +5,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/math-gradients-jacobians(1권 2부 5장 5.3절). 장 층(chapter:derivatives)의 "기울기·야코비안" 칸(C0·R1)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(11개, 순서 그대로): 1 overview, 2 black-box, 3 case, 4 picture, 5 need, 6 names, 7 partials, 8 gradient-direction, 9 jacobian, 10 source, 11 boundaries.
- * 무대 틀: 주인공 "숫자 묶음"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 값은 (2, −1)이다(5.1절의 2, 5.2절의 3과 다르다).
+ * 무대 틀: 주인공 "입력값"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 값은 (2, −1)이다(5.1절의 2, 5.2절의 3과 다르다).
  * 9절 이후 결과가 둘인 둘째 사례 F(x,y)=(x+y, xy)는 입력이 (2, 3)이므로 9절과 10절 장면에서 묶음의 값이 (2, 3)으로 바뀐다.
  * 숫자는 모두 글에 있는 값이다: f=x²+3y, 결과 1, 1.0401과 1.03, 비율 4와 3, 이동 (0.06, 0.08)의 예측 0.48(실제 0.4836), 순서를 바꾸면 0.50,
  * 단위 방향 (3/5, 4/5)의 변화율 4.8, 기울기 길이 5와 −5, J=[[1,1],[3,2]], v=(0.01, −0.02)에서 Jv=(−0.01, −0.01)과 실제 (4.99, 5.9898),
@@ -16,7 +16,7 @@ const ZOOM = { path: ["1권 이론", "변화율과 기울기", "기울기·야�
 type Slot = "bundle" | "p" | "q" | "r";
 const POS: Record<Slot, readonly [number, number]> = { bundle: [C[0], R[0]], p: [C[1], R[0]], q: [C[1], R[1]], r: [C[0], R[1]] };
 const N = (slot: Slot, label: string, role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: slot, label, role, x: POS[slot][0], y: POS[slot][1], tone });
-const B = (role: string, tone: ShortNode["tone"] = "base") => N("bundle", "숫자 묶음", role, tone);
+const B = (role: string, tone: ShortNode["tone"] = "base") => N("bundle", "입력값", role, tone);
 const E = (spec: string): ShortEdge => {
   const [from, to] = spec.split(">");
   return { from, to };
@@ -57,8 +57,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       [B("(2, −1)", "base"), N("p", "계산 f", "x²+3y", "accent"), N("q", "결과", "1", "accent")],
       ["bundle>p", "p>q"],
       ["p", "q"],
-      "**숫자 묶음** (2, −1)이 **계산 f**를 지나 **결과** 1이 된다",
-      "계산 f는 첫째 수를 제곱하고 둘째 수의 세 배를 더한다(가정). 숫자 묶음 (2, −1)을 넣으면 4−3=1이 결과다. 입력이 둘이라 결과가 달라질 때 어느 입력 때문인지 나눠 읽어야 한다.",
+      "**입력값** (2, −1)이 **계산 f**를 지나 **결과** 1이 된다",
+      "계산 f는 첫째 수를 제곱하고 둘째 수의 세 배를 더한다(가정). 입력값 (2, −1)을 넣으면 4−3=1이 결과다. 입력이 둘이라 결과가 달라질 때 어느 입력 때문인지 나눠 읽어야 한다.",
     ),
     scene(
       "하나씩",

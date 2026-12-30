@@ -13,7 +13,7 @@ export default function SourceTrace({ code }: Props) {
   return (
     <>
       <section id="cells-source" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. 원문의 cell은 pos 배열과 bitset 배열 두 개</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. 원문은 각 칸의 정보를 pos와 bitset 두 배열에 담는다</h2>
         <ShortExplainer spec={LC_CELLS} />
         <div className={prose}>
           <p>
@@ -45,7 +45,7 @@ export default function SourceTrace({ code }: Props) {
       </section>
 
       <section id="mask-source" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">9. find_slot·get_n_kv·mask, 7절의 단계를 맡는 세 함수</h2>
+        <h2 className="mb-6 text-2xl font-bold">9. 7절의 단계를 맡은 세 함수 find_slot·get_n_kv·mask</h2>
         <ShortExplainer spec={LC_MASK} />
         <div className={prose}>
           <p>

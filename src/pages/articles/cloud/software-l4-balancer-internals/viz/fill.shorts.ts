@@ -17,7 +17,7 @@ export const MAGLEV_FILL_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "선호",
-      title: "서버마다 칸을 좋아하는 순서가 있다",
+      title: "서버마다 먼저 선택할 칸의 순서가 있다",
       subtitle: "(시작 + 폭 × j) mod 7",
       diagram: {
         nodes: [
@@ -35,7 +35,7 @@ export const MAGLEV_FILL_SHORT: ShortExplainerSpec = {
     },
     {
       label: "첫 순환",
-      title: "차례대로 비어 있는 첫 선호 칸을 차지한다",
+      title: "서버마다 선호 순서에서 처음 만나는 빈칸을 채운다",
       subtitle: "C가 좋아하는 3번은 A가 먼저 가져갔다",
       diagram: {
         nodes: [

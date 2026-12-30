@@ -60,7 +60,7 @@ export default function LinuxDiskFullArticle() {
         </section>
 
         <section id="small-case" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. 100GiB ext4의 출발점: 블록 2,621만 칸과 inode 655만 개</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. 100GiB ext4에 블록 2,621만 개와 inode 655만 개를 두는 예</h2>
           <ShortExplainer spec={DISK_FORMAT_SHORT} />
           <div className={prose}>
             <p>(가정) 100GiB 디스크를 블록 4KiB, 예약 5%, inode 비율 16,384 byte로 ext4 포맷했다고 하자. mke2fs 문서는 예약 기본값을 5%로 적고, mke2fs.conf 예시의 기본 단락은 blocksize 4096과 inode_ratio 16384를 쓴다. 메타데이터가 차지하는 몫은 계산을 단순하게 하려고 0으로 둔다.</p>
@@ -71,7 +71,7 @@ export default function LinuxDiskFullArticle() {
             <p>이 숫자에서 곧바로 따라 나오는 사실이 하나 있다. 공간을 inode 수로 나누면 16KiB이므로, 파일의 평균 크기가 16KiB보다 작으면 블록보다 inode가 먼저 바닥난다. 작은 세션 파일이나 캐시 파일을 수백만 개 만드는 서버가 9절의 사례다.</p>
           </div>
           <CalculationWalkthrough
-            title="100GiB ext4의 두 장부"
+            title="100GiB ext4의 블록과 inode 수"
             question="포맷 직후 블록·예약·inode는 각각 몇 개이고, 어떤 평균 파일 크기에서 inode가 먼저 바닥날까?"
             scope="블록 4KiB, 예약 5%, inode 비율 16,384 byte를 가정한다. 슈퍼블록·그룹 기술자·journal 같은 메타데이터 몫은 0으로 둔다."
             steps={[
@@ -149,7 +149,7 @@ export default function LinuxDiskFullArticle() {
         </section>
 
         <section id="unlink-trace" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. rm은 이름만 지우고, 블록은 마지막 iput이 돌려준다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. rm은 파일 이름을 지우고 마지막 iput이 블록을 반환한다</h2>
           <UnlinkTraceViz />
           <div className={prose}>
             <p>Linux 6.12의 순서로 사례 A를 따라가 보자. rm은 unlinkat 시스템 콜을 부르고, fs/namei.c의 do_unlinkat이 경로를 찾은 뒤 inode에 참조 하나를 잠깐 더 잡는다(4529행). 이어서 vfs_unlink가 파일시스템의 unlink를 부른다(4469행).</p>
@@ -221,7 +221,7 @@ export default function LinuxDiskFullArticle() {
         </section>
 
         <section id="inode-exhaustion" data-teach-level="5" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. inode가 바닥나면 블록이 43%여도 새 파일을 못 만든다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. 블록 사용률이 43%여도 inode가 없으면 새 파일을 만들 수 없다</h2>
           <ShortExplainer spec={DISK_INODE_SHORT} />
           <div className={prose}>
             <p>사례 B는 같은 100GiB 포맷을 쓰는 다른 서버다. 웹 애플리케이션이 세션마다 4KiB 이하의 파일을 하나씩 남겨 650만 개가 쌓였다. df -h는 Used 40G, Use% 43%로 넉넉해 보이는데 새 세션 파일을 만들 때마다 ENOSPC가 난다. 이때 df -i를 보면 IUse%가 100%다.</p>
@@ -247,7 +247,7 @@ export default function LinuxDiskFullArticle() {
         </section>
 
         <section id="diagnose" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 계정 하나씩 배제하기: df -h, df -i, du, lsof 순서</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. df -h, df -i, du, lsof 순으로 공간을 차지한 곳을 찾는다</h2>
           <DiagnosisStepViz />
           <div className={prose}>
             <p>네 계정을 알고 나면 진단은 순서 문제가 된다. 가장 싸고 넓게 보는 명령부터 돌려 계정을 하나씩 지워 간다. 블록 장부를 보는 것은 df -h, inode 장부를 보는 것은 df -i의 몫이다. Used와 Avail의 합을 Size와 비교하면 예약 몫이 보이고, du와 df의 차이에서는 이름 없는 블록이 드러난다.</p>
@@ -331,7 +331,7 @@ export default function LinuxDiskFullArticle() {
         </section>
 
         <section id="boundary" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">12. 이 진단의 범위는 ext4 mount 하나의 회계까지</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. 이 진단은 한 곳에 마운트한 ext4의 공간 사용량을 다룬다</h2>
           <ShortExplainer spec={DISK_BOUNDARY_SHORT} />
           <div className={prose}>
             <p>이 글의 코드는 ext4다. 링크 수와 참조 수로 블록을 돌려주는 6절의 규칙은 VFS 공통이라 다른 파일시스템에도 적용되지만, 예약 블록과 고정 inode 비율은 ext4 포맷 옵션이다. 다른 파일시스템은 inode를 만드는 방식이 달라 df -i의 의미도 다르니 그 파일시스템의 문서로 다시 확인한다.</p>

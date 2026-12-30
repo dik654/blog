@@ -9,7 +9,7 @@ export default function Cabling() {
   return (
     <>
       <section id="optics" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. 광 모듈과 케이블: 선마다 양끝에서 드는 값</h2>
+        <h2 className="mb-6 text-2xl font-bold">10. 광 모듈과 케이블은 양 끝의 비용을 합한다</h2>
         <ShortExplainer spec={OPTICS_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -68,7 +68,7 @@ export default function Cabling() {
       </section>
 
       <section id="price-kinds" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. 가격의 네 종류, 정가는 출발점</h2>
+        <h2 className="mb-6 text-2xl font-bold">11. 정가부터 실제 견적까지 네 가지 가격을 구분한다</h2>
         <ShortExplainer spec={PRICE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

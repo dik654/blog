@@ -14,7 +14,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · token에서 벡터 하나로",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "문장 A와 B", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "문장 쌍", "role": "문장 A와 B", "x": 2, "y": 2, "tone": "base"},
           {"id": "st", "label": "token 상태", "role": "A 3개, B 5개", "x": 158, "y": 2, "tone": "base"},
           {"id": "vec", "label": "문장 벡터", "role": "길이 고정", "x": 158, "y": 76, "tone": "accent"},
         ],
@@ -24,8 +24,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**문장 벡터**는 길이가 다른 문장을 견줄 수 있게 한다",
-      narration: "요청 하나가 문장 A와 B라고 하자. encoder는 token 상태를 A에 3개, B에 5개 내놓는데, 이대로는 견주기 어려워 길이가 고정된 문장 벡터 하나씩으로 줄인다.",
-      mentions: ["요청 하나", "문장 A와 B", "token 상태", "문장 벡터"],
+      narration: "문장 A와 B로 이루어진 문장 쌍을 비교한다. encoder는 token 상태를 A에 3개, B에 5개 내놓는데, 이대로는 견주기 어려워 길이가 고정된 문장 벡터 하나씩으로 줄인다.",
+      mentions: ["문장 쌍", "문장 A와 B", "token 상태", "문장 벡터"],
     },
     {
       label: "pooling",
@@ -33,7 +33,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · mask pooling",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "문장 A와 B", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "문장 쌍", "role": "문장 A와 B", "x": 2, "y": 2, "tone": "base"},
           {"id": "st", "label": "token 상태", "role": "(1,1) (3,1) (9,9)", "x": 158, "y": 2, "tone": "base"},
           {"id": "pad", "label": "PAD 칸", "role": "mask 0", "x": 2, "y": 76, "tone": "base"},
           {"id": "mean", "label": "평균 (2,1)", "role": "유효 token 2개", "x": 158, "y": 150, "tone": "accent"},
@@ -53,7 +53,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · positive와 negative",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "문장 A와 B", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "문장 쌍", "role": "문장 A와 B", "x": 2, "y": 2, "tone": "base"},
           {"id": "vec", "label": "문장 벡터", "role": "길이 고정", "x": 158, "y": 76, "tone": "base"},
           {"id": "pair", "label": "가까울 쌍", "role": "질문과 답", "x": 2, "y": 150, "tone": "accent"},
           {"id": "neg", "label": "멀어질 쌍", "role": "다른 글", "x": 158, "y": 150, "tone": "warn"},
@@ -73,7 +73,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · cosine",
       diagram: {
         nodes: [
-          {"id": "req", "label": "요청 하나", "role": "q=(1,0)", "x": 2, "y": 2, "tone": "base"},
+          {"id": "req", "label": "문장 쌍", "role": "q=(1,0)", "x": 2, "y": 2, "tone": "base"},
           {"id": "vec", "label": "문장 벡터", "role": "d=(0.6,0.8)", "x": 158, "y": 76, "tone": "base"},
           {"id": "cos", "label": "cosine 0.6", "role": "q와 d의 방향", "x": 158, "y": 224, "tone": "accent"},
         ],

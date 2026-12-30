@@ -20,7 +20,8 @@ function focus(active: number, roles: Partial<Record<number, string>> = {}) {
     role: roles[i] ?? slot.role,
     tone: i === active ? "accent" : i < active ? "base" : "muted",
   }));
-  const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 양자화한 0.5와 자동 미분 예시의 시작값 3은 다른 수다.
+  const edges = active > 0 && active <= 2 ? [{ from: SLOTS[0].id, to: SLOTS[active].id }] : [];
   const last = edges[edges.length - 1];
   return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[active].id] };
 }
@@ -32,29 +33,29 @@ export const BUILD_SHRINK_SCRATCH_FLOW_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "숫자",
-      title: "모델 속 가중치 하나를 두 방향에서 본다",
+      title: "가중치를 작게 저장하는 일과 학습으로 고치는 일을 나눠 본다",
       subtitle: "부의 흐름: 두 장",
       diagram: focus(0),
       takeaway: "**가중치 하나**를 줄여 보고, 직접 고쳐 본다",
-      narration: "마지막 부의 대상은 가중치 하나다. 먼저 그 숫자를 적은 비용으로 담는 길을 보고, 이어서 그 숫자가 학습으로 바뀌는 과정을 손으로 짠다.",
+      narration: "마지막 부에서는 가중치 하나를 두 방향에서 살펴본다. 저장에 필요한 비트를 줄이는 예와 가중치를 바꿀 기울기를 직접 구하는 예를 따로 본다.",
       mentions: ["가중치 하나"],
     },
     {
       label: "28장",
       title: "숫자 폭을 줄이고 덜 쓰는 것을 덜어 낸다",
       subtitle: "다음 층에서 확대: 글 8편",
-      diagram: focus(1, { 0: "더 작게 담음" }),
+      diagram: focus(1, { 0: "가중치 0.7", 1: "0.5로 복원" }),
       takeaway: "**모델 경량화**는 품질을 다시 재야 끝난다",
-      narration: "모델 경량화는 양자화로 비트를 줄이고, 가지치기로 연결을 지우고, 증류로 작은 모델을 가르친다. 마지막에는 셋을 같은 조건에서 비교한다.",
+      narration: "모델 경량화에서 양자화의 첫 예는 가중치 0.7이다. 눈금이 0.5이면 0.5로 복원돼 오차가 0.2다. 가지치기로 연결을 줄이고 증류로 작은 모델을 가르치는 방법도 있다. 단일 방법과 결합 후보를 같은 조건에서 비교한다.",
       mentions: ["모델 경량화"],
     },
     {
       label: "29장",
       title: "미분과 학습 루프를 Rust로 직접 만든다",
       subtitle: "다음 층에서 확대: 글 3편",
-      diagram: focus(2, { 0: "직접 갱신" }),
+      diagram: focus(2, { 0: "시작값 3", 2: "기울기 6 + 6" }),
       takeaway: "**학습 엔진**을 짜면 갱신의 속이 보인다",
-      narration: "학습 엔진 장에서는 자동 미분에서 시작해 층과 optimizer를 쌓는다. RNN처럼 이전 상태를 기억하는 층까지 구현한다.",
+      narration: "학습 엔진의 자동 미분 예시에서 x는 3이다. x² + x²의 두 경로에서 기울기 6을 각각 얻고, 둘을 더해 12를 구한다. Rust로 층과 갱신 규칙을 만들고, 이전 상태를 기억하는 RNN까지 구현한다.",
       mentions: ["학습 엔진"],
     },
   ],

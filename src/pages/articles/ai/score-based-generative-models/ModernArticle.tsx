@@ -19,7 +19,7 @@ export default function ScoreBasedGenerativeModelsArticle() {
       <section id="overview" className="scroll-mt-20">
         <span id="score-field" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">
-          Score는 density 값이 아니라 더 높은 density로 가는 화살표다
+          스코어는 확률 밀도가 더 높아지는 방향을 가리킨다
         </h2>
         <ScoreDiffusionViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -69,7 +69,7 @@ export default function ScoreBasedGenerativeModelsArticle() {
 
       <section id="gaussian-score" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Gaussian score의 minus는 중심 반대편이 아니라 중심 쪽을 가리킨다
+          가우스 분포의 스코어에서 음수 부호는 중심을 향하게 한다
         </h2>
         <GaussianScoreSlopeViz />
         <ExplainedFormula
@@ -132,7 +132,7 @@ export default function ScoreBasedGenerativeModelsArticle() {
 
       <section id="noise-score" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Network는 계산 불가능한 marginal score 대신 계산 가능한 conditional score를 맞추도록 배운다
+          주변 분포의 스코어를 직접 구하기 어려워 조건부 분포의 스코어로 학습한다
         </h2>
         <ShortExplainer spec={SCORE_TARGET} />
         <ExplainedFormula
@@ -194,7 +194,7 @@ q_\sigma(x\mid x_0)&=\underbrace{N(x_0,\sigma^2 I)}_{\text{x0 주변에 Gaussian
         />
 
         <h3 className="mb-5 text-xl font-bold">
-          Diffusion에서는 예측한 noise를 뒤집고 noise scale로 나눈다
+          확산 모델에서는 예측한 잡음의 부호를 바꾸고 잡음의 크기로 나눈다
         </h3>
         <NoiseToScoreViz />
         <ExplainedFormula

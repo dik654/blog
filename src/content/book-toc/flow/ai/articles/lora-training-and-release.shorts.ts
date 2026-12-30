@@ -5,12 +5,12 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/lora-training-and-release (4권 12장 12.2).
  * 질문 하나: 무엇을 묶어야 같은 것이 배포될까?
- * 구체물: 요청 하나(system·user·assistant 메시지 한 건). 장 그림과 같은 분홍 원·C0·R0이다.
+ * 구체물: 학습 대화(system·user·assistant 메시지 한 건). 장 그림과 같은 분홍 원·C0·R0이다.
  * 장 그림의 칸 "학습과 배포"(C1·R1)를 확대한 것이라 zoom.origin이 그 칸 가운데(222, 99)다.
  */
 const ZOOM = { path: ["4권 만들기", "LoRA 맞춤", "학습과 배포"], origin: { x: 222, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");
+const REQ = (role: string): ShortNode => N("req", "학습 대화", role, C[0], R[0], "accent");
 const D = (d: ShortDiagram): ShortDiagram => ({ ...d, zoom: ZOOM });
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
@@ -28,8 +28,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["ad", "run"],
       }),
       takeaway: "**adapter** 말고 **한 실행 기록**이 필요하다",
-      narration: "요청 하나를 배운 adapter를 저장해도 같은 학습과 배포가 되살아나지는 않는다. 직렬화, 중단 상태, base 판까지 한 실행 기록에 묶는다.",
-      mentions: ["요청 하나", "adapter", "한 실행 기록"],
+      narration: "학습 대화로 훈련한 adapter만 저장하면 학습과 배포 과정을 그대로 재현하기 어렵다. 직렬화, 중단 상태, base 판까지 한 실행 기록에 묶는다.",
+      mentions: ["학습 대화", "adapter", "한 실행 기록"],
     },
     {
       label: "직렬화",
@@ -42,7 +42,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["tok", "mask"],
       }),
       takeaway: "**token 열**에 **loss mask**로 정답을 고른다",
-      narration: "요청 하나의 메시지는 template을 거쳐 token 열이 된다. loss mask는 assistant 답 위치만 1로 두어 그 부분만 채점한다. 틀린 직렬화는 그대로 학습된다.",
+      narration: "학습 대화의 메시지는 template을 거쳐 token 열이 된다. loss mask는 assistant 답 위치만 1로 두어 그 부분만 채점한다. 틀린 직렬화는 그대로 학습된다.",
       mentions: ["token 열", "loss mask"],
     },
     {

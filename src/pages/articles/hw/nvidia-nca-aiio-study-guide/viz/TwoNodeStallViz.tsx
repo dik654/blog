@@ -33,7 +33,7 @@ export default function TwoNodeStallViz() {
   return (
     <SceneShell
       eyebrow="16-GPU 사건"
-      title="GPU는 모두 보이는데 두 node 작업만 시작하지 못한다"
+      title="GPU가 모두 보이는데 두 노드를 쓰는 작업만 시작하지 못한다"
       description="node는 GPU 여러 개가 들어 있는 서버 한 대다. 8-GPU node 두 대(가정)에서 칸 하나가 GPU 하나이고, 가운데 선이 node 사이 연결이다. 빨간 점선은 멈춘 작업이며, 연결 자체가 고장 났다는 표시는 아니다."
       ariaLabel="두 대의 8-GPU node에서 16개 GPU가 보이지만 두 node 작업이 연결 단계에서 멈추는 장면과 확인할 네 구간"
       scenes={SCENES}

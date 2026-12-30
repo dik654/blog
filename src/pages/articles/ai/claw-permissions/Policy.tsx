@@ -153,7 +153,7 @@ export default function Policy() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p>따라서 <code>src:*</code>가 match됐다고 symlink 해석이나 canonical path, shell pipeline·redirect·substitution, URL redirect 뒤 최종 host까지 안전한 것은 아니다. 이 matcher의 결과를 domain authorization으로 확대해서는 안 되며, 실제 path와 command는 dispatch·executor 경계에서 다시 분류해야 한다.</p>
+        <p>예를 들어 <code>src:*</code>와 일치해도 심볼릭 링크를 따라간 실제 경로와 셸의 파이프라인, 리디렉션, 명령 치환은 별도 검사 대상이다. URL을 따라가 도착한 최종 호스트도 마찬가지다. 이 규칙만으로 도메인 전체를 허용할 수 없다. 도구를 호출하고 실행하는 단계에서 실제 경로와 명령을 다시 분류한다.</p>
       </div>
 
       <div
@@ -173,8 +173,8 @@ export default function Policy() {
             <p><strong>문제:</strong> 실제 tool call을 active mode, requirement, deny·ask·allow rule, context override와 interactive prompt로 판정해야 한다.</p>
             <p><strong>핵심 아이디어·기여:</strong> Pinned source는 다섯 mode, subject matcher, denied tool→deny→override→ask/allow→mode/prompt의 평가 순서와 no-prompter deny를 구현한다.</p>
             <p><strong>전제·조건:</strong> Commit b71afdd…의 config와 실제 caller·tools dispatch를 함께 읽고, 이 순서를 다른 제품이나 moving main에 일반화하지 않는다.</p>
-            <p><strong>근거 범위:</strong> 해당 snapshot의 mode ordering, rule matching, override precedence와 prompt-or-deny behavior다.</p>
-            <p><strong>비주장:</strong> OS sandbox, canonical path, credential, network와 outer authority ceiling이 이 파일 하나로 보장된다는 뜻은 아니다.</p>
+            <p><strong>확인한 범위</strong> 이 버전의 권한 모드 순서와 규칙을 대조하는 방식, 예외 설정의 우선순위, 사용자에게 확인하거나 요청을 거절하는 조건을 확인했다.</p>
+            <p><strong>한계</strong> 이 파일만으로 운영체제 샌드박스, 정규화한 경로, 인증 정보와 네트워크의 보호, 바깥에서 정한 권한 상한을 보장할 수는 없다.</p>
           </div>
         </CitationBlock>
       </div>

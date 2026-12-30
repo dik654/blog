@@ -59,7 +59,7 @@ export default function CloseHandshakeViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="TCP 연결 종료 handshake 상태 변화"
+        aria-label="TCP 연결을 닫을 때의 상태 변화"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

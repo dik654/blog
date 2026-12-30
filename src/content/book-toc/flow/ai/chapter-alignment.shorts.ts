@@ -8,7 +8,7 @@ import { withBranches } from "./chapter-branches.ts";
  * 숫자는 모두 해당 글에 있는 값이다: 13.1은 reward 1.0과 −0.5, 차이 1.5, 선택 확률 0.82, 순서가 뒤집히면 벌점 1.70(맞으면 0.20),
  * 13.2는 chosen의 log-prob −42.0→−40.5, rejected의 −38.0→−39.0, 차이 2.5, β 0.5, 손실 0.25.
  * 주인공 ‘응답 쌍’은 같은 질문에 답한 A·B 두 응답과 사람이 남긴 “A가 낫다”는 비교 한 건이다. 이 장에서는 비교가 점수를 거쳐 정책을 고치는 값이 되거나, 점수 없이 정책 확률의 차이로 곧바로 손실이 된다.
- * 무대 틀: 상자 3개를 시계 방향 한 길로 처음부터 모두 놓는다(응답 쌍 C0·R0 → RLHF C1·R0 → DPO C1·R1). 장면마다 켜지는 칸은 하나라 이전 칸은 흐리게 남고 이어진 선만 늘어난다.
+ * 응답 쌍 하나에서 RLHF와 DPO로 각각 출발한다.
  */
 const ZOOM = { path: ["1권 이론", "학습시키기", "정렬"], origin: { x: 222, y: 99 } } as const;
 
@@ -26,7 +26,7 @@ function scene(index: number, pairRole: string, activeRole?: string) {
     if (i === 0) return { ...slot, role: pairRole, tone: "base" };
     return { ...slot, role: i === index && activeRole ? activeRole : ROLES[i - 1], tone: i === index ? "accent" : "muted" };
   });
-  const edges = SLOTS.slice(1, index + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  const edges = index ? [{ from: SLOTS[0].id, to: SLOTS[index].id }] : [];
   const last = edges[edges.length - 1];
   return {
     nodes,

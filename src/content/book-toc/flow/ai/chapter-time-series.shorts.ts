@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
  * 장면 i ↔ 본문 글: 31.1 arima, 31.2 lstm-timeseries (맨 앞 장면은 도입, target null).
  * 숫자는 글에 있는 값만 썼다: 31.2의 과거 6개 step 입력과 다음 3개 step target(L=6, H=3). 31.1은 숫자 없이 차분·잔차를 쓴다.
  * 주인공 ‘시계열 한 줄’은 시점 순서로 놓인 관측값 한 줄을 담은 분홍 원 점이다. 31.1에서는 차분과 잔차 점검을 거쳐 기준선 예측이 되고, 31.2에서는 6개 입력과 3개 target으로 잘려 같은 기준으로 다시 견준다.
- * 무대 틀: 상자 3개를 한 길로 처음부터 모두 놓는다(시계열 한 줄 C0·R0 → ARIMA C1·R0 → LSTM 예측 C1·R1). 장면은 도입 1 + 글 2 = 3개이다.
+ * 같은 시계열을 ARIMA와 LSTM에 각각 넣어 예측 결과를 비교한다.
  */
 const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "시계열 예측"], origin: { x: 222, y: 247 } } as const;
 
@@ -24,7 +24,9 @@ function scene(index: number, seriesRole: string, activeRole?: string) {
     if (i === 0) return { ...slot, role: seriesRole, tone: "base" };
     return { ...slot, role: i === index && activeRole ? activeRole : ROLES[i - 1], tone: i === index ? "accent" : "muted" };
   });
-  const edges = SLOTS.slice(1, index + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  const edges = index === 2
+    ? [{ from: "series", to: "arima" }, { from: "series", to: "lstm" }]
+    : index ? [{ from: "series", to: "arima" }] : [];
   const last = edges[edges.length - 1];
   return {
     nodes,
@@ -53,7 +55,7 @@ export const TIME_SERIES_FLOW_SHORT: ShortExplainerSpec = {
       label: "ARIMA",
       title: "예측 시점과 범위를 먼저 고정하고 차분으로 기준선을 만든다",
       subtitle: "31.1절 · 차분, 관성과 충격, 미래 구간 검증",
-      diagram: scene(1, "차분한 값 한 줄", "차분과 잔차"),
+      diagram: scene(1, "과거 관측값", "차분과 잔차"),
       takeaway: "**ARIMA**는 설명할 수 있는 기준선이다",
       narration: "다음 달 수요처럼 맞힐 대상과 예측 시점에 알 수 있는 정보를 먼저 정한다. 값 한 줄을 차분해 안정된 변화량으로 만들고, 과거 값의 관성과 지난 예측 오차의 흔적을 선형식으로 나눈다. 미래를 흉내 낸 구간과 잔차로 가정을 다시 확인해야 기준선으로 쓸 수 있다.",
       mentions: ["ARIMA"],
@@ -62,7 +64,7 @@ export const TIME_SERIES_FLOW_SHORT: ShortExplainerSpec = {
       label: "LSTM 예측",
       title: "과거 6개 step을 입력으로, 다음 3개 step을 target으로 묶는다",
       subtitle: "31.2절 · 입력 창, 누출 점검, 기준선과의 비교",
-      diagram: scene(2, "입력 6, 정답 3", "같은 검증 틀"),
+      diagram: scene(2, "같은 예측 시점", "입력 6, 정답 3"),
       takeaway: "**LSTM 예측**은 같은 시점에서 기준선을 이길 때만 채택한다",
       narration: "예측 시점 t까지의 여섯 관측이 입력이고 그다음 세 값이 target이다. 미래 정보가 학습에 섞이지 않게 시점을 기준으로 누출을 점검하고, 같은 예측 시점에서 ARIMA와 단순 기준선을 이기는지 확인한 뒤에야 LSTM을 고른다.",
       mentions: ["LSTM 예측"],

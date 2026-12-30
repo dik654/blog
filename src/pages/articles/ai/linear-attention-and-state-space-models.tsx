@@ -25,14 +25,14 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
     <div id="overview" className="space-y-16">
       <LlmArchitectureLocator
         current="linear"
-        question="과거 token 기록을 다시 훑지 않고 고정 크기 상태 하나로 어떻게 이어갈까?"
-        fixture="d=128, 64K token에서 attention KV 32 MiB와 recurrent state 64 KiB를 비교한다."
+        question="지난 토큰을 다시 읽지 않고 고정된 크기의 상태 하나로 계산을 어떻게 이어 갈까?"
+        fixture="d=128, 토큰 64K개일 때 어텐션의 KV 기록 32 MiB와 순환 상태 64 KiB를 비교한다."
         parentHref="/cs/ai/attention-theory#self-attention"
-        parentLabel="token별 기록을 직접 읽는 self-attention"
+        parentLabel="토큰별 기록을 직접 읽는 셀프 어텐션"
       />
       <section id="problem" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Sequence mixer는 과거를 token 기록 대신 고정 state로 저장할 수 있다
+          시퀀스 믹서는 과거의 정보를 크기가 고정된 상태에 저장할 수 있다
         </h2>
         <LinearAttentionAndStateSpaceModelsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -63,7 +63,7 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
 
       <section id="kernel-trick" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Kernel feature map이 φ(K)ᵀV를 먼저 묶어 attention을 선형으로 만든다
+          커널 특징 사상으로 φ(K)ᵀV를 먼저 묶으면 어텐션 계산량이 길이에 비례한다
         </h2>
         <KernelOrderViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -124,7 +124,7 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
 
       <section id="recurrent-state" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          고정 크기 state 하나로 다음 token 출력을 어떻게 계산할까?
+          크기가 고정된 상태 하나로 다음 토큰의 출력을 어떻게 계산할까?
         </h2>
         <RankOneUpdateViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -174,7 +174,7 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
 
       <section id="ssm" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          State space model: 같은 recurrence를 행렬-벡터 곱으로 일반화한다
+          상태 공간 모델은 같은 순환 계산을 행렬과 벡터의 곱으로 일반화한다
         </h2>
         <ShortExplainer spec={SSM_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -257,7 +257,7 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
 
       <section id="tradeoff" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          고정 state는 용량을 넘는 문맥에서 서로 다른 사실을 겹쳐 쓴다
+          문맥이 상태의 저장 용량을 넘어서면 서로 다른 정보가 겹친다
         </h2>
         <CapacityOverlapViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -291,7 +291,7 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
 
       <section id="hybrid" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Hybrid 구조: 대부분은 압축하고 소수 layer만 정확한 기록으로 남긴다
+          일부 층에만 토큰별 기록을 남기고 나머지 층에서는 압축한다
         </h2>
         <ShortExplainer spec={HYBRID_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

@@ -16,7 +16,7 @@ export default function MultiGpuVramStrategies() {
       </div>
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3 id="two-way-gpu-configuration" className="scroll-mt-20">
-          2-way 구성: 지분은 줄고 통신이 는다
+          장치 2개로 나누면 장치당 몫은 줄고 통신은 늘어난다
         </h3>
         <p className="leading-8">
           BF16 51.75GiB는 48GiB 카드 한 장에 안 들어가지만, tensor parallel degree 2로 나누면 장당 weight 지분이 약 25.9GiB가 되어 여유가 생긴다. 나누는 방법 자체는{" "}
@@ -27,7 +27,7 @@ export default function MultiGpuVramStrategies() {
         </p>
 
         <h3 id="cpu-gpu-offloading" className="scroll-mt-20">
-          CPU/GPU offloading: weight 일부를 host에
+          GPU가 쓸 가중치 일부를 CPU 쪽 메모리에 둔다
         </h3>
         <p className="leading-8">
           offloading은 일부 layer의 weight를 host RAM에 두었다가 필요할 때만 PCIe로 옮기는 방법이다. 48GiB 카드에서 44GiB만 안전하게 쓴다면 51.75GiB 가운데 약 15%인 7.75GiB 정도를 host로 내려야 나머지가 들어간다.
@@ -37,7 +37,7 @@ export default function MultiGpuVramStrategies() {
         </p>
 
         <h3 id="unified-large-memory" className="scroll-mt-20">
-          Unified/large memory: 상주 문제를 건너뛰기
+          통합 메모리나 대용량 메모리에 가중치 전체를 올린다
         </h3>
         <p className="leading-8">
           GPU와 host가 처음부터 하나의 큰 주소 공간을 함께 쓰는 아키텍처를 unified/large memory라고 한다. 수백 GiB급 usable capacity가 있으면 이 글의 BF16 known floor 전체를 나누지 않고 담을 수 있다.

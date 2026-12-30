@@ -350,6 +350,23 @@ export function layoutShortDiagram(diagram: ShortDiagram): ShortLayout {
   return { nodes, lines, texts, pulses, content, view: { x: cx - vw / 2, y: cy - vh / 2, w: vw, h: vh }, fit };
 }
 
+/** 글 머리에서 가장 높은 그림에 맞춰 모든 장면의 위아래 빈 공간을 함께 줄인다.
+ * 좌표와 배율은 그대로 둔다. 같은 높이로 잘라야 다음 장면을 눌러도 버튼이 움직이지 않는다. */
+export function layoutShortScenes(diagrams: readonly ShortDiagram[], trimMargins: boolean) {
+  const layouts = diagrams.map(layoutShortDiagram);
+  const height = trimMargins
+    ? Math.min(SHORT_VIEW_HEIGHT, Math.max(156, ...layouts.map(({ content, fit }) => Math.ceil(content.h * fit + 24))))
+    : SHORT_VIEW_HEIGHT;
+  if (height < SHORT_VIEW_HEIGHT) {
+    for (const { view, fit } of layouts) {
+      const h = height / fit;
+      view.y += (view.h - h) / 2;
+      view.h = h;
+    }
+  }
+  return { layouts, height };
+}
+
 function overlap(a: Box, b: Box, tolerance = 0.5) {
   return (
     a.x + tolerance < b.x + b.w &&

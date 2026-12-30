@@ -51,7 +51,7 @@ const PREFIX_TERMS = [
   {
     symbol: "a",
     name: "Accepted prefix length",
-    description: "Target 검증을 통과해 정본으로 남길 마지막 token 경계",
+    description: "대상 모델이 승인한 구간의 길이. 이 구간의 확정 기록이 정본이다.",
   },
   {
     symbol: String.raw`K\!V_{:a}`,
@@ -82,7 +82,7 @@ export default function ModernArticle() {
     <article className="space-y-16">
       <HybridSequenceSeriesLocator current="runtime" />
       <section id="overview" className="scroll-mt-20 space-y-7">
-        <h2 className="text-2xl font-bold">두 기억을 하나의 request lifecycle로</h2>
+        <h2 className="text-2xl font-bold">요청 하나에서 두 종류의 기억을 함께 관리한다</h2>
         <HybridRuntimeFlowViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
@@ -140,7 +140,7 @@ export default function ModernArticle() {
             {
               term: "Accepted prefix",
               description:
-                "Target 검증을 통과해, 뒤의 token이 정본 과거로 읽을 token 구간",
+                "대상 모델의 검증을 통과해 다음 토큰을 계산할 때 쓸 수 있는 앞부분",
               example:
                 "MTP가 네 token을 제안했는데 두 개만 승인되면 state도 두 token까지만 commit한다.",
               boundary:
@@ -152,7 +152,7 @@ export default function ModernArticle() {
       </section>
 
       <section id="hybrid-runtime" className="scroll-mt-20 space-y-7">
-        <h2 className="text-2xl font-bold">길이 비례 KV와 request당 고정 state는 따로 합산한다</h2>
+        <h2 className="text-2xl font-bold">길이에 비례하는 KV와 요청마다 크기가 고정된 상태를 따로 더한다</h2>
         <ShortExplainer spec={Q36R_MEMORY_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">
@@ -235,7 +235,7 @@ M_{runtime}&=\underbrace{M_W}_{\text{모든 request가 공유}}
         </div>
 
         <div id="tp-split" className="prose prose-neutral max-w-none scroll-mt-20 dark:prose-invert">
-          <h3>Tensor parallel에서 두 항이 갈라지는 축</h3>
+          <h3>텐서 병렬화에서 두 항은 각각 어느 축으로 나뉠까?</h3>
           <p className="leading-8">
             위 식은 GPU 한 장을 가정한 것이다. 여러 장에 tensor parallel(TP)로 나누면 M_KV와 M_Δ는 나뉘는 축이 달라서 같은 비율로 줄지 않는다.
           </p>
@@ -311,7 +311,7 @@ M_{runtime}&=\underbrace{M_W}_{\text{모든 request가 공유}}
       </section>
 
       <section id="prefix-transaction" className="scroll-mt-20 space-y-7">
-        <h2 className="text-2xl font-bold">Prefill·decode·MTP가 함께 지키는 prefix transaction</h2>
+        <h2 className="text-2xl font-bold">프리필과 디코딩, MTP에서 확정한 토큰 구간을 어떻게 일치시킬까?</h2>
         <ShortExplainer spec={Q36R_PREFIX_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">
@@ -378,7 +378,7 @@ G_a&=\operatorname{commit}\!\left(
               "Restart한 뒤 generation pointer와 세 state의 token boundary를 검증할 receipt가 있어야 한다.",
             ]}
             interpretation="KV만 rollback하면 Delta state는 거절된 token까지 본 미래에 남고, Delta만 rollback하면 Attention 쪽이 더 긴 과거를 본다. 다음 token이 보는 과거를 맞추려면 원자적 commit이 있어야 한다."
-            title="Accepted prefix를 원자적으로 commit하는 이유"
+            title="승인한 구간의 기록을 한꺼번에 확정하는 이유"
           />
           <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
             <p>

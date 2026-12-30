@@ -32,8 +32,8 @@ export default function SyntheticDataAndDataFlywheelArticle() {
     <div id="overview" className="space-y-16">
       <LlmTrainingLocator
         current="synthetic"
-        question="모델이 만든 후보는 어떤 검수와 학습을 거쳐 다음 라운드의 seed가 될까?"
-        fixture="사람이 쓴 seed 175개에서 후보를 생성·필터링·학습하고, 실패와 성공 trajectory를 다음 seed pool로 되돌리는 한 바퀴를 따라간다."
+        question="모델이 만든 예시를 어떻게 검토하고 학습해 다음에 만들 예시의 바탕으로 쓸까?"
+        fixture="사람이 쓴 예시 175개로 후보를 만든다. 후보를 걸러 학습한 뒤 성공하거나 실패한 과정을 다음 예시를 만드는 데 쓴다."
         parentHref="/cs/ai/llm-dataset-engineering-and-cleaning#mixture"
         parentLabel="학습 분포를 만드는 데이터 선택과 혼합"
       />
@@ -57,9 +57,9 @@ export default function SyntheticDataAndDataFlywheelArticle() {
             모으는지(hard-example mining), 이 모든 단계가 순환 고리 하나(data flywheel)로 어떻게 이어지는지를 차례로 본다.
           </p>
           <p>
-            Teacher output을 student에 어떤 loss로 전달하는지는{" "}
-            <Link to="/cs/ai/knowledge-distillation#overview">지식 증류</Link> 글이 정본이고,
-            reasoning trace를 verifier·GRPO로 다시 학습하는 절차는{" "}
+            어떤 손실 함수를 써서 교사 모델의 출력을 학생 모델에 전달하는지는{" "}
+            <Link to="/cs/ai/knowledge-distillation#overview">지식 증류</Link> 글에서,
+            풀이 과정을 검증기와 GRPO로 다시 학습하는 절차는{" "}
             <Link to="/cs/ai/open-r1#data-pipeline">Open-R1</Link> 글에서 다룬다. 여기서는 그 앞
             단계, 곧 학습에 쓸 후보 데이터를 어떻게 만들고 거르고 다음 라운드로 되먹임하는지에만
             집중한다.
@@ -70,7 +70,7 @@ export default function SyntheticDataAndDataFlywheelArticle() {
 
       <section id="generation-sources" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          teacher가 만든 데이터, 모델이 스스로 만든 데이터
+          교사 모델에서 받은 예시와 모델이 직접 만든 예시
         </h2>
         <ShortExplainer spec={SOURCES_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -105,9 +105,9 @@ export default function SyntheticDataAndDataFlywheelArticle() {
           <p>
             이 진화를 4 epoch 되풀이하면 seed 52,000개가 instruction 250,000개로 늘고,
             그중 70,000개를 뽑아 학습한 WizardLM-13B는 사람 평가에서 Alpaca·Vicuna보다
-            승률이 높았다. 두 절차 모두 여기서 정본으로 다루는 생성 단계이고,
-            만든 문자열을 어떤 loss로 student에 전달하는지는{" "}
-            <Link to="/cs/ai/knowledge-distillation#soft-target">지식 증류</Link> 글의 범위다.
+            승률이 높았다. 두 절차는 모두 학습 자료를 만드는 방법이다.
+            생성한 문자열을 어떤 손실 함수로 학생 모델에 전달하는지는{" "}
+            <Link to="/cs/ai/knowledge-distillation#soft-target">지식 증류</Link> 글에서 다룬다.
           </p>
         </div>
         <TermBreakdown
@@ -125,7 +125,7 @@ export default function SyntheticDataAndDataFlywheelArticle() {
 
       <section id="verifier-filtering" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Best-of-N 생성과 verifier·model 필터
+          검증기와 모델이 후보 N개에서 답을 고르는 기준
         </h2>
         <ShortExplainer spec={VERIFIER_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -196,7 +196,7 @@ export default function SyntheticDataAndDataFlywheelArticle() {
 
       <section id="difficulty-curriculum" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          pass rate로 재는 난이도, curriculum이 정하는 순서
+          통과율로 난이도를 추정하고 학습 순서를 정한다
         </h2>
         <DifficultyRouteViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -238,7 +238,7 @@ export default function SyntheticDataAndDataFlywheelArticle() {
 
       <section id="trajectory-mining" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          틀리는 예시부터 모으는 hard-example mining
+          모델이 자주 틀리는 예시부터 모은다
         </h2>
         <MiningRoutesViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -277,7 +277,7 @@ export default function SyntheticDataAndDataFlywheelArticle() {
 
       <section id="flywheel-loop" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          실패 사례를 다음 seed로 되돌리는 data flywheel
+          실패 사례를 다음 학습 자료를 만드는 데 다시 쓴다
         </h2>
         <ShortExplainer spec={FLYWHEEL_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -330,7 +330,7 @@ export default function SyntheticDataAndDataFlywheelArticle() {
 
       <section id="paper-scope" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          근거: 데이터 생성 논문 두 편, 필터링·flywheel 사례 네 편
+          데이터 생성 논문 두 편과 필터링·자료 갱신 사례 네 편
         </h2>
         <ShortExplainer spec={PAPER_SCOPE_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

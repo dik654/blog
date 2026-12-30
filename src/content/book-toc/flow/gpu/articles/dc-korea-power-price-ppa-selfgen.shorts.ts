@@ -4,7 +4,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: gpu/dc-korea-power-price-ppa-selfgen. 장 층(chapter:datacenter-korea)의 "전기 요금" 칸(C0·R2)을 확대한 그림이다.
- * 장면 i ↔ 본문 절(9개, 순서 그대로): 위 주석의 목록과 같다. 무대 틀: 요청 하나(분홍 원)는 C0·R0에 있고 (가정) 40MW 센터의 연 전기료가 C1·R0에서 바뀐다.
+ * 장면 i ↔ 본문 절(9개, 순서 그대로): 위 주석의 목록과 같다. 무대 틀: 40MW 센터(분홍 원)는 C0·R0에 있고 (가정) 40MW 센터의 연 전기료가 C1·R0에서 바뀐다.
  * 숫자는 모두 글에 있는 값이며 40MW·평균 32MW·153.2원·태양광 이용률 15%·역률 0.95는 설명용 가정, 12차 전기본 수치는 2026-08-20 보도 기준이다.
  */
 const ZOOM = { path: ["2권 추론", "운영", "한국 계약"], origin: { x: 66, y: 247 } } as const;
@@ -13,7 +13,7 @@ const n = (id: string, label: string, role: string, x: number, y: number, tone?:
 type Edge = readonly [string, string];
 type Mark = readonly [x: number, y: number, text: string, tone?: Tone];
 
-/** 주인공 "요청 하나"는 C0·R0에 늘 있고 마지막 선 위로 분홍 원 점이 흐른다. */
+/** 주인공 "40MW 센터"는 C0·R0에 늘 있고 마지막 선 위로 분홍 원 점이 흐른다. */
 function scene(
   label: string,
   title: string,
@@ -33,7 +33,7 @@ function scene(
     title,
     subtitle,
     diagram: {
-      nodes: [n("req", "요청 하나", reqRole, C[0], R[0]), ...rest],
+      nodes: [n("req", "40MW 센터", reqRole, C[0], R[0]), ...rest],
       edges: edges.map(([from, to]) => ({ from, to })),
       pulses: last ? [{ from: last[0], to: last[1], kind: "request" as const }] : [],
       marks: marks.map(([x, y, text, tone]) => ({ x, y, text, tone: tone ?? ("muted" as const), anchor: "middle" as const })),
@@ -74,7 +74,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "개요",
       "(가정) 40MW 센터는 연 약 532억 원을 낸다",
       "1절 · 평균 32MW",
-      "연 전기료가 붙음",
+      "평균 32MW",
       [BILL, CTR],
       [["ctr", "bill"]],
       ["ctr", "bill"],
@@ -112,7 +112,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "태양광",
       "태양광 직접 PPA는 밤을 못 채운다",
       "4절 · (가정) 이용률 15%",
-      "밤에도 처리",
+      "야간 전력 필요",
       [BILL, SUN, SHARE],
       [["sun", "share"], ["share", "bill"]],
       ["sun", "share"],
@@ -125,7 +125,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "도매",
       "시장에서 직접 사는 길은 문턱이 있다",
       "5절 · 수전설비 3만kVA",
-      "조달 길을 찾음",
+      "시장 직접 구매",
       [BILL, MKT, PF],
       [["pf", "mkt"], ["mkt", "bill"]],
       ["mkt", "pf"],
@@ -137,7 +137,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "특구",
       "분산특구 안에서만 바로 판다",
       "6절 · 분산에너지법 제43조",
-      "조달 길을 찾음",
+      "특구 공급",
       [BILL, SPEC, GEN],
       [["gen", "spec"], ["spec", "bill"]],
       ["spec", "gen"],
@@ -149,7 +149,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "자가",
       "발전소를 곁에 둬도 문은 좁다",
       "7절 · 겸업 금지와 시장 거래",
-      "조달 길을 찾음",
+      "자가 발전 검토",
       [BILL, SELF, SEC],
       [["self", "sec"], ["sec", "bill"]],
       ["self", "sec"],

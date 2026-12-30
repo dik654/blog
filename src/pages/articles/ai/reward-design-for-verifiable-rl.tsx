@@ -28,7 +28,7 @@ export default function Article(){
       question="마지막 정답만 채점할 때와 중간 행동까지 채점할 때 학습 신호는 어떻게 달라질까?"
       fixture="정답 40개·오답 60개인 응답 100개에서 검증기가 정답 38개와 오답 12개를 통과시킨 사례를 끝까지 따라간다."
       parentHref="/cs/ai/rl-foundations-for-llm-post-training#credit-assignment"
-      parentLabel="마지막 reward를 앞선 행동에 돌려주는 문제"
+      parentLabel="마지막 보상을 앞선 행동에 나누는 문제"
     />
     <section id="overview" data-teach-level="S" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">1 · 채점기가 통과시킨 답과 실제 정답을 나눠 센다</h2>
@@ -92,7 +92,7 @@ export default function Article(){
       <div className="overflow-x-auto"><table className="min-w-[640px] w-full text-left text-sm"><thead><tr><th>이미 본 역할</th><th>이름과 뜻</th><th>이 글의 값·조건</th></tr></thead><tbody><tr><td className="min-w-[180px] p-3">답에 붙이는 학습용 점수·점수를 만드는 검사</td><td className="min-w-[180px] p-3">Reward · verifier</td><td className="min-w-[180px] p-3">100개 중 50개 통과</td></tr><tr><td className="min-w-[180px] p-3">응답에서 답을 뽑는 규칙·확인용 문제</td><td className="min-w-[180px] p-3">Parser · test</td><td className="min-w-[180px] p-3">추출 오류와 문제 누락을 따로 검사</td></tr><tr><td className="min-w-[180px] p-3">점수를 드물게·자주 주기</td><td className="min-w-[180px] p-3">Sparse · dense</td><td className="min-w-[180px] p-3">마지막 0점·여섯 단계별 점수</td></tr><tr><td className="min-w-[180px] p-3">마지막 결과·중간 행동을 채점</td><td className="min-w-[180px] p-3">Outcome · process</td><td className="min-w-[180px] p-3">빈도와 다른 축</td></tr><tr><td className="min-w-[180px] p-3">0/1·정도에 따른 점수</td><td className="min-w-[180px] p-3">Binary · continuous reward</td><td className="min-w-[180px] p-3">점수의 척도도 별도 선택</td></tr><tr><td className="min-w-[180px] p-3">점수와 관측 성공률을 맞대어 확인</td><td className="min-w-[180px] p-3">Calibration, 보정 상태 확인</td><td className="min-w-[180px] p-3">학습과 별도 표본 사용</td></tr><tr><td className="min-w-[180px] p-3">규칙으로 확인한 보상으로 학습</td><td className="min-w-[180px] p-3">RLVR: reinforcement learning with verifiable rewards</td><td className="min-w-[180px] p-3">검사 범위 밖의 정답은 보장하지 않음</td></tr></tbody></table></div><div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">Sparse/dense는 점수를 얼마나 자주 주느냐이고, outcome/process는 무엇을 채점하느냐다. 최종 결과를 한 번 채점하면 sparse outcome, 중간 행동을 자주 검사하면 dense process가 된다. 다만 중간 검사를 일부 단계에만 둘 수도 있으므로 두 분류는 똑같지 않다.</p>
         <p className="leading-8">Binary reward는 0과 1이고 continuous reward는 정도를 나타낸다. 연속 점수라고 저절로 더 정확하거나 더 잘 보정되는 것은 아니다. Calibration은 점수와 관측 성공률의 관계를 별도 표본에서 확인하는 일이다.</p>
-        <p className="leading-8">RLVR은 자동으로 검증할 수 있는 규칙을 보상에 쓰는 방식이다. 사람 선호 모델이 없어도 검증기 자체의 범위와 오류는 확인해야 한다. <Link to="/cs/ai/open-r1#reward-system">Open-R1의 reward 구성 정본</Link>과 이어진다.</p>
+        <p className="leading-8">RLVR은 자동으로 검증할 수 있는 규칙을 보상에 쓰는 방식이다. 사람 선호 모델이 없어도 검증기 자체의 범위와 오류는 확인해야 한다. <Link to="/cs/ai/open-r1#reward-system">Open-R1의 보상 구성</Link>에서 실제 예를 볼 수 있다.</p>
         <p className="leading-8">같은 100개 응답에서 형식 통과에는 10점, 정답에는 1점을 준다고 해 보자(가정). 그러면 형식만 맞춘 오답의 10점이 형식을 어긴 정답의 1점보다 높아진다. 서로 다른 reward를 합칠 때는 척도와 가중치를 맞춰야 하고, 이 조정과는 별개로 점수가 실제 성공을 얼마나 반영하는지도 검사한다.</p>
       </div>
 
@@ -132,7 +132,7 @@ export default function Article(){
       <span id="paper-reward-hacking" className="scroll-mt-20" />
       <span id="paper-concrete-problems" className="scroll-mt-20" />
       <span id="paper-reward-shaping" className="scroll-mt-20" />
-      <h2 className="mb-6 text-2xl font-bold">9 · 과정 oracle과 learned judge는 다른 증거를 준다</h2>
+      <h2 className="mb-6 text-2xl font-bold">9 · 중간 단계를 확인하는 규칙과 학습한 판정 모델은 무엇을 알려 줄까?</h2>
       <ProcessTraceViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">VPR의 식 (2)는 상태·행동마다 verifier V(sₜ,aₜ)를 적용하고 그 결과를 과정 reward로 둔다. 여섯 행동의 검사 결과가 [1,1,0,1,1,0]이면 어느 시점이 통과하지 못했는지 여섯 값으로 남는다. 합계 4만 남기면 위치 정보가 다시 사라진다.</p>

@@ -53,7 +53,7 @@ export const ncaAiioStudyGuideData: AiInfrastructureArticleData = {
     {
       id: "case",
       level: "0",
-      title: "3. 공식 38·40·22%를 19·20·11개의 학습 장부로 바꾼다",
+      title: "3. 시험 영역별 비중 38·40·22%에 따라 학습 항목을 19·20·11개로 나눈다",
       bridge: "네 책임 구간을 펼쳤다. 이제 공식 비중을 실제 공부 단위로 바꾼다.",
       paragraphs: [
         "현재 공식 blueprint는 AI 기초 38%, AI 인프라 40%, AI 운영 22%다. 50칸짜리 연습 장부를 만든다면 각각 19개, 20개, 11개의 질문으로 배분할 수 있다. 합계가 50이므로 어느 영역도 사라지지 않는다.",
@@ -63,7 +63,7 @@ export const ncaAiioStudyGuideData: AiInfrastructureArticleData = {
     {
       id: "picture",
       level: "1",
-      title: "4. 같은 장애도 첫 확인 문은 세 갈래다",
+      title: "4. 같은 장애라도 처음 확인할 곳은 세 군데다",
       bridge: "학습량을 세 영역에 나눴다. 이제 증상에 따라 어느 책임 구간부터 열지 고른다.",
       paragraphs: [
         "장치 하나가 진단에서 실패하면 작업 배치보다 그 장치의 상태와 연결 경로를 먼저 본다. 장치는 정상인데 필요한 여덟 GPU가 따로 흩어져 있으면 자원 할당 규칙을 살핀다. 작업이 시작된 뒤 data를 기다리거나 온도가 오르면 저장 경로와 열 제거 조건 차례다.",
@@ -83,7 +83,7 @@ export const ncaAiioStudyGuideData: AiInfrastructureArticleData = {
     {
       id: "names",
       level: "3",
-      title: "6. Blueprint·증거 지도·역할 경계라는 이름",
+      title: "6. 시험 출제 범위와 실습 증거, 각 역할의 책임을 구분한다",
       bridge: "자격과 실무의 증거를 나눴다. 지금까지 쓴 세 도구의 표준 이름을 붙인다.",
       paragraphs: [
         "시험 청사진(exam blueprint)은 무엇을 어느 비중으로 확인하는지 밝힌 공식 범위표다. 증거 지도(evidence map)는 각 목표를 설명할 사례, 실행할 명령, 보관할 출력과 면접 산출물에 연결한 개인 학습표다.",
@@ -93,31 +93,31 @@ export const ncaAiioStudyGuideData: AiInfrastructureArticleData = {
     {
       id: "mechanism",
       level: "4",
-      title: "7. 한 목표를 설명·실행·증거·복습의 고리로 바꾼다",
+      title: "7. 한 가지 목표를 설명하고 실습한 뒤 결과를 기록하고 복습한다",
       bridge: "세 도구에 이름을 붙였다. 이제 시험 목표 하나를 실제 학습 행동으로 변환한다.",
       paragraphs: [
-        "공식 목표를 한 줄 고른 뒤 먼저 16-GPU 사건으로 설명해 보고, 다음으로 그 설명이 맞는지 확인할 명령이나 계산을 하나 실행한다. 원본 출력과 실패 판독을 저장하고, 마지막에 기존 P0 글의 어느 원장으로 이어지는지 기록한다.",
+        "공식 목표를 하나 골라 GPU 16개를 쓰는 사례로 설명하고, 설명이 맞는지 명령이나 계산으로 확인한다. 원본 출력과 실패를 판별한 근거를 저장하고, 연결된 실습 글에서 어느 기록표를 참고했는지 적는다.",
         "예를 들어 host GPU 열거 뒤 container GPU 주입, Triton model readiness, Slurm allocation, DCGM health를 차례로 보되 초록불 네 개를 같은 뜻으로 읽으면 안 된다. Base Command Manager는 cluster provisioning을, GPU Operator는 Kubernetes GPU software의 수렴을 맡는다. 이 책임 경계를 목표마다 반복하면 시험 오답과 포트폴리오 빈칸이 같은 표에 남는다.",
       ],
     },
     {
       id: "source",
       level: "5",
-      title: "8. 공식 Study Guide를 실제 첫 점검과 연결한다",
+      title: "8. 공식 학습 안내서의 목표를 현장 점검에 적용한다",
       bridge: "학습 고리를 만들었다. 이제 공식 문서의 역할 설명과 실제 명령을 같은 자리에서 본다.",
       paragraphs: [
         "2026년 1월 공식 Study Guide는 AI workload와 GPU·DPU·CPU의 차이를 다룬다. Network 요구, cluster orchestration, job scheduling, monitoring과 virtualization도 범위에 들어간다. 역할은 전문 관리자와 협력해 AI data center 운영에 기여하는 수준으로 한정한다.",
-        "따라서 처음부터 모든 제품 명령을 외울 필요는 없다. 다만 host·container에서 GPU가 보이는지, inference server가 model을 준비했는지, scheduler가 자원을 할당했는지, 기본 health가 통과했는지를 서로 다른 출력으로 남긴다. 그 다음 node 사이 통신과 실제 workload 성능은 별도 P0 실습에서 확인한다.",
+        "따라서 처음부터 모든 제품 명령을 외울 필요는 없다. 호스트와 컨테이너에서 GPU가 보이는지, 추론 서버가 모델을 준비했는지, 스케줄러가 자원을 할당했는지, 기본 상태 점검을 통과했는지를 각각 다른 출력으로 남긴다. 노드 사이 통신과 실제 작업 성능은 별도 실습에서 확인한다.",
       ],
     },
     {
       id: "comparison",
       level: "6",
-      title: "9. 현행 시험 범위와 다음 Professional 단계를 구분한다",
+      title: "9. 현재 시험 범위와 다음 단계인 Professional의 범위를 구분한다",
       bridge: "Associate 목표를 첫 점검까지 내렸다. 현재 시험 정보와 다음 단계가 요구하는 행동을 비교한다.",
       paragraphs: [
         "2026년 11월 2일 확인 기준으로 NCA-AIIO는 영어 50문항, 60분, 미화 125달러의 원격 감독 시험이며 유효기간은 2년이다. NVIDIA는 응시 전 현재 페이지와 정책을 다시 확인하라고 안내한다.",
-        "NCP-AII는 server·network 설치, physical layer, firmware와 system 검증으로 내려간다. 현재 공식 안내는 120분, 70~75문항, 미화 400달러이며 2~3년의 실무 경험이 권장 사항이다. NCP-AIO는 monitoring·troubleshooting·optimization과 실제 cluster 도구 숙련을 요구한다. 지금은 NCA로 전체 지도를 닫고, P0 case study로 지원 직무의 깊이를 별도로 증명한다.",
+        "NCP-AII는 서버와 네트워크 설치, 물리 계층, 펌웨어와 시스템 검증을 다룬다. 현재 공식 안내는 120분, 70~75문항, 미화 400달러이며 2~3년의 실무 경험이 권장 사항이다. NCP-AIO는 모니터링과 문제 해결, 최적화, 실제 클러스터 도구를 다루는 능력을 요구한다. NCA로 전체 범위를 정리하고 지원 직무의 실무 역량은 실습 사례로 따로 보여 준다.",
         "두 단계의 차이는 시험 형식에서 바로 보인다. NCP-AIO는 객관식 30문항과 hands-on lab 3개를 한 번의 120분 안에 함께 풀고, 응시료는 미화 500달러다. Lab은 Slurm·Kubernetes·Base Command Manager가 도는 실제 cluster를 Linux 명령줄로 다루게 한다(2026-11-02 공식 페이지 확인). NCA-AIIO의 60분 50문항과 달리 개념을 고르는 것만으로는 통과할 수 없는 형식이다.",
       ],
     },
@@ -151,7 +151,7 @@ export const ncaAiioStudyGuideData: AiInfrastructureArticleData = {
     ],
   },
   decision: {
-    title: "16-GPU 작업이 멈췄을 때 첫 확인 문",
+    title: "GPU 16개를 쓰는 작업이 멈추면 무엇부터 확인할까?",
     question: "관측된 첫 증상은 무엇일까? 증상과 가장 가까운 책임 구간부터 열되 원인으로 단정하지 않는다.",
     options: [
       { signal: "한 GPU의 health 또는 예상 topology가 다름", choose: "장치·software path부터", why: "Firmware·driver·PCIe·GPU 경계를 통과하기 전 scheduler를 바꿔도 원인이 남는다." },
@@ -169,7 +169,7 @@ export const ncaAiioStudyGuideData: AiInfrastructureArticleData = {
   },
   algorithm: {
     title: "공식 목표 하나를 포트폴리오 증거로 바꾸기",
-    input: ["공식 Study Guide의 목표 한 줄", "16-GPU running case", "연결할 P0 정본과 실습 환경"],
+    input: ["공식 Study Guide의 목표 한 줄", "GPU 16개를 쓰는 사례", "관련 글과 실습 환경"],
     steps: [
       { code: "question = field_question(objective)", note: "‘설명한다’를 ‘어떤 증상에서 무엇을 먼저 확인하는가’라는 현장 질문으로 바꾼다." },
       { code: "explain(question, case_16_gpu)", note: "16개 GPU가 보이지만 작업이 멈춘 같은 사건에서 원인 후보와 책임 경계를 설명한다." },
@@ -178,7 +178,7 @@ export const ncaAiioStudyGuideData: AiInfrastructureArticleData = {
       { code: "update(p0_ledger, reading)", note: "호환성 원장·선택표·I/O 예산·전력 예산·acceptance ledger 가운데 하나를 갱신한다." },
       { code: "retry(case = changed_scale_or_workload)", note: "2 node를 16 node로, 학습을 추론으로 바꿔 같은 설명이 유지되는지 확인한다." },
     ],
-    output: "공식 목표 ID, 2분 설명, 실행 명령, 정상·실패 출력, P0 산출물 링크가 붙은 오답 장부",
+    output: "공식 목표 ID, 2분 설명, 실행 명령, 정상·실패 출력, 실습 결과 링크를 모은 오답 장부",
     repeatUntil: "공식 세 영역의 모든 목표가 설명과 증거에 연결되고, 모르는 항목이 다음 실습으로 명시될 때까지",
   },
   relatedArticles: {

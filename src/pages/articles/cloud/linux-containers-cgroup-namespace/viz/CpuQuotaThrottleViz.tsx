@@ -87,7 +87,7 @@ export default function CpuQuotaThrottleViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="CPU quota 소진과 throttle 시간선"
+        aria-label="CPU 할당량을 소진한 뒤 실행이 멈추는 시점"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

@@ -26,7 +26,7 @@ export default function WordPiece() {
       </div>
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Greedy match가 실패했을 때의 정책도 model 입력의 일부다</h3>
+        <h3>가장 긴 조각을 찾다가 실패할 때의 규칙도 모델 입력을 바꾼다</h3>
         <p>
           남은 substring을 완전히 덮는 조각을 찾지 못하면 전통적인 BERT
           WordPiece는 word 전체를 <code>[UNK]</code>로 바꿀 수 있다. 앞부분에서
@@ -34,7 +34,7 @@ export default function WordPiece() {
           있는 tokenizer와는 coverage 성질이 다르고, vocabulary에 없는 글자·emoji·
           오타·혼합 script를 실제로 넣어 확인해야 한다.
         </p>
-        <h3>Vocabulary training과 빠른 encoding은 서로 다른 문제다</h3>
+        <h3>어휘를 학습하는 일과 입력을 빠르게 나누는 일은 다르다</h3>
         <p>
           WordPiece vocabulary의 원래 학습 절차는 현대 BPE의 merge file처럼 하나의
           공개 규격으로 완전히 고정되어 있지 않다. 자주 소개되는

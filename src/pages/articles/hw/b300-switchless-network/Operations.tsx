@@ -18,7 +18,7 @@ export default function Operations() {
   return (
     <section id="operations" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        실험 직결망과 지원되는 production fabric을 구분한다
+        케이블 손실과 지원 범위를 확인하고 8노드 확장의 한계를 따진다
       </h2>
       <ShortExplainer spec={B300_OPS_HEAD} />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
@@ -50,7 +50,7 @@ export default function Operations() {
           drain한 뒤 topology revision을 바꾸고 2노드부터 다시 검증해야 한다.
         </p>
         <h3 className="mt-6 mb-3 text-xl font-semibold">
-          다음 조건이면 switched fabric으로 넘어간다
+          어떤 조건에서 스위치 기반 통신망으로 전환할까?
         </h3>
         <p className="leading-7">
           8노드를 넘거나, topology가 자주 바뀌거나, oversubscription·자동 장애

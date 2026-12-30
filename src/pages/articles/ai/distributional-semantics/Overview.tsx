@@ -9,8 +9,7 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        분포 의미론이 vector로 만드는 것은 단어의 의미 전체가 아니라 corpus에서
-        관측한 사용 패턴이다
+        분포 의미론은 말뭉치에서 관찰한 단어의 쓰임을 벡터로 나타낸다
       </h2>
 
       <ShortExplainer spec={DISTRIBUTIONAL_OVERVIEW_SHORT} />
@@ -84,7 +83,7 @@ export default function Overview() {
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>같은 말이 아닌 similarity와 meaning</h3>
+        <h3>쓰임이 비슷해도 뜻은 반대일 수 있다</h3>
         <p className="leading-8">
           같은 문맥에 자주 나오는 단어에는 synonym만 있는 것이 아니라 antonym도
           섞여 있다. “온도가 높다”와 “온도가 낮다”는 많은 context를 공유하지만
@@ -93,10 +92,10 @@ export default function Overview() {
           proximity라고만 부르고, 의미 동일성으로 부풀리지 않는다.
         </p>
         <p>
-          text가 vocabulary item과 ID로 바뀌는 과정이 낯설면 먼저
-          <Link to="/cs/ai/tokenizer"> tokenizer 정본</Link>을, vector의 dot product와
-          norm이 낯설면 <Link to="/cs/ai/math-vectors-inner-products">벡터 정본</Link>을
-          보면 된다. 여기서는 그 위에서 “어떤 context를 관측했는가”를 중심 질문으로
+          글자가 어휘표의 항목과 번호로 바뀌는 과정이 낯설면
+          <Link to="/cs/ai/tokenizer"> 토크나이저를 설명한 글</Link>을 먼저 읽어 보자. 벡터의 내적과
+          길이는 <Link to="/cs/ai/math-vectors-inner-products">벡터와 내적을 다룬 글</Link>에서
+          확인할 수 있다. 여기서는 “어떤 문맥을 관찰했는가”를 중심 질문으로
           삼는다.
         </p>
       </div>

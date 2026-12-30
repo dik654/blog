@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ArticleLoadBoundary from "@/components/articles/article-load-boundary";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import type { ShortExplainerSpec } from "@/components/viz/short-explainer-types";
 import { getArticleFlow, loadArticleSpec } from "@/content/book-toc/flow/article-flow-loader";
@@ -18,14 +18,42 @@ import BookPosition, { ChapterFlow } from "./BookPosition";
 const LINK_CLASS =
   "flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-left text-base font-bold leading-6 text-foreground hover:border-primary";
 
+function focusSection(id: string) {
+  const section = document.querySelector<HTMLElement>(`#root [data-article-content] #${CSS.escape(id)}`);
+  const target = section?.querySelector<HTMLElement>("h2") ?? section;
+  if (target) {
+    if (!target.hasAttribute("tabindex")) {
+      target.tabIndex = -1;
+      target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
+    }
+    target.focus({ preventScroll: true });
+  }
+}
+
 function BigPicture({ category, slug, route }: { category: string; slug: string; route: string }) {
   const [spec, setSpec] = useState<ShortExplainerSpec | null>(null);
   const [status, setStatus] = useState<"loading" | "slow" | "failed" | "retrying">("loading");
   const [attempt, setAttempt] = useState(0);
   const restore = useRef<{ href: string; top: number } | null>(null);
   const [active, setActive] = useState(0);
+  const playback = useRef<{ pause: () => void }>(null);
+  const origin = useRef<{ key: string; button: HTMLButtonElement } | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
+  const navigation = useNavigationType();
+  useLayoutEffect(() => {
+    // 같은 글에서 뒤로·앞으로를 반복해도 보이는 위치부터 탭으로 읽게 한다.
+    // 외부에서 연 주소나 목차를 따라간 절은 이 그림이 초점을 바꾸지 않는다.
+    if (navigation !== "POP") return;
+    const id: unknown = location.state?.articleHeadTarget;
+    if (typeof id === "string" && location.hash === `#${id}`) {
+      focusSection(id);
+      return;
+    }
+    const from = origin.current;
+    if (!from || from.key !== location.key || location.hash) return;
+    if (from.button.isConnected && !from.button.closest("[inert]")) from.button.focus({ preventScroll: true });
+  }, [location.key, location.hash, location.state, navigation]);
   useEffect(() => {
     const controller = new AbortController();
     const entry = getArticleFlow(route)?.entry;
@@ -85,17 +113,26 @@ function BigPicture({ category, slug, route }: { category: string; slug: string;
     );
   }
   const scenes = found.entry.scenes;
-  const goTo = (id: string) => {
+  const goTo = (id: string, button: HTMLButtonElement) => {
+    playback.current?.pause();
+    // 직접 택한 절에만 초점을 보낸다. 스크롤과 기기별 머리글 높이는 ArticleHashAnchor가 처리한다.
+    focusSection(id);
     const hash = `#${id}`;
+    if (!location.hash) origin.current = { key: location.key, button };
     navigate(
       { pathname: location.pathname, search: location.search, hash },
-      { replace: window.location.hash === hash },
+      { replace: window.location.hash === hash, state: { articleHeadTarget: id } },
     );
   };
   return (
     <div data-article-big-picture={spec.id} className="min-w-0 [&>figure]:mb-3 [&>figure]:mt-0">
-      <ShortExplainer articleHead spec={spec} onSceneChange={setActive} />
-      <div data-article-head-targets className="mb-6 grid min-w-0">
+      <ShortExplainer articleHead spec={spec} onSceneChange={setActive} playbackRef={playback} />
+      <div
+        data-article-head-targets
+        className="mb-6 grid min-w-0"
+        onFocus={() => playback.current?.pause()}
+        onPointerDown={() => playback.current?.pause()}
+      >
         {scenes.map((scene, index) => (
           <div
             key={index}
@@ -108,7 +145,7 @@ function BigPicture({ category, slug, route }: { category: string; slug: string;
                 type="button"
                 data-flow-target
                 tabIndex={index === active ? undefined : -1}
-                onClick={() => goTo(scene.target as string)}
+                onClick={(event) => goTo(scene.target as string, event.currentTarget)}
                 className={`${LINK_CLASS} cursor-pointer ${index === active ? "" : "invisible"}`}
               >
                 <span className="min-w-0 flex-1 break-keep">

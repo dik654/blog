@@ -5,14 +5,14 @@ const STEPS = [
     id: "baseline",
     label: "기준선",
     track: "개념",
-    detail: "예측 시점과 범위를 먼저 고정하고, 차분·관성·충격으로 해석 가능한 기준선을 만듭니다.",
+    detail: "예측 시점과 범위를 먼저 정하고 차분과 관성, 충격으로 설명할 수 있는 기준선을 만든다.",
     href: "/cs/ai/arima",
   },
   {
     id: "neural",
     label: "신경망 적용",
     track: "실무",
-    detail: "같은 예측 계약을 윈도우·텐서·학습 절차로 옮기고 기준선보다 나은지 검증합니다.",
+    detail: "같은 예측 조건으로 입력 구간과 텐서를 만들고 모델을 학습해 기준선보다 나은지 확인한다.",
     href: "/cs/ai/lstm-timeseries",
   },
 ] as const;
@@ -20,15 +20,15 @@ const STEPS = [
 type TimeSeriesStep = (typeof STEPS)[number]["id"];
 
 const QUESTIONS: Record<TimeSeriesStep, string> = {
-  baseline: "미래 값을 예측하기 전에 어떤 정보 시점과 반복 구조를 먼저 고정해야 합니까?",
-  neural: "같은 예측 계약을 LSTM의 윈도우·텐서·학습 절차로 어떻게 옮겨야 합니까?",
+  baseline: "미래 값을 예측하려면 언제까지의 정보를 쓸 수 있고 어떤 구조가 반복되는지 어떻게 확인할까?",
+  neural: "같은 예측 조건을 유지하려면 LSTM의 입력 구간과 텐서, 학습 절차를 어떻게 정해야 할까?",
 };
 
 const FINDINGS: Record<TimeSeriesStep, string> = {
   baseline:
-    "ARIMA는 p·d·q만 고르는 기법이 아닙니다. 예측 시점·범위·사용 가능한 정보를 고정한 뒤 최소한의 차분으로 반복 구조를 드러내고, 미래 구간과 잔차에서 가정을 다시 확인하는 기준선입니다.",
+    "ARIMA를 쓸 때는 p·d·q를 고르기 전에 예측 시점과 범위, 사용할 수 있는 정보를 정한다. 최소한의 차분으로 반복 구조를 드러낸 뒤 미래 구간의 예측 결과와 잔차로 가정을 다시 확인한다.",
   neural:
-    "LSTM을 써도 예측 문제의 경계는 바뀌지 않습니다. 같은 시점·범위·특징으로 만든 윈도우에서 미래 정보 누출을 막고, ARIMA와 단순 기준선보다 실제로 나아지는 구간과 비용을 함께 확인해야 합니다.",
+    "LSTM으로도 같은 시점과 범위, 같은 특징을 써서 입력 구간에 미래 정보가 섞이지 않게 한다. ARIMA와 단순 기준선보다 어느 구간에서 예측이 나아지는지, 비용이 얼마나 드는지 함께 확인한다.",
 };
 
 const NEXT: Record<TimeSeriesStep, TimeSeriesStep | null> = {

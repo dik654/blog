@@ -103,7 +103,7 @@ assumptions={["유한한 분산을 말할 때는 E[Z²]가 유한해야 한다."
 <p>원래 분산을 모른 채 이 세 관측값으로 추정하려는 질문은 다르다. 같은 표본으로 평균도 구했기 때문에 그 평균에서 잰 거리는 작아지는 쪽으로 기운다. 독립이고 같은 분포에서 뽑은 n개에는 합을 n−1로 나누는 추정량을 쓰면 반복 평균에서 이 치우침을 없앨 수 있다.</p>
 <ExplainedFormula question="세 관측값으로 평균과 분산 추정량을 어떻게 구할까?" idea="먼저 같은 관측값으로 평균을 구한다. 그 평균에서 제곱 거리를 모은 뒤, 관측값 자체를 기술할지 원래 분산을 반복 평균에서 맞추는 추정값을 구할지에 따라 분모를 정한다." formula={String.raw`\bar Z_n=\frac1n\sum_{i=1}^n Z_i,\qquad s^2=\frac1{n-1}\sum_{i=1}^n(Z_i-\bar Z_n)^2`}
 annotatedFormula={String.raw`\begin{gathered}\bar Z_n=\frac1n\sum_{i=1}^n Z_i,\quad s^2=\frac{\sum_i(Z_i-\bar Z_n)^2}{\underbrace{n-1}_{\text{불편 추정의 분모}}}\\\bar z_3=\frac{1+2+3}{3}=2\\\text{세 값의 분산}=\frac23,\quad s^2=\frac2{3-1}=1\end{gathered}`}
-mobileFormula={String.raw`\begin{gathered}\bar Z_n=\frac1n\sum_{i=1}^n Z_i\\[8pt]s^2=\frac{\sum_i(Z_i-\bar Z_n)^2}{\underbrace{n-1}_{\text{불편 추정의 분모}}}\\[8pt]\bar z_3=\frac{1+2+3}{3}=2\\[8pt]\text{세 값의 분산}=\frac23,\ s^2=\frac2{3-1}=1\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}\bar Z_n=\frac1n\sum_{i=1}^n Z_i\\[8pt]s^2=\frac{\sum_i(Z_i-\bar Z_n)^2}{\underbrace{n-1}_{\text{불편 추정의 분모}}}\\[8pt]\bar z_3=\frac{1+2+3}{3}=2\\[8pt]\text{세 값의 분산}=\frac23\\[5pt]s^2=\frac2{3-1}=1\end{gathered}`}
 operations={[{expression:String.raw`(1-2)^2+(2-2)^2+(3-2)^2=2`,annotation:["두 계산은 같은 분자를 쓰고, 목표가 달라 분모만 다르게 고른다."]}]}
 terms={[{symbol:"n",name:"관측 수",description:"여기서는 3이며 n−1 추정량에는 n>1이 필요하다."},{symbol:"s²",name:"표본분산 추정량",description:"다시 뽑으면 값이 바뀌는 계산 규칙이다."}]}
 assumptions={["n−1의 불편성은 i.i.d. 표본과 유한한 모집단 분산을 전제한다.","관측값 자체의 기술적 분산을 구하는 질문에는 분모 n도 맞다."]} interpretation="이번 원래 분산은 1/2이다. 추정값 1이 2/3보다 이번 한 번에 더 가깝지는 않다. 불편성은 모든 표본에서 오차가 더 작다는 뜻이 아니다." />
@@ -115,7 +115,7 @@ assumptions={["n−1의 불편성은 i.i.d. 표본과 유한한 모집단 분산
 <p>왜 정확히 n−1일까? 각 Zᵢ−μ를 (Zᵢ−Z̄ₙ)+(Z̄ₙ−μ)로 나누어 제곱한다. 합을 내면 가운데 섞인 항에는 Σ(Zᵢ−Z̄ₙ)=0이 곱해져 사라진다. 표본의 가운데를 옮겨 맞춘 만큼, 원래 평균에서 잰 거리보다 n(Z̄ₙ−μ)²가 작아진다.</p>
 <ExplainedFormula question="n−1이라는 교정값을 기댓값으로 유도할 수 있을까?" idea="모집단 평균에서의 거리 합과 표본평균에서의 거리 합을 먼저 비교한다. i.i.d. 평균의 분산 σ²/n을 대입하면 덜 센 양의 기댓값이 σ² 하나다." formula={String.raw`\sum_i(Z_i-\bar Z_n)^2=\sum_i(Z_i-\mu)^2-n(\bar Z_n-\mu)^2`}
 annotatedFormula={String.raw`\begin{gathered}\sum_i(Z_i-\bar Z_n)^2=\sum_i(Z_i-\mu)^2-n(\bar Z_n-\mu)^2\\\mathbb E\!\left[\sum_i(Z_i-\bar Z_n)^2\right]=n\sigma^2-n\frac{\sigma^2}{n}=(n-1)\sigma^2\\n=3:\quad \mathbb E[\text{거리 합}]=2\cdot\frac12=1\end{gathered}`}
-mobileFormula={String.raw`\begin{gathered}\sum_i(Z_i-\bar Z_n)^2\\[8pt]=\sum_i(Z_i-\mu)^2\\{}-\underbrace{n(\bar Z_n-\mu)^2}_{\text{평균 이동분}}\\[8pt]\mathbb E\!\left[\sum_i(Z_i-\bar Z_n)^2\right]\\[8pt]=n\sigma^2-n\frac{\sigma^2}{n}=(n-1)\sigma^2\\[8pt]n=3:\ \mathbb E[\text{제곱합}]=2\cdot\tfrac12=1\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}\sum_i(Z_i-\bar Z_n)^2\\[8pt]=\sum_i(Z_i-\mu)^2\\{}-\underbrace{n(\bar Z_n-\mu)^2}_{\text{평균 이동분}}\\[8pt]\mathbb E\!\left[\sum_i(Z_i-\bar Z_n)^2\right]\\[8pt]=n\sigma^2-n\frac{\sigma^2}{n}\\[2pt]=(n-1)\sigma^2\\[8pt]n=3:\ \mathbb E[\text{제곱합}]\\[2pt]=2\cdot\tfrac12=1\end{gathered}`}
 operations={[{expression:String.raw`n(\bar Z_n-\mu)^2`,annotation:["μ 대신 표본평균에서 재서 덜 센 거리","기댓값은 n·σ²/n=σ², 딱 하나 분량","n=3, σ²=1/2면 거리 합 기댓값 2·1/2=1"]}]}
 terms={[{symbol:"Σ(Zᵢ−Z̄ₙ)",name:"편차의 합",description:"같은 값들의 평균을 빼므로 언제나 0이다."}]}
 assumptions={["n>1, 독립이고 같은 분포, 유한한 σ²이다.","E[Z̄ₙ]=μ이며 Var(Z̄ₙ)=σ²/n이라는 평균의 계산은 다음 절에서 유도한다."]} interpretation="분모 n으로 나눈 추정량의 기댓값은 (n−1)σ²/n이다. 이것이 작다는 말은 원래 σ²를 추정할 때의 편향을 뜻한다." />
@@ -129,7 +129,7 @@ assumptions={["n>1, 독립이고 같은 분포, 유한한 σ²이다.","E[Z̄ₙ
 <BSquaredCellsViz />
 <ExplainedFormula question="두 번 뽑은 평균의 흔들림은 얼마이고 B번이면 어떻게 될까?" idea="평균에서의 편차를 제곱해 펼친다. 서로 독립인 두 편차의 곱은 기댓값이 0이라 섞인 항이 사라지고 B개의 분산만 남는다." formula={String.raw`\operatorname{Var}(\bar Z_B)=\frac{1}{B^2}\sum_{i=1}^B\operatorname{Var}(Z_i)=\frac{\sigma^2}{B}`}
 annotatedFormula={String.raw`\begin{gathered}\bar Z_B=\frac1B\sum_i Z_i,\qquad \mathbb E[\bar Z_B]=\mu\\\operatorname{Var}(\bar Z_B)=\underbrace{\frac1{B^2}}_{\text{거리 배수의 제곱}}\underbrace{B\sigma^2}_{\text{독립 편차들의 합}}=\frac{\sigma^2}{B}\\B=2:\ \frac{1/2}{2}=\frac14,\quad B=16:\ \frac{1/2}{16}=\frac1{32}\end{gathered}`}
-mobileFormula={String.raw`\begin{gathered}\bar Z_B=\frac1B\sum_i Z_i,\quad\mathbb E[\bar Z_B]=\mu\\[8pt]\operatorname{Var}(\bar Z_B)=\underbrace{\frac1{B^2}}_{\text{배율 제곱}}\underbrace{B\sigma^2}_{\text{분산의 합}}=\frac{\sigma^2}{B}\\[8pt]B=2:\quad\frac{1/2}{2}=\frac14\\[8pt]B=16:\quad\frac{1/2}{16}=\frac1{32}\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}\bar Z_B=\frac1B\sum_i Z_i\\[5pt]\mathbb E[\bar Z_B]=\mu\\[8pt]\operatorname{Var}(\bar Z_B)=\underbrace{\frac1{B^2}}_{\text{배율 제곱}}\underbrace{B\sigma^2}_{\text{분산의 합}}\\[8pt]=\frac{\sigma^2}{B}\\[8pt]B=2:\quad\frac{1/2}{2}=\frac14\\[8pt]B=16:\quad\frac{1/2}{16}=\frac1{32}\end{gathered}`}
 operations={[{expression:String.raw`\mathbb E[(Z_i-\mu)(Z_j-\mu)]=\mathbb E[Z_i-\mu]\mathbb E[Z_j-\mu]=0\quad(i\ne j)`,annotation:["독립성으로 곱의 평균을 분리하며 각 편차의 평균은 0이다."]}]}
 terms={[{symbol:"B",name:"묶음 크기",description:"따로 뽑아 평균한 점수의 개수다."}]}
 assumptions={["독립이고 같은 유한 분산 σ²를 가진 값들을 같은 비중으로 평균한다.","독립은 충분조건이다. 섞인 편차의 곱 평균이 0인 더 넓은 경우에도 같은 분산 합이 가능하다."]} interpretation="B=1에서 16으로 늘리면 평균의 분산은 1/16배, 표준편차는 1/4배가 된다. 원래 한 점수의 분산 자체를 바꾼 것은 아니다." />
@@ -145,7 +145,7 @@ assumptions={["독립이고 같은 유한 분산 σ²를 가진 값들을 같은
 <p>오차가 ε 이상인 경우에는 오차 제곱도 ε² 이상이다. 따라서 전체 제곱 오차의 평균은 그 사건의 확률에 ε²를 곱한 값보다 작을 수 없다. 양변을 ε²로 나눈 것이 체비쇼프 부등식(Chebyshev inequality)의 생각이다.</p>
 <ExplainedFormula question="분산만으로 평균의 큰 오차 확률을 얼마나 제한할 수 있을까?" idea="큰 오차 사건이 제곱 오차 평균에 기여하는 최소량을 센다. i.i.d. 평균의 분산 σ²/B를 넣으면 고정된 허용 오차 밖의 확률 상한이 B와 함께 줄어든다." formula={String.raw`P(|\bar Z_B-\mu|\ge\varepsilon)\le\frac{\operatorname{Var}(\bar Z_B)}{\varepsilon^2}=\frac{\sigma^2}{B\varepsilon^2}`}
 annotatedFormula={String.raw`\begin{gathered}P(|\bar Z_B-\mu|\ge\varepsilon)\le\frac{\sigma^2}{B\varepsilon^2}\\\sigma^2=\frac12,\quad\varepsilon=\frac12:\quad \text{상한}=\frac2B\\B=2:\ 5/8\le1,\qquad B=16:\ P(\text{오차}\ge1/2)\le1/8\end{gathered}`}
-mobileFormula={String.raw`\begin{gathered}P(|\bar Z_B-\mu|\ge\varepsilon)\le\underbrace{\frac{\sigma^2}{B\varepsilon^2}}_{\text{확률의 상한}}\\[8pt]\sigma^2=\frac12,\quad\varepsilon=\frac12,\quad\text{상한}=\frac2B\\[8pt]B=2:\quad5/8\le1\\[8pt]B=16:\quad P(\text{절대 오차}\ge\tfrac12)\le\tfrac18\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}P(|\bar Z_B-\mu|\ge\varepsilon)\\[4pt]\le\underbrace{\frac{\sigma^2}{B\varepsilon^2}}_{\text{확률의 상한}}\\[8pt]\sigma^2=\frac12,\quad\varepsilon=\frac12\\[4pt]\text{상한}=\frac2B\\[8pt]B=2:\quad5/8\le1\\[8pt]B=16:\\[4pt]P(\text{절대 오차}\ge\tfrac12)\le\tfrac18\end{gathered}`}
 operations={[{expression:String.raw`\mathbb E[(\bar Z_B-\mu)^2]\ge\varepsilon^2 P(|\bar Z_B-\mu|\ge\varepsilon)`,annotation:["큰 오차인 경우의 기여만 남기면 전체 평균보다 작거나 같다."]}]}
 terms={[{symbol:"ε",name:"허용 오차",description:"B와 함께 바꾸지 않는 양수다. 여기서는 0.5점이다."}]}
 assumptions={["공통 평균 μ와 유한 분산 σ²를 가진 i.i.d. 값이다.","확률 상한이 1보다 크면 항상 참인 상한 1로 줄일 수 있다."]} interpretation="B가 커질 때 모든 고정 ε>0에 대해 이 상한이 0으로 간다. 이것이 유한 분산 조건에서 큰 수의 법칙을 증명하는 경로이며, 유한 B의 오차 0을 약속하지는 않는다." />
@@ -198,7 +198,7 @@ assumptions={["원문의 유한 분산과 i.i.d. 조건을 유지한다.","강�
 <p>Robbins와 Monro의 1951년 논문은 기대 응답 M(x)가 목표 α와 같아지는 위치를 찾는다. 종이 401쪽 식 (7)은 관측 응답 yₙ을 받은 뒤 xₙ₊₁−xₙ=aₙ(α−yₙ)로 위치를 바꾼다. 현재 응답이 목표보다 크고 aₙ이 양수면 왼쪽으로 이동한다.</p>
 <ExplainedFormula question="같은 네 자료 중 작은 기울기 하나를 원문 갱신식에 넣으면 어디로 갈까?" idea="우리 조절값을 원문의 xₙ에, 뽑은 기울기를 yₙ에 대응시키고 목표 응답 α를 0으로 둔다. 원문 기호 θ는 목표 위치이므로 우리 조절값 θ와 구별한다." formula={String.raw`x_{n+1}-x_n=a_n(\alpha-y_n)`}
 annotatedFormula={String.raw`\begin{gathered}\text{원문 (7): }x_{n+1}-x_n=a_n(\alpha-y_n)\\x_n=-1.5,\ a_n=0.1,\ \alpha=0,\ y_n=-0.5\\x_{n+1}=-1.5+0.1(0-(-0.5))=-1.45\end{gathered}`}
-mobileFormula={String.raw`\begin{gathered}x_{n+1}-x_n=\underbrace{a_n(\alpha-y_n)}_{\text{한 번에 움직일 양}}\\[8pt]x_n=-1.5,\quad a_n=0.1\\[8pt]\alpha=0,\quad y_n=-0.5\\[8pt]x_{n+1}=-1.5+0.1(0-(-0.5))\\[8pt]=-1.45\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}x_{n+1}-x_n=\underbrace{a_n(\alpha-y_n)}_{\text{한 번에 움직일 양}}\\[8pt]x_n=-1.5,\quad a_n=0.1\\[8pt]\alpha=0,\quad y_n=-0.5\\[8pt]x_{n+1}=-1.5\\[2pt]{}+0.1(0-(-0.5))\\[8pt]=-1.45\end{gathered}`}
 operations={[{expression:String.raw`y_n=x_n+1=-0.5`,annotation:["같은 네 aᵢ 중 1을 뽑아 현재 위치 −1.5에서 기울기를 구했다."]}]}
 terms={[{symbol:"aₙ",name:"원문의 양수 보폭",description:"본문의 자료 값 aᵢ와 다른 기호다. 여기서는 학습률 0.1에 대응한다."},{symbol:"α",name:"목표 응답",description:"기울기 0인 위치를 찾으려고 0으로 둔다."}]}
 assumptions={["설명용 한 번의 대수적 갱신에 원문 식을 적용한다.","이 선형 기울기는 모든 실수 위치에서 전역 유계가 아니므로 원문 정리의 직접 사례라고 주장하지 않는다."]} interpretation="평균 기울기는 0.5여도 이번에 뽑은 기울기는 −0.5다. 원문 한 번의 갱신식을 실행했다는 사실만으로 이번 손실 감소나 장기 수렴이 따라오지는 않는다." />
@@ -236,7 +236,7 @@ assumptions={["유한한 두 번째 모멘트와 같은 비중의 평균이다."
 <p>중요도 보정(importance correction)은 자료 i의 기울기에 목표 비중 1/4을 실제 선택 확률 qᵢ로 나눈 값을 곱한다. 그러면 선택 확률 qᵢ와 곱해졌을 때 기대 기여의 비중이 다시 1/4이 된다. 어떤 자료를 전혀 뽑지 않으면서 그 자료의 기여를 이 나눗셈으로 복원할 수는 없다.</p>
 <ExplainedFormula question="다르게 뽑되 같은 전체 목표를 유지하려면 무엇을 곱할까?" idea="실제로 뽑힐 비중과 보정 배수의 곱이 목표의 1/N이 되게 한다. 이 보정은 중심을 맞추지만 작은 선택 확률의 큰 배수는 흔들림을 키울 수도 있다." formula={String.raw`\tilde g_I=\frac{\nabla\ell_I(\theta)}{Nq_I},\qquad\mathbb E_q[\tilde g_I]=\frac1N\sum_i\nabla\ell_i(\theta)`}
 annotatedFormula={String.raw`\begin{gathered}\tilde g_I=\frac{\nabla\ell_I(\theta)}{Nq_I},\quad\mathbb E_q[\tilde g_I]=\sum_iq_i\frac{\nabla\ell_i(\theta)}{Nq_i}=\nabla L(\theta)\\\theta=0,\ q=(1/2,1/6,1/6,1/6):\\\tilde g=(1.5,3,3,1.5),\quad \mathbb E_q[\tilde g]=2\end{gathered}`}
-mobileFormula={String.raw`\begin{gathered}\tilde g_I=\frac{\nabla\ell_I(\theta)}{\underbrace{Nq_I}_{\text{선택 확률 보정}}}\\[8pt]\mathbb E_q[\tilde g_I]=\sum_iq_i\frac{\nabla\ell_i(\theta)}{Nq_i}\\[8pt]=\nabla L(\theta)\\[8pt]\theta=0,\quad q=(\tfrac12,\tfrac16,\tfrac16,\tfrac16)\\[8pt]\tilde g=(1.5,3,3,1.5),\quad\mathbb E_q[\tilde g]=2\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}\tilde g_I=\frac{\nabla\ell_I(\theta)}{\underbrace{Nq_I}_{\text{선택 확률 보정}}}\\[8pt]\mathbb E_q[\tilde g_I]=\sum_iq_i\frac{\nabla\ell_i(\theta)}{Nq_i}\\[8pt]=\nabla L(\theta)\\[8pt]\theta=0\\[3pt]q=(\tfrac12,\tfrac16,\tfrac16,\tfrac16)\\[8pt]\tilde g=(1.5,3,3,1.5)\\[5pt]\mathbb E_q[\tilde g]=2\end{gathered}`}
 operations={[{expression:String.raw`(1/2)1.5+(1/6)3+(1/6)3+(1/6)1.5=2`,annotation:["보정된 값도 실제 q의 비중으로 평균해야 목표 2가 나온다."]}]}
 terms={[{symbol:"qᵢ",name:"선택 확률",description:"자료 i를 실제로 뽑는 확률이다."}]}
 assumptions={["목표에 기여하는 모든 자료의 선택 확률이 양수이며 정확한 qᵢ를 쓴다.","목표 손실은 자료 N개의 균등 평균이고 θ를 고정한다."]} interpretation="다른 목표 가중치를 원한다면 먼저 그 목표부터 적어야 한다. 모든 sampler 차이를 무조건 오류라고 부르지는 않는다." />

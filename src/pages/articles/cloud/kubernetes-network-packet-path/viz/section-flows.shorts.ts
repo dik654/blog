@@ -30,7 +30,7 @@ export const KP_OVERVIEW: ShortExplainerSpec = {
     },
     {
       label: "timeout",
-      title: "timeout은 멈춘 곳을 말해 주지 않는다",
+      title: "시간 초과만으로는 어디에서 멈췄는지 알 수 없다",
       subtitle: "더 확인해야 할 때",
       diagram: {
         nodes: [N("req", "요청 하나", "timeout", C[0], R[0], "warn"), N("app", "응답한 곳", "없음", C[1], R[0], "muted"), N("stop", "멈춘 곳", "주소·route", C[0], R[1], "warn"), N("more", "남은 후보", "정책·listener", C[1], R[1], "warn")],
@@ -109,7 +109,7 @@ export const KP_CASE: ShortExplainerSpec = {
   scenes: [
     {
       label: "보냄",
-      title: "client는 가상 주소로 GET을 보낸다",
+      title: "클라이언트는 가상 주소로 GET을 보낸다",
       subtitle: "GET /items/42",
       diagram: { nodes: [N("cli", "client", "10.244.1.12", C[0], R[0], "accent"), N("vip", "가상 주소", "10.96.20.15", C[1], R[0]), N("get", "보낸 요청", "GET /items/42", C[1], R[1])], edges: [{ from: "cli", to: "vip" }, { from: "vip", to: "get" }], pulses: [{ from: "cli", to: "vip", kind: "request" }] },
       takeaway: "**client**의 목적지는 **가상 주소**다",
@@ -118,7 +118,7 @@ export const KP_CASE: ShortExplainerSpec = {
     },
     {
       label: "선택",
-      title: "준비된 server 하나가 실제 목적지가 된다",
+      title: "준비된 서버 하나가 실제 목적지가 된다",
       subtitle: "node B의 Pod",
       diagram: { nodes: [N("cli", "client", "10.244.1.12", C[0], R[0]), N("vip", "가상 주소", "10.96.20.15", C[1], R[0], "muted"), N("back", "선택된 Pod", "10.244.2.34", C[1], R[1], "accent")], edges: [{ from: "cli", to: "vip" }, { from: "vip", to: "back" }], pulses: [{ from: "vip", to: "back", kind: "request" }], highlight: ["back"] },
       takeaway: "**선택된 Pod**는 10.244.2.34의 8080이다",
@@ -198,7 +198,7 @@ export const KP_MTU: ShortExplainerSpec = {
   scenes: [
     {
       label: "header",
-      title: "감싸려면 바깥 header 자리가 필요하다",
+      title: "패킷을 감싸려면 바깥쪽 헤더를 넣을 공간이 필요하다",
       subtitle: "한도 1500 B",
       diagram: { nodes: [WIRE(), HEAD("accent"), INNER("base", "1500 B")], edges: [{ from: "head", to: "wire" }, { from: "head", to: "inner" }], highlight: ["head"] },
       takeaway: "**바깥 header**도 **물리망** 한도 안에 든다",

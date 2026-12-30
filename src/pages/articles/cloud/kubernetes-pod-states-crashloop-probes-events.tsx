@@ -26,7 +26,7 @@ export default function KubernetesPodStatesCrashloopProbesEventsArticle() {
     <>
       <div className="space-y-16">
         <section id="overview" data-teach-level="S" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">1. RESTARTS 200인 CrashLoopBackOff Pod는 지금 무엇을 하고 있을까?</h2>
+          <h2 className="mb-6 text-2xl font-bold">1. RESTARTS가 200인 Pod는 왜 CrashLoopBackOff로 표시될까?</h2>
           <ShortExplainer spec={PODSTATE_OVERVIEW} />
           <KubernetesSeriesLocator current="health" question="Pod가 목표 상태에 닿지 못했을 때 현재 단계와 실패 원인은 어디에 남을까?" bridge="checkout Pod가 어느 단계에서 멈췄는지 Condition과 Event로 찾는 방법을 확대한다." />
           <div className={prose}>
@@ -102,7 +102,7 @@ export default function KubernetesPodStatesCrashloopProbesEventsArticle() {
         </section>
 
         <section id="pending-two-kinds" data-teach-level="1" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 두 종류의 Pending: 노드가 없거나, 있는데 못 뜨거나</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. Pending인 Pod에 노드가 배정됐는지부터 확인한다</h2>
           <PendingBranchViz />
           <div className={prose}>
             <p>
@@ -119,14 +119,14 @@ export default function KubernetesPodStatesCrashloopProbesEventsArticle() {
             </p>
             <p>이미지 실패는 두 단어로 나타나는데, 방금 실패한 순간은 ErrImagePull이고 재시도를 미루는 동안은 ImagePullBackOff다. 미루는 간격은 CrashLoopBackOff와 같은 장부 구조를 써서 10초에서 300초까지 두 배씩 늘어난다. 이미지 이름이 틀리면 InvalidImageName, imagePullPolicy가 Never인데 노드에 이미지가 없으면 ErrImageNeverPull이 뜨며, 이 둘은 기다려도 낫지 않는다.</p>
             <p>그러니 Pending을 보면 먼저 <code>kubectl get pod -o wide</code>로 NODE 열이 비었는지 본다. 비었으면 scheduler의 event를, 채워졌으면 그 노드 kubelet이 남긴 event를 읽는다. </p>
-            <p>이 열 하나가 고칠 곳을 가른다. 비어 있으면 scheduler 쪽의 requests·affinity·taint를, 채워져 있으면 노드 쪽의 CNI·스토리지·레지스트리 인증을 손본다. 다만 노드 쪽 갈래에 남은 InvalidImageName과 ErrImageNeverPull은 CNI·스토리지·레지스트리 인증이 아니라 Pod spec의 이미지 이름이나 imagePullPolicy를 고쳐야 한다.</p>
+            <p>NODE가 비어 있으면 자원 요청량(requests)과 노드 선호 조건(affinity), 노드의 배치 제약(taint)을 확인한다. 노드가 정해졌다면 CNI와 스토리지, 레지스트리 인증을 확인한다. InvalidImageName이나 ErrImageNeverPull이 보이면 Pod 설정에서 이미지 이름이나 imagePullPolicy를 고친다.</p>
           </div>
           {code("pending-waiting-doc", "Pending과 Waiting을 나눈 문서")}
           {code("image-pull-errors", "ErrImagePull · ImagePullBackOff 정의")}
         </section>
 
         <section id="names" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. 컨테이너 상태는 Waiting·Running·Terminated 셋, 단어는 reason</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. Waiting·Running·Terminated는 상태이고 reason은 그 이유다</h2>
           <ContainerStateViz />
           <div className={prose}>
             <p>앞 절의 단어들이 데이터 모델 어디에 있는지 짚어 보자. Pod의 status.containerStatuses[]에는 컨테이너마다 state(현재)와 lastState(직전)가 있고, 둘 다 Waiting·Running·Terminated 중 하나다. 이 가운데 Waiting과 Terminated에는 reason 문자열이 붙는다.
@@ -143,7 +143,7 @@ export default function KubernetesPodStatesCrashloopProbesEventsArticle() {
         </section>
 
         <section id="backoff-mechanism" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. kubelet은 재시작 직전에 다음 대기를 두 배로 적고 FinishedAt부터 센다</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. kubelet은 재시작 전에 다음 대기 시간을 두 배로 정하고 FinishedAt부터 센다</h2>
           <BackoffWindowViz />
           <div className={prose}>
             <p>
@@ -181,7 +181,7 @@ export default function KubernetesPodStatesCrashloopProbesEventsArticle() {
         </section>
 
         <section id="probes" data-teach-level="4" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. 1초 timeout·10초 주기·3회, 기본값 probe는 30초면 재시작한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 주기 10초, 제한 시간 1초인 검사에서 3회 연속 실패를 확인하는 데 최대 약 30초가 걸린다</h2>
           <ProbeWindowViz />
           <div className={prose}>
             <p>
@@ -191,7 +191,7 @@ export default function KubernetesPodStatesCrashloopProbesEventsArticle() {
               그러니 아무 숫자도 적지 않은 liveness는 10초마다 한 번 검사해 1초 안에 답이 없으면 실패로 세고, 연속 세 번 실패하면 컨테이너를 죽여 재시작시킨다. 응답이 멈춘 순간부터 재면 최대 약 30초다. 첫 실패 검사가 이미 진행 중이라면 그 뒤 두 번(20초)과 timeout 1초면 되지만, 직전 검사가 성공한 바로 뒤에 멈추면 첫 실패 검사까지 최대 10초를 더 기다려야 하기 때문이다.
             </p>
             <p>
-              readinessProbe는 같은 기본값으로 같은 검사를 하지만 결과가 다르다. 실패해도 죽이지 않고 Pod의 Ready 조건을 false로 바꿔 Service의 EndpointSlice에서 빼며, 한 번(successThreshold 1) 성공하면 돌아온다. 그렇다면 두 probe는 얽혀 있을까? 공식 문서는 서로 의존하지 않는다고 caution으로 적어 둔다. readiness가 실패해 트래픽을 안 받는 중에도 liveness는 따로 돌고, 실패하면 재시작된다.
+              readinessProbe의 기본 주기와 실패 기준도 같다. 검사에 실패하면 Pod의 Ready 조건이 false가 된다. 보통 Service가 사용하는 EndpointSlice에서도 준비되지 않은 상태로 표시돼 새 트래픽을 받지 않는다. 한 번 성공하면 다시 준비 상태가 된다(successThreshold 1). 공식 문서에 따르면 두 검사는 서로 독립적이다. 트래픽을 받지 않는 중에도 livenessProbe가 계속 돌며 연속 실패 기준에 도달하면 컨테이너가 재시작된다.
             </p>
             <p>startupProbe는 liveness를 미루는 장치다. 뜨는 데 오래 걸리는 앱에 liveness의 initialDelaySeconds를 크게 잡으면 그만큼 교착 감지가 늦어진다. 대신 같은 검사를 startupProbe에 failureThreshold 30 · periodSeconds 10으로 두면, 최대 300초 동안 liveness가 꺼져 있다가 startup이 한 번 성공한 순간부터 liveness가 넘겨받는다.
             </p>
@@ -219,7 +219,7 @@ export default function KubernetesPodStatesCrashloopProbesEventsArticle() {
         </section>
 
         <section id="restart-storm" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. liveness가 DB를 확인하면 DB 30초 장애가 서비스 전체 재시작이 된다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. livenessProbe로 DB를 검사하면 30초 장애가 전체 서비스 재시작으로 번질 수 있다</h2>
           <ProbeStormViz />
           <div className={prose}>
             <p>
@@ -245,7 +245,7 @@ export default function KubernetesPodStatesCrashloopProbesEventsArticle() {
         </section>
 
         <section id="events" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. 1시간 뒤 사라지고, 묶이고, 25개 뒤엔 5분에 하나인 Event</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. 이벤트는 왜 1시간 뒤 사라지고 25개 뒤에는 5분에 하나씩 보일까?</h2>
           <EventFilterViz />
           <div className={prose}>
             <p>
@@ -318,7 +318,7 @@ export default function KubernetesPodStatesCrashloopProbesEventsArticle() {
         </section>
 
         <section id="review-questions" data-teach-level="review" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">12. 같은 컨테이너로 다음 시계를 예상해 보자</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. 같은 컨테이너가 다음에 재시작할 시각을 예상해 보자</h2>
           <ShortExplainer spec={PODSTATE_REVIEW} />
           <div className={prose}>
             <p>kubelet 설정으로 maxContainerRestartPeriod를 100초로 두면 3절의 컨테이너가 일곱 번 죽기까지의 대기 수열과 총 대기 시간은 어떻게 바뀔까? 만료 600초도 바뀔까? (답: 3·6·10절)</p>

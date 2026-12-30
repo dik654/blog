@@ -135,7 +135,12 @@ export function createArticleHeadChecks() {
     }
     const box = svg.getBoundingClientRect();
     if (box.top + scrollY < header() || box.bottom + scrollY > innerHeight) throw Error("그림이 첫 화면을 벗어난다");
-    return { top: Math.round(box.top + scrollY), bottom: Math.round(box.bottom + scrollY), ref };
+    const subtitle = all(figure, '[data-se-text="subtitle"]').find(visible);
+    const ordinal = clean(subtitle?.innerText).match(/^(?:제\s*)?(\d{1,2})\s*절(?=\s|[·:|]|$)/u)?.[1];
+    return {
+      top: Math.round(box.top + scrollY), bottom: Math.round(box.bottom + scrollY), ref,
+      sectionNumber: ordinal === undefined ? null : Number(ordinal),
+    };
   }
 
   const review = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|prediction-questions|sources|references|learning-contract)$/;
@@ -162,7 +167,7 @@ export function createArticleHeadChecks() {
     const ids = [], missing = [], unowned = [];
     for (const h2 of all(content, "h2").filter(bodyTitle)) {
       const section = h2.closest("section");
-      if (review.test(section?.id)) continue;
+      if (review.test(section?.id) && !section.hasAttribute("data-article-main")) continue;
       if (!section?.id || !content.contains(section)) {
         unowned.push(clean(h2.innerText).slice(0, 60));
         continue;
@@ -202,7 +207,23 @@ export function createArticleHeadChecks() {
     if (top <= bar || top > Math.max(120, bar + 48) || !shown(h2)) return null;
     const title = h2.getBoundingClientRect();
     if (title.top < bar || title.bottom > innerHeight || !clean(h2.innerText) || !hasPicture(firstViz(section, h2))) return null;
-    return { target, top: Math.round(top), titleTop: Math.round(title.top) };
+    // 제목과 바로 앞 표지에서만 절 번호를 읽는다. 1.5 같은 본문 수치와 재생 순서는 제외한다.
+    const marker = h2.previousElementSibling;
+    const heading = clean(h2.innerText);
+    const lead = visible(marker) && marker.matches("p,span,div,strong") ? clean(marker.innerText) : "";
+    const ordinal = heading.match(/^(?:부품\s*|제\s*)?(\d{1,2})(?:절(?=\s|$)|\.(?!\d)|\s*[·:)])/u)?.[1]
+      ?? lead.match(/^(\d{1,2})\s*[·:]/u)?.[1];
+    return {
+      target, top: Math.round(top), titleTop: Math.round(title.top),
+      sectionNumber: ordinal === undefined ? null : Number(ordinal),
+    };
   }
   return { position, scene, sections, arrival };
+}
+
+export function checkArticleSectionNumber(scene, arrival) {
+  if (scene.sectionNumber == null || arrival.sectionNumber == null) return;
+  if (scene.sectionNumber !== arrival.sectionNumber) {
+    throw Error("그림은 " + scene.sectionNumber + "절을 가리키고 본문에는 " + arrival.sectionNumber + "절로 표시된다");
+  }
 }

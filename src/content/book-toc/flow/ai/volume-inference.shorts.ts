@@ -16,15 +16,15 @@ const P4 = (tone: ShortNode["tone"] = "muted"): ShortNode => ({ id: "p4", label:
 export const INFERENCE_VOLUME_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-inference-vol",
   tag: "2권 추론 인프라",
-  question: "서버에 들어온 요청 하나는 2권의 네 부를 어떻게 지나갈까?",
+  question: "모델을 서버에서 돌리려면 어떤 준비가 필요할까?",
   scenes: [
     {
       label: "도착",
-      title: "토큰이 된 요청 하나가 서빙 서버 앞에 도착한다",
+      title: "서버는 질문의 토큰 번호를 받아 답을 계산한다",
       subtitle: "권의 흐름: 서버 한 대에서 운영까지",
       diagram: { nodes: [REQ("토큰이 된 요청"), P1(), P2(), P3(), P4()], zoom: ZOOM, highlight: ["req"] },
-      takeaway: "**요청 하나**가 네 부를 차례로 지나간다",
-      narration: "1권에서 토큰이 된 요청 하나가 서버 앞에 도착한다. 2권은 이 요청이 서버 한 대에서 클러스터와 운영까지 이어지는 길을 따라 만든 모델을 어떻게 돌리는지 본다.",
+      takeaway: "**요청 하나**로 서버의 지연과 메모리 사용량을 잰다",
+      narration: "2권은 요청 하나에 담긴 질문을 서버 한 대에서 처리하는 데서 출발한다. 더 큰 모델을 돌리려면 GPU 여러 장을 어떻게 이을지, 어떤 장비가 필요할지 정해야 한다. 클러스터를 갖춘 뒤에는 운영 중인 서비스의 응답 시간과 비용을 잰다.",
       mentions: ["요청 하나", "서버 한 대", "운영"],
     },
     {
@@ -44,7 +44,7 @@ export const INFERENCE_VOLUME_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "2부",
-      title: "한 장에 안 들어가면 GPU와 서버를 여럿으로 나눈다",
+      title: "한 장에 담기 어려운 모델은 여러 GPU에 나눈다",
       subtitle: "다음 층에서 확대: 2부의 네 장",
       diagram: {
         nodes: [REQ("나뉜 GPU로"), P1(), P2("accent"), P3(), P4()],
@@ -54,7 +54,7 @@ export const INFERENCE_VOLUME_FLOW_SHORT: ShortExplainerSpec = {
         highlight: ["p2"],
       },
       takeaway: "**GPU 여러 장**은 나누는 방법과 그 사이의 길이 문제다",
-      narration: "모델이 GPU 한 장에 안 들어가거나 서버 한 대로 모자라면 GPU 여러 장에 나눈다. 요청 하나가 나뉜 조각을 지나려면 GPU 사이와 서버 사이의 통신 길이 필요하다.",
+      narration: "요청 하나를 처리할 모델이 한 장에 들어가지 않으면 GPU 여러 장에 나누고, 서버 한 대로 모자라면 서버 사이도 연결한다. 모델을 나눌 때와 복제할 때 어떤 데이터가 오가는지 비교한다.",
       mentions: ["GPU 여러 장", "요청 하나"],
     },
     {

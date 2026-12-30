@@ -17,7 +17,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "좁은 폭",
         title: "Kimi K3 칸에서 갈라져 전문가 폭의 축만 확대한다",
-        subtitle: "1절 · 19장의 곁가지",
+        subtitle: "00절 · 19장의 곁가지",
         add: [
           ["req", "토큰 하나", "폭 7168", 0, 0],
           ["kimi", "Kimi K3", "19장의 칸", 1, 0, "muted"],
@@ -31,7 +31,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "큰 값 누르기",
         title: "곱하기 전에 두 가지를 각각 천장 아래로 누른다",
-        subtitle: "2절 · SiTU의 cap 4와 25",
+        subtitle: "01절 · SiTU의 cap 4와 25",
         add: [["cap", "값 누르기", "곱 100 이내", 0, 1]],
         link: [["narrow", "cap"]],
         focus: ["cap"],
@@ -41,7 +41,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "부하 맞춤",
         title: "붐비는 전문가의 문턱을 옮겨 다음 step에 나눠 받는다",
-        subtitle: "3절 · 목표 q=2 예",
+        subtitle: "02절 · 목표 q=2 예",
         add: [["load", "부하 맞춤", "다음 step에", 0, 2]],
         link: [["cap", "load"]],
         focus: ["load"],
@@ -51,7 +51,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "셋을 함께",
         title: "폭과 값과 부하를 서로 다른 실패로 적어 둔다",
-        subtitle: "4절 · 세 장치의 조합",
+        subtitle: "03절 · 세 장치의 조합",
         add: [["all", "세 장부", "폭·값·부하", 1, 2, "store"]],
         link: [["load", "all"]],
         focus: ["all"],

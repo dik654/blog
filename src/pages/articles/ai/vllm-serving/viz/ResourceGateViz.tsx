@@ -21,7 +21,7 @@ export default function ResourceGateViz() {
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">THREE HARD GATES</p>
         <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
-          세 예산을 모두 통과한 token만 model execution에 들어간다
+          세 가지 예산을 모두 충족한 토큰만 모델이 처리한다
         </h3>
       </figcaption>
       <div className="grid gap-4 p-5 sm:p-7 grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))]">

@@ -1,5 +1,5 @@
 // 장면 1 overview, 장면 2 geometry, 장면 3 margin, 장면 4 mining, 장면 5 return-map
-/** 글 머리 큰 그림: ai/triplet-metric-learning. 10장 대조 학습 글의 곁가지다. 구체물은 요청 하나(SKU-42 정면 사진 A₁)이고 거리는 본문의 설명용 가정이다. */
+/** 글 머리 큰 그림: ai/triplet-metric-learning. 10장 대조 학습 글의 곁가지다. 구체물은 기준 사진(SKU-42 정면 사진 A₁)이고 거리는 본문의 설명용 가정이다. */
 import type { ShortExplainerSpec, ShortNode, ShortZoom } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
@@ -16,7 +16,7 @@ const SLOTS = [
 
 /** 첫 상자에서 시작해 상자를 하나씩 잇는다. on은 이번 장면에서 강조할 상자 번호(0부터)이고, 생략하면 마지막 상자다. */
 function flow(role: string, boxes: readonly Box[], on = boxes.length - 1) {
-  const nodes: ShortNode[] = [{ id: "start", label: "요청 하나", role, x: C[0], y: R[0], tone: on < 0 ? "accent" : "base" }];
+  const nodes: ShortNode[] = [{ id: "start", label: "기준 사진", role, x: C[0], y: R[0], tone: on < 0 ? "accent" : "base" }];
   boxes.forEach(([label, r], i) => nodes.push({ id: SLOTS[i].id, label, role: r, x: SLOTS[i].x, y: SLOTS[i].y, tone: i === on ? "accent" : "base" }));
   const edges = boxes.map((_, i) => ({ from: i === 0 ? "start" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const active = on >= 0 ? edges[on] : undefined;
@@ -34,7 +34,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · anchor와 두 후보",
       diagram: flow("SKU-42 정면", [["A₂와 D₁", "d² 0.4와 0.5"]]),
       takeaway: "**A₂와 D₁**의 거리를 견준다",
-      narration: "요청 하나는 SKU-42 정면 사진이다. 여기서 A₂와 D₁까지 거리를 재면 d² 0.4와 0.5가 나온다.",
+      narration: "SKU-42 정면을 찍은 사진을 기준 사진으로 삼는다. 여기서 A₂와 D₁까지 거리를 재면 d² 0.4와 0.5가 나온다.",
       mentions: ["SKU-42 정면", "A₂와 D₁", "d² 0.4와 0.5"],
     },
     {

@@ -139,7 +139,7 @@ export default function KubernetesControllersReconcileDeploymentJobArticle() {
         </section>
 
         <section id="names" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. 차이를 줄이는 반복은 reconcile, 상태를 보는 방식은 level-triggered</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. 현재 상태를 기준으로 차이를 줄이는 조정 루프</h2>
           <LevelTriggeredViz />
           <div className={prose}>
             <p>
@@ -177,7 +177,7 @@ export default function KubernetesControllersReconcileDeploymentJobArticle() {
         </section>
 
         <section id="edit-pod" data-teach-level="3" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. 소유된 Pod는 edit해도 그대로이고, 라벨을 빼면 Pod가 하나 더 생긴다</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 소유자가 있는 Pod를 직접 수정할 때와 라벨을 지울 때의 차이</h2>
           <ClaimPodsViz />
           <div className={prose}>
             <p>
@@ -285,7 +285,7 @@ export default function KubernetesControllersReconcileDeploymentJobArticle() {
         </section>
 
         <section id="source-deployment" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. 해시로 세대를 나누고 늘리거나 줄이거나 조건만 적는 Deployment 원문</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. Deployment 컨트롤러는 해시로 세대를 구분한 뒤 언제 복제본 수를 바꿀까?</h2>
           <ShortExplainer spec={CTRL_SRC_DEPLOY} />
           <div className={prose}>
             <p>
@@ -357,7 +357,7 @@ export default function KubernetesControllersReconcileDeploymentJobArticle() {
         </section>
 
         <section id="boundary" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">11. 자동 롤백 대신 남는 Condition과 Event</h2>
+          <h2 className="mb-6 text-2xl font-bold">11. 자동 롤백이 없을 때 Condition과 Event를 확인한다</h2>
           <ShortExplainer spec={CTRL_BOUNDARY} />
           <div className={prose}>
             <p>

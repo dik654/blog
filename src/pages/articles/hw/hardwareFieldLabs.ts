@@ -167,8 +167,8 @@ export const memoryFieldLab = hardwareLab({
 });
 
 export const powerCoolingFieldLab = hardwareLab({
-  title: "전력 입력이 열 제거와 rack 회로로 이어지는 원장",
-  question: "nameplate 합계로 넘기지 않고 실제 평균·피크·고장 상태를 전기와 냉각 양쪽에서 닫았는가?",
+  title: "랙 전원 회로와 냉각 용량을 함께 검토하는 표",
+  question: "평균·최대 부하와 고장 상태에서 실제 전력과 냉각 용량이 충분한지 확인했는가?",
   rows: [["node", "average·peak·power cap", "BMC/Redfish time series", "회로 부하"], ["rack", "A/B feed·breaker·phase balance", "rack PDU meter", "한 feed 고장"], ["cooling", "air/liquid 열 제거와 ΔT·flow", "sensor trend", "capacity margin"], ["failure", "PSU·fan·pump/CDU 경보", "alarm drill", "graceful shutdown"]],
   conclusion: "전력과 냉각은 사양표를 따로따로 보는 일이 아니다. 같은 시간축에서 입력 kW와 제거한 열, 남은 margin을 맞춰 보는 하나의 검수다.",
   evidenceTitle: "BMC power와 rack PDU, 냉각 sensor를 같은 부하 구간에서 읽는다",
@@ -183,8 +183,8 @@ export const powerCoolingFieldLab = hardwareLab({
 });
 
 export const siteReadinessFieldLab = hardwareLab({
-  title: "서버 도착 전에 건물 조건을 hold point로 닫는 원장",
-  question: "전력, 하중, 냉각, 동선, 배관, cable reach는 설치 전에 누가 서명하는가?",
+  title: "서버 도착 전에 건물의 설치 조건을 확인하는 표",
+  question: "전력과 하중, 냉각, 동선, 배관과 케이블 길이는 설치 전에 누가 확인하고 서명하는가?",
   rows: [["공간/하중", "rack footprint·static/rolling load", "도면·구조 검토", "반입·고정 승인"], ["전기", "회로·plug·A/B·grounding", "SLD·breaker schedule", "energization 승인"], ["냉각", "방식·capacity·water quality·leak", "MOP·sensor test", "heat load 승인"], ["동선/망", "door·lift·loading·fiber reach", "site survey", "납품·cabling 승인"]],
   conclusion: "site readiness는 체크박스를 채우는 일이 아니다. 장비가 도착하기 전에 미충족 조건을 stop-work로 만들고 담당자와 증거를 붙이는 과정이다.",
   evidenceTitle: "BMC가 켜지기 전에는 문서와 계측으로 검수한다",

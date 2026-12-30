@@ -31,7 +31,7 @@ export default function RLApproach() {
     <>
     <section id="rl-approach" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        경로 예시를 주는 SFT, 후보 사이의 선호를 바꾸는 RL
+        SFT로 풀이 예시를 보여 주고 강화 학습으로 후보 간 선호를 바꾼다
       </h2>
       <ShortExplainer spec={TWO_STAGE_HEAD_SHORT} />
 
@@ -51,7 +51,7 @@ export default function RLApproach() {
           probability를 높인다.
         </p>
         <p>
-          기초는 <Link to="/cs/ai/supervised-fine-tuning">SFT 정본</Link>, <Link to="/cs/ai/rlhf">RLHF 정본</Link>에서 확인할 수 있고, 구현 맥락은 <Link to="/cs/ai/open-r1">Open-R1 정본</Link>에서 이어진다.
+          기초는 <Link to="/cs/ai/supervised-fine-tuning">SFT 글</Link>, <Link to="/cs/ai/rlhf">RLHF 글</Link>에서 확인할 수 있고, 구현 맥락은 <Link to="/cs/ai/open-r1">Open-R1 글</Link>에서 이어진다.
         </p>
         <p>
           여기서 말하는 “reasoning”은 논문이 학습 데이터와 출력 형식으로 명시한 research trace다. 이 사례를 일반 제품이 숨겨진 chain-of-thought를 드러내야
@@ -62,7 +62,7 @@ export default function RLApproach() {
       </section>
 
       <section id="sft-start" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">1단계: SFT로 만드는 한국어 reasoning의 출발 분포</h2>
+      <h2 className="mb-6 text-2xl font-bold">1단계에서 SFT로 한국어 풀이의 초기 분포를 만든다</h2>
       <ShortExplainer spec={SFT_HEAD_SHORT} />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -90,7 +90,7 @@ export default function RLApproach() {
       </section>
 
       <section id="reward-mix" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">2단계: 서로 다른 목적을 reward 하나로</h2>
+      <h2 className="mb-6 text-2xl font-bold">2단계에서 여러 목표를 보상 하나에 담는다</h2>
       <RewardMixViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
@@ -195,7 +195,7 @@ export default function RLApproach() {
       </section>
 
       <section id="oracle-judge" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">oracle judge는 정답지일까, 두 번째 측정기일까</h2>
+      <h2 className="mb-6 text-2xl font-bold">정답을 참고하는 판정기의 결과도 검증해야 할까?</h2>
       <ShortExplainer spec={ORACLE_HEAD_SHORT} />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">

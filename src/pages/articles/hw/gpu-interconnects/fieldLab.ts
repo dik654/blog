@@ -50,7 +50,7 @@ const dcgm = { label: "NVIDIA DCGM diagnostics", href: "https://docs.nvidia.com/
 
 export const interconnectFieldLab = hardwareLab({
   title: "GPU 내부·노드 내부·노드 밖 경로를 분리하는 원장",
-  question: "NVLink가 있는 것과 실제 rank가 그 경로를 쓰는 것을 구분하는가?",
+  question: "NVLink가 있다는 사실과 실제 랭크가 그 경로를 쓰는지를 구분할 수 있는가?",
   rows: [["GPU topology", "GPU↔GPU NVLink/PCIe 경로", "nvidia-smi topo", "rank 배치"], ["CPU/NUMA", "GPU↔CPU affinity", "topo/numactl", "host staging 비용"], ["NIC", "GPU↔NIC proximity", "topo/lspci", "GPUDirect path"], ["transfer", "pair별 bandwidth·latency", "P2P test", "비정상 pair 격리"]],
   conclusion: "interconnect 이름이 말해 주는 것은 연결 가능성이고, 실제 배치와 성능은 topology와 pairwise transfer 결과가 말해 준다.",
   evidenceTitle: "GPU pair별 경로와 전송 결과를 함께 본다",

@@ -78,7 +78,7 @@ export const LVM_SHORT: ShortExplainerSpec = {
     },
     {
       label: "늘리기",
-      title: "/var가 찼다: 풀에서 더 준다",
+      title: "/var가 가득 차서 풀의 여유 공간을 더 할당한다",
       subtitle: "서버를 세우지 않고 명령 한 줄",
       diagram: {
         nodes: [cmd("lvextend -r -L +50G", "LV와 파일 시스템을 함께"), PV1, vg("풀 8TB · 남음 5.8T"), ROOT, lvVar("/var 150G", "accent"), DATA],

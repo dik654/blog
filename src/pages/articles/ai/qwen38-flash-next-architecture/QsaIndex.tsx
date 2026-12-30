@@ -12,7 +12,7 @@ import QsaBudgetThresholdViz from "./viz/QsaBudgetThresholdViz";
 export default function QsaIndex({ onCodeRef }: { onCodeRef: (key: string, ref: CodeRef) => void }) {
   return (
     <section id="qsa-index" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">희소 attention: 블록을 먼저 고르고 원본을 읽는다</h2>
+      <h2 className="mb-6 text-2xl font-bold">희소 어텐션은 블록을 먼저 고르고 원본을 읽는다</h2>
       <QsaIndexViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">

@@ -16,8 +16,7 @@ export default function VisionTaskArticle() {
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Vision task는 image에서 무엇을 답해야 하느냐에 따라 보존할 공간 축이
-          달라진다
+          이미지에서 어떤 답을 구하느냐에 따라 보존할 공간 정보가 달라진다
         </h2>
         <VisionTaskViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -56,14 +55,14 @@ export default function VisionTaskArticle() {
         <VisionFoundationLocator
           current="tasks"
           question="분류·탐지·분할은 같은 이미지에서 무엇을 하나의 답으로 볼까?"
-          fixture="하나의 feature tensor가 image별 class, object별 box, pixel별 mask로 바뀌는 출력 축을 비교한다."
+          fixture="특징 텐서 하나로 이미지별 범주, 물체별 상자, 픽셀별 마스크를 예측할 때 출력의 축이 어떻게 달라지는지 비교한다."
           parentHref="/cs/ai/cnn-receptive-fields"
           parentLabel="CNN의 연결 범위와 공간 해상도"
         />
       </section>
       <section id="output-shapes" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Prediction unit을 먼저 고르면 head의 output axis가 정해진다
+          예측할 단위를 고르면 출력 헤드의 축이 정해진다
         </h2>
         <ShortExplainer spec={SHAPES_HEAD_SHORT} />
         <ExplainedFormula
@@ -124,8 +123,7 @@ export default function VisionTaskArticle() {
       </section>
       <section id="preservation" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Downsampling이 지운 작은 물체와 경계는 head가 저절로 복원하지
-          못한다
+          해상도를 줄일 때 지워진 작은 물체와 경계는 출력 헤드만으로 복원하기 어렵다
         </h2>
         <StrideGridViz />
         <TermBreakdown
@@ -156,8 +154,7 @@ export default function VisionTaskArticle() {
       </section>
       <section id="release" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Classification accuracy 하나로는 채워지지 않는 다른 spatial task의
-          release evidence
+          위치까지 예측하는 모델을 출시하려면 분류 정확도 외에 무엇을 확인해야 할까?
         </h2>
         <ShortExplainer spec={RELEASE_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

@@ -76,7 +76,7 @@ export const TESTTIME_SHORT: ShortExplainerSpec = {
         highlight: ["hard"],
       },
       takeaway: "**어려운 문제**에서는 pretraining이 앞선다",
-      narration: "같은 논문은 난이도별 배분을 해도 어려운 문제에서는 test-time compute를 늘려도 pretraining 투자를 대신하지 못하고 pretraining이 유리하다고 밝혔다. 후보를 어떻게 만들고 고를지는 다음 글이 다룬다.",
+      narration: "같은 논문은 난이도별 배분을 해도 어려운 문제에서는 test-time compute를 늘려도 pretraining 투자를 대신하지 못하고 pretraining이 유리하다고 밝혔다. 후보를 만드는 방법과 고르는 방법은 여러 답을 비교하는 글에서 다룬다.",
       mentions: ["어려운 문제", "난이도별 배분"],
     },
   ],

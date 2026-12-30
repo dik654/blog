@@ -37,7 +37,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "두 임대",
       title: "유휴가 청구되는 쪽만 가동률로 나눈다",
-      subtitle: "2절 · 임대 두 종류",
+      subtitle: "1절 · 임대 두 종류",
       diagram: diagram([OWN("$4.24"), LEASE("$7.67"), ONDEMAND("$4.60 고정")], "own", "od", ["od"]),
       takeaway: "**필요 때 임대**와는 55.3%에서 만난다",
       narration: "필요 때 임대는 쓴 시간만 청구해 $4.60로 고정이다. 산 GPU와 만나는 가동률은 55.3퍼센트이고, 월 임대와는 어느 가동률에서도 만나지 않는다.",
@@ -48,7 +48,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "분모",
       title: "예비로 비운 몫은 팔 수 없다",
-      subtitle: "3절 · 분모에서 빼기",
+      subtitle: "2절 · 분모에서 빼기",
       diagram: diagram([OWN("두 대"), LEASE("$7.67"), ONDEMAND("$4.60 고정"), DENOM("한 대 몫")], "own", "denom", ["denom"]),
       takeaway: "**파는 양**이 한 대 몫이면 단가는 두 배다",
       narration: "두 대를 두고 한 대를 예비로 남기면 파는 양은 한 대 몫이다. 100만 토큰당 0.471달러가 0.942달러가 된다. 처리량과 월 비용은 가정이다.",
@@ -57,7 +57,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "다른 자",
       title: "API 청구서는 입력까지 센다",
-      subtitle: "4절 · 토큰 원가와 가격",
+      subtitle: "3절 · 토큰 원가와 가격",
       diagram: diagram([OWN("두 대"), LEASE("$7.67"), ONDEMAND("$4.60 고정"), DENOM("한 대 몫"), API("입력 비중")], "denom", "api", ["api"]),
       takeaway: "**외부 API** 값은 출력 단가 하나가 아니다",
       narration: "외부 API는 입력과 캐시 읽기, 출력의 단가가 다르다. 에이전트처럼 입력이 긴 부하는 청구서에서 입력 비중이 커서 출력 토큰 원가와 바로 견줄 수 없다.",
@@ -66,7 +66,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "변수",
       title: "전기요금보다 가동률이 크게 움직인다",
-      subtitle: "5절 · 결론을 흔드는 것",
+      subtitle: "4절 · 결론을 흔드는 것",
       diagram: diagram([OWN("두 대"), LEASE("$7.67"), ONDEMAND("$4.60 고정"), DENOM("한 대 몫"), API("입력 비중"), EXTRA("util", "가동률", "60→40%", C[0], R[2], "warn")], "util", "denom", ["util"]),
       takeaway: "**가동률**이 60→40%면 단가가 1.5배다",
       narration: "가동률은 파는 양에 그대로 들어가 60퍼센트가 40퍼센트가 되면 단가가 1.5배다. 전력 몫이 5~15퍼센트라면 전기요금 절반은 훨씬 작은 차이다.",
@@ -75,7 +75,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "판단",
       title: "결정은 실제 요청 로그가 있어야 한다",
-      subtitle: "6절 · 남는 것",
+      subtitle: "남는 것",
       diagram: diagram([OWN("두 대"), LEASE("$7.67"), ONDEMAND("$4.60 고정"), DENOM("한 대 몫"), API("입력 비중"), EXTRA("util", "가동률", "잰 값", C[0], R[2], "warn"), EXTRA("log", "요청 로그", "비율·목표", C[0], R[3], "store")], "log", "util", ["log"]),
       takeaway: "**요청 로그** 없이는 싸다고 말할 수 없다",
       narration: "입출력 비율을 요청 로그에서 재고 지연 목표를 정한 뒤 양쪽의 요청당 총비용을 계산한다. 가동률도 자기 것을 재야 산 GPU와 외부 API를 견줄 수 있다.",

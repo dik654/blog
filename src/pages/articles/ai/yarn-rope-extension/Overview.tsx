@@ -24,7 +24,7 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Context window를 늘리는 것과 긴 문맥을 잘 쓰는 것은 다르다
+        문맥 길이를 늘린 만큼 긴 입력을 잘 활용할 수 있을까?
       </h2>
 
       <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
@@ -71,7 +71,7 @@ export default function Overview() {
       <p>답은 <strong>아니요, 예, 아니요</strong>다. 입력 수용, 위치 일반화, 실제 task 성능과 serving 비용은 따로 검증해야 한다.</p>
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>지원 길이는 capability claim이지 품질 보증서가 아니다</h3>
+        <h3>지원 길이만으로 답의 품질을 알 수 없다</h3>
         <p>
           예를 들어 128K 입력을 받아도 앞부분과 끝부분만 활용하고 가운데 근거를
           놓칠 수 있다. 이 현상은 보통 <em>lost in the middle</em>이라고 부른다.

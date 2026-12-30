@@ -13,7 +13,7 @@ const TRIM: ShortNode = N("trim", "조각 줄이기", "덜 쓰는 조각 삭제"
 const TWO: ShortNode = N("two", "두 조각", "▁안+녕 −8.52", C[1], R[0]);
 const ONE: ShortNode = N("one", "한 조각", "▁안녕 −6.21", C[1], R[1], "accent");
 const VIT: ShortNode = N("vit", "Viterbi", "큰 쪽을 고름", C[0], R[1], "store");
-const SAMPLE: ShortNode = N("sample", "경로 뽑기", "학습에서만", C[1], R[2], "warn");
+const SAMPLE: ShortNode = N("sample", "경로 뽑기", "학습 예시", C[0], R[0], "base");
 
 export const UNIGRAM_SHORT: ShortExplainerSpec = {
   id: "tokenizer-unigram",
@@ -59,12 +59,16 @@ export const UNIGRAM_SHORT: ShortExplainerSpec = {
     },
     {
       label: "경로 뽑기",
-      title: "학습에서는 일부러 다른 경로를 뽑기도 한다",
-      subtitle: "서비스 인코딩은 항상 한 경로이다",
-      diagram: { nodes: [SP("▁안녕"), TWO, ONE, VIT, SAMPLE], edges: [{ from: "one", to: "sample", dashed: true }], highlight: ["sample"] },
-      takeaway: "**경로 뽑기**는 학습용이고 서비스는 **Viterbi**로 고정한다",
-      narration: "학습할 때는 확률에 따라 두 조각 같은 다른 경로를 뽑는 경로 뽑기를 쓸 수 있다. 서비스의 인코딩은 Viterbi로 한 경로를 고정하는 계약이므로 둘을 분리해 관리한다.",
-      mentions: ["경로 뽑기", "Viterbi", "두 조각"],
+      title: "학습할 때는 다른 경로도 뽑을 수 있다",
+      subtitle: "이 서비스에서는 Viterbi로 점수가 가장 높은 경로를 고른다",
+      diagram: {
+        nodes: [SAMPLE, TWO, { ...VIT, role: "서비스 예시" }, ONE],
+        edges: [{ from: "sample", to: "two", dashed: true }, { from: "vit", to: "one" }],
+        highlight: ["sample", "vit"],
+      },
+      takeaway: "학습 중에는 **두 조각**도 뽑을 수 있고, 이 서비스에서는 **한 조각**을 고른다",
+      narration: "학습할 때는 각 경로의 확률에 따라 하나를 뽑기도 한다. 그러면 ‘▁안’과 ‘녕’ 두 조각으로 나뉘는 경로도 뽑힐 수 있다. 이 서비스에서는 같은 입력을 언제나 같은 방식으로 나누기로 했다. Viterbi로 점수를 비교하면 −6.21이 −8.52보다 크므로 ▁안녕 한 조각을 고른다.",
+      mentions: ["Viterbi", "두 조각", "한 조각"],
     },
   ],
 };

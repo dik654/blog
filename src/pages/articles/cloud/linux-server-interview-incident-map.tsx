@@ -186,7 +186,7 @@ export default function LinuxServerInterviewIncidentMapArticle() {
         </section>
 
         <section id="need" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. 리눅스는 1993년부터 디스크를 기다리는 task도 부하로 센다</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. 리눅스는 1993년부터 디스크를 기다리는 작업도 부하에 포함한다</h2>
           <SwapCountViz />
           <div className={prose}>
             <p>다른 운영체제의 부하 숫자는 CPU를 쓰거나 기다리는 수만 세는 경우가 많고, 리눅스도 처음에는 그랬다. 1993년 10월 Matthias Urlichs가 커널 메일링 리스트에 "Load average broken ?"이라는 글과 함께 고친 코드를 올리면서 바뀌었다.</p>
@@ -277,7 +277,7 @@ export default function LinuxServerInterviewIncidentMapArticle() {
         </section>
 
         <section id="source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. 커널은 잠드는 순간 그 잠을 load에 넣을지 정한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 커널은 스레드가 대기에 들어갈 때 부하 계산에 포함할지 정한다</h2>
           <SleepMarkViz />
           <div className={prose}>
             <p>
@@ -356,7 +356,7 @@ export default function LinuxServerInterviewIncidentMapArticle() {
         </section>
 
         <section id="limits" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. load는 방향만 알려 주고 원인은 다섯 자원의 글이 닫는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 부하 평균으로 단서를 찾고 다섯 자원별로 원인을 좁힌다</h2>
           <ShortExplainer spec={LMAP_LIMITS} />
           <div className={prose}>
             <p>load average에는 분명한 한계가 있다. CPU와 디스크 대기를 섞고, TASK_IDLE은 빼며, 감쇠 때문에 늦게 반응하고, 컨테이너 안에서는 host 전체 값이 보일 수도 있다. Gregg의 결론처럼 같은 서버의 과거 값과 비교하는 추세 지표로 쓰는 편이 안전하다.</p>
@@ -364,7 +364,7 @@ export default function LinuxServerInterviewIncidentMapArticle() {
             60초 점검도 범위가 정해져 있다. 열 개 명령은 어느 자원인지를 고르는 데까지만 가며, 그 자원 안에서 무엇이 왜 막혔는지는 profile, 추적, 커널 코드로 내려가야
             한다. 이어지는 둘째 질문도 대개 그쪽을 향한다.
           </p>
-            <p>그 아래 단계는 다섯 글이 나눠 맡아, 각각 실제 장애 하나와 작은 숫자로 시작해 명령과 커널 코드까지 내려간다. 2절의 표에서 3~5곳에 나온 질문이 어느 글에서 끝나는지 아래에 적었다.</p>
+            <p>자원별 진단법은 아래 다섯 글에서 각각 장애 사례와 계산, 명령과 커널 코드로 살펴본다. 2절의 표에서 3~5곳에 공통으로 나온 질문을 관련 글에 연결했다.</p>
           </div>
           <ol className="not-prose my-6 space-y-3">
             {SERIES.map((item, index) => (

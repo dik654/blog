@@ -5,7 +5,7 @@ import SftDataViz from "./viz/SftDataViz";
 export default function DataContract() {
   return (
     <section id="data-contract" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">Demonstration은 prompt·response 문자열이 아니라 role·template·provenance가 있는 학습 example이다</h2>
+      <h2 className="mb-6 text-2xl font-bold">모범 응답을 학습에 쓰려면 대화자의 역할과 대화 형식, 출처까지 기록한다</h2>
       <ShortExplainer spec={DATA_HEAD_SHORT} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
@@ -23,19 +23,20 @@ export default function DataContract() {
       <div id="paper-flan" className="not-prose mt-8 scroll-mt-24 border-l border-border/80 pl-4">
         <p className="text-xs font-bold text-primary">논문 해설 · Finetuned Language Models Are Zero-Shot Learners</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            FLAN은 60개가 넘는 NLP task를 natural-language instruction template으로 표현해 137B pretrained model을
-            instruction-tune하고 unseen task type의 zero-shot 성능을 평가했다. instruction mixture가 중요하다는 점은 task
-            수·model scale·instruction 표현의 ablation이 보여 준다. 다만 그 ablation이 뒷받침하는 범위는 거기까지이고, 모든 chat
-            behavior와 안전성까지 SFT만으로 해결된다는 근거는 되지 않는다.
-          </p>
+          FLAN 연구진은 60개가 넘는 자연어 처리 과제를 자연어 지시문으로 표현했다. 이렇게 만든 자료로 사전 학습을 마친 137B 모델을 미세 조정했다. 학습에서 보지 못한 유형의 과제는 예시를 주지 않고 풀게 해 성능을 쟀다.
+        </p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          과제 수와 모델 크기, 지시문의 표현을 달리한 실험에서 어떤 지시문을 섞는지가 중요했다. 이 실험만으로 SFT가 모든 대화 방식과 안전성 문제를 해결한다고 볼 수는 없다.
+        </p>
       </div>
       <div id="paper-self-instruct" className="not-prose mt-6 scroll-mt-24 border-l border-border/80 pl-4">
         <p className="text-xs font-bold text-primary">논문 해설 · Self-Instruct</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Self-Instruct가 제안한 것은 bootstrapping pipeline이다. seed task에서 model이 instruction·input·output을 생성하고
-            invalid·similar sample을 거른 뒤 그 결과를 다시 fine-tuning data로 쓴다. 공개 평가에서 나온 개선은 해당
-            generator·filter·task distribution이 만든 결과이며, synthetic response의 사실성까지 자동으로 보장해 주지는 않는다.
-          </p>
+          Self-Instruct는 소수의 시작 과제를 바탕으로 모델이 지시문과 입력, 출력을 만들게 한다. 형식에 맞지 않거나 서로 너무 비슷한 예시를 거른 뒤 남은 자료를 다시 미세 조정에 쓴다.
+        </p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          공개 평가에서 얻은 향상 폭은 그때 쓴 생성 모델과 필터, 과제 분포에 따른 결과다. 모델이 만든 응답이 사실과 맞는지는 따로 확인해야 한다.
+        </p>
       </div>
     </section>
   );

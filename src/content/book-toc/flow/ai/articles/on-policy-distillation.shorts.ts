@@ -31,7 +31,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "생성",
       title: "student가 직접 만든 글 위에서 다시 배운다",
-      subtitle: "1절 · 자기 token이 입력",
+      subtitle: "자기 token이 입력",
       diagram: scene(1),
       takeaway: "**student 생성**이 학습 입력이 된다",
       narration: "지식 증류에서 갈라진 길이다. student 생성 결과를 teacher에게 다시 보여 주고 target을 받는다.",
@@ -40,7 +40,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "상태",
       title: "고정 답안에 없는 상태가 생긴다",
-      subtitle: "2절 · A→B와 A→X",
+      subtitle: "01절 · A→B와 A→X",
       diagram: scene(2),
       takeaway: "**낯선 상태**는 고정 데이터에 답이 없다",
       narration: "A 뒤에 X를 내면 다음 입력은 A→X다. 고정 답안만 배우면 이 낯선 상태의 답을 본 적이 없다.",
@@ -49,7 +49,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "채점",
       title: "teacher가 같은 prefix의 분포를 알려 준다",
-      subtitle: "3절 · 분포 전체를 비교",
+      subtitle: "02절 · 분포 전체를 비교",
       diagram: scene(3),
       takeaway: "**teacher 채점**은 위치마다 온다",
       narration: "teacher 채점은 A→X 뒤에 올 token 분포 전체를 주고, student만 그 분포 쪽으로 고친다.",
@@ -58,7 +58,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "선택",
       title: "과목마다 다른 teacher가 채점한다",
-      subtitle: "4절 · weight는 안 섞음",
+      subtitle: "03절 · weight는 안 섞음",
       diagram: scene(4),
       takeaway: "**teacher 고르기**는 prompt domain이 정한다",
       narration: "math, instruction, SWE처럼 domain에 따라 teacher 고르기를 하고 student는 하나로 둔다.",
@@ -67,7 +67,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "사례",
       title: "Motif 3는 뽑힌 token의 값 하나를 썼다",
-      subtitle: "5절 · 일곱 specialist",
+      subtitle: "04절 · 일곱 specialist",
       diagram: scene(5),
       takeaway: "**Motif 3**는 log probability 하나를 받는다",
       narration: "Motif 3의 MOPD에서는 sample된 token마다 골라진 specialist가 scalar 하나를 준다.",
@@ -76,7 +76,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "승인",
       title: "비용과 분야별 결과를 함께 보고 정한다",
-      subtitle: "6절 · 따로 평가",
+      subtitle: "05절 · 따로 평가",
       diagram: scene(6),
       takeaway: "**승인**은 domain별 품질까지 본다",
       narration: "λ와 sampler, 비용을 남기고 평균뿐 아니라 domain별 품질을 확인한 뒤 승인한다.",

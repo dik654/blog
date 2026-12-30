@@ -1,8 +1,8 @@
 // 장면 1 overview, 장면 2 black-box, 장면 3 small-case, 장면 4 inside-decision, 장면 5 why-record, 장면 6 decision-terms, 장면 7 drivers, 장면 8 source-template, 장면 9 supersession, 장면 10 decision-limits
 /**
  * 글 머리 큰 그림: ai/architecture-decision-records(3권 8장의 곁가지 글). 저장 파일을 나눈 결정 한 건(ADR-005)이 절을 지나며 기록되고 대체된다.
- * 장 흐름의 "세션 너머" 칸(C1·R0)에서 갈라지는 글이라 zoom.origin이 그 칸 가운데(222, 25)다. 주인공 "요청 하나"는 장 그림과 같은 이름·모양·색으로 남는다.
- * 첫 장면 뒤로는 요청 하나와 구체물 "ADR-005"이 그대로 있고, 절마다 상자 둘이 그 구체물에 무슨 일이 생기는지 보인다. 숫자는 글에 있는 값(설명용 가정 포함)만 쓴다.
+ * 장 흐름의 "세션 너머" 칸(C1·R0)에서 갈라지는 글이라 zoom.origin이 그 칸 가운데(222, 25)다. 주인공 "설계 결정"은 장 그림에서 이어지는 분홍 원이다.
+ * 첫 장면 뒤로는 설계 결정과 그 기록인 "ADR-005"가 그대로 있고, 절마다 상자 둘이 그 구체물에 무슨 일이 생기는지 보인다. 숫자는 글에 있는 값(설명용 가정 포함)만 쓴다.
  */
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
@@ -11,7 +11,7 @@ const ZOOM = { path: ["3권 에이전트", "세션 너머", "갈라짐"], origin
 
 type Pair = readonly [label: string, role: string];
 
-/** 요청 하나 → 구체물 → 이번 절의 두 상자. */
+/** 설계 결정 → 구체물 → 이번 절의 두 상자. */
 function scene(label: string, title: string, subtitle: string, thingRole: string, a: Pair, b: Pair, takeaway: string, narration: string, mentions: readonly string[]) {
   return {
     label,
@@ -19,7 +19,7 @@ function scene(label: string, title: string, subtitle: string, thingRole: string
     subtitle,
     diagram: {
       nodes: [
-        { id: "req", label: "요청 하나", role: "ADR 배경 보고", x: C[0], y: R[0] },
+        { id: "req", label: "설계 결정", role: "저장 파일 분리", x: C[0], y: R[0] },
         { id: "thing", label: "ADR-005", role: thingRole, x: C[0], y: R[1], tone: "base" as const },
         { id: "a", label: a[0], role: a[1], x: C[1], y: R[1], tone: "base" as const },
         { id: "b", label: b[0], role: b[1], x: C[1], y: R[2], tone: "accent" as const },
@@ -46,7 +46,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 파일을 왜 나눴나",
       diagram: {
         nodes: [
-          { id: "req", label: "요청 하나", role: "테스트 고쳐 줘", x: C[0], y: R[0] },
+          { id: "req", label: "설계 결정", role: "저장 파일 분리", x: C[0], y: R[0] },
           { id: "main", label: "세션 너머", role: "메모와 색인", x: C[1], y: R[0], tone: "base" },
           { id: "thing", label: "ADR-005", role: "파일 분리 이유", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -56,8 +56,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["thing"],
       },
       takeaway: "**ADR-005**는 코드에 없는 선택 이유를 남긴다",
-      narration: "요청 하나가 세션 너머로 왔다. 여기서 갈라져 저장 파일을 나눈 결정 하나를 ADR-005로 남기는 길을 본다.",
-      mentions: ["요청 하나", "세션 너머", "ADR-005"],
+      narration: "저장 파일을 나눈 설계 결정을 세션 너머에서도 찾아볼 수 있도록 ADR-005로 남긴다.",
+      mentions: ["설계 결정", "세션 너머", "ADR-005"],
     },
     scene("순서", "조건을 비교하고 비용까지 적는다", "2절 · 기록의 순서", "한 건의 기록", ["대안 비교", "같은 기준"], ["후속 비용", "해야 할 일"], "**대안 비교** 뒤에 **후속 비용**을 붙인다", "ADR-005에는 문제와 조건을 적고 대안 비교를 같은 기준으로 한 뒤 선택에 후속 비용을 붙인다.", ["ADR-005", "대안 비교", "후속 비용"]),
     scene("복구", "200개 중 A 하나만 되돌리고 싶다", "3절 · 작은 사례", "저장 선택", ["프로필 200", "파일 1개"], ["A만 복구", "목표"], "**A만 복구**하려면 복구 범위를 나눠야 한다", "프로필 200의 설정이 파일 1개에 있고 A만 잘못 바뀌었다. ADR-005의 목표는 A만 복구하는 것이다. 설명용 가정이다.", ["프로필 200", "A만 복구", "ADR-005"]),

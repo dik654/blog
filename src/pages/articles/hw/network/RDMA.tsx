@@ -90,7 +90,7 @@ export default function RDMA() {
           id="rdma-memory-registration"
           className="mt-8 mb-3 scroll-mt-24 text-xl font-semibold"
         >
-          Memory registration은 성능 옵션이면서 접근 권한이다
+          등록한 메모리의 접근 범위와 키가 언제까지 유효한지 확인한다
         </h3>
         <p className="leading-7">
           RDMA NIC는 process의 임의 virtual address를 곧바로 읽지 못한다. 그래서 애플리케이션이 쓸 memory range에
@@ -104,7 +104,7 @@ export default function RDMA() {
         </p>
 
         <h3 id="roce-gid-routing" className="scroll-mt-24 text-xl font-semibold mt-8 mb-3">
-          RoCE v2는 Ethernet 위의 RDMA transport
+          RoCE v2에서 GID와 이더넷 전송 경로를 확인한다
         </h3>
         <p className="leading-7">
           RoCE v1은 link layer 범위에 머물고, RoCE v2는 UDP/IP encapsulation 덕분에 routed fabric을 통과할 수
@@ -118,7 +118,7 @@ export default function RDMA() {
         </p>
         <SubnetPrefixMaskViz />
         <ExplainedFormula
-          question="여러 local IP 가운데 remote peer와 같은 IPv4 subnet에 있는 주소는 어떻게 판정하는가?"
+          question="여러 로컬 IP 중 상대 장치와 같은 IPv4 서브넷에 속하는 주소를 어떻게 구분할까?"
           idea={
             <p>
               Prefix length p로 만든 bit mask를 local·remote IPv4 주소에 똑같이 씌웠을
@@ -168,7 +168,7 @@ export default function RDMA() {
         </p>
 
         <h3 id="gpudirect-topology" className="scroll-mt-24 text-xl font-semibold mt-8 mb-3">
-          GPUDirect RDMA도 topology가 조건이다
+          GPUDirect RDMA는 GPU와 HCA의 연결 구조에 따라 경로가 달라진다
         </h3>
         <p className="leading-7">
           GPUDirect RDMA는 NIC와 GPU memory 사이에 직접 DMA path를 놓아 CPU bounce buffer(host memory를 거치는 임시

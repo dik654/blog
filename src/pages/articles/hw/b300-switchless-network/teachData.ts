@@ -39,8 +39,8 @@ const checkedAt = "2026-11-02";
 export const b300SwitchlessFieldLab: EngineeringDepthData = {
   ledgers: [{
     section: "mechanism",
-    title: "8노드 직결망을 물리 edge부터 collective까지 검수하는 원장",
-    question: "물리 케이블 28개와 논리 링크 56개가 같은 topology revision을 가리키는가?",
+    title: "8노드 직결망에서 물리 연결부터 집단 통신까지 검수하는 표",
+    question: "물리 케이블 28개와 논리 링크 56개가 같은 버전의 배선도에 맞는가?",
     columns: ["층", "실물에서 확인할 것", "증거", "합격 조건"],
     rows: [
       ["physical", "OSFP·양쪽 node·cable serial", "28-edge manifest", "중복·누락·오배선 0"],
@@ -55,7 +55,7 @@ export const b300SwitchlessFieldLab: EngineeringDepthData = {
     section: "source",
     eyebrow: "실물 확인",
     title: "노드 3↔7의 논리 링크 두 개를 먼저 확인하고 나서 규모를 늘린다",
-    question: "케이블이 다른 peer에 꽂혀도 단순 link-up 검사는 합격시키는데, 이 문제를 잡아내는가?",
+    question: "링크가 켜져 있어도 케이블이 다른 장치에 꽂힌 경우를 구분할 수 있는가?",
     body: "아래 명령의 interface와 RDMA device는 예시용 자리가 아니라 현재 inventory에서 resolve해야 하는 값이다. 2노드 pair test가 통과하면 4노드로 가고, 마지막에 8노드 collective와 link-loss drill을 실행한다.",
     language: "shell",
     command: "ip -br link\nip -br address\nrdma link show\nibdev2netdev\n# node3↔node7 logical path 1·2\nping -I <n3-link1> 10.137.1.2\nping -I <n3-link2> 10.137.2.2\nexport NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=NET,GRAPH\nexport NCCL_IB_HCA='=mlx5_x,=mlx5_y'\n<launcher> all_reduce_perf -b 8M -e 16G -f 2 -g 8",

@@ -11,7 +11,7 @@ export const COMPAT_LEDGER_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "기준 행",
-      title: "검증된 release를 기준으로 잡는다",
+      title: "검증된 릴리스를 기준으로 잡는다",
       subtitle: "원장 한 행",
       diagram: {
         nodes: [

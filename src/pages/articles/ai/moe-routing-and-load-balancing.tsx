@@ -28,13 +28,13 @@ export default function MoeRoutingAndLoadBalancingArticle() {
     <div id="overview" className="space-y-16">
       <LlmArchitectureLocator
         current="routing"
-        question="Top-k 선택이 일부 expert에 쏠릴 때 token을 버리지 않으면서 어떻게 부하를 되돌릴까?"
-        fixture="expert 8개·token 1,024개·Top-2의 2,048개 slot에서 균등 256, 과부하 614, capacity 320을 추적한다."
+        question="상위 k개 선택이 일부 전문가에 쏠릴 때 토큰을 버리지 않고 부하를 어떻게 나눌까?"
+        fixture="토큰 1,024개를 전문가 8개 중 상위 2개씩에 보내면 총 2,048건이다. 균등 배정 256건과 과부하 때 614건을 용량 320건과 비교한다."
         parentHref="/cs/ai/mixture-of-experts#routing"
-        parentLabel="router logit과 Top-k expert 선택"
+        parentLabel="라우터 로짓과 상위 k개 전문가 선택"
       />
       <section id="problem" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">아무 개입 없이 두면 top-k router는 몇 개 expert만 계속 고른다
+        <h2 className="mb-6 text-2xl font-bold">라우터는 왜 상위 k개를 고를 때 같은 전문가를 거듭 선택할까?
         </h2>
         <MoeRoutingAndLoadBalancingViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -54,7 +54,7 @@ export default function MoeRoutingAndLoadBalancingArticle() {
       </section>
 
       <section id="loss" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Load balancing loss는 실제 배정 비율과 평균 확률을 곱해 쏠림을 벌점으로 만든다
+        <h2 className="mb-6 text-2xl font-bold">부하 분산 손실은 실제 배정 비율과 평균 확률을 곱해 쏠림에 벌점을 준다
         </h2>
         <LossProductViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -98,7 +98,7 @@ L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균
       </section>
 
       <section id="bias" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Bias 갱신은 loss 대신 top-k 선택 점수만 조정해 같은 균형을 잡는다
+        <h2 className="mb-6 text-2xl font-bold">편향을 갱신하면 손실을 바꾸지 않고 상위 k개를 고르는 점수만 조정한다
         </h2>
         <BiasSelectCombineViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -140,7 +140,7 @@ L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균
       </section>
 
       <section id="collapse" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Expert collapse는 쏠림이 스스로를 강화해 일부 expert가 멈출 때 일어난다
+        <h2 className="mb-6 text-2xl font-bold">쏠림이 심해져 일부 전문가가 일을 받지 못하면 전문가 붕괴가 일어난다
         </h2>
         <ShortExplainer spec={MOE_COLLAPSE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -186,7 +186,7 @@ L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균
       </section>
 
       <section id="sparsity" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">Sparsity ratio는 저장한 parameter 가운데 token 하나가 실제로 쓰는 몫이다
+        <h2 className="mb-6 text-2xl font-bold">전체 매개변수 중 토큰 하나를 처리할 때 쓰는 비율은 얼마일까?
         </h2>
         <ShortExplainer spec={MOE_SPARSITY_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -207,7 +207,7 @@ L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균
       </section>
 
       <section id="evidence" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">근거는 GShard, Switch, ST-MoE, Mixtral, DeepSeek-V3 다섯 논문이다
+        <h2 className="mb-6 text-2xl font-bold">GShard, Switch, ST-MoE, Mixtral, DeepSeek-V3 논문 다섯 편의 근거
         </h2>
         <ShortExplainer spec={MOE_EVIDENCE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

@@ -130,7 +130,7 @@ assumptions={["사용하는 각 조건부확률의 이전 기록 확률이 양�
 <ExplainedFormula question="확률이 양수인 두 배타적 사건이 독립일 수 없는 이유는 무엇일까?" idea="동시에 가능한 기록이 없다는 조건과 독립이라면 필요한 확률의 곱을 비교한다."
 formula={String.raw`A\cap B=\varnothing,\quad P(A)>0,\ P(B)>0\quad\Longrightarrow\quad 0=P(A\cap B)\ne P(A)P(B)>0`}
 annotatedFormula={String.raw`\begin{gathered}A\cap B=\varnothing,\quad P(A)>0,\ P(B)>0\\\underbrace{P(A\cap B)}_{\text{동시 기록 없음}}=0\ne\underbrace{P(A)P(B)}_{\text{독립이면 같아야 하는 값}}>0\\\text{첫 H와 첫 T:}\quad 0\ne\frac12\cdot\frac12=\frac14\end{gathered}`}
-mobileFormula={String.raw`\begin{gathered}A\cap B=\varnothing\\ P(A)>0,\ P(B)>0\\[8pt]\underbrace{P(A\cap B)}_{\text{겹침 없음}}=0\ne\underbrace{P(A)P(B)}_{\text{두 확률의 곱}}>0\\[8pt]\text{첫 H와 첫 T}\  0\ne\frac12\cdot\frac12=\frac14\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}A\cap B=\varnothing\\ P(A)>0,\ P(B)>0\\[8pt]\underbrace{P(A\cap B)}_{\text{겹침 없음}}=0\\[9pt]\ne\underbrace{P(A)P(B)}_{\text{두 확률의 곱}}>0\\[8pt]\text{첫 H와 첫 T}\\[4pt]0\ne\frac12\cdot\frac12=\frac14\end{gathered}`}
 operations={[{expression:String.raw`P(A\cap B)=P(A)P(B)`,annotation:["이 곱의 등식이 독립의 정의이다. 조건부확률로 나누지 않아 확률 0인 사건에도 적용된다."]}]}
 terms={[{symbol:"∅",name:"공집합",description:"동시에 해당하는 기록이 하나도 없다."}]}
 assumptions={["배타적 사건이 독립일 수 없다는 결론에는 두 확률이 모두 양수라는 조건이 필요하다.","한 사건의 확률이 0이면 교집합 확률도 0이므로 곱의 등식이 성립할 수 있다."]} interpretation="독립은 결합확률의 관계이고 배타성은 기록 집합의 겹침 관계이다. 같은 의미의 두 이름으로 바꿔 쓰지 않는다." />

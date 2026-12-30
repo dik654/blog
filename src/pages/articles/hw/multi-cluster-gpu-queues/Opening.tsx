@@ -12,7 +12,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 클러스터가 셋이면 Job은 어디에 낼까</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 클러스터가 셋이면 Job을 어디에 제출할까?</h2>
         <ShortExplainer spec={MULTIKUEUE_OVERVIEW_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">

@@ -6,9 +6,9 @@ export const ncaAiioDepth = {
   ledgers: [
     {
       section: "mechanism",
-      title: "시험 목표를 현장 증거로 바꾸는 P0 학습 원장",
+      title: "시험 목표별로 실습 결과를 기록하는 표",
       question: "공식 목표를 한 번 설명한 뒤 무엇을 실행하고 어떤 산출물을 남겨야 할까?",
-      columns: ["공식 범위", "먼저 답할 현장 질문", "이어 읽을 정본", "남길 증거"],
+      columns: ["공식 범위", "먼저 답할 현장 질문", "관련 글", "남길 증거"],
       rows: [
         [
           "GPU·CPU·AI workload",
@@ -101,15 +101,15 @@ export const ncaAiioDepth = {
           "요구사항→BOM→전력·냉각→검수까지 B300 case study",
         ],
       ],
-      conclusion: "지금은 NCA-AIIO로 폭을 정리하되, 지원을 NCP 취득까지 미루지 않는다. P0 산출물로 Associate 자격이 증명하지 않는 실행 깊이를 함께 보여 준다.",
+      conclusion: "지금은 NCA-AIIO로 폭을 정리하되, 지원을 NCP 취득까지 미루지 않는다. Associate 자격만으로는 확인하기 어려운 실무 역량을 실습 결과로 보여 준다.",
     },
   ],
   evidence: [
     {
       section: "source",
       eyebrow: "실물 1 · 첫 15분 점검",
-      title: "GPU가 보인다는 말에서 topology와 health 증거로 내려간다",
-      question: "16개 GPU가 열거됐다는 사실과 2-node 작업 준비가 됐다는 사실을 구분할 수 있을까?",
+      title: "GPU를 인식한 뒤 연결 구조와 상태를 확인한다",
+      question: "GPU 16개가 목록에 보이는 것과 두 노드에서 작업을 시작할 준비가 된 것을 어떻게 구분할까?",
       body: "시험에서는 GPU architecture·monitoring의 목적을 설명하는 수준이 중심이다. 지원 준비에서는 한 단계 더 내려가 장치 수, GPU 간 경로와 기본 진단 결과를 같은 node ID로 보관한다. 아래 출력은 형식을 보여 주기 위한 예시이며 실제 B300 계측값이 아니다.",
       language: "shell",
       command: [
@@ -161,7 +161,7 @@ export const ncaAiioDepth = {
         label: "통과 조건",
         output: [
           "50문항 장부: 오답마다 공식 목표 ID 기록",
-          "P0 산출물: 6개 중 최소 4개 완성",
+          "실습 과제 6개 중 최소 4개 완성",
           "B300 case: 가정·미확정·실측을 구분해 10분 설명",
         ].join("\n"),
         reading: "시험 오답이 어느 현장 산출물의 빈칸인지 연결돼 있다. 자격과 포트폴리오가 서로 다른 증거로 남는다.",
@@ -173,7 +173,7 @@ export const ncaAiioDepth = {
           "공식 비중은 외웠지만 명령·출력·계산 artifact가 없음",
           "실제 담당 범위와 역설계안을 구분하지 못함",
         ].join("\n"),
-        reading: "응시 자체를 무조건 미룰 필요는 없다. 다만 이 상태를 구축 경험으로 표현하지 말고 해당 P0 글의 실습 한 개를 끝낸 뒤 지원 자료에 넣는다.",
+        reading: "응시 자체를 무조건 미룰 필요는 없다. 다만 이 상태를 구축 경험으로 표현하지 말고 관련 글의 실습 한 개를 끝낸 뒤 지원 자료에 넣는다.",
       },
       source: {
         label: "NVIDIA NCA-AIIO Certification",
@@ -184,8 +184,8 @@ export const ncaAiioDepth = {
     {
       section: "source",
       eyebrow: "실물 2 · container 경계",
-      title: "Host에서 보이는 GPU가 container에도 들어오는지 확인한다",
-      question: "Host driver 정상과 container runtime GPU 주입 정상을 어느 명령에서 나눌까?",
+      title: "호스트에 있는 GPU가 컨테이너에서도 보이는지 확인한다",
+      question: "호스트 드라이버와 컨테이너 런타임의 GPU 연결을 각각 어떤 명령으로 확인할까?",
       body: "NVIDIA Container Toolkit은 host driver를 대신 설치하는 제품이 아니다. Runtime 설정을 preview·적용한 뒤 같은 host에서 container가 GPU를 열거하는지 확인한다. Kubernetes를 쓴다면 Docker가 아니라 실제 containerd·CRI 설정으로 같은 경계를 검증한다.",
       language: "shell",
       command: [
@@ -214,7 +214,7 @@ export const ncaAiioDepth = {
       section: "comparison",
       eyebrow: "실물 3 · service·queue·health 세 문",
       title: "200 OK·RUNNING·DCGM Pass가 각각 무엇만 증명하는지 구분한다",
-      question: "추론 endpoint, job scheduler, GPU health의 초록불을 하나의 ‘정상’으로 합치지 않았을까?",
+      question: "추론 엔드포인트와 작업 스케줄러, GPU 상태를 따로 확인했을까?",
       body: "같은 incident ID로 세 출력을 보관하되 각 도구의 완료 조건을 유지한다. Triton readiness는 server와 model 준비, Slurm은 allocation과 job state, DCGM은 GPU 관리·진단 경계를 보여 준다.",
       language: "shell",
       command: [

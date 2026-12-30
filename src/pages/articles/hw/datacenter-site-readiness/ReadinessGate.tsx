@@ -4,7 +4,7 @@ import GateViz from "./viz/GateViz";
 export default function ReadinessGate() {
   return (
     <section id="readiness-gate" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">건물이 정한 제약에서 거꾸로 올라오기</h2>
+      <h2 className="mb-6 text-2xl font-bold">건물의 제약을 먼저 확인하고 설치 조건을 정한다</h2>
       <GateViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">

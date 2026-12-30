@@ -5,7 +5,7 @@ export default function KTO() {
   return (
     <section id="kto" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        KTO는 paired ranking 없이 binary feedback을 쓴다
+        KTO는 두 응답의 순위를 매기지 않고 응답별로 받은 두 종류의 평가를 쓴다
       </h2>
       <KtoUtilityViz />
 
@@ -54,7 +54,7 @@ v_U
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>방법 선택은 구할 수 있는 feedback에서 출발한다</h3>
+        <h3>어떤 피드백을 모을 수 있는지에 따라 학습법을 고른다</h3>
         <p>
           Online exploration과 새 response 채점이 필요하면 PPO 계열부터 본다. 정제된 pairwise preference에는 DPO를, SFT와 preference를 한 stage로 묶을 때는 ORPO를, 따로따로 붙은 binary feedback에는 KTO를 후보로 둔다.
         </p>
@@ -72,7 +72,7 @@ v_U
       >
         <p className="text-xs font-bold text-primary">논문 해설 · KTO</p>
         <h3 className="mt-2 text-base font-bold text-foreground">
-          핵심 기여는 pair를 복원하지 않고 binary label을 기준점 양쪽에서 학습한 데 있다
+          응답을 짝짓지 않고도 기준점 양쪽에서 두 종류의 평가를 학습한다
         </h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Policy/reference log-ratio를 implicit reward로 보고 batch KL을 reference point로 쓴다. Desirable과 undesirable example은 utility의 방향이 서로 반대이며, 이 비대칭성이 prospect theory와 이어진다.

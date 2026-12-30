@@ -12,7 +12,7 @@ type Stage = {
 const FLOWS: Record<Mode, { eyebrow: string; question: string; stages: Stage[] }> = {
   dpo: {
     eyebrow: "DPO · fixed pair에서 direct policy update까지",
-    question: "Reward model과 online rollout 없이 pair가 어떻게 policy loss가 될까요?",
+    question: "보상 모델이나 새 응답 생성 없이 응답 쌍으로 정책의 손실을 어떻게 구할까?",
     stages: [
       { short: "PAIR", title: "Chosen · rejected", detail: "같은 prompt에서 비교된 두 response", shape: "pair" },
       { short: "RATIO", title: "Policy / reference", detail: "각 response의 상대 log-ratio", shape: "model" },
@@ -86,7 +86,7 @@ function AlignmentPipeline({ mode }: { mode: Mode }) {
   const [active, setActive] = useState(0);
   const last = flow.stages.length - 1;
   const activeStage = flow.stages[active];
-  const instructions = useMemo(() => "좌우 방향키 또는 Space로 다음 단계를 볼 수 있습니다.", []);
+  const instructions = useMemo(() => "좌우 방향키 또는 스페이스바로 다음 단계를 볼 수 있다.", []);
 
   function move(delta: number) {
     setActive((current) => (current + delta + flow.stages.length) % flow.stages.length);

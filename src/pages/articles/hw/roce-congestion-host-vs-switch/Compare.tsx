@@ -13,7 +13,7 @@ export default function Compare() {
   return (
     <>
       <section id="who-controls" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 스위치를 바꿀까, 서버를 바꿀까: 그리고 InfiniBand의 크레딧</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 스위치와 서버의 역할은 어떻게 다르며 InfiniBand는 크레딧을 어떻게 쓸까?</h2>
         <ShortExplainer spec={ROCE_WHERE_ACT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

@@ -60,7 +60,7 @@ export default function MlaKvReplicationAndDecodeContextParallelArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. config 세 줄과 설정 세 개가 용량을 정한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 모델 구성 파일 세 줄과 실행 설정 세 개가 용량을 정한다</h2>
           <ShortExplainer spec={MLA_IO_HEAD} />
           <div className={prose}>
             <p>바깥에서 보면 이 문제의 입력은 짧다. 모델 쪽은 config.json의 세 값, 곧 층 수 61과 압축 묶음 폭 512, 위치 전용 폭 64이고, 장비 쪽은 GPU 수, 대화 token을 몇 장에 나눠 담을지, 기록의 숫자 하나를 몇 byte로 저장할지다.</p>
@@ -110,7 +110,7 @@ export default function MlaKvReplicationAndDecodeContextParallelArticle() {
         </section>
 
         <section id="why-replicated" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">4. 64개 query head가 같은 576개를 읽기 때문이다</h2>
+          <h2 className="mb-6 text-2xl font-bold">4. 질의 헤드 64개가 같은 값 576개를 읽기 때문이다</h2>
           <ShortExplainer spec={MLA_MQA_HEAD} />
           <div className={prose}>
             <p>
@@ -163,7 +163,7 @@ export default function MlaKvReplicationAndDecodeContextParallelArticle() {
         </section>
 
         <section id="split-and-merge" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. token을 나누면 부분 결과를 분모부터 맞춰 더한다</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. 토큰을 나누면 부분 결과의 분모부터 맞춰 더한다</h2>
           <DcpDecodeStepViz />
           <div className={prose}>
             <p>token t를 rank t mod 4에 두면 rank마다 대화의 1/4만 남는다. 문제는 attention이 모든 token에 걸친 softmax라는 데 있다. 한 rank는 자기 token의 점수만 알아서 혼자서는 전체 분모를 모른다.</p>
@@ -284,7 +284,7 @@ export default function MlaKvReplicationAndDecodeContextParallelArticle() {
         </section>
 
         <section id="vllm-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. vLLM은 MLA의 KV head를 1개로 센다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. vLLM은 MLA의 KV 헤드를 1개로 센다</h2>
           <ShortExplainer spec={MLA_VLLM_HEAD} />
           <div className={prose}>
             <p>4절의 식이 실제 엔진과 같은지 vLLM v0.33.0 원문으로 확인해 보자. config/model.py의 get_num_kv_heads는 MLA면 첫 줄에서 1을 돌려주며, 주석은 decode에서 MQA가 되기 때문이라고 적는다. GQA 경로는 total KV head를 TP로 나누고 몫이 0이면 1로 올린다.</p>
@@ -439,7 +439,7 @@ export default function MlaKvReplicationAndDecodeContextParallelArticle() {
         </section>
 
         <section id="other-architectures" data-teach-level="7" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">12. 다른 attention 구조는 다른 축으로 KV를 줄인다</h2>
+          <h2 className="mb-6 text-2xl font-bold">12. 어텐션 구조마다 KV를 줄이는 축이 다르다</h2>
           <GqaVsMlaPerCardViz />
           <div className={prose}>
             <p>GQA부터 보자. Qwen3-235B-A22B는 94층, KV head 4개, head 폭 128이라 token 하나의 KV가 BF16 192,512 byte로 K2.5의 2.7배다. 그런데 TP8에서는 head 하나를 두 장이 나눠 들어 장마다 48,128 byte가 되어, K2.5의 70,272 byte보다 작다. (계산)</p>

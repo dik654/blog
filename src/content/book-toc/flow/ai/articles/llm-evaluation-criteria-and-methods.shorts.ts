@@ -20,7 +20,7 @@ function draw(items: readonly (readonly [string, string])[], shown: number, hot:
   return { nodes, edges, pulses: last ? [{ from: last.from, to: last.to, kind: "request" as const }] : [], highlight: [`n${hot}`], zoom: ZOOM };
 }
 
-const ARTICLE_FLOW_SPEC_ITEMS = [["요청 하나", "코드 고쳐 줘"], ["결과 검증", "15장의 흐름"], ["다섯 출력", "0.60과 0.63"], ["잴 대상", "criteria"], ["두 계산", "실행·유사도"], ["정답 유무", "exact 0.85"], ["비교 단위", "승률 0.62"]] as const;
+const ARTICLE_FLOW_SPEC_ITEMS = [["평가 문제", "같은 문제"], ["결과 검증", "15장의 흐름"], ["다섯 출력", "0.60과 0.63"], ["잴 대상", "criteria"], ["두 계산", "실행·유사도"], ["정답 유무", "exact 0.85"], ["비교 단위", "승률 0.62"]] as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-metric",
@@ -33,8 +33,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 같은 출력, 다른 점수",
       diagram: draw(ARTICLE_FLOW_SPEC_ITEMS, 3, 2),
       takeaway: "**다섯 출력**은 재는 법에 따라 순서가 갈린다",
-      narration: "요청 하나의 결과 검증에서 갈라져, 같은 문제의 다섯 출력을 본다. 실행 점수는 0.60, 의미 점수는 0.63이어서 0.60과 0.63이다.",
-      mentions: ["요청 하나", "결과 검증", "다섯 출력", "0.60과 0.63"],
+      narration: "결과 검증을 위해 같은 평가 문제에 나온 다섯 출력을 비교한다. 실행 점수는 0.60, 의미 점수는 0.63이어서 0.60과 0.63이다.",
+      mentions: ["평가 문제", "결과 검증", "다섯 출력", "0.60과 0.63"],
     },
     {
       label: "기준",

@@ -16,7 +16,7 @@ export default function Mechanism() {
   return (
     <>
       <section id="why-two" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 새 기계, 캐시 키, 테스트 나누기가 그 모양인 이유</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 새 실행 환경과 캐시 키, 테스트 분할이 필요한 이유</h2>
         <div className="mb-6">
           <ShortExplainer spec={CICD_WHY_SHORT} />
         </div>
@@ -25,7 +25,7 @@ export default function Mechanism() {
             칸마다의 관행은 저마다 질문 하나에 대한 답이다. 매번 새 기계를 쓰면 무엇을 얻고 잃을까? 캐시는 언제 바뀌고, 테스트는 어떻게 나눠야 빨리 끝날까?
           </p>
 
-          <h3 className="mt-8 text-xl font-semibold">매번 새 기계에서 시작하는 이유</h3>
+          <h3 className="mt-8 text-xl font-semibold">실행할 때마다 새 환경을 준비하는 이유</h3>
           <p className="leading-7">
             GitHub Actions가 빌려주는 호스티드 러너는 작업마다 새 가상 머신으로 뜬다. 이전 작업이 남긴 파일과 프로세스가 결과를 바꿀 일이 없어서인데, 그 대가로 지난번에 받은 라이브러리와 빌드 중간물도 매번 사라진다.
           </p>
@@ -50,7 +50,7 @@ export default function Mechanism() {
             캐시할 대상도 골라야 한다. <code>npm ci</code>는 시작할 때 <code>node_modules</code>를 지우므로 그 폴더를 캐시하면 되살린 것을 바로 지우게 된다. 7일 넘게 안 쓴 캐시는 지워지고 저장소당 10GB를 넘으면 오래 안 쓴 것부터 밀려나서, 커밋이 뜸한 저장소는 월요일 첫 빌드가 늘 느리다.
           </p>
 
-          <h3 className="mt-8 text-xl font-semibold">샤드는 개수가 아니라 걸리는 시간으로</h3>
+          <h3 className="mt-8 text-xl font-semibold">테스트를 나눌 때는 개수보다 실행 시간을 기준으로 삼는다</h3>
           <p className="leading-7">
             테스트를 여러 기계에 나눠 돌리는 것을 샤딩이라 하는데, 전체 완료 시간은 가장 늦게 끝나는 샤드가 정한다. 테스트 파일 6개가 8, 3, 3, 2, 2, 2분씩 걸린다고 하고(가정) 샤드 두 개에 나눠 보자.
           </p>
@@ -64,7 +64,7 @@ export default function Mechanism() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 샤드 두 개의 완료 시간"
+          title="샤드 두 개를 끝내는 데 걸리는 시간"
           question="8, 3, 3, 2, 2, 2분짜리 테스트 파일을 샤드 두 개에 나누면 몇 분 만에 끝날까?"
           scope="파일 하나는 쪼갤 수 없고, 샤드마다 준비 시간은 0으로 둔다. 파일 시간은 지난 실행 기록이 정확하다고 가정한다."
           steps={[
@@ -206,7 +206,7 @@ export default function Mechanism() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 캐시 한 번의 기대 이득"
+          title="캐시를 한 번 쓸 때 기대하는 시간 절감량"
           question="새로 받으면 90초 걸리는 의존성을 캐시로 되살리면 실행당 몇 초를 아낄까?"
           scope="의존성 설치 단계 하나만 센다. 적중률 80%, 저장 20초, 저장 한 번이 10번의 실행에 쓰인다고 가정한다."
           steps={[

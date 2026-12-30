@@ -90,7 +90,7 @@ export default function SleepMarkViz() {
   return (
     <SceneShell
       eyebrow="잠드는 순간의 두 표시"
-      title="잠드는 task는 표시 두 개를 따로 받고, 그 표시가 load와 b를 가른다"
+      title="대기에 들어간 작업의 표시 두 개에 따라 load와 b에 포함될지가 달라진다"
       description="NOLOAD는 load에 세지 말라는 표시, FROZEN은 커널이 얼려 둔 task의 상태, in_iowait는 I/O 완료를 기다린다는 표시다. 줄 번호는 리눅스 v6.12 기준이다."
       ariaLabel="잠드는 task의 종류에 따라 load, vmstat b, ps 상태가 달라지는 과정"
       scenes={SCENES}

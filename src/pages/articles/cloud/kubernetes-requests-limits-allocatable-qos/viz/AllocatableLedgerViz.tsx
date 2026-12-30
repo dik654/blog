@@ -82,8 +82,8 @@ export default function AllocatableLedgerViz() {
   return (
     <VizFrame
       eyebrow="Allocatable ledger"
-      title="scheduler가 Allocatable과 비교하는 것은 사용량이 아니라 requests 합"
-      description="가로 한 줄이 노드의 16 CPU다. 윗줄은 scheduler의 장부(requests), 아랫줄은 kubelet이 재는 실제 사용량이다."
+      title="스케줄러는 자원 요청량의 합을 Allocatable과 비교한다"
+      description="가로 한 줄은 노드의 CPU 16개다. 윗줄은 스케줄러가 계산한 요청량(requests), 아랫줄은 kubelet이 측정한 사용량이다."
       note="Allocatable 수치는 공식 문서의 예(16 CPU, kubeReserved 1000m, systemReserved 500m)를 따랐고, Pod 7개의 requests와 2.9 CPU 사용량은 가정이다."
     >
       <div
@@ -91,7 +91,7 @@ export default function AllocatableLedgerViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="노드 CPU 장부와 새 Pod 배치 판정"
+        aria-label="노드의 CPU 요청량으로 새 Pod를 배치할 수 있는지 판단한다"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

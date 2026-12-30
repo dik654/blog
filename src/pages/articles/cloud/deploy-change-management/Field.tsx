@@ -34,7 +34,7 @@ export default function Field() {
   return (
     <>
       <section id="source" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 원문은 어디까지 말하는가</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 공개 자료에서 확인할 수 있는 변경 절차</h2>
         <div className="mb-6">
           <ShortExplainer spec={DCM_SOURCE_SHORT} />
         </div>
@@ -124,7 +124,7 @@ export default function Field() {
       </section>
 
       <section id="operations" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. 설정에도 같은 문, 승인은 가볍게</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. 설정 변경에도 배포 절차를 적용하되 승인 부담을 줄인다</h2>
         <div className="mb-6">
           <ShortExplainer spec={DCM_OPS_SHORT} />
         </div>
@@ -190,7 +190,7 @@ export default function Field() {
             표시가 없다고 변경이 없었던 것은 아니다. 토스는 정책·실험·데이터 변경을 한 시간 축에 모은 내부 도구를 만들면서, 거기 없다는 것을 없었던 일로 읽지 않도록 수집 범위와 알려진 빈틈을 따로 적어 두었다.
           </p>
 
-          <h3 className="mt-8 text-xl font-semibold">서명이 아니라 확인이 되는 승인</h3>
+          <h3 className="mt-8 text-xl font-semibold">승인할 때 실제로 확인해야 할 항목</h3>
           <p className="leading-7">
             KT 2021년 작업은 승인받은 작업이었다. 그런데 승인 조건은 새벽 1시에서 6시 사이에 작업하는 것이었고, 실제로는 낮에 KT 관리자 없이 협력사 작업자끼리 진행했다. 명령 스크립트의 exit 누락도 사전 검증에서 못 잡았고 장애는 약 89분 이어졌다.
           </p>

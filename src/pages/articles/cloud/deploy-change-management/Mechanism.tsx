@@ -13,7 +13,7 @@ export default function Mechanism() {
   return (
     <>
       <section id="why-two" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 빠른 길은 왜 생기고 어떤 사고를 냈을까</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 배포 절차를 단축한 이유와 그때 발생한 장애</h2>
         <FastPathViz />
         <div className={`${PROSE} mt-6`}>
           <p className="text-lg leading-8">
@@ -50,7 +50,7 @@ export default function Mechanism() {
       </section>
 
       <section id="names" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 네 걸음과 되돌리기에 붙는 현장의 이름</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 배포 네 단계와 이전 버전으로 되돌리는 방법</h2>
         <div className="mb-6">
           <ShortExplainer spec={DCM_NAMES_SHORT} />
         </div>
@@ -124,7 +124,7 @@ export default function Mechanism() {
       </section>
 
       <section id="trace" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 표 확장부터 자동 되돌리기까지, 릴리스 하나 따라가기</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 데이터베이스 표 확장부터 자동 복구까지 한 번의 배포를 따라간다</h2>
         <RolloutTraceViz />
         <div className={`${PROSE} mt-6`}>
           <p className="text-lg leading-8">
@@ -138,7 +138,7 @@ export default function Mechanism() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 락 대기열"
+          title="잠금을 기다리는 요청 수"
           question="표 확장이 40초짜리 조회 뒤에서 락을 기다리면 요청 몇 건이 멈추고, lock_timeout 2초면 어떻게 될까?"
           scope="그 표를 쓰는 요청이 분당 10,000건 전부라고 보고, 락 대기 중 들어온 요청만 센다(가정)."
           steps={[
@@ -194,7 +194,7 @@ export default function Mechanism() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 10% 단계와 되돌리기"
+          title="10% 배포 단계에서 되돌리기 전까지 실패한 요청 수"
           question="10% 단계에서 결함이 나오면 전체 화면은 몇 %이고, 1분마다 확인하는 감시가 되돌리기 전까지 몇 건이 실패할까?"
           scope="10% 단계에 들어선 뒤의 1분만 센다. 확인 주기 1분은 가정이다. 발표에는 단계별 대기 시간과 임계치 숫자가 없다."
           steps={[

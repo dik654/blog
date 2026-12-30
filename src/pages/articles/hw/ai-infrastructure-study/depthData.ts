@@ -68,7 +68,7 @@ export const b300BlueprintDepth = {
       section: "source",
       eyebrow: "실물 1 · 납품 노드 inventory",
       title: "문서의 8개가 실제 노드에서도 8개인지 확인하기",
-      question: "발주한 기준 구성과 설치된 PCIe 장치·GPU topology는 일치할까?",
+      question: "발주한 기준 구성과 설치한 PCIe 장치, GPU 연결 구조가 일치할까?",
       body: "아래 명령은 제품명을 짐작하는 도구가 아니라 납품된 노드의 실물을 BOM과 맞춰 보는 출발점이다. 노드마다 출력 원문을 보관하고 serial·BMC inventory와 같은 node ID로 묶어 둔다.",
       language: "shell",
       command: [
@@ -147,8 +147,8 @@ export const b300BlueprintDepth = {
     {
       section: "source",
       eyebrow: "실물 3 · model intake receipt",
-      title: "Model card의 숫자는 그대로 GPU 수가 되지 않는다",
-      question: "Total 320B·active 18B라는 두 숫자로 확정할 수 있는 것과 아직 모르는 것은 무엇일까?",
+      title: "모델 카드의 수치만으로는 GPU 수를 알 수 없다",
+      question: "전체 320B와 활성 18B라는 수치로 어디까지 알 수 있을까?",
       body: "아래 장부는 모델 이름을 받은 첫날 작성한다. GLM-5.3-Flash 교육 과정의 축소 모델은 구조를 배우는 실험이지 production checkpoint를 큰 규모로 계측한 값이 아니므로, 실제 배포 전에는 tensor index와 dtype별 byte, target runtime의 memory profile을 다시 모은다.",
       language: "text",
       command: [
@@ -197,7 +197,7 @@ export const softwareCompatibilityDepth = {
     {
       section: "source",
       title: "DGX OS 7 공개 조합의 시점 고정",
-      question: "‘최신 버전’ 말고, 어느 날짜의 검증 조합을 canary에 올릴까?",
+      question: "어느 날짜에 검증한 조합을 시험 노드에 먼저 배포할까?",
       columns: ["층", "2026-09-14 공개값", "함께 확인할 경계", "현장 기록"],
       rows: [
         ["OS·kernel", "DGX OS 7.6.0 / Ubuntu 24.04.5 / kernel 6.8.0-138", "DGX B300 2.3TB는 최소 DGX OS 7.3.1 필요(release notes) · OEM support 범위", "/etc/dgx-release, uname -r"],
@@ -211,8 +211,8 @@ export const softwareCompatibilityDepth = {
     },
     {
       section: "mechanism",
-      title: "한 노드 canary에서 16노드 rollout까지",
-      question: "패키지가 설치됐다는 것을 넘어, 계산·RDMA·collective를 어떤 순서로 다시 증명할까?",
+      title: "한 노드에서 먼저 시험한 뒤 16노드로 배포를 확대한다",
+      question: "패키지를 설치한 뒤 계산과 RDMA, 집단 통신을 어떤 순서로 검증할까?",
       columns: ["단계", "범위", "통과 증거", "실패 시 멈출 지점"],
       rows: [
         ["0. rollback 준비", "기존 image·firmware·config", "복구 image와 out-of-band 접속", "rollback 경로가 없으면 변경 금지"],
@@ -229,8 +229,8 @@ export const softwareCompatibilityDepth = {
     {
       section: "source",
       eyebrow: "실물 1 · host manifest",
-      title: "한 번의 수집으로 여덟 층을 같은 node ID에 묶기",
-      question: "컨테이너 digest가 같아도 host driver·NIC firmware가 다른 노드를 찾아낼 수 있을까?",
+      title: "여덟 계층의 정보를 한 번에 수집해 같은 노드 ID로 묶는다",
+      question: "컨테이너 다이제스트가 같아도 호스트 드라이버나 NIC 펌웨어가 다른 노드를 찾아낼 수 있을까?",
       body: "package version만 옮겨 적지 말고 출력 전문을 노드별 파일로 보관한다. kernel module, 실제로 load된 library, PCIe device와 firmware가 같은 node ID 아래 모여 있어야 차이를 비교할 수 있다.",
       language: "shell",
       command: [
@@ -275,8 +275,8 @@ export const softwareCompatibilityDepth = {
     {
       section: "comparison",
       eyebrow: "실물 2 · communicator 초기화",
-      title: "NCCL이 RDMA를 골랐는지 log로 확인하기",
-      question: "all-reduce가 실행됐다는 것과 의도한 NIC·transport를 썼다는 것을 구분할 수 있을까?",
+      title: "NCCL이 RDMA를 선택했는지 로그에서 확인한다",
+      question: "all-reduce를 실행할 때 의도한 NIC와 전송 방식을 썼는지 어떻게 확인할까?",
       body: "debug 변수는 문제를 찾을 때만 켜고 production script에 영구히 박아 두지 않는다. host별로 다른 파일에 기록해야 rank 로그가 서로를 덮어쓰지 않는다.",
       language: "shell",
       command: [
@@ -315,8 +315,8 @@ export const softwareCompatibilityDepth = {
     {
       section: "limits",
       eyebrow: "실패 추적 · upgrade regression",
-      title: "MOFED 의존 application이 DOCA-OFED 전환 뒤 멈춘 경우",
-      question: "‘driver update가 문제’라는 추측을 어떻게 재현할 수 있는 원인으로 바꿀까?",
+      title: "MOFED에 의존하는 앱이 DOCA-OFED 전환 뒤 멈춘 경우",
+      question: "드라이버 업데이트가 원인이라는 추측을 어떻게 재현 시험으로 확인할까?",
       body: "먼저 변경 전 manifest와 canary manifest를 diff하고, 같은 image로 verbs test와 NCCL test를 각각 돌린다. verbs부터 실패하면 application이나 NCCL에는 손대지 않는다. verbs는 통과하는데 NCCL만 실패할 때 library load path와 transport log를 확인한다.",
       language: "text",
       command: [
@@ -361,7 +361,7 @@ export const schedulerChoiceDepth = {
   ledgers: [
     {
       section: "mechanism",
-      title: "128 GPU workload를 실행 생애로 분해한 선택표",
+      title: "GPU 128개를 쓰는 작업의 단계별 선택 기준",
       question: "요구하는 GPU 수가 같은데도 어떤 작업은 Slurm에, 어떤 작업은 Kubernetes에 더 자연스럽게 맞는 까닭은 무엇일까?",
       columns: ["관찰할 조건", "8노드 training job", "상시 inference service", "선택에 주는 영향"],
       rows: [
@@ -376,7 +376,7 @@ export const schedulerChoiceDepth = {
     {
       section: "comparison",
       title: "Operator가 같은 객체를 안전하게 되돌리는 원장",
-      question: "GPU software 상태를 자동으로 맞출 때는 scheduler와 다른 어떤 실패 경계를 다뤄야 할까?",
+      question: "GPU 소프트웨어 상태를 자동으로 맞출 때는 스케줄러와 달리 어떤 오류에 대비해야 할까?",
       columns: ["관찰한 사건", "확인할 필드·동작", "잘못된 구현", "안전한 경계"],
       rows: [
         ["사용자가 spec 변경", "metadata.generation과 observedGeneration", "status 갱신도 새 설치 요청으로 처리", "Spec 변경과 status-only event를 구분하고 condition으로 완료 표시"],
@@ -390,8 +390,8 @@ export const schedulerChoiceDepth = {
     {
       section: "limits",
       title: "Slurm과 Kubernetes를 함께 둘 때의 소유권 원장",
-      question: "두 scheduler가 같은 16노드를 동시에 내주지 않게 하려면 어느 경계를 못 박아야 할까?",
-      columns: ["자원·상태", "정본 owner", "다른 쪽의 허용 범위", "충돌 신호"],
+      question: "두 스케줄러가 같은 노드 16대를 동시에 내주지 않게 하려면 자원 관리 권한을 어떻게 나눌까?",
+      columns: ["자원·상태", "관리 책임자", "다른 쪽의 허용 범위", "충돌 신호"],
       rows: [
         ["bare-metal node allocation", "Slurm 또는 Kubernetes 중 하나", "API를 통한 요청만", "동일 GPU가 두 workload에 노출"],
         ["GPU health·driver", "공통 platform team", "scheduler는 label/state를 소비", "driver를 양쪽 operator가 갱신"],
@@ -406,7 +406,7 @@ export const schedulerChoiceDepth = {
     {
       section: "source",
       eyebrow: "실물 1 · Slurm GPU allocation",
-      title: "GPU 8개짜리 노드 16대를 scheduler inventory에 맞추기",
+      title: "GPU 8개씩을 갖춘 노드 16대를 스케줄러의 자원 목록과 대조한다",
       question: "구성값 128과 실제 감지값 128이 어긋나면 node가 자동으로 격리될까?",
       body: "아래는 구조를 보여 주는 최소 예시다. CPU·memory·socket·partition 정책은 실제 B300 inventory와 site policy에 맞춰 채워야 하며, 이대로 production에 복사해 쓰는 완성 설정은 아니다.",
       language: "slurm.conf + gres.conf",
@@ -454,8 +454,8 @@ export const schedulerChoiceDepth = {
     {
       section: "comparison",
       eyebrow: "실물 2 · 8노드 job",
-      title: "allocation을 받고 job step을 따로 띄우기",
-      question: "GPU 64개를 확보한 일과 그 위에 rank 64개를 띄운 일을 구분할 수 있을까?",
+      title: "자원을 할당받은 뒤 작업 단계를 따로 실행한다",
+      question: "GPU 64개를 할당받은 시점과 그 위에서 랭크 64개를 실행한 시점을 구분할 수 있을까?",
       body: "sbatch가 node와 GPU를 예약하면 srun이 그 allocation 안에서 process를 시작한다. pending reason을 보지 않은 채 ‘scheduler가 느리다’고 결론 내리지 않는다.",
       language: "bash",
       command: [
@@ -533,7 +533,7 @@ export const schedulerChoiceDepth = {
       section: "comparison",
       eyebrow: "실물 4 · reconcile 상태",
       title: "Ready=True 한 줄만 말고 generation과 condition까지",
-      question: "Status가 바뀔 때마다 controller가 자기 자신을 다시 깨우는 loop와, 이미 낡은 완료 표시는 어떻게 가려낼까?",
+      question: "상태 변경으로 컨트롤러가 반복 실행되는 경우와 이전 세대의 완료 표시가 남은 경우를 어떻게 구분할까?",
       body: "아래 명령은 GPU Operator의 ClusterPolicy를 예로 든 관측 절차다. Custom resource의 실제 field는 설치한 Operator version의 CRD를 보고 확인해야 한다. 요점은 desired spec의 generation, controller가 처리했다고 기록한 observed generation, finalizer와 condition을 같은 시각에 남겨 두는 것이다.",
       language: "shell",
       command: [
@@ -590,7 +590,7 @@ export const storageIoDepth = {
   ledgers: [
     {
       section: "mechanism",
-      title: "숫자를 받기 전에 고정할 workload fingerprint",
+      title: "측정 전에 고정할 작업 조건",
       question: "8GB/s라는 한 줄을 실제로 재현할 수 있는 입력으로 바꿀 수 있을까?",
       columns: ["항목", "(가정) dataset read", "(가정) checkpoint write", "합격값"],
       rows: [
@@ -619,8 +619,8 @@ export const storageIoDepth = {
     },
     {
       section: "comparison",
-      title: "benchmark를 application 요구에 연결하는 원장",
-      question: "microbenchmark 숫자로 실제 training step과 checkpoint 시간을 예측할 수 있을까?",
+      title: "벤치마크와 애플리케이션 요구사항을 대조하는 표",
+      question: "마이크로벤치마크 수치로 실제 학습 한 단계와 체크포인트 저장 시간을 예측할 수 있을까?",
       columns: ["시험", "고정할 조건", "관측값", "통과 판단"],
       rows: [
         ["local NVMe fio", "node·NUMA·file size·direct I/O·iodepth", "GB/s·latency percentile·achieved depth", "node staging/cache baseline"],
@@ -633,8 +633,8 @@ export const storageIoDepth = {
     },
     {
       section: "limits",
-      title: "Raw에서 복구 가능한 effective capacity까지",
-      question: "구매한 drive 합계와 고객이 안전하게 쓸 수 있는 용량을 구분했는가?",
+      title: "물리 용량에서 복구 가능한 유효 용량을 계산한다",
+      question: "구매한 드라이브의 용량 합계와 고객이 안전하게 쓸 수 있는 용량을 구분했는가?",
       columns: ["단계", "(가정) 2PB raw·8+2 EC", "추가 차감·확인", "승인 질문"],
       rows: [
         ["raw", "2.00PB", "제조사 단위·실제 namespace size", "실장 drive와 spare가 BOM과 같은가"],
@@ -661,7 +661,7 @@ export const storageIoDepth = {
     },
     {
       section: "limits",
-      title: "정상·degraded·rebuild·restore acceptance",
+      title: "정상·성능 저하·재구축·복원 단계별 검수",
       question: "최고 성능을 한 번 찍는 것 말고, 장애 뒤에도 고객의 일을 끝낼 수 있을까?",
       columns: ["상태", "주입·조건", "함께 볼 지표", "통과 기준 예"],
       rows: [
@@ -678,8 +678,8 @@ export const storageIoDepth = {
     {
       section: "source",
       eyebrow: "실물 1 · local file commit 의사코드",
-      title: "write 반환과 crash-safe publish는 다른 말이다",
-      question: "완료 표시가 보이는 순간의 data와 directory entry는 전원 장애 뒤에도 남을까?",
+      title: "write가 반환돼도 장애 뒤에 파일이 남는다는 보장은 없다",
+      question: "완료 표시가 뜬 순간의 데이터와 디렉터리 항목은 전원 장애 뒤에도 남을까?",
       body: "아래는 같은 local filesystem에서 임시 파일을 다 쓴 뒤 이름을 바꾸는 최소 순서다. Distributed filesystem과 object storage의 commit semantics는 해당 제품 문서와 fault test로 다시 확인해야 한다.",
       language: "python · 의사코드",
       command: [
@@ -712,8 +712,8 @@ export const storageIoDepth = {
     {
       section: "source",
       eyebrow: "실물 2 · Linux 원문 구조체",
-      title: "Page cache와 block request의 상태를 원문에서 읽기",
-      question: "4MiB 요청을 추적할 때, cached page와 block 전송 상태는 kernel의 어느 구조가 들고 있을까?",
+      title: "원문에서 페이지 캐시와 블록 요청의 상태를 확인한다",
+      question: "4MiB 요청을 추적할 때 커널의 어떤 구조가 캐시된 페이지와 블록 전송 상태를 기록할까?",
       body: "Linux master의 `include/linux/fs.h`에 있는 `struct address_space`에서 이 글의 경로에 필요한 필드만 이어서 발췌했다. `i_pages`는 file의 cached page를 찾는 mapping이고 `nrpages`는 현재 page 수이며, `a_ops`는 filesystem별 동작을, `wb_err`는 뒤늦게 발견된 writeback error를 담는다.",
       language: "c · Linux 원문 발췌",
       command: [
@@ -752,8 +752,8 @@ export const storageIoDepth = {
     {
       section: "source",
       eyebrow: "실물 3 · 한 요청의 관측 경로",
-      title: "Application syscall과 device queue를 같은 시각에 보기",
-      question: "느린 4MiB read는 page cache, filesystem, network, device 가운데 어디에서 기다렸을까?",
+      title: "같은 시각의 애플리케이션 시스템 호출과 장치 큐를 비교한다",
+      question: "4MiB 읽기 요청이 페이지 캐시, 파일 시스템, 네트워크, 장치 중 어디에서 지체됐을까?",
       body: "mount와 backing device부터 확인하고, 한 process의 syscall 시간을 좁혀 본 다음 같은 시간대의 extended device 지표와 대조한다. Production 전체에 strace를 마구 붙이지 말고, 대표 process에 짧은 창을 잡아 영향도를 확인한다.",
       language: "shell",
       command: [
@@ -784,8 +784,8 @@ export const storageIoDepth = {
     {
       section: "comparison",
       eyebrow: "실물 4 · Elice 공개 자료의 사용법",
-      title: "공개된 interface와 미공개 구현은 한 문장에 섞지 않는다",
-      question: "ECI에 block·object·PFS가 있다는 사실만으로 고객 데이터의 배치와 성능까지 정할 수 있을까?",
+      title: "공개된 인터페이스와 공개되지 않은 구현을 구분한다",
+      question: "ECI가 블록·객체 스토리지와 PFS를 제공한다는 사실만으로 고객 데이터의 배치와 성능까지 정할 수 있을까?",
       body: "Elice Cloud 도움말은 쓸 수 있는 저장 interface를 확인하는 출발점이다. B300 기술 글은 GPU·NIC·NVMe inventory와 physical topology, host/guest의 같은 version과 같은 benchmark를 대조하는 검증법을 보여 준다. 그러나 공개 자료만으로는 PFS 제품·보호 방식·metadata 구조·보장 처리량을 확정할 수 없다.",
       language: "text",
       command: [
@@ -821,8 +821,8 @@ export const storageIoDepth = {
     {
       section: "comparison",
       eyebrow: "실물 5 · local NVMe",
-      title: "읽은 곳이 page cache가 아니라 장치인지 확인하기",
-      question: "메모리 cache 속도를 NVMe 성능으로 잘못 보고 있지는 않을까?",
+      title: "읽기 요청이 페이지 캐시를 지나 장치까지 갔는지 확인한다",
+      question: "메모리 캐시 속도를 NVMe 성능으로 잘못 보고 있지는 않을까?",
       body: "아래 read test는 미리 만들어 둔 benchmark 전용 파일에서만 돌린다. production dataset이나 filesystem에 함부로 write test를 걸지 않는다. direct=1과 achieved depth는 함께 확인해야 한다.",
       language: "shell",
       command: [
@@ -864,8 +864,8 @@ export const storageIoDepth = {
     {
       section: "comparison",
       eyebrow: "실물 6 · 16노드 shared storage",
-      title: "큰 파일 처리량과 metadata 처리량은 따로 잰다",
-      question: "체크포인트는 빠른데 shard 수백만 개를 열 때 느려지는 storage를 가려낼 수 있을까?",
+      title: "큰 파일 처리량과 메타데이터 처리량은 따로 잰다",
+      question: "체크포인트 저장은 빠르지만 샤드 수백만 개를 열 때 느려지는 스토리지를 가려낼 수 있을까?",
       body: "IOR는 큰 payload 경로를, mdtest는 create·stat·remove 같은 metadata 경로를 본다. 경로와 rank 수, file layout을 실제 workload에 맞추지 않으면 숫자가 높게 나와도 의미가 없다.",
       language: "shell",
       command: [
@@ -905,7 +905,7 @@ export const storageIoDepth = {
       section: "comparison",
       eyebrow: "실물 7 · async checkpoint 원문",
       title: "GPU가 다시 도는 시각과 저장이 끝난 시각 나누기",
-      question: "async_save를 부른 뒤 training이 다시 돌았다는 사실을 durable checkpoint 완료로 적고 있지는 않을까?",
+      question: "async_save를 호출한 뒤 학습을 재개한 시점을 체크포인트가 영구 저장된 시점으로 기록하지 않았을까?",
       body: "PyTorch 공식 recipe에서 설명 주석만 덜어낸 발췌다. `async_save()`가 돌려준 Future는 다음 저장 전에 `result()`로 기다린다. 공식 설명대로 state가 CPU buffer에 먼저 복사되므로 GPU 정지 시간, background 저장 시간, rank당 CPU memory를 따로 재야 한다.",
       language: "python · PyTorch 공식 예제 발췌",
       command: [
@@ -939,7 +939,7 @@ export const storageIoDepth = {
       section: "limits",
       eyebrow: "실물 8 · degraded와 rebuild",
       title: "복제 수와 EC 비율은 복구 성능을 말해 주지 않는다",
-      question: "저장 장치나 node 하나가 빠진 뒤에도 foreground workload와 rebuild가 함께 버틸까?",
+      question: "저장장치나 노드 하나가 빠진 뒤에도 사용자 작업과 재구축을 동시에 처리할 수 있을까?",
       body: "아래 명령은 Ceph를 예로 cluster state와 placement group의 recovery를 읽는 법이다. Elice가 Ceph를 쓴다는 뜻은 아니다. 실제 제품에서도 같은 구실을 하는 health·degraded object·rebuild progress·failure-domain 증거를 받아야 한다.",
       language: "shell",
       command: [
@@ -970,8 +970,8 @@ export const storageIoDepth = {
     {
       section: "limits",
       eyebrow: "실패 추적 · GPU starvation",
-      title: "GPU 사용률이 출렁일 때 storage부터 탓하지 않기",
-      question: "data loader, CPU decode, network, filesystem 가운데 GPU를 굶긴 곳은 어디일까?",
+      title: "GPU 사용률이 흔들릴 때 스토리지 밖의 원인도 살핀다",
+      question: "데이터 로더, CPU 디코딩, 네트워크, 파일 시스템 중 어디서 GPU에 보낼 데이터가 지체됐을까?",
       body: "training step 하나에서 read 요청 시각, storage latency, CPU decode queue, host-to-device copy, GPU kernel 시작 시각을 같은 timeline에 놓는다. storage가 200GB/s를 냈다는 별도 시험만으로는 application 병목이 아니라고 말할 수 없다.",
       language: "text",
       command: [
@@ -1052,7 +1052,7 @@ export const rackPowerCoolingDepth = {
     {
       section: "mechanism",
       title: "전력과 열 제거를 같은 단위로 잇는 원장",
-      question: "rack input이 늘면 어느 전기 경로와 어느 열 제거 경로가 먼저 한계에 닿을까?",
+      question: "랙의 입력 전력이 늘면 어느 전원 경로와 냉각 경로가 먼저 한계에 닿을까?",
       columns: ["경계", "평균 조건", "피크·N−1 조건", "필요한 현장 증거"],
       rows: [
         ["utility→UPS/PDU", "compute 232kW + auxiliary", "304kW + 한 feed/모듈 고장", "single-line diagram, breaker·cable·protection study"],
@@ -1066,7 +1066,7 @@ export const rackPowerCoolingDepth = {
     {
       section: "comparison",
       title: "물 유량은 열교환기의 첫 검산일 뿐",
-      question: "평균 부하에서 구한 5kg/s를 pipe·pump 설계값으로 오해하고 있지는 않을까?",
+      question: "평균 부하로 계산한 5kg/s를 배관·펌프 설계값으로 오해하지 않았을까?",
       columns: ["조건", "제거할 열 Q", "가정 ΔT", "필요 질량유량 Q/(cp·ΔT)", "해석"],
       rows: [
         ["16대 평균의 90% 포집", "208.8kW", "10°C", "약 4.99kg/s", "전체 4 rack 합계의 첫 검산"],
@@ -1081,8 +1081,8 @@ export const rackPowerCoolingDepth = {
     {
       section: "source",
       eyebrow: "실물 1 · electrical sanity check",
-      title: "rack kW를 삼상 전류로 바꿔 회로표와 대조하기",
-      question: "76kW peak rack이 400V 삼상 feed 하나에 들어간다는 가정은 검산해 봤을까?",
+      title: "랙 전력(kW)을 삼상 전류로 환산해 회로표와 대조한다",
+      question: "최대 76kW를 쓰는 랙에 400V 삼상 전원 한 경로로 급전할 수 있을지 검산했을까?",
       body: "아래 식은 balanced three-phase와 power factor 0.99를 가정한 첫 계산이다. breaker, cable, harmonic, protection coordination과 지역 법규 검토를 대신하지 않는다.",
       language: "calculation",
       command: [
@@ -1115,8 +1115,8 @@ export const rackPowerCoolingDepth = {
     {
       section: "comparison",
       eyebrow: "실물 2 · RDHx와 DLC 경계",
-      title: "B300 고밀도 rack은 물이 칩까지 들어가는 구성이 아니다",
-      question: "rear door water loop를 direct-to-chip liquid cooling이라고 부르고 있지는 않을까?",
+      title: "이 B300 고밀도 랙에서는 냉각수가 칩까지 들어가지 않는다",
+      question: "랙 뒷문의 냉각수 회로와 칩 직접 수랭을 구분했을까?",
       body: "DGX B300 DC busbar high-density 기준에서는 server 내부 fan이 공기로 열을 나르고, active rear door heat exchanger가 rack 배기 공기에서 물로 열을 넘긴다. cold plate와 server liquid connector를 쓰는 DLC와는 failure boundary가 다르다.",
       language: "text",
       command: [
@@ -1150,8 +1150,8 @@ export const rackPowerCoolingDepth = {
     {
       section: "limits",
       eyebrow: "실물 3 · 운영 telemetry",
-      title: "설계값과 실제 rack power를 같은 시간축에",
-      question: "nameplate·예상 평균·실제 평균·짧은 peak를 서로 다른 숫자로 저장하고 있을까?",
+      title: "같은 시각의 랙 전력 측정값과 설계값을 비교한다",
+      question: "명판 전력과 예상 평균, 실제 평균, 순간 최대 전력을 따로 기록할까?",
       body: "먼저 BMC의 Redfish service root에서 실제 chassis ID와 지원 resource를 찾는다. DGX B300 Redfish 문서의 조회 예는 /redfish/v1/Chassis/DGX/Sensors와 GPU별 /redfish/v1/Systems/HGX_Baseboard_0/Processors/GPU_SXM_<id>/EnvironmentMetrics다. 흔히 보이는 Chassis/<id>/Power·/Thermal 경로는 쓰지 않는데, DMTF가 Power 스키마를 v1_7_0에서 deprecated하고 PowerSubsystem으로 대체했으며 이 B300 문서에도 그 경로가 없기 때문이다. 다른 BMC에서도 경로를 외워 쓰지 말고 service root가 돌려준 링크를 따라간다.",
       language: "shell",
       command: [
@@ -1193,7 +1193,7 @@ export const commissioningAcceptanceDepth = {
   ledgers: [
     {
       section: "mechanism",
-      title: "FAT→SAT→성능→운영 인수 evidence matrix",
+      title: "FAT·SAT·성능·운영 인수 단계별 증거 목록",
       question: "각 시험은 무엇을 증명하고, 무엇은 아직 증명하지 못할까?",
       columns: ["단계", "대표 시험", "합격 조건 예", "남기는 원본", "다음 단계로 넘기는 위험"],
       rows: [
@@ -1208,7 +1208,7 @@ export const commissioningAcceptanceDepth = {
     },
     {
       section: "mechanism",
-      title: "acceptance ledger 한 행",
+      title: "검수 원장 한 행",
       question: "합격·실패·예외를 나중에 다시 재현할 수 있을까?",
       columns: ["필드", "예시", "왜 필요한가", "빠졌을 때 생기는 문제"],
       rows: [
@@ -1226,8 +1226,8 @@ export const commissioningAcceptanceDepth = {
     {
       section: "source",
       eyebrow: "실물 1 · node preflight",
-      title: "health와 stress는 서로 다른 질문이다",
-      question: "지금 sensor가 정상인 것과 부하를 건 20분 동안 안정적인 것을 구분하고 있을까?",
+      title: "상태 점검과 부하 시험의 목적은 다르다",
+      question: "지금 센서가 정상인 것과 부하를 건 20분 동안 안정적인 것을 구분했을까?",
       body: "NVSM health가 현재 component 상태를 요약해 준다면 stress-test는 GPU·CPU·memory·storage에 부하를 거는 시험이다. 둘의 start/end time, exit code, 원본 log는 각각 보존한다.",
       language: "shell",
       command: [
@@ -1267,7 +1267,7 @@ export const commissioningAcceptanceDepth = {
       section: "source",
       eyebrow: "실물 2 · 2→16노드 NCCL",
       title: "실패 범위를 한 번에 16노드로 키우지 않기",
-      question: "어느 node pair, 어느 규모에서 처음 실패했는지 남길 수 있을까?",
+      question: "어느 노드 쌍에서 어떤 규모로 실행했을 때 처음 실패했는지 기록할 수 있을까?",
       body: "공식 B300 deployment guide의 srun·NCCL test 형태를 기준 삼아 pair, 4-node group, 16-node 순서로 넓힌다. image tag와 command는 현장에서 승인한 digest로 고정한다.",
       language: "shell",
       command: [
@@ -1296,8 +1296,8 @@ export const commissioningAcceptanceDepth = {
     {
       section: "limits",
       eyebrow: "실패 추적 · 합격 뒤 간헐 장애",
-      title: "짧은 benchmark가 놓친 열·link·checkpoint 문제는 soak에서 잡는다",
-      question: "한 번 통과한 결과가 다음 patch와 장시간 부하에서도 유지되는지 어떻게 알까?",
+      title: "장시간 시험으로 짧은 벤치마크가 놓친 열·링크·체크포인트 문제를 찾는다",
+      question: "한 번 통과한 결과가 다음 패치와 장시간 부하에서도 유지되는지 어떻게 알까?",
       body: "대표 workload를 여러 시간 돌리면서 power·temperature·ECC/XID·RDMA counter·checkpoint 시간을 같은 timeline에 적는다. threshold를 한 번이라도 넘으면 정확한 node·rank·시각을 짚어 replay할 수 있어야 한다.",
       language: "text",
       command: [

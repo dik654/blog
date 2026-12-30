@@ -53,7 +53,7 @@ export default function OvercommitViz() {
     <SceneShell
       eyebrow="overcommit 세 모드"
       title="모드에 따라 갈리는 약속 거절과 죽는 때"
-      description="위 줄은 malloc으로 받은 약속(주소 범위), 아래 줄은 실제로 쓴 page, 점선은 받지 못한 몫이며 단위는 MiB다."
+      description="위쪽은 malloc으로 할당한 주소 범위, 아래쪽은 실제로 쓴 페이지다. 점선은 할당받지 못한 양이고 단위는 MiB다."
       note="swap·huge page 없는 16 GiB 서버다. (가정) 요청 6 GiB·32 GiB, 프로세스마다 먼저 쓰는 1 GiB(둘째 장면은 6 GiB 전부), 다른 약속 없음."
       ariaLabel="overcommit 모드 0, 1, 2에서 malloc과 OOM의 차이"
       scenes={SCENES}

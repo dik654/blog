@@ -53,11 +53,11 @@ export const FAILURE_MODES_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "끝",
-      title: "안전하면 다시 하고 아니면 넘긴다",
+      title: "재시도 조건을 확인할 수 없으면 담당자에게 넘긴다",
       subtitle: "3권의 마지막 갈림",
       diagram: focus(3, { 2: "pay-42 그대로" }),
       takeaway: "**담당자 인계**에는 아는 것과 모르는 것을 함께 담는다",
-      narration: "서버가 중복 실행을 막는다고 보장하고 키가 유효 기간 안이면 같은 키 재시도를 할 수 있다. 확인하지 못하면 새 청구를 멈추고 담당자 인계로 넘긴다.",
+      narration: "서버가 같은 키와 같은 인자의 중복 실행을 막고, 키의 유효 기간과 재시도 횟수가 남아 있는지 확인한다. 이 조건을 모두 확인한 경우에만 같은 키 재시도를 할 수 있다. 확인하지 못하면 새 청구를 멈추고 담당자에게 넘긴다.",
       mentions: ["같은 키 재시도", "담당자 인계"],
     },
   ] satisfies ShortScene[]).map(withBranches("failure-modes")),

@@ -12,9 +12,9 @@ export default function NetworkArticle() {
   return (
     <>
       <p className="mb-10 border-l-2 border-primary pl-4 text-lg font-semibold leading-8 text-foreground">
-        한 문장 답: 서버 네트워크를 고르는 기준은 가장 큰 포트 숫자가 아니다.
-        실제 traffic이 정상 상태와 장애 상태의 경로를 지난 뒤에도 payload를
-        약속한 p99 안에 끝내는지를 본다.
+        서버 네트워크를 고를 때는 포트의 최대 속도와 실제 전송 시간을 함께 본다.
+        정상일 때와 장애가 났을 때 각각 실제 데이터를 보내고
+        전송 시간의 p99가 약속한 범위에 드는지 확인한다.
       </p>
       <HardwareTeachOpening data={networkTeachCase}
         incidentVisual={<ShortExplainer spec={NET_INCIDENT_SHORT} />}

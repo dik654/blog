@@ -26,7 +26,7 @@ export default function AttentionPatternViz() {
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">Attention topology</p>
         <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
-          두 모델 모두 local에서 비용을 줄이고 global에서 문맥을 다시 섞는다
+          두 모델 모두 국소 어텐션으로 비용을 줄이고 전역 어텐션으로 문맥을 다시 섞는다
         </h3>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
           차이는 local/global 비율과 window 크기, KV head 구성이다. 이 차이가

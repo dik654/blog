@@ -16,7 +16,7 @@ export const IAC_INCIDENT: ShortExplainerSpec = {
   scenes: [
     {
       label: "새 기계",
-      title: "새 컴퓨터에는 장부가 없었다",
+      title: "새 컴퓨터에 상태 파일이 없었다",
       subtitle: "2026년 2월의 공개 글",
       diagram: {
         nodes: [N("pc", "새 컴퓨터", "도구를 실행", 0, 0, "accent"), N("led", "장부 파일", "옛 노트북에", 1, 0, "warn"), N("db", "운영 DB", "실제로 동작", 1, 1)],
@@ -29,7 +29,7 @@ export const IAC_INCIDENT: ShortExplainerSpec = {
     },
     {
       label: "삭제",
-      title: "옛 장부로 덮어쓴 뒤 삭제가 돌았다",
+      title: "이전 상태 파일을 덮어쓴 뒤 삭제가 실행됐다",
       subtitle: "운영 DB와 자동 백업",
       diagram: {
         nodes: [N("pc", "새 컴퓨터", "삭제 명령", 0, 0, "accent"), N("led", "장부 파일", "옛것으로 덮음", 1, 0, "warn"), N("db", "운영 DB", "지워짐", 1, 1, "warn"), N("bk", "자동 백업", "함께 지워짐", 0, 1, "warn")],
@@ -73,7 +73,7 @@ export const IAC_FIVE_CELLS: ShortExplainerSpec = {
   scenes: [
     {
       label: "비교",
-      title: "코드와 장부의 차이가 요청이 된다",
+      title: "코드와 상태 파일의 차이가 요청이 된다",
       subtitle: "첫째부터 셋째 칸",
       diagram: {
         nodes: [CELLS[0], CELLS[1], CELLS[2]],
@@ -123,7 +123,7 @@ export const IAC_GUARDS: ShortExplainerSpec = {
   scenes: [
     {
       label: "장부",
-      title: "장부가 틀리면 계획도 틀린다",
+      title: "상태 파일이 틀리면 계획도 틀린다",
       subtitle: "비거나 낡거나 어긋남",
       diagram: {
         nodes: [N("led", "장부", "객체 목록", 0, 0, "store"), N("plan", "계획", "생성·삭제", 1, 0, "warn"), N("real", "실제 클라우드", "비교에 안 낌", 1, 1, "muted")],
@@ -136,7 +136,7 @@ export const IAC_GUARDS: ShortExplainerSpec = {
     },
     {
       label: "잠금",
-      title: "동시에 쓰면 장부가 깨진다",
+      title: "동시에 쓰면 상태 파일이 손상될 수 있다",
       subtitle: "잠금은 기본이 꺼짐",
       diagram: {
         nodes: [N("led", "장부", "객체 목록", 0, 0, "store"), N("plan", "계획", "생성·삭제", 1, 0), N("real", "실제 클라우드", "비교에 안 낌", 1, 1, "muted"), N("lock", "상태 잠금", "기본 꺼짐", 0, 1, "warn"), N("sec", "비밀 값", "평문 저장", 0, 2, "warn")],
@@ -171,7 +171,7 @@ export const IAC_NAMES: ShortExplainerSpec = {
   scenes: [
     {
       label: "도구",
-      title: "장부는 state 파일이다",
+      title: "Terraform은 상태를 파일에 기록한다",
       subtitle: "Terraform과 OpenTofu",
       diagram: {
         nodes: [N("tool", "Terraform", "OpenTofu 포크", 0, 0, "accent"), N("st", "state 파일", "원격 백엔드", 1, 0, "store"), N("lk", "use_lockfile", "기본 false", 1, 1, "warn")],
@@ -278,7 +278,7 @@ export const IAC_OPERATIONS: ShortExplainerSpec = {
     },
     {
       label: "점검",
-      title: "매일 plan을 돌려 어긋남을 본다",
+      title: "매일 plan을 실행해 차이를 확인한다",
       subtitle: "종료 코드 2면 알림",
       diagram: {
         nodes: [N("st", "state 버킷", "버전 관리", 0, 0, "store"), N("lk", "잠금 켜기", "use_lockfile", 1, 0), N("pl", "매일 plan", "코드 0 또는 2", 0, 1, "accent"), N("ep", "직행 길", "S3 엔드포인트", 1, 1), N("al", "알림", "코드 2", 0, 2, "warn")],

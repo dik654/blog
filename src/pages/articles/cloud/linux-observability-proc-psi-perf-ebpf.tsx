@@ -25,7 +25,7 @@ export default function LinuxObservabilityProcPsiPerfEbpfArticle() {
     <>
       <div className="space-y-16">
         <section id="overview" data-teach-level="S" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">1. CPU 40%인 서버에서 왜 p99가 열 배로 튀었을까</h2>
+          <h2 className="mb-6 text-2xl font-bold">1. CPU 사용률이 40%인데 왜 p99 지연이 열 배로 늘었을까?</h2>
           <ShortExplainer spec={LO_OVERVIEW} />
           <div className={prose}>
             <p>
@@ -53,7 +53,7 @@ export default function LinuxObservabilityProcPsiPerfEbpfArticle() {
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 커널이 쌓는 누적 카운터, 도구가 하는 두 번의 읽기</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 커널이 쌓은 누적 카운터를 두 번 읽는 이유</h2>
           <ObservabilityLayersViz />
           <div className={prose}>
             <p>
@@ -228,7 +228,7 @@ export default function LinuxObservabilityProcPsiPerfEbpfArticle() {
         </section>
 
         <section id="names" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. 사용률·포화·오류, 그리고 자원마다 다른 proc 파일</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. 사용률·포화·오류는 자원마다 다른 /proc 파일에서 확인한다</h2>
           <ShortExplainer spec={LO_NAMES} />
           <div className={prose}>
             <p>
@@ -299,7 +299,7 @@ export default function LinuxObservabilityProcPsiPerfEbpfArticle() {
         </section>
 
         <section id="psi-mechanism" data-teach-level="4" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. avg10의 정체: 2초 표본을 10초 시정수로 섞은 지수 이동 평균</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. avg10은 2초 간격 표본과 10초 시정수로 구한 지수 이동 평균이다</h2>
           <PsiAverageViz />
           <div className={prose}>
             <p>
@@ -349,7 +349,7 @@ export default function LinuxObservabilityProcPsiPerfEbpfArticle() {
         </section>
 
         <section id="kernel-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. 원문: CPU마다 열 가지 시간을 더해 찍고, 멈춘 시간은 2초마다 섞는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. 커널은 CPU별로 열 가지 시간을 집계하고 대기 시간은 2초마다 반영한다</h2>
           <ShortExplainer spec={LO_SOURCE} />
           <div className={prose}>
             <p>
@@ -386,7 +386,7 @@ export default function LinuxObservabilityProcPsiPerfEbpfArticle() {
         </section>
 
         <section id="tools-trace" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. 격자가 자원을 고르면 perf가 코드를, bpftrace가 이벤트를 찾는다</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. 문제가 있는 자원을 찾은 뒤 perf로 코드를, bpftrace로 이벤트를 확인한다</h2>
           <SampleVsEventViz />
           <div className={prose}>
             <p>
@@ -414,7 +414,7 @@ export default function LinuxObservabilityProcPsiPerfEbpfArticle() {
             </p>
           </div>
           <AlgorithmBlock
-            title="USE 격자에서 bpftrace까지 한 번의 진단"
+            title="USE 점검표에서 bpftrace까지 원인을 좁히는 과정"
             input={["증상: API p99 180 ms → 2초, 오류 없음", "서버: 4 vCPU, CPU 사용률 40%", "도구: /proc 파일, mpstat·vmstat·iostat, perf, bpftrace"]}
             steps={[
               { code: "for resource in [CPU, 메모리, 디스크, 네트워크]: read U, S, E", note: "열두 칸을 모두 읽고 사용률 한 칸만으로 자원을 지우지 않는다. 결과: CPU S만 빨강(PSI some 25%, r 12)." },
@@ -436,7 +436,7 @@ export default function LinuxObservabilityProcPsiPerfEbpfArticle() {
         </section>
 
         <section id="node-exporter" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 대시보드의 노드 지표는 node_exporter가 읽은 같은 /proc 파일</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. node_exporter는 대시보드에 보낼 노드 지표를 /proc에서 읽는다</h2>
           <PromqlPipelineViz />
           <div className={prose}>
             <p>

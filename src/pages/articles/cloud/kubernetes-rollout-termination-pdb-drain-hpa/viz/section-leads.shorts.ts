@@ -62,7 +62,7 @@ const RUNTIME = (role: string, tone: Tone = "base") => N("runtime", "런타임",
 export const SOURCE_SPEC: ShortExplainerSpec = {
   id: "roll-source",
   tag: "원문 순서",
-  question: "kubelet은 뭘 먼저 하나?",
+  question: "kubelet은 무엇부터 할까?",
   scenes: [
     {
       label: "고르기",

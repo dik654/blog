@@ -28,7 +28,7 @@ export const COMPAT_LIMIT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "현장 측정",
-      title: "matrix를 통과해도 실제로 잰다",
+      title: "호환성 표와 일치해도 실측이 필요하다",
       subtitle: "모델·토폴로지",
       diagram: {
         nodes: [
@@ -46,7 +46,7 @@ export const COMPAT_LIMIT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "원장의 몫",
-      title: "원장은 시작 조건과 rollback까지",
+      title: "시작 조건과 복구 절차도 원장에 적는다",
       subtitle: "대신하지 못하는 것",
       diagram: {
         nodes: [

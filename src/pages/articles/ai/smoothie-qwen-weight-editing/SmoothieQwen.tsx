@@ -15,7 +15,7 @@ export default function SmoothieQwen() {
     <>
     <section id="smoothie-qwen" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Smoothie-Qwen: token risk를 lm_head 행의 scale로
+        Smoothie-Qwen은 토큰의 위험 점수를 lm_head의 행 배율로 바꾼다
       </h2>
       <ShortExplainer spec={EDIT_HEAD_SHORT} />
 
@@ -39,7 +39,7 @@ export default function SmoothieQwen() {
       </section>
 
       <section id="risk-scale" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">risk가 0에서 1로 커질 때 얼마나 낮출까</h2>
+      <h2 className="mb-6 text-2xl font-bold">위험 점수가 0에서 1로 커질 때 배율을 얼마나 낮출까?</h2>
       <div className="not-prose my-8">
         <ScaleCurveViz />
       </div>
@@ -87,7 +87,7 @@ export default function SmoothieQwen() {
       </section>
 
       <section id="risk-tokens" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">risk score가 다르게 다루는 세 종류 token</h2>
+      <h2 className="mb-6 text-2xl font-bold">위험 점수를 매길 때 구분하는 세 종류의 토큰</h2>
       <ShortExplainer spec={TOKENS_HEAD_SHORT} />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -108,7 +108,7 @@ export default function SmoothieQwen() {
       </section>
 
       <section id="renormalize" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">행을 줄여도 확률은 vocabulary 전체에서 다시 나뉜다</h2>
+      <h2 className="mb-6 text-2xl font-bold">행의 값을 줄여도 확률은 어휘 전체에서 다시 정해진다</h2>
       <div className="not-prose my-8">
         <SoftmaxRenormViz />
       </div>

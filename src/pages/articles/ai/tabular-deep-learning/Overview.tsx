@@ -44,7 +44,7 @@ export default function Overview() {
           {routes.map(([title, body], index) => (
             <div
               key={title}
-              className={`grid min-w-0 gap-2 px-4 py-4 sm:grid-cols-[2.5rem_9rem_1fr] ${index ? "border-t border-border" : ""}`}
+              className={`grid min-w-0 grid-cols-1 gap-2 px-4 py-4 wrap-anywhere sm:grid-cols-[2.5rem_9rem_minmax(0,1fr)] ${index ? "border-t border-border" : ""}`}
             >
               <p className="text-xs font-bold text-primary">0{index + 1}</p>
               <p className="font-semibold">{title}</p>
@@ -87,6 +87,11 @@ export default function Overview() {
         }
         formula={String.raw`\hat y_i=h_{\phi}\!\left(\operatorname{Enc}_{\theta}\!\left(T_{\text{schema}}(x_i)\right)\right)`}
         annotatedFormula={String.raw`\hat y_i=\underbrace{h_{\phi}}_{\text{prediction head}}\!\left(\underbrace{\operatorname{Enc}_{\theta}}_{\text{학습하는 encoder}}\!\left(\underbrace{T_{\text{schema}}(x_i)}_{\text{schema 변환}}\right)\right)`}
+        mobileFormula={String.raw`\begin{gathered}
+          \hat y_i=\underbrace{h_{\phi}}_{\text{prediction head}}\!\left(\right.\\[10pt]
+          \underbrace{\operatorname{Enc}_{\theta}}_{\text{학습하는 encoder}}\!\left(\right.\\[10pt]
+          \underbrace{T_{\text{schema}}(x_i)}_{\text{schema 변환}}\left.\right)\left.\right)
+        \end{gathered}`}
         operations={[
           {
             expression: String.raw`T_{\text{schema}}(x_i)`,

@@ -31,7 +31,7 @@ export default function InferenceRuntimeAnatomyArticle() {
       <div id="overview" className="space-y-16">
       <section id="process-anatomy" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          80 GB GPU의 72 GB 예산에서 KV pool 49 GB를 남기기까지
+          80 GB GPU의 예산 72 GB에서 KV 캐시용 49 GB를 남기기까지
         </h2>
         <InferenceRuntimeAnatomyViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -88,7 +88,7 @@ export default function InferenceRuntimeAnatomyArticle() {
 
       <section id="loading" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Weight loading의 하한은 가장 느린 대역폭이 정한다
+          가장 느린 전송 구간이 가중치를 읽는 데 필요한 최소 시간을 정한다
         </h2>
         <ShardLoadPathViz />
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
@@ -152,7 +152,7 @@ export default function InferenceRuntimeAnatomyArticle() {
 
       <section id="memory-plan" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          KV pool: 예산에서 weight와 peak를 뺀 나머지
+          KV 캐시 몫은 예산에서 가중치와 최대 추가 사용량을 뺀 값이다
         </h2>
         <ShortExplainer spec={MEMORY_MAP_SHORT} />
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
@@ -311,7 +311,7 @@ export default function InferenceRuntimeAnatomyArticle() {
 
       <section id="warmup" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Cold start를 끌고 가는 것은 weight 전송과 graph capture
+          처음 시작할 때는 가중치 전송과 그래프 캡처에 시간이 든다
         </h2>
         <EagerLazyTimelineViz />
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
@@ -383,7 +383,7 @@ export default function InferenceRuntimeAnatomyArticle() {
 
       <section id="backend" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          hardware와 kernel 차이는 backend 층에
+          하드웨어와 커널의 차이는 백엔드에서 처리한다
         </h2>
         <ShortExplainer spec={BACKEND_LAYER_SHORT} />
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">

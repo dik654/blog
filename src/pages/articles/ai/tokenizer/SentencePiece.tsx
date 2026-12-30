@@ -54,6 +54,7 @@ export default function SentencePiece() {
         }
         formula={String.raw`\begin{aligned}P(\mathbf s)&=\prod_{i=1}^{m}p(s_i)\\\mathbf s^*&=\arg\max_{\mathbf s\in S(X)}\sum_{i=1}^{m}\log p(s_i)\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}P(\mathbf s)&=\underbrace{\prod_{i=1}^{m}p(s_i)}_{\text{독립 piece 확률의 곱}}\\\mathbf s^*&=\underbrace{\arg\max_{\mathbf s\in S(X)}}_{\text{가능한 분할 중 최고}}\underbrace{\sum_{i=1}^{m}\log p(s_i)}_{\text{log 확률 합}}\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}P(\mathbf s)=\underbrace{\prod_{i=1}^{m}p(s_i)}_{\text{토큰 확률의 곱}}\\[10pt]\mathbf s^*=\underbrace{\arg\max_{\mathbf s\in S(X)}}_{\text{최적 분할}}\underbrace{\sum_{i=1}^{m}\log p(s_i)}_{\text{로그 확률의 합}}\end{gathered}`}
         operations={[
           { expression: String.raw`\prod_{i=1}^{m}p(s_i)`, annotation: ["한 분할 경로의 piece들이 독립으로 생성됐다고","보고 각 piece 확률을 곱한다.","[▁안, 녕]이면 0.01×0.02=0.0002"] },
           { expression: String.raw`\sum_{i=1}^{m}\log p(s_i)`, annotation: ["작은 확률의 곱 대신 log를 더한다.","[▁안, 녕]은 −4.61+(−3.91)=−8.52,","[▁안녕]은 −6.21"] },
@@ -84,7 +85,7 @@ export default function SentencePiece() {
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>작은 한국어 예: &quot;안녕&quot;은 두 조각보다 한 조각이 이길 수 있다</h3>
+        <h3>&quot;안녕&quot;을 한 조각으로 읽을 때 점수가 더 높아지는 경우</h3>
         <p className="leading-7">
           vocabulary에 <code>▁안녕</code>(log-probability −6.21, 즉
           probability 0.002), <code>▁안</code>(−4.61, 0.01),{" "}

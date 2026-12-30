@@ -95,7 +95,7 @@ export default function QwenKoreanConsistencyArticle() {
         </div>
       </section>
       <section id="rl-approach" className="scroll-mt-20">
-        <h2 className="mb-4 text-2xl font-bold">별도 학습 실험인 reasoning policy update</h2>
+        <h2 className="mb-4 text-2xl font-bold">한국어 추론 정책을 다시 학습하는 별도의 실험</h2>
         <ShortExplainer spec={TRAIN_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>

@@ -57,6 +57,27 @@ async function readLayout(selector) {
   if (links.some((link, index) => index && link.left < links[index - 1].right - 0.5)) issues.push("위치 링크 겹침");
   if (!stages.some((stage) => getComputedStyle(stage).visibility === "visible")) issues.push("보이는 장면 없음");
   if (!boxes.length || boxes.some((box) => !box.width || !box.height || box.left < -0.5 || box.right > innerWidth + 0.5 || box.top < nav.bottom - 0.5 || box.bottom > innerHeight + 0.5)) issues.push("장면 잘림");
+  const article = root.querySelector("[data-article-big-picture]");
+  if (article && matchMedia("(width < 40rem)").matches && CSS.supports("grid-template-rows:subgrid")) {
+    const player = article.querySelector("[data-article-player]");
+    const counter = player?.querySelector("[data-scene-count]")?.getBoundingClientRect();
+    const progress = player?.querySelector("[data-article-progress]")?.getBoundingClientRect();
+    const controls = Array.from(player?.querySelectorAll("[data-viz-mobile-controls] button") ?? [], (node) => node.getBoundingClientRect());
+    const titles = Array.from(player?.querySelectorAll("[data-article-scene] [data-se-text=title]") ?? [], (node) => node.getBoundingClientRect());
+    if (controls.length !== 3 || !progress?.width || !counter?.width || titles.length !== stages.length) {
+      issues.push("장면 조작부 또는 제목 누락");
+    } else {
+      const last = controls.at(-1);
+      const top = Math.min(...boxes.map((box) => box.top));
+      if (controls.some((b, i) => b.width < 44 || b.height < 44 || b.top < bottom - 0.5 || b.left < (controls[i - 1] ?? progress).right - 0.5)
+          || last.right > innerWidth + 0.5 || titles.some((b) => b.top < last.bottom - 0.5)) issues.push("조작부 잘림 또는 겹침");
+      if (counter.left < 0 || counter.right > controls[0].left || counter.top < bottom || counter.bottom > last.bottom) {
+        issues.push("장면 번호 잘림 또는 겹침");
+      }
+      // 아래로 스크롤해 버튼의 아랫변을 맞춰도 그림의 첫 줄이 고정 메뉴 아래에 남아야 한다.
+      if (top - Math.max(0, last.bottom - innerHeight) < bar - 0.5) issues.push("장면 전환 시 그림 상단 가림");
+    }
+  }
   if (overflow > 1) issues.push("가로 넘침");
   return { width: innerWidth, height: innerHeight, navBottom: nav.bottom, bottom, overflow, scenes: boxes.length, issues };
 }

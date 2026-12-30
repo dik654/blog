@@ -219,9 +219,9 @@ const entries: readonly BookFlowEntry[] = [
     spec: DERIVATIVES_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "math-functions-composition", position: { input: "숫자 묶음", label: "함수와 합성", output: "중간값 7, 합성 49" } },
-      { target: "math-functions-derivatives-gradients", position: { input: "이어진 계산", label: "미분·연쇄법칙", output: "배율 6, 14×3=42" } },
-      { target: "math-gradients-jacobians", position: { input: "입력별 배율", label: "기울기·야코비안", output: "기울기 (4,3), 야코비안 표" } },
+      { target: "math-functions-composition", position: { input: "입력값 2", label: "함수와 합성", output: "중간값 7, 합성 49" } },
+      { target: "math-functions-derivatives-gradients", position: { input: "입력값 3과 이어진 계산", label: "미분·연쇄법칙", output: "배율 6, 14×3=42" } },
+      { target: "math-gradients-jacobians", position: { input: "입력값 (2, −1)", label: "기울기·야코비안", output: "기울기 (4,3), 야코비안 표" } },
     ],
   },
   {
@@ -230,10 +230,10 @@ const entries: readonly BookFlowEntry[] = [
     spec: PROBABILITY_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "math-exponents-logarithms", position: { input: "숫자 묶음", label: "지수·로그", output: "1/8과 지수 −3, 곱을 합으로" } },
+      { target: "math-exponents-logarithms", position: { input: "앞면 확률 1/2, 세 번 던지기", label: "지수·로그", output: "1/8과 지수 −3, 곱을 합으로" } },
       { target: "math-probability-expectation-variance", position: { input: "곱으로 쌓인 가능성", label: "확률·조건부", output: "네 기록 1/4씩, 조건부 1/2과 2/3" } },
       { target: "math-random-variables-expectation", position: { input: "기록과 비중", label: "확률변수·평균", output: "비중 1/4·1/2·1/4, 기댓값 1" } },
-      { target: "math-variance-sampling", position: { input: "점수 분포와 평균", label: "분산·표본", output: "분산 1/2, 평균의 분산 1/4" } },
+      { target: "math-variance-sampling", position: { input: "점수 기록 3·2·2·1과 평균", label: "분산·표본", output: "분산 1/2, 평균의 분산 1/4" } },
     ],
   },
   {
@@ -243,12 +243,12 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "perceptron", position: { input: "문 센서 둘의 입력", label: "퍼셉트론", output: "점수 −0.7·0.3, 직선 하나의 한계" } },
-      { target: "neural-network", position: { input: "직선으로 못 가른 XOR", label: "신경망", output: "은닉 계산 둘과 4×2·2×2·2×1 행렬" } },
-      { target: "activation-functions", position: { input: "층 사이의 점수", label: "활성화 함수", output: "2→0.880797과 기울기 0.104994" } },
-      { target: "softmax", position: { input: "마지막 층의 점수", label: "Softmax", output: "확률 2/3과 1/3" } },
+      { target: "neural-network", position: { input: "층의 입력이 될 XOR 네 상태", label: "신경망", output: "은닉 계산 둘과 4×2·2×2·2×1 행렬" } },
+      { target: "activation-functions", position: { input: "층 사이 점수 2", label: "활성화 함수", output: "2→0.880797과 기울기 0.104994" } },
+      { target: "softmax", position: { input: "마지막 층의 두 점수 ln 2와 0", label: "Softmax", output: "확률 2/3과 1/3" } },
       { target: "cross-entropy", position: { input: "확률표와 실제 기록", label: "교차 엔트로피", output: "평균 비용 1.5 대 1.75자리" } },
-      { target: "reverse-mode-autodiff", position: { input: "손실까지 이어진 계산", label: "자동 미분", output: "되돌아오는 변화율 13·26·39" } },
-      { target: "backprop-optimization", position: { input: "점수와 정답의 차이", label: "역전파", output: "점수 변화율 (2/3, −2/3)과 가중치·편향 변화율" } },
+      { target: "reverse-mode-autodiff", position: { input: "계산 기록 3 → 6 → 42", label: "자동 미분", output: "되돌아오는 변화율 13·26·39" } },
+      { target: "backprop-optimization", position: { input: "학습 예시의 점수와 정답 차이", label: "역전파", output: "점수 변화율 (2/3, −2/3)과 가중치·편향 변화율" } },
     ],
   },
   {
@@ -292,8 +292,8 @@ const entries: readonly BookFlowEntry[] = [
     spec: ATTENTION_TRANSFORMER_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "attention-theory", position: { input: "질의와 키·값 후보", label: "어텐션 이론", output: "비중 2/3·1/3과 섞은 값 (2,2)" } },
-      { target: "transformer-architecture", position: { input: "토큰 셋과 Q·K·V 읽기", label: "트랜스포머", output: "블록을 쌓아 어휘 128,000개의 점수" } },
+      { target: "attention-theory", position: { input: "질의와 키 둘, 대응하는 값", label: "어텐션 이론", output: "비중 2/3·1/3과 섞은 값 (2,2)" } },
+      { target: "transformer-architecture", position: { input: "토큰 줄 [BOS, 나는, 밥을]", label: "트랜스포머", output: "블록을 쌓아 어휘 128,000개의 점수" } },
     ],
   },
   {
@@ -319,9 +319,9 @@ const entries: readonly BookFlowEntry[] = [
     spec: ENCODER_BERT_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "bert", position: { input: "이미 주어진 입력 전체", label: "BERT 인코더", output: "양쪽 문맥이 반영된 위치별 상태" } },
+      { target: "bert", position: { input: "이미 주어진 토큰 줄 전체", label: "BERT 인코더", output: "양쪽 문맥이 반영된 위치별 상태" } },
       { target: "bert-input-packing", position: { input: "문장 쌍의 토큰 줄", label: "입력 포장", output: "같은 길이의 네 tensor" } },
-      { target: "bert-mlm-corruption", position: { input: "정렬된 네 tensor", label: "MLM", output: "선택 위치 1,500의 복원 손실" } },
+      { target: "bert-mlm-corruption", position: { input: "토큰 줄에 맞춘 네 tensor", label: "MLM", output: "선택 위치 1,500의 복원 손실" } },
     ],
   },
   {
@@ -330,7 +330,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: TRAINING_STAGES_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "llm-training-stages", position: { input: "코딩 요청과 학습 자료", label: "학습 단계", output: "단계마다 바뀌는 가중치·실행 조건" } },
+      { target: "llm-training-stages", position: { input: "코딩 모델과 학습 자료", label: "학습 단계", output: "단계마다 바뀌는 가중치·실행 조건" } },
       { target: "supervised-fine-tuning", position: { input: "시연 응답과 프롬프트", label: "SFT", output: "응답 토큰만 채점하는 손실" } },
     ],
   },
@@ -393,7 +393,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: SMALL_MODELS_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "small-language-model-design", position: { input: "모델 크기를 줄이라는 요구", label: "작은 모델", output: "단어표·깊이·저장량을 센 예산표" } },
+      { target: "small-language-model-design", position: { input: "작은 모델의 설정과 크기 제한", label: "작은 모델", output: "단어표·깊이·저장량을 센 예산표" } },
       { target: null },
     ],
   },
@@ -403,8 +403,8 @@ const entries: readonly BookFlowEntry[] = [
     spec: MODEL_ARCHITECTURES_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "kimi-k3-architecture", position: { input: "앞 장의 부품과 토큰 하나", label: "Kimi K3", output: "MLA 24층, 토큰당 27KiB 기록" } },
-      { target: "motif-3-architecture", position: { input: "축을 나눠 읽는 구조 읽기", label: "Motif 3", output: "314B 중 13.2B 활성, 전문가 384개 중 8개" } },
+      { target: "kimi-k3-architecture", position: { input: "토큰 하나", label: "Kimi K3", output: "MLA 24층, 토큰당 27KiB 기록" } },
+      { target: "motif-3-architecture", position: { input: "토큰 하나", label: "Motif 3", output: "314B 중 13.2B 활성, 전문가 384개 중 8개" } },
     ],
   },
   {
@@ -413,7 +413,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: AUTOENCODERS_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "autoencoder", position: { input: "복원할 숫자 묶음 네 개", label: "오토인코더", output: "두 숫자 통로와 복원 오차" } },
+      { target: "autoencoder", position: { input: "숫자 네 개로 된 입력 한 묶음", label: "오토인코더", output: "두 숫자 통로와 복원 오차" } },
       { target: "linear-autoencoder-pca", position: { input: "두 숫자 통로를 가진 복원 모델", label: "선형·PCA", output: "주성분 부분공간과 정리의 경계" } },
       { target: "denoising-masked-autoencoders", position: { input: "입력과 정답이 같은 복원", label: "손상 복원", output: "손상본에서 원본으로" } },
       { target: "sparse-autoencoder", position: { input: "복원 목표와 희소 제약", label: "희소 AE", output: "언어 모델 내부를 소수 특징 방향으로" } },
@@ -548,7 +548,7 @@ const entries: readonly BookFlowEntry[] = [
       { target: "vllm-serving", position: { input: "기록을 남기는 요청", label: "vLLM 입문", output: "차례로 오는 출력 조각" } },
       { target: "serving-latency-metrics-and-slo", position: { input: "응답 도착 시각", label: "지연 측정", output: "지연 분포와 SLO 판정" } },
       { target: "model-vram-budgeting", position: { input: "모델과 요청 길이", label: "VRAM 계산", output: "peak와 남는 여유" } },
-      { target: "llm-serving-capacity", position: { input: "KV에 쓸 남은 메모리", label: "요청 수용량", output: "배수 1.45×와 상한" } },
+      { target: "llm-serving-capacity", position: { input: "KV에 쓸 80 GiB", label: "요청 수용량", output: "최대 길이의 1.45배" } },
       { target: "inference-optimization-layers", position: { input: "100 ms 시간표", label: "최적화 비교", output: "80 ms, 비용은 따로" } },
     ],
   },
@@ -583,8 +583,8 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "inference-runtime-anatomy", position: { input: "올릴 모델과 GPU 메모리", label: "실행 준비", output: "KV 몫이 정해진 실행 공간" } },
-      { target: "launch-overhead-and-cpu-gpu-synchronization", position: { input: "준비된 실행 공간", label: "제출과 대기", output: "CPU와 GPU의 시간표" } },
-      { target: "flash-attention-io-aware-kernel", position: { input: "GPU에 넘긴 계산", label: "어텐션 커널", output: "같은 답, 줄어든 메모리 왕복" } },
+      { target: "launch-overhead-and-cpu-gpu-synchronization", position: { input: "준비된 GPU와 반복 작업", label: "제출과 대기", output: "CPU와 GPU의 시간표" } },
+      { target: "flash-attention-io-aware-kernel", position: { input: "질의 하나와 네 위치의 값", label: "어텐션 커널", output: "같은 답, 줄어든 메모리 왕복" } },
     ],
   },
   {
@@ -663,7 +663,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "gpu/ai-infrastructure-b300-128-blueprint", originNode: "bom", position: { input: "GPU 128개 주문", label: "요구에서 BOM", output: "16대 구성과 BOM 초안" } },
-      { target: "gpu/ai-cluster-software-compatibility", originNode: "ver", position: { input: "16대 구성과 BOM 초안", label: "호환성 원장", output: "같은 조합의 노드 16대" } },
+      { target: "gpu/ai-cluster-software-compatibility", originNode: "ver", position: { input: "분산 작업용 16대와 BOM 초안", label: "호환성 원장", output: "같은 조합의 노드 16대" } },
     ],
   },
   {
@@ -673,7 +673,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "gpu/b300-rack-power-cooling", position: { input: "올릴 GPU 서버 16대", label: "전력·열 계산", output: "랙별 전력·열 장부" } },
-      { target: "gpu/ai-infrastructure-commissioning-acceptance", position: { input: "랙별 전력·열 장부", label: "검수와 인수", output: "시험 증거와 인수 서명" } },
+      { target: "gpu/ai-infrastructure-commissioning-acceptance", position: { input: "검수할 클러스터와 랙별 전력·열 장부", label: "검수와 인수", output: "시험 증거와 인수 서명" } },
     ],
   },
   {
@@ -683,7 +683,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "gpu/kubernetes-vs-slurm-gpu-scheduling", position: { input: "같은 조합의 노드 16대", label: "작업 배정", output: "8노드씩 자리 받은 작업" } },
-      { target: "gpu/ai-cluster-storage-io", position: { input: "8노드씩 자리 받은 작업", label: "데이터 경로", output: "복원까지 확인한 저장" } },
+      { target: "gpu/ai-cluster-storage-io", position: { input: "8노드 작업의 데이터와 체크포인트", label: "데이터 경로", output: "복원까지 확인한 저장" } },
     ],
   },
   {
@@ -740,7 +740,7 @@ const entries: readonly BookFlowEntry[] = [
       { target: "gpu/dc-grid-impact-assessment-korea", position: { input: "10MW 이상 쓸 센터 계획", label: "전력계통영향평가", output: "평가 통보서와 수전 일정" } },
       { target: "gpu/dc-colocation-due-diligence-ai", position: { input: "평가 통보서와 센터 소개서", label: "계약 전 되묻기", output: "문서로 받은 답과 빈칸" } },
       { target: "gpu/dc-korea-siting-permits-opposition", position: { input: "터의 민원·착공 상태", label: "인허가·주민 갈등 점검", output: "일정 위험과 입지 후보" } },
-      { target: "gpu/dc-korea-power-price-ppa-selfgen", position: { input: "입지 후보와 전력 사용량", label: "요금·직접 구매 계산", output: "연 전기료와 조달 방법" } },
+      { target: "gpu/dc-korea-power-price-ppa-selfgen", position: { input: "40MW 센터의 입지와 전력 사용량", label: "요금·직접 구매 계산", output: "연 전기료와 조달 방법" } },
     ],
   },
   {
@@ -750,10 +750,10 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "gpu/dc-power-intake-path", originNode: "power", position: { input: "장비가 들어온 랙", label: "함께 죽는 자리 찾기", output: "끊김에 버티는 전원" } },
-      { target: "gpu/dc-power-usage-billing", originNode: "bill", position: { input: "끊김에 버티는 전원", label: "쓴 양과 최대치 셈", output: "열로 바뀌는 전력" } },
-      { target: "gpu/dc-cooling-operations", originNode: "cool", position: { input: "열로 바뀌는 전력", label: "열 빼고 여유 시간 셈", output: "식혀 둔 랙" } },
-      { target: "gpu/dc-rack-floor-practice", originNode: "rack", position: { input: "식혀 둔 랙", label: "꽂고 닦고 태우기", output: "일하는 서버와 표식" } },
-      { target: "gpu/dc-incident-response", originNode: "incident", position: { input: "일하는 서버와 표식", label: "대응 순서 지키기", output: "복구와 되짚은 기록" } },
+      { target: "gpu/dc-power-usage-billing", originNode: "bill", position: { input: "전원을 공급받는 GPU 서버 10대", label: "쓴 양과 최대치 셈", output: "열로 바뀌는 전력" } },
+      { target: "gpu/dc-cooling-operations", originNode: "cool", position: { input: "400kW 방에서 열로 바뀐 전력", label: "열 빼고 여유 시간 셈", output: "식혀 둔 랙" } },
+      { target: "gpu/dc-rack-floor-practice", originNode: "rack", position: { input: "랙에 설치할 서버 32대", label: "꽂고 닦고 태우기", output: "일하는 서버와 표식" } },
+      { target: "gpu/dc-incident-response", originNode: "incident", position: { input: "가동 중인 서버와 배터리 이전 작업", label: "대응 순서 지키기", output: "복구와 되짚은 기록" } },
     ],
   },
   {
@@ -794,7 +794,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: REASONING_WITH_TOOLS_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "search-based-reasoning-and-test-time-compute", position: { input: "생성 8번 예산", label: "더 생각하기", output: "검증해 고른 답" } },
+      { target: "search-based-reasoning-and-test-time-compute", position: { input: "24 만들기 문제와 생성 8번 예산", label: "더 생각하기", output: "검증해 고른 답" } },
       { target: null },
     ],
   },
@@ -824,7 +824,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: CACHE_AND_COST_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "agent-prompt-cache-and-cost", position: { input: "매 턴 다시 가는 창", label: "앞부분 캐시", output: "싸게 읽는 창 배치" } },
+      { target: "agent-prompt-cache-and-cost", position: { input: "매 턴 다시 보내는 모델 입력", label: "앞부분 캐시", output: "싸게 읽는 창 배치" } },
       { target: null },
     ],
   },
@@ -840,7 +840,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: CONTEXT_WINDOW_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "context-engineering", position: { input: "40턴 쌓인 기록", label: "차오른 창", output: "덜어 낸 창" } },
+      { target: "context-engineering", position: { input: "40턴 쌓인 대화 기록", label: "차오른 창", output: "덜어 낸 창" } },
       { target: null },
     ],
   },
@@ -860,7 +860,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: MEMORY_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "agent-memory-lifecycle", position: { input: "세션에서 알아낸 사실", label: "세션 너머", output: "새 세션이 읽는 색인" } },
+      { target: "agent-memory-lifecycle", position: { input: "테스트 수정 중 알아낸 사실", label: "세션 너머", output: "새 세션이 읽는 색인" } },
       { target: null },
     ],
   },
@@ -1060,12 +1060,12 @@ const entries: readonly BookFlowEntry[] = [
     spec: EMBEDDING_RETRIEVAL_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "sentence-embeddings", position: { input: "문장 한 줄", label: "문장 벡터", output: "고정 길이 벡터" } },
-      { target: "contrastive-learning", position: { input: "같다고 볼 기준", label: "대조 학습", output: "쌍의 관계와 벡터" } },
-      { target: "domain-finetuning", position: { input: "틀린 답 하나", label: "적응 지도", output: "바꿀 자리와 방법" } },
+      { target: "sentence-embeddings", position: { input: "길이가 다른 문장 A와 B", label: "문장 벡터", output: "고정 길이 벡터" } },
+      { target: "contrastive-learning", position: { input: "SKU-42 정면과 비교 사진", label: "대조 학습", output: "쌍의 관계와 벡터" } },
+      { target: "domain-finetuning", position: { input: "환불 질문에 옛 규정으로 답한 사례", label: "적응 지도", output: "바꿀 자리와 방법" } },
       { target: "bi-encoder-retrieval", position: { input: "질문과 문서", label: "이중 인코더", output: "후보와 새 순서" } },
-      { target: "vector-search-and-ann-indexes", position: { input: "질의 벡터", label: "ANN 색인", output: "가까운 문서 top-k" } },
-      { target: "embedding-evaluation", position: { input: "검색 결과 순위", label: "임베딩 평가", output: "통과한 후보 모델" } },
+      { target: "vector-search-and-ann-indexes", position: { input: "검색어에서 얻은 질의 벡터", label: "ANN 색인", output: "가까운 문서 top-k" } },
+      { target: "embedding-evaluation", position: { input: "연차를 묻는 평가 질문과 검색 순위", label: "임베딩 평가", output: "통과한 후보 모델" } },
     ],
   },
   {
@@ -1086,8 +1086,8 @@ const entries: readonly BookFlowEntry[] = [
     spec: LORA_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "lora-finetuning", position: { input: "고정한 7B base", label: "LoRA 원리", output: "작은 adapter" } },
-      { target: "lora-training-and-release", position: { input: "대화 데이터", label: "학습과 배포", output: "승인한 배포 묶음" } },
+      { target: "lora-finetuning", position: { input: "고정한 7B base와 학습 입력", label: "LoRA 원리", output: "작은 adapter" } },
+      { target: "lora-training-and-release", position: { input: "학습 대화 한 건", label: "학습과 배포", output: "승인한 배포 묶음" } },
     ],
   },
   {
@@ -1096,12 +1096,12 @@ const entries: readonly BookFlowEntry[] = [
     spec: PRACTICAL_CV_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "image-classification-pipeline", position: { input: "상품 사진 파일", label: "데이터 경계", output: "겹침 없는 분할" } },
+      { target: "image-classification-pipeline", position: { input: "같은 상품의 사진 파일 네 장", label: "데이터 경계", output: "겹침 없는 분할" } },
       { target: "image-backbone-scaling", position: { input: "224px 사진", label: "백본 비용", output: "해상도별 계산량" } },
-      { target: "image-training-stages", position: { input: "출발 checkpoint", label: "학습 조건", output: "원인이 갈린 결과" } },
-      { target: "image-probability-decisions", position: { input: "class 점수 셋", label: "확률과 판정", output: "검토 대기 판정" } },
-      { target: "vision-transformer", position: { input: "이미지 한 장", label: "patch 순서열", output: "197개 token" } },
-      { target: "vision-backbone-selection", position: { input: "상품 사진 검색 요구", label: "백본 선택", output: "고른 백본과 근거" } },
+      { target: "image-training-stages", position: { input: "img-cls-07의 출발 체크포인트", label: "학습 조건", output: "원인이 갈린 결과" } },
+      { target: "image-probability-decisions", position: { input: "분류 예측의 점수 4·2·0", label: "확률과 판정", output: "검토 대기 판정" } },
+      { target: "vision-transformer", position: { input: "224×224×3 입력 이미지 한 장", label: "patch 순서열", output: "197개 token" } },
+      { target: "vision-backbone-selection", position: { input: "운동화 사진을 쓰는 상품 검색", label: "백본 선택", output: "고른 백본과 근거" } },
     ],
   },
   {
@@ -1134,7 +1134,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: TABULAR_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "gradient-boosting", position: { input: "집 한 채의 첫 예측", label: "경사 부스팅", output: "고친 예측 값" } },
+      { target: "gradient-boosting", position: { input: "55㎡ 집의 첫 예측 4억", label: "경사 부스팅", output: "고친 예측 값" } },
       { target: "xgboost-tree-objective", position: { input: "행마다의 g·h", label: "XGBoost 목적", output: "분할과 잎 값" } },
       { target: "lightgbm-efficient-trees", position: { input: "행 1만 개의 통계", label: "LightGBM", output: "싸게 고른 분할" } },
       { target: "tabular-deep-learning", position: { input: "고객 표 한 줄", label: "표 딥러닝", output: "행 표현과 선택 기준" } },
@@ -1167,8 +1167,8 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "model-adaptation-project-map", position: { input: "공개 모델과 과제", label: "프로젝트 지도", output: "결핍별 수단" } },
-      { target: "base-model-selection", position: { input: "결핍별 수단", label: "모델 고르기", output: "고른 기반 모델" } },
-      { target: "tokenizer-adaptation-practice", position: { input: "고른 기반 모델", label: "토큰 세기", output: "쓸 토크나이저" } },
+      { target: "base-model-selection", position: { input: "공개 모델 후보 6개", label: "모델 고르기", output: "고른 기반 모델" } },
+      { target: "tokenizer-adaptation-practice", position: { input: "600자 문서와 후보 어휘", label: "토큰 세기", output: "쓸 토크나이저" } },
       { target: null },
     ],
   },

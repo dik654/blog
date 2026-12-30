@@ -25,7 +25,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "출발",
       title: "예산안 P가 졌다. 다음 장면은?",
-      subtitle: "1절 · 같은 부품, 다른 연결",
+      subtitle: "같은 부품, 다른 연결",
       diagram: {
         nodes: [P("151표에 미달", "accent"), END("행정부", "남을까?", "muted")],
         edges: [{ from: "p", to: "end", dashed: true }],
@@ -39,7 +39,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "두 질문",
       title: "생존과 선거 기원을 따로 묻는다",
-      subtitle: "2절 · 먼저 확인할 것",
+      subtitle: "1절 · 먼저 확인할 것",
       diagram: {
         nodes: [P("부결"), RULE("생존 규칙", "신임에 매였나", "accent"), END("행정부", "존속 여부"), S("origin", "선거 기원", "따로 뽑았나", 1, "accent")],
         edges: [...FLOW, { from: "origin", to: "rule", dir: "none" }],
@@ -54,7 +54,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "대통령제",
       title: "대통령은 남고 P만 막힌다",
-      subtitle: "3절 · 생존의 분리",
+      subtitle: "2절 · 생존의 분리",
       diagram: {
         nodes: [P("부결"), RULE("대통령제", "신임과 분리", "accent"), END("대통령", "임기 계속", "accent"), S("two", "두 위임", "대통령·160석", 1, "warn")],
         edges: [...FLOW, { from: "two", to: "rule", dir: "none" }],
@@ -69,7 +69,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "의원내각제",
       title: "151석이 정부의 생존도 정한다",
-      subtitle: "4절 · 생존의 의존",
+      subtitle: "3절 · 생존의 의존",
       diagram: {
         nodes: [P("부결"), RULE("의원내각제", "151석 신임", "accent"), END("정부", "신임 절차", "accent"), S("next", "새 과반", "160석이면 교체", 2), S("poll", "해산·총선", "조건부", 3, "muted")],
         edges: [...FLOW, { from: "end", to: "next" }, { from: "next", to: "poll", dashed: true, dir: "none" }],
@@ -84,7 +84,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "투표력",
       title: "20석 다당의 표결력은 1/3",
-      subtitle: "5절 · Banzhaf 지수",
+      subtitle: "4절 · Banzhaf 지수",
       diagram: {
         nodes: [P("151표 필요"), RULE("과반 연합", "두 당이면 통과", "accent"), END("다당 20석", "투표력 1/3", "accent"), S("swing", "결정적 횟수", "2·2·2", 1, "store")],
         edges: [{ from: "p", to: "rule" }, { from: "end", to: "rule" }, { from: "rule", to: "swing", dir: "none" }],
@@ -99,7 +99,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "준대통령제",
       title: "대통령과 총리를 따로 따라간다",
-      subtitle: "6절 · 이중 행정부",
+      subtitle: "5절 · 이중 행정부",
       diagram: {
         nodes: [P("누가 맡나?"), RULE("총리·내각", "160석이 지탱", "accent"), END("총리 책임", "의회에 책임"), S("prez", "대통령", "고정 임기", 1, "accent")],
         edges: [...FLOW, { from: "prez", to: "rule", label: "임명" }],
@@ -114,7 +114,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "한계",
       title: "형태는 길을 말할 뿐 결과는 아니다",
-      subtitle: "7절 · 함께 정하는 것",
+      subtitle: "함께 정하는 것",
       diagram: {
         nodes: [P("부결"), RULE("정부 형태", "열리는 경로", "accent"), END("실제 결과", "아직 모름", "muted"), S("etc", "다른 조건", "정당·권한·관행", 1, "accent"), S("vote", "선거 제도", "의석을 만든다", 2, "store")],
         edges: [...FLOW, { from: "etc", to: "end" }, { from: "vote", to: "etc", dir: "none" }],

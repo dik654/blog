@@ -10,7 +10,7 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        batch-1 decode의 질문을 FLOPS가 아니라 두 개의 분모로 바꾸기
+        배치 크기 1인 디코딩에서 이동량과 순전파 횟수가 중요한 이유
       </h2>
       <div className="not-prose mb-8">
         <OverviewViz />
@@ -23,7 +23,7 @@ export default function Overview() {
 
         <div className="not-prose my-6 grid gap-4 lg:grid-cols-2">
           <section className="rounded-xl border bg-card p-4">
-            <h3 className="text-sm font-bold">GLM-5.2 공식 config</h3>
+            <h3 className="text-sm font-bold">GLM-5.2의 공식 설정</h3>
             <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
               {GLM52_OFFICIAL_CONFIG.map(([label, value]) => (
                 <div key={label} className="rounded-lg bg-muted/40 p-2">

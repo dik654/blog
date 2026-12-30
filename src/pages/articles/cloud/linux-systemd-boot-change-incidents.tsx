@@ -50,7 +50,7 @@ export default function LinuxSystemdBootChangeIncidentsArticle() {
         </section>
 
         <section id="boot-chain" data-teach-level="B" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">2. 전원에서 PID 1까지 네 번의 인계, 그다음은 unit 그래프</h2>
+          <h2 className="mb-6 text-2xl font-bold">2. 전원을 켜고 PID 1에 이르기까지 네 단계를 거친 뒤 유닛 간 의존 관계를 따른다</h2>
           <BootHandoffViz />
           <div className={prose}>
             <p>
@@ -77,10 +77,10 @@ export default function LinuxSystemdBootChangeIncidentsArticle() {
           <TermBreakdown
             title="자주 받는 질문을 이 글의 절에 대응시키면"
             items={[
-              { term: "부팅 과정을 설명해 달라", description: "펌웨어, boot loader, 커널, initramfs, PID 1, target 그래프 순서로 제어권을 넘긴다.", example: "2절 그림과 커널 init/main.c 1494–1533행", boundary: "UEFI가 커널을 직접 올리는 경로와 initramfs가 없는 경로도 있다." },
+              { term: "부팅 과정을 설명해 달라", description: "펌웨어, 부트 로더, 커널, initramfs, PID 1, 타깃 그래프 순으로 제어권을 넘긴다.", example: "2절 그림과 커널 init/main.c 1494–1533행", boundary: "UEFI가 커널을 직접 올리는 경로와 initramfs가 없는 경로도 있다." },
               { term: "재부팅 후 서비스가 안 뜬다", description: "순서 제약이 실제 준비 상태를 기다렸는지와 재시작 한도에 걸렸는지부터 본다.", example: "6절 RestartSec 1초가 7.5초에 멈추는 계산", boundary: "디스크 mount 실패나 권한 문제처럼 순서와 무관한 원인도 있다." },
               { term: "패치 뒤 장애가 났다", description: "패키지 설치는 데몬을 실행 중에 재시작시키는 배포다. 부팅 때와 다른 상태에서 같은 코드가 돈다.", example: "3·4·7절 Datadog 사례", boundary: "패치가 코드 자체를 바꿔 생긴 장애는 별도 회귀다." },
-              { term: "systemd 로그는 어디서 볼까", description: "journalctl로 unit, 부팅 회차, 심각도를 골라 본다.", example: "10절 journalctl -u -b -p", boundary: "journal 보존 설정에 따라 이전 부팅 기록이 없을 수 있다." },
+              { term: "systemd 로그는 어디서 볼까", description: "journalctl로 유닛, 부팅 회차, 심각도를 골라 본다.", example: "10절 journalctl -u -b -p", boundary: "journal 보존 설정에 따라 이전 부팅 기록이 없을 수 있다." },
             ]}
           />
         </section>
@@ -257,7 +257,7 @@ RestartSec=2                    # 기본값은 100ms`}</code></pre>
         </section>
 
         <section id="timeline" data-teach-level="4" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">7. 2020년의 기본값이 2023년 아침 6시 자동 업데이트에서 터졌다</h2>
+          <h2 className="mb-6 text-2xl font-bold">7. 2020년의 기본 설정이 2023년 아침 6시 자동 업데이트에서 문제를 일으켰다</h2>
           <IncidentTimelineViz />
           <div className={prose}>
             <p>
@@ -285,7 +285,7 @@ RestartSec=2                    # 기본값은 100ms`}</code></pre>
         </section>
 
         <section id="networkd-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">8. networkd는 시작할 때마다 남의 규칙을 읽고 지운다</h2>
+          <h2 className="mb-6 text-2xl font-bold">8. networkd가 시작할 때 외부에서 추가한 규칙을 지운 이유</h2>
           <ShortExplainer spec={SB_NETWORKD} />
           <div className={prose}>
             <p>
@@ -335,7 +335,7 @@ RestartSec=2                    # 기본값은 100ms`}</code></pre>
         </section>
 
         <section id="unit-source" data-teach-level="5" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">9. 시작 요청마다 같은 창에서 세는 한도</h2>
+          <h2 className="mb-6 text-2xl font-bold">9. 일정 시간 안에 들어온 시작 요청 수를 제한하는 방식</h2>
           <ShortExplainer spec={SB_UNIT} />
           <div className={prose}>
             <p>
@@ -364,7 +364,7 @@ RestartSec=2                    # 기본값은 100ms`}</code></pre>
         </section>
 
         <section id="diagnose" data-teach-level="6" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">10. 재부팅 뒤 안 뜨는 서비스, 볼 곳은 상태·로그·순서</h2>
+          <h2 className="mb-6 text-2xl font-bold">10. 재부팅 뒤 서비스가 시작되지 않으면 상태·로그·순서를 확인한다</h2>
           <ShortExplainer spec={SB_DIAGNOSE} />
           <div className={prose}>
             <p>
@@ -378,7 +378,7 @@ RestartSec=2                    # 기본값은 100ms`}</code></pre>
               { term: "systemctl status api.service", description: "현재 상태와 마지막 결과, 최근 로그 몇 줄을 함께 보여 준다.", example: "Active: failed (Result: start-limit-hit)이면 6절의 한도다.", boundary: "결과 문자열은 마지막 실패 하나만 말한다. 그 전 다섯 번이 왜 실패했는지는 로그에서 본다." },
               { term: "journalctl -u api.service -b", description: "이 unit의 기록 중 이번 부팅 것만 본다. -b -1은 직전 부팅이다.", example: "bind 실패 다섯 줄과 Start request repeated too quickly가 이어서 나온다.", boundary: "journal을 디스크에 보존하지 않으면 이전 부팅 기록이 없다." },
               { term: "journalctl -b -p err", description: "이번 부팅에서 err(3) 이상으로 심각한 기록만 본다.", example: "다른 unit의 실패가 원인일 때 한 화면에 모인다.", boundary: "-p에 한 단계만 주면 그보다 중요한 단계까지 모두 포함한다." },
-              { term: "systemctl list-dependencies --after api.service", description: "이 unit보다 먼저 시작하도록 순서가 잡힌 unit을 따라간다.", example: "network.target만 보이고 network-online.target이 없으면 5절의 두 줄이 빠진 것이다.", boundary: "메모리에 올라온 unit만 보여 주므로 모든 역의존을 찾는 데 쓰지 않는다." },
+              { term: "systemctl list-dependencies --after api.service", description: "이 유닛보다 먼저 시작하도록 설정된 유닛을 따라간다.", example: "network.target만 보이고 network-online.target이 없으면 5절의 두 줄이 빠진 것이다.", boundary: "메모리에 올라온 unit만 보여 주므로 모든 역의존을 찾는 데 쓰지 않는다." },
               { term: "systemd-analyze critical-chain api.service", description: "그 unit에 도달하기까지 시간이 걸린 사슬을 보여 준다.", example: "@는 활성화된 시각, +는 시작에 걸린 시간이다.", boundary: "병렬 시작과 socket 활성화 때문에 오해를 줄 수 있고, timeout된 job은 보이지 않는다." },
               { term: "systemd-analyze blame", description: "unit을 초기화에 걸린 시간 순으로 나열한다.", example: "부팅이 느린 원인 후보를 고를 때 쓴다.", boundary: "Type=simple 서비스는 측정되지 않고, 남을 기다린 시간도 느린 것처럼 보인다." },
             ]}

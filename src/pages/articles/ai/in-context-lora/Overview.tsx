@@ -25,7 +25,7 @@ export default function Overview({
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        새 조건 module을 만들 필요가 있을까: 기존 self-attention을 다시 쓴다
+        기존 셀프 어텐션으로도 조건을 전달할 수 있을까?
       </h2>
 
       <InContextLoraViz />
@@ -121,7 +121,7 @@ export default function Overview({
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>실제 어느 module에, 얼마나 큰 rank로 붙는지 확인한다</h3>
+        <h3>실제로 어느 층에 얼마만 한 랭크로 LoRA를 붙이는지 확인한다</h3>
         <p>
           "새 architecture 없이 기존 attention을 재사용한다"는 말이 실제 구현에서 어느 weight에 LoRA가 붙고 어느 weight가 그대로 얼어 있는지는 아래
           실제 설정 파일에서 확인할 수 있다.

@@ -44,7 +44,7 @@ export const BOUNDARY_SHORT: ShortExplainerSpec = {
     },
     {
       label: "장부·이름",
-      title: "conntrack과 이름 평면을 본다",
+      title: "conntrack과 이름 해석을 확인한다",
       subtitle: "8절과 3절",
       diagram: {
         nodes: [

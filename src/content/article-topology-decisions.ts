@@ -148,11 +148,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "reviewedAt": "2026-11-07"
   },
   "ai/distributional-semantics": {
-    "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: 분포 의미론: 동시 발생 행렬에서 단어 벡터까지",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
-    "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-30",
+    rationale: "한 말뭉치에서 두 단어가 함께 나온 횟수부터 문맥 벡터의 관계까지 추적한다. 행과 열, 문맥을 고정해야 빈도표와 학습한 점수를 서로 비교할 수 있다.",
+    sharedGate: "원래 벡터의 내적과 문맥 빈도에서 계산한 연관도를 비교한다. 음성 표본 수가 점수를 옮기는 항과 각 기호의 설명이 좁은 화면에서도 이어지는지 확인한다.",
   },
   "blockchain/erasure-coding": {
     action: "keep",
@@ -169,11 +169,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "reviewedAt": "2026-11-07"
   },
   "ai/lstm-timeseries": {
-    "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: LSTM 시계열 예측: window 설계부터 검증까지",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
-    "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-30",
+    rationale: "한 시계열의 관측 구간을 정하고 상태를 갱신한 뒤 미래 시점에서 검증한다. 문단을 나눠도 각 절에서 쓰는 예측 시점과 자료의 경계가 같아 한 글로 읽는다.",
+    sharedGate: "같은 관측 길이와 예측 거리를 적용한다. 훈련 구간만으로 변환 기준을 정했는지, 다른 대상의 상태가 섞이지 않는지, 오차의 기준선이 같은지 확인한다.",
   },
   "ai/resnet": {
     "action": "keep",
@@ -276,11 +276,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "reviewedAt": "2026-11-07"
   },
   "ai/serving-benchmark-methodology": {
-    "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: 서빙 성능은 부하를 단계적으로 높여 정상 구간에서 비교합니다",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
-    "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-30",
+    rationale: "한 서버에서 요청량을 늘려 가며 처리율과 지연 시간의 관계를 확인한다. 부하를 주는 방식과 안정 구간 판정, 수치 비교를 한 사례에서 읽어야 지연의 원인을 구별할 수 있다.",
+    sharedGate: "도착률과 처리율을 같은 단위로 맞추고 서버가 바쁜 시간의 비율과 평균 체류 시간을 계산한다. 대기 시간과 처리 시간의 합, 평균 요청 수가 좁은 화면과 넓은 화면에서도 같은지 확인한다.",
   },
   "ai/inference-runtime-anatomy": {
     "action": "keep",
@@ -564,7 +564,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/moe-decode-kernel-roofline": KEEP("Roofline bound에서 kernel·runtime·MTP를 거쳐 end-to-end receipt를 만드는 한 optimization case study입니다."),
   "ai/skills-anatomy": KEEP("Skill boundary→authoring→loading→invocation/evaluation이 하나의 skill 수명주기입니다."),
   "ai/time-features": KEEP("Lag·window·cyclic feature가 같은 forecast-origin contract와 rolling evaluation 아래 결합됩니다."),
-  "ai/tabular-deep-learning": KEEP("같은 row·split·탐색 예산에서 강한 GBDT 기준선과 열 표현 학습의 추가 가치를 비교하는 하나의 모델 선택 실험입니다."),
+  "ai/tabular-deep-learning": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-30",
+    rationale: "같은 표의 한 행을 여러 모델에 넣으며 열을 고르고 표현을 만드는 방식이 예측 결과에 주는 영향을 비교한다. 입력 행이 같아야 각 절의 차이를 확인할 수 있다.",
+    sharedGate: "연속형 값과 범주 정보를 나눠 확인한다. 선택한 열, 열별 벡터와 예측 오차를 같은 행에 대조하고 표본이 달라졌을 때의 한계도 함께 읽는다.",
+  },
   "ai/training-pipeline": KEEP("Dataset input에서 update·resume·metric provenance까지 하나의 reproducible training run입니다."),
   "ai/image-training-stages": {
     action: "keep",
@@ -616,9 +622,27 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/weight-decay": KEEP("Plain SGD 등가에서 AdamW의 분리된 shrink와 parameter-group coverage까지 하나의 parameter update 경계입니다."),
   "ai/early-stopping": KEEP("Validation event별 best·bad counter 갱신에서 stop event와 반환 artifact를 구분하는 하나의 상태 기계입니다."),
   "ai/label-smoothing": KEEP("One-hot과 uniform 질량의 결합에서 soft-target loss와 다른 target regularizer 조합까지 하나의 probability 재분배 과정입니다."),
-  "ai/transformer-architecture": KEEP("Token input→visibility→block→output policy→scaling이 Transformer의 단일 기준 구조를 형성합니다. 2026-08-29 보강으로 concept가 14개로 늘었지만 decoder-only 정의·width/depth·attention logit/matrix·head dim·FFN·residual stream·RMSNorm이 모두 같은 block 구조의 facet이며, causal mask는 attention-visibility, sequence mixer 대안은 linear-attention-and-state-space-models로 이미 분리돼 있습니다."),
-  "ai/tokenizer": KEEP("BPE→Unigram→byte-level tokenization에서 token id·embedding matrix lookup까지 텍스트를 모델 입력으로 바꾸는 하나의 전처리 arc입니다."),
-  "ai/vae": KEEP("Latent model→pathwise gradient→ELBO→collapse diagnosis→variant 경계가 하나의 VAE 학습 arc입니다."),
+  "ai/transformer-architecture": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-30",
+    rationale: "한 입력에서 토큰과 위치를 정한 뒤 같은 텐서를 어텐션과 순전파 층, 출력 층까지 따라간다. 층마다 계산한 크기가 다음 층의 입력 크기와 같아야 한다.",
+    sharedGate: "배치, 길이와 표현 차원을 고정하고 마스크와 순전파 층을 지난 값이 어느 출력 위치에 대응하는지 본다. 학습 손실과 모델 규모를 비교하는 식에서도 축과 첨자가 맞는지 확인한다.",
+  },
+  "ai/tokenizer": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-30",
+    rationale: "문자열을 토큰 번호로 바꾸고 임베딩 표에서 행을 찾기까지 한 과정을 따라간다. BPE, WordPiece, Unigram이 각 예시를 어떻게 나누는지 비교하려면 앞에서 정한 어휘와 토큰 번호의 관계를 함께 읽어야 한다.",
+    sharedGate: "처음 나온 예와 각 절에서 새로 쓰는 예를 구분한다. 바이트 병합 순서, 단어 일부를 읽지 못할 때의 처리, 학습과 서비스에서 경로를 고르는 기준을 다섯 절의 그림과 대조한다. 휴대폰에서도 병합 횟수와 분할 점수의 식을 순서대로 읽을 수 있어야 한다.",
+  },
+  "ai/vae": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-30",
+    rationale: "입력을 잠재 분포로 나타내고 그 분포에서 얻은 표본으로 입력을 복원한다. 한 표본의 경로를 따라야 잡음을 더하는 이유와 손실의 두 부분을 연결할 수 있다.",
+    sharedGate: "평균과 분산, 잡음과 잠재 표본을 구별한다. 복원 손실과 분포 사이의 차이가 목적식에 들어가는 위치, 부호와 합의 범위가 모든 너비에서 같은지 살핀다.",
+  },
   "ai/vllm-paged-attention": {
     "action": "keep",
     "status": "implemented",
@@ -713,7 +737,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "rationale": "한 번의 GPU 실행에 들어갈 후보를 같은 예산5 안에서 고르고 부족한 자원을 되돌리는 경로를 따라갑니다. 공정성과 CPU/GPU 중첩은 이 반복을 여러 번 운영할 때의 별도 측정 조건으로 붙어 있으므로 하나의 스케줄링 문제로 유지합니다.",
     "sharedGate": "실행중출력1·1 뒤남은3을입력12에배정하여상한4라도실제4조각이되는것을검산하고선점재계산·큐재삽입·VTC절대차이한계의 단위를 구분합니다."
   },
-  "ai/xml-prompting": KEEP("Role framing→serialization→parser/schema/security validation→format evaluation이 한 XML prompt contract입니다."),
+  "ai/xml-prompting": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-30",
+    rationale: "같은 요청을 XML에 담고 응답을 읽은 뒤 형식에 따른 결과 차이를 살핀다. 입력의 역할과 응답의 검사 기준을 함께 보아야 같은 조건에서 비교할 수 있다.",
+    sharedGate: "요청과 예시를 다룬 두 글이 각자 올바른 절로 연결되는지 확인한다. 형식을 읽는 단계와 값의 의미를 확인하는 단계를 구분하고 비교 조건과 예산을 고정한다.",
+  },
   "blockchain/cometbft-abci": KEEP("PrepareProposal→ProcessProposal→FinalizeBlock→Commit이 ABCI state transition 순서와 일치합니다."),
   "blockchain/cometbft": KEEP("한 transaction이 RPC admission에서 mempool·proposal·prevote·precommit·FinalizeBlock·application Commit까지 이동하는 동안 상태를 쓰는 주체와 남는 영수증을 하나의 부모 지도에서 연결합니다."),
   "blockchain/cometbft-consensus": KEEP("Height/round/step 입력에서 safety·liveness·accountability까지 한 consensus state machine입니다."),
@@ -1343,18 +1373,18 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate: "표기 용량 24 GB에서 가중치 22 GB를 뺀 2 GB로 여덟 요청까지 처리할 수 있는지 본다. 정확한 모델명, 정밀도, 배치, 서비스 목표를 맞춘 뒤 메모리와 소프트웨어 지원, 전력 한도, DCGM·Xid 기록과 실측 결과를 비교한다.",
   },
   "gpu/b300-switchless-network": {
-    action: "keep" as const,
-    status: "reviewed" as const,
-    reviewedAt: "2026-11-02",
-    rationale: "물리 port, full-mesh 수량, 두 logical /30, peer-aware GID, exact HCA, collective와 cable-loss는 8노드 고정 topology의 종속된 한 acceptance path입니다.",
-    sharedGate: "28개 physical edge·56개 logical path가 manifest와 맞고 2→4→8노드에서 intended RDMA transport, correctness 0 error, p95 baseline과 physical cable-loss 영향을 통과하는지 확인합니다.",
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-30",
+    rationale: "8노드의 포트와 케이블을 연결하고 두 /30 경로의 GID와 HCA를 정한 뒤 집합 통신과 케이블 단절 영향을 확인한다. 같은 배선에서 차례로 확인할 항목들이다.",
+    sharedGate: "물리 연결 28개와 논리 경로 56개를 배선표와 맞춘다. 2·4·8노드에서 RDMA 경로와 결과 오류 0건, 기준 p95 및 케이블 단절의 영향을 확인한다. 대역폭은 같은 실험 조건에서 기록된 값만 비교한다.",
   },
   "gpu/gpu-interconnects": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-11-02",
-    rationale: "PCIe·NVLink·NVSwitch는 1 GiB buffer가 같은 GPU domain, 같은 host, remote host로 갈 때 실제 통과하는 경로를 비교하는 한 질문입니다. 편도 raw rate·pair topology·node 밖 HCA 경계를 나누면 같은 transfer 사례와 병목 판정을 각 글에서 다시 세워야 합니다.",
-    sharedGate: "같은 GPU·GPU/NIC pair에서 negotiated PCIe speed·width, PIX/PXB/PHB/SYS·NUMA 경로, P2P capability와 message-size별 bandwidth·latency를 대조합니다. Remote path는 network raw ceiling과 application p95·p99를 따로 기록하고, topology 표기를 실측값으로 대신하지 않습니다.",
+    reviewedAt: "2026-12-30",
+    rationale: "1 GiB 버퍼를 같은 GPU 연결망 안에서 보낼 때와 같은 호스트 또는 다른 호스트로 보낼 때의 경로를 비교한다. PCIe와 NVLink, NVSwitch에서 HCA까지 동일한 버퍼를 추적해야 병목을 구별할 수 있다.",
+    sharedGate: "같은 GPU 쌍과 GPU·NIC 쌍에서 PCIe 속도와 폭, PIX·PXB·PHB·SYS 및 NUMA 경로, P2P 가능 여부와 크기별 대역폭·지연을 확인한다. 원격 경로의 이론 상한과 애플리케이션 p95·p99 실측값은 구분한다.",
   },
   "gpu/rdma-roce": {
     action: "keep",
@@ -1730,9 +1760,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "circuits/feedback-gain-and-stability": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "같은 음의 되먹임 연결에서 안정된 배율과 변하는 입력의 지연을 함께 판단합니다. 두 극은 별도 주제를 확장하는 대신 직류 해만으로 알 수 없는 경계를 보입니다.",
-    "sharedGate": "정적 배율100/11·100/51, 교차78.154·212.590 rad/s, 위상 여유59.282°·27.885°와 단극 비교95.739°를 검산합니다."
+    "reviewedAt": "2026-12-30",
+    "rationale": "같은 음의 되먹임 회로에서 일정한 입력의 배율을 구한 뒤 입력이 변할 때 생기는 지연을 따진다. 두 번째 극을 추가하면 직류 배율만으로 안정성을 판정하기 어려운 이유가 드러난다.",
+    "sharedGate": "입력이 1 V일 때 출력 100/11 V, 되먹임 10/11 V, 차이 1/11 V를 분수로 확인하고 표시할 때만 반올림한다. 두 조건의 배율과 교차 주파수, 위상 여유를 단일 극의 예와 비교한다."
   },
   "semiconductors/wafer-and-planar-process": {
     "action": "keep",
@@ -1772,9 +1802,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "embedded/mcu-memory-map-and-registers": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "주소와 값의 역할, 값 준비·핀 기능·출력 허용의 독립 조건을 먼저 그린 뒤 실제 SDK 함수에 gpio5를 대입합니다. CTRL override를 모두 보존한다는 오해를 고치고 SET/CLR의 한계와 SIO 원자 별칭 예외를 설명했습니다.",
-    "sharedGate": "0x20 및 세 SIO 주소·CTRL주소를 검산하고 두 SET 쓰기의0x61과 전체 덮어쓰기 손실을 비교했습니다."
+    "reviewedAt": "2026-12-30",
+    "rationale": "GPIO5를 예로 들어 주소와 값, 출력 래치와 핀에서 읽은 값을 구분한다. 출력할 값과 핀의 기능, 출력 허용 조건을 함께 따라가야 값이 달라지는 이유를 알 수 있다.",
+    "sharedGate": "GPIO5의 마스크 0x20으로 출력 래치 값 0x61의 5번 비트를 확인한다. 두 코어에서 비트를 설정한 결과와 레지스터 전체를 덮어쓴 결과를 비교하고 GPIO_IN에서 실제 핀 상태를 따로 읽는다."
   },
   "embedded/interrupts-and-latency-budget": {
     "action": "keep",
@@ -2575,11 +2605,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "같은 토큰 수와 가격을 놓고 상환 자격과 수수료를 확인한다. 거래 결과와 발행자에게 남은 상환 의무, 지금 지급할 수 있는 현금을 각각 계산한다."
   },
   "ai/vllm-serving": {
-    "action": "keep",
-    "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "세 생성 요청이 한 실행 예산을 나누며 출력이 끝난 자리를 다음 요청에 내주는 과정을 따라갑니다. 입력 처리·다음 출력·메모리·시간 측정은 이 동일 요청의 서로 다른 경계입니다.",
-    "sharedGate": "A/B/C의 입력6/2/3·출력3/2/1,예산4·상한2를 원문 scheduler 필드에 넣고 TTFT45ms·E2E65ms·TPOT10ms와 GPU2×4×1=8을 검산합니다."
+    action: "keep",
+    status: "implemented",
+    reviewedAt: "2026-12-30",
+    rationale: "세 요청이 하나의 실행 예산을 나누고 먼저 끝난 요청이 다음 요청에 자리를 내준다. 입력 처리와 토큰 생성, 메모리 사용량과 지연 시간은 이 일정에서 함께 읽는다.",
+    sharedGate: "요청 A·B·C의 입력 6·2·3과 출력 3·2·1, 예산 4와 상한 2를 고정한다. TTFT 45ms, E2E 65ms, TPOT 10ms와 GPU 2×4×1=8을 실행 기록에 대조한다.",
   },
   "blockchain/uniswap-v2": {
     "action": "keep",
@@ -2932,11 +2962,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "실행 순서와 무관하게 0번부터 9번까지 한 번씩 처리하고 남은 두 자리가 범위를 넘겨 쓰지 않는지 확인한다."
   },
   "ai/math-matrices-svd": {
-    "action": "keep",
-    "rationale": "두 입력 (4,2)를 섞는 같은 규칙에서 행렬·합성·rank·SVD·근사를 함께 추적합니다. 출력 평균과 차이의 서로 다른 배율을 보아야 표의 크기와 독립 방향 수, 압축의 오차와 잃는 정보를 구분할 수 있습니다. 모든 후보에 대한 정리 증명은 펼침 영역으로 보존해 주 흐름과 연결합니다.",
-    "sharedGate": "A의 (10,8), 큰 방향만 남긴 (9,9), 표 노름 오차 1과 같은 입력 출력 오차 √2를 각각 검산합니다. Reduced의 3×2 rank 1 입력에서 S 길이 2, PyTorch 코드의 행 입력·weight 전치·bias·펼침 경로, 실제 MIT 문제의 동일 행렬까지 확인합니다.",
-    "status": "implemented",
-    "reviewedAt": "2026-10-04"
+    action: "keep",
+    status: "implemented",
+    reviewedAt: "2026-12-30",
+    rationale: "하나의 입력에 여러 행렬을 차례로 적용하며 크기와 방향이 바뀌는 과정을 살핀다. 곱의 순서와 작은 특잇값을 버린 결과를 같은 입력에서 대조한다.",
+    sharedGate: "행렬의 각 차원과 곱셈 순서, 입력을 새 좌표로 옮긴 값과 복원한 값을 대조한다. 좁은 폭에서 줄을 바꾸어도 각 행과 열의 대응을 유지한다.",
   },
   "crypto/fft": {
     "action": "keep",
@@ -3009,11 +3039,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "Python 정수로 재귀 곱 65536쌍과 홀수·불균형 무작위 300쌍, 네 조각 공식 10000건을 대조했습니다. 실제 C 원문에는 같은 조각을 64비트 자리 두 개로 옮겨 적용했으며 네이티브 실행이나 성능 측정은 하지 않았습니다."
   },
   "ai/math-complex-numbers-oscillations": {
-    "action": "keep",
-    "rationale": "(3,4)를 네 번 돌리는 같은 작업으로 각도 단위, 두 좌표, 회전 곱셈, 절대수렴 급수의 연결을 확인합니다. 이어 같은 네 점의 푸리에 계수를 계산해야 위상과 누적 회전, 계수와 진폭의 차이를 한 흐름에서 검산할 수 있습니다. 전체 FFT 구현과 수치 형식 설계는 연결 글로 넘깁니다.",
-    "sharedGate": "네 좌표의 길이 5와 역회전·점 간 제곱거리 50, 실제 _Py_c_prod의 −4/3, M4/M8의 오차와 상한, 복소 DFT의 20/4와 실수 DFT의 2×10/4를 수학과 실행 로그에서 대조합니다.",
-    "status": "implemented",
-    "reviewedAt": "2026-10-04"
+    action: "keep",
+    status: "implemented",
+    reviewedAt: "2026-12-30",
+    rationale: "(3,4)를 네 번 돌리는 예에서 각도와 두 좌표, 곱셈에 따른 회전과 절대수렴 급수의 관계를 확인한다. 같은 네 점의 푸리에 계수를 계산하며 위상과 누적 회전, 계수와 진폭을 구별한다. 전체 FFT 구현과 수치 형식 설계는 별도 글에서 다룬다.",
+    sharedGate: "네 좌표의 길이 5와 역회전, 점 간 제곱거리 50, _Py_c_prod의 결과 −4/3, M4와 M8의 오차와 상한, 복소 DFT의 20/4와 실수 DFT의 2×10/4를 계산과 실행 로그에 대조한다.",
   },
   "crypto/extension-field-theory": {
     "action": "keep",
@@ -5946,10 +5976,10 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/prysm-gossipsub": "70c0aa84d6cda300",
   "blockchain/smr-theory": "7bf06e95a73395b6",
   "blockchain/pos-theory": "ce8c9b1317a17d0e",
-  "ai/distributional-semantics": "8649351be0ff2201",
+  "ai/distributional-semantics": "a4b3b780b293eef3",
   "blockchain/erasure-coding": "10e74d67ba42a5f2",
   "blockchain/cometbft-crypto": "4de72db01c9f7911",
-  "ai/lstm-timeseries": "15491dc1e3895ece",
+  "ai/lstm-timeseries": "827c4f4e81e78092",
   "ai/resnet": "3de62f50bffae28f",
   "ai/compression-pipeline": "990bf9e888eb0d37",
   "ai/seq2seq": "caefb65a2cb595a4",
@@ -5964,7 +5994,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/attention-theory": "e78c6057a89789f1",
   "markets/bond-pricing-and-yield-curve": "8b472878a0e8a878",
   "blockchain/cometbft-types": "e8782083fb4c8b85",
-  "ai/serving-benchmark-methodology": "47ba8862fc098af8",
+  "ai/serving-benchmark-methodology": "cb2f164a58dbf654",
   "ai/inference-runtime-anatomy": "e95f49aba4c973d0",
   "gpu/warp-specialization-and-async-pipelines": "50028fe2bb929ded",
   "ai/vla-embodiment-gap": "b62ba54a07dc57df",
@@ -6105,7 +6135,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/sparse-multiplication": "bda95f27f8227025",
   "ai/disaggregated-prefill-decode-serving": "f56e409f8d86f6cc",
   "ai/inference-cost-and-capacity-planning": "5e5d48eacefe5a49",
-  "ai/math-complex-numbers-oscillations": "e28a3f4c0ce3737f",
+  "ai/math-complex-numbers-oscillations": "3c81e58de2cd5ea9",
   "ai/math-differential-equations-numerical-solvers": "111e447aae7393dc",
   "ai/prefill-decode-phase-dynamics": "d76b9216880ba163",
   "crypto/extension-field-theory": "8008e5b7c4882a57",
@@ -6115,7 +6145,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/kv-cache-fundamentals": "49a391ee800a71bf",
   "ai/math-exponents-logarithms": "b0745b2998e33aa6",
   "ai/math-high-dimensional-geometry": "24221e3731bee314",
-  "ai/math-matrices-svd": "12e64da46d1929bb",
+  "ai/math-matrices-svd": "c4bbdea0be24f4b9",
   "ai/serving-memory-admission-and-preemption": "308693abd24afe96",
   "crypto/fft": "999e02ef65ed0392",
   "crypto/field-arithmetic": "a05e0de11caad929",
@@ -6177,7 +6207,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/momentum-optimizer": "d97d269af49f561c",
   "ai/optimizers": "9003166fc363c4b2",
   "ai/rectifier-activations": "5556208926808e24",
-  "ai/vllm-serving": "6f16a1263e321b35",
+  "ai/vllm-serving": "7cec400990dca533",
   "blockchain/rollup-fundamentals": "af44293a5e6aaefc",
   "blockchain/stablecoin-overview": "263e5f371c0c00ac",
   "semiconductors/bands-and-doping": "9430ea78958ec507",
@@ -6241,13 +6271,13 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "embedded/serial-buses-and-tradeoffs": "4e97adfc9344982b",
   "embedded/timers-and-sampling": "34520fd996c54982",
   "embedded/interrupts-and-latency-budget": "ab512f2d87cb29b9",
-  "embedded/mcu-memory-map-and-registers": "82c7b5e483fde810",
+  "embedded/mcu-memory-map-and-registers": "593289fc2f65a30f",
   "semiconductors/yield-defect-and-packaging": "a3ddea362ad738b9",
   "semiconductors/interconnect-and-rc-delay": "3cf4537dfd21f31c",
   "semiconductors/doping-and-thermal-budget": "280b7ad3a94ea381",
   "semiconductors/lithography-and-resolution": "e4cb9707800a6bfc",
   "semiconductors/wafer-and-planar-process": "7bd6de835c5bd460",
-  "circuits/feedback-gain-and-stability": "c245f228b808d883",
+  "circuits/feedback-gain-and-stability": "085375fe2019da1b",
   "circuits/frequency-shaping-and-bode": "e1ede7e552b1dc7c",
   "circuits/steady-state-and-impedance": "f3e28338638e4d85",
   "circuits/storage-elements-and-transients": "84fb0a41c22c5168",
@@ -6292,9 +6322,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/qwen38-flash-next-architecture": "cbe6a1a127f5f4d7",
   "gpu/consumer-gpu-moe-communication-gap": "b0ab79a26f512e22",
   "gpu/hw-gpu-comparison": "9c242b1e29464808",
-  "gpu/b300-switchless-network": "30d4090dacfe4919",
+  "gpu/b300-switchless-network": "788e5d5552f28e05",
   "gpu/gpu-collective-network": "6c74fa27fe02259f",
-  "gpu/gpu-interconnects": "2fe55d76094ce328",
+  "gpu/gpu-interconnects": "b3bb318fbada701f",
   "gpu/hw-memory": "16a1b8aeba48e43d",
   "gpu/hw-network": "d7862304322401bb",
   "gpu/hw-nvme-storage": "1f4f95d839608464",
@@ -6309,7 +6339,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/moe-decode-kernel-roofline": "0e87b8ea96a41be0",
   "ai/skills-anatomy": "ca8c62f048341815",
   "ai/time-features": "aa8f286418ba10d2",
-  "ai/tabular-deep-learning": "55066f1ea0b377e5",
+  "ai/tabular-deep-learning": "c382db7474a2942e",
   "ai/training-pipeline": "7baa72927ed38511",
   "ai/transfer-learning-practice": "44cf7cea62e0f16c",
   "ai/cosine-restart-scheduling": "49fe12b15958daa1",
@@ -6317,9 +6347,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/lr-scheduling": "d7fd4f460499d16a",
   "ai/one-cycle-scheduling": "79d1099c4af60a46",
   "ai/warmup-scheduling": "3a2d41e98249e658",
-  "ai/transformer-architecture": "0438ec2e477ff879",
-  "ai/tokenizer": "e13a3aa92d52ae1b",
-  "ai/vae": "fbb371a705ee802c",
+  "ai/transformer-architecture": "ec0787e062c91c29",
+  "ai/tokenizer": "86f8f5c24eba9a6e",
+  "ai/vae": "6fa0118673431103",
   "ai/vllm-paged-attention": "860ff550a249df63",
   "ai/vllm-spec-decode": "be5dc98899b5de29",
   "ai/vllm-scheduler": "a375a79249675a7c",
@@ -6329,7 +6359,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/knowledge-graph-construction": "b8a257ee2bef4f39",
   "ai/graphrag-community-and-multihop-search": "e064502ecfda23d2",
   "ai/model-vram-budgeting": "738f35c09160140f",
-  "ai/xml-prompting": "d782de6c04934ec7",
+  "ai/xml-prompting": "02d93270a210fc10",
   "blockchain/cometbft-abci": "6ac7ada92866b018",
   "blockchain/cometbft": "fb9e83c8fdde6402",
   "blockchain/cometbft-consensus": "82ccbaa3f6c996f7",

@@ -25,14 +25,14 @@ export default function LlmSamplingStrategiesArticle() {
     <div id="overview" className="space-y-16">
       <LlmArchitectureLocator
         current="sampling"
-        question="같은 logit에서 어떤 token을 남기고 다음 출력으로 고를까?"
-        fixture="다섯 token의 확률 분포 하나에 temperature·top-k·top-p를 차례로 적용한다."
+        question="같은 점수에서 어떤 토큰을 후보로 남기고 다음 출력으로 고를까?"
+        fixture="토큰 다섯 개의 확률 분포를 온도로 조절한 뒤 top-k와 top-p가 남기는 후보를 비교한다."
         parentHref="/cs/ai/transformer-architecture#output-head"
-        parentLabel="Transformer가 다음 token의 logit을 만드는 출력층"
+        parentLabel="트랜스포머가 다음 토큰의 점수를 구하는 출력층"
       />
       <section id="problem" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          같은 다섯 token에서 top-k는 2개, top-p는 3개를 남긴다
+          같은 토큰 다섯 개에서 top-k는 2개, top-p는 3개를 남긴다
         </h2>
         <LlmSamplingStrategiesViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -86,7 +86,7 @@ export default function LlmSamplingStrategiesArticle() {
 
       <section id="temperature" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Temperature는 자르기 전에 분포의 뾰족함부터 바꾼다
+          온도는 후보를 자르기 전에 확률이 얼마나 쏠리는지 바꾼다
         </h2>
         <ShortExplainer spec={TEMPERATURE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -110,7 +110,7 @@ export default function LlmSamplingStrategiesArticle() {
 
       <section id="top-k" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Top-k는 확률 순서로 정확히 k개만 남기고 나머지를 지운다
+          Top-k는 확률이 높은 순서로 k개만 남긴다
         </h2>
         <ShortExplainer spec={TOPK_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -165,7 +165,7 @@ export default function LlmSamplingStrategiesArticle() {
 
       <section id="top-p" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Top-p(nucleus)는 누적 확률로 남길 개수를 매번 다시 정한다
+          Top-p는 누적 확률에 따라 남길 후보 수를 매번 정한다
         </h2>
         <TopKVersusTopPViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -184,7 +184,7 @@ export default function LlmSamplingStrategiesArticle() {
           idea="확률을 큰 순서로 누적하다가 합이 p를 넘는 순간까지의 token만 남기므로, 분포가 뾰족하면 적게, 평평하면 많이 남는다."
           formula={String.raw`V^{(p)}=\min\Big\{S:\sum_{i\in S}p_i\ge p\Big\},\qquad p'_i=\frac{p_i\,[i\in V^{(p)}]}{\sum_{j\in V^{(p)}}p_j}`}
           annotatedFormula={String.raw`V^{(p)}=\underbrace{\min\Big\{S:\sum_{i\in S}p_i\ge p\Big\}}_{\text{누적 확률이 }p\text{를 넘는 최소 상위 집합}},\qquad p'_i=\frac{\overbrace{p_i\,[i\in V^{(p)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(p)}}p_j}_{\text{남은 확률의 합으로 나눔}}}`}
-          mobileFormula={String.raw`\begin{gathered}V^{(p)}=\underbrace{\min\Big\{S:\sum_{i\in S}p_i\ge p\Big\}}_{\text{확률순으로 합이 }p\text{ 이상인 최소 집합}}\\[17pt]p'_i=\frac{\overbrace{p_i\,[i\in V^{(p)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(p)}}p_j}_{\text{남긴 확률의 합}}}\end{gathered}`}
+          mobileFormula={String.raw`\begin{gathered}V^{(p)}\\[2pt]=\underbrace{\min\Big\{S:\sum_{i\in S}p_i\ge p\Big\}}_{\substack{\text{확률순 합이 }p\text{ 이상인}\\\text{최소 집합}}}\\[17pt]p'_i=\frac{\overbrace{p_i\,[i\in V^{(p)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(p)}}p_j}_{\text{남긴 확률의 합}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\sum_{i\in S}p_i\ge p`, annotation: ["확률을 큰 순서로 누적하다가", "합이 threshold p를 넘는 지점을 찾는다"] },
             { expression: String.raw`V^{(p)}=\min\{S:\dots\}`, annotation: ["그 지점까지의 token만 남긴 집합을", "V^(p)로 둔다(크기는 매 step 다르다)"] },
@@ -273,7 +273,7 @@ export default function LlmSamplingStrategiesArticle() {
 
       <section id="test-time-compute" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Test-time compute는 학습이 아니라 추론에서 연산을 더 써 품질을 사는 축이다
+          추론할 때 계산을 더 하면 답이 얼마나 나아질까?
         </h2>
         <ShortExplainer spec={TESTTIME_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -295,9 +295,9 @@ export default function LlmSamplingStrategiesArticle() {
             보고했다. 어려운 문제에서는 여전히 pretraining 쪽 투자가 유리했다.
           </p>
           <p>
-            후보를 몇 개 만들어 어떻게 고를지(best-of-N), 후보들을 tree로 넓히고
-            가지치기할지(tree search), 틀린 답을 스스로 고칠지(self-correction)는 다음 글이
-            다룬다. 그 세 방법이 공유하는 축의 정의까지만 여기서 닫는다.
+            여러 답 후보를 만들어 고르는 방법(best-of-N), 후보를 트리로 넓히고 가지를 치는 방법(tree search),
+            틀린 답을 스스로 고치는 방법(self-correction)은 모두 추론 시점에 계산을 더 쓴다.
+            세 방법은 <Link to="/cs/ai/search-based-reasoning-and-test-time-compute">여러 답 후보를 비교하고 고르는 글</Link>에서 다룬다.
           </p>
         </div>
         <div id="paper-test-time-compute-scaling" className="not-prose my-8 scroll-mt-24">
@@ -324,15 +324,15 @@ export default function LlmSamplingStrategiesArticle() {
           <p>
             Test-time compute는 이 네 값과 독립적으로 조절할 수 있는 다섯 번째 축이다. 같은
             top-p=0.9 설정으로 후보를 하나만 뽑을 수도, 여러 개 뽑아 그중 하나를 고를 수도
-            있다. 그 선택 방법은 다음 글에서 다룬다.
+            있다. 한 단계에서 토큰을 고르는 일과 여러 단계에 걸쳐 답 후보를 고르는 일을 구분하자.
           </p>
         </ProgressiveDetail>
       </section>
       <LlmArchitectureMapReturn
         title="Sampling은 모델의 logit을 바꾸지 않고, 그 분포에서 남길 후보와 다음 token을 정한다."
-        detail="다음 글은 후보를 고르기 전 과정으로 돌아가, 학습 범위를 벗어난 위치를 모델이 어떻게 해석하도록 조정하는지 추적한다."
+        detail="책의 다음 장에서는 Word2Vec이 단어 번호로 벡터를 읽는 과정을 살펴본다. 긴 입력에서 학습 범위를 넘어선 위치를 해석하는 방법은 YaRN 글에서 볼 수 있다."
         nextHref="/cs/ai/yarn-rope-extension"
-        nextLabel="다음: YaRN과 위치 확장"
+        nextLabel="관련 글 · YaRN과 위치 확장"
       />
     </div>
   );

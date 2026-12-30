@@ -6,7 +6,7 @@ export default function Addressing() {
   return (
     <section id="addressing" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        케이블 원장에서 두 논리 링크의 주소를 함께 만든다
+        케이블 한 가닥에 논리 링크 두 개를 두고 각각 /30 주소를 배정한다
       </h2>
         <div className="not-prose my-6">
           <ShortExplainer spec={ADDRESS_HAND_SHORT} />
@@ -20,7 +20,7 @@ export default function Addressing() {
           수작업 표나 shell 명령에 되풀이해 적지 않고 topology manifest에서 만든다.
         </p>
         <ExplainedFormula
-          question="Node pair와 link 번호만으로 충돌하지 않는 /30 주소를 어떻게 만드는가?"
+          question="노드 쌍과 링크 번호만으로 서로 겹치지 않는 /30 주소를 어떻게 만들까?"
           idea={
             <p>
               작은 node 번호는 <span className="whitespace-nowrap">작은 번호(a)</span>로 두고,

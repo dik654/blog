@@ -27,7 +27,7 @@ const initial: Cell = ["디코더", "초깃값 s₀, m₀"];
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-seq2seq",
   tag: "20.4 번역",
-  question: "모델은 Thank you를 읽고 어떻게 ‘고마워요’를 쓸까?",
+  question: "모델은 원문을 읽고 번역을 어디서 끝낼지 어떻게 정할까?",
   scenes: [
     {
       label: "번역 확률",

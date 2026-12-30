@@ -12,11 +12,11 @@ const N = (id: string, label: string, role: string, x: number, y: number, tone?:
 export const PORT_SPLIT_SHORT: ShortExplainerSpec = {
   id: "b300-port-split",
   tag: "물리 port와 논리 endpoint",
-  question: "OSFP 8개가 왜 endpoint 16개로 보일까?",
+  question: "OSFP 8개가 왜 논리 연결점 16개로 보일까?",
   scenes: [
     {
       label: "물리",
-      title: "물리 port는 OSFP 하나다",
+      title: "물리 포트는 OSFP 하나다",
       subtitle: "ConnectX-8, 800G",
       diagram: {
         nodes: [N("osfp", "OSFP 하나", "800G 물리 port", C[0], R[0], "store"), N("bf3", "BlueField-3", "별도 경로", C[1], R[0], "muted"), N("logic", "OS가 보는 수", "split 전엔 하나", C[0], R[1], "muted")],
@@ -28,7 +28,7 @@ export const PORT_SPLIT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "PF",
-      title: "split하면 PCI function이 둘이다",
+      title: "포트를 나누면 PCI 기능이 두 개가 된다",
       subtitle: "PF 두 개로 나타남",
       diagram: {
         nodes: [N("osfp", "OSFP 하나", "800G 물리 port", C[0], R[0], "muted"), N("bf3", "BlueField-3", "별도 경로", C[1], R[0], "muted"), N("pf", "PF 두 개", "port당 .0 · .1", C[0], R[1], "accent")],
@@ -42,7 +42,7 @@ export const PORT_SPLIT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "RDMA",
-      title: "PF마다 RDMA device가 붙는다",
+      title: "PF마다 RDMA 장치가 붙는다",
       subtitle: "endpoint 둘",
       diagram: {
         nodes: [N("osfp", "OSFP 하나", "800G 물리 port", C[0], R[0], "muted"), N("bf3", "BlueField-3", "별도 경로", C[1], R[0], "muted"), N("pf", "PF 두 개", "port당 .0 · .1", C[0], R[1], "muted"), N("rdma", "RDMA 둘", "mlx5 번호는 예시", C[0], R[2], "accent")],
@@ -69,7 +69,7 @@ export const PORT_SPLIT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "재확인",
-      title: "설정 뒤 cold cycle과 inventory",
+      title: "설정 뒤 전원을 완전히 껐다 켜고 장치 목록을 확인한다",
       subtitle: "자기 장비에서 직접",
       diagram: {
         nodes: [N("rdma", "RDMA 둘", "mlx5 번호는 예시", C[0], R[0], "muted"), N("total", "8 → 16", "물리에서 논리로", C[1], R[0], "muted"), N("cold", "cold cycle", "전원 껐다 켬", C[0], R[1], "warn"), N("inv", "inventory", "OSFP→RDMA", C[1], R[1], "accent")],
@@ -86,11 +86,11 @@ export const PORT_SPLIT_SHORT: ShortExplainerSpec = {
 export const ADDRESS_HAND_SHORT: ShortExplainerSpec = {
   id: "b300-address-hand",
   tag: "주소 손계산 (node 3 ↔ 7)",
-  question: "node 3과 7 사이 /30 주소는 어떻게 나올까?",
+  question: "노드 3과 7 사이의 /30 주소는 어떻게 정할까?",
   scenes: [
     {
       label: "정렬",
-      title: "두 node 번호를 작은 쪽부터 놓는다",
+      title: "두 노드 번호를 작은 쪽부터 놓는다",
       subtitle: "방향과 무관한 pair",
       diagram: {
         nodes: [N("pair", "node 3 ↔ 7", "a = 3 · b = 7", C[0], R[0], "accent"), N("sort", "정렬", "작은 쪽이 a", C[1], R[0]), N("o2", "둘째 octet", "아직 모름", C[0], R[1], "muted")],
@@ -103,7 +103,7 @@ export const ADDRESS_HAND_SHORT: ShortExplainerSpec = {
     },
     {
       label: "octet",
-      title: "둘째 octet은 100 + 10a + b다",
+      title: "둘째 옥텟은 100 + 10a + b다",
       subtitle: "100 + 30 + 7",
       diagram: {
         nodes: [N("pair", "node 3 ↔ 7", "a = 3 · b = 7", C[0], R[0], "muted"), N("sort", "정렬", "작은 쪽이 a", C[1], R[0], "muted"), N("o2", "둘째 octet", "100+30+7 = 137", C[0], R[1], "accent")],
@@ -117,7 +117,7 @@ export const ADDRESS_HAND_SHORT: ShortExplainerSpec = {
     },
     {
       label: "link 1",
-      title: "link 번호가 셋째 octet이 된다",
+      title: "링크 번호가 셋째 옥텟이 된다",
       subtitle: "첫 논리 link",
       diagram: {
         nodes: [N("o2", "둘째 octet", "100+30+7 = 137", C[0], R[0], "muted"), N("link", "link 번호", "1 또는 2", C[1], R[0]), N("net1", "link 1", "10.137.1.0/30", C[0], R[1], "accent")],
@@ -131,7 +131,7 @@ export const ADDRESS_HAND_SHORT: ShortExplainerSpec = {
     },
     {
       label: "link 2",
-      title: "같은 cable의 둘째 link는 셋째 octet만 다르다",
+      title: "같은 케이블의 둘째 링크는 셋째 옥텟만 다르다",
       subtitle: "논리 link마다 /30 하나",
       diagram: {
         nodes: [N("o2", "둘째 octet", "100+30+7 = 137", C[0], R[0], "muted"), N("link", "link 번호", "1 또는 2", C[1], R[0], "muted"), N("net1", "link 1", "10.137.1.0/30", C[0], R[1], "muted"), N("net2", "link 2", "10.137.2.0/30", C[1], R[1], "accent")],
@@ -145,7 +145,7 @@ export const ADDRESS_HAND_SHORT: ShortExplainerSpec = {
     },
     {
       label: "host",
-      title: "작은 node는 .1, 큰 node는 .2다",
+      title: "번호가 작은 노드는 .1, 큰 노드는 .2다",
       subtitle: "양 끝이 같은 /30",
       diagram: {
         nodes: [N("net1", "link 1", "10.137.1.0/30", C[0], R[0], "muted"), N("net2", "link 2", "10.137.2.0/30", C[1], R[0], "muted"), N("host", "host 주소", "3은 .1 · 7은 .2", C[0], R[1], "store"), N("valid", "validator", "범위 1-8 · 1-2", C[1], R[1], "warn")],
@@ -166,7 +166,7 @@ export const CABLE_FAILURE_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "평상시",
-      title: "케이블 하나가 두 논리 path를 나른다",
+      title: "케이블 하나에 두 논리 경로가 있다",
       subtitle: "node 3 ↔ 7",
       diagram: {
         nodes: [N("cable", "물리 케이블", "OSFP 한 쌍", C[0], R[0], "store"), N("p1", "논리 path 1", "400G", C[0], R[1]), N("p2", "논리 path 2", "400G", C[1], R[1])],
@@ -180,7 +180,7 @@ export const CABLE_FAILURE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "끊김",
-      title: "케이블이 끊기면 두 path가 함께 사라진다",
+      title: "케이블이 끊기면 두 경로가 함께 사라진다",
       subtitle: "독립된 장애가 아니다",
       diagram: {
         nodes: [N("cable", "물리 케이블", "끊김", C[0], R[0], "warn"), N("p1", "논리 path 1", "사라짐", C[0], R[1], "warn"), N("p2", "논리 path 2", "사라짐", C[1], R[1], "warn")],
@@ -206,7 +206,7 @@ export const CABLE_FAILURE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "복구",
-      title: "job을 비우고 topology를 바꿔 다시 검증한다",
+      title: "작업을 비우고 연결 구조를 바꾼 뒤 다시 검증한다",
       subtitle: "2노드부터",
       diagram: {
         nodes: [N("cable", "job drain", "먼저 비움", C[0], R[0], "accent"), N("spare", "revision", "topology 갱신", C[0], R[1], "accent"), N("p1", "2노드 재검증", "여기서부터 다시", C[0], R[2], "store")],

@@ -194,7 +194,7 @@ const team = (tone: Tone = "muted") => N("team", "운영 팀", "재서 정한 �
 export const SOURCE_SHORT: ShortExplainerSpec = {
   id: "oncall-source",
   tag: "7절",
-  question: "어디까지 원문일까?",
+  question: "원문에서 어디까지 확인할 수 있을까?",
   scenes: [
     {
       label: "도구",
@@ -300,7 +300,7 @@ export const LIMITS_SHORT: ShortExplainerSpec = {
     },
     {
       label: "경계",
-      title: "다음 날 규칙과 이 글의 한계",
+      title: "다음 날의 근무 규칙과 적용 범위",
       subtitle: "(가정)과 1심을 함께 본다",
       diagram: { nodes: [wait(), law(), one(), two(), next("accent"), bound("warn")], edges: [E("wait", "law"), E("law", "two"), E("wait", "one"), E("one", "next"), E("law", "bound")] },
       takeaway: "**다음 날** 규칙은 미리, **숫자의 경계**는 분명히",

@@ -5,13 +5,13 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: ai/agent-prompt-cache-and-cost(3권 6장). 장 층(chapter:cache-and-cost)의 "앞부분 캐시" 칸(C1·R0)을 확대한 그림이다.
- * 주인공은 요청 하나(속이 빈 분홍 원, C0·R0)이고 같은 앞부분을 40번 다시 보낸다.
+ * 주인공은 모델 입력(속이 빈 분홍 원, C0·R0)이고 같은 앞부분을 40번 다시 보낸다.
  * 숫자는 모두 글의 설명용 가정이거나 글에 적힌 문서 값이다. 5장에서 덜어 낸 17,294 창은 대입하지 않는다.
  */
 const ZOOM = { path: ["3권 에이전트", "창 관리", "앞부분 캐시"], origin: { x: 222, y: 25 } } as const;
 type Tone = ShortNode["tone"];
 const N = (id: string, label: string, role: string, x: number, y: number, tone: Tone = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");
+const REQ = (role: string): ShortNode => N("req", "모델 입력", role, C[0], R[0], "accent");
 const ask = (from: string, to: string) => [{ from, to, kind: "request" as const }];
 const move = (from: string, to: string) => [{ from, to, kind: "payload" as const }];
 
@@ -32,8 +32,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["in"],
       },
       takeaway: "**입력 : 출력**이 약 106 대 1이다",
-      narration: "요청 하나가 같은 앞부분을 40번 다시 싣는다. 그래서 입력 : 출력은 1,268,160토큰 대 12,000토큰이다(가정).",
-      mentions: ["요청 하나", "입력 : 출력"],
+      narration: "모델 입력에 같은 앞부분을 40번 다시 싣는다. 그래서 입력 : 출력은 1,268,160토큰 대 12,000토큰이다(가정).",
+      mentions: ["모델 입력", "입력 : 출력"],
     },
     {
       label: "일치",
@@ -47,8 +47,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["cache", "pre"],
       },
       takeaway: "**캐시**는 앞부분이 100% 같아야 적중한다",
-      narration: "요청 하나의 앞부분은 도구, 지시, 기록 순으로 이어진다. 표시한 곳까지 100퍼센트 같아야 캐시가 적중하고, 달라진 곳부터는 새로 계산한다.",
-      mentions: ["요청 하나", "앞부분", "캐시"],
+      narration: "모델 입력의 앞부분은 도구, 지시, 기록 순으로 이어진다. 표시한 곳까지 100퍼센트 같아야 캐시가 적중하고, 달라진 곳부터는 새로 계산한다.",
+      mentions: ["모델 입력", "앞부분", "캐시"],
     },
     {
       label: "환산",
@@ -67,8 +67,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["rw", "in"],
       },
       takeaway: "**환산 합계**는 캐시 없는 값의 약 15.5%다",
-      narration: "요청 하나마다 새로 붙은 1,500은 쓰기 1.25배, 앞의 기록은 읽기 0.1배다. 40턴 환산 합계는 캐시 없는 1,268,160에서 196,913.1로 준다.",
-      mentions: ["요청 하나", "쓰기", "읽기", "환산 합계"],
+      narration: "매 턴 모델 입력에 새로 붙은 1,500토큰은 쓰기 1.25배, 앞의 기록은 읽기 0.1배다. 40턴 환산 합계는 캐시 없는 1,268,160에서 196,913.1로 준다.",
+      mentions: ["모델 입력", "쓰기", "읽기", "환산 합계"],
     },
     {
       label: "손익",
@@ -82,8 +82,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["five", "hour"],
       },
       takeaway: "저장할 때 더 낸 값은 **읽기 1번**이나 2번이면 갚는다",
-      narration: "요청 하나의 앞부분을 저장할 때 더 낸 값은 5분 수명이면 읽기 1번, 1시간 수명이면 읽기 2번으로 갚는다.",
-      mentions: ["요청 하나", "5분 수명", "1시간 수명", "읽기 1번"],
+      narration: "모델 입력의 앞부분을 저장할 때 더 낸 값은 5분 수명이면 읽기 1번, 1시간 수명이면 읽기 2번으로 갚는다.",
+      mentions: ["모델 입력", "5분 수명", "1시간 수명", "읽기 1번"],
     },
     {
       label: "수명",
@@ -97,8 +97,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["cost", "hit"],
       },
       takeaway: "만료되면 **다시 쓰기**로 40,567.5를 낸다",
-      narration: "21번째 요청 하나가 6분 뒤에 가면 5분 수명이 지나 다시 쓰기 40,567.5가 된다. 적중했다면 4,970.4였다.",
-      mentions: ["요청 하나", "5분 수명", "다시 쓰기"],
+      narration: "21번째 모델 입력을 6분 뒤에 보내면 5분 수명이 지나 다시 쓰기 40,567.5가 된다. 적중했다면 4,970.4였다.",
+      mentions: ["모델 입력", "5분 수명", "다시 쓰기"],
     },
     {
       label: "깨짐",
@@ -112,8 +112,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["tools"],
       },
       takeaway: "**도구 정의**를 바꾸면 뒤가 전부 무효다",
-      narration: "요청 하나에서 도구 정의가 바뀌면 지시와 메시지까지 잃는다. 메시지 중간만 바꾸면 그 뒤만 잃는다.",
-      mentions: ["요청 하나", "도구 정의", "메시지"],
+      narration: "모델 입력에서 도구 정의가 바뀌면 지시와 메시지까지 캐시를 쓸 수 없다. 메시지 중간만 바꾸면 그 뒤만 다시 계산한다.",
+      mentions: ["모델 입력", "도구 정의", "메시지"],
     },
     {
       label: "배치",
@@ -127,8 +127,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["turn"],
       },
       takeaway: "시각 같은 값은 **이번 턴 입력**에 둔다",
-      narration: "요청 하나는 도구 정의, 시스템 지시, 오래 가는 기록, 이번 턴 입력 순으로 놓는다. 매번 달라지는 값이 맨 뒤에 있어야 앞이 적중한다.",
-      mentions: ["요청 하나", "도구 정의", "시스템 지시", "이번 턴 입력"],
+      narration: "모델 입력은 도구 정의, 시스템 지시, 오래 가는 기록, 이번 턴 입력 순으로 놓는다. 매번 달라지는 값이 맨 뒤에 있어야 앞이 적중한다.",
+      mentions: ["모델 입력", "도구 정의", "시스템 지시", "이번 턴 입력"],
     },
     {
       label: "제공사",
@@ -142,8 +142,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["ant", "oai"],
       },
       takeaway: "**OpenAI**는 기본으로 켜지고 수명 값이 다르다",
-      narration: "요청 하나를 Anthropic에 보낼 때는 표시나 자동 표시로 켜고, OpenAI는 지원 모델에서 기본으로 켜진다. 수명과 배수는 따로 확인한다.",
-      mentions: ["요청 하나", "Anthropic", "OpenAI"],
+      narration: "모델 입력을 Anthropic에 보낼 때는 표시나 자동 표시로 켜고, OpenAI는 지원 모델에서 기본으로 켜진다. 수명과 배수는 따로 확인한다.",
+      mentions: ["모델 입력", "Anthropic", "OpenAI"],
     },
     {
       label: "손잡이",
@@ -157,8 +157,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["tier", "effort"],
       },
       takeaway: "대화 중 **effort**를 바꾸면 캐시를 잃을 수 있다",
-      narration: "요청 하나의 값은 하위 작업을 작은 모델에 맡기거나 effort를 낮춰도 달라진다. 다만 대화 중에 effort를 바꾸면 캐시가 무효가 될 수 있다.",
-      mentions: ["요청 하나", "작은 모델", "effort", "캐시"],
+      narration: "모델 입력을 처리하는 비용은 하위 작업을 작은 모델에 맡기거나 effort를 낮춰도 달라진다. 다만 대화 중에 effort를 바꾸면 캐시가 무효가 될 수 있다.",
+      mentions: ["모델 입력", "작은 모델", "effort", "캐시"],
     },
   ],
 };

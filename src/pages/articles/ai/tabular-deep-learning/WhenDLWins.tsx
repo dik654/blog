@@ -68,6 +68,11 @@ e_{m,i}&=y_i-\hat y_{m,i},\\
 \rho_{e_A,e_B}
 &=\frac{\overbrace{\operatorname{Cov}(e_A,e_B)}^{\text{같은 row에서 함께 틀림}}}{\underbrace{\sigma_{e_A}\sigma_{e_B}}_{\text{오차 scale 제거}}}.
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \underbrace{e_{m,i}}_{\text{model m의 row i 오차}}\\[8pt]
+          =y_i-\underbrace{\hat y_{m,i}}_{\text{out-of-fold 예측}},\\[18pt]
+          \rho_{e_A,e_B}=\frac{\overbrace{\operatorname{Cov}(e_A,e_B)}^{\text{같은 row에서 함께 틀림}}}{\underbrace{\sigma_{e_A}\sigma_{e_B}}_{\text{오차 scale 제거}}}.
+        \end{gathered}`}
         operations={[
           {
             expression: String.raw`y_i-\hat y_{m,i}`,

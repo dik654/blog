@@ -32,8 +32,7 @@ export default function RequestLifecycleViz() {
           ONLINE REQUEST LIFECYCLE
         </p>
         <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
-          한 요청은 GPU 한 번으로 끝나지 않고 iteration loop를 여러 번
-          지난다
+          한 요청을 마치려면 GPU에서 계산을 여러 번 반복한다
         </h3>
       </figcaption>
       <ol className="grid gap-5 p-5 sm:p-7 grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))]">

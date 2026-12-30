@@ -38,7 +38,7 @@ export default function NsproxySlotsViz() {
   return (
     <SceneShell
       eyebrow="struct nsproxy"
-      title="namespace는 포인터 몇 칸만 새 객체로 바꾼다"
+      title="네임스페이스를 나누면 일부 포인터만 새 객체를 가리킨다"
       description="줄 하나가 포인터 한 칸이고, 합쳐 그린 칸은 같은 객체다. time·cgroup 포인터는 생략했다."
       ariaLabel="호스트 프로세스와 같은 Pod의 두 컨테이너가 가리키는 namespace 객체"
       scenes={SCENES}

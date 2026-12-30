@@ -73,7 +73,7 @@ export default function RuinsMisleadArticle() {
 
       <section id="two-cities" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 1. 힘은 생김새를 따르지 않는다
+          1. 힘은 생김새를 따르지 않는다
         </h2>
         <ShortExplainer spec={RUINS_CITIES_SHORT} />
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
@@ -111,7 +111,7 @@ export default function RuinsMisleadArticle() {
 
       <section id="what-remains" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 2. 남는 것은 종류를 가려서 남는다
+          2. 폐허에 남은 건물과 보이지 않는 동맹
         </h2>
         <ShortExplainer spec={RUINS_REMAINS_SHORT} />
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
@@ -164,7 +164,7 @@ export default function RuinsMisleadArticle() {
 
       <section id="the-rule" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 3. 겉모습을 보되 힘은 따로 따지는 규칙
+          3. 겉모습을 보되 힘은 따로 따지는 규칙
         </h2>
         <ShortExplainer spec={RUINS_RULE_SHORT} />
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
@@ -217,7 +217,7 @@ export default function RuinsMisleadArticle() {
 
       <section id="using-the-rule" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 4. 전해지는 수를 그대로 놓고 크기를 따진다
+          4. 시인이 남긴 수로 함대 규모를 추정한다
         </h2>
 
         <AverageShipViz />
@@ -329,17 +329,17 @@ export default function RuinsMisleadArticle() {
 
           <p className="leading-7">
             1. 두 도시의 폐허에서 오해의 방향이 반대인 까닭은 무엇일까?{" "}
-            <strong>(답: 부품 2절)</strong>
+            <strong>(답: 2절)</strong>
           </p>
 
           <p className="leading-7">
             2. 저자의 규칙이 한 방향만 막는 규칙이어서는 안 되었던 까닭은
-            무엇일까? <strong>(답: 부품 3절)</strong>
+            무엇일까? <strong>(답: 3절)</strong>
           </p>
 
           <p className="leading-7">
             3. 저자가 평균을 잡고도 곱한 수를 적지 않은 것은 어떻게 읽어야 할까?{" "}
-            <strong>(답: 부품 4절)</strong>
+            <strong>(답: 4절)</strong>
           </p>
         </div>
 

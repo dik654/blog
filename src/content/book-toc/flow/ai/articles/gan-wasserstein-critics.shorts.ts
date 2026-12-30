@@ -17,7 +17,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "경사 제한",
         title: "critic의 점수 차이가 입력 거리를 넘지 못하게 묶는다",
-        subtitle: "1절 · 24장에서 갈라짐",
+        subtitle: "00절 · 24장에서 갈라짐",
         add: [
           ["dyn", "학습 역학", "24장의 칸", 0, 0, "muted"],
           ["critic", "critic", "점수 함수", 1, 0],
@@ -31,7 +31,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "거리",
         title: "묶은 critic의 가장 큰 평균 점수 차이가 옮기는 거리다",
-        subtitle: "2절 · δ₀와 δ₂",
+        subtitle: "01절 · δ₀와 δ₂",
         add: [["gap", "평균 점수 차", "gap 2", 0, 1]],
         link: [["lip", "gap"]],
         focus: ["gap"],
@@ -41,7 +41,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "입력 벌점",
         title: "실제와 생성 사이 점에서 잰 기울기를 1에 맞춘다",
-        subtitle: "3절 · gradient penalty",
+        subtitle: "02절 · gradient penalty",
         add: [["gp", "기울기 벌점", "1.5면 2.5", 0, 2]],
         link: [["gap", "gp"]],
         focus: ["gp"],
@@ -51,7 +51,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       {
         label: "가중치",
         title: "가중치를 최대 특잇값으로 나눠 층의 확대율을 1로 만든다",
-        subtitle: "4절 · spectral normalization",
+        subtitle: "03절 · spectral normalization",
         add: [["sn", "가중치 나누기", "diag(1,1/3)", 1, 2, "store"]],
         link: [["gp", "sn", "dashed"]],
         focus: ["sn"],

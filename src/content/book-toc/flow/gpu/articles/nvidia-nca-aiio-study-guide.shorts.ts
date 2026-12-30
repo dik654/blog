@@ -1,7 +1,7 @@
 // 장면 1 overview, 장면 2 black-box, 장면 3 case, 장면 4 picture, 장면 5 need, 장면 6 names, 장면 7 mechanism, 장면 8 source, 장면 9 comparison, 장면 10 limits
 /**
  * 글 머리 큰 그림: gpu/nvidia-nca-aiio-study-guide. 12장(시설에 올리고 검수한다)의 "검수" 칸에서 갈라지는 곁가지 글이다.
- * 주인공 "요청 하나"(두 node 학습 작업)는 장 층과 같은 자리(C0·R0)에 있다. GPU 16개 사건은 (가정)이며 시험 값은 2026-11-02 확인 값이다.
+ * 주인공 "학습 작업"(두 노드)은 장 층과 같은 자리(C0·R0)에 있다. GPU 16개 사건은 (가정)이며 시험 값은 2026-11-02 확인 값이다.
  */
 import type { ShortExplainerSpec, ShortNode, ShortTone } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
@@ -14,7 +14,7 @@ function scene(label: string, title: string, subtitle: string, reqRole: string, 
   return {
     label, title, subtitle,
     diagram: {
-      nodes: [N("req", "요청 하나", reqRole, 0, 0, "accent"), CH, a, b],
+      nodes: [N("req", "학습 작업", reqRole, 0, 0, "accent"), CH, a, b],
       edges: [{ from: "req", to: a.id }, { from: a.id, to: b.id }],
       pulses: [{ from: a.id, to: b.id, kind: "payload" as const }],
       zoom: ZOOM,
@@ -34,16 +34,16 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "GPU 16개가 보이는데 작업은 시작하지 못한다",
       subtitle: "1절 · 검수 칸에서 갈라짐",
       diagram: {
-        nodes: [N("req", "요청 하나", "두 node 작업", 0, 0, "accent"), CH, N("me", "연결 멈춤", "GPU 16개 보임", 1, 1, "warn")],
+        nodes: [N("req", "학습 작업", "두 노드 사용", 0, 0, "accent"), CH, N("me", "연결 멈춤", "GPU 16개 보임", 1, 1, "warn")],
         edges: [{ from: "req", to: "ch" }, { from: "ch", to: "me", label: "갈라짐", dashed: true }],
         zoom: ZOOM,
         highlight: ["me"],
       },
-      takeaway: "**요청 하나**가 **연결 멈춤**에 걸려 있다",
-      narration: "이 글은 12장의 검수 칸에서 갈라진다. (가정) 두 node 작업인 요청 하나는 GPU 16개가 다 보이는데도 연결 멈춤에 걸린다.",
-      mentions: ["검수", "요청 하나", "연결 멈춤"],
+      takeaway: "**학습 작업**이 **연결 멈춤**으로 시작부터 막힌다",
+      narration: "12장의 검수에서 두 노드에 걸친 학습 작업을 살펴본다. GPU 16개가 다 보여도 연결 멈춤 현상이 나타난다(가정).",
+      mentions: ["검수", "학습 작업", "연결 멈춤"],
     },
-    scene("네 구간", "작업 하나는 네 구간을 지난다", "2절 · 요구에서 운영까지", "길을 따라감", N("a", "요구·기반", "정하고 준비", 0, 1), N("b", "배치·운영", "나눠 주고 복구", 1, 1, "accent"), "**요구·기반** 다음에 **배치·운영**이 온다", "요청 하나는 요구·기반 구간을 거쳐 배치·운영 구간으로 간다. 앞 구간의 초록불이 다음을 보장하지 않는다.", ["요청 하나", "요구·기반", "배치·운영"]),
+    scene("네 구간", "작업 하나는 네 구간을 지난다", "2절 · 요구에서 운영까지", "준비부터 복구까지", N("a", "요구·기반", "정하고 준비", 0, 1), N("b", "배치·운영", "나눠 주고 복구", 1, 1, "accent"), "**요구·기반** 다음에 **배치·운영**이 온다", "학습 작업은 요구·기반 구간을 거쳐 배치·운영 구간으로 넘어간다. 앞 구간의 점검을 통과해도 다음 구간에서 막힐 수 있다.", ["학습 작업", "요구·기반", "배치·운영"]),
     scene("19·20·11", "공식 비중을 학습 칸으로 바꾼다", "3절 · 50칸 장부", "사건으로 공부", N("a", "공식 비중", "38·40·22%", 0, 1), N("b", "학습 장부", "19·20·11칸", 1, 1, "accent"), "**학습 장부**는 누락을 막는 배분표다", "공식 비중 38·40·22%를 50칸 학습 장부의 19·20·11칸으로 바꾼다.", ["공식 비중", "학습 장부"]),
     scene("세 문", "증상에 따라 첫 확인 문을 고른다", "4절 · 장치·배치·저장", "증상이 보임", N("a", "첫 증상", "무엇이 멈췄나", 0, 1), N("b", "첫 확인 문", "세 갈래", 1, 1, "accent"), "**첫 증상**으로 **첫 확인 문**을 고른다", "첫 증상이 장치 실패인지, GPU 흩어짐인지, 실행 뒤 지연인지에 따라 첫 확인 문이 셋으로 나뉜다.", ["첫 증상", "첫 확인 문"]),
     scene("두 증거", "합격과 수행 증거를 나눈다", "5절 · 폭과 깊이", "실무를 묻음", N("a", "자격 합격", "설명의 폭", 0, 1), N("b", "실물 증거", "명령·원장", 1, 1, "accent"), "**자격 합격** 옆에 **실물 증거**를 붙인다", "자격 합격은 설명의 폭이고, 실무가 묻는 것은 명령 출력과 원장 같은 실물 증거까지다.", ["자격 합격", "실물 증거"]),

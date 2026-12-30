@@ -5,7 +5,7 @@ export default function ORPO() {
   return (
     <section id="orpo" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        ORPO는 모방과 선호도 분리를 한 단계에서 학습한다
+        ORPO는 모방과 선호 학습을 한 단계에서 진행한다
       </h2>
       <OrpoOddsGapViz />
 
@@ -57,7 +57,7 @@ o_-(x)
       >
         <p className="text-xs font-bold text-primary">논문 해설 · ORPO</p>
         <h3 className="mt-2 text-base font-bold text-foreground">
-          핵심은 모방과 응답 분리를 한 stage에 둔 것이다
+          선택한 응답을 모방하는 동시에 두 응답의 차이를 벌린다
         </h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           SFT term은 chosen response의 token likelihood를 지키고 odds-ratio term은 rejected와의 상대 margin을 만든다. 여기서 “Monolithic”이 없애는 것은 별도의 SFT checkpoint와 그 뒤의 reference 기반 preference stage뿐이다. Data collection과 evaluation까지 하나로 묶는다는 말은 아니다.

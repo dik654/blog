@@ -30,7 +30,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "갈라짐",
       title: "실행 계약에서 갈라져 규칙 엔진을 본다",
-      subtitle: "1절 · 작업 상태를 규칙에 넣는다",
+      subtitle: "작업 상태를 규칙에 넣는다",
       diagram: draw(ARTICLE_FLOW_SPEC_ITEMS, 3, 2),
       takeaway: "**lane-17**의 상태를 규칙에 대입해 action 후보를 만든다",
       narration: "요청 하나가 실행 계약까지 왔다. 여기서 갈라져 lane-17이라는 401 수정 작업의 상태를 규칙에 대입하는 policy engine을 본다.",
@@ -39,7 +39,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "규칙",
       title: "맞는 action은 모두 모은다",
-      subtitle: "2절 · priority는 순서만 정한다",
+      subtitle: "01절 · priority는 순서만 정한다",
       diagram: draw(ARTICLE_FLOW_SPEC_ITEMS, 4, 3),
       takeaway: "**규칙 평가**는 P10 뒤에 P20 두 개를 함께 남긴다",
       narration: "규칙 평가 P10·P20에서는 P10의 Retry가 먼저 맞아도 P20의 MergeToDev와 Notify가 사라지지 않는다. priority는 순서만 정한다.",
@@ -48,7 +48,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "근거",
       title: "값이 있다고 근거가 있는 것은 아니다",
-      subtitle: "3절 · 어느 revision의 값인가",
+      subtitle: "02절 · 어느 revision의 값인가",
       diagram: draw(ARTICLE_FLOW_SPEC_ITEMS, 5, 4),
       takeaway: "**입력 근거**에 SHA와 리뷰 대상을 묶어야 한다",
       narration: "입력 근거를 보면 review approved가 true여도 어느 revision을 본 것인지 모른다. SHA와 리뷰 대상을 함께 묶는다. 곧 SHA·리뷰 대상이다.",
@@ -57,7 +57,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "green",
       title: "green은 증거를 모두 요구한다",
-      subtitle: "4절 · 평균이 아니라 AND",
+      subtitle: "03절 · 평균이 아니라 AND",
       diagram: draw(ARTICLE_FLOW_SPEC_ITEMS, 6, 5),
       takeaway: "**green 계약**은 하나만 빠져도 만족되지 않는다",
       narration: "green 계약은 level, test command, base, recovery, flake 조건을 AND 조건으로 묶는다. 하나라도 빠지면 0이다.",
@@ -66,7 +66,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "배포",
       title: "규칙 검사와 실제 실행을 잇는다",
-      subtitle: "5절 · 같은 fixture로 확인",
+      subtitle: "04절 · 같은 fixture로 확인",
       diagram: draw(ARTICLE_FLOW_SPEC_ITEMS, 7, 6),
       takeaway: "**배포 관문**은 실제 effect까지 비교한다",
       narration: "배포 관문은 같은 fixture에 stale base와 위조 exit 0 같은 장애를 넣고 규칙 결과와 실제 effect를 비교한다.",

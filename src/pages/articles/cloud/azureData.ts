@@ -51,7 +51,7 @@ export const azureAz900Data: CloudCertificationArticleData = {
       "관리자 직무라면 다음 글의 AZ-104로 이어 간다. 설계자가 목표여도 AZ-305와 Solutions Architect Expert 경로는 AZ-104 수준의 실제 구성 능력을 바탕으로 삼는다.",
     ] },
   ],
-  overviewFlow: { title: "Azure 자원 한 묶음의 생애", steps: [
+  overviewFlow: { title: "Azure 자원을 만들고 운영하고 정리하는 과정", steps: [
     { actor: "위치와 계층", movement: "리전·영역과 관리 그룹·구독·리소스 그룹을 정한다.", receives: "배치와 관리 범위" },
     { actor: "서비스와 보호", movement: "실행·망·저장에 신원·RBAC·Policy를 붙인다.", receives: "허용된 자원 상태" },
     { actor: "운영과 비용", movement: "Monitor·Service Health·Cost Management로 상태를 본다.", receives: "경보·권고·예산 판단" },
@@ -61,7 +61,7 @@ export const azureAz900Data: CloudCertificationArticleData = {
     { label: "운영팀", value: "10개", detail: "prod 리소스 그룹" },
     { label: "전체 예산", value: "100만원", detail: "태그·예산·경보로 추적" },
   ] },
-  decision: { title: "Azure 관리 도구 가르기", question: "원하는 결과는 권고, 규칙 강제, 삭제 보호 가운데 무엇인가?", options: [
+  decision: { title: "Azure 관리 도구의 역할 비교", question: "원하는 결과는 권고, 규칙 강제, 삭제 보호 가운데 무엇인가?", options: [
     { signal: "비용과 안정성에서 고칠 항목을 추천받고 싶다.", choose: "Azure Advisor", why: "현재 구성과 사용을 분석해 개선점을 알려 준다." },
     { signal: "허용하지 않은 리전의 새 배포를 막고 싶다.", choose: "Azure Policy", why: "자원 구성 규칙을 범위에 적용하고 준수를 평가한다." },
     { signal: "운영 데이터베이스를 실수로 삭제하지 못하게 해야 한다.", choose: "Resource Lock", why: "권한이 있는 사용자에게도 삭제·변경 보호를 추가한다." },
@@ -138,7 +138,7 @@ export const azureAz104Data: CloudCertificationArticleData = {
       "Microsoft role-based 자격은 매년 만료되는데, 무료 온라인 평가로 갱신할 수 있다. 자격을 딴 뒤에도 바뀐 공식 가이드와 실제 관리 작업은 계속 따라가야 한다.",
     ] },
   ],
-  overviewFlow: { title: "Azure 환경 한 묶음을 운영하는 순서", steps: [
+  overviewFlow: { title: "Azure 자원 묶음을 운영하는 순서", steps: [
     { actor: "범위와 자원", movement: "신원·RBAC·Policy를 잡은 뒤 저장소와 컴퓨팅을 배치한다.", receives: "관리 가능한 환경" },
     { actor: "연결과 보호", movement: "VNet·NSG·DNS·사설 끝점으로 요청이 지날 길을 낸다.", receives: "허용된 통신" },
     { actor: "관측과 복구", movement: "지표·로그·백업·장애 조치로 결과를 검증한다.", receives: "운영 증거" },
@@ -158,7 +158,7 @@ export const azureAz104Data: CloudCertificationArticleData = {
     { term: "유효 경로", description: "시스템 경로·사용자 정의 경로·게이트웨이 전파가 합쳐져 인터페이스에 실제로 적용되는 경로다.", example: "저장소 사설 주소의 다음 홉이 VNet 안인지 확인한다.", boundary: "경로가 있어도 NSG·DNS·서비스 권한에서 막힐 수 있다." },
     { term: "관리 ID", description: "Azure 자원에 Entra ID 신원을 주어, 비밀 키 파일 없이도 다른 자원에 접근하게 하는 기능이다.", example: "App Service가 관리 ID로 Blob Storage 역할을 쓴다.", boundary: "신원만 만들어서는 권한이 생기지 않으므로 역할을 할당해야 한다." },
   ] },
-  algorithm: { title: "App Service에서 Storage 접속 실패 진단", input: ["앱 관리 ID", "Storage 역할", "Private Endpoint", "사설 DNS", "NSG·경로"], steps: [
+  algorithm: { title: "App Service에서 Storage에 연결하지 못한 원인 찾기", input: ["앱 관리 ID", "Storage 역할", "Private Endpoint", "사설 DNS", "NSG·경로"], steps: [
     { code: "주체 = 앱의_관리_ID가_활성인지_확인한다()", note: "코드가 실제로 쓰는 신원이 무엇인지부터 확인한다." },
     { code: "권한 = 대상_범위의_역할_할당을_해석한다()", note: "읽기·쓰기 같은 데이터 작업 권한을 본다." },
     { code: "주소 = 앱에서_저장소_DNS를_조회한다()", note: "사설 끝점 IP가 나와야 한다." },
@@ -240,7 +240,7 @@ export const azureArchitectDevopsData: CloudCertificationArticleData = {
     { label: "첫 노출", value: "10%", detail: "5분 오류율 관찰" },
     { label: "확대", value: "100%", detail: "기준 통과 뒤 승격" },
   ] },
-  decision: { title: "Azure 상위 시험 고르기", question: "지원하는 직무는 구조를 추천하는 일일까, 변경 흐름을 설계하는 일일까?", options: [
+  decision: { title: "다음에 볼 Azure 시험 고르기", question: "지원하는 직무는 구조를 추천하는 일일까, 변경 흐름을 설계하는 일일까?", options: [
     { signal: "신원·데이터·복구·네트워크 구조를 추천하고 그 교환 관계를 설명한다.", choose: "AZ-104 → AZ-305", why: "관리 실무를 바탕에 두고 인프라 설계와 Expert 자격 조건을 함께 맞춘다." },
     { signal: "소스·빌드·릴리스·보안 검사·관측 피드백을 설계한다.", choose: "AZ-400", why: "Azure 관리나 개발의 강한 경험 위에서 전달 체계를 다룬다. Expert 자격에는 AZ-104 등 선행 Associate 자격이 필요하다." },
     { signal: "오래된 공고나 강의가 AZ-204를 요구한다.", choose: "현행 여부부터 재확인", why: "AZ-204는 폐지됐으니 기술 요구와 자격 요구를 따로 본다." },
@@ -323,7 +323,7 @@ export const azureAi200Data: CloudCertificationArticleData = {
     { actor: "자료와 사건", movement: "캐시·벡터 저장소를 조회한 뒤 느린 일은 큐로 넘긴다.", receives: "검색 결과와 작업 ID" },
     { actor: "운영", movement: "추적·로그·지표로 첫 실패를 찾아 안전하게 다시 처리한다.", receives: "복구 가능한 실행 기록" },
   ] },
-  numericCase: { title: "분당 요청 100건의 처리 장부", steps: [
+  numericCase: { title: "분당 요청 100건의 처리량 계산", steps: [
     { label: "전체 요청", value: "100건/분", detail: "컨테이너 입구" },
     { label: "캐시 적중", value: "60건", detail: "Redis에서 바로 응답" },
     { label: "벡터 조회", value: "40건", detail: "Cosmos DB 또는 PostgreSQL" },
@@ -336,7 +336,7 @@ export const azureAi200Data: CloudCertificationArticleData = {
   ] },
   terms: { title: "AI-200 백엔드의 세 핵심 이름", items: [
     { term: "컨테이너 revision", description: "코드와 설정이 고정된 배포 버전을 따로 실행하고 트래픽을 나눌 수 있는 단위다.", example: "새 버전에 요청 10%만 보내 오류율을 확인한다.", boundary: "데이터 스키마와 외부 서비스까지 자동으로 이전하는 단위는 아니다." },
-    { term: "벡터 검색 경로", description: "질문을 임베딩으로 바꾸고 인덱스에서 가까운 자료를 찾아 메타데이터 조건과 함께 반환하는 흐름이다.", example: "40건의 캐시 miss를 문서 종류로 거른 뒤 유사도 순으로 찾는다.", boundary: "벡터가 가깝다고 사실에 맞는 답이나 접근 권한이 자동으로 보장되지는 않는다." },
+    { term: "벡터 검색 경로", description: "질문을 임베딩으로 바꿔 인덱스에서 가까운 자료를 찾고 메타데이터 조건을 적용한 뒤 결과를 반환한다.", example: "40건의 캐시 miss를 문서 종류로 거른 뒤 유사도 순으로 찾는다.", boundary: "벡터가 가깝다고 사실에 맞는 답이나 접근 권한이 자동으로 보장되지는 않는다." },
     { term: "운영 가능성 고리", description: "추적·로그·지표로 실패를 찾고, 구성·코드·메시지를 고친 뒤 같은 요청으로 다시 확인하는 과정이다.", example: "trace ID로 늦은 벡터 질의를 찾아 인덱스를 고친 뒤 지연을 비교한다.", boundary: "관측 자료를 모으기만 해서는 경보 기준과 복구 절차가 생기지 않는다." },
   ] },
   algorithm: { title: "AI 검색 요청 한 건의 진단", input: ["배포 revision", "관리 ID", "요청 100건/분", "캐시·벡터 저장소", "작업 큐", "trace ID"], steps: [

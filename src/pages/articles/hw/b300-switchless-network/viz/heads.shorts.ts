@@ -39,7 +39,7 @@ export const B300_INCIDENT_HEAD: ShortExplainerSpec = {
     },
     {
       label: "멈춤",
-      title: "collective 전체가 시작 못 한다",
+      title: "집단 통신을 시작하지 못한다",
       subtitle: "(가정)",
       diagram: {
         nodes: [N("n0", "노드 6 연결", "3이어야", C[1], R[1]), N("n1", "collective", "시작 못 함", C[0], R[0], "warn")],
@@ -239,7 +239,7 @@ export const B300_NAMES_HEAD: ShortExplainerSpec = {
     },
     {
       label: "GID",
-      title: "같은 subnet의 GID를 고른다",
+      title: "같은 서브넷의 GID를 고른다",
       subtitle: "peer-aware",
       diagram: {
         nodes: [N("n0", "Port split", "2×400G", C[0], R[1]), N("n1", "GID 선택", "peer 기준", C[1], R[0], "accent")],
@@ -275,7 +275,7 @@ export const B300_MECH_HEAD: ShortExplainerSpec = {
     },
     {
       label: "측정",
-      title: "collective를 작은 규모부터 잰다",
+      title: "작은 규모부터 집단 통신을 측정한다",
       subtitle: "둘째",
       diagram: {
         nodes: [N("n0", "주소·GID", "/30", C[1], R[0]), N("n1", "측정", "2→4→8", C[1], R[1], "accent")],
@@ -311,7 +311,7 @@ export const B300_OPS_HEAD: ShortExplainerSpec = {
   scenes: [
     {
       label: "증거",
-      title: "link-up은 지원 보장이 아니다",
+      title: "링크가 켜져도 지원 여부는 따로 확인한다",
       subtitle: "sample cable",
       diagram: {
         nodes: [N("n0", "link-up", "FEC 협상", C[0], R[0]), N("n1", "지원 보장", "아님", C[1], R[1], "warn")],
@@ -325,7 +325,7 @@ export const B300_OPS_HEAD: ShortExplainerSpec = {
     },
     {
       label: "끊김",
-      title: "케이블 하나에 path 둘이 사라진다",
+      title: "케이블 하나가 끊기면 경로 두 개가 사라진다",
       subtitle: "우회 없음",
       diagram: {
         nodes: [N("n0", "지원 보장", "아님", C[1], R[0]), N("n1", "path 2개", "함께 손실", C[1], R[1], "warn")],
@@ -339,7 +339,7 @@ export const B300_OPS_HEAD: ShortExplainerSpec = {
     },
     {
       label: "전환",
-      title: "조건이 커지면 switched다",
+      title: "규모가 커지면 스위치 도입을 검토한다",
       subtitle: "8노드 초과",
       diagram: {
         nodes: [N("n0", "path 2개", "함께 손실", C[1], R[1]), N("n1", "switched", "자동 우회", C[0], R[0], "accent")],
@@ -361,7 +361,7 @@ export const B300_FIELD_HEAD: ShortExplainerSpec = {
   scenes: [
     {
       label: "목록",
-      title: "port map과 host를 대조한다",
+      title: "포트 배치도와 호스트 정보를 대조한다",
       subtitle: "manifest",
       diagram: {
         nodes: [N("n0", "port map", "node·BDF", C[0], R[0]), N("n1", "host 상태", "ip·rdma", C[1], R[1], "accent")],
@@ -375,7 +375,7 @@ export const B300_FIELD_HEAD: ShortExplainerSpec = {
     },
     {
       label: "NCCL",
-      title: "NCCL log가 같은 길인지 본다",
+      title: "NCCL 로그에서 같은 경로를 쓰는지 확인한다",
       subtitle: "INFO log",
       diagram: {
         nodes: [N("n0", "host 상태", "ip·rdma", C[1], R[0]), N("n1", "NCCL log", "interface", C[1], R[1], "accent")],
@@ -389,7 +389,7 @@ export const B300_FIELD_HEAD: ShortExplainerSpec = {
     },
     {
       label: "판정",
-      title: "link UP만으로 합격시키지 않는다",
+      title: "링크가 UP이어도 추가 검사가 필요하다",
       subtitle: "예시 출력",
       diagram: {
         nodes: [N("n0", "NCCL log", "interface", C[1], R[1]), N("n1", "합격 판정", "사슬 전체", C[0], R[0], "store")],

@@ -24,14 +24,14 @@ export default function LlmTrainingStagesArticle() {
     <article id="overview" className="space-y-16">
       <LlmTrainingLocator
         current="stages"
-        question="Pretraining·SFT·RL·harness는 각각 어떤 입력을 받고 어느 상태를 바꿀까?"
-        fixture="코딩 요청 하나가 corpus에서 학습되고, feedback으로 행동이 조정된 뒤, shell과 verifier가 있는 실행 환경에서 동작하는 과정을 따라간다."
+        question="사전 학습과 SFT, 강화 학습, 실행 환경은 각각 어떤 입력을 받아 무엇을 바꿀까?"
+        fixture="코드 작성 예시로 모델을 학습하고 피드백으로 행동을 조정한 뒤 셸과 검증기가 있는 환경에서 요청 하나를 처리해 본다."
         parentHref="/cs/ai/transformer-architecture"
-        parentLabel="다음 token 확률을 만드는 모델"
+        parentLabel="다음 토큰의 확률을 구하는 모델"
       />
       <section id="problem" className="space-y-6 scroll-mt-20">
         <h2 className="text-2xl font-bold">
-          같은 coding 능력도 corpus·feedback·실행 환경이 바꾸는 자리가 다르다
+          코드 작성 능력은 학습 자료와 피드백, 실행 환경에 따라 어떻게 달라질까?
         </h2>
         <TrainingStageFlowViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -77,7 +77,7 @@ export default function LlmTrainingStagesArticle() {
       </section>
 
       <section id="pretraining" className="space-y-6">
-        <SectionHead number="01" eyebrow="Capability substrate" title="Pretraining은 입력을 복사하는 단계가 아니라 다음 token 예측으로 reusable representation을 학습하는 단계다" figure={<ShortExplainer spec={PRETRAINING_HEAD_SHORT} />}>
+        <SectionHead number="01" eyebrow="기초 능력" title="사전 학습에서 다음 토큰을 예측하며 여러 과제에 쓸 표현을 배운다" figure={<ShortExplainer spec={PRETRAINING_HEAD_SHORT} />}>
           대규모 corpus의 실제 다음 token에 높은 probability를 주도록 model weight 전체를 반복해서 바꾼다. 이 objective 하나가 어떤 내부 algorithm을 반드시 만들도록 보장하지는 않지만, 언어·지식·code·수학 pattern을 새 문맥에서 조합할 수 있는 표현을 형성한다.
         </SectionHead>
         <ExplainedFormula
@@ -99,7 +99,7 @@ export default function LlmTrainingStagesArticle() {
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <h3 id="mid-training" className="scroll-mt-20">
-            Mid-training은 같은 objective를 좁은 분포에서 이어 간다
+            중간 학습에서는 자료의 범위를 좁혀 같은 목표로 계속 학습한다
           </h3>
           <p>
             Mid-training은 위 next-token objective를 그대로 두고 corpus만 code·수학·특정 언어·long-context처럼 좁은 분포로 바꿔 이어 학습하는 단계다. 아직 labeled instruction-response 쌍을 쓰지 않는다는 점에서 뒤에 오는 SFT와 다르다.
@@ -114,12 +114,12 @@ export default function LlmTrainingStagesArticle() {
       </section>
 
       <section id="post-training" className="space-y-6">
-        <SectionHead number="02" eyebrow="Behavior shaping" title="Post-training은 하나의 기법이 아니라 서로 다른 feedback interface의 묶음이다" figure={<ShortExplainer spec={POST_TRAINING_HEAD_SHORT} />}>
+        <SectionHead number="02" eyebrow="응답 방식" title="사후 학습 방법은 모델에 어떤 피드백을 주는지에 따라 달라진다" figure={<ShortExplainer spec={POST_TRAINING_HEAD_SHORT} />}>
           좋은 정답 문자열, 사람의 선호, verifier reward, teacher distribution은 모두 다른 정보를 준다. 따라서 SFT·RLVR·OPD를 “fine-tuning” 한 단어로 합치지 않고 어떤 state에서 얼마나 촘촘한 신호를 받는지 비교한다.
         </SectionHead>
         <div className="not-prose overflow-x-auto rounded-lg border border-border">
           <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
-            <thead className="bg-muted/20"><tr>{["방법", "관측하는 것", "학습 신호", "정본"].map((cell) => <th key={cell} className="border-b border-border px-4 py-3 font-black">{cell}</th>)}</tr></thead>
+            <thead className="bg-muted/20"><tr>{["방법", "관측하는 것", "학습 신호", "관련 글"].map((cell) => <th key={cell} className="border-b border-border px-4 py-3 font-black">{cell}</th>)}</tr></thead>
             <tbody>{postTrainingSignals.map(([method, observation, signal, href]) => <tr key={method} className="border-b border-border last:border-b-0"><td className="px-4 py-3 font-black">{method}</td><td className="px-4 py-3 text-muted-foreground">{observation}</td><td className="px-4 py-3 text-muted-foreground">{signal}</td><td className="px-4 py-3"><Link className="text-primary hover:underline" to={href}>이어 읽기</Link></td></tr>)}</tbody>
           </table>
         </div>
@@ -144,7 +144,7 @@ export default function LlmTrainingStagesArticle() {
       </section>
 
       <section id="agentic-training" className="space-y-6">
-        <SectionHead number="03" eyebrow="Trajectory learning" title="Agentic training의 sample은 prompt–answer 한 쌍이 아니라 action과 observation이 이어지는 trajectory다" figure={<AgentTrajectoryViz />}>
+        <SectionHead number="03" eyebrow="행동과 관찰" title="에이전트는 행동과 관찰이 이어지는 과정을 한 사례로 배운다" figure={<AgentTrajectoryViz />}>
           Tool call이 environment를 바꾸면 다음 state도 달라진다. Repository test, shell exit status, 생성한 document처럼 관측 가능한 결과를 verifier가 채점하고, 실패한 decision 뒤의 복구 경로까지 학습 data가 될 수 있다.
         </SectionHead>
         <AlgorithmBlock
@@ -169,7 +169,7 @@ export default function LlmTrainingStagesArticle() {
       </section>
 
       <section id="limits" className="space-y-6">
-        <SectionHead number="04" eyebrow="Soft·hard limit" title="어디가 paradigm의 hard limit인지는 성능 곡선이 아니라 개입 실험으로 판단해야 한다" figure={<LimitInterventionViz />}>
+        <SectionHead number="04" eyebrow="한계의 원인" title="학습 방식 자체의 한계인지 알아보려면 어떤 조건을 바꿔 실험해야 할까?" figure={<LimitInterventionViz />}>
           “Soft limit”과 “hard limit”은 편리한 대화 표현이지 합의된 학술 분류가 아니다. 더 좋은 data·search·RL·harness로 계속 개선되는지, architecture나 learning rule을 바꾸어야만 실패가 사라지는지는 같은 budget의 intervention을 비교해야 알 수 있다.
         </SectionHead>
         <TermLesson
@@ -197,10 +197,10 @@ export default function LlmTrainingStagesArticle() {
         </div>
       </section>
       <LlmTrainingMapReturn
-        title="학습 단계는 이름보다 누가 data·weight·runtime state를 바꾸는지로 구분한다."
-        detail="Pretraining과 post-training은 학습 데이터와 feedback으로 weight를 바꾸지만, agent harness는 이미 만든 model artifact의 실행 조건을 바꾼다. 다음 글에서는 첫 단계가 소비할 corpus가 만들어지는 과정을 추적한다."
+        title="학습 단계마다 누가 자료와 가중치, 실행 상태를 바꾸는지 살펴본다."
+        detail="사전 학습과 사후 학습에서는 자료와 피드백으로 가중치를 바꾼다. 실행 환경에 도구를 연결하면 모델이 할 수 있는 일이 달라진다. 다음 절의 주제는 지도 미세 조정(SFT)이다. 시연 응답의 어떤 토큰을 채점할지 살펴본다."
         nextHref="/cs/ai/llm-dataset-engineering-and-cleaning"
-        nextLabel="원본 문서가 학습 corpus가 되는 과정"
+        nextLabel="더 읽기 · 원본 문서를 학습 자료로 바꾸는 과정"
       />
     </article>
   );

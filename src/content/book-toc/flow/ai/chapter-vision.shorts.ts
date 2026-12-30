@@ -27,9 +27,14 @@ const ROLES = ["작은 창을 민다", "한 칸이 보는 범위", "입력을 �
 function scene(index: number, gridRole: string, activeRole?: string) {
   const nodes = SLOTS.map((slot, i): ShortNode => {
     if (i === 0) return { ...slot, role: gridRole, tone: "base" };
+    if (index === 5 && slot.id === "rf") return { ...slot, role: "14×14씩 256개", tone: "base" };
+    if (index === 5 && slot.id === "task") return { ...slot, role: "256×1024", tone: "base" };
     return { ...slot, role: i === index && activeRole ? activeRole : ROLES[i - 1], tone: i === index ? "accent" : "muted" };
   });
-  const edges = SLOTS.slice(1, index + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 픽셀을 패치로 나누고, 패치별 표현을 언어 모델의 입력으로 옮긴다.
+  const edges = index === 5
+    ? [{ from: "grid", to: "rf" }, { from: "task", to: "vlm" }]
+    : SLOTS.slice(1, index + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
   const last = edges[edges.length - 1];
   return {
     nodes,
@@ -96,7 +101,7 @@ export const VISION_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "27.5절 · 이미지 격자를 언어 모델의 입력 공간으로 옮기기",
       diagram: scene(5, "224×224×3", "256×5120"),
       takeaway: "**시각 언어** 모델은 이미지를 토큰 열로 만든다",
-      narration: "224×224 이미지를 14칸 patch로 나누면 16×16=256개이고, vision encoder가 각각을 1024차원 표현으로 바꿔 256×1024를 만든다. projector가 마지막 차원만 LLM hidden 크기 5120으로 옮겨 256×5120 visual token이 되고, 질문의 text token 앞에 이어 붙인다. 연결 부품과 삽입 위치는 모델마다 다르고, 답을 생성하는 경로는 후보를 검색하는 경로와 구분한다.",
+      narration: "224×224 이미지를 14×14 크기의 패치로 나누면 16×16=256개이고, vision encoder가 각각을 1024차원 표현으로 바꿔 256×1024를 만든다. projector가 마지막 차원만 LLM hidden 크기 5120으로 옮겨 256×5120 visual token이 되고, 질문의 text token 앞에 이어 붙인다. 연결 부품과 삽입 위치는 모델마다 다르고, 답을 생성하는 경로는 후보를 검색하는 경로와 구분한다.",
       mentions: ["시각 언어", "256×5120"],
     },
   ].map(withBranches("vision")),

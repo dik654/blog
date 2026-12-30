@@ -13,7 +13,7 @@ export default function Mechanism() {
   return (
     <>
       <section id="why-two" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. AI 앞의 주인 찾기, AI 안의 역할 나누기</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 알림을 처리할 담당자와 AI가 맡을 일을 나눈다</h2>
         <div className="mb-6">
           <ShortExplainer spec={AIOPS_SPLIT_SHORT} />
         </div>
@@ -21,7 +21,7 @@ export default function Mechanism() {
           <p className="text-lg leading-8">
             3절의 계산은 맞는 요약을 받을 사람이 정해져 있고, 신뢰도가 그럴듯함이 아니라 실제 비교에서 나온다고 전제했다. 공개 사례들은 앞의 것을 AI보다 먼저, 뒤의 것을 AI 안의 구조로 만들었다.
           </p>
-          <h3 className="mt-8 text-xl font-semibold">주인이 없는 요약은 갈 곳이 없다</h3>
+          <h3 className="mt-8 text-xl font-semibold">장애 요약을 받을 담당자가 필요하다</h3>
           <p className="leading-7">
             토스의 프런트엔드 플랫폼팀은 처음에 서버 오류 알림을 받으면 어느 서비스 것인지 직접 찾아 담당자를 불렀다. 발표자는 이 방식이 전혀 확장되지 않았다고 말했다[발표].
           </p>
@@ -40,7 +40,7 @@ export default function Mechanism() {
           <p className="leading-7">
             이 구분은 AI를 평가할 때 정답 자료가 된다. 트래픽이 줄어 조용해진 것과 실제로 고친 것을 같은 종료로 남기면, 그 기록으로 만든 평가셋은 틀린 결론에도 점수를 준다(해석).
           </p>
-          <h3 className="mt-8 text-xl font-semibold">비교하라고 적어도 한 에이전트는 비교하지 않는다</h3>
+          <h3 className="mt-8 text-xl font-semibold">한 에이전트에 비교까지 맡겼을 때 놓친 점</h3>
           <p className="leading-7">
             우아한형제들은 하루 평균 20건 오는 에러 알림을 분석하는 에이전트를 만들면서 이 문제를 숫자로 남겼다. 프롬프트에 대안 가설과 비교하라고 적고 여섯 번 돌렸는데, 실제로 비교한 것은 0번이었다.
           </p>
@@ -58,7 +58,7 @@ export default function Mechanism() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 알림 한 건의 도구 호출 상한"
+          title="알림 한 건으로 도구를 최대 몇 번 호출할까?"
           question="가설 3개짜리 알림 한 건에서 조사 구조가 쓸 수 있는 도구 호출은 최대 몇 회일까?"
           scope="한 알림의 조사 단계만 센다. 코드가 먼저 돌리는 초동 조회는 넣지 않으며, 가설 수 3은 가정이다."
           steps={[
@@ -98,7 +98,7 @@ export default function Mechanism() {
       </section>
 
       <section id="names" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 다섯 칸과 그 안의 장치를 부르는 이름</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 알림 처리 다섯 단계에서 쓰는 도구의 이름</h2>
         <div className="mb-6">
           <ShortExplainer spec={AIOPS_NAMES_SHORT} />
         </div>
@@ -178,7 +178,7 @@ export default function Mechanism() {
       </section>
 
       <section id="trace" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 새벽 알림 한 건은 누가 닫을까</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 새벽에 온 알림 한 건을 누가 처리하고 종료할까?</h2>
         <IncidentTraceViz />
         <div className={`${PROSE} mt-6`}>
           <p className="text-lg leading-8">
@@ -201,7 +201,7 @@ export default function Mechanism() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 무엇이 빨라졌나"
+          title="처리 시간은 어느 단계에서 줄었을까?"
           question="분석 에이전트 도입 전후로 첫 정보, 결론까지의 평균·중앙값, 최장 시간은 얼마나 달라졌을까?"
           scope="우아한형제들이 공개한 도입 전 26건과 도입 뒤 20건의 시간 지표만 쓴다. 두 묶음은 서로 다른 사건이다."
           steps={[

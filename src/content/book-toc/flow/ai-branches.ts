@@ -39,7 +39,7 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
   },
   "ai/text-unicode-encoding": {
     parent: "ai/tokenizer",
-    position: { input: "문장 Aé가😀", label: "글자 세는 단위", output: "세 길이와 묶음 4개" },
+    position: { input: "문장 Ae\u0301가😀", label: "글자 세는 단위", output: "세 길이와 묶음 4개" },
   },
   "ai/word2vec-negative-sampling": {
     parent: "ai/word2vec",
@@ -63,7 +63,7 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
   },
   "ai/rectifier-activations": {
     parent: "ai/activation-functions",
-    position: { input: "묶음 (−2,3)", label: "음수의 길", output: "음수 처리별 차이" },
+    position: { input: "층 사이 점수 (−2,3)", label: "음수의 길", output: "음수 처리별 차이" },
   },
   "ai/spiking-neural-networks": {
     parent: "ai/activation-functions",
@@ -319,7 +319,7 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
   },
   "ai/cuda-graph-capture": {
     parent: "ai/launch-overhead-and-cpu-gpu-synchronization",
-    position: { input: "반복되는 제출", label: "CUDA Graph", output: "줄인 제출 준비" },
+    position: { input: "반복해서 제출할 연산 순서", label: "CUDA Graph", output: "줄인 제출 준비" },
   },
   "ai/attention-kernel-anatomy-and-backends": {
     parent: "ai/flash-attention-io-aware-kernel",
@@ -491,7 +491,7 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
   },
   "ai/context-window-optimization": {
     parent: "ai/agent-prompt-cache-and-cost",
-    position: { input: "창에 든 내용", label: "창 배치 점검", output: "활용·재사용 판정" },
+    position: { input: "문맥 창에 담은 내용", label: "창 배치 점검", output: "활용·재사용 판정" },
   },
   "ai/claw-api-client": {
     parent: "ai/agent-prompt-cache-and-cost",
@@ -511,7 +511,7 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
   },
   "ai/engineering-lessons-ledger": {
     parent: "ai/agent-memory-lifecycle",
-    position: { input: "잃은 기록 12개", label: "교훈으로 바꾸기", output: "범위 있는 규칙" },
+    position: { input: "잃어버린 작업 기록 12개", label: "교훈으로 바꾸기", output: "범위 있는 규칙" },
   },
   "ai/architecture-decision-records": {
     parent: "ai/agent-memory-lifecycle",

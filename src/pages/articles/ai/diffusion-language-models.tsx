@@ -21,7 +21,7 @@ export default function DiffusionLanguageModelsArticle() {
       <DiffusionLearningLocator current="language" />
       <section id="ar-vs-diffusion" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Diffusion LLM: 다음 token 대신 문장 전체의 빈칸을 되풀이해 채우는 방식
+          확산 언어 모델은 문장 전체의 빈칸을 여러 번에 걸쳐 채운다
         </h2>
         <DiffusionLanguageRefinementViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -40,7 +40,7 @@ export default function DiffusionLanguageModelsArticle() {
 
       <section id="forward-objective" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Forward process: token마다 남길지 MASK로 보낼지 따로 정한다
+          정방향 과정에서 토큰마다 원래 값을 남길지 MASK로 바꿀지 정한다
         </h2>
         <ForwardMaskingViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -103,7 +103,7 @@ export default function DiffusionLanguageModelsArticle() {
 
       <section id="reverse-sampling" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Reverse sampler: 한꺼번에 채우고, 일부는 다시 지우며, 확정을 늘려 간다
+          역방향 과정에서 여러 칸을 함께 채우고 일부는 다시 지우며 확정한 칸을 늘린다
         </h2>
         <ShortExplainer spec={DLM_REVERSE} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -142,7 +142,7 @@ export default function DiffusionLanguageModelsArticle() {
 
       <section id="runtime-blocks" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          token을 병렬로 뽑는 대신 step마다 문맥 전체를 다시 읽는 비용
+          토큰을 병렬로 뽑으려면 단계마다 전체 문맥을 다시 읽는 비용이 든다
         </h2>
         <RuntimeCacheViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -188,7 +188,7 @@ export default function DiffusionLanguageModelsArticle() {
 
       <section id="world-model-boundary" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Diffusion LLM이 곧 물리 세계의 transition model은 아니다
+          확산 언어 모델과 물리 세계의 변화를 예측하는 모델은 어떻게 다를까?
         </h2>
         <ShortExplainer spec={DLM_BOUNDARY} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

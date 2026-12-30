@@ -219777,9 +219777,9 @@ export const ARTICLE_LEARNING: Readonly<
         id: "negative-feedback-algebra",
         sectionId: "loop",
         intuition:
-          "1 V에서 출력 9.09 V의 10%를 빼면 오차 약 0.091 V만 남는다.",
+          "출력이 100/11 V(약 9.09 V)라면 입력 1 V에서 출력의 10%를 뺀 오차는 1/11 V(약 0.091 V)다.",
         workedExample:
-          "입력 1 V와 되돌림 약 0.909 V의 차이 약 0.091 V가 100배 되어 출력 9.09 V이다.",
+          "입력 1 V에서 되돌아온 10/11 V(약 0.909 V)를 빼면 1/11 V(약 0.091 V)가 남는다. 이 값을 100배 하면 출력은 100/11 V(약 9.09 V)다.",
         boundary: "1 V×100을 바로 출력이라고 쓰면 되돌아온 전압을 빠뜨린다.",
         scientificGrounding: {
           observable: "입력·되돌림·오차·출력 전압의 동시 측정",
@@ -221830,7 +221830,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "출력 래치가 1이어도 LED가 켜졌다고 단정하지 못하는 이유는 무엇일까?",
+        question: "출력 래치의 5번 비트가 1이어도 LED가 켜졌다고 단정하지 못하는 이유는 무엇일까?",
         answerChecklist: [
           "물리 핀 전압 별도",
           "LED 연결·극성·전류 제한 다름",
@@ -221851,7 +221851,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "라즈베리 파이 공식 데이터시트의 해당 표를 확인했다. 외부 LED 연결은 가정이다.",
         notClaim:
-          "다른 MCU에서 같은 주소를 쓰거나 래치 1이 LED 점등을 보장한다는 뜻은 아니다.",
+          "다른 MCU에서도 주소가 같다고 가정할 수 없다. 출력 래치의 5번 비트가 1이어도 LED 점등을 보장하지 않는다.",
         sectionId: "map",
       },
       {

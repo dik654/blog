@@ -33,7 +33,7 @@ export const COLL_IB_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "구성",
-      title: "HCA가 옮기고 switch가 길을 잇는다",
+      title: "HCA가 데이터를 옮기고 스위치가 경로를 잇는다",
       subtitle: "InfiniBand의 요소",
       diagram: d([HCA, SWT, MGMT], [{ from: "hca", to: "swt" }, { from: "mgmt", to: "swt" }], "hca", "swt", ["hca", "swt"]),
       takeaway: "**HCA**와 **switch**를 따로 검증한다",
@@ -42,7 +42,7 @@ export const COLL_IB_SHORT: ShortExplainerSpec = {
     },
     {
       label: "폭",
-      title: "세대 이름만으로는 port 속도를 모른다",
+      title: "세대 이름만으로는 포트 속도를 알 수 없다",
       subtitle: "NDR · XDR · width",
       diagram: d([HCA, SWT, GEN, WIDTH], [{ from: "hca", to: "swt" }, { from: "gen", to: "width" }], "gen", "width", ["gen", "width"]),
       takeaway: "**port 폭**을 따로 적는다",
@@ -51,7 +51,7 @@ export const COLL_IB_SHORT: ShortExplainerSpec = {
     },
     {
       label: "배치",
-      title: "rank가 어디 놓였는지가 첫 조건이다",
+      title: "랭크를 어디에 배치했는지부터 확인한다",
       subtitle: "rank · HCA · algorithm",
       diagram: d([HCA, SWT, RANK, PATH], [{ from: "hca", to: "swt" }, { from: "rank", to: "path" }], "rank", "path", ["rank", "path"]),
       takeaway: "**rank 배치** 위에서 경로가 정해진다",
@@ -72,7 +72,7 @@ export const COLL_IB_SHORT: ShortExplainerSpec = {
     },
     {
       label: "NVLS",
-      title: "switch가 더하면 GPU가 보내는 byte가 준다",
+      title: "스위치가 더하면 GPU가 보내는 바이트가 줄어든다",
       subtitle: "(가정) GPU 8개, 각 1GB",
       diagram: d([RANK, PATH, RING, NVLS], [{ from: "rank", to: "path" }, { from: "rank", to: "ring" }, { from: "path", to: "nvls" }], "path", "nvls", ["ring", "nvls"]),
       takeaway: "**NVLS**는 송신을 1.125GB로 줄인다",
@@ -81,7 +81,7 @@ export const COLL_IB_SHORT: ShortExplainerSpec = {
     },
     {
       label: "선택",
-      title: "완료 시간이 짧은 쪽을 고르고 부하는 counter로 본다",
+      title: "완료 시간을 비교하고 부하는 카운터로 확인한다",
       subtitle: "선택 기준",
       diagram: d([RANK, PATH, RING, NVLS, TIME, COUNT], [{ from: "rank", to: "path" }, { from: "rank", to: "ring" }, { from: "path", to: "nvls" }, { from: "ring", to: "time" }, { from: "nvls", to: "count" }], "nvls", "count", ["time", "count"]),
       takeaway: "**완료 시간**으로 고른다",

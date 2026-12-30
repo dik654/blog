@@ -60,7 +60,7 @@ export default function ModernArticle() {
 
       <section id="weight-residency" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>1단계 · parameter 수에 dtype의 byte 폭 곱하기</h2>
+          <h2>1단계 · 매개변수 수에 자료형별 바이트 수 곱하기</h2>
         </div>
         <MixedDtypeTensorViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -117,7 +117,7 @@ M_W
 
       <section id="runtime-state" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>2단계 · 요청이 만드는 state 더하기</h2>
+          <h2>2단계 · 요청마다 늘어나는 상태의 크기 더하기</h2>
         </div>
         <HybridStateGrowthViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -192,7 +192,7 @@ C_{use}
 
       <section id="moe-serving-boundary" className="scroll-mt-20 space-y-7">
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h2>3단계 · MoE는 전체 weight와 켜진 경로가 다르다</h2>
+          <h2>3단계 · MoE에서 전체 가중치와 실제로 쓰는 가중치 구분하기</h2>
         </div>
         <ShortExplainer spec={MOE_SPLIT_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -225,7 +225,7 @@ C_{use}
           </p>
           <p className="leading-8">
             다만 정확한 model·runtime·hardware·quantization, input/output 길이, batch와 concurrency, KV dtype, 반복 측정이 모두 채워지기 전에는 임계점이라 부를 수 없다. MTP break-even 계산은{" "}
-            <Link to="/cs/ai/vllm-spec-decode">speculative decoding 정본 글</Link>에서 다룬다.
+            <Link to="/cs/ai/vllm-spec-decode">추측 디코딩을 설명한 글</Link>에서 다룬다.
           </p>
         </div>
 

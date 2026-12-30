@@ -10,7 +10,7 @@ export const STORAGE_OVERVIEW_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "학습",
-      title: "학습 작업은 dataset을 읽으며 돈다",
+      title: "학습 작업이 데이터셋을 읽는다",
       subtitle: "16-node 학습 작업(가정)",
       diagram: {
         nodes: [
@@ -46,7 +46,7 @@ export const STORAGE_OVERVIEW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "상실",
-      title: "저장 중에 node 하나가 사라진다",
+      title: "저장 중에 노드 하나가 사라진다",
       subtitle: "보이던 세대로 재시작하지 못한다",
       diagram: {
         nodes: [
@@ -147,7 +147,7 @@ export const STORAGE_PATH_SHORT: ShortExplainerSpec = {
     },
     {
       label: "write",
-      title: "쓰기는 byte를 넘긴 뒤가 더 남는다",
+      title: "바이트를 넘겨도 쓰기가 끝난 것은 아니다",
       subtitle: "조각·목록·다시 읽기",
       diagram: {
         nodes: [
@@ -174,7 +174,7 @@ export const STORAGE_PLACE_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "복사",
-      title: "node 안에 복사하면 반복 read가 짧다",
+      title: "노드 안에 복사하면 반복 읽기가 빨라진다",
       subtitle: "가까울수록 빠르다",
       diagram: {
         nodes: [
@@ -191,7 +191,7 @@ export const STORAGE_PLACE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "상실",
-      title: "node가 사라지면 복사본도 사라진다",
+      title: "노드가 사라지면 복사본도 사라진다",
       subtitle: "원본에서 다시 만들 수 있어야 한다",
       diagram: {
         nodes: [
@@ -272,7 +272,7 @@ export const STORAGE_LIVE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "shard",
-      title: "checkpoint는 한 process로 안 끝난다",
+      title: "여러 프로세스가 체크포인트를 나눠 저장한다",
       subtitle: "모든 rank와 목록",
       diagram: {
         nodes: [
@@ -291,7 +291,7 @@ export const STORAGE_LIVE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "restart",
-      title: "restart가 읽어야 완료다",
+      title: "재시작할 때 읽을 수 있어야 저장이 끝난다",
       subtitle: "공개만으로는 부족하다",
       diagram: {
         nodes: [
@@ -335,7 +335,7 @@ export const STORAGE_NAME_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "cache",
-      title: "node 안의 복사본",
+      title: "노드 안의 복사본",
       subtitle: "다시 만들 수 있다",
       diagram: {
         nodes: [
@@ -352,7 +352,7 @@ export const STORAGE_NAME_SHORT: ShortExplainerSpec = {
     },
     {
       label: "공유",
-      title: "여럿이 보는 file tree",
+      title: "여러 작업이 공유하는 파일 트리",
       subtitle: "shared 또는 parallel",
       diagram: {
         nodes: [
@@ -371,7 +371,7 @@ export const STORAGE_NAME_SHORT: ShortExplainerSpec = {
     },
     {
       label: "object",
-      title: "장기 원본은 key로 둔다",
+      title: "장기 보관할 원본은 키로 찾는다",
       subtitle: "key와 version",
       diagram: {
         nodes: [
@@ -421,7 +421,7 @@ export const STORAGE_TRACE_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "read",
-      title: "read는 GPU가 받을 때까지 간다",
+      title: "읽은 데이터를 GPU에 전달한다",
       subtitle: "4MiB가 buffer를 거친다",
       diagram: {
         nodes: [
@@ -440,7 +440,7 @@ export const STORAGE_TRACE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "shard",
-      title: "write는 임시 이름에서 시작한다",
+      title: "임시 이름으로 쓰기 시작한다",
       subtitle: "rank마다 한 shard",
       diagram: {
         nodes: [
@@ -459,7 +459,7 @@ export const STORAGE_TRACE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "공개",
-      title: "목록을 공개하고 restore한다",
+      title: "목록을 공개한 뒤 복원을 시험한다",
       subtitle: "checksum을 통과한 세대만",
       diagram: {
         nodes: [
@@ -603,7 +603,7 @@ export const STORAGE_PASS_SHORT: ShortExplainerSpec = {
     },
     {
       label: "restore",
-      title: "rebuild 중에도 p99를 지킨다",
+      title: "재구축 중에도 p99를 지킨다",
       subtitle: "마지막 세대를 실제로 읽는다",
       diagram: {
         nodes: [
@@ -622,7 +622,7 @@ export const STORAGE_PASS_SHORT: ShortExplainerSpec = {
     },
     {
       label: "용량",
-      title: "raw 2PB는 다 쓸 수 없다",
+      title: "물리 용량 2PB를 다 쓸 수는 없다",
       subtitle: "EC와 여유를 뺀 값",
       diagram: {
         nodes: [

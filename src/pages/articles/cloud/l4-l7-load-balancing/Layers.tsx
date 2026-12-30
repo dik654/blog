@@ -108,7 +108,7 @@ export default function Layers() {
       </section>
 
       <section id="algorithms" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 서버를 고르는 규칙과 서버 수가 바뀔 때</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 서버 선택 규칙에 따라 서버 수가 바뀔 때의 영향도 달라진다</h2>
         <ShortExplainer spec={LB_ALGO_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -122,7 +122,7 @@ export default function Layers() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 서버 C를 뺐을 때 옮겨 가는 요청"
+          title="서버 C를 뺄 때 요청이 어디로 옮겨 갈까?"
           question="해시 0~5인 요청 여섯 개 가운데 몇 개가 다른 서버로 옮겨 갈까?"
           scope="서버 세 대(A·B·C)에서 C를 뺀다. 나머지 0은 A, 1은 B, 2는 C로 보낸다."
           steps={[

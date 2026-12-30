@@ -22,7 +22,8 @@ function focus(active: number, roles: Partial<Record<number, string>> = {}) {
     role: roles[i] ?? slot.role,
     tone: i === active ? "accent" : i < active ? "base" : "muted",
   }));
-  const edges = SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
+  // 이미 고른 B로 탐색 범위를 만들지 않는다. 마지막은 두 모델이 같은 행에 낸 예측을 비교하는 별도 예다.
+  const edges = active === 1 || active === 2 ? [{ from: "row", to: SLOTS[active].id }] : [];
   const last = edges[edges.length - 1];
   return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[active].id] };
 }
@@ -54,7 +55,7 @@ export const SEARCH_ENSEMBLE_FLOW_SHORT: ShortExplainerSpec = {
       label: "6.2",
       title: "같은 범위라도 어디를 자주 뽑을지 정한다",
       subtitle: "6.2 · 학습률 범위 예시",
-      diagram: focus(2, { 0: "후보가 만들어짐", 2: "로그 중간 0.001" }),
+      diagram: focus(2, { 0: "후보마다 채점", 2: "로그 중간 0.001" }),
       takeaway: "**탐색 공간**은 형태, 비중, 조건을 함께 적는다",
       narration: "0.00001부터 0.1까지의 보통 평균은 0.050005다. 탐색 공간을 로그 좌표로 잡으면 중간 위치가 0.001이 된다.",
       mentions: ["탐색 공간"],
@@ -63,9 +64,9 @@ export const SEARCH_ENSEMBLE_FLOW_SHORT: ShortExplainerSpec = {
       label: "6.3",
       title: "반대로 틀리는 모델은 서로를 메운다",
       subtitle: "6.3 · OOF 두 행 예시",
-      diagram: focus(3, { 0: "두 답을 평균", 3: "+0.05 대 +0.75" }),
+      diagram: focus(3, { 0: "두 모델의 예측", 3: "+0.05 대 +0.75" }),
       takeaway: "**모델 합치기**는 같은 방향의 오류는 못 지운다",
-      narration: "한 행의 오차 +0.6과 −0.5를 평균하면 +0.05가 된다. 모델 합치기를 해도 +0.8과 +0.7인 행은 +0.75가 남는다.",
+      narration: "두 모델의 예측을 같은 비중으로 평균한다. 42번 행은 오차가 +0.6과 −0.5라서 모델 합치기 뒤에 +0.05가 된다. 17번 행은 두 오차가 +0.8과 +0.7이라서 +0.75가 남는다.",
       mentions: ["모델 합치기"],
     },
   ] satisfies ShortScene[]).map(withBranches("search-ensemble")),

@@ -6,7 +6,7 @@ export default function Components() {
   return (
     <section id="components" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        p, d, q는 관측값과 innovation이 담당할 기억 범위를 정한다
+        p, d, q는 관측값과 새로운 충격을 어디까지 반영할지 정한다
       </h2>
 
       <ArmaMemoryViz />
@@ -43,7 +43,7 @@ export default function Components() {
       <ImpulseResponseViz />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>Stationarity와 invertibility는 coefficient 크기만 보는 규칙이 아니다</h3>
+        <h3>정상성과 가역성은 계수의 크기만으로 판단할 수 있을까?</h3>
         <p>
           AR(1)에서는 |φ₁|&lt;1이라는 단순 조건이 나오지만, 고차 ARMA에서는
           characteristic polynomial의 모든 root를 봐야 한다. </p>

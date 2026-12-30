@@ -8,7 +8,7 @@ export default function DataPrep() {
   return (
     <section id="input-contract" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        입력 계약: token ID·position·padding mask를 서로 다른 tensor로 보존한다
+        토큰 번호와 위치, 패딩 마스크를 서로 다른 텐서에 담는다
       </h2>
 
       <ShortExplainer spec={INPUT_HEAD_SHORT} />
@@ -19,10 +19,10 @@ export default function DataPrep() {
         <p className="leading-8">
           Transformer가 직접 받는 것은 문자열이나 one-hot vector가 아니라
           tokenizer가 만든 정수 ID이다. Embedding layer는 각 ID에 대응하는
-          row를 조회해 dense vector로 바꾼다. 문자열 normalization·subword
-          분할·special token ID는
-          <Link to="/cs/ai/tokenizer"> Tokenizer 정본 글</Link>이 맡고, 이 글은
-          그 결과가 model tensor가 되는 경계부터 다룬다.
+          row를 조회해 dense vector로 바꾼다. 문자열 정규화와 하위 단어
+          분할, 특수 토큰 번호는
+          <Link to="/cs/ai/tokenizer"> 토크나이저를 설명한 글</Link>에서 다룬다. 여기서는
+          그 결과가 모델에 넣을 텐서로 바뀌는 과정부터 살핀다.
         </p>
       </div>
 
@@ -37,6 +37,10 @@ export default function DataPrep() {
         }
         formula={String.raw`X^{(0)}_{b,t,:}=E_{\mathrm{tok}[b,t],:}+P_{t,:}`}
         annotatedFormula={String.raw`\underbrace{X^{(0)}_{b,t,:}}_{\text{첫 block 입력}}=\underbrace{E_{\mathrm{tok}[b,t],:}}_{\text{token ID의 row}}+\underbrace{P_{t,:}}_{\text{위치 t의 signal}}`}
+        mobileFormula={String.raw`\begin{gathered}
+          \underbrace{X^{(0)}_{b,t,:}}_{\text{첫 block 입력}}\\[9pt]
+          =\underbrace{E_{\mathrm{tok}[b,t],:}}_{\text{token ID의 row}}+\underbrace{P_{t,:}}_{\text{위치 t의 signal}}
+        \end{gathered}`}
         operations={[
           { expression: String.raw`E_{\mathrm{tok}[b,t],:}`, annotation: ["sample b, 위치 t의 token ID로", "embedding table의 row 하나를 고름", "one-hot×E와 같지만 materialize 안 함"] },
           { expression: String.raw`P_{t,:}`, annotation: ["같은 d_model 차원의 absolute position", "signal을 더한다", "RoPE·ALiBi라면 이 합은 생략"] },
@@ -74,7 +78,7 @@ export default function DataPrep() {
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Padding mask와 loss mask는 같은 질문에 답하지 않는다</h3>
+        <h3>패딩 마스크와 손실 마스크는 각각 무엇을 가릴까?</h3>
         <p className="leading-8">
           Attention mask는 어떤 key position을 읽을 수 있는지 정하고 loss mask는 어떤 target token을 objective에 포함할지 정한다.
           Padding을 attention에서 가렸다고 loss에서도 자동으로 빠지는 것은 아니다. Batch padding side와 position ID, causal mask와

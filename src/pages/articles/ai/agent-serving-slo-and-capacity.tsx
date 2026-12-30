@@ -264,7 +264,7 @@ export default function AgentServingSloAndCapacityArticle() {
           </p>
         </div>
         <ProgressiveDetail
-          title="vLLM의 AgentX 결과는 왜 이 등급과 바로 견줄 수 없나요?"
+          title="vLLM의 AgentX 결과는 왜 이 등급과 바로 견줄 수 없을까?"
           preview="AgentX의 P90 50 tok/s 기준은 백분위의 방향이 공개되지 않아 P25와 같은 자에 올릴 수 없다."
         >
           <div className="prose prose-neutral max-w-none dark:prose-invert">

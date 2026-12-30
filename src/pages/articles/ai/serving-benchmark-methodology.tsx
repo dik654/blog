@@ -257,7 +257,8 @@ export default function ServingBenchmarkMethodologyArticle() {
           question="Offered load λ가 처리율 μ에 가까워지면 평균 latency는 얼마나 커질까?"
           idea="서버 1개가 평균 1/μ에 하나를 처리하고 요청이 평균 λ로 무작위 도착하면, 도착했을 때 서버가 바쁠 확률이 ρ = λ/μ다. 그만큼 기다림이 쌓여 체류 시간은 1/(μ − λ)로 자란다."
           formula={String.raw`\rho=\frac{\lambda}{\mu},\qquad W=\frac{1}{\mu-\lambda}=\underbrace{\frac{1}{\mu}}_{\text{service}}+\underbrace{\frac{\rho}{\mu-\lambda}}_{\text{queueing}},\qquad L=\lambda W`}
-          annotatedFormula={String.raw`\underbrace{\rho=\frac{\lambda}{\mu}}_{\text{utilization: 서버가 바쁜 시간 비율}},\qquad W=\underbrace{\frac{1}{\mu}}_{\text{service time 평균}}+\underbrace{\frac{\rho}{\mu-\lambda}}_{\text{queueing delay 평균}}=\underbrace{\frac{1}{\mu-\lambda}}_{\text{평균 체류 시간}},\qquad \underbrace{L=\lambda W}_{\text{Little's law: 평균 재실 요청 수}}`}
+          annotatedFormula={String.raw`\begin{gathered}\underbrace{\rho=\frac{\lambda}{\mu}}_{\text{utilization: 서버가 바쁜 시간 비율}}\\[13pt]W=\underbrace{\frac{1}{\mu}}_{\text{service time 평균}}+\underbrace{\frac{\rho}{\mu-\lambda}}_{\text{queueing delay 평균}}=\underbrace{\frac{1}{\mu-\lambda}}_{\text{평균 체류 시간}}\\[13pt]\underbrace{L=\lambda W}_{\text{Little's law: 평균 재실 요청 수}}\end{gathered}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{\rho=\frac{\lambda}{\mu}}_{\text{서버가 바쁜 시간 비율}}\\[12pt]W=\underbrace{\frac{1}{\mu}}_{\text{평균 처리 시간}}\\[7pt]{}+\underbrace{\frac{\rho}{\mu-\lambda}}_{\text{평균 대기 시간}}\\[12pt]=\underbrace{\frac{1}{\mu-\lambda}}_{\text{평균 체류 시간}}\\[12pt]\underbrace{L=\lambda W}_{\substack{\text{평균 요청 수}\\\text{(리틀의 법칙)}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\rho=\frac{\lambda}{\mu}`, annotation: ["도착률을 처리율로 나눠", "서버가 바쁜 시간 비율 산출"] },
             { expression: String.raw`\frac{\rho}{\mu-\lambda}`, annotation: ["바쁠 확률 ρ 를 남은 여유 μ−λ 로 나눠", "평균 queueing delay 산출"] },

@@ -6,11 +6,11 @@ import { RnnTrackLocator } from "./rnn/shared/RnnSeriesLocator";
 export default function RNNLanguageModelArticle() {
   return (
     <article className="space-y-14">
-      <RnnTrackLocator current="language-model" question="현재까지의 state를 다음 token 전체의 확률로 어떻게 바꿀까?" fixture="[BOS, 나, 간다, EOS] 한 문장을 shifted pair 세 개로 만든 뒤 hidden state→logit→probability→NLL→perplexity를 한 경로로 따라간다." parentHref="/cs/ai/rnn#overview" parentLabel="직전 입력까지를 hidden state로 압축하는 RNN" secondaryHref="/cs/ai/cross-entropy#cross-entropy" secondaryLabel="정답 probability를 NLL로 바꾸는 과정" />
+      <RnnTrackLocator current="language-model" question="지금까지의 상태로 다음 토큰 후보마다 확률을 어떻게 구할까?" fixture="[BOS, 나, 간다, EOS]에서 한 칸씩 어긋난 입력과 정답 세 쌍을 만든다. 은닉 상태에서 로짓과 확률을 구한 뒤 음의 로그 우도(NLL)와 퍼플렉시티를 계산한다." parentHref="/cs/ai/rnn#overview" parentLabel="직전 입력까지의 문맥을 은닉 상태로 압축하는 RNN" secondaryHref="/cs/ai/cross-entropy#cross-entropy" secondaryLabel="정답 확률을 음의 로그 우도(NLL)로 바꾸는 과정" />
       <section id="overview" className="scroll-mt-20 space-y-4">
         <p className="text-sm font-semibold text-primary">Prediction contract first</p>
         <h2 className="text-3xl font-bold tracking-tight">
-          Token 한 칸 이동에서 다음-token 확률까지 쌓는다
+          정답을 한 칸씩 옮겨 다음 토큰을 예측하는 문제를 만든다
         </h2>
         <ShortExplainer spec={RLM_SHIFT} />
         <p className="text-lg leading-8 text-foreground/90">

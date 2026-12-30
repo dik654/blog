@@ -80,7 +80,7 @@ export default function Mechanisms() {
       </section>
 
       <section id="pfc-incidents" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 멈춤이 번지고 얽힐 때: PFC 사고와 watchdog</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. PFC로 인한 정지가 번질 때 워치독은 어떤 일을 할까?</h2>
         <ShortExplainer spec={ROCE_PAUSE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

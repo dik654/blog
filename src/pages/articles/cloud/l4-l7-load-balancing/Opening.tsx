@@ -20,7 +20,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 서버 한 대를 빼되 사용자는 끊기지 않게</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 서버 한 대를 점검할 때 기존 연결은 어떻게 유지할까?</h2>
         <ShortExplainer spec={LB_PATH_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -68,7 +68,7 @@ export default function Opening() {
       </section>
 
       <section id="health-drain" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 고장은 15초 뒤에 빠지고, 점검은 비우고 뺀다</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 고장 뒤 15초가 걸리는 예와 점검 전에 연결을 비우는 이유</h2>
         <ShortExplainer spec={LB_HEALTH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -82,7 +82,7 @@ export default function Opening() {
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 죽은 서버가 빠지기까지"
+          title="고장 난 서버가 목록에서 빠지기까지 걸리는 시간"
           question="검사 5초 간격, 연속 3회 실패로 판정하면 그동안 몇 건이 실패할까?"
           scope="서버 세 대에 초당 300건이 고르게 간다고 둔다(가정). 재시도와 응답 제한 시간은 빼고 센다."
           steps={[

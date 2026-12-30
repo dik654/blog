@@ -35,7 +35,7 @@ export default function TableOfContents({ sections }: Props) {
   }, [sections]);
 
   const scrollTo = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({ block: "start" });
 
   return (
     <ScrollArea className="h-[calc(100svh-8rem)]">

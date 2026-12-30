@@ -18,7 +18,7 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "값만 1", summary: "래치 1 · 핀은 그대로", latch: true, sio: false, enabled: false, pin: "none", pinText: "SIO 래치가 핀에 영향을 주지 못함", note: "출력 래치에 1을 저장해도 다른 두 칸이 맞지 않으면 저장에서 끝난다. 같은 연결점을 입력으로 쓰거나 칩 내부의 다른 기능에 맡길 수 있어서다." },
+  { label: "값만 1", summary: "5번 비트 1 · 핀은 그대로", latch: true, sio: false, enabled: false, pin: "none", pinText: "SIO 래치가 핀에 영향을 주지 못함", note: "출력 래치의 5번 비트에 1을 저장해도 다른 두 칸이 맞지 않으면 저장에서 끝난다. 같은 연결점을 입력으로 쓰거나 칩 내부의 다른 기능에 맡길 수 있어서다." },
   { label: "기능까지 선택", summary: "허용이 꺼져 있음", latch: true, sio: true, enabled: false, pin: "none", pinText: "칩이 직접 구동하지 않음", note: "출력이 꺼졌다고 반드시 0 V인 것은 아니다. 칩이 구동을 멈춘 상태라 바깥 회로나 약한 당김 설정이 전압을 정할 수 있다." },
   { label: "허용만 켜짐", summary: "기능이 SIO가 아님", latch: true, sio: false, enabled: true, pin: "none", pinText: "SIO 래치가 핀에 영향을 주지 못함", note: "SIO 기능을 선택하고 출력 허용까지 켜야 이 래치가 핀에 영향을 준다. 허용만 켜서는 값이 핀으로 이어지지 않는다." },
   { label: "셋 다 맞음", summary: "1 · SIO · 허용", latch: true, sio: true, enabled: true, pin: "high", pinText: "칩이 높게 구동", note: "패드 전기 설정이 올바르다고 둔 결과다(가정). 표시등이 켜지는지는 배선과 극성, 전류 제한까지 알아야 판단할 수 있다." },
@@ -51,7 +51,7 @@ export default function PinConditionsViz() {
         return (
           <div className="min-w-0">
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <Condition name="출력 래치" register={scene.latch ? "GPIO_OUT_SET" : "GPIO_OUT_CLR"} address={scene.latch ? "0xD0000014" : "0xD0000018"} state={scene.latch ? "값 1" : "값 0"} ok={scene.latch} />
+              <Condition name="출력 래치 5번" register={scene.latch ? "GPIO_OUT_SET" : "GPIO_OUT_CLR"} address={scene.latch ? "0xD0000014" : "0xD0000018"} state={scene.latch ? "값 1" : "값 0"} ok={scene.latch} />
               <Condition name="기능 선택" register="GPIO5_CTRL" address="0x4001402C" state={scene.sio ? "SIO" : "SIO 아님"} ok={scene.sio} />
               <Condition name="출력 허용" register="GPIO_OE_SET" address="0xD0000024" state={scene.enabled ? "켜짐" : "꺼짐"} ok={scene.enabled} />
             </div>

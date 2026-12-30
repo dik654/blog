@@ -9,7 +9,7 @@ export default function Intro() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 랙에서 랙으로 선 한 줄을 주문해야 한다면</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 랙과 랙을 잇는 케이블 한 가닥을 주문하려면?</h2>
         <ShortExplainer spec={ORDER_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -28,7 +28,7 @@ export default function Intro() {
       </section>
 
       <section id="reach-code" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 모듈 이름의 거리 글자와 커넥터</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 모듈 이름에서 전송 거리와 커넥터를 확인한다</h2>
         <ShortExplainer spec={REACH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

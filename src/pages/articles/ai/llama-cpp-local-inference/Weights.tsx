@@ -17,7 +17,7 @@ export default function Weights({ code }: Props) {
   return (
     <>
       <section id="k-quant-block" data-teach-level="6" data-calculation-explained className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. Q4_K는 가중치 256개를 배율 16 byte와 4비트 값 128 byte에 담는다</h2>
+        <h2 className="mb-6 text-2xl font-bold">11. Q4_K는 가중치 256개를 배율 16바이트와 4비트 값 128바이트에 담는다</h2>
         <Q4KBlockViz />
         <div className={prose}>
           <p>
@@ -56,7 +56,7 @@ export default function Weights({ code }: Props) {
       </section>
 
       <section id="integer-dot" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">12. 곱셈은 int8 정수로 끝내고 배율은 마지막에 한 번</h2>
+        <h2 className="mb-6 text-2xl font-bold">12. 곱셈은 int8 정수로 끝내고 배율은 마지막에 한 번 적용한다</h2>
         <Q4KIntegerDotViz />
         <div className={prose}>
           <p>

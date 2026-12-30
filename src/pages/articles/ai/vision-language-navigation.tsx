@@ -24,7 +24,7 @@ export default function VisionLanguageNavigationArticle() {
       <EmbodiedVisionLocator
         current="navigation"
         question="‘복도 끝에서 왼쪽 방’이라는 지시를 실제 이동으로 바꾸려면 언제 추론하고 무엇을 기억해야 할까?"
-        fixture="한 지시를 landmark grounding·3D waypoint·SLAM 제어·분기점 재판단으로 실행한다."
+        fixture="한 지시를 따라 표지물을 찾고 3D 경유점을 정한다. SLAM으로 이동을 제어하고 갈림길에서 다시 판단한다."
         parentHref="/cs/ai/imitation-learning-and-policy-generalization"
         parentLabel="정책 학습과 일반화"
       />
@@ -45,7 +45,7 @@ export default function VisionLanguageNavigationArticle() {
 
       <section id="vln-taxonomy" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Discrete graph 대신 continuous waypoint로 행동하는 VLN-CE
+          VLN-CE는 연속 공간에서 다음 경유점을 예측한다
         </h2>
         <ActionSpaceMapViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -115,7 +115,7 @@ export default function VisionLanguageNavigationArticle() {
 
       <section id="slam-controller-and-selective-reasoning" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          이동은 SLAM controller가, 추론은 VLM이 필요할 때만
+          이동은 SLAM 제어기가 맡고 추론이 필요할 때만 VLM을 부른다
         </h2>
         <ShortExplainer spec={VLN_SLAM_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -160,7 +160,7 @@ export default function VisionLanguageNavigationArticle() {
 
       <section id="trajectory-and-spatial-temporal-memory" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          같은 곳을 다른 시간에 알아보는 anchor 압축 memory
+          기준점으로 기억을 압축해 다른 시간에도 같은 장소를 알아본다
         </h2>
         <VisionLanguageNavigationViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -193,7 +193,7 @@ export default function VisionLanguageNavigationArticle() {
 
       <section id="two-level-alignment" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          계획과 제어를 서로 다른 reward로 정렬하는 two-level alignment
+          계획과 제어에 서로 다른 보상을 줘 두 단계로 행동을 조정한다
         </h2>
         <TwoLevelRewardViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -226,6 +226,7 @@ R_{\text{outcome}}(\tau)&=\underbrace{\mathbb{1}[\text{episode 목적지 도달}
 \sum_{t=1}^{T} R_{\text{process}}(s_t,a_t)&=\underbrace{\text{매 step 계획·제어 타당성 채점의 합}}_{\text{고수준 waypoint 선택과 저수준 이동 각각}}\\
 L(\theta)&=\underbrace{-\lambda_o R_{\text{outcome}}-\lambda_p\sum_t R_{\text{process}}}_{\text{두 채점을 함께 최소화}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}R_{\text{outcome}}(\tau)\\[3pt]=\underbrace{\mathbb{1}[\text{목적지 도달}]}_{\text{경로 전체에서 한 번}}\\[12pt]\sum_{t=1}^{T} R_{\text{process}}(s_t,a_t)\\[3pt]=\underbrace{\begin{gathered}\text{단계별 계획과}\\[1pt]\text{제어의 점수 합}\end{gathered}}_{\text{경유지 선택과 실제 이동}}\\[12pt]L(\theta)=-\lambda_o R_{\text{outcome}}\\[3pt]{}-\lambda_p\sum_t R_{\text{process}}\end{gathered}`}
           operations={[
             { expression: String.raw`R_{\text{outcome}}(\tau)`, annotation: ["episode가 끝났을 때", "목적지 도달 여부만 한 번 채점"] },
             { expression: String.raw`\sum_{t=1}^{T} R_{\text{process}}(s_t,a_t)`, annotation: ["매 step의 waypoint 선택·이동을", "타당성 기준으로 개별 채점 후 합산"] },

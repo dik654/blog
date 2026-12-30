@@ -61,7 +61,7 @@ export const PATH_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "전원",
-      title: "시설 전원이 랙 feed를 거쳐 서버에 닿는다",
+      title: "시설 전원이 랙 급전 경로를 거쳐 서버에 닿는다",
       subtitle: "변압·UPS·배전",
       diagram: {
         nodes: [N("src", "시설 전원", "변압·UPS", C[0], R[0], "accent"), N("srv", "서버", "계산과 fan", C[0], R[1])],
@@ -232,7 +232,7 @@ export const DEVICE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "CDU",
-      title: "CDU는 두 물 loop 사이에서 열을 넘긴다",
+      title: "CDU가 두 냉각수 회로 사이에서 열을 전달한다",
       subtitle: "유량·압력·수질 관리",
       diagram: {
         nodes: [N("ups", "UPS", "부하 이어 줌", C[0], R[0], "muted"), N("pdu", "PDU", "분배·계측", C[0], R[1], "muted"), N("rdhx", "RDHx", "공기→물", C[1], R[0]), N("cdu", "CDU", "IT↔시설 물", C[1], R[1], "accent")],
@@ -253,7 +253,7 @@ export const LEDGER_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "전력",
-      title: "평균·피크 kW와 A/B feed를 먼저 적는다",
+      title: "평균·최대 전력(kW)과 A/B 급전 경로를 먼저 적는다",
       subtitle: "feed 하나를 잃은 뒤까지",
       diagram: {
         nodes: [N("elec", "전기 칸", "평균·피크·N−1", C[0], R[0], "accent"), N("feed", "A/B feed", "한쪽 상실", C[0], R[1])],
@@ -302,7 +302,7 @@ export const APPLY_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "고밀도안",
-      title: "48U MGX rack에 4대와 active RDHx",
+      title: "48U MGX 랙에 서버 4대와 능동형 RDHx를 둔다",
       subtitle: "compute rack 4개",
       diagram: {
         nodes: [N("a", "고밀도안", "4대 + RDHx", C[0], R[0], "accent"), N("an", "랙 4개", "16대 ÷ 4", C[0], R[1])],
@@ -316,7 +316,7 @@ export const APPLY_SHORT: ShortExplainerSpec = {
     },
     {
       label: "저밀도안",
-      title: "전통 공랭 rack에는 2대를 넣는다",
+      title: "일반 공랭 랙에는 2대를 넣는다",
       subtitle: "compute rack 8개",
       diagram: {
         nodes: [N("a", "고밀도안", "4대 + RDHx", C[0], R[0]), N("an", "랙 4개", "16대 ÷ 4", C[0], R[1]), N("b", "저밀도안", "공랭 2대", C[1], R[0], "accent"), N("bn", "랙 8개", "16대 ÷ 2", C[1], R[1], "accent")],
@@ -360,7 +360,7 @@ export const LIMIT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "빠진 것",
-      title: "배관·pump·수질·누수는 계산에 없다",
+      title: "계산에는 배관·펌프·수질·누수가 빠져 있다",
       subtitle: "설비 설계의 몫",
       diagram: {
         nodes: [N("calc", "1차 검산", "약 5.0kg/s", C[0], R[0]), N("assume", "가정 셋", "ΔT·90%", C[0], R[1]), N("miss", "설비 설계", "pipe·pump", C[1], R[0], "warn")],
