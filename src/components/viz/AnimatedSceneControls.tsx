@@ -1,4 +1,8 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
+
+// 작은 그림의 18px 버튼 아이콘과 글 머리의 20px 아이콘 모두 선 굵기를 1.5~1.75px로 유지한다.
+const arrowIcon = { size: 18, strokeWidth: 1.5, absoluteStrokeWidth: true, "aria-hidden": true } as const;
 
 export function AnimatedSceneControls({
   labels,
@@ -64,9 +68,7 @@ export function AnimatedSceneControls({
           title="이전 장면"
           className="group flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted/60 focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-20"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m15 18-6-6 6-6" />
-          </svg>
+          <ChevronLeft {...arrowIcon} />
         </button>
         <button
           type="button"
@@ -95,9 +97,7 @@ export function AnimatedSceneControls({
           title="다음 장면"
           className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted/60 focus-visible:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-20"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m9 18 6-6-6-6" />
-          </svg>
+          <ChevronRight {...arrowIcon} />
         </button>
       </div>
 

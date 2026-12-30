@@ -25,7 +25,7 @@ function Node({ x, y, name, value, on }: { x: number; y: number; name: string; v
 }
 
 function Edge({ d, on }: { d: string; on: boolean }) {
-  return <path d={d} fill="none" stroke={on ? ACCENT : DIM} strokeWidth={on ? 1.25 : 1} markerEnd={on ? "url(#branch-sum-arrow-on)" : "url(#branch-sum-arrow)"} />;
+  return <path key={on ? 1 : 0} d={d} fill="none" stroke={on ? ACCENT : DIM} strokeWidth={on ? 1.25 : 1} markerEnd={on ? "url(#branch-sum-arrow-on)" : "url(#branch-sum-arrow)"} />;
 }
 
 export default function BranchSumViz() {

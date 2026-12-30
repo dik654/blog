@@ -79,7 +79,7 @@ export default function MoeVramServingTradeoff() {
           "TP rank 사이의 all-reduce 시간은 빠져 있어 실제 속도는 이 상한보다 낮다.",
           "KV cache 읽기도 빠져 있는데, 긴 context에서는 KV 읽기가 weight 읽기만큼 커질 수 있다.",
         ]}
-        interpretation="Kimi K2.5를 RTX PRO 6000 8장에 TP8로 올리면 token당 weight 약 32GB(추정)가 장당 약 4GB가 되고, 이를 1,597GB/s로 나누면 약 2.5ms다. 상한은 약 400 tok/s(추정)인데 현장 실측 65~101 tok/s는 그 4분의 1에도 못 미친다."
+        interpretation="Kimi K2.5를 RTX PRO 6000 8장에 TP8로 나눠 올린다고 하자. 토큰 하나를 만들 때 읽는 가중치를 약 32GB로 잡으면 한 장이 약 4GB를 읽는다. 대역폭 1,597GB/s를 모두 쓸 때 약 2.5ms가 걸리므로 속도 상한은 약 400 tok/s다. 현장에서 측정한 65~101 tok/s는 이 상한의 약 16~25%다."
       />
 
       <CalculationWalkthrough
@@ -121,10 +121,10 @@ export default function MoeVramServingTradeoff() {
             label: "현장 실측과 비교",
             expression: "rtx6kpro 커뮤니티 위키, 단일 batch",
             result: "65~101 tok/s (현장 경험)",
-            reason: "상한의 4분의 1에도 못 미친다. 남은 시간의 큰 몫은 층마다 되풀이되는 TP 동기화이고, 그 횟수는 다음 글이 센다.",
+            reason: "실측 범위의 가장 빠른 값도 상한의 4분의 1 정도다. 다음 글에서는 층마다 TP 동기화가 몇 번 일어나는지 세어 본다.",
           },
         ]}
-        conclusion="capacity는 1T 쪽이지만 단일 스트림의 bandwidth 장부는 약 32B 쪽이다. 다만 그 상한조차 실측과 4배 넘게 벌어지니, PCIe node에서 단일 스트림 속도를 정하는 것은 weight 읽기보다 통신이다."
+        conclusion="저장 공간은 전체 매개변수 1T를 기준으로 잡는다. 한 번에 한 토큰씩 만들 때 읽는 가중치는 활성 매개변수 약 32B에 해당한다. 가중치만 읽는다고 추정한 상한은 실측의 약 4~6배다. 차이를 설명하려면 PCIe를 통한 동기화와 KV 캐시를 읽는 시간도 따져야 한다."
         caveats={[
           "현장 경험 수치는 vLLM·SGLang 설정, P2P, KV dtype, DCP 여부에 따라 2~3배 갈린다.",
           "MLA KV는 TP로 나뉘지 않고 rank마다 복제되므로 긴 context의 KV 읽기는 ÷TP가 되지 않는다.",

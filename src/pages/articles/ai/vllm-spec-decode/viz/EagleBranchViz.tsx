@@ -22,7 +22,7 @@ const GRAY = "#64748b";
 const AMBER = "#d97706";
 
 function Edge({ d, on, id }: { d: string; on: boolean; id: string }) {
-  return <path d={d} fill="none" stroke={on ? BLUE : GRAY} strokeWidth={on ? 1.25 : 1} opacity={on ? 1 : 0.45} markerEnd={`url(#${id})`} />;
+  return <path key={id} d={d} fill="none" stroke={on ? BLUE : GRAY} strokeWidth={on ? 1.25 : 1} opacity={on ? 1 : 0.45} markerEnd={`url(#${id})`} />;
 }
 
 function Node({ x, y, w, lines, on, strong = false }: { x: number; y: number; w: number; lines: readonly string[]; on: boolean; strong?: boolean }) {

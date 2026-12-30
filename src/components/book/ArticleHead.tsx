@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { focusArticleSection } from "@/lib/article-focus";
 import ArticleLoadBoundary from "@/components/articles/article-load-boundary";
 import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
@@ -20,14 +21,7 @@ const LINK_CLASS =
 
 function focusSection(id: string) {
   const section = document.querySelector<HTMLElement>(`#root [data-article-content] #${CSS.escape(id)}`);
-  const target = section?.querySelector<HTMLElement>("h2") ?? section;
-  if (target) {
-    if (!target.hasAttribute("tabindex")) {
-      target.tabIndex = -1;
-      target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
-    }
-    target.focus({ preventScroll: true });
-  }
+  if (section) focusArticleSection(section);
 }
 
 function BigPicture({ category, slug, route }: { category: string; slug: string; route: string }) {

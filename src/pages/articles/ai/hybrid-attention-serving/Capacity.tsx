@@ -97,7 +97,7 @@ export default function Capacity() {
       <BudgetTimesShapeViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          같은 예산이면 token 수의 비는 token당 byte 비를 뒤집은 값이 된다. Muse 52 KiB와 Qwen attention 64 KiB(0.8125배)는 token 수가 1,613,193÷1,310,720≈1.23배에 그치는데, 예산이 서로 다르면 여기에 예산의 비까지 곱해진다.
+          메모리 예산이 같으면 저장할 수 있는 토큰 수는 토큰당 바이트 수에 반비례한다. Muse가 토큰당 쓰는 52 KiB는 Qwen의 어텐션이 쓰는 64 KiB의 0.8125배다. 그래서 Muse에는 Qwen의 1,613,193÷1,310,720≈1.23배만큼 토큰을 담을 수 있다. 예산이 다르면 이 비율에 두 예산의 비율도 곱한다.
         </p>
         <p>
           총 capacity는 <code>남은 KV 예산 ÷ 토큰당 KV byte</code>이므로, weight 양자화·vision encoder·<a href="/cs/ai/cuda-graph-capture">CUDA graph</a>·workspace·TP 구성이 예산 쪽을 바꾼다. Qwen은 request당 고정 recurrent state가 따로 있으므로 앞에서 구한 20.00×은 attention KV만 센 값이다. 서버에서는 KV pool과 recurrent-state group에 예약된 byte를 로그에서 함께 읽어야 한다.

@@ -60,7 +60,7 @@ export default function ExExBackpressureViz() {
             <defs>
               <marker id="exex-bp-ok" viewBox="0 0 8 8" refX={7} refY={4} markerWidth={6} markerHeight={6} orient="auto"><path d="M0 0 L8 4 L0 8 z" fill={OK} /></marker>
               <marker id="exex-bp-line" viewBox="0 0 8 8" refX={7} refY={4} markerWidth={6} markerHeight={6} orient="auto"><path d="M0 0 L8 4 L0 8 z" fill={LINE} /></marker>
-              <pattern id="exex-bp-hatch" width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1={0} y1={0} x2={0} y2={6} stroke="#94a3b8" strokeWidth={1.5} /></pattern>
+              <pattern id="exex-bp-hatch" width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1={0} y1={0} x2={0} y2={6} stroke="#94a3b8" strokeWidth={1.25} /></pattern>
               <marker id="exex-bp-bad" viewBox="0 0 8 8" refX={7} refY={4} markerWidth={6} markerHeight={6} orient="auto"><path d="M0 0 L8 4 L0 8 z" fill={BAD} /></marker>
             </defs>
 

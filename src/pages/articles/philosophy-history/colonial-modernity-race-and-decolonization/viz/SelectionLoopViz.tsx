@@ -69,7 +69,7 @@ const SCENES: readonly LoopScene[] = [
 ];
 
 function Arrow({ d, on }: { d: string; on: boolean }) {
-  return <path d={d} fill="none" stroke={on ? "#2563eb" : "#94a3b8"} strokeWidth={on ? 1.25 : 1} markerEnd={on ? "url(#loop-arrow-on)" : "url(#loop-arrow)"} />;
+  return <path key={on ? 1 : 0} d={d} fill="none" stroke={on ? "#2563eb" : "#94a3b8"} strokeWidth={on ? 1.25 : 1} markerEnd={on ? "url(#loop-arrow-on)" : "url(#loop-arrow)"} />;
 }
 
 export default function SelectionLoopViz() {

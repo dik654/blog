@@ -62,10 +62,10 @@ export default function LLMServingCapacityArticle() {
         <VllmCapacityLogViz />
         <ContentBoundary article="llm-serving-capacity" />
         <p className="text-lg leading-8 text-foreground/90">
-          KV pool은 저장 공간이고, admission은 실제 요청을 받을지 정하는 운영 결정이다.
-          남은 GPU memory를 token slot으로 바꾼 뒤에도 prompt·output 길이, latency,
-          preemption, headroom까지 함께 봐야 받을 수가 정해진다. 먼저 할 일은
-          byte를 token으로, token을 다시 request로 바꾸는 단위 환산이니, 그 순서로 따라가 보자.
+          KV 풀은 캐시를 담는 공간이다. 새 요청을 받아들일지 결정하는 절차를 admission이라고 한다.
+          남은 GPU 메모리에 토큰이 몇 개 들어가는지 계산한 뒤에도 입력과 출력 길이, 응답 지연,
+          실행 중인 요청을 중단할 가능성과 여유 공간까지 살펴야 동시에 받을 요청 수를 정할 수 있다. 먼저
+          바이트를 토큰 수로, 토큰 수를 다시 요청 수로 환산해 보자.
         </p>
       </section>
       <Capacity />

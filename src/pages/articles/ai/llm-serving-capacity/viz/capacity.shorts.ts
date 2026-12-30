@@ -52,7 +52,7 @@ export const CAPACITY_FORMULA_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "slots", to: "mult", kind: "payload" }],
         highlight: ["mult"],
       },
-      takeaway: "최대 길이 요청이 **배수** 1.45개 들어간다",
+      takeaway: "최대 길이 요청 하나를 기준으로 **배수**는 1.45다",
       narration: "한 요청이 최대 길이를 쓴다고 보고 95,325를 65,536으로 나누면 배수는 1.45다.",
       mentions: ["배수"],
     },
@@ -315,7 +315,7 @@ export const LOG_JUDGE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "입장",
-      title: "배수는 저장 공간이고 받을 수는 따로 정한다",
+      title: "저장 용량과 동시에 받을 요청 수를 구분한다",
       subtitle: "길이·latency·preemption·headroom",
       diagram: {
         nodes: [N("x", "배수", "1.45×", C[1], R[1], "muted"), N("g", "cache group", "회수하면 13.84×", C[0], R[3], "muted"), N("a", "admission", "길이·지연 확인", C[1], R[3], "accent")],
@@ -390,7 +390,7 @@ export const CAPACITY_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "분포",
-      title: "받을 수는 실제 요청 길이 분포로 정한다",
+      title: "요청 길이 분포를 보고 동시에 받을 요청 수를 정한다",
       subtitle: "p50·p95 길이, 부하 시험",
       diagram: {
         nodes: [N("x", "배수", "1.45×", C[1], R[2], "muted"), N("l", "로그 검산", "N ÷ 65,536", C[1], R[3], "muted"), N("d", "길이 분포", "p50 · p95", C[0], R[1], "accent"), N("a", "admission", "부하 시험", C[1], R[1], "accent")],

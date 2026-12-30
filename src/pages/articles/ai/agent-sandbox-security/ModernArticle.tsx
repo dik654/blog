@@ -94,7 +94,7 @@ export default function AgentSandboxSecurityArticle() {
           question="한 자원의 남은 budget은 왜 limit에서 현재 사용량을 뺄까?"
           idea="새 작업이 더 쓸 수 있는 몫은 전체 허용량에서 이미 차지한 양을 뺀 나머지다. 뺀 값이 음수면 0으로 잘라, 초과 사용을 남은 budget으로 잘못 읽지 않게 한다."
           formula={String.raw`H_r=\max(0,L_r-U_r)`}
-          annotatedFormula={String.raw`\begin{aligned}D_r&=\underbrace{L_r-U_r}_{\text{limit에서 현재 사용량을 빼 남은 양 계산}}\\H_r&=\underbrace{\max(0,D_r)}_{\text{초과 상태를 음수 budget으로 내보내지 않음}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}D_r&=\underbrace{L_r-U_r}_{\text{limit에서 현재 사용량을 빼 남은 양 계산}}\\H_r&=\underbrace{\max(0,D_r)}_{\text{초과 상태를 음수 budget으로 내보내지 않음}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}D_r=\underbrace{L_r-U_r}_{\substack{\text{limit에서 현재 사용량을 빼}\\[2pt]\text{남은 양 계산}}}\\[10pt]H_r=\underbrace{\max(0,D_r)}_{\substack{\text{초과 상태를 음수 budget으로}\\[2pt]\text{내보내지 않음}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`L_r-U_r`,

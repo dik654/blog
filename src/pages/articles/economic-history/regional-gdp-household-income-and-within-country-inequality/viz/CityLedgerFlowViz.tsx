@@ -35,7 +35,7 @@ type LinkState = "hidden" | "past" | "now";
 function Link({ d, color, state }: { d: string; color: string; state: LinkState }) {
   if (state === "hidden") return <path d={d} fill="none" stroke="#94a3b8" strokeWidth={1} strokeDasharray="2 4" opacity={0.25} />;
   const now = state === "now";
-  return <path d={d} fill="none" stroke={now ? color : "#94a3b8"} strokeWidth={now ? 1.25 : 1} markerEnd={`url(#ledger-head-${now ? color.slice(1) : "past"})`} />;
+  return <path key={state} d={d} fill="none" stroke={now ? color : "#94a3b8"} strokeWidth={now ? 1.25 : 1} markerEnd={`url(#ledger-head-${now ? color.slice(1) : "past"})`} />;
 }
 
 function Label({ x, y, text, color, state, anchor = "middle" }: { x: number; y: number; text: string; color: string; state: LinkState; anchor?: "start" | "middle" | "end" }) {

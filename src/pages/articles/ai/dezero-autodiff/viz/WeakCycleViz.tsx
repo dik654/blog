@@ -66,7 +66,7 @@ function Arrow({ d, kind, label, lx, ly }: { d: string; kind: Edge; label: strin
   const marker = kind === "strong" ? "url(#wc-strong)" : kind === "weak" ? "url(#wc-weak)" : undefined;
   return (
     <g>
-      <path d={d} fill="none" stroke={style.stroke} strokeWidth={style.width} strokeDasharray={style.dash} markerEnd={marker} />
+      <path key={kind} d={d} fill="none" stroke={style.stroke} strokeWidth={style.width} strokeDasharray={style.dash} markerEnd={marker} />
       <text x={lx} y={ly} textAnchor="middle" fontSize={12} fill={kind === "gone" ? "#94a3b8" : style.stroke}>{label}</text>
     </g>
   );

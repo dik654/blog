@@ -45,6 +45,7 @@ const SCENES = [
 function Arrow({ from, to, color, dashed = false }: { from: Vec; to: Vec; color: string; dashed?: boolean }) {
   return (
     <line
+      key={color}
       x1={toX(from[0])}
       y1={toY(from[1])}
       x2={toX(to[0])}

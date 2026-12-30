@@ -91,7 +91,7 @@ export default function StateGradientRecursionViz() {
                 <g key={`n-${x}`}>
                   <rect x={x - 18} y={L_Y - 12} width={36} height={24} rx={4} fill="#ffffff" stroke={lossIncluded ? BLUE : FAINT} strokeWidth={lossIncluded ? 1.25 : 1} />
                   <text x={x} y={L_Y + 4} textAnchor="middle" fontSize={16} fill={lossIncluded ? "#1e3a8a" : "#64748b"}>{`ℓ${SUB[index]}`}</text>
-                  <line x1={x} y1={L_Y + 13} x2={x} y2={H_Y - 21} stroke={color} strokeWidth={stateOf(index) === "now" ? 1.25 : 1} markerEnd={markerOf(index)} />
+                  <line key={color} x1={x} y1={L_Y + 13} x2={x} y2={H_Y - 21} stroke={color} strokeWidth={stateOf(index) === "now" ? 1.25 : 1} markerEnd={markerOf(index)} />
                   <rect x={x - 22} y={H_Y - 18} width={44} height={36} rx={4} fill="#ffffff" stroke={stateOf(index) === "todo" ? GREY : color} strokeWidth={stateOf(index) === "now" ? 1.25 : 1} />
                   <text x={x} y={H_Y - 3} textAnchor="middle" fontSize={16} fill="#0f172a">{`h${SUB[index]}`}</text>
                   <text x={x} y={H_Y + 12} textAnchor="middle" fontSize={14} fontWeight={700} fill={stateOf(index) === "todo" ? "#64748b" : color}>
@@ -106,7 +106,7 @@ export default function StateGradientRecursionViz() {
               const mid = (x + next) / 2;
               return (
                 <g key={`b-${x}`}>
-                  <path d={`M ${next - 8} ${H_Y + 19} Q ${mid} ${H_Y + 50} ${x + 8} ${H_Y + 21}`} fill="none" stroke={color} strokeWidth={stateOf(index) === "now" ? 1.25 : 1} markerEnd={markerOf(index)} />
+                  <path key={color} d={`M ${next - 8} ${H_Y + 19} Q ${mid} ${H_Y + 50} ${x + 8} ${H_Y + 21}`} fill="none" stroke={color} strokeWidth={stateOf(index) === "now" ? 1.25 : 1} markerEnd={markerOf(index)} />
                   <text x={mid} y={H_Y + 60} textAnchor="middle" fontSize={14} fill={stateOf(index) === "todo" ? "#64748b" : color}>{`J${SUB[index + 1]}ᵀ`}</text>
                 </g>
               );

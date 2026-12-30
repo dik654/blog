@@ -30,7 +30,7 @@ function Box({ x, y, w, title, sub, color, on }: { x: number; y: number; w: numb
 }
 
 function Line({ d, color, on, dashed }: { d: string; color: string; on: boolean; dashed?: boolean }) {
-  return <path d={d} fill="none" stroke={on ? color : MUTED} strokeOpacity={on ? 1 : 0.5} strokeWidth={on ? 1.25 : 1} strokeDasharray={dashed ? "4 3" : undefined} markerEnd={on ? `url(#fl-head-${color.slice(1)})` : "url(#fl-head-muted)"} />;
+  return <path key={on ? color : MUTED} d={d} fill="none" stroke={on ? color : MUTED} strokeOpacity={on ? 1 : 0.5} strokeWidth={on ? 1.25 : 1} strokeDasharray={dashed ? "4 3" : undefined} markerEnd={on ? `url(#fl-head-${color.slice(1)})` : "url(#fl-head-muted)"} />;
 }
 
 export default function FactoryLoopViz() {

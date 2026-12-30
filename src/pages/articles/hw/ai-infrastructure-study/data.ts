@@ -397,7 +397,7 @@ export const storageIoData: AiInfrastructureArticleData = {
         annotatedFormula: String.raw`\underbrace{I}_{\text{초당 완료 요청}}=\frac{\overbrace{B}^{8\,\mathrm{GiB/s}}}{\underbrace{S}_{4\,\mathrm{MiB}}}=2{,}048\,\mathrm{IOPS},\qquad\underbrace{N}_{\text{진행 중 요청}}\approx I\times\underbrace{L}_{4\,\mathrm{ms}}\approx8.2`,
         operations: [
           { expression: String.raw`8\,\mathrm{GiB/s}=8{,}192\,\mathrm{MiB/s}`, annotation: "단위부터 맞춘다. 이 예에서는 이진 접두사를 쓴다." },
-          { expression: String.raw`8{,}192\div4=2{,}048\,\mathrm{requests/s}`, annotation: "요청 하나가 4MiB일 때 필요한 완료율이다." },
+          { expression: String.raw`\begin{gathered}8{,}192\div4\\[4pt]=2{,}048\,\mathrm{requests/s}\end{gathered}`, annotation: "요청 하나가 4MiB일 때 필요한 완료율이다." },
           { expression: String.raw`2{,}048\times4\,\mathrm{ms}=8.192`, annotation: "Little's law에 따르면 평균 약 8.2개 요청이 경로 안에 있어야 한다." },
         ],
         terms: [

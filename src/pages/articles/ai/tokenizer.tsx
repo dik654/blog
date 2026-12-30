@@ -23,8 +23,8 @@ export default function TokenizerArticle() {
       <SentencePiece />
       <Comparison />
       <NlpMapReturn
-        title="Tokenizer는 문자열 분할기 하나가 아니라, 정규화부터 embedding row까지 이어지는 versioned input contract다."
-        detail="고정된 token sequence를 corpus에서 함께 나타난 횟수로 세면 분포 의미론으로, sequence 계산에 넣으면 RNN과 Transformer로 이어진다."
+        title="토크나이저는 문자를 정규화하고 토큰을 임베딩 표의 행에 연결한다. 이 규칙은 모델 버전과 함께 관리한다."
+        detail="같은 토큰 열을 두 가지 방식으로 살펴볼 수 있다. 말뭉치에서 어떤 토큰들이 함께 나타나는지 세면 분포 의미론으로 이어진다. 토큰의 순서와 문맥을 모델이 어떻게 처리하는지 보려면 RNN과 Transformer를 살펴본다."
         nextHref="/cs/ai/distributional-semantics"
         nextLabel="분포 의미론으로 이어가기"
       />

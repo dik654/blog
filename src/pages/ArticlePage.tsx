@@ -1,7 +1,8 @@
-import { Navigate, useParams, useLocation } from "react-router-dom";
-import { Suspense, createElement, useLayoutEffect, useRef } from "react";
+import { Navigate, useParams, useLocation, useNavigationType } from "react-router-dom";
+import { Suspense, createElement, useLayoutEffect, useRef, type RefObject } from "react";
 import { categories, getArticle } from "@/content";
 import ArticleLayout from "@/components/ArticleLayout";
+import { focusArticleSection } from "@/lib/article-focus";
 import ArticleEvidenceRail from "@/components/articles/article-evidence-rail";
 import ArticleOnboarding from "@/components/ArticleOnboarding";
 import ArticleLearningContractView, {
@@ -32,22 +33,65 @@ const articleComponents = new Map(
   ),
 );
 
-function ArticleHashAnchor() {
+// 다른 글에서 기록으로 돌아오면 교체된 본문의 탭 시작점이 사라질 수 있다.
+// 첫 입력이 Tab이고 아직 초점이 없을 때만 복귀한 절에서 탐색을 잇는다.
+function useArticleReturn() {
+  const { pathname, hash, key } = useLocation();
+  const navigation = useNavigationType();
+  const previous = useRef(pathname);
+  const pending = useRef(false);
+
+  useLayoutEffect(() => {
+    const changed = previous.current !== pathname;
+    previous.current = pathname;
+    if (!changed || navigation !== "POP" || !hash) return;
+
+    const inputs = new AbortController();
+    pending.current = true;
+    const stop = () => {
+      pending.current = false;
+      inputs.abort();
+    };
+    const options = { capture: true, signal: inputs.signal };
+    for (const event of ["wheel", "touchstart", "pointerdown", "focusin"]) {
+      window.addEventListener(event, stop, { ...options, passive: true });
+    }
+    window.addEventListener("keydown", (event) => {
+      // WebKit에서는 키보드 설정에 따라 Option+Tab으로 버튼을 찾는다.
+      if (event.key === "Alt") return;
+      stop();
+      if (event.key !== "Tab" || event.shiftKey || event.ctrlKey || event.metaKey) return;
+      if (event.defaultPrevented || document.activeElement !== document.body) return;
+
+      const section = articleTarget(hash);
+      if (!section?.matches("section, aside, h2") || !section.closest("[data-article-content]")) return;
+      const top = section.getBoundingClientRect().top;
+      if (top < 0 || top >= window.innerHeight) return;
+
+      focusArticleSection(section);
+    }, options);
+    return stop;
+  }, [pathname, navigation, hash, key]);
+  return pending;
+}
+
+function articleTarget(hash: string) {
+  try {
+    const id = decodeURIComponent(hash.slice(1));
+    return id ? document.getElementById("root")?.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
+  } catch {
+    return null;
+  }
+}
+
+function ArticleHashAnchor({ returning }: { returning: RefObject<boolean> }) {
   const { hash, key } = useLocation();
 
   useLayoutEffect(() => {
     if (!hash) return;
-    let id: string;
-    try {
-      id = decodeURIComponent(hash.slice(1));
-    } catch {
-      return;
-    }
-    if (!id) return;
-
     // 본문이 나타난 뒤에만 실행한다. 정적 사본에도 같은 id가 있을 수 있다.
     const root = document.getElementById("root");
-    const target = root?.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
+    const target = articleTarget(hash);
     if (!root || !target) return;
     const header = root.querySelector("header");
     // 본문이 자체 <article>을 쓰기도 한다. 그 바깥의 글 머리까지 관찰해야
@@ -70,10 +114,11 @@ function ArticleHashAnchor() {
       const bar = header?.getBoundingClientRect().height ?? 0;
       const y = target.getBoundingClientRect().top;
       const top = Math.round(window.scrollY + y - Math.max(margin, bar + 16));
-      // 정적 본문에서 앱으로 바뀔 때 브라우저가 뒤늦게 스크롤을 보정하면
-      // 같은 문서 좌표의 제목이 상단 메뉴 뒤나 화면 위쪽 바깥까지 밀릴 수 있다.
-      // 제목이 메뉴 아래에 있거나 사용자가 직접 이동한 경우에는 개입하지 않는다.
-      if (top === previousTop && y > bar) return;
+      // 정적 본문이 앱으로 바뀌면 제목이 상단 메뉴 뒤로 밀리기도 한다.
+      // 다른 글에서 돌아올 때는 WebKit이 이전 스크롤을 늦게 복원해 제목이
+      // 화면 아래로 밀릴 수 있다. 이때에도 독자의 첫 입력 전까지만 보정한다.
+      const belowOnReturn = returning.current && y >= window.innerHeight;
+      if (top === previousTop && y > bar && !belowOnReturn) return;
       previousTop = top;
       window.scrollTo({ top, behavior: "instant" });
     };
@@ -83,19 +128,21 @@ function ArticleHashAnchor() {
     sizes.observe(target);
     if (header) sizes.observe(header);
     if (article) sizes.observe(article);
-    // 절을 접고 펴거나 바로 앞 내용이 뒤늦게 삽입되면 다음 화면을 그리기 전에 맞춘다.
-    // 그림 안의 매 프레임 애니메이션은 관찰하지 않는다.
     const changes = new MutationObserver(align);
     const attributes = { attributeFilter: ["class", "style", "hidden", "open"] };
     if (header) changes.observe(header, attributes);
-    if (head && loading) {
-      changes.observe(head, { childList: true });
-      changes.observe(loading, { attributeFilter: ["data-article-head-loading"] });
+    // 절을 별도 컨테이너로 묶은 글에서는 그 컨테이너 앞의 그림도 제목을 밀 수 있다.
+    // 본문까지 올라가며 앞쪽 형제만 살펴보고 그림 내부의 애니메이션은 건드리지 않는다.
+    for (let node: Element | null = target; node && node !== article && node !== root; node = node.parentElement) {
+      if (node.parentElement) changes.observe(node.parentElement, { childList: true });
+      for (let prev = node.previousElementSibling; prev; prev = prev.previousElementSibling) {
+        changes.observe(prev, attributes);
+        sizes.observe(prev);
+      }
     }
-    if (target.parentElement) changes.observe(target.parentElement, { childList: true });
-    for (let prev = target.previousElementSibling; prev; prev = prev.previousElementSibling) {
-      changes.observe(prev, attributes);
-      sizes.observe(prev);
+    if (head && loading) {
+      changes.observe(head, { ...attributes, childList: true });
+      changes.observe(loading, { attributeFilter: ["data-article-head-loading"] });
     }
     const inputs = new AbortController();
     const stop = () => {
@@ -114,12 +161,13 @@ function ArticleHashAnchor() {
     void document.fonts.ready.then(align);
     return stop;
     // 같은 장면을 다시 눌러 해시가 그대로인 경우에도 새 위치에서 출발한다.
-  }, [hash, key]);
+  }, [hash, key, returning]);
 
   return null;
 }
 
 export default function ArticlePage({ domain }: { domain: string }) {
+  const returning = useArticleReturn();
   const { search, hash } = useLocation();
   const { category, article: articleSlug } = useParams<{
     category: string;
@@ -177,7 +225,7 @@ export default function ArticlePage({ domain }: { domain: string }) {
             }
           >
             <div data-article-content>{createElement(ArticleComponent)}</div>
-            <ArticleHashAnchor />
+            <ArticleHashAnchor returning={returning} />
           </Suspense>
         </ArticleLoadBoundary>
       </div>

@@ -26,15 +26,15 @@ export default function MemoryAxis() {
         annotatedFormula={String.raw`\underbrace{S_{\min}}_{\text{최소 HBM}}=\overbrace{P b_w}^{\text{weight}}+\overbrace{B L\left(2n_{\mathrm{layer}}n_{\mathrm{kv}}d_{\mathrm{head}}b_{\mathrm{kv}}\right)}^{\text{모든 요청의 KV cache}}`}
         operations={[
           {
-            expression: String.raw`70\times10^9\times2\div2^{30}\approx130.4\ \mathrm{GiB}`,
+            expression: String.raw`\begin{gathered}70\times10^9\times2\div2^{30}\\[4pt]\approx130.4\ \mathrm{GiB}\end{gathered}`,
             annotation: "BF16 가중치 700억 개의 용량을 이진 단위로 환산한다.",
           },
           {
-            expression: String.raw`2\times80\times8\times128\times2=327{,}680\ \mathrm{byte/token}`,
+            expression: String.raw`\begin{gathered}2\times80\times8\times128\times2\\[4pt]=327{,}680\ \mathrm{byte/token}\end{gathered}`,
             annotation: "토큰 하나의 키와 값이 80개 층에 남기는 캐시 크기다.",
           },
           {
-            expression: String.raw`8\times32{,}768\times327{,}680\div2^{30}=80\ \mathrm{GiB}`,
+            expression: String.raw`\begin{gathered}8\times32{,}768\times327{,}680\\[4pt]{}\div2^{30}=80\ \mathrm{GiB}\end{gathered}`,
             annotation: "32K 문맥을 유지하는 여덟 요청에 필요한 KV 캐시를 합친다.",
           },
           {
@@ -82,11 +82,11 @@ export default function MemoryAxis() {
 \end{gathered}`}
         operations={[
           {
-            expression: String.raw`140\ \mathrm{GB}\div8\ \mathrm{TB/s}=0.0175\ \mathrm{s}`,
+            expression: String.raw`\begin{gathered}140\ \mathrm{GB}\div8\ \mathrm{TB/s}\\[4pt]=0.0175\ \mathrm{s}\end{gathered}`,
             annotation: "가중치를 한 번 읽는 데만 최소 17.5 ms가 든다.",
           },
           {
-            expression: String.raw`1\div0.0175\approx57.1\ \mathrm{token/s\ per\ sequence}`,
+            expression: String.raw`\begin{gathered}1\div0.0175\approx57.1\\[4pt]\mathrm{token/s\ per\ sequence}\end{gathered}`,
             annotation: "요청 하나에서 기대할 수 있는 최대 생성 속도다. 배치 크기 8로 다시 나누지 않는다.",
           },
           {

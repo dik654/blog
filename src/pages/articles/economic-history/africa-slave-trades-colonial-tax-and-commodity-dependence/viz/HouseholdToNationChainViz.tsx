@@ -31,7 +31,7 @@ function Node({ x, y, w, h, title, sub, color, on, hit }: { x: number; y: number
 }
 
 function Link({ d, color, on, hit }: { d: string; color: string; on: boolean; hit?: boolean }) {
-  return <path d={d} fill="none" stroke={hit ? HIT : color} strokeWidth={1.25} strokeDasharray={hit ? "4 3" : undefined} opacity={on ? 1 : 0.3} markerEnd={`url(#chain-head-${hit ? "hit" : on ? "on" : "off"})`} />;
+  return <path key={hit ? "hit" : on ? "on" : "off"} d={d} fill="none" stroke={hit ? HIT : color} strokeWidth={1.25} strokeDasharray={hit ? "4 3" : undefined} opacity={on ? 1 : 0.3} markerEnd={`url(#chain-head-${hit ? "hit" : on ? "on" : "off"})`} />;
 }
 
 export default function HouseholdToNationChainViz() {

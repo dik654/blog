@@ -37,7 +37,7 @@ export default function Warp() {
           annotatedFormula={String.raw`\begin{aligned} W_B&=\underbrace{\left\lceil\frac{T_B}{W_{size}}\right\rceil}_{\text{블록당 워프 수}}\quad B_W=\underbrace{\left\lfloor\frac{W_{SM}}{W_B}\right\rfloor}_{\text{워프 수 한도}}\\ B_{\mathrm{res}}&=\min(\underbrace{B_{\max}}_{\text{블록 상한}},B_T,B_W,B_R,B_S)\\ B_T&=\underbrace{\left\lfloor\frac{T_{SM}}{T_B}\right\rfloor}_{\text{스레드 한도}}\quad B_R=\underbrace{\left\lfloor\frac{R_{SM}}{R_TT_B}\right\rfloor}_{\text{레지스터 한도}}\quad B_S=\underbrace{\left\lfloor\frac{S_{SM}}{S_B}\right\rfloor}_{\text{공유 메모리 한도}} \end{aligned}`}
           operations={[
           { expression: String.raw`\left\lceil\frac{T_B}{W_{size}}\right\rceil`, annotation: ["덜 찬 워프도 한 자리를 쓴다.","따라서 나눈 값을 올림한다.","스레드 130개면 워프 5개다."] },
-          { expression: String.raw`\min(B_{\max},B_T,B_W,B_R,B_S)`, annotation: ["다섯 조건이 허용하는 블록 수 중","가장 작은 값이 상한이다.","16·8·6·3·5면 레지스터가 3개로 제한한다."] },
+          { expression: String.raw`\min\left(\begin{gathered}B_{\max},B_T,B_W,\\[4pt]B_R,B_S\end{gathered}\right)`, annotation: ["다섯 조건이 허용하는 블록 수 중","가장 작은 값이 상한이다.","16·8·6·3·5면 레지스터가 3개로 제한한다."] },
           { expression: String.raw`\left\lfloor\frac{T_{SM}}{T_B}\right\rfloor`, annotation: ["SM의 스레드 한도를 블록당","스레드 수로 나누고 내림한다."] },
           { expression: String.raw`\left\lfloor\frac{R_{SM}}{R_TT_B}\right\rfloor`, annotation: ["스레드당 레지스터 수에 블록의","스레드 수를 곱하면 블록당 사용량이다.","줄여도 스필이 늘면 더 느려질 수 있다."] },
           { expression: String.raw`\left\lfloor\frac{S_{SM}}{S_B}\right\rfloor`, annotation: ["가용 공유 메모리 용량을 블록당","정적·동적 사용량의 합으로 나눈다."] },

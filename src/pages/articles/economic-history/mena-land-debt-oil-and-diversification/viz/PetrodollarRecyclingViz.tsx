@@ -116,7 +116,7 @@ export default function PetrodollarRecyclingViz() {
                 const on = onEdges.has(index);
                 return (
                   <g key={edge.label}>
-                    <line x1={edge.x1} y1={edge.y1} x2={edge.x2} y2={edge.y2} stroke={on ? "#2563eb" : "#cbd5e1"} strokeWidth={on ? 1.25 : 1} markerEnd={`url(#petro-arrow-${on ? "on" : "off"})`} />
+                    <line key={on ? 1 : 0} x1={edge.x1} y1={edge.y1} x2={edge.x2} y2={edge.y2} stroke={on ? "#2563eb" : "#cbd5e1"} strokeWidth={on ? 1.25 : 1} markerEnd={`url(#petro-arrow-${on ? "on" : "off"})`} />
                     <text x={edge.lx} y={edge.ly} textAnchor={edge.anchor} fontSize={11} fontWeight={on ? 700 : 400} fill={on ? "#2563eb" : "#94a3b8"}>{edge.label}</text>
                   </g>
                 );

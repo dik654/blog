@@ -83,13 +83,13 @@ export const SPECIAL_TOKENS_HEAD_SHORT: ShortExplainerSpec = { id: "bip-head-spe
 ]) };
 
 export const BOUNDARY_HEAD_SHORT: ShortExplainerSpec = { id: "bip-head-boundary", ...head("입력 계약", "release 전에 무엇을 고정해야 같은 입력이 나올까?", [
-  ["사전 판본", "special ID 포함"],
+  ["어휘표 버전", "special ID 포함"],
   ["최대 길이", "position 표 범위"],
   ["padding·자름", "train·serve 일치"],
   ["type 표", "row가 하나일 수도"],
   ["tensor 기록", "shape·dtype·값"],
 ], [
-  [3, "고정", "사전 판본·최대 길이·padding 정책을 checkpoint와 함께 고정한다", "4절 · 고정할 항목", "**사전 판본**, **최대 길이**, **padding·자름**을 함께 고정한다", "Tokenizer revision, 곧 사전 판본은 vocabulary와 special-token ID를 checkpoint digest와 묶는다. 최대 길이는 position table의 범위와 task 증거가 남는 길이를 함께 보고 정한다. padding·자름은 left·right 정책과 label alignment를 train과 serve에서 맞춘다."],
+  [3, "고정", "어휘표 버전·최대 길이·padding 정책을 checkpoint와 함께 고정한다", "4절 · 고정할 항목", "**어휘표 버전**, **최대 길이**, **padding·자름**을 함께 고정한다", "Tokenizer revision, 곧 어휘표 버전은 vocabulary와 special-token ID를 checkpoint digest와 묶는다. 최대 길이는 position table의 범위와 task 증거가 남는 길이를 함께 보고 정한다. padding·자름은 left·right 정책과 label alignment를 train과 serve에서 맞춘다."],
   [4, "type", "type-vocab이 하나뿐인 checkpoint도 있다", "4절 · token_type_ids의 한계", "**type 표**의 row가 하나뿐일 수도 있다", "token_type_ids는 A·B 소속을 나타내지만 checkpoint에 type-vocab row가 하나뿐일 수도 있다. 그래서 type 표의 크기를 확인하기 전에는 두 구간 ID가 있다고 가정하지 않는다."],
   [5, "기록", "네 tensor의 shape·dtype·첫 값을 저장해 둔다", "4절 · tensor receipt", "**tensor 기록**으로 release 전 입력을 다시 대조한다", "tensor 기록, 곧 Tensor receipt는 네 tensor의 shape·dtype·첫 fixture 값을 저장한 것이다. Hugging Face 문서는 현재 API의 shape와 의미를 확인하는 출처일 뿐, 특정 checkpoint가 optional tensor를 모두 같은 방식으로 쓴다는 뜻은 아니다."],
 ]) };

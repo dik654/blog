@@ -49,7 +49,7 @@ B_2=\min(B_{backplane},B_{switch})\\
 B_{end\text{-}to\text{-}end}\le\underbrace{\min(B_1,B_2,B_{root})}_{\text{경로 중 가장 좁은 구간}}
 \end{gathered}`}
 operations={[
-          { expression: String.raw`\min(B_{device},B_{link},B_{backplane},B_{switch},B_{root})`, annotation: ["입출력 구간마다 잰 전송량 중", "가장 작은 값이 전체 경로의 상한이다", "x4 장치 4개가 x8을 공유하면 x8이 한계다"] },
+          { expression: String.raw`\min\left(\begin{gathered}B_{device},B_{link},\\[4pt]B_{backplane},\\[4pt]B_{switch},B_{root}\end{gathered}\right)`, annotation: ["입출력 구간마다 잰 전송량 중", "가장 작은 값이 전체 경로의 상한이다", "x4 장치 4개가 x8을 공유하면 x8이 한계다"] },
         ]} terms={[
       {symbol:"B_{end-to-end}",name:"전체 경로의 유효 전송량",description:"프로그램이 초당 전송을 끝낸 유효 데이터의 바이트 수다."},
       {symbol:"B_{device}",name:"저장 장치의 처리량",description:"대기열과 블록 크기, 읽기와 쓰기의 비율을 고정하고 장치가 지속해서 낸 속도다."},
