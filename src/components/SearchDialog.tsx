@@ -4,6 +4,7 @@ import { categories } from "@/content";
 import type { Article, Category } from "@/content";
 import { Search } from "lucide-react";
 import { articleHref } from "@/lib/routes";
+import { matchingSectionTitle } from "@/lib/section-search";
 
 interface SearchResult {
   category: Category;
@@ -53,21 +54,12 @@ export default function SearchDialog() {
     const tokens = q.split(/\s+/);
     return index
       .filter((item) => tokens.every((t) => item.searchText.includes(t)))
-      .map((item) => {
-        const section = item.article.sections.find((s) =>
-          tokens.some(
-            (t) =>
-              s.title.toLowerCase().includes(t) ||
-              s.subsections?.some((ss) => ss.title.toLowerCase().includes(t)),
-          ),
-        );
-        return {
-          category: item.category,
-          article: item.article,
-          matchedSection: section?.title,
-        };
-      })
-      .slice(0, 20);
+      .slice(0, 20)
+      .map(({ category, article }) => ({
+        category,
+        article,
+        matchedSection: matchingSectionTitle(article.sections, tokens),
+      }));
   }, [query, index]);
 
   const close = useCallback(() => {
