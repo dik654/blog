@@ -27333,7 +27333,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Semantic Deduplication",
     ],
     definition:
-      "동일하거나 거의 동일한 문서를 코퍼스에서 제거하는 작업이 data deduplication이고, 정확히 같은 문서뿐 아니라 일부만 다른 문서까지 MinHash 같은 sketch로 잡아내는 것이 near-duplicate detection이며, 표현은 다르지만 뜻이 같은 문서를 embedding 유사도로 잡아내는 것이 semantic deduplication입니다.",
+      "코퍼스에서 동일하거나 거의 동일한 문서를 제거하는 일을 data deduplication이라고 한다. MinHash 같은 sketch로 일부만 다른 문서까지 찾는 방법은 near-duplicate detection이다. 표현은 달라도 의미가 같은 문서를 임베딩 유사도로 찾는 방법은 semantic deduplication이다.",
     canonicalHref:
       "/cs/ai/llm-dataset-engineering-and-cleaning#dedup-contamination",
   },
@@ -27344,7 +27344,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Data contamination · benchmark contamination detection",
     aliases: ["Data Contamination"],
     definition:
-      "평가에 쓸 benchmark의 test 문항(또는 그와 거의 같은 문구)이 학습 데이터 안에 이미 들어 있어 모델이 실제로는 암기한 답을 낸 것을 일반화로 오인하게 되는 상태가 data contamination이고, n-gram·substring overlap으로 학습 데이터와 benchmark 사이 겹침을 찾는 절차가 benchmark contamination detection입니다.",
+      "평가용 benchmark의 시험 문항이나 거의 같은 문구가 학습 자료에 이미 들어가면 암기한 답을 일반화의 결과로 오해할 수 있다. 이를 data contamination이라고 한다. n-gram·substring overlap으로 학습 자료와 benchmark의 겹침을 찾는다. 이 절차가 benchmark contamination detection이다.",
     canonicalHref:
       "/cs/ai/llm-dataset-engineering-and-cleaning#dedup-contamination",
   },
@@ -27362,7 +27362,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Pseudo-Labeling",
     ],
     definition:
-      "원본 데이터에 label·rating·rationale 같은 부가 정보를 붙이는 작업 전체가 data annotation이고, 사람이 직접 붙이면 human annotation, 더 큰 모델이 대신 붙이면 model annotation입니다. 정답 label 없이 여러 약한 규칙(labeling function)을 결합해 label을 추정하는 방법이 weak supervision, 학습 중인 모델 자신의 confident 예측을 다시 label로 쓰는 방법이 pseudo-labeling입니다.",
+      "원본 데이터에 label·rating·rationale 같은 정보를 붙이는 일을 data annotation이라고 한다. 사람이 직접 붙이면 human annotation, 더 큰 모델이 대신 붙이면 model annotation이다. 정답 label 없이 여러 약한 규칙(labeling function)을 결합해 label을 추정하면 weak supervision이다. 학습 중인 모델이 확신하는 예측을 다시 label로 쓰는 방법은 pseudo-labeling이다.",
     canonicalHref: "/cs/ai/llm-dataset-engineering-and-cleaning#annotation",
   },
   "data-mixture-and-curriculum": {
@@ -50462,7 +50462,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "층 묶음을 되풀이해 쓰는 루프 구조",
     aliases: ["Looped transformer", "Loop transformer", "Looped language model"],
     definition:
-      "앞 묶음, 되풀이 묶음, 뒤 묶음으로 층을 나누고 가운데 묶음의 출력을 같은 묶음의 입력으로 다시 넣어 가중치는 한 벌만 두고 통과 횟수를 늘리는 구조입니다. 한 대형 공개 모델의 설정은 26 + 28 + 24층에 가운데 2바퀴입니다.",
+      "층을 앞·가운데·뒤 묶음으로 나누고 가운데 묶음의 출력을 같은 묶음의 입력으로 다시 넣는다. 가중치는 한 벌만 두고 통과 횟수를 늘리는 구조다. 대형 공개 모델 하나는 26 + 28 + 24층으로 구성하고 가운데를 2바퀴 돈다.",
     canonicalHref: "/cs/ai/looped-depth-and-recursive-models#structure",
   },
   "loop-memory-compute-ledger": {
@@ -50472,7 +50472,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "루프의 메모리와 연산 장부",
     aliases: ["Loop depth ledger", "Effective depth vs stored layers"],
     definition:
-      "저장하는 층 수는 앞·가운데·뒤 묶음의 합이고 입력이 지나가는 층 수는 가운데 묶음에 바퀴 수를 곱해 더한 값입니다. 26 + 28 + 24 = 78 대 26 + 28×2 + 24 = 106이므로 가중치 메모리는 106층 모델의 0.736배이고 토큰당 연산은 78층 모델의 1.359배입니다.",
+      "저장하는 층 수는 앞·가운데·뒤 묶음의 합이다. 통과 횟수를 셀 때는 가운데 묶음의 층 수에 바퀴 수를 곱해 더한다. 26 + 28 + 24 = 78이고 26 + 28×2 + 24 = 106이다. 가중치 메모리는 106층 모델의 0.736배, 토큰당 연산량은 78층 모델의 1.359배다.",
     canonicalHref: "/cs/ai/looped-depth-and-recursive-models#ledger",
   },
   "loop-count-selection": {
@@ -50482,7 +50482,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "입력마다 바퀴 수를 고르는 방식",
     aliases: ["Adaptive loop count", "Per-input depth"],
     definition:
-      "같은 가중치로 계산량을 조절하려고 입력마다 몇 바퀴 돌지 정하는 방식입니다. 한 연구는 엔트로피 규제 목적 함수로 깊이를 학습한다고 밝혔고 조립형과 정제형 반복을 나누는 개관은 바퀴마다 정답을 감독하면 긴 사슬 일반화를 해칠 수 있다고 지적하며, 모두 초록 수준의 저자 평가입니다.",
+      "가중치를 그대로 둔 채 계산량을 조절하려고 입력마다 바퀴 수를 정한다. 한 연구는 엔트로피 규제를 둔 목적함수로 깊이를 학습한다고 밝혔다. 조립형과 정제형 반복을 구분한 개관 논문은 바퀴마다 정답을 주면 긴 사슬로 일반화하기 어려울 수 있다고 지적했다. 둘 다 초록에서만 확인한 저자 평가다.",
     canonicalHref: "/cs/ai/looped-depth-and-recursive-models#count",
   },
   "outer-refinement-loop": {
@@ -50492,7 +50492,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "출력을 다시 넣어 고치는 바깥 반복 정제",
     aliases: ["Outer refinement loop", "Recursive refinement"],
     definition:
-      "모델의 출력 상태를 다시 모델에 넣어 답을 고쳐 가는 반복입니다. 한 퍼즐 모델의 운영 측 분석에서 1바퀴에서 2바퀴로 가면 약 13점, 8바퀴에서 약 두 배가 올랐고 계층 구조의 기여는 작았습니다.",
+      "모델의 출력 상태를 다시 모델에 넣어 답을 고쳐 나간다. 한 퍼즐 모델을 분석한 벤치마크 운영 측에 따르면 1바퀴에서 2바퀴로 늘리자 약 13점이 올랐고 8바퀴에서는 점수가 약 두 배가 됐다. 계층 구조의 기여는 작았다.",
     canonicalHref: "/cs/ai/looped-depth-and-recursive-models#hrm",
   },
   "hierarchical-claim-audit": {
@@ -50502,7 +50502,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "계층적 추론 모델 주장의 운영 측 검증",
     aliases: ["HRM analysis", "Hierarchical reasoning model audit"],
     definition:
-      "2,700만 파라미터 모델의 41퍼센트 보고를 벤치마크 운영 측이 준비공개 세트 32퍼센트와 다음 판 2퍼센트로 재측정하고, 같은 크기 표준 트랜스포머와 5점 안쪽 차이임을 보인 분석입니다. 반복과 증강이 점수를 만들었다는 결론이며, 이 결과를 언어 모델로 옮길 근거는 아닙니다.",
+      "벤치마크 운영 측이 2,700만 파라미터 모델의 41퍼센트라는 보고를 재검토했다. 다시 측정하니 준비공개 세트에서는 32퍼센트, 다음 판에서는 2퍼센트였다. 같은 크기의 표준 트랜스포머와는 5점 이내의 차이가 났다. 점수가 오른 원인을 반복과 증강으로 본 분석이다. 언어 모델에도 같은 결론이 적용된다는 근거는 없다.",
     canonicalHref: "/cs/ai/looped-depth-and-recursive-models#hrm",
   },
   "matrix-orthogonalized-update": {
@@ -54206,7 +54206,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "paired-fold-experiment-delta",
     relation: "produces",
     reason:
-      "같은 protocol에서 candidate와 baseline의 fold별 paired 차이를 계산합니다.",
+      "같은 절차로 각 폴드에서 후보와 기준 모델의 결과를 짝지어 차이를 계산한다.",
   },
   {
     from: "model-selection-maximum-optimism",
@@ -63931,7 +63931,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "mcp-json-schema-result-contract",
     relation: "extends",
     reason:
-      "Typed 결과와 effect receipt를 이용해 응답 손실 뒤 중복 실행 여부를 판정합니다.",
+      "응답이 사라졌을 때 자료형이 정해진 결과와 실제 처리 기록을 대조해 같은 작업을 두 번 실행했는지 판단한다.",
   },
   {
     from: "mcp-host-client-server-boundary",
@@ -83917,14 +83917,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "benchmark-contamination-detection",
     relation: "prerequisite",
     reason:
-      "코퍼스 내부 중복을 먼저 정리해야 남은 문서만 대상으로 benchmark 겹침을 효율적으로 검사할 수 있습니다.",
+      "코퍼스 안의 중복을 먼저 정리하면 남은 문서만 대상으로 benchmark와 겹치는지 효율적으로 확인할 수 있다.",
   },
   {
     from: "benchmark-contamination-detection",
     to: "annotation-methods",
     relation: "prerequisite",
     reason:
-      "Benchmark 유출 문서를 걸러낸 뒤에야 남은 데이터에 label을 붙이는 작업이 의미가 있습니다.",
+      "Benchmark 문항이 유출된 문서를 걸러낸 뒤에야 남은 데이터에 label을 붙이는 작업이 의미가 있다.",
   },
   {
     from: "annotation-methods",
@@ -99159,9 +99159,9 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "moe-non-expert-active-floor", to: "input-output-asymmetric-activation", relation: "extends", reason: "전문가를 늘려도 못 줄이는 항상 쓰는 몫을 입력 때 반으로 줄이는 방법이 입력·출력 비대칭이다." },
   { from: "moe-non-expert-active-floor", to: "total-active-score-attribution-limit", relation: "constrains", reason: "총량과 활성량이 점수와 어떻게 대응하는지 읽을 때 활성량 안의 항상 쓰는 몫과 데이터 차이를 같이 봐야 한다." },
   { from: "transformer-block", to: "looped-layer-block-reuse", relation: "prerequisite", reason: "층 하나의 구성을 알아야 같은 층 묶음을 다시 통과시킨다는 말이 무엇을 되풀이하는지 보인다." },
-  { from: "looped-layer-block-reuse", to: "loop-memory-compute-ledger", relation: "produces", reason: "묶음 크기와 바퀴 수를 정하면 저장하는 층과 지나가는 층이 식으로 나옵니다." },
-  { from: "loop-memory-compute-ledger", to: "loop-count-selection", relation: "enables", reason: "바퀴마다 계산이 늘어난다는 장부가 있어야 입력마다 바퀴를 고르는 이유가 서집니다." },
-  { from: "outer-refinement-loop", to: "hierarchical-claim-audit", relation: "evaluates", reason: "바깥 반복이 점수를 만든다는 실험이 계층 구조 설명을 검증하는 근거입니다." },
+  { from: "looped-layer-block-reuse", to: "loop-memory-compute-ledger", relation: "produces", reason: "묶음 크기와 바퀴 수를 정하면 저장하는 층 수와 통과 횟수를 계산할 수 있다." },
+  { from: "loop-memory-compute-ledger", to: "loop-count-selection", relation: "enables", reason: "바퀴가 늘 때마다 연산이 얼마나 늘어나는지 계산하면 입력마다 바퀴 수를 다르게 정하는 이유를 알 수 있다." },
+  { from: "outer-refinement-loop", to: "hierarchical-claim-audit", relation: "evaluates", reason: "바깥 반복으로 점수가 오른 실험 결과를 토대로 계층 구조가 점수를 높였다는 설명을 검증한다." },
   { from: "thinking-tokens-billed-as-output", to: "loop-count-selection", relation: "contrasts", reason: "글로 적는 생각은 청구되지만 층 되풀이는 토큰 밖의 계산이라 비용이 늘어나는 자리가 다르다." },
   { from: "adaptive-preconditioning", to: "matrix-orthogonalized-update", relation: "contrasts", reason: "Adam은 좌표마다 다른 값으로 나눈다. 직교화는 행렬의 방향별 세기를 고르게 하는 데서 출발한다." },
   { from: "singular-value-decomposition", to: "matrix-orthogonalized-update", relation: "prerequisite", reason: "특잇값을 모두 1로 맞춘다는 뜻을 알아야 직교화 갱신이 무엇인지 읽힌다." },

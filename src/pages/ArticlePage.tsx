@@ -186,8 +186,8 @@ export default function ArticlePage({ domain }: { domain: string }) {
   useLayoutEffect(() => {
     const body = articleBodyRef.current;
     if (!body || entry.hash) return;
-    return keepArticlePosition(body, navigation === "POP");
-  }, [navigation, entry.key, entry.pathname, entry.search, entry.hash]);
+    return keepArticlePosition(body, navigation === "POP", entry.state?.fromBookNeighbor === true);
+  }, [navigation, entry.key, entry.pathname, entry.search, entry.hash, entry.state]);
   useDenseTermFlow(articleBodyRef, `${category ?? ""}/${articleSlug ?? ""}`);
 
   const ArticleComponent = articleComponents.get(
@@ -245,7 +245,7 @@ export default function ArticlePage({ domain }: { domain: string }) {
           paperReadings={learning?.papers}
         />
       )}
-      <BookSectionNav route={route} />
+      <BookSectionNav key={route} route={route} />
     </ArticleLayout>
   );
 }

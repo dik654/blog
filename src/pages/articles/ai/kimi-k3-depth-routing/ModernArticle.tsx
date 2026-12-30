@@ -32,7 +32,7 @@ export default function KimiK3DepthRoutingArticle() {
     <section id="evidence" className="space-y-6">
       <LessonHeader number="03" eyebrow="선택 자유도와 비용 경계" title="선택할 수 있는 출력이 늘면 표현력과 상태 저장 비용은 어떻게 달라질까?" figure={<ShortExplainer spec={KDR_EVIDENCE} />}>Full AttnRes는 세밀하게 고를 수 있는 만큼 state와 통신이 크다. Block 방식은 비용을 묶어 두는 대신 block 안의 layer를 따로 고르는 자유를 내놓는다.</LessonHeader>
       <div id="paper-attention-residuals" className="scroll-mt-24"><CitationBlock source="Attention Residuals" citeKey={1} href="https://arxiv.org/abs/2603.15031"><EvidenceGrid problem="깊은 network에서 residual이 직전 누적 state에만 의존하는 depth bottleneck" contribution="Layer pseudo-query와 Full·Block depth attention 경로" assumptions="논문의 architecture·scale·block 설계·training 조건" scope="방법 식·복잡도·보고된 실험 범위" notClaim="Attention weight가 semantic causality를 증명하거나 모든 깊이에서 같은 이득을 낸다는 주장" /></CitationBlock></div>
-      <ConceptLadderViz title="Depth routing 학습 순서" description="표준 residual에서 출발해 source selection과 block bound를 쌓는다." steps={[{label:"Residual",detail:"직전 state를 보존하는 통로를 확인한다."},{label:"Source",detail:"이전 depth representation에 key/value를 붙인다."},{label:"Select",detail:"Pseudo-query로 source를 가중합한다."},{label:"Bound",detail:"Block으로 long-lived source 수를 제한한다."}]} />
+      <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다." title="Depth routing 학습 순서" description="표준 residual에서 출발해 source selection과 block bound를 쌓는다." steps={[{label:"Residual",detail:"직전 state를 보존하는 통로를 확인한다."},{label:"Source",detail:"이전 depth representation에 key/value를 붙인다."},{label:"Select",detail:"Pseudo-query로 source를 가중합한다."},{label:"Bound",detail:"Block으로 long-lived source 수를 제한한다."}]} />
       <ContentBoundary article="kimi-k3-depth-routing" />
     </section>
     <ModelArchitectureCaseMapReturn current="depth" />

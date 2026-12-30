@@ -282,7 +282,7 @@ export default function CodeModeRuntimeContractsArticle() {
           output="성공한 실행 결과 또는 재시도 예산 소진 뒤 human escalation"
           repeatUntil="result.error가 없거나 attempt가 예산 N에 도달할 때까지"
         />
-        <ConceptLadderViz
+        <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
           title="Code Mode runtime 계약"
           description="Control flow, authority, disclosure, effect, execution loop를 각각 다른 gate로 통과시킨다."
           steps={[

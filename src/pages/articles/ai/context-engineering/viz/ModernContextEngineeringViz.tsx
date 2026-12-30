@@ -199,7 +199,7 @@ export function ProvenanceFreshnessViz() {
     "Similarity .92인 stale v6 대신 similarity .81인 canonical v7을 고른다.",
   ];
   return (
-    <SceneFrame id="provenance-freshness-viz" eyebrow="2026-08-15 · TENANT A" title="Similarity가 더 높은 v6를 빼고 현재 정본 v7을 고른다" description="Text→identity→validity·ACL→canonical revision을 한 receipt로 추적합니다." labels={labels} notes={notes}>
+    <SceneFrame id="provenance-freshness-viz" eyebrow="2026-08-15 · TENANT A" title="Similarity가 더 높은 v6를 빼고 현재 정본 v7을 고른다" description="기록 한 건(receipt)에서 Text→identity→validity·ACL→canonical revision 순으로 값을 추적한다." labels={labels} notes={notes}>
       {(active) => (
         <svg viewBox={mobile ? ["25 25 355 260", "25 25 355 260", "25 25 355 260", "385 45 315 220"][active] : "0 0 720 310"} role="img" aria-label={labels[active]} className={mobile ? "block aspect-[355/260] h-auto w-full" : "block h-auto w-full"}>
           <g opacity={active <= 2 ? 1 : 0.55}>

@@ -44,7 +44,7 @@ export default function IterateWalkViz() {
                 ),
               )}
             </div>
-            <div className="grid grid-cols-5 gap-1">
+            <div className="grid gap-1" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(4rem, 1fr))" }}>
               {STARTS.map((value, index) => {
                 const shown = failed ? false : index <= active;
                 return (

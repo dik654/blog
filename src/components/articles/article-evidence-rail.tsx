@@ -76,7 +76,7 @@ export default function ArticleEvidenceRail({
         <div>
           <p className="text-sm font-bold text-foreground">근거 지도</p>
           <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
-            본문에서 해석하기 전에 원문·코드·실측의 위치를 먼저 확인합니다.
+            본문의 해석과 대조할 수 있도록 원문, 코드, 측정값의 위치를 확인한다.
           </p>
         </div>
         <span className="text-xs font-semibold text-muted-foreground">

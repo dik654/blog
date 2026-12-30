@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { chromium } from "playwright";
-import { createSweepBrowser } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, SweepCleanupError } from "./lib/sweep-browser.mjs";
 
 const stuck = () => new Promise(() => {});
 const broken = async () => { throw new Error("context already disconnected"); };
@@ -130,4 +130,55 @@ test("목차와 글을 번갈아 확인할 때 종료 지연으로 측정 결과
   await runner.close();
   assert.equal(launches, 2);
   assert.deepEqual(log, ["목차 @320", "글 @390"]);
+});
+
+// 타이머가 먼저 끝나면 원래 탭의 늦은 응답으로 다음 측정을 시작하면 안 된다.
+test("새 창·새 탭·실측이 각각 멈춰도 실패를 남기고 새 브라우저를 연다", { timeout: 5000 }, async () => {
+  for (const stop of ["context", "page", "measure"]) {
+    const events = [];
+    let release;
+    const delayed = new Promise((resolve) => { release = resolve; });
+    let count = 0;
+    const runner = createSweepBrowser(async () => {
+      const id = ++count;
+      return {
+        newContext: async () => {
+          if (id === 1 && stop === "context") await delayed;
+          return {
+            newPage: async () => {
+              events.push("page " + id);
+              if (id === 1 && stop === "page") await delayed;
+              return id;
+            },
+            close: async () => events.push("context " + id),
+          };
+        },
+        close: async () => events.push("browser " + id),
+      };
+    }, assert.fail, { measureMs: 20 });
+    await assert.rejects(runner.withPage("first", {}, async () => {
+      events.push("measure");
+      return stuck();
+    }), /first measurement exceeded 20ms/);
+    release();
+    assert.equal(await runner.withPage("second", {}, async (id) => id), 2);
+    await runner.close();
+    assert.equal(events.filter((s) => s === "measure").length, stop === "measure" ? 1 : 0);
+    assert.equal(events.includes("page 1"), stop !== "context");
+    assert.deepEqual(events.slice(-4), ["browser 1", "page 2", "context 2", "browser 2"]);
+  }
+});
+
+test("측정이 멈추고 브라우저도 닫히지 않으면 종료 실패를 구분한다", { timeout: 5000 }, async () => {
+  const runner = createSweepBrowser(async () => ({
+    newContext: async () => ({ newPage: async () => ({}), close: stuck }),
+    close: stuck,
+  }), assert.fail, { measureMs: 10, browserMs: 15 });
+  await assert.rejects(runner.withPage("stalled", {}, stuck), (error) => {
+    assert.ok(error instanceof SweepCleanupError);
+    assert.match(error.message, /stalled browser close failed/);
+    assert.match(error.cause.message, /close exceeded/);
+    return true;
+  });
+  await runner.close();
 });

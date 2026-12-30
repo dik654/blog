@@ -33,14 +33,17 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  parallel = false,
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "센서 입력", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
-  const last = SLOTS[steps.length - 1].id;
+  const edges = parallel
+    ? [{ from: "req", to: "s1" }, { from: "req", to: "s3" }, { from: "s1", to: "s2" }, { from: "s3", to: "s2" }]
+    : steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  const last = parallel ? "s2" : SLOTS[steps.length - 1].id;
   return {
     label,
     title,
@@ -48,7 +51,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: (parallel ? edges.slice(2) : edges.slice(-1)).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -78,7 +81,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "네 점수는 −0.7, −0.2, −0.2, 0.3이다",
       "2절 · 숫자 한 줄로 세기",
       "(1, 1)",
-      [["가중합", "0.5와 0.5를 곱함"], ["편향 −0.7", "기준을 옮김"], ["부호만", "0.3이면 열림"]],
+      [["가중합", "0.5+0.5=1"], ["편향 −0.7", "1−0.7=0.3"], ["부호만", "0.3이면 열림"]],
       "곱하고, 옮기고, **부호만** 남기는 세 일이 한 줄로 이어진다",
       "센서 입력 (1, 1)에 첫 센서 0.5와 둘째 센서 0.5를 곱해 더한 가중합은 1이고, 여기서 0.7을 빼면 0.3이다. 나머지 세 상태는 −0.7, −0.2, −0.2라서 문이 닫힌다. 마지막에는 점수의 부호만 남긴다.",
       ["센서 입력", "가중합", "편향 −0.7", "부호만"],
@@ -96,10 +99,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     scene(
       "추적",
       "틀린 (1, 1)을 한 번 고치면 네 상태가 모두 맞는다",
-      "4절 · 오답 한 번 고치기",
+      "4절 · 이번에는 편향을 −1.1로 바꿔 시작한다",
       "(1, 1)",
-      [["틀린 시작", "점수 −0.1"], ["오차 1", "1에서 0을 뺌"], ["고친 편향", "−1.0"], ["네 점수", "모두 맞음"]],
-      "정답과 예측의 **차이**에 입력을 곱해 경계를 옮긴다",
+      [["틀린 시작", "b=−1.1 → −0.1"], ["오차 1", "1에서 0을 뺌"], ["가중치와 편향", "0.6, 0.6, −1.0"], ["네 점수", "모두 맞음"]],
+      "가중치 둘과 편향을 각각 **0.1** 늘리면 (1,1)의 점수가 −0.1에서 0.2로 바뀐다",
       "편향이 −1.1이면 센서 입력 (1, 1)의 점수는 −0.1이라 0을 내서 틀린다. 정답 1과 예측 0의 차이 1에 학습률 0.1과 입력을 곱해 w를 (0.6, 0.6)으로, 편향을 −1.0으로 옮기면 네 점수는 −1.0, −0.4, −0.4, 0.2가 되어 모두 맞는다.",
       ["센서 입력", "틀린 시작", "오차 1", "네 점수"],
     ),
@@ -128,20 +131,21 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "XOR의 네 조건은 서로 모순이라 직선 하나로 나눌 수 없다",
       "7절 · 대각선의 두 점",
       "XOR 네 점",
-      [["XOR", "다를 때만 1"], ["네 부등식", "정답마다 하나"], ["모순", "0 초과이자 이하", "warn"]],
+      [["XOR", "다를 때만 1"], ["네 부등식", "입력마다 하나"], ["모순", "양수이면서 0 이하", "warn"]],
       "단층 퍼셉트론의 경계는 **직선 하나**뿐이다",
-      "XOR는 두 입력이 다를 때만 1이라 (0,1)과 (1,0)이 1이고 (0,0)과 (1,1)이 0이다. 센서 입력을 나타내는 네 점에서 얻은 네 부등식을 더하면 w₁+w₂+2b가 0보다 커야 하면서 0 이하여야 해서 모순이다. 그래서 학습률만 줄여서는 오답이 0개가 되지 않는다.",
+      "두 센서 입력이 다를 때만 1을 내는 규칙이 XOR이다. 네 부등식을 정답에 따라 두 쌍으로 나누자. (0,1)과 (1,0)의 점수를 더하면 w₁+w₂+2b가 0보다 커야 한다. (0,0)과 (1,1)의 점수를 더하면 같은 값이 0 이하여야 한다. 이 모순은 학습률을 줄여도 사라지지 않는다.",
       ["센서 입력", "XOR", "네 부등식", "모순"],
     ),
     scene(
       "다층",
-      "비선형 은닉층이 새 좌표를 만들면 XOR이 갈린다",
-      "8절 · NAND와 OR을 AND로 묶기",
+      "같은 두 입력을 OR과 NAND에 각각 넣고 두 결과를 AND로 묶는다",
+      "8절 · 다음 글에서는 OR, NAND 순서로 좌표를 적는다",
       "XOR 네 점",
-      [["은닉 NAND", "첫 새 좌표"], ["은닉 OR", "둘째 새 좌표"], ["출력 AND", "직선 하나로 가름"]],
+      [["은닉 OR", "하나라도 켜졌나"], ["출력 AND", "두 결과가 모두 1"], ["은닉 NAND", "동시에 켜지면 0"]],
       "아핀 층 사이에 **비선형**이 있어야 층이 의미를 가진다",
-      "센서 입력을 나타내는 XOR의 네 점은 은닉 NAND와 은닉 OR이 만든 새 좌표에서 직선 하나로 갈리고, 출력 AND가 이 둘을 묶어 XOR를 만든다. 두 아핀 층 사이에 비선형 계산이 없으면 층이 하나로 합쳐져 XOR는 그대로 남는다.",
+      "센서 입력 (1,0)을 은닉 OR과 은닉 NAND에 각각 넣으면 둘 다 1을 낸다. 두 결과를 받는 출력 AND도 1이다. 입력이 (1,1)이면 OR은 1, NAND는 0이라서 출력은 0이다. 이렇게 새 좌표에서 직선 하나로 XOR을 가른다. 두 아핀 층 사이에 비선형 계산이 없으면 한 층으로 합쳐져 이 일을 할 수 없다.",
       ["센서 입력", "은닉 NAND", "은닉 OR", "출력 AND"],
+      true,
     ),
   ],
 };

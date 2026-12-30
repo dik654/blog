@@ -1,24 +1,33 @@
-import {
-  DistributedFrame,
-  Flow,
-} from "../../distributed-systems/viz/DistributedVizPrimitives";
+import VizFrame from "@/components/viz/VizFrame";
 
 export default function ContextViz() {
   return (
-    <DistributedFrame
-      eyebrow="진입 지도"
-      title="합의 메커니즘은 세 질문을 함께 푼다"
-      description="누가 제안할 수 있는지, 충돌한 기록을 어떻게 고르는지, 언제 되돌릴 수 없다고 판단하는지는 서로 다른 계약입니다."
-      note="PoW와 PoS는 Sybil resistance를 제공하지만, 실행 결정론·네트워크 가용성·애플리케이션 보안까지 대신하지는 않습니다."
+    <VizFrame
+      eyebrow="같은 돈을 보내는 두 지시 (가정)"
+      title="두 지시에 모두 본인이 서명했다면 어느 쪽을 먼저 처리할까?"
+      description="A와 B는 첫째 지시를, C와 D는 둘째 지시를 먼저 받았다고 하자."
+      note="누가 후보를 내고 어떤 기록을 따를지, 어디까지 확정할지를 함께 정해야 한다."
     >
-      <Flow
-        steps={[
-          { label: "01 membership", title: "영향력의 비용", body: "PoW는 계산 자원, PoS는 잠긴 stake로 가짜 정체성의 표 수를 제한합니다." },
-          { label: "02 proposal", title: "후보 제안", body: "Hash target 당첨자나 stake-weighted proposer가 새 block 후보를 만듭니다." },
-          { label: "03 fork choice", title: "충돌 선택", body: "동시에 보인 여러 branch 가운데 protocol rule로 canonical head를 고릅니다." },
-          { label: "04 finality", title: "되돌림 경계", body: "추가 work로 확률을 낮추거나, stake vote로 명시적인 checkpoint를 확정합니다." },
-        ]}
-      />
-    </DistributedFrame>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {[
+          ["A와 B가 받은 순서", "첫째 지시", "둘째 지시"],
+          ["C와 D가 받은 순서", "둘째 지시", "첫째 지시"],
+        ].map(([who, first, second]) => (
+          <div key={who} className="min-w-0 text-sm">
+            <strong className="block">{who}</strong>
+            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-semibold text-primary">{first}</span>
+              <span aria-hidden="true">→</span>
+              <span>{second}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 border-t border-border pt-4 text-sm">
+        <strong>서명 확인</strong> · 둘 다 본인이 승인함
+        <br />
+        <strong>남은 결정</strong> · 어느 지시를 먼저 처리할까?
+      </div>
+    </VizFrame>
   );
 }

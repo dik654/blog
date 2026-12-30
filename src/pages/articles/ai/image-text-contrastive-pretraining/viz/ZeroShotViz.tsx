@@ -20,7 +20,7 @@ const LABELS = ["고양이", "강아지", "자전거"];
 
 export default function ZeroShotViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
-  const step = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const step = scenes.active;
   const scores = [0.31, 0.22, 0.47];
   return (
     <VizFrame

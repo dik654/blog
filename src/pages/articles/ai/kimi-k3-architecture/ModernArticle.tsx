@@ -130,7 +130,7 @@ export default function KimiK3ArchitectureArticle() {
             <EvidenceGrid problem="세 scaling 축을 동시에 확장할 때의 비용과 안정성" contribution="KDA–MLA, Block AttnRes, Stable LatentMoE를 2.8T system에 통합" assumptions="공개 model version·data·training·infrastructure 조건" scope="공식 configuration·method·보고된 scaling과 benchmark" notClaim="각 component의 full-scale 독립 기여나 모든 hardware에서의 보편 우위" />
           </CitationBlock>
         </div>
-        <ConceptLadderViz title="K3 전체 구조를 읽는 순서" description="한 축씩 배운 뒤 마지막에만 전체 system claim을 조합한다." steps={[{label:"축 분리",detail:"sequence·depth·width 질문을 나눈다."},{label:"독립 학습",detail:"각 mechanism의 state·shape·boundary를 배운다."},{label:"구성 장부",detail:"93층·896 expert·context를 version과 고정한다."},{label:"근거 결합",detail:"마지막에만 통합 scaling claim을 읽는다."}]} />
+        <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다." title="K3 전체 구조를 읽는 순서" description="한 축씩 배운 뒤 마지막에만 전체 system claim을 조합한다." steps={[{label:"축 분리",detail:"sequence·depth·width 질문을 나눈다."},{label:"독립 학습",detail:"각 mechanism의 state·shape·boundary를 배운다."},{label:"구성 장부",detail:"93층·896 expert·context를 version과 고정한다."},{label:"근거 결합",detail:"마지막에만 통합 scaling claim을 읽는다."}]} />
         <ContentBoundary article="kimi-k3-architecture" />
       </section>
       <ModelArchitectureCaseMapReturn current="kimi" />

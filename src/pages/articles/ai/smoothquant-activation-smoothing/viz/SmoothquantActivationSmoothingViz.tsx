@@ -48,7 +48,7 @@ export default function SmoothquantActivationSmoothingViz() {
     loop: false,
     autoPlay: false,
   });
-  const scene = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const scene = scenes.active;
   const s = scales(ALPHAS[scene]);
   const xHat = X_MAX.map((x, j) => x / s[j]);
   const wHat = W_MAX.map((w, j) => w * s[j]);

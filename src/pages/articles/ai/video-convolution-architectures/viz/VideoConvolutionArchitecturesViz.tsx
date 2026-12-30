@@ -32,7 +32,7 @@ function Scene({
     loop: false,
     autoPlay: false,
   });
-  const active = controls.reducedMotion ? labels.length - 1 : controls.active;
+  const active = controls.active;
 
   return (
     <VizFrame documentFlow

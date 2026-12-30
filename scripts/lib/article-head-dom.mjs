@@ -73,6 +73,13 @@ export function createArticleHeadChecks() {
     }
     const beforeHead = beforePosition();
     const nav = one(head, "[data-article-head-position]");
+    for (const link of all(nav, "ol a[href]")) {
+      const shortName = clean(link.innerText);
+      const accessibleName = clean(link.getAttribute("aria-label") ?? link.innerText);
+      if (!shortName || !accessibleName.includes(shortName)) {
+        issues.push("위치 그림에 보이는 이웃 글 이름이 링크의 접근성 이름에 없다 (" + shortName + ")");
+      }
+    }
     const pageLabel = label(nav, 'ol [aria-current="page"]');
     const step = one(strip, '[aria-current="step"]');
     const stepLabel = label(step, "[data-article-head-label]");

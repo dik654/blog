@@ -42,7 +42,7 @@ function ScopeItem({ node, index }: { node: ScopeNode; index: number }) {
   return (
     <li
       className={`relative w-[9.75rem] shrink-0 snap-start sm:w-auto sm:shrink ${
-        node.current ? "sm:col-span-2" : ""
+        node.current ? "@min-[26.5rem]/scope:col-span-2" : ""
       }`}
     >
       {node.href && !node.current ? (
@@ -118,13 +118,13 @@ export default function ArticleScopeMap({
 
   return (
     <nav
-      className="not-prose border border-border bg-muted/[0.12] p-3 sm:p-4"
+      className="not-prose border border-border bg-muted/[0.12] p-3 sm:p-4 @container/scope"
       aria-label="전체 학습 구조에서 현재 글의 위치"
     >
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 sm:mb-3">
         <p className="text-xs font-bold text-primary">전체에서 현재 위치</p>
         <p className="hidden text-[11px] leading-5 text-muted-foreground sm:block">
-          왼쪽의 넓은 범위에서 오른쪽의 현재 질문으로 확대합니다.
+          넓은 주제에서 시작해 이 글의 질문까지 범위를 좁힌다.
         </p>
       </div>
 

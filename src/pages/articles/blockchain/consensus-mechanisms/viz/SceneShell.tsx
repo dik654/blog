@@ -17,6 +17,7 @@ export default function SceneShell({
   description,
   note,
   ariaLabel,
+  roomForSteps = false,
   scenes: items,
   render,
 }: {
@@ -25,6 +26,7 @@ export default function SceneShell({
   description: string;
   note?: string;
   ariaLabel: string;
+  roomForSteps?: boolean;
   scenes: readonly ShellScene[];
   render: (active: number) => ReactNode;
 }) {
@@ -32,7 +34,14 @@ export default function SceneShell({
   const labels = items.map((item) => item.label);
 
   return (
-    <VizFrame eyebrow={eyebrow} title={title} description={description} note={note}>
+    <VizFrame
+      eyebrow={eyebrow}
+      title={title}
+      description={description}
+      note={note}
+      className={roomForSteps ? "viz-room-for-steps" : undefined}
+      canvasClassName={roomForSteps ? "@container [html.js-enabled_&]:[container-type:size] px-[8px] pt-[8px] sm:px-7" : undefined}
+    >
       <div
         id={scenes.playbackId}
         data-viz-canvas
@@ -61,7 +70,17 @@ export default function SceneShell({
             </p>
           ))}
         />
-        <AnimatedSceneControls {...scenes} labels={labels} />
+        <AnimatedSceneControls
+          {...scenes}
+          labels={labels}
+          className={roomForSteps ? [
+            "[@container(height<20rem)]:min-h-0 [@container(height<20rem)]:pt-0",
+            "[@container(height<20rem)]:[&>[data-viz-desktop-controls]]:hidden",
+            "[@container(height<20rem)]:[&>[data-viz-mobile-controls]]:flex",
+            "[@container(height<20rem)]:[&>p]:sr-only",
+            "[@container(height<8rem)]:pb-[18px]! [@container(height<8rem)]:[&>[data-viz-mobile-controls]]:mt-0",
+          ].join(" ") : undefined}
+        />
         <StaticSceneList labels={labels} notes={items.map((item) => item.note)} />
       </div>
     </VizFrame>

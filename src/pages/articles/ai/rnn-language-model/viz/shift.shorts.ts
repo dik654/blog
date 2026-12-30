@@ -15,7 +15,7 @@ export const RLM_SHIFT: ShortExplainerSpec = {
       link: [["sent", "in1"], ["in1", "out1"]],
       focus: ["out1"],
       takeaway: "입력 **BOS**의 정답은 그 뒤의 **나**다",
-      narration: "네 token짜리 문장 하나에서 BOS를 읽고 맞힐 정답은 나다.",
+      narration: "토큰 넷으로 된 문장에서 BOS를 읽고 다음 토큰 ‘나’를 맞힌다.",
     },
     {
       label: "둘째 짝",
@@ -25,7 +25,7 @@ export const RLM_SHIFT: ShortExplainerSpec = {
       link: [["in2", "out2"]],
       focus: ["in2", "out2"],
       takeaway: "**나**는 이제 입력이 되고 **간다**가 정답이다",
-      narration: "방금 정답이던 나가 다음 입력이 되고, 정답은 간다다.",
+      narration: "앞 단계의 정답 ‘나’가 다음 입력이 되고, 이번에는 ‘간다’가 정답이다.",
     },
     {
       label: "셋째 짝",
@@ -35,7 +35,7 @@ export const RLM_SHIFT: ShortExplainerSpec = {
       link: [["in3", "out3"]],
       focus: ["in3", "out3"],
       takeaway: "**간다** 다음의 **EOS**까지 짝 셋이 생긴다",
-      narration: "간다를 읽고 끝 표시 EOS를 맞히면 문장 하나에서 학습 짝 세 개가 나온다.",
+      narration: "‘간다’를 읽고 끝 표시 EOS를 맞히면 한 문장에서 학습에 쓸 짝 세 개가 나온다.",
     },
   ]),
 };

@@ -15,7 +15,6 @@ export function AnimatedSceneControls({
   controlLabels,
   className = "",
   compact = false,
-  keepStepFocus = false,
 }: {
   labels: readonly string[];
   active: number;
@@ -27,28 +26,30 @@ export function AnimatedSceneControls({
   controlLabels?: readonly string[];
   className?: string;
   compact?: boolean;
-  keepStepFocus?: boolean;
 }) {
-  const prevButton = useRef<HTMLButtonElement>(null);
-  const nextButton = useRef<HTMLButtonElement>(null);
-  const restoreArrow = useRef<HTMLButtonElement | null>(null);
-  // 두 장면뿐이면 반대쪽 화살표도 아직 비활성 상태다. 화면을 갱신한 뒤에 초점을 옮긴다.
+  // 마지막 장면 도착이나 동작 줄이기 전환으로 누르던 버튼이 꺼지면 같은 줄에서 초점을 이어 간다.
+  const focused = useRef<HTMLButtonElement | null>(null);
   useLayoutEffect(() => {
-    restoreArrow.current?.focus({ preventScroll: true });
-    restoreArrow.current = null;
-  }, [active]);
-  const step = (offset: -1 | 1) => {
-    const index = Math.max(0, Math.min(active + offset, labels.length - 1));
-    if (keepStepFocus && (index === 0 || index === labels.length - 1)) {
-      const [from, to] = offset === 1 ? [nextButton, prevButton] : [prevButton, nextButton];
-      if (from.current === document.activeElement) restoreArrow.current = to.current;
-    }
-    setActive(index);
-  };
+    const button = focused.current;
+    if (!button?.disabled) return;
+    focused.current = null;
+    const doc = button.ownerDocument;
+    if (doc.activeElement !== doc.body && doc.activeElement !== button) return;
+    const next = button.parentElement?.querySelector<HTMLButtonElement>(
+      'button[data-viz-step]:enabled, button[aria-pressed="true"]',
+    );
+    next?.focus({ preventScroll: true });
+  }, [active, reducedMotion, labels.length]);
 
   return (
     <div
       data-viz-controls
+      onFocus={(event) => {
+        if (event.target instanceof HTMLButtonElement) focused.current = event.target;
+      }}
+      onBlur={(event) => {
+        if (event.target instanceof HTMLButtonElement && !event.target.disabled) focused.current = null;
+      }}
       data-viz-live-only
       className={`z-20 mt-auto w-full shrink-0 ${compact ? "" : "sm:min-h-[6.75rem] sm:border-t sm:border-border sm:pt-4"} ${className}`}
     >
@@ -61,8 +62,8 @@ export function AnimatedSceneControls({
         </span>
         <button
           type="button"
-          ref={prevButton}
-          onClick={() => step(-1)}
+          data-viz-step
+          onClick={() => setActive(active - 1)}
           disabled={active === 0}
           aria-label="이전 장면"
           title="이전 장면"
@@ -90,8 +91,8 @@ export function AnimatedSceneControls({
         </button>
         <button
           type="button"
-          ref={nextButton}
-          onClick={() => step(1)}
+          data-viz-step
+          onClick={() => setActive(active + 1)}
           disabled={active === labels.length - 1}
           aria-label="다음 장면"
           title="다음 장면"
@@ -127,7 +128,7 @@ export function AnimatedSceneControls({
         </button>
       </div>
       <p className={`mt-3 text-xs text-muted-foreground ${compact ? "sr-only" : "hidden sm:block"}`}>
-        그림에 초점을 둔 뒤 ← →로 이동 · Space로 재생/일시정지
+        그림에 초점을 둔 뒤 ← →로 이동{!reducedMotion && " · Space로 재생/일시정지"}
       </p>
     </div>
   );

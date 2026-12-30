@@ -78,20 +78,30 @@ export default function TopKVersusTopPViz() {
     <SceneShell
       eyebrow="Top-k · top-p · 분포 모양"
       title="Top-k=2는 늘 2개, top-p=0.8은 분포 모양에 따라 2·3·4개를 남긴다"
-      description="막대 하나가 확률 1 전체이고, 칸 너비는 각 token의 확률을 큰 순서로 이어 붙인 것이다. 남긴 token은 색칠, 버린 token은 점선이며 세로선이 자른 지점의 누적 확률이다. 세 분포는 본문의 T=0.5·원본·T=2 분포이다."
-      ariaLabel="T=0.5, 원본, T=2 분포에 top-k=2 와 top-p=0.8 을 적용했을 때 남는 token 수 비교"
+      description="확률이 큰 토큰부터 나란히 놓았다. 막대 전체는 확률 1이고 칸 너비는 각 토큰의 확률이다. 색칠한 칸은 남기고 점선 칸은 버린다. 세로선에서 누적 확률을 읽는다."
+      ariaLabel="T=0.5, 원본, T=2 분포에 top-k=2와 top-p=0.8을 적용했을 때 남는 토큰 수 비교"
       scenes={SCENES}
       render={(active) => {
         const dist = DISTS[active];
         return (
-          <svg viewBox={`0 0 ${VW} ${VH}`} className="mx-auto h-auto w-full max-w-[440px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-            <line x1={xOf(P)} x2={xOf(P)} y1={ROWS_Y[1] - 18} y2={ROWS_Y[1]} stroke="#d97706" strokeWidth={1.25} strokeDasharray="4 3" />
-            <text x={xOf(P)} y={ROWS_Y[1] - 22} textAnchor="middle" fontSize={11} fontWeight={700} fill="#b45309">p = 0.8</text>
-            <Row dist={dist} kept={K} y={ROWS_Y[0]} name="top-k=2" />
-            <Row dist={dist} kept={keptByP(dist)} y={ROWS_Y[1]} name="top-p=0.8" />
-            <text x={LEFT} y={20} fontSize={11} fill="#64748b">누적 0</text>
-            <text x={RIGHT} y={20} textAnchor="end" fontSize={11} fill="#64748b">1.0</text>
-          </svg>
+          <>
+            <svg viewBox={`0 0 ${VW} ${VH}`} className="mx-auto h-auto w-full max-w-[440px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
+              <line x1={xOf(P)} x2={xOf(P)} y1={ROWS_Y[1] - 18} y2={ROWS_Y[1]} stroke="#d97706" strokeWidth={1.25} strokeDasharray="4 3" />
+              <text x={xOf(P)} y={ROWS_Y[1] - 22} textAnchor="middle" fontSize={11} fontWeight={700} fill="#b45309">p = 0.8</text>
+              <Row dist={dist} kept={K} y={ROWS_Y[0]} name="top-k=2" />
+              <Row dist={dist} kept={keptByP(dist)} y={ROWS_Y[1]} name="top-p=0.8" />
+              <text x={LEFT} y={20} fontSize={11} fill="#64748b">누적 0</text>
+              <text x={RIGHT} y={20} textAnchor="end" fontSize={11} fill="#64748b">1.0</text>
+            </svg>
+            <ul className="mt-2 space-y-1 text-sm sm:hidden">
+              {[K, keptByP(dist)].map((kept, row) => (
+                <li key={row}>
+                  <strong>{row === 0 ? "top-k=2" : "top-p=0.8"}</strong>
+                  {" · "}{LETTERS.slice(0, kept).join("·")} · 누적 {fmtSum(cumulative(dist)[kept - 1])}
+                </li>
+              ))}
+            </ul>
+          </>
         );
       }}
     />

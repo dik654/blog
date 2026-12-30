@@ -20,7 +20,7 @@ const raw = (i: number, j: number) => (i === j ? 0.62 : 0.12 + ((i * 3 + j * 7) 
 
 export default function SoftmaxViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
-  const step = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const step = scenes.active;
   const t = step >= 1 ? 14 : 1;
   const value = (i: number, j: number) => {
     if (step === 0) return raw(i, j);

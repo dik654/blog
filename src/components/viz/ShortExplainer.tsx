@@ -715,7 +715,7 @@ export default function ShortExplainer({
             />
             {articleHead && toolbar}
           </div>
-          <AnimatedSceneControls {...scene} labels={labels} keepStepFocus={articlePlayer} />
+          <AnimatedSceneControls {...scene} labels={labels} />
           <StaticSceneList labels={labels} notes={notes} />
         </div>
       </div>

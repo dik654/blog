@@ -109,7 +109,7 @@ export default function RegionAgnosticInferenceRoutingArticle() {
 
         <TermBreakdown
           title="어느 쪽 길에 두어야 하는가"
-          description="판단 기준은 중요도가 아니라 얼마나 자주 바뀌어도 되는가다."
+          description="경로를 정할 때는 중요도를 따지지 않는다. 얼마나 자주 바뀌어도 되는지가 기준이다."
           items={[
             {
               term: "요청 경로",

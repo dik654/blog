@@ -55,6 +55,53 @@ async function settle(page) {
   });
 }
 
+// 절 첫 그림은 글 맨 위 그림과 다른 레이아웃을 쓴다. 양 끝에서 꺼지는 버튼이 초점을 잃기 쉽다.
+async function checkSectionFocus(page, run) {
+  const row = '#root [data-article-content] section#overview > h2 + figure [data-viz-mobile-controls]';
+  const controls = page.locator(row);
+  await controls.waitFor();
+  const arrows = controls.locator("button");
+  const count = await controls.evaluate((element) =>
+    element.parentElement.querySelectorAll("[data-viz-desktop-controls] [aria-pressed]").length,
+  );
+  assert.ok(count > 1, "여러 장면이 있는 절 그림이 필요하다.");
+  await controls.scrollIntoViewIfNeeded();
+  await arrows.nth(2).focus();
+  await settle(page);
+  const states = [];
+  run.sectionControls = states;
+  async function expectFocus(index, target) {
+    const state = await controls.evaluate((element) => ({
+      selected: [...element.parentElement.querySelectorAll("[data-viz-desktop-controls] [aria-pressed]")]
+        .findIndex((button) => button.getAttribute("aria-pressed") === "true"),
+      focused: [...element.querySelectorAll("button")].indexOf(document.activeElement),
+      enabled: document.activeElement.matches("button:enabled"),
+      y: scrollY,
+    }));
+    states.push(state);
+    assert.equal(state.selected, index, "절 그림 장면이 다르다.");
+    assert.equal(state.focused, target, "절 그림의 화살표에서 초점이 빠졌다.");
+    assert.ok(state.enabled && Math.abs(state.y - states[0].y) <= 1, "사용할 수 없는 버튼이거나 문서가 움직였다.");
+  }
+  await expectFocus(0, 2);
+  for (let i = 1; i < count; i++) {
+    await page.keyboard.press("Enter");
+    await expectFocus(i, i === count - 1 ? 0 : 2);
+  }
+  for (let i = count - 2; i >= 0; i--) {
+    await page.keyboard.press("Space");
+    await expectFocus(i, i === 0 ? 2 : 0);
+  }
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const play = arrows.nth(1);
+  await page.waitForFunction((s) => !document.querySelectorAll(s + " button")[1].disabled, row);
+  await play.focus();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForFunction((s) => document.querySelectorAll(s + " button")[1].disabled, row);
+  await expectFocus(0, 2);
+}
+
+
 async function check(page, run) {
   const { slug, count, width, height, section, mode, tab } = run;
   const timed = mode === "autoplay";
@@ -271,6 +318,7 @@ for (const engine of engines) {
         page.on("pageerror", (error) => run.failures.push(error.message));
         if (mode !== "touch") run.tab = await tabKey(page);
         await check(page, run);
+        if (mode === "keyboard") await checkSectionFocus(page, run);
       } catch (error) {
         run.failures.push(String(error.message).slice(0, 300));
       } finally {

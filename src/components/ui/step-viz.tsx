@@ -125,7 +125,7 @@ export default function StepViz({ steps, children }: Props) {
                 단계별 해설
               </p>
               <p className="text-xs font-semibold text-foreground/75">
-                단계를 선택해 변화 과정을 따라가세요
+                단계를 골라 변화를 살펴본다
               </p>
             </div>
           </div>

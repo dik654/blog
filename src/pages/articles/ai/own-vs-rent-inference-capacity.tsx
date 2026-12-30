@@ -216,7 +216,7 @@ export default function OwnVsRentInferenceCapacityArticle() {
 
           <CalculationWalkthrough
             title="계산 장부 · 한 달에 파는 토큰과 100만 토큰당 단가"
-            question="GPU 8장 한 대를 한 달 돌리면 몇 토큰을 팔 수 있고, 월 비용을 나누면 100만 토큰당 얼마인가요?"
+            question="GPU 8장을 장착한 서버 한 대를 한 달 돌리면 몇 토큰을 팔 수 있을까? 월 비용과 판매량으로 계산한 100만 토큰당 단가는 얼마일까?"
             scope="설명용 가정이다. 장당 초당 2,500토큰, 가동률 60퍼센트, 30일, 월 비용 14,650달러. 실제 값은 자기 환경에서 다시 정한다."
             steps={[
               { label: "한 대의 초당 처리량", expression: "8 × 2,500", result: "20,000 토큰/초", reason: "장당 처리량에 장수를 곱한 최대치다." },

@@ -19,7 +19,7 @@ const OK = "#10b981";
 
 export default function ResizeViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
-  const step = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const step = scenes.active;
   return (
     <VizFrame
       eyebrow="전처리"

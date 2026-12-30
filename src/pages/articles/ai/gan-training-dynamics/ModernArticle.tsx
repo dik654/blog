@@ -211,7 +211,7 @@ export default function GanTrainingDynamicsArticle() {
           에서 이어진다.
         </p>
         <div data-viz="gan-training-concept-ladder">
-          <ConceptLadderViz
+          <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
             title="Training dynamics는 update 경계에서 failure 진단까지 이어진다"
             description="두 optimizer의 소유권을 고정한 뒤 gradient path와 game dynamics를 읽고, 마지막에 coverage를 검사한다."
             steps={[

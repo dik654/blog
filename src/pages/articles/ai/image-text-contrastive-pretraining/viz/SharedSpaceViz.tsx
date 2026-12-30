@@ -19,7 +19,7 @@ const MUTED = "#94a3b8";
 
 export default function SharedSpaceViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
-  const step = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const step = scenes.active;
   const pairs = [
     { ix: 306, iy: 72, tx: 348, ty: 96 },
     { ix: 290, iy: 120, tx: 336, ty: 130 },

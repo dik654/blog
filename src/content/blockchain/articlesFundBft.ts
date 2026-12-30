@@ -21,43 +21,43 @@ export const fundamentalsArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 서명을 확인했는데도 왜 합의가 필요할까요?"
+    "title": "1. 서명을 확인했는데도 왜 합의가 필요할까?"
   },
   {
     "id": "black-box",
-    "title": "2. 한 후보를 선택하려면 어떤 판단을 나눠야 할까요?"
+    "title": "2. 후보 하나를 고르려면 어떤 판단을 거쳐야 할까?"
   },
   {
     "id": "case",
-    "title": "3. 같은 네 참여자의 영향력을 어떻게 비교할까요?"
+    "title": "3. 네 사람의 몫과 보낸 사람의 잔액은 어떻게 다를까?"
   },
   {
     "id": "parts",
-    "title": "4. 후보를 만드는 일과 검사하는 일은 왜 나눌까요?"
+    "title": "4. 후보를 만드는 일과 검사하는 일은 왜 나눌까?"
   },
   {
     "id": "why-parts",
-    "title": "5. 이름 수로 투표하면 왜 안 될까요?"
+    "title": "5. 이름 수로 투표하면 왜 안 될까?"
   },
   {
     "id": "names",
-    "title": "6. PoW와 PoS는 무엇을 다르게 비용으로 묶을까요?"
+    "title": "6. PoW와 PoS는 무엇을 기준으로 영향력을 정할까?"
   },
   {
     "id": "trace",
-    "title": "7. 같은 송금이 두 방식에서 어디까지 같고 어디서 갈릴까요?"
+    "title": "7. 같은 송금을 처리할 때 두 방식은 어디서 갈릴까?"
   },
   {
     "id": "pow",
-    "title": "8. A가 이름을 100개 만들면 계산 몫도 늘까요?"
+    "title": "8. A가 이름을 100개 만들면 계산 몫도 늘까?"
   },
   {
     "id": "pos",
-    "title": "9. 지분 40이면 D가 매번 제안자가 될까요?"
+    "title": "9. 지분이 40이면 D가 매번 제안자로 뽑힐까?"
   },
   {
     "id": "comparison",
-    "title": "10. PoW와 PoS를 에너지와 속도만으로 비교하면 될까요?"
+    "title": "10. 에너지와 속도만으로 PoW와 PoS를 비교할 수 있을까?"
   }
 ],
     component: () => import("@/pages/articles/blockchain/consensus-mechanisms"),

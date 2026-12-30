@@ -23,7 +23,7 @@ export default function IndustrialRevolutionWagesAndEnergyArticle() {
         <h2 className="mb-6 text-2xl font-bold">1. 발명 목록보다 기계를 살 이유와 그 결과</h2>
         <ShortExplainer spec={OVERVIEW_SPEC} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="text-lg leading-8">증기기관과 방적기를 차례로 늘어놓으면 무엇이 새로 나왔는지는 알 수 있다. 그런데 왜 하필 그 지역, 그 시기에 사람들이 돈을 주고 그 기계를 샀는지는 잘 보이지 않는다. 기계가 사람의 일을 줄여 주더라도 노동이 싸고 연료가 비싼 곳에서는 기업이 손해를 볼 수 있으니까.</p>
+          <p className="text-lg leading-8">증기기관과 방적기를 차례로 늘어놓으면 무엇이 새로 나왔는지는 알 수 있다. 그런데 왜 하필 그 지역, 그 시기에 사람들이 돈을 주고 그 기계를 샀는지는 잘 보이지 않는다. 기계가 사람의 일을 줄여 주더라도 노동이 싸고 연료가 비싼 곳에서는 기업이 손해를 볼 수 있기 때문이다.</p>
           <p className="leading-8">그래서 18세기 후반부터 19세기 전반까지 영국의 산업화를 임금과 에너지 가격에서 시작해 투자, 생산성, 생활 수준 차례로 따라가 본다. 영국은 임금이 높고 에너지가 쌌다는 설명을 중요한 가설로 다루지만, 그것 하나로 제국과 교역, 기술 지식, 제도, 지역과 성별의 차이까지 지워 버리지는 않는다.</p>
         </div>
         <p data-stage-bridge="overview" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
@@ -80,7 +80,7 @@ export default function IndustrialRevolutionWagesAndEnergyArticle() {
         <h2 className="mb-6 text-2xl font-bold">5. 생산이 늘면 생활도 같은 속도로 나아질까</h2>
         <GainToLivingPathViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-8">노동자 한 명이 한 시간에 만드는 양이 늘면 길게 보아 나눌 재화가 많아질 여지가 생긴다. 하지만 실제 몫을 정하는 것은 기계를 누가 소유하는지, 노동시장이 얼마나 팽팽한지, 노동자가 뭉칠 수 있는지, 식품과 주거비가 어떻게 움직이는지다.</p>
+          <p className="leading-8">노동자 한 명이 한 시간에 만드는 양이 늘면 길게 보아 나눌 재화가 많아질 여지가 생긴다. 하지만 실제로 돌아가는 몫은 기계를 누가 소유하는지, 노동시장이 얼마나 팽팽한지에 따라 달라진다. 노동자가 뭉칠 수 있는지, 식품 가격과 주거비가 어떻게 움직이는지도 중요하다.</p>
           <p className="leading-8">명목임금, 곧 손에 쥔 돈의 액수가 올라도 빵값과 집세가 더 빨리 오르면 살 수 있는 양은 오히려 줄 수 있다. 성인 남성 한 사람의 임금만 들여다보면 여성과 아동이 일해서 지탱한 가구소득도 놓치게 된다. 산업화의 생활 수준 논쟁이 숫자 하나로 끝나지 않는 까닭이 여기 있다.</p>
         </div>
         <p data-stage-bridge="need" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">

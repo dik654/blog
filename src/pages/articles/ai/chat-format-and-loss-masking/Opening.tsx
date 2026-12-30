@@ -25,7 +25,7 @@ export default function Opening() {
             모델이 배우는 것은 파일에 적힌 글이 아니라 템플릿을 지나 나온 토큰 열이고, 그중 어느 칸에 손실을 걸었느냐에 따라 무엇을 배우는지가 정해진다. 그래서 파일 한 줄이 어떻게 생겼는지부터 보고, 템플릿이 만든 문자열을 풀어 읽은 다음, 손실이 걸리는 자리를 하나씩 확인해 간다.
           </p>
           <p className="leading-7">
-            손실을 응답에만 거는 이유 자체는 <Link to="/cs/ai/supervised-fine-tuning#response-loss">지도 미세조정</Link>에, 토크나이저의 동작은 <Link to="/cs/ai/tokenizer">토크나이저</Link>에 있으니 여기서는 파일과 토큰 열 사이에서 실제로 무엇을 눈으로 확인하는지만 다룬다. 자료를 어디서 얼마나 모을지는 <Link to="/cs/ai/finetuning-data-sourcing">자료 모으기 ①</Link>에서, 점검을 지난 자료를 학습에 넘기는 일은 <Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>에서 이어진다.
+            손실을 응답에만 거는 이유 자체는 <Link to="/cs/ai/supervised-fine-tuning#response-loss">지도 미세조정</Link>에, 토크나이저의 동작은 <Link to="/cs/ai/tokenizer">토크나이저</Link>에 있으니 여기서는 파일과 토큰 열 사이에서 실제로 무엇을 눈으로 확인하는지만 다룬다. 자료를 어디서 얼마나 모을지는 <Link to="/cs/ai/finetuning-data-sourcing">자료 모으기 ①</Link>에서, 점검을 지난 자료를 학습에 넘기는 일은 「<Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>」에서 이어진다.
           </p>
         </div>
         <ContentBoundary article="chat-format-and-loss-masking" />

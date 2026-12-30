@@ -358,8 +358,8 @@ export default function TripletMetricLearningArticle() {
         <div className="not-prose my-8"><ShortExplainer spec={TRIPLET_RETURN} /></div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Triplet loss가 묻는 것은 절대 좌표가 아니라, 같은 anchor에서 positive와
-            negative의 순서가 margin을 만족하는가다. 다만 어떤 negative가 그 식에
+            Triplet loss는 절대 좌표를 따지지 않는다. 같은 anchor에서 positive와
+            negative까지의 거리를 비교해 그 차이가 margin 조건을 만족하는지 확인한다. 다만 어떤 negative가 그 식에
             들어갈지는 별도의 mining 과정이 정한다. 관계가 틀린 후보부터 빼고
             같은 distance convention에서 난이도를 분류해야 계산의 뜻이 유지된다.
           </p>

@@ -31,7 +31,7 @@ export default function Card() {
             모델 카드는 저장소의 README.md이며, 맨 위의 YAML 부분이 license, base_model, datasets, language 같은 필드를 담고 있어 허브가 필터와 화면을 그리는 데 쓴다. 이 필드를 본문 설명보다 먼저 보는 까닭은 기계가 읽는 값이라 쓴 사람이 대충 적기 어렵고, 3절의 조회 코드가 읽은 것도 이 값이기 때문이다.
           </p>
           <p className="leading-7">
-            그다음 볼 곳은 이 모델이 누구의 미세조정판인가다. Gemma 4 12B 지시판의 메타데이터는 base_model이 사전학습판인 google/gemma-4-12B이고, 허브 문서에 따르면 이 관계는 finetune, adapter, quantized, merge 중 하나로 표시된다. 내 어댑터를 어느 쪽에 얹을지 정하는 근거가 여기서 나온다.
+            다음으로 어느 모델을 미세조정해 이 모델을 만들었는지 확인한다. Gemma 4 12B 지시판의 메타데이터는 base_model이 사전학습판인 google/gemma-4-12B이고, 허브 문서에 따르면 이 관계는 finetune, adapter, quantized, merge 중 하나로 표시된다. 내 어댑터를 어느 쪽에 얹을지 정하는 근거가 여기서 나온다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">

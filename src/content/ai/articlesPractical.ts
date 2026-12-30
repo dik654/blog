@@ -1192,7 +1192,7 @@ export const embeddingArticles: Article[] = [
   },
   {
     slug: "image-embedding-pipeline",
-    title: "이미지 임베딩은 전처리와 풀링에서 대부분 갈립니다",
+    title: "이미지 임베딩의 차이는 대부분 전처리와 풀링에서 생긴다",
     subcategory: "ai-practical-embedding",
     sections: [
       { id: "overview", title: "사진 한 장이 벡터가 되기까지 결정이 세 번 있다" },

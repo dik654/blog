@@ -27,8 +27,8 @@ export function Cell({ top, bottom, tone = "none", dashed = false, className = "
       className={`flex min-h-9 min-w-0 flex-col items-center justify-center rounded-sm border px-0 py-0.5 text-center leading-4 ${dashed ? "border-dashed" : ""} ${strong ? "font-bold" : ""} ${className}`}
       style={TONE[tone]}
     >
-      <span className="block whitespace-nowrap font-mono text-[11px] sm:text-xs">{top}</span>
-      {bottom !== undefined && <span className="block font-mono text-[10px] leading-3 text-muted-foreground">{bottom}</span>}
+      <span className="block whitespace-nowrap font-mono text-[12px] sm:text-xs">{top}</span>
+      {bottom !== undefined && <span className="block font-mono text-[12px] leading-4 sm:text-xs text-muted-foreground">{bottom}</span>}
     </span>
   );
 }

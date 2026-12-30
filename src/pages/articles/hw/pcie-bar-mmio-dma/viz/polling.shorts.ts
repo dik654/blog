@@ -27,13 +27,13 @@ export const POLLING_COST_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "dev", to: "cpu", kind: "request" }],
         highlight: ["cpu"],
       },
-      takeaway: "**문맥 전환** 값을 완료마다 치른다",
-      narration: "장치가 완료를 알릴 때마다 CPU는 하던 일을 멈추고 문맥 전환을 한 뒤 핸들러를 돌린다. 완료가 가끔이면 이쪽이 효율적이다.",
+      takeaway: "완료 알림을 받을 때마다 **문맥 전환** 비용이 든다",
+      narration: "장치가 완료를 알릴 때마다 CPU는 하던 일을 멈추고 문맥 전환을 한 뒤 핸들러를 실행한다. 완료 알림이 드물 때는 이 방식이 효율적이다.",
       mentions: ["장치", "CPU", "문맥 전환"],
     },
     {
       label: "100만 건",
-      title: "초당 100만 건이면 코어 두 개어치가 든다",
+      title: "초당 100만 건을 처리하려면 코어 두 개가 필요하다",
       subtitle: "건당 2µs라고 가정한다",
       diagram: {
         nodes: [DEV("초당 100만 건"), CPU("핸들러 실행"), IRQ("코어 2개어치", "warn")],
@@ -42,7 +42,7 @@ export const POLLING_COST_SHORT: ShortExplainerSpec = {
         highlight: ["irq"],
       },
       takeaway: "100만 건 × 2µs는 **코어 2개**어치다",
-      narration: "100만 건에 2µs를 곱하면 1초마다 2.0초의 CPU 시간이 들어 인터럽트 처리만으로 코어 2개어치다. 2µs와 100만 건은 설명용 가정이다.",
+      narration: "100만 건에 2µs를 곱하면 1초 동안 필요한 CPU 시간이 2.0초다. 인터럽트 처리에만 코어 2개가 필요하다. 2µs와 100만 건은 설명용 가정이다.",
       mentions: ["100만 건", "인터럽트", "코어 2개"],
     },
     {

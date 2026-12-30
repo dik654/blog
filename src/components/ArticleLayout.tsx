@@ -12,7 +12,7 @@ export default function ArticleLayout({ title, children }: Props) {
   const sections = useAutoSections(articleRef);
 
   return (
-    <div className="flex">
+    <div className="flex @container/article">
       <article ref={articleRef} className="min-w-0 flex-1">
         <h1 className="mb-8 max-sm:has-[+[data-book-position]]:mb-2 break-words text-2xl font-bold tracking-tight [overflow-wrap:anywhere] sm:break-keep sm:text-3xl sm:[overflow-wrap:normal]">
           {title.split(/([·:—/])/g).map((part, index) =>
@@ -26,7 +26,7 @@ export default function ArticleLayout({ title, children }: Props) {
         </h1>
         <div>{children}</div>
       </article>
-      <aside className="hidden w-64 shrink-0 ml-10 xl:block">
+      <aside className="hidden w-64 shrink-0 ml-10 xl:@min-[46.5rem]/article:block">
         <div className="sticky top-20">
           {sections.length > 0 && <TableOfContents sections={sections} />}
         </div>

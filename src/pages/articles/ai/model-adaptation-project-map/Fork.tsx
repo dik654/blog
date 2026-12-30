@@ -75,7 +75,7 @@ export default function Fork() {
         <ShortExplainer spec={MAP_MATERIALS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            수단을 골랐다면 다음 물음은 몇 건이 필요한가보다 한 건이 어떤 모양인가다. 같은 도서관 규정에서 출발해도 네 수단이 요구하는 파일 한 줄은 전혀 다르다. 아래는 모두 직접 만든 가상 줄이다.
+            수단을 골랐다면 몇 건이 필요한지 세기 전에 한 건을 어떤 형식으로 적을지 살펴본다. 같은 도서관 규정에서 출발해도 네 수단이 요구하는 파일 한 줄은 전혀 다르다. 아래는 모두 직접 만든 가상 줄이다.
           </p>
         </div>
         <pre className={PRE}>

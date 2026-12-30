@@ -575,7 +575,7 @@ s_t&=\underbrace{-\frac{d_t}{\sigma_t^2}}_{\substack{\text{방향을 뒤집고}\
           </CitationBlock>
         </div>
         <div data-viz="diffusion-foundation-concepts">
-          <ConceptLadderViz
+          <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
             title="이산 확산의 최소 개념 사다리"
             description="두 과정을 분리하고, 가우시안 쌍을 만든 뒤, 예측 대상과 점수를 잇는다."
             steps={[

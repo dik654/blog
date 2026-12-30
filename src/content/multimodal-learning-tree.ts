@@ -24,9 +24,9 @@ export const MULTIMODAL_LEARNING_NODES: readonly MultimodalLearningNode[] = [
     parentHref: "/cs/ai/vision-transformer#patch-embedding",
     parentLabel: "Vision Transformer · patch sequence",
     question:
-      "이미지의 patch 표현은 어떤 변환을 거쳐 LLM의 text token과 한 sequence에서 처리될까요?",
+      "이미지 패치의 표현은 어떤 변환을 거쳐 LLM의 텍스트 토큰과 한 시퀀스에서 처리될까?",
     closure:
-      "Vision encoder가 만든 patch 표현을 connector가 LLM hidden 차원과 결합 방식에 맞게 바꾸고, 생성형 VLM은 그 visual token과 text token을 함께 처리합니다.",
+      "시각 인코더가 패치 표현을 만들면 연결 모듈이 이를 LLM의 은닉 차원과 결합 방식에 맞게 바꾼다. 생성형 VLM은 이렇게 만든 시각 토큰과 텍스트 토큰을 함께 처리한다.",
   },
   {
     id: "retrieval-grounding",

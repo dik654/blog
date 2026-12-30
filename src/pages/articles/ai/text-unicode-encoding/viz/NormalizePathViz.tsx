@@ -50,7 +50,7 @@ export default function NormalizePathViz() {
       {scene.rows.map((row) => (
         <div key={row.title} className="min-w-0">
           <p className="mb-1 text-xs text-muted-foreground">{row.title}</p>
-          <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${row.cols}, minmax(0, 1fr))`, columnGap: row.cols === 14 ? "1px" : undefined }}>
+          <div className="grid gap-px" style={{ gridTemplateColumns: `repeat(${row.cols}, minmax(0, 1fr))` }}>
             {row.cells.map((cell, index) => (
               <Cell key={index} top={cell.top} bottom={cell.bottom} tone={cell.tone ?? "none"} dashed={cell.top.startsWith("◌")} />
             ))}
@@ -74,7 +74,7 @@ export default function NormalizePathViz() {
               const skipped = SCENES[active].skip && index === 3;
               const current = SCENES[active].stage === index;
               return (
-                <span key={stage} className={`min-w-0 rounded-sm border px-0.5 py-1.5 text-center text-[11px] leading-4 sm:text-xs ${current ? "border-primary bg-primary/15 font-bold" : "border-border text-muted-foreground"} ${skipped ? "border-dashed line-through" : ""}`}>
+                <span key={stage} className={`min-w-0 rounded-sm border px-0.5 py-1.5 text-center text-xs leading-4 ${current ? "border-primary bg-primary/15 font-bold" : "border-border text-muted-foreground"} ${skipped ? "border-dashed line-through" : ""}`}>
                   {stage}
                 </span>
               );

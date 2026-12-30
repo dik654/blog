@@ -1,25 +1,15 @@
-import {
-  DistributedFrame,
-  Ledger,
-} from "../../distributed-systems/viz/DistributedVizPrimitives";
+import VizFrame from "@/components/viz/VizFrame";
+import { ShareBars } from "./ParticipationViz";
 
 export default function PoSValidatorViz() {
   return (
-    <DistributedFrame
-      eyebrow="Stake weighting"
-      title="Stake 비율은 장기 선택 확률이지 매 slot 당첨 보장이 아니다"
-      description="검증 가능한 randomness와 protocol state가 proposer·committee를 정하고, attestation weight가 fork choice·finality 입력이 됩니다."
-      note="Validator 수와 stake weight는 다릅니다. 한 운영자가 여러 validator key를 가져도 경제적 영향력은 protocol이 인정한 effective stake로 계산합니다."
+    <VizFrame
+      eyebrow="지분에 비례해 한 명을 뽑는 예 (가정)"
+      title="D를 뽑을 확률은 40%다"
+      description="전체 지분은 100이다. 막대 한 칸이 지분 10이고 P(select)는 이번에 제안자로 뽑힐 확률이다."
+      note="B가 뽑힐 확률은 A의 두 배다. D가 가장 유리해도 한 번의 제안 차례(slot)에는 다른 사람이 뽑힐 수 있다."
     >
-      <Ledger
-        columns={4}
-        items={[
-          { label: "A", title: "Stake 10", body: "전체 100 중 10의 weight를 가집니다.", example: "P(select)=0.10" },
-          { label: "B", title: "Stake 20", body: "A보다 두 배의 장기 선택 확률을 가집니다.", example: "P(select)=0.20" },
-          { label: "C", title: "Stake 30", body: "한 번의 slot에서는 선택되지 않을 수도 있습니다.", example: "P(select)=0.30" },
-          { label: "D", title: "Stake 40", body: "가장 크지만 매 slot의 proposer가 되는 것은 아닙니다.", example: "P(select)=0.40" },
-        ]}
-      />
-    </DistributedFrame>
+      <ShareBars probability />
+    </VizFrame>
   );
 }

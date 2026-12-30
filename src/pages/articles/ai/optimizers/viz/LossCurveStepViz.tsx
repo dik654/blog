@@ -11,7 +11,7 @@ const SCENES: readonly ShellScene[] = [
 ];
 
 const W = 360;
-const H = 226;
+const H = 234;
 const BASE = 192;
 const TOP = 18;
 const X_MIN = -6;

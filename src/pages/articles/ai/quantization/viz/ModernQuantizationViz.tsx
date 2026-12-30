@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
@@ -29,7 +29,7 @@ function LessonScene({
     loop: false,
     autoPlay: false,
   });
-  const active = controls.reducedMotion ? labels.length - 1 : controls.active;
+  const active = controls.active;
   return (
     <VizFrame
       title={title}
@@ -53,7 +53,9 @@ function LessonScene({
             {labels[active]}
           </h3>
           <div data-viz-canvas className="mt-5 min-w-0">
-            {children(active)}
+            <MotionConfig transition={controls.reducedMotion ? { duration: 0 } : undefined}>
+              {children(active)}
+            </MotionConfig>
           </div>
           <p className="mt-4 min-h-[7.25rem] border-l border-primary/50 pl-4 text-sm leading-6 text-muted-foreground sm:min-h-[3.5rem]">
             {notes[active]}

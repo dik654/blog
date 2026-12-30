@@ -184,7 +184,7 @@ export function Step1() {
         fontWeight={700}
         fill={C.tp}
       >
-        TP all-reduce — router 선택과 무관
+        TP all-reduce는 라우팅과 무관
       </text>
 
       {edges.map((e, i) => (
@@ -293,7 +293,7 @@ export function Step2() {
         fontWeight={700}
         fill={C.ep}
       >
-        Dispatch — 라우팅 결과대로 비대칭 흩뿌림
+        Dispatch에서 토큰이 한쪽에 쏠림
       </text>
 
       {edges.map((e, i) => {
@@ -383,7 +383,7 @@ export function Step3() {
         fontWeight={700}
         fill={C.ep}
       >
-        Combine — 결과가 같은 불균형으로 되돌아옴
+        Combine에서도 같은 불균형이 나타남
       </text>
 
       {edges.map((e, i) => {
@@ -476,10 +476,10 @@ export function Step4() {
   return (
     <g>
       <text x={120} y={20} textAnchor="middle" fontSize={9} fontWeight={700} fill={C.tp}>
-        TP — degree·알고리즘 영향
+        TP는 병렬도와 알고리즘에 좌우
       </text>
       <text x={365} y={20} textAnchor="middle" fontSize={9} fontWeight={700} fill={C.ep}>
-        EP — 라우팅 쏠림 따라 가변
+        EP는 라우팅 쏠림에 좌우
       </text>
 
       <line x1={30} y1={40} x2={30} y2={150} stroke="var(--border)" strokeWidth={0.8} />
@@ -569,7 +569,7 @@ export function Step5() {
       <ModuleBox x={95} y={88} w={50} h={26} label="NVSwitch" sub="균일" color={C.nvswitch} />
 
       <text x={120} y={196} textAnchor="middle" fontSize={7} fill={C.nvswitch}>
-        고대역폭 fabric — 쏠림 영향 완화
+        고대역폭 망에서 쏠림 영향 완화
       </text>
 
       {/* ── 오른쪽: PCIe 2-way — 특정 링크 포화 ── */}
@@ -609,7 +609,7 @@ export function Step5() {
       />
 
       <text x={365} y={196} textAnchor="middle" fontSize={7} fill={C.pcie}>
-        PCIe 2-way — 쏠리면 이 링크만 포화
+        PCIe 2-way에서 쏠린 링크만 포화
       </text>
     </g>
   );

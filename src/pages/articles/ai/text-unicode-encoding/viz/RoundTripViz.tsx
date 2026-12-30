@@ -23,14 +23,14 @@ const SCENES: readonly TripScene[] = [
 ];
 
 function Node({ text, tone }: { text: string; tone: "plain" | "end" }) {
-  return <span className={`flex min-h-14 min-w-0 items-center justify-center rounded-sm border p-1.5 text-center font-mono text-[11px] leading-4 sm:text-xs ${tone === "end" ? "border-primary bg-primary/10 font-bold" : "border-border"}`}>{text}</span>;
+  return <span className={`flex min-h-14 min-w-0 items-center justify-center rounded-sm border p-1.5 text-center font-mono text-xs leading-4 ${tone === "end" ? "border-primary bg-primary/10 font-bold" : "border-border"}`}>{text}</span>;
 }
 
 function Step({ text, back = false }: { text: string; back?: boolean }) {
   return (
-    <span className="flex min-w-0 flex-col items-center justify-center text-center text-[10px] leading-3 text-muted-foreground sm:text-[11px]">
+    <span className="flex min-w-0 flex-col items-center justify-center text-center text-xs leading-4 text-muted-foreground">
       <span className="block">{text}</span>
-      <span aria-hidden className="mt-1 block font-mono text-sm text-foreground">{back ? "←" : "→"}</span>
+      <span aria-hidden className="mt-1 block rotate-90 font-mono text-sm text-foreground @min-[19rem]:rotate-0">{back ? "←" : "→"}</span>
     </span>
   );
 }
@@ -40,15 +40,15 @@ export default function RoundTripViz() {
     <SceneShell
       eyebrow="한 바퀴의 기준"
       title="무엇을 비교하느냐에 따라 ‘돌아왔다’의 뜻이 달라진다"
-      description="왼쪽에서 출발해 오른쪽 값과 비교한다. 굵은 두 칸이 검사마다 같아야 하거나 구별해야 할 대상이다."
+      description="굵은 첫 칸과 끝 칸에서 같아야 할 값과 구별할 값을 확인한다."
       note={"b는 바이트열, s는 문자열, N은 선택한 정규화다. 여기서는 NFC를 쓴다. 원문 Ae\u0301가😀는 11바이트다. NFC로 e와 악센트를 합치면 코드 포인트 4개, 10바이트가 된다."}
       ariaLabel="원시 byte, 정규형, 재정규화, 전체 경로, 자소군 검사의 비교 대상"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
         return (
-          <div className="min-w-0">
-            <div className="grid grid-cols-[minmax(0,1fr)_2.75rem_minmax(0,1fr)_2.75rem_minmax(0,1fr)] gap-1 sm:grid-cols-[minmax(0,1fr)_4.5rem_minmax(0,1fr)_4.5rem_minmax(0,1fr)]">
+          <div className="@container min-w-0">
+            <div className="grid grid-cols-1 gap-1 @min-[19rem]:grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)_3rem_minmax(0,1fr)]">
               <Node text={scene.start} tone="end" />
               <Step text={scene.stepA} />
               <Node text={scene.middle} tone="plain" />

@@ -3892,7 +3892,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "문장이 red cat으로 줄면 cat의 반경 1 이웃이 어떻게 바뀌나요?",
+          "문장이 red cat으로 줄면 cat의 반경 1 이웃은 어떻게 바뀔까?",
         answerChecklist: [
           "제거 전에는 두 saw 위치가 이웃이다.",
           "제거 후에는 red 한 위치가 이웃이다.",
@@ -4068,7 +4068,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "등록된 run과 미등록 runs는 어떤 행을 읽고 어떤 두 숫자를 반환하나요?",
+          "등록된 run과 미등록 runs는 각각 어떤 행을 읽고 어떤 두 숫자를 반환할까?",
         answerChecklist: [
           "run은 전용 (8,0)과 bucket 2·2·4를 읽어 합 (16,3)을 4로 나누고 (4,0.75)를 돌려준다.",
           "runs는 전용 행 없이 bucket 2·2·3·0을 읽어 (7,4)/4=(1.75,1)을 돌려준다.",
@@ -4092,7 +4092,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 문장에서 run이 다른 의미로 쓰이면 같은 조회 함수의 결과도 바뀌나요?",
+          "두 문장에서 run이 다른 의미로 쓰이면 같은 조회 함수의 결과도 달라질까?",
         answerChecklist: [
           "파일과 문자열이 같으면 두 문맥 모두 (4,0.75)를 돌려준다.",
           "getWordVector는 문장의 다른 단어를 입력으로 받지 않는다.",
@@ -4103,7 +4103,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "눈에 같은 é를 두 Unicode 표현으로 주면 왜 다른 행을 읽나요?",
+        question: "눈으로 보기에 같은 é를 두 가지 Unicode 표현으로 주면 왜 다른 행을 읽을까?",
         answerChecklist: [
           "U+00E9는 코드 포인트 하나, U+0065 뒤 U+0301은 두 개다.",
           "고정 원문은 UTF-8 바이트를 훑으며 두 표현을 저절로 정규화하지 않는다.",
@@ -4133,7 +4133,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "벡터가 나오면 그 단어를 잘 표현했다고 보아도 되나요? 빈 문자열은 어떤가요?",
+          "벡터가 나오면 그 단어를 잘 표현했다고 보아도 될까? 빈 문자열은 어떨까?",
         answerChecklist: [
           "충돌로 다른 조각이 고친 행이나 거의 안 쓴 초기값도 숫자를 만들 수 있다.",
           "OOV를 처리한 비율은 의미 품질의 증거가 아니다.",
@@ -4160,7 +4160,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "bucket을 8개에서 4개로 줄이면 비용과 호환성은 어떻게 바뀌나요?",
+          "bucket을 8개에서 4개로 줄이면 비용과 호환성은 어떻게 달라질까?",
         answerChecklist: [
           "bucket 숫자 저장량은 64에서 32바이트로 줄지만 전체 메모리가 절반이라는 뜻은 아니다.",
           "un>의 나머지가 4에서 0으로 바뀐다.",
@@ -196481,7 +196481,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "거리에서 차이를 제곱한 뒤 제곱근을 취하는 이유를 같은 네 칸의 두 점으로 설명할 수 있나요?",
+          "같은 네 칸의 두 점을 이용해 거리를 구할 때 차이를 제곱한 뒤 제곱근을 취하는 이유를 어떻게 설명할까?",
         answerChecklist: [
           "좌표 차이의 부호가 합에서 상쇄되지 않게 제곱한다.",
           "제곱합의 제곱근은 원래 좌표의 단위로 돌아온다.",
@@ -196493,7 +196493,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "독립 이진 좌표의 D=4와 D=1000에서 무엇의 상대 표준편차가 줄며, 복사된 좌표에는 왜 그대로 적용할 수 없나요?",
+          "독립 이진 좌표에서 D=4일 때와 D=1000일 때를 비교하면 무엇의 상대 표준편차가 줄어들까? 복사한 좌표에는 왜 그대로 적용할 수 없을까?",
         answerChecklist: [
           "제곱거리 H의 평균은 D/2, 분산은 D/4이다.",
           "상대 표준편차 1/√D는 각각 50%와 약 3.162%이다.",
@@ -196506,7 +196506,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "JL 정리의 보존 대상과 충분 차원을 바꾸는 설정을 설명할 수 있나요?",
+          "JL 정리는 무엇을 보존하고 어떤 설정에 따라 충분한 차원이 달라질까?",
         answerChecklist: [
           "고정한 유한 점 집합의 모든 쌍의 제곱거리를 (1±ε) 안에 둔다.",
           "일반 길이에는 √(1±ε)가 대응한다.",
@@ -196520,7 +196520,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ImageNet의 150,528과 26–43은 무엇을 세며 어떤 조건이 붙나요?",
+          "ImageNet의 150,528과 26–43은 각각 무엇을 세며 어떤 조건이 붙을까?",
         answerChecklist: [
           "224×224×3=150,528은 색상 좌표 수이다.",
           "26,38,43,43은 이웃 수 3,5,10,20에서 얻은 추정치이다.",
@@ -196533,7 +196533,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "낮은 계수 표현과 잠재 표현, 병목을 같은 한 칸 사례에 연결해 구별할 수 있나요?",
+          "같은 한 칸 사례에서 낮은 계수 표현, 잠재 표현, 병목을 어떻게 구분할까?",
         answerChecklist: [
           "낮은 계수 표현은 작은 행렬들의 곱으로 표현하는 방법이다.",
           "잠재 표현은 모델 내부에서 얻은 표현이며 반드시 저차원은 아니다.",
@@ -196546,7 +196546,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "데이터 자유도보다 좁은 통로의 한계를 말할 때 어떤 조건과 예외를 구분해야 하나요?",
+          "데이터의 자유도보다 좁은 통로의 한계를 설명할 때 어떤 조건과 예외를 구분해야 할까?",
         answerChecklist: [
           "연속적인 데이터 모양 전체의 매끄러운 정확 부호화·복원을 다룬다고 명시한다.",
           "중간 폭 r은 합성 미분의 rank를 r 이하로 제한하므로 더 많은 독립 방향을 보존하지 못한다.",
@@ -196559,7 +196559,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "JL 조건에서 ε를 반으로 줄였을 때 약 네 배라는 말의 근거와 한계를 계산할 수 있나요?",
+          "JL 조건에서 ε를 반으로 줄이면 약 네 배가 된다는 말의 근거와 한계를 계산으로 어떻게 보일까?",
         answerChecklist: [
           "작은 ε에서 분모 ε²/2가 주된 항이다.",
           "고정한 n과 확률 목표에서 ε가 반이면 대략 네 배이다.",
@@ -196572,7 +196572,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "JL의 목표 차원과 내재 차원은 왜 서로 다르며 네 점 사례가 무엇을 보여 주나요?",
+          "JL의 목표 차원과 내재 차원이 서로 다른 이유는 무엇일까? 네 점 사례는 무엇을 보여 줄까?",
         answerChecklist: [
           "JL은 고정한 점 수와 ε, 필요한 경우 δ를 이용한 일반 충분조건이다.",
           "내재 차원은 배후 데이터 모양의 국소 자유도이다.",
@@ -196587,7 +196587,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "직선과 원에서 행렬 rank와 내재 차원이 어떻게 다른가요?",
+        question: "직선과 원에서 행렬의 rank와 내재 차원은 어떻게 다를까?",
         answerChecklist: [
           "직선 p(t)는 내재 차원 1이며 서로 다른 표본의 중심화 행렬 rank도 1이다.",
           "중심화는 위치 이동과 변하는 방향을 구별한다.",
@@ -196599,7 +196599,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "SVD의 낮은 rank 표현은 언제 저장량을 줄이고 무엇을 보장하지 않나요?",
+          "SVD의 낮은 rank 표현은 언제 저장량을 줄이고 무엇을 보장하지 못할까?",
         answerChecklist: [
           "rank≤r의 표를 두 인자의 곱으로 적으면 r(m+n)개를 저장한다.",
           "r(m+n)<mn이어야 실제 감소이다.",
@@ -196731,7 +196731,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "7·11절에서 저장 소수부 bit 수가 늘면 정규수 정밀도와 machine epsilon은 각각 어떻게 바뀌나요?",
+          "7·11절에서 저장하는 소수부의 비트 수가 늘면 정규수의 정밀도와 machine epsilon은 각각 어떻게 바뀔까?",
         answerChecklist: [
           "저장 소수부 f와 숨은 1을 포함한 정규수 정밀도 p=f+1을 구별한다.",
           "f가 늘면 정밀도는 높아지고 ε=2^-f는 작아진다.",
@@ -196754,7 +196754,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "12절에서 softmax를 큰 입력 그대로 계산하면 어떤 실패가 가능한가요?",
+          "12절에서 큰 입력을 그대로 써서 softmax를 계산하면 어떤 문제가 생길 수 있을까?",
         answerChecklist: [
           "exp(1000)은 FP32와 binary64 범위를 넘는다.",
           "무한대를 반환하는 연산에서는 inf/inf가 NaN으로 이어질 수 있다.",
@@ -196790,7 +196790,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "15절에서 (3,4)+(5,)가 broadcasting되지 않는 이유는 무엇인가요?",
+          "15절에서 (3,4)+(5,)가 broadcasting되지 않는 이유는 무엇일까?",
         answerChecklist: [
           "끝 축의 크기 4와 5가 다르다.",
           "어느 쪽도 1이 아니므로 해당 규칙으로 짝지을 수 없다.",
@@ -285001,155 +285001,155 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/learned-sparse-attention": {
     entryLevel: false,
     entryNote:
-      "맥락 100만 칸에서 토큰 하나가 읽는 양에서 시작해 과거 8칸 중 2칸을 손으로 고르고, 읽는 바이트를 576 MiB에서 129.1 MiB로, 다시 33.1 MiB로 세어 가며 이득이 어디서 막히는지 같은 숫자로 따라갑니다.",
+      "맥락이 100만 칸일 때 토큰 하나가 읽는 양부터 확인한다. 과거 8칸 중 2칸을 손으로 고른다. 읽는 양이 576 MiB에서 129.1 MiB로, 다시 33.1 MiB로 줄어드는 계산에서 이득의 한계를 살펴본다.",
     coreIdea:
-      "값싼 점수기가 과거 모든 칸에 점수를 매겨 상위 k칸을 고르고 본 어텐션은 고른 칸만 읽습니다. 읽는 칸은 0.2%로 줄어도 점수기가 모든 키를 읽으므로 읽는 바이트는 4배 남짓만 줄고, 후보를 줄이는 압축과 층 사이 공유가 그 항을 더 줄이지만 저장 공간은 압축만이 줄입니다. 점수기가 틀리면 칸이 사라지고 학습이 필요합니다.",
+      "계산 비용이 낮은 점수기가 과거 모든 칸에 점수를 매겨 상위 k칸을 고르면 본 어텐션은 그 칸만 읽는다. 읽는 칸이 0.2%로 줄어도 점수기가 모든 키를 읽기 때문에 읽는 바이트 수는 4배 남짓만 줄어든다. 후보를 압축하거나 여러 층이 결과를 공유하면 점수기가 읽는 양도 줄어든다. 두 방법 중 저장 공간까지 줄이는 것은 압축뿐이다. 점수기가 잘못 고르면 필요한 칸이 빠지므로 학습이 필요하다.",
     assumedKnowledge: [
-      { id: "sparse-attention-pattern-family", role: "윈도·전역 토큰 같은 규칙형 희소를 배운 희소와 대비하는 출발점으로 재사용합니다." },
-      { id: "mla-latent-kv-compression", role: "칸당 잠재 512값과 위치 64값이라는 저장 크기를 바이트 계산의 칸당 576바이트로 재사용합니다." },
-      { id: "kv-cache-decode-state", role: "디코딩이 토큰마다 과거 KV를 읽는다는 구조를 문제의 출발점으로 재사용합니다." },
+      { id: "sparse-attention-pattern-family", role: "윈도와 전역 토큰처럼 규칙으로 칸을 고르는 방식을 기준으로 학습으로 고르는 방식과 비교한다." },
+      { id: "mla-latent-kv-compression", role: "칸당 잠재값 512개와 위치값 64개를 저장하는 경우를 칸당 576바이트로 잡고 읽는 양을 계산한다." },
+      { id: "kv-cache-decode-state", role: "디코딩할 때 토큰마다 과거 KV를 읽는다는 점에서 출발한다." },
     ],
     introducedHere: [
-      { id: "learned-sparse-attention-select-then-read", role: "점수기가 고르고 본 어텐션이 고른 칸만 읽는 구조와 규칙형 희소와의 차이를 소개합니다." },
-      { id: "attention-lightning-indexer-score", role: "헤드별 ReLU 내적의 가중합으로 점수를 정하고 8칸 중 2칸을 손으로 고르는 계산을 소개합니다." },
-      { id: "indexer-dense-warmup-kl-training", role: "정답표 없이 밀집 어텐션 분포를 KL 손실로 따라 하는 두 구간의 학습과 그 토큰 규모를 소개합니다." },
-      { id: "sparse-selection-read-byte-model", role: "인덱서 항과 본 어텐션 항으로 읽는 바이트를 세어 이득의 한계와 손익분기를 구합니다." },
-      { id: "compressed-then-select-attention", role: "m개를 1개로 합친 뒤 고르는 방식과 강한 압축 방식이 읽기와 저장을 줄이는 방식을 소개합니다." },
-      { id: "indexer-sharing-across-layers", role: "Full 층과 Shared 층으로 인덱서 실행을 줄이고 배치에 따라 품질이 갈리는 것을 소개합니다." },
+      { id: "learned-sparse-attention-select-then-read", role: "점수기가 고른 칸만 본 어텐션이 읽는 구조를 살펴보고 규칙에 따라 칸을 고르는 경우와 비교한다." },
+      { id: "attention-lightning-indexer-score", role: "헤드별 내적에 ReLU를 적용하고 가중합으로 점수를 구한 뒤 8칸 중 2칸을 손으로 고른다." },
+      { id: "indexer-dense-warmup-kl-training", role: "정답표 없이 KL 손실로 밀집 어텐션의 분포를 따라가는 학습 과정을 두 구간으로 나누고 각 구간의 토큰 수를 살펴본다." },
+      { id: "sparse-selection-read-byte-model", role: "인덱서와 본 어텐션이 읽는 바이트 수를 합쳐 이득의 한계와 손익분기점을 구한다." },
+      { id: "compressed-then-select-attention", role: "m개를 1개로 합친 뒤 고르는 방식과 강한 압축 방식이 읽는 양과 저장량을 각각 어떻게 줄이는지 살펴본다." },
+      { id: "indexer-sharing-across-layers", role: "Full 층과 Shared 층을 두어 인덱서 실행 횟수를 줄이는 방법과 층 배치에 따른 품질 차이를 살펴본다." },
     ],
     conceptExplanations: [
       {
         id: "learned-sparse-attention-select-then-read",
         sectionId: "fixed-vs-learned",
-        intuition: "도서관에서 책 100만 권을 다 펴 보는 대신 색인 카드를 먼저 훑어 읽을 책 몇 권만 꺼내는 방식입니다.",
-        workedExample: "과거 8칸 중 점수 1.15와 0.95인 3번·6번만 읽으면 최근 2칸 창이 놓치는 두 칸을 읽습니다.",
-        boundary: "이 글은 토큰 단위 인덱서 계열을 다루고 세 갈래를 함께 학습하는 NSA와 4토큰 블록 단위의 QSA는 각각 기존 글이 맡습니다.",
+        intuition: "도서관에서 책 100만 권을 모두 펼치지 않고 색인 카드를 훑어 읽을 책 몇 권만 꺼내는 방식이다.",
+        workedExample: "과거 8칸 중 점수가 1.15와 0.95인 3번과 6번만 읽으면 최근 2칸짜리 창이 놓치는 두 칸을 읽을 수 있다.",
+        boundary: "이 글에서는 토큰 단위 인덱서를 살펴본다. 세 갈래를 함께 학습하는 NSA와 4토큰 블록 단위의 QSA는 각각 다른 글에서 다룬다.",
       },
       {
         id: "attention-lightning-indexer-score",
         sectionId: "scoring",
-        intuition: "여러 심사위원이 칸마다 점수를 매기되 반대 의견은 0점으로 눌러 찬성 의견만 합하는 방식입니다.",
-        workedExample: "헤드 A·B의 내적이 (0.9, 0.5)이고 가중치가 1.0·0.5인 3번 칸은 0.9 + 0.25 = 1.15입니다.",
-        boundary: "헤드 2개와 내적 표는 설명용 가정이고, 실제 점수는 학습된 인덱서가 낸다는 점과 DeepSeek-V3.2의 설정값만 확인한 사실입니다.",
+        intuition: "여러 심사위원이 칸마다 점수를 매기되 반대 의견은 0점으로 처리하고 찬성 의견만 합하는 방식이다.",
+        workedExample: "헤드 A·B의 내적이 (0.9, 0.5)이고 가중치가 1.0·0.5인 3번 칸의 점수는 0.9 + 0.25 = 1.15다.",
+        boundary: "헤드 2개와 내적 표는 설명을 위해 가정했다. 확인한 사실은 학습된 인덱서가 실제 점수를 낸다는 점과 DeepSeek-V3.2의 설정값뿐이다.",
       },
       {
         id: "indexer-dense-warmup-kl-training",
         sectionId: "training",
-        intuition: "모범 답안이 없는 대신 선생님(밀집 어텐션)이 어디를 보는지를 흉내 내도록 학생(인덱서)을 먼저 가르칩니다.",
-        workedExample: "준비 구간 1,000 × 16 × 131,072 ≈ 21억 토큰, 선택 구간 15,000 × 480 × 131,072 ≈ 9,437억 토큰입니다.",
-        boundary: "학습률·스텝·토큰 수는 한 보고서의 값이고 어느 체크포인트에서 시작했는지는 확인하지 못했습니다.",
+        intuition: "별도의 모범 답안이 없으므로 학생인 인덱서가 선생님인 밀집 어텐션이 어디를 보는지 따라 하도록 먼저 가르친다.",
+        workedExample: "준비 구간은 1,000 × 16 × 131,072 ≈ 21억 토큰이다. 선택 구간은 15,000 × 480 × 131,072 ≈ 9,437억 토큰이다.",
+        boundary: "학습률, 스텝 수, 토큰 수는 한 보고서에 나온 값이다. 어느 체크포인트에서 시작했는지는 확인하지 못했다.",
       },
       {
         id: "sparse-selection-read-byte-model",
         sectionId: "cost",
-        intuition: "정독할 책을 줄여도 색인 카드를 전부 넘기는 일은 그대로 남습니다.",
-        workedExample: "576 ÷ (128 + 1.125) ≈ 4.46배, 손익분기 576 L = 128 L + 1,179,648에서 L ≈ 2,633칸입니다.",
-        boundary: "칸당 576바이트와 인덱서 키 128바이트는 가정이고 연산 시간과 커널의 고정 비용은 세지 않은 설명용 모델입니다.",
+        intuition: "정독할 책을 줄여도 색인 카드를 전부 넘기는 일은 그대로 남는다.",
+        workedExample: "576 ÷ (128 + 1.125) ≈ 4.46배다. 손익분기점은 576 L = 128 L + 1,179,648에서 L ≈ 2,633칸이다.",
+        boundary: "칸당 576바이트와 인덱서 키 128바이트는 설명을 위한 가정이다. 이 모형에서는 연산 시간과 커널의 고정 비용을 세지 않았다.",
       },
       {
         id: "compressed-then-select-attention",
         sectionId: "compress",
-        intuition: "책을 네 권씩 묶은 한 권짜리 요약본에 색인 카드를 붙이면 훑을 카드가 4분의 1입니다.",
-        workedExample: "1,048,576 ÷ 4 = 262,144개 후보라 인덱서 읽기가 128에서 32 MiB가 되고, 128개씩 묶으면 8,192개 항목입니다.",
-        boundary: "압축률 4와 128, k 512·1,024는 DeepSeek-V4 보고서의 두 모델 설정이며 압축으로 거칠어지는 정밀도의 영향은 확인하지 못했습니다.",
+        intuition: "책 네 권을 한 권으로 요약하고 요약본마다 색인 카드를 붙이면 훑을 카드 수가 4분의 1이 된다.",
+        workedExample: "1,048,576 ÷ 4 = 262,144개 후보를 훑으면 인덱서가 읽는 양은 128에서 32 MiB로 줄어든다. 128개씩 묶으면 8,192개 항목이 남는다.",
+        boundary: "압축률 4와 128, k 512·1,024는 DeepSeek-V4 보고서에 나온 두 모델의 설정값이다. 압축으로 정밀도가 낮아질 때 어떤 영향이 있는지는 확인하지 못했다.",
       },
       {
         id: "indexer-sharing-across-layers",
         sectionId: "share",
-        intuition: "이웃 층이 같은 곳을 본다면 한 층만 찾고 나머지는 그 목록을 받아 씁니다.",
-        workedExample: "4층에 1번이면 인덱서 읽기가 128에서 32 MiB, 합계 33.1 MiB로 17.4배 줄고, 1/4 균등 배치는 43.0점, 탐색 배치는 49.9점입니다.",
-        boundary: "70~100% 겹침과 점수는 30B 모델 한 곳의 저자 평가이고, 744B 모델 결과는 예비입니다. 1/8로 가면 탐색으로도 저하가 큽니다.",
+        intuition: "이웃한 층들이 같은 곳을 본다면 한 층만 찾고 나머지는 그 목록을 받아 쓴다.",
+        workedExample: "4층에 1번이면 인덱서가 읽는 양은 128에서 32 MiB로 줄어든다. 합계는 33.1 MiB로 17.4배 줄어든다. 1/4 균등 배치는 43.0점, 탐색 배치는 49.9점이다.",
+        boundary: "70~100% 겹침과 점수는 저자가 30B 모델 하나를 평가한 결과다. 744B 모델의 결과는 예비 결과다. 1/8로 줄이면 탐색을 해도 품질이 크게 떨어진다.",
       },
     ],
     conceptStages: [
       {
         label: "01 무엇을 줄이려 하나",
-        relation: "규칙형 희소와 배운 희소의 차이, 점수기가 고르는 구조를 봅니다.",
+        relation: "규칙으로 고르는 방식과 학습으로 고르는 방식을 비교하고 점수기가 칸을 고르는 구조를 살펴본다.",
         concepts: ["learned-sparse-attention-select-then-read"],
       },
       {
         label: "02 점수는 무엇인가",
-        relation: "8칸 중 2칸을 손으로 고르며 점수식과 학습 방식을 따라갑니다.",
+        relation: "8칸 중 2칸을 손으로 고르며 점수 계산식과 학습 방식을 따라간다.",
         concepts: ["attention-lightning-indexer-score", "indexer-dense-warmup-kl-training"],
       },
       {
         label: "03 읽는 바이트는 얼마나 줄까",
-        relation: "인덱서 항과 본 어텐션 항을 합쳐 이득의 한계를 계산합니다.",
+        relation: "인덱서와 본 어텐션이 읽는 양을 더해 이득의 한계를 계산한다.",
         concepts: ["sparse-selection-read-byte-model"],
       },
       {
         label: "04 인덱서 항을 더 줄이려면",
-        relation: "후보를 줄이는 압축과 층 사이 공유를 같은 숫자로 비교합니다.",
+        relation: "후보를 줄이는 압축과 층 사이 공유를 같은 숫자로 비교한다.",
         concepts: ["compressed-then-select-attention", "indexer-sharing-across-layers"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "표의 점수로 8칸 중 상위 2칸과 소프트맥스 가중치를 구하세요(본 어텐션의 두 칸 점수는 2.0과 1.0).",
+        question: "표의 점수로 8칸 중 상위 2칸을 고르면 각 칸의 소프트맥스 가중치는 얼마일까? 본 어텐션에서 두 칸의 점수는 2.0과 1.0이다.",
         answerChecklist: ["3번(1.15)과 6번(0.95)", "e² ÷ (e² + e¹) = 7.389 ÷ 10.107 ≈ 0.731", "나머지 0.269"],
         sectionId: "scoring",
         requiredConcepts: ["attention-lightning-indexer-score"],
       },
       {
         level: "basic",
-        question: "맥락 1,048,576칸에서 k = 2,048이면 본 어텐션이 읽는 칸의 비율을 구하세요.",
+        question: "맥락이 1,048,576칸이고 k = 2,048이면 본 어텐션은 전체 칸의 몇 퍼센트를 읽을까?",
         answerChecklist: ["2,048 ÷ 1,048,576", "약 0.195%", "읽는 칸이지 읽는 바이트의 비율이 아님"],
         sectionId: "scoring",
         requiredConcepts: ["learned-sparse-attention-select-then-read"],
       },
       {
         level: "basic",
-        question: "칸당 576바이트, 인덱서 키 128바이트일 때 전부 읽기와 고르기의 읽는 양을 각각 구하세요.",
+        question: "칸당 576바이트, 인덱서 키 128바이트일 때 전부 읽기와 고르기는 각각 몇 바이트를 읽을까?",
         answerChecklist: ["1,048,576 × 576 = 576 MiB", "128 + 1.125 = 129.1 MiB", "약 4.46배"],
         sectionId: "cost",
         requiredConcepts: ["sparse-selection-read-byte-model"],
       },
       {
         level: "basic",
-        question: "압축 비율 4일 때 인덱서가 훑는 후보 수와 읽는 양을 구하세요.",
+        question: "압축 비율이 4이면 인덱서가 훑는 후보는 몇 개이고 읽는 양은 얼마일까?",
         answerChecklist: ["1,048,576 ÷ 4 = 262,144", "262,144 × 128 = 32 MiB", "본 어텐션 1.125 MiB를 더해 33.1 MiB"],
         sectionId: "compress",
         requiredConcepts: ["compressed-then-select-attention"],
       },
       {
         level: "basic",
-        question: "인덱서를 4층에 1번만 돌릴 때 층 평균 읽는 양과 전부 읽기 대비 비율을 구하세요.",
+        question: "인덱서를 4층에 1번만 돌리면 층당 평균 읽는 양은 얼마이고, 전부 읽을 때와 비교한 비율은 얼마일까?",
         answerChecklist: ["128 ÷ 4 = 32 MiB", "32 + 1.125 = 33.1 MiB", "576 ÷ 33.1 ≈ 17.4배"],
         sectionId: "share",
         requiredConcepts: ["indexer-sharing-across-layers"],
       },
       {
         level: "basic",
-        question: "인덱서 학습의 준비 구간 토큰 수를 구하세요(스텝 1,000, 스텝당 128K 시퀀스 16개).",
+        question: "준비 구간에서 인덱서가 학습하는 토큰은 모두 몇 개일까? 스텝은 1,000회이고 스텝당 128K 시퀀스를 16개씩 쓴다.",
         answerChecklist: ["1,000 × 16 × 131,072", "약 21억 토큰", "밀집 어텐션 분포를 KL 손실로 따라 함"],
         sectionId: "training",
         requiredConcepts: ["indexer-dense-warmup-kl-training"],
       },
       {
         level: "advanced",
-        question: "k를 1,024로 줄이면 고르기의 읽는 양과 배수는 어떻게 되고, 그 이유는 무엇인가요?",
+        question: "k를 1,024로 줄이면 고르기에서 읽는 양과 배수는 어떻게 달라지고 그 이유는 무엇일까?",
         answerChecklist: ["128 + 0.5625 = 128.6 MiB", "약 4.48배로 거의 그대로", "인덱서 항이 지배해서 k를 줄여도 이득이 늘지 않음"],
         sectionId: "cost",
         requiredConcepts: ["sparse-selection-read-byte-model"],
       },
       {
         level: "advanced",
-        question: "맥락이 8,192칸일 때 전부 읽기와 고르기 중 어느 쪽이 싸고 몇 배인가요? 손익분기 길이는요?",
+        question: "맥락이 8,192칸이면 전부 읽기와 고르기 중 어느 쪽이 몇 배 저렴할까? 손익분기점은 몇 칸일까?",
         answerChecklist: ["4,718,592 B 대 2,228,224 B", "고르기가 약 2.1배 쌈", "576 L = 128 L + 1,179,648에서 L ≈ 2,633"],
         sectionId: "cost",
         requiredConcepts: ["sparse-selection-read-byte-model"],
       },
       {
         level: "advanced",
-        question: "압축 4와 인덱서 공유 1/4을 함께 쓰면 읽는 양과 배수는요? 이 계산이 무엇을 가정하나요?",
+        question: "압축 비율 4와 인덱서 공유 비율 1/4을 함께 적용하면 읽는 양과 배수는 얼마일까? 이 계산에는 어떤 가정이 필요할까?",
         answerChecklist: ["128 × ¼ × ¼ = 8 MiB", "8 + 1.125 = 9.125 MiB, 약 63배", "항목 크기가 같다는 가정"],
         sectionId: "share",
         requiredConcepts: ["compressed-then-select-attention", "indexer-sharing-across-layers"],
       },
       {
         level: "advanced",
-        question: "고르기가 저장 공간을 줄이지 못하는 이유와, 저장까지 줄이는 방식을 쓰고 공급자의 큰 배수를 읽을 때 조심할 점을 설명하세요.",
+        question: "고르기로 저장 공간을 줄이지 못하는 이유는 무엇일까? 저장 공간까지 줄이는 방식은 무엇이고 공급자가 제시한 큰 배수를 읽을 때 무엇을 조심해야 할까?",
         answerChecklist: ["다음 토큰이 고를 칸을 모르므로 어떤 칸도 못 지움", "압축은 항목 수 자체를 줄여 저장도 줄임", "27%·10% 같은 값은 여러 변경의 합이며 추정치와 조건(1M 맥락)이 붙음"],
         sectionId: "limits",
         requiredConcepts: ["compressed-then-select-attention", "sparse-selection-read-byte-model"],
@@ -289125,101 +289125,101 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/looped-depth-and-recursive-models": {
     entryLevel: false,
     entryNote:
-      "설정 파일에 은닉층 78이라 적힌 모델이 가운데 28층을 두 바퀴 돌아 입력당 106번 층을 지난다는 계산에서 시작해 메모리와 연산이 어떻게 갈리는지를 같은 숫자로 따라갑니다.",
+      "설정 파일에 은닉층이 78개로 적힌 모델이 가운데 28층을 두 바퀴 돌면 입력 하나가 층을 106번 지난다. 같은 수치로 메모리와 연산량이 어떻게 달라지는지 살펴본다.",
     coreIdea:
-      "같은 층 묶음을 되풀이하면 가중치 메모리는 그대로 두고 깊이를 늘리지만 토큰당 연산은 바퀴 수만큼 늘어납니다. 반복의 효과는 퍼즐 모델 분석에서 확인됐으나 계층 구조라는 설명은 근거가 약했고, 대형 언어 모델의 이득은 아직 독립 검증이 없습니다.",
+      "같은 층 묶음을 반복하면 가중치 메모리를 그대로 두고 깊이를 늘릴 수 있다. 다만 토큰당 연산량은 반복 횟수에 따라 늘어난다. 퍼즐 모델 분석에서 반복의 효과는 확인됐지만 계층 구조의 효과라는 근거는 약했다. 대형 언어 모델에서도 이득이 있는지는 아직 독립적으로 검증되지 않았다.",
     assumedKnowledge: [
-      { id: "transformer-block", role: "층 하나가 어텐션과 피드포워드로 이뤄진다는 구조를 되풀이할 단위로 재사용합니다." },
-      { id: "thinking-tokens-billed-as-output", role: "글로 적는 생각이 출력 토큰으로 청구된다는 사실을 층 되풀이의 비용과 대비합니다." },
+      { id: "transformer-block", role: "어텐션과 피드포워드로 이뤄진 층 하나를 반복 단위로 삼는다." },
+      { id: "thinking-tokens-billed-as-output", role: "글로 쓴 생각은 출력 토큰으로 요금이 매겨진다. 이 비용을 층을 반복할 때의 비용과 비교한다." },
     ],
     introducedHere: [
-      { id: "looped-layer-block-reuse", role: "앞·가운데·뒤 묶음과 가운데 되풀이의 구조를 설정 파일 숫자로 소개합니다." },
-      { id: "loop-memory-compute-ledger", role: "78층 저장 대 106번 통과의 장부와 바퀴별 표를 소개합니다." },
-      { id: "loop-count-selection", role: "입력마다 바퀴를 고르는 방식과 감독의 한계를 저자 평가로 소개합니다." },
-      { id: "outer-refinement-loop", role: "출력을 다시 넣는 바깥 반복의 효과를 운영 측 실험 수치로 소개합니다." },
-      { id: "hierarchical-claim-audit", role: "41퍼센트 보고와 재측정, 구조 기여 검증을 조건과 함께 소개합니다." },
+      { id: "looped-layer-block-reuse", role: "설정 파일의 숫자로 앞·가운데·뒤 묶음을 구분하고 가운데 묶음을 반복하는 구조를 설명한다." },
+      { id: "loop-memory-compute-ledger", role: "저장하는 78층과 층을 통과하는 106회를 구분하고 바퀴 수에 따라 표의 값이 어떻게 바뀌는지 살펴본다." },
+      { id: "loop-count-selection", role: "입력마다 바퀴 수를 고르는 방식과 감독 학습의 한계를 저자 평가에서 확인한다." },
+      { id: "outer-refinement-loop", role: "출력을 다시 넣는 바깥 반복의 효과를 벤치마크 운영 측의 실험 수치로 살펴본다." },
+      { id: "hierarchical-claim-audit", role: "41퍼센트라는 보고와 재측정 결과를 비교하고 구조의 기여를 어떤 조건에서 검증했는지 살펴본다." },
     ],
     conceptExplanations: [
       {
         id: "looped-layer-block-reuse",
         sectionId: "structure",
-        intuition: "같은 계단을 두 번 오르내리면 계단은 하나만 지어도 되지만 걷는 거리는 두 배가 되는 것과 같습니다.",
-        workedExample: "앞 26층, 가운데 28층, 뒤 24층이고 가운데를 2바퀴 돌아 입력 하나가 106번 층을 지납니다.",
-        boundary: "층별 역할과 바퀴 사이의 처리는 모델 카드에 설명이 없어 확인하지 못했습니다.",
+        intuition: "같은 계단을 두 번 오르내리면 계단은 하나만 지어도 되지만 걷는 거리는 두 배가 된다.",
+        workedExample: "앞 26층, 가운데 28층, 뒤 24층에서 가운데를 2바퀴 돌면 입력 하나가 층을 106번 지난다.",
+        boundary: "모델 카드가 층별 역할과 바퀴 사이의 처리 방법을 설명하지 않아 확인하지 못했다.",
       },
       {
         id: "loop-memory-compute-ledger",
         sectionId: "ledger",
-        intuition: "방은 78칸만 짓고 손님이 106칸을 지나가므로 건축비는 줄지만 걷는 시간은 늘어나는 셈입니다.",
-        workedExample: "78 ÷ 106 = 0.736이라 약 26퍼센트 적게 저장하고 106 ÷ 78 = 1.359라 연산이 약 36퍼센트 늘며, 바퀴 3이면 134, 바퀴 4이면 162번입니다.",
-        boundary: "층 크기가 모두 같다는 단순화이고 KV 캐시를 바퀴마다 따로 쌓는지는 확인하지 못했습니다.",
+        intuition: "방은 78칸만 짓고 손님이 106칸을 지나가므로 건축비는 줄지만 걷는 시간은 늘어나는 셈이다.",
+        workedExample: "78 ÷ 106 = 0.736이므로 저장량은 약 26퍼센트 적다. 106 ÷ 78 = 1.359이므로 연산량은 약 36퍼센트 늘어난다. 층 통과 횟수는 3바퀴면 134번, 4바퀴면 162번이다.",
+        boundary: "모든 층의 크기가 같다고 가정했다. 바퀴마다 KV 캐시를 따로 쌓는지는 확인하지 못했다.",
       },
       {
         id: "loop-count-selection",
         sectionId: "count",
-        intuition: "쉬운 문제는 한 번 읽고 어려운 문제는 여러 번 읽는 사람처럼 입력에 따라 읽는 횟수를 정합니다.",
-        workedExample: "바퀴를 1에서 4까지 고르면 같은 구성에서 층 통과가 78에서 162번까지 움직입니다(설명용 가정).",
-        boundary: "엔트로피 규제 학습과 14억·26억 모델의 120억 모델 대비 주장은 초록만 읽은 저자 평가입니다.",
+        intuition: "쉬운 문제는 한 번 읽고 어려운 문제는 여러 번 읽는 사람처럼 입력에 따라 읽는 횟수를 정한다.",
+        workedExample: "설명을 위해 바퀴 수를 1에서 4까지 고른다고 가정하자. 같은 구성에서 층 통과 횟수는 78에서 162번까지 달라진다.",
+        boundary: "엔트로피 규제를 사용한 학습과 14억·26억 모델을 120억 모델과 비교한 결과는 초록에서만 확인한 저자 평가다.",
       },
       {
         id: "outer-refinement-loop",
         sectionId: "hrm",
-        intuition: "초안을 한 번 쓰고 끝내는 대신 초안을 다시 읽어 고치기를 여러 번 하는 것과 같습니다.",
-        workedExample: "운영 측 분석에서 1바퀴가 2바퀴가 되자 약 13점이 올랐고 16바퀴로 훈련해 1바퀴로 추론해도 15점 넘게 높았습니다.",
-        boundary: "퍼즐 벤치마크 한 모델의 결과이고 언어 모델로 옮겨진다는 근거는 아닙니다.",
+        intuition: "초안을 한 번 쓴 뒤 다시 읽고 고치는 일을 여러 번 반복하는 것과 같다.",
+        workedExample: "운영 측 분석에서 1바퀴를 2바퀴로 늘리자 약 13점이 올랐다. 16바퀴로 훈련해 1바퀴로 추론해도 점수가 15점 넘게 높았다.",
+        boundary: "퍼즐 벤치마크에 쓴 모델 하나의 결과다. 언어 모델에도 같은 결과가 나온다는 근거는 없다.",
       },
       {
         id: "hierarchical-claim-audit",
         sectionId: "hrm",
         intuition: "신약의 효과를 위약 대조군 없이 보고했다가 대조군을 넣어 보니 약 성분이 아니라 다른 요인이 컸던 경우와 닮았습니다.",
-        workedExample: "공개 평가 41퍼센트가 준비공개 32퍼센트가 되고 같은 크기 표준 트랜스포머와 약 5점 차이라 구조 기여는 작았습니다.",
-        boundary: "운영 측은 9점 차이를 정상 변동으로 보았고, 후속 모델의 45퍼센트는 초록만 읽은 저자 보고입니다.",
+        workedExample: "공개 평가에서 41퍼센트였던 점수가 준비공개 세트에서는 32퍼센트였다. 같은 크기의 표준 트랜스포머와 약 5점 차이여서 구조의 기여는 작았다.",
+        boundary: "운영 측은 9점 차이를 정상 변동으로 보았다. 후속 모델의 45퍼센트는 초록에서만 확인한 저자 보고다.",
       },
     ],
     conceptStages: [
-      { label: "01 구조와 장부", relation: "층 묶음을 되풀이하는 구조와 저장 대 통과 장부를 같은 숫자로 봅니다.", concepts: ["looped-layer-block-reuse", "loop-memory-compute-ledger"] },
-      { label: "02 바퀴 고르기", relation: "입력마다 바퀴를 정하는 방식과 감독의 한계를 봅니다.", concepts: ["loop-count-selection"] },
-      { label: "03 주장 걸러내기", relation: "퍼즐 모델에서 무엇이 점수를 만들었는지 운영 측 실험으로 가립니다.", concepts: ["outer-refinement-loop", "hierarchical-claim-audit"] },
+      { label: "01 구조와 장부", relation: "같은 숫자를 써서 어떤 층 묶음을 반복하는지, 몇 층을 저장하고 몇 번 통과하는지 확인한다.", concepts: ["looped-layer-block-reuse", "loop-memory-compute-ledger"] },
+      { label: "02 바퀴 고르기", relation: "입력에 따라 바퀴 수를 정하는 방식과 감독 학습의 한계를 살펴본다.", concepts: ["loop-count-selection"] },
+      { label: "03 주장 걸러내기", relation: "퍼즐 모델에서 무엇이 점수를 올렸는지 벤치마크 운영 측의 실험으로 구분한다.", concepts: ["outer-refinement-loop", "hierarchical-claim-audit"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "앞 26층, 가운데 28층, 뒤 24층에서 가운데를 2바퀴 돌 때 저장하는 층과 지나가는 층을 구하세요.",
+        question: "앞 26층, 가운데 28층, 뒤 24층에서 가운데를 2바퀴 돌면 몇 층을 저장하고 층을 몇 번 통과할까?",
         answerChecklist: ["저장 26 + 28 + 24 = 78층", "통과 26 + 28 × 2 + 24 = 106번", "가운데 가중치는 한 벌"],
         sectionId: "ledger",
         requiredConcepts: ["loop-memory-compute-ledger"],
       },
       {
         level: "basic",
-        question: "106층을 따로 쌓은 모델 대비 저장하는 층의 비율과 78층 모델 대비 연산 비율을 구하세요.",
+        question: "106층을 따로 쌓은 모델과 비교한 저장 층 수의 비율과 78층 모델과 비교한 연산량의 비율은 각각 얼마일까?",
         answerChecklist: ["78 ÷ 106 = 0.736, 약 26퍼센트 적음", "106 ÷ 78 = 1.359, 약 36퍼센트 증가", "메모리는 줄고 연산은 늚"],
         sectionId: "ledger",
         requiredConcepts: ["loop-memory-compute-ledger"],
       },
       {
         level: "basic",
-        question: "같은 구성에서 바퀴를 3과 4로 하면 지나가는 층은 각각 몇 번입니까?",
+        question: "같은 구성에서 바퀴 수를 3과 4로 정하면 층을 각각 몇 번 통과할까?",
         answerChecklist: ["26 + 28 × 3 + 24 = 134번", "26 + 28 × 4 + 24 = 162번", "바퀴마다 28씩 늚"],
         sectionId: "ledger",
         requiredConcepts: ["loop-memory-compute-ledger"],
       },
       {
         level: "basic",
-        question: "층을 되풀이하는 계산이 생각 토큰과 다른 점을 비용 관점에서 쓰세요.",
+        question: "층을 반복하는 계산은 비용 면에서 생각 토큰과 어떻게 다를까?",
         answerChecklist: ["은닉 상태를 토큰으로 바꾸지 않음", "화면과 청구서에 나타나지 않는 계산", "연산이 늘어나는 자리가 다름"],
         sectionId: "structure",
         requiredConcepts: ["looped-layer-block-reuse"],
       },
       {
         level: "basic",
-        question: "계층적 추론 모델의 41퍼센트가 준비공개 세트와 다음 판에서 얼마가 되었는지, 운영 측이 9점 차이를 어떻게 보았는지 쓰세요.",
+        question: "41퍼센트를 기록한 계층적 추론 모델은 준비공개 세트와 다음 판에서 각각 얼마를 기록했을까? 운영 측은 9점 차이를 어떻게 해석했을까?",
         answerChecklist: ["준비공개 100문항에서 32퍼센트", "다음 판 120문항에서 2퍼센트", "정상 변동 범위로 봄"],
         sectionId: "hrm",
         requiredConcepts: ["hierarchical-claim-audit"],
       },
       {
         level: "basic",
-        question: "바깥 반복 실험의 두 결과를 수치로 쓰세요.",
+        question: "바깥 반복 실험에서 확인한 두 결과를 수치로 나타내면 각각 얼마일까?",
         answerChecklist: ["1바퀴에서 2바퀴로 약 13점 상승", "8바퀴에서 공개 평가가 약 두 배", "16바퀴 훈련 후 1바퀴 추론이 1바퀴 훈련보다 15점 넘게 높음"],
         sectionId: "hrm",
         requiredConcepts: ["outer-refinement-loop"],
@@ -289233,21 +289233,21 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "KV 캐시를 바퀴마다 따로 쌓는다면 장부의 어느 항이 달라지고, 카드만으로는 왜 단정할 수 없습니까?",
+        question: "바퀴마다 KV 캐시를 따로 쌓는다면 장부의 어느 항이 달라질까? 모델 카드만으로는 왜 단정할 수 없을까?",
         answerChecklist: ["KV 메모리가 78층분이 아니라 106층분에 가까워짐", "모델 카드에 바퀴별 처리 설명이 없음", "확인하지 못한 항목으로 남겨야 함"],
         sectionId: "ledger",
         requiredConcepts: ["loop-memory-compute-ledger"],
       },
       {
         level: "advanced",
-        question: "루프 언어 모델 논문의 주장 둘을 쓰고 이 글이 표로 옮기지 않은 이유를 설명하세요.",
+        question: "루프 언어 모델 논문의 두 주장은 무엇일까? 이 글은 왜 그 주장을 표에 넣지 않았을까?",
         answerChecklist: ["14억·26억이 최대 120억 모델에 맞먹는다는 주장", "이득은 용량이 아니라 지식 조작 능력 때문이라는 해석", "초록만 읽어 벤치마크와 비교 조건을 확인하지 못함"],
         sectionId: "count",
         requiredConcepts: ["loop-count-selection"],
       },
       {
         level: "advanced",
-        question: "모델 카드의 2조~3조 파라미터급 지능이라는 문구를 근거로 삼기 어려운 이유와 이 글이 구조와 이득을 나눠 읽은 방법을 쓰세요.",
+        question: "모델 카드에 적힌 ‘2조~3조 파라미터급 지능’이라는 문구를 근거로 삼기 어려운 이유는 무엇일까? 이 글은 구조와 이득을 어떻게 나누어 살펴봤을까?",
         answerChecklist: ["비교한 벤치마크와 모델이 없음", "조건과 독립 검증이 없음", "층 수와 바퀴 수는 설정 파일로 확인하고 이득은 검증 전으로 분리"],
         sectionId: "overview",
         requiredConcepts: ["looped-layer-block-reuse"],
@@ -290946,16 +290946,16 @@ export const ARTICLE_LEARNING: Readonly<
       { label: "03 큰 숫자를 읽는 법", relation: "계획 총량과 투자액을 비교할 때의 함정을 계산한다.", concepts: ["plan-total-vs-first-building", "investment-per-mw-comparison-trap"] },
     ],
     exercises: [
-      { level: "basic", question: "정부 보도자료, 회사 자료, 신문 보도에서 온 숫자를 글에서 어떻게 구분해 표시하나요?", answerChecklist: ["정부 보도자료는 공식 발표", "회사 자료는 사업자 주장", "신문·방송은 보도 기준", "열지 못한 것은 확인하지 못함"], sectionId: "ladder", requiredConcepts: ["status-claim-source-label"] },
-      { level: "basic", question: "MW가 수전 용량인지 IT 부하인지 적혀 있지 않은 두 사업의 MW를 더해도 되나요?", answerChecklist: ["더하지 않음", "구분이 없으면 종류가 다를 수 있음", "서로 견주지도 않음"], sectionId: "ladder", requiredConcepts: ["capacity-figure-scope-ambiguity"] },
-      { level: "basic", question: "새만금 사업의 MW가 MOU와 투자협약에서 어떻게 달라졌고 몇 배인가요?", answerChecklist: ["2026-02 100MW", "2026-12-18 165MW", "165÷100=1.65배"], sectionId: "saemangeum", requiredConcepts: ["announcement-number-drift"] },
-      { level: "basic", question: "해남 착공식 날 전기는 어떤 상태였고 2027년 서비스는 어디서 나오나요?", answerChecklist: ["한전에 사용 신청이 끝난 상태(보도 기준)", "수전 40MW는 보도 기준", "삼성SDS 기존 데이터센터에서 일부 자원 선제공"], sectionId: "haenam", requiredConcepts: ["ceremony-day-vs-power-status"] },
-      { level: "basic", question: "동해 2.4GW 계획에서 2028년 2분기 첫 100MW는 몇 퍼센트인가요?", answerChecklist: ["2.4GW=2,400MW", "100÷2,400", "약 4.2%"], sectionId: "donghae", requiredConcepts: ["plan-total-vs-first-building"] },
-      { level: "basic", question: "정부가 소개한 8.4GW와 18.4GW는 어떻게 합해진 숫자이고 무엇이 아닌가요?", answerChecklist: ["5+2.4+1=8.4", "15+2.4+1=18.4", "각 사 계획의 합", "가동 용량이 아님"], sectionId: "donghae", requiredConcepts: ["plan-total-vs-first-building"] },
-      { level: "advanced", question: "새만금의 약 10조 원에서 건물·GPU 항목을 빼면 얼마가 남고, 그 몫을 입주 고객 투자라고 단정할 수 없는 이유는 무엇인가요?", answerChecklist: ["2.675+2.204=4.879", "10−4.879=약 5.1조", "자료가 구성을 밝히지 않음", "읽기는 해석"], sectionId: "saemangeum", requiredConcepts: ["announcement-number-drift"] },
-      { level: "advanced", question: "구미·새만금·포항의 투자액÷MW가 각각 얼마이고, 약 일곱 배의 차이를 효율 차이로 읽으면 안 되는 이유를 적어 보자.", answerChecklist: ["약 71억, 약 162억, 500억", "건물만인지 GPU 포함인지 다름", "MW의 종류가 구분되지 않음"], sectionId: "capital", requiredConcepts: ["investment-per-mw-comparison-trap", "capacity-figure-scope-ambiguity"] },
-      { level: "advanced", question: "울산 사례에서 기공식을 마친 사업도 새 용량은 평가를 다시 지나야 한다는 구조가 어느 자료에서 읽히고 무엇을 확인하지 못했나요?", answerChecklist: ["2026-12-09 정부 합동 보도자료", "인허가는 평가서 제출 뒤 신청", "정부 대책의 울산 사업이 SK 사업의 확장분인지는 확인하지 못함"], sectionId: "ulsan", requiredConcepts: ["status-claim-source-label"] },
-      { level: "advanced", question: "표의 2027년 날짜들이 모두 목표나 예정이라는 사실과 특별법 시행(2027-03-10)이 표의 사업에 주는 영향을 구분해 설명해 보자.", answerChecklist: ["표의 날짜는 목표·예정", "특별법은 공포 후 시행 전", "면제 용량은 시행령 미확인", "사업별 적용은 단정하지 않음"], sectionId: "calendar-2027", requiredConcepts: ["ceremony-day-vs-power-status"] },
+      { level: "basic", question: "정부 보도자료, 회사 자료, 신문 보도에서 가져온 수치는 출처에 따라 어떻게 표시할까?", answerChecklist: ["정부 보도자료는 공식 발표", "회사 자료는 사업자 주장", "신문·방송은 보도 기준", "열지 못한 것은 확인하지 못함"], sectionId: "ladder", requiredConcepts: ["status-claim-source-label"] },
+      { level: "basic", question: "두 사업 모두 MW로 적힌 값이 수전 용량인지 IT 부하인지 밝히지 않았다. 두 값을 더해도 될까?", answerChecklist: ["더하지 않음", "구분이 없으면 종류가 다를 수 있음", "서로 견주지도 않음"], sectionId: "ladder", requiredConcepts: ["capacity-figure-scope-ambiguity"] },
+      { level: "basic", question: "새만금 사업의 용량은 MOU와 투자협약에서 각각 몇 MW였을까? 뒤의 수치는 앞의 몇 배일까?", answerChecklist: ["2026-02 100MW", "2026-12-18 165MW", "165÷100=1.65배"], sectionId: "saemangeum", requiredConcepts: ["announcement-number-drift"] },
+      { level: "basic", question: "해남 착공식 당일에 전기 사용 절차는 어디까지 진행됐을까? 2027년 서비스에 쓸 자원은 어디서 제공할 예정일까?", answerChecklist: ["한전에 사용 신청이 끝난 상태(보도 기준)", "수전 40MW는 보도 기준", "삼성SDS 기존 데이터센터에서 일부 자원 선제공"], sectionId: "haenam", requiredConcepts: ["ceremony-day-vs-power-status"] },
+      { level: "basic", question: "동해의 2.4GW 계획에서 2028년 2분기로 예정한 첫 100MW는 전체의 몇 퍼센트일까?", answerChecklist: ["2.4GW=2,400MW", "100÷2,400", "약 4.2%"], sectionId: "donghae", requiredConcepts: ["plan-total-vs-first-building"] },
+      { level: "basic", question: "정부가 소개한 8.4GW와 18.4GW는 각각 무엇을 더한 값일까? 이 수치를 가동 용량으로 볼 수 있을까?", answerChecklist: ["5+2.4+1=8.4", "15+2.4+1=18.4", "각 사 계획의 합", "가동 용량이 아님"], sectionId: "donghae", requiredConcepts: ["plan-total-vs-first-building"] },
+      { level: "advanced", question: "새만금의 약 10조 원에서 건물·GPU 투자액을 빼면 얼마가 남을까? 남은 금액을 입주 고객의 투자액으로 단정할 수 없는 이유는 무엇일까?", answerChecklist: ["2.675+2.204=4.879", "10−4.879=약 5.1조", "자료가 구성을 밝히지 않음", "읽기는 해석"], sectionId: "saemangeum", requiredConcepts: ["announcement-number-drift"] },
+      { level: "advanced", question: "구미·새만금·포항의 투자액÷MW를 각각 구해 보자. 약 일곱 배의 차이를 효율 차이로 해석하면 안 되는 이유는 무엇일까?", answerChecklist: ["약 71억, 약 162억, 500억", "건물만인지 GPU 포함인지 다름", "MW의 종류가 구분되지 않음"], sectionId: "capital", requiredConcepts: ["investment-per-mw-comparison-trap", "capacity-figure-scope-ambiguity"] },
+      { level: "advanced", question: "울산에서 기공식을 마친 뒤에도 용량을 늘리려면 다시 평가를 받아야 한다는 근거는 어느 자료에 있을까? 그 자료로 확인하지 못한 점은 무엇일까?", answerChecklist: ["2026-12-09 정부 합동 보도자료", "인허가는 평가서 제출 뒤 신청", "정부 대책의 울산 사업이 SK 사업의 확장분인지는 확인하지 못함"], sectionId: "ulsan", requiredConcepts: ["status-claim-source-label"] },
+      { level: "advanced", question: "표의 2027년 날짜는 확정된 가동일일까, 목표나 예정일일까? 특별법 시행(2027-03-10)이 표의 각 사업에 미칠 영향은 어디까지 확인할 수 있을까?", answerChecklist: ["표의 날짜는 목표·예정", "특별법은 공포 후 시행 전", "면제 용량은 시행령 미확인", "사업별 적용은 단정하지 않음"], sectionId: "calendar-2027", requiredConcepts: ["ceremony-day-vs-power-status"] },
     ],
   },
   "gpu/dc-overseas-grid-rules": {
@@ -291026,16 +291026,16 @@ export const ARTICLE_LEARNING: Readonly<
       { label: "03 공개와 비교하는 법", relation: "여유 공개 방식을 보고 네 축으로 정리해 한국과 견준다.", concepts: ["published-grid-headroom-hub-plan", "grid-rule-comparison-axes"] },
     ],
     exercises: [
-      { level: "basic", question: "텍사스 SB6의 문턱은 몇 MW이고 신청에 붙는 요구 네 가지는 무엇인가요?", answerChecklist: ["75MW", "부지 증명", "MW당 보증", "중복 신청 공개와 최소 10만 달러 수수료"], sectionId: "texas", requiredConcepts: ["large-load-intake-gate-cost"] },
-      { level: "basic", question: "텍사스 공동 입지 검토에서 120일과 60일이 각각 누구의 기한이고 합치면 최대 며칠인가요?", answerChecklist: ["독립 운영 기관의 검토 120일", "규제 위원회의 결정 60일", "합계 180일"], sectionId: "texas", requiredConcepts: ["large-load-intake-gate-cost"] },
-      { level: "basic", question: "FERC가 공동 입지 부하 고객에게 택하게 한 송전 서비스 세 가지를 적어 보자.", answerChecklist: ["네트워크 통합 송전 서비스", "확정 계약수요", "비확정 계약수요"], sectionId: "pjm", requiredConcepts: ["colocated-load-transmission-menu"] },
-      { level: "basic", question: "상계 한도 50MW에서 부하 80MW 센터가 송전 서비스로 덮어야 할 몫은 얼마인가요?", answerChecklist: ["80−50", "30MW", "한도는 해설 기준"], sectionId: "pjm", requiredConcepts: ["colocated-load-transmission-menu"] },
-      { level: "basic", question: "아일랜드 CRU 결정에서 1MVA 미만, 1~10MVA, 10MVA 이상 센터의 요구는 각각 무엇인가요?", answerChecklist: ["1MVA 미만은 이 정책의 요건 없음", "1~10MVA는 감가 기준 자가 발전과 시장 참여", "10MVA 이상은 MIC만큼 발전·저장을 별도 연결하고 시장 참여"], sectionId: "ireland", requiredConcepts: ["bring-your-own-generation-rule"] },
-      { level: "basic", question: "싱가포르 로드맵에서 용량 총량, PUE, WUE 목표는 각각 무엇인가요?", answerChecklist: ["최소 300MW", "PUE 1.3 이하(IT 부하 100%)", "WUE 2.0m³/MWh 이하"], sectionId: "singapore", requiredConcepts: ["capacity-allocation-by-conditions"] },
-      { level: "advanced", question: "MIC 30MVA, 감가 계수 0.5, 연 수요 200,000MWh(가정)인 아일랜드 센터가 갖춰야 할 명판 용량과 연간 재생 전력을 구하세요.", answerChecklist: ["30÷0.5=60MVA", "200,000×0.8=160,000MWh", "가동 6년 경과 기간", "계수는 가정"], sectionId: "ireland", requiredConcepts: ["bring-your-own-generation-rule"] },
-      { level: "advanced", question: "싱가포르의 총량 배분과 아일랜드의 동반 조건이 같은 문제를 다른 자리에서 푸는 방식을 한 쌍으로 비교하세요.", answerChecklist: ["싱가포르는 정부가 총량을 정하고 조건으로 나눔", "아일랜드는 붙는 쪽이 발전·저장을 가져옴", "누가 설비 부담을 지는가가 다름"], sectionId: "compare", requiredConcepts: ["capacity-allocation-by-conditions", "bring-your-own-generation-rule"] },
-      { level: "advanced", question: "일본 문서에서 계통 여유 공개와 새 거점 정비는 지금과 장기 가운데 각각 어느 시간 척도의 수단인가요?", answerChecklist: ["웰컴 존 맵 공개는 지금의 수요 대응", "GW급 거점은 장기", "규칙 정비는 검토 대상일 뿐 확정 아님"], sectionId: "japan", requiredConcepts: ["published-grid-headroom-hub-plan"] },
-      { level: "advanced", question: "해외 규칙을 한국에 그대로 적용한다는 주장에 이 글이 단정하지 않는 이유를 두 가지 적어 보자.", answerChecklist: ["아일랜드·일본은 시장 구조·사업자 구조가 다름", "한국 조문을 이 글이 다시 대조하지 않은 항목이 있음", "효과는 확인하지 못함"], sectionId: "compare", requiredConcepts: ["grid-rule-comparison-axes"] },
+      { level: "basic", question: "텍사스 SB6의 적용 기준은 몇 MW일까? 신청할 때 갖춰야 할 요건 네 가지는 무엇일까?", answerChecklist: ["75MW", "부지 증명", "MW당 보증", "중복 신청 공개와 최소 10만 달러 수수료"], sectionId: "texas", requiredConcepts: ["large-load-intake-gate-cost"] },
+      { level: "basic", question: "텍사스의 공동 입지 검토에서 120일과 60일은 각각 어느 기관에 주어진 기한일까? 두 기한을 합치면 최대 며칠일까?", answerChecklist: ["독립 운영 기관의 검토 120일", "규제 위원회의 결정 60일", "합계 180일"], sectionId: "texas", requiredConcepts: ["large-load-intake-gate-cost"] },
+      { level: "basic", question: "FERC가 공동 입지 부하 고객에게 제시한 송전 서비스 선택지 세 가지는 무엇일까?", answerChecklist: ["네트워크 통합 송전 서비스", "확정 계약수요", "비확정 계약수요"], sectionId: "pjm", requiredConcepts: ["colocated-load-transmission-menu"] },
+      { level: "basic", question: "상계 한도가 50MW라면 부하가 80MW인 센터는 몇 MW를 송전 서비스로 충당해야 할까?", answerChecklist: ["80−50", "30MW", "한도는 해설 기준"], sectionId: "pjm", requiredConcepts: ["colocated-load-transmission-menu"] },
+      { level: "basic", question: "아일랜드 CRU 결정에 따르면 1MVA 미만, 1~10MVA, 10MVA 이상인 센터는 각각 어떤 요건을 충족해야 할까?", answerChecklist: ["1MVA 미만은 이 정책의 요건 없음", "1~10MVA는 감가 기준 자가 발전과 시장 참여", "10MVA 이상은 MIC만큼 발전·저장을 별도 연결하고 시장 참여"], sectionId: "ireland", requiredConcepts: ["bring-your-own-generation-rule"] },
+      { level: "basic", question: "싱가포르 로드맵은 용량 총량, PUE, WUE의 목표를 각각 얼마로 정했을까?", answerChecklist: ["최소 300MW", "PUE 1.3 이하(IT 부하 100%)", "WUE 2.0m³/MWh 이하"], sectionId: "singapore", requiredConcepts: ["capacity-allocation-by-conditions"] },
+      { level: "advanced", question: "아일랜드의 한 센터가 MIC 30MVA, 감가 계수 0.5, 연 수요 200,000MWh인 경우를 가정하자. 필요한 명판 용량과 연간 재생 전력량은 각각 얼마일까?", answerChecklist: ["30÷0.5=60MVA", "200,000×0.8=160,000MWh", "가동 6년 경과 기간", "계수는 가정"], sectionId: "ireland", requiredConcepts: ["bring-your-own-generation-rule"] },
+      { level: "advanced", question: "싱가포르의 총량 배분과 아일랜드의 동반 조건을 비교해 보자. 두 나라에서 설비를 마련하는 부담은 각각 누가 질까?", answerChecklist: ["싱가포르는 정부가 총량을 정하고 조건으로 나눔", "아일랜드는 붙는 쪽이 발전·저장을 가져옴", "누가 설비 부담을 지는가가 다름"], sectionId: "compare", requiredConcepts: ["capacity-allocation-by-conditions", "bring-your-own-generation-rule"] },
+      { level: "advanced", question: "일본 문서에서 계통 여유 공개와 새 거점 정비 중 어느 쪽이 당장의 수요에 대응하고 어느 쪽이 장기 대책일까?", answerChecklist: ["웰컴 존 맵 공개는 지금의 수요 대응", "GW급 거점은 장기", "규칙 정비는 검토 대상일 뿐 확정 아님"], sectionId: "japan", requiredConcepts: ["published-grid-headroom-hub-plan"] },
+      { level: "advanced", question: "해외 규칙을 한국에 그대로 적용할 수 있다고 단정하기 어려운 이유를 두 가지 적어 보자.", answerChecklist: ["아일랜드·일본은 시장 구조·사업자 구조가 다름", "한국 조문을 이 글이 다시 대조하지 않은 항목이 있음", "효과는 확인하지 못함"], sectionId: "compare", requiredConcepts: ["grid-rule-comparison-axes"] },
     ],
   },
   "gpu/dc-construction-commissioning": {
@@ -291572,21 +291572,21 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "초벌 캡션 한 장의 호출비와 300장의 호출비, 검수 시간은 얼마인가요?",
+        question: "초벌 캡션을 만들 때 한 장과 300장의 호출 비용은 각각 얼마이고 검수에는 얼마의 시간이 걸릴까?",
         answerChecklist: ["1,150 × $1 ÷ 1,000,000 + 60 × $4 ÷ 1,000,000 = $0.00139", "300 × $0.00139 = $0.417", "300 × 30초 = 150분"],
         sectionId: "draft",
         requiredConcepts: ["image-caption-draft-review-cost"],
       },
       {
         level: "basic",
-        question: "20장, 반복 10, 배치 2, 8에폭일 때 에폭당 스텝, 전체 스텝, 장당 노출은 얼마인가요?",
+        question: "20장, 반복 10, 배치 2, 8에폭이면 에폭당 스텝 수, 전체 스텝 수, 한 장당 노출 횟수는 각각 얼마일까?",
         answerChecklist: ["20 × 10 ÷ 2 = 100스텝", "100 × 8 = 800스텝", "800 × 2 ÷ 20 = 80번"],
         sectionId: "steps",
         requiredConcepts: ["image-lora-exposure-per-image"],
       },
       {
         level: "basic",
-        question: "검증 격자를 4문장, 4시점, 시드 3개로 뽑으면 그림은 몇 장이고 네 문장은 각각 무엇을 보려는 것인가요?",
+        question: "검증 격자를 4문장, 4시점, 시드 3개로 뽑으면 그림은 몇 장일까? 네 문장은 각각 무엇을 확인하기 위한 것일까?",
         answerChecklist: ["4 × 4 × 3 = 48장", "학습 구도는 컵 보존, 배경 바꿈은 캡션의 효과", "새 맥락은 일반화, 이름 없음은 새어 나옴(언어 표류)"],
         sectionId: "grid",
         requiredConcepts: ["image-lora-fixed-seed-grid"],
@@ -291607,7 +291607,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "화풍 LoRA의 장수를 정하려면 어떤 비교를 하고, 이 글이 커뮤니티의 수십~수백 장 값을 쓰지 않은 이유는 무엇인가요?",
+        question: "화풍 LoRA의 학습 이미지 수를 정하려면 무엇을 비교해야 할까? 이 글에서 커뮤니티가 제시한 수십~수백 장을 기준으로 삼지 않은 이유는 무엇일까?",
         answerChecklist: ["10·20·40장을 같은 설정으로 학습해 같은 격자로 비교", "열어 본 안내문(kohya, ai-toolkit, diffusers)에 권장 장수가 없었고 1차 자료로 확인하지 못함", "컵이 닮는 정도와 배경 분리가 어느 장수에서 더 늘지 않는지를 봄"],
         sectionId: "kinds",
         requiredConcepts: ["image-lora-fixed-seed-grid"],
@@ -291834,70 +291834,70 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "잎 한 점의 밝기가 0 또는 1로 반반이고 손실이 제곱 오차일 때, 픽셀 예측의 최선 예측과 그 손실을 쓰고 표현 예측이 손실 0이 되는 조건을 쓰시오.",
+        question: "잎의 한 점에서 밝기가 0 또는 1일 확률이 각각 반이고 손실은 제곱 오차다. 픽셀 예측의 최적값과 손실은 얼마일까? 표현 예측의 손실이 0이 되는 조건은 무엇일까?",
         answerChecklist: ["최선은 평균 0.5이고 손실 0.25", "예측 1이나 0은 손실 0.5", "표현이 두 밝기를 같은 값으로 접으면 손실 0"],
         sectionId: "blur",
         requiredConcepts: ["jepa-representation-target"],
       },
       {
         level: "basic",
-        question: "학생 인코더, 교사 인코더, 예측기, 거리 손실이 각각 무엇을 받아 무엇을 내는지 쓰고, 정답은 누가 만드는지 쓰시오.",
+        question: "학생 인코더, 교사 인코더, 예측기, 거리 손실의 입력과 출력은 각각 무엇일까? 정답은 누가 만들까?",
         answerChecklist: ["학생은 남은 칸만 보고 표현을 낸다", "교사는 전체를 보고 칸마다 표현을 내며 가린 위치가 정답", "예측기는 남은 칸의 표현과 빈칸 위치를 받는다", "거리 손실이 예측과 정답의 차이를 잰다"],
         sectionId: "four-boxes",
         requiredConcepts: ["jepa-four-boxes"],
       },
       {
         level: "basic",
-        question: "가린 조각 하나의 예측 표현이 [0.6, 0.4]이고 정답 표현이 [1.0, 0.0]일 때 절댓값 평균과 제곱 평균을 구하시오.",
+        question: "가린 조각 하나의 예측 표현이 [0.6, 0.4]이고 정답 표현이 [1.0, 0.0]이면 오차의 절댓값 평균과 제곱 평균은 각각 얼마일까?",
         answerChecklist: ["차이는 0.4, 0.4", "절댓값 평균 (0.4+0.4)/2 = 0.4", "제곱 평균 (0.16+0.16)/2 = 0.16"],
         sectionId: "four-boxes",
         requiredConcepts: ["jepa-four-boxes"],
       },
       {
         level: "basic",
-        question: "한 변이 224픽셀인 이미지를 패치 14로 자르면 칸이 몇 개이고, 면적 15%인 목표 블록은 몇 칸인지 구하시오.",
+        question: "한 변이 224픽셀인 이미지를 한 변이 14픽셀인 패치로 자르면 몇 칸일까? 면적이 15%인 목표 블록은 몇 칸일까?",
         answerChecklist: ["한 변 224/14 = 16칸", "전체 16 · 16 = 256칸", "15%는 256 · 0.15 = 38.4칸"],
         sectionId: "masks",
         requiredConcepts: ["jepa-masking-design"],
       },
       {
         level: "basic",
-        question: "16프레임, 224 x 224 영상을 토큰 크기 2 x 16 x 16으로 쪼개면 토큰이 몇 개이고, 90%를 가리면 몇 개가 보이는지 구하시오.",
+        question: "16프레임, 224 x 224 영상을 2 x 16 x 16 크기의 토큰으로 나누면 몇 개가 나올까? 90%를 가리면 몇 개가 보일까?",
         answerChecklist: ["시간 16/2 = 8칸", "공간 14 · 14 = 196칸", "전체 8 · 196 = 1,568개", "보이는 몫 1,568 · 0.1 = 약 157개"],
         sectionId: "video-masks",
         requiredConcepts: ["jepa-spatiotemporal-masking"],
       },
       {
         level: "basic",
-        question: "복원, 대조, 표현 맞히기가 정답을 두는 자리를 각각 쓰고 조심할 실패를 하나씩 쓰시오.",
+        question: "복원, 대조, 표현 맞히기에서 정답은 각각 어디에 있을까? 각 방식에서 주의해야 할 실패 사례를 하나씩 꼽으면 무엇일까?",
         answerChecklist: ["복원은 가린 픽셀이고 결과가 흐려짐", "대조는 같은 원본의 다른 모습이고 숨은 양성", "표현 맞히기는 교사가 만든 표현이고 붕괴"],
         sectionId: "compare",
         requiredConcepts: ["jepa-three-learning-signals"],
       },
       {
         level: "advanced",
-        question: "영상에서 시간 8칸 중 한 시점만 가리는 마스크가 왜 문제가 될 수 있는지 설명하고, 이 설명이 논문이 적은 이유인지 이 글의 해석인지 구분해 쓰시오.",
+        question: "영상에서 시간축 8칸 중 한 시점만 가리면 왜 문제가 될 수 있을까? 논문에서 밝힌 이유와 이 글의 해석을 어떻게 구분할까?",
         answerChecklist: ["같은 자리의 나머지 일곱 칸이 보임", "이웃 시점을 베끼면 맞아 영상의 움직임을 배울 필요가 줄어듦", "논문이 적은 이유인지는 확인하지 못했고 이 글의 해석"],
         sectionId: "video-masks",
         requiredConcepts: ["jepa-spatiotemporal-masking"],
       },
       {
         level: "advanced",
-        question: "가림 실험 표에서 여러 목표 블록 방식이 54.2, 무작위 칸이 17.6이다. 이 차이를 블록 모양의 효과라고 단정할 수 없는 이유를 두 가지 쓰시오.",
+        question: "가림 실험 표에서 여러 목표 블록 방식은 54.2, 무작위 칸 방식은 17.6이다. 이 차이를 블록 모양의 효과라고 단정할 수 없는 이유 두 가지는 무엇일까?",
         answerChecklist: ["평균 가림 비율(0.25 대 0.4)과 이미지당 목표 수가 함께 달라짐", "라벨 1% 선형 탐침 한 가지 잣대, ViT-B/16 300 에포크 한 설정", "저자는 이론적 이유를 더 적지 않음"],
         sectionId: "masks",
         requiredConcepts: ["jepa-masking-design"],
       },
       {
         level: "advanced",
-        question: "행동 없는 사전학습 모델에 행동 입력 시험을 할 수 없는 이유를 다섯 갈래 세 축에 놓아 설명하고, 표현이 좋은 것과 행동의 결과를 아는 것이 왜 다른지 쓰시오.",
+        question: "행동 입력 없이 사전학습한 모델에서 행동 입력 시험을 할 수 없는 이유를 다섯 갈래와 세 축으로 어떻게 설명할까? 좋은 표현을 얻는 것과 행동의 결과를 아는 것은 왜 다를까?",
         answerChecklist: ["출력의 자리는 표현 벡터", "행동 입력은 사전학습에 없음", "고치는 고리는 롤아웃이 없어 해당 없음", "분류 같은 이해 평가가 계획 성능을 보장하지 않음"],
         sectionId: "no-action",
         requiredConcepts: ["jepa-action-free-pretraining", "world-model-five-meanings-map"],
       },
       {
         level: "advanced",
-        question: "표현 예측이 픽셀 예측보다 낫다는 주장을 표현 대 픽셀 표(격차 5.1, 0.2, 1.5점)로 평가하고, 주장을 더 믿으려면 어떤 정보가 더 필요한지 쓰시오.",
+        question: "표현 대 픽셀 표의 격차 5.1, 0.2, 1.5점을 보면 표현 예측이 픽셀 예측보다 낫다는 주장을 어떻게 평가할 수 있을까? 이 주장을 더 신뢰하려면 어떤 정보가 필요할까?",
         answerChecklist: ["평가마다 격차가 5.1에서 0.2점까지 갈려 늘 압도한다고 못 읽음", "같은 모델·설정의 비교라는 점은 강점", "시드 반복과 다른 인코더 크기, 제안자 아닌 쪽의 평가가 필요"],
         sectionId: "limits",
         requiredConcepts: ["jepa-three-learning-signals", "jepa-representation-target"],

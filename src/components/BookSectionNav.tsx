@@ -22,6 +22,7 @@ function NeighborLink({
   return (
     <Link
       to={section.href}
+      state={{ fromBookNeighbor: true }}
       data-book-neighbor={direction}
       className={`flex min-h-11 min-w-0 flex-col justify-center gap-0.5 rounded-lg border border-border/70 px-3 py-2.5 transition-colors hover:border-primary/50 ${next ? "sm:items-end sm:text-right" : ""}`}
     >

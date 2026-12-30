@@ -288,7 +288,7 @@ R_{\rm gen}&=\underbrace{\frac{|R\cap \operatorname{cover}(G)|}{|R|}}_{\text{tar
           평가표는 멋진 이미지 한 장으로 모델을 고르려고 만드는 것이 아니다. 실패 원인을 가려내는 실험 계약이다.
         </p>
         <div data-viz="gan-evaluation-concept-ladder">
-          <ConceptLadderViz
+          <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
             title="Conditional evaluation은 주문에서 release table까지 이어진다"
             description="Condition pairing을 먼저 고정하고 feature comparison, quality·coverage 분리, 재현 가능한 protocol 순서로 조합한다."
             steps={[

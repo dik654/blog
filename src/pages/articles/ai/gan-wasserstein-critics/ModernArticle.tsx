@@ -317,7 +317,7 @@ e(\widehat x)&=\underbrace{(s(\widehat x)-1)^2}_{\text{target 1과의 square dev
           interpretation="GP와 SN은 적용 위치·비용·보장이 다르다. 어느 쪽이든 generator 품질을 단독으로 보장하지 않는다."
         />
         <div data-viz="gan-wasserstein-concept-ladder">
-          <ConceptLadderViz
+          <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
             title="Wasserstein critic은 function 제약을 두 구현으로 근사한다"
             description="먼저 허용할 함수의 형태를 고정하고 distance를 읽은 뒤, input path와 weight path의 제약을 비교한다."
             steps={[

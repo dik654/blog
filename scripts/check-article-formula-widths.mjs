@@ -73,6 +73,18 @@ async function check(page, run) {
             failures.push({ section, index, part, visible: visible.length, error: "render" });
             return;
           }
+          if (part !== "formula") {
+            // 폭을 줄이면서 식이나 아래 중괄호를 숨기거나 서로 겹치게 한 경우도 잡는다.
+            const stack = math.querySelector(".katex-html > .base > .munder > .vlist-t > .vlist-r > .vlist");
+            const brace = stack?.querySelector(":scope > .svg-align > .stretchy")?.getBoundingClientRect();
+            const body = stack?.querySelector(":scope > span:last-child > .mord")?.getBoundingClientRect();
+            const source = math.querySelector(".katex-mathml math annotation")?.textContent;
+            if (!source || !brace?.height || !brace.width || !body?.height || !body.width) {
+              failures.push({ section, index, part, error: "missing-operation" });
+            } else if (getComputedStyle(stack).display === "flex" && brace.top < body.bottom - 1) {
+              failures.push({ section, index, part, error: "overlap", overlap: body.bottom - brace.top });
+            }
+          }
           const overflow = Math.max(...[parent, math, ...math.querySelectorAll(".katex-display, .katex, .katex-html")].map(over));
           if (overflow > 1) failures.push({ section, index, part, overflow, available: math.clientWidth });
         }

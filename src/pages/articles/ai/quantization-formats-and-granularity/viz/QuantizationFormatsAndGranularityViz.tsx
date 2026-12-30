@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
@@ -61,7 +60,7 @@ export default function QuantizationFormatsAndGranularityViz() {
     loop: false,
     autoPlay: false,
   });
-  const active = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const active = scenes.active;
   const cell = 44;
   const gap = 6;
   const originX = 78;
@@ -103,11 +102,7 @@ export default function QuantizationFormatsAndGranularityViz() {
                 const x = originX + index * (cell + gap);
                 const y = originY + channel * (cell + gap);
                 return (
-                  <motion.g
-                    key={`${channel}-${index}`}
-                    initial={false}
-                    animate={{ opacity: 1 }}
-                  >
+                  <g key={`${channel}-${index}`}>
                     <rect
                       x={x}
                       y={y}
@@ -126,7 +121,7 @@ export default function QuantizationFormatsAndGranularityViz() {
                     >
                       {value}
                     </text>
-                  </motion.g>
+                  </g>
                 );
               }),
             )}

@@ -181,13 +181,13 @@ export function ArticleLessonPrimer({
       <div className="border-b border-border/60 bg-muted/20 p-5 sm:p-6">
         <p className="text-xs font-bold text-primary">본문을 읽은 뒤</p>
         <h2 className="mt-2 text-xl font-black leading-8 text-foreground">
-          방금 본 흐름을 개념 이름과 연결합니다
+          방금 읽은 내용과 개념 이름을 연결한다
         </h2>
         <p className="mt-3 max-w-4xl text-sm leading-7 text-foreground/80">
-          위쪽 지도에는 본문에서 설명한 개념과 연결 순서가 나옵니다. 노드를
-          선택하면 방금 읽은 장면과 정의, 앞뒤 관계, 작은 예를 함께 볼 수 있습니다.
-          어디까지 적용되는지도 확인할 수 있으며, 재생 버튼은 같은 구조를 다섯
-          단계로 다시 보여 줍니다.
+          지도에 본문에서 다룬 개념이 순서대로 나온다. 개념 하나를 선택하면
+          본문의 장면과 정의, 앞뒤 개념과의 관계, 간단한 예를 확인할 수 있다.
+          어디까지 적용할 수 있는지도 함께 살펴본다. 재생 버튼을 누르면 같은 내용을
+          다섯 단계로 다시 볼 수 있다.
         </p>
       </div>
 
@@ -197,8 +197,8 @@ export function ArticleLessonPrimer({
       />
 
       <p className="border-t border-border/60 px-5 py-4 text-xs leading-5 text-muted-foreground sm:px-6">
-        헷갈리는 노드만 골라 다시 본 뒤, 아래 용어 카드와 연습문제로 이해한
-        내용을 확인합니다.
+        헷갈리는 개념만 골라 다시 살펴본 뒤 용어 카드와 연습문제로 이해한
+        내용을 확인한다.
       </p>
     </section>
   );
@@ -221,12 +221,12 @@ export default function ArticleLearningContractView({
       <div className="border-b border-border/60 bg-muted/20 p-4 sm:p-5">
         <p className="text-xs font-bold text-primary">본문을 읽은 뒤</p>
         <h2 className="mt-2 text-xl font-black leading-8 text-foreground">
-          용어를 다시 연결하고 직접 설명해 봅니다
+          용어 사이의 관계를 직접 설명해 본다
         </h2>
         <p className="mt-2 max-w-4xl text-sm leading-7 text-foreground/75">
-          아래 영역은 수업 본문을 대신하는 요약이 아닙니다. 방금 읽은 흐름을
-          용어·관계·예시·문제로 되짚고, 막힌 지점만 본문으로 돌아가기 위한 복습
-          도구입니다.
+          본문을 읽은 뒤 용어와 예시를 살펴보고 개념이 어떻게 이어지는지
+          되짚는다. 문제를 풀다가 막히면 해당 부분만 본문으로 돌아가
+          다시 확인한다.
         </p>
       </div>
 
@@ -234,13 +234,13 @@ export default function ArticleLearningContractView({
         <section>
           <h2 className="text-sm font-bold text-foreground">
             {contract.entryLevel
-              ? "선수 지식 없이 여기서 시작합니다"
+              ? "기초부터 시작한다"
               : "이 글 전에 알면 좋은 최소 선수 개념"}
           </h2>
           {contract.entryLevel ? (
             <p className="mt-4 max-w-xl text-xs leading-5 text-muted-foreground">
               {contract.entryNote ??
-                "전문 용어나 수식을 알고 있다고 가정하지 않고, 일상적인 예시에서 시작해 이 글 안에서 필요한 기호와 계산으로 연결합니다."}
+                "전문 용어나 수식을 몰라도 일상적인 예부터 시작해 필요한 기호와 계산을 익힐 수 있다."}
             </p>
           ) : (
             <div className="mt-4 grid gap-4">
@@ -255,8 +255,8 @@ export default function ArticleLearningContractView({
             이 글 안에서 처음 설명하는 용어
           </h2>
           <p className="mt-1 max-w-3xl text-xs leading-5 text-muted-foreground">
-            각 용어를 넓은 카드에서 문장으로 다시 읽습니다. 정의와 이 글에서의
-            역할을 구분하고, 필요할 때만 자세한 설명으로 이동합니다.
+            카드에서 각 용어의 뜻과 이 글에서 맡는 역할을 구분해 읽는다.
+            필요하면 해당 용어의 자세한 설명으로 이동한다.
           </p>
           <div className="mt-4 grid gap-4">
             {contract.introducedHere.map((item) => (
@@ -271,8 +271,8 @@ export default function ArticleLearningContractView({
           <div className="min-w-0">
             <h2 className="text-sm font-bold text-foreground">개념 그래프</h2>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-muted-foreground">
-              왼쪽에서 오른쪽으로 읽으면 이 글의 학습 순서입니다. 각 개념에서
-              자세한 설명으로 바로 이동할 수 있습니다.
+              단계 번호를 따라가면 이 글의 학습 순서를 알 수 있다. 각 개념에서
+              자세한 설명으로 바로 이동할 수 있다.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2 text-[11px] font-semibold text-muted-foreground">
@@ -380,8 +380,8 @@ export default function ArticleLearningContractView({
               다음에 이어 읽을 글
             </h3>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-muted-foreground">
-              방금 배운 개념을 바탕으로 더 나아가는 글입니다. 연결 이유를 보고
-              필요한 글부터 골라 읽을 수 있습니다.
+              방금 배운 개념을 더 깊이 다루는 글이다. 각 글이 본문과 어떻게 이어지는지
+              살펴보고 필요한 글부터 골라 읽는다.
             </p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {followupEdges.map((edge) => {
@@ -416,8 +416,8 @@ export default function ArticleLearningContractView({
           새 개념을 다시 확인하는 순서
         </h2>
         <p className="mt-1 max-w-3xl text-xs leading-5 text-muted-foreground">
-          익숙한 상황과 작은 수치 예에서 출발해 표준 용어와 수식으로 이어집니다.
-          각 개념이 어디까지 적용되는지도 함께 확인합니다.
+          익숙한 상황과 작은 수로 계산한 예를 표준 용어와 수식에 연결한다.
+          각 개념이 어디까지 적용되는지도 함께 확인한다.
         </p>
         <div className="mt-4 space-y-4">
           {contract.conceptExplanations.map((explanation) => {
@@ -485,8 +485,8 @@ export default function ArticleLearningContractView({
           읽은 내용을 확인하는 연습문제
         </h2>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">
-          답이 막히면 문제에 연결된 본문 절로 돌아가 확인할 수 있습니다. 기초
-          문제로 흐름을 되짚고, 심화 문제로 전제와 한계까지 설명해 봅니다.
+          기초 문제로 흐름을 되짚고 심화 문제로 전제와 한계까지 설명해 본다.
+          답이 막히면 문제에 연결된 본문으로 돌아가 해당 절을 다시 읽는다.
         </p>
         <div className="mt-4 grid gap-6 lg:grid-cols-2">
           {(["basic", "advanced"] as const).map((level) => (

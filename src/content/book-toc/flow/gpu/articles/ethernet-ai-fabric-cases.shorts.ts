@@ -22,7 +22,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["n2"],
       },
       takeaway: "**큰 흐름**이 해시로 쏠린다는 진단은 같다",
-      narration: "서버 사이의 길에서 혼잡 제어 칸에서 갈라짐. 서버 16대를 이더넷으로 묶으면 큰 흐름이 쏠린다는 진단은 회사마다 비슷하다.",
+      narration: "서버 16대를 이더넷으로 연결한 사례로 혼잡 제어 방식을 비교한다. 큰 흐름이 한쪽으로 쏠린다는 진단은 회사마다 비슷하다.",
       mentions: ["혼잡 제어", "서버 16대", "큰 흐름"],
     },
     {

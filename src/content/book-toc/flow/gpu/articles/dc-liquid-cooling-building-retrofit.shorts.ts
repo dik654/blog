@@ -31,7 +31,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["tile", "cool"],
       },
       takeaway: "**바닥 타일** 바람이 모자라 **액체 냉각**으로 간다",
-      narration: "40~50kW 랙은 공기를 최대 5,000cfm 원하는데 바닥 타일 한 장은 1,900cfm이다. 그래서 액체 냉각이 열을 물로 뺀다.",
+      narration: "40~50kW 랙에는 최대 5,000cfm의 공기가 필요한데 바닥 타일 한 장이 공급하는 양은 1,900cfm이다. 액체 냉각을 쓰면 물로 열을 옮길 수 있다.",
       mentions: ["바닥 타일", "1,900cfm", "액체 냉각"],
     },
     {

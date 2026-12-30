@@ -36,8 +36,8 @@ export default function DomainNav() {
   }, [openDomain]);
 
   return (
-    <nav ref={navRef} className="hidden gap-1 lg:flex">
-      {domains.map((domain) => {
+    <nav ref={navRef} className="hidden gap-1 lg:flex @max-[48rem]/site-bar:gap-0">
+      {domains.map((domain, index) => {
         const isActive =
           location.pathname === domainHref(domain.slug) ||
           domain.categories.some((category) =>
@@ -51,7 +51,7 @@ export default function DomainNav() {
               key={domain.slug}
               to={categoryHref(only.slug)}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent",
+                "rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent @max-[48rem]/site-bar:px-1",
                 isActive
                   ? "bg-accent text-accent-foreground"
                   : "text-muted-foreground",
@@ -70,7 +70,7 @@ export default function DomainNav() {
               aria-expanded={isOpen}
               onClick={() => setOpenDomain(isOpen ? null : domain.slug)}
               className={cn(
-                "flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent",
+                "flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent @max-[48rem]/site-bar:px-1",
                 isActive || isOpen
                   ? "bg-accent text-accent-foreground"
                   : "text-muted-foreground",
@@ -83,7 +83,12 @@ export default function DomainNav() {
             </button>
 
             {isOpen && (
-              <div className="absolute left-0 top-full z-50 mt-1 max-h-[calc(100svh-4rem)] w-60 overflow-y-auto overscroll-contain rounded-xl border bg-background p-1.5 shadow-sm">
+              <div
+                className={cn(
+                  "absolute left-0 top-full z-50 mt-1 max-h-[calc(100svh-4rem)] w-60 overflow-y-auto overscroll-contain rounded-xl border bg-background p-1.5 shadow-sm max-w-[45vw]",
+                  index >= domains.length / 2 && "@max-[56rem]/site-bar:left-auto @max-[56rem]/site-bar:right-0",
+                )}
+              >
                 <p className="px-2.5 py-1.5 text-[11px] leading-5 text-muted-foreground">
                   {domain.description}
                 </p>

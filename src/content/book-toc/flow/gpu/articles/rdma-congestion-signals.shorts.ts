@@ -22,7 +22,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["n2"],
       },
       takeaway: "**대시보드** 숫자는 모두 **스위치 큐**의 흔적이다",
-      narration: "서버 사이의 길에서 혼잡 제어 칸에서 갈라짐. 대시보드의 ECN 표시 수와 CNP 수, PAUSE 수, 재전송 수는 모두 스위치 큐가 쌓인 사건이 다른 모양으로 온 것이다.",
+      narration: "혼잡 제어 대시보드에는 ECN 표시 수, CNP 수, PAUSE 수, 재전송 수가 따로 나온다. 이 예에서 네 수치는 스위치 큐에 패킷이 쌓인 일을 서로 다른 곳에서 기록한 결과다.",
       mentions: ["혼잡 제어", "대시보드", "스위치 큐"],
     },
     {

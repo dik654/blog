@@ -69,7 +69,7 @@ export default function ArticleOnboarding({
     ...(boundary?.reuses.map((link) => ({
       ...link,
       reason:
-        "여러 글에서 함께 쓰는 원리는 연결된 글에서 더 자세히 설명합니다.",
+        "여러 글에서 함께 쓰는 원리는 연결된 글에서 더 자세히 설명한다.",
     })) ?? []),
   ]).filter((link) => link.href !== hrefForRoute(routeKey));
   const learningScope = learning?.introducedHere.slice(0, 5).map((concept) => ({
@@ -85,9 +85,9 @@ export default function ArticleOnboarding({
   const scopePreview =
     firstScope && lastScope
       ? firstScope === lastScope
-        ? `${firstScope.label}의 핵심 원리와 적용 경계를 설명합니다.`
-        : `${firstScope.label}에서 출발해 ${lastScope.label}까지 순서대로 연결합니다.`
-      : `${fallbackScope}의 핵심 흐름과 경계를 설명합니다.`;
+        ? `${firstScope.label}의 핵심 원리와 적용 범위를 살펴본다.`
+        : `${firstScope.label}에서 출발해 ${lastScope.label}까지 차례로 살펴본다.`
+      : `${fallbackScope}의 핵심 흐름과 적용 범위를 살펴본다.`;
   const firstSectionId = article.sections[0]?.id;
 
   return (
@@ -102,7 +102,7 @@ export default function ArticleOnboarding({
           <ArticleConceptViz flow={flow} />
           <p className="max-w-3xl text-sm leading-7 text-foreground/75">
             {learning?.entryNote ??
-              "본문을 읽기 전에 이 글이 답하는 질문과 단계 사이의 관계를 먼저 확인합니다."}
+              "본문을 읽기 전에 이 글이 답하는 질문과 설명 순서를 살펴본다."}
           </p>
         </>
       ) : (
@@ -113,7 +113,7 @@ export default function ArticleOnboarding({
           <p className="text-[10px] font-bold text-primary">이 글의 출발점</p>
           <p className="mt-1 text-sm font-bold leading-6 text-foreground">
             {learning?.coreIdea ??
-              `${fallbackScope}에서 답할 핵심 질문을 먼저 확인합니다.`}
+              `${fallbackScope}에서 답할 핵심 질문을 먼저 확인한다.`}
           </p>
           {learning?.entryNote ? (
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
@@ -153,9 +153,9 @@ export default function ArticleOnboarding({
         preview={scopePreview}
       >
         <p>
-          이 글은 {ARTICLE_INTENT_DESCRIPTIONS[intent]}입니다. 핵심 흐름은 본문에서
-          설명하며, 여러 글에서 함께 쓰는 개념은 아래 연결 글에서 더 자세히 볼 수
-          있습니다.
+          {ARTICLE_INTENT_DESCRIPTIONS[intent]}이다. 본문에서 핵심 흐름을
+          다루고, 여러 글에서 함께 쓰는 개념은 아래에 연결한 글에서 더 자세히
+          설명한다.
         </p>
         {learningScope && learningScope.length > 0 ? (
           <ol>
@@ -169,7 +169,7 @@ export default function ArticleOnboarding({
             ))}
           </ol>
         ) : (
-          <p>{fallbackScope}의 배경·핵심 동작·적용 경계를 차례로 다룹니다.</p>
+          <p>{fallbackScope}의 배경과 핵심 동작, 적용 범위를 차례로 살펴본다.</p>
         )}
 
         {reuseLinks.length > 0 && (

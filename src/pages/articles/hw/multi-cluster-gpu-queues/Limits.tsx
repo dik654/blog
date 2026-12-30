@@ -29,12 +29,12 @@ export default function Limits() {
         <ShortExplainer spec={MULTIKUEUE_DATA_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            MultiKueue 문서에는 데이터 위치를 고려한다는 설명이 없다. 큐는 GPU 자리만 보고 일을 보내므로, 데이터셋이 A에 있는데 B가 이기면 B가 데이터를 옮겨 와야 한다. 그 시간이 기다림을 줄인 시간보다 길면 보낸 것이 오히려 손해다.
+            MultiKueue 문서에는 데이터 위치를 고려한다는 설명이 없다. 이 예에서 큐는 빈 GPU만 보고 작업을 보낸다. 데이터셋은 A에 있는데 B가 먼저 작업을 수락하면 A에서 B로 데이터를 옮겨야 한다. 전송 시간이 아낀 대기 시간보다 길면 작업이 오히려 늦게 시작된다.
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · 옮기는 시간과 줄어든 기다림"
-          question="2 TB 데이터셋이 A에 있을 때 B로 보내 3시간을 아끼는 것이 이득일까?"
+          title="계산 장부 · 전송 시간과 아낀 대기 시간"
+          question="2 TB 데이터셋이 A에 있다. B로 작업을 보내면 대기 시간을 3시간 줄일 수 있는데, 데이터 전송 시간까지 따져도 이득일까?"
           scope="설명용 가정이다. 두 클러스터 사이 유효 대역 10 Gbit/s, 데이터 2 TB, 계산 시간은 따로 둔다."
           steps={[
             {
@@ -47,7 +47,7 @@ export default function Limits() {
               label: "옮기는 시간",
               expression: "16,000 ÷ 10",
               result: "1,600초 = 26.7분",
-              reason: "대역이 끝까지 안정적으로 나온다고 본 이상적인 값이다.",
+              reason: "전송을 마칠 때까지 같은 대역폭을 유지한다고 가정한 값이다.",
             },
             {
               label: "이득 판정",
@@ -62,7 +62,7 @@ export default function Limits() {
               reason: "A에서 5분만 기다리면 되는데 데이터를 옮기면 오히려 늦어진다.",
             },
           ]}
-          conclusion="옮기는 시간이 줄어든 기다림보다 짧을 때만 다른 클러스터로 보내는 것이 이득이다."
+          conclusion="데이터 전송 시간이 아낀 대기 시간보다 짧을 때만 다른 클러스터로 작업을 보내는 편이 낫다."
           caveats={["대역 10 Gbit/s와 2 TB는 가정이고, 실제로는 읽는 쪽 저장소 속도와 공유 대역이 한계를 정한다.", "데이터가 이미 복제되어 있거나 이긴 곳에 있다면 이 비용은 들지 않는다."]}
         />
         <div className={PROSE}>

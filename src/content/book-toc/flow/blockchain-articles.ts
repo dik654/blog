@@ -1631,4 +1631,32 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "self-check" },
     ],
   },
+  "consensus-mechanisms": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "parts" },
+      { target: "why-parts" },
+      { target: "names" },
+      { target: "trace" },
+      { target: "pow" },
+      { target: "pos" },
+      { target: "comparison" },
+    ],
+  },
+  "pq-account": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "picture" },
+      { target: "need" },
+      { target: "names" },
+      { target: "account-abstraction-validation" },
+      { target: "source" },
+      { target: "ml-dsa-signature-boundary" },
+      { target: "migration-release" },
+    ],
+  },
 };

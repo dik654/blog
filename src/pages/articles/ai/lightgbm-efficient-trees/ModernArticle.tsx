@@ -159,7 +159,7 @@ export default function LightGBMEfficientTreesArticle() {
             </p>
           </CitationBlock>
         </div>
-        <ConceptLadderViz
+        <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
           title="LightGBM 비용 축"
           description="세 기법이 줄이는 대상은 서로 섞지 않는다."
           steps={[

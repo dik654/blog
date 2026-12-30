@@ -32,7 +32,7 @@ export default function SceneShell({
   const labels = items.map((item) => item.label);
 
   return (
-    <VizFrame eyebrow={eyebrow} title={title} description={description} note={note}>
+    <VizFrame className="viz-room-for-steps" eyebrow={eyebrow} title={title} description={description} note={note}>
       <div
         id={scenes.playbackId}
         data-viz-canvas

@@ -33,14 +33,17 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  parallel = false,
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "층의 입력", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
-  const last = SLOTS[steps.length - 1].id;
+  const edges = parallel
+    ? [{ from: "req", to: "s1" }, { from: "req", to: "s3" }, { from: "s1", to: "s2" }, { from: "s3", to: "s2" }]
+    : steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  const last = parallel ? "s2" : SLOTS[steps.length - 1].id;
   return {
     label,
     title,
@@ -48,7 +51,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: (parallel ? edges.slice(2) : edges.slice(-1)).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -78,10 +81,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "(1,0)은 OR·NAND 계산을 지나 답 1이 된다",
       "2절 · 은닉 둘이 만든 좌표",
       "입력 (1,0)",
-      [["OR 계산", "하나 이상 켜짐"], ["NAND 계산", "둘 다는 아님"], ["출력 계산", "둘 다 1이면 1"]],
+      [["OR 계산", "하나 이상 켜져 1"], ["출력 계산", "둘 다 1이면 1"], ["NAND 계산", "하나 꺼져서 1"]],
       "(1,0)과 (0,1)은 같은 은닉 좌표 **(1,1)**로 모인다",
       "(가정) OR 계산은 입력 중 하나 이상이 1이면 1을, NAND 계산은 두 입력이 모두 1일 때만 0을 낸다. 첫 층의 입력이 (1,0)이면 두 결과가 (1,1)이어서 출력 계산이 답 1을 낸다. 같은 길로 네 결과는 [0,1,1,0]이 되고, 대각선의 두 점은 은닉 좌표 (1,1)에서 만난다.",
       ["층의 입력", "OR 계산", "NAND 계산", "출력 계산"],
+      true,
     ),
     scene(
       "이름",
@@ -99,7 +103,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "4절 · 사이에 비선형 계산이 필요하다",
       "입력 x",
       [["첫째 층", "z₁=2x−1"], ["둘째 층", "z₂=3z₁+2"], ["합친 식", "z₂=6x−1", "warn"], ["ReLU 넣기", "구간마다 다른 식"]],
-      "층 사이에 **ReLU**가 있어야 한 식으로 합칠 수 없다",
+      "두 층 사이에 **ReLU**를 넣으면 x≤0.5에서 값이 2로 고정되고 그 뒤부터 기울기가 6이다",
       "(가정) 첫째 층이 z₁=2x−1이고 둘째 층이 z₂=3z₁+2이면 대입해 z₂=6x−1 하나로 합칠 수 있다. 사이에 ReLU를 넣으면 x≤0.5에서는 2에 머물고 그보다 크면 기울기 6으로 늘어서 아핀 식 하나로는 합칠 수 없다.",
       ["첫째 층", "둘째 층", "합친 식", "ReLU"],
     ),
@@ -108,9 +112,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "네 상태를 행렬 하나로 묶으면 마지막 축만 바뀐다",
       "5절 · 4×2, 2×2, 2×1, 4×1",
       "네 상태",
-      [["입력 X", "4×2"], ["첫 가중치", "2×2 → 은닉 4×2"], ["둘째 가중치", "2×1 → 점수 4×1"], ["초기 크기", "분산 1/100"]],
+      [["입력 X", "4×2"], ["첫 가중치", "2×2 → 은닉 4×2"], ["둘째 가중치", "2×1 → 점수 4×1"], ["다른 예", "입력 수 100"]],
       "자료 수 4는 그대로 남고 **마지막 축**만 바뀐다",
-      "네 상태를 한 행에 하나씩 쌓으면 첫 층의 입력 X는 4×2이고, 은닉 뉴런이 둘이라 첫 가중치는 2×2, 출력 뉴런이 하나라 둘째 가중치는 2×1이다. (가정) 독립이고 분산 1인 입력 100개를 분산 1인 가중치와 더하면 분산이 약 100까지 커져서 가중치 분산을 1/100 정도로 둔다.",
+      "네 상태를 한 행에 하나씩 쌓으면 첫 층의 입력 X는 4×2다. 첫 가중치는 2×2, 둘째 가중치는 2×1이므로 마지막 점수는 4×1이다. 이제 입력이 100개인 다른 예를 보자. 입력과 가중치가 모두 독립이고 평균 0, 분산 1이면 곱한 값 100개를 더한 결과의 분산은 100이다. 가중치 분산을 1/100로 낮추면 합의 분산은 1이다.",
       ["층의 입력", "입력 X", "첫 가중치", "둘째 가중치", "초기 크기"],
     ),
     scene(
@@ -128,10 +132,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "같은 계산을 784→128→10으로 넓히면 손글씨 분류기가 된다",
       "7절 · 행렬 크기만 달라진다",
       "28×28 이미지",
-      [["입력 784", "픽셀을 한 줄로"], ["은닉 128", "100,480개"], ["로짓 10", "1,290개"], ["총 학습량", "101,770개"]],
-      "계산 종류는 같고 **행렬 크기**만 달라진다",
+      [["입력 784", "픽셀을 한 줄로"], ["은닉 128", "100,480개"], ["로짓 10", "1,290개"], ["매개변수 합계", "101,770개"]],
+      "100,480개와 1,290개를 더한 **매개변수 합계**는 101,770개다",
       "28×28 흑백 이미지를 펴면 입력 784개이고, 은닉값 128개를 거쳐 숫자 0부터 9까지 로짓 10개를 낸다. 가중치와 편향은 784×128+128=100,480개와 128×10+10=1,290개를 더해 모두 101,770개이며 배치 크기는 이 수를 바꾸지 않는다.",
-      ["입력 784", "은닉 128", "로짓 10", "총 학습량"],
+      ["입력 784", "은닉 128", "로짓 10", "매개변수 합계"],
     ),
     scene(
       "실제 코드",

@@ -308,11 +308,11 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "로그 정의·법칙은 OpenStax의 양의 입력·밑 조건과 CPython math 구현의 실제 호출 경로로 확인합니다.",
+        rule: "로그 정의와 법칙은 OpenStax가 제시한 양의 입력과 밑의 조건, CPython math 구현의 실제 호출 경로로 확인한다.",
       },
       {
         kind: "standard",
-        rule: "독립·조건부 확률의 곱 조건과 log-domain 표현이 원래 사건의 확률을 바꾸지 않는다는 경계를 함께 적습니다.",
+        rule: "독립 확률과 조건부 확률에서 곱셈을 쓰는 조건을 구분한다. 로그로 표현해도 원래 사건의 확률은 바뀌지 않는다.",
       },
     ],
   },
@@ -1677,19 +1677,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "논문 §3.2와 그림 1, 후속 식 (2)에 같은 문장을 대입하고 원문 C의 반대 입력 방향과 구별합니다.",
+        rule: "논문 §3.2와 그림 1, 후속 식 (2)에 같은 문장을 대입하고 원본 C 코드에서 입력 방향이 반대인 점과 구별한다.",
       },
       {
         kind: "project-measurement",
-        rule: "원본에 관찰 출력문 한 줄만 넣고 제거·학습 목적을 끈 단일 스레드로 10쌍과 W 불변을 확인합니다. 정상 SGNS 학습의 재현으로 확대하지 않습니다.",
+        rule: "원본에 관찰용 출력문 한 줄만 넣고 제거와 학습 목적을 끈 단일 스레드로 10쌍을 관찰해 W가 그대로인지 확인한다. 정상 SGNS 학습을 재현했다고 해석하지 않는다.",
       },
       {
         kind: "primary-source",
-        rule: "PyTorch v2.13.0의 전체 원문에서 forward→functional→index_select를 추적하며 전체 라이브러리 실행을 주장하지 않습니다.",
+        rule: "PyTorch v2.13.0의 전체 원문에서 forward→functional→index_select를 추적한다. 전체 라이브러리를 실행했다고 주장하지 않는다.",
       },
       {
         kind: "standard",
-        rule: "번호표·자료·경계·선택 규칙·코드·난수 소비·스레드를 함께 확인합니다.",
+        rule: "번호표·자료·경계·선택 규칙·코드·난수 소비·스레드를 함께 확인한다.",
       },
     ],
   },
@@ -1723,19 +1723,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Mikolov 두 논문의 방향과 식 (1)·(3), Huffman 식 (2), Corrected CBOW 식 (2)에 같은 수치 사례를 대입합니다.",
+        rule: "Mikolov 두 논문의 방향과 식 (1)·(3), Huffman 식 (2), Corrected CBOW 식 (2)에 같은 수치를 대입한다.",
       },
       {
         kind: "project-measurement",
-        rule: "수정하지 않은 원본 나무 함수와 바이트 동일한 CBOW 분기를 한 중심 호출에서 CPU 실행합니다. 전체 학습·GPU·성능 측정은 주장하지 않습니다.",
+        rule: "중심 단어 한 개를 처리할 때 나무 함수는 원본 그대로, CBOW 분기는 원본과 바이트가 같은 코드로 CPU에서 실행한다. 전체 학습이나 GPU 실행, 성능 측정을 수행했다고 주장하지 않는다.",
       },
       {
         kind: "primary-source",
-        rule: "확률 표의 정수 배율과 /cw 생략, 문장 끝을 제외한 정렬을 실제 pinned 전체 C 원문에서 확인합니다.",
+        rule: "커밋을 고정한 C 원문 전체에서 확률 표의 정수 배율, /cw 생략, 문장 끝을 제외한 정렬을 확인한다.",
       },
       {
         kind: "standard",
-        rule: "요청 빈도 모형의 평균 길이와 실제 정답 선택, 이상 기울기와 원본 근사·갱신을 구별합니다.",
+        rule: "요청 빈도 모형의 평균 길이와 실제 정답 선택을 구분하고 이론상 기울기와 원본의 근사·갱신을 구별한다.",
       },
     ],
   },
@@ -1761,15 +1761,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "논문 식 (4)·(5)에 같은 점수를 대입하고 표 1의 자료·평가 범위를 구별합니다.",
+        rule: "논문 식 (4)·(5)에 같은 점수를 대입하고 표 1의 자료와 평가 범위를 구별한다.",
       },
       {
         kind: "primary-source",
-        rule: "20c129af의 원문·라이선스를 보존하고 실제 줄 범위로 추첨·갱신·문장 추가를 읽습니다.",
+        rule: "20c129af의 원문과 라이선스를 보존하고 추첨, 갱신, 문장 추가에 해당하는 실제 코드 줄을 읽는다.",
       },
       {
         kind: "project-measurement",
-        rule: "원본 InitUnigramTable과 바이트 동일한 두 블록의 제한 호출을 실행합니다. 전체 학습·품질·시간 측정은 주장하지 않습니다.",
+        rule: "원본 InitUnigramTable과 바이트가 같은 두 블록만 제한적으로 호출한다. 전체 학습, 품질 평가, 시간 측정을 수행했다고 주장하지 않는다.",
       },
     ],
   },
@@ -1795,15 +1795,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "논문 137쪽의 합 점수에 같은 숫자를 대입하고 고정 조회 함수의 평균과 구별합니다.",
+        rule: "논문 137쪽의 합 점수에 같은 숫자를 대입하고 고정 조회 함수가 구하는 평균과 구별한다.",
       },
       {
         kind: "primary-source",
-        rule: "1142dc4c의 실제 원문·라이선스와 주소·평균·업데이트·저장 줄 범위를 보존합니다.",
+        rule: "1142dc4c의 원문과 라이선스를 보존하고 주소, 평균, 업데이트, 저장에 해당하는 줄 범위를 남긴다.",
       },
       {
         kind: "project-measurement",
-        rule: "가정한 행으로 원본 C++ 조회와 별도 한 단계 갱신을 실제 실행합니다. 전체 학습이나 품질·시간 벤치마크는 주장하지 않습니다.",
+        rule: "가정한 행으로 원본 C++ 조회와 별도의 한 단계 갱신을 실행한다. 이 결과로 전체 학습이나 품질·시간 벤치마크를 수행했다고 주장하지 않는다.",
       },
     ],
   },
@@ -5916,7 +5916,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "context-engineering": {
-    title: "긴 작업에서 창이 차오른다 글이 소유하는 범위",
+    title: "긴 작업에서 문맥 창을 관리하는 방법",
     owns: [
       "창의 네 덩어리와 40턴 장부, 매 턴 통째로 다시 보내는 상태",
       "오래된 도구 결과 지우기와 요약으로 바꾸기, 다른 창에 맡기기의 크기·잃는 것 비교",
@@ -18182,19 +18182,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "MIT 19강 PDF의 Mₙ 부등식에 같은 분산 1/2과 허용 폭 1/2을 넣고 직접 계산한 확률 5/8과 구별합니다.",
+        rule: "MIT 19강 PDF의 Mₙ 부등식에 같은 분산 1/2과 허용 폭 1/2을 넣은 결과와 직접 계산한 확률 5/8을 구별한다.",
       },
       {
         kind: "primary-source",
-        rule: "NumPy 2.0의 ddof와 PyTorch 2.14의 correction 기본 분모를 같은 관측 [1,2,3]에 수동 대입합니다.",
+        rule: "NumPy 2.0의 ddof와 PyTorch 2.14의 correction이 기본값일 때 쓰는 분모를 같은 관측 [1,2,3]에 직접 대입한다.",
       },
       {
         kind: "primary-source",
-        rule: "Robbins–Monro의 1951년 식 (7)과 (50) 대입을 전역 유계 정리 2의 적용과 분리합니다.",
+        rule: "Robbins–Monro의 1951년 식 (7)과 (50)에 값을 대입하는 일과 전역 유계 정리 2를 적용하는 일을 구분한다.",
       },
       {
         kind: "standard",
-        rule: "불편성, 분산 감소, 매번의 손실 감소, 장기 수렴을 서로 다른 보장으로 계산합니다.",
+        rule: "불편성, 분산 감소, 매번의 손실 감소, 장기 수렴을 따로 계산해 각각 무엇을 보장하는지 확인한다.",
       },
     ],
   },
@@ -18447,16 +18447,16 @@ export const EDITORIAL_BOUNDARIES = {
   "cuda-graph-capture": {
     title: "같은 네 계산으로 읽는 CUDA Graph의 반복 실행 계약",
     owns: [
-      "같은 작업과 의존성을 기록하고 준비한 실행 객체를 반복 제출해 CPU의 매회 제출 작업을 줄이는 방법입니다.",
-      "일반 정적 replay는 기록된 메모리 인수를 사용하므로 새 데이터를 같은 입력 공간에 준비하고 그 공간의 수명을 유지해야 합니다.",
-      "준비된 실행 모드와 크기·요청 구성의 키를 대조해 사용할 graph를 선택하고 그 키의 실행 기록을 재사용하는 과정입니다.",
-      "CUDA graph의 node는 kernel·메모리 복사·host 함수 등 작업을 나타내고 edge는 작업 사이의 실행 의존성을 표현합니다.",
-      "stream에 제출한 GPU 작업과 의존성을 graph 정의로 기록하는 API 경로이며 그 구간의 일반 Python 실행까지 replay하는 것은 아닙니다.",
-      "graph 정의를 반복 실행할 객체로 준비하는 단계입니다. 일반 실행보다 추가로 드는 준비 비용은 동일한 완료 경계의 반복 절감으로 회수합니다.",
-      "일반 정적 캡처·재생은 지원되는 작업, 주소와 크기, 입력·출력 수명을 요구합니다. pool 공유에는 비동시 실행과 데이터 의존성을 지키는 추가 조건이 있습니다.",
-      "실제 토큰 수 이상인 준비된 크기 중 가장 작은 것을 선택하고 추가 자리를 처리해 그 크기의 graph를 쓰는 방법입니다.",
-      "큰 입력을 고정 자리로 복사하는 대신 kernel이 주소표를 통해 입력을 읽게 바꾸고 작은 주소표를 갱신하는 설계입니다.",
-      "프로세스 재시작 때 graph 연결뿐 아니라 필요한 가상 주소·할당 상태·kernel 코드를 복원하고 호환되는 실행 객체를 준비하는 설계입니다.",
+      "작업과 의존성을 한 번 기록해 실행 객체를 준비한다. 이 객체를 반복해서 제출하면 CPU가 매번 작업을 하나씩 제출하는 부담이 줄어든다.",
+      "일반적인 정적 재생(replay)은 기록한 메모리 인수를 쓴다. 따라서 같은 입력 공간에 새 데이터를 준비하고 그 공간을 유지해야 한다.",
+      "실행 모드와 크기, 요청 구성을 준비된 키와 대조해 사용할 그래프를 고르고 그 키의 실행 기록을 재사용한다.",
+      "CUDA 그래프의 노드는 커널, 메모리 복사, 호스트 함수 등의 작업을 나타낸다. 간선은 작업 사이의 실행 의존성을 나타낸다.",
+      "이 API는 스트림에 제출한 GPU 작업과 의존성을 그래프로 기록한다. 같은 구간에서 실행한 일반 Python 코드까지 재생하지는 않는다.",
+      "그래프를 반복 실행할 수 있도록 실행 객체를 준비한다. 일반 실행과 같은 완료 기준으로 재면, 반복할 때마다 절약한 시간으로 추가 준비 비용을 회수할 수 있다.",
+      "일반적인 정적 캡처와 재생에서는 지원되는 작업을 쓰고 주소와 크기, 입출력 수명 조건을 지켜야 한다. 풀을 공유할 때는 동시 실행을 피하고 데이터 의존성도 지켜야 한다.",
+      "준비한 크기 중 실제 토큰 수 이상인 가장 작은 크기를 고른다. 남는 자리를 처리한 뒤 그 크기의 그래프를 쓴다.",
+      "커널이 주소표를 보고 입력을 읽도록 바꾼다. 이렇게 하면 큰 입력을 고정된 자리에 복사하지 않고 작은 주소표만 갱신할 수 있다.",
+      "프로세스를 다시 시작할 때 그래프 연결과 필요한 가상 주소, 할당 상태, 커널 코드를 복원하고 호환되는 실행 객체를 준비한다.",
     ],
     reuses: [
       {
@@ -18998,13 +18998,13 @@ export const EDITORIAL_BOUNDARIES = {
   "attention-kernel-anatomy-and-backends": {
     title: "같은 여덟 위치로 읽는 attention kernel의 분할·이동·구현 선택",
     owns: [
-      "행렬곱 32 FLOP와 지수 4회를 별도 단위로 세고 처리량 예산과 실제 시간을 구별합니다.",
-      "전체 점수 저장을 줄이는 융합과 부분 출력·LSE·별도 합치기 kernel이 남는 경계를 설명합니다.",
-      "미래 조각 생략, 대각선 내부 가림, 길이가 다른 query/key의 위치 정렬을 같은 사례로 계산합니다.",
-      "배열 크기와 실제 전송량, 비인과 512 FLOP의 4/1.6 비교, decode와 GQA의 분모를 구별합니다.",
-      "FA2의 부분 출력 reduction 감소와 FA3의 여러 조각 겹치기를 논문 조건에 맞춰 읽습니다.",
-      "고정 vLLM의 지원 검사·자동 우선순위와 명시한 부적합 후보의 ValueError를 실제 제어 흐름으로 확인합니다.",
-      "수동 표와 autotune을 구별하고 고정 Triton의 후보 36→21→9, 실제 key와 작은 N의 한계를 읽습니다.",
+      "행렬곱 32 FLOP와 지수 계산 4회를 서로 다른 단위로 세고 처리량 예산과 실제 시간을 구별한다.",
+      "연산을 결합해 전체 점수의 저장을 줄이는 방법과 부분 출력, LSE, 별도의 합치기 커널이 여전히 필요한 경우를 설명한다.",
+      "미래 조각 생략, 대각선 내부 가림, 길이가 다른 쿼리와 키의 위치 정렬을 같은 사례로 계산한다.",
+      "배열 크기와 실제 전송량을 구별한다. 비인과 계산 512 FLOP에서 4 FLOP/B와 1.6 FLOP/B를 비교한다. 디코딩과 GQA에서도 분모를 각각 확인한다.",
+      "FA2가 부분 출력을 합치는 연산을 줄이는 방식과 FA3가 여러 조각의 처리를 겹치는 방식을 각 논문의 조건에 맞춰 살펴본다.",
+      "버전을 고정한 vLLM에서 지원 여부를 검사하고 자동 선택 우선순위를 정하는 과정을 추적한다. 부적합한 후보를 명시했을 때의 ValueError도 확인한다.",
+      "수동 표와 autotune을 구별한다. 버전을 고정한 Triton에서 후보가 36→21→9로 줄어드는 과정과 실제 키, N이 작을 때의 한계를 확인한다.",
     ],
     reuses: [
       {
@@ -19438,13 +19438,13 @@ export const EDITORIAL_BOUNDARIES = {
   "launch-overhead-and-cpu-gpu-synchronization": {
     title: "CPU 제출과 GPU 완료를 구별하는 시간표와 실제 대기 경로",
     owns: [
-      "GPU 작업의 실행을 요청하는 host 호출 경로가 쓰는 시간입니다. 포함한 Python 준비·dispatcher·driver 경계를 지정해 측정합니다.",
-      "CPU의 작업 준비와 제출 속도가 반복 진행을 제한하는 상태입니다. 첫 완료시간과 충분히 긴 동일 작업의 평균 완료 간격을 구별합니다.",
-      "필요한 다음 작업이 아직 준비되지 않아 GPU 실행열이 비는 현상입니다. 관측 범위와 원인을 함께 확인합니다.",
-      "CPU가 필요한 GPU 작업의 완료를 확인하며 기다리는 지점입니다. Stream·event·device의 대상 범위와 GPU 사이의 의존성 연결을 구별합니다.",
-      "Graph 재생을 요청하는 host 호출의 길이와 마지막 GPU 작업 완료까지의 지연을 구분해 측정하는 시간입니다.",
-      "캡처 전 필요한 초기화를 실행하고 첫 재생 등의 초기 비용을 반복 실행과 구분하거나 요청 전에 치르는 사전 실행 절차입니다.",
-      "캡처 단계의 오류, 실행 계약이 어긋난 잘못된 재생, 실행 조건에 따른 graph 경로 미선택을 구별해 진단하는 문제입니다.",
+      "호스트가 GPU 작업의 실행을 요청하는 데 걸린 시간을 잰다. Python 준비 단계와 디스패처, 드라이버 중 어디까지 포함하는지 명시한다.",
+      "CPU의 작업 준비와 제출 속도가 반복 실행을 제한하는 경우다. 첫 작업이 끝나기까지의 시간과 같은 작업을 충분히 오래 반복했을 때의 평균 완료 간격을 구분한다.",
+      "다음 작업을 제때 준비하지 못하면 GPU 실행열이 빈다. 어디서 관측했는지와 원인을 함께 확인한다.",
+      "CPU가 필요한 GPU 작업의 완료를 기다리는 지점을 확인한다. 스트림, 이벤트, 장치별로 기다리는 범위와 GPU 사이의 의존성을 구별한다.",
+      "그래프 재생을 요청하는 호스트 호출이 걸린 시간과 마지막 GPU 작업이 끝날 때까지의 지연을 나눠 잰다.",
+      "캡처 전에 필요한 초기화를 마친다. 첫 재생 등의 초기 비용은 반복 실행 비용과 구분하거나 요청을 받기 전에 미리 실행해 치른다.",
+      "캡처 단계에서 오류가 난 경우, 실행 조건이 어긋나 잘못 재생한 경우, 실행 조건 때문에 그래프 경로를 선택하지 않은 경우를 구별해 진단한다.",
     ],
     reuses: [
       {
@@ -19557,11 +19557,11 @@ export const EDITORIAL_BOUNDARIES = {
   "inference-optimization-layers": {
     title: "같은 요청에서 시간·작업·비용을 구분하는 최적화 판단",
     owns: [
-      "모델·커널·런타임·시스템은 변경이 놓이는 위치를 설명하는 서로 겹칠 수 있는 분류입니다. 요청의 직렬 시간 구간과 일대일로 대응하지 않습니다.",
-      "고정된 직렬 시간의 비율 p만 s배 빠르게 바뀌고 나머지와 추가 비용이 그대로일 때 전체 가속은 1/((1−p)+p/s)입니다.",
-      "장치의 읽기·계산·작업 공간과 실제 실행 경로를 함께 고려해 알고리즘과 구현을 정하는 설계입니다. 다른 변경과의 상호작용을 다시 측정합니다.",
-      "같은 기간과 범위에서 ROI=(화폐 편익−비용)/비용으로 정의합니다. 편익/비용 비율 및 단순 회수 기간과 구분하고 지연 감소를 현금 절감으로 자동 변환하지 않습니다.",
-      "같은 조건의 성능·품질을 비교해 사전에 정한 허용 악화와 측정 불확실성을 구분하는 검증 절차입니다. 고정된 승인 기준에 대한 누적 변화도 확인합니다.",
+      "모델, 커널, 런타임, 시스템은 어디를 바꿨는지에 따른 분류다. 서로 겹칠 수 있으며 요청을 순차로 처리하는 시간 구간과 일대일로 대응하지 않는다.",
+      "직렬 실행 시간에서 비율 p에 해당하는 부분만 s배 빨라진다고 하자. 나머지 시간과 추가 비용이 그대로라면 전체 가속은 1/((1−p)+p/s)이다.",
+      "장치의 읽기와 계산, 작업 공간, 실제 실행 경로를 함께 고려해 알고리즘과 구현을 정한다. 다른 변경과의 상호작용도 다시 측정한다.",
+      "같은 기간과 범위에서 ROI=(화폐 편익−비용)/비용으로 정의한다. 편익/비용 비율 및 단순 회수 기간과 구분한다. 지연이 줄었다고 현금 지출도 줄었다고 간주하지 않는다.",
+      "같은 조건에서 성능과 품질을 비교한다. 사전에 허용한 악화 폭과 측정 불확실성을 구분하고, 고정된 승인 기준에 비춰 누적 변화도 확인한다.",
     ],
     reuses: [
       {
@@ -19716,7 +19716,7 @@ export const EDITORIAL_BOUNDARIES = {
   },
   "linear-attention-and-state-space-models": {
     title:
-      "Linear attention과 SSM은 고정 크기 state로 attention의 KV 성장을 없앱니다 글이 소유하는 범위",
+      "Linear attention과 SSM이 고정 크기 상태를 쓰는 방식",
     owns: [
       "Sequence mixer라는 총칭과 attention·linear attention·SSM을 같은 자리의 다른 구현으로 묶는 정의",
       "φ(K)ᵀV 재결합으로 attention을 O(n) kernel 계산과 recurrent form으로 바꾸는 유도",
@@ -20260,11 +20260,11 @@ export const EDITORIAL_BOUNDARIES = {
       },
       {
         kind: "standard",
-        rule: "RDF 1.2 설명은 W3C Candidate Recommendation Snapshot의 triple term·reifier 범위로 한정하고 구현 지원을 단정하지 않습니다.",
+        rule: "RDF 1.2 설명은 W3C Candidate Recommendation Snapshot의 triple term과 reifier로 한정한다. 실제 구현에서 지원하는지는 단정하지 않는다.",
       },
       {
         kind: "project-claim",
-        rule: "d-17·d-22·d-31, U-42, kg-v42·kg-v43, stable_key·coreference와 모든 수치는 설명용 가정이며 운영 측정값이 아닙니다.",
+        rule: "d-17·d-22·d-31, U-42, kg-v42·kg-v43, stable_key·coreference와 모든 수치는 설명을 위해 가정했다. 실제 운영에서 측정한 값과 구분한다.",
       },
     ],
   },
@@ -20445,19 +20445,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "HyDE는 arXiv v1, Self-RAG는 arXiv v1의 Table 1·Algorithm 1, CRAG는 arXiv v3의 Algorithm 1·Table 1에 귀속합니다.",
+        rule: "HyDE는 arXiv v1을 기준으로 한다. Self-RAG는 arXiv v1의 Table 1·Algorithm 1을 참고한다. CRAG는 arXiv v3의 Algorithm 1·Table 1을 근거로 삼는다.",
       },
       {
         kind: "primary-source",
-        rule: "Step-back과 Least-to-Most의 수치는 추론 평가 결과입니다. 검색 회수율을 직접 입증한 값으로 쓰지 않습니다.",
+        rule: "Step-back과 Least-to-Most의 수치는 추론 평가 결과다. 검색 회수율을 직접 입증하는 값으로 쓰지 않는다.",
       },
       {
         kind: "primary-source",
-        rule: "CRAG의 개선 사례와 SelfRAG-LLaMA2-7B ARC 67.3→67.2 사례를 함께 적어 evaluator가 항상 성능을 높인다고 일반화하지 않습니다.",
+        rule: "CRAG의 개선 사례와 SelfRAG-LLaMA2-7B ARC 67.3→67.2 사례를 함께 살펴본다. 평가기가 항상 성능을 높인다고 일반화하지 않는다.",
       },
       {
         kind: "project-claim",
-        rule: "q-732, d-17·d-04, 회수율 0/2→2/2, max_iter=2, 임계값 0.40·0.70은 메커니즘을 추적하기 위한 설명용 가정이며 운영 실측값이 아닙니다.",
+        rule: "q-732, d-17·d-04, 회수율 0/2→2/2, max_iter=2, 임계값 0.40·0.70은 작동 과정을 설명하려고 가정했다. 실제 운영에서 측정한 값과 구분한다.",
       },
     ],
   },
@@ -21280,11 +21280,11 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Dasgupta–Gupta 본 증명은 무작위 부분공간에 직교 사영하고 √(D/k)로 정규화합니다. 4 계수의 존재 보장과 한 번의 성공 하한 1/n을 구별하며 Gaussian 행렬 구현은 별도로 읽습니다.",
+        rule: "Dasgupta–Gupta의 증명에서는 무작위 부분공간에 직교 사영하고 √(D/k)로 정규화한다. 계수 4가 붙은 존재 보장과 한 번의 성공 확률 하한 1/n을 구별한다. 가우스 행렬을 쓰는 구현은 별도로 살펴본다.",
       },
       {
         kind: "primary-source",
-        rule: "ImageNet 26–43은 Pope2021 표1의 이웃 수별 MLE 추정값입니다. 생성 자료에서의 별도 추정기 점검과 실제 이미지 추정을 구별하고 압축 모델의 최적 폭이나 정확 복원 보장으로 확대하지 않습니다.",
+        rule: "ImageNet의 26–43은 Pope2021 표1의 이웃 수별 MLE 추정값이다. 생성 자료로 추정기를 점검한 결과와 실제 이미지의 추정값을 구별한다. 이 값이 압축 모델의 최적 폭을 알려 주거나 정확한 복원을 보장하지는 않는다.",
       },
     ],
   },
@@ -21307,11 +21307,11 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "내적·투영·Cauchy–Schwarz 설명은 OpenStax와 Cornell 강의의 좌표·분리 가능성 조건에 귀속합니다.",
+        rule: "내적·투영·Cauchy–Schwarz를 설명할 때는 OpenStax와 Cornell 강의의 좌표·분리 가능성 조건을 따른다.",
       },
       {
         kind: "standard",
-        rule: "크기·방향·좌표 단위와 eps로 바뀐 실제 구현의 결과를 서로 구분합니다.",
+        rule: "크기, 방향, 좌표 단위의 영향과 실제 구현에서 eps 때문에 달라지는 결과를 구분한다.",
       },
     ],
   },
@@ -21334,11 +21334,11 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "SVD·낮은 계수 근사의 보장은 MIT 강의와 Eckart–Young 정리의 노름·rank 조건에 귀속합니다.",
+        rule: "SVD와 낮은 계수 근사에서 보장하는 범위는 MIT 강의와 Eckart–Young 정리의 노름·rank 조건을 따른다.",
       },
       {
         kind: "standard",
-        rule: "작은 특잇값을 버린 표 오차와 실제 과제의 중요도 손실을 같은 주장으로 취급하지 않습니다.",
+        rule: "작은 특잇값을 버렸을 때 생기는 표의 오차와 실제 과제에서 중요한 정보를 잃는 정도를 구분한다.",
       },
     ],
   },
@@ -23130,7 +23130,7 @@ export const EDITORIAL_BOUNDARIES = {
   },
   "region-agnostic-inference-routing": {
     title:
-      "사용자가 고르지 않은 것은 사라진 것이 아니라 옮겨 간 것입니다 글이 소유하는 범위",
+      "사용자 대신 시스템이 리전과 모델 버전을 고르는 과정",
     owns: [
       "요청 경로와 결정 경로를 가르는 기준과 무엇이 어느 쪽인지",
       "슬러그를 스냅샷으로 푸는 일과 평가 단위가 쌍이어야 하는 이유",
@@ -23164,7 +23164,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "inference-failure-absorption": {
-    title: "장애는 예외가 아니라 빈도가 정해진 입력입니다 글이 소유하는 범위",
+    title: "장애가 난 시점과 요청의 처리 상태",
     owns: [
       "계층별 흡수 시간 상수와 어느 장애를 어느 층에 맡길지의 기준",
       "요청 상태라는 둘째 축과 출력 중 요청을 구할 수 없다는 결론",
@@ -23198,7 +23198,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "own-vs-rent-inference-capacity": {
-    title: "같은 표를 다른 자로 읽으면 결론이 뒤집힙니다 글이 소유하는 범위",
+    title: "서버 구매 비용과 임대 비용을 같은 기준으로 비교하는 방법",
     owns: [
       "임대를 유휴 청구 여부로 가르는 구분과 그것이 비교를 바꾸는 방식",
       "고정비와 종량제가 만나는 가동률의 유도, 그리고 두 고정비 사이에는 교차점이 없다는 증명",
@@ -23232,7 +23232,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "inference-stack-standard-levels": {
-    title: "표준을 쓴다고 해서 옮길 수 있는 것은 아닙니다 글이 소유하는 범위",
+    title: "추론 표준의 세 수준과 각 수준에서 옮길 수 있는 것",
     owns: [
       "표준이라는 말에 섞인 세 수준의 구분과 각각의 판정",
       "옮겨지는 층과 옮겨지지 않는 층, 그리고 어댑터의 범위",
@@ -23266,7 +23266,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "cross-review-error-classes": {
-    title: "틀린 자리가 한 종류에 몰려 있었습니다 글이 소유하는 범위",
+    title: "원고를 교차 검토할 때 자주 놓치는 오류 유형",
     owns: [
       "비교의 단위가 어긋나는 유형과 그것을 확인하는 세 질문",
       "보장이 아닌 것을 보장으로 적는 유형과 부정형 뒤집기 절차",
@@ -25254,11 +25254,11 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "각 논문의 데이터·horizon·실행 간격·장치 조건으로 결과를 제한합니다. 1차원 수치는 설명용 가정입니다.",
+        rule: "결과는 각 논문에서 사용한 데이터, 예측 범위(horizon), 실행 간격, 장치 조건에 한정한다. 1차원 수치는 설명을 위해 가정했다.",
       },
       {
         kind: "primary-source",
-        rule: "LeWM과 planning framework는 고정 commit의 실제 코드로 대조하며 로봇 학습·실행 재현을 주장하지 않습니다.",
+        rule: "LeWM과 계획 프레임워크는 커밋을 고정해 실제 코드와 대조한다. 로봇 학습과 실행을 재현했다고 주장하지 않는다.",
       },
     ],
   },
@@ -30285,7 +30285,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "agent-serving-slo-and-capacity": {
-    title: "에이전트 서빙 용량은 SLO를 지키는 동시 에이전트 수로 잽니다 글이 소유하는 범위",
+    title: "SLO를 지키며 동시에 처리할 수 있는 에이전트 수",
     owns: [
       "서버 합계와 요청 하나의 몫을 구분하고 헤드라인 처리량을 몫으로 바꾸는 계산",
       "에이전트 약속을 P25 출력 속도와 P95 TTFT로 정하는 이유, AA-AgentPerf 등급과 NVIDIA 표기 오류의 정리",
@@ -30354,7 +30354,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "serving-architecture-matrix": {
-    title: "모델 구조가 서빙 장비와 병렬화를 정합니다 글이 소유하는 범위",
+    title: "모델 구조에 따른 서빙 장비와 병렬화 방식",
     owns: [
       "dense·MoE+GQA·MoE+MLA·hybrid linear·SWA 모델을 같은 다섯 질문으로 비교하는 표",
       "batch expert 합집합 E·(1−(1−k/E)^B)로 MoE decode 읽기량을 다시 세는 계산",
@@ -30826,8 +30826,8 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "MoE 매개변수 장부", href: "/cs/ai/mixture-of-experts#system-cost" },
     ],
     evidence: [
-      { kind: "primary-source", rule: "모델 크기·층·헤드·어휘 수는 공식 config.json과 모델 카드의 값만 쓰고, 열지 못한 원문은 limits 절에 밝힙니다." },
-      { kind: "model-boundary", rule: "20ms 스텝, [42, 17], 두 칸짜리 Q·K 값은 설명용 가정으로 표시하고 실측처럼 쓰지 않습니다." },
+      { kind: "primary-source", rule: "모델 크기와 층·헤드·어휘 수는 공식 config.json과 모델 카드에서 확인한 값만 쓴다. 열지 못한 원문은 limits 절에 밝힌다." },
+      { kind: "model-boundary", rule: "20ms 스텝, [42, 17], 두 칸짜리 Q·K 값은 설명을 위한 가정으로 표시하고 실측값과 구분한다." },
     ],
   },
   "l2-switching-vlan-stp-lacp": {
@@ -32859,7 +32859,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "owl-inference-shacl-validation-sparql": {
-    title: "OWL은 추론하고 SHACL은 검사한다 글이 소유하는 범위",
+    title: "OWL 추론과 SHACL 검사의 역할",
     owns: [
       "같은 필수 규칙을 OWL과 SHACL에 적었을 때 빈 값이 통과하거나 위반이 되는 차이와 열린 세계",
       "domain·range가 결론을 만들고 틀린 입력을 막지 않는다는 것과 sh:class로 점검을 따로 적는 법",

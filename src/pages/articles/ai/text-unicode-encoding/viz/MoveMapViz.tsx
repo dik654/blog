@@ -19,7 +19,7 @@ const ROW_A = 28;
 const ROW_B = 118;
 const H = 38;
 
-function Box({ x, y, w, text, tone, size = 15 }: { x: number; y: number; w: number; text: string; tone: "none" | "blue" | "red"; size?: number }) {
+function Box({ x, y, w, text, tone, size = 18 }: { x: number; y: number; w: number; text: string; tone: "none" | "blue" | "red"; size?: number }) {
   const color = tone === "blue" ? BLUE : tone === "red" ? RED : SLATE;
   return (
     <g>
@@ -80,10 +80,10 @@ function ByteMap() {
         <line key={index} x1={byteX(index) + BYTE_W / 2} y1={ROW_A + H} x2={byteX(index) + BYTE_W / 2} y2={ROW_B} stroke={RED} strokeWidth={1.25} strokeDasharray="4 3" />
       ))}
       {RAW_BYTES.map((hex, index) => (
-        <Box key={index} x={byteX(index)} y={ROW_A} w={BYTE_W} text={hex} size={12} tone={index >= 4 && index < 7 ? "blue" : "none"} />
+        <Box key={index} x={byteX(index)} y={ROW_A} w={BYTE_W} text={hex} size={18} tone={index >= 4 && index < 7 ? "blue" : "none"} />
       ))}
       {NFC_BYTES.map((hex, index) => (
-        <Box key={index} x={byteX(index)} y={ROW_B} w={BYTE_W} text={hex} size={12} tone={index >= 4 && index < 7 ? "red" : "none"} />
+        <Box key={index} x={byteX(index)} y={ROW_B} w={BYTE_W} text={hex} size={18} tone={index >= 4 && index < 7 ? "red" : "none"} />
       ))}
     </>
   );
@@ -99,11 +99,11 @@ export default function MoveMapViz() {
       ariaLabel="원문과 비교용 글의 위치 대응과 옛 범위를 재사용했을 때의 실패"
       scenes={SCENES}
       render={(active) => (
-        <svg viewBox="0 0 340 184" className="mx-auto block w-full max-w-[520px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-          <text x="332" y="18" textAnchor="end" fontSize="12" fill="currentColor">원문</text>
-          <text x="332" y="108" textAnchor="end" fontSize="12" fill="currentColor">비교용 글</text>
+        <svg viewBox="0 0 340 192" className="mx-auto block w-full max-w-[520px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
+          <text x="332" y="20" textAnchor="end" fontSize="18" fill="currentColor">원문</text>
+          <text x="332" y="111" textAnchor="end" fontSize="18" fill="currentColor">비교용 글</text>
           {active === 3 ? <ByteMap /> : <NumberMap active={active} />}
-          <text x="170" y="176" textAnchor="middle" fontSize="13" fontWeight="700" fill="currentColor">
+          <text x="170" y="182" textAnchor="middle" fontSize="18" fontWeight="700" fill="currentColor">
             {["가: 3번 → 2번", "e + 악센트 → é", "옛 3번을 새 글에 쓰면 😀", "새 글의 4, 5, 6번 칸 = B0 80 F0"][active]}
           </text>
         </svg>

@@ -162,8 +162,8 @@ export default function SearchDialog() {
         }`}
       >
         <Search className="h-3.5 w-3.5" />
-        <span className="hidden sm:inline">검색</span>
-        <kbd className="hidden sm:inline-flex ml-1 rounded border bg-muted px-1.5 py-0.5 text-[11px] font-mono">
+        <span className="hidden sm:inline lg:@max-[40rem]/site-bar:hidden">검색</span>
+        <kbd className="hidden sm:inline-flex ml-1 rounded border bg-muted px-1.5 py-0.5 text-[11px] font-mono lg:@max-[48rem]/site-bar:hidden">
           ⌘K
         </kbd>
       </button>

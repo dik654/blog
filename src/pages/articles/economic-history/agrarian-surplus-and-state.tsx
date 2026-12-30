@@ -22,7 +22,7 @@ export default function AgrarianSurplusAndStateArticle() {
           <p className="leading-8">출발점은 기원전 3100~2900년 무렵 남부 메소포타미아의 곡물 장부다. 다만 점토판 한 점에서 국가 전체를 복원하지는 않는다. 1200자루라는 가정 사례로 물건과 장부와 권력이 만나는 조건을 먼저 본 뒤, 원 사료가 실제로 허용하는 주장까지 돌아온다.</p>
         </div>
         <p data-stage-bridge="overview" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-          잉여의 양만 셀 것이 아니라 저장·기록·배분 권한까지 함께 봐야 한다는 질문이 섰다. 다음은 전체 고리다.
+          잉여가 얼마나 되는지만 따져서는 부족하다. 곡물을 저장하고 기록하며 배분할 권한은 누구에게 있었을까?
         </p>
       </section>
 

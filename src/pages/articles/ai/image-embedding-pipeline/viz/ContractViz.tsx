@@ -21,7 +21,7 @@ const FIELDS = ["백본·체크포인트", "전처리 설정", "풀링 방식", 
 
 export default function ContractViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
-  const step = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const step = scenes.active;
   const mismatch = step === 2 ? 1 : step === 3 ? 0 : -1;
   return (
     <VizFrame

@@ -84,7 +84,7 @@ export default function AgentSelection() {
 
         <ExplainedFormula
           question="권한 조건을 통과한 후보 중 품질·latency·비용을 어떻게 비교할까?"
-          idea={<>먼저 capability·path·network·isolation 같은 hard constraint를 하나라도 어긴 후보를 제거합니다. 남은 후보에만 같은 작업 slice에서 정규화한 검증 품질은 더하고 latency와 비용은 뺍니다.</>}
+          idea={<>먼저 capability·path·network·isolation 등 필수 조건을 하나라도 어긴 후보를 제외한다. 남은 후보는 같은 작업 구간에서 정규화한 검증 품질 점수를 더하고 지연 시간과 비용을 뺀다.</>}
           formula={String.raw`S_i=w_qQ_i-w_lL_i-w_cC_i`}
           annotatedFormula={String.raw`S_i=\underbrace{w_qQ_i}_{\text{검증 품질 가산}}-\underbrace{w_lL_i}_{\text{latency 감점}}-\underbrace{w_cC_i}_{\text{비용 감점}}`}
           mobileFormula={String.raw`\begin{gathered}S_i=\underbrace{w_qQ_i}_{\text{검증 품질 가산}}\\[8pt]{}-\underbrace{w_lL_i}_{\text{latency 감점}}-\underbrace{w_cC_i}_{\text{비용 감점}}\end{gathered}`}

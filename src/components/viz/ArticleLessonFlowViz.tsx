@@ -387,12 +387,12 @@ export default function ArticleLessonFlowViz({
         <div>
           <p className="text-xs font-bold text-primary">CONCEPT FLOW MAP</p>
           <h3 className="mt-1 text-base font-bold text-foreground">
-            전체 흐름을 먼저 보고, 한 노드씩 확대합니다
+            전체 흐름을 먼저 보고 개념을 하나씩 살펴본다
           </h3>
         </div>
         <p className="max-w-lg text-xs leading-5 text-muted-foreground">
-          위 지도에는 이 글의 실제 개념명과 연결 순서가 항상 보입니다. 노드를
-          고르면 아래 스토리보드가 장면·정의·형태·예시·경계를 함께 보여 줍니다.
+          지도에서 개념 이름과 연결 순서를 확인한다. 개념을 하나 고르면
+          장면, 정의, 형태, 예시, 적용 범위를 차례로 볼 수 있다.
         </p>
       </figcaption>
 
@@ -691,7 +691,7 @@ export default function ArticleLessonFlowViz({
                   </motion.section>
                 ) : (
                   <div className="flex min-h-36 items-center justify-center rounded-xl border border-dashed border-border/65 bg-background px-4 text-center text-xs leading-5 text-muted-foreground max-sm:hidden">
-                    장면을 먼저 본 뒤 ‘정의’ 컷에서 이름을 연결합니다.
+                    장면을 먼저 보고 ‘정의’ 단계에서 개념 이름을 확인한다.
                   </div>
                 )}
               </AnimatePresence>
@@ -714,7 +714,7 @@ export default function ArticleLessonFlowViz({
                         id: "scene-input",
                         label: "출발 장면과 관찰",
                         definition:
-                          "현재 개념을 필요하게 만든 입력 장면입니다.",
+                          "이 개념이 필요한 첫 장면이다.",
                       }
                     }
                     index={safeActive > 0 ? safeActive : "IN"}
@@ -738,7 +738,7 @@ export default function ArticleLessonFlowViz({
                       next ?? {
                         id: "composition-output",
                         label: "전체 메커니즘에서 조합",
-                        definition: "각 개념을 이해한 뒤 연결한 결과입니다.",
+                        definition: "각 개념을 이해한 뒤 서로 연결한 결과다.",
                       }
                     }
                     index={next ? safeActive + 2 : "OUT"}
@@ -763,7 +763,7 @@ export default function ArticleLessonFlowViz({
                     </p>
                     <p className="mt-1.5 text-xs leading-6 text-foreground/75">
                       {step.explanation?.workedExample ??
-                        "가장 작은 입력 하나가 이 개념을 지나 어떤 결과가 되는지 확인합니다."}
+                        "간단한 입력 하나에 이 개념을 적용하면 어떤 결과가 나오는지 확인한다."}
                     </p>
                   </motion.section>
                 ) : null}
@@ -782,7 +782,7 @@ export default function ArticleLessonFlowViz({
                     </p>
                     <p className="mt-1.5 text-xs leading-6 text-foreground/75">
                       {step.explanation?.boundary ??
-                        "이 개념 하나의 성공을 뒤 단계 전체의 성공으로 확대하지 않습니다."}
+                        "이 단계에서 얻은 결과가 다음 단계에서도 성립하는지는 따로 확인한다."}
                     </p>
                   </motion.section>
                 ) : null}
@@ -915,9 +915,9 @@ export default function ArticleLessonFlowViz({
         data-concept-composition
         className="border-t border-border/60 px-5 py-4 text-xs leading-5 text-muted-foreground sm:px-6"
       >
-        위 지도에서 전체 위치를 먼저 확인하고, 낯선 노드만 확대해 읽습니다. 각
-        개념을 설명할 수 있게 된 뒤 아래 본문에서 하나의 메커니즘으로
-        조합합니다.
+        지도에서 전체 흐름을 확인한 뒤 낯선 개념만 골라 자세히 읽는다.
+        각 개념을 설명할 수 있게 되면 본문에서 이 개념들이 어떻게
+        이어졌는지 되짚는다.
       </p>
     </figure>
   );

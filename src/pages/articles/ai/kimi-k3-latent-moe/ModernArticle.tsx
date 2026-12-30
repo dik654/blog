@@ -30,7 +30,7 @@ export default function KimiK3LatentMoeArticle() {
     </section>
     <section id="release" className="space-y-6"><LessonHeader number="03" eyebrow="세 안정화 장치를 조합하기" title="모델이 안정적인지 보려면 차원과 활성값, 부하를 함께 확인한다" figure={<ShortExplainer spec={KLM_RELEASE} />}>Latent width만 줄이면 hot expert와 activation outlier는 그대로 남는다. 그래서 SiTU·RMSNorm·Quantile Balancing은 각각 다른 실패를 맡는 장치로 따로 기록한다.</LessonHeader>
       <div id="paper-kimi-k3-width" className="scroll-mt-24"><CitationBlock source="Kimi K3 · Stable LatentMoE" citeKey={1} href="https://arxiv.org/abs/2607.24653"><EvidenceGrid problem="2.8T MoE에서 routed compute·activation outlier·expert imbalance를 함께 감당" contribution="Latent routed width, SiTU-GLU, RMSNorm, Quantile Balancing 통합" assumptions="K3 architecture·training stack·MXFP 계열 수치 조건" scope="공개 method·configuration·report가 제공한 비교" notClaim="어느 한 장치가 전체 scaling efficiency를 단독 만든다는 인과 귀속" /></CitationBlock></div>
-      <ConceptLadderViz title="Stable LatentMoE 조립 순서" description="Width·activation·load의 실패를 서로 다른 장치로 막는다." steps={[{label:"Width",detail:"Routed path만 latent로 내린다."},{label:"Select",detail:"16/896 expert를 배정한다."},{label:"Bound",detail:"SiTU와 RMSNorm으로 큰 값을 다룬다."},{label:"Balance",detail:"다음-step bias로 hot expert를 줄인다."}]} />
+      <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다." title="Stable LatentMoE 조립 순서" description="Width·activation·load의 실패를 서로 다른 장치로 막는다." steps={[{label:"Width",detail:"Routed path만 latent로 내린다."},{label:"Select",detail:"16/896 expert를 배정한다."},{label:"Bound",detail:"SiTU와 RMSNorm으로 큰 값을 다룬다."},{label:"Balance",detail:"다음-step bias로 hot expert를 줄인다."}]} />
       <ContentBoundary article="kimi-k3-latent-moe" />
     </section>
     <ModelArchitectureCaseMapReturn current="width" />

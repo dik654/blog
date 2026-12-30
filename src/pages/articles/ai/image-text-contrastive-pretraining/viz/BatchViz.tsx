@@ -28,7 +28,7 @@ const POINTS = [
 
 export default function BatchViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
-  const step = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const step = scenes.active;
   const visible = step === 0 ? 2 : step === 1 ? 4 : POINTS.length;
   return (
     <VizFrame

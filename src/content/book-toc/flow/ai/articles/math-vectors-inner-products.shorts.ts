@@ -39,7 +39,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "질문",
-      title: "질문이 정해야 어느 답을 쓸지 정해진다",
+      title: "전체 거리를 잴까, 가로로 간 부분만 남길까?",
       subtitle: "2절 · 5와 (3,0)은 바꿔 쓸 수 없다",
       diagram: {
         nodes: [REQ("가로 3, 세로 4"), S1("질문", "거리 또는 가로", "accent"), S2("전체 거리", "답 5"), S3("가로 부분", "답 (3, 0)")],
@@ -54,10 +54,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "계산",
-      title: "3²+4²=25에서 길이 5가, 나누기에서 가로 부분이 나온다",
-      subtitle: "3절 · 가로와 세로를 따로 두기",
+      title: "제곱합으로 길이를 구하고, 가로와 세로는 따로 읽는다",
+      subtitle: "3절 · (3,4)를 가로 (3,0)과 세로 (0,4)로 나눈다",
       diagram: {
-        nodes: [REQ("(3, 4)"), S1("제곱합", "3²+4²=25", "accent"), S2("전체 거리", "√25=5"), S3("가로 부분", "(3,0)+(0,4)", "accent")],
+        nodes: [REQ("(3, 4)"), S1("제곱합", "3²+4²=25", "accent"), S2("전체 거리", "√25=5"), S3("가로 부분", "(3, 0)", "accent")],
         edges: [{ from: "req", to: "s1" }, { from: "s1", to: "s2" }, { from: "req", to: "s3" }],
         pulses: [{ from: "req", to: "s1", kind: "payload" }],
         zoom: ZOOM,
@@ -115,9 +115,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "노름",
       title: "제곱합의 제곱근이 길이이고 차이의 길이가 거리다",
-      subtitle: "7절 · 두 점 사이 거리",
+      subtitle: "7절 · p=(1,2)에서 q=(4,6)까지의 이동과 거리",
       diagram: {
-        nodes: [REQ("차이 (3, 4)"), S1("L2 노름", "√(3²+4²)", "accent"), S2("두 점 거리", "q−p는 5", "accent"), S3("R 이하", "원점에서 R 안")],
+        nodes: [REQ("차이 (3, 4)"), S1("L2 노름", "√(3²+4²)", "accent"), S2("두 점 거리", "‖q−p‖ = 5", "accent"), S3("R 이하", "원점에서 R 안")],
         edges: [{ from: "req", to: "s1" }, { from: "s1", to: "s2" }, { from: "s2", to: "s3" }],
         pulses: [{ from: "req", to: "s1", kind: "payload" }],
         zoom: ZOOM,
@@ -174,17 +174,17 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "원문",
-      title: "교재의 식과 PyTorch의 분모에 같은 숫자를 넣는다",
-      subtitle: "11절 · 교재 식 (2.6)과 작은 입력",
+      title: "입력이 아주 작으면 길이를 1로 맞추지 못할 수 있다",
+      subtitle: "11절 · 투영 계산과 normalize의 작은 입력 예시",
       diagram: {
-        nodes: [REQ("(3, 4)"), S1("교재 식", "기준 (2,0)", "accent"), S2("normalize", "분모 바닥 eps"), S3("작은 입력", "출력 길이 0.05", "warn")],
-        edges: [{ from: "req", to: "s1" }, { from: "s1", to: "s2" }, { from: "s2", to: "s3" }],
-        pulses: [{ from: "req", to: "s1", kind: "payload" }],
+        nodes: [REQ("(3, 4)"), S1("교재 식", "투영 (3, 0)", "accent"), S3("작은 입력", "길이 5×10⁻¹⁴"), S2("normalize", "출력 길이 0.05", "warn")],
+        edges: [{ from: "req", to: "s1" }, { from: "s3", to: "s2" }],
+        pulses: [{ from: "req", to: "s1", kind: "payload" }, { from: "s3", to: "s2", kind: "payload" }],
         zoom: ZOOM,
         highlight: ["s2", "s3"],
       },
-      takeaway: "**normalize**는 **작은 입력**의 길이를 1로 만들지 못한다(가정)",
-      narration: "교재 식 (2.6)에 기준 (2,0)과 대상 (3,4)를 넣으면 (6/4)(2,0)=(3,0)이다. PyTorch 2.8의 normalize는 v/max(‖v‖, eps)라 분모에 eps를 더하지 않고 바닥을 깐다. 길이가 5×10⁻¹⁴인 작은 입력은 문서 식으로 계산하면 출력 길이가 0.05가 되어 1이 아니다(가정).",
+      takeaway: "**작은 입력**의 길이 5×10⁻¹⁴를 10⁻¹²로 나누면 **0.05**다",
+      narration: "교재 식 (2.6)으로 (3,4)를 (2,0) 방향에 투영하면 (6/4)(2,0)=(3,0)이다. 이번에는 길이가 5×10⁻¹⁴인 작은 입력을 따로 놓자. PyTorch 2.8의 normalize 문서 식에 기본값 eps=10⁻¹²를 쓰면 분모가 eps가 되어 출력 길이는 0.05다.",
       mentions: ["교재 식", "normalize", "작은 입력"],
     },
     {

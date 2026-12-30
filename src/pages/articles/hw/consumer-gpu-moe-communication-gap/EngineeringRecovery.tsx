@@ -9,8 +9,8 @@ export default function EngineeringRecovery() {
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
           소프트웨어가 PCIe의 물리적 상한을 바꾸지는 못한다. 대신 경계를 넘는 토큰을 줄이고, 실제 activation payload를
-          줄이고, 남은 통신을 연산과 겹친다. 어느 기법이 이기는지는 모델·batch·topology에 따라 달라지므로 다음 순서대로
-          하나씩 A/B한다.
+          줄이고, 남은 통신을 연산과 겹친다. 어떤 기법이 더 효과적인지는 모델과 배치 크기, 장치 연결 구조에 따라 달라지므로 다음 순서로
+          한 가지씩 바꿔 A/B 비교를 한다.
         </p>
 
         <h3 id="expert-placement" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">1) 전문가 배치를 바꿔 장치 사이를 오가는 토큰을 줄인다</h3>

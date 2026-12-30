@@ -448,7 +448,7 @@ export default function MultimodalServingPipelineArticle() {
               KV cache 문서는 UUID를 주면 BLAKE3(UUID || Content)로 열쇠를 만든다고 적는다. 같은 UUID에 다른 내용이 와도 열쇠가 갈리도록 내용까지 섞는 방식이다.
             </p>
             <p>
-              세 엔진 모두 같은 질문에 답한다. 같은 사진을 무엇으로 알아보는가, encoder 결과를 어디에 얼마나 남기는가, 사진 자리가 섞인 prefix의 열쇠에 무엇을 넣는가다.
+              세 엔진을 세 가지 질문으로 비교한다. 같은 사진인지 어떻게 알아볼까? encoder의 결과는 어디에 얼마나 남길까? 사진이 들어간 prefix의 키에는 무엇을 넣을까?
               엔진 사이의 더 넓은 차이는 <Link to="/cs/ai/tensorrt-llm-kv-cache-and-kernels">TensorRT-LLM KV cache 글</Link>과{" "}
               <Link to="/cs/ai/sglang-runtime-anatomy">SGLang 런타임 글</Link>에서 다룬다.
             </p>

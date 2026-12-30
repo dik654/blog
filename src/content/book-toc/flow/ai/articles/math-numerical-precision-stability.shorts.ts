@@ -17,13 +17,14 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-function scene(label: string, title: string, subtitle: string, reqRole: string, steps: readonly Spec[], takeaway: string, narration: string, mentions: readonly string[], textOnly: readonly string[] = []) {
-  const nodes: ShortNode[] = [{ id: "req", label: "숫자 1", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
+function scene(label: string, title: string, subtitle: string, request: string | readonly [string, string], steps: readonly Spec[], takeaway: string, narration: string, mentions: readonly string[], textOnly: readonly string[] = [], links?: readonly (readonly [string, string])[]) {
+  const [reqLabel, reqRole] = typeof request === "string" ? ["숫자 1", request] : request;
+  const nodes: ShortNode[] = [{ id: "req", label: reqLabel, role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  const edges = links?.map(([from, to]) => ({ from, to })) ?? steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const last = SLOTS[steps.length - 1].id;
   return {
     label,
@@ -32,7 +33,7 @@ function scene(label: string, title: string, subtitle: string, reqRole: string, 
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: [{ ...edges[edges.length - 1], kind: "payload" as const }],
       zoom: ZOOM,
       highlight: [last],
     },
@@ -49,16 +50,26 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   tag: "수치 정밀도",
   question: "왜 괄호가 답을 바꿀까?",
   scenes: [
-    scene(
-      "문제",
-      "같은 덧셈, 괄호만 달라 결과가 다르다",
-      "1절 · 숫자 묶음 칸의 곁가지",
-      "작은 양 2개",
-      [["한 번씩", "끝이 1"], ["묶어서", "1보다 큼"], ["원인", "저장 자리"]],
-      "**원인**은 **묶어서**가 아니라 저장 자리다",
-      "4장 흐름의 숫자 묶음 칸에서 갈라진 곁가지다. 1에 작은 양을 한 번씩 더하면 1이지만 묶어서 더하면 남는다.",
-      ["묶어서", "원인"],
-    ),
+    {
+      label: "문제",
+      title: "작은 수를 하나씩 더하면 두 번 더해도 1이 남는다",
+      subtitle: "1절 · δ=1/2048이고 덧셈마다 FP16으로 저장한다",
+      diagram: {
+        nodes: [
+          { id: "req", label: "숫자 1", role: "FP16에 저장", x: C[0], y: R[0], tone: "accent" },
+          { id: "s1", label: "하나씩", role: "(1+δ)+δ", x: C[1], y: R[0] },
+          { id: "s3", label: "두 수를 먼저", role: "1+(δ+δ)", x: C[0], y: R[1] },
+          { id: "s2", label: "첫 결과도 1", role: "마지막도 1", x: C[1], y: R[1], tone: "warn" },
+          { id: "s4", label: "묶어서 저장", role: "1+1/1024", x: C[0], y: R[2], tone: "store" },
+        ],
+        edges: [{ from: "req", to: "s1" }, { from: "req", to: "s3" }, { from: "s1", to: "s2" }, { from: "s3", to: "s4" }],
+        pulses: [{ from: "s1", to: "s2", kind: "payload" }, { from: "s3", to: "s4", kind: "payload" }],
+        zoom: ZOOM, highlight: ["s2", "s4"],
+      },
+      takeaway: "δ를 **하나씩** 더하면 1이 남고, **두 수를 먼저** 더하면 1+1/1024가 남는다",
+      narration: "숫자 1에 1/2048을 두 번 더한다. 하나씩 더해 매번 FP16으로 저장하면 1에 조금 더한 값이 두 번 모두 1로 반올림된다. 두 δ를 먼저 더하면 그 합이 1/1024라서 1에 더한 뒤에도 차이가 남는다.",
+      mentions: ["숫자 1", "하나씩", "두 수를 먼저", "1/1024"],
+    },
     scene(
       "상자",
       "더하기와 자리 고르기의 반복",
@@ -142,16 +153,27 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "e 형식은 pack 함수로 2 byte를 만들고 다음 덧셈이 read-back한다.",
       ["2 byte", "read-back"],
     ),
-    scene(
-      "tie",
-      "가운데 값은 짝수 bits로 간다",
-      "10절 · _PyFloat_Pack2",
-      "1+δ",
-      [["bits=0", "유지"], ["bits=1", "올림"], ["0x3c02", "1+4δ"]],
-      "**bits=1**이면 올려 **0x3c02**가 된다",
-      "1+δ는 bits=0 유지, 1+3δ는 bits=1이라 올려 0x3c02다.",
-      ["bits=1", "0x3c02"],
-    ),
+    {
+      label: "tie",
+      title: "정확히 가운데인 두 입력이 서로 다른 쪽으로 반올림된다",
+      subtitle: "10절 · _PyFloat_Pack2에서 δ=1/2048일 때",
+      diagram: {
+        nodes: [
+          { id: "req", label: "첫 입력", role: "1+δ", x: C[0], y: R[0], tone: "accent" },
+          { id: "s1", label: "둘째 입력", role: "1+3δ", x: C[1], y: R[0] },
+          { id: "s3", label: "bits=0", role: "짝수라 유지", x: C[0], y: R[1] },
+          { id: "s2", label: "bits=1", role: "홀수라 2로 올림", x: C[1], y: R[1] },
+          { id: "s4", label: "0x3c00", role: "저장값 1", x: C[0], y: R[2], tone: "store" },
+          { id: "s5", label: "0x3c02", role: "저장값 1+4δ", x: C[1], y: R[2], tone: "store" },
+        ],
+        edges: [{ from: "req", to: "s3" }, { from: "s1", to: "s2" }, { from: "s3", to: "s4" }, { from: "s2", to: "s5" }],
+        pulses: [{ from: "s3", to: "s4", kind: "payload" }, { from: "s2", to: "s5", kind: "payload" }],
+        zoom: ZOOM, highlight: ["s4", "s5"],
+      },
+      takeaway: "첫 입력은 **0x3c00**, 둘째 입력은 **0x3c02**로 저장된다",
+      narration: "첫 입력 1+δ에서는 반올림 직전 값이 0.5라 정수 부분 bits=0을 유지한다. 둘째 입력 1+3δ에서는 이 값이 1.5라서 정수 부분 bits=1을 2로 올린다. 둘 다 짝수 쪽을 고른다.",
+      mentions: ["첫 입력", "둘째 입력", "bits=0", "bits=1", "0x3c00", "0x3c02"],
+    },
     scene(
       "형식",
       "지수 비트는 수의 범위를, 소수 비트는 같은 구간의 간격을 정한다",
@@ -164,39 +186,43 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     ),
     scene(
       "안정",
-      "최댓값을 먼저 빼면 overflow를 피한다",
-      "12절 · softmax",
-      "1000…1002",
-      [["빼기", "m=1002"], ["exp", "[−2,−1,0]"], ["분모", "1 이상"]],
-      "**빼기**를 먼저 하면 **분모**가 0이 안 된다",
-      "큰 입력에서 m을 빼기로 먼저 처리하면 exp가 안전하고 분모는 1 이상이다.",
+      "1002를 먼저 빼면 가장 큰 지수 함수 값이 1이 된다",
+      "12절 · softmax에서 세 값에 같은 수를 뺀다",
+      ["입력 세 값", "1000·1001·1002"],
+      [["1002 빼기", "[−2,−1,0]"], ["exp 적용", "exp(0)=1"], ["분모", "1 이상"]],
+      "**exp(0)=1**인 항이 하나 있으므로 **분모**는 적어도 1이다",
+      "입력 세 값에서 각각 1002를 빼면 −2, −1, 0이 된다. 이렇게 지수 함수에 넣을 수를 0 이하로 맞추면 너무 큰 수를 계산하지 않아도 된다.",
       ["exp", "분모"],
     ),
     scene(
       "로그",
       "작은 비중이 0으로 반올림되기 전에 로그값을 구한다",
-      "13절 · underflow",
-      "[0,−1000]",
-      [["비중 0", "log 불가"], ["차로 변형", "−1000"], ["순서", "저장 전"]],
-      "**차로 변형**하면 −1000이 남는다",
-      "비중을 먼저 저장했다가 0으로 반올림하면 원래의 로그값을 구할 수 없다. 계산 순서를 바꿔 나눗셈의 로그를 차로 변형하면 −1000이 남는다.",
-      ["차로 변형", "순서"],
+      "13절 · 입력을 0과 −1000으로 바꾼다",
+      ["입력 두 값", "[0,−1000]"],
+      [["둘째 비중", "저장하면 0", "warn"], ["저장 후 로그", "계산할 수 없음", "warn"], ["직접 계산", "로그 비중 −1000"]],
+      "나눗셈의 로그를 차로 바꿔 **직접 계산**하면 이 예에서 **−1000**을 얻는다",
+      "본문의 계산 환경에서는 둘째 비중을 먼저 저장하면 0이 된다. 0의 로그는 실수로 정해지지 않는다. 처음 두 값에서 로그 비중을 직접 계산하면 −1000에서 log(1+exp(−1000))을 뺀다. 이때 빼는 값이 0으로 계산되어 −1000이 남는다.",
+      ["둘째 비중", "직접 계산", "−1000"],
+      [],
+      [["req", "s1"], ["s1", "s2"], ["req", "s3"]],
     ),
     scene(
       "분산",
-      "큰 제곱을 빼면 분산이 0이 된다",
-      "14절 · 상쇄",
-      "10000,10002",
-      [["평균 제곱", "상쇄"], ["중심화", "−1, 1"], ["분산", "1"]],
-      "**중심화**하면 **분산** 1이 남는다",
-      "큰 제곱의 차는 0이 되지만 평균을 먼저 빼는 중심화는 분산 1을 지킨다.",
+      "이 두 값의 분산은 1인데 FP32 계산에서는 0이 나올 수 있다",
+      "14절 · 평균 10001을 먼저 빼면 차이가 −1과 1이다",
+      ["입력 두 값", "10000,10002"],
+      [["제곱부터 계산", "큰 두 값의 차 0", "warn"], ["분산", "1"], ["중심화", "−1, 1"]],
+      "**중심화**한 다음 두 차이를 제곱해 평균을 내면 **분산** 1을 얻는다",
+      "이 예에서는 제곱의 평균과 평균의 제곱을 구하는 단계마다 FP32로 저장한다. 두 값이 모두 100020000으로 저장되어 차이가 0이 된다. 먼저 10001을 빼는 중심화를 하면 −1과 1이 남아 분산은 1이다.",
       ["중심화", "분산"],
+      [],
+      [["req", "s1"], ["req", "s3"], ["s3", "s2"]],
     ),
     scene(
       "축",
       "(3,1)+(3,)은 9개가 나온다",
       "15절 · broadcasting",
-      "shape",
+      ["배열 모양", "두 배열의 덧셈"],
       [["a", "(3,1)"], ["b", "(3,)"], ["결과", "(3,3)"]],
       "**결과**는 (3,3), 원소 9개다",
       "a (3,1)과 b (3,)를 맞추면 결과는 (3,3)이라 9개다.",

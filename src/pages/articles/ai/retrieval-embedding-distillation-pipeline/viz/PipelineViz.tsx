@@ -82,7 +82,7 @@ export default function PipelineViz() {
     loop: false,
     autoPlay: false,
   });
-  const active = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const active = scenes.active;
   const artifact = ARTIFACTS[active];
 
   return (

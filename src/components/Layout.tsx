@@ -14,6 +14,21 @@ export default function Layout() {
   const mobileSidebarCloseRef = useRef<HTMLButtonElement>(null);
   const homeRef = useRef<HTMLAnchorElement>(null);
   const mobileSidebarTriggerRef = useRef<HTMLButtonElement>(null);
+  const layoutRef = useRef<HTMLDivElement>(null);
+
+  // @property가 없는 환경에서도 화면 폭이 바뀌면 32vw 상한을 길이로 전달한다.
+  useEffect(() => {
+    const layout = layoutRef.current;
+    const cap = "--article-rail-cap";
+    if (!layout || !getComputedStyle(layout).getPropertyValue(cap).trim().endsWith("vw")) return;
+    const sync = () => layout.style.setProperty(cap, `${window.innerWidth * 0.32}px`);
+    sync();
+    window.addEventListener("resize", sync);
+    return () => {
+      window.removeEventListener("resize", sync);
+      layout.style.removeProperty(cap);
+    };
+  }, []);
 
   useEffect(() => {
     if (!mobileSidebarOpen) return;
@@ -100,9 +115,9 @@ export default function Layout() {
   }, [mobileSidebarOpen]);
 
   return (
-    <div className="min-h-svh bg-background overscroll-none">
-      <header data-site-header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="flex h-14 items-center px-4 sm:px-6">
+    <div ref={layoutRef} data-site-layout className="min-h-svh bg-background overscroll-none">
+      <header data-site-header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 @container/site-bar">
+        <div className="flex h-14 items-center px-4 sm:px-6 lg:@max-[48rem]/site-bar:px-2 @max-[13rem]/site-bar:px-1">
           <button
             ref={mobileSidebarTriggerRef}
             data-mobile-sidebar-trigger
@@ -122,7 +137,7 @@ export default function Layout() {
           <Link
             ref={homeRef}
             to="/"
-            className="mr-2 flex min-h-11 min-w-0 items-center truncate whitespace-nowrap text-base font-semibold tracking-tight sm:mr-10 sm:text-lg"
+            className="mr-2 flex min-h-11 min-w-0 items-center truncate whitespace-nowrap text-base font-semibold tracking-tight sm:mr-10 sm:text-lg lg:@max-[48rem]/site-bar:mr-2"
           >
             Dylan's Study Notes
           </Link>
@@ -148,7 +163,7 @@ export default function Layout() {
             role="dialog"
             aria-modal="true"
             aria-label="전체 카테고리"
-            className="fixed bottom-0 left-0 top-14 z-50 flex w-[calc(100vw-3rem)] max-w-80 flex-col border-r bg-background shadow-xl lg:hidden"
+            className="fixed bottom-0 left-0 top-14 z-50 flex w-[calc(100vw-3rem)] max-w-80 flex-col border-r bg-background shadow-sm lg:hidden"
           >
             <div className="flex h-12 shrink-0 items-center justify-between border-b px-4">
               <p className="text-sm font-bold text-foreground">전체 카테고리</p>
@@ -171,11 +186,11 @@ export default function Layout() {
         </>
       )}
 
-      <aside className="fixed bottom-0 left-0 top-14 z-40 hidden w-72 overflow-hidden border-r bg-background lg:block">
+      <aside className="fixed bottom-0 left-0 top-14 z-40 hidden w-(--article-rail) overflow-hidden border-r bg-background lg:block">
         <Sidebar />
       </aside>
-      <div className="lg:pl-72">
-        <main className="mx-auto max-w-[1400px] px-4 py-8 sm:px-8">
+      <div className="lg:pl-(--article-rail)">
+        <main className="mx-auto max-w-[1400px] px-4 py-8 sm:px-8 lg:px-[min(2rem,4vw)]">
           <Outlet />
         </main>
       </div>

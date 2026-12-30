@@ -27,28 +27,28 @@ const SCENES = [
   {
     label: "성공",
     summary: "success=true · nonce 8",
-    note: "검증에서 0.003 ETH를 예약하고 nonce를 7에서 8로 바꾼 뒤 A의 execute가 B에게 0.1 ETH를 보냅니다. 정산이 0.001 ETH를 청구하고 0.002 ETH를 예치금에 돌려줍니다.",
+    note: "검증할 때 0.003 ETH를 예약하고 nonce를 7에서 8로 올린다. A의 execute가 B에게 0.1 ETH를 보낸다. 정산할 때 0.001 ETH를 내고 0.002 ETH를 예치금으로 돌려받는다.",
     steps: ["pass", "pass", "pass", "pass", "pass"] as Status[],
     state: { a: "0.9", b: "0.1", deposit: "0.019", nonce: "8", result: "success=true" },
   },
   {
     label: "사전 검사 거절",
     summary: "온체인 포함 전의 실패",
-    note: "bundler가 제출 전에 거절하면 요청은 체인에 들어가지 않습니다. 요청 결과 기록이 생겼거나 B가 0.1 ETH를 받았다고 표시하지 않습니다.",
+    note: "bundler가 제출 전에 거절하면 요청은 체인에 들어가지 않는다. 요청별 결과나 B의 0.1 ETH 수령 기록도 생기지 않는다.",
     steps: ["fail", "skip", "skip", "skip", "skip"] as Status[],
     state: { a: "1", b: "0", deposit: "0.020", nonce: "7", result: "기록 없음" },
   },
   {
     label: "검증 실패 → 전체 revert",
     summary: "nonce·예치금 변경도 취소",
-    note: "잘못된 서명·nonce·prefund처럼 검증에서 실패해 전체 handleOps가 revert하면 예약과 nonce 변경도 되돌아갑니다. 다만 제출자의 체인 거래 gas는 발생할 수 있으며, 이것은 계정 예치금 청구와 다른 비용입니다.",
+    note: "서명이나 nonce, prefund에 문제가 있어 handleOps 전체를 취소한 경우다. 비용 예약과 순번 변경도 취소한다. 다만 제출자가 체인 거래에 쓴 gas 비용은 별도로 생길 수 있다.",
     steps: ["pass", "undo", "skip", "skip", "skip"] as Status[],
     state: { a: "1", b: "0", deposit: "0.020", nonce: "7", result: "전체 revert" },
   },
   {
     label: "실행 실패 (bundle은 성공)",
     summary: "success=false · nonce 8이 남을 수 있음",
-    note: "검증은 통과했지만 수신자 호출이 실패한 경우입니다. bundle이 성공하면 B는 받지 못해도 nonce 8과 실행 시도 비용은 남을 수 있습니다. 이 비용이 성공 사례의 0.001 ETH와 같다고 단정하지 않고 요청별 기록에서 읽습니다.",
+    note: "검증 뒤 수신자 호출이 실패해 B는 돈을 받지 못했다. bundle이 성공하면 nonce 8과 시도 비용은 남을 수 있다. 실제 비용은 요청별 기록에서 확인한다. 성공 사례에서 가정한 0.001 ETH와 다를 수 있다.",
     steps: ["pass", "pass", "fail", "pass", "pass"] as Status[],
     state: { a: "1", b: "0", deposit: "0.020 − 시도 비용", nonce: "8", result: "success=false" },
   },
@@ -66,8 +66,8 @@ export default function HandleOpsBranchViz() {
   return (
     <PqSceneShell
       eyebrow="어디서 멈췄는가"
-      title="실패한 단계에 따라 남는 순번과 잔액이 다릅니다"
-      description="위 줄은 0.1 ETH 요청이 거치는 순서, 아래 칸은 그 결과로 남는 상태입니다(잔액 단위 ETH). 3절의 설명용 숫자를 씁니다."
+      title="요청이 멈춘 단계에 따라 다음 순번과 잔액이 달라진다"
+      description="먼저 0.1 ETH 요청이 어느 단계까지 갔는지 본다. 그 아래에서 3절에 가정한 잔액과 순번을 대조한다. 금액 단위는 ETH다."
       ariaLabel="성공, 사전 검사 거절, 검증 실패, 실행 실패 네 경우의 단계 상태와 남는 잔액·순번"
       scenes={SCENES}
       render={(active) => {
@@ -87,7 +87,7 @@ export default function HandleOpsBranchViz() {
                       <span className="block font-semibold leading-5">{index + 1}. {step}</span>
                       <span className="block break-all font-mono text-[11px] text-muted-foreground">{sub}</span>
                     </span>
-                    <span className="block font-bold sm:mt-1" style={{ color: style.color }}>{style.text}</span>
+                    <span className="block shrink-0 font-bold sm:mt-1" style={{ color: style.color }}>{style.text}</span>
                   </li>
                 );
               })}
@@ -96,7 +96,7 @@ export default function HandleOpsBranchViz() {
               {STATE_LABELS.map(([key, name]) => (
                 <div key={key} className="rounded-md border border-border bg-muted/30 px-2 py-1.5 text-xs">
                   <dt className="text-muted-foreground">{name}</dt>
-                  <dd className="mt-0.5 font-mono font-bold leading-5">{scene.state[key]}</dd>
+                  <dd className="mt-0.5 font-mono font-bold leading-5 [overflow-wrap:anywhere]">{scene.state[key]}</dd>
                 </div>
               ))}
             </dl>

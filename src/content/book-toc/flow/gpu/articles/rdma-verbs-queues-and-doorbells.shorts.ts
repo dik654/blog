@@ -47,7 +47,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 옮기는 것은 NIC",
       diagram: diagram([["req", "4KiB 쓰기"], ["cpu", "100%", "warn"], ["nic", "옮기는 일"]], [["req", "nic"]], ["req", "nic"], ["cpu", "nic"]),
       takeaway: "**버퍼 하나**를 옮기는 것은 내 NIC다",
-      narration: "장치가 닿는 버퍼 하나를 상대 서버에 쓴다. 데이터는 내 NIC가 옮기는데 내 코어는 100%로 도는 가정 장면에서 출발한다.",
+      narration: "내 NIC가 버퍼 하나에 든 데이터를 상대 서버에 쓴다고 가정하자. 데이터는 내 NIC가 옮기는데 왜 내 코어 사용률도 100%가 될까?",
       mentions: ["버퍼 하나", "내 NIC", "내 코어", "100%"],
     },
     {

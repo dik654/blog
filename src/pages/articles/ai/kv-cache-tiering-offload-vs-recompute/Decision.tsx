@@ -119,7 +119,7 @@ export default function Decision() {
         />
         <div className={PROSE}>
           <p className="leading-7">
-            그래서 오프로딩 연결부는 GPU 쪽 블록 크기와 별개로 CPU 쪽 블록 크기를 token 수로 따로 설정하게 하고, LMCache 논문도 이동을 묶어 하고 계산과 입출력을 겹치는 것을 핵심 기법으로 꼽는다. 여기서 확인한 것은 그런 설정이 왜 필요한가다.
+            그래서 오프로딩 연결부는 GPU 쪽 블록 크기와 별개로 CPU 쪽 블록 크기를 token 수로 따로 설정하게 하고, LMCache 논문도 이동을 묶어 하고 계산과 입출력을 겹치는 것을 핵심 기법으로 꼽는다. 여기서는 그런 설정이 왜 필요한지 확인했다.
           </p>
         </div>
       </section>

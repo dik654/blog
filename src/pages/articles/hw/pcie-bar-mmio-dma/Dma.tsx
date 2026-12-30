@@ -54,7 +54,7 @@ export default function Dma() {
         <ShortExplainer spec={POLLING_COST_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            인터럽트가 올 때마다 CPU는 하던 일을 멈추고 문맥을 바꿔 핸들러를 돌린다. 완료가 가끔이면 이쪽이 효율적이지만, 초당 수십만 건이 되면 문맥을 바꾸는 비용이 일 자체를 앞지른다. 얼마나 앞지를까?
+            인터럽트가 올 때마다 CPU는 하던 일을 멈추고 문맥을 바꿔 핸들러를 실행한다. 장치가 가끔 완료를 알릴 때는 이 방식이 효율적이다. 하지만 초당 수십만 건씩 알림이 오면 문맥을 바꾸는 데 드는 시간이 실제 처리 시간보다 길어진다. 그 차이는 얼마나 될까?
           </p>
         </div>
         <CalculationWalkthrough

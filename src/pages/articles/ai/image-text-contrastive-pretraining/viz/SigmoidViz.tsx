@@ -20,7 +20,7 @@ const N = 5;
 
 export default function SigmoidViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
-  const step = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const step = scenes.active;
   return (
     <VizFrame
       eyebrow="시그모이드 손실"

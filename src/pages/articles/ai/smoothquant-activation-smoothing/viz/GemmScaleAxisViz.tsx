@@ -41,7 +41,7 @@ export default function GemmScaleAxisViz() {
     loop: false,
     autoPlay: false,
   });
-  const scene = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const scene = scenes.active;
   const axis = AXES[scene];
   const blocked = axis === "j";
   const xColor = axis === "j" ? "#dc2626" : "#d97706";

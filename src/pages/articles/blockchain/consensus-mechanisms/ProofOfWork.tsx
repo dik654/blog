@@ -1,3 +1,4 @@
+import { WorkShareViz } from "./viz/ParticipationViz";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import PoWMiningViz from "./viz/PoWMiningViz";
 import PoWFlowViz, { PoWVerificationPseudocodeViz } from "./viz/PoWFlowViz";
@@ -8,8 +9,9 @@ export default function ProofOfWork() {
   return (
     <section data-teach-level="5" id="pow" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        8. A가 이름을 100개 만들면 계산 몫도 늘까요?
+        8. A가 이름을 100개 만들면 계산 몫도 늘까?
       </h2>
+      <WorkShareViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p>
           3절의 A, B, C, D가 각각 초당 10·20·30·40번 계산한다고 놓습니다(가정). 결과를 예측하기 어려운 고정 길이 함수인 hash를 반복해서 계산하고 허용 범위에 들어가는 결과를 찾습니다. 같은 장비 효율과 조건이라면 A의 시도 몫은 전체의 10%입니다. 이름을 100개로 나눠도 시도 수는 늘지 않습니다.

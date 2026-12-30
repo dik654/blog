@@ -101,15 +101,15 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "이름",
       title: "규칙은 함수, 허용한 입력은 정의역, 연결은 합성이다",
-      subtitle: "6절 · 앞에서 한 일에 붙이는 이름",
+      subtitle: "6절 · 입력 2를 7로 바꾸는 g와 7을 49로 바꾸는 f",
       diagram: {
-        nodes: [REQ("입력 x"), S1("함수", "g와 f", "accent"), S2("정의역", "넣어도 되는 값"), S3("합성 f∘g", "g 다음 f", "accent")],
+        nodes: [REQ("입력 x"), S1("함수", "g(x)=3x+1", "accent"), S2("정의역", "넣어도 되는 값"), S3("합성 f∘g", "g 다음 f", "accent")],
         edges: [{ from: "req", to: "s1" }, { from: "s1", to: "s2" }, { from: "s2", to: "s3" }],
         pulses: [{ from: "req", to: "s1", kind: "request" }],
         zoom: ZOOM,
         highlight: ["s1", "s3"],
       },
-      takeaway: "세 배 하는 규칙 g와 제곱하는 규칙 f를 **함수**로, 이은 것을 **합성 f∘g**로 부른다",
+      takeaway: "**함수** g로 세 배 한 뒤 1을 더하고 f로 제곱하면 **합성 f∘g**가 된다",
       narration: "세 배 하고 1을 더하는 규칙을 g(x)=3x+1, 제곱하는 규칙을 f(u)=u²라고 쓴다. 허용한 입력의 집합이 정의역이고 g 다음에 f를 적용하는 새 함수가 합성 f∘g다. 서로 다른 입력이 같은 결과로 가도 되지만 각 입력의 결과는 하나씩이다.",
       mentions: ["함수", "정의역", "합성 f∘g"],
     },

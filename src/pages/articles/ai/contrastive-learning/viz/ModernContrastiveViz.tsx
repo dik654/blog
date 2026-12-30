@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
@@ -20,7 +20,7 @@ function Scene({ id, eyebrow, title, description, labels, notes, children }: Sce
     loop: false,
     autoPlay: false,
   });
-  const active = controls.reducedMotion ? labels.length - 1 : controls.active;
+  const active = controls.active;
 
   return (
     <VizFrame documentFlow
@@ -46,7 +46,11 @@ function Scene({ id, eyebrow, title, description, labels, notes, children }: Sce
           <h4 className="mt-1 break-keep text-sm font-bold leading-6 sm:mt-2 sm:text-base sm:leading-7">
             {labels[active]}
           </h4>
-          <div className="mt-3 min-w-0 sm:mt-5">{children(active)}</div>
+          <div className="mt-3 min-w-0 sm:mt-5">
+            <MotionConfig transition={controls.reducedMotion ? { duration: 0 } : undefined}>
+              {children(active)}
+            </MotionConfig>
+          </div>
           <p className="mt-3 border-l border-primary/50 pl-3 text-xs leading-6 text-muted-foreground sm:mt-5 sm:pl-4 sm:text-sm sm:leading-7">
             {notes[active]}
           </p>

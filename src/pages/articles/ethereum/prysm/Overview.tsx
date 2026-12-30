@@ -149,7 +149,7 @@ export default function Overview() {
               sidebar.open("block-lifecycle", codeRefs["block-lifecycle"])
             }
           />
-          <span className="text-xs text-muted-foreground">
+          <span className="min-w-0 text-xs text-muted-foreground [overflow-wrap:anywhere]">
             v7.3.1의 실제 ReceiveBlock: 중복
             검사→pre-state→consensus·Engine→DA→후보·checkpoint
           </span>
@@ -253,7 +253,7 @@ export default function Overview() {
               )
             }
           />
-          <span className="text-xs text-muted-foreground">
+          <span className="min-w-0 text-xs text-muted-foreground [overflow-wrap:anywhere]">
             v7.3.1의 실제 duty→signing root→서명→slashing check→제출 경로
           </span>
         </div>
@@ -281,7 +281,7 @@ export default function Overview() {
               sidebar.open("node-lifecycle", codeRefs["node-lifecycle"])
             }
           />
-          <span className="text-xs text-muted-foreground">
+          <span className="min-w-0 text-xs text-muted-foreground [overflow-wrap:anywhere]">
             v7.3.1의 실제 BeaconNode service 시작·종료 경계
           </span>
         </div>

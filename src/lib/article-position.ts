@@ -1,3 +1,5 @@
+import { focusArticleSection } from "./article-focus";
+
 // 문서가 바뀔 때 브라우저는 정적 사본의 높이까지만 위치를 돌려놓을 수 있다.
 // 본문이 늦게 나타나면 복습 영역이 밀린 거리만큼 화면도 움직일 수 있다.
 // 같은 주소를 여러 번 열어도 각 방문에 해당하는 위치만 사용한다.
@@ -7,6 +9,7 @@ type ReadingPlace = {
   width: number;
   section?: string;
   offset?: number;
+  bookNeighbor?: string;
 };
 
 // 같은 탭에서 저장 전에 이동했거나 마지막 저장이 실패한 경우에 쓴다. history.state를 매
@@ -34,7 +37,7 @@ function placeFor(body: HTMLElement): ReadingPlace {
   };
 }
 
-export function keepArticlePosition(body: HTMLElement, returning: boolean) {
+export function keepArticlePosition(body: HTMLElement, returning: boolean, fromBookNeighbor = false) {
   const path = location.pathname + location.search;
   const entry = history.state?.key ?? "default";
   const events = new AbortController();
@@ -45,10 +48,13 @@ export function keepArticlePosition(body: HTMLElement, returning: boolean) {
     recent.set(entry, place);
     if (recent.size > 16) recent.delete(recent.keys().next().value!);
   };
-  const remember = () => {
+  const remember = (link?: HTMLAnchorElement | null) => {
     if (!sameEntry() ||
         !body.querySelector("[data-article-content]") || body.querySelector("[data-article-loading]")) return;
     const place = placeFor(body);
+    if (link?.matches("[data-book-section-nav] a[data-book-neighbor]")) {
+      place.bookNeighbor = link.href;
+    }
     try {
       history.replaceState({ ...history.state, articlePlace: place }, "");
       recent.delete(entry);
@@ -110,11 +116,17 @@ export function keepArticlePosition(body: HTMLElement, returning: boolean) {
       return;
     }
     clear();
-    remember();
+    remember(link);
   }, { capture: true, signal });
 
   const saved = recent.get(entry);
   const place: ReadingPlace | undefined = saved?.path === path ? saved : history.state?.articlePlace;
+  // 하단 링크로 새 글을 열거나 기록에서 그 첫 화면으로 돌아왔다면 제목부터 읽는다.
+  // 본문 중간에서 돌아온 경우에는 저장한 위치를 우선한다.
+  if (fromBookNeighbor && !location.hash && (!returning || place?.path !== path || place.top <= 1)) {
+    const title = body.closest("article")?.querySelector("h1");
+    if (title) focusArticleSection(title);
+  }
   if (!returning || location.hash || place?.path !== path || !Number.isFinite(place.top)) {
     return detach;
   }
@@ -142,6 +154,33 @@ export function keepArticlePosition(body: HTMLElement, returning: boolean) {
     }
     if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: "instant" });
     if (!body.closest("article")?.querySelector("[data-article-head-loading]")) {
+      // 돌아온 뒤 같은 링크가 실제로 보일 때만 그 자리에서 탐색을 잇는다.
+      const article = body.closest("article");
+      if (place.bookNeighbor && article &&
+          (document.activeElement === document.body || article.contains(document.activeElement))) {
+        const links = article.querySelectorAll<HTMLAnchorElement>("[data-book-section-nav] a[data-book-neighbor]");
+        const origin = Array.from(links).find((link) => link.href === place.bookNeighbor);
+        if (origin) {
+          // 회전하면 같은 스크롤 높이에 전혀 다른 문장이 올 수 있다.
+          if (place.width !== window.innerWidth) origin.scrollIntoView({ block: "center", behavior: "instant" });
+          const rect = origin.getBoundingClientRect();
+          if (rect.top >= readingLine() && rect.bottom <= window.innerHeight + 1) {
+            origin.focus({ preventScroll: true });
+            if (inputs.signal.aborted) return;
+          }
+        }
+      } else if (fromBookNeighbor && !place.bookNeighbor && place.top > 1 && document.activeElement === document.body) {
+        // 이웃 글의 절 제목이 보이는 위치로 돌아왔다면 그 아래에서 Tab 탐색을 잇는다.
+        const line = readingLine();
+        const title = Array.from(body.querySelectorAll("[data-article-content] section[id] h2")).find((heading) => {
+          const rect = heading.getBoundingClientRect();
+          return Math.abs(rect.top - line) <= 1 && rect.bottom <= window.innerHeight;
+        });
+        if (title instanceof HTMLElement) {
+          focusArticleSection(title);
+          if (inputs.signal.aborted) return;
+        }
+      }
       // 아직 짧은 본문 끝에 걸렸을 때만 다음 높이 변화를 더 기다린다.
       settle = window.setTimeout(stop, top > window.scrollY + 1 ? 2500 : 900);
     }

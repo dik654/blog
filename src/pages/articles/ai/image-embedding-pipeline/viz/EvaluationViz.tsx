@@ -19,7 +19,7 @@ const MUTED = "#94a3b8";
 
 export default function EvaluationViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
-  const step = scenes.reducedMotion ? SCENES.length - 1 : scenes.active;
+  const step = scenes.active;
   const results = [
     { label: "같은 제품 · 다른 각도", correct: true },
     { label: "색만 비슷한 다른 제품", correct: false },

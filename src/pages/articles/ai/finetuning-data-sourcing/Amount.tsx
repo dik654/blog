@@ -115,7 +115,7 @@ PY
 1.0 2200`}</pre>
         <div className={PROSE}>
           <p className="leading-7">
-            학습 자체는 도구마다 설정이 달라 여기서는 건수별 파일을 만드는 데까지만 보였다. 학습을 돌리는 방법은 <Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>에서 이어진다.
+            학습 자체는 도구마다 설정이 달라 여기서는 건수별 파일을 만드는 데까지만 보였다. 학습을 돌리는 방법은 「<Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>」에서 이어진다.
           </p>
         </div>
         <CalculationWalkthrough

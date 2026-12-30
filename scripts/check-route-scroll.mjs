@@ -85,17 +85,28 @@ try {
     });
 
     // (b) 글 끝 이전/다음
-    await step(`${width} 이전·다음`, async () => {
-      await page.goto(`${base}${START}`, { waitUntil: "networkidle" });
-      await waitArticle(page);
-      await scrollDeep(page);
-      const next = page.locator('[data-book-neighbor="next"], [data-book-neighbor="previous"]').first();
-      if ((await next.count()) === 0) throw new Error("이전·다음 링크 없음");
-      const href = await next.getAttribute("href");
-      await next.scrollIntoViewIfNeeded();
-      await next.click();
-      await expectTop(page, `${width}px 이전·다음`, new URL(href, `${base}/`).pathname.split("/").slice(-2).join("/"));
-    });
+    for (const method of ["click", "Enter"]) {
+      await step(`${width} 이전·다음 ${method}`, async () => {
+        await page.goto(`${base}${START}`, { waitUntil: "networkidle" });
+        await waitArticle(page);
+        await scrollDeep(page);
+        const next = page.locator('[data-book-neighbor="next"], [data-book-neighbor="previous"]').first();
+        if ((await next.count()) === 0) throw new Error("이전·다음 링크 없음");
+        const href = await next.getAttribute("href");
+        await next.scrollIntoViewIfNeeded();
+        if (method === "Enter") await next.press("Enter");
+        else await next.click();
+        await expectTop(page, `${width}px 이전·다음`, new URL(href, `${base}/`).pathname.split("/").slice(-2).join("/"));
+        assert.equal(await page.locator("#root article h1:focus").count(), 1, "새 글의 제목에 초점이 없다");
+        await page.goBack();
+        await page.waitForFunction((to) => {
+          const origin = document.querySelector("#root [data-book-neighbor]:focus");
+          if (!origin || origin.getAttribute("href") !== to) return false;
+          const rect = origin.getBoundingClientRect();
+          return rect.top >= 0 && rect.bottom <= innerHeight + 1;
+        }, href, { timeout: 15_000 });
+      });
+    }
 
     // (a)/(f) 사이드바 또는 모바일 서랍 링크
     await step(`${width} 사이드바·서랍`, async () => {

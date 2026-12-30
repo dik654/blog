@@ -33,7 +33,7 @@ export default function ByteBitsViz() {
                 const on = bits[index] === "1";
                 return (
                   <div key={weight} className={`min-w-0 ${index === 4 ? "ml-1 sm:ml-2" : ""}`}>
-                    <p className="mb-1 text-center font-mono text-[11px] text-muted-foreground">{weight}</p>
+                    <p className="mb-1 text-center font-mono text-[12px] sm:text-xs text-muted-foreground">{weight}</p>
                     <Cell top={bits[index]} tone={active >= 1 && on ? "accent" : "none"} />
                   </div>
                 );

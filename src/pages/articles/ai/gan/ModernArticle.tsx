@@ -310,7 +310,7 @@ export default function GanFoundationsArticle() {
           </CitationBlock>
         </div>
         <div data-viz="gan-foundation-concept-ladder">
-          <ConceptLadderViz
+          <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
             title="GAN의 기초 개념은 이 순서로 쌓인다"
             description="표본 경로를 만든 뒤 출처 비교와 생성기 신호를 붙이고, 아직 얻지 못한 계약은 따로 떼어 둔다."
             steps={[

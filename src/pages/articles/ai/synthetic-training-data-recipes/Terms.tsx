@@ -67,7 +67,7 @@ export default function Terms() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            읽을 때는 질문 세 개를 세워 두면 편한데, 무엇이 금지의 대상인가(출력을 쓰는 일인지, 서비스에 접근하는 목적인지, 서비스를 쓰는 일인지), 예외가 있는가, 내가 만드는 모델이 남에게 제공되는가다. 세 곳의 문장이 같은 대상을 겨냥하지 않는다는 점부터 눈여겨볼 만하다.
+            읽을 때는 세 가지를 묻는다. 금지 대상은 출력 사용, 서비스에 접근하는 목적, 서비스 사용 중 무엇일까? 예외가 있을까? 내가 만드는 모델을 다른 사람에게 제공할까? 세 곳의 문장이 같은 대상을 겨냥하지 않는다는 점부터 눈여겨볼 만하다.
           </p>
           <p className="leading-7">
             OpenAI 약관에는 예외도 붙어 있다. 17절은 자료를 분류하거나 정리하는 것이 주된 목적인 모델(&quot;primarily intended to categorize, classify, or organize data (e.g., embeddings or classifiers)&quot;)을 만드는 경우를 예외로 두되, 제3자에게 배포하거나 상업적으로 제공하지 않는다는 조건을 붙인다. 질문에 답하는 도서관 사례의 모델이 이 서술에 들어가는지는 따로 판단해야 한다.

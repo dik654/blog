@@ -23,7 +23,7 @@ export const STANDALONE_PAGES: readonly StandalonePage[] = [
     title: "AI 추론 인프라 큰 그림 지도",
     category: "ai",
     entryArticles: ["ai/llm-token-big-picture"],
-    blurb: "띄우고·보내고·재고·고치는 실무 순서와 요청이 지나는 칸을 질문 카드로 먼저 훑습니다.",
+    blurb: "질문 카드로 서비스를 띄우고 요청을 보낸 뒤 결과를 측정하고 개선하는 순서를 짚어 본다. 요청이 거치는 단계도 함께 살펴본다.",
   },
   {
     path: "/cs/cloud/map",

@@ -217,7 +217,7 @@ export default function GradientBoostingArticle() {
             />
           </CitationBlock>
         </div>
-        <ConceptLadderViz
+        <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
           title="Gradient boosting 조립 순서"
           description="Tree shape를 먼저 본 뒤 loss direction과 ensemble control을 붙인다."
           steps={[

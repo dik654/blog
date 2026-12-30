@@ -73,7 +73,7 @@ export default function RankingMetricFlowViz() {
     autoPlay: false,
     loop: false,
   });
-  const active = controls.reducedMotion ? scenes.length - 1 : controls.active;
+  const active = controls.active;
 
   return (
     <VizFrame

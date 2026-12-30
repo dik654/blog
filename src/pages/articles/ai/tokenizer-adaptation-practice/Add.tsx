@@ -91,7 +91,7 @@ LoraConfig(..., trainable_token_indices=[151669, 151670])`}
             여기서 두 번째 함정이 나온다. LoRA는 기반 가중치를 얼려 두는데, 새 줄까지 얼어 있으면 영영 학습되지 못한다. PEFT의 LoraConfig에는 이를 위한 trainable_token_indices가 있어 골라 준 번호의 줄만 학습할 수 있고, 소스 설명은 표 전체를 다시 학습하지 않아도 된다고 적고 있다. 반대로 modules_to_save에 임베딩 층을 넣으면 표 전체가 학습 대상이 되어 위 계산의 2.49GB가 어댑터에 따라 붙는다.
           </p>
           <p className="leading-7">
-            이 둘은 소스를 읽어 확인한 것일 뿐 직접 학습을 돌려 본 것은 아니다. PEFT 최신 배포판은 0.22.0인데 위 필드가 그 배포판에 들어 있는지는 확인하지 못했으므로, 쓰기 전에 설치한 판의 LoraConfig를 열어 필드 이름부터 본다. 학습 설정의 나머지를 다룬 글은 <Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>이다.
+            이 둘은 소스를 읽어 확인한 것일 뿐 직접 학습을 돌려 본 것은 아니다. PEFT 최신 배포판은 0.22.0인데 위 필드가 그 배포판에 들어 있는지는 확인하지 못했으므로, 쓰기 전에 설치한 판의 LoraConfig를 열어 필드 이름부터 본다. 나머지 학습 설정은 「<Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>」에서 다룬다.
           </p>
         </div>
       </section>

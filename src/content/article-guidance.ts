@@ -361,19 +361,19 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
       label: "Agent의 state·action·observation loop",
       href: "/cs/ai/agent-loop-foundations",
       reason:
-        "이 글은 전체 실행 계약을 소유하고, proposal·runtime·typed observation·exit의 세부 transition은 loop 정본에서 이어집니다.",
+        "여기서는 전체 실행 조건을 다룬다. 모델의 제안에서 실행을 거쳐 관찰 결과를 자료형에 맞게 기록하고 종료하기까지의 과정은 에이전트 루프 글에서 살펴본다.",
     },
     {
       label: "Context 선택·memory·compaction",
       href: "/cs/ai/context-engineering",
       reason:
-        "Context discovery 원칙만 여기서 사용하고, retrieval·memory·compaction의 세부 방법은 context engineering 글이 소유합니다.",
+        "여기서는 필요한 문맥을 찾는 원리를 살펴본다. 검색과 기억, 문맥 압축은 문맥 설계 글에서 자세히 다룬다.",
     },
     {
       label: "Skill의 포맷과 progressive disclosure",
       href: "/cs/ai/skills-anatomy",
       reason:
-        "Skill은 하네스가 불러오는 context·script 자산이며, 디렉터리 구조와 authoring 규칙은 Skills 정본에서 봅니다.",
+        "스킬은 하네스가 불러오는 문맥과 스크립트의 묶음이다. 디렉터리 구조와 작성 규칙은 스킬 글에서 확인한다.",
     },
     {
       label: "Sandbox와 egress 보안",
@@ -387,19 +387,19 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
       label: "LLM 하네스의 목표·권한·복구",
       href: "/cs/ai/llm-harness",
       reason:
-        "이 글은 최소 state transition을 소유하고, 전체 실행 계약·평가 개선 loop는 하네스 정본에서 이어집니다.",
+        "여기서는 상태가 바뀌는 가장 작은 단위를 살펴본다. 하네스 글에서는 전체 실행 조건과 평가를 반복해 개선하는 과정을 다룬다.",
     },
   ],
   "ai/agent-plan-replanning": [
     {
       label: "Agent loop의 typed observation과 exit",
       href: "/cs/ai/agent-loop-foundations",
-      reason: "Plan transition은 실제 observation과 terminal state를 입력으로 사용합니다.",
+      reason: "계획을 바꿀 때는 실제 관찰 결과와 종료 상태를 입력으로 쓴다.",
     },
     {
       label: "Durable framework state",
       href: "/cs/ai/agent-frameworks",
-      reason: "Plan checkpoint를 process restart와 human wait까지 지속하는 runtime 구현은 framework 글이 소유합니다.",
+      reason: "프로세스를 재시작하거나 사람의 응답을 기다리는 동안 계획의 체크포인트를 유지하는 방법은 프레임워크 글에서 다룬다.",
     },
   ],
   "ai/agent-runtime-selection": [
@@ -439,7 +439,7 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
       label: "Multi-agent runtime 구현",
       href: "/cs/ai/multi-agent-implementation",
       reason:
-        "Delegation·ownership 원리를 실제 context 격리·checkpoint·merge로 내리는 구현은 별도 글이 소유합니다.",
+        "작업을 위임하고 책임을 나눈 뒤 문맥을 분리하고 체크포인트를 남겨 결과를 합치는 방법은 별도 글에서 다룬다.",
     },
   ],
   "ai/agent-extension-boundaries": [
@@ -559,7 +559,7 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
       label: "MCP 프로토콜 기초",
       href: "/cs/ai/mcp-protocol",
       reason:
-        "이 글은 tools·resources·prompts를 다시 정의하지 않고 Claw Code의 연결 생명주기에 집중합니다.",
+        "도구, 리소스와 프롬프트의 정의는 연결된 글에서 확인한다. 여기서는 Claw Code가 연결을 열고 유지하고 닫는 과정을 살펴본다.",
     },
   ],
   "ai/claw-subagent-orchestration": [
@@ -567,7 +567,7 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
       label: "Agent delegation과 state owner",
       href: "/cs/ai/agent-delegation-contracts",
       reason:
-        "여기서는 위임 원리를 반복하지 않고 Claw sub-agent의 작업 계약·격리·합류를 설명합니다.",
+        "위임 원리는 연결된 글에서 다룬다. 여기서는 Claw가 하위 에이전트의 작업 조건을 정하고 실행을 분리한 뒤 결과를 합치는 과정을 살펴본다.",
     },
   ],
   "ai/tabular-deep-learning": [
@@ -583,7 +583,7 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
       label: "EDA와 split 경계",
       href: "/cs/ai/eda-workflow",
       reason:
-        "결측값·중복 feature·시간 누출과 reference population은 EDA 단계에서 먼저 고정합니다.",
+        "탐색적 데이터 분석(EDA) 단계에서 결측값과 중복 특성, 시간 누출을 점검하고 기준 집단을 정한다.",
     },
   ],
   "ai/gan": [
@@ -728,30 +728,30 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
       {
         label: "Score & threshold",
         detail:
-          "Weight로 input을 한 방향에 projection하고 bias와 step activation으로 hard prediction을 만듭니다.",
+          "입력을 가중치 벡터 방향으로 투영한 뒤 편향을 더하고 계단 함수를 적용해 예측값을 정한다.",
       },
       {
         label: "Decision geometry",
         detail:
-          "z=0 hyperplane과 양쪽 half-space를 읽고 논리 gate의 네 점을 직접 검산합니다.",
+          "초평면 z=0과 양쪽 반공간을 살펴보고 논리 게이트의 네 점을 직접 확인한다.",
       },
       {
         label: "Mistake-driven update",
         detail:
-          "오분류한 example에서만 경계를 이동하고 positive margin 아래의 convergence 범위를 확인합니다.",
+          "잘못 분류한 표본에서만 경계를 옮긴다. 양의 마진이 있을 때 어떤 조건에서 수렴하는지 확인한다.",
       },
       {
         label: "XOR limitation",
         detail:
-          "네 부등식의 모순으로 단층 model class의 linear separability 한계를 증명합니다.",
+          "네 부등식이 서로 모순된다는 사실로 단층 모델이 선형으로 분리할 수 있는 범위에 한계가 있음을 보인다.",
       },
       {
         label: "Nonlinear remapping",
         detail:
-          "Hidden activation이 새 feature 좌표를 만들고 output layer가 그 공간을 다시 선형 분리합니다.",
+          "은닉층의 활성화 함수가 새 특성 좌표를 만들면 출력층이 그 공간을 다시 선형으로 나눈다.",
       },
     ],
-    "퍼셉트론의 핵심은 뉴런 비유가 아니라 linear decision boundary와 mistake-driven update이며, MLP의 핵심은 nonlinear intermediate representation입니다.",
+    "퍼셉트론을 이해하려면 뉴런 비유에서 더 나아가 선형 결정 경계와 오분류에 따른 갱신을 살펴본다. MLP의 핵심은 비선형 중간 표현이다.",
   ),
   "ai/deep-learning-overview": flow(
     "입력과 target에서 학습된 모델의 검증까지",
@@ -760,30 +760,30 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
       {
         label: "Problem & data contract",
         detail:
-          "Input x, target y, tensor shape와 train·validation·test의 역할을 먼저 고정합니다.",
+          "입력 x, 정답 y, 텐서의 모양과 훈련·검증·시험 자료의 역할을 먼저 정한다.",
       },
       {
         label: "Forward representation",
         detail:
-          "현재 parameter θ로 prediction과 각 층의 intermediate representation을 계산합니다.",
+          "현재 매개변수 θ로 예측값과 각 층의 중간 표현을 계산한다.",
       },
       {
         label: "Loss & gradient",
         detail:
-          "Prediction과 target의 차이를 scalar loss로 만들고 backpropagation으로 parameter별 gradient를 구합니다.",
+          "예측값과 정답의 차이를 하나의 손실값으로 나타내고 역전파로 매개변수별 기울기를 구한다.",
       },
       {
         label: "Optimizer update",
         detail:
-          "Gradient와 optimizer state로 다음 θ를 만들며 이 전체가 한 training step입니다.",
+          "기울기와 옵티마이저의 상태를 이용해 다음 θ를 구한다. 여기까지가 한 번의 학습 단계다.",
       },
       {
         label: "Generalization & runtime",
         detail:
-          "독립 split에서 generalization을 확인하고 학습과 inference의 compute·memory 경계를 나눕니다.",
+          "따로 떼어 둔 자료로 일반화 성능을 확인한다. 학습과 추론에서 계산량과 메모리가 각각 얼마나 필요한지 구분한다.",
       },
     ],
-    "딥러닝은 모델 이름의 목록이 아니라 data contract → forward → objective → gradient → update → independent evaluation으로 이어지는 계산 시스템입니다.",
+    "딥러닝은 데이터의 형식과 역할을 정하고 순전파로 목적함수 값을 구한 뒤 기울기에 따라 매개변수를 갱신하는 과정이다. 학습 결과는 독립된 자료로 평가한다.",
   ),
   "ai/llm-harness": flow(
     "자연어 요청에서 검증 가능하고 복구 가능한 run까지",
@@ -792,30 +792,30 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
       {
         label: "Responsibility boundary",
         detail:
-          "Model proposal과 runtime의 authorization·execution·observation 책임을 분리합니다.",
+          "모델은 할 일을 제안한다. 실행 환경은 승인 여부를 확인하고 작업을 실행한 뒤 결과를 관찰한다.",
       },
       {
         label: "Run contract",
         detail:
-          "Objective·context·authority·artifact·verifier·recovery를 판정 가능한 필드로 고정합니다.",
+          "목표, 문맥, 허용 범위, 산출물, 검증 방법과 복구 절차를 각각 확인할 수 있는 항목으로 정한다.",
       },
       {
         label: "Evaluation stack",
         detail:
-          "Final artifact뿐 아니라 trajectory·side effect·cost를 deterministic oracle부터 평가합니다.",
+          "최종 산출물과 실행 과정, 부수 효과, 비용을 평가한다. 같은 입력에 같은 판정을 내리는 기준부터 적용한다.",
       },
       {
         label: "Improvement loop",
         detail:
-          "Failure trace를 재현 case와 regression suite로 만들고 해당 하네스 계층만 수정합니다.",
+          "실패 기록을 재현 사례와 회귀 테스트로 만들고 문제가 생긴 하네스 계층만 고친다.",
       },
       {
         label: "Control-flow choice",
         detail:
-          "경로 불확실성과 side-effect 위험으로 workflow·agent loop·checkpoint graph를 섞습니다.",
+          "실행 경로의 불확실성과 부수 효과의 위험에 따라 작업 흐름, 에이전트 반복, 체크포인트 그래프를 조합한다.",
       },
     ],
-    "하네스 엔지니어링은 모델에게 지침을 많이 붙이는 일이 아니라, 실행 가능한 자유와 시스템이 강제할 invariant를 분리하는 일입니다.",
+    "하네스를 설계할 때는 모델이 스스로 정할 수 있는 일과 시스템이 항상 지켜야 하는 조건을 구분한다.",
   ),
   "ai/agent-loop-foundations": flow(
     "State에서 typed observation과 terminal state까지",
@@ -824,30 +824,30 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
       {
         label: "Observable run state",
         detail:
-          "User input·tool result·artifact·budget·exit status를 typed state로 두고 model proposal과 runtime execution을 분리합니다.",
+          "사용자 입력, 도구 결과, 산출물, 예산, 종료 상태를 자료형에 맞춰 기록한다. 모델의 제안과 실행 환경의 실제 동작을 구분한다.",
       },
       {
         label: "Action proposal",
         detail:
-          "Model이 tool name과 validated arguments를 제안하지만 아직 외부 effect를 만들지는 않습니다.",
+          "모델이 도구 이름과 검증된 인수를 제안한다. 이 시점에는 아직 외부에 변화가 없다.",
       },
       {
         label: "Runtime gate",
         detail:
-          "Identity·resource·operation·approval·budget을 검사해 실행 범위를 좁힙니다.",
+          "실행 주체와 대상 자원, 수행할 작업, 승인 여부, 예산을 확인해 실행 범위를 좁힌다.",
       },
       {
         label: "Typed observation",
         detail:
-          "Success·empty·denied·timeout·partial effect를 payload·provenance·receipt와 함께 기록합니다.",
+          "성공, 빈 결과, 거절, 시간 초과, 일부만 반영된 결과를 구분한다. 결과 데이터와 출처, 처리 기록도 남긴다.",
       },
       {
         label: "Exit state",
         detail:
-          "Completed·exhausted·stalled·failed·approval·escalation을 별도 terminal state로 판정합니다.",
+          "완료, 예산 소진, 진행 정체, 실패, 승인 요청, 상위 담당자 인계를 서로 다른 종료 상태로 구분한다.",
       },
     ],
-    "Agent loop는 model이 세계를 직접 바꾸는 구조가 아니라 proposal·authorization·execution·observation·state update를 분리하는 control flow입니다.",
+    "에이전트는 제안, 승인 판단, 실행, 결과 관찰, 상태 갱신을 별도 단계로 나누어 반복한다.",
   ),
   "ai/distributional-semantics": flow(
     "Corpus의 사용 패턴에서 검증 가능한 word vector까지",
@@ -1016,30 +1016,30 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
       {
         label: "Detection contract",
         detail:
-          "Row·feature·reference population·score와 binary decision의 의미를 먼저 고정합니다.",
+          "각 행과 특성, 기준 집단, 점수와 이진 판정이 무엇을 뜻하는지 먼저 정한다.",
       },
       {
         label: "Marginal rank",
         detail:
-          "Feature마다 ECDF를 만들어 단위가 다른 값을 0~1의 경험적 순위로 바꿉니다.",
+          "특성마다 경험적 누적분포함수(ECDF)를 구해 단위가 다른 값을 0~1 범위의 경험적 순위로 바꾼다.",
       },
       {
         label: "Tail evidence",
         detail:
-          "왼쪽·오른쪽 tail probability에 −log를 적용하고 skewness로 방향을 선택합니다.",
+          "왼쪽과 오른쪽 꼬리 확률에 −log를 적용하고 왜도로 방향을 정한다.",
       },
       {
         label: "Aggregation contract",
         detail:
-          "원 논문의 sample-level max와 현재 PyOD의 feature-level max가 다른 점을 추적합니다.",
+          "원 논문은 표본별로, 현재 PyOD는 특성별로 최댓값을 구한다. 두 방식의 차이를 추적한다.",
       },
       {
         label: "Decision & evaluation",
         detail:
-          "연속 score와 contamination threshold를 분리하고 label·review budget에 맞춰 검증합니다.",
+          "연속 점수와 이상치 비율에 따른 임계값을 구분한다. 정답 표지와 검토 예산에 맞춰 검증한다.",
       },
     ],
-    "ECOD는 범용 이상 탐지기가 아니라 각 feature의 분포 끝에 나타나는 global anomaly를 빠르게 순위화하는 detector이며, 배포에서는 score 공식·reference population·threshold를 함께 versioning해야 합니다.",
+    "ECOD는 각 특성의 분포 끝에 나타나는 전역 이상치에 빠르게 검토 순위를 매긴다. 배포할 때는 점수 공식, 기준 집단, 임계값의 버전을 함께 관리한다.",
   ),
   "ai/cnn": flow(
     "Image tensor에서 task·hardware 선택까지",
@@ -1302,30 +1302,30 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
     [
       {
         label: "Representation",
-        detail: "MLP를 neuron 모음보다 tensor를 바꾸는 함수 합성으로 봅니다.",
+        detail: "MLP에서는 여러 함수가 차례로 텐서를 변환한다. 이 함수들을 합성해 전체 계산을 나타낸다.",
       },
       {
         label: "Nonlinearity",
         detail:
-          "Affine chain이 한 layer로 접히는 이유와 activation의 역할을 확인합니다.",
+          "아핀 변환을 연달아 적용해도 한 층으로 합칠 수 있는 이유와 활성화 함수의 역할을 확인한다.",
       },
       {
         label: "Tensor contract",
         detail:
-          "Batch·input·output 축과 initialization의 signal scale을 추적합니다.",
+          "배치, 입력, 출력에 해당하는 축을 구분하고 초기화에 따라 신호의 크기가 어떻게 달라지는지 추적한다.",
       },
       {
         label: "Prediction contract",
         detail:
-          "Target 사건에서 output parameterization과 likelihood를 정합니다.",
+          "예측할 사건에 맞춰 모델의 출력으로 어떤 매개변수를 나타낼지와 우도 함수를 정한다.",
       },
       {
         label: "Experiment boundary",
         detail:
-          "MNIST에서 train/eval 분리와 underfit·overfit 진단을 연결합니다.",
+          "MNIST에서 훈련과 평가를 분리하고 과소적합과 과적합을 진단한다.",
       },
     ],
-    "MLP는 뉴런을 많이 연결한 그림이 아니라, 중간 표현과 예측 분포를 함께 학습하는 parameterized function입니다.",
+    "MLP는 매개변수를 조정하면서 중간 표현과 예측 분포를 함께 학습하는 함수다.",
   ),
   "ai/seq2seq": flow(
     "조건부 sequence 확률에서 attention bridge까지",
@@ -1365,26 +1365,26 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
       {
         label: "Pair sampling",
         detail:
-          "Corpus와 window에서 word–context training examples를 만듭니다.",
+          "말뭉치에서 문맥 창을 옮기며 단어와 문맥을 짝지어 학습 예시를 만든다.",
       },
       {
         label: "Prediction direction",
-        detail: "CBOW와 Skip-gram이 context·center를 반대로 예측합니다.",
+        detail: "CBOW는 문맥으로 중심 단어를 예측하고, Skip-gram은 중심 단어로 문맥을 예측한다.",
       },
       {
         label: "Vocabulary bottleneck",
-        detail: "Full softmax의 O(V) 계산과 대체 objective를 구분합니다.",
+        detail: "전체 소프트맥스에 드는 O(V) 계산과 이를 대신하는 목적함수를 구분한다.",
       },
       {
         label: "SGNS geometry",
-        detail: "Positive·noise pair update와 shifted-PMI 해석을 연결합니다.",
+        detail: "양성 쌍과 잡음 쌍을 이용한 갱신을 shifted-PMI 해석과 연결한다.",
       },
       {
         label: "Representation boundary",
-        detail: "Cosine·analogy의 범위와 subword·contextual 대안을 비교합니다.",
+        detail: "코사인 유사도와 유추로 알 수 있는 범위를 살펴보고 하위 단어나 문맥을 이용하는 대안과 비교한다.",
       },
     ],
-    "Word2Vec embedding은 의미 좌표를 직접 감독한 결과가 아니라, sampling된 co-occurrence를 noise baseline과 구분하며 생긴 저차원 factor입니다.",
+    "Word2Vec은 의미 좌표를 정답으로 주지 않는다. 표집한 동시 출현 쌍을 잡음과 구분하며 학습한 저차원 인수가 임베딩이다.",
   ),
   "ai/cross-entropy": flow(
     "확률 예측을 training objective로 바꾸는 경로",
@@ -1392,23 +1392,23 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
     [
       {
         label: "Surprisal",
-        detail: "정답 확률 Q(x)를 −log Q(x)라는 사건별 비용으로 바꿉니다.",
+        detail: "정답에 준 확률 Q(x)를 사건별 비용 −log Q(x)로 바꾼다.",
       },
       {
         label: "Expected information",
-        detail: "실제 분포 P로 평균내 entropy와 cross-entropy를 구분합니다.",
+        detail: "실제 분포 P에 따라 평균을 내어 엔트로피와 교차 엔트로피를 구분한다.",
       },
       {
         label: "Likelihood choice",
         detail:
-          "Gaussian·Bernoulli·Categorical 가정에서 MSE와 CE가 나오는 과정을 봅니다.",
+          "가우스·베르누이·범주형 분포를 가정할 때 MSE와 CE가 어떻게 나오는지 살펴본다.",
       },
       {
         label: "Fused gradient",
-        detail: "Stable log-sum-exp와 softmax–CE gradient p−y까지 내려갑니다.",
+        detail: "수치적으로 안정적인 log-sum-exp와 소프트맥스·교차 엔트로피를 함께 쓸 때의 기울기 p−y를 구한다.",
       },
     ],
-    "Cross-entropy는 외워서 고르는 분류 공식이 아니라 categorical likelihood에서 나온 평균 정보 비용입니다.",
+    "범주형 분류에서 교차 엔트로피는 범주형 분포의 우도에서 나온 평균 정보 비용이다.",
   ),
   "ai/fft": flow(
     "Signal 표현에서 실제 FFT 적용까지",
@@ -1417,24 +1417,24 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
       {
         label: "Representation",
         detail:
-          "DFT가 sample vector를 complex frequency coefficients로 바꿉니다.",
+          "DFT는 표본 벡터를 주파수별 복소 계수로 바꾼다.",
       },
       {
         label: "Measurement",
         detail:
-          "Sample rate·frame·window가 aliasing, resolution과 leakage를 정합니다.",
+          "표본화율, 프레임, 창 함수가 에일리어싱과 주파수 해상도, 스펙트럼 누설에 미치는 영향을 살펴본다.",
       },
       {
         label: "Factorization",
-        detail: "Cooley–Tukey가 even/odd sub-DFT와 butterfly를 재사용합니다.",
+        detail: "쿨리·튜키 방식은 짝수와 홀수 위치의 작은 DFT 결과를 나비 연산으로 결합해 재사용한다.",
       },
       {
         label: "AI operator",
         detail:
-          "STFT feature·large convolution·token mixing의 서로 다른 역할을 구분합니다.",
+          "STFT로 특성을 구하는 일, 큰 합성곱을 계산하는 일, 토큰을 섞는 일에서 각각 어떤 역할을 하는지 구분한다.",
       },
     ],
-    "FFT는 signal을 근사하는 기법이 아니라 DFT의 동일한 결과를 factorization으로 빠르게 계산하는 algorithm family입니다.",
+    "FFT는 DFT 계산을 작은 계산으로 나눠 같은 결과를 빠르게 구하는 알고리즘들의 통칭이다.",
   ),
   "ai/lstm": flow(
     "반복 상태의 병목에서 LSTM 구조 선택까지",

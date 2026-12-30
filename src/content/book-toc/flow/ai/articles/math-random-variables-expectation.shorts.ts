@@ -26,19 +26,18 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "개요",
-      title: "네 기록이 앞면 개수가 되면 순서는 사라지고 기댓값 1이 남는다",
-      subtitle: "1절 · 숫자로 바꾼 뒤 남는 것",
+      title: "앞·뒤와 뒤·앞은 순서가 달라도 앞면이 한 번이다",
+      subtitle: "1절 · 앞면 개수를 적으면 2, 1, 1, 0이다",
       diagram: {
-        nodes: [REQ("네 기록"), S1("확률변수·평균", "기댓값 1", "accent"), S2("순서 정보", "1만으론 못 복원", "warn")],
-        edges: [{ from: "req", to: "s1" }, { from: "req", to: "s2", dashed: true }],
+        nodes: [REQ("네 기록"), S1("기록별 개수", "2·1·1·0", "accent"), S2("순서 정보", "1이면 두 경우", "warn"), S3("네 값의 평균", "기댓값 1", "accent")],
+        edges: [{ from: "req", to: "s1" }, { from: "s1", to: "s2", dashed: true }, { from: "s1", to: "s3" }],
         pulses: [{ from: "req", to: "s1", kind: "request" }],
         zoom: ZOOM,
         highlight: ["s1", "s2"],
       },
-      takeaway: "**앞면 개수**의 **기댓값 1**만으로 앞뒤 순서는 복원되지 않는다",
-      narration: "동전 기록이 ‘앞·뒤’일 때도, ‘뒤·앞’일 때도 앞면 개수는 1이다. 개수만 남기면 순서 정보가 사라진다. 확률변수·평균 칸에서는 네 기록이 나올 가능성을 똑같이 놓고 앞면 개수의 기댓값 1을 구한다.",
-      mentions: ["동전 기록", "확률변수·평균", "순서 정보"],
-      textOnly: ["앞면 개수", "기댓값 1"],
+      takeaway: "두 기록이 모두 **1**이라 순서는 알 수 없다. 네 기록의 비중이 같으면 **기댓값**도 1이다",
+      narration: "동전 기록 앞·뒤와 뒤·앞을 앞면 개수로 바꾸면 둘 다 1이 된다. 개수만 쓰면 순서 정보가 사라진다. 네 기록이 나올 가능성을 똑같이 놓고 2, 1, 1, 0을 평균하면 기댓값 1이 나온다.",
+      mentions: ["동전 기록", "순서 정보", "기댓값"],
     },
     {
       label: "상자",

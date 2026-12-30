@@ -17,9 +17,9 @@ const SCENES = [
 ] as const;
 
 const W = 320;
-const H = 220;
+const H = 228;
 const L = 40;
-const R = 304;
+const R = 296;
 const T = 16;
 const B = 186;
 const Y_MAX = 5;
@@ -31,8 +31,8 @@ const BCE_START = Math.exp(-Y_MAX);
 const BCE_PATH = [BCE_START, ...SAMPLES.slice(1)]
   .map((p, i) => `${i ? "L" : "M"}${px(p).toFixed(1)} ${py(bce(p)).toFixed(1)}`)
   .join(" ");
-const SQ_COLOR = "#64748b";
-const BCE_COLOR = "#dc2626";
+const SQ_COLOR = "color-mix(in srgb, var(--foreground, #0f172a) 68%, var(--background, white))";
+const BCE_COLOR = "var(--destructive, #b91c1c)";
 const LINE = "#94a3b8";
 
 export default function BcePenaltyViz() {
@@ -57,14 +57,14 @@ export default function BcePenaltyViz() {
               {[0, 0.5, 1].map((v) => (
                 <text key={v} x={px(v)} y={B + 17} fontSize={12} textAnchor="middle" fill={SQ_COLOR}>{v}</text>
               ))}
-              <text x={R} y={H - 2} fontSize={12} textAnchor="end" fill={SQ_COLOR}>예측 x̂</text>
+              <text x={R} y={H - 8} fontSize={12} textAnchor="end" fill={SQ_COLOR}>예측 x̂</text>
               <path d={SQ_PATH} fill="none" stroke={SQ_COLOR} strokeWidth={1.25} />
               <path d={BCE_PATH} fill="none" stroke={BCE_COLOR} strokeWidth={1.25} />
               <line x1={px(p)} x2={px(p)} y1={T} y2={B} stroke={LINE} strokeWidth={1} strokeDasharray="3 3" />
               <circle cx={px(p)} cy={py(sq(p))} r={4} fill={SQ_COLOR} />
               <circle cx={px(p)} cy={py(bce(p))} r={4} fill={BCE_COLOR} />
-              <text x={px(p) + 8} y={py(bce(p)) + (p < 0.05 ? 14 : -8)} fontSize={13} fontWeight={700} fill={BCE_COLOR}>{bce(p).toFixed(3)}</text>
-              <text x={p > 0.8 ? px(p) - 8 : px(p) + 8} y={py(sq(p)) - 8} textAnchor={p > 0.8 ? "end" : "start"} fontSize={13} fontWeight={700} fill={SQ_COLOR}>{sq(p).toFixed(p > 0.05 ? 2 : 3)}</text>
+              <text x={p > 0.8 ? px(p) - 8 : px(p) + 8} y={py(bce(p)) + (p < 0.05 ? 14 : -14)} textAnchor={p > 0.8 ? "end" : "start"} fontSize={13} fontWeight={700} paintOrder="stroke" stroke="var(--card, white)" strokeWidth={1.25} fill={BCE_COLOR}>{bce(p).toFixed(3)}</text>
+              <text x={p === 0.5 ? px(p) - 8 : px(p) + 8} y={py(sq(p)) - (p === 0.5 ? 5 : 8)} textAnchor={p === 0.5 ? "end" : "start"} fontSize={13} fontWeight={700} paintOrder="stroke" stroke="var(--card, white)" strokeWidth={1.25} fill={SQ_COLOR}>{sq(p).toFixed(p > 0.05 ? 2 : 3)}</text>
             </svg>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
               <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-5" style={{ backgroundColor: SQ_COLOR }} />제곱 오차 (1−x̂)²</span>

@@ -39,6 +39,57 @@
 }
 
 /*
+ * 긴 덧셈이나 괄호 안의 나열만 카드 폭에 맞춰 줄을 바꾼다.
+ * KaTeX가 만든 식과 아래 중괄호를 두 행에 놓고 첨자와 분수는 묶어서 옮긴다.
+ * 행렬처럼 자체 행 높이를 계산하는 식과 읽기용 MathML은 그대로 둔다.
+ */
+[data-formula-operation] .katex-html
+  > .base:has(> .munder:last-child):has(.mbin ~ .mbin, .mopen ~ .mord ~ .mord ~ .mord):not(:has(.mop, .mtable, .sqrt, .text, .accent, .delimsizing)) {
+  width: max-content;
+  max-width: 100%;
+
+  & > .strut { display: none; }
+  & > .munder,
+  & > .munder > .vlist-t,
+  & > .munder > .vlist-t > .vlist-r:first-child {
+    display: block;
+  }
+
+  & > .munder > .vlist-t {
+    /* KaTeX의 표 끝에 둔 2px짜리 빈 칸과 그 보정값을 함께 없앤다. */
+    margin-right: 0;
+    & > .vlist-r:last-child,
+    & > .vlist-r > .vlist-s {
+      display: none;
+    }
+    & > .vlist-r:first-child > .vlist {
+      display: flex;
+      flex-direction: column-reverse;
+      height: auto !important;
+      gap: 0.12em;
+
+      & > span {
+        top: auto !important;
+        height: auto;
+        min-width: 0;
+        & > .pstrut { display: none; }
+      }
+      & > span:last-child > .mord {
+        display: block;
+        line-height: 1.28;
+        white-space: normal;
+        text-wrap: balance;
+
+        & :is(.mbin, .mrel)::before { content: "\200b"; }
+        & :is(.mord:has(> .msupsub, > .mfrac), .msupsub, .mfrac) {
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+}
+
+/*
  * 아키텍처 요청 추적은 박스 전체를 깜빡이지 않고 실제 처리 순서만 표시한다.
  * 노드는 차례로 짧게 테두리가 선명해지고, Engine API의 요청과 응답은 서로
  * 반대 방향으로 흐른다. 한 장면의 4.2초 재생 주기와 맞춰 반복한다.
@@ -444,8 +495,21 @@ figure[data-viz="lesson-flow-v4"] [data-concept-step] {
     min-height: 3rem;
   }
 }
+/* WebKit에서 창 너비가 달라질 때 컨테이너와 64rem 메뉴가 함께 갱신되도록
+   왼쪽 메뉴의 폭 상한을 자식에게 계산된 길이로 전달한다. */
+@property --article-rail-cap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+[data-site-layout] {
+  --article-rail-cap: 32vw;
+  --article-rail: min(18rem, var(--article-rail-cap));
+}
+
 /* 확대된 글씨에 맞춰 사이트 이름을 두 줄까지 쓴다. 메뉴와 검색은 양끝에 남긴다. */
-@media (max-width: 19.999rem) {
+@container site-bar (width < 17.75rem) {
   [data-site-header] > div {
     gap: 1vw;
     padding-inline: 1.25vw;
@@ -458,7 +522,17 @@ figure[data-viz="lesson-flow-v4"] [data-concept-step] {
     text-wrap: balance;
   }
   [data-mobile-sidebar-trigger],
-  [data-site-search-trigger],
+  [data-site-search-trigger] {
+    flex: none;
+    width: clamp(48px, 12vw, 2.75rem);
+    height: clamp(48px, 12vw, 2.75rem);
+    min-width: 48px;
+    min-height: 48px;
+    margin-inline-end: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 19.999rem) {
   [data-mobile-sidebar-dialog] > div:first-child button {
     flex: none;
     width: clamp(48px, 12vw, 2.75rem);
@@ -478,9 +552,11 @@ figure[data-viz="lesson-flow-v4"] [data-concept-step] {
 }
 
 /* 확대된 경로는 한 줄에 한 단계씩 배치해 두 링크와 현재 글 제목을 모두 보여 준다. */
-@media (max-width: 19.999rem) {
+@container article (width < 15.75rem) {
   [data-article-scope-path] {
-    display: grid;
+    @media (width < 40rem) {
+      display: grid;
+    }
     grid-template-columns: auto minmax(0, 1fr);
     row-gap: 0;
     overflow-wrap: anywhere;
@@ -714,6 +790,25 @@ figure[data-viz="lesson-flow-v4"] [data-concept-step] {
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+}
+
+/* 글씨를 키워 설명이 여러 줄이 되어도 조작부와 그 위 장면을 읽을 자리를 남긴다.
+   설명까지 한 화면에 들어오지 않을 때에만 그림 안에서 위아래로 이동한다. */
+html.js-enabled figure[data-viz="modern"].viz-room-for-steps:has([data-viz-controls]) {
+  overflow-y: auto !important;
+  scroll-padding-block: 0.5rem;
+}
+
+html.js-enabled figure[data-viz="modern"].viz-room-for-steps:has([data-viz-controls]) > [data-viz-canvas] {
+  min-height: min(11rem, 54svh) !important;
+  overscroll-behavior-y: auto;
+}
+
+/* 넓은 화면에서는 장면 선택 버튼이 여러 줄로 접힐 수 있다. */
+@media (width >= 40rem) {
+  html.js-enabled figure[data-viz="modern"].viz-room-for-steps:has([data-viz-desktop-controls] > button[aria-pressed]:nth-child(6)) > [data-viz-canvas] {
+    min-height: min(25rem, 72svh) !important;
   }
 }
 
@@ -1137,4 +1232,30 @@ figure[data-viz="modern"][data-viz-document-flow="true"]:has([data-viz-controls]
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 0.5rem;
   }
+}
+
+/* 글 머리와 WordPiece 절의 두 그림에만 적용한다. */
+@media screen and (width < 40rem) {
+  [data-short-id="tokenizer-wordpiece"] {
+    & [data-viz-live-only]:not([data-viz-controls]) {
+      padding-block: 1rem 0.25rem;
+      row-gap: 0.25rem;
+    }
+    & [data-viz-live-only] .flex-col:has([data-se-text="title"]) { row-gap: 0.125rem; }
+    & [data-se-text="subtitle"] { margin-block-start: 0; }
+    & [data-se-text="takeaway"] {
+      padding-block: 0.25rem;
+      line-height: 1.35;
+    }
+    & [data-viz-mobile-controls] { margin-block-start: 0; }
+    /* Tab으로 단추를 찾을 때 그림과 결론을 놓을 자리를 남긴다. */
+    & [data-viz-mobile-controls] button { scroll-margin-block: min(28rem, 100svh - 9rem) 0.25rem; }
+    & :is([data-speech-toggle], [data-scene-ref]) { scroll-margin-block-start: 6rem; }
+  }
+}
+@media screen and (width < 40rem) and (height < 45rem) {
+  /* 짧은 화면의 첫 초점은 장면 제목부터 맞춘다. 위쪽 참조 단추도 Tab으로 따로 찾을 수 있다. */
+  [data-short-id="tokenizer-wordpiece"] [role="group"] { scroll-margin-block-start: -7rem; }
+  [data-short-id="flow-tokenizer"] [data-article-player] { scroll-margin-block-start: 3.125rem; }
+  [data-short-id="flow-tokenizer"] [data-viz-mobile-controls] button { scroll-margin-block-start: 55svh; }
 }

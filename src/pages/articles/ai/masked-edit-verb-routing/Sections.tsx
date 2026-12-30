@@ -50,7 +50,7 @@ export default function Sections() {
             바닥을 빼는 까닭과 방법은 <Link to="/cs/ai/generative-measurement-controls#roundtrip-floor">오토인코더 왕복 바닥값</Link>에서 다뤘다. 바닥이 다른 모델끼리 마스크 밖 원값을 그대로 견주면 순서가 거꾸로 나올 수 있으므로, 이 표의 밖 열에는 바닥을 뺀 값만 쓴다.
           </p>
           <p className="leading-7">
-            빈 칸도 정보다. 어떤 동작에서 모든 모델이 같은 방식으로 실패한다면 그 동작은 모델을 바꾼다고 풀리는 문제가 아닐 수 있는데, 그 경우는 <Link to="/cs/ai/removal-is-not-inpainting">지우기는 인페인팅의 한 종류가 아닙니다</Link>에서 이어서 다룬다.
+            빈칸도 정보다. 어떤 동작에서 모든 모델이 같은 방식으로 실패한다면 모델을 바꿔도 문제가 풀리지 않을 수 있다. 이런 경우를 「<Link to="/cs/ai/removal-is-not-inpainting">지우기는 인페인팅의 한 종류가 아니다</Link>」에서 이어서 다룬다.
           </p>
         </div>
       </section>

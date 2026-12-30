@@ -199,7 +199,7 @@ export default function XGBoostTreeObjectiveArticle() {
             />
           </CitationBlock>
         </div>
-        <ConceptLadderViz
+        <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
           title="XGBoost split 장부"
           description="Leaf score를 만든 다음 parent와 child를 비교하고, histogram으로 후보를 줄인다."
           steps={[

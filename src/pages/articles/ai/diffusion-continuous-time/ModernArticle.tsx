@@ -343,7 +343,7 @@ C_{\rm model}&=\underbrace{\mathrm{NFE}\times C_{\rm call}}_{\text{호출 수와
           </CitationBlock>
         </div>
         <div data-viz="continuous-diffusion-concepts">
-          <ConceptLadderViz
+          <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
             title="연속시간 생성의 개념 조합"
             description="먼저 동역학을 나누고, 마지막에 유한한 풀이기의 비용을 붙인다."
             steps={[

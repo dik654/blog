@@ -90,11 +90,11 @@ function Gate({ open }: { open: boolean }) {
   );
 }
 
-function Row({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
+function Row({ label, value, strong = false, inline = false }: { label: string; value: string; strong?: boolean; inline?: boolean }) {
   return (
-    <div className="flex flex-col gap-0.5 border-t border-border/60 py-1.5 text-xs sm:flex-row sm:items-baseline sm:justify-between sm:gap-2 sm:text-sm">
+    <div className={`flex flex-wrap gap-0.5 border-t border-border/60 py-0.5 text-xs sm:flex-row sm:items-baseline sm:justify-between sm:gap-2 sm:py-1.5 sm:text-sm ${inline ? "items-baseline justify-between" : "flex-col"}`}>
       <span className="text-muted-foreground">{label}</span>
-      <span className={`whitespace-nowrap text-[11px] sm:text-right sm:text-sm font-mono ${strong ? "font-bold" : ""}`}>{value}</span>
+      <span className={`min-w-0 text-[11px] sm:text-right sm:text-sm font-mono ${strong ? "font-bold" : ""}`}>{value}</span>
     </div>
   );
 }
@@ -104,36 +104,14 @@ export default function SharedWeightFlipViz() {
     <SceneShell
       eyebrow="공유 값의 갱신"
       title="닫힌 길 밖의 열린 길이 같은 값을 움직인다"
-      description="두 칸은 곱셈 값 w 하나를 함께 쓴다. 칸마다 'ReLU 앞 값 → 문 → 출력' 순서이고, 마지막 줄은 그 칸이 w를 고치도록 보내는 변화율(w를 조금 바꿀 때 결과가 바뀌는 비율)이다. 뒤 변화율 4와 이동 크기 0.1은 본문의 가정이다."
       ariaLabel="공유 값 w가 1에서 −0.2로 바뀌며 두 입력의 열림과 닫힘이 뒤바뀌는 네 장면"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
         const moved = scene.w !== 1;
         return (
-          <div className="min-w-0 space-y-4">
-            <div className="grid grid-cols-2 gap-2 sm:gap-3">
-              {scene.lanes.map((lane, index) => (
-                <div key={INPUTS[index]} className="min-w-0 rounded-lg border border-border px-2 py-2 sm:px-3">
-                  <p className="text-sm font-bold">
-                    입력 <span className="font-mono">{INPUTS[index]}</span>
-                  </p>
-                  <Row label="ReLU 앞" value={lane.z} />
-                  <div className="flex flex-col gap-0.5 border-t border-border/60 py-1.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:text-sm">
-                    <span className="text-muted-foreground">문</span>
-                    <span className="flex items-center gap-1.5">
-                      <Gate open={lane.open} />
-                      <span className={lane.open ? "font-semibold text-green-700 dark:text-green-400" : "text-muted-foreground"}>
-                        {lane.open ? "열림" : "닫힘"}
-                      </span>
-                    </span>
-                  </div>
-                  <Row label="출력" value={lane.out} />
-                  <Row label="w로 보낼 기여" value={lane.grad} strong={lane.grad !== "—"} />
-                </div>
-              ))}
-            </div>
-            <div className="rounded-lg border border-border px-3 py-2">
+          <div className="min-w-0 space-y-2 max-[360px]:-mx-4 sm:space-y-4">
+            <div className="rounded-lg border border-border px-3 py-1 sm:py-2">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <p className="text-sm font-bold">공유 값 w</p>
                 <p className="font-mono text-sm font-bold text-primary">{moved ? "1 → −0.2" : "1"}</p>
@@ -162,6 +140,30 @@ export default function SharedWeightFlipViz() {
                 <circle cx={toX(scene.w)} cy="20" r="5" fill={MARK} />
               </svg>
             </div>
+            <div className="flex flex-wrap gap-2 sm:gap-3">
+              {scene.lanes.map((lane, index) => (
+                <div key={INPUTS[index]} className="min-w-0 flex-[1_1_7.25em] rounded-lg border border-border px-1.5 py-1 max-[360px]:last:pr-3 sm:px-3 sm:py-2">
+                  <p className="text-sm font-bold">
+                    입력 <span className="font-mono">{INPUTS[index]}</span>
+                  </p>
+                  <Row label="ReLU 앞" value={lane.z} />
+                  <div className="flex flex-wrap items-center justify-between gap-0.5 border-t border-border/60 py-0.5 text-xs sm:gap-2 sm:py-1.5 sm:text-sm">
+                    <span className="text-muted-foreground">문</span>
+                    <span className="flex items-center gap-1.5">
+                      <Gate open={lane.open} />
+                      <span className={lane.open ? "font-semibold text-green-700 dark:text-green-400" : "text-muted-foreground"}>
+                        {lane.open ? "열림" : "닫힘"}
+                      </span>
+                    </span>
+                  </div>
+                  <Row label="출력" value={lane.out} inline />
+                  <Row label="w로 보낼 기여" value={lane.grad} strong={lane.grad !== "—"} />
+                </div>
+              ))}
+            </div>
+            <p className="text-sm leading-6 text-muted-foreground">
+              두 칸은 곱셈 값 w 하나를 함께 쓴다. 칸마다 'ReLU 앞 값 → 문 → 출력' 순서이고, 마지막 줄은 그 칸이 w를 고치도록 보내는 변화율(w를 조금 바꿀 때 결과가 바뀌는 비율)이다. 뒤 변화율 4와 이동 크기 0.1은 본문의 가정이다.
+            </p>
           </div>
         );
       }}

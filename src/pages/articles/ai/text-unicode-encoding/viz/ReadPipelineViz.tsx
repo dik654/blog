@@ -16,8 +16,8 @@ const SCENES: readonly ShellScene[] = [
 
 function Stage({ title, on, children }: { title: string; on: boolean; children: ReactNode }) {
   return (
-    <div className={`grid min-w-0 grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-1.5 transition-opacity duration-300 motion-reduce:transition-none sm:grid-cols-[6rem_minmax(0,1fr)] ${on ? "opacity-100" : "opacity-25"}`}>
-      <p className="text-[11px] font-semibold leading-4 text-muted-foreground sm:text-xs">{title}</p>
+    <div className={`grid min-w-0 grid-cols-1 items-center gap-1.5 transition-opacity duration-300 motion-reduce:transition-none @min-[26rem]:grid-cols-[6rem_minmax(0,1fr)] ${on ? "opacity-100" : "opacity-25"}`}>
+      <p className="text-xs font-semibold leading-4 text-muted-foreground">{title}</p>
       <div className="min-w-0">{children}</div>
     </div>
   );
@@ -35,11 +35,11 @@ export default function ReadPipelineViz() {
       ariaLabel="저장 값을 번호로 읽고 비교용 글을 만들어 범위를 연결한 뒤 원문에 색칠하는 네 단계"
       scenes={SCENES}
       render={(active) => (
-        <div className="space-y-2">
+        <div className="@container space-y-2">
           <Stage title="입구 저장 값" on>
             <div className="grid gap-px" style={{ gridTemplateColumns: "repeat(11, minmax(0, 1fr))" }}>
               {BYTES.map((hex, index) => (
-                <Cell key={index} top={<span className="text-[9px] sm:text-xs">{hex}</span>} />
+                <Cell key={index} top={hex} />
               ))}
             </div>
           </Stage>
@@ -58,7 +58,7 @@ export default function ReadPipelineViz() {
             </div>
           </Stage>
           <Stage title="상자 3 범위" on={active >= 2}>
-            <div className="grid grid-cols-2 gap-1 text-[11px] leading-4 sm:text-xs">
+            <div className="grid grid-cols-2 gap-1 text-xs leading-4">
               <p className="min-w-0 rounded-sm border border-border px-1.5 py-1">
                 비교용 글 번호
                 <strong className="block font-mono">2~3 앞</strong>

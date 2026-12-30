@@ -22,7 +22,7 @@ export default function SceneShell({
 }: {
   eyebrow: string;
   title: string;
-  description: string;
+  description?: string;
   note?: string;
   ariaLabel: string;
   scenes: readonly ShellScene[];

@@ -70,7 +70,7 @@ export default function Close() {
             다섯 중 셋째가 가장 많은 것을 알려 준다. 라벨이 살아 있는 칸을 글자로 되돌려 읽으면 질문이 섞여 있는지, 끝 표지가 빠졌는지, 여러 차례 대화의 앞 답까지 들어갔는지가 한눈에 보이기 때문이다. 결론은 단순해서, 이 파일로 학습했고 이 라벨의 칸을 읽어 확인했다고 말할 수 있는 상태에서 학습을 시작하는 것이다.
           </p>
           <p className="leading-7">
-            학습 설정과 메모리 견적은 <Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>에서, 학습 뒤 어댑터를 내보낼 때 템플릿 판을 함께 기록하는 일은 <Link to="/cs/ai/lora-training-and-release#data">LoRA 학습·배포</Link>에서 이어진다. 점검 전에 자료 자체를 거르는 일은 <Link to="/cs/ai/training-data-quality-gates">자료 모으기 ③</Link>이 다룬다.
+            학습 설정과 메모리 견적은 「<Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>」에서, 학습 뒤 어댑터를 내보낼 때 템플릿 판을 함께 기록하는 일은 <Link to="/cs/ai/lora-training-and-release#data">LoRA 학습·배포</Link>에서 이어진다. 점검 전에 자료 자체를 거르는 일은 <Link to="/cs/ai/training-data-quality-gates">자료 모으기 ③</Link>이 다룬다.
           </p>
         </div>
       </section>

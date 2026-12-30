@@ -30,16 +30,16 @@ export default function ChapterPosition({ route }: { route: string }) {
     : chapter.main.slice(start, start + 3);
   return (
     <nav aria-label="이 글의 위치" data-article-head-position className="not-prose mb-2 min-w-0">
-      <div className="flex items-center justify-between gap-2 text-sm font-semibold">
+      <div className="flex items-center justify-between gap-2 text-sm font-semibold @max-[15.75rem]/article:flex-wrap">
         <Link
           to={bookVolumeHref(book.category, volume.id, chapter.id)}
           aria-label={`${volume.number}권 ${part.number}부 ${chapter.number}장 ${chapter.title} 목차`}
-          className="flex min-h-11 shrink-0 items-center leading-5 hover:underline"
+          className="flex min-h-11 shrink-0 items-center leading-5 hover:underline max-w-full"
         >
           {volume.number}권 {part.number}부 {chapter.number}장
           <span className="hidden lg:inline"> · {chapter.title}</span>
         </Link>
-        <ol className="flex min-w-0 flex-1 items-center justify-end gap-1 sm:gap-3">
+        <ol className="flex min-w-0 flex-1 items-center justify-end gap-1 sm:gap-3 @max-[15.75rem]/article:flex-auto @max-[15.75rem]/article:flex-wrap">
           {nearby.map((item) => {
             const active = item.route === route;
             const cell = entry?.scenes.find(({ target }) => target === item.route || (book.category === item.category && target === item.slug));
@@ -54,7 +54,11 @@ export default function ChapterPosition({ route }: { route: string }) {
                   <Link
                     to={item.href}
                     title={item.title}
-                    aria-label={`${item.number ?? "곁가지"} ${item.title}`}
+                    aria-label={[
+                      label && label !== item.number && !item.title.includes(label) ? label : null,
+                      item.number ?? "곁가지",
+                      item.title,
+                    ].filter(Boolean).join(" ")}
                     className="inline-flex min-h-11 min-w-11 items-center justify-center break-keep text-muted-foreground hover:underline"
                   >
                     {label}

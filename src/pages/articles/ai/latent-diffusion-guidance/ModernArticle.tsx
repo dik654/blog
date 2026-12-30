@@ -373,7 +373,7 @@ G_{\rm release}&=\underbrace{G_{\rm recon}\land G_s\land G_p}_{\text{필수 기�
           </CitationBlock>
         </div>
         <div data-viz="latent-diffusion-concepts">
-          <ConceptLadderViz
+          <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
             title="잠재 생성의 개념 조합"
             description="압축을 이해한 뒤 부품과 조건을 붙이고 마지막에 출시를 판정한다."
             steps={[

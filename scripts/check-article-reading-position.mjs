@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parseArgs } from "node:util";
 import { chromium, webkit } from "playwright";
-import { createSweepBrowser } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, SweepCleanupError } from "./lib/sweep-browser.mjs";
 
 const { values } = parseArgs({ options: {
   base: { type: "string", default: "http://127.0.0.1:47464/blog" },
@@ -345,36 +345,29 @@ const jobs = widths.flatMap((width) => cases.flatMap((kind) => {
 }));
 assert.ok(jobs.length, "실행할 검사 조합이 없다.");
 for (const engine of engines) {
-  const browser = createSweepBrowser(() => engine.launch());
+  const browser = createSweepBrowser(() => engine.launch(), undefined, { measureMs: 60_000 });
   try {
     for (const [index, job] of jobs.entries()) {
       const run = { engine: engine.name(), ...job, documents: [], checks: [], failures: [] };
       runs.push(run);
       const label = [run.engine, run.width, run.kind, run.depth].join(" ");
-      const context = await browser.newContext({
+      const settings = {
         viewport: { width: run.width, height: run.height }, reducedMotion: "reduce", serviceWorkers: "block", locale: "ko-KR",
-      });
+      };
       try {
-        await check(await context.newPage(), run);
+        await browser.withPage(label, settings, (page) => check(page, run));
       } catch (error) {
         run.failures.push(error.message.slice(0, 440));
-      } finally {
-        // WebKit의 종료 지연으로 이미 잰 화면의 결과까지 사라지지 않게 한다.
-        const save = () => {
-          if (values.out) fs.writeFileSync(values.out, JSON.stringify(runs, null, 2) + "\n");
-        };
-        save();
-        console.log(label, run.navigation ?? "-", run.checks.map((s) => [s.expected, s.end.y, s.peak].join("/")).join(" "),
-          run.failures.join(" | ") || "ok");
-        try {
-          await browser.finishContext(context, label);
-          if (engine === webkit && jobs[index + 1]?.width !== job.width) await browser.close();
-        } catch (error) {
+        if (error instanceof SweepCleanupError) {
           run.cleanupError = String(error);
-          save();
           throw error;
         }
+      } finally {
+        if (values.out) fs.writeFileSync(values.out, JSON.stringify(runs, null, 2) + "\n");
+        console.log(label, run.navigation ?? "-", run.checks.map((s) => [s.expected, s.end.y, s.peak].join("/")).join(" "),
+          run.failures.join(" | ") || "ok");
       }
+      if (engine === webkit && jobs[index + 1]?.width !== job.width) await browser.close();
     }
   } finally {
     await browser.close();

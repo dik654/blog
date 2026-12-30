@@ -24,7 +24,7 @@ function Scene({ id, eyebrow, title, description, labels, notes, children }: Sce
     loop: false,
     autoPlay: false,
   });
-  const active = controls.reducedMotion ? labels.length - 1 : controls.active;
+  const active = controls.active;
 
   return (
     <VizFrame documentFlow

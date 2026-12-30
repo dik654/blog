@@ -23,7 +23,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["n2"],
       },
       takeaway: "**32GB 카드 둘**에 올려도 **토큰 대기**가 남는다",
-      narration: "서버 안의 길에서 인터커넥트 칸에서 갈라짐. 32GB 카드 둘에 60GB 모델은 올라갔지만 토큰 대기가 생겼다.",
+      narration: "서버 안의 인터커넥트가 왜 중요할까? 32GB 카드 둘에 60GB 모델을 나눠 올렸는데도 카드 사이에서 토큰 대기가 생겼다.",
       mentions: ["인터커넥트", "32GB 카드 둘", "토큰 대기"],
     },
     {
@@ -31,14 +31,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "토큰이 흩어졌다가 다시 모인다",
       subtitle: "이름 없는 경로",
       diagram: {
-        nodes: [N("n0", "32GB 카드 둘", "60GB 모델", C[0], R[0], "accent"), N("n1", "조각 선택", "token마다", C[1], R[0]), N("n2", "다시 모음", "결과 합류", C[1], R[1], "accent")],
+        nodes: [N("n0", "32GB 카드 둘", "60GB 모델", C[0], R[0], "accent"), N("n1", "조각 선택", "토큰마다", C[1], R[0]), N("n2", "결과 수집", "다시 모아 전달", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
-      takeaway: "**조각 선택**이 다른 장치를 부르면 왕복한다",
-      narration: "조각 선택이 다른 장치의 조각이면 토큰 데이터가 건너가고 다시 모음으로 돌아와야 다음 층으로 간다.",
-      mentions: ["조각 선택", "다시 모음"],
+      takeaway: "다른 장치에 있는 **조각**을 고르면 데이터가 장치 사이를 왕복한다",
+      narration: "토큰마다 계산에 쓸 조각을 고른다. 그 조각이 다른 장치에 있으면 토큰 데이터를 그쪽으로 보낸다. 계산 결과를 다시 모아야 다음 층으로 넘어갈 수 있다.",
+      mentions: ["토큰마다", "조각", "다시 모아"],
     },
     {
       label: "숫자",
@@ -51,12 +51,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["n2"],
       },
       takeaway: "**여유 2GB**를 넘으면 총량 64GB로도 실패한다",
-      narration: "60GB를 반씩 나누면 장치당 30GB이고 장치마다 여유 2GB만 남는다. (가정)",
+      narration: "60GB를 반씩 나누면 장치당 30GB를 쓴다. 각 장치에 여유 2GB만 남는 셈이다(가정).",
       mentions: ["장치당 30GB", "여유 2GB"],
     },
     {
       label: "세 관문",
-      title: "세 관문을 차례로 통과한다",
+      title: "세 관문에서 메모리와 전송량, 오류와 온도를 확인한다",
       subtitle: "배치·전송·감시",
       diagram: {
         nodes: [N("n0", "배치", "장치별", C[0], R[0]), N("n1", "전송", "layer마다", C[1], R[0], "accent"), N("n2", "감시", "장시간", C[1], R[1], "store")],
@@ -64,13 +64,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
-      takeaway: "**배치**, **전송**, **감시**를 따로 통과해야 한다",
-      narration: "먼저 배치가 장치 여유에 들어가고 전송이 교환량을 감당하며 감시에서 오류와 온도를 넘어야 한다.",
+      takeaway: "**배치**가 끝나도 **전송**과 **감시** 단계가 남는다",
+      narration: "배치 단계에서는 각 장치의 메모리에 모델이 들어가는지 확인한다. 전송 경로가 장치 사이의 통신량을 감당하는지 살피고, 실행 중에는 오류와 온도를 감시한다.",
       mentions: ["배치", "전송", "감시"],
     },
     {
       label: "이유",
-      title: "앞 관문 통과가 뒤 통과는 아니다",
+      title: "전체 용량이 넉넉해도 한 장의 메모리가 모자랄 수 있다",
       subtitle: "합계의 함정",
       diagram: {
         nodes: [N("n0", "합계 64GB", "착시", C[0], R[0], "warn"), N("n1", "장치별 판정", "각자 fit", C[1], R[1], "accent")],
@@ -78,8 +78,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "n0", to: "n1", kind: "request" }],
         highlight: ["n1"],
       },
-      takeaway: "**합계 64GB**가 아니라 **장치별 판정**이다",
-      narration: "총 VRAM은 나뉘어 있어 합계 64GB가 아니라 장치별 판정으로 fit을 봐야 한다.",
+      takeaway: "**합계 64GB**만 보면 어느 장치의 메모리가 부족한지 놓칠 수 있다",
+      narration: "VRAM은 합계 64GB지만 카드마다 나뉘어 있다. 장치별 판정에서는 모델을 나눠 놓았을 때 각 조각이 해당 카드의 메모리에 들어가는지 살핀다.",
       mentions: ["합계 64GB", "장치별 판정"],
     },
     {
@@ -140,7 +140,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "링크",
-      title: "링크 사양은 대조하고 경로는 잰다",
+      title: "링크 사양을 비교한 뒤 실제 전송 속도를 잰다",
       subtitle: "9.4배",
       diagram: {
         nodes: [N("n0", "NVLink", "600GB/s", C[0], R[0]), N("n1", "PCIe", "64GB/s", C[1], R[0], "warn"), N("n2", "약 9.4배", "명목 비율", C[1], R[1], "accent")],
@@ -148,13 +148,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "n0", to: "n2", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
-      takeaway: "**약 9.4배**는 명목 비율이지 실측이 아니다",
+      takeaway: "**약 9.4배**는 두 링크의 명목 대역폭을 비교한 값이다",
       narration: "NVLink 600GB/s와 PCIe 64GB/s의 명목 비율은 약 9.4배이고 실제 goodput은 직접 재야 한다.",
       mentions: ["NVLink", "PCIe", "약 9.4배"],
     },
     {
       label: "민감도",
-      title: "라우팅 의존 통신이 긴 경로가 된다",
+      title: "토큰을 어느 전문가에게 보내느냐에 따라 통신량이 달라진다",
       subtitle: "EP",
       diagram: {
         nodes: [N("n0", "dispatch", "토큰 보냄", C[0], R[0]), N("n1", "expert 계산", "다른 GPU", C[1], R[0]), N("n2", "combine", "결과 회수", C[1], R[1], "accent")],
@@ -176,7 +176,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
-      takeaway: "**Expert 배치**부터 차례로 A/B한다",
+      takeaway: "**Expert 배치**부터 한 조건씩 바꿔 A/B 비교를 한다",
       narration: "링크를 넓힐 수 없으면 Expert 배치, TP·PP·EP 조합, 통신 정밀도, 겹치기를 하나씩 비교한다.",
       mentions: ["Expert 배치", "통신 정밀도", "겹치기"],
     },
@@ -191,7 +191,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["n2"],
       },
       takeaway: "**라이선스**가 막으면 측정 전에 탈락이다",
-      narration: "라이선스를 먼저 확인하고, 용량·경로를 잰 뒤, SLO를 통과하는지로 출시를 정한다.",
+      narration: "라이선스를 먼저 확인한다. 이어서 용량·경로를 측정하고 SLO를 충족하는지 확인한 뒤 출시 여부를 정한다.",
       mentions: ["라이선스", "용량·경로", "SLO"],
     },
     {

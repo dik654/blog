@@ -50,7 +50,7 @@ export default function Utf8SplitViz() {
                 </div>
                 <p className={`min-w-0 text-right font-mono text-sm font-bold ${active >= 2 ? "" : "opacity-0"}`}>
                   <span>{part.hex}</span>
-                  <span className={`block text-[11px] font-normal text-muted-foreground sm:ml-2 sm:inline ${active >= 3 ? "" : "opacity-0"}`}>
+                  <span className={`block text-xs font-normal text-muted-foreground sm:ml-2 sm:inline ${active >= 3 ? "" : "opacity-0"}`}>
                     {part.value} {part.weight}
                   </span>
                 </p>

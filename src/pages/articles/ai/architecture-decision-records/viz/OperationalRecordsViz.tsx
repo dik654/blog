@@ -41,7 +41,7 @@ export function ChangelogEvidenceViz() {
 }
 
 export function DecisionRecordViz() {
-  return <FlowStory title="결론보다 먼저 같은 선택 기준으로 대안을 비교합니다" subtitle="200개 프로필 중 A만 복구하려는 조건에서 세 대안을 비교합니다. (가정)" steps={[
+  return <FlowStory title="결론을 내리기 전에 대안을 같은 기준으로 비교한다" subtitle="프로필 200개 중 A만 복구한다고 가정하고 세 가지 대안을 비교한다." steps={[
     { short: "Context", title: "문제와 제약", detail: "A만 복구할 요구, 프로필 200개와 작업자 1개를 기록한다.", artifact: "profiles=200 · affected=1 · writers=1" },
     { short: "Options", title: "같은 driver 비교", detail: "파일 1개·파일 200개·DB를 복구·쓰기·운영 기준으로 비교한다.", artifact: "A / B / C × same drivers" },
     { short: "Decision", title: "채택된 선택", detail: "B를 고른 이유와 적용 범위를 적되 구현 완료로 표시하지 않는다.", artifact: "status: accepted ≠ deployed" },

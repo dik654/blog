@@ -30,7 +30,7 @@ type Mark = "unknown" | "break" | "join";
 
 function Gap({ mark, hot }: { mark: Mark; hot: boolean }) {
   return (
-    <span className="flex w-3 shrink-0 items-center justify-center sm:w-6" aria-label={mark === "break" ? "경계" : mark === "join" ? "붙음" : "아직 읽지 않음"}>
+    <span className="flex max-w-6 shrink-0 items-center justify-center" style={{ width: "4%" }} aria-label={mark === "break" ? "경계" : mark === "join" ? "붙음" : "아직 읽지 않음"}>
       {mark === "break" && <span className={`h-full w-0.5 ${hot ? "bg-[#dc2626]" : "bg-[#94a3b8]"}`} />}
       {mark === "join" && <span className={`h-0.5 w-full ${hot ? "bg-[#2563eb]" : "bg-[#94a3b8]"}`} />}
     </span>
@@ -71,11 +71,11 @@ export default function BoundaryStateViz() {
                 {LINE_B.map((glyph, index) => (
                   <Fragment key={index}>
                     <Cell
-                      top={glyph === "연결" ? <span className="text-[10px]">연결</span> : glyph}
+                      top={glyph}
                       bottom={index}
                       dashed={glyph === "연결"}
                       tone={scene.line === 1 && (scene.pair === 5 || index === scene.pair || index === scene.pair + 1) ? "accent" : "none"}
-                      className="min-w-0 flex-1 sm:w-11 sm:flex-none"
+                      className="min-w-0 max-w-11 flex-1"
                     />
                     {index < LINE_B.length - 1 && <Gap mark={markB(index)} hot={hotB(index)} />}
                   </Fragment>

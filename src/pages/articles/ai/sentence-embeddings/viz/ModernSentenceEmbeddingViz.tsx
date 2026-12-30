@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
@@ -21,7 +21,7 @@ function Scene({ id, eyebrow, title, description, labels, notes, children }: { i
     loop: false,
     autoPlay: false,
   });
-  const active = controls.reducedMotion ? labels.length - 1 : controls.active;
+  const active = controls.active;
 
   return (
     <VizFrame documentFlow
@@ -43,7 +43,11 @@ function Scene({ id, eyebrow, title, description, labels, notes, children }: { i
         <div data-viz-live-only="true" className="flex min-h-0 flex-col justify-center sm:min-h-[24rem]">
           <p className="text-[11px] font-black text-primary">장면 {String(active + 1).padStart(2, "0")} / {String(labels.length).padStart(2, "0")}</p>
           <h4 className="mt-1 break-keep text-sm font-bold leading-6 sm:mt-2 sm:text-base sm:leading-7">{labels[active]}</h4>
-          <div data-viz-canvas className="mt-3 min-w-0 sm:mt-5">{children(active)}</div>
+          <div data-viz-canvas className="mt-3 min-w-0 sm:mt-5">
+            <MotionConfig transition={controls.reducedMotion ? { duration: 0 } : undefined}>
+              {children(active)}
+            </MotionConfig>
+          </div>
           <p className="mt-4 border-l border-primary/45 pl-3 text-xs leading-6 text-muted-foreground">{notes[active]}</p>
         </div>
         <AnimatedSceneControls

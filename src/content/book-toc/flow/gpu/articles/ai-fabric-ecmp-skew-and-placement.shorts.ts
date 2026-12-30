@@ -22,7 +22,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["n2"],
       },
       takeaway: "**링크 4개**의 총량은 충분한데 느리다",
-      narration: "서버 사이의 길에서 집합 통신 칸에서 갈라짐. 벤치마크는 기대 대역의 3분의 2만 내고 링크 하나는 가득 차고 하나는 절반이 빈다.",
+      narration: "집합 통신 벤치마크에서 예상 대역폭의 3분의 2밖에 나오지 않았다. 한 링크는 가득 찼는데 다른 링크는 절반이 비어 있다.",
       mentions: ["집합 통신", "벤치마크", "링크 4개"],
     },
     {

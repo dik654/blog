@@ -170,7 +170,7 @@ export default function LaunchOverheadArticle(){const sidebar=useCodeSidebar();c
 <p>Host launch overhead를 잴 때는 Python 인수 준비와 dispatcher를 포함하는지, 낮은 수준의 API 호출만 재는지 적는다. Kernel 데이터 크기를 바꿔 고정되는 부분이 보여도 호출 경로, CPU 상태, 인수와 driver 조건에 따라 달라질 수 있다. kernel 크기와 무조건 독립인 고정 상수로 일반화하지 않는다.</p>
 <p>캡처 전에는 eager 실행으로 필요한 초기화를 마치는데, 이렇게 첫 실행 비용을 미리 치르는 절차가 graph warmup이다. 기동 때의 준비 실행, graph 기록과 실행 객체 준비, 첫 replay, 반복 replay를 따로 남긴다. 준비한 크기가 많아지면 기동 시간과 메모리 비용이 늘 수 있다.</p>
 <p>모든 크기의 첫 replay를 어느 시점에 수행하는지는 실제 실행기를 확인해야 한다. <code>CUDA_LAUNCH_BLOCKING=1</code>은 오류 위치를 좁히는 디버깅 조건이므로 그 상태에서 잰 시간을 정상 비동기 성능으로 보고하지 않는다.</p>
-<p>이 글의 시간표를 적용하기 전에 물을 것은 늘 같다. 다음 지시를 앞 값을 CPU로 가져오지 않고 만들 수 있는가, 어느 실행열의 완료를 기다리는가, 결과와 부작용이 보존되는가다. 이 조건을 확인한 뒤에야 <Link to="/cs/ai/inference-optimization-layers">추론 최적화의 각 층</Link>에서 줄일 비용과 늘어난 비용을 견줄 수 있다.</p>
+<p>이 시간표를 적용하기 전에 세 가지를 확인한다. 앞에서 구한 값을 CPU로 가져오지 않고도 다음 지시를 만들 수 있을까? 어느 실행열이 끝날 때까지 기다릴까? 결과와 부작용은 그대로일까? 이 조건을 확인한 뒤에야 <Link to="/cs/ai/inference-optimization-layers">추론 최적화의 각 층</Link>에서 줄일 비용과 늘어난 비용을 견줄 수 있다.</p>
 </div></section>
 <section id="review" data-teach-level="review" className="scroll-mt-24"><h2 className="mb-5 text-2xl font-bold">22. 다음 실행 예측해 보기</h2><ShortExplainer spec={REVIEW_FLOW}/><ReviewPrompts questions={[
 "기본 사례에서 매회 답을 읽어도 두 작업을 묶어 제출하면 마지막 완료가 30에서 21 μs로 줄어드는 이유는 무엇일까? (답: 9절)",

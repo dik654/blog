@@ -16,15 +16,15 @@ import { RETURN_SHORT } from "./viz/return.shorts";
 const PAIR_RECEIPT_CODE = `type PairRelation = "positive" | "negative" | "unknown";
 
 type PairReceipt = {
-  // 어떤 두 sample을 비교했는지 고정합니다.
+  // 어떤 두 표본을 비교했는지 기록한다.
   leftSampleId: string;
   rightSampleId: string;
 
-  // 학습에 넣을 관계와 그 판단 근거를 분리합니다.
+  // 학습에 쓸 관계와 그 관계를 판단한 근거를 따로 적는다.
   relation: PairRelation;
   relationSource: "same-sku" | "human-review" | "unverified";
 
-  // 무엇을 보존하려는지와 어떤 변환을 썼는지 기록합니다.
+  // 보존할 대상과 사용한 변환을 기록한다.
   target: "product-identity";
   transformationRevision: "color-v3";
 };`;

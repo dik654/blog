@@ -34,7 +34,7 @@ export default function PointInTimeWindowViz() {
     <SceneShell
       eyebrow="Point-in-time join"
       title="같은 고객도 row마다 다른 30일 window를 센다"
-      description="가로축은 날짜(일)이고 W=30일이다. 날짜와 event 수는 그림을 위한 가정이며, 세는 조건은 같은 entity이고 window 안에서 일어나 cutoff까지 도착했는가다."
+      description="가로축은 날짜(일)이고 W=30일이다. 날짜와 사건 수는 예시로 정했다. 같은 고객에게 해당 기간에 일어난 사건 중 기준 시점(cutoff)까지 도착한 것만 센다."
       ariaLabel="두 prediction row의 cutoff별 30일 event count와 전체 기간 groupby 비교"
       scenes={SCENES}
       render={(active) => {

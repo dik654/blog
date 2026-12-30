@@ -464,48 +464,48 @@ export const ethereum2Articles: Article[] = [
   },
   {
     slug: "pq-account",
-    title: "양자내성 계정: 송금·검증·nonce·복구 이전",
+    title: "양자내성 서명으로 계정을 옮길 때 대조할 송금 기록",
     subcategory: "eth-privacy",
     sections: [
       {
             "id": "overview",
-            "title": "계정의 서명을 바꿔도 돈을 보내는 모든 권한이 함께 바뀌어야 한다"
+            "title": "계정의 서명 방식을 바꿀 때 무엇을 확인할까?"
       },
       {
             "id": "black-box",
-            "title": "요청 작성, 권한 검사, 실행, 비용 지급은 다른 역할이다"
+            "title": "누가 송금을 요청하고 누가 돈을 보낼까?"
       },
       {
             "id": "case",
-            "title": "계정 1 ETH, 비용 예치금 0.02 ETH에서 0.1 ETH를 보낸다"
+            "title": "0.1 ETH를 보낸 뒤의 세 잔액"
       },
       {
             "id": "picture",
-            "title": "잔액·예치금·요청 순번이 바뀌는 시점을 나눈다"
+            "title": "비용을 예약하고 남은 돈을 돌려주는 순서"
       },
       {
             "id": "need",
-            "title": "서명 성공만으로 재사용 방지와 송금 성공을 보장할 수 없다"
+            "title": "다음 순번이 8이면 송금도 성공했을까?"
       },
       {
             "id": "names",
-            "title": "요청 객체, EntryPoint, 예치금, nonce의 이름"
+            "title": "요청에 적힌 순번과 비용을 읽는 법"
       },
       {
             "id": "account-abstraction-validation",
-            "title": "검증을 통과한 0.1 ETH 요청을 실행하고 정산한다"
+            "title": "7번 요청의 검증부터 비용 정산까지"
       },
       {
             "id": "source",
-            "title": "실제 원본은 EIP-712 해시와 두 실행 단계를 보여 준다"
+            "title": "EntryPoint 코드에서 7번 요청을 찾는 법"
       },
       {
             "id": "ml-dsa-signature-boundary",
-            "title": "서명 표준·체인 실행 능력·전환 권한을 따로 확인한다"
+            "title": "서명 형식과 계정의 실행 권한"
       },
       {
             "id": "migration-release",
-            "title": "새 서명 실패와 복구 때도 허용한 권한만 돈을 움직이게 한다"
+            "title": "계정을 옮긴 뒤 대조할 기록과 복구 권한"
       }
 ],
     component: () => import("@/pages/articles/blockchain/pq-account"),

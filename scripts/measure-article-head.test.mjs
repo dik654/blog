@@ -86,6 +86,15 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
     assert.equal((await arrival(dom)).titleTop, 80);
     assert.equal((await arrival(dom, "second")).target, "second");
   });
+  await t.test("이웃 글의 짧은 이름으로도 링크를 찾을 수 있어야 한다", async () => {
+    const dom = await setup(() => {
+      document.querySelector("nav ol").insertAdjacentHTML("beforeend",
+        '<li><a href="/next" aria-label="1.3 Sampling">샘플링</a></li>');
+    });
+    assert.ok((await position(dom)).issues.some((issue) => issue.includes("샘플링")));
+    await page.evaluate(() => document.querySelector("nav a").setAttribute("aria-label", "샘플링 1.3 Sampling"));
+    assert.deepEqual((await position(dom)).issues, []);
+  });
   await t.test("terms가 본문 절이면 그림과 이동을 확인하고 공통 용어집은 제외한다", async () => {
     const main = await setup(() => {
       const entry = document.getElementById("second");

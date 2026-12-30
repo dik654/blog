@@ -27,7 +27,7 @@ export default function GoldStandardDepressionBrettonWoodsArticle() {
           <p className="leading-8">따라갈 시간은 1870~1880년대의 고전적 금본위제에서 1930년대 붕괴와 1944년 브레턴우즈 회의를 거쳐 1970년대 초 전환까지다. 모든 나라가 같은 날 들어오고 나간 것은 아니어서, 여기 나오는 연대는 주요 제도의 범위를 가리킬 뿐이고 국가별 경로는 따로 확인해야 한다.</p>
         </div>
         <p data-stage-bridge="overview" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-          제도의 이름보다 먼저 물을 것은 국제 지급이 막힐 때 누가 무엇을 바꾸느냐다. 이제 그 흐름을 한 줄로 이어 보자.
+          국제 지급이 막히면 누가 무엇을 바꿀까? 제도의 이름을 익히기 전에 그 흐름부터 한 줄로 이어 보자.
         </p>
       </section>
 
@@ -149,7 +149,7 @@ export default function GoldStandardDepressionBrettonWoodsArticle() {
         <SourceApplication source="IMF · Measure to Measure" excerpt="delegates of 44 nations gathered" application="한 나라의 준비자산 20 문제를 개별 긴축에만 맡기지 않고 국제 대출과 합의된 환율 조정의 문제로 옮겼다." />
         <CitationBlock source="Atish Rex Ghosh, Measure to Measure, Finance & Development 2014" citeKey={2} href="https://www.imf.org/external/pubs/ft/fandd/2014/09/ghosh.htm">브레턴우즈 회의의 문제의식, 조정 가능한 환율, IMF의 역할과 이후 체제 변화를 설명한다. 1971년 8월 15일은 연방준비제도 역사 자료의 'Gold Convertibility Ends'에서, 1973년 3월 변동 전환은 독일 연방은행의 1973년 브레턴우즈 종료 해설에서 따로 확인했다(확인일 2026-10-09).</CitationBlock>
         <p data-stage-bridge="comparison" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-          브레턴우즈가 고정환율을 그대로 되살리지 않고 대출·조정·자본 이동의 여지를 둔 까닭이 여기 있다. 남은 것은 이 설명을 어디까지 넓혀도 되느냐다.
+          브레턴우즈가 고정환율을 그대로 되살리지 않고 대출·조정·자본 이동의 여지를 둔 까닭이 여기 있다. 이 설명은 어디까지 통할까?
         </p>
       </section>
 
