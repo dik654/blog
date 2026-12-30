@@ -54,7 +54,7 @@ export default function ModernWorkerBootArticle() {
       </section>
 
       <section id="trust-gate" className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">01 · Trust gate</p><h2 className="mt-2 text-2xl font-bold">Pinned 구현은 path allowlist와 terminal cue로 trust 질문을 판별한다</h2></header>
+        <header><span id="trust-resolver" className="absolute scroll-mt-20" aria-hidden="true" /><p className="text-sm font-semibold text-primary">01 · Trust gate</p><h2 className="mt-2 text-2xl font-bold">Pinned 구현은 path allowlist와 terminal cue로 trust 질문을 판별한다</h2></header>
         <TrustGateBranchViz />
         <p>Worker를 만들 때 registry는 <code>cwd</code>가 trusted root와 맞는지 확인해 <code>trust_auto_resolve</code>를 정한다. 이후 화면에서 trust 문구를 찾으면 <code>TrustRequired</code> event를 남기며, allowlist에 맞은 worker는 gate를 자동으로 풀고 다시 <code>Spawning</code>으로 돌아간다. 수동 승인도 <code>resolve_trust</code>가 현재 status를 검사한 뒤 처리한다.</p>
 <p>그러나 이 snapshot의 path matching은 정규화된 문자열의 exact·prefix 관계를 중심으로 하며 repository remote, commit, filesystem owner를 worker identity로 묶지 않는다.</p>
@@ -71,7 +71,7 @@ export default function ModernWorkerBootArticle() {
       </section>
 
       <section id="observation" className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">02 · Observation</p><h2 className="mt-2 text-2xl font-bold">Screen text는 관찰값이지 state의 완전한 증명이 아니다</h2></header>
+        <header><span id="observe" className="absolute scroll-mt-20" aria-hidden="true" /><p className="text-sm font-semibold text-primary">02 · Observation</p><h2 className="mt-2 text-2xl font-bold">Screen text는 관찰값이지 state의 완전한 증명이 아니다</h2></header>
         <WorkerEvidenceViz />
 <p><code>observe</code>는 화면 문자열에서 tool permission, trust, running, ready, prompt misdelivery cue를 차례로 찾는다. Plain shell prompt는 ready로 인정하지 않는 test가 있지만, parser가 보는 것은 여전히 terminal text다.</p>
         <p>그래서 CLI version·locale·theme가 달라지거나 progress UI가 carriage return으로 갱신되면 false positive와 false negative가 생길 수 있다.</p>
@@ -80,7 +80,7 @@ export default function ModernWorkerBootArticle() {
       </section>
 
       <section id="prompt-delivery" className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">03 · Prompt delivery</p><h2 className="mt-2 text-2xl font-bold">Ready에서만 보내지만 replay가 exactly-once를 만들지는 않는다</h2></header>
+        <header><span id="misdelivery" className="absolute scroll-mt-20" aria-hidden="true" /><p className="text-sm font-semibold text-primary">03 · Prompt delivery</p><h2 className="mt-2 text-2xl font-bold">Ready에서만 보내지만 replay가 exactly-once를 만들지는 않는다</h2></header>
         <PromptReplayViz />
 <p>Pinned <code>send_prompt</code>는 status가 <code>ReadyForPrompt</code>가 아니면 거부한다. 전송할 때 attempt 수를 늘리고 <code>prompt_in_flight</code>, 전송 시각, 마지막 prompt와 expected task receipt를 기록한 뒤 <code>Running</code>으로 바꾼다.</p>
         <p>이후 화면에 prompt가 shell에서 echo되거나 관찰한 cwd·receipt가 기대값과 다르면 misdelivery로 분류한다.</p>

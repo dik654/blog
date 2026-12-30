@@ -172,7 +172,7 @@ const tabularArticles: Article[] = [
     title: "XGBoost Tree Objective: G·H Leaf에서 Histogram Split까지",
     subcategory: "ai-practical-tabular",
     sections: [
-      { id: "overview", title: "G·H와 leaf update" },
+      { id: "leaf-objective", title: "XGBoost에서 기울기 합 G와 곡률 합 H로 잎의 값 구하기" },
       { id: "split-gain", title: "Parent·child split gain" },
       { id: "histogram", title: "Histogram approximation" },
       { id: "evidence", title: "Capacity·builder·device 경계" },
@@ -184,7 +184,7 @@ const tabularArticles: Article[] = [
     title: "LightGBM: GOSS·EFB·Leaf-wise를 비용 축으로 읽기",
     subcategory: "ai-practical-tabular",
     sections: [
-      { id: "overview", title: "GOSS row sampling" },
+      { id: "problem", title: "GOSS로 1만 행 가운데 3천 행을 골라 분할 찾기" },
       { id: "bundling", title: "EFB sparse columns" },
       { id: "leaf-growth", title: "Leaf-wise budget" },
       { id: "evidence", title: "행 분산·column 충돌·깊은 가지를 따로 잰다" },
@@ -386,7 +386,7 @@ const pipelineArticles: Article[] = [
     title: "Label Smoothing: One-hot에서 Soft Target 조합까지",
     subcategory: "ai-practical-pipeline",
     sections: [
-      { id: "overview", title: "One-hot·Uniform·ε" },
+      { id: "problem", title: "정답 확률 1을 0.925로 낮추고 나머지를 나누는 예" },
       { id: "target", title: "Probability Mass 재배분" },
       { id: "loss", title: "Soft-target Cross-entropy" },
       { id: "composition", title: "Mixup과 조합 감사" },
@@ -454,11 +454,21 @@ export const cvArticles: Article[] = [
     subcategory: "ai-practical-cv",
     sections: [
       { id: "overview", title: "전체 경로" },
-      { id: "patch-embedding", title: "Patch Sequence" },
-      { id: "position-resize", title: "Position Grid" },
+      {
+        id: "patch-embedding",
+        title: "Patch Sequence",
+        subsections: [
+          { id: "position-resize", title: "Position Grid" },
+        ],
+      },
       { id: "architecture", title: "세 가지 분기" },
-      { id: "boundary", title: "여기서 확정한 것" },
-      { id: "self-check", title: "확인 질문" },
+      {
+        id: "boundary",
+        title: "여기서 확정한 것",
+        subsections: [
+          { id: "self-check", title: "확인 질문" },
+        ],
+      },
     ],
     component: () => import("@/pages/articles/ai/vision-transformer"),
   },
@@ -592,9 +602,11 @@ export const cvArticles: Article[] = [
     subcategory: "ai-practical-cv",
     sections: [
       { id: "overview", title: "영상은 시간축 관측" },
+      { id: "timestamps", title: "프레임 번호와 실제 표시 시각의 차이" },
       { id: "duration", title: "Frame Index를 Seconds로" },
       { id: "sampling-rate", title: "Stride 뒤 Effective FPS" },
       { id: "aliasing", title: "빠른 Motion이 겹치는 경계" },
+      { id: "return-map", title: "프레임 수와 실제 관측 시간 다시 확인하기" },
     ],
     component: () => import("@/pages/articles/ai/video-understanding"),
   },
@@ -608,6 +620,7 @@ export const cvArticles: Article[] = [
       { id: "algorithm", title: "정렬과 병합" },
       { id: "sampling", title: "학습과 평가" },
       { id: "replay", title: "평가 재현 기록" },
+      { id: "return-map", title: "클립이 덮는 시간과 평가 조건 다시 확인하기" },
     ],
     component: () => import("@/pages/articles/ai/video-clip-sampling"),
   },
@@ -1434,8 +1447,11 @@ export const compressionArticles: Article[] = [
     subcategory: "ai-practical-compression",
     sections: [
       { id: "overview", title: "Channel·head와 N:M" },
+      { id: "compression-taxonomy", title: "모델을 줄이는 세 방법과 가지치기 단위" },
       { id: "shape-propagation", title: "Graph dimension 축소" },
       { id: "nm-pattern", title: "Local pattern 적격성" },
+      { id: "pruning-granularity", title: "채널과 헤드, 층, 전문가를 덜어내는 방법" },
+      { id: "sparse-kernel-execution", title: "희소 구조를 활용하는 커널과 실행 시간" },
       { id: "paper-structured-sparsity", title: "Runtime 문서 경계" },
     ],
     component: () => import("@/pages/articles/ai/structured-pruning"),
@@ -1447,8 +1463,13 @@ export const compressionArticles: Article[] = [
     sections: [
       { id: "overview", title: "Calibration prompt와 layer input" },
       { id: "calibration", title: "Wanda activation score" },
-      { id: "reconstruction", title: "SparseGPT reconstruction" },
-      { id: "papers", title: "두 method의 근거 경계" },
+      {
+        id: "reconstruction",
+        title: "SparseGPT reconstruction",
+        subsections: [
+          { id: "papers", title: "두 method의 근거 경계" },
+        ],
+      },
     ],
     component: () => import("@/pages/articles/ai/one-shot-llm-pruning"),
   },
@@ -1458,9 +1479,11 @@ export const compressionArticles: Article[] = [
     subcategory: "ai-practical-compression",
     sections: [
       { id: "overview", title: "Fixed-mask recovery" },
+      { id: "state-ownership", title: "가지치기 마스크와 상태별 갱신 주체" },
       { id: "mask-invariant", title: "Parameter·state invariant" },
       { id: "runtime-receipt", title: "Sparse tactic와 Amdahl" },
       { id: "release", title: "Quality·memory·latency frontier" },
+      { id: "rollback", title: "검증을 마친 이전 버전으로 요청 되돌리기" },
     ],
     component: () => import("@/pages/articles/ai/pruning-recovery-deployment"),
   },
@@ -1473,7 +1496,9 @@ export const compressionArticles: Article[] = [
       { id: "soft-target", title: "Temperature와 class odds" },
       { id: "hard-soft-loss", title: "Hard·soft target 결합" },
       { id: "feature-alignment", title: "Hidden feature bridge" },
+      { id: "distillation-scope", title: "지식 증류로 여러 작업의 능력을 함께 옮기는 경우" },
       { id: "release-gate", title: "Student-only 검증" },
+      { id: "review", title: "같은 예로 증류 손실 다시 계산하기" },
     ],
     component: () => import("@/pages/articles/ai/knowledge-distillation"),
   },
@@ -1573,12 +1598,16 @@ const llmAppArticles: Article[] = [
     title: "검색과 재정렬: 후보를 넓게 찾고 근거를 좁히는 과정",
     subcategory: "ai-practical-llm",
     sections: [
-      { id: "overview", title: "허용된 검색 범위에서 시작하기" },
       { id: "retrieval", title: "후보 검색·융합·재정렬" },
       { id: "hybrid-depth", title: "후보 깊이와 재정렬 범위" },
       { id: "late-interaction", title: "Token 단위 정교화" },
-      { id: "ranking-evaluation", title: "상위 결과 평가" },
-      { id: "retrieval-ranking-return", title: "전체 지도에 되돌려 놓기" },
+      {
+        id: "ranking-evaluation",
+        title: "상위 결과 평가",
+        subsections: [
+          { id: "retrieval-ranking-return", title: "전체 지도에 되돌려 놓기" },
+        ],
+      },
     ],
     component: () => import("@/pages/articles/ai/retrieval-ranking-funnel"),
   },
@@ -1601,8 +1630,13 @@ const llmAppArticles: Article[] = [
     sections: [
       { id: "overview", title: "학습과 배포의 상태 경계" },
       { id: "data", title: "Chat template · loss mask · provenance" },
-      { id: "practice", title: "Adapter lineage · merge · 재양자화" },
-      { id: "checkpoint-resume", title: "중단 뒤 같은 학습 재개" },
+      {
+        id: "practice",
+        title: "Adapter lineage · merge · 재양자화",
+        subsections: [
+          { id: "checkpoint-resume", title: "중단 뒤 같은 학습 재개" },
+        ],
+      },
       { id: "return-map", title: "도메인 적응 지도에 되돌려 놓기" },
     ],
     component: () => import("@/pages/articles/ai/lora-training-and-release"),
@@ -1738,8 +1772,13 @@ const strategyArticles: Article[] = [
       { id: "overview", title: "과거에 일어난 일, 그때 알 수 있었던 일" },
       { id: "lineage", title: "입력값에서 원본 기록까지 거꾸로 추적하기" },
       { id: "fixture", title: "가장 늦게 도착한 의존 기록과 입력 마감" },
-      { id: "boundary", title: "이 판정 하나로 막지 못하는 누수" },
-      { id: "feature-availability-return", title: "평가 계약에 되돌려 놓기" },
+      {
+        id: "boundary",
+        title: "이 판정 하나로 막지 못하는 누수",
+        subsections: [
+          { id: "feature-availability-return", title: "평가 계약에 되돌려 놓기" },
+        ],
+      },
     ],
     component: () =>
       import("@/pages/articles/ai/prediction-time-feature-availability"),
@@ -2712,7 +2751,6 @@ export const practicalArticles: Article[] = [
     title: "질의 변환과 적응형 검색: 첫 검색이 부족할 때",
     subcategory: "ai-practical-llm",
     sections: [
-      { id: "problem", title: "첫 검색이 부족한 이유" },
       { id: "multi-query", title: "실패에 맞는 질문 변환" },
       { id: "hyde", title: "HyDE의 가상 문서" },
       { id: "step-back", title: "상위 원리를 먼저 묻기" },
@@ -2798,15 +2836,17 @@ export const practicalArticles: Article[] = [
         title: "Mention과 relation 후보 추출",
         subsections: [
           { id: "relation-extraction-task", title: "Relation extraction 과 triple" },
-          { id: "schema-guided-extraction", title: "Schema-guided extraction 과 Open IE" },
         ],
       },
+      { id: "schema-guided-extraction", title: "문장 속 표현을 검색할 수 있는 관계 이름으로 정리하기" },
+      { id: "dedup", title: "Blocking부터 fusion까지" },
       {
         id: "property-graph",
         title: "Property graph와 provenance",
-        subsections: [{ id: "rdf-ontology", title: "RDF 1.2와 ontology의 경계" }],
+        subsections: [
+          { id: "rdf-ontology", title: "RDF 1.2와 ontology의 경계" },
+        ],
       },
-      { id: "dedup", title: "Blocking부터 fusion까지" },
       { id: "validation", title: "공개 전 검증" },
       { id: "pipeline", title: "Graph construction pipeline 여섯 단계" },
       { id: "graph-traversal", title: "다음 GraphRAG 검색으로" },

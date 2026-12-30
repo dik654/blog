@@ -31,7 +31,9 @@ export const dlNlpArticles: Article[] = [
     subcategory: "ai-nlp",
     sections: [
       { id: "overview", title: "입력과 정답을 한 칸 이동" },
-      { id: "language-model", title: "은닉 상태와 로짓, NLL과 퍼플렉시티" },
+      { id: "language-model", title: "은닉 상태와 로짓으로 다음 토큰 확률 구하기" },
+      { id: "loss", title: "정답 확률로 평균 손실(NLL)과 퍼플렉시티 구하기" },
+      { id: "generation", title: "학습과 생성에서 다음 입력 토큰이 다른 이유" },
     ],
     component: () => import("@/pages/articles/ai/rnn-language-model"),
   },
@@ -66,7 +68,9 @@ export const dlNlpArticles: Article[] = [
     subcategory: "ai-nlp",
     sections: [
       { id: "overview", title: "리셋 게이트와 갱신 게이트" },
-      { id: "state-update", title: "후보 계산과 보간에 드는 비용" },
+      { id: "state-update", title: "후보 계산과 보간으로 은닉 상태 갱신하기" },
+      { id: "reset-placement", title: "리셋 게이트와 행렬 곱의 순서가 결과에 미치는 영향" },
+      { id: "budget", title: "GRU와 LSTM의 매개변수 개수 비교" },
     ],
     component: () => import("@/pages/articles/ai/gru"),
   },

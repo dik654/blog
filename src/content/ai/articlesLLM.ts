@@ -8,11 +8,13 @@ export const llmBaseArticles: Article[] = [
     title: "LLM 학습 단계: Pretraining에서 Agentic Training까지",
     subcategory: "ai-llm-theory",
     sections: [
-      { id: "overview", title: "코드 작성 능력과 응답 방식" },
+      { id: "problem", title: "코드 작성 능력과 응답 방식을 바꾸는 학습과 실행 환경" },
       {
         id: "pretraining",
         title: "사전 학습을 시작하고 이어 가는 방법",
-        subsections: [{ id: "mid-training", title: "사전 학습과 SFT 사이의 중간 학습" }],
+        subsections: [
+          { id: "mid-training", title: "사전 학습과 SFT 사이의 중간 학습" },
+        ],
       },
       { id: "post-training", title: "SFT·RLVR·OPD와 용어 경계" },
       { id: "agentic-training", title: "에이전트의 행동 기록과 검증" },
@@ -103,10 +105,8 @@ export const llmBaseArticles: Article[] = [
       { id: "long-context-scope", title: "긴 문맥의 위치와 메모리, 평가" },
       { id: "extension-attempts", title: "위치 보간과 NTK 기반 조정" },
       { id: "yarn-method", title: "YaRN의 두 구성 요소" },
-      {
-        id: "implementation",
-        title: "설정과 검증: vLLM · Transformers · llama.cpp",
-      },
+      { id: "implementation", title: "설정과 검증: vLLM · Transformers · llama.cpp" },
+      { id: "paper-reading-notes", title: "RoPE·PI·YaRN 논문이 다룬 문맥 길이 문제" },
     ],
     component: () => import("@/pages/articles/ai/yarn-rope-extension"),
   },
@@ -131,9 +131,11 @@ export const llmBaseArticles: Article[] = [
     title: "CFG와 PDA: recursive nesting을 stack으로 기억하기",
     subcategory: "ai-llm-theory",
     sections: [
-      { id: "finite-memory", title: "유한한 상태로 기억할 수 있는 범위" },
+      { id: "overview", title: "괄호의 깊이로 본 유한 상태의 기억 범위" },
+      { id: "regular-cfg-hierarchy", title: "정규 언어와 문맥 자유 언어의 포함 관계" },
       { id: "cfg-recursion", title: "문맥 자유 문법의 재귀 규칙" },
       { id: "pda-stack", title: "열린 구조를 기억하는 스택" },
+      { id: "lr-glr-parsing", title: "LR 파서와 GLR 파서가 스택을 쓰는 방식" },
       { id: "implementation-boundary", title: "이론 모형과 실제 파서" },
     ],
     component: () => import("@/pages/articles/ai/cfg-pushdown-automata"),
@@ -143,7 +145,9 @@ export const llmBaseArticles: Article[] = [
     title: "Tree-sitter: source edit와 incremental syntax tree",
     subcategory: "ai-llm-theory",
     sections: [
-      { id: "source-tree", title: "소스 코드와 구체 구문 트리" },
+      { id: "overview", title: "Tree-sitter로 본 소스 코드와 구체 구문 트리" },
+      { id: "lexer-fsm-foundation", title: "어휘 분석기가 DFA와 NFA로 토큰을 구분하는 과정" },
+      { id: "parse-tree-cst-ast", title: "구문 트리에서 CST와 AST가 남기는 정보의 차이" },
       { id: "incremental-update", title: "편집과 하위 트리 재사용" },
       { id: "error-recovery", title: "불완전한 소스 코드의 오류 복구" },
       { id: "decoder-boundary", title: "파서와 디코더의 검사기" },
@@ -377,14 +381,12 @@ export const llmBaseArticles: Article[] = [
     subcategory: "ai-llm-theory",
     sections: [
       { id: "overview", title: "SAE로 관찰하고 해석할 대상" },
-      {
-        id: "residual-stream",
-        title: "측정 대상과 값을 읽는 지점",
-      },
+      { id: "residual-stream", title: "측정 대상과 값을 읽는 지점" },
       { id: "polysemanticity", title: "중첩 가설" },
       { id: "sae-architecture", title: "특징 사전의 학습 목표와 평가" },
       { id: "feature-steering", title: "특징의 해석과 인과관계 검증" },
       { id: "limitations", title: "SAE로 설명할 수 있는 범위" },
+      { id: "paper-reading-notes", title: "중첩 가설과 SAE 품질, 모델의 행동 변화를 검증하는 법" },
     ],
     component: () => import("@/pages/articles/ai/sparse-autoencoder"),
   },
@@ -447,10 +449,13 @@ export const llmBaseArticles: Article[] = [
       { id: "overview", title: "직접 운영하면 일의 새 담당자부터 정해야 한다" },
       { id: "control-plane", title: "게이트웨이가 하던 일마다 새 담당자부터 정한다" },
       { id: "service-abstraction-gap", title: "쿠버네티스의 기본 Service는 어느 모델 서버가 바쁜지 모른다" },
+      { id: "two-level-scheduling", title: "요청마다 고르는 서버와 토큰마다 고르는 작업" },
       {
         id: "group-replica",
         title: "큰 모델에서는 파드(Pod) 여러 개가 복제본 하나를 이룬다",
-        subsections: [{ id: "rollout-ratio", title: "갱신 중에 남는 용량은 미리 계산해 둔다" }],
+        subsections: [
+          { id: "rollout-ratio", title: "갱신 중에 남는 용량은 미리 계산해 둔다" },
+        ],
       },
       { id: "fixed-pool", title: "총량이 고정이면 오토스케일은 늘리기가 아니라 뺏기다" },
       { id: "platform-gate", title: "직접 돌리기로 결정하기 전에 답할 네 가지" },
@@ -495,30 +500,13 @@ export const llmBaseArticles: Article[] = [
     title: "같은 장애라도 요청이 어디까지 갔느냐에 따라 결과가 갈린다",
     subcategory: "ai-llm-serving",
     sections: [
-      {
-        id: "overview",
-        title: "GPU 한 장이 죽으면 세 요청의 운명이 갈린다",
-      },
-      {
-        id: "time-constants",
-        title: "부품 1. 계층마다 흡수 시간의 자릿수가 다르다",
-      },
-      {
-        id: "fleet-size",
-        title: "부품 2. 대수를 늘리면 장애는 잦고 감당은 쉽다",
-      },
-      {
-        id: "saturation",
-        title: "부품 3. 포화를 장애로 다루면 남은 것까지 무너진다",
-      },
-      {
-        id: "state-authority",
-        title: "부품 4. 상태마다 버티는 방식이 다르다",
-      },
-      {
-        id: "boundary",
-        title: "흡수는 여기까지, 줄이는 일은 다른 글에서",
-      },
+      { id: "overview", title: "GPU 한 장이 죽으면 세 요청의 운명이 갈린다" },
+      { id: "time-constants", title: "부품 1. 계층마다 흡수 시간의 자릿수가 다르다" },
+      { id: "fleet-size", title: "부품 2. 대수를 늘리면 장애는 잦고 감당은 쉽다" },
+      { id: "saturation", title: "부품 3. 포화를 장애로 다루면 남은 것까지 무너진다" },
+      { id: "state-authority", title: "부품 4. 상태마다 버티는 방식이 다르다" },
+      { id: "boundary", title: "흡수는 여기까지, 줄이는 일은 다른 글에서" },
+      { id: "unverified", title: "아직 측정하지 않은 GPU 장애 흡수 시간" },
     ],
     component: () =>
       import("@/pages/articles/ai/inference-failure-absorption"),
@@ -951,6 +939,7 @@ export const llmArticles: Article[] = [
       { id: "retry-backoff", title: "Request retry·exponential backoff·jitter" },
       { id: "circuit-breaker-health-check", title: "Circuit breaker(closed/open/half-open)·health check" },
       { id: "rate-limiting-algorithms", title: "Request/token/concurrency limit·token bucket·leaky bucket" },
+      { id: "token-reservation", title: "최대 토큰 수를 예약하고 실제 사용량으로 정산하기" },
       { id: "load-shedding-and-admission", title: "Load shedding·admission policy" },
       { id: "graceful-degradation-and-failover", title: "HA·fault tolerance·failover·graceful degradation·reliability" },
     ],

@@ -18,7 +18,7 @@ export const genArticles: Article[] = [
     title: "자기회귀 생성 모델: prefix conditional을 곱하는 이유",
     subcategory: "ai-generative",
     sections: [
-      { id: "sequence", title: "앞선 문맥과 다음 토큰의 조건부 확률" },
+      { id: "overview", title: "자기회귀 모델이 왼쪽부터 한 칸씩 생성하는 과정" },
       { id: "factorization", title: "연쇄 법칙으로 확률 분해하기" },
       { id: "train-sample", title: "학습과 표본 추출의 차이" },
       { id: "boundary", title: "생성 순서와 노출 편향, 지연 시간" },
@@ -31,7 +31,7 @@ export const genArticles: Article[] = [
     title: "잠재변수 생성 모델: 숨은 원인·marginalization·ELBO",
     subcategory: "ai-generative",
     sections: [
-      { id: "latent-cause", title: "숨은 원인과 네 분포" },
+      { id: "overview", title: "잠재 변수로 관측값의 숨은 원인 설명하기" },
       { id: "marginalization", title: "숨은 원인을 가중해 합하기" },
       { id: "elbo", title: "근사 사후 분포와 ELBO" },
       { id: "paper-aevb", title: "AEVB 근거와 경계" },
@@ -44,7 +44,7 @@ export const genArticles: Article[] = [
     title: "Normalizing flow: 가역 좌표와 density 보정",
     subcategory: "ai-generative",
     sections: [
-      { id: "bijection", title: "기준 분포와 전단사, 야코비 행렬" },
+      { id: "overview", title: "정규화 흐름이 가역 변환으로 분포를 바꾸는 과정" },
       { id: "change-of-variables", title: "변환 전후의 부피 보정" },
       { id: "failure-boundary", title: "가역성의 대가" },
       { id: "paper-real-nvp", title: "Real NVP 근거와 경계" },
@@ -56,7 +56,7 @@ export const genArticles: Article[] = [
     title: "GAN density ratio: discriminator가 비교하는 것",
     subcategory: "ai-generative",
     sections: [
-      { id: "two-sources", title: "실제 데이터와 생성한 표본" },
+      { id: "overview", title: "GAN은 실제 표본과 생성 표본을 어떻게 구별할까?" },
       { id: "optimal-ratio", title: "최적 판별기가 계산하는 확률 밀도의 비" },
       { id: "training-boundary", title: "이론과 실제 학습" },
       { id: "paper-gan", title: "Original GAN 근거와 경계" },
@@ -68,7 +68,7 @@ export const genArticles: Article[] = [
     title: "Score 기반 생성 모델: local direction에서 diffusion까지",
     subcategory: "ai-generative",
     sections: [
-      { id: "score-field", title: "확률 밀도와 스코어장" },
+      { id: "overview", title: "확률 밀도가 높아지는 방향을 가리키는 스코어" },
       { id: "gaussian-score", title: "가우스 분포와 스코어의 부호" },
       { id: "noise-score", title: "잡음 예측과 스코어" },
       { id: "papers-score", title: "NCSN·DDPM 근거와 경계" },

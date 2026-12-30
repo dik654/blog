@@ -83,7 +83,7 @@ export default function ModernMcpArticle() {
       </section>
 
       <section id="stdio-jsonrpc" className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">02 · 응답 읽기와 대조</p><h2 className="mt-2 text-2xl font-bold">응답을 다 읽은 뒤 요청 ID를 대조한다</h2></header>
+        <header><span id="stdio" className="absolute scroll-mt-20" aria-hidden="true" /><p className="text-sm font-semibold text-primary">02 · 응답 읽기와 대조</p><h2 className="mt-2 text-2xl font-bold">응답을 다 읽은 뒤 요청 ID를 대조한다</h2></header>
         <FrameCheckViz />
         <p>
           이 버전의 <code>McpStdioProcess</code>는 <code>Content-Length</code> 헤더와 빈 줄 뒤에서 지정된 바이트 수만큼 읽는다. JSON으로 해석한 다음 <code>jsonrpc</code> 값이 <code>2.0</code>인지, 응답 ID가 요청 ID와 같은지 검사한다. 예를 들어 ID 3으로 문서를 검색했다면 길이가 정확해도 ID 2의 응답을 그 검색의 결과로 받을 수 없다.

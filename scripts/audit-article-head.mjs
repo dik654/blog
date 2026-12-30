@@ -19,6 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createServer } from "vite";
 import { loadPublicArticleCatalog } from "./lib/public-article-catalog.mjs";
+import { aiRegistrationIssues } from "./lib/ai-registration.mjs";
 import { COMMON_END, mainSectionIds } from "./lib/article-section-ids.mjs";
 
 export { mainSectionIds };
@@ -49,6 +50,13 @@ try {
   const { chapterOrigin } = await server.ssrLoadModule("/src/content/book-toc/flow/article-origin.ts");
   const { BOOK_BRANCHES: branches } = await server.ssrLoadModule("/src/content/book-toc/flow/branches.ts");
   const { findBookNeighbors } = await server.ssrLoadModule("/src/content/book-toc/resolve.ts");
+  // --ledger로 넘긴 시험용 원장은 전체 공개 글을 포함하지 않는다.
+  if (ledgerIndex < 0) {
+    const { categories } = await server.ssrLoadModule("/src/content/index.ts");
+    const ai = categories.find(category => category.slug === "ai");
+    if (!ai || !ARTICLE_FLOWS.ai) fail("AI 분류나 글 머리 원장이 없다");
+    else errors.push(...aiRegistrationIssues(ai.articles, ARTICLE_FLOWS.ai));
+  }
   const bookSpecIds = new Set(Object.values(BOOK_FLOWS).flatMap((entries) => Object.values(entries).map((e) => e.spec.id)));
   const seen = new Map();
   for (const [category, entries] of Object.entries(ARTICLE_FLOWS)) {

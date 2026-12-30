@@ -56,6 +56,58 @@ async function settle(page) {
   });
 }
 
+// 1440px에서 1 → 3 → 1 → 3을 눌렀을 때 WebKit에서 그림보다 제목이 늦게 나타난 사례다.
+// 입력 전에 기록을 준비한다. 동작을 줄인 화면에서 새 그림이 보인 프레임부터 판정한다.
+async function checkTitleFrames(page, run) {
+  await page.goto(base + "/cs/gpu/hw-memory/", { waitUntil: "domcontentloaded" });
+  assert.ok(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), "동작 줄이기 설정 확인");
+  const tabs = page.locator(group + " [data-viz-desktop-controls] button[aria-pressed]:visible");
+  await tabs.first().waitFor();
+  await settle(page);
+  assert.equal(await tabs.first().getAttribute("aria-pressed"), "true");
+  for (const index of [2, 0, 2]) {
+    const tab = tabs.nth(index);
+    const handle = await tab.evaluateHandle((button, k) => {
+      const scene = button.closest("[data-article-player]").querySelectorAll("[data-article-scene]")[k];
+      const svg = scene.querySelector("svg[role=img]");
+      const title = scene.querySelector("[data-se-text=title]");
+      const records = [];
+      const visible = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility === "visible";
+      function sample(time) {
+        const selected = button.getAttribute("aria-pressed") === "true" && !scene.closest("[inert],[aria-hidden=true]");
+        const graphic = visible(svg) && [...svg.querySelectorAll("[data-se=node]")].some(visible);
+        const css = getComputedStyle(title);
+        const text = title.innerText.trim();
+        const ready = !document.hidden && selected && graphic;
+        const shown = visible(title) && !!text && (svg.getAttribute("aria-label") ?? "").endsWith(text);
+        records.push({
+          time, selected, graphic, ready, shown,
+          ...(selected && !shown ? {
+            raw: title.textContent, text, visibility: css.visibility, parent: getComputedStyle(title.parentElement).visibility,
+            transition: [css.transitionProperty, css.transitionDuration, css.transitionDelay],
+            animations: title.getAnimations().map((a) => [a.transitionProperty, a.playState]),
+          } : {}),
+        });
+        if (records.length < 8) requestAnimationFrame(sample);
+      }
+      button.addEventListener("click", () => requestAnimationFrame(sample), { once: true, capture: true });
+      return records;
+    }, index);
+    try {
+      await tab.click();
+      const frames = await handle.evaluate(async (rows) => {
+        for (let i = 0; i < 12 && rows.length < 8; i++) await new Promise(requestAnimationFrame);
+        return rows;
+      });
+      run.trace.push({ step: "title-" + (index + 1), frames });
+      if (frames.length !== 8 || !frames.at(-1).ready) run.failures.push("새 장면의 그림을 확인할 수 없다.");
+      if (frames.some((r) => r.ready && !r.shown)) run.failures.push((index + 1) + "번째 장면의 그림과 제목이 함께 나타나지 않았다.");
+    } finally {
+      await handle.dispose();
+    }
+  }
+}
+
 // 절 첫 그림은 글 맨 위 그림과 다른 레이아웃을 쓴다. 양 끝에서 꺼지는 버튼이 초점을 잃기 쉽다.
 async function checkSectionFocus(page, run) {
   const row = '#root [data-article-content] section#overview > h2 + figure [data-viz-mobile-controls]';
@@ -128,7 +180,18 @@ async function check(page, run) {
       const scene = shown(group + " [data-article-scene]");
       if (scene.length !== 1 || link.length !== 1) throw Error("그림과 절 버튼은 각각 하나만 활성화돼야 한다.");
       const svg = scene[0].querySelector("svg[role=img]");
-      const title = scene[0].querySelector("[data-se-text=title]")?.textContent;
+      const heading = scene[0].querySelector("[data-se-text=title]");
+      const title = heading && visible(heading) ? heading.innerText.trim() : "";
+      const titleStyle = heading && getComputedStyle(heading);
+      // 속성마다 해당하는 시간과 지연을 짝짓는다. 나중에 나온 visibility가 all을 덮어쓸 수 있다.
+      const properties = titleStyle?.transitionProperty.split(/,\s*/) ?? [];
+      const slot = properties.findLastIndex((name) => name === "all" || name === "visibility");
+      const seconds = (list) => {
+        const values = list.split(/,\s*/);
+        const item = values[slot % values.length];
+        return parseFloat(item) / (item.endsWith("ms") ? 1000 : 1);
+      };
+      const animatesVisibility = slot >= 0 && seconds(titleStyle.transitionDuration) + seconds(titleStyle.transitionDelay) > 0;
       const dest = document.querySelector("#root [data-article-content] #" + section);
       const focus = document.activeElement;
       const bar = document.querySelector("#root header").getBoundingClientRect().bottom;
@@ -155,7 +218,7 @@ async function check(page, run) {
         question: box(root.querySelector("[data-se-text=small]")),
         position: box(root.closest("[data-article-head]").querySelector("[data-article-head-position]")),
         keys: nav.map((b) => ({ ...box(b), name: b.getAttribute("aria-label"), disabled: b.disabled, focused: focus === b })),
-        reference, target, shapes: shapes.length,
+        reference, target, shapes: shapes.length, animatesVisibility,
         synced: shapes.length > 0 && !!title && link[0].textContent.includes(title) && reference.endsWith("-" + n) && target === n,
         reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
         scroll: getComputedStyle(document.documentElement).scrollBehavior,
@@ -179,6 +242,7 @@ async function check(page, run) {
     assert.equal(prev.disabled, expected === 1);
     assert.equal(next.disabled, expected === count);
     assert.equal(state.reduced, !timed);
+    if (state.reduced) assert.equal(state.animatesVisibility, false, step + " 제목 표시 전환");
     assert.equal(play.disabled, !timed);
     if (!timed) assert.equal(state.scroll, "auto", "동작 축소 중 문서 스크롤");
     if (mode === "keyboard" && (state.focus === "group" || prev.focused || next.focused)) {
@@ -361,6 +425,7 @@ async function checkSceneResize(page, run) {
 }
 
 const cases = [
+  ["title", { slug: "hw-memory", width: 1440, height: 900 }],
   ["resize", { slug: "linear-attention-and-state-space-models", section: "kernel-trick", count: 3, width: 320, height: 760 }],
   ["resize", { slug: "training-memory-budget", section: "scale-out", count: 4, width: 320, height: 760 }],
   ["keyboard", tokenizer],
@@ -386,6 +451,7 @@ for (const engine of engines) {
           await page.context().route("**/*", (r) => new URL(r.request().url()).origin === site.origin && r.request().method() === "GET" ? r.continue() : r.abort());
           page.setDefaultTimeout(10_000);
           page.on("pageerror", (error) => run.failures.push(error.message));
+          if (mode === "title") return checkTitleFrames(page, run);
           if (mode !== "touch") run.tab = await tabKey(page);
           if (mode === "resize") return checkSceneResize(page, run);
           await check(page, run);

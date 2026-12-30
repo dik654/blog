@@ -38,7 +38,7 @@ export default function ModernHooksArticle() {
       </section>
 
       <section id="event-protocol" className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">01 · Event와 protocol</p><h2 className="mt-2 text-2xl font-bold">Matcher를 통과한 command가 JSON을 받아 차례로 돈다</h2></header>
+        <header><span id="pre-post" className="absolute scroll-mt-20" aria-hidden="true" /><span id="shell-execution" className="absolute scroll-mt-20" aria-hidden="true" /><p className="text-sm font-semibold text-primary">01 · Event와 protocol</p><h2 className="mt-2 text-2xl font-bold">Matcher를 통과한 command가 JSON을 받아 차례로 돈다</h2></header>
         <ShortExplainer spec={CH_PROTOCOL} />
         <p>
           각 hook command에는 선택적인 matcher가 있고, 현재 tool name과 맞는 command만 실행된다. Matching command는 병렬이 아니라 등록 순서대로 돌기 때문에 앞 hook의 지연이 뒤 hook과 tool 실행을 그대로 늦춘다. 
@@ -81,7 +81,7 @@ export default function ModernHooksArticle() {
       </section>
 
       <section id="result-composition" className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">02 · 결과 합성</p><h2 className="mt-2 text-2xl font-bold">“가장 엄격한 판정이 이긴다”가 아니라 덮어쓰기와 조기 중단</h2></header>
+        <header><span id="permission-override" className="absolute scroll-mt-20" aria-hidden="true" /><p className="text-sm font-semibold text-primary">02 · 결과 합성</p><h2 className="mt-2 text-2xl font-bold">“가장 엄격한 판정이 이긴다”가 아니라 덮어쓰기와 조기 중단</h2></header>
         <ResultCompositionViz />
         <p>
           Exit 0의 stdout이 비어 있으면 기본 결과로 계속 진행한다. JSON object라면 <code>decision: "block"</code>, <code>continue: false</code>, <code>permissionDecision</code>, <code>permissionDecisionReason</code>, <code>updatedInput</code> 등을 읽는다. 

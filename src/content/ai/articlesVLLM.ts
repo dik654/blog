@@ -175,6 +175,7 @@ export const vllmServingArticles: Article[] = [
       { id: "cost", title: "GPU 시간과 토큰·요청당 비용" },
       { id: "efficiency", title: "비용·전력 효율과 총소유비용" },
       { id: "capacity", title: "최대 수요·여유 용량·과소 및 과잉 배치" },
+      { id: "tier-mix", title: "모델 등급별 요청 비중과 GPU 수요가 다른 이유" },
       { id: "scaling", title: "확보 방식·확장·자동 조절·자원 조각화" },
       {
         id: "sources",
@@ -1644,6 +1645,7 @@ export const vllmServingArticles: Article[] = [
           { id: "dtype-ledger", title: "그림으로 비교한 BF16과 FP8 가중치 용량" },
         ],
       },
+      { id: "quantization-vram-tradeoff", title: "Q8과 NVFP4의 양자화 배율에 드는 저장 공간" },
       {
         id: "runtime-state",
         title: "2단계 · 요청마다 늘어나는 상태의 크기 더하기",
@@ -1652,6 +1654,8 @@ export const vllmServingArticles: Article[] = [
           { id: "known-floor", title: "계산한 최솟값과 실제 최대 사용량" },
         ],
       },
+      { id: "vram-budgeting-components", title: "가중치와 문맥 길이, KV 캐시로 최소 VRAM 계산하기" },
+      { id: "multi-gpu-vram-strategies", title: "모델 분할과 오프로딩, 대용량 GPU 비교" },
       {
         id: "moe-serving-boundary",
         title: "3단계 · MoE에서 전체 가중치와 실제로 쓰는 가중치 구분하기",
@@ -1660,6 +1664,7 @@ export const vllmServingArticles: Article[] = [
           { id: "paper-nvfp4", title: "NVFP4 형식과 실제 파일 크기" },
         ],
       },
+      { id: "moe-vram-serving-tradeoff", title: "MoE에서 배치 크기에 따라 읽는 가중치가 달라지는 이유" },
       {
         id: "admission-logs",
         title: "4단계 · OOM 뒤에도 남는 기동 기록",

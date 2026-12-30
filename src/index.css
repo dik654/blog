@@ -235,7 +235,8 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
-    transition-duration: 0.001ms !important;
+    /* 0에 가까운 양수도 WebKit에서는 상속된 visibility에 전환을 만들어 새 제목이 잠시 가려진다. */
+    transition: none !important;
   }
 
   [data-viz="engine-boundary"] [data-process-node="true"],
