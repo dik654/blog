@@ -25,24 +25,24 @@ export interface RethEip4844Node {
 export const RETH_EIP4844_NODES: readonly RethEip4844Node[] = [
   {
     id: "reth-eip4844",
-    shortTitle: "Blob 제출",
-    mapLabel: "Transaction 참조와 sidecar 데이터를 결속",
+    shortTitle: "블롭 거래와 첨부",
+    mapLabel: "거래의 참조값과 사이드카 대조",
     question:
-      "큰 Blob을 transaction과 sidecar로 나누고도 어떻게 같은 제출인지 검증합니까?",
+      "거래가 가리키는 블롭과 따로 받은 자료가 서로 맞는지 어떻게 확인할까?",
     track: "concept",
     href: "/cs/blockchain/reth-eip4844#overview",
     parentLabel: "Reth 전체 구조 · 검증과 실행",
     parentHref: "/cs/blockchain/reth#overview",
-    region: "Blob transaction 경계",
+    region: "블롭 거래와 사이드카",
     returnSummary:
-      "Transaction은 Blob 원문 대신 commitment에서 만든 32-byte versioned hash를 기록합니다. Sidecar는 Blob·commitment·proof를 운반하며, 개수와 순서, commitment에서 다시 계산한 hash, KZG proof가 모두 맞아야 같은 제출로 받아들일 수 있습니다.",
+      "거래에는 커밋먼트에서 만든 32바이트 참조값을 적는다. 사이드카에는 블롭 원문과 커밋먼트, 증명을 싣는다. 목록의 개수와 순서를 맞추고 참조값을 다시 계산해 대조한다. KZG 증명까지 확인해야 두 기록이 한 쌍임을 알 수 있다.",
     curriculumPrevious: {
       href: "/cs/blockchain/reth-eip1559-validation#return-map",
       label: "EIP-1559 변경 검증",
     },
     curriculumNext: {
       href: "/cs/blockchain/reth-blob-admission#overview",
-      label: "Blob Pool 입장 검사",
+      label: "블롭 거래 접수",
     },
   },
   {

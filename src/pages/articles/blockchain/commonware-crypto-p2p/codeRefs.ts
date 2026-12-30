@@ -11,11 +11,11 @@ export const codeRefs: Record<string, CodeRef> = {
     code: handshake,
     lang: "rust",
     highlight: [3, 87],
-    desc: "Syn 생성, SynAck 검증, 방향별 cipher와 마지막 Ack confirmation의 v2026.9.0 핵심 구현입니다.",
+    desc: "Commonware v2026.9.0에서 Syn을 만들고 SynAck를 검증한 뒤 방향별 암호화 객체와 마지막 Ack 확인값을 준비한다.",
     annotations: [
-      { lines: [3, 34], color: "sky", note: "Dialer는 시각·상대 identity·ephemeral key를 transcript에 commit한 뒤 Syn을 만듭니다." },
-      { lines: [48, 69], color: "rose", note: "SynAck timestamp, signature, shared secret과 listener confirmation을 모두 검증합니다." },
-      { lines: [72, 87], color: "emerald", note: "양쪽 confirmation이 맞아야 방향별 send·receive cipher가 공개됩니다." },
+      { lines: [3, 34], color: "sky", note: "연결을 거는 쪽이 시각과 상대 신원, 임시 키를 순서대로 기록하고 Syn을 만든다." },
+      { lines: [48, 69], color: "rose", note: "SynAck의 시각과 서명, 공유 비밀값과 상대의 확인값을 검증한다." },
+      { lines: [72, 87], color: "emerald", note: "양쪽의 확인값이 맞아야 각 방향에서 보내고 받는 데 쓸 객체를 돌려준다." },
     ],
   },
   "encrypted-listener": {
@@ -23,11 +23,11 @@ export const codeRefs: Record<string, CodeRef> = {
     code: encrypted,
     lang: "rust",
     highlight: [3, 40],
-    desc: "Handshake 시각 범위와 listener의 static-key bouncer부터 Ack 검증까지 이어지는 v2026.9.0 경로입니다.",
+    desc: "Commonware v2026.9.0에서 시각 범위와 고정 공개 키를 확인하는 곳부터 마지막 Ack를 검증하는 곳까지 읽는다.",
     annotations: [
-      { lines: [3, 11], color: "amber", note: "오래된 handshake 하한과 미래 clock-skew 상한을 half-open range로 만듭니다." },
-      { lines: [16, 19], color: "rose", note: "Static public key가 bouncer를 통과해야 Syn을 읽습니다." },
-      { lines: [22, 40], color: "emerald", note: "Syn과 Ack까지 검증한 뒤에만 peer와 encrypted stream을 반환합니다." },
+      { lines: [3, 11], color: "amber", note: "시각을 비교할 때 오래된 쪽의 하한은 포함하고 미래 쪽의 상한은 제외한다." },
+      { lines: [16, 19], color: "rose", note: "고정 공개 키를 bouncer에 넘겨 허용한 상대임을 확인한 뒤 Syn을 읽는다." },
+      { lines: [22, 40], color: "emerald", note: "Syn과 Ack 검증을 마친 뒤에야 상대 정보와 암호화된 통신 경로를 돌려준다." },
     ],
   },
   "channel-registration": {
@@ -35,11 +35,11 @@ export const codeRefs: Record<string, CodeRef> = {
     code: channels,
     lang: "rust",
     highlight: [3, 48],
-    desc: "Channel별 bounded inbox 계산, Receiver 반환값과 공식 overflow test를 연결한 v2026.9.0 발췌입니다.",
+    desc: "Commonware v2026.9.0에서 채널별 수신함 크기와 Receiver 반환값, 용량을 초과했을 때의 공식 테스트를 확인한다.",
     annotations: [
-      { lines: [3, 27], color: "sky", note: "Channel inbox capacity는 max peers와 peer별 quota burst의 곱입니다." },
-      { lines: [30, 33], color: "emerald", note: "Application은 sender public key와 decrypted bytes를 함께 받습니다." },
-      { lines: [36, 48], color: "rose", note: "용량 네 건이 찬 뒤 다섯 번째 새 enqueue는 Unreliable::Rejected입니다." },
+      { lines: [3, 27], color: "sky", note: "허용한 상대 수에 상대별 순간 허용량을 곱하면 한 채널의 수신함 용량이 나온다." },
+      { lines: [30, 33], color: "emerald", note: "프로그램은 보낸 사람의 공개 키와 복호화를 마친 데이터를 함께 받는다." },
+      { lines: [36, 48], color: "rose", note: "네 칸이 찬 상태에서 다섯 번째를 넣으면 Unreliable::Rejected가 나온다." },
     ],
   },
   "delivery-path": {
@@ -47,11 +47,11 @@ export const codeRefs: Record<string, CodeRef> = {
     code: delivery,
     lang: "rust",
     highlight: [3, 47],
-    desc: "Local router admission, connected relay 선택, Bob의 decode·channel·rate 검사와 non-blocking inbox enqueue 경로입니다.",
+    desc: "Alice의 라우터가 요청을 받은 뒤 연결된 중계 경로를 찾는다. Bob 쪽은 채널과 수신 한도를 확인하고 빈자리를 기다리지 않고 수신함에 넣기를 시도한다.",
     annotations: [
-      { lines: [3, 16], color: "amber", note: "Router 시작 전 Ok는 recipient receipt가 아니며, 시작 뒤에는 bounded local mailbox에 넣습니다." },
-      { lines: [20, 23], color: "rose", note: "Connected relay의 enqueue 결과는 최초 caller에게 remote acknowledgement로 돌아가지 않습니다." },
-      { lines: [28, 47], color: "emerald", note: "Bob은 decode·channel·peer rate를 확인한 뒤 application inbox에 non-blocking enqueue합니다." },
+      { lines: [3, 16], color: "amber", note: "라우터를 시작하기 전에도 Ok가 나올 수 있다. 시작한 뒤에는 크기가 정해진 대기열에 넣는다." },
+      { lines: [20, 23], color: "rose", note: "연결된 상대의 중계 대기열에 넣은 결과는 처음 호출한 쪽에 원격 수신 확인으로 돌아가지 않는다." },
+      { lines: [28, 47], color: "emerald", note: "Bob은 메시지를 읽고 채널과 상대별 한도를 확인한 뒤 프로그램의 수신함에 넣기를 시도한다." },
     ],
   },
 };

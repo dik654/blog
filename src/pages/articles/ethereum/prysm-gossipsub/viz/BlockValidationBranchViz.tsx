@@ -8,37 +8,37 @@ type Verdict = "Accept" | "Reject" | "Ignore";
 
 const STEPS: readonly { label: string; exits: readonly { when: string; verdict: Verdict }[] }[] = [
   {
-    label: "직접 publish · initial sync 확인",
+    label: "직접 발행 여부와 초기 동기화 확인",
     exits: [
-      { when: "우리가 publish", verdict: "Accept" },
-      { when: "initial sync 중 외부 block", verdict: "Ignore" },
+      { when: "직접 발행", verdict: "Accept" },
+      { when: "동기화 중 받은 블록", verdict: "Ignore" },
     ],
   },
-  { label: "fork별 type으로 SSZ-Snappy decode", exits: [{ when: "decode 불가 · block type 아님", verdict: "Reject" }] },
-  { label: "중복 · slot 시간 · DB/pending queue", exits: [{ when: "이미 본 block · 너무 이름", verdict: "Ignore" }] },
+  { label: "포크에 맞춰 SSZ-Snappy 읽기", exits: [{ when: "복원 불가 또는 다른 타입", verdict: "Reject" }] },
+  { label: "중복과 슬롯 시간, DB와 대기열", exits: [{ when: "중복 또는 이른 도착", verdict: "Ignore" }] },
   {
-    label: "finalized 경계 · known-bad parent",
+    label: "최종 확정 지점과 부모 상태",
     exits: [
-      { when: "bad parent", verdict: "Reject" },
+      { when: "무효로 판명된 부모", verdict: "Reject" },
       { when: "이미 처리한 후보", verdict: "Ignore" },
     ],
   },
-  { label: "parent를 아는가", exits: [{ when: "모름 → 서명 확인·pending·parent 요청", verdict: "Ignore" }] },
-  { label: "ancestry · 서명 · proposer · fork별 조건", exits: [{ when: "invalid signature · proposer index", verdict: "Reject" }] },
-  { label: "msg.ValidatorData에 typed block", exits: [{ when: "모두 통과", verdict: "Accept" }] },
+  { label: "부모 블록을 아는가", exits: [{ when: "모름 → 서명 확인 후 대기·요청", verdict: "Ignore" }] },
+  { label: "조상 블록, 서명, 제안자, 포크별 조건", exits: [{ when: "잘못된 서명 또는 제안자 번호", verdict: "Reject" }] },
+  { label: "msg.ValidatorData에 블록 전달", exits: [{ when: "모두 통과", verdict: "Accept" }] },
 ];
 
 const COLOR: Record<Verdict, string> = { Accept: "#16a34a", Reject: "#dc2626", Ignore: "#d97706" };
 
 const SCENES = [
-  { label: "출처와 sync 상태", summary: "자기 publish → Accept · sync 중 → Ignore", note: "우리 노드가 직접 publish한 메시지는 다시 검증하지 않고 Accept합니다. Initial sync 중 외부 block은 Ignore합니다. 이 둘은 block 내용을 보기 전에 갈립니다." },
-  { label: "형식 복원", summary: "decode 불가 → Reject", note: "Topic이 가리킨 fork-specific type으로 SSZ-Snappy를 decode합니다. Decode할 수 없거나 block type이 아니면 Reject합니다." },
-  { label: "중복과 시간", summary: "이미 본 block · 너무 이름 → Ignore", note: "같은 slot·proposer의 block을 이미 보았는지, slot 시간이 맞는지, block root가 DB나 pending queue에 있는지 확인합니다. 이미 본 block이나 너무 이른 block은 전파하지 않되 peer가 악의적이라고 단정하지 않습니다." },
-  { label: "finalized와 bad parent", summary: "bad parent → Reject · 처리한 후보 → Ignore", note: "Finalized 경계와 known-bad parent를 확인합니다. 같은 단계에서도 bad parent는 Reject, 이미 처리한 후보는 Ignore로 출구가 둘입니다." },
-  { label: "parent를 모를 때", summary: "pending queue + parent 요청 → Ignore", note: "Parent를 모르면 먼저 proposer signature를 확인하고 pending queue에 넣은 뒤 parent를 요청합니다. 우리 노드에 아직 없는 정보 때문이므로 현재 전파 판정은 Ignore입니다." },
-  { label: "비싼 합의 검사", summary: "invalid signature · proposer → Reject", note: "Parent가 있으면 fork choice ancestry, block signature, proposer index와 fork별 execution·data 조건을 검사합니다. Invalid signature나 proposer index는 Reject입니다." },
-  { label: "Accept", summary: "ValidatorData → subscriber", note: "통과한 typed block을 msg.ValidatorData에 넣고 Accept를 반환합니다. 여기서 Accept는 전파 허용이며, state transition·fork choice는 subscriber 뒤의 다음 단계입니다." },
-  { label: "timeout wrapper", summary: "timeout과 함께 나온 Reject → Ignore", note: "위 일곱 단계를 감싸는 validation wrapper는 내부 timeout과 함께 나온 Reject를 Ignore로 바꿉니다. 우리 노드의 CPU·state lookup 지연을 보낸 peer의 잘못으로 둔갑시키지 않기 위해서입니다." },
+  { label: "발행과 수신", summary: "직접 발행 → Accept · 초기 동기화 중 수신 → Ignore", note: "직접 발행한 메시지는 재검사 없이 Accept로 처리한다. 초기 동기화 중에 이웃이 보낸 블록은 Ignore다. 둘 다 블록 내용을 읽기 전에 정한다." },
+  { label: "형식 확인", summary: "복원 불가 → Reject", note: "주제에 적힌 포크에 맞춰 SSZ-Snappy로 받은 자료를 읽는다. 복원할 수 없거나 블록 타입이 아니면 Reject다." },
+  { label: "중복과 시간", summary: "중복 또는 이른 도착 → Ignore", note: "슬롯과 제안자가 같은 블록을 이미 봤는지, 슬롯 시간이 맞는지 확인한다. 데이터베이스와 대기열에서 블록 루트도 찾는다. 중복이거나 너무 일찍 도착한 경우에는 전파하지 않고 이웃에게 책임을 묻지 않는다." },
+  { label: "확정 지점과 부모", summary: "부모 무효 → Reject · 이미 처리한 후보 → Ignore", note: "최종 확정된 지점과 부모 블록을 살핀다. 부모가 이미 무효로 판명됐다면 Reject다. 이미 처리한 후보라면 Ignore다." },
+  { label: "부모를 모를 때", summary: "대기열 등록과 부모 요청 → Ignore", note: "부모 블록을 모르면 제안자 서명을 확인한다. 검사를 통과한 B352를 대기열에 넣고 부모를 요청한다. 지금은 부모가 없어 Ignore로 처리한다." },
+  { label: "합의 규칙", summary: "잘못된 서명이나 제안자 번호 → Reject", note: "부모가 있으면 포크 선택 규칙에 따라 앞선 블록과의 관계를 확인한다. 서명과 제안자 번호, 포크별 실행 조건과 데이터 조건도 살핀다. 서명이나 제안자 번호가 잘못됐다면 Reject다." },
+  { label: "전파 허용", summary: "ValidatorData → 구독자", note: "검사를 통과한 블록을 msg.ValidatorData에 넣고 Accept를 돌려준다. 이제 이웃에게 전파할 수 있다. 노드 안에서는 구독자에게 넘긴 뒤에 상태 갱신과 포크 선택을 처리한다." },
+  { label: "제한 시간", summary: "시간 초과와 함께 나온 Reject → Ignore", note: "검사를 감싸는 함수는 시간 초과와 함께 나온 Reject를 Ignore로 바꾼다. 우리 노드의 CPU 처리나 상태 조회가 늦어진 탓일 수 있어서다." },
 ] as const;
 
 function Chip({ verdict, when, strong, dim }: { verdict: Verdict; when: string; strong: boolean; dim: boolean }) {
@@ -59,10 +59,10 @@ export default function BlockValidationBranchViz() {
   return (
     <SceneShell
       eyebrow="B352의 검증 경로"
-      title="일곱 단계마다 빠지는 출구가 있고, 출구마다 판정이 다릅니다"
-      description="한 줄이 본문 목록의 한 단계입니다. 오른쪽 칩은 그 단계에서 빠져나가는 조건과 판정입니다. Accept는 전파 허용, Reject는 전파 중단과 penalty 근거가 될 수 있음, Ignore는 전파하지 않되 peer를 탓하지 않음입니다."
-      note="단계 순서와 출구는 Prysm v7.3.1 기준 본문 설명을 따릅니다. 3단계와 6단계의 칩은 본문 판정 표의 예시를 해당 단계에 놓은 것입니다."
-      ariaLabel="beacon block gossip 검증 일곱 단계와 각 단계의 Accept, Reject, Ignore 출구"
+      title="B352를 전파해도 되는지 어느 단계에서 알 수 있을까?"
+      description="각 단계에서 검사를 끝내는 조건과 판정을 함께 읽는다. Accept면 전파할 수 있고 Reject면 전파를 멈추며 벌점이 따를 수 있다. Ignore면 전파를 멈추되 보낸 이웃에게 책임을 묻지 않는다."
+      note="Prysm v7.3.1이 처리하는 일곱 단계를 따른다. 3단계와 6단계에 각 판정의 예를 표시했다. 마지막에는 검사 시간이 초과된 경우를 따로 본다."
+      ariaLabel="비콘 블록의 전파 여부를 정하는 일곱 단계와 Accept, Reject, Ignore 판정"
       scenes={SCENES}
       compact
       render={(active) => {
@@ -110,7 +110,7 @@ export default function BlockValidationBranchViz() {
             <p className={`mt-2 flex flex-wrap items-center gap-1.5 px-1 text-[11px] leading-5 ${wrapperOn ? "" : "opacity-35"}`}>
               <span className="font-bold">wrapper:</span>
               <span className="font-mono font-black" style={{ color: COLOR.Reject }}>Reject</span>
-              <span className="text-muted-foreground">+ 내부 timeout →</span>
+              <span className="text-muted-foreground">+ 시간 초과 →</span>
               <span className="font-mono font-black" style={{ color: COLOR.Ignore }}>Ignore</span>
             </p>
           </div>

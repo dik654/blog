@@ -6,11 +6,11 @@ import SceneShell from "./SceneShell";
  * 두 노드의 도착 순서와 같은 라운드 안의 정렬 규칙(작성자 이름순)은 설명용 가정입니다.
  */
 const SCENES = [
-  { label: "같은 인증서", summary: "두 노드 모두 1A · 1D · 2B", note: "노드 A와 노드 B가 받은 인증서 집합은 같습니다. 2B는 1라운드의 1A와 1D를 부모로 가리킵니다(앞 그림의 부모 1B는 단순화를 위해 생략)." },
-  { label: "도착 순서", summary: "A: 1A 먼저 · B: 1D 먼저", note: "네트워크 지연 때문에 같은 인증서도 노드마다 다른 순서로 도착할 수 있습니다(이 순서는 가정)." },
-  { label: "도착순 출력", summary: "두 노드 출력 불일치", note: "도착한 순서대로 내보내면 A는 1A를, B는 1D를 먼저 출력합니다. 같은 인증서를 받고도 순서가 갈립니다." },
-  { label: "규칙으로 정렬", summary: "두 노드 모두 1A → 1D → 2B", note: "라운드처럼 모든 정직한 노드가 다시 계산할 수 있는 값으로 정렬하면 도착 순서와 무관하게 같은 순서가 나옵니다. 같은 라운드 안의 작성자 이름순은 설명용 가정입니다." },
-  { label: "중복 없음", summary: "이미 출력한 인증서는 건너뜀", note: "다음 지도자의 인과 과거에 1A·1D·2B가 다시 들어 있어도 이미 출력했으므로 내보내지 않고, 아직 출력하지 않은 인증서만 이어 붙입니다." },
+  { label: "같은 인증서", summary: "두 노드 모두 1A · 1D · 2B", note: "노드 A와 B가 같은 인증서를 받았다. 2B는 1라운드의 1A와 1D를 부모로 가리킨다. 앞 그림의 또 다른 부모인 1B는 설명을 위해 생략했다." },
+  { label: "도착 순서", summary: "A: 1A 먼저 · B: 1D 먼저", note: "이 예에서는 네트워크 지연 때문에 A가 1A를, B가 1D를 먼저 받았다고 가정한다." },
+  { label: "도착순 출력", summary: "두 노드 출력 불일치", note: "도착한 대로 내보내면 A는 1A를, B는 1D를 먼저 출력한다. 같은 인증서를 받고도 출력은 달라진다." },
+  { label: "규칙으로 정렬", summary: "두 노드 모두 1A → 1D → 2B", note: "라운드처럼 모든 노드가 확인할 수 있는 값을 기준으로 정렬하면 순서가 같아진다. 같은 라운드에서는 작성자 이름순으로 놓는다고 가정했다." },
+  { label: "중복 없음", summary: "이미 출력한 인증서는 건너뜀", note: "다음 지도자에서 부모를 따라가다 이미 출력한 1A, 1D, 2B를 다시 만나더라도 건너뛴다. 아직 출력하지 않은 인증서만 이어 붙인다." },
 ] as const;
 
 const ARRIVAL = { A: ["1A", "1D", "2B"], B: ["1D", "1A", "2B"] } as const;
@@ -64,12 +64,12 @@ export default function ArrivalOrderViz() {
   return (
     <SceneShell
       eyebrow="설명용 예시 · 인증서 3개"
-      title="도착 순서로 출력하면 같은 인증서도 노드마다 다르게 나옵니다"
-      description="인증서 이름은 앞 DAG 그림을 따릅니다(1A = 1라운드 작성자 A, 1D = L1). 빨간 칸은 같은 자리에서 두 노드가 어긋난 출력, 파란 칸은 규칙으로 정렬해 두 노드가 같아진 출력입니다."
+      title="받은 차례로 내보내면 노드마다 출력이 달라진다"
+      description="1A는 1라운드에 A가 작성한 인증서다. 1D는 L1이다. 도착순으로 읽어서 결과가 갈린 칸은 빨간색, 정렬한 뒤 순서가 맞는 칸은 파란색이다."
       ariaLabel="두 노드가 같은 인증서를 다른 순서로 받을 때 도착순 출력과 규칙 기반 출력 비교"
       scenes={SCENES}
       render={(active) => (
-        <div className="grid min-w-0 grid-cols-2 gap-2 sm:gap-4">
+        <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4">
           <NodeColumn name="A" active={active} />
           <NodeColumn name="B" active={active} />
         </div>

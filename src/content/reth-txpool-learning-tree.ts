@@ -42,11 +42,11 @@ export const RETH_TXPOOL_NODES = [
     shortTitle: "TxPool 검증",
     track: "practice",
     mapLabel: "Flood·reprice·reorg 대조",
-    question: "TxPool 정책 변경을 운영에 적용하려면 어떤 입력과 상태 전이를 재생해야 할까요?",
+    question: "기준 블록이 바뀌었을 때 거래 대기열이 올바른 순서로 복원됐는지 어떻게 확인할까?",
     parentHref: "/cs/blockchain/reth-txpool#return-map",
     parentLabel: "TxPool의 검증·서브풀·builder·reorg 메커니즘",
     closure:
-      "TxPool 변경은 처리량이나 pool 크기 하나로 승인하지 않습니다. 같은 head 일정과 거래 corpus에서 admission 결과, subpool 이유, replacement, builder-visible 순서와 reorg 재주입 결과를 기준 구현에 대조합니다. 정확성·bounded memory·restart·rollback을 통과한 run에서만 비용을 비교하며, 측정 전 결정은 proposed로 남깁니다.",
+      "같은 순서로 기준 블록을 바꾸고 같은 거래를 넣는다. 거래별 접수 결과와 분류 이유, 교체 여부, 빌더에게 보이는 순서, 체인이 바뀐 뒤 다시 넣은 거래를 기준 구현과 대조한다. 처리량이나 대기열 크기만으로 변경을 승인할 수 없다. 정확성, 메모리 한도, 재시작과 이전 상태 복원을 확인한 실행끼리만 자원 사용량을 비교한다. 측정 전에는 제안 단계(proposed)로 남긴다.",
     anchors: [
       { href: "/cs/blockchain/reth-txpool#validation", label: "Valid·Invalid·Error 검증 결과" },
       { href: "/cs/blockchain/reth-txpool#classification", label: "네 서브풀 분류 조건" },

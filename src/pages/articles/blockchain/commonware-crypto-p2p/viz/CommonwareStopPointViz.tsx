@@ -115,8 +115,8 @@ function StageStrip({ stages, marks, token }: { stages: readonly (readonly [stri
 function ResultRow({ left, right }: { left: string; right: string }) {
   return (
     <div className="mt-3 grid grid-cols-2 gap-px bg-border p-px text-[11px] leading-4 sm:text-xs sm:leading-5">
-      <p className="min-w-0 break-keep bg-background p-2 sm:min-h-[3.75rem] sm:p-2.5"><strong className="block font-mono text-[10px] text-primary">CALLER가 받는 것</strong>{left}</p>
-      <p className="min-w-0 break-keep bg-background p-2 sm:min-h-[3.75rem] sm:p-2.5"><strong className="block font-mono text-[10px] text-primary">실제로 일어난 일</strong>{right}</p>
+      <p className="min-w-0 wrap-anywhere bg-background p-2 sm:min-h-[3.75rem] sm:p-2.5"><strong className="block font-mono text-[10px] text-primary">전송을 요청한 쪽의 결과</strong>{left}</p>
+      <p className="min-w-0 wrap-anywhere bg-background p-2 sm:min-h-[3.75rem] sm:p-2.5"><strong className="block font-mono text-[10px] text-primary">실제로 일어난 일</strong>{right}</p>
     </div>
   );
 }
@@ -124,50 +124,50 @@ function ResultRow({ left, right }: { left: string; right: string }) {
 /* ---------- 2. Local submission: caller result vs actual ---------- */
 
 const SUBMIT_STAGES = [
-  ["SENDER", "size 검사 · recipient별 rate"],
-  ["ENCODE", "channel + payload 한 번 encode"],
-  ["ROUTER MAILBOX", "공유 router mailbox"],
-  ["RELAY", "연결된 recipient의 relay"],
-  ["HIGH · LOW QUEUE", "relay의 bounded queue"],
-  ["BOB", "decode 이후 단계"],
+  ["SENDER", "크기와 상대별 한도 확인"],
+  ["ENCODE", "채널과 원문을 한 번에 기록"],
+  ["ROUTER MAILBOX", "공용 대기열"],
+  ["RELAY", "연결된 상대의 중계 경로"],
+  ["HIGH · LOW QUEUE", "우선순위에 따른 대기열"],
+  ["BOB", "메시지 읽기와 수신"],
 ] as const;
 
 const SUBMIT_SCENES = [
   {
-    label: "Router가 돌고 Bob이 연결됨",
-    summary: "local 접수까지만 확인",
+    label: "라우터가 동작하고 Bob이 연결된 경우",
+    summary: "Alice 쪽 접수만 확인",
     marks: ["pass", "pass", "pass", "pass", "pass", "none"] as const,
     token: 4,
-    left: "실제로 시도한 recipient 목록과 local admission 결과",
-    right: "m7 frame이 Bob relay의 high 또는 low queue에 들어가고, 그 결과는 router actor 안에서 소비됩니다.",
-    note: "가장 순조로운 경우에도 최초 caller에게 Bob receipt는 돌아오지 않습니다.",
+    left: "전송을 시도한 상대 목록과 Alice 쪽의 접수 결과",
+    right: "m7이 우선순위에 따라 Bob과 연결된 중계 경로의 대기열에 들어갔다. 이 결과는 라우터 안에서 처리한다.",
+    note: "이 순서대로 전달돼도 Bob이 받았다는 응답이 Alice의 전송 함수에 돌아오지는 않는다.",
   },
   {
-    label: "모든 recipient가 rate-limited",
+    label: "모든 상대의 전송 한도를 채운 경우",
     summary: "가장 이른 재시도 시각",
     marks: ["stop", "skip", "skip", "skip", "skip", "skip"] as const,
     token: 0,
-    left: "check가 돌려주는 가장 이른 재시도 시각",
-    right: "Recipient별 rate limiter가 모두 막혀 있어 이 send는 rate 검사 단계에서 멈춥니다.",
-    note: "Rate limit은 recipient별로 따로 소비됩니다. 모두 막혔을 때만 이 결과가 나옵니다.",
+    left: "check가 돌려준 가장 이른 재시도 시각",
+    right: "모든 상대에게 보낼 수 있는 양을 다 써서 전송 한도를 확인하는 단계에서 멈췄다.",
+    note: "한도는 상대별로 따로 쓴다. 모든 상대의 한도를 채웠을 때 이 결과가 나온다.",
   },
   {
-    label: "Router가 시작되기 전",
-    summary: "Ok인데 frame 없음",
+    label: "라우터가 시작되기 전",
+    summary: "Ok를 반환했지만 보낸 데이터는 없음",
     marks: ["pass", "stop", "skip", "skip", "skip", "skip"] as const,
     token: 0,
     left: "Feedback::Ok",
-    right: "연결된 peer가 아직 없으므로 encode로 frame을 만들지도, router mailbox에 enqueue하지도 않습니다.",
-    note: "가장 헷갈리는 자리입니다. 이때의 Ok는 Bob이 받았다는 뜻이 아닙니다.",
+    right: "연결된 상대가 아직 없다. 전송할 프레임을 만들지도, 라우터 대기열에 넣지도 않는다.",
+    note: "이때 Ok가 나와도 Bob이 받은 메시지는 없다.",
   },
   {
-    label: "Router는 돌지만 Bob 미연결",
-    summary: "relay를 찾지 못함",
+    label: "라우터는 동작하지만 Bob과 연결되지 않은 경우",
+    summary: "중계 경로를 찾지 못함",
     marks: ["pass", "pass", "pass", "stop", "skip", "skip"] as const,
     token: 2,
-    left: "실제로 시도한 recipient 목록과 local admission 결과 · remote acknowledgement는 없음",
-    right: "Router는 현재 연결된 recipient만 relay를 찾으므로 Bob 몫의 frame은 relay로 가지 않습니다.",
-    note: "본문은 offline recipient를 local 접수 뒤의 delivery 실패로 분류합니다.",
+    left: "전송을 시도한 상대 목록과 Alice 쪽 접수 결과만 확인",
+    right: "라우터는 연결된 상대의 중계 경로만 찾는다. Bob에게 보낼 프레임은 중계되지 않는다.",
+    note: "이때는 Alice가 접수한 뒤 Bob에게 전달하는 단계에서 멈췄다.",
   },
 ] as const;
 
@@ -175,10 +175,10 @@ export function CommonwareLocalSubmissionViz() {
   return (
     <SceneShell
       eyebrow="Alice의 send가 끝나는 지점"
-      title="Caller가 받는 결과와 m7이 실제로 간 곳은 다를 수 있습니다"
-      description="✓ 통과 · ✕ 멈춘 곳 · 흐린 칸은 미도달 · m7은 payload가 있는 마지막 칸입니다."
-      note="m7과 channel 7은 글 안의 설명용 이름입니다. 어느 경우에도 caller가 Bob receipt를 받지는 않습니다."
-      ariaLabel="Alice send의 네 가지 경우에서 caller 결과와 실제 m7 위치 비교"
+      title="Alice가 받은 결과와 m7이 실제로 도착한 곳을 대조한다"
+      description="통과한 칸에 ✓, 멈춘 칸에 ✕를 표시한다. 아직 가지 않은 곳은 흐리다. m7은 데이터가 있는 마지막 칸에 표시한다."
+      note="m7과 7번 채널은 예시다. 어느 경우에도 Alice의 전송 함수가 Bob의 수신 확인을 돌려주지는 않는다."
+      ariaLabel="네 가지 상황에서 전송 결과와 실제 m7의 위치 비교"
       scenes={SUBMIT_SCENES}
       render={(active) => {
         const scene = SUBMIT_SCENES[active];
@@ -196,73 +196,73 @@ export function CommonwareLocalSubmissionViz() {
 /* ---------- 3. Failure stop points ---------- */
 
 const PATH_STAGES = [
-  ["SESSION", "identity · timestamp · signature · AEAD"],
-  ["LOCAL SUBMISSION", "Alice rate · router mailbox"],
-  ["DELIVERY", "Bob 연결 · relay queue"],
-  ["BOB PEER ACTOR", "decode · channel 등록 검사"],
-  ["CHANNEL INBOX", "bounded inbound mailbox"],
+  ["SESSION", "신원 · 시각 · 서명 · AEAD"],
+  ["LOCAL SUBMISSION", "전송 한도와 라우터 대기열"],
+  ["DELIVERY", "Bob 연결과 중계 대기열"],
+  ["BOB PEER ACTOR", "데이터 읽기와 채널 등록 확인"],
+  ["CHANNEL INBOX", "용량이 정해진 수신함"],
   ["BOB APP", "Receiver → (Alice, m7)"],
 ] as const;
 
 const FAIL_SCENES = [
   {
-    label: "Session 실패",
-    summary: "session 없음",
+    label: "연결을 쓸 수 없는 경우",
+    summary: "세션 없음",
     stop: 0,
-    causes: "Wrong identity · 오래된 timestamp · signature·confirmation 불일치 · AEAD 오류",
-    remains: "Authenticated encrypted connection이 없습니다. AEAD 오류라면 counter를 되돌려 재동기화하지 않고 새 handshake로 connection을 다시 만듭니다.",
-    note: "본문은 네 가지를 모두 session 실패로 묶습니다.",
+    causes: "신원이나 시각이 맞지 않음 · 서명이나 확인값 불일치 · AEAD 오류",
+    remains: "사용할 수 있는 연결이 없다. AEAD 오류가 났다면 카운터를 되돌리지 않고 새로 연결해 상대를 다시 확인한다.",
+    note: "상대를 확인하는 도중에 멈추거나 열어 둔 연결을 종료한 경우다.",
   },
   {
-    label: "Local submission 실패",
-    summary: "Alice 노드 안",
+    label: "전송 요청을 접수하지 못한 경우",
+    summary: "Alice의 노드 안에서 중단",
     stop: 1,
-    causes: "Alice의 rate limit · router mailbox overflow",
-    remains: "m7은 Alice 노드를 떠나지 않았습니다. 이 실패는 Alice 노드 안의 상태입니다.",
-    note: "Bob 쪽 어느 칸에도 m7이 도달하지 않았습니다.",
+    causes: "Alice 쪽의 전송 한도 소진 · 라우터 대기열에 빈자리 없음",
+    remains: "m7은 Alice의 노드를 떠나지 못했다.",
+    note: "Bob 쪽에는 아직 m7이 도착하지 않았다.",
   },
   {
-    label: "Delivery 실패",
-    summary: "원격 확인 없음",
+    label: "전달이 멈춘 경우",
+    summary: "수신 응답 없음",
     stop: 2,
-    causes: "Offline recipient · relay queue overflow",
-    remains: "Alice는 local 접수까지 마쳤지만 Bob 쪽으로 가지 못했습니다. Caller가 remote acknowledgement로 이 실패를 확인하는 구조는 아닙니다.",
-    note: "Alice가 받은 결과만으로는 여기서 멈췄는지 알 수 없습니다.",
+    causes: "상대와 연결되지 않음 · 중계 대기열에 빈자리 없음",
+    remains: "Alice가 요청을 받았지만 m7은 Bob에게 도착하지 못했다. 전송 함수는 이 단계의 결과를 알려 주지 않는다.",
+    note: "Alice가 받은 결과만으로는 여기서 멈췄는지 알 수 없다.",
   },
   {
-    label: "Bob peer actor에서 멈춤",
-    summary: "peer actor 종료 가능",
+    label: "Bob의 노드에서 멈춘 경우",
+    summary: "연결 담당 작업 종료 가능",
     stop: 3,
-    causes: "미등록 channel · decode 오류",
-    remains: "Bob까지 bytes가 도착했지만 inbox에 들어가지 못했습니다. 이 오류는 peer actor를 끝낼 수 있습니다.",
-    note: "Peer actor를 끝낼 수 있다는 점이 다음 장면의 inbox overflow와 다릅니다.",
+    causes: "미등록 채널 · 메시지 해석 오류",
+    remains: "데이터는 Bob에게 도착했지만 수신함에 들어가지 못했다. 연결을 맡은 작업이 끝날 수 있다.",
+    note: "다음 장면처럼 수신함에 빈자리가 없을 때는 새로 온 한 건만 버린다.",
   },
   {
-    label: "Inbox가 가득 참",
-    summary: "새 message만 drop",
+    label: "수신함이 다 찬 경우",
+    summary: "새 메시지만 버림",
     stop: 4,
-    causes: "Full inbound inbox",
-    remains: "이미 들어 있던 message는 유지되고 새 도착만 버려집니다. Connection의 ping과 다른 channel 처리는 막히지 않습니다.",
-    note: "Bounded mailbox가 가득 찬 순간 새 enqueue만 Rejected됩니다.",
+    causes: "이 채널의 수신함에 빈자리 없음",
+    remains: "기존 메시지는 남고 새로 온 한 건만 버린다. 연결을 확인하는 핑과 다른 채널은 계속 처리한다.",
+    note: "수신함이 찬 순간에 새로 넣으려는 메시지에만 Rejected가 나온다.",
   },
   {
-    label: "End-to-end 확인이 필요하면",
-    summary: "operation ID + response",
+    label: "Alice가 수신 여부를 알아야 하는 경우",
+    summary: "작업 번호와 별도 응답",
     stop: -1,
-    causes: "실패 없음 · Receiver가 (Alice, m7) 반환",
-    remains: "Bob process 안의 receipt만 생겼습니다. Bob의 response도 같은 P2P 경로를 지나므로 duplicate·timeout은 Application 몫입니다.",
-    note: "남는 상태가 지점마다 달라 retry를 성공 boolean 하나로 설계할 수 없습니다.",
+    causes: "메시지 전달 성공 · Receiver가 (Alice, m7) 반환",
+    remains: "현재는 Bob의 프로그램만 수신을 확인했다. 응답도 같은 통신 경로로 가므로 중복과 시간 초과는 프로그램이 처리한다.",
+    note: "어디까지 처리했는지 확인한 뒤 재시도 여부를 정한다.",
   },
 ] as const;
 
 export function CommonwareFailureStopViz() {
   return (
     <SceneShell
-      eyebrow="실패가 멈춘 칸"
-      title="어디서 멈췄는지에 따라 남는 상태와 재시도 판단이 달라집니다"
-      description="칸은 m7이 지나는 순서입니다. ✓ 통과 · ✕ 실패가 멈춘 경계 · 흐린 칸은 미도달."
-      note="Session 실패 칸에는 연결을 여는 단계의 실패와, 연결 중 복호화에서 생기는 AEAD 오류를 본문 분류대로 함께 두었습니다."
-      ariaLabel="Commonware P2P 실패 다섯 종류가 멈추는 경계와 end-to-end 확인 방법"
+      eyebrow="전달이 멈춘 곳"
+      title="각 단계가 끝났는지 확인하고 다시 보낼지 정한다"
+      description="m7이 지나는 순서대로 읽는다. ✓는 통과, ✕는 중단을 뜻한다. 아직 도착하지 않은 칸은 흐리다."
+      note="첫 칸은 연결을 열지 못했거나 사용 중 AEAD 오류가 나서 그 연결을 끝낸 경우를 가리킨다."
+      ariaLabel="Commonware P2P의 전달이 멈추는 다섯 곳과 수신 확인 방법"
       scenes={FAIL_SCENES}
       render={(active) => {
         const scene = FAIL_SCENES[active];
@@ -276,8 +276,8 @@ export function CommonwareFailureStopViz() {
           <div className="min-w-0">
             <StageStrip stages={PATH_STAGES} marks={marks} token={-1} />
             <div className="mt-3 grid grid-cols-2 gap-px bg-border p-px text-[11px] leading-4 sm:text-xs sm:leading-5">
-              <p className="min-w-0 break-keep bg-background p-2 sm:min-h-[4.75rem] sm:p-2.5"><strong className="block font-mono text-[10px] text-primary">원인</strong>{scene.causes}</p>
-              <p className="min-w-0 break-keep bg-background p-2 sm:min-h-[4.75rem] sm:p-2.5"><strong className="block font-mono text-[10px] text-primary">남는 상태</strong>{scene.remains}</p>
+              <p className="min-w-0 wrap-anywhere bg-background p-2 sm:min-h-[4.75rem] sm:p-2.5"><strong className="block font-mono text-[10px] text-primary">원인</strong>{scene.causes}</p>
+              <p className="min-w-0 wrap-anywhere bg-background p-2 sm:min-h-[4.75rem] sm:p-2.5"><strong className="block font-mono text-[10px] text-primary">남는 상태</strong>{scene.remains}</p>
             </div>
           </div>
         );

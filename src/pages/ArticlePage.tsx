@@ -50,7 +50,9 @@ function ArticleHashAnchor() {
     const target = root?.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
     if (!root || !target) return;
     const header = root.querySelector("header");
-    const article = target.closest("article");
+    // 본문이 자체 <article>을 쓰기도 한다. 그 바깥의 글 머리까지 관찰해야
+    // 앞 글로 돌아왔을 때 큰 그림이 뒤늦게 나타나도 목표가 밀리지 않는다.
+    const article = (target.closest("[data-article-body]") ?? target).closest("article");
     let previousTop: number | undefined;
     let stopped = false;
     let timer: number | undefined;

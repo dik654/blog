@@ -128,10 +128,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "blockchain/prysm-gossipsub": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Prysm Gossipsub: 토픽과 메시지 검증",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "P7이 보낸 블록 B352의 알림 하나를 따라 주제, 압축된 자료와 전달 판정을 차례로 읽는다. 네 절의 그림과 코드가 같은 알림에 관한 것이므로 한 글로 둔다.",
+    "sharedGate": "공유할 이웃과 노드 안의 처리 대상을 구분하고 압축 전후의 숫자를 원본과 대조한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-30"
   },
   "blockchain/smr-theory": {
     "action": "keep",
@@ -860,7 +860,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/kohaku-provider": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-30",
     rationale:
       "공통 interface→Helios 기본/우회 경로→TxLog 정규화→TxSigner 분리는 한 getLogs 메커니즘입니다. Exact bundle 비교, failure injection, receipt waiting, rollback과 ADR은 환경별 판단이므로 실무 글로 분리했습니다.",
     sharedGate:
@@ -870,7 +870,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/kohaku-provider-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-30",
     rationale:
       "고정 bundle과 fixture, method별 value·error·provenance, receipt waiting, failure·rollback·ADR이 하나의 운영 채택 판단입니다.",
     sharedGate:
@@ -979,7 +979,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/commonware-crypto-p2p": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-30",
+    reviewedAt: "2026-12-30",
     rationale:
       "Channel 7의 payload m7 하나를 static-key bouncer, Syn·SynAck·Ack, Alice local router admission, connected relay, encrypted stream, Bob peer actor와 bounded channel inbox를 거쳐 Receiver 반환까지 추적합니다. Session, local submission, node-local receipt와 Application acceptance는 다른 상태지만 같은 payload의 한 전달 수명주기입니다. 이를 나누면 최초 send 결과와 최종 receipt의 차이를 다시 조립해야 하므로 한 개념 글로 유지합니다.",
     sharedGate:
@@ -1184,7 +1184,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-eip4844": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-30",
     rationale:
       "Blob B₀에서 C₀·π₀·h₀를 만들고 transaction과 sidecar로 나눈 뒤 개수·reference·KZG proof 세 조건으로 다시 결속하는 하나의 제출 검증 메커니즘입니다. Pool 입장, 저장 수명, Blob fee, reorg 재편입은 별도 자식 글이 맡으므로 이 글을 다시 나누면 같은 index 0 사례의 생성과 검증이 끊깁니다.",
     sharedGate:
@@ -1328,7 +1328,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-mev": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-30",
+    reviewedAt: "2026-12-30",
     rationale:
       "Parent P 위의 local payload L과 설명용 external bids 5·9·7이 준비되는 한 slot을 역할 분리, 병렬 readiness, Builder API header/body exchange, context validation, deadline-aware selection, blinded 서명과 non-delivery까지 이어서 추적합니다. 모두 같은 proposal decision을 서로 다른 owner가 통과시키는 연속 메커니즘이므로 한 개념 글에서 설명합니다.",
     sharedGate:
@@ -1356,7 +1356,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-txpool-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-30",
     rationale:
       "한 run manifest에서 transaction별 golden receipt를 만들고 invalid input·nonce gap·replacement flood·fee repricing·reorg·restart·resource pressure를 재생한 뒤 격리·rollback·재진입·ADR까지 잇는 하나의 운영 판단입니다. 이를 다시 나누면 같은 거래 hash의 fault와 복구 증거가 끊깁니다.",
     sharedGate:
@@ -5991,7 +5991,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/prysm-validator-client": "09d82ed7e96fc7e3",
   "blockchain/prysm-sync-committee": "8eab401ee245dcf2",
   "blockchain/prysm-p2p-libp2p": "b4d2de595cd2f5be",
-  "blockchain/prysm-gossipsub": "70c0aa84d6cda300",
+  "blockchain/prysm-gossipsub": "067c7ba68097dbe5",
   "blockchain/smr-theory": "7bf06e95a73395b6",
   "blockchain/pos-theory": "ce8c9b1317a17d0e",
   "ai/distributional-semantics": "a4b3b780b293eef3",
@@ -6390,8 +6390,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/helios-execution": "e7a08a3b04ec798c",
   "blockchain/helios-types": "ac327ec893149bbb",
   "blockchain/helios-config": "a3a0f1b145420093",
-  "blockchain/kohaku-provider": "c618f95fbc9f807c",
-  "blockchain/kohaku-provider-validation": "804e54d011802203",
+  "blockchain/kohaku-provider": "7a3c2585e8ffb185",
+  "blockchain/kohaku-provider-validation": "72693ab758f5a6e7",
   "blockchain/webcat-frontend-integrity": "335b1e7effeb03c3",
   "blockchain/prysm-ssz": "698e895c5078505e",
   "blockchain/prysm-bls": "7717d1a8a89962c8",
@@ -6408,7 +6408,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/evmos": "956caad14fb46e7d",
   "elections/electoral-systems": "c6ae57a3ba850261",
   "blockchain/commonware-broadcast": "a303185b57a86c61",
-  "blockchain/commonware-crypto-p2p": "103f1da613c0b664",
+  "blockchain/commonware-crypto-p2p": "2a012ce7664c4219",
   "blockchain/commonware-storage": "3cac9ac064196e9b",
   "blockchain/prysm-epoch-processing": "d14f81fb0358a356",
   "blockchain/prysm-block-processing": "0cb7ab194791ba76",
@@ -6432,7 +6432,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/reth-db-validation": "b296810f495a4e56",
   "blockchain/reth-eip1559": "aa7c2797c1317196",
   "blockchain/reth-eip1559-validation": "e21b16a6d37d03fc",
-  "blockchain/reth-eip4844": "09ce87a1594b772b",
+  "blockchain/reth-eip4844": "bccbd804c6c60c01",
   "blockchain/reth-payload-builder": "98fc89f899963eb1",
   "blockchain/reth-payload-builder-validation": "88b677c8d57c52fe",
   "blockchain/reth-provider": "b47bc69a45756eec",
@@ -6444,11 +6444,11 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/reth-precompiles": "b0f28136afa3c65f",
   "blockchain/reth-precompiles-validation": "14c03c644d7075e3",
   "blockchain/reth-exex": "76f31fdff1031cad",
-  "blockchain/reth-mev": "00911f7a3c5c6d4b",
+  "blockchain/reth-mev": "6ca2798caf7981c7",
   "blockchain/reth-rpc": "e6b27f68f77f8569",
   "blockchain/reth-sync": "f6543c9036f9c546",
   "blockchain/reth-txpool": "80af7d4af9313592",
-  "blockchain/reth-txpool-validation": "24da39c5ebf75b4c",
+  "blockchain/reth-txpool-validation": "294cb11fea47667a",
   "crypto/mpc": "7c625399710605d7",
   "gpu/cuda-basics": "cad50326c3a86f05",
   "gpu/gpu-arch-hopper": "178ef203ae455409",

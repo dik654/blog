@@ -9,25 +9,25 @@ const SCENES = [
     label: "최종 크기만 비교하면",
     short: "크기",
     summary: "기준 2건 = 후보 2건",
-    note: "같은 입력 뒤 두 구현의 pool에 남은 거래가 둘 다 2건이라고 해 봅니다(가정). 크기만 보면 차이가 없습니다.",
+    note: "같은 입력을 처리한 뒤 기준 구현과 후보 구현의 대기열에 각각 2건이 남았다고 하자. 건수만 보면 차이가 없다.",
   },
   {
     label: "T7이 들어간 칸이 다르면",
     short: "예 1 · 칸",
     summary: "BaseFee ≠ Pending",
-    note: "예 1. 기준은 T7을 BaseFee에, 후보는 Pending에 넣었다면 크기는 같아도 T7이 builder가 꺼내 보는 칸에 있는지가 달라집니다.",
+    note: "첫 번째 예에서 기준 구현은 T7을 BaseFee에, 후보 구현은 Pending에 넣었다. 건수는 같아도 후보 구현에서만 빌더가 T7을 꺼내 볼 수 있다.",
   },
   {
-    label: "builder가 본 순서가 다르면",
+    label: "빌더가 본 순서가 다르면",
     short: "예 2 · 순서",
     summary: "T7 → T8 ≠ T8 → T7",
-    note: "예 2. T8이 선행 거래 T7보다 먼저 builder에 보였다면 nonce 순서를 어긴 것입니다. pool 크기에는 드러나지 않습니다.",
+    note: "두 번째 예에서 빌더에게 T7보다 T8이 먼저 보이면 순번을 어긴 셈이다. 건수만 비교하면 이 차이를 놓친다.",
   },
   {
-    label: "hash별 receipt로 이으면",
-    short: "receipt",
-    summary: "첫 차이: T7의 칸 / 꺼낸 순서",
-    note: "결과를 transaction hash마다 기록하면 크기 줄은 같아도 예 1은 T7의 칸 줄에서, 예 2는 builder 순서 줄에서 첫 차이가 드러납니다.",
+    label: "거래 해시별로 기록하면",
+    short: "기록",
+    summary: "처음 다른 항목 · T7의 칸 또는 순서",
+    note: "거래 해시별로 결과를 기록한다. 첫 번째 예는 T7이 들어간 칸에서, 두 번째 예는 빌더가 거래를 꺼내는 순서에서 처음으로 차이가 드러난다.",
   },
 ] as const;
 
@@ -75,36 +75,36 @@ function Sequence({ title, order, warn }: { title: string; order: readonly strin
           </span>
         ))}
       </div>
-      <p className="mt-3 text-[10px] leading-4 text-muted-foreground">builder가 꺼낸 순서 (1번째 → 2번째)</p>
+      <p className="mt-3 text-[10px] leading-4 text-muted-foreground">빌더가 꺼낸 순서(1번째 → 2번째)</p>
     </div>
   );
 }
 
 const RECEIPT = [
-  ["pool 크기", "2건", "2건", true],
-  ["예 1 · T7의 subpool", "BaseFee", "Pending", false],
-  ["예 2 · builder 순서", "T7 → T8", "T8 → T7", false],
+  ["대기열 크기", "2건", "2건", true],
+  ["예 1 · T7의 칸", "BaseFee", "Pending", false],
+  ["예 2 · 조회 순서", "T7 → T8", "T8 → T7", false],
 ] as const;
 
 export default function SameSizeReceiptViz() {
   return (
     <SceneShell
-      eyebrow="최종 크기 vs 거래별 receipt"
-      title="pool 크기가 같아도 거래 하나의 칸과 순서는 다를 수 있습니다"
-      description="T7·T8은 Alice의 nonce 7·8 거래입니다. Pending은 builder가 꺼내 보는 칸, BaseFee는 수수료 상한이 현재 base fee보다 낮아 기다리는 칸, Queued는 앞 nonce가 비어 기다리는 칸, Blob은 blob 거래가 기다리는 칸입니다."
-      ariaLabel="기준 구현과 후보 구현의 pool 크기가 같아도 T7의 subpool과 builder 순서가 다를 수 있음을 보이는 비교"
-      note="두 어긋남은 본문이 든 서로 다른 예이며, 한 run에서 함께 일어났다는 뜻이 아닙니다."
+      eyebrow="대기열 크기와 거래별 기록"
+      title="두 건씩 남아도 거래가 들어간 칸과 순서는 다를 수 있다"
+      description="T7과 T8은 Alice의 7번과 8번 거래다. 빌더는 Pending에서 거래를 꺼낸다. 수수료 상한이 현재 기본 수수료보다 낮으면 BaseFee에서, 앞 순번이 비어 있으면 Queued에서 기다린다. Blob은 블롭 거래가 기다리는 칸이다."
+      ariaLabel="기준 구현과 후보 구현에 같은 건수가 남았을 때 T7의 대기 칸과 빌더가 보는 순서를 비교"
+      note="두 사례는 각각 다른 실행을 가정했다."
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">
           {active === 0 || active === 1 ? (
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid gap-2 min-[420px]:grid-cols-2">
               <PoolColumn title="기준 구현" t7Lane={active === 1 ? "BaseFee" : null} warn={false} />
               <PoolColumn title="후보 구현" t7Lane={active === 1 ? "Pending" : null} warn={active === 1} />
             </div>
           ) : null}
           {active === 2 ? (
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid gap-2 min-[420px]:grid-cols-2">
               <Sequence title="기준 구현" order={["T7", "T8"]} warn={false} />
               <Sequence title="후보 구현" order={["T8", "T7"]} warn />
             </div>

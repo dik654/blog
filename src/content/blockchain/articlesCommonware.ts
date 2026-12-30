@@ -71,13 +71,18 @@ export const commonwareArticles: Article[] = [
   },
   {
     slug: "commonware-crypto-p2p",
-    title: "Commonware authenticated P2P: handshake · channel · quota",
+    title: "Commonware에서 Alice가 보낸 메시지를 Bob은 언제 받을까?",
     subcategory: "commonware",
     sections: [
-      { id: "overview", title: "known peer에서 authenticated channel까지" },
-      { id: "handshake", title: "Syn·SynAck·Ack와 timestamp gate" },
-      { id: "channel-quota", title: "channel routing·quota·priority mailbox" },
-      { id: "release", title: "failure·retry·release gate" },
+      { id: "overview", title: "Alice 쪽에서 접수한 m7은 Bob에게 도착했을까?" },
+      { id: "handshake", title: "서로 누구와 연결했는지 확인한다" },
+      { id: "local-submission", title: "Alice가 받은 전송 결과는 어디까지 알려 줄까?" },
+      { id: "channel-quota", title: "Bob의 7번 채널에 네 건이 차면 다섯 번째는 어떻게 될까?" },
+      { id: "bob-receipt", title: "Bob이 보낸 사람과 메시지를 함께 받는다" },
+      { id: "failure-boundaries", title: "메시지가 멈춘 곳에 따라 남는 기록이 다르다" },
+      { id: "evidence", title: "버전과 코드에서 확인할 수 있는 범위를 구분한다" },
+      { id: "self-check", title: "m7을 접수한 뒤 수신하기까지 무엇을 확인했을까?" },
+      { id: "return-map", title: "수신 기록을 확인한 뒤에도 남는 일" },
     ],
     component: () =>
       import("@/pages/articles/blockchain/commonware-crypto-p2p"),

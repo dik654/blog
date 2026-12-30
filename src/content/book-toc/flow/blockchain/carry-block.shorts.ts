@@ -20,10 +20,10 @@ export const BC_CARRY_BLOCK = {
     },
     {
       target: "blockchain/commonware-crypto-p2p", node: ["상대 확인", "새 연결", "확인한 상대"],
-      title: "어느 참여자에게서 왔을까?", subtitle: "새 연결 → 확인한 상대",
-      takeaway: "**상대 확인**은 블록에 대한 합의보다 앞선 통신 절차다.",
-      narration: "참여자 사이에서 연결을 맺을 때 확인할 정보와 그 위로 오가는 메시지를 구분한다.",
-      mentions: ["상대 확인"],
+      title: "어느 참여자에게서 메시지가 왔을까?", subtitle: "새 연결 → 확인한 상대",
+      takeaway: "**확인한 상대**의 공개 키와 메시지를 함께 받는다.",
+      narration: "Alice와 Bob이 새 연결을 열고 서로를 확인한다. Alice 쪽에서 전송 요청을 받은 때와 Bob의 프로그램이 7번 채널에서 메시지를 읽은 때를 나눠 본다.",
+      mentions: ["새 연결", "확인한 상대"],
     },
     {
       target: "blockchain/commonware-broadcast", node: ["원문 찾기", "자료 식별값", "찾아낸 블록"],

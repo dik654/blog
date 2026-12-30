@@ -93750,38 +93750,38 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-mev": {
     entryLevel: true,
     entryNote:
-      "같은 slot에 local payload와 설명용 value 5·9·7 external bids가 도착하는 예에서 시작합니다. PBS·relay·blinded block을 미리 안다고 가정하지 않습니다.",
+      "한 슬롯에 로컬 후보와 값이 5·9·7인 외부 제안이 모였다고 하자. 값은 설명용이다. 제안자와 빌더의 분리(PBS), 중계자, 블라인드 블록을 처음 접해도 이 예를 따라갈 수 있다.",
     coreIdea:
-      "Reth local payload는 execution-client fallback이고 external builder·relay·mev-boost는 별도 trust boundary입니다. Proposer는 advertised value보다 context validity·delivery deadline을 먼저 확인해야 합니다.",
+      "Reth가 자체적으로 준비한 본문은 서명 전까지 대안이 된다. 외부 빌더, 중계자, mev-boost가 맡은 단계는 따로 확인한다. 제안자는 제안값을 비교하기 전에 요청 조건을 충족하고 제때 본문을 받을 수 있는지 살핀다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "mev-role-trust-boundary",
-        role: "Searcher·builder·relay·proposer·EL owner를 분리합니다.",
+        role: "거래 묶음을 찾는 검색자, 빌더, 중계자, 제안자와 실행 클라이언트의 역할을 나눈다.",
       },
       {
         id: "mev-local-external-payload-race",
-        role: "Local fallback과 external bid를 deadline까지 병렬 준비합니다.",
+        role: "마감까지 로컬 후보를 준비하면서 외부 제안도 받는다.",
       },
       {
         id: "builder-api-blinded-delivery-lifecycle",
-        role: "Header bid에서 payload delivery까지 연결합니다.",
+        role: "헤더를 담은 제안서를 받은 뒤 본문이 도착할 때까지 따라간다.",
       },
       {
         id: "mev-bid-validation-context",
-        role: "Value 비교 전 signature·slot·parent·fork를 검증합니다.",
+        role: "값을 비교하기 전에 서명, 슬롯, 부모 블록과 포크를 확인한다.",
       },
       {
         id: "mev-deadline-aware-selection",
-        role: "유효하고 제때 온 bid만 value로 선택합니다.",
+        role: "제때 도착해 검사를 통과한 제안끼리 값을 비교한다.",
       },
       {
         id: "mev-private-orderflow-surface",
-        role: "Searcher bundle API를 proposer API와 분리합니다.",
+        role: "검색자가 거래 묶음을 보내는 창구와 제안자가 쓰는 창구를 구분한다.",
       },
       {
         id: "reth-mev-release-gate",
-        role: "Relay failure와 local fallback parity를 검사합니다.",
+        role: "중계자의 응답에 문제가 생겼을 때 로컬 후보로 전환한 결과를 기준 기록과 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -93789,92 +93789,92 @@ export const ARTICLE_LEARNING: Readonly<
         id: "mev-role-trust-boundary",
         sectionId: "roles",
         intuition:
-          "물건을 만드는 사람, 가격표를 중개하는 사람, 최종 선택하는 사람을 같은 회사로 가정하지 않습니다.",
+          "물건을 만드는 사람과 가격표를 전달하는 사람, 최종 선택을 하는 사람이 서로 다른 회사에서 일한다고 생각해 보자.",
         workedExample:
-          "Reth는 local payload, rbuilder는 external construction, relay는 bid/delivery mediation, mev-boost는 proposer-side aggregation을 맡습니다.",
+          "Reth는 로컬 본문을, rbuilder는 외부 후보를 만든다. 중계자는 제안서와 본문을 전달하고 제안자 쪽의 mev-boost는 응답을 모은다.",
         boundary:
-          "Reth crates 재사용이 external builder를 Reth node core로 만들지 않습니다.",
+          "외부 빌더가 Reth의 코드 묶음을 가져다 써도 Reth 노드와는 별도로 동작한다.",
       },
       {
         id: "mev-local-external-payload-race",
         sectionId: "builder-api",
         intuition:
-          "외부 택배를 기다리는 동안 자체 배송 준비를 멈추지 않습니다.",
+          "외부 택배를 기다리는 동안에도 직접 배송할 준비를 해 둔다.",
         workedExample:
-          "Local payload를 slot deadline까지 갱신하면서 relay bids를 받되 cutoff에는 한 proposal path를 확정합니다.",
+          "슬롯 기한에 맞춰 로컬 본문을 갱신하면서 중계자의 제안도 받는다. 결정을 내릴 시각이 오면 한 경로를 확정한다.",
         boundary:
-          "External high bid가 local readiness나 on-time body delivery를 보장하지 않습니다.",
+          "외부 제안의 값이 커도 로컬 후보가 준비됐는지, 본문이 제때 올지는 따로 확인해야 한다.",
       },
       {
         id: "builder-api-blinded-delivery-lifecycle",
         sectionId: "flashbots",
         intuition:
-          "내용물을 보기 전 봉인된 송장에 서명하고 나중에 정확한 상자를 받는 절차입니다.",
+          "상자 안을 보기 전에 송장에 서명하고 나중에 그 송장에 맞는 상자가 왔는지 확인하는 셈이다.",
         workedExample:
-          "Registration→getHeader→signed blinded block→getPayload를 같은 slot/parent/proposer에 연결합니다.",
+          "검증자 등록부터 getHeader, 블라인드 블록 서명, getPayload에 이르는 기록을 슬롯과 부모 블록, 제안자 정보로 연결한다.",
         boundary:
-          "Header bid 수신과 payload body delivery·actual payment는 서로 다른 성공 단계입니다.",
+          "헤더를 담은 제안서 수신, 본문 전달과 실제 지급 여부는 따로 확인한다.",
       },
       {
         id: "mev-bid-validation-context",
         sectionId: "validation",
         intuition:
-          "가장 비싼 가격표라도 다른 주문의 가격표면 비교 대상에서 제외합니다.",
+          "표시된 값이 아무리 커도 다른 주문에 붙은 가격표는 비교에서 뺀다.",
         workedExample:
-          "Value 9 bid가 wrong parent면 signature가 맞아도 invalid이고 value 7 valid bid가 남습니다.",
+          "값이 9인 제안은 서명이 맞아도 부모 블록이 다르면 제외한다. 검사를 통과한 값 7의 제안은 남는다.",
         boundary:
-          "Relay가 전달했다는 사실만으로 builder signature·fork fields·block validity를 신뢰하지 않습니다.",
+          "중계자가 전달한 뒤에도 빌더의 서명과 포크별 항목, 블록의 유효성을 확인한다.",
       },
       {
         id: "mev-deadline-aware-selection",
         sectionId: "selection",
         intuition:
-          "최고 가격이 아니라 제때 검증·배송 가능한 최고 가격을 고릅니다.",
+          "검사와 배송을 제때 마칠 수 있는 물건끼리만 가격표를 비교해 가장 큰 값을 고른다.",
         workedExample:
-          "5·7 valid와 9 invalid 중 7을 고르되 delivery 여유가 cutoff 아래면 local payload로 fallback합니다.",
+          "5와 7은 유효하고 9는 제외된다. 제때 받을 수 있다면 7을 고른다. 본문을 받을 시간이 모자라면 서명 전에 로컬 후보를 쓴다.",
         boundary:
-          "Argmax는 non-delivery·censorship·reorg·payment failure를 해결하지 않습니다.",
+          "최댓값을 골라도 본문 미전달, 거래 배제, 체인 교체나 지급 실패 가능성은 남는다.",
       },
       {
         id: "mev-private-orderflow-surface",
         sectionId: "private-orderflow",
         intuition:
-          "Searcher가 비공개 주문을 보내는 창구와 validator가 block header를 받는 창구를 나눕니다.",
+          "검색자가 비공개 거래를 보내는 창구와 검증자가 블록 헤더를 받는 창구를 구분한다.",
         workedExample:
-          "eth_sendBundle은 searcher auth/privacy/rate policy, getHeader/getPayload는 proposer-builder slot protocol을 사용합니다.",
+          "검색자가 쓰는 eth_sendBundle에는 별도 인증과 비공개 처리, 요청 빈도 정책이 적용된다. getHeader와 getPayload는 제안자와 빌더가 슬롯마다 주고받는 요청이다.",
         boundary:
-          "Private submission은 confidentiality·inclusion·non-censorship을 자동 보장하지 않습니다.",
+          "비공개로 맡겨도 기밀 유지, 블록 포함, 거래를 임의로 배제하지 않는다는 보장까지 생기지는 않는다.",
       },
       {
         id: "reth-mev-release-gate",
         sectionId: "failure-boundary",
         intuition:
-          "더 높은 수익 경로가 slot을 놓치지 않고 local fallback과 같은 유효 block을 제안할 때만 채택합니다.",
+          "외부 제안값이 높아도 슬롯을 놓치지 않고 로컬 경로와 마찬가지로 유효한 블록을 제안할 수 있어야 채택을 검토한다.",
         workedExample:
-          "No bid·wrong parent/signature·late high bid·relay split·non-delivery·fallback·reorg를 같은 schedule로 재생합니다.",
+          "같은 일정으로 일곱 경우를 재생한다. 제안 없음, 부모나 서명 불일치, 늦게 온 큰 값, 중계자 간 응답 차이, 본문 미전달, 로컬 후보 전환, 체인 교체다.",
         boundary:
-          "Advertised value나 relay latency만으로 realized value·proposal success·neutrality를 입증하지 않습니다.",
+          "제안값과 중계자의 응답 시간만으로는 실제 결과값, 제안 성공 여부, 중립성을 입증할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 separate",
-        relation: "Builder market의 caller·authority를 나눕니다.",
+        relation: "후보를 준비하고 전달하는 단계마다 누가 요청하고 누가 결정하는지 구분한다.",
         concepts: ["mev-role-trust-boundary", "mev-private-orderflow-surface"],
       },
       {
         label: "02 prepare",
-        relation: "Local payload와 external path를 함께 준비합니다.",
+        relation: "로컬 후보를 준비하면서 외부 제안도 받는다.",
         concepts: ["mev-local-external-payload-race"],
       },
       {
         label: "03 exchange",
-        relation: "Blinded header와 body delivery lifecycle을 잇습니다.",
+        relation: "블라인드 블록의 헤더를 고른 뒤 본문을 받는 과정을 확인한다.",
         concepts: ["builder-api-blinded-delivery-lifecycle"],
       },
       {
         label: "04 decide",
-        relation: "Context validation 뒤 deadline-aware value를 비교합니다.",
+        relation: "요청과 맞고 기한 안에 처리할 수 있는 제안끼리 값을 비교한다.",
         concepts: [
           "mev-bid-validation-context",
           "mev-deadline-aware-selection",
@@ -93882,7 +93882,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "05 verify",
-        relation: "Failure matrix 뒤 integration을 채택합니다.",
+        relation: "실패한 경우별로 결과를 대조한 뒤 연동 여부를 정한다.",
         concepts: ["reth-mev-release-gate"],
       },
     ],
@@ -93890,15 +93890,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Reth local builder·rbuilder·relay·mev-boost·proposer의 역할을 구분하세요.",
+          "Reth의 로컬 빌더, rbuilder, 중계자, mev-boost와 제안자는 각각 어떤 일을 할까?",
         answerChecklist: [
-          "Reth local payload",
-          "rbuilder external app",
-          "relay mediation",
-          "mev-boost aggregation",
-          "proposer selection",
-          "separate owners",
-          "failure boundaries",
+          "Reth가 준비하는 로컬 본문",
+          "외부 빌더 프로그램 rbuilder",
+          "중계자의 제안서와 본문 전달",
+          "mev-boost의 응답 취합",
+          "제안자의 선택",
+          "상태를 따로 관리하는 주체",
+          "단계별 실패 지점",
         ],
         requiredConcepts: ["mev-role-trust-boundary"],
         sectionId: "roles",
@@ -93906,30 +93906,30 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "External bids를 기다리면서 local payload를 유지해야 하는 이유를 설명하세요.",
+          "외부 제안을 기다리는 동안에도 로컬 후보를 계속 준비하는 이유는 무엇일까?",
         answerChecklist: [
-          "parallel readiness",
-          "slot deadline",
-          "no bid",
-          "invalid bid",
-          "non-delivery",
-          "cutoff",
-          "local fallback",
+          "두 경로의 동시 준비",
+          "슬롯 마감 시각",
+          "외부 제안이 없는 경우",
+          "유효하지 않은 제안",
+          "본문 미전달",
+          "경로를 결정할 시각",
+          "서명 전 로컬 후보로 전환",
         ],
         requiredConcepts: ["mev-local-external-payload-race"],
         sectionId: "builder-api",
       },
       {
         level: "basic",
-        question: "Builder API 네 단계를 caller와 함께 순서대로 설명하세요.",
+        question: "Builder API의 네 단계는 어떤 순서로 진행되며 각 단계에서 누가 요청할까?",
         answerChecklist: [
-          "validator registration",
-          "getHeader",
-          "signed blinded block",
-          "getPayload",
-          "relay/builder",
-          "slot/parent/proposer identity",
-          "distinct terminal outcomes",
+          "검증자 등록",
+          "헤더 요청(getHeader)",
+          "서명한 블라인드 블록",
+          "본문 요청(getPayload)",
+          "중계자와 빌더의 역할",
+          "슬롯과 부모 블록, 제안자 정보",
+          "단계별로 구분한 최종 결과",
         ],
         requiredConcepts: ["builder-api-blinded-delivery-lifecycle"],
         sectionId: "flashbots",
@@ -93937,15 +93937,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 value 5·9·7 bid 중 9가 wrong parent일 때 선택 결과를 계산하세요.",
+          "값이 5·9·7인 외부 제안 중 9만 부모 블록이 다르다면 어떤 후보가 남고 무엇을 고를까?",
         answerChecklist: [
-          "validate before value",
-          "9 removed",
-          "5/7 valid set",
-          "argmax 7",
-          "deadline check",
-          "advertised value",
-          "fallback remains",
+          "값보다 먼저 요청 조건 확인",
+          "부모가 다른 9 제외",
+          "유효한 값 5와 7",
+          "최댓값 7을 제시한 후보",
+          "기한 안에 처리할 수 있는지 확인",
+          "제안서에 적힌 값",
+          "서명 전까지 준비해 둔 로컬 후보",
         ],
         requiredConcepts: [
           "mev-bid-validation-context",
@@ -93955,15 +93955,15 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "No bid·invalid bid·payload non-delivery를 구분하세요.",
+        question: "외부 제안이 없거나, 검사에서 탈락하거나, 서명 뒤 본문이 오지 않은 경우에는 각각 무엇이 달라질까?",
         answerChecklist: [
-          "empty valid set",
-          "failed context/signature",
-          "after blinded signature",
-          "different timing",
-          "different metrics",
-          "local readiness",
-          "liveness impact",
+          "유효한 제안이 없는 경우",
+          "요청 조건 또는 서명 불일치",
+          "블라인드 블록 서명 뒤의 실패",
+          "실패한 시점의 차이",
+          "따로 기록할 측정값",
+          "로컬 후보 준비 여부",
+          "제때 블록을 제안할 수 있는지 확인",
         ],
         requiredConcepts: ["builder-api-blinded-delivery-lifecycle"],
         sectionId: "flashbots",
@@ -93971,15 +93971,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "eth_sendBundle과 getHeader가 같은 Flashbots API가 아닌 이유를 설명하세요.",
+          "eth_sendBundle과 getHeader를 같은 Flashbots API로 볼 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "searcher caller",
-          "private orderflow",
-          "proposer caller",
-          "Builder API",
-          "different auth",
-          "privacy",
-          "rate/inclusion contract",
+          "거래 묶음을 제출하는 검색자",
+          "비공개 거래 전달",
+          "헤더를 요청하는 제안자",
+          "제안자 쪽 Builder API",
+          "서로 다른 인증 조건",
+          "비공개 처리 범위",
+          "요청 빈도와 거래 포함 조건",
         ],
         requiredConcepts: ["mev-private-orderflow-surface"],
         sectionId: "private-orderflow",
@@ -93987,16 +93987,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "설명용 value 10 late bid와 value 7 on-time bid·local payload의 cutoff 결정을 설계하세요.",
+          "값이 10인 제안은 늦고 7인 제안은 제때 왔다면 결정 시각에 어떤 조건으로 외부 후보와 로컬 후보 중 하나를 고를까?",
         answerChecklist: [
-          "end-to-end deadline",
-          "validation time",
-          "delivery reserve",
-          "10 late excluded",
-          "7 valid",
-          "local ready",
-          "single decision fence",
-          "proposal timing",
+          "전체 과정의 기한",
+          "검사에 드는 시간",
+          "본문을 받을 여유",
+          "늦게 온 값 10 제외",
+          "값 7의 제안이 유효한지 확인",
+          "로컬 후보 준비 상태",
+          "한 경로만 확정하는 시점",
+          "블록을 제안할 시간",
         ],
         requiredConcepts: [
           "mev-deadline-aware-selection",
@@ -94007,17 +94007,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Relay 두 곳이 conflicting bids를 반환할 때 validation·dedupe·selection receipt를 설계하세요.",
+          "두 중계자의 제안이 서로 다를 때 검사와 중복 제거, 선택 결과를 어떻게 기록할까?",
         answerChecklist: [
-          "relay identity",
-          "request slot/parent/proposer",
-          "builder signature",
-          "fork schema",
-          "block hash",
-          "value",
-          "duplicate/conflict",
-          "arrival/deadline",
-          "chosen/fallback reason",
+          "응답을 보낸 중계자",
+          "요청한 슬롯과 부모 블록, 제안자",
+          "빌더의 서명",
+          "포크별 형식",
+          "블록 해시",
+          "제안값",
+          "중복과 불일치 구별",
+          "도착 시각과 기한",
+          "선택 또는 로컬 전환 사유",
         ],
         requiredConcepts: ["mev-bid-validation-context"],
         sectionId: "validation",
@@ -94025,16 +94025,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Blinded block 서명 뒤 non-delivery의 운영 대응과 한계를 설계하세요.",
+          "블라인드 블록에 서명한 뒤 본문이 오지 않으면 운영자가 확인할 수 있는 일과 되돌릴 수 없는 일은 무엇일까?",
         answerChecklist: [
-          "signed commitment",
-          "delivery timeout",
-          "relay/builder attribution",
-          "cannot freely swap body",
-          "slot liveness",
-          "metrics/reputation",
-          "future relay policy",
-          "local fallback timing caveat",
+          "서명으로 확정한 헤더",
+          "본문 전달 기한 초과",
+          "중계자와 빌더별 확인 사항",
+          "다른 본문으로 바꿀 수 없는 이유",
+          "해당 슬롯의 제안 가능 여부",
+          "측정값과 평판 기록",
+          "향후 중계자 정책",
+          "로컬 전환은 서명 전에 가능",
         ],
         requiredConcepts: [
           "builder-api-blinded-delivery-lifecycle",
@@ -94045,18 +94045,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "No bid·invalid·late·relay split·non-delivery·fallback·reorg release gate를 작성하세요.",
+          "제안 없음, 검사 탈락, 지각, 중계자 간 불일치, 본문 미전달, 로컬 후보 전환, 체인 교체를 배포 전에 어떻게 확인할까?",
         answerChecklist: [
-          "pinned specs/SHAs",
-          "same slot/parent",
-          "all seven cases",
-          "validation parity",
-          "selection receipt",
-          "proposal outcome",
-          "local readiness",
-          "realized value",
-          "rollback",
-          "performance last",
+          "고정한 규격과 커밋 식별값(SHA)",
+          "같은 슬롯과 부모 블록",
+          "일곱 가지 사례 전체",
+          "기준과 같은 검사 결과",
+          "후보 선택 기록",
+          "실제 제안 결과",
+          "로컬 후보 준비 여부",
+          "실제로 확인한 결과값",
+          "이전 버전 복구",
+          "성능은 마지막에 비교",
         ],
         requiredConcepts: ["reth-mev-release-gate"],
         sectionId: "failure-boundary",
@@ -94066,35 +94066,35 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Ethereum Builder Specifications",
         href: "https://github.com/ethereum/builder-specs/tree/78a5546d9d8253beabf7db8baf988a58abdec87f",
-        problem: "Proposer와 external builder 사이 blinded block exchange",
+        problem: "제안자와 외부 빌더가 블라인드 블록을 주고받는 과정을 확인한다.",
         contribution:
-          "Registration·header·blinded block·payload schemas와 endpoints",
+          "등록, 헤더, 블라인드 블록과 본문의 형식과 요청 경로를 확인한다.",
         assumptions: "Pinned commit·active fork·slot context",
         evidenceScope: "Builder API protocol",
         notClaim:
-          "Relay neutrality·delivery·payment·private bundle API를 보장하지 않음",
+          "중계자의 중립성, 본문 전달, 지급 결과나 비공개 거래 묶음 API에 관한 보장까지 담고 있지는 않다.",
         sectionId: "evidence",
       },
       {
         title: "Flashbots mev-boost source",
         href: "https://github.com/flashbots/mev-boost/tree/203bb9659eea613caefd198c67df4c6a8e6bf5d6",
-        problem: "여러 relay bid를 proposer-side에서 수집·선택",
+        problem: "제안자 쪽에서 여러 중계자의 제안을 모아 하나를 고른다.",
         contribution: "Pinned middleware implementation seam",
-        assumptions: "SHA·relay config·network timing 고정",
-        evidenceScope: "선택 snapshot의 relay aggregation",
+        assumptions: "커밋 식별값(SHA), 중계자 설정과 네트워크 시간 조건을 고정한다.",
+        evidenceScope: "선택한 버전에서 중계자 응답을 모으는 방식을 확인한다.",
         notClaim:
-          "Reth core ownership·relay neutrality·non-delivery 방지를 주장하지 않음",
+          "Reth 본체가 이 일을 맡는지, 중계자가 중립적인지, 본문 미전달을 막을 수 있는지는 이 자료로 확인할 수 없다.",
         sectionId: "evidence",
       },
       {
         title: "Flashbots rbuilder source",
         href: "https://github.com/flashbots/rbuilder/tree/6037fa728b13bf1806e16fff2586414216f6b8fa",
-        problem: "Reth crates 기반 external block construction",
-        contribution: "External builder application 구현 근거",
-        assumptions: "Pinned SHA·chain/fork·orderflow config 고정",
-        evidenceScope: "선택 snapshot의 builder architecture",
+        problem: "외부 빌더가 Reth의 코드 묶음을 사용해 블록을 조립한다.",
+        contribution: "외부 빌더 프로그램이 어떻게 동작하는지 확인할 때 쓴다.",
+        assumptions: "커밋 식별값(SHA), 체인과 포크, 거래를 받는 경로의 설정을 고정한다.",
+        evidenceScope: "선택한 버전의 빌더 구조를 확인한다.",
         notClaim:
-          "Reth node local payload와 동일 lifecycle이라고 주장하지 않음",
+          "Reth 노드가 로컬 본문을 만드는 과정과 같다고 가정하지 않는다.",
         sectionId: "evidence",
       },
     ],
@@ -95604,31 +95604,31 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-txpool-validation": {
     entryLevel: false,
     entryNote:
-      "Reth TxPool 개념 글의 Valid·Invalid·Error, 네 서브풀, sender-head ordering과 reorg 재주입을 이해했다고 가정합니다.",
+      "먼저 Reth TxPool에서 배운 세 가지 판정(Valid·Invalid·Error), 네 대기 칸, 계정별로 앞선 거래부터 꺼내는 순서, 체인이 바뀐 뒤 거래를 다시 넣는 과정을 떠올려 보자.",
     coreIdea:
-      "TxPool 변경은 고정한 거래 corpus와 canonical head 일정에서 admission 결과, subpool reason, replacement, builder-visible 순서와 bounded resource·restart·rollback parity를 통과한 뒤에만 채택합니다.",
+      "같은 거래를 같은 순서로 넣고 같은 일정으로 기준 블록을 바꾼다. 접수 결과, 분류 이유, 교체 여부와 빌더에게 보이는 순서가 기준 구현과 같아야 한다. 자원 한도를 지키고 재시작과 이전 버전 복구까지 확인한 뒤에만 변경안을 채택한다.",
     assumedKnowledge: [
       {
         id: "reth-txpool-admission-classification",
-        role: "입력 오류와 일시적인 dependency를 구분하는 기준으로 재사용합니다.",
+        role: "입력 자체의 오류와 상태 조회 등에서 일시적으로 생긴 오류를 구별한다.",
       },
       {
         id: "reth-txpool-subpool-state-machine",
-        role: "Head와 fee 변화 전후의 분류 parity를 검사합니다.",
+        role: "기준 블록과 수수료가 바뀌기 전후에 두 구현이 같은 칸으로 분류하는지 확인한다.",
       },
       {
         id: "reth-txpool-sender-head-ordering",
-        role: "Builder-visible 거래 순서의 기준선을 만듭니다.",
+        role: "빌더가 거래를 꺼내는 순서를 기준 구현에서 먼저 기록한다.",
       },
       {
         id: "reth-txpool-reorg-reinjection",
-        role: "Old-only transaction 재검증과 descendant 복구를 실험합니다.",
+        role: "옛 가지에만 남은 거래를 다시 검사하고 뒤따르는 거래가 복구되는지 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "reth-txpool-run-receipt",
-        role: "거래 입력부터 builder 노출까지 한 run evidence로 묶습니다.",
+        role: "거래를 받은 때부터 빌더에게 보일 때까지의 기록을 한 번의 실행 단위로 묶는다.",
       },
       {
         id: "reth-txpool-release-gate",
@@ -95640,32 +95640,32 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reth-txpool-run-receipt",
         sectionId: "baseline",
         intuition:
-          "Pool 크기 하나가 아니라 거래 hash마다 왜 거부·대기·선택됐는지를 같은 head와 순서에 연결합니다.",
+          "거래 해시마다 그때의 기준 블록과 도착 순서, 거부되거나 기다리거나 선택된 이유를 남긴다. 대기열 크기만 보면 이 차이를 놓친다.",
         workedExample:
-          "T7 receipt에 raw hash, arrival index, validation outcome, state block/hash, BaseFee reason, replacement와 builder yield index를 남깁니다.",
+          "T7의 기록에는 원본 해시, 도착 순번, 검사 결과, 참조한 블록과 해시, BaseFee로 분류한 이유, 교체 여부와 빌더가 꺼낸 순번을 남긴다.",
         boundary:
-          "이 receipt는 Reth가 기본 제공하는 단일 artifact 형식이라는 주장이 아니라 실험에서 만들 증거 묶음입니다.",
+          "이 기록은 실험에서 따로 모은다. Reth가 이 항목들을 한 파일로 제공한다고 가정하지 않는다.",
       },
       {
         id: "reth-txpool-release-gate",
         sectionId: "experiment",
         intuition:
-          "빠른 pool은 같은 입력과 head 변화에서 같은 accepted set·dependency·builder sequence를 만들고 memory와 rollback 한계를 지킬 때만 배포합니다.",
+          "속도가 빨라도 같은 입력과 블록 변화에서 받아들인 거래, 거래 간 의존 관계, 빌더가 보는 순서가 같아야 한다. 메모리 한도와 이전 버전 복구 조건도 지켜야 배포할 수 있다.",
         workedExample:
           "Invalid signature·nonce gap·replacement flood·fee repricing·reorg·restart·blob pressure를 base/candidate에 같은 schedule로 주입합니다.",
         boundary:
-          "Throughput·pool size·평균 latency 하나가 correctness·bounded memory·recovery를 대신하지 않습니다.",
+          "처리량과 대기열 크기, 평균 지연 시간만으로는 판정이 맞는지, 메모리 한도를 지키는지, 복구할 수 있는지 알 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 pin",
-        relation: "Release·정책·head schedule·corpus·runtime을 고정합니다.",
+        relation: "버전과 정책, 기준 블록이 바뀌는 일정, 시험 거래와 실행 환경을 고정한다.",
         concepts: ["reth-txpool-run-receipt"],
       },
       {
         label: "02 baseline",
-        relation: "거래별 outcome·subpool·builder golden receipt를 만듭니다.",
+        relation: "기준 구현에서 거래마다 판정 결과와 대기 칸, 빌더가 꺼낸 순서를 기록한다.",
         concepts: ["reth-txpool-run-receipt"],
       },
       {
@@ -95677,26 +95677,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "04 recover",
         relation:
-          "Admission을 제한하고 binary·config rollback 뒤 pool을 재구성합니다.",
+          "거래 접수를 제한하고 이전 실행 파일과 설정으로 돌아간 뒤 대기열을 다시 구성한다.",
         concepts: ["reth-txpool-release-gate"],
       },
       {
         label: "05 decide",
-        relation: "정확성·안전 뒤 비용을 비교해 ADR을 남깁니다.",
+        relation: "정확성과 자원 한도를 확인한 뒤 자원 사용량을 비교하고 결정 기록(ADR)을 남긴다.",
         concepts: ["reth-txpool-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "TxPool run manifest에 고정할 여섯 영역을 적으세요.",
+        question: "TxPool 실험에서 두 구현을 비교할 때 고정해야 할 여섯 가지 조건은 무엇일까?",
         answerChecklist: [
-          "Reth release/SHA",
-          "ChainSpec/forks",
-          "PoolConfig/price bump",
-          "head schedule",
-          "raw corpus/origin/order",
-          "runtime/builder",
+          "Reth 버전과 커밋 식별값(SHA)",
+          "ChainSpec과 활성 포크",
+          "PoolConfig와 교체 인상률",
+          "기준 블록이 바뀌는 일정",
+          "원본 거래 묶음과 출처, 도착 순서",
+          "실행 환경과 빌더",
         ],
         requiredConcepts: ["reth-txpool-run-receipt"],
         sectionId: "environment",
@@ -95704,14 +95704,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Validator, internal pool, maintenance task와 builder의 authoritative state를 구분하세요.",
+          "거래 검사기와 내부 대기열, 상태 갱신 작업과 빌더는 각각 어떤 상태를 관리할까?",
         answerChecklist: [
-          "validation outcome",
-          "sender/subpool/replacement",
-          "tracked head/fees",
-          "builder sequence",
-          "single writer",
-          "collector read-only",
+          "검사기의 거래 판정",
+          "내부 대기열의 발신자별 순서, 분류와 교체",
+          "상태 갱신 작업이 추적하는 기준 블록과 수수료",
+          "빌더가 거래를 읽는 순서",
+          "상태마다 변경 주체를 하나로 제한",
+          "수집기는 읽기만 수행",
         ],
         requiredConcepts: ["reth-txpool-release-gate"],
         sectionId: "ownership",
@@ -95719,15 +95719,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "T7 golden receipt에 남길 입력·검증·pool·소비 evidence를 적으세요.",
+          "T7이 도착한 때부터 빌더가 꺼낼 때까지 기준 기록에 무엇을 남겨야 할까?",
         answerChecklist: [
-          "raw hash/origin/order",
-          "outcome/reason",
-          "state block/hash",
-          "subpool/dependency",
-          "replacement/eviction",
-          "builder yield",
-          "mined/reorg event",
+          "원본 해시와 출처, 도착 순서",
+          "판정과 사유",
+          "참조한 상태의 블록과 해시",
+          "대기 칸과 선행 거래",
+          "교체와 제거",
+          "빌더가 꺼낸 순번",
+          "블록 포함과 체인 교체 기록",
         ],
         requiredConcepts: ["reth-txpool-run-receipt"],
         sectionId: "baseline",
@@ -95735,14 +95735,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Invalid signature와 state provider error를 같은 reject count로 합치면 안 되는 이유를 설명하세요.",
+          "잘못된 서명과 상태 조회 오류를 같은 거부 건수로 합치면 어떤 차이를 놓칠까?",
         answerChecklist: [
-          "invalid input",
-          "infrastructure error",
-          "not inserted",
-          "different retry",
-          "reason code",
-          "alert owner",
+          "유효하지 않은 입력",
+          "상태 조회 등 기반 환경의 오류",
+          "두 경우 모두 대기열에 넣지 않음",
+          "재시도 조건의 차이",
+          "사유 코드",
+          "알림을 받을 담당자",
         ],
         requiredConcepts: ["reth-txpool-release-gate"],
         sectionId: "experiment",
@@ -95750,14 +95750,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Base fee 42→20.5와 T7 mined 뒤 T8 전환을 fixture로 작성하세요.",
+          "기본 수수료가 42에서 20.5로 내리고 T7이 블록에 들어가면 T8은 어떻게 달라질까?",
         answerChecklist: [
-          "fixed head hashes",
-          "BaseFee→Pending",
-          "mined removal",
-          "nonce 7→8",
-          "T8 head",
-          "builder sequence",
+          "고정한 기준 블록 해시",
+          "BaseFee에서 Pending으로 이동",
+          "블록에 든 거래 제거",
+          "계정의 다음 순번이 7에서 8로 변경",
+          "T8이 선두가 됨",
+          "빌더가 꺼내는 순서",
         ],
         requiredConcepts: [
           "reth-txpool-run-receipt",
@@ -95768,14 +95768,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Pool parity 실패 뒤 격리·보존·rollback·재진입 순서를 적으세요.",
+          "대기열의 판정이 다르면 무엇부터 제한하고 보존하며, 어떻게 이전 버전으로 돌아가 다시 접수를 시작할까?",
         answerChecklist: [
-          "limit admission/propagation",
-          "preserve corpus/events",
-          "previous binary/config",
-          "canonical head",
-          "revalidate/reclassify",
-          "builder parity",
+          "접수와 전파 제한",
+          "시험 거래와 사건 기록 보존",
+          "이전 실행 파일과 설정 복원",
+          "검증한 기준 체인의 최신 블록",
+          "다시 검사하고 분류",
+          "빌더가 보는 결과 대조",
         ],
         requiredConcepts: ["reth-txpool-release-gate"],
         sectionId: "recovery",
@@ -95800,16 +95800,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "T7 commit 직후 reorg에서 old-only reinjection과 T8 dependency를 대조할 receipt를 설계하세요.",
+          "T7이 들어간 직후 블록이 교체되면 옛 가지에만 남은 이 거래를 다시 넣은 결과와 T8의 순서를 어떤 기록으로 비교할까?",
         answerChecklist: [
-          "old/new branch",
-          "new mined set",
-          "changed accounts",
-          "old-only T7",
-          "revalidation",
-          "T8 reclassification",
-          "dedupe",
-          "builder order",
+          "옛 가지와 새 가지",
+          "새로 포함된 거래 집합",
+          "상태가 바뀐 계정",
+          "옛 가지에만 남은 T7",
+          "새 상태에서 재검사",
+          "T8 재분류",
+          "중복 제거",
+          "빌더 조회 순서",
         ],
         requiredConcepts: [
           "reth-txpool-run-receipt",
@@ -95820,16 +95820,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Restart와 deep head drift 뒤 stale pool entry를 탐지하고 복구하는 절차를 설계하세요.",
+          "재시작했거나 기준 블록이 추적 범위를 넘어 바뀌었다면 오래된 항목을 어떻게 찾아 복구할까?",
         answerChecklist: [
-          "last seen block",
-          "max update depth",
-          "drift state",
-          "reload accounts",
-          "remove stale",
-          "next fees",
-          "restart receipt",
-          "no canonical data loss",
+          "마지막으로 확인한 블록",
+          "갱신을 추적할 최대 깊이",
+          "기준 블록과의 차이",
+          "계정 상태 다시 읽기",
+          "오래된 항목 제거",
+          "다음 블록의 수수료 조건",
+          "재시작 기록",
+          "기준 체인 자료 보존",
         ],
         requiredConcepts: ["reth-txpool-release-gate"],
         sectionId: "recovery",
@@ -95837,16 +95837,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "TxPool 변경의 채택·기각·재검토 조건을 ADR 형태로 작성하세요.",
+          "어떤 조건에서 TxPool 변경안을 채택하거나 기각하거나 다시 검토할지 결정 기록(ADR)에 어떻게 남길까?",
         answerChecklist: [
-          "proposed",
-          "outcome/subpool/order parity",
-          "bounded memory",
-          "restart/rollback",
-          "SLO unmeasured",
-          "one misclassification reject",
-          "version/config trigger",
-          "raw evidence",
+          "제안 단계(proposed)",
+          "판정과 대기 칸, 순서의 일치",
+          "메모리 한도",
+          "재시작과 이전 버전 복구",
+          "아직 측정하지 않은 서비스 목표(SLO)",
+          "한 건이라도 잘못 분류하면 기각",
+          "버전과 설정 변경 시 재검토",
+          "원본 증거 자료",
         ],
         requiredConcepts: [
           "reth-txpool-release-gate",
@@ -95859,12 +95859,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Reth v2.8.1 transaction-pool source",
         href: "https://github.com/paradigmxyz/reth/tree/v2.8.1/crates/transaction-pool",
-        problem: "TxPool policy 변경의 실제 state owner와 failure seam 고정",
+        problem: "TxPool 정책을 바꿀 때 상태를 관리하는 주체와 오류가 생긴 단계를 구분한다.",
         contribution:
           "Validator·subpool·best iterator·maintenance·tests baseline",
-        assumptions: "Reth v2.8.1·ChainSpec·PoolConfig·builder 고정",
-        evidenceScope: "선택 release의 implementation과 upstream tests",
-        notClaim: "대상 환경의 fault recovery·성능·채택 승인을 증명하지 않음",
+        assumptions: "Reth v2.8.1과 ChainSpec, PoolConfig, 빌더를 고정한다.",
+        evidenceScope: "해당 버전의 구현과 개발팀이 제공한 테스트를 확인한다.",
+        notClaim: "대상 환경의 장애 복구 결과, 성능과 변경 승인 여부는 이 자료로 확인할 수 없다.",
         sectionId: "evidence",
       },
     ],
@@ -169590,22 +169590,22 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/kohaku-provider": {
     entryLevel: true,
     entryNote:
-      "Provider·light client를 안다고 가정하지 않고 block 17의 getLogs 요청 하나에서 공통 interface, 실제 backend 경로와 signer authority를 분리합니다.",
+      "블록 17의 활동 기록 한 건을 읽으며 앱이 호출한 함수와 실제로 답한 곳을 구분한다. 기록을 읽는 역할과 서명도 구분한다.",
     coreIdea:
-      "Kohaku Provider는 여러 backend를 공통 API와 타입으로 정규화하지만 Helios 기본 getLogs와 execution-RPC 우회가 같은 검증 경로가 되는 것은 아닙니다.",
+      "Kohaku는 같은 함수로 로그 목록을 읽게 해 준다. 같은 블록 번호가 돌아와도 Helios가 답했는지 실행 RPC가 답했는지 알려면 호출 기록이 필요하다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "kohaku-provider-capability-surface",
-        role: "여러 backend의 공통 read/request method와 normalized result를 정의합니다.",
+        role: "제공자가 달라도 앱이 같은 함수로 같은 형식의 결과를 받는 과정을 살핀다.",
       },
       {
         id: "kohaku-provider-method-trust-provenance",
-        role: "getLogs가 Helios 또는 execution RPC 중 어느 경로를 지나는지 구분합니다.",
+        role: "로그에 답한 곳이 Helios인지 실행 RPC인지 구별한다.",
       },
       {
         id: "kohaku-provider-signer-read-boundary",
-        role: "Read-only provider와 sign/send authority를 분리합니다.",
+        role: "조회 기능과 서명 기능이 서로 다른 역할임을 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -169613,55 +169613,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "kohaku-provider-capability-surface",
         sectionId: "provider-interface",
         intuition:
-          "여러 backend 앞에 같은 호출 계약을 두고 hex와 선택 필드를 공통 타입으로 바꾸는 adapter interface입니다.",
+          "앱이 같은 이름으로 조회하도록 제공자마다 다른 호출 방법과 결과 표현을 맞춘다.",
         workedExample:
-          "block 17의 eth_getLogs 응답을 blockNumber·topics·data·address·선택적 logIndex가 있는 TxLog[]로 바꿉니다.",
+          "블록 17의 로그는 번호와 주제 목록, 데이터, 주소를 담고 있다. 순번이 있으면 그 값도 남겨 TxLog 배열로 돌려준다.",
         boundary:
-          "같은 method와 type은 같은 지원 범위·오류·finality·trust를 보장하지 않습니다.",
+          "조회 가능한 범위와 오류 처리, 최종 확정 여부와 검증 방식은 함수 이름만으로 알 수 없다.",
       },
       {
         id: "kohaku-provider-method-trust-provenance",
         sectionId: "getlogs-route",
         intuition:
-          "같은 getLogs라도 실제 답을 만든 backend와 검증 경로를 따로 추적하는 경계입니다.",
+          "화면에 같은 숫자가 보여도 답한 프로그램은 다를 수 있다. 어느 곳에서 어떤 검사를 거쳤는지 따로 본다.",
         workedExample:
-          "bypassLogs=false는 Helios client.request, true는 eth_getLogs만 executionRpc fetch를 사용합니다.",
+          "첫째 기록에서 Helios가 로그를 읽었다. 둘째 기록에서는 실행 RPC가 로그에 답했고 잔액은 Helios가 읽었다.",
         boundary:
-          "같은 TxLog[]나 Helios Provider 이름만으로 light-client verification을 증명할 수 없습니다.",
+          "제공자의 이름과 로그 배열의 자료형만으로는 누가 답을 확인했는지 알 수 없다.",
       },
       {
         id: "kohaku-provider-signer-read-boundary",
         sectionId: "provider-interface",
         intuition:
-          "장부를 읽는 계약과 사용자의 서명·전송 권한을 별도 interface로 나눕니다.",
+          "활동 기록을 읽는 기능과 사용자 승인이 필요한 서명 기능을 별개로 정의한다.",
         workedExample:
-          "EthereumProvider는 getLogs를 읽고 TxSigner만 signMessage·sendTransaction·getAddress를 제공합니다.",
+          "EthereumProvider의 getLogs로 기록을 읽는다. 주소 확인과 서명은 별도 인터페이스인 TxSigner가 맡는다.",
         boundary:
-          "TypeScript type 분리가 실제 key custody·사용자 승인·least authority를 runtime에서 강제하지 않습니다.",
+          "자료형을 나누는 일만으로 키 보관과 사용자 승인, 기능 제한을 강제할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 호출",
-        relation: "Application이 공통 getLogs를 호출합니다.",
+        relation: "앱이 블록 17의 로그를 요청한다.",
         concepts: ["kohaku-provider-capability-surface"],
       },
       {
         label: "01 경로",
-        relation: "Helios adapter가 기본 또는 우회 경로를 고릅니다.",
+        relation: "Helios 어댑터에서 로그를 읽은 곳을 확인한다.",
         concepts: ["kohaku-provider-method-trust-provenance"],
       },
       {
         label: "02 변환",
-        relation: "RPC log를 같은 TxLog[]로 정규화합니다.",
+        relation: "블록 번호를 큰 정수로 바꿔 같은 형식의 로그 목록을 만든다.",
         concepts: [
           "kohaku-provider-capability-surface",
           "kohaku-provider-method-trust-provenance",
         ],
       },
       {
-        label: "03 권한",
-        relation: "Read와 sign/send interface를 분리합니다.",
+        label: "03 역할",
+        relation: "조회 화면과 서명 기능을 분리한다.",
         concepts: ["kohaku-provider-signer-read-boundary"],
       },
     ],
@@ -169669,13 +169669,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Provider abstraction이 통일하는 것과 보장하지 않는 것을 설명하세요.",
+          "블록 17의 로그를 두 제공자에서 읽을 때 무엇이 같고 무엇은 다를 수 있을까?",
         answerChecklist: [
-          "common methods",
-          "normalized types",
-          "backend adapter",
-          "not same trust",
-          "not same availability",
+          "앱이 호출하는 함수가 같다.",
+          "로그의 자료형을 같은 형식으로 맞춘다.",
+          "어댑터가 제공자마다 다른 호출 방식을 맞춘다.",
+          "어떤 검사를 거쳤는지는 다를 수 있다.",
+          "같은 범위에서 항상 답을 얻을 수 있다고 보장하지 않는다.",
         ],
         requiredConcepts: ["kohaku-provider-capability-surface"],
         sectionId: "overview",
@@ -169683,25 +169683,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "bypassLogs=false와 true에서 eth_getLogs가 지나가는 backend를 비교하세요.",
+          "첫째 기록과 둘째 기록에서 로그와 잔액에 각각 누가 답했을까?",
         answerChecklist: [
-          "default false",
-          "Helios client",
-          "execution RPC fetch",
-          "other methods stay Helios",
+          "첫째 기록은 기본 설정을 썼다.",
+          "기본 경로에서는 Helios가 로그를 조회한다.",
+          "둘째 기록에서 로그에 답한 곳은 실행 RPC다.",
+          "둘째 기록에서도 잔액을 비롯한 다른 조회는 Helios가 맡는다.",
         ],
         requiredConcepts: ["kohaku-provider-method-trust-provenance"],
         sectionId: "getlogs-route",
       },
       {
         level: "basic",
-        question: "TxLog[] 정규화가 맞추는 것과 남기는 경계를 설명하세요.",
+        question: "로그를 TxLog[]로 변환한 뒤 무엇이 남고 무엇을 따로 찾아야 할까?",
         answerChecklist: [
-          "blockNumber",
-          "logIndex",
-          "same type",
-          "backend hidden",
-          "trust separate",
+          "블록 번호 blockNumber를 큰 정수로 바꾼다.",
+          "순번 logIndex가 있으면 숫자로 바꾸고 없으면 생략한다.",
+          "앱은 같은 자료형의 로그 배열을 받는다.",
+          "그 배열에서 어느 제공자가 응답했는지 알 수 없다.",
+          "거친 검사를 알아보려면 별도의 기록이 필요하다.",
         ],
         requiredConcepts: [
           "kohaku-provider-capability-surface",
@@ -169711,13 +169711,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "EthereumProvider와 TxSigner의 권한을 구분하세요.",
+        question: "조회 화면에서 EthereumProvider와 TxSigner의 역할은 어떻게 다를까?",
         answerChecklist: [
-          "read/request",
-          "signMessage",
-          "sendTransaction",
-          "type boundary",
-          "runtime policy separate",
+          "EthereumProvider는 기록 조회를 맡는다.",
+          "메시지 서명은 TxSigner의 별도 역할이다.",
+          "거래에 관한 권한도 조회 기능과 분리한다.",
+          "두 역할을 인터페이스로 구분한다.",
+          "실제 사용자의 승인은 앱이 따로 확인해야 한다.",
         ],
         requiredConcepts: ["kohaku-provider-signer-read-boundary"],
         sectionId: "provider-interface",
@@ -169725,13 +169725,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Helios adapter가 Provider를 반환하기 전에 확인하는 두 조건을 설명하세요.",
+          "앱이 Helios 제공자를 받기 전에 어떤 준비가 끝나야 할까?",
         answerChecklist: [
-          "executionRpc required",
-          "createClient",
-          "waitSynced",
-          "return after await",
-          "ongoing health separate",
+          "실행 노드의 주소인 executionRpc가 필요하다.",
+          "Helios 클라이언트를 만든다.",
+          "waitSynced로 초기 동기화를 기다린다.",
+          "동기화가 끝난 뒤에야 앱이 제공자를 받는다.",
+          "조회 시점의 상태는 따로 확인한다.",
         ],
         requiredConcepts: ["kohaku-provider-method-trust-provenance"],
         sectionId: "getlogs-route",
@@ -169739,13 +169739,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Type parity·semantic parity·trust parity가 각각 무엇인지 구분하세요.",
+          "자료형이 같은지, 같은 기록인지, 같은 검사를 거쳤는지는 어떻게 구별할까?",
         answerChecklist: [
-          "same TxLog type",
-          "same chain/block meaning",
-          "same verification path",
-          "three separate checks",
-          "provenance absent",
+          "두 결과 모두 TxLog 배열인지 살핀다.",
+          "같은 체인의 같은 블록을 가리키는지 대조한다.",
+          "두 결과가 실제로 거친 검사 경로를 확인한다.",
+          "세 항목을 따로 판단한다.",
+          "로그 배열에는 응답 경로가 기록되지 않는다.",
         ],
         requiredConcepts: ["kohaku-provider-method-trust-provenance"],
         sectionId: "normalization",
@@ -169753,14 +169753,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "getLogs는 execution RPC를 쓰고 balance는 Helios를 쓰는 한 요청 흐름을 method별 trust 표로 작성하세요.",
+          "로그는 실행 RPC가, 잔액은 Helios가 답한 기록을 비교하려면 무엇을 적을까?",
         answerChecklist: [
-          "method",
-          "adapter",
-          "backend",
-          "bypass flag",
-          "verification",
-          "policy verdict",
+          "로그와 잔액을 호출한 함수 이름을 구분한다.",
+          "각 함수에 연결한 어댑터 이름을 적는다.",
+          "실제로 응답한 곳을 기록한다.",
+          "로그에 적용된 경로 설정을 확인한다.",
+          "각 응답이 거친 검사를 확인한다.",
+          "함수별 기준에 맞는지 판단한다.",
         ],
         requiredConcepts: ["kohaku-provider-method-trust-provenance"],
         sectionId: "getlogs-route",
@@ -169768,14 +169768,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "반환값에 provenance 필드를 넣지 않는 현재 API에서 verified-only 정책을 강제할 위치를 제안하세요.",
+          "검사 경로를 확인한 값만 표시하는 화면에서 출처를 어떻게 확인할까?",
         answerChecklist: [
-          "configuration gate",
-          "wrapper/trace",
-          "method policy",
-          "fail closed",
-          "typed evidence",
-          "no type inference",
+          "요청 전에 허용한 설정인지 확인한다.",
+          "호출을 감싼 코드에서 실제 경로를 기록한다.",
+          "함수마다 요구하는 응답 경로를 정한다.",
+          "기록이 없으면 확인된 값으로 표시하지 않는다.",
+          "함수명과 경로, 판정 결과를 구분해 남긴다.",
+          "반환 자료형만으로 경로를 짐작하지 않는다.",
         ],
         requiredConcepts: ["kohaku-provider-method-trust-provenance"],
         sectionId: "normalization",
@@ -169783,13 +169783,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Helios 초기 동기화 뒤 client가 뒤처졌을 때 초기 waitSynced 통과만으로 현재 응답을 신뢰할 수 없는 이유를 설명하세요.",
+          "초기 동기화가 끝난 뒤에도 조회 시점의 기록이 필요한 이유는 무엇일까?",
         answerChecklist: [
-          "initial await",
-          "state can change",
-          "ongoing health",
-          "request evidence",
-          "no permanent guarantee",
+          "waitSynced는 제공자를 준비할 때 기다린다.",
+          "동기화 상태가 나중에 달라질 수 있다.",
+          "조회 시점의 상태를 살핀다.",
+          "해당 요청에 실제로 답한 곳을 확인한다.",
+          "처음 동기화했다는 사실이 이후 모든 응답을 보장하지는 않는다.",
         ],
         requiredConcepts: ["kohaku-provider-method-trust-provenance"],
         sectionId: "getlogs-route",
@@ -169797,14 +169797,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "TxSigner를 Provider와 같은 객체에 섞을 때 생기는 권한 확대 위험을 분석하세요.",
+          "활동 기록만 읽는 화면에서 서명 기능을 분리해야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "read caller",
-          "sign authority",
-          "user approval",
-          "key custody",
-          "retry/broadcast",
-          "least authority",
+          "화면에는 조회 기능만 필요하다.",
+          "서명은 별도 역할이다.",
+          "사용자 승인 여부를 앱이 확인한다.",
+          "키를 보관하는 일도 별도로 관리한다.",
+          "다시 조회할 때 중복 요청이 없도록 구별한다.",
+          "화면에 필요한 기능만 연결한다.",
         ],
         requiredConcepts: ["kohaku-provider-signer-read-boundary"],
         sectionId: "provider-interface",
@@ -169815,26 +169815,26 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Kohaku provider · 0.1.0-alpha.13",
         href: "https://github.com/ethereum/kohaku/tree/b4ad096ef738a06f3f7025aa2870875527f9e6c7/packages/provider",
         problem:
-          "여러 Ethereum backend를 같은 API로 호출하면서 method별 검증 경계를 잃지 않아야 합니다.",
+          "제공자가 달라도 공통 함수로 읽되 응답 경로는 구분해야 한다.",
         contribution:
-          "EthereumProvider·TxSigner, Helios adapter와 raw normalization을 구현합니다.",
+          "조회와 서명의 역할을 나누고 제공자마다 다른 로그 형식을 맞춘다.",
         assumptions:
-          "Package 0.1.0-alpha.13, commit b4ad096e와 실제 peer dependencies·configuration을 고정합니다.",
-        evidenceScope: "Pinned package source·README·CHANGELOG에 한정합니다.",
+          "0.1.0-alpha.13의 커밋 b4ad096e와 실제 의존 버전과 설정을 고정한다.",
+        evidenceScope: "이 버전의 패키지 소스와 안내 문서, 변경 이력을 근거로 삼는다.",
         notClaim:
-          "모든 backend의 동일 semantics·availability·privacy, production readiness 또는 audit 완료를 보장하지 않습니다.",
+          "모든 제공자의 결과와 가용성, 개인정보 보호 수준이 같거나 운영 준비와 감사가 끝났다고 볼 수 없다.",
         sectionId: "paper-kohaku-provider",
       },
       {
         title: "Kohaku Helios adapter · alpha.13",
         href: "https://github.com/ethereum/kohaku/blob/b4ad096ef738a06f3f7025aa2870875527f9e6c7/packages/provider/src/helios/index.ts",
         problem:
-          "Helios-backed Provider에서 sync 조건과 getLogs 우회 경로를 처리해야 합니다.",
+          "Helios가 준비된 시점과 로그에 답한 곳을 구별해야 한다.",
         contribution:
-          "executionRpc 검사, waitSynced, bypassLogs 분기와 raw adapter 연결을 구현합니다.",
-        assumptions: "같은 release와 실제 Helios config를 고정합니다.",
-        evidenceScope: "초기화와 getLogs 요청 경로입니다.",
-        notClaim: "Bypass 결과가 light-client verified라는 뜻은 아닙니다.",
+          "실행 노드 주소 확인과 동기화, 로그 요청 구분과 응답 변환을 보여 준다.",
+        assumptions: "같은 버전과 실제 Helios 설정을 기준으로 삼는다.",
+        evidenceScope: "제공자를 준비하는 과정과 로그 조회에 답하는 경로를 다룬다.",
+        notClaim: "실행 RPC에서 받은 로그를 Helios가 확인했다고 단정할 수 없다.",
         sectionId: "paper-kohaku-helios",
       },
     ],
@@ -169842,31 +169842,31 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/kohaku-provider-validation": {
     entryLevel: false,
     entryNote:
-      "Kohaku Provider의 공통 interface·getLogs 경로·정규화·signer 경계를 개념 앵커로 사용해 환경별 채택 판단만 다룹니다.",
+      "앞 글에서 본 조회와 응답 경로를 토대로 제공자 설정을 바꿀 때 필요한 시험과 복구 기준을 살핀다.",
     coreIdea:
-      "Provider bundle은 exact version과 fixture를 고정하고 value·typed error·provenance·receipt waiting·signer retry·rollback을 함께 검증한 뒤에만 채택 후보가 됩니다.",
+      "같은 입력에서 값과 오류, 응답 출처를 대조한다. 영수증 대기와 중복 여부, 이전 설정으로의 복구까지 확인하고 나서 채택 여부를 정한다.",
     assumedKnowledge: [
       {
         id: "kohaku-provider-capability-surface",
-        role: "공통 메서드와 반환 타입이 무엇을 맞추는지 전제로 사용합니다.",
+        role: "함수의 이름과 반환 자료형을 맞추는 방법을 앞 글에서 배웠다.",
       },
       {
         id: "kohaku-provider-method-trust-provenance",
-        role: "같은 메서드가 Helios와 execution RPC 중 어느 경로를 지나는지 구분합니다.",
+        role: "같은 로그도 실제로 응답한 곳은 다를 수 있음을 확인했다.",
       },
       {
         id: "kohaku-provider-signer-read-boundary",
-        role: "읽기와 서명·전송 권한을 별도 승인 단위로 나눕니다.",
+        role: "조회 화면과 지갑의 승인 기능을 구분한다.",
       },
     ],
     introducedHere: [
       {
         id: "kohaku-provider-release-gate",
-        role: "값·오류·경로·실패·rollback 뒤 pinned provider bundle을 채택합니다.",
+        role: "제공자 설정을 바꿨을 때 무엇을 확인하고 언제 되돌릴지 판단한다.",
       },
       {
         id: "kohaku-provider-receipt-wait-boundary",
-        role: "Receipt inclusion, timeout, in-flight RPC와 execution success·finality를 구분합니다.",
+        role: "영수증 발견과 시간 초과, 진행 중인 조회와 실행 결과를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -169874,72 +169874,72 @@ export const ARTICLE_LEARNING: Readonly<
         id: "kohaku-provider-release-gate",
         sectionId: "experiment",
         intuition:
-          "같은 입력과 source bundle을 경로별로 재생해 정답과 실제 출처를 함께 대조하는 검수입니다.",
+          "두 화면에 같은 입력을 주고 값과 오류, 응답 출처가 기대한 조건에 맞는지 살핀다.",
         workedExample:
-          "같은 block hash의 logs·receipt·balance·code를 실행하고 silent trusted-RPC downgrade면 값이 같아도 거부합니다.",
+          "같은 블록 17에서 로그와 영수증, 잔액과 코드를 비교한다. 요구한 경로와 다르면 값이 같아도 통과시키지 않는다.",
         boundary:
-          "미측정 실험 계획을 production readiness나 audit 완료로 확대하지 않습니다.",
+          "시험 계획만으로 서비스 운영 준비나 감사가 끝났다고 할 수 없다.",
       },
       {
         id: "kohaku-provider-receipt-wait-boundary",
         sectionId: "receipt-wait",
         intuition:
-          "Receipt를 볼 때까지의 시간 예산과 거래 결과·finality를 서로 다른 상태로 관리합니다.",
+          "영수증을 기다리는 일과 실행 결과나 최종 확정 여부를 확인하는 일을 나눈다.",
         workedExample:
-          "100ms poll·10초 timeout에서 stalled RPC가 deadline을 넘으면 waiting은 끝나지만 in-flight request가 취소됐다고 기록하지 않습니다.",
+          "응답 뒤에 100ms를 기다린다. 다음 조회가 늦어져 총 10초가 지나면 대기는 끝나지만 이미 보낸 요청은 계속될 수 있다.",
         boundary:
-          "Receipt 존재는 inclusion일 뿐 status=1, confirmations 또는 finality를 보장하지 않습니다.",
+          "영수증이 있어도 실행 상태가 0일 수 있다. 확인 블록 수와 최종 확정 여부도 알 수 없다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 고정",
-        relation: "Package·dependency·endpoint·policy bundle을 고정합니다.",
+        label: "00 설정",
+        relation: "버전과 연결한 서버, 응답 경로를 기록한다.",
         concepts: ["kohaku-provider-release-gate"],
       },
       {
-        label: "01 재생",
-        relation: "같은 block fixture를 실제 경로별로 실행합니다.",
+        label: "01 비교",
+        relation: "블록 17을 고정하고 각 설정의 응답을 비교한다.",
         concepts: ["kohaku-provider-release-gate"],
       },
       {
-        label: "02 실패",
-        relation: "Timeout·revert·stalled RPC와 downgrade를 주입합니다.",
+        label: "02 오류",
+        relation: "영수증 조회 지연과 시간 초과, 실행 실패와 예상 밖의 출처를 구분한다.",
         concepts: [
           "kohaku-provider-receipt-wait-boundary",
           "kohaku-provider-release-gate",
         ],
       },
       {
-        label: "03 결정",
-        relation: "증거와 rollback을 갖춘 run만 후보로 남깁니다.",
+        label: "03 판단",
+        relation: "호출 기록과 복구 결과를 확인한 뒤에만 채택을 검토한다.",
         concepts: ["kohaku-provider-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Provider validation manifest에 고정할 항목을 쓰세요.",
+        question: "현재 설정과 후보 설정을 나란히 비교하려면 무엇을 기록해야 할까?",
         answerChecklist: [
-          "package version",
-          "commit",
-          "lockfile",
-          "endpoint roles",
-          "bypass",
-          "signer wiring",
+          "제공자 패키지의 정확한 버전을 적는다.",
+          "해당 코드의 커밋을 기록한다.",
+          "실제 설치 버전을 고정한 파일의 식별값을 남긴다.",
+          "연결하는 서버의 역할을 적는다.",
+          "함수별 응답 경로를 기록한다.",
+          "지갑의 승인 기능이 연결된 곳을 구분한다.",
         ],
         requiredConcepts: ["kohaku-provider-release-gate"],
         sectionId: "baseline",
       },
       {
         level: "basic",
-        question: "Receipt 존재와 execution success·finality를 구분하세요.",
+        question: "영수증을 발견하면 무엇을 알 수 있고 무엇을 따로 확인해야 할까?",
         answerChecklist: [
-          "inclusion",
-          "status",
-          "confirmations",
-          "finality",
-          "timeout not failure",
+          "블록에 포함됐다는 응답을 받았다.",
+          "실행 결과는 원본의 상태 값도 확인한다.",
+          "뒤에 쌓인 블록 수를 확인한다.",
+          "최종 확정 여부는 따로 살핀다.",
+          "시간 초과만으로 실행 실패를 단정하지 않는다.",
         ],
         requiredConcepts: ["kohaku-provider-receipt-wait-boundary"],
         sectionId: "receipt-wait",
@@ -169947,13 +169947,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Provider 변경의 상태 소유자를 실험 입력·호출 경로·서명·채택 상태로 나누세요.",
+          "입력과 응답 경로, 승인 기록과 설정 채택은 각각 누가 맡을까?",
         answerChecklist: [
-          "validation harness",
-          "provider wrapper",
-          "wallet application",
-          "service owner",
-          "one authoritative writer",
+          "시험 도구에서 입력을 고정한다.",
+          "조회 호출을 감싼 코드가 실제 경로를 남긴다.",
+          "지갑 앱이 사용자의 승인 기록을 관리한다.",
+          "서비스 담당 팀이 채택 여부를 정한다.",
+          "기록마다 최종 관리 주체를 한 곳씩 정한다.",
         ],
         requiredConcepts: ["kohaku-provider-release-gate"],
         sectionId: "ownership",
@@ -169961,13 +169961,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "API·경로·대기 candidate를 한 번에 바꾸지 않는 이유를 설명하세요.",
+          "버전과 경로, 대기 간격을 한꺼번에 바꾸면 무엇을 알기 어려울까?",
         answerChecklist: [
-          "one axis",
-          "causal attribution",
-          "same baseline",
-          "separate approval",
-          "rollback",
+          "한 시험에서는 한 조건만 바꾼다.",
+          "어떤 변화 때문에 응답이 달라졌는지 구분할 수 있다.",
+          "같은 기준 설정에서 시작한다.",
+          "조회 설정과 지갑의 승인 기능은 따로 검토한다.",
+          "어느 설정으로 돌아갈지 미리 기록한다.",
         ],
         requiredConcepts: ["kohaku-provider-release-gate"],
         sectionId: "baseline",
@@ -169975,41 +169975,41 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Timeout 뒤 진행 중인 RPC와 후속 poll이 각각 어떻게 되는지 구분하세요.",
+          "10초가 지나면 진행 중인 조회와 그다음 조회는 각각 어떻게 될까?",
         answerChecklist: [
-          "deadline includes stalled request",
-          "helper timer cleared",
-          "no next poll",
-          "in-flight not cancelled",
-          "timeout not tx failure",
+          "응답이 오지 않는 시간도 전체 10초에 포함한다.",
+          "대기 함수가 만든 타이머는 정리한다.",
+          "새 조회는 시작하지 않는다.",
+          "진행 중인 조회는 취소하지 못한다.",
+          "정해진 시간 안에 실행 결과를 확인하지 못한 상태다.",
         ],
         requiredConcepts: ["kohaku-provider-receipt-wait-boundary"],
         sectionId: "receipt-wait",
       },
       {
         level: "basic",
-        question: "Rollback 때 package version 외에 함께 되돌릴 항목을 쓰세요.",
+        question: "이전 설정 묶음으로 되돌릴 때 패키지 버전 외에 무엇을 확인할까?",
         answerChecklist: [
-          "lockfile",
-          "endpoint roles",
-          "bypass flag",
-          "polling options",
-          "signer wiring",
-          "bundle pointer",
+          "의존 버전을 고정한 파일을 확인한다.",
+          "각 서버가 맡던 역할을 복원한다.",
+          "함수별 응답 경로를 대조한다.",
+          "영수증 조회 간격과 시간 제한을 복원한다.",
+          "지갑의 승인 기능이 연결된 상태를 확인한다.",
+          "이전에 승인한 설정 묶음을 다시 가리키게 한다.",
         ],
         requiredConcepts: ["kohaku-provider-release-gate"],
         sectionId: "failure-recovery",
       },
       {
         level: "advanced",
-        question: "같은 fixture를 경로별로 비교하는 실험을 설계하세요.",
+        question: "같은 블록 17의 로그를 두 경로에서 대조하려면 어떻게 시험할까?",
         answerChecklist: [
-          "same chain/block",
-          "canonical value",
-          "typed error",
-          "actual path",
-          "policy",
-          "rollback",
+          "체인과 블록의 식별값을 맞춘다.",
+          "같은 형식으로 바꾼 로그를 기준값과 비교한다.",
+          "오류가 나면 오류 종류를 대조한다.",
+          "실제로 답한 곳을 기록한다.",
+          "함수별로 허용한 경로와 비교한다.",
+          "조건이 어긋나면 시험을 멈추고 이전 설정으로 복구한다.",
         ],
         requiredConcepts: ["kohaku-provider-release-gate"],
         sectionId: "experiment",
@@ -170017,14 +170017,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Timeout 뒤 transaction을 중복 전송하지 않는 복구 경로를 설명하세요.",
+          "영수증 대기 시간이 지난 뒤 중복을 피하려면 어떤 기존 기록을 확인할까?",
         answerChecklist: [
-          "tx hash",
-          "nonce",
-          "receipt query",
-          "no resend",
-          "prior bundle",
-          "re-entry",
+          "이미 기록된 거래 해시를 확인한다.",
+          "계정의 순번을 대조한다.",
+          "같은 해시의 영수증이 보이는지 살핀다.",
+          "같은 거래를 다시 요청하지 않는다.",
+          "이전에 승인한 설정 묶음을 복원한다.",
+          "수정한 시험 자료와 복구 결과를 확인한 뒤 다시 시험한다.",
         ],
         requiredConcepts: [
           "kohaku-provider-receipt-wait-boundary",
@@ -170035,14 +170035,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "값은 같지만 예상과 다른 backend가 답한 결과를 통과시킬지 method 정책으로 판정하세요.",
+          "두 로그는 같은데 응답한 곳이 다르다면 어떤 기준으로 판단할까?",
         answerChecklist: [
-          "value parity",
-          "provenance mismatch",
-          "method trust policy",
-          "allow or reject",
-          "record evidence",
-          "no silent downgrade",
+          "같은 블록에서 같은 값을 받았는지 확인한다.",
+          "응답 출처가 다른 사실을 따로 적는다.",
+          "해당 함수에 요구한 경로를 확인한다.",
+          "허용한 경로라면 출처가 달라도 그 조건은 충족한다.",
+          "관찰한 출처와 판단 근거를 기록한다.",
+          "요구한 검사 경로가 달라진 사실을 놓치지 않는다.",
         ],
         requiredConcepts: ["kohaku-provider-release-gate"],
         sectionId: "experiment",
@@ -170050,14 +170050,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "alpha.13 candidate를 채택하지 않고 이전 bundle로 돌아가야 하는 실패 표를 작성하세요.",
+          "어떤 결과가 나오면 새 설정을 채택하지 않고 복원해야 할까?",
         answerChecklist: [
-          "wrong block",
-          "typed error mismatch",
-          "silent downgrade",
-          "duplicate broadcast",
-          "unsafe timeout claim",
-          "rollback proof",
+          "요청과 다른 블록의 값을 표시했다.",
+          "기대하는 오류와 실제 오류 종류가 달랐다.",
+          "예상과 다른 출처를 확인 없이 받아들였다.",
+          "같은 요청에서 중복이 발생했다.",
+          "시간 초과를 실행 실패나 진행 중인 조회 취소로 잘못 기록했다.",
+          "이전 설정으로 돌아갔음을 확인할 수 없다.",
         ],
         requiredConcepts: [
           "kohaku-provider-release-gate",
@@ -170071,25 +170071,25 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Kohaku provider · 0.1.0-alpha.13",
         href: "https://github.com/ethereum/kohaku/tree/b4ad096ef738a06f3f7025aa2870875527f9e6c7/packages/provider",
         problem:
-          "Provider 변경의 exact source와 dependency boundary를 고정해야 합니다.",
+          "제공자를 비교하려면 패키지와 실제 의존 버전을 먼저 고정해야 한다.",
         contribution:
-          "Package manifest, provider adapters와 source를 제공합니다.",
-        assumptions: "0.1.0-alpha.13, commit b4ad096e를 사용합니다.",
-        evidenceScope: "Pinned source snapshot입니다.",
-        notClaim: "대상 환경의 성공·성능·가용성 측정 결과가 아닙니다.",
+          "비교할 패키지 정보와 제공자별 어댑터 코드를 제공한다.",
+        assumptions: "0.1.0-alpha.13의 커밋 b4ad096e를 기준으로 삼는다.",
+        evidenceScope: "지정한 커밋에 포함된 코드와 패키지 정보까지 확인한다.",
+        notClaim: "대상 서비스에서 성공률과 응답 시간, 가용성을 측정한 기록은 따로 필요하다.",
         sectionId: "evidence",
       },
       {
         title: "Kohaku provider CHANGELOG · alpha.13",
         href: "https://github.com/ethereum/kohaku/blob/b4ad096ef738a06f3f7025aa2870875527f9e6c7/packages/provider/CHANGELOG.md",
         problem:
-          "Receipt polling의 deadline·timer·in-flight request 경계를 알아야 합니다.",
+          "영수증을 기다리다 제한 시간이 지나면 무엇이 끝나는지 구별해야 한다.",
         contribution:
-          "Configurable polling과 inclusion-only 의미를 기록합니다.",
-        assumptions: "alpha.13 구현과 test를 함께 읽습니다.",
-        evidenceScope: "Receipt waiting 변경과 한계입니다.",
+          "대기 시간을 정하는 방법과 영수증을 발견했을 때의 의미를 기록한다.",
+        assumptions: "alpha.13의 대기 코드와 해당 버전의 시험 기록을 함께 본다.",
+        evidenceScope: "영수증 대기 방식의 변경과 이 함수가 멈출 수 있는 범위를 설명한다.",
         notClaim:
-          "Execution success·confirmations·finality를 보장하지 않습니다.",
+          "영수증을 발견해도 실행 성공이나 이후 블록 수, 최종 확정 여부는 따로 확인한다.",
         sectionId: "evidence",
       },
     ],

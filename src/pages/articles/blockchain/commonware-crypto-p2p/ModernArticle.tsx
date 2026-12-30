@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { RECEIPT, CODE, CHECK, NEXT } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CodeSidebar, CodeViewButton, useCodeSidebar } from "@/components/code";
@@ -24,156 +26,235 @@ export default function ModernCommonwareCryptoP2PArticle() {
   return (
     <article className="space-y-14">
       <section id="overview" className="space-y-5 scroll-mt-20">
-        <CommonwareP2PLocator />
-        <div>
-          <p className="text-xs font-bold text-primary">이 글이 답할 질문</p>
-          <h2 className="mt-2 max-w-4xl break-keep text-3xl font-bold">
-            Alice가 보낸 bytes는 언제 Bob의 Application이 받은 message가 됩니까
-          </h2>
-          <p className="mt-3 max-w-3xl break-keep text-base leading-7 text-muted-foreground">
-            Alice가 Bob에게 channel 7로 한 payload를 보낸다고 가정하겠습니다. 이 payload를 글 안에서만 <code>m7</code>이라고 부릅니다. <code>m7</code>은 protocol field나 실제 message ID가 아니라, 같은 bytes가 어느 process와 queue에 있는지 놓치지 않기 위한 설명용 이름입니다.
-          </p>
-        </div>
+        <h2 className="break-keep text-3xl font-bold">Alice 쪽에서 접수한 m7은 Bob에게 도착했을까?</h2>
         <CommonwareP2PFlowViz />
         <p className="text-lg leading-8">
-          <strong>Alice의 send 결과는 Bob의 수신 확인이 아닙니다.</strong> Alice 쪽 rate check와 router mailbox가 요청을 받아도, 연결된 relay 선택, encrypted stream, Bob의 decode·channel 검사·rate limit과 bounded inbox가 남아 있습니다. Bob의 <code>Receiver</code>가 <code>(Alice public key, m7 bytes)</code>를 반환해야 Bob process 안의 receipt가 생깁니다.
+          Alice가 Bob에게 메시지 한 건을 보냈다. Alice의 화면에는 전송 요청을 받았다고
+          나오는데 Bob의 프로그램에는 아직 메시지가 보이지 않는다. 두 기록이 어떻게
+          동시에 맞을 수 있을까?
         </p>
         <p>
-          이 글은 Commonware <code>v2026.9.0</code>의 authenticated P2P와 encrypted stream 경로만 다룹니다. Message를 합의 순서로 확정하는 일, disk에 durable하게 기록하는 일과 payload의 업무 권한을 승인하는 일은 다른 계층의 책임입니다. Diffie–Hellman과 authenticated transcript의 일반 원리는 <Link to="/cs/crypto/diffie-hellman#authenticated-transcript" className="font-bold text-primary hover:underline">DH 정본</Link>에서 이어 읽을 수 있습니다.
+          두 프로그램이 쓰는 통로를 7번 채널이라 하고 보낼 데이터를 <code>m7</code>이라고 하자.
+          같은 데이터가 지금 어느 프로그램의 어느 대기열에 있는지 따라가기 위해 붙인 이름이다.
+          실제 메시지의 식별자나 프로토콜 필드로 쓰이지는 않는다.
+        </p>
+        <p>
+          <strong>Alice의 전송 결과로는 Bob의 수신 여부를 알 수 없다.</strong>{" "}
+          Alice 쪽에서 전송 한도를 확인하고 대기열에 요청을 넣었다. 이제 Bob과 연결된
+          중계 경로를 찾아 암호화된 연결로 보낸다. Bob 쪽에서는 메시지를 읽고 채널과
+          수신 한도를 확인한 뒤 빈자리가 있는 수신함에 넣는다.
+        </p>
+        <p>
+          Bob 쪽의 수신 함수 <code>Receiver</code>가 Alice의 공개 키와 m7을
+          함께 돌려줄 때 비로소 Bob의 프로그램이 데이터를 받았다고 할 수 있다.
+          이 결과가 Alice에게 자동으로 전달되지는 않는다.
+        </p>
+        <CommonwareP2PLocator />
+        <p>
+          여기서는 Commonware <code>v2026.9.0</code>에서 상대를 확인한 뒤 암호화된
+          연결로 데이터를 주고받는 과정만 본다. 합의로 메시지 순서를 정하는 일,
+          디스크에 저장하는 일과 업무 권한을 승인하는 일은 별도로 처리한다.
+        </p>
+        <p>
+          두 쪽이 공유할 값과 서로 주고받은 내용을 확인하는 원리는{" "}
+          <Link to="/cs/crypto/diffie-hellman#authenticated-transcript" className="font-bold text-primary hover:underline">디피–헬먼 키 교환과 인증</Link>에서 다룬다.
         </p>
         <ContentBoundary article="commonware-crypto-p2p" />
       </section>
 
       <section id="handshake" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">Bob은 허용한 identity와 같은 session key를 확인한 뒤에만 연결을 엽니다</h2>
+        <h2 className="break-keep text-2xl font-bold">서로 누구와 연결했는지 확인한다</h2>
         <CommonwareHandshakeViz />
         <p>
-          Listener는 상대의 static public key를 먼저 읽고 bouncer에 넘깁니다. 허용된 peer라면 Syn을 읽습니다.
+          연결을 받는 Bob은 먼저 Alice의 고정 공개 키를 읽고 허용된 상대인지
+          확인하는 함수인 <code>bouncer</code>에 넘긴다. 허용된 상대라면
+          연결을 시작하는 메시지 Syn을 읽는다. Bob은 SynAck로 답하고 Alice는 Ack를 보낸다.
         </p>
         <p>
-          Syn과 SynAck의 transcript에는 namespace, dialer·listener 역할, 양쪽 identity, timestamp, ephemeral public keys와 shared secret이 순서대로 결합됩니다. 각자의 long-term key signature와 양방향 confirmation이 모두 맞아야 cipher를 반환합니다.
+          두 쪽이 연결을 여는 동안 주고받은 내용을 순서대로 묶은 기록을
+          트랜스크립트(transcript)라고 한다. Syn과 SynAck를 처리할 때는 네임스페이스와
+          연결을 거는 쪽과 받는 쪽의 역할을 순서대로 기록한다.
+        </p>
+        <p>
+          이어서 양쪽의 신원, 시각, 임시 공개 키와 공유 비밀값을 순서대로 반영한다.
+          장기 키로 만든 서명과 양방향 확인값이 모두 맞아야 통신에 쓸 암호화 객체를 돌려준다.
         </p>
         <CommonwareTimestampWindowViz />
         <p>
-          Timestamp는 현재 시각에서 <code>max_handshake_age</code>를 뺀 하한부터 <code>synchrony_bound</code>를 더한 상한 직전까지 허용합니다. 너무 오래됐거나 지나치게 미래인 handshake는 signature가 맞아도 거절합니다. 전체 handshake에는 별도 timeout도 적용됩니다.
+          상대가 보낸 시각도 확인한다. 현재 시각에서 <code>max_handshake_age</code>를
+          뺀 하한은 포함하고 <code>synchrony_bound</code>를 더한 상한은 제외한다.
+          서명이 맞아도 이 범위를 벗어나면 연결 요청을 거절한다.
+          연결 절차 전체에 적용하는 제한 시간도 따로 있다.
         </p>
         <ExplainedFormula
-          question="상대가 보낸 handshake 시각이 허용 범위에 있는지 어떻게 판단합니까?"
-          idea={<>현재 시각에서 오래된 handshake의 최대 나이를 빼고, 허용할 clock 차이를 더해 half-open range를 만듭니다.</>}
+          question="상대가 연결을 요청한 시각이 허용 범위에 들까?"
+          idea={<>현재 시각에서 요청의 최대 유효 시간을 빼서 하한을 구한다. 허용하는 시계 차이를 더해 상한을 구한다. 이처럼 한쪽 끝만 포함하는 범위를 반열린 구간이라고 한다.</>}
           formula={String.raw`t_{now}-a_{max}\le t_{peer}<t_{now}+s`}
+          mobileFormula={String.raw`\begin{aligned}t_{now}-a_{max}&\le t_{peer}\\&<t_{now}+s\end{aligned}`}
           annotatedFormula={String.raw`\underbrace{t_{now}-a_{max}}_{\text{오래된 요청 하한}}\le\underbrace{t_{peer}}_{\text{서명된 상대 시각}}<\underbrace{t_{now}+s}_{\text{미래 시각 상한}}`}
           operations={[
-            { expression: String.raw`t_{min}=t_{now}-a_{max}`, annotation: ["현재 시각에서 max handshake age를 빼", "replay 허용 구간의 하한을 만듭니다."] },
-            { expression: String.raw`t_{max}=t_{now}+s`, annotation: ["synchrony bound만큼 미래를 허용하되", "상한 자체는 포함하지 않습니다."] },
-            { expression: String.raw`t_{peer}\in[t_{min},t_{max})`, annotation: ["두 조건을 모두 만족할 때만", "signature와 confirmation 검증을 계속합니다."] },
+            { expression: String.raw`t_{min}=t_{now}-a_{max}`, annotation: ["현재 시각에서 요청의 최대 유효 시간을 뺀다.", "그 결과가 허용 구간의 하한이다."] },
+            { expression: String.raw`t_{max}=t_{now}+s`, annotation: ["현재 시각에 허용하는 시계 차이를 더한다.", "상한과 같은 시각은 허용하지 않는다."] },
+            { expression: String.raw`t_{peer}\in[t_{min},t_{max})`, annotation: ["두 조건을 모두 확인한다.", "통과하면 서명과 확인값을 계속 검증한다."] },
           ]}
           terms={[
-            { symbol: "t_now", name: "현재 시각", description: "Runtime Clock에서 얻은 현재 millisecond 시각입니다." },
-            { symbol: "a_max", name: "최대 handshake age", description: "이보다 오래된 handshake를 거절하는 정책값입니다." },
-            { symbol: "s", name: "synchrony bound", description: "상대 clock이 미래로 앞설 수 있다고 허용하는 범위입니다." },
-            { symbol: "t_peer", name: "상대 시각", description: "Syn 또는 SynAck transcript에 포함되고 signature로 인증된 값입니다." },
+            { symbol: "t_now", name: "현재 시각", description: "실행 환경의 시계에서 읽은 현재 시각이다. 단위는 밀리초다." },
+            { symbol: "a_max", name: "요청의 최대 유효 시간", description: "이보다 오래된 연결 요청은 거절한다." },
+            { symbol: "s", name: "synchrony bound", description: "상대의 시계가 앞선 경우에 적용하는 한도다." },
+            { symbol: "t_peer", name: "상대 시각", description: "Syn이나 SynAck를 처리할 때 기록하고 서명으로 확인하는 값이다." },
           ]}
           assumptions={[
-            "모든 값은 같은 millisecond 단위와 clock convention을 사용합니다.",
-            "Timestamp 검사는 identity signature와 key confirmation을 대신하지 않습니다.",
+            "모든 시각은 같은 시계 기준을 쓰고 밀리초로 나타낸다.",
+            "시각 검사와 별도로 신원을 증명하는 서명과 키 확인값을 검증한다.",
             "시간 범위를 넓히면 연결 성공 가능성뿐 아니라 허용하는 replay window도 커집니다.",
           ]}
-          interpretation="현재 시각 100,000ms, max age 5,000ms, synchrony bound 2,000ms라면 [95,000, 102,000)ms만 통과합니다. 102,000ms는 상한이라 거절됩니다."
+          interpretation="현재 시각은 100,000ms, 최대 유효 시간은 5,000ms, 허용한 시계 차이는 2,000ms다. 그러면 [95,000, 102,000)ms만 통과한다. 95,000ms는 포함하고 102,000ms는 거절한다."
         />
         <div className="not-prose flex flex-wrap gap-2">
           <CodeViewButton label="Syn·SynAck·Ack 코드" onClick={() => sidebar.open("handshake-flow", codeRefs["handshake-flow"])} />
-          <CodeViewButton label="Encrypted listener 코드" onClick={() => sidebar.open("encrypted-listener", codeRefs["encrypted-listener"])} />
+          <CodeViewButton label="암호화 연결을 받는 코드" onClick={() => sidebar.open("encrypted-listener", codeRefs["encrypted-listener"])} />
         </div>
       </section>
 
       <section id="local-submission" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">Alice의 send는 local queue에 넣는 단계까지만 확인합니다</h2>
+        <h2 className="break-keep text-2xl font-bold">Alice가 받은 전송 결과는 어디까지 알려 줄까?</h2>
         <CommonwareLocalSubmissionViz />
         <p>
-          Channel sender는 message size를 검사하고 recipient별 rate limiter를 확인한 뒤, channel과 payload를 한 번 encode하여 shared router mailbox에 넣습니다. 모든 recipient가 현재 rate-limited이면 <code>check</code>는 가장 이른 재시도 시각을 돌려주고, 기본 <code>Sender::send</code> 경로는 실제로 시도한 recipient 목록과 local admission 결과를 기준으로 끝납니다.
+          Alice 쪽에서 먼저 메시지 크기를 검사한다. 다음으로 수신자마다 남은
+          전송 한도를 확인한다. 모두 한도에 걸렸다면 <code>check</code>는
+          가장 일찍 다시 시도할 수 있는 시각을 돌려준다.
         </p>
         <p>
-          Router가 시작되기 전에는 연결된 peer가 없으므로 ingress가 <code>Feedback::Ok</code>를 반환하면서도 frame을 만들거나 enqueue하지 않습니다. Router가 시작된 뒤에도 현재 연결된 recipient만 relay를 찾습니다. Relay의 high·low queue 결과는 router actor 안에서 소비되므로 최초 caller는 Bob receipt를 받지 않습니다.
+          Bob에게 보낼 수 있고 라우터가 이미 동작 중이라면 7번 채널과 m7을 한 번에
+          인코딩해 여러 채널이 함께 쓰는 라우터 대기열에 넣는다. 기본{" "}
+          <code>Sender::send</code> 경로에서는 실제로 전송을 시도한 수신자 목록과
+          Alice 노드의 접수 결과까지만 알 수 있다.
+        </p>
+        <p>
+          라우터가 시작되기 전이라면 연결된 상대가 없다. 이때 라우터가{" "}
+          <code>Feedback::Ok</code>를 돌려줘도 전송 단위인 프레임을 만들거나
+          대기열에 넣지는 않는다.
+        </p>
+        <p>
+          라우터는 현재 연결된 상대의 중계 경로만 찾는다. 우선순위가 높은 대기열과
+          낮은 대기열 중 한 곳에 넣은 결과는 라우터 내부에서 처리한다.
+          처음 요청한 Alice의 프로그램에는 Bob의 수신 확인이 돌아오지 않는다.
         </p>
         <div className="not-prose flex flex-wrap gap-2">
-          <CodeViewButton label="Router·relay 전달 코드" onClick={() => sidebar.open("delivery-path", codeRefs["delivery-path"])} />
+          <CodeViewButton label="라우터와 중계 경로 코드" onClick={() => sidebar.open("delivery-path", codeRefs["delivery-path"])} />
         </div>
       </section>
 
       <section id="channel-quota" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">Bob의 channel inbox는 모든 peer의 burst를 합친 bounded queue입니다</h2>
+        <h2 className="break-keep text-2xl font-bold">Bob의 7번 채널에 네 건이 차면 다섯 번째는 어떻게 될까?</h2>
         <CommonwareChannelCapacityViz />
         <p>
-          <code>register(channel, quota)</code>는 그 channel의 sender와 receiver를 만들고 <code>max_peers × burst_size</code>를 inbound mailbox 용량으로 사용합니다. Sender clone들은 outbound quota를 공유하며 recipient별로 따로 소비합니다.
+          채널을 등록하는 <code>register(channel, quota)</code>는 전송과 수신에 쓸
+          객체를 하나씩 만든다. 같은 채널의 전송 객체를 복제해도 한도는 함께 쓰며
+          보낼 수 있는 양은 받는 상대별로 따로 센다.
         </p>
         <p>
-          반대로 Bob의 한 channel receiver에는 허용된 모든 peer가 들어옵니다. 따라서 slow Application 하나가 전체 inbox를 채울 수 있습니다.
+          Bob이 7번 채널을 등록하면 허용된 모든 상대가 보내는 메시지가 같은 수신함에 모인다.
+          수신함의 크기는 <code>max_peers × burst_size</code>다.
+          Bob의 프로그램이 메시지를 늦게 꺼내면 수신함 전체가 찰 수 있다.
         </p>
         <p>
-          Peer actor는 복호화한 frame을 decode하고 channel이 등록돼 있는지 검사합니다. 그 peer에 적용되는 receive rate가 찼으면 허용 시각까지 기다립니다. 그 뒤 inbound mailbox에는 blocking 없이 enqueue하고 결과를 기다리지 않습니다. Queue가 가득 차면 이미 들어 있던 message를 유지하고 새 도착을 버려 connection의 ping과 다른 channel 처리를 막지 않습니다.
+          Bob 쪽에서 연결을 담당하는 코드는 암호화가 풀린 프레임을 읽고
+          등록된 채널인지 확인한다. Alice에게 적용되는 수신 한도를 다 썼다면
+          다음에 받을 수 있는 시각까지 기다린다.
+        </p>
+        <p>
+          그 뒤에는 수신함에 넣기를 시도하되 빈자리가 생길 때까지 기다리지는 않는다.
+          수신함이 다 차면 기존 메시지를 남기고 새로 도착한 한 건만 버린다.
+          그러면 연결을 확인하는 핑(ping)과 다른 채널의 처리를 이어 갈 수 있다.
         </p>
         <ExplainedFormula
-          question="Channel 하나의 inbound mailbox 용량은 어떻게 계산합니까?"
-          idea={<>허용할 수 있는 각 peer가 quota burst만큼 한꺼번에 보낼 수 있다고 보고 두 값을 곱합니다.</>}
+          question="7번 채널의 수신함에는 몇 건까지 들어갈까?"
+          idea={<>동시에 연결할 수 있는 상대 수에 한 상대가 한꺼번에 보낼 수 있는 메시지 수를 곱한다.</>}
           formula={String.raw`C_{in}=P_{max}\times B`}
-          annotatedFormula={String.raw`\underbrace{C_{in}}_{\text{channel inbox capacity}}=\underbrace{P_{max}}_{\text{허용 peer 수}}\times\underbrace{B}_{\text{peer별 burst size}}`}
+          mobileFormula={String.raw`C_{in}=P_{max}\times B`}
+          annotatedFormula={String.raw`\underbrace{C_{in}}_{\text{채널 수신함 용량}}=\underbrace{P_{max}}_{\text{허용한 상대 수}}\times\underbrace{B}_{\text{상대별 순간 허용량}}`}
           operations={[
-            { expression: String.raw`P_{max}=2,\ B=2`, annotation: ["공식 test가 사용하는 두 값입니다."] },
-            { expression: String.raw`C_{in}=2\times2=4`, annotation: ["네 건까지 accepted가 되고", "다섯 번째 새 도착은 Rejected입니다."] },
+            { expression: String.raw`P_{max}=2,\ B=2`, annotation: ["공식 테스트에서 쓰는 두 값이다."] },
+            { expression: String.raw`C_{in}=2\times2=4`, annotation: ["네 건까지 받으면 수신함이 찬다.", "이때 다섯 번째를 넣으면 Rejected가 나온다."] },
           ]}
           terms={[
-            { symbol: "C_in", name: "inbound capacity", description: "등록 channel 하나의 node-local bounded mailbox 크기입니다." },
-            { symbol: "P_max", name: "maximum peers", description: "Network가 동시에 허용하는 peer 수의 상한입니다." },
-            { symbol: "B", name: "burst size", description: "Channel quota가 peer 한 명에게 순간적으로 허용하는 message 수입니다." },
+            { symbol: "C_in", name: "inbound capacity", description: "이 노드가 등록한 채널 하나의 수신함 용량이다." },
+            { symbol: "P_max", name: "maximum peers", description: "네트워크가 동시에 허용하는 상대 수의 상한이다." },
+            { symbol: "B", name: "burst size", description: "한 상대가 이 채널로 한꺼번에 보낼 수 있는 메시지 수다." },
           ]}
           assumptions={[
-            "공식 구현의 register 계산과 overflow test를 그대로 읽은 식입니다.",
-            "Queue capacity는 remote acknowledgement나 처리 완료 건수가 아닙니다.",
-            "Application이 dequeue하지 않으면 네 칸은 계속 찬 상태로 남을 수 있습니다.",
+            "공식 구현의 register 계산과 용량 초과 테스트에 쓰인 식이다.",
+            "수신함 용량으로는 상대의 수신 여부나 처리 완료 건수를 알 수 없다.",
+            "프로그램이 메시지를 꺼내지 않으면 네 칸은 계속 차 있을 수 있다.",
           ]}
-          interpretation="max_peers=2와 burst_size=2이면 네 건까지 queue에 남길 수 있습니다. 다섯 번째 enqueue가 Rejected라는 사실은 기존 네 건이 제거됐다는 뜻이 아니라 새 도착만 처리되지 않았다는 뜻입니다."
+          interpretation="max_peers=2와 burst_size=2이면 수신함에 최대 네 건을 둔다. 네 칸이 다 찬 상태에서 다섯 번째를 넣으면 Rejected가 나온다. 처음 네 건은 그대로 남고 새로 온 한 건만 들어가지 못한다."
         />
         <div className="not-prose flex flex-wrap gap-2">
-          <CodeViewButton label="Channel register·overflow 코드" onClick={() => sidebar.open("channel-registration", codeRefs["channel-registration"])} />
+          <CodeViewButton label="채널 등록과 수신함 용량 확인 코드" onClick={() => sidebar.open("channel-registration", codeRefs["channel-registration"])} />
         </div>
       </section>
 
       <section id="bob-receipt" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">Receiver가 Alice의 key와 bytes를 함께 반환할 때 Bob receipt가 생깁니다</h2>
+        <h2 className="break-keep text-2xl font-bold">Bob이 보낸 사람과 메시지를 함께 받는다</h2>
+        <ShortExplainer spec={RECEIPT} />
         <p>
-          Encrypted receiver는 AEAD tag와 counter를 사용해 frame을 복호화합니다. Counter는 순서대로 증가하므로 decrypt가 한 번 실패하면 같은 connection에서 counter를 되돌려 재동기화하지 않습니다. Peer actor가 종료되고 새 handshake로 connection을 다시 만드는 편이 경계를 분명하게 유지합니다.
+          이번에는 Bob의 수신함에 빈자리가 있다고 하자. 그 전에 암호화된 연결에서
+          프레임을 읽는 쪽은 AEAD 태그와 순서대로 증가하는 카운터로 프레임을 확인한다.
+          복호화에 실패하면 같은 연결의 카운터를 되돌리지 않는다. 해당 연결을 맡은
+          작업을 끝내고 새로 연결해 상대를 다시 확인한다.
         </p>
         <p>
-          최종 channel receiver는 <code>(sender public key, decrypted bytes)</code>를 반환합니다. 따라서 Bob Application은 누가 보냈는지와 payload를 함께 얻습니다. 그러나 peer identity가 알려졌다는 사실만으로 payload schema, message-level signature, operation idempotency와 저장 성공이 확인되는 것은 아닙니다.
+          정상적으로 받은 m7을 수신함에서 꺼내면 <code>Receiver</code>가{" "}
+          <code className="wrap-anywhere">(sender public key, decrypted bytes)</code>를 돌려준다.
+          첫 값은 Alice의 공개 키이고 둘째 값은 m7의 원문이다. 이제 Bob의 프로그램에서
+          보낸 사람과 메시지를 함께 확인할 수 있다.
+        </p>
+        <p>
+          프로그램은 메시지 형식과 개별 서명을 확인해야 한다. 같은 작업을 여러 번 요청받아도
+          결과가 달라지지 않게 처리해야 한다. 디스크에 저장하는 일도 별도로 남아 있다.
         </p>
         <div className="not-prose flex flex-wrap gap-2">
-          <CodeViewButton label="Bob decode·inbox 코드" onClick={() => sidebar.open("delivery-path", codeRefs["delivery-path"])} />
+          <CodeViewButton label="Bob의 메시지 해석과 수신함 코드" onClick={() => sidebar.open("delivery-path", codeRefs["delivery-path"])} />
           <CodeViewButton label="Receiver 반환 코드" onClick={() => sidebar.open("channel-registration", codeRefs["channel-registration"])} />
         </div>
       </section>
 
       <section id="failure-boundaries" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">실패는 멈춘 경계에 따라 서로 다른 상태를 남깁니다</h2>
+        <h2 className="break-keep text-2xl font-bold">메시지가 멈춘 곳에 따라 남는 기록이 다르다</h2>
         <CommonwareP2PBoundaryViz />
         <CommonwareFailureStopViz />
-        <p>
-          Wrong identity, 오래된 timestamp, signature·confirmation 불일치는 handshake 단계의 session 실패입니다. AEAD 오류는 connection이 열린 뒤 frame 복호화에서 생기지만, 앞 절처럼 그 connection을 끝내고 새 handshake를 요구하므로 같은 session 실패로 묶습니다. Alice의 rate limit과 router mailbox overflow는 local submission 실패입니다.
+        <p id="release" className="scroll-mt-20">
+          상대의 신원이나 시각, 서명, 확인값이 맞지 않으면 연결을 열지 않는다.
+          이미 열린 연결에서 AEAD 오류가 나도 연결을 끝내고 상대를 다시 확인해야 한다.
+          둘 다 통신에 쓸 세션을 유지할 수 없는 경우다.
         </p>
         <p>
-          Offline recipient와 relay queue overflow는 그 뒤의 delivery 실패지만 caller가 remote acknowledgement로 확인하는 구조는 아닙니다. Bob의 미등록 channel과 decode 오류는 peer actor를 끝낼 수 있고, full inbound inbox는 새 message만 drop합니다.
+          Alice가 전송 한도를 다 썼거나 라우터 대기열이 찼다면 자기 노드에서 요청을
+          처리하지 못한 경우다. 접수 뒤에도 Bob과 연결이 끊겼거나 중계 대기열이 차면
+          전달이 멈춘다. 이 결과는 처음 호출한 프로그램에 원격 수신 확인으로 돌아가지 않는다.
         </p>
         <p>
-          이 차이 때문에 retry를 하나의 성공 boolean으로 설계할 수 없습니다. Application이 end-to-end 확인을 원한다면 message 안에 operation ID를 두고 Bob이 별도 response를 보내도록 protocol을 만들어야 합니다. 그 response도 다시 같은 P2P 경로를 지나므로 duplicate 처리와 timeout은 Application 책임으로 남습니다.
+          Bob 쪽에서 등록하지 않은 채널이거나 프레임을 읽을 수 없으면
+          연결을 담당하는 작업이 끝날 수 있다. 수신함이 가득 찬 경우에는
+          새 메시지만 버리고 기존 메시지를 유지한다.
+        </p>
+        <p>
+          재시도 여부를 정하려면 어느 단계에서 멈췄는지 알아야 한다.
+          Alice도 결과를 확인해야 한다면 프로그램이 메시지에 작업 번호를 넣고 Bob이
+          별도로 응답하도록 정한다. 응답도 같은 통신 경로를 거치므로 중복 처리와
+          시간 초과는 프로그램이 맡는다.
         </p>
       </section>
 
       <section id="evidence" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">근거와 버전 경계</h2>
-        <div className="not-prose grid gap-px bg-border p-px lg:grid-cols-3">
+        <h2 className="break-keep text-2xl font-bold">버전과 코드에서 확인할 수 있는 범위를 구분한다</h2>
+        <ShortExplainer spec={CODE} />
+        <div className="not-prose grid grid-cols-1 gap-px bg-border p-px wrap-anywhere lg:grid-cols-3">
           <div id="paper-commonware-handshake-v2026">
             <CitationBlock source="Commonware handshake source · v2026.9.0 · d476a236" citeKey={1} type="code" href="https://github.com/commonwarexyz/monorepo/blob/d476a2361ce6840d2b9d0aa6fb30a924429046d4/cryptography/src/handshake.rs">
-              <p><strong>확인한 것:</strong> Syn·SynAck·Ack transcript, timestamp range, signatures, confirmations와 방향별 ciphers입니다.</p>
-              <p><strong>말하지 않는 것:</strong> Application authorization, payload correctness와 durable delivery를 보장하지 않습니다.</p>
+              <p>Syn, SynAck, Ack를 처리하며 주고받은 내용과 시각 범위, 서명, 확인값을 검사하고 방향별로 암호화 객체를 준비하는 부분을 읽는다.</p>
+              <p>이 절차가 업무 권한이나 메시지 내용의 정확성, 영구 저장까지 보장하지는 않는다.</p>
             </CitationBlock>
           </div>
           <div id="paper-commonware-encrypted-v2026">
@@ -184,30 +265,52 @@ export default function ModernCommonwareCryptoP2PArticle() {
           </div>
           <div id="paper-commonware-p2p-v2026">
             <CitationBlock source="Commonware authenticated P2P · v2026.9.0 · d476a236" citeKey={3} type="code" href="https://github.com/commonwarexyz/monorepo/tree/d476a2361ce6840d2b9d0aa6fb30a924429046d4/p2p/src/authenticated">
-              <p><strong>확인한 것:</strong> Channel registration, sender rate check, router·relay와 peer actor의 bounded delivery path입니다.</p>
-              <p><strong>말하지 않는 것:</strong> Remote acknowledgement, consensus order, disk commit와 business side effect를 제공하지 않습니다.</p>
+              <p>채널 등록과 발신 한도 확인, 라우터와 중계 경로, 상대별 처리를 거쳐 크기가 정해진 수신함에 넣는 부분을 읽는다.</p>
+              <p>원격 수신 확인, 합의 순서, 디스크 저장 완료, 실제 업무 처리 결과는 이 코드가 제공하지 않는다.</p>
             </CitationBlock>
           </div>
         </div>
         <p>
-          Alice·Bob, channel 7과 <code>m7</code>은 source의 state transition을 한 번에 추적하기 위한 글 안의 가정입니다. 이전 글은 <code>Rejected</code>를 <code>Feedback</code> variant처럼 설명했지만 현재 구현에서 <code>Rejected</code>는 bounded mailbox의 <code>Unreliable</code> 결과이고, <code>Feedback</code>은 <code>Ok·Backoff·Closed</code>입니다. 이 차이를 현재 버전에 맞게 바로잡았습니다.
+          Alice와 Bob, 7번 채널, m7은 이 글의 예시다.
+          Commonware v2026.9.0에서 <code>Feedback</code>의 값은{" "}
+          <code>Ok</code>, <code>Backoff</code>, <code>Closed</code>다.
+          수신함에 넣지 못했을 때 본 <code>Rejected</code>는 크기가 정해진
+          대기열의 <code>Unreliable</code> 결과다.
         </p>
       </section>
 
       <section id="self-check" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">한 payload의 경계를 다시 말해 보기</h2>
-        <ol className="space-y-4 pl-5 text-sm leading-7">
-          <li>Alice의 local send가 accepted여도 Bob 수신을 확정할 수 없는 이유는 무엇입니까? <strong>(답: Router·relay, encrypted transport, Bob의 decode·channel·rate 검사와 inbound mailbox가 아직 남아 있기 때문입니다.)</strong></li>
-          <li>SynAck 뒤에도 Ack confirmation이 필요한 이유는 무엇입니까? <strong>(답: Listener인 Bob도 Alice가 같은 transcript와 shared secret을 계산했음을 확인한 뒤 ciphers를 공개해야 하기 때문입니다.)</strong></li>
-          <li>max_peers=2, burst_size=2에서 다섯 번째 message가 버려져도 앞선 네 건이 유지되는 이유는 무엇입니까? <strong>(답: Bounded unreliable mailbox가 full일 때 새 enqueue만 Rejected하고 이미 queue에 있던 message는 보존하기 때문입니다.)</strong></li>
-          <li>Bob Receiver가 <code>(Alice, m7)</code>을 반환한 뒤에도 업무 완료가 아닌 이유는 무엇입니까? <strong>(답: Schema·message signature·idempotency·disk commit와 side effect는 P2P crate 밖의 Application 상태이기 때문입니다.)</strong></li>
+        <h2 className="break-keep text-2xl font-bold">m7을 접수한 뒤 수신하기까지 무엇을 확인했을까?</h2>
+        <ShortExplainer spec={CHECK} />
+        <ol className="list-decimal space-y-4 pl-5 text-sm leading-7">
+          <li>
+            Alice의 노드가 요청을 받았다. 아직 어떤 과정이 남았을까? (답: 3~5절)
+            <p>라우터와 중계 경로, 암호화된 연결을 거친다. Bob 쪽에서 메시지 형식과 채널, 수신 한도를 확인한 뒤 수신함에 넣고 프로그램이 꺼내야 한다.</p>
+          </li>
+          <li>
+            SynAck 뒤에도 왜 Ack를 확인할까? (답: 2절)
+            <p>Bob도 Alice가 같은 기록과 공유 비밀값을 얻었는지 확인한 뒤에야 통신에 쓸 암호화 객체를 돌려줄 수 있다.</p>
+          </li>
+          <li>
+            max_peers=2, burst_size=2일 때 다섯 번째 도착을 거절하면 앞의 네 건은 어떻게 될까? (답: 4절)
+            <p>가득 찬 수신함은 새로 넣으려는 메시지에만 Rejected를 돌려준다. 앞서 들어간 네 건은 그대로 남아 있다.</p>
+          </li>
+          <li>
+            Bob의 Receiver가 <code>(Alice, m7)</code>을 돌려주면 업무도 끝난 걸까? (답: 5~6절)
+            <p>프로그램이 메시지 형식과 서명, 중복 처리, 디스크 저장과 실제 작업 결과를 따로 확인해야 한다.</p>
+          </li>
         </ol>
         <p className="text-sm text-muted-foreground">
-          Commonware 안에서 이 message가 여러 peer에게 퍼지고 digest waiter와 cache를 바꾸는 과정은 <Link to="/cs/blockchain/commonware-broadcast#overview" className="font-bold text-primary hover:underline">Commonware Broadcast</Link>에서 이어집니다.
+          이 메시지가 여러 상대에게 퍼지면서 식별값을 기다리는 작업과 캐시가 어떻게 바뀌는지는{" "}
+          <Link to="/cs/blockchain/commonware-broadcast#overview" className="font-bold text-primary hover:underline">Commonware의 블록 원문 전파</Link>에서 이어진다.
         </p>
       </section>
 
-      <CommonwareP2PMapReturn />
+      <section id="return-map" className="scroll-mt-20 space-y-5 border-y border-border py-6">
+        <h2 className="break-keep text-2xl font-bold">수신 기록을 확인한 뒤에도 남는 일</h2>
+        <ShortExplainer spec={NEXT} />
+        <CommonwareP2PMapReturn />
+      </section>
 
       <CodeSidebar
         codeRefKey={sidebar.codeRefKey}

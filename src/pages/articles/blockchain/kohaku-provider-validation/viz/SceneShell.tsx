@@ -16,6 +16,7 @@ export default function SceneShell({
   title,
   description,
   note,
+  overview = false,
   ariaLabel,
   scenes: items,
   render,
@@ -24,15 +25,16 @@ export default function SceneShell({
   title: string;
   description: string;
   note?: string;
+  overview?: boolean;
   ariaLabel: string;
   scenes: readonly ShellScene[];
   render: (active: number) => ReactNode;
 }) {
-  const scenes = useAnimatedScenes(items.length, 4200);
+  const scenes = useAnimatedScenes(items.length, overview ? 7000 : 4200, { loop: !overview });
   const labels = items.map((item) => item.label);
 
   return (
-    <VizFrame eyebrow={eyebrow} title={title} description={description} note={note}>
+    <VizFrame eyebrow={eyebrow} title={title} description={description} note={note} documentFlow={overview} canvasClassName="p-3 sm:p-5">
       <div
         id={scenes.playbackId}
         data-viz-canvas

@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #snappy-encoding — 압축 입력 상한과 해제 크기 상한이 서로 다른 공격을 막는다.
+ * 본문 대응: #snappy-encoding — 압축한 입력의 크기와 원문의 길이를 각각 확인한다.
  * n = 10 MiB = 10,485,760 B, ⌊n/6⌋ = 1,747,626, C_max = 32 + n + ⌊n/6⌋ = 12,233,418.
  * 상한 눈금만 실제 비율로 그리고, 입력 크기는 어느 구간에 드는지만 보인다(크기 가정).
  */
@@ -22,38 +22,38 @@ const SCENES = [
   {
     label: "상한의 구성",
     summary: "C_max = 12,233,418 bytes",
-    note: "원문 상한 n = 10 MiB = 10,485,760 bytes에 고정 여유 32와 n을 6으로 나눈 몫 1,747,626을 더하면 압축 입력의 최악 상한 12,233,418 bytes입니다. Snappy가 압축에 실패해 조금 커지는 경우까지 허용하므로 원문 상한보다 큽니다.",
+    note: "원문 상한 n은 10 MiB로 10,485,760바이트다. 여기에 32와 n을 6으로 나눈 몫 1,747,626을 더하면 12,233,418바이트다. 압축한 결과가 원문보다 조금 클 수도 있어 여유를 둔다.",
     wire: "skip" as Zone,
     decoded: "skip" as Zone,
     stop: -1,
   },
   {
-    label: "거대한 wire 입력",
+    label: "압축 입력의 길이",
     summary: "① 압축 상한에서 거절",
-    note: "압축 bytes가 12,233,418을 넘으면 Snappy를 풀기 전에 거절합니다. 거대한 wire input을 읽고 보관하는 비용을 막는 첫 상한이며, 해제 크기는 계산하지 않습니다.",
+    note: "압축한 데이터가 12,233,418바이트를 넘으면 거기서 멈춘다. 처리할 입력의 크기를 제한하는 단계다. 이때는 원문의 길이를 구하거나 압축을 풀지 않는다.",
     wire: "over" as Zone,
     decoded: "skip" as Zone,
     stop: 1,
   },
   {
-    label: "압축 폭탄",
+    label: "예상 원문 길이",
     summary: "② 해제 크기 상한에서 거절",
-    note: "작은 압축 입력은 첫 상한을 통과해도, snappy.DecodedLen이 예고한 raw 크기가 10 MiB보다 크면 allocation 전에 거절합니다. 작은 input이 큰 메모리로 부푸는 decompression bomb을 막는 둘째 상한입니다.",
+    note: "받은 데이터가 작아도 snappy.DecodedLen이 알려 주는 원문 길이는 클 수 있다. 이 길이가 10 MiB를 넘으면 원문을 담을 메모리를 할당하기 전에 거절한다.",
     wire: "ok" as Zone,
     decoded: "over" as Zone,
     stop: 2,
   },
   {
     label: "두 상한 통과",
-    summary: "그래도 아직 유효한 block은 아님",
-    note: "두 크기를 통과해야 allocation과 fork별 SSZ decode로 갑니다. 그 뒤에도 signature·proposer·parent·slot 규칙이 남아 있어, ‘압축을 풀었다’와 ‘전파해도 된다’는 다른 단계입니다.",
+    summary: "이제 블록을 읽을 차례",
+    note: "두 크기가 한도 안에 들면 메모리를 할당하고 압축을 풀어 포크에 맞는 SSZ 형식으로 읽는다. 전파할 수 있는지 알려면 서명과 제안자, 부모 블록과 슬롯까지 확인해야 한다.",
     wire: "ok" as Zone,
     decoded: "ok" as Zone,
     stop: 3,
   },
 ] as const;
 
-const GATES = ["wire 입력", "① 압축 상한", "② 해제 크기 상한", "SSZ decode"] as const;
+const GATES = ["받은 값", "① 압축 상한", "② 원문 상한", "SSZ 읽기"] as const;
 
 function ZoneRuler({ y, label, bound, boundLabel, zone }: { y: number; label: string; bound: number; boundLabel: string; zone: Zone }) {
   const bx = xOf(bound);
@@ -110,9 +110,9 @@ export default function SnappyBoundsViz() {
   return (
     <SceneShell
       eyebrow="SSZ-Snappy 크기 검사"
-      title="압축 크기와 풀린 크기를 따로 재야 두 공격이 모두 막힙니다"
-      description="위 띠는 검사 순서입니다. 첫 장면은 압축 입력 상한의 구성이고, 둘째 장면부터 아래 두 눈금의 세로선은 실제 비율로 그린 상한입니다. 입력이 허용·초과 중 어느 쪽에 드는지만 표시하며, 입력의 정확한 크기는 정하지 않습니다(가정)."
-      note="상한은 Prysm v7.3.1 mainnet config의 MAX_PAYLOAD_SIZE = 10 MiB 기준입니다. SSZ type 자체의 더 작은 최대 크기가 있다면 그 경계는 별도로 적용됩니다."
+      title="두 가지 길이를 어느 순서로 확인할까?"
+      description="위쪽은 검사 순서다. 첫 장면에서 압축 입력 상한을 구한다. 다음 장면부터는 두 눈금에 상한을 실제 비율로 표시한다. 예시 입력은 어느 쪽에 드는지만 표시하고 정확한 크기는 정하지 않았다."
+      note="Prysm v7.3.1의 메인넷 설정인 MAX_PAYLOAD_SIZE = 10 MiB를 기준으로 삼았다. SSZ 타입별 제한이 더 작다면 그 제한도 적용한다."
       ariaLabel="Snappy 압축 입력 상한과 해제 크기 상한이 각각 거르는 입력"
       scenes={SCENES}
       render={(active) => {
@@ -146,8 +146,8 @@ export default function SnappyBoundsViz() {
                 <Composition />
               ) : (
                 <svg viewBox={`0 0 ${W} 150`} className="mx-auto h-auto w-full max-w-[460px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
-                  <ZoneRuler y={26} label="① 압축 bytes (wire)" bound={C_MAX} boundLabel="12,233,418" zone={scene.wire} />
-                  <ZoneRuler y={98} label="② DecodedLen이 예고한 raw 크기" bound={RAW} boundLabel="10 MiB" zone={scene.decoded} />
+                  <ZoneRuler y={26} label="① 받은 데이터의 크기" bound={C_MAX} boundLabel="12,233,418" zone={scene.wire} />
+                  <ZoneRuler y={98} label="② DecodedLen이 알려 준 원문 크기" bound={RAW} boundLabel="10 MiB" zone={scene.decoded} />
                 </svg>
               )}
             </div>

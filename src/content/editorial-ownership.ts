@@ -17083,25 +17083,25 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "kohaku-provider": {
-    title: "Kohaku provider API·실행 경로·권한 경계 ownership",
+    title: "Kohaku에서 로그를 읽는 과정",
     owns: [
-      "EthereumProvider 공통 메서드와 TxSigner 권한의 분리",
-      "Helios getLogs의 기본 검증 경로와 execution RPC 우회, 반환값 정규화 뒤의 신뢰 경계",
+      "조회 함수와 서명 기능의 구분",
+      "블록 17의 로그를 돌려준 곳과 숫자를 변환한 뒤 남는 정보",
     ],
     reuses: [
       {
-        label: "Helios proof-bound RPC response",
-        href: "/cs/blockchain/helios#verification",
+        label: "Helios에서 잔액을 확인하는 과정",
+        href: "/cs/blockchain/helios#evidence-boundary",
       },
       {
-        label: "Helios fallback trust boundary",
-        href: "/cs/blockchain/helios#trust-boundary",
+        label: "Helios에서 확인할 수 있는 응답의 범위",
+        href: "/cs/blockchain/helios#boundary",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Provider interface·Helios adapter·raw normalization facts는 @kohaku-eth/provider 0.1.0-alpha.13, commit b4ad096ef738a06f3f7025aa2870875527f9e6c7에만 귀속한다.",
+        rule: "조회 인터페이스와 응답 경로, 숫자 변환에 관한 설명은 @kohaku-eth/provider 0.1.0-alpha.13, commit b4ad096ef738a06f3f7025aa2870875527f9e6c7에만 귀속한다.",
       },
       {
         kind: "project-claim",
@@ -17110,33 +17110,33 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "kohaku-provider-validation": {
-    title: "Kohaku provider 변경 검증·복구 ownership",
+    title: "Kohaku 제공자 설정 비교와 복구",
     owns: [
-      "고정한 provider bundle의 값·오류·신뢰 경로 대조 실험",
-      "Receipt 대기·timeout·중복 전송 경계와 채택·복구 결정",
+      "같은 입력에서 설정별로 값과 오류, 응답 출처를 비교하는 시험",
+      "영수증 대기와 시간 초과, 중복 여부와 이전 설정 복구를 확인하는 기준",
     ],
     reuses: [
       {
-        label: "Provider와 TxSigner 경계",
+        label: "조회와 서명의 구분",
         href: "/cs/blockchain/kohaku-provider#provider-interface",
       },
       {
-        label: "getLogs의 두 실행 경로",
+        label: "로그에 답한 두 곳",
         href: "/cs/blockchain/kohaku-provider#getlogs-route",
       },
       {
-        label: "정규화 뒤 신뢰 경계",
+        label: "숫자 변환과 응답 출처",
         href: "/cs/blockchain/kohaku-provider#normalization",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Receipt 대기 구현과 테스트 facts는 @kohaku-eth/provider 0.1.0-alpha.13, commit b4ad096ef738a06f3f7025aa2870875527f9e6c7에만 귀속한다.",
+        rule: "영수증 대기 코드와 시험에 관한 설명은 @kohaku-eth/provider 0.1.0-alpha.13, commit b4ad096ef738a06f3f7025aa2870875527f9e6c7에만 귀속한다.",
       },
       {
         kind: "project-measurement",
-        rule: "같은 chain·block fixture에서 method 값·오류·실제 경로와 timeout·지연 응답·추가 poll 중지를 adapter별로 측정한다.",
+        rule: "체인과 블록을 고정해 함수별로 값과 오류, 출처를 비교한다. 응답이 늦어질 때 대기가 끝나고 추가 조회가 멈추는지 확인한다.",
       },
       {
         kind: "project-claim",

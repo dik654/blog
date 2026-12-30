@@ -33,11 +33,11 @@ export const BC_PARALLEL_ORDER = {
       mentions: ["기준 묶음"],
     },
     {
-      target: "blockchain/tusk", node: ["건너뛴 차례", "늦게 온 기록", "다시 찾은 순서"],
-      title: "앞에서 건너뛴 제안도 반영될까?", subtitle: "늦게 온 기록 → 다시 찾은 순서",
-      takeaway: "Tusk에서 **늦게 온 기록**이 이후의 결정과 만나는 지점을 찾는다.",
-      narration: "먼저 정한 순서에서 빠졌던 제안 하나를 고른다. 뒤에 도착한 제안과 어떻게 연결됐을 때 처리 대상이 되는지 살핀다.",
-      mentions: ["늦게 온 기록"],
+      target: "blockchain/tusk", node: ["건너뛴 차례", "첫 지도자 L1", "다시 찾은 순서"],
+      title: "한 번 건너뛴 L1도 출력할 수 있을까?", subtitle: "첫 지도자 L1 → 다시 찾은 순서",
+      takeaway: "나중에 확정한 L2에서 **첫 지도자 L1**로 이어지는 길을 찾는다.",
+      narration: "첫 지도자 L1을 지지한 작성자는 한 명이다. 이번에는 L1을 건너뛴다. 다음 지도자 L2를 확정하고 부모를 따라가니 L1과 연결된다. 이때는 L1부터 출력한다.",
+      mentions: ["첫 지도자 L1"],
     },
     {
       target: "blockchain/mysticeti", node: ["블록 참조", "나중에 온 블록", "확정할 기록"],

@@ -7,6 +7,7 @@ import KohakuProviderLocator, { KohakuProviderMapReturn } from "./KohakuProvider
 import { kohakuProviderCodeRefs } from "./codeRefsReal";
 import { KohakuProviderTraceViz, KohakuSignerBoundaryViz } from "./viz/ModernKohakuProviderViz";
 import KohakuFailureBoundaryViz from "./viz/KohakuFailureBoundaryViz";
+import ReadComparisonViz from "./viz/ReadComparisonViz";
 
 const KOHAKU_SHA = "b4ad096ef738a06f3f7025aa2870875527f9e6c7";
 
@@ -16,115 +17,175 @@ interface Props {
 
 export default function ModernKohakuProviderArticle({ onCodeRef }: Props) {
   return (
-    <article className="space-y-14">
+    <article className="space-y-14 [overflow-wrap:anywhere]">
       <section id="overview" className="space-y-6 scroll-mt-20">
-        <KohakuProviderLocator current="kohaku-provider" />
-        <header className="space-y-3">
-          <p className="text-xs font-bold text-primary">이 글이 답할 질문</p>
-          <h2 className="break-keep text-3xl font-bold tracking-tight">
-            같은 getLogs 호출은 왜 backend에 따라 다른 신뢰 경로를 지날까요?
-          </h2>
-        </header>
-        <p className="max-w-3xl break-keep text-lg leading-8">
-          Kohaku Provider는 Ethers·Viem·Helios·Colibri 같은 backend를 하나의 <code>EthereumProvider&lt;T&gt;</code>로 감쌉니다. 애플리케이션은 같은 메서드와 반환 타입을 쓰지만, 그 답을 만든 검증 경로까지 같아지지는 않습니다.
-        </p>
+        <h2 className="break-keep text-3xl font-bold tracking-tight">블록 17의 기록은 어디서 왔을까?</h2>
         <KohakuProviderTraceViz />
-        <p>
-          그림은 block 17의 log를 읽는 설명용 요청 하나를 추적합니다. 이 요청을 <code>logs-17</code>이라고 부르지만 실제 프로토콜 필드는 아닙니다. 읽는 순서는 애플리케이션→공통 interface→Helios adapter→선택한 backend→결과 정규화입니다. 우회 설정이 바뀌는 순간 데이터 출처가 갈라지는 지점을 먼저 보시면 됩니다.
+        <p className="max-w-3xl break-keep text-lg leading-8">
+          지갑에서 잔액을 보다가 그 옆의 활동 기록을 열었다. 두 시험 화면에 똑같이 ‘블록 17’이 보인다.
+          이 번호만 보고 두 화면이 같은 곳에서 답을 받았다고 할 수 있을까?
         </p>
         <p>
-          결론은 간단합니다. 공통 interface는 호출 모양과 값의 표현을 통일합니다. 어떤 backend가 답했고 무엇을 검증했는지는 별도 구성과 실행 증거로 확인해야 합니다. 이 글은 현재 구현 메커니즘만 설명하며, 실제 bundle 채택과 rollback은 <Link to="/cs/blockchain/kohaku-provider-validation#overview">Kohaku Provider 변경 검증</Link>에서 다룹니다.
+          블록에 남은 사건 기록을 로그라고 한다. 예를 들어 시험용 체인에서 블록 17이 최근 조회 범위 안에 있고,
+          조건에 맞는 로그가 한 건 있다고 하자(가정). 그 기록을 읽는 요청에 <code>logs-17</code>이라는 이름을 붙인다.
+          그림에서 두 사례를 나란히 읽기 위한 이름이다. 실제 요청에 이런 이름표가 붙어 있지는 않다.
         </p>
+        <p>
+          지갑 앱이 조회를 맡기는 프로그램을 제공자라고 한다. Kohaku Provider는 조회를 맡는 곳이 달라도
+          앱이 같은 함수를 호출하고 같은 형식으로 목록을 받게 해 준다. 실제로 누가 답했고 어떤 검사를 거쳤는지는 그 목록에 적히지 않는다.
+          읽을 수 있는 범위나 응답 속도도 제공자마다 다르다.
+        </p>
+        <p>
+          먼저 화면의 17이 어디서 왔는지 따라간다. 이어지는 <Link to="/cs/blockchain/kohaku-provider-validation#overview">제공자 변경 시험</Link>에서는
+          같은 요청을 두 설정에서 비교한다.
+        </p>
+        <KohakuProviderLocator current="kohaku-provider" />
         <ContentBoundary article="kohaku-provider" />
       </section>
 
       <section id="provider-interface" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">공통 interface는 메서드와 반환 타입을 고정합니다</h2>
-        <p>
-          Kohaku 0.1.0-alpha.13의 <code>EthereumProvider&lt;T&gt;</code>에는 chain ID, block number, logs, balance, code, receipt, call, gas, nonce와 raw request가 있습니다. 각 adapter는 이 계약에 맞춰 backend 호출을 바꾸고 결과를 공통 타입으로 돌려줍니다.
-        </p>
-        <p>
-          이 interface에 메서드가 있다는 사실은 모든 backend가 같은 범위와 속도로 지원한다는 뜻이 아닙니다. API에 메서드가 보이는 것과 실제로 쓸 수 있는 범위는 분리해서 봐야 합니다.
-        </p>
-        <p>
-          예를 들어 Helios adapter의 소스 주석은 일반 <code>getLogs</code>가 최신 8,191개 block 범위에 한정되고 느릴 수 있다고 적습니다.{" "}
-          <CodeViewButton
-            label="EthereumProvider와 TxSigner 소스"
-            onClick={() => onCodeRef("kohaku-provider-interface", kohakuProviderCodeRefs["kohaku-provider-interface"])}
-          />
-        </p>
+        <h2 className="break-keep text-2xl font-bold">조회 함수가 약속하는 것은 어디까지일까?</h2>
         <KohakuSignerBoundaryViz />
         <p>
-          읽기 계약과 서명 계약도 나뉩니다. <code>signMessage</code>, <code>sendTransaction</code>, <code>getAddress</code>는 별도 <code>TxSigner</code>에 있습니다. 다만 TypeScript interface 분리는 설계 경계일 뿐입니다. 키 보관, 사용자 승인, signer 수명과 재시도 정책은 애플리케이션이 구현해야 합니다.
+          시작 블록과 끝 블록을 모두 17로 제한해 <code>getLogs</code>에 넘긴다.
+          앱은 이 함수가 돌려주는 목록에서 로그를 읽는다. 조건에 맞는 기록이 없다면 빈 목록도 정상적인 답이다.
+        </p>
+        <p>
+          앱이 쓸 수 있는 함수와 결과의 자료형을 정한 약속이 인터페이스다.
+          Kohaku 0.1.0-alpha.13에서는 <code>EthereumProvider&lt;T&gt;</code>가 이 역할을 한다.
+          주소별 잔액과 코드, 체인과 블록 번호를 읽을 수 있고 영수증도 조회할 수 있다.
+          호출 결과와 가스, 계정의 거래 횟수도 물을 수 있으며 일반 요청을 받는 함수도 있다.
+        </p>
+        <p>
+          제공자마다 다른 호출 방식을 이 약속에 맞추는 코드를 어댑터라고 한다. Ethers와 Viem, Helios와 Colibri를 연결하는 코드가 그 예다.
+        </p>
+        <p>
+          함수 목록이 같아도 읽을 수 있는 범위는 다르다. Helios 어댑터의 주석에 따르면 기본 로그 조회는 최근 8,191개 블록 안에서만 가능하며 느릴 수 있다.
+          실제 체인에서 임의의 옛 블록 17을 읽을 수 있다고 가정하면 안 되는 이유다.
+        </p>
+        <p>
+          기록을 읽을 때는 서명 기능이 필요 없다. <code>TxSigner</code>는 주소 확인과 서명 등 별도 역할을 맡는 인터페이스다.
+          두 타입을 나눴어도 사용자 승인 절차나 키 보관 방식까지 자동으로 정해지지는 않는다.
+          앱은 조회에 필요한 기능만 연결하고 중복 요청을 막는다.{" "}
+          <CodeViewButton
+            label="조회 함수와 TxSigner의 타입 정의"
+            onClick={() => onCodeRef("kohaku-provider-interface", kohakuProviderCodeRefs["kohaku-provider-interface"])}
+          />
         </p>
       </section>
 
       <section id="getlogs-route" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">Helios adapter는 준비 단계와 요청 경로를 따로 결정합니다</h2>
+        <h2 className="break-keep text-2xl font-bold">로그와 잔액에 답한 곳은 같을까?</h2>
+        <ReadComparisonViz
+          caption="logs-17에 답한 곳과 잔액 조회에 답한 곳을 나란히 본다(가정)."
+          headings={["로그 조회", "잔액 조회"]}
+          paired
+          rows={[
+            ["첫째 기록 · 기본 경로", "Helios", "Helios"],
+            ["둘째 기록 · 로그의 출처가 다름", "실행 RPC", "Helios"],
+          ]}
+        />
         <p>
-          Adapter를 만들 때는 먼저 <code>executionRpc</code>가 있는지 확인합니다. Helios client를 만든 다음 <code>waitSynced()</code>가 끝나야 공통 Provider를 반환합니다. 그래서 애플리케이션이 Provider를 받은 시점에는 이 초기 동기화 조건을 통과한 상태입니다.
+          지갑이 외부 프로그램에 어떤 일을 요청하고 답을 받는 방식을 원격 호출(RPC)이라고 한다.
+          두 기록의 차이를 알려면 먼저 요청을 받기 전의 준비 과정과 실제로 조회한 순간을 나눠 봐야 한다.
         </p>
         <p>
-          그다음 <code>bypassLogs</code>가 <code>getLogs</code>의 실제 경로를 고릅니다. 기본값은 <code>false</code>이므로 Helios client가 요청을 처리합니다. <code>true</code>이면 <code>eth_getLogs</code>만 설정된 execution RPC로 직접 보내고, 다른 메서드는 계속 Helios client를 사용합니다.{" "}
+          Helios 어댑터는 실행 노드에 묻기 위한 주소인 <code>executionRpc</code>가 있는지 확인한다.
+          그런 다음 Helios 클라이언트를 만들고 <code>waitSynced()</code>로 첫 동기화가 끝날 때까지 기다린다.
+          동기화가 끝나면 앱이 제공자를 받는다. 시간이 지나면 동기화 상태가 달라질 수 있으므로 조회 시점의 기록도 필요하다.
+        </p>
+        <p>
+          첫째 기록에서 블록 17의 로그를 요청한 함수는 <code>getLogs</code>다. 어댑터는 조회 조건을 변환해
+          <code>eth_getLogs</code>라는 이름으로 요청한다. 기본 경로에서는 가벼운 조회 프로그램인 Helios가 이 요청을 받는다.
+        </p>
+        <p>
+          둘째 기록에서는 실행 노드의 RPC가 로그에 답했다. 달라진 것은 로그 조회뿐이다.
+          같은 화면의 잔액 조회를 비롯해 다른 함수의 요청은 여전히 Helios가 받았다.
+          두 줄은 서로 독립적으로 조회한 기록이다.{" "}
           <CodeViewButton
-            label="Helios adapter의 두 경로"
+            label="Helios의 초기화와 요청 구분"
             onClick={() => onCodeRef("kohaku-helios-route", kohakuProviderCodeRefs["kohaku-helios-route"])}
           />
         </p>
         <p>
-          우회는 adapter 전체를 다른 backend로 바꾸는 선택이 아닙니다. 메서드 하나의 데이터 경로만 바꿉니다. 따라서 “Helios Provider를 쓴다”는 한 줄만으로 모든 응답이 light-client 경로를 지났다고 판단하면 안 됩니다.
+          두 기록을 비교할 때는 함수마다 어댑터 이름과 경로 설정을 먼저 본다.
+          이어서 실제 응답 출처와 거친 검사를 적고 그 함수에 정한 기준과 대조한다.
+          ‘Helios 제공자’라는 이름만으로는 둘째 기록의 로그를 Helios가 검사했다고 판단할 수 없다.
         </p>
       </section>
 
       <section id="normalization" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">정규화는 값의 모양을 맞추지만 출처를 보존하지 않습니다</h2>
+        <h2 className="break-keep text-2xl font-bold">0x11을 17로 바꾸면 무엇이 남을까?</h2>
+        <ReadComparisonViz
+          caption="블록 17에서 받은 로그 한 건을 앱의 자료형으로 바꾼다(가정)."
+          headings={["응답에 적힌 값", "앱에서 읽는 값"]}
+          rows={[
+            ["블록 번호 · blockNumber", "0x11", "17n"],
+            ["로그 순번 · logIndex", "0x0", "0"],
+            ["순번을 받지 못한 경우", "null", "항목 생략"],
+          ]}
+        />
         <p>
-          선택된 backend가 RPC log를 돌려주면 raw adapter가 <code>blockNumber</code>를 bigint로 바꾸고 선택적 <code>logIndex</code>를 number로 바꿉니다. Receipt도 status·gasUsed·logs를 공통 타입으로 정리합니다.
+          두 곳에서 받은 로그에 블록 번호가 <code>0x11</code>로 적혀 있다고 하자(가정).
+          16진수에서 왼쪽 1은 16을, 오른쪽 1은 1을 뜻한다. 합은 17이다.
+          <code>convertLog</code>는 이 수를 큰 정수형인 <code>bigint</code>로 바꾼다. 코드에서는 <code>17n</code>처럼 숫자 뒤에 n을 붙여 이 타입을 나타낸다.
         </p>
         <p>
-          애플리케이션은 backend별 hex 변환과 null 규칙을 반복하지 않아도 됩니다.{" "}
+          로그 순번이 있으면 일반 숫자형인 <code>number</code>로 바꾼다.
+          0을 뜻하는 문자열 <code>0x0</code>은 숫자 0으로 남고, 순번이 없거나 <code>null</code>이면 순번 항목을 생략한다.
+          로그의 주소와 주제 목록, 데이터도 함께 옮긴다.
+        </p>
+        <p>
+          이렇게 서로 다른 표현을 한 형식으로 맞추는 일을 정규화라고 한다.
+          이 예에서 앱이 받는 결과는 로그 한 건을 담은 배열 <code>TxLog[]</code>이다.
+          영수증을 읽을 때도 실행 상태와 사용한 가스량, 로그 목록을 공통 형식으로 바꾼다.{" "}
           <CodeViewButton
-            label="raw adapter의 TxLog 변환"
+            label="로그와 영수증의 숫자 변환"
             onClick={() => onCodeRef("kohaku-raw-normalize", kohakuProviderCodeRefs["kohaku-raw-normalize"])}
           />
         </p>
-        <div className="not-prose grid gap-px bg-border p-px sm:grid-cols-3" aria-label="Provider가 통일하는 세 단계와 남는 경계">
-          <div className="bg-background p-4">
-            <strong className="text-sm">호출 모양</strong>
-            <p className="mt-2 text-xs leading-5 text-muted-foreground"><code>getLogs(filter)</code>처럼 application이 쓰는 method를 맞춥니다.</p>
-          </div>
-          <div className="bg-background p-4">
-            <strong className="text-sm">값 표현</strong>
-            <p className="mt-2 text-xs leading-5 text-muted-foreground">Hex 숫자와 선택 필드를 공통 <code>TxLog[]</code>로 바꿉니다.</p>
-          </div>
-          <div className="bg-background p-4">
-            <strong className="text-sm">남는 경계</strong>
-            <p className="mt-2 text-xs leading-5 text-muted-foreground">Backend·verification·지원 범위·오류 의미는 반환 타입만으로 알 수 없습니다.</p>
-          </div>
-        </div>
         <p>
-          그래서 type parity와 trust parity를 구분해야 합니다. 두 결과가 모두 <code>TxLog[]</code>인 것은 type parity입니다. 두 결과가 같은 chain과 block을 가리키는지는 semantic parity이고, 같은 검증 절차를 거쳤는지는 trust parity입니다. 현재 <code>TxLog</code> 반환값 자체에는 이 provenance가 들어 있지 않습니다.
+          두 결과의 자료형을 맞췄다면 다음에는 같은 체인의 같은 블록을 가리키는지 살핀다.
+          그다음에야 같은 검사를 거쳤는지 확인한다. 이 세 질문은 답이 다를 수 있다.
+          <code>TxLog</code>에는 응답 출처가 없으므로 앱이 함수별로 설정과 실제 호출 기록을 따로 남겨야 한다.
+        </p>
+        <p>
+          예를 들어 검사 경로를 확인한 값만 표시하는 화면이라면 설정부터 확인한다.
+          실제로 그 경로를 거쳤다는 기록이 없을 때는 값의 모양이 같아도 확인된 값으로 표시하지 않는다.
         </p>
       </section>
 
       <section id="failure-boundary" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">설계된 실패는 자동 downgrade가 아니라 오류입니다</h2>
+        <h2 className="break-keep text-2xl font-bold">준비가 멈춘 경우와 조회가 실패한 경우</h2>
         <KohakuFailureBoundaryViz />
         <p>
-          고정한 Helios adapter는 <code>executionRpc</code>가 없으면 초기화를 거부합니다. Helios client 생성이나 <code>waitSynced()</code>가 실패해도 Provider를 반환하지 않습니다. 우회 경로의 fetch·JSON decode·RPC error도 호출 오류로 전파됩니다. 이 소스에는 실패한 Helios 요청을 다른 backend로 조용히 바꾸는 fallback이 없습니다.
+          실행 노드의 주소가 빠지면 Helios 어댑터가 초기화를 거부한다.
+          클라이언트를 만들거나 처음 동기화하는 도중 오류가 나도 앱은 제공자를 받지 못한다.
+          아직 블록 17의 기록을 요청할 수 없는 상태다.
         </p>
         <p>
-          이 동작은 중요한 경계를 만듭니다. 가용성을 높이려고 fallback을 추가하는 순간, 어떤 오류에 어떤 backend로 바꾸며 그 사실을 누가 기록하는지 새 정책이 필요합니다. 그것은 Provider의 현재 메커니즘이 아니라 환경별 운영 결정입니다.
+          반대로 제공자를 받은 다음에 로그 조회만 실패할 수도 있다.
+          실행 RPC에서 답을 받는 경우에는 연결 중 오류가 나거나 응답을 JSON으로 읽지 못하거나 RPC가 오류를 돌려줄 수 있다.
+          이때는 호출한 앱에 오류가 전달된다. ‘조회 실패’와 ‘일치하는 로그가 0건’은 구분해야 한다.
         </p>
-        <div className="not-prose border-y border-border py-4 text-sm leading-6">
-          <p><strong>[O] 현재 구현:</strong> alpha.13의 interface, Helios 경로, raw 정규화와 오류 전파입니다.</p>
-          <p className="mt-2"><strong>[A] 운영 제안:</strong> method별 provenance 기록, verified-only 차단과 signer 승인 정책입니다.</p>
-          <p className="mt-2"><strong>[M] 대상 환경:</strong> 정확성·latency·timeout·가용성은 아직 측정하지 않았습니다.</p>
-        </div>
+        <p>
+          이 어댑터에는 실패한 요청을 자동으로 다른 제공자에게 넘기는 코드가 없다.
+          호출별로 출처를 남기고 확인되지 않은 값을 어떻게 표시할지 정하는 일은 앱의 몫이다.
+          실제 서비스의 응답 속도나 오류 빈도는 여기서 측정하지 않았다.
+        </p>
       </section>
 
       <section id="evidence" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">고정한 소스가 말하는 범위까지만 결론을 냅니다</h2>
+        <h2 className="break-keep text-2xl font-bold">코드와 실행 기록에서 각각 무엇을 알 수 있을까?</h2>
+        <ReadComparisonViz
+          caption="같은 17을 보고도 질문에 따라 찾아볼 곳이 다르다."
+          headings={["확인할 자료", "알 수 있는 사실"]}
+          rows={[
+            ["b4ad096e · 함수 정의", "getLogs", "목록의 자료형"],
+            ["b4ad096e · 변환 함수", "convertLog", "0x11 → 17n"],
+            ["logs-17 · 실제 호출", "실행 기록", "응답한 곳"],
+          ]}
+        />
         <div id="paper-kohaku-provider" className="scroll-mt-24">
           <CitationBlock
             source="ethereum/kohaku · @kohaku-eth/provider 0.1.0-alpha.13"
@@ -132,11 +193,11 @@ export default function ModernKohakuProviderArticle({ onCodeRef }: Props) {
             type="code"
             href={"https://github.com/ethereum/kohaku/tree/" + KOHAKU_SHA + "/packages/provider"}
           >
-            <p><strong>문제:</strong> 여러 Ethereum backend를 같은 application API로 호출하면서 method별 검증 경계를 잃지 않아야 합니다.</p>
-            <p><strong>기여:</strong> EthereumProvider·TxSigner interface, Helios adapter, raw 정규화와 receipt waiting을 구현합니다.</p>
-            <p><strong>전제:</strong> 0.1.0-alpha.13, commit {KOHAKU_SHA.slice(0, 8)}와 실제 peer dependency·configuration을 함께 고정합니다.</p>
-            <p><strong>근거 범위:</strong> 이 릴리스의 공개 package source와 README·CHANGELOG입니다.</p>
-            <p><strong>말하지 않는 것:</strong> 모든 backend의 동일한 semantics·availability·privacy, production readiness 또는 audit 완료를 보장하지 않습니다.</p>
+            <p>여러 제공자에서 같은 함수로 기록을 읽으려면 호출과 응답의 모양을 맞춰야 한다.
+              이 패키지에는 조회와 서명을 나누는 인터페이스, 로그를 변환하는 코드와 영수증을 기다리는 코드가 있다.</p>
+            <p>기준은 0.1.0-alpha.13의 커밋 <code>{KOHAKU_SHA.slice(0, 8)}</code>이다.
+              소스와 안내 문서, 변경 이력을 함께 읽고 실제로 연결한 라이브러리 버전과 설정도 확인한다.
+              이 자료만으로 모든 제공자의 결과와 가용성, 개인정보 보호 수준이 같거나 실서비스 준비와 감사가 끝났다고 판단할 수 없다.</p>
           </CitationBlock>
         </div>
         <div id="paper-kohaku-helios" className="scroll-mt-24">
@@ -146,20 +207,29 @@ export default function ModernKohakuProviderArticle({ onCodeRef }: Props) {
             type="code"
             href={"https://github.com/ethereum/kohaku/blob/" + KOHAKU_SHA + "/packages/provider/src/helios/index.ts"}
           >
-            <p><strong>문제:</strong> Helios-backed Provider를 만들면서 sync 조건과 getLogs 우회 경로를 처리합니다.</p>
-            <p><strong>기여:</strong> executionRpc 필수 검사, waitSynced, bypassLogs 분기와 공통 raw adapter 연결을 보여 줍니다.</p>
-            <p><strong>근거 범위:</strong> 초기화와 getLogs 요청 경로입니다.</p>
-            <p><strong>말하지 않는 것:</strong> execution RPC 우회 결과가 light-client verified라는 뜻은 아닙니다.</p>
+            <p>같은 버전의 Helios 어댑터에서 초기화 조건과 응답 경로를 확인한다.
+              처음 동기화를 기다리는 코드와 로그를 요청하는 코드는 서로 다른 시점에 실행된다.</p>
+            <p>실행 RPC가 돌려준 로그도 같은 변환 함수를 거친다.
+              따라서 <code>17n</code>이 보인다는 사실만으로 Helios가 답을 확인했다고 말할 수 없다.</p>
           </CitationBlock>
         </div>
       </section>
 
       <section id="self-check" className="space-y-5 scroll-mt-20">
-        <h2 className="break-keep text-2xl font-bold">확인 질문</h2>
-        <ol className="space-y-3 pl-5 text-sm leading-6">
-          <li>EthereumProvider가 통일하는 것과 통일하지 않는 것은 무엇입니까? <strong>(답: 메서드 이름과 반환 타입은 통일하지만, backend별 지원 범위와 속도는 통일하지 않습니다.)</strong></li>
-          <li>bypassLogs=true일 때 getLogs와 다른 method의 경로는 어떻게 달라집니까? <strong>(답: <code>eth_getLogs</code>만 execution RPC로 직접 가고, 다른 메서드는 계속 Helios client를 지납니다.)</strong></li>
-          <li>두 backend가 같은 TxLog[]를 돌려줘도 verified-only 정책을 통과했다고 말할 수 없는 이유는 무엇입니까? <strong>(답: 정규화는 값의 모양만 맞출 뿐, 어느 backend와 검증 절차를 거쳤는지는 <code>TxLog</code>에 남기지 않습니다.)</strong></li>
+        <h2 className="break-keep text-2xl font-bold">결과가 17이면 무엇을 더 물어야 할까?</h2>
+        <ReadComparisonViz
+          caption="logs-17의 응답을 다시 읽는다."
+          headings={["관찰한 것", "다음 질문"]}
+          rows={[
+            ["같은 자료형", "TxLog[]", "어느 블록인가?"],
+            ["같은 번호", "17n", "같은 체인인가?"],
+            ["같은 블록", "같은 로그", "누가 답했나?"],
+          ]}
+        />
+        <ol className="list-decimal space-y-3 pl-5 text-sm leading-6">
+          <li>두 제공자가 같은 함수를 지원하면 조회 가능한 블록 범위도 같을까? <strong>(답: 2절)</strong></li>
+          <li>둘째 기록에서 로그와 잔액을 읽은 곳은 각각 어디일까? <strong>(답: 3절)</strong></li>
+          <li>두 화면에 모두 17이 보여도 어느 검사를 거쳤는지 확인하려면 어떤 기록이 필요할까? <strong>(답: 4절)</strong></li>
         </ol>
       </section>
 

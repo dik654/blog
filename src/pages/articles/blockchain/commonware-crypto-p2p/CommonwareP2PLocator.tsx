@@ -27,7 +27,7 @@ export default function CommonwareP2PLocator() {
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">{node.question}</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
-          <p className="text-[10px] font-bold text-muted-foreground">직속 부모 지도</p>
+          <p className="text-[10px] font-bold text-muted-foreground">이 글이 속한 장</p>
           <Link to={node.parentHref} className="mt-1 block break-keep text-sm font-bold leading-6 hover:text-primary">
             {node.parentLabel} ↗
           </Link>
@@ -55,12 +55,11 @@ export default function CommonwareP2PLocator() {
 export function CommonwareP2PMapReturn() {
   const node = COMMONWARE_P2P_NODE;
   return (
-    <section id="return-map" className="scroll-mt-20 border-y border-border py-6">
-      <h2 className="text-xs font-bold text-primary">부모 지도에 돌려줄 사실</h2>
+    <div>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">{node.closure}</p>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs">
         <Link to={node.parentHref} className="inline-flex min-h-11 items-center border-b border-border font-bold hover:border-primary hover:text-primary">
-          직속 부모: {node.parentLabel} ↗
+          {node.parentLabel} ↗
         </Link>
         <Link to={node.curriculumPrevious.href} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary">
           ← {node.curriculumPrevious.label}
@@ -69,6 +68,6 @@ export function CommonwareP2PMapReturn() {
           {node.curriculumNext.label} →
         </Link>
       </div>
-    </section>
+    </div>
   );
 }

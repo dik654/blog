@@ -10416,7 +10416,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "MEV proposer·builder·relay trust boundary",
     definition:
-      "Searcher orderflow, external builder construction, relay mediation, proposer-side bid selection과 execution-client local payload를 별도 caller·authority·failure owner로 유지하는 역할 경계입니다.",
+      "검색자의 거래 전달, 외부 빌더의 조립, 중계자의 전달, 제안자 쪽의 선택과 실행 클라이언트의 로컬 조립을 구분한다. 각 단계마다 누가 요청하고 결정하며 오류를 확인하는지 따로 기록한다.",
     canonicalHref: "/cs/blockchain/reth-mev#roles",
   },
   "mev-local-external-payload-race": {
@@ -10425,7 +10425,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "MEV local·external payload race",
     definition:
-      "Local execution payload를 liveness fallback으로 계속 준비하면서 deadline 안에 검증된 external bid만 비교하고 cutoff 뒤에는 proposal 경로를 안정적으로 확정하는 lifecycle입니다.",
+      "로컬 후보를 계속 준비하면서 기한 안에 확인한 외부 제안끼리 값을 비교한다. 결정 시각에 한 경로를 정한 뒤에는 그 선택을 유지한다.",
     canonicalHref: "/cs/blockchain/reth-mev#builder-api",
   },
   "builder-api-blinded-delivery-lifecycle": {
@@ -10434,7 +10434,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Builder API blinded-payload delivery lifecycle",
     definition:
-      "Validator registration·getHeader bid·signed blinded block·getPayload body delivery를 slot·parent·proposer identity와 연결하고 no-bid·invalid·non-delivery를 분리하는 protocol lifecycle입니다.",
+      "검증자 등록, getHeader로 받은 제안, 서명한 블라인드 블록, getPayload로 받은 본문을 슬롯과 부모 블록, 제안자 정보로 연결한다. 제안이 없는 경우, 검사를 통과하지 못한 경우, 본문이 오지 않은 경우를 구별한다.",
     canonicalHref: "/cs/blockchain/reth-mev#flashbots",
   },
   "mev-bid-validation-context": {
@@ -10443,7 +10443,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "MEV bid context validation",
     definition:
-      "Bid signature·slot·parent hash·proposer pubkey·fork schema·block hash/value policy를 request context와 대조해 advertised value 비교 전에 invalid 후보를 제거하는 방법입니다.",
+      "서명, 슬롯, 부모 해시, 제안자 공개키, 포크별 형식, 블록 해시와 값에 관한 정책을 요청 조건과 대조한다. 맞지 않는 제안은 값을 비교하기 전에 뺀다.",
     canonicalHref: "/cs/blockchain/reth-mev#validation",
   },
   "mev-deadline-aware-selection": {
@@ -10452,7 +10452,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "MEV deadline-aware bid selection",
     definition:
-      "Validation과 payload-delivery·proposal 여유가 남은 후보 집합에서 value를 비교하고 cutoff에는 local payload fallback을 선택하는 proposer-side 결정 규칙입니다.",
+      "검사를 마치고 본문을 받아 블록을 제안할 시간이 남은 후보끼리 값을 비교한다. 결정 시각까지 쓸 수 있는 외부 후보가 없으면 서명 전에 로컬 후보를 고른다.",
     canonicalHref: "/cs/blockchain/reth-mev#selection",
   },
   "mev-private-orderflow-surface": {
@@ -10461,7 +10461,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "MEV private-orderflow API surface",
     definition:
-      "Searcher의 bundle submission·simulation·privacy policy를 proposer-side Builder API와 별도 authentication·rate·confidentiality·inclusion contract로 운영하는 경계입니다.",
+      "검색자가 거래 묶음을 제출하거나 시험할 때의 인증, 요청 빈도, 기밀 유지와 블록 포함 조건은 제안자 쪽 Builder API와 별도로 확인한다.",
     canonicalHref: "/cs/blockchain/reth-mev#private-orderflow",
   },
   "reth-mev-release-gate": {
@@ -10470,7 +10470,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth·MEV integration release gate",
     definition:
-      "No bid·wrong context/signature·late high bid·relay disagreement·payload non-delivery·local fallback·reorg에서 selection·proposal outcome parity 뒤 value·latency를 비교하는 채택 절차입니다.",
+      "제안 없음, 요청 조건이나 서명 불일치, 큰 값의 늦은 도착, 중계자 간 불일치, 본문 미전달, 로컬 후보 전환과 체인 교체를 재생한다. 선택과 제안 결과가 기준과 같을 때만 값과 지연 시간을 비교한다.",
     canonicalHref: "/cs/blockchain/reth-mev#failure-boundary",
   },
   "evm-precompile-fork-registry": {
@@ -10659,7 +10659,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth txpool run receipt",
     definition:
-      "Raw transaction hash·arrival order·pinned state·validation outcome·subpool reason·replacement·builder yield·canonical event를 한 실행 증거로 묶는 실험 기록입니다.",
+      "한 번의 실험에서 원본 거래 해시와 도착 순서, 고정한 상태, 검사 결과와 분류 이유, 교체 여부, 빌더가 꺼낸 순서, 기준 체인의 변화를 한데 기록한다.",
     canonicalHref: "/cs/blockchain/reth-txpool-validation#baseline",
   },
   "reth-txpool-release-gate": {
@@ -21476,45 +21476,45 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "kohaku-provider-capability-surface",
     kind: "concept",
     domain: "computer-science",
-    label: "Kohaku provider capability surface",
+    label: "Kohaku의 공통 조회 기능",
     definition:
-      "EthereumProvider가 chain·logs·balance·code·receipt·call·gas·raw request를 공통 메서드와 Ethereum 타입으로 노출하는 API 경계입니다.",
+      "EthereumProvider는 체인 정보, 로그, 잔액, 코드와 영수증을 공통 형식으로 조회한다. 함수가 같아도 실제 지원 범위와 응답 시간은 달라질 수 있다.",
     canonicalHref: "/cs/blockchain/kohaku-provider#provider-interface",
   },
   "kohaku-provider-method-trust-provenance": {
     id: "kohaku-provider-method-trust-provenance",
     kind: "concept",
     domain: "distributed-systems",
-    label: "Kohaku provider method-trust provenance",
+    label: "Kohaku의 함수별 응답 출처",
     definition:
-      "같은 반환 타입 뒤에서도 실제 adapter·backend와 light-client 검증·execution RPC 우회 경로를 구분해 값의 모양과 신뢰 경로를 따로 판단하는 경계입니다.",
+      "호출한 함수마다 어느 프로그램이 응답했고 어떤 검사를 거쳤는지 확인하는 기록이다. 블록 번호와 로그 형식만 같아서는 실제 응답 경로를 알 수 없다.",
     canonicalHref: "/cs/blockchain/kohaku-provider#normalization",
   },
   "kohaku-provider-signer-read-boundary": {
     id: "kohaku-provider-signer-read-boundary",
     kind: "concept",
     domain: "computer-science",
-    label: "Kohaku provider signer · read boundary",
+    label: "Kohaku의 조회와 서명 구분",
     definition:
-      "EthereumProvider의 읽기·요청 기능과 TxSigner의 주소·메시지 서명·트랜잭션 전송 권한을 별도 인터페이스로 분리하는 경계입니다.",
+      "EthereumProvider가 맡는 조회와 TxSigner가 맡는 서명 기능을 인터페이스로 구분한다. 기록만 읽는 화면에는 서명 역할이 필요 없다.",
     canonicalHref: "/cs/blockchain/kohaku-provider#provider-interface",
   },
   "kohaku-provider-receipt-wait-boundary": {
     id: "kohaku-provider-receipt-wait-boundary",
     kind: "concept",
     domain: "distributed-systems",
-    label: "Kohaku receipt wait boundary",
+    label: "Kohaku의 영수증 대기",
     definition:
-      "영수증이 보일 때까지 반복 조회하는 동작을 실행 포함 여부로만 해석하고, 성공·확인 블록 수·최종성·취소 가능한 요청으로 확대하지 않는 경계입니다.",
+      "영수증이 보일 때까지 정해진 시간 안에서 다시 조회한다. 영수증으로 블록 포함을 확인해도 실행 성공과 최종 확정은 따로 살펴야 한다.",
     canonicalHref: "/cs/blockchain/kohaku-provider-validation#receipt-wait",
   },
   "kohaku-provider-release-gate": {
     id: "kohaku-provider-release-gate",
     kind: "method",
     domain: "distributed-systems",
-    label: "Kohaku provider release gate",
+    label: "Kohaku 설정의 채택 기준",
     definition:
-      "고정한 provider package·commit·endpoint·bypass·signer 조합에서 값·오류·신뢰 경로와 대기·재시도 동작을 검사한 뒤 채택 또는 복구를 결정하는 절차입니다.",
+      "버전과 입력을 고정해 값과 오류, 실제 응답 경로를 대조한다. 시간 초과와 중복 여부를 점검하고 이전 설정으로 돌아갈 수 있을 때 채택을 검토한다.",
     canonicalHref: "/cs/blockchain/kohaku-provider-validation#decision",
   },
   "octane-abci-engine-payload-envelope": {
@@ -67795,7 +67795,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-txpool-release-gate",
     relation: "evaluates",
     reason:
-      "같은 corpus와 head schedule의 receipt를 base와 candidate 사이에서 비교해 채택 여부를 판단합니다.",
+      "기준 구현과 후보 구현에 같은 거래와 블록 일정을 적용한 뒤 실행 기록을 비교해 변경안을 채택할지 정한다.",
   },
   {
     from: "eip4844-transaction-sidecar-boundary",
@@ -68140,63 +68140,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "mev-local-external-payload-race",
     relation: "constrains",
     reason:
-      "Execution client local job과 proposer-side relay selection의 owner를 분리합니다.",
+      "실행 클라이언트가 로컬 후보를 준비하고 제안자 쪽에서는 중계자 응답을 비교한다.",
   },
   {
     from: "mev-role-trust-boundary",
     to: "builder-api-blinded-delivery-lifecycle",
     relation: "produces",
     reason:
-      "Proposer·relay·builder별 요청과 응답 authority가 protocol lifecycle을 정합니다.",
+      "각 단계에서 제안자와 중계자, 빌더 중 누가 요청하고 응답하는지 확인한다.",
   },
   {
     from: "builder-api-blinded-delivery-lifecycle",
     to: "mev-bid-validation-context",
     relation: "constrains",
     reason:
-      "getHeader request의 slot·parent·proposer와 signed bid를 대조합니다.",
+      "getHeader로 요청한 슬롯, 부모 블록과 제안자 정보를 서명된 제안서와 대조한다.",
   },
   {
     from: "mev-bid-validation-context",
     to: "mev-deadline-aware-selection",
     relation: "produces",
     reason:
-      "Context validation을 통과하고 deadline 여유가 있는 bid만 value 비교 집합에 들어갑니다.",
+      "요청과 맞고 기한에 여유가 있는 제안만 값을 비교한다.",
   },
   {
     from: "mev-local-external-payload-race",
     to: "mev-deadline-aware-selection",
     relation: "constrains",
     reason:
-      "Cutoff에는 준비된 local payload가 external path의 liveness fallback이 됩니다.",
+      "결정 시각까지 쓸 수 있는 외부 제안이 없으면 미리 준비한 로컬 본문으로 블록을 제안할 수 있다.",
   },
   {
     from: "mev-role-trust-boundary",
     to: "mev-private-orderflow-surface",
     relation: "constrains",
     reason:
-      "Searcher bundle intake를 validator registration·header/payload exchange와 다른 trust surface로 둡니다.",
+      "검색자의 거래 묶음 접수와 검증자 등록, 헤더와 본문의 교환은 서로 다른 창구에서 처리한다.",
   },
   {
     from: "mev-deadline-aware-selection",
     to: "reth-mev-release-gate",
     relation: "evaluates",
     reason:
-      "Late·invalid·conflicting bid와 local fallback에서 selection/proposal outcome을 검사합니다.",
+      "제안이 늦거나 유효하지 않거나 서로 다를 때와 로컬 후보로 전환했을 때 각각 선택과 제안 결과를 확인한다.",
   },
   {
     from: "builder-api-blinded-delivery-lifecycle",
     to: "reth-mev-release-gate",
     relation: "evaluates",
     reason:
-      "No-bid·invalid bid·signed-blinded-block 뒤 non-delivery를 서로 다른 terminal outcome으로 확인합니다.",
+      "제안 없음, 검사 탈락, 블라인드 블록 서명 뒤 본문 미전달을 서로 다른 결과로 기록한다.",
   },
   {
     from: "mev-private-orderflow-surface",
     to: "reth-mev-release-gate",
     relation: "evaluates",
     reason:
-      "Private bundle auth·rate·privacy failure가 proposer endpoint와 섞이지 않는지 검사합니다.",
+      "비공개 거래 묶음의 인증, 요청 빈도와 기밀 유지 문제가 제안자 쪽 요청과 섞이지 않는지 확인한다.",
   },
   {
     from: "light-client-sync-update-trust-boundary",
@@ -77157,7 +77157,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kohaku-provider-method-trust-provenance",
     relation: "produces",
     reason:
-      "공통 method 호출마다 실제 adapter·backend·verification/bypass 경로를 provenance로 붙일 수 있습니다.",
+      "조회 함수를 호출할 때 실제로 응답한 곳과 검사 과정을 별도 기록으로 남길 수 있다.",
   },
   {
     from: "helios-proof-bound-rpc-response",
@@ -77178,35 +77178,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kohaku-provider-signer-read-boundary",
     relation: "contrasts",
     reason:
-      "Balance·code·receipt read/request methods와 signMessage·sendTransaction authority를 별도 capability로 구분합니다.",
+      "잔액과 코드, 영수증을 읽는 역할과 서명하는 역할을 따로 구분한다.",
   },
   {
     from: "kohaku-provider-capability-surface",
     to: "kohaku-provider-receipt-wait-boundary",
     relation: "constrains",
     reason:
-      "waitForTransaction이 공통 Provider 메서드여도 영수증 발견 이후의 성공·확인 수·최종성까지 보장하지는 않습니다.",
+      "waitForTransaction은 영수증을 찾으면 끝난다. 실행 성공과 이후 쌓인 블록 수, 최종 확정 여부는 따로 확인한다.",
   },
   {
     from: "kohaku-provider-method-trust-provenance",
     to: "kohaku-provider-release-gate",
     relation: "evaluates",
     reason:
-      "Method별 value/error/provenance parity와 silent downgrade fixture가 adapter bundle 채택을 결정합니다.",
+      "함수별로 값과 오류, 실제 출처를 비교한다. 예상 밖의 경로를 놓치면 설정을 채택하지 않는다.",
   },
   {
     from: "kohaku-provider-signer-read-boundary",
     to: "kohaku-provider-release-gate",
     relation: "evaluates",
     reason:
-      "Least-authority wiring과 retry 시 duplicate transaction 방지가 provider release의 필수 조건입니다.",
+      "조회에 필요한 기능만 연결하고 재확인하는 과정에서 중복이 없었는지 살핀다.",
   },
   {
     from: "kohaku-provider-receipt-wait-boundary",
     to: "kohaku-provider-release-gate",
     relation: "evaluates",
     reason:
-      "Timeout·지연 응답·정산 이후 추가 poll 중지와 전송 재시도 금지가 provider 변경의 복구 가능성을 평가합니다.",
+      "시간 초과 뒤 추가 조회가 멈추는지, 늦은 응답이 왔을 때 중복 없이 이전 설정을 복원할 수 있는지 확인한다.",
   },
   {
     from: "cometbft-prepare-process-coherence",

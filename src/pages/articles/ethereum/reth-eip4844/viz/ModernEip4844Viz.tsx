@@ -5,6 +5,7 @@ import {
   StaticSceneList,
 } from "@/components/viz/AnimatedSceneControls";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import VizFrame from "@/components/viz/VizFrame";
 
 const primary = "var(--primary)";
@@ -122,27 +123,27 @@ function Arrow({
 
 export function BlobBoundaryViz() {
   const labels = [
-    "Blob",
-    "KZG",
-    "Reference",
+    "블롭",
+    "검증 자료",
+    "참조값",
     "두 기록",
     "검증",
-    "구현 경계",
+    "코드",
   ] as const;
   const notes = [
-    "설명용 롤업 배치 하나를 4096개의 32-byte slot에 넣습니다. 결과인 Blob B₀의 길이는 131,072 bytes입니다.",
-    "B₀에서 48-byte commitment C₀와 48-byte proof π₀를 만듭니다. C₀는 압축본이 아니므로 B₀를 복원할 수 없습니다.",
-    "C₀를 SHA-256으로 줄이고 첫 byte를 0x01로 바꿔 32-byte versioned hash h₀를 만듭니다.",
-    "Type-3 transaction은 h₀와 fee 조건을 기록합니다. Sidecar의 index 0은 B₀·C₀·π₀를 운반합니다.",
-    "목록 수, h₀와 C₀의 결속, B₀·C₀·π₀의 KZG proof가 모두 맞아야 같은 제출로 인정합니다.",
-    "Reth v2.8.1의 Pool validator가 transaction과 sidecar를 Alloy v2.5.0에 넘깁니다. 성공한 sidecar만 저장 단계로 이어집니다.",
+    "롤업에서 한 번에 모은 데이터를 32바이트짜리 칸 4096개에 맞춰 적는다. 이 블롭 B₀의 길이는 131,072바이트다.",
+    "B₀에서 커밋먼트 C₀와 증명 π₀를 만든다. 둘 다 48바이트다. C₀는 압축한 원문이 아니어서 B₀를 복원할 수 없다.",
+    "C₀에 SHA-256을 적용하고 첫 바이트를 0x01로 바꾸면 32바이트짜리 버전 해시 h₀가 나온다.",
+    "유형 3 거래에는 h₀와 수수료 조건을 적는다. 따로 보낸 사이드카의 세 목록은 0번 칸에 각각 B₀, C₀, π₀를 담는다.",
+    "각 목록의 길이와 순서, C₀에서 구한 값과 h₀가 맞는지 본다. B₀·C₀·π₀로 KZG 증명까지 확인한다.",
+    "Reth v2.8.1이 거래와 사이드카를 Alloy v2.5.0에 넘긴다. 검증을 통과한 사이드카만 저장 단계로 간다.",
   ] as const;
   const scenes = useAnimatedScenes(labels.length, 9000, { loop: false });
   const active = scenes.active;
   const reached = (step: number) => active >= step;
   const current = (step: number) => active === step;
   const mobileScenes: readonly ReactNode[] = [
-    <section key="blob" className="border border-primary p-3" aria-label="Blob B₀의 크기와 slot 구조">
+    <section key="blob" className="border border-primary p-3" aria-label="블롭 B₀의 크기와 칸의 구성">
       <div className="flex items-baseline justify-between gap-2">
         <div>
           <span className="block text-[8px] font-black tracking-[0.12em] text-muted-foreground">ROLLUP BATCH</span>
@@ -155,9 +156,9 @@ export function BlobBoundaryViz() {
           <span key={index} className={`h-4 border ${index % 5 === 0 ? "border-primary/70 bg-primary/20" : "border-primary/25 bg-primary/5"}`} />
         ))}
       </div>
-      <p className="mt-3 text-center font-mono text-[10px] text-muted-foreground">32-byte slot × 4096</p>
+      <p className="mt-3 text-center font-mono text-[10px] text-muted-foreground">32바이트 × 4096칸</p>
     </section>,
-    <section key="kzg" className="grid gap-2" aria-label="Blob B₀에서 만든 KZG commitment와 proof">
+    <section key="kzg" className="grid gap-2" aria-label="블롭 B₀에서 만든 KZG 커밋먼트와 증명">
       <div className="border border-border px-3 py-2 text-center font-mono text-[10px] text-muted-foreground">Blob B₀</div>
       <div className="grid grid-cols-2 gap-2">
         <div className="border border-primary p-3">
@@ -172,7 +173,7 @@ export function BlobBoundaryViz() {
         </div>
       </div>
     </section>,
-    <section key="hash" className="grid grid-cols-[1fr_auto_1fr] items-center gap-2" aria-label="Commitment C₀에서 versioned hash h₀를 만드는 과정">
+    <section key="hash" className="grid grid-cols-[1fr_auto_1fr] items-center gap-2" aria-label="커밋먼트 C₀에서 버전 해시 h₀를 만드는 과정">
       <div className="border border-border p-3 text-center">
         <span className="block text-[8px] font-black text-muted-foreground">COMMITMENT</span>
         <strong className="mt-1 block text-sm">C₀</strong>
@@ -188,23 +189,23 @@ export function BlobBoundaryViz() {
         h₀ = 0x01 ‖ SHA-256(C₀)[1:]
       </p>
     </section>,
-    <section key="records" className="grid grid-cols-2 gap-2" aria-label="Transaction과 sidecar의 두 기록">
+    <section key="records" className="grid grid-cols-2 gap-2" aria-label="거래 본문과 사이드카에 담은 값">
       <div className="min-w-0 border border-primary p-2.5">
         <span className="block text-[8px] font-black text-muted-foreground">TRANSACTION</span>
         <strong className="mt-1 block text-xs">h₀ · Blob fee</strong>
-        <p className="mt-2 break-keep text-[9px] leading-4 text-muted-foreground">실행 payload가 참조할 Blob을 남깁니다.</p>
+        <p className="mt-2 break-keep text-[9px] leading-4 text-muted-foreground">거래가 어느 블롭을 가리키는지 적는다.</p>
       </div>
       <div className="min-w-0 border border-primary p-2.5">
         <span className="block text-[8px] font-black text-muted-foreground">SIDECAR · INDEX 0</span>
         <strong className="mt-1 block text-xs">B₀ · C₀ · π₀</strong>
-        <p className="mt-2 break-keep text-[9px] leading-4 text-muted-foreground">원문과 검증 witness를 운반합니다.</p>
+        <p className="mt-2 break-keep text-[9px] leading-4 text-muted-foreground">원문과 검증 자료를 싣는다.</p>
       </div>
     </section>,
-    <section key="validation" className="grid gap-1.5" aria-label="Transaction과 sidecar를 결속하는 세 검사">
+    <section key="validation" className="grid gap-1.5" aria-label="거래와 사이드카가 한 쌍인지 확인하는 세 검사">
       {[
-        ["01", "개수·순서", "hash 1 · Blob 1 · C 1 · proof 1"],
-        ["02", "Reference", "h₀ = versioned_hash(C₀)"],
-        ["03", "KZG proof", "verify(B₀, C₀, π₀) = true"],
+        ["01", "개수·순서", "h 1 · B 1 · C 1 · π 1"],
+        ["02", "참조값", "h₀ = versioned_hash(C₀)"],
+        ["03", "KZG 증명", "verify(B₀, C₀, π₀) = true"],
       ].map(([number, title, detail]) => (
         <div key={number} className="grid grid-cols-[2rem_5rem_minmax(0,1fr)] items-center border border-border px-2 py-2">
           <span className="font-mono text-[8px] font-black text-primary">{number}</span>
@@ -231,10 +232,10 @@ export function BlobBoundaryViz() {
   return (
     <VizFrame
       className="scroll-mt-20"
-      eyebrow="개념 경로 · Blob 하나의 제출"
-      title="한 Blob을 두 기록으로 나눈 뒤 세 검사로 다시 묶습니다"
-      description="같은 B₀·C₀·h₀·π₀를 유지한 채 생성, 분리, 결속 검증과 구현 owner를 따라갑니다."
-      note="B₀·C₀·h₀·π₀는 이 글의 설명용 식별자입니다. 크기는 EIP-4844 규격값이며 실제 bytes와 hash 값은 생략합니다."
+      eyebrow="블롭 한 개를 제출하는 과정"
+      title="한 거래가 가리키는 블롭을 사이드카에서 찾는다"
+      description="원문 B₀에서 출발해 C₀와 π₀, h₀를 얻는다. 두 기록으로 나뉜 값을 노드가 어디서 대조하는지 따라간다."
+      note="크기는 EIP-4844 규격을 따른다. B₀·C₀·h₀·π₀는 실제 바이트와 해시값을 대신하는 기호다."
       canvasClassName="flex flex-col justify-center px-2 py-0 sm:px-5 sm:py-0"
     >
       <div
@@ -243,7 +244,7 @@ export function BlobBoundaryViz() {
         data-reth-eip4844-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="한 Blob을 transaction 참조와 sidecar로 나누고 다시 검증하는 과정"
+        aria-label="거래와 사이드카에 따로 담은 값을 대조하는 과정"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
@@ -259,7 +260,7 @@ export function BlobBoundaryViz() {
             ))}
           </div>
           <div className="mt-2 flex min-h-48 items-center border border-border bg-background p-2">
-            <div className="w-full">{mobileScenes[active]}</div>
+            <StableSceneStack className="w-full" active={active} scenes={mobileScenes} />
           </div>
         </div>
 
@@ -282,7 +283,7 @@ export function BlobBoundaryViz() {
                   131,072 B
                 </span>
               </div>
-              <div className="mt-2.5 grid grid-cols-4 gap-1" aria-label="4096개 slot을 축약해 그린 구조">
+              <div className="mt-2.5 grid grid-cols-4 gap-1" aria-label="4096개 칸을 줄여 그린 구조">
                 {Array.from({ length: 16 }, (_, index) => (
                   <span
                     key={index}
@@ -297,7 +298,7 @@ export function BlobBoundaryViz() {
                 ))}
               </div>
               <p className="mt-2 text-[9px] leading-4 text-muted-foreground">
-                32 B slot × 4096
+                32바이트 × 4096칸
               </p>
             </section>
 
@@ -307,7 +308,7 @@ export function BlobBoundaryViz() {
               </span>
             </div>
 
-            <section className="grid min-w-0 grid-rows-3 gap-1.5" aria-label="Blob에서 파생한 KZG 값과 transaction 참조">
+            <section className="grid min-w-0 grid-rows-3 gap-1.5" aria-label="블롭에서 구한 KZG 값과 거래의 참조값">
               <div
                 className={`grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border px-2 py-1.5 transition-colors ${
                   current(1) ? "border-primary" : "border-border"
@@ -317,7 +318,7 @@ export function BlobBoundaryViz() {
                   <span className="text-[9px] font-black tracking-[0.12em] text-muted-foreground">
                     COMMITMENT
                   </span>
-                  <strong className="block break-keep text-[11px]">C₀ · Blob을 약속</strong>
+                  <strong className="block break-keep text-[11px]">C₀ · 커밋먼트</strong>
                 </div>
                 <span className="font-mono text-[10px] font-bold">48 B</span>
               </div>
@@ -330,7 +331,7 @@ export function BlobBoundaryViz() {
                   <span className="text-[9px] font-black tracking-[0.12em] text-muted-foreground">
                     PROOF
                   </span>
-                  <strong className="block break-keep text-[11px]">π₀ · 결속을 증명</strong>
+                  <strong className="block break-keep text-[11px]">π₀ · 증명</strong>
                 </div>
                 <span className="font-mono text-[10px] font-bold">48 B</span>
               </div>
@@ -366,7 +367,7 @@ export function BlobBoundaryViz() {
                 <span className="break-all bg-background px-2 py-1 font-bold">blob_versioned_hashes[0] = h₀</span>
               </div>
               <p className="mt-2 text-[9px] leading-4 text-muted-foreground">
-                B₀ 원문은 transaction body에 들어가지 않습니다.
+                거래 본문에는 B₀ 원문이 없다.
               </p>
             </section>
 
@@ -386,7 +387,7 @@ export function BlobBoundaryViz() {
                 <span className="break-all bg-background px-1 py-1 font-bold">proofs[0]<br />π₀</span>
               </div>
               <p className="mt-2 text-[9px] leading-4 text-muted-foreground">
-                같은 index 0이 한 제출의 세 값을 연결합니다.
+                각 목록의 0번 칸에 한 블롭의 자료가 들어 있다.
               </p>
             </section>
           </div>
@@ -395,13 +396,13 @@ export function BlobBoundaryViz() {
             className={`border p-2 transition-colors ${
               current(4) ? "border-primary" : "border-border"
             } ${reached(4) ? "opacity-100" : "opacity-45"}`}
-            aria-label="Transaction과 sidecar를 결속하는 세 검사"
+            aria-label="거래와 사이드카가 한 쌍인지 확인하는 세 검사"
           >
             <div className="grid grid-cols-3 gap-px bg-border p-px">
               {[
-                ["01", "개수·순서", "hash 1 · Blob 1 · C 1 · proof 1"],
-                ["02", "Reference", "h₀ = versioned_hash(C₀)"],
-                ["03", "KZG proof", "verify(B₀, C₀, π₀) = true"],
+                ["01", "개수·순서", "h 1 · B 1 · C 1 · π 1"],
+                ["02", "참조값", "h₀ = versioned_hash(C₀)"],
+                ["03", "KZG 증명", "verify(B₀, C₀, π₀) = true"],
               ].map(([number, title, detail]) => (
                 <div key={number} className="min-w-0 bg-background px-2 py-1.5">
                   <span className="font-mono text-[8px] font-black text-primary">{number}</span>
@@ -438,20 +439,27 @@ export function BlobBoundaryViz() {
           </div>
         </div>
 
-        <p
-          data-scene-note
-          className="mt-2 min-h-16 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6"
-        >
-          <strong className="mb-1 block font-mono text-[9px] text-primary">
-            {String(active + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")} · {labels[active]}
-          </strong>
-          {notes[active]}
-        </p>
+        <StableSceneStack
+          active={active}
+          className="mt-2 border-l-2 border-primary/50 pl-3 sm:pl-4"
+          scenes={notes.map((note, index) => (
+            <p
+              key={labels[index]}
+              data-scene-note={index === active ? "" : undefined}
+              className="text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6"
+            >
+              <strong className="mb-1 block font-mono text-[9px] text-primary">
+                {String(index + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")} · {labels[index]}
+              </strong>
+              {note}
+            </p>
+          ))}
+        />
         <AnimatedSceneControls
           {...scenes}
           labels={labels}
-          controlLabels={["Blob", "KZG", "Hash", "기록", "검증", "코드"]}
-          playLabel="Blob 제출 경로 재생"
+          controlLabels={["블롭", "KZG", "해시", "기록", "검증", "코드"]}
+          playLabel="블롭을 제출하는 과정 재생"
           className="mt-0 sm:!min-h-0 sm:!border-t-0 sm:!pt-2 [&>p]:hidden [&_[data-viz-desktop-controls]]:gap-1 [&_[data-viz-desktop-controls]>button]:min-w-0 [&_[data-viz-desktop-controls]>button]:px-1 [&_[data-viz-desktop-controls]>button]:py-1 [&_[data-viz-desktop-controls]>button:last-child]:w-20"
         />
       </div>

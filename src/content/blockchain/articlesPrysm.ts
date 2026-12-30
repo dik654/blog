@@ -252,13 +252,13 @@ export const prysmArticles: Article[] = [
   },
   {
     slug: "prysm-gossipsub",
-    title: "Prysm Gossipsub: 토픽과 메시지 검증",
+    title: "Prysm의 GossipSub는 어느 이웃에게 블록 소식을 전할까?",
     subcategory: "eth-prysm",
     sections: [
-      { id: "overview", title: "검증된 메시지만 증폭하는 이유" },
-      { id: "topics", title: "Topic과 포크 다이제스트" },
-      { id: "snappy-encoding", title: "SSZ-Snappy 크기 제한" },
-      { id: "message-validation", title: "Accept·Reject·Ignore" },
+      { id: "overview", title: "이웃 P7이 보낸 블록 B352는 어디까지 전달될까?" },
+      { id: "topics", title: "주제 이름을 보고 B352를 읽을 형식을 고른다" },
+      { id: "snappy-encoding", title: "압축한 크기와 풀었을 때의 크기를 따로 확인한다" },
+      { id: "message-validation", title: "B352가 검사를 통과하면 이웃과 구독자에게 어떤 일이 생길까?" },
     ],
     component: () => import("@/pages/articles/ethereum/prysm-gossipsub"),
   },

@@ -11,17 +11,18 @@ export default function SnappyEncoding({
 }) {
   return (
     <section id="snappy-encoding" className="mb-16 scroll-mt-20">
-      <h2 className="mb-5 break-keep text-2xl font-bold">
-        압축 bytes와 압축을 푼 bytes를 따로 제한해야 메모리 공격을 막을 수
-        있습니다
-      </h2>
+      <h2 className="mb-5 break-keep text-2xl font-bold">압축한 크기와 풀었을 때의 크기를 따로 확인한다</h2>
+      <SnappyBoundsViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          압축 파일이 작다는 사실은 메모리에서도 작다는 뜻이 아닙니다. 그래서
-          Prysm v7.3.1은 먼저 compressed input이 최악의 Snappy 상한을 넘는지
-          보고, <code>snappy.DecodedLen</code>으로 예상 raw 크기를 확인한 뒤에야
-          실제 allocation과 SSZ decode를 진행합니다.
+          B352를 압축한 상태로 받았다. 지금 받은 데이터의 길이만 보고는
+          압축을 푼 뒤 얼마나 많은 메모리가 필요할지 알 수 없다.
+        </p>
+        <p>
+          Prysm v7.3.1은 먼저 압축한 입력의 크기를 확인한다.
+          그다음 <code>snappy.DecodedLen</code>으로 압축을 풀었을 때의 길이를 읽는다.
+          두 값이 모두 한도 안에 있어야 메모리를 할당하고 압축을 풀어 SSZ 형식으로 읽는다.
         </p>
       </div>
 
@@ -30,35 +31,36 @@ export default function SnappyEncoding({
           onClick={() => onCodeRef("decode-gossip", codeRefs["decode-gossip"])}
         />
         <span className="text-xs text-muted-foreground">
-          두 크기 상한을 실제 v7.3.1 DecodeGossip·DecodeSnappy에서 확인
+          Prysm v7.3.1 · DecodeGossip과 DecodeSnappy가 확인하는 두 상한
         </span>
       </div>
 
       <ExplainedFormula
-        question="Raw payload를 최대 n bytes 허용한다면 compressed input은 몇 bytes까지 받아야 합니까?"
-        idea="Snappy가 압축에 실패해 오히려 조금 커지는 최악의 경우까지 허용하되, 그 상한을 넘는 input은 압축 해제 전에 거절합니다."
+        question="원문을 최대 n바이트까지 허용한다면 압축한 입력은 얼마나 클 수 있을까?"
+        idea="Snappy로 압축한 결과가 원문보다 조금 커지는 경우도 있다. 그때 필요한 여유를 더해 최대 길이를 구한 뒤, 이를 넘는 입력은 압축을 풀기 전에 거절한다."
         formula={String.raw`C_{\max}(n)=32+n+\left\lfloor\frac{n}{6}\right\rfloor`}
-        annotatedFormula={String.raw`C_{\max}(n)=\underbrace{32}_{\text{고정 여유}}+\underbrace{n}_{\text{raw 상한}}+\underbrace{\left\lfloor n/6\right\rfloor}_{\text{비례 여유}}`}
+        mobileFormula={String.raw`\begin{aligned}C_{\max}(n)&=32+n\\&+\left\lfloor\frac{n}{6}\right\rfloor\end{aligned}`}
+        annotatedFormula={String.raw`C_{\max}(n)=\underbrace{32}_{\text{고정 여유}}+\underbrace{n}_{\text{원문 상한}}+\underbrace{\left\lfloor n/6\right\rfloor}_{\text{비례 여유}}`}
         operations={[
           {
-            expression: String.raw`n=10\times1{,}048{,}576=10{,}485{,}760`,
+            expression: String.raw`\begin{aligned}n&=10\times1{,}048{,}576\\&=10{,}485{,}760\end{aligned}`,
             annotation: [
-              "Prysm mainnet config의 MAX_PAYLOAD_SIZE는 10 MiB",
-              "MiB는 1,048,576 bytes이므로 먼저 bytes로 바꿈",
+              "Prysm의 메인넷 설정에서 MAX_PAYLOAD_SIZE는 10 MiB다.",
+              "1 MiB는 1,048,576바이트다. 먼저 단위를 바이트로 맞춘다.",
             ],
           },
           {
             expression: String.raw`\left\lfloor n/6\right\rfloor=1{,}747{,}626`,
             annotation: [
-              "10,485,760을 6으로 나눈 몫",
-              "나머지는 버리는 정수 나눗셈",
+              "10,485,760을 6으로 나눈 몫이다.",
+              "정수 나눗셈이라 나머지는 버린다.",
             ],
           },
           {
-            expression: String.raw`32+10{,}485{,}760+1{,}747{,}626=12{,}233{,}418`,
+            expression: String.raw`\begin{aligned}&32+10{,}485{,}760\\&+1{,}747{,}626\\&=12{,}233{,}418\end{aligned}`,
             annotation: [
-              "compressed data field의 최악 상한",
-              "이보다 크면 Snappy를 풀기 전에 거절",
+              "압축한 데이터 필드에 허용하는 최대 길이다.",
+              "이보다 크면 Snappy 압축을 풀기 전에 거절한다.",
             ],
           },
         ]}
@@ -66,48 +68,43 @@ export default function SnappyEncoding({
           {
             symbol: "n",
             name: "원문 상한",
-            description: "압축을 푼 SSZ payload가 가질 수 있는 최대 bytes",
+            description: "압축을 푼 SSZ 데이터의 최대 바이트 수다.",
           },
           {
             symbol: String.raw`C_{\max}(n)`,
             name: "압축 입력 상한",
             description:
-              "Snappy 최악의 경우까지 허용하는 최대 compressed bytes",
+              "Snappy 압축 결과가 가장 클 때까지 고려한 최대 바이트 수다.",
           },
           {
             symbol: "32",
             name: "고정 여유",
-            description: "Snappy bound에 들어가는 고정 bytes",
+            description: "원문 크기에 관계없이 더하는 바이트 수다.",
           },
           {
             symbol: String.raw`\lfloor n/6\rfloor`,
             name: "비례 여유",
-            description: "raw 크기가 커질수록 추가되는 최악의 overhead",
+            description: "원문 크기에 비례해 더하는 여유분이다.",
           },
         ]}
         assumptions={[
-          "Prysm v7.3.1 mainnet config의 MAX_PAYLOAD_SIZE=10 MiB를 사용합니다.",
-          "Compressed input 상한과 decoded raw 상한을 모두 검사합니다.",
-          "SSZ type 자체의 더 작은 최대 크기가 있다면 그 경계도 별도로 적용해야 합니다.",
+          "Prysm v7.3.1의 메인넷 설정인 MAX_PAYLOAD_SIZE=10 MiB를 쓴다.",
+          "압축한 크기와 원문 크기를 각각 상한과 비교한다.",
+          "SSZ 타입이 정한 상한이 더 작다면 그 제한도 적용한다.",
         ]}
-        interpretation="12,233,418 bytes는 valid block의 보통 크기가 아니라, 10 MiB raw payload를 Snappy block으로 받을 때 허용할 compressed data의 절대 상한입니다."
+        interpretation="12,233,418바이트는 원문 상한이 10 MiB일 때 Snappy 블록으로 받을 수 있는 최대 길이다. 실제 B352의 크기와 평소 블록 크기는 이 수치로 알 수 없다."
       />
 
-      <SnappyBoundsViz />
-
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>상한 두 개가 각각 막는 공격</h3>
+        <h3>두 상한은 각각 어느 단계에 적용될까?</h3>
         <p>
-          Compressed 상한은 거대한 wire input을 읽고 보관하는 비용을 막습니다.
-          Decoded 상한은 작은 input이 10 MiB보다 큰 메모리로 부푸는
-          decompression bomb을 막습니다. 둘 중 하나만 검사하면 다른 쪽의 자원
-          사용을 제한하지 못합니다.
+          첫 상한은 노드가 받아서 처리할 압축 데이터의 길이를 제한한다.
+          두 번째 상한은 원문을 펼칠 때 필요한 메모리를 제한한다.
+          받은 데이터가 작아도 원문이 10 MiB를 넘으면 그만큼의 메모리를 할당하기 전에 멈춘다.
         </p>
         <p>
-          두 크기를 통과해도 아직 유효한 block은 아닙니다. 정확한 fork-specific
-          SSZ type으로 decode하고, signature·proposer·parent·slot 규칙까지
-          통과해야 합니다. “압축을 풀었다”와 “전파해도 된다” 사이에 합의 검사가
-          남아 있습니다.
+          두 상한을 통과하면 포크에 맞는 SSZ 형식으로 B352를 읽는다.
+          전파할 수 있는지 알려면 서명과 제안자, 부모 블록과 슬롯이 규칙에 맞는지도 확인해야 한다.
         </p>
       </div>
     </section>

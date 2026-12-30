@@ -13,46 +13,42 @@ export default function Overview({
 }) {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
-      <h2 className="mb-5 break-keep text-2xl font-bold">
-        GossipSub는 검증된 메시지만 여러 피어에게 증폭하는 통제된 확성기입니다
-      </h2>
+      <h2 className="mb-5 break-keep text-2xl font-bold">이웃 P7이 보낸 블록 B352는 어디까지 전달될까?</h2>
+      <GossipBlockFlowViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">
-          Peer P7이 slot 352의 beacon block B352를 보냈다고 하겠습니다. 받은
-          bytes를 곧바로 이웃에게 복사하면 한 공격자의 잘못된 입력을 우리 노드가
-          대신 여러 배로 퍼뜨립니다. 그래서 Prysm은 먼저 어느 fork의 어떤
-          메시지인지 고르고, 크기를 제한하고, 정확한 객체로 복원한 뒤, 합의
-          규칙을 통과한 입력만 전파합니다.
+          이웃 노드 P7이 보낸 알림 한 건이 도착했다. 블록을 제안할 수 있는
+          시간 구간을 슬롯이라고 한다. 이 알림에는 352번 슬롯의 비콘 블록 B352가 들어 있다.
+          검증자의 표만 구독하는 이웃에게도 이 블록을 전해야 할까?
         </p>
         <p>
-          이 글의 결론은 간단합니다.{" "}
-          <strong>
-            GossipSub의 Accept는 “이 메시지를 더 퍼뜨려도 된다”는 뜻이지,
-            block이 최종 확정됐다는 뜻이 아닙니다.
-          </strong>{" "}
-          이 한 문장에서 생기는 질문을 B352 한 개로 차례대로 풀겠습니다.
+          블록 소식과 검증자의 표에는 서로 다른 주제 이름이 붙는다.
+          노드가 관심 있는 주제를 구독하고 그 주제로 소식을 주고받는 방식이{" "}
+          <strong>GossipSub</strong>다. B352는 블록 소식을 구독한 이웃에게 전할 수 있다.
+          그 전에 우리 노드가 받은 자료를 읽고 전파해도 되는지 판단한다.
+        </p>
+        <p>
+          <strong>Accept는 B352를 전파해도 된다는 판정이다.</strong>{" "}
+          이웃이 실제로 받았는지, 체인에서 이 블록이 최종 확정됐는지는
+          이 판정만 보고 알 수 없다.
         </p>
       </div>
 
-      <GossipBlockFlowViz />
-
       <section id="why-pipeline" className="mt-12 space-y-5 scroll-mt-20">
-        <h3 className="break-keep text-xl font-bold">
-          왜 topic·크기·decode·합의 검사를 나눕니까?
-        </h3>
+        <h3 className="break-keep text-xl font-bold">전파를 결정하기 전에 무엇을 확인할까?</h3>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            단계마다 막는 실패와 비용이 다르기 때문입니다. Topic은 잘못된 fork
-            schema를 고르는 일을 막고, 크기 상한은 메모리 폭증을 막고, SSZ
-            decode는 구조를 확인합니다. 그 뒤에야 서명과 parent state처럼 더
-            비싼 검사를 실행할 이유가 생깁니다.
+            주제 이름을 보면 어떤 규칙과 형식으로 블록을 읽어야 할지 알 수 있다.
+            압축을 풀기 전에는 필요한 메모리 크기가 한도 안에 드는지 본다.
+            그다음 원문을 정해진 순서로 기록하는 SSZ 형식에 맞춰 읽는다.
+            이 과정을 거치고 나면 서명을 확인하고 앞선 블록의 상태를 조회할 수 있다.
           </p>
           <p>
-            세 판정도 서로 다른 책임을 남깁니다. 새롭고 유효한 B352는 Accept,
-            명백히 잘못된 서명이나 parent는 Reject, 이미 본 block이나 아직
-            parent가 없는 block은 Ignore가 될 수 있습니다. Local state가 부족한
-            상황을 곧바로 원격 peer의 악의로 바꾸지 않는 구분입니다.
+            새로 받은 B352가 검사를 통과하면 Accept다. 서명이 잘못됐거나
+            B352가 가리키는 이전 블록인 부모 블록이 이미 무효로 판명됐다면 Reject다.
+            이미 받은 블록이거나 우리 노드에 부모가 아직 없다면 Ignore가 될 수 있다.
+            우리 쪽에 정보가 부족하다고 해서 P7이 잘못 보냈다고 할 수는 없다.
           </p>
         </div>
         <div className="not-prose flex flex-wrap items-center gap-2">
@@ -65,26 +61,25 @@ export default function Overview({
             }
           />
           <span className="text-xs text-muted-foreground">
-            Prysm v7.3.1에서 B352가 Accept·Reject·Ignore로 갈리는 실제 경로
+            Prysm v7.3.1 · 부모 블록을 찾는 단계부터 전파 판정까지
           </span>
         </div>
       </section>
 
       <section id="scope" className="mt-12 space-y-5 scroll-mt-20">
-        <h3 className="break-keep text-xl font-bold">이 글이 맡는 범위</h3>
+        <h3 className="break-keep text-xl font-bold">전파 앞뒤에 어떤 일이 있을까?</h3>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            이 글은 Ethereum consensus gossip의 topic·SSZ-Snappy·block
-            validation·전파 판정까지 다룹니다. Peer 발견과 연결·mesh score는{" "}
-            <Link to="/cs/blockchain/prysm-p2p-libp2p">Prysm P2P 글</Link>,
-            Accept 뒤 state transition과 head 선택은{" "}
-            <Link to="/cs/blockchain/prysm-forkchoice">fork choice 글</Link>에서
-            이어집니다.
+            여기서는 이더리움 합의 노드가 메시지를 받을 때 주제와 SSZ-Snappy 형식을
+            확인하고 블록을 검사해 전파 여부를 정하는 데까지 따라간다.
+            이웃을 찾고 연결하는 과정과 연결망의 피어 점수는{" "}
+            <Link to="/cs/blockchain/prysm-p2p-libp2p">Prysm의 이웃 연결</Link>에서 다룬다.
+            Accept 뒤에 상태를 갱신하고 체인의 끝을 고르는 과정은{" "}
+            <Link to="/cs/blockchain/prysm-forkchoice">포크 선택</Link>에서 이어진다.
           </p>
           <p>
-            B352·Peer P7과 fork digest 표기는 설명용입니다. Queue 수, 처리량과
-            지연은 배포 환경에서 측정해야 하며, 이 글의 source만으로 고정 성능을
-            주장하지 않습니다.
+            P7과 B352, 포크 구분자는 설명을 위해 정한 값이다. 대기열의 수와 처리량,
+            지연 시간은 실제로 노드를 운영하는 환경에서 측정해야 한다.
           </p>
         </div>
       </section>
@@ -99,9 +94,9 @@ export default function Overview({
             citeKey={1}
             href="https://github.com/ethereum/consensus-specs/tree/aa16bb4c156184e9548a997d53efaf2a228a6304/specs/phase0/p2p-interface.md"
           >
-            Topic 형식, SSZ-Snappy, message ID, compressed·uncompressed 크기
-            상한과 gossip validation의 protocol 기준을 확인했습니다. Prysm의
-            함수 배치나 운영 queue 크기까지 규정하는 문서는 아닙니다.
+            주제의 형식과 SSZ-Snappy, 메시지 ID, 압축 전후의 크기 상한과
+            전파 판정의 기준을 정한 명세다. Prysm이 함수를 어디에 두거나
+            운영 중 대기열의 크기를 얼마로 잡을지는 구현에 달려 있다.
           </CitationBlock>
         </div>
         <div id="paper-gossipsub-v11" className="scroll-mt-24">
@@ -110,9 +105,8 @@ export default function Overview({
             citeKey={2}
             href="https://github.com/libp2p/specs/blob/master/pubsub/gossipsub/gossipsub-v1.1.md"
           >
-            Mesh maintenance, peer score와 invalid-message penalty의 일반 동작을
-            확인했습니다. Ethereum block의 유효성 규칙은 이 문서가 아니라
-            consensus specification이 정합니다.
+            주제별 연결망을 유지하는 방식과 피어 점수를 설명한다.
+            유효하지 않은 메시지를 받았을 때 적용할 벌점 규칙도 다룬다. 이더리움 블록 자체의 유효성은 합의 명세에서 확인한다.
           </CitationBlock>
         </div>
         <div id="paper-prysm-gossip-source" className="scroll-mt-24">
@@ -122,9 +116,9 @@ export default function Overview({
             type="code"
             href="https://github.com/OffchainLabs/prysm/tree/96d418cd964b083e37519a9df274030a1beac7db"
           >
-            Topic 등록, fork별 typed decode, Snappy 상한과 beacon block의
-            Accept·Reject·Ignore 경계를 실제 코드에서 확인했습니다. 이후
-            release의 동작으로 일반화하지 않습니다.
+            주제를 등록하고 포크별 형식으로 읽는 과정, Snappy 크기 상한,
+            비콘 블록의 Accept·Reject·Ignore 판정을 확인할 수 있다.
+            여기서 읽은 코드의 버전은 v7.3.1이다. 이후 버전의 동작은 따로 확인해야 한다.
           </CitationBlock>
         </div>
       </section>

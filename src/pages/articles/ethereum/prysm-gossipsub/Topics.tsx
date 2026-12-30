@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { TOPIC } from "./viz/sectionHeads.shorts";
 import { CodeViewButton } from "@/components/code";
 import type { CodeRef } from "@/components/code/types";
 import ExplainedFormula from "@/components/ui/explained-formula";
@@ -10,18 +12,23 @@ export default function Topics({
 }) {
   return (
     <section id="topics" className="mb-16 scroll-mt-20">
-      <h2 className="mb-5 break-keep text-2xl font-bold">
-        Topic은 “어떤 fork의 어떤 물건을 어떤 포장으로 보냈는가”를 먼저
-        고정합니다
-      </h2>
+      <h2 className="mb-5 break-keep text-2xl font-bold">주제 이름을 보고 B352를 읽을 형식을 고른다</h2>
+      <ShortExplainer spec={TOPIC} />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          B352의 봉투 겉면은 대략{" "}
-          <code>/eth2/&lbrace;fork digest&rbrace;/beacon_block/ssz_snappy</code>
-          처럼 생깁니다. 가운데 이름만 보고 block이라고 추측하지 않습니다. Fork
-          digest가 schema 세대를, message name이 객체 종류를, suffix가
-          압축·직렬화 방식을 정합니다.
+          B352에 붙은 주제 이름은{" "}
+          <code className="wrap-anywhere">/eth2/&lbrace;fork digest&rbrace;/beacon_block/ssz_snappy</code>
+          형태다.
+        </p>
+        <p>
+          앞쪽의 포크 구분자(fork digest)는 적용할 규칙을,
+          가운데 <code>beacon_block</code>은 비콘 블록이라는 메시지 종류를 알려 준다.
+          끝의 <code>ssz_snappy</code>는 SSZ로 기록하고 Snappy로 압축했다는 뜻이다.
+        </p>
+        <p>
+          Prysm은 이 주제를 구독할 때 먼저 검사 함수를 등록한다. 실제로 B352가
+          도착하면 그 주제에 맞는 형식을 고른 뒤 받은 데이터를 읽는다.
         </p>
       </div>
 
@@ -35,28 +42,29 @@ export default function Topics({
           onClick={() => onCodeRef("decode-pubsub", codeRefs["decode-pubsub"])}
         />
         <span className="text-xs text-muted-foreground">
-          Topic 조립과 fork별 Go type 선택은 서로 다른 단계입니다
+          Prysm v7.3.1 · 주제를 구독하고 수신한 자료의 Go 타입을 고르는 부분
         </span>
       </div>
 
       <ExplainedFormula
-        question="같은 beacon_block 이름을 fork와 network별로 어떻게 나눕니까?"
-        idea="Fork version과 genesis validators root를 ForkData로 묶어 hash한 뒤 앞 4 bytes를 topic의 fork digest로 씁니다."
+        question="같은 beacon_block이라도 포크나 네트워크에 따라 주제를 어떻게 구별할까?"
+        idea="포크 버전과 제네시스 검증자 루트를 ForkData로 묶는다. 아래 식은 이때 얻는 해시값의 앞 4바이트를 구분자로 쓰는 과정을 간략히 나타낸다. 받은 알림에서는 주제 이름에 적힌 값을 읽는다."
         formula={String.raw`d_f=\operatorname{SHA256}(\operatorname{SSZ}(v_f,g))_{0:4}`}
-        annotatedFormula={String.raw`d_f=\operatorname{SHA256}(\underbrace{\operatorname{SSZ}(v_f,g)}_{\text{fork version과 genesis root}})_{0:4}`}
+        mobileFormula={String.raw`\begin{gathered}d_f=\\\operatorname{SHA256}(\operatorname{SSZ}(v_f,g))_{0:4}\end{gathered}`}
+        annotatedFormula={String.raw`d_f=\operatorname{SHA256}(\underbrace{\operatorname{SSZ}(v_f,g)}_{\text{포크 버전과 제네시스 루트}})_{0:4}`}
         operations={[
           {
             expression: String.raw`\operatorname{SSZ}(v_f,g)`,
             annotation: [
-              "활성 fork version과 genesis validators root를 묶음",
-              "fork나 network가 달라지면 입력도 달라짐",
+              "현재 포크 버전과 제네시스 검증자 루트를 묶는다.",
+              "포크 버전이나 네트워크에 따라 입력이 달라진다.",
             ],
           },
           {
             expression: String.raw`\operatorname{SHA256}(\cdot)_{0:4}`,
             annotation: [
-              "32-byte hash의 앞 4 bytes를 topic에 사용",
-              "이 값은 routing 구분자이지 block 유효성 증명이 아님",
+              "32바이트 해시값에서 앞 4바이트를 골라 주제 이름에 넣는다.",
+              "메시지가 갈 곳을 구별하는 값이다. 블록은 따로 검증한다.",
             ],
           },
         ]}
@@ -64,46 +72,44 @@ export default function Topics({
           {
             symbol: "d_f",
             name: "포크 다이제스트",
-            description: "topic에 들어가는 4-byte fork 구분자",
+            description: "주제 이름에 들어가는 4바이트 포크 구분자다.",
           },
           {
             symbol: "v_f",
             name: "포크 버전",
-            description: "해당 epoch에서 활성인 4-byte version",
+            description: "그 에포크에 적용되는 4바이트 버전이다.",
           },
           {
             symbol: "g",
             name: "제네시스 검증자 루트",
-            description: "어느 beacon network인지 묶는 32-byte root",
+            description: "비콘 네트워크를 구분하는 32바이트 루트다.",
           },
           {
             symbol: "0{:}4",
             name: "앞 네 바이트",
-            description: "hash 결과에서 topic에 넣는 prefix",
+            description: "해시값에서 주제 이름에 넣을 부분이다.",
           },
         ]}
         assumptions={[
-          "Local clock과 fork schedule이 올바른 network config를 사용합니다.",
-          "Message name과 /ssz_snappy suffix도 정확히 일치해야 합니다.",
-          "4-byte digest가 같아도 signature·parent·state validity는 별도로 검사합니다.",
+          "노드의 시계와 포크 일정이 해당 네트워크의 설정과 맞아야 한다.",
+          "메시지 이름과 끝의 /ssz_snappy도 정확히 맞아야 한다.",
+          "4바이트 구분자가 일치해도 서명과 부모 블록, 상태의 유효성은 별도로 검사한다.",
         ]}
-        interpretation="Topic은 decoder를 고르는 첫 번째 경계입니다. 통과 결과는 ‘열어 볼 종류를 알았다’이지 ‘내용이 옳다’가 아닙니다."
+        interpretation="주제를 확인하면 데이터를 어떤 형식으로 읽을지 알 수 있다. B352의 내용이 합의 규칙에 맞는지는 아직 모른다."
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Fork가 바뀌면 왜 type도 다시 고릅니까?</h3>
+        <h3>포크가 바뀌면 왜 읽을 형식도 다시 고를까?</h3>
         <p>
-          같은 <code>beacon_block</code> 이름이어도 fork에 따라 body field가
-          달라집니다. Prysm은 topic에서 digest를 꺼내고 현재 schedule에서 fork
-          version을 찾은 뒤 그 version에 맞는 SignedBeaconBlock type을
-          선택합니다. 알 수 없는 digest를 “비슷해 보이는 최신 type”으로 억지
-          decode하지 않습니다.
+          이름이 같은 <code>beacon_block</code>이라도 포크에 따라 블록 본문에
+          들어가는 필드가 달라진다. Prysm은 주제에서 구분자를 꺼내 포크 일정과 대조한다.
+          맞는 버전을 찾으면 그 버전의 <code>SignedBeaconBlock</code> 타입을 고른다.
+          알 수 없는 구분자라면 최신 타입이라고 짐작해 읽지 않는다.
         </p>
         <p>
-          Attestation·sync committee·data column처럼 subnet 번호가 붙는 메시지는
-          topic이 traffic을 더 잘게 나눕니다. 구독 여부는 duty와 fork schedule에
-          따라 달라질 수 있지만, topic이 맞다는 사실만으로 payload가 합의상
-          유효해지지는 않습니다.
+          검증자의 표나 동기화 위원회 메시지, 데이터 열에는 하위 네트워크 번호가
+          붙어 주제가 더 잘게 나뉜다. 어떤 주제를 구독할지는 맡은 임무와 포크 일정에
+          따라 달라질 수 있다. 주제가 맞더라도 메시지는 합의 규칙에 따라 검사해야 한다.
         </p>
       </div>
     </section>

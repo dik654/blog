@@ -21,7 +21,7 @@ const SCENES = [
     summary: `수수료 ${OLD_FEE} → 경계 ${LIMIT}`,
     candidate: null as number | null,
     slot: `${OLD_FEE}`,
-    note: `Alice의 nonce 7 자리에 수수료 ${OLD_FEE}인 거래가 있다고 해 봅니다(가정). price bump는 같은 자리를 빼앗으려면 기존 수수료보다 정한 비율만큼 더 내야 한다는 규칙이고, bump ${BUMP_PERCENT}%(가정)이면 경계는 ${OLD_FEE} × 1.1 = ${LIMIT}입니다.`,
+    note: `Alice의 7번 자리에 시험 값이 ${OLD_FEE}인 거래가 있다고 하자. 같은 자리의 거래를 교체할 때 적용할 인상률(price bump)을 ${BUMP_PERCENT}%로 가정하면 경계는 ${OLD_FEE} × 1.1 = ${LIMIT}이다.`,
   },
   {
     label: "경계 아래 · 10.5",
@@ -29,7 +29,7 @@ const SCENES = [
     summary: "교체 거절 · 기존 10 유지",
     candidate: 10.5,
     slot: `${OLD_FEE}`,
-    note: "10.5는 기존보다 높지만 경계 11에 못 미칩니다. 새 후보는 거절되고 자리에는 여전히 하나만 남습니다.",
+    note: "10.5는 기존 값보다 높아도 경계인 11에 못 미친다. 새 후보를 거절해 기존 거래 한 건만 남는다.",
   },
   {
     label: "경계와 같음 · 11",
@@ -37,7 +37,7 @@ const SCENES = [
     summary: "기준 구현의 결과를 고정",
     candidate: LIMIT,
     slot: "10 또는 11",
-    note: "경계값과 딱 같은 후보가 들어가는지 빠지는지는 이 글이 정하지 않습니다. 기준 구현의 결과를 receipt에 남기고 후보 구현이 같은 결과를 내는지 대조합니다. 어느 쪽이든 자리는 하나입니다.",
+    note: "경계와 같은 값인 11을 받아들이는지는 기준 구현의 판정 기록을 확인한다. 후보 구현도 같은 판정을 내려야 하고 어느 쪽이든 한 건만 남아야 한다.",
   },
   {
     label: "경계 위 · 12",
@@ -45,7 +45,7 @@ const SCENES = [
     summary: "교체 · 기존 10 제거",
     candidate: 12,
     slot: "12",
-    note: "12는 경계를 넘으므로 기존 거래를 밀어내고 자리를 차지합니다. 아래·같음·위를 아무리 반복해도 같은 sender·nonce 자리에는 하나만 남아야 하고, 메모리도 한도 안에 있어야 합니다.",
+    note: "12는 경계를 넘으므로 새 후보가 기존 거래를 대체한다. 세 조건을 반복해도 보낸 계정과 순번이 같으면 한 건만 남아야 한다. 메모리도 한도를 지켜야 한다.",
   },
 ] as const;
 
@@ -85,8 +85,8 @@ export default function ReplacementBumpViz() {
   return (
     <SceneShell
       eyebrow="실험 03 · 교체 경계"
-      title="같은 nonce 후보는 bump 경계를 넘을 때만 자리를 바꿉니다"
-      description="가로축은 수수료 하나로 단순화한 축입니다. 기존 수수료 10과 bump 10%는 그림을 위한 가정이며, 실제 비율은 실험에서 고정한 PriceBumpConfig를 따릅니다."
+      title="교체 경계인 11에서 두 구현의 판정이 같은지 확인한다"
+      description="가로축은 시험용 수수료 한 항목만 나타낸다. 기존 값 10과 인상률 10%는 그림을 위한 가정이다. 시험에 적용하는 비율은 미리 고정한 PriceBumpConfig에서 확인한다."
       ariaLabel="기존 수수료 10과 교체 경계 11을 기준으로 새 후보 10.5, 11, 12의 교체 여부"
       scenes={SCENES}
       render={(active) => (
