@@ -160,7 +160,7 @@ export default function PreemptRecomputeViz() {
               animate={{ left: `calc(${fraction * 100}% + ${gapOffset}rem)` }}
               transition={{ duration: reduced ? 0 : 0.5 }}
             >
-              <span aria-hidden="true" className="size-0 border-x-[5px] border-b-[6px] border-x-transparent" />
+              <span aria-hidden="true" className="size-0 border-x-[5px] border-b-[6px] border-x-transparent border-b-current" />
               <span>{scene.counter}</span>
             </motion.span>
           </div>

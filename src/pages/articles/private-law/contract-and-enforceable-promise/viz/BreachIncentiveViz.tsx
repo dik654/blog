@@ -60,7 +60,7 @@ function Case({ i }: { i: 0 | 1 | 2 }) {
             style={{ left: pct(c), color: ACCENT }}
           >
             사례 {c}
-            <span aria-hidden="true" className="size-0 border-x-[0.35rem] border-t-[0.4rem] border-x-transparent" />
+            <span aria-hidden="true" className="size-0 border-x-[0.35rem] border-t-[0.4rem] border-x-transparent border-t-current" />
           </span>
         </div>
         <div className="relative h-6 border-t border-muted-foreground pt-1 text-xs tabular-nums text-muted-foreground">

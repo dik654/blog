@@ -110,7 +110,9 @@ async function checkTitleFrames(page, run) {
 
 // 절 첫 그림은 글 맨 위 그림과 다른 레이아웃을 쓴다. 양 끝에서 꺼지는 버튼이 초점을 잃기 쉽다.
 async function checkSectionFocus(page, run) {
-  const row = '#root [data-article-content] section#overview > h2 + figure [data-viz-mobile-controls]';
+  const scrolled = run.mode === "scrolled";
+  if (scrolled) await page.goto(base + "/cs/ai/" + run.slug + "/", { waitUntil: "domcontentloaded" });
+  const row = '#root [data-article-content] section#overview > :is(h2,header) + figure [data-viz-mobile-controls]';
   const controls = page.locator(row);
   await controls.waitFor();
   const arrows = controls.locator("button");
@@ -121,9 +123,26 @@ async function checkSectionFocus(page, run) {
   await controls.scrollIntoViewIfNeeded();
   await arrows.nth(2).focus();
   await settle(page);
+  if (scrolled) {
+    // Tab 진입 때의 화면 보정이 끝난 뒤 독자가 정한 위치에서 양쪽 끝까지 이동한다.
+    const before = await controls.evaluate((row) => {
+      const box = row.getBoundingClientRect();
+      return { y: scrollY, center: (box.top + box.bottom) / 2 };
+    });
+    const target = run.height * (before.center > run.height / 2 ? 0.4 : 0.6);
+    await page.mouse.move(run.width / 2, run.height / 2);
+    await page.mouse.wheel(0, Math.round(before.center - target));
+    await page.waitForFunction((y) => Math.abs(scrollY - y) > 1, before.y);
+    await settle(page);
+    assert.ok(await controls.evaluate((row) => {
+      const box = row.getBoundingClientRect();
+      return box.top > document.querySelector("#root header").getBoundingClientRect().bottom && box.bottom < innerHeight;
+    }), "휠 이동 후 조작부가 가려졌다.");
+  }
   const states = [];
   run.sectionControls = states;
   async function expectFocus(index, target) {
+    await settle(page);
     const state = await controls.evaluate((element) => ({
       selected: [...element.parentElement.querySelectorAll("[data-viz-desktop-controls] [aria-pressed]")]
         .findIndex((button) => button.getAttribute("aria-pressed") === "true"),
@@ -145,6 +164,7 @@ async function checkSectionFocus(page, run) {
     await page.keyboard.press("Space");
     await expectFocus(i, i === 0 ? 2 : 0);
   }
+  if (scrolled) return;
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const play = arrows.nth(1);
   await page.waitForFunction((s) => !document.querySelectorAll(s + " button")[1].disabled, row);
@@ -425,6 +445,8 @@ async function checkSceneResize(page, run) {
 }
 
 const cases = [
+  ["scrolled", { slug: "dpo", width: 320, height: 568 }],
+  ["scrolled", { slug: "dpo", width: 390, height: 800 }],
   ["title", { slug: "hw-memory", width: 1440, height: 900 }],
   ["resize", { slug: "linear-attention-and-state-space-models", section: "kernel-trick", count: 3, width: 320, height: 760 }],
   ["resize", { slug: "training-memory-budget", section: "scale-out", count: 4, width: 320, height: 760 }],
@@ -451,6 +473,7 @@ for (const engine of engines) {
           await page.context().route("**/*", (r) => new URL(r.request().url()).origin === site.origin && r.request().method() === "GET" ? r.continue() : r.abort());
           page.setDefaultTimeout(10_000);
           page.on("pageerror", (error) => run.failures.push(error.message));
+          if (mode === "scrolled") return checkSectionFocus(page, run);
           if (mode === "title") return checkTitleFrames(page, run);
           if (mode !== "touch") run.tab = await tabKey(page);
           if (mode === "resize") return checkSceneResize(page, run);

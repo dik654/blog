@@ -32,6 +32,7 @@ export function AnimatedSceneControls({
 }) {
   // 마지막 장면 도착이나 동작 줄이기 전환으로 누르던 버튼이 꺼지면 같은 줄에서 초점을 이어 간다.
   const focused = useRef<HTMLButtonElement | null>(null);
+  const transferring = useRef<HTMLButtonElement | null>(null);
   useLayoutEffect(() => {
     const button = focused.current;
     if (!button?.disabled) return;
@@ -41,7 +42,13 @@ export function AnimatedSceneControls({
     const next = button.parentElement?.querySelector<HTMLButtonElement>(
       'button[data-viz-step]:enabled, button[aria-pressed="true"]',
     );
-    next?.focus({ preventScroll: true });
+    if (!next) return;
+    transferring.current = next;
+    try {
+      next.focus({ preventScroll: true });
+    } finally {
+      transferring.current = null;
+    }
   }, [active, reducedMotion, labels.length]);
 
   // 폭이 바뀔 때 위쪽 문단이 다시 줄을 나누면 초점이 그대로여도 버튼은 화면 밖에 놓일 수 있다.
@@ -80,6 +87,11 @@ export function AnimatedSceneControls({
       data-viz-controls
       onFocus={(event) => {
         if (!(event.target instanceof HTMLButtonElement)) return;
+        // 절 그림에서 양 끝에 닿아 반대쪽 화살표로 옮길 때만 현재 위치를 유지한다.
+        // 글 머리에서는 위치와 질문까지 드러내는 보정이 계속 필요하다.
+        if (event.target === transferring.current && event.target.matches("[data-section-player] [data-viz-step]")) {
+          event.stopPropagation();
+        }
         focused.current = event.target;
         focusY.current = window.scrollY;
       }}

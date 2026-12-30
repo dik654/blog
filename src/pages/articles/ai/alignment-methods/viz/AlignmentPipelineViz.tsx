@@ -193,7 +193,7 @@ function AlignmentPipeline({ mode }: { mode: Mode }) {
               </button>
             ))}
           </div>
-          <p aria-live="polite" className="sr-only md:not-sr-only md:text-sm md:leading-6 md:text-foreground/80">
+          <p aria-live="polite" className="sr-only md:not-sr-only md:min-h-12 md:text-sm md:leading-6 md:text-foreground/80">
             <strong>{active + 1}. {activeStage.title}</strong> — {activeStage.detail}
           </p>
         </div>
