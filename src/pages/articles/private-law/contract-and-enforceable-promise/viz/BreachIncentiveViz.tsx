@@ -121,12 +121,18 @@ export default function BreachIncentiveViz() {
       >
         <StableSceneStack
           active={scenes.active}
-          scenes={SCENES.map((title, i) => (
+          scenes={SCENES.map((title) => (
             <div key={title} className="min-w-0">
-              <h4 className="mb-4 text-base font-bold">{title}</h4>
-              {i < 3 ? <Case i={i as 0 | 1 | 2} /> : <Summary />}
+              <h4 className="text-base font-bold">{title}</h4>
             </div>
           ))}
+        />
+        <StableSceneStack
+          active={scenes.active}
+          className="mt-4"
+          scenes={SCENES.map((title, i) =>
+            i < 3 ? <Case key={title} i={i as 0 | 1 | 2} /> : <Summary key={title} />
+          )}
         />
         <StableSceneStack
           active={scenes.active}
