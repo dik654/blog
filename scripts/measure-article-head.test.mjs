@@ -195,6 +195,89 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
     ["겹친 절 버튼", () => document.querySelector("[data-article-head-targets] .off").classList.remove("off"), /버튼/],
   ]) await t.test(name, async () => assert.rejects(scene(await setup(change)), reason));
 
+  // 실제 ShortExplainer는 상자의 data-id와 이름의 data-owner를 같은 값으로 묶는다.
+  const labeledScene = () => setup(() => {
+    document.querySelector(".stage svg").innerHTML = `
+      <g>
+        <rect data-se="node" data-id="a" x="10" y="10" width="120" height="60" fill="#acf"/>
+        <text data-se="label" data-owner="a" x="40" y="45">1 → 2</text>
+      </g>`;
+  });
+  await t.test("무대 여백만 잘리고 상자와 이름이 보이면 인정한다", async () => {
+    const dom = await labeledScene();
+    await page.evaluate(() => { document.querySelector(".stage g").style.clipPath = "inset(2px)"; });
+    assert.equal((await scene(dom)).ref, "S-sample-1");
+  });
+  for (const [name, change] of [
+    ["큰 그림의 SVG 안에서 상자와 이름이 모두 잘리면 거절한다", () => {
+      document.querySelector(".stage g").style.clipPath = "inset(100%)";
+    }],
+    ["큰 그림에서 상자가 사라지고 이름만 남으면 거절한다", () => {
+      document.querySelector(".stage rect").style.opacity = "0";
+    }],
+    ["큰 그림에서 이름이 사라지고 빈 상자만 남으면 거절한다", () => {
+      document.querySelector(".stage text").style.opacity = "0";
+    }],
+  ]) await t.test(name, async () => {
+    const dom = await labeledScene();
+    await page.evaluate(change);
+    await assert.rejects(scene(dom), /그림/);
+  });
+
+  const clippedFigure = () => setup(() => {
+    document.querySelector("#first [data-viz-canvas]").innerHTML =
+      '<svg width="140" height="72"><g style="clip-path:inset(100%)"><rect width="126" height="52"/></g></svg>';
+  });
+  await t.test("절 그림의 SVG 안에서 도형 일부가 보이면 도착으로 인정한다", async () => {
+    const dom = await clippedFigure();
+    await page.evaluate(() => { document.querySelector("#first g").style.clipPath = "inset(8px)"; });
+    assert.equal((await arrival(dom)).target, "first");
+  });
+  await t.test("절 그림의 SVG 안에서 도형이 전부 잘리면 도착으로 보지 않는다", async () => {
+    assert.equal(await arrival(await clippedFigure()), null);
+  });
+
+  const loadingFigure = () => setup(() => {
+    document.querySelector("#first [data-viz-canvas]").innerHTML = `
+      <div role="status" aria-busy="true">그림을 불러오는 중</div>
+      <svg style="display:none" width="140" height="72"></svg>`;
+  });
+  await t.test("로딩 안내 옆에 실제 값이 보이면 도착으로 인정한다", async () => {
+    const dom = await loadingFigure();
+    await page.evaluate(() => {
+      document.querySelector("#first [data-viz-canvas]").insertAdjacentHTML("beforeend", "<span>0</span>");
+    });
+    assert.equal((await arrival(dom)).target, "first");
+  });
+  await t.test("절 그림 대신 로딩 안내만 보이면 도착으로 보지 않는다", async () => {
+    assert.equal(await arrival(await loadingFigure()), null);
+  });
+
+  for (const [name, change] of [
+    ["절 제목의 글자만 투명하면 도착으로 보지 않는다", () => {
+      document.querySelector("#first h2 span").style.opacity = "0";
+    }],
+    ["절 제목 안에서 글자만 불투명한 요소로 덮으면 도착으로 보지 않는다", () => {
+      const span = document.querySelector("#first h2 span");
+      span.style.position = "relative";
+      span.insertAdjacentHTML("beforeend", '<i style="position:absolute;inset:-3px;background:white"></i>');
+    }],
+  ]) await t.test(name, async () => {
+    assert.equal(await arrival(await setup(change)), null);
+  });
+
+  await t.test("절 번호와 가운뎃점을 붙여 쓴 제목도 장면의 절 번호와 대조한다", async () => {
+    const dom = await setup(() => {
+      document.querySelector("figure").insertAdjacentHTML("beforeend", '<p data-se-text="subtitle">1절 · 확인</p>');
+      document.querySelector("#first h2 span").textContent = "2절·확인";
+    });
+    const box = await scene(dom);
+    const landed = await arrival(dom);
+    assert.equal(box.sectionNumber, 1);
+    assert.equal(landed.sectionNumber, 2);
+    assert.throws(() => checkArticleSectionNumber(box, landed), /1절.*2절/);
+  });
+
   await t.test("무대 안에 보이는 도형이 있으면 보조 도형이 바깥에 있어도 된다", async () => {
     const dom = await setup(() => {
       const rect = document.querySelector(".stage rect");
@@ -209,6 +292,26 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
       document.querySelector("[data-viz-canvas]").innerHTML = '<svg width="90" height="60"><line x2="48" y1="20" y2="20" stroke="black"/></svg>';
     });
     assert.equal((await arrival(dom)).target, "first");
+  });
+  await t.test("이름과 색이 있는 HTML 격자는 서로 다른 두 칸 이상 보여야 한다", async () => {
+    const dom = await setup(() => {
+      document.querySelector("[data-viz-canvas]").innerHTML = `
+        <div role="img" aria-label="두 칸" id="tiles" style="display:grid;grid-template-columns:24px 24px">
+          <span style="height:24px"></span><span style="height:24px"></span>
+        </div>`;
+    });
+    const grid = page.locator("#tiles");
+    assert.equal(await arrival(dom), null);
+    await grid.evaluate(e => { e.children[0].style.background = "blue"; });
+    assert.equal(await arrival(dom), null);
+    await grid.evaluate(e => { e.children[1].style.cssText = "height:24px;background:orange;opacity:0"; });
+    assert.equal(await arrival(dom), null);
+    await grid.evaluate(e => { e.children[1].style.opacity = "1"; });
+    assert.equal((await arrival(dom)).target, "first");
+    await grid.evaluate(e => { e.children[1].style.transform = "translateX(-24px)"; });
+    assert.equal(await arrival(dom), null);
+    await grid.evaluate(e => { e.children[1].style.transform = ""; e.removeAttribute("aria-label"); });
+    assert.equal(await arrival(dom), null);
   });
   await t.test("제목 뒤 div의 일반 글", async () => {
     const dom = await setup(() => document.querySelector("#first h2").insertAdjacentHTML("afterend", "<div>선행 글</div>"));

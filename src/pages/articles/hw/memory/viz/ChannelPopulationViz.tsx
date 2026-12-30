@@ -45,14 +45,14 @@ export default function ChannelPopulationViz() {
               {layout.map((count, channel) => (
                 <div key={channel} className="flex min-w-0 flex-col items-stretch gap-1">
                   <div
-                    className={`flex h-[7.25rem] flex-col-reverse gap-1 rounded-md border p-1 ${
+                    className={`flex h-[4.375rem] flex-col-reverse sm:h-[7.25rem] gap-1 rounded-md border p-1 ${
                       count === 0 ? "border-dashed border-red-600/70" : "border-border"
                     }`}
                   >
                     {ROWS.map((row) => (
                       <div
                         key={row}
-                        className="h-8 rounded-sm border"
+                        className="h-4 rounded-sm border sm:h-8"
                         style={
                           row < count
                             ? { borderColor: count > 2 ? HEAVY : MODULE, backgroundColor: `${count > 2 ? HEAVY : MODULE}26` }
@@ -61,7 +61,7 @@ export default function ChannelPopulationViz() {
                       />
                     ))}
                   </div>
-                  <span className="text-center font-mono text-[10px] text-muted-foreground sm:text-xs">CH{channel}</span>
+                  <span className="order-first text-center font-mono text-xs text-muted-foreground sm:order-none">CH{channel}</span>
                   <span
                     className={`text-center font-mono text-xs font-bold ${
                       count === 0 ? "text-red-700 dark:text-red-400" : count > 2 ? "text-amber-700 dark:text-amber-400" : ""

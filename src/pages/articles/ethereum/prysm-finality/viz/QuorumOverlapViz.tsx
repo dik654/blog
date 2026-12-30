@@ -17,10 +17,10 @@ const MUTED = "#64748b";
 const LINE = "#94a3b8";
 
 const SCENES = [
-  { label: "Q1 = 64", summary: "96 중 64", q2: null, note: "Q1은 한 finality vote를 지지한 stake 집합입니다. 전체 활성 잔액 96 가운데 2/3인 64를 차지합니다. 집합을 한 줄 구간으로 펼친 것은 크기를 보기 위한 표현입니다(가정)." },
-  { label: "Q2를 가장 멀리 놓으면", summary: "64 + 64 − 96 = 32", q2: [32, 96] as const, note: "Q2는 Q1과 양립할 수 없는 vote를 지지한 다른 64입니다. Q1과 최대한 떨어지도록 오른쪽 끝에 붙여도 96 안에 64를 놓으려면 32만큼은 Q1 구간과 겹칩니다." },
-  { label: "다른 배치 (가정)", summary: "겹침 48 ≥ 32", q2: [16, 80] as const, note: "Q2를 다르게 놓으면 겹침은 더 커질 뿐 32보다 작아지지 않습니다. 16에서 80까지 놓은 이 배치는 하한을 보이려는 예시입니다(가정)." },
-  { label: "겹친 32가 남기는 것", summary: "최소 32 · 전체의 1/3", q2: [32, 96] as const, note: "겹친 최소 32 balance는 양쪽 vote에 모두 서명했으므로 slashable evidence가 남는 하한입니다. Evidence가 남는다는 것과 즉시 발견·처벌된다는 것은 다르며, data availability나 영구 보관을 보장하지도 않습니다." },
+  { label: "Q1 = 64", summary: "96 중 64", q2: null, note: "Q1은 한쪽 투표를 지지한 검증인들의 지분이다. 전체 활성 잔액 96 가운데 2/3인 64를 차지한다. 두 집합의 크기를 비교하려고 지분을 한 줄에 펼쳤다." },
+  { label: "Q2를 가장 멀리 놓으면", summary: "64 + 64 − 96 = 32", q2: [32, 96] as const, note: "Q2는 Q1과 양립할 수 없는 투표를 지지한 지분 64다. Q1에서 가장 멀리 떨어진 오른쪽 끝에 붙여도 전체 96 안에서는 32만큼 겹친다." },
+  { label: "다른 배치 (가정)", summary: "겹침 48 ≥ 32", q2: [16, 80] as const, note: "이번에는 Q2를 16에서 80까지 놓는다. Q1과 겹치는 길이가 48로 늘어난다. 두 구간의 위치를 바꿔도 겹치는 길이를 32보다 더 줄일 수는 없다." },
+  { label: "겹친 32가 남기는 것", summary: "최소 32 · 전체의 1/3", q2: [32, 96] as const, note: "양쪽에 모두 서명한 검증인의 지분은 적어도 32다. 처벌 근거가 남아도 위반을 곧바로 발견하거나 처벌한다는 보장은 없다. 자료의 가용성이나 영구 보관도 별개의 문제다." },
 ] as const;
 
 function Segment({ y, from, to, color, label }: { y: number; from: number; to: number; color: string; label: string }) {
@@ -38,8 +38,8 @@ export default function QuorumOverlapViz() {
   return (
     <SceneShell
       eyebrow="Accountable safety"
-      title="두 quorum이 64씩이면 적어도 32는 양쪽에 겹칩니다"
-      description="가로 막대 하나가 같은 validator set의 활성 잔액 96입니다. 파란 구간은 Q1, 주황 구간은 Q2, 빨간 테두리가 양쪽 vote에 모두 들어간 stake입니다."
+      title="전체 96에서 두 구간이 64씩이면 적어도 32가 겹친다"
+      description="두 막대는 같은 검증인 집합의 활성 잔액 96을 나타낸다. 파란 구간은 Q1, 주황 구간은 Q2다. 빨간 테두리는 양쪽에 모두 들어간 지분을 표시한다."
       ariaLabel="전체 96 안에 64짜리 두 quorum을 놓을 때 생기는 최소 겹침 32"
       scenes={SCENES}
       render={(active) => {

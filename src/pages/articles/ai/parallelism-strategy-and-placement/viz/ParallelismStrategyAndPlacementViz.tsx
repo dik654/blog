@@ -3,119 +3,163 @@ import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
-/**
- * 한 Viz 에 한 mechanism: 같은 16 GPU mesh 위에 shard 를 다르게 놓으면 node 경계(InfiniBand)를
- * 지나는 통신량이 어떻게 달라지는지. stage 높이는 고정이고 SVG 내부만 바뀐다.
- * 선 굵기는 1 로 고정하고 통신량은 막대 길이와 선 개수로만 표현한다.
- */
-const SCENES = ["Mesh 와 두 node", "A · TP 16", "B · TP 8 × PP 2", "C · TP 8 × DP 2", "Token 당 시간 비교"] as const;
+/** 노드 두 대는 그대로 두고 TP 그룹, 파이프라인 단계, 복제본을 달리 배치한다. */
+const SCENES = ["노드 두 대", "A · TP 16", "B · TP 8 × PP 2", "C · TP 8 × DP 2", "토큰당 시간"] as const;
 
 const NOTES = [
-  "8 × 80 GB GPU node 두 대다. node 안은 NVSwitch 900 GB/s, node 사이는 InfiniBand 50 GB/s라 대역폭이 18배 다르다. 여기 16장에 70B FP16 140 GB를 놓는다.",
-  "TP 16은 layer마다 두 번의 all-reduce가 16 rank의 ring을 돌고, 그 ring이 node 경계를 지난다. decode 1 MB 기준으로 한 번에 52.5 μs이니 token당 160번이면 8.4 ms가 InfiniBand에 묶인다.",
-  "TP 8은 node 안에서 끝나고, node 경계를 지나는 것은 stage 사이의 activation 1 MB 한 번(35 μs)뿐이다. 대신 한 token이 두 stage를 직렬로 지나므로 latency는 줄지 않고 microbatch로 throughput만 늘어난다.",
-  "replica 하나가 node 하나에 들어가면 node 경계 통신이 0이다. TP 8의 all-reduce 1.1 ms만 남아 TPOT은 6.3 ms이고, replica가 둘이라 throughput은 두 배다.",
-  "GPU 16장은 같은데 A는 11 ms, B와 C는 6.3 ms다. 통신 대 계산 비율은 A 3.2, B 0.22, C 0.21이며, 1을 넘는 A는 GPU를 늘려도 빨라지지 않는다.",
+  "노드마다 80 GB GPU가 8장씩 있다. 70B 모델의 FP16 가중치 140 GB를 이 16장에 배치한다. 노드 안에서 쓰는 NVSwitch의 대역폭은 900 GB/s다. 두 노드를 잇는 InfiniBand(50 GB/s)의 18배다.",
+  "TP 16에서는 GPU 16장의 all-reduce 통신 고리가 두 노드에 걸친다. 층마다 두 번씩, 토큰당 160번 통신한다. 한 번에 1 MB를 주고받는 데 52.5 μs가 걸리므로 통신 시간은 총 8.4 ms다.",
+  "TP 8의 all-reduce는 노드 안에서 끝난다. 단계가 바뀔 때만 활성값 1 MB를 한 번 보낸다(35 μs). 토큰 하나는 두 단계를 차례로 거친다. 마이크로배치를 겹쳐도 그 시간은 줄지 않고 처리량만 늘어난다.",
+  "노드마다 복제본을 하나씩 두면 두 노드 사이에는 통신이 없다. 노드 안에서 TP 8의 all-reduce에 1.1 ms가 든다. 토큰당 시간(TPOT)은 6.3 ms이고, 요청을 나눠 맡으면 처리량은 복제본 하나일 때의 두 배다.",
+  "토큰당 시간은 A가 11 ms, B와 C가 약 6.3 ms다. 통신 시간을 계산 시간으로 나눈 비율 R은 각각 약 3.2, 0.22, 0.21이다. 이 예에서는 A처럼 R이 1을 넘으면 GPU를 더 써도 빨라지지 않는다.",
 ] as const;
 
-const NODE_X = [16, 336] as const;
-const GPU_W = 30;
-const GPU_H = 26;
+const LINKS = [
+  "InfiniBand 50 GB/s",
+  "토큰당 all-reduce 160회 · 8.4 ms",
+  "토큰당 활성값 1 MB 전송 · 35 μs",
+  "전송 없음 · 0바이트",
+  "InfiniBand 50 GB/s",
+] as const;
 
-function shardFill(scene: number, node: number, gpu: number): { fill: string; opacity: number; label: string } {
-  if (scene === 0) return { fill: "var(--border)", opacity: 0.15, label: "" };
-  if (scene === 1) return { fill: "var(--primary)", opacity: 0.28, label: `t${node * 8 + gpu}` };
-  if (scene === 2) return { fill: node === 0 ? "var(--primary)" : "var(--foreground)", opacity: node === 0 ? 0.28 : 0.18, label: `s${node}·t${gpu}` };
-  if (scene === 3) return { fill: "var(--primary)", opacity: node === 0 ? 0.28 : 0.14, label: `r${node}·t${gpu}` };
-  return { fill: "var(--border)", opacity: 0.1, label: "" };
+const BARS = [
+  { name: SCENES[1], comm: 8.4, comp: 2.6 },
+  { name: SCENES[2], comm: 1.135, comp: 5.2 },
+  { name: SCENES[3], comm: 1.1, comp: 5.2 },
+] as const;
+const MAX_MS = Math.max(...BARS.map((bar) => bar.comp + bar.comm));
+const GPUS = Array.from({ length: 8 }, (_, i) => i);
+
+function gpuLabel(scene: number, node: number, gpu: number) {
+  if (scene === 1) return `t${node * 8 + gpu}`;
+  if (scene === 2) return `s${node}·t${gpu}`;
+  if (scene === 3) return `r${node}·t${gpu}`;
+  return `g${gpu}`;
 }
 
 function NodeBox({ node, scene }: { node: number; scene: number }) {
-  const x = NODE_X[node];
+  const x = node === 0 ? 16 : 336;
+  const linked = scene >= 1 && scene <= 3;
   return (
     <g>
-      <rect x={x} y={40} width={288} height={100} fill="none" stroke="var(--border)" strokeWidth="1" />
-      <text x={x + 6} y={32} fontSize="10" fontWeight="700" fill="currentColor" className="text-muted-foreground">
-        node {node} · NVSwitch 900 GB/s
+      <text x={x + 6} y={18} fontSize={14} fontWeight={700} fill="currentColor">
+        노드 {node} · NVSwitch 900 GB/s
       </text>
-      {Array.from({ length: 8 }, (_, gpu) => {
-        const col = gpu % 4;
-        const row = Math.floor(gpu / 4);
-        const gx = x + 12 + col * (GPU_W + 40);
-        const gy = 52 + row * (GPU_H + 18);
-        const s = shardFill(scene, node, gpu);
+      <rect x={x} y={28} width={288} height={88} fill="none" stroke="var(--border)" />
+      {GPUS.map((gpu) => {
+        const gx = x + 14 + (gpu % 4) * 68;
+        const gy = 38 + Math.floor(gpu / 4) * 40;
         return (
           <g key={gpu}>
-            <rect x={gx} y={gy} width={GPU_W} height={GPU_H} fill={s.fill} fillOpacity={s.opacity} stroke="var(--border)" strokeWidth="1" />
-            <text x={gx + GPU_W / 2} y={gy + 17} fontSize="8" textAnchor="middle" fill="currentColor" className="text-foreground">
-              {s.label || `g${gpu}`}
+            <rect x={gx} y={gy} width={56} height={28} fill="var(--primary)" fillOpacity={linked ? 0.14 : 0.04} stroke="var(--border)" />
+            <text x={gx + 28} y={gy + 19} fontSize={14} textAnchor="middle" fill="currentColor" className="font-mono">
+              {gpuLabel(scene, node, gpu)}
             </text>
+            {linked && gpu % 4 !== 3 && (
+              <path d={`M${gx + 56} ${gy + 14}h12`} stroke="var(--primary)" strokeDasharray={scene === 2 && node === 1 ? "2 2" : undefined} />
+            )}
           </g>
         );
       })}
-      {scene >= 1 && scene <= 3 && (
-        <path
-          d={`M${x + 12} ${68}H${x + 276}M${x + 12} ${112}H${x + 276}`}
-          stroke="var(--primary)"
-          strokeWidth="1"
-          strokeDasharray={scene === 2 && node === 1 ? "2 2" : undefined}
-          fill="none"
-          opacity={0.6}
-        />
-      )}
     </g>
   );
 }
 
-function CrossLink({ scene }: { scene: number }) {
-  const count = scene === 1 ? 6 : scene === 2 ? 1 : 0;
-  const label = scene === 1 ? "all-reduce × 160 / token · 8.4 ms" : scene === 2 ? "activation × 1 / token · 35 μs" : scene === 3 ? "0 byte" : "InfiniBand 50 GB/s";
+function CompactNode({ node, scene }: { node: number; scene: number }) {
   return (
-    <g>
-      {Array.from({ length: count }, (_, i) => (
-        <path key={i} d={`M304 ${58 + i * 14}H336`} stroke="var(--primary)" strokeWidth="1" fill="none" />
-      ))}
-      {count === 0 && <path d="M304 90H336" stroke="var(--border)" strokeWidth="1" strokeDasharray="2 2" fill="none" />}
-      <text x={320} y={156} fontSize="9" textAnchor="middle" fill="currentColor" className={scene === 1 ? "text-foreground" : "text-muted-foreground"}>
-        {label}
-      </text>
-    </g>
+    <div>
+      <p className="flex flex-wrap justify-between gap-x-2">
+        <strong>노드 {node}</strong>
+        <span className="text-muted-foreground">NVSwitch 900 GB/s</span>
+      </p>
+      <div className="mt-0.5 grid grid-cols-1 gap-0.5 text-center font-mono @min-[5.75rem]:grid-cols-2 @min-[12rem]:grid-cols-4 @min-[24rem]:grid-cols-8">
+        {GPUS.map((gpu) => (
+          <span key={gpu} className={scene >= 1 && scene <= 3 ? "border border-primary/30 bg-primary/10" : "border border-border"}>
+            {gpuLabel(scene, node, gpu)}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
-
-const BARS = [
-  { name: "A · TP 16", comm: 8.4, comp: 2.6 },
-  { name: "B · TP 8 × PP 2", comm: 1.135, comp: 5.2 },
-  { name: "C · TP 8 × DP 2", comm: 1.1, comp: 5.2 },
-] as const;
-const PX_PER_MS = 30;
 
 function CompareBars({ scene }: { scene: number }) {
-  const visible = scene === 4 ? 3 : scene >= 1 ? scene : 0;
   return (
-    <g>
-      <text x={16} y={186} fontSize="10" fontWeight="700" fill="currentColor" className="text-muted-foreground">
-        token 당 시간 (ms) · 진한 부분이 통신
-      </text>
+    <div className="mt-3 grid gap-1.5 tabular-nums">
+      <div className="flex flex-wrap items-center gap-x-3">
+        <strong>토큰당 시간</strong>
+        <span className="flex items-center gap-1"><span className="size-2.5 bg-primary/20" />계산</span>
+        <span className="flex items-center gap-1"><span className="size-2.5 bg-primary/80" />통신</span>
+      </div>
       {BARS.map((bar, i) => {
-        const y = 196 + i * 30;
-        const on = i < visible;
-        const commW = bar.comm * PX_PER_MS;
-        const compW = bar.comp * PX_PER_MS;
+        const on = i < scene;
         return (
-          <g key={bar.name} opacity={on ? 1 : 0.25}>
-            <text x={16} y={y + 14} fontSize="9" fill="currentColor" className="text-foreground">
-              {bar.name}
-            </text>
-            <rect x={130} y={y} width={compW} height={20} fill="var(--primary)" fillOpacity={0.15} stroke="var(--border)" strokeWidth="1" />
-            <rect x={130 + compW} y={y} width={commW} height={20} fill="var(--primary)" fillOpacity={0.5} stroke="var(--primary)" strokeWidth="1" />
-            <text x={130 + compW + commW + 6} y={y + 14} fontSize="9" fill="currentColor" className="text-muted-foreground">
-              {on ? `${(bar.comm + bar.comp).toFixed(1)} ms · R ${(bar.comm / bar.comp).toFixed(2)}` : ""}
-            </text>
-          </g>
+          <div key={bar.name}>
+            <p className="flex flex-wrap justify-between gap-x-2">
+              <span className={on ? "font-semibold" : "font-semibold text-muted-foreground"}>{bar.name}</span>
+              <span className={on ? "" : "invisible"} aria-hidden={!on}>
+                {(bar.comp + bar.comm).toFixed(1)} ms · R {(bar.comm / bar.comp).toFixed(2)}
+              </span>
+            </p>
+            <div
+              role="img"
+              aria-hidden={!on}
+              aria-label={`계산 ${bar.comp} ms, 통신 ${bar.comm} ms`}
+              className={`flex h-2 @min-[35rem]:h-3 ${on ? "" : "opacity-20"}`}
+            >
+              <span className="bg-primary/20" style={{ width: `${(bar.comp / MAX_MS) * 100}%` }} />
+              <span className="bg-primary/80" style={{ width: `${(bar.comm / MAX_MS) * 100}%` }} />
+            </div>
+          </div>
         );
       })}
-    </g>
+    </div>
+  );
+}
+
+function SceneFigure({ scene }: { scene: number }) {
+  // 글의 실제 폭으로 전환한다. 두 배치 모두 같은 GPU 번호와 막대 눈금을 쓴다.
+  // 노드 사이의 여러 선은 반복 통신을 뜻한다. 실제 횟수는 아래에 따로 적는다.
+  const links = scene === 1 ? 6 : scene === 3 ? 0 : 1;
+  const ranges = [0, 1].map((node) =>
+    `노드 ${node}에 ${gpuLabel(scene, node, 0)}부터 ${gpuLabel(scene, node, 7)}까지 배치한다.`,
+  );
+  const link = (
+    <StableSceneStack
+      active={scene}
+      className="my-1 text-center font-semibold text-primary"
+      scenes={LINKS.map((label, i) => <p key={i}>노드 사이 · {label}</p>)}
+    />
+  );
+  return (
+    <div className="@container mt-3 min-w-0 text-[max(13px,0.75rem)] leading-5">
+      <div className="@min-[35rem]:hidden">
+        <CompactNode node={0} scene={scene} />
+        {link}
+        <CompactNode node={1} scene={scene} />
+      </div>
+      <div className="hidden @min-[35rem]:block">
+        <svg
+          viewBox="0 0 640 118"
+          className="h-auto w-full"
+          role="img"
+          aria-label={`노드마다 GPU 8장을 NVSwitch 900 GB/s로 연결한다. ${ranges.join(" ")}`}
+        >
+          <NodeBox node={0} scene={scene} />
+          <NodeBox node={1} scene={scene} />
+          {Array.from({ length: links }, (_, i) => (
+            <path
+              key={i}
+              d={`M304 ${links === 1 ? 72 : 37 + i * 14}H336`}
+              stroke="var(--primary)"
+              strokeDasharray={scene === 0 || scene === 4 ? "2 2" : undefined}
+            />
+          ))}
+        </svg>
+        {link}
+      </div>
+      <CompareBars scene={scene} />
+    </div>
   );
 }
 
@@ -124,28 +168,26 @@ export default function ParallelismStrategyAndPlacementViz() {
   const s = scenes.active;
   return (
     <VizFrame
-      eyebrow="Parallelism mesh 와 placement"
-      title="같은 16 GPU라도 TP를 node 경계 밖으로 내보내면 통신이 계산의 3배가 된다"
-      description="위쪽은 두 node의 GPU 16장에 shard가 놓인 모습이고, 가운데 선은 node 경계를 지나는 통신이다. 아래 막대는 token당 계산·통신 시간이다."
-      note="70B FP16, 80 layer, hidden 8192, decode batch 64를 쓴 계산 예시다. NVSwitch 900 GB/s · α 5 μs, InfiniBand 50 GB/s · α 15 μs를 가정했으며 실제 값은 nccl-tests로 재야 한다."
+      eyebrow="GPU 16장의 병렬화 격자와 배치"
+      title="두 노드에 걸친 TP 16에서는 통신 시간이 계산 시간의 약 3배다"
+      description="각 칸은 GPU 한 장이다. g는 GPU, t는 텐서 조각, s는 파이프라인 단계, r은 복제본의 번호다. 막대에서 옅은 부분은 계산 시간, 진한 부분은 통신 시간이다. R은 통신 시간을 계산 시간으로 나눈 값이다."
+      note="70B FP16 모델의 층 수는 80, 은닉 차원은 8192, 디코딩 배치 크기는 64로 가정했다. 대역폭과 고정 지연 시간(α)은 NVSwitch에서 900 GB/s와 5 μs, InfiniBand에서 50 GB/s와 15 μs로 잡았다. 실제 값은 nccl-tests로 잰다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="두 node 16 GPU 위의 세 parallelism mesh 와 node 경계 통신량"
+        aria-label="GPU 16장을 두 노드에 배치하는 세 가지 방법과 노드 사이의 통신량"
         onKeyDown={scenes.onKeyDown}
         className="flex h-[min(34rem,calc(100svh-15rem))] min-h-[27rem] min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <div className="flex min-h-0 flex-1 flex-col justify-center">
-          <h4 className="text-base font-bold">{SCENES[s]}</h4>
-          <svg viewBox="0 0 640 290" className="mt-3 h-auto w-full" aria-hidden="true">
-            <NodeBox node={0} scene={s} />
-            <NodeBox node={1} scene={s} />
-            <CrossLink scene={s} />
-            <CompareBars scene={s} />
-          </svg>
+          <StableSceneStack
+            active={s}
+            scenes={SCENES.map((label) => <h4 key={label} className="text-base font-bold">{label}</h4>)}
+          />
+          <SceneFigure scene={s} />
           <StableSceneStack
             active={s}
             className="mt-4"

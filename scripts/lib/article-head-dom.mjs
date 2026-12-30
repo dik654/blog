@@ -31,12 +31,14 @@ export function createArticleHeadChecks() {
   function intersects(el, rect, stage) {
     const svg = el.closest("svg");
     const frame = stage ?? svg?.getBoundingClientRect();
+    let clipped = false;
     let left = Math.max(0, rect.left, frame?.left ?? 0);
     let right = Math.min(innerWidth, rect.right, frame?.right ?? innerWidth);
     let top = Math.max(header(), rect.top, frame?.top ?? 0);
     let bottom = Math.min(innerHeight, rect.bottom, frame?.bottom ?? innerHeight);
     for (let p = el; p && p !== document.body && left < right && top < bottom; p = p.parentElement) {
       const style = getComputedStyle(p);
+      if (svg && style.clipPath !== "none") clipped = true;
       const cropX = style.overflowX !== "visible", cropY = style.overflowY !== "visible";
       if ((!cropX && !cropY) || style.display === "contents") continue;
       const bounds = p.getBoundingClientRect();
@@ -53,9 +55,13 @@ export function createArticleHeadChecks() {
     // 가는 선이나 테두리 한가운데를 찍으면 안쪽 SVG 자체가 잡히기도 한다.
     const surface = svg ?? el;
     const exposed = (u, v) => {
-      const hit = document.elementFromPoint(left + (right - left) * u, top + (bottom - top) * v);
+      const x = left + (right - left) * u, y = top + (bottom - top) * v;
+      const hit = document.elementFromPoint(x, y);
       if (!hit || hit.closest("[data-viz-controls]")) return false;
-      if (hit === surface || (surface.matches("svg,h2") && surface.contains(hit))) return true;
+      // clip-path는 도형의 상자를 줄이지 않는다. 잘린 자리에는 뒤에 깔린 SVG만 잡힌다.
+      if (clipped && getComputedStyle(el).pointerEvents !== "none" &&
+          !document.elementsFromPoint(x, y).some(node => el.contains(node))) return false;
+      if (hit === surface || (svg && svg.contains(hit))) return true;
       return hit.contains(surface) && getComputedStyle(surface).pointerEvents === "none";
     };
     if (!(exposed(0.5, 0.5) || exposed(0.2, 0.5) || exposed(0.8, 0.5) || exposed(0.5, 0.2) || exposed(0.5, 0.8))) return false;
@@ -66,7 +72,7 @@ export function createArticleHeadChecks() {
   function graphic(shape, stage) {
     if (!drawn(shape) || shape.closest("defs,marker,clipPath,mask,pattern,symbol")) return false;
     const rect = shape.getBoundingClientRect();
-    if (shape.matches("use,image")) return !!shape.href?.baseVal && intersects(shape.parentElement, rect, stage);
+    if (shape.matches("use,image")) return !!shape.href?.baseVal && intersects(shape, rect, stage);
     const style = getComputedStyle(shape);
     const filled = !shape.matches("line") && ink(style.fill) && Number(style.fillOpacity) > 0;
     const outlined = ink(style.stroke) && Number(style.strokeOpacity) > 0 && parseFloat(style.strokeWidth) > 0;
@@ -74,17 +80,24 @@ export function createArticleHeadChecks() {
     // SVG 직선의 테두리는 getBoundingClientRect의 0 너비나 높이에 포함되지 않는다.
     if (outlined && (!rect.width || !rect.height)) {
       const edge = parseFloat(style.strokeWidth) / 2;
-      return intersects(shape.parentElement, {
+      return intersects(shape, {
         left: rect.left - edge, right: rect.right + edge,
         top: rect.top - edge, bottom: rect.bottom + edge,
       }, stage);
     }
-    return intersects(shape.parentElement, rect, stage);
+    return intersects(shape, rect, stage);
   }
 
   function stageContent(svg) {
     const bounds = svg.getBoundingClientRect();
-    return all(svg, "[data-se=node],text[data-se]").some(shape => graphic(shape, bounds));
+    const nodes = all(svg, "[data-se=node]");
+    const labels = all(svg, "text[data-se=label][data-owner]");
+    if (!labels.length && !nodes.some(node => node.hasAttribute("data-id"))) {
+      return nodes.some(node => graphic(node, bounds));
+    }
+    // 쇼츠에서는 같은 ID로 연결된 상자와 이름이 적어도 한 쌍은 함께 보여야 한다.
+    return nodes.some(node => node.dataset.id && graphic(node, bounds) && labels.some(text =>
+      text.dataset.owner === node.dataset.id && clean(text.textContent) && graphic(text, bounds)));
   }
 
   // Playwright가 먼 절에서 조작부로 돌아오며 스크롤할 수 있다. 세로 위치만 잠깐 맞추고
@@ -295,6 +308,34 @@ export function createArticleHeadChecks() {
     return false;
   }
 
+  // 제목과 HTML 그림에서는 실제 글자가 있는 줄에서 가림과 색을 확인한다.
+  function hasTextInk(node) {
+    for (const text of node.childNodes) {
+      if (text.nodeType !== Node.TEXT_NODE || !clean(text.textContent)) continue;
+      const style = getComputedStyle(node);
+      if (!ink(style.webkitTextFillColor || style.color) && style.backgroundClip !== "text" && style.textShadow === "none") continue;
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      if ([...range.getClientRects()].some(box => intersects(node, box))) return true;
+    }
+    return false;
+  }
+
+  // HTML 격자는 글자가 없는 칸의 배경색으로 값을 표시한다. 격자 틀과 이름만 남아서는 안 된다.
+  function hasColoredCells(grid) {
+    if (!clean(grid.getAttribute("aria-label")) || !getComputedStyle(grid).display.endsWith("grid")) return false;
+    let first;
+    for (const cell of grid.children) {
+      if (!visible(cell) || !ink(getComputedStyle(cell).backgroundColor)) continue;
+      const box = cell.getBoundingClientRect();
+      if (!intersects(cell, box)) continue;
+      if (first && (first.right <= box.left || first.bottom <= box.top ||
+          box.right <= first.left || box.bottom <= first.top)) return true;
+      first ??= box;
+    }
+    return false;
+  }
+
   // 지연 렌더링을 허용하되 절에 도착한 뒤에는 캡션 외에 실제 그림 내용이 있어야 한다.
   function hasPicture(el) {
     if (!el || !visible(el)) return false;
@@ -312,7 +353,7 @@ export function createArticleHeadChecks() {
     const shell = lead?.querySelector(":scope > [aria-hidden] > div > h4") && note?.querySelector(":scope > [aria-hidden] > p");
     const content = node => {
       if (shell && (lead.contains(node) || note.contains(node))) return false;
-      if (!painted(node) || node.closest("figcaption,[data-viz-controls],.sr-only,script,style")) return false;
+      if (!painted(node) || node.closest('figcaption,[data-viz-controls],.sr-only,script,style,[role=status][aria-busy=true],[aria-busy=true] [role=status]')) return false;
       if (node.matches("svg")) {
         return all(node, "rect,line,path,circle,ellipse,polyline,polygon,text,image,use")
           .some(shape => graphic(shape));
@@ -323,17 +364,9 @@ export function createArticleHeadChecks() {
         if (node.matches("img") && (!node.complete || !node.naturalWidth)) return false;
         return intersects(node, node.getBoundingClientRect());
       }
-      // HTML 그림과 표는 빈 공간까지 차지하는 바깥 div 대신 글자가 놓인 줄을 본다.
       if (!visible(node)) return false;
-      for (const text of node.childNodes) {
-        if (text.nodeType !== Node.TEXT_NODE || !clean(text.textContent)) continue;
-        const style = getComputedStyle(node);
-        if (!ink(style.webkitTextFillColor || style.color) && style.backgroundClip !== "text" && style.textShadow === "none") continue;
-        const range = document.createRange();
-        range.selectNodeContents(text);
-        if ([...range.getClientRects()].some(box => intersects(node, box))) return true;
-      }
-      return false;
+      if (node.matches('[role="img"]') && hasColoredCells(node)) return true;
+      return hasTextInk(node);
     };
     return content(body) || all(body, "*").some(content);
   }
@@ -348,13 +381,14 @@ export function createArticleHeadChecks() {
     const bar = header();
     if (top <= bar || top > Math.max(120, bar + 48) || !shown(h2)) return null;
     const title = h2.getBoundingClientRect();
-    if (title.top < bar || title.bottom > innerHeight || !clean(h2.innerText) || !intersects(h2, title)) return null;
+    if (title.top < bar || title.bottom > innerHeight || !clean(h2.innerText)) return null;
+    if (![h2, ...all(h2, "*")].some(node => visible(node) && !node.closest(".sr-only,svg") && hasTextInk(node))) return null;
     if (!hasPicture(firstViz(section, h2))) return null;
     // 제목과 바로 앞 표지에서만 절 번호를 읽는다. 1.5 같은 본문 수치와 재생 순서는 제외한다.
     const marker = h2.previousElementSibling;
     const heading = clean(h2.innerText);
     const lead = visible(marker) && marker.matches("p,span,div,strong") ? clean(marker.innerText) : "";
-    const ordinal = heading.match(/^(?:부품\s*|제\s*)?(\d{1,2})(?:절(?=\s|$)|\.(?!\d)|\s*[·:)])/u)?.[1]
+    const ordinal = heading.match(/^(?:부품\s*|제\s*)?(\d{1,2})(?:\s*절(?=\s|[·:|]|$)|\.(?!\d)|\s*[·:)])/u)?.[1]
       ?? lead.match(/^(\d{1,2})\s*[·:]/u)?.[1];
     return {
       target, top: Math.round(top), titleTop: Math.round(title.top),

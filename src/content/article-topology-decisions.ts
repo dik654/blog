@@ -6036,7 +6036,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/megakernel-design-tradeoffs": "db20a63666d5990a",
   "constitution/government-forms": "d9759fcd0d5af24d",
   "ai/linear-attention-and-state-space-models": "40da5698370b16d0",
-  "ai/parallelism-strategy-and-placement": "dadd65a5d3e6bca6",
+  "ai/parallelism-strategy-and-placement": "3c77041a65d0a3e9",
   "ai/llm-monitoring-observability-and-drift": "349e59316d03ee95",
   "ai/llm-dataset-engineering-and-cleaning": "ea80854b17a32cf6",
   "ai/yarn-rope-extension": "4fca4ee5388d2a93",

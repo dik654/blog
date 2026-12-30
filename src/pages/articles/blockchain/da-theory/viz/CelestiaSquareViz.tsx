@@ -24,7 +24,7 @@ export default function CelestiaSquareViz() {
       ariaLabel="4×4 원본을 행과 열 방향으로 확장해 8×8이 되고 원본 비율이 1/4이 되는 네 장면"
       scenes={SCENES}
       render={(active) => (
-        <div className="mx-auto grid w-full max-w-[12rem] gap-1 sm:max-w-[18rem]" style={{ gridTemplateColumns: `repeat(${N}, minmax(0, 1fr))` }}>
+        <div role="img" aria-label={`${SCENES[active].label} · ${SCENES[active].summary}`} className="mx-auto grid w-full max-w-[12rem] gap-1 sm:max-w-[18rem]" style={{ gridTemplateColumns: `repeat(${N}, minmax(0, 1fr))` }}>
           {Array.from({ length: N * N }, (_, index) => {
             const row = Math.floor(index / N);
             const col = index % N;

@@ -69,6 +69,13 @@ function inspect({ key, index, sceneId, links, layer }) {
   return problems;
 }
 
+export function chapterArrivalFits({ y, header, margin, remaining, open, viewportHeight }) {
+  if (!open || y < header - 1) return false;
+  if (y <= Math.max(margin, header) + 16) return true;
+  // 문서 끝에서 더 스크롤할 수 없다면 장 제목의 윗변과 화면 하단 사이가 44px를 넘어야 한다.
+  return remaining <= 1 && y < viewportHeight - 44;
+}
+
 export async function checkBookHeads(browser, base) {
   const { books, pages, flows } = await readCatalog();
   // 장 수가 가장 많은 권의 마지막 장을 열어 본다. 아래의 그림 실측이
@@ -110,12 +117,12 @@ export async function checkBookHeads(browser, base) {
       const y = Math.round(chapter.getBoundingClientRect().top);
       const header = Math.round(document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0);
       const margin = Number.parseFloat(getComputedStyle(chapter).scrollMarginTop) || 0;
-      const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
+      const viewportHeight = innerHeight;
+      const remaining = document.documentElement.scrollHeight - viewportHeight - scrollY;
       const open = chapter.querySelector(":scope > button")?.getAttribute("aria-expanded") === "true";
-      return { y, header, margin, remaining, open };
+      return { y, header, margin, remaining, open, viewportHeight };
     }, last.id);
-    const { y, header, margin, remaining, open } = arrival;
-    if (!open || y < header - 1 || y > Math.max(margin, header) + 16 && (remaining > 1 || y >= height - 44)) {
+    if (!chapterArrivalFits(arrival)) {
       failures.push(width + " " + chapterUrl + " 장 링크 도착 위치 " + JSON.stringify(arrival));
     }
     for (const { path, owner, index } of pages) {
