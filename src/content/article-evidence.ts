@@ -10388,14 +10388,14 @@ export const ARTICLE_EVIDENCE: Readonly<
     {
       kind: "공식 문서",
       label: "dstack Getting Started",
-      href: "https://docs.phala.network/dstack/getting-started",
-      note: "dstack-vmm·guest agent·KMS·gateway와 image-build topology의 current entry",
+      href: "https://docs.phala.com/dstack/getting-started",
+      note: "가상 머신 관리자, 내부 에이전트, 키 관리 서비스와 게이트웨이의 역할 및 이미지 준비 과정을 설명한다.",
     },
     {
       kind: "공식 문서",
       label: "dstack Design Documents",
-      href: "https://docs.phala.network/dstack/design-documents",
-      note: "OS·KMS·gateway·published digest·authorization trust path이며 production hardening 인증은 아님",
+      href: "https://docs.phala.com/dstack/design-documents/whitepaper",
+      note: "운영체제와 키 관리 서비스, 게이트웨이에 대한 신뢰의 근거를 설명한다. 운영 환경의 보안 인증 자료로 쓰지 않는다.",
     },
   ],
   "gpu/msm-ntt": [

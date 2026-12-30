@@ -17622,7 +17622,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "dstack manifest · instance identity",
     definition:
-      "Canonical compose·image digest·boot arguments·policy revision과 CVM measurement를 하나의 workload identity로 묶는 dstack 배포 경계입니다.",
+      "Compose 파일과 이미지 요약값, 부팅 인수와 정책 버전을 기밀 가상 머신에서 측정한 값에 대조해 어떤 앱이 실행되는지 확인하는 절차다.",
     canonicalHref: "/cs/tee/dstack#overview",
   },
   "dstack-tdx-attestation-chain": {
@@ -17631,7 +17631,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "dstack TDX attestation chain",
     definition:
-      "Fresh TDX evidence와 OS·RTMR event measurement, guest-agent key와 endpoint를 검증해 KMS와 RA-TLS relying party까지 연결하는 trust path입니다.",
+      "이번 요청의 증명 보고서에서 운영체제의 사건 기록과 가상 머신의 공개키까지 확인해 키 관리 서비스와 통신 상대가 같은 앱을 식별하도록 하는 과정이다.",
     canonicalHref: "/cs/tee/dstack#execution-boundary",
   },
   "dstack-key-derivation-scope": {
@@ -17640,7 +17640,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "dstack key-derivation scope",
     definition:
-      "KMS root에서 app identity·purpose·epoch을 canonical context로 사용해 storage·TLS·application secret을 서로 다른 key generation으로 분리하는 방법입니다.",
+      "예시에서는 루트 키를 기준으로 앱과 용도, 세대를 구별한다. 저장용 키와 통신용 키, 앱에 필요한 비밀값의 사용 범위를 나누는 기준이다.",
     canonicalHref: "/cs/tee/dstack#identity-key",
   },
   "dstack-vm-release-gate": {
@@ -17649,7 +17649,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "dstack CVM release gate",
     definition:
-      "Manifest drift·replayed quote·wrong purpose·KMS 응답 뒤 crash를 재생해 secret release·endpoint·storage migration receipt를 검증하는 채택 기준입니다.",
+      "명세 변경과 지난 보고서, 잘못된 키 용도와 응답 직후의 중단을 시험하고 지급 기록을 접속 및 저장 장치 이전 기록과 대조하는 절차다.",
     canonicalHref: "/cs/tee/dstack#release-gate",
   },
   "keylime-agent-verifier-evidence-flow": {
@@ -73067,34 +73067,34 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dstack-manifest-instance-identity",
     relation: "extends",
     reason:
-      "기준 이미지와 설정을 대조하는 절차로 compose와 기밀 가상 머신(CVM)의 작업을 식별한다.",
+      "기준 이미지와 설정을 대조하는 절차로 Compose 파일과 기밀 가상 머신에 지정한 작업을 식별한다.",
   },
   {
     from: "dstack-manifest-instance-identity",
     to: "dstack-tdx-attestation-chain",
     relation: "prerequisite",
     reason:
-      "Quote와 event log를 어떤 expected workload에 비교할지 manifest identity가 고정합니다.",
+      "배포 명세를 기준으로 증명 보고서와 사건 기록에 나타난 앱을 확인한다.",
   },
   {
     from: "attestation-freshness-channel-binding",
     to: "dstack-tdx-attestation-chain",
     relation: "prerequisite",
-    reason: "Fresh report data와 guest key를 KMS·RA-TLS channel에 결속합니다.",
+    reason: "키 관리 서비스와 RA-TLS 연결 상대는 이번 요청의 보고 데이터가 가상 머신의 공개키와 연결되는지 확인한다.",
   },
   {
     from: "dstack-tdx-attestation-chain",
     to: "dstack-key-derivation-scope",
     relation: "prerequisite",
     reason:
-      "검증된 app identity와 TCB만 scoped KMS derivation을 요청할 수 있습니다.",
+      "앱과 실행에 필요한 구성 요소가 정책에 맞는지 확인한 뒤 요청 범위에 맞는 키를 지급한다.",
   },
   {
     from: "dstack-key-derivation-scope",
     to: "dstack-vm-release-gate",
     relation: "evaluates",
     reason:
-      "App·purpose·epoch drift가 다른 key 또는 denial로 나타나는지 release fixture로 확인합니다.",
+      "앱과 용도, 세대가 달라질 때 승인 범위에 따라 다른 키를 받거나 지급이 거절되는지 시험한다.",
   },
   {
     from: "rats-role-artifact-separation",

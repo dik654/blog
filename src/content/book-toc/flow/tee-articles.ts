@@ -113,4 +113,12 @@ export const TEE_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "release-gate" },
     ],
   },
+  "dstack": {
+    scenes: [
+      { target: "overview" },
+      { target: "execution-boundary" },
+      { target: "identity-key" },
+      { target: "release-gate" },
+    ],
+  },
 };

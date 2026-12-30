@@ -82,24 +82,24 @@ const CONFIG: Record<PlatformKey, Config> = {
     ],
   },
   dstack: {
-    key: "dstack", label: "dstack", title: "dstack은 compose manifest·CVM measurement·KMS key·RA-TLS endpoint를 한 workload identity로 묶는다",
-    lead: "Payroll Docker Compose를 confidential VM으로 배포하는 한 흐름을 따라갑니다. TDX quote가 유효하다는 사실만으로 임의의 compose image·environment·KMS·gateway에 key를 내주면 안 됩니다. Manifest hash와 OS/event measurement, fresh report data, key purpose, endpoint certificate를 같은 app identity에 연결해야 합니다.",
-    reused: "TDX/SEV-SNP quote·RATS·HKDF·artifact provenance의 공통 정본을 재사용하고 dstack VMM/guest-agent/KMS/gateway 연결만 소유합니다.",
-    actors: [["VMM", "CVM lifecycle", "Pinned guest image와 manifest로 CVM을 생성하지만 application secret을 평문으로 소유하지 않습니다."], ["GUEST AGENT", "Workload API", "Container에 quote·key derivation interface를 제공하고 request를 current CVM identity에 결속합니다."], ["KMS", "Policy-gated root", "Quote·OS/app measurement·governance policy를 평가한 뒤 scoped application key를 제공합니다."], ["GATEWAY", "RA-TLS endpoint", "Attested application identity와 TLS endpoint를 묶고 routing·certificate lifecycle을 관리합니다."]],
-    sequence: [["MANIFEST", "Compose + image identity", "Canonical compose·image digest·boot args·policy revision에서 app identity를 만듭니다."], ["BOOT", "CVM + event measurement", "TDX/SEV-SNP evidence와 OS/RTMR event log를 manifest에 연결합니다."], ["RELEASE", "KMS appraisal", "Fresh quote·TCB·allowed app/OS/KMS·purpose를 통과한 instance에만 key를 제공합니다."], ["SERVE", "RA-TLS + storage", "Endpoint certificate·disk key·migration generation을 app identity와 묶고 rotation receipt를 남깁니다."]],
-    formulaQuestion: "같은 app의 storage key를 instance 교체 뒤 재현하면서도 다른 app·purpose와 분리하려면?", formulaIdea: "KMS root에서 canonical app identity, purpose와 epoch를 HKDF context로 사용합니다. Instance identity와 migration policy를 context에 넣을지는 threat model에 따라 명시합니다.", formula: String.raw`\begin{aligned}c&=\text{app\_id}\,\|\,\text{purpose}\,\|\,e\\K_{app}&=\operatorname{HKDF}(K_{root},c)\end{aligned}`,
+    key: "dstack", label: "dstack", title: "급여 앱을 실행할 가상 머신과 배포 명세를 대조한다",
+    lead: "급여 앱의 이름과 주소는 그대로인데 서버를 교체했다. 새 서버에서 어떤 프로그램이 실행 중인지 어떻게 확인할까? 운영자는 Docker Compose 파일에 컨테이너를 실행할 설정을 적어 둔다. 이 파일과 실행할 이미지의 요약값을 담은 배포 명세를 실제 기동 기록과 대조한다.",
+    reused: "이 예에서는 Intel TDX로 보호하는 기밀 가상 머신(CVM)에 앱을 올린다. 서명된 증명 보고서(quote)에는 실행 환경의 측정값이 들어 있다. 보고서가 이번 요청에 대한 응답인지, 그 환경에서 실행한 앱이 허용된 버전인지도 확인해야 한다. 급여 앱과 키 이름, 지급 조건은 각 구성 요소의 역할을 설명하기 위한 예시다.",
+    actors: [["VMM", "가상 머신 관리자", "배포 명세와 지정한 운영체제 이미지로 가상 머신을 만들고 실행한다. 이 예에서는 관리자에게 앱의 비밀값을 평문으로 맡기지 않는다."], ["GUEST AGENT", "가상 머신 안의 에이전트", "컨테이너가 증명 자료나 키를 요청하면 실행 중인 앱의 정보를 확인해 요청을 처리한다."], ["KMS", "키 관리 서비스", "루트 키를 관리한다. 제출한 증명 자료를 운영 정책과 대조해 허가된 범위에서 키를 지급한다."], ["GATEWAY", "접속을 맡은 게이트웨이", "클라이언트의 TLS 연결을 가상 머신으로 전달한다. 연결 상대를 확인할 때는 그곳에서 제시한 인증서와 앱의 증명 자료를 함께 본다."]],
+    sequence: [["MANIFEST", "배포할 앱의 기준을 남긴다", "Compose 파일을 일정한 형식으로 정리하고 이미지 요약값과 부팅 인수, 정책 버전을 기록한다. 같은 이름의 이미지도 내용이 달라질 수 있다."], ["BOOT", "실행 기록과 대조한다", "가상 머신이 시작되면 TDX 보고서의 측정값과 운영체제가 남긴 사건 기록을 확인한다. 실행 중 측정값을 보관하는 레지스터(RTMR)의 값이 그 기록과 맞는지 살핀다."], ["RELEASE", "키를 지급할지 결정한다", "키 관리 서비스(KMS)는 보고서가 이번 요청에 해당하는지 살핀다. 신뢰해야 하는 구성 요소(TCB)의 상태, 앱과 운영체제의 측정값, 허용 목록과 요청 용도를 확인한다."], ["SERVE", "접속한 앱을 확인한다", "원격 증명과 TLS를 함께 쓰는 방식(RA-TLS)에서는 인증서의 공개키가 증명 자료에 연결된 공개키와 맞는지 확인한다. 배포 기록에는 앱의 식별값, 키의 세대와 가상 머신을 옮긴 이력도 남긴다."]],
+    formulaQuestion: "가상 머신을 교체한 뒤 어느 조건에서 같은 저장용 키를 얻을까?", formulaIdea: "키를 만들어 내는 함수 HKDF에 어떤 정보를 넣는지 보자. 아래 식은 루트 키를 고정하고 앱의 식별값, 용도, 키 세대를 구분하는 설명용 모형이다. dstack의 특정 버전에서 쓰는 입력 형식과 지급 정책은 해당 버전에서 확인해야 한다.", formula: String.raw`\begin{aligned}c&=\text{app\_id}\,\|\,\text{purpose}\,\|\,e\\K_{app}&=\operatorname{HKDF}(K_{root},c)\end{aligned}`,
     mobileFormula: String.raw`\begin{aligned}c&=\text{app\_id}\,\|\,\text{purpose}\,\|\,e\\K_{app}&=\operatorname{HKDF}(K_{root},c)\end{aligned}`,
-    annotatedFormula: String.raw`\begin{aligned}c&=\underbrace{\text{app\_id}}_{\text{compose·image identity}}\,\|\,\underbrace{\text{purpose}}_{\text{disk·TLS 용도}}\,\|\,\underbrace{e}_{\text{key 세대}}\\K_{app}&=\underbrace{\operatorname{HKDF}(K_{root},c)}_{\text{policy 통과 뒤 파생}}\end{aligned}`,
+    annotatedFormula: String.raw`\begin{aligned}c&=\underbrace{\text{app\_id}}_{\text{앱 식별값}}\,\|\,\underbrace{\text{purpose}}_{\text{저장·통신 용도}}\,\|\,\underbrace{e}_{\text{키 세대}}\\K_{app}&=\underbrace{\operatorname{HKDF}(K_{root},c)}_{\text{허가 후 키 파생}}\end{aligned}`,
     operations: [
-      { expression: String.raw`\text{app\_id}\,\|\,\text{purpose}\,\|\,e`, annotation: ["compose manifest로 만든 app_id에","용도와 rotation epoch를 붙입니다"] },
-      { expression: String.raw`\operatorname{HKDF}(K_{root},c)`, annotation: ["quote·measurement를 통과한 instance만","KMS root에서 이 context key를 받습니다","instance 교체 뒤에도 같은 app이면 재현"] },
+      { expression: String.raw`\text{app\_id}\,\|\,\text{purpose}\,\|\,e`, annotation: ["앱 식별값에 용도와 세대를 붙인다.","각 항목의 경계를 구별할 수 있게 기록한다."] },
+      { expression: String.raw`\operatorname{HKDF}(K_{root},c)`, annotation: ["지급 조건을 먼저 확인한다.","루트 키와 세 항목으로 앱에 쓸 키를 만든다.","가상 머신 번호는 이 예의 입력에서 뺀다."] },
     ],
-    terms: [{ symbol: "K_{root}", name: "KMS root key", description: "Policy-gated KMS가 보호하는 derivation root입니다." }, { symbol: "app_id", name: "Application identity", description: "Canonical compose·image·OS/event policy에서 만든 workload identity입니다." }, { symbol: "purpose", name: "Key purpose", description: "Disk·TLS·application secret 등 사용 영역을 분리합니다." }, { symbol: "e", name: "Epoch", description: "Rotation·revocation·migration policy가 정한 key generation입니다." }, { symbol: "c", name: "Derivation context", description: "App identity·purpose·epoch을 canonical하게 직렬화한 context입니다." }, { symbol: "K_{app}", name: "Application key", description: "App·purpose·epoch scope에서만 지급하는 derived key입니다." }],
-    assumptions: ["HKDF input serialization·root-key custody·policy version을 고정합니다.", "Verifier가 quote freshness·TCB·app/OS measurement·governance allowlist를 먼저 통과시킵니다.", "Deterministic derivation은 unauthorized rollback·clone·key exfiltration을 자동 막지 않습니다."], interpretation: "app_id·purpose·epoch 중 하나가 달라지면 다른 key가 나옵니다. 동일 app migration에서 key를 유지하려면 허용된 source/target identity와 epoch transition을 policy와 receipt로 명시해야 합니다.",
-    failures: [["Compose/image hash drift", "Quote가 valid해도 app policy mismatch로 release 0"], ["Reused quote/report data", "Freshness 실패와 no key"], ["Wrong purpose or epoch", "다른 derived key 또는 deny, silent fallback 금지"], ["KMS success 후 guest crash", "Request ID·generation으로 release receipt reconcile"]],
+    terms: [{ symbol: "K_{root}", name: "루트 키", description: "키 관리 서비스가 보호하는 기준 키다." }, { symbol: "app_id", name: "앱 식별값", description: "이 예에서는 배포 명세와 정책에 따라 확인한 앱을 가리킨다." }, { symbol: "purpose", name: "용도", description: "디스크 저장용과 TLS 통신용처럼 키를 어디에 쓸지 구별한다." }, { symbol: "e", name: "키 세대", description: "교체나 폐기, 이전 정책에 따라 정하는 값이다." }, { symbol: "c", name: "키를 구분하는 입력", description: "앱 식별값과 용도, 세대를 정해 둔 형식으로 묶은 값이다." }, { symbol: "K_{app}", name: "앱에 쓸 키", description: "해당 앱이 허가받은 용도와 세대에 맞춰 파생한 키다." }],
+    assumptions: ["루트 키와 입력의 표현 방식, 적용할 정책의 버전을 고정한다.", "보고서의 시점과 신뢰 기반의 상태, 앱과 운영체제의 측정값, 운영 주체가 정한 허용 목록을 먼저 확인한다.", "같은 입력에서 같은 키가 나온다는 성질만으로는 무단 복제나 과거 상태로의 복원, 키 유출을 막을 수 없다."], interpretation: "이 예에서는 허가받은 새 가상 머신이 같은 앱에 같은 용도와 세대를 요청하면 같은 키를 얻는다. 앱이나 용도, 세대가 바뀌면 키를 구별한다. 실제 이전을 허가할 때는 출발지와 도착지, 세대 전환을 기록하고 가상 머신의 식별값까지 입력에 포함할지 결정한다.",
+    failures: [["배포 명세와 이미지의 요약값이 다르다", "키를 지급하지 않는다. 어떤 값이 달랐는지 기록한다."], ["지난 요청의 증명 보고서가 도착했다", "이번 요청에 대한 응답인지 확인할 수 없으므로 지급을 보류한다."], ["요청한 용도나 세대가 다르다", "지급 범위를 다시 확인한다. 허가한 경우에만 해당 범위의 키를 주고 예전 키로 대신하지 않는다."], ["키 관리 서비스가 성공을 기록한 뒤 가상 머신이 멈췄다", "요청 번호와 세대를 기준으로 지급 기록과 수신 기록을 대조한 뒤 재개할 지점을 정한다."]],
     citations: [
-      { anchor: <span id="paper-dstack-getting-started" />, title: "dstack Getting Started", href: "https://docs.phala.com/dstack/getting-started", problem: "Container app을 CVM·KMS·guest agent·gateway로 연결해야 합니다.", contribution: "dstack-vmm, gateway, KMS, guest-agent와 image build architecture를 설명합니다.", assumptions: "2026-11-02에 확인한 docs/repository release와 TDX host requirements를 고정합니다.", scope: "dstack component topology와 deployment entry입니다.", notClaim: "Tutorial 설정이 production hardening·governance·all-TEE portability를 보장하지 않습니다." },
-      { anchor: <span id="paper-dstack-design" />, title: "dstack Whitepaper and design documents", href: "https://docs.phala.com/dstack/design-documents/whitepaper", problem: "OS image·KMS·gateway·governance를 hardware quote 너머의 trust path로 묶어야 합니다.", contribution: "dstack OS/KMS/gateway, published executable digest와 on-chain authorization 설계를 설명합니다.", assumptions: "Deployed contract·binary·image·TEE backend revision을 receipt에 고정합니다.", scope: "dstack trust-path design과 stated architecture입니다.", notClaim: "문서가 source reproducibility·contract governance·TEE compromise resistance를 자동 증명하지 않습니다." },
+      { anchor: <span id="paper-dstack-getting-started" />, title: "dstack Getting Started", href: "https://docs.phala.com/dstack/getting-started", problem: "컨테이너 앱을 기밀 가상 머신에 어떻게 배포할까?", contribution: "가상 머신 관리자와 키 관리 서비스, 내부 에이전트, 게이트웨이의 역할과 이미지 준비 과정을 설명한다.", assumptions: "원문에서 2026-11-02에 확인한 문서와 저장소 버전, Intel TDX 호스트 조건을 기준으로 삼는다.", scope: "구성 요소의 관계와 앱을 배포하는 절차를 살펴본다.", notClaim: "예제를 실행한 결과만으로 실서비스의 보안이나 모든 기밀 실행 환경에서의 호환성을 판단할 수는 없다." },
+      { anchor: <span id="paper-dstack-design" />, title: "dstack Whitepaper and design documents", href: "https://docs.phala.com/dstack/design-documents/whitepaper", problem: "하드웨어의 보고서를 확인한 뒤 어떤 구성 요소를 더 신뢰해야 할까?", contribution: "운영체제와 키 관리 서비스, 게이트웨이의 관계를 설명한다. 실행 파일의 요약값을 공개하고 체인에서 실행을 허가하는 설계도 다룬다.", assumptions: "배포한 계약, 실행 파일, 이미지와 실행 환경의 버전을 기록한다.", scope: "백서에서 제시한 구성과 각 구성 요소를 신뢰하는 근거를 살펴본다.", notClaim: "문서만으로 같은 빌드를 재현할 수 있는지, 운영 규칙이 적절한지, 하드웨어가 안전한지까지 판단할 수는 없다." },
     ],
   },
 };
@@ -136,7 +136,11 @@ export default function PlatformTeeArticle({ platform, slots }: { platform: Plat
         {illustrated ? (
           <>
             <p className="text-sm font-semibold text-primary">01 · 처리 경계</p>
-            <h2 className="mt-2 text-2xl font-bold">요청에서 상태 확정과 외부 처리까지 기록을 따라간다</h2>
+            <h2 className="mt-2 text-2xl font-bold" id={platform === "dstack" ? "vm-creation" : undefined}>
+              {platform === "dstack"
+                ? <span id="tdx-attestation">배포 기록과 실제 연결을 확인한다</span>
+                : "요청에서 상태 확정과 외부 처리까지 기록을 따라간다"}
+            </h2>
           </>
         ) : (
           <header><p className="text-sm font-semibold text-primary">01 · Execution boundary</p><h2 className="mt-2 text-2xl font-bold">요청이 들어와 state와 외부 effect가 생길 때까지 receipt를 잇는다</h2></header>
@@ -153,7 +157,7 @@ export default function PlatformTeeArticle({ platform, slots }: { platform: Plat
         {illustrated ? (
           <>
             <p className="text-sm font-semibold text-primary">02 · 식별값과 키</p>
-            <h2 className="mt-2 text-2xl font-bold">{platform === "op-tee" ? "세션과 명령, 메모리와 키 권한을 검사한다" : platform === "oasis" ? "두 실행자의 상태 루트와 메시지를 함께 비교한다" : "작업자와 계약, 용도에 따라 쓸 키를 나눈다"}</h2>
+            <h2 className="mt-2 text-2xl font-bold" id={platform === "dstack" ? "key-management" : undefined}>{platform === "dstack" ? "앱과 용도, 세대를 기준으로 키를 구분한다" : platform === "op-tee" ? "세션과 명령, 메모리와 키 권한을 검사한다" : platform === "oasis" ? "두 실행자의 상태 루트와 메시지를 함께 비교한다" : "작업자와 계약, 용도에 따라 쓸 키를 나눈다"}</h2>
           </>
         ) : (
           <header><p className="text-sm font-semibold text-primary">02 · Identity와 key</p><h2 className="mt-2 text-2xl font-bold">측정값과 key 지급 조건을 구별한다</h2></header>
@@ -166,7 +170,7 @@ export default function PlatformTeeArticle({ platform, slots }: { platform: Plat
         {illustrated ? (
           <>
             <p className="text-sm font-semibold text-primary">03 · 배포 전 시험</p>
-            <h2 className="mt-2 text-2xl font-bold">{platform === "op-tee" ? "만료된 세션과 저장 중 전원 차단을 시험한다" : platform === "oasis" ? "결과가 다르거나 저장 확인서가 없으면 확정을 보류한다" : "지난 요청과 응답을 받지 못한 외부 호출을 시험한다"}</h2>
+            <h2 className="mt-2 text-2xl font-bold">{platform === "dstack" ? "키를 지급하지 않은 경우와 지급한 뒤 중단된 경우를 구분한다" : platform === "op-tee" ? "만료된 세션과 저장 중 전원 차단을 시험한다" : platform === "oasis" ? "결과가 다르거나 저장 확인서가 없으면 확정을 보류한다" : "지난 요청과 응답을 받지 못한 외부 호출을 시험한다"}</h2>
           </>
         ) : (
           <header><p className="text-sm font-semibold text-primary">03 · Failure와 release gate</p><h2 className="mt-2 text-2xl font-bold">오래된 identity와 중간 crash를 다시 실행한다</h2></header>

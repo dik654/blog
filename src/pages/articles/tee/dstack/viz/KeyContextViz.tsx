@@ -22,64 +22,64 @@ interface KeyScene {
 
 const SCENES: readonly KeyScene[] = [
   {
-    label: "기준: 첫 instance",
-    summary: "payroll ‖ disk ‖ e1 → key A",
-    note: "KMS는 quote freshness·TCB·app/OS measurement·governance allowlist를 먼저 봅니다. 통과한 instance에만 K_root에서 이 context의 key를 파생해 줍니다. key A, e1, #1 같은 이름은 장면을 구분하려 붙인 것입니다(가정).",
-    instance: "payroll CVM #1",
+    label: "첫 가상 머신",
+    summary: "급여 앱 · 저장용 · e1 → 키 A",
+    note: "키 관리 서비스는 보고서가 이번 요청에 대한 것인지 확인하고 신뢰 기반과 앱의 측정값을 검사한다. 이 예에서는 가상 머신 1번의 저장용 키를 A라고 부른다. A는 실제 키 값이 아니다.",
+    instance: "급여 앱 1번",
     gate: "pass",
     context: ["payroll", "disk", "e1"],
     changed: -1,
-    key: "key A",
-    compare: "기준 key",
+    key: "키 A",
+    compare: "기준 키",
   },
   {
-    label: "instance만 교체",
-    summary: "context 그대로 → 다시 key A",
-    note: "글의 식은 instance identity를 context에 넣지 않았으므로 같은 app·purpose·epoch이면 같은 key가 재현됩니다. Instance identity나 migration policy를 context에 넣을지는 threat model에 따라 명시해야 하고, 같은 app migration에서 key를 유지하려면 허용된 source/target identity를 policy와 receipt로 정해 둡니다.",
-    instance: "payroll CVM #2",
+    label: "가상 머신만 교체",
+    summary: "같은 세 항목 → 키 A",
+    note: "이전이 허용됐다고 가정한다. 같은 루트 키 아래에서 앱, 용도, 세대가 모두 같다. 이 모형에서는 가상 머신 번호를 입력에 넣지 않으므로 같은 키 A를 얻는다.",
+    instance: "급여 앱 2번",
     gate: "pass",
     context: ["payroll", "disk", "e1"],
     changed: -1,
-    key: "key A",
+    key: "키 A",
     compare: "기준과 같음",
   },
   {
-    label: "purpose만 변경",
-    summary: "payroll ‖ TLS ‖ e1 → key B",
-    note: "같은 app이라도 disk용과 TLS용은 다른 key가 나옵니다. purpose 칸이 사용 영역을 갈라 놓습니다. 잘못된 purpose 요청은 다른 derived key가 되거나 거부되어야 하며 silent fallback은 금지입니다(3절 표).",
-    instance: "payroll CVM #2",
+    label: "용도만 변경",
+    summary: "급여 앱 · 통신용 · e1 → 키 B",
+    note: "같은 급여 앱이 이번에는 TLS 통신용 키를 요청한다. 용도가 달라졌으므로 허가를 받으면 키 B를 얻는다. 지급할 수 없을 때 저장용 키로 대신하지 않는다.",
+    instance: "급여 앱 2번",
     gate: "pass",
     context: ["payroll", "TLS", "e1"],
     changed: 1,
-    key: "key B",
-    compare: "기준과 다름",
+    key: "키 B",
+    compare: "용도가 다름",
   },
   {
-    label: "epoch만 변경",
-    summary: "payroll ‖ disk ‖ e2 → key C",
-    note: "epoch는 rotation·revocation·migration policy가 정한 key 세대입니다. 세대를 올리면 같은 app·purpose라도 이전 key와 다른 key가 나옵니다.",
-    instance: "payroll CVM #2",
+    label: "기준에서 세대만 변경",
+    summary: "급여 앱 · 저장용 · e2 → 키 C",
+    note: "용도를 다시 저장용으로 두고 처음과 비교한다. 키 세대가 e1에서 e2로 바뀌어 이번에는 키 C를 얻는다. 세대를 올리는 시점은 교체 정책이 정한다.",
+    instance: "급여 앱 2번",
     gate: "pass",
     context: ["payroll", "disk", "e2"],
     changed: 2,
-    key: "key C",
-    compare: "기준과 다름",
+    key: "키 C",
+    compare: "세대가 다름",
   },
   {
-    label: "compose·image hash drift",
-    summary: "gate에서 거부 → 지급 0",
-    note: "Quote가 유효해도 compose·image hash가 허용된 app policy와 맞지 않으면 KMS는 파생 전에 거부하므로 key가 하나도 나가지 않습니다. allowlist 칸(–)은 판정을 표시하지 않았습니다.",
-    instance: "변경된 compose",
+    label: "이미지가 다를 때",
+    summary: "측정값 불일치 → 지급 0건",
+    note: "보고서가 유효해도 이미지가 배포 명세와 맞지 않는다. 키 관리 서비스는 키를 만들기 전에 요청을 거절한다. 확인하지 않은 항목은 줄표로 표시한다.",
+    instance: "이미지가 바뀐 앱",
     gate: "app-fail",
     context: ["—", "—", "—"],
     changed: -1,
     key: "지급 없음",
-    compare: "release 0",
+    compare: "0건",
   },
 ];
 
-const CHECKS = ["quote freshness", "TCB", "app/OS measurement", "allowlist"] as const;
-const SLOT_NAMES = ["app_id", "purpose", "epoch"] as const;
+const CHECKS = ["보고서 시점", "신뢰 기반", "앱과 운영체제", "허용 목록"] as const;
+const SLOT_NAMES = ["앱", "용도", "세대"] as const;
 
 function Arrow({ label }: { label: string }) {
   return (
@@ -93,10 +93,10 @@ function Arrow({ label }: { label: string }) {
 export default function KeyContextViz() {
   return (
     <SceneShell
-      eyebrow="Key 파생"
-      title="Gate를 통과한 뒤 context 세 칸이 key를 정합니다"
-      description="KMS root key(K_root)에서 application key를 HKDF로 파생하는 과정을 한 칸씩 바꿔 봅니다. Gate는 key를 내주기 전 KMS가 하는 appraisal입니다. HKDF는 root key와 context 문자열로 새 key를 만드는 key 유도 함수이고, context는 app_id·purpose·epoch를 이어 붙인 값입니다."
-      ariaLabel="KMS gate 통과 여부와 app_id, purpose, epoch 변화에 따라 같은 key, 다른 key, 지급 없음이 나오는 다섯 장면"
+      eyebrow="앱에 쓸 키를 만드는 예"
+      title="어떤 값을 바꾸면 저장용 키가 달라질까?"
+      description="이 예에서는 키 관리 서비스가 지급을 허가한 뒤 루트 키를 바탕으로 앱에 쓸 키를 만든다. 급여 앱(payroll)의 저장용 키(disk)와 통신용 키(TLS)를 첫 장면의 세 항목과 비교한다."
+      ariaLabel="키 지급 여부와 앱, 용도, 세대의 변화에 따른 다섯 가지 결과"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -104,12 +104,12 @@ export default function KeyContextViz() {
         return (
           <div className="mx-auto min-w-0 max-w-2xl">
             <div className="grid grid-cols-2 gap-2">
-              <div className="min-w-0 rounded-lg border border-border px-3 py-2 text-xs leading-5">
-                <span className="block font-semibold text-muted-foreground">요청한 instance</span>
+              <div className="min-w-0 rounded-lg border border-border px-3 py-2 text-[14px] leading-5">
+                <span className="block font-semibold text-muted-foreground">요청한 곳</span>
                 <span className="mt-1 block font-mono font-bold">{scene.instance}</span>
               </div>
-              <div className={`min-w-0 rounded-lg border px-3 py-2 text-xs leading-5 ${passed ? "border-border" : "border-red-600"}`}>
-                <span className="block font-semibold text-muted-foreground">KMS appraisal</span>
+              <div className={`min-w-0 rounded-lg border px-3 py-2 text-[14px] leading-5 ${passed ? "border-border" : "border-red-600"}`}>
+                <span className="block font-semibold text-muted-foreground">지급 전 검사</span>
                 <ul className="mt-1 space-y-0.5">
                   {CHECKS.map((check, index) => {
                     const fail = !passed && index === 2;
@@ -126,11 +126,11 @@ export default function KeyContextViz() {
                 </ul>
               </div>
             </div>
-            <Arrow label={passed ? "통과 → 파생" : "거부 → 파생 없음"} />
-            <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-2">
-              <div className={`min-w-0 rounded-lg border px-3 py-2 text-xs leading-5 ${passed ? "border-border" : "border-dashed border-border/60 opacity-50"}`}>
+            <Arrow label={passed ? "검사 통과" : "지급 거절"} />
+            <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+              <div className={`min-w-0 rounded-lg border px-3 py-2 text-[14px] leading-5 ${passed ? "border-border" : "border-dashed border-border/60"}`}>
                 <span className="block font-semibold text-muted-foreground">HKDF(K_root, c)</span>
-                <div className="mt-1 grid grid-cols-3 gap-1">
+                <div className="mt-1 grid min-w-0 grid-cols-3 gap-1">
                   {SLOT_NAMES.map((name, index) => {
                     const changed = scene.changed === index;
                     return (
@@ -140,14 +140,14 @@ export default function KeyContextViz() {
                           changed ? "border-amber-600 font-bold text-amber-800 dark:text-amber-300" : "border-border"
                         }`}
                       >
-                        <span className="block text-[11px] text-muted-foreground">{name}</span>
-                        <span className="block break-all font-mono text-[11px] sm:text-xs">{scene.context[index]}</span>
+                        <span className="block text-[14px] text-muted-foreground">{name}</span>
+                        <span className="block font-mono text-[14px]">{scene.context[index]}</span>
                       </div>
                     );
                   })}
                 </div>
               </div>
-              <div className={`min-w-0 rounded-lg border px-3 py-2 text-xs leading-5 ${passed ? "border-blue-600" : "border-red-600"}`}>
+              <div className={`min-w-0 rounded-lg border px-3 py-2 text-[14px] leading-5 ${passed ? "border-blue-600" : "border-red-600"}`}>
                 <span className="block font-semibold text-muted-foreground">K_app</span>
                 <span className="mt-1 block font-mono text-sm font-bold">{scene.key}</span>
                 <span className="block text-muted-foreground">{scene.compare}</span>

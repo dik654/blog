@@ -141999,26 +141999,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/dstack": {
     entryLevel: true,
     entryNote:
-      "Payroll Docker Compose를 confidential VM으로 올리고 storage key와 HTTPS endpoint를 받는 예로 시작하며 CVM·KMS·RA-TLS를 모른다고 가정합니다.",
+      "급여 계산 앱을 기밀 가상 머신에 올린다. 앱이 저장용 키를 받고 HTTPS로 요청을 받기까지 각 구성 요소가 하는 일을 살펴본다.",
     coreIdea:
-      "dstack은 compose/image manifest, CVM·OS measurement, fresh attestation, KMS key purpose와 endpoint identity를 하나의 versioned app identity에 연결합니다.",
+      "dstack으로 앱을 배포할 때 구성 파일과 이미지, 가상 머신과 운영체제의 측정값, 이번 요청의 증명 자료를 대조한다. 어떤 앱이 어떤 용도로 키를 받았는지, 접속한 주소가 같은 앱으로 이어지는지 기록으로 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "dstack-manifest-instance-identity",
-        role: "Manifest와 CVM instance가 가리키는 workload를 고정합니다.",
+        role: "실행할 앱과 가상 머신을 배포 명세에서 식별한다.",
       },
       {
         id: "dstack-tdx-attestation-chain",
-        role: "TDX·OS/event·guest key·KMS/RA-TLS trust path를 연결합니다.",
+        role: "Intel TDX의 증명 보고서와 운영체제의 기록을 대조하고 가상 머신의 공개키가 증명 자료를 활용하는 TLS 연결(RA-TLS)에 쓰였는지 살핀다.",
       },
       {
         id: "dstack-key-derivation-scope",
-        role: "App·purpose·epoch별 key scope와 migration 경계를 설명합니다.",
+        role: "앱과 용도, 키 세대에 따라 쓸 키를 구분하고 가상 머신을 옮길 때 유지할 조건을 정한다.",
       },
       {
         id: "dstack-vm-release-gate",
-        role: "Manifest drift·replay·crash를 release gate로 묶습니다.",
+        role: "배포 명세가 달라졌을 때, 지난 보고서를 받았을 때, 키를 지급한 직후 가상 머신이 멈췄을 때의 처리 기록을 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -142026,70 +142026,70 @@ export const ARTICLE_LEARNING: Readonly<
         id: "dstack-manifest-instance-identity",
         sectionId: "overview",
         intuition:
-          "배포 이름이 아니라 compose·image·boot policy의 정확한 지문으로 앱을 부릅니다.",
+          "같은 이름을 붙여도 배포 설정이나 이미지가 다르면 실행할 프로그램이 달라질 수 있다.",
         workedExample:
-          "Payroll compose와 image digest가 바뀌면 같은 app 이름이어도 다른 identity로 봅니다.",
+          "급여 앱의 Compose 파일에서 사용할 이미지의 요약값이 바뀌었다. 예전 배포와 구별해 다시 확인한다.",
         boundary:
-          "Canonicalization·image resolution·policy revision이 같아야 digest를 비교할 수 있습니다.",
+          "요약값을 비교할 때는 명세를 같은 형식으로 정리하고, 이미지의 실제 버전과 배포 정책의 버전을 맞춘다.",
         counterexample:
-          "Mutable image tag만 넣으면 다른 bytes가 같은 identity를 주장합니다.",
+          "내용을 바꿀 수 있는 태그만 기록하면 다른 이미지를 같은 앱으로 오인할 수 있다.",
       },
       {
         id: "dstack-tdx-attestation-chain",
         sectionId: "execution-boundary",
         intuition:
-          "하드웨어 봉인에서 OS 사건 기록과 실제 TLS 열쇠까지 끊기지 않게 잇습니다.",
+          "하드웨어가 남긴 측정값에서 출발해 운영체제의 시작 기록을 거쳐 실제 연결에 쓰인 공개키까지 확인한다.",
         workedExample:
-          "Fresh report data에 guest key를 넣고 expected RTMR event log와 app manifest를 함께 appraisal합니다.",
+          "이번 요청의 증명 자료에 가상 머신의 공개키를 식별할 값을 담는다. 실행 중 측정값을 기록하는 레지스터(RTMR)과 사건 기록을 배포 명세의 기준에 맞춰 비교한다.",
         boundary:
-          "Valid quote 하나는 OS·app·governance policy와 endpoint ownership 전체를 보장하지 않습니다.",
+          "증명 보고서의 서명만 확인하면 운영체제와 앱이 배포 정책에 맞는지, 접속한 곳이 그 앱인지까지는 알 수 없다.",
         counterexample:
-          "Reused quote에 새 TLS key를 붙이면 recipient substitution이 가능합니다.",
+          "이전 보고서에 적힌 공개키와 이번 연결의 공개키가 다르면 같은 대상으로 확인할 수 없다.",
       },
       {
         id: "dstack-key-derivation-scope",
         sectionId: "identity-key",
         intuition:
-          "같은 금고 root에서도 앱·용도·세대마다 다른 서랍 열쇠를 만듭니다.",
+          "이 예에서는 하나의 루트 키에서 출발해도 앱과 용도, 세대를 구분해 필요한 키를 만든다.",
         workedExample:
-          "같은 app_id에서 purpose가 disk에서 TLS로 바뀌면 다른 Kapp가 나옵니다.",
+          "같은 앱(app_id)에서 저장용 키(disk)와 통신용 키(TLS)를 요청한다. 다른 조건을 그대로 두고 용도만 바꿔 서로 다른 키를 얻는다.",
         boundary:
-          "HKDF serialization·root custody·migration policy를 versioned receipt에 고정합니다.",
+          "배포 기록에는 HKDF로 키를 만들 때 입력을 표현하는 규칙과 루트 키의 관리 주체, 가상 머신 이전 정책의 버전을 남긴다.",
         counterexample:
-          "Purpose를 빼면 disk key와 TLS key가 같은 domain을 공유합니다.",
+          "입력에서 용도를 구별하지 않으면 저장과 통신에 같은 키가 쓰일 수 있다.",
       },
       {
         id: "dstack-vm-release-gate",
         sectionId: "release-gate",
         intuition:
-          "정상 부팅 한 번보다 manifest drift와 KMS 응답 직후 crash를 재생합니다.",
+          "버전을 바꿀 때는 배포 명세가 달라진 경우와 키 관리 서비스가 응답한 직후 가상 머신이 멈춘 경우까지 시험한다.",
         workedExample:
-          "Image hash가 다르면 valid quote라도 key release 0이고 reason을 기록합니다.",
+          "증명 보고서의 서명이 맞아도 이미지의 요약값이 허용한 값과 다르면 키를 지급하지 않고 이유를 남긴다.",
         boundary:
-          "Release gate는 TEE side channel·DoS·governance correctness 전체 인증이 아닙니다.",
+          "이 시험으로 부채널이나 서비스 거부에 대한 안전성, 운영 정책을 결정하는 절차의 적절성까지 보장할 수는 없다.",
         counterexample:
-          "KMS success receipt 없이 guest가 crash하면 blind retry가 clone·rollback 경계를 흐립니다.",
+          "지급 기록을 확인하지 않고 요청을 반복하면 어느 가상 머신이 어느 세대의 키를 받았는지 판단하기 어렵다.",
       },
     ],
     conceptStages: [
       {
         label: "00 manifest",
-        relation: "Compose·image·policy에서 app identity를 만듭니다.",
+        relation: "Compose 파일과 이미지, 정책을 대조해 실행할 앱을 확인한다.",
         concepts: ["dstack-manifest-instance-identity"],
       },
       {
         label: "01 attest",
-        relation: "CVM·OS/event·guest key를 fresh evidence로 묶습니다.",
+        relation: "기밀 가상 머신과 운영체제에서 얻은 측정값이 이번에 제시한 공개키와 함께 확인되는지 살핀다.",
         concepts: ["dstack-tdx-attestation-chain"],
       },
       {
         label: "02 derive",
-        relation: "App·purpose·epoch scope로 key를 제공합니다.",
+        relation: "앱과 용도, 세대를 확인해 허용된 키만 지급한다.",
         concepts: ["dstack-key-derivation-scope"],
       },
       {
         label: "03 release",
-        relation: "Drift·replay·crash와 migration을 검사합니다.",
+        relation: "설정 변경, 지난 보고서, 실행 중단과 이전 상황을 시험한다.",
         concepts: ["dstack-vm-release-gate"],
       },
     ],
@@ -142097,7 +142097,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "VMM·guest agent·KMS·gateway가 payroll deployment에서 소유하는 책임을 구분하세요.",
+          "급여 앱을 배포할 때 가상 머신 관리자, 내부 에이전트, 키 관리 서비스, 게이트웨이가 각각 맡는 일은 무엇일까?",
         answerChecklist: [
           "CVM lifecycle",
           "workload API/evidence",
@@ -142111,7 +142111,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Compose·image digest·boot args·policy revision이 app identity에 필요한 이유를 설명하세요.",
+          "같은 앱을 다시 배포할 때 Compose 파일, 이미지 요약값, 부팅 인수와 정책 버전을 함께 기록하는 이유는 무엇일까?",
         answerChecklist: [
           "canonical manifest",
           "immutable image",
@@ -142125,7 +142125,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TDX quote·RTMR event log·fresh report data·guest key를 trust path 순서로 배치하세요.",
+          "Intel TDX의 증명 보고서와 RTMR 사건 기록, 이번 요청의 보고 데이터와 가상 머신의 공개키를 어떤 순서로 확인할까?",
         answerChecklist: [
           "hardware evidence",
           "OS events",
@@ -142139,7 +142139,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Kapp=HKDF(Kroot,app_id∥purpose∥e)에서 purpose만 바뀔 때 결과를 설명하세요.",
+          "Kapp=HKDF(Kroot,app_id∥purpose∥e)에서 같은 앱과 키 세대를 유지하고 용도(purpose)만 바꾸면 어떤 값과 결과가 달라질까?",
         answerChecklist: [
           "different context",
           "different key",
@@ -142153,7 +142153,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Instance 교체에서 key 유지와 rotation을 결정할 policy field를 쓰세요.",
+          "가상 머신을 옮길 때 같은 키를 유지할지 교체할지 판단하려면 정책에서 어떤 항목을 확인해야 할까?",
         answerChecklist: [
           "source/target identity",
           "app_id",
@@ -142168,7 +142168,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Manifest hash drift와 reused quote의 기대 key/effect outcome을 쓰세요.",
+          "명세의 요약값이 다를 때와 지난 증명 보고서를 받았을 때 키 지급과 앱 연결, 저장 처리는 각각 어떻게 달라져야 할까?",
         answerChecklist: [
           "policy mismatch",
           "freshness fail",
@@ -142182,7 +142182,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Valid TDX quote에 다른 compose image를 연결하는 substitution 반례와 appraisal fix를 설계하세요.",
+          "증명 보고서의 서명은 맞지만 실행한 이미지는 기록과 다르다. 키 지급을 보류할 근거를 어떤 측정값과 배포 명세에서 찾을 수 있을까?",
         answerChecklist: [
           "valid hardware",
           "wrong workload",
@@ -142200,7 +142200,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Reused quote에 새 TLS key를 붙이는 공격과 fresh channel-binding protocol을 설명하세요.",
+          "이번 요청의 증명 자료와 TLS 연결이 같은 대상을 가리키는지 확인하려면 요청 시점과 공개키를 각각 어떤 기록과 대조해야 할까?",
         answerChecklist: [
           "replayed evidence",
           "new recipient",
@@ -142215,7 +142215,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "KMS success 직후 guest crash의 idempotent release/reconcile state machine을 작성하세요.",
+          "키 관리 서비스가 성공을 기록하자마자 가상 머신이 멈췄다. 중복 지급을 피하면서 이전 처리 결과를 확인하는 순서는 어떻게 될까?",
         answerChecklist: [
           "request ID",
           "generation",
@@ -142230,7 +142230,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Pinned dstack 후보의 image·quote·KMS·gateway release gate와 rollback을 설계하세요.",
+          "비교할 dstack 버전을 정한다. 이미지와 증명 자료, 키 관리 서비스와 게이트웨이에서 배포를 중단할 기준과 이전 버전으로 돌릴 조건을 어떻게 정할까?",
         answerChecklist: [
           "same manifest/platform/input",
           "fault matrix",
@@ -142246,25 +142246,25 @@ export const ARTICLE_LEARNING: Readonly<
     papers: [
       {
         title: "dstack Getting Started",
-        href: "https://docs.phala.network/dstack/getting-started",
-        problem: "Container app과 CVM·KMS·agent·gateway 연결",
-        contribution: "Component topology와 image-build entry",
-        assumptions: "Docs/repository release·TDX host 고정",
+        href: "https://docs.phala.com/dstack/getting-started",
+        problem: "컨테이너 앱이 기밀 가상 머신과 키 관리 서비스, 에이전트, 게이트웨이를 어떻게 거치는지 살핀다.",
+        contribution: "각 구성 요소의 역할과 이미지를 준비하는 과정을 설명한다.",
+        assumptions: "문서와 저장소에서 다루는 버전, Intel TDX 호스트의 조건을 맞춘다.",
         evidenceScope:
-          "dstack component topology와 container application의 CVM deployment 진입 경로입니다.",
+          "기밀 가상 머신에 컨테이너 앱을 배포하는 과정에 쓰이는 자료다.",
         notClaim:
-          "Tutorial이 production hardening·all-TEE portability 보장 아님",
+          "예제 실행만으로 실제 운영 환경의 보안이나 다른 장치에서의 동작을 보장할 수는 없다.",
         sectionId: "paper-dstack-getting-started",
       },
       {
         title: "dstack Design Documents",
-        href: "https://docs.phala.network/dstack/design-documents",
+        href: "https://docs.phala.com/dstack/design-documents/whitepaper",
         problem: "Image·KMS·gateway·governance trust path",
-        contribution: "OS/KMS/gateway와 published digest·authorization 설계",
-        assumptions: "Contract·binary·image·backend revision 고정",
+        contribution: "운영체제와 키 관리 서비스, 게이트웨이의 관계와 공개한 요약값을 바탕으로 실행을 허가하는 설계를 설명한다.",
+        assumptions: "계약과 실행 파일, 이미지와 실행 환경의 버전을 확인한다.",
         evidenceScope: "Stated dstack architecture",
         notClaim:
-          "Reproducibility·governance·TEE compromise resistance 자동 증명 아님",
+          "이 설계가 빌드의 재현성이나 운영 규칙의 타당성, 하드웨어의 안전성까지 입증하지는 않는다.",
         sectionId: "paper-dstack-design",
       },
     ],

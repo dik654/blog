@@ -3,13 +3,13 @@ import type { Article } from "../types";
 export const teeArticles2: Article[] = [
   {
     slug: "dstack",
-    title: "dStack: Intel TDX 기밀 VM 인프라",
+    title: "dstack으로 배포한 급여 앱을 어떻게 확인할까?",
     subcategory: "tee-infra",
     sections: [
-      { id: "overview", title: "개요 & 아키텍처" },
-      { id: "vm-creation", title: "VM 생성 & 프로비저닝" },
-      { id: "tdx-attestation", title: "TDX Quote & RA-TLS" },
-      { id: "key-management", title: "계층적 키 관리 시스템" },
+      { id: "overview", title: "급여 앱을 실행할 가상 머신과 배포 명세를 대조한다" },
+      { id: "execution-boundary", title: "배포 기록과 실제 연결을 확인한다" },
+      { id: "identity-key", title: "앱과 용도, 세대를 기준으로 키를 구분한다" },
+      { id: "release-gate", title: "키를 지급하지 않은 경우와 지급한 뒤 중단된 경우를 구분한다" },
     ],
     component: () => import("@/pages/articles/tee/dstack"),
   },
