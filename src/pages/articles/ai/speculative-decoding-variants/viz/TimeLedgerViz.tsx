@@ -29,7 +29,7 @@ export default function TimeLedgerViz() {
       render={(active) => {
         const scene = SCENES[active];
         return (
-          <svg viewBox="0 0 356 132" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
+          <svg viewBox="0 -6 356 138" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
             <text x={2} y={38} fontSize={13} fontWeight={700} className="fill-foreground">평소대로</text>
             <rect x={LEFT} y={22} width={x(USUAL) - LEFT} height={24} rx={3} fill="#64748b" />
             <text x={x(USUAL) - 6} y={39} textAnchor="end" fontSize={13} fontWeight={700} fill="#ffffff">1.85개 = 1.85</text>

@@ -133,8 +133,8 @@ export default function LayaDecisionPathViz() {
             <DesktopPath active={scenes.active} />
             <MobilePath active={scenes.active} />
           </div>
-          <p data-scene-note className="mt-3 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
-            <strong className="text-foreground">{current.owner}</strong> · {current.result} 이때 남기는 값은 <code>{current.state}</code>.
+          <p data-scene-note className="mt-3 max-[30rem]:min-h-[10.5rem] border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
+            <strong className="text-foreground">{current.owner}</strong> · {current.result} 이때 남기는 값은 <code className="inline-block max-w-full overflow-visible break-words">{current.state}</code>.
           </p>
         </div>
         <AnimatedSceneControls {...scenes} labels={STAGES.map((stage) => stage.label)} playLabel="결정 경로 재생" />

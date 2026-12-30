@@ -24,7 +24,7 @@ function Square({ dx }: { dx: number }) {
   // 띠·모서리 폭이 선 두께보다 얇으면 테두리를 빼서 실제 비율보다 굵게 보이지 않게 한다.
   const edge = d < 10 ? 0 : 1;
   return (
-    <svg viewBox="0 0 272 236" className="mx-auto h-auto w-full max-w-[272px]" role="img" aria-label={`한 변 3에 ${dx}를 더한 정사각형의 넓이 분해`}>
+    <svg viewBox="0 -3 272 239" className="mx-auto h-auto w-full max-w-[272px]" role="img" aria-label={`한 변 3에 ${dx}를 더한 정사각형의 넓이 분해`}>
       <rect x={X0} y={Y0} width={SIDE} height={SIDE} fill="#94a3b8" fillOpacity="0.28" stroke="#64748b" strokeWidth="1" />
       <rect x={X0 + SIDE} y={Y0} width={d} height={SIDE} fill="#2563eb" fillOpacity="0.45" stroke="#2563eb" strokeWidth={edge} />
       <rect x={X0} y={Y0 + SIDE} width={SIDE} height={d} fill="#2563eb" fillOpacity="0.45" stroke="#2563eb" strokeWidth={edge} />
@@ -54,20 +54,21 @@ export default function SquareErrorViz() {
     <SceneShell
       eyebrow="빠진 항의 모양"
       title="정사각형 넓이로 보면 예측이 빠뜨린 조각이 모서리에 남는다"
-      description="x²을 한 변이 x인 정사각형의 넓이로 읽는다. 한 변을 3에서 3+Δx로 늘리면 넓이는 회색 9, 파란 띠 두 개, 주황 모서리로 나뉜다. 그림은 실제 비율로 그렸다."
-      note="두 띠의 합 6Δx가 미분계수 6에 이동량을 곱한 1차 예측이고, 모서리 (Δx)²가 생략한 항이다. 오차가 정확히 (Δx)²인 것은 이 제곱 함수의 성질일 뿐, 모든 함수의 오차가 같은 모양이라는 뜻은 아니다."
+      description="x²을 한 변이 x인 정사각형의 넓이로 읽는다."
       ariaLabel="입력 간격 1, 0.1, 0.01에서 정사각형 넓이로 본 직선 예측과 실제 제곱값의 차이"
       scenes={SCENES}
       render={(active) => {
         const s = SCENES[active];
         return (
-          <div className="grid min-w-0 grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[272px_minmax(0,1fr)] sm:gap-6">
+          <div className="grid min-w-0 grid-cols-1 max-[30rem]:mx-auto max-[30rem]:max-w-[272px] min-[30rem]:grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[272px_minmax(0,1fr)] sm:gap-6">
             <Square dx={s.dx} />
             <div className="min-w-0 divide-y divide-border border-y border-border">
               <Row color="#94a3b8" name="회색: 현재 값" value="9" meaning="3×3, 움직이기 전의 넓이" />
               <Row color="#2563eb" name="두 띠: 예측 변화 6Δx" value={s.band} meaning={`3×${s.dx} 두 개, 미분 6으로 만든 변화 예측`} />
               <Row color="#d97706" name="모서리: 오차 (Δx)²" value={s.corner} meaning="직선 예측이 빠뜨린 조각 = 오차" />
             </div>
+            <p className="col-span-full text-sm leading-6 text-muted-foreground">한 변을 3에서 3+Δx로 늘리면 넓이는 회색 9, 파란 띠 두 개, 주황 모서리로 나뉜다. 그림은 실제 비율로 그렸다.</p>
+            <p className="col-span-full border-l border-primary/50 pl-4 text-xs leading-5 text-muted-foreground">두 띠의 합 6Δx가 미분계수 6에 이동량을 곱한 1차 예측이고, 모서리 (Δx)²가 생략한 항이다. 오차가 정확히 (Δx)²인 것은 이 제곱 함수의 성질일 뿐, 모든 함수의 오차가 같은 모양이라는 뜻은 아니다.</p>
           </div>
         );
       }}

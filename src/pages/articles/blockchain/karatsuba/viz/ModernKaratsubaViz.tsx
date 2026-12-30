@@ -13,11 +13,11 @@ export default function ModernKaratsubaViz() {
     >
       <figcaption className="mb-5">
         <p className="text-sm font-semibold text-foreground">
-          네 번의 작은 곱을 세 번으로 바꾸는 재결합
+          작은 곱셈 세 번으로 같은 답을 구한다
         </p>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">
-          1234=12·100+34, 5678=56·100+78로 나눈 뒤, 교차항을 합의 곱
-          하나에서 꺼냅니다.
+          1234=12·100+34, 5678=56·100+78로 나눈다. 두 합을 곱한 값에서
+          높은 곱과 낮은 곱을 빼면 두 교차항의 합이 남는다.
         </p>
       </figcaption>
       <div className="grid gap-3 md:grid-cols-3">

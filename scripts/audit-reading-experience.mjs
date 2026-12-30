@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { cloudTermsSeparated, readingPositions } from "./lib/reading-structure.mjs";
 import { loadPublicArticleCatalog } from "./lib/public-article-catalog.mjs";
 
 const strict = process.argv.includes("--strict");
@@ -79,10 +80,7 @@ const collectViewportSensitiveFiles = (directory) => {
 };
 collectViewportSensitiveFiles("src");
 
-const primerIndex = articlePage.indexOf("<ArticleLessonPrimer");
-const onboardingIndex = articlePage.indexOf("<ArticleOnboarding");
-const bodyIndex = articlePage.indexOf("data-article-body");
-const reviewIndex = articlePage.indexOf("<ArticleLearningContractView");
+const { primerIndex, onboardingIndex, bodyIndex, reviewIndex } = readingPositions(articlePage);
 const introducedStart = contractView.indexOf("이 글 안에서 처음 설명하는 용어");
 const introducedSection = contractView.slice(
   introducedStart,
@@ -241,7 +239,12 @@ const contract = {
     layoutShell.includes('document.body.style.overflow = "hidden"') &&
     layoutShell.includes('event.key === "Escape"') &&
     layoutShell.includes('event.key !== "Tab"') &&
-    layoutShell.includes('window.matchMedia("(min-width: 1024px)")') &&
+    // 브라우저의 기본 글꼴 크기를 바꿔도 Tailwind의 lg:hidden과 같은 경계에서 닫힌다.
+    layoutShell.includes('window.matchMedia("(min-width: 64rem)")') &&
+    layoutShell.includes('desktopMedia.addEventListener("change", onDesktopViewport)') &&
+    layoutShell.includes('desktopMedia.removeEventListener("change", onDesktopViewport)') &&
+    layoutShell.includes('window.addEventListener("popstate", closeOnTraversal, true)') &&
+    layoutShell.includes('window.removeEventListener("popstate", closeOnTraversal, true)') &&
     layoutShell.includes("mobileSidebarCloseRef.current?.focus()") &&
     sidebar.includes("onNavigate?: () => void") &&
     sidebar.includes('event.target.closest("a[href]")'),
@@ -268,10 +271,7 @@ const contract = {
     denseTermFlow.includes('split("·")') &&
     denseTermFlow.includes("marker.dataset.termFlowMarker") &&
     globalStyles.includes('p[data-dense-term-flow="true"]'),
-  cloudTermsSeparated:
-    (cloudArticle.match(/<TermBreakdown/g) ?? []).length >= 4 &&
-    cloudArticle.includes("Dataset generation을 고정하는 필드") &&
-    cloudArticle.includes("Payment rail의 다섯 장부 항목"),
+  cloudTermsSeparated: cloudTermsSeparated(cloudArticle),
   introducedTermsSingleColumn:
     introducedSection.includes('className="mt-4 grid gap-4"') &&
     !introducedSection.includes("grid-cols-2"),

@@ -27,17 +27,17 @@ const X_TICKS = [4, 8, 16, 32, 64] as const;
 const Y_TICKS = [0.75, 1, 1.25, 1.5, 1.75] as const;
 
 const SCENES = [
-  { label: "n = 8", n: 8, summary: "64 대 80 → 1.25배", note: "학교식은 8²=64, 한 단계 Karatsuba는 3×4²+32=80입니다. 절약한 곱보다 추가 합산 비용 4n이 커서 Karatsuba가 더 비쌉니다." },
-  { label: "n = 16", n: 16, summary: "256 대 256 → 1배", note: "학교식 256, Karatsuba 3×8²+64=256으로 같습니다. 이 모형에서는 여기가 전환점입니다." },
-  { label: "n = 32", n: 32, summary: "1024 대 896 → 0.875배", note: "학교식 1024, Karatsuba 3×16²+128=896으로 순서가 바뀝니다. 다만 4n은 측정값이 아닌 가정이라, 이 전환점 16을 실제 라이브러리 임계값으로 옮기면 안 됩니다." },
+  { label: "n = 8", n: 8, summary: "64 대 80 → 1.25배", note: "학교식의 비용은 8²=64, Karatsuba를 한 단계 쓸 때의 비용은 3×4²+32=80이다. 곱셈에서 아낀 비용보다 합산에 더 드는 비용 4n이 커서 Karatsuba 쪽이 더 비싸다." },
+  { label: "n = 16", n: 16, summary: "256 대 256 → 1배", note: "학교식의 비용은 256이고 Karatsuba의 비용도 3×8²+64=256이다. 이 모형에서는 두 비용이 같아지는 이 지점이 전환점이다." },
+  { label: "n = 32", n: 32, summary: "1024 대 896 → 0.875배", note: "학교식의 비용은 1024, Karatsuba의 비용은 3×16²+128=896으로 순서가 바뀐다. 다만 4n은 모형에서 가정한 비용이다. 전환점 16을 실제 라이브러리의 임계값으로 그대로 쓸 수는 없다." },
 ] as const;
 
 export default function CrossoverRatioViz() {
   return (
     <SceneShell
       eyebrow="비용 비율"
-      title="1보다 아래로 내려가는 크기부터 Karatsuba가 쌉니다"
-      description="가로축은 자리 수 n, 세로축은 한 단계 Karatsuba 비용을 학교식 비용으로 나눈 비율입니다. 두 비용은 13절의 비교 모형 n²과 3(n/2)²+4n이며(가정), CPU에서 잰 값이 아닙니다."
+      title="비율이 1보다 작으면 Karatsuba의 비용이 더 낮다"
+      description="가로축은 자릿수 n이다. 세로축은 Karatsuba를 한 단계 쓸 때의 비용을 학교식 비용으로 나눈 비율이다. 두 비용은 13절에서 쓴 n²과 3(n/2)²+4n으로 둔다(가정). CPU에서 직접 측정한 값과 구분해야 한다."
       ariaLabel="자리 수 8, 16, 32에서 한 단계 Karatsuba와 학교식 비용 모형의 비율"
       scenes={SCENES}
       render={(active) => {

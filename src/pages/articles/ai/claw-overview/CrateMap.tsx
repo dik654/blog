@@ -124,8 +124,8 @@ export default function CrateMap() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          실행할 때는 runtime이 도구를 호출한다. 그런데 컴파일할 때는 반대로 tools가 runtime의 타입을 가져다 쓴다. 앞쪽은 제어가
-          넘어가는 순서이고 뒤쪽은 코드가 다른 코드를 필요로 하는 방향이다.
+          실행할 때는 runtime이 도구를 호출한다. 컴파일할 때는 tools가 runtime에 정의된 타입을 가져다 쓴다.
+          그래서 호출 순서와 코드의 의존 관계를 나타내는 두 화살표가 반대 방향을 가리킨다.
         </p>
         <p>
           runtime은 구체적인 도구를 직접 가져오지 않고 인터페이스를 통해 호출한다. 이런 의존성 역전 덕분에 시험 프로그램도 같은 인터페이스로 연결할 수 있다.

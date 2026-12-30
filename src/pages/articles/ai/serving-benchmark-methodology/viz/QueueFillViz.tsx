@@ -3,14 +3,10 @@ import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
-/**
- * μ = 10 req/s 서버 하나에 λ = 5·8·9.5를 넣고, Little's law L = λW만큼 요청 상자를 쌓는다.
- * 한 mechanism: λ가 μ에 다가갈수록 서버 칸은 그대로 1개인데 그 앞에 서는 상자 수가 1 → 4 → 19로 불어난다.
- * 이 상자들이 기다린 시간이 W의 queueing 몫이고, λ ≥ μ에서는 상자가 멈추지 않고 늘어난다.
- */
+// 정상 상태에서 L = ρ + Lq이고 서버가 바쁜 시간의 비율이 ρ다.
 const MU = 10;
-const SERVICE = 1 / MU; // 0.1 s
-const CAP = 20; // 그림에 그리는 최대 상자 수
+const SERVICE = 1 / MU;
+const QUEUE_SLOTS = 20;
 
 interface Scene {
   label: string;
@@ -22,22 +18,22 @@ const SCENES: readonly Scene[] = [
   {
     label: "λ = 5 · ρ 50%",
     lambda: 5,
-    note: "W = 1/(10 − 5) = 0.2초, L = 5 × 0.2 = 1개다. 서버 안팎을 합쳐 평균 한 개가 머물고, 체류 0.2초 중 처리 0.1초와 기다림 0.1초가 같다.",
+    note: "초당 5개가 들어오고 한 요청이 평균 0.2초 머문다. L = 5 × 0.2 = 1개다. 처리와 대기에 각각 평균 0.1초가 걸려 두 칸이 반씩 찬다.",
   },
   {
     label: "λ = 8 · ρ 80%",
     lambda: 8,
-    note: "W = 1/(10 − 8) = 0.5초, L = 8 × 0.5 = 4개다. 서버 칸은 여전히 하나라서 나머지 세 상자는 앞 요청이 끝나기를 기다린다. 처리 시간 0.1초는 그대로다.",
+    note: "평균 체류 시간이 0.5초로 늘면 L = 8 × 0.5 = 4개다. 서버는 80%의 시간 동안 바쁘다. 처리 중인 0.8개를 빼면 평균 3.2개가 기다린다.",
   },
   {
     label: "λ = 9.5 · ρ 95%",
     lambda: 9.5,
-    note: "W = 1/(10 − 9.5) = 2.0초, L = 9.5 × 2.0 = 19개다. 도착률은 8에서 1.5 늘었을 뿐인데 머무는 상자는 4개에서 19개가 되고, 2.0초 중 1.9초가 기다림이다.",
+    note: "평균 체류 시간 2.0초 중 1.9초가 대기 시간이다. L = 9.5 × 2.0 = 19개 중 처리 중인 0.95개를 빼면 평균 18.05개가 기다린다.",
   },
   {
     label: "λ = 12 · ρ > 1",
     lambda: 12,
-    note: "처리는 초당 10개에서 멈추는데 도착은 12개라 대기열이 1초마다 2개씩 늘어난다. 정상 상태가 없으니 W와 L을 정할 수 없고, 그림의 상자는 계속 쌓이다 결국 timeout된다.",
+    note: "초당 평균 12개가 들어오고 서버는 쉬지 않고 일해도 평균 10개를 처리한다. 요청을 버리지 않으면 줄은 장기적으로 초당 평균 2개씩 늘어난다. W와 L의 정상 상태 평균은 없다.",
   },
 ];
 
@@ -48,10 +44,9 @@ export default function QueueFillViz() {
   const stable = scene.lambda < MU;
   const W = stable ? 1 / (MU - scene.lambda) : null;
   const L = W !== null ? scene.lambda * W : null;
-  const boxes = L !== null ? Math.round(L) : CAP;
-  const waiting = Math.max(0, boxes - 1);
-  const shown = Math.min(waiting, CAP - 1);
   const rho = scene.lambda / MU;
+  const waiting = L === null ? null : L - rho;
+  const shown = waiting === null ? QUEUE_SLOTS : Math.ceil(waiting);
   // 체류 시간 막대의 눈금: 2.0초 = 100%
   const scale = (s: number) => `${Math.min(100, (s / 2) * 100)}%`;
 
@@ -59,8 +54,8 @@ export default function QueueFillViz() {
     <VizFrame
       eyebrow="Queue fill · Little's law"
       title="서버 칸은 하나, λ가 μ에 다가갈수록 앞의 줄이 불어난다"
-      description="왼쪽 진한 칸은 지금 처리 중인 요청, 오른쪽 칸은 기다리는 요청이다. 상자 수는 평균 재실 요청 수 L = λW를 반올림한 값이고, 아래 막대는 한 요청의 평균 체류 시간 W를 처리 0.1초와 기다림으로 나눈 것이다."
-      note="M/M/1(서버 1개, Poisson 도착, 지수 service time)의 평균값이다. 실제 순간의 대기열은 이 평균 주위로 출렁인다."
+      description="한 칸이 요청 한 개다. 파란색은 처리 중인 요청, 노란색은 기다리는 요청의 평균 개수를 나타낸다. 두 색을 합치면 전체 평균 L = λW다. 아래 막대는 한 요청이 머무는 시간 W를 같은 색으로 나눈다."
+      note="서버가 하나인 M/M/1 모형에서 도착은 포아송 과정을 따르고 처리 시간은 지수 분포를 따른다. 평균 0.5개를 처리 중이라는 말은 서버가 절반의 시간 동안 바쁘다는 뜻이다."
     >
       <div
         id={scenes.playbackId}
@@ -75,44 +70,41 @@ export default function QueueFillViz() {
           <div className="flex min-h-[3.7rem] flex-wrap content-start items-baseline justify-between gap-x-2 gap-y-1 sm:min-h-0">
             <h4 className="text-base font-bold">{scene.label}</h4>
             <span className="font-mono text-sm font-bold text-primary">
-              {L !== null ? `L = ${scene.lambda} × ${W!.toFixed(1)} = ${Math.round(L)}개` : "L → ∞"}
+              {L !== null ? `L = ${scene.lambda} × ${W!.toFixed(1)} = ${L}개` : "정상 상태 없음"}
             </span>
           </div>
 
-          <div className="mt-4 flex items-start gap-3">
-            <div className="shrink-0">
-              <p className="text-[11px] font-bold text-muted-foreground">서버 · μ 10/s</p>
-              <div className="mt-1 flex size-16 items-center justify-center rounded-sm border border-[#2563eb]">
-                {boxes >= 1 ? (
-                  <motion.span
-                    key={`svc-${scenes.active}`}
-                    className="size-6 rounded-sm bg-[#2563eb]"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: reduced ? 0 : 0.3 }}
-                  />
-                ) : null}
+          <div className="mt-3 flex flex-wrap justify-between gap-1 text-xs font-bold">
+            <span>{stable ? `처리 중 ${rho.toFixed(2)}개` : "서버 포화"}</span>
+            <span>{waiting !== null ? `대기 ${waiting.toFixed(2)}개` : "대기 줄이 계속 늘어난다"}</span>
+          </div>
+          <div aria-hidden="true" className="mt-2 grid grid-cols-[repeat(11,minmax(0,1fr))] gap-1">
+            <div className="row-span-2">
+              <div className="aspect-square overflow-hidden rounded-sm bg-muted ring-1 ring-inset ring-primary/30">
+                <motion.div
+                  className="h-full origin-left bg-[#2563eb]"
+                  initial={false}
+                  animate={{ scaleX: Math.min(1, rho) }}
+                  transition={{ duration: reduced ? 0 : 0.3 }}
+                />
               </div>
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-bold text-muted-foreground">
-                대기 {stable ? `${waiting}개` : "매초 +2개 · 그림 밖으로 계속"} <span className="font-normal">← 도착 순서</span>
-              </p>
-              <div className="mt-1 grid min-h-[3.25rem] grid-cols-10 content-start gap-1">
-                {Array.from({ length: shown }, (_, i) => (
-                  <motion.span
-                    key={`q-${scenes.active}-${i}`}
-                    className={`aspect-square rounded-sm border ${stable ? "border-[#f59e0b] bg-[#fef3c7]" : "border-[#dc2626] bg-[#fee2e2]"}`}
-                    initial={{ opacity: 0, x: 8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: reduced ? 0 : 0.25, delay: reduced ? 0 : 0.2 + i * 0.07 }}
+            {Array.from({ length: QUEUE_SLOTS }, (_, i) => (
+              <div key={i} className="aspect-square overflow-hidden rounded-sm bg-muted ring-1 ring-inset ring-border">
+                {i < shown && (
+                  <motion.div
+                    key={scenes.active}
+                    className={`h-full origin-left ${stable ? "bg-[#fbbf24]" : "bg-[#dc2626]"}`}
+                    initial={reduced ? false : { scaleX: 0 }}
+                    animate={{ scaleX: waiting === null ? 1 : Math.min(1, waiting - i) }}
+                    transition={{ duration: reduced ? 0 : 0.2, delay: reduced ? 0 : i * 0.05 }}
                   />
-                ))}
+                )}
               </div>
-            </div>
+            ))}
           </div>
 
-          <p className="mt-4 text-[11px] font-bold text-muted-foreground">한 요청의 평균 체류 시간 W · 막대 끝 = 2.0초</p>
+          <p className="mt-4 text-[11px] font-bold text-muted-foreground">{stable ? "한 요청의 평균 체류 시간 W · 막대 끝 = 2.0초" : "평균 체류 시간에 유한한 한계가 없다"}</p>
           <div className="relative mt-1 h-7 overflow-hidden rounded-sm border border-border">
             {W !== null ? (
               <>
@@ -148,7 +140,7 @@ export default function QueueFillViz() {
               <dd className="font-bold text-[#b45309]">{W !== null ? `${(W - SERVICE).toFixed(1)}초` : "계속 증가"}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">처리한 throughput</dt>
+              <dt className="text-muted-foreground">처리량</dt>
               <dd className="font-bold">{Math.min(scene.lambda, MU)} req/s</dd>
             </div>
           </dl>

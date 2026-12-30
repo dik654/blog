@@ -38,7 +38,7 @@ const SCENES: readonly Scene[] = [
       { name: "투자사 100,000주", pct: 10, tone: "investor" },
     ],
     free: { amount: "2억 원", note: "그대로" },
-    research: { amount: "정부 8억 원 + 회사 몫 약 2.67억 원", note: "계획서의 항목대로만 쓰고 정산함" },
+    research: { amount: "정부 8억 원", note: "회사 몫 약 2.67억 원은 현금과 현물로 부담한다. 계획대로 쓰고 정산한다." },
     verdict: "지분은 그대로 · 쓰는 규칙이 붙은 돈이 생김",
   },
   {
@@ -47,7 +47,7 @@ const SCENES: readonly Scene[] = [
       { name: "창업팀 900,000주", pct: 90, tone: "team" },
       { name: "투자사 100,000주", pct: 10, tone: "investor" },
     ],
-    free: { amount: "2억 원", note: "투자 계약은 따로라 남음" },
+    free: { amount: "2억 원", note: "계약에 별도 조건이 없는 예" },
     research: null,
     verdict: "투자금과 지분 10%만 남음",
   },

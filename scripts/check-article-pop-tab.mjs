@@ -57,7 +57,14 @@ async function navigation(page, run) {
     throw Error("스크롤 불안정");
   });
   async function ready(url) {
-    await page.waitForURL(url);
+    // 정적 서버는 글 주소 끝에 /를 붙이기도 한다. 다른 글이나 절은 허용하지 않는다.
+    const expected = new URL(url);
+    await page.waitForURL((actual) =>
+      actual.origin === expected.origin &&
+      actual.pathname.replace(/\/$/, "") === expected.pathname.replace(/\/$/, "") &&
+      actual.search === expected.search &&
+      actual.hash === expected.hash,
+    );
     await page.locator(url === next ? "#root [data-article-content] section h2" : section + " h2").first().waitFor();
     await page.locator(head + " svg[role=img]:visible").first().waitFor();
     await settled();

@@ -20,7 +20,12 @@ export default function DomainNav() {
       if (!navRef.current?.contains(event.target as Node)) setOpenDomain(null);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenDomain(null);
+      if (event.key !== "Escape") return;
+      const trigger = navRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]');
+      if (trigger?.parentElement?.contains(document.activeElement)) {
+        trigger.focus({ preventScroll: true });
+      }
+      setOpenDomain(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);

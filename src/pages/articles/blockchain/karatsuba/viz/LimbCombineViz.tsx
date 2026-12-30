@@ -26,7 +26,7 @@ const SCENES: readonly {
   {
     label: "세 곱의 자리",
     summary: "v0 → 0·1칸, vinf → 2·3칸",
-    note: "185행의 낮은 곱 v0=2652는 pp[0]부터 두 칸, 181–182행의 높은 곱 vinf=672는 pp[2]부터 두 칸을 차지합니다. 179행의 차의 곱 vm1=484는 결과 배열 밖의 임시 공간에 있습니다.",
+    note: "185행의 낮은 곱 v0=2652는 pp[0]부터 두 칸을 차지한다. 181–182행의 높은 곱 vinf=672는 pp[2]부터 두 칸에 들어간다. 179행에서 구한 두 차의 곱 vm1=484는 결과 배열 밖에 따로 저장한다.",
     slots: [
       { value: "2652", source: "v0 낮은 칸", changed: true },
       { value: "0", source: "v0 높은 칸", changed: true },
@@ -38,7 +38,7 @@ const SCENES: readonly {
   {
     label: "188행",
     summary: "pp[2] = 0 + 672 = 672",
-    note: "v0의 높은 칸과 vinf의 낮은 칸을 더해 위쪽 자리 pp[2]에 둡니다. 이 사례에서는 v0의 높은 칸이 0이라 값은 672 그대로입니다.",
+    note: "v0의 높은 칸과 vinf의 낮은 칸을 더해 위쪽 자리인 pp[2]에 쓴다. 여기서는 v0의 높은 칸이 0이라 값은 672 그대로다.",
     slots: [
       { value: "2652", source: "v0 낮은 칸", changed: false },
       { value: "0", source: "v0 높은 칸", changed: false },
@@ -50,7 +50,7 @@ const SCENES: readonly {
   {
     label: "191행",
     summary: "pp[1] = 672 + 2652 = 3324",
-    note: "방금 만든 pp[2]에 v0의 낮은 칸을 더해 가운데 자리 pp[1]에 씁니다. 높은 곱과 낮은 곱이 제자리에도 남고 가운데 칸에도 한 번 더 들어갑니다. 10절 식의 (B²+B)z₂와 (B+1)z₀가 이 배치입니다.",
+    note: "방금 구한 pp[2]에 v0의 낮은 칸을 더해 가운데 자리인 pp[1]에 쓴다. 높은 곱과 낮은 곱은 제자리에 남으면서 가운데에도 한 번 더 들어간다. 10절 식의 (B²+B)z₂와 (B+1)z₀가 이 배치를 나타낸다.",
     slots: [
       { value: "2652", source: "v0 낮은 칸", changed: false },
       { value: "3324", source: "672 + 2652", changed: true },
@@ -62,7 +62,7 @@ const SCENES: readonly {
   {
     label: "199행",
     summary: "pp[1] = 3324 − 484 = 2840",
-    note: "부호 표시 vm1_neg가 0이므로 가운데에서 vm1을 뺍니다. 10절 식의 −Bd에 해당하며 가운데 칸이 교차항 2840이 됩니다. 각 값이 2⁶⁴보다 작아 올림 cy와 cy2는 0이고 결과는 낮은 순서로 [2652, 2840, 672, 0]입니다.",
+    note: "부호 표시 vm1_neg가 0이므로 가운데에서 vm1을 뺀다. 10절 식의 −Bd를 반영하면 가운데 칸에 두 교차항의 합 2840이 남는다. 각 값이 2⁶⁴보다 작아 올림 cy와 cy2는 0이다. 낮은 자리부터 읽으면 [2652, 2840, 672, 0]이다.",
     slots: [
       { value: "2652", source: "z₀", changed: false },
       { value: "2840", source: "3324 − 484", changed: true },
@@ -77,8 +77,8 @@ export default function LimbCombineViz() {
   return (
     <SceneShell
       eyebrow="결과 배열 네 칸"
-      title="두 곱을 겹쳐 더한 뒤 차의 곱을 뺍니다"
-      description="칸 하나가 64비트 limb 하나이고 왼쪽이 가장 낮은 자리입니다. 11절처럼 네 조각을 limb 두 개짜리 입력 ap=[34,12], bp=[78,56]에 놓은 가정이며, 파란 칸이 그 장면에서 값을 쓴 칸입니다."
+      title="두 곱을 겹쳐 더한 뒤 두 차의 곱을 뺀다"
+      description="한 칸에 64비트 limb 하나가 들어간다. 맨 왼쪽이 가장 낮은 자리다. 11절처럼 네 조각을 limb 두 개짜리 입력 ap=[34,12], bp=[78,56]에 넣었다고 가정한다. 이번에 값을 쓴 칸은 파란색으로 표시한다."
       ariaLabel="GMP toom22_mul.c의 결과 배열 pp 네 칸이 188, 191, 199행에서 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {

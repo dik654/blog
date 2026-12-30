@@ -1,8 +1,16 @@
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
+
+const narrowScreen = "(width < 400px) and (height < 720px)";
+
+function subscribeScreen(notify: () => void) {
+  const media = window.matchMedia(narrowScreen);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+}
 
 export interface ShellScene {
   label: string;
@@ -31,8 +39,18 @@ export default function SceneShell({
   const scenes = useAnimatedScenes(items.length, 4200);
   const labels = items.map((item) => item.label);
 
-  return (
-    <VizFrame eyebrow={eyebrow} title={title} description={description} note={note}>
+  // 좁은 화면에서는 긴 설명과 주석을 그림 아래로 옮겨 도표와 조작부가 겹치지 않게 한다.
+  const narrow = useSyncExternalStore(subscribeScreen, () => window.matchMedia(narrowScreen).matches, () => false);
+
+  const figure = (
+    <VizFrame
+      eyebrow={eyebrow}
+      title={title}
+      description={narrow ? undefined : description}
+      note={narrow ? undefined : note}
+      className={narrow ? "mb-4" : undefined}
+      canvasClassName={narrow ? "pt-1" : undefined}
+    >
       <div
         id={scenes.playbackId}
         data-viz-canvas
@@ -51,7 +69,7 @@ export default function SceneShell({
             </div>
           ))}
         />
-        <div className="mt-4 min-w-0">{render(scenes.active)}</div>
+        <div className={narrow ? "min-w-0" : "mt-4 min-w-0"}>{render(scenes.active)}</div>
         <StableSceneStack
           active={scenes.active}
           className="mt-4"
@@ -65,5 +83,14 @@ export default function SceneShell({
         <StaticSceneList labels={labels} notes={items.map((item) => item.note)} />
       </div>
     </VizFrame>
+  );
+
+  if (!narrow) return figure;
+  return (
+    <>
+      {figure}
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+      {note && <p className="mt-4 border-l border-border pl-4 text-xs leading-5 text-muted-foreground">{note}</p>}
+    </>
   );
 }

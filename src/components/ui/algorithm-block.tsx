@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 export interface AlgorithmStep {
   /** 실제로 코드로 옮길 수 있는 한 줄 연산. */
@@ -30,15 +30,26 @@ export default function AlgorithmBlock({
   repeatUntil,
 }: AlgorithmBlockProps) {
   const [activeStage, setActiveStage] = useState(0);
+  const activePanel = useRef<HTMLDivElement>(null);
   const outputStage = steps.length + 1;
-  const activeStep = activeStage > 0 && activeStage < outputStage
-    ? steps[activeStage - 1]
-    : undefined;
-  const stageLabel = activeStage === 0
-    ? "입력 확인"
-    : activeStage === outputStage
-      ? "출력 확인"
-      : `${String(activeStage).padStart(2, "0")}번 줄 실행`;
+  // 글꼴을 키워도 화면 양끝에 있는 버튼과 그 사이의 현재 단계 번호를 읽을 수 있게 한다.
+  const buttonStyle = { minHeight: "clamp(44px, 12svh, 2.75rem)", paddingInline: "min(.5rem, 1vw)" };
+  const labels = ["입력", ...steps.map((_, index) => String(index + 1).padStart(2, "0")), "출력"];
+  useLayoutEffect(() => {
+    const panel = activePanel.current;
+    if (!panel) return;
+    panel.scrollTop = 0;
+    // 긴 설명만 키보드로 들어가서 스크롤할 수 있다.
+    const syncTab = () => {
+      if (panel.scrollHeight > panel.clientHeight) panel.tabIndex = 0;
+      else panel.removeAttribute("tabindex");
+    };
+    syncTab();
+    if (typeof ResizeObserver === "undefined") return;
+    const resize = new ResizeObserver(syncTab);
+    resize.observe(panel);
+    return () => resize.disconnect();
+  }, [activeStage]);
 
   return (
     <div
@@ -49,13 +60,13 @@ export default function AlgorithmBlock({
         <p className="text-xs font-bold text-primary">과정으로 보는 의사코드</p>
         <p className="mt-1 text-sm font-semibold text-foreground">{title}</p>
       </div>
-      <div className="min-w-0 px-4 py-5 sm:px-6">
+      <div style={{ paddingInline: "min(1.5rem, 5vw)" }} className="min-w-0 px-4 py-5 sm:px-6">
         <div
           role="group"
           aria-label={`${title} 실행 단계`}
           className="flex min-w-0 flex-wrap gap-1.5"
         >
-          {["입력", ...steps.map((_, index) => String(index + 1).padStart(2, "0")), "출력"].map((label, index) => (
+          {labels.map((label, index) => (
             <button
               key={`${label}-${index}`}
               type="button"
@@ -74,57 +85,74 @@ export default function AlgorithmBlock({
           ))}
         </div>
 
+        {/* 같은 칸에서 가장 긴 설명만큼 자리를 잡고, 긴 경우에는 설명 안에서만 스크롤한다. */}
         <div
           aria-live="polite"
-          className="mt-4 min-w-0 rounded-lg border border-primary/25 bg-primary/[0.035] p-4"
+          aria-atomic="true"
+          style={{ padding: "min(1rem, 3svh, 4vw)" }}
+          className="mt-4 grid min-w-0 rounded-lg border border-primary/25 bg-primary/[0.035] p-4"
         >
-          <p className="text-[10px] font-black uppercase tracking-[0.12em] text-primary">
-            현재 단계 · {stageLabel}
-          </p>
-          {activeStage === 0 && (
-            <ul className="mt-2 space-y-1">
-              {input.map((item) => (
-                <li key={item} className="break-words font-mono text-xs leading-6 text-foreground">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
-          {activeStep && (
-            <>
-              <code className="mt-2 block min-w-0 break-words font-mono text-xs font-semibold leading-6 text-foreground">
-                {activeStep.code}
-              </code>
-              {activeStep.note && (
-                <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                  {activeStep.note}
+          {labels.map((label, index) => {
+            const step = steps[index - 1];
+            const active = activeStage === index;
+            const stageLabel = index === 0 ? "입력 확인" : index === outputStage ? "출력 확인" : `${label}번 줄 실행`;
+            return (
+              <div
+                key={index}
+                ref={active ? activePanel : undefined}
+                aria-hidden={!active}
+                style={{ maxHeight: "min(11rem, 35svh)" }}
+                className={`col-start-1 row-start-1 min-w-0 overflow-y-auto ${active ? "" : "invisible"}`}
+              >
+                <p className="text-[10px] font-black uppercase tracking-[0.12em] text-primary">
+                  현재 단계 · {stageLabel}
                 </p>
-              )}
-            </>
-          )}
-          {activeStage === outputStage && (
-            <code className="mt-2 block min-w-0 break-words font-mono text-xs font-semibold leading-6 text-foreground">
-              {output}
-            </code>
-          )}
+                {index === 0 ? (
+                  <ul className="mt-2 space-y-1">
+                    {input.map((item) => (
+                      <li key={item} className="break-words font-mono text-xs leading-6 text-foreground">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <>
+                    <code className="mt-2 block min-w-0 break-words font-mono text-xs font-semibold leading-6 text-foreground">
+                      {step?.code ?? output}
+                    </code>
+                    {step?.note && (
+                      <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                        {step.note}
+                      </p>
+                    )}
+                  </>
+                )}
+              </div>
+            );
+          })}
         </div>
 
-        <div className="mt-3 grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+        <div
+          style={{ marginTop: "min(.75rem, 2svh)", columnGap: "min(.5rem, 2vw)" }}
+          className="mt-3 grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2"
+        >
           <button
             type="button"
             disabled={activeStage === 0}
             onClick={() => setActiveStage((stage) => Math.max(0, stage - 1))}
+            style={buttonStyle}
             className="min-h-11 min-w-0 rounded-md border border-border bg-background px-2 text-xs font-bold disabled:opacity-35"
           >
             이전
           </button>
-          <span className="whitespace-nowrap px-1 text-xs tabular-nums text-muted-foreground">
-            {activeStage + 1} / {outputStage + 1}
+          <span style={{ paddingInline: "min(.25rem, 1vw)" }} className="whitespace-nowrap px-1 text-xs tabular-nums text-muted-foreground">
+            <span className="inline-block text-right" style={{ width: `${String(labels.length).length}ch` }}>{activeStage + 1}</span> / {outputStage + 1}
           </span>
           <button
             type="button"
             disabled={activeStage === outputStage}
             onClick={() => setActiveStage((stage) => Math.min(outputStage, stage + 1))}
+            style={buttonStyle}
             className="min-h-11 min-w-0 rounded-md border border-border bg-background px-2 text-xs font-bold disabled:opacity-35"
           >
             다음
@@ -158,7 +186,7 @@ export default function AlgorithmBlock({
               }`}
             >
               <div className="flex min-w-0 items-baseline gap-2">
-                <span className="font-mono text-[10px] font-bold text-primary">
+                <span className="shrink-0 font-mono text-[10px] font-bold text-primary" style={{ width: `${Math.max(2, String(steps.length).length)}ch` }}>
                   {activeStage > index + 1 ? "✓" : String(index + 1).padStart(2, "0")}
                 </span>
                 <code className="min-w-0 break-words font-mono text-xs leading-6 text-foreground">

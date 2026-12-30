@@ -268,7 +268,7 @@ export default function VideoConvolutionArchitecturesArticle() {
             </p>
           }
           formula={String.raw`M=\lfloor\frac{td^2C_{in}C_{out}}{d^2C_{in}+tC_{out}}\rfloor`}
-          annotatedFormula={String.raw`M=\lfloor\frac{\underbrace{td^2C_{in}C_{out}}_{\text{full 3D parameter 수}}}{\underbrace{d^2C_{in}}_{\text{spatial stage의 M당 parameter}}+\underbrace{tC_{out}}_{\text{temporal stage의 M당 parameter}}}\rfloor`} mobileFormula={String.raw`\begin{gathered}M\\[8pt]=\left\lfloor\frac{\underbrace{td^2C_{in}C_{out}}_{\text{full 3D parameter 수}}}{\underbrace{d^2C_{in}}_{\substack{\text{spatial}\\[2pt]\text{stage의 M당}\\[2pt]\text{parameter}}}+\underbrace{tC_{out}}_{\substack{\text{temporal}\\[2pt]\text{stage의 M당}\\[2pt]\text{parameter}}}}\right\rfloor\end{gathered}`}
+          annotatedFormula={String.raw`M=\lfloor\frac{\underbrace{td^2C_{in}C_{out}}_{\text{full 3D parameter 수}}}{\underbrace{d^2C_{in}}_{\text{spatial stage의 M당 parameter}}+\underbrace{tC_{out}}_{\text{temporal stage의 M당 parameter}}}\rfloor`} mobileFormula={String.raw`\begin{gathered}M\\[8pt]=\Biggl\lfloor\frac{\underbrace{td^2C_{in}C_{out}}_{\text{full 3D parameter 수}}}{\underbrace{d^2C_{in}}_{\substack{\text{spatial}\\[2pt]\text{stage의 M당}\\[2pt]\text{parameter}}}+\underbrace{tC_{out}}_{\substack{\text{temporal}\\[2pt]\text{stage의 M당}\\[2pt]\text{parameter}}}}\Biggr\rfloor\end{gathered}`}
           operations={[
             {
               expression: String.raw`\begin{gathered}P_{3D}=3\times3^2\times4\times4\\[8pt]=432\end{gathered}`,

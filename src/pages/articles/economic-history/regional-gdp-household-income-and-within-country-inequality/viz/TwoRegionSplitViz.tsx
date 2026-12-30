@@ -7,7 +7,7 @@ import SceneShell from "./SceneShell";
  * 국가 전체 300÷300 = 1. 모든 숫자는 글의 설명용 가정이다.
  */
 const CITY = "#2563eb";
-const REST = "#d97706";
+const REST = "#b45309";
 const AVG = "#64748b";
 
 const ROWS = [
@@ -50,20 +50,20 @@ export default function TwoRegionSplitViz() {
         const showAvg = active === 3;
         return (
           <div className="min-w-0">
-            <div className="space-y-2">
+            <div className="@container space-y-2">
               {ROWS.map((row, index) => {
                 const on = index < scene.rows;
                 return (
-                  <div key={row.key} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-2 text-xs sm:grid-cols-[7rem_minmax(0,1fr)] sm:text-sm">
+                  <div key={row.key} className="grid min-w-0 grid-cols-1 items-center gap-1 text-xs @sm:grid-cols-[7rem_minmax(0,1fr)] @sm:gap-2 @sm:text-sm">
                     <span className={on ? "font-semibold" : "text-muted-foreground/50"}>{row.label}</span>
-                    <div className={`flex h-7 min-w-0 overflow-hidden rounded-md border ${on ? "border-border" : "border-dashed border-border/50"}`}>
+                    <div className={`flex min-h-7 min-w-0 overflow-hidden rounded-md border ${on ? "border-border" : "border-dashed border-border/50"}`}>
                       {on ? (
                         <>
-                          <div className="flex items-center justify-center text-white" style={{ width: `${(row.city / TOTAL) * 100}%`, backgroundColor: CITY }}>
-                            <span className="truncate px-1 font-mono font-bold">도시 {row.city}</span>
+                          <div className="flex min-w-0 items-center justify-center text-white" style={{ width: `${(row.city / TOTAL) * 100}%`, backgroundColor: CITY }}>
+                            <span className="min-w-0 px-0.5 py-1 text-center font-mono font-bold leading-tight [overflow-wrap:anywhere]">도시 {row.city}</span>
                           </div>
-                          <div className="flex items-center justify-center text-white" style={{ width: `${(row.rest / TOTAL) * 100}%`, backgroundColor: REST }}>
-                            <span className="truncate px-1 font-mono font-bold">나머지 {row.rest}</span>
+                          <div className="flex min-w-0 items-center justify-center text-white" style={{ width: `${(row.rest / TOTAL) * 100}%`, backgroundColor: REST }}>
+                            <span className="min-w-0 px-0.5 py-1 text-center font-mono font-bold leading-tight [overflow-wrap:anywhere]">나머지 {row.rest}</span>
                           </div>
                         </>
                       ) : (

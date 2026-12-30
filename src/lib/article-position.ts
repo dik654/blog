@@ -1,0 +1,164 @@
+// 문서가 바뀔 때 브라우저는 정적 사본의 높이까지만 위치를 돌려놓을 수 있다.
+// 본문이 늦게 나타나면 복습 영역이 밀린 거리만큼 화면도 움직일 수 있다.
+// 같은 주소를 여러 번 열어도 각 방문에 해당하는 위치만 사용한다.
+type ReadingPlace = {
+  path: string;
+  top: number;
+  width: number;
+  section?: string;
+  offset?: number;
+};
+
+// 같은 탭에서 저장 전에 이동했거나 마지막 저장이 실패한 경우에 쓴다. history.state를 매
+// 프레임 바꾸면 브라우저의 기록 갱신 제한에 걸려 다음 링크도 열리지 않는다.
+const recent = new Map<string, ReadingPlace>();
+
+function readingLine() {
+  const header = document.querySelector("#root header");
+  return Math.max(90, (header?.getBoundingClientRect().height ?? 0) + 16);
+}
+
+function placeFor(body: HTMLElement): ReadingPlace {
+  const line = readingLine();
+  const sections = Array.from(body.querySelectorAll<HTMLElement>("[data-article-content] section[id]"));
+  const section = sections.find((item) => {
+    const box = item.getBoundingClientRect();
+    return box.top <= line && box.bottom > line;
+  });
+  return {
+    path: location.pathname + location.search,
+    top: window.scrollY,
+    width: window.innerWidth,
+    section: section?.id,
+    offset: section && line - section.getBoundingClientRect().top,
+  };
+}
+
+export function keepArticlePosition(body: HTMLElement, returning: boolean) {
+  const path = location.pathname + location.search;
+  const entry = history.state?.key ?? "default";
+  const events = new AbortController();
+  const sameEntry = () => !location.hash && path === location.pathname + location.search &&
+    entry === (history.state?.key ?? "default");
+  const cache = (place: ReadingPlace) => {
+    recent.delete(entry);
+    recent.set(entry, place);
+    if (recent.size > 16) recent.delete(recent.keys().next().value!);
+  };
+  const remember = () => {
+    if (!sameEntry() ||
+        !body.querySelector("[data-article-content]") || body.querySelector("[data-article-loading]")) return;
+    const place = placeFor(body);
+    try {
+      history.replaceState({ ...history.state, articlePlace: place }, "");
+      recent.delete(entry);
+    } catch {
+      cache(place);
+    }
+  };
+  const { signal } = events;
+  // WebKit에서 pagehide 시점의 history.state는 이미 돌아갈 글의 기록일 수 있다.
+  // 다른 글을 열기 직전 또는 직접 읽던 화면이 멈췄을 때만 현재 기록을 갱신한다.
+  let saving = 0;
+  let restoring = false;
+  let lastTop = 0;
+  let lastWidth = window.innerWidth;
+  const clear = () => {
+    window.clearTimeout(saving);
+    saving = 0;
+  };
+  const leaving = () => {
+    // popstate가 오면 history.state는 이미 다른 주소를 가리킨다.
+    if (saving) {
+      // 이전 본문과 마지막으로 읽던 화면이 그대로면 회전 뒤에 찾을 절도 남긴다.
+      const place = body.isConnected && lastWidth === window.innerWidth && Math.abs(window.scrollY - lastTop) <= 1 &&
+        !body.querySelector("[data-article-loading]") ? placeFor(body) : undefined;
+      cache({ ...place, path, top: lastTop, width: lastWidth });
+    }
+    clear();
+  };
+  const detach = () => {
+    // 라우터가 popstate 처리 도중 이전 글을 먼저 정리할 수도 있다.
+    if (!sameEntry()) leaving();
+    else clear();
+    events.abort();
+  };
+  window.addEventListener("scroll", () => {
+    clear();
+    if (!restoring && sameEntry() &&
+        !body.querySelector("[data-article-loading]")) {
+      lastTop = window.scrollY;
+      lastWidth = window.innerWidth;
+      saving = window.setTimeout(() => {
+        saving = 0;
+        remember();
+      }, 300);
+    }
+  }, { passive: true, signal });
+  window.addEventListener("pagehide", leaving, { capture: true, signal });
+  window.addEventListener("popstate", leaving, { capture: true, signal });
+  // 같은 글의 절로 이동해도 뒤로 가면 지금 읽던 위치로 돌아온다.
+  // 문서의 링크 처리기와 글 머리 버튼이 방문 기록을 바꾸기 전에 저장한다.
+  window.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>("a[href]");
+    if (link) {
+      if (link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+      if (link.origin === location.origin && link.pathname + link.search === path && !link.hash) return;
+    } else if (!event.target.closest("[data-article-head-targets] button[data-flow-target]")) {
+      return;
+    }
+    clear();
+    remember();
+  }, { capture: true, signal });
+
+  const saved = recent.get(entry);
+  const place: ReadingPlace | undefined = saved?.path === path ? saved : history.state?.articlePlace;
+  if (!returning || location.hash || place?.path !== path || !Number.isFinite(place.top)) {
+    return detach;
+  }
+
+  restoring = true;
+  const inputs = new AbortController();
+  let frame = 0;
+  let settle = 0;
+  const stop = () => {
+    restoring = false;
+    inputs.abort();
+    sizes.disconnect();
+    cancelAnimationFrame(frame);
+    clearTimeout(settle);
+  };
+  const restore = () => {
+    if (inputs.signal.aborted || !sameEntry()) return;
+    clearTimeout(settle);
+    if (body.querySelector("[data-article-loading]") || !body.querySelector("[data-article-content]")) return;
+    const section = place.section && body.querySelector<HTMLElement>("section#" + CSS.escape(place.section));
+    let top = place.top;
+    if (place.width !== window.innerWidth && section) {
+      const rect = section.getBoundingClientRect();
+      top = window.scrollY + rect.top - readingLine() + Math.min(place.offset ?? 0, Math.max(0, rect.height - 1));
+    }
+    if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: "instant" });
+    if (!body.closest("article")?.querySelector("[data-article-head-loading]")) {
+      // 아직 짧은 본문 끝에 걸렸을 때만 다음 높이 변화를 더 기다린다.
+      settle = window.setTimeout(stop, top > window.scrollY + 1 ? 2500 : 900);
+    }
+  };
+  const schedule = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(restore);
+  };
+  const sizes = new ResizeObserver(schedule);
+  sizes.observe(body);
+  sizes.observe(body.closest("article") ?? body);
+  for (const type of ["pointerdown", "keydown", "touchstart", "wheel", "focusin", "pagehide", "popstate", "hashchange"]) {
+    window.addEventListener(type, stop, { capture: true, passive: true, signal: inputs.signal });
+  }
+  schedule();
+  return () => {
+    stop();
+    detach();
+  };
+}

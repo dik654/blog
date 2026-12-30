@@ -248,14 +248,14 @@ export default function ServingBenchmarkMethodologyArticle() {
             <Link to="/cs/ai/agent-serving-slo-and-capacity">에이전트 서빙의 SLO와 용량</Link>에서 본다.
           </p>
           <p>
-            아래 그림은 같은 세 λ에서 서버 앞에 평균 몇 개의 요청이 서 있는지를 L = λW로 세어 상자로 쌓는다.
-            서버 칸은 하나 그대로인데 기다리는 상자만 늘어나니, latency가 먼저 꺾일 수밖에 없다.
+            앞의 M/M/1 모형으로 돌아가 보자. 도착률 λ에 평균 체류 시간 W를 곱하면 처리 중인 요청과 기다리는 요청을 합친 평균 개수 L을 구할 수 있다.
+            처리 중인 요청은 평균 ρ개다. 따라서 기다리는 요청은 평균 L − ρ개다. 아래 그림에서 도착률을 높여 두 값이 어떻게 변하는지 보자.
           </p>
         </div>
         <QueueFillViz />
         <ExplainedFormula
           question="Offered load λ가 처리율 μ에 가까워지면 평균 latency는 얼마나 커질까?"
-          idea="서버 1개가 평균 1/μ에 하나를 처리하고 요청이 평균 λ로 무작위 도착하면, 도착했을 때 서버가 바쁠 확률이 ρ = λ/μ다. 그만큼 기다림이 쌓여 체류 시간은 1/(μ − λ)로 자란다."
+          idea="M/M/1에서 λ < μ이면 요청이 도착했을 때 서버가 바쁠 확률은 ρ = λ/μ다. 그만큼 기다림이 쌓여 체류 시간은 1/(μ − λ)로 자란다."
           formula={String.raw`\rho=\frac{\lambda}{\mu},\qquad W=\frac{1}{\mu-\lambda}=\underbrace{\frac{1}{\mu}}_{\text{service}}+\underbrace{\frac{\rho}{\mu-\lambda}}_{\text{queueing}},\qquad L=\lambda W`}
           annotatedFormula={String.raw`\begin{gathered}\underbrace{\rho=\frac{\lambda}{\mu}}_{\text{utilization: 서버가 바쁜 시간 비율}}\\[13pt]W=\underbrace{\frac{1}{\mu}}_{\text{service time 평균}}+\underbrace{\frac{\rho}{\mu-\lambda}}_{\text{queueing delay 평균}}=\underbrace{\frac{1}{\mu-\lambda}}_{\text{평균 체류 시간}}\\[13pt]\underbrace{L=\lambda W}_{\text{Little's law: 평균 재실 요청 수}}\end{gathered}`}
           mobileFormula={String.raw`\begin{gathered}\underbrace{\rho=\frac{\lambda}{\mu}}_{\text{서버가 바쁜 시간 비율}}\\[12pt]W=\underbrace{\frac{1}{\mu}}_{\text{평균 처리 시간}}\\[7pt]{}+\underbrace{\frac{\rho}{\mu-\lambda}}_{\text{평균 대기 시간}}\\[12pt]=\underbrace{\frac{1}{\mu-\lambda}}_{\text{평균 체류 시간}}\\[12pt]\underbrace{L=\lambda W}_{\substack{\text{평균 요청 수}\\\text{(리틀의 법칙)}}}\end{gathered}`}
@@ -263,7 +263,7 @@ export default function ServingBenchmarkMethodologyArticle() {
             { expression: String.raw`\rho=\frac{\lambda}{\mu}`, annotation: ["도착률을 처리율로 나눠", "서버가 바쁜 시간 비율 산출"] },
             { expression: String.raw`\frac{\rho}{\mu-\lambda}`, annotation: ["바쁠 확률 ρ 를 남은 여유 μ−λ 로 나눠", "평균 queueing delay 산출"] },
             { expression: String.raw`\frac{1}{\mu-\lambda}`, annotation: ["service 와 queueing 을 더해", "λ→μ 에서 발산하는 평균 체류 시간"] },
-            { expression: String.raw`L=\lambda W`, annotation: ["도착률에 체류 시간을 곱해", "system 안 평균 요청 수(대기열 길이) 산출"] },
+            { expression: String.raw`L=\lambda W`, annotation: ["도착률에 체류 시간을 곱해", "처리 중인 요청을 포함한 평균 개수를 구한다"] },
           ]}
           terms={[
             { symbol: String.raw`\lambda`, name: "Offered load", description: "Client가 보내려는 평균 도착률(req/s)이다. 처리한 throughput과는 다르다." },

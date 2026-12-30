@@ -128,7 +128,7 @@ export default function ArticleScopeMap({
         </p>
       </div>
 
-      <div className="flex min-w-0 items-center gap-1.5 text-xs sm:hidden">
+      <div data-article-scope-path className="flex min-w-0 items-center gap-1.5 text-xs sm:hidden">
         <Link
           to={domainHref(domainSlug)}
           className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center px-2 text-muted-foreground hover:text-primary"

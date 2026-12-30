@@ -39,6 +39,7 @@ export default function SearchDialog() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIdx, setSelectedIdx] = useState(-1);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -130,14 +131,24 @@ export default function SearchDialog() {
       setSelectedIdx((i) => Math.max(i - 1, 0));
     } else if (e.key === "Enter" && selectedIdx >= 0 && results[selectedIdx]) {
       goTo(results[selectedIdx]);
-    } else if (e.key === "Escape") {
-      close();
     }
   };
 
   return (
-    <div ref={wrapperRef} className="relative">
+    <div
+      ref={wrapperRef}
+      className="relative"
+      onKeyDown={(event) => {
+        if (!open || event.key !== "Escape") return;
+        event.preventDefault();
+        close();
+        triggerRef.current?.focus({ preventScroll: true });
+      }}
+    >
       <button
+        ref={triggerRef}
+        data-site-search-trigger
+        aria-expanded={open}
         type="button"
         aria-label="아티클 검색 열기"
         onClick={() => {

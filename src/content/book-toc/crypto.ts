@@ -19,7 +19,7 @@ export const CRYPTO_BOOK: CategoryBook = {
         "계약서 한 건을 보내고 받은 사무실을 떠올려 보자. 두 사람이 가진 자료와 서비스 자체에 남은 기록을 따로 적는다.",
         "새 표준의 이름을 마주치면 어느 제품의 어느 설정에 그 이름이 나오는지 찾는다.",
       ],
-      guides: [],
+      guides: [{ kind: "article", route: "crypto/pqc-migration-timelines-and-inventory", label: "서비스에서 쓰는 키와 인증서를 어디부터 조사할까?" }],
       parts: [
         {
           id: "key-use",
@@ -82,7 +82,7 @@ export const CRYPTO_BOOK: CategoryBook = {
         "같은 숫자가 문서마다 다르게 쓰일 수 있다. 이 책에서는 표기 옆에 붙은 단위와 자료형부터 읽는다.",
         "도표에서 점이 뜻하는 것과 식에서 문자가 맡은 역할을 구별하면서 필요한 용어를 찾는다.",
       ],
-      guides: [],
+      guides: [{ kind: "article", route: "crypto/lagrange", label: "표에 주어진 세 점으로 식을 어떻게 찾을까?" }],
       parts: [
         {
           id: "values",
@@ -145,7 +145,7 @@ export const CRYPTO_BOOK: CategoryBook = {
         "작업 요청서에 적힌 계산과 완료 보고서에 적힌 결과를 나란히 놓는다.",
         "프로그램 이름을 찾았다면 어느 쪽에서 실행했는지, 실행 기록에는 무엇이 남았는지도 확인한다.",
       ],
-      guides: [],
+      guides: [{ kind: "article", route: "crypto/prover-memory-and-verifier-cost", label: "계산하는 쪽과 결과를 확인하는 쪽은 각각 무엇을 기록할까?" }],
       parts: [
         {
           id: "proof-software",

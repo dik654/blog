@@ -106,7 +106,7 @@ export default function TreeMaskViz() {
             </svg>
 
             <div className="overflow-x-auto">
-              <div className="inline-grid gap-[3px]" style={{ gridTemplateColumns: "2rem repeat(7, 1.75rem)" }} role="img" aria-label={`읽기 허용 ${scene.count}`}>
+              <div className="inline-grid gap-[3px]" style={{ gridTemplateColumns: "2rem repeat(7, minmax(1.25rem, 1.75rem))" }} role="img" aria-label={`읽기 허용 ${scene.count}`}>
                 <span />
                 {LABELS.map((l) => (
                   <span key={l} className="text-center text-[10px] font-bold text-muted-foreground">

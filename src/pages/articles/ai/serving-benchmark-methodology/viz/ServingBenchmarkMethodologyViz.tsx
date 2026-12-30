@@ -27,7 +27,7 @@ const NOTES = [
   "Utilization 20 %에서는 도착했을 때 서버가 놀고 있기 쉬워 체류 시간 0.125 s가 service time 0.1 s와 거의 같다. Throughput은 λ 그대로 2 req/s다.",
   "λ = 5에서 체류 시간은 1/(10−5) = 0.2 s, service time의 두 배이니 절반이 기다림인 셈이다. Throughput은 여전히 λ를 따라 5 req/s다.",
   "λ = 8에서 체류 시간은 0.5 s이고 그중 queueing delay 0.4 s가 service time의 네 배다. Throughput은 8 req/s로 아직 오르는데 latency 곡선은 벌써 꺾이기 시작했다.",
-  "λ = 9.5에서 체류 시간은 2.0 s, 대기열에는 평균 L = λW = 19개가 있다. Throughput은 9.5로 μ에 바짝 붙어 saturation point 직전이며, λ가 10을 넘으면 정상 상태가 없다.",
+  "λ = 9.5에서 평균 체류 시간은 2.0초다. 평균 요청 수 L = λW = 19개 중 0.95개는 처리 중이고 18.05개는 기다린다. 처리량은 초당 9.5개다. λ가 10 이상이면 정상 상태가 없다.",
 ] as const;
 
 interface Point {
@@ -76,7 +76,7 @@ export default function ServingBenchmarkMethodologyViz() {
           <h4 className="text-base font-bold">{SCENES[scenes.active]}</h4>
 
           <div className="mt-3 h-44 min-w-0 w-full shrink-0">
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 280, height: 176 }}>
               <LineChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: -8 }}>
                 <CartesianGrid stroke="#9ca3af" strokeOpacity={0.25} strokeDasharray="2 4" />
                 <XAxis

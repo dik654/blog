@@ -7,32 +7,33 @@ import DomainNav from "./DomainNav";
 
 export default function Layout() {
   const location = useLocation();
-  const [mobileSidebarState, setMobileSidebarState] = useState(() => ({
-    open: false,
-    pathname: location.pathname,
-  }));
-  const mobileSidebarOpen =
-    mobileSidebarState.open &&
-    mobileSidebarState.pathname === location.pathname;
+  // 메뉴는 열었던 화면에서만 보인다. 같은 주소를 다시 방문해도 닫혀 있다.
+  const [openedOn, setOpenedOn] = useState<typeof location | null>(null);
+  const mobileSidebarOpen = openedOn === location;
   const mobileSidebarRef = useRef<HTMLElement>(null);
   const mobileSidebarCloseRef = useRef<HTMLButtonElement>(null);
+  const homeRef = useRef<HTMLAnchorElement>(null);
   const mobileSidebarTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!mobileSidebarOpen) return;
 
+    // 라우터가 뒤로 가기 직후 메뉴보다 먼저 복귀할 절에 초점을 보낼 수 있다.
+    const openedAt = window.location.href;
     const previousOverflow = document.body.style.overflow;
     const trigger = mobileSidebarTriggerRef.current;
-    const desktopMedia = window.matchMedia("(min-width: 1024px)");
+    const home = homeRef.current;
+    const desktopMedia = window.matchMedia("(min-width: 64rem)");
     document.body.style.overflow = "hidden";
     const focusFrame = requestAnimationFrame(() => {
+      if (window.location.href !== openedAt) return;
       mobileSidebarCloseRef.current?.focus();
     });
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setMobileSidebarState({ open: false, pathname: location.pathname });
+        setOpenedOn(null);
         return;
       }
       if (event.key !== "Tab") return;
@@ -56,6 +57,7 @@ export default function Layout() {
       }
     };
     const onFocusIn = (event: FocusEvent) => {
+      if (window.location.href !== openedAt) return;
       const target = event.target as Node | null;
       if (
         target &&
@@ -67,26 +69,39 @@ export default function Layout() {
     };
     const onDesktopViewport = (event: MediaQueryListEvent) => {
       if (event.matches) {
-        setMobileSidebarState({ open: false, pathname: location.pathname });
+        setOpenedOn(null);
       }
     };
 
+    // 뒤로·앞으로 갈 때는 닫힌 메뉴가 복귀한 글의 초점을 가져가지 않게 한다.
+    let returnFocus = true;
+    const closeOnTraversal = () => {
+      returnFocus = false;
+      setOpenedOn(null);
+    };
+
+    window.addEventListener("popstate", closeOnTraversal, true);
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("focusin", onFocusIn);
     desktopMedia.addEventListener("change", onDesktopViewport);
     return () => {
       cancelAnimationFrame(focusFrame);
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener("popstate", closeOnTraversal, true);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("focusin", onFocusIn);
       desktopMedia.removeEventListener("change", onDesktopViewport);
-      trigger?.focus();
+      if (returnFocus && window.location.href === openedAt) {
+        // 화면을 넓혀 메뉴 버튼이 사라졌다면 같은 머리글의 홈 링크로 돌아간다.
+        const target = trigger?.getClientRects().length ? trigger : home;
+        target?.focus({ preventScroll: true });
+      }
     };
-  }, [location.pathname, mobileSidebarOpen]);
+  }, [mobileSidebarOpen]);
 
   return (
     <div className="min-h-svh bg-background overscroll-none">
-      <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header data-site-header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="flex h-14 items-center px-4 sm:px-6">
           <button
             ref={mobileSidebarTriggerRef}
@@ -95,12 +110,7 @@ export default function Layout() {
             aria-label={mobileSidebarOpen ? "카테고리 메뉴 닫기" : "카테고리 메뉴 열기"}
             aria-expanded={mobileSidebarOpen}
             aria-controls="mobile-category-sidebar"
-            onClick={() =>
-              setMobileSidebarState({
-                open: !mobileSidebarOpen,
-                pathname: location.pathname,
-              })
-            }
+            onClick={() => setOpenedOn(mobileSidebarOpen ? null : location)}
             className="mr-2 flex size-11 shrink-0 items-center justify-center rounded-md border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 lg:hidden"
           >
             {mobileSidebarOpen ? (
@@ -110,6 +120,7 @@ export default function Layout() {
             )}
           </button>
           <Link
+            ref={homeRef}
             to="/"
             className="mr-2 flex min-h-11 min-w-0 items-center truncate whitespace-nowrap text-base font-semibold tracking-tight sm:mr-10 sm:text-lg"
           >
@@ -128,12 +139,7 @@ export default function Layout() {
             aria-hidden="true"
             data-mobile-sidebar-backdrop
             className="fixed inset-x-0 bottom-0 top-14 z-40 bg-foreground/25 lg:hidden"
-            onClick={() =>
-              setMobileSidebarState({
-                open: false,
-                pathname: location.pathname,
-              })
-            }
+            onClick={() => setOpenedOn(null)}
           />
           <aside
             id="mobile-category-sidebar"
@@ -150,12 +156,7 @@ export default function Layout() {
                 ref={mobileSidebarCloseRef}
                 type="button"
                 aria-label="카테고리 메뉴 닫기"
-                onClick={() =>
-                  setMobileSidebarState({
-                    open: false,
-                    pathname: location.pathname,
-                  })
-                }
+                onClick={() => setOpenedOn(null)}
                 className="flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
               >
                 <X className="size-4.5" aria-hidden="true" />
@@ -163,12 +164,7 @@ export default function Layout() {
             </div>
             <div className="min-h-0 flex-1">
               <Sidebar
-                onNavigate={() =>
-                  setMobileSidebarState({
-                    open: false,
-                    pathname: location.pathname,
-                  })
-                }
+                onNavigate={() => setOpenedOn(null)}
               />
             </div>
           </aside>

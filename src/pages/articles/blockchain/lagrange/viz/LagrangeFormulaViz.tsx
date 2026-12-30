@@ -4,9 +4,9 @@ export default function LagrangeFormulaViz() {
   return (
     <MathVizFrame
       eyebrow="기저 값 확인"
-      title="각 기저는 자기 표본 위치에서만 1입니다"
-      description="각 위치에서 세 기저를 계산하면 하나만 1이고 나머지는 0입니다. 여기에 1·4·9를 곱해 더하면 그 위치의 기록이 남습니다."
-      note="분모가 0이 아닌 같은 체에서 계산합니다. F17의 표본 위치 0·1·2는 서로 다릅니다."
+      title="각 기저는 세 표본 위치 중 한 곳에서만 1이다"
+      description="한 표본 위치에서 세 기저의 값을 구하면 하나만 1이고 나머지는 0이다. 각 값에 차례로 1·4·9를 곱해 더하면 그 위치의 표본값만 남는다."
+      note="같은 체에서 계산하며 분모는 0이 아니어야 한다. F17에서 표본 위치 0·1·2는 서로 다르다."
     >
       <MathLedger
         items={[
@@ -20,7 +20,7 @@ export default function LagrangeFormulaViz() {
           {
             label: "합친 규칙",
             value: "L(x)=Σ yᵢℓᵢ(x)",
-            meaning: "세 기저에 1·4·9를 곱해 더합니다.",
+            meaning: "세 기저에 각각 1·4·9를 곱해 더한다.",
           },
         ]}
       />

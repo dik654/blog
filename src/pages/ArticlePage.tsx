@@ -2,6 +2,7 @@ import { Navigate, useParams, useLocation, useNavigationType } from "react-route
 import { Suspense, createElement, useLayoutEffect, useRef, type RefObject } from "react";
 import { categories, getArticle } from "@/content";
 import ArticleLayout from "@/components/ArticleLayout";
+import { keepArticlePosition } from "@/lib/article-position";
 import { focusArticleSection } from "@/lib/article-focus";
 import ArticleEvidenceRail from "@/components/articles/article-evidence-rail";
 import ArticleOnboarding from "@/components/ArticleOnboarding";
@@ -168,7 +169,9 @@ function ArticleHashAnchor({ returning }: { returning: RefObject<boolean> }) {
 
 export default function ArticlePage({ domain }: { domain: string }) {
   const returning = useArticleReturn();
-  const { search, hash } = useLocation();
+  const navigation = useNavigationType();
+  const entry = useLocation();
+  const { search, hash } = entry;
   const { category, article: articleSlug } = useParams<{
     category: string;
     article: string;
@@ -180,6 +183,11 @@ export default function ArticlePage({ domain }: { domain: string }) {
   const canonicalDomain = result ? domainOf(result.category.slug) : undefined;
   const isWrongDomain = Boolean(canonicalDomain && canonicalDomain !== domain);
   const articleBodyRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const body = articleBodyRef.current;
+    if (!body || entry.hash) return;
+    return keepArticlePosition(body, navigation === "POP");
+  }, [navigation, entry.key, entry.pathname, entry.search, entry.hash]);
   useDenseTermFlow(articleBodyRef, `${category ?? ""}/${articleSlug ?? ""}`);
 
   const ArticleComponent = articleComponents.get(
