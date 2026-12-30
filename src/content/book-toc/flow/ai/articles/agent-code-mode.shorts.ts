@@ -37,23 +37,23 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "찾기",
-      title: "창에는 검색 도구만 두고 정의를 찾아 싣는다",
+      title: "기존 도구 넷에 검색 도구를 더해 정의를 찾는다",
       subtitle: "2절 · 40번에 398,160 → 61,710",
       diagram: {
-        nodes: [req("테스트 고쳐 줘"), model("3개를 찾음"), box("search", "검색 도구", "앞부분 1,104", 0, 1, "accent"), box("store", "정의 창고", "60개 창 밖", 0, 2, "store")],
+        nodes: [req("앞부분 1,104"), model("정의 3개 추가"), box("search", "검색 도구", "기존 4개에 추가", 0, 1, "accent"), box("store", "정의 창고", "60개 창 밖", 0, 2, "store")],
         edges: [{ from: "req", to: "model" }, { from: "search", to: "req" }, { from: "store", to: "search", label: "450" }],
         pulses: [{ from: "store", to: "search", kind: "payload" }],
         highlight: ["search", "store"],
         zoom: ZOOM,
       },
       takeaway: "**검색 도구**가 정의 3개만 창으로 꺼낸다",
-      narration: "60개 정의는 요청에 실려 가되 창에는 들어가지 않고 정의 창고에 머문다. 모델이 검색 도구로 3개를 찾으면 450 token만 더해지고, 캐시 없는 40번 요청의 정의 몫은 398,160에서 61,710으로 줄어든다.",
+      narration: "모델은 기존 도구 넷과 검색 도구로 시작한다. 정의 창고에서 세 개를 찾으면 둘째 요청부터 450토큰이 더 든다. 캐시 없이 40번 계산하면 정의와 안내는 398,160토큰에서 61,710토큰으로 줄어든다.",
       mentions: ["검색 도구", "정의 창고", "모델"],
     },
     {
       label: "캐시",
       title: "앞부분이 그대로라 캐시가 유지된다",
-      subtitle: "3절 · 51,263.1 → 7,958.1",
+      subtitle: "3절 · 비용을 기본 단가로 환산한 토큰 수",
       diagram: {
         nodes: [req("테스트 고쳐 줘"), model("캐시로 읽음"), box("prefix", "캐시 앞부분", "1,104 그대로", 0, 1, "store"), box("found", "찾은 정의", "450 뒤에 붙음", 0, 2, "accent")],
         edges: [{ from: "req", to: "model" }, { from: "prefix", to: "req" }, { from: "found", to: "prefix", dir: "none" }],
@@ -62,7 +62,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "**찾은 정의**는 뒤에 붙어 앞부분을 깨지 않는다",
-      narration: "찾은 정의는 대화 중간에 붙으니 캐시 앞부분은 바뀌지 않는다. 5분 수명 캐시를 켠 40번 요청의 정의 몫은 전부 싣기 51,263.1, 찾아서 싣기 7,958.1이다(가정).",
+      narration: "찾은 정의는 대화 중간에 붙으니 캐시 앞부분은 바뀌지 않는다. 5분 수명 캐시로 40번 요청할 때 정의와 안내에 드는 비용을 기본 단가로 환산한다. 모두 실으면 51,263.1토큰, 검색하면 7,958.1토큰이다(가정).",
       mentions: ["찾은 정의", "캐시 앞부분"],
     },
     {
@@ -97,10 +97,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "비용",
-      title: "모델 통과가 231,000에서 400으로 준다",
+      title: "모델을 거치는 양이 231,000토큰에서 400토큰으로 줄어든다",
       subtitle: "6절 · 틀리면 750",
       diagram: {
-        nodes: [req("실패 기록 찾기"), model("400만 지남", "accent"), box("env", "실행 환경", "프로그램 250", 1, 1), box("retry", "다시 쓰기", "합계 750", 0, 1, "warn")],
+        nodes: [req("실패 기록 찾기"), model("400토큰", "accent"), box("env", "실행 환경", "프로그램 250", 1, 1), box("retry", "다시 쓰기", "합계 750", 0, 1, "warn")],
         edges: [{ from: "req", to: "model" }, { from: "env", to: "model", label: "요약 150" }, { from: "retry", to: "env", dir: "none" }],
         pulses: [{ from: "env", to: "model", kind: "payload" }],
         marks: [{ x: 2, y: 190, text: "직접 호출은 231,000", anchor: "start" }],
@@ -108,7 +108,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
       },
       takeaway: "모델 경계를 지나는 것은 **400 token**뿐이다",
-      narration: "프로그램 250과 요약 150을 더한 이 작업이 더하는 것 가운데 400 token만 모델을 지난다. 직접 호출은 231,000이고, 프로그램이 한 번 틀려 다시 쓰기를 해도 750에 그친다(가정).",
+      narration: "직접 호출하면 231,000토큰이 모델을 지난다. 프로그램을 쓰면 출력 250과 요약 입력 150을 더해 400토큰이다. 다시 쓰기 한 번과 오류 메시지를 합치면 750토큰이다(가정).",
       mentions: ["400", "다시 쓰기", "231,000", "모델"],
     },
     {

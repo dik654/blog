@@ -3,7 +3,7 @@ import { snakeFlow } from "./adapt-ontology-diagrams.ts";
 
 /** 4권 5부 19장 ‘결정 하나로 끝까지 따라간다’ 흐름. 부 그림의 19장 칸에서 확대한다(origin 222, 25).
  * 본문 대응: late-order-ontology-walkthrough. */
-const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델"], origin: { x: 222, y: 25 } }, [
+const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델", "결정 하나"], origin: { x: 222, y: 25 } }, [
   ["지연 주문", "SO-1042/2"],
   ["결정 하나", "화면까지"],
   ["네 가지 뜻", "20장"],

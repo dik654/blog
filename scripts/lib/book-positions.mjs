@@ -37,3 +37,32 @@ export function chapterChecks(routes, index, articles) {
   }
   return checks;
 }
+
+/** 권·부·장을 차례로 확대하는 책에서 모든 장면이 같은 부모 경로를 유지하는지 확인한다. */
+export function zoomPathIssues(entries) {
+  const issues = [];
+  for (const [key, entry] of Object.entries(entries)) {
+    const depth = ["book", "volume", "part", "chapter"].indexOf(entry.layer);
+    if (depth < 1) continue;
+    const paths = entry.spec.scenes.map((scene) => scene.diagram.zoom?.path);
+    const first = paths[0];
+    if (!Array.isArray(first) || first.length !== depth || !first.every((name) => typeof name === "string" && name.trim())) {
+      issues.push(key + " 확대 경로에 이름 " + depth + "개가 필요하다");
+      continue;
+    }
+    if (paths.some((path) => !Array.isArray(path) || path.length !== depth || first.some((name, i) => path[i] !== name))) {
+      issues.push(key + " 장면을 넘기면 확대 경로가 바뀐다");
+    }
+    if (entry.layer === "chapter") continue;
+    const layer = entry.layer === "volume" ? "part" : "chapter";
+    for (const { target } of entry.scenes) {
+      if (!target) continue;
+      const child = layer + ":" + target;
+      const path = entries[child]?.spec.scenes[0]?.diagram.zoom?.path;
+      if (!path || first.some((name, i) => path[i] !== name)) {
+        issues.push(child + " 확대 경로가 부모 그림의 이름 순서와 다르다 (" + first.join(" › ") + ")");
+      }
+    }
+  }
+  return issues;
+}

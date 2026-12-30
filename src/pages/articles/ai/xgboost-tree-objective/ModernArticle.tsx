@@ -26,7 +26,7 @@ export default function XGBoostTreeObjectiveArticle() {
           Row를 하나씩 보지 않고 leaf 안의 first·second derivative를 합친다. Regularization λ는 H가 작을 때 leaf weight가 지나치게 커지는 것을 눌러 준다.
         </LessonHeader>
         <p className="font-semibold">
-          그림을 보기 전에 세 가지를 먼저 예측해 보자.
+          잎의 값을 계산하고, 분할 이득으로 무엇까지 알 수 있는지 생각해 보자.
         </p>
         <ol className="list-decimal space-y-2 pl-6">
           <li>G=−6, H=2, λ=1이면 최적 leaf update는 −G/(H+λ)=2일까?</li>
@@ -98,7 +98,7 @@ export default function XGBoostTreeObjectiveArticle() {
         <LessonHeader
           number="01"
           eyebrow="Parent와 두 child 비교"
-          title="Split gain은 child score 합에서 parent score와 split cost를 뺀 값이다"
+          title="두 자식의 점수 합에서 부모 점수를 빼고, 그 차이의 절반에서 분할 비용을 뺀다"
           figure={<ShortExplainer spec={XG_GAIN} />}
         >
           Candidate threshold가 rows를 두 집합으로 나누면, 집합마다 최적 leaf score를 계산해 split 전 장부와 견준다.
@@ -112,7 +112,7 @@ export default function XGBoostTreeObjectiveArticle() {
         />
         <ExplainedFormula
           question="Child 두 항은 더하면서 parent 항과 γ는 왜 뺄까?"
-          idea="Split 뒤에 얻을 수 있는 두 leaf의 최적 score에서 split 전 leaf 하나의 score를 빼야 순수한 개선분만 남는다. γ는 leaf를 하나 더 만드는 데 드는 구조 비용이다."
+          idea="분할 뒤 두 잎의 점수 합에서 분할 전 잎의 점수를 뺀다. 이 차이에 2차 근사의 계수 ½을 곱하고, 잎을 하나 더 만드는 데 드는 구조 비용 γ를 뺀다."
           formula={String.raw`\operatorname{Gain}=\frac12\left[\frac{G_L^2}{H_L+\lambda}+\frac{G_R^2}{H_R+\lambda}-\frac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right]-\gamma`}
           annotatedFormula={String.raw`\begin{aligned}S_L&=\underbrace{G_L^2/(H_L+\lambda)}_{\text{left child 최적 score}}\\S_R&=\underbrace{G_R^2/(H_R+\lambda)}_{\text{right child 최적 score}}\\S_P&=\underbrace{(G_L+G_R)^2/(H_L+H_R+\lambda)}_{\text{split 전 parent score}}\\\operatorname{Gain}&=\underbrace{\tfrac12(S_L+S_R-S_P)-\gamma}_{\substack{\text{child 개선에서 parent와}\text{split cost를 제거}}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}S_L=\underbrace{G_L^2/(H_L+\lambda)}_{\text{left child 최적 score}}\\[9pt]S_R=\underbrace{G_R^2/(H_R+\lambda)}_{\text{right child 최적 score}}\\[9pt]S_P\\[8pt]=\underbrace{\begin{gathered}(G_L+G_R)^2\\[8pt]/(H_L+H_R+\lambda)\end{gathered}}_{\text{split 전 parent score}}\\[9pt]\operatorname{Gain}\\[8pt]=\underbrace{\tfrac12(S_L+S_R-S_P)-\gamma}_{\substack{\text{child 개선에서 parent와}\\[2pt]\text{split cost를 제거}}}\end{gathered}`}
           operations={[
@@ -127,7 +127,7 @@ export default function XGBoostTreeObjectiveArticle() {
               expression: String.raw`S_L+S_R-S_P`,
               annotation: [
                 "split 전 parent score를 빼",
-                "순수 objective improvement 계산",
+                "분할 전후의 점수 차이 계산",
               ],
             },
             {

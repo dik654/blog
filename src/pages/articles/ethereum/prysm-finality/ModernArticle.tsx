@@ -28,18 +28,18 @@ export default function ModernArticle() {
         <div>
           <p className="text-xs font-bold text-primary">이 글이 답할 질문</p>
           <h2 className="mt-2 break-keep text-3xl font-bold">
-            전체 active balance 96 중 64가 epoch 11 경계를 지지했을 때 Prysm은 왜 epoch 11이 아니라 epoch 10 checkpoint를 finalized로 기록할까?
+            표는 에포크 11에 모였는데 왜 10이 확정될까?
           </h2>
         </div>
         <PrysmFinalityFlowViz />
         <p>
-          설명용 상태에서 epoch 10 경계 block은 이미 justified됐고, 최근 justification history는 <code>0001</code>이며 오른쪽 끝을 bit 0으로 읽는다. 여기에 유효한 epoch 11 target vote의 effective balance 합이 64가 됐다고 두자.
+          에포크 10의 체크포인트는 이미 정당화(justified)된 상태라고 하자. 최근 네 번의 정당화 기록은 <code>0001</code>이다. 오른쪽 끝이 0번 비트다. 활동 중인 검증자의 유효 잔액 합계 96 중 에포크 11을 지지하는 표에 실린 잔액이 64에 이르렀다.
         </p>
         <p className="text-lg leading-8">
-          64/96은 epoch 11을 <strong>새 justified checkpoint</strong>로 만들지만, finalization은 그 값 하나를 다시 쓰는 일이 아니다. 한 칸 옮긴 four-bit history가 <code>0011</code>인지와 갱신 전 current justified checkpoint가 정확히 한 epoch 전인지를 함께 확인한 다음에야 epoch 10이 finalized로 올라간다.
+          64/96은 정당화에 필요한 3분의 2다. <strong>이번에 정당화되는 체크포인트는 에포크 11</strong>이다. 한 칸 옮긴 기록에 이번 표결을 넣으면 <code>0011</code>이 된다. 이 예에서 Prysm은 마지막 두 비트가 모두 1이고, 갱신 전에 정당화된 체크포인트가 정확히 한 에포크 전임을 확인한다. 이때 확정(finalized)되는 것은 에포크 10이다.
         </p>
         <p>
-          직전 <Link to="/cs/blockchain/prysm-forkchoice#overview">가지 선택 글</Link>이 현재 따라갈 head 하나를 고르는 과정이었다면, 여기서는 epoch-level participation이 되돌리기 어려운 checkpoint로 바뀌는 경로를 본다. Finality는 block body를 영구 보관했다는 뜻도, 애플리케이션 처리가 성공했다는 뜻도 아니다.
+          직전 <Link to="/cs/blockchain/prysm-forkchoice#overview">가지 선택 글</Link>에서는 지금 따라갈 블록 하나를 골랐다. 여기서는 에포크마다 표를 집계해 어느 체크포인트까지 확정하는지 알아본다. 최종성이 보장돼도 블록 본문의 영구 보관 여부나 애플리케이션의 처리 결과는 따로 확인해야 한다.
         </p>
         <ContentBoundary article="prysm-finality" />
         <PrysmFinalityLocator />

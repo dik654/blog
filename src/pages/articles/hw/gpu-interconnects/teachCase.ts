@@ -29,7 +29,7 @@ export const interconnectCase: HardwareTeachCase = {
   terms: [
     { role: "Host 주변 장치를 잇는 계층형 통로", name: "PCIe topology", boundary: "세대별 peak와 특정 slot pair가 실제로 달성하는 경로는 다르다." },
     { role: "GPU끼리 직접 잇는 고속 경로", name: "NVLink·NVSwitch", boundary: "장착돼 있다는 것과 해당 process가 실제로 그 경로를 썼다는 것은 구분한다." },
-    { role: "GPU와 network adapter의 물리적 가까움", name: "GPU–NIC locality·GPUDirect path", boundary: "가깝게 배치했다고 RDMA 설정과 collective 성공이 저절로 보장되지는 않는다." },
+    { role: "GPU와 network adapter의 물리적 가까움", name: "GPU–NIC locality", boundary: "두 장치가 가까워도 실제로 GPUDirect 경로를 쓰는지, RDMA 설정과 집합 통신이 제대로 작동하는지는 따로 확인한다." },
   ],
   next: "Topology matrix와 pairwise transfer를 대조한 다음, rank 배치와 node 밖 collective 결과까지 잇는다.",
 };

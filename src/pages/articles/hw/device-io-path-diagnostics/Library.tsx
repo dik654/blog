@@ -80,10 +80,10 @@ export default function Library() {
           scope="모두 설명용 가정이다. 한 방향, 헤더를 빼기 전의 천장이고 128b/130b 부호화로 계산했다."
           steps={[
             { label: "NIC 선속도", expression: "400 Gb/s ÷ 8 = 50 GB/s", result: "기대값 50 GB/s", reason: "비트를 바이트로 바꾼 값이고, 기대의 55%는 27.5 GB/s다." },
-            { label: "x16 슬롯", expression: "32 × 16 × 128/130 ÷ 8 ≈ 63.0 GB/s", result: "50 GB/s보다 큼", reason: "5세대 x16이면 슬롯이 병목이 아니므로 링크는 이 부진의 원인이 아니다." },
+            { label: "x16 슬롯", expression: "32 × 16 × 128/130 ÷ 8 ≈ 63.0 GB/s", result: "50 GB/s보다 큼", reason: "5세대 x16의 한 방향 상한이 50 GB/s보다 크므로 링크 폭만으로는 측정값을 설명할 수 없다." },
             { label: "x8 슬롯", expression: "32 × 8 × 128/130 ÷ 8 ≈ 31.5 GB/s", result: "27.5가 천장 안", reason: "x8이면 선속도의 63%가 천장이고, 측정 27.5는 그 천장의 87% 정도다." },
           ]}
-          conclusion="LnkSta가 x8이면 변수를 만지기 전에 원인을 찾은 것이고, x16이면 63.0 GB/s라는 천장 아래에서 다른 이유로 막힌 것이니 문지기 구간으로 올라간다."
+          conclusion="5세대에서 LnkSta가 x8이면 31.5 GB/s가 상한이라 기대값 50 GB/s에 닿을 수 없다. 측정값 27.5 GB/s와 이 상한 사이의 차이는 별도로 확인해야 한다. x16이면 상한이 63.0 GB/s이므로 다음 구간을 살핀다."
           caveats={["천장 대비 87%가 헤더와 프로토콜 비용으로 설명되는지는 이 글이 계산하지 않았다.", "한 NIC의 값이라 여러 NIC가 함께 돌 때의 합은 따로 봐야 한다."]}
         />
         <div className={PROSE}>

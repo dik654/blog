@@ -8,8 +8,8 @@ export default function AnthropicSseViz() {
   return (
     <ProviderFrame
       label="ANTHROPIC BLOCK STREAM"
-      title="SSE framing 뒤에 message와 content block lifecycle을 복원한다"
-      description="transport chunk를 event로 만든 뒤 block index별 text·thinking·tool input delta를 쌓고, 정상 stop에서 완료한다."
+      title="메시지와 블록의 경계를 어떻게 찾을까?"
+      description="전송 조각을 모아 SSE 이벤트를 읽는다. 블록 번호에 맞춰 텍스트, 추론 내용, 도구 입력의 변경분을 이어 붙이고 정상 종료를 확인한다."
       note="ping·error·unknown event를 처리하고, block stop이 없는 tool input은 executor에 넘기지 않는다."
     >
       <ProviderSteps

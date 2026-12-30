@@ -7,7 +7,7 @@ export const ARTICLE_FLOW_SPEC = {
   ...chain({
     tag: "기억 행렬",
     question: "기억을 어떻게 고칠까?",
-    zoom: { path: ["1권 이론", "넓히기", "긴 문맥"], origin: { x: 222, y: 99 } },
+    zoom: { path: ["1권 이론", "늘리고 바꾸기", "긴 문맥"], origin: { x: 222, y: 99 } },
     branch: true,
     nodes: [
       ["from", "선형·SSM", "15장의 칸"],

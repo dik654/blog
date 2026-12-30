@@ -19,7 +19,7 @@ export default function WeightDecayArticle() {
       <h2 className="mb-6 text-2xl font-bold">Weight decay는 parameter를 줄이는 update 경로다</h2>
       <WeightDecayMechanismViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="text-lg leading-8">먼저 current weight, data gradient, learning rate, decay coefficient를 따로 보자. Plain SGD에서는 L2 penalty와 direct shrink가 같은 식으로 정리되지만, adaptive optimizer에서는 두 경로가 달라진다.</p></div>
-      <p className="font-semibold">그림을 보기 전에 세 가지를 예측해 보자.</p><ol className="list-decimal space-y-2 pl-6"><li>w=10, η=.1, λ=.02, data gradient=3이면 다음 값은 9.68일까?</li><li>Data gradient가 0이어도 direct decay를 적용하면 9.98로 줄까?</li><li>Adaptive optimizer 안에 L2 gradient를 넣는 것과 AdamW의 direct shrink는 항상 같은 update일까?</li></ol><p>답을 차례로 적으면 <strong>예, 예, 아니요</strong>순이다. Task gradient 경로와 parameter를 직접 줄이는 경로는 나눠서 계산한다.</p><ContentBoundary article="weight-decay" />
+      <p className="font-semibold">가중치가 한 번 갱신될 때 얼마나 달라질지 예측해 보자.</p><ol className="list-decimal space-y-2 pl-6"><li>w=10, η=.1, λ=.02, data gradient=3이면 다음 값은 9.68일까?</li><li>Data gradient가 0이어도 direct decay를 적용하면 9.98로 줄까?</li><li>Adaptive optimizer 안에 L2 gradient를 넣는 것과 AdamW의 direct shrink는 항상 같은 update일까?</li></ol><p>답을 차례로 적으면 <strong>예, 예, 아니요</strong>순이다. Task gradient 경로와 parameter를 직접 줄이는 경로는 나눠서 계산한다.</p><ContentBoundary article="weight-decay" />
       <TermBreakdown title="Update를 이루는 네 값" items={[
         { term: "Weight w", description: "이번 step 직전의 trainable parameter다.", example: "한 scalar coordinate w=10을 추적한다." },
         { term: "Data gradient g", description: "Task loss가 weight를 어느 방향으로 바꾸려 하는지 나타낸다.", example: "g=3이면 positive direction을 줄이는 step이다." },

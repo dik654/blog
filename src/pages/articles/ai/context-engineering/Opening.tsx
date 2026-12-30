@@ -13,14 +13,14 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 테스트 고치기가 40턴을 넘기자 요청 하나가 6만 토큰이 됐다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 테스트를 40턴 동안 고치고 나니 다음 입력이 6만 토큰을 넘었다</h2>
         <ShortExplainer spec={CONTEXT_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             실패한 테스트 하나를 고쳐 달라는 일이 길어졌다. 파일을 읽고 고치고 테스트를 돌리다가 다른 곳이 깨져 다시 읽는 일이 마흔 번 이어졌는데, 토큰 장부를 찍어 보니 다음 요청에 실리는 입력이 60,954토큰이고 그중 48,000토큰이 지난 도구 결과였다.
           </p>
           <p className="leading-7">
-            그 무렵부터 모델이 초반에 정한 결정을 어기기 시작했다. 40턴째에 창에는 무엇이 얼마나 들어 있고, 덜어 낸다면 무엇부터 덜어 내야 할까? 위 그림의 여섯 장면은 숫자를 따라 그 답을 보인다.
+            그 무렵부터 모델이 초반에 정한 결정을 어기기 시작했다. 40턴을 마친 뒤 41번째 요청에는 무엇이 얼마나 들어 있고, 덜어 낸다면 무엇부터 덜어 내야 할까? 위 그림의 여섯 장면은 숫자를 따라 그 답을 보인다.
           </p>
         </div>
         <div className={PROSE}>

@@ -14,7 +14,7 @@ export default function Anthropic() {
   return (
     <section id="anthropic" className="mb-16 scroll-mt-20">
       <h2 className="text-2xl font-bold mb-6">
-        Anthropic adapter는 Messages API의 block stream을 내부 event로 바꾼다
+        Anthropic의 메시지 조각을 내부 이벤트로 바꾸는 과정
       </h2>
       <div className="not-prose mb-8">
         <AnthropicSseViz />

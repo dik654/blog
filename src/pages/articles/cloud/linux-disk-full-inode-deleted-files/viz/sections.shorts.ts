@@ -215,7 +215,7 @@ export const DISK_INODE_SHORT: ShortExplainerSpec = {
       subtitle: "df -h는 43%",
       diagram: { nodes: [N("app", "웹 서버", "세션 파일", 0, 0, "accent"), N("blk", "블록", "Use% 43%", 0, 1, "store"), N("ino", "inode", "차는 중", 1, 1)], edges: [go("app", "blk"), go("app", "ino")], pulses: [ask("app", "ino")], highlight: ["app"] },
       takeaway: "**블록**은 43%뿐이라 겉보기에는 넉넉하다",
-      narration: "웹 서버가 세션마다 4KiB 이하의 파일을 남겨 650만 개가 쌓인다. 블록은 43%다.",
+      narration: "웹 서버에 4KiB 이하의 세션 파일 650만 개가 쌓인다. 다른 파일과 디렉터리가 쓰는 inode도 53,600개다. 블록의 Use%는 43%다.",
       mentions: ["웹 서버", "블록"],
     },
     {

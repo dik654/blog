@@ -32,20 +32,20 @@ export function ProviderFrame({
   children: ReactNode;
 }) {
   return (
-    <figure data-viz="provider-contract" className="my-10 overflow-hidden rounded-xl border border-border/70 bg-card">
-      <div className="p-5 sm:p-7">
-        <figcaption className="max-w-3xl">
-          <span className="inline-flex rounded-full bg-foreground px-3 py-1 text-[11px] font-semibold tracking-wide text-background">
+    <figure data-viz="provider-contract" className="my-6 overflow-hidden sm:my-10 rounded-xl border border-border/70 bg-card">
+      <div className="flex flex-col p-3 sm:block sm:p-7">
+        <figcaption className="contents max-w-3xl sm:block">
+          <span className="inline-flex self-start rounded-full bg-foreground px-3 py-1 text-[11px] font-semibold tracking-wide text-background">
             {label}
           </span>
-          <h4 className="mt-3 text-lg font-bold tracking-tight text-foreground sm:text-xl">
+          <h4 className="mt-2 text-base font-bold sm:mt-3 tracking-tight text-foreground sm:text-xl">
             {title}
           </h4>
-          <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+          <p className="order-last mt-3 text-sm sm:mt-1.5 leading-6 text-muted-foreground">
             {description}
           </p>
         </figcaption>
-        <div className="mt-7">{children}</div>
+        <div className="mt-3 min-w-0 sm:mt-7">{children}</div>
       </div>
       <div className="border-t border-border/70 bg-muted/30 px-5 py-3 text-xs leading-5 text-muted-foreground sm:px-7">
         {note}

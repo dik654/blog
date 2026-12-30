@@ -41,7 +41,7 @@ export const CACHE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "첫 쓰기",
-      title: "첫 턴에 앞부분을 캐시에 쓴다",
+      title: "처음 세는 요청은 2,454토큰을 전부 저장한다",
       subtitle: "쓰기는 기본 입력값의 1.25배다",
       diagram: {
         nodes: [
@@ -58,7 +58,7 @@ export const CACHE_SHORT: ShortExplainerSpec = {
         highlight: ["cache"],
       },
       takeaway: "첫 턴은 **쓰기 ×1.25**로 조금 더 낸다",
-      narration: "첫 턴에 모델 쪽이 앞부분을 캐시에 저장한다. 쓰는 값은 기본 입력값의 1.25배로 약간 비싸다(5분 수명 기준).",
+      narration: "이 예에서는 앞 장의 두 번째 요청부터 센다. 모델 쪽이 954토큰에 첫 기록 1,500토큰을 더한 2,454토큰을 캐시에 저장한다. 쓰는 값은 기본 입력값의 1.25배로 약간 비싸다(5분 수명 기준).",
       mentions: ["캐시", "쓰기 ×1.25"],
     },
     {

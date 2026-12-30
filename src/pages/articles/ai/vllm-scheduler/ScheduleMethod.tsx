@@ -107,7 +107,7 @@ n_r^{need} &= \max\!\left(0,\;n_r^{target}-n_r^{computed}\right) \\
         className="scroll-mt-20"
       >
         <h2 className="mb-6 text-2xl font-bold">
-          8. 원문에서 12가 4로, 다시 3으로 주는 자리
+          8. 실행 중인 요청에 남은 9개가 4개, 다시 3개로 줄어드는 과정
         </h2>
         <ShortExplainer spec={VS_SOURCE} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

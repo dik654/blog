@@ -258,7 +258,7 @@ export const RDMA_SPRAY_REORDER_SHORT: ShortExplainerSpec = {
       subtitle: "받는 쪽이 크레딧을 나눈다",
       diagram: {
         nodes: [S("보내는 중", "muted", "송신 A"), { id: "s2", label: "송신 B", role: "보내는 중", x: C[1], y: R[0], tone: "muted" }, D("크레딧을 나눠 줌", "accent")],
-        edges: [{ from: "s", to: "d" }, { from: "s2", to: "d" }, { from: "d", to: "s", dashed: true }],
+        edges: [{ from: "s", to: "d", dir: "both" }, { from: "s2", to: "d", dir: "both" }],
         pulses: [{ from: "d", to: "s", kind: "request", label: "크레딧" }, { from: "d", to: "s2", kind: "request", delay: 0.4 }],
         highlight: ["d"],
       },

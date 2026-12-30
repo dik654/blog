@@ -15714,10 +15714,10 @@ export const ARTICLE_LEARNING: Readonly<
         id: "functional-gradient-boosting",
         sectionId: "functional-gradient",
         intuition:
-          "현재 답에서 loss가 줄어드는 sample별 방향을 새 정답표로 삼아 tree가 근사한다.",
+          "각 사례에서 예측값을 어느 쪽으로 바꾸면 손실이 줄어드는지 구한다. 이때 구한 의사 잔차를 새 트리의 목표로 삼는다.",
         workedExample:
-          "y=7,F=4,h=2.4,η=.2면 squared residual은 3, 새 score는 4.48이다.",
-        boundary: "Squared loss 밖에서는 residual이 y−F와 다르다.",
+          "목표값이 7이고 예측값이 4면 잔차는 3, 잔차의 제곱은 9다. 제곱 오차의 절반을 손실로 쓰면 의사 잔차는 3이다. 새 트리의 출력이 2.4이고 학습률이 0.2라면 예측값은 4 + 0.2 × 2.4 = 4.48이 된다.",
+        boundary: "손실에 따라 의사 잔차가 목표값과 예측값의 차이와 다를 수 있다.",
       },
       {
         id: "boosting-shrinkage-early-stopping",
@@ -15791,28 +15791,28 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Squared loss에서 y=7,F=4의 pseudo-residual은 얼마인가?",
+        question: "목표값 7과 예측값 4에서 잔차의 제곱은 얼마인가? 제곱 오차의 절반을 손실로 쓰면 의사 잔차는 얼마인가?",
         answerChecklist: [
-          "current score four",
-          "target seven",
-          "negative derivative",
-          "residual three",
-          "squared special case",
-          "not general",
+          "잔차는 7 − 4 = 3이다.",
+          "잔차의 제곱은 3 × 3 = 9다.",
+          "손실은 9의 절반인 4.5다.",
+          "예측값에 대한 손실의 기울기는 4 − 7 = −3이다.",
+          "부호를 바꾸면 의사 잔차는 3이다.",
+          "다른 손실에서는 의사 잔차가 잔차와 다를 수 있다.",
         ],
         requiredConcepts: ["functional-gradient-boosting"],
         sectionId: "functional-gradient",
       },
       {
         level: "basic",
-        question: "h=2.4,η=.2일 때 F=4의 새 score는 얼마인가?",
+        question: "현재 예측값이 4다. 새 트리의 출력이 2.4이고 학습률이 0.2라면 새 예측값은 얼마인가?",
         answerChecklist: [
-          "multiply .2",
-          "update .48",
-          "add to four",
-          "4.48",
-          "shrinkage",
-          "tree approximation",
+          "트리는 목표로 삼은 의사 잔차 3을 2.4로 근사했다.",
+          "트리의 출력에 학습률을 곱한다.",
+          "이번에 더할 값은 0.2 × 2.4 = 0.48이다.",
+          "기존 예측값 4에 0.48을 더한다.",
+          "새 예측값은 4.48이다.",
+          "학습률이 작을수록 한 번에 바꾸는 폭이 작아진다.",
         ],
         requiredConcepts: [
           "functional-gradient-boosting",
@@ -16022,12 +16022,12 @@ export const ARTICLE_LEARNING: Readonly<
         level: "basic",
         question: "Split gain의 child·parent·γ 항은 각각 어떤 역할을 할까?",
         answerChecklist: [
-          "left score",
-          "right score",
-          "add children",
-          "subtract parent",
-          "subtract split cost",
-          "positive candidate",
+          "왼쪽 자식 점수와 오른쪽 자식 점수를 각각 구한다.",
+          "두 자식의 점수를 더한다.",
+          "부모 점수를 뺀다.",
+          "그 차이에 ½을 곱한다.",
+          "분할 비용 γ를 뺀다.",
+          "이득이 양수인 분할만 후보로 남긴다.",
         ],
         requiredConcepts: ["xgboost-second-order-gain"],
         sectionId: "split-gain",
@@ -16142,7 +16142,7 @@ export const ARTICLE_LEARNING: Readonly<
     entryNote:
       "Table의 row·column·tree leaf를 서로 다른 비용 축으로 정의한다.",
     coreIdea:
-      "LightGBM은 GOSS로 split-statistic rows, EFB로 sparse columns, leaf-wise growth로 다음 split budget을 줄이며, 축마다 sampling variance·collision·deep-branch 경계가 있다.",
+      "LightGBM은 분할 후보를 평가할 때 GOSS로 살펴볼 행을 줄이고 EFB로 희소한 열을 묶는다. 잎 중심 성장에서는 분할 횟수가 같아도 이득이 가장 큰 잎부터 나눈다. 표본에 따른 변동과 열의 충돌, 한쪽 가지의 과적합을 각각 살펴본다.",
     assumedKnowledge: [],
     introducedHere: [
       {
@@ -59837,7 +59837,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "작업실에서 내보낼 보고서의 열·행·byte·가림·출처를 미리 정한다.",
         workedExample:
-          "team,count,url만 50 rows·32 KiB로 돌려주고 source ID와 truncation flag를 붙인다.",
+          "표에는 team, count, topIssueUrl만 담는다. 최대 50행과 32 KiB를 모두 지키고 원본을 가져온 호출의 ID와 결과가 잘렸는지도 함께 기록한다.",
         boundary:
           "Schema-valid라고 factual·complete·authorized라는 뜻은 아니다.",
       },
@@ -181953,7 +181953,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "이사 트럭 16대를 짐 하나에 어떻게 배정할지의 문제와 같다. 짐을 잘게 나눠 모두에 싣게 할지, 두 조로 나눠 두 집을 동시에 옮길지가 mesh다.",
         workedExample:
-          "16 GPU에 70B를 놓는 mesh에는 TP 16, TP 8 × PP 2, TP 8 × DP 2가 있다. GPU당 weight는 8.75 GB 또는 17.5 GB로 비슷한데, node 경계를 지나는 양은 8.4 ms어치, 1 MB, 0으로 다르다.",
+          "70B 모델을 GPU 16장에 배치한다. 통신과 계산을 겹치지 않을 때 토큰 하나에 걸리는 시간은 TP 16에서 11 ms, TP 8 × PP 2와 TP 8 × DP 2에서 각각 약 6.3 ms다. 마지막 구성은 요청을 두 복제본에 나눠 처리한다.",
         boundary:
           "mesh는 degree의 조합일 뿐 어느 물리 GPU가 어느 좌표인지는 정하지 않으므로, mesh만으로는 통신량이 확정되지 않는다.",
       },
@@ -181963,7 +181963,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "같은 건물 안의 복도와 건물 사이의 도로를 떠올리면 된다. 안에서는 누구에게나 빨리 오가지만, 밖으로 나가려면 문을 지나야 하고 훨씬 느리다.",
         workedExample:
-          "Hopper NVSwitch 도메인은 GPU당 900 GB/s · α 약 5 μs, 400 Gb/s InfiniBand는 방향당 50 GB/s · α 약 15 μs여서 1 MB all-reduce가 7 μs와 52 μs로 갈린다.",
+          "1 MB를 합산할 때 노드 안의 TP 8은 대역폭 900 GB/s와 시작 지연 5 μs를 가정하면 약 7 μs가 걸린다. 두 노드에 걸친 TP 16은 50 GB/s와 15 μs를 가정하면 52.5 μs가 걸린다.",
         boundary:
           "NVL72 같은 rack 급 NVLink 도메인은 node 경계가 8장이 아니다. InfiniBand의 GPU당 대역폭은 adapter 수와 rail 구성에 따라 달라져 사양표 값이 아니다.",
       },
@@ -181973,7 +181973,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "자주 이야기해야 하는 팀원은 같은 방에 앉히고, 가끔 보고만 하는 팀은 다른 층에 두는 자리 배치와 같다.",
         workedExample:
-          "TP 8 × PP 2에서 TP 그룹을 node 0의 GPU 0~7에 모으면 node 경계를 지나는 것은 stage 경계의 1 MB뿐이다. GPU 0~3과 8~11로 걸치면 layer마다의 all-reduce가 InfiniBand를 지나 후보 A와 같은 8.4 ms가 된다.",
+          "TP 8 × PP 2에서 각 TP 그룹을 한 노드에 모으면 두 단계 사이에 1 MB만 노드 간에 전송한다. 두 그룹 모두 노드에 걸쳐 놓으면 합산 통신에 50 μs씩 160번, 토큰당 8.0 ms가 든다. TP 16의 8.4 ms에 가깝다.",
         boundary:
           "runtime의 기본 rank 배정이 언제나 host 순서라는 보장은 없으므로, 기동 log의 rank·host 대응을 확인하기 전에는 placement가 맞다고 말할 수 없다.",
       },
@@ -181991,9 +181991,9 @@ export const ARTICLE_LEARNING: Readonly<
         id: "comm-to-compute-ratio-bottleneck",
         sectionId: "overlap-bottleneck",
         intuition:
-          "회의 시간이 작업 시간보다 길어지면 사람을 더 뽑아도 일이 빨라지지 않는 것과 같다.",
+          "통신과 계산을 겹치지 못한다면 계산에서 아낀 시간과 통신에 더 든 시간을 비교한다.",
         workedExample:
-          "후보 C는 통신 1.1 ms 대 계산 5.2 ms로 R = 0.21이라 GPU가 병목이다. 후보 A는 8.4 대 2.6으로 R = 3.2라 link가 병목이며, GPU가 두 배인데도 token당 시간은 더 길다.",
+          "두 구성 모두 GPU 16장을 쓴다. 모델 한 벌에 8장을 쓰는 C는 통신 대 계산 비율이 1.1 / 5.2 ≈ 0.21이고, 16장을 쓰는 A는 8.4 / 2.6 ≈ 3.2다. 통신과 계산을 겹치지 않으면 토큰당 시간은 C가 6.3 ms, A가 11 ms다.",
         boundary:
           "R은 step 평균이므로 prefill과 decode를 섞은 batch에서는 phase별로 따로 재야 한다. R이 낮아도 routing이나 bubble 때문에 throughput이 안 오를 수 있다.",
       },
@@ -182074,12 +182074,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "NVSwitch 도메인과 InfiniBand의 대역폭·latency 차이를 수치로 적고, 1 MB all-reduce 한 번의 시간은 두 계층에서 각각 얼마인지 비교해 보자.",
+          "노드 안의 TP 8과 두 노드에 걸친 TP 16을 비교한다. NVSwitch와 InfiniBand에 각각 어떤 대역폭과 시작 지연을 가정했는가? 1 MB를 한 번에 합산하는 데 얼마나 걸릴까?",
         answerChecklist: [
-          "900 vs 50 GB/s",
-          "18 배",
-          "α 5 vs 15 μs",
-          "7 μs vs 52 μs",
+          "NVSwitch는 900 GB/s, InfiniBand는 50 GB/s로 가정한다.",
+          "대역폭 차이는 18배다.",
+          "시작 지연은 각각 5 μs와 15 μs다.",
+          "TP 8은 약 7 μs, TP 16은 52.5 μs다.",
         ],
         requiredConcepts: ["node-boundary-fabric-tiers"],
         sectionId: "fabric-tiers",
@@ -182100,8 +182100,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "70B FP16을 16 GPU에 놓는 세 mesh 후보의 node 경계 통신량과 TPOT을 비교하면 어느 것이 답일까?",
-        answerChecklist: ["A 8.4 ms", "B 1 MB 한 번", "C 0 byte", "C 6.3 ms"],
+          "70B FP16 모델을 GPU 16장에 배치한다. A, B, C에서 노드 사이에 어떤 통신이 일어나고 토큰 하나를 만드는 데 각각 얼마가 걸리는가? 요청이 충분할 때 두 복제본으로 나눠 처리할 수 있는 구성은 무엇인가?",
+        answerChecklist: [
+          "A는 노드 사이에서 160번 합산한다. 8.4 ms + 2.6 ms = 11 ms다.",
+          "B는 두 단계 사이에 1 MB를 한 번 보낸다. 0.035 ms + 1.1 ms + 5.2 ms ≈ 6.3 ms다.",
+          "C는 토큰을 생성할 때 노드 간 통신이 없다. 1.1 ms + 5.2 ms = 6.3 ms다.",
+          "C는 두 복제본이 서로 다른 요청을 동시에 처리할 수 있다.",
+        ],
         requiredConcepts: [
           "topology-aware-shard-placement",
           "parallelism-mesh-strategy",
@@ -182124,12 +182129,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "통신 대 계산 비율 R은 어떻게 정의하며, R이 1을 넘으면 왜 GPU를 늘려도 빨라지지 않을까?",
+          "통신 대 계산 비율 R이 1을 넘으면 무엇을 알 수 있는가? 통신과 계산을 겹치지 않을 때 후보 A가 C보다 토큰을 늦게 만드는 이유를 설명해 보자.",
         answerChecklist: [
-          "T_comm / T_comp",
-          "병목이 link 로 이동",
-          "후보 A 3.2",
-          "후보 C 0.21",
+          "R은 통신 시간을 계산 시간으로 나눈 값이다. 1을 넘으면 통신이 더 오래 걸린다.",
+          "두 후보 모두 GPU 16장을 쓰지만 모델 한 벌에 쓰는 GPU는 A가 16장, C가 8장이다.",
+          "후보 A는 R ≈ 3.2이고, 후보 C는 R ≈ 0.21이다.",
+          "A가 계산에서 아끼는 2.6 ms보다 통신에 더 드는 7.3 ms가 크다. 토큰당 시간은 11 ms와 6.3 ms다.",
         ],
         requiredConcepts: ["comm-to-compute-ratio-bottleneck"],
         sectionId: "overlap-bottleneck",
@@ -182137,12 +182142,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "TP 8 × PP 2 mesh에서 TP 그룹이 두 node에 걸치도록 rank가 배정되면 통신량은 어떻게 변할까? 계산해 보고 점검 방법도 제시해 보자.",
+          "TP 8 × PP 2에서 두 TP 그룹이 모두 두 노드에 걸친다. 1 MB씩 160번 합산할 때의 통신 시간만 계산해 TP 16과 비교해 보자. 실제 배치는 어디에서 확인할까?",
         answerChecklist: [
-          "all-reduce 가 InfiniBand",
-          "8.4 ms",
-          "후보 A 와 동일",
-          "기동 log 의 rank·host",
+          "두 노드를 잇는 InfiniBand에서 1 MB를 보내는 데 20 μs가 걸리고 시작 지연은 15 μs다.",
+          "TP 8의 합산 한 번에 15 + 2 × (7/8) × 20 = 50 μs, 160번에 8.0 ms가 걸린다.",
+          "TP 16은 한 번에 52.5 μs, 160번에 8.4 ms다. 단계 사이의 전송은 따로 센다.",
+          "시작 로그에서 각 프로세스 번호(rank)에 배정한 호스트와 GPU를 확인한다.",
         ],
         requiredConcepts: [
           "topology-aware-shard-placement",
@@ -184607,12 +184612,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Layer 32개 중 4개(1/8)만 attention으로 남기는 hybrid에서 총 KV byte는 전부 attention일 때보다 몇 배 줄어드는가?",
+          "6절에서는 32층 중 4층(1/8)에 키와 값(KV)을, 28층에 상태 행렬을 저장한다. 두 저장량의 합은 모든 층에 KV를 남길 때의 약 몇 분의 일인가?",
         answerChecklist: [
-          "4×32 MiB=128 MiB",
-          "28×64 KiB≈1.75 MiB",
-          "약 130 MiB",
-          "1 GiB 대비 약 8배",
+          "토큰 65,536개를 처리할 때 층마다 128차원 헤드 하나씩만 비교한다. 정규화 벡터는 뺀다.",
+          "FP16 KV는 4×32 MiB = 128 MiB다.",
+          "FP32 상태 행렬은 28×64 KiB = 1.75 MiB다.",
+          "합계는 129.75 MiB로 약 130 MiB다. 모든 층에 KV를 남길 때 드는 1 GiB의 약 8분의 1이다.",
         ],
         requiredConcepts: ["hybrid-sequence-architecture"],
         sectionId: "hybrid",
@@ -184652,12 +184657,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "d=128 state 용량 16,384와 needle-in-a-haystack benchmark는 어떤 관계이며, 이 benchmark가 일반 자연어 문맥보다 압축 손실을 더 잘 드러내는 이유는 무엇인가?",
+          "d=128일 때 상태 행렬의 원소 수와 간섭 없이 구분할 수 있는 키·값 쌍의 수는 각각 얼마인가? 긴 글에서 특정 정보를 찾는 평가(needle-in-a-haystack)는 왜 일반 문장보다 압축 손실을 잘 드러내는가?",
         answerChecklist: [
-          "용량 약 16,384",
-          "무작위 사실은 중복이 적음",
-          "정보량이 용량에 근접",
-          "겹침 확률 증가",
+          "상태 행렬의 원소는 128×128 = 16,384개다.",
+          "서로 직교하는 키를 쓰는 예에서 간섭 없이 구분하는 쌍은 약 128개다.",
+          "무작위 UUID나 서로 무관한 사실은 일반 문장보다 중복이 적다.",
+          "정보량이 상태의 저장 용량에 가까워지면 값이 섞여 원하는 정보를 찾기 어려워진다.",
         ],
         requiredConcepts: ["retrieval-compression-tradeoff"],
         sectionId: "tradeoff",
@@ -190358,7 +190363,7 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "tf-idf",
         intuition: "한 문서의 반복 횟수에 corpus에서의 희귀도를 곱한다.",
         workedExample:
-          "N=3, df(충전)=df(오류)=2이면 ln(3/2)=0.4055다. D1은 (2+1)×0.4055=1.2164, D3은 (1+1)×0.4055=0.8109다.",
+          "N=3, df(충전)=df(오류)=2이면 IDF는 ln(3/2)로 약 0.4055다. D1은 (2+1)×ln(3/2)≈1.2164, D3은 (1+1)×ln(3/2)≈0.8109다.",
         boundary:
           "Raw TF는 반복을 선형으로 키우고 문서 길이를 고려하지 않는다.",
       },
@@ -190428,7 +190433,7 @@ export const ARTICLE_LEARNING: Readonly<
         level: "basic",
         question:
           "N=3, df=2일 때 TF-IDF용 ln(N/df)는 얼마이고 D1의 점수는 얼마인가?",
-        answerChecklist: ["idf=ln(3/2)=0.4055", "TF 합=3", "D1=1.2164"],
+        answerChecklist: ["idf=ln(3/2)≈0.4055", "TF 합=3", "D1=3×ln(3/2)≈1.2164"],
         requiredConcepts: ["bag-of-words-tf-idf"],
         sectionId: "tf-idf",
       },
@@ -271252,7 +271257,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "너무 자신 있게 말하는 사람의 말을 일정 비율로 깎아 듣는 것과 같다. 깎는 비율은 질문 종류마다 다르다.",
         workedExample:
-          "noul:2의 T 1.983으로 logit 차이 2.0을 나누면 1.008이 되어 0.881이 0.733으로 내려간다.",
+          "noul:2의 온도 T가 약 1.9834다. 이 값으로 logit 차이 2.0을 나누면 약 1.008이 되어 0.881이 0.733으로 내려간다.",
         boundary:
           "choice:11+의 출시값 0.1006은 0.24를 0.9999로 부풀려서 0.5로 묶이며, 그래도 0.4993이라 문턱으로 쓰면 안 된다.",
       },
@@ -271348,10 +271353,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "noul:2 칸의 temperature 1.983을 logit 차이 2.0에 적용하면 예일 확률이 얼마에서 얼마로 바뀌는가?",
+          "noul:2 칸의 온도 1.9834를 logit 차이 2.0에 적용하면 예일 확률이 얼마에서 얼마로 바뀌는가?",
         answerChecklist: [
           "σ(2.0) = 0.881",
-          "2.0 ÷ 1.983 = 1.008",
+          "2.0 ÷ 1.9834 ≈ 1.008",
           "σ(1.008) = 0.733",
         ],
         sectionId: "calibration",
@@ -271644,7 +271649,7 @@ export const ARTICLE_LEARNING: Readonly<
         id: "inode-exhaustion",
         sectionId: "inode-exhaustion",
         intuition: "기록 카드 수를 포맷할 때 정해 두었으므로, 작은 파일이 아주 많으면 칸은 남아도 카드가 먼저 떨어진다.",
-        workedExample: "100GiB ÷ 16,384 byte = inode 6,553,600개, 손익분기는 16KiB다. 4KiB 이하 세션 파일이 650만 개면 블록 43%에서 IUse% 100%가 된다.",
+        workedExample: "100GiB ÷ 16,384 byte = inode 6,553,600개, 손익분기는 16KiB다. 4KiB 이하 세션 파일 650만 개에 기존 파일과 디렉터리 몫 53,600개를 더하면 블록 Use%가 43%일 때 IUse%는 100%다.",
         boundary: "inode 비율은 포맷 뒤 바꿀 수 없어 근본 조치는 재포맷이나 저장 구조 변경이다. 다른 파일시스템은 inode를 다르게 만든다.",
         causalTrace: {
           answer: "평균 파일 크기가 bytes-per-inode보다 작으면 inode가 블록보다 먼저 바닥난다.",
@@ -273090,7 +273095,7 @@ export const ARTICLE_LEARNING: Readonly<
         id: "kubernetes-node-allocatable",
         sectionId: "allocatable",
         intuition: "노드 스펙 전부를 Pod에 줄 수는 없다. kubelet·OS 몫과 '여기 아래면 쫓아낸다'는 하한을 미리 빼 둔 숫자가 Pod의 상한이다.",
-        workedExample: "32Gi·16 CPU 노드에 kubeReserved 2Gi·1000m, systemReserved 1Gi·500m, evictionHard 500Mi면 Allocatable은 32 − 3 − 0.5 = 28.5Gi, 16 − 1.5 = 14.5 CPU다. 아무 설정이 없어도 memory.available 100Mi는 기본으로 빠진다.",
+        workedExample: "32Gi·16 CPU 노드에서 kubeReserved는 2Gi·1000m, systemReserved는 1Gi·500m이다. evictionHard는 500Mi다. Allocatable 메모리는 (32 − 3) × 1,024 − 500 = 29,196Mi로 약 28.5Gi다. CPU는 16 − 1.5 = 14.5다. 아무 설정이 없어도 memory.available 100Mi는 기본으로 빠진다.",
         boundary: "CPU에는 eviction 하한이 없다. enforceNodeAllocatable 기본값 [pods]는 Pod cgroup 합에만 강제하고, 예약 몫의 cgroup 강제는 따로 켜야 한다.",
       },
       {
@@ -273143,7 +273148,7 @@ export const ARTICLE_LEARNING: Readonly<
       { label: "04 그 뒤의 두 경로", relation: "노드가 모자랄 때의 eviction 순서와 들어오기 전의 admission 거절을 본다.", concepts: ["node-pressure-eviction-order", "limitrange-resourcequota-admission"] },
     ],
     exercises: [
-      { level: "basic", question: "32Gi·16 CPU 노드에 kubeReserved {2Gi, 1000m}, systemReserved {1Gi, 500m}, evictionHard memory.available 500Mi일 때 Allocatable 메모리와 CPU는 얼마인가?", answerChecklist: ["32 − 2 − 1 − 0.5 = 28.5Gi", "16 − 1 − 0.5 = 14.5 CPU", "CPU에는 eviction 하한 없음"], requiredConcepts: ["kubernetes-node-allocatable"], sectionId: "allocatable" },
+      { level: "basic", question: "32Gi·16 CPU 노드에 kubeReserved {2Gi, 1000m}, systemReserved {1Gi, 500m}, evictionHard memory.available 500Mi일 때 Allocatable 메모리와 CPU는 얼마인가?", answerChecklist: ["(32 − 2 − 1) × 1,024 − 500 = 29,196Mi ≈ 28.5Gi", "16 − 1 − 0.5 = 14.5 CPU", "CPU에는 eviction 하한 없음"], requiredConcepts: ["kubernetes-node-allocatable"], sectionId: "allocatable" },
       { level: "basic", question: "Allocatable 14,500m 노드에 requests 합 14,000m이 있고 실제 사용은 2,900m이다. requests 1,000m Pod가 오면 fit.go는 어떻게 판정하는가?", answerChecklist: ["비교는 1,000 > 14,500 − 14,000 = 500", "Insufficient cpu", "사용량 2,900m은 입력이 아님", "500m이면 통과"], requiredConcepts: ["scheduler-requests-sum-fit"], sectionId: "scheduling-sum" },
       { level: "basic", question: "requests만 적은 Pod, requests = limits를 cpu·memory 모두 적은 Pod, 아무것도 안 적은 Pod의 QoS class는 각각 무엇인가?", answerChecklist: ["Burstable", "Guaranteed", "BestEffort", "모든 컨테이너가 조건을 만족해야 Guaranteed"], requiredConcepts: ["kubernetes-qos-class-rules"], sectionId: "names" },
       { level: "basic", question: "limit 500m 컨테이너의 cpu.max 값은 무엇이고, 스레드 1개·4개가 쉬지 않고 돌 때 100ms 주기 안에서 quota가 끝나는 시각은 각각 언제인가?", answerChecklist: ["50000 100000", "1개: 50ms", "4개: 12.5ms", "평균은 둘 다 0.5 CPU"], requiredConcepts: ["cpu-limit-cfs-quota-throttling"], sectionId: "cpu-throttle" },
@@ -287836,7 +287841,7 @@ export const ARTICLE_LEARNING: Readonly<
         id: "added-token-embedding-row",
         sectionId: "add",
         intuition: "사물함 번호가 곧 토큰 번호여서 새 번호에는 빈 사물함이 필요하다.",
-        workedExample: "151,936 − 151,669 = 267이라 토큰 2개는 들어가고, 500개는 152,169 − 151,936 = 233줄이 모자라며 500 × 4,096 × 2 = 4,096,000개가 늘어난다.",
+        workedExample: "151,936 − 151,669 = 267이라 토큰 2개는 그대로 들어간다. 토큰 500개가 쓸 매개변수는 500 × 4,096 × 2 = 4,096,000개다. 두 표에 부족한 152,169 − 151,936 = 233줄씩만 더하면 233 × 4,096 × 2 = 1,908,736개가 늘어난다.",
         boundary: "config.json의 값을 읽은 것이며 이 서버에서 모델을 올려 확인하지 않았다.",
       },
       {
@@ -291680,7 +291685,7 @@ export const ARTICLE_LEARNING: Readonly<
         id: "small-model-breakeven-volume",
         sectionId: "wins",
         intuition: "학생 서버는 고정비라서 호출이 많을수록 건당 값이 줄어든다.",
-        workedExample: "교사 한 건 $0.00256, 서버 월 $300이면 $300 ÷ $0.00256 ≈ 117,188건에서 같아지고, 400,000건이면 $1,024 대 $300이다.",
+        workedExample: "교사 한 건 $0.00256, 서버 월 $300이면 $300 ÷ $0.00256 = 117,187.5이므로 117,188건부터 학생 서버가 싸다. 400,000건이면 $1,024 대 $300이다.",
         boundary: "단가와 서버 값은 설명용 가정이며, 일회성 비용과 재학습·평가 비용은 따로 더해야 한다. 두 연구는 초록만 읽었다.",
       },
     ],

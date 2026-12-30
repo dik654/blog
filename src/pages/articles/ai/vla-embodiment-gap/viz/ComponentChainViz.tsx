@@ -6,7 +6,7 @@ import SceneShell from "./SceneShell";
  * 단계별 성공률 90%·80%와 시도 100번은 설명용 가정이며, 곱셈은 단계 실패가 서로 독립이라는 가정입니다.
  * 90%: 100 → 90 → 81 → 72.9(그림 73)   80%: 100 → 80 → 64 → 51.2(그림 51)
  */
-const STAGES = ["VLM 인식", "navigation", "grasp"] as const;
+const STAGES = ["인식", "이동", "집기"] as const;
 const TRIALS = 100;
 const STAGE_COLORS: readonly string[] = ["#dc2626", "#d97706", "#7c3aed"];
 const SUCCESS = "#16a34a";
@@ -27,8 +27,8 @@ function cells(p: number, upto: number) {
 
 const SCENES = [
   { p: 0.9, upto: 1, label: "VLM 인식만", summary: "100번 중 90번 (가정)" },
-  { p: 0.9, upto: 2, label: "+ navigation", summary: "0.9 × 0.9 = 81%" },
-  { p: 0.9, upto: 3, label: "+ grasp", summary: "0.9³ = 72.9%" },
+  { p: 0.9, upto: 2, label: "이동까지", summary: "0.9 × 0.9 = 81%" },
+  { p: 0.9, upto: 3, label: "집기까지", summary: "0.9³ = 72.9%" },
   { p: 0.8, upto: 3, label: "단계마다 80%라면", summary: "0.8³ = 51.2%" },
 ].map((s) => {
   const raw = survivors(s.p, s.upto);
@@ -46,18 +46,18 @@ const SCENES = [
 export default function ComponentChainViz() {
   return (
     <SceneShell
-      eyebrow="Component error composition"
-      title="단계별 성공률은 곱해져 end-to-end 성공률이 된다"
-      description="칸 하나가 같은 task의 시도 한 번이다. 단계별 성공률은 설명용 가정이고, 곱셈은 단계 실패가 서로 독립이라고 둔 계산이다."
-      note="OK-Robot 인용의 비주장처럼 실제 실패가 독립이라는 뜻은 아니다. 실패가 서로 얽히면 곱셈 값과 달라진다."
-      ariaLabel="세 component의 성공률을 곱한 end-to-end 성공률"
+      eyebrow="인식 · 이동 · 집기"
+      title="세 단계를 모두 통과할 확률은?"
+      description="칸 하나가 같은 과제를 한 번 시도한 결과다. 각 단계의 성공 여부가 서로 독립이라고 가정해 세 성공률을 곱한다."
+      note="실제로 앞 단계의 결과가 다음 단계에 영향을 주면 앞 단계를 통과한 경우의 성공률을 사용해야 한다."
+      ariaLabel="인식, 이동, 집기까지 차례로 통과하는 비율"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
         const ok = scene.cells.filter((c) => c === -1).length;
         return (
-          <div className="mx-auto grid min-w-0 max-w-[560px] grid-cols-[minmax(0,8rem)_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-4">
-            <svg viewBox="0 0 200 200" className="mx-auto h-auto w-full max-w-[220px]" role="img" aria-label={`${scene.label}: 끝까지 성공 ${ok}칸`}>
+          <div className="mx-auto grid min-w-0 max-w-[560px] grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-center gap-2 sm:gap-3 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-4">
+            <svg viewBox="0 0 200 200" className="mx-auto h-auto w-full max-w-[220px]" role="img" aria-label={`${scene.label}: ${scene.upto}단계까지 성공 ${ok}칸`}>
               {scene.cells.map((c, i) => (
                 <rect
                   key={i}
@@ -77,8 +77,8 @@ export default function ComponentChainViz() {
                 const failed = scene.cells.filter((c) => c === k).length;
                 return (
                   <li key={name} className={`flex items-center justify-between gap-2 ${used ? "" : "opacity-40"}`}>
-                    <span className="flex items-center gap-2">
-                      <span className="inline-block size-3 rounded-sm" style={{ backgroundColor: STAGE_COLORS[k] }} />
+                    <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+                      <span className="inline-block size-3 shrink-0 rounded-sm" style={{ backgroundColor: STAGE_COLORS[k] }} />
                       {name} 실패
                     </span>
                     <span className="font-mono">{used ? failed : "−"}</span>
@@ -86,9 +86,9 @@ export default function ComponentChainViz() {
                 );
               })}
               <li className="flex items-center justify-between gap-2 border-t border-border/60 pt-1.5 font-bold">
-                <span className="flex items-center gap-2">
-                  <span className="inline-block size-3 rounded-sm" style={{ backgroundColor: SUCCESS }} />
-                  끝까지 성공
+                <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+                  <span className="inline-block size-3 shrink-0 rounded-sm" style={{ backgroundColor: SUCCESS }} />
+                  {scene.upto === STAGES.length ? "끝까지 성공" : "여기까지 성공"}
                 </span>
                 <span className="font-mono">{ok}</span>
               </li>

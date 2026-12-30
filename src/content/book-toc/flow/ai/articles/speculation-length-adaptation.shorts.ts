@@ -8,7 +8,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * "읽기·생성" 칸(C0·R1)에서 갈라지는 글이라 그 칸 가운데에서 확대해 들어온다.
  * 요청 하나(분홍 원)는 C0·R0. 숫자는 모두 글에 있는 설명용 가정 값과 저자 평가 값이다.
  */
-const ZOOM = { path: ["2권 추론", "한 스텝 안", "읽기·생성"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "서버 한 대", "한 스텝 안", "읽기·생성"], origin: { x: 66, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 
 const REQ = (role: string) => N("req", "요청 하나", role, C[0], R[0], "accent");
@@ -67,11 +67,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "상한",
-      title: "K 넷의 평균 3.8을 올림해 상한 4로 묶는다",
+      title: "예측값 넷의 평균 3.8을 올림해 상한 4로 묶는다",
       subtitle: "5절 · 배치의 지각생",
       diagram: diagram([REQ("4로 잘림"), CHAT("K=2"), DRAFT("후보를 씀"), TARGET("한 번에 검증"), TUNER("중간 4.5"), EXTRA("cap", "배치 상한", "4", "store")], "tuner", "cap", ["cap"]),
       takeaway: "**배치 상한** 4는 회차를 줄이고 확정 수도 깎는다",
-      narration: "요청 넷의 길이 6.7·4.5·2·2를 평균하면 3.8이다. 올림한 4를 배치 상한으로 두면 긴 요청 하나의 후보가 잘린다. 이 모형의 처리량은 6.78 대 6.85다.",
+      narration: "예측값 6.7·4.5·2·2의 평균은 3.8이다. 이 예에서는 올림한 4를 배치 상한으로 둔다. 요청 하나는 7개에서, 다른 하나는 5개에서 4개로 줄어든다. 모형의 처리량은 6.78 대 6.85다.",
       mentions: ["배치 상한", "요청 하나"],
     },
     {

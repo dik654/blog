@@ -195,11 +195,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "55%",
       title: "55%를 아래부터 따라가 원인을 좁힌다",
-      subtitle: "x8이면 첫 구간에서 끝난다",
+      subtitle: "x8의 상한과 측정값을 비교한다",
       diagram: {
         nodes: [
-          { id: "req", label: "버퍼 하나", role: "27.5 = 55%", x: C[0], y: R[0], tone: "accent" },
-          { id: "w", label: "링크 폭", role: "x8이면 원인", x: C[0], y: R[3], tone: "accent" },
+          { id: "req", label: "버퍼 하나", role: "27.5 ÷ 50 = 55%", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "x8이면 상한 ↓", x: C[0], y: R[3], tone: "accent" },
           { id: "e", label: "링크 오류", role: "AER 카운터", x: C[1], y: R[3], tone: "muted" },
           { id: "p", label: "배치", role: "PIX~SYS", x: C[1], y: R[2], tone: "muted" },
           { id: "g", label: "문지기", role: "Translated?", x: C[0], y: R[2], tone: "muted" },
@@ -210,9 +210,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["w"],
       },
-      takeaway: "**링크 폭**이 x8이면 거기서 원인이 나온다",
-      narration: "처음의 27.5 = 55%로 돌아간다. 링크 폭이 x8이면 천장 31.5GB/s 안이라 원인을 찾은 것이고, x16이면 위 구간으로 올라간다.",
-      mentions: ["27.5 = 55%", "링크 폭"],
+      takeaway: "**링크 폭**이 x8이면 50GB/s에 닿을 수 없다",
+      narration: "한 방향의 측정값과 기대값을 비교하면 27.5 ÷ 50 = 55%다. 5세대 링크 폭이 x8이면 상한은 31.5GB/s다. 측정값이 그 상한의 약 87%에 그친 까닭은 따로 확인한다. x16이면 상한이 63.0GB/s이므로 다음 구간을 살핀다.",
+      mentions: ["27.5 ÷ 50 = 55%", "링크 폭"],
     },
     {
       label: "한 장",

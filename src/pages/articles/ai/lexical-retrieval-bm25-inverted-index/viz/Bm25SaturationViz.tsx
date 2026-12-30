@@ -4,7 +4,7 @@ import SceneShell from "./SceneShell";
  * 본문 대응: #bm25-saturation-and-length-norm — 한 term의 기여 idf·f/(f+k1·B).
  * idf=0.4700, k1=1.2, B(D1)=0.8125, B(D3)=1.375.
  * D1: f=1 0.2380, f=2 0.3160, f=10 0.4282 · D3: f=1 0.1774, f=2 0.2575, f=10 0.4034.
- * D3에 충전 한 번 더(길이 고정): 충전 기여 0.2575 < 2×0.1774=0.3547, 총점 0.2575+0.1774=0.4349.
+ * D3에 충전 한 번 더(길이 고정): 충전 기여 0.2575, 한 번일 때 기여의 두 배 0.3547, 총점 0.4349. 합산 뒤 반올림한다.
  * TF-IDF(3절, idf=ln 1.5=0.4055)는 반복마다 같은 0.4055를 더한다.
  */
 const IDF = Math.log(1 + 1.5 / 2.5);
@@ -41,7 +41,7 @@ const D3_COLOR = "#d97706";
 const SCENES = [
   { label: "D1의 충전 1회 → 2회", summary: "0.2380 → 0.3160", showD3: false, marks: [{ f: 1, lengthB: B_D1, color: D1_COLOR, below: true }, { f: 2, lengthB: B_D1, color: D1_COLOR }] as readonly Mark[], note: "충전이 한 번이면 0.2380, 두 번이면 0.3160이라 두 번째 반복은 0.0780만 더한다. 3절의 TF-IDF였다면 두 번째 반복도 첫 번째와 똑같이 0.4055를 더했을 것이다." },
   { label: "같은 1회, 다른 길이", summary: "D1 0.2380 · D3 0.1774", showD3: true, marks: [{ f: 1, lengthB: B_D1, color: D1_COLOR }, { f: 1, lengthB: B_D3, color: D3_COLOR, below: true }] as readonly Mark[], note: "같은 TF 1이라도 길이 6인 D3는 B=1.375로 분모가 커져 0.1774이고, 길이 3인 D1은 0.2380이다. 같은 TF에서 주황 곡선은 늘 파란 곡선 아래에 있다." },
-  { label: "D3에 충전 한 번 더", summary: "충전 0.1774 → 0.2575 · 두 배(0.3547) 아님", showD3: true, marks: [{ f: 1, lengthB: B_D3, color: D3_COLOR, below: true }, { f: 2, lengthB: B_D3, color: D3_COLOR, below: true }] as readonly Mark[], note: "D3 길이를 6으로 둔 채 충전을 한 번 더 넣으면 충전의 기여는 0.1774→0.2575로 오르지만, 한 번일 때의 두 배인 0.3547에는 못 미친다. 오류 0.1774를 더한 D3 총점은 0.3547→0.4349가 된다." },
+  { label: "D3에 충전 한 번 더", summary: "충전 0.1774 → 0.2575 · 두 배(0.3547) 아님", showD3: true, marks: [{ f: 1, lengthB: B_D3, color: D3_COLOR, below: true }, { f: 2, lengthB: B_D3, color: D3_COLOR, below: true }] as readonly Mark[], note: "길이 6인 D3에 충전을 한 번 더 넣되 길이는 그대로 둔다. 충전의 기여도는 0.1774에서 0.2575로 오른다. 두 배인 0.3547에는 못 미친다. 오류의 기여도는 약 0.1774다. 각 기여도를 더한 뒤 반올림하면 D3 총점은 0.3547에서 0.4349로 오른다." },
   { label: "반복이 열 번이면", summary: "D1 0.4282 · D3 0.4034", showD3: true, marks: [{ f: 10, lengthB: B_D1, color: D1_COLOR }, { f: 10, lengthB: B_D3, color: D3_COLOR, below: true }] as readonly Mark[], note: "TF가 10이어도 두 곡선은 점선 idf=0.4700 아래에 머문다. TF-IDF에서는 반복 열 번이 곧 기여 열 배(0.4055×10=4.055)다. 실제로는 반복이 늘면 문서 길이도 함께 늘어난다." },
 ] as const;
 

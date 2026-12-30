@@ -80,7 +80,7 @@ export const FROZEN_HEAD_SHORT: ShortExplainerSpec = { id: "jepa-fu-head-frozen"
   [5, "인코더 비교", "같은 DINOv2라도 한 벡터는 0.44, 패치 격자는 0.90이다", "4절 · PushT 성공률", "특징의 모양이 승패를 갈랐다", "같은 DINOv2에서 전체를 한 벡터로 요약한 특징은 PushT 성공률이 0.44이고 패치 격자를 쓰면 0.90이다(저자 평가). 인코더를 얼린다는 사실보다 어떤 모양의 특징을 얹느냐가 갈랐다."],
 ]) };
 
-export const END_HEAD_SHORT: ShortExplainerSpec = { id: "jepa-fu-head-e2e", ...head("끝까지 학습", "인코더 없이 배우면 붕괴는 누가 막나?", [
+export const END_HEAD_SHORT: ShortExplainerSpec = { id: "jepa-fu-head-e2e", ...head("끝까지 학습", "인코더도 함께 학습하면 붕괴는 어떻게 막을까?", [
   ["픽셀 프레임", "입력", "muted"],
   ["작은 인코더", "약 500만"],
   ["예측기", "함께 배움"],

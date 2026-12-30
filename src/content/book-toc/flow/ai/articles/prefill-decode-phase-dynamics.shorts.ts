@@ -6,7 +6,7 @@ import type { ShortDiagram, ShortExplainerSpec, ShortNode, ShortTone } from "../
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 // 장 흐름(2권 1부 한 스텝 안)의 "읽기·생성" 칸(C0·R1) 확대다. 주인공 "요청 하나"는 같은 자리(C0·R0)와 색을 쓴다.
-const zoom = { path: ["2권 추론", "한 스텝 안", "읽기·생성"], origin: { x: 66, y: 99 } } as const;
+const zoom = { path: ["2권 추론", "서버 한 대", "한 스텝 안", "읽기·생성"], origin: { x: 66, y: 99 } } as const;
 
 type Cell = readonly [id: string, label: string, role: string, tone?: ShortTone];
 /** 요청 하나(C0·R0) 아래로 L1~L3, 진행 중 요청(C1·R0) 아래로 R1~R3 */
@@ -70,7 +70,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "한도 6",
       title: "1+1+4=6, 16위치가 남는다",
       subtitle: "3절 · 모든 수는 가정",
-      diagram: frame({ req: "입력 20위치", other: "1위치씩", L1: run("1+1+4=6"), R1: ["left", "남은 입력", "16위치", "warn"], L3: first("아직"), links: ["req>L1"], hi: ["run", "left"] }),
+      diagram: frame({ req: "입력 20위치", other: "1위치씩", L1: run("1+1+4=6"), R1: ["left", "남은 입력", "16위치", "warn"], L3: first("아직"), links: ["req>L1", "other>L1", "L1>R1"], hi: ["run", "left"] }),
       takeaway: "**요청 하나**는 4위치만 들어가고 **남은 입력**은 16위치다",
       narration: "한도 6에서 진행 중 요청 둘이 1위치씩 먼저 쓴다. 남은 4칸이 요청 하나의 몫이라 남은 입력은 16위치다. 한 번의 실행에 22위치를 다 넣을 수는 없다.",
       mentions: ["요청 하나", "진행 중 요청", "남은 입력", "한 번의 실행"],
@@ -79,16 +79,16 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "두 장부",
       title: "계산 횟수와 옮길 데이터를 따로 센다",
       subtitle: "4절 · C 4위치일 때",
-      diagram: frame({ req: "4위치 투입", other: "1위치씩", L1: run("1+1+4=6"), L2: ["calc", "계산 장부", "600백만 번"], R2: ["move", "전송 장부", "148 MB"], L3: first("아직"), links: ["L1>L2", "req>L1"], hi: ["calc", "move"] }),
+      diagram: frame({ req: "4위치 투입", other: "1위치씩", L1: run("1+1+4=6"), L2: ["calc", "계산 장부", "6억 번"], R2: ["move", "전송 장부", "148 MB"], L3: first("아직"), links: ["L1>L2", "L1>R2", "req>L1", "other>L1"], hi: ["calc", "move"] }),
       takeaway: "같은 실행이 **계산 장부**와 **전송 장부**를 함께 늘린다",
-      narration: "요청 하나가 4위치를 넣으면 계산 장부는 600백만 번, 전송 장부는 148 MB가 된다. 전송에는 함께 쓰는 가중치 100 MB와 요청별 과거 기록이 들어 있다.",
+      narration: "요청 하나가 4위치를 넣으면 계산 장부는 6억 번, 전송 장부는 148 MB가 된다. 전송에는 함께 쓰는 가중치 100 MB와 요청별 과거 기록이 들어 있다.",
       mentions: ["요청 하나", "계산 장부", "전송 장부"],
     },
     {
       label: "두 하한",
       title: "계산 0.6 ms, 전송 1.48 ms",
       subtitle: "5절 · 큰 쪽보다 빨리 못 끝낸다",
-      diagram: frame({ req: "4위치 투입", other: "1위치씩", L1: run("1+1+4=6"), L2: ["calc", "계산 장부", "0.6 ms"], R2: ["move", "전송 장부", "1.48 ms"], L3: first("아직"), R3: ["bound", "실행 하한", "1.48 ms", "accent"], links: ["R2>R3", "req>L1", "L1>L2"], hi: ["bound"] }),
+      diagram: frame({ req: "4위치 투입", other: "1위치씩", L1: run("1+1+4=6"), L2: ["calc", "계산 장부", "0.6 ms"], R2: ["move", "전송 장부", "1.48 ms"], L3: first("아직"), R3: ["bound", "실행 하한", "1.48 ms", "accent"], links: ["R2>R3", "L2>R3", "req>L1", "other>L1", "L1>L2", "L1>R2"], hi: ["bound"] }),
       takeaway: "**실행 하한**은 두 시간 중 큰 **1.48 ms**다",
       narration: "초당 1조 번 계산하고 100 GB를 옮긴다면 계산 장부는 0.6 ms, 전송 장부는 1.48 ms가 필요하다. 둘을 잘 겹쳐도 실행 하한보다 빨리 끝낼 수 없다.",
       mentions: ["계산 장부", "전송 장부", "실행 하한"],
@@ -114,10 +114,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "조각 크기",
       title: "c=4와 c=16에서 앞서는 항이 바뀐다",
-      subtitle: "8절 · 조각을 키워 본다",
-      diagram: frame({ req: "조각 16위치", other: "1위치씩", L1: run("1+1+16=18"), L2: ["calc", "계산 장부", "1.8 ms"], R2: ["move", "전송 장부", "1.72 ms"], L3: first("아직"), R3: ["bound", "실행 하한", "1.8 ms", "accent"], links: ["L1>L2", "req>L1"], hi: ["calc", "move", "bound"] }),
+      subtitle: "8절 · 전체 한도도 6에서 18로 늘린다",
+      diagram: frame({ req: "조각 16위치", other: "1위치씩", L1: run("1+1+16=18"), L2: ["calc", "계산 장부", "1.8 ms"], R2: ["move", "전송 장부", "1.72 ms"], L3: first("아직"), R3: ["bound", "실행 하한", "1.8 ms", "accent"], links: ["L2>R3", "R2>R3", "req>L1", "other>L1", "L1>L2", "L1>R2"], hi: ["calc", "move", "bound"] }),
       takeaway: "조각 16위치면 **계산 장부** 쪽이 **실행 하한**을 정한다",
-      narration: "요청 하나의 조각을 16위치로 키우면 한 번의 실행에 18위치가 들어간다. 계산 장부는 1.8 ms, 전송 장부는 1.72 ms라서 이번에는 실행 하한을 계산이 정한다.",
+      narration: "전체 한도도 18로 늘린다. 한 번의 실행에서 진행 중인 두 요청에 한 위치씩, 방금 들어온 요청 하나에 16위치를 배정한다. 계산 장부는 1.8 ms, 전송 장부는 1.72 ms라서 이번에는 실행 하한을 계산이 정한다.",
       mentions: ["요청 하나", "계산 장부", "전송 장부", "실행 하한"],
     },
     {
@@ -142,9 +142,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "Roofline",
       title: "원 논문의 roof는 속도의 상한이다",
       subtitle: "11절 · cache 뒤의 byte를 센다",
-      diagram: frame({ req: "조각 4위치", other: "1위치씩", L1: run("600백만 번"), L2: ["roof", "속도 상한", "405.4 GFLOP/s"], R2: ["dram", "DRAM byte", "cache 뒤 전송"], L3: first("아직"), R3: ["bound", "실행 하한", "1.48 ms"], links: ["L1>L2", "req>L1"], hi: ["roof", "dram"] }),
+      diagram: frame({ req: "조각 4위치", other: "1위치씩", L1: run("6억 번"), L2: ["roof", "속도 상한", "405.4 GFLOP/s"], R2: ["dram", "DRAM byte", "cache 뒤 전송"], L3: first("아직"), R3: ["bound", "실행 하한", "1.48 ms"], links: ["L1>L2", "req>L1"], hi: ["roof", "dram"] }),
       takeaway: "**속도 상한**으로 일을 나누면 **실행 하한**이 다시 나온다",
-      narration: "요청 하나의 조각 4위치는 속도 상한 약 405.4 GFLOP/s에 걸리고 600백만 번을 나누면 실행 하한 1.48 ms다. 원 보고서는 cache를 거친 뒤 DRAM byte를 센다.",
+      narration: "요청 하나의 4위치와 진행 중인 두 요청의 2위치를 함께 계산한다. 6억 번을 속도 상한 약 405.4 GFLOP/s로 나누면 실행 하한은 1.48 ms다. 원 보고서는 cache를 거친 뒤 DRAM byte를 센다.",
       mentions: ["요청 하나", "속도 상한", "실행 하한", "DRAM byte"],
     },
     {
@@ -205,9 +205,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "후보 448",
       title: "남은 10.8 ms에서 448위치가 나온다",
       subtitle: "18절 · 별도 배포의 가정",
-      diagram: frame({ req: "입력 4096위치", other: "14.2 ms (가정)", L1: run("목표 25 ms"), L2: ["room", "남는 시간", "10.8 ms"], R2: ["pick", "후보 조각", "448위치", "accent"], L3: first("다시 잰다"), links: ["L1>L2", "req>L1"], hi: ["room", "pick"] }),
+      diagram: frame({ req: "입력 4096위치", other: "14.2 ms (가정)", L1: run("목표 25 ms"), L2: ["room", "남는 시간", "10.8 ms"], R2: ["pick", "후보 조각", "448위치", "accent"], L3: first("다시 잰다"), links: ["L2>R2", "req>L1", "other>L1", "L1>L2"], hi: ["room", "pick"] }),
       takeaway: "**남는 시간**에서 고른 **후보 조각**은 다시 재야 한다",
-      narration: "25 ms에서 14.2 ms를 빼면 남는 시간이 10.8 ms다. 16의 배수만 시험하기로 하면 후보 조각은 448위치이고 합산 예측 24.653 ms에는 빠진 비용이 있다.",
+      narration: "다른 배포 조건에서 25 ms 중 14.2 ms를 쓰면 남는 시간은 10.8 ms다. 16의 배수만 시험하기로 하면 후보 조각은 448위치이고 합산 예측 24.653 ms에는 빠진 비용이 있다.",
       mentions: ["남는 시간", "후보 조각"],
     },
     {

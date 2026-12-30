@@ -24,7 +24,7 @@ export const SIZE: ShortExplainerSpec = {
 // need
 export const REUSE: ShortExplainerSpec = {
   id: "gp15-reuse", tag: "재사용", question: "공유 공간에 옮겨 두면 이득일까?",
-  scenes: hardwareScenes(["실행 중", "입력 64개"], [
+  scenes: hardwareScenes(["실행 중", "입력 64쌍"], [
     ["사용 횟수", "원소당 1회", "사용 횟수는 원소마다 한 번이다", "이번 덧셈의 입력 사용 횟수는 원소마다 한 번이다."],
     ["공유 공간", "추가 복사", "공유 공간에 옮기려면 복사가 든다", "공유 공간으로 옮기고 기다린다."],
     ["절약량", "변화 없음", "재사용할 값이 없어 절약량이 없다", "다시 쓸 값이 없으니 전송 절약량과 복사 비용을 비교한다."],

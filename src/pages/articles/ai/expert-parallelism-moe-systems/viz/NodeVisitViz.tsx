@@ -17,8 +17,8 @@ const EXPECTED = 8 * HIT;
 const SCENES = [
   { label: "공유 없이 · expert마다 한 벌", summary: "입력 복사 8벌", note: "top-8이면 expert 8개를 고른다. expert마다 따로 보내면 같은 node로 가도 8벌이다." },
   { label: "같은 node는 한 벌만", summary: "이 예: node 5곳 → 5벌", note: "같은 node의 expert들이 한 벌을 나눠 쓸 수 있다면 node마다 한 번이면 된다. 이 예(가정)는 8벌이 5벌로 준다." },
-  { label: "한 node가 빠질 확률", summary: "(7/8)⁸ ≈ 0.344", note: "선택 하나가 node 3을 비켜 갈 확률은 7/8이다. 독립인 선택 8번이 모두 비켜 가야 하므로 7/8을 8번 곱한다." },
-  { label: "기대 방문 node 수", summary: "8 × 0.656 ≈ 5.251", note: "각 node가 한 번 이상 방문될 확률은 0.656이다. node 8개에 더하면 기대 방문 수, 곧 공유 시 기대 복사 수 5.251이다." },
+  { label: "한 node가 빠질 확률", summary: "(7/8)⁸ ≈ 0.3436", note: "선택 하나가 node 3을 비켜 갈 확률은 7/8이다. 독립인 선택 8번이 모두 비켜 가야 하므로 7/8을 8번 곱한다." },
+  { label: "기대 방문 node 수", summary: "8 × 0.6564 ≈ 5.251", note: "각 노드가 한 번 이상 선택될 확률은 약 0.6564다. 8개 노드의 확률을 더하면 방문할 노드 수의 기댓값은 5.251이다. 입력을 노드마다 한 번씩 복사한다면 복사 횟수의 기댓값도 같다." },
   { label: "node 4개 이내로 제한", summary: "복사 상한 4벌", note: "node 4개 안으로 묶으면 복사는 많아야 4벌이다(이 예는 node 0·1·2·5). 선택 자유가 준 만큼 품질은 따로 검증한다." },
 ] as const;
 
@@ -78,11 +78,11 @@ export default function NodeVisitViz() {
                       7/8
                     </span>
                   ))}
-                  <span className="font-bold">= {MISS.toFixed(3)}</span>
+                  <span className="font-bold">≈ {MISS.toFixed(4)}</span>
                 </>
               ) : active === 3 ? (
                 <span className="font-bold">
-                  0.656 × 8 node = {EXPECTED.toFixed(3)} (기대 입력 복사)
+                  0.6564 × 8 ≈ {EXPECTED.toFixed(3)} (입력 복사 기댓값)
                 </span>
               ) : (
                 <span className="font-bold">

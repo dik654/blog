@@ -26,7 +26,7 @@ export default function Overview() {
       <WindowStrideViz />
       <ExplainedFormula
         question="연속된 시계열 하나를 LSTM이 학습할 input–target sample로 어떻게 바꿀까?"
-        idea={<>Forecast origin t를 하나 고른 뒤 그 이전 L개 step을 input으로, 그다음 H개 step을 target으로 묶는다. Origin을 stride S만큼 이동하면 다음 sample이 생긴다.</>}
+        idea={<>예측 시점 t까지의 L개 관측을 입력으로 묶고, 바로 다음 H개 시점의 값을 정답으로 삼는다. 한 번에 옮기는 칸 수(stride)가 S라면 다음 학습 예시의 예측 시점은 t+S다.</>}
         formula={String.raw`\begin{aligned}X_t&=[\mathbf x_{t-L+1},\ldots,\mathbf x_t]\in\mathbb R^{L\times F}\\Y_t&=[\mathbf y_{t+1},\ldots,\mathbf y_{t+H}]\in\mathbb R^{H\times D_y}\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}X_t&=\underbrace{[\mathbf x_{t-L+1},\ldots,\mathbf x_t]}_{\text{t까지의 L step}}\in\underbrace{\mathbb R^{L\times F}}_{\text{step마다 F feature}}\\Y_t&=\underbrace{[\mathbf y_{t+1},\ldots,\mathbf y_{t+H}]}_{\text{origin 다음 H step}}\in\underbrace{\mathbb R^{H\times D_y}}_{\text{step마다 }D_y\text{ target}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}X_t=\underbrace{[\mathbf x_{t-L+1},\ldots,\mathbf x_t]}_{\substack{\text{t까지의}\\[2pt]\text{L step}}}\\[4pt]\in\underbrace{\mathbb R^{L\times F}}_{\substack{\text{step마다 F}\\[2pt]\text{feature}}}\\[8pt]Y_t=\underbrace{[\mathbf y_{t+1},\ldots,\mathbf y_{t+H}]}_{\substack{\text{origin 다음}\\[2pt]\text{H step}}}\\[4pt]\in\underbrace{\mathbb R^{H\times D_y}}_{\substack{\text{step마다}\\[2pt]D_y\text{ target}}}\end{gathered}`}
         operations={[

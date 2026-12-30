@@ -14,7 +14,7 @@ const ZOOM = { path: ["2권 추론", "GPU 여러 장", "서버 사이"], origin:
 const CELLS = [
   { id: "c1", label: "망 기초", role: "보낼 양", x: C[1], y: R[0] },
   { id: "c2", label: "RDMA·RoCE", role: "메모리를 직접", x: C[1], y: R[1] },
-  { id: "c3", label: "혼잡 제어", role: "멈춤·감속", x: C[0], y: R[1] },
+  { id: "c3", label: "혼잡 제어", role: "멈춤·감속", x: C[1], y: R[2] },
   { id: "c4", label: "집합 통신", role: "모두 기다림", x: C[0], y: R[2] },
 ] as const;
 
@@ -25,9 +25,9 @@ function diagram(label: string, role: string, active: number | null, value?: str
   if (active === null) return { nodes: [req, ...cells], zoom: ZOOM, highlight: ["req"] };
   // 마지막 장면의 2.2초는 혼잡으로 늘어난 전송 시간이 아니라 한 참여자의 준비 시간이다.
   const to = CELLS[active].id;
-  const edges = active === 3
-    ? [{ from: "req", to: "c2" }, { from: "c2", to }]
-    : [{ from: "req", to }];
+  const edges = [{ from: "req", to: "c1" }];
+  if (active >= 1) edges.push({ from: "c1", to: "c2" });
+  if (active >= 2) edges.push({ from: "c2", to });
   return { nodes: [req, ...cells], edges, pulses: edges.map((edge) => ({ ...edge, kind: "request" })), zoom: ZOOM, highlight: [to] };
 }
 
@@ -69,7 +69,7 @@ export const BETWEEN_SERVERS_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "8.3절 · RoCE 혼잡 제어",
       diagram: diagram("메시지 하나", "넷이 한곳에", 2, "80µs면 가득"),
       takeaway: "**혼잡 제어**로 앞 링크를 잠시 멈추거나 송신 속도를 낮춘다",
-      narration: "서버 넷이 같은 수신자에게 메시지 하나씩을 동시에 보내면 스위치 큐부터 찬다. 300Gbps가 넘치고 큐가 3MB라면 80µs 만에 가득 차므로(가정), 앞 링크를 멈추거나 표시를 받은 서버가 속도를 줄이는 혼잡 제어가 필요하다.",
+      narration: "서버 넷이 같은 수신자에게 메시지 하나씩을 동시에 보낸다. 들어오는 속도가 나가는 속도보다 300Gbps 빠르면 빈 3MB 큐가 80µs 만에 찬다(가정). 혼잡 제어에는 앞 링크에서 해당 우선순위의 전송을 멈추는 방법과 수신자의 통보를 받은 송신자가 속도를 줄이는 방법이 있다.",
       mentions: ["메시지 하나", "혼잡 제어", "80µs"],
     },
     {

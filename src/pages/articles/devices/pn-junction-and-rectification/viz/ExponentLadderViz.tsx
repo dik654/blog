@@ -30,8 +30,8 @@ const SCENES = [
 export default function ExponentLadderViz() {
   return (
     <SceneShell
-      eyebrow="0.1 V가 약 48배가 되는 길"
-      title="0.1 V는 곱셈 약 3.87번이다"
+      eyebrow="전류가 약 48배가 되는 과정"
+      title="0.1 V는 열전압의 약 3.87배다"
       description="막대 높이는 같은 축척으로 그린 전류다. 아래 숫자는 윗줄이 전압, 아랫줄이 지수의 입력 V/V_T이며, 한 칸은 열전압 V_T = 25.85 mV다."
       note="가정한 1 pA·300 K에서 이상식으로 계산했다. 순방향 전류가 기준 전류보다 충분히 커 −1이 거의 영향을 주지 않는 구간이며, 중간 전압은 이 식을 따라 넣은 값이다."
       ariaLabel="0.5 볼트에서 0.6 볼트까지 열전압 한 칸마다 전류가 곱해지는 막대 그림"

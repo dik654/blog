@@ -47,7 +47,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "감사",
-      title: "네 원인을 지운 뒤에야 과적합이라 부른다",
+      title: "과적합을 판단하기 전에 네 원인을 확인한다",
       subtitle: "3절 · regularizer는 그 뒤",
       diagram: {
         nodes: [N("req", "자료 한 행", "split에 섞였나", C[0], R[0], "accent"), N("lk", "누출", "같은 사용자", C[1], R[0], "accent"), N("pm", "처리 불일치", "변환·분모", C[1], R[1], "accent"), N("nz", "잡음·이동", "label·분포", C[0], R[1], "base")],
@@ -57,7 +57,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["req", "lk", "pm"],
       },
       takeaway: "**누출**과 **처리 불일치**는 regularizer로 못 고친다",
-      narration: "자료 한 행이 양쪽 split에 섞이면 누출이고, 변환이나 loss 분모가 다르면 처리 불일치다. label의 잡음·이동까지 배제하고도 남은 간격만 과적합이다.",
+      narration: "자료 한 행의 누출, 처리 불일치, 잡음·이동을 먼저 살핀다. 네 원인을 배제한 뒤에도 학습 오차가 낮은 채 검증 오차와의 차이가 계속 벌어지면 과적합을 의심한다.",
       mentions: ["자료 한 행", "누출", "처리 불일치", "잡음·이동"],
       textOnly: [],
     },

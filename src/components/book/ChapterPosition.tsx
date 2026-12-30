@@ -33,6 +33,7 @@ export default function ChapterPosition({ route }: { route: string }) {
       <div className="flex items-center justify-between gap-2 text-sm font-semibold @max-[15.75rem]/article:flex-wrap">
         <Link
           to={bookVolumeHref(book.category, volume.id, chapter.id)}
+          state={{ bookArticle: route }}
           aria-label={`${volume.number}권 ${part.number}부 ${chapter.number}장 ${chapter.title} 목차`}
           className="flex min-h-11 shrink-0 items-center leading-5 hover:underline max-w-full"
         >

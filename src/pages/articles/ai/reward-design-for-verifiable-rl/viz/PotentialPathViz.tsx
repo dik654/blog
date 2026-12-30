@@ -12,11 +12,11 @@ const SCENES = [
 ] as const;
 
 const W = 360;
-const H = 186;
+const H = 202;
 const L = 34;
-const R = 14;
-const T = 14;
-const B = 30;
+const R = 24;
+const T = 26;
+const B = 34;
 const MAX = 1.5;
 const px = (step: number) => L + (step / 3) * (W - L - R);
 const py = (value: number) => T + ((MAX - value) / MAX) * (H - T - B);
@@ -42,24 +42,24 @@ export default function PotentialPathViz() {
             {[0, 0.5, 1, 1.5].map((tick) => (
               <g key={tick}>
                 <line x1={L} x2={W - R} y1={py(tick)} y2={py(tick)} stroke="#94a3b8" strokeWidth={tick === 0 ? 1 : 0.5} strokeDasharray={tick === 0 ? undefined : "2 3"} />
-                <text x={L - 6} y={py(tick) + 4} textAnchor="end" fontSize={11} fill="#64748b">{tick}</text>
+                <text x={L - 6} y={py(tick) + 4} textAnchor="end" fontSize={14} fill="#64748b">{tick}</text>
               </g>
             ))}
             {PHI.map((_, step) => (
-              <text key={step} x={px(step)} y={H - 10} textAnchor="middle" fontSize={11} fill="#64748b">{step === 0 ? "시작" : `${step}단계`}</text>
+              <text key={step} x={px(step)} y={H - 10} textAnchor="middle" fontSize={14} fill="#64748b">{step === 0 ? "시작" : `${step}단계`}</text>
             ))}
             <polyline points={line(PHI)} fill="none" stroke="#2563eb" strokeWidth={1.25} opacity={visits ? 0.5 : 1} />
             {PHI.map((value, step) => (
               <circle key={step} cx={px(step)} cy={py(value)} r={4} fill="#2563eb" opacity={visits ? 0.5 : 1} />
             ))}
             {active === 0 && PHI.map((value, step) => (
-              <text key={step} x={px(step)} y={py(value) - 9} textAnchor={step === 0 ? "start" : step === 3 ? "end" : "middle"} fontSize={12} fontWeight={700} fill="#2563eb">{value}</text>
+              <text key={step} x={px(step)} y={py(value) - 9} textAnchor={step === 0 ? "start" : step === 3 ? "end" : "middle"} fontSize={15} fontWeight={700} fill="#2563eb">{value}</text>
             ))}
             {(active === 1 || active === 2) && DELTAS.map((delta, step) => (
-              <text key={delta} x={(px(step) + px(step + 1)) / 2} y={(py(PHI[step]) + py(PHI[step + 1])) / 2 - 9} textAnchor="middle" fontSize={12} fontWeight={700} fill="#2563eb">{delta}</text>
+              <text key={delta} x={(px(step) + px(step + 1)) / 2} y={(py(PHI[step]) + py(PHI[step + 1])) / 2 - 9} textAnchor="middle" fontSize={15} fontWeight={700} fill="#2563eb">{delta}</text>
             ))}
             {active === 2 && (
-              <text x={px(3)} y={py(0) - 12} textAnchor="end" fontSize={12} fontWeight={700} fill="#16a34a">합 0</text>
+              <text x={px(3)} y={py(0) - 12} textAnchor="end" fontSize={15} fontWeight={700} fill="#16a34a">합 0</text>
             )}
             {visits && (
               <>
@@ -68,9 +68,9 @@ export default function PotentialPathViz() {
                   <rect key={step} x={px(step) - 4} y={py(value) - 4} width={8} height={8} fill="#d97706" />
                 ))}
                 {VISIT.slice(1).map((value, step) => (
-                  <text key={value} x={px(step + 1) - 8} y={py(value) - 6} textAnchor="end" fontSize={12} fontWeight={700} fill="#d97706">{value}</text>
+                  <text key={value} x={px(step + 1) - 8} y={py(value) - 6} textAnchor="end" fontSize={15} fontWeight={700} fill="#d97706">{value}</text>
                 ))}
-                <text x={px(3)} y={py(0.42)} textAnchor="end" fontSize={11} fontWeight={700} fill="#2563eb">변화량 합은 0</text>
+                <text x={px(3)} y={py(0.42)} textAnchor="end" fontSize={14} fontWeight={700} fill="#2563eb">변화량 합은 0</text>
               </>
             )}
           </svg>

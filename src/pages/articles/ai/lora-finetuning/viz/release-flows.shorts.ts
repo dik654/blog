@@ -3,10 +3,10 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * ai/lora-training-and-release의 절 머리 흐름 그림. 절 안의 기존 그림은 한 조각(mask, 재개, merge)씩만 보여 주므로 세 절 모두에 둔다.
- * 구체물은 글 머리 그림과 같은 요청 하나(대화 한 건)다. 숫자는 본문의 설명용 가정 값이다.
+ * 구체물은 글 머리 그림과 같은 학습 대화(대화 한 건)다. 숫자는 본문의 설명용 가정 값이다.
  */
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");
+const REQ = (role: string): ShortNode => N("req", "학습 대화", role, C[0], R[0], "accent");
 
 /* 1절 overview */
 export const LT_OVERVIEW: ShortExplainerSpec = {
@@ -19,9 +19,9 @@ export const LT_OVERVIEW: ShortExplainerSpec = {
       title: "대화 한 건이 token으로 바뀐다",
       subtitle: "직렬화와 loss mask",
       diagram: { nodes: [REQ("대화 한 건"), N("tok", "token 열", "template 적용", C[0], R[1])], edges: [{ from: "req", to: "tok" }], pulses: [{ from: "req", to: "tok", kind: "payload" }] },
-      takeaway: "**요청 하나**가 **token 열**이 된다",
-      narration: "요청 하나를 base tokenizer의 template으로 직렬화해 token 열을 만든다. 같은 adapter를 다시 만들려면 이 직렬화와 채점 위치가 같아야 한다.",
-      mentions: ["요청 하나", "token 열"],
+      takeaway: "**학습 대화**가 **token 열**이 된다",
+      narration: "학습 대화 한 건을 base tokenizer의 template으로 직렬화해 token 열을 만든다. 같은 adapter를 다시 만들려면 이 직렬화와 채점 위치가 같아야 한다.",
+      mentions: ["학습 대화", "token 열"],
     },
     {
       label: "중단",
@@ -56,8 +56,8 @@ export const LT_DATA: ShortExplainerSpec = {
       subtitle: "system·user·assistant",
       diagram: { nodes: [REQ("세 field"), N("tok", "token 열", "special 포함", C[0], R[1], "accent")], edges: [{ from: "req", to: "tok" }], pulses: [{ from: "req", to: "tok", kind: "payload" }], highlight: ["tok"] },
       takeaway: "**token 열**의 경계를 표본으로 본다",
-      narration: "요청 하나의 세 field는 그대로 들어가지 않고 token 열이 된다. 학습 전에 실제 ID와 special token, 턴 경계를 표본으로 확인한다.",
-      mentions: ["요청 하나", "token 열"],
+      narration: "학습 대화의 세 field는 그대로 들어가지 않고 token 열이 된다. 학습 전에 실제 ID와 special token, 턴 경계를 표본으로 확인한다.",
+      mentions: ["학습 대화", "token 열"],
     },
     {
       label: "BOS 두 번",
@@ -101,8 +101,8 @@ export const LT_PRACTICE: ShortExplainerSpec = {
       subtitle: "이름만 같으면 부족하다",
       diagram: { nodes: [REQ("평가용 입력"), N("base", "base 판", "hash 확인", C[0], R[1], "store"), N("ad", "adapter", "target 모양", C[1], R[1], "store")], edges: [{ from: "base", to: "ad", dir: "both" }, { from: "req", to: "base" }] },
       takeaway: "**base 판**이 다르면 **adapter**를 거부한다",
-      narration: "요청 하나를 평가하려면 base 판과 adapter가 맞아야 한다. base hash나 module 모양이 다르면 조용히 넘기지 않고 실패시킨다.",
-      mentions: ["요청 하나", "base 판", "adapter"],
+      narration: "학습 대화로 만든 모델을 평가하려면 base 판과 adapter가 맞아야 한다. base hash나 module 모양이 다르면 조용히 넘기지 않고 실패시킨다.",
+      mentions: ["학습 대화", "base 판", "adapter"],
     },
     {
       label: "재개",

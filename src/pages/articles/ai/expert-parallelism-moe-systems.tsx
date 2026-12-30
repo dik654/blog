@@ -188,7 +188,7 @@ export default function Article(){
       <h2 className="mb-6 text-2xl font-bold">10 · 디코딩할 토큰이 적어도 고정 지연은 남는다</h2>
       <ShortExplainer spec={EP_LIMITS_HEAD} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">2048개를 32개 token으로 줄이면 논리 dispatch는 512KiB가 된다. 전송량과 expert 계산은 줄어도 count 교환·launch·동기화의 고정 비용은 같은 비율로 줄지 않는다. batch가 절반이 됐다는 이유만으로 메모리 병목이 됐다고 판정하지 말고 실제 분해 시간을 확인해야 한다.</p>
+        <p className="leading-8">2048개를 32개 token으로 줄이면 논리 dispatch는 512KiB가 된다. 전송량과 expert 계산은 줄어도 count 교환·launch·동기화의 고정 비용은 같은 비율로 줄지 않는다. 배치가 64분의 1로 줄었다는 사실만으로는 메모리가 병목인지 알 수 없다. 각 단계에 걸린 시간을 따로 확인해야 한다.</p>
         <p className="leading-8">측정 기록에는 모델·routing 분포·dtype·padding과 GPU·node·NIC, 단방향 유효 대역폭, 라이브러리 commit, 평균·p99 완료시간을 남긴다. 평균 균형이 좋아도 순간 hot expert가 꼬리를 늦출 수 있다. 이어서 <Link to="/cs/gpu/gpu-collective-network">집단 통신을 설명한 글</Link>과 <Link to="/cs/ai/serving-benchmark-methodology">추론 서비스의 성능 측정 방법</Link>을 살펴볼 수 있다.</p>
         <p className="leading-8">거꾸로 EP가 이득을 내는 조건도 batch에서 나온다. 동시 요청이 늘면 한 layer가 읽는 expert가 합집합으로 늘고 expert마다 들어오는 token도 늘어 expert 행렬곱(GEMM)이 찬다. batch가 작으면 expert마다 token이 몇 개뿐이라 교환의 고정 비용만 남는다.</p>
         <p className="leading-8">공개 수치가 그 운영점을 보여 준다. vLLM 블로그의 wide-EP는 H200 한 장당 출력 약 2,200 tok/s였는데 차트 조건이 EP rank당 동시 요청 256개였으니, 요청 하나로 나누면 약 8.6 tok/s다(계산).</p>

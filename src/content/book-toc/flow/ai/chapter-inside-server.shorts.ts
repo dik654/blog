@@ -42,7 +42,7 @@ export const INSIDE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
         edges: [{ from: "req", to: "path" }, { from: "path", to: "pcie" }, { from: "path", to: "nv" }],
         pulses: [{ from: "path", to: "pcie", kind: "payload" }],
         zoom: ZOOM,
-        highlight: ["pcie", "nv"],
+        highlight: ["path", "pcie", "nv"],
       },
       takeaway: "**PCIe 길**의 17.0 ms는 실측이 아닌 이상적 하한이다",
       narration: "버퍼 1 GiB를 옆 GPU로 보낸다고 하자. PCIe 길은 5.0 x16의 한 방향 raw 상한 63.0 GB/s로 나눠 17.0 ms가 하한이다. NVLink 길은 지원하는 쌍에만 있고 peer access가 켜져야 쓸 수 있다.",

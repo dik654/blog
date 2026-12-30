@@ -49912,7 +49912,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "새 토큰은 임베딩 표의 학습된 적 없는 줄 하나",
     aliases: ["Added token embedding row"],
     definition:
-      "토큰 번호는 임베딩 표의 줄 번호라서 어휘에 토큰을 더하면 표 맨 아래에 줄이 늘어난다. Qwen3-8B는 표가 어휘보다 267줄 커서 토큰 두 개는 표를 늘리지 않고 들어가지만, 500개는 233줄이 모자라고 줄 하나는 4,096개 매개변수다.",
+      "토큰 번호는 임베딩 표의 줄 번호다. 토큰을 더할 때는 표에 남은 줄을 먼저 쓰고 부족한 만큼 늘린다. Qwen3-8B는 표가 어휘보다 267줄 커서 토큰 두 개는 표를 늘리지 않고 들어가지만, 500개는 233줄이 모자라고 줄 하나는 4,096개 매개변수다.",
     canonicalHref: "/cs/ai/tokenizer-adaptation-practice#add",
   },
   "new-token-init-and-trainable-row": {
@@ -51852,7 +51852,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "학생 서버가 싸지는 손익분기 호출량",
     aliases: ["Student serving break-even volume", "Teacher call vs student server cost"],
     definition:
-      "교사 한 건은 입력 920토큰·출력 90토큰에 백만 토큰당 $2·$8을 가정하면 $0.00256이고, 학생 서버가 월 $300이면 $300 ÷ $0.00256 ≈ 117,188건 위에서 학생이 싸다. 월 400,000건이면 $1,024 대 $300이고 20,000건이면 교사 직접 호출 $51.2가 싸다. 좁고 닫힌 과제와 호출량, 지연·반출 제약이 이기는 조건이고 입력 분포가 자주 바뀌거나 열린 과제는 지는 조건이다.",
+      "교사 한 건은 입력 920토큰·출력 90토큰에 백만 토큰당 $2·$8을 가정하면 $0.00256이고, 학생 서버가 월 $300이면 $300 ÷ $0.00256 = 117,187.5이므로 117,188건부터 학생이 싸다. 월 400,000건이면 $1,024 대 $300이고 20,000건이면 교사 직접 호출 $51.2가 싸다. 좁고 닫힌 과제와 호출량, 지연·반출 제약이 이기는 조건이고 입력 분포가 자주 바뀌거나 열린 과제는 지는 조건이다.",
     canonicalHref: "/cs/ai/response-distillation-practice#wins",
   },
   "jepa-representation-target": {

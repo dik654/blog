@@ -206,8 +206,9 @@ export const CHAPTER_BRANCHES = {
   },
   "between-servers": {
     branches: [
-      { id: "b1", articles: [["rdma-congestion-signals", "혼잡 신호"], ["ai-fabric-ecmp-skew-and-placement", "링크 쏠림"]], ...at(1, 2), from: ["c3"] },
-      { id: "b2", articles: [["ethernet-ai-fabric-cases", "업체 사례"], ["b300-switchless-network", "B300 직결망"]], ...at(0, 3), from: ["c4"] },
+      { id: "b1", articles: [["rdma-congestion-signals", "혼잡 신호"], ["ai-fabric-ecmp-skew-and-placement", "링크 쏠림"]], ...at(1, 3), from: ["c3"] },
+      { id: "b2", articles: [["b300-switchless-network", "B300 직결망"]], ...at(0, 3), from: ["c4"] },
+      { id: "b3", articles: [["ethernet-ai-fabric-cases", "업체 사례"]], ...at(0, 1), from: ["c1"] },
     ],
   },
   "scheduler-storage-node": {

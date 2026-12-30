@@ -3,7 +3,7 @@ import { snakeFlow } from "./adapt-ontology-diagrams.ts";
 
 /** 4권 4부 15장 ‘자료를 모으고 거른다’ 흐름. 부 그림의 15장 칸에서 확대한다(origin 222, 99).
  * 본문 대응: finetuning-data-sourcing → synthetic-training-data-recipes → korean-text-preprocessing → training-data-quality-gates → chat-format-and-loss-masking. */
-const focus = snakeFlow({ path: ["4권 만들기", "도메인 맞춤"], origin: { x: 222, y: 99 } }, [
+const focus = snakeFlow({ path: ["4권 만들기", "도메인 맞춤", "자료 거르기"], origin: { x: 222, y: 99 } }, [
   ["공개 모델", "자료가 필요"],
   ["자료 모으기", "출처와 건수"],
   ["합성하기", "만들고 거름"],

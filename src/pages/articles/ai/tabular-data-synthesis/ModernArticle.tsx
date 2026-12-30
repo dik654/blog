@@ -22,7 +22,7 @@ export default function TabularDataSynthesisArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">나이와 금액이 각각 정상 범위여도, 계약 종료일이 시작일보다 빠르거나 부분합이 총액과 다르면 현실에 있을 수 없는 row다. Tabular synthesis는 column histogram만이 아니라 <strong>row 관계·entity 상태·시간 순서</strong>까지 함께 지켜야 한다.</p>
         </div>
-        <p className="font-semibold">그림을 보기 전에 세 가지를 예측해 보자.</p>
+        <p className="font-semibold">새로 만든 행이 학습에 쓸 만한지 세 가지 질문으로 확인해 보자.</p>
         <ol className="list-decimal space-y-2 pl-6">
           <li>column마다 범위가 정상이어도 종료일이 시작일보다 빠르면 row를 거부해야 할까?</li>
           <li>Neighbor를 split 전에 찾으면 validation geometry가 training data에 들어갈 수 있을까?</li>

@@ -3,7 +3,7 @@ import { snakeFlow } from "./adapt-ontology-diagrams.ts";
 
 /** 4권 5부 22장 ‘표에서 객체로 올린다’ 흐름. 부 그림의 22장 칸에서 확대한다(origin 66, 173).
  * 본문 대응: source-tables-to-objects-entity-resolution. */
-const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델"], origin: { x: 66, y: 173 } }, [
+const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델", "표를 객체로"], origin: { x: 66, y: 173 } }, [
   ["지연 주문", "품번이 제각각"],
   ["표를 객체로", "키 맞추기"],
   ["쓰는 행위", "23장"],

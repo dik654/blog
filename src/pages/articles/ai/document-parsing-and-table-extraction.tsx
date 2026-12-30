@@ -29,7 +29,7 @@ export default function DocumentParsingAndTableExtractionArticle() {
           <p className="text-lg leading-8">
             3열 표 하나를 읽어 보자. 첫 헤더 행에는 <code>지표</code>와 <code>colspan=2</code>인 <code>2024</code>가 있고, 둘째 행은 <code>Q1·Q2</code>, 데이터 행은 <code>매출·120·150</code>이다. 병합 정보를 버리면 2024가 어느 두 숫자를 덮는 상위 헤더인지 사라진다.
           </p>
-          <h3>그림을 보기 전에 결과부터 예상해 보자</h3>
+          <h3>표를 글자로만 옮기면 어떤 정보가 사라질까</h3>
           <ol>
             <li><code>2024 Q1 Q2 매출 120 150</code>이라는 pure text만 남아도 셀 관계를 항상 복원할 수 있을까?</li>
             <li><code>colspan=2</code>인 2024를 한 칸으로 두어도 모든 행의 열 개수가 같을까?</li>

@@ -26,8 +26,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["odd", "to"],
       },
-      takeaway: "**rank 하나**만 달라도 **timeout**이 난다",
-      narration: "메시지 하나를 16개 rank가 합치는데 rank 하나의 buffer 크기나 호출 순서가 달랐다. 나머지는 기다리다 timeout을 만났다(가정).",
+      takeaway: "**rank 하나**가 다른 순서로 호출하면 **timeout**이 날 수 있다",
+      narration: "16개 rank가 메시지 하나씩을 내서 합치려 한다. rank 하나만 버퍼 크기나 호출 순서가 달라 나머지 참여자들이 결과를 기다리다 timeout을 만났다(가정).",
       mentions: ["메시지 하나", "16개 rank", "rank 하나", "timeout"],
     },
     {
@@ -42,12 +42,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["ring", "done"],
       },
       takeaway: "**이웃과 합침**을 되풀이해 **모두 완료**가 된다",
-      narration: "메시지 하나의 조각이 이웃과 합침을 정해진 순서로 되풀이하면 모든 참여자가 결과를 받아 모두 완료가 된다.",
+      narration: "이 예에서는 각 참여자가 메시지 하나를 조각으로 나누고 이웃과 부분 결과를 주고받으며 합친다. 마지막에 모든 참여자가 같은 결과를 받는다.",
       mentions: ["메시지 하나", "이웃과 합침", "모두 완료"],
     },
     {
       label: "숫자",
-      title: "하나가 늦으면 16개가 그때까지 기다린다",
+      title: "한 rank가 늦으면 나머지 15개 rank가 기다린다",
       subtitle: "(가정) rank 13만 2.2초",
       diagram: {
         nodes: [N("req", "메시지 하나", "16개 rank", C[0], R[0], "accent"), N("slow", "rank 13", "2.2초", C[1], R[0], "warn"), N("rest", "나머지 15", "0.2초 준비", C[0], R[1]), N("done", "모두 완료", "2.2초 이후", C[1], R[2])],
@@ -57,7 +57,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["slow", "rest"],
       },
       takeaway: "**모두 완료**는 가장 늦은 rank가 정한다",
-      narration: "나머지 15개가 0.2초에 준비를 마쳐도 rank 13이 2.2초 걸리면 모두 완료는 2.2초 전에 올 수 없다(가정).",
+      narration: "나머지 15개가 0.2초에 준비를 마치고 rank 13만 2.2초에 준비를 마친다. 마지막 참여자를 2초 동안 기다리므로 2.2초가 되기 전에 연산을 끝낼 수 없다(가정).",
       mentions: ["나머지 15", "rank 13", "2.2초", "모두 완료"],
     },
     {
@@ -132,7 +132,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["local", "fab"],
       },
       takeaway: "**노드 안**과 **노드 밖**을 모두 지나야 끝난다",
-      narration: "메시지 하나는 rank마다 낸 조각이 된다. 같은 연산·개수·자료형·순서로 들어온 조각이 노드 안의 NVLink·PCIe와 노드 밖 HCA·fabric을 지나 합쳐진다.",
+      narration: "각 rank가 메시지 하나씩을 낸다. 모든 rank가 연산과 원소 수, 자료형, 호출 순서를 맞춘다. 조각은 노드 안의 NVLink·PCIe와 노드 밖의 HCA·fabric을 거쳐 합쳐진다.",
       mentions: ["메시지 하나", "노드 안", "노드 밖", "NVLink·PCIe", "HCA·fabric"],
     },
     {

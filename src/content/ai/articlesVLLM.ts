@@ -88,7 +88,7 @@ export const vllmServingArticles: Article[] = [
   },
   {
     "id": "metrics",
-    "title": "7. 1초와 327ms를 더하고 네 간격으로 나눈다"
+    "title": "7. 전체 시간은 1초+327ms, 평균 간격은 327ms÷4다"
   },
   {
     "id": "throughput",
@@ -299,7 +299,7 @@ export const vllmServingArticles: Article[] = [
   },
   {
     "id": "scheduler-source",
-    "title": "8. 원문에서 12가 4로, 다시 3으로 주는 자리"
+    "title": "8. 실행 중인 요청에 남은 9개가 4개, 다시 3개로 줄어드는 과정"
   },
   {
     "id": "prefill-decode",

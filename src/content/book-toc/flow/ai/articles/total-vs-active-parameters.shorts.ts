@@ -7,7 +7,7 @@ export const ARTICLE_FLOW_SPEC = {
   ...chain({
     tag: "총량 대 활성량",
     question: "전체 매개변수 중 토큰 하나를 처리할 때 쓰는 몫은 얼마일까?",
-    zoom: { path: ["1권 이론", "넓히기", "효율과 생각"], origin: { x: 222, y: 25 } },
+    zoom: { path: ["1권 이론", "늘리고 바꾸기", "효율과 생각"], origin: { x: 222, y: 25 } },
     branch: true,
     nodes: [
       ["from", "효율 지도", "17장의 칸"],

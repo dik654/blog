@@ -3,7 +3,7 @@ import { snakeFlow } from "./adapt-ontology-diagrams.ts";
 
 /** 4권 5부 24장 ‘에이전트에게 쥐여 준다’ 흐름. 부 그림의 24장 칸에서 확대한다(origin 222, 247).
  * 본문 대응: ontology-as-agent-tools. */
-const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델"], origin: { x: 222, y: 247 } }, [
+const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델", "도구로 주기"], origin: { x: 222, y: 247 } }, [
   ["지연 주문", "에이전트에 물음"],
   ["도구로 주기", "객체와 행위"],
   ["고객 현장", "6부"],

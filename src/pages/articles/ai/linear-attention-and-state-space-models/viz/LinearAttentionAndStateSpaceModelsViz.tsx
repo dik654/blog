@@ -1,130 +1,105 @@
-import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
-import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
-import VizFrame from "@/components/viz/VizFrame";
+import { useId } from "react";
+import SceneShell from "./SceneShell";
 
-/**
- * 한 mechanism: attention의 KV 기록은 token마다 자라고, linear attention·SSM의 state는
- * 같은 자리를 계속 다시 쓸 뿐 크기가 늘지 않는다. d=128, n=64K, FP16 KV·FP32 state 기준.
- * stage 높이는 네 장면의 최대 필요 크기로 고정한다.
- */
-const SCENES = ["Attention · token마다 KV 추가", "Linear attention · state는 제자리만 갱신", "n=64K 시점 · 512배 차이", "Hybrid · 8층 중 1층만 attention"] as const;
-const CONTROL_LABELS = ["KV 증가", "state 갱신", "64K 비교", "hybrid"] as const;
-
-const NOTES = [
-  "token이 하나 늘 때마다 새 key·value 열이 기록 끝에 붙는다. d=128, FP16이면 token 하나가 512 byte를 더하고, 기록 전체 크기는 문맥 길이에 정비례해 자란다.",
-  "state는 d×d=16,384개 값을 가진 행렬 하나뿐이다. 새 token은 이 행렬의 같은 좌표를 rank-1 항으로 다시 쓸 뿐이라, 문맥이 아무리 길어져도 칸 수는 늘지 않는다.",
-  "n=65,536(64K) token에서 attention 기록은 32 MiB이고 recurrent state는 64 KiB로 고정된다. 비는 512배이며, 문맥이 더 길어질수록 이 차이는 그대로 벌어진다.",
-  "layer 8개 중 1개만 attention으로 남기면 KV 32 MiB짜리 layer는 1개, 나머지 7개는 64 KiB짜리 state가 된다. 전부 attention일 때보다 총 기록이 약 8배 줄면서도 그 1개 layer가 정확한 조회를 맡는다.",
+const SCENES = [
+  {
+    label: "기록 추가",
+    summary: "토큰당 512바이트",
+    note: "토큰이 하나 늘 때마다 어텐션은 키와 값 한 쌍을 남긴다. 차원이 128이고 원소마다 2바이트면 한 쌍은 2 × 128 × 2 = 512바이트다. 토큰 5개면 2,560바이트다.",
+  },
+  {
+    label: "상태 갱신",
+    summary: "128 × 128칸 유지",
+    note: "선형 어텐션은 새 키와 값으로 표 하나를 만들어 기존 상태에 더한다. 칸마다 4바이트를 쓰면 128 × 128 × 4 = 65,536바이트다. 정규화 벡터를 빼고 비교하면 토큰이 128개일 때 두 저장량이 같다.",
+  },
+  {
+    label: "저장량 비교",
+    summary: "65,536개 토큰",
+    note: "한 칸은 64 KiB다. 키와 값은 65,536 × 512바이트로 32 MiB를 차지하고, 상태 행렬은 64 KiB에 머문다. 이 예에서 저장량의 비는 512배다.",
+  },
+  {
+    label: "혼합 구조",
+    summary: "8층 중 한 층만 어텐션",
+    note: "한 층에만 키와 값을 남기면 이 층에서는 각 토큰을 다시 조회할 수 있다. 나머지 일곱 층의 상태가 7 × 64 KiB를 쓰므로 합계는 32 MiB와 448 KiB다. 여덟 층 모두 어텐션이면 256 MiB다.",
+  },
 ] as const;
 
-const MOBILE_NOTES = [
-  "attention은 token마다 512 byte의 key·value 기록을 더한다.",
-  "recurrent state는 같은 d×d 칸을 갱신해 크기가 늘지 않는다.",
-  "64K token에서 KV는 32 MiB, state는 64 KiB로 512배 차이가 난다.",
-  "8층 중 1층만 attention이면 정확한 조회를 남기면서 기록량을 줄일 수 있다.",
-] as const;
+function GrowingRecord({ update }: { update: boolean }) {
+  return (
+    <div className="grid grid-cols-2 gap-4 text-sm">
+      <div>
+        <p className="font-bold">키와 값</p>
+        <div className="mt-2 flex h-20 items-end gap-1 border-b border-border" aria-hidden="true">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <span key={n} className={update ? "w-full bg-muted-foreground/40" : "w-full bg-primary"} style={{ height: `${n * 20}%` }} />
+          ))}
+        </div>
+        <p className="mt-2">토큰 1~5개</p>
+      </div>
+      <div>
+        <p className="font-bold">상태 행렬</p>
+        <div className="mt-2 grid h-20 grid-cols-8 gap-0.5" aria-hidden="true">
+          {Array.from({ length: 32 }, (_, i) => <span key={i} className={update ? "bg-primary" : "bg-muted-foreground/40"} />)}
+        </div>
+        <p className="mt-2">같은 칸 갱신</p>
+      </div>
+    </div>
+  );
+}
 
-const KV_STEPS = [18, 34, 55, 82, 100] as const;
+function MemoryGrid() {
+  const pattern = useId();
+  return (
+    <div className="grid grid-cols-2 gap-4 text-sm">
+      {["키와 값", "상태 행렬"].map((name, i) => (
+        <div key={name}>
+          <p className="font-bold">{name}</p>
+          <svg className="mt-2 h-20 w-full text-primary" viewBox="0 0 128 64" role="img"
+            aria-label={i ? "한 칸, 64 KiB" : "32열 16행을 모두 채운 512칸, 32 MiB"}>
+            {!i && (
+              <defs>
+                <pattern id={pattern} width="4" height="4" patternUnits="userSpaceOnUse">
+                  <rect width="3" height="3" fill="currentColor" />
+                </pattern>
+              </defs>
+            )}
+            <rect width="128" height="64" fill="currentColor" opacity="0.06" />
+            {i ? <rect width="3" height="3" fill="currentColor" /> : <rect width="128" height="64" fill={`url(#${pattern})`} />}
+          </svg>
+          <p className="mt-2">{i ? "1칸 · 64 KiB" : "512칸 · 32 MiB"}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
-const SUMMARY = [
-  { left: "KV 기록", leftValue: "token마다 +512 B", right: "State", rightValue: "항상 64 KiB" },
-  { left: "State 칸 수", leftValue: "16,384 (고정)", right: "갱신", rightValue: "rank-1 항 1개/token" },
-  { left: "Attention (n=64K)", leftValue: "32 MiB", right: "State (n=64K)", rightValue: "64 KiB · 1/512" },
-  { left: "전부 attention (8층)", leftValue: "8 × 32 MiB", right: "Hybrid (1/8)", rightValue: "≈ 1/8 크기" },
-] as const;
+function LayerRecord() {
+  return (
+    <div className="space-y-4 text-sm">
+      {["여덟 층 모두 어텐션", "한 층만 어텐션"].map((label, row) => (
+        <div key={label}>
+          <p className="font-bold">{label}</p>
+          <div className="mt-1 grid grid-cols-8 gap-1 text-center text-xs">
+            {Array.from({ length: 8 }, (_, i) => row === 0 || !i
+              ? <span key={i} className="border border-primary bg-primary/10 py-2">KV</span>
+              : <span key={i} className="border border-border py-2">상태</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function LinearAttentionAndStateSpaceModelsViz() {
-  const scenes = useAnimatedScenes(SCENES.length, 5200, { loop: false });
-  const active = scenes.active;
-  const summary = SUMMARY[active];
-
   return (
-    <VizFrame
-      eyebrow="Sequence mixer · 기억의 두 형태"
-      title="Attention의 기록은 token마다 자라고, linear attention·SSM의 state는 자리만 다시 쓴다"
-      description="왼쪽은 attention이 쌓는 token별 key·value 기록이고, 오른쪽은 linear attention·SSM이 유지하는 고정 크기 state다. 장면을 넘기면 같은 문맥 길이에서 둘의 크기가 어떻게 갈리는지 보인다."
-      note="d=128, FP16 attention KV(2 byte/원소), FP32 recurrent state(4 byte/원소) 기준이며 batch 1·head 1 단순화다."
-    >
-      <div
-        id={scenes.playbackId}
-        data-viz="linear-attention-state-space"
-        data-viz-canvas
-        tabIndex={0}
-        role="group"
-        aria-label="Attention KV 성장과 recurrent state 고정 크기의 대비"
-        onKeyDown={scenes.onKeyDown}
-        className="flex h-full max-h-full min-h-0 min-w-0 flex-col overflow-hidden outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
-      >
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pr-1">
-          <p className="text-[11px] font-black text-primary">Scene · {String(active + 1).padStart(2, "0")}</p>
-          <h4 className="mt-2 text-base font-bold">{SCENES[active]}</h4>
-
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-4">
-            <div className="min-w-0 border border-amber-500/35 p-2 sm:p-3">
-              <p className="text-xs font-bold text-amber-700 dark:text-amber-300">Attention · KV 기록</p>
-              <div className="mt-3 flex h-10 items-end gap-1 border-b border-border sm:mt-4 sm:h-24">
-                {KV_STEPS.map((height, index) => {
-                  const isAttentionLayer = active !== 3 || index === 0;
-                  return (
-                    <span
-                      key={index}
-                      className={`w-full transition-[height] duration-500 ${
-                        isAttentionLayer ? "border border-amber-500/45 bg-amber-500/20" : "border border-border bg-muted/40"
-                      }`}
-                      style={{ height: `${isAttentionLayer ? height : 8}%` }}
-                    />
-                  );
-                })}
-              </div>
-              <p className="mt-2 break-keep text-[10px] leading-4 text-muted-foreground sm:text-[11px]">
-                {active < 2 ? "Token 5개 예시 · 기록이 계속 자람" : active === 2 ? "n=64K · 32 MiB" : "8층 중 1층만 attention · 나머지는 fixed state"}
-              </p>
-            </div>
-
-            <div className="min-w-0 border border-sky-500/35 p-2 sm:p-3">
-              <p className="text-xs font-bold text-sky-700 dark:text-sky-300">Linear attention · SSM state</p>
-              <div className="mt-3 grid h-10 grid-cols-8 gap-0.5 sm:mt-4 sm:h-24 sm:gap-1" aria-label="고정 크기 state 행렬">
-                {Array.from({ length: 32 }).map((_, index) => (
-                  <span
-                    key={index}
-                    className={`border transition-colors duration-500 ${
-                      active === 1 && index % 4 === 0
-                        ? "border-sky-500/60 bg-sky-500/30"
-                        : "border-sky-500/25 bg-sky-500/10"
-                    }`}
-                  />
-                ))}
-              </div>
-              <p className="mt-2 break-keep text-[10px] leading-4 text-muted-foreground sm:text-[11px]">
-                {active < 2 ? "d×d = 16,384 칸 · 크기 고정" : active === 2 ? "n과 무관 · 64 KiB" : "7층 × 64 KiB = 448 KiB"}
-              </p>
-            </div>
-          </div>
-
-          <p className="mt-2 border border-border px-2 py-1 font-mono text-[10px] leading-4 sm:hidden">{summary.left} {summary.leftValue} ↔ {summary.right} {summary.rightValue}</p>
-          <div className="mt-4 hidden grid-cols-2 gap-2 text-xs sm:grid">
-            <div className="flex min-h-8 min-w-0 flex-col justify-center border border-border px-2 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-              <span className="text-muted-foreground">{summary.left}</span>
-              <span className="break-words font-mono">{summary.leftValue}</span>
-            </div>
-            <div className="flex min-h-8 min-w-0 flex-col justify-center border border-border px-2 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-              <span className="text-muted-foreground">{summary.right}</span>
-              <span className="break-words font-mono">{summary.rightValue}</span>
-            </div>
-          </div>
-
-          <p className="mt-2 border-l border-primary/50 pl-3 text-sm leading-6 text-muted-foreground sm:mt-4 sm:pl-4 sm:leading-7">
-            <span className="sm:hidden">{MOBILE_NOTES[active]}</span>
-            <span className="hidden sm:inline">{NOTES[active]}</span>
-          </p>
-        </div>
-        <noscript>
-          <ol className="space-y-2 text-sm leading-6">
-            {SCENES.map((label, index) => <li key={label}><strong>{label}:</strong> {NOTES[index]}</li>)}
-          </ol>
-        </noscript>
-        <AnimatedSceneControls {...scenes} labels={CONTROL_LABELS} />
-      </div>
-    </VizFrame>
+    <SceneShell
+      eyebrow="어텐션과 선형 어텐션"
+      title="토큰이 늘면 어느 쪽이 커질까?"
+      description="입력 하나와 헤드 하나에서 FP16 키·값과 FP32 상태 행렬을 비교한다. 정규화 벡터는 계산에서 뺐다. 첫 두 그림은 기록의 모양을 보여 준다. 셋째 그림에서 같은 단위로 크기를 비교한다."
+      ariaLabel="토큰별 키와 값, 고정된 상태 행렬의 저장량 비교"
+      scenes={SCENES}
+      vizName="linear-attention-state-space"
+      render={(active) => active < 2 ? <GrowingRecord update={active === 1} /> : active === 2 ? <MemoryGrid /> : <LayerRecord />}
+    />
   );
 }

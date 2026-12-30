@@ -3,11 +3,11 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: hw/roce-congestion-host-vs-switch. 8장(between-servers) 흐름의 "혼잡 제어" 칸(C0·R1)을 확대한 그림이다.
+ * 글 머리 큰 그림: hw/roce-congestion-host-vs-switch. 8장(between-servers) 흐름의 "혼잡 제어" 칸(C1·R2)을 확대한 그림이다.
  * 주인공 "메시지 하나"(속이 빈 분홍 원)는 장 그림과 같은 자리(C0·R0)다. 사례는 (가정) 서버 넷이 하나에게 보냄, 큐 3MB, 300Gbps 초과.
  * 숫자는 모두 글에 있는 값이다: 300Gbps, 80µs, 500KB, 2MB, 1.13GB, 90Gbps, 27.5%.
  */
-const ZOOM = { path: ["2권 추론", "서버 사이", "혼잡 제어"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "서버 사이", "혼잡 제어"], origin: { x: 222, y: 173 } } as const;
 
 const req = (role: string): ShortNode => ({ id: "req", label: "메시지 하나", role, x: C[0], y: R[0], tone: "accent" });
 const queue = (role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: "queue", label: "스위치 큐", role, x: C[1], y: R[0], tone });
@@ -32,7 +32,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["queue"],
       },
       takeaway: "**스위치 큐**가 차면 누군가는 움직여야 한다",
-      narration: "메시지 하나를 서버 넷이 함께 한곳에 보내면 스위치 큐가 찬다. 스위치가 앞 링크를 멈출지, 보내는 서버가 덜 보낼지가 갈림길이다.",
+      narration: "서버 넷이 한곳으로 메시지 하나씩을 동시에 보낸다. 스위치 큐가 차오르면 스위치가 앞 링크에 멈춤을 요청하거나 송신 서버가 전송 속도를 낮출 수 있다.",
       mentions: ["메시지 하나", "스위치 큐"],
     },
     {
@@ -47,7 +47,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["recv"],
       },
       takeaway: "**받는 NIC** 앞의 선 하나가 병목이다",
-      narration: "메시지 하나가 넘쳐 패킷이 빠지면 RDMA NIC는 빠진 지점부터 다시 보낸다. 받는 NIC 앞의 선은 하나뿐이라 설계는 손실을 막는 쪽으로 기운다.",
+      narration: "받는 NIC 앞의 링크 하나에 송신 네 대의 흐름이 몰린다. 큐가 넘쳐 메시지 하나에서 패킷이 빠지면 이 예의 RDMA NIC는 빠진 지점부터 다시 보낸다.",
       mentions: ["메시지 하나", "받는 NIC"],
     },
     {
@@ -62,12 +62,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["queue", "line"],
       },
       takeaway: "**80µs** 전에 500KB 표시선과 2MB 멈춤선이 온다",
-      narration: "메시지 하나가 든 흐름이 4×100G로 몰려 100G로 빠지면 300Gbps가 쌓여 3MB 큐는 80µs에 가득 찬다(가정). 그 앞의 두 문턱에서 손을 쓴다.",
+      narration: "메시지 하나씩을 보내는 네 흐름이 4×100G로 들어와 100G로 빠진다. 제어가 없으면 차이인 300Gbps만큼 쌓여 빈 3MB 큐가 80µs에 찬다(가정). 두 문턱은 표시를 시작하는 500KB와 멈춤을 요청하는 2MB다.",
       mentions: ["메시지 하나", "80µs", "두 문턱"],
     },
     {
       label: "PFC",
-      title: "멈춤선을 넘으면 앞 링크를 PAUSE로 세운다",
+      title: "멈춤선을 넘으면 앞 링크에 PAUSE를 보낸다",
       subtitle: "4절 · 넘치기 전에 정지",
       diagram: {
         nodes: [req("PAUSE에 섬"), queue("PAUSE 보냄", "warn"), recv("100G로 받음", "muted"), { id: "victim", label: "무관한 흐름", role: "함께 멈춤", x: C[0], y: R[1], tone: "warn" }, LINE],
@@ -76,13 +76,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["victim"],
       },
-      takeaway: "**PAUSE**는 포트째 세워 무관한 흐름도 멈춘다",
-      narration: "멈춤선 2MB를 넘은 스위치 큐가 PAUSE를 보내 메시지 하나를 세운다. 손실은 없지만 같은 포트의 무관한 흐름까지 함께 멈춘다.",
+      takeaway: "**PAUSE**는 같은 포트에서 같은 우선순위의 전송을 멈춘다",
+      narration: "스위치 큐가 멈춤선 2MB에 닿으면 스위치가 앞 링크에 PAUSE를 보낸다. 혼잡을 일으킨 메시지 하나와 같은 포트에서 같은 우선순위를 쓰는 무관한 흐름까지 멈춘다.",
       mentions: ["PAUSE", "스위치 큐", "메시지 하나", "무관한 흐름"],
     },
     {
       label: "ECN",
-      title: "표시를 본 NIC가 쪽지를 보내 속도를 줄인다",
+      title: "받는 NIC가 알리면 보내는 NIC가 속도를 줄인다",
       subtitle: "5절 · ECN과 DCQCN",
       diagram: {
         nodes: [req("덜 보냄"), queue("500KB에 표시", "accent"), recv("쪽지 보냄", "accent"), { id: "rate", label: "속도 조절", role: "흐름별 감속", x: C[0], y: R[1], tone: "accent" }, LINE],
@@ -91,8 +91,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["rate"],
       },
-      takeaway: "**속도 조절**은 혼잡을 만든 흐름만 늦춘다",
-      narration: "스위치 큐는 500KB부터 표시만 하고, 받는 NIC의 쪽지를 받은 속도 조절이 메시지 하나가 든 흐름을 늦춘다. PFC는 안전망으로 남는다.",
+      takeaway: "**속도 조절**은 송신 NIC가 흐름별로 한다",
+      narration: "스위치 큐가 500KB에 닿으면 스위치가 패킷에 혼잡 표시를 남기기 시작한다. 표시된 패킷을 본 받는 NIC가 쪽지를 돌려보내면 송신 NIC가 해당 메시지 하나를 실은 흐름의 속도를 낮춘다. PFC는 안전망으로 남는다.",
       mentions: ["스위치 큐", "받는 NIC", "속도 조절", "메시지 하나"],
     },
     {

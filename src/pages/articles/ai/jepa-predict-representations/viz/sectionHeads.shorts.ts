@@ -22,7 +22,7 @@ type Beat = readonly [use: number, label: string, title: string, subtitle: strin
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[]): Omit<ShortExplainerSpec, "id"> {
+function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[], links?: readonly [number, number][]): Omit<ShortExplainerSpec, "id"> {
   let before = 0;
   return {
     tag,
@@ -36,10 +36,13 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
         y: SLOTS[i].y,
         tone: tone ?? (i === use - 1 ? "accent" : "base"),
       }));
+      const edges = links
+        ? links.filter(([from, to]) => from < use && to < use).map(([from, to]) => ({ from: nodes[from].id, to: nodes[to].id }))
+        : nodes.slice(1).map((node, i) => ({ from: nodes[i].id, to: node.id }));
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
+        edges,
+        pulses: edges.filter(edge => edge.to === nodes[use - 1].id).map(edge => ({ ...edge, kind: "payload" })),
         highlight: nodes.slice(before).map((n) => n.id),
       };
       before = use;
@@ -71,7 +74,7 @@ export const BLUR_HEAD_SHORT: ShortExplainerSpec = { id: "jepa-head-blur", ...he
 ]) };
 
 export const FOURBOXES_HEAD_SHORT: ShortExplainerSpec = { id: "jepa-head-boxes", ...head("네 상자", "학습 한 번에서 데이터는 어디로 가나?", [
-  ["이미지 한 장", "칸으로 쪼개 가림"],
+  ["이미지 한 장", "가릴 칸 표시"],
   ["학생 인코더", "남은 칸만 본다"],
   ["예측기", "빈칸 위치를 받음"],
   ["교사 인코더", "전체를 보고 정답"],
@@ -80,7 +83,7 @@ export const FOURBOXES_HEAD_SHORT: ShortExplainerSpec = { id: "jepa-head-boxes",
   [3, "맞히는 쪽", "남은 칸의 표현과 빈칸 위치가 예측기로 들어간다", "3절 · 맞히는 쪽", "**학생 인코더**는 가려진 내용을 보지 못한다", "이미지 한 장을 칸으로 쪼개 일부를 가리면 학생 인코더는 남은 칸만 보고 표현을 낸다. 예측기는 그 표현에 가린 칸의 위치 표시를 받아 그 위치의 표현을 내놓는다."],
   [4, "정답", "교사는 전체를 보고 가린 위치의 표현을 정답으로 준다", "3절 · 정답을 만드는 쪽", "**교사 인코더**의 표현이 정답이다", "교사 인코더는 학생과 같은 구조로 가리지 않은 전체를 보고 칸마다 표현을 낸다. 그중 가린 위치의 표현만 정답으로 쓰며 기울기는 교사로 흐르지 않는다."],
   [5, "거리", "예측 [0.8, 0.2], [0.5, 0.5]와 정답 [1.0, 0.0], [0.5, 0.5]의 거리", "3절 · 거리 손실 한 번", "**거리 손실**은 절댓값 평균 0.1, 제곱 평균 0.02다", "예측 [0.8, 0.2], [0.5, 0.5]와 정답 [1.0, 0.0], [0.5, 0.5]의 숫자별 차이는 0.2, 0.2, 0, 0이다. 절댓값 평균은 0.1, 제곱 평균은 0.02이며 보이는 칸은 손실에 들어가지 않는다."],
-]) };
+], [[0, 1], [1, 2], [0, 3], [2, 4], [3, 4]]) };
 
 export const MASKS_HEAD_SHORT: ShortExplainerSpec = { id: "jepa-head-masks", ...head("가리기", "이미지에서는 무엇을 가릴까?", [
   ["맥락 하나", "면적 85~100%"],

@@ -4,7 +4,7 @@ import { withBranches } from "./chapter-branches.ts";
 
 /** 4권 4부 14장 ‘무엇을 어떻게 맞출지 정한다’ 흐름. 부 그림의 14장 칸에서 확대한다(origin 222, 25).
  * 본문 대응: model-adaptation-project-map → base-model-selection → tokenizer-adaptation-practice. */
-const focus = snakeFlow({ path: ["4권 만들기", "도메인 맞춤"], origin: { x: 222, y: 25 } }, [
+const focus = snakeFlow({ path: ["4권 만들기", "도메인 맞춤", "방법 정하기"], origin: { x: 222, y: 25 } }, [
   ["공개 모델", "그대로는 틀림"],
   ["프로젝트 지도", "결핍 나누기"],
   ["모델 고르기", "값싼 확인부터"],

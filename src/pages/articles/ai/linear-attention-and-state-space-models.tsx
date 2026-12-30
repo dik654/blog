@@ -26,7 +26,7 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
       <LlmArchitectureLocator
         current="linear"
         question="지난 토큰을 다시 읽지 않고 고정된 크기의 상태 하나로 계산을 어떻게 이어 갈까?"
-        fixture="d=128, 토큰 64K개일 때 어텐션의 KV 기록 32 MiB와 순환 상태 64 KiB를 비교한다."
+        fixture="d=128, 토큰 64K개일 때 어텐션의 키·값 기록 32 MiB와 상태 행렬 64 KiB를 비교한다."
         parentHref="/cs/ai/attention-theory#self-attention"
         parentLabel="토큰별 기록을 직접 읽는 셀프 어텐션"
       />
@@ -37,25 +37,22 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
         <LinearAttentionAndStateSpaceModelsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Attention은 이전 token 전부의 key와 value를 그대로 남겨 두고, 현재 query가 그 기록을 매번 다시 훑는다. Linear attention과 state
-            space model(SSM)은 그 기록을 다시 훑지 않고 하나의 고정 크기 state에 미리 눌러 담아 두므로, 문맥이 아무리 길어져도 state 크기와
-            token 하나당 처리 비용이 늘지 않는다.
+            전체 어텐션(full attention)은 토큰마다 키(key)와 값(value)을 저장한다. 토큰을 하나 읽을 때마다 현재 질의(query)를 저장된 키들과 비교해 값의 가중합을 구한다.
+            선형 어텐션(linear attention)과 상태 공간 모델(SSM)은 지금까지 읽은 정보를 크기가 고정된 상태에 담아 둔다.
+            문맥이 길어져도 상태의 크기와 토큰 하나를 처리하는 비용은 그대로다.
           </p>
           <p>
-            이 두 계열과 attention을 한데 묶어 부르는 이름이 sequence mixer이다. 현재 위치의
-            representation에 다른 위치의 정보를 섞어 넣는 sublayer라는 자리는 같고, 그 자리를
-            채우는 구현만 다르다.{" "}
-            <Link to="/cs/ai/attention-theory">Attention의 Q, K, V</Link>가 낯설다면 거기서부터
-            읽고 오면 된다.
+            과거의 정보를 저장하고 읽는 방법은 달라도 세 방식 모두 다른 위치의 정보를 현재 위치의 표현에 섞는다.
+            모델에서 이 일을 맡는 하위 층을 시퀀스 믹서(sequence mixer)라고 한다. 질의와 키, 값의 역할은{" "}
+            <Link to="/cs/ai/attention-theory">어텐션의 Q, K, V</Link>에서 살펴볼 수 있다.
           </p>
           <p>
-            먼저 그 state가 무엇이고 어떻게 갱신되는지를 본다. 출발점은 Q, K, V를 kernel feature map으로 바꿔 attention을 recurrent 형태로 다시 쓰는
-            선형화이고, 이 recurrence를 일반화한 것이 state space model과 Mamba의 선택 메커니즘이다. 고정 state가 치르는 검색-압축
-            trade-off를 확인한 뒤에는 두 계열을 섞는 hybrid 구조로 마친다.
+            먼저 질의 Q와 키 K에 커널 특징 사상 φ를 적용한다. 값 V는 그대로 쓴다. 곱셈 순서를 바꾸면 앞에서 계산한 상태를 다음 토큰에 이어 쓸 수 있다.
+            이어서 상태 공간 모델과 Mamba가 상태를 갱신하는 방법을 살펴본다. 마지막으로 기록을 압축할 때 잃는 정보와 일부 층에만 원래 기록을 남기는 이유를 알아본다.
           </p>
           <p>
-            위 그림에 이 대비가 담겨 있다. Attention의 KV 기록이 token마다 자라는 동안, linear attention과 SSM의 state는 크기를 그대로 둔
-            채 내용만 갱신된다.
+            위 그림에서 전체 어텐션은 토큰이 늘 때마다 키와 값의 기록(KV)에 한 쌍씩 덧붙인다.
+            선형 어텐션과 상태 공간 모델은 같은 크기의 상태에 새 토큰의 정보를 반영한다.
           </p>
         </div>
         <ContentBoundary article="linear-attention-and-state-space-models" />
@@ -68,43 +65,46 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
         <KernelOrderViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Linear attention은 softmax(QKᵀ)의 지수 유사도를 kernel feature map φ의 내적으로 바꿔 attention을 kernel 함수로 다시
-            쓴다. similarity(q, k)를 φ(q)·φ(k)로 정의하면 곱셈의 결합법칙에 따라 key와 value를 먼저 묶은 φ(K)ᵀV를 계산해 두고, 그 결과를 query마다
-            재사용할 수 있다.
+            선형 어텐션에서는 질의와 키에 커널 특징 사상(kernel feature map) φ를 적용한다.
+            softmax(QKᵀ)에서는 지수 함수를 쓰지만, 여기서는 두 특징 벡터의 내적으로 유사도를 구한다.
+            유사도 similarity(q, k)를 φ(q)·φ(k)로 정하면 곱셈의 결합법칙에 따라 φ(K)ᵀ와 V를 먼저 곱할 수 있다.
           </p>
           <p>
-            이 순서 교환이 계산량을 바꾼다. 원래 attention은 query n개마다 key n개와의 유사도를 전부 계산해 O(n²)이 들지만, φ(K)ᵀV를 먼저 만들면 query는
-            그 결과 하나만 읽으면 되므로 전체 비용이 O(n)으로 줄어든다.
+            그림의 순서 A에서는 질의 n개를 각각 키 n개와 비교하므로 전체 계산량은 O(n²)이다.
+            순서 B에서는 φ(K)ᵀV를 먼저 만들고 모든 질의가 이 행렬을 함께 쓴다. 특징과 값의 차원을 고정하면 전체 계산량은 O(n)으로 줄어든다.
           </p>
           <p>
-            d=128인 head 하나를 예로 들면 φ(K)ᵀV는 128×128 행렬, 곧 원소 16,384개다. Query 수 n이 1,000이든 100만이든 이 행렬의 크기는 바뀌지
-            않고, 늘어나는 것은 그 행렬을 만드는 데 더해지는 key-value 쌍의 수뿐이다.
+            한 헤드에서 두 차원이 모두 d=128이면 φ(K)ᵀV는 원소가 16,384개인 128×128 행렬이다.
+            질의 수 n이 1,000에서 100만으로 늘어도 행렬의 크기는 같다. 이 행렬에 더할 키와 값의 쌍만 늘어난다.
           </p>
         </div>
         <ExplainedFormula
-          question="φ(Q)(φ(K)ᵀV)로 묶으면 attention이 왜 recurrent 형태가 될까?"
-          idea="Kernel feature map을 쓰면 softmax의 지수 유사도 대신 내적 유사도를 쓰므로, 결합법칙으로 key와 value를 먼저 묶은 뒤 query를 마지막에 곱할 수 있다. 그 묶음은 query 순서와 무관하게 하나씩 누적되는 state가 된다."
+          question="φ(Q)(φ(K)ᵀV)로 묶으면 어떻게 직전 계산을 이어 쓸 수 있을까?"
+          idea="φ(K)ᵀV에는 질의가 들어가지 않는다. 키와 값이 들어올 때마다 이 행렬에 한 항씩 더해 둔다. 그러면 질의를 받았을 때 마지막 곱셈만으로 정규화 전 출력을 얻는다."
           formula={String.raw`O = \phi(Q)\big(\phi(K)^\top V\big),\qquad S_t = S_{t-1} + \phi(k_t)v_t^\top,\ \ o_t = \phi(q_t)^\top S_t`}
           annotatedFormula={String.raw`\begin{gathered}O = \underbrace{\phi(Q)}_{\text{query 사상}}\;\underbrace{\big(\phi(K)^\top V\big)}_{\text{query 와 무관한 누적}},\\[12pt]\underbrace{S_t = S_{t-1} + \phi(k_t)v_t^\top}_{\text{위치마다 rank-1 누적}},\\[12pt]\underbrace{o_t = \phi(q_t)^\top S_t}_{\text{현재 state 를 읽음}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}O = \underbrace{\phi(Q)}_{\text{query 사상}}\underbrace{\big(\phi(K)^\top V\big)}_{\substack{\text{query 와}\\[2pt]\text{무관한 누적}}},\\[10pt]\underbrace{S_t = S_{t-1} + \phi(k_t)v_t^\top}_{\text{위치마다 rank-1 누적}},\\[10pt]\underbrace{o_t = \phi(q_t)^\top S_t}_{\text{현재 state 를 읽음}}\end{gathered}`}
           operations={[
-            { expression: String.raw`\phi(K)^\top V`, annotation: ["Key feature map 과 value 를 outer product 로 먼저 결합해", "query 와 무관한 d×d 결과를 만듦"] },
-            { expression: String.raw`\phi(Q)\big(\phi(K)^\top V\big)`, annotation: ["그 결과를 query feature map 과 곱해 출력을 얻음", "결합법칙으로 계산 순서만 바꾼 것"] },
-            { expression: String.raw`S_t = S_{t-1} + \phi(k_t)v_t^\top`, annotation: ["Causal 버전에서는 이 결합을 위치마다 하나씩 누적", "매 step 마다 rank-1 update"] },
-            { expression: String.raw`o_t=\phi(q_t)^\top S_t`, annotation: ["갱신된 state 를 현재 query feature map 으로 읽어", "출력 하나를 얻음"] },
+            { expression: String.raw`\phi(K)^\top V`, annotation: ["변환한 키와 원래 값의 외적을 더해", "질의와 무관한 d×d 행렬을 만든다."] },
+            { expression: String.raw`\phi(Q)\big(\phi(K)^\top V\big)`, annotation: ["결합법칙에 따라 질의를 마지막에 쓴다.", "변환한 질의에 앞서 구한 행렬을 곱한다."] },
+            { expression: String.raw`S_t = S_{t-1} + \phi(k_t)v_t^\top`, annotation: ["미래의 토큰을 볼 수 없을 때는", "현재 토큰의 rank-1 항만 새로 더한다."] },
+            { expression: String.raw`o_t=\phi(q_t)^\top S_t`, annotation: ["갱신한 상태를 현재 질의로 읽으면", "정규화 전 출력 하나를 얻는다."] },
           ]}
           terms={[
-            { symbol: String.raw`\phi`, name: "Kernel feature map", description: "Q, K를 양수 값의 다른 공간으로 사상해 내적이 similarity 역할을 하게 만드는 함수다." },
-            { symbol: "Q, K, V", name: "Query · key · value", description: "표준 attention과 같은 세 입력이며, 여기서는 φ를 거친 뒤 곱해진다." },
-            { symbol: String.raw`S_t`, name: "d×d state 행렬", description: "위치 t까지의 φ(K)ᵀV 누적이다. d는 feature 차원이다." },
+            { symbol: String.raw`\phi`, name: "커널 특징 사상", description: "질의와 키를 성분이 양수인 특징 벡터로 바꾼다. 두 벡터의 내적으로 유사도를 구한다." },
+            { symbol: "Q, K, V", name: "질의·키·값", description: "질의 Q와 키 K에는 φ를 적용한다. 값 V는 그대로 사용한다." },
+            { symbol: String.raw`S_t`, name: "d×d 상태 행렬", description: "위치 t까지의 키와 값으로 구한 φ(K)ᵀV다. 이 예에서는 특징과 값의 차원이 모두 d다." },
           ]}
-          assumptions={["정규화 항(softmax의 분모에 해당)은 그림을 단순히 하려고 생략했고, 실제 구현은 φ(k)의 합을 별도 벡터로 함께 누적한다.", "비causal 형태는 전체 합을 한 번에 계산하고, causal 형태만 위치별 누적이 필요하다."]}
-          interpretation="Attention을 다시 계산하지 않고 state 하나만 유지하면 다음 token 출력을 d×d 크기의 곱셈만으로 얻을 수 있다. d=128이면 state는 16,384개 값으로 고정된다."
+          assumptions={[
+            "위 식은 소프트맥스(softmax)의 분모에 해당하는 정규화 항을 생략했다. 실제로는 φ(k)의 합도 별도 벡터에 모은다.",
+            "모든 위치를 참조할 때는 합을 한 번에 구한다. 현재 위치까지만 참조할 때는 위치별로 합을 누적한다.",
+          ]}
+          interpretation="지금까지의 키와 값을 모은 행렬을 현재 질의로 읽으면 정규화 전 출력을 얻는다. d=128이면 이 행렬의 원소 수는 16,384개로 고정된다."
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            이 재구성에는 아직 causal 조건이 빠져 있다. 언어 모델은 미래 key를 보면 안
-            되므로 φ(K)ᵀV를 한 번에 만들 수 없고, 위치마다 순서대로 누적해야 한다.
-            다음 절이 그 누적을 recurrent state로 쓴다.
+            비인과적 선형 어텐션에서는 모든 위치의 키를 쓸 수 있으므로 φ(K)ᵀV를 한 번만 구한다.
+            다음 토큰을 예측할 때는 미래의 키를 볼 수 없다는 인과 조건(causal)이 붙는다.
+            이때는 현재 위치까지 더한 결과를 순환 상태(recurrent state)로 저장해 다음 위치에서 이어 쓴다.
           </p>
         </div>
         <div id="paper-linear-attention" className="not-prose my-8 scroll-mt-24">
@@ -113,11 +113,11 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
             citeKey={1}
             href="https://arxiv.org/abs/2006.16236"
           >
-            2020년 ICML 논문은 softmax(QKᵀ)V를 kernel feature map으로 재구성해 self-attention을
-            O(n)에 계산하는 linear attention을 제시하고, 이 형태가 recurrent neural network와
-            같은 constant-memory autoregressive inference로 다시 쓰일 수 있음을 보였다.
-            저자 측정으로 매우 긴 autoregressive 생성에서 최대 4,000배 빠른 속도를 보고했으며,
-            이 수치는 논문이 택한 실험 설정 범위의 값이다.
+            2020년 ICML 논문에서 저자들은 커널 특징 사상을 써서 softmax(QKᵀ)V의 유사도 계산을 바꿨다.
+            이렇게 하면 셀프 어텐션을 O(n)에 계산할 수 있다.
+            이 선형 어텐션을 순환 신경망처럼 쓰면 자기회귀 추론에 필요한 상태의 크기가 일정하다.
+            저자들은 매우 긴 시퀀스를 자기회귀 방식으로 생성할 때 최대 4,000배 빨라졌다고 보고했다.
+            이 배율은 논문에서 정한 실험 조건에 해당한다.
           </CitationBlock>
         </div>
       </section>
@@ -129,45 +129,43 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
         <RankOneUpdateViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Causal linear attention은 φ(K)ᵀV의 누적을 위치마다 순서대로 쌓는 대신, 그 누적을
-            하나의 d×d 행렬 state로 유지하며 매 token마다 rank-1 항 하나만 더한다. 이 state가
-            recurrent linear attention의 유일한 기억이고, 크기는 문맥 길이 n과 무관하게
-            고정된다.
+            현재 위치까지만 참조하는 선형 어텐션은 φ(K)ᵀV의 누적값을 d×d 상태 행렬 S에 저장한다. 새 토큰이 들어오면 변환한 키와 원래 값의 외적(outer product)을 S에 더한다.
+            정규화에 쓰는 벡터 z에는 변환한 키를 더한다. 행렬과 벡터의 크기는 모두 문맥 길이 n과 무관하다.
           </p>
           <p>
-            State 크기를 숫자로 보면 차이가 분명하다. d=128인 FP16 attention에서 token 하나가 남기는 기록은
-            K·V 2종류 × 종류마다 128개 값 × 값마다 2바이트 = 512바이트이고, 문맥 65,536 token을 모두 남기면
-            65,536 × 512바이트 = 32MiB가 된다.
+            헤드 하나를 기준으로 KV와 상태 행렬의 크기를 비교한다. d=128이고 키와 값을 FP16으로 저장하면 토큰 하나당
+            2종류 × 128개 × 2바이트 = 512바이트가 든다. 토큰 65,536개의 기록은 65,536 × 512바이트 = 32 MiB다.
           </p>
           <p>
-            같은 d의 FP32 recurrent state는 128행 × 128열 × 값마다 4바이트 =
-            65,536바이트, 곧 64KiB로 고정되어 문맥이 64K든 100만이든 그대로다. 두 값의 비는 512배다.
+            같은 차원에서 FP32 상태 행렬은 128행 × 128열 × 4바이트 = 65,536바이트, 곧 64 KiB다.
+            키와 값의 기록은 이 행렬의 512배다. 여기서 뺀 정규화 벡터 z까지 FP32로 저장하면 128 × 4바이트가 더 들어 총 64.5 KiB다.
           </p>
           <p>
-            Attention은 token마다 기록이 추가되므로 읽고 쓰는 byte가 문맥에 비례해 늘어난다. 반면 recurrent linear
-            attention은 같은 크기의 state를 읽고 다시 쓰기만 하므로, 한 step에서 다루는 state 크기가 문맥 길이에 묶이지 않는다.
+            전체 어텐션은 토큰이 늘수록 한 단계에서 읽어야 할 키와 값의 기록도 길어진다.
+            선형 어텐션은 단계마다 같은 크기의 상태를 읽고 다시 쓴다.
           </p>
           <p>
-            다만 전체 sequence를 처리하는 시간은 여전히 token 수 n에 비례해 늘어난다. O(n²) 대신 O(n)으로 도는 이 성질을 linear-time sequence
-            modeling이라 부른다.
+            토큰 하나를 처리하는 비용이 일정하므로 시퀀스 전체를 처리하는 시간은 토큰 수 n에 비례한다.
+            이처럼 전체 계산량이 O(n)인 방식을 선형 시간 시퀀스 모델링(linear-time sequence modeling)이라고 한다.
           </p>
         </div>
         <AlgorithmBlock
-          title="Recurrent linear attention inference: token 하나의 한 step"
-          input={["이전 state S_{t-1} (d×d), 정규화 벡터 z_{t-1}", "현재 token의 q_t, k_t, v_t", "kernel feature map φ"]}
+          title="순환 상태를 쓰는 선형 어텐션이 토큰 하나를 처리하는 과정"
+          input={["이전 상태 행렬 S_{t-1} (d×d)와 정규화 벡터 z_{t-1}", "현재 토큰의 q_t, k_t, v_t", "커널 특징 사상 φ"]}
           steps={[
-            { code: "k̃_t ← φ(k_t);  q̃_t ← φ(q_t)", note: "Key와 query를 kernel feature space로 사상한다." },
-            { code: "S_t ← S_{t-1} + k̃_t v_tᵀ", note: "d×d state에 rank-1 outer product를 더한다. 지수 계산 없이 순수 누적이다." },
-            { code: "z_t ← z_{t-1} + k̃_t", note: "정규화용 분모 벡터도 같은 방식으로 누적한다." },
-            { code: "o_t ← (q̃_tᵀ S_t) / (q̃_tᵀ z_t)", note: "현재 query로 state를 읽고 분모로 나눠 정규화해 출력 하나를 얻는다." },
+            { code: "k̃_t ← φ(k_t);  q̃_t ← φ(q_t)", note: "키와 질의에 φ를 적용해 특징 벡터로 바꾼다." },
+            { code: "S_t ← S_{t-1} + k̃_t v_tᵀ", note: "변환한 키와 원래 값의 외적(rank-1 항)을 d×d 상태 행렬에 더한다. 지수 함수는 계산하지 않는다." },
+            { code: "z_t ← z_{t-1} + k̃_t", note: "정규화에 쓸 벡터에 변환한 키를 더한다." },
+            { code: "o_t ← (q̃_tᵀ S_t) / (q̃_tᵀ z_t)", note: "현재 질의로 읽은 값을 분모 q̃_tᵀ z_t로 나눠 정규화한다." },
           ]}
-          output="o_t, 그리고 다음 step이 재사용할 S_t, z_t"
-          repeatUntil="sequence 끝(모든 token 처리)까지 반복하며, state 크기는 t와 무관하게 d×d로 고정된다."
+          output="현재 출력 o_t와 다음 단계에서 쓸 S_t, z_t"
+          repeatUntil="마지막 토큰까지 반복한다. 위치 t가 바뀌어도 상태 행렬의 크기는 d×d로 일정하다."
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            원래 attention의 softmax는 정규화 항 하나를 행 전체에서 계산하지만, 여기서는 그 정규화도 z_t라는 별도 벡터로 함께 누적해야 한다. 뒤에서 볼
-            selective state space model은 이 recurrence를 다른 방식으로 확장한다.
+            소프트맥스는 유사도 표의 각 행에서 정규화에 쓸 분모를 구한다.
+            여기서는 변환한 키를 벡터 z_t에 모은 다음, 이 벡터와 변환한 질의의 내적으로 분모를 구한다.
+            다음 절의 선택적 상태 공간 모델은 이전 상태를 이어 쓰되 새 입력을 반영하는 방식을 바꾼다.
           </p>
         </div>
       </section>
@@ -179,32 +177,43 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
         <ShortExplainer spec={SSM_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            State space model(SSM)은 continuous-time 신호 처리에서 온 recurrence다. 이전
-            state x_{"{t-1}"}과 현재 입력을 고정 행렬 A, B로 선형결합해 다음 state를 만들고,
-            행렬 C로 그 state에서 출력을 읽는다. Linear attention의 state update가 outer
-            product 하나였다면, SSM의 state update는 행렬과 벡터의 곱이다.
+            상태 공간 모델(state space model, SSM)은 연속 시간 신호 처리에서 나온 순환 계산을 쓴다.
+            앞에서 본 선형 어텐션은 상태 행렬에 외적 하나를 더했다. 상태 공간 모델에서는 이전 상태 x_{"{t-1}"}에 행렬 A를 곱하고 현재 입력 u_t에는 행렬 B를 곱한다.
+            두 결과를 더해 새 상태 x_t를 구하고 여기에 행렬 C를 곱해 출력 y_t를 얻는다.
           </p>
           <p>
-            초기 SSM인 S4는 A, B, C를 학습하되 추론 중에는 고정된 값으로 쓴다. 이런 linear time-invariant 성질 덕분에 전체 sequence를
-            convolution으로 한 번에 계산할 수 있다. 대신 모든 token을 같은 강도로 기억하거나 잊을 뿐, 내용에 따라 다르게 반응하지는 못한다.
+            초기 상태 공간 모델인 S4는 학습한 행렬 A, B, C를 추론할 때 고정한다.
+            이처럼 선형 계산의 규칙이 시간에 따라 바뀌지 않는 성질을 선형 시불변(linear time-invariant, LTI)이라 한다.
+            덕분에 시퀀스 전체를 합성곱(convolution)으로 한 번에 계산할 수 있다.
+            다만 모든 위치에 같은 규칙을 쓰므로 토큰의 내용을 보고 기억할 정보를 고르기는 어렵다.
           </p>
           <p>
-            Mamba는 A, B, C와 discretization 간격 Δ를 현재 입력의 함수로 만들어 이 한계를
-            푼다. 정보가 적은 token은 Δ를 작게 만들어 state를 거의 바꾸지 않고, 새로운
-            사실이 담긴 token은 Δ를 크게 만들어 state에 강하게 반영한다. 이 input-dependent
-            선택이 selective state space model이라는 이름의 이유다.
+            Mamba에서는 현재 입력에 따라 B, C와 이산화 간격 Δ가 달라진다. Δ가 바뀌면 행렬 A가 이전 상태에 미치는 영향도 달라진다.
+            가령 정보가 적은 토큰에서 Δ가 작으면 이전 상태를 거의 그대로 유지한다. 새 사실을 담은 토큰에서 Δ가 크면 그 내용을 상태에 더 많이 반영한다.
+            입력에 따라 갱신할 내용을 고른다는 뜻에서 선택적 상태 공간 모델(selective SSM)이라고 부른다.
           </p>
           <p>
-            선택은 병렬화를 어렵게 만든다. Mamba는 state 차원을 channel마다 독립인 대각 A로 두고, 이 recurrence를 GPU에서 hardware-aware
-            scan 알고리즘으로 계산해 선택 메커니즘과 긴 sequence 처리 속도를 함께 얻는다.
+            이렇게 갱신 규칙이 위치마다 달라지면 S4처럼 시퀀스 전체에 같은 합성곱을 적용할 수 없다.
+            Mamba는 대각 행렬 A를 써서 채널별로 상태를 독립적으로 갱신한다.
+            GPU에 맞춘 병렬 스캔(hardware-aware parallel scan)으로 순환 계산을 나눠 긴 시퀀스도 빠르게 처리한다.
           </p>
         </div>
         <TermBreakdown
-          title="S4와 Mamba가 같은 recurrence에서 갈리는 지점"
-          description="둘 다 state x_t = Ax_{t-1}+Bu_t, y_t=Cx_t 형태를 쓰지만, A, B, C를 언제 고정하는지가 다르다."
+          title="토큰마다 상태 갱신 규칙을 바꿀 수 있을까?"
+          description="두 모델은 x_t = Ax_{t-1}+Bu_t, y_t=Cx_t를 기본식으로 쓴다. S4는 모든 위치에 같은 규칙을 쓰고 Mamba는 입력에 맞춰 규칙을 바꾼다."
           items={[
-            { term: "S4 · linear time-invariant", description: "A, B, C를 학습한 뒤 추론에서는 고정해 전체 sequence를 convolution으로 한 번에 계산한다.", example: "Long Range Arena의 16K 길이 Path-X 문제 해결", boundary: "모든 token에 같은 recurrence를 적용해 content에 따라 다르게 반응하지 못한다." },
-            { term: "Mamba · selective SSM", description: "A, B, C와 Δ를 입력의 함수로 만들어 token 내용에 따라 state를 강하게 또는 약하게 갱신한다.", example: "정보 없는 token은 Δ 작게, 새 사실은 Δ 크게", boundary: "입력에 따라 달라지는 recurrence라 convolution으로 한 번에 계산할 수 없어 별도 scan 알고리즘이 필요하다." },
+            {
+              term: "S4 · 선형 시불변 모델",
+              description: "추론할 때 A, B, C를 고정하므로 시퀀스 전체를 합성곱 한 번으로 계산한다.",
+              example: "Long Range Arena에서 길이가 16K인 Path-X 문제를 풀었다.",
+              boundary: "모든 위치에서 같은 방식으로 이전 상태를 반영한다.",
+            },
+            {
+              term: "Mamba · 선택적 상태 공간 모델",
+              description: "입력에 따라 B, C와 Δ가 바뀐다. 토큰마다 새 정보를 얼마나 반영할지 조절할 수 있다.",
+              example: "Δ가 작으면 이전 상태를 거의 그대로 두고, Δ가 크면 새 사실을 더 많이 반영한다.",
+              boundary: "위치마다 규칙이 달라져 하나의 합성곱을 쓸 수 없다. Mamba는 병렬 스캔으로 계산한다.",
+            },
           ]}
         />
         <div id="paper-s4" className="not-prose my-8 scroll-mt-24">
@@ -213,10 +222,10 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
             citeKey={2}
             href="https://arxiv.org/abs/2111.00396"
           >
-            2021년 논문(S4)은 HiPPO 이론으로 초기화한 구조적 state space model을 제시하고,
-            행렬 A를 대각 성분과 저계수 보정으로 안정적으로 대각화해 Cauchy kernel 계산으로
-            바꾼다. 저자 측정으로 Long Range Arena 전 과제에서 최고 성능과 길이 16K인
-            Path-X 해결을 보고했으며, 이는 A, B, C를 추론 중 고정한 LTI 조건에서의 결과다.
+            2021년 논문에서 저자들은 구조화된 상태 공간 모델 S4를 제시하고 HiPPO 이론에 따라 초기화했다.
+            행렬 A를 대각 성분과 저계수 보정 항으로 나눠 안정적으로 대각화하고, 계산을 코시 커널(Cauchy kernel) 형태로 바꿨다.
+            저자들은 Long Range Arena의 모든 과제에서 당시 최고 성능을 냈고 길이가 16K인 Path-X 문제도 풀었다고 보고했다.
+            추론할 때 A, B, C를 고정한 선형 시불변 조건에서 얻은 결과다.
           </CitationBlock>
         </div>
         <div id="paper-mamba" className="not-prose my-8 scroll-mt-24">
@@ -225,19 +234,18 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
             citeKey={3}
             href="https://arxiv.org/abs/2312.00752"
           >
-            2023년 논문은 SSM 파라미터를 입력의 함수로 만드는 selection mechanism과, 그로 인해
-            사라진 convolution 표현을 대신할 hardware-aware parallel scan을 제시한다. 저자
-            측정으로 Mamba-3B가 같은 크기 Transformer를 능가하고 2배 큰 Transformer와
-            동등했으며, attention이나 MLP 없이도 언어·오디오·유전체 모달리티에서 좋은 성능을
-            보였다고 보고했다.
+            2023년 논문에서 저자들은 입력에 따라 상태 공간 모델의 매개변수를 정하는 선택 방식을 제시했다.
+            합성곱 대신 하드웨어에 맞춘 병렬 스캔을 썼다.
+            저자들의 실험에서 Mamba-3B는 같은 크기의 트랜스포머보다 성능이 높았고 크기가 2배인 트랜스포머와 같은 수준의 성능을 냈다.
+            어텐션이나 다층 퍼셉트론(MLP) 없이도 언어·오디오·유전체 데이터에서 좋은 성능을 냈다고 보고했다.
           </CitationBlock>
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Mamba 저자들은 이어진 논문에서 이 selective SSM과 linear attention이 사실 같은
-            semiseparable 행렬 계산의 두 표현이라는 state space duality를 보였다. 이
-            동등성 덕분에 이 글이 recurrent state로 설명한 성질, 곧 고정 크기와 O(n) 전체
-            비용은 SSM 계열에도 그대로 옮겨진다.
+            Mamba 저자들은 후속 연구에서 선택적 상태 공간 모델과 선형 어텐션을 같은 형태의 행렬 곱으로 나타냈다.
+            두 방식 모두 준분리 행렬(semiseparable matrix)을 쓴다.
+            이 관계를 상태 공간 쌍대성(state space duality, SSD)이라고 한다.
+            이렇게 표현한 상태 공간 모델도 크기가 고정된 상태를 갱신하며 길이 n인 시퀀스를 O(n)에 처리한다.
           </p>
         </div>
         <div id="paper-mamba2-ssd" className="not-prose my-8 scroll-mt-24">
@@ -246,11 +254,10 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
             citeKey={4}
             href="https://arxiv.org/abs/2405.21060"
           >
-            2024년 ICML 논문은 SSM을 semiseparable 행렬 곱으로 표현하는 state space duality
-            (SSD) 프레임워크로 선택적 SSM과 linear attention의 이론적 동등성을 세우고, 이를
-            바탕으로 한 Mamba-2 구현이 Mamba보다 2~8배 빠르다고 저자가 측정했다. 실험은
-            small-to-medium 규모 언어 모델링에서의 비교이며, 모든 규모에서 같은 배율이라는
-            뜻은 아니다.
+            2024년 ICML 논문에서 저자들은 상태 공간 모델을 준분리 행렬 곱으로 표현하는 SSD를 제시했다.
+            이 틀에서 선택적 상태 공간 모델과 선형 어텐션이 이론적으로 같은 계산을 표현한다는 점을 보였다.
+            이를 바탕으로 구현한 Mamba-2는 저자들의 실험에서 Mamba보다 2~8배 빨랐다.
+            이 배율은 소규모와 중간 규모의 언어 모델을 비교한 결과로, 다른 규모에서도 같다고 볼 수는 없다.
           </CitationBlock>
         </div>
       </section>
@@ -262,29 +269,33 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
         <CapacityOverlapViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            d×d state에서 간섭 없이 꺼낼 수 있는 독립적인 key-value 연관의 수는 대략 d개, 곧 서로 직교할 수 있는 key의 수로 제한된다. 문맥에 담긴 사실 수가 이 용량을 넘어서면
-            key끼리 모두 직교할 수 없어 서로 다른 연관이 같은 state에 겹쳐 쓰이고, 나중에 읽을 때 value가 섞여 둘 중 하나 또는 둘 다 부정확하게 나온다.
+            선형 어텐션은 토큰마다 변환한 키와 원래 값의 외적을 같은 행렬에 더한다. 여기서 특정 키에 해당하는 값만 꺼내려면 어떤 조건이 필요할까?
+            그림처럼 키들이 서로 직교한다고 가정하면 다른 값이 섞이지 않는다. d차원에서 이렇게 구분할 수 있는 키와 값의 쌍은 대략 d개다.
+            쌍이 더 많아지면 모든 키가 서로 직교할 수 없다. 두 값이 섞이면 한쪽이나 양쪽 모두 정확히 읽어 내기 어려워진다.
           </p>
           <p>
-            d=128이면 용량은 128 근처이고, 16,384는 state가 담는 값의 개수이지 간섭 없이 꺼낼 수 있는 연관의 수가 아니다. 문맥에 있는 서로 다른 사실이 이 수를 크게
-            밑돌면 state는 거의 손실 없이 요약하지만, 긴 문서에서 사실 하나를 정확히 다시 꺼내야 하는 질의는 이 한계를 직접 건드린다.
+            d=128이면 상태 행렬에 숫자 16,384개를 저장하지만, 서로 간섭하지 않게 구분할 수 있는 쌍은 128개 정도다.
+            서로 다른 사실이 이보다 훨씬 적으면 거의 손실 없이 문맥을 요약할 수 있다.
+            긴 문서에서 특정 사실 하나를 정확히 찾아야 할 때는 값이 조금만 섞여도 문제가 된다.
           </p>
           <p>
-            Full attention은 token별 key와 value를 그대로 두므로 이런 겹침이 없다. 그 대가로 기록이 문맥 길이만큼 자란다. 그러므로 두 계열 사이의
-            선택은 압축을 얼마나 감수하고 얼마나 정확한 검색을 살 것인가의 문제이고, 한쪽이 다른 쪽의 상위 호환은 아니다.
+            전체 어텐션은 키와 값을 토큰마다 따로 저장하므로 같은 행렬에 여러 쌍을 더할 때 생기는 간섭을 피한다.
+            대신 문맥이 길어질수록 기록도 커진다. 두 방식 중 무엇을 쓸지는 저장 공간을 얼마나 줄여야 하는지, 기록을 얼마나 정확히 찾아야 하는지에 달려 있다.
           </p>
         </div>
         <ProgressiveDetail
-          title="용량을 넘기 전에는 압축이 손실이 아닌 이유는 무엇일까?"
-          preview="문맥의 실제 정보량이 state 용량보다 훨씬 작으면 서로 다른 사실이 같은 좌표를 두고 다툴 일이 적어, 고정 state도 attention과 비슷한 결과를 낸다."
+          title="어떤 문맥을 압축할 때 손실이 적을까?"
+          preview="서로 다른 사실의 수가 상태의 저장 용량보다 훨씬 적으면 값이 섞일 일이 드물다. 이때는 고정된 크기의 상태로도 전체 어텐션과 비슷한 답을 얻을 수 있다."
         >
           <p>
-            자연어 문맥은 대개 중복과 예측 가능한 부분이 많아 token 수만큼의 독립적인 정보를 담고 있지 않다. State 용량이 그 실제 정보량보다 크게 남아 있는 동안에는
-            겹쳐쓰기가 드물어 요약이 원문과 거의 같은 답을 준다.
+            자연어에는 반복되는 표현과 앞뒤로 짐작할 수 있는 내용이 많다.
+            토큰이 많아도 독립적인 사실이 적어 상태에 여유가 있으면 요약한 내용만으로도 원문을 읽었을 때와 거의 같은 답을 얻는다.
           </p>
           <p>
-            이 여유가 얼마나 남았는지는 문맥만 보고 알기 어렵다. 무작위 UUID나 서로 무관한 사실을 촘촘히 채운 needle-in-a-haystack benchmark는 정보량이
-            용량에 가까워지도록 일부러 설계해 이 한계를 드러낸다.
+            문맥만 봐서는 상태에 얼마나 여유가 있는지 가늠하기 어렵다.
+            긴 글에서 특정 정보를 찾는 평가(needle-in-a-haystack)가 이 한계를 드러낸다.
+            가령 무작위 UUID나 서로 무관한 사실을 글에 촘촘히 넣는다.
+            중복이 적은 정보로 상태의 용량을 거의 채우면 압축 과정에서 값이 서로 섞이기 쉽다.
           </p>
         </ProgressiveDetail>
       </section>
@@ -296,35 +307,35 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
         <ShortExplainer spec={HYBRID_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Hybrid sequence architecture는 대부분의 layer를 linear attention이나 SSM으로 두어
-            state를 압축하고, 그중 일부 layer만 token별 key와 value를 그대로 남기는 full
-            attention으로 둔다. 압축 layer가 메모리와 시간을 아끼고, 남은 attention layer가
-            정확한 검색이 필요한 순간의 통로가 된다.
+            한 모델에서 층마다 두 방식을 나눠 쓰는 방법을 혼합 구조(hybrid sequence architecture)라고 한다.
+            대부분의 층은 선형 어텐션이나 상태 공간 모델로 과거의 정보를 압축한다. 일부 층은 전체 어텐션으로 키와 값을 토큰마다 따로 남겨 둔다.
           </p>
           <p>
-            Jamba는 이 비율을 attention 1개당 Mamba 7개, 곧 8개 layer마다 attention을 1개만
-            두는 방식으로 공개했다. 이 글의 예로 layer 32개가 있다고 하면, 전부 attention일
-            때 KV는 32×32 MiB = 1 GiB다.
+            Jamba 논문에서 공개한 어텐션 층과 Mamba 층의 비율은 1:7이다. 1절의 마지막 그림처럼 여덟 층 중 한 층에만 토큰별 기록을 남긴다.
+            같은 비율로 32층을 구성한다고 가정하면 여덟 층씩 네 묶음이 된다. 네 층은 기록을 남기고 나머지 28층은 상태를 갱신한다.
           </p>
           <p>
-            8분의 1인 4개만 attention이면 4×32 MiB = 128 MiB에 나머지 28개 layer의 고정 state
-            약 1.75 MiB(28×64 KiB)를 더해 약 130 MiB가 되고, 전부 attention일 때보다 약 8배
-            줄어든다.
+            토큰 65,536개로 이뤄진 입력 하나를 처리할 때 각 층에서 128차원 헤드 하나씩만 비교한다.
+            키와 값은 FP16으로 저장한다. 압축하는 층에서는 3절의 선형 어텐션처럼 FP32 상태 행렬만 세고 정규화 벡터는 뺀다.
+            32층 모두 전체 어텐션을 쓰면 KV에 32×32 MiB = 1 GiB가 든다.
           </p>
           <p>
-            State가 아무리 압축되어 있어도 나머지 attention layer는 여전히 token 전체를 정확히 조회할 수 있다. 이것이 attention layer를 8분의 1만
-            남겨도 정확한 검색 통로가 사라지지 않는다고 기대하는 구조적 근거다.
+            여덟 층 중 한 층에만 기록을 남기면 한 묶음에 KV 32 MiB와 상태 행렬 7×64 KiB = 448 KiB가 필요하다.
+            네 묶음을 합치면 KV는 4×32 MiB = 128 MiB, 상태 행렬은 28×64 KiB = 1.75 MiB다.
+            둘을 더한 129.75 MiB는 약 130 MiB로, 1 GiB의 약 8분의 1이다.
           </p>
           <p>
-            검색 성능이 실제로 얼마나 유지되는지는 이 글에서 측정하지 않았고, model과 과제마다 다르다. 나머지 7/8이 얻는 시간과 메모리 이득은 그대로 남는다.
+            기록을 남기는 층은 전체의 8분의 1이지만, 이 네 층에서는 모든 토큰의 키와 값을 다시 읽을 수 있다.
+            전체의 7/8을 차지하는 나머지 28층에서는 정보를 압축해 시간과 메모리를 아낀다.
           </p>
           <p>
-            정확한 비율과 어느 depth에 attention을 배치할지는 model마다 다르며, 여기서는 그
-            배치를 최적화하는 방법이 아니라 왜 이런 배치가 성립하는지를 다룬다. 실제
-            checkpoint가 이 비율을 어떻게 골랐는지는{" "}
-            <Link to="/cs/ai/qwen36-hybrid-architecture">Qwen3.6의 3:1 hybrid schedule</Link>과{" "}
-            <Link to="/cs/ai/kimi-k3-sequence-mixer">Kimi K3의 sequence mixer</Link>에서
-            이어진다.
+            토큰별 기록을 다시 읽을 수 있어도 검색 성능이 얼마나 유지되는지는 모델과 과제마다 다르다. 이 글에서는 검색 성능을 측정하지 않았다.
+          </p>
+          <p>
+            저장량만으로 어텐션을 어느 깊이에 얼마나 자주 넣어야 할지 정할 수는 없다.
+            실제 모델이 두 종류의 층을 어떻게 섞는지는{" "}
+            <Link to="/cs/ai/qwen36-hybrid-architecture">Qwen3.6의 3:1 층 배치</Link>와{" "}
+            <Link to="/cs/ai/kimi-k3-sequence-mixer">Kimi K3의 시퀀스 믹서</Link>에서 살펴볼 수 있다.
           </p>
         </div>
         <div id="paper-jamba" className="not-prose my-8 scroll-mt-24">
@@ -333,20 +344,18 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
             citeKey={5}
             href="https://arxiv.org/abs/2403.19887"
           >
-            2024년 논문은 Transformer attention block과 Mamba block을 번갈아 배치하고 일부
-            layer에 mixture-of-experts를 더한 hybrid 구조를 공개하며, attention을 Mamba 7개당
-            1개 비율로만 남겨 단일 80GB GPU에 올라가는 규모에서 256K token context를
-            지원한다고 보고했다. 이 비율과 수치는 저자가 공개한 구성 기준이며, 이 글의
-            32-layer 예시 계산은 그 비율을 적용한 것이지 논문이 보고한 실제 layer 총수는
-            아니다.
+            저자들은 2024년 논문에서 트랜스포머의 어텐션 블록과 Mamba 블록을 함께 쓰는 Jamba를 공개했다.
+            일부 층에는 전문가 혼합(mixture-of-experts)을 적용했다.
+            저자들은 어텐션 한 층당 Mamba 일곱 층을 둔 구성에서 80GB GPU 한 장으로 256K 토큰의 문맥을 지원한다고 보고했다.
+            위 계산에는 논문에서 공개한 1:7 비율만 적용했다. 전체 층수는 예시로 32층을 가정했다.
           </CitationBlock>
         </div>
       </section>
       <LlmArchitectureMapReturn
-        title="Linear attention과 SSM은 길이에 따라 커지는 기록 대신 같은 크기의 상태를 계속 갱신한다."
-        detail="다음 글은 그 상태를 단순히 유지하는 데서 더 나아가, 현재 읽기와 새 목표의 차이를 어떻게 쓰고 chunk 단위로 병렬화하는지 계산한다."
+        title="선형 어텐션과 상태 공간 모델은 문맥이 길어져도 같은 크기의 상태를 갱신한다."
+        detail="다음 글에서는 상태에서 읽은 값과 새 목표값의 차이를 어떻게 기록하는지 계산한다. 이어서 토큰을 묶음(청크) 단위로 병렬 처리하는 방법을 살펴본다."
         nextHref="/cs/ai/fast-weight-memory-and-chunkwise-recurrence"
-        nextLabel="다음: Fast weight memory"
+        nextLabel="다음 글 · 빠른 가중치 메모리(Fast weight memory)"
       />
     </div>
   );

@@ -148,7 +148,7 @@ export const agentArticles: Article[] = [
     title: "긴 작업에서 창이 차오른다: 지우기·압축·식별자·큰 창",
     subcategory: "ai-agents",
     sections: [
-      { id: "overview", title: "1. 테스트 고치기가 40턴을 넘기자 요청 하나가 6만 토큰이 됐다" },
+      { id: "overview", title: "1. 테스트를 40턴 동안 고치고 나니 다음 입력이 6만 토큰을 넘었다" },
       { id: "black-box", title: "2. 창은 요청에 실린 전부이며 매 턴 통째로 다시 보낸다" },
       { id: "small-case", title: "3. 40턴 뒤의 장부에서 창의 79%는 도구 결과다" },
       { id: "clearing", title: "4. 가장 가벼운 수단은 오래된 도구 결과의 내용만 지우는 것이다" },
@@ -169,7 +169,7 @@ export const agentArticles: Article[] = [
     sections: [
       { id: "overview", title: "1. 40턴짜리 작업의 청구서를 뜯어 보니 입력이 출력의 약 106배였다" },
       { id: "black-box", title: "2. 캐시는 앞부분이 한 글자도 다르지 않을 때만 재사용된다" },
-      { id: "small-case", title: "3. 40턴의 입력 합계가 1,268,160 token에서 환산 196,913으로 줄어든다" },
+      { id: "small-case", title: "3. 입력 1,268,160토큰에 캐시를 쓰면 기본 단가로 약 196,913토큰을 보낸 만큼 든다" },
       { id: "breakeven", title: "4. 5분 수명은 한 번만 읽혀도 이득이고, 1시간 수명은 두 번이 필요하다" },
       { id: "lifetime", title: "5. 수명은 쓰고 읽을 때마다 갱신되지만 5분을 넘는 간격은 캐시를 비운다" },
       { id: "what-breaks", title: "6. 캐시를 깨는 변경은 바꾼 자리에 따라 잃는 범위가 다르다" },
@@ -823,7 +823,7 @@ export const agentArticles: Article[] = [
     subcategory: "ai-agents",
     sections: [
       { id: "overview", title: "1. 저장소 도구 서버 다섯 개를 붙였더니 첫 요청의 입력이 954에서 9,954 token이 됐다" },
-      { id: "tool-discovery", title: "2. 정의가 많으면 창에는 검색 도구만 두고 필요한 정의를 찾아 싣는다" },
+      { id: "tool-discovery", title: "2. 기존 도구 넷에 검색 도구를 더하고 필요한 정의만 찾아 싣는다" },
       { id: "search-and-cache", title: "3. 검색은 앞부분을 건드리지 않으니 캐시와 함께 쓸 수 있다" },
       { id: "result-passes", title: "4. 큰 결과는 모델을 두 번 지나고 그 뒤로도 기록에 남는다" },
       { id: "code-mode-definition", title: "5. 모델이 프로그램을 쓰면 도구 호출과 결과 거르기가 실행 환경 안에서 돈다" },

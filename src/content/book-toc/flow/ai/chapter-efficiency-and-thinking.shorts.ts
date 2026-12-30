@@ -3,14 +3,14 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
 import { withBranches } from "./chapter-branches.ts";
 
 /**
- * 5부 17장 ‘효율과 생각’ 흐름. 부 층 17장 칸(C0·R2)의 확대다: zoom.origin이 그 상자 가운데(66, 173)이고 경로는 "1권 이론 › 넓히기 › 효율과 생각"이다.
+ * 5부 17장 ‘효율과 생각’ 흐름. 부 층 17장 칸(C0·R2)의 확대다: zoom.origin이 그 상자 가운데(66, 173)이고 경로는 "1권 이론 › 늘리고 바꾸기 › 효율과 생각"이다.
  * 장면 i ↔ 본문 절: 17.1 llm-efficiency-map, 17.2 thinking-tokens-and-effort, 17.3 cost-per-solved-task (맨 앞 장면은 도입, target null).
  * 숫자는 모두 해당 글에 있는 값(설명용 가정 포함)이다: 17.1은 같은 점수의 두 구성이 과제당 140,000GB 대 24,000GB, 17.2는 풀이 3,000토큰과 청구 0.078달러(생각 77퍼센트),
  * 17.3은 과제 하나 0.0475달러 대 0.026달러와 성공당 0.0528 대 0.0371달러. 글마다 예시 값이 다르고 주인공 ‘과제 하나’는 같은 분홍 원 점으로 이어진다.
  * 무대 틀: 상자 4개를 시계 방향 한 길로 처음부터 모두 놓는다(과제 하나 C0·R0 → 효율 지도 C1·R0 → 생각 토큰 C1·R1 → 과제당 비용 C0·R1).
  * 장면은 도입 1 + 글 3 = 4개이고, 켜진 칸만 accent이며 이전 칸은 흐리게 남고 이어진 선만 늘어난다.
  */
-const ZOOM = { path: ["1권 이론", "넓히기", "효율과 생각"], origin: { x: 66, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "늘리고 바꾸기", "효율과 생각"], origin: { x: 66, y: 173 } } as const;
 
 const SLOTS = [
   { id: "task", label: "과제 하나", x: C[0], y: R[0] },

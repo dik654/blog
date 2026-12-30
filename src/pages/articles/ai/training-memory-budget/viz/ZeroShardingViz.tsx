@@ -52,11 +52,11 @@ const INK = "#64748b";
 export default function ZeroShardingViz() {
   return (
     <SceneShell
-      eyebrow="GPU 네 장의 모델 상태"
-      title="GPU 네 장에 모델 상태를 나누면 한 장에는 얼마나 남을까?"
+      eyebrow="매개변수 1,000개 · GPU 네 장"
+      title="모델 상태를 나누면 한 장에 얼마가 남을까?"
       description="데이터 병렬 학습에서는 GPU마다 같은 모델로 서로 다른 자료를 처리한다. ZeRO는 중복해서 저장하던 Adam 상태부터 나누고 이어서 기울기와 가중치까지 나눈다. 막대 하나가 GPU 한 장이고 회색 점선은 나누기 전의 16,000B를 나타낸다."
       note="매개변수 1,000개의 모델 상태를 네 장에 고르게 나눴을 때의 계산이다. 활성값과 통신 버퍼, 흩어진 값을 잠시 모을 때 쓰는 공간은 포함하지 않았다."
-      ariaLabel="ZeRO 단계별로 GPU 네 장이 각각 들고 있는 모델 상태"
+      ariaLabel="매개변수 1,000개를 GPU 네 장에 나눌 때 ZeRO 단계별로 한 장에 남는 모델 상태"
       scenes={SCENES}
       render={(active) => {
         const split = new Set<PartKey>(SCENES[active].split);

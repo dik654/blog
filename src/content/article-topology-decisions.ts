@@ -157,7 +157,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/erasure-coding": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-30",
+    reviewedAt: "2026-12-31",
     rationale: "600 MiB 파일의 일부 조각이 오지 않았을 때 자료를 되찾을 수 있는지 알아본다. 한 줄의 조각과 행·열로 나눈 조각을 읽고 표본만 받은 경우의 한계를 같은 질문에 비춰 비교한다.",
     sharedGate: "보낸 조각과 도착한 조각의 수를 구별한다. 행과 열의 복원 예가 한 줄의 예와 섞이지 않는지, 표본을 확인한 기록과 실제로 파일을 복원한 결과를 구분했는지 확인한다.",
   },
@@ -373,12 +373,21 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "status": "reviewed",
     "reviewedAt": "2026-11-07"
   },
+  "ai/linear-attention-and-state-space-models": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-31",
+    rationale:
+      "토큰이 늘수록 커지는 키와 값의 기록을 같은 크기의 상태로 바꾸면 무엇을 아끼고 무엇을 잃는지 묻는다. 곱셈 순서와 누적 상태를 먼저 알아야 상태 공간 모델, 검색의 한계, 두 방식을 섞는 이유를 같은 예로 비교할 수 있다.",
+    sharedGate:
+      "한 헤드의 차원은 128이다. 토큰 65,536개의 FP16 키와 값은 32 MiB, 정규화 벡터를 뺀 FP32 상태는 64 KiB다. 32층 중 4층에만 키와 값을 남기면 나머지 28층의 상태 1.75 MiB를 더해 129.75 MiB가 된다.",
+  },
   "ai/parallelism-strategy-and-placement": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Parallelism 전략은 통신 대 계산 비율을 topology 안에서 최소화하는 배치입니다",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "같은 모델을 GPU 16개에 놓는 세 후보를 비교한다. 경계를 넘는 통신, 가중치를 읽는 시간, 둘을 겹쳐 실행할 수 있는 구간까지 알아야 토큰 하나를 내보내는 데 걸리는 시간을 설명할 수 있다.",
+    "sharedGate": "70B 모델을 FP16으로 놓는 예에서 후보 A의 통신 8.4 ms와 읽기 2.6 ms, 후보 C의 통신 1.1 ms와 읽기 5.2 ms를 구분한다. 겹쳐 실행할 때는 더 오래 걸리는 쪽이 하한을 정한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-31"
   },
   "ai/llm-monitoring-observability-and-drift": {
     "action": "keep",
@@ -415,7 +424,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/training-memory-budget": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-12-26",
+    "reviewedAt": "2026-12-31",
     "rationale": "같은 모델에서 가중치와 기울기, Adam이 보관하는 값, 활성값을 센다. 체크포인팅과 상태 분할로 어느 항목이 줄었는지 확인하려면 나누기 전의 합계가 필요하다.",
     "sharedGate": "혼합 정밀도 Adam의 한 구성을 가정하면 매개변수 하나당 16바이트다. 매개변수 1,000개의 모델 상태와 활성값의 크기를 따로 구한다. 실제 최고 사용량은 실행 중에 측정한다."
   },
@@ -1665,11 +1674,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/roi-resolution-identity-budget": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-09-11",
+    reviewedAt: "2026-12-31",
     rationale:
-      "본문은 6 section·concept 7개로 keep 범위다. 토큰 예산·유효 구간·크롭·마스크·확대 지표가 모두 하나의 해상도 결정을 떠받치므로 나누면 각 글이 같은 예산 논증을 다시 세워야 한다.",
+      "얼굴에 실제로 배정되는 화소와 토큰을 예산 안에서 늘리는 방법을 다룬다. 편집할 영역, 적용 구간, 확대 방법을 같은 원본에서 비교해야 표정과 윤곽이 언제 바뀌는지 확인할 수 있다.",
     sharedGate:
-      "수치는 설명용 가정이며 토큰 계산은 관계만 보이고 확대 순위는 소스 의존임을 밝힌다.",
+      "정사각형 400만 화소를 100만 화소로 줄이면 얼굴 폭도 320에서 160으로 준다. 얼굴을 중심으로 100만 화소를 잘라 보내면 폭 320을 유지한다. 예시의 가정과 실제 모델의 입력 한도를 구분한다.",
   },
   "ai/reference-identity-pose-separation": {
     action: "keep" as const,
@@ -1757,9 +1766,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "circuits/storage-elements-and-transients": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "저장 상태가 한 번의 스위치 뒤 어떻게 이어지는지 같은 공급·저항 조건으로 비교합니다. 전압과 전류의 서로 다른 연속성을 비교하려고 두 첫 차수 회로를 한 글에서 다룹니다.",
-    "sharedGate": "RC 1 ms의 3.16 V와 RL 1 ms의 3.16 mA, 에너지12.5 µJ, RC 1% 도착4.605 ms를 검산하고 R 두 배의 반대 시간 상수 변화를 설명합니다."
+    "reviewedAt": "2026-12-31",
+    "rationale": "같은 전원과 저항에서 스위치를 닫은 뒤 축전기 전압과 인덕터 전류를 비교한다. 저항만 바꾸면 두 시간 상수가 서로 반대로 변하는 이유까지 같은 회로 쌍으로 설명할 수 있다.",
+    "sharedGate": "저항이 1 kΩ일 때 1 ms 후 전압 3.16 V와 전류 3.16 mA, 최종 에너지 12.5 µJ, RC의 오차가 1%가 되는 시각 4.605 ms를 확인한다. 저항을 두 배로 늘리면 RC는 2 ms, RL은 0.5 ms가 된다."
   },
   "circuits/steady-state-and-impedance": {
     "action": "keep",
@@ -4427,9 +4436,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "cloud/kubernetes-requests-limits-allocatable-qos": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-10-24",
+    reviewedAt: "2026-12-31",
     rationale:
-      "노드 하나의 장부(Allocatable)와 컨테이너 하나의 limit(500m)을 scheduler 비교 → kubelet 변환 → 커널 집행 → eviction·admission까지 따라가는 글이다. requests와 limits는 같은 두 숫자의 서로 다른 독자이므로 나누면 '왜 Pending인데 노드는 놀고 있나'라는 질문이 두 글로 쪼개진다.",
+      "같은 노드에서 Pod를 배치할 수 있는지와 실제로 CPU를 얼마나 쓸 수 있는지를 비교한다. 요청량을 노드의 14.5 CPU와 견줘야 사용률이 낮아도 배치가 미뤄지는 이유와 500m 한도에 이르는 시간을 구분할 수 있다.",
     sharedGate:
       "Kubernetes v1.37.1 원문과 공식 문서에 적힌 동작까지만 근거로 삼고, 사례 수치는 가정으로 표기하며 OOM 점수 계산은 리눅스 메모리 글로 넘긴다.",
   },
@@ -5002,7 +5011,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/ai-fabric-ecmp-skew-and-placement": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-24",
+    reviewedAt: "2026-12-31",
     rationale:
       "한 번의 8흐름 계산에서 출발해 쏠림, 배선·배치, 해시 입력, 서버 안 멈춤, 깜빡임과 점검 순서까지 같은 숫자와 같은 사례로 이어지는 글이라 나누면 계산 사례를 다시 세워야 한다. 패킷 살포와 스케줄드 패브릭은 다음 글(ethernet-ai-fabric-cases), PFC·ECN 동작은 RoCE 혼잡 제어 글이 소유한다.",
     sharedGate:
@@ -5905,7 +5914,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/jepa-predict-representations": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-25",
+    reviewedAt: "2026-12-31",
     rationale:
       "표현 맞히기의 이유, 네 상자, 가리는 설계, 사전학습에 행동이 없다는 경계가 하나의 읽기 흐름을 이룬다. 붕괴 방지 비교, 행동 조건 계획, 후속은 같은 묶음의 뒤 글이 맡으므로 이 글에 합치지 않는다.",
     sharedGate:
@@ -5995,7 +6004,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/smr-theory": "7bf06e95a73395b6",
   "blockchain/pos-theory": "ce8c9b1317a17d0e",
   "ai/distributional-semantics": "a4b3b780b293eef3",
-  "blockchain/erasure-coding": "10e74d67ba42a5f2",
+  "blockchain/erasure-coding": "07b1dd0e7331a302",
   "blockchain/cometbft-crypto": "4de72db01c9f7911",
   "ai/lstm-timeseries": "827c4f4e81e78092",
   "ai/resnet": "3de62f50bffae28f",
@@ -6026,7 +6035,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/warp-stall-reasons-and-issue-utilization": "cfab9d6e8f5a7c11",
   "gpu/megakernel-design-tradeoffs": "db20a63666d5990a",
   "constitution/government-forms": "d9759fcd0d5af24d",
-  "ai/parallelism-strategy-and-placement": "b6247a0cfe9c002e",
+  "ai/linear-attention-and-state-space-models": "40da5698370b16d0",
+  "ai/parallelism-strategy-and-placement": "dadd65a5d3e6bca6",
   "ai/llm-monitoring-observability-and-drift": "349e59316d03ee95",
   "ai/llm-dataset-engineering-and-cleaning": "ea80854b17a32cf6",
   "ai/yarn-rope-extension": "4fca4ee5388d2a93",
@@ -6055,7 +6065,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "cloud/kubernetes-pod-states-crashloop-probes-events": "7c4359879464402b",
   "cloud/kubernetes-pod-to-node-scheduler-kubelet-notready": "74847fe624a494a3",
   "cloud/kubernetes-pvc-pv-storageclass-csi": "25704f3978c25630",
-  "cloud/kubernetes-requests-limits-allocatable-qos": "f58bf25399227ef7",
+  "cloud/kubernetes-requests-limits-allocatable-qos": "30f6dd29944cca1b",
   "cloud/kubernetes-rollout-termination-pdb-drain-hpa": "f88b240b6055a8a0",
   "cloud/kubernetes-sre-slo-burn-rate-upgrades": "1193462c69fb74a6",
   "cloud/linux-containers-cgroup-namespace": "6cff6ae7e04448ec",
@@ -6069,7 +6079,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/neural-network": "d0dfa8b86d427c74",
   "ai/perceptron": "7f767561d5291e02",
   "ai/spiking-neural-networks": "57cdd4849140056c",
-  "ai/training-memory-budget": "df04b2786fb06802",
+  "ai/training-memory-budget": "9f964a1605cd0484",
   "ai/inference-engine-design-axes": "c2e7e6522da1d1bf",
   "ai/kv-cache-quantization": "7654da71d2e2c1fa",
   "ai/llama-cpp-local-inference": "2c26e9a9261b94c7",
@@ -6298,7 +6308,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "circuits/feedback-gain-and-stability": "085375fe2019da1b",
   "circuits/frequency-shaping-and-bode": "e1ede7e552b1dc7c",
   "circuits/steady-state-and-impedance": "f3e28338638e4d85",
-  "circuits/storage-elements-and-transients": "84fb0a41c22c5168",
+  "circuits/storage-elements-and-transients": "b4399259e78e3eb4",
   "circuits/resistance-and-power-dissipation": "0b7792d31bd0f46d",
   "devices/switching-energy-and-leakage": "8c5543fab757e9af",
   "devices/mosfet-regions-and-transfer": "1daf225e6dc3281d",
@@ -6307,7 +6317,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/negative-result-3d-face-control": "f8fb725aaea47e14",
   "ai/generative-identity-diversity": "068f5d28b5586e38",
   "ai/reference-identity-pose-separation": "a536921e052ea119",
-  "ai/roi-resolution-identity-budget": "149d5f6bdf9219e2",
+  "ai/roi-resolution-identity-budget": "c0eda0e4fd583bcd",
   "ai/removal-is-not-inpainting": "725fc63f5a6ad7b0",
   "ai/masked-edit-verb-routing": "f59591e4e88f11ac",
   "ai/generative-measurement-controls": "16510a4209113b59",
@@ -6672,7 +6682,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/agent-prompt-cache-and-cost": "37d73f9643355adf",
   "ai/context-engineering": "cbd199ceec681923",
   "ai/agent-code-mode": "247755c117a740e6",
-  "gpu/ai-fabric-ecmp-skew-and-placement": "d710117da6efc74d",
+  "gpu/ai-fabric-ecmp-skew-and-placement": "ff3e829e81fdace3",
   "gpu/ethernet-ai-fabric-cases": "a785cbf1e3be9e44",
   "gpu/rdma-congestion-signals": "569d83ee44028520",
   "gpu/roce-congestion-host-vs-switch": "01fd8f9552333822",
@@ -6778,7 +6788,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/jepa-action-conditioned-planning": "eaa585205965ca00",
   "ai/jepa-collapse-and-regularizers": "8e857889b1df3337",
   "ai/jepa-followups-and-open-questions": "616a8b28d3412229",
-  "ai/jepa-predict-representations": "e482ac4e8465354f",
+  "ai/jepa-predict-representations": "42a4cd7b154e22cc",
   "elections/parties-and-interest-groups": "bb0927db7ca163e4",
   "governance/bureaucracy-and-implementation": "016073dc63228146",
   "governance/international-anarchy": "40c4350bcdf90d4b",

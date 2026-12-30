@@ -21,7 +21,7 @@ export default function EarlyStoppingArticle() {
         <p className="text-lg leading-8">
           다섯 번의 validation loss가 .42, .38, .39, .40, .41이라고 하자. Minimum improvement δ=0, patience P=2이고 counter가 P를 넘으면 멈춘다. Eval 2의 .38이 best이고 eval 5에서 bad counter가 3이 되어 멈추는데, 이때 반환할 것은 eval 5가 아니라 eval 2 snapshot이다.
         </p>
-        <h3>그림을 보기 전에 결과를 예상해 보자</h3>
+        <h3>언제 멈추고 어느 시점의 모델로 돌아갈까</h3>
         <ol>
           <li>Eval 3의 .39는 이전 best .38보다 좋아진 값일까?</li>
           <li>P=2이면 두 번째 bad event인 eval 4에서 바로 멈출까?</li>

@@ -82,8 +82,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "bar", to: "calc", kind: "payload" }],
         highlight: ["calc"],
       },
-      "가장 낮은 켜진 비트가 **16GiB**를 정한다",
-      "칸에 전부 1을 쓰고 되읽으면 장치가 붙잡은 아래 비트만 0이다. 위 칸이 0xFFFFFFFC, 아래 칸이 0x0000000C라면 크기 계산은 2의 34제곱, 16GiB다(설명용 값).",
+      "종류 표시를 지우면 가장 낮은 1이 34번이라 **16GiB**다",
+      "칸에 전부 1을 쓰고 되읽은 값이 위 칸 0xFFFFFFFC, 아래 칸 0x0000000C라고 하자. 크기 계산에서는 아래 4비트의 종류 표시를 지운다. 처음으로 1이 나오는 자리가 34번이므로 창 크기는 2의 34제곱 바이트, 16GiB다(설명용 값).",
       ["크기 계산", "16GiB", "전부 1"],
     ),
     scene(

@@ -37,7 +37,7 @@ function findPart(book: ResolvedBook, id: string): { volume: ResolvedVolume; par
   return undefined;
 }
 
-function findChapter(
+export function findChapter(
   book: ResolvedBook,
   id: string,
 ): { volume: ResolvedVolume; chapter: ResolvedChapter } | undefined {

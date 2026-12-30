@@ -4,7 +4,7 @@ import type { ShortDiagram, ShortExplainerSpec, ShortNode, ShortTone } from "../
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /** 글 머리 큰 그림: ai/vllm-spec-decode. 장 흐름(chapter:inside-one-step)의 "읽기·생성" 칸에서 갈라지는 글. 후보 A·B·B·A 하나가 절을 지나며 확정 글이 된다. 숫자는 글의 가정 값이다. */
-const ZOOM = { path: ["2권 추론", "한 스텝 안", "읽기·생성"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "서버 한 대", "한 스텝 안", "읽기·생성"], origin: { x: 66, y: 99 } } as const;
 
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: ShortTone): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
 const D = (nodes: ShortNode[], from: string, to: string, highlight: string[]): ShortDiagram => ({ nodes, edges: [{ from, to }], pulses: [{ from, to, kind: "payload" }], highlight, zoom: ZOOM });

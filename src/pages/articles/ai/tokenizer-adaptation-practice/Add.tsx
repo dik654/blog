@@ -17,7 +17,7 @@ export default function Add() {
   return (
     <>
       <section id="add" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 토큰을 더하면 임베딩 표에 빈 줄이 생긴다</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 토큰을 더할 때 임베딩 표의 여유 줄을 확인한다</h2>
         <ShortExplainer spec={TOK_ADD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
@@ -50,18 +50,18 @@ print(t.add_tokens(["[이름1]"]))                              # 같은 것을 
           </p>
         </div>
         <CalculationWalkthrough
-          title="계산 장부 · Qwen3-8B 임베딩 표와 토큰 500개의 무게"
-          question="새 토큰 500개를 더하면 표를 늘려야 하고 매개변수가 얼마나 늘어나는가?"
+          title="Qwen3-8B의 두 표에서 새 토큰 500개가 차지하는 자리"
+          question="토큰 500개를 더할 때 여유 줄을 먼저 쓰면 매개변수는 얼마나 늘어날까?"
           scope="vocab_size 151,936, hidden_size 4,096, 입력·출력 표가 따로(tie_word_embeddings false), 전체 8,190,735,360개는 2026-12-25 모델 저장소에서 읽은 값이다. 토큰 500개는 설명용 가정이다."
           steps={[
             { label: "표 하나의 크기", expression: "151,936 × 4,096", result: "622,329,856", reason: "줄 수 × 은닉 크기이며, 입력 표와 출력 표가 따로 있어 두 개다." },
             { label: "두 표의 매개변수", expression: "622,329,856 × 2", result: "1,244,659,712", reason: "전체 8,190,735,360개의 약 15.2%다." },
             { label: "bf16 저장 크기", expression: "1,244,659,712 × 2바이트", result: "약 2.49GB", reason: "어댑터에 표 전체를 넣으면 이만큼이 같이 저장된다." },
             { label: "여유 줄", expression: "151,936 − 151,669", result: "267", reason: "토크나이저 어휘보다 표가 267줄 크다. 두 토큰은 표를 늘리지 않아도 들어간다." },
-            { label: "500개를 더하면 필요한 줄", expression: "151,669 + 500", result: "152,169", reason: "표보다 233줄 모자라 표를 늘려야 한다." },
-            { label: "새 줄의 매개변수", expression: "500 × 4,096 × 2", result: "4,096,000", reason: "두 표에 각 500줄이 느는 양이고 전체의 약 0.05%다." },
+            { label: "500개를 더하면 필요한 줄", expression: "151,669 + 500", result: "152,169", reason: "기존 표는 151,936줄이므로 표마다 233줄이 더 필요하다." },
+            { label: "새 토큰 500개가 쓰는 매개변수", expression: "500 × 4,096 × 2", result: "4,096,000", reason: "두 표에서 새 토큰 500개가 쓸 매개변수는 전체의 약 0.05%다. 표마다 이 중 267줄은 이미 있다." },
           ]}
-          conclusion="토큰 500개가 늘리는 매개변수는 전체의 0.05%에 불과하지만, 그 줄들은 한 번도 학습된 적이 없다는 점이 문제다."
+          conclusion="각 표를 부족한 233줄씩만 늘리면 매개변수가 233 × 4,096 × 2 = 1,908,736개 늘어난다. 기존 여유 줄까지 포함해 토큰 500개에 해당하는 줄은 모두 새 토큰의 뜻을 학습해야 한다."
           caveats={["표 크기와 은닉 크기는 config.json에서 읽었고 이 서버에서 모델을 올려 확인하지 않았다. 표를 늘리는 코드(resize)는 실행하지 않고 문서와 소스의 설명만 확인했다."]}
         />
         <div className={PROSE}>

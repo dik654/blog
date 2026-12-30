@@ -105,7 +105,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     ),
     scene(
       "26/27",
-      "27개 중 1개가 실패한 채 점수는 0.7이다",
+      "필수 검사 하나가 실패했고 설명 점수는 평균 0.7이다",
       "3절 · 평균은 필수 실패를 지우지 못한다",
       [REQ, ANS, CHECK, SCORE],
       ["check", "score"],

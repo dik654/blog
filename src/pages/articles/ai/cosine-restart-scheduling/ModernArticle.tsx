@@ -31,7 +31,7 @@ export default function CosineRestartSchedulingArticle() {
           <p className="text-lg leading-8">
             Peak LR가 .1, minimum LR가 .001이고 첫 cycle이 900 update라고 해 보자. 중간인 t=450에서는 LR가 .0505다. Cycle이 끝나고 multiplier m=2로 warm restart하면 다음 cycle 길이는 1,800이 되는데, 이때 cursor와 LR phase만 되돌리고 model parameter와 optimizer moments는 이어 간다.
           </p>
-          <h3>그림을 보기 전에 결과를 예상해 보자</h3>
+          <h3>주기 중간과 재시작 시점에 무엇이 달라질까</h3>
           <ol>
             <li>t=450, T=900이면 현재 LR는 .0505일까?</li>
             <li>

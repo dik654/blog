@@ -18,7 +18,8 @@ const SLOT = {
   app: { label: "내 앱", x: C[1], y: R[1] },
   strict: { label: "strict", x: C[0], y: R[2] },
   res: { label: "결과", x: C[1], y: R[2] },
-  cost: { label: "입력 token", x: C[0], y: R[3] },
+  guide: { label: "도구 안내", x: C[1], y: R[1] },
+  cost: { label: "입력 토큰", x: C[0], y: R[2] },
   server: { label: "서버 도구", x: C[1], y: R[3] },
 } as const;
 type Id = keyof typeof SLOT;
@@ -28,6 +29,8 @@ const EDGES: ReadonlyArray<{ from: Id; to: Id; dir?: "both" | "none" }> = [
   { from: "model", to: "app", dir: "both" },
   { from: "app", to: "res" },
   { from: "def", to: "strict", dir: "none" },
+  { from: "def", to: "cost" },
+  { from: "guide", to: "cost" },
 ];
 
 /** roles의 상자를 그리고, 양 끝이 모두 있는 선만 잇는다. hi는 이번 장면에서 바뀐 상자다. */
@@ -51,7 +54,7 @@ const S5 = { ...S4, app: "값을 검사", strict: "모양만 고정" };
 const S6 = { ...S5, model: "한 응답에 둘", app: "읽기 둘 실행", res: "한 메시지에 둘" };
 const S7 = { ...S6, model: "고쳐 다시 부름", app: "cart.py 없음", res: "is_error" };
 const S8 = { ...S7, def: "설명은 프롬프트", model: "설명을 읽음", app: "실행한다", res: "짧고 의미 있게" };
-const S9 = { ...S8, cost: "6번 5,724" };
+const S9 = { req: "도구 넷", model: "요청 6번", def: "150×4=600", guide: "354", cost: "954×6=5,724" };
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-tc-contract",
@@ -135,10 +138,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "비용",
       title: "정의는 요청마다 입력을 차지한다",
       subtitle: "9절 · 요청당 954 token(가정)",
-      diagram: diagram(S9, ["cost"], "req", "model"),
-      takeaway: "요청 6번이면 정의가 **5,724 token**이다",
-      narration: "정의 넷 600에 안내 354를 더한 954 token이 요청마다 실린다. 6번 요청하면 입력 token 5,724가 정의에만 든다.",
-      mentions: ["입력 token"],
+      diagram: diagram(S9, ["cost"], "def", "cost"),
+      takeaway: "요청 6번에 정의와 안내가 **5,724토큰**을 차지한다",
+      narration: "도구 정의 넷에 600토큰, 도구 안내에 354토큰이 든다. 이 둘이 차지하는 입력 토큰은 요청마다 954개, 여섯 번에 5,724개다.",
+      mentions: ["입력 토큰", "도구 정의", "도구 안내"],
     },
   ],
 };

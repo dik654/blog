@@ -9,7 +9,7 @@ import { withBranches } from "./chapter-branches.ts";
  * 숫자는 해당 절 글의 설명용 가정 값이다. 세 글의 사례(한도·입력 길이)는 서로 달라 앞 글의 결과를 다음 글의 입력으로 잇지 않는다.
  * 무대 틀: 요청 하나는 위 층과 같은 자리(C0·R0)의 분홍 원이고, 글 칸 셋은 시계 방향 길(C1·R0 → C1·R1 → C0·R1)에 처음부터 놓는다.
  */
-const ZOOM = { path: ["2권 추론", "한 스텝 안"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "서버 한 대", "한 스텝 안"], origin: { x: 222, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 
 const CELLS = [

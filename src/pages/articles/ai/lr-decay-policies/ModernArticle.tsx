@@ -31,7 +31,7 @@ export default function LrDecayPoliciesArticle() {
             Base LR η₀=0.1, decay factor γ=0.5, interval K=100인 step policy를 놓고 보자. Update 250은 milestone 두 개를 지났으므로 0.1×0.5²=0.025다.
           </p>
           <p className="font-semibold">
-            그림을 보기 전에 세 가지를 예측해 보자.
+            학습률을 낮추는 기준에 따라 세 가지 결과를 예측해 보자.
           </p>
           <ol>
             <li>Update 250의 step-decay LR는 0.025일까?</li>

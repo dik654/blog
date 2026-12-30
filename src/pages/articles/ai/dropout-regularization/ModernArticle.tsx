@@ -22,7 +22,7 @@ export default function DropoutRegularizationArticle() {
         <p className="text-lg leading-8">
           Activation h=2에 drop probability p=.25를 적용한다고 해 보자. Keep probability q는 .75다. Mask m=0이면 output은 0이고, m=1이면 inverted scaling으로 2/.75=8/3이 된다. 여러 forward의 평균은 2이고 추가 분산은 4/3이다.
         </p>
-        <h3>그림을 보기 전에 결과를 예상해 보자</h3>
+        <h3>일부 값을 끄면 한 번의 출력과 평균은 어떻게 달라질까</h3>
         <ol>
           <li>살아남은 한 번의 train output도 원래 activation 2와 같을까?</li>
           <li>평균이 2로 보존되면 뒤의 nonlinear network output도 보존될까?</li>

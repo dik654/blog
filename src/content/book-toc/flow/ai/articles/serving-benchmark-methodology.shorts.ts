@@ -80,17 +80,17 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "도착률",
-      title: "도착률을 올리면 기다림이 먼저 꺾인다",
+      title: "도착률이 높아지면 평균 체류 시간이 가파르게 늘어난다",
       subtitle: "4절 · 포화점과 곡선",
       diagram: {
-        nodes: [Q("줄에서 기다림"), load("0.5→2.0초", "accent"), cond("입력 분포", "고정 vs 실제"), scope, warm, steady, N("rate", "도착률", "8→9.5/s", C[1], R[3], "accent")],
+        nodes: [Q("대기와 처리"), load("0.5→2.0초", "accent"), cond("입력 분포", "고정 vs 실제"), scope, warm, steady, N("rate", "도착률", "8→9.5/s", C[1], R[3], "accent")],
         edges: [e.reqLoad, e.loadCond, e.condScope, e.scopeWarm, e.warmSteady, e.steadyRate],
         pulses: [{ ...e.steadyRate, kind: "request" }],
         zoom: ZOOM,
         highlight: ["rate", "load"],
       },
-      takeaway: "**도착률** 8에서 9.5로 가면 **0.5→2.0초**다",
-      narration: "초당 10건을 처리하는 가장 단순한 모형에서 요청 하나가 머무는 시간은 도착률 8에서 0.5초, 9.5에서 2.0초다. 실제 서빙은 차례로 올려 가며 잰다.",
+      takeaway: "**도착률**이 초당 8건에서 9.5건으로 오르면 평균 체류 시간은 **0.5→2.0초**로 늘어난다",
+      narration: "서버 한 대가 초당 10건을 처리하는 단순한 모형을 보자. 요청 하나가 대기와 처리에 쓰는 시간을 합치면 도착률이 초당 8건일 때 평균 0.5초, 9.5건일 때 평균 2.0초다. 실제 서비스에서는 도착률을 차례로 높여 가며 잰다.",
       mentions: ["도착률", "0.5→2.0초", "요청 하나"],
     },
     {

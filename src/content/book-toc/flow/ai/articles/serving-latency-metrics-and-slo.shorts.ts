@@ -20,10 +20,10 @@ const SLOTS = [
 ] as const;
 
 /** 요청 하나에서 a→b→c→d로 이어지는 같은 길. */
-function scene(label: string, title: string, subtitle: string, reqRole: string, boxes: readonly Box[], takeaway: string, narration: string, mentions: readonly string[]) {
+function scene(label: string, title: string, subtitle: string, reqRole: string, boxes: readonly Box[], takeaway: string, narration: string, mentions: readonly string[], paths?: readonly [string, string][]) {
   const nodes: ShortNode[] = [{ id: "req", label: "요청 하나", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   boxes.forEach(([l, role, tone], i) => nodes.push({ ...SLOTS[i], label: l, role, tone: tone ?? (i === boxes.length - 1 ? "accent" : "base") }));
-  const edges = boxes.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  const edges = paths?.map(([from, to]) => ({ from, to })) ?? boxes.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const last = edges[edges.length - 1];
   return {
     label,
@@ -116,10 +116,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "E2E는 TTFT에 간격의 합을 더한 값이다",
       "7절 · TPOT 81.75ms",
       "5토큰 응답",
-      [["TTFT", "1초"], ["TPOT", "81.75ms"], ["E2E", "1.327초"], ["200토큰", "10.95초"]],
+      [["TPOT", "81.75ms"], ["E2E", "1.327초"], ["TTFT", "1초"], ["200토큰", "50ms씩·10.95초"]],
       "응답이 길수록 **E2E**는 간격의 합이 좌우한다",
-      "간격 평균 TPOT는 327/4=81.75ms이고 1+4×0.08175=1.327초가 E2E다. 200토큰 응답이 평균 50ms라면 간격 199개가 붙어 10.95초가 된다. 설명용 가정이다.",
+      "평균 간격 TPOT는 327/4=81.75ms다. TTFT가 1초라면 다섯 토큰의 E2E는 1+4×0.08175=1.327초다. 200토큰 예에선 같은 1초에 평균 50ms인 간격 199개를 더해 10.95초다. 가정이다.",
       ["TPOT", "E2E", "200토큰"],
+      [["req", "a"], ["req", "c"], ["a", "b"], ["c", "b"]],
     ),
     scene(
       "처리량",
@@ -176,10 +177,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "관측이 빠진 구간은 통과가 아니다",
       "13절 · 판정 순서",
       "표본에 들어감",
-      [["평가 구간", "288개 고정"], ["실패 3개", "위반", "warn"], ["누락 10개", "미확인", "warn"], ["달성", "둘 다 없음"]],
+      [["실패 3개", "위반", "warn"], ["누락 10개", "실패≤2·미확인", "warn"], ["평가 구간", "288개 고정"], ["달성", "누락 0·실패≤2"]],
       "**누락 10개**가 남으면 달성을 확정하지 않는다",
-      "평가 구간을 먼저 고정한다. 실패 3개처럼 한도를 넘으면 위반이고, 누락 10개가 남으면 미확인이며, 둘 다 없을 때만 달성이다. 누락 처리는 이 글의 예시 정책이다.",
+      "평가 구간 288개 중 실패 3개 이상이면 위반이다. 실패가 2개 이하면 관측 누락을 확인한다. 누락 10개인 예는 미확인으로 두고, 빠짐없이 관측했을 때만 달성으로 본다.",
       ["평가 구간", "실패 3개", "누락 10개", "달성"],
+      [["req", "c"], ["c", "a"], ["c", "b"], ["c", "d"]],
     ),
     scene(
       "남은 한계",

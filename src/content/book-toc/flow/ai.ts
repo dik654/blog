@@ -209,7 +209,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: LINEAR_ALGEBRA_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "math-vectors-inner-products", position: { input: "숫자 묶음", label: "길이·내적", output: "길이 5, 가로 (3,0)" } },
+      { target: "math-vectors-inner-products", position: { input: "숫자 묶음", label: "벡터·내적", output: "길이 5, 가로 (3,0)" } },
       { target: "math-matrices-svd", position: { input: "벡터와 규칙", label: "행렬·SVD", output: "(10,8), 방향별 배율" } },
     ],
   },
@@ -683,7 +683,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "gpu/kubernetes-vs-slurm-gpu-scheduling", position: { input: "같은 조합의 노드 16대", label: "작업 배정", output: "8노드씩 자리 받은 작업" } },
-      { target: "gpu/ai-cluster-storage-io", position: { input: "8노드 작업의 데이터와 체크포인트", label: "데이터 경로", output: "복원까지 확인한 저장" } },
+      { target: "gpu/ai-cluster-storage-io", position: { input: "16노드 작업의 데이터와 체크포인트", label: "데이터 경로", output: "복원까지 확인한 저장" } },
     ],
   },
   {
@@ -762,7 +762,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: ENGINES_AND_MODELS_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "inference-engine-design-axes", position: { input: "같은 요청 하나", label: "엔진 비교", output: "작업에 맞는 결정 기준" } },
+      { target: "inference-engine-design-axes", position: { input: "같은 길이의 요청 여러 건", label: "엔진 비교", output: "작업에 맞는 결정 기준" } },
       { target: null },
     ],
   },

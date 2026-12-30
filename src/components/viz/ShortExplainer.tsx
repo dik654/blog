@@ -301,8 +301,10 @@ function SceneCard({
   hasZoom,
   zoomEnter,
   articleHead,
+  bookIntro,
 }: {
   articleHead: boolean;
+  bookIntro: boolean;
   layout: ShortLayout;
   stageHeight: number;
   zoomEnter: boolean;
@@ -329,13 +331,15 @@ function SceneCard({
   return (
     <div
       data-article-scene={articleHead ? "" : undefined}
+      data-section-scene={!articleHead ? "" : undefined}
+      data-book-intro={bookIntro ? "" : undefined}
       className={articleHead
         ? "flex min-w-0 flex-col gap-2 @min-[540px]:grid @min-[540px]:grid-cols-[minmax(288px,55%)_minmax(0,1fr)] @min-[540px]:gap-x-5"
         : "flex min-w-0 flex-col gap-2.5 sm:gap-3"}
     >
-      {articleHead && diagram}
+      {diagram}
       <div className={articleHead ? "flex min-w-0 max-w-full flex-col gap-2 self-center @min-[540px]:gap-3" : "contents"}>
-        <div>
+        <div className={!articleHead ? "order-first" : undefined}>
           <p data-se-text="title" className="text-[20px] font-black leading-7" style={{ color: COLOR.text }}>
             {scene.title}
           </p>
@@ -344,7 +348,7 @@ function SceneCard({
           </p>
         </div>
         {hasZoom && (
-          <p data-se-text="small" className="flex min-h-5 flex-wrap items-center gap-1 text-[14px] font-bold" aria-label={zoom ? `확대 위치: ${zoom.path.join(" 안의 ")}` : undefined}>
+          <p data-se-text="small" className={`${articleHead ? "" : "order-first "}flex min-h-5 flex-wrap items-center gap-1 text-[14px] font-bold`} aria-label={zoom ? `확대 위치: ${zoom.path.join(" 안의 ")}` : undefined}>
             {zoom ? (
               <>
                 <span style={{ color: COLOR.accent }}>확대</span>
@@ -360,7 +364,6 @@ function SceneCard({
             )}
           </p>
         )}
-        {!articleHead && diagram}
         {legendKinds.size > 0 && <Legend kinds={legendKinds} />}
         <p
           data-se-text="takeaway"
@@ -488,6 +491,16 @@ function showKeyboardScene({ currentTarget, target }: FocusEvent<HTMLDivElement>
     const image = currentTarget.querySelector('.article-scenes > :not([inert]) svg[role="img"]');
     if (!image) return;
     const header = document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0;
+    if (currentTarget.hasAttribute("data-section-player")) {
+      // Safari가 Tab으로 버튼만 가운데에 놓으면 그 아래 결론이 잘린다.
+      // 모두 들어가는 경우에는 필요한 만큼만, 더 길면 그림 시작까지만 내린다.
+      const group = currentTarget.getBoundingClientRect();
+      const down = Math.min(group.top - header - 2, group.bottom - window.innerHeight);
+      if (down > 0.5) {
+        window.scrollBy({ top: Math.ceil(down), behavior: "instant" });
+        return;
+      }
+    }
     if (currentTarget.getBoundingClientRect().top >= header) return;
     const room = window.innerHeight - controls.getBoundingClientRect().bottom;
     if (room <= 0) return;
@@ -516,6 +529,7 @@ export default function ShortExplainer({
   showZoomPath = !articleHead,
   initialScene = 0,
   playbackRef,
+  bookTargets,
   onSceneChange,
 }: {
   spec: ShortExplainerSpec;
@@ -529,10 +543,14 @@ export default function ShortExplainer({
   initialScene?: number;
   /** 절로 가는 버튼이 가리키는 장면을 독자가 누르기 전에 바꾸지 않는다. */
   playbackRef?: Ref<{ pause: () => void }>;
+  /** 좁은 화면의 목차는 장면 그림과 설명 사이에 다음 단계 링크를 배치한다. */
+  bookTargets?: { links: ReactNode; hasTarget: boolean[] };
   /** 보이는 장면이 바뀔 때 부르는 알림. 카드 밖에서 장면마다 다른 줄(예: 이 장면의 글 링크)을 그릴 때 쓴다. */
   onSceneChange?: (index: number) => void;
 }) {
   const articlePlayer = articleHead && !showZoomPath;
+  const sectionPlayer = !articleHead && bookTargets == null;
+  const inlineControls = articlePlayer || bookTargets != null || sectionPlayer;
   const { layouts, height } = useMemo(
     () => layoutShortScenes(spec.scenes.map((item) => item.diagram), articlePlayer),
     [spec.scenes, articlePlayer],
@@ -622,7 +640,7 @@ export default function ShortExplainer({
     </span>
   );
   const toolbar = (
-    <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">
+    <div data-section-tools={sectionPlayer ? "" : undefined} className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">
       {articleHead ? speechButton : (
         <span
           data-se-text="small"
@@ -637,7 +655,7 @@ export default function ShortExplainer({
         <SceneRefChip refCode={refCode} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`}>
           {refCode.slice(0, refCode.lastIndexOf("-") + 1)}{ordinal}
         </SceneRefChip>
-        {!articlePlayer && count}
+        {!inlineControls && count}
       </div>
     </div>
   );
@@ -648,10 +666,13 @@ export default function ShortExplainer({
         <div
           ref={rootRef}
           data-article-player={articlePlayer ? "" : undefined}
+          data-section-player={sectionPlayer ? "" : undefined}
+          data-inline-controls={inlineControls ? "" : undefined}
+          data-book-player={bookTargets != null ? "" : undefined}
           id={scene.playbackId}
           role="group"
           tabIndex={0}
-          onFocus={articlePlayer ? showKeyboardScene : undefined}
+          onFocus={articlePlayer || sectionPlayer ? showKeyboardScene : undefined}
           onKeyDown={scene.onKeyDown}
           aria-label={`쇼츠형 설명: ${spec.question}`}
           className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
@@ -662,7 +683,7 @@ export default function ShortExplainer({
             style={{ backgroundColor: COLOR.card, borderColor: COLOR.cardBorder }}
           >
             {!articleHead && toolbar}
-            <div className="flex min-w-0 items-start justify-between gap-2">
+            <div data-section-question={sectionPlayer ? "" : undefined} className="flex min-w-0 items-start justify-between gap-2">
               <p
                 data-se-text="small"
                 className={articleHead ? "min-w-0 text-base font-bold leading-6" : "min-w-0 text-[14px] leading-5"}
@@ -672,8 +693,8 @@ export default function ShortExplainer({
               </p>
               {!articleHead && speechButton}
             </div>
-            <div data-article-progress={articlePlayer ? "" : undefined} className="flex items-center gap-1" aria-hidden={!articlePlayer}>
-              {articlePlayer && count}
+            <div data-article-progress={inlineControls ? "" : undefined} className="flex items-center gap-1" aria-hidden={!inlineControls}>
+              {inlineControls && count}
               {spec.scenes.map((_, i) => (
                 <div key={i} className="h-1 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: "#1e293b" }}>
                   {i < active && <div className="h-full w-full" style={{ backgroundColor: COLOR.accent }} />}
@@ -694,7 +715,7 @@ export default function ShortExplainer({
               ))}
             </div>
             <StableSceneStack
-              className={articleHead ? "@container article-scenes" : undefined}
+              className={articleHead ? "@container article-scenes" : "article-scenes"}
               active={active}
               scenes={spec.scenes.map((s, i) => (
                 <SceneCard
@@ -709,6 +730,7 @@ export default function ShortExplainer({
                   legendKinds={legendKinds}
                   hasZoom={hasZoom}
                   articleHead={articleHead}
+                  bookIntro={bookTargets?.hasTarget[i] === false}
                   zoomEnter={Boolean(s.diagram.zoom) && (i === 0 || zoomKey(spec.scenes[i - 1]) !== zoomKey(s))}
                 />
               ))}
@@ -716,6 +738,7 @@ export default function ShortExplainer({
             {articleHead && toolbar}
           </div>
           <AnimatedSceneControls {...scene} labels={labels} />
+          {bookTargets?.links}
           <StaticSceneList labels={labels} notes={notes} />
         </div>
       </div>

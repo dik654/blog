@@ -160,8 +160,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "면적 4배와 밀도 2배를 따로 바꿔 본다",
       subtitle: "10절 · 값 바꾸기(가정)",
       diagram: {
-        nodes: [DIE("1000개", "base"), PASS("→ 67.03%", "warn"), TEST("98% 통과", "muted"), OUT("약 886.7개", "muted"), S("map", "임계 면적", "1→4 cm²", 0, "accent"), S("lam", "평균 결함 λ", "0.1→0.4", 1, "accent"), S("dense", "밀도만 2배", "81.87%", 2)],
-        edges: [...FLOW, go("map", "lam"), go("lam", "pass")],
+        nodes: [DIE("개수는 별도", "base"), PASS("67.03%", "warn"), TEST("비교에서 제외", "muted"), OUT("개수 미정", "muted"), S("map", "임계 면적", "1→4 cm²", 0, "accent"), S("lam", "평균 결함 λ", "0.1→0.4", 1, "accent"), S("dense", "밀도만 2배", "81.87%", 2)],
+        edges: [go("die", "pass"), go("map", "lam"), go("lam", "pass")],
         zoom: ZOOM,
         highlight: ["map", "lam", "dense"],
       },

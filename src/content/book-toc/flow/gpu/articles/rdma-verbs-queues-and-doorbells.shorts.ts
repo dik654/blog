@@ -70,11 +70,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "숫자",
-      title: "4KiB는 패킷 4개, 거래는 4번이다",
+      title: "4KiB 쓰기에서 패킷과 PCIe 거래를 따로 센다",
       subtitle: "4절 · 가정한 값으로 계산",
       diagram: diagram([["req", "4,096B"], ["sq", "칸"], ["cpu", "초인종 1번"], ["nic", "PCIe 4번"], ["cq", "결과 자리", "store"], ["peer", "패킷 4개", "accent"]], [["nic", "peer"]], ["nic", "peer"], ["peer"], "선 위 0.33µs"),
-      takeaway: "**패킷 4개**가 선 위에 머무는 시간은 0.33µs",
-      narration: "경로 MTU가 1KiB면 4,096B는 패킷 4개가 되어 상대 NIC로 간다. 내 NIC 쪽 PCIe 거래는 4번이고, 100Gb/s에서 선 위의 시간은 약 0.33µs다.",
+      takeaway: "**패킷 4개**의 데이터만 보내는 데 약 0.33µs가 걸린다",
+      narration: "경로 MTU가 1KiB면 4,096B가 패킷 4개로 나뉘어 상대 NIC로 간다. 100Gb/s에서 데이터만 보내면 약 0.33µs가 걸린다. 내 NIC 쪽 PCIe 거래는 초인종 쓰기 한 번과 DMA 세 번으로 센다(가정).",
       mentions: ["패킷 4개", "4,096B", "상대 NIC", "내 NIC", "PCIe", "0.33µs"],
     },
     {

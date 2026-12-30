@@ -10,7 +10,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 무대 틀: 요청 하나(글의 새 요청 C, 분홍 원)는 C0·R0, 함께 도는 진행 중 요청은 C1·R2에 둔다. 장마다 달라지는 상자만 덧붙인다.
  * 숫자는 모두 글에 있는 설명용 가정 값이다.
  */
-const ZOOM = { path: ["2권 추론", "한 스텝 안", "스텝 배정"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "서버 한 대", "한 스텝 안", "스텝 배정"], origin: { x: 222, y: 99 } } as const;
 type Tone = ShortNode["tone"];
 const N = (id: string, label: string, role: string, x: number, y: number, tone: Tone = "base"): ShortNode => ({ id, label, role, x, y, tone });
 

@@ -21,16 +21,16 @@ export const ENGINES_AND_MODELS_FLOW_SHORT: ShortExplainerSpec = {
   scenes: ([
     {
       label: "도착",
-      title: "같은 요청 하나를 네 엔진에 넣는다",
-      subtitle: "엔진의 차이를 잰다",
+      title: "같은 길이의 요청이 여럿 대기하면 네 엔진은 몇 개씩 받을까?",
+      subtitle: "입력 길이와 출력 상한을 맞춘다",
       diagram: {
         nodes: [REQ("200·상한 1,000"), CELL("다섯 결정")],
         marks: [LINE(100, "vLLM · TensorRT-LLM"), LINE(130, "SGLang · llama.cpp")],
         zoom: ZOOM,
         highlight: ["req"],
       },
-      takeaway: "**요청 하나**를 똑같이 두어야 엔진의 결정이 드러난다",
-      narration: "입력이 200 token이고 출력 상한이 1,000인 요청 하나를 vLLM, TensorRT-LLM, SGLang, llama.cpp에 똑같이 넣는다. 숫자는 설명용 가정이다.",
+      takeaway: "**요청 하나**에 필요한 공간을 엔진마다 다르게 잡는다",
+      narration: "요청 하나의 입력은 200토큰이고 출력 상한은 1,000토큰이라고 하자. 이런 요청이 여럿 대기할 때 vLLM, TensorRT-LLM, SGLang, llama.cpp가 처음에 몇 개씩 받는지 비교한다.",
       mentions: ["요청 하나", "vLLM", "TensorRT-LLM", "SGLang", "llama.cpp"],
     },
     {

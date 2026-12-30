@@ -7,7 +7,7 @@ export const ARTICLE_FLOW_SPEC = {
   ...chain({
     tag: "차분 어텐션",
     question: "잡음 점수를 지울까?",
-    zoom: { path: ["1권 이론", "넓히기", "긴 문맥"], origin: { x: 66, y: 25 } },
+    zoom: { path: ["1권 이론", "늘리고 바꾸기", "긴 문맥"], origin: { x: 66, y: 25 } },
     branch: true,
     nodes: [
       ["from", "토큰 기록", "15장의 칸"],

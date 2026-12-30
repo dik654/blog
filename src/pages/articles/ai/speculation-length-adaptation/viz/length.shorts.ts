@@ -117,17 +117,17 @@ export const SPEC_LENGTH_SHORT: ShortExplainerSpec = {
     {
       label: "상한",
       title: "배치 상한이 지각생을 막는다",
-      subtitle: "요청별 길이의 평균을 공통 상한으로",
+      subtitle: "예측값의 평균을 올림해 상한을 정한다",
       diagram: {
-        nodes: [DRAFT("후보를 K개 씀"), TARGET("한 번에 검증", "muted"), EASY("K 약 6.7"), HARD("K=2"), TUNER("출렁임을 계산", "muted"), CAP("평균 약 3.8", "accent")],
+        nodes: [DRAFT("후보를 K개 씀"), TARGET("한 번에 검증", "muted"), EASY("K 약 6.7"), HARD("K=2"), TUNER("출렁임을 계산", "muted"), CAP("평균 3.8→4", "accent")],
         edges: [
           { from: "tuner", to: "cap" },
         ],
         pulses: [{ from: "tuner", to: "cap", kind: "payload" }],
         highlight: ["cap"],
       },
-      takeaway: "**배치 상한**이 긴 추측 하나가 모두를 붙잡지 못하게 막는다",
-      narration: "요청별 길이의 평균 약 3.8을 배치 상한으로 두면, 길게 추측하는 요청 하나 때문에 초안 모델의 후보 쓰기가 길어지는 일이 없다.",
+      takeaway: "**배치 상한** 4를 두면 가장 긴 추측도 네 걸음에 끝난다",
+      narration: "요청 넷의 예측값 6.7·4.5·2·2를 평균하면 3.8이다. 이 예에서는 올림한 4를 배치 상한으로 두어 초안 모델이 후보를 쓰는 단계를 일곱 번에서 네 번으로 줄인다.",
       mentions: ["배치 상한", "초안 모델"],
     },
   ],

@@ -9,7 +9,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
  */
 const ZOOM = { path: ["2권 추론", "서버 한 대"], origin: { x: 222, y: 25 } } as const;
 const REQ = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "req", label: "요청 하나", role, x: C[0], y: R[0], tone });
-const K1 = (tone: ShortNode["tone"] = "muted"): ShortNode => ({ id: "c1", label: "띄우고 재기", role: "몇 명 받나 정함", x: C[1], y: R[0], tone });
+const K1 = (tone: ShortNode["tone"] = "muted"): ShortNode => ({ id: "c1", label: "띄우고 재기", role: "동시 요청 수 측정", x: C[1], y: R[0], tone });
 const K2 = (tone: ShortNode["tone"] = "muted"): ShortNode => ({ id: "c2", label: "한 스텝", role: "묶어서 계산", x: C[1], y: R[1], tone });
 const K3 = (tone: ShortNode["tone"] = "muted", role = "블록으로 나눔"): ShortNode => ({ id: "c3", label: "KV 자리", role, x: C[0], y: R[1], tone });
 const K4 = (tone: ShortNode["tone"] = "muted", role = "GPU에 넘김"): ShortNode => ({ id: "c4", label: "제출·커널", role, x: C[0], y: R[2], tone });
@@ -22,15 +22,15 @@ export const INFERENCE_ONE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
     {
       label: "도착",
       title: "서버 한 대에 요청 하나가 도착한다",
-      subtitle: "먼저 재고, 안으로 들어간다",
+      subtitle: "먼저 지연과 메모리를 잰다",
       diagram: { nodes: [REQ("서버에 도착"), K1(), K2(), K3(), K4()], zoom: ZOOM, highlight: ["req"] },
-      takeaway: "**요청 하나**가 재고 나서 서버 안으로 들어간다",
+      takeaway: "**요청 하나**를 처리할 때 지연과 메모리 사용량을 잰다",
       narration: "서버를 띄우고 나면 요청 하나가 도착한다. 1부는 먼저 이 요청의 지연과 메모리를 재 보고, 그 숫자가 왜 그렇게 나오는지 한 스텝, KV 자리, 제출·커널 순서로 들어간다.",
       mentions: ["요청 하나", "한 스텝", "KV 자리", "제출·커널"],
     },
     {
       label: "1장",
-      title: "띄우고, 재고, 몇 명까지 받을지 판단한다",
+      title: "서버가 동시에 몇 건까지 처리할 수 있을까?",
       subtitle: "1장 · 한 서버의 지연과 메모리를 다루는 글 여섯 편",
       diagram: {
         nodes: [REQ("지연과 메모리를 잼"), K1("accent"), K2(), K3(), K4()],
@@ -39,14 +39,14 @@ export const INFERENCE_ONE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["c1"],
       },
-      takeaway: "**띄우고 재기**는 지연과 메모리로 받을 수 있는 수를 정한다",
-      narration: "서버를 띄우고 요청 하나를 처리할 때 지연과 메모리 사용량을 잰다. 띄우고 재기에서는 이 수치로 몇 명까지 동시에 받을지 정한다. 이후에는 실행 시간을 나눠 각 최적화가 어느 구간을 줄였는지 확인한다.",
+      takeaway: "**띄우고 재기**에서 동시 요청 수를 늘려 지연을 확인한다",
+      narration: "서버를 띄우고 요청 하나를 처리할 때 지연과 메모리 사용량을 잰다. 띄우고 재기에서는 메모리에 들어갈 양을 계산한 뒤 동시 요청 수를 늘리며 응답 시간도 확인한다. 이후에는 실행 시간을 나눠 각 최적화가 어느 구간을 줄였는지 확인한다.",
       mentions: ["띄우고 재기", "요청 하나"],
     },
     {
       label: "2장",
       title: "여러 요청이 한 번의 계산에 함께 묶인다",
-      subtitle: "2장 · 예산과 배정, 입력 읽기와 생성을 다루는 글 세 편",
+      subtitle: "2장 · 예산과 배정, 입력 읽기와 생성을 다루는 본편 세 편",
       diagram: {
         nodes: [REQ("긴 새 입력"), K1(), K2("accent"), K3(), K4()],
         edges: [{ from: "c1", to: "c2" }],
@@ -61,7 +61,7 @@ export const INFERENCE_ONE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
     {
       label: "3장",
       title: "기록 35개가 16칸 블록 3개에 나뉘어 놓인다",
-      subtitle: "3장 · KV 기록의 배치와 공유를 다루는 글 네 편",
+      subtitle: "3장 · KV 기록의 배치와 공유를 다루는 본편 네 편",
       diagram: {
         nodes: [REQ("기록 35개가 쌓임"), K1(), K2(), K3("accent", "16칸 블록 3개"), K4()],
         edges: [{ from: "c2", to: "c3" }],
@@ -76,7 +76,7 @@ export const INFERENCE_ONE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
     {
       label: "4장",
       title: "CPU가 낸 일이 준비해 둔 GPU에 닿는다",
-      subtitle: "4장 · 준비, 제출, GPU 계산을 다루는 글 세 편",
+      subtitle: "4장 · 준비, 제출, GPU 계산을 다루는 본편 세 편",
       diagram: {
         nodes: [REQ("계산을 기다림"), K1(), K2(), K3(), K4("accent", "CPU 제출→GPU")],
         edges: [{ from: "c3", to: "c4" }],

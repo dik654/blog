@@ -107,7 +107,8 @@ function TwoDimensionalCanvas() {
   return (
     <div className="grid min-w-0 gap-5 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-center">
       <div
-        className="grid aspect-square w-full max-w-[18rem] grid-cols-8 gap-1"
+        role="img"
+        className="mx-auto grid aspect-square w-full max-w-[18rem] grid-cols-8 gap-1 max-sm:max-w-[min(18rem,32svh)]"
         aria-label="4×4 원본을 8×8로 늘린 격자"
       >
         {cells.map(({ index, original, rowParity, sample }) => (

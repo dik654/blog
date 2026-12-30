@@ -28,7 +28,7 @@ export const TRACE_55_SHORT: ShortExplainerSpec = {
     },
     {
       label: "x16",
-      title: "x16이면 링크는 원인이 아니다",
+      title: "x16이면 링크 폭만으로는 설명되지 않는다",
       subtitle: "천장 63.0이 50보다 크다",
       diagram: {
         nodes: [
@@ -59,8 +59,8 @@ export const TRACE_55_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "got", to: "x8", kind: "request" }],
         highlight: ["x8"],
       },
-      takeaway: "**x8**이면 변수를 만지기 전에 원인이 나온다",
-      narration: "lspci 줄이 x8이면 천장은 31.5 GB/s이고 측정 27.5는 그 87% 정도다. 이때는 링크에서 원인을 찾은 것이다.",
+      takeaway: "**x8**이면 기대값 50 GB/s에 닿을 수 없다",
+      narration: "5세대 링크가 x8이면 한 방향 상한은 31.5 GB/s다. 측정값 27.5 GB/s가 그 상한의 87% 정도에 그친 이유는 따로 확인해야 한다.",
       mentions: ["x8이면", "31.5", "27.5"],
     },
     {

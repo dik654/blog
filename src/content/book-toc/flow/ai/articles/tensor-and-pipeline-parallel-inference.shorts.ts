@@ -41,7 +41,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · TP, PP, DP, context",
       diagram: diagram("토큰 2048개", ["나누는 축", "TP·PP·DP·CP", "accent"], ["보낼 것", "축마다 다름", "muted"]),
       takeaway: "**요청 하나**가 지나는 통신은 **나누는 축**이 정한다",
-      narration: "70B 모델을 여러 GPU에 올리면 요청 하나가 토큰 2048개를 들고 지나간다. 나누는 축을 TP, PP, DP, context 가운데 무엇으로 고르느냐에 따라 GPU 사이의 보낼 것이 달라진다.",
+      narration: "70B 모델이 토큰 2048개를 담은 요청 하나를 처리한다. 나누는 축이 TP, PP, DP, 문맥 중 무엇이냐에 따라 GPU 사이에 보낼 것이 달라진다.",
       mentions: ["요청 하나", "나누는 축", "토큰 2048개", "보낼 것"],
     },
     {
@@ -68,7 +68,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · pipeline parallel",
       diagram: diagram("토큰 2048개", ["PP 4", "20 layer씩"], ["경계 send", "33.6 MB", "store"], ["bubble", "27% (m=8)", "warn"]),
       takeaway: "**경계 send**는 적지만 **bubble**과 지연이 남는다",
-      narration: "PP 4는 stage 경계에서 경계 send 한 번으로 33.6 MB를 넘긴다. 통신은 가장 적지만 microbatch 8개를 흘려도 bubble이 27%이고, decode 한 token은 모든 stage를 직렬로 지난다.",
+      narration: "PP 4에서는 경계마다 다음 GPU에 33.6 MB를 한 번씩 보낸다. 마이크로배치 8개를 잇달아 보내도 빈 시간인 bubble이 27%다. 토큰 하나를 생성할 때는 네 단계를 차례로 지난다.",
       mentions: ["PP 4", "경계 send", "bubble"],
     },
     {
@@ -77,7 +77,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "5절 · data parallel",
       diagram: diagram("replica 선택", ["DP 2", "모델 복제"], ["통신 없음", "forward 중"], ["메모리", "weight 280 GB", "warn"]),
       takeaway: "**DP 2**는 **통신 없음**, 대신 **메모리**가 두 배",
-      narration: "DP 2는 요청 하나를 replica 한쪽에 보낸다. forward 중에는 통신 없음이라 처리량이 거의 replica 수만큼 늘지만, 70B FP16이면 weight 메모리만 280 GB가 된다.",
+      narration: "DP 2에서는 두 복제본 중 한쪽에 요청 하나를 보낸다. 순전파 중에 두 복제본이 통신할 필요가 없어 부하를 고르게 나누면 처리량이 거의 두 배가 된다. 70B FP16 모델 두 벌의 가중치만 280 GB를 차지한다.",
       mentions: ["DP 2", "통신 없음", "메모리", "요청 하나"],
     },
     {

@@ -154,7 +154,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "전압만 낮췄다고 끝나지 않는다",
       subtitle: "속도와 누설도 바뀐다",
       diagram: {
-        nodes: [n("supply", "공급선", 0, 0, "1.8 V", "accent"), pmos, out, nmos, n("dyn", "3.24 µW", 1, 2, "전환 전력"), n("check", "속도·누설", 1, 3, "다시 확인", "warn")],
+        nodes: [n("supply", "공급선", 0, 0, "1.8 V", "accent"), pmos, { ...out, role: "0↔1.8 V" }, nmos, n("dyn", "3.24 µW", 1, 2, "전환 전력"), n("check", "속도·누설", 1, 3, "다시 확인", "warn")],
         edges: [...path, { from: "out", to: "dyn" }],
         highlight: ["supply", "check"],
       },

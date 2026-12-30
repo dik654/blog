@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 점은 1.65 + cos(2π·30·n/100) = 2.65, 1.341, 0.841, 2.459, 1.959, 0.65 V이고 70번 쪽도 같다.
  */
 const W = 360;
-const H = 192;
-const LEFT = 36;
-const RIGHT = 10;
-const TOP = 14;
+const H = 208;
+const LEFT = 48;
+const RIGHT = 15;
+const TOP = 23;
 const BOTTOM = 166;
 const x = (ms: number) => LEFT + (ms / 50) * (W - LEFT - RIGHT);
 const y = (volt: number) => BOTTOM - ((volt - 0.65) / 2) * (BOTTOM - TOP);
@@ -48,14 +48,14 @@ export default function WaveOverlapViz() {
             {READ_TIMES.map((ms) => (
               <g key={ms}>
                 <line x1={x(ms)} x2={x(ms)} y1={TOP} y2={BOTTOM} stroke="#94a3b8" strokeWidth={1} strokeDasharray="2 3" />
-                <text x={x(ms)} y={BOTTOM + 14} textAnchor="middle" fontSize={10.5} fill={MUTED}>{ms}</text>
+                <text x={x(ms)} y={BOTTOM + 16} textAnchor="middle" fontSize={13} fill={MUTED}>{ms}</text>
               </g>
             ))}
-            <text x={W - RIGHT} y={BOTTOM + 25} textAnchor="end" fontSize={10} fill={MUTED}>읽는 시각(ms)</text>
+            <text x={W - RIGHT} y={BOTTOM + 33} textAnchor="end" fontSize={13} fill={MUTED}>읽는 시각(ms)</text>
             {[0.65, 1.65, 2.65].map((volt) => (
               <g key={volt}>
                 <line x1={LEFT} x2={W - RIGHT} y1={y(volt)} y2={y(volt)} stroke="#94a3b8" strokeWidth={1} opacity={0.4} />
-                <text x={LEFT - 5} y={y(volt) + 3.5} textAnchor="end" fontSize={10} fill={MUTED}>{volt} V</text>
+                <text x={LEFT - 5} y={y(volt) + 3.5} textAnchor="end" fontSize={13} fill={MUTED}>{volt} V</text>
               </g>
             ))}
             {scene.showSlow && <path d={SLOW} fill="none" stroke={SLOW_COLOR} strokeWidth={1.25} />}
@@ -65,7 +65,7 @@ export default function WaveOverlapViz() {
             ))}
             {READ_TIMES.slice(0, 3).map((ms) => {
               const volt = voltage(30, ms);
-              return <text key={ms} x={x(ms) + 7} y={ms === 0 ? y(volt) - 3 : y(volt) + 4} fontSize={10.5} fontWeight={700} fill={MUTED}>{volt.toFixed(ms === 0 ? 2 : 3)}</text>;
+              return <text key={ms} x={x(ms) + 7} y={ms === 0 ? y(volt) - 3 : y(volt) + 4} fontSize={13} fontWeight={700} fill={MUTED}>{volt.toFixed(ms === 0 ? 2 : 3)}</text>;
             })}
           </svg>
         );

@@ -11,7 +11,7 @@ export default function RouteIntro() {
       </header>
       <PathFlowViz />
       <p className="text-lg leading-8 text-foreground/90">
-        GPU memory에서 출발한 byte가 같은 node의 peer GPU나 HCA에 닿으려면 switch·root complex·NUMA 경계를 지나야 한다. 그래서 한 구간씩 먼저 그려 놓고, 그 위에 raw bandwidth와 topology, node-local/network 경계를 차례로 얹는다.
+        GPU 메모리에서 같은 노드의 다른 GPU나 HCA까지 데이터가 어느 길로 가는지 살핀다. 장치 쌍에 따라 스위치 안에서 끝날 수도 있고 루트 컴플렉스나 NUMA 경계까지 지날 수도 있다. 경로를 그린 뒤 구간별 대역폭 상한과 노드 밖으로 나가는 지점을 표시한다.
       </p>
       <ContentBoundary article="gpu-interconnects" />
     </section>

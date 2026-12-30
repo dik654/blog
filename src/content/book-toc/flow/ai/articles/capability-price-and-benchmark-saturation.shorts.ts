@@ -7,7 +7,7 @@ export const ARTICLE_FLOW_SPEC = {
   ...chain({
     tag: "가격과 점수",
     question: "같은 성능 기준을 넘긴 모델의 최저 요금이 13분의 1이 되면 내 비용도 그만큼 줄까?",
-    zoom: { path: ["1권 이론", "넓히기", "효율과 생각"], origin: { x: 222, y: 173 } },
+    zoom: { path: ["1권 이론", "늘리고 바꾸기", "효율과 생각"], origin: { x: 222, y: 173 } },
     branch: true,
     nodes: [
       ["from", "과제당 비용", "17장의 칸"],

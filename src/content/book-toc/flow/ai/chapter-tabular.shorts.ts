@@ -52,7 +52,7 @@ export const TABULAR_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "8.1 · 잔차를 더하는 방법",
       diagram: focus(1, ["집값 예측", "55㎡ 집 4억"]),
       takeaway: "**부스팅**은 지금 예측에 작은 나무를 더한다",
-      narration: "집값 예측이 4억인데 새 나무가 2.4를 낸다. 부스팅은 학습률 0.2를 곱한 0.48만 더해 4.48억으로 고친다. 값은 설명용 가정이다.",
+      narration: "집값을 4억 원으로 예측했고 새 나무가 2.4억 원을 냈다고 가정하자. 부스팅은 이 값에 학습률 0.2를 곱한 0.48억 원을 더해 예측을 4.48억 원으로 고친다.",
       mentions: ["부스팅"],
     },
     {
@@ -61,7 +61,7 @@ export const TABULAR_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "8.2 · 잎과 분할의 점수",
       diagram: focus(2, ["행별 통계", "기울기 g·곡률 h"]),
       takeaway: "**XGBoost**는 G·H 합으로 분할의 이득을 잰다",
-      narration: "행마다 나온 기울기와 곡률을 잎 안에서 더한다. XGBoost는 그 합 G와 H로 잎 값을 정하고, 두 자식의 점수가 부모와 분할 비용을 넘는지 본다.",
+      narration: "XGBoost는 잎마다 기울기와 곡률을 더해 G와 H로 잎 값을 구한다. 두 자식 점수의 합에서 부모 점수를 뺀 뒤 그 차이의 절반이 분할 비용을 넘는지 살핀다.",
       mentions: ["XGBoost", "G·H"],
     },
     {

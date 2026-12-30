@@ -40,7 +40,7 @@ const px = (milli: number) => (milli / CAPACITY) * BAR_W;
 
 export function AllocatableFormulaViz() {
   const rows = [
-    { resource: "메모리", capacity: "32Gi", kube: "2Gi", system: "1Gi", eviction: "0.5Gi", result: "28.5Gi" },
+    { resource: "메모리", capacity: "32Gi", kube: "2Gi", system: "1Gi", eviction: "500Mi", result: "29,196Mi" },
     { resource: "CPU", capacity: "16", kube: "1", system: "0.5", eviction: "0", result: "14.5" },
     { resource: "디스크", capacity: "100Gi", kube: "1Gi", system: "1Gi", eviction: "10Gi", result: "88Gi" },
   ] as const;
@@ -49,7 +49,7 @@ export function AllocatableFormulaViz() {
     <VizFrame
       eyebrow="Allocatable equation"
       title="Capacity에서 시스템 몫과 축출 하한을 뺀 나머지가 Pod 몫"
-      description="먼저 뺄셈의 구조를 보고, 아래 글에서 각 항의 소유자와 기본값을 확인한다."
+      description="메모리에서 1Gi는 1,024Mi다. 남은 29,196Mi를 Gi 단위로 바꾸면 약 28.5Gi다."
       note="[O] 공식 문서의 예시 설정이다. 측정값이 아니므로 실제 노드에서는 kubectl describe node의 Capacity·Allocatable을 확인해야 한다."
     >
       <div data-viz-canvas className="grid gap-3">

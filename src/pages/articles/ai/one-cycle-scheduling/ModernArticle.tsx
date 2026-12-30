@@ -33,7 +33,7 @@ export default function OneCycleSchedulingArticle() {
           </p>
         </div>
         <p className="font-semibold">
-          그림을 보기 전에 세 가지를 예측해 보자.
+          학습률의 최댓값과 상승 구간을 정할 때 다음 세 가지를 생각해 보자.
         </p>
         <ol className="list-decimal space-y-2 pl-6">
           <li>

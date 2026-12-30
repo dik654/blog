@@ -22,7 +22,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 예측 대상(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 픽셀과 표현의 비교, 예측과 정답의 두 갈래는 각각 경로를 지정한다. */
 function scene(
   label: string,
   title: string,
@@ -32,13 +32,14 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  links?: readonly [string, string][],
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "예측 대상", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  const edges = links?.map(([from, to]) => ({ from, to })) ?? steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const last = SLOTS[steps.length - 1].id;
   return {
     label,
@@ -47,7 +48,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "request" as const }],
+      pulses: edges.filter(edge => edge.to === last).map(edge => ({ ...edge, kind: "request" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -67,10 +68,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "다음 프레임의 잎은 맞힐 수 없어 흐린 얼룩이 된다",
       "1절 · 정답을 표현으로 바꾼다",
       "잎 한 점",
-      [["다음 프레임", "정답은 실제 화면", "muted"], ["흐린 얼룩", "가능한 위치의 평균"], ["가린 조각", "인코더에 통과"], ["표현 정답", "맞힐 수 있는 것만"]],
-      "정답을 **표현 정답**으로 바꾸면 맞힐 수 없는 몫이 빠진다",
-      "다음 프레임 예측의 정답은 실제 화면의 픽셀이라, 잎의 위치를 알 수 없으면 모델은 가능한 위치를 섞은 흐린 얼룩을 낸다. 표현 예측은 가린 조각을 인코더에 통과시켜 얻은 표현을 표현 정답으로 삼아 맞힐 수 있는 구조만 남을 여지를 만든다.",
-      ["다음 프레임", "흐린 얼룩", "가린 조각", "표현 정답"],
+      [["다음 프레임", "정답은 실제 화면", "muted"], ["흐린 얼룩", "가능한 위치의 평균"], ["교사 인코더", "전체를 본다"], ["정답 표현", "가린 칸의 벡터"]],
+      "**정답 표현**에는 잎의 정확한 위치가 빠질 수 있다",
+      "다음 프레임 예측의 정답은 실제 화면의 픽셀이라, 잎의 위치를 알 수 없으면 모델은 가능한 위치를 섞은 흐린 얼룩을 낸다. 표현을 예측할 때는 교사 인코더가 전체 화면을 보고 칸마다 벡터를 만든다. 그중 가린 칸의 벡터가 정답 표현이다. 잎의 정확한 위치는 이 벡터에 남지 않을 수 있다.",
+      ["다음 프레임", "흐린 얼룩", "교사 인코더", "정답 표현"],
+      [["req", "s1"], ["s1", "s2"], ["req", "s3"], ["s3", "s4"]],
     ),
     scene(
       "잎 한 점",
@@ -86,11 +88,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "네 상자",
       "학생, 예측기, 교사, 거리 손실이 한 번의 학습을 이룬다",
       "3절 · 거리 0.1과 0.02",
-      "가린 조각 둘",
+      "가린 두 칸의 위치",
       [["학생 인코더", "남은 칸만 본다"], ["예측기", "빈칸 위치를 받음"], ["교사 인코더", "전체를 보고 정답"], ["거리 손실", "0.1과 0.02"]],
       "**거리 손실**이 예측과 교사의 표현 차이를 잰다",
       "학생 인코더는 남은 칸만 보고 예측기가 가린 위치의 표현을 내놓는다. 교사 인코더는 전체를 보고 그 위치의 표현을 정답으로 준다. 예측 [0.8, 0.2], [0.5, 0.5]와 정답 [1.0, 0.0], [0.5, 0.5]의 거리 손실은 절댓값 평균 0.1, 제곱 평균 0.02다.",
       ["학생 인코더", "예측기", "교사 인코더", "거리 손실"],
+      [["req", "s1"], ["s1", "s2"], ["req", "s3"], ["s2", "s4"], ["s3", "s4"]],
     ),
     scene(
       "가리기",

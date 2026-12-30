@@ -22,7 +22,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "40턴",
-      title: "40턴을 넘긴 요청의 입력이 6만 토큰이 됐다",
+      title: "40턴 뒤 41번째 요청의 입력이 6만 토큰을 넘는다",
       subtitle: "1절 · 길어진 작업",
       diagram: {
         nodes: [REQ("테스트 고쳐 줘"), N("in", "다음 입력", "60,954 토큰", C[1], R[1], "warn")],
@@ -32,7 +32,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["in"],
       },
       takeaway: "**다음 입력**이 60,954토큰까지 불었다",
-      narration: "실패한 테스트 고치기가 40턴을 넘겼다. 대화 기록을 다시 실은 다음 입력은 60,954토큰이고, 이 창에서 무엇부터 덜지가 글의 질문이다.",
+      narration: "실패한 테스트를 고치는 데 40턴을 썼다. 대화 기록을 다시 실은 41번째 요청의 입력은 60,954토큰이다. 이 창에서 무엇부터 덜어 낼까?",
       mentions: ["대화 기록", "다음 입력"],
     },
     {
@@ -62,12 +62,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       diagram: {
         nodes: [
           REQ("40턴을 마침"),
-          N("in", "다음 입력", "60,954 토큰", C[1], R[0]),
+          N("in", "다음 입력", "60,954 토큰", C[1], R[1]),
           N("fix", "고정 앞부분", "954 토큰", C[0], R[1], "store"),
           N("out", "모델 출력", "12,000", C[0], R[2]),
-          N("res", "도구 결과", "48,000", C[1], R[1], "warn"),
+          N("res", "도구 결과", "48,000", C[1], R[2], "warn"),
         ],
-        edges: [{ from: "res", to: "in" }, { from: "fix", to: "req" }, { from: "out", to: "res", dir: "none", dashed: true }],
+        edges: [{ from: "req", to: "in", dir: "none", dashed: true }, { from: "fix", to: "in" }, { from: "out", to: "in" }, { from: "res", to: "in" }],
         pulses: move("res", "in"),
         zoom: ZOOM,
         highlight: ["res", "out"],
@@ -83,18 +83,18 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       diagram: {
         nodes: [
           REQ("호출 기록 유지"),
-          N("in", "다음 입력", "17,294 토큰", C[1], R[0], "accent"),
+          N("in", "다음 입력", "17,294 토큰", C[1], R[1], "accent"),
           N("fix", "고정 앞부분", "954 토큰", C[0], R[1], "store"),
           N("out", "모델 출력", "그대로", C[0], R[2]),
-          N("res", "도구 결과", "37개를 비움", C[1], R[1], "muted"),
+          N("res", "도구 결과", "4,340토큰", C[1], R[2], "muted"),
         ],
-        edges: [{ from: "res", to: "in" }, { from: "fix", to: "req" }, { from: "out", to: "res", dir: "none", dashed: true }],
+        edges: [{ from: "req", to: "in", dir: "none", dashed: true }, { from: "fix", to: "in" }, { from: "out", to: "in" }, { from: "res", to: "in" }],
         pulses: ask("res", "in"),
         zoom: ZOOM,
         highlight: ["res", "in"],
       },
       takeaway: "**도구 결과** 37개를 비워 17,294토큰이 된다",
-      narration: "최근 3개만 두고 도구 결과 37개를 20토큰 표시 글(가정)로 바꾼다. 다음 입력은 17,294토큰이고 모델 출력은 한 글자도 바뀌지 않는다.",
+      narration: "최근 3개는 1,200토큰씩 두고 나머지 37개는 20토큰씩으로 줄인다(가정). 도구 결과는 4,340토큰, 다음 입력은 17,294토큰이다. 모델 출력은 그대로 둔다.",
       mentions: ["도구 결과", "다음 입력", "모델 출력"],
     },
     {

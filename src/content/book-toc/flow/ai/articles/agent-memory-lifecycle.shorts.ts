@@ -69,14 +69,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "색인과 필요한 본문만 읽는다",
       subtitle: "4절 · 120,000 → 3,050",
       diagram: {
-        nodes: [req("창에 3,050"), box("index", "주입 색인", "90줄 2,250", 1, 0, "accent"), box("body", "메모 2개", "본문 800", 1, 1, "store"), box("all", "전부 싣기", "120,000", 0, 1, "warn")],
-        edges: [{ from: "index", to: "req" }, { from: "body", to: "index", dir: "none" }, { from: "all", to: "req", dashed: true }],
+        nodes: [req("창에 3,050"), box("index", "주입 색인", "90줄 2,250", 1, 0, "accent"), box("body", "메모 2개", "본문 800", 1, 1, "store"), box("all", "전부 싣기", "비교용 120,000", 0, 1, "warn")],
+        edges: [{ from: "index", to: "req" }, { from: "body", to: "req" }],
         pulses: [{ from: "index", to: "req", kind: "payload" }],
         highlight: ["index", "body"],
         zoom: ZOOM,
       },
       takeaway: "창에 싣는 것은 **3,050 token**뿐이다",
-      narration: "메모 300개를 전부 싣기는 120,000 token이지만, 정리한 색인 2,250과 메모 2개의 본문 800이면 3,050 token이다(가정).",
+      narration: "메모 300개를 전부 싣기 위해서는 120,000토큰이 필요하다. 색인 90줄에 2,250토큰, 메모 2개의 본문에 800토큰을 쓰면 합계가 3,050토큰이다(가정).",
       mentions: ["3,050", "전부 싣기", "120,000", "메모 2개"],
     },
     {

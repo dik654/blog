@@ -125,14 +125,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "버퍼는 memory에서 나와 경계를 건넌다",
       subtitle: "실제 device path",
       diagram: {
-        nodes: [N("req", "데이터 전송", "버퍼 1 GiB", C[0], R[0], "accent"), N("path", "GPU 사이 길", "GPU memory 출발", C[1], R[0]), N("edge", "switch·root", "NUMA 경계", C[1], R[1], "accent"), N("peer", "GPU·HCA", "도착하는 상대", C[0], R[1], "accent")],
+        nodes: [N("req", "데이터 전송", "버퍼 1 GiB", C[0], R[0], "accent"), N("path", "GPU 사이 길", "GPU memory 출발", C[1], R[0]), N("edge", "switch·root", "지나는지 확인", C[1], R[1], "accent"), N("peer", "GPU·HCA", "도착하는 상대", C[0], R[1], "accent")],
         edges: [{ from: "req", to: "path" }, { from: "path", to: "edge" }, { from: "edge", to: "peer" }],
         pulses: [{ from: "edge", to: "peer", kind: "payload" }],
         zoom: ZOOM,
         highlight: ["edge", "peer"],
       },
-      takeaway: "**switch·root**를 지나 **GPU·HCA**에 닿는다",
-      narration: "버퍼 1 GiB가 GPU memory를 떠나 같은 node의 peer GPU나 HCA에 닿으려면 switch·root complex와 NUMA 경계를 지난다. 어떤 길인지는 장치 쌍마다 다르다.",
+      takeaway: "**GPU·HCA**까지 **switch·root**를 거치는지 확인한다",
+      narration: "버퍼 1 GiB를 같은 노드의 다른 GPU나 HCA에 보낸다. 스위치 안에서 끝나는지, 루트 컴플렉스나 NUMA 경계까지 지나는지는 장치 쌍마다 다르다.",
       mentions: ["버퍼 1 GiB", "switch·root", "GPU·HCA"],
     },
     {
@@ -140,7 +140,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "좁은 구간의 하한을 구하고 실제로 잰다",
       subtitle: "장치 밖 경로",
       diagram: {
-        nodes: [N("req", "데이터 전송", "버퍼 1 GiB", C[0], R[0], "accent"), N("path", "GPU 사이 길", "GPU memory 출발", C[1], R[0], "muted"), N("edge", "switch·root", "NUMA 경계", C[1], R[1], "muted"), N("peer", "GPU·HCA", "도착하는 상대", C[0], R[1]), N("floor", "raw 하한", "21.5 ms", C[0], R[2], "store"), N("run", "실제 전송", "지연·대역폭", C[1], R[2], "accent")],
+        nodes: [N("req", "데이터 전송", "버퍼 1 GiB", C[0], R[0], "accent"), N("path", "GPU 사이 길", "GPU memory 출발", C[1], R[0], "muted"), N("edge", "switch·root", "지나는지 확인", C[1], R[1], "muted"), N("peer", "GPU·HCA", "도착하는 상대", C[0], R[1]), N("floor", "raw 하한", "21.5 ms", C[0], R[2], "store"), N("run", "실제 전송", "지연·대역폭", C[1], R[2], "accent")],
         edges: [{ from: "req", to: "path" }, { from: "path", to: "edge" }, { from: "edge", to: "peer" }, { from: "peer", to: "floor" }, { from: "floor", to: "run" }],
         pulses: [{ from: "floor", to: "run", kind: "payload" }],
         zoom: ZOOM,

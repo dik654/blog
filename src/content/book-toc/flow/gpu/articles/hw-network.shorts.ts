@@ -85,7 +85,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "상대 · 길 · 받기",
       diagram: diagram([req, link, queue, rate, route, peer], GATES, ["route", "peer"]),
       takeaway: "**상대 process**가 받아야 끝난다",
-      narration: "먼저 주소와 길이 상대를 정하고, 링크와 여러 갈래 길을 지난 뒤, 상대 process가 payload를 마저 받는다.",
+      narration: "메시지가 도착할 주소와 길을 정한다. 데이터가 링크와 스위치를 거쳐 상대 process에 전달돼야 전송이 끝난다.",
       mentions: ["주소와 길", "상대 process"],
     },
     {

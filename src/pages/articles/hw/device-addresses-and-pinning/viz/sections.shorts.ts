@@ -373,16 +373,16 @@ export const HUGE_PAGES_SHORT: ShortExplainerSpec = {
     {
       label: "장치",
       title: "장치가 받는 단위는 따로 정해진다",
-      subtitle: "GPU 예제는 64KB 경계에 맞춘다",
+      subtitle: "GPU 예제의 64KB를 64KiB로 센다",
       diagram: {
-        nodes: [one, cut, node("rsv", "예약", "연속한 메모리", 1, 0), node("info", "meminfo", "예약 개수", 1, 1, "muted"), node("gpu", "GPU 64KB", "1GiB는 16,384칸", 0, 2, "accent")],
+        nodes: [one, cut, node("rsv", "예약", "연속한 메모리", 1, 0), node("info", "meminfo", "예약 개수", 1, 1, "muted"), node("gpu", "GPU 64KiB", "1GiB는 16,384칸", 0, 2, "accent")],
         edges: [{ from: "item", to: "cut" }, { from: "rsv", to: "item" }],
         marks: [{ x: 144, y: 214, text: "호스트 4KiB 계산과 다른 척도", tone: "muted", anchor: "middle" }],
         highlight: ["gpu"],
       },
-      takeaway: "**GPU 64KB** 단위의 1GiB는 16,384칸이다",
-      narration: "장치가 받는 페이지 크기는 장치와 드라이버가 정한다. GPU 64KB 단위로 세면 1GiB는 16,384칸이라 호스트 4KiB 계산과 척도가 다르다.",
-      mentions: ["GPU 64KB", "16,384"],
+      takeaway: "**GPU 64KiB** 단위의 1GiB는 16,384칸이다",
+      narration: "장치가 받는 페이지 크기는 장치와 드라이버가 정한다. GPU 64KiB 단위로 세면 1GiB는 16,384칸이라 호스트 4KiB 계산과 척도가 다르다.",
+      mentions: ["GPU 64KiB", "16,384"],
     },
   ],
 };

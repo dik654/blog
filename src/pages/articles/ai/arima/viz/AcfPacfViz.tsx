@@ -49,7 +49,8 @@ const SCENES = [
 ] as const;
 
 const W = 360;
-const H = 112;
+const LAG_Y = 110;
+const H = LAG_Y + 8;
 const LEFT = 30;
 const RIGHT = 8;
 const ZERO_Y = 54;
@@ -87,7 +88,7 @@ function Bars({ title, values, color }: { title: string; values: readonly number
               <text x={cx} y={value >= 0 || zero ? ZERO_Y - Math.max(h, 2) - 5 : ZERO_Y + h + 13} textAnchor="middle" fontSize={12} fontWeight={700} fill="#334155">
                 {fmt(value)}
               </text>
-              <text x={cx} y={H - 2} textAnchor="middle" fontSize={12} fill="#64748b">
+              <text x={cx} y={LAG_Y} textAnchor="middle" fontSize={12} fill="#64748b">
                 {i + 1}
               </text>
             </g>

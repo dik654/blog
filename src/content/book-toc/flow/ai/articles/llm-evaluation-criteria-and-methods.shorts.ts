@@ -33,7 +33,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 같은 출력, 다른 점수",
       diagram: draw(ARTICLE_FLOW_SPEC_ITEMS, 3, 2),
       takeaway: "**다섯 출력**은 재는 법에 따라 순서가 갈린다",
-      narration: "결과 검증을 위해 같은 평가 문제에 나온 다섯 출력을 비교한다. 실행 점수는 0.60, 의미 점수는 0.63이어서 0.60과 0.63이다.",
+      narration: "같은 평가 문제의 다섯 출력으로 결과 검증을 한다. 실행 검사를 통과한 비율과 참조 답과의 평균 유사도는 각각 0.60과 0.63이다. 다섯 개 중 세 개가 통과했다.",
       mentions: ["평가 문제", "결과 검증", "다섯 출력", "0.60과 0.63"],
     },
     {
@@ -47,11 +47,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "계산",
-      title: "돌려 보거나 거리를 잰다",
+      title: "실행 결과와 유사도로 매긴 순위가 다를 수 있다",
       subtitle: "3절 · 실행과 유사도",
       diagram: draw(ARTICLE_FLOW_SPEC_ITEMS, 5, 4),
       takeaway: "**두 계산**은 서로를 대신하지 못한다",
-      narration: "두 계산 가운데 실행 판정은 unit test 통과 여부를, 유사도는 참조 답과의 거리를 잰다. 실행·유사도 두 가지다.",
+      narration: "실행·유사도 두 지표로 O2와 O3를 비교한다. O2는 실행 검사를 통과했지만 유사도가 0.55였다. 검사에 실패한 O3의 유사도는 오히려 0.85로 더 높았다.",
       mentions: ["두 계산", "실행·유사도"],
     },
     {
@@ -60,7 +60,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "4절 · reference 유무",
       diagram: draw(ARTICLE_FLOW_SPEC_ITEMS, 6, 5),
       takeaway: "**정답 유무**가 exact match 같은 계산을 가른다",
-      narration: "정답 유무가 또 다른 축이다. 1,000개 중 850개가 정답과 같으면 exact match rate는 0.85다. 그림의 exact 0.85다.",
+      narration: "정답 유무에 따라 쓸 지표가 다르다. 여기서 exact 0.85는 별도 표본 1,000개 중 850개가 정답 문자열과 일치했다는 뜻이다.",
       mentions: ["정답 유무", "exact 0.85"],
     },
     {

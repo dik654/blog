@@ -7,19 +7,19 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "Depth 0: 질문 하나",
+    label: "깊이 0에서 나이를 묻는다",
     summary: "age<30 → 2갈래",
-    note: "Root에서 모든 row가 age<30이라는 같은 질문 하나에 답하고 두 갈래로 나뉜다.",
+    note: "모든 행에 같은 질문을 한다. 나이(age)가 30 미만이면 왼쪽으로, 그렇지 않으면 오른쪽으로 간다.",
   },
   {
-    label: "Depth 1: 두 node가 같은 질문",
-    summary: "rule 2개가 2² = 4 leaves를 가름",
-    note: "Oblivious tree에서는 depth 1의 두 node가 각자 다른 질문을 고르지 않고 둘 다 income<5천을 묻는다. Leaf 2²=4개는 depth 2 tree면 어느 쪽이든 같다. 다른 점은 depth마다 split rule이 하나뿐이라 rule 2개만으로 4 leaves를 모두 가른다는 데 있다.",
+    label: "깊이 1에서는 소득을 묻는다",
+    summary: "질문 2개 · 잎 2² = 4개",
+    note: "두 노드 모두 소득(income)이 5천 미만인지 묻는다. 깊이 2까지 두 갈래씩 나누면 잎은 4개다. 대칭 트리는 깊이마다 같은 질문을 쓰므로 질문 2개로 네 잎을 구분한다.",
   },
   {
-    label: "Leaf = 답의 bit code",
-    summary: "age 25 · income 7천 (가정) → 10",
-    note: "예=1, 아니오=0으로 depth 순서대로 답을 적으면 그 bit code가 곧 leaf 위치다(표기는 가정). age 25·income 7천인 row는 age<30에 예, income<5천에 아니오라서 leaf 10에 들어간다.",
+    label: "두 답으로 잎을 찾는다",
+    summary: "나이 25 · 소득 7천 → 10",
+    note: "‘예’는 1, ‘아니오’는 0으로 적는다고 하자. 나이가 25이면 첫 답은 ‘예’다. 소득이 7천이면 다음 답은 ‘아니오’다. 두 답을 순서대로 적으면 10이다.",
   },
 ] as const;
 
@@ -43,10 +43,10 @@ const NODE_H = 28;
 export default function ObliviousTreeViz() {
   return (
     <SceneShell
-      eyebrow="Symmetric tree"
-      title="같은 depth의 node는 모두 같은 질문을 던진다"
-      description="본문 예시 age<30·income<5천으로 만든 depth 2 oblivious tree다. 마지막 장면의 파란 선은 예시 row가 지나는 길이고, bit 표기와 예시 row 값은 그림용 가정이다."
-      ariaLabel="depth 0에서 age<30, depth 1의 두 node가 모두 income<5천을 묻고 leaf 네 개가 bit code 11, 10, 01, 00이 되는 oblivious tree"
+      eyebrow="대칭 결정 트리"
+      title="두 갈래에서 같은 소득 기준을 쓴다"
+      description="깊이 2인 트리다. 나이와 소득을 차례로 묻는다. 마지막 장면에서는 파란 선이 예시 행의 경로다. 나이와 소득, 답을 비트로 쓰는 방식은 그림을 위해 가정했다."
+      ariaLabel="깊이 0에서 나이가 30 미만인지, 깊이 1에서 두 노드 모두 소득이 5천 미만인지 묻는다. 네 잎은 왼쪽부터 11, 10, 01, 00이다."
       scenes={SCENES}
       render={(active) => {
         const showMid = active >= 1;
@@ -99,7 +99,7 @@ export default function ObliviousTreeViz() {
                       strokeWidth={1}
                     />
                     <text x={leaf.x} y={LEAF_Y + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill={showCode ? "#1e3a8a" : "#64748b"}>
-                      {showCode ? leaf.code : `leaf ${leafIndex + 1}`}
+                      {showCode ? leaf.code : `잎 ${leafIndex + 1}`}
                     </text>
                     <text x={leaf.x + (li === 0 ? -8 : 8)} y={LEAF_Y - 22} textAnchor={li === 0 ? "end" : "start"} fontSize={11} fill="#64748b">
                       {li === 0 ? "예" : "아니오"}
@@ -116,8 +116,8 @@ export default function ObliviousTreeViz() {
                 <text x={mid.x} y={mid.y + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill="#075985">income&lt;5천?</text>
               </g>
             ))}
-            <text x={8} y={ROOT.y + 4} fontSize={11} fill="#64748b">depth 0</text>
-            <text x={8} y={MID[0].y - 18} fontSize={11} fill="#64748b" opacity={showMid ? 1 : 0.2}>depth 1</text>
+            <text x={8} y={ROOT.y + 4} fontSize={11} fill="#64748b">깊이 0</text>
+            <text x={8} y={MID[0].y - 18} fontSize={11} fill="#64748b" opacity={showMid ? 1 : 0.2}>깊이 1</text>
           </svg>
         );
       }}

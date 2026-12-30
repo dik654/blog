@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 4부 14장 운영 중 GPU가 죽을 때) 흐름. 4부 그림의 둘째 칸(C1·R0) 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로가 "2권 추론 › 운영 › GPU 고장"이다.
+ * 장 층(2권 4부 14장 운영 중 GPU가 죽을 때) 흐름. 4부 그림의 둘째 칸(C1·R1)을 확대한다. zoom.origin이 그 상자 가운데(222, 99)이고 경로가 "2권 추론 › 운영 › GPU 고장"이다.
  * 장면 i ↔ 본문 절: 14.1 gpu/gpu-node-failure-triage-and-ettr (맨 앞 도입과 맨 뒤 마무리 장면은 target null).
  * 주인공은 ‘학습 작업’(GPU 128장, 설명용 가정)이다. 근거 글이 학습 작업 기준이라 앞 장의 요청 하나를 억지로 끌어오지 않는다.
  * 숫자는 모두 해당 글에 있는 값이다. 16대·Xid 79, 손실 45분·10분과 ETTR 0.71·0.92는 글의 가정 또는 가정으로 계산한 값이고, 평균 고장 간격 1.8시간은 Meta의 외삽값이다.
@@ -17,17 +17,17 @@ const SLOTS = [
 ] as const;
 const ROLES = ["GPU 128장", "분류하고 격리", "ETTR로 잰다", "복제본을 뺀다"];
 
-/** active번째 칸을 켠다(0이면 도입). 학습 작업의 진도 비율과 추론 복제본의 대응을 구분한다. */
+/** 14.1에서는 글을 여는 고장 복구 칸과 그 결과인 진도 비율을 함께 켠다. */
 function scene(active: number, roles: Partial<Record<number, string>> = {}) {
   const nodes = SLOTS.map((slot, i): ShortNode => {
-    const tone: Tone = i === active ? "accent" : i < active ? "base" : "muted";
+    const tone: Tone = i === active || (active === 2 && i === 1) ? "accent" : i < active ? "base" : "muted";
     return { ...slot, role: roles[i] ?? ROLES[i], tone };
   });
   const edges = active === 3
     ? [{ from: "fix", to: "job" }, { from: "fix", to: "ettr" }, { from: "fix", to: "serve" }]
     : SLOTS.slice(1, active + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
   const last = edges[edges.length - 1];
-  return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: [SLOTS[active].id] };
+  return { nodes, edges, pulses: last ? [{ ...last, kind: "request" as const }] : [], zoom: ZOOM, highlight: active === 2 ? ["fix", "ettr"] : [SLOTS[active].id] };
 }
 
 export const NODE_FAILURES_FLOW_SHORT: ShortExplainerSpec = {

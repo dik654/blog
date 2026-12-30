@@ -5,10 +5,10 @@ import type { ShortDiagram, ShortExplainerSpec, ShortNode, ShortTone } from "../
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /** 글 머리 큰 그림: ai/speculative-decoding-variants. 장 흐름(chapter:inside-one-step)의 "읽기·생성" 칸에서 갈라지는 글. 후보 R·A·Y 하나가 절을 지나며 만드는 곳과 모양이 바뀐다. */
-const ZOOM = { path: ["2권 추론", "한 스텝 안", "읽기·생성"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "서버 한 대", "한 스텝 안", "읽기·생성"], origin: { x: 66, y: 99 } } as const;
 
 const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: ShortTone): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
-const D = (nodes: ShortNode[], from: string, to: string, highlight: string[]): ShortDiagram => ({ nodes, edges: [{ from, to }], pulses: [{ from, to, kind: "payload" }], highlight, zoom: ZOOM });
+const D = (nodes: ShortNode[], from: string, to: string, highlight: string[], links: ShortDiagram["edges"] = []): ShortDiagram => ({ nodes, edges: [{ from, to }, ...links], pulses: [{ from, to, kind: "payload" }], highlight, zoom: ZOOM });
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-spec-variants",
@@ -28,25 +28,25 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "순서",
       title: "세 번 실행이 검증 한 번이 될 수 있다",
       subtitle: "2절 · 기다림",
-      diagram: D([N("cand", "후보 RAY", "R·A·Y", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("time", "검증 시간", "후보+검증", 1, 1, "base")], "big", "time", ["time"]),
-      takeaway: "**검증 시간**까지 합쳐야 빠르다",
-      narration: "후보를 미리 놓으면 큰 모델은 세 위치를 한꺼번에 계산한다. 이득은 확정 수와 검증 시간으로 정해진다.",
-      mentions: ["검증 시간", "큰 모델"],
+      diagram: D([N("cand", "후보 RAY", "R·A·Y", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("time", "회차 시간", "준비·검증·정리", 1, 1, "base")], "big", "time", ["time"]),
+      takeaway: "**회차 시간**에는 후보를 준비하고 기록을 정리하는 시간도 든다",
+      narration: "후보를 미리 놓으면 큰 모델은 세 위치를 한꺼번에 계산한다. 이득은 확정 수와 후보 준비, 검증, 기록 정리를 합친 회차 시간에 달려 있다.",
+      mentions: ["회차 시간", "큰 모델"],
     },
     {
       label: "작은 사례",
       title: "셋이 연속으로 맞으면 모두 붙인다",
       subtitle: "3절 · RAY",
-      diagram: D([N("cand", "후보 RAY", "R·A·Y", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("time", "검증 시간", "후보+검증", 1, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent")], "big", "out", ["out"]),
+      diagram: D([N("cand", "후보 RAY", "R·A·Y", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("time", "회차 시간", "준비·검증·정리", 1, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent")], "big", "out", ["out"]),
       takeaway: "**확정 글**에 R·A·Y가 붙는다",
-      narration: "큰 모델 실행 한 번이 R·A·Y를 차례로 확인한다. RA 다음에 X를 고르면 R과 A까지만 확정 글에 남는다.",
+      narration: "앞에서 보관한 점수와 큰 모델의 이번 계산으로 R·A·Y를 확인한다. RA 다음에 X를 고르면 세 후보 중 R과 A까지만 확정 글에 남긴다.",
       mentions: ["확정 글", "큰 모델"],
     },
     {
       label: "갈래",
       title: "한 줄 대신 갈래로 펼친다",
       subtitle: "4절 · 버리는 손실",
-      diagram: D([N("cand", "후보 갈래", "일곱 자리", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("time", "검증 시간", "후보+검증", 1, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent")], "cand", "big", ["cand"]),
+      diagram: D([N("cand", "후보 갈래", "일곱 자리", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("time", "회차 시간", "준비·검증·정리", 1, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent")], "cand", "big", ["cand"]),
       takeaway: "**후보 갈래**는 자리를 일곱으로 늘린다",
       narration: "한 줄 후보는 첫 오답 뒤를 잃는다. R 뒤에 A·B, 그 아래 X·Y를 둔 후보 갈래는 일곱 자리를 계산한다.",
       mentions: ["후보 갈래"],
@@ -55,7 +55,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "선택 두 곳",
       title: "출처와 모양을 따로 고른다",
       subtitle: "5절 · 바꿀 곳",
-      diagram: D([N("cand", "후보 갈래", "일곱 자리", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("time", "검증 시간", "후보+검증", 1, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent"), N("src", "출처", "모델·과거 글", 0, 2, "base"), N("shape", "모양", "한 줄·갈래", 1, 2, "base")], "src", "shape", ["src", "shape"]),
+      diagram: D([N("cand", "후보 갈래", "일곱 자리", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("time", "회차 시간", "준비·검증·정리", 1, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent"), N("src", "출처", "모델·과거 글", 0, 2, "base"), N("shape", "모양", "한 줄·갈래", 1, 2, "base")], "src", "shape", ["src", "shape"]),
       takeaway: "**출처**와 모양이 바뀌고 검증은 남는다",
       narration: "후보의 출처와 모양은 바꿀 수 있지만 큰 모델의 확인은 남는다.",
       mentions: ["출처", "큰 모델", "모양"],
@@ -64,7 +64,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "이름",
       title: "이 과정이 추측 디코딩이다",
       subtitle: "6절 · 역할",
-      diagram: D([N("cand", "후보 갈래", "일곱 자리", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("time", "검증 시간", "후보+검증", 1, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent"), N("src", "초안", "draft", 0, 2, "base"), N("shape", "수락", "acceptance", 1, 2, "base")], "big", "shape", ["src", "shape"]),
+      diagram: D([N("cand", "후보 갈래", "일곱 자리", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("time", "회차 시간", "준비·검증·정리", 1, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent"), N("src", "초안", "draft", 0, 2, "base"), N("shape", "수락", "acceptance", 1, 2, "base")], "big", "shape", ["src", "shape"]),
       takeaway: "**초안**을 만들고 수락한다",
       narration: "후보를 싸게 만드는 단계가 초안(draft), 통과가 수락(acceptance)이다.",
       mentions: ["초안", "수락"],
@@ -116,20 +116,20 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "시간 장부",
-      title: "평균 확정 수를 회차 시간으로 나눈다",
-      subtitle: "12절 · 속도 비",
-      diagram: D([N("cand", "후보 갈래", "일곱 자리", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent"), N("shape", "수락", "acceptance", 1, 2, "base"), N("var", "과거 글", "8개 빈도", 0, 2, "store"), N("time", "속도 비", "1.82 · 0.92", 1, 1, "warn")], "var", "time", ["time"]),
+      title: "기준 시간이 1이면 평균 확정 수를 회차 시간으로 나눈다",
+      subtitle: "12절 · 평소 한 토큰 시간을 1로 둔다",
+      diagram: D([N("cand", "후보 갈래", "일곱 자리", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent"), N("shape", "평균 확정 수", "1.85개", 1, 2, "base"), N("var", "회차 시간", "1.016 · 2.016", 0, 2, "store"), N("time", "속도 비", "1.82 · 0.92", 1, 1, "warn")], "var", "time", ["time", "shape", "var"], [{ from: "shape", to: "time" }]),
       takeaway: "**속도 비**가 1보다 커야 이득이다",
-      narration: "평균 1.85개를 확정해도 회차 시간이 1.016이면 약 1.82배, 2.016이면 약 0.92배라는 속도 비가 나온다. 가정값이다.",
+      narration: "평소 한 토큰 시간을 1로 둔다. 평균 1.85개를 확정해도 회차 시간이 1.016이면 속도 비는 약 1.82배, 2.016이면 약 0.92배다. 가정값이다.",
       mentions: ["속도 비"],
     },
     {
       label: "출력 규칙",
       title: "빨라져도 분포를 지키는지 본다",
-      subtitle: "13절 · 정확성",
-      diagram: D([N("cand", "후보 갈래", "일곱 자리", 0, 0, "accent"), N("big", "큰 모델", "한 번 검증", 0, 1, "base"), N("out", "확정 글", "R·A·Y", 1, 0, "accent"), N("var", "과거 글", "8개 빈도", 0, 2, "store"), N("time", "속도 비", "1.82 · 0.92", 1, 1, "warn"), N("rule", "출력 분포", "A .7 B .3", 1, 2, "warn")], "big", "rule", ["rule"]),
+      subtitle: "13절 · 매번 B만 제안한다고 가정한다",
+      diagram: D([N("cand", "제안", "매번 B", 0, 0, "accent"), N("big", "큰 모델", "A .7 B .3", 0, 1, "base"), N("out", "수락 조건", "확률 > .2", 1, 0, "store"), N("rule", "출력 분포", "매번 B만 나옴", 1, 1, "warn")], "out", "rule", ["rule"], [{ from: "cand", to: "out" }, { from: "big", to: "out" }]),
       takeaway: "**출력 분포**는 따로 확인한다",
-      narration: "확률 .2 넘는 후보를 그대로 받는 규칙은 B만 내게 해 출력 분포를 바꾼다.",
+      narration: "원래 출력 분포는 A가 .7, B가 .3이다. 항상 B를 제안하고 확률 .2를 넘는 후보를 그대로 받으면 매번 B만 나온다.",
       mentions: ["출력 분포"],
     },
     {

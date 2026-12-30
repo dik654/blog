@@ -3,8 +3,8 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 본문 대응: names(5절 표준 MX와 NVFP4). 숫자는 ../../block-scaled-fp4-formats.tsx 머리 주석의 공유 숫자다.
- *   MXFP4: 원소 E2M1(4비트), 블록 32개, 블록 배율 E8M0(2의 거듭제곱만) → 4 + 8/32 = 4.25비트. 출처: OCP 사양, 마이크로스케일링 논문 표 1.
- *   NVFP4: 원소 E2M1, 블록 16개, 블록 배율 E4M3(소수 가능), 텐서 배율 FP32 하나 → 4 + 8/16 = 4.5비트. 출처: NVIDIA 소개 글.
+ *   MXFP4: 원소 E2M1(4비트), 블록당 원소 32개, 블록 배율 E8M0(2의 거듭제곱만) → 4 + 8/32 = 4.25비트. 출처: OCP 사양, 마이크로스케일링 논문 표 1.
+ *   NVFP4: 원소 E2M1, 블록당 원소 16개, 블록 배율 E4M3(소수 가능), 텐서 배율 FP32 하나 → 4 + 8/16 = 4.5비트. 출처: NVIDIA 소개 글.
  *   텐서 배율이 필요한 이유(E4M3의 크기 범위가 448 근처에서 끝난다)는 소개 글이 두 겹이라고만 적은 것을 읽어 낸 해석이다.
  */
 
@@ -32,36 +32,36 @@ export const FP4_FORMAT_PARTS_SHORT: ShortExplainerSpec = {
     },
     {
       label: "MXFP4",
-      title: "표준은 블록 32개에 2의 거듭제곱 배율",
+      title: "MXFP4는 값 32개마다 2의 거듭제곱 배율 하나를 쓴다",
       subtitle: "여러 제조사의 공동 사양",
       diagram: {
         nodes: [
           { id: "val", label: "값", role: "E2M1 4비트", x: C[0], y: R[0], tone: "muted" },
           { id: "scale", label: "배율", role: "블록마다 하나", x: C[1], y: R[0], tone: "muted" },
-          { id: "mx", label: "MXFP4", role: "블록 32 · E8M0", x: C[0], y: R[1], tone: "accent" },
+          { id: "mx", label: "MXFP4", role: "값 32개 · E8M0", x: C[0], y: R[1], tone: "accent" },
         ],
         marks: [{ x: 144, y: R[2] + 24, text: "배율은 2의 거듭제곱만", tone: "warn", anchor: "middle" }, { x: 144, y: R[3] + 24, text: "4 + 8/32 = 4.25비트", tone: "accent", anchor: "middle" }],
         highlight: ["mx"],
       },
       takeaway: "**MXFP4**는 값당 4.25비트다",
-      narration: "MXFP4는 블록 32개, 곧 값 32개가 8비트 배율 하나를 나눠 쓰고, 배율은 2의 거듭제곱만 담는 E8M0다. 그래서 값당 4.25비트다.",
-      mentions: ["MXFP4", "블록 32"],
+      narration: "MXFP4의 한 블록에서는 값 32개가 8비트 배율 하나를 나눠 쓴다. 배율은 2의 거듭제곱만 담는 E8M0 형식이다. 그래서 값당 4.25비트다.",
+      mentions: ["MXFP4", "값 32개"],
     },
     {
       label: "NVFP4",
-      title: "NVFP4는 블록을 절반으로, 배율은 소수까지",
+      title: "NVFP4는 블록당 원소 수를 절반으로 줄이고 소수 배율도 쓴다",
       subtitle: "한 제조사의 형식",
       diagram: {
         nodes: [
-          { id: "mx", label: "MXFP4", role: "블록 32 · E8M0", x: C[0], y: R[0], tone: "muted" },
-          { id: "nv", label: "NVFP4", role: "블록 16 · E4M3", x: C[1], y: R[0], tone: "accent" },
+          { id: "mx", label: "MXFP4", role: "값 32개 · E8M0", x: C[0], y: R[0], tone: "muted" },
+          { id: "nv", label: "NVFP4", role: "값 16개 · E4M3", x: C[1], y: R[0], tone: "accent" },
         ],
         marks: [{ x: 144, y: R[1] + 24, text: "소수 배율도 가능", tone: "accent", anchor: "middle" }, { x: 144, y: R[2] + 24, text: "4 + 8/16 = 4.5비트", tone: "accent", anchor: "middle" }],
         highlight: ["nv"],
       },
       takeaway: "**NVFP4**는 값당 4.5비트다",
-      narration: "NVFP4는 블록 16개가 E4M3 배율 하나를 나눠 쓰니 배율이 소수일 수 있고, 값당 4.5비트가 든다. 블록을 절반으로 줄인 대가가 0.25비트다.",
-      mentions: ["NVFP4", "블록 16"],
+      narration: "NVFP4의 한 블록에서는 값 16개가 E4M3 배율 하나를 나눠 쓴다. 배율로 소수도 쓸 수 있다. 값당 4.5비트로, 32개씩 묶을 때보다 0.25비트가 더 든다.",
+      mentions: ["NVFP4", "값 16개"],
     },
     {
       label: "텐서 배율",
@@ -69,7 +69,7 @@ export const FP4_FORMAT_PARTS_SHORT: ShortExplainerSpec = {
       subtitle: "NVFP4에만 있다",
       diagram: {
         nodes: [
-          { id: "nv", label: "NVFP4", role: "블록 16 · E4M3", x: C[0], y: R[0], tone: "muted" },
+          { id: "nv", label: "NVFP4", role: "값 16개 · E4M3", x: C[0], y: R[0], tone: "muted" },
           { id: "tensor", label: "텐서 배율", role: "FP32 하나", x: C[1], y: R[0], tone: "accent" },
         ],
         edges: [{ from: "tensor", to: "nv" }],

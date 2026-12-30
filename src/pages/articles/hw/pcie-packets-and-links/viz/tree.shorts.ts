@@ -73,7 +73,7 @@ export const PCIE_TREE_ROUTE_SHORT: ShortExplainerSpec = {
       subtitle: "주소가 아래쪽 포트 범위에 들기 때문",
       diagram: {
         nodes: [ROOT("안 거침", "muted"), SW("주소 보고 꺾음", "accent"), GPU, NIC],
-        edges: [{ from: "root", to: "sw", dir: "both", dashed: true }, { from: "nic", to: "sw", dir: "none" }, { from: "sw", to: "gpu", dir: "both" }],
+        edges: [{ from: "root", to: "sw", dir: "both", dashed: true }, { from: "nic", to: "sw" }, { from: "sw", to: "gpu" }],
         pulses: [{ from: "nic", to: "sw", kind: "payload" }, { from: "sw", to: "gpu", kind: "payload", delay: 0.8 }],
         highlight: ["sw"],
       },

@@ -4,7 +4,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 글 머리 큰 그림: ai/search-based-reasoning-and-test-time-compute(3권 1부 4장). 장 층의 "더 생각하기" 칸을 확대한 그림이다.
- * 주인공 "수식 문제"(4·7·8·8로 24 만들기)는 왼쪽 위에 그대로 있고, 같은 생성 8번을 쓰는 방법이 절마다 붙는다.
+ * 주인공 "수식 문제"(4·7·8·8로 24 만들기)는 왼쪽 위에 그대로 있고, 도입의 생성 8번과 3절의 후보 55개 평가를 구분한다.
  */
 const ZOOM = { path: ["3권 에이전트", "루프 돌리기", "더 생각하기"], origin: { x: 222, y: 25 } } as const;
 
@@ -66,16 +66,16 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "2절 · Best-of-N",
       diagram: diagram(BEST, ["ver", "best"], "ver", "best"),
       takeaway: "**Best-of-N**은 **verifier**가 틀리면 덜 건진다",
-      narration: "Best-of-N은 후보를 서로 따로 만든 뒤 verifier 점수가 가장 높은 하나를 고른다. p=0.3, q=0.9 예에서는 0.942 가운데 0.848을 건진다.",
+      narration: "Best-of-N은 후보를 서로 따로 만든 뒤 verifier 점수가 가장 높은 하나를 고른다. p=0.3일 때 후보 8개에 정답이 있을 확률은 약 0.942다. 이때 정답을 고를 확률 q가 0.9라면 최종 정답률은 약 0.848이다.",
       mentions: ["Best-of-N", "verifier"],
     },
     {
       label: "가지치기",
       title: "중간식을 평가해 남은 생성을 몰아준다",
-      subtitle: "3절 · b=5, k=5, d=3",
-      diagram: diagram(TREE, ["tree"], "budget", "tree"),
-      takeaway: "**Tree search**는 평가 횟수가 55로 는다",
-      narration: "Tree search는 depth마다 후보를 넓히고 가지를 친다. b=5, k=5, d=3이면 후보 55개를 평가한다.",
+      subtitle: "3절 · 다른 예산으로 계산한 b=5, k=5, d=3",
+      diagram: diagram({ req: "24 만들기", budget: "폭 5·깊이 3", tree: "5+25+25=55" }, ["tree"], "budget", "tree"),
+      takeaway: "이 **Tree search** 예에서는 후보 55개를 평가한다",
+      narration: "Tree search는 중간식마다 가지를 친다. 앞의 생성 8번과 별개로 b=5, k=5, d=3인 예에서는 깊이별로 5개, 25개, 25개를 더해 후보 55개를 평가한다.",
       mentions: ["Tree search"],
     },
     {

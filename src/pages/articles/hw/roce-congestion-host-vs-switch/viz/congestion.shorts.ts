@@ -43,12 +43,12 @@ export const ROCE_WHO_SHORT: ShortExplainerSpec = {
         highlight: ["send"],
       },
       takeaway: "버퍼가 넘치기 전에 **스위치**가 앞 링크를 멈춘다",
-      narration: "버퍼가 임계값을 넘으면 스위치가 보내는 서버 쪽 링크에 멈추라는 요청을 보내고, 보내는 서버는 요청이 풀릴 때까지 아무것도 보내지 못한다.",
+      narration: "버퍼가 임계값을 넘으면 스위치가 앞 링크에 멈춤을 요청한다. 보내는 서버는 요청이 풀릴 때까지 그 링크에서 해당 우선순위의 전송만 멈춘다.",
       mentions: ["스위치", "보내는 서버"],
     },
     {
       label: "표시",
-      title: "표시를 받은 서버가 스스로 줄인다",
+      title: "수신자가 알리면 송신자가 속도를 줄인다",
       subtitle: "방법 B: ECN과 DCQCN",
       diagram: {
         nodes: [SEND("속도를 줄임", "accent"), SW("패킷에 표시", "base"), RECV("쪽지를 돌려줌")],
@@ -135,7 +135,7 @@ export const ROCE_ECN_SHORT: ShortExplainerSpec = {
     },
     {
       label: "감속",
-      title: "보내는 NIC가 속도를 반으로 줄인다",
+      title: "α가 1이면 보내는 NIC가 속도를 반으로 줄인다",
       subtitle: "쪽지가 없으면 천천히 되올린다",
       diagram: {
         nodes: [NSEND("100G → 50G", "accent"), QUEUE("확률로 표시", "base"), NRECV("쪽지를 보냄", "base")],
@@ -145,7 +145,7 @@ export const ROCE_ECN_SHORT: ShortExplainerSpec = {
         highlight: ["nsend"],
       },
       takeaway: "**표시선 < 멈춤선**이어야 감속이 먼저다",
-      narration: "쪽지를 받은 보내는 NIC는 속도를 절반으로 줄였다가 쪽지가 끊기면 천천히 되올린다. 이 감속이 멈춤 선에 닿기 전에 끝나려면 표시선 < 멈춤선 순서여야 한다.",
+      narration: "쪽지를 받은 보내는 NIC는 전송 속도를 이전의 (1 − α/2)배로 조절한다. α가 1인 예에서는 100G에서 50G가 된다. 쪽지가 끊기면 속도를 천천히 올린다. 멈춤 요청에 앞서 감속할 시간을 벌려면 표시선 < 멈춤선이어야 한다.",
       mentions: ["보내는 NIC", "표시선 < 멈춤선"],
     },
   ],

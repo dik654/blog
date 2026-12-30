@@ -22,7 +22,7 @@ export default function MixupCutMixArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">Flip이나 color jitter는 한 sample의 identity를 그대로 둔다. Sample mixing은 input 두 개 이상을 합치기 때문에 <strong>target도 같은 조합 규칙으로 다시 만들어야</strong> 한다. Input만 섞고 one-hot label 하나를 남기면 model이 보는 증거와 정답이 어긋난다.</p>
         </div>
-        <p className="font-semibold">그림을 보기 전에 세 가지를 예측해 보자.</p>
+        <p className="font-semibold">두 표본을 섞을 때 입력과 정답이 어떻게 달라질지 예측해 보자.</p>
         <ol className="list-decimal space-y-2 pl-6">
           <li>Mixup에서 input을 70:30으로 섞으면 class target도 70:30으로 섞어야 할까?</li>
           <li>CutMix patch가 화면 밖에서 잘려도 처음 뽑은 λ를 target에 그대로 써야 할까?</li>

@@ -2,7 +2,7 @@
 // 장면 7 ablation, 장면 8 paper-harness-ablation, 장면 9 boundary
 /** 글 머리 큰 그림: ai/harness-failure-ablation(3권 곁가지). 16장 흐름의 '실패 복구' 칸에서 갈라진다. 숫자는 글의 (가정) 값이다. */
 import type { ShortDiagram, ShortExplainerSpec, ShortTone } from "../../../../../components/viz/short-explainer-types.ts";
-import { SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 const ZOOM = { path: ["3권 에이전트", "실패 복구", "갈라짐"], origin: { x: 222, y: 25 } };
 type Box = [label: string, role: string, tone?: ShortTone];
@@ -77,9 +77,19 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "계산",
       title: "개선과 회귀를 따로 센다",
       subtitle: "분모가 다르다",
-      diagram: chain([["개선", "0.50 > 0"], ["회귀", "0.05 > 0", "warn"], ["판정 G", "0"]], ZOOM),
+      diagram: {
+        nodes: [
+          { id: "n0", label: "개선", role: "3/12 → 9/12", x: C[0], y: R[0] },
+          { id: "n1", label: "회귀", role: "1/20 = 0.05", x: C[1], y: R[0], tone: "warn" },
+          { id: "n2", label: "판정 G", role: "0 · 허용치 초과", x: C[0], y: R[1], tone: "accent" },
+        ],
+        edges: [{ from: "n0", to: "n2" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n2", kind: "payload" }, { from: "n1", to: "n2", kind: "payload" }],
+        highlight: ["n2"],
+        zoom: ZOOM,
+      },
       takeaway: "두 조건 중 하나가 어긋나 **판정 G**는 0이다",
-      narration: "개선은 0.50으로 통과하지만 회귀 0.05가 허용 0을 넘어 판정 G는 0이다(가정).",
+      narration: "12개 중 성공한 수가 3개에서 9개로 늘었다. 개선 폭은 0.50, 즉 50%p다. 기존 성공 20개 중 하나가 실패했다. 회귀 비율 0.05가 허용치 0을 넘어 판정 G는 0이다(가정).",
       mentions: ["개선", "회귀", "판정 G"],
     },
     {

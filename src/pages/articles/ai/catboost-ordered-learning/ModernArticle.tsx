@@ -19,138 +19,147 @@ export default function CatBoostOrderedLearningArticle() {
       <section id="overview" data-teach-level="0" className="scroll-mt-20 space-y-6">
         <LessonHeader
           number="00"
-          eyebrow="먼저 prediction shift"
-          title="현재 row를 이미 본 model로 그 row의 gradient를 만들면 target이 자기 prediction에 새어든다"
+          eyebrow="예측에 섞이는 정답"
+          title="A와 C로 학습해 B를 예측한다"
           figure={<CatBoostOrderingViz />}
         >
-          그래서 ordered boosting은 permutation에서 현재 row보다 앞선 rows만 학습한
-          prefix model을 두고, 그 model로 현재 row의 pseudo-residual을 계산한다.
+          순서 부스팅(ordered boosting)은 학습할 행의 순서를 먼저 정한다.
+          각 행을 예측할 때는 그 앞에 놓인 행만 학습한 모델(prefix model)을 쓴다.
         </LessonHeader>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            네 row의 순서가 <code>A, C, B, D</code>이고 B의 label이 1이라고
-            하자. Full model로 B의 residual을 만들면, 그 model은 이미 B의
-            label을 학습에 쓴 상태다. Prefix model은 A와 C만 본 채로 B를
-            예측하고, 그 뒤에야 B의 label로 loss slope를 계산한다.
+            네 행을 <code>A, C, B, D</code> 순서로 놓는다. B의 정답은 1이다.
+            네 행을 모두 학습한 모델에는 B의 정답이 이미 반영돼 있다.
+            이 모델로 B를 예측하면 오차가 실제보다 작아 보일 수 있다.
           </p>
-          <p>아래로 넘어가기 전에 세 가지를 먼저 짐작해 보자.</p>
+          <p>
+            학습에 쓴 행과 처음 보는 행에서 예측값의 분포가 달라질 수 있다.
+            이를 예측 분포의 변화(prediction shift)라고 한다.
+          </p>
+          <p>
+            순서 부스팅으로 B를 예측해 보자. A와 C로만 모델을 학습한다.
+            이 모델에 B의 입력값을 넣어 예측값을 얻는다.
+            이제 B의 정답 1을 써서 손실의 기울기를 구한다.
+            이 기울기의 부호를 바꾼 값이 의사 잔차(pseudo-residual)다.
+          </p>
+          <p>다음 세 질문에 답해 보자.</p>
           <ol>
-            <li>
-              B의 label은 prefix model fit과 B의 gradient 계산 중 어디에
-              들어갈까?
-            </li>
-            <li>
-              Category target statistic에서 자기 label을 빼면 ordered boosting도
-              자동으로 끝날까?
-            </li>
-            <li>
-              Permutation prefix가 외부 validation이나 time split을 대신할까?
-            </li>
+            <li>B의 정답은 B를 예측할 모델을 학습할 때 쓸까, 손실 기울기를 구할 때 쓸까?</li>
+            <li>범주 통계에서 B의 정답을 빼면 순서 부스팅도 끝날까?</li>
+            <li>행의 순서를 정하면 외부 검증이나 시간에 따른 자료 분할도 대신할 수 있을까?</li>
           </ol>
         </div>
         <TermLesson
-          name="CatBoost ordered boosting"
-          oneLine="현재 row를 포함하지 않은 permutation-prefix model prediction에서 그 row의 gradient target을 만들어 prediction shift를 줄이는 boosting 방법이다."
-          shape="permutation π · prefix rows π₁…πₜ₋₁ → F^{<t}(xπₜ) → gradient for row πₜ"
-          example="순서 A,C,B,D에서 B의 gradient model은 A·C만 보고 B·D는 보지 않는다."
-          boundary="외부 validation·time/group split을 대체하지 않는다. ordered category statistic과 ordered gradient는 다른 계산이다."
+          name="CatBoost의 순서 부스팅"
+          oneLine="현재 행을 학습하기 전에 그 행의 예측값을 구한다. 이 값으로 손실 기울기를 계산해 학습 자료와 새 자료 사이의 예측 분포 차이를 줄인다."
+          shape="순서 π · 앞선 행 π₁…πₜ₋₁ → F^{<t}(xπₜ) → 행 πₜ의 손실 기울기"
+          example="순서가 A, C, B, D일 때 B를 예측할 모델은 A와 C로만 학습한다. B와 D는 학습에서 뺀다."
+          boundary="외부 검증과 시간별·집단별 자료 분할은 따로 한다. 범주 통계와 손실 기울기도 따로 계산한다."
         />
       </section>
       <section id="prefix-gradient" data-teach-level="1" className="space-y-6">
         <LessonHeader
           number="01"
-          eyebrow="Prefix prediction에서 derivative"
-          title="B의 label은 loss에만 들어가고 B를 fit한 model에는 들어가지 않는다"
+          eyebrow="손실의 기울기"
+          title="예측값에서 손실 기울기를 구한다"
           figure={<div className="not-prose my-8"><ShortExplainer spec={CBO_PREFIX} /></div>}
         >
-          현재 row의 target은 derivative를 계산하려면 필요하다. 다만 그
-          derivative가 평가하는 prediction은 이전 prefix로만 만들어야 한다.
+          앞선 행만 학습한 모델로 B를 예측한다. B의 정답은 1로 고정한다.
+          예측값에 따라 손실이 얼마나 빠르게 늘거나 줄어드는지 나타내는 값이 기울기다.
         </LessonHeader>
         <ExplainedFormula
-          question="왜 row πₜ의 gradient를 full model F가 아니라 prefix model F^{<t}에서 평가할까?"
-          idea="자기 label로 이미 자신에게 맞춰 놓은 prediction에서 오차를 재면 optimistic shift가 생긴다. Prefix model은 현재 row를 fit하지 않은 상태를 만들어 준다."
+          question="행 πₜ의 손실 기울기를 왜 앞선 행만 학습한 모델 F^{<t}에서 구할까?"
+          idea="모든 행으로 학습한 모델 F에는 현재 행의 정답도 반영돼 있다. 오차가 작아 보일 수 있는 이유다. 앞선 행만 학습하면 이런 영향을 피할 수 있다."
           formula={String.raw`r_{\pi_t}=-\left.\frac{\partial\ell(y_{\pi_t},F(x_{\pi_t}))}{\partial F}\right|_{F=F^{(<t)}}`}
           annotatedFormula={String.raw`\begin{aligned}D_{<t}&=\underbrace{\{\pi_s:s<t\}}_{\text{현재 row 앞의 prefix}}\\F^{(<t)}&=\underbrace{\operatorname{fit}(D_{<t})}_{\text{현재 row 없이 model fit}}\\p_{\pi_t}&=\underbrace{F^{(<t)}(x_{\pi_t})}_{\text{prefix model의 현재 row prediction}}\\g_{\pi_t}&=\underbrace{\frac{\partial\ell(y_{\pi_t},p_{\pi_t})}{\partial p_{\pi_t}}}_{\text{그 prediction에서 loss slope 계산}}\\r_{\pi_t}&=\underbrace{-g_{\pi_t}}_{\text{loss 감소 방향으로 반전}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}D_{<t}=\underbrace{\{\pi_s:s<t\}}_{\text{현재 row 앞의 prefix}}\\[9pt]F^{(<t)}=\underbrace{\operatorname{fit}(D_{<t})}_{\text{현재 row 없이 model fit}}\\[9pt]p_{\pi_t}=\underbrace{F^{(<t)}(x_{\pi_t})}_{\substack{\text{prefix model의}\\[2pt]\text{현재 row prediction}}}\\[9pt]g_{\pi_t}=\underbrace{\frac{\partial\ell(y_{\pi_t},p_{\pi_t})}{\partial p_{\pi_t}}}_{\substack{\text{그 prediction에서}\\[2pt]\text{loss slope 계산}}}\\[9pt]r_{\pi_t}=\underbrace{-g_{\pi_t}}_{\text{loss 감소 방향으로 반전}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\{\pi_1,\ldots,\pi_{t-1}\}`,
               annotation: [
-                "permutation에서 현재 위치 앞만 골라",
-                "leakage-free prefix dataset 생성",
+                "정해 둔 순서에서 t번째 행 앞까지만 고른다.",
+                "현재 행과 그 뒤의 행은 뺀다.",
               ],
             },
             {
               expression: String.raw`\operatorname{fit}(D_{<t})`,
               annotation: [
-                "현재 row를 제외한 prefix로 fit해",
-                "자기 label을 보지 않은 prediction 생성",
+                "앞에서 고른 행으로만 모델을 학습한다.",
+                "이 모델에 현재 행의 입력값을 넣어 예측한다.",
               ],
             },
             {
               expression: String.raw`-\partial\ell/\partial F`,
               annotation: [
-                "prefix prediction의 loss slope를 뒤집어",
-                "현재 row의 pseudo-residual 생성",
+                "현재 행의 정답을 써서 예측값에서 손실의 기울기를 구한다.",
+                "기울기의 부호를 바꾸면 의사 잔차가 된다.",
               ],
             },
           ]}
           terms={[
             {
               symbol: String.raw`\pi_t`,
-              name: "Current permuted row",
+              name: "현재 행",
               description:
-                "Permutation에서 t번째로 gradient를 만들 sample.",
+                "정해 둔 순서에서 t번째에 놓인 행이다. 이 행의 손실 기울기를 구한다.",
             },
             {
               symbol: String.raw`F^{(<t)}`,
-              name: "Prefix model",
+              name: "앞선 행만 학습한 모델",
               description:
-                "현재 row보다 앞선 rows만 학습한 prediction function.",
+                "순서에서 현재 행 앞에 놓인 행만 학습한 예측 함수다.",
             },
             {
               symbol: String.raw`p_{\pi_t}`,
-              name: "Leakage-free prediction",
+              name: "현재 행의 예측값",
               description:
-                "Prefix model이 현재 row input에 낸 prediction.",
+                "현재 행의 정답을 학습하기 전에 그 행의 입력값으로 얻은 예측값이다.",
             },
           ]}
           assumptions={[
-            "Permutation과 prefix model family가 versioned되어 있다.",
-            "External validation·time boundary는 별도로 유지한다.",
+            "행의 순서와 각 위치에서 쓴 모델을 버전별로 기록한다.",
+            "외부 검증 자료를 따로 둔다. 시간에 따라 자료를 나누는 기준도 지킨다.",
           ]}
-          interpretation="A,C,B,D에서 B의 prefix는 A,C다. B의 y는 loss slope에는 쓰이지만 prefix fit에는 쓰이지 않는다."
+          interpretation="A, C, B, D에서 B 앞에는 A와 C가 있다. 두 행으로 모델을 학습하고 B를 예측한다. B의 정답 y는 그 예측값에서 손실 기울기를 구할 때 쓴다."
         />
       </section>
       <section id="symmetric-tree" data-teach-level="2" className="space-y-6">
         <LessonHeader
           number="02"
-          eyebrow="Tree shape도 별도 선택"
-          title="Oblivious tree는 같은 depth의 모든 node가 같은 질문을 공유한다"
+          eyebrow="대칭 트리"
+          title="깊이가 같으면 같은 질문을 한다"
           figure={<ObliviousTreeViz />}
         >
-          Ordered boosting이 target path를 제어한다면 symmetric tree는 function
-          shape를 제한한다. 두 장치를 한 개념으로 합치지 않는다.
+          순서 부스팅은 어느 행으로 모델을 학습해 예측할지 정한다.
+          대칭 트리는 같은 깊이의 노드에 하나의 분할 규칙을 적용한다.
         </LessonHeader>
         <TermLesson
-          name="Oblivious · symmetric decision tree"
-          oneLine="같은 depth의 모든 node가 동일 feature·threshold split을 써서 root-to-leaf path를 규칙적인 bit code로 만드는 tree 구조다."
-          shape="depth d의 split rule 하나 → 2^d regular leaf paths"
-          example="Depth 0에서 age<30, depth 1에서 income<5천을 쓰면 모든 depth-1 node가 같은 income 질문을 쓴다."
-          boundary="규칙적 inference와 regularization 이점이 있어도 비대칭 관계를 같은 budget으로 가장 잘 표현한다는 뜻은 아니다."
+          name="대칭 결정 트리(oblivious tree, symmetric tree)"
+          oneLine="깊이가 같은 노드는 모두 같은 특성과 기준값을 쓴다. 처음부터 잎까지 답을 차례로 적으면 경로를 비트로 나타낼 수 있다."
+          shape="깊이 d의 대칭 트리 → 깊이마다 질문 하나 → 잎 2^d개"
+          example="나이는 age, 소득은 income으로 쓴다. 깊이 0의 질문은 age<30이다. 깊이 1의 두 노드에서는 모두 income<5천을 묻는다."
+          boundary="예측 절차가 규칙적이고 모델이 지나치게 복잡해지는 것을 막을 수 있다. 같은 자원으로 비대칭 관계까지 가장 잘 표현한다고 볼 수는 없다."
         />
       </section>
       <section id="evidence" data-teach-level="3" className="space-y-6">
         <LessonHeader
           number="03"
-          eyebrow="두 leakage 경로 분리"
-          title="Ordered target statistic과 ordered boosting은 각각 category value와 gradient prediction을 보호한다"
+          eyebrow="정답이 섞이는 두 경로"
+          title="범주 통계와 예측값을 따로 살핀다"
           figure={<LeakagePathsViz />}
         >
-          Categorical encoding이 자기 target을 보지 않는 것과 gradient model이
-          현재 row를 보지 않는 것은 서로 다른 경계다. Ordered target
-          statistic은 같은 permutation에서 현재 row보다 앞서 있으면서 category
-          값이 같은 rows의 label만으로 그 category 값을 숫자로 바꾼다. 두 경계
-          모두 test를 따로 해야 한다.
+          <p>
+            순서에 따른 범주 통계(ordered target statistic)는 범주를 숫자로 바꾼다.
+            B보다 앞선 A와 C 중에서 B와 범주가 같은 행만 고른다.
+            그 행들의 정답으로 B의 범주를 나타낼 숫자를 구한다.
+          </p>
+          <p className="mt-3">
+            순서 부스팅에서는 A와 C를 모두 학습한 모델로 B를 예측한다.
+            이 예측값으로 B의 손실 기울기를 구한다.
+          </p>
+          <p className="mt-3">
+            범주 통계에서 B의 정답을 빼도 모델이 이미 B를 학습했다면
+            그 정답이 예측값에 섞일 수 있다. 두 계산을 따로 검사하는 이유다.
+          </p>
         </LessonHeader>
         <div id="paper-catboost" className="scroll-mt-24">
           <CitationBlock
@@ -159,28 +168,28 @@ export default function CatBoostOrderedLearningArticle() {
             href="https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html"
           >
             <EvidenceGrid
-              problem="Target statistics와 boosting의 prediction shift"
-              contribution="Ordered target statistics·ordered boosting과 symmetric-tree implementation"
-              assumptions="논문 permutation·dataset·implementation·baseline 조건"
-              scope="NeurIPS 2018 analysis와 공개 quality·runtime 비교"
-              notClaim="모든 categorical dataset·time split·current version의 보편 우위"
+              problem="현재 행의 정답이 범주 통계나 부스팅의 예측값에 섞이면 예측 분포가 어떻게 달라질까?"
+              contribution="행 순서를 이용한 범주 통계와 순서 부스팅을 제안하고 대칭 트리를 구현했다."
+              assumptions="논문에서 정한 행 순서, 자료, 구현 방식과 비교 기준을 따른다."
+              scope="NeurIPS 2018 논문의 분석과 논문에 공개된 예측 품질·실행 시간 비교가 근거다."
+              notClaim="범주형 자료나 시간 분할 방식을 바꿔도 항상 더 낫다고 볼 수는 없다. 현재 버전도 따로 비교해야 한다."
             />
           </CitationBlock>
         </div>
         <ConceptLadderViz
-          title="CatBoost ordering 경계"
-          description="Category statistic과 gradient prediction을 각각 자기 row에서 떼어 놓는다."
-          note="각 상자는 앞 개념을 이해한 다음에 넘어가는 순서다."
+          title="B를 예측하고 다음 트리를 학습하는 순서"
+          description="B의 정답이 범주 통계나 예측값에 미리 섞이지 않았는지 각각 확인한다."
+          note="대칭 트리를 쓸지는 행의 순서와 따로 정한다."
           steps={[
-            { label: "Permute", detail: "Row 순서를 먼저 고정한다." },
-            { label: "Prefix", detail: "현재 row 이전만 model에 넣는다." },
+            { label: "행 순서", detail: "A, C, B, D로 정한다." },
+            { label: "예측", detail: "A와 C로만 학습한 모델로 B를 예측한다." },
             {
-              label: "Gradient",
-              detail: "Prefix prediction에서 residual을 만든다.",
+              label: "의사 잔차",
+              detail: "정답 1로 손실 기울기를 구하고 부호를 바꾼다.",
             },
             {
-              label: "Tree",
-              detail: "Symmetric path로 function shape를 제한한다.",
+              label: "대칭 트리",
+              detail: "같은 깊이에서는 같은 질문으로 자료를 나눈다.",
             },
           ]}
         />

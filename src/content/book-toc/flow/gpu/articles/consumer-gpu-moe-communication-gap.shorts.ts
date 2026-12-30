@@ -1,7 +1,7 @@
 // 장면 1 incident, 장면 2 path, 장면 3 number, 장면 4 picture, 장면 5 why, 장면 6 names, 장면 7 mechanism,
 // 장면 8 overview, 장면 9 capacity-mod, 장면 10 nvlink-gap-quantified, 장면 11 moe-communication-sensitivity,
 // 장면 12 engineering-recovery, 장면 13 release-gate, 장면 14 field-lab
-// 장 흐름 inside-server의 "인터커넥트" 칸에서 갈라지는 사례. 숫자는 본문의 (가정) 값과 공식 사양 값이다.
+// 장 흐름 inside-server의 "GPU 사이 길" 칸에서 갈라지는 사례. 숫자는 본문의 (가정) 값과 공식 사양 값이다.
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
@@ -17,14 +17,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "가중치는 들어갔는데 토큰이 기다린다",
       subtitle: "실패 장면",
       diagram: {
-        nodes: [N("n0", "인터커넥트", "갈라짐", C[0], R[0], "muted"), N("n1", "32GB 카드 둘", "60GB 모델", C[1], R[0], "accent"), N("n2", "토큰 대기", "좁은 통로", C[1], R[1], "warn")],
+        nodes: [N("n0", "GPU 사이 길", "갈라짐", C[0], R[0], "muted"), N("n1", "32GB 카드 둘", "60GB 모델", C[1], R[0], "accent"), N("n2", "토큰 대기", "좁은 통로", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
       takeaway: "**32GB 카드 둘**에 올려도 **토큰 대기**가 남는다",
-      narration: "서버 안의 인터커넥트가 왜 중요할까? 32GB 카드 둘에 60GB 모델을 나눠 올렸는데도 카드 사이에서 토큰 대기가 생겼다.",
-      mentions: ["인터커넥트", "32GB 카드 둘", "토큰 대기"],
+      narration: "32GB 카드 둘에 60GB 모델을 나눠 올렸는데도 토큰 대기가 생겼다고 하자. 서버 안의 GPU 사이 길을 따라가며 카드 사이에서 데이터가 지체되는지 확인한다.",
+      mentions: ["GPU 사이 길", "32GB 카드 둘", "토큰 대기"],
     },
     {
       label: "경로",
@@ -129,13 +129,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "용량과 대역폭은 정해지는 법이 다르다",
       subtitle: "칩 수와 버스",
       diagram: {
-        nodes: [N("n0", "칩 수", "8→16개", C[0], R[0]), N("n1", "32GB", "용량 2배", C[1], R[0], "accent"), N("n2", "640GB/s", "버스 그대로", C[1], R[1], "muted")],
+        nodes: [N("n0", "칩 수", "8→16개", C[0], R[0]), N("n1", "32GB", "용량 2배", C[1], R[0], "accent"), N("n2", "640GB/s", "폭·핀 속도 유지", C[1], R[1], "muted")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
       takeaway: "칩이 두 배여도 대역폭은 **640GB/s** 그대로다",
-      narration: "칩 수를 늘리면 16GB가 32GB가 되지만 버스 폭이 같아 대역폭은 640GB/s 그대로다. (가정)",
+      narration: "2GB 칩 수를 8개에서 16개로 늘리면 용량이 16GB에서 32GB로 늘어난다. 버스 폭이 256비트이고 핀 속도가 20Gb/s로 같다면 명목 대역폭은 640GB/s 그대로다(가정).",
       mentions: ["칩 수", "32GB", "640GB/s"],
     },
     {

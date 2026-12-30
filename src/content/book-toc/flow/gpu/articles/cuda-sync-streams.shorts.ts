@@ -66,9 +66,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "간격", title: "둘째부터 5 ms마다 나온다", subtitle: "두 묶음과 네 묶음의 시간 차이는?",
-      diagram: { ...draw([["실행 중", "결과 간격"], ["첫째", "9 ms"], ["둘째", "14 ms"], ["넷째", "24 ms"]]), zoom },
+      diagram: { ...draw([["실행 중", "결과 간격"], ["첫째", "9 ms"], ["둘째·셋째", "14·19 ms"], ["넷째", "24 ms"]]), zoom },
       takeaway: "넷째 결과는 24 ms에 온다",
-      narration: "첫째 결과는 9 ms에 돌아온다. 5 ms 뒤 셋째가 오고 다시 5 ms 뒤인 24 ms에 넷째가 온다.",
+      narration: "첫째 결과는 9 ms에 돌아온다. 이후 5 ms마다 한 묶음씩 끝나 둘째는 14 ms, 셋째는 19 ms, 넷째는 24 ms에 도착한다.",
       mentions: ["첫째", "9 ms", "넷째", "24 ms"],
     },
     {

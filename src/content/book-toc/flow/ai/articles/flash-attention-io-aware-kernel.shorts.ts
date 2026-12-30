@@ -17,10 +17,14 @@ const LSUM = (role: string, tone?: ShortNode["tone"]) => N("l", "지수합", rol
 const USUM = (role: string, tone?: ShortNode["tone"]) => N("u", "가중합", role, C[1], R[2], tone ?? "store");
 const OUT = (label: string, role: string, tone?: ShortNode["tone"]) => N("o", label, role, C[0], R[3], tone);
 const E_REQ = { from: "req", to: "s" };
-const E_SV = { from: "s", to: "v", dir: "none" as const };
 const E_M = { from: "m", to: "l" };
 const E_VU = { from: "v", to: "u" };
 const E_O = { from: "l", to: "o" };
+const E_UO = { from: "u", to: "o" };
+const E_SM = { from: "s", to: "m" };
+const E_MU = { from: "m", to: "u" };
+const E_AVG = [E_REQ, E_SM, { from: "v", to: "m" }, { from: "m", to: "o" }];
+const AVG = N("m", "값을 섞기", "점수로 비중 결정", C[0], R[1]);
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-flash-attn",
@@ -32,14 +36,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "네 위치를 참고하는 질의 하나의 답은 7.376113이다",
       subtitle: "1절 · 같은 답, 적은 왕복",
       diagram: {
-        nodes: [REQ("네 위치 참고"), SCORES("1, 3, 2, 5", "accent"), OUT("구할 답", "7.376113")],
-        edges: [E_REQ],
+        nodes: [REQ("네 위치 참고"), SCORES("1, 3, 2, 5", "accent"), VALUES("2, 4, 6, 8"), AVG, OUT("구할 답", "7.376113")],
+        edges: E_AVG,
         pulses: [{ from: "req", to: "s", kind: "request" }],
         zoom: ZOOM,
         highlight: ["s", "o"],
       },
       takeaway: "**점수 네 개**를 다 적어 두지 않고 **구할 답**에 닿는다",
-      narration: "문장 속 한 위치에서 나온 질의 하나가 앞의 네 위치를 얼마나 참고할지 계산한다. 이미 계산한 점수 네 개는 1, 3, 2, 5이고 구할 답은 7.376113이다. 점수 전체를 메모리에 적지 않고도 이 답이 나오는지가 이 글의 질문이다. 사례는 가정이다.",
+      narration: "문장 속 한 위치에서 나온 질의 하나가 앞의 네 위치를 얼마나 참고할지 계산한다. 점수 네 개 1, 3, 2, 5로 값 네 개 2, 4, 6, 8을 섞으면 구할 답은 7.376113이다. 점수 전체를 메모리에 적지 않고도 이 답이 나오는지가 이 글의 질문이다. 사례는 가정이다.",
       mentions: ["질의 하나", "점수 네 개", "구할 답"],
     },
     {
@@ -47,8 +51,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "점수 네 개와 값 네 개를 받아 숫자 하나를 낸다",
       subtitle: "2절 · 입력과 출력",
       diagram: {
-        nodes: [REQ("네 위치 참고"), SCORES("1, 3, 2, 5"), VALUES("2, 4, 6, 8", "accent"), OUT("구할 답", "가중평균 하나")],
-        edges: [E_REQ, E_SV],
+        nodes: [REQ("네 위치 참고"), SCORES("1, 3, 2, 5"), VALUES("2, 4, 6, 8", "accent"), AVG, OUT("구할 답", "가중평균 하나")],
+        edges: E_AVG,
         zoom: ZOOM,
         highlight: ["v", "o"],
       },
@@ -61,8 +65,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "한꺼번에 더하면 8.876695 ÷ 1.203438이다",
       subtitle: "3절 · 네 항을 직접 더하기",
       diagram: {
-        nodes: [REQ("네 위치 참고"), SCORES("5를 빼고 지수"), VALUES("2, 4, 6, 8"), LSUM("1.203438", "accent"), USUM("8.876695", "accent"), OUT("구할 답", "7.376113")],
-        edges: [E_REQ, E_SV, E_VU, E_O],
+        nodes: [REQ("네 위치 참고"), SCORES("1, 3, 2, 5"), M("5를 빼고 지수"), VALUES("2, 4, 6, 8"), LSUM("1.203438", "accent"), USUM("8.876695", "accent"), OUT("구할 답", "7.376113")],
+        edges: [E_REQ, E_SM, E_M, E_MU, E_VU, E_O, E_UO],
         zoom: ZOOM,
         highlight: ["l", "u"],
       },
@@ -75,8 +79,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "두 개만 읽고 버리면 기준값과 두 합만 남는다",
       subtitle: "4절 · 첫 조각 [1, 3]",
       diagram: {
-        nodes: [REQ("네 위치 참고"), SCORES("먼저 1, 3"), M("3 → 5", "accent"), VALUES("2, 4, 6, 8"), LSUM("1.135335"), USUM("4.270671"), OUT("구할 답", "7.376113")],
-        edges: [E_REQ, E_SV, E_M, E_VU, E_O],
+        nodes: [REQ("네 위치 참고"), SCORES("먼저 1, 3"), M("첫 조각은 3", "accent"), VALUES("먼저 2, 4"), LSUM("1.135335"), USUM("4.270671"), OUT("둘째 조각", "기준 5로 갱신")],
+        edges: [E_REQ, E_SM, E_M, E_MU, E_VU, E_O, E_UO],
         pulses: [{ from: "m", to: "l", kind: "request" }],
         zoom: ZOOM,
         highlight: ["m", "l", "u"],
@@ -88,10 +92,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "왕복",
       title: "4,096위치면 점수와 가중치 왕복이 128 MiB가 된다",
-      subtitle: "5절 · 크기를 키운 가정",
+      subtitle: "5절 · 각 배열을 한 번 쓰고 한 번 읽는다",
       diagram: {
-        nodes: [REQ("네 위치 참고"), SCORES("4,096위치면?"), M("3 → 5"), VALUES("2, 4, 6, 8"), LSUM("1.135335"), USUM("4.270671"), OUT("구할 답", "7.376113"), N("x", "메모리 왕복", "128 MiB", C[1], R[3], "warn")],
-        edges: [E_REQ, E_SV, E_M, E_VU, E_O],
+        nodes: [N("req", "4,096위치", "원소당 2바이트", C[0], R[0], "accent"), N("s", "점수 배열", "32 MiB", C[1], R[0]), N("v", "확률 배열", "32 MiB", C[0], R[1]), N("x", "메모리 왕복", "128 MiB", C[1], R[1], "warn")],
+        edges: [E_REQ, { from: "req", to: "v" }, { from: "s", to: "x" }, { from: "v", to: "x" }],
         zoom: ZOOM,
         highlight: ["x"],
       },
@@ -104,8 +108,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "계산의 각 역할에 attention의 이름을 붙인다",
       subtitle: "6절 · FlashAttention",
       diagram: {
-        nodes: [REQ("attention"), SCORES("softmax 입력"), M("기준 m"), VALUES("value V"), LSUM("ℓ 1.135335"), USUM("u 4.270671"), OUT("구할 답", "O = u ÷ ℓ", "accent"), N("x", "메모리 왕복", "IO-aware", C[1], R[3], "warn")],
-        edges: [E_REQ, E_SV, E_M, E_VU, E_O],
+        nodes: [REQ("attention"), SCORES("softmax 입력"), M("기준 m=5"), VALUES("value V"), LSUM("ℓ 1.203438"), USUM("u 8.876695"), OUT("구할 답", "O = u ÷ ℓ", "accent"), N("x", "메모리 왕복", "IO-aware", C[1], R[3], "warn")],
+        edges: [E_REQ, E_SM, E_M, E_MU, E_VU, E_O, E_UO],
         zoom: ZOOM,
         highlight: ["o", "x"],
       },
@@ -116,10 +120,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "갱신",
       title: "옛 두 합에 e⁻²를 곱하면 중간 행렬이 필요 없다",
-      subtitle: "7절 · 기준 3에서 5로",
+      subtitle: "7절 · 기준 3 → 5, 옛 두 합에 × e⁻²",
       diagram: {
         nodes: [REQ("네 위치 참고"), SCORES("둘째 2, 5"), M("3 → 5"), VALUES("6, 8 반영"), LSUM("1.203438", "accent"), USUM("8.876695", "accent"), OUT("구할 답", "7.376113"), N("x", "메모리 왕복", "행렬 없이", C[1], R[3], "muted")],
-        edges: [E_REQ, E_SV, { from: "m", to: "l", label: "× e⁻²" }, E_VU, E_O],
+        edges: [E_REQ, E_SM, E_M, E_MU, E_VU, E_O, E_UO],
         pulses: [{ from: "m", to: "l", kind: "payload" }],
         zoom: ZOOM,
         highlight: ["l", "u"],
@@ -134,7 +138,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "8절 · 커밋 e9515d5",
       diagram: {
         nodes: [REQ("네 위치 참고"), SCORES("lane이 분담"), M("3 → 5"), VALUES("6, 8 반영"), LSUM("lane별 부분합", "accent"), USUM("같은 배율"), OUT("구할 답", "7.376113"), N("code", "공식 코드", "row_scale e⁻²", C[1], R[3], "accent")],
-        edges: [E_REQ, E_SV, E_M, E_VU, E_O],
+        edges: [E_REQ, E_SM, E_M, E_MU, E_VU, E_O, E_UO],
         zoom: ZOOM,
         highlight: ["code", "l"],
       },
@@ -148,7 +152,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "9절 · 조건부 기준 갱신",
       diagram: {
         nodes: [REQ("네 위치 참고"), SCORES("지수도 겹침"), M("3 유지", "accent"), VALUES("6, 8 반영"), LSUM("8.892271"), USUM("65.590396"), OUT("구할 답", "7.376113"), N("fa4", "FA4 분기", "임계값 비교", C[1], R[3], "accent")],
-        edges: [E_REQ, E_SV, E_M, E_VU, E_O],
+        edges: [E_REQ, E_SM, E_M, E_MU, E_VU, E_O, E_UO],
         zoom: ZOOM,
         highlight: ["fa4", "m"],
       },
@@ -162,7 +166,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "10절 · 조건 고정",
       diagram: {
         nodes: [REQ("네 위치 참고"), SCORES("같은 mask"), M("3 → 5"), VALUES("6, 8 반영"), LSUM("1.203438"), USUM("8.876695"), OUT("구할 답", "7.376113"), N("t", "시간 재기", "조건을 고정", C[1], R[3], "accent")],
-        edges: [E_REQ, E_SV, E_M, E_VU, E_O],
+        edges: [E_REQ, E_SM, E_M, E_MU, E_VU, E_O, E_UO],
         zoom: ZOOM,
         highlight: ["t"],
       },

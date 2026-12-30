@@ -1,6 +1,6 @@
 // 장면 1 overview, 장면 2 black-box, 장면 3 case, 장면 4 picture, 장면 5 need, 장면 6 names,
 // 장면 7 mechanism, 장면 8 source, 장면 9 comparison, 장면 10 limits
-// 장 흐름 split-across-gpus의 "나누는 축" 칸에서 갈라지는 글. 숫자는 본문의 가정 값이다.
+// 장 흐름 split-across-gpus의 "배치 고르기" 칸에서 갈라지는 글. 숫자는 본문의 가정 값이다.
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
@@ -16,14 +16,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "고른 전문가가 다른 GPU에 있다",
       subtitle: "1절 · 갈라짐",
       diagram: {
-        nodes: [N("n0", "나누는 축", "갈라짐", C[0], R[0], "muted"), N("n1", "token 37", "8KiB", C[1], R[0], "accent"), N("n2", "GPU 1·5", "expert 13·42", C[1], R[1])],
+        nodes: [N("n0", "배치 고르기", "갈라짐", C[0], R[0], "muted"), N("n1", "token 37", "8KiB", C[1], R[0], "accent"), N("n2", "GPU 1·5", "expert 13·42", C[1], R[1])],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
       takeaway: "**token 37**은 **GPU 1·5**까지 가야 한다",
-      narration: "여러 GPU로 나누는 장의 나누는 축 칸에서 갈라짐. GPU 0의 token 37이 고른 expert 13·42는 GPU 1·5에 있다.",
-      mentions: ["나누는 축", "token 37", "GPU 1·5"],
+      narration: "배치 고르기에서 전문가를 GPU마다 다르게 두면 입력은 어디로 갈까? GPU 0의 token 37이 고른 전문가 13과 42는 각각 GPU 1·5에 있다.",
+      mentions: ["배치 고르기", "token 37", "GPU 1·5"],
     },
     {
       label: "계약",
@@ -50,7 +50,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["n2"],
       },
       takeaway: "token 하나의 왕복은 **32KiB**다",
-      narration: "token 37은 8KiB를 두 곳에 보내 보내기 16KiB, 돌려받기 16KiB로 왕복 32KiB다.",
+      narration: "token 37의 입력 8KiB를 두 곳에 보낸다. 보내기 16KiB와 돌려받기 16KiB를 합치면 왕복 32KiB다.",
       mentions: ["token 37", "보내기 16KiB", "돌려받기"],
     },
     {
@@ -100,14 +100,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "평균 바이트와 가장 늦은 GPU를 본다",
       subtitle: "7절 · 쏠림",
       diagram: {
-        nodes: [N("n0", "평균 56MiB", "원격 왕복", C[0], R[0]), N("n1", "균형 1.847ms", "GPU당", C[1], R[0], "accent"), N("n2", "1.75배 3.232ms", "바쁜 GPU", C[1], R[1], "warn")],
+        nodes: [N("n0", "평균 56MiB", "원격 왕복", C[0], R[0]), N("n1", "균형일 때", "GPU당 1.847ms", C[1], R[0], "accent"), N("n2", "1.75배 3.232ms", "바쁜 GPU", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
       takeaway: "끝은 **바쁜 GPU**가 정한다",
-      narration: "평균 56MiB는 같아도 균형 1.847ms와 달리 바쁜 GPU는 1.75배 3.232ms가 걸린다.",
-      mentions: ["평균 56MiB", "균형 1.847ms", "바쁜 GPU"],
+      narration: "GPU당 원격 왕복 통신량은 평균 56MiB로 같다. 부하가 균형일 때 GPU마다 계산에 1.847ms가 걸린다. 바쁜 GPU에 입력이 평균의 1.75배로 몰리면 계산 시간이 3.232ms로 늘어난다.",
+      mentions: ["평균 56MiB", "균형일 때", "바쁜 GPU"],
     },
     {
       label: "코드",
@@ -128,18 +128,18 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "공유와 복제는 다른 비용을 바꾼다",
       subtitle: "9절 · 배치의 선택",
       diagram: {
-        nodes: [N("n0", "node 공유", "복사 5.251", C[0], R[0], "accent"), N("n1", "뜨거운 복제", "memory", C[1], R[0]), N("n2", "교환 backend", "NVLink", C[1], R[1], "warn")],
+        nodes: [N("n0", "노드 내 공유", "평균 5.251회", C[0], R[0], "accent"), N("n1", "전문가 복제", "메모리 추가", C[1], R[0]), N("n2", "교환 backend", "NVLink", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
       takeaway: "PCIe node는 **교환 backend**부터 따진다",
-      narration: "node 공유는 기대 복사 5.251로 줄이고 뜨거운 복제는 memory를 쓴다. 교환 backend는 NVLink를 요구하는 경우가 있다.",
-      mentions: ["node 공유", "뜨거운 복제", "교환 backend"],
+      narration: "8개 노드에 전문가 8개를 독립적으로 균등 배정한 예에서 노드 내 공유로 입력 복사는 평균 5.251회가 된다. 자주 쓰는 전문가 복제에는 메모리가 더 든다. 교환 backend에 따라 NVLink가 필요할 수 있다.",
+      mentions: ["노드 내 공유", "전문가 복제", "교환 backend"],
     },
     {
       label: "한계",
-      title: "batch가 작으면 고정 비용만 남는다",
+      title: "배치가 작아져도 고정 비용은 남는다",
       subtitle: "10절 · 측정 조건",
       diagram: {
         nodes: [N("n0", "32 token", "512KiB", C[0], R[0]), N("n1", "고정 비용", "안 줄어듦", C[1], R[0], "warn"), N("n2", "분해 측정", "p99", C[1], R[1], "accent")],
@@ -148,7 +148,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["n2"],
       },
       takeaway: "**고정 비용**은 batch를 줄여도 남는다",
-      narration: "32 token이면 전송은 512KiB지만 고정 비용은 비례해 줄지 않아 분해 측정이 필요하다.",
+      narration: "32 token의 입력을 두 전문가에게 보내는 논리 전송량은 512KiB다. 고정 비용은 토큰 수에 비례해 줄지 않으므로 단계별 분해 측정이 필요하다.",
       mentions: ["32 token", "고정 비용", "분해 측정"],
     },
   ],

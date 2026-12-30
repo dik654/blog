@@ -12,7 +12,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 하루 100만 건·쉬운 질문 90퍼센트의 고정 160토큰 1,600달러와 평균 21.7토큰 217달러, 노력 설정의 low·medium·high·xhigh·max.
  * 질문 하나: 답 앞에 적는 풀이는 얼마나 길고 얼마를 받나?
  */
-const ZOOM = { path: ["1권 이론", "넓히기", "효율과 생각"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["1권 이론", "늘리고 바꾸기", "효율과 생각"], origin: { x: 222, y: 99 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

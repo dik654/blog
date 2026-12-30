@@ -47,12 +47,17 @@ const SCENES = [
 ] as const;
 
 const CELL = 24;
+const SMALL_CELL = 19;
+const BLUE_INK = "#075985";
+const GOLD_INK = "#92400e";
+const GRAY_INK = "#475569";
 const SKY = "#0284c7";
 const AMBER = "#d97706";
 const SLATE = "#64748b";
 const LINE = "#94a3b8";
 
-function Grid({ x, y, m, color, highlight }: { x: number; y: number; m: Mat; color: string; highlight?: (i: number, j: number) => boolean }) {
+function Grid({ x, y, m, color, highlight, mobile = false }: { x: number; y: number; m: Mat; color: string; highlight?: (i: number, j: number) => boolean; mobile?: boolean }) {
+  const cell = mobile ? SMALL_CELL : CELL;
   return (
     <g>
       {m.map((row, i) =>
@@ -60,8 +65,8 @@ function Grid({ x, y, m, color, highlight }: { x: number; y: number; m: Mat; col
           const on = highlight ? highlight(i, j) : value !== 0;
           return (
             <g key={`${i}-${j}`}>
-              <rect x={x + j * CELL} y={y + i * CELL} width={CELL} height={CELL} fill={on ? color : "#ffffff"} fillOpacity={on ? 0.16 : 0} stroke={on ? color : LINE} strokeWidth={1} />
-              <text x={x + j * CELL + CELL / 2} y={y + i * CELL + 16} textAnchor="middle" fontSize={11} fontWeight={on ? 700 : 400} fill={on ? color : SLATE}>{value}</text>
+              <rect x={x + j * cell} y={y + i * cell} width={cell} height={cell} fill={on ? color : "#ffffff"} fillOpacity={on ? 0.16 : 0} stroke={on ? color : LINE} strokeWidth={1} />
+              <text x={x + j * cell + cell / 2} y={y + i * cell + (mobile ? 14.5 : 16)} textAnchor="middle" fontSize={mobile ? 15 : 11} fontWeight={on ? 700 : 400} fill={on ? color : mobile ? GRAY_INK : SLATE}>{value}</text>
             </g>
           );
         }),
@@ -70,13 +75,14 @@ function Grid({ x, y, m, color, highlight }: { x: number; y: number; m: Mat; col
   );
 }
 
-function Strip({ x, y, values, vertical, color }: { x: number; y: number; values: readonly number[]; vertical: boolean; color: string }) {
+function Strip({ x, y, values, vertical, color, mobile = false }: { x: number; y: number; values: readonly number[]; vertical: boolean; color: string; mobile?: boolean }) {
+  const cell = mobile ? SMALL_CELL : CELL;
   return (
     <g>
       {values.map((value, i) => (
         <g key={i}>
-          <rect x={vertical ? x : x + i * CELL} y={vertical ? y + i * CELL : y} width={CELL} height={CELL} fill={color} fillOpacity={0.12} stroke={color} strokeWidth={1} />
-          <text x={(vertical ? x : x + i * CELL) + CELL / 2} y={(vertical ? y + i * CELL : y) + 16} textAnchor="middle" fontSize={11} fontWeight={700} fill={color}>{value}</text>
+          <rect x={vertical ? x : x + i * cell} y={vertical ? y + i * cell : y} width={cell} height={cell} fill={color} fillOpacity={0.12} stroke={color} strokeWidth={1} />
+          <text x={(vertical ? x : x + i * cell) + cell / 2} y={(vertical ? y + i * cell : y) + (mobile ? 14.5 : 16)} textAnchor="middle" fontSize={mobile ? 15 : 11} fontWeight={700} fill={color}>{value}</text>
         </g>
       ))}
     </g>
@@ -96,8 +102,57 @@ function UpdateScene({ index }: { index: number }) {
   const token = TOKENS[index];
   const prev = index === 0 ? ZERO : STATES[index - 1];
   const term = TERMS[index];
+  const description = `토큰 ${index + 1}의 rank-1 항을 이전 상태에 더하는 계산`;
   return (
-    <svg viewBox="0 0 360 184" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`token ${index + 1}의 rank-1 항을 state에 더하는 계산`}>
+    <>
+      <svg width="100%" viewBox="0 0 252 192" className="mx-auto h-auto max-w-[300px] sm:hidden" role="img" aria-label={description} fontSize={15} textAnchor="middle" fill={GRAY_INK}>
+        <text x={61} y={16} fill={GOLD_INK} fontWeight={700}>v</text>
+        <Strip mobile x={33} y={22} values={token.v} vertical={false} color={GOLD_INK} />
+        <text x={19} y={38} fill={BLUE_INK} fontWeight={700}>k̃</text>
+        <Strip mobile x={10} y={47} values={token.k} vertical color={BLUE_INK} />
+        <Grid mobile x={33} y={47} m={term} color={BLUE_INK} />
+        <text x={99.5} y={81} fontSize={17}>+</text>
+        <Grid mobile x={109} y={47} m={prev} color={GRAY_INK} highlight={() => false} />
+        <text x={175.5} y={81} fontSize={17}>=</text>
+        <Grid mobile x={185} y={47} m={STATES[index]} color={BLUE_INK} highlight={(i, j) => term[i][j] !== 0} />
+        <g fontWeight={700}>
+          <text x={61.5} y={125}>k̃ vᵀ</text>
+          <text x={137.5} y={125}>S{index}</text>
+          <text x={213.5} y={125}>S{index + 1}</text>
+        </g>
+        <text x={61.5} y={144}>새 항</text>
+        <text x={137.5} y={144}>{index === 0 ? "빈 상태" : "이전"}</text>
+        <text x={213.5} y={144}>누적</text>
+        <text x={126} y={166} fill={BLUE_INK}>누적 표에서 바뀐 값을 굵게 썼다</text>
+        <text x={126} y={186}>토큰 {index + 1}개 · 상태는 3×3 = 9칸</text>
+      </svg>
+      <DesktopUpdate index={index} description={description} />
+      <div className="sr-only">
+        <table>
+          <caption>토큰 {index + 1}의 행별 계산. 키 {fmt(token.k)}, 값 {fmt(token.v)}</caption>
+          <thead>
+            <tr><th scope="col">행</th><th scope="col">새 항</th><th scope="col">이전 상태</th><th scope="col">누적 상태</th></tr>
+          </thead>
+          <tbody>
+            {term.map((row, i) => (
+              <tr key={i}>
+                <th scope="row">{i + 1}</th>
+                <td>{fmt(row)}</td><td>{fmt(prev[i])}</td><td>{fmt(STATES[index][i])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+function DesktopUpdate({ index, description }: { index: number; description: string }) {
+  const token = TOKENS[index];
+  const prev = index === 0 ? ZERO : STATES[index - 1];
+  const term = TERMS[index];
+  return (
+    <svg viewBox="0 0 360 184" className="mx-auto hidden h-auto w-full max-w-[560px] sm:block" role="img" aria-label={description}>
       <text x={22} y={38} textAnchor="middle" fontSize={10} fill={AMBER}>v →</text>
       <Strip x={40} y={20} values={token.v} vertical={false} color={AMBER} />
       <Strip x={10} y={50} values={token.k} vertical color={SKY} />
@@ -116,8 +171,33 @@ function UpdateScene({ index }: { index: number }) {
 }
 
 function ReadScene() {
+  const description = `질의 ${fmt(Q)}로 읽은 값 ${fmt(READ)}을 정규화 벡터 ${fmt(Z)}와 질의의 내적 ${DENOM}로 나눈다. 출력은 약 ${fmt(OUT)}이다.`;
   return (
-    <svg viewBox="0 0 360 184" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label="현재 query로 state의 행을 읽고 정규화해 출력을 얻는 계산">
+    <>
+      <svg width="100%" viewBox="0 0 252 192" className="mx-auto h-auto max-w-[300px] sm:hidden" role="img" aria-label={description} fontSize={15} textAnchor="middle" fill={GRAY_INK}>
+        <text x={20} y={21} fontWeight={700}>q̃</text>
+        <text x={62} y={21} fontWeight={700}>S3</text>
+        <Strip mobile x={10} y={29} values={Q} vertical color={GOLD_INK} />
+        <Grid mobile x={33} y={29} m={FINAL} color={GOLD_INK} highlight={(i) => Q[i] !== 0} />
+        <path d="M98 57 H118 M112 53 L118 57 L112 61" fill="none" stroke={GRAY_INK} strokeWidth={1.25} />
+        <text x={183} y={41}>행에 가중치 적용</text>
+        <text x={183} y={61} fontWeight={700}>q̃ᵀS3</text>
+        <text x={183} y={81}>{fmt(READ)}</text>
+        <text x={126} y={109}>키 세 개의 합 z3 = {fmt(Z)}</text>
+        <text x={126} y={130}>q̃ᵀz3 = {DENOM}</text>
+        <g fontWeight={700} fill={GOLD_INK} fontSize={17}>
+          <text x={126} y={157}>o = {fmt(READ)} ÷ {DENOM}</text>
+          <text x={126} y={181}>{APPROX}{fmt(OUT)}</text>
+        </g>
+      </svg>
+      <DesktopRead description={description} />
+    </>
+  );
+}
+
+function DesktopRead({ description }: { description: string }) {
+  return (
+    <svg viewBox="0 0 360 184" className="mx-auto hidden h-auto w-full max-w-[560px] sm:block" role="img" aria-label={description}>
       <text x={22} y={44} textAnchor="middle" fontSize={10} fill={AMBER}>q̃</text>
       <Strip x={10} y={50} values={Q} vertical color={AMBER} />
       <Grid x={40} y={50} m={FINAL} color={AMBER} highlight={(i) => Q[i] !== 0} />
@@ -136,9 +216,9 @@ function ReadScene() {
 export default function RankOneUpdateViz() {
   return (
     <SceneShell
-      eyebrow="Recurrent state 한 step"
-      title="token마다 같은 크기의 표 하나를 state에 더한다"
-      description="실제 d=128 대신 d=3과 작은 정수 벡터를 골랐다(가정). k̃=φ(k), q̃=φ(q)이고, φ가 양수 값을 내므로 k̃와 q̃의 칸은 모두 양수로 골랐고 v는 임의로 골랐다. 칸 숫자는 모두 이 벡터로 계산했다."
+      eyebrow="순환 상태 갱신"
+      title="토큰 하나가 표를 어떻게 바꿀까?"
+      description="계산을 따라갈 수 있게 차원을 128에서 3으로 줄였다. 변환한 키 k̃=φ(k)와 질의 q̃=φ(q)는 양수로 놓았다. 값 v는 예시로 고른 정수 벡터다."
       ariaLabel="d=3 예시에서 rank-1 항을 누적하고 query로 읽는 과정"
       scenes={SCENES}
       render={(active) => (

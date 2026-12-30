@@ -172,7 +172,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         ["test"],
       ),
       takeaway: "**대역폭 시험**으로 GPU와 호스트 결과를 견준다",
-      narration: "대역폭 시험인 ib_write_bw를 GPU 메모리로 돌린 값과 호스트 메모리로 돌린 값을 비교해야 길이 실제로 쓰였는지 보인다.",
+      narration: "대역폭 시험인 ib_write_bw를 GPU 메모리와 호스트 메모리에서 각각 실행해 결과를 비교한다. 라이브러리가 실제로 어떤 경로를 골랐는지는 시작 로그와 함께 확인한다.",
       mentions: ["대역폭 시험", "GPU 메모리"],
     },
     {

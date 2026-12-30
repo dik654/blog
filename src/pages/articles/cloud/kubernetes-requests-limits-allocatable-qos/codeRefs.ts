@@ -17,11 +17,11 @@ export const codeRefs: Record<string, CodeRef> = {
   "allocatable-example": {
     path: "website/content/en/docs/tasks/administer-cluster/reserve-compute-resources.md",
     highlight: [224, 240],
-    desc: "공식 문서의 Allocatable 계산 예다. 32Gi·16 CPU·100Gi 노드가 예약과 eviction 하한을 빼고 28.5Gi·14.5 CPU·88Gi를 Pod에 내준다.",
+    desc: "공식 문서의 Allocatable 계산 예다. 32Gi·16 CPU·100Gi 노드가 예약과 eviction 하한을 빼고 약 28.5Gi와 14.5 CPU, 88Gi를 Pod에 내준다.",
     annotations: [
-      { lines: [228, 231], color: "sky", note: "kubeReserved 2Gi + systemReserved 1Gi + evictionHard 500Mi = 3.5Gi를 32Gi에서 뺀다. CPU에서는 1000m + 500m = 1.5 CPU가 빠진다. eviction 하한은 메모리와 디스크에만 있고 CPU에는 없다." },
-      { lines: [233, 236], color: "amber", note: "scheduler는 requests 합이 28.5Gi를 넘는지를 본다. 문장이 '사용량'이 아니라 'requests'라고 적고 있는데, 4절의 Pending이 여기서 나온다." },
-      { lines: [237, 239], color: "violet", note: "kubelet은 실제 사용량이 28.5Gi를 넘으면 eviction을 시작한다. 같은 숫자 28.5Gi에 scheduler는 requests를, kubelet은 사용량을 비교하는 셈이다." },
+      { lines: [228, 231], color: "sky", note: "32Gi에서 kubeReserved 2Gi와 systemReserved 1Gi를 빼면 29,696Mi다. evictionHard 500Mi를 더 빼면 29,196Mi가 남는다. CPU에서는 1000m + 500m = 1.5 CPU가 빠진다. eviction 하한은 메모리와 디스크에만 있고 CPU에는 없다." },
+      { lines: [233, 236], color: "amber", note: "scheduler는 requests 합을 29,196Mi와 비교한다. 문서의 28.5Gi는 반올림한 값이다. 문장이 '사용량'이 아니라 'requests'라고 적고 있는데, 4절의 Pending이 여기서 나온다." },
+      { lines: [237, 239], color: "violet", note: "문서에서는 Pod의 실제 사용량이 약 28.5Gi를 넘으면 kubelet이 eviction을 시작한다고 설명한다. 같은 기준에 scheduler는 requests를, kubelet은 사용량을 비교하는 셈이다." },
     ],
     code: reserveDoc,
     lang: "python",

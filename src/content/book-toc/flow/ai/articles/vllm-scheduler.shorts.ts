@@ -12,7 +12,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 장 그림의 칸 "토큰 예산"(C1·R0)을 확대한 것이라 zoom.origin이 그 칸 가운데(222, 25)다.
  * 숫자는 모두 글의 설명용 가정 값이다.
  */
-const ZOOM = { path: ["2권 추론", "한 스텝 안", "토큰 예산"], origin: { x: 222, y: 25 } } as const;
+const ZOOM = { path: ["2권 추론", "서버 한 대", "한 스텝 안", "토큰 예산"], origin: { x: 222, y: 25 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 const P = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");
 const BUDGET = (role: string, tone: ShortNode["tone"] = "base"): ShortNode => N("budget", "토큰 예산", role, C[1], R[0], tone);
@@ -44,7 +44,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "계획은 아직 결과가 아니다",
       diagram: D({ nodes: [P("남은 위치"), BUDGET("계산·공간"), PLAN("몫·저장 위치", "accent"), OTHER("남은 위치")], edges: [...MAIN], pulses: [{ from: "req", to: "plan", kind: "request" }], highlight: ["budget", "plan"] }),
       takeaway: "**토큰 예산** 안에서 **이번 목록**이 나온다",
-      narration: "각 요청의 위치와 순서, 토큰 예산을 읽어 이번 목록을 만든다. 계산이 끝나 돌아온 결과를 확인한 뒤에야 위치를 고치고 다시 고른다.",
+      narration: "각 요청의 위치와 순서, 토큰 예산을 읽어 이번 목록을 만든다. 이 예에서는 결과가 돌아올 때마다 실제로 처리한 위치를 확인하고 다음 몫을 고른다.",
       mentions: ["토큰 예산", "이번 목록"],
     },
     {
@@ -53,7 +53,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "새 입력 12조각, 상한 4",
       diagram: D({ nodes: [P("입력 12조각"), BUDGET("5조각"), PLAN("1·1·3", "accent"), OTHER("1조각씩")], edges: [...MAIN], pulses: [{ from: "req", to: "plan", kind: "request" }], highlight: ["plan"] }),
       takeaway: "**요청 하나**는 상한이 4여도 이번에 3만 받는다",
-      narration: "토큰 예산 5조각에서 진행 중 요청 둘이 1조각씩 쓰면 3조각이 남는다. 요청 하나의 입력 12조각은 이번 목록에 1·1·3으로 끼고, 읽은 위치는 계산이 끝나야 0에서 3이 된다. 모두 가정이다.",
+      narration: "토큰 예산 5조각에서 진행 중 요청 둘이 1조각씩 쓰면 3조각이 남는다. 새 요청 하나는 입력 12조각 중 3조각을 배정받는다. 이번 목록은 1·1·3이고 계산을 마치면 새 입력을 3조각 읽은 셈이다. 모두 가정이다.",
       mentions: ["토큰 예산", "요청 하나", "진행 중 요청", "이번 목록"],
     },
     {
@@ -85,20 +85,20 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "1·1·3",
-      title: "결과가 돌아오면 위치가 3으로 바뀐다",
+      title: "실행 결과를 보니 입력 12조각 중 3조각을 읽었다",
       subtitle: "3→6→9→12",
-      diagram: D({ nodes: [P("위치 0→3"), BUDGET("5"), PLAN("1+1+3=5"), SIDE("result", "실행 결과", "위치를 갱신"), OTHER("9−8=1")], edges: [...MAIN, { from: "plan", to: "result" }], pulses: [{ from: "plan", to: "result", kind: "payload" }], highlight: ["result"] }),
+      diagram: D({ nodes: [P("위치 0→3"), BUDGET("5"), PLAN("1+1+3=5"), SIDE("result", "실행 결과", "3조각 처리 확인"), OTHER("9−8=1")], edges: [...MAIN, { from: "plan", to: "result" }], pulses: [{ from: "plan", to: "result", kind: "payload" }], highlight: ["result"] }),
       takeaway: "**실행 결과**가 **요청 하나**의 다음 몫을 정한다",
       narration: "요청 하나는 3을 받아 읽은 위치가 3, 남은 입력이 9가 된다. 같은 조건이면 3→6→9→12로 나아가며, 마지막 입력을 읽고 나서 첫 출력을 고른다. 다음 계획의 출발점이 실행 결과다.",
       mentions: ["요청 하나", "실행 결과"],
     },
     {
       label: "원문",
-      title: "원문은 9를 4로, 다시 3으로 줄인다",
+      title: "실행 중인 요청의 남은 9조각 중 3조각을 배정한다",
       subtitle: "vLLM v0.27.1 scheduler.py",
       diagram: D({ nodes: [P("남은 9"), BUDGET("잔여 3"), PLAN("기록·차감"), SIDE("code", "원문 516행", "9→4→3"), OTHER("1씩 차감")], edges: [...MAIN, { from: "code", to: "plan" }], highlight: ["code"] }),
       takeaway: "**원문 516행**에서 상한과 잔여가 차례로 걸린다",
-      narration: "scheduler.py의 원문 516행 부근은 남은 양에 요청마다의 상한을 먼저, 이어 잔여 예산을 적용한다. 계획량은 뒤에서 기록되고 예산에서 빠지는데, 이 counter가 곧 GPU 완료 증명은 아니다.",
+      narration: "다음 실행에선 이 요청이 RUNNING 상태다. 원문 516행 부근에서 남은 9조각에 요청당 상한 4와 잔여 예산 3을 차례로 적용한다. 배정량을 기록한 뒤에도 GPU가 실제로 계산을 마쳤는지 따로 확인한다.",
       mentions: ["원문 516행"],
     },
     {

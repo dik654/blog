@@ -37,8 +37,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 사건",
       diagram: {
         nodes: [REQ("이름 해석 실패", "warn"), N("mon", "monitoring", "함께 멈춤", C[1], R[0], "warn"), N("dns", "CoreDNS", "OOMKill 반복", C[0], R[1], "warn")],
-        edges: [E("req", "mon"), E("req", "dns")],
-        pulses: [ask("req", "mon")],
+        edges: [E("dns", "req"), { from: "req", to: "mon", dir: "none", dashed: true }],
+        pulses: [ask("dns", "req")],
         zoom: ZOOM,
         highlight: ["mon"],
       },
@@ -87,13 +87,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "긴 창과 짧은 창이 함께 넘어야 울린다",
       subtitle: "6절 · multiwindow",
       diagram: {
-        nodes: [REQ("15% 오류"), SLI("앞단에서 잼"), SLO("0.1% 허용"), BUD("259만 개"), BURN("25배"), PAGE("6분 뒤 울림", "warn"), N("lw", "긴 창", "1시간", C[0], R[3], "accent"), N("sw", "짧은 창", "5분", C[1], R[3], "accent")],
-        edges: [...ALERT],
+        nodes: [REQ("15% 오류"), SLI("앞단에서 잼"), SLO("0.1% 허용"), BUD("259만 개"), BURN("문턱 14.4배"), PAGE("6분 뒤 울림", "warn"), N("lw", "긴 창", "1시간 1.5%", C[0], R[3], "accent"), N("sw", "짧은 창", "5분 15%", C[1], R[3], "accent")],
+        edges: [...ALERT, E("lw", "page"), E("sw", "page")],
         zoom: ZOOM,
         highlight: ["lw", "sw"],
       },
       takeaway: "**긴 창**과 **짧은 창**이 모두 넘을 때 **Page 경보**",
-      narration: "15% 오류가 나면 긴 창은 6분 뒤에야 1.44%를 넘고, 오류가 멎으면 짧은 창이 5분 뒤 내려와 Page 경보를 끈다.",
+      narration: "장애 시작 6분 뒤 긴 창의 오류율은 1.5%로 허용치의 15배다. 짧은 창은 15%다. 두 값 모두 1.44%를 넘어 Page 경보가 울린다. 오류가 멎고 5분 뒤에 경보가 꺼진다.",
       mentions: ["긴 창", "짧은 창", "Page 경보"],
     },
     {
@@ -146,7 +146,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "11절 · postmortem",
       diagram: { nodes: [REQ("90,000건 실패"), SLI("성공 비율"), SLO("30일 기준"), BUD("3.47% 소비", "accent"), BURN("소비 속도"), PAGE("16분에 탐지"), CHG("재발 방지"), POST("시스템을 고침", "accent")], edges: [...ALERT, E("chg", "post")], pulses: [ask("chg", "post")], zoom: ZOOM, highlight: ["post", "bud"] },
       takeaway: "**postmortem**은 사람 대신 조건을 적는다",
-      narration: "postmortem에는 budget 3.47% 소비와 16분 Page 탐지를 적고, 사람이 조심하지 않아도 되는 조치를 담당자·기한과 함께 남긴다.",
+      narration: "postmortem에는 budget의 3.47%를 썼다고 적는다. 10분에 시작한 장애를 16분에 탐지했으니 경보까지 6분이 걸렸다. 사람의 주의에만 기대지 않는 조치와 담당자, 기한도 남긴다.",
       mentions: ["postmortem", "budget", "3.47%"],
     },
     {

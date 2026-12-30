@@ -19,9 +19,10 @@ const OUT = (role = "3+2−1=4건", tone: ShortNode["tone"] = "store"): ShortNod
 const PACT = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => N("pact", "위임 계약", role, 1, 3, tone);
 const LIMIT = N("limit", "남는 한계", "비용·같은 오류", 1, 3, "warn");
 
-const SPLIT: NonNullable<ShortDiagram["edges"]> = [{ from: "req", to: "a" }, { from: "req", to: "ver" }, { from: "ver", to: "b" }];
-const GATHER: NonNullable<ShortDiagram["edges"]> = [...SPLIT, { from: "a", to: "merge" }, { from: "merge", to: "out" }];
-const TAGGED: NonNullable<ShortDiagram["edges"]> = [...GATHER, { from: "b", to: "ids" }, { from: "ids", to: "merge" }];
+const SPLIT: NonNullable<ShortDiagram["edges"]> = [{ from: "req", to: "ver" }, { from: "ver", to: "a" }, { from: "ver", to: "b" }];
+const JOIN: NonNullable<ShortDiagram["edges"]> = [...SPLIT, { from: "a", to: "merge" }, { from: "b", to: "merge" }];
+const GATHER: NonNullable<ShortDiagram["edges"]> = [...JOIN, { from: "merge", to: "out" }];
+const TAGGED: NonNullable<ShortDiagram["edges"]> = [...SPLIT, { from: "a", to: "ids" }, { from: "b", to: "ids" }, { from: "ids", to: "merge" }, { from: "merge", to: "out" }];
 const START: NonNullable<ShortDiagram["edges"]> = [{ from: "req", to: "a" }, { from: "req", to: "b" }];
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
@@ -48,7 +49,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "흐름",
       title: "같은 기준을 건네고 따로 받아 합친다",
       subtitle: "전달 → 읽기 → 제출 → 확인",
-      diagram: { nodes: [REQ(), VER(undefined, "accent"), A("자기 자료만"), B("자기 자료만"), MERGE("근거 확인", "accent")], edges: [...SPLIT, { from: "a", to: "merge" }], highlight: ["ver", "merge"], zoom: ZOOM },
+      diagram: { nodes: [REQ(), VER(undefined, "accent"), A("자기 자료만"), B("자기 자료만"), MERGE("근거 확인", "accent")], edges: JOIN, highlight: ["ver", "merge"], zoom: ZOOM },
       takeaway: "**기준 판본**을 나눠 주고 **합치는 쪽**이 확인한다",
       narration: "일을 나누는 쪽이 같은 기준 판본과 목표를 건넨다. 각자 정한 자리에 결과를 쓰고, 합치는 쪽이 판본과 근거를 확인한 뒤 최종 결과를 만든다.",
       mentions: ["기준 판본", "합치는 쪽"],
@@ -75,7 +76,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "실패",
       title: "두 번 온 결과와 다른 판본이 문제를 만든다",
       subtitle: "재요청·최신 문서·동시 쓰기",
-      diagram: { nodes: [REQ("원래 담당이 판단"), VER("기준과 비교"), A("응답이 늦음", "warn"), B("최신 문서 읽음", "warn"), MERGE("그냥 안 합침"), OUT(), IDS("두 번이면 생략", "accent")], edges: TAGGED, highlight: ["a", "b"], zoom: ZOOM },
+      diagram: { nodes: [REQ("원래 담당이 판단"), VER("기준과 비교"), A("응답이 늦음", "warn"), B("최신 문서 읽음", "warn"), MERGE("합치기 보류"), OUT("판본 확인 전 보류"), IDS("중복 제출 제외", "accent")], edges: TAGGED, highlight: ["a", "b"], zoom: ZOOM },
       takeaway: "**제출 식별자**는 두 번 더하기를 막는다",
       narration: "A의 응답이 늦어 다시 요청했는데 둘 다 돌아오면 제출 식별자로 거른다. 작업자 B가 최신 문서를 임의로 읽었다면 기준 판본이 달라 그대로 합치지 않는다.",
       mentions: ["제출 식별자", "작업자 B", "기준 판본"],

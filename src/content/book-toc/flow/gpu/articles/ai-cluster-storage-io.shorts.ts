@@ -12,23 +12,23 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "사건",
-      title: "저장 표시는 있었는데 살리지 못했다",
-      subtitle: "8노드씩 자리를 받은 작업에서",
+      title: "저장 표시가 떴지만 작업을 다시 시작하지 못했다",
+      subtitle: "이번에는 한 작업에 노드 16대를 배정한다",
       diagram: {
         nodes: [
-          { id: "a", label: "체크포인트", role: "8TB 저장", x: C[0], y: R[0], tone: "accent" },
-          { id: "b", label: "스케줄러", role: "8노드씩 둘", x: C[1], y: R[0], tone: "muted" },
-          { id: "c", label: "스토리지", role: "복원까지 확인", x: C[1], y: R[1], tone: "accent" },
-          { id: "d", label: "저장 실패", role: "node 상실", x: C[0], y: R[1], tone: "warn" },
+          { id: "a", label: "GPU 작업", role: "학습 작업 하나", x: C[0], y: R[0], tone: "accent" },
+          { id: "b", label: "스케줄러", role: "16대 배정", x: C[1], y: R[0], tone: "muted" },
+          { id: "c", label: "스토리지", role: "체크포인트 8TB", x: C[1], y: R[1], tone: "accent" },
+          { id: "d", label: "저장 실패", role: "노드 한 대 중단", x: C[0], y: R[1], tone: "warn" },
         ],
-        edges: [{ from: "a", to: "b" }, { from: "b", to: "c" }, { from: "c", to: "d" }],
+        edges: [{ from: "b", to: "a" }, { from: "a", to: "c" }, { from: "c", to: "d" }],
         pulses: [{ from: "c", to: "d", kind: "request" }],
         highlight: ["c", "d"],
         zoom: ZOOM,
       },
-      takeaway: "**스토리지**의 **저장 실패**에서 시작한다",
-      narration: "자리를 배정받은 작업이 스토리지에 8TB를 저장하던 중 노드 하나가 사라졌다. 그때 남긴 체크포인트로는 작업을 다시 시작하지 못했다(가정).",
-      mentions: ["스토리지", "저장 실패"],
+      takeaway: "이 예에서는 **스토리지**에서 복원을 시도할 때 **저장 실패**가 드러난다",
+      narration: "스케줄러가 GPU 작업 하나에 노드 16대를 배정했다고 하자. 스토리지에 8TB 체크포인트를 저장하던 중 노드 한 대가 멈췄다. 화면에 보이던 최신 체크포인트로는 작업을 다시 시작하지 못했다.",
+      mentions: ["스케줄러", "GPU 작업", "스토리지", "저장 실패"],
     },
     {
       label: "네 구간",

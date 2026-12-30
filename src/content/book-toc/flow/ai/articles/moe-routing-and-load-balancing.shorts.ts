@@ -26,7 +26,7 @@ export const ARTICLE_FLOW_SPEC = {
   ...showChoices(chain({
     tag: "부하 균형",
     question: "쏠림을 어떻게 풀까?",
-    zoom: { path: ["1권 이론", "넓히기", "전문가 여럿"], origin: { x: 222, y: 25 } },
+    zoom: { path: ["1권 이론", "늘리고 바꾸기", "전문가 여럿"], origin: { x: 222, y: 25 } },
     branch: true,
     nodes: [
       ["from", "전문가 여럿", "16장의 칸"],

@@ -148,13 +148,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "블록 43%에서도 새 파일이 안 생긴다",
       subtitle: "9절 · 사례 B",
       diagram: {
-        nodes: [REQ("새 파일 실패", "warn"), LOG("세션 650만", "muted"), BLK("블록 43%"), INO("IUse 100%", "warn"), RSV("5GiB", "muted"), HELD("해당 없음", "muted")],
-        edges: [go("req", "ino", { dashed: true })],
+        nodes: [REQ("새 파일 실패", "warn"), N("log", "세션 파일", "6,500,000개", C[1], R[0]), BLK("Use% 43%"), INO("IUse 100%", "warn"), RSV("5GiB", "muted"), N("held", "기존 사용분", "53,600개", C[1], R[2])],
+        edges: [go("req", "ino", { dashed: true }), go("log", "ino"), go("held", "ino")],
         zoom: ZOOM,
         highlight: ["ino"],
       },
       takeaway: "**inode 장부**가 100%면 **블록 장부**가 43%여도 실패한다",
-      narration: "다른 서버에서는 4KiB 이하 세션 파일 650만 개가 inode 장부를 다 써서, 블록 장부는 43%인데 새 파일만 만들지 못한다.",
+      narration: "4KiB 이하 세션 파일 650만 개가 기존 사용분 53,600개와 함께 inode 장부를 다 채웠다. 블록 장부의 Use%는 43%여도 새 파일을 만들 수 없다.",
       mentions: ["inode 장부", "블록 장부", "43%"],
     },
     {

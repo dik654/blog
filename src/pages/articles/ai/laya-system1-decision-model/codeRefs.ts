@@ -46,7 +46,7 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [1327, 1395],
     desc: "(유형, 선택지 수) 칸의 temperature로 나눈 뒤 softmax해 유형별 답을 만든다.",
     annotations: [
-      { lines: [1337, 1343], color: "sky", note: "noul은 noul:2 칸의 T=1.983으로 logit을 나눈다. 차이 2.0이 1.008로 줄어 0.881이 0.733이 된다." },
+      { lines: [1337, 1343], color: "sky", note: "noul은 noul:2 칸의 온도 T로 logit을 나눈다. T가 약 1.9834라서 차이 2.0이 약 1.008로 줄어 0.881이 0.733이 된다." },
       { lines: [1373, 1377], color: "sky", note: "score 답은 Σ i·p_i 기대값이다. p=(0.04, 0.08, 0.88)이면 1.84다." },
     ],
     code: agent,

@@ -52,12 +52,12 @@ export const RDMA_WRITE_WALK_SHORT: ShortExplainerSpec = {
       subtitle: "둘 다 DMA 읽기",
       diagram: {
         nodes: [P("기다리지 않음"), M("칸과 버퍼"), N("DMA 읽기", "accent")],
-        edges: [{ from: "nic", to: "ram" }],
+        edges: [{ from: "nic", to: "ram", dir: "both" }],
         pulses: [{ from: "ram", to: "nic", kind: "payload" }],
         highlight: ["nic"],
       },
       takeaway: "NIC가 **DMA 읽기**로 칸과 데이터를 직접 가져간다",
-      narration: "내 NIC가 내 RAM의 칸을 DMA 읽기로 가져와 무엇을 할지 알고 나면, 칸이 가리키는 버퍼도 DMA 읽기로 가져오는데, 그동안 CPU 코어는 다른 일을 해도 된다.",
+      narration: "내 NIC가 내 RAM에 DMA 읽기를 요청한다. 큐의 칸을 먼저 읽고 그 칸이 가리키는 버퍼를 읽는다. 데이터는 RAM에서 NIC로 돌아온다. 그동안 CPU 코어는 다른 일을 해도 된다.",
       mentions: ["DMA 읽기", "내 NIC", "내 RAM"],
     },
     {

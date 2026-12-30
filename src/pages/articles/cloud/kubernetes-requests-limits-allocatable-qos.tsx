@@ -82,26 +82,27 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
         </section>
 
         <section id="allocatable" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">3. 32Gi·16 CPU 노드가 Pod에 내주는 몫, 28.5Gi·14.5 CPU</h2>
+          <h2 className="mb-6 text-2xl font-bold">3. 32Gi·16 CPU 노드가 Pod에 내주는 몫, 약 28.5Gi와 14.5 CPU</h2>
           <AllocatableFormulaViz />
           <div className={prose}>
             <p>공식 문서의 예를 그대로 가져온다. 메모리 32Gi, CPU 16, 디스크 100Gi인 노드에서 kubelet 자신과 컨테이너 런타임 몫인 kubeReserved를 {"{"}cpu 1000m, memory 2Gi, ephemeral-storage 1Gi{"}"}로 두었다.</p>
             <p>sshd·systemd 같은 OS 데몬 몫인 systemReserved는 {"{"}cpu 500m, memory 1Gi, ephemeral-storage 1Gi{"}"}이다. 여기에 메모리가 500Mi 아래로 내려가면 Pod를 쫓아내기 시작하는 evictionHard가 {"{"}memory.available: &lt;500Mi, nodefs.available: &lt;10%{"}"}로 걸려 있다.</p>
-            <p>Capacity에서 두 예약과 eviction 하한을 빼면 이 노드가 Pod에 내줄 수 있는 양, 곧 Allocatable이 남는다. 메모리는 32 − 2 − 1 − 0.5 = 28.5Gi, CPU는 16 − 1 − 0.5 = 14.5, 디스크는 100 − 1 − 1 − 10 = 88Gi다. CPU에는 eviction 하한이 없어 두 예약만 뺀다.</p>
+            <p>Capacity에서 두 예약과 eviction 하한을 빼면 이 노드가 Pod에 내줄 수 있는 양, 곧 Allocatable이 남는다. 메모리는 두 예약을 빼면 29Gi다. 1Gi가 1,024Mi이므로 29,696Mi에서 500Mi를 빼면 29,196Mi가 남는다. 문서에 나온 28.5Gi는 소수 첫째 자리까지 반올림한 값이다.</p>
+            <p>CPU는 16 − 1 − 0.5 = 14.5, 디스크는 100 − 1 − 1 − 10 = 88Gi다. CPU에는 eviction 하한이 없어 두 예약만 뺀다.</p>
             <p>두 예약은 설정하지 않으면 0이지만 eviction 하한에는 기본값이 있다. kubelet 소스의 DefaultEvictionHard는 memory.available 100Mi, nodefs.available 10%, nodefs.inodesFree 5%, imagefs.available 15%, imagefs.inodesFree 5%다. 아무 설정도 없는 노드라면 Allocatable 메모리는 Capacity − 100Mi인 셈이다.</p>
           </div>
           <CalculationWalkthrough
-            title="Allocatable 28.5Gi·14.5 CPU가 나오는 과정"
+            title="Allocatable 약 28.5Gi와 14.5 CPU가 나오는 과정"
             question="32Gi·16 CPU·100Gi 노드에서 scheduler가 Pod requests 합의 상한으로 삼는 숫자는 얼마일까?"
             scope="공식 문서 reserve-compute-resources의 예시 값을 그대로 쓴다. Allocatable = Capacity − kubeReserved − systemReserved − evictionHard이며, CPU에는 evictionHard 항목이 없다."
             steps={[
               { label: "메모리 예약", expression: "2Gi + 1Gi", result: "3Gi", reason: "kubeReserved 2Gi는 kubelet·런타임 몫, systemReserved 1Gi는 OS 데몬 몫이다. 둘 다 운영자가 적어야 생기는 값이다." },
-              { label: "메모리 eviction 하한", expression: "memory.available < 500Mi", result: "0.5Gi", reason: "available이 이 아래로 내려가면 kubelet이 Pod를 쫓아내므로 Pod에 약속할 수 없는 몫이다. 기본값은 100Mi인데 예시는 500Mi로 올렸다." },
-              { label: "Allocatable 메모리", expression: "32 − 3 − 0.5", result: "28.5Gi", reason: "이 노드에 놓인 Pod들의 memory requests 합이 28.5Gi를 넘지 않도록 scheduler가 지킨다." },
+              { label: "메모리 eviction 하한", expression: "memory.available < 500Mi", result: "500Mi", reason: "기본값 100Mi를 예시에서는 500Mi로 올렸다. 이 아래로 내려가면 kubelet이 Pod를 쫓아낸다. 0.5Gi는 512Mi라서 500Mi보다 12Mi 크다." },
+              { label: "Allocatable 메모리", expression: "(32 − 3) × 1,024 − 500", result: "29,196Mi ≈ 28.5Gi", reason: "Mi 단위로 계산한다. scheduler는 이 노드에 놓을 Pod들의 memory requests 합을 29,196Mi와 비교한다." },
               { label: "Allocatable CPU", expression: "16 − 1 − 0.5", result: "14.5 CPU", reason: "CPU에는 eviction 신호가 없으니 두 예약만 뺀다. 14,500m이 4절 장부의 상한이다." },
               { label: "Allocatable 디스크", expression: "100 − 1 − 1 − 10", result: "88Gi", reason: "nodefs.available 10%는 100Gi의 10%, 곧 10Gi다." },
             ]}
-            conclusion="같은 28.5Gi를 scheduler는 requests 합의 상한으로, kubelet은 실제 사용량의 eviction 기준으로 쓴다. 숫자 하나를 두 부품이 다른 뜻으로 읽는다는 것이 핵심이다."
+            conclusion="이 예에서 scheduler는 약 28.5Gi를 requests 합의 상한으로, kubelet은 실제 사용량의 eviction 기준으로 쓴다. 숫자 하나를 두 부품이 다른 뜻으로 읽는다는 것이 핵심이다."
             caveats={["enforceNodeAllocatable 기본값은 [pods]라서 Allocatable은 Pod들의 cgroup 합에만 강제된다. kube-reserved·system-reserved를 cgroup으로 강제하려면 따로 켜야 하는데, 문서는 그 전에 충분히 프로파일링하라고 적는다.", "Allocatable은 kubectl describe node의 Allocatable 항목에 그대로 나온다. Capacity와 다르면 예약이 걸려 있다는 뜻이다."]}
           />
           {code("allocatable-example", "문서의 Allocatable 예시")}
@@ -131,7 +132,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
         </section>
 
         <section id="names" data-teach-level="2" className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">5. requests와 limits는 Pod의 자원을 정하고 Allocatable은 노드가 내줄 수 있는 양을 나타낸다</h2>
+          <h2 className="mb-6 text-2xl font-bold">5. Pod의 requests·limits와 노드의 Allocatable은 어떻게 다를까?</h2>
           <ShortExplainer spec={NAMES_LEAD_SHORT} />
           <div className={prose}>
             <p>앞에서 본 숫자에 표준 이름을 붙여 보자. 컨테이너가 확보해 달라는 양이 requests로, scheduler의 Filter 단계와 노드 장부에만 쓰인다. 컨테이너가 넘을 수 없는 양인 limits는 kubelet이 cgroup에 쓰고, 노드가 Pod 전체에 내주는 양인 Allocatable은 Capacity에서 예약과 eviction 하한을 뺀 값이다.</p>
@@ -149,7 +150,7 @@ export default function KubernetesRequestsLimitsAllocatableQosArticle() {
         </section>
 
         <section id="cpu-throttle" data-teach-level="3" data-calculation-explained className="scroll-mt-20">
-          <h2 className="mb-6 text-2xl font-bold">6. CPU 한도 500m은 100ms마다 50ms이고 스레드 4개가 동시에 쓰면 12.5ms 만에 소진된다</h2>
+          <h2 className="mb-6 text-2xl font-bold">6. 스레드 4개를 동시에 돌리면 왜 CPU 시간 50ms가 12.5ms 만에 끝날까?</h2>
           <ThrottlePeriodViz />
           <div className={prose}>
             <p>

@@ -22,7 +22,7 @@ function isTextEditingTarget(target: EventTarget | null) {
 function isInteractiveTarget(target: EventTarget | null) {
   return (
     target instanceof HTMLElement &&
-    Boolean(target.closest('button, a, [role="button"], [role="link"]'))
+    Boolean(target.closest('button, a, summary, [role="button"], [role="link"]'))
   );
 }
 
@@ -83,7 +83,8 @@ export function useAnimatedScenes(
   const [reducedMotion, setReducedMotion] = useState(false);
   const generatedPlaybackId = useId();
   const playbackId = options.playbackId ?? generatedPlaybackId;
-  const activeRef = useRef(active);
+  // 높이를 잴 때만 그림을 바꾼다. 선택한 장면과 조작부의 초점, 안쪽 스크롤은 유지한다.
+  const [measuring, setMeasuring] = useState<number | null>(null);
   const reservedRef = useRef({ controlsTop: 0, height: 0 });
 
   /** 현재 장면이 짧아도 조작부와 frame이 가장 큰 장면의 자리에 머물도록 빈 공간을 예약합니다. */
@@ -112,10 +113,6 @@ export function useAnimatedScenes(
     root.style.minHeight = `${reserved.height}px`;
   }, [playbackId, scenesStacked]);
 
-  useEffect(() => {
-    activeRef.current = active;
-  }, [active]);
-
   useLayoutEffect(reserveStage, [active, reserveStage]);
 
   useEffect(() => {
@@ -134,17 +131,16 @@ export function useAnimatedScenes(
       frame = requestAnimationFrame(() => {
         const width = root.getBoundingClientRect().width;
         if (disposed || width === 0) return;
-        const current = activeRef.current;
         const reserved = { controlsTop: 0, height: 0 };
         // rAF 안의 동기 렌더라 그려지기 전에 원래 장면으로 돌아옵니다.
         for (let scene = 0; scene < length; scene += 1) {
-          flushSync(() => setActiveState(scene));
+          flushSync(() => setMeasuring(scene));
           const natural = measureNaturalStage(root, stage.controls);
           reserved.controlsTop = Math.max(reserved.controlsTop, natural.controlsTop);
           reserved.height = Math.max(reserved.height, natural.height);
         }
         reservedRef.current = reserved;
-        flushSync(() => setActiveState(current));
+        flushSync(() => setMeasuring(null));
         reserveStage();
         measured = true;
         measuredWidth = width;
@@ -265,7 +261,8 @@ export function useAnimatedScenes(
 
   return {
     playbackId,
-    active,
+    active: measuring ?? active,
+    controlActive: measuring === null ? undefined : active,
     playing,
     reducedMotion,
     setActive,

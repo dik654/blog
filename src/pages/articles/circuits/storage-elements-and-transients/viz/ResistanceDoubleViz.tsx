@@ -5,12 +5,12 @@ import SceneShell from "./SceneShell";
  * RC: v=5(1−e^(−t/RC)) V, τ 1 ms → 2 ms, 최종 5 V. τ에서 3.16 V.
  * RL: i=(5/R)(1−e^(−Rt/L)) mA, τ 1 ms → 0.5 ms, 최종 5 mA → 2.5 mA. τ에서 3.16 mA → 1.58 mA.
  */
-const PW = 170;
-const PH = 150;
+const PW = 174;
+const PH = 160;
 const PX0 = 30;
 const PX1 = 162;
 const PY0 = 122;
-const PY1 = 18;
+const PY1 = 24;
 const T_MAX = 4;
 
 const px = (ms: number) => PX0 + (ms / T_MAX) * (PX1 - PX0);
@@ -28,14 +28,12 @@ const SCENES = [
 ] as const;
 
 function Panel({
-  ox,
   title,
   unit,
   showTwo,
   finalTwo,
   tauTwo,
 }: {
-  ox: number;
   title: string;
   unit: string;
   showTwo: boolean;
@@ -43,8 +41,8 @@ function Panel({
   tauTwo: number;
 }) {
   return (
-    <g transform={`translate(${ox} 0)`}>
-      <text x={PX0} y={10} fontSize={12} fontWeight={700} fill="#334155">{title}</text>
+    <svg className="mx-auto h-auto w-full max-w-[296px]" viewBox={`0 0 ${PW} ${PH}`} role="img" aria-label={`${title} (${unit}), 1 kΩ일 때 시간 상수 1 ms${showTwo ? `, 2 kΩ일 때 ${tauTwo} ms` : ""}`}>
+      <text x={PX0} y={15} fontSize={12} fontWeight={700} fill="#334155">{title}</text>
       {[0, 1, 2, 3, 4].map((ms) => (
         <text key={ms} x={px(ms)} y={PY0 + 14} textAnchor="middle" fontSize={11} fill="#64748b">{ms}</text>
       ))}
@@ -65,7 +63,7 @@ function Panel({
           <text x={px(tauTwo) + 4} y={PY0 - 4} fontSize={11} fontWeight={700} fill="#b45309">τ {tauTwo} ms</text>
         </>
       )}
-    </g>
+    </svg>
   );
 }
 
@@ -74,17 +72,17 @@ export default function ResistanceDoubleViz() {
     <SceneShell
       eyebrow="저항만 두 배로"
       title="같은 저항 증가, 반대로 움직이는 두 시간 상수"
-      description="왼쪽은 1 µF 축전기 전압, 오른쪽은 1 H 인덕터 전류다(가정). 실선은 1 kΩ, 점선은 2 kΩ이고, 점은 최종값의 63.2%에 닿는 시각 τ를 가리킨다."
+      description="첫 그래프는 1 µF 축전기의 전압, 둘째는 1 H 인덕터의 전류다. 실선은 1 kΩ, 점선은 2 kΩ이고, 점은 최종값의 63.2%에 닿는 시각 τ를 가리킨다."
       note="두 회로의 1 ms는 일부러 같게 고른 가정이며, 이상적인 부품과 5 V 계단 전원을 둔다."
       ariaLabel="저항을 1킬로옴에서 2킬로옴으로 늘렸을 때 RC 전압과 RL 전류의 시간 변화 비교"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
         return (
-          <svg viewBox={`0 0 ${PW * 2 + 8} ${PH}`} className="mx-auto h-auto w-full max-w-[600px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
-            <Panel ox={0} title="RC · 축전기 전압" unit="V" showTwo={scene.rc2} finalTwo={5} tauTwo={2} />
-            <Panel ox={PW + 8} title="RL · 인덕터 전류" unit="mA" showTwo={scene.rl2} finalTwo={2.5} tauTwo={0.5} />
-          </svg>
+          <div className="mx-auto grid max-w-[600px] grid-cols-[repeat(auto-fit,minmax(min(100%,13.25rem),1fr))] gap-2">
+            <Panel title="RC · 축전기 전압" unit="V" showTwo={scene.rc2} finalTwo={5} tauTwo={2} />
+            <Panel title="RL · 인덕터 전류" unit="mA" showTwo={scene.rl2} finalTwo={2.5} tauTwo={0.5} />
+          </div>
         );
       }}
     />

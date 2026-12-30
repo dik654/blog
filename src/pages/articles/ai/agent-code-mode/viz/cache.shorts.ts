@@ -40,8 +40,8 @@ export const SEARCH_CACHE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "40번",
-      title: "캐시를 켜도 약 6.4배 싸다",
-      subtitle: "정의 몫만 환산한 값",
+      title: "캐시를 써도 전부 싣는 비용이 약 6.4배다",
+      subtitle: "정의와 안내 비용을 기본 단가로 환산",
       diagram: {
         nodes: [PREFIX("쓰기 뒤 읽기"), BODY("450도 읽기"), { id: "all", label: "전부 싣기", role: "51,263.1", x: C[1], y: R[0], tone: "warn" }, { id: "few", label: "찾아 싣기", role: "7,958.1", x: C[1], y: R[1], tone: "accent" }],
         edges: [{ from: "prefix", to: "body" }],
@@ -49,7 +49,7 @@ export const SEARCH_CACHE_SHORT: ShortExplainerSpec = {
         highlight: ["few"],
       },
       takeaway: "**찾아 싣기**는 51,263.1을 7,958.1로 줄인다",
-      narration: "5분 수명 캐시를 켠 40번 요청의 정의 몫은 전부 싣기 51,263.1, 찾아 싣기 7,958.1이다. 값과 별개로 창의 8,400 token 자리가 비어 일에 쓰인다. 두 값의 차이는 약 6.4배다.",
+      narration: "5분 수명 캐시를 쓴 40번의 요청에서 정의와 안내의 환산 비용은 전부 싣기 51,263.1토큰, 찾아 싣기 7,958.1토큰이다. 전부 싣는 비용이 약 6.4배다. 창에는 8,400토큰만큼 자리가 더 남는다.",
       mentions: ["전부 싣기", "찾아 싣기", "6.4배"],
       textOnly: ["캐시 앞부분"],
     },

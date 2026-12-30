@@ -6,7 +6,8 @@ const arrowIcon = { size: 18, strokeWidth: 1.5, absoluteStrokeWidth: true, "aria
 
 export function AnimatedSceneControls({
   labels,
-  active,
+  active: rendered,
+  controlActive: active = rendered,
   playing,
   reducedMotion,
   setActive,
@@ -18,6 +19,8 @@ export function AnimatedSceneControls({
 }: {
   labels: readonly string[];
   active: number;
+  /** 그림 높이를 재는 동안에도 독자가 선택한 장면을 표시한다. */
+  controlActive?: number;
   playing: boolean;
   reducedMotion: boolean;
   setActive: (value: number) => void;
@@ -41,14 +44,60 @@ export function AnimatedSceneControls({
     next?.focus({ preventScroll: true });
   }, [active, reducedMotion, labels.length]);
 
+  // 폭이 바뀔 때 위쪽 문단이 다시 줄을 나누면 초점이 그대로여도 버튼은 화면 밖에 놓일 수 있다.
+  const focusY = useRef(0);
+  useLayoutEffect(() => {
+    let width = window.innerWidth;
+    let frame = 0;
+    function reveal() {
+      const button = focused.current;
+      if (!button || button !== document.activeElement || !button.matches(":focus-visible")) return;
+      if (Math.abs(window.scrollY - focusY.current) > 1) return; // 이미 다른 곳을 읽고 있다.
+      const bar = document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0;
+      const box = button.getBoundingClientRect();
+      if (box.top < bar || box.bottom > window.innerHeight) {
+        window.scrollBy({ top: (box.top + box.bottom - bar - window.innerHeight) / 2, behavior: "instant" });
+        focusY.current = window.scrollY;
+      }
+    }
+    function resize() {
+      if (width === window.innerWidth) return;
+      width = window.innerWidth;
+      if (!focused.current) return;
+      cancelAnimationFrame(frame);
+      // 새 버튼 줄이 나타나고 그림 높이를 다시 잰 뒤에 맞춘다.
+      frame = requestAnimationFrame(() => { frame = requestAnimationFrame(reveal); });
+    }
+    window.addEventListener("resize", resize);
+    return () => {
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     <div
       data-viz-controls
       onFocus={(event) => {
-        if (event.target instanceof HTMLButtonElement) focused.current = event.target;
+        if (!(event.target instanceof HTMLButtonElement)) return;
+        focused.current = event.target;
+        focusY.current = window.scrollY;
       }}
       onBlur={(event) => {
-        if (event.target instanceof HTMLButtonElement && !event.target.disabled) focused.current = null;
+        const button = event.target;
+        if (!(button instanceof HTMLButtonElement) || button.disabled) return;
+        focused.current = null;
+        // 화면 폭이 바뀌어 누르던 줄이 사라졌을 때만 같은 그림의 새 조작부로 이어 간다.
+        if (event.relatedTarget || button.getClientRects().length || !button.isConnected) return;
+        const mobile = button.closest("[data-viz-mobile-controls]");
+        const row = event.currentTarget.querySelector(mobile ? "[data-viz-desktop-controls]" : "[data-viz-mobile-controls]");
+        if (!row?.getClientRects().length) return;
+        const play = button.matches("[data-viz-step],[aria-pressed]") ? null
+          : row.querySelector<HTMLButtonElement>("button:not([aria-pressed]):not([data-viz-step]):enabled");
+        const selected = row.querySelector<HTMLButtonElement>("button[aria-pressed=true],button[data-viz-step]:last-child:enabled");
+        const previousY = focusY.current;
+        (play ?? selected ?? row.querySelector<HTMLButtonElement>("button[data-viz-step]:enabled"))?.focus({ preventScroll: true });
+        focusY.current = previousY;
       }}
       data-viz-live-only
       className={`z-20 mt-auto w-full shrink-0 ${compact ? "" : "sm:min-h-[6.75rem] sm:border-t sm:border-border sm:pt-4"} ${className}`}

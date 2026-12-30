@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { articlePositions, chapterChecks } from "./lib/book-positions.mjs";
+import { articlePositions, chapterChecks, zoomPathIssues } from "./lib/book-positions.mjs";
 
 const position = { input: "입력값", label: "합산", output: "합계" };
 const chapter = {
@@ -32,4 +32,27 @@ test("위치 정보가 없거나 현재 칸이 비어 있으면 등록 여부와
     const incomplete = articlePositions(flows, { "map/extra": { position: { ...position, [k]: " " } } });
     assert.throws(() => chapterChecks(["map/extra"], incomplete, { map: { extra: {} } }), /map\/extra/);
   }
+});
+
+test("확대 경로는 한 단계씩 이어지고 같은 그림의 장면을 넘겨도 바뀌지 않는다", () => {
+  const entry = (layer, target, ...paths) => ({
+    layer,
+    scenes: [{ target }],
+    spec: { scenes: paths.map((path) => ({ diagram: { zoom: { path } } })) },
+  });
+  const volume = ["첫 권"];
+  const part = [...volume, "계산"];
+  const path = [...part, "더하기"];
+  const entries = {
+    "volume:one": entry("volume", "sum", volume),
+    "part:sum": entry("part", "add", part),
+    "chapter:add": entry("chapter", "two-numbers", path, path),
+  };
+  assert.deepEqual(zoomPathIssues(entries), []);
+  const issues = (...paths) => zoomPathIssues({ ...entries, "chapter:add": entry("chapter", "two-numbers", ...paths) }).join(" ");
+  assert.match(issues(part), /이름 3개/);
+  assert.match(issues(["첫 권", "그리기", "더하기"]), /부모 그림/);
+  assert.match(issues([...part, " "]), /이름 3개/);
+  assert.match(issues(path, [...part, "빼기"]), /장면을 넘기면/);
+  assert.match(issues(path, undefined), /장면을 넘기면/);
 });

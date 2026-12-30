@@ -43,11 +43,60 @@ function Op({ x, text }: { x: number; text: string }) {
   return <text x={x} y={84} textAnchor="middle" fontSize={13} fill={SLATE}>{text}</text>;
 }
 
+/** 좁은 화면에서는 먼저 곱할 두 행렬을 괄호로 묶고 그 결과를 아래에 둔다. */
+function MobileOrder({ isA, description }: { isA: boolean; description: string }) {
+  const ink = isA ? "#92400e" : "#075985";
+  const left = isA ? 12 : 84;
+  const right = left + 152;
+  // 실제 차원과 구분해 두 변의 그림상 길이를 정한다.
+  const nSide = 38;
+  const dSide = 12;
+  const size = isA ? nSide : dSide;
+  const top = 130 - size / 2;
+  const factors = [
+    { x: 40, label: "φ(Q)", dims: "n×d", w: dSide, h: nSide, selected: isA },
+    { x: 124, label: "φ(K)ᵀ", dims: "d×n", w: nSide, h: dSide, selected: true },
+    { x: 208, label: "V", dims: "n×d", w: dSide, h: nSide, selected: !isA },
+  ];
+  return (
+    <svg width="100%" viewBox="0 0 248 153" className="mx-auto h-auto max-w-[300px] sm:hidden" role="img" aria-label={description} fontSize={15} textAnchor="middle" fill="#334155">
+      <rect x={left} y={4} width={right - left} height={86} rx={8} fill={ink} fillOpacity={0.05} />
+      <path d={`M${left + 8} 4 Q${left - 8} 47 ${left + 8} 90 M${right - 8} 4 Q${right + 8} 47 ${right - 8} 90`} fill="none" stroke={ink} strokeWidth={1.25} />
+      {factors.map(({ x, label, dims, w, h, selected }) => (
+        <g key={label} fill={selected ? ink : "#475569"}>
+          <text x={x} y={19} fontWeight={700}>{label}</text>
+          <rect x={x - w / 2} y={45 - h / 2} width={w} height={h} rx={2} fillOpacity={0.14} stroke={selected ? ink : SLATE} />
+          <text x={x} y={82}>{dims}</text>
+        </g>
+      ))}
+      <text x={73} y={50}>×</text>
+      <text x={175} y={50}>×</text>
+      <g fill="none" stroke={ink} strokeWidth={1.25}>
+        <path d={`M${left + 8} 90 H${right - 8}`} strokeDasharray="4 3" />
+        <path d={`M${(left + right) / 2} 90 V99 H44 V${top - 4} m-4 -6 l4 6 4 -6`} />
+      </g>
+      <rect x={44 - size / 2} y={top} width={size} height={size} rx={2} fill={ink} fillOpacity={0.14} stroke={ink} />
+      <text x={85} y={124} textAnchor="start" fill={ink} fontWeight={700}>중간 결과 {isA ? "n×n" : "d×d"}</text>
+      <text x={85} y={144} textAnchor="start">{isA ? "n과 함께 커진다" : "n과 무관하다"}</text>
+    </svg>
+  );
+}
+
 function OrderDiagram({ order }: { order: "A" | "B" }) {
   const isA = order === "A";
+  const description = isA ? "φ(Q)와 φ(K)ᵀ를 먼저 곱해 n×n 표를 만드는 순서" : "φ(K)ᵀ와 V를 먼저 곱해 d×d 행렬을 만드는 순서";
+  return (
+    <>
+      <MobileOrder isA={isA} description={description} />
+      <DesktopOrder isA={isA} description={description} />
+    </>
+  );
+}
+
+function DesktopOrder({ isA, description }: { isA: boolean; description: string }) {
   const color = isA ? AMBER : SKY;
   return (
-    <svg viewBox="0 0 360 170" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={isA ? "φ(Q)와 φ(K)ᵀ를 먼저 곱해 n×n 표를 만드는 순서" : "φ(K)ᵀ와 V를 먼저 곱해 d×d 행렬을 만드는 순서"}>
+    <svg viewBox="0 0 360 170" className="mx-auto hidden h-auto w-full max-w-[560px] sm:block" role="img" aria-label={description}>
       <rect x={isA ? 28 : 70} y={22} width={isA ? 150 : 146} height={112} rx={6} fill="none" stroke={color} strokeWidth={1.25} strokeDasharray="4 3" />
       <text x={isA ? 103 : 143} y={16} textAnchor="middle" fontSize={10} fontWeight={700} fill={color}>먼저 곱하는 묶음</text>
       <Matrix x={36} y={30} w={20} h={100} label="φ(Q)" dims="n×d" color={isA ? color : SLATE} />
@@ -63,8 +112,8 @@ function OrderDiagram({ order }: { order: "A" | "B" }) {
         </>
       ) : (
         <>
-          <line x1={222} x2={244} y1={80} y2={80} stroke={LINE} strokeWidth={1} />
-          <path d="M240 76 L246 80 L240 84" fill="none" stroke={LINE} strokeWidth={1} />
+          <line x1={222} x2={286} y1={80} y2={80} stroke={LINE} strokeWidth={1} />
+          <path d="M282 76 L288 80 L282 84" fill="none" stroke={LINE} strokeWidth={1} />
         </>
       )}
       {isA ? (
@@ -114,9 +163,9 @@ function GrowthTable() {
 export default function KernelOrderViz() {
   return (
     <SceneShell
-      eyebrow="곱셈 순서 바꾸기"
-      title="괄호 위치만 옮겨도 중간 결과가 n×n에서 d×d로 바뀐다"
-      description="n은 token(=query) 수, d는 feature 차원(여기서는 128)이다. φ는 Q와 K를 양수 값으로 바꿔 내적이 유사도 역할을 하게 만드는 kernel feature map이다. 도형은 행렬의 모양만 나타내며 크기 비율은 축척이 아니다."
+      eyebrow="곱셈 순서"
+      title="어느 두 행렬을 먼저 곱할까?"
+      description="n은 토큰 수이고 특징 차원 d는 128이다. φ는 질의와 키를 양수인 특징 벡터로 바꾼다. 행렬의 가로와 세로는 차원을 나타낸다. 칸의 크기는 실제 비율과 다르다."
       ariaLabel="φ(Q)·φ(K)ᵀ·V를 묶는 두 순서와 중간 결과 크기 비교"
       scenes={SCENES}
       render={(active) => (

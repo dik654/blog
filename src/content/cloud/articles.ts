@@ -694,10 +694,10 @@ export const cloudArticles: Article[] = [
     sections: [
       { id: "overview", title: "1. CPU가 82% 놀고 있는 노드에 Pod는 왜 Pending으로 남을까" },
       { id: "black-box", title: "2. 같은 YAML의 두 숫자, 읽는 쪽은 따로" },
-      { id: "allocatable", title: "3. 32Gi·16 CPU 노드가 Pod에 내주는 몫, 28.5Gi·14.5 CPU" },
+      { id: "allocatable", title: "3. 32Gi·16 CPU 노드가 Pod에 내주는 몫, 약 28.5Gi와 14.5 CPU" },
       { id: "scheduling-sum", title: "4. CPU 사용률이 18%여도 requests의 합이 한도에 이르면 Pod는 Pending으로 남는다" },
-      { id: "names", title: "5. requests와 limits는 Pod의 자원을 정하고 Allocatable은 노드가 내줄 수 있는 양을 나타낸다" },
-      { id: "cpu-throttle", title: "6. CPU 한도 500m은 100ms마다 50ms이고 스레드 4개가 동시에 쓰면 12.5ms 만에 소진된다" },
+      { id: "names", title: "5. Pod의 requests·limits와 노드의 Allocatable은 어떻게 다를까?" },
+      { id: "cpu-throttle", title: "6. 스레드 4개를 동시에 돌리면 왜 CPU 시간 50ms가 12.5ms 만에 끝날까?" },
       { id: "memory-limit", title: "7. 메모리 한도를 넘은 직후가 아니라 나중에 종료 코드 137이 나타날 수 있는 이유" },
       { id: "eviction-order", title: "8. 노드에 자원이 부족할 때 요청량을 초과한 Pod와 QoS의 관계" },
       { id: "admission", title: "9. Deployment가 있어도 등록 요청이 403으로 거절되면 Pod가 만들어지지 않는다" },

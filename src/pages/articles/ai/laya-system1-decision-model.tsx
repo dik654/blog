@@ -300,7 +300,7 @@ export default function LayaSystem1DecisionModelArticle() {
               proper한 목표로 학습했다고 결과 모델이 보정되어 있다는 보장은 없다. 카드는 출시 checkpoint가 과신한다고 적으며, 질문 유형과 선택지 수의 칸마다 temperature 하나를 다시 맞추면 English의 평균 ECE가 0.466에서 0.081로, multilingual은 0.314에서 0.106으로 내려간다고 보고한다.
             </p>
             <p>
-              temperature T는 softmax 전에 logit을 나누는 수다. noul:2 칸의 T는 1.983이라 logit 차이 2.0이 1.008로 줄고, 예일 확률은 0.881에서 0.733으로 내려가는 셈이다. calibrate.py는 보정 표본의 음의 log 우도를 가장 작게 만드는 T를 LBFGS로 찾아 0.5~5 범위로 자른다. 일반적인 temperature scaling은{" "}
+              temperature T는 softmax 전에 logit을 나누는 수다. 앞에서 1.983으로 줄여 쓴 noul:2 칸의 T는 설정 파일에서 약 1.9834다. 이 값으로 logit 차이 2.0을 나누면 약 1.008이다. 여기에 시그모이드를 적용하면 예일 확률은 0.881에서 0.733으로 내려간다. calibrate.py는 보정 표본의 음의 log 우도를 가장 작게 만드는 T를 LBFGS로 찾아 0.5~5 범위로 자른다. 일반적인 temperature scaling은{" "}
               <Link to="/cs/ai/image-probability-decisions#temperature">이미지 확률 판단</Link>에서 다룬다.
             </p>
             <p>
@@ -309,11 +309,11 @@ export default function LayaSystem1DecisionModelArticle() {
           </div>
           <CalculationWalkthrough
             title="temperature와 ECE"
-            question="T = 1.983은 확률을 얼마나 낮추며, 보정이 잘 됐는지는 어떻게 잴까?"
+            question="온도 T가 약 1.9834이면 확률을 얼마나 낮추며, 보정이 잘 됐는지는 어떻게 잴까?"
             scope="noul 질문 하나와 답 10개짜리 가상의 묶음이다. ECE 칸은 코드처럼 15개지만 예에서는 두 칸만 찬다. (가정)"
             steps={[
               { label: "보정 전", expression: "σ(2.0)", result: "0.881", reason: "yes와 no의 logit 차이 2.0을 sigmoid에 넣은 값이다." },
-              { label: "T로 나누기", expression: "2.0 ÷ 1.983", result: "1.008", reason: "noul:2 칸의 출시 temperature다." },
+              { label: "T로 나누기", expression: "2.0 ÷ 1.9834", result: "약 1.008", reason: "noul:2 칸의 출시 temperature다." },
               { label: "보정 후", expression: "σ(1.008)", result: "0.733", reason: "확신이 0.881에서 0.733으로 내려간다." },
               { label: "ECE 첫 칸", expression: "0.5 × |0.95 − 0.6|", result: "0.175", reason: "답 10개 중 5개가 평균 확신 0.95인데 3개만 맞았다." },
               { label: "ECE 둘째 칸", expression: "0.5 × |0.65 − 0.6|", result: "0.025", reason: "나머지 5개는 평균 확신 0.65에 3개가 맞았다." },

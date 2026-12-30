@@ -42,6 +42,6 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     scene("나눠 주기", "정답 1을 0.925로 낮춘다", "1절 · 네 class", "정답은 c₂", [["smoothing", "ε=0.1"]], "**smoothing**이 질량을 조금 나눠 준다", "자료 한 행의 정답 c₂가 1이던 target은 smoothing으로 0.925가 되고 나머지는 0.025씩 받는다.", ["smoothing"], ZOOM),
     scene("더하기", "one-hot 90%에 균등 10%를 더한다", "2절 · ỹ 만들기", "one-hot", [["smoothing", "ε=0.1"], ["ỹ", "합은 1"]], "**ỹ**는 정답에도 ε/K를 얹는다", "자료 한 행의 one-hot을 0.9로 남기고 균등분포 0.1을 더하면 ỹ는 (.025,.925,.025,.025)다.", ["ỹ"], ZOOM),
     scene("손실", "네 class의 log 확률이 모두 들어간다", "3절 · 가중합", "model 확률", [["smoothing", "ε=0.1"], ["ỹ", "합은 1"], ["cross-entropy", "네 항을 합함"]], "**cross-entropy**가 target 질량으로 가중한다", "자료 한 행의 cross-entropy는 정답 항뿐 아니라 나머지 세 class의 -log p에도 0.025를 곱해 더한다.", ["cross-entropy"], ZOOM),
-    scene("겹치기", "Mixup 뒤에는 최종 target을 다시 셈", "4절 · λ=0.7", "두 sample", [["smoothing", "ε=0.1"], ["ỹ", "합은 1"], ["cross-entropy", "네 항을 합함"], ["Mixup", "(.655,.295)"]], "**Mixup**으로 섞은 target에 smoothing을 건다", "자료 한 행과 다른 sample의 target을 Mixup으로 0.7 대 0.3으로 섞은 뒤 smoothing하면 (.655,.295,.025,.025)다.", ["Mixup"], ZOOM),
+    scene("겹치기", "Mixup 뒤에 정답 분포를 다시 계산한다", "4절 · λ=0.7", "두 sample", [["smoothing", "ε=0.1"], ["ỹ", "합은 1"], ["cross-entropy", "네 항을 합함"], ["Mixup", "앞 둘 .655·.295"]], "**Mixup**으로 섞은 target에 smoothing을 건다", "두 표본의 정답을 Mixup으로 0.7 대 0.3으로 섞는다. 여기에 ε=0.1로 스무딩을 적용하면 (.655,.295,.025,.025)가 된다.", ["Mixup"], ZOOM),
   ],
 };

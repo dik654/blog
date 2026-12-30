@@ -1,6 +1,6 @@
 // 장면 1 overview, 장면 2 spray-who-reorders, 장면 3 scheduled-fabric, 장면 4 same-diagnosis-opposite-answers,
 // 장면 5 which-layer-open, 장면 6 inference-and-limits
-// 장 흐름 between-servers의 "혼잡 제어" 칸에서 갈라지는 글. 숫자는 본문의 가정 값과 당사자 측정값이다.
+// 장 흐름 between-servers의 "망 기초" 칸에서 갈라지는 글. 숫자는 본문의 가정 값과 당사자 측정값이다.
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
@@ -16,14 +16,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "서버 16대를 잇는 선택이 갈린다",
       subtitle: "1절 · 같은 진단",
       diagram: {
-        nodes: [N("n0", "혼잡 제어", "갈라짐", C[0], R[0], "muted"), N("n1", "서버 16대", "이더넷", C[1], R[0]), N("n2", "큰 흐름", "한쪽 쏠림", C[1], R[1], "warn")],
+        nodes: [N("n0", "망 기초", "갈라짐", C[0], R[0], "muted"), N("n1", "서버 16대", "이더넷", C[1], R[0]), N("n2", "큰 흐름", "한쪽 쏠림", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
       takeaway: "**큰 흐름**이 해시로 쏠린다는 진단은 같다",
-      narration: "서버 16대를 이더넷으로 연결한 사례로 혼잡 제어 방식을 비교한다. 큰 흐름이 한쪽으로 쏠린다는 진단은 회사마다 비슷하다.",
-      mentions: ["혼잡 제어", "서버 16대", "큰 흐름"],
+      narration: "망 기초에서 본 흐름을 따라 GPU 서버 16대를 이더넷으로 잇는다고 가정한다. 큰 흐름이 한쪽에 몰릴 때 각 회사가 스위치나 NIC, 전송 방식 중 무엇을 바꿨는지 비교한다.",
+      mentions: ["망 기초", "서버 16대", "큰 흐름"],
     },
     {
       label: "살포",

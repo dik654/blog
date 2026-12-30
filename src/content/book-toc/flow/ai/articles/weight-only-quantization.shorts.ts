@@ -34,7 +34,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "출력 차이",
-      title: "같은 0.04가 채널에 따라 10배다",
+      title: "가중치 오차는 0.04로 같아도 출력 오차는 10배 차이 난다",
       subtitle: "2절 · 첫 channel 입력 10",
       diagram: {
         nodes: [W("4-bit로", "muted"), A("10과 1 (가정)", "accent"), E("10 × 0.04")],
@@ -45,7 +45,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["e"],
       },
       takeaway: "오차는 **출력 차이**로 재야 채널이 구분된다",
-      narration: "입력이 10과 1인 channel에 같은 weight 오차 0.04가 있으면 출력 차이는 0.4와 0.04로 10배 벌어진다. 그래서 XW와 XŴ를 견준다.",
+      narration: "두 채널의 입력이 각각 10과 1이라고 하자. 가중치 오차는 0.04로 같아도 출력 차이는 각각 0.4와 0.04로 10배 차이 난다. 그래서 양자화 전후의 출력 XW와 XŴ를 견준다.",
       mentions: ["출력 차이"],
     },
     {

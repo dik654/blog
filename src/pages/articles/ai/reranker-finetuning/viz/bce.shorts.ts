@@ -8,7 +8,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  */
 const POS: ShortNode = { id: "pos", label: "정답 쌍", role: "로짓 1.0", x: C[0], y: R[0], tone: "accent" };
 const NEG: ShortNode = { id: "neg", label: "음성 다섯", role: "−2 −1 0.5 0 −3", x: C[1], y: R[0], tone: "warn" };
-const POSLOSS: ShortNode = { id: "posloss", label: "정답 손실", role: "5 × 0.313", x: C[0], y: R[1], tone: "accent" };
+const POSLOSS: ShortNode = { id: "posloss", label: "정답 손실", role: "5 × 0.31326…", x: C[0], y: R[1], tone: "accent" };
 const NEGLOSS: ShortNode = { id: "negloss", label: "음성 손실", role: "합 2.156", x: C[1], y: R[1], tone: "warn" };
 const TOTAL: ShortNode = { id: "total", label: "전체", role: "합 3.722", x: C[0], y: R[2], tone: "base" };
 const HARD: ShortNode = { id: "hard", label: "센 음성", role: "0.974, 26%", x: C[1], y: R[2], tone: "warn" };
@@ -38,7 +38,7 @@ export const BCE_SHORT: ShortExplainerSpec = {
         highlight: ["posloss", "negloss"],
       },
       takeaway: "정답 손실은 **1.566**, 음성 손실은 합 **2.156**이다",
-      narration: "정답 손실은 0.313에 가중 5를 곱해 1.566이고, 음성 다섯의 손실을 모두 더하면 2.156이다.",
+      narration: "정답 손실은 0.31326…에 가중치 5를 곱해 약 1.566이다. 음성 손실 다섯 개를 더하면 약 2.156이다.",
       mentions: ["정답 손실", "음성 손실"],
     },
     {

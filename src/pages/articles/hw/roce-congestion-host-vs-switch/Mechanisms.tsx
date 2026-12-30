@@ -25,7 +25,7 @@ export default function Mechanisms() {
             PFC에는 값이 따른다. 멈춤 요청이 상대에게 닿는 동안에도 패킷은 계속 들어오니 3절처럼 100KB를 따로 남겨 둬야 하고, 속도가 빠르고 케이블이 길수록 그 몫이 커진다. InfiniBand의 크레딧 방식에는 이 부담이 없는데, 왜 그런지는 7절에서 견주어 보자.
           </p>
           <p className="leading-7">
-            더 큰 문제는 멈춤의 단위다. PAUSE는 흐름이 아니라 포트와 우선순위 단위로 걸리니, 한 수신자로 몰린 흐름 때문에 같은 포트를 지나는 무관한 흐름까지 함께 멈춘다(victim flow). 또 여러 입력 포트가 한 출력으로 몰리면 포트 수대로 몫이 갈려 불공평해진다.
+            더 큰 문제는 멈춤의 단위다. PFC의 PAUSE는 포트와 우선순위별로 적용된다. 한 수신자로 몰린 흐름 때문에 같은 포트에서 같은 우선순위를 쓰는 다른 흐름도 멈춘다(victim flow). 또 여러 입력 포트가 한 출력으로 몰리면 포트 수대로 몫이 갈려 불공평해진다.
           </p>
           <p className="leading-7">
             두 한계는 DCQCN을 제안한 논문이 3단 Clos 시험망에서 직접 재현해 보인 것이다(저자 평가). PFC가 손실을 없애는 확실한 안전망이긴 해도 누가 혼잡을 만들었는지는 가리지 못하니, 그 위에 흐름 단위로 줄이는 장치가 얹힌 것이다.
@@ -34,7 +34,7 @@ export default function Mechanisms() {
       </section>
 
       <section id="ecn-dcqcn" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 방법 B: 표시를 받은 서버가 스스로 줄인다(ECN과 DCQCN)</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 방법 B: 수신자가 알리면 송신자가 속도를 줄인다(ECN과 DCQCN)</h2>
         <ShortExplainer spec={ROCE_ECN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

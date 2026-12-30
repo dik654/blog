@@ -5,7 +5,7 @@ import { chain } from "./branch-chain.ts";
 const route = chain({
   tag: "학습된 희소",
   question: "몇 칸을 읽어야 할까?",
-  zoom: { path: ["1권 이론", "넓히기", "긴 문맥"], origin: { x: 222, y: 99 } },
+  zoom: { path: ["1권 이론", "늘리고 바꾸기", "긴 문맥"], origin: { x: 222, y: 99 } },
   branch: true,
   nodes: [
     ["from", "창·희소", "15장의 칸"],

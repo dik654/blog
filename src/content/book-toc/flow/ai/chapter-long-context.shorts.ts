@@ -3,14 +3,14 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
 import { withBranches } from "./chapter-branches.ts";
 
 /**
- * 5부 15장 ‘긴 문맥을 감당하는 어텐션’ 흐름. 부 층 15장 칸(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로는 "1권 이론 › 넓히기 › 긴 문맥"이다.
+ * 5부 15장 ‘긴 문맥을 감당하는 어텐션’ 흐름. 부 층 15장 칸(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로는 "1권 이론 › 늘리고 바꾸기 › 긴 문맥"이다.
  * 장면 i ↔ 본문 절: 15.1 linear-attention-and-state-space-models, 15.2 sparse-windowed-attention-patterns (맨 앞 장면은 도입, target null).
  * 숫자는 모두 해당 글에 있는 값이다: 15.1은 d=128, 64K 토큰에서 어텐션 KV 32 MiB와 고정 state 64 KiB, state 원소 16,384개(128×128),
  * 15.2는 10×10 인과 마스크에서 전부 보면 55칸, 창이면 27칸, 창+전역이면 34칸, 32,768칸 중 4,096칸을 읽는 위치에서 키 수가 8분의 1.
  * 주인공 ‘토큰 기록’은 부 그림의 분홍 원(요청 하나)이 이 장에서 길게 쌓인 토큰들의 기록으로 이어진 것이다.
  * 기록을 압축할 때의 검색 한계가 두 번째 방법을 소개하는 계기다. 압축한 값을 창에 넣지는 않는다.
  */
-const ZOOM = { path: ["1권 이론", "넓히기", "긴 문맥"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["1권 이론", "늘리고 바꾸기", "긴 문맥"], origin: { x: 222, y: 99 } } as const;
 const REC = (role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: "rec", label: "토큰 기록", role, x: C[0], y: R[0], tone });
 const S1 = (tone: ShortNode["tone"] = "muted", role = "기록을 압축"): ShortNode => ({ id: "mix", label: "선형·SSM", role, x: C[1], y: R[0], tone });
 const S2 = (tone: ShortNode["tone"] = "muted", role = "볼 범위 제한"): ShortNode => ({ id: "win", label: "창·희소", role, x: C[1], y: R[1], tone });
@@ -23,11 +23,11 @@ export const LONG_CONTEXT_FLOW_SHORT: ShortExplainerSpec = {
     {
       label: "토큰 기록",
       title: "토큰 기록이 길어질수록 어텐션이 읽고 저장할 것이 불어난다",
-      subtitle: "장의 흐름: 기록을 압축하거나, 볼 범위를 제한한다",
+      subtitle: "차분 어텐션과 잠재 KV는 ‘토큰 기록’에서 갈라진다",
       diagram: { nodes: [REC("길게 쌓임"), S1(), S2()], zoom: ZOOM, highlight: ["rec"] },
       takeaway: "**토큰 기록**을 압축하거나 읽을 위치를 미리 정해 비용을 줄인다",
-      narration: "일반적인 어텐션은 토큰마다 키와 값을 남겨 놓고, 새 토큰을 만들 때 그 기록을 모두 읽는다. 토큰 기록이 길어질 때 비용을 줄이는 두 방법을 비교한다. 일정한 크기의 상태에 기록을 합칠 수도 있고, 기록에서 읽을 위치만 미리 정할 수도 있다.",
-      mentions: ["토큰 기록"],
+      narration: "일반 어텐션은 새 토큰을 만들 때마다 이전 토큰의 키와 값을 모두 읽는다. 기록을 한 상태에 모으거나 읽을 범위를 정하면 비용이 줄어든다. 토큰 기록에서 갈라진 차분 어텐션과 잠재 KV는 15.1절과 함께 읽는다.",
+      mentions: ["토큰 기록", "차분 어텐션", "잠재 KV"],
     },
     {
       label: "선형·SSM",

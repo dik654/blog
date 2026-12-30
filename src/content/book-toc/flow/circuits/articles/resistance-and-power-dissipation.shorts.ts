@@ -57,7 +57,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · 2를 1로",
       diagram: {
         nodes: [src(), first("6→7.2 mA"), left("3→2.4 mA"), right("3→4.8 mA")],
-        edges: [FEED, { from: "first", to: "right" }],
+        edges: [FEED, { from: "first", to: "left" }, { from: "first", to: "right" }],
         highlight: ["left"],
       },
       takeaway: "**왼쪽 2 kΩ**은 그대로인데 흐름이 줄었다",

@@ -171,7 +171,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "겹침",
       title: "70 Hz는 30 Hz와 같은 값을 남긴다",
       subtitle: "70 = 100 − 30",
-      diagram: { nodes: [f30, f70, rate, half], edges: [{ from: "rat", to: "hlf" }, { from: "f30", to: "rat" }, { from: "f70", to: "hlf" }], highlight: ["f30", "f70"] },
+      diagram: { nodes: [f30, f70, rate, half], edges: [{ from: "rat", to: "hlf" }, { from: "f30", to: "rat" }, { from: "f70", to: "rat" }], highlight: ["f30", "f70"] },
       takeaway: "**70 Hz**는 샘플에서 **30 Hz**로 보인다",
       narration: "경계 위 70 Hz는 30 Hz와 같은 샘플을 남기므로 ADC 앞에서 줄여야 한다.",
       mentions: ["70 Hz", "30 Hz"],

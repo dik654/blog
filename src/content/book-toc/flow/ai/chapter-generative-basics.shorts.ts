@@ -40,7 +40,7 @@ function scene(index: number, bundleRole: string, activeRole?: string) {
   return {
     nodes,
     edges,
-    pulses: last ? [{ from: last.from, to: last.to, kind: "request" as const }] : [],
+    pulses: last && last.dir !== "none" ? [{ from: last.from, to: last.to, kind: "request" as const }] : [],
     zoom: ZOOM,
     highlight: [SLOTS[index].id],
   };

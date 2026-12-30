@@ -17,7 +17,7 @@ export default function Opening() {
         <ShortExplainer spec={CACHE_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
-            실패한 테스트 하나를 고쳐 달라는 일이 40턴으로 길어졌다고 해 보자(설명용으로 구성한 가정 사례다). 청구서를 열면 모델이 쓴 글보다 모델에게 다시 읽힌 글이 압도적으로 많다.
+            실패한 테스트를 고치는 앞 장의 사례에서 첫 턴이 끝난 뒤의 요청 40번을 센다. 앞 장의 두 번째 요청이 여기서는 첫 번째다(가정). 청구서를 열면 모델이 쓴 글보다 모델에게 다시 읽힌 글이 압도적으로 많다.
           </p>
           <p className="leading-7">
             이유는 <Link to="/cs/ai/agent-loop-foundations#request-trace">1장</Link>에서 본 구조에 있다. 모델은 호출 사이에 기억이 없어서 내 코드가 지시와 도구 정의와 지금까지의 기록을 매 턴 통째로 다시 보내야 한다.
@@ -100,7 +100,7 @@ export default function Opening() {
       </section>
 
       <section id="small-case" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 40턴의 입력 합계가 1,268,160 token에서 환산 196,913으로 줄어든다</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 입력 1,268,160토큰에 캐시를 쓰면 기본 단가로 약 196,913토큰을 보낸 만큼 든다</h2>
         <ShortExplainer spec={CACHE_LEDGER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

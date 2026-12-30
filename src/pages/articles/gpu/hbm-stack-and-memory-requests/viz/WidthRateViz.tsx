@@ -40,7 +40,7 @@ export default function WidthRateViz() {
       ariaLabel="HBM3의 데이터 폭 1,024비트와 선당 8 Gb/s로 스택의 대역폭 상한을 구하는 과정"
       scenes={SCENES}
       render={(active) => (
-        <svg viewBox="0 0 360 168" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
+        <svg viewBox="0 0 360 178" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
           {active < 4 && <text x={X0 + BAR_W / 2} y={18} textAnchor="middle" fontSize={13} fontWeight={700} fill="#64748b">폭 = 데이터 선 1,024개</text>}
           {active < 4 && <line x1={X0} x2={X0 + BAR_W} y1={28} y2={28} stroke="#94a3b8" strokeWidth={1} />}
           {active === 0 && <Segments count={16} />}

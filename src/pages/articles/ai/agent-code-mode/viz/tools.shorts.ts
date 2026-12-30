@@ -40,7 +40,7 @@ export const TOOLS_AT_SCALE_SHORT: ShortExplainerSpec = {
     {
       label: "찾기",
       title: "정의는 창고에 두고 필요한 것만 싣는다",
-      subtitle: "모델이 검색 도구로 찾은 정의만 창에 들어온다",
+      subtitle: "기존 도구 넷과 검색 도구는 계속 둔다",
       diagram: {
         nodes: [
           MODEL("요청을 읽음"),
@@ -60,7 +60,7 @@ export const TOOLS_AT_SCALE_SHORT: ShortExplainerSpec = {
         highlight: ["search", "defs"],
       },
       takeaway: "앞부분 **1,104**에 찾은 3개 **450**만 더한다",
-      narration: "정의는 요청에 모두 담겨 가지만 창에는 들어가지 않고 정의 창고에 머문다. 모델이 검색 도구로 정의 3개를 찾으면 450 token만 창에 더해지고, 앞부분은 954에 검색 도구 150을 더한 1,104이다.",
+      narration: "앱은 요청에 정의를 모두 보내되 60개는 정의 창고에 둔다. 기존 954토큰에 검색 도구 150토큰을 더하면 앞부분은 1,104토큰이다. 모델이 찾은 정의 3개가 창에 450토큰을 더한다.",
       mentions: ["검색 도구", "정의 창고"],
     },
     {

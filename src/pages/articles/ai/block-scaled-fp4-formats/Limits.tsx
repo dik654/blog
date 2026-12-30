@@ -16,12 +16,12 @@ const SOURCES: ReadonlyArray<{ label: string; href: string; note: string }> = [
   {
     label: "Microscaling Data Formats for Deep Learning (arXiv 2310.10537)",
     href: "https://arxiv.org/html/2310.10537",
-    note: "표 1(블록 32, 배율 E8M0, MXFP4), 직접 변환 추론 결과(표 2·5·6)와 미세조정 뒤 결과를 확인. 요약 도구로 읽음",
+    note: "표 1(블록당 원소 32개, 배율 E8M0, MXFP4), 직접 변환 추론 결과(표 2·5·6)와 미세조정 뒤 결과를 확인. 요약 도구로 읽음",
   },
   {
     label: "NVIDIA, Introducing NVFP4 for Efficient and Accurate Low-Precision Inference",
     href: "https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/",
-    note: "블록 16, E4M3 배율, FP32 텐서 배율, 값 집합, 약 4.5비트, FP16 대비 3.5배·FP8 대비 1.8배, DeepSeek-R1-0528 FP8 대 NVFP4 벤치마크(공급자 주장)",
+    note: "블록당 원소 16개, E4M3 배율, FP32 텐서 배율, 값 집합, 약 4.5비트, FP16 대비 3.5배·FP8 대비 1.8배, DeepSeek-R1-0528 FP8 대 NVFP4 벤치마크(공급자 주장)",
   },
   {
     label: "NVIDIA, Optimizing Inference for Long Context and Large Batch Sizes with NVFP4 KV Cache",
@@ -123,7 +123,7 @@ export default function Limits() {
         >
           <div className={PROSE}>
             <p className="leading-7">
-              OCP 사양의 표(블록 크기와 형식 이름의 표 1)는 PDF에서 텍스트로 나오지 않아 읽지 못했고, 블록 32개는 마이크로스케일링 논문의 표와 NVIDIA 글로 확인했다. NVIDIA 글의 벤치마크와 KV 글의 그림 값은 요약 도구를 거쳐 읽은 근사다.
+              OCP 사양의 표(블록 크기와 형식 이름의 표 1)는 PDF에서 텍스트로 나오지 않아 읽지 못했고, 블록당 원소가 32개라는 점은 마이크로스케일링 논문의 표와 NVIDIA 글로 확인했다. NVIDIA 글의 벤치마크와 KV 글의 그림 값은 요약 도구를 거쳐 읽은 근사다.
             </p>
             <p className="leading-7">
               7B~14B에서 16비트 정확도의 95~98%를 회복한다는 제3자에 가까운 평가와 4비트 활성값을 보정하는 후속 연구는 원문을 열지 못해 본문에 쓰지 않았다. DeepSeek-V4가 FP4로 배포하는 체크포인트의 정밀도와 FP4 학습의 품질 영향은 읽은 범위(앞 10만 자)에 없었다.

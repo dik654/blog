@@ -2,8 +2,8 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /** 본문 대응: bits — 값당 비트와 27B 모델의 바이트(설명용 가정, 1GB = 10^9바이트). */
-const MX: ShortNode = { id: "mx", label: "표준 MX", role: "블록 32개", x: C[0], y: R[0], tone: "base" };
-const NV: ShortNode = { id: "nv", label: "NVFP4", role: "블록 16개", x: C[1], y: R[0], tone: "accent" };
+const MX: ShortNode = { id: "mx", label: "표준 MX", role: "블록당 값 32개", x: C[0], y: R[0], tone: "base" };
+const NV: ShortNode = { id: "nv", label: "NVFP4", role: "블록당 값 16개", x: C[1], y: R[0], tone: "accent" };
 
 export const FP4_BITS_SHORT: ShortExplainerSpec = {
   id: "fp4-bits-bytes",
@@ -12,7 +12,7 @@ export const FP4_BITS_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "표준",
-      title: "블록 32개면 4.25비트다",
+      title: "값 32개가 배율 하나를 나눠 쓰면 값당 4.25비트다",
       subtitle: "4 + 8/32",
       diagram: {
         nodes: [MX],
@@ -25,7 +25,7 @@ export const FP4_BITS_SHORT: ShortExplainerSpec = {
     },
     {
       label: "NVFP4",
-      title: "블록을 절반으로 줄이면 4.5비트다",
+      title: "값 16개가 배율 하나를 나눠 쓰면 값당 4.5비트다",
       subtitle: "4 + 8/16",
       diagram: {
         nodes: [MX, NV],

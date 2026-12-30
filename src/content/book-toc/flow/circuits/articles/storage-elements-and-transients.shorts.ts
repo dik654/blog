@@ -144,13 +144,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "감은 선을 넣으면 이어지는 것은 전류다",
       subtitle: "9절 · 저장 방식 교체",
       diagram: {
-        nodes: [SRC("5 V"), RES("저항 1 kΩ", "L/R=1 ms"), STO("인덕터", "L=1 H"), OUT("전류", "1 ms 3.16 mA"), A("mag", "자기장", "12.5 µJ")],
+        nodes: [SRC("5 V"), RES("저항 1 kΩ", "L/R=1 ms"), STO("인덕터", "L=1 H"), OUT("전류", "1 ms 3.16 mA"), A("mag", "자기장 에너지", "5 mA일 때 12.5 µJ")],
         edges: [...PATH, go("out", "mag")],
         zoom: ZOOM,
         highlight: ["sto", "mag"],
       },
       takeaway: "**인덕터**는 전류를 직전 값에서 이어 간다",
-      narration: "축전기 자리에 인덕터를 넣으면 자기장에 에너지가 쌓인다. 전류는 0에서 이어져 1 ms 뒤 3.16 mA가 된다.",
+      narration: "축전기 대신 인덕터를 넣으면 전류가 0에서 시작해 1 ms 뒤 3.16 mA가 된다. 오래 뒤 5 mA에 이르면 자기장에 12.5 µJ가 쌓인다.",
       mentions: ["인덕터", "자기장", "전류"],
       textOnly: ["축전기"], // 바꾸기 전 부품 이름이라 지금 그림에는 두지 않는다
     },

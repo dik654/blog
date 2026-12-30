@@ -10,7 +10,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * TP16이면 rank마다 27GiB, DCP16이면 약 1.7GiB, KDA state 약 414MiB, 약 2.5× 보고.
  * 질문 하나: 한 토큰은 과거·이전 층·전문가 사이를 어떻게 오가나?
  */
-const ZOOM = { path: ["1권 이론", "넓히기", "최신 모델 구조", "Kimi K3"], origin: { x: 222, y: 25 } } as const;
+const ZOOM = { path: ["1권 이론", "늘리고 바꾸기", "최신 모델 구조", "Kimi K3"], origin: { x: 222, y: 25 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

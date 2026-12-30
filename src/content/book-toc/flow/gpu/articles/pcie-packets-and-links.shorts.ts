@@ -73,10 +73,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "헤더", title: "패킷마다 붙는 덧붙임이 몫을 깎는다", subtitle: "덧붙임 24바이트는 가정",
-      diagram: diagram([buf("잘게 나뉜다"), node("x16", "x16 천장", "31.5GB/s", 1, 0), node("head", "덧붙임", "값 256에 24B", 0, 1, "warn"), node("net", "실제 몫", "약 28.8GB/s", 1, 1, "accent")], [{ from: "req", to: "head" }, { from: "x16", to: "net" }, { from: "head", to: "net" }], ["head", "net"], ["head", "net"]),
-      takeaway: "**덧붙임**을 빼면 31.5GB/s 중 **실제 몫**은 약 28.8이다",
-      narration: "버퍼 하나를 256바이트씩 자르고 덧붙임 24바이트를 가정하면 약 91%가 남는다. 실제 몫은 약 28.8GB/s여서 200G는 담고 400G는 못 담는다.",
-      mentions: ["버퍼 하나", "덧붙임", "실제 몫", "28.8"],
+      diagram: diagram([buf("잘게 나뉜다"), node("x16", "x16 천장", "31.5GB/s", 1, 0), node("head", "덧붙임", "값 256에 24B", 0, 1, "warn"), node("net", "전송 상한", "약 28.8GB/s", 1, 1, "accent")], [{ from: "req", to: "head" }, { from: "x16", to: "net" }, { from: "head", to: "net" }], ["head", "net"], ["head", "net"]),
+      takeaway: "31.5GB/s에서 **덧붙임**을 빼면 **전송 상한**은 약 28.8GB/s다",
+      narration: "버퍼 하나를 256바이트씩 나누고 덧붙임을 패킷당 24바이트로 가정하면 데이터 몫은 약 91%다. 이때 4세대 x16의 한 방향 전송 상한은 약 28.8GB/s다. 200Gb/s에 필요한 25GB/s보다 크고 400Gb/s에 필요한 50GB/s보다 작다.",
+      mentions: ["버퍼 하나", "덧붙임", "전송 상한", "28.8"],
     },
     {
       label: "진단", title: "LnkCap과 LnkSta를 견줘 낮게 붙었는지 본다", subtitle: "처음 장면으로 돌아온다",

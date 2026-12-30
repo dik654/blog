@@ -20,7 +20,7 @@ export default function CostSensitiveThresholdingArticle() {
         <ThresholdPolicyViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">Calibrated probability를 내는 fraud 후보 1,000건이 있다고 하자. False positive 비용이 1, false negative 비용이 9라면 두 action의 기대비용은 p=.1에서 같아진다. 그런데 analyst가 하루 200건까지만 처리하고 recall .90 이상도 지켜야 한다면, .1은 운영할 수 있는 최종 threshold가 아닐 수 있다.</p>
-          <h3>그림을 보기 전에 결과를 예상해 보자</h3>
+          <h3>알림 기준을 바꾸면 어떤 결과가 나올까</h3>
           <ol>
             <li>Probability model이니 관습대로 .5를 threshold로 쓰면 될까?</li>
             <li>Threshold를 계속 낮추면 전체 expected cost도 언제나 줄어들까?</li>

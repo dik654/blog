@@ -77,14 +77,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "요청마다 읽은 위치와 남긴 기록이 다르다",
       subtitle: "4절 · 첫 계산 뒤의 상태",
       diagram: {
-        nodes: [REQ("4조각 읽음"), B("아직 대기"), PICK("남은 양 계산"), RUN("모델 실행"), Cq("미도착", "muted"), LIM("4조각·2개"), KA("위치4·남음2", "accent"), KB("따로 가짐")],
+        nodes: [REQ("4조각 읽음"), B("아직 대기"), PICK("남은 양 계산"), RUN("모델 실행"), Cq("미도착", "muted"), LIM("4조각·2개"), KA("위치4·남음2", "accent"), KB("대기 중·위치0")],
         edges: [...FLOW, { from: "req", to: "b", dashed: true, dir: "none" }],
         pulses: GO,
         zoom: ZOOM,
         highlight: ["ka", "kb"],
       },
       takeaway: "**A의 기록**과 **B의 기록**은 서로 섞이지 않는다",
-      narration: "요청 하나가 입력 4조각을 읽으면 읽은 위치는 4이고 2조각이 남는다. 그 중간 결과를 A의 기록에 저장해 두고, B는 B의 기록을 따로 가진다. 그래서 다음 계산에서 처음부터 다시 읽지 않는다.",
+      narration: "요청 하나가 입력 4조각을 읽으면 읽은 위치는 4이고 2조각이 남는다. 중간 결과를 A의 기록에 저장해 다음 계산에서 이어 쓴다. B는 아직 대기 중이어서 B의 기록에는 읽은 입력이 없다.",
       mentions: ["요청 하나", "A의 기록", "B의 기록"],
     },
     {
@@ -122,9 +122,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "B가 끝난 자리에 요청 C가 들어온다",
       subtitle: "7절 · 넷째 계산",
       diagram: {
-        nodes: [REQ("A decode 1"), B("셋째에 완료", "muted"), PICK("1 + 3 = 4", "Scheduler", "accent"), RUN("넷째 계산", "Worker"), Cq("prefill 3", "accent"), LIM("4조각·2개"), KA("이어 씀"), KB("다 씀", "muted")],
-        edges: [...FLOW, { from: "c", to: "run" }],
-        pulses: [{ from: "c", to: "run", kind: "request" }],
+        nodes: [REQ("A decode 1"), { ...B("셋째에 완료", "muted"), y: R[2] }, PICK("1 + 3 = 4", "Scheduler", "accent"), RUN("넷째 계산", "Worker"), { ...Cq("prefill 3", "accent"), y: R[1] }, LIM("4조각·2개"), KA("이어 씀"), KB("다 씀", "muted")],
+        edges: [...FLOW, { from: "c", to: "pick" }],
+        pulses: [{ from: "c", to: "pick", kind: "request" }],
         zoom: ZOOM,
         highlight: ["c", "pick"],
       },
@@ -153,7 +153,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "9절 · A의 시각",
       diagram: {
         nodes: [REQ("10+30+5ms"), PICK("대기 10ms", "Scheduler"), RUN("입력 30ms", "Worker"), N("first", "첫 출력", "45ms", C[0], R[1], "accent"), N("last", "마지막 출력", "65ms", C[0], R[2], "accent")],
-        edges: [...FLOW, { from: "req", to: "first" }, { from: "first", to: "last", label: "8·12ms" }],
+        edges: [...FLOW, { from: "run", to: "first" }, { from: "first", to: "last", label: "8·12ms" }],
         pulses: [{ from: "first", to: "last", kind: "payload" }],
         zoom: ZOOM,
         highlight: ["first", "last"],
@@ -182,7 +182,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "들어가는 배치라도 지연이 좋다는 뜻은 아니다",
       subtitle: "11절 · 확인할 것",
       diagram: {
-        nodes: [REQ("같은 부하"), PICK("기준 먼저", "Scheduler"), RUN("분포 비교", "Worker"), N("long", "긴 prefill", "ITL 악화 가능", C[0], R[1], "warn"), N("lack", "KV 부족", "빼고 재계산", C[0], R[2], "warn"), LIM("늘리면 처리량↑")],
+        nodes: [REQ("같은 부하"), PICK("기준 먼저", "Scheduler"), RUN("분포 비교", "Worker"), N("long", "긴 prefill", "ITL 악화 가능", C[0], R[1], "warn"), N("lack", "KV 부족", "빼고 재계산", C[0], R[2], "warn"), LIM("늘려도 지연 가능")],
         edges: [...FLOW, { from: "long", to: "run", dashed: true }],
         pulses: GO,
         zoom: ZOOM,

@@ -28,27 +28,30 @@ export default function CropBudgetViz() {
         const ox = 26;
         const oy = 20;
         const rx = 230;
+        const margin = (CROP - BUDGET) / 2;
         const faceOff = (size: number, f: number) => (size - f) / 2;
         return (
-          <svg viewBox="0 0 360 190" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={SCENES[a].label}>
+          <svg viewBox="0 0 360 218" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[a].label} · ${SCENES[a].summary}`}>
             <rect x={ox} y={oy} width={CROP} height={CROP} fill="none" stroke={a === 0 ? BLUE : MUTE} strokeWidth={1.25} strokeDasharray={a === 0 ? undefined : "4 3"} />
             <rect x={ox + faceOff(CROP, FACE)} y={oy + faceOff(CROP, FACE)} width={FACE} height={FACE} fill={BLUE} opacity={a === 0 ? 0.7 : 0.25} />
-            <text x={ox + CROP / 2} y={oy + CROP + 20} textAnchor="middle" fontSize={12} fill={INK}>400만 크롭</text>
-            {a >= 1 && <rect x={ox} y={oy} width={BUDGET} height={BUDGET} fill="none" stroke={AMBER} strokeWidth={1.25} />}
+            <text x={ox + CROP / 2} y={oy + CROP + 20} textAnchor="middle" fontSize={16} fill={INK}>400만 크롭</text>
+            {a === 2 && (
+              <rect x={ox + margin} y={oy + margin} width={BUDGET} height={BUDGET} fill="none" stroke={AMBER} strokeWidth={1.25} />
+            )}
             {a === 1 && (
               <>
-                <rect x={rx} y={oy + (CROP - BUDGET) / 2} width={BUDGET} height={BUDGET} fill="none" stroke={RED} strokeWidth={1.25} />
-                <rect x={rx + faceOff(BUDGET, FACE / 2)} y={oy + (CROP - BUDGET) / 2 + faceOff(BUDGET, FACE / 2)} width={FACE / 2} height={FACE / 2} fill={RED} opacity={0.7} />
-                <text x={rx + BUDGET / 2} y={oy + (CROP + BUDGET) / 2 + 20} textAnchor="middle" fontSize={12} fill={RED}>얼굴 160</text>
-                <text x={ox + BUDGET / 2} y={oy + BUDGET - 4} textAnchor="middle" fontSize={11} fill={AMBER}>예산</text>
+                <rect x={rx} y={oy + margin} width={BUDGET} height={BUDGET} fill="none" stroke={RED} strokeWidth={1.25} />
+                <rect x={rx + faceOff(BUDGET, FACE / 2)} y={oy + margin + faceOff(BUDGET, FACE / 2)} width={FACE / 2} height={FACE / 2} fill={RED} opacity={0.7} />
+                <text x={rx + BUDGET / 2} y={oy + (CROP + BUDGET) / 2 + 20} textAnchor="middle" fontSize={16} fill={RED}>얼굴 폭 160</text>
+                <text x={rx + BUDGET / 2} y={oy + margin - 10} textAnchor="middle" fontSize={14} fill={INK}>100만 픽셀</text>
               </>
             )}
             {a === 2 && (
               <>
-                <rect x={rx} y={oy + (CROP - BUDGET) / 2} width={BUDGET} height={BUDGET} fill="none" stroke={GREEN} strokeWidth={1.25} />
-                <rect x={rx + faceOff(BUDGET, FACE)} y={oy + (CROP - BUDGET) / 2 + faceOff(BUDGET, FACE)} width={FACE} height={FACE} fill={GREEN} opacity={0.7} />
-                <text x={rx + BUDGET / 2} y={oy + (CROP + BUDGET) / 2 + 20} textAnchor="middle" fontSize={12} fill={GREEN}>얼굴 320 유지</text>
-                <text x={ox + BUDGET / 2} y={oy + BUDGET - 4} textAnchor="middle" fontSize={11} fill={AMBER}>예산</text>
+                <rect x={rx} y={oy + margin} width={BUDGET} height={BUDGET} fill="none" stroke={GREEN} strokeWidth={1.25} />
+                <rect x={rx + faceOff(BUDGET, FACE)} y={oy + margin + faceOff(BUDGET, FACE)} width={FACE} height={FACE} fill={GREEN} opacity={0.7} />
+                <text x={rx + BUDGET / 2} y={oy + (CROP + BUDGET) / 2 + 20} textAnchor="middle" fontSize={16} fill={GREEN}>얼굴 폭 320</text>
+                <text x={rx + BUDGET / 2} y={oy + margin - 10} textAnchor="middle" fontSize={14} fill={INK}>100만 픽셀</text>
               </>
             )}
           </svg>

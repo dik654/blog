@@ -79,7 +79,7 @@ const STATES: readonly Scene[] = [
     iusePct: 100,
     userWrite: "새 파일 ENOSPC",
     rootWrite: "새 파일 ENOSPC",
-    note: "작은 세션 파일 수백만 개가 inode 6,553,600개를 다 써 버렸다. 블록은 43%뿐인데도 새 파일에 줄 inode 번호가 없어 root조차 새 파일을 못 만들고, 기존 파일에 덧붙이기만 된다.",
+    note: "세션 파일 650만 개와 나머지 파일·디렉터리 53,600개가 inode 6,553,600개를 다 썼다. 블록의 Use%는 43%인데도 새 파일에 줄 inode 번호가 없어 root조차 새 파일을 못 만들고, 기존 파일에 덧붙이기만 된다.",
   },
 ];
 

@@ -5,7 +5,7 @@ import { chain } from "./branch-chain.ts";
 const route = chain({
   tag: "MLA 압축",
   question: "토큰마다 무엇을 저장할까?",
-  zoom: { path: ["1권 이론", "넓히기", "긴 문맥"], origin: { x: 66, y: 25 } },
+  zoom: { path: ["1권 이론", "늘리고 바꾸기", "긴 문맥"], origin: { x: 66, y: 25 } },
   branch: true,
   nodes: [
     ["from", "토큰 기록", "입력 5,120차원"],

@@ -444,7 +444,7 @@ export default function MlaKvReplicationAndDecodeContextParallelArticle() {
           <h2 className="mb-6 text-2xl font-bold">12. 어텐션 구조마다 KV를 줄이는 축이 다르다</h2>
           <GqaVsMlaPerCardViz />
           <div className={prose}>
-            <p>GQA부터 보자. Qwen3-235B-A22B는 94층, KV head 4개, head 폭 128이라 token 하나의 KV가 BF16 192,512 byte로 K2.5의 2.7배다. 그런데 TP8에서는 head 하나를 두 장이 나눠 들어 장마다 48,128 byte가 되어, K2.5의 70,272 byte보다 작다. (계산)</p>
+            <p>Qwen3-235B-A22B는 GQA를 쓰며 94층에 KV 헤드가 4개씩 있고 헤드 폭은 128이다. BF16으로 토큰 하나의 KV를 저장하면 192,512바이트로 K2.5의 2.7배다. TP8에서는 KV 헤드 4개를 각각 두 장에 복제한다. GPU 한 장에는 헤드 하나의 기록 48,128 byte가 놓여 K2.5의 70,272 byte보다 작다. (계산)</p>
             <p>
             이 모델에도 DCP를 쓸 수 있지만 상한은 TP 8을 KV head 4로 나눈 2다. DCP 2면 장마다 24,064 byte다. 복제가 2배뿐이라 되찾을 몫도
             2배뿐이고 K2.5처럼 8배는 열리지 않는다. (계산)

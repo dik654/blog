@@ -24,9 +24,9 @@ export default function HybridKVCacheAllocationArticle() {
             local block을 실제로 회수하면 2×4,096+6×1,024=<strong>14,336</strong>
             layer-token을 보존하고, 회수하지 않으면 8×4,096=<strong>32,768</strong>이 그대로 남는다.
           </p>
-          <p className="font-semibold">그림을 보기 전에 세 가지를 예측해 보자.</p>
+          <p className="font-semibold">위 그림에서 읽는 범위와 보관하는 범위를 구분해 보자.</p>
           <ol>
-            <li>Local layer가 현재 token에서 읽는 과거 위치는 1,024개일까?</li>
+            <li>이 예에서 local 층은 최근 1,024개 위치만 읽을까?</li>
             <li>최근 1,024개만 읽는다는 사실만으로 physical allocation도 자동으로 줄까?</li>
             <li>14,336은 allocator가 window 밖 block을 반환할 때만 성립할까?</li>
           </ol>

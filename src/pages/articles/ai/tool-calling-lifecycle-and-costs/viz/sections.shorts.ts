@@ -66,7 +66,7 @@ export const COST_SHORT: ShortExplainerSpec = {
   question: "정의는 얼마를 쓸까?",
   scenes: [
     step(COST, 2, { label: "한 번", title: "요청 한 번에 954 token", subtitle: "150과 354는 가정·문서 표의 값", takeaway: "**정의 넷**과 안내를 더해 954 token이다", narration: "정의 넷이 600 token이고 도구를 쓰면 붙는 안내 354(문서의 한 모델 값)를 더해 요청 한 번에 954 token이다.", mentions: ["정의 넷", "안내 354"] }),
-    step(COST, 3, { label: "여섯 번", title: "요청마다 다시 실린다", subtitle: "대화 이력·결과는 뺀 부분합", takeaway: "**요청 6번**이면 5,724 token이다", narration: "정의는 요청마다 다시 실려서 요청 6번이면 5,724 token이 든다.", mentions: ["요청 6번"] }),
+    step(COST, 3, { label: "여섯 번", title: "요청마다 다시 실린다", subtitle: "대화 이력·결과는 뺀 부분합", takeaway: "**요청 6번**이면 5,724 token이다", narration: "정의 넷과 안내 354토큰이 요청마다 함께 실린다. 요청 6번이면 954토큰씩 모두 5,724토큰이다.", mentions: ["요청 6번"] }),
     step(COST, 4, { label: "늘림", title: "설명을 늘리면 그만큼 더 든다", subtitle: "도구마다 40 token씩", takeaway: "**설명 +40**이면 6번에 960 token이 는다", narration: "설명 +40씩이면 요청당 1,114, 6번에 6,684 token이다. 틀린 호출을 줄이는 값과 견줘야 한다.", mentions: ["설명 +40"] }),
   ],
 };

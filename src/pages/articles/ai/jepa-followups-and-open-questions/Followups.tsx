@@ -115,7 +115,7 @@ export default function Followups() {
       </section>
 
       <section id="end-to-end" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 인코더 없이 끝까지 배우면 무엇이 남나</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 인코더도 처음부터 학습하면 무엇이 남나</h2>
         <ShortExplainer spec={END_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">

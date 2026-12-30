@@ -139,7 +139,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "48배",
-      title: "0.1 V는 곱셈 약 3.87번이다",
+      title: "0.1 V는 열전압의 약 3.87배다",
       subtitle: "9절 · 검산",
       diagram: {
         nodes: [V("0.5 → 0.6 V"), I("12.03 mA"), DEV("Is는 약분", "base"), A("지수 차이", "약 3.87", "accent"), B("전류비", "약 47.9배", "accent")],

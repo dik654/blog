@@ -552,7 +552,7 @@ export const genArticles: Article[] = [
       { id: "visible-loss", title: "2. 보이는 조각에도 손실을 거는 V-JEPA 2.1" },
       { id: "visible-result", title: "3. 집기 성공률 20점은 어느 비교에서 나왔나" },
       { id: "frozen-features", title: "4. 인코더를 얼리고 예측기만 배우는 길" },
-      { id: "end-to-end", title: "5. 인코더 없이 끝까지 배우면 무엇이 남나" },
+      { id: "end-to-end", title: "5. 인코더도 처음부터 학습하면 무엇이 남나" },
       { id: "horizon", title: "6. 몇 스텝 앞 목표까지 순위를 믿을 수 있나" },
       { id: "detour", title: "7. 완벽한 시뮬레이터도 떨어지는 이유는 점수 규칙이다" },
       { id: "ledger", title: "8. 보인 것과 못 보인 것" },

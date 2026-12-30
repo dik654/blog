@@ -93,6 +93,9 @@ export default function CheckpointIntervalViz() {
                       strokeWidth={1}
                       strokeDasharray={state === "empty" ? "3 2" : undefined}
                     />
+                    {state === "replay" && (
+                      <path d={`M${x + CELL - 10} ${ROW_Y}h10v10Z`} fill={REPLAY} />
+                    )}
                     <text x={x + CELL / 2} y={ROW_Y + 20} textAnchor="middle" fontSize={15} fontWeight={700} fill={state === "empty" ? EMPTY : INK}>
                       x{"₀₁₂₃₄₅₆₇₈₉"[index]}
                     </text>
@@ -131,7 +134,7 @@ export default function CheckpointIntervalViz() {
             </svg>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span><span className="font-semibold" style={{ color: ANCHOR }}>■</span> 계속 보관하는 기준점</span>
-              <span><span className="font-semibold" style={{ color: REPLAY }}>■</span> 마지막 구간에서 다시 만든 값</span>
+              <span><span className="font-semibold" style={{ color: REPLAY }}>◥</span> 오른쪽 위를 채운 칸은 다시 만든 값</span>
               <span>점선은 지금 비어 있는 칸이다.</span>
             </div>
           </div>

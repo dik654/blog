@@ -13,10 +13,10 @@ const Arrow = () => (
 export function BoostingFunctionViz() {
   const story = useStory(4);
   const labels = [
-    "55㎡가 잎 하나 선택",
+    "잎 선택",
     "7−4=3",
-    "새 트리 h=2.4",
-    "4+0.2×2.4=4.48",
+    "추정 2.4",
+    "합계 4.48",
   ] as const;
   const notes = [
     "55㎡는 잎 하나에만 들어가므로 다른 잎의 값은 더하지 않는다.",
@@ -26,7 +26,7 @@ export function BoostingFunctionViz() {
   ] as const;
   return (
     <StoryShell
-      title="55㎡ 집의 4억 예측을 한 걸음에 4.48억으로 고친다"
+      title="예측값에 0.48억 원을 더한다"
       subtitle="목표 7·현재 4·트리 2.4·학습률 0.2를 같은 집에서 따라간다."
       labels={labels}
       sceneId="gradient-boosting-update"
@@ -35,10 +35,10 @@ export function BoostingFunctionViz() {
     >
       <div className="grid min-w-0 items-center gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
         <div className="grid grid-cols-2 gap-1 border border-border bg-muted/15 p-4">
-          <div className="h-16 border border-border bg-background" />
-          <div className="h-16 border border-primary/45 bg-primary/10" />
+          <div className="grid min-h-16 place-items-center border border-border bg-background p-1 text-center text-xs">다른 잎</div>
+          <div className="grid min-h-16 place-items-center border border-primary/45 bg-primary/10 p-1 text-center text-xs font-bold">55㎡ 집<br />이 잎을 선택</div>
           <p className="col-span-2 mt-2 text-center text-xs font-black">
-            구간 선택 → 잎의 상수값
+            선택한 잎의 값만 쓴다
           </p>
         </div>
         <Arrow />
@@ -158,7 +158,7 @@ export function LightGBMEfficiencyViz() {
   ] as const;
   return (
     <StoryShell
-      title="행 10,000개 → 3,000개 · 열 6개 → 2개 · 이득 [3, 7, 5] → 잎 하나"
+      title="행과 열을 줄이고 잎 하나를 고른다"
       subtitle="한 사례에서 GOSS·EFB·잎 중심 성장이 각각 무엇의 탐색을 줄이는지 따라간다."
       labels={labels}
       sceneId="lightgbm-efficiency-path"
@@ -167,9 +167,12 @@ export function LightGBMEfficiencyViz() {
     >
       <div className="grid min-w-0 gap-5 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="min-w-0 space-y-4">
+          <p className="text-sm font-bold">
+            {story.step === 0 ? "100칸 × 100행 = 10,000행" : "선택한 30칸 × 100행 = 3,000행"}
+          </p>
           <div
             className="grid grid-cols-10 gap-0.5"
-            aria-label="10,000개 row를 100칸으로 축약한 표본 지도"
+            aria-label="한 칸에 100행씩 표시한 표본 지도"
           >
             {Array.from({ length: 100 }, (_, i) => {
               const isLargeGradient = i < 20;
@@ -195,7 +198,7 @@ export function LightGBMEfficiencyViz() {
           </p>
           <div
             className={`space-y-2 transition-opacity ${story.step >= 2 ? "opacity-100" : "opacity-25"}`}
-            aria-label="여섯 sparse feature를 두 bundle로 묶는 과정"
+            aria-label="희소 특성 여섯 개를 두 묶음에 담는 과정"
           >
             <div className="grid grid-cols-6 gap-1">
               {["A", "B", "C", "D", "E", "F"].map((feature) => (
@@ -263,20 +266,20 @@ export function CatBoostOrderingViz() {
   const story = useStory(4);
   const labels = [
     "순서 고정",
-    "앞부분 모델",
+    "A와 C로 학습",
     "기울기 계산",
     "대칭 트리",
   ] as const;
   const notes = [
-    "학습 행의 순서를 A, C, B, D로 한 번 고정한다.",
-    "B의 예측에는 B와 D를 보지 않고 앞선 A와 C만 학습한 모델을 쓴다.",
-    "B의 정답은 앞부분 모델을 학습하는 데 쓰지 않고, 그 예측에서 손실 기울기를 계산할 때만 쓴다.",
-    "같은 깊이의 모든 노드가 같은 분할 규칙을 공유하는 대칭 트리로 함수 모양을 제한한다.",
+    "학습 자료의 네 행을 A, C, B, D 순서로 놓는다. B의 정답은 1이다.",
+    "B보다 앞선 A와 C로만 모델을 학습한다. B와 D는 학습에서 뺀다.",
+    "B를 예측한 뒤 정답 1로 손실의 기울기를 구한다. 그림의 식은 이 기울기의 부호를 바꿔 의사 잔차를 구한다.",
+    "대칭 트리에서는 같은 깊이의 노드가 모두 같은 질문을 한다. 트리 모양은 행 순서와 따로 정한다.",
   ] as const;
   return (
     <StoryShell
-      title="현재 행을 보지 않은 앞부분 예측으로 기울기를 만든다"
-      subtitle="순서형 범주 통계와 순서형 부스팅을 섞지 않고 예측 경로부터 확인한다."
+      title="B를 예측한 뒤 정답 1을 쓴다"
+      subtitle="범주 통계는 뒤에서 살핀다. 먼저 B의 예측값으로 손실 기울기를 구하는 순서를 본다."
       labels={labels}
       sceneId="catboost-ordering-path"
       staticNotes={notes}
@@ -297,7 +300,7 @@ export function CatBoostOrderingViz() {
           <div
             className={`mt-4 border-l border-primary pl-4 text-sm leading-7 transition-opacity ${story.step >= 1 ? "opacity-100" : "opacity-25"}`}
           >
-            B의 예측 모델은 B·D를 보지 않고 A·C만 학습한다.
+            A와 C로 학습한 모델에 B의 입력값을 넣는다.
           </div>
           <div
             className={`mt-3 border p-4 text-center text-sm font-black transition-opacity ${story.step >= 2 ? "border-primary opacity-100" : "border-border opacity-25"}`}

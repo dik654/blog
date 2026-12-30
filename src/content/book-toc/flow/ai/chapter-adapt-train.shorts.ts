@@ -4,7 +4,7 @@ import { withBranches } from "./chapter-branches.ts";
 
 /** 4권 4부 16장 ‘한 번 돌려 본다’ 흐름. 부 그림의 16장 칸에서 확대한다(origin 66, 99).
  * 본문 대응: finetuning-run-guide. */
-const focus = snakeFlow({ path: ["4권 만들기", "도메인 맞춤"], origin: { x: 66, y: 99 } }, [
+const focus = snakeFlow({ path: ["4권 만들기", "도메인 맞춤", "한 번 돌리기"], origin: { x: 66, y: 99 } }, [
   ["공개 모델", "학습 파일 받음"],
   ["한 번 돌리기", "설정과 곡선"],
   ["합격 판정", "17장"],

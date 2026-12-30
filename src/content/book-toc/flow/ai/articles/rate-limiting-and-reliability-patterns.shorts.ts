@@ -78,12 +78,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "5,000 예약, 1,200 사용",
       diagram: D({
         nodes: [REQ("1,000+4,000"), N("cnt", "세는 것", "token 수", C[0], R[1]), N("hold", "최대치 예약", "5,000", C[0], R[2], "accent"), N("set", "정산", "3,800 반환", C[1], R[2], "accent")],
-        edges: [{ from: "req", to: "cnt" }, { from: "cnt", to: "hold" }, { from: "hold", to: "set" }],
+        edges: [{ from: "req", to: "cnt" }, { from: "cnt", to: "hold" }, { from: "hold", to: "set", dir: "both" }],
         pulses: [{ from: "set", to: "hold", kind: "payload" }],
         highlight: ["hold", "set"],
       }),
       takeaway: "**정산**이 없으면 **최대치 예약**만 쌓인다",
-      narration: "출력을 모르는 요청 하나는 입력 1,000과 max_tokens 4,000을 합친 최대치 예약을 건다. 실제 1,200이면 정산으로 3,800을 돌려준다. 정산은 이 글의 제안이다.",
+      narration: "요청 하나의 입력 1,000토큰에 출력 한도 4,000토큰을 더해 최대치 예약을 한다. 이 글이 제안한 정산 방식은 실제로 1,200토큰을 쓰면 남은 3,800토큰을 돌려준다.",
       mentions: ["최대치 예약", "정산", "요청 하나"],
     },
     {

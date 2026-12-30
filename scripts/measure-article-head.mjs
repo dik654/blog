@@ -1,6 +1,7 @@
 // 글 머리 그림 측정. 실제 브라우저에서 잰다(코드에 있다고 세지 않는다).
 //
 //   node scripts/measure-article-head.mjs <route...> --base http://127.0.0.1:4291/blog [--progress] [--json out.json]
+//   --narrow: 기본 두 화면에 320×568, 360×640을 더해 글의 모든 장면에서 실제 절로 이동한다.
 //   예) node scripts/measure-article-head.mjs ai/tokenizer --base http://127.0.0.1:4291/blog
 //
 // 1440×900과 390×800 두 화면에서 route마다 다음을 JSON으로 낸다.
@@ -44,6 +45,10 @@ if (args.includes("--ledger")) routes = [...ledger.keys()];
 const VIEWPORTS = [
   { name: "1440", width: 1440, height: 900 },
   { name: "390", width: 390, height: 800 },
+  ...(args.includes("--narrow") ? [
+    { name: "320", width: 320, height: 568 },
+    { name: "360", width: 360, height: 640 },
+  ] : []),
 ];
 
 // 글별 spec은 불러오지 않는다. 장면의 위치 세 값은 책의 장 원장 또는 곁가지 원장이 소유한다.
@@ -242,6 +247,8 @@ try {
   if (args.includes("--ledger")) {
     const { checkBookHeads } = await import("./check-book-heads.mjs");
     if ((await checkBookHeads(browser, base)).length) failed = true;
+    const { checkBookReturn } = await import("./check-book-return.mjs");
+    if ((await checkBookReturn(browser, base)).some(run => run.errors.length)) failed = true;
   }
 } finally {
   await browser.close();

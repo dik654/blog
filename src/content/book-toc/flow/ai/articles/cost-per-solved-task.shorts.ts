@@ -12,7 +12,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 가격 역전 32퍼센트·최대 28배·반복 실행 9.7배(저자 평가, 초록), Epoch AI 분기 47퍼센트·연 약 13배.
  * 질문 하나: 단가가 12.5배 싼 모델은 정말 12.5배 쌀까?
  */
-const ZOOM = { path: ["1권 이론", "넓히기", "효율과 생각"], origin: { x: 222, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "늘리고 바꾸기", "효율과 생각"], origin: { x: 222, y: 173 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

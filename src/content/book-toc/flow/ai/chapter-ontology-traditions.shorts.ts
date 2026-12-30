@@ -4,7 +4,7 @@ import { withBranches } from "./chapter-branches.ts";
 
 /** 4권 5부 20장 ‘온톨로지라는 말의 네 가지 뜻’ 흐름. 부 그림의 20장 칸에서 확대한다(origin 222, 99).
  * 본문 대응: ontology-four-traditions. */
-const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델"], origin: { x: 222, y: 99 } }, [
+const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델", "네 가지 뜻"], origin: { x: 222, y: 99 } }, [
   ["지연 주문", "SO-1042/2"],
   ["네 가지 뜻", "같은 라인 적기"],
   ["거꾸로 설계", "21장"],

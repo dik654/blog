@@ -3,7 +3,7 @@ import { snakeFlow } from "./adapt-ontology-diagrams.ts";
 
 /** 4권 4부 17장 ‘합격을 판정한다’ 흐름. 부 그림의 17장 칸에서 확대한다(origin 66, 173).
  * 본문 대응: finetune-evaluation-and-acceptance → adapter-export-and-serving → grounded-qa-lora-walkthrough. */
-const layout = snakeFlow({ path: ["4권 만들기", "도메인 맞춤"], origin: { x: 66, y: 173 } }, [
+const layout = snakeFlow({ path: ["4권 만들기", "도메인 맞춤", "합격 판정"], origin: { x: 66, y: 173 } }, [
   ["공개 모델", "어댑터 붙음"],
   ["합격 판정", "기준과 구간"],
   ["내보내기", "병합과 적재"],

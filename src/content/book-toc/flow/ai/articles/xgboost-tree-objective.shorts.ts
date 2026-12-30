@@ -27,9 +27,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "분할",
       title: "두 자식의 점수로 나눌지 정한다",
       subtitle: "비용 γ를 뺀다",
-      diagram: { nodes: [N("req", "행별 통계", "기울기 g·곡률 h", C[0], R[0], "accent"), N("leaf", "잎 값", "G=−6 H=2", C[1], R[1]), N("gain", "분할 이득", "자식−부모−γ", C[0], R[2], "accent")], edges: [{ from: "req", to: "leaf" }, { from: "req", to: "gain" }], pulses: [{ from: "req", to: "gain", kind: "payload" }], zoom: ZOOM, highlight: ["gain"] },
+      diagram: { nodes: [N("req", "행별 통계", "기울기 g·곡률 h", C[0], R[0], "accent"), N("leaf", "잎 값", "G=−6 H=2", C[1], R[1]), N("gain", "분할 이득", "차이의 절반−γ", C[0], R[2], "accent")], edges: [{ from: "req", to: "leaf" }, { from: "req", to: "gain" }], pulses: [{ from: "req", to: "gain", kind: "payload" }], zoom: ZOOM, highlight: ["gain"] },
       takeaway: "**분할 이득**이 양수일 때만 잎을 나눈다",
-      narration: "후보 경계마다 두 자식의 점수 합에서 부모 점수와 구조 비용을 뺀다. 분할 이득이 0 이하면 버린다.",
+      narration: "두 자식의 점수 합에서 부모 점수를 뺀다. 그 차이의 절반에서 구조 비용 γ를 빼면 분할 이득이다. 이득이 0 이하인 경계는 버린다.",
       mentions: ["분할 이득"],
     },
     {

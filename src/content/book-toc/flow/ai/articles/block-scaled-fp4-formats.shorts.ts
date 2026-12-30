@@ -82,17 +82,17 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "이름",
-      title: "블록 32와 16, 두 형식이 갈린다",
+      title: "한 블록에 값 32개를 담는 형식과 16개를 담는 형식",
       subtitle: "5절 · MXFP4와 NVFP4",
       diagram: {
-        nodes: [W("4비트"), SC("블록마다", "muted"), n("mx", "MXFP4", "32개·E8M0", C[0], R[1], "base"), n("nv", "NVFP4", "16개·E4M3", C[0], R[2])],
+        nodes: [W("4비트"), SC("블록마다", "muted"), n("mx", "MXFP4", "값 32개·E8M0", C[0], R[1], "base"), n("nv", "NVFP4", "값 16개·E4M3", C[0], R[2])],
         edges: [{ from: "w", to: "mx" }, { from: "mx", to: "nv", dir: "none", dashed: true }],
         marks: [center(R[3], "NVFP4는 텐서 배율 하나 더")],
         zoom: ZOOM,
         highlight: ["mx", "nv"],
       },
-      takeaway: "**NVFP4**는 블록을 16개로 줄였다",
-      narration: "MXFP4는 블록 32개에 2의 거듭제곱 배율 E8M0를 쓰고, NVFP4는 블록 16개에 E4M3 배율과 텐서 배율을 둔다.",
+      takeaway: "**NVFP4**에서는 한 블록에 든 값 16개가 배율 하나를 나눠 쓴다",
+      narration: "MXFP4는 값 32개가 배율 하나를 나눠 쓴다. 배율은 2의 거듭제곱을 나타내는 E8M0 형식이다. NVFP4는 값 16개마다 E4M3 배율 하나를 두고 텐서 전체에 배율 하나를 더 둔다.",
       mentions: ["MXFP4", "NVFP4"],
     },
     {

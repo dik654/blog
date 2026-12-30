@@ -2,13 +2,13 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 5부 18장 ‘작은 모델’ 흐름. 5부 그림의 18장 칸(C1·R2)의 확대다: zoom.origin이 그 상자 가운데(222, 173)이고 경로는 "1권 이론 › 넓히기 › 작은 모델"이다.
+ * 5부 18장 ‘작은 모델’ 흐름. 5부 그림의 18장 칸(C1·R2)의 확대다: zoom.origin이 그 상자 가운데(222, 173)이고 경로는 "1권 이론 › 늘리고 바꾸기 › 작은 모델"이다.
  * 장면 i ↔ 본문 절: 18.1 small-language-model-design (맨 앞 장면은 도입, target null).
  * 숫자는 해당 글에 있는 값이다: 1B 모델의 단어표 3억 200만 대 나머지 층 6억 9,800만(약 30%), 270억 모델은 14억 남짓으로 약 5%.
  * 주인공 ‘모델 설정’은 앞 장에서 이어받은 분홍 원 점이고, 이 장에서는 설정 파일의 숫자로 파라미터를 세는 값이다.
  * 무대 틀: 상자 4개를 시계 방향 한 길로 처음부터 놓는다(모델 설정 C0·R0 → 작은 모델 C1·R0 → 예산표 C1·R1 → 구조 읽기 C0·R1). 장면은 도입 1 + 글 칸 1 + 넘김 1 = 3개다.
  */
-const ZOOM = { path: ["1권 이론", "넓히기", "작은 모델"], origin: { x: 222, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "늘리고 바꾸기", "작은 모델"], origin: { x: 222, y: 173 } } as const;
 const BUNDLE = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "bundle", label: "모델 설정", role, x: C[0], y: R[0], tone });
 const SMALL = (tone: ShortNode["tone"] = "muted", role = "예산을 세어 정하기"): ShortNode => ({ id: "small", label: "작은 모델", role, x: C[1], y: R[0], tone });
 const BUDGET = (tone: ShortNode["tone"] = "muted", role = "항목별 파라미터"): ShortNode => ({ id: "budget", label: "예산표", role, x: C[1], y: R[1], tone });

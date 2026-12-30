@@ -92,13 +92,13 @@ export const IC_NAMES_SHORT: ShortExplainerSpec = {
       ["gpu", "GPU끼리", "고속 직결", 1, 2, "muted"],
       ["nv", "NVLink", "NVSwitch", 0, 2],
       ["nic", "GPU–NIC", "물리적 가까움", 0, 3, "muted"],
-      ["gd", "GPUDirect", "locality 경로", 1, 3],
+      ["gd", "GPUDirect", "사용 여부 확인", 1, 3],
     ],
     [["host", "pcie"], ["gpu", "nv"], ["nic", "gd"]],
     [
       [2, "PCIe", "host 장치를 잇는 통로의 이름", "세대 peak와 실제는 다르다", "**host 통로**는 **PCIe** topology다", "host 주변 장치를 잇는 계층형 host 통로가 PCIe topology다. 세대별 peak와 특정 slot pair가 실제로 내는 값은 다르다.", ["host 통로", "PCIe"]],
       [4, "NVLink", "GPU끼리의 직결에도 이름이 있다", "장착과 사용은 다르다", "**NVLink**는 장착만으로 부족하다", "GPU끼리 직접 잇는 길이 NVLink·NVSwitch다. 장착돼 있어도 process가 그 길을 썼는지는 따로 본다.", ["GPU끼리", "NVLink"]],
-      [6, "NIC", "network adapter와의 거리도 이름이 있다", "설정 성공은 별개", "**GPU–NIC** 가까움만으로 성공은 아니다", "GPU–NIC locality와 GPUDirect 경로는 물리적 가까움을 뜻한다. 가깝게 놓아도 RDMA 설정과 collective 성공이 저절로 보장되지는 않는다.", ["GPU–NIC", "GPUDirect"]],
+      [6, "NIC", "network adapter와의 거리도 이름이 있다", "설정 성공은 별개", "**GPU–NIC** 가까움만으로 성공은 아니다", "GPU–NIC locality는 두 장치가 물리적으로 얼마나 가까운지를 뜻한다. NIC가 GPUDirect 경로로 GPU 메모리를 직접 읽고 쓰는지는 별도로 확인한다. RDMA 설정과 집합 통신의 성공 여부도 따로 살핀다.", ["GPU–NIC", "GPUDirect"]],
     ],
   ),
 };

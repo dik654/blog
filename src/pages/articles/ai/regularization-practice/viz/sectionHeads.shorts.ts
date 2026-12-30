@@ -55,7 +55,7 @@ export const RG_AUDIT: ShortExplainerSpec = {
     },
     {
       label: "남은 것",
-      title: "다 지우고도 남으면 과적합이다",
+      title: "학습 오차가 낮은데도 간격이 계속 커진다",
       subtitle: "그때 regularizer",
       diagram: {
         nodes: [N("req", "자료 한 행", "같은 사용자", C[0], R[0], "accent"), N("tr", "train", "갱신에 씀", C[1], R[0], "base"), N("va", "validation", "같은 사용자", C[1], R[1], "base"), N("pm", "처리 불일치", "변환·분모", C[0], R[1], "base"), N("nz", "잡음·이동", "label·분포", C[0], R[2], "base"), N("of", "과적합", "자유도를 제한", C[1], R[2], "accent")],

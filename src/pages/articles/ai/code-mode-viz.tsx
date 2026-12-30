@@ -97,16 +97,16 @@ export function CodeModeProgramViz() {
 export function CodeModeRuntimeViz() {
   const story = useStory(4);
   const labels = [
-    "control flow",
-    "capability",
-    "result",
-    "partial effect",
+    "실행 순서",
+    "권한",
+    "결과",
+    "처리 기록",
   ] as const;
 
   return (
     <StoryShell
-      title="#101–#105 label 작업을 capability·result·effect 경계로 나눠 본다"
-      subtitle="#101·#102 성공, #103 timeout, #104·#105 미시작이라는 상태를 ‘한 번 성공’으로 뭉개지 않는다."
+      title="이슈 다섯 건 중 어디까지 처리했을까?"
+      subtitle="#101과 #102는 성공했다. #103은 응답이 없어 결과를 모르고, #104와 #105는 아직 시작하지 않았다."
       labels={labels}
       {...story}
     >
@@ -114,8 +114,8 @@ export function CodeModeRuntimeViz() {
         <div className="space-y-3">
           <NodeBox
             active
-            title="for issue of #101…#105"
-            detail="read → 조건 검사 → label write · bounded concurrency"
+            title="이슈 #101부터 #105까지"
+            detail="읽기 → 조건 확인 → 라벨 붙이기. 동시에 처리할 건수는 제한한다."
             tone="sequence"
           />
           <div
@@ -125,7 +125,7 @@ export function CodeModeRuntimeViz() {
                 : "border-border opacity-25"
             }`}
           >
-            <p className="text-xs font-black">Capability gate</p>
+            <p className="text-xs font-black">허용된 작업</p>
             <div className="mt-3 grid grid-cols-2 gap-2 text-center text-xs">
               <span className="border border-emerald-500/50 p-2">
                 repo.read ✓
@@ -148,9 +148,9 @@ export function CodeModeRuntimeViz() {
                 : "border-border opacity-25"
             }`}
           >
-            <p className="text-xs font-black">Result disclosure</p>
+            <p className="text-xs font-black">모델에 돌려줄 결과</p>
             <div className="mt-3 grid grid-cols-2 gap-1 sm:grid-cols-4">
-              {["issue+status", "≤50 rows", "≤32 KiB", "call IDs"].map((item) => (
+              {["이슈와 상태", "최대 50행", "최대 32 KiB", "호출 ID"].map((item) => (
                 <span
                   key={item}
                   className="border border-border p-2 text-center text-[11px]"
@@ -167,8 +167,8 @@ export function CodeModeRuntimeViz() {
                 : "border-border opacity-25"
             }`}
           >
-            <p className="text-xs font-black">External effect receipt</p>
-            <div className="mt-3 grid grid-cols-5 gap-1 text-center text-[11px]">
+            <p className="text-xs font-black">이슈별 처리 기록</p>
+            <div className="mt-3 grid grid-cols-3 gap-1 text-center text-xs sm:grid-cols-5">
               {[
                 "#101 ✓",
                 "#102 ✓",

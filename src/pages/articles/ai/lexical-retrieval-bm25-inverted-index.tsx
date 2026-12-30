@@ -118,7 +118,7 @@ export default function LexicalRetrievalBm25InvertedIndexArticle() {
         <div className="not-prose my-8"><ShortExplainer spec={BM25_TFIDF} /></div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            어느 문서에나 나오는 token은 문서를 가려내는 데 별 도움이 안 된다. 그래서 세 문서 중 두 문서에 나온 <code>충전</code>과 <code>오류</code>에는 <code>ln(3/2)=0.4055</code>라는 희귀도 가중치를 주는데, 이 값을 inverse document frequency(IDF)라고 부른다.
+            어느 문서에나 나오는 token은 문서를 가려내는 데 별 도움이 안 된다. 희귀도에 따라 주는 가중치를 inverse document frequency(IDF)라고 부른다. 세 문서 중 두 문서에 나온 <code>충전</code>과 <code>오류</code>에는 <code>ln(3/2)≈0.4055</code>를 쓴다.
           </p>
           <p>
             TF-IDF는 query term마다 TF와 IDF를 곱해 더한다. 이번 사례처럼 IDF가 같으면 D1의 매칭 횟수 3회가 D3의 2회보다 그대로 크게 반영되는데, 반복이 열 번이면 기여도 열 배가 되고 문서 길이는 아예 보지 않는다. 그래서 다음 계산이 필요하다.
@@ -131,9 +131,9 @@ export default function LexicalRetrievalBm25InvertedIndexArticle() {
           steps={[
             { label: "문서 수를 고정한다", expression: "N = 3", result: "전체 3문서", reason: "D1·D2·D3가 이 작은 corpus의 전부다." },
             { label: "두 token의 DF를 센다", expression: "df(충전)=df(오류)=2", result: "각각 2문서", reason: "두 token 모두 D1과 D3에 있다." },
-            { label: "희귀도를 구한다", expression: "ln(3 ÷ 2)", result: "IDF = 0.4055", reason: "세 문서 중 두 문서에 나온 token의 가중치다." },
-            { label: "D1의 매칭 횟수를 곱한다", expression: "(2 + 1) × 0.4055", result: "D1 = 1.2164", reason: "충전이 2회, 오류가 1회이니 선형 기여 세 번을 더한다." },
-            { label: "D3도 같은 방식으로 계산한다", expression: "(1 + 1) × 0.4055", result: "D3 = 0.8109", reason: "두 token이 한 번씩 있어 기여 두 번을 더한다." },
+            { label: "희귀도를 구한다", expression: "ln(3 ÷ 2)", result: "IDF ≈ 0.4055", reason: "세 문서 중 두 문서에 나온 토큰의 가중치다. 아래 계산에는 반올림 전의 값을 쓴다." },
+            { label: "D1의 매칭 횟수를 곱한다", expression: "(2 + 1) × ln(3/2)", result: "D1 ≈ 1.2164", reason: "충전이 2회, 오류가 1회이니 선형 기여 세 번을 더한다." },
+            { label: "D3도 같은 방식으로 계산한다", expression: "(1 + 1) × ln(3/2)", result: "D3 ≈ 0.8109", reason: "두 token이 한 번씩 있어 기여 두 번을 더한다." },
           ]}
           conclusion="TF-IDF에서도 D1이 앞선다. 다만 반복이 늘수록 점수가 같은 비율로 계속 커지고 문서 길이는 반영되지 않는다."
           caveats={[
@@ -225,9 +225,9 @@ B(D)&=\underbrace{1-b+b\frac{|D|}{avgdl}}_{\text{평균보다 긴 문서의 분�
             { label: "평균 문서 길이를 구한다", expression: "(3 + 3 + 6) ÷ 3", result: "avgdl = 4", reason: "BM25가 문서 길이를 견줄 때 쓰는 기준이다." },
             { label: "두 term의 IDF를 구한다", expression: "ln(1 + (3−2+0.5) ÷ (2+0.5))", result: "idf = 0.4700", reason: "충전과 오류는 모두 세 문서 중 두 문서에 나왔다." },
             { label: "D1의 길이 보정을 구한다", expression: "1−0.75 + 0.75×(3÷4)", result: "B(D1) = 0.8125", reason: "D1은 평균보다 짧아서 분모의 길이 항이 작아진다." },
-            { label: "D1의 두 term을 더한다", expression: "0.4700×[2÷(2+1.2×0.8125) + 1÷(1+1.2×0.8125)]", result: "D1 = 0.5539", reason: "충전 TF 2의 기여 0.3160과 오류 TF 1의 기여 0.2380을 더한다." },
+            { label: "D1의 두 term을 더한다", expression: "0.4700×[2÷(2+1.2×0.8125) + 1÷(1+1.2×0.8125)]", result: "D1 = 0.5539", reason: "충전이 두 번, 오류가 한 번 나온다. 각 기여도는 약 0.3160과 0.2380이며, 두 값을 더한 뒤 반올림한다." },
             { label: "D3의 길이 보정을 구한다", expression: "1−0.75 + 0.75×(6÷4)", result: "B(D3) = 1.375", reason: "D3은 평균보다 길어서 분모가 커진다." },
-            { label: "D3의 두 term을 더한다", expression: "0.4700×[1÷(1+1.2×1.375) + 1÷(1+1.2×1.375)]", result: "D3 = 0.3547", reason: "두 term의 기여가 각각 0.1774다." },
+            { label: "D3의 두 term을 더한다", expression: "0.4700×[1÷(1+1.2×1.375) + 1÷(1+1.2×1.375)]", result: "D3 = 0.3547", reason: "두 단어가 약 0.1774씩 기여한다. 반올림 전의 값을 더한다." },
           ]}
           conclusion="D1은 query term이 더 많이 반복되고 문서도 짧아서 D3보다 먼저 반환된다."
           caveats={[
@@ -281,7 +281,7 @@ B(D)&=\underbrace{1-b+b\frac{|D|}{avgdl}}_{\text{평균보다 긴 문서의 분�
         />
         <div className="prose prose-neutral mt-6 max-w-none dark:prose-invert">
           <p>
-            D1의 <code>충전</code>에는 <code>freq=2</code>와 <code>1/(1.2×0.8125)</code>가 들어가 0.3160이 나오고, 여기에 <code>오류</code>의 0.2380을 더하면 그림의 0.5539가 된다. 소스는 점수의 절대 크기보다 단조성을 지키는 쪽으로 식을 고쳐 썼기 때문에, 일반 BM25 식과 모양은 달라도 읽는 통계는 같다.
+            D1의 <code>충전</code>에는 <code>freq=2</code>와 <code>1/(1.2×0.8125)</code>가 들어간다. <code>충전</code>과 <code>오류</code>의 기여도는 각각 약 0.3160과 0.2380이다. 반올림 전의 값을 더한 뒤 소수 넷째 자리까지 나타내면 그림의 0.5539가 된다. 소스는 점수의 절대 크기보다 단조성을 지키는 쪽으로 식을 고쳐 썼기 때문에, 일반 BM25 식과 모양은 달라도 읽는 통계는 같다.
           </p>
         </div>
         <div id="source-lucene-bm25" className="not-prose my-8 scroll-mt-24">

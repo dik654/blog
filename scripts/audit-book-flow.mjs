@@ -13,10 +13,12 @@
 //   5. flow 폴더의 *.shorts.ts가 내보낸 spec은 모두 원장에 연결돼 있다(연결 안 된 spec 금지).
 //   6. 화면 글(제목·부제·결론·낭독문·각주)은 평서체다. "~습니다/~합니다/~세요/~까요?"로 끝나는 문장은 경고.
 //   7. 같은 id의 쇼츠 spec이 원장 안에서 두 번 쓰이지 않는다.
+//   8. AI 책의 권·부·장 그림은 바로 위 확대 경로에 해당 이름 하나를 붙인다.
 // --ledger <module>: 원장 모듈(기본 src/content/book-toc/flow/index.ts) 대신 다른 모듈을 검사한다(시험용).
 import fs from "node:fs";
 import path from "node:path";
 import { createServer } from "vite";
+import { zoomPathIssues } from "./lib/book-positions.mjs";
 
 const strict = process.argv.includes("--strict");
 const ledgerIndex = process.argv.indexOf("--ledger");
@@ -55,6 +57,10 @@ try {
       continue;
     }
     for (const problem of book.problems) fail(`${category} 책 목차 자체의 문제: ${problem}`);
+
+    if (category === "ai") {
+      for (const issue of zoomPathIssues(entries)) fail(category + " " + issue);
+    }
 
     const volumes = book.volumes;
     const parts = volumes.flatMap((volume) => volume.parts);

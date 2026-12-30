@@ -75,7 +75,7 @@ export const COMPRESSION_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "28.3",
-      title: "무게 오차보다 층 출력의 차이를 줄인다",
+      title: "가중치 오차가 층의 출력을 얼마나 바꾸는지 본다",
       subtitle: "28.3 · GPTQ와 AWQ",
       diagram: focus(2, "출력 차이 작게"),
       takeaway: "**가중치 양자화**는 출력으로 평가한다",

@@ -11,12 +11,12 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "장애 흡수"], origin: { x: 66, y: 153 } } as const;
 
 const PARTS: readonly ShortNode[] = [
-  { id: "gpu", label: "GPU 한 장", role: "죽었다", x: C[1], y: R[0], tone: "warn" },
+  { id: "gpu", label: "GPU 한 장", role: "멈췄다", x: C[1], y: R[0], tone: "warn" },
   { id: "pick", label: "파드 고르기", role: "밀리초에 대신", x: C[1], y: R[1] },
   { id: "left", label: "남은 7대", role: "부하 68.6%", x: C[0], y: R[1] },
   { id: "full", label: "포화 파드", role: "낮은 등급 거절", x: C[0], y: R[2] },
   { id: "quota", label: "리전 배정액", role: "40·30·30", x: C[1], y: R[2], tone: "store" },
-  { id: "out", label: "나가던 답", role: "끊긴다", x: C[1], y: R[3], tone: "warn" },
+  { id: "out", label: "전송 중인 응답", role: "끊긴다", x: C[1], y: R[3], tone: "warn" },
   { id: "test", label: "직접 재기", role: "복제본 죽이기", x: C[0], y: R[3] },
 ];
 
@@ -28,7 +28,7 @@ function at(step: number, request: string) {
   // 첫 장면에는 남은 복제본이 보이고, 다음 장면에서 그 자리가 "파드 고르기"가 된다.
   const shown = step === 1 ? [PARTS[0], SPARE] : PARTS.slice(0, step);
   const path = ["req", ...shown.map((node) => node.id)];
-  const edges = path.slice(1).map((to, i) => ({ from: path[i], to }));
+  const edges = step === 1 ? [{ from: "req", to: SPARE.id }] : path.slice(1).map((to, i) => ({ from: path[i], to }));
   return {
     nodes: [req, ...shown],
     edges,
@@ -41,15 +41,15 @@ function at(step: number, request: string) {
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-failure",
   tag: "44.4 장애 흡수",
-  question: "죽으면 어디까지 사나?",
+  question: "GPU가 멈추면 어떤 요청을 다시 처리할 수 있을까?",
   scenes: [
     {
       label: "갈림",
-      title: "GPU가 죽으면 요청의 처지가 갈린다",
-      subtitle: "어디까지 갔는지가 결과를 정한다",
-      diagram: at(1, "어디까지 갔나"),
-      takeaway: "**장애 흡수**의 결과는 요청이 간 거리에 달렸다",
-      narration: "GPU 한 장이 죽었다. 신규 요청 하나와 첫 token 전의 요청은 남은 복제본에서 시작할 수 있지만, 이미 출력하던 요청은 그럴 수 없다.",
+      title: "GPU가 멈췄을 때 세 요청은 어떻게 될까?",
+      subtitle: "첫 토큰을 보냈는지 확인한다",
+      diagram: at(1, "새 요청"),
+      takeaway: "**장애 흡수** 여부는 응답을 보내기 시작했는지에 달렸다",
+      narration: "GPU 한 장이 멈췄다. 남은 복제본이 준비돼 있다면 새 요청 하나를 받을 수 있다. 첫 토큰을 보내기 전이고 응답이 확정되지 않은 요청도 다시 시도할 수 있다. 이미 보내기 시작한 응답은 다른 복제본에 중간 상태가 없어 끊긴다.",
       mentions: ["장애 흡수", "GPU 한 장", "남은 복제본", "요청 하나"],
     },
     {
@@ -90,12 +90,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "끊김",
-      title: "이미 나가던 답은 어느 층도 못 살린다",
-      subtitle: "줄일 수 있는 것은 그 수뿐이다",
+      title: "다른 복제본은 전송 중이던 응답을 이어서 보내지 못한다",
+      subtitle: "계획한 종료와 갑작스러운 중단",
       diagram: at(6, "첫 글자 뒤"),
-      takeaway: "**나가던 답**은 끊기고, 계획된 종료는 비운다",
-      narration: "글자가 이미 나가던 요청 하나는 나가던 답이 끊긴다. 배포 때는 새 요청을 먼저 막고 끝나기를 기다려 이 상태를 만들지 않는다.",
-      mentions: ["나가던 답", "요청 하나"],
+      takeaway: "계획한 종료라면 **전송 중인 응답**이 끝날 때까지 기다린다",
+      narration: "요청 하나에 답을 보내던 GPU가 갑자기 멈추면 전송 중인 응답이 끊긴다. 배포할 때는 새 요청을 먼저 막고 진행 중인 요청이 끝나기를 기다렸다가 종료한다.",
+      mentions: ["전송 중인 응답", "요청 하나"],
     },
     {
       label: "한계",

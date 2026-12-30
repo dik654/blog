@@ -1,6 +1,6 @@
 // 장면 1 overview, 2 black-box, 3 small-case, 4 why-replicated, 5 split-and-merge, 6 names, 7 trace,
 // 8 vllm-source, 9 field-report, 10 costs, 11 agents, 12 other-architectures, 13 review-questions
-// 장 흐름 split-across-gpus의 "나누는 축" 칸에서 갈라지는 글.
+// 장 흐름 split-across-gpus의 "배치 고르기" 칸에서 갈라지는 글.
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
@@ -16,14 +16,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "가중치는 나뉘는데 기록은 남는다",
       subtitle: "1절 · 갈라짐",
       diagram: {
-        nodes: [N("n0", "나누는 축", "갈라짐", C[0], R[0], "muted"), N("n1", "가중치", "장당 74GB", C[1], R[0]), N("n2", "대화 기록", "안 나뉨", C[1], R[1], "warn")],
+        nodes: [N("n0", "배치 고르기", "갈라짐", C[0], R[0], "muted"), N("n1", "가중치", "장당 74GB", C[1], R[0]), N("n2", "대화 기록", "안 나뉨", C[1], R[1], "warn")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
       takeaway: "**대화 기록**은 GPU를 늘려도 그대로다",
-      narration: "여러 GPU로 나누는 장의 나누는 축 칸에서 갈라짐. 가중치는 장마다 74GB로 나뉘지만 대화 기록은 나뉘지 않는다.",
-      mentions: ["나누는 축", "가중치", "대화 기록"],
+      narration: "배치 고르기에서 가중치를 여덟 장에 나누면 대화 기록도 나뉠까? 이 예에서 TP 8만 쓰면 가중치는 GPU 한 장에 약 74GB씩 나뉘고 대화 기록은 여덟 장에 똑같이 복제된다.",
+      mentions: ["배치 고르기", "가중치", "대화 기록"],
     },
     {
       label: "입력",
@@ -176,7 +176,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["n2"],
       },
       takeaway: "**MLA**에 남은 손잡이는 byte와 token뿐이다",
-      narration: "GQA는 head로 나누고 hybrid는 일부 층만 KV를 쌓으며 MLA는 byte와 token을 줄인다.",
+      narration: "GQA는 KV 헤드별로 나눈다. 헤드 4개를 GPU 8장에 놓으면 같은 기록이 두 장씩에 남는다. 하이브리드(hybrid) 모델은 일부 층만 KV를 쌓는다. MLA는 저장 형식과 토큰 분할로 장당 기록을 줄인다.",
       mentions: ["GQA", "hybrid", "MLA"],
     },
     {

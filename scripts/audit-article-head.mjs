@@ -111,7 +111,9 @@ try {
         const expected = chapterOrigin(chapterEntry, found.book.category, where);
         const zoom = spec.scenes[0]?.diagram.zoom;
         const actual = zoom?.origin;
-        if (!expected) fail(where + ": 장 그림에서 확대할 칸을 하나로 정할 수 없다");
+        if (!expected) fail(where + (branch
+          ? ": 장 그림에서 확대할 곁가지 칸을 찾을 수 없다"
+          : ": 장 그림에서 글로 이어지는 강조 칸을 하나로 정할 수 없다"));
         else if (!actual || actual.x !== expected.x || actual.y !== expected.y ||
                  ["x","y","w","h"].some((key) => zoom.sourceView?.[key] !== expected.sourceView[key]))
           fail(where + ": 첫 장면이 장 그림의 해당 칸 중심에서 시작하지 않는다");

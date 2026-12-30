@@ -34,7 +34,7 @@ export default function WarmupSchedulingArticle() {
           </p>
         </div>
         <p className="font-semibold">
-          그림을 보기 전에 세 가지를 예측해 보자.
+          처음 100번의 갱신과 그 뒤의 일정을 나눠 생각해 보자.
         </p>
         <ol className="list-decimal space-y-2 pl-6">
           <li>

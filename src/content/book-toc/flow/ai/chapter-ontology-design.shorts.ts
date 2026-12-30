@@ -4,7 +4,7 @@ import { withBranches } from "./chapter-branches.ts";
 
 /** 4권 5부 21장 ‘결정에서 거꾸로 설계한다’ 흐름. 부 그림의 21장 칸에서 확대한다(origin 66, 99).
  * 본문 대응: ontology-design-from-decisions → ontology-identifiers-time-history. */
-const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델"], origin: { x: 66, y: 99 } }, [
+const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델", "거꾸로 설계"], origin: { x: 66, y: 99 } }, [
   ["지연 주문", "SO-1042/2"],
   ["거꾸로 설계", "질문에서 개체"],
   ["키와 시간", "식별자와 이력"],

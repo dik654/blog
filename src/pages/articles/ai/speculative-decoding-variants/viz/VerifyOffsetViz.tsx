@@ -17,7 +17,7 @@ const SCENES: readonly Scene[] = [
   { label: "보관한 점수 → R", summary: "R 확인", checks: 1, third: "Y", note: "언어 모델은 읽은 자리에서 다음 토큰의 점수를 낸다. 앞 회차가 네 번째 토큰을 처리하며 만들어 보관한 다섯 번째 자리 점수가 첫 후보 R을 확인한다." },
   { label: "R 자리 → A", summary: "R · A 확인", checks: 2, third: "Y", note: "이번 실행에서 R 자리의 계산은 그 다음 토큰을 고른다. 그 선택이 후보 A와 같은지 본다. 칸이 한 칸씩 어긋나는 이유다." },
   { label: "A 자리 → Y", summary: "세 토큰 확정", checks: 3, third: "Y", note: "A 자리의 계산이 Y를 고르면 셋이 연속으로 맞는다. 큰 모델 실행 한 번으로 R·A·Y를 문장에 붙인다." },
-  { label: "RA 다음이 X라면", summary: "R · A만 남음", checks: 3, third: "X", note: "큰 모델이 RA 다음에 X를 고르면 R과 A까지만 남긴다. 문장은 앞에서부터 이어지므로 틀린 Y 뒤의 후보는 맞더라도 사용할 수 없다." },
+  { label: "RA 다음이 X라면", summary: "R · A만 수락", checks: 3, third: "X", note: "큰 모델이 RA 다음에 X를 고르면 세 후보 중 R과 A까지만 수락한다. 문장은 앞에서부터 이어지므로 틀린 Y 뒤의 후보는 맞더라도 사용할 수 없다." },
 ];
 
 const COL_W = 66;

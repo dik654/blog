@@ -116,16 +116,16 @@ export const ROCE_PFC_HOP_SHORT: ShortExplainerSpec = {
     },
     {
       label: "함께 멈춤",
-      title: "같은 포트의 무관한 흐름까지 멈춘다",
+      title: "같은 포트와 우선순위를 쓰는 다른 흐름도 멈춘다",
       subtitle: "victim flow",
       diagram: {
-        nodes: [{ ...HOST, role: "포트째 정지", tone: "warn" }, SWQ, { id: "victim", label: "무관한 흐름", role: "함께 멈춤", x: C[0], y: R[1], tone: "warn" }],
+        nodes: [{ ...HOST, role: "우선순위별 정지", tone: "warn" }, SWQ, { id: "victim", label: "무관한 흐름", role: "함께 멈춤", x: C[0], y: R[1], tone: "warn" }],
         edges: [{ from: "host", to: "swq", dir: "both" }, { from: "victim", to: "host", dir: "none" }],
         pulses: [{ from: "swq", to: "host", kind: "request" }],
         highlight: ["victim"],
       },
-      takeaway: "**PAUSE**는 흐름이 아니라 포트 단위다",
-      narration: "PAUSE는 흐름이 아니라 포트와 우선순위 단위로 걸리므로, 혼잡을 만들지 않은 무관한 흐름도 같은 포트를 지난다는 이유로 함께 멈춘다.",
+      takeaway: "**PAUSE**는 포트와 우선순위별로 적용된다",
+      narration: "혼잡을 일으킨 흐름에 PAUSE가 걸리면 같은 포트에서 같은 우선순위를 쓰는 무관한 흐름도 함께 멈춘다.",
       mentions: ["PAUSE", "무관한 흐름"],
     },
   ],
@@ -146,7 +146,7 @@ export const ROCE_WHERE_ACT_SHORT: ShortExplainerSpec = {
       subtitle: "서버 NIC는 그대로",
       diagram: {
         nodes: [END, MID],
-        edges: [{ from: "end", to: "mid" }],
+        edges: [{ from: "end", to: "mid", dir: "both" }],
         pulses: [{ from: "mid", to: "end", kind: "request" }],
         marks: [{ x: 144, y: 120, text: "중간에서 알아챔", tone: "muted", anchor: "middle" }],
         highlight: ["mid"],
@@ -176,7 +176,7 @@ export const ROCE_WHERE_ACT_SHORT: ShortExplainerSpec = {
       subtitle: "링크 계층의 사전 허가",
       diagram: {
         nodes: [{ ...END, role: "창·SACK" }, { ...MID, role: "그대로" }, { id: "ib", label: "InfiniBand", role: "남은 자리", x: C[1], y: R[1], tone: "store" }, { id: "send", label: "송신 NIC", role: "크레딧만큼", x: C[0], y: R[1], tone: "store" }],
-        edges: [{ from: "end", to: "mid", dir: "both" }, { from: "send", to: "ib" }],
+        edges: [{ from: "end", to: "mid", dir: "both" }, { from: "send", to: "ib", dir: "both" }],
         pulses: [{ from: "ib", to: "send", kind: "request" }],
         highlight: ["ib", "send"],
       },

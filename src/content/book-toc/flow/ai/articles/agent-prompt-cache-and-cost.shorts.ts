@@ -23,16 +23,16 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "청구서",
       title: "40턴의 입력은 출력의 약 106배다",
-      subtitle: "1절 · 다시 읽힌 글",
+      subtitle: "1절 · 첫 턴 뒤부터 40번을 센다",
       diagram: {
-        nodes: [REQ("40번 다시 보냄"), N("in", "입력 : 출력", "약 106 : 1", C[1], R[1], "warn")],
+        nodes: [REQ("2,454부터 40번"), N("in", "입력 : 출력", "약 106 : 1", C[1], R[1], "warn")],
         edges: [{ from: "req", to: "in" }],
         pulses: ask("req", "in"),
         zoom: ZOOM,
         highlight: ["in"],
       },
       takeaway: "**입력 : 출력**이 약 106 대 1이다",
-      narration: "모델 입력에 같은 앞부분을 40번 다시 싣는다. 그래서 입력 : 출력은 1,268,160토큰 대 12,000토큰이다(가정).",
+      narration: "5장의 두 번째 요청부터 41번째까지 모델 입력을 합친다. 첫 2,454토큰부터 마지막 60,954토큰까지 더하면 입력 : 출력은 1,268,160토큰 대 12,000토큰이다(가정).",
       mentions: ["모델 입력", "입력 : 출력"],
     },
     {
@@ -52,7 +52,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "환산",
-      title: "매번 적중하면 196,913.1로 환산된다",
+      title: "처음 저장하고 39번 재사용하면 196,913.1로 환산된다",
       subtitle: "3절 · 40턴 장부(가정)",
       diagram: {
         nodes: [
@@ -67,7 +67,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["rw", "in"],
       },
       takeaway: "**환산 합계**는 캐시 없는 값의 약 15.5%다",
-      narration: "매 턴 모델 입력에 새로 붙은 1,500토큰은 쓰기 1.25배, 앞의 기록은 읽기 0.1배다. 40턴 환산 합계는 캐시 없는 1,268,160에서 196,913.1로 준다.",
+      narration: "첫 모델 입력 2,454토큰은 전부 저장한다. 이후 39번은 새 1,500토큰에 쓰기 1.25배, 앞부분에 읽기 0.1배를 적용한다. 비용의 환산 합계는 기본 단가로 196,913.1토큰을 보낼 때와 같다.",
       mentions: ["모델 입력", "쓰기", "읽기", "환산 합계"],
     },
     {
@@ -87,17 +87,17 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "수명",
-      title: "6분 걸린 턴 하나가 그 요청을 8배로 만든다",
+      title: "6분을 기다리면 다음 입력 비용이 약 8배로 뛴다",
       subtitle: "5절 · 만료",
       diagram: {
-        nodes: [REQ("21번째"), N("five", "5분 수명", "6분 뒤 만료", C[1], R[0], "muted"), N("cost", "다시 쓰기", "40,567.5", C[1], R[1], "warn"), N("hit", "적중했다면", "4,970.4", C[0], R[1], "store")],
-        edges: [{ from: "req", to: "five", dashed: true }, { from: "five", to: "cost" }, { from: "hit", to: "cost", dir: "none", dashed: true }],
+        nodes: [REQ("21번째"), N("five", "5분 수명", "6분 뒤엔 만료 상태", C[1], R[0], "muted"), N("cost", "다시 쓰기", "40,567.5", C[1], R[1], "warn"), N("hit", "적중했다면", "4,970.4", C[0], R[1], "store")],
+        edges: [{ from: "req", to: "five", dashed: true }, { from: "five", to: "cost" }, { from: "req", to: "hit", dashed: true }],
         pulses: ask("five", "cost"),
         zoom: ZOOM,
         highlight: ["cost", "hit"],
       },
       takeaway: "만료되면 **다시 쓰기**로 40,567.5를 낸다",
-      narration: "21번째 모델 입력을 6분 뒤에 보내면 5분 수명이 지나 다시 쓰기 40,567.5가 된다. 적중했다면 4,970.4였다.",
+      narration: "20번째와 21번째 요청의 시작 시각이 6분 차이면 5분 수명을 넘는다. 21번째 모델 입력의 다시 쓰기 비용을 기본 단가로 환산하면 40,567.5토큰이다. 적중했다면 4,970.4토큰이다.",
       mentions: ["모델 입력", "5분 수명", "다시 쓰기"],
     },
     {

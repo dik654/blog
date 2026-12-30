@@ -1,6 +1,6 @@
 // 장면 1 overview, 장면 2 few-big-flows, 장면 3 worked-example, 장면 4 wiring-and-placement, 장면 5 hash-tricks,
 // 장면 6 host-side-pfc-causes, 장면 7 link-flaps-and-config-drift, 장면 8 small-cluster-checklist, 장면 9 unverified
-// 장 흐름 between-servers의 "집합 통신" 칸에서 갈라지는 글. 숫자는 본문의 설명용 가정 값과 당사자 측정값이다.
+// 장 흐름 between-servers의 "혼잡 제어" 칸에서 갈라지는 글. 숫자는 본문의 설명용 가정 값과 당사자 측정값이다.
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
@@ -16,14 +16,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "링크는 남는데 대역은 3분의 2다",
       subtitle: "1절 · 두 서버",
       diagram: {
-        nodes: [N("n0", "집합 통신", "갈라짐", C[0], R[0], "muted"), N("n1", "벤치마크", "2/3만", C[1], R[0], "warn"), N("n2", "링크 4개", "800G씩", C[1], R[1])],
+        nodes: [N("n0", "혼잡 제어", "갈라짐", C[0], R[0], "muted"), N("n1", "벤치마크", "2/3만", C[1], R[0], "warn"), N("n2", "링크 4개", "800G씩", C[1], R[1])],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
       takeaway: "**링크 4개**의 총량은 충분한데 느리다",
-      narration: "집합 통신 벤치마크에서 예상 대역폭의 3분의 2밖에 나오지 않았다. 한 링크는 가득 찼는데 다른 링크는 절반이 비어 있다.",
-      mentions: ["집합 통신", "벤치마크", "링크 4개"],
+      narration: "혼잡 제어를 살피다 보면 링크 4개 중 하나만 가득 차고 다른 하나는 절반이 비기도 한다. 이 예의 집합 통신 벤치마크에서는 예상 대역폭의 3분의 2만 나왔다.",
+      mentions: ["혼잡 제어", "벤치마크", "링크 4개"],
     },
     {
       label: "해시",
@@ -44,14 +44,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "3·2·1·2로 쏠리면 1.5배 걸린다",
       subtitle: "3절 · 손 계산",
       diagram: {
-        nodes: [N("n0", "흐름 8개", "400G씩", C[0], R[0], "accent"), N("n1", "링크 ①", "흐름 3", C[1], R[0], "warn"), N("n2", "링크 ③", "흐름 1", C[1], R[1], "muted"), N("n3", "시간 1.5배", "267G씩", C[0], R[1], "accent")],
+        nodes: [N("n0", "흐름 8개", "400G씩", C[0], R[0], "accent"), N("n1", "링크 ①", "흐름 3", C[1], R[0], "warn"), N("n2", "링크 ③", "흐름 1", C[0], R[1], "muted"), N("n3", "시간 1.5배", "약 267G씩", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n1" }, { from: "n0", to: "n2" }, { from: "n1", to: "n3" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n0", to: "n2", kind: "request" }, { from: "n1", to: "n3", kind: "request" }],
         highlight: ["n3"],
       },
-      takeaway: "**링크 ①**의 흐름은 267G만 받는다",
-      narration: "흐름 8개 중 3개가 링크 ①에 몰리고 링크 ③에는 1개뿐이면 링크 ①의 흐름은 800G를 셋이 나눠 시간 1.5배가 걸린다.",
-      mentions: ["흐름 8개", "링크 ①", "링크 ③", "시간 1.5배"],
+      takeaway: "**링크 ①**에서는 흐름당 약 267G를 쓴다",
+      narration: "흐름 8개 중 3개가 링크 ①에 몰리고 링크 ③에는 1개만 간다. 800G를 셋이 나누면 흐름당 약 267G다. 흐름마다 400G를 쓸 때보다 전송 시간이 1.5배로 늘어난다.",
+      mentions: ["흐름 8개", "링크 ①", "링크 ③", "1.5배"],
     },
     {
       label: "배선",

@@ -53,7 +53,7 @@ const CS = (first: string, left: string, right: string, rightValue: string): Sho
   N("left", "왼쪽 2 kΩ", left, C[0], R[1]),
   N("right", rightValue, right, C[1], R[1]),
 ];
-const CS_EDGES = [{ from: "src", to: "first" }, { from: "first", to: "right" }];
+const CS_EDGES = [{ from: "src", to: "first" }, { from: "first", to: "left" }, { from: "first", to: "right" }];
 export const RP_CASE: ShortExplainerSpec = {
   id: "el-rp-case",
   tag: "3절 바꾸기 전후",
@@ -102,7 +102,7 @@ export const RP_WHY: ShortExplainerSpec = {
       label: "원래",
       title: "6 V에서 두 갈래가 3 mA씩 흘린다",
       subtitle: "입구에서는 6 mA",
-      diagram: { nodes: [WHY_A, WHY_B, WHY_IN], edges: [{ from: "a", to: "in" }] },
+      diagram: { nodes: [WHY_A, WHY_B, WHY_IN], edges: [{ from: "in", to: "a" }, { from: "in", to: "b" }] },
       takeaway: "**원래 입구**는 6 V에 6 mA",
       narration: "2 kΩ 갈래 하나와 갈래 둘에 6 V가 걸리면 3 mA씩 흘러, 원래 입구에서는 6 mA가 보인다.",
       mentions: ["갈래 하나", "갈래 둘", "원래 입구"],

@@ -59,16 +59,14 @@ export const ECMP_SKEW_SHORT: ShortExplainerSpec = {
       subtitle: "올라갈 일을 줄인다",
       diagram: {
         nodes: [
-          SRV_A("NIC ① ②"),
-          { id: "srvB", label: "서버 B", role: "NIC ① ②", x: C[1], y: R[0] },
-          { id: "leaf", label: "리프 L1", role: "①번끼리", x: C[0], y: R[1], tone: "accent" },
-          { id: "leaf2", label: "리프 L2", role: "②번끼리", x: C[1], y: R[1], tone: "accent" },
-          { id: "l1", label: "올라가는 길", role: "번호가 다를 때만", x: C[0], y: R[2], w: 284, tone: "muted" },
+          { id: "srvA", label: "서버 A·B", role: "NIC ①~④", x: C[0], y: R[0] },
+          { id: "srvB", label: "서버 A·B", role: "NIC ⑤~⑧", x: C[1], y: R[0] },
+          { id: "leaf", label: "리프 L1", role: "①~④끼리", x: C[0], y: R[1], tone: "accent" },
+          { id: "leaf2", label: "리프 L2", role: "⑤~⑧끼리", x: C[1], y: R[1], tone: "accent" },
+          { id: "l1", label: "올라가는 길", role: "리프가 다를 때만", x: C[0], y: R[2], w: 284, tone: "muted" },
         ],
         edges: [
           { from: "srvA", to: "leaf" },
-          { from: "srvA", to: "leaf2" },
-          { from: "srvB", to: "leaf" },
           { from: "srvB", to: "leaf2" },
           { from: "leaf", to: "l1", dashed: true },
           { from: "leaf2", to: "l1", dashed: true },
@@ -81,8 +79,8 @@ export const ECMP_SKEW_SHORT: ShortExplainerSpec = {
       },
       takeaway: "같은 번호끼리의 통신은 **리프 안에서 끝난다**",
       narration:
-        "서버 A와 서버 B의 NIC ①은 리프 L1에, NIC ②는 리프 L2에 꽂는다. 번호가 같은 GPU끼리의 통신은 리프 안에서 끝나고, 번호가 다를 때만 올라가는 길을 탄다.",
-      mentions: ["서버 B", "리프 L2", "올라가는 길", "NIC ①"],
+        "서버 A·B에서 각각 NIC ①~④는 리프 L1에, NIC ⑤~⑧은 리프 L2에 꽂는다. 같은 번호끼리 통신하는 여덟 쌍은 모두 리프 안에서 끝난다. 서로 다른 리프에 연결된 쌍만 올라가는 길을 쓴다.",
+      mentions: ["서버 A·B", "리프 L1", "리프 L2", "올라가는 길", "NIC ①~④", "NIC ⑤~⑧"],
     },
     {
       label: "배치",

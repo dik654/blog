@@ -3,7 +3,7 @@ import { snakeFlow } from "./adapt-ontology-diagrams.ts";
 
 /** 4권 5부 23장 ‘읽기에서 행위로’ 흐름. 부 그림의 23장 칸에서 확대한다(origin 222, 173).
  * 본문 대응: ontology-actions-writeback-permissions. */
-const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델"], origin: { x: 222, y: 173 } }, [
+const focus = snakeFlow({ path: ["4권 만들기", "업무 개체 모델", "쓰는 행위"], origin: { x: 222, y: 173 } }, [
   ["지연 주문", "대체 발주 필요"],
   ["쓰는 행위", "원 시스템 반영"],
   ["도구로 주기", "24장"],

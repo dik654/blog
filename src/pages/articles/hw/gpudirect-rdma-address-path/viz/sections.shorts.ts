@@ -218,7 +218,7 @@ export const GDR_SIZE_SHORT: ShortExplainerSpec = {
       subtitle: "16GiB는 가정",
       diagram: SIZE(2),
       takeaway: "17번째 1GiB 등록은 **창이 모자라** 실패한다",
-      narration: "16GiB짜리 BAR1 창에는 1GiB 버퍼가 16개까지 들어간다. 고정 한 번은 최대 1ms라 1,000번이면 약 1초를 쓴다(가정).",
+      narration: "16GiB짜리 BAR1 창에는 1GiB 버퍼가 16개까지 들어간다. 고정 한 번에 최대 1ms가 걸린다고 가정하면 1,000번에 최대 약 1초가 걸린다.",
       mentions: ["BAR1 창", "1GiB 버퍼", "16개"],
     },
   ],

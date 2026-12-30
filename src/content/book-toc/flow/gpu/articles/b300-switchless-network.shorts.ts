@@ -45,14 +45,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "8노드는 케이블 28개와 포트 7개다",
       subtitle: "8×7÷2",
       diagram: {
-        nodes: [N("n0", "8노드", "완전연결", C[0], R[0]), N("n1", "케이블 28개", "물리", C[1], R[0], "accent"), N("n2", "논리 56개", "400G", C[1], R[1], "store")],
+        nodes: [N("n0", "8노드", "완전연결", C[0], R[0]), N("n1", "케이블 28개", "물리", C[1], R[0], "accent"), N("n2", "논리 링크 56개", "각 400G", C[1], R[1], "store")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
         highlight: ["n2"],
       },
-      takeaway: "**케이블 28개**가 **논리 56개**가 된다",
-      narration: "8노드는 케이블 28개이고 노드당 포트 7개를 쓰며, split 뒤 논리 56개가 된다.",
-      mentions: ["8노드", "케이블 28개", "논리 56개"],
+      takeaway: "**케이블 28개**를 각각 두 링크로 나누면 **논리 링크 56개**다",
+      narration: "8노드를 모두 직접 연결하려면 노드마다 물리 포트 7개를 써서 케이블 28개를 잇는다. 케이블마다 400G 링크 두 개로 나누면 논리 링크 56개가 된다.",
+      mentions: ["8노드", "케이블 28개", "논리 링크 56개"],
     },
     {
       label: "세 관문",
@@ -182,7 +182,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "측정",
-      title: "측정값은 800GB/s 상한과 견준다",
+      title: "2노드 시험의 busbw를 한 방향 합산 속도와 견준다",
       subtitle: "busbw",
       diagram: {
         nodes: [N("n0", "800GB/s", "16×400G", C[0], R[0], "accent"), N("n1", "busbw", "직접 측정", C[1], R[0]), N("n2", "비율", "검산값", C[1], R[1], "store")],
@@ -191,7 +191,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["n2"],
       },
       takeaway: "**비율**은 검산값이지 wire 속도가 아니다",
-      narration: "nominal 800GB/s는 16×400G의 상한이고, 직접 잰 busbw를 나눈 비율은 검산값이다.",
+      narration: "두 노드 사이에 케이블 여덟 개를 연결한 시험에서 한 방향 합산 속도는 16×400Gb/s, 곧 800GB/s다. 직접 잰 busbw를 이 값으로 나눈 비율은 검산에만 쓴다. 노드 쌍마다 케이블을 하나씩 쓰는 구성은 따로 잰다.",
       mentions: ["800GB/s", "busbw", "비율"],
     },
     {

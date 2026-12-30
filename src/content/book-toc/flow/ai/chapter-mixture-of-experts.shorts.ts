@@ -3,14 +3,14 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
 import { withBranches } from "./chapter-branches.ts";
 
 /**
- * 5부 16장 ‘전문가 여럿’ 흐름. 부 층 16장 칸(C0·R1)의 확대다: zoom.origin이 그 상자 가운데(66, 99)이고 경로는 "1권 이론 › 넓히기 › 전문가 여럿"이다.
+ * 5부 16장 ‘전문가 여럿’ 흐름. 부 층 16장 칸(C0·R1)의 확대다: zoom.origin이 그 상자 가운데(66, 99)이고 경로는 "1권 이론 › 늘리고 바꾸기 › 전문가 여럿"이다.
  * 장면 i ↔ 본문 절: 16.1 mixture-of-experts (맨 앞 도입과 맨 뒤 마무리 장면은 target null).
  * 숫자는 모두 해당 글에 있는 값이다: expert 넷 중 Top-2 선택(E₁ 0.50, E₃ 0.34, 다시 정규화해 0.60·0.40), 토큰 128개·k=2·expert 8개의 capacity 40과 overflow 6.
  * 주인공 ‘토큰 하나’는 3부 FFN 자리에서 이어받는 분홍 원 점이고, 이 글에서는 router가 고른 expert 둘을 지나 가중합으로 돌아온다.
  * 무대 틀: 토큰 하나 C0·R0 → 전문가 여럿 C1·R0 → 가중합 C1·R1 → 비용 장부 C0·R1, 시계 방향 한 길. 글 칸은 ‘전문가 여럿’ 하나이고
  * 장면은 도입 1 + 글 1 + 마무리 1 = 3개(장 그림 최소 3개; 마무리 장면은 target null)다.
  */
-const ZOOM = { path: ["1권 이론", "넓히기", "전문가 여럿"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["1권 이론", "늘리고 바꾸기", "전문가 여럿"], origin: { x: 66, y: 99 } } as const;
 type Tone = ShortNode["tone"];
 const SLOTS = [
   { id: "token", label: "토큰 하나", x: C[0], y: R[0] },

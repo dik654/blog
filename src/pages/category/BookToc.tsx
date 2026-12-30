@@ -13,6 +13,8 @@ import {
 import { categoryHref } from "@/lib/routes";
 import { resolveRelatedChapters } from "@/content/book-toc/related-chapters";
 import RelatedChapters, { RelatedChapterLinks } from "./RelatedChapters";
+import { chapterFromArticle } from "@/content/book-toc/flow/article-origin";
+import { useBookReturn } from "./useBookReturn";
 import FlowFigure from "@/components/book/FlowFigure";
 import { PART_ANCHOR_PREFIX } from "@/components/book/flow-targets";
 import { getBookFlow, type FlowLayer } from "@/content/book-toc/flow";
@@ -47,13 +49,34 @@ function writeStorage(key: string, value: string) {
   }
 }
 
-/** 책·권·부에 등록한 흐름 그림을 그린다. */
-function FlowSlot({ book, layer, id }: { book: ResolvedBook; layer: FlowLayer; id: string }) {
+type Mark = ReturnType<typeof useBookReturn>["place"];
+
+/** 목차에서 선택한 칸은 뒤로 온 직후에도 그 자리에 멈춰 둔다. */
+function FlowSlot({ book, layer, id, place, fromRoute }: {
+  book: ResolvedBook;
+  layer: FlowLayer;
+  id: string;
+  place: Mark;
+  fromRoute?: string;
+}) {
   const entry = getBookFlow(book.category, layer, id);
+  const arrived = useMemo(
+    () => entry && fromRoute ? chapterFromArticle(entry, book.category, fromRoute) : undefined,
+    [entry, book.category, fromRoute],
+  );
   if (!entry) return null;
+  const resume = place?.figure === `${layer}:${id}` && place.scene < entry.scenes.length;
   return (
-    <div data-book-flow={`${layer}:${id}`} className="mt-2">
-      <FlowFigure entry={entry} book={book} />
+    <div data-book-flow={`${layer}:${id}`} className={layer === "chapter" ? "mb-2" : "mt-2"}>
+      <FlowFigure
+        inToc
+        currentRoute={fromRoute}
+        onRead={layer === "chapter" ? route => writeStorage(lastReadKey(book.category), route) : undefined}
+        entry={arrived?.entry ?? entry}
+        book={book}
+        initialScene={resume ? place.scene : arrived?.index ?? 0}
+        autoPlay={!resume && !arrived}
+      />
     </div>
   );
 }
@@ -80,9 +103,11 @@ function ResumeLink({ book }: { book: ResolvedBook }) {
 }
 
 function VolumeList({ book }: { book: ResolvedBook }) {
+  const { place, capture } = useBookReturn();
   const related = resolveRelatedChapters(book.category);
   return (
     <section
+      {...capture}
       data-book-toc="volumes"
       aria-label={book.title}
       className="mb-10"
@@ -90,7 +115,7 @@ function VolumeList({ book }: { book: ResolvedBook }) {
       <h2 className="text-xl font-bold tracking-tight text-foreground">
         {book.title}
       </h2>
-      <FlowSlot book={book} layer="book" id={book.category} />
+      <FlowSlot book={book} place={place} layer="book" id={book.category} />
       <p className="mt-2 max-w-3xl break-keep text-base leading-6 text-foreground/70 sm:text-sm">
         {book.description}
       </p>
@@ -190,14 +215,17 @@ function VolumeList({ book }: { book: ResolvedBook }) {
 function SectionLink({
   section,
   categorySlug,
+  fromRoute,
 }: {
   section: ResolvedSection;
   categorySlug: string;
+  fromRoute?: string;
 }) {
   return (
     <Link
       to={section.href}
       data-book-section={section.level}
+      aria-current={fromRoute === section.route ? "location" : undefined}
       onClick={() => writeStorage(lastReadKey(categorySlug), section.route)}
       className="group flex min-h-11 items-start gap-3 rounded-md px-2 py-2.5 text-base leading-6 text-foreground hover:bg-primary/[0.05] hover:text-primary sm:min-h-0 sm:py-1.5 sm:text-sm"
     >
@@ -220,14 +248,20 @@ function Fold({
   label,
   sections,
   categorySlug,
+  fromRoute,
 }: {
   label: string;
   sections: ResolvedSection[];
   categorySlug: string;
+  fromRoute?: string;
 }) {
   if (sections.length === 0) return null;
   return (
-    <details data-book-fold={label} className="group/fold mt-1">
+    <details
+      data-book-fold={label}
+      open={sections.some(section => section.route === fromRoute) || undefined}
+      className="group/fold mt-1"
+    >
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md px-2 text-sm font-semibold text-muted-foreground hover:text-foreground sm:min-h-9 sm:text-xs [&::-webkit-details-marker]:hidden">
         <span
           aria-hidden="true"
@@ -240,7 +274,7 @@ function Fold({
       <ul>
         {sections.map((section) => (
           <li key={section.route}>
-            <SectionLink section={section} categorySlug={categorySlug} />
+            <SectionLink section={section} categorySlug={categorySlug} fromRoute={fromRoute} />
           </li>
         ))}
       </ul>
@@ -251,12 +285,16 @@ function Fold({
 function ChapterBlock({
   book,
   chapter,
+  place,
+  fromRoute,
   categorySlug,
   open,
   onToggle,
 }: {
   book: ResolvedBook;
   chapter: ResolvedChapter;
+  place: Mark;
+  fromRoute?: string;
   categorySlug: string;
   open: boolean;
   onToggle: () => void;
@@ -334,22 +372,18 @@ function ChapterBlock({
       {!open && readingNotes}
       {open && (
         <div id={panelId} className="pb-3 pl-0 sm:pl-[3rem]">
-          {flow && (
-            <div data-book-flow={`chapter:${chapter.id}`} className="mb-2">
-              <FlowFigure entry={flow} book={book} />
-            </div>
-          )}
+          {flow && <FlowSlot book={book} place={place} fromRoute={fromRoute} layer="chapter" id={chapter.id} />}
           {summary}
           {readingNotes}
           <ol>
             {chapter.main.map((section) => (
               <li key={section.route}>
-                <SectionLink section={section} categorySlug={categorySlug} />
+                <SectionLink section={section} categorySlug={categorySlug} fromRoute={fromRoute} />
               </li>
             ))}
           </ol>
-          <Fold label="더 읽기" sections={chapter.more} categorySlug={categorySlug} />
-          <Fold label="사례" sections={chapter.cases} categorySlug={categorySlug} />
+          <Fold fromRoute={fromRoute} label="더 읽기" sections={chapter.more} categorySlug={categorySlug} />
+          <Fold fromRoute={fromRoute} label="사례" sections={chapter.cases} categorySlug={categorySlug} />
         </div>
       )}
     </li>
@@ -384,7 +418,8 @@ function VolumeToc({
   volume: ResolvedVolume;
   focusChapter: string | null;
 }) {
-  const [open, setOpen] = useState(() => initialOpenChapters(book.category, volume));
+  const { place, capture } = useBookReturn();
+  const [open, setOpen] = useState(() => place ? new Set(place.open) : initialOpenChapters(book.category, volume));
   const allIds = useMemo(
     () => volume.parts.flatMap((part) => part.chapters.map((chapter) => chapter.id)),
     [volume],
@@ -396,8 +431,11 @@ function VolumeToc({
   };
 
   // 같은 장 링크도 다시 누르면 새로 펼친다. 사용자가 직접 접을 때는 그대로 둔다.
-  const { key } = useLocation();
-  const destination = focusChapter ? `${key}:${focusChapter}` : null;
+  const { key, state } = useLocation();
+  const source = typeof state?.bookArticle === "string" ? locateInBook(book, state.bookArticle) : null;
+  const fromRoute = source && source.volume.id === volume.id && source.chapter.id === focusChapter
+    ? source.section.route : undefined;
+  const destination = !place && focusChapter ? `${key}:${focusChapter}` : null;
   const [appliedFocus, setAppliedFocus] = useState<string | null>(null);
   if (destination !== appliedFocus) {
     setAppliedFocus(destination);
@@ -406,7 +444,7 @@ function VolumeToc({
     }
   }
   useEffect(() => {
-    if (!focusChapter || !allIds.includes(focusChapter)) return;
+    if (place || !focusChapter || !allIds.includes(focusChapter)) return;
     const frame = window.requestAnimationFrame(() => {
       // 긴 목차에서도 문서의 부드러운 스크롤이 끝나기를 기다리지 않도록 한다.
       document
@@ -414,18 +452,20 @@ function VolumeToc({
         ?.scrollIntoView({ block: "start", behavior: "instant" });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [allIds, focusChapter, key]);
+  }, [allIds, focusChapter, key, place]);
 
   const allOpen = allIds.every((id) => open.has(id));
 
   return (
     <section
+      {...capture}
       data-book-toc="volume"
       data-book-volume={volume.id}
       aria-label={`${volume.number}권 ${volume.title} 목차`}
       className="mb-10"
     >
       <Link
+        data-book-volumes
         to={categoryHref(book.category)}
         className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
@@ -438,7 +478,7 @@ function VolumeToc({
         <span className="mr-2 text-primary">{volume.number}권</span>
         {volume.title}
       </h2>
-      <FlowSlot book={book} layer="volume" id={volume.id} />
+      <FlowSlot book={book} place={place} layer="volume" id={volume.id} />
       <p
         data-volume-question
         className="mt-1 break-keep text-base leading-7 text-foreground/75"
@@ -497,7 +537,7 @@ function VolumeToc({
             <span className="mr-2 text-primary">{part.number}부</span>
             {part.title}
           </h3>
-          <FlowSlot book={book} layer="part" id={part.id} />
+          <FlowSlot book={book} place={place} layer="part" id={part.id} />
           <p className="mt-2 break-keep text-base leading-6 text-foreground/70 sm:text-sm">
             {part.summary}
           </p>
@@ -507,6 +547,8 @@ function VolumeToc({
                 key={chapter.id}
                 book={book}
                 chapter={chapter}
+                place={place}
+                fromRoute={chapter.id === focusChapter ? fromRoute : undefined}
                 categorySlug={book.category}
                 open={open.has(chapter.id)}
                 onToggle={() => {
@@ -526,13 +568,14 @@ function VolumeToc({
 
 export default function BookToc({ category }: { category: Category }) {
   const [searchParams] = useSearchParams();
+  const { key } = useLocation();
   const book = resolveCategoryBook(category.slug);
   if (!book) return null;
   const volume = book.volumes.find((item) => item.id === searchParams.get("vol"));
-  if (!volume) return <VolumeList book={book} />;
+  if (!volume) return <VolumeList key={key} book={book} />;
   return (
     <VolumeToc
-      key={volume.id}
+      key={key}
       book={book}
       volume={volume}
       focusChapter={searchParams.get("ch")}

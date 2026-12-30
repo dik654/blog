@@ -10,7 +10,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 const GPU = (role: string, tone: ShortNode["tone"] = "muted"): ShortNode => ({ id: "gpu", label: "GPU 메모리", role, x: C[0], y: R[0], tone });
 const WEIGHTS: ShortNode = { id: "weights", label: "기반 가중치", role: "4비트 3.8GiB", x: C[1], y: R[0], tone: "store" };
 const RANK: ShortNode = { id: "rank", label: "랭크 4", role: "이미 줄여 둠", x: C[0], y: R[1], tone: "muted" };
-const ADAPTER: ShortNode = { id: "adapter", label: "어댑터", role: "0.63GiB", x: C[0], y: R[1], tone: "base" };
+const ADAPTER: ShortNode = { id: "adapter", label: "어댑터", role: "랭크 16·0.63GiB", x: C[0], y: R[1], tone: "base" };
 
 export const FINETUNE_MEMORY_SHORT: ShortExplainerSpec = {
   id: "finetune-memory-overflow",
@@ -56,7 +56,7 @@ export const FINETUNE_MEMORY_SHORT: ShortExplainerSpec = {
         highlight: ["adapter"],
       },
       takeaway: "학습 대상은 작아서 어댑터 쪽은 **0.63GiB**뿐이다",
-      narration: "랭크 16이면 어댑터가 4,194만 개이고, 값·기울기·옵티마이저 상태를 합쳐 개당 16바이트라 0.63GiB다. 랭크를 4로 줄여 봐야 0.47GiB밖에 덜지 못한다.",
+      narration: "이제 랭크 16을 기준으로 항목별 메모리를 비교한다. 어댑터 매개변수 약 4,194만 개에 값·기울기·옵티마이저 상태를 합쳐 개당 16바이트가 필요하므로 약 0.63GiB다. 랭크를 4로 낮춰도 절약하는 양은 약 0.47GiB다.",
       mentions: ["어댑터", "0.63GiB"],
     },
     {
@@ -90,13 +90,13 @@ export const FINETUNE_MEMORY_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "logits", to: "sum", kind: "payload" }],
         highlight: ["logits", "sum"],
       },
-      takeaway: "로짓 **15.6GiB**까지 더하면 합계 33.1이라 통이 넘친다",
-      narration: "32비트 로짓은 4건 × 8,192토큰 × 어휘 12만 8천 × 4바이트로 15.6GiB다. 3.8, 0.63, 13.1에 더하면 합계 33.1GiB라 24GiB를 넘는다.",
+      takeaway: "랭크 16에서 로짓 **15.6GiB**까지 합치면 24GiB를 넘는다",
+      narration: "32비트 로짓은 4건 × 8,192토큰 × 어휘 12만 8천 × 4바이트로 15.6GiB다. 그림에 표시한 3.8, 0.63, 13.1에 더하면 합계 33.1GiB다. 랭크를 4로 낮춰 0.47GiB를 아껴도 여전히 24GiB를 넘는다.",
       mentions: ["로짓", "합계 33.1"],
     },
     {
       label: "길이",
-      title: "최대 길이를 자료에 맞추면 4분의 1",
+      title: "길이를 4분의 1로 줄이면 활성값과 로짓도 4분의 1이 된다",
       subtitle: "8,192에서 2,048로",
       diagram: {
         nodes: [

@@ -3,13 +3,13 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
 import { withBranches } from "./chapter-branches.ts";
 
 /**
- * 5부 19장 ‘최신 모델 구조’ 흐름. 부 층 19장 칸(C1·R3)의 확대다: zoom.origin이 그 상자 가운데(222, 247)이고 경로는 "1권 이론 › 넓히기 › 최신 모델 구조"이다.
+ * 5부 19장 ‘최신 모델 구조’ 흐름. 부 층 19장 칸(C1·R3)의 확대다: zoom.origin이 그 상자 가운데(222, 247)이고 경로는 "1권 이론 › 늘리고 바꾸기 › 최신 모델 구조"이다.
  * 장면 i ↔ 본문 글: 19.1 kimi-k3-architecture, 19.2 motif-3-architecture (맨 앞 장면은 도입, target null).
  * 숫자는 모두 해당 글에 있는 값이다: 19.1은 93층 가운데 MLA 24층, token 하나당 27KiB, 19.2는 314B 가운데 13.2B 활성, routed expert 384개 중 8개.
  * 주인공은 ‘토큰 하나’(분홍 원 점)이다. 이 장에서는 두 모델이 각각 토큰을 처리하는 방식을 비교한다.
  * 무대 틀: 토큰 하나(C0·R0)를 Kimi K3(C1·R0)와 Motif 3(C1·R1)에 각각 넣는다.
  */
-const ZOOM = { path: ["1권 이론", "넓히기", "최신 모델 구조"], origin: { x: 222, y: 247 } } as const;
+const ZOOM = { path: ["1권 이론", "늘리고 바꾸기", "최신 모델 구조"], origin: { x: 222, y: 247 } } as const;
 
 const TOKEN = (role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: "token", label: "토큰 하나", role, x: C[0], y: R[0], tone });
 const KIMI = (tone: ShortNode["tone"] = "muted", role = "축 셋으로 읽기"): ShortNode => ({ id: "kimi", label: "Kimi K3", role, x: C[1], y: R[0], tone });

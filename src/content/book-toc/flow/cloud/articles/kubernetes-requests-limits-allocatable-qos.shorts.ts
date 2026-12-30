@@ -67,13 +67,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       diagram: {
         nodes: [POD("두 숫자"), NODE("14.5 CPU", "accent"), SCH("requests 읽음"), KUBE("limits 읽음")],
         edges: [FIT, SUM, BIND],
-        marks: [{ x: 66, y: 136, text: "32Gi → 28.5Gi" }],
+        marks: [{ x: 66, y: 136, text: "32Gi → 약 28.5Gi" }],
         zoom: ZOOM,
         highlight: ["node"],
       },
       takeaway: "**Allocatable**은 Capacity에서 예약과 하한을 뺀 값이다",
-      narration: "공식 문서의 예에서 Allocatable은 14.5 CPU이고, 메모리는 32Gi → 28.5Gi로 준다.",
-      mentions: ["Allocatable", "14.5 CPU", "32Gi → 28.5Gi"],
+      narration: "공식 문서의 예에서 Allocatable은 14.5 CPU이고, 메모리는 32Gi → 약 28.5Gi로 줄어든다. 예약 3Gi와 하한 500Mi를 빼면 정확히 29,196Mi가 남는다.",
+      mentions: ["Allocatable", "14.5 CPU", "32Gi → 약 28.5Gi"],
     },
     {
       label: "장부",

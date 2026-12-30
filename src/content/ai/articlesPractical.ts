@@ -821,7 +821,7 @@ export const cvArticles: Article[] = [
       { id: "count", title: "2. 세어 보기: 용어 200개와 문서 100건이면 충분하다" },
       { id: "read", title: "3. 표에서 읽을 것 셋: 글자당 토큰, 용어 조각, 칸에 드는 비율" },
       { id: "roundtrip", title: "4. 왕복 검사: 인코딩했다가 풀면 원문이 돌아오나" },
-      { id: "add", title: "5. 토큰을 더하면 임베딩 표에 빈 줄이 생긴다" },
+      { id: "add", title: "5. 토큰을 더할 때 임베딩 표의 여유 줄을 확인한다" },
       { id: "init", title: "6. 빈 줄은 무엇으로 채우고, 누가 학습하나" },
       { id: "not-add", title: "7. 굳이 더하지 않는 편이 나을 때" },
       { id: "build", title: "8. 새로 학습할 때 정할 네 가지" },

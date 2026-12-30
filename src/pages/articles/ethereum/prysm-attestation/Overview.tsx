@@ -17,21 +17,21 @@ export default function Overview({
         <div>
           <p className="text-xs font-bold text-primary">먼저 한 문장으로</p>
           <h2 className="mt-2 break-keep text-3xl font-bold leading-tight">
-            Attestation은 validator가 본 head와 checkpoint를 한 장에 서명해,
-            fork choice와 finality에 보내는 표다
+            검증자의 표 한 장은
+            어디에 쓰일까?
           </h2>
         </div>
         <AttestationFlowViz />
         <p className="text-lg leading-8">
-          하지만 서명했다고 곧바로 chain에 반영되는 것은 아니다. Duty(맡은
-          임무)를 확인하고 충돌 서명을 막은 뒤 맞는 subnet(나눠 둔 전파 통로)으로
-          보내야 하고, 같은 내용을 지지한 표끼리 집계한 다음에도 proposer(블록
-          제안자)가 block에 포함해야 비로소 반영된다.
+          검증자는 현재 따라갈 블록과 체크포인트를 표 한 장에 적고 서명한다. 이 표를 증언(attestation)이라고 한다.
+          검증자는 맡은 임무를 확인하고 서로 충돌하는 표에 서명하지 않도록 살핀 뒤,
+          정해진 전파 통로인 서브넷으로 표를 보낸다. 같은 내용을 지지하는 표끼리 모아도
+          블록 제안자가 그 결과를 블록에 넣어야 체인에 기록된다.
         </p>
         <p>
-          따라갈 것은 validator 17의 표 한 장이며, slot 352에서 시작해 끝까지
-          간다. 이 한 장이 “지금 어느 block을 따라갈까?”와 “어느 checkpoint를 확정할까?”라는
-          두 질문에 어떻게 나뉘어 쓰이는지가 이 글의 결론이다.
+          슬롯 352에서 검증자 17이 만든 표를 따라가 보자. 이 표는 지금 어느 블록을 따라갈지
+          정하는 가지 선택(fork choice)에도 쓰이고, 어느 체크포인트를 확정할지 판단하는
+          최종성(finality) 계산에도 쓰인다.
         </p>
       </div>
 

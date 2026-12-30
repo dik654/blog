@@ -27,18 +27,18 @@ export default function ModernArticle() {
         <div>
           <p className="text-xs font-bold text-primary">이 글이 답할 질문</p>
           <h2 className="mt-2 break-keep text-3xl font-bold">
-            같은 checkpoint 아래 유효한 가지가 둘일 때, Prysm은 왜 B353을 잠시 head로 골랐다가 다음 slot에 A353으로 바꿀까?
+            Prysm은 왜 B353에서 A353으로 옮겨 갈까?
           </h2>
         </div>
         <PrysmForkchoiceFlowViz />
         <p className="text-lg leading-8">
-          Block이 state transition과 execution 검증을 통과했다고 해서 그 block이 곧 현재 head가 되는 것은 아니다.
+          같은 체크포인트에서 갈라진 두 가지의 블록이 모두 상태 전이와 실행 검증을 통과했다. Prysm은 지금 따라갈 맨 끝 블록(head)으로 B353을 골랐다가 다음 슬롯에 A353으로 바꾼다.
         </p>
         <p>
-          Prysm의 fork choice가 맡는 일은 <strong>유효한 후보들 사이의 현재 선택</strong>이다. Block tree와 validator별 latest vote, justified·finalized checkpoint, 현재 slot, proposer boost를 받아 root 하나를 돌려주는데, 새 vote가 들어오거나 시간이 흐르면 이 선택은 바뀔 수 있다.
+          가지 선택(fork choice)은 <strong>지금 어느 가지를 따라갈지</strong> 정한다. 블록 트리, 검증자별 최신 표, 정당화된 체크포인트와 확정된 체크포인트, 현재 슬롯, 제안자 가산점(proposer boost)을 바탕으로 블록의 루트값 하나를 고른다. 새 표가 들어오거나 시간이 지나면 선택이 바뀔 수 있다.
         </p>
         <p>
-          직전 <Link to="/cs/blockchain/prysm-block-proposal#overview">블록 제안 글</Link>에서는 proposer가 parent를 받아 새 block을 만드는 길을 따라갔다. 여기서는 candidate 여러 개가 이미 store에 들어온 뒤에 head 하나를 고르는 길만 본다. Block 검증은 <Link to="/cs/blockchain/prysm-block-processing#overview">블록 처리 글</Link>에서, 되돌리기 어려운 checkpoint는 <Link to="/cs/blockchain/prysm-finality#overview">최종성 글</Link>에서 따로 다룬다.
+          직전 <Link to="/cs/blockchain/prysm-block-proposal#overview">블록 제안 글</Link>에서는 제안자가 부모 블록을 바탕으로 새 블록을 만드는 과정을 따라갔다. 여기서는 후보 여러 개가 이미 저장된 뒤에 하나를 고르는 과정을 본다. 블록 검증은 <Link to="/cs/blockchain/prysm-block-processing#overview">블록 처리 글</Link>에서, 체크포인트 확정은 <Link to="/cs/blockchain/prysm-finality#overview">최종성 글</Link>에서 따로 다룬다.
         </p>
         <ContentBoundary article="prysm-forkchoice" />
         <PrysmForkchoiceLocator />

@@ -10,12 +10,12 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀이다. 그림 부분만 render로 받습니다. */
+/** 이 글의 장면형 Viz가 함께 쓰는 틀이다. 그림 아래에 장면별 설명과 비교 기준을 둔다. */
 export default function SceneShell({
   eyebrow,
   title,
   description,
-  note,
+  vizName,
   ariaLabel,
   scenes: items,
   render,
@@ -23,18 +23,19 @@ export default function SceneShell({
   eyebrow: string;
   title: string;
   description: string;
-  note?: string;
+  vizName?: string;
   ariaLabel: string;
   scenes: readonly ShellScene[];
   render: (active: number) => ReactNode;
 }) {
-  const scenes = useAnimatedScenes(items.length, 4200);
+  const scenes = useAnimatedScenes(items.length, 5200, { loop: false });
   const labels = items.map((item) => item.label);
 
   return (
-    <VizFrame eyebrow={eyebrow} title={title} description={description} note={note}>
+    <VizFrame eyebrow={eyebrow} title={title} description={description} className="mt-6">
       <div
         id={scenes.playbackId}
+        data-viz={vizName}
         data-viz-canvas
         tabIndex={0}
         role="group"
@@ -51,7 +52,7 @@ export default function SceneShell({
             </div>
           ))}
         />
-        <div className="mt-4 min-w-0">{render(scenes.active)}</div>
+        <div className="mt-3 min-w-0">{render(scenes.active)}</div>
         <StableSceneStack
           active={scenes.active}
           className="mt-4"

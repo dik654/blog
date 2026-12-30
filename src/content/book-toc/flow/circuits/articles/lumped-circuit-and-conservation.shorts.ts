@@ -124,7 +124,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "예측",
       title: "오른쪽을 1 kΩ로 바꾸면 왼쪽은?",
       subtitle: "먼저 예측하고 확인",
-      diagram: { nodes: [SRC("12 V"), FIRST("? mA"), LEFT("? mA", "warn"), RIGHT("1 kΩ", "accent"), KCL, KVL, N("next", "다음 글", "부품의 열", C[1], R[0])], edges: WIRES, highlight: ["right", "next"] },
+      diagram: { nodes: [SRC("12 V"), FIRST("? mA"), LEFT("? mA", "warn"), RIGHT("1 kΩ", "accent"), { ...KCL, label: "교체 전 갈림길" }, { ...KVL, label: "교체 전 고리" }, N("next", "다음 글", "부품의 열", C[1], R[0])], edges: WIRES, highlight: ["right", "next"] },
       takeaway: "**오른쪽**을 바꾼 결과를 먼저 적는다",
       narration: "오른쪽을 1 kΩ로 바꿨을 때 왼쪽이 어떻게 될지 먼저 예측한다. 다음 글은 부품의 열을 본다.",
       mentions: ["오른쪽", "왼쪽", "다음 글"],

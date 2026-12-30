@@ -78,13 +78,13 @@ export const RDMA_ECN_HEAD: ShortExplainerSpec = {
       title: "625개 중 약 31개가 표시된다",
       subtitle: "50µs 동안",
       diagram: {
-        nodes: [N("n0", "스위치 큐", "60KB", C[0], R[0]), N("n1", "표시", "약 31개", C[1], R[0]), N("n2", "받는 NIC", "50µs에 1회", C[1], R[1], "accent")],
+        nodes: [N("n0", "스위치 큐", "60KB", C[0], R[0]), N("n1", "표시", "약 31개", C[1], R[0]), N("n2", "받는 NIC", "50µs당 최대 1회", C[1], R[1], "accent")],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
         pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "payload" }],
         highlight: ["n2"],
       },
       takeaway: "**받는 NIC**는 쪽지를 몰아서 한 번만 낸다",
-      narration: "50µs에 625개가 나가면 약 31개의 표시가 생기고 받는 NIC에 도착한다.",
+      narration: "한 흐름에서 50µs에 패킷 625개가 나가면 평균 약 31개에 표시가 붙는다. 받는 NIC는 이 기간에 그 흐름의 혼잡을 최대 한 번 알린다.",
       mentions: ["받는 NIC", "표시"],
     },
     {

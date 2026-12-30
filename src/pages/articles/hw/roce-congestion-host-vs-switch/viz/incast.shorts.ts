@@ -52,32 +52,32 @@ export const ROCE_QUEUE_LADDER_SHORT: ShortExplainerSpec = {
     },
     {
       label: "10µs 반응",
-      title: "송신 쪽이 10µs 안에 줄이면 875KB에서 멈춘다",
-      subtitle: "표시를 받은 NIC가 속도를 반으로 줄인다",
+      title: "표시가 시작된 뒤 10µs가 지나면 875KB가 쌓인다",
+      subtitle: "수신 NIC가 알리면 송신 4대가 감속한다",
       diagram: {
-        nodes: [RUNG_FULL, RUNG_PFC, RUNG_ECN, SENDER("속도를 줄임", "accent"), QUEUE(131, "875KB · 최고점", "accent")],
-        edges: [{ from: "queue", to: "senders", label: "쪽지" }],
-        pulses: [{ from: "queue", to: "senders", kind: "request" }],
+        nodes: [RUNG_FULL, RUNG_PFC, RUNG_ECN, SENDER("합계 100G 이하", "accent"), { id: "recv", label: "수신 NIC", role: "쪽지를 보냄", x: C[1], y: 66 }, QUEUE(131, "10µs 뒤 875KB", "accent")],
+        edges: [{ from: "queue", to: "recv" }, { from: "recv", to: "senders" }],
+        pulses: [{ from: "queue", to: "recv", kind: "payload" }, { from: "recv", to: "senders", kind: "request", delay: 0.8 }],
         highlight: ["senders"],
       },
       takeaway: "500 + 37.5 × 10 = **875KB**, 멈춤선 2MB 아래다",
       narration:
-        "표시를 받은 송신 4대가 10µs 안에 속도를 줄이면 그동안 37.5KB/µs로 375KB만 더 쌓여 큐는 875KB에서 최고점을 찍고 멈춤선 2MB에는 닿지 않으니 PFC는 걸리지 않는다.",
-      mentions: ["송신 4대", "875KB", "멈춤선 2MB"],
+        "표시된 패킷을 본 수신 NIC가 송신 쪽에 쪽지를 보낸다. 10µs 동안 37.5KB/µs씩 375KB가 더 쌓여 875KB가 된다. 그때부터 송신 4대의 합산 속도가 출력 100G 이하로 유지되면 멈춤선 2MB에 닿지 않는다.",
+      mentions: ["수신 NIC", "송신 4대", "875KB", "멈춤선 2MB"],
     },
     {
       label: "50µs 반응",
       title: "반응이 50µs로 늦으면 멈춤선을 넘는다",
       subtitle: "2,375KB가 되기 전에 PFC가 먼저 걸린다",
       diagram: {
-        nodes: [RUNG_FULL, RUNG_PFC, RUNG_ECN, SENDER("멈춤을 받음", "warn"), QUEUE(76, "PFC, 2,375KB", "warn")],
+        nodes: [RUNG_FULL, RUNG_PFC, RUNG_ECN, SENDER("PFC 멈춤을 받음", "warn"), QUEUE(76, "가정값 2,375KB", "warn")],
         edges: [{ from: "queue", to: "senders", label: "멈춰" }],
         pulses: [{ from: "queue", to: "senders", kind: "request", label: "PAUSE" }],
         highlight: ["pfc", "senders"],
       },
-      takeaway: "500 + 37.5 × 50 = **2,375KB**라 PFC가 걸린다",
+      takeaway: "감속이 없다면 500 + 37.5 × 50 = **2,375KB**다",
       narration:
-        "송신이 50µs 늦게 반응하면 큐는 500KB에서 1,875KB를 더 쌓아 2,375KB가 될 기세인데, 그 전에 멈춤선 2MB에서 PFC가 송신 4대를 멈춘다. ECN은 PFC를 없애지 못하고 늦출 뿐이다.",
+        "표시가 시작된 뒤 50µs 동안 입력이 그대로면 500KB에 1,875KB가 더해져 2,375KB가 된다. 이 예에서는 그 전에 멈춤선 2MB에 닿아 스위치가 송신 4대에 PFC 멈춤을 요청한다.",
       mentions: ["멈춤선 2MB", "송신 4대", "PFC", "2,375KB"],
     },
     {

@@ -13,13 +13,13 @@ const SCENES = [
     label: "사실 3개 · 용량보다 적음",
     summary: "3 < 4 · 겹침 없음",
     count: 3,
-    note: "서로 다른 사실이 용량을 밑돌면 각자 직교하는 key 방향에 들어가 state가 거의 손실 없이 요약한다. 오른쪽 attention 기록도 3칸이다. d=128이면 이 용량이 128 근처이고, 16,384는 state의 값 개수다.",
+    note: "이 예에서는 서로 직교하는 키 세 개를 골랐다. 세 사실을 한 줄에 하나씩 담아 겹침이 없다. 오른쪽 어텐션 기록도 3칸이다. 이렇게 키마다 사실 하나를 담으면 d=128에서 약 128개를 구분할 수 있다. 16,384는 상태에 담긴 값의 개수다.",
   },
   {
     label: "사실 6개 · 용량을 넘음",
     summary: "6 > 4 · 2줄에서 겹침",
     count: 6,
-    note: "d=4 공간에는 직교하는 key가 4개뿐이라 넘친 사실 2개는 이미 쓰인 key 방향 위에 겹쳐 쓰인다. 겹친 줄을 나중에 읽으면 value가 섞여 둘 중 하나 또는 둘 다 부정확하게 나온다. 오른쪽 attention은 기록을 6칸으로 늘려 겹침이 없는 대신 문맥 길이만큼 자란다.",
+    note: "d=4에서 서로 직교하는 키는 최대 4개다. 이 예에서는 다섯째 키에 첫째 키의 방향을, 여섯째 키에 둘째 키의 방향을 다시 썼다. 겹친 줄을 읽으면 값이 섞여 한쪽이나 양쪽 모두 부정확할 수 있다. 오른쪽 어텐션은 사실마다 한 칸씩 6칸을 쓴다. 기록은 문맥이 길어질수록 늘어난다.",
   },
 ] as const;
 
@@ -40,8 +40,46 @@ function Panel({ count }: { count: number }) {
     return facts.map((fact) => fact + 1);
   });
   const overlapped = slots.filter((facts) => facts.length > 1).length;
+  const rows = slots.map((facts, i) => `${i + 1}행 ${facts.length ? "사실 " + facts.map((n) => n + "번").join(", ") : "비어 있음"}`);
+  const description = `고정 상태의 값 ${D * D}개, 키 ${D}줄. ${rows.join(", ")}. 겹친 줄은 ${overlapped}개다. 전체 어텐션은 사실 ${count}개를 ${count}칸에 따로 기록한다.`;
   return (
-    <svg viewBox="0 0 360 200" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`사실 ${count}개를 고정 state와 attention 기록에 담은 모습`}>
+    <>
+      <div className="mx-auto grid max-w-[320px] grid-cols-[3fr_2fr] gap-x-3 gap-y-2 text-center text-sm sm:hidden" role="img" aria-label={description}>
+        <div className="font-bold text-sky-900">고정 상태 d={D}<span className="block text-xs font-normal">키 {D}줄 · 값 {D * D}개</span></div>
+        <div className="font-bold text-amber-900">전체 어텐션<span className="block text-xs font-normal">사실마다 1칸</span></div>
+        <svg width="100%" viewBox="0 0 144 92" className="h-auto" aria-hidden="true">
+          {slots.map((facts, slot) => {
+            const clash = facts.length > 1;
+            const ink = clash ? "#991b1b" : "#075985";
+            const y = 2 + slot * 22;
+            return (
+              <g key={slot}>
+                <text x={49} y={y + 16} fontSize={14} textAnchor="end" fill={facts.length ? ink : SLATE} fontWeight={clash ? 700 : 500}>
+                  {facts.length ? `사실 ${facts.join("·")}` : "비움"}
+                </text>
+                {Array.from({ length: D }, (_, col) => (
+                  <rect key={col} x={55 + col * 22} y={y} width={22} height={22} fill={ink} fillOpacity={facts.length ? 0.1 : 0} stroke={facts.length ? ink : LINE} strokeDasharray={clash ? "3 2" : undefined} />
+                ))}
+              </g>
+            );
+          })}
+        </svg>
+        <div className="grid grid-cols-3 content-start gap-1 font-semibold tabular-nums text-amber-900">
+          {Array.from({ length: count }, (_, i) => (
+            <span key={i} className="grid aspect-square place-items-center border border-amber-700 bg-amber-50">{i + 1}</span>
+          ))}
+        </div>
+        <div className={overlapped ? "font-semibold text-red-800" : "text-slate-700"}>겹친 줄 {overlapped}개{overlapped > 0 && " (점선)"}</div>
+        <div className="text-slate-700">기록 {count}칸</div>
+      </div>
+      <DesktopPanel count={count} slots={slots} overlapped={overlapped} description={description} />
+    </>
+  );
+}
+
+function DesktopPanel({ count, slots, overlapped, description }: { count: number; slots: number[][]; overlapped: number; description: string }) {
+  return (
+    <svg viewBox="0 0 360 200" className="mx-auto hidden h-auto w-full max-w-[560px] sm:block" role="img" aria-label={description}>
       <text x={GX} y={18} fontSize={11} fontWeight={700} fill={SKY}>고정 state d=4 · key 4줄</text>
       {slots.map((facts, slot) => {
         const y = GY + slot * CELL;
@@ -76,9 +114,9 @@ function Panel({ count }: { count: number }) {
 export default function CapacityOverlapViz() {
   return (
     <SceneShell
-      eyebrow="고정 state의 용량"
-      title="사실이 용량을 넘으면 같은 좌표에 겹쳐 쓰인다"
-      description="d×d state에서 간섭 없이 꺼낼 수 있는 key-value 연관은 대략 d개(서로 직교하는 key 수)이고, d²는 state의 값 개수다. 그림은 d=4로 줄이고 사실 하나를 key 방향 한 줄에 대응시킨 단순화이며, 어느 사실이 어느 줄에 겹치는지는 임의로 정했다(가정)."
+      eyebrow="고정된 상태의 용량"
+      title="기록 두 개가 한 줄에 겹치면?"
+      description="차원이 4인 공간에서 서로 직교하는 키는 최대 4개다. 상태의 숫자 16개가 독립적인 사실 16개를 뜻하지는 않는다. 여기서는 키 하나를 한 줄에 놓고 겹칠 줄을 예시로 골랐다."
       ariaLabel="사실 3개와 6개를 고정 state와 full attention 기록에 담았을 때 겹침 비교"
       scenes={SCENES}
       render={(active) => <Panel count={SCENES[active].count} />}

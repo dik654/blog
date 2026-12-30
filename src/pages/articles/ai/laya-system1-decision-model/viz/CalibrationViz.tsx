@@ -1,13 +1,13 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #calibration — noul:2 칸 T=1.983. σ(2.0)=0.881, 2.0÷1.983=1.008, σ(1.008)=0.733.
+ * 본문 대응: #calibration — noul:2 칸 T≈1.9834. σ(2.0)≈0.881, 2.0÷1.9834≈1.008, σ(1.008)≈0.733.
  * ECE 예(가정): 답 10개, 첫 칸 5개 평균 확신 0.95·정답 3개, 둘째 칸 5개 평균 확신 0.65·정답 3개.
  * 0.5×|0.95−0.6| + 0.5×|0.65−0.6| = 0.175 + 0.025 = 0.2.
  */
 const SCENES = [
   { label: "보정 전", summary: "σ(2.0) = 0.881", note: "noul 질문에서 yes와 no의 logit 차이가 2.0이면, 이 차이를 sigmoid 곡선에 넣은 보정 전 yes 확률은 0.881이다." },
-  { label: "T = 1.983으로 나눔", summary: "σ(2.0 ÷ 1.983) = σ(1.008) = 0.733", note: "noul:2 칸의 출시 temperature로 나누면 차이가 1.008로 줄어 곡선의 더 낮은 자리를 읽는다. T가 1보다 크면 확신이 내려간다." },
+  { label: "온도 T로 나눔", summary: "σ(2.0 ÷ 1.9834) ≈ σ(1.008) ≈ 0.733", note: "noul:2 칸의 온도 T로 로짓 차이를 나누면 약 1.008로 줄어 곡선의 더 낮은 자리를 읽는다. T가 1보다 크면 확신이 내려간다." },
   { label: "ECE 첫 칸", summary: "0.5 × |0.95 − 0.6| = 0.175", note: "ECE는 답을 확신 구간별 칸에 나눈 뒤, 칸마다 평균 확신과 실제 정답률의 차이에 그 칸의 비중을 곱해 더한 값이다. 첫 칸은 답 10개 중 5개(비중 0.5)가 평균 확신 0.95인데 3개만 맞았다." },
   { label: "ECE 둘째 칸과 합", summary: "0.175 + 0.025 = 0.2", note: "둘째 칸 5개는 평균 확신 0.65에 3개가 맞아 차이가 0.05다. 합한 ECE 0.2 가운데 0.175가 첫 칸의 과신에서 나온다." },
 ] as const;
@@ -76,7 +76,7 @@ export default function CalibrationViz() {
                 <text x={sx(1.008) - 8} y={sy(0.733) - 8} textAnchor="end" fontSize={10} fontWeight={700} fill="#2563eb">1.008 → 0.733</text>
                 <path d={`M${sx(2)} ${Y0 - 8}L${sx(1.008) + 7} ${Y0 - 8}`} stroke="#2563eb" strokeWidth={1.25} />
                 <path d={`M${sx(1.008) + 7} ${Y0 - 12}L${sx(1.008)} ${Y0 - 8}L${sx(1.008) + 7} ${Y0 - 4}Z`} fill="#2563eb" />
-                <text x={(sx(2) + sx(1.008)) / 2} y={Y0 - 13} textAnchor="middle" fontSize={10} fill="#2563eb">÷ 1.983</text>
+                <text x={(sx(2) + sx(1.008)) / 2} y={Y0 - 13} textAnchor="middle" fontSize={10} fill="#2563eb">÷ 1.9834</text>
               </g>
             </svg>
           );

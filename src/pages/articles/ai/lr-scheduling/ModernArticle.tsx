@@ -30,7 +30,7 @@ export default function LrSchedulingArticle() {
             Rank 하나가 micro-batch마다 16 sample을 읽어 4회 누적하고 rank가 8개라면, update 한 번은 16 sample/회 × 4회/rank × 8 rank = 512 sample을 소비한다. 그러니 한 epoch은 51,200÷512=100 updates이고, 열 epoch의 total budget은 1,000 updates다.
           </p>
           <p className="font-semibold">
-            그림을 보기 전에 세 가지를 예측해 보자.
+            한 번의 갱신을 기준으로 학습 일정을 계산해 보자.
           </p>
           <ol>
             <li>Backward 네 번이 곧 optimizer update 네 번일까?</li>

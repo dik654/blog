@@ -27,6 +27,97 @@ export function createArticleHeadChecks() {
     }
     return true;
   };
+  // 고정 머리글과 스크롤 영역을 뺀 뒤, 남은 부분을 다른 조작부가 덮는지도 확인한다.
+  function intersects(el, rect, stage) {
+    const svg = el.closest("svg");
+    const frame = stage ?? svg?.getBoundingClientRect();
+    let left = Math.max(0, rect.left, frame?.left ?? 0);
+    let right = Math.min(innerWidth, rect.right, frame?.right ?? innerWidth);
+    let top = Math.max(header(), rect.top, frame?.top ?? 0);
+    let bottom = Math.min(innerHeight, rect.bottom, frame?.bottom ?? innerHeight);
+    for (let p = el; p && p !== document.body && left < right && top < bottom; p = p.parentElement) {
+      const style = getComputedStyle(p);
+      const cropX = style.overflowX !== "visible", cropY = style.overflowY !== "visible";
+      if ((!cropX && !cropY) || style.display === "contents") continue;
+      const bounds = p.getBoundingClientRect();
+      if (cropX) {
+        left = Math.max(left, bounds.left);
+        right = Math.min(right, bounds.right);
+      }
+      if (cropY) {
+        top = Math.max(top, bounds.top);
+        bottom = Math.min(bottom, bounds.bottom);
+      }
+    }
+    if (left >= right || top >= bottom) return false;
+    // 가는 선이나 테두리 한가운데를 찍으면 안쪽 SVG 자체가 잡히기도 한다.
+    const surface = svg ?? el;
+    const exposed = (u, v) => {
+      const hit = document.elementFromPoint(left + (right - left) * u, top + (bottom - top) * v);
+      if (!hit || hit.closest("[data-viz-controls]")) return false;
+      if (hit === surface || (surface.matches("svg,h2") && surface.contains(hit))) return true;
+      return hit.contains(surface) && getComputedStyle(surface).pointerEvents === "none";
+    };
+    if (!(exposed(0.5, 0.5) || exposed(0.2, 0.5) || exposed(0.8, 0.5) || exposed(0.5, 0.2) || exposed(0.5, 0.8))) return false;
+    return !el.matches("canvas") || canvasInk(el, rect, left, top, right, bottom);
+  }
+
+  const ink = color => color && color !== "none" && color !== "transparent" && !/^rgba\(.+, 0\)$/.test(color);
+  function graphic(shape, stage) {
+    if (!drawn(shape) || shape.closest("defs,marker,clipPath,mask,pattern,symbol")) return false;
+    const rect = shape.getBoundingClientRect();
+    if (shape.matches("use,image")) return !!shape.href?.baseVal && intersects(shape.parentElement, rect, stage);
+    const style = getComputedStyle(shape);
+    const filled = !shape.matches("line") && ink(style.fill) && Number(style.fillOpacity) > 0;
+    const outlined = ink(style.stroke) && Number(style.strokeOpacity) > 0 && parseFloat(style.strokeWidth) > 0;
+    if (!filled && !outlined) return false;
+    // SVG 직선의 테두리는 getBoundingClientRect의 0 너비나 높이에 포함되지 않는다.
+    if (outlined && (!rect.width || !rect.height)) {
+      const edge = parseFloat(style.strokeWidth) / 2;
+      return intersects(shape.parentElement, {
+        left: rect.left - edge, right: rect.right + edge,
+        top: rect.top - edge, bottom: rect.bottom + edge,
+      }, stage);
+    }
+    return intersects(shape.parentElement, rect, stage);
+  }
+
+  function stageContent(svg) {
+    const bounds = svg.getBoundingClientRect();
+    return all(svg, "[data-se=node],text[data-se]").some(shape => graphic(shape, bounds));
+  }
+
+  // Playwright가 먼 절에서 조작부로 돌아오며 스크롤할 수 있다. 세로 위치만 잠깐 맞추고
+  // 입력, 초점, 내부 스크롤과 최초 문서 좌표는 건드리지 않는다.
+  function atScroll(top, read) {
+    const y = scrollY;
+    try {
+      window.scrollTo({ top, behavior: "instant" });
+      return read();
+    } finally {
+      window.scrollTo({ top: y, behavior: "instant" });
+    }
+  }
+
+  function readableScene(svg, index) {
+    const inView = () => {
+      const box = svg.getBoundingClientRect();
+      return box.top >= header() - 0.5 && box.bottom <= innerHeight + 0.5 && stageContent(svg);
+    };
+    const box = svg.getBoundingClientRect();
+    if (box.top >= header() - 0.5) return inView();
+    if (!index || !scrollY) return false;
+    const pressed = figure.querySelector("[data-viz-controls] button:is(:hover,:focus)");
+    if (!visible(pressed)) return false;
+    const button = pressed.getBoundingClientRect();
+    if (button.bottom <= header() || button.top >= innerHeight) return false;
+    return atScroll(Math.max(0, Math.round(scrollY + box.top - header())), () => {
+      // 좁은 화면은 그림 바로 아래의 버튼까지 함께 보일 수 있어야 한다.
+      if (pressed.closest("[data-viz-mobile-controls]") && pressed.getBoundingClientRect().bottom > innerHeight + 0.5) return false;
+      return inView();
+    });
+  }
+
   const one = (el, selector) => {
     const found = all(el, selector);
     return found.length === 1 && shown(found[0]) ? found[0] : null;
@@ -106,7 +197,7 @@ export function createArticleHeadChecks() {
       if (head.dataset.bookPosition !== chapter.route || big || !current ||
           card?.dataset.shortId !== chapter.id || ref !== "S-" + chapter.id + "-" + (chapter.index + 1) ||
           images.filter(painted).length !== 1 || !shown(active) ||
-          !all(active, "[data-se=node],text[data-se]").some(painted)) {
+          !stageContent(active)) {
         issues.push("현재 글을 가리키는 장 그림이 펼쳐져 있지 않거나 다른 칸이 켜졌다");
       }
       const r = active?.getBoundingClientRect();
@@ -129,7 +220,7 @@ export function createArticleHeadChecks() {
     const titles = all(figure, '[data-se-text="title"]').filter(painted);
     const title = titles.length === 1 && visible(titles[0]) ? clean(titles[0].innerText) : "";
     const ref = one(figure, "[data-scene-ref]")?.dataset.sceneRef;
-    if (images.filter(painted).length !== 1 || !shown(svg) || !all(svg, "[data-se=node],text[data-se]").some(painted)) {
+    if (images.filter(painted).length !== 1 || !shown(svg) || !readableScene(svg, index)) {
       throw Error("한 장면의 그림이 온전히 보여야 한다");
     }
     if (ref !== "S-" + figure.dataset.shortId + "-" + (index + 1) || !title ||
@@ -185,22 +276,66 @@ export function createArticleHeadChecks() {
     return { sectionIds: ids, sections: ids.length, sectionsWithoutHeadVizIds: missing, sectionsWithoutHeadViz: missing.length, unowned };
   }
 
+  function canvasInk(canvas, rect, left, top, right, bottom) {
+    if (!canvas.width || !canvas.height) return false;
+    // Three.js는 프레임을 표시한 뒤 읽기 버퍼를 비운다. 이 경우 렌더러가 붙었는지 본다.
+    if (canvas.dataset.engine?.startsWith("three.js ")) return true;
+    // 원본에 getContext를 호출하면 예정된 렌더러가 붙지 못할 수 있어 사본에서 확인한다.
+    const copy = document.createElement("canvas");
+    const sx = canvas.width / rect.width, sy = canvas.height / rect.height;
+    const w = (right - left) * sx, h = (bottom - top) * sy;
+    copy.width = Math.min(Math.ceil(w), 128);
+    copy.height = Math.min(Math.ceil(h), 128);
+    const ctx = copy.getContext("2d");
+    if (!ctx) return false;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(canvas, (left - rect.left) * sx, (top - rect.top) * sy, w, h, 0, 0, copy.width, copy.height);
+    const { data } = ctx.getImageData(0, 0, copy.width, copy.height);
+    for (let i = 3; i < data.length; i += 4) if (data[i]) return true;
+    return false;
+  }
+
   // 지연 렌더링을 허용하되 절에 도착한 뒤에는 캡션 외에 실제 그림 내용이 있어야 한다.
   function hasPicture(el) {
     if (!el || !visible(el)) return false;
     const body = el.querySelector("[data-viz-canvas]") ?? el;
     if (!visible(body) || body.getBoundingClientRect().top >= innerHeight) return false;
-    const drawing = (node) => {
-      if (!painted(node)) return false;
-      if (node.matches("img")) return node.complete && node.naturalWidth > 0;
-      if (node.matches("svg")) return all(node, "rect,line,path,circle,ellipse,polyline,polygon,text,image,use,foreignObject")
-        .some((shape) => !shape.closest("defs,marker,clipPath") && drawn(shape));
-      return node.matches("canvas") || (node.matches("table") && !!node.querySelector("tr"));
+    // 쇼츠의 태그·참조 번호·질문은 무대가 비어 있어도 먼저 보인다.
+    if (el.matches('figure[data-viz="short-explainer"]')) {
+      const svg = all(body, 'svg[role="img"]').find(visible);
+      return Boolean(svg && stageContent(svg));
+    }
+    // SceneShell은 첫 줄의 제목과 요약, 본그림, 마지막 주석을 각각 별도 칸에 놓는다.
+    const group = body.querySelector(':scope > [data-viz-canvas][role="group"]');
+    const lead = group?.firstElementChild;
+    const note = group?.querySelector(":scope > [data-viz-controls]")?.previousElementSibling;
+    const shell = lead?.querySelector(":scope > [aria-hidden] > div > h4") && note?.querySelector(":scope > [aria-hidden] > p");
+    const content = node => {
+      if (shell && (lead.contains(node) || note.contains(node))) return false;
+      if (!painted(node) || node.closest("figcaption,[data-viz-controls],.sr-only,script,style")) return false;
+      if (node.matches("svg")) {
+        return all(node, "rect,line,path,circle,ellipse,polyline,polygon,text,image,use")
+          .some(shape => graphic(shape));
+      }
+      // foreignObject 자체에는 색이 없다. 안쪽 HTML이나 이미지가 실제로 보여야 한다.
+      if (node.closest("svg") && !node.closest("foreignObject")) return false;
+      if (node.matches("img,canvas")) {
+        if (node.matches("img") && (!node.complete || !node.naturalWidth)) return false;
+        return intersects(node, node.getBoundingClientRect());
+      }
+      // HTML 그림과 표는 빈 공간까지 차지하는 바깥 div 대신 글자가 놓인 줄을 본다.
+      if (!visible(node)) return false;
+      for (const text of node.childNodes) {
+        if (text.nodeType !== Node.TEXT_NODE || !clean(text.textContent)) continue;
+        const style = getComputedStyle(node);
+        if (!ink(style.webkitTextFillColor || style.color) && style.backgroundClip !== "text" && style.textShadow === "none") continue;
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        if ([...range.getClientRects()].some(box => intersects(node, box))) return true;
+      }
+      return false;
     };
-    if (drawing(body)) return true;
-    if ([...body.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && clean(n.textContent))) return true;
-    return all(body, "*").some((node) => !node.closest("figcaption,[data-viz-controls],.sr-only,script,style")
-      && (drawing(node) || (visible(node) && [...node.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && clean(n.textContent)))));
+    return content(body) || all(body, "*").some(content);
   }
 
   function arrival(target) {
@@ -213,7 +348,8 @@ export function createArticleHeadChecks() {
     const bar = header();
     if (top <= bar || top > Math.max(120, bar + 48) || !shown(h2)) return null;
     const title = h2.getBoundingClientRect();
-    if (title.top < bar || title.bottom > innerHeight || !clean(h2.innerText) || !hasPicture(firstViz(section, h2))) return null;
+    if (title.top < bar || title.bottom > innerHeight || !clean(h2.innerText) || !intersects(h2, title)) return null;
+    if (!hasPicture(firstViz(section, h2))) return null;
     // 제목과 바로 앞 표지에서만 절 번호를 읽는다. 1.5 같은 본문 수치와 재생 순서는 제외한다.
     const marker = h2.previousElementSibling;
     const heading = clean(h2.innerText);

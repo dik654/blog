@@ -55,7 +55,7 @@ export default function MultimodalAverageViz() {
             <>
               <path d={path(AVG)} fill="none" stroke="#dc2626" strokeWidth={1.25} />
               <circle cx={AVG.ex} cy={AVG.ey} r={3.5} fill="#dc2626" />
-              <text x={AVG.cx + 8} y={136} fontSize={11} fontWeight={700} fill="#dc2626">평균 경로</text>
+              <text x={AVG.cx + 5} y={112} fontSize={11} fontWeight={700} fill="#dc2626">평균 경로</text>
               <text x={CUP.x} y={22} textAnchor="middle" fontSize={11} fill="#dc2626">어느 시연에도 없는 가운데 길</text>
             </>
           )}

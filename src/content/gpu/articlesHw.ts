@@ -490,7 +490,7 @@ export const hwArticles: Article[] = [
       { id: "incast", title: "2. 서버 넷이 서버 하나에게 보내면 스위치 버퍼가 먼저 찬다" },
       { id: "worked-example", title: "3. 300Gbps가 쌓이면 버퍼는 80µs 만에 찬다" },
       { id: "pfc-pause", title: "4. 방법 A: 넘치기 전에 앞 링크를 멈춘다(PFC)" },
-      { id: "ecn-dcqcn", title: "5. 방법 B: 표시를 받고 보내는 서버가 줄인다(ECN과 DCQCN)" },
+      { id: "ecn-dcqcn", title: "5. 방법 B: 수신자가 알리면 송신자가 속도를 줄인다(ECN과 DCQCN)" },
       { id: "pfc-incidents", title: "6. PFC로 인한 정지가 번질 때 워치독은 어떤 일을 할까?" },
       { id: "who-controls", title: "7. 스위치와 서버의 역할은 어떻게 다르며 InfiniBand는 크레딧을 어떻게 쓸까?" },
       { id: "inference-need", title: "8. 추론에도 RDMA 망이 필요한가: 서버를 넘는 순간부터다" },

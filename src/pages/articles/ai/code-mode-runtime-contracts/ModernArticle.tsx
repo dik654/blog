@@ -26,23 +26,23 @@ export default function CodeModeRuntimeContractsArticle() {
   return (
     <article className="space-y-16">
       <section id="overview" className="scroll-mt-20 space-y-6">
-        <SectionHead number="00" eyebrow="먼저 runtime의 일" title="Model이 만든 program의 loop는 runtime이 실행하지만 외부 세계까지 결정적으로 만들지는 못한다" />
+        <SectionHead number="00" eyebrow="실행 환경의 역할" title="같은 코드를 돌려도 결과는 달라질 수 있다" />
         <CodeModeRuntimeViz />
         <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
-          control flow가 되풀이해 돌 수 있다는 것과, tool response·network·time·external state가 비결정적이라는 것은 따로 보아야 한다.
+          모델이 작성한 반복문은 실행 환경이 돌린다. 매번 같은 순서로 요청해도 응답이 돌아오는 시각과 외부 서비스에 기록된 내용은 달라질 수 있다.
         </p>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Issue <code>#101</code>부터 <code>#105</code>까지 읽고 조건에 맞는 label을 붙이는 program을 떠올려 보자. Runtime에는 <code>repo.read</code>와 <code>issue.write</code>만 연결하고 shell과 임의 network는 열지 않는다. #101·#102 쓰기는 성공했는데 #103은 timeout됐고, #104·#105는 아직 시작하지 않았다.
+            프로그램이 이슈 <code>#101</code>부터 <code>#105</code>까지 읽고 조건에 맞는 라벨을 붙인다. 실행 환경에는 <code>repo.read</code>와 <code>issue.write</code>만 허용한다. 셸을 실행하거나 임의의 주소에 접속할 수 없다. #101과 #102는 라벨을 붙였다는 응답을 받았다. #103은 응답을 기다리다 시간이 지났고 #104와 #105는 아직 시작하지 않았다.
           </p>
           <h3>먼저 결과를 짐작해 보자</h3>
           <ol>
-            <li>Loop가 deterministic하면 외부 issue API의 응답과 결과도 매번 같을까?</li>
-            <li>Program이 typecheck를 통과하면 shell이나 임의 network를 불러도 안전할까?</li>
-            <li>#103이 timeout됐을 때 다섯 issue를 처음부터 다시 처리해도 될까?</li>
+            <li>반복문이 같은 순서로 실행되면 이슈 API의 응답도 늘 같을까?</li>
+            <li>타입 검사를 통과하면 셸 실행이나 외부 접속 권한도 생길까?</li>
+            <li>#103의 응답이 늦으면 다섯 이슈를 처음부터 다시 처리해도 될까?</li>
           </ol>
           <p>
-            셋 다 <strong>아니다</strong>. 외부 상태와 effect에는 따로 증거가 필요하고, type은 권한을 만들어 주지 않는다. 다시 시도하기 전에는 #101부터 #103까지의 receipt부터 맞춰 봐야 한다.
+            셋 다 <strong>아니다</strong>. 타입 검사는 호출에 필요한 권한을 부여하지 않는다. #103에는 이미 라벨이 붙고 응답만 늦었을 수도 있다. 재시도하기 전에 #101부터 #103까지의 처리 기록을 실제 상태와 대조한다.
           </p>
         </div>
         <ContentBoundary article="code-mode-runtime-contracts" />
@@ -56,102 +56,102 @@ export default function CodeModeRuntimeContractsArticle() {
       </section>
 
       <section id="capability" className="scroll-mt-20 space-y-6">
-        <SectionHead number="01" eyebrow="열쇠를 요청 단위로" title="Type은 argument shape를 제한하고 capability는 program이 실제로 할 수 있는 일을 제한한다" />
+        <SectionHead number="01" eyebrow="입력 형식과 권한" title="타입이 맞아도 권한은 따로 확인한다" />
         <ShortExplainer spec={CM_CAPABILITY} />
         <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
-          Typed SDK가 컴파일됐다고 해서 어떤 account·resource·operation이 runtime에 연결됐는지까지 정해지는 것은 아니다.
+          타입 검사는 함수에 넘기는 인자의 형식을 확인한다. 타입을 명시한 SDK로 코드를 컴파일해도 권한이 생기지는 않는다. 어느 계정에 어떤 자원을 쓰게 할지, 무슨 작업을 허용할지는 따로 정한다.
         </p>
         <TermLesson
-          name="Code Mode capability binding"
-          oneLine="범용 network·credential을 주는 대신, 이번 요청에 필요한 typed tool·resource·account scope만 program API로 연결하는 authorization 경계다."
-          shape="program → capability proxy → repo.read·issue.write"
-          example="Issue 분석에는 target org의 read-only binding만 주고 shell·ambient network·host filesystem은 연결하지 않는다."
-          boundary="Typecheck는 side effect·credential scope·exfiltration을 막지 않으므로 proxy 쪽의 server-side authorization이 필요하다."
+          name="코드 모드의 요청별 권한 설정"
+          oneLine="실행 환경은 이번 요청에 필요한 도구만 프로그램의 API에 연결한다. 도구마다 인자의 타입과 사용할 계정, 자원의 범위를 정한다. 프로그램에 임의의 주소로 접속할 권한이나 범용 인증 정보를 주지 않는다."
+          shape="프로그램 → 권한을 확인하는 프록시 → repo.read·issue.write"
+          example="이슈 분석만 맡길 때는 해당 조직의 자료를 읽을 권한만 준다. 프로그램은 셸이나 호스트의 파일 시스템을 쓸 수 없고 임의의 주소에도 접속할 수 없다."
+          boundary="타입 검사만으로는 외부에 어떤 변경이 남는지, 인증 정보를 어디에 쓰는지, 어떤 자료를 내보내는지 통제할 수 없다. 그래서 서버의 프록시가 호출 권한을 확인한다."
         />
       </section>
 
       <section id="result-contract" className="scroll-mt-20 space-y-6">
-        <SectionHead number="02" eyebrow="밖으로 나갈 결과" title="Local 처리가 끝나도 반환 schema·크기·redaction·provenance를 다시 제한한다" />
+        <SectionHead number="02" eyebrow="결과 공개 기준" title="모델에 보낼 항목과 크기를 제한한다" />
         <ReleaseGateViz />
         <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
-          원본을 sandbox에 두는 일과, 안전한 결과만 model로 내보내는 일은 서로 다른 경계다.
+          원본은 격리된 실행 환경인 샌드박스에 둔다. 처리가 끝나면 결과 중 어떤 내용을 모델에 보내도 될지 따로 확인한다.
         </p>
         <TermLesson
-          name="Code Mode result · disclosure contract"
-          oneLine="Final result의 schema·row count·byte budget·redaction·error detail·source provenance를 제한하는 출력 계약이다."
-          shape="local dataset → allowed fields → redact → size gate → result receipt"
-          example="team,count,topIssueUrl만 최대 50 rows·32 KiB로 내보내고 source call IDs와 truncation flag를 붙인다."
-          boundary="Schema-valid result라고 factual·complete·authorized한 것은 아니며, truncation이 있으면 빠진 데이터가 있다고 알려야 한다."
+          name="코드 모드의 결과 반환 규칙"
+          oneLine="결과에 담을 항목과 형식을 정하고 행 수와 바이트 수에 상한을 둔다. 어떤 값을 가리고 오류를 얼마나 자세히 알릴지, 출처를 어떻게 표시할지도 정한다."
+          shape="원본 → 허용한 항목 선택 → 민감한 값 제거 → 크기 확인 → 반환 기록 첨부"
+          example="표에는 team, count, topIssueUrl만 담는다. 표는 최대 50행이고 크기는 32 KiB 이하다. 반환 기록에는 원본을 가져온 호출의 ID를 적고, 결과의 일부를 잘라 냈는지 표시한다."
+          boundary="형식이 맞아도 내용이 정확한지, 빠진 자료가 없는지, 공개할 권한이 있는지는 따로 확인해야 한다. 결과를 잘라 냈다면 자료 일부가 빠졌다고 알린다."
         />
         <ExplainedFormula
-          question="결과를 model 경계 밖으로 내보낼 때 무엇을 함께 제한해야 할까?"
-          idea="허용 field를 고르고 민감값을 지운 뒤, 행과 byte 두 budget을 모두 통과한 결과만 receipt와 함께 돌려준다."
+          question="모델에 보낼 결과는 어떤 조건을 모두 충족해야 할까?"
+          idea="허용한 항목만 남기고 민감한 값을 지운다. 행 수와 바이트 수가 모두 한도 안에 들면 결과에 반환 기록을 붙여 보낸다."
           formula={String.raw`\mathrm{release}=\mathrm{schema}\land N\le N_{\max}\land B\le B_{\max}\land\mathrm{redacted}`}
           annotatedFormula={String.raw`\begin{aligned}Y_{\mathcal S}&=\underbrace{\operatorname{project}_{\mathcal S}(Y)}_{\text{허용 fields만 선택}}\\Y_{\mathrm{safe}}&=\underbrace{\operatorname{redact}(Y_{\mathcal S})}_{\text{민감값 제거}}\\r_N&=\underbrace{[N(Y_{\mathrm{safe}})\le N_{\max}]}_{\text{행 수 gate}}\\r_B&=\underbrace{[B(Y_{\mathrm{safe}})\le B_{\max}]}_{\text{byte gate}}\\\mathrm{release}&=\underbrace{r_N\land r_B\land\mathrm{receipt}(Y_{\mathrm{safe}})}_{\text{두 budget과 provenance를 함께 통과}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}Y_{\mathcal S}=\underbrace{\operatorname{project}_{\mathcal S}(Y)}_{\text{허용 fields만 선택}}\\[10pt]Y_{\mathrm{safe}}=\underbrace{\operatorname{redact}(Y_{\mathcal S})}_{\text{민감값 제거}}\\[10pt]r_N=\underbrace{[N(Y_{\mathrm{safe}})\le N_{\max}]}_{\text{행 수 gate}}\\[10pt]r_B=\underbrace{[B(Y_{\mathrm{safe}})\le B_{\max}]}_{\text{byte gate}}\\[10pt]\mathrm{release}=\underbrace{\begin{gathered}r_N\land r_B\\[3pt]\land\mathrm{receipt}(Y_{\mathrm{safe}})\end{gathered}}_{\substack{\text{두 budget과 provenance를}\\[2pt]\text{함께 통과}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\operatorname{project}_{\mathcal S}(Y)`,
               annotation: [
-                "허용 schema의 fields만 선택해",
-                "원본 disclosure surface 축소",
+                "허용한 항목만 골라",
+                "원본의 공개 범위를 좁힌다.",
               ],
             },
             {
               expression: String.raw`N\le N_{\max}\land B\le B_{\max}`,
               annotation: [
-                "행 수와 byte 제한을 모두 확인해",
-                "context 폭증 방지",
+                "행 수와 바이트 수를 확인해",
+                "모델이 받을 입력의 크기를 제한한다.",
               ],
             },
             {
               expression: String.raw`\mathrm{receipt}(Y_{\mathrm{safe}})`,
               annotation: [
-                "source와 truncation을 함께 남겨",
-                "누락·재현 경계 설명",
+                "자료의 출처와 생략 여부를 남겨",
+                "결과를 재현할 때의 한계를 알린다.",
               ],
             },
           ]}
           terms={[
             {
               symbol: String.raw`\mathcal S`,
-              name: "Allowed schema",
-              description: "반환을 허용한 field의 집합이다.",
+              name: "허용 항목",
+              description: "결과에 담아도 되는 항목의 집합이다.",
             },
             {
               symbol: "N",
-              name: "Row count",
-              description: "반환 결과의 row 수다.",
+              name: "행 수",
+              description: "모델에 보내는 표의 행 수다.",
             },
             {
               symbol: "B",
-              name: "Byte size",
-              description: "직렬화한 반환 결과의 byte 크기다.",
+              name: "바이트 수",
+              description: "결과를 직렬화한 뒤 바이트 단위로 잰 크기다.",
             },
           ]}
           assumptions={[
-            "Redaction rule과 source ID에 version이 매겨져 있다.",
-            "Error·truncation·omission의 뜻을 consumer가 구분할 수 있다.",
+            "민감한 값을 가리는 규칙과 출처 ID마다 버전이 있다.",
+            "결과를 받는 쪽에서 오류가 났는지, 한도에 맞춰 자료를 잘라 냈는지, 자료가 누락됐는지 구별할 수 있다.",
           ]}
-          interpretation="50-row limit만 지키면서 한 row에 거대한 blob을 넣는 우회를 막으려면 row와 byte budget을 함께 검사해야 한다."
+          interpretation="표가 50행 이하여도 한 행의 값이 크면 전체 크기가 한도를 넘을 수 있다. 그래서 행 수와 바이트 수를 함께 확인한다."
         />
       </section>
 
       <section id="effects" className="scroll-mt-20 space-y-6">
-        <SectionHead number="03" eyebrow="Program 실행과 transaction 분리" title="다섯 write를 한 program에 적어도 세 번째 timeout 뒤 앞선 두 effect는 이미 남을 수 있다" />
+        <SectionHead number="03" eyebrow="외부 서비스에 남은 변경" title="세 번째 응답이 늦으면 처리 기록부터 본다" />
         <RetrySetViz />
         <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
-          그래서 다시 시도하기 전에 receipt로 committed·failed·unknown effect를 가르고, idempotency·transaction·compensation을 누가 맡는지 정해 둔다.
+          한 프로그램으로 이슈 다섯 건에 라벨을 붙인다. 세 번째 응답이 늦어도 앞선 두 건에는 이미 라벨이 붙었을 수 있다. 다시 시도하기 전에 처리 기록을 보고 완료, 실패, 미확정을 구분한다. 일부만 성공했다면 무엇을 다시 시도하고 언제 승인을 받을지 정한다.
         </p>
         <TermLesson
-          name="Code Mode effect · atomicity boundary"
-          oneLine="Program process의 성공·실패와 여러 외부 write의 commit을 따로 보고, 부분 성공·retry·idempotency·compensation·approval을 관리하는 경계다."
-          shape="attempt → effect receipts {committed, unknown, not-started} → reconcile"
-          example="Write 1·2가 성공한 뒤 write 3이 timeout이면 1·2는 되풀이하지 않고, 3의 receipt를 조회한 다음 resume한다."
-          boundary="Try/catch와 program 재실행만으로는 exactly-once effect도 cross-service transaction도 생기지 않는다."
+          name="외부 작업의 원자성"
+          oneLine="작업을 전부 반영하거나 하나도 반영하지 않는 성질을 원자성이라 한다. 프로그램의 실행 결과와 외부 서비스의 처리 결과는 따로 확인한다. 여러 작업을 한 단위로 묶는 일(트랜잭션)과 이미 반영한 변경을 되돌리는 일(보상)은 누가 맡을지 정해 둔다. 재시도해도 한 번 처리했을 때와 결과가 같도록 보장하는 일(멱등성)도 마찬가지다."
+          shape="요청 → 처리 기록 {committed, unknown, not-started} → 실제 상태와 대조"
+          example="1번과 2번 요청은 성공했지만 3번은 응답이 늦었다. 1번과 2번은 반복하지 않는다. 3번의 처리 기록을 확인한 다음 작업을 이어 간다."
+          boundary="try/catch로 예외를 처리하고 프로그램을 다시 실행해도 각 작업이 정확히 한 번만 반영된다고 보장할 수 없다. 여러 서비스의 작업이 한 트랜잭션으로 묶이지도 않는다."
         />
         <ExplainedFormula
-          question="Program을 다시 시도하기 전에, 어떤 external effect를 다시 실행해도 되는지 어떻게 고를까?"
-          idea="전체 plan에서 committed receipt가 있는 effect를 빼고, unknown outcome은 조회·조정을 마친 뒤에야 retry set에 넣는다."
+          question="처음 계획한 작업 중 무엇을 바로 재시도해도 될까?"
+          idea="전체 계획에서 완료 기록이 있는 작업을 뺀다. 결과를 모르는 작업도 일단 뺀다. 결과가 불분명한 건은 처리 기록과 실제 상태를 대조한 뒤에만 재시도 여부를 판단한다."
           formula={String.raw`E_{\mathrm{retry}}=E_{\mathrm{plan}}\setminus E_{\mathrm{committed}}`}
           annotatedFormula={String.raw`\begin{aligned}K&=\underbrace{\{e:\mathrm{receipt}(e)=\mathrm{committed}\}}_{\text{완료 receipt가 있는 effects}}\\U&=\underbrace{\{e:\mathrm{receipt}(e)=?\}}_{\text{먼저 조회할 unknown effects}}\\B&=\underbrace{K\cup U}_{\text{blind retry에서 막을 집합}}\\E_{\mathrm{retry}}&=\underbrace{E_{\mathrm{plan}}\setminus B}_{\text{미시작 effect만 선택}}\end{aligned}`}
           mobileFormula={String.raw`\begin{gathered}K=\underbrace{\begin{gathered}\{e:\mathrm{receipt}(e)\\[1pt]=\mathrm{committed}\}\end{gathered}}_{\text{완료 receipt가 있는 effects}}\\[14pt]U=\underbrace{\{e:\mathrm{receipt}(e)=?\}}_{\substack{\text{먼저 조회할}\\[2pt]\text{unknown effects}}}\\[14pt]B=\underbrace{K\cup U}_{\text{blind retry에서 막을 집합}}\\[14pt]E_{\mathrm{retry}}=\underbrace{E_{\mathrm{plan}}\setminus B}_{\substack{\text{미시작 effect만}\\[2pt]\text{선택}}}\end{gathered}`}
@@ -159,49 +159,49 @@ export default function CodeModeRuntimeContractsArticle() {
             {
               expression: String.raw`\begin{gathered}\{e:\mathrm{receipt}(e)\\[1pt]=\mathrm{committed}\}\end{gathered}`,
               annotation: [
-                "receipt가 완료를 증명한 effect를 모아",
-                "중복 실행 금지 집합 생성",
+                "기록으로 완료를 확인한 작업을 모아",
+                "중복 실행을 막는다.",
               ],
             },
             {
               expression: String.raw`K\cup U`,
               annotation: [
-                "완료와 미확정 outcome을 합쳐",
-                "blind retry에서 제외",
+                "완료한 작업과 결과를 모르는 작업을",
+                "모아 바로 재시도할 대상에서 뺀다.",
               ],
             },
             {
               expression: String.raw`E_{\mathrm{plan}}\setminus(\cdots)`,
               annotation: [
-                "전체 plan에서 제외 집합을 빼",
-                "미시작 effect만 retry 후보로 선택",
+                "계획한 작업에서 두 집합을 빼면",
+                "시작하지 않은 작업만 남는다.",
               ],
             },
           ]}
           terms={[
             {
               symbol: "e",
-              name: "External effect",
+              name: "외부 작업",
               description:
-                "결제·write·삭제처럼 외부 service에 남는 동작 하나다.",
+                "결제나 쓰기, 삭제처럼 외부 서비스에 변경을 남기는 작업 하나다.",
             },
             {
               symbol: "U",
-              name: "Unknown outcomes",
+              name: "결과를 모르는 작업",
               description:
-                "Timeout 때문에 성공 여부를 아직 확정하지 못한 effect들이다.",
+                "제때 응답이 오지 않아 성공 여부를 아직 모르는 작업의 집합이다.",
             },
             {
               symbol: String.raw`E_{\mathrm{retry}}`,
-              name: "Safe retry candidates",
-              description: "완료·미확정 항을 뺀 재시도 후보다.",
+              name: "바로 재시도할 후보",
+              description: "완료한 작업과 결과를 모르는 작업을 뺀 집합이다.",
             },
           ]}
           assumptions={[
-            "각 effect에 stable idempotency key와 조회할 수 있는 receipt가 있다.",
-            "Unknown outcome을 자동으로 실패로 치지 않는다.",
+            "같은 작업을 다시 요청할 때도 멱등성 키는 바뀌지 않는다. 각 작업의 처리 기록을 조회할 수 있다.",
+            "결과를 모르는 작업을 곧바로 실패로 간주하지 않는다.",
           ]}
-          interpretation="Write 1·2가 committed이고 3이 unknown이면 즉시 retry 후보는 4·5뿐이다. 3은 provider receipt를 먼저 조회하고, 필요하면 compensation이나 human approval로 보낸다."
+          interpretation="1번과 2번은 완료했고 3번의 결과는 모른다. 바로 재시도할 후보는 4번과 5번뿐이다. 3번은 서비스 제공자의 처리 기록부터 확인한다. 필요하면 이미 반영한 변경을 되돌리거나 사람에게 승인을 요청한다."
         />
         <div id="paper-tanstack-code-mode" className="scroll-mt-24">
           <CitationBlock
@@ -210,11 +210,11 @@ export default function CodeModeRuntimeContractsArticle() {
             href="https://tanstack.com/ai/latest/docs/code-mode/code-mode"
           >
             <EvidenceGrid
-              problem="Typed tools를 반복·분기·병렬 program으로 조합하는 interface"
-              contribution="TypeScript generation과 typed tool execution integration"
-              assumptions="해당 library version·adapter·sandbox와 tool configuration"
-              scope="TanStack 구현의 API와 type-oriented developer surface"
-              notClaim="Type이 authorization·effect atomicity·privacy를 보장한다는 뜻은 아님"
+              problem="타입을 명시한 도구를 프로그램에서 어떻게 조합할까? 반복 호출과 조건 분기, 병렬 실행을 다룬다."
+              contribution="TypeScript 코드를 생성해 타입을 명시한 도구를 실행하는 방법을 보여 준다."
+              assumptions="문서에서 다룬 라이브러리 버전과 어댑터, 샌드박스, 도구 설정을 전제로 한다."
+              scope="TanStack이 개발자에게 제공하는 API와 그 안에서 타입을 쓰는 방식을 설명한다."
+              notClaim="타입만으로 호출 권한 검사, 외부 작업의 원자성, 개인정보 보호를 보장할 수는 없다."
             />
           </CitationBlock>
         </div>
@@ -225,77 +225,77 @@ export default function CodeModeRuntimeContractsArticle() {
             href="https://blog.cloudflare.com/code-mode-mcp/"
           >
             <EvidenceGrid
-              problem="Model-generated code에 MCP capability를 runtime binding으로 연결하는 문제"
-              contribution="Typed binding과 sandbox execution surface의 구현 사례"
-              assumptions="Cloudflare runtime·binding·sandbox와 문서 example"
-              scope="해당 구현에서 program과 capability를 연결하는 경로"
-              notClaim="외부 API의 multi-write atomicity나 exactly-once를 runtime이 제공한다는 뜻은 아님"
+              problem="모델이 작성한 코드를 실행할 때 MCP 기능을 어떻게 연결할까?"
+              contribution="타입을 지정해 기능을 연결하고 샌드박스에서 코드를 실행하는 구현 사례를 보여 준다."
+              assumptions="문서의 예시에서 쓰는 Cloudflare 실행 환경과 기능 연결 방식, 샌드박스를 전제로 한다."
+              scope="이 구현에서 프로그램이 허용된 기능을 호출하는 경로를 설명한다."
+              notClaim="이 사례만으로는 외부 API의 여러 쓰기가 한 단위로 처리되거나 각 쓰기가 정확히 한 번만 반영된다고 볼 수 없다."
             />
           </CitationBlock>
         </div>
       </section>
 
       <section id="execution-loop" className="scroll-mt-20 space-y-6">
-        <SectionHead number="04" eyebrow="부를 수 있는 것, 기다리는 시간, 되돌아오는 에러" title="Sandbox는 부를 수 있는 API·실행 시간을 제한하고 에러로 program을 스스로 고치게 한다" />
+        <SectionHead number="04" eyebrow="실행 시간과 재시도 횟수" title="오류를 보고 코드를 고칠 때도 한도를 둔다" />
         <ShortExplainer spec={CM_REPAIR} />
         <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
-          capability binding은 어느 계정·자원 scope를 연결할지 정한다. 그 안에서 무엇을 부를 수 있고 얼마나 기다릴지는 allowlisted API와 execution timeout이 따로 제한하고, 실행이 실패하면 그 결과를 model에 돌려줘야 program을 고칠 수 있다.
+          이번 요청에 쓸 계정과 자원을 정해도 두 가지가 남는다. 샌드박스는 목록에 있는 API만 허용하고 프로그램의 실행 시간도 제한한다. 실행에 실패하면 모델이 코드를 고치도록 오류 내용을 돌려준다.
         </p>
         <TermLesson
-          name="Sandbox allowlisted API surface"
-          oneLine="Program이 부를 수 있는 함수·모듈·endpoint를 미리 정한 목록으로만 열어, 목록 밖의 이름은 program 이름공간에 아예 없는 것처럼 만드는 노출 방법이다."
-          shape="전체 host API 수백 개 → allowlist 통과 → program 이름공간에 노출된 API만"
-          example="listIssues·getIssue 등 12개 함수만 노출하면 fs.unlink·net.connect를 비롯한 나머지 수백 개 API는 이름부터 program에 보이지 않는다."
-          boundary="Blocklist는 위험한 API가 새로 생길 때마다 고쳐야 한다. allowlist라고 해서 capability binding의 계정·자원 scope 검사를 대신하지는 않는다."
+          name="샌드박스에서 허용한 API 목록"
+          oneLine="프로그램에 허용할 함수와 모듈, 접속 지점을 미리 정한다. 목록에 없는 이름은 프로그램에서 보이지 않는다."
+          shape="호스트의 API 수백 개 → 허용 목록과 대조 → 목록에 있는 API만 공개"
+          example="프로그램에 listIssues와 getIssue 등 함수 12개만 보여 준다. 그러면 fs.unlink와 net.connect를 비롯한 나머지 수백 개 API는 이름도 보이지 않는다."
+          boundary="차단 목록은 위험한 API가 새로 생길 때마다 갱신해야 한다. 허용 목록을 쓰더라도 이번 요청에서 사용할 계정과 자원은 따로 확인해야 한다."
         />
         <TimeoutTimelineViz />
         <TermLesson
-          name="Sandbox execution timeout budget"
-          oneLine="Program 실행에 최대 시간을 두고, 넘기면 sandbox process를 강제로 끝낸 뒤 model에는 timeout error만 돌려주는 실행 한도다."
-          shape="program 실행 시작 → deadline 도달 → process 강제 종료 → timeout error 반환"
-          example="Timeout을 5초로 두면 무한 loop나 느린 외부 호출이 그 이상 CPU를 붙잡지 못한다. 다만 이미 실행된 write가 committed인지는 timeout 응답만으로 알 수 없다."
-          boundary="Timeout 응답은 process tree가 끝났다거나 외부 effect가 없었다는 증거가 아니며, cgroup의 CPU·memory 총량 제한과는 다른 축이다."
+          name="샌드박스의 실행 시간 제한"
+          oneLine="실행 시간이 한도에 이르면 샌드박스가 해당 프로세스를 강제로 종료한다. 모델에는 시간 초과 오류만 돌려준다."
+          shape="프로그램 시작 → 제한 시간 도달 → 프로세스 강제 종료 → 시간 초과 오류 반환"
+          example="실행 시간을 5초로 제한한다고 하자. 무한 반복이나 느린 외부 호출이 그보다 오래 CPU를 점유하지 못하도록 프로세스를 종료한다. 다만 시간 초과 응답만으로는 외부 서비스가 쓰기 요청을 반영했는지 알 수 없다."
+          boundary="시간 초과 응답이 와도 하위 프로세스까지 모두 끝났는지, 외부에 변경이 남았는지는 알 수 없다. 실행 시간과 cgroup으로 제한하는 CPU·메모리 총사용량은 별개다."
         />
         <TermLesson
-          name="Code execution feedback loop"
-          oneLine="Program 실행이 남긴 stdout·stderr·exception message를 다음 model 호출의 input에 그대로 붙여, model이 실패 원인을 보고 program을 다시 짜게 하는 되먹임 경로다."
-          shape="program 실행 → stderr·exception 수집 → 다음 model 호출 input에 첨부"
-          example="`TypeError: cannot read property 'id' of undefined`라는 stderr 한 줄을 다음 prompt에 그대로 붙이면, model은 어느 변수가 비었는지 짐작할 근거를 얻는다."
-          boundary="Feedback을 붙인다고 model이 원인을 정확히 찾는다는 보장은 없으며, 민감한 stack trace는 result contract의 redaction을 거쳐야 한다."
+          name="실행 결과를 모델에 돌려주는 과정"
+          oneLine="프로그램은 표준 출력(stdout), 표준 오류(stderr), 예외 메시지를 남긴다. 다음에 모델을 호출할 때 이 내용을 입력에 붙인다. 모델은 이를 보고 실패 원인을 짐작해 코드를 다시 짠다."
+          shape="프로그램 실행 → 표준 오류와 예외 메시지 수집 → 다음 모델 입력에 첨부"
+          example="표준 오류에 `TypeError: cannot read property 'id' of undefined`라는 한 줄이 남았다. 다음 프롬프트에 이 줄을 그대로 붙이면 모델이 어느 변수에 값이 없는지 짐작할 단서를 얻는다."
+          boundary="실행 결과를 받아도 모델이 원인을 정확히 찾는다는 보장은 없다. 오류가 난 지점까지의 호출 기록에 민감한 값이 있으면 결과 반환 규칙에 따라 가려야 한다."
         />
         <TermLesson
-          name="LLM program repair"
-          oneLine="Code execution feedback으로 받은 error message를 근거 삼아, model이 사람 손을 빌리지 않고 program을 고쳐 다시 실행하는 방식이다."
-          shape="에러 program → feedback → model이 수정한 program → 재실행"
-          example="재시도 예산을 3회로 두었다면, 세 번째 수정 뒤에도 같은 error가 나올 때 loop를 멈추고 human escalation으로 넘겨야 한다."
-          boundary="고치기를 되풀이한다고 늘 수렴하지는 않으며, 예산 없이 반복하면 시도마다 tool round-trip과 token 비용이 다시 붙는다."
+          name="언어 모델의 프로그램 수정"
+          oneLine="모델이 오류 메시지를 보고 사람의 도움 없이 프로그램을 고쳐 다시 실행한다."
+          shape="프로그램 오류 → 오류 메시지 전달 → 모델이 코드 수정 → 재실행"
+          example="재시도를 3회로 제한했다고 하자. 세 번째 수정 뒤에도 같은 오류가 나면 반복을 멈춘다. 그다음에는 사람이 검토한다."
+          boundary="여러 번 고쳐도 오류가 사라진다는 보장은 없다. 횟수를 제한하지 않으면 시도할 때마다 도구를 호출해 응답을 기다리고 토큰 비용도 다시 든다."
         />
         <AlgorithmBlock
-          title="Code execution feedback → program repair loop"
-          input={["초기 program", "allowlisted API·capability binding·timeout이 걸린 sandbox", "재시도 예산 N"]}
+          title="오류 메시지를 보고 프로그램을 고쳐 다시 실행하는 과정"
+          input={["처음 작성한 프로그램", "허용한 API와 권한 범위, 실행 시간 제한을 설정한 샌드박스", "재시도 한도 N"]}
           steps={[
-            { code: "result = sandbox.run(program)", note: "Allowlisted API와 execution timeout 안에서 program을 한 번 실행한다." },
-            { code: "if result.error: feedback = result.stderr", note: "실패하면 stdout 대신 stderr·exception message를 다음 입력으로 준비한다." },
-            { code: "program = model.repair(program, feedback)", note: "Model이 feedback을 보고 program을 스스로 고친다." },
-            { code: "attempt += 1", note: "재시도 횟수를 예산 N과 비교할 수 있게 적어 둔다." },
+            { code: "result = sandbox.run(program)", note: "허용한 API만 써서 제한 시간 안에 프로그램을 한 번 실행한다." },
+            { code: "if result.error: feedback = result.stderr", note: "실패하면 표준 출력 대신 표준 오류와 예외 메시지를 다음 입력으로 준비한다." },
+            { code: "program = model.repair(program, feedback)", note: "모델이 오류 내용을 보고 프로그램을 고친다." },
+            { code: "attempt += 1", note: "한도 N과 비교하려고 재시도 횟수를 기록한다." },
           ]}
-          output="성공한 실행 결과 또는 재시도 예산 소진 뒤 human escalation"
-          repeatUntil="result.error가 없거나 attempt가 예산 N에 도달할 때까지"
+          output="성공하면 실행 결과를 돌려준다. 정해 둔 횟수만큼 다시 시도해도 실패하면 사람이 검토한다."
+          repeatUntil="오류(result.error)가 없거나 재시도 횟수(attempt)가 한도 N에 이를 때까지"
         />
         <ConceptLadderViz note="한 상자의 내용을 이해한 뒤 다음 상자로 넘어간다."
-          title="Code Mode runtime 계약"
-          description="Control flow, authority, disclosure, effect, execution loop를 각각 다른 gate로 통과시킨다."
+          title="코드 모드에서 실행 환경이 맡는 일"
+          description="실행 순서, 호출 권한, 공개할 결과, 외부에 남은 변경, 재시도 조건을 따로 확인한다."
           steps={[
-            { label: "Runtime", detail: "명시적 loop·branch를 실행한다." },
-            { label: "Capability", detail: "허용한 tool·resource만 연결한다." },
-            { label: "Result", detail: "Schema·크기·redaction을 제한한다." },
+            { label: "실행 환경", detail: "코드에 적힌 대로 반복하고 분기한다." },
+            { label: "호출 권한", detail: "허용한 도구와 자원만 연결한다." },
+            { label: "반환 결과", detail: "결과의 형식과 크기를 확인하고 민감한 값을 가린다." },
             {
-              label: "Effect",
-              detail: "Receipt로 partial commit을 조정한다.",
+              label: "외부 작업",
+              detail: "일부만 성공하면 처리 기록을 실제 상태와 대조한다.",
             },
             {
-              label: "Execution loop",
-              detail: "API·시간을 제한하고 error로 program을 고친다.",
+              label: "오류와 재시도",
+              detail: "호출할 API와 실행 시간을 제한한다. 오류가 나면 모델이 코드를 고친다.",
             },
           ]}
         />

@@ -52,6 +52,7 @@ export default function BookSectionNav({ route }: { route: string }) {
     >
       <Link
         to={bookVolumeHref(book.category, volume.id, chapter.id)}
+        state={{ bookArticle: route }}
         data-book-chapter-link
         className="inline-flex min-h-11 flex-wrap items-center gap-x-2 text-base leading-6 text-foreground hover:text-primary"
       >

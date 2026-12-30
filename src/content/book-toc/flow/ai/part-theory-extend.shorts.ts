@@ -2,14 +2,14 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 부 층(1권 5부 늘리고 바꾸기) 흐름. 권 층 5부 칸(C1·R2)의 확대다: zoom.origin이 그 상자 가운데(222, 173)이고 경로가 "1권 이론 › 넓히기"이다.
+ * 부 층(1권 5부 늘리고 바꾸기) 흐름. 권 층 5부 칸(C1·R2)의 확대다: zoom.origin이 그 상자 가운데(222, 173)이고 경로가 "1권 이론 › 늘리고 바꾸기"이다.
  * 본문 대응: 책 목차 원장 5부의 여섯 장(constrained-output → long-context → mixture-of-experts → efficiency-and-thinking → small-models → model-architectures)과 장 요약.
  * 15장(long-context)은 두 글(linear-attention-and-state-space-models, sparse-windowed-attention-patterns)의 첫 부분을 읽었다.
  * 나머지 다섯 장은 글을 읽지 않고 부 제목과 장 제목·요약에서만 근거를 얻었으므로 칸의 말을 그 범위 안에서 짧게 쓰고 숫자를 쓰지 않았다.
  * 무대 틀: 주인공 ‘요청 하나’는 첫 칸(C0·R0)의 분홍 원 점이다. 장 상자 여섯을 시계 방향 한 길로 처음부터 모두 놓고(14장 C1·R0 → 15장 C1·R1 → 16장 C0·R1 → 17장 C0·R2 → 18장 C1·R2 → 19장 C1·R3), 켜진 칸만 accent로 둔다.
  * 장면은 도입 1 + 장 6 = 7개로 한도 9 안이다.
  */
-const ZOOM = { path: ["1권 이론", "넓히기"], origin: { x: 222, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "늘리고 바꾸기"], origin: { x: 222, y: 173 } } as const;
 
 const SLOTS = [
   { id: "req", label: "요청 하나", x: C[0], y: R[0] },

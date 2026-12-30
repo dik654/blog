@@ -28,7 +28,7 @@ const SCENES = [
     kimi: K25,
     qwenTag: "head 1개 · 같은 기록 2벌",
     kimiTag: "나눌 head 없음 · 같은 기록 8벌",
-    note: "TP8에서 Qwen은 head 4개를 두 장씩 나눠 들어 장마다 head 하나, 48,128 byte다. K2.5는 나눌 head 경계가 없어 70,272 byte가 장마다 그대로 놓인다. 전체로는 작은 K2.5가 장 단위로는 더 크다.",
+    note: "TP8에서 Qwen은 KV 헤드 4개를 각각 두 장에 복제한다. 장마다 헤드 하나의 기록 48,128 byte가 놓인다. K2.5는 나눌 head 경계가 없어 70,272 byte가 장마다 그대로 놓인다. 전체로는 작은 K2.5가 장 단위로는 더 크다.",
   },
   {
     label: "DCP를 상한까지",

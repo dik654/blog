@@ -294,7 +294,75 @@ async function check(page, run) {
   }
 }
 
+// 같은 장면에서 폭만 바꿀 때 높이 측정 때문에 화살표가 꺼지거나 초점이 사라지면 안 된다.
+async function checkSceneResize(page, run) {
+  const { slug, section, tab } = run;
+  const response = await page.goto(base + "/cs/ai/" + slug + "/#" + section, { waitUntil: "domcontentloaded" });
+  assert.ok(response?.ok(), "HTTP " + response?.status());
+  const scope = "#root [data-article-content] #" + section + " figure[data-viz=modern]";
+  const figure = page.locator(scope).first();
+  const keyboard = figure.locator('[role=group][tabindex="0"]').first();
+  await keyboard.waitFor();
+  await settle(page);
+  const mobile = '[data-viz-mobile-controls] button[aria-label="다음 장면"]';
+  const desktop = '[data-viz-desktop-controls] button[aria-pressed=true]';
+
+  async function assertControl(width, expected, index) {
+    await settle(page);
+    const state = await figure.evaluate((f, selector) => {
+      const el = document.activeElement;
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const tabs = [...f.querySelectorAll("[data-viz-desktop-controls] button[aria-pressed]")];
+      return {
+        width: innerWidth,
+        selected: tabs.findIndex((b) => b.getAttribute("aria-pressed") === "true") + 1,
+        focus: el.getAttribute("aria-label") || el.textContent.trim().slice(0, 32),
+        correct: el === f.querySelector(selector) && el.matches("button:enabled"),
+        visible: !!r.height && el.contains(hit),
+      };
+    }, expected);
+    run.trace.push(state);
+    assert.equal(state.width, width);
+    assert.equal(state.selected, index, "폭이 바뀌면서 장면이 바뀌었다.");
+    assert.ok(state.correct && state.visible, width + "px 초점이 다른 곳이나 가려진 버튼에 있다. " + state.focus);
+  }
+
+  for (const [start, end] of [[320, 390], [639, 640], [640, 639]]) {
+    await page.setViewportSize({ width: start, height: run.height });
+    await settle(page);
+    await figure.evaluate((f) => f.scrollIntoView({ block: "center", behavior: "instant" }));
+    await keyboard.focus();
+    const index = await figure.evaluate((f) => [...f.querySelectorAll("[data-viz-desktop-controls] button[aria-pressed]")]
+      .findIndex((b) => b.getAttribute("aria-pressed") === "true"));
+    assert.ok(index >= 0);
+    for (let i = index; i !== 1; i += Math.sign(1 - i)) {
+      await page.keyboard.press(i > 1 ? "ArrowLeft" : "ArrowRight");
+    }
+    await settle(page);
+    const initial = start < 640 ? mobile : desktop;
+    await tabTo(page, tab, scope + " " + initial);
+    await assertControl(start, initial, 2);
+    await page.setViewportSize({ width: end, height: run.height });
+    await assertControl(end, end < 640 ? mobile : desktop, 2);
+    if (end < 640) {
+      await page.keyboard.press("Enter");
+      await assertControl(end, run.count === 3 ? mobile.replace("다음", "이전") : mobile, 3);
+    }
+  }
+  // 초점이 있더라도 이미 다음 절을 읽고 있으면 이전 그림으로 강제로 돌아가지 않는다.
+  await page.evaluate(() => window.scrollBy({ top: 3000, behavior: "instant" }));
+  await settle(page);
+  const left = () => figure.evaluate((el) => el.getBoundingClientRect().bottom < 0);
+  assert.ok(await left(), "다음 절까지 스크롤되지 않았다.");
+  await page.setViewportSize({ width: 640, height: run.height });
+  await settle(page);
+  assert.ok(await left(), "폭을 바꾸자 이미 지나간 그림으로 돌아왔다.");
+}
+
 const cases = [
+  ["resize", { slug: "linear-attention-and-state-space-models", section: "kernel-trick", count: 3, width: 320, height: 760 }],
+  ["resize", { slug: "training-memory-budget", section: "scale-out", count: 4, width: 320, height: 760 }],
   ["keyboard", tokenizer],
   ["keyboard", bert],
   ["touch", tokenizer],
@@ -319,6 +387,7 @@ for (const engine of engines) {
           page.setDefaultTimeout(10_000);
           page.on("pageerror", (error) => run.failures.push(error.message));
           if (mode !== "touch") run.tab = await tabKey(page);
+          if (mode === "resize") return checkSceneResize(page, run);
           await check(page, run);
           if (mode === "keyboard") await checkSectionFocus(page, run);
         });

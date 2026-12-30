@@ -4,7 +4,7 @@ import { withBranches } from "./chapter-branches.ts";
 
 /** 4권 4부 18장 ‘분류기와 임베딩 모델을 맞춘다’ 흐름. 부 그림의 18장 칸에서 확대한다(origin 222, 173).
  * 본문 대응: encoder-classifier-finetuning → embedding-finetuning-walkthrough. */
-const layout = snakeFlow({ path: ["4권 만들기", "도메인 맞춤"], origin: { x: 222, y: 173 } }, [
+const layout = snakeFlow({ path: ["4권 만들기", "도메인 맞춤", "작은 모델"], origin: { x: 222, y: 173 } }, [
   ["공개 모델", "작은 것을 고름"],
   ["분류기", "건수 곡선"],
   ["검색 임베딩", "합성 질의"],

@@ -116,7 +116,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["small", "big"],
       },
       takeaway: "**2MiB 페이지**로 묶으면 칸이 512배 줄어든다",
-      narration: "고정은 페이지마다 한다. 1GiB를 4KiB 페이지로 세면 262,144칸이고 2MiB 페이지로 세면 512칸이어서, 고정 횟수와 NIC 변환 항목이 함께 줄어든다(가정). 메모리를 묶는 일의 규모가 이 칸 수다.",
+      narration: "1GiB 메모리를 4KiB 페이지로 세면 262,144칸이고 2MiB 페이지로 세면 512칸이다. 이 예에서는 페이지마다 한 번 고정하고 NIC 변환표도 한 칸씩 쓴다고 가정한다.",
       mentions: ["4KiB 페이지", "2MiB 페이지", "262,144", "512칸", "NIC", "메모리"],
     },
     {
@@ -124,15 +124,15 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "큰 페이지는 예약이 들고 장치 단위도 따로다",
       subtitle: "7절 · 줄어드는 칸의 값",
       diagram: {
-        nodes: [req("1GiB"), ram("Y가 제자리"), nic("Z에 씀"), xlate, pin, at("rsv", "예약", "미리 떼어 둠", C[0], R[2], "warn"), at("big", "큰 페이지", "2MiB로 512칸", C[1], R[3], "base"), at("gpu", "GPU 64KB", "16,384칸", C[0], R[3])],
+        nodes: [req("1GiB"), ram("Y가 제자리"), nic("Z에 씀"), xlate, pin, at("rsv", "예약", "미리 떼어 둠", C[0], R[2], "warn"), at("big", "큰 페이지", "2MiB로 512칸", C[1], R[3], "base"), at("gpu", "GPU 64KiB", "16,384칸", C[0], R[3])],
         edges: [...PINNED, { from: "rsv", to: "big" }],
         pulses: DMA,
         zoom: ZOOM,
         highlight: ["rsv", "gpu"],
       },
       takeaway: "**큰 페이지**는 공짜가 아니라 **예약**을 치른다",
-      narration: "큰 페이지는 연속한 물리 메모리를 미리 예약해 두고 쓰며, 예약한 몫은 일반 용도로 못 쓴다. 장치 쪽 단위는 따로 정해져서 GPU 64KB 단위로 세면 1GiB가 16,384칸이다.",
-      mentions: ["큰 페이지", "예약", "GPU 64KB", "16,384", "메모리"],
+      narration: "큰 페이지는 연속한 물리 메모리를 미리 예약해 두고 쓰며, 예약한 몫은 일반 용도로 못 쓴다. 장치 쪽 단위는 따로 정해져서 GPU 64KiB 단위로 세면 1GiB가 16,384칸이다.",
+      mentions: ["큰 페이지", "예약", "GPU 64KiB", "16,384", "메모리"],
     },
     {
       label: "점검",

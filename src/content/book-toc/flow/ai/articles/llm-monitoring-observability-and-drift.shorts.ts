@@ -24,14 +24,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "1,680ms 중 마지막 생성이 900ms다",
       subtitle: "80·220·480·900ms",
       diagram: D({
-        nodes: [REQ("1,680ms"), N("span", "네 span", "80·220·480", C[0], R[1]), N("last", "마지막 생성", "900ms", C[1], R[1], "accent")],
+        nodes: [REQ("1,680ms"), N("span", "앞 세 구간", "80·220·480ms", C[0], R[1]), N("last", "마지막 생성", "900ms", C[1], R[1], "accent")],
         edges: [{ from: "req", to: "span" }, { from: "span", to: "last" }],
         pulses: [{ from: "span", to: "last", kind: "request" }],
         highlight: ["span", "last"],
       }),
       takeaway: "**마지막 생성**이 전체의 절반보다 길다",
-      narration: "요청 하나를 네 span으로 나누면 검색 80, 첫 생성 220, 도구 480, 마지막 생성 900ms다. 합이 1,680ms이고 마지막 생성부터 조사한다.",
-      mentions: ["요청 하나", "네 span", "마지막 생성"],
+      narration: "요청 하나에서 앞 세 구간은 검색 80ms, 첫 생성 220ms, 도구 480ms다. 마지막 생성 900ms까지 합하면 1,680ms다. 가장 긴 마지막 생성부터 조사한다.",
+      mentions: ["요청 하나", "앞 세 구간", "마지막 생성"],
     },
     {
       label: "네 층",

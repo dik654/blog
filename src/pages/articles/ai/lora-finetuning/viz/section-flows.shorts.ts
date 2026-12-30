@@ -3,10 +3,10 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * ai/lora-finetuning의 절 머리 흐름 그림. overview는 LoraLearningFlowViz가 절 전체를 보여 주므로 lora·qlora 절에만 둔다.
- * 구체물은 글 머리 그림과 같은 요청 하나(학습 step)다. 숫자는 해당 절 본문의 값이다.
+ * 구체물은 글 머리 그림과 같은 학습 입력(학습 step)다. 숫자는 해당 절 본문의 값이다.
  */
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const REQ = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");
+const REQ = (role: string): ShortNode => N("req", "학습 입력", role, C[0], R[0], "accent");
 
 /* 2절 lora */
 export const LF_RANK: ShortExplainerSpec = {
@@ -20,8 +20,8 @@ export const LF_RANK: ShortExplainerSpec = {
       subtitle: "full update도 같은 크기",
       diagram: { nodes: [REQ("4096 입력"), N("w", "고정 W", "4096×4096", C[0], R[1], "muted")], edges: [{ from: "req", to: "w" }], pulses: [{ from: "req", to: "w", kind: "request" }] },
       takeaway: "**고정 W**는 1,678만 칸이라 그대로 둔다",
-      narration: "요청 하나가 고정 W를 지난다. 이 가중치의 변화량을 직접 배우면 1,678만 개를 모두 학습해야 한다.",
-      mentions: ["요청 하나", "고정 W"],
+      narration: "학습 입력이 고정 W를 지난다. 이 가중치의 변화량을 직접 배우면 1,678만 개를 모두 학습해야 한다.",
+      mentions: ["학습 입력", "고정 W"],
     },
     {
       label: "A와 B",
@@ -65,8 +65,8 @@ export const LF_QLORA: ShortExplainerSpec = {
       subtitle: "NF4 같은 low-bit 저장",
       diagram: { nodes: [REQ("forward"), N("store", "저장 값", "4-bit code", C[0], R[1], "store")], edges: [{ from: "req", to: "store" }] },
       takeaway: "**저장 값**만 4-bit인 것부터 시작한다",
-      narration: "요청 하나가 지날 base 가중치는 저장 값이 4-bit code와 scale metadata다. 4-bit라는 말은 여기까지다.",
-      mentions: ["요청 하나", "저장 값"],
+      narration: "학습 입력이 지나는 기본 모델의 가중치를 보자. 저장 값에는 4비트 코드와 스케일 정보가 들어간다. 4-bit라는 말은 여기까지다.",
+      mentions: ["학습 입력", "저장 값"],
     },
     {
       label: "연산",

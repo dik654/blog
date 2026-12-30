@@ -61,10 +61,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "분모 항",
       title: "sink를 분모의 항으로 보면 value가 없다",
       subtitle: "6절 · b=2",
-      diagram: D([N("req", "요청 하나", "네 token", 0, 0, "accent"), N("first", "처음 token", "각 0.088", 1, 2, "warn"), N("b", "분모 e^b", "남는 0.65", 0, 3, "store")], "b", "first", ["b"]),
+      diagram: D([N("req", "요청 하나", "네 token", 0, 0, "accent"), N("first", "네 토큰", "각 0.088", 1, 2, "warn"), N("b", "분모 e^b", "남는 0.65", 0, 3, "store")], "b", "first", ["b"]),
       takeaway: "**분모 e^b**가 남는 0.65를 받는다",
-      narration: "점수 0인 네 token에 분모 e^b를 b=2로 더하면 각 처음 token 몫은 0.088이고 남는 0.65는 value 없는 자리로 간다.",
-      mentions: ["분모 e^b", "처음 token", "0.65"],
+      narration: "점수가 모두 0일 때 분모 e^b 항을 b=2로 더하면 네 토큰의 몫은 각각 약 0.088이고 남는 0.65는 value 없는 자리로 간다.",
+      mentions: ["분모 e^b", "네 토큰", "0.65"],
     },
     {
       label: "한 요청",
