@@ -100,7 +100,7 @@ export default function ImbalancedDataArticle() {
             </p>
           }
           formula={String.raw`\begin{aligned}\operatorname{Acc}_{-}&=1-\pi\\\operatorname{Recall}_{-}&=0\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}\pi&=\underbrace{N_+/N}_{\substack{\text{positive 수를}\\\text{population으로 나눔}}}\\\operatorname{Acc}_{-}&=\underbrace{1-\pi}_{\substack{\text{negative 비율을}\\\text{baseline accuracy로 사용}}}\\\operatorname{Recall}_{-}&=\underbrace{0/N_+}_{\text{찾은 positive가 없음을 확인}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\pi&=\underbrace{N_+/N}_{\substack{\text{positive 수를}\\\text{population으로 나눔}}}\\\operatorname{Acc}_{-}&=\underbrace{1-\pi}_{\substack{\text{negative 비율을}\\\text{baseline accuracy로 사용}}}\\\operatorname{Recall}_{-}&=\underbrace{0/N_+}_{\text{찾은 positive가 없음을 확인}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\pi=\underbrace{N_+/N}_{\substack{\text{positive 수를}\\[2pt]\text{population으로 나눔}}}\\[9pt]\operatorname{Acc}_{-}=\underbrace{1-\pi}_{\substack{\text{negative 비율을}\\[2pt]\text{baseline accuracy로 사용}}}\\[9pt]\operatorname{Recall}_{-}=\underbrace{0/N_+}_{\substack{\text{찾은 positive가}\\[2pt]\text{없음을 확인}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`N_+/N`,
@@ -162,7 +162,7 @@ export default function ImbalancedDataArticle() {
             </p>
           }
           formula={String.raw`R=\mathbf1[s^+>s^-],\quad C(p)=\Pr(Y=1\mid \hat p=p),\quad \hat y_\tau=\mathbf1[\hat p\ge\tau]`}
-          annotatedFormula={String.raw`\begin{aligned}R&=\underbrace{\mathbf1[s^+>s^-]}_{\text{positive가 위에 있는지 판정}}\\C(p)&=\underbrace{\Pr(Y=1\mid\hat p=p)}_{\text{같은 예측값 집단의 실제 빈도}}\\\hat y_\tau&=\underbrace{\mathbf1[\hat p\ge\tau]}_{\text{threshold를 넘어야 action 생성}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}R&=\underbrace{\mathbf1[s^+>s^-]}_{\text{positive가 위에 있는지 판정}}\\C(p)&=\underbrace{\Pr(Y=1\mid\hat p=p)}_{\text{같은 예측값 집단의 실제 빈도}}\\\hat y_\tau&=\underbrace{\mathbf1[\hat p\ge\tau]}_{\text{threshold를 넘어야 action 생성}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}R=\underbrace{\mathbf1[s^+>s^-]}_{\text{positive가 위에 있는지 판정}}\\[9pt]C(p)=\underbrace{\Pr(Y=1\mid\hat p=p)}_{\substack{\text{같은 예측값 집단의}\\[2pt]\text{실제 빈도}}}\\[9pt]\hat y_\tau=\underbrace{\mathbf1[\hat p\ge\tau]}_{\substack{\text{threshold를 넘어야}\\[2pt]\text{action 생성}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mathbf1[s^+>s^-]`,

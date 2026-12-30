@@ -94,12 +94,12 @@ s_{ij}&=\underbrace{\operatorname{sim}(q_i,d_j)/\tau}_{\text{질문 }i\text{와 
 Z_i&=\underbrace{\sum_{j=1}^{B}\exp(s_{ij})}_{\text{이 질문이 비교하는 모든 문서의 지수 점수}}\\
 p(d_i\mid q_i)&=\underbrace{\exp(s_{ii})/Z_i}_{\text{정답 문서가 선택될 확률}}\\
 L_i&=\underbrace{-\log p(d_i\mid q_i)}_{\text{정답 확률이 낮을수록 커지는 벌점}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}s_{ij}=\underbrace{\operatorname{sim}(q_i,d_j)/\tau}_{\text{질문 }i\text{와 문서 }j\text{의 logit}}\\[9pt]Z_i=\underbrace{\sum_{j=1}^{B}\exp(s_{ij})}_{\substack{\text{이 질문이 비교하는}\\[2pt]\text{모든 문서의 지수 점수}}}\\[9pt]p(d_i\mid q_i)=\underbrace{\exp(s_{ii})/Z_i}_{\substack{\text{정답 문서가}\\[2pt]\text{선택될 확률}}}\\[9pt]L_i=\underbrace{-\log p(d_i\mid q_i)}_{\substack{\text{정답 확률이 낮을수록}\\[2pt]\text{커지는 벌점}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\exp(2)=7.389`, annotation: ["Q1과 D1의 logit 2를", "양수 지수 점수로 바꾼다"] },
-            { expression: String.raw`Z=7.389+2.718+1=11.107`, annotation: ["D1·D2·D3의 지수 점수를", "같은 질문의 분모로 합친다"] },
-            { expression: String.raw`p=7.389/11.107=0.6652`, annotation: ["분모에서 정답 D1이 차지하는 몫이", "현재 정답 확률이다"] },
-            { expression: String.raw`L=-\log(0.6652)=0.4076`, annotation: ["정답 확률을 loss로 바꾸면", "optimizer가 줄일 값이 된다"] },
+            { expression: String.raw`\begin{gathered}Z=7.389+2.718+1\\[8pt]=11.107\end{gathered}`, annotation: ["D1·D2·D3의 지수 점수를", "같은 질문의 분모로 합친다"] },
+            { expression: String.raw`\begin{gathered}p=7.389/11.107\\[8pt]=0.6652\end{gathered}`, annotation: ["분모에서 정답 D1이 차지하는 몫이", "현재 정답 확률이다"] },
+            { expression: String.raw`\begin{gathered}L=-\log(0.6652)\\[8pt]=0.4076\end{gathered}`, annotation: ["정답 확률을 loss로 바꾸면", "optimizer가 줄일 값이 된다"] },
           ]}
           terms={[
             { symbol: "q_i", name: "질문 벡터", description: "배치의 i번째 질문을 query 입력 규칙으로 인코딩한 벡터다." },
@@ -226,7 +226,7 @@ L_i&=\underbrace{-\log p(d_i\mid q_i)}_{\text{정답 확률이 낮을수록 커�
 z_{1:m}&=\underbrace{z[1..m]}_{\text{전체 embedding의 앞 }m\text{개 차원}}\\
 L_m&=\underbrace{L_{\mathrm{InfoNCE}}(z_{1:m},z'_{1:m})}_{\text{그 길이만으로 다시 계산한 검색 loss}}\\
 L_{\mathrm{MRL}}&=\underbrace{\sum_{m\in\mathcal M}c_mL_m}_{\text{여러 길이의 loss를 합친 학습 목표}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}z_{1:m}=\underbrace{z[1..m]}_{\substack{\text{전체 embedding의}\\[2pt]\text{앞 }m\text{개 차원}}}\\[9pt]L_m=\underbrace{L_{\mathrm{InfoNCE}}(z_{1:m},z'_{1:m})}_{\substack{\text{그 길이만으로 다시}\\[2pt]\text{계산한 검색 loss}}}\\[9pt]L_{\mathrm{MRL}}=\underbrace{\sum_{m\in\mathcal M}c_mL_m}_{\substack{\text{여러 길이의 loss를}\\[2pt]\text{합친 학습 목표}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\mathcal M=\{768,512,256,128\}`, annotation: ["배포에서 허용할 차원 길이를", "학습 전에 정한다"] },
             { expression: String.raw`z_{1:128}`, annotation: ["전체 벡터의 앞 128차원만 남겨", "별도 embedding처럼 정규화해 비교한다"] },

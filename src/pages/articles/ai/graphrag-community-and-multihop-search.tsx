@@ -101,7 +101,7 @@ export default function GraphragCommunityAndMultihopSearchArticle() {
           question="두 분할 중 어느 쪽이 안쪽 관계를 더 잘 모을까?"
           idea="Modularity는 community마다 안쪽 edge 비율에서, 같은 degree 분포라면 우연히 생길 것으로 기대되는 비율을 빼고 모두 더한다."
           formula={String.raw`Q = \sum_c \left[\frac{l_c}{m} - \left(\frac{d_c}{2m}\right)^2\right]`}
-          annotatedFormula={String.raw`Q = \sum_c \left[\underbrace{\frac{l_c}{m}}_{\text{community 안쪽 edge 비율}} - \underbrace{\left(\frac{d_c}{2m}\right)^2}_{\text{같은 degree에서 기대되는 비율}}\right]`}
+          annotatedFormula={String.raw`Q = \sum_c \left[\underbrace{\frac{l_c}{m}}_{\text{community 안쪽 edge 비율}} - \underbrace{\left(\frac{d_c}{2m}\right)^2}_{\text{같은 degree에서 기대되는 비율}}\right]`} mobileFormula={String.raw`\begin{gathered}Q = \sum_c \Bigl[\underbrace{\frac{l_c}{m}}_{\substack{\text{community 안쪽}\\[2pt]\text{edge 비율}}}\\[8pt]{}- \underbrace{\left(\frac{d_c}{2m}\right)^2}_{\substack{\text{같은 degree에서}\\[2pt]\text{기대되는 비율}}}\Bigr]\end{gathered}`}
           operations={[
             { expression: String.raw`m=4`, annotation: ["kg-v43의 전체 edge는 4개다."] },
             { expression: String.raw`C_A:(l_A,d_A)=(2,5)`, annotation: ["C-A 안쪽 edge는 2개, node degree 합은 5다."] },

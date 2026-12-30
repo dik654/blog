@@ -74,6 +74,7 @@ export default function Weights({ code }: Props) {
           idea="가중치를 배율·정수·빼는 값으로 펼치면 배율은 합 밖으로 나가고, 합 안에는 정수 곱과 정수 합만 남는다."
           formula={String.raw`y=\sum_{j} d_{8,j}\left(d\,sc_j\sum_{k\in j}q_k u_k-d_{min}\,m_j\sum_{k\in j}u_k\right)`}
           annotatedFormula={String.raw`\begin{aligned}y=\sum_{j}\underbrace{d_{8,j}}_{\text{활성값 배율}}\bigl(&\underbrace{d\,sc_j}_{\text{가중치 배율}}\underbrace{\sum_{k\in j}q_k u_k}_{\text{정수 곱의 합}}\\&-\underbrace{d_{min}\,m_j}_{\text{빼는 값}}\underbrace{\sum_{k\in j}u_k}_{\text{활성값 합}}\bigr)\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}y=\sum_{j}\underbrace{d_{8,j}}_{\text{활성값 배율}}\bigl(\\[8pt]\underbrace{d\,sc_j}_{\text{가중치 배율}}\;\underbrace{\sum_{k\in j}q_k u_k}_{\text{정수 곱의 합}}\\[9pt]{}-\underbrace{d_{min}\,m_j}_{\text{빼는 값}}\;\underbrace{\sum_{k\in j}u_k}_{\text{활성값 합}}\bigr)\end{gathered}`}
           operations={[
             { expression: String.raw`\sum_{k\in j}q_k u_k`, annotation: ["[3,0,15,7]과 [1,−2,3,4]를 곱해 더하면", "3 + 0 + 45 + 28 = 76이다."] },
             { expression: String.raw`\sum_{k\in j}u_k`, annotation: ["min 항에 곱할 활성값 합은", "1 − 2 + 3 + 4 = 6이다."] },

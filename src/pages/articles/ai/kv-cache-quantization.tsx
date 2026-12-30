@@ -116,6 +116,7 @@ export default function KvCacheQuantizationArticle() {
             idea="쓰기는 scale로 나눈 값을 FP8 칸에 맞추고, 읽기는 그 칸의 값에 같은 scale을 곱한다."
             formula={"\\hat{x}=s\\cdot\\operatorname{sat}_{448}\\!\\big(\\operatorname{round}_{\\text{E4M3}}(x/s)\\big),\\qquad s=\\frac{\\max|x_{\\text{calib}}|}{r}"}
             annotatedFormula={"\\begin{aligned}\\hat{x}&=\\underbrace{s}_{\\text{읽기: 다시 곱함}}\\cdot\\underbrace{\\operatorname{sat}_{448}\\!\\big(\\operatorname{round}_{\\text{E4M3}}(\\overbrace{x/s}^{\\text{쓰기: 나눔}})\\big)}_{\\text{저장된 8비트 값}}\\\\s&=\\frac{\\overbrace{\\max|x_{\\text{calib}}|}^{\\text{보정 때 본 최댓값}}}{\\underbrace{r}_{\\text{최댓값을 놓을 자리}}}\\end{aligned}"}
+            mobileFormula={String.raw`\begin{gathered}\hat{x}=\underbrace{s}_{\substack{\text{읽기: 다시}\\[2pt]\text{곱함}}}\cdot\\[8pt]\underbrace{\begin{gathered}\operatorname{sat}_{448}\!\big(\\[3pt]\operatorname{round}_{\text{E4M3}}(\overbrace{x/s}^{\text{쓰기: 나눔}})\big)\end{gathered}}_{\text{저장된 8비트 값}}\\[25pt]s=\frac{\overbrace{\max|x_{\text{calib}}|}^{\text{보정 때 본 최댓값}}}{\underbrace{r}_{\text{최댓값을 놓을 자리}}}\end{gathered}`}
             operations={[
               { expression: "x/s", annotation: ["12.0 ÷ 0.02 = 600이다.", "E4M3의 상한 448을 넘는다."] },
               { expression: "\\operatorname{sat}_{448}(\\operatorname{round}_{\\text{E4M3}}(x/s))", annotation: ["155는 가장 가까운 칸 160으로,", "600은 포화로 448이 된다."] },

@@ -44,10 +44,10 @@ export default function QuantizationVramTradeoff() {
       />
 
       <ExplainedFormula
-        question="Q8·NVFP4처럼 block마다 scale이 붙는 format의 평균 bit 폭은 어떻게 계산할까?"
-        idea={<>Payload bit에, block 하나에 붙는 scale bit을 그 block의 원소 수로 나눠 더하면 원소 하나가 평균적으로 차지하는 bit 폭이 나온다.</>}
+        question="Q8·NVFP4처럼 블록마다 배율을 저장할 때 원소 하나에 평균 몇 비트가 들까?"
+        idea={<>블록 하나의 배율을 저장하는 비트 수를 그 블록의 원소 수로 나눈다. 원소 자체를 저장하는 데 드는 비트 수에 이 몫을 더한다.</>}
         formula={String.raw`b_{avg}=b_{payload}+\frac{b_{scale}}{g}`}
-        annotatedFormula={String.raw`b_{avg}=\underbrace{b_{payload}}_{\text{원소 하나의 순수 payload bit}}+\underbrace{\frac{b_{scale}}{g}}_{\text{block scale을 원소 수 }g\text{로 나눈 몫}}`}
+        annotatedFormula={String.raw`b_{avg}=\underbrace{b_{payload}}_{\text{원소 하나의 순수 payload bit}}+\underbrace{\frac{b_{scale}}{g}}_{\text{block scale을 원소 수 }g\text{로 나눈 몫}}`} mobileFormula={String.raw`\begin{gathered}b_{avg}=\underbrace{b_{payload}}_{\substack{\text{원소 하나의}\\[2pt]\text{데이터 비트 수}}}\\[9pt]{}+\underbrace{\frac{b_{scale}}{g}}_{\substack{\text{배율의 비트 수를}\\[2pt]\text{원소 수 }g\text{로 나눈 몫}}}\end{gathered}`}
         operations={[
           { expression: String.raw`b_{scale}/g`, annotation: ["block 하나의 scale bit을", "그 block의 원소 수로 나눈다"] },
           { expression: String.raw`b_{payload}+b_{scale}/g`, annotation: ["payload bit에 더해", "원소당 평균 overhead를 넣는다"] },

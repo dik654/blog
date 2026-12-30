@@ -69,7 +69,7 @@ export default function OneShotLlmPruningArticle() {
             </p>
           }
           formula={String.raw`S_{ij}=|W_{ij}|\,\lVert X_{:,j}\rVert_2`}
-          annotatedFormula={String.raw`\begin{aligned}a_j&=\underbrace{\sqrt{\sum_t X_{t,j}^2}}_{\text{calibration에서 input channel 세기 요약}}\\m_{ij}&=\underbrace{|W_{ij}|}_{\text{연결 자체의 크기}}\\S_{ij}&=\underbrace{m_{ij}a_j}_{\text{크기와 실제 사용 강도를 결합}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}a_j&=\underbrace{\sqrt{\sum_t X_{t,j}^2}}_{\text{calibration에서 input channel 세기 요약}}\\m_{ij}&=\underbrace{|W_{ij}|}_{\text{연결 자체의 크기}}\\S_{ij}&=\underbrace{m_{ij}a_j}_{\text{크기와 실제 사용 강도를 결합}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}a_j=\underbrace{\sqrt{\sum_t X_{t,j}^2}}_{\substack{\text{calibration에서}\\[2pt]\text{input channel 세기 요약}}}\\[9pt]m_{ij}=\underbrace{|W_{ij}|}_{\text{연결 자체의 크기}}\\[9pt]S_{ij}=\underbrace{m_{ij}a_j}_{\text{크기와 실제 사용 강도를 결합}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\sum_t X_{t,j}^2`,
@@ -128,7 +128,7 @@ export default function OneShotLlmPruningArticle() {
             </p>
           }
           formula={String.raw`E=W-\widetilde W,\quad R=XW-X\widetilde W=XE,\quad \min\lVert R\rVert_F^2`}
-          annotatedFormula={String.raw`\begin{aligned}E&=\underbrace{W-\widetilde W}_{\text{pruning·보정 뒤 weight 차이}}\\R&=\underbrace{XW-X\widetilde W}_{\text{같은 input에서 두 layer output 비교}}\\R&=\underbrace{XE}_{\text{weight error를 실제 input 방향으로 투영}}\\\mathcal J&=\underbrace{\lVert R\rVert_F^2}_{\text{모든 calibration output 오차 합}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}E&=\underbrace{W-\widetilde W}_{\text{pruning·보정 뒤 weight 차이}}\\R&=\underbrace{XW-X\widetilde W}_{\text{같은 input에서 두 layer output 비교}}\\R&=\underbrace{XE}_{\text{weight error를 실제 input 방향으로 투영}}\\\mathcal J&=\underbrace{\lVert R\rVert_F^2}_{\text{모든 calibration output 오차 합}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}E=\underbrace{W-\widetilde W}_{\text{pruning·보정 뒤 weight 차이}}\\[9pt]R=\underbrace{XW-X\widetilde W}_{\substack{\text{같은 input에서}\\[2pt]\text{두 layer output 비교}}}\\[9pt]R=\underbrace{XE}_{\substack{\text{weight error를 실제}\\[2pt]\text{input 방향으로 투영}}}\\[9pt]\mathcal J=\underbrace{\lVert R\rVert_F^2}_{\substack{\text{모든 calibration}\\[2pt]\text{output 오차 합}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`W-\widetilde W`,

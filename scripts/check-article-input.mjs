@@ -104,6 +104,8 @@ async function check(page, run) {
         focusTop: f.top, onScreen: focus !== document.body && visible(focus) && f.bottom > bar && f.top < innerHeight
           && f.left < innerWidth && f.right > 0,
         heading: box(dest.querySelector("h2")), link: box(link[0]), svg: box(svg), bar, covered,
+        question: box(root.querySelector("[data-se-text=small]")),
+        position: box(root.closest("[data-article-head]").querySelector("[data-article-head-position]")),
         keys: nav.map((b) => ({ ...box(b), name: b.getAttribute("aria-label"), disabled: b.disabled, focused: focus === b })),
         reference, target, shapes: shapes.length,
         synced: shapes.length > 0 && !!title && link[0].textContent.includes(title) && reference.endsWith("-" + n) && target === n,
@@ -132,6 +134,12 @@ async function check(page, run) {
     assert.equal(play.disabled, !timed);
     if (!timed) assert.equal(state.scroll, "auto", "동작 축소 중 문서 스크롤");
     if (mode === "keyboard" && (state.focus === "group" || prev.focused || next.focused)) {
+      const room = height - next.bottom;
+      for (const [label, rect] of [["질문", state.question], ["현재 위치", state.position]]) {
+        if (rect.top < state.bar - 0.5 && state.bar + 3 - rect.top <= room) {
+          run.failures.push(step + " 조작부와 함께 보일 수 있는 " + label + " 가림");
+        }
+      }
       if (state.covered.length) run.failures.push(step + " 그림 가림 " + state.covered.slice(0, 4).join(", "));
       if (!state.keys.every((b) => b.inside && b.hit)) run.failures.push(step + " 키보드 조작부 가림");
     }

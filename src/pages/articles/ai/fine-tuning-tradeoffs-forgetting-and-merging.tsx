@@ -289,7 +289,7 @@ export default function FineTuningTradeoffsForgettingAndMergingArticle() {
           question="여러 fine-tuned 모델의 차이를 재학습 없이 weight 하나로 합치려면 어떻게 할까?"
           idea="각 fine-tuned 모델이 base에서 이동한 방향만 벡터로 뽑아 두면, 그 벡터를 더하고 빼는 것만으로 base 위의 행동을 새로 편집할 수 있다."
           formula={String.raw`\theta_{new} = \theta_{pre} + \lambda \sum_{t=1}^{T} \left(\theta_{ft}^{(t)} - \theta_{pre}\right)`}
-          annotatedFormula={String.raw`\theta_{new} = \theta_{pre} + \lambda \underbrace{\sum_{t=1}^{T} \underbrace{\left(\theta_{ft}^{(t)} - \theta_{pre}\right)}_{\text{task vector } \tau_t}}_{\text{합친 delta}}`}
+          annotatedFormula={String.raw`\theta_{new} = \theta_{pre} + \lambda \underbrace{\sum_{t=1}^{T} \underbrace{\left(\theta_{ft}^{(t)} - \theta_{pre}\right)}_{\text{task vector } \tau_t}}_{\text{합친 delta}}`} mobileFormula={String.raw`\begin{gathered}\theta_{new} = \theta_{pre}\\[8pt]{}+ \lambda \underbrace{\sum_{t=1}^{T} \underbrace{\left(\theta_{ft}^{(t)} - \theta_{pre}\right)}_{\text{task vector } \tau_t}}_{\text{합친 delta}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\theta_{ft}^{(t)} - \theta_{pre}`,

@@ -110,7 +110,7 @@ export default function Field() {
           question="평소 한 피드에 얼마까지 실어야 한쪽을 잃어도 버틸까?"
           idea="한쪽을 잃으면 두 피드의 합이 남은 피드 하나로 온다. 그래서 그 합이 연속 허용 전류 안에 들어가도록 평소 한 피드를 절반으로 묶는다."
           formula={String.raw`I_{\text{feed}} \le \frac{k_{\text{cont}} \, I_{\text{rated}}}{2}`}
-          annotatedFormula={String.raw`\underbrace{I_{\text{feed}}}_{\text{평소 한 피드}} \le \frac{\overbrace{k_{\text{cont}}}^{\text{연속 허용 비율 }0.8} \, \overbrace{I_{\text{rated}}}^{\text{정격 }30\text{A}}}{\underbrace{2}_{\text{두 피드가 반씩}}}`}
+          annotatedFormula={String.raw`\underbrace{I_{\text{feed}}}_{\text{평소 한 피드}} \le \frac{\overbrace{k_{\text{cont}}}^{\text{연속 허용 비율 }0.8} \, \overbrace{I_{\text{rated}}}^{\text{정격 }30\text{A}}}{\underbrace{2}_{\text{두 피드가 반씩}}}`} mobileFormula={String.raw`\underbrace{I_{\text{feed}}}_{\substack{\text{평소 한}\\[2pt]\text{피드}}} \le \frac{\overbrace{k_{\text{cont}}}^{\substack{\text{연속 허용}\\[2pt]\text{비율 }0.8}} \, \overbrace{I_{\text{rated}}}^{\text{정격 }30\text{A}}}{\underbrace{2}_{\substack{\text{두 피드가}\\[2pt]\text{반씩}}}}`}
           operations={[
             {
               expression: String.raw`k_{\text{cont}} \, I_{\text{rated}}`,

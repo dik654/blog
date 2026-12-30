@@ -84,6 +84,7 @@ export default function ClaudeCodeHooksArticle() {
           }
           formula={String.raw`F(x)=I_E(x)\land I_M(x)\land I_Q(x),\quad y=H(x)`}
           annotatedFormula={String.raw`\begin{aligned}F(x)&=\underbrace{I_E(x)}_{\text{event 시점 일치}}\land\underbrace{I_M(x)}_{\text{matcher 일치}}\\&\quad\land\underbrace{I_Q(x)}_{\text{optional if 일치}}\\y&=\underbrace{H(x)}_{\text{matched input만 handler 실행}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}F(x)=\underbrace{I_E(x)}_{\substack{\text{event 시점}\\[2pt]\text{일치}}}\land\underbrace{I_M(x)}_{\text{matcher 일치}}\\[9pt]\quad\land\underbrace{I_Q(x)}_{\text{optional if 일치}}\\[9pt]y=\underbrace{H(x)}_{\substack{\text{matched input만}\\[2pt]\text{handler 실행}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`I_E(x)\land I_M(x)`,

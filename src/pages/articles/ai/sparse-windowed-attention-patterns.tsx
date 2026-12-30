@@ -89,7 +89,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
           question="window w로 attention FLOP과 layer를 쌓았을 때의 수신 범위는 각각 어떻게 바뀔까?"
           idea="Dense attention은 query마다 key n개를 전부 보지만 window attention은 w개만 본다. 대신 한 layer의 수신 범위도 w로 줄어들기 때문에, 그 범위를 늘리려면 layer를 쌓아야 하고 k layer 뒤에는 W·k까지 정보가 전달된다."
           formula={String.raw`\mathrm{FLOP}_{\text{dense}} = 4n^2d,\qquad \mathrm{FLOP}_{\text{window}} = 4nwd,\qquad R_k = Wk`}
-          annotatedFormula={String.raw`\mathrm{FLOP}_{\text{window}} = \underbrace{4nwd}_{\text{query } n\text{개} \times \text{key } w\text{개}},\qquad R_k = \underbrace{Wk}_{\text{layer } k\text{개가 쌓은 수신 범위}}`}
+          annotatedFormula={String.raw`\mathrm{FLOP}_{\text{window}} = \underbrace{4nwd}_{\text{query } n\text{개} \times \text{key } w\text{개}},\qquad R_k = \underbrace{Wk}_{\text{layer } k\text{개가 쌓은 수신 범위}}`} mobileFormula={String.raw`\begin{gathered}\mathrm{FLOP}_{\text{window}} = \underbrace{4nwd}_{\substack{\text{query } n\text{개}\\[2pt]\times \text{key } w\text{개}}},\\[10pt]R_k = \underbrace{Wk}_{\text{layer } k\text{개가 쌓은 수신 범위}}\end{gathered}`}
           operations={[
             { expression: String.raw`4n^2d`, annotation: ["query n개가 key n개를 모두 보는", "dense QK+PV의 FLOP"] },
             { expression: String.raw`4nwd`, annotation: ["query n개가 key w개만 보도록", "mask를 고정했을 때의 FLOP"] },
@@ -174,7 +174,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
           question="global token g개를 더하면 O(n) 성질을 유지하면서 비용은 얼마나 늘어날까?"
           idea="보통 query는 window w개에 global token g개까지 더해서 본다. g가 n과 무관한 상수(BigBird는 O(1)개, 흔히 CLS 하나)로 남는 한 전체 비용은 여전히 n에 대해 선형이다."
           formula={String.raw`\mathrm{FLOP}_{\text{dense}} = 4n^2d,\qquad \mathrm{FLOP}_{\text{sparse}} = 4n(w+g)d`}
-          annotatedFormula={String.raw`\mathrm{FLOP}_{\text{sparse}} = 4n\underbrace{(w+g)}_{\text{query 한 개가 보는 key 수}}d`}
+          annotatedFormula={String.raw`\mathrm{FLOP}_{\text{sparse}} = 4n\underbrace{(w+g)}_{\text{query 한 개가 보는 key 수}}d`} mobileFormula={String.raw`\begin{gathered}\mathrm{FLOP}_{\text{sparse}}\\[8pt]= 4n\underbrace{(w+g)}_{\substack{\text{query 한 개가}\\[2pt]\text{보는 key 수}}}d\end{gathered}`}
           operations={[
             { expression: String.raw`4n^2d`, annotation: ["모든 query-key 쌍을 보는", "dense attention의 FLOP"] },
             { expression: String.raw`4n(w+g)d`, annotation: ["query n개가 각자 window w개와", "global token g개, 총 (w+g)개만 보는 FLOP"] },

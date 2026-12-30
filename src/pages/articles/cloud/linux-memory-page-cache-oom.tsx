@@ -198,9 +198,9 @@ export default function LinuxMemoryPageCacheOomArticle() {
             question="cgroup OOM에서 프로세스 하나는 몇 점을 받을까?"
             idea="붙잡은 page 수가 기본 점수이고, oom_score_adj는 상한의 1/1000을 한 칸으로 삼아 점수를 옮긴다."
             formula={"\\text{points}=\\text{rss}+\\text{swapents}+\\frac{\\text{pgtables\\_bytes}}{\\text{PAGE\\_SIZE}}+\\text{adj}\\cdot\\left\\lfloor\\frac{\\text{totalpages}}{1000}\\right\\rfloor"}
-            annotatedFormula={"\\text{points}=\\underbrace{\\text{rss}+\\text{swapents}+\\frac{\\text{pgtables\\_bytes}}{\\text{PAGE\\_SIZE}}}_{\\text{죽이면 돌아올 page 수}}+\\underbrace{\\text{adj}}_{-1000\\sim1000}\\cdot\\underbrace{\\left\\lfloor\\frac{\\text{totalpages}}{1000}\\right\\rfloor}_{\\text{상한의 0.1\\%}}"}
+            annotatedFormula={String.raw`\begin{gathered}\text{points}=\underbrace{\text{rss}+\text{swapents}+\frac{\text{pgtables\_bytes}}{\text{PAGE\_SIZE}}}_{\text{죽이면 돌아올 page 수}}\\[8pt]+\underbrace{\text{adj}}_{-1000\sim1000}\cdot\underbrace{\left\lfloor\frac{\text{totalpages}}{1000}\right\rfloor}_{\text{상한의 0.1\%}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\text{points}\\[8pt]=\underbrace{\begin{gathered}\text{rss}+\text{swapents}\\[5pt]+\frac{\text{pgtables\_bytes}}{\text{PAGE\_SIZE}}\end{gathered}}_{\text{죽이면 돌아올 page 수}}\\[8pt]+\underbrace{\text{adj}}_{-1000\sim1000}\cdot\underbrace{\left\lfloor\frac{\text{totalpages}}{1000}\right\rfloor}_{\text{상한의 0.1\%}}\end{gathered}`}
             operations={[
-              { expression: "\\text{rss}+\\text{swapents}+\\text{pgtables\\_bytes}/\\text{PAGE\\_SIZE}", annotation: ["A: 393,216 + 0 + 768 = 393,984다.", "B: 131,072 + 0 + 256 = 131,328이다."] },
+              { expression: "\\begin{gathered}\\text{rss}+\\text{swapents}\\\\[4pt]+\\begin{gathered}\\text{pgtables\\_bytes}\\\\[1pt]/\\text{PAGE\\_SIZE}\\end{gathered}\\end{gathered}", annotation: ["A: 393,216 + 0 + 768 = 393,984다.", "B: 131,072 + 0 + 256 = 131,328이다."] },
               { expression: "\\lfloor\\text{totalpages}/1000\\rfloor", annotation: ["memory.max 2 GiB = 524,288 page다.", "1000으로 나눈 정수 몫은 524다."] },
               { expression: "\\text{adj}\\cdot\\lfloor\\text{totalpages}/1000\\rfloor", annotation: ["A에 −500을 주면 −262,000이 더해져 131,984가 된다."] },
             ]}

@@ -100,6 +100,7 @@ export default function ModernPluginArticle() {
           idea={<>Expected plugin 세 개 가운데 tool을 안전하게 제공하는 ready plugin이 두 개라면 값은 2/3다. degraded 정도를 보여 주는 진단일 뿐이어서, 남은 두 plugin의 기능이면 충분하다는 안전 보장은 되지 않는다.</>}
           formula={String.raw`A_{plugin}=\frac{N_{ready}}{N_{expected}}=\frac{2}{3}\approx 0.667`}
           annotatedFormula={String.raw`A_{plugin}=\frac{\underbrace{N_{ready}}_{\text{검증 통과 plugin}}}{\underbrace{N_{expected}}_{\text{manifest 기대 수}}}=\underbrace{\frac{2}{3}\approx 0.667}_{\text{degraded 진단값}}`}
+          mobileFormula={String.raw`\begin{gathered}A_{plugin}=\frac{\underbrace{N_{ready}}_{\text{검증 통과 plugin}}}{\underbrace{N_{expected}}_{\text{manifest 기대 수}}}\\[13pt]=\underbrace{\frac{2}{3}\approx 0.667}_{\text{degraded 진단값}}\end{gathered}`}
           operations={[
             { expression: String.raw`\frac{N_{ready}}{N_{expected}}`, annotation: ["validation·init·health를 통과한","plugin을 manifest의 기대 수로 나눔"] },
             { expression: String.raw`\frac{2}{3}\approx 0.667`, annotation: ["3개 중 2개 ready면 0.667","필수 auth-lint가 빠져도 같은 값이라","안전 보장이 아닌 진단으로만 읽는다"] },

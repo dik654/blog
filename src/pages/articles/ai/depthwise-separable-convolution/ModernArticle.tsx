@@ -72,6 +72,7 @@ export default function DepthwiseArticle() {
           }
           formula={String.raw`\rho=\frac{k^2C_{in}+C_{in}C_{out}}{k^2C_{in}C_{out}}`}
           annotatedFormula={String.raw`\begin{aligned}M_{\mathrm{dense}}&=\underbrace{k^2C_{in}C_{out}}_{\text{tap·channel pair 계산}}\\M_{\mathrm{dw}}&=\underbrace{k^2C_{in}}_{\text{channel별 spatial filter}}\\M_{\mathrm{pw}}&=\underbrace{C_{in}C_{out}}_{\text{1×1 channel mixing}}\\\rho&=\underbrace{(M_{\mathrm{dw}}+M_{\mathrm{pw}})/M_{\mathrm{dense}}}_{\text{dense 대비 비율}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}M_{\mathrm{dense}}=\underbrace{k^2C_{in}C_{out}}_{\substack{\text{tap·channel}\\[2pt]\text{pair 계산}}}\\[9pt]M_{\mathrm{dw}}=\underbrace{k^2C_{in}}_{\substack{\text{channel별}\\[2pt]\text{spatial filter}}}\\[9pt]M_{\mathrm{pw}}=\underbrace{C_{in}C_{out}}_{\substack{\text{1×1 channel}\\[2pt]\text{mixing}}}\\[9pt]\rho=\underbrace{(M_{\mathrm{dw}}+M_{\mathrm{pw}})/M_{\mathrm{dense}}}_{\text{dense 대비 비율}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`k^2C_{in}C_{out}`,

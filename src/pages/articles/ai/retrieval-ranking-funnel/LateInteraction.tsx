@@ -30,7 +30,7 @@ export default function LateInteraction() {
         question="query와 문서를 각각 여러 벡터로 나타내면 relevance는 어떻게 점수 하나로 모을까?"
         idea={<>query token마다 문서 token 가운데 가장 비슷한 것을 찾고, 그 최댓값을 모두 더한다. 문서 쪽은 bi-encoder처럼 미리 계산해 둘 수 있고, 비교 자체는 cross-encoder보다 가볍다.</>}
         formula={String.raw`\operatorname{MaxSim}(q,d)=\sum_{i=1}^{|q|}\max_{j=1}^{|d|}\langle E_q^i, E_d^j\rangle`}
-        annotatedFormula={String.raw`\operatorname{MaxSim}(q,d)=\sum_{i=1}^{|q|}\underbrace{\max_{j=1}^{|d|}\langle E_q^i, E_d^j\rangle}_{\text{query token }i\text{와 가장 가까운 문서 token}}`}
+        annotatedFormula={String.raw`\operatorname{MaxSim}(q,d)=\sum_{i=1}^{|q|}\underbrace{\max_{j=1}^{|d|}\langle E_q^i, E_d^j\rangle}_{\text{query token }i\text{와 가장 가까운 문서 token}}`} mobileFormula={String.raw`\begin{gathered}\operatorname{MaxSim}(q,d)\\[8pt]=\sum_{i=1}^{|q|}\underbrace{\max_{j=1}^{|d|}\langle E_q^i, E_d^j\rangle}_{\substack{\text{query token }i\text{와}\\[2pt]\text{가장 가까운 문서 token}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\max_{j=1}^{|d|}\langle E_q^i, E_d^j\rangle`, annotation: ["Query token i 하나를 문서 token |d|개 전체와 비교해", "가장 큰 유사도만 남긴다."] },
           { expression: String.raw`\sum_{i=1}^{|q|}`, annotation: ["이 최댓값을 query token마다 구해", "|q|개를 모두 더한다."] },

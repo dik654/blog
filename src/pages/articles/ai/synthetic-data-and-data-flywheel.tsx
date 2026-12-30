@@ -170,6 +170,7 @@ export default function SyntheticDataAndDataFlywheelArticle() {
           idea="문제마다 정답 후보가 c개라는 것을 이미 안다면, n개 중 k개를 뽑아 전부 오답일 확률을 1에서 뺀 값이 적어도 하나가 정답일 확률이다."
           formula={String.raw`\text{pass@}k := \mathbb{E}_{\text{Problems}}\!\left[\,1-\dfrac{\binom{n-c}{k}}{\binom{n}{k}}\,\right]`}
           annotatedFormula={String.raw`\text{pass@}k := \mathbb{E}_{\text{Problems}}\!\left[\,1-\underbrace{\dfrac{\binom{n-c}{k}}{\binom{n}{k}}}_{\text{k개 모두 오답일 확률}}\,\right]`}
+          mobileFormula={String.raw`\begin{gathered}\text{pass@}k := \mathbb{E}_{\text{Problems}}\\[8pt]\!\left[\,1-\underbrace{\dfrac{\binom{n-c}{k}}{\binom{n}{k}}}_{\text{k개 모두 오답일 확률}}\,\right]\end{gathered}`}
           operations={[
             { expression: String.raw`n`, annotation: ["문제 하나당 실제로 생성한 후보 총 개수로", "RFT 실험에서는 n=100까지 씀"] },
             { expression: String.raw`c`, annotation: ["n개 후보 중 verifier가 정답으로 확인한 개수로", "difficulty estimation의 pass rate 계산과 같은 값"] },

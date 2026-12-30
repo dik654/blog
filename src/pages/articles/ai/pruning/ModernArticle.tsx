@@ -84,7 +84,7 @@ export default function PruningArticle() {
             </p>
           }
           formula={String.raw`W'=M\odot W,\quad \rho=\lVert M\rVert_0/N,\quad s=1-\rho`}
-          annotatedFormula={String.raw`\begin{aligned}W'&=\underbrace{M\odot W}_{\text{제거할 연결을 0으로 봉인}}\\K&=\underbrace{\lVert M\rVert_0}_{\text{mask의 1을 세어 남은 수 계산}}\\\rho&=\underbrace{K/N}_{\text{전체 대상 수로 나눠 density 계산}}\\s&=\underbrace{1-\rho}_{\text{남은 비율을 전체에서 빼 제거 비율 계산}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}W'&=\underbrace{M\odot W}_{\text{제거할 연결을 0으로 봉인}}\\K&=\underbrace{\lVert M\rVert_0}_{\text{mask의 1을 세어 남은 수 계산}}\\\rho&=\underbrace{K/N}_{\text{전체 대상 수로 나눠 density 계산}}\\s&=\underbrace{1-\rho}_{\text{남은 비율을 전체에서 빼 제거 비율 계산}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}W'=\underbrace{M\odot W}_{\text{제거할 연결을 0으로 봉인}}\\[9pt]K=\underbrace{\lVert M\rVert_0}_{\text{mask의 1을 세어 남은 수 계산}}\\[9pt]\rho=\underbrace{K/N}_{\substack{\text{전체 대상 수로 나눠}\\[2pt]\text{density 계산}}}\\[9pt]s=\underbrace{1-\rho}_{\substack{\text{남은 비율을 전체에서 빼}\\[2pt]\text{제거 비율 계산}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`M\odot W`,

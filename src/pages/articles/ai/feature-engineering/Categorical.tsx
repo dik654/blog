@@ -40,7 +40,7 @@ S_i&=\underbrace{\sum_{j\notin k(i)}\mathbf 1[c_j=c_i]y_j,}_{\text{같은 catego
 N_i&=\underbrace{\sum_{j\notin k(i)}\mathbf 1[c_j=c_i],}_{\text{같은 category의 관측 수}}\\
 \operatorname{TE}^{(-k(i))}(c_i)
 &=\underbrace{\frac{S_i+\alpha\mu_{\mathrm{train}}}{N_i+\alpha}.}_{\text{category 평균을 training 전체 평균 쪽으로 완화}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}S_i=\underbrace{\sum_{j\notin k(i)}\mathbf 1[c_j=c_i]y_j,}_{\text{같은 category의 target 합}}\\[9pt]N_i=\underbrace{\sum_{j\notin k(i)}\mathbf 1[c_j=c_i],}_{\text{같은 category의 관측 수}}\\[9pt]\operatorname{TE}^{(-k(i))}(c_i)\\[8pt]=\underbrace{\frac{S_i+\alpha\mu_{\mathrm{train}}}{N_i+\alpha}.}_{\substack{\text{category 평균을 training}\\[2pt]\text{전체 평균 쪽으로 완화}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\sum_{j\notin k(i)}\mathbf 1[c_j=c_i]y_j`, annotation: ["Row i의 fold를 뺀 뒤 같은 category의 target만 합한다."] },
           { expression: String.raw`\sum_{j\notin k(i)}\mathbf 1[c_j=c_i]`, annotation: ["같은 제외 조건에서 category 관측 수 N_i를 센다."] },

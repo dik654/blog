@@ -132,7 +132,7 @@ export default function LinuxDiskFullArticle() {
             question="inode 1311의 블록은 언제 빈칸으로 돌아갈까?"
             idea="이름이 남아 있으면 다시 찾을 수 있고, 열린 참조가 남아 있으면 지금 쓰는 중이다. 둘 다 없어야 지워도 잃는 사람이 없다."
             formula={"\\text{free}(i) \\iff n_{\\text{link}}(i)=0 \\;\\land\\; n_{\\text{ref}}(i)=0"}
-            annotatedFormula={"\\text{free}(i) \\iff \\underbrace{n_{\\text{link}}(i)=0}_{\\text{디렉터리 이름이 하나도 없음}} \\;\\land\\; \\underbrace{n_{\\text{ref}}(i)=0}_{\\text{열린 fd·커널 참조가 하나도 없음}}"}
+            annotatedFormula={"\\text{free}(i) \\iff \\underbrace{n_{\\text{link}}(i)=0}_{\\text{디렉터리 이름이 하나도 없음}} \\;\\land\\; \\underbrace{n_{\\text{ref}}(i)=0}_{\\text{열린 fd·커널 참조가 하나도 없음}}"} mobileFormula={String.raw`\begin{gathered}\text{free}(i)\\[8pt]\iff \underbrace{n_{\text{link}}(i)=0}_{\substack{\text{디렉터리 이름이}\\[2pt]\text{하나도 없음}}}\\[8pt]\;\land\; \underbrace{n_{\text{ref}}(i)=0}_{\substack{\text{열린 fd·커널 참조가}\\[2pt]\text{하나도 없음}}}\end{gathered}`}
             operations={[
               { expression: "n_{\\text{link}}(i)=0", annotation: ["ln으로 이름이 둘이면 rm 한 번 뒤에도 1이다.", "ext4 unlink가 drop_nlink로 1씩 내린다."] },
               { expression: "n_{\\text{ref}}(i)=0", annotation: ["java가 fd 7을 열어 둔 동안은 1 이상이다.", "iput이 0을 만든 순간 iput_final이 실행된다."] },
@@ -190,7 +190,7 @@ export default function LinuxDiskFullArticle() {
             question="사례 A에서 일반 사용자가 쓸 수 있는 빈칸과 df의 Use%는 얼마일까?"
             idea="빈칸에서 root 몫을 먼저 떼고 남은 것만 일반 사용자에게 보여 준다. Use%의 분모 역시 일반 사용자 기준 전체다."
             formula={"f_{\\text{bavail}}=\\max\\big(0,\\;f_{\\text{bfree}}-r\\big),\\qquad \\text{Use\\%}=\\left\\lceil\\frac{100\\cdot U}{U+f_{\\text{bavail}}}\\right\\rceil,\\quad U=f_{\\text{blocks}}-f_{\\text{bfree}}"}
-            annotatedFormula={"\\begin{aligned}f_{\\text{bavail}}&=\\max\\big(0,\\;\\underbrace{f_{\\text{bfree}}}_{\\text{root 기준 빈칸}}-\\underbrace{r}_{\\text{예약 블록}}\\big)\\\\\\text{Use\\%}&=\\left\\lceil\\frac{100\\cdot\\overbrace{U}^{\\text{df Used}}}{\\underbrace{U+f_{\\text{bavail}}}_{\\text{일반 사용자 기준 전체}}}\\right\\rceil\\end{aligned}"}
+            annotatedFormula={"\\begin{aligned}f_{\\text{bavail}}&=\\max\\big(0,\\;\\underbrace{f_{\\text{bfree}}}_{\\text{root 기준 빈칸}}-\\underbrace{r}_{\\text{예약 블록}}\\big)\\\\\\text{Use\\%}&=\\left\\lceil\\frac{100\\cdot\\overbrace{U}^{\\text{df Used}}}{\\underbrace{U+f_{\\text{bavail}}}_{\\text{일반 사용자 기준 전체}}}\\right\\rceil\\end{aligned}"} mobileFormula={String.raw`\begin{gathered}f_{\text{bavail}}\\[8pt]=\max\big(0,\;\underbrace{f_{\text{bfree}}}_{\substack{\text{root 기준}\\[2pt]\text{빈칸}}}-\underbrace{r}_{\substack{\text{예약}\\[2pt]\text{블록}}}\big)\\[12pt]\text{Use\%}\\[8pt]=\left\lceil\frac{100\cdot\overbrace{U}^{\text{df Used}}}{\underbrace{U+f_{\text{bavail}}}_{\substack{\text{일반 사용자}\\[2pt]\text{기준 전체}}}}\right\rceil\end{gathered}`}
             operations={[
               { expression: "f_{\\text{bfree}}-r", annotation: ["5GiB − 5GiB = 0이다.", "fd를 닫은 뒤에는 35 − 5 = 30GiB가 된다."] },
               { expression: "U=f_{\\text{blocks}}-f_{\\text{bfree}}", annotation: ["100 − 5 = 95GiB다.", "열린 채 지워진 30GiB도 여기에 들어간다."] },

@@ -132,6 +132,7 @@ export default function MlaKvReplicationAndDecodeContextParallelArticle() {
             idea="한 장이 드는 KV head 수를 먼저 정하고 층 수와 head 폭, 숫자 byte를 곱한 뒤 token을 나눈 장 수로 나눈다. GQA와 MLA는 첫 단계의 head 수만 다르다."
             formula={String.raw`B_{\mathrm{rank}}=\frac{L\cdot H_{\mathrm{rank}}\cdot w\cdot b}{D},\qquad H_{\mathrm{rank}}=\begin{cases}\max\!\left(1,\left\lfloor H_{kv}/T\right\rfloor\right) & \text{GQA}\\ 1 & \text{MLA}\end{cases}`}
             annotatedFormula={String.raw`B_{\mathrm{rank}}=\frac{\overbrace{L}^{\text{층 수}}\cdot\underbrace{H_{\mathrm{rank}}}_{\text{한 장이 드는 KV head}}\cdot\overbrace{w}^{\text{head 하나의 폭}}\cdot\underbrace{b}_{\text{숫자 byte}}}{\underbrace{D}_{\text{token을 나눈 장 수}}}`}
+            mobileFormula={String.raw`\begin{gathered}B_{\mathrm{rank}}\\[8pt]=\frac{\begin{gathered}\overbrace{L}^{\text{층 수}}\cdot\underbrace{H_{\mathrm{rank}}}_{\text{한 장이 드는 KV head}}\\[8pt]\cdot\overbrace{w}^{\text{head 하나의 폭}}\cdot\underbrace{b}_{\text{숫자 byte}}\end{gathered}}{\underbrace{D}_{\text{token을 나눈 장 수}}}\end{gathered}`}
             operations={[
               { expression: String.raw`H_{\mathrm{rank}}=1`, annotation: ["MLA는 TP 크기 T와 상관없이 1이다.", "vLLM get_num_kv_heads는 MLA면 바로 1을 돌려준다."] },
               { expression: String.raw`\max(1,\lfloor H_{kv}/T\rfloor)`, annotation: ["GQA는 head를 T장에 나눈다.", "H_kv = 4, T = 8이면 몫 0을 1로 올려 두 장이 같은 head를 든다."] },
@@ -182,6 +183,7 @@ export default function MlaKvReplicationAndDecodeContextParallelArticle() {
             idea="각 부분 결과는 자기 분모로 나눈 값이다. 모든 분모의 합을 LSE로 되살린 뒤 각 결과에 자기 분모의 몫을 곱해 더하면 분모가 하나로 맞는다."
             formula={String.raw`o=\sum_{r=0}^{D-1}e^{\ell_r-\ell}\,o_r,\qquad \ell=\log\sum_{r=0}^{D-1}e^{\ell_r},\qquad \ell_r=\log\sum_{j\in\mathcal{T}_r}e^{s_j}`}
             annotatedFormula={String.raw`o=\sum_{r}\underbrace{e^{\ell_r-\ell}}_{\text{rank r 분모의 몫}}\;\underbrace{o_r}_{\text{자기 token만의 가중합}},\qquad \ell=\underbrace{\log\sum_{r}e^{\ell_r}}_{\text{전체 분모의 로그}}`}
+            mobileFormula={String.raw`\begin{gathered}o=\sum_{r}\underbrace{e^{\ell_r-\ell}}_{\substack{\text{rank r}\\[2pt]\text{분모의 몫}}}\;\underbrace{o_r}_{\substack{\text{자기 token만의}\\[2pt]\text{가중합}}},\\[8pt]\ell=\underbrace{\log\sum_{r}e^{\ell_r}}_{\text{전체 분모의 로그}}\end{gathered}`}
             operations={[
               { expression: String.raw`\ell_r=\log\sum_{j\in\mathcal{T}_r}e^{s_j}`, annotation: ["rank 0: log(e + 1) = log 3.718 = 1.313", "rank 1: log(1 + e^{-1}) = log 1.368 = 0.313"] },
               { expression: String.raw`\ell=\log\sum_{r}e^{\ell_r}`, annotation: ["log(3.718 + 1.368) = log 5.086 = 1.627", "LSE만 모으면 되니 출력 전체를 보낼 필요가 없다."] },

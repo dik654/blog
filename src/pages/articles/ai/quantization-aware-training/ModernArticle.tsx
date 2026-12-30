@@ -150,7 +150,7 @@ export default function QuantizationAwareTrainingArticle() {
             </p>
           }
           formula={String.raw`\frac{\partial \hat x}{\partial x}\approx\mathbf1[r_{\min}\le x\le r_{\max}],\quad \frac{\partial L}{\partial x}\approx\frac{\partial L}{\partial\hat x}\mathbf1[x\in R]`}
-          annotatedFormula={String.raw`\begin{aligned}\frac{\partial \hat x}{\partial x}&\approx\underbrace{\mathbf1[r_{\min}\le x\le r_{\max}]}_{\substack{\text{range 안에서는 identity처럼 1}\\\text{포화된 밖에서는 0}}}\\\frac{\partial L}{\partial x}&\approx\underbrace{\frac{\partial L}{\partial\hat x}}_{\text{upstream gradient}}\underbrace{\mathbf1[x\in R]}_{\text{STE gate로 전달 여부 결정}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\frac{\partial \hat x}{\partial x}&\approx\underbrace{\mathbf1[r_{\min}\le x\le r_{\max}]}_{\substack{\text{range 안에서는 identity처럼 1}\\\text{포화된 밖에서는 0}}}\\\frac{\partial L}{\partial x}&\approx\underbrace{\frac{\partial L}{\partial\hat x}}_{\text{upstream gradient}}\underbrace{\mathbf1[x\in R]}_{\text{STE gate로 전달 여부 결정}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\frac{\partial \hat x}{\partial x}\approx\underbrace{\mathbf1[r_{\min}\le x\le r_{\max}]}_{\substack{\text{range 안에서는 identity처럼 1}\\[2pt]\text{포화된 밖에서는 0}}}\\[9pt]\frac{\partial L}{\partial x}\\[8pt]\approx\underbrace{\frac{\partial L}{\partial\hat x}}_{\substack{\text{upstream}\\[2pt]\text{gradient}}}\underbrace{\mathbf1[x\in R]}_{\substack{\text{STE gate로}\\[2pt]\text{전달 여부 결정}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mathbf1[x\in R]`,

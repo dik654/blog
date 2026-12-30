@@ -116,7 +116,7 @@ export default function ServingArchitectureMatrixArticle() {
           question="동시 요청 B개가 한 MoE 층에서 읽는 서로 다른 expert는 몇 개일까?"
           idea="한 expert가 B개 요청 누구에게도 선택되지 않을 확률을 구해 1에서 빼면 그 expert가 이번 step에 적어도 한 번 읽힐 확률이 된다. 여기에 expert 수를 곱하면 기대값이다."
           formula={String.raw`N_{\mathrm{read}}(B)=E\left(1-\left(1-\frac{k}{E}\right)^{B}\right)`}
-          annotatedFormula={String.raw`N_{\mathrm{read}}(B)=\underbrace{E}_{\text{routed expert 수}}\Bigl(1-\underbrace{\Bigl(1-\frac{k}{E}\Bigr)^{B}}_{\text{B개 요청 누구도 고르지 않을 확률}}\Bigr)`}
+          annotatedFormula={String.raw`N_{\mathrm{read}}(B)=\underbrace{E}_{\text{routed expert 수}}\Bigl(1-\underbrace{\Bigl(1-\frac{k}{E}\Bigr)^{B}}_{\text{B개 요청 누구도 고르지 않을 확률}}\Bigr)`} mobileFormula={String.raw`\begin{gathered}N_{\mathrm{read}}(B)=\underbrace{E}_{\substack{\text{routed}\\[2pt]\text{expert 수}}}\\[8pt]\Bigl(1-\underbrace{\Bigl(1-\frac{k}{E}\Bigr)^{B}}_{\substack{\text{B개 요청 누구도}\\[2pt]\text{고르지 않을 확률}}}\Bigr)\end{gathered}`}
           operations={[
             { expression: String.raw`k/E`, annotation: ["8 ÷ 384 = 0.0208이다.", "요청 하나가 특정 expert를 고를 확률이다."] },
             { expression: String.raw`\left(1-k/E\right)^{B}`, annotation: ["B = 64면 0.9792^64 ≈ 0.26이다.", "64개 요청이 모두 그 expert를 피할 확률이다."] },
@@ -187,7 +187,7 @@ export default function ServingArchitectureMatrixArticle() {
           question="128K token 문맥을 붙든 에이전트 하나는 GPU 메모리를 얼마나 쓸까?"
           idea="층을 세 종류로 나눠 따로 센다. 과거 전체를 보는 층은 문맥 길이에 비례하고, 최근 창만 보는 층은 창 크기에서 멈추며, 요약 행렬을 쓰는 층은 길이와 무관하다."
           formula={String.raw`M(C)=C\,b\sum_{\ell\in F}w_\ell+\sum_{\ell\in S}\min(C,W)\,b\,w_\ell+\sum_{\ell\in R}s_\ell`}
-          annotatedFormula={String.raw`M(C)=\underbrace{C\,b\sum_{\ell\in F}w_\ell}_{\text{전체를 보는 층: 길이 비례}}+\underbrace{\sum_{\ell\in S}\min(C,W)\,b\,w_\ell}_{\text{창 층: W에서 멈춤}}+\underbrace{\sum_{\ell\in R}s_\ell}_{\text{요약 행렬 층: 고정}}`}
+          annotatedFormula={String.raw`M(C)=\underbrace{C\,b\sum_{\ell\in F}w_\ell}_{\text{전체를 보는 층: 길이 비례}}+\underbrace{\sum_{\ell\in S}\min(C,W)\,b\,w_\ell}_{\text{창 층: W에서 멈춤}}+\underbrace{\sum_{\ell\in R}s_\ell}_{\text{요약 행렬 층: 고정}}`} mobileFormula={String.raw`\begin{gathered}M(C)=\underbrace{C\,b\sum_{\ell\in F}w_\ell}_{\substack{\text{전체를 보는 층:}\\[2pt]\text{길이 비례}}}\\[8pt]{}+\underbrace{\sum_{\ell\in S}\min(C,W)\,b\,w_\ell}_{\text{창 층: W에서 멈춤}}\\[8pt]{}+\underbrace{\sum_{\ell\in R}s_\ell}_{\text{요약 행렬 층: 고정}}\end{gathered}`}
           operations={[
             { expression: String.raw`w_\ell=2H_{kv}d_h`, annotation: ["Llama 405B: 2 × 8 × 128 = 2,048개", "126층 × 2,048 × 2 B = 516,096 B/token"] },
             { expression: String.raw`w_\ell=d_c+d_r`, annotation: ["K2.5: 512 + 64 = 576개", "61층 × 576 × 2 B = 70,272 B/token"] },
@@ -257,7 +257,7 @@ export default function ServingArchitectureMatrixArticle() {
           question="TP T장과 DCP D조각으로 나눌 때 GPU 한 장이 에이전트 하나 때문에 드는 기록은 얼마일까?"
           idea="기록은 KV head 축으로 최대 KV head 수만큼, token 축으로 D조각만큼 나뉜다. 장 수가 그보다 많으면 남는 장은 같은 조각을 복제해서 든다."
           formula={String.raw`m_{\mathrm{GPU}}=\frac{M(C)}{\min(T,H_{kv})\cdot D}`}
-          annotatedFormula={String.raw`m_{\mathrm{GPU}}=\frac{\overbrace{M(C)}^{\text{에이전트 기록 한 벌}}}{\underbrace{\min(T,H_{kv})}_{\text{head 축으로 나뉘는 조각}}\cdot\underbrace{D}_{\text{token 축 조각}}}`}
+          annotatedFormula={String.raw`m_{\mathrm{GPU}}=\frac{\overbrace{M(C)}^{\text{에이전트 기록 한 벌}}}{\underbrace{\min(T,H_{kv})}_{\text{head 축으로 나뉘는 조각}}\cdot\underbrace{D}_{\text{token 축 조각}}}`} mobileFormula={String.raw`\begin{gathered}m_{\mathrm{GPU}}\\[8pt]=\frac{\overbrace{M(C)}^{\text{에이전트 기록 한 벌}}}{\underbrace{\min(T,H_{kv})}_{\substack{\text{head 축으로}\\[2pt]\text{나뉘는 조각}}}\cdot\underbrace{D}_{\substack{\text{token 축}\\[2pt]\text{조각}}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\min(8,8)\cdot1`, annotation: ["Llama 405B: 67.6 ÷ 8 = 8.46 GB", "노드 전체에 한 벌이다."] },
             { expression: String.raw`\min(8,4)\cdot1`, annotation: ["Qwen3-235B: 25.2 ÷ 4 = 6.31 GB", "8장 × 6.31 = 50.5 GB, 두 벌이다."] },
@@ -290,7 +290,7 @@ export default function ServingArchitectureMatrixArticle() {
           question="token 하나를 만들 때 나누는 방식마다 무엇이 몇 번 오갈까?"
           idea="TP는 층마다 두 번 모든 장의 부분합을 더하고, PP는 노드 경계에서 hidden 벡터를 한 번 넘기며, EP는 MoE 층마다 선택된 expert로 token을 보냈다가 받는다."
           formula={String.raw`n_{\mathrm{TP}}=2L,\qquad V_{\mathrm{PP}}=h\,b,\qquad V_{\mathrm{EP}}\le 2\,k\,h\,b\,L_{\mathrm{moe}}`}
-          annotatedFormula={String.raw`\underbrace{n_{\mathrm{TP}}=2L}_{\text{token당 합치기 횟수}},\quad\underbrace{V_{\mathrm{PP}}=h\,b}_{\text{경계당 byte}},\quad\underbrace{V_{\mathrm{EP}}\le 2\,k\,h\,b\,L_{\mathrm{moe}}}_{\text{보냈다 받는 byte 상한}}`}
+          annotatedFormula={String.raw`\underbrace{n_{\mathrm{TP}}=2L}_{\text{token당 합치기 횟수}},\quad\underbrace{V_{\mathrm{PP}}=h\,b}_{\text{경계당 byte}},\quad\underbrace{V_{\mathrm{EP}}\le 2\,k\,h\,b\,L_{\mathrm{moe}}}_{\text{보냈다 받는 byte 상한}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{n_{\mathrm{TP}}=2L}_{\text{token당 합치기 횟수}},\\[8pt]\underbrace{V_{\mathrm{PP}}=h\,b}_{\text{경계당 byte}},\\[8pt]\underbrace{V_{\mathrm{EP}}\le 2\,k\,h\,b\,L_{\mathrm{moe}}}_{\text{보냈다 받는 byte 상한}}\end{gathered}`}
           operations={[
             { expression: String.raw`2L`, annotation: ["K2.5: 2 × 61 = 122회", "Llama 405B: 2 × 126 = 252회"] },
             { expression: String.raw`h\,b`, annotation: ["K2.5: 7,168 × 2 B = 14,336 B", "2,000 tok/s여도 0.23 Gbps"] },

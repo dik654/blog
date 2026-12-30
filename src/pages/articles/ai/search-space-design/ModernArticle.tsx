@@ -45,7 +45,7 @@ export default function Article() { return <div className="space-y-16"><section 
             </p>
           }
           formula={String.raw`u\sim U(0,1),\quad \lambda=\exp(\log a+u(\log b-\log a))`}
-          annotatedFormula={String.raw`\begin{aligned}u&\sim\underbrace{\operatorname{Uniform}(0,1)}_{\text{log interval 안의 위치를 고르게 선택}}\\z&=\underbrace{\log a+u(\log b-\log a)}_{\substack{\text{unit interval을}\text{log a부터 log b까지 이동·확대}}}\\\lambda&=\underbrace{\exp(z)}_{\text{log 좌표를 원래 parameter 단위로 복원}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}u&\sim\underbrace{\operatorname{Uniform}(0,1)}_{\text{log interval 안의 위치를 고르게 선택}}\\z&=\underbrace{\log a+u(\log b-\log a)}_{\substack{\text{unit interval을}\text{log a부터 log b까지 이동·확대}}}\\\lambda&=\underbrace{\exp(z)}_{\text{log 좌표를 원래 parameter 단위로 복원}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}u\sim\underbrace{\operatorname{Uniform}(0,1)}_{\substack{\text{log interval 안의}\\[2pt]\text{위치를 고르게 선택}}}\\[9pt]z=\underbrace{\log a+u(\log b-\log a)}_{\substack{\text{unit interval을}\\[2pt]\text{log a부터 log b까지 이동·확대}}}\\[9pt]\lambda=\underbrace{\exp(z)}_{\substack{\text{log 좌표를 원래}\\[2pt]\text{parameter 단위로 복원}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\operatorname{Uniform}(0,1)`,

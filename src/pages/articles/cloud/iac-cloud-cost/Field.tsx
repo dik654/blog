@@ -107,7 +107,7 @@ export default function Field() {
           question="NAT 게이트웨이가 한 달에 받는 요금은 무엇으로 정해질까?"
           idea="켜 둔 개수와 시간으로 받는 몫에 지나간 데이터 양으로 받는 몫을 더한다. 인터넷 송신 요금은 이 위에 따로 붙는다."
           formula={String.raw`C_{\text{NAT}} = n \, H \, p_h + G \, p_g`}
-          annotatedFormula={String.raw`\underbrace{C_{\text{NAT}}}_{\text{한 달 NAT 요금}} = \underbrace{n}_{\text{NAT 개수 }3} \, \underbrace{H}_{730\text{시간}} \, \underbrace{p_h}_{\text{시간 단가}} + \underbrace{G}_{10{,}240\text{GB}} \, \underbrace{p_g}_{\text{GB 단가}}`}
+          annotatedFormula={String.raw`\underbrace{C_{\text{NAT}}}_{\text{한 달 NAT 요금}} = \underbrace{n}_{\text{NAT 개수 }3} \, \underbrace{H}_{730\text{시간}} \, \underbrace{p_h}_{\text{시간 단가}} + \underbrace{G}_{10{,}240\text{GB}} \, \underbrace{p_g}_{\text{GB 단가}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{C_{\text{NAT}}}_{\substack{\text{한 달}\\[2pt]\text{NAT 요금}}}\\[8pt]= \underbrace{n}_{\text{NAT 개수 }3} \quad \underbrace{H}_{730\text{시간}} \; \underbrace{p_h}_{\substack{\text{시간}\\[2pt]\text{단가}}}\\[8pt]+ \underbrace{G}_{10{,}240\text{GB}} \; \underbrace{p_g}_{\substack{\text{GB}\\[2pt]\text{단가}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`n \, H \, p_h`,

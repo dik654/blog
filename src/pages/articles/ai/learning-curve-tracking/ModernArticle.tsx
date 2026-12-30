@@ -123,7 +123,7 @@ export default function Article() { return <div className="space-y-16"><section 
             </p>
           }
           formula={String.raw`k_j(n^*)=\arg\min_k|n_{j,k}-n^*|,\quad \Delta=m_{A,k_A}-m_{B,k_B}`}
-          annotatedFormula={String.raw`\begin{aligned}e_{j,k}&=\underbrace{|n_{j,k}-n^*|}_{\text{관측 위치와 목표 budget의 거리}}\\k_j&=\underbrace{\arg\min_k e_{j,k}}_{\text{각 run에서 가장 가까운 관측을 선택}}\\\Delta&=\underbrace{m_{A,k_A}-m_{B,k_B}}_{\text{허용폭 안 관측의 차이 계산}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}e_{j,k}&=\underbrace{|n_{j,k}-n^*|}_{\text{관측 위치와 목표 budget의 거리}}\\k_j&=\underbrace{\arg\min_k e_{j,k}}_{\text{각 run에서 가장 가까운 관측을 선택}}\\\Delta&=\underbrace{m_{A,k_A}-m_{B,k_B}}_{\text{허용폭 안 관측의 차이 계산}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}e_{j,k}=\underbrace{|n_{j,k}-n^*|}_{\substack{\text{관측 위치와}\\[2pt]\text{목표 budget의 거리}}}\\[9pt]k_j=\underbrace{\arg\min_k e_{j,k}}_{\substack{\text{각 run에서 가장 가까운}\\[2pt]\text{관측을 선택}}}\\[9pt]\Delta=\underbrace{m_{A,k_A}-m_{B,k_B}}_{\text{허용폭 안 관측의 차이 계산}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`|n_{j,k}-n^*|`,

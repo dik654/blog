@@ -62,6 +62,7 @@ export default function VisualRepresentationTokenizersArticle() {
 N_z&=\underbrace{\frac{H}{f}\frac{W}{f}}_{\substack{\text{두 공간축을 각각 압축}\text{위치 수는 }f^2\text{만큼 감소}}}\\
 |z|&=\underbrace{N_zc_z}_{\text{위치 수}\times\text{latent channel payload}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}N_z=\underbrace{\frac{H}{f}\frac{W}{f}}_{\substack{\text{두 공간축을 각각 압축}\\[2pt]\text{위치 수는 }f^2\text{만큼 감소}}}\\[9pt]|z|=\underbrace{N_zc_z}_{\substack{\text{위치 수}\times\\[2pt]\text{latent channel payload}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`H/f`,

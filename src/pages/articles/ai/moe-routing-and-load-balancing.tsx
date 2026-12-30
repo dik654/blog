@@ -74,6 +74,7 @@ f_i&=\underbrace{\frac{1}{kT}\sum_{x}\mathbf{1}[i\in T_k(x)]}_{\text{expert }i\t
 P_i&=\underbrace{\frac{1}{T}\sum_x p_i(x)}_{\text{전체 token 평균 softmax 확률(soft, 미분 가능)}}\\
 L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균등할 때 }\alpha\text{로 최소가 되는 벌점}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}f_i=\underbrace{\frac{1}{kT}\sum_{x}\mathbf{1}[i\in T_k(x)]}_{\substack{\text{expert }i\text{가 차지한 slot 비율}\\[2pt]\text{(hard, 미분 불가)}}}\\[9pt]P_i=\underbrace{\frac{1}{T}\sum_x p_i(x)}_{\substack{\text{전체 token 평균 softmax}\\[2pt]\text{확률(soft, 미분 가능)}}}\\[9pt]L_{\mathrm{aux}}=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\substack{\text{완전히 균등할 때}\\[2pt]\alpha\text{로 최소가 되는 벌점}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\frac{1}{kT}\sum_x\mathbf{1}[i\in T_k(x)]`, annotation: ["token마다 만들어지는 kT개 slot 가운데", "expert i가 받은 slot 비율 계산"] },
             { expression: String.raw`\frac{1}{T}\sum_x p_i(x)`, annotation: ["전체 T개 token의 softmax 확률을 평균해", "expert i가 받은 soft weight 계산"] },
@@ -116,6 +117,7 @@ L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균
           idea="이번 step의 실제 부하 c_i를 평균 부하와 비교해, 평균보다 많이 받았으면 bias를 γ만큼 내리고 적게 받았으면 γ만큼 올린다. Loss나 gradient 없이 이번 step이 관측한 부하만으로 다음 step의 선택 점수를 조정한다."
           formula={String.raw`b_i^{(t+1)}=b_i^{(t)}+\gamma\cdot\operatorname{sign}\!\left(\bar{c}^{(t)}-c_i^{(t)}\right)`}
           annotatedFormula={String.raw`b_i^{(t+1)}=\underbrace{b_i^{(t)}}_{\text{이전 step bias}}+\underbrace{\gamma}_{\text{고정 step 크기}}\cdot\underbrace{\operatorname{sign}\!\left(\bar{c}^{(t)}-c_i^{(t)}\right)}_{\text{과부하면 }-1\text{, 부족하면 }+1}`}
+          mobileFormula={String.raw`\begin{gathered}b_i^{(t+1)}=\underbrace{b_i^{(t)}}_{\text{이전 step bias}}\\[8pt]{}+\underbrace{\gamma}_{\substack{\text{고정 step}\\[2pt]\text{크기}}}\cdot\underbrace{\operatorname{sign}\!\left(\bar{c}^{(t)}-c_i^{(t)}\right)}_{\substack{\text{과부하면 }-1\text{,}\\[2pt]\text{ 부족하면 }+1}}\end{gathered}`}
           operations={[
             { expression: String.raw`\bar{c}^{(t)}-c_i^{(t)}`, annotation: ["평균 부하에서 expert i의 실제 부하를 빼", "과부하·부족 방향 확인"] },
             { expression: String.raw`\gamma\cdot\operatorname{sign}`, annotation: ["부하 크기와 무관하게 한 step에", "bias를 정확히 γ=0.001만 움직인다"] },

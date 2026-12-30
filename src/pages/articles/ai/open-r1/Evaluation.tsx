@@ -41,6 +41,7 @@ c_{n,k}&=\mathbf 1[V(q_n,o_{n,k})=1]\\
 c_{n,k}&=\underbrace{\mathbf 1[V(q_n,o_{n,k})=1]}_{\text{verifier 통과면 1}}\\
 \widehat{\mathrm{pass@1}}&=\underbrace{\frac1{NK}}_{\text{전체 sample 수로 나눔}}\underbrace{\sum_{n=1}^{N}\sum_{k=1}^{K}c_{n,k}}_{\text{통과한 completion 수}}
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}c_{n,k}=\underbrace{\mathbf 1[V(q_n,o_{n,k})=1]}_{\text{verifier 통과면 1}}\\[9pt]\widehat{\mathrm{pass@1}}\\[8pt]=\underbrace{\frac1{NK}}_{\substack{\text{전체 sample}\\[2pt]\text{수로 나눔}}}\;\underbrace{\sum_{n=1}^{N}\sum_{k=1}^{K}c_{n,k}}_{\substack{\text{통과한}\\[2pt]\text{completion 수}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\mathbf 1[V(q_n,o_{n,k})=1]`, annotation: ["n번째 문제의 k번째 completion을", "parser·test로 채점해 맞으면 1, 아니면 0"] },
           { expression: String.raw`\frac1{NK}\sum_{n=1}^{N}\sum_{k=1}^{K}c_{n,k}`, annotation: ["문제마다 K개를 sampling해 평균한", "sampling 분포의 성공 확률 추정", "AIME는 K=64회, MATH-500은 4회"] },
@@ -93,6 +94,7 @@ c_{n,k}&=\underbrace{\mathbf 1[V(q_n,o_{n,k})=1]}_{\text{verifier 통과면 1}}\
         }
         formula={String.raw`\operatorname{SE}(\widehat p)\approx\sqrt{\frac{\widehat p(1-\widehat p)}{N_{\mathrm{eff}}}}`}
         annotatedFormula={String.raw`\underbrace{\operatorname{SE}(\widehat p)}_{\text{accuracy 흔들림}}\approx\sqrt{\frac{\overbrace{\widehat p(1-\widehat p)}^{\text{한 문제 성패 분산}}}{\underbrace{N_{\mathrm{eff}}}_{\text{독립 관측 수}}}}`}
+        mobileFormula={String.raw`\begin{gathered}\underbrace{\operatorname{SE}(\widehat p)}_{\substack{\text{accuracy}\\[2pt]\text{흔들림}}}\approx\sqrt{\frac{\overbrace{\widehat p(1-\widehat p)}^{\text{한 문제 성패 분산}}}{\underbrace{N_{\mathrm{eff}}}_{\text{독립 관측 수}}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\widehat p(1-\widehat p)`, annotation: ["맞음/틀림 Bernoulli 하나의 분산", "accuracy가 0.5 근처일 때 가장 큼"] },
           { expression: String.raw`N_{\mathrm{eff}}`, annotation: ["같은 문제의 K개 sample은 서로 닮아", "독립 관측으로 세면 과대평가", "AIME라면 30×K개가 아니라 문항 30개 쪽에 가까움"] },

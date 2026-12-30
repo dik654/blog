@@ -29,6 +29,7 @@ o_-(x)
  &=\underbrace{\mathcal L_{SFT}}_{\text{chosen 모방}}
   +\underbrace{\lambda[-\log\sigma(\Delta_{OR})]}_{\text{pair 분리}}
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}o_+(x) =\underbrace{\frac{p_\theta(y_+\mid x)}{1-p_\theta(y_+\mid x)}}_{\text{chosen odds}}\\[9pt]o_-(x) =\underbrace{\frac{p_\theta(y_-\mid x)}{1-p_\theta(y_-\mid x)}}_{\text{rejected odds}}\\[9pt]\Delta_{OR} =\underbrace{\log o_+(x)-\log o_-(x)}_{\text{preference gap}}\\[9pt]\mathcal L_{ORPO} =\underbrace{\mathcal L_{SFT}}_{\text{chosen 모방}}\\[8pt]{}+\underbrace{\lambda[-\log\sigma(\Delta_{OR})]}_{\text{pair 분리}}\end{gathered}`}
         operations={[
           { expression: String.raw`p/(1-p)`, annotation: ["해당 response와 그 밖의 outcome을", "상대 odds로 견준다"] },
           { expression: String.raw`\log o_+-\log o_-`, annotation: ["Odds의 비를 차이로 바꿔", "chosen/rejected margin을 계산한다"] },

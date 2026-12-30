@@ -52,7 +52,7 @@ export default function Leakage() {
           </>
         }
         formula={String.raw`\mathcal D^{(j)}_{\mathrm{train}}=\{r:t_r<c_j-g\},\qquad \mathcal D^{(j)}_{\mathrm{val}}=\{r:c_j\le t_r<c_j+H\}`}
-        annotatedFormula={String.raw`\mathcal D^{(j)}_{\mathrm{train}}=\underbrace{\{r:t_r<c_j-g\}}_{\text{gap 앞의 과거 rows}},\qquad \mathcal D^{(j)}_{\mathrm{val}}=\underbrace{\{r:c_j\le t_r<c_j+H\}}_{\text{origin 뒤 H 구간}}`}
+        annotatedFormula={String.raw`\mathcal D^{(j)}_{\mathrm{train}}=\underbrace{\{r:t_r<c_j-g\}}_{\text{gap 앞의 과거 rows}},\qquad \mathcal D^{(j)}_{\mathrm{val}}=\underbrace{\{r:c_j\le t_r<c_j+H\}}_{\text{origin 뒤 H 구간}}`} mobileFormula={String.raw`\begin{gathered}\mathcal D^{(j)}_{\mathrm{train}}=\underbrace{\{r:t_r<c_j-g\}}_{\text{gap 앞의 과거 rows}},\\[8pt]\mathcal D^{(j)}_{\mathrm{val}}\\[8pt]=\underbrace{\{r:c_j\le t_r<c_j+H\}}_{\text{origin 뒤 H 구간}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\{r:t_r<c_j-g\}`,

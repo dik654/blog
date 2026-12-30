@@ -14,7 +14,7 @@ export default function Boundary() {
   return (
     <section id="boundary" className="mb-16 scroll-mt-20">
       <h2 className="text-2xl font-bold mb-6">
-        현재 canonical path 검사에서 실제 file open 경계로 넓힌다
+        경로를 확인한 파일과 실제로 연 파일이 같을까?
       </h2>
 
       <div className="not-prose my-8 min-w-0">
@@ -29,13 +29,13 @@ export default function Boundary() {
           단계지만 실제 filesystem target이 boundary 안이라는 보장까지 주지는 않는다.
         </p>
         <p className="leading-7">
-          path authorization은 canonical target 확인, component 기반 containment, race-resistant open, sandbox
-          mount를 겹쳐 쓴다. 계층마다 막는 문제가 달라서 문자열 prefix 비교 한 번이나 blacklist로 대신할 수 없다.
+          경로의 접근 권한을 확인할 때는 실제 대상과 경로를 구성하는 폴더를 확인한다. 파일을 여는 동안 대상이 바뀌는 문제와 샌드박스의 마운트 범위도 따로 다룬다.
+          검사마다 확인하는 대상이 다르므로 문자열 앞부분이나 차단 목록만 대조해서는 충분하지 않다.
         </p>
         <p className="leading-7">
-          pinned workspace wrapper는 existing target을 canonicalize한 뒤 Rust
-          <code>Path::starts_with</code>로 canonical root의 component prefix인지
-          확인한다.
+          여기서 살펴보는 판본은 파일이 이미 있으면 실제 경로를 구한다.
+          그런 다음 Rust의 <code>Path::starts_with</code>로 이 경로가 작업 폴더의 실제 경로에서 시작하는지
+          폴더 이름을 하나씩 구분해 확인한다.
         </p>
         <p className="leading-7">
           단순 문자열 prefix보다는 강하지만, 검사 뒤 실제
@@ -69,11 +69,11 @@ export default function Boundary() {
           containment는 path component로 비교한다
         </h3>
         <p className="leading-7">
-          <code>/work/app</code>와 <code>/work/application</code>은 문자열
-          prefix가 같아도 같은 directory tree가 아니다. platform 규칙에
-          따라 separator, case, volume을 정규화하고 canonical workspace와
-          target의 component 관계를 비교해야 한다. absolute path라고 무조건
-          거부할 필요는 없지만 허용된 root 안인지는 반드시 판정한다.
+          <code>/work/app</code>과 <code>/work/application</code>은 앞부분의 글자가 같다.
+          하지만 두 폴더는 이름이 다르므로 두 번째 폴더가 첫 번째 폴더에 속하지 않는다.
+          운영체제가 경로 구분자와 대소문자, 볼륨을 처리하는 방식에 맞춰 경로를 정리해야 한다.
+          그런 다음 대상이 작업 폴더 안에 있는지 폴더 단위로 비교한다.
+          절대 경로로 받은 경우에도 허용된 폴더 안에 있는지 확인한다.
         </p>
         <p className="leading-7">
           Windows에서는 UNC와 device namespace, drive-relative path, junction,

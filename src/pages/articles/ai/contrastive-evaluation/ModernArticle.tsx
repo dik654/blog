@@ -173,7 +173,7 @@ export default function ContrastiveEvaluationArticle() {
             </p>
           )}
           formula={String.raw`\widehat r_b=F_b/R_b,\qquad \widehat r_{pop}=\sum_b (N_b/N)\widehat r_b`}
-          annotatedFormula={String.raw`\begin{aligned}\widehat r_b&=\underbrace{F_b/R_b}_{\text{구간 b의 관측 hidden-positive 비율}}\\w_b&=\underbrace{N_b/N}_{\text{전체 후보 중 구간 b의 모집단 비중}}\\\widehat r_{pop}&=\underbrace{\sum_b w_b\widehat r_b}_{\text{구간 비율을 모집단 비중으로 합산}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\widehat r_b&=\underbrace{F_b/R_b}_{\text{구간 b의 관측 hidden-positive 비율}}\\w_b&=\underbrace{N_b/N}_{\text{전체 후보 중 구간 b의 모집단 비중}}\\\widehat r_{pop}&=\underbrace{\sum_b w_b\widehat r_b}_{\text{구간 비율을 모집단 비중으로 합산}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widehat r_b=\underbrace{F_b/R_b}_{\substack{\text{구간 b의 관측}\\[2pt]\text{hidden-positive 비율}}}\\[9pt]w_b=\underbrace{N_b/N}_{\substack{\text{전체 후보 중}\\[2pt]\text{구간 b의 모집단 비중}}}\\[9pt]\widehat r_{pop}=\underbrace{\sum_b w_b\widehat r_b}_{\substack{\text{구간 비율을}\\[2pt]\text{모집단 비중으로 합산}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`F_b/R_b`,
@@ -271,7 +271,7 @@ export default function ContrastiveEvaluationArticle() {
             </p>
           )}
           formula={String.raw`\Delta_s=M(\theta_{new},s)-M(\theta_{base},s),\qquad \overline\Delta=S^{-1}\sum_s\Delta_s`}
-          annotatedFormula={String.raw`\begin{aligned}\Delta_s&=\underbrace{M(\theta_{new},s)-M(\theta_{base},s)}_{\text{같은 split·seed 안에서 짝지어 뺀 차이}}\\\overline\Delta&=\underbrace{\frac{1}{S}\sum_{s=1}^{S}\Delta_s}_{\text{seed별 paired gain의 평균}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\Delta_s&=\underbrace{M(\theta_{new},s)-M(\theta_{base},s)}_{\text{같은 split·seed 안에서 짝지어 뺀 차이}}\\\overline\Delta&=\underbrace{\frac{1}{S}\sum_{s=1}^{S}\Delta_s}_{\text{seed별 paired gain의 평균}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\Delta_s\\[8pt]=\underbrace{M(\theta_{new},s)-M(\theta_{base},s)}_{\substack{\text{같은 split·seed 안에서}\\[2pt]\text{짝지어 뺀 차이}}}\\[9pt]\overline\Delta=\underbrace{\frac{1}{S}\sum_{s=1}^{S}\Delta_s}_{\text{seed별 paired gain의 평균}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`M(\theta_{new},s)-M(\theta_{base},s)`,

@@ -90,7 +90,7 @@ T_{prefill,total} &\approx \sum_{j=1}^{C}T_{model}(c_j)
 C &\ge \underbrace{\left\lceil \frac{P}{c} \right\rceil}_{\text{최소 필요한 조각 수}} \\
 T_{prefill,total} &\approx \sum_{j=1}^{C}T_{model}(c_j)
  + C\,t_{launch+sched}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}C \ge \underbrace{\left\lceil \frac{P}{c} \right\rceil}_{\text{최소 필요한 조각 수}}\\[8pt]T_{prefill,total}\\[8pt]\approx \sum_{j=1}^{C}T_{model}(c_j)\\[8pt]+ C\,t_{launch+sched}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\left\lceil \frac{P}{c} \right\rceil`,
@@ -168,7 +168,7 @@ T_{prefill,total} &\approx \sum_{j=1}^{C}T_{model}(c_j)
           formula={String.raw`r_i \prec_{p,a} r_j
 \quad\Longleftrightarrow\quad
 (p_i,a_i)<_{\mathrm{lex}}(p_j,a_j)`}
-          annotatedFormula={String.raw`\underbrace{r_i \prec_{p,a} r_j}_{\text{왼쪽 요청을 먼저 검토}}\quad\Longleftrightarrow\quad\underbrace{(p_i,a_i)<_{\mathrm{lex}}(p_j,a_j)}_{\text{priority 먼저, 같으면 도착 순}}`}
+          annotatedFormula={String.raw`\underbrace{r_i \prec_{p,a} r_j}_{\text{왼쪽 요청을 먼저 검토}}\quad\Longleftrightarrow\quad\underbrace{(p_i,a_i)<_{\mathrm{lex}}(p_j,a_j)}_{\text{priority 먼저, 같으면 도착 순}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{r_i \prec_{p,a} r_j}_{\text{왼쪽 요청을 먼저 검토}}\\[8pt]\Longleftrightarrow \underbrace{(p_i,a_i)<_{\mathrm{lex}}(p_j,a_j)}_{\text{priority 먼저, 같으면 도착 순}}\end{gathered}`}
           operations={[
             { expression: String.raw`r_i \prec_{p,a} r_j`, annotation: ["대기열에서 r_i를 r_j보다 먼저 꺼내","admission을 검토한다는 뜻이다"] },
             { expression: String.raw`(p_i,a_i)<_{\mathrm{lex}}(p_j,a_j)`, annotation: ["priority 값이 작은 쪽이 먼저","같으면 arrival이 이른 쪽이 먼저","예: 늦게 온 P(1)가 이른 Q(2)를 앞섬"] },
@@ -238,7 +238,7 @@ T_{prefill,total} &\approx \sum_{j=1}^{C}T_{model}(c_j)
           question="두 사용자가 받은 서비스 차이에 붙은 2는 무엇의 두 배일까?"
           idea="입력과 출력의 단위 비용, 최대 입력 길이, 실행 묶음의 token 용량을 가지고 서비스 단위의 상한을 만든다. 두 사용자의 서비스 비율이 두 배 이내라는 말은 아니다."
           formula={String.raw`|W_f-W_g|\le 2\max(w_p L_{input},w_q M)`}
-          annotatedFormula={String.raw`|W_f-W_g|\le \underbrace{2\max(w_p L_{input},w_q M)}_{\text{서비스 단위의 절대 차이 상한}}`}
+          annotatedFormula={String.raw`|W_f-W_g|\le \underbrace{2\max(w_p L_{input},w_q M)}_{\text{서비스 단위의 절대 차이 상한}}`} mobileFormula={String.raw`\begin{gathered}|W_f-W_g|\\[8pt]\le \underbrace{2\max(w_p L_{input},w_q M)}_{\text{서비스 단위의 절대 차이 상한}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`2\max(w_p L_{input},w_q M)`,

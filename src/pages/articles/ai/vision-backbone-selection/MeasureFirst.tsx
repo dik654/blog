@@ -111,7 +111,7 @@ export default function MeasureFirst() {
         question="세 숫자를 선택 기준 하나로 어떻게 합칠까"
         idea="과제 성능을 주 기준으로 삼고, 견고성과 비용을 감점 항으로 붙여 배포 조건을 반영한다."
         formula={String.raw`S = a - \lambda\,\rho - \mu\,\frac{c}{c_{0}}`}
-        annotatedFormula={String.raw`S = \underbrace{a}_{\text{과제 성능}} - \underbrace{\lambda\,\rho}_{\text{변형 민감도 감점}} - \underbrace{\mu\,\frac{c}{c_{0}}}_{\text{비용 감점}}`}
+        annotatedFormula={String.raw`S = \underbrace{a}_{\text{과제 성능}} - \underbrace{\lambda\,\rho}_{\text{변형 민감도 감점}} - \underbrace{\mu\,\frac{c}{c_{0}}}_{\text{비용 감점}}`} mobileFormula={String.raw`\begin{gathered}S = \underbrace{a}_{\text{과제 성능}}\\[8pt]{}- \underbrace{\lambda\,\rho}_{\text{변형 민감도 감점}}\\[8pt]{}- \underbrace{\mu\,\frac{c}{c_{0}}}_{\text{비용 감점}}\end{gathered}`}
         operations={[
           {
             expression: "a",

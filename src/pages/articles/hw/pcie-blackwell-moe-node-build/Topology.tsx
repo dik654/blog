@@ -63,7 +63,7 @@ export default function Topology() {
           question="단일 사용자 토큰 하나의 시간은 어디에 쓰일까?"
           idea="토큰 하나를 만들려면 가중치를 한 번 읽고, 층마다 정해진 횟수만큼 카드끼리 맞추고, 그 밖의 커널과 스케줄링을 거쳐야 한다. 동시 요청이 하나뿐이면 이 세 몫이 겹치지 않고 거의 그대로 더해진다."
           formula={String.raw`t_{tok} = \frac{N_{act} \cdot b_w}{P_{TP} \cdot B_{mem}} + 2L \cdot t_{sync} + t_{etc}`}
-          annotatedFormula={String.raw`t_{tok} = \underbrace{\frac{N_{act} \cdot b_w}{P_{TP} \cdot B_{mem}}}_{\text{장마다 가중치 읽기}} + \underbrace{2L \cdot t_{sync}}_{\text{층마다 두 번 맞추기}} + \underbrace{t_{etc}}_{\text{커널·스케줄링}}`}
+          annotatedFormula={String.raw`t_{tok} = \underbrace{\frac{N_{act} \cdot b_w}{P_{TP} \cdot B_{mem}}}_{\text{장마다 가중치 읽기}} + \underbrace{2L \cdot t_{sync}}_{\text{층마다 두 번 맞추기}} + \underbrace{t_{etc}}_{\text{커널·스케줄링}}`} mobileFormula={String.raw`\begin{gathered}t_{tok} = \underbrace{\frac{N_{act} \cdot b_w}{P_{TP} \cdot B_{mem}}}_{\substack{\text{장마다}\\[2pt]\text{가중치 읽기}}}\\[9pt]+ \underbrace{2L \cdot t_{sync}}_{\substack{\text{층마다 두 번}\\[2pt]\text{맞추기}}}\\[9pt]+ \underbrace{t_{etc}}_{\text{커널·스케줄링}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\frac{N_{act} \cdot b_w}{P_{TP} \cdot B_{mem}}`,

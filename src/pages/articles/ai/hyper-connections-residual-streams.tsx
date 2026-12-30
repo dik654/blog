@@ -140,7 +140,7 @@ export default function HyperConnectionsResidualStreamsArticle() {
           question="한 층에서 n개 stream을 어떻게 읽고 섞고 다시 쓰나?"
           idea="n개 stream을 가중합해 층 하나가 받을 입력을 만들고, 층 출력은 다시 n개 stream에 나눠 쓴다. 그와 별도로 기존 stream끼리도 섞는다."
           formula={String.raw`h_0^\top=A_m^\top H,\qquad \hat H = B^\top\big(T(h_0)\big)^\top + A_r^\top H`}
-          annotatedFormula={String.raw`\hat H = \underbrace{B^\top\big(T(\underbrace{A_m^\top H}_{\text{read: n개 stream을 가중합}})\big)^\top}_{\text{write: 층 출력을 n개 stream에 배분}} + \underbrace{A_r^\top H}_{\text{mix: 기존 stream끼리 섞기}}`}
+          annotatedFormula={String.raw`\hat H = \underbrace{B^\top\big(T(\underbrace{A_m^\top H}_{\text{read: n개 stream을 가중합}})\big)^\top}_{\text{write: 층 출력을 n개 stream에 배분}} + \underbrace{A_r^\top H}_{\text{mix: 기존 stream끼리 섞기}}`} mobileFormula={String.raw`\begin{gathered}\hat H\\[8pt]= \underbrace{B^\top\big(T(\underbrace{A_m^\top H}_{\substack{\text{read: n개 stream을}\\[2pt]\text{가중합}}})\big)^\top}_{\substack{\text{write: 층 출력을}\\[2pt]\text{n개 stream에 배분}}}\\[8pt]+ \underbrace{A_r^\top H}_{\substack{\text{mix: 기존}\\[2pt]\text{stream끼리 섞기}}}\end{gathered}`}
           operations={[
             { expression: String.raw`A_m^\top H`, annotation: ["n×1 가중치로 n개 stream을 하나로 합쳐", "층 T가 받을 입력 h0를 만든다(read)"] },
             { expression: String.raw`B^\top(T(h_0))^\top`, annotation: ["층 출력을 1×n 가중치로 나눠", "다시 n개 stream에 되쓴다(write)"] },
@@ -190,11 +190,11 @@ export default function HyperConnectionsResidualStreamsArticle() {
           question="학습된 mixing 행렬을 어떻게 doubly-stochastic 행렬로 만드나?"
           idea="모든 원소를 지수화해 양수로 만든 뒤, 행 합과 열 합으로 번갈아 나누는 과정을 여러 번 반복해 행·열 합이 모두 1인 행렬로 수렴시킨다."
           formula={String.raw`H_{res}=\mathrm{Sinkhorn}\big(\exp(\tilde H_{res})\big),\qquad H_{res}\mathbf 1_n=\mathbf 1_n,\ \ \mathbf 1_n^\top H_{res}=\mathbf 1_n^\top`}
-          annotatedFormula={String.raw`H_{res}=\mathrm{Sinkhorn}\big(\underbrace{\exp(\tilde H_{res})}_{\text{모든 원소를 양수로}}\big),\qquad \underbrace{H_{res}\mathbf 1_n=\mathbf 1_n,\ \ \mathbf 1_n^\top H_{res}=\mathbf 1_n^\top}_{\text{행·열 합이 모두 1(doubly-stochastic)}}`}
+          annotatedFormula={String.raw`H_{res}=\mathrm{Sinkhorn}\big(\underbrace{\exp(\tilde H_{res})}_{\text{모든 원소를 양수로}}\big),\qquad \underbrace{H_{res}\mathbf 1_n=\mathbf 1_n,\ \ \mathbf 1_n^\top H_{res}=\mathbf 1_n^\top}_{\text{행·열 합이 모두 1(doubly-stochastic)}}`} mobileFormula={String.raw`\begin{gathered}H_{res}\\[8pt]=\mathrm{Sinkhorn}\big(\underbrace{\exp(\tilde H_{res})}_{\text{모든 원소를 양수로}}\big),\\[10pt]\underbrace{\begin{gathered}H_{res}\mathbf 1_n=\mathbf 1_n,\\[5pt]\mathbf 1_n^\top H_{res}=\mathbf 1_n^\top\end{gathered}}_{\substack{\text{행·열 합이 모두}\\[2pt]\text{1(doubly-stochastic)}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\exp(\tilde H_{res})`, annotation: ["학습된 원 행렬의 모든 원소를 지수화해", "Sinkhorn 반복이 시작할 양수 행렬을 만든다"] },
             { expression: String.raw`\mathrm{Sinkhorn}(\cdot)`, annotation: ["행 합으로 나누고 열 합으로 나누는 과정을 20회 반복해", "행·열 합이 모두 1인 행렬로 수렴시킨다"] },
-            { expression: String.raw`H_{res}\mathbf 1_n=\mathbf 1_n,\ \mathbf 1_n^\top H_{res}=\mathbf 1_n^\top`, annotation: ["행 합과 열 합이 함께 1이 되어", "spectral norm이 1을 넘지 않게 제한한다"] },
+            { expression: String.raw`\begin{gathered}H_{res}\mathbf 1_n=\mathbf 1_n,\\[4pt]\mathbf 1_n^\top H_{res}=\mathbf 1_n^\top\end{gathered}`, annotation: ["행 합과 열 합이 함께 1이 되어", "spectral norm이 1을 넘지 않게 제한한다"] },
           ]}
           terms={[
             { symbol: String.raw`\tilde H_{res}`, name: "투영 전 행렬", description: "학습된 R^(n×n) 원 행렬로, 아직 doubly-stochastic이 아니다." },

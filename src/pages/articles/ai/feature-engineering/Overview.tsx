@@ -58,7 +58,7 @@ x_j(e,t_0)&=g_j\!\left(\mathcal R(e,t_0)\right).
 &\underbrace{t_{\mathrm{event}}(r)\le t_0}_{\text{cutoff 전에 발생}},\\
 &\underbrace{t_{\mathrm{available}}(r)\le t_0}_{\text{cutoff 전에 system에 도착}}\},\\
 x_j(e,t_0)&=\underbrace{g_j\!\left(\mathcal R(e,t_0)\right)}_{\text{허용된 record만 feature로 변환}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mathcal R(e,t_0)=\{r:\\[8pt]\operatorname{entity}(r)=e,\\[2pt]\underbrace{t_{\mathrm{event}}(r)\le t_0}_{\text{cutoff 전에 발생}},\\[2pt]\underbrace{t_{\mathrm{available}}(r)\le t_0}_{\text{cutoff 전에 system에 도착}}\},\\[9pt]x_j(e,t_0)=\underbrace{g_j\!\left(\mathcal R(e,t_0)\right)}_{\substack{\text{허용된 record만}\\[2pt]\text{feature로 변환}}}.\end{gathered}`}
         operations={[
           { expression: String.raw`t_{\mathrm{event}}(r)\le t_0`, annotation: ["현실의 사건이 prediction cutoff 뒤라면 뺀다."] },
           { expression: String.raw`t_{\mathrm{available}}(r)\le t_0`, annotation: ["과거 사건이라도 system 도착이 cutoff 뒤라면 뺀다."] },

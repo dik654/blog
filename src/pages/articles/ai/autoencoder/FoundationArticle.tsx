@@ -41,7 +41,7 @@ export default function FoundationArticle() {
       <h2 className="mb-5 text-2xl font-bold">좁은 통로</h2>
       <ShortExplainer spec={BOTTLENECK_HEAD_SHORT} />
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p><strong>Undercomplete bottleneck</strong>은 latent coordinate 수 <code>k</code>를 input dimension <code>n</code>보다 작게 두는 구조이다. 128개 coordinate에서 16개만 넘기면 coordinate 비율은 1/8이다. 그렇다고 곧바로 “16-bit 압축”이라 부르면 안 된다. real number의 precision과 network capacity가 남아 있기 때문이다.</p></div>
-      <ExplainedFormula question="Encoder와 decoder의 domain을 어떻게 이어 한 번의 복원으로 만들까?" idea={<p>Encoder가 만든 z만 decoder에 넘긴다. 두 함수를 합성하되 input·latent·output shape를 식 안에 같이 표시한다.</p>} formula={String.raw`z=f_\theta(x),\quad \hat x=g_\phi(z)`} annotatedFormula={String.raw`\begin{aligned}x\in\mathbb R^n&\xrightarrow{\ \underbrace{f_\theta}_{\text{n개 입력에서 k개 latent를 선택}}\ }z\in\mathbb R^k\\z&\xrightarrow{\ \underbrace{g_\phi}_{\text{latent만 보고 input shape를 복원}}\ }\hat x\in\mathbb R^n\end{aligned}`} operations={[
+      <ExplainedFormula question="Encoder와 decoder의 domain을 어떻게 이어 한 번의 복원으로 만들까?" idea={<p>Encoder가 만든 z만 decoder에 넘긴다. 두 함수를 합성하되 input·latent·output shape를 식 안에 같이 표시한다.</p>} formula={String.raw`z=f_\theta(x),\quad \hat x=g_\phi(z)`} annotatedFormula={String.raw`\begin{aligned}x\in\mathbb R^n&\xrightarrow{\ \underbrace{f_\theta}_{\text{n개 입력에서 k개 latent를 선택}}\ }z\in\mathbb R^k\\z&\xrightarrow{\ \underbrace{g_\phi}_{\text{latent만 보고 input shape를 복원}}\ }\hat x\in\mathbb R^n\end{aligned}`} mobileFormula={String.raw`\begin{gathered}x\in\mathbb R^n\\[6pt]\xrightarrow{\underbrace{f_\theta}_{\text{n개 입력에서 k개 latent를 선택}}}z\in\mathbb R^k\\[12pt]z\xrightarrow{\underbrace{g_\phi}_{\text{latent만 보고 input shape를 복원}}}\hat x\in\mathbb R^n\\[6pt]\end{gathered}`} operations={[
         { expression: String.raw`f_\theta:\mathbb R^n\to\mathbb R^k`, annotation: ["input 정보를 latent interface로", "학습 가능한 방식으로 변환"] },
         { expression: String.raw`g_\phi:\mathbb R^k\to\mathbb R^n`, annotation: ["latent 이외의 우회 경로 없이", "비교 가능한 input shape를 생성"] },
         { expression: String.raw`k<n`, annotation: ["전달 coordinate 수를 줄여", "그대로 복사하기 어렵게 제한"] },
@@ -94,7 +94,7 @@ export default function FoundationArticle() {
         annotatedFormula={String.raw`\begin{aligned}
 \ell_j^{(b)}&=\underbrace{-\Big[x_j^{(b)}\log \hat x_j^{(b)}+(1-x_j^{(b)})\log(1-\hat x_j^{(b)})\Big]}_{\text{coordinate 하나의 negative log-likelihood}}\\
 \mathcal L_{\rm BCE}&=\underbrace{\frac1{Bn}\sum_{b,j}\ell_j^{(b)}}_{\text{모든 sample·coordinate 평균}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\ell_j^{(b)}\\[8pt]=\underbrace{\begin{gathered}-\Big[x_j^{(b)}\log \hat x_j^{(b)}\\[5pt]+(1-x_j^{(b)})\log(1-\hat x_j^{(b)})\Big]\end{gathered}}_{\substack{\text{coordinate 하나의}\\[2pt]\text{negative log-likelihood}}}\\[12pt]\mathcal L_{\rm BCE}=\underbrace{\frac1{Bn}\sum_{b,j}\ell_j^{(b)}}_{\substack{\text{모든 sample·coordinate}\\[2pt]\text{평균}}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`x_j\log \hat x_j`,

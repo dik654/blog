@@ -139,7 +139,7 @@ Wx+sBAx&=(W+sBA)x\\
 &=W'x\\
 W'&=W+sBA
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\underbrace{Wx+sBAx}_{\text{unmerged: 두 경로 합}}&=(\underbrace{W+sBA}_{\text{base+adapter delta}})x\\&=\underbrace{W'x}_{\text{merged: matmul 한 번}}\\W'&=W+sBA\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\underbrace{Wx+sBAx}_{\text{unmerged: 두 경로 합}}&=(\underbrace{W+sBA}_{\text{base+adapter delta}})x\\&=\underbrace{W'x}_{\text{merged: matmul 한 번}}\\W'&=W+sBA\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{Wx+sBAx}_{\text{unmerged: 두 경로 합}}\\[8pt]=(\underbrace{W+sBA}_{\text{base+adapter delta}})x\\[9pt]=\underbrace{W'x}_{\text{merged: matmul 한 번}}\\[9pt]W'=W+sBA\end{gathered}`}
         operations={[
           { expression: String.raw`(W+sBA)x`, annotation: ["분배법칙으로 base weight와", "low-rank delta를 먼저 더해 둔다"] },
           { expression: String.raw`W'x`, annotation: ["합친 W′ 하나로 같은 linear output", "dropout이 꺼진 같은 dtype이면", "logit max error가 수치 오차 안이어야 함"] },
@@ -161,7 +161,7 @@ W'&=W+sBA
 Q(\widetilde W)&\ne q_W+Q(sBA)\\
 &\text{(generally)}
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\widetilde W&=\underbrace{D(q_W,s_W)}_{\text{4-bit base 복원}}+\underbrace{sBA}_{\text{학습된 delta}}\\\underbrace{Q(\widetilde W)}_{\text{다시 quantize}}&\ne \underbrace{q_W+Q(sBA)}_{\text{원래 code에 delta만 추가}}\\&\text{(generally)}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\widetilde W&=\underbrace{D(q_W,s_W)}_{\text{4-bit base 복원}}+\underbrace{sBA}_{\text{학습된 delta}}\\\underbrace{Q(\widetilde W)}_{\text{다시 quantize}}&\ne \underbrace{q_W+Q(sBA)}_{\text{원래 code에 delta만 추가}}\\&\text{(generally)}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widetilde W=\underbrace{D(q_W,s_W)}_{\text{4-bit base 복원}}+\underbrace{sBA}_{\text{학습된 delta}}\\[9pt]\underbrace{Q(\widetilde W)}_{\text{다시 quantize}}\ne \underbrace{q_W+Q(sBA)}_{\substack{\text{원래 code에}\\[2pt]\text{delta만 추가}}}\\[9pt]\text{(generally)}\end{gathered}`}
         operations={[
           { expression: String.raw`D(q_W,s_W)+sBA`, annotation: ["frozen 4-bit code를 dequantize해", "higher precision delta를 더한다"] },
           { expression: String.raw`q_W+Q(sBA)`, annotation: ["rounding·clipping은 덧셈을 보존하지 않아", "requantize하면 새 code·scale·오차를 가진", "별도의 artifact가 된다"] },

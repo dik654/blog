@@ -60,6 +60,7 @@ export default function GRPOProcess({
         }
         formula={String.raw`\widehat A_i=\frac{r_i-\overline r}{s_r+\varepsilon},\qquad \overline r=\frac1G\sum_{j=1}^{G}r_j`}
         annotatedFormula={String.raw`\underbrace{\widehat A_i}_{\text{상대 advantage}}=\frac{\overbrace{r_i-\overline r}^{\text{group 평균보다 나은 정도}}}{\underbrace{s_r+\varepsilon}_{\text{group reward 퍼짐}}},\qquad \underbrace{\overline r=\frac1G\sum_{j=1}^{G}r_j}_{\text{같은 prompt 평균 reward}}`}
+        mobileFormula={String.raw`\begin{gathered}\underbrace{\widehat A_i}_{\substack{\text{상대}\\[2pt]\text{advantage}}}=\frac{\overbrace{r_i-\overline r}^{\substack{\text{group 평균보다}\\[2pt]\text{나은 정도}}}}{\underbrace{s_r+\varepsilon}_{\text{group reward 퍼짐}}},\\[8pt]\underbrace{\overline r=\frac1G\sum_{j=1}^{G}r_j}_{\text{같은 prompt 평균 reward}}\end{gathered}`}
         operations={[
           { expression: String.raw`\overline r=\frac1G\sum_{j=1}^{G}r_j`, annotation: ["같은 prompt에서 뽑은 G개 completion의", "평균 reward가 value function 대신", "그 문제의 난도 기준선이 된다"] },
           { expression: String.raw`r_i-\overline r`, annotation: ["평균보다 나은 completion은 양수,", "못한 completion은 음수 신호"] },
@@ -134,6 +135,7 @@ u_{i,t}&=\underbrace{\rho_{i,t}}_{\text{새/rollout 확률비}}\underbrace{\wide
 c_{i,t}&=\underbrace{\operatorname{clip}(\rho_{i,t},1-\epsilon,1+\epsilon)}_{\text{신뢰 구간 안 ratio}}\widehat A_i\\
 \ell_{i,t}&=\underbrace{\min(u_{i,t},c_{i,t})}_{\text{보수적인 쪽 선택}}
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}u_{i,t}=\underbrace{\rho_{i,t}}_{\substack{\text{새/rollout}\\[2pt]\text{확률비}}}\;\underbrace{\widehat A_i}_{\substack{\text{completion}\\[2pt]\text{신호}}}\\[9pt]c_{i,t}\\[8pt]=\underbrace{\operatorname{clip}(\rho_{i,t},1-\epsilon,1+\epsilon)}_{\text{신뢰 구간 안 ratio}}\widehat A_i\\[9pt]\ell_{i,t}=\underbrace{\min(u_{i,t},c_{i,t})}_{\text{보수적인 쪽 선택}}\end{gathered}`}
         operations={[
           { expression: String.raw`\rho_{i,t}\widehat A_i`, annotation: ["completion의 advantage를 그 안의", "모든 token에 같은 부호로 전달하고", "확률비만큼 키우거나 줄인다"] },
           { expression: String.raw`\operatorname{clip}(\rho_{i,t},1-\epsilon,1+\epsilon)`, annotation: ["ratio를 1±ε 밖으로 밀어도", "이득이 더 늘지 않게 자른다"] },

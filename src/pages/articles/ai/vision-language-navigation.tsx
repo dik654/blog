@@ -230,7 +230,7 @@ L(\theta)&=\underbrace{-\lambda_o R_{\text{outcome}}-\lambda_p\sum_t R_{\text{pr
           operations={[
             { expression: String.raw`R_{\text{outcome}}(\tau)`, annotation: ["episode가 끝났을 때", "목적지 도달 여부만 한 번 채점"] },
             { expression: String.raw`\sum_{t=1}^{T} R_{\text{process}}(s_t,a_t)`, annotation: ["매 step의 waypoint 선택·이동을", "타당성 기준으로 개별 채점 후 합산"] },
-            { expression: String.raw`-\lambda_o R_{\text{outcome}}-\lambda_p\sum_t R_{\text{process}}`, annotation: ["두 채점에 각각 가중치를 곱해", "하나의 학습 목표로 결합"] },
+            { expression: String.raw`\begin{gathered}-\lambda_o R_{\text{outcome}}\\[8pt]{}-\lambda_p\sum_t R_{\text{process}}\end{gathered}`, annotation: ["두 채점에 각각 가중치를 곱해", "하나의 학습 목표로 결합"] },
           ]}
           terms={[
             { symbol: "\\tau", name: "전체 trajectory", description: "episode 시작부터 끝까지의 (observation, action) sequence다." },

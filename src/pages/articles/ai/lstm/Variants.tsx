@@ -68,11 +68,12 @@ h_t
   &=\underbrace{(1-z_t)\odot h_{t-1}}_{\text{기존 state 유지}}\\
   &\quad+\underbrace{z_t\odot\widetilde h_t}_{\text{새 candidate 기록}}
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}a_r =\underbrace{W_rx_t}_{\text{현재 input}} +\underbrace{U_rh_{t-1}}_{\text{과거 state}}+b_r\\[9pt]r_t =\underbrace{\sigma(a_r)}_{\text{0--1 reset 비율}}\\[9pt]a_z =\underbrace{W_zx_t}_{\text{현재 input}} +\underbrace{U_zh_{t-1}}_{\text{과거 state}}+b_z\\[9pt]z_t =\underbrace{\sigma(a_z)}_{\text{0--1 update 비율}}\\[9pt]m_t =\underbrace{r_t\odot h_{t-1}}_{\text{candidate용 과거 mask}}\\[9pt]\widetilde h_t =\tanh\!\big( \underbrace{W_hx_t}_{\text{현재 내용}}\\[8pt]{}+\underbrace{U_hm_t}_{\text{허용 history}}+b_h\big)\\[9pt]h_t =\underbrace{(1-z_t)\odot h_{t-1}}_{\text{기존 state 유지}}\\[9pt]\quad+\underbrace{z_t\odot\widetilde h_t}_{\text{새 candidate 기록}}\end{gathered}`}
         operations={[
           { expression: String.raw`\sigma(W_rx_t+U_rh_{t-1}+b_r)`, annotation: ["현재 입력과 과거 state를 합쳐", "candidate용 reset 비율 생성"] },
           { expression: String.raw`\sigma(W_zx_t+U_zh_{t-1}+b_z)`, annotation: ["유지할 과거와 쓸 새 내용 사이", "각 좌표의 update 비율 생성"] },
           { expression: String.raw`r_t\odot h_{t-1}`, annotation: ["candidate를 만들기 전에", "과거 state를 reset gate로 거름"] },
-          { expression: String.raw`\tanh(W_hx_t+U_h(r_t\odot h_{t-1})+b_h)`, annotation: ["현재 입력과 허용된 history를 합쳐", "-1과 1 사이 candidate 생성"] },
+          { expression: String.raw`\begin{gathered}\tanh(W_hx_t\\[8pt]{}+U_h(r_t\odot h_{t-1})+b_h)\end{gathered}`, annotation: ["현재 입력과 허용된 history를 합쳐", "-1과 1 사이 candidate 생성"] },
           { expression: String.raw`(1-z_t)\odot h_{t-1}`, annotation: ["update하지 않을 비율만큼", "기존 hidden을 그대로 보존"] },
           { expression: String.raw`z_t\odot\widetilde h_t`, annotation: ["update gate가 연 좌표에", "새 candidate 내용을 기록"] },
         ]}

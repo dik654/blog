@@ -27,7 +27,7 @@ x_n&=\underbrace{[1,-1,1,-1,1,-1,1,-1]}_{\text{설명용 밝기 한 줄}},\\
 b_{4,n}&=\underbrace{[1,-1,1,-1,1,-1,1,-1]}_{k=4\text{ 기준의 실수값}},\\
 x_nb_{4,n}&=\underbrace{[1,1,1,1,1,1,1,1]}_{\text{위치별 곱}},\\
 |X_4|&=\underbrace{|1+1+1+1+1+1+1+1|}_{\text{같은 반복이 모인 크기}}=8.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}x_n=\\[8pt]\underbrace{[1,-1,1,-1,1,-1,1,-1]}_{\text{설명용 밝기 한 줄}},\\[9pt]b_{4,n}=\\[8pt]\underbrace{[1,-1,1,-1,1,-1,1,-1]}_{k=4\text{ 기준의 실수값}},\\[9pt]x_nb_{4,n}=\underbrace{[1,1,1,1,1,1,1,1]}_{\text{위치별 곱}},\\[9pt]|X_4|=\underbrace{\left|\begin{gathered}1+1+1+1\\[4pt]{}+1+1+1+1\end{gathered}\right|}_{\text{같은 반복이 모인 크기}}\\[8pt]=8.\end{gathered}`}
         operations={[
           { expression: String.raw`x_n`, annotation: ["한 행에서 여덟 밝기 값을 순서대로 읽음", "평균을 뺀 설명용 값이라 +1과 −1로 단순화"] },
           { expression: String.raw`x_nb_{4,n}`, annotation: ["k=4 기준의 같은 위치와 곱함", "밝기와 기준의 부호가 같아 각 항은 +1"] },

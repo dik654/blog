@@ -124,7 +124,7 @@ d x_t&=\underbrace{b_{\rm rev}dt+n_t}_{\text{drift와 무작위성을 합성}}
 c_t&=\underbrace{\frac12 g(t)^2\nabla_x\log p_t}_{\substack{\text{확산의 효과를}\text{점수 속도로 변환}}}\\
 v_t&=\underbrace{f(x_t,t)-c_t}_{\text{결정적인 흐름 속도장}}\\
 \frac{d x_t}{dt}&=\underbrace{v_t}_{\text{브라운 항 없는 경로}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{aligned} c_t&=\underbrace{\frac12 g(t)^2\nabla_x\log p_t}_{\substack{\text{확산의 효과를}\\[2pt]\text{점수 속도로 변환}}}\\ v_t&=\underbrace{f(x_t,t)-c_t}_{\text{결정적인 흐름 속도장}}\\ \frac{d x_t}{dt}&=\underbrace{v_t}_{\text{브라운 항 없는 경로}} \end{aligned}`}
           operations={[
             {
               expression: String.raw`\frac12 g(t)^2\nabla_x\log p_t`,
@@ -269,7 +269,7 @@ e_f&=\underbrace{E_{\rm field}}_{\text{학습한 속도장의 오차}}\\
 e_h&=\underbrace{E_{\rm discretization}(h,p)}_{\text{유한한 풀이기의 오차}}\\
 E_{\rm sample}&\lesssim\underbrace{e_f+e_h}_{\text{두 오차 원인을 나눠 더함}}\\
 C_{\rm model}&=\underbrace{\mathrm{NFE}\times C_{\rm call}}_{\text{호출 수와 호출당 비용을 곱함}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{aligned} e_f&=\underbrace{E_{\rm field}}_{\text{학습한 속도장의 오차}}\\[7pt]e_h&=\underbrace{E_{\rm discretization}(h,p)}_{\text{유한한 풀이기의 오차}}\\[7pt]E_{\rm sample}&\lesssim\underbrace{e_f+e_h}_{\substack{\text{두 오차 원인을}\\[2pt]\text{나눠 더함}}}\\[7pt]C_{\rm model}&=\underbrace{\mathrm{NFE}\times C_{\rm call}}_{\substack{\text{호출 수와 호출당}\\[2pt]\text{비용을 곱함}}} \end{aligned}`}
           operations={[
             {
               expression: String.raw`E_{\rm field}+E_{\rm discretization}`,

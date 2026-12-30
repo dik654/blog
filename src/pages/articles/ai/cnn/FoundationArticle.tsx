@@ -163,7 +163,7 @@ export default function CnnFoundationArticle() {
             </p>
           }
           formula={String.raw`H_{out}=\left\lfloor\frac{H+2P-D(K-1)-1}{S}+1\right\rfloor`}
-          annotatedFormula={String.raw`\begin{aligned}K_{\mathrm{span}}&=\underbrace{D(K-1)+1}_{\text{dilation을 반영한 실제 kernel 폭}}\\H_{\mathrm{room}}&=\underbrace{H+2P-K_{\mathrm{span}}}_{\text{padding된 축에서 시작점이 움직일 공간}}\\H_{\mathrm{out}}&=\underbrace{\left\lfloor H_{\mathrm{room}}/S\right\rfloor+1}_{\text{stride 간격 시작점 수와 첫 위치를 계산}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}K_{\mathrm{span}}&=\underbrace{D(K-1)+1}_{\text{dilation을 반영한 실제 kernel 폭}}\\H_{\mathrm{room}}&=\underbrace{H+2P-K_{\mathrm{span}}}_{\text{padding된 축에서 시작점이 움직일 공간}}\\H_{\mathrm{out}}&=\underbrace{\left\lfloor H_{\mathrm{room}}/S\right\rfloor+1}_{\text{stride 간격 시작점 수와 첫 위치를 계산}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}K_{\mathrm{span}}&=\underbrace{D(K-1)+1}_{\substack{\text{dilation을 반영한}\\[2pt]\text{실제 kernel 폭}}}\\[8pt]H_{\mathrm{room}}&=\underbrace{H+2P-K_{\mathrm{span}}}_{\substack{\text{padding된 축에서}\\[2pt]\text{시작점이 움직일 공간}}}\\[8pt]H_{\mathrm{out}}&=\underbrace{\left\lfloor H_{\mathrm{room}}/S\right\rfloor+1}_{\substack{\text{stride 간격 시작점 수와}\\[2pt]\text{첫 위치를 계산}}}\end{aligned}`}
           operations={[
             {
               expression: String.raw`D(K-1)+1`,

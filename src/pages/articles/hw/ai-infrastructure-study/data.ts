@@ -60,7 +60,7 @@ export const b300BlueprintData: AiInfrastructureArticleData = {
         question: "GPU 128개를 8-GPU 노드로 구성하면 연산 노드는 몇 대 필요할까?",
         idea: "전체 GPU 수를 노드당 GPU 수로 나누면 되는데, GPU가 몇 장만 남아도 물리 노드는 한 대가 더 필요해서 일반식에서는 올림한다.",
         formula: String.raw`N_{\mathrm{node}}=\left\lceil\frac{N_{\mathrm{GPU}}}{G_{\mathrm{node}}}\right\rceil=\left\lceil\frac{128}{8}\right\rceil=16`,
-        annotatedFormula: String.raw`\underbrace{N_{\mathrm{node}}}_{\text{필요한 연산 노드}}=\left\lceil\frac{\overbrace{N_{\mathrm{GPU}}}^{\text{전체 GPU}}}{\underbrace{G_{\mathrm{node}}}_{\text{노드당 GPU}}}\right\rceil=\left\lceil\frac{128}{8}\right\rceil=16`,
+        annotatedFormula: String.raw`\underbrace{N_{\mathrm{node}}}_{\text{필요한 연산 노드}}=\left\lceil\frac{\overbrace{N_{\mathrm{GPU}}}^{\text{전체 GPU}}}{\underbrace{G_{\mathrm{node}}}_{\text{노드당 GPU}}}\right\rceil=\left\lceil\frac{128}{8}\right\rceil=16`, mobileFormula: String.raw`\begin{gathered}\underbrace{N_{\mathrm{node}}}_{\substack{\text{필요한}\\[2pt]\text{연산 노드}}}=\left\lceil\frac{\overbrace{N_{\mathrm{GPU}}}^{\text{전체 GPU}}}{\underbrace{G_{\mathrm{node}}}_{\substack{\text{노드당}\\[2pt]\text{GPU}}}}\right\rceil\\[8pt]=\left\lceil\frac{128}{8}\right\rceil=16\end{gathered}`,
         operations: [
           { expression: String.raw`\frac{128}{8}=16`, annotation: "전체 GPU를 노드 한 대의 GPU 수로 나눈 값" },
           { expression: String.raw`\left\lceil 16\right\rceil=16`, annotation: "분수 노드는 설치할 수 없으니 노드 단위로 올림" },

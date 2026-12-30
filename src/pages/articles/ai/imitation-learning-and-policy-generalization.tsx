@@ -70,6 +70,7 @@ export default function ImitationLearningAndPolicyGeneralizationArticle() {
 \hat a&=\underbrace{\pi_\theta(o)}_{\text{policy가 같은 observation에서 낸 action}}\\
 L(\theta)&=\underbrace{\mathbb{E}\,\ell(\hat a,a)}_{\text{모든 쌍에서 예측 action과 사람 action의 오차 평균}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}(o,a)\sim \underbrace{D}_{\substack{\text{사람 demonstration}\\[2pt]\text{데이터셋에서 표본}}}\\[9pt]\hat a=\underbrace{\pi_\theta(o)}_{\substack{\text{policy가 같은}\\[2pt]\text{observation에서 낸 action}}}\\[9pt]L(\theta)=\underbrace{\mathbb{E}\,\ell(\hat a,a)}_{\substack{\text{모든 쌍에서 예측}\\[2pt]\text{action과 사람 action의}\\[2pt]\text{오차 평균}}}\end{gathered}`}
           operations={[
             { expression: String.raw`(o,a)\sim D`, annotation: ["사람이 남긴 demonstration에서", "observation-action 쌍을 하나 표본"] },
             { expression: String.raw`\pi_\theta(o)`, annotation: ["같은 observation을 policy에 넣어", "예측 action을 얻음"] },

@@ -41,10 +41,10 @@ export default function MoeVramServingTradeoff() {
       </div>
 
       <ExplainedFormula
-        question="batch 1인 MoE decode 한 step이 실제로 읽는 weight byte는 무엇에 비례할까?"
-        idea={<>Dense는 step마다 전체 weight를 다시 읽고, MoE는 요청이 하나면 router가 고른 expert path만 읽는다. 같은 dtype byte 폭으로 두 read량을 견준다.</>}
+        question="요청 하나를 처리할 때 MoE가 토큰 하나를 만들려면 가중치를 얼마나 읽을까?"
+        idea={<>모든 매개변수를 쓰는 밀집 모델은 매 단계에 전체 가중치를 읽는다고 가정한다. MoE는 라우터가 선택한 경로와 공통으로 쓰는 부분의 가중치를 읽는다. 두 모델이 가중치 하나에 같은 바이트 수를 쓸 때를 비교한다.</>}
         formula={String.raw`\begin{aligned}\text{bytes}_{dense}&=P_{total}B\\ \text{bytes}_{moe,1}&=P_{active}B\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\text{bytes}_{dense}&=\underbrace{P_{total}}_{\text{dense는 전체 parameter}}\times B\\ \text{bytes}_{moe,1}&=\underbrace{P_{active}}_{\text{batch 1이면 선택된 path만}}\times B\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\text{bytes}_{dense}&=\underbrace{P_{total}}_{\text{dense는 전체 parameter}}\times B\\ \text{bytes}_{moe,1}&=\underbrace{P_{active}}_{\text{batch 1이면 선택된 path만}}\times B\end{aligned}`} mobileFormula={String.raw`\begin{aligned}\text{bytes}_{dense}&=\underbrace{P_{total}}_{\substack{\text{밀집 모델의}\\[2pt]\text{모든 매개변수}}}\times B\\ \text{bytes}_{moe,1}&=\underbrace{P_{active}}_{\substack{\text{배치 1에서는}\\[2pt]\text{선택한 경로만}}}\times B\end{aligned}`}
         operations={[
           { expression: String.raw`P_{total}\times B`, annotation: ["Dense는 token마다", "전체 parameter를 다시 읽는다"] },
           { expression: String.raw`P_{active}\times B`, annotation: ["요청이 하나인 MoE는 router가 고른", "expert path만 다시 읽는다"] },
@@ -65,10 +65,10 @@ export default function MoeVramServingTradeoff() {
       </div>
 
       <ExplainedFormula
-        question="TP로 나눈 MoE를 단일 스트림으로 decode하면 초당 token은 어디서 막힐까?"
-        idea={<>TP rank는 모두 같은 때에 자기 weight 조각을 읽는다. 그래서 가장 느린 한 장이 자기 몫을 다 읽는 시간이 token 하나의 하한이 된다.</>}
+        question="가중치를 여러 GPU에 나누면 토큰 하나를 만드는 시간은 어디까지 줄어들까?"
+        idea={<>텐서 병렬화(TP)를 적용하면 각 GPU는 자기 몫의 가중치를 동시에 읽는다. 한 요청의 토큰 하나를 만들려면 가장 느린 GPU가 자기 몫을 다 읽을 때까지 기다려야 한다.</>}
         formula={String.raw`\text{bytes}_{GPU}=\frac{P_{active}b}{TP},\qquad t_{token}\ge\frac{\text{bytes}_{GPU}}{BW_{GPU}}`}
-        annotatedFormula={String.raw`\underbrace{\text{bytes}_{GPU}}_{\text{한 장이 읽는 몫}}=\frac{\underbrace{P_{active}b}_{\text{token당 weight byte}}}{\underbrace{TP}_{\text{나눠 가진 장수}}},\qquad \underbrace{t_{token}}_{\text{token 하나의 시간}}\ge\frac{\text{bytes}_{GPU}}{\underbrace{BW_{GPU}}_{\text{한 장의 대역폭}}}`}
+        annotatedFormula={String.raw`\underbrace{\text{bytes}_{GPU}}_{\text{한 장이 읽는 몫}}=\frac{\underbrace{P_{active}b}_{\text{token당 weight byte}}}{\underbrace{TP}_{\text{나눠 가진 장수}}},\qquad \underbrace{t_{token}}_{\text{token 하나의 시간}}\ge\frac{\text{bytes}_{GPU}}{\underbrace{BW_{GPU}}_{\text{한 장의 대역폭}}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{\text{bytes}_{GPU}}_{\text{한 장이 읽는 몫}}=\frac{\underbrace{P_{active}b}_{\substack{\text{토큰당 가중치}\\[2pt]\text{바이트 수}}}}{\underbrace{TP}_{\text{나눠 가진 장수}}},\\[17pt]\underbrace{t_{token}}_{\text{토큰당 시간}}\ge\frac{\text{bytes}_{GPU}}{\underbrace{BW_{GPU}}_{\text{한 장의 대역폭}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\frac{P_{active}b}{TP}`, annotation: ["token당 weight byte를 TP로 나누면", "GPU 한 장이 읽는 몫이다"] },
           { expression: String.raw`\frac{\text{bytes}_{GPU}}{BW_{GPU}}`, annotation: ["그 몫을 한 장의 대역폭으로 나누면", "token 하나의 최소 시간이다"] },
@@ -141,10 +141,10 @@ export default function MoeVramServingTradeoff() {
       </div>
 
       <ExplainedFormula
-        question="batch B인 decode step에서 MoE 층 하나는 expert를 몇 개 읽을까?"
-        idea={<>expert 하나가 token 한 개에게 뽑히지 않을 확률은 1−k/E다. B개 token 모두에게 안 뽑힐 확률을 1에서 빼면 그 expert를 읽을 확률이 되고, E개에 대해 더하면 기대값이 된다.</>}
+        question="토큰 B개를 한꺼번에 처리할 때 MoE 층에서 평균 몇 개의 전문가를 읽을까?"
+        idea={<>각 토큰이 전문가 E개 중 k개를 균등하게 고른다고 하자. 특정 전문가 하나가 뽑히지 않을 확률은 1−k/E다. 토큰끼리 독립적으로 고른다면 이 전문가가 B번 모두 뽑히지 않을 확률은 (1−k/E)의 B제곱이다. 이 값을 1에서 빼고 E를 곱하면 한 번이라도 뽑힌 전문가 수의 기댓값이 나온다.</>}
         formula={String.raw`N_{read}(B_{batch})=E\left(1-\left(1-\frac{k}{E}\right)^{B_{batch}}\right)`}
-        annotatedFormula={String.raw`\underbrace{N_{read}}_{\text{읽는 expert 수}}=\underbrace{E}_{\text{routed expert 수}}\Bigl(1-\underbrace{\left(1-\frac{k}{E}\right)^{B_{batch}}}_{\text{어느 token도 안 고를 확률}}\Bigr)`}
+        annotatedFormula={String.raw`\underbrace{N_{read}}_{\text{읽는 전문가 수의 기댓값}}=\underbrace{E}_{\text{전문가 후보 수}}\Bigl(1-\underbrace{\left(1-\frac{k}{E}\right)^{B_{batch}}}_{\substack{\text{어느 토큰도 이 전문가를}\\[2pt]\text{고르지 않을 확률}}}\Bigr)`} mobileFormula={String.raw`\begin{gathered}\underbrace{N_{read}}_{\text{읽는 전문가 수의 기댓값}}\\[5pt]=\underbrace{E}_{\text{전문가 후보 수}}\\[7pt]{}\times\Bigl(1-\underbrace{\left(1-\frac{k}{E}\right)^{B_{batch}}}_{\substack{\text{어느 토큰도}\\[2pt]\text{이 전문가를}\\[2pt]\text{안 고를 확률}}}\Bigr)\end{gathered}`}
         operations={[
           { expression: String.raw`1-\frac{k}{E}`, annotation: ["token 하나가 이 expert를", "고르지 않을 확률"] },
           { expression: String.raw`\left(1-\frac{k}{E}\right)^{B_{batch}}`, annotation: ["B개 token이 모두", "고르지 않을 확률"] },

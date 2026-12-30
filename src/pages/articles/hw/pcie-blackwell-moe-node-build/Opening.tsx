@@ -84,7 +84,7 @@ export default function Opening() {
           question="가중치를 넣고 남은 칸에 대화 기억이 몇 토큰 들어갈까?"
           idea="카드 한 장에서 엔진이 쓰는 몫을 정하고 그 장이 맡은 가중치를 뺀 뒤, 토큰 하나가 그 장에 남기는 기억 크기로 나눈다. 기억이 여덟 장에 복제되면 나누는 수가 한 장 몫 그대로이고, 시퀀스를 나누면 장마다 남기는 크기가 줄어든다."
           formula={String.raw`T_{KV} = \frac{M \cdot u - W / P_{TP}}{L \cdot d_c \cdot b \,/\, P_{DCP}}`}
-          annotatedFormula={String.raw`T_{KV} = \frac{\overbrace{M \cdot u}^{\text{엔진이 쓰는 몫}} - \overbrace{W / P_{TP}}^{\text{이 장의 가중치}}}{\underbrace{L \cdot d_c \cdot b}_{\text{토큰 하나의 기억}} \,/\, \underbrace{P_{DCP}}_{\text{시퀀스 조각 수}}}`}
+          annotatedFormula={String.raw`T_{KV} = \frac{\overbrace{M \cdot u}^{\text{엔진이 쓰는 몫}} - \overbrace{W / P_{TP}}^{\text{이 장의 가중치}}}{\underbrace{L \cdot d_c \cdot b}_{\text{토큰 하나의 기억}} \,/\, \underbrace{P_{DCP}}_{\text{시퀀스 조각 수}}}`} mobileFormula={String.raw`T_{KV} = \frac{\overbrace{M \cdot u}^{\substack{\text{엔진이}\\[2pt]\text{쓰는 몫}}} - \overbrace{W / P_{TP}}^{\substack{\text{이 장의}\\[2pt]\text{가중치}}}}{\underbrace{L \cdot d_c \cdot b}_{\substack{\text{토큰 하나의}\\[2pt]\text{기억}}} \,/\, \underbrace{P_{DCP}}_{\substack{\text{시퀀스}\\[2pt]\text{조각 수}}}}`}
           operations={[
             {
               expression: String.raw`M \cdot u`,

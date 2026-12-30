@@ -402,7 +402,7 @@ export default function KubernetesRolloutTerminationPdbDrainHpaArticle() {
             question="HPA는 다음 replicas를 몇 개로 정할까?"
             idea="Ready인 Pod들의 사용률 평균을 목표로 나눈 비율이 1에서 0.1 넘게 벗어나면, 그 비율을 Ready Pod 수에 곱해 올림한다."
             formula={"\\text{desired}=\\left\\lceil \\frac{\\overline{\\text{usage}}/\\text{request}}{\\text{target}}\\times\\text{readyPods}\\right\\rceil"}
-            annotatedFormula={"\\text{desired}=\\left\\lceil \\underbrace{\\frac{\\overline{\\text{usage}}/\\text{request}}{\\text{target}}}_{\\text{usageRatio, } 0.9\\sim1.1\\text{이면 유지}}\\times\\underbrace{\\text{readyPods}}_{\\text{current가 아님}}\\right\\rceil"}
+            annotatedFormula={"\\text{desired}=\\left\\lceil \\underbrace{\\frac{\\overline{\\text{usage}}/\\text{request}}{\\text{target}}}_{\\text{usageRatio, } 0.9\\sim1.1\\text{이면 유지}}\\times\\underbrace{\\text{readyPods}}_{\\text{current가 아님}}\\right\\rceil"} mobileFormula={String.raw`\begin{gathered}\text{desired}\\[8pt]=\left\lceil\begin{gathered} \underbrace{\frac{\overline{\text{usage}}/\text{request}}{\text{target}}}_{\substack{\text{usageRatio,}\\[2pt]0.9\sim1.1\text{이면 유지}}}\\[5pt]\times\underbrace{\text{readyPods}}_{\substack{\text{current가}\\[2pt]\text{아님}}}\end{gathered}\right\rceil\end{gathered}`}
             operations={[
               { expression: "\\overline{\\text{usage}}/\\text{request}", annotation: ["네 Pod 400m ÷ 500m = 80%다.", "Ready가 아니거나 지표가 없는 Pod는 평균에서 뺀다."] },
               { expression: "\\div\\ \\text{target}", annotation: ["80% ÷ 50% = 1.6이다.", "0.9 ≤ ratio ≤ 1.1이면 current를 그대로 돌려준다."] },

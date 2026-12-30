@@ -23,7 +23,7 @@ export default function Coverage() {
 D_{Z,S,256}&=\underbrace{\{x:g(x)=Z,\ c(x)=S,\ r(x)=256\}}_{\text{generator-Z · social codec · 256 px 파일 60개}},\\
 U_{Z,S,256}&=\underbrace{\{\operatorname{group}(x):x\in D_{Z,S,256}\}}_{\text{각 파일을 원본 group으로 되돌린 집합}},\\
 N_{Z,S,256}&=\underbrace{|\operatorname{unique}(U_{Z,S,256})|}_{\text{중복을 지운 독립 원본 수}}=10.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}D_{Z,S,256}=\\[8pt]\underbrace{\left\{\begin{gathered}x:g(x)=Z,\ c(x)=S,\\[4pt]r(x)=256\end{gathered}\right\}}_{\substack{\text{generator-Z · social codec ·}\\[2pt]\text{256 px 파일 60개}}},\\[9pt]U_{Z,S,256}=\\[8pt]\underbrace{\{\operatorname{group}(x):x\in D_{Z,S,256}\}}_{\substack{\text{각 파일을 원본 group으로}\\[2pt]\text{되돌린 집합}}},\\[9pt]N_{Z,S,256}=\\[8pt]\underbrace{|\operatorname{unique}(U_{Z,S,256})|}_{\text{중복을 지운 독립 원본 수}}\\[8pt]=10.\end{gathered}`}
         operations={[
           { expression: String.raw`D_{Z,S,256}`, annotation: ["generator-Z·social codec·256 px 조건을 만족하는 파일만 선택", "설명용 파일 수 60개"] },
           { expression: String.raw`\operatorname{group}(x)`, annotation: ["각 파일의 parent chain에서 source group ID를 읽음", "group 042-C의 여섯 crop은 같은 ID 여섯 번"] },

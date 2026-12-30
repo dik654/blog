@@ -248,6 +248,7 @@ export default function InferenceStackStandardLevelsArticle() {
           idea="앞부분이 캐시에 있으면 그만큼은 계산을 건너뛴다. 그래서 다시 계산할 양은 적중하지 않은 비율에 비례하는데, 그 적중률은 캐시의 성질이 아니라 라우팅 정책이 정한다. 돌아가며 보내면 같은 앞부분을 쓰는 요청이 복제본 수만큼 흩어져 적중률이 그 역수 수준으로 떨어지고, 캐시 위치를 보고 모으면 첫 요청을 뺀 나머지가 모두 적중한다."
           formula={String.raw`W = \lambda\,L\,(1 - h), \qquad h_{\text{RR}} \approx \frac{1}{N}, \qquad h_{\text{cache}} \approx \frac{g-1}{g}`}
           annotatedFormula={String.raw`W = \lambda\,L\,\underbrace{(1 - h)}_{\text{적중하지 않은 몫}}, \qquad \underbrace{h_{\text{RR}} \approx \frac{1}{N}}_{\text{흩뿌릴 때}}, \qquad \underbrace{h_{\text{cache}} \approx \frac{g-1}{g}}_{\text{모을 때}}`}
+          mobileFormula={String.raw`\begin{gathered}W = \lambda\,L\,\underbrace{(1 - h)}_{\text{적중하지 않은 몫}},\\[8pt]\underbrace{h_{\text{RR}} \approx \frac{1}{N}}_{\text{흩뿌릴 때}},\\[8pt]\underbrace{h_{\text{cache}} \approx \frac{g-1}{g}}_{\text{모을 때}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\lambda\,L`,

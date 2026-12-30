@@ -97,7 +97,7 @@ export default function SmoothquantActivationSmoothingArticle() {
             행렬 전체가 간격 하나를 쓰면 그 간격은 가장 큰 채널이 정하고, 작은 채널은 자기 최댓값까지만 눈금을 쓴다.
           </p>}
             formula={String.raw`L_j \approx 2^{8}\cdot\frac{m_j}{m}`}
-            annotatedFormula={String.raw`L_j \approx \underbrace{2^{8}}_{\text{8비트 전체 눈금}}\cdot\frac{\overbrace{m_j}^{\text{채널 }j\text{의 최댓값}}}{\underbrace{m}_{\text{행렬 전체 최댓값}}}`}
+            annotatedFormula={String.raw`L_j \approx \underbrace{2^{8}}_{\text{8비트 전체 눈금}}\cdot\frac{\overbrace{m_j}^{\text{채널 }j\text{의 최댓값}}}{\underbrace{m}_{\text{행렬 전체 최댓값}}}`} mobileFormula={String.raw`L_j \approx \underbrace{2^{8}}_{\substack{\text{8비트}\\[2pt]\text{전체 눈금}}}\cdot\frac{\overbrace{m_j}^{\text{채널 }j\text{의 최댓값}}}{\underbrace{m}_{\text{행렬 전체 최댓값}}}`}
             operations={[
               { expression: String.raw`m_j/m`, annotation: ["채널 j가 전체 범위에서", "차지하는 비율이다."] },
               { expression: String.raw`2^{8}\cdot m_j/m`, annotation: ["그 비율만큼의 눈금만", "채널 j의 값을 구분한다."] },

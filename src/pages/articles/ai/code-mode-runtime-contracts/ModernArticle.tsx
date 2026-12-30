@@ -154,9 +154,10 @@ export default function CodeModeRuntimeContractsArticle() {
           idea="전체 plan에서 committed receipt가 있는 effect를 빼고, unknown outcome은 조회·조정을 마친 뒤에야 retry set에 넣는다."
           formula={String.raw`E_{\mathrm{retry}}=E_{\mathrm{plan}}\setminus E_{\mathrm{committed}}`}
           annotatedFormula={String.raw`\begin{aligned}K&=\underbrace{\{e:\mathrm{receipt}(e)=\mathrm{committed}\}}_{\text{완료 receipt가 있는 effects}}\\U&=\underbrace{\{e:\mathrm{receipt}(e)=?\}}_{\text{먼저 조회할 unknown effects}}\\B&=\underbrace{K\cup U}_{\text{blind retry에서 막을 집합}}\\E_{\mathrm{retry}}&=\underbrace{E_{\mathrm{plan}}\setminus B}_{\text{미시작 effect만 선택}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}K=\underbrace{\begin{gathered}\{e:\mathrm{receipt}(e)\\[1pt]=\mathrm{committed}\}\end{gathered}}_{\text{완료 receipt가 있는 effects}}\\[14pt]U=\underbrace{\{e:\mathrm{receipt}(e)=?\}}_{\substack{\text{먼저 조회할}\\[2pt]\text{unknown effects}}}\\[14pt]B=\underbrace{K\cup U}_{\text{blind retry에서 막을 집합}}\\[14pt]E_{\mathrm{retry}}=\underbrace{E_{\mathrm{plan}}\setminus B}_{\substack{\text{미시작 effect만}\\[2pt]\text{선택}}}\end{gathered}`}
           operations={[
             {
-              expression: String.raw`\{e:\mathrm{receipt}(e)=\mathrm{committed}\}`,
+              expression: String.raw`\begin{gathered}\{e:\mathrm{receipt}(e)\\[1pt]=\mathrm{committed}\}\end{gathered}`,
               annotation: [
                 "receipt가 완료를 증명한 effect를 모아",
                 "중복 실행 금지 집합 생성",

@@ -23,7 +23,7 @@ I_{s,t}&=\underbrace{\mathbf 1[\text{시각 }t\text{가 단계 }s\text{를 통�
 C_{\rm face}&=\underbrace{8/10}_{\text{얼굴 위치를 찾은 시각}}=0.80,\\
 C_{\rm track}&=\underbrace{7/10}_{\text{person-C로 이어진 시각}}=0.70,\\
 C_{\rm input}&=\underbrace{6/10}_{\text{detector에 도달한 시각}}=0.60.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}I_{s,t}=\\[8pt]\underbrace{\mathbf 1[\text{시각 }t\text{가 단계 }s\text{를 통과}]}_{\text{성공 1, 실패·미실행 0}},\\[9pt]C_{\rm face}=\underbrace{8/10}_{\substack{\text{얼굴 위치를}\\[2pt]\text{찾은 시각}}}=0.80,\\[9pt]C_{\rm track}=\underbrace{7/10}_{\substack{\text{person-C로}\\[2pt]\text{이어진 시각}}}=0.70,\\[9pt]C_{\rm input}=\underbrace{6/10}_{\substack{\text{detector에}\\[2pt]\text{도달한 시각}}}=0.60.\end{gathered}`}
         operations={[
           { expression: String.raw`T=10`, annotation: ["00:00부터 00:09까지 평가 시각을 먼저 선언", "뒤 단계 실패 뒤에도 분모를 10으로 유지"] },
           { expression: String.raw`\sum_t I_{s,t}`, annotation: ["각 단계의 성공 상태만 1로 합산", "NO_FACE·TRACK_SWITCH·TOO_SMALL과 not-run은 0"] },

@@ -38,7 +38,7 @@ export default function MNIST() {
             </>
           }
           formula={String.raw`N_1=784\times128+128,\qquad N_2=128\times10+10,\qquad N_\theta=N_1+N_2=101{,}770`}
-          annotatedFormula={String.raw`N_1=\underbrace{784\times128}_{\text{픽셀과 은닉값의 연결}}+\underbrace{128}_{\text{은닉 편향}}=100{,}480,\qquad N_2=\underbrace{128\times10}_{\text{은닉값과 숫자 로짓의 연결}}+\underbrace{10}_{\text{출력 편향}}=1{,}290,\qquad N_\theta=\underbrace{100{,}480+1{,}290}_{101{,}770}`}
+          annotatedFormula={String.raw`\begin{aligned}N_1&=\underbrace{784\times128}_{\text{픽셀과 은닉값의 연결}}+\underbrace{128}_{\text{은닉 편향}}=100{,}480,\\[12pt]N_2&=\underbrace{128\times10}_{\text{은닉값과 숫자 로짓의 연결}}+\underbrace{10}_{\text{출력 편향}}=1{,}290,\\[12pt]N_\theta&=\underbrace{100{,}480+1{,}290}_{101{,}770}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}N_1=\underbrace{784\times128}_{\substack{\text{픽셀과}\\[2pt]\text{은닉값의 연결}}}+\underbrace{128}_{\text{은닉 편향}}\\[8pt]=100{,}480,\\[10pt]N_2=\underbrace{128\times10}_{\substack{\text{은닉값과 숫자}\\[2pt]\text{로짓의 연결}}}+\underbrace{10}_{\text{출력 편향}}\\[8pt]=1{,}290,\\[10pt]N_\theta=\underbrace{100{,}480+1{,}290}_{101{,}770}\end{gathered}`}
           operations={[
             {
               expression: String.raw`784\times128`,

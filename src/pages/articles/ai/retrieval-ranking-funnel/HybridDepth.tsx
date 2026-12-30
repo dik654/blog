@@ -80,7 +80,7 @@ export default function HybridDepth() {
         question="Rerank depth를 top-k retrieval보다 작게 자르면 candidate recall 상한이 왜 한 번 더 줄어들 수 있을까?"
         idea={<>위에서 본 candidate recall 상한은 candidate set 전체 크기를 기준으로 삼았다. reranker가 실제로 읽는 범위를 그보다 작은 rerank depth로 자르면, 그 창 밖의 정답은 reranker 품질과 상관없이 이미 제외된 상태다.</>}
         formula={String.raw`C_q^{(k_2)}=\operatorname{front}_{k_2}(C_q),\qquad |O_q\cap R_q|\le|C_q^{(k_2)}\cap R_q|\le|C_q\cap R_q|`}
-        annotatedFormula={String.raw`\underbrace{C_q^{(k_2)}=\operatorname{front}_{k_2}(C_q)}_{\text{reranker가 실제로 읽는 상위 }k_2\text{개}},\qquad |O_q\cap R_q|\le \underbrace{|C_q^{(k_2)}\cap R_q|}_{\text{그 창 안의 정답 수}}\le|C_q\cap R_q|`}
+        annotatedFormula={String.raw`\underbrace{C_q^{(k_2)}=\operatorname{front}_{k_2}(C_q)}_{\text{reranker가 실제로 읽는 상위 }k_2\text{개}},\qquad |O_q\cap R_q|\le \underbrace{|C_q^{(k_2)}\cap R_q|}_{\text{그 창 안의 정답 수}}\le|C_q\cap R_q|`} mobileFormula={String.raw`\begin{gathered}\underbrace{C_q^{(k_2)}=\operatorname{front}_{k_2}(C_q)}_{\text{reranker가 실제로 읽는 상위 }k_2\text{개}},\\[8pt]|O_q\cap R_q|\le \underbrace{|C_q^{(k_2)}\cap R_q|}_{\substack{\text{그 창 안의}\\[2pt]\text{정답 수}}}\\[8pt]\le|C_q\cap R_q|\end{gathered}`}
         operations={[
           { expression: String.raw`C_q^{(k_2)}=\operatorname{front}_{k_2}(C_q)`, annotation: ["Fusion이 정한 순서에서 상위 k2개만 잘라", "reranker 입력 창을 만든다."] },
           { expression: String.raw`|C_q^{(k_2)}\cap R_q|\le|C_q\cap R_q|`, annotation: ["더 좁은 창 안의 정답 수는", "candidate 전체에 든 정답 수를 넘을 수 없다."] },

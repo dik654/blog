@@ -55,7 +55,7 @@ export default function Measurement() {
               =800\ \mathrm{GB/s} \\
             \rho_{\mathrm{bus}} &= \frac{B_{\mathrm{bus}}}{R_{\mathrm{line}}}
           \end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned} R_{\mathrm{line}} &= \frac{\underbrace{16\times400\ \mathrm{Gb/s}}_{\text{16 link nominal 합}}}{\underbrace{8}_{\text{bit를 byte로}}} =800\ \mathrm{GB/s} \\ \rho_{\mathrm{bus}} &= \frac{\underbrace{B_{\mathrm{bus}}}_{\text{직접 잰 busbw}}}{\underbrace{R_{\mathrm{line}}}_{\text{line rate 기준}}} \end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned} R_{\mathrm{line}} &= \frac{\underbrace{16\times400\ \mathrm{Gb/s}}_{\text{16 link nominal 합}}}{\underbrace{8}_{\text{bit를 byte로}}} =800\ \mathrm{GB/s} \\ \rho_{\mathrm{bus}} &= \frac{\underbrace{B_{\mathrm{bus}}}_{\text{직접 잰 busbw}}}{\underbrace{R_{\mathrm{line}}}_{\text{line rate 기준}}} \end{aligned}`} mobileFormula={String.raw`\begin{gathered}R_{\mathrm{line}} = \frac{\underbrace{16\times400\ \mathrm{Gb/s}}_{\text{16 link nominal 합}}}{\underbrace{8}_{\text{bit를 byte로}}}\\[8pt]=800\ \mathrm{GB/s}\\[12pt]\rho_{\mathrm{bus}} = \frac{\underbrace{B_{\mathrm{bus}}}_{\text{직접 잰 busbw}}}{\underbrace{R_{\mathrm{line}}}_{\text{line rate 기준}}}\end{gathered}`}
           operations={[
           { expression: String.raw`\frac{16\times400\ \mathrm{Gb/s}}{8}`, annotation: ["논리 링크 16개의 표시 속도를 더하고", "8로 나눠 초당 바이트로 환산한다", "6400 Gb/s → 800 GB/s"] },
           { expression: String.raw`\frac{B_{\mathrm{bus}}}{R_{\mathrm{line}}}`, annotation: ["all-reduce의 busbw를 합산 속도로 나눈다", "가정한 값이 700GB/s이면 700÷800 = 0.875", "이 비율은 실제 선로 이용률과 다르다"] },

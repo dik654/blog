@@ -52,7 +52,7 @@ export default function Overview() {
           </>
         }
         formula={String.raw`\begin{aligned}F(x)&=H(x)-x\\y=H(x)&=x+F(x)\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}F(x)&=\underbrace{H(x)-x}_{\text{입력 대비 변화량만}}\\y=H(x)&=\underbrace{x}_{\text{shortcut}}+\underbrace{F(x)}_{\text{conv branch가 더하는 update}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}F(x)&=\underbrace{H(x)-x}_{\text{입력 대비 변화량만}}\\y=H(x)&=\underbrace{x}_{\text{shortcut}}+\underbrace{F(x)}_{\text{conv branch가 더하는 update}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}F(x)=\underbrace{H(x)-x}_{\text{입력 대비 변화량만}}\\[8pt]y=H(x)\\[8pt]=\underbrace{x}_{\text{shortcut}}+\underbrace{F(x)}_{\substack{\text{conv branch가}\\[2pt]\text{더하는 update}}}\end{gathered}`}
         operations={[
           { expression: String.raw`H(x)-x`, annotation: ["block이 표현하려는 H(x)에서 입력 x를 빼면","conv·norm·activation이 배울 몫이","'입력에 얼마를 더할지'로 좁아진다."] },
           { expression: String.raw`x+F(x)`, annotation: ["shortcut으로 넘어온 x에 residual branch 출력을","element-wise로 더한다. F(x)=0이면 y=x라서","identity가 parameterization 안에 바로 들어 있다"] },

@@ -88,6 +88,7 @@ export default function ClaudeCodePermissionsArticle() {
           }
           formula={String.raw`D(c)=\begin{cases}\mathrm{deny}&m_d(c)\\\mathrm{ask}&\neg m_d(c)\land m_q(c)\\\mathrm{allow}&\neg m_d(c)\land\neg m_q(c)\land m_a(c)\end{cases}`}
           annotatedFormula={String.raw`\begin{aligned}\underbrace{m_d(c)}_{\text{먼저 검사}}&\Rightarrow\mathrm{deny}\\\underbrace{\neg m_d(c)}_{\text{deny 없음}}\land m_q(c)&\Rightarrow\mathrm{ask}\\\neg m_d(c)\land\neg m_q(c)&\Rightarrow\text{allow 검사}\\\underbrace{m_a(c)}_{\text{allow match}}&\Rightarrow\mathrm{allow}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{m_d(c)}_{\text{먼저 검사}}\Rightarrow\mathrm{deny}\\[14pt]\underbrace{\neg m_d(c)}_{\text{deny 없음}}\land m_q(c)\Rightarrow\mathrm{ask}\\[14pt]\neg m_d(c)\land\neg m_q(c)\\[1pt]\Rightarrow\text{allow 검사}\\[4pt]\underbrace{m_a(c)}_{\text{allow match}}\Rightarrow\mathrm{allow}\end{gathered}`}
           operations={[
             {
               expression: String.raw`m_d(c)`,

@@ -70,7 +70,7 @@ export default function AutoregressiveGenerativeModelsArticle() {
             </p>
           }
           formula={String.raw`\begin{aligned}q_t&=p_\theta(x_t\mid x_{<t})\\p_\theta(x_{1:T})&=\prod_{t=1}^{T}q_t\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}q_1&=\underbrace{p_\theta(x_1)}_{\text{첫 event 확률}}\\q_t&=\underbrace{p_\theta(x_t\mid x_{<t})}_{\text{prefix 뒤 다음 event}}\\p_\theta(x_{1:T})&=\underbrace{\prod_{t=1}^{T}q_t}_{\text{같은 sequence 경로라 곱함}}\\\log p_\theta(x_{1:T})&=\underbrace{\sum_{t=1}^{T}\log q_t}_{\text{확률 곱을 log 합으로}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}q_1&=\underbrace{p_\theta(x_1)}_{\text{첫 event 확률}}\\q_t&=\underbrace{p_\theta(x_t\mid x_{<t})}_{\text{prefix 뒤 다음 event}}\\p_\theta(x_{1:T})&=\underbrace{\prod_{t=1}^{T}q_t}_{\text{같은 sequence 경로라 곱함}}\\\log p_\theta(x_{1:T})&=\underbrace{\sum_{t=1}^{T}\log q_t}_{\text{확률 곱을 log 합으로}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}q_1=\underbrace{p_\theta(x_1)}_{\text{첫 event 확률}}\\[8pt]q_t=\underbrace{p_\theta(x_t\mid x_{<t})}_{\text{prefix 뒤 다음 event}}\\[8pt]p_\theta(x_{1:T})=\underbrace{\prod_{t=1}^{T}q_t}_{\substack{\text{같은 sequence}\\[2pt]\text{경로라 곱함}}}\\[8pt]\log p_\theta(x_{1:T})=\underbrace{\sum_{t=1}^{T}\log q_t}_{\substack{\text{확률 곱을}\\[2pt]\text{log 합으로}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`p(x_1)p(x_2\mid x_1)`,

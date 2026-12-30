@@ -140,7 +140,7 @@ export default function PruningRecoveryDeploymentArticle() {
             </p>
           }
           formula={String.raw`\widetilde U_{t+1}=\operatorname{OptUpdate}(U_t,g_t),\quad \widetilde W_{t+1}=W_t-\eta\,\Delta(\widetilde U_{t+1}),\quad W_{t+1}=M\odot\widetilde W_{t+1},\quad U_{t+1}=M\odot\widetilde U_{t+1}`}
-          annotatedFormula={String.raw`\begin{aligned}\widetilde U_{t+1}&=\underbrace{\operatorname{OptUpdate}(U_t,g_t)}_{\text{momentum·moment 후보 갱신}}\\\widetilde W_{t+1}&=\underbrace{W_t-\eta\,\Delta(\widetilde U_{t+1})}_{\text{state 후보로 만든 일반 optimizer 후보 weight}}\\W_{t+1}&=\underbrace{M\odot\widetilde W_{t+1}}_{\text{제거 위치를 다시 0으로 projection}}\\U_{t+1}&=\underbrace{M\odot\widetilde U_{t+1}}_{\text{state의 제거 위치도 0으로 봉인}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\widetilde U_{t+1}&=\underbrace{\operatorname{OptUpdate}(U_t,g_t)}_{\text{momentum·moment 후보 갱신}}\\\widetilde W_{t+1}&=\underbrace{W_t-\eta\,\Delta(\widetilde U_{t+1})}_{\text{state 후보로 만든 일반 optimizer 후보 weight}}\\W_{t+1}&=\underbrace{M\odot\widetilde W_{t+1}}_{\text{제거 위치를 다시 0으로 projection}}\\U_{t+1}&=\underbrace{M\odot\widetilde U_{t+1}}_{\text{state의 제거 위치도 0으로 봉인}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widetilde U_{t+1}=\underbrace{\operatorname{OptUpdate}(U_t,g_t)}_{\substack{\text{momentum·moment}\\[2pt]\text{후보 갱신}}}\\[9pt]\widetilde W_{t+1}=\underbrace{W_t-\eta\,\Delta(\widetilde U_{t+1})}_{\substack{\text{state 후보로 만든}\\[2pt]\text{일반 optimizer 후보 weight}}}\\[9pt]W_{t+1}=\underbrace{M\odot\widetilde W_{t+1}}_{\substack{\text{제거 위치를 다시}\\[2pt]\text{0으로 projection}}}\\[9pt]U_{t+1}=\underbrace{M\odot\widetilde U_{t+1}}_{\substack{\text{state의 제거 위치도}\\[2pt]\text{0으로 봉인}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`W_t-\eta\,\Delta(\widetilde U)`,
@@ -207,7 +207,7 @@ export default function PruningRecoveryDeploymentArticle() {
             </p>
           }
           formula={String.raw`S_{end}\le[(1-f)+f/S_{sparse}]^{-1}`}
-          annotatedFormula={String.raw`\begin{aligned}T_{fixed}&=\underbrace{1-f}_{\text{sparse tactic 밖의 변하지 않는 시간}}\\T_{sparse}'&=\underbrace{f/S_{sparse}}_{\text{적용 구간만 kernel speedup으로 단축}}\\S_{end}&=\underbrace{1/(T_{fixed}+T_{sparse}')}_{\text{두 실행 시간을 합친 전체 speedup}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}T_{fixed}&=\underbrace{1-f}_{\text{sparse tactic 밖의 변하지 않는 시간}}\\T_{sparse}'&=\underbrace{f/S_{sparse}}_{\text{적용 구간만 kernel speedup으로 단축}}\\S_{end}&=\underbrace{1/(T_{fixed}+T_{sparse}')}_{\text{두 실행 시간을 합친 전체 speedup}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}T_{fixed}=\underbrace{1-f}_{\substack{\text{sparse tactic 밖의}\\[2pt]\text{변하지 않는 시간}}}\\[9pt]T_{sparse}'=\underbrace{f/S_{sparse}}_{\substack{\text{적용 구간만}\\[2pt]\text{kernel speedup으로 단축}}}\\[9pt]S_{end}=\underbrace{1/(T_{fixed}+T_{sparse}')}_{\substack{\text{두 실행 시간을 합친}\\[2pt]\text{전체 speedup}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`1-f`,

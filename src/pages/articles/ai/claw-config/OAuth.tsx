@@ -68,9 +68,10 @@ export default function OAuth() {
           idea={<>CLI가 추측하기 어려운 verifier를 먼저 만들고, authorization request에는 원문 대신 SHA-256 digest를 URL-safe 문자열로 바꾼 challenge만 보낸다. Token을 교환할 때 verifier를 내면 server가 같은 변환을 다시 계산해 비교한다.</>}
           formula={String.raw`\operatorname{challenge}=\operatorname{BASE64URL}\!\left(\operatorname{SHA256}\!\left(\operatorname{ASCII}(\operatorname{verifier})\right)\right)`}
           annotatedFormula={String.raw`\operatorname{challenge}=\underbrace{\operatorname{BASE64URL}\!\left(\underbrace{\operatorname{SHA256}\!\left(\operatorname{ASCII}(\operatorname{verifier})\right)}_{\text{verifier를 숨긴 digest}}\right)}_{\text{URL에 싣는 challenge}}`}
+          mobileFormula={String.raw`\begin{gathered}\operatorname{challenge}=\\[3pt]\underbrace{\begin{gathered}\operatorname{BASE64URL}\\[2pt]\left(\underbrace{\begin{gathered}\operatorname{SHA256}\!\bigl(\\[4pt]\operatorname{ASCII}(\operatorname{verifier})\bigr)\end{gathered}}_{\text{verifier를 숨긴 digest}}\right)\end{gathered}}_{\text{URL에 싣는 challenge}}\end{gathered}`}
           operations={[
             { expression: String.raw`\operatorname{SHA256}\!\left(\operatorname{ASCII}(\operatorname{verifier})\right)`, annotation: ["CLI만 아는 random verifier를 hash해","원문 노출 없이 미리 commit"] },
-            { expression: String.raw`\operatorname{BASE64URL}\!\left(\operatorname{SHA256}\!\left(\operatorname{ASCII}(\operatorname{verifier})\right)\right)`, annotation: ["digest를 URL-safe 문자열로 바꿔","authorization request에 실어 보냄","token 교환 때 server가 다시 계산해 비교"] },
+            { expression: String.raw`\begin{gathered}\operatorname{BASE64URL}\!\bigl(\\[2pt]\operatorname{SHA256}\!\bigl(\\[2pt]\operatorname{ASCII}(\operatorname{verifier})\bigr)\bigr)\end{gathered}`, annotation: ["digest를 URL-safe 문자열로 바꿔","authorization request에 실어 보냄","token 교환 때 server가 다시 계산해 비교"] },
           ]}
           terms={[
             { symbol: "verifier", name: "code verifier", description: "login attempt마다 CSPRNG로 새로 만드는 비밀 문자열이다." },

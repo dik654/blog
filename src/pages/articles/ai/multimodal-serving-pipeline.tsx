@@ -139,6 +139,7 @@ export default function MultimodalServingPipelineArticle() {
             idea={<p>K와 V 두 벌을 층마다, KV head마다, head 차원 길이만큼 저장하고 원소 하나가 2 byte다.</p>}
             formula={String.raw`b_{\text{tok}} = 2 \times L \times H_{kv} \times d \times s`}
             annotatedFormula={String.raw`b_{\text{tok}} = \underbrace{2}_{\text{K와 V}} \times \underbrace{L}_{\text{층 수 }28} \times \underbrace{H_{kv}}_{\text{KV head }4} \times \underbrace{d}_{\text{head 차원 }128} \times \underbrace{s}_{\text{BF16 }2\text{ byte}}`}
+            mobileFormula={String.raw`\begin{gathered}b_{\text{tok}} = \underbrace{2}_{\text{K와 V}} \times \underbrace{L}_{\text{층 수 }28}\\[8pt]\times \underbrace{H_{kv}}_{\text{KV head }4} \times \underbrace{d}_{\text{head 차원 }128}\\[8pt]\times \underbrace{s}_{\text{BF16 }2\text{ byte}}\end{gathered}`}
             operations={[
               { expression: String.raw`2 \times L`, annotation: ["K와 V를", "28층에 하나씩 둔다"] },
               { expression: String.raw`H_{kv} \times d`, annotation: ["GQA라 query head 28개가 아니라", "KV head 4개만 저장한다"] },

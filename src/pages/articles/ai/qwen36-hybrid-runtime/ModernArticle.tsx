@@ -178,6 +178,7 @@ M_{runtime}&=\underbrace{M_W}_{\text{모든 request가 공유}}
  +\underbrace{\sum_{r=1}^{N}m_r}_{\text{active request별 state 합산}}
  +\underbrace{M_{work}}_{\substack{\text{kernel·graph·allocator}\\\text{실측 overhead}}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}m_r=\underbrace{M_{KV}(T_r)}_{\substack{\text{request }r\text{의 길이에}\\[2pt]\text{따라 증가}}}\\[8pt]{}+\underbrace{M_\Delta}_{\substack{\text{길이와 무관하지만}\\[2pt]\text{request마다 필요}}}\\[9pt]M_{runtime}=\underbrace{M_W}_{\text{모든 request가 공유}}\\[8pt]{}+\underbrace{\sum_{r=1}^{N}m_r}_{\text{active request별 state 합산}}\\[8pt]{}+\underbrace{M_{work}}_{\substack{\text{kernel·graph·allocator}\\[2pt]\text{실측 overhead}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`M_{KV}(T_r)`,
@@ -341,6 +342,7 @@ G_a&=\operatorname{commit}\!\left(
  \underbrace{C_a}_{\text{local history}}\right)\\
 \text{rollback}&=\underbrace{\operatorname{discard}(KV_{>a},S_{>a},C_{>a})}_{\substack{\text{승인 뒤의 임시 분기를}\\\text{세 state에서 함께 제거}}}
 \end{aligned}`}
+            mobileFormula={String.raw`\begin{gathered}a=\underbrace{\operatorname{verify}(\text{draft})}_{\substack{\text{target이 승인한}\\[2pt]\text{연속 prefix 길이}}}\\[9pt]G_a=\operatorname{commit}\!\Big(\\[8pt]\underbrace{KV_{:a}}_{\text{Attention 기록}}, \underbrace{S_a}_{\text{Delta matrix}},\\[8pt]\underbrace{C_a}_{\text{local history}}\Big)\\[9pt]\text{rollback}\\[8pt]=\underbrace{\begin{gathered}\operatorname{discard}(\\[8pt]KV_{>a},S_{>a},C_{>a})\end{gathered}}_{\substack{\text{승인 뒤의 임시 분기를}\\[2pt]\text{세 state에서 함께 제거}}}\end{gathered}`}
             operations={[
               {
                 expression: String.raw`\operatorname{verify}(\text{draft})`,

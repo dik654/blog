@@ -97,7 +97,7 @@ export default function ModelArtifactRegistryArticle() {
               backend metadata가 복구됐는지부터 보고, 필수 파일마다 존재·읽기·digest·schema를 검사한다. 하나라도 거짓이면 전체 판정도 거짓이다.</p>
           }
           formula={String.raw`Q_{replay}=Q_{meta}\land\bigwedge_{a\in A_{req}}(E_a\land R_a\land D_a\land S_a)`}
-          annotatedFormula={String.raw`\begin{aligned}q_a&=\underbrace{E_a\land R_a\land D_a\land S_a}_{\text{파일 a의 존재·읽기·digest·schema 검사}}\\q_A&=\underbrace{\bigwedge_{a\in A_{req}}q_a}_{\text{필수 파일 전체를 AND}}\\Q_{replay}&=\underbrace{Q_{meta}\land q_A}_{\text{metadata와 실제 object를 공동 판정}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}q_a&=\underbrace{E_a\land R_a\land D_a\land S_a}_{\text{파일 a의 존재·읽기·digest·schema 검사}}\\q_A&=\underbrace{\bigwedge_{a\in A_{req}}q_a}_{\text{필수 파일 전체를 AND}}\\Q_{replay}&=\underbrace{Q_{meta}\land q_A}_{\text{metadata와 실제 object를 공동 판정}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}q_a=\underbrace{E_a\land R_a\land D_a\land S_a}_{\substack{\text{파일 a의}\\[2pt]\text{존재·읽기·digest·schema 검사}}}\\[9pt]q_A=\underbrace{\bigwedge_{a\in A_{req}}q_a}_{\text{필수 파일 전체를 AND}}\\[9pt]Q_{replay}=\underbrace{Q_{meta}\land q_A}_{\substack{\text{metadata와 실제 object를}\\[2pt]\text{공동 판정}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`E_a\land R_a\land D_a\land S_a`,
@@ -190,7 +190,7 @@ export default function ModelArtifactRegistryArticle() {
             </p>
           }
           formula={String.raw`v^*=resolve(m,\alpha,t),\quad \rho=(m,\alpha,v^*,d,p,h,t)`}
-          annotatedFormula={String.raw`\begin{aligned}v^*&=\underbrace{resolve(m,\alpha,t)}_{\text{승인 시각의 별명을 고정 버전으로 해석}}\\q_d&=\underbrace{\mathbf1[H(B_{v^*})=d]}_{\text{실제 bundle bytes를 기록 digest와 비교}}\\\rho&=\underbrace{(m,\alpha,v^*,d,p,h,t)}_{\text{선택·내용·정책·승인자·시각을 한 기록으로 고정}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}v^*&=\underbrace{resolve(m,\alpha,t)}_{\text{승인 시각의 별명을 고정 버전으로 해석}}\\q_d&=\underbrace{\mathbf1[H(B_{v^*})=d]}_{\text{실제 bundle bytes를 기록 digest와 비교}}\\\rho&=\underbrace{(m,\alpha,v^*,d,p,h,t)}_{\text{선택·내용·정책·승인자·시각을 한 기록으로 고정}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}v^*=\underbrace{resolve(m,\alpha,t)}_{\substack{\text{승인 시각의 별명을}\\[2pt]\text{고정 버전으로 해석}}}\\[9pt]q_d=\underbrace{\mathbf1[H(B_{v^*})=d]}_{\substack{\text{실제 bundle bytes를}\\[2pt]\text{기록 digest와 비교}}}\\[9pt]\rho=\underbrace{(m,\alpha,v^*,d,p,h,t)}_{\substack{\text{선택·내용·정책·승인자·시각을}\\[2pt]\text{한 기록으로 고정}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`resolve(m,\alpha,t)`,
@@ -299,7 +299,7 @@ promotion_receipt = {
             </p>
           }
           formula={String.raw`Q_{serve}=Q_v\land Q_b\land Q_c\land Q_g\land Q_{smoke}`}
-          annotatedFormula={String.raw`\begin{aligned}Q_v&=\underbrace{\mathbf1[v_{run}=v_{approved}]}_{\text{실행 버전과 승인 버전 비교}}\\Q_bQ_cQ_g&=\underbrace{\mathbf1[d_b=d_b^*]\mathbf1[d_c=d_c^*]\mathbf1[d_g=d_g^*]}_{\text{bundle·container·config digest 비교}}\\Q_{serve}&=\underbrace{Q_v\land Q_b\land Q_c\land Q_g\land Q_{smoke}}_{\text{identity와 실제 예측을 모두 통과}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}Q_v&=\underbrace{\mathbf1[v_{run}=v_{approved}]}_{\text{실행 버전과 승인 버전 비교}}\\Q_bQ_cQ_g&=\underbrace{\mathbf1[d_b=d_b^*]\mathbf1[d_c=d_c^*]\mathbf1[d_g=d_g^*]}_{\text{bundle·container·config digest 비교}}\\Q_{serve}&=\underbrace{Q_v\land Q_b\land Q_c\land Q_g\land Q_{smoke}}_{\text{identity와 실제 예측을 모두 통과}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}Q_v=\underbrace{\mathbf1[v_{run}=v_{approved}]}_{\substack{\text{실행 버전과}\\[2pt]\text{승인 버전 비교}}}\\[9pt]Q_bQ_cQ_g=\\[8pt]\underbrace{\mathbf1[d_b{=}d_b^*]\mathbf1[d_c{=}d_c^*]\mathbf1[d_g{=}d_g^*]}_{\substack{\text{bundle·container·config}\\[2pt]\text{digest 비교}}}\\[9pt]Q_{serve}=\\[8pt]\underbrace{\begin{gathered}Q_v\land Q_b\land Q_c\\[8pt]\land Q_g\land Q_{smoke}\end{gathered}}_{\substack{\text{identity와 실제 예측을}\\[2pt]\text{모두 통과}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mathbf1[v_{run}=v_{approved}]`,

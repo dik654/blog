@@ -73,7 +73,7 @@ export default function StructuredPruningArticle() {
             </p>
           }
           formula={String.raw`C\approx2Td_{in}d_{out},\quad C'/C\approx\alpha\beta`}
-          annotatedFormula={String.raw`\begin{aligned}C&=\underbrace{2T d_{in}d_{out}}_{\text{모든 token·input·output 곱과 합}}\\d'_{in}&=\underbrace{\alpha d_{in}}_{\text{남긴 input width}}\\d'_{out}&=\underbrace{\beta d_{out}}_{\text{남긴 output width}}\\\frac{C'}{C}&=\underbrace{\alpha\beta}_{\text{두 축 축소 효과를 곱함}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}C&=\underbrace{2T d_{in}d_{out}}_{\text{모든 token·input·output 곱과 합}}\\d'_{in}&=\underbrace{\alpha d_{in}}_{\text{남긴 input width}}\\d'_{out}&=\underbrace{\beta d_{out}}_{\text{남긴 output width}}\\\frac{C'}{C}&=\underbrace{\alpha\beta}_{\text{두 축 축소 효과를 곱함}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}C=\underbrace{2T d_{in}d_{out}}_{\substack{\text{모든 token·input·output}\\[2pt]\text{곱과 합}}}\\[9pt]d'_{in}=\underbrace{\alpha d_{in}}_{\text{남긴 input width}}\\[9pt]d'_{out}=\underbrace{\beta d_{out}}_{\text{남긴 output width}}\\[9pt]\frac{C'}{C}=\underbrace{\alpha\beta}_{\text{두 축 축소 효과를 곱함}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`2Td_{in}d_{out}`,
@@ -132,7 +132,7 @@ export default function StructuredPruningArticle() {
             </p>
           }
           formula={String.raw`\forall g\in\mathcal G_M:\ \sum_{i\in g}M_i=N`}
-          annotatedFormula={String.raw`\begin{aligned}\mathcal G_M&=\underbrace{\operatorname{groups}(M,\text{axis},M)}_{\text{kernel 축에서 local 묶음 생성}}\\k_g&=\underbrace{\sum_{i\in g}M_i}_{\text{각 묶음의 남은 weight 수}}\\\text{eligible}&=\underbrace{\bigwedge_{g\in\mathcal G_M}[k_g=N]}_{\text{모든 묶음이 규칙을 만족해야 승인}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\mathcal G_M&=\underbrace{\operatorname{groups}(M,\text{axis},M)}_{\text{kernel 축에서 local 묶음 생성}}\\k_g&=\underbrace{\sum_{i\in g}M_i}_{\text{각 묶음의 남은 weight 수}}\\\text{eligible}&=\underbrace{\bigwedge_{g\in\mathcal G_M}[k_g=N]}_{\text{모든 묶음이 규칙을 만족해야 승인}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mathcal G_M=\underbrace{\operatorname{groups}(M,\text{axis},M)}_{\text{kernel 축에서 local 묶음 생성}}\\[9pt]k_g=\underbrace{\sum_{i\in g}M_i}_{\text{각 묶음의 남은 weight 수}}\\[9pt]\text{eligible}=\underbrace{\bigwedge_{g\in\mathcal G_M}[k_g=N]}_{\substack{\text{모든 묶음이 규칙을}\\[2pt]\text{만족해야 승인}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\operatorname{groups}(M,\text{axis},M)`,

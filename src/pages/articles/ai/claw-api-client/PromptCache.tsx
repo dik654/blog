@@ -128,6 +128,7 @@ export default function PromptCache() {
           idea={<>요청 수가 아니라 token 종류별 단가를 곱한다. Cache가 없어 모든 prefix token이 일반 input이었을 때의 비용과, 실제 creation·read·uncached input 비용의 차이를 같은 가격표 version에서 비교한다.</>}
           formula={String.raw`\begin{aligned}C_{\mathrm{actual}}&=p_uU+p_wW+p_rR+p_oO\\S&=C_{\mathrm{baseline}}-C_{\mathrm{actual}}\end{aligned}`}
           annotatedFormula={String.raw`\begin{aligned}C_{\mathrm{actual}}&=\underbrace{p_uU}_{\text{일반 input}}+\underbrace{p_wW}_{\text{cache 쓰기}}+\underbrace{p_rR}_{\text{cache 읽기}}+\underbrace{p_oO}_{\text{output}}\\S&=\underbrace{C_{\mathrm{baseline}}-C_{\mathrm{actual}}}_{\text{cache가 아낀 비용}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}C_{\mathrm{actual}}=\underbrace{p_uU}_{\text{일반 input}}+\underbrace{p_wW}_{\text{cache 쓰기}}\\[8pt]{}+\underbrace{p_rR}_{\text{cache 읽기}}+\underbrace{p_oO}_{\text{output}}\\[9pt]S=\underbrace{C_{\mathrm{baseline}}-C_{\mathrm{actual}}}_{\text{cache가 아낀 비용}}\end{gathered}`}
           operations={[
             { expression: String.raw`p_uU+p_wW+p_rR+p_oO`, annotation: ["usage field의 token 종류별 수에", "같은 가격표 version의 단가를 곱해", "실제로 낸 비용을 합산한다"] },
             { expression: String.raw`C_{\mathrm{baseline}}-C_{\mathrm{actual}}`, annotation: ["모든 prefix가 일반 input이었을 비용에서", "실제 비용을 빼 절감액을 구한다", "request hit rate가 아닌 token 가중 비교"] },

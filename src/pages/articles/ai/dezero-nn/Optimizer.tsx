@@ -35,7 +35,7 @@ export default function Optimizer({ onCodeRef }: { onCodeRef: (key: string, ref:
 \theta_{t+1}&=\theta_t-\underbrace{\eta g_t}_{\text{gradient 반대로 이동}},\\
 \theta_t=2,\ \eta=0.1,\ g_t=0.5
 &\Rightarrow \theta_{t+1}=1.95.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\theta_{t+1}=\theta_t-\underbrace{\eta g_t}_{\text{gradient 반대로 이동}},\\[9pt]\theta_t=2,\ \eta=0.1,\ g_t=0.5\\[8pt]\Rightarrow \theta_{t+1}=1.95.\end{gathered}`}
         operations={[
           { expression: String.raw`\eta g_t`, annotation: ["loss가 가장 빨리 커지는 방향 g_t에 η를 곱해","그 반대로 뺌: η=0.1, g_t=0.5면 0.05 감소","θ=2 → 1.95"] },
         ]}

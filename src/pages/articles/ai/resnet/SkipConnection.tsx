@@ -39,7 +39,7 @@ export default function SkipConnection() {
           </>
         }
         formula={String.raw`\frac{\partial\mathcal L}{\partial x}=\frac{\partial\mathcal L}{\partial y}\left(I+J_F(x)\right)`}
-        annotatedFormula={String.raw`\frac{\partial\mathcal L}{\partial x}=\underbrace{\frac{\partial\mathcal L}{\partial y}}_{\text{뒤에서 온 gradient}}\left(\underbrace{I}_{\text{shortcut 경로}}+\underbrace{J_F(x)}_{\text{residual branch 경로}}\right)`}
+        annotatedFormula={String.raw`\frac{\partial\mathcal L}{\partial x}=\underbrace{\frac{\partial\mathcal L}{\partial y}}_{\text{뒤에서 온 gradient}}\left(\underbrace{I}_{\text{shortcut 경로}}+\underbrace{J_F(x)}_{\text{residual branch 경로}}\right)`} mobileFormula={String.raw`\begin{gathered}\frac{\partial\mathcal L}{\partial x}=\underbrace{\frac{\partial\mathcal L}{\partial y}}_{\substack{\text{뒤에서 온}\\[2pt]\text{gradient}}}\\[8pt]\left(\underbrace{I}_{\substack{\text{shortcut}\\[2pt]\text{경로}}}+\underbrace{J_F(x)}_{\substack{\text{residual}\\[2pt]\text{branch 경로}}}\right)\end{gathered}`}
         operations={[
           { expression: String.raw`I+J_F(x)`, annotation: ["y=x+F(x)를 x로 미분하면 parameter 없는","shortcut의 I와 residual branch의 Jacobian이","더해진다. J_F가 작아도 I는 남는다"] },
           { expression: String.raw`\frac{\partial\mathcal L}{\partial y}\left(I+J_F(x)\right)`, annotation: ["block output에 도착한 upstream gradient가","두 경로의 합을 통과해 앞 block으로 간다.","J_F만 연속으로 곱해지는 경로가 아니게 된다"] },
@@ -87,7 +87,7 @@ export default function SkipConnection() {
           </>
         }
         formula={String.raw`x_L=x_l+\sum_{i=l}^{L-1}F_i(x_i)`}
-        annotatedFormula={String.raw`x_L=\underbrace{x_l}_{\text{시작 state 그대로}}+\underbrace{\sum_{i=l}^{L-1}F_i(x_i)}_{\text{중간 block update의 합}}`}
+        annotatedFormula={String.raw`x_L=\underbrace{x_l}_{\text{시작 state 그대로}}+\underbrace{\sum_{i=l}^{L-1}F_i(x_i)}_{\text{중간 block update의 합}}`} mobileFormula={String.raw`x_L=\underbrace{x_l}_{\substack{\text{시작 state}\\[2pt]\text{그대로}}}+\underbrace{\sum_{i=l}^{L-1}F_i(x_i)}_{\substack{\text{중간 block}\\[2pt]\text{update의 합}}}`}
         operations={[
           { expression: String.raw`\sum_{i=l}^{L-1}F_i(x_i)`, annotation: ["x_{l+1}=x_l+F_l(x_l)을 L까지 연속 대입하면","중간 residual branch들의 출력이 곱이 아니라","합으로 쌓인다."] },
           { expression: String.raw`x_l+\sum_{i=l}^{L-1}F_i(x_i)`, annotation: ["먼 state x_L이 시작 state x_l을 그대로 품으므로","representation과 gradient에 짧은 경로가 생긴다.","identity shortcut이 유지될 때만 이 형태다"] },

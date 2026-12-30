@@ -30,7 +30,7 @@ y&=x^2+x^2,\\
 &=2x+2x,\\
 x=3&\Rightarrow \frac{\partial y}{\partial x}=12.
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}y&=\underbrace{x^2}_{\text{branch 1}}+\underbrace{x^2}_{\text{branch 2}},\\\frac{\partial y}{\partial x}&=\underbrace{\frac{\partial x^2}{\partial x}}_{\text{branch 1 기여}}+\underbrace{\frac{\partial x^2}{\partial x}}_{\text{branch 2 기여}}\\&=\underbrace{2x+2x,}_{\text{두 cotangent 합산}}\\x=3&\Rightarrow \underbrace{\frac{\partial y}{\partial x}=12.}_{\text{6+6, 덮어쓰면 6}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}y&=\underbrace{x^2}_{\text{branch 1}}+\underbrace{x^2}_{\text{branch 2}},\\\frac{\partial y}{\partial x}&=\underbrace{\frac{\partial x^2}{\partial x}}_{\text{branch 1 기여}}+\underbrace{\frac{\partial x^2}{\partial x}}_{\text{branch 2 기여}}\\&=\underbrace{2x+2x,}_{\text{두 cotangent 합산}}\\x=3&\Rightarrow \underbrace{\frac{\partial y}{\partial x}=12.}_{\text{6+6, 덮어쓰면 6}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}y=\underbrace{x^2}_{\text{branch 1}}+\underbrace{x^2}_{\text{branch 2}},\\[9pt]\frac{\partial y}{\partial x}=\underbrace{\frac{\partial x^2}{\partial x}}_{\substack{\text{branch 1}\\[2pt]\text{기여}}}+\underbrace{\frac{\partial x^2}{\partial x}}_{\substack{\text{branch 2}\\[2pt]\text{기여}}}\\[9pt]=\underbrace{2x+2x,}_{\text{두 cotangent 합산}}\\[9pt]x=3\Rightarrow \underbrace{\frac{\partial y}{\partial x}=12.}_{\text{6+6, 덮어쓰면 6}}\end{gathered}`}
         operations={[
           { expression: String.raw`x^2+x^2`, annotation: ["같은 Variable x가 두 제곱 branch에", "함께 쓰여 역전파 경로가 둘로 갈린다"] },
           { expression: String.raw`\frac{\partial x^2}{\partial x}+\frac{\partial x^2}{\partial x}`, annotation: ["Add의 backward가 seed 1을 두 입력에", "그대로 보내 branch마다 따로 미분"] },

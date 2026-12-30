@@ -45,6 +45,7 @@ P_{\mathrm{attainable}}&\le\min\!\left(P_{\mathrm{peak}},\ I\,B_{\mathrm{mem}}\r
 I&=\frac{\underbrace{F}_{\text{수행한 FLOP}}}{\underbrace{Q}_{\text{옮긴 byte}}}\\
 P_{\mathrm{attainable}}&\le\min\!\left(\underbrace{P_{\mathrm{peak}}}_{\text{연산 장치 상한}},\ \underbrace{I\,B_{\mathrm{mem}}}_{\text{HBM이 주는 상한}}\right)
 \end{aligned}`}
+            mobileFormula={String.raw`\begin{gathered}I=\frac{\underbrace{F}_{\text{수행한 FLOP}}}{\underbrace{Q}_{\text{옮긴 byte}}}\\[9pt]P_{\mathrm{attainable}}\le\min\!\Big(\\[8pt]\underbrace{P_{\mathrm{peak}}}_{\substack{\text{연산 장치}\\[2pt]\text{상한}}},\ \underbrace{I\,B_{\mathrm{mem}}}_{\substack{\text{HBM이 주는}\\[2pt]\text{상한}}}\Big)\end{gathered}`}
             operations={[
               { expression: String.raw`\frac{F}{Q}`, annotation: ["kernel이 옮긴 byte마다 수행한 연산량","단위 FLOP/byte, byte 재사용이 클수록 큼"] },
               { expression: String.raw`P_{\mathrm{peak}}`, annotation: ["실제 dtype·shape에서 낼 수 있는","연산 장치의 FLOP/s 상한"] },

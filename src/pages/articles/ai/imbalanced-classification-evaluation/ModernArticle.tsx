@@ -147,7 +147,7 @@ export default function ImbalancedClassificationEvaluationArticle() {
             <p>Population을 1로 정규화하면 expected TP는 π·TPR, FP는 (1−π)·FPR이다. 이 두 count를 precision 식에 넣는다.</p>
           }
           formula={String.raw`P(\pi)=\frac{\pi\,TPR}{\pi\,TPR+(1-\pi)FPR}`}
-          annotatedFormula={String.raw`\begin{aligned}TP(\pi)&=\underbrace{\pi\,TPR}_{\text{positive base rate에 탐지율 적용}}\\FP(\pi)&=\underbrace{(1-\pi)FPR}_{\text{negative base rate에 오탐률 적용}}\\P(\pi)&=\underbrace{TP(\pi)/(TP(\pi)+FP(\pi))}_{\text{예상 alert 중 true 비율 계산}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}TP(\pi)&=\underbrace{\pi\,TPR}_{\text{positive base rate에 탐지율 적용}}\\FP(\pi)&=\underbrace{(1-\pi)FPR}_{\text{negative base rate에 오탐률 적용}}\\P(\pi)&=\underbrace{TP(\pi)/(TP(\pi)+FP(\pi))}_{\text{예상 alert 중 true 비율 계산}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}TP(\pi)=\underbrace{\pi\,TPR}_{\substack{\text{positive base rate에}\\[2pt]\text{탐지율 적용}}}\\[9pt]FP(\pi)=\underbrace{(1-\pi)FPR}_{\substack{\text{negative base rate에}\\[2pt]\text{오탐률 적용}}}\\[9pt]P(\pi)\\[8pt]=\underbrace{TP(\pi)/(TP(\pi)+FP(\pi))}_{\text{예상 alert 중 true 비율 계산}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\pi\,TPR`,
@@ -217,7 +217,7 @@ export default function ImbalancedClassificationEvaluationArticle() {
             <p>bin마다 평균 predicted probability와 actual positive frequency의 차이에 절댓값을 취하고, bin 비중으로 평균한다.</p>
           }
           formula={String.raw`\begin{aligned}d_b&=|\operatorname{acc}(B_b)-\operatorname{conf}(B_b)|\\w_b&=|B_b|/N\\ECE&=\sum_b w_b d_b\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}d_b&=\underbrace{|\operatorname{freq}_+(B_b)-\operatorname{mean}_{i\in B_b}\hat p_i|}_{\substack{\text{actual frequency와}\\\text{predicted probability 차이}}}\\w_b&=\underbrace{|B_b|/N}_{\text{bin이 population에서 차지하는 비율}}\\ECE&=\underbrace{\sum_bw_bd_b}_{\text{bin gap을 population weight로 평균}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}d_b&=\underbrace{|\operatorname{freq}_+(B_b)-\operatorname{mean}_{i\in B_b}\hat p_i|}_{\substack{\text{actual frequency와}\\\text{predicted probability 차이}}}\\w_b&=\underbrace{|B_b|/N}_{\text{bin이 population에서 차지하는 비율}}\\ECE&=\underbrace{\sum_bw_bd_b}_{\text{bin gap을 population weight로 평균}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}d_b\\[8pt]=\underbrace{|\operatorname{freq}_+(B_b)-\operatorname{mean}_{i\in B_b}\hat p_i|}_{\substack{\text{actual frequency와}\\[2pt]\text{predicted probability 차이}}}\\[9pt]w_b=\underbrace{|B_b|/N}_{\substack{\text{bin이 population에서}\\[2pt]\text{차지하는 비율}}}\\[9pt]ECE=\underbrace{\sum_bw_bd_b}_{\substack{\text{bin gap을 population}\\[2pt]\text{weight로 평균}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`|\operatorname{freq}_+-\operatorname{mean}\hat p|`,

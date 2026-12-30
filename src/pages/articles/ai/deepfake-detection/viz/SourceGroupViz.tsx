@@ -23,7 +23,7 @@ const STAGES = [
 
 function FileChip({ children, muted = false }: { children: string; muted?: boolean }) {
   return (
-    <span className={`block border px-3 py-2 font-mono text-[11px] leading-4 ${muted ? "border-border text-muted-foreground line-through" : "border-primary/35 text-foreground"}`}>
+    <span className={`block min-w-0 wrap-anywhere border px-3 py-2 font-mono text-[11px] leading-4 ${muted ? "border-border text-muted-foreground line-through" : "border-primary/35 text-foreground"}`}>
       {children}
     </span>
   );

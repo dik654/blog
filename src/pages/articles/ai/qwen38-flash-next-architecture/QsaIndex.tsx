@@ -37,7 +37,7 @@ export default function QsaIndex({ onCodeRef }: { onCodeRef: (key: string, ref: 
         question="어떤 블록을 읽을지 어떻게 정할까?"
         idea="질의 head마다 압축된 블록 키와의 유사도를 구한 뒤, 양의 기여만 더해 블록 하나의 점수로 만든다."
         formula={String.raw`s_j = \frac{1}{\sqrt{d_i}}\sum_{h=1}^{H_i}\mathrm{ReLU}\left(q_h \cdot \bar{k}_j\right)`}
-        annotatedFormula={String.raw`\underbrace{s_j}_{\text{블록 }j\text{ 점수}} = \underbrace{\frac{1}{\sqrt{d_i}}}_{\text{차원 스케일}}\sum_{h=1}^{H_i}\underbrace{\mathrm{ReLU}\left(q_h \cdot \bar{k}_j\right)}_{\text{head }h\text{ 의 양의 기여}}`}
+        annotatedFormula={String.raw`\underbrace{s_j}_{\text{블록 }j\text{ 점수}} = \underbrace{\frac{1}{\sqrt{d_i}}}_{\text{차원 스케일}}\sum_{h=1}^{H_i}\underbrace{\mathrm{ReLU}\left(q_h \cdot \bar{k}_j\right)}_{\text{head }h\text{ 의 양의 기여}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{s_j}_{\text{블록 }j\text{ 점수}}\\[8pt]= \underbrace{\frac{1}{\sqrt{d_i}}}_{\substack{\text{차원}\\[2pt]\text{스케일}}}\sum_{h=1}^{H_i}\underbrace{\mathrm{ReLU}\left(q_h \cdot \bar{k}_j\right)}_{\substack{\text{head }h\\[2pt]\text{의 양의 기여}}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\bar{k}_j`,

@@ -71,7 +71,7 @@ export default function RegressionMetricsArticle() {
             </p>
           }
           formula={String.raw`r_i=y_i-\hat y_i,\quad \mathrm{MAE}=\frac1n\sum_i|r_i|,\quad \mathrm{RMSE}=\sqrt{\frac1n\sum_i r_i^2}`}
-          annotatedFormula={String.raw`\begin{aligned}r_i&=\underbrace{y_i-\hat y_i}_{\text{방향 있는 오차}}\\a_i&=\underbrace{|r_i|}_{\text{오차 크기에 선형인 비용}}\\q_i&=\underbrace{r_i^2}_{\text{큰 오차를 더 키운 비용}}\\\mathrm{MAE}&=\underbrace{\frac1n\sum_i a_i}_{\text{절댓값 비용의 평균}}\\\mathrm{RMSE}&=\underbrace{\sqrt{\frac1n\sum_i q_i}}_{\text{원래 단위로 돌아온 제곱 비용}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}r_i&=\underbrace{y_i-\hat y_i}_{\text{방향 있는 오차}}\\a_i&=\underbrace{|r_i|}_{\text{오차 크기에 선형인 비용}}\\q_i&=\underbrace{r_i^2}_{\text{큰 오차를 더 키운 비용}}\\\mathrm{MAE}&=\underbrace{\frac1n\sum_i a_i}_{\text{절댓값 비용의 평균}}\\\mathrm{RMSE}&=\underbrace{\sqrt{\frac1n\sum_i q_i}}_{\text{원래 단위로 돌아온 제곱 비용}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}r_i=\underbrace{y_i-\hat y_i}_{\text{방향 있는 오차}}\\[9pt]a_i=\underbrace{|r_i|}_{\text{오차 크기에 선형인 비용}}\\[9pt]q_i=\underbrace{r_i^2}_{\text{큰 오차를 더 키운 비용}}\\[9pt]\mathrm{MAE}=\underbrace{\frac1n\sum_i a_i}_{\text{절댓값 비용의 평균}}\\[9pt]\mathrm{RMSE}=\underbrace{\sqrt{\frac1n\sum_i q_i}}_{\substack{\text{원래 단위로 돌아온}\\[2pt]\text{제곱 비용}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`y_i-\hat y_i`,
@@ -132,7 +132,7 @@ export default function RegressionMetricsArticle() {
             </p>
           }
           formula={String.raw`\hat a_{\rm MAE}\in\operatorname{Median}(y_1,\ldots,y_n),\quad \hat a_{\rm MSE}=\bar y=\frac1n\sum_i y_i`}
-          annotatedFormula={String.raw`\begin{aligned}\hat a_{\rm MAE}&\in\underbrace{\operatorname{Median}(0,0,0,100)}_{0\text{분}}\\\hat a_{\rm MSE}&=\underbrace{\frac{0+0+0+100}{4}}_{25\text{분}}\\\sum_i(y_i-\hat a_{\rm MSE})&=\underbrace{-25-25-25+75}_{0}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\hat a_{\rm MAE}&\in\underbrace{\operatorname{Median}(0,0,0,100)}_{0\text{분}}\\\hat a_{\rm MSE}&=\underbrace{\frac{0+0+0+100}{4}}_{25\text{분}}\\\sum_i(y_i-\hat a_{\rm MSE})&=\underbrace{-25-25-25+75}_{0}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\hat a_{\rm MAE}\\[8pt]\in\underbrace{\operatorname{Median}(0,0,0,100)}_{0\text{분}}\\[9pt]\hat a_{\rm MSE}=\underbrace{\frac{0+0+0+100}{4}}_{25\text{분}}\\[9pt]\sum_i(y_i-\hat a_{\rm MSE})\\[8pt]=\underbrace{-25-25-25+75}_{0}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\operatorname{Median}(0,0,0,100)`,

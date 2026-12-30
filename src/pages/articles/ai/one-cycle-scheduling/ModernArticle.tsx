@@ -105,7 +105,7 @@ export default function OneCycleSchedulingArticle() {
             </p>
           }
           formula={String.raw`\begin{aligned}\gamma&=(\eta_{\rm end}/\eta_{\rm start})^{1/R}\\\eta_t&=\eta_{\rm start}\gamma^t\\t_*&=\min\{t:\operatorname{unstable}(t)\}\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}\gamma&=\underbrace{(\eta_{\rm end}/\eta_{\rm start})^{1/R}}_{\substack{\text{전체 LR 비율의 R제곱근으로}\\\text{한-step multiplier 계산}}}\\\eta_t&=\underbrace{\eta_{\rm start}\gamma^t}_{\text{t번 multiplier를 적용해 현재 LR 생성}}\\t_*&=\underbrace{\min\{t:\operatorname{unstable}(t)\}}_{\text{첫 instability event 위치 기록}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\gamma&=\underbrace{(\eta_{\rm end}/\eta_{\rm start})^{1/R}}_{\substack{\text{전체 LR 비율의 R제곱근으로}\\\text{한-step multiplier 계산}}}\\\eta_t&=\underbrace{\eta_{\rm start}\gamma^t}_{\text{t번 multiplier를 적용해 현재 LR 생성}}\\t_*&=\underbrace{\min\{t:\operatorname{unstable}(t)\}}_{\text{첫 instability event 위치 기록}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\gamma=\underbrace{(\eta_{\rm end}/\eta_{\rm start})^{1/R}}_{\substack{\text{전체 LR 비율의 R제곱근으로}\\[2pt]\text{한-step multiplier 계산}}}\\[9pt]\eta_t=\underbrace{\eta_{\rm start}\gamma^t}_{\substack{\text{t번 multiplier를 적용해}\\[2pt]\text{현재 LR 생성}}}\\[9pt]t_*=\underbrace{\min\{t:\operatorname{unstable}(t)\}}_{\text{첫 instability event 위치 기록}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`(\eta_{\rm end}/\eta_{\rm start})^{1/R}`,

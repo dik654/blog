@@ -44,7 +44,7 @@ export default function Activation() {
           </>
         }
         formula={String.raw`z_1=xW_1+b_1,\qquad z_2=z_1W_2+b_2=x(W_1W_2)+(b_1W_2+b_2)`}
-        annotatedFormula={String.raw`z_2=\underbrace{(xW_1+b_1)W_2+b_2}_{\text{첫 출력을 둘째 식에 대입}}=x\underbrace{(W_1W_2)}_{\text{합쳐진 가중치}}+\underbrace{(b_1W_2+b_2)}_{\text{합쳐진 편향}}`}
+        annotatedFormula={String.raw`z_2=\underbrace{(xW_1+b_1)W_2+b_2}_{\text{첫 출력을 둘째 식에 대입}}=x\underbrace{(W_1W_2)}_{\text{합쳐진 가중치}}+\underbrace{(b_1W_2+b_2)}_{\text{합쳐진 편향}}`} mobileFormula={String.raw`\begin{gathered}z_2=\underbrace{(xW_1+b_1)W_2+b_2}_{\substack{\text{첫 출력을}\\[2pt]\text{둘째 식에 대입}}}\\[8pt]=x\underbrace{(W_1W_2)}_{\substack{\text{합쳐진}\\[2pt]\text{가중치}}}+\underbrace{(b_1W_2+b_2)}_{\substack{\text{합쳐진}\\[2pt]\text{편향}}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`(xW_1+b_1)W_2+b_2`,

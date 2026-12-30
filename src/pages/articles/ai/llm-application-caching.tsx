@@ -145,7 +145,7 @@ export default function LlmApplicationCachingArticle() {
           question="새 요청의 embedding이 저장된 요청과 얼마나 가까워야 semantic cache hit으로 인정할까?"
           idea="두 embedding vector의 cosine similarity를 계산해 미리 정한 threshold 이상이면 hit, 아니면 miss로 판정한다."
           formula={String.raw`\mathrm{sim}(q,c)=\dfrac{\vec q\cdot\vec c}{\lVert\vec q\rVert\,\lVert\vec c\rVert},\quad \text{hit} \iff \mathrm{sim}(q,c)\ge\tau`}
-          annotatedFormula={String.raw`\mathrm{sim}(q,c)=\underbrace{\dfrac{\vec q\cdot\vec c}{\lVert\vec q\rVert\,\lVert\vec c\rVert}}_{\text{두 embedding 사이 각도 기반 유사도}},\quad \underbrace{\text{hit} \iff \mathrm{sim}(q,c)\ge\tau}_{\text{threshold 비교}}`}
+          annotatedFormula={String.raw`\mathrm{sim}(q,c)=\underbrace{\dfrac{\vec q\cdot\vec c}{\lVert\vec q\rVert\,\lVert\vec c\rVert}}_{\text{두 embedding 사이 각도 기반 유사도}},\quad \underbrace{\text{hit} \iff \mathrm{sim}(q,c)\ge\tau}_{\text{threshold 비교}}`} mobileFormula={String.raw`\begin{gathered}\mathrm{sim}(q,c)=\underbrace{\dfrac{\vec q\cdot\vec c}{\lVert\vec q\rVert\,\lVert\vec c\rVert}}_{\substack{\text{두 embedding 사이}\\[2pt]\text{각도 기반 유사도}}},\\[8pt]\underbrace{\text{hit} \iff \mathrm{sim}(q,c)\ge\tau}_{\text{threshold 비교}}\end{gathered}`}
           operations={[
             { expression: String.raw`\vec q\cdot\vec c`, annotation: ["새 요청 embedding과 저장된 요청 embedding의", "내적으로 방향이 얼마나 겹치는지 본다."] },
             { expression: String.raw`\lVert\vec q\rVert\,\lVert\vec c\rVert`, annotation: ["두 vector의 크기를 곱해 내적을", "-1~1 범위(보통 0과 1 사이)의 각도 유사도로 정규화한다."] },
@@ -242,7 +242,7 @@ export default function LlmApplicationCachingArticle() {
           question="일정 기간 동안 캐시가 실제로 얼마나 자주 도움이 됐는지를 숫자 하나로 어떻게 볼까?"
           idea="같은 기간의 hit 수와 miss 수를 더해 전체 조회 수를 만들고, 그중 hit의 비율을 계산한다."
           formula={String.raw`R_{\mathrm{hit}}=\dfrac{N_{\mathrm{hit}}}{N_{\mathrm{hit}}+N_{\mathrm{miss}}}`}
-          annotatedFormula={String.raw`R_{\mathrm{hit}}=\dfrac{\overbrace{N_{\mathrm{hit}}}^{\text{저장된 값을 그대로 돌려준 횟수}}}{\underbrace{N_{\mathrm{hit}}+N_{\mathrm{miss}}}_{\text{같은 기간의 전체 조회 수}}}`}
+          annotatedFormula={String.raw`R_{\mathrm{hit}}=\dfrac{\overbrace{N_{\mathrm{hit}}}^{\text{저장된 값을 그대로 돌려준 횟수}}}{\underbrace{N_{\mathrm{hit}}+N_{\mathrm{miss}}}_{\text{같은 기간의 전체 조회 수}}}`} mobileFormula={String.raw`R_{\mathrm{hit}}=\dfrac{\overbrace{N_{\mathrm{hit}}}^{\substack{\text{저장된 값을}\\[2pt]\text{그대로 돌려준 횟수}}}}{\underbrace{N_{\mathrm{hit}}+N_{\mathrm{miss}}}_{\text{같은 기간의 전체 조회 수}}}`}
           operations={[
             { expression: String.raw`N_{\mathrm{hit}}+N_{\mathrm{miss}}`, annotation: ["같은 기간의 hit 수와 miss 수를 더해", "전체 조회 수를 만든다."] },
             { expression: String.raw`\dfrac{N_{\mathrm{hit}}}{N_{\mathrm{hit}}+N_{\mathrm{miss}}}`, annotation: ["hit 수를 전체 조회 수로 나눠", "hit이 차지하는 비율을 얻는다."] },

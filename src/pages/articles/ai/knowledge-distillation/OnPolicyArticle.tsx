@@ -152,7 +152,7 @@ export default function OnPolicyDistillationArticle() {
             </>
           }
           formula={String.raw`L_{\rm OP}=\mathbb E_{s\sim d_{\pi_s}}D_{\rm KL}(q_t(\cdot\mid s)\Vert p_s(\cdot\mid s))`}
-          annotatedFormula={String.raw`\begin{aligned}s&\sim\underbrace{d_{\pi_s}}_{\text{현재 student가 방문한 prefix}}\\[4pt]q&=\underbrace{q_t(\cdot\mid s)}_{\text{teacher의 다음-token target}}\\[4pt]p&=\underbrace{p_s(\cdot\mid s)}_{\text{student의 다음-token 분포}}\\[4pt]L_{\rm OP}&=\underbrace{\mathbb E_sD_{\rm KL}(q\Vert p)}_{\text{방문 state에서 teacher support 모방}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}s&\sim\underbrace{d_{\pi_s}}_{\text{현재 student가 방문한 prefix}}\\[4pt]q&=\underbrace{q_t(\cdot\mid s)}_{\text{teacher의 다음-token target}}\\[4pt]p&=\underbrace{p_s(\cdot\mid s)}_{\text{student의 다음-token 분포}}\\[4pt]L_{\rm OP}&=\underbrace{\mathbb E_sD_{\rm KL}(q\Vert p)}_{\text{방문 state에서 teacher support 모방}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}s\sim\underbrace{d_{\pi_s}}_{\text{현재 student가 방문한 prefix}}\\[9pt]q=\underbrace{q_t(\cdot\mid s)}_{\text{teacher의 다음-token target}}\\[9pt]p=\underbrace{p_s(\cdot\mid s)}_{\text{student의 다음-token 분포}}\\[9pt]L_{\rm OP}=\underbrace{\mathbb E_sD_{\rm KL}(q\Vert p)}_{\substack{\text{방문 state에서}\\[2pt]\text{teacher support 모방}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`s\sim d_{\pi_s}`,
@@ -258,7 +258,7 @@ export default function OnPolicyDistillationArticle() {
             </>
           }
           formula={String.raw`L=\sum_k\rho_k\,\mathbb E_{s\sim d_{\pi_s}(\cdot\mid k)}D(q_k(\cdot\mid s)\Vert p_s(\cdot\mid s))`}
-          annotatedFormula={String.raw`\begin{aligned}k&\sim\underbrace{\rho}_{\text{target domain mixture}}\\[4pt]s&\sim\underbrace{d_{\pi_s}(\cdot\mid k)}_{\text{domain prompt의 student rollout}}\\[4pt]q_k&=\underbrace{q_k(\cdot\mid s)}_{\text{선택 domain teacher의 feedback}}\\[4pt]L&=\underbrace{\sum_k\rho_k\,\mathbb E_sD(q_k\Vert p_s)}_{\text{domain별 loss를 목표 비율로 통합}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}k&\sim\underbrace{\rho}_{\text{target domain mixture}}\\[4pt]s&\sim\underbrace{d_{\pi_s}(\cdot\mid k)}_{\text{domain prompt의 student rollout}}\\[4pt]q_k&=\underbrace{q_k(\cdot\mid s)}_{\text{선택 domain teacher의 feedback}}\\[4pt]L&=\underbrace{\sum_k\rho_k\,\mathbb E_sD(q_k\Vert p_s)}_{\text{domain별 loss를 목표 비율로 통합}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}k\sim\underbrace{\rho}_{\text{target domain mixture}}\\[9pt]s\sim\underbrace{d_{\pi_s}(\cdot\mid k)}_{\substack{\text{domain prompt의}\\[2pt]\text{student rollout}}}\\[9pt]q_k=\underbrace{q_k(\cdot\mid s)}_{\substack{\text{선택 domain teacher의}\\[2pt]\text{feedback}}}\\[9pt]L=\underbrace{\sum_k\rho_k\,\mathbb E_sD(q_k\Vert p_s)}_{\substack{\text{domain별 loss를}\\[2pt]\text{목표 비율로 통합}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`k\sim\rho`,

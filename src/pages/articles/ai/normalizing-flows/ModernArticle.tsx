@@ -84,6 +84,7 @@ export default function NormalizingFlowsArticle() {
           }
           formula={String.raw`\begin{aligned}z&=f^{-1}(x)\\r(x)&=\left|\det\frac{\partial z}{\partial x}\right|\\p_X(x)&=p_Z(z)r(x)\end{aligned}`}
           annotatedFormula={String.raw`\begin{aligned}z&=\underbrace{f^{-1}(x)}_{\text{base 좌표로 되돌림}}\\r(x)&=\underbrace{\left|\det\frac{\partial z}{\partial x}\right|}_{\text{local volume 비율}}\\p_X(x)&=\underbrace{p_Z(z)r(x)}_{\text{같은 mass라 volume만큼 보정}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}z=\underbrace{f^{-1}(x)}_{\text{base 좌표로 되돌림}}\\[9pt]r(x)=\underbrace{\left|\det\frac{\partial z}{\partial x}\right|}_{\text{local volume 비율}}\\[9pt]p_X(x)=\underbrace{p_Z(z)r(x)}_{\substack{\text{같은 mass라}\\[2pt]\text{volume만큼 보정}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`f^{-1}(x)`,

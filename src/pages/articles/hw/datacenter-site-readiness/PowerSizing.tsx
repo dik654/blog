@@ -30,7 +30,7 @@ export default function PowerSizing() {
         question="회로 용량은 어떤 값으로 잡아야 할까?"
         idea="섀시별 지속 부하를 더해 여유율을 곱한다. A/B 이중 급전이라면 나누지 않고 각 경로가 이 전체 값을 혼자 감당하게 잡는다."
         formula={String.raw`P_{\text{feed}} \ge k \sum_{i} P_i`}
-        annotatedFormula={String.raw`\underbrace{P_{\text{feed}}}_{\text{A 또는 B 한 경로 용량}} \ge \overbrace{k}^{\text{여유율}} \sum_{i} \underbrace{P_i}_{\text{섀시 지속 부하}}`}
+        annotatedFormula={String.raw`\underbrace{P_{\text{feed}}}_{\text{A 또는 B 한 경로 용량}} \ge \overbrace{k}^{\text{여유율}} \sum_{i} \underbrace{P_i}_{\text{섀시 지속 부하}}`} mobileFormula={String.raw`\underbrace{P_{\text{feed}}}_{\substack{\text{A 또는 B}\\[2pt]\text{한 경로 용량}}} \ge \overbrace{k}^{\text{여유율}} \sum_{i} \underbrace{P_i}_{\substack{\text{섀시 지속}\\[2pt]\text{부하}}}`}
         operations={[
           {
             expression: String.raw`\sum_{i} P_i`,

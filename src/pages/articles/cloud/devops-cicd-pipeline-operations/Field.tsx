@@ -74,7 +74,7 @@ export default function Field() {
           question="흔들리는 테스트가 n개 있으면 PR이 적어도 한 번 빨간불을 볼 확률은?"
           idea="초록불은 모든 테스트가 통과해야 켜진다. 그래서 통과 확률을 개수만큼 곱한 뒤 1에서 빼면 적어도 하나가 실패할 확률이 나온다."
           formula={String.raw`P_{\text{red}} = 1 - (1 - p)^{n}`}
-          annotatedFormula={String.raw`\underbrace{P_{\text{red}}}_{\text{PR이 빨간불}} = 1 - (\underbrace{1 - p}_{\text{테스트 하나 통과}})^{\overbrace{n}^{\text{테스트 수 }1000}}`}
+          annotatedFormula={String.raw`\underbrace{P_{\text{red}}}_{\text{PR이 빨간불}} = 1 - (\underbrace{1 - p}_{\text{테스트 하나 통과}})^{\overbrace{n}^{\text{테스트 수 }1000}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{P_{\text{red}}}_{\text{PR이 빨간불}}\\[8pt]= 1 - (\underbrace{1 - p}_{\substack{\text{테스트 하나}\\[2pt]\text{통과}}})^{\overbrace{n}^{\text{테스트 수 }1000}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`1 - p`,

@@ -108,6 +108,7 @@ export default function OwnVsRentInferenceCapacityArticle() {
           idea="한 달에 정해진 돈이 나가는 방식은 얼마나 쓰든 금액이 같아서, 쓴 시간으로 나눈 단가가 가동률에 반비례해 올라간다. 쓴 만큼만 내는 방식은 분자와 분모가 함께 줄어 단가가 변하지 않는다. 그래서 두 방식은 고정비를 쓴 시간으로 나눈 값이 시간당 단가와 같아지는 한 점에서 만나는데, 그 점이 손익분기 가동률이다."
           formula={String.raw`c(u) = \frac{C_{\text{fixed}}}{H \cdot G \cdot u}, \qquad u^{*} = \frac{C_{\text{fixed}}}{p \cdot H \cdot G}`}
           annotatedFormula={String.raw`\underbrace{c(u) = \frac{C_{\text{fixed}}}{H \cdot G \cdot u}}_{\text{고정비 방식의 단가}}, \qquad \underbrace{u^{*} = \frac{C_{\text{fixed}}}{p \cdot H \cdot G}}_{\text{쓴 만큼 내는 방식과 만나는 지점}}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{c(u) = \frac{C_{\text{fixed}}}{H \cdot G \cdot u}}_{\text{고정비 방식의 단가}},\\[8pt]\underbrace{u^{*} = \frac{C_{\text{fixed}}}{p \cdot H \cdot G}}_{\text{쓴 만큼 내는 방식과 만나는 지점}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\frac{C_{\text{fixed}}}{H \cdot G \cdot u}`,
@@ -322,6 +323,7 @@ export default function OwnVsRentInferenceCapacityArticle() {
           idea="출력 100만 토큰에는 입력 r백만 토큰이 함께 붙는다. 그 입력 가운데 캐시에 적중한 몫은 캐시 단가로, 나머지는 일반 입력 단가로 낸다. 셋을 더하면 출력 기준 실비용이다."
           formula={String.raw`c_{\text{out}} = p_{\text{out}} + r\,\bigl(h\,p_{\text{cache}} + (1-h)\,p_{\text{in}}\bigr)`}
           annotatedFormula={String.raw`\underbrace{c_{\text{out}}}_{\text{출력 1M당 실비용}} = \underbrace{p_{\text{out}}}_{\text{출력 단가}} + \underbrace{r}_{\text{입력:출력}}\,\bigl(\underbrace{h\,p_{\text{cache}}}_{\text{적중 입력}} + \underbrace{(1-h)\,p_{\text{in}}}_{\text{미적중 입력}}\bigr)`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{c_{\text{out}}}_{\text{출력 1M당 실비용}} = \underbrace{p_{\text{out}}}_{\text{출력 단가}}\\[8pt]{}+ \underbrace{r}_{\text{입력:출력}}\,\bigl(\underbrace{h\,p_{\text{cache}}}_{\text{적중 입력}}\\[8pt]{}+ \underbrace{(1-h)\,p_{\text{in}}}_{\text{미적중 입력}}\bigr)\end{gathered}`}
           operations={[
             {
               expression: String.raw`h\,p_{\text{cache}} + (1-h)\,p_{\text{in}}`,

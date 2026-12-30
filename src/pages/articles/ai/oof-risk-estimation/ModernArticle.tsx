@@ -27,7 +27,7 @@ export default function Article() { return <div className="space-y-16"><section 
           </p>}
           formula={String.raw`\widehat R_{\mathrm{OOF}}=\frac{\sum_i w_i\ell(y_i,\widehat y_i^{(-f(i))})}{\sum_i w_i}`}
           annotatedFormula={String.raw`\begin{aligned}\widehat y_i^{\mathrm{OOF}}&=\underbrace{A(D\setminus V_{f(i)})(x_i)}_{\text{row i의 fold를 제외해 prediction}}\\e_i&=\underbrace{\ell(y_i,\widehat y_i^{\mathrm{OOF}})}_{\text{같은 row의 target과 비교}}\\\widehat R_{\mathrm{OOF}}&=\underbrace{\frac{\sum_i w_ie_i}{\sum_iw_i}}_{\text{원래 row weight로 pooled 평균}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widehat y_i^{\mathrm{OOF}}=\underbrace{A(D\setminus V_{f(i)})(x_i)}_{\substack{\text{row i의 fold를 제외해}\\[2pt]\text{prediction}}}\\[9pt]e_i=\underbrace{\ell(y_i,\widehat y_i^{\mathrm{OOF}})}_{\text{같은 row의 target과 비교}}\\[9pt]\widehat R_{\mathrm{OOF}}=\underbrace{\frac{\sum_i w_ie_i}{\sum_iw_i}}_{\substack{\text{원래 row weight로}\\[2pt]\text{pooled 평균}}}\end{gathered}`}
           operations={[
             { expression: String.raw`D\setminus V_{f(i)}`, annotation: ["row i가 속한 fold 전체를 빼", "unseen training set을 생성"] },
             { expression: String.raw`\ell(y_i,\widehat y_i^{\mathrm{OOF}})`, annotation: ["OOF prediction을 target과 비교해", "행별 loss로 변환"] },

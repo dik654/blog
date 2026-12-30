@@ -30,6 +30,7 @@ export default function PresenceHead({ onCodeRef }: { onCodeRef: (key: string, r
         idea="원래 구하려던 확률을 존재 확률과 조건부 매칭 확률의 곱으로 분해하고, 각각을 다른 출력에 맡긴다."
         formula={String.raw`p(q_i \text{ 가 } \mathrm{NP}) = p(\mathrm{NP} \in I)\cdot p(q_i \mid \mathrm{NP} \in I)`}
         annotatedFormula={String.raw`\underbrace{p(q_i \text{ 가 } \mathrm{NP})}_{\text{최종 점수}} = \underbrace{p(\mathrm{NP} \in I)}_{\text{존재 토큰}}\cdot \underbrace{p(q_i \mid \mathrm{NP} \in I)}_{\text{질의 }i}`}
+        mobileFormula={String.raw`\begin{gathered}\underbrace{p(q_i \text{ 가 } \mathrm{NP})}_{\text{최종 점수}}\\[8pt]= \underbrace{p(\mathrm{NP} \in I)}_{\text{존재 토큰}}\cdot \underbrace{p(q_i \mid \mathrm{NP} \in I)}_{\text{질의 }i}\end{gathered}`}
         operations={[
           {
             expression: String.raw`p(\mathrm{NP} \in I)`,

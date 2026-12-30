@@ -67,6 +67,7 @@ export default function PcsTask() {
         idea="정답이 있는 문항에서의 위치 정확도와 있음·없음 판단의 상관계수를 곱해, 한쪽만 잘해서는 점수가 오르지 않게 만든다."
         formula={String.raw`\mathrm{cgF1} = 100 \times \mathrm{pmF1} \times \mathrm{IL\_MCC}`}
         annotatedFormula={String.raw`\mathrm{cgF1} = 100 \times \underbrace{\mathrm{pmF1}}_{\text{정답이 있는 문항의 위치 정확도}} \times \underbrace{\mathrm{IL\_MCC}}_{\text{있음·없음 판단}}`}
+        mobileFormula={String.raw`\begin{gathered}\mathrm{cgF1} = 100\\[8pt]\times \underbrace{\mathrm{pmF1}}_{\substack{\text{정답이 있는 문항의}\\[2pt]\text{위치 정확도}}}\\[8pt]\times \underbrace{\mathrm{IL\_MCC}}_{\text{있음·없음 판단}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\mathrm{pmF1}`,

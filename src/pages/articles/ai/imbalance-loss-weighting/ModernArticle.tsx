@@ -138,7 +138,7 @@ export default function ImbalanceLossWeightingArticle() {
             <p>Target probability의 complement 1−pt를 구해 γ제곱한다. 이미 맞힌 example일수록 complement가 작아 빠르게 줄어든다.</p>
           }
           formula={String.raw`\operatorname{FL}(p_t)=-\alpha_t(1-p_t)^\gamma\log p_t`}
-          annotatedFormula={String.raw`\begin{aligned}e_t&=\underbrace{1-p_t}_{\text{정답 확신의 부족분 계산}}\\f_t&=\underbrace{e_t^\gamma}_{\text{부족분을 거듭제곱해 easy loss 억제}}\\\operatorname{FL}&=\underbrace{\alpha_t f_t(-\log p_t)}_{\text{class·난이도·NLL 기여를 결합}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}e_t&=\underbrace{1-p_t}_{\text{정답 확신의 부족분 계산}}\\f_t&=\underbrace{e_t^\gamma}_{\text{부족분을 거듭제곱해 easy loss 억제}}\\\operatorname{FL}&=\underbrace{\alpha_t f_t(-\log p_t)}_{\text{class·난이도·NLL 기여를 결합}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}e_t=\underbrace{1-p_t}_{\text{정답 확신의 부족분 계산}}\\[9pt]f_t=\underbrace{e_t^\gamma}_{\substack{\text{부족분을 거듭제곱해}\\[2pt]\text{easy loss 억제}}}\\[9pt]\operatorname{FL}=\underbrace{\alpha_t f_t(-\log p_t)}_{\substack{\text{class·난이도·NLL}\\[2pt]\text{기여를 결합}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`1-p_t`,

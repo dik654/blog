@@ -52,7 +52,7 @@ export default function ParamClasses() {
         question="토큰 하나가 통과하는 파라미터는 몇 개일까?"
         idea="층마다 MoE에서 고정된 개수의 expert만 켜지므로, 전체 expert 수와 무관하게 활성량은 top-k에 비례한다."
         formula={String.raw`N_{\text{act}} = L\left(k+1\right)\cdot 3\, d\, d_{f} + N_{\text{dense}}`}
-        annotatedFormula={String.raw`\underbrace{N_{\text{act}}}_{\text{토큰당 활성}} = \underbrace{L\left(k+1\right)}_{\text{켜지는 expert 수}}\cdot \underbrace{3\, d\, d_{f}}_{\text{expert 하나}} + \underbrace{N_{\text{dense}}}_{\text{항상 도는 부분}}`}
+        annotatedFormula={String.raw`\underbrace{N_{\text{act}}}_{\text{토큰당 활성}} = \underbrace{L\left(k+1\right)}_{\text{켜지는 expert 수}}\cdot \underbrace{3\, d\, d_{f}}_{\text{expert 하나}} + \underbrace{N_{\text{dense}}}_{\text{항상 도는 부분}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{N_{\text{act}}}_{\text{토큰당 활성}}\\[8pt]= \underbrace{L\left(k+1\right)}_{\substack{\text{켜지는}\\[2pt]\text{expert 수}}}\cdot \underbrace{3\, d\, d_{f}}_{\text{expert 하나}}\\[8pt]{}+ \underbrace{N_{\text{dense}}}_{\text{항상 도는 부분}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`3\, d\, d_{f}`,

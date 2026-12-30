@@ -278,20 +278,20 @@ C_{max} &\le \left\lfloor\frac{N_{capacity}}{L_{request}}\right\rfloor
       </div>
 
       <ExplainedFormula
-        question="Startup log의 ‘GPU KV cache size’와 ‘maximum concurrency’가 같은 단위인지 어떻게 확인할까?"
+        question="시작 로그의 ‘GPU KV cache size’로 ‘maximum concurrency’를 어떻게 확인할까?"
         idea={
           <>
-            먼저 표시된 cache token 수를 max_model_len으로 나눈다. 그 값이
-            runtime concurrency와 맞으면 단순 token capacity로 읽을 수 있지만,
-            차이가 크면 hybrid group·padding·token-equivalent 같은 다른 표시
-            기준이 섞였다고 보고 원 로그와 cache spec을 확인해야 한다.
+            캐시가 담을 수 있는 토큰 수를 요청 한 건의 최대 길이인 max_model_len으로 나눈다.
+            이 값이 엔진이 표시한 동시 요청 수와 가까우면 캐시 용량을 기준으로 한 추정과 잘 맞는다.
+            차이가 크다면 서로 다른 종류의 층을 묶는 방식이나 패딩까지 계산에 넣었는지,
+            토큰 수를 다른 단위에서 환산했는지 원래 로그와 캐시 설정을 살핀다.
           </>
         }
         formula={String.raw`\begin{aligned}
 C_{direct} &= \frac{N_{log}}{L_{max}} \\
 \Delta_C &= C_{runtime}-C_{direct}
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}C_{direct}&=\frac{\underbrace{N_{log}}_{\text{log의 cache tokens}}}{\underbrace{L_{max}}_{\text{max-length 한 요청}}}\\[4pt]\Delta_C&=\underbrace{C_{runtime}}_{\text{engine 보고값}}-\underbrace{C_{direct}}_{\text{직접 나눈 값}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}C_{direct}&=\frac{\underbrace{N_{log}}_{\text{log의 cache tokens}}}{\underbrace{L_{max}}_{\text{max-length 한 요청}}}\\[4pt]\Delta_C&=\underbrace{C_{runtime}}_{\text{engine 보고값}}-\underbrace{C_{direct}}_{\text{직접 나눈 값}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}C_{direct}&=\frac{\underbrace{N_{log}}_{\substack{\text{로그에 찍힌}\\[2pt]\text{캐시 토큰 수}}}}{\underbrace{L_{max}}_{\substack{\text{최대 길이의}\\[2pt]\text{한 요청}}}}\\[4pt]\Delta_C&=\underbrace{C_{runtime}}_{\text{엔진의 보고값}}\\[5pt]&\quad{}-\underbrace{C_{direct}}_{\text{직접 나눈 값}}\end{aligned}`}
         operations={[
           {
             expression: String.raw`N_{log}/L_{max}`,

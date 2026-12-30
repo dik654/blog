@@ -238,7 +238,7 @@ export default function SelfDistillationArticle() {
             </>
           }
           formula={String.raw`\Delta Q_g\ge\varepsilon,\qquad \min_k\Delta Q_{g,k}\ge-\delta,\qquad R_g\le\tau`}
-          annotatedFormula={String.raw`\begin{aligned}\Delta Q_g&\ge\underbrace{\varepsilon}_{\text{최소 평균 quality gain}}\\[4pt]\min_k\Delta Q_{g,k}&\ge\underbrace{-\delta}_{\text{worst-slice 허용 하락}}\\[4pt]R_g&\le\underbrace{\tau}_{\text{inheritance gap 상한}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\Delta Q_g&\ge\underbrace{\varepsilon}_{\text{최소 평균 quality gain}}\\[4pt]\min_k\Delta Q_{g,k}&\ge\underbrace{-\delta}_{\text{worst-slice 허용 하락}}\\[4pt]R_g&\le\underbrace{\tau}_{\text{inheritance gap 상한}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\Delta Q_g\ge\underbrace{\varepsilon}_{\text{최소 평균 quality gain}}\\[9pt]\min_k\Delta Q_{g,k}\ge\underbrace{-\delta}_{\substack{\text{worst-slice}\\[2pt]\text{허용 하락}}}\\[9pt]R_g\le\underbrace{\tau}_{\text{inheritance gap 상한}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\Delta Q_g\ge\varepsilon`,

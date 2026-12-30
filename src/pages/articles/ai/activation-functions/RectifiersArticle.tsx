@@ -73,6 +73,7 @@ export default function RectifierActivationsArticle(){return <article className=
         idea={<>양수 구간은 identity 그대로 두고 음수 구간에서만 z에 a를 곱한다. 이 a가 backward의 local slope이기도 해서 upstream gradient가 지나갈 좁은 길이 남는다.</>}
         formula={String.raw`f_a(z)=\max(az,z),\qquad f_a'(z)=a\;(z<0)`}
         annotatedFormula={String.raw`\begin{aligned}y_-&=\underbrace{az}_{\text{음수 값을 a배로 보존}}\\[4pt]f_a(z)&=\underbrace{\max(y_-,z)}_{\text{음수 slope와 identity 중 선택}}\\[4pt]f_a'(z)&=\underbrace{a}_{\text{음수 gradient 통로}}\quad(z<0)\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}y_-=\underbrace{az}_{\text{음수 값을 a배로 보존}}\\[9pt]f_a(z)=\underbrace{\max(y_-,z)}_{\substack{\text{음수 slope와}\\[2pt]\text{identity 중 선택}}}\\[9pt]f_a'(z)=\underbrace{a}_{\substack{\text{음수 gradient}\\[2pt]\text{통로}}}\quad(z<0)\end{gathered}`}
         operations={[
           { expression: String.raw`az`, annotation: ["음수 input을 작은 slope로 축소해", "forward sign과 일부 크기를 남김"] },
           { expression: String.raw`\max(az,z)`, annotation: ["음수면 leaky, 양수면 identity를 골라", "ReLU와 같은 hinge 유지"] },
@@ -98,6 +99,7 @@ export default function RectifierActivationsArticle(){return <article className=
         idea={<>음수에는 α(e^z-1), 양수에는 z를 쓰고 전체에 λ를 곱한다. 두 상수는 입력의 mean·variance mapping이 목표 fixed point 근처로 돌아오도록 짝지어 고른 값이다.</>}
         formula={String.raw`\operatorname{selu}(z)=\lambda\begin{cases}z&z>0\\\alpha(e^z-1)&z\le0\end{cases}`}
         annotatedFormula={String.raw`\begin{aligned}u_-&=\underbrace{\alpha(e^z-1)}_{\text{음수 값을 유한 하한으로 압축}}\\[4pt]u&=\underbrace{\begin{cases}z&z>0\\u_-&z\le0\end{cases}}_{\text{양수 identity와 음수 branch 선택}}\\[4pt]y&=\underbrace{\lambda u}_{\text{목표 mean·variance scale로 조정}}\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}u_-=\underbrace{\alpha(e^z-1)}_{\substack{\text{음수 값을 유한}\\[2pt]\text{하한으로 압축}}}\\[4pt]u=\underbrace{\begin{cases}z&z>0\\u_-&z\le0\end{cases}}_{\substack{\text{양수 identity와}\\[2pt]\text{음수 branch 선택}}}\\[4pt]y=\underbrace{\lambda u}_{\substack{\text{목표 mean·variance}\\[2pt]\text{scale로 조정}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\alpha(e^z-1)`, annotation: ["음수 input을 exponential tail로 눌러", "output mean을 낮추고 finite lower bound 생성"] },
           { expression: String.raw`\begin{cases}z&z>0\\u_-&z\le0\end{cases}`, annotation: ["부호에 따라 identity와 saturating branch를 골라", "비대칭 response 구성"] },
@@ -123,6 +125,7 @@ export default function RectifierActivationsArticle(){return <article className=
         idea={<>관측 window의 모든 sample에서 pre-activation이 0 이하이고, 그 탓에 local mask와 parameter update까지 계속 0인지를 함께 본다.</>}
         formula={String.raw`D_j=\mathbf 1[\max_{x\in\mathcal B_{1:K}}z_j(x)\le0]`}
         annotatedFormula={String.raw`\begin{aligned}z_j^{\max}&=\underbrace{\max_{x\in\mathcal B_{1:K}}z_j(x)}_{\text{여러 batch에서 가장 큰 pre-activation}}\\[4pt]D_j&=\underbrace{\mathbf 1[z_j^{\max}\le0]}_{\text{한 번도 열리지 않으면 dead 후보}}\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}z_j^{\max}=\underbrace{\max_{x\in\mathcal B_{1:K}}z_j(x)}_{\substack{\text{여러 batch에서}\\[2pt]\text{가장 큰 pre-activation}}}\\[9pt]D_j=\underbrace{\mathbf 1[z_j^{\max}\le0]}_{\substack{\text{한 번도 열리지 않으면}\\[2pt]\text{dead 후보}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\max_{x\in\mathcal B_{1:K}}z_j(x)`, annotation: ["한 batch의 우연한 0과 구분하도록", "K개 batch 전체에서 가장 열린 순간을 찾음"] },
           { expression: String.raw`\mathbf 1[z_j^{\max}\le0]`, annotation: ["관측 window 내 최대값도 음수인지 판정해", "계속 닫힌 unit을 dead 후보로 표시"] },

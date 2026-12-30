@@ -118,6 +118,7 @@ export default function SpikingNeuralNetworksArticle() {
           }
           formula={String.raw`v_t=\beta u_{t-1}+I_t,\qquad s_t=H(v_t-\theta),\qquad u_t=v_t-s_t\theta`}
           annotatedFormula={String.raw`\begin{aligned}v_t&=\underbrace{\beta u_{t-1}}_{\text{남은 이전 전압}}+\underbrace{I_t}_{\text{새 입력}}\\s_t&=\underbrace{H(v_t-\theta)}_{\text{문턱을 넘으면 1}}\\u_t&=\underbrace{v_t-s_t\theta}_{\text{발화했다면 문턱만큼 뺀 다음 전압}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}v_t=\underbrace{\beta u_{t-1}}_{\text{남은 이전 전압}}+\underbrace{I_t}_{\text{새 입력}}\\[9pt]s_t=\underbrace{H(v_t-\theta)}_{\text{문턱을 넘으면 1}}\\[9pt]u_t=\underbrace{v_t-s_t\theta}_{\substack{\text{발화했다면 문턱만큼}\\[2pt]\text{뺀 다음 전압}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`0.6\times0.8=0.48`,
@@ -278,7 +279,7 @@ export default function SpikingNeuralNetworksArticle() {
           annotatedFormula={String.raw`\begin{aligned}s&=\underbrace{H(z)}_{\text{순방향 발화 0 또는 1}}\\\frac{\partial s}{\partial z}&\approx\underbrace{\frac{1}{(1+\alpha|z|)^2}}_{\text{역방향에서만 쓰는 대체 기울기}}\end{aligned}`}
           operations={[
             {
-              expression: String.raw`z=1.000928-1=0.000928`,
+              expression: String.raw`\begin{gathered}z=1.000928-1\\[8pt]=0.000928\end{gathered}`,
               annotation: ["다섯째 리셋 전 전압에서", "문턱 1을 뺀다."],
             },
             {
@@ -286,7 +287,7 @@ export default function SpikingNeuralNetworksArticle() {
               annotation: ["거리가 양수이므로", "순방향은 발화 1이다."],
             },
             {
-              expression: String.raw`\frac{1}{(1+5\times0.000928)^2}\approx0.990784`,
+              expression: String.raw`\begin{gathered}\frac{1}{(1+5\times0.000928)^2}\\[8pt]\approx0.990784\end{gathered}`,
               annotation: ["문턱과 매우 가까워", "역방향 신호를 크게 둔다."],
             },
           ]}
@@ -436,6 +437,7 @@ export default function SpikingNeuralNetworksArticle() {
           }
           formula={String.raw`\Delta w=\eta x_{\rm pre}x_{\rm post}=0.1\times0.5\times0.8=0.04`}
           annotatedFormula={String.raw`\Delta w=\underbrace{\eta}_{\text{한 번의 변화율}}\times\underbrace{x_{\rm pre}x_{\rm post}}_{\text{연결 양쪽의 국소 활동}}`}
+          mobileFormula={String.raw`\begin{gathered}\Delta w=\underbrace{\eta}_{\substack{\text{한 번의}\\[2pt]\text{변화율}}}\times\underbrace{x_{\rm pre}x_{\rm post}}_{\substack{\text{연결 양쪽의}\\[2pt]\text{국소 활동}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`0.5\times0.8=0.4`,
@@ -515,6 +517,7 @@ export default function SpikingNeuralNetworksArticle() {
           }
           formula={String.raw`E_{\rm run}=N_{\rm event}e_{\rm event}+N_{\rm state}e_{\rm state}+E_{\rm route}+E_{\rm I/O}`}
           annotatedFormula={String.raw`\begin{aligned}E_{\rm run}={}&\underbrace{N_{\rm event}e_{\rm event}}_{\text{발화가 만든 연결 계산}}+\underbrace{N_{\rm state}e_{\rm state}}_{\text{시간 상태 갱신}}\\&+\underbrace{E_{\rm route}+E_{\rm I/O}}_{\text{발화 전달과 입출력 변환}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}E_{\rm run}={}\underbrace{N_{\rm event}e_{\rm event}}_{\text{발화가 만든 연결 계산}}\\[8pt]{}+\underbrace{N_{\rm state}e_{\rm state}}_{\text{시간 상태 갱신}}\\[9pt]{}+\underbrace{E_{\rm route}+E_{\rm I/O}}_{\text{발화 전달과 입출력 변환}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`3\times1\ \mathrm{pJ}=3\ \mathrm{pJ}`,

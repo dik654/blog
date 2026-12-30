@@ -302,6 +302,7 @@ export default function CrossReviewErrorClassesArticle() {
           idea="라운드마다 잡히는 수가 일정한 비율로 줄어든다고 두면 남은 합을 등비급수로 어림할 수 있다. 잡히는 수가 줄었다는 것은 남은 수가 0이 되었다는 뜻이 아니라 줄어드는 속도를 알게 됐다는 뜻이며, 그 속도로부터 아직 남은 양을 세어 볼 수 있다."
           formula={String.raw`r = \sqrt{\frac{n_3}{n_1}}, \qquad R = n_3 \cdot \frac{r}{1-r}`}
           annotatedFormula={String.raw`\underbrace{r = \sqrt{\frac{n_3}{n_1}}}_{\text{라운드당 감쇠비}}, \qquad \underbrace{R = n_3 \cdot \frac{r}{1-r}}_{\text{앞으로 나올 합의 어림}}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{r = \sqrt{\frac{n_3}{n_1}}}_{\text{라운드당 감쇠비}},\\[8pt]\underbrace{R = n_3 \cdot \frac{r}{1-r}}_{\text{앞으로 나올 합의 어림}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\sqrt{\frac{n_3}{n_1}}`,

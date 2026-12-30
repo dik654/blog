@@ -50,9 +50,9 @@ export default function Algorithm() {
         question="분포가 어느 방향으로 길게 늘어졌는지 어떻게 한 숫자로 정할까?"
         idea={<>평균에서 떨어진 거리를 세제곱하면 방향 부호가 살아남는다. 이 값을 표준편차의 세제곱 scale로 나누면 feature 단위에 덜 민감한 skewness coefficient가 된다.</>}
         formula={String.raw`\gamma_j=\frac{\frac1n\sum_{r=1}^{n}(X_{rj}-\bar X_j)^3}{\left[\frac1{n-1}\sum_{r=1}^{n}(X_{rj}-\bar X_j)^2\right]^{3/2}}`}
-        annotatedFormula={String.raw`\gamma_j=\underbrace{\frac{\frac1n\sum_{r=1}^{n}(X_{rj}-\bar X_j)^3}{\left[\frac1{n-1}\sum_{r=1}^{n}(X_{rj}-\bar X_j)^2\right]^{3/2}}}_{\text{부호 있는 3차 모멘트 / 표준편차}^3}`}
+        annotatedFormula={String.raw`\gamma_j=\underbrace{\frac{\frac1n\sum_{r=1}^{n}(X_{rj}-\bar X_j)^3}{\left[\frac1{n-1}\sum_{r=1}^{n}(X_{rj}-\bar X_j)^2\right]^{3/2}}}_{\text{부호 있는 3차 모멘트 / 표준편차}^3}`} mobileFormula={String.raw`\begin{gathered}\gamma_j=\\[8pt]\underbrace{\frac{\frac1n\sum_{r=1}^{n}(X_{rj}-\bar X_j)^3}{\left[\frac1{n-1}\sum_{r=1}^{n}(X_{rj}-\bar X_j)^2\right]^{3/2}}}_{\text{부호 있는 3차 모멘트 / 표준편차}^3}\end{gathered}`}
         operations={[
-          { expression: String.raw`\frac{\frac1n\sum_{r=1}^{n}(X_{rj}-\bar X_j)^3}{\left[\frac1{n-1}\sum_{r=1}^{n}(X_{rj}-\bar X_j)^2\right]^{3/2}}`, annotation: ["평균에서 떨어진 거리를 세제곱해 tail 방향을 남긴다.", "표준편차의 세제곱으로 나눠 feature 단위를 없앤다."] },
+          { expression: String.raw`\frac{\frac1n\sum_{r=1}^{n}(X_{rj}-\bar X_j)^3}{\left[\frac1{n-1}{\sum_{r=1}^{n}}(X_{rj}-\bar X_j)^2\right]^{3/2}}`, annotation: ["평균에서 떨어진 거리를 세제곱해 tail 방향을 남긴다.", "표준편차의 세제곱으로 나눠 feature 단위를 없앤다."] },
         ]}
         terms={[
           { symbol: "\\bar X_j", name: "feature mean", description: "Feature j의 reference sample 평균." },
@@ -70,7 +70,7 @@ export default function Algorithm() {
         question="원 ECOD 논문은 feature contribution을 row score로 어떻게 합칠까?"
         idea={<>왼쪽만 합친 score, 오른쪽만 합친 score, skewness로 feature별 방향을 고른 score를 따로 만든 뒤, row 수준에서 가장 극단적인 하나를 고른다.</>}
         formula={String.raw`\begin{aligned}O_L(i)&=\sum_j U_{L,ij}\\O_R(i)&=\sum_j U_{R,ij}\\O_A(i)&=\sum_j U_{S,ij}\\O_i^{\mathrm{paper}}&=\max\{O_L(i),O_R(i),O_A(i)\}\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}O_L(i)&=\underbrace{\sum_j U_{L,ij}}_{\text{모든 feature의 왼쪽 tail 합}}\\O_R(i)&=\underbrace{\sum_j U_{R,ij}}_{\text{모든 feature의 오른쪽 tail 합}}\\O_A(i)&=\underbrace{\sum_j U_{S,ij}}_{\text{feature별 선택 tail 합}}\\O_i^{\mathrm{paper}}&=\underbrace{\max\{O_L(i),O_R(i),O_A(i)\}}_{\text{세 row score 중 최댓값}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}O_L(i)&=\underbrace{\sum_j U_{L,ij}}_{\text{모든 feature의 왼쪽 tail 합}}\\O_R(i)&=\underbrace{\sum_j U_{R,ij}}_{\text{모든 feature의 오른쪽 tail 합}}\\O_A(i)&=\underbrace{\sum_j U_{S,ij}}_{\text{feature별 선택 tail 합}}\\O_i^{\mathrm{paper}}&=\underbrace{\max\{O_L(i),O_R(i),O_A(i)\}}_{\text{세 row score 중 최댓값}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}O_L(i)=\underbrace{\sum_j U_{L,ij}}_{\substack{\text{모든 feature의}\\[2pt]\text{왼쪽 tail 합}}}\\[9pt]O_R(i)=\underbrace{\sum_j U_{R,ij}}_{\substack{\text{모든 feature의}\\[2pt]\text{오른쪽 tail 합}}}\\[9pt]O_A(i)=\underbrace{\sum_j U_{S,ij}}_{\text{feature별 선택 tail 합}}\\[9pt]O_i^{\mathrm{paper}}\\[8pt]=\underbrace{\max\{O_L(i),O_R(i),O_A(i)\}}_{\text{세 row score 중 최댓값}}\end{gathered}`}
         operations={[
           { expression: String.raw`\sum_j U_{L,ij}`, annotation: ["Row i의 모든 feature에서 왼쪽 tail contribution을 더한다."] },
           { expression: String.raw`\sum_j U_{R,ij}`, annotation: ["같은 row에서 오른쪽 tail contribution만 더한다."] },
@@ -94,7 +94,7 @@ export default function Algorithm() {
         question="현재 PyOD 3.6.4 소스가 실제로 반환하는 score는 무엇인가?"
         idea={<>소스는 feature마다 left·right·skew-selected contribution의 최댓값부터 고른 다음, 그 결과를 feature 축으로 합산한다.</>}
         formula={String.raw`O_i^{\mathrm{PyOD}}=\sum_j\max\left\{U_{L,ij},U_{R,ij},U_{S,ij}\right\}`}
-        annotatedFormula={String.raw`O_i^{\mathrm{PyOD}}=\underbrace{\sum_j\max\left\{U_{L,ij},U_{R,ij},U_{S,ij}\right\}}_{\text{feature별 최댓값을 먼저 고른 뒤 합산}}`}
+        annotatedFormula={String.raw`O_i^{\mathrm{PyOD}}=\underbrace{\sum_j\max\left\{U_{L,ij},U_{R,ij},U_{S,ij}\right\}}_{\text{feature별 최댓값을 먼저 고른 뒤 합산}}`} mobileFormula={String.raw`\begin{gathered}O_i^{\mathrm{PyOD}}=\\[8pt]\underbrace{\sum_j\max\left\{U_{L,ij},U_{R,ij},U_{S,ij}\right\}}_{\substack{\text{feature별 최댓값을}\\[2pt]\text{먼저 고른 뒤 합산}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\max\left\{U_{L,ij},U_{R,ij},U_{S,ij}\right\}`, annotation: ["Feature j 안에서 left, right, skew-selected 중 최댓값을 먼저 고른다."] },
           { expression: String.raw`\sum_j`, annotation: ["그 feature별 최댓값을 더해 PyOD의 row score를 만든다."] },

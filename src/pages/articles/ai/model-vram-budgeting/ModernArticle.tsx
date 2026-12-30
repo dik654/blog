@@ -131,8 +131,8 @@ M_W
 
         <div id="kv-state" className="scroll-mt-20">
           <ExplainedFormula
-            question="동시 request와 context가 바뀌면 known memory floor는 어떻게 자랄까?"
-            idea={<>Weight는 한 번만 올려 두고, token이 늘수록 자라는 KV와 request당 고정 state는 각 request의 길이와 개수에 맞춰 더한다.</>}
+            question="동시에 처리하는 요청 수와 각 요청의 길이가 달라지면 메모리는 얼마나 더 필요할까?"
+            idea={<>모든 요청이 함께 쓰는 모델 가중치는 한 번만 센다. 요청별로 토큰 수에 따라 커지는 KV 캐시와 길이에 관계없이 필요한 메모리를 더한 다음, 모든 요청의 몫을 합한다.</>}
             formula={String.raw`M_{known}=M_W+\sum_{r=1}^{R}\left(M_{KV}(T_r)+M_R\right)`}
             annotatedFormula={String.raw`\begin{aligned}
 m_r
@@ -142,7 +142,7 @@ M_{req}
  &=\underbrace{\sum_{r=1}^{R}m_r}_{\text{active requests 합산}}\\
 M_{known}
  &=\underbrace{M_W}_{\text{공유 weights}}+M_{req}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{aligned}m_r  &=\underbrace{M_{KV}(T_r)}_{\text{길이에 따라 증가}}   \\[5pt]&\quad{}+\underbrace{M_R}_{\text{요청당 고정}}\\ M_{req}  &=\underbrace{\sum_{r=1}^{R}m_r}_{\substack{\text{실행 중인 요청}\\[2pt]\text{합산}}}\\ M_{known}  &=\underbrace{M_W}_{\text{공유 가중치}}\\[5pt]&\quad{}+M_{req}\end{aligned}`}
             operations={[
               { expression: String.raw`M_{KV}(T_r)`, annotation: ["request r의 token 길이를 넣으면", "attention history 비용이 나온다"] },
               { expression: String.raw`M_{KV}(T_r)+M_R`, annotation: ["길이 비례 cache와 고정 state를", "request 하나의 몫으로 묶는다"] },
@@ -163,21 +163,21 @@ M_{known}
 
         <div id="known-floor" className="scroll-mt-20">
           <ExplainedFormula
-            question="known floor가 device보다 작으면 바로 안전하다고 할 수 있을까?"
-            idea={<>아니다. shape로 계산하지 못한 workspace와 안전 여유가 들어갈 자리를 capacity에서 먼저 떼어 두어야 한다.</>}
+            question="지금까지 계산한 메모리 사용량이 GPU 용량보다 작으면 요청을 받아도 될까?"
+            idea={<>지금까지 계산한 값은 하한이다. 실행 중에 필요한 임시 작업 공간을 더하고, GPU 용량에서 안전 여유를 뺀 값과 비교한다.</>}
             formula={String.raw`M_{peak}=M_{known}+M_{work}\le C_{GPU}-M_{headroom}`}
             annotatedFormula={String.raw`\begin{aligned}
 M_{peak}
- &=\underbrace{M_{known}}_{\text{계산한 바닥}}
-  +\underbrace{M_{work}}_{\text{실측 overhead}}\\
+ &=\underbrace{M_{known}}_{\text{계산한 하한}}
+  +\underbrace{M_{work}}_{\text{실측한 추가분}}\\
 C_{use}
  &=\underbrace{C_{GPU}-M_{headroom}}_{\text{안전 여유를 먼저 제외}}\\
-&\underbrace{M_{peak}\le C_{use}}_{\text{admit 또는 reject 판정}}
-\end{aligned}`}
+&\underbrace{M_{peak}\le C_{use}}_{\text{수락 여부 판정}}
+\end{aligned}`} mobileFormula={String.raw`\begin{aligned}M_{peak}  &=\underbrace{M_{known}}_{\text{계산한 하한}}   \\[5pt]&\quad{}+\underbrace{M_{work}}_{\text{실측한 추가분}}\\ C_{use}  &=\underbrace{C_{GPU}-M_{headroom}}_{\text{안전 여유를 먼저 제외}}\\ &\underbrace{M_{peak}\le C_{use}}_{\text{수락 여부 판정}}\end{aligned}`}
             operations={[
-              { expression: String.raw`M_{known}+M_{work}`, annotation: ["논리적으로 계산한 바닥에", "runtime에서 잰 overhead를 더한다"] },
+              { expression: String.raw`M_{known}+M_{work}`, annotation: ["계산한 하한에", "실행 중 측정한 추가 사용량을 더한다"] },
               { expression: String.raw`C_{GPU}-M_{headroom}`, annotation: ["device를 다 쓰지 않고", "운영 안전 여유를 먼저 뗀다"] },
-              { expression: String.raw`M_{peak}\le C_{GPU}-M_{headroom}`, annotation: ["예상 peak와 usable capacity를 견줘", "profile을 승인하거나 거절한다"] },
+              { expression: String.raw`\begin{gathered}M_{peak}\\[4pt]\le C_{GPU}-M_{headroom}\end{gathered}`, annotation: ["예상 peak와 usable capacity를 견줘", "profile을 승인하거나 거절한다"] },
             ]}
             terms={STATE_TERMS}
             assumptions={["model revision·engine·kernel·batch profile을 똑같이 맞추고 warmup 뒤의 peak를 잰다.", "OOM 한 번으로 끝내지 않고 반복 실행과 fragmentation 조건까지 넣는다."]}

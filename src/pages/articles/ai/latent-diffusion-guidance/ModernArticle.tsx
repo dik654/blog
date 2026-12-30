@@ -304,7 +304,7 @@ g_c&=\underbrace{w\,d_c}_{\text{조건 방향을 w배}}\\
 G_s&=\underbrace{G_{\rm quality}\land G_{\rm coverage}}_{\text{품질과 분포 범위를 모두 판정}}\\
 G_p&=\underbrace{G_{\rm condition}\land G_{\rm latency}}_{\text{조건 준수와 비용을 모두 판정}}\\
 G_{\rm release}&=\underbrace{G_{\rm recon}\land G_s\land G_p}_{\text{필수 기준을 모두 AND로 결합}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{aligned} G_s&=\underbrace{G_{\rm quality}\land G_{\rm coverage}}_{\substack{\text{품질과 분포 범위를}\\[2pt]\text{모두 판정}}}\\[8pt]G_p&=\underbrace{G_{\rm condition}\land G_{\rm latency}}_{\substack{\text{조건 준수와 비용을}\\[2pt]\text{모두 판정}}}\\[8pt]G_{\rm release}&=\underbrace{G_{\rm recon}\land G_s\land G_p}_{\substack{\text{필수 기준을 모두}\\[2pt]\text{AND로 결합}}} \end{aligned}`}
           operations={[
             {
               expression: String.raw`G_{\rm quality}\land G_{\rm coverage}`,

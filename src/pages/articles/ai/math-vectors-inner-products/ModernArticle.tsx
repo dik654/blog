@@ -107,7 +107,7 @@ export default function VectorsInnerProductsArticle(){return <article className=
         question="u=(3,4)와 v=(4,−3)은 왜 내적이 0일까?"
         idea={<>같은 좌표끼리의 기여를 더하면 첫 축의 +12와 둘째 축의 −12가 정확히 상쇄된다. 두 벡터가 직각이라 서로의 방향 성분이 0이라는 뜻이다.</>}
         formula={String.raw`u\cdot v=\sum_{j=1}^{d}u_jv_j=3\times4+4\times(-3)=0=\lVert u\rVert\lVert v\rVert\cos 90^\circ`}
-        annotatedFormula={String.raw`\begin{gathered}u\cdot v=\sum_{j=1}^{d}u_jv_j=\lVert u\rVert\lVert v\rVert\cos\theta\\[8pt]u\cdot v=\underbrace{12}_{\text{첫 축}}+\underbrace{(-12)}_{\text{둘째 축}}=0\end{gathered}`}
+        annotatedFormula={String.raw`\begin{gathered}u\cdot v=\sum_{j=1}^{d}u_jv_j=\lVert u\rVert\lVert v\rVert\cos\theta\\[8pt]u\cdot v=\underbrace{12}_{\text{첫 축}}+\underbrace{(-12)}_{\text{둘째 축}}=0\end{gathered}`} mobileFormula={String.raw`\begin{gathered}u\cdot v=\sum_{j=1}^{d}u_jv_j\\[8pt]=\lVert u\rVert\lVert v\rVert\cos\theta\\[8pt]u\cdot v=\underbrace{12}_{\text{첫 축}}+\underbrace{(-12)}_{\text{둘째 축}}=0\end{gathered}`}
         operations={[{ expression: String.raw`3\cdot4=12`, annotation: ["첫 축에서 양수 12가 기여한다."] },{ expression: String.raw`4\cdot(-3)=-12`, annotation: ["둘째 축에서 음수 12가 기여해 합은 0이다."] }]}
         terms={[
           { symbol: "u_jv_j", name: "좌표별 기여", description: "같은 축에서 두 벡터가 같은 부호면 양수, 반대 부호면 음수다." },
@@ -149,7 +149,7 @@ export default function VectorsInnerProductsArticle(){return <article className=
         question="두 벡터의 내적은 얼마나 커질 수 있을까?"
         idea={<>u를 v와 평행한 투영과 수직 성분으로 나눈다. 평행 성분의 길이는 u 전체 길이를 넘을 수 없으므로 내적의 절댓값도 두 전체 길이의 곱을 넘을 수 없다.</>}
         formula={String.raw`\underbrace{|u\cdot v|}_{\text{방향이 겹치는 양}}\le \underbrace{\lVert u\rVert_2\lVert v\rVert_2}_{\text{두 전체 길이의 곱}}`}
-        annotatedFormula={String.raw`\underbrace{|u\cdot v|}_{\text{실제 내적의 크기}}\le\underbrace{\lVert u\rVert\lVert v\rVert}_{\text{두 길이로 정한 상한}}`}
+        annotatedFormula={String.raw`\underbrace{|u\cdot v|}_{\text{실제 내적의 크기}}\le\underbrace{\lVert u\rVert\lVert v\rVert}_{\text{두 길이로 정한 상한}}`} mobileFormula={String.raw`\underbrace{|u\cdot v|}_{\text{실제 내적의 크기}}\le\underbrace{\lVert u\rVert\lVert v\rVert}_{\substack{\text{두 길이로}\\[2pt]\text{정한 상한}}}`}
         operations={[{ expression: String.raw`|u\cdot v|/\lVert v\rVert\le\lVert u\rVert`, annotation: ["기준이 0이 아니면 투영 길이는 전체 길이를 넘지 못한다."] },{ expression: String.raw`|u\cdot v|\le\lVert u\rVert\lVert v\rVert`, annotation: ["양변에 양수인 기준 길이를 곱한다."] }]}
         terms={[
           { symbol: String.raw`|u\cdot v|`, name: "내적의 절댓값", description: "방향이 같거나 반대인 경우를 모두 절댓값으로 비교한다." },
@@ -202,7 +202,7 @@ export default function VectorsInnerProductsArticle(){return <article className=
           \lVert w_M\rVert_2 &\le R\sqrt{M}\\
           M\gamma &\le R\sqrt{M}\quad\Longrightarrow\quad M\le\left(\frac{R}{\gamma}\right)^2
         \end{aligned}\\[8pt]\underbrace{M\gamma}_{\text{전진의 하한}}\le\underbrace{\lVert w_M\rVert}_{\text{전체 길이}}\le\underbrace{R\sqrt M}_{\text{길이의 상한}}\end{gathered}`}
-        mobileFormula={String.raw`\begin{gathered}w_M\cdot w^*\ge M\gamma,\quad\lVert w^*\rVert_2=1\\[8pt]w_M\cdot w^*\le\lVert w_M\rVert_2\lVert w^*\rVert_2\\[8pt]\underbrace{M\gamma}_{\text{전진의 하한}}\le\underbrace{\lVert w_M\rVert_2}_{\text{길이}}\le\underbrace{R\sqrt M}_{\text{길이의 상한}}\\[8pt]M\le\left(\frac R\gamma\right)^2\end{gathered}`}
+        mobileFormula={String.raw`\begin{gathered}w_M\cdot w^*\ge M\gamma,\\[8pt]\lVert w^*\rVert_2=1\\[8pt]w_M\cdot w^*\le\lVert w_M\rVert_2\lVert w^*\rVert_2\\[8pt]\underbrace{M\gamma}_{\substack{\text{전진의}\\[2pt]\text{하한}}}\le\underbrace{\lVert w_M\rVert_2}_{\text{길이}}\le\underbrace{R\sqrt M}_{\substack{\text{길이의}\\[2pt]\text{상한}}}\\[8pt]M\le\left(\frac R\gamma\right)^2\end{gathered}`}
         operations={[{ expression: String.raw`M\gamma\le R\sqrt M`, annotation: ["방향 성분의 하한과 전체 길이의 상한을 묶는다."] },{ expression: String.raw`M\le (R/\gamma)^2`, annotation: ["M이 양수이면 √M으로 나누고 제곱한다. M=0이면 이미 성립한다."] }]}
         terms={[
           { symbol: String.raw`M`, name: "수정 횟수", description: "조건을 만족해 가중치를 바꾼 누적 횟수다." },

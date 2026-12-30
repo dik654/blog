@@ -33,7 +33,7 @@ export default function SoftmaxLoss({ onCodeRef }: { onCodeRef: (key: string, re
         question="배치 안에서 짝을 맞힌다는 목표를 어떻게 손실로 쓸까?"
         idea="정규화된 유사도를 확률로 보고 대각선이 정답인 분류 문제로 바꾼 뒤, 두 방향의 교차 엔트로피를 평균한다."
         formula={String.raw`\mathcal{L} = -\frac{1}{2N}\sum_{i=1}^{N}\left[\log\frac{e^{t\,s_{ii}}}{\sum_{j} e^{t\,s_{ij}}} + \log\frac{e^{t\,s_{ii}}}{\sum_{j} e^{t\,s_{ji}}}\right]`}
-        annotatedFormula={String.raw`\mathcal{L} = -\frac{1}{2N}\sum_{i=1}^{N}\Big[\underbrace{\log\frac{e^{t\,s_{ii}}}{\sum_{j} e^{t\,s_{ij}}}}_{\text{이미지}\to\text{문장}} + \underbrace{\log\frac{e^{t\,s_{ii}}}{\sum_{j} e^{t\,s_{ji}}}}_{\text{문장}\to\text{이미지}}\Big]`}
+        annotatedFormula={String.raw`\mathcal{L} = -\frac{1}{2N}\sum_{i=1}^{N}\Big[\underbrace{\log\frac{e^{t\,s_{ii}}}{\sum_{j} e^{t\,s_{ij}}}}_{\text{이미지}\to\text{문장}} + \underbrace{\log\frac{e^{t\,s_{ii}}}{\sum_{j} e^{t\,s_{ji}}}}_{\text{문장}\to\text{이미지}}\Big]`} mobileFormula={String.raw`\begin{gathered}\mathcal{L} = -\frac{1}{2N}\sum_{i=1}^{N}\Big[\underbrace{\log\frac{e^{t\,s_{ii}}}{\sum_{j} e^{t\,s_{ij}}}}_{\text{이미지}\to\text{문장}}\\[8pt]{}+ \underbrace{\log\frac{e^{t\,s_{ii}}}{\sum_{j} e^{t\,s_{ji}}}}_{\text{문장}\to\text{이미지}}\Big]\end{gathered}`}
         operations={[
           {
             expression: String.raw`s_{ij}`,

@@ -33,7 +33,7 @@ export default function RankingEvaluation() {
         question="여러 query에 걸쳐 정답을 얼마나 빨리 찾는지는 어떻게 숫자 하나로 요약할까?"
         idea="query마다 상위 결과에서 처음 나온 relevant 문서의 순위를 뒤집어 더하고 query 수로 나눈다. 정답이 앞에 있을수록 1에 가깝고, 상위 결과에서 못 찾으면 그 query의 기여는 0이다."
         formula={String.raw`\operatorname{MRR}=\frac{1}{|Q|}\sum_{q\in Q}\frac{1}{\operatorname{rank}_q^{first}}`}
-        annotatedFormula={String.raw`\operatorname{MRR}=\frac{1}{|Q|}\sum_{q\in Q}\underbrace{\frac{1}{\operatorname{rank}_q^{first}}}_{\text{query }q\text{의 첫 정답 순위를 뒤집음}}`}
+        annotatedFormula={String.raw`\operatorname{MRR}=\frac{1}{|Q|}\sum_{q\in Q}\underbrace{\frac{1}{\operatorname{rank}_q^{first}}}_{\text{query }q\text{의 첫 정답 순위를 뒤집음}}`} mobileFormula={String.raw`\begin{gathered}\operatorname{MRR}\\[8pt]=\frac{1}{|Q|}\sum_{q\in Q}\underbrace{\frac{1}{\operatorname{rank}_q^{first}}}_{\substack{\text{query }q\text{의 첫 정답}\\[2pt]\text{순위를 뒤집음}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\frac{1}{\operatorname{rank}_q^{first}}`, annotation: ["query q의 상위 결과에서 처음 나온 relevant 문서 순위를 찾아", "그 역수를 그 query의 기여로 둔다."] },
           { expression: String.raw`\frac{1}{|Q|}\sum_{q\in Q}`, annotation: ["모든 query의 기여를 더한 뒤", "query 수로 나눠 평균을 낸다."] },

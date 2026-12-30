@@ -169,7 +169,7 @@ export default function QuantizationArticle() {
             </p>
           }
           formula={String.raw`e=x-\hat x,\quad |e|\le s/2\;(x\in R),\quad |e|=|x-x_{\rm edge}|\;(x\notin R)`}
-          annotatedFormula={String.raw`\begin{aligned}e&=\underbrace{x-\hat x}_{\text{원래 값에서 복원값을 빼 오차 정의}}\\|e|&\le\underbrace{s/2}_{\substack{\text{range 안 nearest rounding은}\\\text{눈금 반 칸 이내로 이동}}}\quad(x\in R)\\|e|&=\underbrace{|x-x_{\rm edge}|}_{\substack{\text{range 밖 값은 endpoint에 붙어}\\\text{outlier 거리만큼 오차 발생}}}\quad(x\notin R)\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}e&=\underbrace{x-\hat x}_{\text{원래 값에서 복원값을 빼 오차 정의}}\\|e|&\le\underbrace{s/2}_{\substack{\text{range 안 nearest rounding은}\\\text{눈금 반 칸 이내로 이동}}}\quad(x\in R)\\|e|&=\underbrace{|x-x_{\rm edge}|}_{\substack{\text{range 밖 값은 endpoint에 붙어}\\\text{outlier 거리만큼 오차 발생}}}\quad(x\notin R)\end{aligned}`} mobileFormula={String.raw`\begin{gathered}e=\underbrace{x-\hat x}_{\substack{\text{원래 값에서 복원값을 빼}\\[2pt]\text{오차 정의}}}\\[9pt]|e|\le\underbrace{s/2}_{\substack{\text{range 안}\\[2pt]\text{nearest rounding은}\\[2pt]\text{눈금 반 칸}\\[2pt]\text{이내로 이동}}}\;(x\in R)\\[9pt]|e|=\underbrace{|x-x_{\rm edge}|}_{\substack{\text{range 밖 값은}\\[2pt]\text{endpoint에 붙어}\\[2pt]\text{outlier 거리만큼}\\[2pt]\text{오차 발생}}}\;(x\notin R)\end{gathered}`}
           operations={[
             {
               expression: String.raw`x-\hat x`,

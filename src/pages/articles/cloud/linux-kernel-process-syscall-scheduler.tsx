@@ -206,7 +206,7 @@ export default function LinuxKernelProcessSyscallSchedulerArticle() {
             question="다음에 CPU에 올릴 작업은 어떻게 정해질까?"
             idea="받을 몫이 남은 작업(lag ≥ 0)만 후보로 두고, 그중 가상 마감이 가장 이른 작업을 고른다."
             formula={"\\text{lag}_i = w_i\\,(V - v_i) \\ge 0,\\qquad vd_i = ve_i + \\frac{r_i}{w_i}"}
-            annotatedFormula={"\\underbrace{\\text{lag}_i = w_i\\,(V - v_i)}_{\\text{평균 }V\\text{보다 덜 받았으면 양수}} \\ge 0,\\qquad \\underbrace{vd_i}_{\\text{가상 마감}} = \\underbrace{ve_i}_{\\text{현재 vruntime}} + \\underbrace{\\frac{r_i}{w_i}}_{\\text{slice 0.75 ms × 1024를 가중치로 나눔}}"}
+            annotatedFormula={String.raw`\begin{gathered}\underbrace{\text{lag}_i = w_i\,(V - v_i)}_{\text{평균 }V\text{보다 덜 받았으면 양수}} \ge 0,\\[14pt] \underbrace{vd_i}_{\text{가상 마감}} = \underbrace{ve_i}_{\text{현재 vruntime}} + \underbrace{\frac{r_i}{w_i}}_{\text{slice 0.75 ms × 1024를 가중치로 나눔}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\underbrace{\text{lag}_i = w_i\,(V - v_i)}_{\substack{\text{평균 }V\text{보다 덜 받았으면}\\[2pt]\text{양수}}} \ge 0,\\[15pt]\underbrace{vd_i}_{\text{가상 마감}} = \underbrace{ve_i}_{\text{현재 vruntime}}\\[8pt]+ \underbrace{\frac{r_i}{w_i}}_{\substack{\text{slice 0.75 ms × 1024를}\\[2pt]\text{가중치로 나눔}}}\end{gathered}`}
             operations={[
               { expression: "V = \\frac{\\sum w_i v_i}{\\sum w_i}", annotation: ["A가 0.75 ms, B가 0을 썼으면 V = 1024 × 0.75 ÷ 1359 = 0.57 ms다.", "A(0.75)는 V보다 커서 lag가 음수이고 B(0)는 양수다."] },
               { expression: "vd_B = 0 + 0.75 \\times \\frac{1024}{335}", annotation: ["B의 마감은 2.29 ms. A의 0.75 ms보다 멀어 둘 다 자격이 있을 때는 A가 먼저다."] },

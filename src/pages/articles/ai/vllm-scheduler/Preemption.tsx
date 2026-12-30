@@ -133,7 +133,7 @@ C_{preempt} &\approx T_{model}\!\left(W_r^{recompute}\right)
 W_r^{recompute} &= \underbrace{\max\!\left(0,\;n_r^{before}-n_r^{hit}\right)}_{\text{중복 계산한 부분}} \\
 C_{preempt} &\approx T_{model}\!\left(W_r^{recompute}\right)
  + t_{requeue}+t_{restore}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}W_r^{recompute}\\[8pt]= \underbrace{\max\!\left(0,\;n_r^{before}-n_r^{hit}\right)}_{\text{중복 계산한 부분}}\\[8pt]C_{preempt}\\[8pt]\approx T_{model}\!\left(W_r^{recompute}\right)\\[8pt]+ t_{requeue}+t_{restore}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\max\!\left(0,\;n_r^{before}-n_r^{hit}\right)`,
@@ -211,7 +211,7 @@ U &= \frac{t_{gpu}}{T}
           annotatedFormula={String.raw`\begin{aligned}
 T_{sync} &= \underbrace{t_{sched} + t_{gpu}}_{\text{직렬이라 더해짐}}, \qquad T_{async} = \underbrace{\max\!\left(t_{sched},\; t_{gpu}\right)}_{\text{겹쳐서 큰 쪽만 남음}} \\
 U &= \underbrace{\frac{t_{gpu}}{T}}_{\text{주기 중 GPU 가 일하는 비율}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}T_{sync} = \underbrace{t_{sched} + t_{gpu}}_{\text{직렬이라 더해짐}},\\[8pt]T_{async} = \underbrace{\max\!\left(t_{sched},\; t_{gpu}\right)}_{\text{겹쳐서 큰 쪽만 남음}}\\[8pt]U = \underbrace{\frac{t_{gpu}}{T}}_{\substack{\text{주기 중 GPU 가}\\[2pt]\text{일하는 비율}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`t_{sched} + t_{gpu}`,

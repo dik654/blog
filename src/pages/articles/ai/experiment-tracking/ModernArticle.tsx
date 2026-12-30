@@ -42,7 +42,7 @@ export default function Article() { return <div className="space-y-16"><section 
             </p>
           }
           formula={String.raw`d_s=H(\operatorname{encode}(c,d,s,g,e,k)),\quad a=(d_s,z,r,w,u)`}
-          annotatedFormula={String.raw`\begin{aligned}b_s&=\underbrace{\operatorname{encode}(c,d,s,g,e,k)}_{\text{실행 조건을 정규 순서로 직렬화}}\\d_s&=\underbrace{H(b_s)}_{\text{조건 bytes를 immutable identity로 압축}}\\a&=\underbrace{(d_s,z,r,w,u)}_{\text{seed·retry·worker와 고유 실행 ID를 보존}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}b_s&=\underbrace{\operatorname{encode}(c,d,s,g,e,k)}_{\text{실행 조건을 정규 순서로 직렬화}}\\d_s&=\underbrace{H(b_s)}_{\text{조건 bytes를 immutable identity로 압축}}\\a&=\underbrace{(d_s,z,r,w,u)}_{\text{seed·retry·worker와 고유 실행 ID를 보존}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}b_s=\underbrace{\operatorname{encode}(c,d,s,g,e,k)}_{\substack{\text{실행 조건을}\\[2pt]\text{정규 순서로 직렬화}}}\\[9pt]d_s=\underbrace{H(b_s)}_{\substack{\text{조건 bytes를}\\[2pt]\text{immutable identity로 압축}}}\\[9pt]a=\underbrace{(d_s,z,r,w,u)}_{\substack{\text{seed·retry·worker와}\\[2pt]\text{고유 실행 ID를 보존}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\operatorname{encode}(c,d,s,g,e,k)`,
@@ -108,7 +108,7 @@ export default function Article() { return <div className="space-y-16"><section 
             </p>
           }
           formula={String.raw`R_a=(u_a,H(B_a),\sigma_a,n_a,p_a)`}
-          annotatedFormula={String.raw`\begin{aligned}d_a&=\underbrace{H(B_a)}_{\text{다운로드한 bytes의 내용 identity}}\\q_a&=\underbrace{\mathbf1[d_a=d_a^{\rm recorded}]}_{\text{기록된 digest와 실제 bytes 비교}}\\R_a&=\underbrace{(u_a,d_a,\sigma_a,n_a,p_a)}_{\text{위치·내용·schema·크기·producer 결합}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}d_a&=\underbrace{H(B_a)}_{\text{다운로드한 bytes의 내용 identity}}\\q_a&=\underbrace{\mathbf1[d_a=d_a^{\rm recorded}]}_{\text{기록된 digest와 실제 bytes 비교}}\\R_a&=\underbrace{(u_a,d_a,\sigma_a,n_a,p_a)}_{\text{위치·내용·schema·크기·producer 결합}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}d_a=\underbrace{H(B_a)}_{\substack{\text{다운로드한 bytes의}\\[2pt]\text{내용 identity}}}\\[9pt]q_a=\underbrace{\mathbf1[d_a=d_a^{\rm recorded}]}_{\substack{\text{기록된 digest와}\\[2pt]\text{실제 bytes 비교}}}\\[9pt]R_a=\underbrace{(u_a,d_a,\sigma_a,n_a,p_a)}_{\substack{\text{위치·내용·schema·}\\[2pt]\text{크기·producer 결합}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`H(B_a)`,

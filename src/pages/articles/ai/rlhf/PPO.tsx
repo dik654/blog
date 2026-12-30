@@ -40,7 +40,7 @@ R_{KL}
   -\underbrace{\beta\ell_{KL}}_{\text{distribution drift 가격}}\\
 J(\theta)
  &=\underbrace{\mathbb E_{x\sim\mathcal D,\,y\sim\pi_\theta}[R_{KL}]}_{\text{현재 policy가 만든 응답에서 평균}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\ell_{KL}  =\underbrace{\log\frac{\pi_\theta(y\mid x)}{\pi_{ref}(y\mid x)}}_{\substack{\text{reference 대비}\\[2pt]\text{policy 이동량}}}\\[8pt]R_{KL}  =\underbrace{r_\phi(x,y)}_{\substack{\text{선호 proxy}\\[2pt]\text{보상}}}   -\underbrace{\beta\ell_{KL}}_{\substack{\text{distribution}\\[2pt]\text{drift 가격}}}\\[8pt]J(\theta)  =\underbrace{\mathbb E_{x\sim\mathcal D,\,y\sim\pi_\theta}[R_{KL}]}_{\substack{\text{현재 policy가 만든}\\[2pt]\text{응답에서 평균}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\pi_\theta/\pi_{ref}`, annotation: ["같은 response를 현재·기준 policy가", "얼마나 다르게 보는지 비율로 비교"] },
           { expression: String.raw`\log(\pi_\theta/\pi_{ref})`, annotation: ["token별 probability ratio를", "sequence에서 더할 수 있는 log-ratio로 변환"] },
@@ -72,7 +72,7 @@ c_t
  &=\underbrace{\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)}_{\text{허용 비율 밖 변화 고정}}\hat A_t\\
 L^{CLIP}
  &=\underbrace{\mathbb E_t[\min(u_t,c_t)]}_{\text{더 낙관적인 이득을 선택하지 않음}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\rho_t  =\underbrace{\frac{\pi_\theta(a_t\mid s_t)}{\pi_{old}(a_t\mid s_t)}}_{\substack{\text{rollout 뒤 token}\\[2pt]\text{확률 변화 비율}}}\\[8pt]u_t  =\underbrace{\rho_t\hat A_t}_{\substack{\text{advantage 방향의}\\[2pt]\text{원래 update 이득}}}\\[8pt]c_t\\[8pt]=\underbrace{\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)}_{\substack{\text{허용 비율 밖}\\[2pt]\text{변화 고정}}}\hat A_t\\[8pt]L^{CLIP}  =\underbrace{\mathbb E_t[\min(u_t,c_t)]}_{\substack{\text{더 낙관적인 이득을}\\[2pt]\text{선택하지 않음}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\pi_\theta/\pi_{old}`, annotation: ["같은 sampled token이", "update 후 얼마나 더/덜 가능해졌는지 비교"] },
           { expression: String.raw`\rho_t\hat A_t`, annotation: ["좋은 action은 확률을 높이고", "나쁜 action은 낮추는 방향을 부여"] },
@@ -99,7 +99,7 @@ L^{CLIP}
 \delta_t&=\underbrace{r_t+\gamma V(s_{t+1})-V(s_t)}_{\text{한 step의 TD residual — 실제 결과와 value 예측의 차이}}\\
 \hat A_t&=\underbrace{\delta_t+\gamma\lambda\hat A_{t+1}}_{\text{다음 step의 advantage를 할인해 재귀적으로 더함}}\\
 &=\underbrace{\sum_{l=0}^{\infty}(\gamma\lambda)^l\delta_{t+l}}_{\text{재귀를 풀면 먼 미래일수록 작은 weight로 반영}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\delta_t=\underbrace{r_t+\gamma V(s_{t+1})-V(s_t)}_{\substack{\text{한 step의 TD residual —}\\[2pt]\text{실제 결과와 value 예측의 차이}}}\\[8pt]\hat A_t=\underbrace{\delta_t+\gamma\lambda\hat A_{t+1}}_{\substack{\text{다음 step의 advantage를}\\[2pt]\text{할인해 재귀적으로 더함}}}\\[8pt]=\underbrace{\sum_{l=0}^{\infty}(\gamma\lambda)^l\delta_{t+l}}_{\substack{\text{재귀를 풀면 먼 미래일수록}\\[2pt]\text{작은 weight로 반영}}}\end{gathered}`}
         operations={[
           { expression: String.raw`r_t+\gamma V(s_{t+1})-V(s_t)`, annotation: ["실제 보상과 다음 state 가치를 더해", "현재 state 가치 예측과 비교"] },
           { expression: String.raw`\delta_t+\gamma\lambda\hat A_{t+1}`, annotation: ["이번 step의 residual에", "다음 step의 advantage를 할인해서 더함"] },

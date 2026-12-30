@@ -151,6 +151,7 @@ q_\sigma(x\mid x_0)&=\underbrace{N(x_0,\sigma^2 I)}_{\text{x0 주변에 Gaussian
 \nabla_x\log q_\sigma(x\mid x_0)&=\underbrace{-\frac{x-x_0}{\sigma^2}}_{\text{계산 가능한 conditional score - closed form}}\\
 \mathcal L_{\rm DSM}&=\underbrace{\mathbb E\big[\lVert s_\theta(x)-\nabla_x\log q_\sigma(x\mid x_0)\rVert^2\big]}_{\text{network가 이 tractable target을 맞추도록 학습}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}q_\sigma(x\mid x_0)\\[8pt]=\underbrace{N(x_0,\sigma^2 I)}_{\substack{\text{x0 주변에 Gaussian}\\[2pt]\text{noise를 더한 조건부 분포}}}\\[9pt]\nabla_x\log q_\sigma(x\mid x_0)\\[8pt]=\underbrace{-\frac{x-x_0}{\sigma^2}}_{\substack{\text{계산 가능한 conditional}\\[2pt]\text{score - closed form}}}\\[9pt]\mathcal L_{\rm DSM}\\[8pt]=\underbrace{\begin{gathered}\mathbb E\big[\lVert s_\theta(x)\\[8pt]{}-\nabla_x\log q_\sigma(x\mid x_0)\rVert^2\big]\end{gathered}}_{\substack{\text{network가 이 tractable}\\[2pt]\text{target을 맞추도록 학습}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`N(x_0,\sigma^2 I)`,
@@ -167,7 +168,7 @@ q_\sigma(x\mid x_0)&=\underbrace{N(x_0,\sigma^2 I)}_{\text{x0 주변에 Gaussian
               ],
             },
             {
-              expression: String.raw`\lVert s_\theta(x)-\nabla_x\log q_\sigma(x\mid x_0)\rVert^2`,
+              expression: String.raw`\begin{gathered}\lVert s_\theta(x)\\[8pt]{}-\nabla_x\log q_\sigma(x\mid x_0)\rVert^2\end{gathered}`,
               annotation: [
                 "network 예측과 계산 가능한 target의 차이를 제곱해",
                 "regression loss로 최적화",

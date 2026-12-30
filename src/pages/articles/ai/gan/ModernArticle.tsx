@@ -125,7 +125,7 @@ export default function GanFoundationsArticle() {
             </>
           }
           formula={String.raw`D^*(x)=\frac{p_{\rm data}(x)}{p_{\rm data}(x)+p_g(x)}`}
-          annotatedFormula={String.raw`D^*(x)=\frac{\overbrace{p_{\rm data}(x)}^{\text{x의 real mass}}}{\underbrace{p_{\rm data}(x)+p_g(x)}_{\text{x를 만들 수 있는 두 출처의 전체 mass}}}`}
+          annotatedFormula={String.raw`D^*(x)=\frac{\overbrace{p_{\rm data}(x)}^{\text{x의 real mass}}}{\underbrace{p_{\rm data}(x)+p_g(x)}_{\text{x를 만들 수 있는 두 출처의 전체 mass}}}`} mobileFormula={String.raw`D^*(x)=\frac{\overbrace{p_{\rm data}(x)}^{\text{x의 real mass}}}{\underbrace{p_{\rm data}(x)+p_g(x)}_{\substack{\text{x를 만들 수 있는}\\[2pt]\text{두 출처의 전체 mass}}}}`}
           operations={[
             {
               expression: String.raw`p_{\rm data}(x)+p_g(x)`,
@@ -135,7 +135,7 @@ export default function GanFoundationsArticle() {
               ],
             },
             {
-              expression: String.raw`p_{\rm data}(x)/(p_{\rm data}(x)+p_g(x))`,
+              expression: String.raw`p_{\rm data}(x)/(p_{\rm data}(x){+}p_g(x))`,
               annotation: [
                 "전체 후보 중 진짜의 몫을 나눠",
                 "이상적인 출처 확률을 계산한다",
@@ -185,7 +185,7 @@ export default function GanFoundationsArticle() {
 \underbrace{s(z)=D_\phi(G_\theta(z))}_{\text{generated sample의 real score}}&\\
 \underbrace{c(z)=-\log s(z)}_{\text{낮은 score를 큰 cost로 변환}}&\\
 \mathcal L_G^{\rm NS}&=\underbrace{\mathbb E_z[c(z)]}_{\text{latent별 cost 평균}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{s(z)=D_\phi(G_\theta(z))}_{\text{generated sample의 real score}}\\[8pt]\underbrace{c(z)=-\log s(z)}_{\text{낮은 score를 큰 cost로 변환}}\\[8pt]\mathcal L_G^{\rm NS}=\underbrace{\mathbb E_z[c(z)]}_{\text{latent별 cost 평균}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`G_\theta(z)`,

@@ -60,11 +60,11 @@ export default function Search() {
           <code>coverage</code> directory는 제외한다.
         </p>
         <p className="leading-7">
-          결과는 normalized path 순서가 아니라 metadata modified time의
-          내림차순으로 정렬하고, 100개 뒤를 잘라 <code>truncated</code>를 표시한다.
-          그래서 시간이 같은 file의 tie-break, repository snapshot, 다음 page를
-          잇는 cursor가 없다. “최신 파일 우선” 결과와 “재현 가능한 전체
-          열거”를 같은 계약으로 여기면 안 된다.
+          최근에 수정한 파일부터 보여 주고, 결과가 100개를 넘으면 나머지를 잘라 <code>truncated</code>로 표시한다.
+          경로 이름순으로 정렬하지 않으며, 수정 시각이 같은 파일끼리 순서를 정할 규칙도 없다.
+          검색한 시점의 저장소 상태나 다음 결과를 이어 읽을 위치도 저장하지 않는다.
+          따라서 최신 파일을 찾기에는 편해도 같은 순서로
+          전체 파일을 다시 훑을 수 있다고 기대하기는 어렵다.
         </p>
 
         <h3 className="text-xl font-semibold mt-8 mb-3">
@@ -92,15 +92,15 @@ export default function Search() {
           <OffsetChurnViz />
         </div>
         <p className="leading-7">
-          <code>head_limit</code>과 <code>offset</code>은 만들어진 vector에
-          <code>skip</code>과 <code>truncate</code>를 적용할 뿐이다. Query digest,
-          ignore policy, filesystem snapshot identity가 들어 있지 않아서, file이
-          추가·삭제된 뒤 같은 offset을 보내면 누락이나 중복이 생길 수 있다.
+          <code>head_limit</code>과 <code>offset</code>은 이미 만든 결과 목록에
+          <code>skip</code>과 <code>truncate</code>를 적용한다. 목록에는 검색 조건의 요약값이나
+          제외 규칙, 검색 시점의 파일 상태를 가리키는 식별자가 없다.
+          파일이 추가되거나 삭제된 뒤 같은 위치부터 읽으면 결과가 빠지거나 중복될 수 있다.
         </p>
         <p className="leading-7">
-          hardening한 pagination은 normalized path·line·column의 stable ordering, query digest, snapshot version을
-          cursor에 묶어야 한다. 현재 API를 쓸 때는 offset을 “같은 순간의 다음 page”로 믿지 말고, truncated 결과는 새 glob·path·regex
-          조건으로 좁혀 이어 가는 편이 안전하다.
+          결과를 다음 페이지로 이어서 보여 주려면 경로와 줄, 열의 정렬 순서를 고정한다.
+          이 순서와 검색 조건의 요약값, 파일 목록의 버전을 함께 기억하는 값이 커서다.
+          지금 쓰는 API에서 결과가 잘리면 파일명 패턴이나 경로, 정규식으로 검색 범위를 더 좁혀 본다.
         </p>
 
         <h3 className="text-xl font-semibold mt-8 mb-3">

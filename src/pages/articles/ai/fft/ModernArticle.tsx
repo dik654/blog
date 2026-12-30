@@ -79,13 +79,13 @@ export default function FFTArticle(){const sidebar=useCodeSidebar();return <arti
 <ShortExplainer spec={FOURIER_HEAD_SHORT} />
 <p>일반 DFT는 입력에 길이 1인 회전값을 곱해 더한다. k=1, N=4이면 회전값은 1, −i, −1, i이므로 1−2i−3+4i=−2+2i가 된다. 복소 지수는 앞에서 쓴 네 방향을 짧게 적은 것이다.</p>
 <ExplainedFormula question="회전별 합에서 원래 값을 어떻게 복원하나?" idea="반대 회전으로 다시 더하면 목표 위치의 기여는 N번 모이고 다른 위치의 기여는 상쇄된다. 마지막에 N으로 나눈다." formula={String.raw`X[k]=\sum_{n=0}^{N-1}x[n]e^{-2\pi i kn/N}`}
-annotatedFormula={String.raw`\begin{gathered}X[k]=\sum_{n=0}^{N-1}x[n]e^{-2\pi i kn/N}\\x[n]=\frac1N\sum_{k=0}^{N-1}X[k]e^{2\pi i kn/N}\\X[1]=1-2i-3+4i=-2+2i\\x[0]=\tfrac14(10-2+2i-2-2-2i)=1\end{gathered}`}
-operations={[{expression:String.raw`\sum_{k=0}^{N-1}e^{2\pi i k(n-m)/N}=\begin{cases}N&n=m\\0&n\ne m\end{cases}`,annotation:["0부터 N−1 사이의 위치를 비교한다. 같은 위치는 모두 1을 더하고 다른 위치는 원 위의 회전들이 상쇄된다."]}]}
+annotatedFormula={String.raw`\begin{gathered}X[k]=\sum_{n=0}^{N-1}x[n]e^{-2\pi i kn/N}\\x[n]=\frac1N\sum_{k=0}^{N-1}X[k]e^{2\pi i kn/N}\\X[1]=1-2i-3+4i=-2+2i\\x[0]=\tfrac14(10-2+2i-2-2-2i)=1\end{gathered}`} mobileFormula={String.raw`\begin{gathered}X[k]=\sum_{n=0}^{N-1}x[n]e^{-2\pi i kn/N}\\[5pt]x[n]\\[8pt]=\frac1N\sum_{k=0}^{N-1}X[k]e^{2\pi i kn/N}\\[5pt]X[1]=1-2i-3+4i\\[8pt]=-2+2i\\[5pt]x[0]\\[8pt]=\tfrac14(10-2\\[8pt]+2i-2-2-2i)=1\end{gathered}`}
+operations={[{expression:String.raw`\begin{gathered}\sum_{k=0}^{N-1}e^{2\pi i k(n-m)/N}\\[4pt]=\begin{cases}N&n=m\\0&n\ne m\end{cases}\end{gathered}`,annotation:["0부터 N−1 사이의 위치를 비교한다. 같은 위치는 모두 1을 더하고 다른 위치는 원 위의 회전들이 상쇄된다."]}]}
 terms={[{symbol:"n,k",name:"위치와 bin",description:"둘 다 0부터 N−1까지의 정수이다."}]}
 assumptions={["N은 양의 정수이며 모든 N개 복소 계수를 보관한다.","가역성은 정확한 산술의 성질이고, 구현에는 반올림 오차가 있다."]} interpretation="이 유한 벡터의 역변환은 원래의 연속 신호가 무엇이었는지와 무관하게 정의된다. 연속 신호 복원에는 9절의 별도 측정 조건이 필요하다." />
 <ProgressiveDetail title="서로 다른 회전의 합이 0인 이유와 연속 변환" preview="유한 등비급수로 역변환을 확인하고 연속 시간의 적분식은 별도 조건에서 읽는다."><p>n≠m이면 r=exp(2πi(n−m)/N)은 1이 아니지만 rᴺ=1이다. 등비급수의 합 (1−rᴺ)/(1−r)이 0이므로 원하지 않는 위치가 사라진다. 역변환 식에 X의 정의를 넣고 두 유한 합의 순서를 바꾸면 이 합이 나타나 원래 x[n]만 남는다.</p>
 <ExplainedFormula question="연속 시간의 푸리에 변환은 무엇이 다른가?" idea="유한한 N개 위치의 합 대신 전체 시간과 전체 각주파수에 대한 적분을 사용한다. 적분이 성립하는 조건도 추가된다." formula={String.raw`\widehat x(\omega)=\int_{\mathbb R}x(t)e^{-i\omega t}\,dt`}
-annotatedFormula={String.raw`\widehat x(\omega)=\int_{\mathbb R}x(t)e^{-i\omega t}\,dt,\qquad x(t)=\frac1{2\pi}\int_{\mathbb R}\widehat x(\omega)e^{i\omega t}\,d\omega`}
+annotatedFormula={String.raw`\widehat x(\omega)=\int_{\mathbb R}x(t)e^{-i\omega t}\,dt,\qquad x(t)=\frac1{2\pi}\int_{\mathbb R}\widehat x(\omega)e^{i\omega t}\,d\omega`} mobileFormula={String.raw`\begin{gathered}\widehat x(\omega)=\int_{\mathbb R}x(t)e^{-i\omega t}\,dt,\\[10pt]x(t)\\[8pt]=\frac1{2\pi}\int_{\mathbb R}\widehat x(\omega)e^{i\omega t}\,d\omega\end{gathered}`}
 operations={[{expression:String.raw`\omega=2\pi f`,annotation:["초당 회전 수 f를 라디안 단위의 각주파수 ω로 바꾸면 역식에 1/(2π)가 붙는 규약이다."]}]}
 terms={[{symbol:String.raw`\omega`,name:"각주파수",description:"단위는 rad/s이다. 유한 배열의 정수 bin과 구별한다."}]}
 assumptions={["예를 들어 x와 그 변환이 모두 절대 적분 가능하면 역식은 x의 연속점에서 성립한다.","일반 제곱 적분 함수는 L² 의미의 극한으로, 순수 정현파 등은 분포의 틀로 다룬다."]} interpretation="연속 변환의 모든 신호에 적분식을 점별로 무조건 적용하거나, 유한 DFT가 연속 신호 전체를 유일하게 정한다고 해석하지 않는다." /></ProgressiveDetail>
@@ -96,8 +96,8 @@ assumptions={["예를 들어 x와 그 변환이 모두 절대 적분 가능하�
 <MagnitudePhaseViz />
 <p>입력을 [1,4,3,2]로 바꾸면 출력은 [10,−2−2i,−2,−2+2i]이다. 네 길이는 원래와 완전히 같지만 입력 순서는 다르므로, 높이만 보이는 스펙트럼 그림은 유용한 요약이어도 일반적인 입력 복원에는 충분하지 않다. 제곱한 길이인 power도 같은 정보를 잃는다.</p>
 <ExplainedFormula question="표현을 바꿔도 제곱합은 어떻게 대응하나?" idea="우리 순방향 변환은 정규화하지 않았으므로 계수의 제곱 크기 합에 1/N을 곱해야 입력의 제곱합과 같다." formula={String.raw`\sum_n|x[n]|^2=\frac1N\sum_k|X[k]|^2`}
-annotatedFormula={String.raw`\sum_{n=0}^{N-1}|x[n]|^2=\frac1N\sum_{k=0}^{N-1}|X[k]|^2,\qquad 1+4+9+16=\frac{100+8+4+8}{4}=30`}
-operations={[{expression:String.raw`|-2+2i|^2=(-2)^2+2^2=8`,annotation:["복소수의 두 성분을 각각 제곱해 더한다. 실수 부분만 제곱한 4와 다르다."]}]}
+annotatedFormula={String.raw`\begin{gathered}\sum_{n=0}^{N-1}|x[n]|^2=\frac1N\sum_{k=0}^{N-1}|X[k]|^2,\\[13pt]1+4+9+16=\frac{100+8+4+8}{4}=30\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\sum_{n=0}^{N-1}|x[n]|^2=\frac1N\sum_{k=0}^{N-1}|X[k]|^2,\\[10pt]1+4+9+16\\[8pt]=\frac{100+8+4+8}{4}=30\end{gathered}`}
+operations={[{expression:String.raw`\begin{gathered}|-2+2i|^2\\[4pt]=(-2)^2+2^2=8\end{gathered}`,annotation:["복소수의 두 성분을 각각 제곱해 더한다. 실수 부분만 제곱한 4와 다르다."]}]}
 terms={[{symbol:"|X[k]|^2",name:"계수의 제곱 크기",description:"물리적 전력의 단위로 읽으려면 표본률과 정규화 규약까지 밝혀야 한다."}]}
 assumptions={["7절의 DFT 배율을 유지한다."]} interpretation="이 Parseval 관계는 에너지 장부가 맞는지 확인하는 방법이다. 제곱합 하나만 같다고 두 입력이 같아지는 것은 아니다." />
 </section>
@@ -107,7 +107,7 @@ assumptions={["7절의 DFT 배율을 유지한다."]} interpretation="이 Parsev
 <p>짝수 길이의 가운데 bin은 −4 Hz와 +4 Hz가 같은 표본 회전이다. 실수 입력의 절반 스펙트럼은 이를 +4 Hz로 표시할 수 있지만 두 독립 bin이 있는 것은 아니다. 홀수 길이에는 정확히 표본률의 절반인 bin이 없고, 실수 입력의 DC와 짝수 길이의 이 가운데 계수는 실수이다.</p>
 <AliasSamplesViz />
 <ExplainedFormula question="서로 다른 연속 진동이 왜 같은 표본을 만들 수 있나?" idea="정수 표본 시각에서 회전 수가 정수만큼 더해져도 같은 위치로 돌아온다. 표본률만큼 떨어진 주파수는 같은 복소 표본을 만든다." formula={String.raw`e^{2\pi i(f+mf_s)n/f_s}=e^{2\pi i fn/f_s}`}
-annotatedFormula={String.raw`\begin{gathered}e^{2\pi i(f+mf_s)n/f_s}=e^{2\pi i fn/f_s},\quad m,n\in\mathbb Z\\f_s=8000:\quad\cos(2\pi\cdot7000n/8000)\\=\cos(2\pi n-2\pi n/8)=\cos(2\pi\cdot1000n/8000)\end{gathered}`}
+annotatedFormula={String.raw`\begin{gathered}e^{2\pi i(f+mf_s)n/f_s}=e^{2\pi i fn/f_s},\quad m,n\in\mathbb Z\\f_s=8000:\quad\cos(2\pi\cdot7000n/8000)\\=\cos(2\pi n-2\pi n/8)=\cos(2\pi\cdot1000n/8000)\end{gathered}`} mobileFormula={String.raw`\begin{gathered}e^{2\pi i(f+mf_s)n/f_s}=e^{2\pi i fn/f_s},\\[8pt]m,n\in\mathbb Z\\[5pt]f_s=8000:\\[5pt]\cos(2\pi\cdot7000n/8000)\\[5pt]=\cos(2\pi n-2\pi n/8)\\[8pt]=\cos(2\pi\cdot1000n/8000)\end{gathered}`}
 operations={[{expression:String.raw`\sin(\pi n)=0\quad(n\in\mathbb Z)`,annotation:["정확히 표본률의 절반인 사인파는 위상에 따라 표본이 모두 0이 된다. 경계를 무조건 포함한 복원 주장은 성립하지 않는다."]}]}
 terms={[{symbol:"f_s/2",name:"Nyquist 주파수",description:"일반적인 저역 신호 표집에서 구별 가능한 대역의 경계이다."}]}
 assumptions={["기본 복원 정리는 신호의 대역이 엄격히 |f|<f_s/2에 있고, 이상적인 양방향 무한 균일 표본을 안다는 조건으로 읽는다.","실제 측정은 표집 전에 높은 주파수를 줄이는 anti-alias 필터와 여유 대역이 필요하다."]} interpretation="이미 같은 표본으로 겹친 1 kHz와 7 kHz는 FFT를 더 정확히 계산해도 구별하지 못한다. 네 표본만으로 측정 전의 연속 신호 전체가 유일하게 정해지지도 않는다." />
@@ -119,7 +119,7 @@ assumptions={["기본 복원 정리는 신호의 대역이 엄격히 |f|<f_s/2�
 <p>양 끝의 비중을 줄이는 Hann 창은 직사각 창보다 먼 쪽으로 새는 side lobe를 낮추는 대신 중심의 main lobe를 넓힌다. 가까운 두 진동을 구별하는 능력과 약한 성분을 보는 능력이 함께 달라지고, 창을 바꿨다면 진폭 보정도 따로 확인해야 한다.</p>
 <WindowZeroPadViz />
 <ExplainedFormula question="같은 네 표본에 창을 곱하면 무엇이 달라지나?" idea="길이 4의 주기형 Hann을 각 위치에 곱한다. 이 정의의 마지막 가중치는 0이 아니라 1/2이다." formula={String.raw`w[n]=\tfrac12\left(1-\cos\frac{2\pi n}{N}\right)`}
-annotatedFormula={String.raw`\begin{gathered}w[n]=\tfrac12(1-\cos(2\pi n/N)),\quad 0\le n<N\\N=4:\quad w=[0,1/2,1,1/2],\quad xw=[0,1,3,2]\\\operatorname{DFT}(xw)=[6,-3+i,0,-3-i]\end{gathered}`}
+annotatedFormula={String.raw`\begin{gathered}w[n]=\tfrac12(1-\cos(2\pi n/N)),\quad 0\le n<N\\N=4:\quad w=[0,1/2,1,1/2],\quad xw=[0,1,3,2]\\\operatorname{DFT}(xw)=[6,-3+i,0,-3-i]\end{gathered}`} mobileFormula={String.raw`\begin{gathered}w[n]=\tfrac12(1-\cos(2\pi n/N)),\\[8pt]0\le n<N\\[5pt]N=4:\\[5pt]w=[0,1/2,1,1/2],\\[8pt]xw=[0,1,3,2]\\[5pt]\operatorname{DFT}(xw)\\[8pt]=[6,-3+i,0,-3-i]\end{gathered}`}
 operations={[{expression:String.raw`2\cdot\tfrac12=1,\qquad4\cdot\tfrac12=2`,annotation:["두 번째와 네 번째 표본의 비중을 절반으로 줄인다. 원래 입력의 무손실 표현을 계산한 것이 아니다."]}]}
 terms={[{symbol:"w[n]",name:"창 가중치",description:"분모 N−1을 쓰는 대칭형 Hann과 구별한다."}]}
 assumptions={["여기서는 주기형 정의를 사용한다."]} interpretation="주 입력의 합 10이 창을 곱한 뒤 6이 된다. 창을 붙여도 원래 계수가 그대로라는 설명은 틀리다." />
@@ -129,8 +129,8 @@ assumptions={["여기서는 주기형 정의를 사용한다."]} interpretation=
 <ShortExplainer spec={ALGORITHM_HEAD_SHORT} />
 <p>ω_N=exp(−2πi/N)으로 적는다. 길이 N이 짝수이면 짝수 위치와 홀수 위치의 길이 N/2 변환을 각각 E와 O라고 할 수 있다. 주 사례에서는 E=[4,−2], O=[6,−2]이고 ω₄=−i이다.</p>
 <ExplainedFormula question="같은 두 중간값으로 어떻게 두 출력을 만드나?" idea="짝수 위치의 회전은 길이 절반의 회전이 된다. 홀수 위치에서는 그 회전 밖으로 ω_N^k 하나가 빠져나온다." formula={String.raw`X[k]=E[k]+\omega_N^kO[k]`}
-annotatedFormula={String.raw`\begin{gathered}E[k]=\sum_{r=0}^{N/2-1}x[2r]\omega_{N/2}^{kr},\quad O[k]=\sum_{r=0}^{N/2-1}x[2r+1]\omega_{N/2}^{kr}\\X[k]=E[k]+\omega_N^kO[k],\quad X[k+N/2]=E[k]-\omega_N^kO[k]\\X[1]=-2+(-i)(-2)=-2+2i,\quad X[3]=-2-2i\end{gathered}`}
-operations={[{expression:String.raw`\omega_N^{2kr}=\omega_{N/2}^{kr},\qquad\omega_N^{k+N/2}=-\omega_N^k`,annotation:["첫 식은 두 작은 변환을 만들고 둘째 식은 같은 회전곱을 더하기와 빼기에 함께 쓰게 한다."]}]}
+annotatedFormula={String.raw`\begin{gathered}E[k]=\sum_{r=0}^{N/2-1}x[2r]\omega_{N/2}^{kr},\quad O[k]=\sum_{r=0}^{N/2-1}x[2r+1]\omega_{N/2}^{kr}\\X[k]=E[k]+\omega_N^kO[k],\quad X[k+N/2]=E[k]-\omega_N^kO[k]\\X[1]=-2+(-i)(-2)=-2+2i,\quad X[3]=-2-2i\end{gathered}`} mobileFormula={String.raw`\begin{gathered}E[k]=\sum_{r=0}^{N/2-1}x[2r]\omega_{N/2}^{kr},\\[8pt]O[k]=\sum_{r=0}^{N/2-1}x[2r+1]\omega_{N/2}^{kr}\\[5pt]X[k]=E[k]+\omega_N^kO[k],\\[8pt]X[k+N/2]\\[8pt]=E[k]-\omega_N^kO[k]\\[5pt]X[1]=-2+(-i)(-2)\\[8pt]=-2+2i,\\[8pt]X[3]=-2-2i\end{gathered}`}
+operations={[{expression:String.raw`\begin{gathered}\omega_N^{2kr}=\omega_{N/2}^{kr},\\[4pt]\omega_N^{k+N/2}=-\omega_N^k\end{gathered}`,annotation:["첫 식은 두 작은 변환을 만들고 둘째 식은 같은 회전곱을 더하기와 빼기에 함께 쓰게 한다."]}]}
 terms={[{symbol:"E[k],O[k]",name:"두 작은 DFT",description:"짝수·홀수 위치를 따로 모은 입력의 변환이다."}]}
 assumptions={["0≤k<N/2이다. 이 분할을 길이 1까지 반복하는 radix-2는 N=2ᵐ을 가정한다."]} interpretation="k=0에서도 X[0]=4+6=10과 X[2]=4−6=−2를 함께 만든다. 입력을 버리는 근사가 아니라 같은 유한 합의 재배열이다." />
 <ProgressiveDetail title="반 칸 떨어진 출력에서 왜 빼기가 나오는가" preview="E와 O의 주기와 회전값의 부호를 각각 확인한다."><p>원래 합에서 n=2r와 n=2r+1을 분리하면 홀수 항은 ω_N^k를 공통 인자로 꺼낼 수 있다. k에 N/2를 더해도 E와 O는 자신의 길이 N/2만큼 한 주기를 돌아 같은 값이다. 바깥 인자만 exp(−πi)=−1을 더 곱하므로 덧셈이 뺄셈으로 바뀐다.</p></ProgressiveDetail>
@@ -147,8 +147,8 @@ assumptions={["0≤k<N/2이다. 이 분할을 길이 1까지 반복하는 radix-
 <RecursionLevelsViz />
 <p>radix-2는 길이 절반인 두 변환을 계산하고 길이 N에 비례하는 결합을 수행한다. 각 단계 전체의 결합량은 N에 비례하고 길이가 1이 될 때까지 단계 수는 log₂N이다. 그래서 직접 합산의 N² 증가율이 NlogN으로 바뀐다.</p>
 <ExplainedFormula question="분할했는데 계산이 다시 N²개로 늘지 않는 이유는 무엇인가?" idea="각 깊이에서 모든 작은 문제의 길이를 합하면 N이다. 그 깊이가 log₂N개라 총 결합량은 Nlog₂N에 비례한다." formula={String.raw`T(N)=2T(N/2)+cN`}
-annotatedFormula={String.raw`\begin{gathered}T(N)=2T(N/2)+cN,\quad N=2^m\\T(N)=\Theta(N\log_2N),\quad T(1)=\Theta(1)\\N=2^{20}:\quad N^2=2^{40},\quad N\log_2N=20\cdot2^{20}\end{gathered}`}
-operations={[{expression:String.raw`\underbrace{N+N+\cdots+N}_{\log_2N\ \text{단계}}=N\log_2N`,annotation:["각 단계에서 합산한 길이를 센다. 초 단위 시간이나 모든 종류의 기계 명령을 센 값은 아니다."]}]}
+annotatedFormula={String.raw`\begin{gathered}T(N)=2T(N/2)+cN,\quad N=2^m\\T(N)=\Theta(N\log_2N),\quad T(1)=\Theta(1)\\N=2^{20}:\quad N^2=2^{40},\quad N\log_2N=20\cdot2^{20}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}T(N)=2T(N/2)+cN,\\[8pt]N=2^m\\[5pt]T(N)=\Theta(N\log_2N),\\[8pt]T(1)=\Theta(1)\\[5pt]N=2^{20}:\quad N^2=2^{40},\\[8pt]N\log_2N=20\cdot2^{20}\end{gathered}`}
+operations={[{expression:String.raw`\begin{gathered}\underbrace{N+N+\cdots+N}_{\log_2N\ \text{단계}}\\[4pt]=N\log_2N\end{gathered}`,annotation:["각 단계에서 합산한 길이를 센다. 초 단위 시간이나 모든 종류의 기계 명령을 센 값은 아니다."]}]}
 terms={[{symbol:"c",name:"결합 비용 상수",description:"가정한 연산 단위에서 길이 하나당 드는 비용이다."}]}
 assumptions={["radix-2와 상수 시간 산술 모형을 사용한다.","작업 공간 할당, 캐시, 병렬 장치와 정밀도에 따른 시간 차이는 별도 측정한다."]} interpretation="N=2²⁰의 두 수는 증가율 비교이다. 둘을 나눠 실제 장치의 속도 향상 배율이라고 보고할 수는 없다." />
 <p>반복형 radix-2의 일부 구현은 이진 인덱스를 뒤집는 bit reversal 순서를 사용한다. 예를 들어 길이 8에서 001은 100으로 바뀌어 위치 1과 4가 대응한다. 모든 FFT가 같은 재배열을 하거나 진짜 제자리 계산을 하는 것은 아니다.</p>
@@ -181,8 +181,8 @@ assumptions={["radix-2와 상수 시간 산술 모형을 사용한다.","작업 
 <p>같은 입력 [1,2,3,4]에 현재 값에서 직전 값을 빼는 필터 h=[1,−1]을 적용해 보자(가정). 입력 밖은 0으로 놓으면 전체 선형 합성곱은 [1,1,1,1,−4]이다. 마지막 −4는 입력이 끝난 다음 위치에 남은 필터의 기여이다.</p>
 <p>길이 4 DFT끼리 곱하고 역변환하면 길이 4의 원형 합성곱 [-3,1,1,1]이 나온다. 마지막 −4가 첫 값 1에 돌아와 더해졌기 때문이다. 이 결과는 원형 연산에는 맞지만 원하는 선형 연산에는 틀리다.</p>
 <ExplainedFormula question="주파수별 곱셈으로 선형 합성곱을 계산하려면 무엇이 필요한가?" idea="DFT의 기본 곱셈 정리는 원형 합성곱이다. 선형 출력 전체가 들어갈 만큼 0을 채워야 앞뒤가 겹치지 않는다." formula={String.raw`\operatorname{DFT}_M(x\circledast_Mh)=XH`}
-annotatedFormula={String.raw`\begin{gathered}(x\circledast_Mh)[n]=\sum_{m=0}^{M-1}x[m]h[(n-m)\bmod M]\\\operatorname{DFT}_M(x\circledast_Mh)[k]=X[k]H[k]\\M\ge L_x+L_h-1:\quad x*h=\operatorname{IDFT}_M(XH)\ \text{의 앞 }L_x+L_h-1\text{개}\\L_x=4,\ L_h=2:\quad M\ge5\end{gathered}`}
-operations={[{expression:String.raw`4+2-1=5,\qquad5+3-1=7`,annotation:["주 사례와 별도의 길이 5·3 사례에서 선형 출력의 최소 공간을 센다. 실행에 빠른 길이를 골라 더 크게 채워도 된다."]}]}
+annotatedFormula={String.raw`\begin{gathered}(x\circledast_Mh)[n]=\sum_{m=0}^{M-1}x[m]h[(n-m)\bmod M]\\\operatorname{DFT}_M(x\circledast_Mh)[k]=X[k]H[k]\\M\ge L_x+L_h-1:\quad x*h=\operatorname{IDFT}_M(XH)\ \text{의 앞 }L_x+L_h-1\text{개}\\L_x=4,\ L_h=2:\quad M\ge5\end{gathered}`} mobileFormula={String.raw`\begin{gathered}(x\circledast_Mh)[n]\\[8pt]=\!\sum_{m=0}^{M-1}\!x[m]\!h[(n-m)\!\bmod\! M]\\[5pt]\operatorname{DFT}_M(x\circledast_Mh)[k]\\[8pt]=X[k]H[k]\\[5pt]M\ge L_x+L_h-1:\\[4pt]x*h=\operatorname{IDFT}_M(XH)\\[8pt]\ \text{의 앞 }L_x+L_h-1\text{개}\\[5pt]L_x=4,\ L_h=2:\quad M\ge5\end{gathered}`}
+operations={[{expression:String.raw`\begin{gathered}4+2-1=5,\\[4pt]5+3-1=7\end{gathered}`,annotation:["주 사례와 별도의 길이 5·3 사례에서 선형 출력의 최소 공간을 센다. 실행에 빠른 길이를 골라 더 크게 채워도 된다."]}]}
 terms={[{symbol:String.raw`\circledast_M`,name:"길이 M의 원형 합성곱",description:"인덱스가 끝을 넘으면 나머지 위치로 돌아온다."}]}
 assumptions={["두 입력을 같은 길이 M까지 0으로 채우고 7절과 맞는 역배율을 사용한다.","신경망 라이브러리의 correlation, 커널 뒤집기, stride와 crop 규약은 따로 맞춰야 한다."]} interpretation="주 사례는 M=8로 계산한 뒤 앞 5개를 골라도 된다. 인과적 길이 4 출력만 원하면 그다음에 앞 4개를 고른다. 먼저 길이 4 원형 연산을 해서는 같은 결과가 되지 않는다." />
 <ProgressiveDetail title="곱셈 정리를 합의 순서로 확인하기" preview="원형 인덱스를 바꿔 두 독립된 유한 합으로 분리한다."><p>DFT 정의에 원형 합성곱을 넣으면 n과 m의 이중 합이 된다. r=(n−m) mod M으로 바꾸면 n은 m+r과 같은 나머지를 가지므로 회전값은 ω_M^(k(m+r))=ω_M^(km)ω_M^(kr)이다. 두 유한 합을 분리하면 (Σx[m]ω_M^(km))(Σh[r]ω_M^(kr))=X[k]H[k]가 된다. 0 채우기 길이가 충분하면 이 원형 연산에서 꼬리가 앞쪽으로 겹치지 않아 선형 연산과 일치한다.</p></ProgressiveDetail>
@@ -193,8 +193,8 @@ assumptions={["두 입력을 같은 길이 M까지 0으로 채우고 7절과 맞
 <p>한 번의 DFT는 그 구간 전체를 섞는다. 긴 음성에서 어느 시각에 어떤 소리가 났는지를 보려면 창을 옮기며 구간마다 계산해야 하고, 이 시간별 변환이 STFT이다. 창의 길이는 한 번에 보는 범위를, hop은 다음 구간으로 옮기는 간격을 정한다.</p>
 <StftFramesViz />
 <ExplainedFormula question="25 ms를 보면서 10 ms씩 옮긴다는 말은 무엇인가?" idea="표본 수를 표본률로 나누면 시간이다. 서로 다른 두 표본 수 N과 H가 서로 다른 역할을 한다." formula={String.raw`S[m,k]=\sum_{n=0}^{N-1}x[mH+n]w[n]e^{-2\pi i kn/N}`}
-annotatedFormula={String.raw`\begin{gathered}S[m,k]=\sum_{n=0}^{N-1}x[mH+n]w[n]e^{-2\pi i kn/N}\\f_s=16000,\quad N=400,\quad H=160\\N/f_s=25\ \mathrm{ms},\quad H/f_s=10\ \mathrm{ms},\quad f_s/N=40\ \mathrm{Hz}\end{gathered}`}
-operations={[{expression:String.raw`1/16000=62.5\ \mathrm{\mu s},\qquad f_s/2=8000\ \mathrm{Hz}`,annotation:["표본 사이 시간과 이상적인 저역 표집의 경계를 함께 계산한다. 40 Hz의 bin 간격과 8 kHz의 경계는 다른 양이다."]}]}
+annotatedFormula={String.raw`\begin{gathered}S[m,k]=\sum_{n=0}^{N-1}x[mH+n]w[n]e^{-2\pi i kn/N}\\f_s=16000,\quad N=400,\quad H=160\\N/f_s=25\ \mathrm{ms},\quad H/f_s=10\ \mathrm{ms},\quad f_s/N=40\ \mathrm{Hz}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}S[m,k]\\[8pt]=\sum_{n=0}^{N-1}x[mH+n]\\[8pt]w[n]e^{-2\pi i kn/N}\\[5pt]f_s=16000,\quad N=400,\\[5pt]H=160\\[5pt]N/f_s=25\ \mathrm{ms},\\[5pt]H/f_s=10\ \mathrm{ms},\\[5pt]f_s/N=40\ \mathrm{Hz}\end{gathered}`}
+operations={[{expression:String.raw`\begin{gathered}1/16000=62.5\ \mathrm{\mu s},\\[4pt]f_s/2=8000\ \mathrm{Hz}\end{gathered}`,annotation:["표본 사이 시간과 이상적인 저역 표집의 경계를 함께 계산한다. 40 Hz의 bin 간격과 8 kHz의 경계는 다른 양이다."]}]}
 terms={[{symbol:"m",name:"구간 번호",description:"이 식에서는 구간의 왼쪽을 mH에 둔다. 라이브러리의 중심 정렬과 가장자리 padding은 별도 규약이다."}]}
 assumptions={["각 구간에 같은 창을 곱한다.","전체 파형으로 되돌리려면 복소 계수, 겹침, 창의 합성 조건과 경계 처리가 맞아야 한다."]} interpretation="구간 길이가 길수록 주파수 구조를 자세히 볼 여지는 늘지만 시간에 따른 짧은 변화가 한 구간에 섞인다. hop을 줄이는 것과 실제 주파수 구별 능력을 높이는 것은 같지 않다." />
 </section>
@@ -216,7 +216,7 @@ assumptions={["각 구간에 같은 창을 곱한다.","전체 파형으로 되�
 <p>FNet 논문 4299쪽 식 (3)은 입력의 숨은 차원과 위치 차원에 DFT를 차례로 적용한 뒤 실수 부분만 취한다. 두 변환을 모두 끝낸 다음 실수 부분을 남긴다는 순서도 원문에 명시되어 있다. 입력에 따라 달라지는 attention 가중치를 계산하는 연산과는 다른 구조이다.</p>
 <FnetMixerViz />
 <ExplainedFormula question="DFT가 가역이라면 FNet의 이 부분도 가역인가?" idea="복소 변환 뒤의 실수 부분 선택은 별도의 정보 손실 연산이다. 숨은 차원이 1인 작은 입력으로 그 차이를 확인한다." formula={String.raw`y=\operatorname{Re}\!\left(\mathcal F_{seq}(\mathcal F_h(x))\right)`}
-annotatedFormula={String.raw`\begin{gathered}y=\operatorname{Re}\!\left(\mathcal F_{seq}(\mathcal F_h(x))\right)\\x=[1,2,3,4]^\top\in\mathbb R^{4\times1}:\quad y=[10,-2,-2,-2]^\top\\\operatorname{IDFT}_4(y)=[1,3,3,3]^\top\ne x\end{gathered}`}
+annotatedFormula={String.raw`\begin{gathered}y=\operatorname{Re}\!\left(\mathcal F_{seq}(\mathcal F_h(x))\right)\\x=[1,2,3,4]^\top\in\mathbb R^{4\times1}:\quad y=[10,-2,-2,-2]^\top\\\operatorname{IDFT}_4(y)=[1,3,3,3]^\top\ne x\end{gathered}`} mobileFormula={String.raw`\begin{gathered}y=\operatorname{Re}\!\left(\mathcal F_{seq}(\mathcal F_h(x))\right)\\[5pt]x=[1,2,3,4]^\top\in\mathbb R^{4\times1}:\\[5pt]y=[10,-2,-2,-2]^\top\\[5pt]\operatorname{IDFT}_4(y)\\[8pt]=[1,3,3,3]^\top\ne x\end{gathered}`}
 operations={[{expression:String.raw`\operatorname{Re}(-2+2i)=-2`,annotation:["허수 성분 +2를 버린다. 이를 다시 0으로 채워 역변환해도 원래 입력을 되찾지 못한다."]}]}
 terms={[{symbol:String.raw`\mathcal F_h,\mathcal F_{seq}`,name:"두 축의 변환",description:"작은 4×1 예에서는 길이 1인 숨은 축의 변환이 항등이다."}]}
 assumptions={["논문 식 (3)의 mixer만 계산한 가정이다.","실제 블록의 잔차 연결, 정규화와 feed-forward 층은 이 예에 포함하지 않았다."]} interpretation="원문 각주 4도 실수 부분만 쓴 변환은 가역이 아님을 구별한다. 이 계산만으로 전체 FNet 블록의 정보 보존이나 품질을 단정하지 않는다." />
@@ -226,7 +226,7 @@ assumptions={["논문 식 (3)의 mixer만 계산한 가정이다.","실제 블�
 <ShortExplainer spec={HYENA_HEAD_SHORT} />
 <p>Hyena v3 논문 6쪽 정의 3.1의 식 (4)는 필터 합성곱의 결과에 입력에서 만든 가중치를 위치별로 곱한다. 8쪽 Algorithm 3이 이 과정의 반복을 적는다. FFT는 그 안의 긴 합성곱을 계산하는 수단이고, 입력별 gate가 별도로 결과를 조절한다.</p>
 <ExplainedFormula question="같은 필터 결과도 입력별 gate가 다르면 무엇이 달라지나?" idea="먼저 합성곱을 계산한 뒤 각 위치의 비중을 곱한다. 필터를 빠르게 계산하는 방법과 결과를 조절하는 모델 구조를 분리한다." formula={String.raw`z^{j+1}_t=g^j_t(h^j*z^j)_t`}
-annotatedFormula={String.raw`\begin{gathered}z^1=v,\quad z^{j+1}_t=g^j_t(h^j*z^j)_t,\quad y=z^{J+1}\\v=[1,2,3,4],\quad h=[1,-1],\quad (h*v)_{0:4}=[1,1,1,1]\\g=[1,0,2,1]:\quad y=[1,0,2,1]\end{gathered}`}
+annotatedFormula={String.raw`\begin{gathered}z^1=v,\quad z^{j+1}_t=g^j_t(h^j*z^j)_t,\quad y=z^{J+1}\\v=[1,2,3,4],\quad h=[1,-1],\quad (h*v)_{0:4}=[1,1,1,1]\\g=[1,0,2,1]:\quad y=[1,0,2,1]\end{gathered}`} mobileFormula={String.raw`\begin{gathered}z^1=v,\\[8pt]z^{j+1}_t=g^j_t(h^j*z^j)_t,\\[8pt]y=z^{J+1}\\[5pt]v=[1,2,3,4],\\[8pt]h=[1,-1],\\[8pt](h*v)_{0:4}=[1,1,1,1]\\[5pt]g=[1,0,2,1]:\\[5pt]y=[1,0,2,1]\end{gathered}`}
 operations={[{expression:String.raw`g_t(h*v)_t`,annotation:["각 위치에서 gate 값 하나를 곱한다. 두 번째 위치는 0이 되고 세 번째 위치는 2배가 된다."]}]}
 terms={[{symbol:"J",name:"반복 차수",description:"원문은 이 수를 N으로 쓰지만 이 글의 DFT 길이 N과 구별하려고 J로 적었다."}]}
 assumptions={["원문 xʲ를 여기서는 gʲ로 옮겨 적었다. 일반 Hyena는 입력의 투영과 학습한 필터를 사용한다.","숫자 예는 임의의 gate와 필터를 정한 한 단계이며 학습한 Hyena 실행이 아니다."]} interpretation="인과적 길이 4를 고를 때도 16절처럼 먼저 선형 합성곱을 정확히 계산한다. FFT라는 이름만으로 gate나 학습된 긴 필터가 생기지는 않는다." />

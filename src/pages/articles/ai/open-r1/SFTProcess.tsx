@@ -48,10 +48,11 @@ Z&=\sum_{t=1}^{T}m_t\\
 Z&=\underbrace{\sum_{t=1}^{T}m_t}_{\text{학습할 token 수}}\\
 \mathcal L_{\mathrm{SFT}}&=-\underbrace{\frac1Z}_{\text{token당 평균}}\sum_{t=1}^{T}\underbrace{m_t}_{\text{prompt면 0}}\underbrace{\log p_\theta(y_t\mid x,y_{<t})}_{\text{정답 prefix 뒤 정답 확률}}
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}Z=\underbrace{\sum_{t=1}^{T}m_t}_{\text{학습할 token 수}}\\[9pt]\mathcal L_{\mathrm{SFT}}=-\underbrace{\frac1Z}_{\substack{\text{token당}\\[2pt]\text{평균}}}\sum_{t=1}^{T}\\[8pt]\underbrace{m_t}_{\substack{\text{prompt면}\\[2pt]\text{0}}}\underbrace{\log p_\theta(y_t\mid x,y_{<t})}_{\text{정답 prefix 뒤 정답 확률}}\end{gathered}`}
         operations={[
           { expression: String.raw`\sum_{t=1}^{T}m_t`, annotation: ["mask가 1인 assistant token만 센다", "prompt·padding 위치는 0"] },
           { expression: String.raw`\log p_\theta(y_t\mid x,y_{<t})`, annotation: ["teacher forcing: 이전 정답 token을", "context에 넣고 다음 정답 token에", "둔 확률의 log"] },
-          { expression: String.raw`-\frac1Z\sum_{t=1}^{T}m_t\log p_\theta(y_t\mid x,y_{<t})`, annotation: ["reasoning trace·답·종료 token의 NLL을", "Z로 나눠 길이에 무관한 scale로"] },
+          { expression: String.raw`\begin{gathered}-\frac1Z\sum_{t=1}^{T}\\[8pt]m_t\log p_\theta(y_t\mid x,y_{<t})\end{gathered}`, annotation: ["reasoning trace·답·종료 token의 NLL을", "Z로 나눠 길이에 무관한 scale로"] },
         ]}
         terms={[
           {

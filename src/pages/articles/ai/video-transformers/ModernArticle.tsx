@@ -109,7 +109,7 @@ export default function VideoTransformersArticle() {
             </p>
           }
           formula={String.raw`N=(F/\tau)(H/P)(W/P)`}
-          annotatedFormula={String.raw`\begin{aligned}T&=\underbrace{16/2}_{\text{sampled frames / tubelet depth}}=8\\S&=\underbrace{(224/16)(224/16)}_{\text{row positions × column positions}}=196\\N&=\underbrace{T\times S}_{\text{time-space 위치 조합}}=8\times196=1{,}568\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}T&=\underbrace{16/2}_{\text{sampled frames / tubelet depth}}=8\\S&=\underbrace{(224/16)(224/16)}_{\text{row positions × column positions}}=196\\N&=\underbrace{T\times S}_{\text{time-space 위치 조합}}=8\times196=1{,}568\end{aligned}`} mobileFormula={String.raw`\begin{gathered}T=\underbrace{16/2}_{\substack{\text{sampled frames /}\\[2pt]\text{tubelet depth}}}=8\\[9pt]S=\underbrace{(224/16)(224/16)}_{\substack{\text{row positions ×}\\[2pt]\text{column positions}}}\\[8pt]=196\\[9pt]N=\underbrace{T\times S}_{\substack{\text{time-space}\\[2pt]\text{위치 조합}}}\\[8pt]=8\times196=1{,}568\end{gathered}`}
           operations={[
             {
               expression: String.raw`16/2=8`,
@@ -241,7 +241,7 @@ export default function VideoTransformersArticle() {
             </p>
           }
           formula={String.raw`C_{joint}=(TS)^2,\quad C_{div}=TS^2+ST^2`}
-          annotatedFormula={String.raw`\begin{aligned}C_{joint}&=\underbrace{(8\times196)^2}_{\text{모든 time-space token pair}}=2{,}458{,}624\\C_{space}&=\underbrace{8\times196^2}_{\text{시간 위치마다 공간 pair}}=307{,}328\\C_{time}&=\underbrace{196\times8^2}_{\text{공간 위치마다 시간 pair}}=12{,}544\\C_{div}&=\underbrace{C_{space}+C_{time}}_{\text{두 attention stage의 pair 합}}=319{,}872\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}C_{joint}&=\underbrace{(8\times196)^2}_{\text{모든 time-space token pair}}=2{,}458{,}624\\C_{space}&=\underbrace{8\times196^2}_{\text{시간 위치마다 공간 pair}}=307{,}328\\C_{time}&=\underbrace{196\times8^2}_{\text{공간 위치마다 시간 pair}}=12{,}544\\C_{div}&=\underbrace{C_{space}+C_{time}}_{\text{두 attention stage의 pair 합}}=319{,}872\end{aligned}`} mobileFormula={String.raw`\begin{gathered}C_{joint}=\underbrace{(8\times196)^2}_{\text{모든 time-space token pair}}\\[8pt]=2{,}458{,}624\\[9pt]C_{space}=\underbrace{8\times196^2}_{\text{시간 위치마다 공간 pair}}\\[8pt]=307{,}328\\[9pt]C_{time}=\underbrace{196\times8^2}_{\text{공간 위치마다 시간 pair}}\\[8pt]=12{,}544\\[9pt]C_{div}=\underbrace{C_{space}+C_{time}}_{\text{두 attention stage의 pair 합}}\\[8pt]=319{,}872\end{gathered}`}
           operations={[
             {
               expression: String.raw`8\times196=1{,}568`,
@@ -266,7 +266,7 @@ export default function VideoTransformersArticle() {
               annotation: ["각 공간의 시간 pair를", "공간 위치 196개에서 반복"],
             },
             {
-              expression: String.raw`307{,}328+12{,}544=319{,}872`,
+              expression: String.raw`\begin{gathered}307{,}328+12{,}544\\[8pt]=319{,}872\end{gathered}`,
               annotation: [
                 "Temporal과 spatial stage를 더해",
                 "divided pair proxy 계산",
@@ -383,7 +383,7 @@ export default function VideoTransformersArticle() {
             </p>
           }
           formula={String.raw`M_s=\lfloor mS\rfloor,\quad N_{vis}=T(S-M_s)`}
-          annotatedFormula={String.raw`\begin{aligned}M_s&=\underbrace{\lfloor0.9\times196\rfloor}_{\text{시간 위치 하나에서 가릴 공간 token}}=176\\V_s&=\underbrace{196-176}_{\text{시간 위치 하나에 남는 token}}=20\\N_{vis}&=\underbrace{8\times20}_{\text{같은 visible 위치를 시간축에 반복}}=160\\N_{mask}&=\underbrace{8\times176}_{\text{decoder가 복원할 masked token}}=1{,}408\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}M_s&=\underbrace{\lfloor0.9\times196\rfloor}_{\text{시간 위치 하나에서 가릴 공간 token}}=176\\V_s&=\underbrace{196-176}_{\text{시간 위치 하나에 남는 token}}=20\\N_{vis}&=\underbrace{8\times20}_{\text{같은 visible 위치를 시간축에 반복}}=160\\N_{mask}&=\underbrace{8\times176}_{\text{decoder가 복원할 masked token}}=1{,}408\end{aligned}`} mobileFormula={String.raw`\begin{gathered}M_s=\underbrace{\lfloor0.9\times196\rfloor}_{\substack{\text{시간 위치 하나에서}\\[2pt]\text{가릴 공간 token}}}=176\\[9pt]V_s=\underbrace{196-176}_{\substack{\text{시간 위치 하나에}\\[2pt]\text{남는 token}}}=20\\[9pt]N_{vis}=\underbrace{8\times20}_{\substack{\text{같은 visible 위치를}\\[2pt]\text{시간축에 반복}}}=160\\[9pt]N_{mask}=\underbrace{8\times176}_{\substack{\text{decoder가 복원할}\\[2pt]\text{masked token}}}\\[8pt]=1{,}408\end{gathered}`}
           operations={[
             {
               expression: String.raw`\lfloor0.9\times196\rfloor=176`,

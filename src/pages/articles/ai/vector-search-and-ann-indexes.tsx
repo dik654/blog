@@ -96,7 +96,7 @@ export default function VectorSearchAndAnnIndexesArticle() {
           question="정확 검색은 q-17 한 건에 거리를 몇 번 계산할까?"
           idea="가장 가까운 문서를 놓치지 않으려면 색인 안의 모든 문서 벡터와 질의 벡터 사이의 거리를 계산해야 한다."
           formula={String.raw`C_{exact}=N`}
-          annotatedFormula={String.raw`C_{exact}=\underbrace{N}_{\text{색인 안의 모든 문서}}=1{,}000{,}000`}
+          annotatedFormula={String.raw`C_{exact}=\underbrace{N}_{\text{색인 안의 모든 문서}}=1{,}000{,}000`} mobileFormula={String.raw`\begin{gathered}C_{exact}=\underbrace{N}_{\text{색인 안의 모든 문서}}\\[8pt]=1{,}000{,}000\end{gathered}`}
           operations={[
             { expression: String.raw`distance(q,d_i)`, annotation: ["q-17과 i번째 문서 사이의 거리를 계산한다.", "거리 기준은 L2·내적·코사인 가운데 색인 계약과 같은 것을 써야 한다."] },
             { expression: String.raw`\operatorname{topk}_{i\in[1,N]}`, annotation: ["거리 100만 개에서 가장 작은 값들을 고른다.", "고른 거리 기준 안에서는 진짜 최근접을 놓치지 않는다."] },
@@ -162,7 +162,7 @@ export default function VectorSearchAndAnnIndexesArticle() {
           question="IVF의 비교 수는 어떤 두 항으로 나뉠까?"
           idea="모든 구역 중심을 보는 비용에, 고른 구역 안의 문서를 보는 비용을 더한다."
           formula={String.raw`C_{ivf}=n_{list}+n_{probe}\cdot\frac{N}{n_{list}}`}
-          annotatedFormula={String.raw`C_{ivf}=\underbrace{n_{list}}_{\text{구역 중심}}+\underbrace{n_{probe}\cdot\frac{N}{n_{list}}}_{\text{선택한 구역 안 문서}}`}
+          annotatedFormula={String.raw`C_{ivf}=\underbrace{n_{list}}_{\text{구역 중심}}+\underbrace{n_{probe}\cdot\frac{N}{n_{list}}}_{\text{선택한 구역 안 문서}}`} mobileFormula={String.raw`C_{ivf}=\underbrace{n_{list}}_{\text{구역 중심}}+\underbrace{n_{probe}\cdot\frac{N}{n_{list}}}_{\substack{\text{선택한 구역}\\[2pt]\text{안 문서}}}`}
           operations={[
             { expression: String.raw`n_{list}`, annotation: ["q-17과 모든 중심의 거리를 잰다.", "이 결과로 구역 열 개를 고른다."] },
             { expression: String.raw`n_{probe}\cdot\frac{N}{n_{list}}`, annotation: ["가까운 구역 nprobe개를 연다.", "구역 안의 후보와 정확한 거리를 다시 계산한다."] },
@@ -210,7 +210,7 @@ export default function VectorSearchAndAnnIndexesArticle() {
           question="PQ 코드 크기는 무엇으로 정해질까?"
           idea="조각 수에 조각 하나의 중심 번호를 적는 비트 수를 곱한다."
           formula={String.raw`S_{pq}=\left\lceil\frac{m\cdot n_{bits}}{8}\right\rceil\text{B}`}
-          annotatedFormula={String.raw`S_{pq}=\left\lceil\frac{\underbrace{m}_{\text{조각 수}}\cdot\underbrace{n_{bits}}_{\text{중심 번호 비트}}}{8}\right\rceil\text{B}`}
+          annotatedFormula={String.raw`S_{pq}=\left\lceil\frac{\underbrace{m}_{\text{조각 수}}\cdot\underbrace{n_{bits}}_{\text{중심 번호 비트}}}{8}\right\rceil\text{B}`} mobileFormula={String.raw`S_{pq}=\left\lceil\frac{\underbrace{m}_{\text{조각 수}}\cdot\underbrace{n_{bits}}_{\substack{\text{중심 번호}\\[2pt]\text{비트}}}}{8}\right\rceil\text{B}`}
           operations={[
             { expression: String.raw`m\cdot n_{bits}`, annotation: ["모든 조각의 중심 번호에 드는 비트를 더한 값이다.", "k=256이면 nbits=8이다."] },
             { expression: String.raw`\lceil bits/8\rceil`, annotation: ["비트 수를 바이트 수로 바꾼다.", "나머지 비트가 있으면 한 바이트를 더 쓴다."] },

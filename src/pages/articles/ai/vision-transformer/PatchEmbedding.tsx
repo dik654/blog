@@ -35,7 +35,7 @@ Z_0&=[e_{\mathrm{cls}};e_1;\ldots;e_N]\in\mathbb R^{(N+1)\times D}.
 N&=\underbrace{\frac HP\frac WP}_{\text{patch token 개수}},\qquad x_p^{(i)}\in\underbrace{\mathbb R^{P^2C}}_{\text{펼친 patch 길이}},\\
 e_i&=\underbrace{x_p^{(i)}E}_{\text{D차원 투영}}+\underbrace{p_i}_{\text{grid 위치}},\qquad E\in\mathbb R^{P^2C\times D},\\
 Z_0&=\underbrace{[e_{\mathrm{cls}};e_1;\ldots;e_N]}_{\text{[CLS]+patch N개}}\in\mathbb R^{(N+1)\times D}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}N=\underbrace{\frac HP\frac WP}_{\text{patch token 개수}},\\[8pt]x_p^{(i)}\in\underbrace{\mathbb R^{P^2C}}_{\text{펼친 patch 길이}},\\[9pt]e_i=\underbrace{x_p^{(i)}E}_{\text{D차원 투영}}+\underbrace{p_i}_{\text{grid 위치}},\\[8pt]E\in\mathbb R^{P^2C\times D},\\[9pt]Z_0=\underbrace{[e_{\mathrm{cls}};e_1;\ldots;e_N]}_{\text{[CLS]+patch N개}}\\[8pt]\in\mathbb R^{(N+1)\times D}.\end{gathered}`}
         operations={[
           { expression: String.raw`\frac HP\frac WP`, annotation: ["세로·가로를 P 간격으로 잘라", "patch 수 N을 센다", "224×224, P=16이면 14×14=196"] },
           { expression: String.raw`x_p^{(i)}E+p_i`, annotation: ["펼친 P²C 값을 모든 patch가 공유하는", "E로 D차원에 투영한 뒤", "i번째 grid 위치 벡터 p_i를 더한다"] },
@@ -76,7 +76,7 @@ k_d&=\underbrace{\operatorname{flatten}(K_d)}_{\text{kernel을 벡터로}},\\
 v_{r,s}&=\underbrace{\operatorname{patch}_{P}(x;r,s)}_{\text{(r,s) patch를 벡터로}},\\
 y_{r,s,d}&=\underbrace{k_d^\top v_{r,s}+b_d}_{\text{patch 하나의 d번째 좌표}},\\
 \operatorname{flatten}(K_d)&=\underbrace{E_{:,d}}_{\text{E의 d번째 열과 동일}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}k_d=\underbrace{\operatorname{flatten}(K_d)}_{\text{kernel을 벡터로}},\\[9pt]v_{r,s}=\underbrace{\operatorname{patch}_{P}(x;r,s)}_{\text{(r,s) patch를 벡터로}},\\[9pt]y_{r,s,d}=\underbrace{k_d^\top v_{r,s}+b_d}_{\text{patch 하나의 d번째 좌표}},\\[9pt]\operatorname{flatten}(K_d)=\underbrace{E_{:,d}}_{\substack{\text{E의 d번째}\\[2pt]\text{열과 동일}}}.\end{gathered}`}
         operations={[
           { expression: String.raw`\operatorname{flatten}(K_d)`, annotation: ["d번째 P×P×C conv kernel을", "patch와 같은 순서로 펼친 벡터"] },
           { expression: String.raw`\operatorname{patch}_{P}(x;r,s)`, annotation: ["stride P로 (r,s)칸의 P×P×C 값을", "겹침 없이 읽어 펼친다"] },

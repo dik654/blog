@@ -51,7 +51,7 @@ export default function XGBoostTreeObjectiveArticle() {
           question="Leaf weight는 왜 −G를 H+λ로 나눌까?"
           idea="G의 반대 부호가 loss를 줄이는 방향이고, 그 방향으로 얼마나 멀리 갈지는 curvature H와 penalty λ가 제한한다."
           formula={String.raw`w^*=-\frac{G}{H+\lambda}`}
-          annotatedFormula={String.raw`\begin{aligned}G&=\underbrace{\sum_{i\in I}g_i}_{\text{leaf의 1차 방향을 합산}}\\H&=\underbrace{\sum_{i\in I}h_i}_{\text{leaf의 curvature를 합산}}\\D&=\underbrace{H+\lambda}_{\text{curvature에 penalty를 더함}}\\w^*&=\underbrace{-G/D}_{\substack{\text{감소 방향을 안정화한 크기로}\text{leaf update 결정}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}G&=\underbrace{\sum_{i\in I}g_i}_{\text{leaf의 1차 방향을 합산}}\\H&=\underbrace{\sum_{i\in I}h_i}_{\text{leaf의 curvature를 합산}}\\D&=\underbrace{H+\lambda}_{\text{curvature에 penalty를 더함}}\\w^*&=\underbrace{-G/D}_{\substack{\text{감소 방향을 안정화한 크기로}\text{leaf update 결정}}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}G=\underbrace{\sum_{i\in I}g_i}_{\text{leaf의 1차 방향을 합산}}\\[9pt]H=\underbrace{\sum_{i\in I}h_i}_{\text{leaf의 curvature를 합산}}\\[9pt]D=\underbrace{H+\lambda}_{\text{curvature에 penalty를 더함}}\\[9pt]w^*=\underbrace{-G/D}_{\substack{\text{감소 방향을 안정화한 크기로}\\[2pt]\text{leaf update 결정}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\sum_{i\in I}g_i`,
@@ -114,7 +114,7 @@ export default function XGBoostTreeObjectiveArticle() {
           question="Child 두 항은 더하면서 parent 항과 γ는 왜 뺄까?"
           idea="Split 뒤에 얻을 수 있는 두 leaf의 최적 score에서 split 전 leaf 하나의 score를 빼야 순수한 개선분만 남는다. γ는 leaf를 하나 더 만드는 데 드는 구조 비용이다."
           formula={String.raw`\operatorname{Gain}=\frac12\left[\frac{G_L^2}{H_L+\lambda}+\frac{G_R^2}{H_R+\lambda}-\frac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right]-\gamma`}
-          annotatedFormula={String.raw`\begin{aligned}S_L&=\underbrace{G_L^2/(H_L+\lambda)}_{\text{left child 최적 score}}\\S_R&=\underbrace{G_R^2/(H_R+\lambda)}_{\text{right child 최적 score}}\\S_P&=\underbrace{(G_L+G_R)^2/(H_L+H_R+\lambda)}_{\text{split 전 parent score}}\\\operatorname{Gain}&=\underbrace{\tfrac12(S_L+S_R-S_P)-\gamma}_{\substack{\text{child 개선에서 parent와}\text{split cost를 제거}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}S_L&=\underbrace{G_L^2/(H_L+\lambda)}_{\text{left child 최적 score}}\\S_R&=\underbrace{G_R^2/(H_R+\lambda)}_{\text{right child 최적 score}}\\S_P&=\underbrace{(G_L+G_R)^2/(H_L+H_R+\lambda)}_{\text{split 전 parent score}}\\\operatorname{Gain}&=\underbrace{\tfrac12(S_L+S_R-S_P)-\gamma}_{\substack{\text{child 개선에서 parent와}\text{split cost를 제거}}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}S_L=\underbrace{G_L^2/(H_L+\lambda)}_{\text{left child 최적 score}}\\[9pt]S_R=\underbrace{G_R^2/(H_R+\lambda)}_{\text{right child 최적 score}}\\[9pt]S_P\\[8pt]=\underbrace{\begin{gathered}(G_L+G_R)^2\\[8pt]/(H_L+H_R+\lambda)\end{gathered}}_{\text{split 전 parent score}}\\[9pt]\operatorname{Gain}\\[8pt]=\underbrace{\tfrac12(S_L+S_R-S_P)-\gamma}_{\substack{\text{child 개선에서 parent와}\\[2pt]\text{split cost를 제거}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`S_L+S_R`,

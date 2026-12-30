@@ -129,7 +129,7 @@ export default function DerivativeChainRuleArticle() {
           question="x=3 근처의 x² 값을 접선으로 얼마나 잘 예측할까?"
           idea={<>현재 값 9를 출발점으로 두고, 국소 기울기 6에 실제 입력 이동 Δx를 곱한 변화 예측을 더한다.</>}
           formula={String.raw`\begin{aligned}\Delta f&\approx f'(x)\Delta x\\f(x+\Delta x)&\approx f(x)+\Delta f\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}\Delta f&\approx\underbrace{f'(x)\Delta x}_{\substack{\text{local rate}\times\text{실제 입력 이동}}}\\[4pt]f(x+\Delta x)&\approx\underbrace{f(x)}_{\text{현재 기준값}}+\underbrace{\Delta f}_{\text{예측 변화}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\Delta f&\approx\underbrace{f'(x)\Delta x}_{\substack{\text{local rate}\times\text{실제 입력 이동}}}\\[4pt]f(x+\Delta x)&\approx\underbrace{f(x)}_{\text{현재 기준값}}+\underbrace{\Delta f}_{\text{예측 변화}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}\Delta f&\approx\underbrace{f'(x)\Delta x}_{\substack{\text{local rate}\\[2pt]\times\text{실제 입력 이동}}}\\[4pt]f(x+\Delta x)&\approx\underbrace{f(x)}_{\substack{\text{현재}\\[2pt]\text{기준값}}}+\underbrace{\Delta f}_{\substack{\text{예측}\\[2pt]\text{변화}}}\end{aligned}`}
           operations={[
             { expression: String.raw`f'(x)\Delta x`, annotation: ["입력 1단위당 변화율에", "실제 이동량을 곱해 출력 변화 예측"] },
             { expression: String.raw`f(x)+\Delta f`, annotation: ["현재 출력에", "예측한 작은 변화를 더함"] },
@@ -209,7 +209,7 @@ export default function DerivativeChainRuleArticle() {
           question="ReLU의 0에서 학습 코드는 어떤 값을 쓰고, 무엇을 주장하면 안 될까?"
           idea={<>왼쪽과 오른쪽의 서로 다른 기울기를 먼저 보존하고, 볼록 부분기울기 집합과 프레임워크가 고른 대표값을 구분한다.</>}
           formula={String.raw`\begin{aligned}\partial\operatorname{ReLU}(0)&=[0,1]\\\text{PyTorch choice}&=0\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}f'_{-}(0)&=\underbrace{0}_{\text{왼쪽 local slope}}\\[4pt]f'_{+}(0)&=\underbrace{1}_{\text{오른쪽 local slope}}\\[4pt]\partial\operatorname{ReLU}(0)&=\underbrace{[0,1]}_{\text{가능한 convex slope 집합}}\\[4pt]\operatorname{backward}(0)&=\underbrace{0}_{\text{implementation 대표값}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}f'_{-}(0)&=\underbrace{0}_{\text{왼쪽 local slope}}\\[4pt]f'_{+}(0)&=\underbrace{1}_{\text{오른쪽 local slope}}\\[4pt]\partial\operatorname{ReLU}(0)&=\underbrace{[0,1]}_{\text{가능한 convex slope 집합}}\\[4pt]\operatorname{backward}(0)&=\underbrace{0}_{\text{implementation 대표값}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}f'_{-}(0)=\underbrace{0}_{\text{왼쪽 local slope}}\\[4pt]f'_{+}(0)=\underbrace{1}_{\text{오른쪽 local slope}}\\[4pt]\partial\operatorname{ReLU}(0)=\underbrace{[0,1]}_{\substack{\text{가능한 convex}\\[2pt]\text{slope 집합}}}\\[4pt]\operatorname{backward}(0)=\underbrace{0}_{\substack{\text{implementation}\\[2pt]\text{대표값}}}\end{gathered}`}
           operations={[
             { expression: String.raw`f'_{-}(0)\ne f'_{+}(0)`, annotation: ["좌우 극한이 다르므로", "표준 미분이 없다고 판정"] },
             { expression: String.raw`\partial\operatorname{ReLU}(0)=[0,1]`, annotation: ["모서리를 받치는", "가능한 볼록 기울기를 집합으로 보존"] },

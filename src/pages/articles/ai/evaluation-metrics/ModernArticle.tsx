@@ -92,7 +92,7 @@ export default function EvaluationMetricsArticle() {
           }
           formula={String.raw`R(f,a)=\mathbb E_{Z\sim P_{\rm deploy}}[c(a(f(X)),Y,Z)]`}
           annotatedFormula={String.raw`\begin{aligned}\widehat y&=\underbrace{f(X)}_{\text{입력에서 prediction 생성}}\\u&=\underbrace{a(\widehat y)}_{\text{prediction을 action으로 변환}}\\\ell&=\underbrace{c(u,Y,Z)}_{\substack{\text{action과 실제 outcome을 비교해}\\\text{업무 비용 계산}}}\\R(f,a)&=\underbrace{\mathbb E_{Z\sim P_{\rm deploy}}[\ell]}_{\text{배포 population에서 평균 비용}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widehat y=\underbrace{f(X)}_{\text{입력에서 prediction 생성}}\\[9pt]u=\underbrace{a(\widehat y)}_{\substack{\text{prediction을}\\[2pt]\text{action으로 변환}}}\\[9pt]\ell=\underbrace{c(u,Y,Z)}_{\substack{\text{action과 실제}\\[2pt]\text{outcome을 비교해}\\[2pt]\text{업무 비용 계산}}}\\[9pt]R(f,a)=\underbrace{\mathbb E_{Z\sim P_{\rm deploy}}[\ell]}_{\substack{\text{배포 population에서}\\[2pt]\text{평균 비용}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`f(X)`,
@@ -172,7 +172,7 @@ export default function EvaluationMetricsArticle() {
             </p>
           }
           formula={String.raw`m_u=\operatorname{reduce}_{i\in I_u}\ell_i,\quad M_s=|U_s|^{-1}\sum_{u\in U_s}m_u,\quad M=\sum_s\omega_sM_s`}
-          annotatedFormula={String.raw`\begin{aligned}m_u&=\underbrace{\operatorname{reduce}_{i\in I_u}\ell_i}_{\text{같은 decision unit 안의 관측을 먼저 결합}}\\M_s&=\underbrace{\frac1{|U_s|}\sum_{u\in U_s}m_u}_{\text{slice 안의 units에 한 표씩 부여}}\\M&=\underbrace{\sum_s\omega_sM_s}_{\substack{\text{사전 slice weights로 결합해}\\\text{global report 생성}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}m_u&=\underbrace{\operatorname{reduce}_{i\in I_u}\ell_i}_{\text{같은 decision unit 안의 관측을 먼저 결합}}\\M_s&=\underbrace{\frac1{|U_s|}\sum_{u\in U_s}m_u}_{\text{slice 안의 units에 한 표씩 부여}}\\M&=\underbrace{\sum_s\omega_sM_s}_{\substack{\text{사전 slice weights로 결합해}\\\text{global report 생성}}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}m_u=\underbrace{\operatorname{reduce}_{i\in I_u}\ell_i}_{\substack{\text{같은 decision unit 안의}\\[2pt]\text{관측을 먼저 결합}}}\\[9pt]M_s=\underbrace{\frac1{|U_s|}\sum_{u\in U_s}m_u}_{\substack{\text{slice 안의 units에}\\[2pt]\text{한 표씩 부여}}}\\[9pt]M=\underbrace{\sum_s\omega_sM_s}_{\substack{\text{사전 slice weights로 결합해}\\[2pt]\text{global report 생성}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\operatorname{reduce}_{i\in I_u}\ell_i`,

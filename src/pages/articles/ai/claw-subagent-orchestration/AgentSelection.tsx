@@ -87,6 +87,7 @@ export default function AgentSelection() {
           idea={<>먼저 capability·path·network·isolation 같은 hard constraint를 하나라도 어긴 후보를 제거합니다. 남은 후보에만 같은 작업 slice에서 정규화한 검증 품질은 더하고 latency와 비용은 뺍니다.</>}
           formula={String.raw`S_i=w_qQ_i-w_lL_i-w_cC_i`}
           annotatedFormula={String.raw`S_i=\underbrace{w_qQ_i}_{\text{검증 품질 가산}}-\underbrace{w_lL_i}_{\text{latency 감점}}-\underbrace{w_cC_i}_{\text{비용 감점}}`}
+          mobileFormula={String.raw`\begin{gathered}S_i=\underbrace{w_qQ_i}_{\text{검증 품질 가산}}\\[8pt]{}-\underbrace{w_lL_i}_{\text{latency 감점}}-\underbrace{w_cC_i}_{\text{비용 감점}}\end{gathered}`}
           operations={[
             { expression: String.raw`w_qQ_i`, annotation: ["verifier가 확인한 품질 Q에 가중치", "w=(0.6,0.25,0.15), Q=.9이면 .54"] },
             { expression: String.raw`w_lL_i`, annotation: ["deadline 기준으로 정규화한 latency를", "뺀다: .25×.4=.1"] },

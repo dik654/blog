@@ -40,7 +40,7 @@ M_{\mathrm{fixed}}&=\underbrace{M_{\mathrm{base}}+M_{\mathrm{headroom}},}_{\text
 M_{\mathrm{free}}&=\underbrace{M_{\mathrm{device}}-M_{\mathrm{fixed}},}_{\text{요청 state에 남는 memory}}\\
 M_{\mathrm{req}}&=M_{\mathrm{request}}(L_{\mathrm{in}},L_{\mathrm{out}}),\\
 c_{\max}&=\underbrace{\left\lfloor M_{\mathrm{free}}/M_{\mathrm{req}}\right\rfloor.}_{\text{동시 요청 상한}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}M_{\mathrm{base}}\\[8pt]=\underbrace{M_{\mathrm{weights}}+M_{\mathrm{workspace}},}_{\substack{\text{요청 수와 무관한}\\[2pt]\text{resident}}}\\[9pt]M_{\mathrm{fixed}}\\[8pt]=\underbrace{M_{\mathrm{base}}+M_{\mathrm{headroom}},}_{\text{여유분까지 더한 고정분}}\\[9pt]M_{\mathrm{free}}=\underbrace{M_{\mathrm{device}}-M_{\mathrm{fixed}},}_{\substack{\text{요청 state에}\\[2pt]\text{남는 memory}}}\\[9pt]M_{\mathrm{req}}=M_{\mathrm{request}}(L_{\mathrm{in}},L_{\mathrm{out}}),\\[9pt]c_{\max}=\underbrace{\left\lfloor M_{\mathrm{free}}/M_{\mathrm{req}}\right\rfloor.}_{\text{동시 요청 상한}}\end{gathered}`}
         operations={[
           { expression: String.raw`M_{\mathrm{weights}}+M_{\mathrm{workspace}},`, annotation: ["packed weight 12GB와 kernel·graph capture용","workspace 2GB처럼 요청 수가 늘어도","변하지 않는 resident부터 더한다."] },
           { expression: String.raw`M_{\mathrm{base}}+M_{\mathrm{headroom}},`, annotation: ["allocator fragmentation과 workload 변동을","버틸 headroom 2GB까지 얹으면 고정분은 16GB다."] },

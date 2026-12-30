@@ -33,9 +33,9 @@ export default function DPO() {
 \pi^*(y\mid x)&=\underbrace{\frac{1}{Z(x)}\pi_{ref}(y\mid x)\exp\!\Big(\frac{r(x,y)}{\beta}\Big)}_{\text{KL-regularized reward maximization의 closed-form 해}}\\
 r(x,y)&=\underbrace{\beta\log\frac{\pi^*(y\mid x)}{\pi_{ref}(y\mid x)}+\beta\log Z(x)}_{\text{양변에 log를 취해 }r\text{에 대해 정리}}\\
 r(x,y_+)-r(x,y_-)&=\underbrace{\beta\log\frac{\pi^*(y_+\mid x)}{\pi_{ref}(y_+\mid x)}-\beta\log\frac{\pi^*(y_-\mid x)}{\pi_{ref}(y_-\mid x)}}_{\text{같은 }x\text{의 두 response를 빼면 }\beta\log Z(x)\text{가 상쇄}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\pi^*(y\mid x)\\[5pt]=\underbrace{\begin{gathered}\frac{1}{Z(x)}\pi_{ref}(y\mid x)\\[5pt]\exp\!\Big(\frac{r(x,y)}{\beta}\Big)\end{gathered}}_{\substack{\text{KL-regularized reward}\\[2pt]\text{maximization의 closed-form 해}}}\\[10pt]r(x,y)\\[5pt]=\underbrace{\begin{gathered}\beta\log\frac{\pi^*(y\mid x)}{\pi_{ref}(y\mid x)}\\[5pt]+\beta\log Z(x)\end{gathered}}_{\text{양변에 log를 취해 }r\text{에 대해 정리}}\\[10pt]r(x,y_+)-r(x,y_-)\\[5pt]=\underbrace{\begin{gathered}\beta\log\frac{\pi^*(y_+\mid x)}{\pi_{ref}(y_+\mid x)}\\[5pt]-\beta\log\frac{\pi^*(y_-\mid x)}{\pi_{ref}(y_-\mid x)}\end{gathered}}_{\substack{\text{같은 }x\text{의 두 response를 빼면}\\[3pt]\beta\log Z(x)\text{가 상쇄}}}\end{gathered}`}
         operations={[
-          { expression: String.raw`\frac{1}{Z(x)}\pi_{ref}(y\mid x)\exp(r(x,y)/\beta)`, annotation: ["reward가 클수록 exp 항이 커지고", "Z(x)가 확률 합을 1로 정규화"] },
+          { expression: String.raw`\begin{gathered}\frac{1}{Z(x)}\pi_{ref}(y\mid x)\\[4pt]\exp(r(x,y)/\beta)\end{gathered}`, annotation: ["reward가 클수록 exp 항이 커지고", "Z(x)가 확률 합을 1로 정규화"] },
           { expression: String.raw`\beta\log\frac{\pi^*}{\pi_{ref}}+\beta\log Z(x)`, annotation: ["양변에 log를 취해 exp를 풀고", "r을 policy log-ratio로 표현"] },
           { expression: String.raw`r(x,y_+)-r(x,y_-)`, annotation: ["같은 x의 두 response를 빼서", "공통 partition function 항을 소거"] },
         ]}
@@ -61,7 +61,7 @@ r_-(x)
  &=\underbrace{r_+(x)-r_-(x)}_{\text{chosen 방향의 상대 margin}}\\
 \mathcal L_{DPO}
  &=\underbrace{-\mathbb E_{\mathcal D}\log\sigma(\beta\Delta_\theta)}_{\text{chosen label의 logistic loss}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{aligned} r_+(x)  &=\underbrace{\log\frac{\pi_\theta(y_+\mid x)}{\pi_{ref}(y_+\mid x)}}_{\substack{\text{chosen의 reference}\\[2pt]\text{대비 상승량}}}\\[8pt]r_-(x)  &=\underbrace{\log\frac{\pi_\theta(y_-\mid x)}{\pi_{ref}(y_-\mid x)}}_{\substack{\text{rejected의 reference}\\[2pt]\text{대비 상승량}}}\\[8pt]\Delta_\theta  &=\underbrace{r_+(x)-r_-(x)}_{\substack{\text{chosen 방향의}\\[2pt]\text{상대 margin}}}\\[8pt]\mathcal L_{DPO}  &=\underbrace{-\mathbb E_{\mathcal D}\log\sigma(\beta\Delta_\theta)}_{\substack{\text{chosen label의}\\[2pt]\text{logistic loss}}} \end{aligned}`}
         operations={[
           { expression: String.raw`\pi_\theta(y)/\pi_{ref}(y)`, annotation: ["Response의 절대 likelihood가 아니라", "reference에서 변한 비율을 계산"] },
           { expression: String.raw`r_+-r_-`, annotation: ["Chosen과 rejected의 이동량을 빼", "공통 prompt normalization을 상쇄"] },

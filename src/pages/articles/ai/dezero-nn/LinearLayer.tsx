@@ -32,7 +32,7 @@ X&\in\mathbb{R}^{4\times2},\quad
 W\in\mathbb{R}^{2\times3},\quad b\in\mathbb{R}^{3},\\
 Y&=\underbrace{XW+b}_{\text{affine + broadcast}}\in\mathbb{R}^{4\times3},\\
 N_{\mathrm{param}}&=\underbrace{2\cdot3+3=9}_{\text{W 원소 + b 원소}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}X\in\mathbb{R}^{4\times2},\\[8pt]W\in\mathbb{R}^{2\times3},\\[8pt]b\in\mathbb{R}^{3},\\[9pt]Y=\underbrace{XW+b}_{\text{affine + broadcast}}\in\mathbb{R}^{4\times3},\\[9pt]N_{\mathrm{param}}=\underbrace{2\cdot3+3=9}_{\text{W 원소 + b 원소}}.\end{gathered}`}
         operations={[
           { expression: String.raw`XW+b`, annotation: ["길이 2 row × 2×3 weight → 길이 3 row","길이 3 bias가 4개 sample 모두에 broadcast","backward: dX 4×2, dW 2×3, db 길이 3"] },
           { expression: String.raw`2\cdot3+3=9`, annotation: ["weight 원소 2×3=6개 + bias 3개","optimizer state·activation memory는 제외"] },

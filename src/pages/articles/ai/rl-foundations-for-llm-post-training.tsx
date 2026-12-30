@@ -123,7 +123,8 @@ export default function RlFoundationsForLlmPostTrainingArticle() {
           question="Return의 기댓값을 policy parameter로 어떻게 미분할까?"
           idea="Action sampling은 미분할 수 없다. 하지만 log 미분 항등식을 쓰면 기댓값의 gradient가 gradient의 기댓값으로 바뀌어, trajectory 표본만으로 추정할 수 있는 모양이 된다."
           formula={String.raw`\nabla_\theta J(\theta)=\mathbb{E}_{\tau\sim\pi_\theta}\left[\sum_{t=0}^{T-1}\nabla_\theta\log\pi_\theta(a_t\mid s_t)\,G_t\right]`}
-          annotatedFormula={String.raw`\nabla_\theta J(\theta)=\underbrace{\mathbb{E}_{\tau\sim\pi_\theta}}_{\text{현재 policy로 뽑은 trajectory 표본 평균}}\left[\sum_{t=0}^{T-1}\underbrace{\nabla_\theta\log\pi_\theta(a_t\mid s_t)}_{\text{고른 action의 log-probability 기울기}}\,\underbrace{G_t}_{\text{그 시점 이후 받은 return}}\right]`}
+          annotatedFormula={String.raw`\begin{gathered}\nabla_\theta J(\theta)=\underbrace{\mathbb{E}_{\tau\sim\pi_\theta}}_{\text{현재 policy로 뽑은 trajectory 표본 평균}}\Big[\\[8pt]\sum_{t=0}^{T-1}\underbrace{\nabla_\theta\log\pi_\theta(a_t\mid s_t)}_{\text{고른 action의 log-probability 기울기}}\,\underbrace{G_t}_{\text{그 시점 이후 받은 return}}\Big]\end{gathered}`}
+          mobileFormula={String.raw`\begin{gathered}\nabla_\theta J(\theta)\\[8pt]=\underbrace{\mathbb{E}_{\tau\sim\pi_\theta}}_{\substack{\text{현재 policy로 뽑은}\\[2pt]\text{trajectory 표본 평균}}}\Big[\\[8pt]\sum_{t=0}^{T-1}\underbrace{\nabla_\theta\log\pi_\theta(a_t\mid s_t)}_{\substack{\text{고른 action의}\\[2pt]\text{log-probability 기울기}}}\\[8pt]\,\underbrace{G_t}_{\substack{\text{그 시점 이후}\\[2pt]\text{받은 return}}}\Big]\end{gathered}`}
           operations={[
             { expression: String.raw`\nabla_\theta\log\pi_\theta(a_t\mid s_t)`, annotation: ["실제로 고른 action의 확률에 log를 씌워 θ로 미분하면", "그 action을 더 고르거나 덜 고르는 방향 벡터가 된다"] },
             { expression: "G_t", annotation: ["그 시점 이후의 감가 누적 reward가", "위 방향 벡터의 크기(가중치)가 된다"] },

@@ -48,7 +48,7 @@ export default function LogicGates() {
           </>
         }
         formula={String.raw`z_{\mathrm{AND}}=0.5x_1+0.5x_2-0.7,\qquad \hat y=H(z_{\mathrm{AND}})`}
-        annotatedFormula={String.raw`z_{\mathrm{AND}}=\underbrace{0.5x_1+0.5x_2}_{\text{두 입력 같은 비중}}\underbrace{-0.7}_{\text{판정 기준}},\qquad \hat y=\underbrace{H(z_{\mathrm{AND}})}_{\text{양수면 1}}`}
+        annotatedFormula={String.raw`z_{\mathrm{AND}}=\underbrace{0.5x_1+0.5x_2}_{\text{두 입력 같은 비중}}\underbrace{-0.7}_{\text{판정 기준}},\qquad \hat y=\underbrace{H(z_{\mathrm{AND}})}_{\text{양수면 1}}`} mobileFormula={String.raw`\begin{gathered}z_{\mathrm{AND}}=\underbrace{0.5x_1+0.5x_2}_{\substack{\text{두 입력}\\[2pt]\text{같은 비중}}}\underbrace{-0.7}_{\substack{\text{판정}\\[2pt]\text{기준}}},\\[10pt]\hat y=\underbrace{H(z_{\mathrm{AND}})}_{\text{양수면 1}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`0.5x_1+0.5x_2`,

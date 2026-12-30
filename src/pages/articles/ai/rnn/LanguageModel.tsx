@@ -68,6 +68,7 @@ h_t&=\underbrace{\operatorname{RNN}(e_t,h_{t-1})}_{\text{prefix를 현재 state�
 z_t&=\underbrace{W_{yh}h_t+b_y}_{\text{vocabulary별 score 생성}}\\
 p_t&=\underbrace{\operatorname{softmax}(z_t)}_{\text{score를 합 1의 probability로 정규화}}
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}e_t=\underbrace{E[w_t]}_{\text{token ID를 vector로 lookup}}\\[9pt]h_t=\underbrace{\operatorname{RNN}(e_t,h_{t-1})}_{\text{prefix를 현재 state로 압축}}\\[9pt]z_t=\underbrace{W_{yh}h_t+b_y}_{\text{vocabulary별 score 생성}}\\[9pt]p_t=\underbrace{\operatorname{softmax}(z_t)}_{\substack{\text{score를 합 1의}\\[2pt]\text{probability로 정규화}}}\end{gathered}`}
         operations={[
           { expression: String.raw`E[w_t]`, annotation: ["Discrete token ID에서", "학습된 input vector를 lookup"] },
           { expression: String.raw`\operatorname{RNN}(e_t,h_{t-1})`, annotation: ["현재 token과 이전 state를 합쳐", "prefix의 새 lossy summary 생성"] },
@@ -129,6 +130,7 @@ p_t&=\underbrace{\operatorname{softmax}(z_t)}_{\text{score를 합 1의 probabili
         idea={<>natural log 단위의 cross-entropy를 exponential로 되돌린다. 낮을수록 좋지만 data와 tokenization이 같다는 조건이 붙는다.</>}
         formula={String.raw`\operatorname{PPL}=\exp\!\left(\mathcal{L}_{\text{NLL}}\right)`}
         annotatedFormula={String.raw`\operatorname{PPL}=\underbrace{\exp(\mathcal L_{\rm NLL})}_{\text{평균 log surprise를 양의 scale로 되돌림}}`}
+        mobileFormula={String.raw`\begin{gathered}\operatorname{PPL}=\underbrace{\exp(\mathcal L_{\rm NLL})}_{\substack{\text{평균 log surprise를}\\[2pt]\text{양의 scale로 되돌림}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\exp(\mathcal L_{\rm NLL})`, annotation: ["Log-domain 평균을 exponentiate해", "같은 evaluation contract의 PPL로 변환"] },
         ]}

@@ -16,7 +16,7 @@ export default function Eval() {
         question="질문 하나에 정답 문서가 여럿이면 top-k가 얼마나 건졌는지는 어떻게 셈할까?"
         idea={<>정답 문서 집합과 검색된 top-k의 교집합을 전체 정답 수로 나눈다. 하나만 gold로 두면 다른 정답 문서를 false negative로 잘못 셀 수 있다.</>}
         formula={String.raw`\operatorname{Recall@k}(q)=\frac{|R_q\cap C_{q,k}|}{|R_q|}`}
-        annotatedFormula={String.raw`\operatorname{Recall@k}(q)=\frac{\underbrace{|R_q\cap C_{q,k}|}_{\text{top-k가 회수한 정답}}}{\underbrace{|R_q|}_{\text{전체 정답 수}}}`}
+        annotatedFormula={String.raw`\operatorname{Recall@k}(q)=\frac{\underbrace{|R_q\cap C_{q,k}|}_{\text{top-k가 회수한 정답}}}{\underbrace{|R_q|}_{\text{전체 정답 수}}}`} mobileFormula={String.raw`\operatorname{Recall@k}(q)=\frac{\underbrace{|R_q\cap C_{q,k}|}_{\substack{\text{top-k가 회수한}\\[2pt]\text{정답}}}}{\underbrace{|R_q|}_{\text{전체 정답 수}}}`}
         operations={[
           { expression: String.raw`|R_q\cap C_{q,k}|`, annotation: ["정답 문서 집합과 top-k 결과가 겹친 수","예: top-10 안에 정답 3개"] },
           { expression: String.raw`|R_q|`, annotation: ["gold 하나가 아니라 정답 전체 수로 나눔","정답 4개면 3/4 = 0.75, 순서는 무시"] },

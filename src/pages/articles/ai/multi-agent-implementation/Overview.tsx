@@ -19,6 +19,7 @@ G_T&=\underbrace{T_{\mathrm{single}}}_{\text{단일 agent 대기}}-\underbrace{T
 G_C&=\underbrace{C_{\mathrm{single}}-C_{\mathrm{multi}}}_{\text{줄어든 과금량}}\\
 \Delta Q&=\underbrace{Q_{\mathrm{multi}}-Q_{\mathrm{single}}}_{\text{같은 rubric 품질 차}}
 \end{aligned}`}
+    mobileFormula={String.raw`\begin{gathered}G_T=\underbrace{T_{\mathrm{single}}}_{\substack{\text{단일 agent}\\[2pt]\text{대기}}}-\underbrace{T_{\mathrm{multi}}}_{\substack{\text{join·retry}\\[2pt]\text{포함}}}\\[9pt]G_C=\underbrace{C_{\mathrm{single}}-C_{\mathrm{multi}}}_{\text{줄어든 과금량}}\\[9pt]\Delta Q=\underbrace{Q_{\mathrm{multi}}-Q_{\mathrm{single}}}_{\text{같은 rubric 품질 차}}\end{gathered}`}
     operations={[
       { expression: String.raw`T_{\mathrm{single}}-T_{\mathrm{multi}}`, annotation: ["사용자가 실제로 기다린 end-to-end", "시간 차이, 양수면 multi가 빠름", "예: 병렬화로 20분 단축"] },
       { expression: String.raw`C_{\mathrm{single}}-C_{\mathrm{multi}}`, annotation: ["tool·model·retry·join 비용을 모두 포함", "호출비가 두 배면 음수가 된다"] },

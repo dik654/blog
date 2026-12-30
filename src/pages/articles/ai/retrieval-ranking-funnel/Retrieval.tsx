@@ -41,7 +41,7 @@ export default function Retrieval() {
         question="밀집 벡터 검색과 단어 일치 검색의 점수 범위가 다를 때, 순위만으로는 어떻게 합칠까?"
         idea={<>검색기마다 문서에 준 순위를 역수 꼴로 바꿔 더한다. 여러 목록에서 꾸준히 상위인 문서가 높은 점수를 얻고, k는 한 검색기의 1위가 지나치게 지배하는 정도를 누그러뜨린다.</>}
         formula={String.raw`\operatorname{RRF}(d)=\sum_{r\in\mathcal R}\frac{1}{k+\operatorname{rank}_r(d)}`}
-        annotatedFormula={String.raw`\operatorname{RRF}(d)=\underbrace{\sum_{r\in\mathcal R}\frac{1}{k+\operatorname{rank}_r(d)}}_{\text{검색기별 역순위 기여를 합산}}`}
+        annotatedFormula={String.raw`\operatorname{RRF}(d)=\underbrace{\sum_{r\in\mathcal R}\frac{1}{k+\operatorname{rank}_r(d)}}_{\text{검색기별 역순위 기여를 합산}}`} mobileFormula={String.raw`\operatorname{RRF}(d)=\underbrace{\sum_{r\in\mathcal R}\frac{1}{k+\operatorname{rank}_r(d)}}_{\substack{\text{검색기별 역순위}\\[2pt]\text{기여를 합산}}}`}
         operations={[
           { expression: String.raw`\sum_{r\in\mathcal R}\frac{1}{k+\operatorname{rank}_r(d)}`, annotation: ["각 검색기의 순위를 k+rank의 역수로 바꾸고", "같은 문서가 받은 기여를 모두 더한다."] },
         ]}
@@ -77,7 +77,7 @@ O_q&\subseteq C_q\\
         annotatedFormula={String.raw`\begin{aligned}
 O_q&\subseteq C_q\\
 |O_q\cap R_q|&\le \underbrace{|C_q\cap R_q|}_{\text{후보에 이미 들어온 정답 수}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}O_q\subseteq C_q\\[9pt]|O_q\cap R_q|\le \underbrace{|C_q\cap R_q|}_{\substack{\text{후보에 이미}\\[2pt]\text{들어온 정답 수}}}\end{gathered}`}
         operations={[
           { expression: String.raw`|C_q\cap R_q|`, annotation: ["후보 집합 Cq와 정답 문서 Rq의 교집합을 세어", "reranker가 지킬 수 있는 정답 수의 상한을 구한다."] },
         ]}

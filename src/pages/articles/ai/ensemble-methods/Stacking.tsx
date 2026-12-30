@@ -35,7 +35,7 @@ export default function Stacking() {
           Z_{im}&=\underbrace{f_m^{(-k(i))}(x_i)}_{\text{row i를 보지 않은 model m의 prediction}} \\
           \widehat R(h)&=\underbrace{\frac1n\sum_{i=1}^{n}\ell(h(Z_{i,:}),y_i)}_{\text{OOF meta-feature의 평균 loss}} \\
           \widehat h&=\underbrace{\arg\min_h\widehat R(h)}_{\text{그 OOF loss가 가장 작은 combiner}}
-        \end{aligned}`}
+        \end{aligned}`} mobileFormula={String.raw`\begin{gathered}Z_{im}=\underbrace{f_m^{(-k(i))}(x_i)}_{\substack{\text{row i를 보지 않은}\\[2pt]\text{model m의 prediction}}}\\[9pt]\widehat R(h)=\underbrace{\frac1n\sum_{i=1}^{n}\ell(h(Z_{i,:}),y_i)}_{\substack{\text{OOF meta-feature의}\\[2pt]\text{평균 loss}}}\\[9pt]\widehat h=\underbrace{\arg\min_h\widehat R(h)}_{\substack{\text{그 OOF loss가}\\[2pt]\text{가장 작은 combiner}}}\end{gathered}`}
         operations={[
           { expression: String.raw`f_m^{(-k(i))}(x_i)`, annotation: ["fold k(i)를 뺀 model만 row i를 예측해 Z의 한 칸을 채운다."] },
           { expression: String.raw`\frac1n\sum_{i=1}^{n}\ell(h(Z_{i,:}),y_i)`, annotation: ["row마다의 unseen prediction 묶음으로 combiner loss를 계산해 평균낸다."] },
@@ -71,7 +71,7 @@ export default function Stacking() {
             \widehat R_{\mathrm{CV}}(h_\alpha)}_{\text{CV risk가 가장 작은 결합}} \\
           R_n^*&=\underbrace{\inf_{\alpha\in\mathcal A_n}R(h_\alpha)}_{\text{같은 family 안의 최소 population risk}} \\
           \underbrace{R(h_{\widehat\alpha})-R_n^*}_{\text{선택한 결합의 excess risk}}&\xrightarrow[n\to\infty]{}0
-        \end{aligned}`}
+        \end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widehat\alpha =\underbrace{\arg\min_{\alpha\in\mathcal A_n} \widehat R_{\mathrm{CV}}(h_\alpha)}_{\text{CV risk가 가장 작은 결합}}\\[9pt]R_n^*=\underbrace{\inf_{\alpha\in\mathcal A_n}R(h_\alpha)}_{\substack{\text{같은 family 안의}\\[2pt]\text{최소 population risk}}}\\[9pt]\underbrace{R(h_{\widehat\alpha})-R_n^*}_{\text{선택한 결합의 excess risk}}\\[8pt]\xrightarrow[n\to\infty]{}0\end{gathered}`}
         operations={[
           { expression: String.raw`\arg\min_{\alpha\in\mathcal A_n}
             \widehat R_{\mathrm{CV}}(h_\alpha)`, annotation: ["허용한 A_n 안에서 CV risk가 가장 작은 결합 계수 α를 고른다."] },

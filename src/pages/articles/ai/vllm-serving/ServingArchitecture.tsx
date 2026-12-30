@@ -137,7 +137,7 @@ TPOT &= \frac{T_{E2E}-TTFT}{(N_{out}-1)}
 TTFT &\approx \underbrace{t_{queue}+t_{prefill}+t_{front}}_{\text{첫 token 전에 쓴 세 구간}} \\
 T_{E2E} &= TTFT+\underbrace{\sum_{j=1}^{N_{out}-1}ITL_j}_{\text{decode 간격의 합}} \\
 TPOT &= \underbrace{\frac{T_{E2E}-TTFT}{(N_{out}-1)}}_{\text{token당 평균 decode 간격}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}TTFT\\[8pt]\approx \underbrace{t_{queue}+t_{prefill}+t_{front}}_{\substack{\text{첫 token 전에}\\[2pt]\text{쓴 세 구간}}}\\[10pt]T_{E2E} = TTFT+\underbrace{\sum_{j=1}^{N_{out}-1}ITL_j}_{\substack{\text{decode 간격의}\\[2pt]\text{합}}}\\[10pt]TPOT = \underbrace{\frac{T_{E2E}-TTFT}{(N_{out}-1)}}_{\substack{\text{token당 평균}\\[2pt]\text{decode 간격}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`t_{queue}+t_{prefill}+t_{front}`,
@@ -206,7 +206,7 @@ TPOT &= \underbrace{\frac{T_{E2E}-TTFT}{(N_{out}-1)}}_{\text{token당 평균 dec
               </>
             }
             formula={String.raw`G=D_P\times T_P\times P_P`}
-            annotatedFormula={String.raw`G=\underbrace{D_P}_{\text{독립 replica 수}}\times\underbrace{T_P\times P_P}_{\text{replica 하나가 차지한 GPU}}`}
+            annotatedFormula={String.raw`G=\underbrace{D_P}_{\text{독립 replica 수}}\times\underbrace{T_P\times P_P}_{\text{replica 하나가 차지한 GPU}}`} mobileFormula={String.raw`G=\underbrace{D_P}_{\substack{\text{독립}\\[2pt]\text{replica 수}}}\times\underbrace{T_P\times P_P}_{\substack{\text{replica 하나가}\\[2pt]\text{차지한 GPU}}}`}
             operations={[
               {
                 expression: String.raw`T_P\times P_P`,
@@ -253,7 +253,7 @@ TPOT &= \underbrace{\frac{T_{E2E}-TTFT}{(N_{out}-1)}}_{\text{token당 평균 dec
             formula={String.raw`\mathrm{Goodput}_{SLO}
 =\frac{\sum_r y_r\,\mathbf{1}[SLO_r]}{\Delta t}`}
             annotatedFormula={String.raw`\mathrm{Goodput}_{SLO}
-=\frac{\sum_r \underbrace{y_r}_{\text{요청 r의 token}}\,\underbrace{\mathbf{1}[SLO_r]}_{\text{SLO 통과면 1}}}{\underbrace{\Delta t}_{\text{측정 구간}}}`}
+=\frac{\sum_r \underbrace{y_r}_{\text{요청 r의 token}}\,\underbrace{\mathbf{1}[SLO_r]}_{\text{SLO 통과면 1}}}{\underbrace{\Delta t}_{\text{측정 구간}}}`} mobileFormula={String.raw`\begin{gathered}\mathrm{Goodput}_{SLO}\\[8pt]=\frac{\sum_r \underbrace{y_r}_{\substack{\text{요청 r의}\\[2pt]\text{token}}}\,\underbrace{\mathbf{1}[SLO_r]}_{\substack{\text{SLO}\\[2pt]\text{통과면 1}}}}{\underbrace{\Delta t}_{\text{측정 구간}}}\end{gathered}`}
             operations={[
               {
                 expression: String.raw`\sum_r y_r\,\mathbf{1}[SLO_r]`,

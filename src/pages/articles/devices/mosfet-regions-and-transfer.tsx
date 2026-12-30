@@ -177,7 +177,7 @@ return <div className="space-y-16">
           question="게이트 1.5 V, 양끝 0.2 V에서 흐르는 전류는 얼마일까?"
           idea="채널 끝까지 강한 반전이 남아 있으면, 국소 전하가 길을 따라 줄어드는 양을 적분하면 된다."
           formula={String.raw`I_D=k\left(V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right)`}
-          annotatedFormula={String.raw`\underbrace{I_D}_{\text{드레인 전류}}=k\left(V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right)`}
+          annotatedFormula={String.raw`\underbrace{I_D}_{\text{드레인 전류}}=k\left(V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right)`} mobileFormula={String.raw`\underbrace{I_D}_{\substack{\text{드레인}\\[2pt]\text{전류}}}=k\left(V_{ov}V_{DS}-\frac{V_{DS}^2}{2}\right)`}
           operations={[
             { expression: String.raw`V_{ov}=1.5-0.5=1.0\,\mathrm V`, annotation: "게이트 전압에서 문턱을 뺀다." },
             { expression: String.raw`I_D(0.2\,\mathrm V)=0.18\,\mathrm{mA}`, annotation: "1 mA/V²×(1.0×0.2−0.2²/2)이다." },

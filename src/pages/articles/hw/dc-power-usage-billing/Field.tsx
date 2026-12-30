@@ -127,7 +127,7 @@ export default function Field() {
           question="요금표의 시간대 단가와 별개로 1kWh에 실제로 얼마를 냈을까?"
           idea="사용량 요금과 최대치 요금을 더하고 세금과 기금을 얹은 청구액을 그 달 쓴 kWh로 나눈다. 최대치 요금이 분자에 들어가기 때문에 부하율이 낮을수록 실효 단가가 오른다."
           formula={String.raw`p_{\text{eff}} = \frac{(E \, p_E + D \, p_D)(1 + t)}{E}`}
-          annotatedFormula={String.raw`\underbrace{p_{\text{eff}}}_{\text{실효 단가}} = \frac{(\overbrace{E \, p_E}^{\text{전력량요금}} + \overbrace{D \, p_D}^{\text{기본요금}})\,\overbrace{(1 + t)}^{\text{부가세와 기금}}}{\underbrace{E}_{\text{한 달 kWh}}}`}
+          annotatedFormula={String.raw`\underbrace{p_{\text{eff}}}_{\text{실효 단가}} = \frac{(\overbrace{E \, p_E}^{\text{전력량요금}} + \overbrace{D \, p_D}^{\text{기본요금}})\,\overbrace{(1 + t)}^{\text{부가세와 기금}}}{\underbrace{E}_{\text{한 달 kWh}}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{p_{\text{eff}}}_{\substack{\text{실효}\\[2pt]\text{단가}}}\\[8pt]= \frac{(\overbrace{E \, p_E}^{\substack{\text{전력량}\\[2pt]\text{요금}}} + \overbrace{D \, p_D}^{\text{기본요금}})\,\overbrace{(1 + t)}^{\substack{\text{부가세와}\\[2pt]\text{기금}}}}{\underbrace{E}_{\substack{\text{한 달}\\[2pt]\text{kWh}}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`E \, p_E`,

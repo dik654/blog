@@ -150,7 +150,7 @@ export default function LinuxTcpTimeWaitPortsBacklogArticle() {
             question="같은 목적지로 초당 λ개를 열고 먼저 끊는 클라이언트에는 TIME_WAIT 소켓이 몇 개 쌓이고, 언제 포트가 부족해질까?"
             idea="TIME_WAIT 체류 시간이 상수라서 쌓이는 수는 도착률에 정비례한다. 그 수가 4-tuple 하나에 쓸 수 있는 포트 수를 넘으면 connect가 실패한다."
             formula={"N_{\\text{TW}} = \\lambda \\cdot T_{\\text{TW}},\\qquad \\lambda_{\\max} = \\frac{k\\cdot P}{T_{\\text{TW}}}"}
-            annotatedFormula={"\\begin{aligned}N_{\\text{TW}}&=\\underbrace{\\lambda}_{\\text{초당 새 연결}}\\cdot\\underbrace{T_{\\text{TW}}}_{\\text{TIME\\_WAIT 60초}}\\\\\\lambda_{\\max}&=\\frac{\\overbrace{k}^{\\text{목적지 묶음 수}}\\cdot\\overbrace{P}^{\\text{포트 범위 크기}}}{\\underbrace{T_{\\text{TW}}}_{\\text{포트가 묶이는 시간}}}\\end{aligned}"}
+            annotatedFormula={"\\begin{aligned}N_{\\text{TW}}&=\\underbrace{\\lambda}_{\\text{초당 새 연결}}\\cdot\\underbrace{T_{\\text{TW}}}_{\\text{TIME\\_WAIT 60초}}\\\\\\lambda_{\\max}&=\\frac{\\overbrace{k}^{\\text{목적지 묶음 수}}\\cdot\\overbrace{P}^{\\text{포트 범위 크기}}}{\\underbrace{T_{\\text{TW}}}_{\\text{포트가 묶이는 시간}}}\\end{aligned}"} mobileFormula={String.raw`\begin{gathered}N_{\text{TW}}=\underbrace{\lambda}_{\substack{\text{초당 새}\\[2pt]\text{연결}}}\cdot\underbrace{T_{\text{TW}}}_{\text{TIME\_WAIT 60초}}\\[21pt]\lambda_{\max}=\frac{\overbrace{k}^{\substack{\text{목적지}\\[2pt]\text{묶음 수}}}\cdot\overbrace{P}^{\substack{\text{포트 범위}\\[2pt]\text{크기}}}}{\underbrace{T_{\text{TW}}}_{\text{포트가 묶이는 시간}}}\end{gathered}`}
             operations={[
               { expression: "\\lambda \\cdot T_{\\text{TW}}", annotation: ["600 × 60 = 36,000개가 한순간에 묶인다."] },
               { expression: "\\frac{k\\cdot P}{T_{\\text{TW}}}", annotation: ["k = 1, P = 28,232이면 28,232 ÷ 60 ≈ 470개/초다.", "600 > 470이라 이 클라이언트는 실패한다."] },

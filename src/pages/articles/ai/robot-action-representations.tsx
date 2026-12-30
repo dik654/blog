@@ -115,7 +115,7 @@ export default function RobotActionRepresentationsArticle() {
 n&=\underbrace{a-a_{\min}}_{\text{action 값에서 최소값만큼 원점 이동}}\\
 r&=\underbrace{\frac{n}{a_{\max}-a_{\min}}}_{\text{범위로 나눠 0..1로 정규화}}\\
 b&=\underbrace{\left\lfloor r\,(B-1) \right\rfloor}_{\text{bin 개수를 곱하고 내림해 정수 token index로 변환}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}n=\underbrace{a-a_{\min}}_{\substack{\text{action 값에서 최소값만큼}\\[2pt]\text{원점 이동}}}\\[10pt]r=\underbrace{\frac{n}{a_{\max}-a_{\min}}}_{\substack{\text{범위로 나눠}\\[2pt]\text{0..1로 정규화}}}\\[10pt]b=\underbrace{\left\lfloor r\,(B-1) \right\rfloor}_{\substack{\text{bin 개수를 곱하고 내림해}\\[2pt]\text{정수 token index로 변환}}}\end{gathered}`}
           operations={[
             { expression: String.raw`a-a_{\min}`, annotation: ["action 값에서", "최소값만큼 원점을 이동"] },
             { expression: String.raw`\frac{a-a_{\min}}{a_{\max}-a_{\min}}`, annotation: ["값 범위로 나눠", "0~1 사이로 정규화"] },
@@ -252,7 +252,7 @@ b&=\underbrace{\left\lfloor r\,(B-1) \right\rfloor}_{\text{bin 개수를 곱하�
 A_t^{\tau}&=\underbrace{\tau A_t+(1-\tau)\epsilon}_{\text{정답 action chunk와 noise를 τ 비율로 선형 결합}}\\
 u&=\underbrace{A_t-\epsilon}_{\text{중간 상태를 정답으로 되돌리는 목표 velocity}}\\
 L^{\tau}(\theta)&=\underbrace{\mathbb{E}\left\|v_\theta(A_t^{\tau},o_t)-u\right\|^2}_{\text{model이 낸 velocity와 목표 velocity의 오차}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}A_t^{\tau}=\underbrace{\tau A_t+(1-\tau)\epsilon}_{\substack{\text{정답 action chunk와 noise를}\\[2pt]\text{τ 비율로 선형 결합}}}\\[10pt]u=\underbrace{A_t-\epsilon}_{\substack{\text{중간 상태를 정답으로}\\[2pt]\text{되돌리는 목표 velocity}}}\\[10pt]L^{\tau}(\theta)\\[8pt]=\underbrace{\mathbb{E}\left\|v_\theta(A_t^{\tau},o_t)-u\right\|^2}_{\substack{\text{model이 낸 velocity와}\\[2pt]\text{목표 velocity의 오차}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\tau A_t+(1-\tau)\epsilon`, annotation: ["정답 action chunk와 random noise를", "τ 비율로 선형 결합"] },
             { expression: String.raw`A_t-\epsilon`, annotation: ["그 중간 상태에서 정답으로", "돌아가는 방향과 크기(속도)를 정의"] },

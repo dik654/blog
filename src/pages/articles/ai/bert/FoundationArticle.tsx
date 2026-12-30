@@ -74,15 +74,15 @@ export default function BertFoundationArticle() {
         </h2>
         <BertMaskGridViz />
         <ExplainedFormula
-          question="BERT query i는 어느 key에 attention weight를 줄 수 있을까?"
+          question="BERT에서 i번째 토큰은 어느 토큰을 얼마나 참고할 수 있을까?"
           idea={
             <p>
-              실제 token이면 왼쪽·현재·오른쪽을 모두 허용하고 PAD key만 logit에서
-              제거한다. softmax는 허용 집합 위에서만 계산한다.
+              왼쪽과 오른쪽의 실제 토큰은 물론 자기 자신도 참고할 수 있다. 길이를 맞추려고 덧붙인 패딩(PAD) 위치는
+              제외한다. 나머지 위치의 점수에만 소프트맥스를 적용해 가중치의 합을 1로 맞춘다.
             </p>
           }
           formula={String.raw`h_i=\sum_{j\in V_i}\alpha_{ij}v_j`}
-          annotatedFormula={String.raw`\begin{aligned}V_i&=\underbrace{\{j:m_j=1\}}_{\text{실제 token key만 허용}}\\s_{ij}&=\underbrace{q_i^\top k_j/\sqrt d}_{\text{query와 key 관련성 측정}}\\\alpha_{ij}&=\underbrace{\operatorname{softmax}_{j\in V_i}(s_{ij})}_{\text{허용 key끼리 비율로 정규화}}\\h_i&=\underbrace{\sum_{j\in V_i}\alpha_{ij}v_j}_{\text{양쪽 문맥 정보를 한 state로 결합}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}V_i&=\underbrace{\{j:m_j=1\}}_{\text{실제 token key만 허용}}\\s_{ij}&=\underbrace{q_i^\top k_j/\sqrt d}_{\text{query와 key 관련성 측정}}\\\alpha_{ij}&=\underbrace{\operatorname{softmax}_{j\in V_i}(s_{ij})}_{\text{허용 key끼리 비율로 정규화}}\\h_i&=\underbrace{\sum_{j\in V_i}\alpha_{ij}v_j}_{\text{양쪽 문맥 정보를 한 state로 결합}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}V_i&=\underbrace{\{j:m_j=1\}}_{\substack{\text{실제 토큰의 키만}\\[2pt]\text{허용}}}\\s_{ij}&=\underbrace{q_i^\top k_j/\sqrt d}_{\text{질의와 키의 관련성}}\\\alpha_{ij}&=\underbrace{\operatorname{softmax}_{j\in V_i}(s_{ij})}_{\substack{\text{허용한 키끼리}\\[2pt]\text{비율로 정규화}}}\\h_i&=\underbrace{\sum_{j\in V_i}\alpha_{ij}v_j}_{\substack{\text{양쪽 문맥 정보를}\\[2pt]\text{한 상태로 결합}}}\end{aligned}`}
           operations={[
             {
               expression: String.raw`\{j:m_j=1\}`,

@@ -85,7 +85,7 @@ export default function ClassicDistillationArticle() {
           }
           formula={String.raw`q_i^{(T)}=\frac{e^{z_i/T}}{\sum_j e^{z_j/T}},\qquad \frac{q_i^{(T)}}{q_k^{(T)}}=e^{(z_i-z_k)/T}`}
           annotatedFormula={String.raw`\begin{aligned}a_i&=\underbrace{z_i/T}_{\text{logit 차이를 T로 축소}}\\[4pt]w_i&=\underbrace{e^{a_i}}_{\text{순서를 보존한 양수 weight}}\\[4pt]q_i^{(T)}&=\underbrace{w_i/\sum_jw_j}_{\text{합이 1인 soft target}}\\[4pt]q_i^{(T)}/q_k^{(T)}&=\underbrace{e^{(z_i-z_k)/T}}_{\text{class 상대 odds}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}a_i=\underbrace{z_i/T}_{\text{logit 차이를 T로 축소}}\\[9pt]w_i=\underbrace{e^{a_i}}_{\substack{\text{순서를 보존한}\\[2pt]\text{양수 weight}}}\\[9pt]q_i^{(T)}=\underbrace{w_i/\sum_jw_j}_{\text{합이 1인 soft target}}\\[9pt]q_i^{(T)}/q_k^{(T)}=\underbrace{e^{(z_i-z_k)/T}}_{\text{class 상대 odds}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`z_i/T`,
@@ -176,7 +176,7 @@ export default function ClassicDistillationArticle() {
             </>
           }
           formula={String.raw`\mathcal L=(1-\alpha)\operatorname{CE}(y,p_s)+\alpha T^2D_{\rm KL}(q_t^{(T)}\Vert p_s^{(T)})`}
-          annotatedFormula={String.raw`\begin{aligned}L_h&=\underbrace{\operatorname{CE}(y,p_s)}_{\text{ground-truth anchor}}\\[4pt]L_t&=\underbrace{D_{\rm KL}(q_t^{(T)}\Vert p_s^{(T)})}_{\text{teacher 분포를 student가 덮도록}}\\[4pt]L&=\underbrace{(1-\alpha)L_h}_{\text{정답 비중}}+\underbrace{\alpha T^2L_t}_{\text{teacher 비중과 scale 보정}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}L_h&=\underbrace{\operatorname{CE}(y,p_s)}_{\text{ground-truth anchor}}\\[4pt]L_t&=\underbrace{D_{\rm KL}(q_t^{(T)}\Vert p_s^{(T)})}_{\text{teacher 분포를 student가 덮도록}}\\[4pt]L&=\underbrace{(1-\alpha)L_h}_{\text{정답 비중}}+\underbrace{\alpha T^2L_t}_{\text{teacher 비중과 scale 보정}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}L_h=\underbrace{\operatorname{CE}(y,p_s)}_{\text{ground-truth anchor}}\\[9pt]L_t=\underbrace{D_{\rm KL}(q_t^{(T)}\Vert p_s^{(T)})}_{\substack{\text{teacher 분포를}\\[2pt]\text{student가 덮도록}}}\\[9pt]L=\underbrace{(1-\alpha)L_h}_{\text{정답 비중}}+\underbrace{\alpha T^2L_t}_{\substack{\text{teacher 비중과}\\[2pt]\text{scale 보정}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\operatorname{CE}(y,p_s)`,
@@ -247,7 +247,7 @@ export default function ClassicDistillationArticle() {
 p_{s,k}^{(T)}-q_{t,k}^{(T)}&=\underbrace{O(1/T)}_{\text{큰 T에서 centered logit 차이가 완만해짐}}\\[4pt]
 \frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1/T^2)}_{\text{두 요인이 함께 줄이는 근사 규모}}\\[4pt]
 T^2\frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1)}_{\text{hard loss와 비교할 scale을 대략 복원}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\frac{\partial L_t}{\partial z_{s,k}}=\underbrace{\frac{p_{s,k}^{(T)}-q_{t,k}^{(T)}}{T}}_{\substack{\text{temperature softmax의}\\[2pt]\text{정확한 gradient}}}\\[9pt]p_{s,k}^{(T)}-q_{t,k}^{(T)}=\underbrace{O(1/T)}_{\substack{\text{큰 T에서 centered}\\[2pt]\text{logit 차이가 완만해짐}}}\\[9pt]\frac{\partial L_t}{\partial z_{s,k}}=\underbrace{O(1/T^2)}_{\substack{\text{두 요인이 함께}\\[2pt]\text{줄이는 근사 규모}}}\\[9pt]T^2\frac{\partial L_t}{\partial z_{s,k}}=\underbrace{O(1)}_{\substack{\text{hard loss와 비교할}\\[2pt]\text{scale을 대략 복원}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`(p_s^{(T)}-q_t^{(T)})/T`,
@@ -377,7 +377,7 @@ T^2\frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1)}_{\text{hard loss와 
             </>
           }
           formula={String.raw`L_{\rm feat}=\frac1{BLC_t}\left\|H_t^{(\ell_t)}-r_\phi(H_s^{(\ell_s)})\right\|_F^2`}
-          annotatedFormula={String.raw`\begin{aligned}\widehat H_s&=\underbrace{r_\phi(H_s^{(\ell_s)})}_{\text{student를 teacher shape로 projection}}\\[4pt]\Delta&=\underbrace{H_t^{(\ell_t)}-\widehat H_s}_{\text{대응 layer·position의 차이}}\\[4pt]L_{\rm feat}&=\underbrace{\|\Delta\|_F^2/(BLC_t)}_{\text{비교 원소 수로 평균}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\widehat H_s&=\underbrace{r_\phi(H_s^{(\ell_s)})}_{\text{student를 teacher shape로 projection}}\\[4pt]\Delta&=\underbrace{H_t^{(\ell_t)}-\widehat H_s}_{\text{대응 layer·position의 차이}}\\[4pt]L_{\rm feat}&=\underbrace{\|\Delta\|_F^2/(BLC_t)}_{\text{비교 원소 수로 평균}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widehat H_s=\underbrace{r_\phi(H_s^{(\ell_s)})}_{\substack{\text{student를 teacher shape로}\\[2pt]\text{projection}}}\\[9pt]\Delta=\underbrace{H_t^{(\ell_t)}-\widehat H_s}_{\text{대응 layer·position의 차이}}\\[9pt]L_{\rm feat}=\underbrace{\|\Delta\|_F^2/(BLC_t)}_{\text{비교 원소 수로 평균}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`r_\phi(H_s)`,

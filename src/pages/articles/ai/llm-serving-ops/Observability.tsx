@@ -147,7 +147,7 @@ export default function Observability() {
 \Delta_{\mathrm{after}}&=\underbrace{S_{\mathrm{canary,after}}-S_{\mathrm{control,after}}}_{\text{변경 후 두 집단 차이}}\\
 \Delta_{\mathrm{before}}&=\underbrace{S_{\mathrm{canary,before}}-S_{\mathrm{control,before}}}_{\text{변경 전 두 집단 차이}}\\
 \Delta_{\mathrm{effect}}&=\underbrace{\Delta_{\mathrm{after}}-\Delta_{\mathrm{before}}}_{\text{차이의 차이}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\Delta_{\mathrm{after}}\\[4pt]=\underbrace{S_{\mathrm{canary,after}}-S_{\mathrm{control,after}}}_{\text{변경 후 두 집단 차이}}\\[12pt]\Delta_{\mathrm{before}}\\[4pt]=\underbrace{S_{\mathrm{canary,before}}-S_{\mathrm{control,before}}}_{\text{변경 전 두 집단 차이}}\\[12pt]\Delta_{\mathrm{effect}}\\[4pt]=\underbrace{\Delta_{\mathrm{after}}-\Delta_{\mathrm{before}}}_{\text{차이의 차이}}\end{gathered}`}
         operations={[
           { expression: String.raw`S_{\mathrm{canary,after}}-S_{\mathrm{control,after}}`, annotation: ["변경 후 같은 시간대에 canary SLI에서","control SLI를 빼 traffic이 가벼워진 효과처럼","두 집단이 같이 겪은 변동을 상쇄한다."] },
           { expression: String.raw`S_{\mathrm{canary,before}}-S_{\mathrm{control,before}}`, annotation: ["변경 전부터 두 집단 사이에 있던 차이다.","canary route가 원래 빨랐다면 여기서 드러난다."] },

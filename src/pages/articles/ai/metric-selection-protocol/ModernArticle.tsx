@@ -112,7 +112,7 @@ export default function MetricSelectionProtocolArticle() {
             </p>
           }
           formula={String.raw`\hat\theta_h=\arg\min_\theta L_{sur}(D_{train};\theta,h),\quad c=(h,\tau,s),\quad c^*=Select(D_{val};\{c\},\mathcal R),\quad R_{outer}=Evaluate(D_{outer};c^*,\mathcal A)`}
-          annotatedFormula={String.raw`\begin{aligned}\widehat\theta_h&=\underbrace{\arg\min_\theta L_{sur}(D_{train};\theta,h)}_{\substack{\text{train에서 산출물 후보 h의}\\\text{가중치만 학습}}}\\c&=\underbrace{(h,\tau,s)}_{\substack{\text{산출물·행동 기준·실행 설정을}\\\text{하나의 정책으로 결합}}}\\c^*&=\underbrace{Select(D_{val};\{c\},\mathcal R)}_{\substack{\text{validation에서 사전 선택 규칙 R로}\\\text{완전한 정책 하나를 선택}}}\\R_{outer}&=\underbrace{Evaluate(D_{outer};c^*,\mathcal A)}_{\substack{\text{고정 정책을 독립 자료에서}\\\text{사전 승인 규칙 A로 판정}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\widehat\theta_h&=\underbrace{\arg\min_\theta L_{sur}(D_{train};\theta,h)}_{\substack{\text{train에서 산출물 후보 h의}\\\text{가중치만 학습}}}\\c&=\underbrace{(h,\tau,s)}_{\substack{\text{산출물·행동 기준·실행 설정을}\\\text{하나의 정책으로 결합}}}\\c^*&=\underbrace{Select(D_{val};\{c\},\mathcal R)}_{\substack{\text{validation에서 사전 선택 규칙 R로}\\\text{완전한 정책 하나를 선택}}}\\R_{outer}&=\underbrace{Evaluate(D_{outer};c^*,\mathcal A)}_{\substack{\text{고정 정책을 독립 자료에서}\\\text{사전 승인 규칙 A로 판정}}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widehat\theta_h\\[8pt]=\underbrace{\arg\min_\theta L_{sur}(D_{train};\theta,h)}_{\substack{\text{train에서 산출물 후보 h의}\\[2pt]\text{가중치만 학습}}}\\[9pt]c=\underbrace{(h,\tau,s)}_{\substack{\text{산출물·행동 기준·실행 설정을}\\[2pt]\text{하나의 정책으로 결합}}}\\[9pt]c^*\\[8pt]=\underbrace{Select(D_{val};\{c\},\mathcal R)}_{\substack{\text{validation에서}\\[2pt]\text{사전 선택 규칙 R로}\\[2pt]\text{완전한 정책 하나를 선택}}}\\[9pt]R_{outer}\\[8pt]=\underbrace{Evaluate(D_{outer};c^*,\mathcal A)}_{\substack{\text{고정 정책을 독립 자료에서}\\[2pt]\text{사전 승인 규칙 A로 판정}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\arg\min_\theta L_{sur}(D_{train};\theta,h)`,
@@ -235,7 +235,7 @@ export default function MetricSelectionProtocolArticle() {
             </p>
           }
           formula={String.raw`\mathcal F=\{c:Recall_{worst}(c)\ge.80\ \land\ p95(c)\le100ms\},\quad c^*=\arg\min_{c\in\mathcal F}Cost(c)`}
-          annotatedFormula={String.raw`\begin{aligned}g_{safe}(c)&=\underbrace{\mathbf1[Recall_{worst}(c)\ge.80]}_{\text{가장 약한 집단의 안전 하한 검사}}\\g_{latency}(c)&=\underbrace{\mathbf1[p95(c)\le100ms]}_{\text{응답 지연 상한 검사}}\\\mathcal F&=\underbrace{\{c:g_{safe}(c)g_{latency}(c)=1\}}_{\text{두 기준을 모두 통과한 후보 집합}}\\c^*&=\underbrace{\arg\min_{c\in\mathcal F}Cost(c)}_{\text{통과 후보 안에서만 비용 비교}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}g_{safe}(c)&=\underbrace{\mathbf1[Recall_{worst}(c)\ge.80]}_{\text{가장 약한 집단의 안전 하한 검사}}\\g_{latency}(c)&=\underbrace{\mathbf1[p95(c)\le100ms]}_{\text{응답 지연 상한 검사}}\\\mathcal F&=\underbrace{\{c:g_{safe}(c)g_{latency}(c)=1\}}_{\text{두 기준을 모두 통과한 후보 집합}}\\c^*&=\underbrace{\arg\min_{c\in\mathcal F}Cost(c)}_{\text{통과 후보 안에서만 비용 비교}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}g_{safe}(c)\\[8pt]=\underbrace{\mathbf1[Recall_{worst}(c)\ge.80]}_{\text{가장 약한 집단의 안전 하한 검사}}\\[9pt]g_{latency}(c)\\[8pt]=\underbrace{\mathbf1[p95(c)\le100ms]}_{\text{응답 지연 상한 검사}}\\[9pt]\mathcal F\\[8pt]=\underbrace{\{c:g_{safe}(c)g_{latency}(c)=1\}}_{\substack{\text{두 기준을 모두}\\[2pt]\text{통과한 후보 집합}}}\\[9pt]c^*=\underbrace{\arg\min_{c\in\mathcal F}Cost(c)}_{\text{통과 후보 안에서만 비용 비교}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mathbf1[Recall_{worst}\ge.80]`,
@@ -448,7 +448,7 @@ outer_result_ref: outer-report-v3`}</code></pre>
             </p>
           }
           formula={String.raw`L_{recall}^{worst}=\min_g L_{recall,g},\quad Approve=\mathbf1[U_{cost}\le45]\,\mathbf1[L_{recall}^{worst}\ge.80]\,\mathbf1[U_{p95}\le100]`}
-          annotatedFormula={String.raw`\begin{aligned}L_{recall}^{worst}&=\underbrace{\min_g L_{recall,g}=.809}_{\text{모든 언어 집단의 recall 하한 중 최솟값}}\\Approve&=\underbrace{\mathbf1[42.2\le45]}_{\text{비용 95\% 상한 통과}}\cdot\underbrace{\mathbf1[.809\ge.80]}_{\text{최저 recall 하한 통과}}\cdot\underbrace{\mathbf1[99\le100]}_{\text{p95 지연 95\% 상한 통과}}\\&=1\cdot1\cdot1=1\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}L_{recall}^{worst}&=\underbrace{\min_g L_{recall,g}=.809}_{\text{모든 언어 집단의 recall 하한 중 최솟값}}\\Approve&=\underbrace{\mathbf1[42.2\le45]}_{\text{비용 95\% 상한 통과}}\cdot\underbrace{\mathbf1[.809\ge.80]}_{\text{최저 recall 하한 통과}}\cdot\underbrace{\mathbf1[99\le100]}_{\text{p95 지연 95\% 상한 통과}}\\&=1\cdot1\cdot1=1\end{aligned}`} mobileFormula={String.raw`\begin{gathered}L_{recall}^{worst}=\underbrace{\min_g L_{recall,g}=.809}_{\substack{\text{모든 언어 집단의}\\[2pt]\text{recall 하한 중 최솟값}}}\\[9pt]Approve=\underbrace{\mathbf1[42.2\le45]}_{\text{비용 95\% 상한 통과}}\\[8pt]\cdot\underbrace{\mathbf1[.809\ge.80]}_{\text{최저 recall 하한 통과}}\\[8pt]\cdot\underbrace{\mathbf1[99\le100]}_{\text{p95 지연 95\% 상한 통과}}\\[9pt]=1\cdot1\cdot1=1\end{gathered}`}
           operations={[
             {
               expression: String.raw`U_{cost}=42.2\le45`,

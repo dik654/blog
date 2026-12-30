@@ -170,6 +170,7 @@ d_{rope}
  &=\underbrace{64}_{\text{rotary coordinates}},\qquad
  \underbrace{256-64=192}_{\text{회전하지 않는 coordinates}}
 \end{aligned}`}
+            mobileFormula={String.raw`\begin{gathered}d_{rope} =\underbrace{\rho}_{\substack{\text{위치 회전을 적용할}\\[2pt]\text{head 비율 }0.25}}\\[8pt]\times\underbrace{d_h}_{\substack{\text{Attention head의}\\[2pt]\text{전체 폭 }256}}\\[9pt]=\underbrace{64}_{\text{rotary coordinates}},\\[8pt]\underbrace{256-64=192}_{\text{회전하지 않는 coordinates}}\end{gathered}`}
             operations={[
               {
                 expression: String.raw`0.25\times256`,
@@ -316,6 +317,7 @@ M_{free}
   -\underbrace{44.89}_{\text{known floor}}
   =\underbrace{3.11\ \mathrm{GiB}}_{\substack{\text{workspace가 경쟁할}\\\text{미확정 후보 공간}}}
 \end{aligned}`}
+            mobileFormula={String.raw`\begin{gathered}M_{known}(262K) =\underbrace{28.75}_{\substack{\text{mixed-FP8}\\[2pt]\text{weights}}}\\[8pt]{}+\underbrace{16.00}_{\substack{\text{BF16 Attention KV}\\[2pt]262{,}144\text{ tokens}}}\\[8pt]{}+\underbrace{0.14}_{\text{Delta core state}}\\[9pt]=\underbrace{44.89\ \mathrm{GiB}}_{\substack{\text{shape로 계산한}\\[2pt]\text{known floor}}}\\[9pt]M_{free} =\underbrace{48.00}_{\substack{\text{device}\\[2pt]\text{capacity}}} -\underbrace{44.89}_{\text{known floor}}\\[8pt]=\underbrace{3.11\ \mathrm{GiB}}_{\substack{\text{workspace가 경쟁할}\\[2pt]\text{미확정 후보 공간}}}\end{gathered}`}
             operations={[
               {
                 expression: String.raw`28.75+16.00+0.14`,

@@ -52,7 +52,7 @@ export default function GradientBoostingArticle() {
           question="왜 모든 leaf 값을 더하지 않고 sample이 속한 leaf 하나만 남을까?"
           idea="Leaf region들은 input 공간을 서로 겹치지 않게 나눈다. Indicator는 x가 속한 region에서만 1이라서 output에는 정확히 상수 하나만 남는다."
           formula={String.raw`h(x)=\sum_{j=1}^{J}w_j\mathbf1[x\in R_j]`}
-          annotatedFormula={String.raw`\begin{aligned}I_j(x)&=\underbrace{\mathbf1[x\in R_j]}_{\substack{\text{x가 leaf j에 있으면 1}\text{아니면 0}}}\\c_j(x)&=\underbrace{w_jI_j(x)}_{\text{선택 leaf의 값만 남김}}\\h(x)&=\underbrace{\sum_{j=1}^{J}c_j(x)}_{\substack{\text{모든 leaf 항을 더하되}\text{활성 항 하나만 output}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}I_j(x)&=\underbrace{\mathbf1[x\in R_j]}_{\substack{\text{x가 leaf j에 있으면 1}\text{아니면 0}}}\\c_j(x)&=\underbrace{w_jI_j(x)}_{\text{선택 leaf의 값만 남김}}\\h(x)&=\underbrace{\sum_{j=1}^{J}c_j(x)}_{\substack{\text{모든 leaf 항을 더하되}\text{활성 항 하나만 output}}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}I_j(x)=\underbrace{\mathbf1[x\in R_j]}_{\substack{\text{x가 leaf j에 있으면 1}\\[2pt]\text{아니면 0}}}\\[9pt]c_j(x)=\underbrace{w_jI_j(x)}_{\text{선택 leaf의 값만 남김}}\\[9pt]h(x)=\underbrace{\sum_{j=1}^{J}c_j(x)}_{\substack{\text{모든 leaf 항을 더하되}\\[2pt]\text{활성 항 하나만 output}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mathbf1[x\in R_j]`,
@@ -119,7 +119,7 @@ export default function GradientBoostingArticle() {
           question="왜 loss derivative에 minus를 붙이고 새 tree에 learning rate를 곱할까?"
           idea="Gradient는 loss가 커지는 방향이니 부호를 뒤집어야 줄어드는 방향이 된다. 여기에 learning rate를 곱해 update를 줄이는 것은 tree 하나의 근사 오차가 ensemble을 크게 흔들지 않게 하기 위해서다."
           formula={String.raw`r_{im}=-\left.\frac{\partial\ell(y_i,F)}{\partial F}\right|_{F_{m-1}(x_i)},\quad F_m=F_{m-1}+\eta h_m`}
-          annotatedFormula={String.raw`\begin{aligned}g_{im}&=\underbrace{\left.\frac{\partial\ell(y_i,F)}{\partial F}\right|_{F_{m-1}(x_i)}}_{\text{현재 score의 loss 증가율}}\\r_{im}&=\underbrace{-g_{im}}_{\text{부호를 뒤집어 감소 방향 생성}}\\h_m&\approx\underbrace{r_{\cdot m}}_{\text{tree가 sample별 방향을 근사}}\\F_m&=\underbrace{F_{m-1}+\eta h_m}_{\substack{\text{기존 함수에 축소한}\text{새 tree update를 더함}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}g_{im}&=\underbrace{\left.\frac{\partial\ell(y_i,F)}{\partial F}\right|_{F_{m-1}(x_i)}}_{\text{현재 score의 loss 증가율}}\\r_{im}&=\underbrace{-g_{im}}_{\text{부호를 뒤집어 감소 방향 생성}}\\h_m&\approx\underbrace{r_{\cdot m}}_{\text{tree가 sample별 방향을 근사}}\\F_m&=\underbrace{F_{m-1}+\eta h_m}_{\substack{\text{기존 함수에 축소한}\text{새 tree update를 더함}}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}g_{im}=\underbrace{\left.\frac{\partial\ell(y_i,F)}{\partial F}\right|_{F_{m-1}(x_i)}}_{\text{현재 score의 loss 증가율}}\\[9pt]r_{im}=\underbrace{-g_{im}}_{\substack{\text{부호를 뒤집어}\\[2pt]\text{감소 방향 생성}}}\\[9pt]h_m\approx\underbrace{r_{\cdot m}}_{\substack{\text{tree가 sample별}\\[2pt]\text{방향을 근사}}}\\[9pt]F_m=\underbrace{F_{m-1}+\eta h_m}_{\substack{\text{기존 함수에 축소한}\\[2pt]\text{새 tree update를 더함}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`-\partial\ell/\partial F`,

@@ -64,10 +64,10 @@ export default function Nccl() {
             g\in\mathcal C(r)\quad &\Longleftrightarrow\quad \underbrace{f(g)=f(r)=\mathrm{IPv4}}_{\text{IPv4-mapped GID}} \\
             &\land\ \underbrace{v(g)=2}_{\text{local entry가 RoCE v2}}\land\underbrace{\mathcal N_{30}(g)=\mathcal N_{30}(r)}_{\text{같은 logical link}} \\
             g^* &= \underbrace{\operatorname{first}(\mathcal C(r))}_{\text{첫 후보의 index}}
-          \end{aligned}`}
+          \end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mathcal N_{30}(x) = \underbrace{\mathrm{net}_{30}(ip(x))}_{\substack{\text{GID의 IPv4에}\\[2pt]\text{/30 mask}}}\\[9pt]g\in\mathcal C(r)\\[6pt]\Longleftrightarrow\quad \underbrace{f(g)=f(r)=\mathrm{IPv4}}_{\text{IPv4-mapped GID}}\\[9pt]\land\ \underbrace{v(g)=2}_{\substack{\text{local entry가}\\[2pt]\text{RoCE v2}}}\\[8pt]\land\underbrace{\mathcal N_{30}(g)=\mathcal N_{30}(r)}_{\substack{\text{같은 logical}\\[2pt]\text{link}}}\\[9pt]g^* = \underbrace{\operatorname{first}(\mathcal C(r))}_{\text{첫 후보의 index}}\end{gathered}`}
           operations={[
   { expression: String.raw`\mathrm{net}_{30}(ip(x))`, annotation: ["GID에서 IPv4를 복원해 /30 network로","cable 하나가 network 하나가 되도록"] },
-  { expression: String.raw`f(g)=f(r)=\mathrm{IPv4},\ v(g)=2`, annotation: ["IPv4-mapped remote와 local entry를 비교하고","local GID는 설정한 RoCE v2여야 후보다"] },
+  { expression: String.raw`\begin{gathered}f(g)=f(r)=\mathrm{IPv4},\\[4pt]v(g)=2\end{gathered}`, annotation: ["IPv4-mapped remote와 local entry를 비교하고","local GID는 설정한 RoCE v2여야 후보다"] },
   { expression: String.raw`\mathcal N_{30}(g)=\mathcal N_{30}(r)`, annotation: ["remote와 같은 /30의 local GID만 남김","기본 /16이면 두 logical link가 한 후보 집합에"] },
   { expression: String.raw`\operatorname{first}(\mathcal C(r))`, annotation: ["구현이 GID table 순회 중 첫 후보를 쓴다고 가정","/30이면 후보가 정확히 cable 하나"] },
 ]}

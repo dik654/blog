@@ -83,7 +83,7 @@ export default function Article() {
           question="요청 하나가 끝까지 갔을 때 GPU KV pool에서 차지하는 byte는 얼마일까?"
           idea="token 수를 block 단위로 올림해 block 수를 구한 뒤, model 구조가 정하는 block당 byte를 곱한다. 마지막 block의 빈자리도 이 요청의 몫이다."
           formula={String.raw`F_r=\left\lceil \frac{L_p+L_g}{B}\right\rceil\cdot B\cdot 2\,n_{layer}\,n_{kv}\,d_h\,s`}
-          annotatedFormula={String.raw`F_r=\underbrace{\left\lceil \frac{L_p+L_g}{B}\right\rceil}_{\text{필요 block 수}}\cdot\underbrace{B\cdot\underbrace{2\,n_{layer}\,n_{kv}\,d_h\,s}_{\text{token당 byte}}}_{\text{block당 byte}}`}
+          annotatedFormula={String.raw`F_r=\underbrace{\left\lceil \frac{L_p+L_g}{B}\right\rceil}_{\text{필요 block 수}}\cdot\underbrace{B\cdot\underbrace{2\,n_{layer}\,n_{kv}\,d_h\,s}_{\text{token당 byte}}}_{\text{block당 byte}}`} mobileFormula={String.raw`\begin{gathered}F_r=\underbrace{\left\lceil \frac{L_p+L_g}{B}\right\rceil}_{\text{필요 block 수}}\\[8pt]\cdot\underbrace{B\cdot\underbrace{2\,n_{layer}\,n_{kv}\,d_h\,s}_{\text{token당 byte}}}_{\text{block당 byte}}\end{gathered}`}
           operations={[
             { expression: String.raw`\left\lceil \frac{L_p+L_g}{B}\right\rceil`, annotation: ["prompt와 생성 상한을 더해 block 크기로 올림해", "마지막 block의 빈자리까지 포함한 block 수 계산"] },
             { expression: String.raw`2\,n_{layer}\,n_{kv}\,d_h\,s`, annotation: ["key와 value를 layer·head·dim·dtype로 곱해", "token 하나의 byte 결정"] },
@@ -106,7 +106,7 @@ export default function Article() {
           question="새 요청을 지금 받아도 되는지는 어떤 부등식으로 정할까?"
           idea="admission 뒤에 남을 free block이 watermark 하한 이상이어야 한다. pool 전체로도 채우지 못할 요청은 기다려 봐야 소용없으니 따로 거절한다."
           formula={String.raw`\begin{aligned}\text{OK}&\iff N_{free}-\left\lceil L_p/B\right\rceil\ge W\\\text{NEVER}&\iff N_{total}-\left\lceil L_p/B\right\rceil<W\\W&=\lfloor w\,N_{total}\rfloor\end{aligned}`}
-          annotatedFormula={String.raw`\underbrace{N_{free}-\left\lceil L_p/B\right\rceil}_{\text{admission 뒤 남는 free block}}\ \ge\ \underbrace{\lfloor w\,N_{total}\rfloor}_{\text{watermark 예약 block}},\qquad \underbrace{N_{total}-\left\lceil L_p/B\right\rceil<W}_{\text{pool 전체로도 불가능하면 NEVER}}`}
+          annotatedFormula={String.raw`\begin{gathered}\underbrace{N_{free}-\left\lceil L_p/B\right\rceil}_{\text{admission 뒤 남는 free block}}\ \ge\ \underbrace{\lfloor w\,N_{total}\rfloor}_{\text{watermark 예약 block}},\\[13pt]\underbrace{N_{total}-\left\lceil L_p/B\right\rceil<W}_{\text{pool 전체로도 불가능하면 NEVER}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\underbrace{N_{free}-\left\lceil L_p/B\right\rceil}_{\text{admission 뒤 남는 free block}}\\[8pt]\ \ge\ \underbrace{\lfloor w\,N_{total}\rfloor}_{\text{watermark 예약 block}},\\[10pt]\underbrace{N_{total}-\left\lceil L_p/B\right\rceil<W}_{\substack{\text{pool 전체로도}\\[2pt]\text{불가능하면 NEVER}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\left\lceil L_p/B\right\rceil`, annotation: ["전체 입력을 담을 block 수를 세어", "생성 상한은 admission 조건에서 제외"] },
             { expression: String.raw`N_{free}-\left\lceil L_p/B\right\rceil`, annotation: ["현재 free에서 이 요청 몫을 빼", "받아들인 직후의 여유 계산"] },
@@ -154,7 +154,7 @@ export default function Article() {
           question="두 상태를 같은 byte 단위로 환산하면 필요한 공간을 어떻게 셀까?"
           idea="전체 입력의 attention KV에 요청마다의 고정 상태를 더하는 용량 모형이다. 실제 engine의 chunk 할당과 group별 공간 배정은 따로 확인해야 한다."
           formula={String.raw`N_{need}(r)=\left\lceil \frac{L_p}{B}\right\rceil+\left\lceil \frac{n_{rec}\,S_{rec}}{\beta}\right\rceil`}
-          annotatedFormula={String.raw`N_{need}(r)=\underbrace{\left\lceil \frac{L_p}{B}\right\rceil}_{\text{길이 비례 prefill block}}+\underbrace{\left\lceil \frac{n_{rec}\,S_{rec}}{\beta}\right\rceil}_{\text{요청당 고정 state block}}`}
+          annotatedFormula={String.raw`N_{need}(r)=\underbrace{\left\lceil \frac{L_p}{B}\right\rceil}_{\text{길이 비례 prefill block}}+\underbrace{\left\lceil \frac{n_{rec}\,S_{rec}}{\beta}\right\rceil}_{\text{요청당 고정 state block}}`} mobileFormula={String.raw`\begin{gathered}N_{need}(r)\\[8pt]=\underbrace{\left\lceil \frac{L_p}{B}\right\rceil}_{\substack{\text{길이 비례}\\[2pt]\text{prefill block}}}+\underbrace{\left\lceil \frac{n_{rec}\,S_{rec}}{\beta}\right\rceil}_{\substack{\text{요청당 고정}\\[2pt]\text{state block}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\left\lceil \frac{L_p}{B}\right\rceil`, annotation: ["attention layer가 있는 model의 prefill 몫을", "block으로 올림"] },
             { expression: String.raw`n_{rec}\,S_{rec}`, annotation: ["recurrent layer 수에 layer당 state byte를 곱해", "요청 하나의 고정 byte 계산"] },

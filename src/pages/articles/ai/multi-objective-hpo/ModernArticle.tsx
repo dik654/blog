@@ -40,7 +40,7 @@ export default function Article() { return <div className="space-y-16"><section 
             </p>
           }
           formula={String.raw`a\prec b\iff(\forall k, f_k(a)\le f_k(b))\land(\exists j,f_j(a)<f_j(b))`}
-          annotatedFormula={String.raw`\begin{aligned}g_k&=\underbrace{\mathbf1[f_k(a)\le f_k(b)]}_{\text{k축에서 나쁘지 않음}}\\s_k&=\underbrace{\mathbf1[f_k(a)<f_k(b)]}_{\text{k축에서 엄격히 작음}}\\G&=\underbrace{\prod_kg_k}_{\text{모든 축을 AND로 결합}}\\S&=\underbrace{\sum_ks_k}_{\text{엄격히 작은 축의 수}}\\a\prec b&\iff\underbrace{(G=1)\land(S\ge1)}_{\text{dominance 판정}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}g_k&=\underbrace{\mathbf1[f_k(a)\le f_k(b)]}_{\text{k축에서 나쁘지 않음}}\\s_k&=\underbrace{\mathbf1[f_k(a)<f_k(b)]}_{\text{k축에서 엄격히 작음}}\\G&=\underbrace{\prod_kg_k}_{\text{모든 축을 AND로 결합}}\\S&=\underbrace{\sum_ks_k}_{\text{엄격히 작은 축의 수}}\\a\prec b&\iff\underbrace{(G=1)\land(S\ge1)}_{\text{dominance 판정}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}g_k=\underbrace{\mathbf1[f_k(a)\le f_k(b)]}_{\text{k축에서 나쁘지 않음}}\\[9pt]s_k=\underbrace{\mathbf1[f_k(a)<f_k(b)]}_{\text{k축에서 엄격히 작음}}\\[9pt]G=\underbrace{\prod_kg_k}_{\text{모든 축을 AND로 결합}}\\[9pt]S=\underbrace{\sum_ks_k}_{\text{엄격히 작은 축의 수}}\\[9pt]a\prec b\\[8pt]\iff\underbrace{(G=1)\land(S\ge1)}_{\text{dominance 판정}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`f_k(a)\le f_k(b)`,

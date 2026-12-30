@@ -65,7 +65,7 @@ export default function Architecture({
           </>
         }
         formula={String.raw`P_{\mathrm{basic}}=2(3^2C^2)=18C^2`}
-        annotatedFormula={String.raw`P_{\mathrm{basic}}=\underbrace{2}_{\text{3×3 conv 두 개}}(\underbrace{3^2}_{\text{kernel 면적}}\underbrace{C^2}_{\text{입력×출력 channel}})=18C^2`}
+        annotatedFormula={String.raw`P_{\mathrm{basic}}=\underbrace{2}_{\text{3×3 conv 두 개}}(\underbrace{3^2}_{\text{kernel 면적}}\underbrace{C^2}_{\text{입력×출력 channel}})=18C^2`} mobileFormula={String.raw`\begin{gathered}P_{\mathrm{basic}}\\[8pt]=\underbrace{2}_{\substack{\text{3×3 conv}\\[2pt]\text{두 개}}}(\underbrace{3^2}_{\substack{\text{kernel}\\[2pt]\text{면적}}}\;\underbrace{C^2}_{\substack{\text{입력×출력}\\[2pt]\text{channel}}})\\[8pt]=18C^2\end{gathered}`}
         operations={[
           { expression: String.raw`3^2C^2`, annotation: ["bias를 뺀 conv 하나의 weight는","kernel 면적 9 × 입력 C × 출력 C이다.","C→C라서 C²이 된다"] },
           { expression: String.raw`2(3^2C^2)=18C^2`, annotation: ["BasicBlock엔 같은 3×3 conv가 두 개라서","9C²를 두 번 더하면 18C²이다.","width가 큰 뒤쪽 stage일수록 C²으로 커진다"] },
@@ -99,7 +99,7 @@ export default function Architecture({
           </>
         }
         formula={String.raw`\begin{aligned}P_{\mathrm{bottle}}&=CB+9B^2+BC\\&=2CB+9B^2\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}P_{\mathrm{bottle}}&=\underbrace{CB}_{\text{1×1 축소 C→B}}+\underbrace{9B^2}_{\text{3×3, B 폭에서}}+\underbrace{BC}_{\text{1×1 복원 B→C}}\\&=\underbrace{2CB+9B^2}_{\text{projection 둘+spatial 하나}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}P_{\mathrm{bottle}}&=\underbrace{CB}_{\text{1×1 축소 C→B}}+\underbrace{9B^2}_{\text{3×3, B 폭에서}}+\underbrace{BC}_{\text{1×1 복원 B→C}}\\&=\underbrace{2CB+9B^2}_{\text{projection 둘+spatial 하나}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}P_{\mathrm{bottle}}\\[8pt]=\underbrace{CB}_{\substack{\text{1×1 축소}\\[2pt]\text{C→B}}}+\underbrace{9B^2}_{\substack{\text{3×3, B}\\[2pt]\text{폭에서}}}+\underbrace{BC}_{\substack{\text{1×1 복원}\\[2pt]\text{B→C}}}\\[8pt]=\underbrace{2CB+9B^2}_{\text{projection 둘+spatial 하나}}\end{gathered}`}
         operations={[
           { expression: String.raw`CB+9B^2+BC`, annotation: ["첫 1×1이 C→B로 줄이는 데 CB, 가운데 3×3이","좁은 B 폭에서 섞는 데 9B², 마지막 1×1이","B→C로 되돌리는 데 BC를 쓴다."] },
           { expression: String.raw`2CB+9B^2`, annotation: ["두 projection을 합치면 2CB, 여기에 9B²를 더한다.","BasicBlock의 18C²과 달리 비싼 3×3이 B²에만","걸리므로 B≪C일 때 싸진다(expansion 4면 C=4B)"] },
@@ -153,7 +153,7 @@ export default function Architecture({
 \sigma_B^2&=\underbrace{\frac1m\sum_i(x_i-\mu_B)^2}_{\text{같은 channel의 batch·spatial 분산}}\\
 \hat x_i&=\underbrace{\frac{x_i-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}}_{\text{평균 0, 분산 1로 정규화}}\\
 y_i&=\underbrace{\gamma\hat x_i+\beta}_{\text{학습 가능한 scale·shift로 표현력 복원}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{aligned} \mu_B&=\underbrace{\frac1m\sum_i x_i}_{\substack{\text{같은 channel의}\\[2pt]\text{batch·spatial 평균}}}\\[9pt]\sigma_B^2&=\underbrace{\frac1m\sum_i(x_i-\mu_B)^2}_{\substack{\text{같은 channel의}\\[2pt]\text{batch·spatial 분산}}}\\[9pt]\hat x_i&=\underbrace{\frac{x_i-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}}_{\text{평균 0, 분산 1로 정규화}}\\[9pt]y_i&=\underbrace{\gamma\hat x_i+\beta}_{\substack{\text{학습 가능한 scale·shift로}\\[2pt]\text{표현력 복원}}} \end{aligned}`}
         operations={[
           {
             expression: String.raw`\frac1m\sum_i x_i`,

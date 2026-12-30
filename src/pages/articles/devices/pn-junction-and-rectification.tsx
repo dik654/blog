@@ -169,7 +169,7 @@ return <div className="space-y-16">
           question="전압을 0.5 V에서 0.6 V로 올리면 이상 접합의 전류는 얼마가 될까?"
           idea="전압이 열전압 25.85 mV만큼 오를 때마다 지수의 입력이 1씩 는다. 지수 값에서 1을 뺀 다음 포화 전류를 곱하면 전류가 나온다."
           formula={String.raw`I=I_s\left(e^{V/V_T}-1\right),\qquad V_T=\frac{kT}{q}`}
-          annotatedFormula={String.raw`\underbrace{I}_{\text{접합 전류}}=\underbrace{I_s}_{\text{포화 전류}}\left(e^{\overbrace{V/V_T}^{\text{전압÷열전압}}}-1\right)`}
+          annotatedFormula={String.raw`\underbrace{I}_{\text{접합 전류}}=\underbrace{I_s}_{\text{포화 전류}}\left(e^{\overbrace{V/V_T}^{\text{전압÷열전압}}}-1\right)`} mobileFormula={String.raw`\underbrace{I}_{\substack{\text{접합}\\[2pt]\text{전류}}}=\underbrace{I_s}_{\substack{\text{포화}\\[2pt]\text{전류}}}\left(e^{\overbrace{V/V_T}^{\text{전압÷열전압}}}-1\right)`}
           operations={[
             { expression: String.raw`0.5/0.02585\approx19.34`, annotation: "0.5 V를 열전압으로 나눈 값이 지수의 입력이다." },
             { expression: String.raw`I(0.5\,\mathrm V)\approx0.251\,\mathrm{mA}`, annotation: "괄호 안의 지수 값에서 1을 빼고, 가정한 1 pA를 곱한다." },

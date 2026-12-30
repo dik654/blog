@@ -24,6 +24,7 @@ export default function LangGraph() {
 \underbrace{\rho(x,a)}_{\text{x에 a 도착}}&=\underbrace{\rho(a,x)}_{\text{순서 뒤바뀜}}\\
 \underbrace{\rho(\rho(x,a),a)}_{\text{같은 a가 retry로 재도착}}&=\rho(x,a)
 \end{aligned}`}
+  mobileFormula={String.raw`\begin{gathered}\underbrace{\rho(\rho(x,a),b)}_{\substack{\text{a 먼저 합친}\\[2pt]\text{뒤 b}}}=\underbrace{\rho(x,\rho(a,b))}_{\substack{\text{a·b 묶어}\\[2pt]\text{한 번에}}}\\[9pt]\underbrace{\rho(x,a)}_{\text{x에 a 도착}}=\underbrace{\rho(a,x)}_{\text{순서 뒤바뀜}}\\[9pt]\underbrace{\rho(\rho(x,a),a)}_{\substack{\text{같은 a가 retry로}\\[2pt]\text{재도착}}}=\rho(x,a)\end{gathered}`}
   operations={[
     { expression: String.raw`\rho(x,\rho(a,b))`, annotation: ["결합법칙: branch 결과를 어떻게", "묶어 합쳐도 join state가 같다"] },
     { expression: String.raw`\rho(a,x)`, annotation: ["교환법칙: worker 도착 순서가", "바뀌어도 결과가 같다"] },

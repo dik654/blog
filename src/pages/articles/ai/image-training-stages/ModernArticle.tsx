@@ -258,7 +258,7 @@ export default function ImageTrainingStagesArticle() {
             </p>
           }
           formula={String.raw`\mathcal L_u=\mathbf1[q_{\max}\ge\tau]\operatorname{CE}(\widehat y,r)`}
-          annotatedFormula={String.raw`\begin{aligned}q&=\underbrace{p_\theta(y\mid a_w(u))}_{\text{약한 변형에서 class 확률 계산}}\\[4pt]\widehat y&=\underbrace{\arg\max_c q_c}_{\text{가장 큰 확률의 class를 임시 label로 선택}}\\[4pt]I_\tau&=\underbrace{\mathbf1[\max_c q_c\ge\tau]}_{\text{기준을 넘으면 1, 아니면 0}}\\[4pt]\mathcal L_u&=\underbrace{I_\tau\operatorname{CE}(\widehat y,p_\theta(y\mid a_s(u)))}_{\text{통과한 이미지의 강한 변형에서만 loss 계산}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}q&=\underbrace{p_\theta(y\mid a_w(u))}_{\text{약한 변형에서 class 확률 계산}}\\[4pt]\widehat y&=\underbrace{\arg\max_c q_c}_{\text{가장 큰 확률의 class를 임시 label로 선택}}\\[4pt]I_\tau&=\underbrace{\mathbf1[\max_c q_c\ge\tau]}_{\text{기준을 넘으면 1, 아니면 0}}\\[4pt]\mathcal L_u&=\underbrace{I_\tau\operatorname{CE}(\widehat y,p_\theta(y\mid a_s(u)))}_{\text{통과한 이미지의 강한 변형에서만 loss 계산}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}q=\underbrace{p_\theta(y\mid a_w(u))}_{\text{약한 변형에서 class 확률 계산}}\\[9pt]\widehat y=\underbrace{\arg\max_c q_c}_{\substack{\text{가장 큰 확률의 class를}\\[2pt]\text{임시 label로 선택}}}\\[9pt]I_\tau=\underbrace{\mathbf1[\max_c q_c\ge\tau]}_{\text{기준을 넘으면 1, 아니면 0}}\\[9pt]\mathcal L_u\\[8pt]=\underbrace{I_\tau\operatorname{CE}(\widehat y,p_\theta(y\mid a_s(u)))}_{\substack{\text{통과한 이미지의}\\[2pt]\text{강한 변형에서만 loss 계산}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`p_\theta(y\mid a_w(u))`,

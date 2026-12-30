@@ -143,7 +143,7 @@ export default function ContinuedPretrainingArticle() {
             </p>
           )}
           formula={String.raw`\mathcal L_{\rm mix}=\lambda\,\mathbb E_{x\sim D_d}[\ell_{\rm LM}(x)]+(1-\lambda)\,\mathbb E_{x\sim D_g}[\ell_{\rm LM}(x)]`}
-          annotatedFormula={String.raw`\begin{aligned}L_d&=\underbrace{\mathbb E_{x\sim D_d}[\ell_{\rm LM}(x;\theta)]}_{\text{전문 문서의 평균 token loss}}\\L_g&=\underbrace{\mathbb E_{x\sim D_g}[\ell_{\rm LM}(x;\theta)]}_{\text{일반 replay의 평균 token loss}}\\\mathcal L_{\rm mix}&=\underbrace{\lambda L_d}_{\text{전문 문서 기여}}+\underbrace{(1-\lambda)L_g}_{\text{일반 replay 기여}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}L_d&=\underbrace{\mathbb E_{x\sim D_d}[\ell_{\rm LM}(x;\theta)]}_{\text{전문 문서의 평균 token loss}}\\L_g&=\underbrace{\mathbb E_{x\sim D_g}[\ell_{\rm LM}(x;\theta)]}_{\text{일반 replay의 평균 token loss}}\\\mathcal L_{\rm mix}&=\underbrace{\lambda L_d}_{\text{전문 문서 기여}}+\underbrace{(1-\lambda)L_g}_{\text{일반 replay 기여}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}L_d=\underbrace{\mathbb E_{x\sim D_d}[\ell_{\rm LM}(x;\theta)]}_{\text{전문 문서의 평균 token loss}}\\[9pt]L_g=\underbrace{\mathbb E_{x\sim D_g}[\ell_{\rm LM}(x;\theta)]}_{\text{일반 replay의 평균 token loss}}\\[9pt]\mathcal L_{\rm mix}=\underbrace{\lambda L_d}_{\substack{\text{전문 문서}\\[2pt]\text{기여}}}+\underbrace{(1-\lambda)L_g}_{\substack{\text{일반 replay}\\[2pt]\text{기여}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mathbb E_{x\sim D_d}[\ell_{\rm LM}(x)]`,
@@ -207,7 +207,7 @@ export default function ContinuedPretrainingArticle() {
             </p>
           )}
           formula={String.raw`\overline{\mathrm{NLL}}_D=-\frac1{N_D}\sum_{t=1}^{N_D}\log p_\theta(x_t\mid x_{<t}),\qquad\mathrm{PPL}_D=\exp(\overline{\mathrm{NLL}}_D)`}
-          annotatedFormula={String.raw`\begin{aligned}s_t&=\underbrace{-\log p_\theta(x_t\mid x_{<t})}_{\text{관측 token의 surprisal}}\\\overline{\mathrm{NLL}}_D&=\underbrace{\frac1{N_D}\sum_{t=1}^{N_D}s_t}_{\text{유효 token당 평균 오차}}\\\mathrm{PPL}_D&=\underbrace{\exp(\overline{\mathrm{NLL}}_D)}_{\text{평균 log 오차를 perplexity로 복원}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}s_t&=\underbrace{-\log p_\theta(x_t\mid x_{<t})}_{\text{관측 token의 surprisal}}\\\overline{\mathrm{NLL}}_D&=\underbrace{\frac1{N_D}\sum_{t=1}^{N_D}s_t}_{\text{유효 token당 평균 오차}}\\\mathrm{PPL}_D&=\underbrace{\exp(\overline{\mathrm{NLL}}_D)}_{\text{평균 log 오차를 perplexity로 복원}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}s_t=\underbrace{-\log p_\theta(x_t\mid x_{<t})}_{\text{관측 token의 surprisal}}\\[9pt]\overline{\mathrm{NLL}}_D=\underbrace{\frac1{N_D}\sum_{t=1}^{N_D}s_t}_{\text{유효 token당 평균 오차}}\\[9pt]\mathrm{PPL}_D=\underbrace{\exp(\overline{\mathrm{NLL}}_D)}_{\substack{\text{평균 log 오차를}\\[2pt]\text{perplexity로 복원}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`-\log p_\theta(x_t\mid x_{<t})`,
@@ -268,7 +268,7 @@ export default function ContinuedPretrainingArticle() {
             </p>
           )}
           formula={String.raw`G_t=M_d(\theta_t)-M_d(\theta_0),\qquad F_t=M_g(\theta_0)-M_g(\theta_t)`}
-          annotatedFormula={String.raw`\begin{aligned}G_t&=\underbrace{M_d(\theta_t)-M_d(\theta_0)}_{\text{base 대비 domain gain}}\\F_t&=\underbrace{M_g(\theta_0)-M_g(\theta_t)}_{\text{base 대비 general forgetting}}\\\operatorname{ship}_t&=\underbrace{\mathbb 1[G_t\ge g_{\min}]\,\mathbb 1[F_t\le\varepsilon]}_{\text{두 gate를 모두 통과}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}G_t&=\underbrace{M_d(\theta_t)-M_d(\theta_0)}_{\text{base 대비 domain gain}}\\F_t&=\underbrace{M_g(\theta_0)-M_g(\theta_t)}_{\text{base 대비 general forgetting}}\\\operatorname{ship}_t&=\underbrace{\mathbb 1[G_t\ge g_{\min}]\,\mathbb 1[F_t\le\varepsilon]}_{\text{두 gate를 모두 통과}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}G_t=\underbrace{M_d(\theta_t)-M_d(\theta_0)}_{\text{base 대비 domain gain}}\\[9pt]F_t=\underbrace{M_g(\theta_0)-M_g(\theta_t)}_{\text{base 대비 general forgetting}}\\[9pt]\operatorname{ship}_t\\[8pt]=\underbrace{\mathbb 1[G_t\ge g_{\min}]\,\mathbb 1[F_t\le\varepsilon]}_{\text{두 gate를 모두 통과}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`M_d(\theta_t)-M_d(\theta_0)`,

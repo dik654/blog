@@ -91,7 +91,7 @@ export default function SearchBasedReasoningAndTestTimeComputeArticle() {
           question="N 과 verifier 정확도는 best-of-N 의 기대 정답률을 어떻게 정할까?"
           idea="적어도 하나의 정답 candidate 가 나올 확률(pass@N)에, verifier 가 정답이 있을 때 그것을 실제로 골라내는 확률을 곱한 것이 기대 정답률이다."
           formula={String.raw`\mathrm{pass@}N=1-(1-p)^N,\qquad \mathrm{Acc}(N)=q\cdot\mathrm{pass@}N`}
-          annotatedFormula={String.raw`\mathrm{pass@}N=\underbrace{1-(1-p)^N}_{\text{적어도 하나가 정답일 확률}},\qquad \mathrm{Acc}(N)=\underbrace{q}_{\text{정답이 있을 때 verifier 가 그것을 고를 확률}}\cdot\mathrm{pass@}N`}
+          annotatedFormula={String.raw`\begin{gathered}\mathrm{pass@}N=\underbrace{1-(1-p)^N}_{\text{적어도 하나가 정답일 확률}},\\[14pt]\mathrm{Acc}(N)=\underbrace{q}_{\substack{\text{정답이 있을 때 verifier 가}\\[2pt]\text{그것을 고를 확률}}}\cdot\mathrm{pass@}N\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\mathrm{pass@}N=\underbrace{1-(1-p)^N}_{\substack{\text{적어도 하나가}\\[2pt]\text{정답일 확률}}},\\[10pt]\mathrm{Acc}(N)\\[8pt]=\underbrace{q}_{\substack{\text{정답이 있을 때}\\[2pt]\text{verifier 가 그것을}\\[2pt]\text{고를 확률}}}\cdot\mathrm{pass@}N\end{gathered}`}
           operations={[
             { expression: String.raw`(1-p)^N`, annotation: ["N 개 후보가 모두 틀릴 확률을 구하고", "1 에서 빼 적어도 하나가 맞을 확률을 얻음"] },
             { expression: String.raw`q\cdot\mathrm{pass@}N`, annotation: ["정답이 존재할 확률에", "verifier 가 그 정답을 실제로 골라내는 정확도 q 를 곱함"] },
@@ -162,7 +162,7 @@ export default function SearchBasedReasoningAndTestTimeComputeArticle() {
           question="Branching k, 유지 폭 b, depth d 인 tree search 는 후보를 몇 개 평가할까?"
           idea="첫 depth 는 root 하나에서 k 개를 만들고, 이후 depth 는 유지 중인 b 개 상태마다 k 개씩 새로 만들어 평가한다."
           formula={String.raw`E(b,k,d)=k+(d-1)\,b\,k`}
-          annotatedFormula={String.raw`E(b,k,d)=\underbrace{k}_{\text{root 에서 만든 첫 depth 후보}}+\underbrace{(d-1)\,b\,k}_{\text{이후 depth 마다 유지 상태 }b\text{개}\times k\text{개 후보}}`}
+          annotatedFormula={String.raw`E(b,k,d)=\underbrace{k}_{\text{root 에서 만든 첫 depth 후보}}+\underbrace{(d-1)\,b\,k}_{\text{이후 depth 마다 유지 상태 }b\text{개}\times k\text{개 후보}}`} mobileFormula={String.raw`\begin{gathered}E(b,k,d)=\underbrace{k}_{\substack{\text{root 에서 만든}\\[2pt]\text{첫 depth 후보}}}\\[8pt]+\underbrace{(d-1)\,b\,k}_{\substack{\text{이후 depth 마다 유지 상태}\\[2pt]b\text{개}\times k\text{개 후보}}}\end{gathered}`}
           operations={[
             { expression: "k", annotation: ["Root(상태 1개)에서", "k 개의 다음 단계 후보를 만들어 평가"] },
             { expression: String.raw`(d-1)\,b\,k`, annotation: ["남은 d-1 개 depth 마다", "유지 중인 b 개 상태 × k 개 후보를 평가"] },

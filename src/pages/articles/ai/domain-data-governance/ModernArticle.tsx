@@ -105,7 +105,7 @@ export default function DomainDataGovernanceArticle() {
             </p>
           )}
           formula={String.raw`G_{\rm train}\cap G_{\rm val}=G_{\rm train}\cap G_{\rm test}=G_{\rm val}\cap G_{\rm test}=\varnothing,\qquad\max t_{\rm train}<\min t_{\rm test}`}
-          annotatedFormula={String.raw`\begin{aligned}O_{tv}&=\underbrace{G_{\rm train}\cap G_{\rm val}}_{\text{train·validation 공유 원인}}\\O_{tt}&=\underbrace{G_{\rm train}\cap G_{\rm test}}_{\text{train·test 공유 원인}}\\O_{vt}&=\underbrace{G_{\rm val}\cap G_{\rm test}}_{\text{validation·test 공유 원인}}\\\text{group-safe}&=\underbrace{\mathbb 1[O_{tv}=O_{tt}=O_{vt}=\varnothing]}_{\text{모든 교집합이 비었는지 판정}}\\\text{time-safe}&=\underbrace{\mathbb 1[\max t_{\rm train}<\min t_{\rm test}]}_{\text{미래 test 정보의 역류 차단}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}O_{tv}&=\underbrace{G_{\rm train}\cap G_{\rm val}}_{\text{train·validation 공유 원인}}\\O_{tt}&=\underbrace{G_{\rm train}\cap G_{\rm test}}_{\text{train·test 공유 원인}}\\O_{vt}&=\underbrace{G_{\rm val}\cap G_{\rm test}}_{\text{validation·test 공유 원인}}\\\text{group-safe}&=\underbrace{\mathbb 1[O_{tv}=O_{tt}=O_{vt}=\varnothing]}_{\text{모든 교집합이 비었는지 판정}}\\\text{time-safe}&=\underbrace{\mathbb 1[\max t_{\rm train}<\min t_{\rm test}]}_{\text{미래 test 정보의 역류 차단}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}O_{tv}=\underbrace{G_{\rm train}\cap G_{\rm val}}_{\text{train·validation 공유 원인}}\\[9pt]O_{tt}=\underbrace{G_{\rm train}\cap G_{\rm test}}_{\text{train·test 공유 원인}}\\[9pt]O_{vt}=\underbrace{G_{\rm val}\cap G_{\rm test}}_{\text{validation·test 공유 원인}}\\[9pt]\text{group-safe}\\[8pt]=\underbrace{\mathbb 1[O_{tv}=O_{tt}=O_{vt}=\varnothing]}_{\text{모든 교집합이 비었는지 판정}}\\[9pt]\text{time-safe}\\[8pt]=\underbrace{\mathbb 1[\max t_{\rm train}<\min t_{\rm test}]}_{\text{미래 test 정보의 역류 차단}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`G_a\cap G_b`,
@@ -201,7 +201,7 @@ export default function DomainDataGovernanceArticle() {
             </p>
           )}
           formula={String.raw`n_c=|\{g:\operatorname{slice}(g)=c\}|,\qquad\mathrm{Coverage}=\frac1{|\mathcal C|}\sum_{c\in\mathcal C}\mathbb 1[n_c\ge n_{\min}]`}
-          annotatedFormula={String.raw`\begin{aligned}S_c&=\underbrace{\{g:\operatorname{slice}(g)=c\}}_{\text{cell c에 속한 독립 group 집합}}\\n_c&=\underbrace{|S_c|}_{\text{row가 아닌 독립 group 수}}\\I_c&=\underbrace{\mathbb 1[n_c\ge n_{\min}]}_{\text{최소 근거 수 통과 여부}}\\\mathrm{Coverage}&=\underbrace{\frac1{|\mathcal C|}\sum_{c\in\mathcal C}I_c}_{\text{required cell 중 근거가 있는 비율}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}S_c&=\underbrace{\{g:\operatorname{slice}(g)=c\}}_{\text{cell c에 속한 독립 group 집합}}\\n_c&=\underbrace{|S_c|}_{\text{row가 아닌 독립 group 수}}\\I_c&=\underbrace{\mathbb 1[n_c\ge n_{\min}]}_{\text{최소 근거 수 통과 여부}}\\\mathrm{Coverage}&=\underbrace{\frac1{|\mathcal C|}\sum_{c\in\mathcal C}I_c}_{\text{required cell 중 근거가 있는 비율}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}S_c=\underbrace{\{g:\operatorname{slice}(g)=c\}}_{\substack{\text{cell c에 속한}\\[2pt]\text{독립 group 집합}}}\\[9pt]n_c=\underbrace{|S_c|}_{\text{row가 아닌 독립 group 수}}\\[9pt]I_c=\underbrace{\mathbb 1[n_c\ge n_{\min}]}_{\text{최소 근거 수 통과 여부}}\\[9pt]\mathrm{Coverage}=\underbrace{\frac1{|\mathcal C|}\sum_{c\in\mathcal C}I_c}_{\substack{\text{required cell 중}\\[2pt]\text{근거가 있는 비율}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\{g:\operatorname{slice}(g)=c\}`,

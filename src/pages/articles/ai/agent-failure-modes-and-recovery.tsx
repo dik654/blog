@@ -350,6 +350,7 @@ export default function Article() {
             idea="매 단계의 이탈량을 재승인 없이 그대로 더하면, 단계 하나는 작아도 합이 임계값을 넘을 수 있다"
             formula={String.raw`D_n = \sum_{i=1}^{n} d_i,\quad \text{실패} \iff D_n > \tau`}
             annotatedFormula={String.raw`D_n = \underbrace{\sum_{i=1}^{n} d_i}_{\text{단계별 이탈의 누적합}} ,\quad \text{실패} \iff \underbrace{D_n > \tau}_{\text{누적이 임계값을 넘음}}`}
+            mobileFormula={String.raw`\begin{gathered}D_n = \underbrace{\sum_{i=1}^{n} d_i}_{\text{단계별 이탈의 누적합}} ,\\[8pt]\text{실패} \iff \underbrace{D_n > \tau}_{\substack{\text{누적이 임계값을}\\[2pt]\text{넘음}}}\end{gathered}`}
             operations={[
               {
                 expression: String.raw`d_i`,

@@ -60,7 +60,7 @@ export default function LightGBMEfficientTreesArticle() {
           question="작은-gradient sample에는 왜 (1−a)/b를 곱할까?"
           idea="Small-gradient 집단은 전체의 1−a를 차지하는데, 그 안에서 관측하는 것은 전체 row 수의 b만큼뿐이다. 빠진 집단의 통계 규모를 되살리려면 표본의 기여를 (1−a)/b배로 키워야 한다."
           formula={String.raw`w_{\rm small}=\frac{1-a}{b}`}
-          annotatedFormula={String.raw`\begin{aligned}p_{\rm large}&=\underbrace{a}_{\text{큰 gradient row 유지 비율}}\\p_{\rm small}&=\underbrace{b}_{\text{전체 row 수 기준 작은-gradient 표본 몫}}\\m_{\rm low}&=\underbrace{1-a}_{\text{작은-gradient 집단의 전체 몫}}\\w_{\rm small}&=\underbrace{m_{\rm low}/p_{\rm small}}_{\substack{\text{표본 기여를 키워}\text{집단 통계 규모를 보정}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}p_{\rm large}&=\underbrace{a}_{\text{큰 gradient row 유지 비율}}\\p_{\rm small}&=\underbrace{b}_{\text{전체 row 수 기준 작은-gradient 표본 몫}}\\m_{\rm low}&=\underbrace{1-a}_{\text{작은-gradient 집단의 전체 몫}}\\w_{\rm small}&=\underbrace{m_{\rm low}/p_{\rm small}}_{\substack{\text{표본 기여를 키워}\text{집단 통계 규모를 보정}}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}p_{\rm large}=\underbrace{a}_{\text{큰 gradient row 유지 비율}}\\[9pt]p_{\rm small}=\underbrace{b}_{\substack{\text{전체 row 수 기준}\\[2pt]\text{작은-gradient 표본 몫}}}\\[9pt]m_{\rm low}=\underbrace{1-a}_{\substack{\text{작은-gradient}\\[2pt]\text{집단의 전체 몫}}}\\[9pt]w_{\rm small}=\underbrace{m_{\rm low}/p_{\rm small}}_{\substack{\text{표본 기여를 키워}\\[2pt]\text{집단 통계 규모를 보정}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`1-a`,

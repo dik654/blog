@@ -64,7 +64,7 @@ export default function ComponentBudget() {
         question="부품이 여러 개일 때 학습 메모리를 어떻게 세는가"
         idea="가중치는 모든 부품에서, gradient와 optimizer state는 학습 대상에서만, activation은 실행 조건에서 계산해 더한다."
         formula={String.raw`M = \sum_{k} b\,N_k + (2b + K)\,N_{\text{tr}} + A(B, R, T)`}
-        annotatedFormula={String.raw`M = \underbrace{\sum_{k} b\,N_k}_{\text{모든 부품 가중치}} + \underbrace{(2b + K)\,N_{\text{tr}}}_{\text{학습 대상에만}} + \underbrace{A(B, R, T)}_{\text{activation}}`}
+        annotatedFormula={String.raw`M = \underbrace{\sum_{k} b\,N_k}_{\text{모든 부품 가중치}} + \underbrace{(2b + K)\,N_{\text{tr}}}_{\text{학습 대상에만}} + \underbrace{A(B, R, T)}_{\text{activation}}`} mobileFormula={String.raw`\begin{gathered}M = \underbrace{\sum_{k} b\,N_k}_{\substack{\text{모든 부품}\\[2pt]\text{가중치}}}\\[8pt]+ \underbrace{(2b + K)\,N_{\text{tr}}}_{\substack{\text{학습}\\[2pt]\text{대상에만}}}\\[8pt]+ \underbrace{A(B, R, T)}_{\text{activation}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\sum_{k} b\,N_k`,

@@ -25,7 +25,7 @@ E_{\rm rgb}&=\underbrace{\{S02,S06,S09\}}_{3\text{개 오류}},\\
 E_{\rm freq}&=\underbrace{\{S02,S04,S06,S10\}}_{4\text{개 오류}},\\
 E_{\rm rgb}\cap E_{\rm freq}&=\underbrace{\{S02,S06\}}_{2\text{개 공동 오류}},\\
 Q_{\rm joint}&=\underbrace{2/10}_{\text{공동 오류 수}/\text{같은 분모}}=0.20.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}N=\underbrace{10}_{\text{같은 held-out 샘플 수}},\\[9pt]E_{\rm rgb}=\underbrace{\{S02,S06,S09\}}_{3\text{개 오류}},\\[9pt]E_{\rm freq}\\[8pt]=\underbrace{\{S02,S04,S06,S10\}}_{4\text{개 오류}},\\[9pt]E_{\rm rgb}\cap E_{\rm freq}\\[8pt]=\underbrace{\{S02,S06\}}_{2\text{개 공동 오류}},\\[9pt]Q_{\rm joint}=\underbrace{2/10}_{\text{공동 오류 수}/\text{같은 분모}}\\[8pt]=0.20.\end{gathered}`}
         operations={[
           { expression: String.raw`E_{\rm rgb}`, annotation: ["RGB 분기의 오류 sample ID를 기록", "S02·S06·S09 세 개"] },
           { expression: String.raw`E_{\rm rgb}\cap E_{\rm freq}`, annotation: ["두 오류 집합에서 같은 ID만 남김", "S02·S06 두 개"] },

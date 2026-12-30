@@ -142,7 +142,7 @@ export default function Overview() {
             </>
           }
           formula={String.raw`z=w^\top x+b=\sum_{i=1}^{d}w_i x_i+b,\qquad \hat y=H(z)=\begin{cases}1&z>0\\0&z\le 0\end{cases}`}
-          annotatedFormula={String.raw`z=\underbrace{w^\top x}_{\text{입력별 기여를 합침}}+\underbrace{b}_{\text{경계 위치를 이동}},\qquad \hat y=\underbrace{H(z)}_{\text{점수의 부호만 남김}}=\begin{cases}1&z>0\\0&z\le 0\end{cases}`}
+          annotatedFormula={String.raw`\begin{gathered}z=\underbrace{w^\top x}_{\text{입력별 기여를 합침}}+\underbrace{b}_{\text{경계 위치를 이동}},\\[12pt]\hat y=\underbrace{H(z)}_{\text{점수의 부호만 남김}}=\begin{cases}1&z>0\\0&z\le 0\end{cases}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}z=\underbrace{w^\top x}_{\substack{\text{입력별}\\[2pt]\text{기여를 합침}}}+\underbrace{b}_{\substack{\text{경계 위치를}\\[2pt]\text{이동}}},\\[10pt]\hat y=\underbrace{H(z)}_{\substack{\text{점수의 부호만}\\[2pt]\text{남김}}}\\[8pt]=\begin{cases}1&z>0\\0&z\le 0\end{cases}\end{gathered}`}
           operations={[
             {
               expression: String.raw`w^\top x`,
@@ -210,7 +210,7 @@ export default function Overview() {
             </>
           }
           formula={String.raw`w\leftarrow w+\eta(y-\hat y)x,\qquad b\leftarrow b+\eta(y-\hat y)`}
-          annotatedFormula={String.raw`w\leftarrow w+\underbrace{\eta(y-\hat y)x}_{\text{오답 입력 방향으로 이동}},\qquad b\leftarrow b+\underbrace{\eta(y-\hat y)}_{\text{경계 전체를 이동}}`}
+          annotatedFormula={String.raw`w\leftarrow w+\underbrace{\eta(y-\hat y)x}_{\text{오답 입력 방향으로 이동}},\qquad b\leftarrow b+\underbrace{\eta(y-\hat y)}_{\text{경계 전체를 이동}}`} mobileFormula={String.raw`\begin{gathered}w\leftarrow w+\underbrace{\eta(y-\hat y)x}_{\substack{\text{오답 입력}\\[2pt]\text{방향으로 이동}}},\\[10pt]b\leftarrow b+\underbrace{\eta(y-\hat y)}_{\text{경계 전체를 이동}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`y-\hat y`,

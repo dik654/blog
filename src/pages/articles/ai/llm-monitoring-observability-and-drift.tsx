@@ -117,7 +117,7 @@ export default function LlmMonitoringObservabilityAndDriftArticle() {
           question="입력·출력 분포가 변했다는 관측 하나를 서로 다른 두 원인으로 어떻게 나눠 볼까?"
           idea="한 시점의 결합분포는 입력 분포와 조건부 관계의 곱으로 쓸 수 있으니, 두 시점을 놓고 어느 항이 바뀌었는지로 drift의 종류를 가른다."
           formula={String.raw`p_t(X,y)=p_t(X)\,p_t(y\mid X)`}
-          annotatedFormula={String.raw`p_t(X,y)=\underbrace{p_t(X)}_{\text{입력 분포 · data drift 대상}}\;\underbrace{p_t(y\mid X)}_{\text{입력-출력 관계 · concept drift 대상}}`}
+          annotatedFormula={String.raw`p_t(X,y)=\underbrace{p_t(X)}_{\text{입력 분포 · data drift 대상}}\;\underbrace{p_t(y\mid X)}_{\text{입력-출력 관계 · concept drift 대상}}`} mobileFormula={String.raw`\begin{gathered}p_t(X,y)\\[8pt]=\underbrace{p_t(X)}_{\substack{\text{입력 분포 ·}\\[2pt]\text{data drift 대상}}}\;\underbrace{p_t(y\mid X)}_{\substack{\text{입력-출력 관계 ·}\\[2pt]\text{concept drift 대상}}}\end{gathered}`}
           operations={[
             { expression: String.raw`p_t(X)`, annotation: ["시점 t의 prompt·context 분포로", "이 항만 시점마다 달라지면 data drift다."] },
             { expression: String.raw`p_t(y\mid X)`, annotation: ["같은 입력 X에서 기대되는 정답·판정 기준의 분포로", "이 항이 달라지면 concept drift다."] },
@@ -242,7 +242,7 @@ export default function LlmMonitoringObservabilityAndDriftArticle() {
           question="TTFT와 output token 수를 알면 전체 latency와 token throughput은 어떻게 계산할까?"
           idea="전체 latency는 첫 token까지의 TTFT에 남은 token 사이 간격(ITL)을 더한 값이고, throughput은 실제로 만든 output token 수를 그 생성 구간의 시간으로 나눈 비율이다."
           formula={String.raw`T_{\mathrm{total}}=T_{\mathrm{TTFT}}+(N_{\mathrm{out}}-1)\,T_{\mathrm{ITL}},\quad R_{\mathrm{tok}}=\dfrac{N_{\mathrm{out}}}{T_{\mathrm{total}}-T_{\mathrm{TTFT}}}`}
-          annotatedFormula={String.raw`T_{\mathrm{total}}=\underbrace{T_{\mathrm{TTFT}}}_{\text{첫 token까지}}+\underbrace{(N_{\mathrm{out}}-1)\,T_{\mathrm{ITL}}}_{\text{이후 token 생성 구간}},\quad R_{\mathrm{tok}}=\underbrace{\dfrac{N_{\mathrm{out}}}{T_{\mathrm{total}}-T_{\mathrm{TTFT}}}}_{\text{token throughput}}`}
+          annotatedFormula={String.raw`T_{\mathrm{total}}=\underbrace{T_{\mathrm{TTFT}}}_{\text{첫 token까지}}+\underbrace{(N_{\mathrm{out}}-1)\,T_{\mathrm{ITL}}}_{\text{이후 token 생성 구간}},\quad R_{\mathrm{tok}}=\underbrace{\dfrac{N_{\mathrm{out}}}{T_{\mathrm{total}}-T_{\mathrm{TTFT}}}}_{\text{token throughput}}`} mobileFormula={String.raw`\begin{gathered}T_{\mathrm{total}}=\underbrace{T_{\mathrm{TTFT}}}_{\text{첫 token까지}}\\[8pt]{}+\underbrace{(N_{\mathrm{out}}-1)\,T_{\mathrm{ITL}}}_{\text{이후 token 생성 구간}},\\[8pt]R_{\mathrm{tok}}=\underbrace{\dfrac{N_{\mathrm{out}}}{T_{\mathrm{total}}-T_{\mathrm{TTFT}}}}_{\text{token throughput}}\end{gathered}`}
           operations={[
             { expression: String.raw`T_{\mathrm{TTFT}}`, annotation: ["queue·prefill을 포함해 첫 token이 나올 때까지의 시간을", "전체 latency의 앞부분으로 고정한다."] },
             { expression: String.raw`(N_{\mathrm{out}}-1)\,T_{\mathrm{ITL}}`, annotation: ["첫 token 이후 나머지 token 사이 평균 간격을", "만든 token 수만큼 쌓는다."] },
@@ -326,7 +326,7 @@ export default function LlmMonitoringObservabilityAndDriftArticle() {
           question="Sampling rate를 낮추면 드문 실패를 놓칠 위험은 얼마나 커질까?"
           idea="실패율이 낮은 사건일수록 표본에 한 번도 걸리지 않을 확률이 크다. 요청 N개를 sampling rate r로 뽑을 때, 발생률 p인 실패가 표본에 한 번도 안 걸릴 확률은 기하급수로 줄어든다."
           formula={String.raw`P(\text{놓침})=(1-p\,r)^{N}`}
-          annotatedFormula={String.raw`P(\text{놓침})=\underbrace{(1-\underbrace{p\,r}_{\text{한 요청이 실패이면서 표본에 걸릴 확률}})^{N}}_{\text{N개 요청 모두에서 놓칠 확률}}`}
+          annotatedFormula={String.raw`P(\text{놓침})=\underbrace{(1-\underbrace{p\,r}_{\text{한 요청이 실패이면서 표본에 걸릴 확률}})^{N}}_{\text{N개 요청 모두에서 놓칠 확률}}`} mobileFormula={String.raw`\begin{gathered}P(\text{놓침})\\[8pt]=\underbrace{(1-\underbrace{p\,r}_{\substack{\text{한 요청이 실패이면서}\\[2pt]\text{표본에 걸릴 확률}}})^{N}}_{\text{N개 요청 모두에서 놓칠 확률}}\end{gathered}`}
           operations={[
             { expression: String.raw`p\,r`, annotation: ["실패 발생률 p와 sampling rate r을 곱해", "한 요청이 표본에 걸리는 실패일 확률을 만든다."] },
             { expression: String.raw`(1-p\,r)^{N}`, annotation: ["한 번도 안 걸릴 확률을", "N개 요청에 걸쳐 거듭 곱한다."] },

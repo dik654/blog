@@ -194,6 +194,7 @@ export default function SandboxRuntimeIsolationArticle() {
           idea="필요한 커널 경계를 만들어도 필수 API가 깨지거나 기동·메모리 조건을 넘기면 같은 작업을 돌릴 수 없다. 그래서 조건마다 독립된 0/1 문을 둔다."
           formula={String.raw`A(r,w)=I(r,w)\land C(r,w)\land S(r,w)\land M(r,w)`}
           annotatedFormula={String.raw`\begin{aligned}G_{\mathrm{security}}&=\underbrace{I(r,w)}_{\text{요구한 kernel 경계를 충족}}\\G_{\mathrm{compat}}&=\underbrace{C(r,w)}_{\text{필수 syscall·I/O가 회귀 없이 동작}}\\G_{\mathrm{cost}}&=\underbrace{S(r,w)\land M(r,w)}_{\text{startup과 memory 예산을 함께 통과}}\\A(r,w)&=\underbrace{G_{\mathrm{security}}\land G_{\mathrm{compat}}\land G_{\mathrm{cost}}}_{\text{모든 gate가 참인 runtime만 승인}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}G_{\mathrm{security}}=\underbrace{I(r,w)}_{\substack{\text{요구한 kernel}\\[2pt]\text{경계를 충족}}}\\[14pt]G_{\mathrm{compat}}=\underbrace{C(r,w)}_{\substack{\text{필수 syscall·I/O가}\\[2pt]\text{회귀 없이 동작}}}\\[14pt]G_{\mathrm{cost}}=\underbrace{S(r,w)\land M(r,w)}_{\substack{\text{startup과 memory}\\[2pt]\text{예산을 함께 통과}}}\\[14pt]A(r,w)=\underbrace{\begin{gathered}G_{\mathrm{security}}\land G_{\mathrm{compat}}\\[2pt]{}\land G_{\mathrm{cost}}\end{gathered}}_{\substack{\text{모든 gate가 참인}\\[2pt]\text{runtime만 승인}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`I(r,w)`,

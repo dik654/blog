@@ -478,7 +478,7 @@ function useSpeech(enabled: boolean, text: string) {
 }
 
 // 짧은 화면에서 브라우저가 탭으로 찾은 버튼만 드러내면 그림 첫 줄이
-// 고정 머리글 뒤에 숨는다. 버튼까지 함께 보일 때에만 가려진 만큼 되돌린다.
+// 고정 머리글 뒤에 숨는다. 조작부가 보이는 범위에서 앞부분을 함께 드러낸다.
 function showKeyboardScene({ currentTarget, target }: FocusEvent<HTMLDivElement>) {
   if (target !== currentTarget && !target.closest("[data-viz-mobile-controls]")) return;
   requestAnimationFrame(() => {
@@ -488,9 +488,23 @@ function showKeyboardScene({ currentTarget, target }: FocusEvent<HTMLDivElement>
     const image = currentTarget.querySelector('.article-scenes > :not([inert]) svg[role="img"]');
     if (!image) return;
     const header = document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0;
-    const distance = Math.ceil(header + 2 - image.getBoundingClientRect().top);
-    if (distance > 0 && controls.getBoundingClientRect().bottom + distance <= window.innerHeight) {
-      window.scrollBy({ top: -distance, behavior: "instant" });
+    if (currentTarget.getBoundingClientRect().top >= header) return;
+    const room = window.innerHeight - controls.getBoundingClientRect().bottom;
+    if (room <= 0) return;
+
+    // 글 처음부터 조작부까지 한 화면에 담을 수 있으면 제목과 위치도 함께 보여 준다.
+    if (window.scrollY <= room) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    // 화면이 짧을수록 위치, 질문, 그림 순으로 시작점을 낮춘다.
+    const position = currentTarget.closest("[data-article-head]");
+    for (const start of [position, currentTarget, image]) {
+      if (!start) continue;
+      const distance = Math.ceil(header + 2 - start.getBoundingClientRect().top);
+      if (distance > room) continue;
+      if (distance > 0) window.scrollBy({ top: -distance, behavior: "instant" });
+      return;
     }
   });
 }

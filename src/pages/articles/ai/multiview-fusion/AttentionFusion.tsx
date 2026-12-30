@@ -28,7 +28,7 @@ export default function AttentionFusion() {
         question="멀티뷰 토큰 하나가 어느 관측의 어느 위치인지 어떻게 구분할까?"
         idea={<>사진 내용 embedding에 내부 위치만 더하면 서로 다른 카메라의 같은 격자 번호가 충돌한다. 그래서 카메라·pose·시각 정보를 별도 항으로 더하거나 attention bias로 쓴다.</>}
         formula={String.raw`t_{v,n}=E(x_{v,n})+p_n+q_v+r(c_v)`}
-        annotatedFormula={String.raw`t_{v,n}=\underbrace{E(x_{v,n})}_{\text{무엇이 보였나}}+\underbrace{p_n}_{\text{사진 안 위치}}+\underbrace{q_v}_{\text{어느 카메라}}+\underbrace{r(c_v)}_{\text{pose·시각}}`}
+        annotatedFormula={String.raw`t_{v,n}=\underbrace{E(x_{v,n})}_{\text{무엇이 보였나}}+\underbrace{p_n}_{\text{사진 안 위치}}+\underbrace{q_v}_{\text{어느 카메라}}+\underbrace{r(c_v)}_{\text{pose·시각}}`} mobileFormula={String.raw`\begin{gathered}t_{v,n}=\underbrace{E(x_{v,n})}_{\text{무엇이 보였나}}+\underbrace{p_n}_{\text{사진 안 위치}}\\[8pt]{}+\underbrace{q_v}_{\text{어느 카메라}}+\underbrace{r(c_v)}_{\text{pose·시각}}\end{gathered}`}
         operations={[
           { expression: String.raw`E(x_{v,n})`, annotation: ["관측 v의 패치 n 내용을 모델 차원의 벡터로","이 항만으로는 다른 카메라의 같은 격자 번호를 구분하지 못함"] },
           { expression: String.raw`p_n`, annotation: ["한 사진 안에서 패치 n의 2차원 위치","카메라가 달라도 같은 격자 번호면 같은 값"] },
@@ -103,7 +103,7 @@ N_{\mathrm{total}}&=\underbrace{\sum_{v=1}^{V}m_vN_v}_{\text{유효 토큰 총�
 \ell_i^{(\mathrm{full})}&=\underbrace{\ell(F(X_i),y_i)}_{\text{전체 관측 loss}},\\
 \Delta_v&=\underbrace{\frac1n\sum_{i=1}^{n}
 \left(\ell_i^{(-v)}-\ell_i^{(\mathrm{full})}\right)}_{\text{짝지은 평균 증가}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\ell_i^{(-v)}=\underbrace{\ell(F(X_i\setminus v),y_i)}_{\text{관측 v를 뺀 loss}},\\[9pt]\ell_i^{(\mathrm{full})}=\underbrace{\ell(F(X_i),y_i)}_{\text{전체 관측 loss}},\\[9pt]\Delta_v\\[8pt]=\underbrace{\frac1n\sum_{i=1}^{n} \left(\ell_i^{(-v)}-\ell_i^{(\mathrm{full})}\right)}_{\text{짝지은 평균 증가}}.\end{gathered}`}
         operations={[
           { expression: String.raw`\ell(F(X_i\setminus v),y_i)`, annotation: ["관측 v의 토큰만 mask로 지우고 평가","나머지 관측·판정값·평가 코드는 동일"] },
           { expression: String.raw`\ell(F(X_i),y_i)`, annotation: ["모든 관측을 넣은 기준 loss","같은 상품이라 자료 난이도가 상쇄됨"] },

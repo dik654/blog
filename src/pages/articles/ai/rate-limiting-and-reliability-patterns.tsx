@@ -72,7 +72,7 @@ export default function RateLimitingAndReliabilityPatternsArticle() {
           question="이미 n번 다시 시도했다면, 다음 재시도까지 얼마나 기다려야 backend에 덜 몰릴까?"
           idea="기본 대기 시간을 시도 횟수만큼 두 배씩 늘리되 상한을 두고, 그 값에 무작위 jitter를 곱해 client들의 재시도 시점을 흩는다."
           formula={String.raw`t_n=\min(t_{\max},\,t_0\cdot 2^{n})\cdot U(0,1)`}
-          annotatedFormula={String.raw`t_n=\underbrace{\min(t_{\max},\,\overbrace{t_0\cdot 2^{n}}^{\text{시도마다 두 배씩 증가}})}_{\text{상한으로 자른 exponential backoff}}\cdot\underbrace{U(0,1)}_{\text{jitter}}`}
+          annotatedFormula={String.raw`t_n=\underbrace{\min(t_{\max},\,\overbrace{t_0\cdot 2^{n}}^{\text{시도마다 두 배씩 증가}})}_{\text{상한으로 자른 exponential backoff}}\cdot\underbrace{U(0,1)}_{\text{jitter}}`} mobileFormula={String.raw`\begin{gathered}t_n=\underbrace{\min(t_{\max},\,\overbrace{t_0\cdot 2^{n}}^{\substack{\text{시도마다}\\[2pt]\text{두 배씩 증가}}})}_{\substack{\text{상한으로 자른}\\[2pt]\text{exponential backoff}}}\\[8pt]\cdot\underbrace{U(0,1)}_{\text{jitter}}\end{gathered}`}
           operations={[
             { expression: String.raw`t_0\cdot 2^{n}`, annotation: ["기본 대기 시간을", "재시도 횟수 n만큼 두 배씩 늘린다."] },
             { expression: String.raw`\min(t_{\max}, \cdot)`, annotation: ["늘어난 값이 상한을 넘지 않게", "잘라낸다."] },
@@ -171,7 +171,7 @@ export default function RateLimitingAndReliabilityPatternsArticle() {
           question="Token bucket은 초당 몇 개, 순간적으로 몇 개까지 요청을 받아 줄까?"
           idea="통에 초당 일정 속도로 token을 채우되 최대 용량은 넘지 않게 하고, 요청이 하나 오면 그 요청이 쓸 만큼 통에서 뺀다. 통이 비어 있으면 요청을 막는다."
           formula={String.raw`B(t)=\min\bigl(B_{\max},\,B(t-1)+r\bigr)-\,\mathbb 1[\text{요청 도착}]\cdot c`}
-          annotatedFormula={String.raw`B(t)=\underbrace{\min\bigl(B_{\max},\,B(t-1)+\overbrace{r}^{\text{초당 refill rate}}\bigr)}_{\text{용량 상한 안에서 채움}}-\,\underbrace{\mathbb 1[\text{요청 도착}]\cdot c}_{\text{요청이 소비하는 token}}`}
+          annotatedFormula={String.raw`B(t)=\underbrace{\min\bigl(B_{\max},\,B(t-1)+\overbrace{r}^{\text{초당 refill rate}}\bigr)}_{\text{용량 상한 안에서 채움}}-\,\underbrace{\mathbb 1[\text{요청 도착}]\cdot c}_{\text{요청이 소비하는 token}}`} mobileFormula={String.raw`\begin{gathered}B(t)=\underbrace{\begin{gathered}\min\bigl(B_{\max},\\[8pt]B(t-1)+\overbrace{r}^{\substack{\text{초당}\\[2pt]\text{refill rate}}}\bigr)\end{gathered}}_{\text{용량 상한 안에서 채움}}\\[8pt]{}-\,\underbrace{\mathbb 1[\text{요청 도착}]\cdot c}_{\text{요청이 소비하는 token}}\end{gathered}`}
           operations={[
             { expression: String.raw`B(t-1)+r`, annotation: ["직전 남은 token에", "초당 refill rate만큼 더한다."] },
             { expression: String.raw`\min(B_{\max}, \cdot)`, annotation: ["더한 값이 통의 최대 용량(burst capacity)을", "넘지 않게 자른다."] },

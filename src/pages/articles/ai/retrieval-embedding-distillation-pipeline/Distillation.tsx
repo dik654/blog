@@ -50,7 +50,7 @@ P_i^S=\frac{e^{s_i/\tau}}{\sum_j e^{s_j/\tau}}\\
 P_i^T&=\underbrace{\frac{e^{t_i/\tau}}{\sum_j e^{t_j/\tau}}}_{\text{teacher 후보 분포}},\qquad
 P_i^S=\underbrace{\frac{e^{s_i/\tau}}{\sum_j e^{s_j/\tau}}}_{\text{student 후보 분포}}\\
 \mathcal L(q)&=\underbrace{D_{\mathrm{KL}}(P^T\Vert P^S)}_{\text{teacher 기준 분포 차이}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mathcal D(q)=\{\underbrace{p}_{\text{positive}},\underbrace{n_1,\ldots,n_{15}}_{\substack{\text{저장된}\\[2pt]\text{negative 15개}}}\}\\[9pt]P_i^T=\underbrace{\frac{e^{t_i/\tau}}{\sum_j e^{t_j/\tau}}}_{\text{teacher 후보 분포}},\\[8pt]P_i^S=\underbrace{\frac{e^{s_i/\tau}}{\sum_j e^{s_j/\tau}}}_{\text{student 후보 분포}}\\[9pt]\mathcal L(q)=\underbrace{D_{\mathrm{KL}}(P^T\Vert P^S)}_{\text{teacher 기준 분포 차이}}\end{gathered}`}
           operations={[
             { expression: String.raw`\{p,n_1,\ldots,n_{15}\}`, annotation: ["query마다 positive 1개 + negative 15개", "teacher score 16개 scalar만 저장"] },
             { expression: String.raw`\frac{e^{t_i/\tau}}{\sum_j e^{t_j/\tau}}`, annotation: ["teacher score를 16개 후보 안의", "확률로 바꾼다. τ가 낮을수록", "상위 후보 차이를 더 강조"] },

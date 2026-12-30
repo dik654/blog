@@ -37,7 +37,7 @@ export default function Cyclic() {
           </>
         }
         formula={String.raw`\phi_T(x)=\left(\cos\frac{2\pi x}{T},\ \sin\frac{2\pi x}{T}\right)`}
-        annotatedFormula={String.raw`\phi_T(x)=\underbrace{\left(\cos\underbrace{\frac{2\pi x}{T}}_{\text{주기 안 위치의 각도}},\ \sin\frac{2\pi x}{T}\right)}_{\text{단위원 위 좌표 두 개}}`}
+        annotatedFormula={String.raw`\phi_T(x)=\underbrace{\left(\cos\underbrace{\frac{2\pi x}{T}}_{\text{주기 안 위치의 각도}},\ \sin\frac{2\pi x}{T}\right)}_{\text{단위원 위 좌표 두 개}}`} mobileFormula={String.raw`\begin{gathered}\phi_T(x)\\[8pt]=\underbrace{\left(\cos\underbrace{\frac{2\pi x}{T}}_{\substack{\text{주기 안}\\[2pt]\text{위치의 각도}}},\ \sin\frac{2\pi x}{T}\right)}_{\text{단위원 위 좌표 두 개}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\frac{2\pi x}{T}`,
@@ -98,7 +98,7 @@ export default function Cyclic() {
           </>
         }
         formula={String.raw`\|\phi_T(x)-\phi_T(x^{\prime})\|_2^2=2-2\cos\!\left(\frac{2\pi(x-x^{\prime})}{T}\right)`}
-        annotatedFormula={String.raw`\underbrace{\|\phi_T(x)-\phi_T(x^{\prime})\|_2^2}_{\text{두 encoding 사이 거리}}=2-2\cos\!\left(\underbrace{\frac{2\pi(x-x^{\prime})}{T}}_{\text{두 시점의 각도 차}}\right)`}
+        annotatedFormula={String.raw`\underbrace{\|\phi_T(x)-\phi_T(x^{\prime})\|_2^2}_{\text{두 encoding 사이 거리}}=2-2\cos\!\left(\underbrace{\frac{2\pi(x-x^{\prime})}{T}}_{\text{두 시점의 각도 차}}\right)`} mobileFormula={String.raw`\begin{gathered}\underbrace{\|\phi_T(x)-\phi_T(x^{\prime})\|_2^2}_{\text{두 encoding 사이 거리}}\\[8pt]=2-2\cos\!\left(\underbrace{\frac{2\pi(x-x^{\prime})}{T}}_{\text{두 시점의 각도 차}}\right)\end{gathered}`}
         operations={[
           {
             expression: String.raw`\frac{2\pi(x-x^{\prime})}{T}`,

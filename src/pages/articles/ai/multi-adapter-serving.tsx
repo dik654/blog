@@ -242,7 +242,8 @@ export default function MultiAdapterServingArticle() {
             question="expand 한 번은 계산 하나당 몇 byte를 옮길까?"
             idea="계산량은 token 수에 비례하지만 adapter 행렬을 읽는 양은 adapter 종류 수에 비례한다. 종류가 많을수록 byte당 계산이 줄어든다."
             formula={String.raw`\mathrm{FLOP}=2\,s_n h_i h_o,\qquad \mathrm{IO}=2\left[s_n(h_i+h_o)+n\,h_i h_o\right]`}
-            annotatedFormula={String.raw`\mathrm{FLOP}=\underbrace{2}_{\text{곱·덧셈}}\,\underbrace{s_n}_{\text{token 수}}\underbrace{h_i h_o}_{\text{행렬 크기}},\qquad \mathrm{IO}=\underbrace{2}_{\text{BF16 byte}}\Big[\underbrace{s_n(h_i+h_o)}_{\text{입출력}}+\underbrace{n\,h_i h_o}_{\text{종류별 행렬}}\Big]`}
+            annotatedFormula={String.raw`\begin{gathered}\mathrm{FLOP}=\underbrace{2}_{\text{곱·덧셈}}\,\underbrace{s_n}_{\text{token 수}}\underbrace{h_i h_o}_{\text{행렬 크기}},\\[8pt] \mathrm{IO}=\underbrace{2}_{\text{BF16 byte}}\Big[\underbrace{s_n(h_i+h_o)}_{\text{입출력}}+\underbrace{n\,h_i h_o}_{\text{종류별 행렬}}\Big]\end{gathered}`}
+            mobileFormula={String.raw`\begin{gathered}\mathrm{FLOP}=\\[8pt]\underbrace{2}_{\text{곱·덧셈}}\;\underbrace{s_n}_{\text{token 수}}\;\underbrace{h_i h_o}_{\text{행렬 크기}},\\[8pt]\mathrm{IO}=\underbrace{2}_{\text{BF16 byte}}\\[8pt]\Big[\underbrace{s_n(h_i+h_o)}_{\text{입출력}}+\underbrace{n\,h_i h_o}_{\text{종류별 행렬}}\Big]\end{gathered}`}
             operations={[
               { expression: String.raw`2\,s_n h_i h_o`, annotation: ["token 4개가 16×4,096 행렬을 곱해", "524,288 FLOP"] },
               { expression: String.raw`s_n(h_i+h_o)`, annotation: ["token마다 16칸 읽고 4,096칸 써", "4×4,112 = 16,448개"] },

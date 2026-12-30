@@ -147,7 +147,7 @@ export default function TripletMetricLearningArticle() {
             </p>
           )}
           formula={String.raw`\lVert a-p\rVert_2^2=2-2a^\top p`}
-          annotatedFormula={String.raw`\begin{aligned}d_p^2&=\underbrace{\lVert a-p\rVert_2^2}_{\text{anchor와 positive의 squared distance}}\\&=\underbrace{\lVert a\rVert_2^2+\lVert p\rVert_2^2}_{\text{unit norm 두 개}}-\underbrace{2a^\top p}_{\text{방향 일치 정도의 두 배}}\\&=\underbrace{2-2\operatorname{cos}(a,p)}_{\text{unit vector에서의 변환}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}d_p^2&=\underbrace{\lVert a-p\rVert_2^2}_{\text{anchor와 positive의 squared distance}}\\&=\underbrace{\lVert a\rVert_2^2+\lVert p\rVert_2^2}_{\text{unit norm 두 개}}-\underbrace{2a^\top p}_{\text{방향 일치 정도의 두 배}}\\&=\underbrace{2-2\operatorname{cos}(a,p)}_{\text{unit vector에서의 변환}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}d_p^2=\underbrace{\lVert a-p\rVert_2^2}_{\substack{\text{anchor와 positive의}\\[2pt]\text{squared distance}}}\\[9pt]=\underbrace{\lVert a\rVert_2^2+\lVert p\rVert_2^2}_{\text{unit norm 두 개}}\\[8pt]{}-\underbrace{2a^\top p}_{\text{방향 일치 정도의 두 배}}\\[9pt]=\underbrace{2-2\operatorname{cos}(a,p)}_{\text{unit vector에서의 변환}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\lVert a-p\rVert_2^2`,
@@ -202,7 +202,7 @@ export default function TripletMetricLearningArticle() {
             </p>
           )}
           formula={String.raw`\mathcal L_{tri}=\left[d_p^2-d_n^2+\alpha\right]_+`}
-          annotatedFormula={String.raw`\begin{aligned}u&=\underbrace{d_p^2}_{\text{positive squared distance}}-\underbrace{d_n^2}_{\text{negative squared distance}}+\underbrace{\alpha}_{\text{필요한 거리 차이}}\\\mathcal L_{tri}&=\underbrace{\max(0,u)}_{\text{부족한 양수 위반량만 남김}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}u&=\underbrace{d_p^2}_{\text{positive squared distance}}-\underbrace{d_n^2}_{\text{negative squared distance}}+\underbrace{\alpha}_{\text{필요한 거리 차이}}\\\mathcal L_{tri}&=\underbrace{\max(0,u)}_{\text{부족한 양수 위반량만 남김}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}u=\underbrace{d_p^2}_{\text{positive squared distance}}\\[8pt]{}-\underbrace{d_n^2}_{\text{negative squared distance}}\\[8pt]{}+\underbrace{\alpha}_{\text{필요한 거리 차이}}\\[9pt]\mathcal L_{tri}=\underbrace{\max(0,u)}_{\text{부족한 양수 위반량만 남김}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`d_p^2-d_n^2`,

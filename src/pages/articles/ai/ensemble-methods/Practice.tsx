@@ -33,7 +33,7 @@ export default function Practice() {
           &=\underbrace{\widehat R_{\mathrm{OOF}}(E)
             -\widehat R_{\mathrm{OOF}}(E\oplus j)}_{\text{후보를 더해 줄어든 paired OOF loss}} \\
           C_j&=\underbrace{(\Delta p95_j,\Delta M_j,\Delta O_j)}_{\text{추가 latency·memory·운영 비용}}
-        \end{aligned}`}
+        \end{aligned}`} mobileFormula={String.raw`\begin{gathered}\Delta_j\\[8pt]=\underbrace{\widehat R_{\mathrm{OOF}}(E) -\widehat R_{\mathrm{OOF}}(E\oplus j)}_{\substack{\text{후보를 더해 줄어든}\\[2pt]\text{paired OOF loss}}}\\[9pt]C_j=\underbrace{(\Delta p95_j,\Delta M_j,\Delta O_j)}_{\text{추가 latency·memory·운영 비용}}\end{gathered}`}
         operations={[
           { expression: String.raw`\widehat R_{\mathrm{OOF}}(E)
             -\widehat R_{\mathrm{OOF}}(E\oplus j)`, annotation: ["같은 OOF row에서 후보를 넣기 전 loss와 넣은 뒤 loss를 뺀다."] },

@@ -35,7 +35,7 @@ x=2,\ p=.25&\Rightarrow y\in\{0,\ 2/.75\},\\
 y&=\underbrace{\frac{m}{1-p}}_{\text{keep이면 확대}}x,\quad \underbrace{m\sim\operatorname{Bernoulli}(1-p)}_{\text{원소별 keep mask}},\\
 x=2,\ p=.25&\Rightarrow \underbrace{y\in\{0,\ 2/.75\}}_{\text{drop 0, keep 약 2.667}},\\
 \mathbb{E}[y]&=\underbrace{.25\cdot0}_{\text{drop 25\%}}+\underbrace{.75\cdot(2/.75)}_{\text{keep 75\%}}=2.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}y=\underbrace{\frac{m}{1-p}}_{\text{keep이면 확대}}x,\\[8pt]\underbrace{m\sim\operatorname{Bernoulli}(1-p)}_{\text{원소별 keep mask}},\\[9pt]x=2,\ p=.25\\[8pt]\Rightarrow \underbrace{y\in\{0,\ 2/.75\}}_{\text{drop 0, keep 약 2.667}},\\[9pt]\mathbb{E}[y]=\underbrace{.25\cdot0}_{\text{drop 25\%}}\\[8pt]{}+\underbrace{.75\cdot(2/.75)}_{\text{keep 75\%}}=2.\end{gathered}`}
         operations={[
           { expression: String.raw`m\sim\operatorname{Bernoulli}(1-p)`, annotation: ["원소마다 1-p 확률로 mask 1(keep),","p 확률로 mask 0(drop)을 뽑음"] },
           { expression: String.raw`\frac{m}{1-p}`, annotation: ["keep된 값만 1/(1-p)배로 키움","p=.25면 2가 2/.75≈2.667"] },

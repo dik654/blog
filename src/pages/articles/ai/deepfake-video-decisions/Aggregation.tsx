@@ -25,7 +25,7 @@ S&=\underbrace{0.12+0.18+0.35+0.82+0.76+0.14}_{\text{유효한 여섯 점수}}=2
 m&=\underbrace{2.37/6}_{\text{전체 합}/\text{유효 점수 수}}=0.395,\\
 x_{\max}&=\underbrace{0.82}_{\text{가장 큰 한 값}},\\
 t_2&=\underbrace{(0.82+0.76)/2}_{\text{가장 큰 두 값의 평균}}=0.79.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}S=\underbrace{\begin{gathered}0.12+0.18+0.35\\[8pt]{}+0.82+0.76+0.14\end{gathered}}_{\text{유효한 여섯 점수}}\\[8pt]=2.37,\\[9pt]m=\underbrace{2.37/6}_{\text{전체 합}/\text{유효 점수 수}}\\[8pt]=0.395,\\[9pt]x_{\max}=\underbrace{0.82}_{\text{가장 큰 한 값}},\\[9pt]t_2=\underbrace{(0.82+0.76)/2}_{\text{가장 큰 두 값의 평균}}\\[8pt]=0.79.\end{gathered}`}
         operations={[
           { expression: String.raw`2.37/6`, annotation: ["여섯 점수를 모두 더해 유효 점수 수로 나눔", "전체 평균 0.395"] },
           { expression: String.raw`0.82`, annotation: ["가장 큰 값 하나만 선택", "최댓값 0.82"] },

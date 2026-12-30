@@ -110,6 +110,7 @@ d_f&\le b_x
 \Delta_f&=\underbrace{r_f-g_f}_{\text{두 distribution의 gap}}\\
 W_1(p_r,p_g)&=\underbrace{\sup_{\lVert f\rVert_L\le1}\Delta_f}_{\text{slope 제한 안의 최대 gap}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{r_f=\mathbb E_{p_r}f}_{\text{real 평균 score}}\\[9pt]\underbrace{g_f=\mathbb E_{p_g}f}_{\text{generated 평균 score}}\\[9pt]\Delta_f=\underbrace{r_f-g_f}_{\text{두 distribution의 gap}}\\[9pt]W_1(p_r,p_g)=\underbrace{\sup_{\lVert f\rVert_L\le1}\Delta_f}_{\substack{\text{slope 제한 안의}\\[2pt]\text{최대 gap}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mathbb E_{p_r}f-\mathbb E_{p_g}f`,
@@ -197,6 +198,7 @@ s(\widehat x)&=\underbrace{\lVert\nabla_{\widehat x}f\rVert_2}_{\text{sampled �
 e(\widehat x)&=\underbrace{(s(\widehat x)-1)^2}_{\text{target 1과의 square deviation}}\\
 \mathcal L_{\rm GP}&=\underbrace{\lambda\mathbb E_{\widehat x}[e(\widehat x)]}_{\text{평균 위반에 강도 적용}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}\widehat x=\underbrace{\varepsilon x+(1-\varepsilon)\widetilde x}_{\substack{\text{real }x\text{와 fake }\widetilde x\\[2pt]\text{ 사이 무작위 지점을 샘플}}}\\[9pt]s(\widehat x)=\underbrace{\lVert\nabla_{\widehat x}f\rVert_2}_{\text{sampled 위치의 slope}}\\[9pt]e(\widehat x)=\underbrace{(s(\widehat x)-1)^2}_{\substack{\text{target 1과의}\\[2pt]\text{square deviation}}}\\[9pt]\mathcal L_{\rm GP}=\underbrace{\lambda\mathbb E_{\widehat x}[e(\widehat x)]}_{\text{평균 위반에 강도 적용}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\varepsilon x+(1-\varepsilon)\widetilde x`,

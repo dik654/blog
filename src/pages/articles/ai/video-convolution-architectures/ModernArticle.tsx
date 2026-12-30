@@ -109,24 +109,24 @@ export default function VideoConvolutionArchitecturesArticle() {
             </p>
           }
           formula={String.raw`r_l=r_{l-1}+(k_l-1)d_lj_{l-1},\quad j_l=j_{l-1}s_l`}
-          annotatedFormula={String.raw`\begin{aligned}r_l&=\underbrace{r_{l-1}}_{\text{이전까지 연결한 position}}+\underbrace{(k_l-1)d_lj_{l-1}}_{\text{현재 kernel이 input 쪽에 더하는 gap}}\\j_l&=\underbrace{j_{l-1}s_l}_{\text{인접 output의 input 시작 간격}}\\\Delta t&=\underbrace{(r_L-1)s_{\rm in}/f_{\rm src}}_{\text{first-last source gap을 seconds로 변환}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}r_l&=\underbrace{r_{l-1}}_{\text{이전까지 연결한 position}}+\underbrace{(k_l-1)d_lj_{l-1}}_{\text{현재 kernel이 input 쪽에 더하는 gap}}\\j_l&=\underbrace{j_{l-1}s_l}_{\text{인접 output의 input 시작 간격}}\\\Delta t&=\underbrace{(r_L-1)s_{\rm in}/f_{\rm src}}_{\text{first-last source gap을 seconds로 변환}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}r_l=\underbrace{r_{l-1}}_{\text{이전까지 연결한 position}}\\[8pt]{}+\underbrace{(k_l-1)d_lj_{l-1}}_{\substack{\text{현재 kernel이 input 쪽에}\\[2pt]\text{더하는 gap}}}\\[9pt]j_l=\underbrace{j_{l-1}s_l}_{\substack{\text{인접 output의}\\[2pt]\text{input 시작 간격}}}\\[9pt]\Delta t=\underbrace{(r_L-1)s_{\rm in}/f_{\rm src}}_{\substack{\text{first-last source gap을}\\[2pt]\text{seconds로 변환}}}\end{gathered}`}
           operations={[
             {
-              expression: String.raw`r_1=1+(3-1)\times1\times1=3,\quad j_1=1`,
+              expression: String.raw`\begin{gathered}r_1=1+(3-1)\times1\times1\\[8pt]=3,\quad j_1=1\end{gathered}`,
               annotation: [
                 "첫 layer의 kernel 3이",
                 "input position 세 개를 연결",
               ],
             },
             {
-              expression: String.raw`r_2=3+(3-1)\times1\times1=5,\quad j_2=2`,
+              expression: String.raw`\begin{gathered}r_2=3+(3-1)\times1\times1\\[8pt]=5,\quad j_2=2\end{gathered}`,
               annotation: [
                 "둘째 layer가 두 gap을 더하고",
                 "stride 2로 다음 output 간격을 갱신",
               ],
             },
             {
-              expression: String.raw`\Delta t=(5-1)\times2/30=8/30\approx0.267\ {\rm s}`,
+              expression: String.raw`\begin{gathered}\Delta t=(5-1)\times2/30\\[8pt]=8/30\approx0.267\ {\rm s}\end{gathered}`,
               annotation: [
                 "input gap 네 개를 source gap 여덟 개로 바꿔",
                 "30 fps의 실제 시간으로 환산",
@@ -189,7 +189,7 @@ export default function VideoConvolutionArchitecturesArticle() {
           question="Temporal depth 3으로 옮겨도 2D response 6을 어떻게 유지할까?"
           idea={<p>2D weight를 세 slice에 복제하되 각 slice를 3으로 나눈다.</p>}
           formula={String.raw`W^{3D}_{\tau,:,:}=W^{2D}/N`}
-          annotatedFormula={String.raw`\underbrace{W^{3D}_{\tau,:,:}}_{\text{각 temporal slice의 초기 weight}}=\frac{\underbrace{W^{2D}}_{\text{image filter weight}}}{\underbrace{N}_{\text{temporal slice 수}}}`}
+          annotatedFormula={String.raw`\underbrace{W^{3D}_{\tau,:,:}}_{\text{각 temporal slice의 초기 weight}}=\frac{\underbrace{W^{2D}}_{\text{image filter weight}}}{\underbrace{N}_{\text{temporal slice 수}}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{W^{3D}_{\tau,:,:}}_{\text{각 temporal slice의 초기 weight}}\\[8pt]=\frac{\underbrace{W^{2D}}_{\text{image filter weight}}}{\underbrace{N}_{\text{temporal slice 수}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`6/3=2`,
@@ -268,18 +268,18 @@ export default function VideoConvolutionArchitecturesArticle() {
             </p>
           }
           formula={String.raw`M=\lfloor\frac{td^2C_{in}C_{out}}{d^2C_{in}+tC_{out}}\rfloor`}
-          annotatedFormula={String.raw`M=\lfloor\frac{\underbrace{td^2C_{in}C_{out}}_{\text{full 3D parameter 수}}}{\underbrace{d^2C_{in}}_{\text{spatial stage의 M당 parameter}}+\underbrace{tC_{out}}_{\text{temporal stage의 M당 parameter}}}\rfloor`}
+          annotatedFormula={String.raw`M=\lfloor\frac{\underbrace{td^2C_{in}C_{out}}_{\text{full 3D parameter 수}}}{\underbrace{d^2C_{in}}_{\text{spatial stage의 M당 parameter}}+\underbrace{tC_{out}}_{\text{temporal stage의 M당 parameter}}}\rfloor`} mobileFormula={String.raw`\begin{gathered}M\\[8pt]=\left\lfloor\frac{\underbrace{td^2C_{in}C_{out}}_{\text{full 3D parameter 수}}}{\underbrace{d^2C_{in}}_{\substack{\text{spatial}\\[2pt]\text{stage의 M당}\\[2pt]\text{parameter}}}+\underbrace{tC_{out}}_{\substack{\text{temporal}\\[2pt]\text{stage의 M당}\\[2pt]\text{parameter}}}}\right\rfloor\end{gathered}`}
           operations={[
             {
-              expression: String.raw`P_{3D}=3\times3^2\times4\times4=432`,
+              expression: String.raw`\begin{gathered}P_{3D}=3\times3^2\times4\times4\\[8pt]=432\end{gathered}`,
               annotation: ["3×3×3 filter가", "4 input channels를 4 output channels로 변환"],
             },
             {
-              expression: String.raw`M=\lfloor432/(3^2\times4+3\times4)\rfloor=9`,
+              expression: String.raw`\begin{gathered}M=\lfloor432\\[8pt]/(3^2\times4+3\times4)\rfloor=9\end{gathered}`,
               annotation: ["Full 3D budget을", "중간 channel 하나가 두 stage에 더하는 parameter 수로 나눔"],
             },
             {
-              expression: String.raw`P_{2+1D}=3^2\times4\times9+3\times9\times4=324+108=432`,
+              expression: String.raw`\begin{gathered}P_{2+1D}=3^2\times4\times9\\[8pt]{}+3\times9\times4\\[8pt]=324+108=432\end{gathered}`,
               annotation: ["Spatial과 temporal parameter를", "같은 job boundary에서 합산"],
             },
           ]}
@@ -331,10 +331,10 @@ export default function VideoConvolutionArchitecturesArticle() {
           question="Slow 4×64 feature에서 Fast frame 수와 channel 수는 어떻게 정할까?"
           idea={<p>Slow frame 수에 frame-rate ratio α를 곱하고, Slow channel 수에는 channel ratio β를 곱한다.</p>}
           formula={String.raw`T_f=\alpha T_s,\quad C_f=\beta C_s`}
-          annotatedFormula={String.raw`\begin{aligned}T_f&=\underbrace{\alpha T_s}_{\text{같은 raw clip을 더 촘촘히 읽은 frame 수}}\\C_f&=\underbrace{\beta C_s}_{\text{Fast pathway에 배분한 channel 수}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}T_f&=\underbrace{\alpha T_s}_{\text{같은 raw clip을 더 촘촘히 읽은 frame 수}}\\C_f&=\underbrace{\beta C_s}_{\text{Fast pathway에 배분한 channel 수}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}T_f=\underbrace{\alpha T_s}_{\substack{\text{같은 raw clip을}\\[2pt]\text{더 촘촘히 읽은 frame 수}}}\\[9pt]C_f=\underbrace{\beta C_s}_{\substack{\text{Fast pathway에 배분한}\\[2pt]\text{channel 수}}}\end{gathered}`}
           operations={[
             { expression: String.raw`T_f=8\times4=32\ {\rm frames}`, annotation: ["Slow 네 장에 rate ratio 8을 곱해", "Fast가 읽는 32장을 계산"] },
-            { expression: String.raw`C_f=(1/8)\times64=8\ {\rm channels}`, annotation: ["Slow 64 channels에 channel ratio 1/8을 곱해", "Fast channel 수를 계산"] },
+            { expression: String.raw`\begin{gathered}C_f=(1/8)\times64\\[8pt]=8\ {\rm channels}\end{gathered}`, annotation: ["Slow 64 channels에 channel ratio 1/8을 곱해", "Fast channel 수를 계산"] },
             { expression: String.raw`32\times8\xrightarrow{\text{sample every }8}4\times8`, annotation: ["설명용 lateral sampling으로 시간축을 줄여", "Slow의 네 time positions에 맞춤"] },
           ]}
           terms={[

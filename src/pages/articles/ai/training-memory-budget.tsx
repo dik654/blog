@@ -96,7 +96,7 @@ export default function TrainingMemoryBudgetArticle() {
             <>매개변수 하나에 딸린 다섯 값의 크기부터 더해 보자. 매개변수 1,000개에 같은 묶음이 하나씩 필요하므로 그 합에 1,000을 곱한다.</>
           }
           formula={String.raw`M_{\text{state}}=P\times16\ \text{B}=1{,}000\times16\ \text{B}=16{,}000\ \text{B}`}
-          annotatedFormula={String.raw`M_{\text{state}}=\underbrace{P}_{\text{매개변수 수}}\times\underbrace{16\ \text{B}}_{\text{다섯 값의 크기 합}}`}
+          annotatedFormula={String.raw`M_{\text{state}}=\underbrace{P}_{\text{매개변수 수}}\times\underbrace{16\ \text{B}}_{\text{다섯 값의 크기 합}}`} mobileFormula={String.raw`M_{\text{state}}=\underbrace{P}_{\substack{\text{매개변수}\\[2pt]\text{수}}}\times\underbrace{16\ \text{B}}_{\substack{\text{다섯 값의}\\[2pt]\text{크기 합}}}`}
           operations={[
             {
               expression: String.raw`2+2=4\ \text{B}`,
@@ -289,7 +289,7 @@ export default function TrainingMemoryBudgetArticle() {
               ],
             },
             {
-              expression: String.raw`n=9\Rightarrow k=3,\ S\approx3+3=6`,
+              expression: String.raw`\begin{gathered}n=9\Rightarrow k=3,\\[4pt]S\approx3+3=6\end{gathered}`,
               annotation: [
                 "작은 사례에서는 기준점 3개와",
                 "복원한 값 3개를 더한다.",

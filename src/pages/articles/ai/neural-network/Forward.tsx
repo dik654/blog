@@ -40,7 +40,7 @@ export default function Forward() {
           </>
         }
         formula={String.raw`X\in\mathbb R^{B\times D_{\rm in}},\quad W\in\mathbb R^{D_{\rm in}\times D_{\rm out}},\quad b\in\mathbb R^{D_{\rm out}},\qquad A=\phi(XW+b)\in\mathbb R^{B\times D_{\rm out}}`}
-        annotatedFormula={String.raw`\underbrace{X}_{B\times D_{\rm in}}\underbrace{W}_{D_{\rm in}\times D_{\rm out}}=\underbrace{XW}_{B\times D_{\rm out}},\qquad \underbrace{A}_{B\times D_{\rm out}}=\underbrace{\phi\!\left(XW+\overbrace{b}^{\text{각 행에 더함}}\right)}_{\text{모양은 유지하고 값만 변환}}`}
+        annotatedFormula={String.raw`\underbrace{X}_{B\times D_{\rm in}}\underbrace{W}_{D_{\rm in}\times D_{\rm out}}=\underbrace{XW}_{B\times D_{\rm out}},\qquad \underbrace{A}_{B\times D_{\rm out}}=\underbrace{\phi\!\left(XW+\overbrace{b}^{\text{각 행에 더함}}\right)}_{\text{모양은 유지하고 값만 변환}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{X}_{B\times D_{\rm in}}\underbrace{W}_{D_{\rm in}\times D_{\rm out}}\\[8pt]=\underbrace{XW}_{B\times D_{\rm out}},\\[10pt]\underbrace{A}_{B\times D_{\rm out}}=\underbrace{\phi\!\left(XW+\overbrace{b}^{\substack{\text{각 행에}\\[2pt]\text{더함}}}\right)}_{\substack{\text{모양은 유지하고}\\[2pt]\text{값만 변환}}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`XW`,

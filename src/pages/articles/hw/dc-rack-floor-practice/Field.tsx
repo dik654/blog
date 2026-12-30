@@ -78,7 +78,7 @@ export default function Field() {
           question="링크 하나의 월 고장률을 클러스터 전체의 연간 장애 건수로 바꾸려면?"
           idea="링크가 서로 독립으로 고장 난다고 보면, 한 달 동안 고장 나는 링크 수의 기대치는 링크 수에 월 고장률을 곱한 값이고, 이를 열두 달 더한다."
           formula={String.raw`E_{\text{year}} = N_{\text{link}} \, p_{\text{month}} \, 12`}
-          annotatedFormula={String.raw`\underbrace{E_{\text{year}}}_{\text{1년 고장 링크 기대치}} = \overbrace{N_{\text{link}}}^{\text{링크 }256\text{개}} \, \overbrace{p_{\text{month}}}^{\text{월 }0.057\%} \, \underbrace{12}_{\text{개월}}`}
+          annotatedFormula={String.raw`\underbrace{E_{\text{year}}}_{\text{1년 고장 링크 기대치}} = \overbrace{N_{\text{link}}}^{\text{링크 }256\text{개}} \, \overbrace{p_{\text{month}}}^{\text{월 }0.057\%} \, \underbrace{12}_{\text{개월}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{E_{\text{year}}}_{\substack{\text{1년 고장 링크}\\[2pt]\text{기대치}}}\\[8pt]= \overbrace{N_{\text{link}}}^{\text{링크 }256\text{개}} \quad \overbrace{p_{\text{month}}}^{\text{월 }0.057\%} \quad \underbrace{12}_{\text{개월}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`N_{\text{link}} \, p_{\text{month}}`,

@@ -28,7 +28,7 @@ M_i&=\mathbf{1}[x_i\ \text{is missing}],\\
 M_i&=\underbrace{\mathbf{1}[x_i\ \text{is missing}],}_{\text{비었으면 1, 관측됐으면 0}}\\
 \hat{p}_{\mathrm{all}}&=\underbrace{\frac{\sum_iM_i}{N}=\frac{100}{1000}=0.10,}_{\text{전체 주문의 결측률 10\%}}\\
 \hat{p}_{\mathrm{deviceA}}&=\underbrace{\frac{80}{200}=0.40.}_{\text{장비 A 주문의 결측률 40\%}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}M_i=\underbrace{\mathbf{1}[x_i\ \text{is missing}],}_{\text{비었으면 1, 관측됐으면 0}}\\[9pt]\hat{p}_{\mathrm{all}}\\[8pt]=\underbrace{\frac{\sum_iM_i}{N}=\frac{100}{1000}=0.10,}_{\text{전체 주문의 결측률 10\%}}\\[9pt]\hat{p}_{\mathrm{deviceA}}=\underbrace{\frac{80}{200}=0.40.}_{\substack{\text{장비 A 주문의}\\[2pt]\text{결측률 40\%}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\mathbf{1}[x_i\ \text{is missing}]`, annotation: ["주문마다 값이 비어 있으면 1로 바꿔 셀 수 있게 한다."] },
           { expression: String.raw`\frac{100}{1000}=0.10`, annotation: ["전체 1,000건 중 결측이 100건이니 전체 결측률은 10%다."] },

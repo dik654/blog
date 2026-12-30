@@ -145,6 +145,7 @@ export default function SandboxDeploymentControlsArticle() {
           idea="토큰은 누가 요청하는지를 인증할 뿐이다. 그다음 API group·resource·verb·namespace가 그 주체의 RBAC 규칙과 모두 맞아야 요청이 통과한다."
           formula={String.raw`\operatorname{allow}(q)=T(q)\land G(q)\land R(q)\land V(q)\land N(q)`}
           annotatedFormula={String.raw`\begin{aligned}G_a&=\underbrace{T(q)}_{\text{토큰 인증}}\\G_o&=\underbrace{G(q)\land R(q)\land V(q)}_{\text{API 대상과 동작 일치}}\\\operatorname{allow}(q)&=\underbrace{G_a\land G_o\land N(q)}_{\text{namespace까지 모두 일치}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}G_a=\underbrace{T(q)}_{\text{토큰 인증}}\\[14pt]G_o=\underbrace{G(q)\land R(q)\land V(q)}_{\text{API 대상과 동작 일치}}\\[14pt]\operatorname{allow}(q)=\underbrace{G_a\land G_o\land N(q)}_{\substack{\text{namespace까지}\\[2pt]\text{모두 일치}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`T(q)`,

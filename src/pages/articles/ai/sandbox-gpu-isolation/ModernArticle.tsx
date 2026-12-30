@@ -165,6 +165,7 @@ export default function SandboxGpuIsolationArticle() {
           idea="GPU가 보여도 드라이버 ABI·런타임 중개·IOMMU·리셋 가운데 하나가 실패하면 장치 수명주기가 완성되지 않는다."
           formula={String.raw`R=G\land D\land S\land I\land X`}
           annotatedFormula={String.raw`\begin{aligned}G_D&=\underbrace{G\land D}_{\text{GPU와 driver ABI 조합 확인}}\\G_S&=\underbrace{S\land I}_{\text{sandbox 경로와 IOMMU 격리 확인}}\\R&=\underbrace{G_D\land G_S\land X}_{\text{reset·negative test까지 통과해야 release}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}G_D=\underbrace{G\land D}_{\substack{\text{GPU와 driver ABI}\\[2pt]\text{조합 확인}}}\\[14pt]G_S=\underbrace{S\land I}_{\substack{\text{sandbox 경로와}\\[2pt]\text{IOMMU 격리 확인}}}\\[14pt]R=\underbrace{G_D\land G_S\land X}_{\substack{\text{reset·negative test까지}\\[2pt]\text{통과해야 release}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`G\land D`,

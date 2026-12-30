@@ -26,7 +26,7 @@ export default function Applications() {
         question="비계절 dynamics와 s주기 계절 dynamics를 한 ARIMA operator에 어떻게 결합할까?"
         idea={<>비계절 AR·MA polynomial에 B^s를 쓰는 seasonal polynomial을 곱한다. 차분도 (1−B)^d와 (1−B^s)^D로 나눠 local trend와 반복되는 seasonal level을 따로 제거한다.</>}
         formula={String.raw`\begin{aligned}W_t&=(1-B)^d(1-B^s)^D Y_t\\A(B)W_t&=c+M(B)\varepsilon_t\\A(B)&=\Phi(B^s)\phi(B)\\M(B)&=\Theta(B^s)\theta(B)\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}W_t&=\underbrace{(1-B)^d(1-B^s)^D Y_t}_{\text{추세·계절 level 제거}}\\A(B)W_t&=\underbrace{c+M(B)\varepsilon_t}_{\text{과거 충격의 MA 합}}\\A(B)&=\underbrace{\Phi(B^s)\phi(B)}_{\text{계절×비계절 AR}}\\M(B)&=\Theta(B^s)\theta(B)\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}W_t&=\underbrace{(1-B)^d(1-B^s)^D Y_t}_{\text{추세·계절 level 제거}}\\A(B)W_t&=\underbrace{c+M(B)\varepsilon_t}_{\text{과거 충격의 MA 합}}\\A(B)&=\underbrace{\Phi(B^s)\phi(B)}_{\text{계절×비계절 AR}}\\M(B)&=\Theta(B^s)\theta(B)\end{aligned}`} mobileFormula={String.raw`\begin{gathered}W_t=\underbrace{(1-B)^d(1-B^s)^D Y_t}_{\text{추세·계절 level 제거}}\\[8pt]A(B)W_t=\underbrace{c+M(B)\varepsilon_t}_{\text{과거 충격의 MA 합}}\\[8pt]A(B)=\underbrace{\Phi(B^s)\phi(B)}_{\text{계절×비계절 AR}}\\[8pt]M(B)=\Theta(B^s)\theta(B)\end{gathered}`}
         operations={[
           { expression: String.raw`(1-B)^d(1-B^s)^D Y_t`, annotation: ["(1−B)^d로 local trend를 지우고","(1−B^s)^D로 반복되는 seasonal level을","따로 지운다. 월별 자료면 s=12다"] },
           { expression: String.raw`c+M(B)\varepsilon_t`, annotation: ["차분한 W_t 중 AR이 설명하지 못한 몫을","상수 c와 과거 충격의 MA 결합으로 둔다."] },

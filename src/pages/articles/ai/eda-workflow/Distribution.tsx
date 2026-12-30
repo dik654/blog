@@ -30,7 +30,7 @@ Q_1=10,\ Q_3=30&\Rightarrow \operatorname{IQR}=20,\\
 Q_1=10,\ Q_3=30&\Rightarrow \operatorname{IQR}=20,\\
 \text{review range}&=\underbrace{[10-1.5(20),\ 30+1.5(20)]}_{\text{양쪽으로 IQR의 1.5배 확장}}\\
 &=\underbrace{[-20,60].}_{\text{검토 후보 경계}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\operatorname{IQR}=\underbrace{Q_3-Q_1,}_{\text{가운데 50\%의 폭}}\\[9pt]Q_1=10,\ Q_3=30\\[8pt]\Rightarrow \operatorname{IQR}=20,\\[9pt]\text{review range}\\[8pt]=\underbrace{\begin{gathered}[10-1.5(20),\\[8pt]30+1.5(20)]\end{gathered}}_{\text{양쪽으로 IQR의 1.5배 확장}}\\[9pt]=\underbrace{[-20,60].}_{\text{검토 후보 경계}}\end{gathered}`}
         operations={[
           { expression: String.raw`Q_3-Q_1`, annotation: ["75백분위수에서 25백분위수를 빼면 가운데 절반의 폭 20이 나온다."] },
           { expression: String.raw`10-1.5(20)`, annotation: ["Q1에서 IQR의 1.5배를 뺀 −20이 아래 검토 경계다."] },

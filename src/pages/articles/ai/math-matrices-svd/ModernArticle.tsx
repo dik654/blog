@@ -172,7 +172,7 @@ mobileFormula={String.raw`\begin{gathered}
   \underbrace{A_1=3q_1q_1^\top}_{\text{큰 방향 하나 보존}},\\[9pt]
   \underbrace{\lVert A-A_1\rVert_F^2=1^2}_{\text{버린 배율의 제곱}}
 \end{gathered}`}
-operations={[{expression:String.raw`0.5^2+(-0.5)^2+(-0.5)^2+0.5^2=1`,annotation:["이번 차이 표의 네 칸을 직접 제곱해 더한다."]},{expression:String.raw`0.4^2+0.1^2=0.17`,annotation:["특잇값 8, 3, 0.4, 0.1에서 두 방향을 남긴 다른 사례의 제곱 오차다."]}]}
+operations={[{expression:String.raw`\begin{gathered}0.5^2+(-0.5)^2\\[4pt]+(-0.5)^2+0.5^2=1\end{gathered}`,annotation:["이번 차이 표의 네 칸을 직접 제곱해 더한다."]},{expression:String.raw`0.4^2+0.1^2=0.17`,annotation:["특잇값 8, 3, 0.4, 0.1에서 두 방향을 남긴 다른 사례의 제곱 오차다."]}]}
 terms={[{symbol:"Aₖ",name:"상위 방향 근사",description:"큰 순서의 k개 성분을 남긴다. 0이 포함되면 rank는 k보다 작을 수 있다."},{symbol:String.raw`\lVert\cdot\rVert_F`,name:"프로베니우스 노름",description:"모든 칸의 제곱합에 제곱근을 취한다."},{symbol:String.raw`\sum_{i>k}\sigma_i^2`,name:"생략한 제곱합",description:"남기지 않은 서로 직교하는 성분들의 오차가 더해진다."}]}
 assumptions={["전체 실수 행렬을 알고 정확한 SVD를 사용한다.","추가 제약이 없는 rank≤k 행렬들을 같은 노름으로 비교한다. 0≤k≤min(m,n)이다.","희소성·음이 아닌 값·분류 성능 같은 다른 목표의 최적성을 보장하지 않는다."]} interpretation="배율 8과 3을 남기면 제곱 오차는 0.17이다. 8과 0.4만 남기면 3²+0.1²=9.01이다. 이런 비교는 직관을 주고, 모든 다른 rank 제한 후보에 대한 증명은 아래에서 확인한다." />
 <p>가장 크게 왜곡되는 단위 입력을 기준으로 재는 스펙트럴 노름(spectral norm)의 최적 오차는 다음 특잇값 σₖ₊₁이다. 8, 3, 0.4, 0.1에서 두 방향을 남기면 0.4이고, 프로베니우스 오차 √0.17과는 다르다. 이번 A의 rank 1 근사에서는 두 표 노름의 오차가 모두 1이지만 x=(4,2)의 출력 오차 길이는 √2다. 표의 오차와 특정 입력의 출력 오차를 구별한다.</p>

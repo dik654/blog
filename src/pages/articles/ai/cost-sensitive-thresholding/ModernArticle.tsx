@@ -78,7 +78,7 @@ export default function CostSensitiveThresholdingArticle() {
             <p>Positive action의 비용은 실제 negative일 확률 1−p에 FP 비용을 곱한 값이고, negative action의 비용은 positive일 확률 p에 FN 비용을 곱한 값이다. 앞쪽이 더 작으면 alert한다.</p>
           }
           formula={String.raw`\tau^*=\frac{C_{\rm FP}}{C_{\rm FP}+C_{\rm FN}}`}
-          annotatedFormula={String.raw`\begin{aligned}R_+(p)&=\underbrace{(1-p)C_{\rm FP}}_{\text{positive action의 FP expected cost}}\\R_-(p)&=\underbrace{pC_{\rm FN}}_{\text{negative action의 FN expected cost}}\\\tau^*&=\underbrace{C_{\rm FP}/(C_{\rm FP}+C_{\rm FN})}_{\text{두 비용이 같은 probability 경계}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}R_+(p)&=\underbrace{(1-p)C_{\rm FP}}_{\text{positive action의 FP expected cost}}\\R_-(p)&=\underbrace{pC_{\rm FN}}_{\text{negative action의 FN expected cost}}\\\tau^*&=\underbrace{C_{\rm FP}/(C_{\rm FP}+C_{\rm FN})}_{\text{두 비용이 같은 probability 경계}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}R_+(p)=\underbrace{(1-p)C_{\rm FP}}_{\substack{\text{positive action의}\\[2pt]\text{FP expected cost}}}\\[9pt]R_-(p)=\underbrace{pC_{\rm FN}}_{\substack{\text{negative action의}\\[2pt]\text{FN expected cost}}}\\[9pt]\tau^*=\underbrace{C_{\rm FP}/(C_{\rm FP}+C_{\rm FN})}_{\substack{\text{두 비용이 같은}\\[2pt]\text{probability 경계}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`(1-p)C_{\rm FP}`,
@@ -147,7 +147,7 @@ export default function CostSensitiveThresholdingArticle() {
             <p>candidate threshold마다 alert count와 recall을 indicator로 검사하고, 둘 다 통과한 집합에서 expected cost가 가장 작은 값을 고른다.</p>
           }
           formula={String.raw`\tau^*=\arg\min_{\tau:\,A(\tau)\le K,\,R(\tau)\ge r_{\min}}\widehat C(\tau)`}
-          annotatedFormula={String.raw`\begin{aligned}q_A(\tau)&=\underbrace{\mathbf1[A(\tau)\le K]}_{\text{alert count가 capacity 안인지 검사}}\\q_R(\tau)&=\underbrace{\mathbf1[R(\tau)\ge r_{\min}]}_{\text{minimum recall을 지키는지 검사}}\\\tau^*&=\underbrace{\arg\min_{\tau:q_A\land q_R}\widehat C(\tau)}_{\text{feasible 후보 중 validation cost 최소 선택}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}q_A(\tau)&=\underbrace{\mathbf1[A(\tau)\le K]}_{\text{alert count가 capacity 안인지 검사}}\\q_R(\tau)&=\underbrace{\mathbf1[R(\tau)\ge r_{\min}]}_{\text{minimum recall을 지키는지 검사}}\\\tau^*&=\underbrace{\arg\min_{\tau:q_A\land q_R}\widehat C(\tau)}_{\text{feasible 후보 중 validation cost 최소 선택}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}q_A(\tau)=\underbrace{\mathbf1[A(\tau)\le K]}_{\substack{\text{alert count가}\\[2pt]\text{capacity 안인지 검사}}}\\[9pt]q_R(\tau)=\underbrace{\mathbf1[R(\tau)\ge r_{\min}]}_{\substack{\text{minimum recall을}\\[2pt]\text{지키는지 검사}}}\\[9pt]\tau^*=\underbrace{\arg\min_{\tau:q_A\land q_R}\widehat C(\tau)}_{\substack{\text{feasible 후보 중}\\[2pt]\text{validation cost 최소 선택}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mathbf1[A(\tau)\le K]`,

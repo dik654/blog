@@ -33,7 +33,7 @@ export default function Freezing() {
           </>
         }
         formula={String.raw`\begin{aligned}\theta_{\ell}^{(t+1)}&=\theta_{\ell}^{(t)}-m_{\ell}\eta_{\ell}g_{\ell}^{(t)},\\m_{\ell}&\in\{0,1\}.\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\theta_{\ell}^{(t+1)}&=\theta_{\ell}^{(t)}-\underbrace{m_{\ell}}_{\text{frozen이면 0}}\underbrace{\eta_{\ell}g_{\ell}^{(t)}}_{\text{group lr × update 방향}},\\m_{\ell}&\in\{0,1\}.\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\theta_{\ell}^{(t+1)}&=\theta_{\ell}^{(t)}-\underbrace{m_{\ell}}_{\text{frozen이면 0}}\underbrace{\eta_{\ell}g_{\ell}^{(t)}}_{\text{group lr × update 방향}},\\m_{\ell}&\in\{0,1\}.\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\theta_{\ell}^{(t+1)}=\theta_{\ell}^{(t)}\\[8pt]{}-\underbrace{m_{\ell}}_{\text{frozen이면 0}}\underbrace{\eta_{\ell}g_{\ell}^{(t)}}_{\substack{\text{group lr ×}\\[2pt]\text{update 방향}}},\\[9pt]m_{\ell}\in\{0,1\}.\end{gathered}`}
         operations={[
           {
             expression: String.raw`m_{\ell}\eta_{\ell}g_{\ell}^{(t)}`,
@@ -91,7 +91,7 @@ export default function Freezing() {
           </>
         }
         formula={String.raw`\mu_{\mathrm{run}}^{(t+1)}=(1-\alpha)\mu_{\mathrm{run}}^{(t)}+\alpha\mu_{\mathrm{batch}}^{(t)}`}
-        annotatedFormula={String.raw`\mu_{\mathrm{run}}^{(t+1)}=\underbrace{(1-\alpha)\mu_{\mathrm{run}}^{(t)}}_{\text{이전 buffer 90\%}}+\underbrace{\alpha\mu_{\mathrm{batch}}^{(t)}}_{\text{이번 batch 평균 10\%}}`}
+        annotatedFormula={String.raw`\mu_{\mathrm{run}}^{(t+1)}=\underbrace{(1-\alpha)\mu_{\mathrm{run}}^{(t)}}_{\text{이전 buffer 90\%}}+\underbrace{\alpha\mu_{\mathrm{batch}}^{(t)}}_{\text{이번 batch 평균 10\%}}`} mobileFormula={String.raw`\begin{gathered}\mu_{\mathrm{run}}^{(t+1)}=\underbrace{(1-\alpha)\mu_{\mathrm{run}}^{(t)}}_{\text{이전 buffer 90\%}}\\[8pt]{}+\underbrace{\alpha\mu_{\mathrm{batch}}^{(t)}}_{\text{이번 batch 평균 10\%}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`(1-\alpha)\mu_{\mathrm{run}}^{(t)}`,

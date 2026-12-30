@@ -201,6 +201,7 @@ L_{95}&=\underbrace{Q_{0.95}(\{T_i\})}_{\text{95\% 요청이 끝나는 시간 �
 \mathbb E[T_{\mathrm{repair}}]&\approx\underbrace{T_g+T_v}_{\text{첫 생성·검증}}\\
 &\quad+\underbrace{p_0(T_r+T_v)}_{\text{첫 실패 때만 repair·재검증}}
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}\hat p_{\mathrm{fail}}=\underbrace{N_{\mathrm{final\;invalid}}/N}_{\substack{\text{끝까지 invalid인}\\[2pt]\text{요청 비율}}}\\[9pt]L_{95}=\underbrace{Q_{0.95}(\{T_i\})}_{\substack{\text{95\% 요청이 끝나는}\\[2pt]\text{시간 경계}}}\\[9pt]\mathbb E[T_{\mathrm{repair}}]\approx\underbrace{T_g+T_v}_{\text{첫 생성·검증}}\\[9pt]\quad+\underbrace{p_0(T_r+T_v)}_{\substack{\text{첫 실패 때만}\\[2pt]\text{repair·재검증}}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`N_{\mathrm{final\;invalid}}/N`,

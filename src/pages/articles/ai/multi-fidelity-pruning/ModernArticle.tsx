@@ -47,7 +47,7 @@ export default function Article() { return <div className="space-y-16"><section 
             </p>
           }
           formula={String.raw`n_j=\lfloor n_0\eta^{-j}\rfloor,\quad r_j=r_0\eta^j`}
-          annotatedFormula={String.raw`\begin{aligned}n_j&=\underbrace{\left\lfloor\frac{n_0}{\eta^j}\right\rfloor}_{\substack{\text{rung마다 후보 수를}\eta\text{ 비율로 축소}}}\\r_j&=\underbrace{r_0\eta^j}_{\substack{\text{살아남은 후보의 resource를}\eta\text{ 배씩 확대}}}\\B_j&=\underbrace{n_jr_j}_{\text{해당 후보의 누적 목표량 합}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}n_j&=\underbrace{\left\lfloor\frac{n_0}{\eta^j}\right\rfloor}_{\substack{\text{rung마다 후보 수를}\eta\text{ 비율로 축소}}}\\r_j&=\underbrace{r_0\eta^j}_{\substack{\text{살아남은 후보의 resource를}\eta\text{ 배씩 확대}}}\\B_j&=\underbrace{n_jr_j}_{\text{해당 후보의 누적 목표량 합}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}n_j=\underbrace{\left\lfloor\frac{n_0}{\eta^j}\right\rfloor}_{\substack{\text{rung마다 후보 수를}\\[2pt]\eta\text{ 비율로 축소}}}\\[9pt]r_j=\underbrace{r_0\eta^j}_{\substack{\text{살아남은 후보의 resource를}\\[2pt]\eta\text{ 배씩 확대}}}\\[9pt]B_j=\underbrace{n_jr_j}_{\text{해당 후보의 누적 목표량 합}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`n_0/\eta^j`,

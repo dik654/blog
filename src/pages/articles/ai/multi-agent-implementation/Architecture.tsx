@@ -18,6 +18,7 @@ J_R&=\underbrace{\mathbf 1[R=K]}_{\text{필수 task 전부 성공}}\\
 J_A&=\underbrace{\mathbf 1[\operatorname{conflicts}(A)=\varnothing]}_{\text{artifact 충돌 없음}}\\
 \operatorname{join\_ok}&=\underbrace{J_RJ_A}_{\text{앞의 두 gate}}\underbrace{\mathbf 1[V(A)=1]}_{\text{전역 검증 통과}}
 \end{aligned}`}
+  mobileFormula={String.raw`\begin{gathered}J_R=\underbrace{\mathbf 1[R=K]}_{\text{필수 task 전부 성공}}\\[9pt]J_A=\underbrace{\mathbf 1[\operatorname{conflicts}(A)=\varnothing]}_{\text{artifact 충돌 없음}}\\[9pt]\operatorname{join\_ok}\\[8pt]=\underbrace{J_RJ_A}_{\text{앞의 두 gate}}\;\underbrace{\mathbf 1[V(A)=1]}_{\text{전역 검증 통과}}\end{gathered}`}
   operations={[
     { expression: String.raw`\mathbf 1[R=K]`, annotation: ["필수 task ID와 성공 receipt ID가", "정확히 같을 때만 1", "필수 10개 중 9개 성공이면 0"] },
     { expression: String.raw`\mathbf 1[\operatorname{conflicts}(A)=\varnothing]`, annotation: ["같은 파일을 worker끼리 다르게", "수정한 충돌이 하나라도 있으면 0"] },

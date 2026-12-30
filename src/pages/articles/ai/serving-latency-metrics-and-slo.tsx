@@ -51,7 +51,7 @@ export default function Article() {
           question="한 요청의 E2E 지연은 어떤 항으로 정확히 나뉠까?"
           idea="첫 토큰까지의 시간과 그 뒤 토큰 사이 간격의 합으로 나누면, 두 항이 서로 다른 원인(대기·prefill 대 decode 단계)을 가리킨다."
           formula={String.raw`\mathrm{E2E}=\mathrm{TTFT}+\sum_{k=1}^{n-1}\mathrm{ITL}_k=\mathrm{TTFT}+(n-1)\cdot\mathrm{TPOT}`}
-          annotatedFormula={String.raw`\mathrm{E2E}=\underbrace{\mathrm{TTFT}}_{\text{첫 내용이 도착할 때까지}}+\underbrace{\sum_{k=1}^{n-1}\mathrm{ITL}_k}_{\text{decode 간격 n−1 개의 합}},\qquad \underbrace{\mathrm{TPOT}=\frac{\mathrm{E2E}-\mathrm{TTFT}}{n-1}}_{\text{간격의 요청 단위 평균}}`}
+          annotatedFormula={String.raw`\begin{gathered}\mathrm{E2E}=\underbrace{\mathrm{TTFT}}_{\text{첫 내용이 도착할 때까지}}+\underbrace{\sum_{k=1}^{n-1}\mathrm{ITL}_k}_{\text{decode 간격 n−1 개의 합}},\\[15pt]\underbrace{\mathrm{TPOT}=\frac{\mathrm{E2E}-\mathrm{TTFT}}{n-1}}_{\text{간격의 요청 단위 평균}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\mathrm{E2E}\\[8pt]=\underbrace{\mathrm{TTFT}}_{\substack{\text{첫 내용이}\\[2pt]\text{도착할 때까지}}}+\underbrace{\sum_{k=1}^{n-1}\mathrm{ITL}_k}_{\substack{\text{decode 간격}\\[2pt]\text{n−1 개의 합}}},\\[13pt]\underbrace{\mathrm{TPOT}=\frac{\mathrm{E2E}-\mathrm{TTFT}}{n-1}}_{\text{간격의 요청 단위 평균}}\end{gathered}`}
           operations={[
             { expression: String.raw`\mathrm{TTFT}`, annotation: ["client 전송부터 첫 토큰 수신까지를 재서", "대기·prefill 병목을 한 값으로 요약한다"] },
             { expression: String.raw`\sum_{k=1}^{n-1}\mathrm{ITL}_k`, annotation: ["n−1개의 토큰 간격을 모두 더해", "decode 구간의 총 시간을 구성한다"] },
@@ -70,7 +70,7 @@ export default function Article() {
           question="배치 크기 B에서 tokens/s와 ITL은 같은 양에서 어떻게 갈라질까?"
           idea="decode 한 단계의 시간 t(B)는 배치 안 모든 요청이 공유한다. 이 값을 요청 하나가 보면 ITL이고, 서버 전체가 보면 t(B)마다 B개 토큰을 내는 처리량이다."
           formula={String.raw`\mathrm{ITL}(B)=t(B),\qquad \mathrm{tokens/s}(B)=\frac{B}{t(B)},\qquad \mathrm{RPS}=\frac{N_{\text{done}}}{T}`}
-          annotatedFormula={String.raw`\underbrace{\mathrm{ITL}(B)=t(B)}_{\text{요청 하나가 겪는 step 시간}},\qquad \underbrace{\mathrm{tokens/s}(B)=\frac{B}{t(B)}}_{\text{step 마다 B 개 token 을 내는 서버 처리량}},\qquad \underbrace{\mathrm{RPS}=\frac{N_{\text{done}}}{T}}_{\text{측정 시간 T 동안 완료한 요청 수}}`}
+          annotatedFormula={String.raw`\begin{gathered}\underbrace{\mathrm{ITL}(B)=t(B)}_{\text{요청 하나가 겪는 step 시간}},\\[15pt]\underbrace{\mathrm{tokens/s}(B)=\frac{B}{t(B)}}_{\text{step 마다 B 개 token 을 내는 서버 처리량}},\\[15pt]\underbrace{\mathrm{RPS}=\frac{N_{\text{done}}}{T}}_{\text{측정 시간 T 동안 완료한 요청 수}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\underbrace{\mathrm{ITL}(B)=t(B)}_{\text{요청 하나가 겪는 step 시간}},\\[13pt]\underbrace{\mathrm{tokens/s}(B)=\frac{B}{t(B)}}_{\substack{\text{step 마다 B 개 token 을}\\[2pt]\text{내는 서버 처리량}}},\\[13pt]\underbrace{\mathrm{RPS}=\frac{N_{\text{done}}}{T}}_{\substack{\text{측정 시간 T 동안}\\[2pt]\text{완료한 요청 수}}}\end{gathered}`}
           operations={[
             { expression: String.raw`t(B)`, annotation: ["배치 B의 decode 한 단계 시간을 재서", "그 값을 모든 요청의 ITL로 삼는다"] },
             { expression: String.raw`\frac{B}{t(B)}`, annotation: ["단계당 토큰 수 B를 단계 시간으로 나누면", "서버 단위 출력 토큰 처리량이 나온다"] },
@@ -89,7 +89,7 @@ export default function Article() {
           question="정렬한 지연 표본에서 P95는 정확히 몇 번째 값일까?"
           idea="표본 N개를 오름차순으로 정렬한 뒤, 전체의 p%가 그 아래에 오도록 순위를 올림해서 고른다."
           formula={String.raw`P_p=x_{(\lceil p\cdot N/100\rceil)},\qquad x_{(1)}\le x_{(2)}\le\cdots\le x_{(N)}`}
-          annotatedFormula={String.raw`P_p=\underbrace{x_{(\lceil p\cdot N/100\rceil)}}_{\text{정렬 표본에서 올림한 순위의 값}},\qquad \underbrace{x_{(1)}\le\cdots\le x_{(N)}}_{\text{오름차순 order statistics}}`}
+          annotatedFormula={String.raw`P_p=\underbrace{x_{(\lceil p\cdot N/100\rceil)}}_{\text{정렬 표본에서 올림한 순위의 값}},\qquad \underbrace{x_{(1)}\le\cdots\le x_{(N)}}_{\text{오름차순 order statistics}}`} mobileFormula={String.raw`\begin{gathered}P_p=\underbrace{x_{(\lceil p\cdot N/100\rceil)}}_{\substack{\text{정렬 표본에서}\\[2pt]\text{올림한 순위의 값}}},\\[10pt]\underbrace{x_{(1)}\le\cdots\le x_{(N)}}_{\text{오름차순 order statistics}}\end{gathered}`}
           operations={[
             { expression: String.raw`\lceil p\cdot N/100\rceil`, annotation: ["p%에 해당하는 순위를 올림하면", "N=100, p=95일 때 95번째 순위가 정해진다"] },
             { expression: String.raw`x_{(\lceil p\cdot N/100\rceil)}`, annotation: ["그 순위의 정렬 표본을 읽으면", "P95 지연 값이 나온다"] },

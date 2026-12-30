@@ -140,7 +140,7 @@ export default function UnstructuredPruningArticle() {
             </p>
           }
           formula={String.raw`g_i^{(t)}=\partial\mathcal L^{(t)}/\partial w_i^{(t)},\quad S_i\propto-\sum_t g_i^{(t)}w_i^{(t)}`}
-          annotatedFormula={String.raw`\begin{aligned}g_i^{(t)}&=\underbrace{\frac{\partial\mathcal L^{(t)}}{\partial w_i^{(t)}}}_{\text{weight 변화에 대한 task-loss 방향}}\\m_i^{(t)}&=\underbrace{-g_i^{(t)}w_i^{(t)}}_{\text{0에서 멀어지는지 1차로 판정}}\\S_i&=\underbrace{\sum_t m_i^{(t)}}_{\text{여러 fine-tuning step의 신호 누적}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}g_i^{(t)}&=\underbrace{\frac{\partial\mathcal L^{(t)}}{\partial w_i^{(t)}}}_{\text{weight 변화에 대한 task-loss 방향}}\\m_i^{(t)}&=\underbrace{-g_i^{(t)}w_i^{(t)}}_{\text{0에서 멀어지는지 1차로 판정}}\\S_i&=\underbrace{\sum_t m_i^{(t)}}_{\text{여러 fine-tuning step의 신호 누적}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}g_i^{(t)}=\underbrace{\frac{\partial\mathcal L^{(t)}}{\partial w_i^{(t)}}}_{\substack{\text{weight 변화에 대한}\\[2pt]\text{task-loss 방향}}}\\[9pt]m_i^{(t)}=\underbrace{-g_i^{(t)}w_i^{(t)}}_{\substack{\text{0에서 멀어지는지}\\[2pt]\text{1차로 판정}}}\\[9pt]S_i=\underbrace{\sum_t m_i^{(t)}}_{\substack{\text{여러 fine-tuning step의}\\[2pt]\text{신호 누적}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\partial\mathcal L/\partial w`,

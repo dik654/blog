@@ -58,7 +58,8 @@ export default function DiffusionLanguageModelsArticle() {
           question="time t에서 token 하나는 어떤 확률로 원래 값을 지키고 어떤 확률로 MASK가 될까?"
           idea="이산 상태는 평균낼 수 없으니, 두 가지 범주형 결과에 확률 질량을 나눠 담는다. 1−t는 원 token에, t는 absorbing MASK 상태에 둔다."
           formula={String.raw`q(x_t^i\mid x_0^i)=(1-t)\,\delta_{x_0^i}+t\,\delta_{m}`}
-          annotatedFormula={String.raw`q(x_t^i\mid x_0^i)=\underbrace{(1-t)\,\delta_{x_0^i}}_{\text{원 token을 유지하는 질량}}+\underbrace{t\,\delta_m}_{\text{MASK state로 보내는 질량}},\qquad \underbrace{(1-t)+t}_{\text{전체 확률 질량}}=1`}
+          annotatedFormula={String.raw`\begin{gathered}q(x_t^i\mid x_0^i)=\underbrace{(1-t)\,\delta_{x_0^i}}_{\text{원 token을 유지하는 질량}}+\underbrace{t\,\delta_m}_{\text{MASK state로 보내는 질량}},\\[8pt] \underbrace{(1-t)+t}_{\text{전체 확률 질량}}=1\end{gathered}`}
+          mobileFormula={String.raw`\begin{gathered}q(x_t^i\mid x_0^i)\\[8pt]=\underbrace{(1-t)\,\delta_{x_0^i}}_{\text{원 token을 유지하는 질량}}\\[8pt]{}+\underbrace{t\,\delta_m}_{\text{MASK state로 보내는 질량}},\\[8pt]\underbrace{(1-t)+t}_{\text{전체 확률 질량}}=1\end{gathered}`}
           operations={[
             { expression: String.raw`(1-t)\,\delta_{x_0^i}`, annotation: ["낮은 noise time에는 큰 질량을 원 token에 두어", "보이는 context를 유지"] },
             { expression: String.raw`t\,\delta_m`, annotation: ["남은 질량을 특별한 MASK category에 두어", "복원해야 할 위치 생성"] },
@@ -77,6 +78,7 @@ export default function DiffusionLanguageModelsArticle() {
           idea="보이는 token은 정답이 이미 입력에 있으니 베끼는 데 loss를 주지 않는다. indicator로 가려진 위치만 골라낸 다음, time별 weight를 곱해 reverse process 전체의 likelihood bound에 맞춘다."
           formula={String.raw`\mathcal L(\theta)=\mathbb E_{x,t,x_t}\!\left[w(t)\sum_{i=1}^{L}\mathbf 1[x_t^i=m]\,\big(-\log p_\theta(x_0^i\mid x_t,t)\big)\right]`}
           annotatedFormula={String.raw`\mathcal L(\theta)=\mathbb E\!\left[\underbrace{w(t)}_{\text{noise-time 가중치}}\underbrace{\sum_{i=1}^{L}\mathbf 1[x_t^i=m]}_{\text{MASK 위치만 선택}}\underbrace{\big(-\log p_\theta(x_0^i\mid x_t,t)\big)}_{\text{원 token의 cross-entropy}}\right]`}
+          mobileFormula={String.raw`\begin{gathered}\mathcal L(\theta)=\mathbb E\!\Big[\\[8pt]\underbrace{w(t)}_{\substack{\text{noise-time}\\[2pt]\text{가중치}}}\quad\underbrace{\sum_{i=1}^{L}\mathbf 1[x_t^i=m]}_{\substack{\text{MASK 위치만}\\[2pt]\text{선택}}}\\[8pt]\underbrace{\big(-\log p_\theta(x_0^i\mid x_t,t)\big)}_{\text{원 token의 cross-entropy}}\Big]\end{gathered}`}
           operations={[
             { expression: String.raw`\mathbf 1[x_t^i=m]`, annotation: ["현재 위치가 MASK인지 확인해", "보이는 token의 trivial copy loss 제거"] },
             { expression: String.raw`-\log p_\theta(x_0^i\mid x_t,t)`, annotation: ["원 token에 준 확률을 negative log로 바꿔", "틀린 복원에 큰 penalty 부여"] },

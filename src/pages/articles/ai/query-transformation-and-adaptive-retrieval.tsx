@@ -60,7 +60,7 @@ export default function QueryTransformationAndAdaptiveRetrievalArticle() {
           question="여러 질문의 검색 결과를 합치면 정답 근거를 얼마나 회수했는지 어떻게 셀까?"
           idea="질문별 후보를 먼저 합친 뒤, 사후에 아는 정답 근거 집합과 겹치는 문서 수를 센다."
           formula={String.raw`\begin{aligned}K_{\cup}&=\bigcup_{i=1}^{m}K_i\\R_{\cup}&=\frac{|K_{\cup}\cap A|}{|A|}\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}\underbrace{K_{\cup}}_{\text{모든 질문의 후보}}&=\underbrace{\bigcup_{i=1}^{m}K_i}_{\text{질문별 결과를 합침}}\\\underbrace{R_{\cup}}_{\text{합집합 회수율}}&=\underbrace{\frac{|K_{\cup}\cap A|}{|A|}}_{\text{정답 근거 중 회수한 비율}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\underbrace{K_{\cup}}_{\text{모든 질문의 후보}}&=\underbrace{\bigcup_{i=1}^{m}K_i}_{\text{질문별 결과를 합침}}\\\underbrace{R_{\cup}}_{\text{합집합 회수율}}&=\underbrace{\frac{|K_{\cup}\cap A|}{|A|}}_{\text{정답 근거 중 회수한 비율}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{K_{\cup}}_{\substack{\text{모든 질문의}\\[2pt]\text{후보}}}=\underbrace{\bigcup_{i=1}^{m}K_i}_{\text{질문별 결과를 합침}}\\[9pt]\underbrace{R_{\cup}}_{\text{합집합 회수율}}=\underbrace{\frac{|K_{\cup}\cap A|}{|A|}}_{\substack{\text{정답 근거 중}\\[2pt]\text{회수한 비율}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\bigcup_{i=1}^{m}K_i`,
@@ -273,7 +273,7 @@ export default function QueryTransformationAndAdaptiveRetrievalArticle() {
           question="CRAG의 설명용 판정 규칙을 두 임계값으로 어떻게 읽을까?"
           idea="문서별 신뢰도 가운데 가장 높은 값 s를 구하고, s가 하한과 상한 사이 어디에 놓이는지로 교정 동작을 고른다."
           formula={String.raw`\begin{aligned}s&=\max_i c_i\\\operatorname{action}(s)&=\begin{cases}\text{정제}&s>\tau_u\\\text{정제+외부검색}&\tau_l\le s\le\tau_u\\\text{외부검색}&s<\tau_l\end{cases}\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}\underbrace{s}_{\text{검색 결과 대표 신뢰도}}&=\underbrace{\max_i c_i}_{\text{문서별 점수 중 최댓값}}\\\operatorname{action}(s)&=\begin{cases}\underbrace{\text{정제}}_{\text{관련 문서 있음}}&s>\tau_u\\\underbrace{\text{정제+외부검색}}_{\text{판정 모호}}&\tau_l\le s\le\tau_u\\\underbrace{\text{외부검색}}_{\text{모두 관련 없음}}&s<\tau_l\end{cases}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\underbrace{s}_{\text{검색 결과 대표 신뢰도}}&=\underbrace{\max_i c_i}_{\text{문서별 점수 중 최댓값}}\\\operatorname{action}(s)&=\begin{cases}\underbrace{\text{정제}}_{\text{관련 문서 있음}}&s>\tau_u\\\underbrace{\text{정제+외부검색}}_{\text{판정 모호}}&\tau_l\le s\le\tau_u\\\underbrace{\text{외부검색}}_{\text{모두 관련 없음}}&s<\tau_l\end{cases}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{s}_{\substack{\text{검색 결과}\\[2pt]\text{대표 신뢰도}}}=\underbrace{\max_i c_i}_{\substack{\text{문서별 점수 중}\\[2pt]\text{최댓값}}}\\[9pt]\operatorname{action}(s)\\[8pt]=\begin{cases}\underbrace{\text{정제}}_{\substack{\text{관련 문서}\\[2pt]\text{있음}}}&s>\tau_u\\[7pt]\underbrace{\begin{gathered}\text{정제+}\\[2pt]\text{외부검색}\end{gathered}}_{\text{판정 모호}}&\tau_l\le s\le\tau_u\\[7pt]\underbrace{\text{외부검색}}_{\substack{\text{모두 관련}\\[2pt]\text{없음}}}&s<\tau_l\end{cases}\end{gathered}`}
           operations={[
             {
               expression: String.raw`s=\max_i c_i`,

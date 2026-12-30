@@ -32,10 +32,10 @@ export default function Normalization({ onCodeRef }: { onCodeRef: (key: string, 
 \sigma^2&=\underbrace{((1-2)^2+(3-2)^2)/2=1}_{\text{population variance}},\\
 \hat{x}&=\underbrace{(x-\mu)}_{\text{평균 빼기}}/\underbrace{\sqrt{\sigma^2+\varepsilon}}_{\text{표준편차로 scale}}
 \approx[-1,1].
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mu=\underbrace{(1+3)/2=2}_{\text{feature 축 평균}},\\[9pt]\sigma^2\\[8pt]=\underbrace{\begin{gathered}((1-2)^2+(3-2)^2)\\[8pt]/2=1\end{gathered}}_{\text{population variance}},\\[9pt]\hat{x}=\underbrace{(x-\mu)}_{\text{평균 빼기}}/\underbrace{\sqrt{\sigma^2+\varepsilon}}_{\substack{\text{표준편차로}\\[2pt]\text{scale}}}\\[8pt]\approx[-1,1].\end{gathered}`}
         operations={[
           { expression: String.raw`(1+3)/2=2`, annotation: ["한 sample의 feature 1과 3을","feature 축으로 평균내 μ=2"] },
-          { expression: String.raw`((1-2)^2+(3-2)^2)/2=1`, annotation: ["평균과의 제곱 편차를 n=2로 나눈","population variance(n−1 아님) = 1"] },
+          { expression: String.raw`\begin{gathered}((1-2)^2+(3-2)^2)\\[8pt]/2=1\end{gathered}`, annotation: ["평균과의 제곱 편차를 n=2로 나눈","population variance(n−1 아님) = 1"] },
           { expression: String.raw`(x-\mu)`, annotation: ["[1,3]에서 2를 빼 [-1,1]로 중심 이동"] },
           { expression: String.raw`\sqrt{\sigma^2+\varepsilon}`, annotation: ["√(1+ε)≈1로 나눠 scale을 맞춤","상수 입력이면 ε가 0 나눗셈을 막음"] },
         ]}

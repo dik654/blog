@@ -77,7 +77,7 @@ export default function PredictionTimeFeatureArticle() {
             </p>
           }
           formula={String.raw`S_i=\{r\in\operatorname{lineage}(x_i)\mid e_r\le c_i\},\quad a_i^{\mathrm{feat}}=\max_{r\in S_i}a_r,\quad \mathrm{allow}_i=\mathbf1[a_i^{\mathrm{feat}}\le c_i]`}
-          annotatedFormula={String.raw`\begin{aligned}S_i&=\underbrace{\{r\in\operatorname{lineage}(x_i)\mid e_r\le c_i\}}_{\text{입력 마감 전에 일어난 의존 기록}}\\a_i^{\mathrm{feat}}&=\underbrace{\max_{r\in S_i}a_r}_{\text{그중 가장 늦은 시스템 도착}}\\\mathrm{allow}_i&=\underbrace{\mathbf1[a_i^{\mathrm{feat}}\le c_i]}_{\text{마감까지 실제로 완성됐을 때만 허용}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}S_i&=\underbrace{\{r\in\operatorname{lineage}(x_i)\mid e_r\le c_i\}}_{\text{입력 마감 전에 일어난 의존 기록}}\\a_i^{\mathrm{feat}}&=\underbrace{\max_{r\in S_i}a_r}_{\text{그중 가장 늦은 시스템 도착}}\\\mathrm{allow}_i&=\underbrace{\mathbf1[a_i^{\mathrm{feat}}\le c_i]}_{\text{마감까지 실제로 완성됐을 때만 허용}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}S_i\\[8pt]=\underbrace{\{r\in\operatorname{lineage}(x_i)\mid e_r\le c_i\}}_{\text{입력 마감 전에 일어난 의존 기록}}\\[9pt]a_i^{\mathrm{feat}}=\underbrace{\max_{r\in S_i}a_r}_{\text{그중 가장 늦은 시스템 도착}}\\[9pt]\mathrm{allow}_i=\underbrace{\mathbf1[a_i^{\mathrm{feat}}\le c_i]}_{\substack{\text{마감까지 실제로}\\[2pt]\text{완성됐을 때만 허용}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\operatorname{lineage}(x_i)`,

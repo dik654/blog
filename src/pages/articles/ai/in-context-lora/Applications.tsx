@@ -44,7 +44,7 @@ export default function Applications({
           </>
         }
         formula={String.raw`\hat u_{\text{tgt}} = \hat u_{\text{tgt}}^{\,\text{pos}} + w_{\text{id}} \left(\hat u_{\text{tgt}}^{\,\text{ref}} - \hat u_{\text{tgt}}^{\,\text{noref}}\right)`}
-        annotatedFormula={String.raw`\hat u_{\text{tgt}} = \underbrace{\hat u_{\text{tgt}}^{\,\text{pos}}}_{\text{CFG 적용 예측}} + \underbrace{w_{\text{id}}}_{\text{identity 강도}} \underbrace{\left(\hat u_{\text{tgt}}^{\,\text{ref}} - \hat u_{\text{tgt}}^{\,\text{noref}}\right)}_{\text{reference 유무 차이}}`}
+        annotatedFormula={String.raw`\hat u_{\text{tgt}} = \underbrace{\hat u_{\text{tgt}}^{\,\text{pos}}}_{\text{CFG 적용 예측}} + \underbrace{w_{\text{id}}}_{\text{identity 강도}} \underbrace{\left(\hat u_{\text{tgt}}^{\,\text{ref}} - \hat u_{\text{tgt}}^{\,\text{noref}}\right)}_{\text{reference 유무 차이}}`} mobileFormula={String.raw`\begin{gathered}\hat u_{\text{tgt}} = \underbrace{\hat u_{\text{tgt}}^{\,\text{pos}}}_{\text{CFG 적용 예측}}\\[8pt]+ \underbrace{w_{\text{id}}}_{\substack{\text{identity}\\[2pt]\text{강도}}} \underbrace{\left(\hat u_{\text{tgt}}^{\,\text{ref}} - \hat u_{\text{tgt}}^{\,\text{noref}}\right)}_{\substack{\text{reference}\\[2pt]\text{유무 차이}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\hat u_{\text{tgt}}^{\,\text{pos}}`, annotation: ["text 조건까지 CFG로 보정된","target 위치 velocity 예측에서 출발한다"] },
           { expression: String.raw`\left(\hat u_{\text{tgt}}^{\,\text{ref}} - \hat u_{\text{tgt}}^{\,\text{noref}}\right)`, annotation: ["reference를 context에 넣은 예측과","뺀 예측의 차이가 identity 방향이다"] },

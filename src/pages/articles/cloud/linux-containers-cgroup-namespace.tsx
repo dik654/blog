@@ -152,7 +152,7 @@ export default function LinuxContainersCgroupNamespaceArticle() {
             question="requests.cpu 500m은 cgroup v2의 cpu.weight 몇이 될까?"
             idea="milliCPU를 1024 단위 shares로 바꾼 뒤, shares의 범위 [2, 262144]를 weight의 범위 [1, 10000]에 선형으로 겹친다."
             formula={"\\text{weight}=1+\\frac{(\\text{shares}-2)\\cdot 9999}{262142},\\quad \\text{shares}=\\frac{\\text{milliCPU}\\cdot 1024}{1000}"}
-            annotatedFormula={"\\text{weight}=\\underbrace{1}_{\\text{weight 하한}}+\\frac{\\overbrace{(\\text{shares}-2)}^{\\text{shares 하한 위 거리}}\\cdot\\overbrace{9999}^{10000-1}}{\\underbrace{262142}_{262144-2}}"}
+            annotatedFormula={"\\text{weight}=\\underbrace{1}_{\\text{weight 하한}}+\\frac{\\overbrace{(\\text{shares}-2)}^{\\text{shares 하한 위 거리}}\\cdot\\overbrace{9999}^{10000-1}}{\\underbrace{262142}_{262144-2}}"} mobileFormula={String.raw`\begin{gathered}\text{weight}=\underbrace{1}_{\text{weight 하한}}\\[8pt]+\frac{\overbrace{(\text{shares}-2)}^{\substack{\text{shares 하한}\\[2pt]\text{위 거리}}}\cdot\overbrace{9999}^{10000-1}}{\underbrace{262142}_{262144-2}}\end{gathered}`}
             operations={[
               { expression: "\\text{shares}=500\\cdot 1024/1000", annotation: ["정수 나눗셈으로 512다. 1000m은 1024, 2000m은 2048이 나온다."] },
               { expression: "(512-2)\\cdot 9999", annotation: ["510 × 9999 = 5,099,490이다."] },

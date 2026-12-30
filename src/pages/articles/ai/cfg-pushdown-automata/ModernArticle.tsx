@@ -115,6 +115,7 @@ export default function CfgPushdownAutomataArticle() {
           }
           formula={String.raw`d_t=d_{t-1}+1\;(x_t=\texttt{(}),\quad d_t=d_{t-1}-1\;(x_t=\texttt{)})`}
           annotatedFormula={String.raw`\begin{aligned}x_t=\texttt{(}:\quad d_t&=\underbrace{d_{t-1}}_{\text{기존 열린 수}}+\underbrace{1}_{\text{닫을 의무 추가}}\\x_t=\texttt{)}:\quad d_t&=\underbrace{d_{t-1}}_{\text{기존 열린 수}}-\underbrace{1}_{\text{최근 의무 해소}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}x_t=\texttt{(}:\\[8pt]d_t=\underbrace{d_{t-1}}_{\text{기존 열린 수}}+\underbrace{1}_{\text{닫을 의무 추가}}\\[9pt]x_t=\texttt{)}:\\[8pt]d_t=\underbrace{d_{t-1}}_{\text{기존 열린 수}}-\underbrace{1}_{\text{최근 의무 해소}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`d_{t-1}+1`,

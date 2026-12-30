@@ -134,7 +134,7 @@ export default function VisionLanguageModelArchitectureArticle() {
           question="256×1024인 patch 표현은 어떻게 256×5120 visual token이 될까?"
           idea="각 patch의 1024개 수에 같은 projection matrix를 적용한다. Patch 수 256은 그대로이고 마지막 차원만 바뀐다."
           formula={String.raw`H_v = Z_v W,\quad (256\times1024)(1024\times5120)=256\times5120`}
-          annotatedFormula={String.raw`\underbrace{H_v}_{\text{visual token}}=\underbrace{Z_v}_{\text{256개 patch 표현}}\underbrace{W}_{\text{공유 projection 행렬}}`}
+          annotatedFormula={String.raw`\underbrace{H_v}_{\text{visual token}}=\underbrace{Z_v}_{\text{256개 patch 표현}}\underbrace{W}_{\text{공유 projection 행렬}}`} mobileFormula={String.raw`\underbrace{H_v}_{\substack{\text{visual}\\[2pt]\text{token}}}=\underbrace{Z_v}_{\substack{\text{256개 patch}\\[2pt]\text{표현}}}\;\underbrace{W}_{\substack{\text{공유 projection}\\[2pt]\text{행렬}}}`}
           operations={[
             {
               expression: String.raw`Z_v\in\mathbb{R}^{256\times1024}`,

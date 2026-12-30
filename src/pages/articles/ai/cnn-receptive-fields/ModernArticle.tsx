@@ -76,7 +76,7 @@ export default function CnnReceptiveArticle() {
             </p>
           }
           formula={String.raw`j_l=j_{l-1}s_l,\quad r_l=r_{l-1}+(k_l-1)d_lj_{l-1}`}
-          annotatedFormula={String.raw`\begin{aligned}j_l&=\underbrace{j_{l-1}s_l}_{\text{stride가 다음 unit 사이 input 간격을 확대}}\\\Delta r_l&=\underbrace{(k_l-1)d_lj_{l-1}}_{\text{첫 tap과 마지막 tap 사이 input span 추가}}\\r_l&=\underbrace{r_{l-1}+\Delta r_l}_{\text{기존 범위와 현재 layer 확장을 결합}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}j_l&=\underbrace{j_{l-1}s_l}_{\text{stride가 다음 unit 사이 input 간격을 확대}}\\\Delta r_l&=\underbrace{(k_l-1)d_lj_{l-1}}_{\text{첫 tap과 마지막 tap 사이 input span 추가}}\\r_l&=\underbrace{r_{l-1}+\Delta r_l}_{\text{기존 범위와 현재 layer 확장을 결합}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}j_l&=\underbrace{j_{l-1}s_l}_{\substack{\text{stride가 다음 unit 사이}\\[2pt]\text{input 간격을 확대}}}\\[7pt]\Delta r_l&=\underbrace{(k_l-1)d_lj_{l-1}}_{\substack{\text{첫 tap과 마지막 tap 사이}\\[2pt]\text{input span 추가}}}\\[7pt]r_l&=\underbrace{r_{l-1}+\Delta r_l}_{\substack{\text{기존 범위와 현재 layer}\\[2pt]\text{확장을 결합}}}\end{aligned}`}
           operations={[
             {
               expression: String.raw`j_{l-1}s_l`,

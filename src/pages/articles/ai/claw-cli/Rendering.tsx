@@ -93,6 +93,7 @@ export default function Rendering() {
           idea={<>화면을 직접 덧그리지 않고, 이전 state와 다음 event를 입력으로 받는 결정적 reducer를 둔다. Sequence가 이미 적용한 값 이하이면 duplicate로 무시하고, 건너뛴 번호가 오면 그 event는 보류해 두었다가 빠진 번호를 replay로 받아 적용한 뒤 이어서 적용한다.</>}
           formula={String.raw`S_{k+1}=\delta(S_k,e_{k+1}),\qquad \operatorname{seq}(e_{k+1})=\operatorname{seq}(S_k)+1`}
           annotatedFormula={String.raw`\underbrace{S_{k+1}=\delta(S_k,e_{k+1})}_{\text{같은 state·event면 같은 화면}},\qquad \underbrace{\operatorname{seq}(e_{k+1})=\operatorname{seq}(S_k)+1}_{\text{바로 다음 번호만 적용}}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{S_{k+1}=\delta(S_k,e_{k+1})}_{\text{같은 state·event면 같은 화면}},\\[8pt]\underbrace{\operatorname{seq}(e_{k+1})=\operatorname{seq}(S_k)+1}_{\text{바로 다음 번호만 적용}}\end{gathered}`}
           operations={[
             { expression: String.raw`\delta(S_k,e_{k+1})`, annotation: ["화면을 덧그리지 않고 이전 state와", "다음 event로 결정적 reducer를 돌려", "다음 render state를 만든다"] },
             { expression: String.raw`\operatorname{seq}(e_{k+1})=\operatorname{seq}(S_k)+1`, annotation: ["번호가 적용한 값 이하면 duplicate로 무시,", "건너뛴 번호면 보류하고, 빠진 번호를 replay로 받아", "적용한 뒤 이어서 적용한다"] },

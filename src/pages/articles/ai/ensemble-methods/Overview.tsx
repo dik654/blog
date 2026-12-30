@@ -63,7 +63,7 @@ export default function Overview() {
           e_{\mathrm{ens}}&=\underbrace{\sum_{m=1}^{M}w_m e_m}_{\text{row-aligned error 계산}} \\
           \operatorname{Var}(e_{\mathrm{ens}})&=\underbrace{\mathbf w^{\top}\Sigma\mathbf w}_{\text{weight로 covariance를 결합한 분산}} \\
           \Sigma_{jk}&=\underbrace{\operatorname{Cov}(e_j,e_k)}_{\text{같은 row에서 두 error가 함께 움직이는 정도}}
-        \end{aligned}`}
+        \end{aligned}`} mobileFormula={String.raw`\begin{gathered}e_{\mathrm{ens}}=\underbrace{\sum_{m=1}^{M}w_m e_m}_{\text{row-aligned error 계산}}\\[9pt]\operatorname{Var}(e_{\mathrm{ens}})=\underbrace{\mathbf w^{\top}\Sigma\mathbf w}_{\substack{\text{weight로}\\[2pt]\text{covariance를 결합한}\\[2pt]\text{분산}}}\\[9pt]\Sigma_{jk}=\underbrace{\operatorname{Cov}(e_j,e_k)}_{\substack{\text{같은 row에서 두 error가}\\[2pt]\text{함께 움직이는 정도}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\sum_{m=1}^{M}w_m e_m`, annotation: ["같은 row의 model별 error에 weight를 곱해 ensemble error를 만든다."] },
           { expression: String.raw`\operatorname{Cov}(e_j,e_k)`, annotation: ["model j와 k가 같은 row에서 같은 방향으로 틀리는 정도를 잰다."] },

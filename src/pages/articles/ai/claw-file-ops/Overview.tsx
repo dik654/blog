@@ -67,18 +67,18 @@ export default function Overview() {
             type="code"
           >
             <p>
-              <strong>문제:</strong> workspace 안에서 bounded read, write, edit,
-              glob과 grep primitive를 제공하는 것이 과제다. <strong>기여:</strong> pinned
-              source는 line range, size·binary guard, canonical containment,
-              WalkDir glob과 regex scan을 구현한다.
+              이 도구는 작업 폴더 안에서 정해진 범위의 파일을 읽고 쓰고 고친다. 파일명은 glob으로, 내용은 grep으로 찾는다.
+              이 판본의 코드는 읽을 줄의 범위와 파일 크기, 바이너리 여부를 확인한다.
+              실제 파일이 작업 폴더 안에 있는지도 검사한다.
+              파일 목록을 훑는 데는 WalkDir를 쓰고, 내용 검색에는 정규식을 쓴다.
             </p>
             <p>
-              <strong>전제:</strong> commit,
-              canonical workspace root, file tree와 request를 고정한다.
-              <strong> 근거 범위:</strong> 이 source와 unit test의 실제 동작이다.
-              <strong> 일반화 금지:</strong> handle-bound open, expected digest,
-              unique edit, atomic replacement, stable cursor·snapshot과 multi-file
-              transaction까지 구현됐다는 뜻은 아니다.
+              비교할 때는 코드 버전과 작업 폴더의 실제 경로, 파일 구성, 요청을 고정한다.
+              여기서 확인한 범위는 해당 판본의 코드와 단위 테스트가 보여 주는 동작까지다.
+              이 자료만으로는 파일을 열 때 검사한 대상에 접근하는지, 예상한 내용의 요약값과 일치하는지,
+              한 곳만 고치는지, 파일을 한 번에 교체하는지까지 보장할 수 없다.
+              같은 시점의 검색 결과를 이어 읽는 기능이나 여러 파일의 변경을
+              모두 함께 적용하고 취소할 수 있는지도 따로 확인해야 한다.
             </p>
           </CitationBlock>
         </div>
@@ -113,7 +113,7 @@ export default function Overview() {
         </p>
         <p>
           새 파일은 아직 <code>canonicalize</code>할 수 없다는 점도 중요하다.
-          이때는 가장 가까운 기존 부모 디렉터리를 canonicalize한 뒤 새 파일명을
+          이때는 이미 있는 가장 가까운 상위 폴더의 실제 경로를 구한 뒤 새 파일명을
           붙이고, 쓰기 직전에도 심볼릭 링크가 바뀌지 않았는지 확인해야 한다.
           검사와 사용 사이에 대상이 바뀌는 TOCTOU 문제까지 완전히 막으려면 OS의
           디렉터리 핸들 기반 API나 샌드박스가 필요하다.

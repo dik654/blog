@@ -82,7 +82,8 @@ export default function MultiHeadLatentAttentionMechanicsArticle() {
           question="h_t 하나에서 어떻게 저차원 latent 하나로 key 와 value 를 함께 표현할까?"
           idea="먼저 모든 head 가 공유하는 좁은 통로로 내려 압축하고, head 가 필요한 순간에만 각자의 up-projection 으로 원래 크기를 되찾는다."
           formula={String.raw`\mathbf{c}_t^{KV}=W^{DKV}\mathbf{h}_t,\qquad \mathbf{k}_t^{C}=W^{UK}\mathbf{c}_t^{KV},\qquad \mathbf{v}_t^{C}=W^{UV}\mathbf{c}_t^{KV}`}
-          annotatedFormula={String.raw`\underbrace{\mathbf{c}_t^{KV}=W^{DKV}\mathbf{h}_t}_{\text{모든 head 공유 latent 로 압축}},\qquad \underbrace{\mathbf{k}_t^{C}=W^{UK}\mathbf{c}_t^{KV}}_{\text{head 별 content key 복원}},\qquad \underbrace{\mathbf{v}_t^{C}=W^{UV}\mathbf{c}_t^{KV}}_{\text{head 별 content value 복원}}`}
+          annotatedFormula={String.raw`\begin{gathered}\underbrace{\mathbf{c}_t^{KV}=W^{DKV}\mathbf{h}_t}_{\text{모든 head 공유 latent 로 압축}},\\[8pt]\underbrace{\mathbf{k}_t^{C}=W^{UK}\mathbf{c}_t^{KV}}_{\text{head 별 content key 복원}},\\[8pt]\underbrace{\mathbf{v}_t^{C}=W^{UV}\mathbf{c}_t^{KV}}_{\text{head 별 content value 복원}}\end{gathered}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{\mathbf{c}_t^{KV}=W^{DKV}\mathbf{h}_t}_{\text{모든 head 공유 latent 로 압축}},\\[8pt]\underbrace{\mathbf{k}_t^{C}=W^{UK}\mathbf{c}_t^{KV}}_{\text{head 별 content key 복원}},\\[8pt]\underbrace{\mathbf{v}_t^{C}=W^{UV}\mathbf{c}_t^{KV}}_{\text{head 별 content value 복원}}\end{gathered}`}
           operations={[
             { expression: String.raw`W^{DKV}\mathbf{h}_t`, annotation: ["d_model 차원 hidden state 를 d_c 차원으로 내려", "K 와 V 가 같은 latent 를 공유하게 만듦"] },
             { expression: String.raw`W^{UK}\mathbf{c}_t^{KV}`, annotation: ["latent 를 head 수만큼 넓혀 content key 를 복원", "prefill 처럼 병렬 계산일 때 실제로 수행"] },
@@ -137,6 +138,7 @@ export default function MultiHeadLatentAttentionMechanicsArticle() {
           idea="Query 의 위치 벡터는 query latent c_t^Q 에서 head 별로, key 의 위치 벡터는 모든 head 가 공유하는 하나로 hidden state 에서 직접 만들고, 이 작은 벡터에만 회전을 적용한다."
           formula={String.raw`\mathbf{q}_t^{R}=\operatorname{RoPE}\!\big(W^{QR}\mathbf{c}_t^{Q}\big),\qquad \mathbf{k}_t^{R}=\operatorname{RoPE}\!\big(W^{KR}\mathbf{h}_t\big)`}
           annotatedFormula={String.raw`\underbrace{\mathbf{q}_t^{R}=\operatorname{RoPE}\!\big(W^{QR}\mathbf{c}_t^{Q}\big)}_{\text{head 별 위치 query, 회전 적용}},\qquad \underbrace{\mathbf{k}_t^{R}=\operatorname{RoPE}\!\big(W^{KR}\mathbf{h}_t\big)}_{\text{head 공유 위치 key, }h_t\text{에서 직접}}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{\mathbf{q}_t^{R}=\operatorname{RoPE}\!\big(W^{QR}\mathbf{c}_t^{Q}\big)}_{\text{head 별 위치 query, 회전 적용}},\\[8pt]\underbrace{\mathbf{k}_t^{R}=\operatorname{RoPE}\!\big(W^{KR}\mathbf{h}_t\big)}_{\text{head 공유 위치 key, }h_t\text{에서 직접}}\end{gathered}`}
           operations={[
             { expression: String.raw`W^{QR}\mathbf{c}_t^{Q}`, annotation: ["query latent 에서 head 별 위치 벡터를 만들어", "content query 와 나란히 이어 붙일 준비"] },
             { expression: String.raw`W^{KR}\mathbf{h}_t`, annotation: ["압축 latent 를 거치지 않고 h_t 에서 직접 만들어", "모든 head 가 이 벡터 하나를 공유"] },
@@ -207,7 +209,8 @@ export default function MultiHeadLatentAttentionMechanicsArticle() {
           question="decode 에서 과거 latent 를 다시 펼치지 않고 어떻게 점수와 출력을 계산할까?"
           idea="내적과 가중합은 결합법칙을 따르므로 W^UK 는 query 쪽으로, W^UV 는 W^O 쪽으로 미리 옮겨 곱해 두면 계산 순서만 바뀌고 값은 같다."
           formula={String.raw`\text{score}^{C}_{t,j}=(\mathbf{q}_t^{C})^{\!\top}W^{UK}\mathbf{c}_j^{KV}=\big((W^{UK})^{\!\top}\mathbf{q}_t^{C}\big)^{\!\top}\mathbf{c}_j^{KV},\qquad \mathbf{o}_t=(W^{O}W^{UV})\sum_j p_{t,j}\,\mathbf{c}_j^{KV}`}
-          annotatedFormula={String.raw`\underbrace{(W^{UK})^{\!\top}\mathbf{q}_t^{C}}_{\text{query-side absorption, 새 토큰마다 한 번}}\!{}^{\top}\underbrace{\mathbf{c}_j^{KV}}_{\text{캐시된 latent, 복원 없이 그대로}},\qquad \mathbf{o}_t=\underbrace{(W^{O}W^{UV})}_{\text{value-side absorption, 미리 접어 둔 상수}}\underbrace{\sum_j p_{t,j}\,\mathbf{c}_j^{KV}}_{\text{latent 공간에서의 가중합}}`}
+          annotatedFormula={String.raw`\begin{gathered}\underbrace{(W^{UK})^{\!\top}\mathbf{q}_t^{C}}_{\text{query-side absorption, 새 토큰마다 한 번}}\!{}^{\top}\underbrace{\mathbf{c}_j^{KV}}_{\text{캐시된 latent, 복원 없이 그대로}},\\[8pt] \mathbf{o}_t=\underbrace{(W^{O}W^{UV})}_{\text{value-side absorption, 미리 접어 둔 상수}}\underbrace{\sum_j p_{t,j}\,\mathbf{c}_j^{KV}}_{\text{latent 공간에서의 가중합}}\end{gathered}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{(W^{UK})^{\!\top}\mathbf{q}_t^{C}}_{\substack{\text{query-side}\\[2pt]\text{absorption,}\\[2pt]\text{새 토큰마다 한 번}}}\!{}^{\top}\underbrace{\mathbf{c}_j^{KV}}_{\substack{\text{캐시된 latent,}\\[2pt]\text{복원 없이 그대로}}},\\[8pt]\mathbf{o}_t=\\[8pt]\underbrace{(W^{O}W^{UV})}_{\substack{\text{value-side}\\[2pt]\text{absorption,}\\[2pt]\text{미리 접어 둔 상수}}}\;\underbrace{\sum_j p_{t,j}\,\mathbf{c}_j^{KV}}_{\substack{\text{latent 공간에서의}\\[2pt]\text{가중합}}}\end{gathered}`}
           operations={[
             { expression: String.raw`(W^{UK})^{\!\top}\mathbf{q}_t^{C}`, annotation: ["현재 query 를 head 별 up-projection 의 전치로 접어", "512차원 latent 공간의 벡터로 바꿈 — 새 token 마다 head당 한 번"] },
             { expression: String.raw`\sum_j p_{t,j}\,\mathbf{c}_j^{KV}`, annotation: ["attention 가중치로 과거 latent 를 그대로 가중합해", "v_j^C 를 한 번도 만들지 않음"] },

@@ -48,7 +48,7 @@ export default function Limitation() {
           </>
         }
         formula={String.raw`\begin{aligned}b&\le0 &&(0,0)\mapsto0\\w_1+b&>0 &&(1,0)\mapsto1\\w_2+b&>0 &&(0,1)\mapsto1\\w_1+w_2+b&\le0 &&(1,1)\mapsto0\end{aligned}\quad\Longrightarrow\quad w_1+w_2+2b>0\ \text{and}\ w_1+w_2+2b\le b\le0`}
-        annotatedFormula={String.raw`\begin{aligned}b&\le0 &&(0,0)\mapsto0\\w_1+b&>0 &&(1,0)\mapsto1\\w_2+b&>0 &&(0,1)\mapsto1\\w_1+w_2+b&\le0 &&(1,1)\mapsto0\end{aligned}\quad\Longrightarrow\quad \underbrace{w_1+w_2+2b>0}_{\text{정답 1인 두 식의 합}}\ \text{and}\ \underbrace{w_1+w_2+2b\le b\le0}_{\text{정답 0인 두 식에서}}`}
+        annotatedFormula={String.raw`\begin{gathered}\begin{aligned}b&\le0 &&(0,0)\mapsto0\\w_1+b&>0 &&(1,0)\mapsto1\\w_2+b&>0 &&(0,1)\mapsto1\\w_1+w_2+b&\le0 &&(1,1)\mapsto0\end{aligned}\\[15pt]\Longrightarrow\quad  \underbrace{w_1+w_2+2b>0}_{\text{정답 1인 두 식의 합}}\ \text{and}\ \underbrace{w_1+w_2+2b\le b\le0}_{\text{정답 0인 두 식에서}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\begin{aligned}b&\le0\, &(0,0)\mapsto0\\w_1+b&>0\, &(1,0)\mapsto1\\w_2+b&>0\, &(0,1)\mapsto1\\w_1+w_2+b&\le0\, &(1,1)\mapsto0\end{aligned}\\[10pt]\Longrightarrow  \underbrace{w_1+w_2+2b>0}_{\text{정답 1인 두 식의 합}}\\[9pt]\text{and}\\[3pt]\underbrace{w_1+w_2+2b\le b\le0}_{\text{정답 0인 두 식에서}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`w_1+w_2+2b>0`,

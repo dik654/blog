@@ -22,7 +22,7 @@ export default function DomainRisk() {
 R_d&=\underbrace{\frac1{n_d}\sum_{i\in d}\ell_i}_{\text{domain d의 독립 원본 평균 loss}},\\
 R_{\rm all}&=\underbrace{\frac{60(0.10)+30(0.30)+10(0.80)}{100}}_{\text{모든 원본의 가중 평균}}=0.23,\\
 R_{\rm worst}&=\underbrace{\max(0.10,0.30,0.80)}_{\text{선언한 domain 중 가장 큰 평균}}=0.80.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}R_d=\underbrace{\frac1{n_d}\sum_{i\in d}\ell_i}_{\substack{\text{domain d의}\\[2pt]\text{독립 원본 평균 loss}}},\\[9pt]R_{\rm all}=\underbrace{\frac{\begin{gathered}60(0.10)+30(0.30)\\[8pt]{}+10(0.80)\end{gathered}}{100}}_{\text{모든 원본의 가중 평균}}\\[8pt]=0.23,\\[9pt]R_{\rm worst}=\\[8pt]\underbrace{\max(0.10,0.30,0.80)}_{\substack{\text{선언한 domain 중}\\[2pt]\text{가장 큰 평균}}}\\[8pt]=0.80.\end{gathered}`}
         operations={[
           { expression: String.raw`R_d`, annotation: ["known/raw 60개: loss 합 6÷60=0.10", "known/JPEG 30개: loss 합 9÷30=0.30", "unseen/social 10개: loss 합 8÷10=0.80"] },
           { expression: String.raw`R_{\rm all}`, annotation: ["세 domain의 loss 합 6+9+8=23", "독립 원본 수 60+30+10=100", "23÷100=0.23"] },

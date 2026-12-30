@@ -105,7 +105,7 @@ T_{\mathrm{start}}&\approx T_{\mathrm{delay}}\\
           </>
         }
         formula={String.raw`R_{\mathrm{desired}}=\left\lceil R_{\mathrm{current}}\frac{m_{\mathrm{current}}}{m_{\mathrm{target}}}\right\rceil`}
-        annotatedFormula={String.raw`R_{\mathrm{desired}}=\left\lceil \underbrace{R_{\mathrm{current}}}_{\text{현재 Pod 수}}\underbrace{\frac{m_{\mathrm{current}}}{m_{\mathrm{target}}}}_{\text{목표 대비 부하 배율}}\right\rceil`}
+        annotatedFormula={String.raw`R_{\mathrm{desired}}=\left\lceil \underbrace{R_{\mathrm{current}}}_{\text{현재 Pod 수}}\underbrace{\frac{m_{\mathrm{current}}}{m_{\mathrm{target}}}}_{\text{목표 대비 부하 배율}}\right\rceil`} mobileFormula={String.raw`\begin{gathered}R_{\mathrm{desired}}\\[8pt]=\left\lceil \underbrace{R_{\mathrm{current}}}_{\substack{\text{현재}\\[2pt]\text{Pod 수}}}\;\underbrace{\frac{m_{\mathrm{current}}}{m_{\mathrm{target}}}}_{\substack{\text{목표 대비}\\[2pt]\text{부하 배율}}}\right\rceil\end{gathered}`}
         operations={[
           { expression: String.raw`\frac{m_{\mathrm{current}}}{m_{\mathrm{target}}}`, annotation: ["queue 같은 metric이 목표의 몇 배인지", "두 배면 2, 절반이면 0.5다"] },
           { expression: String.raw`\left\lceil R_{\mathrm{current}}\frac{m_{\mathrm{current}}}{m_{\mathrm{target}}}\right\rceil`, annotation: ["현재 replica에 배율을 곱해 올림하면", "제안 replica가 되고, 이후 tolerance와", "min/max policy로 제한한다"] },

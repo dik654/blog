@@ -70,7 +70,7 @@ export default function KubernetesFleet() {
           </>
         }
         formula={String.raw`L=\lambda W`}
-        annotatedFormula={String.raw`\underbrace{L}_{\text{안에 머무는 평균 요청 수}}=\underbrace{\lambda}_{\text{초당 20건 도착}}\times\underbrace{W}_{\text{평균 3초 체류}}=60`}
+        annotatedFormula={String.raw`\underbrace{L}_{\text{안에 머무는 평균 요청 수}}=\underbrace{\lambda}_{\text{초당 20건 도착}}\times\underbrace{W}_{\text{평균 3초 체류}}=60`} mobileFormula={String.raw`\begin{gathered}\underbrace{L}_{\text{안에 머무는 평균 요청 수}}\\[8pt]=\underbrace{\lambda}_{\substack{\text{초당 20건}\\[2pt]\text{도착}}}\times\underbrace{W}_{\substack{\text{평균 3초}\\[2pt]\text{체류}}}=60\end{gathered}`}
         operations={[
           { expression: String.raw`\lambda W`, annotation: ["초당 20건이 들어오고 한 건이 평균 3초 머물면", "어느 순간이든 평균 60건이 queue나 실행 중에 있다"] },
           { expression: String.raw`W`, annotation: ["체류 시간이 6초로 두 배가 되면 도착률이 같아도", "안에 머무는 요청은 120건으로 두 배가 된다"] },

@@ -131,7 +131,7 @@ export default function Overview() {
             </>
           }
           formula={String.raw`z^{(\ell)}=a^{(\ell-1)}W^{(\ell)}+b^{(\ell)},\qquad a^{(\ell)}=\phi^{(\ell)}\!\left(z^{(\ell)}\right),\qquad a^{(0)}=x`}
-          annotatedFormula={String.raw`\underbrace{z^{(\ell)}}_{\text{활성화 전 점수}}=\underbrace{a^{(\ell-1)}W^{(\ell)}}_{\text{이전 값을 섞음}}+\underbrace{b^{(\ell)}}_{\text{기준 위치를 옮김}},\qquad \underbrace{a^{(\ell)}}_{\text{다음 층에 넘길 값}}=\underbrace{\phi^{(\ell)}\!\left(z^{(\ell)}\right)}_{\text{구간별로 꺾거나 누름}}`}
+          annotatedFormula={String.raw`\begin{gathered}\underbrace{z^{(\ell)}}_{\text{활성화 전 점수}}=\underbrace{a^{(\ell-1)}W^{(\ell)}}_{\text{이전 값을 섞음}}+\underbrace{b^{(\ell)}}_{\text{기준 위치를 옮김}},\\[12pt]\underbrace{a^{(\ell)}}_{\text{다음 층에 넘길 값}}=\underbrace{\phi^{(\ell)}\!\left(z^{(\ell)}\right)}_{\text{구간별로 꺾거나 누름}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\underbrace{z^{(\ell)}}_{\substack{\text{활성화 전}\\[2pt]\text{점수}}}=\underbrace{a^{(\ell-1)}W^{(\ell)}}_{\substack{\text{이전 값을}\\[2pt]\text{섞음}}}\\[8pt]+\underbrace{b^{(\ell)}}_{\substack{\text{기준 위치를}\\[2pt]\text{옮김}}},\\[10pt]\underbrace{a^{(\ell)}}_{\substack{\text{다음 층에}\\[2pt]\text{넘길 값}}}=\underbrace{\phi^{(\ell)}\!\left(z^{(\ell)}\right)}_{\substack{\text{구간별로}\\[2pt]\text{꺾거나 누름}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`a^{(\ell-1)}W^{(\ell)}`,

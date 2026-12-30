@@ -69,7 +69,7 @@ export default function ActivationFoundationsArticle(){return <article className
         question="계단 함수가 은닉층의 표준 기울기 학습에 맞지 않는 이유는 무엇일까?"
         idea={<>임계값을 넘었는지를 지시함수로 만들면 앞 방향의 값은 분명하지만, 평평한 구간마다 미분이 0이라 뒤에서 온 변화율이 매개변수까지 이어지지 않는다.</>}
         formula={String.raw`H(z)=\mathbf 1[z\ge0],\qquad H'(z)=0\;(z\ne0)`}
-        annotatedFormula={String.raw`\begin{aligned}H(z)&=\underbrace{\mathbf 1[z\ge0]}_{\text{threshold 통과면 1}}\\[4pt]H'(z)&=\underbrace{0}_{\text{평평한 구간은 변화 없음}}\quad(z\ne0)\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}H(z)&=\underbrace{\mathbf 1[z\ge0]}_{\text{threshold 통과면 1}}\\[4pt]H'(z)&=\underbrace{0}_{\text{평평한 구간은 변화 없음}}\quad(z\ne0)\end{aligned}`} mobileFormula={String.raw`\begin{aligned}H(z)&=\underbrace{\mathbf 1[z\ge0]}_{\text{threshold 통과면 1}}\\[4pt]H'(z)&=\underbrace{0}_{\substack{\text{평평한 구간은}\\[2pt]\text{변화 없음}}}\quad(z\ne0)\end{aligned}`}
         operations={[
           { expression: String.raw`\mathbf 1[z\ge0]`, annotation: ["연속 점수를 임계값과 비교해", "딱 잘라 낸 분류 표시로 바꾼다"] },
           { expression: String.raw`H'(z)=0`, annotation: ["임계값 밖에서는 출력이 변하지 않으므로", "뒤 방향의 국소 기울기도 0이다"] },

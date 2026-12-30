@@ -89,6 +89,7 @@ export default function NumericalPrecisionArticle(){const sidebar=useCodeSidebar
 <ExplainedFormula question="자리 간격과 반올림 한 번의 오차는 같은 값일까?" idea="[1,2)에서 소수부를 한 칸 올리면 2의 −f제곱만큼 움직인다. 최근접 반올림은 대개 그 반 칸 안에서 고른다."
 formula={String.raw`p=f+1,\quad\varepsilon=2^{-f},\quad u=\varepsilon/2=2^{-p},\quad\operatorname{gap}_{[2^E,2^{E+1})}=2^{E-f}`}
 annotatedFormula={String.raw`\begin{gathered}p=f+1,\quad\varepsilon=\underbrace{2^{-f}}_{\text{1에서 위쪽 한 칸}},\quad u=\underbrace{2^{-p}}_{\text{상대 오차 상한}}\\\operatorname{gap}_{[2^E,2^{E+1})}=2^{E-f}\\f=10:\quad\varepsilon=2^{-10}=2\delta,\quad u=2^{-11}=\delta\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}p=f+1,\quad\varepsilon=\underbrace{2^{-f}}_{\substack{\text{1에서 위쪽}\\[2pt]\text{한 칸}}},\\[8pt]u=\underbrace{2^{-p}}_{\text{상대 오차 상한}}\\[9pt]\operatorname{gap}_{[2^E,2^{E+1})}=2^{E-f}\\[9pt]f=10:\quad\varepsilon=2^{-10}=2\delta,\\[8pt]u=2^{-11}=\delta\end{gathered}`}
 operations={[{expression:String.raw`\operatorname{fl}(z)=z(1+\eta),\quad |\eta|\le u`,annotation:["정확한 결과 z가 정규 범위에 있고 최근접 반올림을 하며 overflow가 없는 연산 한 번에 쓰는 모형이다."]}]}
 terms={[{symbol:"f",name:"저장 소수부 bit 수",description:"숨은 선행 1은 뺀다."},{symbol:"p",name:"이진 정밀도",description:"정규수의 선행 1까지 센다."},{symbol:"u",name:"단위 반올림 오차",description:"여러 연산 전체의 오차 상한은 아니다."}]}
 assumptions={["상대 오차 모형을 0이나 subnormal 영역에 그대로 적용하지 않는다.","반올림 방향이 바뀌면 같은 u 상한과 tie 선택을 다시 확인해야 한다."]} interpretation="1 바로 아래의 간격은 위쪽 간격의 절반이다. 그래서 ε를 ‘1 주변 모든 곳의 최소 간격’이라고 부르지 않는다." />
@@ -101,6 +102,7 @@ assumptions={["상대 오차 모형을 0이나 subnormal 영역에 그대로 적
 <ExplainedFormula question="두 괄호 배치는 어느 저장에서 갈릴까?" idea="첫 배치는 1+δ를 두 번 저장한다. 둘째 배치는 작은 항의 합 2δ를 먼저 지킨다."
 formula={String.raw`q_{16}(q_{16}(1+\delta)+\delta)=1\ne1+2\delta=q_{16}(1+q_{16}(\delta+\delta))`}
 annotatedFormula={String.raw`\begin{gathered}q_{16}(\underbrace{q_{16}(1+\delta)}_{1}+\delta)=1\\q_{16}(1+\underbrace{q_{16}(\delta+\delta)}_{2\delta})=1+2\delta\\\delta=2^{-11},\qquad 1+2\delta=1.0009765625\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}q_{16}(\underbrace{q_{16}(1+\delta)}_{1}+\delta)=1\\[9pt]q_{16}(1+\underbrace{q_{16}(\delta+\delta)}_{2\delta})=1+2\delta\\[9pt]\delta=2^{-11},\\[8pt]1+2\delta=1.0009765625\end{gathered}`}
 operations={[{expression:String.raw`q_{16}(1+3\delta)=1+4\delta`,annotation:["옆의 tie는 1번 자리와 2번 자리 사이다. 짝수인 2번 자리로 올라간다."]}]}
 terms={[{symbol:"q₁₆",name:"저장 변환",description:"binary16으로 반올림한 값을 다시 읽는다."},{symbol:"δ",name:"같은 증가량",description:"1/2048이며 입력 자체는 정확히 표현된다."}]}
 assumptions={["q₁₆마다 최근접 짝수 반올림을 한다.","다른 형식으로 중간 합을 두거나 연산을 합치는 구현은 별도 경로다."]} interpretation="δ를 하나씩 네 번 더하면 매번 1에서 멈춘다. 4δ를 먼저 모아 더하면 1+4δ=1.001953125다." />
@@ -149,7 +151,8 @@ assumptions={["q₁₆마다 최근접 짝수 반올림을 한다.","다른 형�
 <ExplainedFormula question="큰 공통 크기를 빼도 왜 비중은 같을까?" idea="수학적으로는 분자와 분모에 공통인 exp(m)을 약분한다. 거대한 exp(m)을 실제로 만들 필요는 없다."
 formula={String.raw`\operatorname{softmax}(x)_i=\frac{e^{x_i}}{\sum_j e^{x_j}}=\frac{e^{x_i-m}}{\sum_j e^{x_j-m}},\quad m=\max_j x_j`}
 annotatedFormula={String.raw`\begin{gathered}\operatorname{softmax}(x)_i=\frac{e^{x_i}}{\sum_j e^{x_j}}=\underbrace{\frac{e^{x_i-m}}{\sum_j e^{x_j-m}}}_{\text{공통 크기를 빼고 계산}},\quad m=\max_j x_j\\{}[1000,1001,1002]-1002=[-2,-1,0]\end{gathered}`}
-operations={[{expression:String.raw`[e^{-2},e^{-1},1]/(e^{-2}+e^{-1}+1)`,annotation:["합은 약 1.5032147이고 비중은 약 [0.0900306, 0.2447285, 0.6652410]이다."]}]}
+mobileFormula={String.raw`\begin{gathered}\operatorname{softmax}(x)_i=\frac{e^{x_i}}{\sum_j e^{x_j}}\\[8pt]=\underbrace{\frac{e^{x_i-m}}{\sum_j e^{x_j-m}}}_{\text{공통 크기를 빼고 계산}},\\[8pt]m=\max_j x_j\\[9pt]{}[1000,1001,1002]-1002\\[8pt]=[-2,-1,0]\end{gathered}`}
+operations={[{expression:String.raw`\begin{gathered}[e^{-2},e^{-1},1]\\[8pt]/(e^{-2}+e^{-1}+1)\end{gathered}`,annotation:["합은 약 1.5032147이고 비중은 약 [0.0900306, 0.2447285, 0.6652410]이다."]}]}
 terms={[{symbol:"xᵢ",name:"입력 점수",description:"유한한 수라고 가정한다."},{symbol:"m",name:"가장 큰 점수",description:"적어도 한 항에서 xᵢ−m=0이다."}]}
 assumptions={["입력은 비어 있지 않고 모두 유한하다. 무한대나 NaN에는 별도의 처리 계약이 필요하다.","항등식은 실수 연산의 관계다. 반올림한 구현 결과가 두 식에서 bit 단위로 같다는 보장은 아니다."]} interpretation="큰 exp를 하나씩 만들면서 생기는 overflow를 피한다. 합산의 정밀도 문제나 작은 항의 소실까지 모두 없애는 공식은 아니다." />
 <p>[-1002,-1001,-1000]도 최댓값 −1000을 빼면 같은 [−2,−1,0]이다. 음수가 아주 작다는 이유로 이 변환 뒤에 분모가 모두 0이 되지는 않는다. 유한한 입력 가운데 최댓값에 해당하는 항은 exp(0)=1이다.</p>
@@ -162,7 +165,8 @@ assumptions={["입력은 비어 있지 않고 모두 유한하다. 무한대나 
 <ExplainedFormula question="아주 작은 비중을 먼저 만들지 않고 로그값을 구할 수 있을까?" idea="나눗셈의 로그를 차로 바꾸고 지수와 로그가 지워지는 항을 먼저 정리한다."
 formula={String.raw`\log\operatorname{softmax}(x)_i=(x_i-m)-\log\sum_j e^{x_j-m}`}
 annotatedFormula={String.raw`\begin{gathered}\log\operatorname{softmax}(x)_i=(x_i-m)-\underbrace{\log\sum_j e^{x_j-m}}_{\text{공통 보정}}\\x=[0,-1000]:\quad -1000-\log(1+e^{-1000})\approx-1000\end{gathered}`}
-operations={[{expression:String.raw`\log(0)\text{은 실수에서 정의되지 않음}`,annotation:["0으로 저장된 비중을 받은 뒤에는 원래 크기를 되살릴 수 없다. 실수의 로그는 0에서 정의되지 않는다."]}]}
+mobileFormula={String.raw`\begin{gathered}\log\operatorname{softmax}(x)_i=(x_i-m)\\[8pt]{}-\underbrace{\log\sum_j e^{x_j-m}}_{\text{공통 보정}}\\[9pt]x=[0,-1000]:\\[8pt]{}-1000-\log(1+e^{-1000})\\[8pt]\approx-1000\end{gathered}`}
+operations={[{expression:String.raw`\begin{gathered}\log(0)\text{은 실수에서}\\[8pt]\text{정의되지 않음}\end{gathered}`,annotation:["0으로 저장된 비중을 받은 뒤에는 원래 크기를 되살릴 수 없다. 실수의 로그는 0에서 정의되지 않는다."]}]}
 terms={[{symbol:"log-softmax",name:"로그 비중 직접 계산",description:"작은 비중을 먼저 저장하지 않는 식이다."}]}
 assumptions={["입력이 유한하고 비어 있지 않다는 조건은 그대로다.","구현은 exp, 합산, log의 정확도와 누산 형식에 영향을 받는다."]} interpretation="검산 코드에서는 log(1+exp(−1000))이 0으로 계산되어 둘째 로그 비중 −1000이 남았다." />
 <p>변환한 뒤의 지수 항은 모두 1 이하지만, 항이 아주 많고 좁은 형식으로 합치면 합 자체의 범위나 반올림이 문제가 될 수 있다. 유한한 두 입력의 차가 표현 범위를 넘는 극단적인 경우도 있다. 최댓값 이동이 모든 수치 문제를 없앤다고 설명하지 않고, 어떤 중간값을 피했는지를 말해야 한다.</p>

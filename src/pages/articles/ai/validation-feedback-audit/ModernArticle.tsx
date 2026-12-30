@@ -25,7 +25,7 @@ export default function Article() { return <div className="space-y-16"><section 
           idea={<p>후보 a와 b를 두고 local score 차이의 부호와 public score 차이의 부호를 비교한다. 의미 있는 tolerance 밖에서 두 부호가 같으면 그 쌍은 선택 방향이 일치하는 것이다.</p>}
           formula={String.raw`A=|\mathcal P|^{-1}\sum_{(a,b)\in\mathcal P}\mathbf 1[\operatorname{sgn}_\tau(\Delta^{L}_{ab})=\operatorname{sgn}_\tau(\Delta^{P}_{ab})]`}
           annotatedFormula={String.raw`\begin{aligned}\Delta^L_{ab}&=\underbrace{s^L_a-s^L_b}_{\text{local에서 후보 a와 b의 우열}}\\\Delta^P_{ab}&=\underbrace{s^P_a-s^P_b}_{\text{public에서 같은 쌍의 우열}}\\m_{ab}&=\underbrace{\mathbf1[\operatorname{sgn}_\tau(\Delta^L_{ab})=\operatorname{sgn}_\tau(\Delta^P_{ab})]}_{\text{tolerance 밖의 방향 일치만 1}}\\A&=\underbrace{|\mathcal P|^{-1}\sum_{(a,b)\in\mathcal P}m_{ab}}_{\text{비교한 후보 쌍에서 일치 비율 계산}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\Delta^L_{ab}=\underbrace{s^L_a-s^L_b}_{\text{local에서 후보 a와 b의 우열}}\\[9pt]\Delta^P_{ab}=\underbrace{s^P_a-s^P_b}_{\text{public에서 같은 쌍의 우열}}\\[9pt]m_{ab}\\[8pt]=\underbrace{\mathbf1[\operatorname{sgn}_\tau(\Delta^L_{ab})=\operatorname{sgn}_\tau(\Delta^P_{ab})]}_{\text{tolerance 밖의 방향 일치만 1}}\\[9pt]A=\underbrace{|\mathcal P|^{-1}\sum_{(a,b)\in\mathcal P}m_{ab}}_{\substack{\text{비교한 후보 쌍에서}\\[2pt]\text{일치 비율 계산}}}\end{gathered}`}
           operations={[
             { expression: String.raw`s_a-s_b`, annotation: ["같은 평가 안에서 두 후보를 빼", "선택 방향을 추출"] },
             { expression: String.raw`\operatorname{sgn}_\tau(\Delta)`, annotation: ["작은 noise는 tie로 두고", "의미 있는 양·음 방향만 표시"] },

@@ -89,7 +89,7 @@ export default function TwoObjectives({ onCodeRef }: { onCodeRef: (key: string, 
         question="사전학습 단계의 손실은 무엇으로 이루어져 있을까"
         idea="이미지 수준 목표와 패치 수준 목표를 같은 비중으로 두고, 표현이 뭉치지 않게 하는 정규화 항을 작게 더한다."
         formula={String.raw`\mathcal{L}_{\text{Pre}} = \mathcal{L}_{\text{DINO}} + \mathcal{L}_{\text{iBOT}} + 0.1\,\mathcal{L}_{\text{DKoleo}}`}
-        annotatedFormula={String.raw`\mathcal{L}_{\text{Pre}} = \underbrace{\mathcal{L}_{\text{DINO}}}_{\text{이미지 수준}} + \underbrace{\mathcal{L}_{\text{iBOT}}}_{\text{패치 수준}} + \underbrace{0.1\,\mathcal{L}_{\text{DKoleo}}}_{\text{퍼뜨리기}}`}
+        annotatedFormula={String.raw`\mathcal{L}_{\text{Pre}} = \underbrace{\mathcal{L}_{\text{DINO}}}_{\text{이미지 수준}} + \underbrace{\mathcal{L}_{\text{iBOT}}}_{\text{패치 수준}} + \underbrace{0.1\,\mathcal{L}_{\text{DKoleo}}}_{\text{퍼뜨리기}}`} mobileFormula={String.raw`\begin{gathered}\mathcal{L}_{\text{Pre}} = \underbrace{\mathcal{L}_{\text{DINO}}}_{\text{이미지 수준}} + \underbrace{\mathcal{L}_{\text{iBOT}}}_{\text{패치 수준}}\\[8pt]{}+ \underbrace{0.1\,\mathcal{L}_{\text{DKoleo}}}_{\text{퍼뜨리기}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\mathcal{L}_{\text{DINO}}`,

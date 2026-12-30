@@ -99,7 +99,7 @@ export default function MathFunctionsCompositionArticle() {
           question="g(x)=3x+1의 출력을 f(u)=u²에 넘기면 x=2는 어떤 경로를 지날까?"
           idea={<>안쪽 함수가 중간값을 먼저 만들고 바깥 함수는 그 중간값만 입력으로 받는다. 합성 기호는 이 실행 순서를 한 이름으로 묶는다.</>}
           formula={String.raw`\begin{aligned}g(2)&=7\\(f\circ g)(2)&=f(7)=49\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}g(2)&=\underbrace{7}_{\substack{\text{안쪽 규칙이}\text{중간값 생성}}}\\[4pt]f(7)&=\underbrace{49}_{\substack{\text{바깥 규칙이}\text{중간값을 소비}}}\\[4pt](f\circ g)(2)&=\underbrace{f(g(2))}_{\substack{\text{두 실행을}\text{하나의 합성으로 표시}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}g(2)&=\underbrace{7}_{\substack{\text{안쪽 규칙이}\text{중간값 생성}}}\\[4pt]f(7)&=\underbrace{49}_{\substack{\text{바깥 규칙이}\text{중간값을 소비}}}\\[4pt](f\circ g)(2)&=\underbrace{f(g(2))}_{\substack{\text{두 실행을}\text{하나의 합성으로 표시}}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}g(2)&=\underbrace{7}_{\substack{\text{안쪽 규칙이}\\[2pt]\text{중간값 생성}}}\\[4pt]f(7)&=\underbrace{49}_{\substack{\text{바깥 규칙이}\\[2pt]\text{중간값을 소비}}}\\[4pt](f\circ g)(2)&=\underbrace{f(g(2))}_{\substack{\text{두 실행을}\\[2pt]\text{하나의 합성으로 표시}}}\end{aligned}`}
           operations={[
             { expression: String.raw`g(2)`, annotation: ["원래 input을", "안쪽 함수에 먼저 적용"] },
             { expression: String.raw`f(7)`, annotation: ["중간 output을", "바깥 함수의 input으로 전달"] },

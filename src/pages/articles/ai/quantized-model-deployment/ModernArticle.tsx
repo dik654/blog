@@ -155,7 +155,7 @@ export default function QuantizedModelDeploymentArticle() {
             </p>
           }
           formula={String.raw`M_{\rm peak}=M_{W,q}+M_{\rm meta}+M_{\rm act}+M_{\rm request}+M_{\rm workspace}+M_{\rm headroom}`}
-          annotatedFormula={String.raw`\begin{aligned}M_{\rm peak}=&\underbrace{M_{W,q}+M_{\rm meta}}_{\text{artifact가 고정하는 resident model}}\\&+\underbrace{M_{\rm act}+M_{\rm request}}_{\substack{\text{batch·context·concurrency가 만드는}\\\text{activation·KV·recurrent state}}}\\&+\underbrace{M_{\rm workspace}+M_{\rm headroom}}_{\text{kernel·allocator 실행 여유}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}M_{\rm peak}=&\underbrace{M_{W,q}+M_{\rm meta}}_{\text{artifact가 고정하는 resident model}}\\&+\underbrace{M_{\rm act}+M_{\rm request}}_{\substack{\text{batch·context·concurrency가 만드는}\\\text{activation·KV·recurrent state}}}\\&+\underbrace{M_{\rm workspace}+M_{\rm headroom}}_{\text{kernel·allocator 실행 여유}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}M_{\rm peak}=\underbrace{M_{W,q}+M_{\rm meta}}_{\substack{\text{artifact가 고정하는}\\[2pt]\text{resident model}}}\\[9pt]{}+\underbrace{M_{\rm act}+M_{\rm request}}_{\substack{\text{batch·context·concurrency가}\\[2pt]\text{만드는}\\[2pt]\text{activation·KV·recurrent state}}}\\[9pt]{}+\underbrace{M_{\rm workspace}+M_{\rm headroom}}_{\text{kernel·allocator 실행 여유}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`M_{W,q}+M_{\rm meta}`,

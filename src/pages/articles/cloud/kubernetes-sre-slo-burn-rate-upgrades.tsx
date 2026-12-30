@@ -193,11 +193,11 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
             question="측정 구간과 소진율에 따라 오류 예산을 몇 % 쓰게 될까?"
             idea="소진율은 허용한 속도의 몇 배로 오류 예산을 쓰는지 나타낸다. 측정 구간의 길이를 SLO 기간으로 나눈 값에 이 배수를 곱하면 그동안 쓴 예산의 비율이 나온다."
             formula={"\\text{consumed}=\\text{burn rate}\\times\\frac{\\text{window}}{\\text{period}}"}
-            annotatedFormula={"\\underbrace{\\text{consumed}}_{\\text{budget 중 쓴 비율}}=\\underbrace{\\text{burn rate}}_{\\text{실패율}\\div(1-\\text{SLO})}\\times\\underbrace{\\frac{\\text{window}}{\\text{period}}}_{\\text{창이 기간에서 차지하는 몫}}"}
+            annotatedFormula={"\\underbrace{\\text{consumed}}_{\\text{budget 중 쓴 비율}}=\\underbrace{\\text{burn rate}}_{\\text{실패율}\\div(1-\\text{SLO})}\\times\\underbrace{\\frac{\\text{window}}{\\text{period}}}_{\\text{창이 기간에서 차지하는 몫}}"} mobileFormula={String.raw`\begin{gathered}\underbrace{\text{consumed}}_{\text{budget 중 쓴 비율}}\\[8pt]=\underbrace{\text{burn rate}}_{\substack{\text{실패율}\\[2pt]\div(1-\text{SLO})}}\times\underbrace{\frac{\text{window}}{\text{period}}}_{\substack{\text{창이 기간에서}\\[2pt]\text{차지하는 몫}}}\end{gathered}`}
             operations={[
-              { expression: "\\text{burn rate}=\\text{error ratio}\\div(1-\\text{SLO})", annotation: ["1시간 창은 2.5% ÷ 0.1% = 25다.", "장애 중 5분 창은 15% ÷ 0.1% = 150이 된다."] },
-              { expression: "\\text{consumed}=25\\times 1\\,\\text{h}\\div 720\\,\\text{h}", annotation: ["0.0347, 곧 3.47%로 3절에서 요청 수로 센 값과 같다."] },
-              { expression: "\\text{burn rate}=0.02\\times 720\\div 1", annotation: ["1시간에 2%를 쓰는 속도는 14.4배, Workbook Table 5-8의 첫 줄이다."] },
+              { expression: "\\begin{gathered}\\text{burn rate}\\\\[4pt]=\\text{error ratio}\\div(1-\\text{SLO})\\end{gathered}", annotation: ["1시간 창은 2.5% ÷ 0.1% = 25다.", "장애 중 5분 창은 15% ÷ 0.1% = 150이 된다."] },
+              { expression: "\\begin{gathered}\\text{consumed}\\\\[4pt]=25\\times 1\\,\\text{h}\\div 720\\,\\text{h}\\end{gathered}", annotation: ["0.0347, 곧 3.47%로 3절에서 요청 수로 센 값과 같다."] },
+              { expression: "\\begin{gathered}\\text{burn rate}\\\\[4pt]=0.02\\times 720\\div 1\\end{gathered}", annotation: ["1시간에 2%를 쓰는 속도는 14.4배, Workbook Table 5-8의 첫 줄이다."] },
             ]}
             terms={[
               { symbol: "\\text{window}", name: "경보 창", description: "실패율을 평균 내는 시간 길이. 1시간, 6시간, 3일처럼 SLO 기간보다 훨씬 짧다." },

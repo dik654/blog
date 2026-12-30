@@ -92,7 +92,7 @@ export default function RagIngestionAndChunkingArticle() {
           question="1,000-token 문서에서는 chunk가 몇 개 나올까?"
           idea="첫 chunk를 만든 뒤, 아직 덮지 못한 길이를 stride로 몇 번 더 가야 하는지 셈한다."
           formula={String.raw`N=\begin{cases}1,&L\le s\\1+\left\lceil\dfrac{L-s}{s-o}\right\rceil,&L>s\end{cases}`}
-          annotatedFormula={String.raw`N=\begin{cases}1,&\underbrace{L\le s}_{\text{한 chunk 안에 들어감}}\\1+\left\lceil\underbrace{\dfrac{L-s}{s-o}}_{\text{남은 길이 ÷ stride}}\right\rceil,&L>s\end{cases}`}
+          annotatedFormula={String.raw`N=\begin{cases}1,&\underbrace{L\le s}_{\text{한 chunk 안에 들어감}}\\1+\left\lceil\underbrace{\dfrac{L-s}{s-o}}_{\text{남은 길이 ÷ stride}}\right\rceil,&L>s\end{cases}`} mobileFormula={String.raw`\begin{gathered}N=\\[8pt]\begin{cases}1,&\underbrace{L\le s}_{\substack{\text{한 chunk}\\[2pt]\text{안에 들어감}}}\\1+\left\lceil\underbrace{\dfrac{L-s}{s-o}}_{\substack{\text{남은 길이}\\[2pt]\text{÷ stride}}}\right\rceil,&L>s\end{cases}\end{gathered}`}
           operations={[
             {
               expression: String.raw`s-o`,

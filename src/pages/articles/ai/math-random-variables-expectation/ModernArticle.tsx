@@ -88,7 +88,7 @@ assumptions={["이 글의 Ω는 유한하며 각 결과에 숫자 하나를 배�
 formula={String.raw`p_X(x)=P(X=x)=\sum_{\omega:X(\omega)=x}P(\{\omega\})`}
 annotatedFormula={String.raw`\begin{gathered}p_X(x)=P(X=x)=\sum_{\underbrace{\omega:X(\omega)=x}_{\text{같은 값으로 가는 기록}}}\underbrace{P(\{\omega\})}_{\text{원래 비중}}\\p_X(1)=P(\{HT\})+P(\{TH\})=\frac14+\frac14=\frac12\end{gathered}`}
 mobileFormula={String.raw`\begin{gathered}p_X(x)=P(X=x)\\[8pt]=\sum_{\underbrace{\omega:X(\omega)=x}_{\text{같은 값을 내는 기록}}}\underbrace{P(\{\omega\})}_{\text{원래 비중}}\\[8pt]p_X(1)=P(\{HT\})\\[3pt]{}+P(\{TH\})\\[8pt]=\frac14+\frac14=\frac12\end{gathered}`}
-operations={[{expression:String.raw`p_X(0)+p_X(1)+p_X(2)=1/4+1/2+1/4=1`,annotation:["어느 기록도 잃거나 중복하지 않았으므로 값별 확률의 합도 1이다."]}]}
+operations={[{expression:String.raw`\begin{gathered}p_X(0)+p_X(1)+p_X(2)\\[4pt]=1/4+1/2+1/4=1\end{gathered}`,annotation:["어느 기록도 잃거나 중복하지 않았으므로 값별 확률의 합도 1이다."]}]}
 terms={[{symbol:"pₓ(x)",name:"값의 확률",description:"X가 숫자 x인 사건의 확률이다."}]}
 assumptions={["점확률을 합하는 마지막 식은 이산 표본공간에 적용한다.","연속 모형에서는 개별 점의 확률을 모두 더하는 이 식으로 대신하지 않는다."]} interpretation="값 1의 확률이 더 큰 이유는 숫자 1 자체의 성질이 아니라 그 값으로 들어오는 원래 기록들의 비중이다." />
 <p>비중표는 X를 정한 뒤 원래 확률법칙에서 따라 나온다. X가 0·1·2를 만들었다는 이유만으로 각각에 1/3을 새로 배정하지는 않는다. 이 사례에서는 1이 되는 두 기록의 비중을 합쳐 1/2로 유지해야 한다.</p>
@@ -124,7 +124,7 @@ assumptions={["유한 표본공간의 합이다. 일반 이산 변수의 유한 
 formula={String.raw`\mathbb E[aX+bY]=a\mathbb E[X]+b\mathbb E[Y]`}
 annotatedFormula={String.raw`\begin{gathered}\mathbb E[aX+bY]=\sum_\omega\bigl(aX(\omega)+bY(\omega)\bigr)P(\{\omega\})\\=a\underbrace{\sum_\omega X(\omega)P(\{\omega\})}_{\mathbb E[X]}+b\underbrace{\sum_\omega Y(\omega)P(\{\omega\})}_{\mathbb E[Y]}\\\mathbb E[2X+3Y]=2\cdot1+3\cdot1=5\end{gathered}`}
 mobileFormula={String.raw`\begin{gathered}\mathbb E[aX+bY]\\[8pt]=\sum_\omega(aX(\omega){+}bY(\omega))\\[3pt]{}\qquad\cdot P(\{\omega\})\\[8pt]=a\underbrace{\sum_\omega X(\omega)P(\{\omega\})}_{\mathbb E[X]}\\[8pt]{}+b\underbrace{\sum_\omega Y(\omega)P(\{\omega\})}_{\mathbb E[Y]}\\[8pt]\mathbb E[2X+3Y]\\[4pt]=2\cdot1+3\cdot1=5\end{gathered}`}
-operations={[{expression:String.raw`\mathbb E[2X+3]=2\mathbb E[X]+3=5`,annotation:["상수 3은 어느 기록에서도 같고 전체 비중의 합은 1이므로 평균도 3이다."]}]}
+operations={[{expression:String.raw`\begin{gathered}\mathbb E[2X+3]\\[4pt]=2\mathbb E[X]+3=5\end{gathered}`,annotation:["상수 3은 어느 기록에서도 같고 전체 비중의 합은 1이므로 평균도 3이다."]}]}
 terms={[{symbol:"a,b",name:"고정된 배수",description:"결과에 따라 바뀌지 않는 상수다."}]}
 assumptions={["관련 변수의 절댓값 기댓값이 유한하다.","X와 Y의 독립은 필요하지 않다. 결과에 따라 바뀌는 계수를 그대로 밖으로 꺼내지는 않는다."]} interpretation="유한한 표에서는 각 행의 덧셈을 두 열의 합으로 분배하는 대수다. 일반 경우에도 적분 가능성이라는 조건 아래 같은 선형성을 쓴다." />
 <p>MIT 강의 7의 PDF 1쪽 오른쪽 아래는 E[g(X,Y)]=ΣₓΣᵧg(x,y)pₓ,ᵧ(x,y)와 합의 기댓값을 함께 적어 두었다. 우리 값의 쌍은 (2,0), (1,1), (0,2)이며 비중은 1/4,1/2,1/4이다. g(x,y)=2x+3y를 넣으면 4×1/4+5×1/2+6×1/4=5가 된다.</p>
@@ -147,7 +147,7 @@ assumptions={["관련 변수의 절댓값 기댓값이 유한하다.","X와 Y의
 formula={String.raw`\mathbb E[X^2]-(\mathbb E[X])^2=\mathbb E[(X-\mathbb E[X])^2]\ge0`}
 annotatedFormula={String.raw`\begin{gathered}\mathbb E[X^2]-(\mathbb E[X])^2=\underbrace{\mathbb E[(X-\mathbb E[X])^2]}_{\text{평균에서의 제곱 거리}}\ge0\\\mathbb E[X^2]=\frac32,\quad (\mathbb E[X])^2=1\\\frac14(2-1)^2+\frac12(1-1)^2+\frac14(0-1)^2=\frac12\end{gathered}`}
 mobileFormula={String.raw`\begin{gathered}\mathbb E[X^2]-(\mathbb E[X])^2\\[8pt]=\underbrace{\mathbb E[(X-\mathbb E[X])^2]}_{\text{제곱 거리의 평균}}\ge0\\[8pt]\mathbb E[X^2]=\frac32,\quad(\mathbb E[X])^2=1\\[8pt]\tfrac14(2-1)^2+\tfrac12(1-1)^2\\[8pt]{}+\tfrac14(0-1)^2=\tfrac12\end{gathered}`}
-operations={[{expression:String.raw`\mathbb E[X^2-2\mu X+\mu^2]=\mathbb E[X^2]-2\mu^2+\mu^2`,annotation:["μ=E[X]를 상수로 두고 제곱을 펼친 뒤 선형성을 쓴다."]}]}
+operations={[{expression:String.raw`\begin{gathered}\mathbb E[X^2-2\mu X+\mu^2]\\[4pt]=\mathbb E[X^2]-2\mu^2+\mu^2\end{gathered}`,annotation:["μ=E[X]를 상수로 두고 제곱을 펼친 뒤 선형성을 쓴다."]}]}
 terms={[{symbol:"μ",name:"평균",description:"기록에 따라 변하는 X와 달리 이 분포에서 정해진 숫자다."},{symbol:"분산",name:"평균에서의 제곱 거리",description:"다음 글에서 표본 추정과 연결할 양이다."}]}
 assumptions={["E[X²]가 유한하다.","등호는 X가 확률 1로 같은 상수일 때 성립한다. 모든 경우에 두 계산이 다르다고 쓰지 않는다."]} interpretation="앞면 수가 항상 1인 별도 모형에서는 두 값이 모두 1이다. 비선형 변환을 일반적으로 교환할 수 없다는 말과 언제나 부등하다는 말은 다르다." />
 </section>

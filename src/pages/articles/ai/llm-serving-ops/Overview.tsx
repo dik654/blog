@@ -43,7 +43,7 @@ export default function Overview() {
 T_{\mathrm{TTFT}}={}&T_{\mathrm{ingress}}+T_{\mathrm{route}}\\
 &+T_{\mathrm{queue}}+T_{\mathrm{prefill}}+T_{\mathrm{first\ emit}}
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}T_{\mathrm{TTFT}}={}&\underbrace{T_{\mathrm{ingress}}+T_{\mathrm{route}}}_{\text{gateway: 인증·backend 선택}}\\&+\underbrace{T_{\mathrm{queue}}+T_{\mathrm{prefill}}}_{\text{runtime: 대기·prompt 처리}}+\underbrace{T_{\mathrm{first\ emit}}}_{\text{첫 token 전송}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}T_{\mathrm{TTFT}}={}&\underbrace{T_{\mathrm{ingress}}+T_{\mathrm{route}}}_{\text{gateway: 인증·backend 선택}}\\&+\underbrace{T_{\mathrm{queue}}+T_{\mathrm{prefill}}}_{\text{runtime: 대기·prompt 처리}}+\underbrace{T_{\mathrm{first\ emit}}}_{\text{첫 token 전송}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}T_{\mathrm{TTFT}}={}\\[8pt]\underbrace{T_{\mathrm{ingress}}+T_{\mathrm{route}}}_{\substack{\text{gateway:}\\[2pt]\text{인증·backend 선택}}}\\[9pt]+\underbrace{T_{\mathrm{queue}}+T_{\mathrm{prefill}}}_{\substack{\text{runtime:}\\[2pt]\text{대기·prompt 처리}}}\\[8pt]+\underbrace{T_{\mathrm{first\ emit}}}_{\text{첫 token 전송}}\end{gathered}`}
         operations={[
           { expression: String.raw`T_{\mathrm{ingress}}+T_{\mathrm{route}}`, annotation: ["인증·rate limit·parsing과", "backend 선택에 쓴 gateway 쪽 시간"] },
           { expression: String.raw`T_{\mathrm{queue}}+T_{\mathrm{prefill}}`, annotation: ["runtime에서 schedule을 기다린 시간과", "prompt를 처리해 첫 decode를 준비한 시간", "queue만 늘면 capacity 문제다"] },
@@ -96,7 +96,7 @@ T_{\mathrm{TTFT}}={}&T_{\mathrm{ingress}}+T_{\mathrm{route}}\\
           </>
         }
         formula={String.raw`T_{\mathrm{complete}}=T_{\mathrm{TTFT}}+\sum_{i=2}^{N_{\mathrm{out}}}\Delta t_i+T_{\mathrm{tail}}`}
-        annotatedFormula={String.raw`T_{\mathrm{complete}}=\underbrace{T_{\mathrm{TTFT}}}_{\text{첫 글자까지}}+\underbrace{\sum_{i=2}^{N_{\mathrm{out}}}\Delta t_i}_{\text{token 간격 누적}}+\underbrace{T_{\mathrm{tail}}}_{\text{usage·종료 전달}}`}
+        annotatedFormula={String.raw`T_{\mathrm{complete}}=\underbrace{T_{\mathrm{TTFT}}}_{\text{첫 글자까지}}+\underbrace{\sum_{i=2}^{N_{\mathrm{out}}}\Delta t_i}_{\text{token 간격 누적}}+\underbrace{T_{\mathrm{tail}}}_{\text{usage·종료 전달}}`} mobileFormula={String.raw`\begin{gathered}T_{\mathrm{complete}}=\underbrace{T_{\mathrm{TTFT}}}_{\text{첫 글자까지}}\\[9pt]+\underbrace{\sum_{i=2}^{N_{\mathrm{out}}}\Delta t_i}_{\substack{\text{token 간격}\\[2pt]\text{누적}}}\\[9pt]+\underbrace{T_{\mathrm{tail}}}_{\substack{\text{usage·종료}\\[2pt]\text{전달}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\sum_{i=2}^{N_{\mathrm{out}}}\Delta t_i`, annotation: ["둘째 token부터 마지막까지 간격을 더한다", "긴 답변일수록 이 TPOT 누적이 지배하고", "평균만 적으면 tail stall이 숨는다"] },
           { expression: String.raw`T_{\mathrm{tail}}`, annotation: ["마지막 token 뒤 finish reason,", "usage, connection close까지의 시간"] },

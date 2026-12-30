@@ -40,7 +40,7 @@ export default function Encoding() {
           </>
         }
         formula={String.raw`\begin{aligned}z_j={}&E_{\mathrm{type}}[a_j]+W_{\mathrm{num}}u_j\\&+p_j+g_{\psi}(\Delta t_j),\\z_j\in{}&\mathbb R^d.\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}z_j={}&\underbrace{E_{\mathrm{type}}[a_j]}_{\text{event 종류}}+\underbrace{W_{\mathrm{num}}u_j}_{\text{amount 등 수치}}\\&+\underbrace{p_j}_{\text{몇 번째인가}}+\underbrace{g_{\psi}(\Delta t_j)}_{\text{얼마나 흘렀나}},\\z_j\in{}&\underbrace{\mathbb R^d}_{\text{같은 hidden width}}.\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}z_j={}&\underbrace{E_{\mathrm{type}}[a_j]}_{\text{event 종류}}+\underbrace{W_{\mathrm{num}}u_j}_{\text{amount 등 수치}}\\&+\underbrace{p_j}_{\text{몇 번째인가}}+\underbrace{g_{\psi}(\Delta t_j)}_{\text{얼마나 흘렀나}},\\z_j\in{}&\underbrace{\mathbb R^d}_{\text{같은 hidden width}}.\end{aligned}`} mobileFormula={String.raw`\begin{gathered}z_j={}\underbrace{E_{\mathrm{type}}[a_j]}_{\text{event 종류}}+\underbrace{W_{\mathrm{num}}u_j}_{\substack{\text{amount 등}\\[2pt]\text{수치}}}\\[9pt]{}+\underbrace{p_j}_{\text{몇 번째인가}}+\underbrace{g_{\psi}(\Delta t_j)}_{\text{얼마나 흘렀나}},\\[9pt]z_j\in{}\underbrace{\mathbb R^d}_{\text{같은 hidden width}}.\end{gathered}`}
         operations={[
           {
             expression: String.raw`E_{\mathrm{type}}[a_j]+W_{\mathrm{num}}u_j`,

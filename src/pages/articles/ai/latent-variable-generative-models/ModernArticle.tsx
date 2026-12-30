@@ -143,7 +143,7 @@ export default function LatentVariableGenerativeModelsArticle() {
 p_\theta(x)&=\underbrace{\int p_\theta(x,z)\,dz}_{\text{직접 계산 불가능한 marginal}}\\
 &=\underbrace{\mathbb E_{q(z\mid x)}\!\Big[\frac{p_\theta(x,z)}{q(z\mid x)}\Big]}_{\text{q로 곱하고 나눠 적분을 기댓값으로 재작성}}\\
 \log p_\theta(x)&\ge\underbrace{\mathbb E_{q(z\mid x)}\!\Big[\log\frac{p_\theta(x,z)}{q(z\mid x)}\Big]}_{\text{log가 concave — Jensen 부등식으로 log를 기댓값 안으로 내림}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}p_\theta(x)=\underbrace{\int p_\theta(x,z)\,dz}_{\substack{\text{직접 계산 불가능한}\\[2pt]\text{marginal}}}\\[10pt]=\underbrace{\mathbb E_{q(z\mid x)}\!\Big[\frac{p_\theta(x,z)}{q(z\mid x)}\Big]}_{\substack{\text{q로 곱하고 나눠}\\[2pt]\text{적분을 기댓값으로 재작성}}}\\[10pt]\log p_\theta(x)\\[8pt]\ge\underbrace{\mathbb E_{q(z\mid x)}\!\Big[\log\frac{p_\theta(x,z)}{q(z\mid x)}\Big]}_{\substack{\text{log가 concave —}\\[2pt]\text{Jensen 부등식으로}\\[2pt]\text{log를 기댓값 안으로 내림}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\int p_\theta(x,z)\,dz`,
@@ -195,7 +195,7 @@ p_\theta(x)&=\underbrace{\int p_\theta(x,z)\,dz}_{\text{직접 계산 불가능�
             </p>
           }
           formula={String.raw`\begin{aligned}G(x)&=D_{\mathrm{KL}}(q_\phi\Vert p_\theta)\\\log p_\theta(x)&=\mathcal L_{\mathrm{ELBO}}(x)+G(x)\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}q&=q_\phi(z\mid x)\\R(x)&=\underbrace{\mathbb E_q[\log p_\theta(x\mid z)]}_{\text{x 설명의 평균}}\\K(x)&=\underbrace{D_{\mathrm{KL}}(q\Vert p(z))}_{\text{prior 이탈 비용}}\\\mathcal L_{\mathrm{ELBO}}&=\underbrace{R(x)-K(x)}_{\text{설명 점수에서 비용을 뺌}}\\G(x)&=\underbrace{D_{\mathrm{KL}}(q\Vert p_\theta(z\mid x))}_{\text{posterior 근사 오차}}\\\log p_\theta(x)&=\underbrace{\mathcal L_{\mathrm{ELBO}}+G(x)}_{\text{gap을 더해 evidence 복원}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}q&=q_\phi(z\mid x)\\R(x)&=\underbrace{\mathbb E_q[\log p_\theta(x\mid z)]}_{\text{x 설명의 평균}}\\K(x)&=\underbrace{D_{\mathrm{KL}}(q\Vert p(z))}_{\text{prior 이탈 비용}}\\\mathcal L_{\mathrm{ELBO}}&=\underbrace{R(x)-K(x)}_{\text{설명 점수에서 비용을 뺌}}\\G(x)&=\underbrace{D_{\mathrm{KL}}(q\Vert p_\theta(z\mid x))}_{\text{posterior 근사 오차}}\\\log p_\theta(x)&=\underbrace{\mathcal L_{\mathrm{ELBO}}+G(x)}_{\text{gap을 더해 evidence 복원}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}q&=q_\phi(z\mid x)\\[7pt]R(x)&=\underbrace{\mathbb E_q[\log p_\theta(x\mid z)]}_{\text{x 설명의 평균}}\\[7pt]K(x)&=\underbrace{D_{\mathrm{KL}}(q\Vert p(z))}_{\text{prior 이탈 비용}}\\[7pt]\mathcal L_{\mathrm{ELBO}}&=\underbrace{R(x)-K(x)}_{\substack{\text{설명 점수에서}\\[2pt]\text{비용을 뺌}}}\\[7pt]G(x)&=\underbrace{D_{\mathrm{KL}}(q\Vert p_\theta(z\mid x))}_{\text{posterior 근사 오차}}\\[7pt]\log p_\theta(x)&=\underbrace{\mathcal L_{\mathrm{ELBO}}+G(x)}_{\substack{\text{gap을 더해}\\[2pt]\text{evidence 복원}}}\end{aligned}`}
           operations={[
             {
               expression: String.raw`\mathbb E_q[\log p(x\mid z)]`,

@@ -50,7 +50,7 @@ export default function Lag() {
           </>
         }
         formula={String.raw`\operatorname{lag}_k(i,n)=y_{i,n-k},\qquad \Delta_k y_{i,n}=y_{i,n}-y_{i,n-k}`}
-        annotatedFormula={String.raw`\operatorname{lag}_k(i,n)=\underbrace{y_{i,n-k}}_{\text{같은 entity k칸 앞 값}},\qquad \Delta_k y_{i,n}=\underbrace{y_{i,n}-y_{i,n-k}}_{\text{k step 사이 변화}}`}
+        annotatedFormula={String.raw`\operatorname{lag}_k(i,n)=\underbrace{y_{i,n-k}}_{\text{같은 entity k칸 앞 값}},\qquad \Delta_k y_{i,n}=\underbrace{y_{i,n}-y_{i,n-k}}_{\text{k step 사이 변화}}`} mobileFormula={String.raw`\begin{gathered}\operatorname{lag}_k(i,n)=\underbrace{y_{i,n-k}}_{\text{같은 entity k칸 앞 값}},\\[8pt]\Delta_k y_{i,n}=\underbrace{y_{i,n}-y_{i,n-k}}_{\text{k step 사이 변화}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\operatorname{lag}_k(i,n)=y_{i,n-k}`,

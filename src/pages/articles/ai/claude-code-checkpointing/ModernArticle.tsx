@@ -79,6 +79,7 @@ export default function ClaudeCodeCheckpointingArticle() {
           }
           formula={String.raw`R=E_{file}\cap T_{direct},\quad E_{remote}\cap R=\varnothing`}
           annotatedFormula={String.raw`\begin{aligned}R&=\underbrace{E_{file}\cap T_{direct}}_{\text{file effect 중 tracker가 기록한 것}}\\E_{remote}\cap R&=\underbrace{\varnothing}_{\text{remote effect는 rewind 밖}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}R=\underbrace{E_{file}\cap T_{direct}}_{\substack{\text{file effect 중}\\[2pt]\text{tracker가 기록한 것}}}\\[9pt]E_{remote}\cap R=\underbrace{\varnothing}_{\substack{\text{remote effect는}\\[2pt]\text{rewind 밖}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`E_{file}\cap T_{direct}`,

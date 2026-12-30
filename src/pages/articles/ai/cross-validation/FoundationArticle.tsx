@@ -29,7 +29,7 @@ export default function Article() { return <div className="space-y-16"><section 
             학습 절차 A는 training sample D를 model로 바꾼다. 배포 분포에서 새로 뽑은 Z에 그 model을 적용해 loss를 계산하고, D와 Z가 달라지는 경우를 모두 평균낸다.
           </p>}
           formula={String.raw`R_{\mathrm{deploy}}(A)=\mathbb E_{D,Z}[\ell(A(D),Z)]`}
-          annotatedFormula={String.raw`\begin{aligned}f_D&=\underbrace{A(D)}_{\text{training data로 model을 학습}}\\e_{D,Z}&=\underbrace{\ell(f_D,Z)}_{\text{새 배포 단위에서 실패를 측정}}\\R_{\mathrm{deploy}}(A)&=\underbrace{\mathbb E_{D,Z}[e_{D,Z}]}_{\text{D와 Z의 변동을 평균}} \end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}f_D&=\underbrace{A(D)}_{\text{training data로 model을 학습}}\\e_{D,Z}&=\underbrace{\ell(f_D,Z)}_{\text{새 배포 단위에서 실패를 측정}}\\R_{\mathrm{deploy}}(A)&=\underbrace{\mathbb E_{D,Z}[e_{D,Z}]}_{\text{D와 Z의 변동을 평균}} \end{aligned}`} mobileFormula={String.raw`\begin{gathered}f_D=\underbrace{A(D)}_{\substack{\text{training data로}\\[2pt]\text{model을 학습}}}\\[9pt]e_{D,Z}=\underbrace{\ell(f_D,Z)}_{\substack{\text{새 배포 단위에서}\\[2pt]\text{실패를 측정}}}\\[9pt]R_{\mathrm{deploy}}(A)=\underbrace{\mathbb E_{D,Z}[e_{D,Z}]}_{\substack{\text{D와 Z의}\\[2pt]\text{변동을 평균}}}\end{gathered}`}
           operations={[
             { expression: String.raw`A(D)`, annotation: ["training sample을 입력해", "평가할 model을 생성"] },
             { expression: String.raw`\ell(f_D,Z)`, annotation: ["새 배포 단위의 prediction을", "업무 loss로 변환"] },

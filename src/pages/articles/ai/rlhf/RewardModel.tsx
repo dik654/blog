@@ -42,7 +42,7 @@ p_+
  &=\underbrace{-\log p_+}_{\text{chosen 확률이 낮을수록 큰 벌점}}\\
 \mathcal L_{RM}
  &=\underbrace{\mathbb E_{\mathcal D}[\ell_{RM}]}_{\text{수집한 모든 pair에서 평균}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\Delta r  =\underbrace{r_\phi(x,y_+)}_{\text{chosen 점수}}   -\underbrace{r_\phi(x,y_-)}_{\text{rejected 점수}}\\[8pt]p_+  =\underbrace{\sigma(\Delta r)}_{\substack{\text{점수 차이를}\\[2pt]\text{선택 확률로}}}\\[8pt]\ell_{RM}  =\underbrace{-\log p_+}_{\substack{\text{chosen 확률이}\\[2pt]\text{낮을수록 큰 벌점}}}\\[8pt]\mathcal L_{RM}  =\underbrace{\mathbb E_{\mathcal D}[\ell_{RM}]}_{\substack{\text{수집한 모든}\\[2pt]\text{pair에서 평균}}}\end{gathered}`}
         operations={[
           { expression: String.raw`r_\phi(x,y_+)-r_\phi(x,y_-)`, annotation: ["절대 점수 원점을 없애고", "두 response의 상대 순서만 남김"] },
           { expression: String.raw`\sigma(\Delta r)`, annotation: ["무한 범위 score gap을", "0~1 pairwise probability로 변환"] },

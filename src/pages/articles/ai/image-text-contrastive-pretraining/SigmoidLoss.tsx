@@ -34,7 +34,7 @@ export default function SigmoidLoss({ onCodeRef }: { onCodeRef: (key: string, re
         question="정규화 없이 각 칸을 어떻게 학습시킬까?"
         idea="대각선은 양성, 나머지는 음성인 이진 라벨을 만들고 칸마다 로지스틱 손실을 건다."
         formula={String.raw`\mathcal{L} = -\frac{1}{N}\sum_{i=1}^{N}\sum_{j=1}^{N}\log\sigma\left(z_{ij}\left(t\,s_{ij} + b\right)\right)`}
-        annotatedFormula={String.raw`\mathcal{L} = -\frac{1}{N}\sum_{i}\sum_{j}\log\sigma\Big(\underbrace{z_{ij}}_{\text{대각 }+1,\ \text{그 외 }-1}\big(\underbrace{t\,s_{ij}}_{\text{온도 적용}} + \underbrace{b}_{\text{편향}}\big)\Big)`}
+        annotatedFormula={String.raw`\mathcal{L} = -\frac{1}{N}\sum_{i}\sum_{j}\log\sigma\Big(\underbrace{z_{ij}}_{\text{대각 }+1,\ \text{그 외 }-1}\big(\underbrace{t\,s_{ij}}_{\text{온도 적용}} + \underbrace{b}_{\text{편향}}\big)\Big)`} mobileFormula={String.raw`\begin{gathered}\mathcal{L} = -\frac{1}{N}\sum_{i}\sum_{j}\log\sigma\Big(\\[8pt]\underbrace{z_{ij}}_{\substack{\text{대각 }+1,\\[2pt]\text{그 외 }-1}}\big(\underbrace{t\,s_{ij}}_{\text{온도 적용}} + \underbrace{b}_{\text{편향}}\big)\Big)\end{gathered}`}
         operations={[
           {
             expression: String.raw`z_{ij}`,

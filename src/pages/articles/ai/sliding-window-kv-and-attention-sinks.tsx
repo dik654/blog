@@ -120,7 +120,7 @@ export default function SlidingWindowKvAndAttentionSinksArticle() {
             question="분모에 sink 항이 있으면 token들이 받는 attention 무게는 어떻게 바뀔까?"
             idea="sink 항은 value를 섞지 않는 자리다. 볼 token이 없을 때 남는 무게를 그곳으로 보낼 수 있다."
             formula={"a_i=\\frac{e^{s_i}}{e^{b}+\\sum_{j\\in\\mathcal{W}}e^{s_j}}"}
-            annotatedFormula={"a_i=\\frac{\\overbrace{e^{s_i}}^{\\text{token }i\\text{의 점수}}}{\\underbrace{e^{b}}_{\\text{sink 항: value 없음}}+\\underbrace{\\sum_{j\\in\\mathcal{W}}e^{s_j}}_{\\text{창 안 token 점수의 합}}}"}
+            annotatedFormula={"a_i=\\frac{\\overbrace{e^{s_i}}^{\\text{token }i\\text{의 점수}}}{\\underbrace{e^{b}}_{\\text{sink 항: value 없음}}+\\underbrace{\\sum_{j\\in\\mathcal{W}}e^{s_j}}_{\\text{창 안 token 점수의 합}}}"} mobileFormula={String.raw`\begin{gathered}a_i=\frac{\overbrace{e^{s_i}}^{\text{token }i\text{의 점수}}}{\underbrace{e^{b}}_{\substack{\text{sink 항:}\\[2pt]\text{value 없음}}}+\underbrace{\sum_{j\in\mathcal{W}}e^{s_j}}_{\substack{\text{창 안 token}\\[2pt]\text{점수의 합}}}}\end{gathered}`}
             operations={[
               { expression: "\\sum_{j\\in\\mathcal{W}}e^{s_j}", annotation: ["점수가 모두 0인 네 token이면", "e⁰ × 4 = 4다."] },
               { expression: "e^{b}", annotation: ["b = 2이면 7.39다.", "b를 빼면 일반 softmax다."] },

@@ -156,7 +156,7 @@ export default function DomainAdaptationDecisionArticle() {
             </p>
           )}
           formula={String.raw`\mathcal E=\{a:H(a)=1,\Delta_t(a)\ge g_{\min},\Delta_g(a)\ge-\varepsilon,C(a)\le B\},\qquad a^*=\operatorname*{arg\,min}_{a\in\mathcal E}C(a)`}
-          annotatedFormula={String.raw`\begin{aligned}\mathcal H&=\underbrace{\{a:H(a)=1\}}_{\text{현재 근거를 반환하는 후보}}\\\mathcal Q&=\underbrace{\{a\in\mathcal H:\Delta_t(a)\ge g_{\min},\Delta_g(a)\ge-\varepsilon\}}_{\text{target·회귀 조건 통과}}\\\mathcal E&=\underbrace{\{a\in\mathcal Q:C(a)\le B\}}_{\text{예산 안의 후보}}\\a^*&=\underbrace{\operatorname*{arg\,min}_{a\in\mathcal E}C(a)}_{\text{통과 후보 중 가장 작은 비용}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\mathcal H&=\underbrace{\{a:H(a)=1\}}_{\text{현재 근거를 반환하는 후보}}\\\mathcal Q&=\underbrace{\{a\in\mathcal H:\Delta_t(a)\ge g_{\min},\Delta_g(a)\ge-\varepsilon\}}_{\text{target·회귀 조건 통과}}\\\mathcal E&=\underbrace{\{a\in\mathcal Q:C(a)\le B\}}_{\text{예산 안의 후보}}\\a^*&=\underbrace{\operatorname*{arg\,min}_{a\in\mathcal E}C(a)}_{\text{통과 후보 중 가장 작은 비용}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mathcal H=\underbrace{\{a:H(a)=1\}}_{\text{현재 근거를 반환하는 후보}}\\[9pt]\mathcal Q=\underbrace{\begin{gathered}\{a\in\mathcal H:\\[8pt]\Delta_t(a)\ge g_{\min},\\[8pt]\Delta_g(a)\ge-\varepsilon\}\end{gathered}}_{\text{target·회귀 조건 통과}}\\[9pt]\mathcal E=\underbrace{\{a\in\mathcal Q:C(a)\le B\}}_{\text{예산 안의 후보}}\\[9pt]a^*=\underbrace{\operatorname*{arg\,min}_{a\in\mathcal E}C(a)}_{\text{통과 후보 중 가장 작은 비용}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`H(a)=1`,

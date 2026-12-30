@@ -84,7 +84,7 @@ export default function PrefixCaching({ onCodeRef }: { onCodeRef: (key: string, 
           </>
         }
         formula={String.raw`H_i=\operatorname{Hash}\!\left(H_{i-1},\;x_i,\;e_i\right)`}
-        annotatedFormula={String.raw`H_i=\operatorname{Hash}\!\left(\underbrace{H_{i-1}}_{\text{앞 prefix 전체}},\;\underbrace{x_i}_{\text{이 block 16 token}},\;\underbrace{e_i}_{\text{adapter·image·salt}}\right)`}
+        annotatedFormula={String.raw`H_i=\operatorname{Hash}\!\left(\underbrace{H_{i-1}}_{\text{앞 prefix 전체}},\;\underbrace{x_i}_{\text{이 block 16 token}},\;\underbrace{e_i}_{\text{adapter·image·salt}}\right)`} mobileFormula={String.raw`\begin{gathered}H_i\\[8pt]=\operatorname{Hash}\!\left(\begin{gathered}\underbrace{H_{i-1}}_{\text{앞 prefix 전체}},\\[8pt]\underbrace{x_i}_{\text{이 block 16 token}},\\[8pt]\underbrace{e_i}_{\text{adapter·image·salt}}\end{gathered}\right)\end{gathered}`}
         operations={[
           { expression: String.raw`\operatorname{Hash}\!\left(H_{i-1},\;x_i,\;e_i\right)`, annotation: ["parent hash를 넣으므로 같은 16 token이라도","앞 문맥이 다르면 key가 달라 hit가 아니다.","LoRA·image·tenant salt가 다르면 e_i로 갈라진다"] },
         ]}

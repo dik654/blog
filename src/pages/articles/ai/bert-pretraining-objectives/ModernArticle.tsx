@@ -89,7 +89,7 @@ export default function BertObjectivesArticle() {
               annotation: ["실수 score를", "0과 1 사이 확률로 변환"],
             },
             {
-              expression: String.raw`-y\log p-(1-y)\log(1-p)`,
+              expression: String.raw`\begin{gathered}-y\log p\\[8pt]{}-(1-y)\log(1-p)\end{gathered}`,
               annotation: [
                 "정답 branch의 log probability만",
                 "binary NLL로 선택",

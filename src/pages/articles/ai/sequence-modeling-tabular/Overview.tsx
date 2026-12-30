@@ -52,7 +52,7 @@ export default function Overview() {
           </>
         }
         formula={String.raw`\begin{aligned}\mathcal H_{i,c}&=\{e:e.\mathrm{entity}=i,\ t^{\mathrm{avail}}_e\le c\},\\S_{i,c}&=\operatorname{sort}_{(t^{\mathrm{event}},k_{\mathrm{tie}})}(\mathcal H_{i,c}),\\S_{i,c}&=(e_1,\ldots,e_{L_{i,c}}).\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\mathcal H_{i,c}&=\{e:\underbrace{e.\mathrm{entity}=i}_{\text{같은 entity}},\ \underbrace{t^{\mathrm{avail}}_e\le c}_{\text{예측 시점에 알던 것}}\},\\S_{i,c}&=\underbrace{\operatorname{sort}_{(t^{\mathrm{event}},k_{\mathrm{tie}})}}_{\text{시간순, 동률은 tie key}}(\mathcal H_{i,c}),\\S_{i,c}&=(e_1,\ldots,\underbrace{e_{L_{i,c}}}_{\text{길이는 행마다 다름}}).\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\mathcal H_{i,c}&=\{e:\underbrace{e.\mathrm{entity}=i}_{\text{같은 entity}},\ \underbrace{t^{\mathrm{avail}}_e\le c}_{\text{예측 시점에 알던 것}}\},\\S_{i,c}&=\underbrace{\operatorname{sort}_{(t^{\mathrm{event}},k_{\mathrm{tie}})}}_{\text{시간순, 동률은 tie key}}(\mathcal H_{i,c}),\\S_{i,c}&=(e_1,\ldots,\underbrace{e_{L_{i,c}}}_{\text{길이는 행마다 다름}}).\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mathcal H_{i,c}=\{e:\underbrace{e.\mathrm{entity}=i}_{\text{같은 entity}},\\[8pt]\underbrace{t^{\mathrm{avail}}_e\le c}_{\text{예측 시점에 알던 것}}\},\\[9pt]S_{i,c}=\underbrace{\operatorname{sort}_{(t^{\mathrm{event}},k_{\mathrm{tie}})}}_{\substack{\text{시간순, 동률은}\\[2pt]\text{tie key}}}(\mathcal H_{i,c}),\\[9pt]S_{i,c}=(e_1,\ldots,\underbrace{e_{L_{i,c}}}_{\substack{\text{길이는 행마다}\\[2pt]\text{다름}}}).\end{gathered}`}
         operations={[
           {
             expression: String.raw`t^{\mathrm{avail}}_e\le c`,

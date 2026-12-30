@@ -152,7 +152,7 @@ export default function SupervisedContrastiveArticle() {
             </p>
           )}
           formula={String.raw`\mathcal L^{sup}_{out,i}=-\frac{1}{|P(i)|}\sum_{p\in P(i)}\log\frac{\exp(z_i\cdot z_p/\tau)}{\sum_{a\in A(i)}\exp(z_i\cdot z_a/\tau)}`}
-          annotatedFormula={String.raw`\begin{aligned}P(i)&=\underbrace{\{p\in A(i):y_p=y_i\}}_{\text{self를 뺀 same-label positive}}\\Z_i&=\underbrace{\sum_{a\in A(i)}\exp(z_i\cdot z_a/\tau)}_{\text{positive와 negative를 합친 공통 분모}}\\\mathcal L^{sup}_{out,i}&=\underbrace{-\frac{1}{|P(i)|}\sum_{p\in P(i)}\log\frac{\exp(z_i\cdot z_p/\tau)}{Z_i}}_{\text{positive별 negative log-probability의 평균}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}P(i)&=\underbrace{\{p\in A(i):y_p=y_i\}}_{\text{self를 뺀 same-label positive}}\\Z_i&=\underbrace{\sum_{a\in A(i)}\exp(z_i\cdot z_a/\tau)}_{\text{positive와 negative를 합친 공통 분모}}\\\mathcal L^{sup}_{out,i}&=\underbrace{-\frac{1}{|P(i)|}\sum_{p\in P(i)}\log\frac{\exp(z_i\cdot z_p/\tau)}{Z_i}}_{\text{positive별 negative log-probability의 평균}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}P(i)=\underbrace{\{p\in A(i):y_p=y_i\}}_{\substack{\text{self를 뺀}\\[2pt]\text{same-label positive}}}\\[9pt]Z_i=\underbrace{\sum_{a\in A(i)}\exp(z_i\cdot z_a/\tau)}_{\substack{\text{positive와 negative를}\\[2pt]\text{합친 공통 분모}}}\\[9pt]\mathcal L^{sup}_{out,i}\\[8pt]=\underbrace{\begin{gathered}-\frac{1}{|P(i)|}\sum_{p\in P(i)}\\[8pt]\log\frac{\exp(z_i\cdot z_p/\tau)}{Z_i}\end{gathered}}_{\substack{\text{positive별 negative}\\[2pt]\text{log-probability의 평균}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\{p\in A(i):y_p=y_i\}`,
@@ -264,7 +264,7 @@ export default function SupervisedContrastiveArticle() {
             </p>
           )}
           formula={String.raw`X^{out}_{ip}=\frac{1}{|P(i)|},\qquad X^{in}_{ip}=\frac{\exp(z_i\cdot z_p/\tau)}{\sum_{p'\in P(i)}\exp(z_i\cdot z_{p'}/\tau)}`}
-          annotatedFormula={String.raw`\begin{aligned}X^{out}_{ip}&=\underbrace{\frac{1}{|P(i)|}}_{\text{모든 positive에 같은 target weight}}\\X^{in}_{ip}&=\underbrace{\frac{\exp(z_i\cdot z_p/\tau)}{\sum_{p'\in P(i)}\exp(z_i\cdot z_{p'}/\tau)}}_{\text{현재 positive similarity 비율의 target weight}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}X^{out}_{ip}&=\underbrace{\frac{1}{|P(i)|}}_{\text{모든 positive에 같은 target weight}}\\X^{in}_{ip}&=\underbrace{\frac{\exp(z_i\cdot z_p/\tau)}{\sum_{p'\in P(i)}\exp(z_i\cdot z_{p'}/\tau)}}_{\text{현재 positive similarity 비율의 target weight}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}X^{out}_{ip}=\underbrace{\frac{1}{|P(i)|}}_{\substack{\text{모든 positive에}\\[2pt]\text{같은 target weight}}}\\[9pt]X^{in}_{ip}\\[8pt]=\underbrace{\frac{\exp(z_i\cdot z_p/\tau)}{\sum_{p'\in P(i)}\exp(z_i\cdot z_{p'}/\tau)}}_{\substack{\text{현재 positive similarity}\\[2pt]\text{비율의 target weight}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\frac{1}{|P(i)|}`,

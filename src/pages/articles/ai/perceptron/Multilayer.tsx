@@ -43,7 +43,7 @@ export default function Multilayer() {
           </>
         }
         formula={String.raw`f(x)=W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2)=W'x+b'`}
-        annotatedFormula={String.raw`f(x)=\underbrace{W_2(W_1x+b_1)+b_2}_{\text{아핀 변환 두 층}}=\underbrace{(W_2W_1)x+(W_2b_1+b_2)}_{\text{곱·합으로 정리}}=\underbrace{W'x+b'}_{\text{아핀 변환 하나로 합침}}`}
+        annotatedFormula={String.raw`\begin{aligned}f(x)&=\underbrace{W_2(W_1x+b_1)+b_2}_{\text{아핀 변환 두 층}}\\[12pt]&=\underbrace{(W_2W_1)x+(W_2b_1+b_2)}_{\text{곱·합으로 정리}}\\[12pt]&=\underbrace{W'x+b'}_{\text{아핀 변환 하나로 합침}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}f(x)=\underbrace{W_2(W_1x+b_1)+b_2}_{\text{아핀 변환 두 층}}\\[8pt]=\underbrace{(W_2W_1)x+(W_2b_1+b_2)}_{\text{곱·합으로 정리}}\\[8pt]=\underbrace{W'x+b'}_{\text{아핀 변환 하나로 합침}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`W_2(W_1x+b_1)+b_2`,

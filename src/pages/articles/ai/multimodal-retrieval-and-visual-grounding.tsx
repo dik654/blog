@@ -55,6 +55,7 @@ export default function MultimodalRetrievalAndVisualGroundingArticle() {
           idea="두 벡터를 길이 1로 정규화했다고 가정하면 cosine similarity는 내적과 같다. 같은 계산을 B와 C에도 반복한 뒤 가장 큰 점수를 고르면 된다."
           formula={String.raw`\cos(q,A)=\frac{q\cdot A}{\lVert q\rVert\lVert A\rVert}=1\times0.8+0\times0.6=0.8`}
           annotatedFormula={String.raw`\cos(\underbrace{q}_{(1,0)},\underbrace{A}_{(0.8,0.6)})=\underbrace{0.8}_{\text{세 후보 중 가장 큼}}`}
+          mobileFormula={String.raw`\begin{gathered}\cos(\underbrace{q}_{(1,0)},\underbrace{A}_{(0.8,0.6)})=\underbrace{0.8}_{\substack{\text{세 후보 중}\\[2pt]\text{가장 큼}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\lVert q\rVert=\lVert A\rVert=1`,

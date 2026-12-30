@@ -300,7 +300,7 @@ export default function MixtureOfExpertsArticle() {
           question="한 token의 MoE 출력은 선택된 expert 결과를 어떻게 합치는가?"
           idea={<>Router가 expert별 score를 만든 뒤 상위 k개 index 집합만 남기고, 그 expert 출력에 mixture weight를 곱해 더한다. Dense FFN 하나를 조건부 weighted sum으로 바꾼 셈이다.</>}
           formula={String.raw`y(x)=\sum_{i\in T_k(x)} p_i(x)E_i(x)`}
-          annotatedFormula={String.raw`\underbrace{y(x)}_{\text{residual로 갈 출력}}=\underbrace{\sum_{i\in T_k(x)}}_{\text{고른 k개만 합산}} \underbrace{p_i(x)}_{\text{expert 기여도}}\underbrace{E_i(x)}_{\text{expert FFN 출력}}`}
+          annotatedFormula={String.raw`\underbrace{y(x)}_{\text{residual로 갈 출력}}=\underbrace{\sum_{i\in T_k(x)}}_{\text{고른 k개만 합산}} \underbrace{p_i(x)}_{\text{expert 기여도}}\underbrace{E_i(x)}_{\text{expert FFN 출력}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{y(x)}_{\text{residual로 갈 출력}}\\[8pt]=\underbrace{\sum_{i\in T_k(x)}}_{\substack{\text{고른 k개만}\\[2pt]\text{합산}}} \;\underbrace{p_i(x)}_{\substack{\text{expert}\\[2pt]\text{기여도}}}\;\underbrace{E_i(x)}_{\substack{\text{expert FFN}\\[2pt]\text{출력}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\sum_{i\in T_k(x)}`, annotation: ["Router가 고른 상위 k개 index만 돌므로", "n=8, k=2면 expert FFN 2개만 계산", "나머지 6개는 이 token에서 건너뛴다"] },
             { expression: String.raw`p_i(x)E_i(x)`, annotation: ["선택된 expert 출력에 mixture weight를", "곱해 더하는 조건부 weighted sum", "Dense FFN 하나를 대신한다"] },
@@ -427,7 +427,7 @@ export default function MixtureOfExpertsArticle() {
           question="Batch가 expert에 완전히 균등하게 배정된다면 expert 하나가 받을 assignment는 몇 개인가?"
           idea={<>전체 assignment 수 mk를 n개 expert가 나눈다. 이 값은 balancing의 기준선이지 실제 batch마다 반드시 강제해야 하는 정답은 아니다.</>}
           formula={String.raw`q=\frac{mk}{n},\qquad \rho_{\max}=\frac{\max_i c_i}{q}`}
-          annotatedFormula={String.raw`\underbrace{q}_{\text{균등 load}}=\frac{\overbrace{mk}^{\text{전체 assignment}}}{\underbrace{n}_{\text{expert 수}}},\qquad \underbrace{\rho_{\max}}_{\text{peak 배율}}=\frac{\overbrace{\max_i c_i}^{\text{가장 붐빈 expert}}}{q}`}
+          annotatedFormula={String.raw`\underbrace{q}_{\text{균등 load}}=\frac{\overbrace{mk}^{\text{전체 assignment}}}{\underbrace{n}_{\text{expert 수}}},\qquad \underbrace{\rho_{\max}}_{\text{peak 배율}}=\frac{\overbrace{\max_i c_i}^{\text{가장 붐빈 expert}}}{q}`} mobileFormula={String.raw`\begin{gathered}\underbrace{q}_{\text{균등 load}}=\frac{\overbrace{mk}^{\text{전체 assignment}}}{\underbrace{n}_{\text{expert 수}}},\\[10pt]\underbrace{\rho_{\max}}_{\text{peak 배율}}=\frac{\overbrace{\max_i c_i}^{\text{가장 붐빈 expert}}}{q}\end{gathered}`}
           operations={[
             { expression: String.raw`\frac{mk}{n}`, annotation: ["token마다 k개씩 만든 assignment를", "n개 expert가 똑같이 나눈 기준선", "m=8, k=2, n=4면 q=16/4=4"] },
             { expression: String.raw`\frac{\max_i c_i}{q}`, annotation: ["가장 붐빈 expert가 기준의 몇 배인지", "최대 load 7이면 7/4=1.75배", "이 expert가 step 전체를 늦춘다"] },
@@ -494,7 +494,7 @@ export default function MixtureOfExpertsArticle() {
 f_i&=\underbrace{\frac{1}{T}\sum_x\mathbf{1}[\arg\max_j p_j(x)=i]}_{\text{실제로 expert i에 배정된 token 비율(hard, 미분 불가)}}\\
 P_i&=\underbrace{\frac{1}{T}\sum_x p_i(x)}_{\text{router가 expert i에 준 평균 확률(soft, 미분 가능)}}\\
 L_{\rm aux}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{두 값이 모두 uniform(1/N)일 때 최소화되는 결합 항}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}f_i\\[8pt]=\underbrace{\frac{1}{T}\sum_x\mathbf{1}[\arg\max_j p_j(x){=}i]}_{\substack{\text{실제로 expert i에 배정된}\\[2pt]\text{token 비율(hard, 미분 불가)}}}\\[10pt]P_i=\underbrace{\frac{1}{T}\sum_x p_i(x)}_{\substack{\text{router가 expert i에 준}\\[2pt]\text{평균 확률(soft, 미분 가능)}}}\\[10pt]L_{\rm aux}=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\substack{\text{두 값이 모두}\\[2pt]\text{uniform(1/N)일 때}\\[2pt]\text{최소화되는 결합 항}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\frac{1}{T}\sum_x\mathbf{1}[\cdot]`,
@@ -575,7 +575,7 @@ L_{\rm aux}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{두 값이 모두 
           annotatedFormula={String.raw`\begin{aligned}
             \underbrace{P_{\mathrm{total}}}_{\text{저장량}}&\approx \underbrace{P_{\mathrm{shared}}}_{\text{모든 token 공용}}+\underbrace{nP_e}_{\text{expert 전부}} \\
             \underbrace{P_{\mathrm{active}}}_{\text{token별 경로}}&\approx P_{\mathrm{shared}}+\underbrace{kP_e}_{\text{고른 k개만}}
-          \end{aligned}`}
+          \end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{P_{\mathrm{total}}}_{\text{저장량}}\approx \underbrace{P_{\mathrm{shared}}}_{\substack{\text{모든 token}\\[2pt]\text{공용}}}+\underbrace{nP_e}_{\substack{\text{expert}\\[2pt]\text{전부}}}\\[8pt]\underbrace{P_{\mathrm{active}}}_{\substack{\text{token별}\\[2pt]\text{경로}}}\approx P_{\mathrm{shared}}+\underbrace{kP_e}_{\substack{\text{고른}\\[2pt]\text{k개만}}}\end{gathered}`}
           operations={[
             { expression: String.raw`nP_e`, annotation: ["checkpoint는 routed expert n개를", "모두 저장해야 하므로 n배로 늘어난다", "weight memory는 이 장부에 가깝다"] },
             { expression: String.raw`kP_e`, annotation: ["token 하나는 k개 expert만 지나므로", "n을 키워도 k를 유지하면 경로는 비슷", "다만 active parameter ≠ 실제 FLOPs"] },
@@ -609,7 +609,7 @@ L_{\rm aux}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{두 값이 모두 
           question="Expert parallel 장치 사이로 최소한 어느 정도의 token payload가 이동하는가?"
           idea={<>Token m개를 k개 expert로 복제해 hidden vector를 보내고 결과를 다시 받는다면, routing metadata와 protocol overhead를 빼도 forward payload는 두 방향에서 생긴다.</>}
           formula={String.raw`B_{\mathrm{dispatch+gather}}\gtrsim 2mkdb`}
-          annotatedFormula={String.raw`\underbrace{B_{\mathrm{dispatch+gather}}}_{\text{왕복 payload}}\gtrsim \underbrace{2}_{\text{보내고 받기}}\,\underbrace{mk}_{\text{복제된 token}}\,\underbrace{db}_{\text{vector 하나 byte}}`}
+          annotatedFormula={String.raw`\underbrace{B_{\mathrm{dispatch+gather}}}_{\text{왕복 payload}}\gtrsim \underbrace{2}_{\text{보내고 받기}}\,\underbrace{mk}_{\text{복제된 token}}\,\underbrace{db}_{\text{vector 하나 byte}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{B_{\mathrm{dispatch+gather}}}_{\text{왕복 payload}}\\[8pt]\gtrsim \underbrace{2}_{\substack{\text{보내고}\\[2pt]\text{받기}}}\,\underbrace{mk}_{\substack{\text{복제된}\\[2pt]\text{token}}}\,\underbrace{db}_{\substack{\text{vector 하나}\\[2pt]\text{byte}}}\end{gathered}`}
           operations={[
             { expression: String.raw`2mkdb`, annotation: ["token m개를 k개 expert로 복제해 보내고", "결과를 다시 받으니 두 방향 payload", "2·2048·2·4096·2 byte ≈ 64 MiB"] },
             { expression: String.raw`\gtrsim`, annotation: ["metadata·padding·protocol을 뺀 하한", "실제 wire traffic과 시간은 더 크다"] },

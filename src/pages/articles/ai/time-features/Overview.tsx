@@ -55,7 +55,7 @@ export default function Overview() {
           </>
         }
         formula={String.raw`\hat y_{i,c,h}=f_{\theta}\!\left(\Phi\!\left(\{r: r.\mathrm{entity}=i,\ r.\mathrm{available\_time}\le c\}\right),\,h\right)`}
-        annotatedFormula={String.raw`\underbrace{\hat y_{i,c,h}}_{\text{entity·cutoff·horizon 질문}}=f_{\theta}\!\left(\underbrace{\Phi}_{\text{lag·window 변환}}\!\left(\underbrace{\{r: r.\mathrm{entity}=i,\ r.\mathrm{available\_time}\le c\}}_{\text{c까지 도착한 기록}}\right),\,\underbrace{h}_{\text{예측할 미래 구간}}\right)`}
+        annotatedFormula={String.raw`\begin{gathered}\underbrace{\hat y_{i,c,h}}_{\text{entity·cutoff·horizon 질문}}=f_{\theta}\!\Bigl(\underbrace{\Phi}_{\text{lag·window 변환}}\!\bigl(\\[8pt]\underbrace{\{r: r.\mathrm{entity}=i,\ r.\mathrm{available\_time}\le c\}}_{\text{c까지 도착한 기록}}\bigr),\,\underbrace{h}_{\text{예측할 미래 구간}}\Bigr)\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\underbrace{\hat y_{i,c,h}}_{\text{entity·cutoff·horizon 질문}}\\[8pt]=f_{\theta}\!\Bigl(\underbrace{\Phi}_{\text{lag·window 변환}}\!\bigl(\\[8pt]\underbrace{\begin{gathered}\{r: r.\mathrm{entity}=i,\\[8pt]r.\mathrm{available\_time}\le c\}\end{gathered}}_{\text{c까지 도착한 기록}}\\[8pt]\bigr),\,\underbrace{h}_{\text{예측할 미래 구간}}\Bigr)\end{gathered}`}
         operations={[
           {
             expression: String.raw`\hat y_{i,c,h}`,
@@ -73,7 +73,7 @@ export default function Overview() {
             ],
           },
           {
-            expression: String.raw`\{r: r.\mathrm{entity}=i,\ r.\mathrm{available\_time}\le c\}`,
+            expression: String.raw`\begin{gathered}\{r: r.\mathrm{entity}=i,\\[8pt]r.\mathrm{available\_time}\le c\}\end{gathered}`,
             annotation: [
               "매장 A의 기록 중 8월 1일 자정까지",
               "실제로 도착한 것만 고른다",

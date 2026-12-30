@@ -36,6 +36,7 @@ v_U
 \mathcal L_{KTO}
  &=\underbrace{\mathbb E_{\mathcal D}[\lambda_y-v_y]}_{\text{class utility 부족분을 평균}}
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}r_\theta =\underbrace{\begin{gathered}\log\pi_\theta(y\mid x)\\[8pt]{}-\log\pi_{ref}(y\mid x)\end{gathered}}_{\substack{\text{response의 reference}\\[2pt]\text{대비 선호 변화}}}\\[9pt]z_0 =\underbrace{D_{KL}(\pi_\theta\|\pi_{ref})}_{\substack{\text{batch의 gain·loss}\\[2pt]\text{기준점}}}\\[9pt]z =\underbrace{r_\theta-z_0}_{\substack{\text{기준점에서 떨어진}\\[2pt]\text{방향과 크기}}}\\[9pt]v_D =\underbrace{\lambda_D\sigma(\beta z)}_{\substack{\text{desirable은}\\[2pt]\text{위쪽 이동에 보상}}}\\[9pt]v_U =\underbrace{\lambda_U\sigma(-\beta z)}_{\substack{\text{undesirable은}\\[2pt]\text{아래쪽 이동에 보상}}}\\[9pt]\mathcal L_{KTO} =\underbrace{\mathbb E_{\mathcal D}[\lambda_y-v_y]}_{\substack{\text{class utility}\\[2pt]\text{부족분을 평균}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\log\pi_\theta-\log\pi_{ref}`, annotation: ["현재 policy의 response 선호를", "reference 대비 log-ratio로 계산"] },
           { expression: String.raw`r_\theta-z_0`, annotation: ["평균 KL 이동을 빼", "gain과 loss의 기준점을 만듦"] },

@@ -24,7 +24,7 @@ export default function Architecture() {
 \mathcal L_{\mathrm{cls}}&=\underbrace{\operatorname{CE}(y,p_{\mathrm{cls}})}_{\text{정답 label 손실}},\\
 \mathcal L_{\mathrm{dist}}&=\underbrace{\operatorname{CE}(y_T,p_{\mathrm{dist}})}_{\text{teacher 모방 손실}},\\
 \mathcal L&=\underbrace{(1-\lambda)\mathcal L_{\mathrm{cls}}}_{\text{정답 몫}}+\underbrace{\lambda\mathcal L_{\mathrm{dist}}}_{\text{teacher 몫}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mathcal L_{\mathrm{cls}}=\underbrace{\operatorname{CE}(y,p_{\mathrm{cls}})}_{\text{정답 label 손실}},\\[9pt]\mathcal L_{\mathrm{dist}}=\underbrace{\operatorname{CE}(y_T,p_{\mathrm{dist}})}_{\text{teacher 모방 손실}},\\[9pt]\mathcal L=\underbrace{(1-\lambda)\mathcal L_{\mathrm{cls}}}_{\text{정답 몫}}\\[8pt]{}+\underbrace{\lambda\mathcal L_{\mathrm{dist}}}_{\text{teacher 몫}}.\end{gathered}`}
         operations={[
           { expression: String.raw`\operatorname{CE}(y,p_{\mathrm{cls}})`, annotation: ["class token head의 예측 p_cls를", "정답 label y와 cross-entropy로 비교"] },
           { expression: String.raw`\operatorname{CE}(y_T,p_{\mathrm{dist}})`, annotation: ["별도 distillation token head의 예측을", "teacher 출력 y_T와 cross-entropy로 비교", "y_T는 hard class 또는 soft 분포"] },
@@ -50,7 +50,7 @@ C_{\mathrm{window}}&\propto \frac{N}{M^2}(M^2)^2=N M^2.
         annotatedFormula={String.raw`\begin{aligned}
 C_{\mathrm{global}}&\propto N^2,\\
 C_{\mathrm{window}}&\propto \underbrace{\frac{N}{M^2}}_{\text{window 수}}\underbrace{(M^2)^2}_{\text{window당 score}}=\underbrace{N M^2}_{\text{N에 선형}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}C_{\mathrm{global}}\propto N^2,\\[9pt]C_{\mathrm{window}}\propto \underbrace{\frac{N}{M^2}}_{\text{window 수}}\underbrace{(M^2)^2}_{\text{window당 score}}\\[8pt]=\underbrace{N M^2}_{\text{N에 선형}}.\end{gathered}`}
         operations={[
           { expression: String.raw`\frac{N}{M^2}`, annotation: ["token N개를 M²개씩 묶으면", "window는 N/M²개"] },
           { expression: String.raw`(M^2)^2`, annotation: ["한 window 안 M² token끼리 전부 비교", "window당 M⁴ score"] },
@@ -73,7 +73,7 @@ N_{\mathrm{vis}}&=(1-\rho)N=vN,\\
         annotatedFormula={String.raw`\begin{aligned}
 N_{\mathrm{vis}}&=\underbrace{(1-\rho)N}_{\text{안 가린 patch 수}}=vN,\\
 \frac{C_{\mathrm{attn,vis}}}{C_{\mathrm{attn,all}}}&\approx\underbrace{\frac{(vN)^2}{N^2}}_{\text{score 수 비율}}=\underbrace{v^2}_{\text{mask 75\%면 1/16}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}N_{\mathrm{vis}}=\underbrace{(1-\rho)N}_{\text{안 가린 patch 수}}=vN,\\[9pt]\frac{C_{\mathrm{attn,vis}}}{C_{\mathrm{attn,all}}}\approx\underbrace{\frac{(vN)^2}{N^2}}_{\text{score 수 비율}}\\[8pt]=\underbrace{v^2}_{\text{mask 75\%면 1/16}}.\end{gathered}`}
         operations={[
           { expression: String.raw`(1-\rho)N`, annotation: ["mask ratio rho만큼 뺀 visible patch만", "encoder sequence에 넣는다", "rho=.75이면 N의 25%"] },
           { expression: String.raw`\frac{(vN)^2}{N^2}`, annotation: ["visible token끼리의 pairwise score를", "전체 N² score와 비교한 비율"] },

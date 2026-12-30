@@ -253,6 +253,7 @@ M_{KV}(T)
  &\quad\times\underbrace{2\ \mathrm{byte}}_{\text{BF16 원소 폭}}
  =\underbrace{64\ \mathrm{KiB}\times T}_{\text{context와 함께 증가}}
 \end{aligned}`}
+            mobileFormula={String.raw`\begin{gathered}M_{KV}(T)\\[8pt]=\underbrace{16}_{\substack{\text{K/V를 남기는}\\[2pt]\text{Attention layer}}} \times\underbrace{2}_{\text{K와 V}}\\[9pt]\;\times\underbrace{T}_{\text{과거 token 수}} \times\underbrace{(4\times256)}_{\substack{\text{token 하나의}\\[2pt]\text{KV head 폭}}}\\[9pt]\;\times\underbrace{2\ \mathrm{byte}}_{\text{BF16 원소 폭}}\\[8pt]=\underbrace{64\ \mathrm{KiB}\times T}_{\text{context와 함께 증가}}\end{gathered}`}
             operations={[
               {
                 expression: String.raw`16`,
@@ -394,6 +395,7 @@ e_t&=\underbrace{v_t}_{\text{실제 새 내용}}-\underbrace{\bar S_t^\top k_t}_
 S_t&=\underbrace{\bar S_t}_{\text{남긴 state}}+\underbrace{k_t(\beta_te_t)^\top}_{\substack{\text{key 방향에}\\\text{오차만 기록}}}\\
 y_t&=\underbrace{S_t^\top q_t}_{\substack{\text{현재 query로}\\\text{갱신 state를 읽기}}}
 \end{aligned}`}
+            mobileFormula={String.raw`\begin{gathered}\bar S_t=\underbrace{\gamma_tS_{t-1}}_{\substack{\text{오래된 association을}\\[2pt]\text{먼저 감쇠}}}\\[9pt]e_t=\underbrace{v_t}_{\substack{\text{실제 새}\\[2pt]\text{내용}}}-\underbrace{\bar S_t^\top k_t}_{\substack{\text{현재 key에서}\\[2pt]\text{이미 예측한 내용}}}\\[9pt]S_t=\underbrace{\bar S_t}_{\text{남긴 state}}+\underbrace{k_t(\beta_te_t)^\top}_{\substack{\text{key 방향에}\\[2pt]\text{오차만 기록}}}\\[9pt]y_t=\underbrace{S_t^\top q_t}_{\substack{\text{현재 query로}\\[2pt]\text{갱신 state를 읽기}}}\end{gathered}`}
             operations={[
               {
                 expression: String.raw`\gamma_tS_{t-1}`,
@@ -454,6 +456,7 @@ M_\Delta
  &\quad\times\underbrace{4\ \mathrm{byte}}_{\text{FP32 state}}
  =\underbrace{144\ \mathrm{MiB}}_{\text{request당 core state}}
 \end{aligned}`}
+            mobileFormula={String.raw`\begin{gathered}M_\Delta =\underbrace{48}_{\Delta\text{ layers}}\times\underbrace{48}_{\text{state heads}}\\[9pt]\quad\times\underbrace{(128\times128)}_{\substack{\text{key 주소}\times\text{value 내용}\\[2pt]\text{association matrix}}}\\[9pt]\quad\times\underbrace{4\ \mathrm{byte}}_{\text{FP32 state}}\\[8pt]=\underbrace{144\ \mathrm{MiB}}_{\text{request당 core state}}\end{gathered}`}
             operations={[
               {
                 expression: String.raw`48\times48`,

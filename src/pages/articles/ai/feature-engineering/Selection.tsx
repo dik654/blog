@@ -29,7 +29,7 @@ I_j&=\mathbb E_{\pi}\!\left[L_j^{\pi}-L_0\right].
 L_0&=\underbrace{L\!\left(f(X),y\right)}_{\text{원래 validation loss}},\\
 L_j^{\pi}&=\underbrace{L\!\left(f(X_{-j},X_j^{\pi}),y\right)}_{\text{feature j의 대응만 섞은 loss}},\\
 I_j&=\underbrace{\mathbb E_{\pi}\!\left[L_j^{\pi}-L_0\right]}_{\text{여러 shuffle에서 평균한 loss 증가}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}L_0=\underbrace{L\!\left(f(X),y\right)}_{\text{원래 validation loss}},\\[9pt]L_j^{\pi}=\underbrace{L\!\left(f(X_{-j},X_j^{\pi}),y\right)}_{\text{feature j의 대응만 섞은 loss}},\\[9pt]I_j=\underbrace{\mathbb E_{\pi}\!\left[L_j^{\pi}-L_0\right]}_{\substack{\text{여러 shuffle에서}\\[2pt]\text{평균한 loss 증가}}}.\end{gathered}`}
         operations={[
           { expression: String.raw`L\!\left(f(X),y\right)`, annotation: ["원래의 validation feature와 target으로 비교 기준 loss를 구한다."] },
           { expression: String.raw`L\!\left(f(X_{-j},X_j^{\pi}),y\right)`, annotation: ["Column j의 row 대응만 섞고 같은 model로 loss를 다시 구한다."] },

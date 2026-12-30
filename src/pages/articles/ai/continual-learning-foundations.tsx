@@ -161,7 +161,7 @@ export default function ContinualLearningFoundationsArticle() {
           question="Task A를 잊지 않고 task B를 배우려면 어떤 parameter를 얼마나 세게 지켜야 할까?"
           idea="Task A를 막 학습한 시점에 각 parameter가 그 성능에 얼마나 민감한지를 Fisher information으로 재 두고, task B를 학습할 때는 민감했던 parameter일수록 원래 값에서 멀어지지 못하게 페널티를 건다."
           formula={String.raw`L(\theta) = L_B(\theta) + \sum_i \frac{\lambda}{2} F_i \left(\theta_i - \theta^{*}_{A,i}\right)^2`}
-          annotatedFormula={String.raw`L(\theta) = \underbrace{L_B(\theta)}_{\text{task B loss}} + \underbrace{\sum_i \underbrace{\frac{\lambda}{2} F_i}_{\text{parameter } i \text{ 중요도}} \underbrace{\left(\theta_i - \theta^{*}_{A,i}\right)^2}_{\text{task A 최적값에서 이동한 정도}}}_{\text{stability penalty}}`}
+          annotatedFormula={String.raw`L(\theta) = \underbrace{L_B(\theta)}_{\text{task B loss}} + \underbrace{\sum_i \underbrace{\frac{\lambda}{2} F_i}_{\text{parameter } i \text{ 중요도}} \underbrace{\left(\theta_i - \theta^{*}_{A,i}\right)^2}_{\text{task A 최적값에서 이동한 정도}}}_{\text{stability penalty}}`} mobileFormula={String.raw`\begin{gathered}L(\theta) = \underbrace{L_B(\theta)}_{\text{task B loss}}\\[8pt]{}+ \underbrace{\sum_i \underbrace{\frac{\lambda}{2} F_i}_{\substack{\text{parameter } i\\[2pt]\text{중요도}}} \underbrace{\left(\theta_i - \theta^{*}_{A,i}\right)^2}_{\substack{\text{task A}\\[2pt]\text{최적값에서}\\[2pt]\text{이동한 정도}}}}_{\text{stability penalty}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`F_i`,

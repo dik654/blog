@@ -188,18 +188,18 @@ export default function RagContextAssemblyAndEvaluationArticle() {
             </p>
           }
           formula={String.raw`CP@K=\dfrac{\sum_{k=1}^{K}(P@k\times v_k)}{\sum_{k=1}^{K}v_k}`}
-          annotatedFormula={String.raw`CP@K=\dfrac{\sum_{k=1}^{K}\overbrace{(P@k\times v_k)}^{\text{관련 항목 위치의 누적 precision}}}{\underbrace{\sum_{k=1}^{K}v_k}_{\text{top K 안의 관련 항목 수}}}`}
+          annotatedFormula={String.raw`CP@K=\dfrac{\sum_{k=1}^{K}\overbrace{(P@k\times v_k)}^{\text{관련 항목 위치의 누적 precision}}}{\underbrace{\sum_{k=1}^{K}v_k}_{\text{top K 안의 관련 항목 수}}}`} mobileFormula={String.raw`\begin{gathered}CP@K\\[8pt]=\dfrac{\sum_{k=1}^{K}\overbrace{(P@k\times v_k)}^{\substack{\text{관련 항목 위치의}\\[2pt]\text{누적 precision}}}}{\underbrace{\sum_{k=1}^{K}v_k}_{\text{top K 안의 관련 항목 수}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`v=[0,1,0,1]`,
               annotation: ["원 후보 네 건에서", "d-17·d-04만 관련"],
             },
             {
-              expression: String.raw`P@2=1/2,\quad P@4=2/4`,
+              expression: String.raw`\begin{gathered}P@2=1/2,\\[8pt]P@4=2/4\end{gathered}`,
               annotation: ["관련 항목이 나온", "두 위치의 누적 precision"],
             },
             {
-              expression: String.raw`CP@4=(0.5+0.5)/2=0.5`,
+              expression: String.raw`\begin{gathered}CP@4=(0.5+0.5)/2\\[8pt]=0.5\end{gathered}`,
               annotation: ["원 후보 순위의 점수", "선택 뒤 [1,1]은 1.0"],
             },
           ]}

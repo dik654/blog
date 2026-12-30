@@ -85,7 +85,7 @@ export default function LinearAttentionAndStateSpaceModelsArticle() {
           question="φ(Q)(φ(K)ᵀV)로 묶으면 attention이 왜 recurrent 형태가 될까?"
           idea="Kernel feature map을 쓰면 softmax의 지수 유사도 대신 내적 유사도를 쓰므로, 결합법칙으로 key와 value를 먼저 묶은 뒤 query를 마지막에 곱할 수 있다. 그 묶음은 query 순서와 무관하게 하나씩 누적되는 state가 된다."
           formula={String.raw`O = \phi(Q)\big(\phi(K)^\top V\big),\qquad S_t = S_{t-1} + \phi(k_t)v_t^\top,\ \ o_t = \phi(q_t)^\top S_t`}
-          annotatedFormula={String.raw`O = \underbrace{\phi(Q)}_{\text{query 사상}}\underbrace{\big(\phi(K)^\top V\big)}_{\text{query 와 무관한 누적}},\qquad \underbrace{S_t = S_{t-1} + \phi(k_t)v_t^\top}_{\text{위치마다 rank-1 누적}},\ \ \underbrace{o_t = \phi(q_t)^\top S_t}_{\text{현재 state 를 읽음}}`}
+          annotatedFormula={String.raw`\begin{gathered}O = \underbrace{\phi(Q)}_{\text{query 사상}}\;\underbrace{\big(\phi(K)^\top V\big)}_{\text{query 와 무관한 누적}},\\[12pt]\underbrace{S_t = S_{t-1} + \phi(k_t)v_t^\top}_{\text{위치마다 rank-1 누적}},\\[12pt]\underbrace{o_t = \phi(q_t)^\top S_t}_{\text{현재 state 를 읽음}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}O = \underbrace{\phi(Q)}_{\text{query 사상}}\underbrace{\big(\phi(K)^\top V\big)}_{\substack{\text{query 와}\\[2pt]\text{무관한 누적}}},\\[10pt]\underbrace{S_t = S_{t-1} + \phi(k_t)v_t^\top}_{\text{위치마다 rank-1 누적}},\\[10pt]\underbrace{o_t = \phi(q_t)^\top S_t}_{\text{현재 state 를 읽음}}\end{gathered}`}
           operations={[
             { expression: String.raw`\phi(K)^\top V`, annotation: ["Key feature map 과 value 를 outer product 로 먼저 결합해", "query 와 무관한 d×d 결과를 만듦"] },
             { expression: String.raw`\phi(Q)\big(\phi(K)^\top V\big)`, annotation: ["그 결과를 query feature map 과 곱해 출력을 얻음", "결합법칙으로 계산 순서만 바꾼 것"] },

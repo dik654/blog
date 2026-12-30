@@ -127,14 +127,14 @@ export default function VideoClipSamplingArticle() {
           question="겹치는 여러 clip이 영상 전체에서 차지하는 비율은 어떻게 계산할까?"
           idea={<p>각 clip을 timestamp interval로 바꾼 다음, 합집합의 길이를 영상 전체 길이로 나눈다.</p>}
           formula={String.raw`C_{\rm time}=\left|\bigcup_{j=1}^{K}[a_j,b_j]\right|/D_{\rm video}`}
-          annotatedFormula={String.raw`\begin{aligned}U&=\underbrace{\bigcup_{j=1}^{K}[a_j,b_j]}_{\text{겹친 시간을 한 번만 남긴 구간}}\\L_{\rm seen}&=\underbrace{|U|}_{\text{합친 구간의 전체 길이}}\\C_{\rm time}&=\underbrace{L_{\rm seen}/D_{\rm video}}_{\text{영상 전체 중 관측한 비율}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}U&=\underbrace{\bigcup_{j=1}^{K}[a_j,b_j]}_{\text{겹친 시간을 한 번만 남긴 구간}}\\L_{\rm seen}&=\underbrace{|U|}_{\text{합친 구간의 전체 길이}}\\C_{\rm time}&=\underbrace{L_{\rm seen}/D_{\rm video}}_{\text{영상 전체 중 관측한 비율}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}U=\underbrace{\bigcup_{j=1}^{K}[a_j,b_j]}_{\substack{\text{겹친 시간을}\\[2pt]\text{한 번만 남긴 구간}}}\\[9pt]L_{\rm seen}=\underbrace{|U|}_{\text{합친 구간의 전체 길이}}\\[9pt]C_{\rm time}=\underbrace{L_{\rm seen}/D_{\rm video}}_{\substack{\text{영상 전체 중}\\[2pt]\text{관측한 비율}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`[0,2]\cup[1,3]=[0,3]`,
               annotation: ["1초 겹치는 두 구간을", "하나의 3초 구간으로 병합"],
             },
             {
-              expression: String.raw`|[0,3]|+|[8,10]|=3\ {\rm s}+2\ {\rm s}=5\ {\rm s}`,
+              expression: String.raw`\begin{gathered}|[0,3]|+|[8,10]|\\[8pt]=3\ {\rm s}+2\ {\rm s}=5\ {\rm s}\end{gathered}`,
               annotation: ["서로 떨어진 두 구간의", "길이를 각각 더함"],
             },
             {

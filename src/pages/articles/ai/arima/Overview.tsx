@@ -47,7 +47,7 @@ export default function Overview() {
         question="ARMA가 같은 parameter로 모든 시점을 설명하려면 어떤 통계량이 시간에 대해 안정돼야 할까?"
         idea={<>시점 t 자체가 아니라 lag k만 같으면 같은 covariance를 갖도록 두면, 고정된 AR·MA coefficient가 시간 전체에서 같은 dependence를 설명할 수 있다.</>}
         formula={String.raw`\begin{aligned}\mathbb E[Z_t]&=\mu\\\operatorname{Var}(Z_t)&=\sigma^2<\infty\\\operatorname{Cov}(Z_t,Z_{t-k})&=\gamma(k)\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\mathbb E[Z_t]&=\underbrace{\mu}_{\text{시점과 무관한 평균}}\\\operatorname{Var}(Z_t)&=\underbrace{\sigma^2<\infty}_{\text{일정하고 유한한 흔들림}}\\\operatorname{Cov}(Z_t,Z_{t-k})&=\underbrace{\gamma(k)}_{\text{lag k에만 의존}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\mathbb E[Z_t]&=\underbrace{\mu}_{\text{시점과 무관한 평균}}\\\operatorname{Var}(Z_t)&=\underbrace{\sigma^2<\infty}_{\text{일정하고 유한한 흔들림}}\\\operatorname{Cov}(Z_t,Z_{t-k})&=\underbrace{\gamma(k)}_{\text{lag k에만 의존}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mathbb E[Z_t]=\underbrace{\mu}_{\text{시점과 무관한 평균}}\\[8pt]\operatorname{Var}(Z_t)=\underbrace{\sigma^2<\infty}_{\text{일정하고 유한한 흔들림}}\\[8pt]\operatorname{Cov}(Z_t,Z_{t-k})=\underbrace{\gamma(k)}_{\substack{\text{lag k에만}\\[2pt]\text{의존}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\mu`, annotation: ["차분된 series의 평균이 t에 따라", "바뀌지 않아야 상수 c 하나로 설명된다"] },
           { expression: String.raw`\sigma^2<\infty`, annotation: ["분산도 시점마다 같고 유한해야", "같은 coefficient가 모든 구간에 맞는다"] },

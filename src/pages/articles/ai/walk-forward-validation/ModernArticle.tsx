@@ -28,7 +28,7 @@ export default function Article() { return <div className="space-y-16"><section 
           </p>}
           formula={String.raw`t_i^{\mathrm{label}}=t_i^{\mathrm{event}}+h_i+d_i,\quad i\in T_o\iff t_i^{\mathrm{label}}<o`}
           annotatedFormula={String.raw`\begin{aligned}t_i^{\mathrm{end}}&=\underbrace{t_i^{\mathrm{event}}+h_i}_{\text{target 관측 구간이 끝나는 시각}}\\t_i^{\mathrm{label}}&=\underbrace{t_i^{\mathrm{end}}+d_i}_{\text{reporting 지연 뒤 label이 도착}}\\i\in T_o&\Longleftrightarrow\underbrace{t_i^{\mathrm{label}}<o}_{\text{origin 이전 label만 허용}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}t_i^{\mathrm{end}}=\underbrace{t_i^{\mathrm{event}}+h_i}_{\substack{\text{target 관측 구간이}\\[2pt]\text{끝나는 시각}}}\\[9pt]t_i^{\mathrm{label}}=\underbrace{t_i^{\mathrm{end}}+d_i}_{\substack{\text{reporting 지연 뒤}\\[2pt]\text{label이 도착}}}\\[9pt]i\in T_o\Longleftrightarrow\underbrace{t_i^{\mathrm{label}}<o}_{\substack{\text{origin 이전}\\[2pt]\text{label만 허용}}}\end{gathered}`}
           operations={[
             { expression: String.raw`t_i^{\mathrm{event}}+h_i`, annotation: ["event 시각에 target horizon을 더해", "outcome 관측 완료 시각 계산"] },
             { expression: String.raw`t_i^{\mathrm{end}}+d_i`, annotation: ["보고 지연을 더해", "system label 도착 시각 계산"] },

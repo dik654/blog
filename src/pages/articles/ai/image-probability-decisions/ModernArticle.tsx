@@ -199,7 +199,7 @@ export default function ImageProbabilityDecisionsArticle() {
             </p>
           }
           formula={String.raw`p_T(c\mid x)=\frac{e^{z_c/T}}{\sum_j e^{z_j/T}}`}
-          annotatedFormula={String.raw`\begin{aligned}T^*&=\underbrace{\arg\min_{T>0}\frac1N\sum_{i=1}^{N}-\log p_T(y_i\mid x_i)}_{\substack{\text{보정 집합의 평균 NLL이}\\\text{가장 작은 양수 T 선택}}}\\[4pt]\widetilde z_c&=\underbrace{z_c/T^*}_{\substack{\text{모든 class 점수를}\\\text{같은 양수로 나눔}}}\\[4pt]p_T(c\mid x)&=\underbrace{\frac{e^{\widetilde z_c}}{\sum_j e^{\widetilde z_j}}}_{\substack{\text{양의 질량을 전체 합으로 나눠}\\\text{합이 1인 vector 생성}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}T^*&=\underbrace{\arg\min_{T>0}\frac1N\sum_{i=1}^{N}-\log p_T(y_i\mid x_i)}_{\substack{\text{보정 집합의 평균 NLL이}\\\text{가장 작은 양수 T 선택}}}\\[4pt]\widetilde z_c&=\underbrace{z_c/T^*}_{\substack{\text{모든 class 점수를}\\\text{같은 양수로 나눔}}}\\[4pt]p_T(c\mid x)&=\underbrace{\frac{e^{\widetilde z_c}}{\sum_j e^{\widetilde z_j}}}_{\substack{\text{양의 질량을 전체 합으로 나눠}\\\text{합이 1인 vector 생성}}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}T^*=\underbrace{\begin{gathered}\arg\min_{T>0}\frac1N\sum_{i=1}^{N}\\[8pt]{}-\log p_T(y_i\mid x_i)\end{gathered}}_{\substack{\text{보정 집합의 평균 NLL이}\\[2pt]\text{가장 작은 양수 T 선택}}}\\[9pt]\widetilde z_c=\underbrace{z_c/T^*}_{\substack{\text{모든 class 점수를}\\[2pt]\text{같은 양수로 나눔}}}\\[9pt]p_T(c\mid x)=\underbrace{\frac{e^{\widetilde z_c}}{\sum_j e^{\widetilde z_j}}}_{\substack{\text{양의 질량을}\\[2pt]\text{전체 합으로 나눠}\\[2pt]\text{합이 1인 vector 생성}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`-\log p_T(y_i\mid x_i)`,
@@ -300,7 +300,7 @@ export default function ImageProbabilityDecisionsArticle() {
             </p>
           }
           formula={String.raw`v_{m,c}=\frac1A\sum_a p_{m,c}(t_a(x)),\qquad \bar p_c=\sum_mw_mv_{m,c}`}
-          annotatedFormula={String.raw`\begin{aligned}v_{m,c}&=\underbrace{\frac1A\sum_{a=1}^{A}p_{m,c}(t_a(x))}_{\substack{\text{한 model의 같은 class를}\\\text{valid TTA views에서 평균}}}\\[4pt]\bar p_c&=\underbrace{\sum_{m=1}^{M}w_mv_{m,c}}_{\substack{\text{같은 class를 뜻하는 model 출력을}\\\text{고정 weight로 결합}}}\\[4pt]\sum_mw_m&=\underbrace{1}_{\text{결합 probability의 눈금 유지}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}v_{m,c}&=\underbrace{\frac1A\sum_{a=1}^{A}p_{m,c}(t_a(x))}_{\substack{\text{한 model의 같은 class를}\\\text{valid TTA views에서 평균}}}\\[4pt]\bar p_c&=\underbrace{\sum_{m=1}^{M}w_mv_{m,c}}_{\substack{\text{같은 class를 뜻하는 model 출력을}\\\text{고정 weight로 결합}}}\\[4pt]\sum_mw_m&=\underbrace{1}_{\text{결합 probability의 눈금 유지}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}v_{m,c}=\underbrace{\frac1A\sum_{a=1}^{A}p_{m,c}(t_a(x))}_{\substack{\text{한 model의 같은 class를}\\[2pt]\text{valid TTA views에서 평균}}}\\[9pt]\bar p_c=\underbrace{\sum_{m=1}^{M}w_mv_{m,c}}_{\substack{\text{같은 class를 뜻하는}\\[2pt]\text{model 출력을}\\[2pt]\text{고정 weight로 결합}}}\\[9pt]\sum_mw_m=\underbrace{1}_{\substack{\text{결합 probability의}\\[2pt]\text{눈금 유지}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`A^{-1}\sum_ap_{m,c}(t_a(x))`,

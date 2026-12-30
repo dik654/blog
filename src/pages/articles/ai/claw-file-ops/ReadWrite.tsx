@@ -23,10 +23,10 @@ export default function ReadWrite() {
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-          파일 작업에서 <strong>snapshot</strong>은 특정 시점에 읽은 content를
-          말한다. Agent가 그 content를 보고 edit를 만들어도 적용하기 전에
-          다른 process가 파일을 바꿀 수 있으니, “무엇을 읽었는가”와
-          “그 version에만 변경을 적용하는가”를 따로 확인해야 한다.
+          에이전트가 파일을 읽었을 때의 내용을 <strong>스냅숏</strong>이라고 한다.
+          에이전트가 수정안을 만드는 동안 다른 프로그램도 같은 파일을 고칠 수 있다.
+          따라서 어느 시점의 내용을 읽었는지, 수정안을 적용할 때도
+          그 내용이 그대로인지 따로 확인해야 한다.
         </p>
         <p className="leading-7">
           pinned 구현의 read는 10 MB보다 큰 파일과 첫 8 KiB에 NUL byte가 있는
@@ -64,11 +64,11 @@ export default function ReadWrite() {
           아니라 빈 range가 된다.
         </p>
         <p className="leading-7">
-          이 계약은 UTF-8 text에는 단순해도 binary, 매우 큰 text, 원본 newline
-          보존에는 한계가 있다. 고른 line을 <code>\n</code>으로 다시
-          잇기 때문에 CRLF와 final newline을 byte 그대로 보존하는 snapshot API로
-          읽으면 안 된다. Metadata 검사, binary probe, 실제 read가 서로
-          다른 open이라는 점도 race 분석에 넣어야 한다.
+          UTF-8 문서에서 몇 줄씩 읽을 때는 편하지만, 바이너리나 아주 큰 문서를 읽을 때는 제약이 있다.
+          고른 줄을 <code>\n</code>으로 다시 잇기 때문에 원래 줄바꿈이 CRLF였는지,
+          마지막 줄 끝에도 줄바꿈이 있었는지까지 그대로 복원하기는 어렵다.
+          파일 정보를 확인할 때, 바이너리인지 판정할 때, 실제 내용을 읽을 때 파일을 각각 연다.
+          세 번의 작업 사이에 파일이 달라질 수도 있다.
         </p>
 
         <h3 className="text-xl font-semibold mt-8 mb-3">
@@ -94,6 +94,7 @@ export default function ReadWrite() {
           idea={<>읽은 content의 digest를 expected version으로 요청에 넣고, 적용 직전 현재 content의 digest가 같을 때만 replacement를 만든다. 다르면 자동으로 덮어쓰지 않고 새 snapshot을 읽게 한다.</>}
           formula={String.raw`\operatorname{apply}\iff H(C_{\mathrm{current}})=H(C_{\mathrm{expected}})`}
           annotatedFormula={String.raw`\underbrace{\operatorname{apply}}_{\text{교체 진행}}\iff \underbrace{H(C_{\mathrm{current}})}_{\text{적용 직전 파일 digest}}=\underbrace{H(C_{\mathrm{expected}})}_{\text{agent가 읽은 snapshot digest}}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{\operatorname{apply}}_{\text{교체 진행}}\\[11pt]\iff \underbrace{H(C_{\mathrm{current}})}_{\text{적용 직전 파일 digest}}\\[11pt]=\underbrace{H(C_{\mathrm{expected}})}_{\substack{\text{agent가 읽은}\\[2pt]\text{snapshot digest}}}\end{gathered}`}
           operations={[
             { expression: String.raw`H(C_{\mathrm{current}})`, annotation: ["교체 직전에 현재 file bytes를", "다시 읽어 version digest를 만든다"] },
             { expression: String.raw`H(C_{\mathrm{expected}})`, annotation: ["edit를 계산할 때 읽은 digest와 같을 때만", "temporary file·rename으로 진행하고,", "다르면 stale input으로 실패시킨다"] },

@@ -36,7 +36,7 @@ export default function GramAnchoring({ onCodeRef }: { onCodeRef: (key: string, 
         question="관계를 맞춘다는 것을 손실로는 어떻게 쓸까"
         idea="student와 기준 teacher가 각각 자기 패치들끼리의 유사도 행렬을 만들고, 두 행렬의 차이를 재서 줄인다."
         formula={String.raw`\mathcal{L}_{\text{Gram}} = \left\| \mathbf{X}_S \mathbf{X}_S^{\top} - \mathbf{X}_G \mathbf{X}_G^{\top} \right\|_F^2`}
-        annotatedFormula={String.raw`\mathcal{L}_{\text{Gram}} = \Big\| \underbrace{\mathbf{X}_S \mathbf{X}_S^{\top}}_{\text{student 패치 유사도}} - \underbrace{\mathbf{X}_G \mathbf{X}_G^{\top}}_{\text{기준 teacher 유사도}} \Big\|_F^2`}
+        annotatedFormula={String.raw`\mathcal{L}_{\text{Gram}} = \Big\| \underbrace{\mathbf{X}_S \mathbf{X}_S^{\top}}_{\text{student 패치 유사도}} - \underbrace{\mathbf{X}_G \mathbf{X}_G^{\top}}_{\text{기준 teacher 유사도}} \Big\|_F^2`} mobileFormula={String.raw`\begin{gathered}\mathcal{L}_{\text{Gram}}\\[8pt]= \Big\| \underbrace{\mathbf{X}_S \mathbf{X}_S^{\top}}_{\substack{\text{student 패치}\\[2pt]\text{유사도}}} - \underbrace{\mathbf{X}_G \mathbf{X}_G^{\top}}_{\substack{\text{기준 teacher}\\[2pt]\text{유사도}}} \Big\|_F^2\end{gathered}`}
         operations={[
           {
             expression: String.raw`\mathbf{X}_S`,

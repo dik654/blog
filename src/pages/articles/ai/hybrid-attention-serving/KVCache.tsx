@@ -102,6 +102,7 @@ r_l(T) &= \min(T,W_l) && [\mathrm{L_R}] \\
 r_l(T) &= T && [\mathrm{L_F}]
 \end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}e_l&=\underbrace{H_{KV,l}}_{\text{KV heads}}\underbrace{D_l}_{\text{head 폭}}\\a_l&=\underbrace{N_{tensor,l}}_{\text{K·V 수}}\underbrace{b_l}_{\text{원소 byte}}\\c_l&=\underbrace{e_l}_{\text{KV 원소 폭}}\underbrace{a_l}_{\text{저장 byte 계수}}\\[3pt]M_{KV}(T)&=\sum_{l=1}^{L}\underbrace{r_l(T)}_{\text{보존 tokens}}\underbrace{c_l}_{\text{token byte}}\\[3pt]r_l(T)&=\underbrace{T}_{\text{전체 prefix}}&&[\mathrm G]\\r_l(T)&=\underbrace{\min(T,W_l)}_{\text{최근 window}}&&[\mathrm{L_R}]\\r_l(T)&=\underbrace{T}_{\text{회수 없음}}&&[\mathrm{L_F}]\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}e_l=\underbrace{H_{KV,l}}_{\text{KV heads}}\;\underbrace{D_l}_{\text{head 폭}}\\[9pt]a_l=\underbrace{N_{tensor,l}}_{\text{K·V 수}}\;\underbrace{b_l}_{\text{원소 byte}}\\[9pt]c_l=\underbrace{e_l}_{\text{KV 원소 폭}}\;\underbrace{a_l}_{\text{저장 byte 계수}}\\[9pt]M_{KV}(T)\\[8pt]=\sum_{l=1}^{L}\underbrace{r_l(T)}_{\text{보존 tokens}}\;\underbrace{c_l}_{\text{token byte}}\\[9pt]r_l(T)=\underbrace{T}_{\text{전체 prefix}}\quad[\mathrm G]\\[9pt]r_l(T)=\underbrace{\min(T,W_l)}_{\text{최근 window}}\quad[\mathrm{L_R}]\\[9pt]r_l(T)=\underbrace{T}_{\text{회수 없음}}\quad[\mathrm{L_F}]\end{gathered}`}
         operations={[
           {
             expression: String.raw`H_{KV,l}D_lN_{tensor,l}b_l`,

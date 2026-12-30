@@ -328,11 +328,11 @@ export default function LinuxObservabilityProcPsiPerfEbpfArticle() {
             question="2초마다 들어오는 표본은 avg10에 어떻게 섞일까?"
             idea="옛 평균은 1677/2048만큼 남기고 새 표본을 371/2048만큼 더한다. load average의 calc_load와 같은 식이다."
             formula={"\\text{avg}_{10} \\leftarrow \\frac{\\text{avg}_{10}\\cdot 1677 + \\text{pct}\\cdot(2048-1677)}{2048},\\quad \\text{pct}=\\frac{\\text{stall}\\cdot 100}{\\text{period}}"}
-            annotatedFormula={"\\text{avg}_{10} \\leftarrow \\underbrace{\\frac{\\text{avg}_{10}\\cdot 1677}{2048}}_{\\text{옛 평균의 81.9\\%}} + \\underbrace{\\frac{\\text{pct}\\cdot 371}{2048}}_{\\text{새 표본의 18.1\\%}},\\quad \\text{pct}=\\underbrace{\\frac{\\text{stall}}{\\text{period}}}_{\\text{2초 중 멈춘 비율}}\\cdot 100"}
+            annotatedFormula={"\\text{avg}_{10} \\leftarrow \\underbrace{\\frac{\\text{avg}_{10}\\cdot 1677}{2048}}_{\\text{옛 평균의 81.9\\%}} + \\underbrace{\\frac{\\text{pct}\\cdot 371}{2048}}_{\\text{새 표본의 18.1\\%}},\\quad \\text{pct}=\\underbrace{\\frac{\\text{stall}}{\\text{period}}}_{\\text{2초 중 멈춘 비율}}\\cdot 100"} mobileFormula={String.raw`\begin{gathered}\text{avg}_{10}\\[8pt]\leftarrow \underbrace{\frac{\text{avg}_{10}\cdot 1677}{2048}}_{\text{옛 평균의 81.9\%}}\\[8pt]+ \underbrace{\frac{\text{pct}\cdot 371}{2048}}_{\text{새 표본의 18.1\%}},\\[14pt]\text{pct}=\underbrace{\frac{\text{stall}}{\text{period}}}_{\text{2초 중 멈춘 비율}}\cdot 100\end{gathered}`}
             operations={[
               { expression: "\\text{pct} = \\text{stall}\\cdot 100 / \\text{period}", annotation: ["첫 주기: 1,000,000 µs ÷ 2,000,000 µs × 100 = 50%.", "둘째 주기: 0 ÷ 2,000,000 × 100 = 0%."] },
-              { expression: "\\text{avg}_{10} \\leftarrow (0\\cdot 1677 + 50\\cdot 371)/2048", annotation: ["첫 표본 뒤 avg10 = 9.06%다."] },
-              { expression: "\\text{avg}_{10} \\leftarrow (9.06\\cdot 1677 + 0\\cdot 371)/2048", annotation: ["둘째 표본 뒤 7.42%, 다섯 표본 뒤 19.2%다. 열다섯 표본(30초) 뒤에는 21~27% 사이에서 진동한다."] },
+              { expression: "\\begin{gathered}\\text{avg}_{10} \\leftarrow (0\\cdot 1677\\\\[4pt]+ 50\\cdot 371)/2048\\end{gathered}", annotation: ["첫 표본 뒤 avg10 = 9.06%다."] },
+              { expression: "\\begin{gathered}\\text{avg}_{10} \\leftarrow (9.06\\cdot 1677\\\\[4pt]+ 0\\cdot 371)/2048\\end{gathered}", annotation: ["둘째 표본 뒤 7.42%, 다섯 표본 뒤 19.2%다. 열다섯 표본(30초) 뒤에는 21~27% 사이에서 진동한다."] },
             ]}
             terms={[
               { symbol: "1677", name: "EXP_10s", description: "1/exp(2s/10s) = 0.8187을 2048배 해 정수로 적은 값이다. avg60은 1981, avg300은 2034다." },

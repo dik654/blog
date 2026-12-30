@@ -58,7 +58,7 @@ export default function Modeling() {
         question="Likelihood가 좋아지는 만큼 parameter가 늘어나는 후보를 같은 기준으로 어떻게 비교할까?"
         idea={<>AIC와 BIC는 maximized log-likelihood에 complexity penalty를 더한 값이다. AIC는 parameter당 2를, BIC는 sample size가 커질수록 log n만큼 벌점을 주므로 서로 다른 목적의 근사 기준이 된다.</>}
         formula={String.raw`\begin{aligned}\operatorname{AIC}&=-2\log\hat L+2k\\\operatorname{BIC}&=-2\log\hat L+k\log n\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\operatorname{AIC}&=\underbrace{-2\log\hat L}_{\text{적합이 나쁠수록 큼}}+\underbrace{2k}_{\text{parameter당 2}}\\\operatorname{BIC}&=-2\log\hat L+\underbrace{k\log n}_{\text{parameter당 log n}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\operatorname{AIC}&=\underbrace{-2\log\hat L}_{\text{적합이 나쁠수록 큼}}+\underbrace{2k}_{\text{parameter당 2}}\\\operatorname{BIC}&=-2\log\hat L+\underbrace{k\log n}_{\text{parameter당 log n}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\operatorname{AIC}\\[3pt]=\underbrace{-2\log\hat L}_{\substack{\text{적합이}\\[2pt]\text{나쁠수록 큼}}}+\underbrace{2k}_{\substack{\text{parameter당}\\[2pt]\text{2}}}\\[8pt]\operatorname{BIC}=-2\log\hat L+\underbrace{k\log n}_{\substack{\text{parameter당}\\[2pt]\text{log n}}}\end{gathered}`}
         operations={[
           { expression: String.raw`-2\log\hat L`, annotation: ["최대 likelihood가 클수록 작아지는 fit 항","AIC와 BIC가 같은 값을 공유한다"] },
           { expression: String.raw`2k`, annotation: ["AR·MA·trend 등 추정 parameter 하나를","늘릴 때마다 AIC에 2를 더한다"] },
@@ -77,7 +77,7 @@ export default function Modeling() {
         question="Residual 여러 lag에 설명되지 않은 autocorrelation이 남았는지 한 통계량으로 어떻게 확인할까?"
         idea={<>Ljung–Box statistic은 lag 1부터 h까지 residual autocorrelation의 제곱을 sample-size correction과 함께 누적한 값이다. 개별 spike가 아니라 여러 lag의 공동 lack-of-fit을 검정한다.</>}
         formula={String.raw`Q(h)=n(n+2)\sum_{k=1}^{h}\frac{\hat\rho_k^2}{n-k}`}
-        annotatedFormula={String.raw`Q(h)=\underbrace{n(n+2)}_{\text{작은 표본 보정}}\underbrace{\sum_{k=1}^{h}\frac{\hat\rho_k^2}{n-k}}_{\text{lag 1..h 잔차 상관 누적}}`}
+        annotatedFormula={String.raw`Q(h)=\underbrace{n(n+2)}_{\text{작은 표본 보정}}\underbrace{\sum_{k=1}^{h}\frac{\hat\rho_k^2}{n-k}}_{\text{lag 1..h 잔차 상관 누적}}`} mobileFormula={String.raw`Q(h)=\underbrace{n(n+2)}_{\substack{\text{작은 표본}\\[2pt]\text{보정}}}\underbrace{\sum_{k=1}^{h}\frac{\hat\rho_k^2}{n-k}}_{\substack{\text{lag 1..h}\\[2pt]\text{잔차 상관 누적}}}`}
         operations={[
           { expression: String.raw`n(n+2)`, annotation: ["Box–Pierce의 n 대신 n(n+2)를 곱해","유한 표본의 chi-square 근사를 개선"] },
           { expression: String.raw`\sum_{k=1}^{h}\frac{\hat\rho_k^2}{n-k}`, annotation: ["lag 1부터 h까지 residual 자기상관을","제곱해 부호와 무관하게 누적","개별 spike가 아닌 공동 lack-of-fit"] },

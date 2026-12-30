@@ -144,7 +144,7 @@ export default function DomainTaskFinetuningArticle() {
             </p>
           )}
           formula={String.raw`N_{\rm resp}=\sum_t m_t,\qquad\mathcal L_{\rm SFT}=-\frac1{N_{\rm resp}}\sum_{t=1}^T m_t\log\pi_\theta(y_t\mid y_{<t})`}
-          annotatedFormula={String.raw`\begin{aligned}N_{\rm resp}&=\underbrace{\sum_{t=1}^{T}m_t}_{\text{채점할 response token 수}}\\s_t&=\underbrace{-\log\pi_\theta(y_t\mid y_{<t})}_{\text{관측 target token의 오차}}\\e_t&=\underbrace{m_t s_t}_{\text{prompt 오차는 0, response 오차만 유지}}\\\mathcal L_{\rm SFT}&=\underbrace{\frac1{N_{\rm resp}}\sum_{t=1}^{T}e_t}_{\text{response token당 평균 loss}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}N_{\rm resp}&=\underbrace{\sum_{t=1}^{T}m_t}_{\text{채점할 response token 수}}\\s_t&=\underbrace{-\log\pi_\theta(y_t\mid y_{<t})}_{\text{관측 target token의 오차}}\\e_t&=\underbrace{m_t s_t}_{\text{prompt 오차는 0, response 오차만 유지}}\\\mathcal L_{\rm SFT}&=\underbrace{\frac1{N_{\rm resp}}\sum_{t=1}^{T}e_t}_{\text{response token당 평균 loss}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}N_{\rm resp}=\underbrace{\sum_{t=1}^{T}m_t}_{\text{채점할 response token 수}}\\[9pt]s_t=\underbrace{-\log\pi_\theta(y_t\mid y_{<t})}_{\text{관측 target token의 오차}}\\[9pt]e_t=\underbrace{m_t s_t}_{\substack{\text{prompt 오차는 0,}\\[2pt]\text{response 오차만 유지}}}\\[9pt]\mathcal L_{\rm SFT}=\underbrace{\frac1{N_{\rm resp}}\sum_{t=1}^{T}e_t}_{\substack{\text{response token당}\\[2pt]\text{평균 loss}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\sum_t m_t`,

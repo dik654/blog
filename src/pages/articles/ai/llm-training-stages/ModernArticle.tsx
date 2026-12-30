@@ -84,7 +84,7 @@ export default function LlmTrainingStagesArticle() {
           question="Autoregressive pretraining은 한 sequence에서 무엇을 최소화할까?"
           idea="각 위치에서 앞 token만 조건으로 실제 다음 token의 negative log probability를 계산하고, target 위치 전체를 평균한다."
           formula={String.raw`\mathcal L_{\rm PT}=-\frac1T\sum_{t=1}^{T}\log p_\theta(x_t\mid x_{<t})`}
-          annotatedFormula={String.raw`\mathcal L_{\rm PT}=\underbrace{-\frac1T\sum_{t=1}^{T}}_{\substack{\text{target 위치 전체의 비용을}\text{token 수로 평균}}}\underbrace{\log p_\theta(x_t\mid x_{<t})}_{\substack{\text{실제 다음 token에 준 확률을}\text{log loss로 변환}}}`}
+          annotatedFormula={String.raw`\mathcal L_{\rm PT}=\underbrace{-\frac1T\sum_{t=1}^{T}}_{\substack{\text{target 위치 전체의 비용을}\\[2pt]\text{token 수로 평균}}}\;\underbrace{\log p_\theta(x_t\mid x_{<t})}_{\substack{\text{실제 다음 token에 준 확률을}\\[2pt]\text{log loss로 변환}}}`} mobileFormula={String.raw`\begin{gathered}\mathcal L_{\rm PT}\\[8pt]=\underbrace{-\frac1T\sum_{t=1}^{T}}_{\substack{\text{target 위치}\\[2pt]\text{전체의 비용을}\\[2pt]\text{token 수로 평균}}}\,\underbrace{\log p_\theta(x_t\mid x_{<t})}_{\substack{\text{실제 다음 token에}\\[2pt]\text{준 확률을}\\[2pt]\text{log loss로 변환}}}\end{gathered}`}
           operations={[
             { expression: String.raw`-\log p_\theta(x_t\mid x_{<t})`, annotation: ["실제 token probability가 작을수록", "더 큰 학습 비용 부여"] },
             { expression: String.raw`\frac1T\sum_{t=1}^{T}`, annotation: ["sequence 안의 target 비용을 더하고", "길이 T로 나눠 평균"] },

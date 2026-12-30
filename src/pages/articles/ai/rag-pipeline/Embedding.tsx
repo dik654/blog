@@ -23,7 +23,7 @@ export default function Embedding() {
         question="어떤 값들이 같아야 query와 index가 같은 검색 공간에 있다고 말할 수 있을까?"
         idea={<>index version은 아무렇게나 붙인 이름이 아니라 입력에서 source snapshot까지를 묶은 tuple로 정의한다. tuple의 한 항만 바뀌어도 새 index를 만들고 비교할 수 있는지 다시 검증한다.</>}
         formula={String.raw`V_{\mathrm{index}}=(h_E,h_T,h_P,d,\nu,\delta,h_C,h_A)`}
-        annotatedFormula={String.raw`V_{\mathrm{index}}=(\underbrace{h_E,h_T,h_P}_{\text{encode 규약}},\underbrace{d,\nu,\delta}_{\text{vector contract}},\underbrace{h_C,h_A}_{\text{corpus·ANN}})`}
+        annotatedFormula={String.raw`V_{\mathrm{index}}=(\underbrace{h_E,h_T,h_P}_{\text{encode 규약}},\underbrace{d,\nu,\delta}_{\text{vector contract}},\underbrace{h_C,h_A}_{\text{corpus·ANN}})`} mobileFormula={String.raw`\begin{gathered}V_{\mathrm{index}}=(\underbrace{h_E,h_T,h_P}_{\text{encode 규약}},\\[8pt]\underbrace{d,\nu,\delta}_{\text{vector contract}},\\[8pt]\underbrace{h_C,h_A}_{\text{corpus·ANN}})\end{gathered}`}
         operations={[
           { expression: String.raw`h_E,h_T,h_P`, annotation: ["checkpoint·tokenizer·pooling hash","하나라도 바뀌면 기존 document vector와","새 query vector의 내적을 해석할 수 없음"] },
           { expression: String.raw`d,\nu,\delta`, annotation: ["dimension d·normalization ν·metric δ","같은 d라도 ν가 다르면 다른 좌표계","doc은 normalized, query는 raw면 불일치"] },

@@ -59,7 +59,7 @@ n_w &= \min\!\left(P_w - c_w,\; B_{\mathrm{rem}}\right)\quad \text{단 } |\mathc
 B_0 &= \underbrace{B_{tok}}_{\text{max\_num\_batched\_tokens}} \\
 n_r &= \underbrace{\min\!\left(\mathrm{need}_r,\; B_{k}\right)}_{\text{running 이 먼저 잔액에서 가져감}},\qquad \underbrace{B_{k+1}=B_k-n_r}_{\text{잔액 갱신}} \\
 n_w &= \underbrace{\min\!\left(P_w - c_w,\; B_{\mathrm{rem}}\right)}_{\text{남은 잔액이 곧 prefill chunk 크기}}\quad \underbrace{|\mathcal R| < S_{max}}_{\text{sequence budget 검사}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}B_0 = \underbrace{B_{tok}}_{\text{max\_num\_batched\_tokens}}\\[8pt]n_r = \underbrace{\min\!\left(\mathrm{need}_r,\; B_{k}\right)}_{\substack{\text{running 이 먼저}\\[2pt]\text{잔액에서 가져감}}},\\[8pt]\underbrace{B_{k+1}=B_k-n_r}_{\text{잔액 갱신}}\\[8pt]n_w = \underbrace{\min\!\left(P_w - c_w,\; B_{\mathrm{rem}}\right)}_{\substack{\text{남은 잔액이 곧}\\[2pt]\text{prefill chunk 크기}}}\\[8pt]\underbrace{|\mathcal R| < S_{max}}_{\text{sequence budget 검사}}\end{gathered}`}
           operations={[
             { expression: String.raw`\min\!\left(\mathrm{need}_r,\; B_{k}\right)`, annotation: ["Running request 의 남은 일과 현재 잔액 중 작은 쪽을 택해", "decode 는 1, 덜 끝난 prefill 은 잔액까지 배정"] },
             { expression: String.raw`B_{k+1}=B_k-n_r`, annotation: ["배정한 만큼 잔액을 줄여", "다음 request 가 볼 budget 을 갱신"] },

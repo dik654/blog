@@ -18,7 +18,7 @@ export default function Numeric() {
         question="Standardization은 숫자를 무엇으로 바꾸며, 왜 validation 평균을 쓰면 안 될까?"
         idea={<>Training fold의 평균을 원점으로 삼고 표준편차를 눈금 한 칸의 크기로 삼는다. Validation 값은 이렇게 이미 정해진 자로 재야 한다. Validation까지 넣어 자를 다시 만들면 평가 대상의 분포를 미리 본 셈이 된다.</>}
         formula={String.raw`z_i=\frac{x_i-\mu_{\mathrm{train}}}{\sigma_{\mathrm{train}}}`}
-        annotatedFormula={String.raw`z_i=\underbrace{\frac{x_i-\mu_{\mathrm{train}}}{\sigma_{\mathrm{train}}}}_{\text{training 평균에서 몇 표준편차 떨어졌는가}}`}
+        annotatedFormula={String.raw`z_i=\underbrace{\frac{x_i-\mu_{\mathrm{train}}}{\sigma_{\mathrm{train}}}}_{\text{training 평균에서 몇 표준편차 떨어졌는가}}`} mobileFormula={String.raw`z_i=\underbrace{\frac{x_i-\mu_{\mathrm{train}}}{\sigma_{\mathrm{train}}}}_{\substack{\text{training 평균에서}\\[2pt]\text{몇 표준편차 떨어졌는가}}}`}
         operations={[
           { expression: String.raw`x_i-\mu_{\mathrm{train}}`, annotation: ["Raw value에서 training fold 평균을 빼 중심을 0으로 옮긴다."] },
           { expression: String.raw`\frac{x_i-\mu_{\mathrm{train}}}{\sigma_{\mathrm{train}}}`, annotation: ["Centered value를 training 표준편차로 나눠 한 칸의 크기를 맞춘다."] },

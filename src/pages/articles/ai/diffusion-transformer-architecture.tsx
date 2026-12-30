@@ -52,7 +52,7 @@ export default function DiffusionTransformerArchitectureArticle() {
           annotatedFormula={String.raw`\begin{aligned}
 N&=\underbrace{\frac{h}{p}\frac{w}{p}}_{\substack{\text{latent를 }p\times p\text{ patch로 분할}\text{두 축의 patch 수를 곱함}}}\\
 C_{\mathrm{attn}}&\propto\underbrace{N^2}_{\text{모든 token pair}}\underbrace{d}_{\text{한 head가 읽는 feature scale}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}N=\underbrace{\frac{h}{p}\frac{w}{p}}_{\substack{\text{latent를 }p\times p\text{ patch로 분할}\\[2pt]\text{두 축의 patch 수를 곱함}}}\\[10pt]C_{\mathrm{attn}}\propto\underbrace{N^2}_{\substack{\text{모든 token}\\[2pt]\text{pair}}}\;\underbrace{d}_{\substack{\text{한 head가 읽는}\\[2pt]\text{feature scale}}}\end{gathered}`}
           operations={[
             { expression: String.raw`h/p`, annotation: ["latent 높이를 patch 높이로 나눠", "세로 token 수를 구한다"] },
             { expression: String.raw`w/p`, annotation: ["latent 폭을 patch 폭으로 나눠", "가로 token 수를 구한다"] },
@@ -102,7 +102,7 @@ C_{\mathrm{attn}}&\propto\underbrace{N^2}_{\text{모든 token pair}}\underbrace{
           question="AdaLN은 시간·조건 벡터로 normalize된 활성값을 어떻게 바꿀까?"
           idea="먼저 token마다 normalize한 뒤 조건에서 얻은 feature별 scale과 shift를 적용하고, residual 게이트로 branch의 기여를 조절한다."
           formula={String.raw`y=x+g(c,t)\odot F\!\left((1+s(c,t))\odot\mathrm{LN}(x)+b(c,t)\right)`}
-          annotatedFormula={String.raw`y=\underbrace{x}_{\text{기존 residual}}+\underbrace{g(c,t)}_{\text{branch gate}}\odot F\!\left(\underbrace{(1+s(c,t))\odot\mathrm{LN}(x)}_{\text{condition별 scale}}+\underbrace{b(c,t)}_{\text{condition별 shift}}\right)`}
+          annotatedFormula={String.raw`y=\underbrace{x}_{\substack{\text{기존}\\[2pt]\text{residual}}}+\underbrace{g(c,t)}_{\substack{\text{branch}\\[2pt]\text{gate}}}\odot F\!\left(\underbrace{(1+s(c,t))\odot\mathrm{LN}(x)}_{\substack{\text{condition별}\\[2pt]\text{scale}}}+\underbrace{b(c,t)}_{\substack{\text{condition별}\\[2pt]\text{shift}}}\right)`} mobileFormula={String.raw`\begin{gathered}y=\underbrace{x}_{\substack{\text{기존}\\[2pt]\text{residual}}}\\[8pt]+\underbrace{g(c,t)}_{\substack{\text{branch}\\[2pt]\text{gate}}}\\[8pt]\odot F\!\left(\begin{gathered}\underbrace{(1+s(c,t))\odot\mathrm{LN}(x)}_{\substack{\text{condition별}\\[2pt]\text{scale}}}\\[9pt]+\underbrace{b(c,t)}_{\substack{\text{condition별}\\[2pt]\text{shift}}}\end{gathered}\right)\end{gathered}`}
           operations={[
             { expression: String.raw`(1+s(c,t))\odot\mathrm{LN}(x)`, annotation: ["normalize된 feature를 조건별로 늘리거나 줄여", "잡음 시각과 조건에 맞는 feature scale을 만든다"] },
             { expression: String.raw`+b(c,t)`, annotation: ["조건별 offset을 더해", "블록이 보는 활성값의 기준점을 옮긴다"] },

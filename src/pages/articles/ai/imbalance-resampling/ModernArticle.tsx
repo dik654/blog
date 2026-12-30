@@ -76,7 +76,7 @@ export default function ImbalanceResamplingArticle() {
             <p>Sampler가 읽는 source index 집합과 validation index 집합의 교집합이 비어 있어야 한다.</p>
           }
           formula={String.raw`I_{\rm source}\subseteq I_{\rm train},\quad I_{\rm source}\cap I_{\rm val}=\varnothing`}
-          annotatedFormula={String.raw`\begin{aligned}q_s&=\underbrace{\mathbf1[I_{\rm source}\subseteq I_{\rm train}]}_{\text{sampler source를 train 안으로 제한}}\\q_v&=\underbrace{\mathbf1[I_{\rm source}\cap I_{\rm val}=\varnothing]}_{\text{validation row와 겹침이 없는지 검사}}\\Q&=\underbrace{q_s\land q_v}_{\text{두 split 조건을 함께 통과}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}q_s&=\underbrace{\mathbf1[I_{\rm source}\subseteq I_{\rm train}]}_{\text{sampler source를 train 안으로 제한}}\\q_v&=\underbrace{\mathbf1[I_{\rm source}\cap I_{\rm val}=\varnothing]}_{\text{validation row와 겹침이 없는지 검사}}\\Q&=\underbrace{q_s\land q_v}_{\text{두 split 조건을 함께 통과}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}q_s=\underbrace{\mathbf1[I_{\rm source}\subseteq I_{\rm train}]}_{\substack{\text{sampler source를}\\[2pt]\text{train 안으로 제한}}}\\[9pt]q_v=\underbrace{\mathbf1[I_{\rm source}\cap I_{\rm val}=\varnothing]}_{\substack{\text{validation row와}\\[2pt]\text{겹침이 없는지 검사}}}\\[9pt]Q=\underbrace{q_s\land q_v}_{\text{두 split 조건을 함께 통과}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`I_{\rm source}\subseteq I_{\rm train}`,
@@ -140,7 +140,7 @@ export default function ImbalanceResamplingArticle() {
             <p>Neighbor에서 seed를 빼 방향을 구하고, λ만큼 줄인 다음 seed에 더한다.</p>
           }
           formula={String.raw`\tilde x=x_i+\lambda(x_j-x_i)`}
-          annotatedFormula={String.raw`\begin{aligned}d&=\underbrace{x_j-x_i}_{\text{seed에서 neighbor로 가는 방향}}\\m&=\underbrace{\lambda d}_{\text{선분 안의 이동량으로 축소}}\\\tilde x&=\underbrace{x_i+m}_{\text{seed에 이동량을 더해 새 point 생성}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}d&=\underbrace{x_j-x_i}_{\text{seed에서 neighbor로 가는 방향}}\\m&=\underbrace{\lambda d}_{\text{선분 안의 이동량으로 축소}}\\\tilde x&=\underbrace{x_i+m}_{\text{seed에 이동량을 더해 새 point 생성}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}d=\underbrace{x_j-x_i}_{\text{seed에서 neighbor로 가는 방향}}\\[9pt]m=\underbrace{\lambda d}_{\text{선분 안의 이동량으로 축소}}\\[9pt]\tilde x=\underbrace{x_i+m}_{\substack{\text{seed에 이동량을 더해}\\[2pt]\text{새 point 생성}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`x_j-x_i`,

@@ -58,6 +58,7 @@ export default function ModernHooksArticle() {
           idea={<>순차 실행에서는 각 hook의 시간이 겹치지 않으므로 더한다. 40 ms, 70 ms, 25 ms가 걸렸다면 hook 자체 지연만 135 ms이고, process spawn과 scheduler 지연은 여기에 더해진다.</>}
           formula={String.raw`\begin{aligned}T_{pre}&=\sum_{i=1}^{m}t_i\\&=40+70+25=135\ \mathrm{ms}\end{aligned}`}
           annotatedFormula={String.raw`\begin{aligned}\underbrace{T_{pre}}_{\text{tool 시작 전 지연}}&=\underbrace{\sum_{i=1}^{m}t_i}_{\text{matching hook 시간 합}}\\&=\underbrace{40}_{\text{hook 1}}+\underbrace{70}_{\text{hook 2}}+\underbrace{25}_{\text{hook 3}}=\underbrace{135\ \mathrm{ms}}_{\text{spawn 제외 최소}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{T_{pre}}_{\text{tool 시작 전 지연}}\\[8pt]=\underbrace{\sum_{i=1}^{m}t_i}_{\text{matching hook 시간 합}}\\[9pt]=\underbrace{40}_{\text{hook 1}}+\underbrace{70}_{\text{hook 2}}+\underbrace{25}_{\text{hook 3}}\\[8pt]=\underbrace{135\ \mathrm{ms}}_{\text{spawn 제외 최소}}\end{gathered}`}
           operations={[
             { expression: String.raw`\sum_{i=1}^{m}t_i`, annotation: ["matching hook m개가 등록 순서대로", "하나씩 돌아 시간이 겹치지 않으므로", "각 hook 시간을 그대로 더한다"] },
             { expression: String.raw`40+70+25=135\ \mathrm{ms}`, annotation: ["세 hook이 40·70·25 ms면 hook 자체만", "135 ms이고, process spawn과", "scheduler 지연은 그 위에 더해진다"] },

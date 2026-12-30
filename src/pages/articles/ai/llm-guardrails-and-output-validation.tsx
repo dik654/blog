@@ -133,6 +133,7 @@ export default function LlmGuardrailsAndOutputValidationArticle() {
           idea="Guardrail이 위험하다고 예측한 것 중 실제로 위험한 비율이 precision, 실제 위험 요청 중 guardrail이 잡아낸 비율이 recall이다."
           formula={String.raw`P = \frac{TP}{TP+FP},\quad R = \frac{TP}{TP+FN}`}
           annotatedFormula={String.raw`P = \frac{TP}{\underbrace{TP+FP}_{\text{guardrail이 위험이라 예측한 전체}}} ,\quad R = \frac{TP}{\underbrace{TP+FN}_{\text{실제 위험 요청 전체}}}`}
+          mobileFormula={String.raw`\begin{gathered}P = \frac{TP}{\underbrace{TP+FP}_{\substack{\text{guardrail이 위험이라}\\[2pt]\text{예측한 전체}}}} ,\\[13pt]R = \frac{TP}{\underbrace{TP+FN}_{\text{실제 위험 요청 전체}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`P = \dfrac{TP}{TP+FP}`,

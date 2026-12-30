@@ -91,8 +91,8 @@ export default function DifferentialEquationsArticle(){const sidebar=useCodeSide
 <p>감소 규칙을 f(t,x)=−λx로 적는다. 시간 t를 초로 재면 양의 감소 계수 λ의 단위는 초의 역수다. λx의 단위가 양/초가 되어야 dx/dt와 맞고, hλ나 λt에는 단위가 없어야 하므로 이를 그대로 지수 함수의 입력에 넣는다.</p>
 <ExplainedFormula question="현재 양에 비례해 줄어드는 경로는 무엇일까?" idea="지수 함수의 미분이 자기 자신에 지수의 변화율을 곱한 값이라는 성질을 사용한다. 시작 시각에도 값을 대입해 확인한다."
 formula={String.raw`\frac{dx}{dt}=-\lambda x,\quad x(0)=x_0\quad\Longrightarrow\quad x(t)=x_0e^{-\lambda t}`}
-annotatedFormula={String.raw`\begin{gathered}x'=-\lambda x,\quad x(0)=x_0,\quad x(t)=\underbrace{x_0e^{-\lambda t}}_{\text{기준 경로}}\\\frac{d}{dt}(x_0e^{-\lambda t})=-\lambda x_0e^{-\lambda t}=-\lambda x(t)\end{gathered}`}
-operations={[{expression:String.raw`x(1)=1\cdot e^{-1}\approx0.36787944`,annotation:["같은 사례에서는 λ=1 s⁻¹, x₀=1이다. 0.5초에는 e^(−0.5)≈0.60653066이다."]}]}
+annotatedFormula={String.raw`\begin{gathered}x'=-\lambda x,\quad x(0)=x_0,\quad x(t)=\underbrace{x_0e^{-\lambda t}}_{\text{기준 경로}}\\\frac{d}{dt}(x_0e^{-\lambda t})=-\lambda x_0e^{-\lambda t}=-\lambda x(t)\end{gathered}`} mobileFormula={String.raw`\begin{gathered}x'=-\lambda x,\quad x(0)=x_0,\\[8pt]x(t)=\underbrace{x_0e^{-\lambda t}}_{\text{기준 경로}}\\[5pt]\frac{d}{dt}(x_0e^{-\lambda t})\\[8pt]=-\lambda x_0e^{-\lambda t}=-\lambda x(t)\end{gathered}`}
+operations={[{expression:String.raw`\begin{gathered}x(1)=1\cdot e^{-1}\\[4pt]\approx0.36787944\end{gathered}`,annotation:["같은 사례에서는 λ=1 s⁻¹, x₀=1이다. 0.5초에는 e^(−0.5)≈0.60653066이다."]}]}
 terms={[{symbol:"λ",name:"감소 계수",description:"현재 양에 곱해 초당 변화율의 크기를 구한다."},{symbol:"x₀",name:"시작값",description:"t=0에서 주어진 양이다."},{symbol:"x(t)",name:"연속된 경로",description:"각 시각의 값을 주는 함수다."}]}
 assumptions={["λ>0은 상수이며 시간 단위를 맞춘다.","유한한 시각에서 양의 시작값은 정확한 경로상 양수다."]} interpretation="λ=2 s⁻¹, x₀=3이면 x(t)=3e^(−2t)이며 0.5초 뒤 3/e≈1.103638이다." />
 <p>λ=2 s⁻¹과 h=0.1 s의 곱은 0.2이다. λ만 보고 한 단계가 얼마나 크게 움직이는지 판단할 수는 없다. 같은 속도 규칙에서 간격이 달라지면 한 단계의 상대 변화량도 달라진다.</p>
@@ -111,7 +111,7 @@ assumptions={["λ>0은 상수이며 시간 단위를 맞춘다.","유한한 시�
 <p>현재 시각을 tₙ, 그 시각에 계산한 값을 xₙ이라고 적는다. 연속 경로의 정확한 값 x(tₙ)과 구별하려고 아래 첨자를 쓴다. 한 단계에서는 시각을 h만큼 늘리고 상태에는 hf(tₙ,xₙ)을 더한다.</p>
 <ExplainedFormula question="첫 단계의 계산이 모든 단계에서 어떻게 반복될까?" idea="현재 변화율을 한 간격 동안 유지한다고 근사한다. 변화율의 단위에 시간을 곱하면 현재 상태에 더할 수 있는 양이 된다."
 formula={String.raw`t_{n+1}=t_n+h,\qquad x_{n+1}=x_n+h f(t_n,x_n)`}
-annotatedFormula={String.raw`\begin{gathered}t_{n+1}=t_n+h,\qquad x_{n+1}=x_n+\underbrace{h f(t_n,x_n)}_{\text{현재 속도로 구한 변화량}}\\x_1=1+0.5(-1)=0.5,\qquad x_2=0.5+0.5(-0.5)=0.25\end{gathered}`}
+annotatedFormula={String.raw`\begin{gathered}t_{n+1}=t_n+h,\qquad x_{n+1}=x_n+\underbrace{h f(t_n,x_n)}_{\text{현재 속도로 구한 변화량}}\\x_1=1+0.5(-1)=0.5,\qquad x_2=0.5+0.5(-0.5)=0.25\end{gathered}`} mobileFormula={String.raw`\begin{gathered}t_{n+1}=t_n+h,\\[10pt]x_{n+1}=x_n+\underbrace{h f(t_n,x_n)}_{\substack{\text{현재 속도로}\\[2pt]\text{구한 변화량}}}\\[5pt]x_1=1+0.5(-1)=0.5,\\[10pt]x_2=0.5+0.5(-0.5)\\[8pt]=0.25\end{gathered}`}
 operations={[{expression:String.raw`x_n=x_0(1-h\lambda)^n`,annotation:["감소 규칙에서는 xₙ₊₁=(1−hλ)xₙ이다. 같은 배율을 n번 곱하면 이 식을 얻는다."]}]}
 terms={[{symbol:"h",name:"한 단계의 시간",description:"여기서는 0.5초로 고정한다."},{symbol:"f(tₙ,xₙ)",name:"현재 변화율",description:"현재 시각과 계산한 상태에서 평가한다."},{symbol:"hf(tₙ,xₙ)",name:"변화량",description:"새 상태 자체가 아니라 현재 상태에 더할 값이다."}]}
 assumptions={["현재 사례는 h>0으로 앞으로 움직인다.","부동소수점 반올림을 제외한 수학적 반복을 먼저 계산한다."]} interpretation="h=.25에서는 두 단계 뒤 x₂=.5625이며 같은 t=.5의 기준값 .60653066과 차이가 약 .044031이다." />
@@ -123,7 +123,7 @@ assumptions={["현재 사례는 h>0으로 앞으로 움직인다.","부동소수
 <p>정확한 출발점에서 한 번만 이동해 보자. 이 사례의 첫 단계 오차는 e^(−h)−(1−h)이다. 지수 함수를 전개하면 h²/2−h³/6+…이므로 h가 작아질 때 주된 항은 h²에 비례한다. 출발점에서 접선으로 움직이며 놓친 곡선의 굽음이다.</p>
 <ExplainedFormula question="한 단계의 오차가 h²인데 왜 전체 오차는 보통 h에 비례할까?" idea="같은 최종 시간까지 가려면 대략 1/h번 이동한다. 앞의 오차가 다음 계산에 전해지는 크기까지 제한해야 전체 오차의 상한을 얻는다."
 formula={String.raw`\delta_n=x(t_n+h)-x(t_n)-h f(t_n,x(t_n))=\tfrac12h^2x''(t_n)+O(h^3)`}
-annotatedFormula={String.raw`\begin{gathered}\delta_n=x(t_n+h)-x(t_n)-h f(t_n,x(t_n))\\\delta_n=\underbrace{\tfrac12h^2x''(t_n)}_{\text{접선이 놓친 주된 굽음}}+O(h^3)\\E_{n+1}\le(1+hL)E_n+Ch^2\\E_n\le\frac{Ch}{L}\bigl(e^{Lt_n}-1\bigr)\end{gathered}`}
+annotatedFormula={String.raw`\begin{gathered}\delta_n=x(t_n+h)-x(t_n)-h f(t_n,x(t_n))\\\delta_n=\underbrace{\tfrac12h^2x''(t_n)}_{\text{접선이 놓친 주된 굽음}}+O(h^3)\\E_{n+1}\le(1+hL)E_n+Ch^2\\E_n\le\frac{Ch}{L}\bigl(e^{Lt_n}-1\bigr)\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\delta_n=x(t_n+h)-x(t_n)\\[8pt]-h f(t_n,x(t_n))\\[5pt]\delta_n=\underbrace{\tfrac12h^2x''(t_n)}_{\substack{\text{접선이 놓친}\\[2pt]\text{주된 굽음}}}+O(h^3)\\[5pt]E_{n+1}\le(1+hL)E_n+Ch^2\\[5pt]E_n\le\frac{Ch}{L}\bigl(e^{Lt_n}-1\bigr)\end{gathered}`}
 operations={[{expression:String.raw`h^2\times(T/h)\sim h`,annotation:["단계 수를 곱하는 계산은 차수의 직관이다. 실제 증명은 오차의 전파 계수 1+hL을 함께 누적한다."]}]}
 terms={[{symbol:"δₙ",name:"한 단계 결손",description:"정확한 값에서 출발한 한 번의 오차다."},{symbol:"Eₙ",name:"전체 오차 크기",description:"계산값과 같은 시각의 정확한 값 사이 차이다."},{symbol:"L",name:"변화율의 상태 민감도 상한",description:"오차가 다음 단계로 전달될 때 늘어나는 정도를 제한한다."}]}
 assumptions={["고정된 유한 시간 구간에서 필요한 미분과 한 단계 결손의 상한이 존재한다.","h>0, L>0이며 시작값의 오차는 0이다. 반올림과 모델 오차는 별도다."]} interpretation="매끄러운 문제의 충분히 작은 간격에서는 Euler의 전체 오차가 보통 O(h)이다. 간격을 절반으로 하면 오차가 약 절반이 되며 정확히 절반이라는 등식은 아니다." />
@@ -140,7 +140,7 @@ assumptions={["고정된 유한 시간 구간에서 필요한 미분과 한 단�
 <p>감소 규칙에 Euler를 적용하면 한 단계 배율이 1−hλ이다. 원래 경로는 양의 λ에서 줄어들지만 이 배율의 절댓값이 1보다 크면 계산값의 크기는 커진다. 원래 현상의 증가가 아니라 간격 선택 때문에 생긴 증가다.</p>
 <ExplainedFormula question="양의 감소 계수에서 계산값의 크기가 0으로 가려면 어떤 간격이 필요할까?" idea="같은 배율을 반복해서 곱하므로 그 절댓값이 1보다 작아야 비영 시작값이 감쇠한다."
 formula={String.raw`|1-h\lambda|<1\quad\Longleftrightarrow\quad0<h\lambda<2`}
-annotatedFormula={String.raw`-1<1-h\lambda<1\quad\Longleftrightarrow\quad0<h\lambda<2`}
+annotatedFormula={String.raw`-1<1-h\lambda<1\quad\Longleftrightarrow\quad0<h\lambda<2`} mobileFormula={String.raw`\begin{gathered}-1<1-h\lambda<1\\[8pt]\Longleftrightarrow 0<h\lambda<2\end{gathered}`}
 operations={[{expression:"1−hλ",annotation:["1은 현재 값을 그대로 남기는 항이고 hλ는 한 단계에서 빼는 비율이다.","0<hλ<1이면 부호를 지키며 줄고, 1<hλ<2이면 부호가 번갈아 바뀌며 크기가 줄어든다."]}]}
 terms={[{symbol:"1−hλ",name:"한 단계 증폭 계수",description:"값이 양수인지와 크기가 줄어드는지를 함께 결정한다."}]}
 assumptions={["h>0, λ>0인 선형 감소 문제의 Euler 반복이다.","비영 시작값의 점근 감쇠 조건이다. 0에서 시작하면 모든 단계가 0이다."]} interpretation="hλ=1에서는 한 번 만에 계산값이 0이다. 수치적으로 감쇠하지만 유한 시간의 정확한 양의 해를 잘 맞춘다는 뜻은 아니다." />
@@ -154,8 +154,8 @@ assumptions={["h>0, λ>0인 선형 감소 문제의 Euler 반복이다.","비영
 <p>같은 첫 단계에서 출발 기울기는 −1이고, Euler로 예상한 끝점은 0.5이며 그곳의 기울기는 −0.5이다. 두 기울기의 평균 −0.75로 0.5초 움직이면 변화량은 −0.375, 새 값은 0.625가 된다. 이 값은 기준값 약 0.6065에 첫 Euler 값 0.5보다 가깝다.</p>
 <ExplainedFormula question="두 번 읽은 변화율을 어떻게 한 단계로 합칠까?" idea="첫 변화율로 예상 끝점을 만든 뒤 그 위치의 변화율을 다시 구한다. 두 값을 평균해 원래 출발점에서 최종 이동량을 계산한다."
 formula={String.raw`\begin{aligned}k_1&=f(t_n,x_n),&\widetilde x&=x_n+hk_1\\k_2&=f(t_n+h,\widetilde x),&x_{n+1}&=x_n+\tfrac h2(k_1+k_2)\end{aligned}`}
-annotatedFormula={String.raw`\begin{aligned}k_1&=f(t_n,x_n),&\widetilde x&=x_n+hk_1\\k_2&=f(t_n+h,\widetilde x),&x_{n+1}&=x_n+\underbrace{\tfrac h2(k_1+k_2)}_{\text{두 속도의 평균으로 이동}}\\k_1&=-1,&\widetilde x&=0.5,\quad k_2=-0.5\\x_1&=1+\tfrac{0.5}{2}(-1-0.5)=0.625\end{aligned}`}
-operations={[{expression:"x₂=0.625×0.625=0.390625",annotation:["같은 감소 문제에서는 단계마다 배율이 같다. t=1의 기준값 약 .367879보다 약 .022746 크다."]}]}
+annotatedFormula={String.raw`\begin{aligned}k_1&=f(t_n,x_n),&\widetilde x&=x_n+hk_1\\k_2&=f(t_n+h,\widetilde x),&x_{n+1}&=x_n+\underbrace{\tfrac h2(k_1+k_2)}_{\text{두 속도의 평균으로 이동}}\\k_1&=-1,&\widetilde x&=0.5,\quad k_2=-0.5\\x_1&=1+\tfrac{0.5}{2}(-1-0.5)=0.625\end{aligned}`} mobileFormula={String.raw`\begin{gathered}k_1=f(t_n,x_n),\\[8pt]\widetilde x=x_n+hk_1\\[5pt]k_2=f(t_n+h,\widetilde x),\\[8pt]x_{n+1}=x_n+\underbrace{\tfrac h2(k_1+k_2)}_{\substack{\text{두 속도의}\\[2pt]\text{평균으로 이동}}}\\[5pt]k_1=-1,\widetilde x=0.5,\\[8pt]k_2=-0.5\\[5pt]x_1=1+\tfrac{0.5}{2}(-1-0.5)\\[8pt]=0.625\end{gathered}`}
+operations={[{expression:"\\begin{gathered}x₂=0.625×0.625\\\\[4pt]=0.390625\\end{gathered}",annotation:["같은 감소 문제에서는 단계마다 배율이 같다. t=1의 기준값 약 .367879보다 약 .022746 크다."]}]}
 terms={[{symbol:"k₁",name:"출발 기울기",description:"현재 시각·상태에서 구한 변화율이다."},{symbol:"x̃",name:"예상 끝점",description:"첫 기울기만 사용해 임시로 이동한 상태다."},{symbol:"k₂",name:"끝점 기울기",description:"예상 끝점에서 새로 구한 변화율이다."}]}
 assumptions={["필요한 매끄러움과 오차 전파 조건 아래 전체 오차가 O(h²)인 2차 방법이다.","한 단계에 두 번의 변화율 평가가 필요하며 추가 보간 등의 호출은 별도다."]} interpretation="같은 h=.5에서 Euler의 한 번 평가와 Heun의 두 번 평가를 비교한다. 같은 단계 수가 같은 계산 비용이라는 뜻은 아니다." />
 <FactorCompareViz />
@@ -202,7 +202,7 @@ assumptions={["필요한 매끄러움과 오차 전파 조건 아래 전체 오�
 <SamplePathsViz />
 <ExplainedFormula question="감소와 무작위 변화를 한 단계에 어떻게 함께 넣을까?" idea="현재 상태의 평균 변화에는 h를 곱하고 무작위 증가량에는 √h를 곱한다. 두 항은 시간에 대한 크기 변화가 다르다."
 formula={String.raw`dx=f(t,x)\,dt+g(t,x)\,dW,\qquad x_{n+1}=x_n+h f(t_n,x_n)+g(t_n,x_n)\sqrt h\,\varepsilon_n`}
-annotatedFormula={String.raw`\begin{gathered}dx=f(t,x)\,dt+g(t,x)\,dW\\x_{n+1}=x_n+\underbrace{h f(t_n,x_n)}_{\text{평균 변화}}+\underbrace{g(t_n,x_n)\sqrt h\,\varepsilon_n}_{\text{무작위 변화}}\\x_{n+1}=1+0.25(-1)+0.2\sqrt{0.25}\,\varepsilon_n\\=0.75+0.1\varepsilon_n\end{gathered}`}
+annotatedFormula={String.raw`\begin{gathered}dx=f(t,x)\,dt+g(t,x)\,dW\\x_{n+1}=x_n+\underbrace{h f(t_n,x_n)}_{\text{평균 변화}}+\underbrace{g(t_n,x_n)\sqrt h\,\varepsilon_n}_{\text{무작위 변화}}\\x_{n+1}=1+0.25(-1)+0.2\sqrt{0.25}\,\varepsilon_n\\=0.75+0.1\varepsilon_n\end{gathered}`} mobileFormula={String.raw`\begin{gathered}dx=f(t,x)\,dt+g(t,x)\,dW\\[5pt]x_{n+1}=x_n+\underbrace{h f(t_n,x_n)}_{\text{평균 변화}}\\[8pt]+\underbrace{g(t_n,x_n)\sqrt h\,\varepsilon_n}_{\text{무작위 변화}}\\[5pt]x_{n+1}=1+0.25(-1)\\[8pt]+0.2\sqrt{0.25}\,\varepsilon_n\\[5pt]=0.75+0.1\varepsilon_n\end{gathered}`}
 operations={[{expression:String.raw`\operatorname{Var}[g\sqrt h\,\varepsilon\mid x_n]=g^2h`,annotation:["현재 상태를 고정한 한 단계에서 잡음의 분산에는 g²도 곱해야 한다.","g=2, h=.01이면 평균 0, 분산 .04, 표준편차 .2이다. 모든 SDE 잡음 분산이 h인 것은 아니다."]}]}
 terms={[{symbol:"g(t,x)",name:"흔들림의 계수",description:"스칼라 상태에서는 단위가 상태/√시간이다."},{symbol:"εₙ",name:"표준 정규 난수",description:"각 단계에 독립이며 평균 0, 분산 1이다."},{symbol:"Euler–Maruyama",name:"현재 값에서 두 항을 평가하는 방법",description:"여기서는 Itô 적분으로 해석한 SDE를 근사한다."}]}
 assumptions={["1차원 Brownian motion과 Itô SDE를 다룬다.","다차원 독립 Brownian 증가량에서는 조건부 잡음 공분산이 hGGᵀ이다."]} interpretation="현재 xₙ=1, h=.25, g=.2인 가정 사례의 다음 값은 평균 .75, 표준편차 .1이다. 이는 한 단계 근사의 조건부 분포이다." />

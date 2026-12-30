@@ -58,7 +58,7 @@ export default function Overview() {
 \Theta_{\mathrm{train}}^{\mathrm{LoRA}}&=\{A_m,B_m:m\in\mathcal T\}\\
 &\quad\cup\Theta_{\mathrm{save}}
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\Theta_{\mathrm{train}}^{\mathrm{full}}&=\underbrace{\Theta_{\mathrm{base}}}_{\text{base 7B 전부}}\\\Theta_{\mathrm{train}}^{\mathrm{LoRA}}&=\underbrace{\{A_m,B_m:m\in\mathcal T\}}_{\text{target module의 adapter 20M}}\\&\quad\cup\underbrace{\Theta_{\mathrm{save}}}_{\text{의도적으로 함께 학습}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\Theta_{\mathrm{train}}^{\mathrm{full}}&=\underbrace{\Theta_{\mathrm{base}}}_{\text{base 7B 전부}}\\\Theta_{\mathrm{train}}^{\mathrm{LoRA}}&=\underbrace{\{A_m,B_m:m\in\mathcal T\}}_{\text{target module의 adapter 20M}}\\&\quad\cup\underbrace{\Theta_{\mathrm{save}}}_{\text{의도적으로 함께 학습}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\Theta_{\mathrm{train}}^{\mathrm{full}}=\underbrace{\Theta_{\mathrm{base}}}_{\text{base 7B 전부}}\\[9pt]\Theta_{\mathrm{train}}^{\mathrm{LoRA}}=\underbrace{\{A_m,B_m:m\in\mathcal T\}}_{\substack{\text{target module의}\\[2pt]\text{adapter 20M}}}\\[9pt]\quad\cup\underbrace{\Theta_{\mathrm{save}}}_{\text{의도적으로 함께 학습}}\end{gathered}`}
         operations={[
           { expression: String.raw`\Theta_{\mathrm{base}}`, annotation: ["full fine-tuning은 70억 개 base 전부를", "optimizer에 넘겨 gradient·state를 둔다"] },
           { expression: String.raw`\{A_m,B_m:m\in\mathcal T\}`, annotation: ["LoRA는 고른 linear module의", "작은 두 행렬만 학습해 약 2천만 개", "base forward·activation은 그대로 남는다"] },

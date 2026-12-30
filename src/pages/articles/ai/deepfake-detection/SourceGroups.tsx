@@ -28,7 +28,7 @@ export default function SourceGroups() {
 g_i&=\underbrace{(s_i,p_i)}_{\text{파일 i의 원본 영상과 등장 인물}},\\
 O&=\underbrace{G_{\rm train}\cap G_{\rm test}}_{\text{양쪽이 공유한 원본 group}},\\
 \operatorname{pass}&=\underbrace{\mathbf 1[|O|=0]}_{\text{공유 group이 없을 때만 통과}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}g_i=\underbrace{(s_i,p_i)}_{\substack{\text{파일 i의 원본 영상과}\\[2pt]\text{등장 인물}}},\\[9pt]O=\underbrace{G_{\rm train}\cap G_{\rm test}}_{\text{양쪽이 공유한 원본 group}},\\[9pt]\operatorname{pass}=\underbrace{\mathbf 1[|O|=0]}_{\substack{\text{공유 group이 없을 때만}\\[2pt]\text{통과}}}.\end{gathered}`}
         operations={[
           { expression: String.raw`(s_i,p_i)`, annotation: ["frame·crop·재인코딩 파일을 원본 영상과 인물로 되돌림", "이 사례의 두 파생본은 모두 (clip-042, person-C)"] },
           { expression: String.raw`G_{\rm train}\cap G_{\rm test}`, annotation: ["train과 test의 group key를 교차", "수정 전에는 group 042-C 한 개가 겹쳐 |O|=1"] },

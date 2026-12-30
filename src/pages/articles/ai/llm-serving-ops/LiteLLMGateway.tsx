@@ -95,7 +95,7 @@ T_{\mathrm{backoff}}+\widehat T_{\mathrm{attempt}}&<D_{\mathrm{remain}}
         annotatedFormula={String.raw`\begin{aligned}
 \underbrace{D_{\mathrm{remain}}}_{\text{남은 시도 시간}}&=\underbrace{D_{\mathrm{total}}-T_{\mathrm{elapsed}}}_{\text{deadline에서 쓴 시간 차감}}\\
 \underbrace{T_{\mathrm{backoff}}+\widehat T_{\mathrm{attempt}}}_{\text{다음 시도 예상 소요}}&<D_{\mathrm{remain}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{D_{\mathrm{remain}}}_{\substack{\text{남은 시도}\\[2pt]\text{시간}}}=\underbrace{D_{\mathrm{total}}-T_{\mathrm{elapsed}}}_{\substack{\text{deadline에서}\\[2pt]\text{쓴 시간 차감}}}\\[12pt]\underbrace{T_{\mathrm{backoff}}+\widehat T_{\mathrm{attempt}}}_{\substack{\text{다음 시도}\\[2pt]\text{예상 소요}}}<D_{\mathrm{remain}}\end{gathered}`}
         operations={[
           { expression: String.raw`D_{\mathrm{total}}-T_{\mathrm{elapsed}}`, annotation: ["사용자 end-to-end deadline에서 인증·queue·","이전 attempt까지 이미 쓴 시간을 뺀 나머지다."] },
           { expression: String.raw`T_{\mathrm{backoff}}+\widehat T_{\mathrm{attempt}}`, annotation: ["jitter 포함 backoff 대기와 선택한 backend의","예상 connect·TTFT를 더한 다음 시도 비용이다.","남은 시간에 못 들어오면 fail-fast한다"] },
@@ -146,7 +146,7 @@ T_{\mathrm{backoff}}+\widehat T_{\mathrm{attempt}}&<D_{\mathrm{remain}}
           </>
         }
         formula={String.raw`\lambda_{\mathrm{backend}}=\lambda_{\mathrm{client}}\,\mathbb E[A]`}
-        annotatedFormula={String.raw`\underbrace{\lambda_{\mathrm{backend}}}_{\text{runtime이 받는 요청률}}=\underbrace{\lambda_{\mathrm{client}}}_{\text{gateway 유입률}}\,\underbrace{\mathbb E[A]}_{\text{요청당 평균 시도 수}}`}
+        annotatedFormula={String.raw`\underbrace{\lambda_{\mathrm{backend}}}_{\text{runtime이 받는 요청률}}=\underbrace{\lambda_{\mathrm{client}}}_{\text{gateway 유입률}}\,\underbrace{\mathbb E[A]}_{\text{요청당 평균 시도 수}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{\lambda_{\mathrm{backend}}}_{\text{runtime이 받는 요청률}}\\[8pt]=\underbrace{\lambda_{\mathrm{client}}}_{\substack{\text{gateway}\\[2pt]\text{유입률}}}\quad\underbrace{\mathbb E[A]}_{\substack{\text{요청당 평균}\\[2pt]\text{시도 수}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\lambda_{\mathrm{client}}\,\mathbb E[A]`, annotation: ["gateway로 들어온 요청률에 요청 하나가 만든","평균 backend 시도 수(첫 시도 포함)를 곱한다.","평균 1.4회면 backend 호출이 40% 많다"] },
         ]}

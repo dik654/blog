@@ -29,7 +29,7 @@ export default function Interaction() {
 \hat y&=\underbrace{b+w_1x_1+w_2x_2}_{\text{각 feature의 main effect}}\\
 &\quad+\underbrace{w_{12}x_1x_2}_{\text{둘이 함께 있을 때의 추가 효과}},\\
 \frac{\partial \hat y}{\partial x_1}&=\underbrace{w_1}_{\text{x}_2\text{와 무관한 기울기}}+\underbrace{w_{12}x_2}_{\text{x}_2\text{에 따라 바뀌는 기울기}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\hat y=\underbrace{b+w_1x_1+w_2x_2}_{\text{각 feature의 main effect}}\\[9pt]\quad+\underbrace{w_{12}x_1x_2}_{\text{둘이 함께 있을 때의 추가 효과}},\\[9pt]\frac{\partial \hat y}{\partial x_1}=\underbrace{w_1}_{\text{x}_2\text{와 무관한 기울기}}\\[8pt]{}+\underbrace{w_{12}x_2}_{\text{x}_2\text{에 따라 바뀌는 기울기}}.\end{gathered}`}
         operations={[
           { expression: String.raw`b+w_1x_1+w_2x_2`, annotation: ["Intercept와 두 main effect를 더한 원래의 선형 예측이다."] },
           { expression: String.raw`w_{12}x_1x_2`, annotation: ["두 입력의 곱에 붙인 coefficient가 함께 변할 때의 추가 효과를 낸다."] },

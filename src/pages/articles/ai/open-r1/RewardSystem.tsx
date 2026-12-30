@@ -39,6 +39,7 @@ export default function RewardSystem({
         }
         formula={String.raw`r_i=\sum_{k=1}^{K}w_k\,R_k(q,o_i;v_k)`}
         annotatedFormula={String.raw`\underbrace{r_i}_{\text{completion 하나의 reward}}=\underbrace{\sum_{k=1}^{K}}_{\text{reward 종류별 합}}\underbrace{w_k}_{\text{상대 비중}}\,\underbrace{R_k(q,o_i;v_k)}_{\text{verifier 점수}}`}
+        mobileFormula={String.raw`\begin{gathered}\underbrace{r_i}_{\text{completion 하나의 reward}}\\[8pt]=\underbrace{\sum_{k=1}^{K}}_{\substack{\text{reward}\\[2pt]\text{종류별 합}}}\;\underbrace{w_k}_{\substack{\text{상대}\\[2pt]\text{비중}}}\;\underbrace{R_k(q,o_i;v_k)}_{\substack{\text{verifier}\\[2pt]\text{점수}}}\end{gathered}`}
         operations={[
           { expression: String.raw`R_k(q,o_i;v_k)`, annotation: ["정답 동치·format·code test 같은", "채점기가 응답 o_i에 준 점수", "parser·test version v_k가 바뀌면 달라짐"] },
           { expression: String.raw`\sum_{k=1}^{K}w_k\,R_k(q,o_i;v_k)`, annotation: ["component마다 weight를 붙여 scalar 하나로", "합친 뒤 normalize할지 순서도", "advantage를 바꾸므로 밝혀 둔다"] },

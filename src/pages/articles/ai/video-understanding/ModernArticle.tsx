@@ -122,7 +122,7 @@ observed_seconds = end_seconds - start_seconds`}</code></pre>
           operations={[
             { expression: String.raw`16-1=15`, annotation: ["16개 점 사이에서", "15개 간격을 셈"] },
             { expression: String.raw`15\times3=45\ {\rm frames}`, annotation: ["간격마다 source frame 세 칸", "전체 index 폭 계산"] },
-            { expression: String.raw`45\ {\rm frames}/30\ {\rm frames/s}=1.5\ {\rm s}`, annotation: ["같은 frame 단위를 지우고", "실제 seconds를 남김"] },
+            { expression: String.raw`\begin{gathered}45\ {\rm frames}/30\ {\rm frames/s}\\[8pt]=1.5\ {\rm s}\end{gathered}`, annotation: ["같은 frame 단위를 지우고", "실제 seconds를 남김"] },
           ]}
           terms={[
             { symbol: "T", name: "Sampled frames", description: "Model에 전달하는 관측점 수." },
@@ -162,10 +162,10 @@ observed_seconds = end_seconds - start_seconds`}</code></pre>
           question="Stride 뒤의 effective sample rate는 왜 source FPS를 stride로 나눌까?"
           idea={<p>관측 한 번에 source frame s칸을 쓰기 때문에, 초당 source frame 수를 관측 한 번의 frame 수로 나누면 된다.</p>}
           formula={String.raw`f_{\rm sample}=f_{\rm src}/s`}
-          annotatedFormula={String.raw`\begin{aligned}\Delta t&=\underbrace{s/f_{\rm src}}_{\text{인접 관측점 사이 seconds}}\\f_{\rm sample}&=\underbrace{1/\Delta t}_{\text{초당 관측 횟수}}=\underbrace{f_{\rm src}/s}_{\text{source FPS를 stride로 나눔}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\Delta t&=\underbrace{s/f_{\rm src}}_{\text{인접 관측점 사이 seconds}}\\f_{\rm sample}&=\underbrace{1/\Delta t}_{\text{초당 관측 횟수}}=\underbrace{f_{\rm src}/s}_{\text{source FPS를 stride로 나눔}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\Delta t=\underbrace{s/f_{\rm src}}_{\text{인접 관측점 사이 seconds}}\\[9pt]f_{\rm sample}=\underbrace{1/\Delta t}_{\text{초당 관측 횟수}}\\[8pt]=\underbrace{f_{\rm src}/s}_{\text{source FPS를 stride로 나눔}}\end{gathered}`}
           operations={[
-            { expression: String.raw`3\ {\rm frames}/30\ {\rm frames/s}=0.1\ {\rm s}`, annotation: ["한 관측 간격을", "seconds로 변환"] },
-            { expression: String.raw`1/0.1\ {\rm s}=10\ {\rm observations/s}`, annotation: ["시간 간격을 뒤집어", "초당 관측 횟수 계산"] },
+            { expression: String.raw`\begin{gathered}3\ {\rm frames}/30\ {\rm frames/s}\\[8pt]=0.1\ {\rm s}\end{gathered}`, annotation: ["한 관측 간격을", "seconds로 변환"] },
+            { expression: String.raw`\begin{gathered}1/0.1\ {\rm s}\\[8pt]=10\ {\rm observations/s}\end{gathered}`, annotation: ["시간 간격을 뒤집어", "초당 관측 횟수 계산"] },
           ]}
           terms={[
             { symbol: String.raw`\Delta t`, name: "Sample interval", description: "인접 model 관측점 사이의 실제 시간." },
@@ -201,7 +201,7 @@ observed_seconds = end_seconds - start_seconds`}</code></pre>
           question="10 observations/s에서 8Hz 움직임은 왜 −2Hz와 겹칠까?"
           idea={<p>Sample time마다 두 frequency의 위상 차이가 정수 회전이면 같은 위치가 관측된다.</p>}
           formula={String.raw`f_{\rm alias}=f_{\rm motion}-f_{\rm sample}=8-10=-2\ {\rm Hz}`}
-          annotatedFormula={String.raw`\begin{aligned}f_{\rm boundary}&=\underbrace{f_{\rm sample}/2}_{\text{이상적 복원 경계}}=5\ {\rm Hz}\\f_{\rm alias}&=\underbrace{8-10}_{\text{sample마다 한 회전을 빼도 같은 위상}}=-2\ {\rm Hz}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}f_{\rm boundary}&=\underbrace{f_{\rm sample}/2}_{\text{이상적 복원 경계}}=5\ {\rm Hz}\\f_{\rm alias}&=\underbrace{8-10}_{\text{sample마다 한 회전을 빼도 같은 위상}}=-2\ {\rm Hz}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}f_{\rm boundary}=\underbrace{f_{\rm sample}/2}_{\text{이상적 복원 경계}}\\[8pt]=5\ {\rm Hz}\\[9pt]f_{\rm alias}=\underbrace{8-10}_{\substack{\text{sample마다 한 회전을}\\[2pt]\text{빼도 같은 위상}}}\\[8pt]=-2\ {\rm Hz}\end{gathered}`}
           operations={[
             { expression: String.raw`10/2=5\ {\rm Hz}`, annotation: ["초당 관측 수를 둘로 나눠", "이상적 경계를 계산"] },
             { expression: String.raw`8>5`, annotation: ["실제 반복 속도가 경계를 넘어", "고유 복원 조건을 만족하지 못함"] },

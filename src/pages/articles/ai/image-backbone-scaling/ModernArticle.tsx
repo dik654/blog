@@ -137,7 +137,7 @@ export default function ImageBackboneScalingArticle() {
             </p>
           }
           formula={String.raw`N=(r/P)^2,\quad C_{\rm pair}=N^2`}
-          annotatedFormula={String.raw`\begin{aligned}n_{\rm axis}&=\underbrace{r/P}_{\substack{\text{사진 한 변을 patch 폭으로 나눠}\\\text{축별 patch 수 계산}}}\\[4pt]N&=\underbrace{n_{\rm axis}^2}_{\substack{\text{높이와 너비 위치를 곱해}\\\text{전체 image token 수 계산}}}\\[4pt]C_{\rm CNN}&\propto\underbrace{r^2}_{\text{공간 위치 수에 비례}}\\[4pt]C_{\rm pair}&\propto\underbrace{N^2}_{\substack{\text{모든 query-key 조합을 만들어}\\\text{score matrix 항목 계산}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}n_{\rm axis}&=\underbrace{r/P}_{\substack{\text{사진 한 변을 patch 폭으로 나눠}\\\text{축별 patch 수 계산}}}\\[4pt]N&=\underbrace{n_{\rm axis}^2}_{\substack{\text{높이와 너비 위치를 곱해}\\\text{전체 image token 수 계산}}}\\[4pt]C_{\rm CNN}&\propto\underbrace{r^2}_{\text{공간 위치 수에 비례}}\\[4pt]C_{\rm pair}&\propto\underbrace{N^2}_{\substack{\text{모든 query-key 조합을 만들어}\\\text{score matrix 항목 계산}}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}n_{\rm axis}=\underbrace{r/P}_{\substack{\text{사진 한 변을}\\[2pt]\text{patch 폭으로 나눠}\\[2pt]\text{축별 patch 수 계산}}}\\[9pt]N=\underbrace{n_{\rm axis}^2}_{\substack{\text{높이와 너비 위치를 곱해}\\[2pt]\text{전체 image token 수 계산}}}\\[9pt]C_{\rm CNN}\propto\underbrace{r^2}_{\text{공간 위치 수에 비례}}\\[9pt]C_{\rm pair}\propto\underbrace{N^2}_{\substack{\text{모든 query-key}\\[2pt]\text{조합을 만들어}\\[2pt]\text{score matrix 항목 계산}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`r/P`,

@@ -190,7 +190,7 @@ export default function QuantizationFormatsAndGranularityArticle() {
             </p>
           }
           formula={String.raw`q=\mathrm{clip}\!\left(\mathrm{round}\left(\frac{x}{s}\right)+z,\,q_{\min},q_{\max}\right),\quad \hat{x}=s\,(q-z)`}
-          annotatedFormula={String.raw`\begin{aligned}q&=\underbrace{\mathrm{clip}\!\left(\underbrace{\mathrm{round}(x/s)}_{\text{정수 눈금으로}}+\underbrace{z}_{\text{zero-point 이동}},\,q_{\min},q_{\max}\right)}_{\text{quantize}}\\\hat{x}&=\underbrace{s\,(q-z)}_{\text{dequantize: 눈금을 다시 실수로}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}q&=\underbrace{\mathrm{clip}\!\left(\underbrace{\mathrm{round}(x/s)}_{\text{정수 눈금으로}}+\underbrace{z}_{\text{zero-point 이동}},\,q_{\min},q_{\max}\right)}_{\text{quantize}}\\\hat{x}&=\underbrace{s\,(q-z)}_{\text{dequantize: 눈금을 다시 실수로}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}q=\underbrace{\begin{gathered}\mathrm{clip}\!\Bigl(\underbrace{\mathrm{round}(x/s)}_{\text{정수 눈금으로}}\\[8pt]{}+\underbrace{z}_{\text{zero-point 이동}},\\[8pt]q_{\min},q_{\max}\Bigr)\end{gathered}}_{\text{quantize}}\\[9pt]\hat{x}=\underbrace{s\,(q-z)}_{\text{dequantize: 눈금을 다시 실수로}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mathrm{round}(x/s)+z`,

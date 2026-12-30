@@ -110,6 +110,7 @@ export default function AgentServingSloAndCapacityArticle() {
           idea="한 걸음에 서버가 만드는 토큰은 동시에 답을 만드는 요청들이 나눠 가진다. 그래서 같은 측정 구간의 합계를 그 구간에 실제로 디코딩하던 요청 수로 나누면 요청 하나의 평균 몫이 된다. 큐에서 기다리는 요청은 토큰을 받지 않으므로 분모에 넣지 않는다."
           formula={String.raw`\bar{r}(C) = \frac{X_{\text{out}}(C)}{C}`}
           annotatedFormula={String.raw`\underbrace{\bar{r}(C)}_{\text{요청 하나의 평균 몫}} = \frac{\overbrace{X_{\text{out}}(C)}^{\text{같은 구간의 출력 합계}}}{\underbrace{C}_{\text{동시에 디코딩 중인 요청}}}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{\bar{r}(C)}_{\substack{\text{요청 하나의}\\[2pt]\text{평균 몫}}} = \frac{\overbrace{X_{\text{out}}(C)}^{\substack{\text{같은 구간의}\\[2pt]\text{출력 합계}}}}{\underbrace{C}_{\substack{\text{동시에 디코딩}\\[2pt]\text{중인 요청}}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`X_{\text{out}}(C)`,
@@ -311,6 +312,7 @@ export default function AgentServingSloAndCapacityArticle() {
           idea="동시 에이전트 수에는 상한이 둘 따로 있다. 속도 상한은 느린 쪽 요청의 출력 속도가 약속 아래로 내려가기 직전의 동시 수이고, 메모리 상한은 KV 풀에 세션 기록이 모두 상주할 수 있는 개수다. 실제 용량은 둘 가운데 먼저 닿는 작은 쪽이다."
           formula={String.raw`C^{*} = \min\left(C_{\text{speed}},\ \left\lfloor \frac{K_{\text{pool}}}{L} \right\rfloor\right)`}
           annotatedFormula={String.raw`\underbrace{C^{*}}_{\text{실제 용량}} = \min\left(\underbrace{C_{\text{speed}}}_{\text{P25가 약속을 지키는 최대 동시 수}},\ \underbrace{\left\lfloor \frac{K_{\text{pool}}}{L} \right\rfloor}_{\text{기록이 모두 상주하는 세션 수}}\right)`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{C^{*}}_{\text{실제 용량}} = \min\Big(\\[8pt]\underbrace{C_{\text{speed}}}_{\substack{\text{P25가 약속을 지키는}\\[2pt]\text{최대 동시 수}}},\\[8pt]\underbrace{\left\lfloor \frac{K_{\text{pool}}}{L} \right\rfloor}_{\substack{\text{기록이 모두 상주하는}\\[2pt]\text{세션 수}}}\Big)\end{gathered}`}
           operations={[
             {
               expression: String.raw`C_{\text{speed}}`,
@@ -597,6 +599,7 @@ export default function AgentServingSloAndCapacityArticle() {
           idea="수명 동안 장비가 만드는 출력을 100만 토큰 묶음으로 세고, 같은 묶음을 API로 샀을 때의 돈을 구한다. 거기서 전기료를 빼고 유지보수 비율로 나누면 장비 구입비가 넘으면 안 되는 상한이 된다. 묶음 하나를 만드는 데 걸리는 시간의 분모에 약속을 지키는 처리량이 들어간다."
           formula={String.raw`\begin{aligned} C_{\max} &= \frac{p_{\text{api}} \cdot N - E}{1 + mY}, \qquad N = \frac{Y S u}{t} \\ t &= \frac{10^{6}}{X_{\text{SLO}}} + \frac{10^{6}\,\rho\,(1-h)}{X_{\text{pre}}} \\ p_{\text{api}} &= p_{\text{out}} + \rho\,\bigl(h\,p_{\text{hit}} + (1-h)\,p_{\text{in}}\bigr) \end{aligned}`}
           annotatedFormula={String.raw`\begin{aligned} \underbrace{C_{\max}}_{\text{장비 구입비 상한}} &= \frac{\overbrace{p_{\text{api}} \cdot N}^{\text{같은 출력을 API로 산 돈}} - \overbrace{E}^{\text{수명 전기료}}}{\underbrace{1 + mY}_{\text{구입비에 붙는 유지보수}}} \\ \underbrace{t}_{\text{묶음 하나의 초}} &= \underbrace{\frac{10^{6}}{X_{\text{SLO}}}}_{\text{출력 생성}} + \underbrace{\frac{10^{6}\,\rho\,(1-h)}{X_{\text{pre}}}}_{\text{미적중 입력 계산}} \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{C_{\max}}_{\text{장비 구입비 상한}}\\[8pt]= \frac{\overbrace{p_{\text{api}} \cdot N}^{\substack{\text{같은 출력을}\\[2pt]\text{API로 산 돈}}} - \overbrace{E}^{\substack{\text{수명}\\[2pt]\text{전기료}}}}{\underbrace{1 + mY}_{\substack{\text{구입비에 붙는}\\[2pt]\text{유지보수}}}}\\[9pt]\underbrace{t}_{\text{묶음 하나의 초}} = \underbrace{\frac{10^{6}}{X_{\text{SLO}}}}_{\text{출력 생성}}\\[8pt]{}+ \underbrace{\frac{10^{6}\,\rho\,(1-h)}{X_{\text{pre}}}}_{\text{미적중 입력 계산}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\frac{10^{6}}{X_{\text{SLO}}}`,

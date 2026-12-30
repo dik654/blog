@@ -36,7 +36,7 @@ export default function LRStrategy() {
           </>
         }
         formula={String.raw`\rho_{\ell}=\frac{\|\Delta\theta_{\ell}\|_2}{\|\theta_{\ell}\|_2+\varepsilon}=\frac{\eta_{\ell}\|g_{\ell}\|_2}{\|\theta_{\ell}\|_2+\varepsilon}`}
-        annotatedFormula={String.raw`\rho_{\ell}=\frac{\underbrace{\|\Delta\theta_{\ell}\|_2}_{\text{한 번 update 이동량}}}{\underbrace{\|\theta_{\ell}\|_2+\varepsilon}_{\text{현재 weight 크기}}}=\frac{\underbrace{\eta_{\ell}\|g_{\ell}\|_2}_{\text{LR과 방향 norm의 곱}}}{\|\theta_{\ell}\|_2+\varepsilon}`}
+        annotatedFormula={String.raw`\rho_{\ell}=\frac{\underbrace{\|\Delta\theta_{\ell}\|_2}_{\text{한 번 update 이동량}}}{\underbrace{\|\theta_{\ell}\|_2+\varepsilon}_{\text{현재 weight 크기}}}=\frac{\underbrace{\eta_{\ell}\|g_{\ell}\|_2}_{\text{LR과 방향 norm의 곱}}}{\|\theta_{\ell}\|_2+\varepsilon}`} mobileFormula={String.raw`\begin{gathered}\rho_{\ell}=\frac{\underbrace{\|\Delta\theta_{\ell}\|_2}_{\text{한 번 update 이동량}}}{\underbrace{\|\theta_{\ell}\|_2+\varepsilon}_{\text{현재 weight 크기}}}\\[8pt]=\frac{\underbrace{\eta_{\ell}\|g_{\ell}\|_2}_{\text{LR과 방향 norm의 곱}}}{\|\theta_{\ell}\|_2+\varepsilon}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\|\Delta\theta_{\ell}\|_2`,

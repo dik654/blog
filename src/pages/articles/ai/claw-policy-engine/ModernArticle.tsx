@@ -94,6 +94,7 @@ export default function ModernPolicyArticle() {
           idea={<>Green은 점수를 평균 내는 방식이 아니라 conjunction이다. 관측 level이 충분하고 test·base·recovery 근거가 있으며 blocking flake가 없어야 한다. 앞 네 값이 1이어도 blocking flake가 1이면 전체는 0이다.</>}
           formula={String.raw`\begin{aligned}G&=Q\land P\land F\\&\quad\land C\land\neg B\\Q=P=F=C&=1\\B=1&\Rightarrow G=0\end{aligned}`}
           annotatedFormula={String.raw`\begin{aligned}G&=\underbrace{Q\land P\land F}_{\text{level·command·base 충족}}\\&\quad\land \underbrace{C}_{\text{recovery 근거}}\land\underbrace{\neg B}_{\text{blocking flake 없음}}\\Q=P=F=C&=\underbrace{1}_{\text{앞 네 근거는 모두 참}}\\B=1&\Rightarrow \underbrace{G=0}_{\text{(가정) flake가 붙으면 green 아님}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}G=\underbrace{Q\land P\land F}_{\text{level·command·base 충족}}\\[14pt]\quad\land \underbrace{C}_{\text{recovery 근거}}\land\underbrace{\neg B}_{\substack{\text{blocking flake}\\[2pt]\text{없음}}}\\[14pt]Q=P=F=C=\underbrace{1}_{\substack{\text{앞 네 근거는}\\[2pt]\text{모두 참}}}\\[14pt]B=1\Rightarrow \underbrace{G=0}_{\substack{\text{(가정) flake가 붙으면}\\[2pt]\text{green 아님}}}\end{gathered}`}
           operations={[
             { expression: String.raw`Q\land P\land F`, annotation: ["요구 level 이상, exit 0 test command,", "fresh base가 모두 참이어야 한다", "점수 평균이 아니라 conjunction이다"] },
             { expression: String.raw`\land\neg B`, annotation: ["blocking known flake가 있으면", "이 마지막 항이 0이 된다"] },

@@ -18,7 +18,7 @@ export default function Chunking() {
         question="chunk 길이가 정답을 실제로 보존하는지는 어떻게 계산할까?"
         idea={<>평가 질문마다 사람이 표시해 둔 정답 근거 span을 놓고, 검색이나 parent 복원을 거쳐 prompt에 남은 문자 구간과의 교집합을 잰다. 여러 구간은 합집합으로 계산해야 overlap을 두 번 세지 않는다.</>}
         formula={String.raw`C_{\mathrm{span}}(q)=\frac{\left|A_q\cap\left(\bigcup_{c\in K_q}\operatorname{span}(c)\right)\right|}{|A_q|}`}
-        annotatedFormula={String.raw`C_{\mathrm{span}}(q)=\frac{\left|\underbrace{A_q}_{\text{정답 근거 span}}\cap\underbrace{\left(\bigcup_{c\in K_q}\operatorname{span}(c)\right)}_{\text{prompt에 남은 구간}}\right|}{\underbrace{|A_q|}_{\text{정답 근거 길이}}}`}
+        annotatedFormula={String.raw`C_{\mathrm{span}}(q)=\frac{\left|\underbrace{A_q}_{\text{정답 근거 span}}\cap\underbrace{\left(\bigcup_{c\in K_q}\operatorname{span}(c)\right)}_{\text{prompt에 남은 구간}}\right|}{\underbrace{|A_q|}_{\text{정답 근거 길이}}}`} mobileFormula={String.raw`\begin{gathered}C_{\mathrm{span}}(q)\\[8pt]=\frac{\left|\underbrace{A_q}_{\substack{\text{정답}\\[2pt]\text{근거}\\[2pt]\text{span}}}\cap\underbrace{\Bigl(\bigcup_{c\in K_q}\operatorname{span}(c)\Bigr)}_{\substack{\text{prompt에}\\[2pt]\text{남은 구간}}}\right|}{\underbrace{|A_q|}_{\text{정답 근거 길이}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\bigcup_{c\in K_q}\operatorname{span}(c)`, annotation: ["검색·parent 복원 뒤 남은 chunk 구간을","합집합으로 묶어 overlap을 한 번만 셈"] },
           { expression: String.raw`\left|A_q\cap\left(\bigcup_{c\in K_q}\operatorname{span}(c)\right)\right|`, annotation: ["정답 근거 중 prompt에 실제로 남은 문자 수","예: 100자 중 80자"] },

@@ -38,7 +38,7 @@ export default function Addressing() {
             \underbrace{o_2}_{\text{node pair를 담는 둘째 octet}} &= \underbrace{100}_{\text{사설 주소 기준}}+\underbrace{10a+b}_{\text{정렬한 두 node 번호}} \\
             \underbrace{\mathrm{net}(a,b,\ell)}_{\text{논리 link의 subnet}} &= 10.\underbrace{o_2}_{\text{node pair}}.\underbrace{\ell}_{\text{link 번호}}.0/30 \\
             \underbrace{h_a}_{\text{작은 node의 host}} &= .1,\qquad \underbrace{h_b}_{\text{큰 node의 host}}=.2
-          \end{aligned}`}
+          \end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{o_2}_{\substack{\text{node pair를 담는}\\[2pt]\text{둘째 octet}}}\\[8pt]= \underbrace{100}_{\substack{\text{사설 주소}\\[2pt]\text{기준}}}+\underbrace{10a+b}_{\substack{\text{정렬한 두}\\[2pt]\text{node 번호}}}\\[11pt]\underbrace{\mathrm{net}(a,b,\ell)}_{\text{논리 link의 subnet}}\\[8pt]= 10.\underbrace{o_2}_{\substack{\text{node}\\[2pt]\text{pair}}}.\underbrace{\ell}_{\substack{\text{link}\\[2pt]\text{번호}}}.0/30\\[11pt]\underbrace{h_a}_{\substack{\text{작은 node의}\\[2pt]\text{host}}} = .1,\\[10pt]\underbrace{h_b}_{\substack{\text{큰 node의}\\[2pt]\text{host}}}=.2\end{gathered}`}
           operations={[
             { expression: String.raw`100+10a+b`, annotation: ["정렬한 두 node 번호를 둘째 octet 하나에 넣는다."] },
             { expression: String.raw`10.o_2.\ell.0/30`, annotation: ["node pair와 논리 link 번호를 합쳐 /30 segment 하나를 만든다."] },

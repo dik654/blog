@@ -76,11 +76,11 @@ export default function Motif3ArchitectureArticle() {
           question="64개 signal head와 16개 noise head는 어떻게 같은 shape로 차분될까?"
           idea="Noise output 하나를 group 안의 signal head 네 개에 반복하고, 각 signal head가 현재 token에서 예측한 0–1 계수로 suppression 양을 정한다."
           formula={String.raw`\mathbf D_t=\mathbf H_{S,t}-\boldsymbol\lambda_t\odot\operatorname{Repeat}_g(\mathbf H_{N,t}),\quad \boldsymbol\lambda_t=\sigma(\mathbf x_t\mathbf W^\lambda)`}
-          annotatedFormula={String.raw`\mathbf D_t=\underbrace{\mathbf H_{S,t}}_{\text{signal attention output}}-\underbrace{\boldsymbol\lambda_t\odot\operatorname{Repeat}_g(\mathbf H_{N,t})}_{\substack{\text{noise output을 group shape로 반복하고}\text{token별 suppression 비율을 곱함}}}`}
+          annotatedFormula={String.raw`\mathbf D_t=\underbrace{\mathbf H_{S,t}}_{\text{signal attention output}}-\underbrace{\boldsymbol\lambda_t\odot\operatorname{Repeat}_g(\mathbf H_{N,t})}_{\substack{\text{noise output을 group shape로 반복하고}\\[2pt]\text{token별 suppression 비율을 곱함}}}`} mobileFormula={String.raw`\begin{gathered}\mathbf D_t=\underbrace{\mathbf H_{S,t}}_{\text{signal attention output}}\\[8pt]-\underbrace{\boldsymbol\lambda_t\odot\operatorname{Repeat}_g(\mathbf H_{N,t})}_{\substack{\text{noise output을 group shape로}\\[2pt]\text{반복하고}\\[2pt]\text{token별 suppression 비율을 곱함}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\operatorname{Repeat}_g(\mathbf H_{N,t})`, annotation: ["작은 noise-head 집합을 g번 반복해", "signal-head output과 shape를 맞춘다"] },
             { expression: String.raw`\boldsymbol\lambda_t\odot\operatorname{Repeat}_g(\mathbf H_{N,t})`, annotation: ["각 signal head의 token별 계수로", "뺄 noise 기여를 0–1 범위에서 조절한다"] },
-            { expression: String.raw`\mathbf H_{S,t}-\boldsymbol\lambda_t\odot\operatorname{Repeat}_g(\mathbf H_{N,t})`, annotation: ["공통으로 잡힌 output 기여를 빼서", "차분 representation을 만든다"] },
+            { expression: String.raw`\begin{gathered}\mathbf H_{S,t}\\[4pt]-\boldsymbol\lambda_t\odot\operatorname{Repeat}_g(\mathbf H_{N,t})\end{gathered}`, annotation: ["공통으로 잡힌 output 기여를 빼서", "차분 representation을 만든다"] },
           ]}
           terms={[
             { symbol: String.raw`\mathbf H_S`, name: "signal-head output", description: "64개 signal query가 shared K/V를 읽은 output이다." },
@@ -128,11 +128,11 @@ export default function Motif3ArchitectureArticle() {
           question="한 sublayer 뒤 네 residual stream은 어떤 두 경로를 합칠까?"
           idea="첫 경로는 기존 stream을 convex mixing하고, 둘째 경로는 pre-map으로 고른 sublayer input을 계산한 뒤 post-map으로 네 stream에 다시 배분한다."
           formula={String.raw`\mathbf X_{\ell+1}=\mathbf H_{\rm res}\mathbf X_\ell+\mathbf H_{\rm post}^{\top}F_\ell(\mathbf H_{\rm pre}\mathbf X_\ell)`}
-          annotatedFormula={String.raw`\mathbf X_{\ell+1}=\underbrace{\mathbf H_{\rm res}\mathbf X_\ell}_{\substack{\text{기존 네 residual stream을}\text{doubly-stochastic하게 혼합}}}+\underbrace{\mathbf H_{\rm post}^{\top}F_\ell(\mathbf H_{\rm pre}\mathbf X_\ell)}_{\substack{\text{stream을 하나로 줄여 sublayer 계산 후}\text{네 stream으로 다시 배분}}}`}
+          annotatedFormula={String.raw`\begin{gathered}\mathbf X_{\ell+1}=\underbrace{\mathbf H_{\rm res}\mathbf X_\ell}_{\substack{\text{기존 네 residual stream을}\\[2pt]\text{doubly-stochastic하게 혼합}}}\\[8pt]+\underbrace{\mathbf H_{\rm post}^{\top}F_\ell(\mathbf H_{\rm pre}\mathbf X_\ell)}_{\substack{\text{stream을 하나로 줄여 sublayer 계산 후}\\[2pt]\text{네 stream으로 다시 배분}}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\mathbf X_{\ell+1}=\underbrace{\mathbf H_{\rm res}\mathbf X_\ell}_{\substack{\text{기존 네 residual stream을}\\[2pt]\text{doubly-stochastic하게 혼합}}}\\[8pt]+\underbrace{\mathbf H_{\rm post}^{\top}F_\ell(\mathbf H_{\rm pre}\mathbf X_\ell)}_{\substack{\text{stream을 하나로 줄여}\\[2pt]\text{sublayer 계산 후}\\[2pt]\text{네 stream으로 다시 배분}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\mathbf H_{\rm pre}\mathbf X_\ell`, annotation: ["네 stream의 token별 비중을 골라", "sublayer input 하나로 줄인다"] },
             { expression: String.raw`F_\ell(\mathbf H_{\rm pre}\mathbf X_\ell)`, annotation: ["고른 input에 attention 또는 FFN을 적용해", "새 update를 계산한다"] },
-            { expression: String.raw`\mathbf H_{\rm res}\mathbf X_\ell+\mathbf H_{\rm post}^{\top}F_\ell(\mathbf H_{\rm pre}\mathbf X_\ell)`, annotation: ["기존 정보 흐름과 새 update를 합쳐", "다음 layer의 네 stream을 만든다"] },
+            { expression: String.raw`\begin{gathered}\mathbf H_{\rm res}\mathbf X_\ell\\[4pt]+\mathbf H_{\rm post}^{\top}F_\ell(\mathbf H_{\rm pre}\mathbf X_\ell)\end{gathered}`, annotation: ["기존 정보 흐름과 새 update를 합쳐", "다음 layer의 네 stream을 만든다"] },
           ]}
           terms={[
             { symbol: String.raw`\mathbf X_\ell`, name: "parallel residual streams", description: "Layer ℓ에서 token별로 유지하는 4×d state이다." },
@@ -161,7 +161,7 @@ export default function Motif3ArchitectureArticle() {
           question="Expert i는 input z에서 어떤 polynomial activation을 만들까?"
           idea="각 차수의 magnitude를 RMS로 먼저 나눠 scale 폭주를 줄인 뒤, expert별로 학습한 0–1 coefficient와 제한된 bias를 합친다."
           formula={String.raw`\operatorname{PolyNorm}_i(\mathbf z)=\sum_{n=1}^{3}a_{i,n}\frac{\mathbf z^n}{\operatorname{RMS}(\mathbf z^n)}+b_i`}
-          annotatedFormula={String.raw`\operatorname{PolyNorm}_i(\mathbf z)=\underbrace{\sum_{n=1}^{3}}_{\text{1·2·3차 basis 누적}}\underbrace{a_{i,n}}_{\text{expert i의 차수별 비중}}\underbrace{\frac{\mathbf z^n}{\operatorname{RMS}(\mathbf z^n)}}_{\substack{\text{각 polynomial 성분을}\text{token hidden 차원에서 정규화}}}+\underbrace{b_i}_{\text{expert별 제한 bias}}`}
+          annotatedFormula={String.raw`\begin{gathered}\operatorname{PolyNorm}_i(\mathbf z)\\[8pt]=\underbrace{\sum_{n=1}^{3}}_{\substack{\text{1·2·3차}\\[2pt]\text{basis 누적}}}\;\underbrace{a_{i,n}}_{\substack{\text{expert i의}\\[2pt]\text{차수별 비중}}}\;\underbrace{\frac{\mathbf z^n}{\operatorname{RMS}(\mathbf z^n)}}_{\substack{\text{각 polynomial 성분을}\\[2pt]\text{token hidden 차원에서 정규화}}}+\underbrace{b_i}_{\substack{\text{expert별}\\[2pt]\text{제한 bias}}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\operatorname{PolyNorm}_i(\mathbf z)\\[8pt]=\underbrace{\sum_{n=1}^{3}}_{\substack{\text{1·2·3차}\\[2pt]\text{basis}\\[2pt]\text{누적}}}\,\underbrace{a_{i,n}}_{\substack{\text{expert i의}\\[2pt]\text{차수별}\\[2pt]\text{비중}}}\;\underbrace{\frac{\mathbf z^n}{\operatorname{RMS}(\mathbf z^n)}}_{\substack{\text{각 polynomial}\\[2pt]\text{성분을}\\[2pt]\text{token hidden}\\[2pt]\text{차원에서}\\[2pt]\text{정규화}}}\\[8pt]+\underbrace{b_i}_{\substack{\text{expert별}\\[2pt]\text{제한 bias}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\frac{\mathbf z^n}{\operatorname{RMS}(\mathbf z^n)}`, annotation: ["각 차수의 input scale을 나눠", "polynomial magnitude를 따로 통제한다"] },
             { expression: String.raw`a_{i,n}\frac{\mathbf z^n}{\operatorname{RMS}(\mathbf z^n)}`, annotation: ["expert·차수별 coefficient를 곱해", "서로 다른 nonlinear response를 만든다"] },
@@ -191,7 +191,7 @@ export default function Motif3ArchitectureArticle() {
           question="Motif 3 MOPD는 sampled token 하나에서 어떤 방향의 update를 만들까?"
           idea="Teacher가 old student보다 sampled token을 더 지지하면 positive signal, 덜 지지하면 negative signal을 만들고, generation·old policy mismatch가 허용 범위인 token만 쓴다."
           formula={String.raw`d_t=\operatorname{sg}\!\left[\log\frac{\pi_{T(x)}(y_t\mid h_t)}{\pi_{\rm old}(y_t\mid h_t)}\right],\quad \mathcal L_{\rm MOPD}=-\mathbb E_t[\widetilde w_t d_t\log\pi_\theta(y_t\mid h_t)]`}
-          annotatedFormula={String.raw`d_t=\underbrace{\operatorname{sg}\!\left[\log\frac{\pi_{T(x)}(y_t\mid h_t)}{\pi_{\rm old}(y_t\mid h_t)}\right]}_{\substack{\text{선택 token을 teacher가 old student보다}\text{얼마나 더 지지하는지 고정 signal로 계산}}},\quad \mathcal L=-\underbrace{\mathbb E_t[\widetilde w_t d_t\log\pi_\theta(y_t\mid h_t)]}_{\substack{\text{허용 token만 importance-weight해}\text{현재 student log probability를 update}}}`}
+          annotatedFormula={String.raw`\begin{gathered}d_t=\underbrace{\operatorname{sg}\!\left[\log\frac{\pi_{T(x)}(y_t\mid h_t)}{\pi_{\rm old}(y_t\mid h_t)}\right]}_{\substack{\text{선택 token을 teacher가 old student보다}\\[2pt]\text{얼마나 더 지지하는지 고정 signal로 계산}}},\\[16pt]\mathcal L=-\underbrace{\mathbb E_t[\widetilde w_t d_t\log\pi_\theta(y_t\mid h_t)]}_{\substack{\text{허용 token만 importance-weight해}\\[2pt]\text{현재 student log probability를 update}}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}d_t=\underbrace{\operatorname{sg}\!\left[\log\frac{\pi_{T(x)}(y_t\mid h_t)}{\pi_{\rm old}(y_t\mid h_t)}\right]}_{\substack{\text{선택 token을 teacher가}\\[2pt]\text{old student보다}\\[2pt]\text{얼마나 더 지지하는지}\\[2pt]\text{고정 signal로 계산}}},\\[13pt]\mathcal L=-\underbrace{\mathbb E_t[\widetilde w_t d_t\log\pi_\theta(y_t\mid h_t)]}_{\substack{\text{허용 token만}\\[2pt]\text{importance-weight해}\\[2pt]\text{현재 student log probability를}\\[2pt]\text{update}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\log\frac{\pi_{T(x)}(y_t\mid h_t)}{\pi_{\rm old}(y_t\mid h_t)}`, annotation: ["같은 sampled token의 teacher·old 지지를 비교해", "token별 distillation 방향을 만든다"] },
             { expression: String.raw`\operatorname{sg}[\cdot]`, annotation: ["teacher signal 경로를 detach하므로", "현재 student parameter만 update한다"] },

@@ -104,6 +104,7 @@ export default function DifferentialAttentionArticle() {
           idea="같은 방식으로 두 확률 분포를 만든 뒤, 학습된 스칼라 λ 로 크기를 맞춰 하나를 다른 하나에서 뺀다."
           formula={String.raw`\mathrm{DiffAttn}(X)=\Big(\operatorname{softmax}\!\big(\tfrac{Q_1K_1^\top}{\sqrt d}\big)-\lambda\,\operatorname{softmax}\!\big(\tfrac{Q_2K_2^\top}{\sqrt d}\big)\Big)V`}
           annotatedFormula={String.raw`\mathrm{DiffAttn}(X)=\Big(\underbrace{\operatorname{softmax}\!\big(\tfrac{Q_1K_1^\top}{\sqrt d}\big)}_{\text{signal map }A_1}-\underbrace{\lambda\,\operatorname{softmax}\!\big(\tfrac{Q_2K_2^\top}{\sqrt d}\big)}_{\text{$\lambda$ 로 스케일한 noise map}}\Big)\underbrace{V}_{\text{value}}`}
+          mobileFormula={String.raw`\begin{gathered}\mathrm{DiffAttn}(X)\\[8pt]=\Big(\underbrace{\operatorname{softmax}\!\big(\tfrac{Q_1K_1^\top}{\sqrt d}\big)}_{\text{signal map }A_1}\\[8pt]{}-\underbrace{\lambda\,\operatorname{softmax}\!\big(\tfrac{Q_2K_2^\top}{\sqrt d}\big)}_{\substack{\text{$\lambda$ 로 스케일한}\\[2pt]\text{noise map}}}\Big)\underbrace{V}_{\text{value}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\operatorname{softmax}(Q_1K_1^\top/\sqrt d)`,
@@ -137,13 +138,14 @@ export default function DifferentialAttentionArticle() {
           idea="지수함수로 항상 양수인 두 항의 차를 만들고, 층 깊이에 따라 정해지는 상수를 더해 초기 gradient 크기를 표준 attention 과 맞춘다."
           formula={String.raw`\lambda=\exp(\lambda_{q1}\cdot\lambda_{k1})-\exp(\lambda_{q2}\cdot\lambda_{k2})+\lambda_{\text{init}}`}
           annotatedFormula={String.raw`\lambda=\underbrace{\exp(\lambda_{q1}\cdot\lambda_{k1})-\exp(\lambda_{q2}\cdot\lambda_{k2})}_{\text{두 학습 벡터쌍의 내적차를 지수화}}+\underbrace{\lambda_{\text{init}}}_{\text{층 깊이 }l\text{ 에 따른 시작값}}`}
+          mobileFormula={String.raw`\begin{gathered}\lambda=\underbrace{\begin{gathered}\exp(\lambda_{q1}\cdot\lambda_{k1})\\[8pt]{}-\exp(\lambda_{q2}\cdot\lambda_{k2})\end{gathered}}_{\substack{\text{두 학습 벡터쌍의}\\[2pt]\text{내적차를 지수화}}}\\[8pt]{}+\underbrace{\lambda_{\text{init}}}_{\text{층 깊이 }l\text{ 에 따른 시작값}}\end{gathered}`}
           operations={[
             {
-              expression: String.raw`\exp(\lambda_{q1}\cdot\lambda_{k1})-\exp(\lambda_{q2}\cdot\lambda_{k2})`,
+              expression: String.raw`\begin{gathered}\exp(\lambda_{q1}\cdot\lambda_{k1})\\[8pt]{}-\exp(\lambda_{q2}\cdot\lambda_{k2})\end{gathered}`,
               annotation: ["두 학습 벡터쌍의 내적을 각각 지수화해 뺀 값으로", "λ 가 학습 중 자유롭게 움직이게 함"],
             },
             {
-              expression: String.raw`\lambda_{\text{init}}=0.8-0.6\exp(-0.3(l-1))`,
+              expression: String.raw`\begin{gathered}\lambda_{\text{init}}=0.8\\[8pt]{}-0.6\exp(-0.3(l-1))\end{gathered}`,
               annotation: ["층 번호 l 에 따라 정해지는 상수로", "얕은 층은 0.2 근처, 깊은 층은 0.8 근처에서 시작"],
             },
           ]}

@@ -35,7 +35,7 @@ y&=\operatorname{cast}_{c}\!\bigl(D(q_W,s_W)\bigr)x\\
 \nabla_{q_W,s_W}\mathcal L&=0\\
 \nabla_{A,B}\mathcal L&\ne0
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}y&=\underbrace{\operatorname{cast}_{c}\!\bigl(D(q_W,s_W)\bigr)x}_{\text{4-bit 저장, bf16 등으로 연산}}\\&\quad+\underbrace{\frac{\alpha}{r}BAx}_{\text{학습되는 adapter}}\\\nabla_{q_W,s_W}\mathcal L&=\underbrace{0}_{\text{base code는 고정}}\\\nabla_{A,B}\mathcal L&\ne\underbrace{0}_{\text{gradient는 A·B로}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}y&=\underbrace{\operatorname{cast}_{c}\!\bigl(D(q_W,s_W)\bigr)x}_{\text{4-bit 저장, bf16 등으로 연산}}\\&\quad+\underbrace{\frac{\alpha}{r}BAx}_{\text{학습되는 adapter}}\\\nabla_{q_W,s_W}\mathcal L&=\underbrace{0}_{\text{base code는 고정}}\\\nabla_{A,B}\mathcal L&\ne\underbrace{0}_{\text{gradient는 A·B로}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}y=\underbrace{\operatorname{cast}_{c}\!\bigl(D(q_W,s_W)\bigr)x}_{\substack{\text{4-bit 저장,}\\[2pt]\text{bf16 등으로 연산}}}\\[9pt]\quad+\underbrace{\frac{\alpha}{r}BAx}_{\text{학습되는 adapter}}\\[9pt]\nabla_{q_W,s_W}\mathcal L=\underbrace{0}_{\text{base code는 고정}}\\[9pt]\nabla_{A,B}\mathcal L\ne\underbrace{0}_{\text{gradient는 A·B로}}\end{gathered}`}
         operations={[
           { expression: String.raw`\operatorname{cast}_{c}\!\bigl(D(q_W,s_W)\bigr)x`, annotation: ["low-bit code와 scale로 저장한 base를", "forward 때 compute dtype으로 복원해", "matmul한다"] },
           { expression: String.raw`\nabla_{q_W,s_W}\mathcal L`, annotation: ["frozen base엔 gradient·optimizer를", "만들지 않아 quantizer error를", "직접 고치지 않는다"] },
@@ -62,7 +62,7 @@ M_{\mathrm{train}}&\approx \frac{N_Wb}{8}+M_{\mathrm{qmeta}}+M_{A,B}\\
         annotatedFormula={String.raw`\begin{aligned}
 M_{\mathrm{train}}&\approx \underbrace{\frac{N_Wb}{8}+M_{\mathrm{qmeta}}}_{\text{frozen base와 quantization metadata}}+\underbrace{M_{A,B}+M_{\mathrm{grad}}+M_{\mathrm{opt}}}_{\text{trainable adapter state}}\\
 &\quad+\underbrace{M_{\mathrm{act}}+M_{\mathrm{workspace}}}_{\text{sequence와 kernel이 만드는 runtime peak}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}M_{\mathrm{train}}\approx \underbrace{\frac{N_Wb}{8}+M_{\mathrm{qmeta}}}_{\substack{\text{frozen base와}\\[2pt]\text{quantization metadata}}}\\[8pt]{}+\underbrace{M_{A,B}+M_{\mathrm{grad}}+M_{\mathrm{opt}}}_{\text{trainable adapter state}}\\[9pt]\quad+\underbrace{M_{\mathrm{act}}+M_{\mathrm{workspace}}}_{\substack{\text{sequence와 kernel이}\\[2pt]\text{만드는 runtime peak}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\frac{N_Wb}{8}+M_{\mathrm{qmeta}}`, annotation: ["Base scalar와 bit 수를 byte로 바꾸고", "quantization metadata를 더한다"] },
           { expression: String.raw`M_{A,B}+M_{\mathrm{grad}}+M_{\mathrm{opt}}`, annotation: ["학습되는 adapter의 weight·gradient·optimizer를", "각 dtype의 실제 byte로 합산한다"] },

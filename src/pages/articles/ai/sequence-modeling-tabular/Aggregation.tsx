@@ -55,7 +55,7 @@ export default function Aggregation() {
           </>
         }
         formula={String.raw`\begin{aligned}N_{ab}&=\sum_{j=1}^{L-1}\mathbf 1[a_j=a,\ a_{j+1}=b],\\N_{a\bullet}&=\sum_{b^{\prime}\in\mathcal V}N_{ab^{\prime}},\\\widehat P(b\mid a)&=\frac{N_{ab}+\alpha}{N_{a\bullet}+\alpha|\mathcal V|}.\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\underbrace{N_{ab}}_{\text{a→b 전이 횟수}}&=\sum_{j=1}^{L-1}\underbrace{\mathbf 1[a_j=a,\ a_{j+1}=b]}_{\text{인접 pair가 a,b면 1}},\\\underbrace{N_{a\bullet}}_{\text{a에서 나간 전이}}&=\sum_{b^{\prime}\in\mathcal V}N_{ab^{\prime}},\\\widehat P(b\mid a)&=\frac{\overbrace{N_{ab}+\alpha}^{\text{a→b 횟수+보정}}}{\underbrace{N_{a\bullet}+\alpha|\mathcal V|}_{\text{a 출발 전체+보정}}}.\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\underbrace{N_{ab}}_{\text{a→b 전이 횟수}}&=\sum_{j=1}^{L-1}\underbrace{\mathbf 1[a_j=a,\ a_{j+1}=b]}_{\text{인접 pair가 a,b면 1}},\\\underbrace{N_{a\bullet}}_{\text{a에서 나간 전이}}&=\sum_{b^{\prime}\in\mathcal V}N_{ab^{\prime}},\\\widehat P(b\mid a)&=\frac{\overbrace{N_{ab}+\alpha}^{\text{a→b 횟수+보정}}}{\underbrace{N_{a\bullet}+\alpha|\mathcal V|}_{\text{a 출발 전체+보정}}}.\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{N_{ab}}_{\text{a→b 전이 횟수}}\\[8pt]=\sum_{j=1}^{L-1}\underbrace{\mathbf 1[a_j=a,\ a_{j+1}=b]}_{\text{인접 pair가 a,b면 1}},\\[9pt]\underbrace{N_{a\bullet}}_{\text{a에서 나간 전이}}=\sum_{b^{\prime}\in\mathcal V}N_{ab^{\prime}},\\[9pt]\widehat P(b\mid a)=\frac{\overbrace{N_{ab}+\alpha}^{\text{a→b 횟수+보정}}}{\underbrace{N_{a\bullet}+\alpha|\mathcal V|}_{\text{a 출발 전체+보정}}}.\end{gathered}`}
         operations={[
           {
             expression: String.raw`\sum_{j=1}^{L-1}\mathbf 1[a_j=a,\ a_{j+1}=b]`,

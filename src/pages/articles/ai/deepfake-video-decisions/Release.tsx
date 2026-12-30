@@ -23,7 +23,7 @@ export default function Release() {
 C&=\underbrace{6/10}_{\text{유효 입력 수}/\text{평가 후보 수}}=0.60,\\
 \widehat p&=\underbrace{0.72}_{\text{집계 뒤 보정값}}\ge\underbrace{0.70}_{\text{점수 임계값}},\\
 C&=0.60<\underbrace{0.70}_{\text{최소 coverage}}=C_{\min}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}C=\underbrace{6/10}_{\text{유효 입력 수}/\text{평가 후보 수}}\\[8pt]=0.60,\\[9pt]\widehat p=\underbrace{0.72}_{\text{집계 뒤 보정값}}\ge\underbrace{0.70}_{\text{점수 임계값}},\\[9pt]C=0.60<\underbrace{0.70}_{\substack{\text{최소}\\[2pt]\text{coverage}}}=C_{\min}.\end{gathered}`}
         operations={[
           { expression: String.raw`6/10`, annotation: ["유효 crop 6개를 후보 시각 10개로 나눔", "coverage 0.60"] },
           { expression: String.raw`0.72\ge0.70`, annotation: ["보정값이 점수 임계값을 넘음", "점수 경로는 통과"] },

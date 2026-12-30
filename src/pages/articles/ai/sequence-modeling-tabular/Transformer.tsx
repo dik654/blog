@@ -52,7 +52,7 @@ export default function Transformer() {
           </>
         }
         formula={String.raw`\begin{aligned}A_{\mathrm{whole}}(q,k)&=\mathbf 1[k\le L],\\A_{\mathrm{next}}(q,k)&=\mathbf 1[k\le L,\ k\le q],\\M_{qk}&=\begin{cases}0,&A(q,k)=1,\\-\infty,&A(q,k)=0.\end{cases}\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\underbrace{A_{\mathrm{whole}}(q,k)}_{\text{history 전체 요약}}&=\mathbf 1[\underbrace{k\le L}_{\text{PAD가 아님}}],\\\underbrace{A_{\mathrm{next}}(q,k)}_{\text{다음 event 예측}}&=\mathbf 1[k\le L,\ \underbrace{k\le q}_{\text{미래 token 금지}}],\\\underbrace{M_{qk}}_{\text{score에 더할 값}}&=\begin{cases}0,&A(q,k)=1,\\-\infty,&A(q,k)=0.\end{cases}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\underbrace{A_{\mathrm{whole}}(q,k)}_{\text{history 전체 요약}}&=\mathbf 1[\underbrace{k\le L}_{\text{PAD가 아님}}],\\\underbrace{A_{\mathrm{next}}(q,k)}_{\text{다음 event 예측}}&=\mathbf 1[k\le L,\ \underbrace{k\le q}_{\text{미래 token 금지}}],\\\underbrace{M_{qk}}_{\text{score에 더할 값}}&=\begin{cases}0,&A(q,k)=1,\\-\infty,&A(q,k)=0.\end{cases}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{A_{\mathrm{whole}}(q,k)}_{\text{history 전체 요약}}=\mathbf 1[\underbrace{k\le L}_{\text{PAD가 아님}}],\\[9pt]\underbrace{A_{\mathrm{next}}(q,k)}_{\text{다음 event 예측}}\\[8pt]=\mathbf 1[k\le L,\ \underbrace{k\le q}_{\text{미래 token 금지}}],\\[9pt]\underbrace{M_{qk}}_{\text{score에 더할 값}}\\[8pt]=\begin{cases}0,&A(q,k)=1,\\[2pt]{}-\infty,&A(q,k)=0.\end{cases}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\mathbf 1[k\le L]`,
@@ -136,7 +136,7 @@ export default function Transformer() {
           </>
         }
         formula={String.raw`h_{\mathrm{seq}}=\frac{1}{L}\sum_{j=1}^{T}m_jh_j,\qquad L=\sum_{j=1}^{T}m_j`}
-        annotatedFormula={String.raw`\underbrace{h_{\mathrm{seq}}}_{\text{sample 표현 하나}}=\underbrace{\frac{1}{L}}_{\text{실제 event 수로}}\sum_{j=1}^{T}\underbrace{m_jh_j}_{\text{PAD는 0으로}},\qquad \underbrace{L=\sum_{j=1}^{T}m_j}_{\text{T가 아닌 유효 길이}}`}
+        annotatedFormula={String.raw`\underbrace{h_{\mathrm{seq}}}_{\text{sample 표현 하나}}=\underbrace{\frac{1}{L}}_{\text{실제 event 수로}}\sum_{j=1}^{T}\underbrace{m_jh_j}_{\text{PAD는 0으로}},\qquad \underbrace{L=\sum_{j=1}^{T}m_j}_{\text{T가 아닌 유효 길이}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{h_{\mathrm{seq}}}_{\text{sample 표현 하나}}\\[8pt]=\underbrace{\frac{1}{L}}_{\text{실제 event 수로}}\sum_{j=1}^{T}\underbrace{m_jh_j}_{\text{PAD는 0으로}},\\[8pt]\underbrace{L=\sum_{j=1}^{T}m_j}_{\text{T가 아닌 유효 길이}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`m_jh_j`,
@@ -207,7 +207,7 @@ export default function Transformer() {
           </>
         }
         formula={String.raw`\begin{aligned}m_{\mathrm{original}}&=\operatorname{Metric}(D),\\m_{\mathrm{shuffle}}&=\mathbb E_{\pi}[\operatorname{Metric}(D^{\pi})],\\\Delta_{\mathrm{order}}&=m_{\mathrm{original}}-m_{\mathrm{shuffle}}.\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}m_{\mathrm{original}}&=\underbrace{\operatorname{Metric}(D)}_{\text{원래 순서 validation}},\\m_{\mathrm{shuffle}}&=\underbrace{\mathbb E_{\pi}}_{\text{여러 shuffle 평균}}[\operatorname{Metric}(\underbrace{D^{\pi}}_{\text{entity 안 순서만 섞음}})],\\\underbrace{\Delta_{\mathrm{order}}}_{\text{순서 의존도}}&=m_{\mathrm{original}}-m_{\mathrm{shuffle}}.\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}m_{\mathrm{original}}&=\underbrace{\operatorname{Metric}(D)}_{\text{원래 순서 validation}},\\m_{\mathrm{shuffle}}&=\underbrace{\mathbb E_{\pi}}_{\text{여러 shuffle 평균}}[\operatorname{Metric}(\underbrace{D^{\pi}}_{\text{entity 안 순서만 섞음}})],\\\underbrace{\Delta_{\mathrm{order}}}_{\text{순서 의존도}}&=m_{\mathrm{original}}-m_{\mathrm{shuffle}}.\end{aligned}`} mobileFormula={String.raw`\begin{gathered}m_{\mathrm{original}}=\underbrace{\operatorname{Metric}(D)}_{\text{원래 순서 validation}},\\[9pt]m_{\mathrm{shuffle}}=\underbrace{\mathbb E_{\pi}}_{\substack{\text{여러 shuffle}\\[2pt]\text{평균}}}\\[8pt][\operatorname{Metric}(\underbrace{D^{\pi}}_{\substack{\text{entity 안}\\[2pt]\text{순서만 섞음}}})],\\[9pt]\underbrace{\Delta_{\mathrm{order}}}_{\text{순서 의존도}}\\[8pt]=m_{\mathrm{original}}-m_{\mathrm{shuffle}}.\end{gathered}`}
         operations={[
           {
             expression: String.raw`\mathbb E_{\pi}[\operatorname{Metric}(D^{\pi})]`,

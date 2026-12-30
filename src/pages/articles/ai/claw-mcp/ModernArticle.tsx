@@ -55,6 +55,7 @@ export default function ModernMcpArticle() {
           idea={<>연결, 초기화, 발견, 호출은 실패하는 지점이 서로 다르니 budget도 따로 잡아 합친다. 500 ms, 1,000 ms, 1,000 ms, 1,500 ms를 배정하면 전체 상한은 4,000 ms다.</>}
           formula={String.raw`\begin{aligned}T_{total}&=T_s+T_i+T_d+T_c\\&=500+1000+1000+1500\\&=4000\ \mathrm{ms}\end{aligned}`}
           annotatedFormula={String.raw`\begin{aligned}T_{total}&=\underbrace{T_s}_{\text{연결}}+\underbrace{T_i}_{\text{초기화}}+\underbrace{T_d}_{\text{발견}}+\underbrace{T_c}_{\text{호출}}\\&=500+1000+1000+1500\\&=\underbrace{4000\ \mathrm{ms}}_{\text{docs.search 전체 상한}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}T_{total}=\underbrace{T_s}_{\text{연결}}+\underbrace{T_i}_{\text{초기화}}\\[8pt]{}+\underbrace{T_d}_{\text{발견}}+\underbrace{T_c}_{\text{호출}}\\[9pt]=500+1000+1000+1500\\[9pt]=\underbrace{4000\ \mathrm{ms}}_{\text{docs.search 전체 상한}}\end{gathered}`}
           operations={[
             { expression: String.raw`T_s+T_i+T_d+T_c`, annotation: ["연결·초기화·발견·호출은 실패 지점이", "다르므로 phase마다 budget을 따로 잡고", "순차 critical path라 더한다"] },
             { expression: String.raw`500+1000+1000+1500`, annotation: ["stdio 연결 500, initialize 1,000,", "tools/list 1,000, 호출 1,500 ms를", "배정한 운영 예시다"] },

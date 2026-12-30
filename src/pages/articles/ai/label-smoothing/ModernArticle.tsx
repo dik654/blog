@@ -58,7 +58,7 @@ export default function LabelSmoothingArticle() {
       <LossTermsViz />
       <ExplainedFormula question="loss는 soft target을 어떻게 쓸까?" idea={<p>
             Model logit을 softmax probability로 바꾼 뒤, 각 class의 log probability에 smoothed target 질량을 곱해 더한다.
-          </p>} formula={String.raw`\mathcal L=-\sum_k\widetilde y_k\log p_k`} annotatedFormula={String.raw`\begin{aligned}p_k&=\underbrace{\frac{e^{z_k}}{\sum_j e^{z_j}}}_{\text{logit을 합이 1인 model probability로 변환}}\\\mathcal L&=-\underbrace{\sum_{k=1}^{K}\widetilde y_k\log p_k}_{\text{target 질량으로 class별 surprise를 가중 평균}}\end{aligned}`} operations={[
+          </p>} formula={String.raw`\mathcal L=-\sum_k\widetilde y_k\log p_k`} annotatedFormula={String.raw`\begin{aligned}p_k&=\underbrace{\frac{e^{z_k}}{\sum_j e^{z_j}}}_{\text{logit을 합이 1인 model probability로 변환}}\\\mathcal L&=-\underbrace{\sum_{k=1}^{K}\widetilde y_k\log p_k}_{\text{target 질량으로 class별 surprise를 가중 평균}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}p_k=\underbrace{\frac{e^{z_k}}{\sum_j e^{z_j}}}_{\substack{\text{logit을 합이 1인}\\[2pt]\text{model probability로 변환}}}\\[9pt]\mathcal L=-\underbrace{\sum_{k=1}^{K}\widetilde y_k\log p_k}_{\substack{\text{target 질량으로 class별}\\[2pt]\text{surprise를 가중 평균}}}\end{gathered}`} operations={[
         { expression: String.raw`e^{z_k}/\sum_j e^{z_j}`, annotation: ["상대 logit을 양수로 바꾸고", "전체 합으로 나눠 probability 생성"] },
         { expression: String.raw`-\sum_k\widetilde y_k\log p_k`, annotation: ["target이 준 중요도로", "각 class의 negative log probability를 누적"] },
       ]} terms={[

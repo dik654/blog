@@ -24,7 +24,7 @@ B_{\mathrm{docs}}&=L_{\max}-L_{\mathrm{system}}-L_{\mathrm{history}}\\
 \underbrace{B_{\mathrm{docs}}}_{\text{문서에 쓸 예산}}&=\underbrace{L_{\max}}_{\text{context 상한}}-\underbrace{L_{\mathrm{system}}-L_{\mathrm{history}}}_{\text{문서 아닌 입력}}\\
 &\quad-L_{\mathrm{query}}-\underbrace{L_{\mathrm{output}}}_{\text{답변 예약분}}\\
 \underbrace{\sum_{c\in K_q}\ell(c)}_{\text{고른 chunk 길이 합}}&\le B_{\mathrm{docs}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{B_{\mathrm{docs}}}_{\text{문서에 쓸 예산}}=\underbrace{L_{\max}}_{\text{context 상한}}\\[8pt]{}-\underbrace{L_{\mathrm{system}}-L_{\mathrm{history}}}_{\text{문서 아닌 입력}}\\[9pt]\quad-L_{\mathrm{query}}-\underbrace{L_{\mathrm{output}}}_{\text{답변 예약분}}\\[9pt]\underbrace{\sum_{c\in K_q}\ell(c)}_{\text{고른 chunk 길이 합}}\le B_{\mathrm{docs}}\end{gathered}`}
         operations={[
           { expression: String.raw`L_{\max}-L_{\mathrm{system}}-L_{\mathrm{history}}`, annotation: ["context 상한에서 system·history를 먼저", "8,192 − 500 − 1,000"] },
           { expression: String.raw`-L_{\mathrm{query}}-L_{\mathrm{output}}`, annotation: ["질문 200과 답변 예약 1,500까지 빼면", "문서 예산 B_docs = 4,992 token"] },

@@ -114,17 +114,17 @@ K,V &\in \mathbb{R}^{T_{KV} \times H_{KV} \times D_{head}}
   note="논리적인 tensor payload다. block metadata, 정렬, allocator 여유와 tensor parallel 배치는 빠져 있다."
 /><div className="prose prose-neutral max-w-none dark:prose-invert"><p>지금 사례는 한 층이 새 위치 하나에 16byte를 남긴다. 구조가 같은 층이 32개라면 32×16=512byte다. 모든 층이 같으면 층 수를 곱하면 되지만, 층마다 head 수나 폭이 다르면 층별 byte를 더해야 한다.</p><p>Llama 3 논문 Table 3의 8B는 32층, 모델 폭 4096, Q head 32, KV head 8이고 head 폭은 4096/32=128이다. cache를 원소당 2byte인 BF16으로 가정하면 32×8×128×2×2=131072byte, 즉 128KiB다.</p><p>나머지 조건을 그대로 두고 KV head도 32개인 MHA를 가정하면 524288byte, 곧 512KiB로 네 배가 된다. 모델 전체의 논리적 기록 크기를 비교한 것이며, 지금 GPU 한 장에 이만큼이 그대로 배정됐다는 관측은 아니다.</p></div>
 <ExplainedFormula
-        question="과거 token 하나를 cache에 더 넣으면 GPU memory는 몇 byte 늘어날까?"
+        question="토큰 하나를 더 저장하면 KV 캐시에 메모리가 몇 바이트 더 필요할까?"
         idea={
           <>
-            한 layer에서 K/V tensor의 head 수와 head당 원소 수를 센 뒤 K와 V의 tensor 수와 원소당 byte를 곱한다. 모든 KV layer의 shape가 같다면 마지막에 layer 수를 곱하면 된다.
+            한 층에서 헤드 수와 헤드당 원소 수를 곱한다. 여기에 저장할 텐서 수(K와 V 두 개)와 원소당 바이트 수를 곱한다. KV를 저장하는 모든 층의 모양이 같다면 마지막에 그 층 수를 곱한다.
           </>
         }
         formula={String.raw`\begin{aligned}
 E_{KV} &= H_{KV}D_{head} \\
 B_{token} &= L_{KV}E_{KV}N_{tensor}b_{dtype}
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}E_{KV}&=\underbrace{H_{KV}}_{\text{KV heads}}\underbrace{D_{head}}_{\text{head 폭}}\\[4pt]A_{store}&=\underbrace{N_{tensor}}_{\text{K·V 수}}\underbrace{b_{dtype}}_{\text{원소 byte}}\\[4pt]B_{token}&=\underbrace{L_{KV}}_{\text{KV layers}}\underbrace{E_{KV}}_{\text{layer당 폭}}\underbrace{A_{store}}_{\text{저장 byte 계수}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}E_{KV}&=\underbrace{H_{KV}}_{\text{KV heads}}\underbrace{D_{head}}_{\text{head 폭}}\\[4pt]A_{store}&=\underbrace{N_{tensor}}_{\text{K·V 수}}\underbrace{b_{dtype}}_{\text{원소 byte}}\\[4pt]B_{token}&=\underbrace{L_{KV}}_{\text{KV layers}}\underbrace{E_{KV}}_{\text{layer당 폭}}\underbrace{A_{store}}_{\text{저장 byte 계수}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}E_{KV}&=\underbrace{H_{KV}}_{\text{헤드 수}}\;\underbrace{D_{head}}_{\text{헤드 폭}}\\[4pt]A_{store}&=\underbrace{N_{tensor}}_{\text{K·V 수}}\;\underbrace{b_{dtype}}_{\text{원소당 바이트}}\\[4pt]B_{token}&=\underbrace{L_{KV}}_{\text{KV 층 수}}\;\underbrace{E_{KV}}_{\text{층별 폭}}\\[5pt]&\quad{}\times\underbrace{A_{store}}_{\substack{\text{저장 바이트}\\[2pt]\text{계수}}}\end{aligned}`}
         operations={[
           {
             expression: String.raw`H_{KV}D_{head}`,
@@ -187,9 +187,9 @@ B_{token} &= L_{KV}E_{KV}N_{tensor}b_{dtype}
 
 <section id="mla-vs-gqa" data-teach-level="6" className="scroll-mt-20"><h2 className="mb-6 text-2xl font-bold">19. MLA는 K/V를 다 펼치지 않고 읽는다</h2><MlaAbsorbViz /><div className="prose prose-neutral max-w-none dark:prose-invert"><p>질문 q=(1,0)과 K=(0,c)를 내적하면 점수가 모두 0이다. K를 먼저 만들지 않고 K 변환의 전치를 q에 곱해 두어도 변환된 질문이 0이라, c와 바로 비교해 같은 점수가 나온다. 두 방식 모두 아직 위치 회전은 넣지 않은 계산이다.</p><p>V도 위치마다 펼친 뒤 더할 필요가 없다. 비율 1/4로 latent 1·2·3·4를 먼저 평균내면 2.5이고, 여기에 V 변환 (1,2)를 적용하면 (2.5,5)가 된다. 8절과 출력은 같고 계산 순서만 다르다.</p><p>DeepSeek-V2는 식 (11) 뒤에서 K의 상향 변환은 query 변환에, V의 상향 변환은 output 변환에 흡수할 수 있다고 설명한다. 그러니 MLA가 모든 과거 K/V를 매번 복원해야 한다고 일반화할 수는 없다. 다만 실제 query·출력 계산과 사용하는 kernel의 비용은 남는다.</p></div><ExplainedFormula title="곱하는 순서를 바꾸면 latent를 바로 읽는다"
  question="과거의 K와 V를 모두 펼치지 않고도 같은 출력을 계산할 수 있을까?"
- idea="선형 곱에서는 괄호 위치를 바꿀 수 있다. K 쪽 행렬은 현재 질문 쪽으로 옮기고, V 쪽 행렬은 latent를 합친 뒤 한 번만 적용한다."
+ idea="행렬을 곱하는 순서는 유지한 채 괄호를 옮긴다. K를 복원하는 행렬은 전치해 현재 질문에 먼저 곱한다. V를 복원하는 행렬은 잠재값을 가중치에 따라 합친 뒤 한 번만 곱한다."
  formula={String.raw`q^\top(W_Kc_t)=(W_K^\top q)^\top c_t,\qquad \sum_t a_t(W_Vc_t)=W_V\left(\sum_t a_tc_t\right)`}
- annotatedFormula={String.raw`\underbrace{(W_K^\top q)}_{\text{변환한 현재 질문}}^\top\underbrace{c_t}_{\text{저장 latent}},\qquad \underbrace{W_V}_{\text{출력 변환}}\underbrace{\left(\sum_t a_tc_t\right)}_{\text{먼저 합친 latent}}`}
+ annotatedFormula={String.raw`\underbrace{(W_K^\top q)^\top}_{\text{변환한 질문의 전치}}\;\underbrace{c_t}_{\text{저장한 잠재값}},\qquad \underbrace{W_V}_{\text{출력 변환}}\;\underbrace{\left(\sum_t a_tc_t\right)}_{\text{먼저 합친 잠재값}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{(W_K^\top q)^\top}_{\text{변환한 질문의 전치}}\;\underbrace{c_t}_{\text{저장한 잠재값}},\\[12pt]\underbrace{W_V}_{\text{출력 변환}}\;\underbrace{\left(\sum_t a_tc_t\right)}_{\text{먼저 합친 잠재값}}\end{gathered}`}
  operations={[{expression:String.raw`W_K^\top q`,annotation:["K 복원 행렬을 현재 질문에 옮기면","이 사례의 변환 질문은 0이 된다."]},{expression:String.raw`\sum_t a_tc_t`,annotation:["비율 1/4로 1·2·3·4를 합치면","2.5가 된다."]},{expression:String.raw`W_V(2.5)`,annotation:["합친 값에 (1,2)를 한 번 적용하면","원래 출력 (2.5,5)를 얻는다."]}]}
  terms={[{symbol:"q",name:"현재 질문",description:"본 사례의 첫 Q head 벡터 (1,0)이다."},{symbol:"c_t",name:"위치별 latent",description:"K와 V를 만드는 작은 공통 표현이며 여기서는 1·2·3·4다."},{symbol:"W_K",name:"K를 만드는 행렬",description:"본문의 W_UK 역할이며 이 사례에서는 열벡터 (0,1)이다."},{symbol:"W_V",name:"V를 만드는 행렬",description:"본문의 W_UV 역할이며 이 사례에서는 열벡터 (1,2)다."},{symbol:"a_t",name:"읽을 비율",description:"점수로 정한 attention weight이며 이 사례에서는 모두 1/4이다."}]}
  assumptions={["위치마다 같은 선형 W_K·W_V를 쓰며, 이 식에는 위치 회전을 넣지 않았다.","임의의 K/V가 숫자 하나로 압축된다는 주장이 아니다. 이 사례는 처음부터 해당 행렬로 만들 수 있게 정했다.","실제 MLA의 위치 관련 key는 별도 경로를 탄다. 출력·query 변환과 kernel의 실제 비용은 남는다."]}

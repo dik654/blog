@@ -94,7 +94,7 @@ export default function ProbabilityExperimentsArticle(){return <article classNam
 formula={String.raw`P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)>0`}
 annotatedFormula={String.raw`\begin{gathered}P(A\mid B)=\frac{\overbrace{P(A\cap B)}^{\text{B 안의 관심 비중}}}{\underbrace{P(B)}_{\text{남은 전체 비중}}},\quad P(B)>0\\A=\{HT,TH\},\quad B=\{HH,HT\}\\P(A\mid B)=\frac{1/4}{1/2}=\frac12\end{gathered}`}
 mobileFormula={String.raw`\begin{gathered}P(B)>0\\[8pt]P(A\mid B)=\frac{\overbrace{P(A\cap B)}^{\text{겹치는 비중}}}{\underbrace{P(B)}_{\text{남은 전체 비중}}}\\[8pt]A=\{HT,TH\}\\ B=\{HH,HT\}\\[8pt]P(A\mid B)=\frac{1/4}{1/2}=\frac12\end{gathered}`}
-operations={[{expression:String.raw`P(A\cap C)/P(C)=(1/2)/(3/4)=2/3`,annotation:["C={HH,HT,TH}라는 다른 정보이면 관심 기록 두 개의 비중을 남은 세 개의 비중으로 나눈다."]}]}
+operations={[{expression:String.raw`\begin{gathered}P(A\cap C)/P(C)\\[4pt]=(1/2)/(3/4)=2/3\end{gathered}`,annotation:["C={HH,HT,TH}라는 다른 정보이면 관심 기록 두 개의 비중을 남은 세 개의 비중으로 나눈다."]}]}
 terms={[{symbol:"A∩B",name:"동시에 맞는 기록",description:"이 사례에서는 HT 한 개다."},{symbol:"P(B)",name:"새 비교 전체",description:"0보다 커야 이 비율을 계산할 수 있다."}]}
 assumptions={["A와 B는 같은 확률법칙을 사용하는 사건이다.","P(B)=0이면 이 나눗셈으로 조건부확률을 정의하지 않는다."]} interpretation="A와 B가 겹치는 칸만 찾는 것으로는 부족하다. 그 비중을 B 전체의 비중으로 나누어야 한다." />
 <p>P(B)=0인 경우 임의로 답을 0이나 1로 정하지 않는다. 분자도 0이어도 0/0은 유일한 비율을 정하지 못한다. 연속값에 대한 조건을 다루는 다른 정의가 있지만 지금의 사건 비율식을 그대로 사용하는 것은 아니다.</p>
@@ -107,7 +107,7 @@ assumptions={["A와 B는 같은 확률법칙을 사용하는 사건이다.","P(B
 formula={String.raw`P(y_1,y_2,y_3)=P(y_1)P(y_2\mid y_1)P(y_3\mid y_1,y_2)`}
 annotatedFormula={String.raw`\begin{gathered}P(y_1,y_2,y_3)=\underbrace{P(y_1)}_{\text{첫 기록}}\underbrace{P(y_2\mid y_1)}_{\text{첫 기록 뒤 비율}}\\{}\cdot\underbrace{P(y_3\mid y_1,y_2)}_{\text{두 기록 뒤 비율}}\\P(HT)=P(H_1)P(T_2\mid H_1)=\frac12\cdot\frac12=\frac14\end{gathered}`}
 mobileFormula={String.raw`\begin{gathered}P(y_1,y_2,y_3)\\[8pt]=\underbrace{P(y_1)}_{\text{첫 기록}}\underbrace{P(y_2\mid y_1)}_{\text{첫 기록 뒤 비율}}\\[8pt]{}\cdot\underbrace{P(y_3\mid y_1,y_2)}_{\text{두 기록 뒤 비율}}\\[8pt]P(HT)=P(H_1)P(T_2\mid H_1)\\[8pt]=\frac12\cdot\frac12=\frac14\end{gathered}`}
-operations={[{expression:String.raw`P(A\cap B)=P(B)P(A\mid B)`,annotation:["조건부확률 식 양쪽에 P(B)를 곱해 두 사건의 결합확률을 되찾는다."]}]}
+operations={[{expression:String.raw`\begin{gathered}P(A\cap B)\\[4pt]=P(B)P(A\mid B)\end{gathered}`,annotation:["조건부확률 식 양쪽에 P(B)를 곱해 두 사건의 결합확률을 되찾는다."]}]}
 terms={[{symbol:"yᵢ",name:"순서가 있는 결과",description:"i번째 기록이나 token이다."},{symbol:"연쇄법칙",name:"chain rule",description:"앞의 기록을 조건으로 둔 비율을 차례로 곱하는 항등식이다."}]}
 assumptions={["사용하는 각 조건부확률의 이전 기록 확률이 양수이다.","조건부 비율을 단순한 주변 확률로 바꾸려면 해당 독립 조건이 추가로 필요하다."]} interpretation="언어 모델도 앞 token을 조건으로 다음 token의 확률을 곱한다. 항등식이 맞는 것과 모델이 각 비율을 정확히 추정하는 것은 별개다." />
 <UrnChainViz />

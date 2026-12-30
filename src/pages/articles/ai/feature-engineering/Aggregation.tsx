@@ -35,7 +35,7 @@ I_r={}&\underbrace{\mathbf 1[e_r=e]}_{\text{같은 entity}}\\
 &\cdot\underbrace{\mathbf 1[t_0-W<t_{\mathrm{event},r}\le t_0]}_{\text{lookback window 안에서 발생}}\\
 &\cdot\underbrace{\mathbf 1[t_{\mathrm{available},r}\le t_0]}_{\text{cutoff 전에 system에 도착}},\\
 \operatorname{count}_{W}(e,t_0)&=\underbrace{\sum_r I_r}_{\text{세 조건을 모두 통과한 event 수}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}I_r={}\underbrace{\mathbf 1[e_r=e]}_{\text{같은 entity}}\\[9pt]\cdot\underbrace{\mathbf 1[t_0-W<t_{\mathrm{event},r}\le t_0]}_{\text{lookback window 안에서 발생}}\\[9pt]\cdot\underbrace{\mathbf 1[t_{\mathrm{available},r}\le t_0]}_{\text{cutoff 전에 system에 도착}},\\[9pt]\operatorname{count}_{W}(e,t_0)=\underbrace{\sum_r I_r}_{\substack{\text{세 조건을 모두}\\[2pt]\text{통과한 event 수}}}.\end{gathered}`}
         operations={[
           { expression: String.raw`\mathbf 1[e_r=e]`, annotation: ["지금 prediction entity와 같은 event만 남긴다."] },
           { expression: String.raw`\mathbf 1[t_0-W<t_{\mathrm{event},r}\le t_0]`, annotation: ["Event time이 열린 왼쪽 경계와 닫힌 cutoff 사이에 있는지 본다."] },

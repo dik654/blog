@@ -29,7 +29,7 @@ g_1=\frac{dy}{dx}&=3x^2,\\
 g_2=\frac{dg_1}{dx}&=6x,\\
 x=2&\Rightarrow g_1=12,\quad g_2=12.
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}y&=\underbrace{x^3,}_{\text{forward 출력}}\\g_1=\frac{dy}{dx}&=\underbrace{3x^2,}_{\text{기록된 1차 gradient}}\\g_2=\frac{dg_1}{dx}&=\underbrace{6x,}_{\text{1차 gradient를 다시 미분}}\\x=2&\Rightarrow \underbrace{g_1=12,\quad g_2=12.}_{\text{값만 우연히 같음}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}y&=\underbrace{x^3,}_{\text{forward 출력}}\\g_1=\frac{dy}{dx}&=\underbrace{3x^2,}_{\text{기록된 1차 gradient}}\\g_2=\frac{dg_1}{dx}&=\underbrace{6x,}_{\text{1차 gradient를 다시 미분}}\\x=2&\Rightarrow \underbrace{g_1=12,\quad g_2=12.}_{\text{값만 우연히 같음}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}y=\underbrace{x^3,}_{\text{forward 출력}}\\[9pt]g_1=\frac{dy}{dx}=\underbrace{3x^2,}_{\text{기록된 1차 gradient}}\\[9pt]g_2=\frac{dg_1}{dx}=\underbrace{6x,}_{\substack{\text{1차 gradient를}\\[2pt]\text{다시 미분}}}\\[9pt]x=2\Rightarrow \underbrace{g_1=12,\quad g_2=12.}_{\text{값만 우연히 같음}}\end{gathered}`}
         operations={[
           { expression: String.raw`3x^2`, annotation: ["create_graph=true로 backward 안의", "Mul·Pow도 graph에 기록해 g₁이", "creator chain을 가진 Variable이 된다"] },
           { expression: String.raw`6x`, annotation: ["x.grad를 비운 뒤 g₁에서 backward를", "다시 호출해 2차 미분을 얻는다"] },

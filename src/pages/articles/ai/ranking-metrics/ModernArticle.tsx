@@ -43,7 +43,7 @@ export default function RankingMetricsArticle() {
             </p>
           }
           formula={String.raw`\mathrm{RR}_q=1/r_q,\quad \mathrm{Recall}@k=|R_q\cap L_{q,k}|/|R_q|,\quad \mathrm{MRR}=|Q|^{-1}\sum_q\mathrm{RR}_q`}
-          annotatedFormula={String.raw`\begin{aligned}r_q&=\underbrace{1}_{\text{첫 관련 문서 A의 위치}}\\\mathrm{RR}_q&=\underbrace{1/r_q}_{\text{첫 관련 문서가 빠를수록 큼}}=1\\\mathrm{Recall}@3&=\underbrace{|\{A,C\}\cap\{A,B,C\}|/|\{A,C\}|}_{\text{상위 세 칸에서 관련 문서 회수}}=2/2=1\\\mathrm{MRR}&=\underbrace{\sum_q\mathrm{RR}_q/|Q|}_{\text{검색어별 RR의 평균}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}r_q&=\underbrace{1}_{\text{첫 관련 문서 A의 위치}}\\\mathrm{RR}_q&=\underbrace{1/r_q}_{\text{첫 관련 문서가 빠를수록 큼}}=1\\\mathrm{Recall}@3&=\underbrace{|\{A,C\}\cap\{A,B,C\}|/|\{A,C\}|}_{\text{상위 세 칸에서 관련 문서 회수}}=2/2=1\\\mathrm{MRR}&=\underbrace{\sum_q\mathrm{RR}_q/|Q|}_{\text{검색어별 RR의 평균}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}r_q=\underbrace{1}_{\text{첫 관련 문서 A의 위치}}\\[9pt]\mathrm{RR}_q=\underbrace{1/r_q}_{\substack{\text{첫 관련 문서가}\\[2pt]\text{빠를수록 큼}}}=1\\[9pt]\mathrm{Recall}@3\\[8pt]=\underbrace{\begin{gathered}|\{A,C\}\cap\{A,B,C\}|\\[8pt]/|\{A,C\}|\end{gathered}}_{\text{상위 세 칸에서 관련 문서 회수}}\\[8pt]=2/2=1\\[9pt]\mathrm{MRR}=\underbrace{\sum_q\mathrm{RR}_q/|Q|}_{\text{검색어별 RR의 평균}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`r_q=1`,
@@ -175,7 +175,7 @@ export default function RankingMetricsArticle() {
             </p>
           }
           formula={String.raw`g(r)=2^r-1,\quad \mathrm{DCG}@k=\sum_{j=1}^k\frac{g(r_j)}{\log_2(j+1)},\quad \mathrm{NDCG}@k=\frac{\mathrm{DCG}@k}{\mathrm{IDCG}@k}`}
-          annotatedFormula={String.raw`\begin{aligned}\mathrm{IDCG}@3&=\underbrace{7+7/\log_2 3+3/2}_{\text{D3·A3·C2의 이상적 순서}}\approx12.917\\\mathrm{NDCG}_{\rm 기존}&=\underbrace{(7+0+3/2)/12.917}_{\text{A3·B0·C2}}\approx0.658\\\mathrm{NDCG}_{\rm 후보}&=\underbrace{(7+7/\log_2 3+3/2)/12.917}_{\text{D3·A3·C2}}=1\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\mathrm{IDCG}@3&=\underbrace{7+7/\log_2 3+3/2}_{\text{D3·A3·C2의 이상적 순서}}\approx12.917\\\mathrm{NDCG}_{\rm 기존}&=\underbrace{(7+0+3/2)/12.917}_{\text{A3·B0·C2}}\approx0.658\\\mathrm{NDCG}_{\rm 후보}&=\underbrace{(7+7/\log_2 3+3/2)/12.917}_{\text{D3·A3·C2}}=1\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mathrm{IDCG}@3\\[8pt]=\underbrace{7+7/\log_2 3+3/2}_{\text{D3·A3·C2의 이상적 순서}}\\[8pt]\approx12.917\\[9pt]\mathrm{NDCG}_{\rm 기존}\\[8pt]=\underbrace{(7+0+3/2)/12.917}_{\text{A3·B0·C2}}\\[8pt]\approx0.658\\[9pt]\mathrm{NDCG}_{\rm 후보}\\[8pt]=\underbrace{\begin{gathered}(7+7/\log_2 3+3/2)\\[8pt]/12.917\end{gathered}}_{\text{D3·A3·C2}}\\[8pt]=1\end{gathered}`}
           operations={[
             { expression: String.raw`2^{r_j}-1`, annotation: ["관련도 3·3·2를 지수에 넣어", "이득 7·7·3으로 변환"] },
             { expression: String.raw`7+7/\log_2 3+3/2`, annotation: ["D·A·C의 이득을 위치별로 할인해 더해", "IDCG@3 약 12.917을 계산"] },
@@ -266,7 +266,7 @@ export default function RankingMetricsArticle() {
             </p>
           }
           formula={String.raw`M_{\rm query}=|Q|^{-1}\sum_qm_q,\quad M_{\rm traffic}=\frac{\sum_q n_qm_q}{\sum_q n_q}`}
-          annotatedFormula={String.raw`\begin{aligned}M_{\rm query}^{\rm 기존}&=(0.658+1.000)/2=0.829\\M_{\rm query}^{\rm 후보}&=(1.000+0.631)/2=0.8155\\M_{\rm traffic}^{\rm 기존}&=(99\times0.658+1\times1.000)/100=0.66142\\M_{\rm traffic}^{\rm 후보}&=(99\times1.000+1\times0.631)/100=0.99631\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}M_{\rm query}^{\rm 기존}&=(0.658+1.000)/2=0.829\\M_{\rm query}^{\rm 후보}&=(1.000+0.631)/2=0.8155\\M_{\rm traffic}^{\rm 기존}&=(99\times0.658+1\times1.000)/100=0.66142\\M_{\rm traffic}^{\rm 후보}&=(99\times1.000+1\times0.631)/100=0.99631\end{aligned}`} mobileFormula={String.raw`\begin{gathered}M_{\rm query}^{\rm 기존}=(0.658+1.000)/2\\[8pt]=0.829\\[9pt]M_{\rm query}^{\rm 후보}=(1.000+0.631)/2\\[8pt]=0.8155\\[9pt]M_{\rm traffic}^{\rm 기존}\\[8pt]=(99\times0.658\\[8pt]{}+1\times1.000)\\[8pt]/100=0.66142\\[9pt]M_{\rm traffic}^{\rm 후보}\\[8pt]=(99\times1.000\\[8pt]{}+1\times0.631)\\[8pt]/100=0.99631\end{gathered}`}
           operations={[
             { expression: String.raw`(0.658+1.000)/2`, annotation: ["기존 시스템의 두 검색어 점수를 같은 비중으로 더해", "질의 종류별 평균 0.829를 계산"] },
             { expression: String.raw`(1.000+0.631)/2`, annotation: ["후보 시스템의 두 검색어 점수를 같은 비중으로 더해", "질의 종류별 평균 약 0.816을 계산"] },

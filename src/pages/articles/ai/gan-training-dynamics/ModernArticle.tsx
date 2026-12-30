@@ -66,7 +66,7 @@ export default function GanTrainingDynamicsArticle() {
 \underbrace{J=J_{G_\theta}(z)}_{\text{generator local map}}&\\
 \underbrace{g_\theta=J^\top v_x}_{\text{parameter로 pull back}}&\\
 \nabla_\theta\mathcal L_G&=\underbrace{\mathbb E_z[g_\theta]}_{\text{latent별 gradient 평균}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\underbrace{v_x=\nabla_{\widetilde x}\ell_D}_{\text{D가 만든 sample 이동 방향}}\\[8pt]\underbrace{J=J_{G_\theta}(z)}_{\text{generator local map}}\\[8pt]\underbrace{g_\theta=J^\top v_x}_{\text{parameter로 pull back}}\\[8pt]\nabla_\theta\mathcal L_G=\underbrace{\mathbb E_z[g_\theta]}_{\text{latent별 gradient 평균}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\nabla_{\widetilde x}\ell_D`,
@@ -128,7 +128,7 @@ export default function GanTrainingDynamicsArticle() {
             </>
           }
           formula={String.raw`x_{t+1}=x_t-\eta y_t,\qquad y_{t+1}=y_t+\eta x_t`}
-          annotatedFormula={String.raw`\begin{aligned}x_{t+1}&=\underbrace{x_t}_{\text{현재 minimizer}}-\underbrace{\eta y_t}_{\text{상대 y가 정한 하강 방향}}\\y_{t+1}&=\underbrace{y_t}_{\text{현재 maximizer}}+\underbrace{\eta x_t}_{\text{상대 x가 정한 상승 방향}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}x_{t+1}&=\underbrace{x_t}_{\text{현재 minimizer}}-\underbrace{\eta y_t}_{\text{상대 y가 정한 하강 방향}}\\y_{t+1}&=\underbrace{y_t}_{\text{현재 maximizer}}+\underbrace{\eta x_t}_{\text{상대 x가 정한 상승 방향}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}x_{t+1}&=\underbrace{x_t}_{\substack{\text{현재}\\[2pt]\text{minimizer}}}-\underbrace{\eta y_t}_{\substack{\text{상대 y가 정한}\\[2pt]\text{하강 방향}}}\\[9pt]y_{t+1}&=\underbrace{y_t}_{\substack{\text{현재}\\[2pt]\text{maximizer}}}+\underbrace{\eta x_t}_{\substack{\text{상대 x가 정한}\\[2pt]\text{상승 방향}}}\end{aligned}`}
           operations={[
             {
               expression: String.raw`-\eta y_t`,

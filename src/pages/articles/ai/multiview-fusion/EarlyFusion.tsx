@@ -33,7 +33,7 @@ x_{\mathrm{cat}}(u)&=[x_{\mathrm{obs}}(u);m(u)].
 x_{\mathrm{obs}}(u)&=\underbrace{[\widetilde x_1(u);\ldots;\widetilde x_V(u)],}_{\text{reference-grid 계산}}\\
 m(u)&=\underbrace{[m_1(u);\ldots;m_V(u)],}_{\text{reference-grid 계산}}\\
 x_{\mathrm{cat}}(u)&=[x_{\mathrm{obs}}(u);m(u)].
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widetilde x_v(u)=\underbrace{T_v(x_v)(u),}_{\text{reference-grid 계산}}\\[9pt]x_{\mathrm{obs}}(u)\\[8pt]=\underbrace{[\widetilde x_1(u);\ldots;\widetilde x_V(u)],}_{\text{reference-grid 계산}}\\[9pt]m(u)=\underbrace{[m_1(u);\ldots;m_V(u)],}_{\text{reference-grid 계산}}\\[9pt]x_{\mathrm{cat}}(u)=[x_{\mathrm{obs}}(u);m(u)].\end{gathered}`}
         operations={[
           { expression: String.raw`T_v(x_v)(u),`, annotation: ["센서 v의 좌표를 기준 격자 u로 옮김","RGB와 깊이가 같은 물리 지점을 가리키게 함","보정값과 촬영 시각 오차를 먼저 검사"] },
           { expression: String.raw`[\widetilde x_1(u);\ldots;\widetilde x_V(u)],`, annotation: ["같은 기준 좌표 u의 센서값을 채널로 이어 붙임","RGB 3채널과 깊이 1채널이 값 부분을 구성"] },

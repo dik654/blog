@@ -10,7 +10,7 @@ export const ncaAiioStudyGuideData: AiInfrastructureArticleData = {
         question: "공식 비중을 50문항짜리 학습 장부에 적용하면 영역별로 몇 문제를 준비해야 할까?",
         idea: "전체 연습 문제 수에 공식 비중을 곱한다. 세 결과의 합이 다시 50인지 확인한다.",
         formula: String.raw`Q_i = 50 \times w_i`,
-        annotatedFormula: String.raw`\underbrace{Q_i}_{\text{영역별 연습 문제}}=\underbrace{50}_{\text{학습 장부의 전체 문제}}\times\underbrace{w_i}_{\text{공식 영역 비중}}`,
+        annotatedFormula: String.raw`\underbrace{Q_i}_{\text{영역별 연습 문제}}=\underbrace{50}_{\text{학습 장부의 전체 문제}}\times\underbrace{w_i}_{\text{공식 영역 비중}}`, mobileFormula: String.raw`\begin{gathered}\underbrace{Q_i}_{\substack{\text{영역별 연습}\\[2pt]\text{문제}}}\\[8pt]=\underbrace{50}_{\substack{\text{학습 장부의}\\[2pt]\text{전체 문제}}}\times\underbrace{w_i}_{\substack{\text{공식 영역}\\[2pt]\text{비중}}}\end{gathered}`,
         operations: [
           { expression: String.raw`50\times0.38=19`, annotation: "AI 기초 영역 연습 문제를 19개로 둔다." },
           { expression: String.raw`50\times0.40=20`, annotation: "인프라 영역 연습 문제를 20개로 둔다." },

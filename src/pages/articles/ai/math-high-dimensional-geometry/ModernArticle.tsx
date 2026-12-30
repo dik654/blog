@@ -89,7 +89,8 @@ export default function HighDimensionalGeometryArticle(){const sidebar=useCodeSi
 <ExplainedFormula question="p(t)=(t,t,t,t)와 p(s)=(s,s,s,s)의 거리는 얼마일까?" idea="네 좌표의 차이가 모두 t−s다. 제곱해서 더하면 부호가 상쇄되지 않고, 제곱근을 취하면 좌표의 원래 단위로 돌아온다."
 formula={String.raw`\operatorname{dist}(x,y)=\lVert x-y\rVert_2=\sqrt{\sum_{i=1}^{D}(x_i-y_i)^2}`}
 annotatedFormula={String.raw`\begin{gathered}\operatorname{dist}(x,y)=\lVert x-y\rVert_2=\sqrt{\sum_{i=1}^{D}(x_i-y_i)^2}\\[8pt]\lVert p(t)-p(s)\rVert_2=\sqrt{\underbrace{4(t-s)^2}_{\text{같은 차이 네 개}}}=2|t-s|\end{gathered}`}
-operations={[{expression:String.raw`f(p(t))=(t+t+t+t)/2=2t`,annotation:["출력에서도 |2t−2s|=2|t−s|다.","여섯 쌍만이 아니라 이 직선의 모든 점 쌍에서 같다."]}]}
+mobileFormula={String.raw`\begin{gathered}\operatorname{dist}(x,y)=\lVert x-y\rVert_2\\[8pt]=\sqrt{\sum_{i=1}^{D}(x_i-y_i)^2}\\[9pt]\lVert p(t)-p(s)\rVert_2\\[8pt]=\sqrt{\underbrace{4(t-s)^2}_{\text{같은 차이 네 개}}}=2|t-s|\end{gathered}`}
+operations={[{expression:String.raw`\begin{gathered}f(p(t))\\[8pt]=(t+t+t+t)/2=2t\end{gathered}`,annotation:["출력에서도 |2t−2s|=2|t−s|다.","여섯 쌍만이 아니라 이 직선의 모든 점 쌍에서 같다."]}]}
 terms={[{symbol:"D",name:"입력 좌표 수",description:"일반 식의 합에 들어가는 항의 수다."},{symbol:"t−s",name:"직선 위의 매개값 차이",description:"네 좌표가 같은 차이를 함께 갖는다."},{symbol:"dist",name:"두 점 사이 거리",description:"좌표 수 D와는 이름을 구별해 적는다."}]}
 assumptions={["비교할 좌표의 단위를 맞췄다. 단위가 다른 측정값을 그대로 섞으면 거리의 뜻이 달라진다.","거리를 정의하는 데 좌표의 독립성은 필요 없다. 독립성은 다음 절의 확률 계산에 쓰인다."]} interpretation="일반 실수 x,y의 거리 식과 특별한 직선 p(t)의 계산은 구별한다. 이 직선에서는 z=2t를 받은 뒤 (z/2,z/2,z/2,z/2)로 되살릴 수 있다." />
 
@@ -113,6 +114,7 @@ assumptions={["비교할 좌표의 단위를 맞췄다. 단위가 다른 측정�
 <ExplainedFormula question="점 n개의 제곱거리를 모두 지키는 변환이 있다는 것은 어떻게 보장할까?" idea="점 쌍마다 길이가 크게 틀어질 가능성을 낮춘 뒤 모든 쌍의 실패 가능성을 합친다. 원래 좌표 수와 무관한 충분 크기를 얻지만, 실제로 필요한 최소 크기를 구한 것은 아니다."
 formula={String.raw`k\ge\frac{4\ln n}{\varepsilon^2/2-\varepsilon^3/3}\quad\Longrightarrow\quad\exists f:\ (1-\varepsilon)\lVert u-v\rVert^2\le\lVert f(u)-f(v)\rVert^2\le(1+\varepsilon)\lVert u-v\rVert^2`}
 annotatedFormula={String.raw`\begin{gathered}k\ge\underbrace{\frac{4\ln n}{\varepsilon^2/2-\varepsilon^3/3}}_{\text{존재를 보이는 충분 크기}}\\\underbrace{(1-\varepsilon)\lVert u-v\rVert^2\le\lVert f(u)-f(v)\rVert^2\le(1+\varepsilon)\lVert u-v\rVert^2}_{\text{고정한 모든 점 쌍의 제곱거리}}\end{gathered}`}
+mobileFormula={String.raw`\begin{gathered}k\ge\underbrace{\frac{4\ln n}{\varepsilon^2/2-\varepsilon^3/3}}_{\text{존재를 보이는 충분 크기}}\\[9pt]\underbrace{\begin{gathered}(1-\varepsilon)\lVert u-v\rVert^2\\[8pt]\le\lVert f(u)-f(v)\rVert^2\\[8pt]\le(1+\varepsilon)\lVert u-v\rVert^2\end{gathered}}_{\text{고정한 모든 점 쌍의 제곱거리}}\end{gathered}`}
 operations={[{expression:String.raw`\begin{gathered}n=4,\quad\varepsilon=0.2\\k\ge319.914\ldots\end{gathered}`,annotation:["정수로 올림하면 320이다.","이번 직선은 k=1로도 모든 거리를 정확히 지켰다."]}]}
 terms={[{symbol:"n",name:"고정한 점의 개수",description:"이번 사례에서는 네 개이고 서로 다른 쌍은 여섯 개다."},{symbol:"ε",name:"제곱거리의 허용 오차",description:"일반 길이에는 √(1−ε)부터 √(1+ε)까지의 배율이 대응한다."},{symbol:"k",name:"출력 좌표 수",description:"충분조건을 빈틈없이 만족하는 정수는 계산값을 올림해 정한다."}]}
 assumptions={["n≥2인 유한 점 집합과 0<ε<1을 고정한다.","이 식은 알맞은 변환이 존재한다는 것에 관한 식이다. 뽑은 무작위 변환이 모두 성공한다는 뜻은 아니다.","D≤k면 좌표를 그대로 두고 필요하면 0을 덧붙이면 된다. 늘 차원이 주는 것은 아니다."]} interpretation="n=4의 보수적인 충분 크기 320은 D=4보다 크다. 데이터의 방향 하나를 아는 우리는 k=1로 줄일 수 있다. 충분조건보다 작다는 이유만으로 어떤 변환이 실패한다고 판단할 수는 없다." />

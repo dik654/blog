@@ -106,7 +106,7 @@ a\succ b&\iff a\succeq b\ \land\ \underbrace{\min_j c_j<0,}_{\text{한 축은 �
 \mathcal A&=\{a:F(a)=1\},\\
 D(a)&=\underbrace{\mathbf1[\exists b\in\mathcal A:b\succ a],}_{\text{지배당하면 1}}\\
 \mathcal P&=\{a\in\mathcal A:D(a)=0\}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}c_j=\underbrace{f_j(a)-f_j(b),}_{\text{축 j에서 a가 b보다 나쁜 정도}}\\[9pt]a\succeq b\iff \underbrace{c_j\le0\quad(\forall j),}_{\substack{\text{모든 축에서}\\[2pt]\text{나쁘지 않음}}}\\[9pt]a\succ b\iff a\succeq b\\[8pt]\land\ \underbrace{\min_j c_j<0,}_{\text{한 축은 확실히 좋음}}\\[9pt]\mathcal A=\{a:F(a)=1\},\\[9pt]D(a)\\[8pt]=\underbrace{\mathbf1[\exists b\in\mathcal A:b\succ a],}_{\text{지배당하면 1}}\\[9pt]\mathcal P=\{a\in\mathcal A:D(a)=0\}.\end{gathered}`}
         operations={[
           { expression: String.raw`f_j(a)-f_j(b),`, annotation: ["작을수록 좋게 맞춘 j번째 축에서 a가 b보다","얼마나 나쁜지다. quality loss .5 대 .7이면","c=−.2, 곧 a가 그 축에서 더 좋다"] },
           { expression: String.raw`c_j\le0\quad(\forall j),`, annotation: ["quality loss·p95·memory 모든 축에서","a가 b보다 나쁘지 않을 때만 a⪰b다."] },

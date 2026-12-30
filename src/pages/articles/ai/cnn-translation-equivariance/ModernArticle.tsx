@@ -69,6 +69,7 @@ export default function CnnEquivarianceArticle() {
           }
           formula={String.raw`f(T_a x)[p]=T_a f(x)[p]`}
           annotatedFormula={String.raw`\begin{aligned}(T_a x)[r]&=\underbrace{x[r-a]}_{\text{input pattern을 }a\text{만큼 이동}}\\f(T_a x)[p]&=\underbrace{\sum_u w[u]x[p+u-a]}_{\text{같은 shared kernel로 이동 input 계산}}\\&=\underbrace{f(x)[p-a]}_{\text{원 output을 같은 }a\text{만큼 이동}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}(T_a x)[r]=\underbrace{x[r-a]}_{\substack{\text{input pattern을}\\[2pt]a\text{만큼 이동}}}\\[9pt]f(T_a x)[p]\\[8pt]=\underbrace{\sum_u w[u]x[p+u-a]}_{\text{같은 shared kernel로 이동 input 계산}}\\[9pt]=\underbrace{f(x)[p-a]}_{\substack{\text{원 output을 같은 }a\\[2pt]\text{만큼 이동}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`x[r-a]`,

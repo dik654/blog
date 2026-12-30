@@ -52,7 +52,7 @@ export default function Checkpoint() {
           </>
         }
         formula={String.raw`\begin{aligned}\theta_{K+M}^{\mathrm{continuous}}&=\operatorname{Run}(C,K+M),\\\theta_{K+M}^{\mathrm{resume}}&=\operatorname{Run}(\operatorname{Load}(S_K),M),\\\delta_{\mathrm{resume}}&=\|\theta_{K+M}^{\mathrm{continuous}}-\theta_{K+M}^{\mathrm{resume}}\|.\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}\theta_{K+M}^{\mathrm{continuous}}&=\underbrace{\operatorname{Run}(C,K+M)}_{\text{중단 없는 reference}},\\\theta_{K+M}^{\mathrm{resume}}&=\underbrace{\operatorname{Run}(\operatorname{Load}(S_K),M)}_{\text{새 process에서 재개}},\\\delta_{\mathrm{resume}}&=\underbrace{\|\theta_{K+M}^{\mathrm{continuous}}-\theta_{K+M}^{\mathrm{resume}}\|}_{\text{두 trajectory 차이}}.\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\theta_{K+M}^{\mathrm{continuous}}&=\underbrace{\operatorname{Run}(C,K+M)}_{\text{중단 없는 reference}},\\\theta_{K+M}^{\mathrm{resume}}&=\underbrace{\operatorname{Run}(\operatorname{Load}(S_K),M)}_{\text{새 process에서 재개}},\\\delta_{\mathrm{resume}}&=\underbrace{\|\theta_{K+M}^{\mathrm{continuous}}-\theta_{K+M}^{\mathrm{resume}}\|}_{\text{두 trajectory 차이}}.\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\theta_{K+M}^{\mathrm{continuous}}\\[8pt]=\underbrace{\operatorname{Run}(C,K+M)}_{\text{중단 없는 reference}},\\[14pt]\theta_{K+M}^{\mathrm{resume}}\\[8pt]=\underbrace{\operatorname{Run}(\operatorname{Load}(S_K),M)}_{\text{새 process에서 재개}},\\[14pt]\delta_{\mathrm{resume}}\\[8pt]=\underbrace{\|\theta_{K+M}^{\mathrm{continuous}}-\theta_{K+M}^{\mathrm{resume}}\|}_{\text{두 trajectory 차이}}.\end{gathered}`}
         operations={[
           {
             expression: String.raw`\operatorname{Run}(C,K+M)`,

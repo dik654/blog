@@ -99,7 +99,7 @@ export default function LinuxProcessSignalsPid1FdsArticle() {
             question="신호로 끝난 프로세스의 종료 코드는 어떻게 정해질까?"
             idea="관례적으로 128 이상을 신호 종료에 쓰기 때문에, 숫자에서 128을 빼면 몇 번 신호로 죽었는지 거꾸로 읽을 수 있다. 다만 프로그램이 exit(137)을 직접 불러도 같은 숫자가 나오므로 완전히 구별되지는 않는다."
             formula={"\\text{status}=128+N"}
-            annotatedFormula={"\\text{status}=\\underbrace{128}_{\\text{신호로 죽었다는 표시}}+\\underbrace{N}_{\\text{죽인 신호 번호}}"}
+            annotatedFormula={"\\text{status}=\\underbrace{128}_{\\text{신호로 죽었다는 표시}}+\\underbrace{N}_{\\text{죽인 신호 번호}}"} mobileFormula={String.raw`\begin{gathered}\text{status}\\[8pt]=\underbrace{128}_{\substack{\text{신호로 죽었다는}\\[2pt]\text{표시}}}+\underbrace{N}_{\substack{\text{죽인 신호}\\[2pt]\text{번호}}}\end{gathered}`}
             operations={[
               { expression: "128+N", annotation: ["SIGKILL은 N = 9라서 137이다.", "SIGTERM은 N = 15라서 143이다."] },
               { expression: "N", annotation: ["커널의 wait 상태 하위 7비트에 들어 있는 값이다.", "containerd-shim과 runc ExitStatus가 이 값을 꺼내 128에 더한다."] },

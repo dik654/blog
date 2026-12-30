@@ -45,7 +45,7 @@ export default function Rolling() {
           </>
         }
         formula={String.raw`\mathcal W_{i,c}=\{r_i:c-W\le t^{\mathrm{event}}_r<c,\ t^{\mathrm{avail}}_r\le c\},\qquad \mu_{i,c,W}=\frac{1}{|\mathcal W_{i,c}|}\sum_{r\in\mathcal W_{i,c}}v_r`}
-        annotatedFormula={String.raw`\mathcal W_{i,c}=\{r_i:\underbrace{c-W\le t^{\mathrm{event}}_r<c}_{\text{발생 시각이 최근 W 안}},\ \underbrace{t^{\mathrm{avail}}_r\le c}_{\text{c까지 도착}}\},\qquad \mu_{i,c,W}=\underbrace{\frac{1}{|\mathcal W_{i,c}|}}_{\text{유효 record 수로 나눔}}\underbrace{\sum_{r\in\mathcal W_{i,c}}v_r}_{\text{창 안 값의 합}}`}
+        annotatedFormula={String.raw`\begin{gathered}\mathcal W_{i,c}=\{r_i:\underbrace{c-W\le t^{\mathrm{event}}_r<c}_{\text{발생 시각이 최근 W 안}},\ \underbrace{t^{\mathrm{avail}}_r\le c}_{\text{c까지 도착}}\},\\[8pt] \mu_{i,c,W}=\underbrace{\frac{1}{|\mathcal W_{i,c}|}}_{\text{유효 record 수로 나눔}}\underbrace{\sum_{r\in\mathcal W_{i,c}}v_r}_{\text{창 안 값의 합}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\mathcal W_{i,c}=\{r_i:\\[8pt]\underbrace{c-W\le t^{\mathrm{event}}_r<c}_{\text{발생 시각이 최근 W 안}},\\[8pt]\underbrace{t^{\mathrm{avail}}_r\le c}_{\text{c까지 도착}}\},\\[8pt]\mu_{i,c,W}\\[8pt]=\underbrace{\frac{1}{|\mathcal W_{i,c}|}}_{\text{유효 record 수로 나눔}}\underbrace{\sum_{r\in\mathcal W_{i,c}}v_r}_{\text{창 안 값의 합}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`c-W\le t^{\mathrm{event}}_r<c`,
@@ -118,7 +118,7 @@ export default function Rolling() {
           </>
         }
         formula={String.raw`s_n=\alpha y_{n-1}+(1-\alpha)s_{n-1},\qquad 0<\alpha\le1`}
-        annotatedFormula={String.raw`s_n=\underbrace{\alpha y_{n-1}}_{\text{직전 확정값 몫}}+\underbrace{(1-\alpha)s_{n-1}}_{\text{이전 기억 몫}},\qquad \underbrace{0<\alpha\le1}_{\text{반응 속도 범위}}`}
+        annotatedFormula={String.raw`s_n=\underbrace{\alpha y_{n-1}}_{\text{직전 확정값 몫}}+\underbrace{(1-\alpha)s_{n-1}}_{\text{이전 기억 몫}},\qquad \underbrace{0<\alpha\le1}_{\text{반응 속도 범위}}`} mobileFormula={String.raw`\begin{gathered}s_n=\underbrace{\alpha y_{n-1}}_{\substack{\text{직전}\\[2pt]\text{확정값 몫}}}+\underbrace{(1-\alpha)s_{n-1}}_{\substack{\text{이전}\\[2pt]\text{기억 몫}}},\\[8pt]\underbrace{0<\alpha\le1}_{\text{반응 속도 범위}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\alpha y_{n-1}`,

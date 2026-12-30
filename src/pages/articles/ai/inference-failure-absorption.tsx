@@ -214,7 +214,7 @@ export default function InferenceFailureAbsorptionArticle() {
           question="대수를 늘리면 장애는 얼마나 잦아지고, 한 대를 잃었을 때는 얼마나 버틸까?"
           idea="고장이 서로 독립이라고 두면 플릿의 장애 간격은 한 대의 평균 무고장 시간을 대수로 나눈 값이다. 같은 대수는 다른 쪽에도 들어가서, 한 대를 잃고 남는 비율이 대수가 커질수록 1에 가까워진다. 그러니 대수를 늘리면 장애가 잦아지는 동시에 한 번의 장애는 가벼워진다."
           formula={String.raw`T_{\text{fleet}} = \frac{\mathrm{MTBF}}{N}, \qquad U_{\text{safe}} = \frac{N-1}{N}`}
-          annotatedFormula={String.raw`\underbrace{T_{\text{fleet}} = \frac{\mathrm{MTBF}}{N}}_{\text{대수에 반비례해 잦아진다}}, \qquad \underbrace{U_{\text{safe}} = \frac{N-1}{N}}_{\text{대수에 따라 1에 가까워진다}}`}
+          annotatedFormula={String.raw`\underbrace{T_{\text{fleet}} = \frac{\mathrm{MTBF}}{N}}_{\text{대수에 반비례해 잦아진다}}, \qquad \underbrace{U_{\text{safe}} = \frac{N-1}{N}}_{\text{대수에 따라 1에 가까워진다}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{T_{\text{fleet}} = \frac{\mathrm{MTBF}}{N}}_{\text{대수에 반비례해 잦아진다}},\\[14pt]\underbrace{U_{\text{safe}} = \frac{N-1}{N}}_{\text{대수에 따라 1에 가까워진다}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`T_{\text{fleet}} = \frac{\mathrm{MTBF}}{N}`,

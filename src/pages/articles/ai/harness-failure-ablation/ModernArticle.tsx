@@ -26,6 +26,7 @@ export default function Article() { return <div className="space-y-16"><section 
           }
           formula={String.raw`\Delta_k=M_k-M_0,\quad G=I[\Delta_k>0]\land I[R_k\le\tau]`}
           annotatedFormula={String.raw`\begin{aligned}\Delta_k&=\underbrace{M_k-M_0}_{\text{장치 k의 순변화}}\\G&=\underbrace{\mathbf1[\Delta_k>0]}_{\text{target 개선}}\land\underbrace{\mathbf1[R_k\le\tau]}_{\text{회귀 한도 통과}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}\Delta_k=\underbrace{M_k-M_0}_{\text{장치 k의 순변화}}\\[9pt]G=\underbrace{\mathbf1[\Delta_k>0]}_{\text{target 개선}}\\[8pt]\land\underbrace{\mathbf1[R_k\le\tau]}_{\text{회귀 한도 통과}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`M_k-M_0`,

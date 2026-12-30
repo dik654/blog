@@ -103,7 +103,7 @@ export default function WarmupSchedulingArticle() {
             </p>
           }
           formula={String.raw`\begin{aligned}r_t&=t/W\quad(0\le t\le W)\\k&=t-W\\L&=T-W\\\eta_t&=S(k;L)\quad(t>W)\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}r_t&=\underbrace{t/W}_{\text{warmup 안의 0–1 progress 계산}}\\k&=\underbrace{t-W}_{\text{global update에서 warmup offset 제거}}\\L&=\underbrace{T-W}_{\text{total budget에서 warmup 길이 차감}}\\\eta_t&=\underbrace{S(k;L)}_{\text{main local clock으로 LR 계산}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}r_t&=\underbrace{t/W}_{\text{warmup 안의 0–1 progress 계산}}\\k&=\underbrace{t-W}_{\text{global update에서 warmup offset 제거}}\\L&=\underbrace{T-W}_{\text{total budget에서 warmup 길이 차감}}\\\eta_t&=\underbrace{S(k;L)}_{\text{main local clock으로 LR 계산}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}r_t=\underbrace{t/W}_{\substack{\text{warmup 안의}\\[2pt]\text{0–1 progress 계산}}}\\[9pt]k=\underbrace{t-W}_{\substack{\text{global update에서}\\[2pt]\text{warmup offset 제거}}}\\[9pt]L=\underbrace{T-W}_{\substack{\text{total budget에서}\\[2pt]\text{warmup 길이 차감}}}\\[9pt]\eta_t=\underbrace{S(k;L)}_{\substack{\text{main local clock으로}\\[2pt]\text{LR 계산}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`t/W`,

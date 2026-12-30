@@ -56,6 +56,7 @@ export default function ModernArticle() {
           idea={<>Network attempt 수와 effect 수는 따로 센다. Server는 operation ID로 기존 receipt부터 찾고, 이미 끝난 작업이면 새 effect를 만들지 않은 채 같은 결과를 돌려준다.</>}
           formula={String.raw`E(o)=\sum_{a=1}^{A(o)}\mathbf 1[\text{attempt }a\text{ creates effect}]\le 1`}
           annotatedFormula={String.raw`\begin{aligned}I_a&=\underbrace{\mathbf 1[\text{attempt }a\text{ creates effect}]}_{\substack{\text{새 effect면 1}\\\text{receipt 재사용이면 0}}}\\[3pt]E(o)&=\underbrace{\sum_{a=1}^{A(o)}I_a}_{\text{effect 횟수만 누적}}\\[3pt]E(o)&\le\underbrace{1}_{\text{operation당 최대 하나}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}I_a=\underbrace{\mathbf 1\left[\begin{gathered}\text{attempt }a\\[1pt]\text{ creates effect}\end{gathered}\right]}_{\substack{\text{새 effect면 1}\\[2pt]\text{receipt 재사용이면 0}}}\\[14pt]E(o)=\underbrace{\sum_{a=1}^{A(o)}I_a}_{\text{effect 횟수만 누적}}\\[14pt]E(o)\le\underbrace{1}_{\text{operation당 최대 하나}}\end{gathered}`}
           operations={[
             { expression: String.raw`\sum_{a=1}^{A(o)}\mathbf 1[\cdots]`, annotation: ["동일 operation의 모든 전송 시도에서", "실제 effect가 생긴 횟수만 누적"] },
             { expression: String.raw`E(o)\le 1`, annotation: ["Retry 횟수와 무관하게", "외부 변경을 하나 이하로 제한"] },

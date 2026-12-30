@@ -220,7 +220,7 @@ x_t&=\underbrace{s_t+n_t}_{\text{두 항을 합성}}
 r&=\underbrace{\epsilon-\epsilon_\theta(x_t,t)}_{\text{정답과 예측의 차이(잔차)}}\\
 e&=\underbrace{\lVert r\rVert_2^2}_{\text{잔차의 제곱 크기}}\\
 \mathcal L_\epsilon(\theta)&=\underbrace{\mathbb E_{x_0,t,\epsilon}[e]}_{\substack{\text{데이터·시간·잡음을}\text{뽑아 평균}}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{aligned} r&=\underbrace{\epsilon-\epsilon_\theta(x_t,t)}_{\text{정답과 예측의 차이(잔차)}}\\ e&=\underbrace{\lVert r\rVert_2^2}_{\text{잔차의 제곱 크기}}\\ \mathcal L_\epsilon(\theta)&=\underbrace{\mathbb E_{x_0,t,\epsilon}[e]}_{\substack{\text{데이터·시간·잡음을}\\[2pt]\text{뽑아 평균}}} \end{aligned}`}
           operations={[
             {
               expression: String.raw`\epsilon-\epsilon_\theta(x_t,t)`,
@@ -289,7 +289,7 @@ e&=\underbrace{\lVert r\rVert_2^2}_{\text{잔차의 제곱 크기}}\\
 L_T&=\underbrace{D_{\mathrm{KL}}(q(x_T\mid x_0)\Vert p(x_T))}_{\text{학습 매개변수가 없는 사전분포 맞춤 항}}\\
 L_{t-1}&=\underbrace{D_{\mathrm{KL}}(q(x_{t-1}\mid x_t,x_0)\Vert p_\theta(x_{t-1}\mid x_t))}_{\text{역방향 step마다 정답 사후분포와 모델을 맞추는 항}}\\
 L_0&=\underbrace{-\log p_\theta(x_0\mid x_1)}_{\text{마지막 이산 복원 항}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}L_T\\[8pt]=\underbrace{D_{\mathrm{KL}}(q(x_T\mid x_0)\Vert p(x_T))}_{\substack{\text{학습 매개변수가 없는}\\[2pt]\text{사전분포 맞춤 항}}}\\[11pt]L_{t-1}\\[8pt]=\underbrace{\begin{gathered}D_{\mathrm{KL}}(q(x_{t-1}\mid x_t,x_0)\\[5pt]\Vert p_\theta(x_{t-1}\mid x_t))\end{gathered}}_{\substack{\text{역방향 step마다 정답 사후분포와}\\[2pt]\text{모델을 맞추는 항}}}\\[11pt]L_0=\underbrace{-\log p_\theta(x_0\mid x_1)}_{\text{마지막 이산 복원 항}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`D_{\mathrm{KL}}(q(x_T\mid x_0)\Vert p(x_T))`,
@@ -299,7 +299,7 @@ L_0&=\underbrace{-\log p_\theta(x_0\mid x_1)}_{\text{마지막 이산 복원 항
               ],
             },
             {
-              expression: String.raw`D_{\mathrm{KL}}(q(x_{t-1}\mid x_t,x_0)\Vert p_\theta(x_{t-1}\mid x_t))`,
+              expression: String.raw`\begin{gathered}D_{\mathrm{KL}}(q(x_{t-1}\mid x_t,x_0)\\[4pt]\Vert p_\theta(x_{t-1}\mid x_t))\end{gathered}`,
               annotation: [
                 "역방향 step마다 정답 사후분포와",
                 "모델의 예측을 비교한다",
@@ -353,7 +353,7 @@ L_0&=\underbrace{-\log p_\theta(x_0\mid x_1)}_{\text{마지막 이산 복원 항
 D_{\mathrm{KL}}&=\underbrace{\frac{1}{2\sigma_t^2}\lVert\tilde\mu_t-\mu_\theta\rVert^2}_{\text{같은 분산의 두 가우시안 KL은 평균 차이의 제곱}}\\
 \mu_\theta(x_t,t)&=\underbrace{\frac{1}{\sqrt{\alpha_t}}\Big(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(x_t,t)\Big)}_{\text{모델이 평균 대신 잡음 }\epsilon_\theta\text{를 내도록 다시 구성}}\\
 L_{t-1}&=\underbrace{w_t\,\mathbb E\big[\lVert\epsilon-\epsilon_\theta(x_t,t)\rVert^2\big]}_{\text{대입 뒤에 남는 항 — }w_t=1\text{로 두면 }L_\varepsilon}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}D_{\mathrm{KL}}=\underbrace{\frac{1}{2\sigma_t^2}\lVert\tilde\mu_t-\mu_\theta\rVert^2}_{\substack{\text{같은 분산의 두 가우시안}\\[2pt]\text{KL은 평균 차이의 제곱}}}\\[12pt]\mu_\theta(x_t,t)\\[8pt]=\underbrace{\begin{gathered}\frac{1}{\sqrt{\alpha_t}}\Big(x_t\\[5pt]-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(x_t,t)\Big)\end{gathered}}_{\substack{\text{모델이 평균 대신 잡음 }\epsilon_\theta\\[2pt]\text{를 내도록 다시 구성}}}\\[12pt]L_{t-1}\\[8pt]=\underbrace{w_t\,\mathbb E\big[\lVert\epsilon-\epsilon_\theta(x_t,t)\rVert^2\big]}_{\substack{\text{대입 뒤에 남는 항 —}\\[2pt]w_t=1\text{로 두면 }L_\varepsilon}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\frac{1}{2\sigma_t^2}\lVert\tilde\mu_t-\mu_\theta\rVert^2`,

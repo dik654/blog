@@ -91,7 +91,7 @@ export default function ReproducibleMlExecutionArticle() {
               실제 차이는 0.08이다. 허용 오차는 고정값 0.01에 기준값의 0.1%인 0.10을 더한 0.11이므로 이 원소는 통과한다.</p>
           }
           formula={String.raw`|100.00-100.08|=0.08\le 0.01+0.001|100.00|=0.11`}
-          annotatedFormula={String.raw`\begin{aligned}e&=\underbrace{|100.00-100.08|}_{0.08}\\\tau&=\underbrace{0.01}_{\text{절대 허용량}}+\underbrace{0.001\times100.00}_{\text{값의 크기에 비례한 허용량}}=0.11\\Q_{num}&=\underbrace{[e\le\tau]}_{0.08\le0.11}=\mathrm{pass}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}e&=\underbrace{|100.00-100.08|}_{0.08}\\\tau&=\underbrace{0.01}_{\text{절대 허용량}}+\underbrace{0.001\times100.00}_{\text{값의 크기에 비례한 허용량}}=0.11\\Q_{num}&=\underbrace{[e\le\tau]}_{0.08\le0.11}=\mathrm{pass}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}e=\underbrace{|100.00-100.08|}_{0.08}\\[9pt]\tau=\underbrace{0.01}_{\text{절대 허용량}}\\[8pt]{}+\underbrace{0.001\times100.00}_{\text{값의 크기에 비례한 허용량}}\\[8pt]=0.11\\[9pt]Q_{num}=\underbrace{[e\le\tau]}_{0.08\le0.11}=\mathrm{pass}\end{gathered}`}
           operations={[
             {
               expression: String.raw`|100.00-100.08|`,
@@ -136,7 +136,7 @@ export default function ReproducibleMlExecutionArticle() {
           question="병렬 worker마다 겹치지 않으면서 다시 계산할 수도 있는 child seed는 어떻게 만들까?"
           idea={<p>root seed와 난수의 용도·병렬 좌표를 tuple 하나로 묶고, 버전을 고정한 hash 함수로 64-bit seed를 뽑아낸다.</p>}
           formula={String.raw`s_{r,w,e}=H_v(s_0\Vert\texttt{train}\Vert r\Vert w\Vert e)\bmod 2^{64}`}
-          annotatedFormula={String.raw`\begin{aligned}b_{r,w,e}&=\underbrace{encode_v(s_0,\texttt{train},r,w,e)}_{\text{root·용도·병렬 좌표를 길이 구분해 직렬화}}\\d_{r,w,e}&=\underbrace{H_v(b_{r,w,e})}_{\text{버전이 고정된 hash로 좌표를 확산}}\\s_{r,w,e}&=\underbrace{d_{r,w,e}\bmod2^{64}}_{\text{PRNG 입력 폭에 맞춘 child seed}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}b_{r,w,e}&=\underbrace{encode_v(s_0,\texttt{train},r,w,e)}_{\text{root·용도·병렬 좌표를 길이 구분해 직렬화}}\\d_{r,w,e}&=\underbrace{H_v(b_{r,w,e})}_{\text{버전이 고정된 hash로 좌표를 확산}}\\s_{r,w,e}&=\underbrace{d_{r,w,e}\bmod2^{64}}_{\text{PRNG 입력 폭에 맞춘 child seed}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}b_{r,w,e}=\\[3pt]\underbrace{encode_v(s_0,\texttt{train},r,w,e)}_{\substack{\text{root·용도·병렬 좌표를}\\[2pt]\text{길이 구분해 직렬화}}}\\[8pt]d_{r,w,e}=\underbrace{H_v(b_{r,w,e})}_{\substack{\text{버전이 고정된 hash로}\\[2pt]\text{좌표를 확산}}}\\[8pt]s_{r,w,e}=\underbrace{d_{r,w,e}\bmod2^{64}}_{\substack{\text{PRNG 입력 폭에}\\[2pt]\text{맞춘 child seed}}}\end{gathered}`}
           operations={[
             { expression: String.raw`encode_v(s_0,\texttt{train},r,w,e)`, annotation: ["root와 역할·병렬 좌표를 길이 구분해 묶어", "서로 다른 tuple이 같은 bytes로 해석되는 충돌 방지"] },
             { expression: String.raw`H_v(b_{r,w,e})`, annotation: ["좌표 bytes를 버전이 고정된 hash에 넣어", "가까운 worker 번호도 다른 seed 공간으로 확산"] },

@@ -25,7 +25,7 @@ export default function Article() { return <div className="space-y-16"><section 
           </p>}
           formula={String.raw`\mu_{-k}=\frac{1}{|T_k|}\sum_{i\in T_k}x_i,\quad \widetilde x_j=\frac{x_j-\mu_{-k}}{s_{-k}}\;(j\in V_k)`}
           annotatedFormula={String.raw`\begin{aligned}\mu_{-k}&=\underbrace{|T_k|^{-1}\sum_{i\in T_k}x_i}_{\text{train fold에서만 중심을 fit}}\\s_{-k}&=\underbrace{\operatorname{scale}(\{x_i:i\in T_k\})}_{\text{train fold에서만 scale을 fit}}\\\widetilde x_j&=\underbrace{(x_j-\mu_{-k})/s_{-k}}_{\text{validation row에는 저장 state만 적용}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mu_{-k}=\underbrace{|T_k|^{-1}\sum_{i\in T_k}x_i}_{\text{train fold에서만 중심을 fit}}\\[9pt]s_{-k}=\underbrace{\operatorname{scale}(\{x_i:i\in T_k\})}_{\text{train fold에서만 scale을 fit}}\\[9pt]\widetilde x_j=\underbrace{(x_j-\mu_{-k})/s_{-k}}_{\substack{\text{validation row에는}\\[2pt]\text{저장 state만 적용}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\sum_{i\in T_k}x_i/|T_k|`, annotation: ["validation fold를 제외하고", "training 중심을 추정"] },
             { expression: String.raw`x_j-\mu_{-k}`, annotation: ["validation 값에서", "training 중심을 제거"] },

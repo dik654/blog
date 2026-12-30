@@ -268,11 +268,11 @@ export default function SglangRuntimeAnatomyArticle() {
             question="둘째 회에 D를 받을 수 있는지는 어떤 부등식으로 정할까?"
             idea="지금 비어 있는 칸에서, 실행 중 요청이 앞으로 쓸 것으로 추정한 칸과 이번 회에 이미 받은 요청의 몫을 뺀다. 새 요청의 전체 몫은 그보다 작아야 한다."
             formula={String.raw`e+m+1 < (A+E)-\sum_{i\in\text{run}}\min(m_i-g_i,\,4096)\,\rho-\sum_{j\in\text{new}}(e_j+1+m_j)`}
-            annotatedFormula={String.raw`\underbrace{e+m+1}_{\text{새 요청의 전체 몫}} < \underbrace{(A+E)}_{\text{빈 칸+지울 수 있는 칸}}-\underbrace{\sum_{i\in\text{run}}\min(m_i-g_i,\,4096)\,\rho}_{\text{실행 중 요청의 추정 예약}}-\underbrace{\sum_{j\in\text{new}}(e_j+1+m_j)}_{\text{이번 회에 먼저 받은 몫}}`}
+            annotatedFormula={String.raw`\begin{gathered}\underbrace{e+m+1}_{\text{새 요청의 전체 몫}} < \underbrace{(A+E)}_{\text{빈 칸+지울 수 있는 칸}}\\[8pt]-\underbrace{\sum_{i\in\text{run}}\min(m_i-g_i,\,4096)\,\rho}_{\text{실행 중 요청의 추정 예약}}-\underbrace{\sum_{j\in\text{new}}(e_j+1+m_j)}_{\text{이번 회에 먼저 받은 몫}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\underbrace{e+m+1}_{\substack{\text{새 요청의}\\[2pt]\text{전체 몫}}} < \underbrace{(A+E)}_{\substack{\text{빈 칸+지울 수}\\[2pt]\text{있는 칸}}}\\[8pt]{}-\underbrace{\sum_{i\in\text{run}}\min(m_i-g_i,\,4096)\,\rho}_{\substack{\text{실행 중 요청의}\\[2pt]\text{추정 예약}}}\\[8pt]{}-\underbrace{\sum_{j\in\text{new}}(e_j+1+m_j)}_{\text{이번 회에 먼저 받은 몫}}\end{gathered}`}
             operations={[
               { expression: String.raw`e+m+1`, annotation: ["입력 칸과 잘린 출력 상한, page 하나를 더해", "새 요청에는 비율 없이 전체 몫 계산"] },
               { expression: String.raw`\min(m_i-g_i,\,4096)\,\rho`, annotation: ["실행 중 요청의 남은 상한을 4096으로 자르고 비율을 곱해", "끝까지 예약보다 작은 추정 몫 계산"] },
-              { expression: String.raw`(A+E)-\sum\cdots-\sum\cdots`, annotation: ["빈 칸에서 두 예약을 빼", "이번 후보가 비교할 남은 몫 확정"] },
+              { expression: String.raw`\begin{gathered}(A+E)\\[8pt]{}-\sum\cdots-\sum\cdots\end{gathered}`, annotation: ["빈 칸에서 두 예약을 빼", "이번 후보가 비교할 남은 몫 확정"] },
             ]}
             terms={[
               { symbol: "e", name: "새로 계산할 입력 길이", description: "prefix cache에서 찾은 앞부분을 뺀 입력 token 수다. D는 200이다." },
@@ -351,7 +351,7 @@ export default function SglangRuntimeAnatomyArticle() {
             question="retract 뒤의 새 비율은 어떻게 정할까?"
             idea="남은 요청들이 상한에 견줘 지금까지 만든 양에, 앞으로 20 step의 여유를 더해 비율로 삼는다."
             formula={String.raw`\rho' = \min\!\left(1,\ \frac{\sum_i g_i + 20\,n}{\sum_i M_i + 1}\right)`}
-            annotatedFormula={String.raw`\rho' = \min\!\left(1,\ \frac{\overbrace{\sum_i g_i}^{\text{이미 만든 출력}} + \overbrace{20\,n}^{\text{요청당 20 step 여유}}}{\underbrace{\sum_i M_i}_{\text{max\_new\_tokens 합}} + \underbrace{1}_{\text{0 나눗셈 방지}}}\right)`}
+            annotatedFormula={String.raw`\rho' = \min\!\left(1,\ \frac{\overbrace{\sum_i g_i}^{\text{이미 만든 출력}} + \overbrace{20\,n}^{\text{요청당 20 step 여유}}}{\underbrace{\sum_i M_i}_{\text{max\_new\_tokens 합}} + \underbrace{1}_{\text{0 나눗셈 방지}}}\right)`} mobileFormula={String.raw`\begin{gathered}\rho' = \min\!\Bigl(1,\\[8pt]\frac{\overbrace{\sum_i g_i}^{\substack{\text{이미 만든}\\[2pt]\text{출력}}} + \overbrace{20\,n}^{\substack{\text{요청당 20}\\[2pt]\text{step 여유}}}}{\underbrace{\sum_i M_i}_{\substack{\text{max\_new\_tokens}\\[2pt]\text{합}}} + \underbrace{1}_{\substack{\text{0 나눗셈}\\[2pt]\text{방지}}}}\Bigr)\end{gathered}`}
             operations={[
               { expression: String.raw`\sum_i g_i + 20\,n`, annotation: ["남은 요청이 만든 출력을 더하고", "요청마다 20 step 몫을 얹어 분자 계산"] },
               { expression: String.raw`\sum_i M_i + 1`, annotation: ["잘리지 않은 max_new_tokens를 더해", "1을 더한 분모 계산"] },

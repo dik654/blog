@@ -38,8 +38,9 @@ export default function ModernWorkerBootArticle() {
           idea={<>Process 생존만 보지 않고 ready cue, trust gate, tool permission gate가 모두 통과했을 때만 1이 되는 곱으로 읽는다. 하나라도 0이면 전송하지 않는다.</>}
           formula={String.raw`G_{send}=I_{alive}\land I_{ready}\land I_{trust}\land I_{tool}`}
           annotatedFormula={String.raw`G_{send}=\underbrace{I_{alive}\land I_{ready}\land I_{trust}\land I_{tool}}_{\text{네 gate가 모두 참일 때만 전송}}`}
+          mobileFormula={String.raw`\begin{gathered}G_{send}=\underbrace{\begin{gathered}I_{alive}\land I_{ready}\\[2pt]{}\land I_{trust}\land I_{tool}\end{gathered}}_{\substack{\text{네 gate가 모두}\\[2pt]\text{참일 때만 전송}}}\end{gathered}`}
           operations={[
-            { expression: String.raw`I_{alive}\land I_{ready}\land I_{trust}\land I_{tool}`, annotation: ["같은 w-17 관찰에서", "process·ready·trust·tool 조건의 논리곱을 계산"] },
+            { expression: String.raw`\begin{gathered}I_{alive}\land I_{ready}\\[2pt]{}\land I_{trust}\land I_{tool}\end{gathered}`, annotation: ["같은 w-17 관찰에서", "process·ready·trust·tool 조건의 논리곱을 계산"] },
           ]}
           terms={[
             { symbol: "I_{alive}", name: "Process 생존 indicator", description: "Worker process가 종료되지 않았으면 1, 아니면 0이다." },

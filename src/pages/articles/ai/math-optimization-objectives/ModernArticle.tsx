@@ -92,6 +92,7 @@ export default function OptimizationObjectivesArticle() {
         idea={<>먼저 objective가 원하는 위치 3을 찾는다. 그 위치가 허용 구간 밖이면 [0,2] 안에서 3과 가장 가까운 경계 2를 골라 그 점수를 계산한다.</>}
         formula={String.raw`\begin{aligned}x_C^*&=\operatorname*{arg\,min}_{0\le x\le2}(x-3)^2+2=2\\f(x_C^*)&=3\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}x_C^*&=\underbrace{\min(\max(3,0),2)}_{\substack{\text{원래 정답 3을}\\\text{허용 구간으로 제한}}}=2\\[5pt]f(x_C^*)&=\underbrace{(2-3)^2}_{\text{경계까지 남은 penalty}}+2=3\end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}x_C^*=\underbrace{\min(\max(3,0),2)}_{\substack{\text{원래 정답 3을}\\[2pt]\text{허용 구간으로 제한}}}=2\\[9pt]f(x_C^*)=\underbrace{(2-3)^2}_{\substack{\text{경계까지 남은}\\[2pt]\text{penalty}}}+2=3\end{gathered}`}
         operations={[{ expression: String.raw`\max(3,0)`, annotation: ["lower bound 0보다", "작은 선택을 제거"] }, { expression: String.raw`\min(3,2)`, annotation: ["upper bound 2를 넘는", "원래 정답을 경계로 제한"] }, { expression: String.raw`f(2)`, annotation: ["허용된 최종 위치를", "objective로 다시 평가"] }]}
         terms={[{ symbol: "C", name: "Feasible set", description: "이 예에서는 [0,2]다." }, { symbol: String.raw`x_C^*`, name: "Constrained minimizer", description: "C 안에서 고른 최적 위치다." }]}
         assumptions={["1차원 closed interval과 convex quadratic 예시다.", "일반 constraint에서는 단순 clipping이 정확한 projection이 아닐 수 있다."]}
@@ -111,6 +112,7 @@ export default function OptimizationObjectivesArticle() {
         idea={<>점수는 f₀에 넣고 제약의 오른쪽은 0으로 맞춘다. 이 예는 부등식이 두 개이고 등식은 없다.</>}
         formula={String.raw`\begin{aligned}\operatorname{minimize}\quad &f_0(x)\\\operatorname{subject\ to}\quad &f_i(x)\le0,\quad i=1,\ldots,m\\&h_i(x)=0,\quad i=1,\ldots,p\end{aligned}`}
         annotatedFormula={String.raw`\begin{gathered}\begin{aligned}\operatorname{minimize}\quad &f_0(x)\\\operatorname{subject\ to}\quad &f_i(x)\le0,\quad i=1,\ldots,m\\&h_i(x)=0,\quad i=1,\ldots,p\end{aligned}\\[8pt]\begin{aligned}f_0(x)&=\underbrace{(x-3)^2+2}_{\text{비교할 점수}}\\f_1(x)&=\underbrace{-x}_{x\ge0}\le0\\f_2(x)&=\underbrace{x-2}_{x\le2}\le0\end{aligned}\end{gathered}`}
+        mobileFormula={String.raw`\begin{gathered}\operatorname{minimize}\quad f_0(x)\\[9pt]\operatorname{subject\ to}\\[8pt]f_i(x)\le0,\;i=1,\ldots,m\\[9pt]h_i(x)=0,\;i=1,\ldots,p\\[9pt]f_0(x)=\underbrace{(x-3)^2+2}_{\text{비교할 점수}}\\[9pt]f_1(x)=\underbrace{-x}_{x\ge0}\le0\\[9pt]f_2(x)=\underbrace{x-2}_{x\le2}\le0\end{gathered}`}
         operations={[{expression:'f_0(2)=3',annotation:['허용된 선택 2를','목적함수로 평가']},{expression:String.raw`f_1(2)=-2,\quad f_2(2)=0`,annotation:['두 값이 모두 0 이하이므로','두 제약을 모두 만족']},{expression:'f_2(3)=1>0',annotation:['선택 3은 점수가 2라도','상한 제약을 어김']}]}
         terms={[{symbol:'m=2',name:'부등식 수',description:'하한과 상한을 각각 함수 하나로 적는다.'},{symbol:'p=0',name:'등식 수',description:'이 예에는 등식 제약이 없다.'}]}
         assumptions={['원문의 일반적인 문제 표현을 이 글의 가정 사례에 적용했다.','함수의 정의역은 모두 실수이며 제약을 만족하는 집합은 [0,2]다.']}

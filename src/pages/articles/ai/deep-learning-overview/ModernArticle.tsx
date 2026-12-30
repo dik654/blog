@@ -59,7 +59,7 @@ export default function DeepLearningOverviewArticle(){return <article className=
           question="여러 층은 입력을 어떻게 재사용 가능한 중간 표현으로 바꿀까?"
           idea={<>각 층은 앞 단계의 결과만 입력으로 받아 작은 변환을 하나 수행한다. 마지막 층은 누적된 표현을 task output으로 바꾼다.</>}
           formula={String.raw`h_1=\phi_1(x),\quad h_2=\phi_2(h_1),\quad \hat y=\phi_3(h_2)`}
-          annotatedFormula={String.raw`\begin{aligned}h_1&=\underbrace{\phi_1(x)}_{\substack{\text{입력을 첫 표현으로}\text{변환}}}\\[4pt]h_2&=\underbrace{\phi_2(h_1)}_{\substack{\text{앞 표현을 재사용해}\text{더 큰 구조로 조합}}}\\[4pt]\hat y&=\underbrace{\phi_3(h_2)}_{\substack{\text{task가 요구한}\text{출력으로 변환}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}h_1&=\underbrace{\phi_1(x)}_{\substack{\text{입력을 첫 표현으로}\text{변환}}}\\[4pt]h_2&=\underbrace{\phi_2(h_1)}_{\substack{\text{앞 표현을 재사용해}\text{더 큰 구조로 조합}}}\\[4pt]\hat y&=\underbrace{\phi_3(h_2)}_{\substack{\text{task가 요구한}\text{출력으로 변환}}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}h_1&=\underbrace{\phi_1(x)}_{\substack{\text{입력을 첫 표현으로}\\[2pt]\text{변환}}}\\[4pt]h_2&=\underbrace{\phi_2(h_1)}_{\substack{\text{앞 표현을 재사용해}\\[2pt]\text{더 큰 구조로 조합}}}\\[4pt]\hat y&=\underbrace{\phi_3(h_2)}_{\substack{\text{task가 요구한}\\[2pt]\text{출력으로 변환}}}\end{aligned}`}
           operations={[
             { expression: String.raw`\phi_1(x)`, annotation: ["원시 입력을", "첫 중간 좌표로 변환"] },
             { expression: String.raw`\phi_2(h_1)`, annotation: ["이미 만든 특징을", "다음 구조에 재사용"] },

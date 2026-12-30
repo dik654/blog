@@ -48,7 +48,7 @@ export default function BlockPoolSection({ onCodeRef }: { onCodeRef: (key: strin
 &=\underbrace{\sum_{r\in\mathcal R}\sum_i \mathbf1[T_r[i]=b]}_{\text{live request table에서 b를 가리키는 entry 수}} \\
 \operatorname{reusable}(b)
 &\Longrightarrow \underbrace{\operatorname{ref}(b)=0}_{\text{아무도 안 볼 때만 덮어쓰기}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\operatorname{ref}(b)\\[8pt]=\underbrace{\sum_{r\in\mathcal R}\sum_i \mathbf1[T_r[i]=b]}_{\substack{\text{live request table에서}\\[2pt]\text{b를 가리키는 entry 수}}}\\[11pt]\operatorname{reusable}(b)\\[8pt]\Longrightarrow \underbrace{\operatorname{ref}(b)=0}_{\text{아무도 안 볼 때만 덮어쓰기}}\end{gathered}`}
         operations={[
           { expression: String.raw`\sum_{r\in\mathcal R}\sum_i \mathbf1[T_r[i]=b]`, annotation: ["live request r마다 block table T_r의 entry 중","physical block b를 가리키는 것을 세어 더한다.","A와 B가 P7을 공유하면 ref(P7)=2"] },
           { expression: String.raw`\operatorname{ref}(b)=0`, annotation: ["A가 끝나도 ref=1이라 덮어쓸 수 없고 B도 참조를","놓아 0이 된 뒤에야 free queue에서 재사용한다.","hash 조회 항목만 지우는 동작과는 다르다"] },

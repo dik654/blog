@@ -291,6 +291,7 @@ export default function EvaluationDatasetsAndPipelinesArticle() {
           idea="두 그룹 평균 차이 δ 를 표준편차 σ 로 정규화한 뒤 원하는 유의수준과 검정력을 만족하려면, 그룹당 필요한 표본 수는 δ 의 제곱에 반비례해서 커진다."
           formula={String.raw`n = \frac{2\left(z_{\alpha/2}+z_{\beta}\right)^{2}\sigma^{2}}{\delta^{2}}`}
           annotatedFormula={String.raw`n = \frac{2\underbrace{\left(z_{\alpha/2}+z_{\beta}\right)^{2}}_{\text{유의수준·검정력이 요구하는 여유}}\underbrace{\sigma^{2}}_{\text{지표의 분산}}}{\underbrace{\delta^{2}}_{\text{감지하려는 최소 효과의 제곱}}}`}
+          mobileFormula={String.raw`\begin{gathered}n = \frac{2\underbrace{\left(z_{\alpha/2}+z_{\beta}\right)^{2}}_{\substack{\text{유의수준·검정력이}\\[2pt]\text{요구하는 여유}}}\;\underbrace{\sigma^{2}}_{\substack{\text{지표의}\\[2pt]\text{분산}}}}{\underbrace{\delta^{2}}_{\substack{\text{감지하려는 최소}\\[2pt]\text{효과의 제곱}}}}\end{gathered}`}
           operations={[
             { expression: String.raw`z_{\alpha/2}+z_{\beta}`, annotation: ["유의수준 α 와 검정력 1−β 각각에 대응하는", "표준정규분포 분위수를 더함"] },
             { expression: String.raw`\left(z_{\alpha/2}+z_{\beta}\right)^{2}\sigma^{2}`, annotation: ["그 합을 제곱해 지표 분산 σ²과 곱해", "필요한 분산 여유를 산출"] },

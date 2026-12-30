@@ -119,6 +119,7 @@ export default function Usage() {
           idea={<>Input·output·cache read·cache write를 token 합계 하나로 뭉치지 않고, billable category마다 단가를 곱한다. Retry가 새 response를 만들면 별도 attempt 비용으로 더한다.</>}
           formula={String.raw`\widehat C=p_iI+p_oO+p_rR+p_wW`}
           annotatedFormula={String.raw`\widehat C=\underbrace{p_iI}_{\text{일반 input}}+\underbrace{p_oO}_{\text{output}}+\underbrace{p_rR}_{\text{cache 읽기}}+\underbrace{p_wW}_{\text{cache 쓰기}}`}
+          mobileFormula={String.raw`\begin{gathered}\widehat C=\underbrace{p_iI}_{\text{일반 input}}+\underbrace{p_oO}_{\text{output}}\\[8pt]{}+\underbrace{p_rR}_{\text{cache 읽기}}+\underbrace{p_wW}_{\text{cache 쓰기}}\end{gathered}`}
           operations={[
             { expression: String.raw`p_iI+p_oO+p_rR+p_wW`, annotation: ["token을 한 합계로 뭉치지 않고", "billable category마다 당시 단가를 곱해", "한 attempt의 추정 비용을 낸다"] },
           ]}

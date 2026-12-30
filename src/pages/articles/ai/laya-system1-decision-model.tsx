@@ -245,7 +245,7 @@ export default function LayaSystem1DecisionModelArticle() {
             question="보고한 분포 q는 어떤 보상을 받을까?"
             idea={<p>정답 쪽 확률의 log에 그 확률을 분포 길이로 나눈 값을 더하고, 순서형 질문이면 누적분포가 어긋난 만큼 뺀다.</p>}
             formula={String.raw`r(q,y)=\log q_y+w_{\mathrm{sph}}\frac{q_y}{\lVert q\rVert}-w_{\mathrm{rps}}\frac{\sum_k (Q_k-Y_k)^2}{K-1}`}
-            annotatedFormula={String.raw`r(q,y)=\underbrace{\log q_y}_{\text{정답 쪽 확률의 log}}+w_{\mathrm{sph}}\underbrace{\frac{q_y}{\lVert q\rVert}}_{\text{구면 score}}-w_{\mathrm{rps}}\underbrace{\frac{\sum_k (Q_k-Y_k)^2}{K-1}}_{\text{score 유형만: 누적분포 차이}}`}
+            annotatedFormula={String.raw`r(q,y)=\underbrace{\log q_y}_{\text{정답 쪽 확률의 log}}+w_{\mathrm{sph}}\underbrace{\frac{q_y}{\lVert q\rVert}}_{\text{구면 score}}-w_{\mathrm{rps}}\underbrace{\frac{\sum_k (Q_k-Y_k)^2}{K-1}}_{\text{score 유형만: 누적분포 차이}}`} mobileFormula={String.raw`\begin{gathered}r(q,y)=\underbrace{\log q_y}_{\text{정답 쪽 확률의 log}}\\[8pt]{}+w_{\mathrm{sph}}\underbrace{\frac{q_y}{\lVert q\rVert}}_{\text{구면 score}}\\[8pt]{}-w_{\mathrm{rps}}\underbrace{\frac{\sum_k (Q_k-Y_k)^2}{K-1}}_{\substack{\text{score 유형만:}\\[2pt]\text{누적분포 차이}}}\end{gathered}`}
             operations={[
               { expression: String.raw`\log q_y`, annotation: ["정답에 준 확률이 작을수록", "크게 깎는 log score다."] },
               { expression: String.raw`q_y/\lVert q\rVert`, annotation: ["정답 쪽 확률을 분포 길이로 나눠", "완만하게 채점한다."] },

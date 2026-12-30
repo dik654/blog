@@ -34,7 +34,7 @@ export default function Averaging() {
           \widehat y_i^{\mathrm{ens}}&=\underbrace{\sum_{m=1}^{M}w_m\widehat y_{im}}_{\text{model별 prediction의 가중 평균}} \\
           w_m&\ge \underbrace{0}_{\text{음수 weight 금지}} \\
           \sum_{m=1}^{M}w_m&=\underbrace{1}_{\text{전체 비중 보존}}
-        \end{aligned}`}
+        \end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widehat y_i^{\mathrm{ens}}=\underbrace{\sum_{m=1}^{M}w_m\widehat y_{im}}_{\substack{\text{model별 prediction의}\\[2pt]\text{가중 평균}}}\\[9pt]w_m\ge \underbrace{0}_{\text{음수 weight 금지}}\\[9pt]\sum_{m=1}^{M}w_m=\underbrace{1}_{\text{전체 비중 보존}}\end{gathered}`}
         operations={[
           { expression: String.raw`\sum_{m=1}^{M}w_m\widehat y_{im}`, annotation: ["row i의 각 prediction에 정한 비중을 곱해 더한다."] },
           { expression: String.raw`w_m\ge 0`, annotation: ["음수 weight의 상쇄를 빌려 OOF noise를 맞추지 못하게 막는다."] },
@@ -67,7 +67,7 @@ export default function Averaging() {
           r_{im}&=\underbrace{\frac{1}{n}\sum_{j=1}^{n}
           \mathbf 1(\widehat y_{jm}\le\widehat y_{im})}_{\text{현재 prediction 이하인 OOF 값의 비율}} \\
           r_i^{\mathrm{ens}}&=\underbrace{\sum_m w_m r_{im}}_{\text{model별 percentile rank의 가중 평균}}
-        \end{aligned}`}
+        \end{aligned}`} mobileFormula={String.raw`\begin{gathered}r_{im}=\underbrace{\frac{1}{n}\sum_{j=1}^{n} \mathbf 1(\widehat y_{jm}\le\widehat y_{im})}_{\substack{\text{현재 prediction 이하인}\\[2pt]\text{OOF 값의 비율}}}\\[9pt]r_i^{\mathrm{ens}}=\underbrace{\sum_m w_m r_{im}}_{\substack{\text{model별 percentile rank의}\\[2pt]\text{가중 평균}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\frac{1}{n}\sum_{j=1}^{n}
           \mathbf 1(\widehat y_{jm}\le\widehat y_{im})`, annotation: ["model m의 OOF 값 가운데 현재 값 이하인 행을 세어 n으로 나눈다."] },

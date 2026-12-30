@@ -104,7 +104,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
           question="TP 로 자른 layer 하나는 all-reduce 에 몇 byte 와 몇 μs 를 쓸까?"
           idea="합쳐야 할 activation 은 token 수 × hidden × dtype byte 다. ring all-reduce 는 이 byte 를 reduce-scatter 와 all-gather 두 단계로 옮겨서 GPU 하나가 원본의 2(p−1)/p 배를 내보내는데, 그 양을 link 대역폭으로 나누면 한 번의 시간이 나온다. layer 마다 두 번이라 2 를 곱한다."
           formula={String.raw`T_{\text{TP,layer}} = 2\left(\alpha + \frac{2(p-1)}{p}\cdot\frac{T\,h\,b}{B}\right)`}
-          annotatedFormula={String.raw`\underbrace{T_{\text{TP,layer}}}_{\text{layer 당 통신 시간}} = \underbrace{2}_{\text{attention·MLP 두 번}}\left(\underbrace{\alpha}_{\text{collective 고정 latency}} + \underbrace{\frac{2(p-1)}{p}}_{\text{ring 전송 배수}}\cdot\underbrace{\frac{T\,h\,b}{B}}_{\text{activation byte ÷ 대역폭}}\right)`}
+          annotatedFormula={String.raw`\underbrace{T_{\text{TP,layer}}}_{\substack{\text{layer 당}\\[2pt]\text{통신 시간}}} = \underbrace{2}_{\substack{\text{attention·MLP}\\[2pt]\text{두 번}}}\left(\underbrace{\alpha}_{\substack{\text{collective}\\[2pt]\text{고정 latency}}} + \underbrace{\frac{2(p-1)}{p}}_{\substack{\text{ring 전송}\\[2pt]\text{배수}}}\cdot\underbrace{\frac{T\,h\,b}{B}}_{\substack{\text{activation byte}\\[2pt]\text{÷ 대역폭}}}\right)`} mobileFormula={String.raw`\begin{gathered}\underbrace{T_{\text{TP,layer}}}_{\substack{\text{layer 당}\\[2pt]\text{통신 시간}}} = \underbrace{2}_{\substack{\text{attention·MLP}\\[2pt]\text{두 번}}}\\[8pt]\left(\begin{gathered}\underbrace{\alpha}_{\text{collective 고정 latency}}\\[10pt]+ \underbrace{\frac{2(p-1)}{p}}_{\substack{\text{ring 전송}\\[2pt]\text{배수}}}\cdot\underbrace{\frac{T\,h\,b}{B}}_{\substack{\text{activation byte}\\[2pt]\text{÷ 대역폭}}}\end{gathered}\right)\end{gathered}`}
           operations={[
             { expression: String.raw`T\,h\,b`, annotation: ["token 수에 hidden 과 dtype byte 를 곱해", "all-reduce 가 합칠 activation 의 byte 확정"] },
             { expression: String.raw`\frac{2(p-1)}{p}`, annotation: ["reduce-scatter 와 all-gather 각각 (p−1)/p 를 더해", "GPU 하나가 ring 에서 실제로 내보내는 배수"] },
@@ -184,7 +184,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
           question="Message 크기가 바뀌면 collective 한 번의 시간은 어떻게 변할까?"
           idea="어떤 collective 든 시작하고 끝을 맞추는 고정 비용이 있고, 그 위에 옮길 byte 를 대역폭으로 나눈 시간이 붙는다. 두 항이 같아지는 크기 αB 보다 작으면 latency 가, 크면 bandwidth 가 병목이다."
           formula={String.raw`T_{\text{coll}}(n) = \alpha + \frac{c_{\text{alg}}\,n}{B}`}
-          annotatedFormula={String.raw`\underbrace{T_{\text{coll}}(n)}_{\text{collective 한 번의 시간}} = \underbrace{\alpha}_{\text{크기와 무관한 고정 latency}} + \underbrace{\frac{c_{\text{alg}}\,n}{B}}_{\text{알고리즘 배수 × byte ÷ 대역폭}}`}
+          annotatedFormula={String.raw`\underbrace{T_{\text{coll}}(n)}_{\text{collective 한 번의 시간}} = \underbrace{\alpha}_{\text{크기와 무관한 고정 latency}} + \underbrace{\frac{c_{\text{alg}}\,n}{B}}_{\text{알고리즘 배수 × byte ÷ 대역폭}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{T_{\text{coll}}(n)}_{\text{collective 한 번의 시간}}\\[8pt]= \underbrace{\alpha}_{\substack{\text{크기와 무관한}\\[2pt]\text{고정 latency}}} + \underbrace{\frac{c_{\text{alg}}\,n}{B}}_{\substack{\text{알고리즘 배수}\\[2pt]\text{× byte ÷ 대역폭}}}\end{gathered}`}
           operations={[
             { expression: String.raw`c_{\text{alg}}\,n`, annotation: ["입력 byte 에 알고리즘 배수를 곱해", "GPU 하나가 실제로 내보내는 byte"] },
             { expression: String.raw`\frac{c_{\text{alg}}\,n}{B}`, annotation: ["그 byte 를 대역폭으로 나눠", "전송에 걸리는 시간"] },
@@ -307,7 +307,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
           question="PP 에서 GPU 가 노는 bubble 은 전체 시간의 몇 퍼센트일까?"
           idea="microbatch m 개가 stage p 개를 지나는 데는 slot m + p − 1 개가 걸린다. 그중 모든 stage 가 실제로 바쁜 slot 은 m 개이고, 나머지 p − 1 개는 pipeline 을 채우고 비우는 동안의 빈 slot 이다. 두 수의 비가 bubble 비율이다."
           formula={String.raw`f_{\text{bubble}} = \frac{p-1}{m+p-1}`}
-          annotatedFormula={String.raw`\underbrace{f_{\text{bubble}}}_{\text{빈 시간 비율}} = \frac{\underbrace{p-1}_{\text{채우고 비우는 slot}}}{\underbrace{m+p-1}_{\text{microbatch 가 다 지나는 slot}}}`}
+          annotatedFormula={String.raw`\underbrace{f_{\text{bubble}}}_{\text{빈 시간 비율}} = \frac{\underbrace{p-1}_{\text{채우고 비우는 slot}}}{\underbrace{m+p-1}_{\text{microbatch 가 다 지나는 slot}}}`} mobileFormula={String.raw`\underbrace{f_{\text{bubble}}}_{\text{빈 시간 비율}} = \frac{\underbrace{p-1}_{\text{채우고 비우는 slot}}}{\underbrace{m+p-1}_{\substack{\text{microbatch 가}\\[2pt]\text{다 지나는 slot}}}}`}
           operations={[
             { expression: String.raw`p-1`, annotation: ["stage 수에서 1 을 빼", "첫 microbatch 가 마지막 stage 에 닿기까지의 빈 slot 수"] },
             { expression: String.raw`m+p-1`, annotation: ["microbatch 수에 그 빈 slot 을 더해", "batch 전체가 pipeline 을 빠져나가는 총 slot 수"] },

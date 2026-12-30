@@ -56,7 +56,7 @@ export default function Data({
 Z&=\sum_{t=1}^{T}m_t,\qquad m_t\in\{0,1\}\\
 \mathcal L_{\mathrm{resp}}&=-\frac{1}{Z}\sum_{t=1}^{T}m_t\log p_\theta(x_t\mid x_{<t})
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}Z&=\underbrace{\sum_{t=1}^{T}m_t}_{\text{assistant target token 수}},\qquad \underbrace{m_t\in\{0,1\}}_{\text{prompt=0, 답변=1}}\\\mathcal L_{\mathrm{resp}}&=-\underbrace{\frac{1}{Z}}_{\text{답변 token 평균}}\sum_{t=1}^{T}\underbrace{m_t\log p_\theta(x_t\mid x_{<t})}_{\text{답변 위치만 NLL}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}Z&=\underbrace{\sum_{t=1}^{T}m_t}_{\text{assistant target token 수}},\qquad \underbrace{m_t\in\{0,1\}}_{\text{prompt=0, 답변=1}}\\\mathcal L_{\mathrm{resp}}&=-\underbrace{\frac{1}{Z}}_{\text{답변 token 평균}}\sum_{t=1}^{T}\underbrace{m_t\log p_\theta(x_t\mid x_{<t})}_{\text{답변 위치만 NLL}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}Z=\underbrace{\sum_{t=1}^{T}m_t}_{\text{assistant target token 수}},\\[8pt]\underbrace{m_t\in\{0,1\}}_{\text{prompt=0, 답변=1}}\\[9pt]\mathcal L_{\mathrm{resp}}=-\underbrace{\frac{1}{Z}}_{\substack{\text{답변 token}\\[2pt]\text{평균}}}\sum_{t=1}^{T}\\[4pt]\qquad\underbrace{m_t\log p_\theta(x_t\mid x_{<t})}_{\text{답변 위치만 NLL}}\end{gathered}`}
         operations={[
           { expression: String.raw`\sum_{t=1}^{T}m_t`, annotation: ["chat template 직렬화 후 assistant", "target 위치만 1로 센 개수다"] },
           { expression: String.raw`m_t\log p_\theta(x_t\mid x_{<t})`, annotation: ["mask가 0인 prompt token은 곱해져", "loss와 gradient에서 빠진다"] },

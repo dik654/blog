@@ -46,6 +46,7 @@ export default function Mtp() {
           }
           formula={String.raw`\mathrm{throughput}=\frac{\mathbb{E}[L_{\mathrm{commit}}]}{T_{\mathrm{draft}}+T_{\mathrm{verify}}+T_{\mathrm{sample}}}`}
           annotatedFormula={String.raw`\mathrm{throughput}=\frac{\underbrace{\mathbb{E}[L_{\mathrm{commit}}]}_{\text{cycle당 확정 token}}}{\underbrace{T_{\mathrm{draft}}+T_{\mathrm{verify}}+T_{\mathrm{sample}}}_{\text{cycle 전체 시간}}}`}
+          mobileFormula={String.raw`\begin{gathered}\mathrm{throughput}\\[8pt]=\frac{\underbrace{\mathbb{E}[L_{\mathrm{commit}}]}_{\text{cycle당 확정 token}}}{\underbrace{T_{\mathrm{draft}}+T_{\mathrm{verify}}+T_{\mathrm{sample}}}_{\text{cycle 전체 시간}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\mathbb{E}[L_{\mathrm{commit}}]`, annotation: ["verification cycle 하나가 실제로","확정한 token 수의 평균(acceptance)"] },
             { expression: String.raw`T_{\mathrm{draft}}+T_{\mathrm{verify}}+T_{\mathrm{sample}}`, annotation: ["후보 생성·main 검증·sampling 후처리를","모두 더한 cycle 시간","acceptance 2배여도 이게 2배 넘게 늘면 손해"] },
@@ -72,6 +73,7 @@ export default function Mtp() {
           }
           formula={String.raw`Q_{\mathrm{weight/token}}\approx\frac{Q_{\mathrm{main/cycle}}}{\mathbb{E}[L_{\mathrm{commit}}]}`}
           annotatedFormula={String.raw`\underbrace{Q_{\mathrm{weight/token}}}_{\text{token당 weight byte}}\approx\frac{\underbrace{Q_{\mathrm{main/cycle}}}_{\text{cycle당 main weight read}}}{\underbrace{\mathbb{E}[L_{\mathrm{commit}}]}_{\text{cycle당 확정 token}}}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{Q_{\mathrm{weight/token}}}_{\text{token당 weight byte}}\\[8pt]\approx\frac{\underbrace{Q_{\mathrm{main/cycle}}}_{\text{cycle당 main weight read}}}{\underbrace{\mathbb{E}[L_{\mathrm{commit}}]}_{\text{cycle당 확정 token}}}\end{gathered}`}
           operations={[
             { expression: String.raw`Q_{\mathrm{main/cycle}}`, annotation: ["cycle마다 main weight를 한 번 읽는","traffic, 예: 6.65GB"] },
             { expression: String.raw`\mathbb{E}[L_{\mathrm{commit}}]`, annotation: ["그 한 번의 read를 확정 token이 나눠 가짐","평균 3.5개면 약 1.9GB/token","KV·draft traffic은 따로 남음"] },

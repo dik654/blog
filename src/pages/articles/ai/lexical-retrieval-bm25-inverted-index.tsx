@@ -195,7 +195,7 @@ B(D)&=1-b+b\frac{|D|}{avgdl}\\
 \operatorname{idf}(q_i)&=\underbrace{\ln\!\left(1+\frac{N-df(q_i)+0.5}{df(q_i)+0.5}\right)}_{\text{적은 문서에 나온 term일수록 큼}}\\
 B(D)&=\underbrace{1-b+b\frac{|D|}{avgdl}}_{\text{평균보다 긴 문서의 분모를 키움}}\\
 \operatorname{score}_{L}(D,Q)&=\sum_{q_i\in Q}\operatorname{idf}(q_i)\underbrace{\frac{f(q_i,D)}{f(q_i,D)+k_1B(D)}}_{\text{TF가 늘수록 추가 기여가 작아짐}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\operatorname{idf}(q_i)=\\[8pt]\underbrace{\ln\!\Bigl(1+\frac{N-df(q_i)+0.5}{df(q_i)+0.5}\Bigr)}_{\substack{\text{적은 문서에 나온}\\[2pt]\text{term일수록 큼}}}\\[9pt]B(D)=\underbrace{1-b+b\frac{|D|}{avgdl}}_{\substack{\text{평균보다 긴 문서의}\\[2pt]\text{분모를 키움}}}\\[9pt]\operatorname{score}_{L}(D,Q)\\[8pt]=\sum_{q_i\in Q}\operatorname{idf}(q_i)\\[8pt]\underbrace{\frac{f(q_i,D)}{f(q_i,D)+k_1B(D)}}_{\substack{\text{TF가 늘수록}\\[2pt]\text{추가 기여가 작아짐}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\operatorname{idf}(q_i)`, annotation: ["전체 3문서 중 두 문서에 나온 query term의", "희귀도 0.4700을 계산한다"] },
             { expression: String.raw`B(D)`, annotation: ["문서 길이를 평균 길이 4와 비교해", "D1은 0.8125, D3은 1.375로 만든다"] },

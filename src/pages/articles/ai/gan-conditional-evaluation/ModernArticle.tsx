@@ -47,6 +47,7 @@ export default function GanConditionalEvaluationArticle() {
 \underbrace{f(z,c)=\log(1-s)}_{\text{fake pairing reward}}&\\
 \max_D\;&\underbrace{\mathbb E[r]+\mathbb E[f]}_{\text{두 pairing 평균 결합}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{r(x,c)=\log D(x,c)}_{\text{real pairing reward}}\\[9pt]\underbrace{q=G(z,c)}_{\text{conditioned sample 생성}}\\[9pt]\underbrace{s=D(q,c)}_{\text{generated pairing score}}\\[9pt]\underbrace{f(z,c)=\log(1-s)}_{\text{fake pairing reward}}\\[9pt]\max_D\;\underbrace{\mathbb E[r]+\mathbb E[f]}_{\text{두 pairing 평균 결합}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`G(z,c)`,
@@ -129,6 +130,7 @@ export default function GanConditionalEvaluationArticle() {
 \underbrace{d_\Sigma=\operatorname{Tr}(A-B)}_{\text{퍼짐·방향 차이}}&\\
 \operatorname{FID}&=\underbrace{d_\mu+d_\Sigma}_{\text{두 geometry 차이 결합}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}\underbrace{d_\mu=\lVert\mu_r-\mu_g\rVert_2^2}_{\text{feature cloud 중심 차이}}\\[9pt]\underbrace{A=\Sigma_r+\Sigma_g}_{\text{두 cloud의 spread 합}}\\[9pt]\underbrace{B=2(\Sigma_r\Sigma_g)^{1/2}}_{\text{공유 covariance geometry}}\\[9pt]\underbrace{d_\Sigma=\operatorname{Tr}(A-B)}_{\text{퍼짐·방향 차이}}\\[9pt]\operatorname{FID}=\underbrace{d_\mu+d_\Sigma}_{\text{두 geometry 차이 결합}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mu_r-\mu_g`,
@@ -145,7 +147,7 @@ export default function GanConditionalEvaluationArticle() {
               ],
             },
             {
-              expression: String.raw`\text{mean term}+\text{covariance term}`,
+              expression: String.raw`\begin{gathered}\text{mean term}\\[8pt]{}+\text{covariance term}\end{gathered}`,
               annotation: [
                 "location과 spread 차이를 더해",
                 "scalar comparison metric 생성",
@@ -197,6 +199,7 @@ export default function GanConditionalEvaluationArticle() {
 P_{\rm gen}&=\underbrace{\frac{|G\cap R|}{|G|}}_{\text{generated 중 target 안의 비율}}\\
 R_{\rm gen}&=\underbrace{\frac{|R\cap \operatorname{cover}(G)|}{|R|}}_{\text{target 중 generated가 덮은 비율}}
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}P_{\rm gen}=\underbrace{\frac{|G\cap R|}{|G|}}_{\substack{\text{generated 중}\\[2pt]\text{target 안의 비율}}}\\[9pt]R_{\rm gen}=\underbrace{\frac{|R\cap \operatorname{cover}(G)|}{|R|}}_{\substack{\text{target 중 generated가}\\[2pt]\text{덮은 비율}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`G\cap R`,

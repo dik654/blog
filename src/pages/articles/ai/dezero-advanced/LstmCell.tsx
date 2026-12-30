@@ -35,7 +35,7 @@ h_t&=\underbrace{o_t\tanh(c_t)}_{\text{외부 공개분}},\\
 f_t=.8,\ c_{t-1}=1,\ i_t=.25,\ g_t=.4
 &\Rightarrow c_t=.9,\\
 o_t=.5&\Rightarrow h_t\approx.358.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}c_t=\underbrace{f_t c_{t-1}}_{\text{남길 옛 memory}}+\underbrace{i_t g_t}_{\text{새로 쓸 양}},\\[9pt]h_t=\underbrace{o_t\tanh(c_t)}_{\text{외부 공개분}},\\[9pt]f_t=.8,\ c_{t-1}=1,\\[8pt]i_t=.25,\ g_t=.4\\[8pt]\Rightarrow c_t=.9,\\[9pt]o_t=.5\Rightarrow h_t\approx.358.\end{gathered}`}
         operations={[
           { expression: String.raw`f_t c_{t-1}`, annotation: ["이전 cell state에 forget 비율을 곱해", "유지할 만큼만 남김", ".8×1=.8"] },
           { expression: String.raw`i_t g_t`, annotation: ["tanh candidate g에 input 비율 i를 곱해", "기록할 양을 정함", ".25×.4=.1 → c_t=.9"] },

@@ -37,7 +37,7 @@ A&\in\mathbb R^{r\times d_{\mathrm{in}}}\\
 B&\in\mathbb R^{d_{\mathrm{out}}\times r}\\
 s&=\frac{\alpha}{r}
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}y&=\underbrace{Wx}_{\text{고정된 base 출력}}+\underbrace{sBAx}_{\text{adapter branch}}\\A&\in\underbrace{\mathbb R^{r\times d_{\mathrm{in}}}}_{\text{입력 차원을 r로 축소}}\\B&\in\underbrace{\mathbb R^{d_{\mathrm{out}}\times r}}_{\text{r을 출력 차원으로 복원}}\\s&=\underbrace{\frac{\alpha}{r}}_{\text{update 배율}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}y&=\underbrace{Wx}_{\text{고정된 base 출력}}+\underbrace{sBAx}_{\text{adapter branch}}\\A&\in\underbrace{\mathbb R^{r\times d_{\mathrm{in}}}}_{\text{입력 차원을 r로 축소}}\\B&\in\underbrace{\mathbb R^{d_{\mathrm{out}}\times r}}_{\text{r을 출력 차원으로 복원}}\\s&=\underbrace{\frac{\alpha}{r}}_{\text{update 배율}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}y=\underbrace{Wx}_{\substack{\text{고정된}\\[2pt]\text{base 출력}}}+\underbrace{sBAx}_{\text{adapter branch}}\\[9pt]A\in\underbrace{\mathbb R^{r\times d_{\mathrm{in}}}}_{\text{입력 차원을 r로 축소}}\\[9pt]B\in\underbrace{\mathbb R^{d_{\mathrm{out}}\times r}}_{\text{r을 출력 차원으로 복원}}\\[9pt]s=\underbrace{\frac{\alpha}{r}}_{\text{update 배율}}\end{gathered}`}
         operations={[
           { expression: String.raw`Wx+sBAx`, annotation: ["base output Wx는 그대로 두고", "A로 줄였다 B로 늘린 update를 더한다", "d=4096, r=8이면 A 8×4096, B 4096×8"] },
           { expression: String.raw`\frac{\alpha}{r}`, annotation: ["rank를 바꿀 때 update 크기가", "따라 변하는 정도를 맞추는 convention", "최적값을 보장하는 상수는 아니다"] },
@@ -61,7 +61,7 @@ N_{\mathrm{LoRA}}&=r(d_{\mathrm{in}}+d_{\mathrm{out}})\\
 \operatorname{rank}(BA)&\le \min(\operatorname{rank}A,\operatorname{rank}B)\\
 &\le r
 \end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}N_{\mathrm{LoRA}}&=\underbrace{r(d_{\mathrm{in}}+d_{\mathrm{out}})}_{\text{A와 B의 scalar 수}}\\\operatorname{rank}(BA)&\le \underbrace{\min(\operatorname{rank}A,\operatorname{rank}B)}_{\text{좁은 쪽이 상한}}\\&\le \underbrace{r}_{\text{독립 변화 방향 최대 수}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}N_{\mathrm{LoRA}}&=\underbrace{r(d_{\mathrm{in}}+d_{\mathrm{out}})}_{\text{A와 B의 scalar 수}}\\\operatorname{rank}(BA)&\le \underbrace{\min(\operatorname{rank}A,\operatorname{rank}B)}_{\text{좁은 쪽이 상한}}\\&\le \underbrace{r}_{\text{독립 변화 방향 최대 수}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}N_{\mathrm{LoRA}}=\underbrace{r(d_{\mathrm{in}}+d_{\mathrm{out}})}_{\text{A와 B의 scalar 수}}\\[9pt]\operatorname{rank}(BA)\\[8pt]\le \underbrace{\min(\operatorname{rank}A,\operatorname{rank}B)}_{\text{좁은 쪽이 상한}}\\[9pt]\le \underbrace{r}_{\text{독립 변화 방향 최대 수}}\end{gathered}`}
         operations={[
           { expression: String.raw`r(d_{\mathrm{in}}+d_{\mathrm{out}})`, annotation: ["full update d_in·d_out 대신", "r=8, 4096×4096이면 8·8192=65,536개", "약 1,678만의 0.39%다"] },
           { expression: String.raw`\min(\operatorname{rank}A,\operatorname{rank}B)`, annotation: ["행렬 곱의 rank는 두 인자의", "rank보다 클 수 없고 중간 폭이 r이라", "BA의 update rank는 최대 8이다"] },
@@ -127,7 +127,7 @@ C_{\mathrm{step}}&\approx C(N_{\mathrm{model}})
 M_{\mathrm{train}}&\approx \underbrace{N_{\mathrm{model}}b_{\mathrm{base}}+M_{\mathrm{act}}}_{\text{rank와 무관한 항}}\\
 &\quad+\underbrace{N_{\mathrm{adapter}}(b_p+b_g+b_o)}_{\text{rank를 따라 줄어드는 항}}\\
 C_{\mathrm{step}}&\approx \underbrace{C(N_{\mathrm{model}})}_{\text{base FLOPs가 지배}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\rho=\underbrace{\frac{N_{\mathrm{adapter}}}{N_{\mathrm{model}}}}_{\substack{\text{trainable}\\[2pt]\text{parameter ratio}}}\\[9pt]M_{\mathrm{train}}\approx \underbrace{N_{\mathrm{model}}b_{\mathrm{base}}+M_{\mathrm{act}}}_{\text{rank와 무관한 항}}\\[9pt]\quad+\underbrace{N_{\mathrm{adapter}}(b_p+b_g+b_o)}_{\text{rank를 따라 줄어드는 항}}\\[9pt]C_{\mathrm{step}}\approx \underbrace{C(N_{\mathrm{model}})}_{\text{base FLOPs가 지배}}\end{gathered}`}
         operations={[
           { expression: String.raw`\frac{N_{\mathrm{adapter}}}{N_{\mathrm{model}}}`, annotation: ["분자에 둔 adapter parameter 수를 분모의","전체 model parameter 수로 정규화한다."] },
           { expression: String.raw`N_{\mathrm{model}}b_{\mathrm{base}}+M_{\mathrm{act}}`, annotation: ["Base storage와 activation은 rank를 바꿔도","거의 그대로 남는 항이다."] },

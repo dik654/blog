@@ -28,7 +28,7 @@ export default function Article() { return <div className="space-y-16"><section 
           </p>}
           formula={String.raw`G_{\mathrm{train}}\cap G_{\mathrm{valid}}=\varnothing`}
           annotatedFormula={String.raw`\begin{aligned}G_{\mathrm{train}}&=\underbrace{\{g_i:i\in T\}}_{\text{train rows의 shared-cause ID를 수집}}\\G_{\mathrm{valid}}&=\underbrace{\{g_j:j\in V\}}_{\text{validation rows의 ID를 수집}}\\\mathcal L_G&=\underbrace{G_{\mathrm{train}}\cap G_{\mathrm{valid}}}_{\text{양쪽에 나타난 leakage group}}=\varnothing
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}G_{\mathrm{train}}=\underbrace{\{g_i:i\in T\}}_{\substack{\text{train rows의}\\[2pt]\text{shared-cause ID를 수집}}}\\[9pt]G_{\mathrm{valid}}=\underbrace{\{g_j:j\in V\}}_{\substack{\text{validation rows의}\\[2pt]\text{ID를 수집}}}\\[9pt]\mathcal L_G=\underbrace{G_{\mathrm{train}}\cap G_{\mathrm{valid}}}_{\substack{\text{양쪽에 나타난}\\[2pt]\text{leakage group}}}=\varnothing\end{gathered}`}
           operations={[
             { expression: String.raw`\{g_i:i\in T\}`, annotation: ["train row에서 group key만 모아", "중복을 제거한 집합 생성"] },
             { expression: String.raw`\{g_j:j\in V\}`, annotation: ["validation row에서도", "같은 key space의 집합 생성"] },
@@ -49,7 +49,7 @@ export default function Article() { return <div className="space-y-16"><section 
             같은 entity의 반복 row는 오류가 함께 움직일 수 있다. 그래서 배포에서 새 entity 성능을 주장할 때 근거가 반복된 횟수는 validation에 들어간 고유 group의 개수다.
           </p>}
           formula={String.raw`n_{\mathrm{unit}}=|\{g_i:i\in V\}|`}
-          annotatedFormula={String.raw`n_{\mathrm{unit}}=\underbrace{\left|\underbrace{\{g_i:i\in V\}}_{\text{validation row의 group ID를 중복 제거}}\right|}_{\text{새 entity 근거 반복 수를 셈}}`}
+          annotatedFormula={String.raw`n_{\mathrm{unit}}=\underbrace{\left|\underbrace{\{g_i:i\in V\}}_{\text{validation row의 group ID를 중복 제거}}\right|}_{\text{새 entity 근거 반복 수를 셈}}`} mobileFormula={String.raw`n_{\mathrm{unit}}=\underbrace{\left|\underbrace{\{g_i:i\in V\}}_{\substack{\text{validation row의}\\[2pt]\text{group ID를 중복 제거}}}\right|}_{\substack{\text{새 entity 근거}\\[2pt]\text{반복 수를 셈}}}`}
           operations={[{ expression: String.raw`\{g_i:i\in V\}`, annotation: ["validation group IDs를 모으고", "동일 entity 반복을 하나로 축약"] }, { expression: String.raw`|\cdot|`, annotation: ["고유 group 집합의 크기를 세어", "독립에 가까운 근거 단위 수 계산"] }]}
           terms={[{ symbol: "V", name: "Validation rows", description: "현재 평가 partition의 행이다." }, { symbol: String.raw`n_{\mathrm{unit}}`, name: "Independent-unit count", description: "새 entity 성능 근거로 보고할 고유 group 수다." }]}
           assumptions={["Group 간 dependency가 작다는 근사다.", "Site나 household 같은 상위 dependency는 따로 보고한다."]}

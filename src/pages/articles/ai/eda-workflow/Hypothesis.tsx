@@ -26,7 +26,7 @@ export default function Hypothesis() {
 \widehat{\Delta}&=\underbrace{\bar{y}_A}_{\text{slice A 평균}}-\underbrace{\bar{y}_B}_{\text{slice B 평균}},\\
 \bar{y}_A=12.0\text{ min},\ \bar{y}_B=10.5\text{ min}
 &\Rightarrow \underbrace{\widehat{\Delta}=1.5\text{ min}}_{\text{metric 단위 effect}}.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\widehat{\Delta}=\underbrace{\bar{y}_A}_{\text{slice A 평균}}-\underbrace{\bar{y}_B}_{\text{slice B 평균}},\\[9pt]\bar{y}_A=12.0\text{ min},\\[8pt]\bar{y}_B=10.5\text{ min}\\[8pt]\Rightarrow \underbrace{\widehat{\Delta}=1.5\text{ min}}_{\text{metric 단위 effect}}.\end{gathered}`}
         operations={[
           { expression: String.raw`\bar{y}_A-\bar{y}_B`, annotation: ["같은 정의로 잰 A의 평균 12.0분에서 B의 평균 10.5분을 뺀다.", "관측 effect는 원래 metric 단위인 1.5분으로 남는다."] },
         ]}

@@ -99,7 +99,7 @@ export default function LrSchedulingArticle() {
             </p>
           }
           formula={String.raw`\begin{aligned}B_{\rm eff}&=B_\mu A W\\U&=\left\lceil N/B_{\rm eff}\right\rceil\\T&=EU\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}B_{\rm eff}&=\underbrace{B_\mu A W}_{\substack{\text{micro batch·accumulation·rank를 곱해}\\\text{update당 sample 수 계산}}}\\U&=\underbrace{\left\lceil N/B_{\rm eff}\right\rceil}_{\substack{\text{dataset을 update당 sample로 나눠}\\\text{epoch당 update 수 계산}}}\\T&=\underbrace{EU}_{\text{epoch 수를 곱해 total budget 확정}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}B_{\rm eff}&=\underbrace{B_\mu A W}_{\substack{\text{micro batch·accumulation·rank를 곱해}\\\text{update당 sample 수 계산}}}\\U&=\underbrace{\left\lceil N/B_{\rm eff}\right\rceil}_{\substack{\text{dataset을 update당 sample로 나눠}\\\text{epoch당 update 수 계산}}}\\T&=\underbrace{EU}_{\text{epoch 수를 곱해 total budget 확정}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}B_{\rm eff}=\underbrace{B_\mu A W}_{\substack{\text{micro batch·}\\[2pt]\text{accumulation·rank를 곱해}\\[2pt]\text{update당 sample 수 계산}}}\\[9pt]U=\underbrace{\left\lceil N/B_{\rm eff}\right\rceil}_{\substack{\text{dataset을 update당}\\[2pt]\text{sample로 나눠}\\[2pt]\text{epoch당 update 수 계산}}}\\[9pt]T=\underbrace{EU}_{\substack{\text{epoch 수를 곱해}\\[2pt]\text{total budget 확정}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`B_\mu A W`,
@@ -173,7 +173,7 @@ export default function LrSchedulingArticle() {
             </p>
           }
           formula={String.raw`\begin{aligned}\eta_t&=S(t,s_t;c)\\\Delta_t&=-\eta_tu_t\\\theta_{t+1}&=\theta_t+\Delta_t\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}\eta_t&=\underbrace{S(t,s_t;c)}_{\substack{\text{clock·state·config를 읽어}\\\text{현재 learning rate 반환}}}\\\Delta_t&=\underbrace{-\eta_tu_t}_{\substack{\text{optimizer direction의 부호를 뒤집고}\\\text{LR로 displacement 크기 조절}}}\\\theta_{t+1}&=\underbrace{\theta_t+\Delta_t}_{\text{parameter에 displacement 적용}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\eta_t&=\underbrace{S(t,s_t;c)}_{\substack{\text{clock·state·config를 읽어}\\\text{현재 learning rate 반환}}}\\\Delta_t&=\underbrace{-\eta_tu_t}_{\substack{\text{optimizer direction의 부호를 뒤집고}\\\text{LR로 displacement 크기 조절}}}\\\theta_{t+1}&=\underbrace{\theta_t+\Delta_t}_{\text{parameter에 displacement 적용}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\eta_t=\underbrace{S(t,s_t;c)}_{\substack{\text{clock·state·config를 읽어}\\[2pt]\text{현재 learning rate 반환}}}\\[9pt]\Delta_t=\underbrace{-\eta_tu_t}_{\substack{\text{optimizer direction의}\\[2pt]\text{부호를 뒤집고}\\[2pt]\text{LR로 displacement 크기 조절}}}\\[9pt]\theta_{t+1}=\underbrace{\theta_t+\Delta_t}_{\substack{\text{parameter에}\\[2pt]\text{displacement 적용}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`S(t,s_t;c)`,

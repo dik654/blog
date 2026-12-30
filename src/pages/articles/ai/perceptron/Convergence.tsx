@@ -76,7 +76,7 @@ export default function Convergence() {
         annotatedFormula={String.raw`\underbrace{\lVert x_i\rVert\le R}_{\text{입력 크기의 상한}},\qquad
 \underbrace{y_i(w_*^\top x_i)\ge\gamma>0}_{\text{모든 자료의 최소 여유}}
 \qquad\Longrightarrow\qquad
-\underbrace{M\le\left(\frac{R}{\gamma}\right)^2}_{\text{오답 횟수의 상한}}`}
+\underbrace{M\le\left(\frac{R}{\gamma}\right)^2}_{\text{오답 횟수의 상한}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{\lVert x_i\rVert\le R}_{\text{입력 크기의 상한}},\\[10pt]\underbrace{y_i(w_*^\top x_i)\ge\gamma>0}_{\text{모든 자료의 최소 여유}}\\[10pt]\Longrightarrow  \underbrace{M\le\left(\frac{R}{\gamma}\right)^2}_{\text{오답 횟수의 상한}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`\lVert x_i\rVert\le R`,

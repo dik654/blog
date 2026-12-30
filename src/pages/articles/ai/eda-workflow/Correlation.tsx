@@ -28,10 +28,9 @@ x=[1,2,3],\ y=[2,4,6]&\Rightarrow r_{xy}=1.
 r_{xy}&=\underbrace{\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})}
 {\sqrt{\sum_i(x_i-\bar{x})^2}\sqrt{\sum_i(y_i-\bar{y})^2}},}_{\text{함께 움직인 크기 / 각 변수의 변동 크기}}\\
 x=[1,2,3],\ y=[2,4,6]&\Rightarrow r_{xy}=1.
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}r_{xy}=\\[8pt]\underbrace{\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})} {\sqrt{{\sum_i}(x_i{-}\bar{x})^2}\sqrt{{\sum_i}(y_i{-}\bar{y})^2}},}_{\substack{\text{함께 움직인 크기 /}\\[2pt]\text{각 변수의 변동 크기}}}\\[9pt]x=[1,2,3],\ y=[2,4,6]\\[8pt]\Rightarrow r_{xy}=1.\end{gathered}`}
         operations={[
-          { expression: String.raw`\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})}
-{\sqrt{\sum_i(x_i-\bar{x})^2}\sqrt{\sum_i(y_i-\bar{y})^2}}`, annotation: ["같은 행의 centered x와 y를 곱해 함께 움직인 방향을 더한다.", "두 변수의 변동 크기로 나누면 단위가 사라지고 −1에서 1 사이로 맞춰진다."] },
+          { expression: String.raw`\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})} {\begin{gathered}\sqrt{\sum_i(x_i-\bar{x})^2}\quad\\[4pt]\quad\sqrt{\sum_i(y_i-\bar{y})^2}\end{gathered}}`, annotation: ["같은 행의 centered x와 y를 곱해 함께 움직인 방향을 더한다.", "두 변수의 변동 크기로 나누면 단위가 사라지고 −1에서 1 사이로 맞춰진다."] },
         ]}
         terms={[
           { symbol: String.raw`\bar{x},\bar{y}`, name: "sample means", description: "각 변수의 reference sample 평균이다." },

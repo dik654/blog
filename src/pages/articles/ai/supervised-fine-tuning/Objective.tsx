@@ -18,11 +18,11 @@ export default function Objective() {
         question="한 demonstration에서 어떤 next-token prediction만 SFT objective에 포함하는가?"
         idea={<>전체 token sequence의 conditional NLL을 계산하되 response target 위치에만 mask 1을 두고, 유효 target 수로 나누어 sample 길이에 따른 scale을 통제한다.</>}
         formula={String.raw`\begin{aligned}M&=\sum_{t=1}^{T}m_t\\[2pt]\mathcal L_{\mathrm{SFT}}&=-\frac1M\sum_{t=1}^{T}m_t\log\pi_\theta(y_t\mid y_{<t})\end{aligned}`}
-        annotatedFormula={String.raw`\begin{aligned}M&=\underbrace{\sum_{t=1}^{T}m_t}_{\text{채점할 response token 수}}\\[2pt]\mathcal L_{\mathrm{SFT}}&=-\underbrace{\frac1M}_{\text{길이 scale 통제}}\sum_{t=1}^{T}\underbrace{m_t}_{\text{prompt면 0}}\underbrace{\log\pi_\theta(y_t\mid y_{<t})}_{\text{정답 다음 token 확률}}\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}M&=\underbrace{\sum_{t=1}^{T}m_t}_{\text{채점할 response token 수}}\\[2pt]\mathcal L_{\mathrm{SFT}}&=-\underbrace{\frac1M}_{\text{길이 scale 통제}}\sum_{t=1}^{T}\underbrace{m_t}_{\text{prompt면 0}}\underbrace{\log\pi_\theta(y_t\mid y_{<t})}_{\text{정답 다음 token 확률}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}M=\underbrace{\sum_{t=1}^{T}m_t}_{\substack{\text{채점할 response}\\[2pt]\text{token 수}}}\\[8pt]\mathcal L_{\mathrm{SFT}}=-\underbrace{\frac1M}_{\substack{\text{길이 scale}\\[2pt]\text{통제}}}\\[8pt]\sum_{t=1}^{T}\underbrace{m_t}_{\substack{\text{prompt면}\\[2pt]\text{0}}}\underbrace{\log\pi_\theta(y_t\mid y_{<t})}_{\substack{\text{정답 다음}\\[2pt]\text{token 확률}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\sum_{t=1}^{T}m_t`, annotation: ["response target 위치만 1로 세고", "prompt·padding은 0으로 뺀다"] },
           { expression: String.raw`\log\pi_\theta(y_t\mid y_{<t})`, annotation: ["실제 prefix를 넣고 다음 실제 token에", "둔 확률의 log (teacher forcing)", "prompt도 context로는 남는다"] },
-          { expression: String.raw`-\frac1M\sum_{t=1}^{T}m_t\log\pi_\theta(y_t\mid y_{<t})`, annotation: ["response token의 NLL만 더해", "유효 target 수 M으로 나눈 평균"] },
+          { expression: String.raw`-\frac1M{\sum_{t=1}^{T}}m_t\log\pi_\theta(y_t\mid y_{<t})`, annotation: ["response token의 NLL만 더해", "유효 target 수 M으로 나눈 평균"] },
         ]}
         terms={[
           { symbol: "\\pi_\\theta", name: "language-model policy", description: "Prefix를 조건으로 다음 token probability를 낸다." },

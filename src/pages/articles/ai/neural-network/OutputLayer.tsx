@@ -49,7 +49,7 @@ export default function OutputLayer() {
           </>
         }
         formula={String.raw`p=\sigma(z)=\frac{1}{1+e^{-z}},\qquad \mathcal L=-\left[y\log p+(1-y)\log(1-p)\right]`}
-        annotatedFormula={String.raw`\underbrace{p}_{\text{정답 1의 비율}}=\underbrace{\frac{1}{1+e^{-z}}}_{\text{로짓을 0과 1 사이로 압축}},\qquad \underbrace{\mathcal L}_{\text{자료 한 건의 손실}}=-\left[\underbrace{y\log p}_{y=1\text{일 때}}+\underbrace{(1-y)\log(1-p)}_{y=0\text{일 때}}\right]`}
+        annotatedFormula={String.raw`\begin{gathered}\underbrace{p}_{\text{정답 1의 비율}}=\underbrace{\frac{1}{1+e^{-z}}}_{\text{로짓을 0과 1 사이로 압축}},\\[15pt]\underbrace{\mathcal L}_{\text{자료 한 건의 손실}}=-\left[\underbrace{y\log p}_{y=1\text{일 때}}+\underbrace{(1-y)\log(1-p)}_{y=0\text{일 때}}\right]\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\underbrace{p}_{\text{정답 1의 비율}}=\underbrace{\frac{1}{1+e^{-z}}}_{\substack{\text{로짓을 0과 1}\\[2pt]\text{사이로 압축}}},\\[10pt]\underbrace{\mathcal L}_{\substack{\text{자료 한 건의}\\[2pt]\text{손실}}}=-\Bigl[\underbrace{y\log p}_{y=1\text{일 때}}\\[8pt]+\underbrace{(1-y)\log(1-p)}_{y=0\text{일 때}}\Bigr]\end{gathered}`}
         operations={[
           {
             expression: String.raw`\frac{1}{1+e^{-z}}`,
@@ -119,7 +119,7 @@ export default function OutputLayer() {
           </>
         }
         formula={String.raw`p_k=\frac{e^{z_k}}{\sum_{j=1}^{K}e^{z_j}},\qquad \mathcal L=-\log p_y`}
-        annotatedFormula={String.raw`\underbrace{p_k}_{k\text{번째 답의 확률}}=\frac{\overbrace{e^{z_k}}^{k\text{번째 양수 점수}}}{\underbrace{\sum_{j=1}^{K}e^{z_j}}_{\text{모든 점수의 합}}},\qquad \underbrace{\mathcal L}_{\text{손실}}=\underbrace{-\log p_y}_{\text{정답 y에 준 확률을 채점}}`}
+        annotatedFormula={String.raw`\underbrace{p_k}_{k\text{번째 답의 확률}}=\frac{\overbrace{e^{z_k}}^{k\text{번째 양수 점수}}}{\underbrace{\sum_{j=1}^{K}e^{z_j}}_{\text{모든 점수의 합}}},\qquad \underbrace{\mathcal L}_{\text{손실}}=\underbrace{-\log p_y}_{\text{정답 y에 준 확률을 채점}}`} mobileFormula={String.raw`\begin{gathered}\underbrace{p_k}_{k\text{번째 답의 확률}}=\frac{\overbrace{e^{z_k}}^{k\text{번째 양수 점수}}}{\underbrace{\sum_{j=1}^{K}e^{z_j}}_{\text{모든 점수의 합}}},\\[16pt]\underbrace{\mathcal L}_{\text{손실}}=\underbrace{-\log p_y}_{\substack{\text{정답 y에 준}\\[2pt]\text{확률을 채점}}}\end{gathered}`}
         operations={[
           {
             expression: String.raw`e^{z_k}`,

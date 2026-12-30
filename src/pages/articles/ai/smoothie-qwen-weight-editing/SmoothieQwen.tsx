@@ -64,10 +64,11 @@ export default function SmoothieQwen() {
         }
         formula={String.raw`S(r)=1-(1-m)\frac{\log\!\left(1+(s-1)r\right)}{\log s}`}
         annotatedFormula={String.raw`\underbrace{S(r)}_{\text{lm\_head 행 배율}}=1-\underbrace{(1-m)}_{\text{최대로 깎을 폭}}\underbrace{\frac{\log\!\left(1+(s-1)r\right)}{\log s}}_{\text{risk 0→1을 0→1로 휜 곡선}}`}
+        mobileFormula={String.raw`\begin{gathered}\underbrace{S(r)}_{\substack{\text{lm\_head 행}\\[2pt]\text{배율}}}=1-\\[8pt]\underbrace{(1-m)}_{\substack{\text{최대로}\\[2pt]\text{깎을 폭}}}\underbrace{\frac{\log\!\left(1+(s-1)r\right)}{\log s}}_{\substack{\text{risk 0→1을}\\[2pt]\text{0→1로 휜 곡선}}}\end{gathered}`}
         operations={[
           { expression: String.raw`\frac{\log\!\left(1+(s-1)r\right)}{\log s}`, annotation: ["r=0이면 0, r=1이면 1인 log 곡선", "s가 클수록 중간 risk에서 빨리 커짐", "s=10, r=0.5면 log 5.5/log 10≈0.74"] },
           { expression: String.raw`(1-m)`, annotation: ["risk 1인 token도 m만큼은 남기므로", "깎을 수 있는 최대 폭은 1−m", "m=0.5면 최대 절반까지"] },
-          { expression: String.raw`1-(1-m)\frac{\log\!\left(1+(s-1)r\right)}{\log s}`, annotation: ["1 − 0.5·0.74 ≈ 0.630", "가장 위험한 token도 weight가 0은 아님"] },
+          { expression: String.raw`\begin{gathered}1-\\[8pt](1-m)\frac{\log\!\left(1+(s-1)r\right)}{\log s}\end{gathered}`, annotation: ["1 − 0.5·0.74 ≈ 0.630", "가장 위험한 token도 weight가 0은 아님"] },
         ]}
         terms={[
           { symbol: "r", name: "risk score", description: "token이 목표 문자군을 직접 포함하거나 조합해 만들 가능성을 0에서 1 사이로 근사한 값이다." },

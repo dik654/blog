@@ -118,7 +118,7 @@ export default function Training({
           </>
         }
         formula={String.raw`p'_{\text{ref}} = p_{\text{ref}} - \text{duration}_{\text{ref}} - \Delta t`}
-        annotatedFormula={String.raw`p'_{\text{ref}} = \underbrace{p_{\text{ref}}}_{\text{target과 같은 계산}} - \underbrace{\text{duration}_{\text{ref}}}_{\text{reference 마지막 위치}} - \underbrace{\Delta t}_{\text{한 frame 간격}}`}
+        annotatedFormula={String.raw`p'_{\text{ref}} = \underbrace{p_{\text{ref}}}_{\text{target과 같은 계산}} - \underbrace{\text{duration}_{\text{ref}}}_{\text{reference 마지막 위치}} - \underbrace{\Delta t}_{\text{한 frame 간격}}`} mobileFormula={String.raw`\begin{gathered}p'_{\text{ref}} = \underbrace{p_{\text{ref}}}_{\substack{\text{target과 같은}\\[2pt]\text{계산}}}\\[8pt]- \underbrace{\text{duration}_{\text{ref}}}_{\substack{\text{reference}\\[2pt]\text{마지막 위치}}} - \underbrace{\Delta t}_{\substack{\text{한 frame}\\[2pt]\text{간격}}}\end{gathered}`}
         operations={[
           { expression: String.raw`p_{\text{ref}} - \text{duration}_{\text{ref}} - \Delta t`, annotation: ["보통 위치에서 마지막 위치와 Δt를 빼", "reference block 전체를 t=0인 target보다", "확실히 이전 시점으로 민다"] },
         ]}

@@ -190,7 +190,7 @@ export default function RegionAgnosticInferenceRoutingArticle() {
           question="여섯 번 고르는 데 쓰는 시간은 첫 토큰까지의 시간 중 얼마일까?"
           idea="첫 토큰까지의 시간을 고르는 시간과 만드는 시간으로 나눈다. 앞의 다섯 단계는 후보를 자르는 일이라 각각 밀리초 단위로 끝나고, 마지막 단계에서 엔진 큐에 기다렸다가 prefill을 계산한다. 두 덩어리의 크기가 두 자릿수 차이라서, 라우팅을 더 정교하게 만들기보다 큐 대기를 줄이는 쪽이 첫 토큰을 훨씬 많이 당긴다."
           formula={String.raw`\mathrm{TTFT} = \underbrace{\textstyle\sum_{k=1}^{5} d_k}_{\text{고르는 시간}} + \underbrace{w_{\text{queue}} + t_{\text{prefill}}}_{\text{만드는 시간}}`}
-          annotatedFormula={String.raw`\mathrm{TTFT} = \underbrace{\textstyle\sum_{k=1}^{5} d_k}_{\text{후보를 자르는 다섯 단계}} + \underbrace{w_{\text{queue}}}_{\text{부하가 정하는 항}} + \underbrace{t_{\text{prefill}}}_{\text{캐시 적중이 정하는 항}}`}
+          annotatedFormula={String.raw`\mathrm{TTFT} = \underbrace{\textstyle\sum_{k=1}^{5} d_k}_{\text{후보를 자르는 다섯 단계}} + \underbrace{w_{\text{queue}}}_{\text{부하가 정하는 항}} + \underbrace{t_{\text{prefill}}}_{\text{캐시 적중이 정하는 항}}`} mobileFormula={String.raw`\begin{gathered}\mathrm{TTFT} = \underbrace{\textstyle\sum_{k=1}^{5} d_k}_{\substack{\text{후보를 자르는}\\[2pt]\text{다섯 단계}}}\\[8pt]{}+ \underbrace{w_{\text{queue}}}_{\text{부하가 정하는 항}}\\[8pt]{}+ \underbrace{t_{\text{prefill}}}_{\text{캐시 적중이 정하는 항}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\textstyle\sum_{k=1}^{5} d_k`,

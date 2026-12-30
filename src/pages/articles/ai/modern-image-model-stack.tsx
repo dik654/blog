@@ -76,7 +76,7 @@ export default function ModernImageModelStackArticle() {
 \frac{dz_t}{dt}&=\underbrace{v_\theta(z_t,t,c)}_{\substack{\text{현재 latent·time·condition에서}\text{이동할 방향을 DiT가 예측}}}\\
 z_0&=\underbrace{\operatorname{Solve}(z_1,v_\theta,c)}_{\text{noise에서 data latent까지 반복 적분}}\\
 \hat x&=\underbrace{D(z_0)}_{\text{마지막 latent를 pixel로 복원}}
-\end{aligned}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\frac{dz_t}{dt}=\underbrace{v_\theta(z_t,t,c)}_{\substack{\text{현재 latent·time·condition에서}\\[2pt]\text{이동할 방향을 DiT가 예측}}}\\[9pt]z_0=\underbrace{\operatorname{Solve}(z_1,v_\theta,c)}_{\substack{\text{noise에서 data latent까지}\\[2pt]\text{반복 적분}}}\\[9pt]\hat x=\underbrace{D(z_0)}_{\substack{\text{마지막 latent를}\\[2pt]\text{pixel로 복원}}}\end{gathered}`}
           operations={[
             { expression: String.raw`v_\theta(z_t,t,c)`, annotation: ["현재 latent와 조건을 결합해", "한 sampling step의 이동 방향 예측"] },
             { expression: String.raw`\operatorname{Solve}(z_1,v_\theta,c)`, annotation: ["network prediction을 여러 time에 누적해", "terminal noise에서 생성 latent 계산"] },

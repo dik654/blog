@@ -138,7 +138,7 @@ export default function LlmGatewayAndModelRoutingArticle() {
           question="Cascade는 싼 model을 언제까지 믿고 언제 다음 model로 넘어갈까?"
           idea="단계마다 응답에 확신도를 매겨 threshold보다 낮으면 다음 단계로 넘어가고, 넘어갈 때마다 그 단계의 비용이 더 든다고 본다."
           formula={String.raw`\text{stage } i \text{ 채택} \iff \mathrm{conf}(y_i)\ge\theta_i \ \text{ or } \ i=L,\quad C=\sum_{i=1}^{k}c_i`}
-          annotatedFormula={String.raw`\underbrace{\text{stage } i \text{ 채택} \iff \mathrm{conf}(y_i)\ge\theta_i \ \text{ or } \ i=L}_{\text{확신도가 기준을 넘거나 마지막 단계면 멈춤}},\quad \underbrace{C=\sum_{i=1}^{k}c_i}_{\text{실제로 호출한 단계까지의 비용 합}}`}
+          annotatedFormula={String.raw`\begin{gathered}\underbrace{\text{stage } i \text{ 채택} \iff \mathrm{conf}(y_i)\ge\theta_i \ \text{ or } \ i=L}_{\text{확신도가 기준을 넘거나 마지막 단계면 멈춤}},\\[8pt] \underbrace{C=\sum_{i=1}^{k}c_i}_{\text{실제로 호출한 단계까지의 비용 합}}\end{gathered}`} mobileFormula={String.raw`\begin{gathered}\underbrace{\begin{gathered}\text{stage } i \text{ 채택}\\[8pt]\iff \mathrm{conf}(y_i)\ge\theta_i\\[8pt]\ \text{ or } \ i=L\end{gathered}}_{\substack{\text{확신도가 기준을 넘거나}\\[2pt]\text{마지막 단계면 멈춤}}},\\[8pt]\underbrace{C=\sum_{i=1}^{k}c_i}_{\substack{\text{실제로 호출한 단계까지의}\\[2pt]\text{비용 합}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\mathrm{conf}(y_i)\ge\theta_i`, annotation: ["단계 i model의 응답 확신도가", "그 단계의 threshold 이상인지 비교한다."] },
             { expression: String.raw`i=L`, annotation: ["더 넘어갈 다음 model이 없는", "마지막 단계인지 확인한다."] },

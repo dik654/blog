@@ -50,7 +50,7 @@ export default function Topology() {
               = \frac{cN(N-1)}{2} \\
             P_{\mathrm{node}} &= c(N-1) \le 8
           \end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned} E_{\mathrm{cable}} &= \underbrace{c}_{\text{pair당 cable}}\underbrace{\binom{N}{2}}_{\text{node pair 수}} = \frac{cN(N-1)}{2} \\ P_{\mathrm{node}} &= \underbrace{c(N-1)}_{\text{node당 사용 port}} \underbrace{\le 8}_{\text{OSFP port 8개}} \end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned} E_{\mathrm{cable}} &= \underbrace{c}_{\text{pair당 cable}}\underbrace{\binom{N}{2}}_{\text{node pair 수}} = \frac{cN(N-1)}{2} \\ P_{\mathrm{node}} &= \underbrace{c(N-1)}_{\text{node당 사용 port}} \underbrace{\le 8}_{\text{OSFP port 8개}} \end{aligned}`} mobileFormula={String.raw`\begin{gathered}E_{\mathrm{cable}} = \underbrace{c}_{\substack{\text{pair당}\\[2pt]\text{cable}}}\;\underbrace{\binom{N}{2}}_{\substack{\text{node pair}\\[2pt]\text{수}}}\\[8pt]= \frac{cN(N-1)}{2}\\[11pt]P_{\mathrm{node}} = \underbrace{c(N-1)}_{\substack{\text{node당 사용}\\[2pt]\text{port}}}\;\underbrace{\le 8}_{\substack{\text{OSFP port}\\[2pt]\text{8개}}}\end{gathered}`}
           operations={[
           { expression: String.raw`c\binom{N}{2}`, annotation: ["full mesh의 node pair 수 N choose 2에", "pair마다 놓는 cable c개를 곱한다", "node 수의 제곱에 가깝게 늘어난다"] },
           { expression: String.raw`c(N-1) \le 8`, annotation: ["한 node는 나머지 N−1개 node마다 port c개", "node당 OSFP port는 8개를 넘지 못해", "8 node면 c=1, peer당 800G 한 개가 상한"] },
