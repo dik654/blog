@@ -12,25 +12,25 @@ export const postCodeRefs: Record<string, CodeRef> = {
       {
         lines: [32, 37],
         color: "sky",
-        note: "generate_window_post_with_vanilla — 바닐라 증명 → SNARK",
+        note: "generate_window_post_with_vanilla는 기본 증명을 받아 SNARK를 만든다.",
       },
       {
         lines: [44, 47],
         color: "emerald",
-        note: "randomness/prover_id를 Hasher::Domain으로 변환",
+        note: "randomness와 prover_id를 Hasher::Domain으로 변환한다.",
       },
       {
         lines: [60, 62],
         color: "amber",
-        note: "FallbackPoStCompound::setup + Groth16 파라미터 로드",
+        note: "FallbackPoStCompound::setup을 호출하고 Groth16 매개변수를 읽는다.",
       },
       {
         lines: [72, 77],
         color: "violet",
-        note: "PublicInputs 조립 — randomness, prover_id, sectors",
+        note: "randomness, prover_id, sectors로 PublicInputs를 구성한다.",
       },
     ],
-    desc: "WindowPoSt SNARK 생성 함수입니다. 바닐라 증명(Merkle 포함 증명)을 받아 FallbackPoStCompound를 통해 Groth16 증명으로 변환합니다.",
+    desc: "WindowPoSt의 SNARK를 만드는 함수다. 기본 증명인 머클 포함 증명을 받아 FallbackPoStCompound를 통해 Groth16 증명으로 변환한다.",
   },
 
   "fallback-vanilla": {
@@ -47,12 +47,12 @@ export const postCodeRefs: Record<string, CodeRef> = {
       {
         lines: [39, 47],
         color: "emerald",
-        note: "PublicParams — PoSt 검증 파라미터",
+        note: "PublicParams에 PoSt 검증 매개변수를 담는다.",
       },
       {
         lines: [50, 53],
         color: "amber",
-        note: "ChallengeRequirements — 최소 챌린지 수 (파티션 합산)",
+        note: "ChallengeRequirements로 파티션 전체에 필요한 최소 검사 수를 정한다.",
       },
       {
         lines: [71, 80],
@@ -60,6 +60,6 @@ export const postCodeRefs: Record<string, CodeRef> = {
         note: "PublicInputs — randomness, prover_id, sectors, partition k",
       },
     ],
-    desc: "PoSt 바닐라 증명의 핵심 타입입니다. SetupParams로 섹터 크기/챌린지 수를 설정하고, PublicInputs가 체인 랜덤성과 섹터 목록을 전달합니다.",
+    desc: "PoSt의 기본 증명에 쓰는 자료형이다. SetupParams로 섹터 크기와 검사 수를 정한다. PublicInputs는 체인에서 얻은 난수와 섹터 목록을 전달한다.",
   },
 };

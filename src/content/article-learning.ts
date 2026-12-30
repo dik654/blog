@@ -106859,26 +106859,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/drand": {
     entryLevel: true,
     entryNote:
-      "온라인 추첨 서버 한 대가 난수를 고르면 결과를 미리 보거나 다시 뽑을 수 있다는 문제부터 시작합니다. n=5, t=3의 미래 round 42를 결과 전에 고정하고, shares가 모여 signature가 된 뒤 앱이 검증해 쓰는 한 흐름을 따라갑니다.",
+      "추첨 서버가 한 대뿐이면 운영자가 결과를 먼저 보거나 다시 뽑았는지 참가자가 알기 어렵다. 노드 5개 중 3개가 참여하는 예시(n=5, t=3)에서 결과가 나오기 전에 42회차를 정한다. 부분 서명이 모인 뒤 앱이 공동 서명을 확인하고 난수를 쓰는 과정까지 살펴본다.",
     coreIdea:
-      "drand는 DKG key shares로 scheme이 정한 round message의 unique threshold BLS signature를 만들고, 클라이언트가 pinned chain identity·expected round·signature와 SHA-256(signature)를 검증하게 합니다. 앱은 결과를 보기 전에 미래 round를 고정해야 공정한 소비까지 완성됩니다.",
+      "drand의 노드들은 분산 키 생성(DKG)으로 얻은 각자의 몫을 써서 같은 회차 메시지에 서명한다. 문턱값만큼 모인 부분 서명을 합치면 BLS 서명 하나로 정해진다. 앱은 미리 정한 체인과 회차가 맞는지 확인하고 서명을 검증한 뒤 SHA-256(signature)로 난수를 계산한다. 공정한 추첨을 위해서는 결과가 나오기 전에 쓸 회차부터 정해야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "drand-threshold-bls-round-signature",
-        role: "Partial shares와 unique recovered signature를 연결합니다.",
+        role: "같은 회차의 부분 서명들이 모여 하나의 공동 서명이 되는 과정을 본다.",
       },
       {
         id: "drand-chain-hash-round-binding",
-        role: "Network·round·previous signature replay를 막습니다.",
+        role: "다른 네트워크나 지난 회차의 응답이 섞이지 않도록 회차와 필요한 경우 직전 서명을 확인한다.",
       },
       {
         id: "drand-randomness-consumer-release-gate",
-        role: "Consumer verification·outage·freshness 경계를 정합니다.",
+        role: "앱이 응답을 확인하는 방법과 지연이나 중단이 생기면 언제 사용을 멈출지 정한다.",
       },
       {
         id: "drand-future-round-commit-boundary",
-        role: "결과를 보기 전 미래 round를 고정하고 애플리케이션 domain과 영수증을 결속합니다.",
+        role: "결과가 나오기 전에 회차를 고른다. 어떤 용도로 값을 썼는지 확인할 수 있도록 앱의 표지와 검증 기록을 남긴다.",
       },
     ],
     conceptExplanations: [
@@ -106886,51 +106886,51 @@ export const ARTICLE_LEARNING: Readonly<
         id: "drand-threshold-bls-round-signature",
         sectionId: "threshold-round",
         intuition:
-          "n nodes 중 t개 이상이 같은 message에 서명하면 하나의 signature를 복원합니다.",
+          "노드 n개 중 t개 이상이 같은 메시지에 부분 서명을 하면 공동 서명 하나로 합칠 수 있다.",
         workedExample:
-          "n=5,t=3이면 shares 1,3,5로 복원할 수 있지만 2개로는 못 합니다.",
+          "n=5, t=3일 때 1번과 3번, 5번의 부분 서명을 합치면 된다. 2개만 모이면 아직 쓸 수 없다.",
         boundary:
-          "DKG honesty/liveness와 BLS subgroup/hash-to-curve assumptions가 필요합니다.",
+          "분산 키 생성(DKG)이 전제한 수의 정직한 참여자가 응답해야 한다. BLS가 정한 부분군과 해시를 곡선 위의 점으로 바꾸는 규칙도 지켜야 한다.",
         counterexample:
-          "서로 다른 round partial signatures를 섞으면 같은 message의 threshold signature가 아닙니다.",
+          "회차가 다르면 메시지도 다르다. 서로 다른 회차에 받은 부분 서명을 한 회차의 서명으로 합칠 수 없다.",
       },
       {
         id: "drand-chain-hash-round-binding",
         sectionId: "verification",
         intuition:
-          "Random bytes만 받지 않고 어느 chain과 round의 signature인지 검증합니다.",
+          "공개된 난수를 쓰기 전에 어느 체인의 몇 회차에 딸린 서명인지 확인한다.",
         workedExample:
-          "Chain hash C, round 42, previous signature를 signed message와 API response에 결속합니다.",
+          "체인 해시 C로 확인한 공개 키를 쓴다. 연결형은 직전 서명과 42회차로 메시지를 구성해 중계 서버가 보낸 서명을 검증한다.",
         boundary:
-          "Chained/unchained schemes의 message rule과 genesis/period를 혼용하지 않습니다.",
+          "연결형과 독립형의 메시지 규칙을 구분한다. 회차를 계산할 때도 같은 체인의 시작 시각과 주기를 쓴다.",
       },
       {
         id: "drand-randomness-consumer-release-gate",
         sectionId: "release",
-        intuition: "Signature 검증 뒤 application domain으로 다시 hash합니다.",
+        intuition: "서명을 검증한 뒤 앱의 용도를 표시하는 값과 함께 해시한다.",
         workedExample:
-          "Lottery-v1||chain||round||signature를 hash해 다른 app과 randomness를 분리합니다.",
+          "Lottery-v1||chain||round||signature를 해시하면 같은 비콘을 쓰는 다른 앱과 추첨용 값을 구분할 수 있다.",
         boundary:
-          "Beacon availability와 application fairness/commit timing은 별도입니다.",
+          "비콘이 제때 오는지와 앱이 공정하게 회차를 미리 정했는지는 따로 확인한다.",
       },
       {
         id: "drand-future-round-commit-boundary",
         sectionId: "release",
         intuition:
-          "유효한 난수 여러 개 중 결과를 본 뒤 하나를 고르면 beacon이 정직해도 앱은 편향됩니다.",
+          "운영자가 유효한 값 여러 개를 본 다음 하나를 고를 수 있다면 비콘이 약속대로 동작해도 추첨이 한쪽에 유리해질 수 있다.",
         workedExample:
-          "현재 round 40에서 참가 마감 전에 chain C의 round 42를 쓰겠다고 기록하고, 검증 뒤 Lottery-v1 domain으로 hash합니다.",
+          "지금은 40회차다. 참가 신청을 마감하기 전에 체인 C의 42회차를 쓰겠다고 기록한다. 검증을 마치면 용도 표지 Lottery-v1을 넣어 해시한다.",
         boundary:
-          "Round 선택 시각, 참가 마감, 허용 지연과 실패 정책은 drand signature가 대신 증명하지 않습니다.",
+          "drand의 서명만으로 회차를 고른 시각과 참가 마감, 허용할 지연과 실패 시 처리 규칙을 알 수는 없다.",
         counterexample:
-          "Round 42와 43을 본 뒤 원하는 당첨자가 나오는 값을 고르면 두 beacon이 모두 valid여도 공정하지 않습니다.",
+          "42회차와 43회차의 값을 본 뒤 원하는 사람이 당첨되는 쪽을 고르면 두 비콘이 모두 유효해도 공정하지 않다.",
       },
     ],
     conceptStages: [
       {
         label: "00 왜 분산하나",
         relation:
-          "한 서버가 미래 난수를 고르거나 다시 뽑는 문제를 먼저 확인합니다.",
+          "서버 한 대에서 운영자가 결과를 미리 보거나 다시 뽑을 수 있으면 무엇이 문제인지 살펴본다.",
         concepts: [
           "bls-pairing-verification",
           "vdf-sequential-evaluation-fast-verification",
@@ -106938,13 +106938,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 문턱 모으기",
-        relation: "같은 round shares를 unique signature로 복원합니다.",
+        relation: "같은 회차에 받은 부분 서명을 합쳐 공동 서명 하나를 만든다.",
         concepts: ["drand-threshold-bls-round-signature"],
       },
       {
         label: "02 받은 값 검증",
         relation:
-          "Pinned chain과 expected round에 signature와 derived randomness를 결속합니다.",
+          "미리 정한 체인과 회차로 서명을 검증하고 그 서명으로 난수를 다시 계산한다.",
         concepts: [
           "drand-chain-hash-round-binding",
           "hash-canonical-bit-byte-input",
@@ -106953,7 +106953,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 공정하게 사용",
         relation:
-          "미래 round commit, freshness·domain과 fail-closed 정책을 release합니다.",
+          "앞으로 쓸 회차와 허용할 지연, 용도 표지를 정한다. 확인에 실패하면 추첨을 멈춘다.",
         concepts: [
           "drand-randomness-consumer-release-gate",
           "drand-future-round-commit-boundary",
@@ -106963,74 +106963,74 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "n=5,t=3에서 충분한 share 수를 설명하세요.",
+        question: "n=5, t=3일 때 몇 개의 부분 서명이 있어야 하는가?",
         answerChecklist: [
-          "three or more",
-          "two insufficient",
-          "same round message",
-          "interpolation",
+          "서로 다른 노드 3개 이상이 낸 부분 서명이 필요하다.",
+          "2개만으로는 문턱값에 못 미친다.",
+          "모두 같은 회차의 동일한 메시지에 서명해야 한다.",
+          "부분 서명을 보간해 하나의 공동 서명을 얻는다.",
         ],
         requiredConcepts: ["drand-threshold-bls-round-signature"],
         sectionId: "threshold-round",
       },
       {
         level: "basic",
-        question: "Threshold BLS round 흐름을 쓰세요.",
+        question: "키를 만들 때부터 BLS 공동 서명 하나를 확인할 때까지 어떤 단계를 거치는가?",
         answerChecklist: [
-          "DKG",
-          "partial signatures",
-          "threshold",
-          "recover",
-          "pairing verify",
+          "분산 키 생성(DKG)으로 공동 공개 키와 노드별 키 조각을 준비한다.",
+          "각 노드가 같은 회차 메시지에 부분 서명을 한다.",
+          "서로 다른 노드의 유효한 서명이 문턱값만큼 모일 때까지 기다린다.",
+          "그 서명들을 합쳐 회차별 공동 서명을 만든다.",
+          "공동 공개 키로 BLS 서명을 검증한다. 이때 페어링을 이용한다.",
         ],
         requiredConcepts: ["drand-threshold-bls-round-signature"],
         sectionId: "threshold-round",
       },
       {
         level: "basic",
-        question: "Chain info에 필요한 항목을 쓰세요.",
+        question: "사용할 체인을 정할 때 어떤 정보를 기록해야 하는가?",
         answerChecklist: [
-          "public key",
-          "period",
-          "genesis",
-          "chain hash",
-          "scheme",
+          "서명을 확인할 공동 공개 키를 기록한다.",
+          "회차 간격을 정하는 주기를 기록한다.",
+          "시간을 회차로 바꿀 기준인 시작 시각을 확인한다.",
+          "체인을 구분할 해시를 확인한다.",
+          "회차 메시지를 만들 때 따를 서명 방식을 기록한다.",
         ],
         requiredConcepts: ["drand-chain-hash-round-binding"],
         sectionId: "verification",
       },
       {
         level: "basic",
-        question: "Round replay를 어떻게 막나요?",
+        question: "이미 지난 회차의 응답을 다시 받았을 때 앱은 어떻게 구분하는가?",
         answerChecklist: [
-          "round in message",
-          "expected round",
-          "chain hash",
-          "signature verify",
+          "회차 번호가 서명할 메시지에 들어간다.",
+          "앱이 약속한 회차와 실제로 받은 회차를 대조한다.",
+          "처음에 확인한 체인 해시를 기준으로 쓸 공개 키를 정한다.",
+          "그 회차의 메시지를 다시 만들어 받은 서명을 검증한다.",
         ],
         requiredConcepts: ["drand-chain-hash-round-binding"],
         sectionId: "verification",
       },
       {
         level: "basic",
-        question: "Signature와 randomness를 구분하세요.",
+        question: "공동 서명과 공개 난수는 어떻게 다른가?",
         answerChecklist: [
-          "signature verified artifact",
-          "hash derivation",
-          "domain separation",
-          "public bytes",
+          "공동 서명은 공개 키로 검증할 수 있는 기록이다.",
+          "서명을 확인한 뒤 그 바이트열의 SHA-256을 계산하면 비콘의 난수가 된다.",
+          "앱에서 쓸 때는 용도 표지를 넣어 다른 앱과 값을 구별한다.",
+          "공개된 난수는 누구나 읽을 수 있다.",
         ],
         requiredConcepts: ["drand-randomness-consumer-release-gate"],
         sectionId: "release",
       },
       {
         level: "basic",
-        question: "VDF와 threshold beacon을 구분하세요.",
+        question: "검증 가능한 지연 함수(VDF)와 문턱값을 쓰는 비콘은 각각 무엇을 기다리는가?",
         answerChecklist: [
-          "sequential delay",
-          "committee threshold",
-          "liveness assumptions",
-          "different threats",
+          "검증 가능한 지연 함수는 순서대로 계산을 마칠 때까지 기다린다.",
+          "문턱 방식은 서로 다른 참여자가 정해진 수만큼 응답할 때까지 기다린다.",
+          "두 방식은 계산이 끝나거나 응답이 모이기 위해 필요한 조건이 다르다.",
+          "계산에 걸리는 시간과 참여 노드의 가용성을 구분해 살펴본다.",
         ],
         requiredConcepts: [
           "vdf-sequential-evaluation-fast-verification",
@@ -107040,39 +107040,39 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Mixed-round shares 반례를 설명하세요.",
+        question: "서로 다른 회차의 부분 서명을 섞으면 왜 쓸 수 없는가?",
         answerChecklist: [
-          "different messages",
-          "cannot interpolate valid signature",
-          "round bind",
-          "reject",
+          "회차가 다르면 서명할 메시지가 달라진다.",
+          "서로 다른 메시지의 부분 서명을 보간해 한 회차의 유효한 공동 서명으로 쓸 수 없다.",
+          "각 부분 서명이 어느 회차에 속하는지 확인한다.",
+          "회차가 일치하지 않는 부분 서명은 사용하지 않는다.",
         ],
         requiredConcepts: ["drand-threshold-bls-round-signature"],
         sectionId: "threshold-round",
       },
       {
         level: "advanced",
-        question: "Chained와 unchained profile 혼용 위험을 설명하세요.",
+        question: "연결형과 독립형을 구별하지 않으면 어느 단계에서 문제가 생기는가?",
         answerChecklist: [
-          "previous signature",
-          "message rule",
-          "scheme id",
-          "chain hash",
-          "replay",
+          "연결형에서는 직전 서명도 메시지에 넣는다.",
+          "독립형에서는 회차 번호로 메시지를 만든다.",
+          "체인 정보에서 서명 방식의 식별자를 확인한다.",
+          "처음 정한 체인 해시와 맞는 정보인지 확인한다.",
+          "지난 응답을 다시 받았을 때도 약속한 회차와 대조한다.",
         ],
         requiredConcepts: ["drand-chain-hash-round-binding"],
         sectionId: "verification",
       },
       {
         level: "advanced",
-        question: "Consumer outage/freshness policy를 설계하세요.",
+        question: "응답이 늦거나 중계 서버가 멈췄을 때 앱은 어떻게 처리해야 하는가?",
         answerChecklist: [
-          "expected round",
-          "clock skew",
-          "last verified",
-          "fail closed",
-          "fallback explicit",
-          "no unverified bytes",
+          "추첨에 쓸 회차를 먼저 정한다.",
+          "시계 차이와 허용할 지연을 미리 정한다.",
+          "마지막 검증 기록은 남기되 이전 값을 대신 쓰지 않는다.",
+          "약속한 시각까지 확인할 수 없으면 사용을 멈춘다.",
+          "다른 중계 서버를 쓸 수 있는지 등 대체 절차도 미리 기록한다.",
+          "어느 경로로 받더라도 검증하지 않은 값은 쓰지 않는다.",
         ],
         requiredConcepts: ["drand-randomness-consumer-release-gate"],
         sectionId: "release",
@@ -107080,13 +107080,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Round 42와 43을 본 뒤 유리한 값을 고르는 추첨이 왜 실패하는지 설명하세요.",
+          "42회차와 43회차 결과를 본 뒤 유리한 값을 골랐다. 왜 공정한 추첨이라고 할 수 없는가?",
         answerChecklist: [
-          "both beacons valid",
-          "post-reveal selection",
-          "future round commit",
-          "entry deadline",
-          "receipt",
+          "42회차와 43회차의 비콘이 모두 유효할 수 있다.",
+          "결과를 본 뒤 선택하면 운영자가 원하는 쪽을 고를 수 있다.",
+          "앞으로 공개될 회차를 사전에 한 번만 정한다.",
+          "참가 신청을 마감하기 전에 그 조건을 공개한다.",
+          "선택 시각, 체인, 회차와 검증 결과를 남겨 참가자가 대조할 수 있게 한다.",
         ],
         requiredConcepts: ["drand-future-round-commit-boundary"],
         sectionId: "release",
@@ -107097,38 +107097,38 @@ export const ARTICLE_LEARNING: Readonly<
         title: "drand cryptography specification",
         href: "https://docs.drand.love/docs/cryptography/",
         problem:
-          "Distributed randomness beacon의 DKG·round·verification interoperability",
+          "분산 난수 비콘에 참여하는 노드와 앱이 키 생성(DKG), 회차 계산과 검증 절차를 일치시켜야 한다.",
         contribution:
-          "Chain info와 threshold BLS protocol의 official specification 제공",
-        assumptions: "선택 network의 pinned chain info와 scheme version",
+          "공식 명세에서 체인 정보와 문턱값을 쓰는 BLS 서명 절차를 설명한다.",
+        assumptions: "선택한 네트워크의 체인 정보와 서명 방식의 버전을 미리 확인한다.",
         evidenceScope: "drand protocol/message/verification semantics",
         notClaim:
-          "Consumer fairness·availability·모든 deployment security를 자동 보장하지 않음",
+          "앱의 공정성, 비콘의 가동률, 개별 배포 환경의 안전성까지 보장하지는 않는다.",
         sectionId: "paper-drand-crypto",
       },
       {
         title: "drand-client beacon verification · commit 0370e7d",
         href: "https://github.com/drand/drand-client/blob/0370e7dd5c0f09685ffea290a81af2451e97700e/lib/beacon-verification.ts",
         problem:
-          "Relay response를 expected chain·round·scheme과 비교해야 합니다.",
+          "중계 서버의 응답을 미리 정한 체인과 회차, 서명 방식에 맞춰 확인해야 한다.",
         contribution:
-          "Round, derived randomness와 scheme별 BLS verification을 구현합니다.",
+          "회차를 확인하고 난수를 다시 계산하며 방식에 따라 BLS 서명을 검증하는 절차를 구현했다.",
         assumptions:
-          "Commit 0370e7d와 pinned chain hash/public key를 사용합니다.",
-        evidenceScope: "JavaScript client verification boundary입니다.",
-        notClaim: "Relay uptime·application fairness를 보장하지 않습니다.",
+          "커밋 0370e7d를 기준으로 체인 해시와 공개 키를 미리 정해 둔다.",
+        evidenceScope: "자바스크립트 클라이언트가 응답을 검증하는 단계까지 확인했다.",
+        notClaim: "중계 서버의 가동률이나 앱이 공정하게 추첨했는지까지 보장하지는 않는다.",
         sectionId: "paper-drand-client",
       },
       {
         title: "drand v2.1.8 · commit e8dd607",
         href: "https://github.com/drand/drand/tree/e8dd607147c676086312b21c22d923dd6a07209a",
-        problem: "DKG·beacon rounds와 public API를 daemon으로 연결해야 합니다.",
+        problem: "백그라운드에서 실행되는 데몬이 분산 키 생성(DKG)부터 회차별 비콘을 공개 API로 내보내기까지 맡는다.",
         contribution:
-          "Official Go source·protobuf·tests의 v2.1.8 snapshot을 제공합니다.",
-        assumptions: "Commit e8dd607과 chain/config/dependencies를 고정합니다.",
-        evidenceScope: "선택 commit의 daemon과 API behavior입니다.",
+          "v2.1.8의 공식 Go 소스와 protobuf 정의, 테스트를 함께 제공한다.",
+        assumptions: "커밋 e8dd607과 사용한 체인, 설정, 의존성 버전을 고정한다.",
+        evidenceScope: "이 커밋에서 데몬과 API가 어떻게 동작하는지 확인했다.",
         notClaim:
-          "모든 network uptime·consumer fairness·고정 latency를 보장하지 않습니다.",
+          "모든 네트워크의 가동률이나 앱의 공정성, 일정한 응답 시간을 보장하지는 않는다.",
         sectionId: "paper-drand-source",
       },
     ],
@@ -151387,39 +151387,39 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/avalanche-consensus": {
     entryLevel: false,
     entryNote:
-      "BFT 기초의 failure·safety·liveness와 finality 경계를 재사용하고, block A·B에 대한 한 노드의 표본 poll 상태만 확대합니다.",
+      "비잔틴 장애와 안전성, 진행성의 뜻을 바탕으로 블록 A와 B를 두고 한 노드가 어떻게 표를 세고 결정하는지 살핀다.",
     coreIdea:
-      "Avalanche Snow 계열은 AlphaPreference와 AlphaConfidence를 구분해 표본 응답을 preference와 연속 confidence로 바꾸며, Snowball의 누적 strength와 한 노드의 local decision을 network probabilistic safety와 분리합니다.",
+      "Avalanche의 Snow 계열은 선호 기준과 연속 성공 기준을 따로 둔다. 후보마다 쌓인 지지 횟수와 한 노드의 결정, 네트워크 전체가 서로 어긋난 결정을 피할 확률을 구분한다.",
     assumedKnowledge: [
       {
         id: "distributed-failure-model",
-        role: "정상·중단·Byzantine process와 message delay·loss를 구분하는 모델을 재사용합니다.",
+        role: "정상적으로 동작하는 노드와 멈춘 노드, 임의로 동작하는 비잔틴 노드를 구분한다. 메시지 지연과 유실도 따로 본다.",
       },
       {
         id: "consensus-safety-liveness",
-        role: "상충 결정 금지와 network 조건 회복 뒤 진행을 서로 다른 성질로 봅니다.",
+        role: "상충하는 결정을 막는 안전성과 통신 조건이 회복되면 결국 결정하는 진행성을 구분한다.",
       },
       {
         id: "consensus-finality-semantics-boundary",
-        role: "Local state의 종료와 network·application finality를 같은 말로 합치지 않습니다.",
+        role: "한 노드가 결정을 내린 때와 네트워크나 애플리케이션에서 결과를 확정한 때를 구분한다.",
       },
     ],
     introducedHere: [
       {
         id: "avalanche-random-subsample-poll",
-        role: "전체 validator set 대신 k개 표본에서 alpha threshold 응답을 집계합니다.",
+        role: "검증자 중 k명을 뽑고 같은 후보를 고른 응답 수가 기준에 닿았는지 확인한다.",
       },
       {
         id: "avalanche-snowflake-consecutive-confidence",
-        role: "같은 preference의 연속 성공 횟수와 beta 결정을 추적합니다.",
+        role: "같은 후보가 연속으로 성공한 횟수를 세고 beta에 닿으면 그 후보로 결정한다.",
       },
       {
         id: "avalanche-snowball-cumulative-preference",
-        role: "선택지별 누적 성공 poll 수로 더 오래 지지된 preference를 보존합니다.",
+        role: "후보마다 기준을 채운 조사 횟수를 누적해 더 자주 지지받은 후보를 선호한다.",
       },
       {
         id: "avalanche-local-decision-network-boundary",
-        role: "한 poll·한 노드의 local decision·network safety·liveness를 서로 다른 증거로 분리합니다.",
+        role: "한 번의 조사 결과와 한 노드의 결정을 구분한다. 네트워크 전체의 안전성과 진행성을 알려면 다른 근거도 필요하다.",
       },
     ],
     conceptExplanations: [
@@ -151427,56 +151427,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "avalanche-random-subsample-poll",
         sectionId: "sampling-poll",
         intuition:
-          "전체 회의를 열지 않고 작은 표본에서 preference를 바꿀 표와 confidence를 올릴 표를 따로 셉니다.",
+          "작은 표본에서 선호를 정할 때와 연속 성공을 셀 때 서로 다른 표 수 기준을 적용한다.",
         workedExample:
-          "k=5·AlphaPreference=3·AlphaConfidence=4에서 B 3표는 preference만 바꾸고 B 4표는 confidence도 올립니다.",
+          "k=5, AlphaPreference=3, AlphaConfidence=4라면 B가 3표를 얻을 때는 선호만 바뀐다. 4표를 얻으면 연속 횟수도 올라간다.",
         boundary:
-          "표본의 독립성·stake weight·응답 omission과 adversary model을 붙여야 하며 한 poll은 finality가 아닙니다.",
+          "한 번의 조사로 확정 여부를 알 수 없다. 표본의 독립성과 지분 가중치를 확인하고 응답 누락과 비잔틴 참여를 어떻게 가정했는지도 살핀다.",
         counterexample:
-          "항상 같은 다섯 peer만 고르면 random subsampling 분석과 다른 편향된 실행이 됩니다.",
+          "늘 같은 다섯 명에게만 물으면 표본이 편향돼 무작위로 다시 뽑는다는 가정이 성립하지 않는다.",
       },
       {
         id: "avalanche-snowflake-consecutive-confidence",
         sectionId: "confidence",
         intuition:
-          "같은 후보가 confidence threshold를 연달아 넘을 때만 streak를 이어 갑니다.",
+          "같은 후보가 연속 성공 기준을 거듭 채울 때만 연속 기록을 이어 간다.",
         workedExample:
-          "beta=3에서 B 성공·실패·B 성공·B 성공·B 성공이면 마지막 세 번에서 결정합니다.",
+          "beta=3일 때 B가 한 번 성공한 뒤 조사가 실패하고 B가 다시 세 번 연속 성공하면 마지막 조사에서 B로 결정한다.",
         boundary:
-          "Preference threshold만 넘은 poll, unsuccessful poll과 preference change의 reset 규칙은 pinned implementation에 귀속합니다.",
+          "선호 기준만 채우거나 두 기준 모두에 못 미칠 때, 또 선호가 바뀔 때 연속 기록을 지우는 규칙은 해당 버전의 코드를 따른다.",
         counterexample:
-          "중간 실패 전의 B 성공을 현재 streak에 더하면 consecutive 조건을 깨뜨립니다.",
+          "중간에 실패하기 전의 B 성공까지 합치면 연속 성공 횟수가 달라진다.",
       },
       {
         id: "avalanche-snowball-cumulative-preference",
         sectionId: "confidence",
         intuition:
-          "지금까지 어느 후보가 preference threshold를 더 자주 넘었는지 별도 strength로 기억합니다.",
+          "후보별로 선호 기준을 채운 조사 횟수를 따로 누적한다.",
         workedExample:
-          "A strength 1, B strength 1인 동률에서는 A를 유지하고 B가 2가 될 때 B로 바꿉니다.",
+          "A 1회와 B 1회로 같으면 기존 선호 A를 유지한다. B가 2회로 앞서면 B로 바꾼다.",
         boundary:
-          "누적 strength와 Snowflake의 연속 finalization counter는 서로 다른 상태이며 v1.14.2 Snowman manager는 SnowflakeFactory를 사용합니다.",
+          "누적 횟수와 Snowflake의 연속 횟수는 별개다. AvalancheGo v1.14.2의 Snowman 관리자는 SnowflakeFactory를 쓴다.",
         counterexample:
-          "Package에 Snowball type이 있다는 이유로 현재 manager wiring도 SnowballFactory라고 결론 내리면 틀립니다.",
+          "패키지에 Snowball 타입이 있어도 관리자가 SnowballFactory를 쓰는지는 연결 코드를 봐야 안다.",
       },
       {
         id: "avalanche-local-decision-network-boundary",
         sectionId: "limits",
         intuition:
-          "표본 한 번, 한 노드의 counter 종료, 모든 정직한 노드의 상충 결정 확률을 서로 다른 관찰로 봅니다.",
+          "한 번의 표본 조사와 한 노드의 결정, 정직한 노드들이 상충하는 결정을 내릴 확률은 각각 다른 근거로 판단한다.",
         workedExample:
-          "한 노드가 beta=3으로 B를 결정해도 다른 정직한 노드와의 안전성에는 Byzantine stake·sampler·message timing 모델이 더 필요합니다.",
+          "한 노드가 beta=3에 닿아 B로 결정했다. 안전성을 판단하려면 비잔틴 지분과 표본 추출 방식, 메시지 전달 시점을 어떻게 가정했는지 확인해야 한다.",
         boundary:
-          "Local state source와 paper theorem을 current network의 고정 finality 시간이나 모든 L1 설정으로 확대하지 않습니다.",
+          "한 노드의 코드와 논문의 정리만으로 확정 시간을 보장하거나 모든 L1의 설정을 판단할 수 없다.",
         counterexample:
-          "한 노드의 빠른 local decision을 곧바로 network-wide deterministic certificate라고 부르면 증거 형식이 바뀝니다.",
+          "한 노드가 빨리 결정했더라도 네트워크 전체의 확정을 보증할 인증서가 생기지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 선수",
         relation:
-          "Process fault·safety/liveness와 finality 경계를 재사용합니다.",
+          "노드의 장애와 안전성, 진행성을 살피고 어느 시점에 기록이 확정되는지 구분한다.",
         concepts: [
           "distributed-failure-model",
           "consensus-safety-liveness",
@@ -151485,13 +151485,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 표본",
-        relation: "두 threshold로 preference와 confidence 입력을 구분합니다.",
+        relation: "두 기준으로 선호 후보와 연속 횟수가 어떻게 바뀌는지 살핀다.",
         concepts: ["avalanche-random-subsample-poll"],
       },
       {
         label: "02 상태",
         relation:
-          "Consecutive confidence와 cumulative strength를 별도 갱신합니다.",
+          "같은 후보의 연속 성공 횟수와 후보별 누적 횟수를 따로 갱신한다.",
         concepts: [
           "avalanche-snowflake-consecutive-confidence",
           "avalanche-snowball-cumulative-preference",
@@ -151499,7 +151499,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 경계",
-        relation: "Local decision과 network safety·liveness를 분리합니다.",
+        relation: "한 노드의 결정과 네트워크 전체의 안전성 및 진행성을 구분한다.",
         concepts: ["avalanche-local-decision-network-boundary"],
       },
     ],
@@ -151507,12 +151507,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Block A·B 충돌에서 k·AlphaPreference·AlphaConfidence가 각각 맡는 역할을 설명하세요.",
+          "블록 A와 B가 충돌할 때 k, AlphaPreference, AlphaConfidence는 각각 무엇을 정하는가?",
         answerChecklist: [
-          "sample size k",
-          "preference threshold",
-          "confidence threshold",
-          "one poll not finality",
+          "k는 한 번에 뽑는 표본의 크기다.",
+          "AlphaPreference는 선호 후보를 정하는 데 필요한 최소 표 수다.",
+          "AlphaConfidence는 연속 성공으로 세는 데 필요한 최소 표 수다.",
+          "한 번 기준을 충족해도 전체 네트워크의 확정을 뜻하지 않는다.",
         ],
         requiredConcepts: ["avalanche-random-subsample-poll"],
         sectionId: "sampling-poll",
@@ -151520,12 +151520,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "k=5·AlphaPreference=3·AlphaConfidence=4에서 B 3표와 B 4표를 각각 판정하세요.",
+          "k=5, AlphaPreference=3, AlphaConfidence=4일 때 B가 3표를 얻으면 무엇이 바뀌는가? 4표일 때와 어떻게 다른가?",
         answerChecklist: [
-          "three changes preference",
-          "three does not increase confidence",
-          "four changes preference",
-          "four increases confidence",
+          "A를 선호하다가 B가 3표를 얻으면 Snowflake의 선호가 B로 바뀐다.",
+          "3표는 연속 성공 기준에 못 미쳐 횟수가 0이 된다.",
+          "B가 4표를 얻으면 선호 기준도 충족하므로 B를 선호한다.",
+          "A에서 바뀌었다면 B의 연속 횟수는 1로 시작하고, 직전에도 B가 성공했다면 1 늘어난다.",
         ],
         requiredConcepts: ["avalanche-random-subsample-poll"],
         sectionId: "sampling-poll",
@@ -151533,12 +151533,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Snowflake confidence가 preference 변경·threshold 미달·연속 성공에서 어떻게 변하는지 설명하세요.",
+          "Snowflake에서 선호가 바뀌거나 표 수가 기준에 못 미치면 연속 기록은 어떻게 되는가? 같은 후보가 다시 성공하면 어떻게 세는가?",
         answerChecklist: [
-          "change resets",
-          "low count resets",
-          "confidence threshold increments",
-          "beta local decision",
+          "선호 후보가 바뀌면 이전 후보의 기록을 지운다.",
+          "연속 성공 기준에 못 미치면 0으로 돌아간다.",
+          "기준을 채운 이번 결과는 새 후보의 첫 성공이 되거나 같은 후보의 횟수를 1 늘린다.",
+          "연속 횟수가 beta에 닿으면 그 노드가 결정한다.",
         ],
         requiredConcepts: ["avalanche-snowflake-consecutive-confidence"],
         sectionId: "confidence",
@@ -151546,12 +151546,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Snowball 누적 strength와 Snowflake 연속 confidence의 차이를 설명하세요.",
+          "Snowball의 누적 횟수와 Snowflake의 연속 횟수는 어떻게 다른가?",
         answerChecklist: [
-          "cumulative polls",
-          "lazy tie",
-          "consecutive streak",
-          "separate preference and finalization",
+          "Snowball은 후보마다 선호 기준을 채운 조사 횟수를 누적한다.",
+          "동률이면 기존 후보를 계속 선호한다.",
+          "Snowflake는 같은 후보가 연속 성공 기준을 채운 횟수를 센다.",
+          "누적 횟수가 앞서도 결정하려면 연속 횟수가 beta에 닿아야 한다.",
         ],
         requiredConcepts: [
           "avalanche-snowball-cumulative-preference",
@@ -151562,12 +151562,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Snowball type이 package에 있는데 v1.14.2 Snowman manager는 무엇을 factory로 사용하는지 설명하세요.",
+          "패키지에 Snowball도 있는데 AvalancheGo v1.14.2의 관리자는 Snowman을 만들 때 어떤 팩터리를 쓰는가?",
         answerChecklist: [
-          "Topological",
-          "SnowflakeFactory",
-          "package type not wiring",
-          "pinned version",
+          "관리자는 Snowman의 Topological을 구성한다.",
+          "이때 SnowflakeFactory를 전달한다.",
+          "패키지 안에 Snowball이 있어도 실제로 쓰는 구현은 관리자의 연결 코드로 확인한다.",
+          "이 근거는 AvalancheGo v1.14.2에 한정된다.",
         ],
         requiredConcepts: ["avalanche-snowball-cumulative-preference"],
         sectionId: "confidence",
@@ -151575,12 +151575,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 poll, 한 노드의 local decision, network safety를 같은 finality로 부르면 안 되는 이유를 쓰세요.",
+          "한 번의 조사 결과와 한 노드의 결정만으로 네트워크 전체가 안전하게 확정했다고 볼 수 없는 이유는 무엇인가?",
         answerChecklist: [
-          "sample evidence",
-          "beta local state",
-          "multiple honest nodes",
-          "fault and timing assumptions",
+          "한 번의 조사는 이번 표본의 응답만 보여 준다.",
+          "beta에 닿았다는 기록은 그 노드의 결정을 보여 준다.",
+          "안전성은 서로 다른 정직한 노드들이 상충하는 결정을 내리는지에 달려 있다.",
+          "어떤 장애와 응답 시간을 가정했는지 함께 확인해야 한다.",
         ],
         requiredConcepts: [
           "consensus-finality-semantics-boundary",
@@ -151605,14 +151605,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "A4·B3·B4·실패·B4·B4·B5 trace에서 Snowflake와 Snowball 상태를 모두 계산하세요.",
+          "A 4표, B 3표, B 4표, 조사 실패, B 4표, B 4표, B 5표 순으로 응답을 받았다. 매번 Snowflake와 Snowball의 기록은 어떻게 달라지는가?",
         answerChecklist: [
-          "A confidence one",
-          "B3 preference only",
-          "lazy strength tie",
-          "B4 strength lead",
-          "failure resets confidence",
-          "final B streak three",
+          "A 4표로 연속 횟수가 1이 된다.",
+          "B 3표로 내부 선호가 B로 바뀌고 연속 횟수는 0이 된다.",
+          "누적 횟수는 A와 B가 1 대 1이라 Snowball은 A를 유지한다.",
+          "B 4표로 누적 횟수가 1 대 2가 돼 B가 앞서고 연속 횟수는 1이 된다.",
+          "다음 조사에 실패하면 연속 횟수만 0이 된다.",
+          "마지막 B 4표, 4표, 5표로 연속 3회에 닿아 B로 결정한다. 누적 횟수는 A 1회, B 5회다.",
         ],
         requiredConcepts: [
           "avalanche-snowflake-consecutive-confidence",
@@ -151640,13 +151640,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Avalanche 논문의 DAG, Snowball building block, 현재 Snowman chain engine을 서로 구분하세요.",
+          "논문의 Avalanche DAG와 후보별 횟수를 쌓는 Snowball, 주 네트워크의 Snowman은 어떤 관계인가?",
         answerChecklist: [
-          "protocol family",
-          "cumulative strength",
-          "linear blocks",
-          "Cortina X-Chain",
-          "historical DAG path",
+          "논문은 작은 무작위 표본을 반복해서 쓰는 합의 방식들을 설명한다.",
+          "Snowball은 후보마다 누적 횟수를 따로 둔다.",
+          "Snowman은 블록을 한 줄로 잇는 체인에서 쓴다.",
+          "X-Chain은 2023년 Cortina 업그레이드 때 전환했다.",
+          "기존 Avalanche DAG 엔진은 이전 방식이다.",
         ],
         requiredConcepts: [
           "avalanche-snowball-cumulative-preference",
@@ -151661,72 +151661,72 @@ export const ARTICLE_LEARNING: Readonly<
           "Snowflake to Avalanche: A Novel Metastable Consensus Protocol Family",
         href: "https://arxiv.org/abs/1906.08936",
         problem:
-          "개방형 validator 환경에서 전체 all-to-all vote 없이 확장 가능한 Byzantine consensus가 필요합니다.",
+          "검증자가 자유롭게 참여하는 환경에서 모두가 서로 투표를 주고받지 않고도 비잔틴 장애를 견디며 합의해야 한다.",
         contribution:
-          "Repeated random subsampling, metastable preference와 Snowflake·Snowball·Avalanche 계열을 제시합니다.",
+          "논문은 작은 무작위 표본을 반복해서 뽑을 때 선호가 굳어지는 준안정성과 Snowflake, Snowball, Avalanche의 구성을 설명한다.",
         assumptions:
-          "논문이 명시한 sampling, Byzantine fraction, network scheduler와 parameter model을 사용합니다.",
+          "논문에 명시된 표본 추출 방식과 비잔틴 참여자 비율, 메시지 전달 순서와 설정값을 전제로 한다.",
         evidenceScope:
-          "Protocol construction과 해당 model에서의 probabilistic safety·liveness 분석에 한정합니다.",
+          "논문이 제시한 합의 방식과 그 모형에서 분석한 확률적 안전성 및 진행성에 한정된다.",
         notClaim:
-          "특정 chain TPS·고정 finality seconds·모든 deployment parameter의 안전을 자동 보장하지 않습니다.",
+          "특정 체인의 초당 거래량이나 확정 시간을 보장하지 않는다. 배포할 설정이 안전한지도 따로 확인해야 한다.",
         sectionId: "paper-avalanche-family",
       },
       {
         title: "AvalancheGo v1.14.2 — Snow parameters",
         href: "https://github.com/ava-labs/avalanchego/blob/v1.14.2/snow/consensus/snowball/parameters.go",
         problem:
-          "실제 engine이 sample·preference·confidence·commit thresholds를 명시적으로 검증해야 합니다.",
+          "엔진은 표본 크기와 선호 기준, 연속 성공 기준과 결정 횟수가 유효한 조합인지 확인해야 한다.",
         contribution:
-          "K·AlphaPreference·AlphaConfidence·Beta와 valid parameter inequalities를 구현합니다.",
+          "K와 AlphaPreference, AlphaConfidence, Beta가 지켜야 할 부등식과 기본값을 코드에 담았다.",
         assumptions:
-          "AvalancheGo v1.14.2 commit 6e5acf909c7a16b991142d6b3979bac5699bdb68의 source를 고정합니다.",
+          "AvalancheGo v1.14.2의 커밋 6e5acf909c7a16b991142d6b3979bac5699bdb68을 기준으로 한다.",
         evidenceScope:
-          "Pinned implementation의 parameter validation과 defaults에 한정합니다.",
+          "이 구현이 검사하는 설정 조건과 기본값만 확인한다.",
         notClaim:
-          "Default values가 모든 L1·future version에 최적이거나 paper proof 전체를 대신한다는 뜻은 아닙니다.",
+          "기본값이 모든 L1과 이후 버전에 알맞다고 볼 수 없다. 논문의 증명을 대신하지도 않는다.",
         sectionId: "paper-avalanchego-parameters",
       },
       {
         title: "AvalancheGo v1.14.2 — Snowflake and Snowball state",
         href: "https://github.com/ava-labs/avalanchego/tree/v1.14.2/snow/consensus/snowball",
         problem:
-          "Successful poll이 preference·consecutive confidence·cumulative strength를 정확히 갱신해야 합니다.",
+          "조사 결과에 따라 선호와 연속 횟수, 후보별 누적 횟수를 정확히 갱신해야 한다.",
         contribution:
-          "Binary/n-ary Snowflake·Snowball state transitions와 regression tests를 제공합니다.",
+          "후보가 둘이거나 여럿일 때 Snowflake와 Snowball이 상태를 바꾸는 규칙과 회귀 테스트를 담았다.",
         assumptions:
-          "v1.14.2 exact source, validated parameters와 engine-supplied poll counts를 사용합니다.",
+          "v1.14.2 코드에 유효한 설정값과 엔진이 집계한 후보별 표 수를 넣는다고 가정한다.",
         evidenceScope:
-          "Local consensus state transition implementation과 tests에 한정합니다.",
+          "한 노드의 합의 상태를 갱신하는 구현과 테스트에 한정된다.",
         notClaim:
-          "Sampler independence, network delivery, block validity 또는 network-wide finality를 보장하지 않습니다.",
+          "표본의 독립성과 메시지 전달, 블록의 유효성이나 네트워크 전체의 확정까지 보장하지 않는다.",
         sectionId: "paper-avalanchego-snow-state",
       },
       {
         title: "AvalancheGo v1.14.2 — Snowman factory wiring",
         href: "https://github.com/ava-labs/avalanchego/blob/v1.14.2/chains/manager.go#L930-L934",
         problem:
-          "실제 Snowman path가 어떤 local choice factory를 사용하는지 package type과 구분해야 합니다.",
+          "실제 Snowman 경로에서 관리자가 후보 선택에 쓰는 구현을 확인해야 한다.",
         contribution:
-          "Topological Snowman에 SnowflakeFactory를 주입하는 고정 wiring을 보여 줍니다.",
-        assumptions: "AvalancheGo v1.14.2 manager source에 한정합니다.",
+          "관리자가 Topological에 SnowflakeFactory를 전달해 Snowman을 구성하는 코드다.",
+        assumptions: "AvalancheGo v1.14.2의 관리자가 고른 구현을 확인한다.",
         evidenceScope:
-          "Pinned release의 Snowman consensus construction에 한정합니다.",
+          "이 버전에서 Snowman 합의를 구성하는 코드에 한정된다.",
         notClaim:
-          "모든 release·chain engine이 같은 factory를 사용한다는 뜻은 아닙니다.",
+          "다른 버전이나 체인 엔진에서도 같은 팩터리를 쓴다고 단정할 수 없다.",
         sectionId: "paper-avalanchego-snowman-factory",
       },
       {
         title: "Avalanche Builder Hub — Consensus Protocols",
         href: "https://build.avax.network/docs/nodes/architecture/consensus",
         problem:
-          "Snow family의 개념과 현재 Primary Network의 chain engine을 구분해야 합니다.",
+          "논문의 Snow 계열과 주 네트워크에서 사용하는 체인 엔진을 구분해야 한다.",
         contribution:
-          "P·C·X Chain의 Snowman 경로와 Cortina 뒤 역사적 Avalanche DAG engine 경계를 설명합니다.",
-        assumptions: "공식 문서의 현재 architecture 설명을 사용합니다.",
-        evidenceScope: "현재 공개 문서가 설명하는 protocol 배치에 한정합니다.",
+          "P·C·X 체인이 쓰는 Snowman과 Cortina 이전 X-Chain이 썼던 Avalanche DAG 엔진을 구분한다.",
+        assumptions: "Avalanche의 공식 문서에 실린 네트워크 구조를 따른다.",
+        evidenceScope: "이 문서에서 설명하는 네트워크별 합의 방식에 한정된다.",
         notClaim:
-          "모든 Avalanche L1의 parameter·finality 지연·구현 revision이 같다는 뜻은 아닙니다.",
+          "Avalanche L1마다 설정과 확정 지연, 구현 버전이 다를 수 있다.",
         sectionId: "paper-avalanche-current-consensus",
       },
     ],
@@ -151734,26 +151734,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/expected-consensus": {
     entryLevel: true,
     entryNote:
-      "Alice→Bob 5 FIL message가 여러 epoch leaders의 blocks 중 하나에 들어가 tipset·EC head 후보가 되는 흐름부터 시작합니다.",
+      "Alice가 Bob에게 5 FIL을 보냈다. 같은 에포크에 여러 제공자가 제안한 블록 중 하나에 이 메시지가 실리면 어떻게 팁셋을 구성하고 어느 갈래를 따를지 살핀다.",
     coreIdea:
-      "Filecoin Expected Consensus는 quality-adjusted power 비례 Poisson win count로 blocks를 만들고, 호환 block을 tipset으로 묶어 모두 검증한 뒤 누적 chain weight가 큰 valid branch를 local head로 고릅니다.",
+      "파일코인의 기대 합의에서는 저장 기여도에 비례한 평균으로 포아송 추첨을 한다. 노드는 함께 실행할 블록을 묶어 모두 검증하고 유효한 갈래 중 누적 무게가 큰 쪽을 고른다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "filecoin-ec-poisson-win-count",
-        role: "Power share와 expected leaders를 provider의 epoch win distribution으로 바꿉니다.",
+        role: "제공자의 기여도 지분과 전체 기대 당첨 수로 에포크별 당첨 횟수의 분포를 구한다.",
       },
       {
         id: "filecoin-ec-compatible-tipset",
-        role: "같은 epoch·parents·parent commitments의 compatible blocks만 한 tipset으로 묶습니다.",
+        role: "같은 에포크에 같은 부모를 잇고 부모 상태와 실행 영수증을 가리키는 값도 일치하는 블록만 팁셋으로 묶는다.",
       },
       {
         id: "filecoin-ec-block-validation-candidate",
-        role: "Header·state·election·WinningPoSt·messages 검사를 통과한 block만 후보로 admit합니다.",
+        role: "헤더와 상태, 선출과 저장 증명(WinningPoSt), 메시지를 모두 검증한 블록만 후보로 인정한다.",
       },
       {
         id: "filecoin-ec-weighted-head-selection",
-        role: "Parent weight·network power·win count 증가분으로 valid branch head를 고릅니다.",
+        role: "부모 무게에 네트워크 기여도와 당첨 횟수에 따른 증가분을 더해 어느 갈래를 따를지 정한다.",
       },
     ],
     conceptExplanations: [
@@ -151761,56 +151761,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "filecoin-ec-poisson-win-count",
         sectionId: "sortition",
         intuition:
-          "Storage power 지분을 한 epoch에 받을 수 있는 당첨 표 수의 확률 분포로 바꿉니다.",
+          "유효 저장 기여도에서 차지하는 지분으로 한 에포크에 몇 번 당첨될지 확률 분포를 구한다.",
         workedExample:
-          "Expected leaders E=5, provider power share 10%이면 lambda=0.5라 0회도 가능하고 여러 wins도 가능합니다.",
+          "전체 기대 당첨 수 E=5, 제공자의 지분이 10%이면 평균은 0.5회다. 한 번도 당첨되지 않거나 여러 번 당첨될 수 있다.",
         boundary:
-          "E·domain separation·power snapshot과 exact inverse-CDF arithmetic은 active network version·Lotus revision에 귀속합니다.",
+          "기대 당첨 수 E와 난수의 용도 구분, 기여도의 기준 상태와 역누적분포 연산은 네트워크 버전과 Lotus 구현에 따라 확인한다.",
         counterexample:
-          "Power 10%라는 이유로 매 10 epoch마다 정확히 한 번 당첨된다고 예약하면 확률 분포를 일정표로 오해합니다.",
+          "지분이 10%라도 10에포크마다 정확히 한 번 당첨된다는 보장은 없다.",
       },
       {
         id: "filecoin-ec-compatible-tipset",
         sectionId: "tipset-weight",
         intuition:
-          "같은 시간표 칸에서 같은 부모를 이어 받은 blocks만 한 묶음으로 봅니다.",
+          "같은 에포크에 같은 부모를 잇는 블록들을 한 묶음으로 본다.",
         workedExample:
-          "Epoch 120의 A·B가 같은 parent tipset을 가리키면 compatible 후보지만 다른 parent의 C는 별도 fork입니다.",
+          "에포크 120의 A와 B가 같은 부모 팁셋을 가리키면 한 묶음의 후보가 된다. 다른 부모를 가리키는 C는 별도 갈래다.",
         boundary:
-          "Lotus v1.38.3 NewTipSet은 non-empty·ticket·height·parents를 직접 검사하며 parent weight·state·receipt·proof·message commitments는 full validation에서 확인합니다.",
+          "Lotus v1.38.3의 NewTipSet은 목록이 비었는지, 티켓이 있는지, 높이와 부모가 같은지 확인한다. 부모 무게와 상태, 영수증과 증명, 메시지를 가리키는 값은 전체 검증에서 확인한다.",
         counterexample:
-          "Height가 같다는 이유로 서로 다른 parent branches의 blocks를 합치면 실행할 단일 parent state가 없습니다.",
+          "높이만 보고 부모가 다른 블록을 합치면 한 부모 상태에서 함께 실행할 수 없다.",
       },
       {
         id: "filecoin-ec-block-validation-candidate",
         sectionId: "tipset-weight",
         intuition:
-          "Block을 받았다는 사실과 chain 선택 후보 자격을 header부터 proof·message까지 검사해 구분합니다.",
+          "노드는 받은 블록을 헤더부터 증명과 메시지까지 검사해 체인 선택 후보로 쓸 수 있는지 판단한다.",
         workedExample:
-          "Valid signature여도 wrong parent weight나 election win count가 틀리면 tipset 후보에 넣지 않습니다.",
+          "서명이 맞아도 부모 무게나 선출 당첨 횟수가 틀리면 후보에서 제외한다.",
         boundary:
-          "Validation success는 local candidate admission이며 canonical head·F3 finality·message business success가 아닙니다.",
+          "검증을 통과하면 이 노드의 후보가 된다. 현재 체인에 포함됐는지, 메시지 실행에 성공했는지, F3가 확정했는지는 별도로 확인한다.",
         counterexample:
-          "WinningPoSt만 통과한 block을 head 후보로 쓰면 invalid timestamp·signature·message root를 놓칩니다.",
+          "WinningPoSt만 확인하면 틀린 시각이나 잘못된 서명, 메시지 루트를 놓칠 수 있다.",
       },
       {
         id: "filecoin-ec-weighted-head-selection",
         sectionId: "tipset-weight",
         intuition:
-          "Block 개수만 세지 않고 parent weight에 power와 tipset win count의 protocol 증가분을 더해 branch를 비교합니다.",
+          "블록 개수가 같아도 무게는 다를 수 있다. 부모 무게에 전체 기여도와 팁셋의 당첨 횟수에 따른 증가분을 더해 비교한다.",
         workedExample:
-          "같은 parent에서 valid tipset X의 computed weight가 Y보다 크면 local EC head는 X branch로 이동할 수 있습니다.",
+          "부모가 같은 유효한 팁셋 X와 Y 중 X의 누적 무게가 더 크면 노드는 X를 현재 체인의 끝으로 고를 수 있다.",
         boundary:
-          "Weight formula는 Lotus v1.38.3 commit 29d72bd와 active constants에 묶이며 irreversible finality를 만들지 않습니다.",
+          "무게를 구하는 식은 Lotus v1.38.3 커밋 29d72bd와 해당 네트워크의 상수를 따른다. 무게만으로 기록이 확정되지는 않는다.",
         counterexample:
-          "더 무거운 branch가 F3-finalized prefix와 충돌하는데도 선택하면 F3 integration fork-choice fence를 위반합니다.",
+          "F3가 확정한 구간과 충돌하는 갈래는 더 무거워도 선택할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 boundary",
         relation:
-          "Fork choice와 finality, failure·safety/liveness 정본을 재사용합니다.",
+          "갈래 선택과 확정의 차이를 짚고 장애가 안전성과 진행성에 미치는 영향을 살핀다.",
         concepts: [
           "fork-choice-finality-separation",
           "consensus-safety-liveness",
@@ -151819,12 +151819,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 leader",
-        relation: "Power share를 epoch별 Poisson win count로 바꿉니다.",
+        relation: "기여도 지분으로 에포크별 포아송 분포의 평균을 구한다.",
         concepts: ["filecoin-ec-poisson-win-count"],
       },
       {
         label: "02 candidate",
-        relation: "Compatible tipset과 full block validation을 결합합니다.",
+        relation: "같이 묶을 수 있는 블록을 골라 각 블록을 끝까지 검증한다.",
         concepts: [
           "filecoin-ec-compatible-tipset",
           "filecoin-ec-block-validation-candidate",
@@ -151832,7 +151832,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 head",
-        relation: "Valid branches 중 weighted local head를 선택합니다.",
+        relation: "노드는 검증된 갈래들의 누적 무게를 비교해 지금 따를 체인의 끝을 고른다.",
         concepts: ["filecoin-ec-weighted-head-selection"],
       },
     ],
@@ -151840,12 +151840,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Quality-adjusted power share와 epoch win count의 관계를 확률적으로 설명하세요.",
+          "제공자의 유효 저장 기여도 지분과 한 에포크의 당첨 횟수는 어떤 확률 분포로 이어지는가?",
         answerChecklist: [
-          "power share",
-          "lambda",
-          "Poisson distribution",
-          "zero or multiple wins",
+          "같은 기준 상태에서 제공자의 유효 저장 기여도 p를 전체 P로 나눈다.",
+          "전체 기대 당첨 수 E에 지분 p/P를 곱하면 λ가 된다.",
+          "한 에포크의 당첨 횟수는 이 평균을 가진 포아송 분포를 따른다.",
+          "당첨이 없을 수도 있고 한 번에 여러 번 당첨될 수도 있다.",
         ],
         requiredConcepts: ["filecoin-ec-poisson-win-count"],
         sectionId: "sortition",
@@ -151853,12 +151853,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "E=5·power share 10%인 provider의 lambda와 P(J=0)를 계산하세요.",
+          "E=5이고 지분이 10%인 제공자의 평균 당첨 횟수 λ와 한 번도 당첨되지 않을 확률 P(J=0)은 얼마인가?",
         answerChecklist: [
-          "lambda 0.5",
-          "exp(-0.5)",
-          "about 0.607",
-          "not deterministic",
+          "5에 10%를 곱하면 λ는 0.5다.",
+          "0회일 확률은 exp(−0.5)다.",
+          "약 0.6065로 소수 셋째 자리까지 반올림하면 0.607이다.",
+          "당첨 확률로 다음 당첨 시점을 정할 수 없다.",
         ],
         requiredConcepts: ["filecoin-ec-poisson-win-count"],
         sectionId: "sortition",
@@ -151866,12 +151866,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 epoch의 blocks가 한 tipset이 되기 위해 height 외에 필요한 조건을 설명하세요.",
+          "같은 에포크에서 제안한 블록들을 한 팁셋으로 묶으려면 높이 외에 무엇이 같아야 하는가?",
         answerChecklist: [
-          "same parents",
-          "parent state",
-          "receipt commitments",
-          "compatibility",
+          "높이가 같아도 부모 묶음이 달라지면 따로 둔다.",
+          "같은 부모 상태에서 함께 실행할 수 있어야 한다.",
+          "부모의 상태 루트와 실행 영수증 루트를 대조한다.",
+          "생성자가 확인한 묶음의 구조와 각 블록의 전체 검증을 구분한다.",
         ],
         requiredConcepts: ["filecoin-ec-compatible-tipset"],
         sectionId: "tipset-weight",
@@ -151879,13 +151879,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Block receipt에서 EC chain-selection 후보가 되기까지 validation 단계를 나열하세요.",
+          "노드는 블록을 받은 뒤 EC의 갈래 선택 후보로 인정하기까지 어떤 검사를 거치는가?",
         answerChecklist: [
-          "header relations",
-          "lookback state",
-          "election proof",
-          "WinningPoSt",
-          "signature/messages",
+          "헤더에서 부모, 높이, 시각과 부모 무게를 확인한다.",
+          "자격을 판정할 과거 기준 상태를 읽는다.",
+          "선출 증명을 확인하고 당첨 횟수를 다시 계산한다.",
+          "저장 증명인 WinningPoSt를 확인한다.",
+          "서명과 메시지 검사 등 모든 결과가 성공해야 후보로 인정한다.",
         ],
         requiredConcepts: ["filecoin-ec-block-validation-candidate"],
         sectionId: "tipset-weight",
@@ -151893,13 +151893,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Chain weight가 block count나 irreversible finality와 다른 이유를 설명하세요.",
+          "체인의 무게가 블록 수와 다르고 확정을 보장하지도 않는 이유는 무엇인가?",
         answerChecklist: [
-          "parent weight",
-          "network power",
-          "win count",
-          "fork choice",
-          "not finality",
+          "부모까지 누적한 무게에서 시작한다.",
+          "네트워크 전체 유효 저장 기여도의 로그 항을 더한다.",
+          "묶음에 든 각 블록의 당첨 횟수를 합쳐 증가분을 구한다.",
+          "확정 구간을 잇는 유효한 갈래끼리 누적 무게를 비교한다.",
+          "현재 선택은 달라질 수 있고 확정 여부는 F3 인증서에서 확인한다.",
         ],
         requiredConcepts: [
           "filecoin-ec-weighted-head-selection",
@@ -151910,12 +151910,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Null epoch 뒤 다음 tipset의 height와 state transition을 어떻게 해석할지 설명하세요.",
+          "빈 에포크 다음에 나온 팁셋의 높이와 상태 변화를 어떻게 해석하는가?",
         answerChecklist: [
-          "epoch advances",
-          "no block",
-          "cron/state effects",
-          "tipset count differs",
+          "블록이 없는 에포크에도 시간은 흐른다.",
+          "빈 묶음을 만들지 않는다.",
+          "다음 블록의 시각과 가상 머신의 주기 작업 및 상태 변화에 빈 에포크를 반영한다.",
+          "102에서 104까지는 묶음이 하나 늘지만 높이는 2만큼 오른다.",
         ],
         requiredConcepts: ["filecoin-ec-compatible-tipset"],
         sectionId: "release",
@@ -151923,14 +151923,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Lotus inverse-Poisson win-count fixture를 VRF boundary와 함께 검증하는 test를 설계하세요.",
+          "Lotus의 포아송 추첨에서 VRF 입력이 당첨 구간 경계에 있을 때도 기대한 당첨 횟수가 나오는지 어떻게 확인하는가?",
         answerChecklist: [
-          "fixed VRF bytes",
-          "power snapshot",
-          "network E",
-          "expected j",
-          "max bound",
-          "domain separation",
+          "같은 VRF 증명 바이트를 테스트 입력으로 쓴다.",
+          "같은 과거 상태에서 제공자와 전체의 유효 저장 기여도를 읽는다.",
+          "네트워크의 기대 당첨 수 E를 고정한다.",
+          "구간 경계 양쪽에서 Q.256 구현의 정수 결과와 기대한 j를 대조한다.",
+          "MaxWinCount 상한을 넘지 않는지 확인한다.",
+          "난수의 용도 구분값과 채굴자 주소, 에포크를 기록해 같은 조건에서 확인한다.",
         ],
         requiredConcepts: ["filecoin-ec-poisson-win-count"],
         sectionId: "sortition",
@@ -151938,13 +151938,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Concurrent block checks가 서로 다른 parent state를 읽는 race를 막는 test를 설계하세요.",
+          "병렬로 실행하는 블록 검사들이 서로 다른 부모 상태를 참조하지 않는지 어떻게 시험하는가?",
         answerChecklist: [
-          "same parent key",
-          "network version",
-          "lookback",
-          "all checks",
-          "typed reject",
+          "모든 검사에 같은 부모 묶음 키를 전달한다.",
+          "네트워크 버전을 고정한다.",
+          "검사들이 참조한 과거 기준 상태가 같은지 확인한다.",
+          "실행 순서를 바꿔도 모든 결과를 기다린 뒤 같은 판정을 내리는지 본다.",
+          "한 검사라도 실패하면 후보를 거절하고 실패 유형을 기록한다.",
         ],
         requiredConcepts: ["filecoin-ec-block-validation-candidate"],
         sectionId: "release",
@@ -151952,14 +151952,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 valid branches의 weight 계산과 tie·reorg를 재생하는 deterministic fixture를 설계하세요.",
+          "두 유효한 갈래의 무게와 동률 처리, 체인 재구성을 같은 조건에서 재현하려면 어떤 입력과 결과를 남겨야 하는가?",
         answerChecklist: [
-          "exact constants",
-          "parent weight",
-          "QAP",
-          "win counts",
-          "tie rule",
-          "head transition",
+          "Lotus 버전과 빌드 상수를 고정한다.",
+          "각 갈래의 부모 무게를 다시 계산한다.",
+          "부모 상태에서 전체 유효 저장 기여도를 읽는다.",
+          "검증한 당첨 횟수의 합으로 증가분을 구한다.",
+          "동률이면 고정한 구현의 동률 처리 규칙에 맞는지 따로 확인한다.",
+          "공통 조상 뒤의 취소와 적용 순서가 같고 같은 끝을 선택하는지 대조한다.",
         ],
         requiredConcepts: ["filecoin-ec-weighted-head-selection"],
         sectionId: "tipset-weight",
@@ -151967,14 +151967,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Invalid block·null epoch·EC reorg·F3 fence를 함께 넣은 release suite를 설계하세요.",
+          "배포 전에 유효하지 않은 블록과 빈 에포크, EC 재구성과 F3 확정 구간을 함께 점검하려면 어떤 결과를 대조해야 하는가?",
         answerChecklist: [
-          "candidate reject",
-          "null handling",
-          "weighted head",
-          "finalized prefix",
-          "state parity",
-          "rollback",
+          "유효하지 않은 블록이 무게 비교 전에 빠지는지 확인한다.",
+          "빈 에포크가 시각과 상태에 반영되는지 본다.",
+          "더 무거운 유효 갈래로 선택이 바뀌는지 본다.",
+          "F3 확정 구간과 충돌하는 갈래는 제외한다.",
+          "같은 기록을 다시 실행해 상태 루트와 영수증 루트를 대조한다.",
+          "결과가 다르면 배포를 중단하고 이전 버전으로 되돌린 뒤 같은 기록으로 확인한다.",
         ],
         requiredConcepts: [
           "filecoin-ec-block-validation-candidate",
@@ -151988,70 +151988,70 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Filecoin Specification — Expected Consensus",
         href: "https://spec.filecoin.io/algorithms/expected_consensus/",
         problem:
-          "Permissionless storage providers의 power를 leader election과 heaviest-chain agreement에 연결해야 합니다.",
+          "저장 제공자가 자유롭게 참여할 때 기여도를 제안자 선출과 가장 무거운 체인의 선택에 반영해야 한다.",
         contribution:
-          "Expected Consensus의 election, tipset, validation·weight와 probabilistic chain selection model을 정의합니다.",
+          "기대 합의 명세는 확률에 따른 선출과 팁셋 구성, 블록 검증과 무게를 이용한 갈래 선택을 정의한다.",
         assumptions:
-          "Quality-adjusted power state, epoch randomness, honest-power/network assumptions과 active protocol rules를 사용합니다.",
+          "현재 규칙에 따라 유효 저장 기여도와 에포크 난수를 읽는다. 정직한 참여자의 기여도와 통신 조건을 어떻게 가정했는지도 확인한다.",
         evidenceScope:
-          "Filecoin EC의 protocol-level sortition·tipset·fork-choice semantics에 한정합니다.",
+          "파일코인 EC가 정한 추첨과 팁셋 구성, 갈래 선택의 의미에 한정된다.",
         notClaim:
-          "F3 certificate finality, current Lotus API layout 또는 fixed confirmation latency를 보장하지 않습니다.",
+          "F3 인증서에 따른 확정이나 현재 Lotus API의 구조, 일정한 확인 지연을 보장하지 않는다.",
         sectionId: "paper-filecoin-ec-spec",
       },
       {
         title: "Lotus v1.38.3 — electionproof.go",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/chain/types/electionproof.go",
         problem:
-          "VRF output과 provider/network power에서 deterministic Poisson win count를 계산해야 합니다.",
+          "같은 VRF 결과와 제공자 및 네트워크의 기여도에서 같은 정수 당첨 횟수를 구해야 한다.",
         contribution:
-          "Q.256 inverse-CDF arithmetic과 bounded ComputeWinCount implementation을 제공합니다.",
+          "ComputeWinCount는 Q.256 역누적분포 연산으로 횟수를 구하고 상한을 적용한다.",
         assumptions:
-          "Lotus v1.38.3 commit 29d72bd, exact VRF bytes와 active expected-leader constants를 고정합니다.",
+          "Lotus v1.38.3 커밋 29d72bd와 VRF 바이트, 네트워크의 전체 기대 당첨 수를 고정한다.",
         evidenceScope:
-          "Pinned source의 local win-count arithmetic에 한정합니다.",
+          "해당 버전에서 한 노드가 당첨 횟수를 계산하는 코드에 한정된다.",
         notClaim:
-          "VRF unbiasability 전체, beacon availability, reward amount 또는 provider honesty를 보장하지 않습니다.",
+          "VRF에 편향이 없는지, 비컨을 이용할 수 있는지, 보상액이 얼마인지, 제공자가 정직한지는 별도 문제다.",
         sectionId: "paper-lotus-election-v1383",
       },
       {
         title: "Lotus v1.38.3 — tipset.go",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/chain/types/tipset.go",
-        problem: "한 tipset 후보의 block headers를 결정적으로 구성해야 합니다.",
+        problem: "같은 블록 헤더들을 어느 노드에서나 같은 순서로 묶어야 한다.",
         contribution:
-          "Non-empty·ticket·height·parents 검사와 ticket/CID 정렬을 구현합니다.",
+          "빈 목록과 티켓 누락을 검사하고 높이와 부모를 대조한다. 티켓과 CID로 정렬한다.",
         assumptions:
-          "전체 consensus validation이 별도 경로에서 수행된다는 조건으로 생성자 책임만 읽습니다.",
-        evidenceScope: "Pinned NewTipSet constructor의 직접 검사에 한정합니다.",
+          "전체 합의 검증은 별도로 진행한다는 전제에서 생성자가 맡은 일을 살핀다.",
+        evidenceScope: "해당 버전의 NewTipSet 생성자가 직접 검사하는 항목에 한정된다.",
         notClaim:
-          "생성 성공이 proof·messages·state commitments의 full validity를 뜻하지 않습니다.",
+          "생성에 성공해도 증명과 메시지, 헤더에 기록한 상태가 모두 유효한지는 따로 확인해야 한다.",
         sectionId: "paper-lotus-tipset-v1383",
       },
       {
         title: "Lotus v1.38.3 — FilecoinEC validation",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/chain/consensus/filcns/filecoin.go",
         problem:
-          "수신 block의 parent context와 proof·signature·messages를 같은 network state에서 검증해야 합니다.",
+          "수신한 블록이 가리키는 부모와 증명, 서명과 메시지를 같은 네트워크 상태에서 검증해야 한다.",
         contribution:
-          "빠른 동기 검사와 miner·winner·signature·beacon·ticket·WinningPoSt·common checks를 함께 기다립니다.",
+          "먼저 빠른 동기 검사를 거친다. 채굴자와 당첨 자격, 서명과 비컨, 티켓과 WinningPoSt, 공통 검사가 모두 끝날 때까지 기다린다.",
         assumptions:
-          "ChainStore·StateManager·beacon·proof verifier가 같은 parent와 lookback 문맥을 제공합니다.",
-        evidenceScope: "Commit 29d72bd의 ValidateBlock 경로에 한정합니다.",
+          "ChainStore와 StateManager, 비컨과 증명 검증기가 같은 부모와 과거 기준 상태를 참조한다.",
+        evidenceScope: "커밋 29d72bd의 ValidateBlock 실행 경로에 한정된다.",
         notClaim:
-          "Validation success가 canonical head·message business success·finality를 뜻하지 않습니다.",
+          "검증을 통과해도 현재 체인으로 선택됐는지, 메시지 실행에 성공했는지, 확정됐는지는 따로 확인한다.",
         sectionId: "paper-lotus-validation-v1383",
       },
       {
         title: "Lotus v1.38.3 — filcns weight.go",
         href: "https://github.com/filecoin-project/lotus/blob/29d72bdf77d13e6e3e20264d7a9167feb2a41ab0/chain/consensus/filcns/weight.go",
         problem:
-          "Valid competing tipset branches를 consensus-critical integer arithmetic으로 비교해야 합니다.",
+          "노드마다 같은 정수 연산을 적용해 유효한 팁셋의 갈래를 비교해야 한다.",
         contribution:
-          "Parent weight, log2 quality-adjusted power와 total win count 증가분을 계산합니다.",
+          "부모 무게에 전체 유효 저장 기여도의 밑이 2인 로그 항과 총 당첨 횟수에 따른 증가분을 더한다.",
         assumptions:
-          "Lotus v1.38.3 state tree, build constants, network version과 valid tipset fixture를 고정합니다.",
+          "Lotus v1.38.3의 상태 트리와 빌드 상수, 네트워크 버전과 유효한 팁셋 입력을 고정한다.",
         evidenceScope:
-          "Pinned source의 Expected Consensus chain weight implementation에 한정합니다.",
+          "이 버전에서 기대 합의의 체인 무게를 구하는 코드에 한정된다.",
         notClaim:
           "Weight가 irreversible finality, economic attack cost 또는 F3 certificate를 대신한다는 뜻은 아닙니다.",
         sectionId: "paper-lotus-weight-v1383",
@@ -152060,29 +152060,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "FIP-0086 — EC/F3 interface",
         href: "https://github.com/filecoin-project/FIPs/blob/c856d99b126cb52a0436c4838da55ec84495cfa7/FIPS/fip-0086.md",
         problem:
-          "Reorg 가능한 EC chain에 빠른 Byzantine finality를 더하면서 두 protocol의 책임을 분리해야 합니다.",
+          "체인이 바뀔 수 있는 EC에 비잔틴 장애를 고려한 빠른 확정을 더하려면 두 절차의 역할을 구분해야 한다.",
         contribution:
-          "EC proposal·previous finalized base·certificate output과 fork-choice fence를 정의합니다.",
+          "EC의 제안과 이전 확정 기준, 출력 인증서와 이후의 갈래 선택 제약을 정의한다.",
         assumptions:
-          "Revision c856d99의 power-weighted adversary model과 EC compatibility를 따릅니다.",
-        evidenceScope: "Final FIP의 EC/F3 protocol 경계에 한정합니다.",
+          "최종안 c856d99가 가정한 기여도 가중 모형과 EC 호환 조건을 따른다.",
+        evidenceScope: "최종 FIP에서 정한 EC와 F3의 역할에 한정한다.",
         notClaim:
-          "설계상 시간 목표가 모든 network 상태의 고정 finality SLA를 뜻하지 않습니다.",
+          "설계 목표에 적힌 시간 안에 모든 네트워크 상황에서 확정된다는 보장은 없다.",
         sectionId: "paper-fip0086-ec-boundary",
       },
       {
         title: "go-f3 v0.8.15 — README",
         href: "https://github.com/filecoin-project/go-f3/blob/v0.8.15/README.md",
         problem:
-          "F3 구현 구성과 mainnet 활성화 여부를 pinned release에서 확인해야 합니다.",
+          "특정 버전의 F3 구현과 메인넷 활성화 시점을 각각 확인해야 한다.",
         contribution:
-          "GPBFT·certificate·EC integration 구성과 2025-04-29 epoch 4920480 mainnet 활성화를 명시합니다.",
+          "GPBFT와 인증서, EC 연동을 설명한다. 메인넷에서 활성화된 시점은 2025-04-29 에포크 4920480이다.",
         assumptions:
-          "go-f3 v0.8.15와 실제 Lotus integration profile을 별도로 고정합니다.",
+          "go-f3 v0.8.15와 실제 배포한 Lotus의 연동 설정을 각각 고정한다.",
         evidenceScope:
-          "Pinned README의 기능 존재와 공개 활성화 상태에 한정합니다.",
+          "해당 버전 README에 실린 기능과 공개된 활성화 상태에 한정된다.",
         notClaim:
-          "현재 node availability·certificate lag·고정 finality 시간을 증명하지 않습니다.",
+          "현재 노드의 가용성이나 인증서 지연을 알 수 없고 확정 시간을 보장하지도 않는다.",
         sectionId: "paper-gof3-v0815-status",
       },
     ],
@@ -162230,26 +162230,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/filecoin-proofs": {
     entryLevel: true,
     entryNote:
-      "PoRep·PoSt·SNARK를 안다고 가정하지 않고 ‘무엇을 증명하는 요청인가’에서 API·artifact·verification까지 따라갑니다.",
+      "무엇을 확인하려는 요청인지부터 살펴본다. PoRep·PoSt·SNARK를 처음 접해도 호출할 API, 작업 결과, 검증 기록을 차례로 따라갈 수 있다.",
     coreIdea:
-      "PoRep는 처음 만든 replica 관계를 증명하고, PoSt는 시간이 지난 뒤의 보관 상태를 새 challenge로 다시 묻습니다. WindowPoSt와 WinningPoSt도 목적이 다르므로 각 claim을 exact config·artifact·verifier로 보내야 합니다.",
+      "PoRep는 처음 만든 복제본과 원래 데이터의 관계를 확인한다. PoSt는 시간이 지난 뒤 새로 지정한 조건으로 보관 여부를 확인한다. WindowPoSt와 WinningPoSt도 용도가 다르므로 요청에 맞는 설정, 작업 결과, 검증기를 골라야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rust-fil-proofs-proof-type-api-router",
-        role: "Claim과 registered config를 exact public API family로 보냅니다.",
+        role: "요청의 목적과 등록한 설정을 대조해 그에 맞는 공개 API를 고른다.",
       },
       {
         id: "rust-fil-proofs-phase-output-envelope",
-        role: "Phase inputs·outputs·cache와 revision을 같은 job generation으로 묶습니다.",
+        role: "단계별 입력과 출력, 캐시, 구현 버전을 같은 작업 세대로 묶는다.",
       },
       {
         id: "rust-fil-proofs-verifier-proof-byte-router",
-        role: "Proof bytes와 expected public statement를 exact verifier에 결속합니다.",
+        role: "증명 바이트와 확인하려던 공개 정보를 함께 해당 검증기에 보낸다.",
       },
       {
         id: "rust-fil-proofs-stack-release-gate",
-        role: "Negative fixtures·independent verify·end-to-end 측정 뒤 stack을 채택합니다.",
+        role: "잘못된 입력을 거절하는지 따져 보고 독립 검증 결과와 전체 소요 시간을 확인한 뒤 운영에 도입한다.",
       },
     ],
     conceptExplanations: [
@@ -162257,62 +162257,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rust-fil-proofs-proof-type-api-router",
         sectionId: "proof-profile",
         intuition:
-          "PoRep는 최초 복제를, Window는 주기적 보관을, Winning은 이번 epoch의 자격을 묻습니다. 질문이 다르므로 접수 API도 다릅니다.",
+          "PoRep는 처음 만든 복제본을, Window는 정기적인 보관 상태를, Winning은 이번 에포크의 블록 생성 자격을 확인한다. 확인 목적에 따라 호출하는 API가 달라진다.",
         workedExample:
-          "WindowPoStConfig.type을 먼저 검사한 뒤 window_post entrypoint로 보내고 proof profile receipt를 남깁니다.",
+          "WindowPoStConfig.type을 먼저 확인하고 window_post의 해당 함수를 호출한 뒤 어떤 증명 설정을 썼는지 기록한다.",
         boundary:
-          "같은 Merkle·SNARK 부품을 써도 Window maintenance와 Winning election statement를 바꾸어 쓸 수 없습니다.",
+          "머클 트리와 SNARK를 공통으로 써도 정기 보관 확인에 쓰는 Window 증명과 블록 생성 자격에 쓰는 Winning 증명은 서로 대신할 수 없다.",
       },
       {
         id: "rust-fil-proofs-phase-output-envelope",
         sectionId: "phase-envelope",
         intuition:
-          "파일 하나가 아니라 어떤 입력·cache·binary가 만든 결과인지 적힌 봉인된 작업 봉투입니다.",
+          "어떤 입력과 캐시, 실행 파일로 이 결과를 만들었는지 한데 묶어 둔 작업 기록이다.",
         workedExample:
-          "PC1 output에 proof profile, sector, input digest, label-store manifest와 code revision을 함께 기록합니다.",
+          "PC1 결과에 증명 설정과 섹터, 입력 요약값, 레이블 저장소의 파일 목록, 코드 버전을 함께 기록한다.",
         boundary:
-          "Digest 일치만으로 cache의 의미적 유효성이나 cryptographic proof 성공이 보장되지는 않습니다.",
+          "요약값이 일치해도 캐시가 해당 작업에 적합한지, 증명이 검증을 통과할지는 별도로 확인한다.",
       },
       {
         id: "rust-fil-proofs-verifier-proof-byte-router",
         sectionId: "verification-router",
         intuition:
-          "답안지만 보지 않고 원래 문제지와 채점 기준까지 같은지 확인하는 verifier 입구입니다.",
+          "답안지를 채점할 때 원래 문제지와 채점 기준까지 대조하듯 증명과 요청 내용을 함께 확인한다.",
         workedExample:
-          "PoSt proof bytes를 decode하고 randomness·prover·ordered sector IDs/CommR를 다시 만들어 exact VK로 검증합니다.",
+          "PoSt 증명 바이트를 읽고 난수, 증명자, 순서대로 나열한 섹터 ID와 CommR를 다시 구성한 뒤 해당 검증 키(VK)로 검증한다.",
         boundary:
-          "Cryptographic verify 성공은 deadline inclusion이나 storage retrieval 완료를 뜻하지 않습니다.",
+          "증명이 검증을 통과해도 마감 전에 체인에 포함됐는지, 파일 전달까지 끝났는지는 따로 확인한다.",
       },
       {
         id: "rust-fil-proofs-stack-release-gate",
         sectionId: "release-gate",
         intuition:
-          "각 claim의 오답표본과 성능 영수증을 모두 통과한 revision만 운영에 넣는 마지막 문입니다.",
+          "증명 종류마다 틀린 입력을 거부하는지 확인하고 성능 측정 기준도 충족한 버전만 운영에 쓴다.",
         workedExample:
-          "Wrong type·randomness·cache generation을 거절하고 stage time과 verified end-to-end wall time을 같이 비교합니다.",
+          "종류나 난수, 캐시 세대가 다른 사례를 거절하는지 검사한다. 단계별 시간과 검증까지 마친 전체 경과 시간도 함께 비교한다.",
         boundary:
-          "GPU kernel speedup이나 API source 존재를 전체 proof SLA·current network activation으로 확대하지 않습니다.",
+          "GPU 커널이 빨라진 정도나 API가 소스에 있다는 사실로 전체 증명 작업의 서비스 수준(SLA)이나 현재 네트워크에서의 활성 여부를 판단할 수 없다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 claim",
-        relation: "증명 요청을 exact API profile로 분류합니다.",
+        label: "00 증명 목적",
+        relation: "증명 요청마다 허용된 API와 설정을 찾는다.",
         concepts: ["rust-fil-proofs-proof-type-api-router"],
       },
       {
-        label: "01 artifact",
-        relation: "각 phase 결과를 재현 가능한 envelope로 잇습니다.",
+        label: "01 단계별 기록",
+        relation: "각 단계의 결과를 다음 작업 기록에 연결해 나중에 과정을 재현할 수 있게 한다.",
         concepts: ["rust-fil-proofs-phase-output-envelope"],
       },
       {
-        label: "02 verify",
-        relation: "Expected statement와 exact verifier로 proof를 검사합니다.",
+        label: "02 요청과 대조",
+        relation: "확인하려던 공개 정보와 해당 검증기로 증명을 검사한다.",
         concepts: ["rust-fil-proofs-verifier-proof-byte-router"],
       },
       {
-        label: "03 release",
-        relation: "Negative parity와 end-to-end receipt 뒤 채택합니다.",
+        label: "03 운영 전 점검",
+        relation: "잘못된 입력에 대한 판정과 전체 작업 기록까지 비교한 뒤 채택한다.",
         concepts: ["rust-fil-proofs-stack-release-gate"],
       },
     ],
@@ -162320,13 +162320,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PoRep·WindowPoSt·WinningPoSt가 각각 무엇을 claim하며 어느 API family로 가는지 설명하세요.",
+          "PoRep·WindowPoSt·WinningPoSt는 각각 무엇을 증명하며 어떤 API를 쓸까?",
         answerChecklist: [
-          "replica relation",
-          "deadline maintenance",
-          "epoch election",
-          "config type",
-          "exact entrypoint",
+          "PoRep는 맡긴 데이터와 전용 복제본의 관계를 확인한다.",
+          "WindowPoSt는 마감마다 해당 섹터를 보관하는지 확인한다.",
+          "WinningPoSt는 이번 에포크의 블록 생성 자격을 확인하는 데 쓴다.",
+          "각 요청을 등록한 설정의 자료형과 대조한다.",
+          "PoRep에는 seal_*, 정기 점검에는 window_post, 블록 후보 선정에는 winning_post 계열의 함수를 쓴다.",
         ],
         requiredConcepts: ["rust-fil-proofs-proof-type-api-router"],
         sectionId: "proof-profile",
@@ -162334,25 +162334,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Unknown proof type 또는 Window/Winning config mismatch를 왜 dispatch 전에 거절해야 합니까?",
+          "알 수 없는 증명 종류나 Window와 Winning의 설정 불일치를 호출 전에 거부하는 이유는 무엇일까?",
         answerChecklist: [
-          "different statement",
-          "profile admission",
-          "no fallback",
-          "fail-closed",
+          "정기 보관 상태와 블록 후보 자격은 확인할 내용이 다르다.",
+          "증명 종류에 맞는 설정인지 먼저 검사한다.",
+          "알 수 없는 설정을 다른 함수로 대신 처리하지 않는다.",
+          "종류를 모르거나 설정이 맞지 않으면 호출 전에 거부한다.",
         ],
         requiredConcepts: ["rust-fil-proofs-proof-type-api-router"],
         sectionId: "proof-profile",
       },
       {
         level: "basic",
-        question: "Phase output envelope J_i에 들어가는 fields를 설명하세요.",
+        question: "단계별 작업 기록의 식별값 J_i를 만들 때 어떤 항목을 함께 묶을까?",
         answerChecklist: [
-          "proof profile",
-          "upstream id",
-          "inputs/outputs",
-          "cache manifest",
-          "revision",
+          "증명 종류와 섹터, API와 매개변수를 구별할 설정 P를 적는다.",
+          "바로 앞 단계에서 승인한 식별값 Jᵢ₋₁을 연결한다.",
+          "이번 단계의 입력과 출력 요약값을 넣는다.",
+          "캐시 파일 이름과 크기, 내용의 요약값을 적은 목록도 반영한다.",
+          "실행 파일과 소스, 자료 형식의 버전을 기록한다.",
         ],
         requiredConcepts: ["rust-fil-proofs-phase-output-envelope"],
         sectionId: "phase-envelope",
@@ -162360,25 +162360,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 output bytes라도 parameter manifest나 upstream sector가 다르면 왜 다른 artifact입니까?",
+          "출력 바이트가 같아도 매개변수 목록이나 앞 단계의 섹터가 다르면 왜 별개의 작업 결과일까?",
         answerChecklist: [
-          "transitive identity",
-          "cache generation",
-          "reproducibility",
-          "different digest",
+          "앞 단계 기록이 연이어 연결되므로 원래 섹터가 달라져도 식별값이 달라진다.",
+          "매개변수 목록과 캐시 세대도 작업을 구분하는 정보다.",
+          "결과를 재현하려면 어떤 입력과 캐시를 썼는지 알아야 한다.",
+          "출력 바이트만 일치해도 나머지 조건이 다르면 작업 기록의 요약값이 다르다.",
         ],
         requiredConcepts: ["rust-fil-proofs-phase-output-envelope"],
         sectionId: "phase-envelope",
       },
       {
         level: "basic",
-        question: "Proof acceptance A의 네 조건과 각 실패 예를 드세요.",
+        question: "증명 승인값 A가 참이 되는 네 가지 조건은 무엇이며 각각 어떤 경우에 실패할까?",
         answerChecklist: [
-          "profile",
-          "canonical decode",
-          "expected statement",
-          "verifier",
-          "AND",
+          "설정과 검증 키가 허용 목록에 있어야 하며 목록 밖의 키는 거부한다.",
+          "정해진 형식으로 읽을 수 있어야 하며 길이가 틀리면 거부한다.",
+          "요청과 공개 정보가 같아야 하며 대상 섹터의 순서가 바뀌면 거부한다.",
+          "해당 검증기가 증명과 공개 정보를 검사해 실패하면 거부한다.",
+          "네 조건이 모두 참일 때만 A가 1이다.",
         ],
         requiredConcepts: ["rust-fil-proofs-verifier-proof-byte-router"],
         sectionId: "verification-router",
@@ -162386,14 +162386,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Tjob ledger에서 kernel time 외에 기록해야 할 stages를 나열하세요.",
+          "작업 시간 장부(Tjob)에 커널 실행 시간 외에 어떤 단계의 시간을 기록해야 할까?",
         answerChecklist: [
-          "admission",
-          "I/O",
-          "vanilla",
-          "SNARK",
-          "verification",
-          "queue",
+          "접수 시 설정과 매개변수, 입력, 캐시를 확인하는 시간을 잰다.",
+          "복제본과 트리, 캐시의 입출력 시간을 적는다.",
+          "레이블과 머클 경로 등 기본 증명을 처리하는 시간을 잰다.",
+          "SNARK 증명을 만들거나 묶는 시간을 적는다.",
+          "원래 확인할 내용에 대한 독립 검증 시간을 잰다.",
+          "자원 배정과 작업 대기 시간도 적고, 단계가 겹치면 전체 경과 시간을 따로 기록한다.",
         ],
         requiredConcepts: ["rust-fil-proofs-stack-release-gate"],
         sectionId: "release-gate",
@@ -162401,13 +162401,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Window proof bytes를 Winning verifier/profile로 잘못 라우팅하는 negative test를 설계하세요.",
+          "Window 증명 바이트를 Winning 설정과 검증기에 잘못 보냈을 때 거부되는지 어떻게 시험할까?",
         answerChecklist: [
-          "same bytes",
-          "change kind/profile",
-          "statement mismatch",
-          "reject before effect",
-          "typed reason",
+          "기준이 되는 Window 증명 바이트는 그대로 둔다.",
+          "증명 종류와 설정만 Winning 쪽으로 바꾼다.",
+          "현재 요청의 공개 정보와 증명 목적이 달라진다.",
+          "승인 기록을 남기기 전에 거부하는지 확인한다.",
+          "설정 자료형이 맞지 않았다는 거부 사유도 확인한다.",
         ],
         requiredConcepts: [
           "rust-fil-proofs-proof-type-api-router",
@@ -162418,13 +162418,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 sector의 PC1 cache와 PC2 output을 섞은 사고를 envelope로 탐지하세요.",
+          "서로 다른 두 섹터의 PC1 캐시와 PC2 결과가 섞인 사실을 작업 기록에서 어떻게 알아낼까?",
         answerChecklist: [
-          "sector generation",
-          "upstream digest",
-          "cache manifest",
-          "identity mismatch",
-          "no reuse",
+          "두 섹터의 작업 세대를 확인한다.",
+          "PC2가 참조한 PC1 결과의 요약값을 앞 단계 기록과 대조한다.",
+          "캐시 목록의 이름, 크기, 내용 요약값도 비교한다.",
+          "설정 P의 섹터와 직전 식별값이 가리키는 섹터의 불일치를 확인한다.",
+          "세대가 다른 캐시와 결과를 재사용하지 않는다.",
         ],
         requiredConcepts: ["rust-fil-proofs-phase-output-envelope"],
         sectionId: "phase-envelope",
@@ -162432,27 +162432,27 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Aggregate proof의 sector order 하나를 바꾼 검증 fixture를 설계하세요.",
+          "묶음 증명의 섹터 순서를 한 곳만 바꿨을 때 검증 결과를 어떻게 확인할까?",
         answerChecklist: [
-          "canonical order",
-          "expected public inputs",
-          "same aggregation profile",
-          "independent verify",
-          "reject",
+          "먼저 정해진 섹터 순서를 기록한다.",
+          "원래 요청의 공개 입력은 그대로 두고 비교할 자료에서 순서 한 곳만 바꾼다.",
+          "증명을 묶는 설정은 그대로 둔다.",
+          "독립된 검증기로 두 결과를 대조한다.",
+          "순서가 다른 사례는 요청과 일치하지 않아 거부되는지 확인한다.",
         ],
         requiredConcepts: ["rust-fil-proofs-verifier-proof-byte-router"],
         sectionId: "verification-router",
       },
       {
         level: "advanced",
-        question: "Proof stack revision의 canary·rollback plan을 작성하세요.",
+        question: "저장 증명 프로그램의 새 버전을 일부에 먼저 적용한 뒤 문제가 생기면 어떻게 이전 버전으로 되돌릴까?",
         answerChecklist: [
-          "claim profiles",
-          "negative oracle",
-          "cold/warm",
-          "stage/e2e",
-          "previous manifest/VK",
-          "rollback",
+          "증명 종류별로 설정을 고정하고 새 버전을 일부 작업에 먼저 쓴다.",
+          "잘못된 입력은 예상대로 거부하는지 독립된 검증기와 대조한다.",
+          "매개변수를 처음 읽는 경우와 캐시에 있는 경우를 나눈다.",
+          "단계별 시간과 검증까지 걸린 전체 시간(e2e)을 비교한다.",
+          "이전 실행 파일과 매개변수 목록, 검증 키 허용 목록을 보관한다.",
+          "후보 버전이 기준을 충족하지 못하면 이전 조합으로 되돌린다.",
         ],
         requiredConcepts: ["rust-fil-proofs-stack-release-gate"],
         sectionId: "release-gate",
@@ -162463,45 +162463,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "rust-fil-proofs public API · commit d451d23",
         href: "https://github.com/filecoin-project/rust-fil-proofs/tree/d451d23ba6dcabd107e66b2f9c6531887b17fd3d/filecoin-proofs/src/api",
         problem:
-          "서로 다른 Filecoin proof claims를 typed configs와 stable entrypoints로 분리해야 합니다.",
+          "Filecoin이 증명하려는 내용마다 설정 자료형과 호출 함수를 구분하고 호출 규약을 일정하게 유지해야 한다.",
         contribution:
-          "Seal·WindowPoSt·WinningPoSt generation과 verification API surface를 제공합니다.",
+          "Seal·WindowPoSt·WinningPoSt 증명을 만들고 검증하는 API를 제공한다.",
         assumptions:
-          "commit d451d23의 proof profiles, parameters, dependencies와 feature set을 고정합니다.",
+          "커밋 d451d23의 증명 설정, 매개변수, 의존성, 기능 구성을 고정한다.",
         evidenceScope:
-          "Pinned rust-fil-proofs public API source snapshot의 routing·type boundary에 한정합니다.",
+          "지정한 rust-fil-proofs 공개 API 소스에서 요청을 구분하고 자료형에 따라 함수를 고르는 부분까지만 다룬다.",
         notClaim:
-          "Current network activation, parameter trust, deadline inclusion이나 fixed performance를 보장하지 않습니다.",
+          "현재 네트워크에서의 활성 여부, 매개변수의 신뢰성, 마감 내 포함이나 일정한 성능을 보장하지 않는다.",
         sectionId: "paper-rust-fil-proofs-api",
       },
       {
         title: "rust-fil-proofs seal API · commit d451d23",
         href: "https://github.com/filecoin-project/rust-fil-proofs/blob/d451d23ba6dcabd107e66b2f9c6531887b17fd3d/filecoin-proofs/src/api/seal.rs",
         problem:
-          "Typed sealing phases와 expected public statement verification을 연결해야 합니다.",
+          "자료형으로 구분한 실링 각 단계를 원래 확인하려던 공개 정보의 검증과 연결해야 한다.",
         contribution:
-          "PC1·PC2·C1·C2, commitment checks, aggregation과 verification orchestration을 구현합니다.",
+          "PC1·PC2·C1·C2를 실행하고 커밋값 확인과 증명 묶기, 검증을 조율한다.",
         assumptions:
-          "Exact tree type, PoRepConfig, parameter cache와 ordered public inputs를 사용합니다.",
+          "해당 트리 유형, PoRepConfig, 매개변수 캐시와 지정한 순서의 공개 입력을 쓴다.",
         evidenceScope:
-          "Pinned seal.rs source가 구현하는 sealing·verification orchestration에 한정합니다.",
+          "지정한 버전의 seal.rs가 실링과 검증을 어떻게 조율하는지에 한정한다.",
         notClaim:
-          "Ceremony trust, hostile parser 전체, GPU speedup이나 network deadline을 보장하지 않습니다.",
+          "초기 설정 절차의 신뢰성, 비정상 입력 전반에 대한 파서 동작, GPU 가속 효과, 네트워크 마감 준수는 보장하지 않는다.",
         sectionId: "paper-rust-fil-proofs-seal",
       },
       {
         title: "Filecoin proof-of-storage specification · commit a950028",
         href: "https://github.com/filecoin-project/specs/tree/a95002835b34d4042c007feda3fecf5e68e79dfa/content/algorithms/pos",
         problem:
-          "PoRep와 PoSt가 증명하는 storage statements를 명확히 분리해야 합니다.",
+          "PoRep와 PoSt가 각각 어떤 보관 상태를 증명하는지 구분해야 한다.",
         contribution:
-          "Replica relation과 fresh storage challenge protocol definitions를 제공합니다.",
+          "복제본의 관계를 확인하는 절차와 매번 새로 보관 여부를 묻는 절차를 정의한다.",
         assumptions:
-          "Network-version actor rules와 registered parameters는 pinned implementation에서 따로 확인합니다.",
+          "네트워크 버전별 액터 규칙과 등록한 매개변수는 지정한 구현에서 따로 확인한다.",
         evidenceScope:
-          "Filecoin proof-of-storage protocol source snapshot의 claim definitions에 한정합니다.",
+          "Filecoin 저장 증명 프로토콜의 지정한 원문에 나온 증명 목적의 정의에 한정한다.",
         notClaim:
-          "Current scheduler, PDP, retrieval success 또는 고정 timing을 뜻하지 않습니다.",
+          "현재 작업 스케줄러나 PDP의 동작, 파일 전달 성공, 일정한 처리 시간은 여기서 알 수 없다.",
         sectionId: "paper-filecoin-pos-spec",
       },
     ],
@@ -163096,26 +163096,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/filecoin-pdp": {
     entryLevel: true,
     entryNote:
-      "Merkle tree·sampling·PDP를 안다고 가정하지 않고 두 pieces를 한 logical dataset으로 보는 것부터 시작합니다.",
+      "머클 트리나 표본 검사, PDP를 처음 접해도 두 조각을 순서대로 이어 하나의 데이터 묶음으로 보는 데서 시작할 수 있다.",
     coreIdea:
-      "PDP는 ordered dataset에서 fresh deterministic challenges를 파생해 Merkle openings를 검증하고 period별 success·fault와 provider/contract revisions를 receipt로 남기는 possession protocol입니다.",
+      "PDP는 순서가 정해진 데이터 묶음에서 매번 새로 정한 위치의 보관 상태를 확인한다. 계약과 제공자가 같은 입력으로 같은 위치를 찾고 머클 경로를 검증한다. 기간별 성공과 미제출 기록, 제공자와 계약의 버전을 영수증에 남긴다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "pdp-dataset-logical-array-artifact",
-        role: "Ordered pieces와 prefix leaf ranges를 immutable dataset으로 묶습니다.",
+        role: "데이터 조각의 순서와 앞에서부터 센 리프의 번호 구간을 한 묶음으로 고정한다.",
       },
       {
         id: "pdp-challenge-merkle-proof-receipt",
-        role: "Seed-derived logical index를 piece-local Merkle proof와 연결합니다.",
+        role: "주기마다 얻은 시드로 정한 전체 번호를 조각 안의 위치로 바꾸고 그 위치의 머클 증명을 확인한다.",
       },
       {
         id: "pdp-proving-period-fault-state",
-        role: "Proof success·miss·fault와 next challenge epoch를 추적합니다.",
+        role: "증명이 성공했는지, 제출이 빠졌는지, 누락 기록이 생겼는지와 다음 검사 시점을 추적한다.",
       },
       {
         id: "pdp-contract-provider-release-gate",
-        role: "Provider artifact와 on-chain statement parity·reorg·rollback을 검사합니다.",
+        role: "제공자가 남긴 산출물과 체인에서 확인한 내용이 같은지 대조하고 체인 재구성과 이전 버전 복구를 점검한다.",
       },
     ],
     conceptExplanations: [
@@ -163123,62 +163123,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pdp-dataset-logical-array-artifact",
         sectionId: "dataset-artifact",
         intuition:
-          "여러 책의 페이지를 순서대로 이어 붙인 하나의 가상 책과 그 목차를 봉인한 dataset receipt입니다.",
+          "여러 책을 순서대로 이어 한 권처럼 읽는다고 하자. 그 책들의 순서와 쪽수, 목차를 바뀌지 않게 남긴 기록이 데이터 묶음의 영수증에 해당한다.",
         workedExample:
-          "60-leaf A와 40-leaf B에서 indices 0–59는 A, 60–99는 B이며 c=73은 B의 local 13입니다.",
+          "리프가 60개인 A 뒤에 40개인 B를 놓으면 0–59번은 A, 60–99번은 B다. 전체 번호 c=73은 B 안의 13번이다.",
         boundary:
-          "같은 roots라도 piece order·leaf count·set revision이 바뀌면 다른 dataset입니다.",
+          "루트가 같아도 조각 순서, 리프 수나 등록 버전이 바뀌면 다른 데이터 묶음이다.",
       },
       {
         id: "pdp-challenge-merkle-proof-receipt",
         sectionId: "challenge-proof",
         intuition:
-          "Provider가 쉬운 페이지를 고르는 대신 contract가 seed로 페이지 번호를 정하고 root까지의 경로를 검사합니다.",
+          "검사할 페이지를 제공자가 고르지 않는다. 계약이 시드로 번호를 정하고 해당 위치에서 루트까지 이어지는 경로를 확인한다.",
         workedExample:
-          "L=100에서 hash remainder가 73이면 B의 leaf 13과 Merkle path를 expected B root에 엽니다.",
+          "전체 리프 수 L=100에서 해시를 나눈 나머지가 73이면 B의 13번 리프와 머클 경로로 구한 값이 등록된 B의 루트와 같은지 확인한다.",
         boundary:
-          "한 proof의 성공은 모든 leaves의 존재나 application retrieval 성공을 직접 검사하지 않습니다.",
+          "한 번의 증명으로 모든 리프가 남아 있는지, 사용자가 실제로 파일을 받을 수 있는지까지 검사하지는 않는다.",
       },
       {
         id: "pdp-proving-period-fault-state",
         sectionId: "period-state",
         intuition:
-          "정기 점검표마다 제출 마감과 성공·결석을 기록하고 다음 점검 시점을 예약하는 상태입니다.",
+          "정기 점검표에 제출 기한과 성공·미제출 여부를 적고 다음 검사 시점을 예약하는 과정이다.",
         workedExample:
-          "Submission tx가 reorg되면 success를 final로 두지 않고 reverted/retry 상태와 next epoch를 재평가합니다.",
+          "체인이 재구성되면서 제출 거래가 빠지면 성공으로 확정하지 않는다. 반영이 취소됐는지와 다시 시도할지, 다음 검사 시점이 언제인지 다시 판단한다.",
         boundary:
-          "한 period 성공이 다음 period possession이나 영구 durability를 미리 보장하지 않습니다.",
+          "한 기간에 성공해도 다음 기간의 보관 상태나 영구적인 내구성까지 보장하지는 않는다.",
       },
       {
         id: "pdp-contract-provider-release-gate",
         sectionId: "release-gate",
         intuition:
-          "창고의 upload 영수증과 contract의 dataset·proof 영수증이 같은 revision인지 대조하는 마지막 문입니다.",
+          "제공자의 업로드 영수증과 계약에 남은 데이터 묶음·증명의 영수증이 같은 버전을 가리키는지 마지막으로 대조한다.",
         workedExample:
-          "Wrong root/order/range, late tx, callback failure와 retry duplication을 넣고 local/on-chain 결과를 비교합니다.",
+          "루트·순서·번호 범위가 맞지 않는 경우, 늦게 들어온 거래, 통지 처리 실패와 재시도 중복을 예로 들어 로컬 기록과 체인 기록을 비교한다.",
         boundary:
-          "PDP release와 data retrieval SLO, PoRep sealing 또는 business durability release를 합치지 않습니다.",
+          "PDP 승인과 파일 전달 서비스 수준 목표(SLO), PoRep 봉인, 사업상 장기 보관 기준의 충족 여부는 따로 판정한다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 dataset",
-        relation: "Pieces를 ordered logical leaf array로 고정합니다.",
+        label: "00 데이터 묶음",
+        relation: "데이터 조각을 등록 순서대로 이어 리프에 전체 번호를 매긴다.",
         concepts: ["pdp-dataset-logical-array-artifact"],
       },
       {
-        label: "01 challenge",
-        relation: "Fresh seed에서 indices와 Merkle receipts를 만듭니다.",
+        label: "01 검사 번호",
+        relation: "이번 검사에서 받은 시드로 위치를 정하고 머클 증명 결과를 영수증에 남긴다.",
         concepts: ["pdp-challenge-merkle-proof-receipt"],
       },
       {
-        label: "02 period",
-        relation: "Success·fault와 next schedule을 기록합니다.",
+        label: "02 증명 기간",
+        relation: "성공과 누락 기록, 다음 검사 일정을 확인한다.",
         concepts: ["pdp-proving-period-fault-state"],
       },
       {
-        label: "03 release",
-        relation: "Provider·contract parity와 reorg 뒤 채택합니다.",
+        label: "03 운영 승인",
+        relation: "제공자와 계약의 기록을 대조하고 체인 재구성 뒤에도 일치하는지 살핀 다음 버전을 채택한다.",
         concepts: ["pdp-contract-provider-release-gate"],
       },
     ],
@@ -163186,12 +163186,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PDP possession claim을 PoRep encoding과 retrieval SLA에서 구분하세요.",
+          "PDP가 보관을 확인했다는 기록은 PoRep의 복제본 인코딩이나 파일 전달 서비스 수준 협약(SLA)과 어떻게 다를까?",
         answerChecklist: [
-          "sampled possession",
-          "no replica encoding",
-          "no immediate byte delivery",
-          "period receipt",
+          "PDP는 표본으로 뽑은 위치의 보관 상태를 확인한다.",
+          "PoRep처럼 복제본을 전용 형식으로 인코딩했다는 증거까지 주지는 않는다.",
+          "전체 파일을 즉시 돌려줄 수 있다는 보장도 없다.",
+          "영수증에는 해당 기간의 확인 결과를 남긴다.",
         ],
         requiredConcepts: ["pdp-contract-provider-release-gate"],
         sectionId: "overview",
@@ -163199,13 +163199,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A=60 leaves, B=40 leaves인 dataset에서 c=73의 piece와 local index를 계산하세요.",
+          "A의 리프가 60개, B의 리프가 40개라면 전체 번호 c=73은 어느 조각의 몇 번 리프일까?",
         answerChecklist: [
-          "offset B=60",
-          "piece B",
-          "73-60",
-          "local 13",
-          "ordered pieces",
+          "B는 전체 번호 60에서 시작한다.",
+          "전체 번호 73은 조각 B에 속한다.",
+          "전체 번호에서 시작점을 빼면 73−60이다.",
+          "따라서 B 안에서는 13번이다.",
+          "이 계산은 A 다음에 B를 등록한 경우에 해당한다.",
         ],
         requiredConcepts: ["pdp-dataset-logical-array-artifact"],
         sectionId: "dataset-artifact",
@@ -163213,13 +163213,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Dataset artifact에 piece roots 외에 넣어야 할 fields를 설명하세요.",
+          "데이터 묶음의 기록에는 각 조각의 루트 외에 어떤 항목이 있어야 할까?",
         answerChecklist: [
-          "set/provider/listener",
-          "ordered identifiers",
-          "leaf counts/range",
-          "revision",
-          "next challenge epoch",
+          "묶음과 제공자, 통지를 받는 프로그램을 식별한다.",
+          "조각의 식별자를 등록 순서대로 남긴다.",
+          "조각별 리프 수와 전체 번호 구간을 적는다.",
+          "데이터 묶음의 버전을 고정한다.",
+          "다음 검사 시점을 기록한다.",
         ],
         requiredConcepts: ["pdp-dataset-logical-array-artifact"],
         sectionId: "dataset-artifact",
@@ -163227,13 +163227,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "L=100이고 challenge hash의 나머지가 73일 때 verifier가 확인할 경로를 설명하세요.",
+          "전체 리프 수 L=100이고 검사 위치를 정하는 해시의 나머지가 73이면 검증기는 어느 경로를 확인할까?",
         answerChecklist: [
-          "logical 73",
-          "prefix mapping",
-          "piece B local 13",
-          "leaf/path",
-          "expected root",
+          "전체 번호는 73이다.",
+          "조각의 누적 리프 수로 해당 구간을 찾는다.",
+          "해당 위치는 B 안의 13번이다.",
+          "제출한 리프와 머클 경로를 확인한다.",
+          "경로를 따라 구한 값이 등록된 B의 루트와 같은지 대조한다.",
         ],
         requiredConcepts: ["pdp-challenge-merkle-proof-receipt"],
         sectionId: "challenge-proof",
@@ -163254,14 +163254,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PDP period의 success·miss·fault·next epoch와 finality receipt를 설명하세요.",
+          "PDP의 한 기간에 성공과 미제출, 누락 기록, 다음 검사 시점과 거래 확정 영수증을 어떻게 구분할까?",
         answerChecklist: [
-          "deadline",
-          "submission",
-          "listener/event",
-          "success/fault",
-          "reorg/finality",
-          "next challenge",
+          "제출 마감을 확인한다.",
+          "해당 기간에 증명을 제출했는지 본다.",
+          "통지를 받은 프로그램과 이벤트 기록을 대조한다.",
+          "성공과 미제출에 따른 누락 기록을 구분한다.",
+          "체인 재구성 후에도 거래가 남고 확정 기준에 도달했는지 확인한다.",
+          "다음 검사 시점을 확인한다.",
         ],
         requiredConcepts: ["pdp-proving-period-fault-state"],
         sectionId: "period-state",
@@ -163283,13 +163283,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Piece order나 leaf count를 바꿔 challenge range가 달라진 mutation fixture를 설계하세요.",
+          "조각 순서나 리프 수가 달라져 검사 범위가 바뀐 예에서 어떤 기록을 대조해야 할까?",
         answerChecklist: [
-          "new revision",
-          "prefix offsets",
-          "range",
-          "old proof reject",
-          "no silent mutation",
+          "조각 순서나 리프 수가 달라지면 새 버전으로 구분한다.",
+          "각 조각의 시작점을 다시 계산한다.",
+          "검사할 전체 번호의 범위를 확인한다.",
+          "이전 버전의 증명을 새 버전에 그대로 인정하지 않는다.",
+          "이미 등록한 묶음의 내용을 표시 없이 바꾸지 않는다.",
         ],
         requiredConcepts: [
           "pdp-dataset-logical-array-artifact",
@@ -163300,14 +163300,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Submission reorg와 retry 중복을 포함한 idempotent period state machine을 설계하세요.",
+          "체인 재구성으로 제출 거래가 빠진 뒤 재시도가 겹쳐도 같은 기간의 결과를 한 번만 기록하려면 무엇을 확인해야 할까?",
         answerChecklist: [
-          "tx/block receipt",
-          "confidence",
-          "reverted",
-          "period idempotency key",
-          "retry generation",
-          "next epoch",
+          "거래와 블록의 영수증을 연결한다.",
+          "체인의 확인 수준을 본다.",
+          "체인 재구성으로 빠진 거래는 반영이 취소됐다고 기록한다.",
+          "같은 기간에 대한 요청을 식별해 중복 처리를 막는다.",
+          "재시도가 몇 번째 실행인지 기록한다.",
+          "다음 검사 시점을 다시 확인한다.",
         ],
         requiredConcepts: ["pdp-proving-period-fault-state"],
         sectionId: "period-state",
@@ -163315,14 +163315,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Provider upload부터 on-chain verify까지 PDP canary·rollback plan을 작성하세요.",
+          "제공자의 업로드부터 체인 검증까지 새 버전을 일부 장비에서 시험하려면 무엇을 기록하고 어떤 경우에 이전 조합으로 되돌릴까?",
         answerChecklist: [
-          "piece/CommP",
-          "dataset revision",
-          "local/on-chain parity",
-          "malformed/deadline fixtures",
-          "ABI allowlist",
-          "previous worker/contract config",
+          "업로드한 조각과 해당 조각의 등록값인 CommP를 대조한다.",
+          "데이터 묶음의 버전을 고정한다.",
+          "로컬과 체인의 판정이 같은지 확인한다.",
+          "형식 오류와 제출 기한에 관한 시험 사례를 확인한다.",
+          "사용을 허용한 ABI 목록을 확인한다.",
+          "문제가 생기면 이전 작업 프로그램과 계약 설정으로 되돌린다.",
         ],
         requiredConcepts: ["pdp-contract-provider-release-gate"],
         sectionId: "release-gate",
@@ -163333,60 +163333,60 @@ export const ARTICLE_LEARNING: Readonly<
         title: "FilOzone PDP design · commit 4d2a930",
         href: "https://github.com/FilOzone/pdp/blob/4d2a930194367477050302792de89e29275a6047/docs/design.md",
         problem:
-          "여러 pieces를 dataset으로 묶어 fresh challenges와 proving periods로 possession을 확인해야 합니다.",
+          "여러 조각을 한 묶음으로 등록하고 기간마다 새 검사 위치를 정해 보관 상태를 확인해야 한다.",
         contribution:
           "Dataset commitments, challenge sampling, schedule·fault state와 detection model을 설명합니다.",
         assumptions:
-          "Exact contract revision, Merkle profile, chain randomness/finality와 challenge count를 고정합니다.",
+          "계약 버전, 머클 트리 설정, 체인의 난수와 확정 기준, 검사할 위치 수를 고정한다.",
         evidenceScope:
           "Pinned FilOzone PDP design snapshot의 protocol·contract intent와 probability model에 한정합니다.",
         notClaim:
-          "Retrieval bandwidth, future availability, PoRep encoding 또는 production durability를 보장하지 않습니다.",
+          "파일을 내려받는 대역폭, 앞으로 파일을 받을 수 있는지, PoRep 인코딩이나 운영 환경의 내구성까지 보장하지는 않는다.",
         sectionId: "paper-pdp-design",
       },
       {
         title: "PDPVerifier.sol · commit 4d2a930",
         href: "https://github.com/FilOzone/pdp/blob/4d2a930194367477050302792de89e29275a6047/src/PDPVerifier.sol",
         problem:
-          "Contract가 challenges를 재구성하고 submitted leaves·Merkle paths를 검증해야 합니다.",
+          "계약은 같은 검사 위치를 다시 구하고 제출된 리프와 머클 경로를 검증해야 한다.",
         contribution:
-          "Seed/set/proof-index challenge, logical-piece mapping, Merkle verification와 state transitions를 구현합니다.",
+          "시드·데이터 묶음·증명 순번으로 정한 전체 위치를 조각 안의 위치로 바꾼다. 머클 증명을 검증하고 상태를 갱신한다.",
         assumptions:
-          "Exact contract, dataset state, listener, challenge range, serialization과 chain environment를 사용합니다.",
+          "계약 버전과 데이터 묶음의 상태, 통지를 받는 프로그램, 검사 범위, 직렬화 방식과 체인 환경을 일치시킨다.",
         evidenceScope:
-          "Pinned PDPVerifier Solidity implementation의 on-chain challenge·verification behavior에 한정합니다.",
+          "지정한 버전의 PDPVerifier 솔리디티 코드에서 체인이 검사할 번호를 정하고 제출물을 검증하는 동작에 한정한다.",
         notClaim:
-          "Off-chain retrieval, provider hardware 또는 다른 revisions의 호환성을 보장하지 않습니다.",
+          "체인 밖의 파일 전달, 제공자의 장비나 다른 버전과의 호환성까지 보장하지는 않는다.",
         sectionId: "paper-pdp-verifier",
       },
       {
         title: "IPDPProvingSchedule.sol · commit 4d2a930",
         href: "https://github.com/FilOzone/pdp/blob/4d2a930194367477050302792de89e29275a6047/src/IPDPProvingSchedule.sol",
         problem:
-          "Proof set별 challenge epoch·deadline·success와 missed-period fault를 표준 contract boundary로 제공해야 합니다.",
+          "증명 묶음별 검사 시점과 마감, 성공 여부와 기간을 놓친 기록을 같은 계약 인터페이스에서 확인할 수 있어야 한다.",
         contribution:
-          "Schedule 조회, proof submission, next-period/fault state와 event interface를 정의합니다.",
+          "일정 조회와 증명 제출, 다음 기간과 누락 상태, 이벤트를 다루는 인터페이스를 정의한다.",
         assumptions:
-          "Deployed implementations, chain epoch/finality rules와 exact ABI revision을 고정합니다.",
+          "배포한 구현과 체인의 시점·확정 규칙, 계약 호출 규약(ABI)의 버전을 고정한다.",
         evidenceScope:
-          "Pinned PDP proving-schedule interface의 state·event·submission contract에 한정합니다.",
+          "지정한 버전의 PDP 일정 인터페이스가 다루는 상태와 이벤트, 제출 조건에 한정한다.",
         notClaim:
-          "Scheduler liveness, transaction inclusion 또는 economic sufficiency를 자동 보장하지 않습니다.",
+          "작업 배정이 계속 진행되는지, 거래가 체인에 포함되는지, 경제적 조건이 충분한지까지 보장하지는 않는다.",
         sectionId: "paper-pdp-schedule",
       },
       {
         title: "Curio PDP provider API · commit 550f2ee",
         href: "https://github.com/filecoin-project/curio/blob/550f2ee0aadd3491da2bc71df13673075a803ccb/pdp/README.md",
         problem:
-          "Piece upload·commitment 확인과 dataset lifecycle을 provider proving work에 연결해야 합니다.",
+          "제공자가 조각을 올리고 등록값을 확인하는 일과 데이터 묶음의 생성부터 종료까지를 증명 작업에 연결해야 한다.",
         contribution:
-          "PDP HTTP/API workflow, piece upload·CommP v2 checks와 dataset operations를 설명합니다.",
+          "PDP의 HTTP API를 사용하는 흐름, 조각 업로드와 CommP v2 확인, 데이터 묶음에 관한 작업을 설명한다.",
         assumptions:
-          "Curio commit, storage/task backend, credentials와 compatible PDP contract revision을 고정합니다.",
+          "Curio 커밋, 저장과 작업을 담당하는 시스템, 인증 정보와 호환되는 PDP 계약 버전을 고정한다.",
         evidenceScope:
-          "Pinned Curio documentation의 provider-side PDP integration and artifact lifecycle에 한정합니다.",
+          "지정한 버전의 Curio 문서에서 제공자가 PDP를 연결하고 산출물을 관리하는 과정만 다룬다.",
         notClaim:
-          "Production durability, fixed upload speed, retrieval SLA 또는 contract proof 성공을 보장하지 않습니다.",
+          "운영 환경의 내구성, 일정한 업로드 속도, 파일 전달 SLA나 계약에서의 증명 성공을 보장하지는 않는다.",
         sectionId: "paper-curio-pdp",
       },
     ],

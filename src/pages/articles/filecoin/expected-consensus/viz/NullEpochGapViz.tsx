@@ -15,10 +15,10 @@ const SLOTS = [
 export default function NullEpochGapViz() {
   return (
     <VizFrame
-      eyebrow="null epoch · height와 tipset 개수"
-      title="당첨자가 없는 epoch는 빈칸으로 남고, 다음 tipset의 height는 그 칸을 건너뜁니다"
-      description="칸 하나가 epoch 하나입니다. epoch는 체인 시간의 한 칸이고, null epoch는 당첨된 block이 하나도 없는 칸입니다. 101~104의 tipset 배치와 103을 null epoch로 둔 것은 설명용입니다(가정)."
-      note="빈 tipset을 만들지 않으므로 T102 다음 tipset은 T104입니다. 이 그림은 epoch 길이나 cron 작업 내용을 수치로 다루지 않습니다."
+      eyebrow="빈 에포크와 팁셋 수"
+      title="에포크 103이 비면 높이가 102에서 104로 뛴다"
+      description="한 칸이 한 에포크다. 101~104 중 103에는 당첨자가 없어 블록이 생기지 않았다고 하자(가정)."
+      note="빈 팁셋을 만들지 않아 T102 다음이 T104다. 에포크 길이나 주기 작업의 세부 내용은 생략했다."
       documentFlow
       canvasClassName="p-3 sm:p-6"
     >
@@ -26,7 +26,7 @@ export default function NullEpochGapViz() {
         <div className="grid grid-cols-4 gap-2">
           {SLOTS.map((slot) => (
             <div key={slot.epoch} className="min-w-0 text-center">
-              <p className="font-mono text-[11px] font-bold text-muted-foreground">epoch {slot.epoch}</p>
+              <p className="font-mono text-[11px] font-bold text-muted-foreground">에포크<br />{slot.epoch}</p>
               <div
                 className={`mt-1 flex h-16 items-center justify-center rounded-lg border px-1 ${
                   slot.tipset ? "border-primary/60 bg-primary/5" : "border-dashed border-border bg-background"
@@ -35,11 +35,11 @@ export default function NullEpochGapViz() {
                 {slot.tipset ? (
                   <strong className="font-mono text-sm">{slot.tipset}</strong>
                 ) : (
-                  <span className="break-keep text-[11px] leading-4 text-muted-foreground">tipset 없음<br />(null)</span>
+                  <span className="break-keep text-[11px] leading-4 text-muted-foreground">팁셋 없음<br />(null)</span>
                 )}
               </div>
               <p className="mt-1 font-mono text-[10px] leading-4 text-muted-foreground">
-                {slot.tipset ? `height ${slot.epoch}` : "height 없음"}
+                {slot.tipset ? `높이 ${slot.epoch}` : "높이 없음"}
               </p>
             </div>
           ))}
@@ -47,15 +47,15 @@ export default function NullEpochGapViz() {
 
         <div className="grid gap-px bg-border p-px sm:grid-cols-2">
           <div className="bg-background p-4">
-            <p className="text-[11px] font-bold text-destructive">잘못된 가정 · tipset 개수로 세기</p>
+            <p className="text-[11px] font-bold text-destructive">팁셋 수로 세면</p>
             <p className="mt-2 break-keep text-sm leading-6">
-              T102 → T104는 tipset으로 <strong>한 칸</strong>입니다. 이것을 epoch 차이로 쓰면 103이 사라지고 parent time과 상태 실행을 잘못 재현합니다.
+              T102 이후 팁셋은 <strong>하나</strong> 늘었다. 이 수로 시간을 세면 103이 빠져 부모 시각과 상태 변화를 정확히 재현하지 못한다.
             </p>
           </div>
           <div className="bg-background p-4">
-            <p className="text-[11px] font-bold text-primary">실제 규칙 · epoch 차이로 세기</p>
+            <p className="text-[11px] font-bold text-primary">에포크 차이로 세면</p>
             <p className="mt-2 break-keep text-sm leading-6">
-              height는 102에서 104로 <strong>2</strong> 증가합니다. timestamp와 VM의 cron·state 전이도 건너뛴 103을 반영합니다.
+              높이는 102에서 104로 <strong>2</strong> 증가한다. 블록 시각과 가상 머신의 주기 작업, 상태 전이에도 103을 반영한다.
             </p>
           </div>
         </div>

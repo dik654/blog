@@ -19,11 +19,11 @@ export const BC_STORE_PROOF = {
       mentions: ["확인할 조건"],
     },
     {
-      target: "blockchain/filecoin-proofs", node: ["보관의 두 때", "처음 맡긴 때", "다시 확인할 때"],
-      title: "처음 맡겼을 때와 한 달 뒤에 무엇을 확인할까?", subtitle: "처음 맡긴 때 → 다시 확인할 때",
-      takeaway: "**처음 맡긴 때**의 기록과 나중에 반복해 남기는 기록을 나눈다.",
-      narration: "한 구역의 달력을 펼친다. 보관을 시작하며 남은 항목과 시간이 지난 뒤에 새로 채워야 하는 항목을 표시한다.",
-      mentions: ["처음 맡긴 때"],
+      target: "blockchain/filecoin-proofs", node: ["보관 시점", "섹터 A", "검증 기록"],
+      title: "어제 맡긴 복제본을 오늘도 보관하고 있을까?", subtitle: "섹터 A → 검증 기록",
+      takeaway: "**검증 기록**에서 처음 복제한 때와 나중에 보관을 확인한 때를 구별한다.",
+      narration: "섹터 A에 전용 복제본을 만든 뒤 시간이 흘렀다. 오늘도 보관 중인지 확인하려면 어제 남긴 검증 기록에 이어 새로 확인한 결과가 필요하다.",
+      mentions: ["섹터 A", "검증 기록"],
     },
     {
       target: "blockchain/proofs-porep", node: ["봉인 기록", "배정한 구역", "처리한 단계"],

@@ -44,7 +44,9 @@ export default function Overview() {
           이 요청을 끝까지 이어 주는 프로그램이 agent harness다. Harness는 model 바깥에서 context, tool, permission, workspace, verification, user-facing response를 묶는 실행 시스템이다. 모델이 같아도 결과가 달라지는 까닭이 여기 있는데, harness가 어떤 관찰을 주고 어떤 side effect를 허용하며 무엇을 완료 조건으로 삼느냐가 저마다 다르기 때문이다.
         </p>
         <p>
-          여기서 다루는 Claw Code는 공개 repository에서 개발되는 독립 Rust 재구현이다. 이 글은 그 project의 분석 snapshot이며 Anthropic Claude Code나 OpenAI Codex의 비공개 source·내부 구조를 설명한다고 주장하지 않는다. 이름이나 겉으로 보이는 behavior가 비슷해도 내부 구현까지 같다는 결론으로 넓혀서는 안 된다.
+          여기서 다루는 Claw Code는 공개 저장소에서 독립적으로 개발하는 Rust 재구현 프로젝트다. 이 글은 확인한 시점의 코드를 설명한다.
+          Anthropic Claude Code나 OpenAI Codex의 비공개 소스와 내부 구조를 알 수 있는 자료가 아니다. 이름이나 겉으로
+          드러나는 동작이 비슷해도 내부 구현은 다를 수 있다.
         </p>
         <p>
           Repository도 스스로를 실험·학습을 위한 museum exhibit에 가깝다고 설명하며 serious production project가 아니라고 밝힌다. Anthropic이 유지·보증하거나 승인한 project도 아니다. 공개 README에는 검증된 clean-room 절차까지는 문서화돼 있지 않으므로, 이 글도 독립 재구현이라는 project 성격을 그보다 강한 개발 공정 주장으로 넓히지 않는다.
@@ -61,9 +63,10 @@ export default function Overview() {
       <ContentBoundary article="claw-overview" />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>고정 사례의 turn 하나를 여섯 경계로 나눈다</h3>
+        <h3>한 차례의 대화를 여섯 단계로 나눠 본다</h3>
         <p>
-          Turn은 사용자 입력 하나를 받아 필요한 model·tool 왕복을 수행하고 종료 상태를 만드는 작업 단위다. 아래 단계는 구현 class 이름을 외우라는 목록이 아니라, 문제가 생겼을 때 어느 소유자부터 확인할지 알려 주는 debugging map이다.
+          사용자 입력 하나를 받아 필요에 따라 모델과 도구를 여러 차례 호출하고 마무리 상태를 정할 때까지를 한 차례의 대화(turn)라고 한다.
+          아래 여섯 단계에서 누가 무엇을 맡는지 알면 문제가 생겼을 때 어디서부터 원인을 찾아야 할지 가늠할 수 있다.
         </p>
       </div>
 
@@ -105,9 +108,10 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>성공 한 번을 일곱 artifact로 추적한다</h3>
+        <h3>작업을 마치면 어떤 기록 일곱 가지가 남을까</h3>
         <p>
-          이 사례를 재현하려면 원 요청, session snapshot, provider event stream, permission decision, workspace diff, test receipt, 최종 response가 필요하다.
+          이 사례를 재현하려면 먼저 사용자가 보낸 요청과 당시 세션 상태, 모델 제공자가 보낸 이벤트 순서, 실행 허가 여부(permission
+          decision)를 보존한다. 실행 뒤에는 작업 공간에서 바뀐 내용과 테스트 결과, 마지막 응답도 남긴다.
         </p>
         <p>
           마지막 문장만 저장해서는 실제로 어떤 file이 바뀌었고 test가 돌았는지 검증할 수 없고, 반대로 raw stream만 저장하면 사용자가 무엇을 요청해 어떤 결과를 받았는지 찾기 어렵다. Stable run ID로 두 종류를 연결하되 token과 source code의 secret은 redaction해야 한다.
@@ -118,7 +122,7 @@ export default function Overview() {
         id="paper-claw-repository-snapshot"
         className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4"
       >
-        <p className="text-xs font-bold text-primary">근거 읽기 · Claw Code repository</p>
+        <p className="text-xs font-bold text-primary">근거 읽기 · Claw Code 공개 저장소</p>
         <CitationBlock
           source="ultraworkers/claw-code — repository README"
           citeKey={1}
@@ -126,18 +130,21 @@ export default function Overview() {
           href="https://github.com/ultraworkers/claw-code/tree/b71afddae100ced324457337925a694686b8fef2"
         >
           <div className="space-y-2 font-sans">
-            <p><strong>문제:</strong> 공개 behavior를 독립 harness로 재구현한 project를 읽을 때는 source ownership과 운영 적합성을 원 제품과 혼동하기 쉽다.</p>
-            <p><strong>핵심 아이디어·기여:</strong> repository는 Rust workspace를 현재 정본으로, root Python tree를 companion/reference workspace로 구분하고 build·usage·parity 문서의 진입점을 제공한다.</p>
-            <p><strong>전제·조건:</strong> 링크된 commit SHA의 snapshot을 읽는 것이며 file·crate·지원 기능은 이후 commit에서 바뀔 수 있다.</p>
-            <p><strong>근거 범위:</strong> 이 글이 분석하는 project identity, Rust 정본, Python reference의 위치와 공개 affiliation disclaimer를 뒷받침한다.</p>
-            <p><strong>비주장:</strong> Claude Code·Codex의 비공개 내부 구조를 복원했다거나, 이름이 같은 surface의 구현까지 같다거나, 이 repository가 실서비스용 제품이라는 뜻은 아니다.</p>
+            <p><strong>문제:</strong> 공개된 동작을 독립적으로 재현한 프로젝트를 읽을 때는 누가 코드를 만들었고 실제 운영에 쓸 수 있는지 원래 제품과 구분해서 살펴야 한다.</p>
+            <p><strong>핵심 아이디어·기여:</strong> 이 저장소는 현재 구현을 담은 Rust 작업 공간과 비교 자료로 쓰는 최상위 Python 작업 공간을 구분한다. 빌드 방법과 사용법, 두 구현의 동작을 비교하는 문서도 안내한다.</p>
+            <p><strong>전제·조건:</strong> 링크한 커밋 식별자(SHA)에 해당하는 버전을 읽었다. 이후 커밋에서는 파일과 크레이트, 지원 기능이 바뀔 수 있다.</p>
+            <p><strong>근거 범위:</strong> 어떤 프로젝트를 살펴봤는지, 현재 기준인 Rust 구현과 비교용 Python 코드가 어디 있는지 확인할 수 있다. 원래 제품과의 관계도 공개 안내에 명시돼 있다.</p>
+            <p><strong>비주장:</strong> Claude Code와 Codex의 비공개 내부 구조를 복원했다거나 이름이 같은 기능의 구현까지 같다는 뜻은 아니다. 이 저장소만으로 실제 서비스에 쓸 제품인지도 판단할 수 없다.</p>
           </div>
         </CitationBlock>
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          분석 결과를 재현하려면 움직이는 <code>main</code> URL이 아니라, 위의 2026년 8월 13일에 확인한 commit SHA를 기준으로 삼아야 한다. Repository의 <code>PARITY.md</code>에 적힌 과거 checkpoint의 crate·scenario·LOC 숫자도 현재 HEAD가 완결됐다는 근거로 다시 쓰지 않는다. 숫자를 인용해야 한다면 문서를 갱신한 시점과 대상 SHA가 같은지부터 확인한다.
+          같은 분석을 재현하려면 계속 바뀌는 <code>main</code> 주소 대신 위에서 2026년 8월 13일에 확인한 커밋의 SHA를 기준으로 삼는다. 저장소의 <code>PARITY.md</code>에는 과거 점검 당시의 크레이트 수, 시나리오 수와 코드 줄 수(LOC)가 나온다.
+        </p>
+        <p>
+          이 수치만으로 현재 HEAD의 구현이 완성됐다고 판단하기 어렵다. 인용하기 전에 문서를 갱신할 때 확인한 버전과 분석할 커밋이 일치하는지부터 살핀다.
         </p>
       </div>
 
@@ -162,7 +169,7 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>세부 개념은 정본 글에서 이어 읽는다</h3>
+        <h3>각 단계에서 이어 읽을 글</h3>
         <p>
           이 글은 요청 하나가 system 전체를 통과하는 지도를 맡는다. Session 저장, SSE parser, tool dispatch, permission 규칙, file boundary의 세부 구현은 아래 글에서 겹치지 않게 이어진다.
         </p>

@@ -72,12 +72,7 @@ export default function CompactPipeline() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          먼저 pinned source가 실제로 하는 일을 그대로 따라가 보자.{" "}
-          <code>compact_session</code>은 별도 model을 불러 의미를 다시 쓰는
-          compressor가 아니다. 오래된 message를 deterministic heuristic으로 훑어
-          짧은 continuation message를 만드는 함수다. 그래서 같은 입력에는 같은
-          결과를 내기 쉽지만, 규칙에 이름이 없는 상태까지 알아서 보존해 주지는
-          않는다.
+          이 버전의 <code>compact_session</code>은 오래된 메시지를 정해진 순서와 규칙에 따라 훑고, 대화를 이어 갈 때 쓸 짧은 메시지를 만든다. 별도의 모델이 의미를 해석해 다시 쓰지 않는다. 그래서 같은 입력에서 같은 결과를 얻기는 쉽지만 규칙에 없는 정보까지 남으리라고 기대하기는 어렵다.
         </p>
       </div>
 
@@ -95,18 +90,16 @@ export default function CompactPipeline() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Token 추정과 summary 생성은 정밀한 의미 분석이 아니다</h3>
+        <h3>토큰 수를 추정하고 요약에 넣을 내용을 고르는 규칙</h3>
         <p>
-          Local estimator는 text byte 길이를 대략 4로 나누는 방식이라 실제
-          tokenizer와 일치한다고 보장하지 않는다. Summary도 role별 message 수와
-          tool 이름을 세고, 마지막 user text 몇 개를 잘라 담는다.
+          프로그램은 텍스트의 바이트 수를 대략 4로 나눠 토큰 수를 추정한다. 실제 토크나이저가 세는 값과 다를 수 있다. 요약도 메시지를 역할별로
+          세고 도구 이름을 집계한 뒤 사용자의 마지막 요청 몇 개를 잘라 넣는 방식으로 만든다.
         </p>
         <p>
-          Pending work는 <code>todo</code>, <code>next</code>,{" "}
-          <code>pending</code>, <code>follow up</code>, <code>remaining</code> 같은
-          영문 keyword를 포함한 text에서 찾고, file은 slash와 특정 확장자를 가진
-          token에서 최대 8개를 고른다. Timeline의 각 block은 160자로 잘리며
-          current work는 마지막 비어 있지 않은 text를 200자로 제한한 값이다.
+          남은 일은 <code>todo</code>, <code>next</code>, <code>pending</code>, <code>follow up</code>, <code>remaining</code> 같은 영어 표현을 포함한 문장에서 찾는다. 파일 후보로는 빗금과 특정 확장자가 있는 문자열을 최대 8개 고른다.
+        </p>
+        <p>
+          진행 순서를 보여 주는 각 항목은 160자에서 자른다. 현재 작업에는 내용이 비어 있지 않은 마지막 텍스트를 최대 200자까지 넣는다.
         </p>
         <p>
           그러므로 한국어로 “아직 인증 scope 확인이 남음”이라고 적힌 permission
@@ -122,7 +115,7 @@ export default function CompactPipeline() {
         className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4"
       >
         <p className="text-xs font-bold text-primary">
-          근거 읽기 · Pinned compact_session source
+          근거 읽기 · compact_session이 메시지를 줄이는 과정
         </p>
         <CitationBlock
           source="ultraworkers/claw-code — compact.rs at b71afdd…"
@@ -131,10 +124,10 @@ export default function CompactPipeline() {
           href="https://github.com/ultraworkers/claw-code/blob/b71afddae100ced324457337925a694686b8fef2/rust/crates/runtime/src/compact.rs"
         >
           <div className="space-y-2 font-sans">
-            <p><strong>문제:</strong> Session이 커졌을 때 어떤 message를 줄이고 어떤 recent tail을 원문으로 남길지 재현 가능한 규칙이 필요하다.</p>
-            <p><strong>핵심 아이디어·기여:</strong> Source는 조건 검사, 기존 summary 제외, tool pair 경계 보정, 규칙 기반 문자열 summary, synthetic system message와 compaction record를 하나의 pure-style 변환으로 묶는다.</p>
-            <p><strong>전제·조건:</strong> 링크된 commit의 message role·ContentBlock 구조, byte 기반 rough token estimator와 default config에 한정한 snapshot이다.</p>
-            <p><strong>근거 범위:</strong> 실제로 추출하는 role/tool/request/pending/file/current-work/timeline 항목과 recent tail 계산을 확인할 수 있다.</p>
+            <p><strong>문제:</strong> 세션이 커졌을 때 어떤 메시지를 줄이고 최근 메시지 중 어디까지 원문을 남길지 매번 같은 기준으로 정해야 한다.</p>
+            <p><strong>핵심 아이디어·기여:</strong> 함수는 압축 조건을 검사하고 이전 요약을 제외한 뒤 도구 호출과 결과가 갈라지지 않도록 경계를 조정한다. 이어서 규칙에 따라 요약을 만들고 새 시스템 메시지와 압축 기록을 함께 반환한다.</p>
+            <p><strong>전제·조건:</strong> 링크한 커밋에서 메시지 역할과 ContentBlock의 구조, 바이트 수를 기준으로 토큰을 추정하는 방식과 기본 설정을 확인했다.</p>
+            <p><strong>근거 범위:</strong> 역할과 도구, 요청, 남은 일, 파일, 현재 작업, 진행 순서를 실제로 어떻게 추리고 최근 메시지를 어디까지 남기는지 알 수 있다.</p>
             <p><strong>비주장:</strong> LLM semantic summary, typed permission·effect receipt 보존, 실제 tokenizer와의 일치, summary fidelity 검증을 구현했다는 근거는 아니다.</p>
           </div>
         </CitationBlock>
@@ -148,19 +141,18 @@ export default function CompactPipeline() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Message 배열을 최근 N개에서 기계적으로 자르면 경계 첫 message가{" "}
-          <code>ToolResult</code>일 수 있다. 그러면 provider는 앞선 assistant{" "}
-          <code>ToolUse</code>가 없는 orphan result를 받아 요청을 거부한다.
+          메시지를 뒤에서부터 N개만 남기면 첫 메시지가 <code>ToolResult</code>일 수 있다. 그러면 앞서 어시스턴트가 보낸 <code>ToolUse</code>은 사라지고 결과만 남아 모델 제공자가 요청을 거부한다.
         </p>
         <p>
-          Pinned 함수는 첫 preserved message가 ToolResult인지 보고, 바로 앞에
-          ToolUse가 있으면 경계를 한 칸 앞당겨 두 message를 함께 남긴다. 이미
-          orphan인 배열이라면 더 앞쪽으로 거슬러 올라가 안전한 시작점을 찾는다.
+          이 함수는 남길 첫 메시지가 ToolResult인지 확인한다. 바로 앞에 ToolUse가 있으면 경계를 한 칸 앞당겨 둘을 함께 남긴다.
+          이미 호출과 결과가 떨어져 있다면 더 앞까지 거슬러 올라가 결과만 남지 않는 지점을 찾는다.
         </p>
         <p>
-          다만 이 guard는 형식적 adjacency를 지키는 장치다. tool ID가 정말 일치하는지, edit result에 operation digest가 있는지, 여러 tool
-          call이 섞였을 때 모두 완전한지는 따로 검증해야 한다. provider 400을 피하는 최소 경계일 뿐, effect reconciliation까지 끝내는 규칙은
-          아니다.
+          다만 두 메시지가 이웃해 있다는 사실만 확인한다. 도구 호출 식별자가 일치하는지, 수정 결과에 작업을 대조할 요약값이 있는지, 여러 호출 중
+          결과가 빠진 것은 없는지는 따로 살펴야 한다.
+        </p>
+        <p>
+          이 검사는 모델 제공자가 400 오류를 돌려줄 상황을 줄이는 데 그친다. 실제로 어떤 변경이 일어났는지까지 대조하지는 않는다.
         </p>
         <pre className="overflow-x-auto text-xs">
           {`[assistant] ToolUse(id="edit-7", name="write_file")
@@ -171,10 +163,7 @@ export default function CompactPipeline() {
 guard 결과: boundary를 한 칸 앞당겨 ToolUse부터 보존`}
         </pre>
         <p>
-          현재 guard가 보는 범위는 preserved 첫 message의 첫 block과 바로 앞
-          message다. 위 예에서는 provider orphan error를 피하지만, session
-          전체에서 <code>edit-7</code>이 유일한지와 모든 call/result ID가 정확히
-          대응하는지는 전역 correlation validator가 따로 확인해야 한다.
+          검사가 닿는 곳은 남길 첫 메시지의 첫 블록과 바로 앞 메시지뿐이다. 위 예에서는 호출 없이 결과만 전달되는 오류를 막는다. 세션 전체에서 <code>edit-7</code>이 한 번만 쓰였는지, 각 호출과 결과의 식별자가 정확히 짝을 이루는지는 세션 전체를 훑어 확인해야 한다.
         </p>
       </div>
 
@@ -183,11 +172,13 @@ guard 결과: boundary를 한 칸 앞당겨 ToolUse부터 보존`}
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>이름은 같아도 trigger는 다른 수동·auto·recovery</h3>
+        <h3>수동 압축과 자동 압축, 오류 복구가 시작되는 조건</h3>
         <p>
-          세 경로를 하나로 뭉뚱그리면 threshold와 retry의 성격을 오해하기 쉽다. 아래 값은 이 commit의 default snapshot이며 모든 model에 맞는
-          권장값은 아니다. 특히 manual은 local rough estimate를, auto는 provider가 보고한 누적 input usage를 보고 판단한다. recovery는
-          정상적인 budget check가 아니라 실패 문자열을 보고 시작한다.
+          아래 수치는 이 커밋의 기본값이다. 모든 모델에 맞는 권장값으로 볼 수는 없다. 수동 압축은 프로그램이 추정한 토큰 수를 보고, 자동 압축은
+          모델 제공자가 보고한 누적 입력 사용량을 본다.
+        </p>
+        <p>
+          오류 복구는 요청이 실패한 뒤 오류 문구를 보고 시작한다. 이때는 무엇을 기준으로 재시도할지도 달라진다.
         </p>
       </div>
 
@@ -205,21 +196,18 @@ guard 결과: boundary를 한 칸 앞당겨 ToolUse부터 보존`}
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Recovery retry는 payload를 줄이되 요청 identity는 지켜야 한다</h3>
+        <h3>재시도할 때도 어떤 요청인지 구분할 수 있어야 한다</h3>
       </div>
 
       <RecoveryRetryViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          CLI recovery는 <code>context_window</code>, “no parseable body”, decode
-          failure 같은 문자열도 context overflow 후보로 분류한다. 그 뒤 최근
-          message 보존량을 4, 2, 1, 0 순서로 줄이며 최대 네 번 다시 실행한다.
+          명령줄 프로그램(CLI)은 <code>context_window</code>, “no parseable body”, 디코딩 실패 같은 문구도 입력 한도를 넘었을 가능성이 있는 오류로 분류한다. 그 뒤 남겨 둘 최근 메시지 수를 4, 2, 1, 0 순으로 줄이며 최대 네 번 다시 시도한다.
         </p>
         <p>
-          Source는 두 번째 round부터 제거할 message가 0이면 멈춘다. 더 안전한
-          구현이라면 어느 round에서든 removed count가 0일 때 추가 compaction이
-          payload를 바꾸지 못한다고 보고 즉시 중단해야 한다.
+          현재 코드는 두 번째 시도부터 제거한 메시지가 0개면 멈춘다. 첫 시도부터 이 기준을 적용하는 방법도 있다. 줄어든 메시지가 0개이고 다시
+          압축해도 보낼 내용이 그대로라면 즉시 중단하는 편이 낫다.
         </p>
         <p>
           문자열 분류는 provider가 같은 문장을 다른 장애에 쓰면 잘못 retry할 수 있다. structured error code가 있으면 그쪽을 우선하고, context
@@ -238,7 +226,7 @@ guard 결과: boundary를 한 칸 앞당겨 ToolUse부터 보존`}
         className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4"
       >
         <p className="text-xs font-bold text-primary">
-          근거 읽기 · Pinned CLI recovery loop
+          근거 읽기 · 명령줄 프로그램의 오류 복구와 재시도
         </p>
         <CitationBlock
           source="ultraworkers/claw-code — rusty-claude-cli main.rs at b71afdd…"
@@ -247,11 +235,11 @@ guard 결과: boundary를 한 칸 앞당겨 ToolUse부터 보존`}
           href="https://github.com/ultraworkers/claw-code/blob/b71afddae100ced324457337925a694686b8fef2/rust/crates/rusty-claude-cli/src/main.rs"
         >
           <div className="space-y-2 font-sans">
-            <p><strong>문제:</strong> Provider request가 context limit에서 실패했을 때는 compaction 한 번으로 충분하지 않을 수 있다.</p>
-            <p><strong>핵심 아이디어·기여:</strong> CLI는 error string을 분류하고, server window를 파싱하면 70% threshold를 설정하며, recent tail 4→2→1→0의 bounded retry를 수행한다.</p>
-            <p><strong>전제·조건:</strong> Pinned CLI와 지원 backend가 반환하는 알려진 오류 문자열, Trident+summary compaction 경로와 최대 4 round에 한정된다.</p>
-            <p><strong>근거 범위:</strong> Recovery 진입 조건, preserve schedule, partially compacted runtime 채택과 최종 오류 반환 흐름을 뒷받침한다.</p>
-            <p><strong>비주장:</strong> 모든 decode failure가 context overflow라는 뜻도, 70%가 모든 tokenizer·output budget에 최적이라는 뜻도, retry가 이미 발생한 tool effect를 rollback한다는 뜻도 아니다.</p>
+            <p><strong>문제:</strong> 모델 제공자의 입력 한도를 넘겨 요청이 실패했다면 한 번 압축해도 여전히 한도를 넘을 수 있다.</p>
+            <p><strong>핵심 아이디어·기여:</strong> CLI는 오류 문구를 분류하고 서버의 입력 한도를 읽을 수 있으면 그 값의 70%를 기준으로 삼는다. 재시도하면서 남길 최근 메시지 수를 4→2→1→0으로 줄인다.</p>
+            <p><strong>전제·조건:</strong> 이 커밋의 CLI와 지원하는 서버가 돌려주는 알려진 오류 문구, Trident와 요약을 함께 쓰는 압축 경로에서 최대 4회 시도하는 경우를 다룬다.</p>
+            <p><strong>근거 범위:</strong> 오류 복구가 시작되는 조건과 남길 메시지 수, 일부만 압축한 상태를 실행에 반영하고 최종 오류를 반환하는 과정을 확인할 수 있다.</p>
+            <p><strong>비주장:</strong> 디코딩 실패에는 입력 한도 초과 외의 원인도 있다. 토크나이저와 출력 예산에 따라 70%가 적절하지 않을 수 있다. 요청을 다시 보내도 도구가 이미 일으킨 변화는 되돌아가지 않는다.</p>
           </div>
         </CitationBlock>
       </div>

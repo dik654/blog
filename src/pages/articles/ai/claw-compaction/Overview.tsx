@@ -47,16 +47,10 @@ export default function Overview() {
           실패하는지도 함께 사라질 수 있다.
         </p>
         <p>
-          <strong>Compaction</strong>은 이 history를 다음 model request에 넣을 더
-          작은 <strong>context state</strong>로 바꾸는 runtime 변환이다. Model의
-          weight를 바꾸거나 장기 기억을 만드는 일이 아니고, 원 transcript를
-          lossless archive로 대체하는 기능도 아니다.
+          <strong>대화 압축(compaction)</strong>은 다음 요청에 넣을 <strong>맥락(context)</strong>을 줄이기 위해 실행 중에 대화 기록을 정리하는 과정이다. 모델의 가중치를 바꾸거나 장기 기억을 만들지는 않는다. 요약만으로 이전 대화를 빠짐없이 되살릴 수도 없다.
         </p>
         <p>
-          Context의 일반적인 선택·memory·token budget은{" "}
-          <a href="/cs/ai/context-engineering">context engineering</a>이 소유한다.
-          여기서는 pinned Claw Code 구현이 실제로 어떤 history를 줄이는지, 그
-          구현에 어떤 검증을 더해야 하는지를 다룬다.
+          어떤 정보를 고르고 기억과 토큰 예산을 어떻게 관리하는지는 <a href="/cs/ai/context-engineering">컨텍스트 엔지니어링</a>에서 다룬다. 여기서는 Claw Code가 실제로 줄이는 기록을 살펴보고, 요약 뒤에 무엇을 더 확인해야 할지 따져 본다.
         </p>
         <p>그림을 보기 전에 세 가지를 예측해 보자.</p>
         <ol>
@@ -89,9 +83,7 @@ export default function Overview() {
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3>먼저 다섯 용어만 구분하면 된다</h3>
         <p>
-          초심자가 가장 자주 헷갈리는 것은 session 저장소, model context, 실행
-          결과를 모두 “기억”이라고 부르는 대목이다. 여기서는 다음처럼 나눠
-          부른다.
+          작업을 이어 가려면 무엇이 어디에 남는지부터 알아야 한다. 세션에 저장한 기록과 지금 모델에 보낼 내용, 실제 실행 결과를 구분해 보자.
         </p>
       </div>
 
@@ -108,23 +100,19 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>실제 구현과 원하는 안전 계약은 따로 적는다</h3>
+        <h3>실제로 남기는 정보와 작업을 이어 가는 데 필요한 정보</h3>
         <p>
-          분석 대상은 독립 공개 Claw Code 재구현의 commit{" "}
-          <code>b71afdd…</code>이다. 이 snapshot의 compaction은 LLM에게 자유
-          요약을 맡기지 않는다. 오래된 message에서 role별 개수, tool 이름, 최근
-          user request, 특정 keyword가 든 pending 문장, file candidate, current
-          work와 짧은 timeline을 규칙으로 뽑는다.
+          살펴볼 대상은 공개 저장소에서 독립적으로 개발한 Claw Code의 커밋 <code>b71afdd…</code>이다. 이 버전은 대화 요약을 언어 모델에 맡기지 않는다. 오래된 메시지를 역할별로 세고 도구 이름과 최근 사용자 요청을 뽑는다.
+        </p>
+        <p>
+          정해진 단어가 들어간 문장은 남은 일로, 경로처럼 보이는 문자열은 파일 후보로 추린다. 여기에 현재 작업과 간단한 진행 순서를 덧붙인다.
         </p>
         <p>
           빠르고 재현 가능하지만, permission denial이나 edit/test receipt를 별도
           typed field로 보존하는 구현은 아니다.
         </p>
         <p>
-          따라서 아래 ledger의 “반드시 보존” 항목을 현재 heuristic이 모두
-          보장한다고 읽으면 안 된다. 그 항목은 로그인 작업을 안전하게 이어가려면
-          더해야 할 <strong>desired state contract</strong>다. 반면 stale trace는 원본
-          artifact를 다시 찾을 수 있을 때 context에서 줄여도 된다.
+          따라서 아래 표에서 ‘반드시 보존’이라고 표시한 항목은 로그인 작업을 이어 가기 위해 <strong>추가로 남겨야 할 정보</strong>다. 지금의 추출 규칙이 모두 보장하지는 않는다. 반면 예전 실행 기록은 원본을 다시 찾을 수 있다면 다음 요청에서 줄여도 된다.
         </p>
       </div>
 
@@ -144,7 +132,7 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Context를 되돌려도 이미 발생한 effect는 되돌아가지 않는다</h3>
+        <h3>대화를 되돌려도 이미 실행한 작업은 남는다</h3>
         <p>
           Compaction이 바꾸는 것은 session의 message representation이다. 이미
           실행한 <code>auth.ts</code> edit, process 실행이나 network request는
@@ -158,12 +146,12 @@ export default function Overview() {
           <a href="/cs/ai/claw-tool-system"> tool receipt</a>에 있어야 한다.
         </p>
         <p>
-          예를 들어 edit가 성공한 직후, ToolResult를 session에 저장하기 전에 process가 죽었다고 하자. 다음 agent가 “결과 message가 없으니 edit를 다시
-          실행한다”고 결정해서는 안 된다.
+          예를 들어 파일 수정은 끝났지만 세션에 ToolResult를 저장하기 전에 프로세스가 종료됐다고 하자. 다음 에이전트는 결과 메시지가 없다는
+          이유만으로 같은 파일을 다시 고쳐서는 안 된다.
         </p>
         <p>
-          stable operation ID와 before/after digest로 workspace effect를 조회하고, 완료 여부가 불명확하면
-          사람에게 넘긴 뒤 test를 이어간다. compaction은 이 reconciliation을 대신하지 않는다.
+          작업마다 바뀌지 않는 식별자와 수정 전후의 요약값을 기록해 두면 작업 공간에서 무엇이 바뀌었는지 대조할 수 있다. 완료 여부가 여전히
+          불분명하면 사람이 확인한 다음 테스트를 이어 간다. 대화 압축만으로 이 확인을 대신할 수 없다.
         </p>
       </div>
 
@@ -172,7 +160,7 @@ export default function Overview() {
         className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4"
       >
         <p className="text-xs font-bold text-primary">
-          근거 읽기 · Pinned conversation auto-compaction runtime
+          근거 읽기 · 대화 실행 중 자동 압축이 시작되는 시점
         </p>
         <CitationBlock
           source="ultraworkers/claw-code — conversation.rs at b71afdd…"
@@ -181,22 +169,22 @@ export default function Overview() {
           href="https://github.com/ultraworkers/claw-code/blob/b71afddae100ced324457337925a694686b8fef2/rust/crates/runtime/src/conversation.rs"
         >
           <div className="space-y-2 font-sans">
-            <p><strong>문제:</strong> Conversation loop가 누적 usage를 언제 확인하고 compacted session을 언제 채택하는지 확인해야 한다.</p>
-            <p><strong>핵심 아이디어·기여:</strong> Pinned source는 누적 input-token threshold, <code>maybe_auto_compact</code>, session 교체, compaction event와 다음 turn 전 glob health probe를 구현한다.</p>
-            <p><strong>전제·조건:</strong> 링크된 commit의 runtime·session·tool executor와 환경변수 parsing을 함께 읽은 snapshot이다.</p>
-            <p><strong>근거 범위:</strong> Auto trigger signal, recent-message 기본 정책, compacted session assignment와 liveness probe의 실제 동작을 뒷받침한다.</p>
+            <p><strong>문제:</strong> 대화를 처리하는 동안 언제 누적 사용량을 확인하고 언제 압축한 세션으로 바꾸는지 알아야 한다.</p>
+            <p><strong>핵심 아이디어·기여:</strong> 이 버전은 누적 입력 토큰 수를 기준값과 비교한다. <code>maybe_auto_compact</code>을 호출하고 세션을 교체한 뒤 압축 이벤트를 남긴다. 다음 차례가 오기 전에 glob 호출로 작동 여부도 확인한다.</p>
+            <p><strong>전제·조건:</strong> 링크한 커밋의 실행 코드와 세션, 도구 실행기, 환경변수를 읽는 방식을 함께 살폈다.</p>
+            <p><strong>근거 범위:</strong> 언제 자동 압축을 시작하고 최근 메시지를 얼마나 남기는지, 압축한 세션을 어떻게 적용하고 작동 여부를 어떻게 확인하는지 알 수 있다.</p>
             <p><strong>비주장:</strong> Glob probe가 goal·permission·receipt의 semantic fidelity를 검사하거나 candidate 실패 시 외부 effect까지 rollback한다는 뜻은 아니다.</p>
           </div>
         </CitationBlock>
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>다음은 실제 변환 경로</h3>
+        <h3>어떤 메시지를 줄이고 어떤 메시지를 남길까</h3>
         <p>
-          다음 절에서는 수동·auto·오류 복구 trigger를 나눠 본 뒤, pinned{" "}
-          <code>compact_session</code>이 최근 tail과 tool pair 경계를 계산하고
-          synthetic system summary를 만드는 과정을 한 단계씩 살핀다. 반복 merge,
-          line compressor, semantic fidelity 평가는 그 뒤에 차례로 넓혀 간다.
+          다음 절에서는 직접 압축할 때와 자동으로 압축할 때, 오류를 복구할 때를 구분한다. 이어서 <code>compact_session</code>이 최근 메시지 중 어디까지 남겨야 도구 호출과 결과가 함께 보존되는지 정하고, 요약을 새 시스템 메시지로 만드는 과정을 살핀다.
+        </p>
+        <p>
+          그 뒤에는 여러 번 만든 요약을 합치고 줄 단위로 다듬은 다음 원래 뜻이 얼마나 남았는지 확인한다.
         </p>
       </div>
     </section>

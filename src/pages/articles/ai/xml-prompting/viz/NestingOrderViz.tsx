@@ -109,8 +109,8 @@ export default function NestingOrderViz() {
         const crossed = step.tokens === CROSSED;
         return (
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_10rem] sm:items-start">
-            <div className="min-w-0">
-              <div className="grid grid-cols-5 gap-1">
+            <div className="min-w-0 max-[360px]:-mx-4">
+              <div className="grid grid-cols-5 gap-1 max-[360px]:gap-px">
                 {step.tokens.map((token, slot) => {
                   const done = slot < step.read;
                   const culprit = step.verdict === "reject" && slot === step.read - 1;

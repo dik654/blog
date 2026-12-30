@@ -46,8 +46,8 @@ const SCENES = [
 
 function Split({ label, iShare, show, strong }: { label: string; iShare: number; show: boolean; strong: boolean }) {
   return (
-    <div className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs sm:text-sm">
-      <span className={strong ? "font-bold" : "text-muted-foreground"}>{label}</span>
+    <div className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs sm:text-sm @max-[17rem]:grid-cols-[minmax(0,1fr)_3.5rem] @max-[17rem]:gap-y-1">
+      <span className={`@max-[17rem]:col-span-2 ${strong ? "font-bold" : "text-muted-foreground"}`}>{label}</span>
       <div className="flex h-6 min-w-0 overflow-hidden rounded-sm border border-border font-mono text-[11px]">
         {show ? (
           <>
@@ -119,7 +119,7 @@ export default function CutMixClipViz() {
                 {clipped ? "잘림" : "밖"}
               </text>
             </svg>
-            <div className="min-w-0 space-y-2">
+            <div className="@container min-w-0 space-y-2">
               <Split label="처음 λ를 그대로 쓴 target" iShare={NOMINAL_I} show strong={active < 2} />
               <Split label="clip 뒤 λ_area target" iShare={AREA_I} show={counting} strong={active >= 2} />
             </div>

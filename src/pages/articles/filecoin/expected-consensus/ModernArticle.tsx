@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CodeSidebar, CodeViewButton, useCodeSidebar } from "@/components/code";
 import { CitationBlock } from "@/components/ui/citation-block";
@@ -29,216 +30,284 @@ export default function ModernExpectedConsensusArticle() {
   return <>
     <article className="space-y-14">
       <section id="overview" className="scroll-mt-24 space-y-6">
-        <header className="space-y-3">
-          <p className="text-sm font-semibold text-primary">한 송금의 전체 경로</p>
-          <h2 className="text-3xl font-bold tracking-tight">Expected Consensus는 제안 자격, 유효한 묶음, 현재 체인 선택을 차례로 결정합니다</h2>
-        </header>
+        <h2 className="break-keep text-3xl font-bold tracking-tight">5 FIL 송금이 기록에 보이면 확정된 걸까?</h2>
         <ExpectedConsensusTraceViz />
         <p className="text-lg leading-8 text-foreground/90">
-          Alice가 Bob에게 5 FIL을 보내는 메시지를 냈다고 하겠습니다. 저장 제공자는 자신의 유효 저장 기여도인 QAP와 검증 가능한 난수인 VRF 결과로 이번 epoch의 당첨 횟수를 얻습니다. 당첨된 제공자가 block을 만들면 노드는 같은 부모를 가리키는 blocks를 tipset 후보로 묶고, 각 block을 검증한 뒤 누적 weight가 큰 유효 분기를 현재 EC head로 선택합니다.
+          Alice가 Bob에게 5 FIL을 보냈다. 노드가 송금 메시지 M5를 접수했고, 잠시 뒤 Bob의 화면에 송금 결과가 보였다.
+          그런데 다른 노드가 송금이 빠진 기록을 보내왔다. Bob의 화면에서도 송금이 사라질 수 있을까?
         </p>
         <p>
-          이 글이 답할 질문은 하나입니다. <strong>메시지를 받은 뒤 어떤 증거가 쌓여야 “현재 체인에 포함됐다”와 “되돌릴 수 없게 확정됐다”를 구분할 수 있습니까?</strong> 메시지 접수, block 생성, tipset 구성, 전체 검증, 상태 실행, EC head, F3 확정은 서로 다른 상태입니다.
+          아직 확정되지 않았다면 그럴 수 있다. 노드가 지금 따르는 기록의 끝과 이미 확정한 지점은 다르다.
+          예를 들어 송금이 든 묶음 T101을 선택했지만 확정된 기록은 T96까지라고 하자(가정).
+          T96을 이어 가는 다른 갈래가 선택되면 T101의 송금도 빠질 수 있다.
+        </p>
+        <p>
+          파일코인의 합의 방식인 Expected Consensus(EC)에서는 저장 제공자가 블록을 제안할 자격을 추첨으로 얻는다.
+          한 차례에 여러 제공자가 뽑히면 노드는 함께 실행할 수 있는 블록들을 묶는다.
+          각 블록을 검증한 뒤 유효한 갈래마다 점수를 매긴다. 이 점수를 누적 무게라고 한다.
+          노드가 지금 따르는 체인의 끝(EC head)은 더 무거운 갈래로 옮겨 갈 수 있다.
+        </p>
+        <p>
+          M5가 이 갈래에 실렸는지, 실행에 성공했는지, 빠른 확정 절차인 F3가 어느 지점까지 확정했는지는 각각 따로 확인한다.
+          첫 그림에서는 T101까지 확정되는 경우를, 마지막 절에서는 그 전에 갈래가 바뀌는 경우를 살핀다.
         </p>
         <ContentBoundary article="expected-consensus" />
       </section>
 
       <section id="sortition" className="scroll-mt-24 space-y-6">
-        <header>
-          <p className="text-sm font-semibold text-primary">01 · 선출</p>
-          <h2 className="mt-2 text-2xl font-bold">QAP 지분을 epoch별 당첨 횟수의 확률 분포로 바꿉니다</h2>
-        </header>
+        <h2 className="break-keep text-2xl font-bold">저장 기여도가 10%이면 몇 번 당첨될까?</h2>
         <SortitionDistributionViz />
         <p>
-          Provider의 power가 네트워크의 10%라고 해서 열 epoch마다 정확히 한 번 당첨되는 것은 아닙니다. Protocol이 epoch당 기대하는 전체 leader 수를 <code>E</code>라 하면, 한 provider의 Poisson rate는 <code>E × p/P</code>입니다. VRF proof를 hash한 256비트 값을 이 분포의 inverse CDF에 넣어 정수 <code>WinCount</code>를 얻습니다.
+          체인의 시간을 나눈 한 구간을 에포크(epoch)라고 한다. 에포크마다 누가 블록을 제안할지 추첨한다.
+          저장 용량에 품질을 반영한 기여도(quality-adjusted power, QAP)가 전체의 10%인 제공자를 생각해 보자.
+          열 에포크마다 한 번씩 돌아오는 순번은 없다. 한 번도 뽑히지 않을 수도 있고 한 에포크에 여러 번 뽑힐 수도 있다.
+        </p>
+        <p>
+          네트워크 전체에서 에포크마다 평균 5번 당첨된다고 가정하면 이 제공자는 평균 0.5번 당첨된다.
+          평균에 따라 0회, 1회, 2회 등의 확률이 달라지는 포아송 분포로 이번 결과를 읽는다.
+        </p>
+        <p>
+          다른 노드도 추첨 결과를 확인할 수 있도록 제공자는 검증 가능한 난수 함수(VRF)를 쓴다.
+          Lotus는 VRF 증명을 해시한 256비트 값이 어느 구간에 드는지 역누적분포 함수로 찾아 정수 당첨 횟수(<code>WinCount</code>)를 얻는다.
         </p>
         <ExplainedFormula
-          question="QAP 지분이 p/P인 provider의 epoch별 당첨 횟수는 어떻게 정해집니까?"
-          idea={<>전체 기대 leader 수 E에 provider의 QAP 지분 p/P를 곱해 Poisson rate λ를 만듭니다. VRF 결과는 이 분포에서 재현 가능한 지점을 고릅니다.</>}
+          question="전체에서 차지하는 지분이 p/P일 때 한 에포크에 j번 당첨될 확률은 얼마일까?"
+          idea={<>전체 기대 당첨 수 E에 이 제공자의 지분 p/P를 곱해 평균 λ를 구한다. 그 평균으로 각 횟수의 확률을 정하고, VRF 결과로 같은 추첨 결과를 재현한다.</>}
           formula={String.raw`\lambda=E\frac{p}{P},\qquad \Pr[J=j]=e^{-\lambda}\frac{\lambda^j}{j!}`}
-          annotatedFormula={String.raw`\lambda=\underbrace{E}_{\text{epoch당 전체 기대 leader}}\underbrace{\frac{p}{P}}_{\text{provider QAP 지분}},\qquad \Pr[J=j]=\underbrace{e^{-\lambda}\frac{\lambda^j}{j!}}_{\text{j회 당첨 확률}}`}
+          annotatedFormula={String.raw`\lambda=\underbrace{E\frac{p}{P}}_{\text{전체 기대 횟수}\times\text{지분}},\qquad \Pr[J=j]=\underbrace{e^{-\lambda}\frac{\lambda^j}{j!}}_{\text{j회 당첨 확률}}`}
+          mobileFormula={String.raw`\begin{gathered}\lambda=\underbrace{E\frac{p}{P}}_{\text{전체 기대 횟수}\times\text{지분}}\\[8pt]\Pr[J=j]=\underbrace{e^{-\lambda}\frac{\lambda^j}{j!}}_{\text{j회 당첨 확률}}\end{gathered}`}
           operations={[
-            { expression: String.raw`E\frac{p}{P}`, annotation: ["E=5, p/P=0.1이면 λ=0.5", "같은 state 기준 시점의 p와 P를 사용"] },
-            { expression: String.raw`e^{-0.5}`, annotation: ["0회 확률 ≈ 0.6065", "당첨되지 않는 epoch가 가장 많음"] },
-            { expression: String.raw`e^{-0.5}\frac{0.5^j}{j!}`, annotation: ["1회 ≈ 0.3033, 2회 ≈ 0.0758", "VRF hash가 inverse CDF 구간을 선택"] },
+            { expression: String.raw`E\frac{p}{P}`, annotation: ["같은 시점에서 p와 P를 읽는다.", "E=5, p/P=0.1이면 λ=0.5다."] },
+            { expression: String.raw`e^{-\lambda}`, annotation: ["j=0이면 이 항만 남는다.", "e의 −0.5제곱은 약 0.6065다."] },
+            { expression: String.raw`e^{-\lambda}\frac{\lambda^j}{j!}`, annotation: ["λ=0.5에서 1회는 약 0.3033, 2회는 약 0.0758이다.", "VRF 해시값으로 당첨 구간을 찾는다."] },
           ]}
           terms={[
-            { symbol: "E", name: "전체 기대 leader 수", description: "한 epoch에서 네트워크 전체가 기대하는 당첨 수입니다." },
-            { symbol: "p", name: "provider QAP", description: "해당 lookback state에서 이 provider가 가진 quality-adjusted power입니다." },
-            { symbol: "P", name: "network QAP", description: "같은 state 기준 시점의 eligible quality-adjusted power 합입니다." },
-            { symbol: "J", name: "WinCount", description: "Election proof가 주장하고 모든 검증 노드가 다시 계산하는 정수 당첨 횟수입니다." },
+            { symbol: "E", name: "전체 기대 당첨 수", description: "네트워크에서 한 에포크에 기대하는 전체 당첨 횟수다." },
+            { symbol: "p", name: "제공자의 QAP", description: "선출에 쓰는 과거 기준 상태에서 이 제공자의 유효 저장 기여도를 읽는다." },
+            { symbol: "P", name: "전체 QAP", description: "같은 기준 상태에서 자격을 갖춘 제공자들의 유효 저장 기여도를 더한 값이다." },
+            { symbol: "J", name: "당첨 횟수", description: "선출 증명에 적힌 정수 WinCount다. 검증 노드도 같은 입력으로 다시 구한다." },
           ]}
           assumptions={[
-            "p와 P는 같은 lookback state에서 읽고 P는 0보다 큽니다.",
-            "Randomness domain, miner address, epoch와 VRF proof가 검증 대상에 결속됩니다.",
-            "표시한 확률은 이해를 위한 실수 근삿값이며 consensus 산술은 Lotus의 Q.256 정수 구현을 따릅니다.",
-            "WinCount가 1 이상이어도 block 전체 유효성이나 chain 포함은 아직 증명되지 않았습니다.",
+            "과거 기준 상태(lookback state)는 p와 P에 공통으로 쓰며 P는 0보다 크다.",
+            "난수의 용도 구분값과 채굴자 주소, 에포크에 맞는 VRF 증명을 확인한다.",
+            "확률은 설명용 실수 근삿값이다. 합의에는 Lotus의 Q.256 고정소수점 정수 연산을 쓴다.",
+            "WinCount가 1 이상이어도 블록의 유효성과 체인 포함 여부는 따로 확인한다.",
           ]}
-          interpretation="E=5이고 지분이 10%이면 λ=0.5입니다. 한 epoch에 0회 당첨될 확률이 약 60.65%이므로 지분을 고정된 순번표처럼 해석하면 안 됩니다."
+          interpretation="E=5이고 지분이 10%이면 λ=0.5다. 0회 당첨될 확률이 약 60.65%로 가장 높다. 지분만으로 당첨될 에포크를 정할 수 없다."
         />
+        <p>
+          첫 그림에서 제공자 A는 한 번 뽑혔다(가정). 부모 묶음 T100을 잇는 블록 A에 M5를 넣어 제안한다.
+          두 번 당첨된 제공자는 블록 하나에 당첨 횟수 2를 적는다. 그래서 블록 수와 당첨 횟수는 다를 수 있다.
+        </p>
+        <p>
+          계산을 확인할 때는 Lotus v1.38.3의 <code>ComputeWinCount</code>에 같은 VRF 증명 바이트와 같은 기준 상태의 기여도를 넣는다.
+          네트워크의 기대 당첨 수와 난수의 용도 구분값을 고정하고, 당첨 구간의 양쪽에서 정수 결과가 기대한 j와 맞는지 본다.
+          상한 <code>MaxWinCount</code>는 <code>BlocksPerEpoch</code>의 3배다.
+        </p>
         <div className="not-prose flex flex-wrap gap-3">
-          <CodeViewButton label="ComputeWinCount · Q.256 inverse CDF" onClick={() => sidebar.open("ec-compute-win-count", codeRefs["ec-compute-win-count"])} />
-          <CodeViewButton label="winnerCheck · VRF와 WinCount 대조" onClick={() => sidebar.open("ec-winner", codeRefs["ec-winner"])} />
+          <CodeViewButton label="ComputeWinCount · Q.256 추첨" onClick={() => sidebar.open("ec-compute-win-count", codeRefs["ec-compute-win-count"])} />
+          <CodeViewButton label="winnerCheck · 당첨 횟수 확인" onClick={() => sidebar.open("ec-winner", codeRefs["ec-winner"])} />
+          <CodeViewButton label="CreateBlock · 블록 제안" onClick={() => sidebar.open("ec-create", codeRefs["ec-create"])} />
         </div>
         <div id="paper-lotus-election-v1383">
           <CitationBlock source="Lotus v1.38.3 · electionproof.go" citeKey={1} type="code" href={ELECTION_SOURCE}>
-            <p><strong>문제:</strong> VRF proof와 provider/network power를 모든 노드가 같은 정수 WinCount로 바꿔야 합니다.</p>
-            <p><strong>핵심 기여:</strong> Q.256 Poisson inverse CDF, BLAKE2b VRF hash와 <code>MaxWinCount</code> 상한을 구현합니다.</p>
-            <p><strong>중요 가정:</strong> Lotus v1.38.3 commit 29d72bd, 같은 power 기준 상태와 <code>BlocksPerEpoch</code>를 사용합니다.</p>
-            <p><strong>근거 범위:</strong> 해당 revision의 당첨 횟수 계산 코드에 한정합니다.</p>
-            <p><strong>일반화 금지:</strong> Beacon availability, provider 자격, WinningPoSt와 block 전체 유효성을 이 함수 하나가 보장하지는 않습니다.</p>
+            <p>각 노드는 같은 VRF 증명과 저장 기여도에서 같은 정수 당첨 횟수를 얻어야 한다.</p>
+            <p>Lotus는 BLAKE2b로 VRF 증명을 해시한 뒤 Q.256 포아송 역누적분포와 <code>MaxWinCount</code> 상한을 적용한다.</p>
+            <p>근거는 Lotus v1.38.3 커밋 29d72bd의 당첨 횟수 계산 코드다. 기여도의 기준 상태와 <code>BlocksPerEpoch</code>가 같아야 한다.</p>
+            <p>난수 비컨을 이용할 수 있는지, 제공자가 자격을 갖췄는지, 저장 증명(WinningPoSt)과 블록 전체가 유효한지는 별도로 확인한다.</p>
           </CitationBlock>
         </div>
       </section>
 
       <section id="tipset-weight" className="scroll-mt-24 space-y-6">
-        <header>
-          <p className="text-sm font-semibold text-primary">02 · 후보와 선택</p>
-          <h2 className="mt-2 text-2xl font-bold">같은 부모에서 실행할 수 있는 blocks만 묶고, 모두 검증한 뒤 weight를 비교합니다</h2>
-        </header>
+        <h2 className="break-keep text-2xl font-bold">어떤 블록을 묶고 어느 갈래를 고를까?</h2>
         <TipsetCompatibilityViz />
         <p>
-          Lotus v1.38.3의 <code>NewTipSet</code> 생성자는 block이 하나 이상인지, ticket이 있는지, 높이와 parents가 같은지 검사하고 ticket 값과 CID로 결정적 순서를 만듭니다. 이 생성자가 parent state root·receipt root·proof와 messages의 전체 유효성을 모두 확인한다고 이해하면 안 됩니다. 그 검사는 parent state를 읽을 수 있는 consensus validation 단계의 책임입니다.
+          에포크 101에 블록 A와 B는 T100을 부모로 가리키고 C는 T100′을 가리킨다.
+          같은 부모 상태에서 함께 실행할 수 있는 블록 묶음을 팁셋(tipset)이라고 한다.
+          A와 B는 T101의 후보가 되지만, C는 출발점이 달라 별도 갈래로 둔다.
+        </p>
+        <p>
+          Lotus v1.38.3의 <code>NewTipSet</code>은 빈 목록과 티켓이 없는 블록을 거절한다.
+          블록의 티켓 값으로 정렬하되 값이 같으면 블록 식별자(CID)로 순서를 정한다. 그런 다음 높이와 부모 목록이 일치하는지 확인한다.
+          어느 노드에서나 같은 블록들을 같은 순서로 묶을 수 있다.
+        </p>
+        <p>
+          생성자가 이 구조를 확인해도 부모의 상태 루트와 실행 영수증 루트가 맞는지는 아직 모른다.
+          증명과 메시지를 포함한 전체 검증에는 실제 부모 상태가 필요하다.
         </p>
         <div className="not-prose flex flex-wrap gap-3">
-          <CodeViewButton label="NewTipSet · 높이와 parents" onClick={() => sidebar.open("ec-tipset-constructor", codeRefs["ec-tipset-constructor"])} />
+          <CodeViewButton label="NewTipSet · 높이와 부모 목록" onClick={() => sidebar.open("ec-tipset-constructor", codeRefs["ec-tipset-constructor"])} />
         </div>
 
         <BlockValidationViz />
         <p>
-          <code>ValidateBlock</code>은 수신 block의 기본 형식과 부모 tipset을 확인한 뒤 lookback state와 beacon을 읽습니다. 높이, timestamp와 parent weight처럼 빠르게 실패할 수 있는 검사를 먼저 처리합니다.
+          <code>ValidateBlock</code>은 수신한 블록의 기본 형식과 부모 팁셋을 확인한다.
+          자격 판정에 쓰는 과거 기준 상태와 난수 비컨을 읽고 높이와 시각을 대조한다.
+          채굴자 검사를 시작하고 부모 팁셋의 무게를 다시 계산해 헤더에 적힌 값과 맞는지 확인한다.
         </p>
         <p>
-          그다음 miner 자격, election proof, block 서명, beacon 값, ticket과 WinningPoSt를 각각 검사합니다. 공통 block·message 검사도 같은 부모 문맥에서 실행합니다. 마지막 <code>RunAsyncChecks</code>는 이 결과를 모두 기다립니다.
+          이어서 선출 증명과 블록 서명을 확인한다.
+          비컨 값과 티켓, 저장 증명인 WinningPoSt도 검사한다. 블록과 메시지에 공통으로 적용하는 검사도 같은 부모 상태를 기준으로 삼는다.
+          <code>RunAsyncChecks</code>는 병렬로 실행한 검사가 모두 끝날 때까지 기다린다.
         </p>
         <p>
-          따라서 “서명이 맞는다”, “WinningPoSt가 맞는다”, “height와 parents가 같다” 중 어느 하나도 valid block을 대신하지 않습니다. 모든 검사를 통과한 blocks로 만든 tipset만 state execution과 branch weight 비교에 들어갑니다.
+          서명이나 WinningPoSt가 맞아도 부모 무게나 당첨 횟수가 틀리면 그 블록은 탈락한다.
+          A와 B가 모두 통과하면 T101의 중복 메시지를 걸러 내고 같은 부모 상태에서 순서대로 실행한다.
+          그 결과로 상태 루트와 영수증 루트를 얻는다. M5의 송금이 성공했는지는 이때 실행 영수증에서 확인한다.
         </p>
         <div className="not-prose flex flex-wrap gap-3">
-          <CodeViewButton label="ValidateBlock · 부모 문맥" onClick={() => sidebar.open("ec-validate", codeRefs["ec-validate"])} />
-          <CodeViewButton label="병렬 proof·message 검사" onClick={() => sidebar.open("ec-async", codeRefs["ec-async"])} />
-          <CodeViewButton label="Weight · 고정 정수 산술" onClick={() => sidebar.open("ec-weight", codeRefs["ec-weight"])} />
+          <CodeViewButton label="ValidateBlock · 부모 상태 확인" onClick={() => sidebar.open("ec-validate", codeRefs["ec-validate"])} />
+          <CodeViewButton label="증명과 메시지 병렬 검사" onClick={() => sidebar.open("ec-async", codeRefs["ec-async"])} />
+          <CodeViewButton label="Weight · 정수로 무게 계산" onClick={() => sidebar.open("ec-weight", codeRefs["ec-weight"])} />
         </div>
 
+        <p>
+          유효한 갈래가 두 개라면 블록이 몇 개인지만 세어서는 고를 수 없다.
+          부모까지 쌓인 무게에 전체 저장 기여도와 이번 묶음의 당첨 횟수가 각각 얼마나 더해졌는지 살핀다.
+        </p>
         <ExplainedFormula
-          question="완전히 유효한 두 EC branch 가운데 현재 head는 어떻게 정합니까?"
-          idea={<>부모까지의 누적 weight에 network QAP의 log 항과 tipset 전체 WinCount의 증가분을 더합니다. 실제 비교는 Lotus의 consensus-critical 정수 산술을 그대로 재현해야 합니다.</>}
+          question="검증을 통과한 두 갈래 중에서 현재 체인의 끝은 어떻게 정할까?"
+          idea={<>부모 무게에 전체 QAP의 로그 항을 더하고, 팁셋 전체의 당첨 횟수에 따른 증가분을 더한다. 노드마다 같은 결과를 내도록 Lotus의 정수 연산 순서를 지킨다.</>}
           formula={String.raw`W(T)=W(parent)+(\lfloor\log_2 P\rfloor\ll8)+\frac{(\lfloor\log_2P\rfloor\,r_n\ll8)J_T}{E\,r_d}`}
-          annotatedFormula={String.raw`W(T)=\underbrace{W(parent)}_{\text{부모 누적값}}+\underbrace{(\lfloor\log_2P\rfloor\ll8)}_{\text{network power 항}}+\underbrace{\frac{(\lfloor\log_2P\rfloor r_n\ll8)J_T}{E r_d}}_{\text{tipset win 증가분}}`}
+          annotatedFormula={String.raw`W(T)=\underbrace{W(parent)}_{\text{부모 누적값}}+\underbrace{(\lfloor\log_2 P\rfloor\ll8)}_{\text{전체 QAP 항}}+\underbrace{\frac{(\lfloor\log_2P\rfloor r_n\ll8)J_T}{E r_d}}_{\text{당첨 횟수 증가분}}`}
+          mobileFormula={String.raw`\begin{aligned}W(T)&=\underbrace{W(parent)}_{\text{부모 누적값}}\\[7pt]&+\underbrace{(\lfloor\log_2 P\rfloor\ll8)}_{\text{전체 QAP 항}}\\[7pt]&+\underbrace{\frac{(\lfloor\log_2P\rfloor r_n\ll8)J_T}{E r_d}}_{\text{당첨 횟수 증가분}}\end{aligned}`}
           operations={[
-            { expression: String.raw`W(parent)`, annotation: ["tipset header의 값을 신뢰하지 않고 다시 계산", "부모 branch까지의 누적 weight"] },
-            { expression: String.raw`\lfloor\log_2 P\rfloor\ll8`, annotation: ["parent state의 total QAP P를 읽음", "BitLen−1과 8비트 스케일 사용"] },
-            { expression: String.raw`J_T=\sum WinCount`, annotation: ["tipset blocks의 검증된 WinCount 합", "build constants의 비율로 증가분 계산"] },
+            { expression: String.raw`W(parent)`, annotation: ["부모 갈래까지의 누적 무게다.", "검증 때 헤더의 값과 다시 계산한 값을 대조한다."] },
+            { expression: String.raw`\lfloor\log_2 P\rfloor\ll8`, annotation: ["부모 상태의 전체 QAP에서 BitLen−1을 구한다.", "왼쪽으로 8비트 옮겨 정수 단위를 맞춘다."] },
+            { expression: String.raw`\frac{(\lfloor\log_2P\rfloor r_n\ll8)J_T}{E r_d}`, annotation: ["각 블록의 WinCount를 더한 값이 J_T다.", "빌드 상수의 비율을 적용하고 마지막에 정수 나눗셈을 한다."] },
           ]}
           terms={[
-            { symbol: "W(T)", name: "tipset weight", description: "Tipset T까지 누적한 EC fork-choice 값입니다." },
-            { symbol: "P", name: "network QAP", description: "Tipset의 parent state에서 읽은 전체 quality-adjusted power입니다." },
-            { symbol: "J_T", name: "tipset total wins", description: "Tipset blocks의 검증된 ElectionProof.WinCount 합입니다." },
-            { symbol: "r_n/r_d", name: "weight ratio", description: "해당 Lotus build constants에 고정된 분자와 분모입니다." },
+            { symbol: "W(T)", name: "팁셋 무게", description: "팁셋 T까지 누적한 무게로 노드가 어느 갈래를 따를지 정한다." },
+            { symbol: "P", name: "전체 QAP", description: "팁셋의 부모 상태에서 읽은 전체 유효 저장 기여도다." },
+            { symbol: "J_T", name: "팁셋의 총 당첨 횟수", description: "검증을 통과한 블록마다 ElectionProof.WinCount를 읽어 더한다." },
+            { symbol: "E", name: "기대 당첨 수", description: "한 에포크에 네트워크 전체에서 기대하는 당첨 횟수다." },
+            { symbol: "r_n/r_d", name: "무게를 정하는 비율", description: "Lotus를 빌드할 때 고정한 분자와 분모를 쓴다." },
           ]}
           assumptions={[
-            "비교하는 모든 blocks가 full validation을 통과했습니다.",
-            "Tipset은 같은 height와 parents를 공유하고 결정적 순서로 구성했습니다.",
-            "Parent state, build constants와 Lotus revision을 함께 고정합니다.",
-            "더 큰 weight는 현재 EC head를 정할 뿐 irreversible finality certificate를 만들지 않습니다.",
+            "비교할 블록이 모두 검증을 통과했고 부모 상태의 전체 QAP는 0보다 크다.",
+            "높이와 부모가 같은 블록을 팁셋 안에서 일정한 순서로 정렬했다.",
+            "부모 상태와 빌드 상수, Lotus 버전을 함께 고정한다.",
+            "무게는 EC가 지금 따를 끝을 정하는 값이다. F3 확정에는 별도 인증서가 필요하다.",
           ]}
-          interpretation="Valid branch Y의 weight가 X보다 커지면 local EC head는 Y로 이동할 수 있습니다. 하지만 invalid Y는 계산값이 커도 후보가 아니며, F3가 확정한 prefix와 충돌하는 Y도 선택할 수 없습니다."
+          interpretation="유효한 갈래 Y가 X보다 무거워지면 노드는 Y를 따를 수 있다. 무게가 더 커도 Y가 유효하지 않거나 F3로 이미 확정한 구간과 충돌하면 후보에서 제외한다."
         />
+        <p>
+          T101이 든 X를 선택하면 이 노드의 현재 체인에 M5가 보인다.
+          선택을 재현할 때는 두 갈래의 부모와 빌드 상수, 블록별 당첨 횟수를 고정한다.
+          무게가 같다면 이 식만으로 승자를 정할 수 없다. 해당 버전의 동률 처리 규칙과 실제 선택 기록을 따로 대조한다.
+        </p>
 
         <div id="paper-filecoin-ec-spec">
           <CitationBlock source="Filecoin Specification · Expected Consensus" citeKey={2} href={EC_SPEC}>
-            <p><strong>문제:</strong> Permissionless storage providers의 power를 leader 선출과 heaviest-chain agreement에 연결해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> Election proof, compatible tipset, block validation과 chain-weight fork choice의 protocol 의미를 정의합니다.</p>
-            <p><strong>중요 가정:</strong> Active network version의 randomness, power state, cryptographic proofs와 block semantics를 따릅니다.</p>
-            <p><strong>근거 범위:</strong> EC의 protocol-level 선출·tipset·fork-choice 의미입니다.</p>
-            <p><strong>일반화 금지:</strong> Current Lotus API, 고정 confirmation 시간이나 F3 certificate finality를 보장하지 않습니다.</p>
+            <p>저장 제공자가 자유롭게 참여하는 환경에서 기여도를 블록 제안자 선출과 가장 무거운 체인의 선택에 반영한다.</p>
+            <p>명세는 선출 증명과 팁셋의 구성 조건, 블록 검증과 갈래 선택 규칙을 정의한다.</p>
+            <p>난수와 기여도 상태, 증명과 블록의 의미는 해당 네트워크 버전의 규칙을 따른다.</p>
+            <p>이 명세만으로 현재 Lotus API나 고정된 확인 시간, F3 인증서의 확정 여부를 알 수 없다.</p>
           </CitationBlock>
         </div>
         <div id="paper-lotus-tipset-v1383">
           <CitationBlock source="Lotus v1.38.3 · tipset.go" citeKey={3} type="code" href={TIPSET_SOURCE}>
-            <p><strong>문제:</strong> 한 tipset으로 다룰 block headers를 결정적으로 구성해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> Non-empty·ticket·height·parents 검사와 ticket/CID 정렬을 구현합니다.</p>
-            <p><strong>중요 가정:</strong> 이 함수에 들어오기 전후의 전체 consensus validation을 별도로 수행합니다.</p>
-            <p><strong>근거 범위:</strong> Lotus v1.38.3 <code>NewTipSet</code> 생성자의 직접 검사에 한정합니다.</p>
-            <p><strong>일반화 금지:</strong> 생성 성공이 proof·messages·state commitments의 전체 유효성을 뜻하지 않습니다.</p>
+            <p>같은 블록 헤더를 받은 노드들은 같은 순서로 묶음을 만들어야 한다.</p>
+            <p>빈 목록과 티켓 누락을 거절하고 높이와 부모를 확인한다. 티켓과 CID로 정렬한다.</p>
+            <p>이 근거는 Lotus v1.38.3의 <code>NewTipSet</code> 생성자가 직접 하는 검사에 한정된다.</p>
+            <p>블록을 묶은 뒤에도 전체 합의 검증에서 증명과 메시지, 헤더에 적힌 상태 루트를 확인한다.</p>
           </CitationBlock>
         </div>
         <div id="paper-lotus-validation-v1383">
           <CitationBlock source="Lotus v1.38.3 · FilecoinEC validation" citeKey={4} type="code" href={VALIDATION_SOURCE}>
-            <p><strong>문제:</strong> 수신 block의 부모 문맥, miner 자격, 난수, proof, 서명과 messages를 같은 network state에서 검증해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> 빠른 동기 검사와 여러 독립 비동기 검사를 구성해 모두 성공할 때만 반환합니다.</p>
-            <p><strong>중요 가정:</strong> ChainStore·StateManager·beacon·proof verifier가 같은 parent/lookback 문맥을 제공합니다.</p>
-            <p><strong>근거 범위:</strong> Commit 29d72bd의 <code>ValidateBlock</code> 경로입니다.</p>
-            <p><strong>일반화 금지:</strong> Validation success가 현재 선택 head, message business success나 finality를 뜻하지 않습니다.</p>
+            <p>블록의 부모와 채굴 자격, 난수와 증명, 서명과 메시지를 같은 기준 상태에서 확인한다.</p>
+            <p>빠른 동기 검사를 먼저 하고 독립적인 비동기 검사가 모두 성공해야 블록을 인정한다.</p>
+            <p>ChainStore와 StateManager, 비컨과 증명 검증기가 같은 부모와 과거 기준 상태를 참조한다고 가정한다.</p>
+            <p>근거는 커밋 29d72bd의 <code>ValidateBlock</code>이다. 검증에 성공해도 현재 체인에 포함되는지, 송금이 성공하거나 확정되는지는 따로 확인해야 한다.</p>
           </CitationBlock>
         </div>
         <div id="paper-lotus-weight-v1383">
           <CitationBlock source="Lotus v1.38.3 · filcns/weight.go" citeKey={5} type="code" href={WEIGHT_SOURCE}>
-            <p><strong>문제:</strong> 유효한 competing tipset branches를 모든 노드가 같은 정수 값으로 비교해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> Parent weight, log₂ QAP와 total WinCount 증가분을 consensus-critical 산술로 계산합니다.</p>
-            <p><strong>중요 가정:</strong> Lotus v1.38.3 state tree, build constants와 valid tipset 검증 입력을 고정합니다.</p>
-            <p><strong>근거 범위:</strong> 해당 revision의 EC chain-weight 계산에 한정합니다.</p>
+            <p>노드가 유효한 팁셋의 갈래들을 같은 정수 값으로 비교해야 한다.</p>
+            <p>부모 무게에 전체 QAP의 밑이 2인 로그 항과 총 당첨 횟수에 따른 증가분을 더한다.</p>
+            <p>Lotus v1.38.3의 상태 트리와 빌드 상수, 검증된 팁셋을 고정했을 때의 EC 체인 무게 계산을 보여 준다.</p>
             <p><strong>일반화 금지:</strong> Weight 값은 irreversible finality, 경제적 공격 비용이나 F3 certificate를 대신하지 않습니다.</p>
           </CitationBlock>
         </div>
+
       </section>
 
       <section id="release" className="scroll-mt-24 space-y-6">
-        <header>
-          <p className="text-sm font-semibold text-primary">03 · 변화와 확정</p>
-          <h2 className="mt-2 text-2xl font-bold">정상 reorg와 null epoch를 처리하면서 확정된 prefix는 보존합니다</h2>
-        </header>
+        <h2 className="break-keep text-2xl font-bold">선택이 바뀌면 송금 기록은 어떻게 될까?</h2>
         <HeadChangeTraceViz />
         <p>
-          EC head가 X에서 Y로 바뀌면 node는 공통 조상 뒤 X의 tipsets를 revert하고 Y의 tipsets를 apply합니다. 송금 M5가 X에만 있었다면 잔액과 실행 결과도 새 head 기준으로 되돌아갑니다. 따라서 사용자 API는 <code>received</code>, <code>validated</code>, <code>EC head included</code>, <code>F3 finalized</code>를 따로 보여 줘야 합니다.
+          이번에는 F3가 T98까지 확정했고 송금 M5가 X의 T101에만 실렸다고 하자(가정).
+          유효한 갈래 Y가 T102′를 더해 X보다 무거워졌다.
+          노드는 공통 조상 뒤의 X 팁셋을 취소하고(revert) Y 팁셋을 순서대로 적용한다(apply).
+          이 과정이 체인 재구성(reorg)이다.
+        </p>
+        <p>
+          Y에는 M5가 없으므로 새 체인에서 조회한 잔액과 실행 영수증에 그 송금 결과가 남지 않는다.
+          사용자 API에서도 접수(<code>received</code>)와 검증(<code>validated</code>)을 구분한다.
+          현재 체인에 포함된 상태(<code>EC head included</code>)와 F3가 확정한 상태(<code>F3 finalized</code>)도 따로 표시한다.
         </p>
         <NullEpochGapViz />
         <p>
-          한 epoch에 당첨자가 없으면 빈 tipset을 만들지 않습니다. 다음 block의 height는 둘 이상 증가할 수 있고, timestamp와 VM의 cron·state 전이는 건너뛴 epoch 수를 반영합니다. Tipset 개수와 epoch 차이를 같다고 가정하면 parent time과 상태 실행을 잘못 재현하게 됩니다.
+          에포크 103에 당첨자가 없으면 블록이 없는 빈 에포크(null epoch)가 된다.
+          이때 빈 팁셋은 만들지 않는다. 높이 102의 다음 묶음이 104라면 팁셋은 하나 늘고 높이는 2만큼 오른다.
+          블록 시각을 대조하고 가상 머신에서 주기 작업(cron)과 상태 변화를 재현할 때도 건너뛴 에포크를 반영한다.
         </p>
         <p>
-          FIP-0086은 EC가 현재 선택한 chain과 이전에 F3가 확정한 base chain을 F3 입력으로 분리합니다. F3 certificate가 새 prefix를 확정하면 EC fork choice는 그 prefix를 계속 포함하는 branch만 선택해야 합니다. F3가 일시적으로 진행하지 못해도 EC는 새 blocks를 만들 수 있지만, 새 finality가 생긴 것처럼 표시해서는 안 됩니다.
+          FIP-0086은 EC가 현재 선택한 체인과 F3가 앞서 확정한 기준 체인을 구분해 F3의 입력으로 삼는다.
+          F3 인증서가 T102′까지 확정하면 이후에는 그 구간을 그대로 잇는 갈래만 선택할 수 있다.
+          F3가 잠시 멈춰도 EC는 새 블록을 만들 수 있다. 그동안 확정 지점을 앞당겨 표시해서는 안 된다.
         </p>
-        <div className="grid gap-px bg-border p-px sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[
-            ["EC 검증", "invalid block을 weight 경쟁 전에 제거", "validation result"],
-            ["EC head", "유효 branch weight가 바뀌면 revert/apply", "head-change trace"],
-            ["F3 확정", "certificate가 가리키는 prefix 앞은 되돌리지 않음", "finality certificate"],
-          ].map(([title, action, evidence]) => <div key={title} className="bg-background p-4"><p className="text-xs font-black">{title}</p><p className="mt-2 break-keep text-[10px] leading-5 text-muted-foreground">{action}</p><p className="mt-3 border-l-2 border-primary pl-2 font-mono text-[9px] font-bold">{evidence}</p></div>)}
-        </div>
+            ["검증 결과", "무게를 비교하기 전에 유효하지 않은 블록이 빠졌는지 확인한다."],
+            ["선택 변경 기록", "어느 묶음을 취소하고 어느 묶음을 적용했는지 읽는다."],
+            ["F3 인증서", "되돌릴 수 없는 구간의 마지막 묶음을 찾는다."],
+          ].map(([title, detail]) => <div key={title} className="border-t py-3"><dt className="font-semibold">{title}</dt><dd className="mt-2 text-sm leading-6">{detail}</dd></div>)}
+        </dl>
         <p>
-          검증을 재현하려면 Lotus v1.38.3 commit, network version, build constants와 부모 tipset key를 기록합니다. VRF bytes, power 기준 상태와 각 검사 결과도 같은 기록에 연결합니다.
+          운영 기록을 다시 읽을 때는 Lotus v1.38.3 커밋과 네트워크 버전, 빌드 상수를 함께 적는다.
+          부모 팁셋 키에 VRF 증명 바이트와 기여도의 기준 상태, 각 검사 결과를 연결한다.
+          병렬 검사의 순서가 달라져도 부모 키와 과거 기준 상태가 같은지, 모두 끝나면 판정과 거절 사유가 같은지 확인한다.
         </p>
         <p>
-          잘못된 election proof, 서로 다른 parents, 틀린 parent weight, null epoch, 유효한 경쟁 branch와 F3 fence를 각각 독립 검증 입력으로 만듭니다. 그러면 잘못된 상태를 어느 경계에서 받아들였는지 찾을 수 있습니다.
+          선출 증명이 틀린 경우와 부모가 다른 경우, 부모 무게가 맞지 않는 경우를 각각 확인한다.
+          빈 에포크와 유효한 갈래의 교체, F3 확정 지점의 제약도 따로 점검한다.
+          같은 기록을 다시 실행했는데 상태 루트나 영수증 루트가 다르면 배포를 멈추고 이전 버전으로 돌아가 결과를 대조한다.
         </p>
         <div id="paper-fip0086-ec-boundary">
           <CitationBlock source="FIP-0086 · EC/F3 interface" citeKey={6} href={FIP_0086}>
-            <p><strong>문제:</strong> Reorg 가능한 EC chain에 빠른 Byzantine finality를 더하면서 두 protocol의 책임을 분리해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> EC proposal, 이전 finalized base, power table과 certificate output 사이의 interface를 정의합니다.</p>
-            <p><strong>중요 가정:</strong> 명시한 power-weighted adversary model, EC compatibility와 certificate 검증 규칙을 따릅니다.</p>
-            <p><strong>근거 범위:</strong> Revision c856d99의 Final FIP가 정한 protocol 경계입니다.</p>
-            <p><strong>일반화 금지:</strong> “수십 초”라는 설계 목표가 모든 network 상태에서의 고정 SLA를 뜻하지 않습니다.</p>
+            <p>EC가 체인을 재구성할 수 있는 동안 F3는 비잔틴 장애를 고려해 앞선 구간을 빠르게 확정한다.</p>
+            <p>FIP-0086은 EC의 제안과 이전 확정 기준, 기여도 표와 출력 인증서가 두 절차를 어떻게 잇는지 정의한다.</p>
+            <p>최종안(Final) c856d99는 비잔틴 참여자의 영향력을 기여도로 가중해 본다. EC 호환 조건과 인증서 검증 규칙도 전제로 한다.</p>
+            <p>“수십 초”는 설계 목표다. 모든 네트워크 상황에서 이 시간을 보장하지는 않는다.</p>
           </CitationBlock>
         </div>
         <div id="paper-gof3-v0815-status">
           <CitationBlock source="go-f3 v0.8.15 · README" citeKey={7} type="code" href={GO_F3}>
-            <p><strong>문제:</strong> F3 구현과 mainnet 활성화 여부를 EC 설명과 구분해 확인해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> GPBFT·certificate·EC integration 구성과 2025-04-29 epoch 4920480 mainnet 활성화를 명시합니다.</p>
-            <p><strong>중요 가정:</strong> go-f3 v0.8.15 tag와 배포 node의 Lotus/F3 integration profile을 별도로 고정합니다.</p>
-            <p><strong>근거 범위:</strong> 해당 tag README의 기능 존재와 공개 활성화 상태입니다.</p>
-            <p><strong>일반화 금지:</strong> 구현 존재가 현재 노드의 certificate lag, availability나 고정 확정 시간을 증명하지 않습니다.</p>
+            <p>F3 구현 방식과 메인넷 활성화 시점은 EC의 규칙과 구분해서 확인한다.</p>
+            <p>go-f3 v0.8.15 README는 GPBFT와 인증서, EC 연동을 설명한다. 메인넷 활성화 시점은 2025-04-29 에포크 4920480이다.</p>
+            <p>이 근거는 해당 태그에 적힌 기능과 공개된 활성화 상태에 한정된다. 배포한 노드의 Lotus와 F3 연동 설정은 별도로 확인한다.</p>
+            <p>현재 노드가 인증서를 얼마나 늦게 받는지, 계속 작동하는지, 확정에 몇 초가 걸리는지는 이 기록만으로 알 수 없다.</p>
           </CitationBlock>
         </div>
         <div id="paper-lotus-source-v1383">
           <CitationBlock source="Lotus source · v1.38.3 commit 29d72bd" citeKey={8} type="code" href={LOTUS_SOURCE}>
-            <p><strong>문제:</strong> 선출·tipset·validation·weight 주장을 하나의 재현 가능한 client revision에 고정해야 합니다.</p>
-            <p><strong>핵심 기여:</strong> 이 글에서 인용한 Lotus source tree와 dependency 경계를 제공합니다.</p>
-            <p><strong>중요 가정:</strong> Network profile, actor bundle, proof parameters와 build configuration을 함께 맞춥니다.</p>
-            <p><strong>근거 범위:</strong> Commit 29d72bd의 source behavior에 한정합니다.</p>
-            <p><strong>일반화 금지:</strong> Source code가 production availability, 처리량이나 미래 network behavior를 보장하지 않습니다.</p>
+            <p>선출부터 팁셋 구성, 블록 검증과 무게 비교까지 같은 클라이언트 버전에서 확인한다.</p>
+            <p>근거는 Lotus v1.38.3 커밋 29d72bd의 소스 트리와 의존성에 한정된다.</p>
+            <p>네트워크 설정과 액터 묶음, 증명 매개변수와 빌드 설정이 같아야 동작을 비교할 수 있다.</p>
+            <p>실서비스의 가용성이나 처리량, 이후 네트워크 버전의 동작은 이 코드만으로 보장할 수 없다.</p>
           </CitationBlock>
         </div>
+        <p>
+          M5의 실행 영수증을 확인했다면 다음으로 볼 기록은 <Link to="/cs/blockchain/filecoin-f3">F3 인증서가 가리키는 확정 지점</Link>이다.
+          그 지점까지의 기록에 M5가 남아 있어야 송금이 포함된 구간이 확정됐다고 말할 수 있다.
+        </p>
+        <ul>
+          <li>저장 기여도가 10%이면 다음 에포크의 당첨이 보장될까? (답: 2절)</li>
+          <li>C의 높이가 A와 같아도 함께 묶을 수 없는 이유는 무엇일까? (답: 3절)</li>
+          <li>T101이 바뀌기 전에 T98까지 확정됐다면 M5는 어떻게 될까? (답: 4절)</li>
+        </ul>
       </section>
     </article>
 

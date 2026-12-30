@@ -45,7 +45,7 @@ export default function ClawSceneShell({
           scenes={items.map((item) => (
             <div key={item.label} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <h4 className="text-base font-bold">{item.label}</h4>
-              <span className="font-mono text-sm font-bold text-primary">{item.summary}</span>
+              <span className="min-w-0 [overflow-wrap:anywhere] font-mono text-sm font-bold text-primary">{item.summary}</span>
             </div>
           ))}
         />

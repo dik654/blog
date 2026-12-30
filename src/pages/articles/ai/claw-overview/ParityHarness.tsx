@@ -102,15 +102,16 @@ export default function ParityHarness() {
           그런데 “두 실행 trace가 같다”와 “login bug를 올바르게 고쳤다”는 다른 질문이다. 앞의 것은 정해 둔 contract의 deterministic equivalence이고, 뒤의 것은 unseen login condition, 보안, 유지보수성, user intent까지 보는 semantic quality다.
         </p>
         <p>
-          Harness가 scripted patch 하나만 기대한다면 엉뚱한 hard-coded fix도 parity를 통과할 수 있다.
+          시험 프로그램이 미리 정한 수정 결과 하나만 기대하면 그 답을 코드에 그대로 넣은 프로그램도 비교 시험에 통과할 수 있다.
         </p>
       </div>
 
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>로그인 버그를 acceptance fixture 하나로 고정한다</h3>
+        <h3>로그인 버그 한 건을 재현할 시험 자료</h3>
         <p>
-          아래는 현재 repository에 같은 이름의 scenario가 이미 있다는 주장이 아니라, 공개 mock harness의 메커니즘으로 고정 사례를 검증할 때 추가할 설계다. Fixture는 model이 낼 법한 답을 흉내 내는 데서 끝나지 않고 host가 지켜야 할 precondition과 artifact까지 담아야 한다.
+          아래는 공개된 모의 시험 프로그램으로 앞의 사례를 검증할 때 추가할 설계다. 저장소에서 같은 이름의 시나리오를 확인한 것은 아니다. 시험
+          자료에는 모델이 보낼 법한 답변뿐 아니라 실행 프로그램이 갖춰야 할 조건과 남겨야 할 결과물도 담는다.
         </p>
       </div>
 
@@ -129,15 +130,16 @@ export default function ParityHarness() {
           성공 case만 두면 permission과 rollback 경계를 검증할 수 없다. 같은 fixture를 <code>workspace-write</code> 허용과 read-only 거부로 나누고, 거부 case에서는 file hash, process start count, session exit state가 변하지 않았는지 검사한다.
         </p>
         <p>
-          Test가 실패하는 variant라면 edit가 있었더라도 final response는 “완료”가 아니라 failed 또는 needs-review로 끝나야 한다. Write 도중 일부 byte만 반영되는 partial-write variant도 넣어 원본이 보존되거나 rollback 상태가 명시되는지 검사한다.
+          파일을 수정했어도 테스트가 실패했다면 마지막 응답의 상태는 failed 또는 needs-review여야 한다. 파일을 쓰다가 일부 바이트만
+          반영된 경우도 확인한다. 원본이 보존됐는지, 아니면 되돌린 상태가 명시됐는지 살펴본다.
         </p>
 
-        <h3>SSE는 token 문자열이 아니라 순서가 있는 protocol이다</h3>
+        <h3>SSE 응답을 순서대로 조립하는 방법</h3>
         <p>
-          Server-Sent Events(SSE)는 server가 HTTP connection 위로 여러 event를 순서대로 밀어 보내는 형식이다.
+          서버 전송 이벤트(Server-Sent Events, SSE)는 서버가 하나의 HTTP 연결을 통해 여러 이벤트를 순서대로 보내는 형식이다.
         </p>
         <p>
-          Text response라면 message와 content block의 시작·delta·종료를 조립하면 되고, tool call이라면 여러 <code>input_json_delta</code> 조각을 모았다가 block이 완성됐을 때 한 번만 JSON으로 parse해야 한다. 중간 조각을 곧바로 실행하면 incomplete input이 side effect로 번질 수 있다.
+          글로 된 응답을 받을 때는 메시지와 내용 블록의 시작, 추가로 받은 조각, 종료를 차례로 조립한다. 도구 호출이라면 여러 <code>input_json_delta</code> 조각을 모아 블록이 완성된 뒤 한 번만 JSON으로 읽는다. 중간에 받은 조각을 바로 실행하면 입력이 완성되기 전에 실제 변경이 일어날 수 있다.
         </p>
       </div>
 
@@ -147,10 +149,12 @@ export default function ParityHarness() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Failure fixture에는 block 종료 전 disconnect, 잘못된 JSON, 뒤섞인 block index, provider error, tool call 뒤 text-only 종료를 넣는다.
+          블록이 끝나기 전에 연결이 끊기거나 JSON 형식이 잘못된 경우, 블록 번호가 뒤섞인 경우도 시험한다. 모델 제공자가 오류를 보내거나 도구를
+          호출한 뒤 글만 보내며 종료하는 상황도 포함한다.
         </p>
         <p>
-          Parser는 이를 정상 final answer처럼 꾸미지 말고 typed error와 incomplete state를 돌려줘야 하며, executor 호출 수가 0인지도 함께 확인한다. 완성되지 않은 tool input이 정상 assistant tool-call message로 session에 commit돼서도 안 된다.
+          입력을 읽는 프로그램은 오류 유형과 미완료 상태를 돌려줘야 한다. 실제 도구 실행기를 호출한 횟수가 0인지도 확인한다. 덜 받은 입력을
+          정상적인 도구 호출 메시지로 세션에 저장해서는 안 된다.
         </p>
       </div>
 
@@ -161,15 +165,15 @@ export default function ParityHarness() {
             className="grid min-w-0 gap-4 rounded-lg border border-border/70 bg-background p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,.7fr)_minmax(0,1.35fr)_minmax(0,.65fr)]"
           >
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">주입한 실패</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">시험에서 재현한 실패</p>
               <h3 className="mt-1 break-words text-sm font-semibold">{item.fault}</h3>
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Typed result</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">유형별 결과</p>
               <p className="mt-1 break-words font-mono text-xs text-primary">{item.result}</p>
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">지켜야 할 state·effect</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">유지해야 할 상태와 실행 결과</p>
               <p className="mt-1 break-words text-xs leading-5 text-muted-foreground">{item.invariant}</p>
             </div>
             <div className="min-w-0">
@@ -182,21 +186,26 @@ export default function ParityHarness() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Typed error와 다음 행동은 다른 개념이다. 일시적인 disconnect라면 bounded retry 대상이 될 수 있지만 malformed input을 같은 내용으로 되풀이해서는 안 된다.
+          오류 유형이 같아도 다음에 할 일은 달라질 수 있다. 잠시 연결이 끊겼다면 횟수를 정해 다시 시도할 수 있지만 형식이 잘못된 입력을 그대로
+          반복해서는 안 된다.
         </p>
         <p>
           <code>approval-required</code>는 사용자가 결정할 때까지 side effect를 멈추는 상태, <code>fatal</code>은 자동 retry 없이 실패 evidence를 돌려주는 상태다. Retry 가능 여부·최대 횟수·backoff는 error type과는 별도의 host policy로 고정한다.
         </p>
 
-        <h3>Byte equality와 semantic trace equality를 구분한다</h3>
+        <h3>바이트가 같은지와 실행 내용이 같은지 나눠 본다</h3>
         <p>
-          Wire protocol 자체를 검사할 때는 frame byte가 중요할 수 있다. 하지만 UUID, timestamp, temp path, map iteration order, 자연어 문장까지 byte로 비교하면 의미 없는 실패만 늘어난다.
+          전송 규약 자체를 검사할 때는 프레임의 바이트가 중요하다. 하지만 UUID와 시각, 임시 경로, 맵을 순회하는 순서, 자연어 문장까지 바이트
+          단위로 비교하면 실제 동작이 같은데도 실패로 판정할 수 있다.
         </p>
         <p>
-          Login fixture의 semantic trace에는 tool name·canonical arguments, permission result, edit target, diff digest, test exit code, turn exit state를 남기고, 비결정적 field는 미리 정의한 normalizer로 바꾼다.
+          로그인 사례에서 실행 내용을 비교하려면 도구 이름과 표기를 통일한 인수, 실행 허가 여부(permission result)를 기록한다. 수정
+          대상과 변경 내역의 요약값, 테스트 종료 코드와 대화가 끝난 상태도 남긴다. 실행할 때마다 달라지는 값은 미리 정해 둔 규칙으로 표기를
+          맞춘다.
         </p>
         <p>
-          자연어 final response는 필수 evidence를 담았는지, 성공·실패를 정확히 말하는지를 구조적으로 검사할 수 있다. 다만 단어 순서가 같다고 patch 품질이 좋아지지는 않으며, 문장이 달라도 같은 diff와 test evidence를 정확히 보고하면 deterministic host contract는 지켜진 것이다.
+          최종 응답에 필요한 근거가 들어 있는지, 성공과 실패를 정확히 알려 주는지 확인할 수 있다. 단어 순서가 같다고 수정의 품질까지 좋아지지는
+          않는다. 표현이 달라도 같은 변경 내역과 테스트 결과를 정확히 보고했다면 실행 프로그램에 요구한 규칙은 지킨 셈이다.
         </p>
       </div>
 
@@ -224,7 +233,7 @@ export default function ParityHarness() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Semantic quality는 fixture 밖의 반례로 검사한다</h3>
+        <h3>정해 둔 사례 밖에서도 제대로 동작할까</h3>
         <p>
           Login patch가 정말 유효한지 보려면 expired token, malformed response, concurrent refresh, network timeout처럼 scripted happy path에 없던 case를 더하고 기존 인증 test 전체를 돌려야 한다.
         </p>
@@ -232,22 +241,25 @@ export default function ParityHarness() {
           Patch가 authentication check를 통째로 우회했다면 fixture 하나의 401은 사라져도 보안 품질은 나빠진 것이다. 그래서 deterministic parity receipt와 semantic evaluation report는 별도 artifact로 남긴다.
         </p>
         <p>
-          Release decision은 두 결과를 함께 본다. Host contract mismatch는 regression이므로 먼저 고치고, semantic slice가 나빠졌다면 원인과 영향 범위를 조사한다.
+          배포 여부를 결정할 때는 두 결과를 함께 본다. 실행 프로그램이 약속한 동작과 다르게 작동하면 먼저 그 문제를 고친다. 특정 유형의 작업에서
+          답변 품질이 나빠졌다면 원인과 영향 범위를 조사한다.
         </p>
         <p>
           Live provider canary에서는 protocol drift와 latency를 관찰하되 secret을 fixture에 복사하지 않는다. 실패하면 pinned binary와 permission·runtime config, fixture·normalizer를 한 묶음으로 rollback할 수 있어야 한다.
         </p>
         <p>
-          이관이나 큰 refactor 앞뒤로는 base와 candidate의 Rust·Python full commit SHA, fixture·normalizer version, workspace digest, 같은 request와 permission config를 고정한 paired run을 남긴다.
+          코드를 다른 환경으로 옮기거나 구조를 크게 바꿀 때는 변경 전후에 같은 요청과 권한 설정(permission config)을 써서 실행한
+          결과를 한 쌍으로 남긴다. 기존 버전과 새 버전의 Rust 및 Python 커밋 SHA 전체, 시험 자료와 표기 변환 프로그램의 버전, 작업
+          공간의 요약값도 함께 기록한다.
         </p>
         <p>
-          의도한 차이는 snapshot만 갱신할 일이 아니라 ADR이나 compatibility note에 이유를 적고 양쪽 fixture의 expected result를 review한 뒤 함께 바꾼다.
+          의도한 차이라면 기대 결과를 갱신하기 전에 설계 결정 기록(ADR)이나 호환성 문서에 이유를 적는다. 양쪽 시험 자료의 기대 결과를 함께 검토한 뒤 바꾼다.
         </p>
         <p>
           Canary가 실제 provider contract, deny path 또는 사전 등록한 semantic slice의 acceptance threshold를 벗어나면 이전 binary·config·fixture·normalizer 조합으로 rollback한다.
         </p>
         <p>
-          두 run의 request·trace·diff·test receipt와 artifact digest는 release provenance로 보존한다.
+          두 번의 실행에서 보낸 요청과 실행 과정, 변경 내역, 테스트 결과와 결과물의 요약값을 보존한다. 나중에 어떤 근거로 배포했는지 확인할 수 있다.
         </p>
       </div>
 
@@ -255,7 +267,7 @@ export default function ParityHarness() {
         id="paper-claw-parity-harness"
         className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4"
       >
-        <p className="text-xs font-bold text-primary">근거 읽기 · Mock parity harness</p>
+        <p className="text-xs font-bold text-primary">근거 읽기 · 두 구현의 모의 실행 결과를 비교하는 프로그램</p>
         <CitationBlock
           source="ultraworkers/claw-code — pinned mock_parity_harness.rs"
           citeKey={5}
@@ -265,7 +277,7 @@ export default function ParityHarness() {
           <div className="space-y-2 font-sans">
             <p><strong>문제:</strong> Live provider와 real network만으로는 streaming·tool·permission 실패를 같은 조건에서 되풀이하기 어려워 port regression의 원인을 떼어 내기 힘들다.</p>
             <p><strong>핵심 아이디어·기여:</strong> Clean environment의 CLI를 scripted provider service에 연결하고 tool roundtrip, allow·deny, captured request를 scenario별 assertion으로 검사한다.</p>
-            <p><strong>전제·조건:</strong> 지정한 commit의 fixture와 assertion이 표현하는 behavior만 검증하며 mock service·workspace·permission mode·normalization을 고정해야 한다.</p>
+            <p><strong>전제·조건:</strong> 지정한 커밋의 시험 자료와 확인 조건으로 표현한 동작만 검증한다. 모의 서비스, 작업 공간, 권한 모드(permission mode), 표기를 맞추는 규칙은 고정한다.</p>
             <p><strong>근거 범위:</strong> 이 절의 deterministic provider, clean workspace, permission branch, structured report 패턴을 실제 test code로 뒷받침한다.</p>
             <p><strong>비주장:</strong> 이 글의 login fixture가 현재 file에 이미 있다거나, scenario 통과가 Claude Code·Codex 전체 parity, 실제 provider compatibility, patch의 semantic correctness와 보안을 증명한다는 뜻은 아니다.</p>
           </div>

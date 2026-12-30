@@ -15,13 +15,13 @@ export const bftNewArticles: Article[] = [
   },
   {
     slug: "avalanche-consensus",
-    title: "Avalanche는 작은 표본을 어떻게 한 노드의 결정으로 쌓을까요?",
+    title: "Avalanche에서 한 노드는 언제 블록을 선택할까?",
     subcategory: "bft-consensus",
     sections: [
-      { id: "overview", title: "한 poll부터 결정까지" },
-      { id: "sampling-poll", title: "두 기준이 필요한 이유" },
-      { id: "confidence", title: "연속 기억과 누적 기억" },
-      { id: "limits", title: "로컬 결정과 네트워크 경계" },
+      { id: "overview", title: "다섯 명의 응답에서 한 노드의 결정까지" },
+      { id: "sampling-poll", title: "B가 세 표를 얻을 때와 네 표를 얻을 때" },
+      { id: "confidence", title: "조사가 한 번 실패하면 어떤 기록이 남을까?" },
+      { id: "limits", title: "한 노드의 결정으로 어디까지 알 수 있을까?" },
     ],
     component: () => import("@/pages/articles/blockchain/avalanche-consensus"),
   },

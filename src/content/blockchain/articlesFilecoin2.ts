@@ -4,14 +4,14 @@ export const filecoin2Articles: Article[] = [
   /* ── 저장 증명 ── */
   {
     slug: "filecoin-proofs",
-    title: "Filecoin 저장 증명 개요: PoRep & PoSt",
+    title: "파일코인은 PoRep와 PoSt로 무엇을 확인할까?",
     subcategory: "fil-proofs",
     sections: [
-      { id: "overview", title: "Claim에서 API receipt까지" },
-      { id: "proof-profile", title: "Proof-type API router" },
-      { id: "phase-envelope", title: "Phase output envelope" },
-      { id: "verification-router", title: "Verifier proof-byte router" },
-      { id: "release-gate", title: "Stack release matrix" },
+      { id: "overview", title: "저장 증명 요청과 API 호출 기록" },
+      { id: "proof-profile", title: "증명 목적에 맞는 API" },
+      { id: "phase-envelope", title: "각 단계에서 남기는 작업 기록" },
+      { id: "verification-router", title: "원래 요청과 증명 대조" },
+      { id: "release-gate", title: "새 버전의 판정과 소요 시간" },
     ],
     component: () => import("@/pages/articles/blockchain/filecoin-proofs"),
   },
@@ -58,14 +58,14 @@ export const filecoin2Articles: Article[] = [
   /* ── 핫스토리지 ── */
   {
     slug: "filecoin-pdp",
-    title: "PDP: Proof of Data Possession (핫스토리지 검증)",
+    title: "PDP로 핫스토리지의 보관 기록을 확인하는 법",
     subcategory: "fil-hot",
     sections: [
-      { id: "overview", title: "PDP가 증명하는 범위" },
-      { id: "dataset-artifact", title: "Dataset logical-array artifact" },
-      { id: "challenge-proof", title: "Challenge·Merkle receipt" },
-      { id: "period-state", title: "Proving-period fault state" },
-      { id: "release-gate", title: "Contract·provider release gate" },
+      { id: "overview", title: "PDP 보관 기록이 알려 주는 범위" },
+      { id: "dataset-artifact", title: "조각 순서와 전체 번호" },
+      { id: "challenge-proof", title: "검사할 번호와 머클 경로" },
+      { id: "period-state", title: "기간별 성공과 누락 기록" },
+      { id: "release-gate", title: "제공자와 계약의 기록 대조" },
     ],
     component: () => import("@/pages/articles/blockchain/filecoin-pdp"),
   },

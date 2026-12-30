@@ -41,13 +41,13 @@ export const filecoin3Articles: Article[] = [
   },
   {
     slug: "drand",
-    title: "DRAND: 분산 랜덤 비콘",
+    title: "drand로 추첨에 쓸 공개 난수 확인하기",
     subcategory: "fil-theory",
     sections: [
-      { id: "overview", title: "Threshold beacon 전체 지도" },
-      { id: "threshold-round", title: "Threshold BLS round" },
-      { id: "verification", title: "Chain·round verification" },
-      { id: "release", title: "Consumer release gate" },
+      { id: "overview", title: "다섯 노드 중 셋이 참여하는 42회차 추첨" },
+      { id: "threshold-round", title: "부분 서명 세 개가 모이는 과정" },
+      { id: "verification", title: "체인과 회차, 서명과 난수 확인" },
+      { id: "release", title: "약속한 회차와 추첨 기록" },
     ],
     component: () => import("@/pages/articles/blockchain/drand"),
   },

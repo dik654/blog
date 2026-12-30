@@ -1498,4 +1498,46 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "comparison" },
     ],
   },
+  "filecoin-pdp": {
+    scenes: [
+      { target: "overview" },
+      { target: "dataset-artifact" },
+      { target: "challenge-proof" },
+      { target: "period-state" },
+      { target: "release-gate" },
+    ],
+  },
+  "filecoin-proofs": {
+    scenes: [
+      { target: "overview" },
+      { target: "proof-profile" },
+      { target: "phase-envelope" },
+      { target: "verification-router" },
+      { target: "release-gate" },
+    ],
+  },
+  "avalanche-consensus": {
+    scenes: [
+      { target: "overview" },
+      { target: "sampling-poll" },
+      { target: "confidence" },
+      { target: "limits" },
+    ],
+  },
+  "expected-consensus": {
+    scenes: [
+      { target: "overview" },
+      { target: "sortition" },
+      { target: "tipset-weight" },
+      { target: "release" },
+    ],
+  },
+  "drand": {
+    scenes: [
+      { target: "overview" },
+      { target: "threshold-round" },
+      { target: "verification" },
+      { target: "release" },
+    ],
+  },
 };

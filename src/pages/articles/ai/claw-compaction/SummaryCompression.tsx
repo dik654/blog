@@ -49,19 +49,14 @@ export default function SummaryCompression() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          이름만 보면 <code>compact_session</code>이 이 module을 불러 두 번째
-          semantic compression을 할 것 같지만, pinned source는 그렇지 않다.{" "}
-          <code>summary_compression.rs</code>는 text를 line 단위로 정규화하고
-          중복을 없앤 뒤 prefix priority와 문자 예산으로 일부 line을 고르는 독립
-          helper다.
+          이름만 보면 <code>compact_session</code>이 요약의 의미를 다시 압축할 때 이 모듈을 호출할 듯하다. 그러나 이 버전의 <code>summary_compression.rs</code>에는 독립적으로 쓰는 보조 함수가 있다. 줄마다 표기를 통일하고 중복을 없앤 뒤 줄 앞의 문구와 남은 글자 수에 따라 일부를 고른다.
         </p>
         <p>
-          Runtime의 <code>compact_session</code> 호출 경로에는 연결되어
-          있지 않고 <code>SummaryCompressor</code>라는 class도 없다.
+          실행 중에 <code>compact_session</code>이 이 함수를 부르는 경로는 없다. <code>SummaryCompressor</code>라는 클래스도 없다.
         </p>
         <p>
-          이름만의 문제가 아니다. helper가 줄인 결과는 더 짧고 재현 가능하지만 “최신 login test 실패가 더 중요하다”는 뜻은 알아듣지 못한다.
-          그러니 actual source가 보장하는 것과 compaction fidelity를 위해 설계할 검증은 나눠 읽어야 한다.
+          이 함수는 같은 입력을 주면 매번 같은 방식으로 글을 줄인다. 하지만 최근의 로그인 테스트 실패가 더 중요한 정보인지까지 판단하지는 못한다.
+          실제 코드가 남기는 정보와 요약에 꼭 필요한 정보가 같은지 별도로 확인해야 한다.
         </p>
       </div>
 
@@ -70,12 +65,9 @@ export default function SummaryCompression() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>실제 helper의 기본 예산과 처리 순서</h3>
+        <h3>줄을 고르는 함수의 기본 설정과 처리 순서</h3>
         <p>
-          Default snapshot은 전체 1,200자, 최대 24개 line, line당 160자다.
-          여기서 <strong>char budget</strong>은 model token budget과 다르다.
-          Unicode 문자, tokenizer와 chat template에 따라 같은 1,200자도 token 수가
-          달라지므로, 이 값만으로 provider request가 들어간다고 보장할 수 없다.
+          기본 설정은 전체 1,200자, 최대 24줄, 한 줄에 160자다. 여기서 제한하는 것은 <strong>글자 수</strong>다. 유니코드 문자와 토크나이저, 대화 양식에 따라 같은 1,200자라도 토큰 수가 달라진다. 따라서 글자 수를 지켰다고 해서 모델의 입력 한도에 꼭 들어맞는 것은 아니다.
         </p>
       </div>
 
@@ -92,20 +84,15 @@ export default function SummaryCompression() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>작은 예제로 계산하는 normalize와 dedupe</h3>
+        <h3>공백을 정리하고 중복된 줄을 지우는 예</h3>
         <p>
-          입력에 <code>- Current work: fix login 401.</code>과 whitespace만 다른{" "}
-          <code>- Current   work: fix login 401.</code>이 함께 있으면 먼저 공백이
-          한 칸으로 정리된다. 그 뒤 lowercase key가 같아서 두 번째 line은
-          제거된다. 아주 긴 test output은 dedupe 전에 160자로 잘리고,{" "}
-          <code>- CURRENT WORK:</code>처럼 ASCII 대소문자만 다른 line도 같은 key로
-          취급한다.
+          입력에 <code>- Current work: fix login 401.</code>과 공백의 개수만 다른 <code>- Current   work: fix login 401.</code>이 함께 있다고 하자. 연속한 공백을 한 칸으로 줄이고 소문자로 바꿔 비교하면 두 줄이 같으므로 두 번째 줄은 빠진다.
         </p>
         <p>
-          반면 <code>exit=0</code>과 <code>exit=1, 401 remains</code>는 서로 다른
-          line이라 둘 다 후보가 된다. 제한된 budget에서 무엇이 먼저 들어갈지는
-          시간 순서가 아니라 아래 prefix priority가 정한다. 그래서 latest
-          failure를 반드시 남기려면 별도 typed invariant가 필요하다.
+          긴 테스트 출력은 중복을 찾기 전에 160자에서 자른다. <code>- CURRENT WORK:</code>처럼 ASCII 대소문자만 다르면 같은 줄로 취급한다.
+        </p>
+        <p>
+          반면 <code>exit=0</code>과 <code>exit=1, 401 remains</code>은 서로 다른 줄이라 둘 다 후보가 된다. 남길 공간이 부족하면 시간 순서보다 아래에 나오는 줄 앞부분의 우선순위가 먼저 작용한다. 따라서 최신 실패 기록을 반드시 남겨야 한다면 해당 항목이 보존됐는지 따로 확인해야 한다.
         </p>
       </div>
 
@@ -123,9 +110,11 @@ export default function SummaryCompression() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          selection은 priority별로 source order를 훑되, 최종 출력은 고른 line을 원래 index 순서로 정렬한다. budget 때문에 빠진 line이 있어도
-          notice를 넣을 공간이 없으면 빠졌다는 사실조차 출력되지 않을 수 있다. 이 module은 loss를 알려 주는 통계값을 돌려주지만 누락된 의미를 되살리지는
-          않는다.
+          먼저 우선순위별로 원문을 훑어 줄을 고른다. 출력할 때는 골라 둔 줄을 원래 순서로 되돌린다.
+        </p>
+        <p>
+          글자 수 제한 때문에 빠진 줄이 있어도 안내 문구를 넣을 자리마저 부족하면 빠졌다는 사실이 출력되지 않을 수 있다. 함수가 누락 통계를
+          돌려줘도 빠진 내용의 의미까지 되살릴 수는 없다.
         </p>
         <pre className="overflow-x-auto text-xs">
           {`입력
@@ -145,8 +134,8 @@ Conversation summary:
 - … 1 additional line(s) omitted.`}
         </pre>
         <p>
-          이 예에서는 whitespace collapse와 case-insensitive dedupe가 먼저 일어난다. 긴 stdout은 per-line truncate를 거쳐도 전체 char
-          budget에 들어가지 못해 빠진다. 공간이 남아 omission notice는 붙지만, 무엇이 빠졌는지를 semantic fact로 설명하지는 못한다.
+          이 예에서는 먼저 공백을 정리한 뒤 대소문자 차이를 무시하고 중복을 없앤다. 긴 표준 출력은 한 줄의 길이를 줄여도 전체 글자 수 제한을
+          넘어 빠진다. 남은 공간에 누락 안내는 들어가지만 어떤 정보가 빠졌는지까지 설명하지는 않는다.
         </p>
       </div>
 
@@ -159,7 +148,7 @@ Conversation summary:
         className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4"
       >
         <p className="text-xs font-bold text-primary">
-          근거 읽기 · Pinned line-budget helper
+          근거 읽기 · 줄 수와 글자 수를 맞추는 함수
         </p>
         <CitationBlock
           source="ultraworkers/claw-code — summary_compression.rs at b71afdd…"
@@ -168,17 +157,17 @@ Conversation summary:
           href="https://github.com/ultraworkers/claw-code/blob/b71afddae100ced324457337925a694686b8fef2/rust/crates/runtime/src/summary_compression.rs"
         >
           <div className="space-y-2 font-sans">
-            <p><strong>문제:</strong> 임의의 summary text를 제한된 문자·line budget 안에 재현 가능하게 맞출 helper가 필요하다.</p>
-            <p><strong>핵심 아이디어·기여:</strong> Source는 whitespace normalize, per-line truncate, case-insensitive dedupe, prefix priority selection과 omission 통계를 순수 함수로 제공한다.</p>
-            <p><strong>전제·조건:</strong> 링크된 commit의 ASCII prefix와 character-count budget, default 1,200/24/160 snapshot에 한정된다.</p>
-            <p><strong>근거 범위:</strong> Priority 0–3, line 선택 순서, duplicate·omitted·truncated 통계와 helper API의 실제 동작을 뒷받침한다.</p>
+            <p><strong>문제:</strong> 어떤 요약문을 받더라도 같은 규칙으로 글자 수와 줄 수를 제한할 수 있어야 한다.</p>
+            <p><strong>핵심 아이디어·기여:</strong> 같은 입력에 같은 결과를 내는 함수가 공백 정리, 긴 줄 자르기, 대소문자를 무시한 중복 제거, 앞 문구에 따른 줄 선택을 맡는다. 빠진 줄의 통계도 돌려준다.</p>
+            <p><strong>전제·조건:</strong> 링크한 커밋에서 줄 앞의 ASCII 문구와 문자 수를 기준으로 삼는 방식, 기본값 1,200/24/160을 확인했다.</p>
+            <p><strong>근거 범위:</strong> 우선순위 0–3과 줄을 고르는 순서, 중복되거나 빠지거나 잘린 줄의 통계, 함수의 입력과 반환값을 확인할 수 있다.</p>
             <p><strong>비주장:</strong> 이 파일이 <code>compact_session</code>의 semantic compressor이거나, typed fact를 이해하거나, 최신 failure·permission·effect receipt 보존을 보장한다는 뜻은 아니다.</p>
           </div>
         </CitationBlock>
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Glob health probe와 semantic fidelity 검사는 목적이 다르다</h3>
+        <h3>glob으로 작동 여부를 확인해도 요약의 의미는 알 수 없다</h3>
         <p>
           Conversation runtime은 compaction record가 있는 session을 시작할 때
           <code>glob_search</code>에 결과가 없을 pattern을 보내 tool executor가
@@ -211,7 +200,7 @@ Conversation summary:
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>배포 전에 base와 candidate를 1·3·5회 반복 비교하기</h3>
+        <h3>배포 전 기존 버전과 새 버전을 1·3·5회씩 실행해 비교한다</h3>
         <p>
           압축률만 높이는 변경은 좋은 결과처럼 보이기 쉽다. 평가에서는 현재
           운영 정책을 <strong className="whitespace-nowrap">기준안(base)</strong>으로,
@@ -220,8 +209,7 @@ Conversation summary:
           모든 외부 조건을 고정한다.
         </p>
         <p>
-          특히 compaction 직후 agent가 같은 edit를 다시 실행했는지까지 세어야
-          token 절감이 duplicate effect 비용으로 바뀌는 회귀를 잡을 수 있다.
+          특히 압축 직후 에이전트가 같은 수정을 반복한 횟수도 세어야 한다. 그래야 토큰은 줄었지만 중복 작업의 비용이 늘어난 경우를 발견할 수 있다.
         </p>
       </div>
 
@@ -239,8 +227,8 @@ Conversation summary:
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          이 평가를 통과해야 “context가 작아졌다”를 “작업을 안전하게 이어갈 수 있다”로 바꿔 말할 수 있다. source heuristic 자체는 존중하되
-          production에서는 typed lineage, exact receipt 검증과 rollback 가능한 canary를 별도 계층으로 둔다.
+          이 평가까지 통과해야 맥락을 줄인 뒤 작업을 제대로 이어 갈 수 있다고 판단할 수 있다. 실제 서비스에서는 기존 추출 규칙에 더해 요약이
+          어느 기록에서 왔는지 구조화해 남긴다. 실행 기록을 원본과 대조하고 작은 범위에 먼저 배포해 문제가 생기면 되돌릴 수 있게 한다.
         </p>
       </div>
     </section>

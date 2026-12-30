@@ -30,7 +30,7 @@ function Scene({
         id={id}
         data-viz
         data-viz-scene={id}
-        className="min-w-0 overflow-hidden border-y border-border/70 bg-background px-4 py-6 sm:px-6"
+        className="min-w-0 border-t border-border/70 bg-background px-4 pt-2 sm:px-6"
       >
         <div
           id={controls.playbackId}
@@ -186,7 +186,7 @@ export function ImbalanceDecisionViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 440 230"
+          viewBox="0 14 440 184"
           role="img"
           aria-label={labels[active]}
           className="block h-auto w-full"
@@ -204,7 +204,7 @@ export function ImbalanceDecisionViz() {
             ))}
           </g>
           <Arrow
-            x1={208}
+            x1={198}
             y1={48}
             x2={247}
             y2={48}
@@ -220,10 +220,10 @@ export function ImbalanceDecisionViz() {
             active={active === 1}
           />
           <Arrow
-            x1={333}
+            x1={334}
             y1={48}
-            x2={365}
-            y2={48}
+            x2={388}
+            y2={79}
             active={active >= 2}
             id="imb-b"
           />
@@ -308,7 +308,7 @@ export function ResamplingGeometryViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 440 230"
+          viewBox="0 12 440 198"
           role="img"
           aria-label={labels[active]}
           className="block h-auto w-full"
@@ -400,8 +400,8 @@ export function ResamplingGeometryViz() {
               strokeWidth="1.25"
             />
             <text
-              x="72"
-              y="116"
+              x="143"
+              y="101"
               textAnchor="middle"
               className="fill-primary text-[11px] sm:text-[8px] font-bold"
             >
@@ -413,7 +413,7 @@ export function ResamplingGeometryViz() {
             <path d="M405 70L300 168" stroke={accent} strokeWidth="1.25" />
             <text
               x="352"
-              y="122"
+              y="186"
               textAnchor="middle"
               className="fill-foreground text-[11px] sm:text-[8px] font-bold"
             >
@@ -449,7 +449,7 @@ export function LossSignalViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 440 230"
+          viewBox="0 13 440 210"
           role="img"
           aria-label={labels[active]}
           className="block h-auto w-full"
@@ -554,7 +554,7 @@ export function ThresholdPolicyViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 440 230"
+          viewBox="0 20 440 198"
           role="img"
           aria-label={labels[active]}
           className="block h-auto w-full"
@@ -626,8 +626,8 @@ export function ThresholdPolicyViz() {
           </text>
           <motion.g animate={{ opacity: active === 3 ? 1 : 0.08 }}>
             <rect
-              x="244"
-              y="44"
+              x="68"
+              y="37"
               width="142"
               height="42"
               rx="7"
@@ -636,16 +636,16 @@ export function ThresholdPolicyViz() {
               strokeWidth="1.25"
             />
             <text
-              x="315"
-              y="61"
+              x="139"
+              y="54"
               textAnchor="middle"
               className="fill-foreground text-[12px] sm:text-[10px] font-bold"
             >
               처리 용량 기준
             </text>
             <text
-              x="315"
-              y="75"
+              x="139"
+              y="68"
               textAnchor="middle"
               className="fill-muted-foreground text-[11px] sm:text-[9px]"
             >
@@ -670,14 +670,14 @@ export function ThresholdPolicyViz() {
           </text>
           <text
             x="55"
-            y="101"
+            y="99"
             className="fill-primary text-[11px] sm:text-[9px] font-bold"
           >
             R₊=1−p
           </text>
           <text
             x="55"
-            y="171"
+            y="147"
             className="fill-muted-foreground text-[11px] sm:text-[9px] font-bold"
           >
             R₋=9p
@@ -711,12 +711,12 @@ export function ImbalanceEvaluationViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 440 240"
+          viewBox="0 22 440 188"
           role="img"
           aria-label={labels[active]}
           className="block h-auto w-full"
         >
-          <motion.g animate={{ opacity: active <= 1 ? 1 : 0.12 }}>
+          <motion.g animate={{ opacity: active <= 1 ? 1 : 0 }}>
             {[
               ["TP 40", 42, 34],
               ["FP 10", 132, 34],
@@ -749,7 +749,7 @@ export function ImbalanceEvaluationViz() {
               </g>
             ))}
           </motion.g>
-          <motion.g animate={{ opacity: active === 1 ? 1 : 0.08 }}>
+          <motion.g animate={{ opacity: active === 1 ? 1 : 0 }}>
             <text
               x="266"
               y="60"
@@ -765,7 +765,7 @@ export function ImbalanceEvaluationViz() {
               재현율 = TP / 실제 양성 수
             </text>
           </motion.g>
-          <motion.g animate={{ opacity: active === 2 ? 1 : 0.08 }}>
+          <motion.g animate={{ opacity: active === 2 ? 1 : 0 }}>
             <rect
               x="260"
               y="38"
@@ -803,7 +803,7 @@ export function ImbalanceEvaluationViz() {
               π=.01
             </text>
           </motion.g>
-          <motion.g animate={{ opacity: active === 3 ? 1 : 0.08 }}>
+          <motion.g animate={{ opacity: active === 3 ? 1 : 0 }}>
             {[0.2, 0.4, 0.6, 0.8].map((p, i) => (
               <g key={p}>
                 <rect

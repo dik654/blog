@@ -162,7 +162,7 @@ export default function ImbalancedDataArticle() {
             </p>
           }
           formula={String.raw`R=\mathbf1[s^+>s^-],\quad C(p)=\Pr(Y=1\mid \hat p=p),\quad \hat y_\tau=\mathbf1[\hat p\ge\tau]`}
-          annotatedFormula={String.raw`\begin{aligned}R&=\underbrace{\mathbf1[s^+>s^-]}_{\text{positive가 위에 있는지 판정}}\\C(p)&=\underbrace{\Pr(Y=1\mid\hat p=p)}_{\text{같은 예측값 집단의 실제 빈도}}\\\hat y_\tau&=\underbrace{\mathbf1[\hat p\ge\tau]}_{\text{threshold를 넘어야 action 생성}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}R=\underbrace{\mathbf1[s^+>s^-]}_{\text{positive가 위에 있는지 판정}}\\[9pt]C(p)=\underbrace{\Pr(Y=1\mid\hat p=p)}_{\substack{\text{같은 예측값 집단의}\\[2pt]\text{실제 빈도}}}\\[9pt]\hat y_\tau=\underbrace{\mathbf1[\hat p\ge\tau]}_{\substack{\text{threshold를 넘어야}\\[2pt]\text{action 생성}}}\end{gathered}`}
+          annotatedFormula={String.raw`\begin{aligned}R&=\underbrace{\mathbf1[s^+>s^-]}_{\text{positive가 위에 있는지 판정}}\\C(p)&=\underbrace{\Pr(Y=1\mid\hat p=p)}_{\text{같은 예측값 집단의 실제 빈도}}\\\hat y_\tau&=\underbrace{\mathbf1[\hat p\ge\tau]}_{\text{임계값 이상이면 양성으로 판정}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}R=\underbrace{\mathbf1[s^+>s^-]}_{\text{positive가 위에 있는지 판정}}\\[9pt]C(p)=\underbrace{\Pr(Y=1\mid\hat p=p)}_{\substack{\text{같은 예측값 집단의}\\[2pt]\text{실제 빈도}}}\\[9pt]\hat y_\tau=\underbrace{\mathbf1[\hat p\ge\tau]}_{\substack{\text{임계값 이상이면}\\[2pt]\text{양성으로 판정}}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\mathbf1[s^+>s^-]`,

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import { CitationBlock } from "@/components/ui/citation-block";
 import {
@@ -5,6 +6,8 @@ import {
   AvalancheImplementationBoundaryViz,
   AvalanchePollUpdatePseudocodeViz,
   AvalanchePollTraceViz,
+  AvalancheSourceTable,
+  AvalancheThresholdViz,
 } from "./viz/ModernAvalancheConsensusViz";
 import ByzantineSampleTailViz from "./viz/ByzantineSampleTailViz";
 
@@ -12,37 +15,56 @@ export default function ModernAvalancheConsensusArticle() {
   return (
     <article className="space-y-14">
       <section id="overview" className="space-y-6">
-        <header className="space-y-3">
-          <p className="text-sm font-semibold text-primary">Avalanche Snow 상세</p>
-          <h2 className="text-3xl font-bold tracking-tight">다섯 명에게 물은 결과가 어떻게 한 노드의 결정으로 쌓일까요?</h2>
-        </header>
-        <p className="text-lg font-semibold leading-8 text-foreground/90">
-          작은 표본에서 같은 후보가 충분히 자주, 그리고 연속해서 우세한지를 반복해 묻고 그 기억을 쌓으면 한 노드의 결정에 도달합니다.
-        </p>
-        <p className="text-lg leading-8 text-foreground/90">
-          같은 자금을 쓰는 block A와 B가 동시에 보였다고 하겠습니다. 노드는 전체 validator에게 한 번에 투표를 받지 않습니다. 작은 표본을 반복해서 뽑고, 같은 후보가 threshold를 넘었는지에 따라 <code>preference</code>와 <code>confidence</code>를 바꿉니다. 아래 그림은 A를 선호하던 한 노드가 B 표본을 여러 번 관찰해 B를 local decision으로 만드는 과정을 끝까지 추적합니다.
-        </p>
-
+        <h2 className="break-keep text-3xl font-bold tracking-tight">다섯 명의 응답에서 한 노드의 결정까지</h2>
         <AvalanchePollTraceViz />
 
-        <p>
-          이 글의 작은 수치는 상태 차이를 보이기 위한 설명용 예입니다. <code>k=5</code>, <code>alphaPreference=3</code>, <code>alphaConfidence=4</code>, <code>beta=3</code>은 AvalancheGo v1.14.2의 parameter 제약 <code>K/2 &lt; AlphaPreference ≤ AlphaConfidence ≤ K</code>를 만족합니다. 같은 릴리스의 기본값은 20·15·15·20입니다.
+        <p className="text-lg leading-8 text-foreground/90">
+          같은 돈을 서로 다르게 쓰는 블록 A와 B가 한 노드에 도착했다. 둘 다 받아들일 수는 없다.
+          A를 고르려던 노드가 다섯 명에게 물었더니 네 명이 A를 골랐다.
+          다음 조사에서는 세 명이 B를 골랐다. 이 노드는 이제 B를 선호하지만 아직 결정을 내리지 않았다.
         </p>
         <p>
-          여기서 가장 중요한 구분은 한 poll의 성공, 한 노드의 local decision, network 전체의 probabilistic safety가 서로 다른 사건이라는 점입니다. 이 글은 Snow family의 상태 전이와 AvalancheGo v1.14.2의 고정 코드만 설명합니다. 특정 network의 finality 시간이나 처리량은 다루지 않습니다.
+          노드는 매번 검증자 전체의 답을 기다리는 대신 작은 표본을 새로 뽑아 현재 선택을 묻는다.
+          이때 <strong>지금 어느 후보를 선호하는가</strong>와 <strong>그 후보가 몇 번 연속으로 충분한 표를 얻었는가</strong>를 따로 적는다.
+          이 예에서는 세 표가 모이면 선호가 바뀔 수 있다. 결정하려면 같은 후보가 네 표 이상을 세 번 연속 얻어야 한다.
+        </p>
+        <p>
+          그림에서는 두 기준의 차이를 보여 주기 위해 작은 수치를 썼다(가정).
+          한 번에 묻는 인원은 <code>k=5</code>, 선호 기준은 <code>alphaPreference=3</code>이다.
+          연속 성공 기준은 <code>alphaConfidence=4</code>, 결정까지 필요한 연속 횟수는 <code>beta=3</code>이다.
+        </p>
+        <p>
+          이 값들은 AvalancheGo v1.14.2의 조건 <code>K/2 &lt; AlphaPreference ≤ AlphaConfidence ≤ K</code>를 만족한다.
+          같은 순서로 이 버전의 기본값을 적으면 20·15·15·20이다. 기본 설정에서는 두 기준이 모두 15표다.
+        </p>
+        <p>
+          한 번 표를 모은 결과에서 한 노드의 결정까지는 이 기록으로 따라갈 수 있다.
+          네트워크 전체가 서로 어긋난 결정을 피할 확률을 알려면 별도의 가정이 필요하다.
+          여기서는 Snow 계열의 규칙과 AvalancheGo v1.14.2 코드만 살핀다. 특정 네트워크의 확정 시간이나 처리량은 다루지 않는다.
         </p>
       </section>
 
       <section id="sampling-poll" className="space-y-6">
-        <header className="space-y-2">
-          <p className="text-sm font-semibold text-primary">01 · 한 번의 표본</p>
-          <h2 className="break-keep text-2xl font-bold">같은 표를 보고도 선호 후보와 연속 횟수가 다르게 바뀌는 이유는 무엇일까요?</h2>
-        </header>
+        <h2 className="break-keep text-2xl font-bold">B가 세 표를 얻을 때와 네 표를 얻을 때</h2>
+        <AvalancheThresholdViz />
+
         <p>
-          AvalancheGo v1.14.2에는 하나의 <code>alpha</code>가 아니라 두 threshold가 있습니다. 같은 choice가 <code>AlphaPreference</code> 이상이면 내부 preference를 바꿀 수 있고, <code>AlphaConfidence</code> 이상이어야 연속 confidence를 올립니다.
+          표본을 뽑아 한 번 묻고 받은 답을 세는 과정을 조사(poll)라고 한다.
+          첫 그림의 세 번째 장면에서 B는 3표, A는 1표를 얻었다. 한 명은 제때 답하지 않았다.
+          답이 없던 한 자리를 A나 B의 표로 세지 않는다.
         </p>
         <p>
-          따라서 B가 3표를 얻은 세 번째 장면에서는 preference는 바뀌지만 confidence는 0입니다. 응답이 늦은 validator는 자동으로 반대 vote가 되지 않습니다. 집계된 수가 threshold에 못 미치면 unsuccessful poll처럼 counter가 초기화됩니다.
+          B는 선호 기준(<code>AlphaPreference</code>)인 3표를 채웠다.
+          그래서 노드가 내부에 기록한 선호 후보(<code>preference</code>)는 A에서 B로 바뀐다.
+          하지만 연속 성공 기준(<code>AlphaConfidence</code>)인 4표에 못 미쳐 연속 횟수(<code>confidence</code>)는 0이다.
+        </p>
+        <p>
+          다음 조사에서 B가 4표를 받으면 이번에는 두 기준을 모두 충족한다. 노드는 B를 계속 선호하고 첫 성공을 기록한다.
+          반대로 두 후보가 모두 3표에 못 미치면 기존 선호를 유지하면서 연속 횟수를 0으로 돌린다.
+        </p>
+        <p>
+          답을 세는 규칙만으로는 매번 누가 표본에 들어가는지 알 수 없다.
+          한 번 뽑은 표본의 구성과 여러 번 조사한 뒤의 결정은 범위를 나눠서 봐야 한다.
         </p>
 
         <ByzantineSampleTailViz />
@@ -75,105 +97,118 @@ export default function ModernAvalancheConsensusArticle() {
 
         <div id="paper-avalanchego-parameters">
           <CitationBlock source="AvalancheGo v1.14.2 · snowball/parameters.go" citeKey={1} type="code" href="https://github.com/ava-labs/avalanchego/blob/v1.14.2/snow/consensus/snowball/parameters.go">
-            <p><strong>문제:</strong> 잘못된 sample·preference·confidence·finalization threshold 조합을 초기화 전에 거절해야 합니다.</p>
-            <p><strong>구현:</strong> <code>K/2 &lt; AlphaPreference ≤ AlphaConfidence ≤ K</code>와 <code>0 &lt; ConcurrentRepolls ≤ Beta</code> 등을 검사합니다.</p>
-            <p><strong>전제:</strong> v1.14.2 tag가 가리키는 commit <code>6e5acf909c7a16b991142d6b3979bac5699bdb68</code>에 고정합니다.</p>
-            <p><strong>말하지 않는 것:</strong> Parameter가 유효하다는 사실만으로 sampler가 공정하거나 network safety가 증명되지는 않습니다.</p>
+            <p>표 수와 연속 횟수의 조합이 유효한지 초기화 전에 확인한다.</p>
+            <p><code>K/2 &lt; AlphaPreference ≤ AlphaConfidence ≤ K</code>와 <code>0 &lt; ConcurrentRepolls ≤ Beta</code>를 검사한다.</p>
+            <p>기본값과 검사 조건은 v1.14.2가 가리키는 커밋 <code className="break-all">6e5acf909c7a16b991142d6b3979bac5699bdb68</code>에서 확인할 수 있다.</p>
+            <p>설정 검사를 통과해도 표본 추출이 공정한지, 네트워크가 안전한지는 따로 확인해야 한다.</p>
           </CitationBlock>
         </div>
       </section>
 
       <section id="confidence" className="space-y-6">
-        <header className="space-y-2">
-          <p className="text-sm font-semibold text-primary">02 · 두 종류의 기억</p>
-          <h2 className="break-keep text-2xl font-bold">실패 한 번은 무엇을 지우고 무엇을 남길까요?</h2>
-        </header>
-
+        <h2 className="break-keep text-2xl font-bold">조사가 한 번 실패하면 어떤 기록이 남을까?</h2>
         <AvalancheImplementationBoundaryViz />
 
         <p>
-          Snowflake의 <code>confidence</code>는 같은 preference가 <code>AlphaConfidence</code>를 연속으로 넘은 횟수입니다. Preference가 바뀌거나 poll이 threshold에 못 미치면 0으로 돌아갑니다. <code>beta</code>에 닿으면 그 로컬 상태를 잠급니다. A 성공·A 성공·실패·A 성공을 합계 세 번으로 세면 안 되는 이유입니다.
+          B가 4표를 얻은 다음에 B 두 표와 A 한 표만 도착했다. 어느 쪽도 3표를 채우지 못했다.
+          그 뒤 B가 4표, 4표, 5표를 받았다면 언제 결정할까? 답은 마지막 5표를 받았을 때다.
         </p>
         <p>
-          Snowball은 각 choice가 <code>AlphaPreference</code>를 넘은 poll 수를 <code>preferenceStrength</code>에 계속 더합니다. 새 choice의 strength가 기존 최댓값보다 클 때만 외부 preference를 바꾸므로, 동률에서는 이전 preference가 남습니다. 누적 strength는 preference의 관성을 만들지만 finalization counter를 대신하지 않습니다.
+          <strong>Snowflake</strong>는 같은 후보가 연속 성공 기준을 충족한 횟수를 센다.
+          선호가 바뀌면 이전 후보의 횟수를 지우고, 새 후보가 그 자리에서 4표를 받았다면 1부터 센다.
+          기준에 못 미치면 0이 된다. A 성공, A 성공, 실패, A 성공이라면 마지막 기록은 1이다.
+        </p>
+        <p>
+          <strong>Snowball</strong>은 후보마다 선호 기준을 채운 조사 횟수(<code>preferenceStrength</code>)도 누적한다.
+          첫 조사에서 A가 4표, 다음 조사에서 B가 3표를 얻으면 둘 다 한 번씩이다.
+          동률일 때는 기존 선호를 유지하므로 밖에서 보이는 선택은 여전히 A다.
+          그다음 B가 4표를 받으면 B가 누적 횟수에서 2 대 1로 앞선다. 그때 선호가 B로 바뀐다.
+        </p>
+        <p>
+          조사가 한 번 실패해도 A 1회와 B 2회는 남는다. 이후 B가 세 번 연속 성공하면 누적 횟수는 A 1회와 B 5회다.
+          누적 횟수가 5회여도 결정을 내리려면 연속 기록이 <code>beta</code>에 닿아야 한다.
         </p>
 
         <AvalanchePollUpdatePseudocodeViz />
 
         <p>
-          구현 이름도 구분해야 합니다. AvalancheGo v1.14.2의 <code>chains/manager.go</code>는 Snowman consensus를 만들 때 <code>Topological&#123;Factory: snowball.SnowflakeFactory&#125;</code>를 사용합니다.
+          그럼 실제 노드는 두 방식 중 무엇을 쓸까? AvalancheGo v1.14.2의 <code>chains/manager.go</code> 930~934행에서
+          Snowman을 구성할 때 넘기는 값은 <code className="wrap-anywhere">Topological&#123;Factory: snowball.SnowflakeFactory&#125;</code>다.
+          같은 패키지에 Snowball 구현도 있지만 이 경로에서는 <code>SnowballFactory</code>를 쓰지 않는다.
         </p>
-        <p>
-          같은 package에 Snowball 구현이 존재한다고 해서 해당 manager 경로가 <code>SnowballFactory</code>를 쓴다고 말할 수는 없습니다. 위 두 열은 프로토콜 계보의 차이를 이해하기 위한 비교입니다.
-        </p>
+
+        <AvalancheSourceTable />
 
         <div id="paper-avalanche-family">
           <CitationBlock source="Team Rocket · Scalable and Probabilistic Leaderless BFT Consensus through Metastability" citeKey={2} href="https://arxiv.org/abs/1906.08936">
-            <p><strong>문제:</strong> 전체 참여자의 all-to-all vote 없이 Byzantine 환경에서 합의에 가까워지는 protocol family가 필요합니다.</p>
-            <p><strong>기여:</strong> Repeated random subsampling과 metastability를 바탕으로 Slush·Snowflake·Snowball·Avalanche 구성을 제시합니다.</p>
-            <p><strong>전제:</strong> 논문이 명시한 sampling, Byzantine fraction과 network scheduler model 안에서 읽습니다.</p>
-            <p><strong>말하지 않는 것:</strong> 논문 실험의 처리량과 지연이 현재 모든 Avalanche network 또는 설정에서 그대로 나온다는 뜻은 아닙니다.</p>
+            <p>검증자 모두가 서로 투표를 주고받지 않고도 비잔틴 장애가 있는 환경에서 합의에 다가갈 수 있을까?</p>
+            <p>Team Rocket은 작은 무작위 표본을 반복해서 뽑을 때 한쪽 선호가 굳어지는 준안정성(metastability)을 이용한다.</p>
+            <p>논문은 Slush에서 Snowflake와 Snowball을 거쳐 Avalanche에 이르는 구성을 제시한다.</p>
+            <p>분석은 논문이 가정한 표본 추출 방식과 비잔틴 참여자 비율, 메시지 전달 순서에 한정된다. 실험에서 나온 처리량이나 지연을 모든 Avalanche 네트워크와 설정에 적용할 수 없다.</p>
           </CitationBlock>
         </div>
 
         <div id="paper-avalanchego-snow-state">
           <CitationBlock source="AvalancheGo v1.14.2 · binary Snowflake와 Snowball" citeKey={3} type="code" href="https://github.com/ava-labs/avalanchego/tree/v1.14.2/snow/consensus/snowball">
-            <p><strong>문제:</strong> 같은 poll 결과가 연속 confidence와 누적 preference를 서로 다른 규칙으로 갱신해야 합니다.</p>
-            <p><strong>구현:</strong> <code>binary_snowflake.go</code>는 reset·increment·finalize를, <code>binary_snowball.go</code>는 choice별 strength와 lazy tie preference를 구현합니다.</p>
-            <p><strong>전제:</strong> Engine이 이미 choice별 poll count를 올바르게 집계해 전달했다고 가정합니다.</p>
-            <p><strong>말하지 않는 것:</strong> 이 로컬 state object가 sampling, network delivery, block validity와 chain acceptance 전체를 수행하지는 않습니다.</p>
+            <p>같은 조사 결과를 받아도 연속 성공 횟수와 후보별 누적 횟수는 다르게 갱신한다.</p>
+            <p><code>binary_snowflake.go</code>에서 연속 횟수를 지우거나 올리는 조건과 결정을 내리는 조건을 볼 수 있다.</p>
+            <p><code>binary_snowball.go</code>는 후보별 누적 횟수를 기록하고 동률이면 기존 선호를 유지한다.</p>
+            <p>두 파일은 엔진이 후보별 표 수를 정확히 집계했다고 가정한다. 표본 추출과 메시지 전달, 블록 검증과 체인 수락은 별도 절차다.</p>
           </CitationBlock>
         </div>
 
         <div id="paper-avalanchego-snowman-factory">
           <CitationBlock source="AvalancheGo v1.14.2 · Snowman factory wiring" citeKey={4} type="code" href="https://github.com/ava-labs/avalanchego/blob/v1.14.2/chains/manager.go#L930-L934">
-            <p><strong>문제:</strong> Node가 실제 linear-chain consensus 구현을 어떤 local choice state와 연결하는지 확인해야 합니다.</p>
-            <p><strong>구현:</strong> v1.14.2 manager는 Snowman의 <code>Topological</code> consensus에 <code>SnowflakeFactory</code>를 주입합니다.</p>
-            <p><strong>근거 범위:</strong> 이 고정 릴리스의 manager wiring에만 해당합니다.</p>
-            <p><strong>말하지 않는 것:</strong> 다른 릴리스·다른 chain engine이나 논문의 Snowball construction이 불필요하다는 뜻은 아닙니다.</p>
+            <p>블록을 한 줄로 잇는 Snowman이 후보를 고를 때 어떤 구현을 쓰는지 확인한다.</p>
+            <p>v1.14.2의 관리자는 <code>Topological</code>에 <code>SnowflakeFactory</code>를 넘긴다.</p>
+            <p>이 근거는 해당 버전의 관리자에 한정된다. 다른 버전이나 체인 엔진에서도 같은 구현을 쓴다고 단정하거나 논문의 Snowball 구성이 불필요하다고 결론 내릴 수 없다.</p>
           </CitationBlock>
         </div>
       </section>
 
       <section id="limits" className="space-y-6">
-        <header className="space-y-2">
-          <p className="text-sm font-semibold text-primary">03 · 결정의 경계</p>
-          <h2 className="break-keep text-2xl font-bold">한 노드가 결정을 내리면 네트워크 전체도 끝난 걸까요?</h2>
-        </header>
-
+        <h2 className="break-keep text-2xl font-bold">한 노드의 결정으로 어디까지 알 수 있을까?</h2>
         <AvalancheDecisionBoundaryViz />
 
         <p>
-          Safety는 두 정직한 노드가 상충하는 값을 결정하지 않는 성질입니다. Liveness는 필요한 network 조건이 성립할 때 정직한 노드가 결국 결정을 만드는 성질입니다. 한 노드의 confidence가 beta에 닿았다는 기록만으로 두 성질을 직접 관찰할 수는 없습니다.
+          마지막 조사에서 B가 5표를 얻었다. 연속 횟수가 3에 닿아 이 노드는 B로 결정했고 이제 그 선택을 바꾸지 않는다.
+          다른 노드가 무엇을 결정했고 아직 결정을 기다리는 노드가 있는지는 여기서 보이지 않는다.
         </p>
         <p>
-          두 성질을 판단하려면 Byzantine stake 비율, stake-weighted sampling, sample 사이의 상관, message delay와 omission을 포함한 model이 함께 필요합니다.
+          정직한 두 노드가 서로 상충하는 결정을 내리지 않는 성질을 안전성(safety)이라고 한다.
+          필요한 통신 조건을 갖추면 정직한 노드가 결국 결정을 내리는 성질은 진행성(liveness)이다.
+          두 성질을 판단할 때는 비잔틴 참여자의 지분 비율과 지분에 따른 표본 추출 방식, 표본 간 상관관계를 함께 본다.
+          메시지가 늦거나 빠지는 조건도 중요하다.
         </p>
         <p>
-          실패 동작도 나눠 봐야 합니다. AlphaPreference에 못 미친 poll은 confidence를 0으로 돌리지만 기존 preference와 Snowball strength를 지우지 않습니다. Preference threshold는 넘고 confidence threshold에는 못 미친 poll은 preference를 바꿀 수 있어도 streak를 늘리지 않습니다.
+          가령 통신이 끊겨 어느 후보도 세 표를 받지 못하면 연속 횟수만 0으로 돌아간다.
+          선호와 Snowball의 누적 횟수는 남는다. 세 표만 모이면 선호가 바뀔 수 있어도 연속 횟수는 늘지 않는다.
+          이런 상황이 계속되면 노드는 결정을 미룬 채 멈출 수 있다.
         </p>
         <p>
-          Partition이나 응답 부족이 계속되면 노드는 충돌 값을 억지로 정하지 않습니다. Confidence가 beta에 도달하지 못한 채 진행을 멈출 수 있습니다.
-        </p>
-        <p>
-          현재 Avalanche 문서에서 Primary Network의 P·C·X Chain은 linear Snowman 계열로 설명됩니다. X-Chain의 과거 Avalanche DAG engine은 2023년 Cortina upgrade 뒤 Primary Network에서 더 이상 사용하지 않는 역사적 경로입니다.
-        </p>
-        <p>
-          그러므로 “Avalanche 합의”라는 이름을 보았을 때 논문의 DAG, Snowball building block, 현재 Snowman chain engine을 한 프로그램으로 합치지 않아야 합니다.
+          공식 문서에 따르면 주 네트워크(Primary Network)의 P·C·X 체인은 블록을 한 줄로 잇는 Snowman 계열을 쓴다.
+          X-Chain이 쓰던 Avalanche DAG 엔진은 2023년 Cortina 업그레이드 이후 주 네트워크에서 쓰지 않는다.
+          논문에서 여러 기록의 관계를 그래프로 표현한 DAG, 후보별로 선호를 누적하는 Snowball, 체인을 잇는 Snowman은 맡은 일이 다르다.
         </p>
 
         <div id="paper-avalanche-current-consensus">
           <CitationBlock source="Avalanche Builder Hub · Consensus Protocols" citeKey={5} href="https://build.avax.network/docs/nodes/architecture/consensus">
-            <p><strong>문제:</strong> Snow family의 개념과 현재 Primary Network에서 쓰는 linear consensus 경로를 구분해야 합니다.</p>
-            <p><strong>공식 설명:</strong> Snowman은 P·C·X Chain과 대부분의 Avalanche L1에서 쓰이며, X-Chain의 DAG engine은 Cortina 이후 역사적 호환 경로로 남아 있습니다.</p>
-            <p><strong>근거 범위:</strong> 문서가 설명하는 현재 network architecture와 protocol 계보입니다.</p>
-            <p><strong>말하지 않는 것:</strong> 모든 L1의 정확한 parameter, 릴리스 wiring, finality 지연이 같다는 뜻은 아닙니다.</p>
+            <p>Snow 계열의 구성과 주 네트워크에서 쓰는 합의 방식을 구분한다.</p>
+            <p>공식 문서는 P·C·X 체인과 대부분의 Avalanche L1이 Snowman을 쓴다고 설명한다. X-Chain의 예전 DAG 엔진은 Cortina 이후 호환을 위한 경로로 남았다.</p>
+            <p>이 설명으로 모든 L1의 설정, 버전별 구현이나 확정 지연이 같다고 볼 수 없다.</p>
           </CitationBlock>
         </div>
 
         <p>
-          이제 전체 지도에는 다음 사실을 되돌려 놓을 수 있습니다. Snow 계열의 핵심은 “작은 표본을 쓴다”가 아니라, 표본 결과가 preference와 연속 confidence를 서로 다른 state로 갱신하고, 이 로컬 상태 전이가 명시된 network model 아래에서 probabilistic safety로 이어진다는 점입니다. 제품의 parameter 변경·장애 주입·rollback 판단은 별도의 실무 글에서 다룹니다.
+          한 번의 응답이 선호와 연속 기록을 어떻게 바꾸는지 알면 한 노드가 B를 고른 이유를 설명할 수 있다.
+          그 판단이 전체 합의로 이어지는 조건은 <Link to="/cs/blockchain/bft-theory">비잔틴 장애와 합의</Link>에서 살핀다.
+          실제 서비스의 설정 변경과 장애 주입, 이전 버전으로 되돌리는 절차는 여기서 다루지 않는다.
         </p>
+        <ul>
+          <li>B가 3표를 얻고 한 명이 답하지 않았다면 연속 기록은 얼마일까? (답: 2절)</li>
+          <li>B가 4표를 얻은 직후 조사가 실패하면 어떤 기록이 남을까? (답: 3절)</li>
+          <li>한 노드가 B로 결정했을 때 다른 노드의 상태도 알 수 있을까? (답: 4절)</li>
+        </ul>
       </section>
     </article>
   );

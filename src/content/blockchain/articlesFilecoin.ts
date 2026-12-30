@@ -17,13 +17,13 @@ export const filecoinArticles: Article[] = [
   },
   {
     slug: "expected-consensus",
-    title: "Expected Consensus",
+    title: "Filecoin은 어느 기록을 고를까? (Expected Consensus)",
     subcategory: "fil-overview",
     sections: [
-      { id: "overview", title: "전체 흐름" },
-      { id: "sortition", title: "확률 선출" },
-      { id: "tipset-weight", title: "후보와 head" },
-      { id: "release", title: "재구성과 F3" },
+      { id: "overview", title: "5 FIL 송금이 기록에 보이면 확정된 걸까?" },
+      { id: "sortition", title: "저장 기여도가 10%이면 몇 번 당첨될까?" },
+      { id: "tipset-weight", title: "어떤 블록을 묶고 어느 갈래를 고를까?" },
+      { id: "release", title: "선택이 바뀌면 송금 기록은 어떻게 될까?" },
     ],
     component: () => import("@/pages/articles/filecoin/expected-consensus"),
   },

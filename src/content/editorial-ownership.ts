@@ -15399,30 +15399,30 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "expected-consensus": {
-    title: "Filecoin EC sortition·tipset·weighted head 글이 소유하는 범위",
+    title: "Filecoin에서 블록을 제안하고 기록을 선택하는 과정",
     owns: [
-      "QAP 비례 Poisson win count와 compatible tipset candidate",
-      "Full block validation 뒤 EC chain-weight head selection",
+      "유효 저장 기여도에 따른 포아송 추첨과 부모가 같은 블록의 팁셋 구성",
+      "블록 검증 후 누적 무게로 현재 체인을 고르는 과정",
     ],
     reuses: [
       {
-        label: "Fork choice와 finality",
+        label: "갈래 선택과 확정의 차이",
         href: "/cs/blockchain/consensus-comparison",
       },
-      { label: "F3 finalized prefix", href: "/cs/blockchain/filecoin-f3" },
+      { label: "F3가 확정한 구간", href: "/cs/blockchain/filecoin-f3" },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "EC semantics는 Filecoin spec, exact win/weight 산술은 Lotus v1.36.2 source에 귀속한다.",
+        rule: "EC의 규칙은 Filecoin 명세에서, 당첨 횟수와 무게의 정수 계산은 Lotus v1.38.3 코드에서 확인한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Invalid-heavy branch·incompatible tipset·reorg에서 validation receipt와 head transition을 재생한다.",
+        rule: "무겁지만 유효하지 않은 갈래와 함께 묶을 수 없는 블록을 구분한다. 체인을 재구성할 때는 검증 결과와 선택 변경 기록을 다시 살핀다.",
       },
       {
         kind: "project-claim",
-        rule: "EC head를 irreversible finality나 F3 certificate로 표현하지 않는다.",
+        rule: "EC가 선택한 끝과 F3 인증서가 확정한 구간을 구분한다.",
       },
     ],
   },
@@ -16051,33 +16051,33 @@ export const EDITORIAL_BOUNDARIES = {
   },
   "filecoin-proofs": {
     title:
-      "rust-fil-proofs proof-type·phase·verification stack 글이 소유하는 범위",
+      "rust-fil-proofs에서 증명 종류와 실행 단계, 검증 기록을 구분하는 방법",
     owns: [
-      "PoRep·WindowPoSt·WinningPoSt API router와 typed phase-output envelope",
-      "Expected statement·proof-byte verification router와 stack release gate",
+      "PoRep·WindowPoSt·WinningPoSt의 함수 선택과 자료형별 작업 기록",
+      "원래 요청과 증명 바이트를 검증하고 운영에 쓸 버전을 고르는 기준",
     ],
     reuses: [
       {
-        label: "Storage-proof claim decomposition",
+        label: "저장 증명으로 확인할 수 있는 범위",
         href: "/cs/blockchain/pos-theory",
       },
       {
-        label: "Filecoin GPU phase artifact chain",
+        label: "파일코인의 GPU 작업에서 단계별 결과를 연결하는 방법",
         href: "/cs/gpu/filecoin-gpu-proofs#phase-chain",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "API·phase·verification 동작은 rust-fil-proofs commit d451d23와 Filecoin spec commit a950028에 귀속한다.",
+        rule: "API 호출과 단계별 실행, 검증 동작은 rust-fil-proofs 커밋 d451d23과 Filecoin 명세 커밋 a950028에서 확인한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Claim/profile/input/cache generation을 고정하고 independent verification 뒤 stage·end-to-end·queue를 측정한다.",
+        rule: "증명 목적과 설정, 입력, 캐시 세대를 고정한다. 독립 검증을 마치고 단계별 시간, 전체 소요 시간과 대기 시간을 확인한다.",
       },
       {
         kind: "project-claim",
-        rule: "API 존재를 current network activation·deadline inclusion·retrieval SLA나 고정 speedup으로 확대하지 않는다.",
+        rule: "API가 있다는 사실로 현재 네트워크에서의 활성 여부와 마감 내 포함, 파일 전달 SLA, 일정한 성능 개선 폭을 판단할 수 없다.",
       },
     ],
   },
@@ -16138,10 +16138,10 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "filecoin-pdp": {
-    title: "PDP dataset·challenge·period contract 글이 소유하는 범위",
+    title: "PDP의 보관 기록과 기간별 판정",
     owns: [
-      "Ordered pieces의 logical-array dataset artifact와 sampled Merkle proof receipt",
-      "PDP proving-period success/fault state와 contract-provider release gate",
+      "조각을 등록 순서대로 이어 매긴 리프 번호와 표본의 머클 증명 영수증",
+      "기간별 성공과 누락, 제공자와 계약의 기록이 맞는지 확인하는 과정",
     ],
     reuses: [
       {
@@ -16149,22 +16149,22 @@ export const EDITORIAL_BOUNDARIES = {
         href: "/cs/blockchain/pos-theory#por",
       },
       {
-        label: "Storage proof service boundary",
+        label: "저장 증명으로 확인할 수 있는 범위",
         href: "/cs/blockchain/pos-theory#overview",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Contract semantics는 FilOzone PDP v3.5.0 commit 4d6b30f, provider integration은 Curio v1.29.0 commit 409a2ab에 각각 귀속한다.",
+        rule: "계약의 동작은 FilOzone PDP v3.5.0 커밋 4d6b30f에서, 제공자 연동은 Curio v1.29.0 커밋 409a2ab에서 확인한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Dataset revision·seed·period·ABI를 고정하고 local/on-chain parity, deadline·reorg·retry를 재생한다.",
+        rule: "데이터 묶음의 버전과 시드, 기간과 ABI를 고정한다. 로컬 기록과 체인 기록을 대조하고 마감, 체인 재구성과 재시도에 따른 변화를 확인한다.",
       },
       {
         kind: "project-claim",
-        rule: "Possession receipt를 PoRep encoding·retrieval SLA·future availability 또는 production durability로 확대하지 않는다.",
+        rule: "PDP 영수증만으로는 PoRep 인코딩, 파일 전달 SLA, 향후 이용 가능성이나 운영 환경의 내구성까지 판단할 수 없다.",
       },
     ],
   },

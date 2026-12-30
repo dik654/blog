@@ -51,9 +51,9 @@ export default function SummaryMerge() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          긴 로그인 디버깅은 compaction 한 번으로 끝나지 않는다. 첫 summary 뒤에 새 search, edit와 test가 쌓이면 runtime은 오래된 구간을 다시
-          줄여야 한다. 이때 이전 summary 전체를 새 summary의 한 항목으로 감싸면, 압축할 때마다 “이전의 이전 context”라는 껍질이 늘고 정작 최신 401 실패는 더
-          뒤로 밀린다.
+          로그인 오류를 조사하다 보면 대화를 한 번 압축한 뒤에도 검색과 수정, 테스트 기록이 쌓인다. 오래된 부분을 다시 줄일 때 지난 요약을
+          통째로 새 요약의 항목 하나에 넣으면 어떻게 될까? 압축할 때마다 요약이 한 겹씩 더 쌓이고, 정작 최근에 확인한 401 오류는 뒤로
+          밀린다.
         </p>
         <p>
           Pinned 구현은 <strong>flattening</strong>, 곧 이전 highlight를 같은
@@ -64,16 +64,14 @@ export default function SummaryMerge() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Pinned source가 이전 summary를 알아보는 방법</h3>
+        <h3>이전 요약을 알아보는 기준</h3>
         <p>
-          첫 message가 system role이면서 다음 고정 문장으로 시작해야 기존 compact
-          result로 인식한다. <q>This session is being continued from a previous
+          첫 메시지의 역할이 시스템이고 다음 문장으로 시작해야 이전에 압축한 결과로 인식한다. <q>This session is being continued from a previous
           conversation that ran out of context. The summary below covers the earlier
           portion of the conversation.</q>
         </p>
         <p>
-          그 뒤의 “recent messages preserved” note와
-          direct-resume instruction을 잘라낸 text가 merge 입력이 된다.
+          그 뒤에 붙은 “recent messages preserved” 안내와 곧바로 대화를 이어 가라는 지시를 잘라 낸 텍스트를 새 요약과 합친다.
         </p>
         <p>
           이 parser는 XML schema나 versioned JSON을 읽지 않고, heading과 줄 prefix로 highlight와 timeline을 구분할
@@ -97,7 +95,7 @@ export default function SummaryMerge() {
       <FlattenMergeViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>작은 예제로 펼친 두 번째 cycle</h3>
+        <h3>두 번째 압축에서 요약을 합치는 예</h3>
         <pre className="overflow-x-auto text-xs">
           {`previous highlights
 - Scope: 8 earlier messages compacted.
@@ -119,26 +117,26 @@ merged
   - tool: test exit=1; 401 remains.`}
         </pre>
         <p>
-          highlight를 뽑을 때 기존 timeline은 빠지므로 merge 결과에 다시 들어가지 않고 이번 cycle의 timeline만 들어간다. 이전 highlight는
-          top level에 그대로 남아서 “previous context 안의 previous context” 같은 recursive 구조도 생기지 않는다.
+          주요 내용을 추릴 때는 이전 진행 순서를 제외한다. 따라서 합친 요약에는 이번에 진행한 순서만 들어간다. 앞서 추린 주요 내용은 새 항목과
+          같은 층에 두므로 요약 안에 이전 요약이 계속 중첩되지 않는다.
         </p>
         <p>
-          다만 두 Current work가 충돌한다는 사실은 text merge가 풀어 주지 않으므로, desired typed state에서는 최신 revision을 별도 규칙으로 고른다.
+          다만 두 요약의 Current work가 서로 다를 때 어느 쪽이 맞는지는 문자열만 합쳐서 정할 수 없다. 작업 상태를 항목별로 저장한다면
+          별도 규칙으로 최신 버전을 골라야 한다.
         </p>
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>“Parser 실패 시 보존”은 아직 없는 hardening</h3>
+        <h3>요약을 읽지 못했을 때 기존 세션을 남기는 방법</h3>
         <p>
-          Preamble이나 heading이 바뀌어도 source는 명시적인 parse error를 돌려주지
-          않는다. 기존 summary를 알아보지 못하면 평범한 message처럼 새 압축
-          후보에 섞일 수 있다.
+          첫 문장이나 제목이 바뀌어도 현재 코드는 형식을 읽을 수 없다는 오류를 명시적으로 돌려주지 않는다. 이전 요약을 알아보지 못하면 일반
+          메시지와 섞여 다시 압축될 수 있다.
         </p>
         <p>
-          따라서 production schema에는 <code>summary_version</code>과 checksum을
-          두고, 지원하지 않는 version이나 checksum mismatch가 나오면 기존
-          session을 그대로 유지해야 한다. Migration은 old parser와 new parser가
-          같은 typed state를 복원하는 fixture로 확인한다.
+          따라서 운영 환경에서는 요약에 <code>summary_version</code>과 검사합을 함께 저장하는 편이 좋다. 지원하지 않는 버전이거나 검사합이 맞지 않으면 기존 세션을 유지한다.
+        </p>
+        <p>
+          저장 형식을 바꿀 때는 같은 시험 자료를 두 방식으로 읽어 본다. 예전 프로그램과 새 프로그램이 항목별로 같은 상태를 복원하면 변환 결과를 확인할 수 있다.
         </p>
         <p>
           여기서 기준은 “잘 읽히는 문장이 나왔는가”가 아니라 “필수 field를 같은 identity로 다시 만들 수 있는가”다. parse가 성공해도 goal,
@@ -151,12 +149,11 @@ merged
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Desired merge의 규칙은 field마다 달라야 한다</h3>
+        <h3>항목마다 다른 병합 규칙이 필요한 이유</h3>
         <p>
-          문자열 dedupe만 쓰면 “test 성공”과 그 뒤의 “test 실패”를 같은 반복으로
-          오인하거나, 같은 파일의 서로 다른 revision을 하나로 합칠 수 있다.
-          로그인 상태를 typed record로 올리면 field마다 latest value인지,
-          append-only event인지, identity 기반 set인지를 밝힐 수 있다.
+          문자열이 겹치는지만 보고 줄을 지우면 테스트에 성공했다가 나중에 실패한 기록을 반복으로 오인하거나 같은 파일의 서로 다른 버전을 하나로 합칠
+          수 있다. 로그인 작업의 진행 상태를 항목별로 저장하면 최신 값만 유지할지, 사건을 차례로 덧붙일지, 식별자로 구분한 항목을 하나씩 남길지
+          정할 수 있다.
         </p>
       </div>
 
@@ -190,22 +187,19 @@ merged
           빠질 수 없는 hard invariant로 검사해야 한다.
         </p>
         <p>
-          같은 fixture를 여러 번 merge해도 goal ID와 evidence digest는 바뀌지
-          않고, append-only receipt는 중복되지 않으며, latest status는 마지막
-          event와 일치해야 한다. 이 검사를 통과하지 못하면 old state를 유지하고
-          새 summary는 격리된 artifact로 남긴다.
+          같은 시험 자료를 여러 번 합쳐도 목표 식별자와 근거 자료의 요약값은 그대로여야 한다. 누적 실행 기록에 같은 항목이 중복되지 않고 최종
+          상태가 마지막 이벤트와 일치하는지도 확인한다. 검사에 실패하면 기존 상태를 유지하고 새 요약은 따로 보관한다.
         </p>
 
-        <h3>Compaction 직전 crash는 summary merge로 풀 수 없다</h3>
+        <h3>압축 직전에 실행이 멈추면 무엇부터 확인할까</h3>
         <p>
           Agent가 planned operation ID와 idempotency key를 발급받아{" "}
           <code>auth.ts</code>를 고쳤고 file write는 성공했는데, 그 결과를 담은
           ToolResult를 append하기 전에 process가 죽었다고 가정해 보자.
         </p>
         <p>
-          Session만 replay하면 edit가 없었던 것처럼 보이지만 workspace에는 effect가
-          이미 남아 있다. 이때 같은 edit를 자동으로 다시 실행하면 user change를
-          덮거나 중복 side effect를 만들 수 있다.
+          저장된 세션만 재생하면 파일을 수정하지 않은 것처럼 보인다. 하지만 작업 공간에는 이미 변경이 남아 있다. 같은 수정을 자동으로 반복하면
+          사용자가 바꾼 부분을 덮어쓰거나 작업이 중복될 수 있다.
         </p>
       </div>
 
@@ -223,11 +217,11 @@ merged
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          이 reconciliation의 핵심은 context rollback과 effect rollback을 나누는
-          데 있다. 여기서는 operation ID와 receipt를 context에 남기라는 요구까지만
-          설명한다. 실제 idempotent executor 설계는
-          <a href="/cs/ai/claw-tool-system"> tool system</a>, branch와 replay의 정본은
-          <a href="/cs/ai/claw-session"> session runtime</a>에서 이어진다.
+          여기서 대화 맥락을 되돌리는 일과 실제 작업의 결과를 되돌리는 일을 구분해야 한다. 두 기록을 나중에 대조할 수 있도록 대화 맥락에 작업
+          식별자와 실행 기록을 남긴다.
+        </p>
+        <p>
+          같은 작업을 반복해도 결과가 중복되지 않도록 설계하는 방법은 <a href="/cs/ai/claw-tool-system">도구 실행</a>에서, 대화를 분기하고 재생하는 과정은 <a href="/cs/ai/claw-session">세션 관리</a>에서 이어진다.
         </p>
       </div>
     </section>

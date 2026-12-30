@@ -67,7 +67,11 @@ export default function CrateMap() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Rust의 crate는 독립적으로 compile되는 package 단위다. repository 하나가 여러 crate를 묶으면 Cargo workspace가 되고, crate마다 있는 <code>Cargo.toml</code>의 dependency에 어느 package가 어느 interface를 쓸 수 있는지를 알 수 있는 셈이다. 그래서 파일 이름만 훑기보다 state owner와 dependency direction을 먼저 보면 수정의 영향 범위를 가늠하기 쉽다.
+          Rust에서 독립적으로 컴파일하는 단위를 크레이트(crate)라고 한다. 여러 패키지를 Cargo 작업 공간으로 묶어 관리할 수 있다. 각 패키지의 <code>Cargo.toml</code>에 적힌 의존 관계를 보면 다른 패키지의 어떤 기능을 가져다 쓸 수 있는지 짐작할 수 있다.
+        </p>
+        <p>
+          따라서 코드를 수정하기 전에는 어느 크레이트가 상태를 바꾸고 다른 크레이트가 그 상태에 어떻게 의존하는지부터 살펴보면 좋다. 변경이 어디까지
+          영향을 미칠지 가늠하기 쉽다.
         </p>
         <p>
           고정 사례에서 UI는 로그인 실패 요청을 받지만 agent loop를 직접 구현하지는 않는다. CLI가 runtime을 구성하면 runtime이 session과 turn을 진행하고 API adapter가 provider stream을 해석하며, tool registry와 executor는 허용된 file edit와 test만 수행한다.
@@ -79,9 +83,9 @@ export default function CrateMap() {
 
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Pinned snapshot을 일곱 책임 묶음으로 읽는다</h3>
+        <h3>이 버전에서 일곱 묶음이 맡은 일</h3>
         <p>
-          Repository에는 아래 묶음에 없는 <code>claw-analog</code>, <code>claw-rag-service</code> 같은 별도 surface도 있다. 다만 모든 crate를 로그인 버그 turn의 중심 경로처럼 그리면 핵심 dependency가 흐려지므로, fixed scenario에 직접 참여하는 package와 test-only package를 먼저 나누고 필요할 때 주변 service로 넓혀 간다.
+          저장소에는 아래 묶음 외에도 <code>claw-analog</code>, <code>claw-rag-service</code> 같은 구성 요소가 있다. 로그인 버그를 다루는 대화 한 차례에 모든 크레이트가 참여하지는 않는다. 예시에서 직접 쓰는 패키지와 시험할 때만 쓰는 패키지를 구분한 뒤 필요할 때 주변 서비스까지 살펴본다.
         </p>
       </div>
 
@@ -100,7 +104,7 @@ export default function CrateMap() {
               <p className="mt-1 break-words text-xs leading-5 text-muted-foreground">{item.scenario}</p>
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">소유하면 안 되는 것</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">다른 곳에서 맡아야 할 일</p>
               <p className="mt-1 break-words text-xs leading-5 text-muted-foreground">{item.mustNotOwn}</p>
             </div>
           </article>
@@ -108,9 +112,9 @@ export default function CrateMap() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Dependency arrow는 호출 횟수가 아니라 compile-time 지식을 뜻한다</h3>
+        <h3>의존 관계의 화살표를 읽는 법</h3>
         <p>
-          이 글이 고정한 commit의 Cargo manifest를 보면 CLI는 <code>api</code>, <code>runtime</code>, <code>tools</code>, <code>commands</code>, <code>plugins</code>를 조립한다. <code>tools</code>는 runtime contract를 쓰지만 runtime crate는 tools crate에 의존하지 않는다. 이 방향 덕분에 runtime의 generic <code>ToolExecutor</code> contract를 실제 executor와 test double이 각자 구현할 수 있다.
+          이 커밋의 Cargo 설정을 보면 명령줄 프로그램(CLI)은 <code>api</code>, <code>runtime</code>, <code>tools</code>, <code>commands</code>, <code>plugins</code>를 조합한다. <code>tools</code>는 runtime이 정한 인터페이스를 쓰지만 runtime 크레이트는 tools 크레이트에 의존하지 않는다. 이 덕분에 실제 도구 실행기와 시험용 대역이 runtime의 범용 <code>ToolExecutor</code> 인터페이스를 각각 구현할 수 있다.
         </p>
       </div>
 
@@ -120,16 +124,22 @@ export default function CrateMap() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          “runtime이 tool을 호출한다”는 실행 순서와 “tools crate가 runtime type에 의존한다”는 compile-time 방향은 서로 거꾸로처럼 보인다. 앞의 것은 control flow이고 뒤의 것은 source dependency다. Runtime이 concrete tool을 import하지 않고 interface만 호출하면 의존성 역전이 일어나고, test harness도 같은 interface에 끼울 수 있다.
+          실행할 때는 runtime이 도구를 호출한다. 그런데 컴파일할 때는 반대로 tools가 runtime의 타입을 가져다 쓴다. 앞쪽은 제어가
+          넘어가는 순서이고 뒤쪽은 코드가 다른 코드를 필요로 하는 방향이다.
         </p>
         <p>
-          역방향 의존은 경계 위반을 찾는 신호이기도 하다. Runtime이 CLI rendering type을 import하면 다른 UI가 중심 loop를 다시 쓰기 어렵고, provider나 tool이 session store를 직접 갱신하면 state owner가 둘이 된다.
+          runtime은 구체적인 도구를 직접 가져오지 않고 인터페이스를 통해 호출한다. 이런 의존성 역전 덕분에 시험 프로그램도 같은 인터페이스로 연결할 수 있다.
         </p>
         <p>
-          실제 실행 crate가 parity harness의 fixture type을 import해도 test support가 실행 경로의 전제가 돼 버리므로 dependency direction을 다시 설계해야 한다.
+          거꾸로 된 의존 관계를 따라가다 보면 역할이 뒤섞인 곳을 찾을 수도 있다. 예를 들어 runtime이 CLI의 화면 표시 타입을 가져오면
+          다른 화면에서 대화 처리 코드를 재사용하기 어렵다. 모델 제공자나 도구가 세션 저장소를 직접 갱신하면 상태를 바꾸는 주체가 둘이 된다.
+        </p>
+        <p>
+          실제 실행에 쓰는 크레이트가 비교 시험용 자료의 타입을 가져오면 프로그램을 실행할 때도 시험 코드가 필요해진다. 이때는 어느 쪽이 다른 쪽의
+          코드를 참조해야 할지 다시 정한다.
         </p>
 
-        <h3>고정 사례를 crate 경계에서 추적한다</h3>
+        <h3>요청 하나가 여러 크레이트를 거치는 과정</h3>
         <ol>
           <li><code>rusty-claude-cli</code>가 prompt, cwd, model, permission mode를 파싱해 composition root를 만든다.</li>
           <li><code>runtime</code>의 conversation/session 책임이 user message를 commit하고 다음 model request를 시작한다.</li>
@@ -157,12 +167,15 @@ export default function CrateMap() {
           <code>ask</code>라면 approval 전까지 run을 멈추고 <code>deny</code>라면 executor를 만들거나 process를 시작하거나 file handle을 열어서는 안 되며, <code>allow</code>된 canonical operation만 executor가 workspace 안에서 실행한다.
         </p>
         <p>
-          Executor의 typed result는 runtime으로 돌아가 session observation이 될 뿐, executor가 session을 직접 고치지는 않는다. Login test 역시 model의 확신을 점수로 매기는 tool이 아니라 patch가 지정한 behavior를 만들었는지 결정론적으로 확인하는 verifier다. Test가 실패하면 성공 response로 바꾸지 않고 exit state와 evidence에 남긴다.
+          실행기는 정해진 형식에 맞춰 결과를 runtime에 돌려준다. 이를 세션에 반영하는 쪽은 runtime이다. 로그인 테스트에서는 모델이
+          얼마나 자신 있어 하는지와 관계없이 수정한 코드가 정해진 대로 동작하는지 확인한다. 테스트가 실패하면 종료 상태와 근거 자료에 실패를 그대로
+          남긴다.
         </p>
 
-        <h3>바뀌는 snapshot과 지켜야 할 invariant를 나눈다</h3>
+        <h3>버전이 바뀌어도 지켜야 할 조건</h3>
         <p>
-          Crate 이름과 개수, public type은 commit마다 바뀔 수 있으니 분석을 갱신할 때는 version 또는 git SHA, Cargo dependency, public interface, state mutation path를 함께 기록한다.
+          크레이트 이름과 개수, 공개 타입은 커밋마다 달라질 수 있다. 분석을 갱신할 때는 버전이나 Git SHA와 함께 Cargo 의존 관계, 공개
+          인터페이스, 상태가 바뀌는 경로를 기록한다.
         </p>
         <p>
           반면 regression test로 오래 지켜야 할 invariant가 있는데, 주 실행 경로가 test harness에 의존하지 않고 denied tool이 executor에 도달하지 않으며 tool이 session을 몰래 수정하지 않는다는 조건이 그렇다.
@@ -173,7 +186,7 @@ export default function CrateMap() {
         id="paper-cargo-workspaces"
         className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4"
       >
-        <p className="text-xs font-bold text-primary">근거 읽기 · Cargo Workspaces</p>
+        <p className="text-xs font-bold text-primary">근거 읽기 · Cargo 작업 공간</p>
         <CitationBlock
           source="The Cargo Book — Workspaces"
           citeKey={3}
@@ -181,11 +194,11 @@ export default function CrateMap() {
           href="https://doc.rust-lang.org/cargo/reference/workspaces.html"
         >
           <div className="space-y-2 font-sans">
-            <p><strong>문제:</strong> 여러 package가 한 repository에 있을 때 build·dependency·lockfile과 공통 설정을 어떻게 함께 관리하는지 가를 기준이 필요하다.</p>
-            <p><strong>핵심 아이디어·기여:</strong> Cargo workspace가 여러 member package를 한 단위로 관리하고 root manifest에서 member·resolver·공통 package·dependency 설정을 공유하는 방식을 정의한다.</p>
-            <p><strong>전제·조건:</strong> Rust/Cargo package graph의 공식 동작을 설명하는 문서이며 application의 domain 책임은 repository마다 따로 설계해야 한다.</p>
-            <p><strong>근거 범위:</strong> crate, package, workspace와 manifest dependency를 compile-time 구조로 읽는 이 절의 기초 개념을 뒷받침한다.</p>
-            <p><strong>비주장:</strong> Claw Code의 crate 이름·책임 grouping을 Cargo가 표준으로 정했다거나, package를 많이 나누면 architecture가 좋아진다는 뜻은 아니다. Project-specific graph는 pinned repository source에서 다시 확인해야 한다.</p>
+            <p><strong>문제:</strong> 한 저장소에 패키지가 여러 개일 때 빌드와 의존 관계, 버전을 고정하는 파일과 공통 설정을 어디까지 함께 관리할지 기준이 필요하다.</p>
+            <p><strong>핵심 아이디어·기여:</strong> Cargo가 한 작업 공간의 패키지를 함께 관리하는 방식을 정의한다. 최상위 설정 파일에서 구성원 목록과 의존성 해석 방식, 패키지와 의존 관계의 공통 설정을 공유하는 방법을 설명한다.</p>
+            <p><strong>전제·조건:</strong> 이 공식 문서는 Rust와 Cargo에서 패키지가 어떻게 연결되는지 설명한다. 응용 프로그램이 맡은 일을 나누는 기준은 각 저장소에서 따로 정한다.</p>
+            <p><strong>근거 범위:</strong> 크레이트와 패키지, 작업 공간의 차이를 파악하고 설정 파일에 나타난 의존 관계를 컴파일 단계에서 해석할 때 참고할 수 있다.</p>
+            <p><strong>비주장:</strong> Cargo는 Claw Code의 크레이트 이름과 역할을 정하지 않는다. 패키지를 많이 나눌수록 설계가 좋아진다는 뜻도 아니다. 실제 연결 구조는 해당 커밋의 코드에서 확인한다.</p>
           </div>
         </CitationBlock>
       </div>

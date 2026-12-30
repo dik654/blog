@@ -24,6 +24,6 @@ export const graphCodeRefs: Record<string, CodeRef> = {
         note: "StackedBucketGraph 타입 별칭 — BucketGraph 기반 DRG",
       },
     ],
-    desc: "SDR의 핵심 그래프 구조입니다. BASE_DEGREE=6(DRG) + EXP_DEGREE=8(Feistel 확장)으로 총 14개 부모 노드를 가집니다. Feistel 순열로 확장 부모를 결정론적으로 계산합니다.",
+    desc: "SDR의 기본 그래프 구조다. BASE_DEGREE=6(DRG)과 EXP_DEGREE=8(Feistel 확장)을 합쳐 부모 노드는 총 14개다. Feistel 순열로 확장 부모를 결정론적으로 계산한다.",
   },
 };

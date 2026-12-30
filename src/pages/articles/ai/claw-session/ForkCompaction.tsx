@@ -77,10 +77,7 @@ export default function ForkCompaction() {
           isolation은 따로 설계해야 한다.
         </p>
         <p>
-          아래 그림은 안전한 branch·merge를 위해 추가해야 할{" "}
-          <strong>hardening target</strong>이다. Pinned source가 base
-          revision, 별도 worktree, rewind와 three-way merge를 이미 제공한다는
-          뜻은 아니다.
+          아래 그림은 대화를 나누고 변경을 합칠 때 <strong>추가로 필요한 기능</strong>을 보여 준다. 확인한 버전이 공통 기준 버전, 별도 작업 트리, 과거 상태로 돌아가기와 세 방향 병합을 이미 제공한다는 뜻은 아니다.
         </p>
       </div>
 
@@ -89,13 +86,12 @@ export default function ForkCompaction() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Pinned fork가 실제로 하는 일은 message-copy fork다</h3>
+        <h3>세션을 분기하면 어떤 메시지가 복사될까</h3>
         <p>
-          <code>Session::fork</code>는 새 session ID와 시각을 만들고, 원래
-          session의 messages, compaction, prompt history, model과 workspace
-          root를 복제한다. 여기에 <code>parent_session_id</code>와 선택적인
-          branch name을 provenance로 붙인다. 원본 session은 바뀌지 않으며
-          fork된 session은 새 persistence path에 저장된다.
+          <code>Session::fork</code>는 새 세션 식별자와 시각을 만든다. 원래 세션의 메시지와 압축 정보, 프롬프트 기록, 모델과 작업 공간의 최상위 경로를 복사한다.
+        </p>
+        <p>
+          어느 세션에서 갈라졌는지 알 수 있도록 <code>parent_session_id</code>를 붙이고, 분기 이름은 선택해서 기록한다. 원래 세션은 그대로 두고 새 세션을 다른 경로에 저장한다.
         </p>
       </div>
 
@@ -105,13 +101,14 @@ export default function ForkCompaction() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          이 정보는 “어느 session에서 갈라졌는가”를 설명할 뿐, “부모의 어느 immutable revision을 공통 base로 삼았는가”를 가리키는 pointer는 아니다. 복제한 messages 이후에 양쪽이 바뀌어도 shared event history나 copy-on-write storage가 관리되는 구조는 아니고, workspace root를 상속한다고 별도 worktree가 생기지도 않는다.
+          부모 세션을 알더라도 어느 시점의 버전을 공통 출발점으로 삼았는지까지는 알 수 없다. 복사 뒤 양쪽에 변경이 생겨도 이벤트 기록을 공유하거나
+          바뀐 부분만 따로 복사해 저장하지 않는다. 작업 공간의 경로를 물려받아도 별도 작업 트리가 생기지는 않는다.
         </p>
       </div>
 
       <div className="not-prose my-8 border-l border-primary/50 pl-4">
         <p className="text-xs font-bold text-primary">
-          근거 읽기 · SessionFork source 범위
+          근거 읽기 · SessionFork가 복사하는 내용
         </p>
         <CitationBlock
           source="Claw Code pinned Session::fork implementation"
@@ -121,29 +118,20 @@ export default function ForkCompaction() {
         >
           <div className="space-y-2 font-sans">
             <p>
-          <strong>문제:</strong> 원본 session을 바꾸지 않고 같은
-              conversation state에서 대안 조사를 시작하면서 출처를 잃지 않아야
-              한다.
-        </p>
+              <strong>문제:</strong> 원래 세션을 바꾸지 않고 같은 대화 상태에서 다른 방법을 조사할 때도 어디서 분기했는지 알 수 있어야 한다.
+            </p>
             <p>
-          <strong>핵심 아이디어·기여:</strong> Pinned <code>fork</code>는 새
-              session identity를 만들고 messages·compaction·prompt history와
-              workspace root를 복제하며 parent ID·branch name을 기록한다.
-        </p>
+              <strong>핵심 아이디어·기여:</strong> 이 버전의 <code>fork</code>는 새 세션 식별자를 만들고 메시지와 압축 정보, 프롬프트 기록, 작업 공간의 최상위 경로를 복사한다. 부모 식별자와 분기 이름도 기록한다.
+            </p>
             <p>
-          <strong>전제·조건:</strong> 링크된 commit의 in-memory copy와
-              managed save 경로를 함께 읽으며 field 복제가 workspace clone을
-              의미하지 않는다고 구분한다.
-        </p>
+              <strong>전제·조건:</strong> 링크한 커밋에서 메모리에 복사하는 과정과 세션 저장소에 쓰는 과정을 함께 확인했다. 항목을 복사해도 작업 공간 자체가 복제되지는 않는다.
+            </p>
             <p>
-          <strong>근거 범위:</strong> 이 절의 실제 copied field, 새
-              identity와 fork provenance를 뒷받침한다.
-        </p>
+              <strong>근거 범위:</strong> 실제로 복사하는 항목과 새 식별자, 분기 출처를 확인할 수 있다.
+            </p>
             <p>
-          <strong>비주장:</strong> Immutable base revision, event sharing,
-              rewind, 별도 worktree, artifact merge와 conflict resolution이
-              구현됐다는 뜻은 아니다.
-        </p>
+              <strong>비주장:</strong> 고정된 기준 버전과 이벤트 공유, 과거 상태로 돌아가기, 별도 작업 트리, 결과물 병합과 충돌 해결이 구현됐다는 뜻은 아니다.
+            </p>
           </div>
         </CitationBlock>
       </div>
@@ -163,15 +151,18 @@ export default function ForkCompaction() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Rewind도 현재 구현 사실과 목표 설계를 나눠 읽는다</h3>
+        <h3>과거 시점에서 다시 시작하려면 필요한 정보</h3>
         <p>
-          일반적인 rewind는 그 지점에서 새 미래를 시작하는 동작이지 과거 checkpoint를 삭제하는 동작이 아니다. 그러나 pinned fork metadata만으로 임의 revision을 골라 rewind하거나 과거 effect를 되돌리거나 새 head를 만든다고 주장할 수는 없다.
+          보통 과거로 돌아간다는 말은 저장해 둔 지점에서 다른 경로로 진행한다는 뜻이다. 과거의 저장 지점을 지우지는 않는다. 다만 이 버전의 분기
+          정보만으로는 임의의 버전을 골라 돌아가거나, 이미 일어난 변화를 되돌리거나, 새로운 시작점을 지정할 수 있는지 알 수 없다.
         </p>
         <p>
-          이런 기능을 더하려면 immutable base와 event order, workspace state, 이미 발생한 외부 effect의 처리 규칙이 먼저 필요하다.
+          이런 기능을 더하려면 먼저 바뀌지 않는 기준 버전과 이벤트 순서, 작업 공간의 상태를 남겨야 한다. 외부에서 이미 일어난 변화를 어떻게
+          처리할지도 정해야 한다.
         </p>
         <p>
-          특히 대화를 과거로 돌렸다고 파일까지 과거 상태로 돌아가지는 않는다. Candidate별 workspace를 분리하지 않았다면 다른 session의 transcript가 가리키는 코드와 실제 filesystem이 어긋날 수 있다. 안전한 branch contract에는 아래 정보가 더 있어야 한다.
+          특히 대화를 과거로 돌려도 파일은 그대로 남는다. 후보별로 작업 공간을 분리하지 않으면 다른 세션의 대화가 가리키는 코드와 실제 파일 내용이
+          어긋날 수 있다. 이런 차이를 확인하려면 아래 정보도 필요하다.
         </p>
       </div>
 
@@ -192,9 +183,9 @@ export default function ForkCompaction() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Merge는 transcript를 이어 붙이는 일이 아니다</h3>
+        <h3>두 갈래에서 고친 파일을 합치는 기준</h3>
         <p>
-          Candidate A의 assistant message 뒤에 B의 message를 붙여도 두 patch가 합쳐지지는 않는다. Merge 대상은 conversation text가 아니라 common base 대비 artifact diff다.
+          후보 A의 답변 뒤에 B의 답변을 붙여도 두 파일의 수정 사항은 합쳐지지 않는다. 공통 출발점의 파일과 각 후보를 비교해 어디가 달라졌는지 찾아야 한다.
         </p>
         <p>
           두 후보가 같은 줄을 고쳤다면 conflict를 해결해야 하고 permission과 deterministic login test도 merged workspace에서 다시 수행해야 한다. 이전 branch에서 통과한 test receipt가 새로운 조합의 정답을 보장하지는 않는다.
@@ -217,10 +208,14 @@ export default function ForkCompaction() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3>
-          Checkpoint·replay framework는 비교 자료이지 Claw 구현 근거가 아니다
+          다른 시스템의 기록과 재생 방식에서 배울 점
         </h3>
         <p>
-          Long-running workflow framework는 thread별 checkpoint와 replay, state fork의 의미를 명시한다. 이 비교는 Claw fork에서 무엇이 빠졌는지 설계 질문을 만드는 데 유용하다. 다만 framework의 checkpointer가 filesystem edit의 idempotency나 artifact merge를 대신 해결해 주지는 않는다.
+          오래 실행되는 작업을 다루는 프레임워크는 대화 흐름별로 어디에 상태를 저장하고 어떻게 재생하거나 분기할지 정해 둔다. 이를 참고하면
+          Claw에서 분기할 때 무엇을 더 정해야 할지 알 수 있다.
+        </p>
+        <p>
+          다만 저장 기능만으로는 같은 파일을 반복해서 고쳐도 결과가 같다고 보장할 수 없다. 두 결과물을 합치는 방법도 따로 정해야 한다.
         </p>
       </div>
 
@@ -229,7 +224,7 @@ export default function ForkCompaction() {
         className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4"
       >
         <p className="text-xs font-bold text-primary">
-          근거 읽기 · LangGraph persistence
+          근거 읽기 · LangGraph가 실행 상태를 저장하는 방식
         </p>
         <CitationBlock
           source="LangGraph — Persistence"
@@ -238,25 +233,17 @@ export default function ForkCompaction() {
         >
           <div className="space-y-2 font-sans">
             <p>
-          <strong>문제:</strong> Long-running graph를 thread별 checkpoint로
-              보존하고 interrupt나 failure 뒤 특정 실행 지점에서 replay·fork할
-              필요가 있다.
-        </p>
+              <strong>문제:</strong> 오래 실행되는 그래프의 상태를 대화 흐름별로 저장해 두면 중단이나 실패 뒤 특정 지점에서 다시 실행하거나 갈래를 나눌 수 있다.
+            </p>
             <p>
-          <strong>핵심 아이디어·기여:</strong> Thread, checkpoint,
-              super-step, pending writes와 state history를 구분하고
-              checkpoint에서 replay 또는 state update를 시작하는 semantics를
-              정의한다.
-        </p>
+              <strong>핵심 아이디어·기여:</strong> 대화 흐름, 저장 지점, 한 묶음의 실행 단계, 아직 반영하지 못한 쓰기와 상태 이력을 구분한다. 저장 지점에서 재생하거나 상태 변경을 시작하는 방법을 정의한다.
+            </p>
             <p>
-          <strong>전제·조건:</strong> 해당 framework의
-              checkpointer·serializer·thread identity를 사용하며 node의 external
-              side effect는 application이 idempotent하게 설계해야 한다.
-        </p>
+              <strong>전제·조건:</strong> 이 프레임워크가 제공하는 상태 저장과 직렬화 기능, 대화 흐름 식별자를 사용한다. 각 단계가 외부에서 실행하는 작업은 응용 프로그램이 반복 실행에도 같은 결과를 내도록 설계해야 한다.
+            </p>
             <p>
-          <strong>근거 범위:</strong> Checkpoint·replay·fork를 구분하는 일반
-              비교 자료이며 안전한 time-travel에 필요한 질문을 제공한다.
-        </p>
+              <strong>근거 범위:</strong> 저장과 재생, 분기의 차이를 비교하고 과거로 돌아갈 때 확인해야 할 점을 찾는 참고 자료다.
+            </p>
             <p>
           <strong>비주장:</strong> Claw SessionStore가 LangGraph
               checkpointer와 같거나 framework persistence가 permission·effect
@@ -267,22 +254,19 @@ export default function ForkCompaction() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Compaction은 branch와 다른 축이다</h3>
+        <h3>대화 분기와 압축은 언제 쓸까</h3>
         <p>
-          Fork는 같은 과거에서 대안을 만드는 기능이고, compaction은 한 session의
-          긴 context를 줄이는 기능이다. Pinned session은 compaction count,
-          제거된 message 수와 summary를 저장하고 fork할 때 이를 복제한다.
+          같은 과거에서 여러 대안을 시도할 때는 대화를 분기한다. 한 세션에서 다음 입력이 길어질 때는 대화를 압축한다. 이 버전은 압축 횟수와
+          제거한 메시지 수, 요약을 저장하고 분기할 때 함께 복사한다.
         </p>
         <p>
-          그러나 summary는 원본 evidence, immutable base revision이나 artifact
-          lineage를 대신할 수 없다. 요약 품질과 연속 compaction은
-          <a href="/cs/ai/claw-compaction"> compaction 전용 글</a>에서 이어진다.
+          요약만으로는 근거가 된 원본이나 분기의 기준 버전, 결과물이 만들어진 이력을 대신할 수 없다. 요약 품질과 반복 압축은 <a href="/cs/ai/claw-compaction">대화 압축</a>에서 이어서 다룬다.
         </p>
         <p>
           Branch를 정리할 때도 transcript만 지워서는 안 된다. 최종 결과가 candidate의 diff와 test receipt를 참조하고 있다면 retention 기간 동안 lineage를 유지하고, 민감 데이터를 삭제할 때는 원본 record·summary·artifact의 파생 관계를 함께 추적해야 한다.
         </p>
         <p>
-          이 retention·garbage collection 역시 pinned fork source의 구현 사실이 아니라 운영 계약이다.
+          이런 기록을 얼마나 오래 남기고 불필요한 자료를 언제 정리할지는 운영할 때 정할 사항이다. 확인한 분기 코드에 구현된 기능은 아니다.
         </p>
       </div>
     </section>

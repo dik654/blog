@@ -19,28 +19,28 @@ const SCENES = [
   {
     label: "A 다음 B로 이어 붙이기",
     summary: "A 0–59 · B 60–99",
-    note: "등록 순서대로 A의 leaf 60개가 전체 번호 0–59를, B의 40개가 60–99를 차지합니다. 칸 하나가 leaf 하나이고, 한 줄에 10칸씩 놓았습니다.",
+    note: "A의 리프 60개는 전체 번호 0–59를, B의 40개는 60–99를 차지한다. 한 칸이 리프 하나다. 한 줄에는 10개씩 놓았다.",
     pieces: [{ name: "A", leaves: 60 }, { name: "B", leaves: 40 }] as readonly Piece[],
     showTarget: false,
   },
   {
     label: "전체 73번 찾기",
     summary: "73 − 60 = B의 13번",
-    note: "73은 60 이상 100 미만이라 B 구간에 떨어집니다. B의 시작점 60을 빼면 B 안의 13번이고, 제공자는 B의 13번 leaf를 열어야 합니다.",
+    note: "73은 60 이상 100 미만이므로 B 구간에 있다. B의 시작점 60을 빼면 13이다. 제공자가 제시할 리프는 B의 13번이다.",
     pieces: [{ name: "A", leaves: 60 }, { name: "B", leaves: 40 }] as readonly Piece[],
     showTarget: true,
   },
   {
     label: "순서를 바꾸면",
     summary: "B 0–39 · A 40–99 → A의 33번",
-    note: "같은 두 root라도 B를 먼저 등록하면 B가 0–39, A가 40–99를 차지합니다. 같은 73번이 이제 A의 73−40 = 33번 leaf를 가리킵니다.",
+    note: "두 조각의 루트가 그대로여도 B를 먼저 등록하면 B가 0–39, A가 40–99를 차지한다. 이제 73번은 A의 73−40 = 33번 리프를 가리킨다.",
     pieces: [{ name: "B", leaves: 40 }, { name: "A", leaves: 60 }] as readonly Piece[],
     showTarget: true,
   },
   {
-    label: "leaf 수를 바꾸면 (가정)",
+    label: "리프 수를 바꾸면",
     summary: "A 0–79 · B 80–99 → A의 73번",
-    note: "A가 80개, B가 20개라고 가정하면 A가 0–79를 차지해 73번은 A 안의 73번입니다. 그래서 dataset의 piece 순서와 leaf 수가 challenge 전에 고정돼 있어야 번호의 뜻이 정해집니다.",
+    note: "A에 80개, B에 20개가 있다고 가정하자. A가 0–79를 차지하므로 전체 73번은 A의 73번이다. 조각 순서와 리프 수를 정해야 전체 번호가 가리키는 위치가 정해진다.",
     pieces: [{ name: "A", leaves: 80 }, { name: "B", leaves: 20 }] as readonly Piece[],
     showTarget: true,
   },
@@ -56,9 +56,9 @@ export default function LogicalArrayViz() {
   return (
     <SceneShell
       eyebrow="Piece A 60 leaves · Piece B 40 leaves"
-      title="전체 번호 73은 piece 순서와 leaf 수가 정해져야 뜻이 생깁니다"
-      description="두 piece의 leaf를 등록 순서대로 이어 붙여 0–99 번호를 매긴 논리 배열입니다. 칸 안의 작은 숫자는 그 piece 안의 번호입니다."
-      ariaLabel="두 piece를 이어 붙인 100칸 논리 배열에서 73번이 가리키는 piece와 위치"
+      title="조각 순서와 리프 수를 바꾸면 전체 73번은 어디로 옮겨 갈까?"
+      description="등록 순서대로 두 조각의 리프에 0–99번을 매겼다. 왼쪽은 줄마다 처음 나오는 전체 번호다. 칸 안의 숫자는 각 조각 안에서 세는 번호다."
+      ariaLabel="두 조각을 이어 붙인 100칸 배열에서 전체 73번의 위치"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -102,7 +102,7 @@ export default function LogicalArrayViz() {
               ))}
             </div>
             <p className={`text-center font-mono text-sm ${scene.showTarget ? "" : "invisible"}`}>
-              전체 73 → piece {hit.piece.name}, {TARGET} − {hit.start} = <strong>{TARGET - hit.start}번</strong>
+              전체 73번 → 조각 {hit.piece.name}, {TARGET} − {hit.start} = <strong>{TARGET - hit.start}번</strong>
             </p>
           </div>
         );

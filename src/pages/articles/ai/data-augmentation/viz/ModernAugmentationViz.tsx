@@ -138,7 +138,7 @@ function Scene({
         id={id}
         data-viz
         data-viz-scene={id}
-        className="min-w-0 overflow-hidden border-y border-border/70 bg-background px-4 py-6 sm:px-6"
+        className="min-w-0 border-t border-border/70 bg-background px-4 pt-2 sm:px-6"
       >
         <div
           id={controls.playbackId}
@@ -153,10 +153,10 @@ function Scene({
           <h3 aria-live="polite" className="mt-2 text-lg font-bold leading-7">
             {labels[controls.active]}
           </h3>
-          <div data-viz-canvas className="mt-5 min-w-0 overflow-hidden">
+          <div data-viz-canvas className="mt-3 min-w-0 overflow-hidden">
             {children(controls.active)}
           </div>
-          <p className="mt-4 border-l border-primary/50 pl-4 text-sm leading-6 text-muted-foreground">
+          <p className="mt-2 border-l border-primary/50 pl-4 text-sm leading-6 text-muted-foreground">
             {notes[controls.active]}
           </p>
           <AnimatedSceneControls labels={[...labels]} {...controls} />
@@ -200,7 +200,7 @@ export function AugmentationContractViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 360 210"
+          viewBox="0 35 360 136"
           role="img"
           aria-label={labels[active]}
           className="block h-auto w-full"
@@ -232,11 +232,19 @@ export function AugmentationContractViz() {
             active={active === 1}
           />
           <Arrow
-            x1={183}
-            y1={103}
-            x2={206}
-            y2={103}
+            x1={184}
+            y1={82}
+            x2={207}
+            y2={67}
             id="aug-found-b"
+            active={active >= 2}
+          />
+          <Arrow
+            x1={184}
+            y1={124}
+            x2={207}
+            y2={140}
+            id="aug-found-b-box"
             active={active >= 2}
           />
           <Box
@@ -258,11 +266,19 @@ export function AugmentationContractViz() {
             active={active === 2}
           />
           <Arrow
-            x1={283}
-            y1={103}
-            x2={306}
-            y2={103}
+            x1={284}
+            y1={67}
+            x2={307}
+            y2={85}
             id="aug-found-c"
+            active={active === 3}
+          />
+          <Arrow
+            x1={284}
+            y1={140}
+            x2={307}
+            y2={121}
+            id="aug-found-c-box"
             active={active === 3}
           />
           <Box
@@ -304,7 +320,7 @@ export function ImageTransformViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 360 220"
+          viewBox="0 22 360 166"
           role="img"
           aria-label={labels[active]}
           className="block h-auto w-full"
@@ -383,11 +399,19 @@ export function ImageTransformViz() {
           </text>
           <Arrow
             x1={220}
-            y1={96}
-            x2={247}
-            y2={96}
+            y1={56}
+            x2={248}
+            y2={56}
             id="image-aug-b"
             active={active >= 2}
+          />
+          <Arrow
+            x1={299}
+            y1={94}
+            x2={299}
+            y2={117}
+            id="image-aug-c"
+            active={active === 3}
           />
           <Box
             x={251}
@@ -437,7 +461,7 @@ export function SampleMixingViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 360 220"
+          viewBox="0 36 360 174"
           role="img"
           aria-label={labels[active]}
           className="block h-auto w-full"
@@ -461,11 +485,19 @@ export function SampleMixingViz() {
             active={active === 0}
           />
           <Arrow
-            x1={83}
-            y1={112}
-            x2={117}
-            y2={112}
+            x1={84}
+            y1={73}
+            x2={119}
+            y2={90}
             id="mix-a"
+            active={active >= 1}
+          />
+          <Arrow
+            x1={84}
+            y1={151}
+            x2={119}
+            y2={134}
+            id="mix-a-j"
             active={active >= 1}
           />
           <rect
@@ -575,7 +607,7 @@ export function TabularSynthesisViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 360 220"
+          viewBox="0 58 360 146"
           role="img"
           aria-label={labels[active]}
           className="block h-auto w-full"
@@ -650,7 +682,7 @@ export function AugmentationEvaluationViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 360 220"
+          viewBox="0 28 360 172"
           role="img"
           aria-label={labels[active]}
           className="block h-auto w-full"
@@ -665,11 +697,19 @@ export function AugmentationEvaluationViz() {
             active={active === 0}
           />
           <Arrow
-            x1={81}
-            y1={108}
-            x2={106}
-            y2={108}
+            x1={82}
+            y1={86}
+            x2={107}
+            y2={65}
             id="aug-eval-a"
+            active={active >= 1}
+          />
+          <Arrow
+            x1={82}
+            y1={130}
+            x2={107}
+            y2={150}
+            id="aug-eval-a-robust"
             active={active >= 1}
           />
           <Box
@@ -691,11 +731,19 @@ export function AugmentationEvaluationViz() {
             active={active === 1}
           />
           <Arrow
-            x1={183}
-            y1={108}
-            x2={208}
-            y2={108}
+            x1={184}
+            y1={65}
+            x2={209}
+            y2={86}
             id="aug-eval-b"
+            active={active >= 2}
+          />
+          <Arrow
+            x1={184}
+            y1={150}
+            x2={209}
+            y2={130}
+            id="aug-eval-b-robust"
             active={active >= 2}
           />
           <Box

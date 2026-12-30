@@ -19,11 +19,11 @@ export const BC_HOT_READ = {
       mentions: ["도착한 조각"],
     },
     {
-      target: "blockchain/filecoin-pdp", node: ["보관 확인", "맡긴 내용", "응답 기록"],
-      title: "곧바로 꺼내 쓰는 자료의 보관은 어떻게 확인할까?", subtitle: "맡긴 내용 → 응답 기록",
-      takeaway: "**응답 기록**이 가리키는 자료와 확인 시점을 짝짓는다.",
-      narration: "PDP 사례에서 자료를 맡긴 뒤 남은 기록을 읽는다. 보관 상태를 확인한 시간과 파일을 직접 요청한 시간을 구분한다.",
-      mentions: ["응답 기록"],
+      target: "blockchain/filecoin-pdp", node: ["보관 확인", "리프 100개", "보관 영수증"],
+      title: "PDP로 보관을 확인하면 어떤 기록이 남을까?", subtitle: "리프 100개 → 보관 영수증",
+      takeaway: "**보관 영수증**에는 이번에 검사한 부분의 결과가 남는다.",
+      narration: "두 조각에 든 리프 100개 중 전체 73번은 B의 13번이다. 정해진 표본을 모두 확인한 뒤 받은 보관 영수증과 파일을 직접 내려받은 기록을 구분한다.",
+      mentions: ["리프 100개", "보관 영수증"],
     },
     {
       target: "blockchain/filecoin-storacha", node: ["업로드 경로", "올린 파일", "찾아온 파일"],

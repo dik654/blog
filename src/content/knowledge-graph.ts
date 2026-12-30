@@ -16526,7 +16526,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "drand threshold-BLS round signature",
     definition:
-      "DKG로 나눈 BLS secret shares 중 threshold 이상의 partial signatures를 같은 round message에 대해 모아 하나의 unique group signature로 보간·검증하는 beacon round 방법입니다.",
+      "분산 키 생성(DKG)을 마친 노드들이 각자의 키 조각으로 같은 회차 메시지에 서명한다. 문턱값 이상으로 모인 부분 서명을 보간해 하나로 정해지는 BLS 공동 서명을 만들고 검증한다.",
     canonicalHref: "/cs/blockchain/drand#threshold-round",
   },
   "drand-chain-hash-round-binding": {
@@ -16535,7 +16535,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "drand chain hash · round binding",
     definition:
-      "Chain identity·period·genesis·public key와 round number, 이전 signature 또는 unchained domain을 signed message와 randomness derivation에 결속해 다른 network/round replay를 막는 계약입니다.",
+      "체인 해시와 공개 키로 사용할 네트워크를 확인한다. 시작 시각과 주기로 예상 회차를 구한다. 독립형은 회차를, 연결형은 직전 서명과 회차를 메시지에 넣어 서명을 검증한다. 확인한 서명으로 공개 난수를 계산한다.",
     canonicalHref: "/cs/blockchain/drand#verification",
   },
   "drand-randomness-consumer-release-gate": {
@@ -16544,7 +16544,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "drand consumer verification · release gate",
     definition:
-      "Pinned chain info와 signature/round continuity·freshness·network identity를 검증하고 outage/replay/future round/malformed response를 fail closed한 뒤 application entropy derivation을 허용하는 절차입니다.",
+      "미리 정한 체인과 회차, 서명의 연결 관계와 응답 시각을 확인한다. 응답이 없거나 지난 회차 또는 아직 오지 않은 회차를 받으면 멈춘다. 형식이 잘못된 값도 쓰지 않는다. 검증한 뒤에만 앱에서 쓸 값을 계산한다.",
     canonicalHref: "/cs/blockchain/drand#release",
   },
   "drand-future-round-commit-boundary": {
@@ -16553,7 +16553,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "drand future-round commit · application fairness",
     definition:
-      "Beacon 결과를 보기 전에 chain과 미래 round, 참가 마감·허용 지연·실패 정책을 고정해 여러 valid rounds 중 유리한 값을 사후 선택하지 못하게 하고, 검증된 signature를 application domain으로 다시 hash하는 소비 계약입니다.",
+      "비콘이 나오기 전에 체인과 앞으로 쓸 회차, 참가 마감 시각, 허용할 지연과 실패 시 처리 규칙을 남긴다. 결과가 나온 뒤 회차를 다시 고르지 않는다. 검증한 서명에 앱의 용도 표지를 넣어 해시한다.",
     canonicalHref: "/cs/blockchain/drand#release",
   },
   "hash-canonical-bit-byte-input": {
@@ -19309,7 +19309,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Avalanche random subsample poll",
     definition:
-      "한 poll마다 validator population에서 k개를 뽑고 같은 choice 응답이 AlphaPreference와 AlphaConfidence를 각각 넘는지 판정하는 Snow 계열의 관찰 단위입니다.",
+      "한 번에 검증자 k명을 뽑아 같은 후보를 고른 표 수를 센다. 선호 기준(AlphaPreference)과 연속 성공 기준(AlphaConfidence)에 각각 대조한다.",
     canonicalHref: "/cs/blockchain/avalanche-consensus#sampling-poll",
   },
   "avalanche-snowflake-consecutive-confidence": {
@@ -19318,7 +19318,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Snowflake consecutive confidence",
     definition:
-      "현재 choice가 AlphaConfidence를 연속으로 넘은 횟수를 세고 threshold 미달이나 preference change에서 reset해 beta에 도달할 때 local decision을 만드는 상태입니다.",
+      "같은 후보가 AlphaConfidence를 연속으로 채운 횟수를 센다. 기준에 못 미치거나 선호가 바뀌면 이전 기록을 지우고, 횟수가 beta에 닿으면 그 노드가 결정한다.",
     canonicalHref: "/cs/blockchain/avalanche-consensus#confidence",
   },
   "avalanche-snowball-cumulative-preference": {
@@ -19327,7 +19327,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Snowball cumulative preference",
     definition:
-      "Choice별로 AlphaPreference를 넘은 poll의 누적 strength를 유지하고 엄격히 더 큰 strength에서만 preference를 바꾸는 상태입니다.",
+      "후보마다 AlphaPreference를 채운 조사 횟수를 누적한다. 다른 후보가 기존 선호 후보의 누적 횟수를 넘어설 때만 선호를 바꾼다.",
     canonicalHref: "/cs/blockchain/avalanche-consensus#confidence",
   },
   "avalanche-local-decision-network-boundary": {
@@ -19336,7 +19336,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Avalanche local decision/network boundary",
     definition:
-      "한 poll의 표본 결과와 한 노드의 beta 종료, 모든 정직한 노드의 probabilistic safety·liveness를 서로 다른 증거로 구분하는 경계입니다.",
+      "한 번의 표본 조사와 한 노드가 beta에 닿아 내린 결정은 직접 관찰할 수 있다. 정직한 노드 전체의 안전성과 진행성을 판단하려면 확률 모형의 가정도 살펴야 한다.",
     canonicalHref: "/cs/blockchain/avalanche-consensus#limits",
   },
   "filecoin-ec-poisson-win-count": {
@@ -19345,7 +19345,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin EC Poisson win count",
     definition:
-      "Provider QAP 지분과 expected leaders를 Poisson rate로 바꾸고 election VRF output의 inverse CDF로 epoch별 non-negative win count를 얻는 sortition입니다.",
+      "저장 기여도 지분과 전체 기대 당첨 수로 포아송 분포의 평균을 구한다. 선출 VRF 결과와 역누적분포로 각 에포크의 당첨 횟수를 0 이상의 정수로 정한다.",
     canonicalHref: "/cs/blockchain/expected-consensus#sortition",
   },
   "filecoin-ec-compatible-tipset": {
@@ -19354,7 +19354,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin EC compatible tipset",
     definition:
-      "같은 epoch와 같은 parents를 가진 block 후보를 결정적으로 묶고, full validation에서 parent weight·state·receipt commitments와 proof·messages를 확인해 하나의 parent state에서 함께 실행할 수 있게 한 묶음입니다.",
+      "같은 에포크에 같은 부모를 잇는 블록들을 정해진 순서로 묶은 팁셋이다. 같은 부모 상태에서 함께 실행하려면 부모 무게와 상태, 영수증을 대조하고 증명과 메시지까지 검증해야 한다.",
     canonicalHref: "/cs/blockchain/expected-consensus#tipset-weight",
   },
   "filecoin-ec-block-validation-candidate": {
@@ -19363,7 +19363,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin EC validated block candidate",
     definition:
-      "Parent·height·time·state·miner power·election·WinningPoSt·signature·message commitments 검사를 통과해 fork-choice 후보가 된 block 경계입니다.",
+      "부모와 높이, 시각과 상태, 채굴자의 기여도와 선출 결과를 확인한다. WinningPoSt와 서명, 메시지 루트까지 검증한 블록만 갈래 선택 후보가 된다.",
     canonicalHref: "/cs/blockchain/expected-consensus#tipset-weight",
   },
   "filecoin-ec-weighted-head-selection": {
@@ -19372,7 +19372,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin EC weighted head selection",
     definition:
-      "Fully valid compatible tipset branches 안에서 parent weight·network QAP·election wins의 consensus-critical integer 증가분을 누적해 local head를 고르는 fork choice입니다.",
+      "함께 실행할 수 있고 전체 검증을 통과한 팁셋의 갈래를 비교한다. 각 노드는 부모 무게에 전체 QAP와 당첨 횟수에 따른 증가분을 정수로 더해 현재 체인의 끝을 고른다.",
     canonicalHref: "/cs/blockchain/expected-consensus#tipset-weight",
   },
   "gpbft-weighted-strong-quorum": {
@@ -20261,36 +20261,36 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "rust-fil-proofs-proof-type-api-router",
     kind: "method",
     domain: "computer-science",
-    label: "rust-fil-proofs proof-type API router",
+    label: "rust-fil-proofs의 증명별 API 선택",
     definition:
-      "PoRep·WindowPoSt·WinningPoSt claim과 registered config type을 먼저 대조하고 exact generation·verification API family로 보내는 구현 경계입니다.",
+      "PoRep·WindowPoSt·WinningPoSt로 확인할 내용과 등록한 설정의 유형을 먼저 대조한다. 그에 맞는 증명 생성·검증 API를 고른다.",
     canonicalHref: "/cs/blockchain/filecoin-proofs#proof-profile",
   },
   "rust-fil-proofs-phase-output-envelope": {
     id: "rust-fil-proofs-phase-output-envelope",
     kind: "concept",
     domain: "computer-science",
-    label: "rust-fil-proofs phase-output envelope",
+    label: "rust-fil-proofs의 단계별 작업 기록",
     definition:
-      "Proof profile·upstream artifact·typed inputs/outputs·cache manifest·binary revision을 하나의 phase job generation으로 묶는 재현 가능한 artifact receipt입니다.",
+      "증명 설정과 앞 단계의 결과, 자료형이 정해진 입력과 출력, 캐시 목록, 실행 파일 버전을 같은 작업 세대로 묶어 재현에 필요한 기록을 남긴다.",
     canonicalHref: "/cs/blockchain/filecoin-proofs#phase-envelope",
   },
   "rust-fil-proofs-verifier-proof-byte-router": {
     id: "rust-fil-proofs-verifier-proof-byte-router",
     kind: "method",
     domain: "computer-science",
-    label: "rust-fil-proofs verifier proof-byte router",
+    label: "rust-fil-proofs의 요청과 증명 대조",
     definition:
-      "Canonical proof bytes를 exact profile의 verifier로 보내고 trusted job state에서 재구성한 public statement와 함께 승인하는 검증 경계입니다.",
+      "정해진 형식의 증명 바이트를 설정에 맞는 검증기에 보낸다. 신뢰할 수 있는 작업 기록에서 공개 정보를 다시 구성해 함께 검증한 뒤 승인한다.",
     canonicalHref: "/cs/blockchain/filecoin-proofs#verification-router",
   },
   "rust-fil-proofs-stack-release-gate": {
     id: "rust-fil-proofs-stack-release-gate",
     kind: "method",
     domain: "computer-science",
-    label: "rust-fil-proofs stack release gate",
+    label: "rust-fil-proofs의 새 버전 점검",
     definition:
-      "Claim별 negative oracle·independent verification과 phase I/O·compute·queue·end-to-end receipt를 검사해 proof stack revision을 채택하거나 rollback하는 절차입니다.",
+      "증명 종류마다 잘못된 입력을 거부하는지 독립 검증 결과와 대조한다. 단계별 입출력과 계산, 대기, 전체 소요 시간을 확인해 새 버전을 채택하거나 이전 버전으로 되돌린다.",
     canonicalHref: "/cs/blockchain/filecoin-proofs#release-gate",
   },
   "rust-fil-proofs-pc1-replica-label-artifact": {
@@ -20369,36 +20369,36 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "pdp-dataset-logical-array-artifact",
     kind: "concept",
     domain: "computer-science",
-    label: "PDP dataset logical-array artifact",
+    label: "PDP의 데이터 묶음과 리프 번호",
     definition:
-      "Ordered piece identifiers·roots·leaf counts의 prefix ranges와 set/provider/listener·schedule revision을 하나의 immutable challenge dataset으로 묶는 artifact입니다.",
+      "데이터 묶음의 기록에는 조각 식별자와 루트, 리프 수와 번호 구간을 등록 순서대로 담는다. 묶음·제공자·통지 수신자·일정의 버전도 함께 고정해 같은 검사를 재현한다.",
     canonicalHref: "/cs/blockchain/filecoin-pdp#dataset-artifact",
   },
   "pdp-challenge-merkle-proof-receipt": {
     id: "pdp-challenge-merkle-proof-receipt",
     kind: "concept",
     domain: "computer-science",
-    label: "PDP challenge Merkle-proof receipt",
+    label: "PDP 검사 위치와 머클 증명 영수증",
     definition:
-      "Period seed·set ID·proof index에서 파생한 logical leaf와 piece-local offset, leaf/path·expected root·contract verification result를 묶은 possession evidence입니다.",
+      "기간별 시드와 묶음 ID, 증명 순번으로 정한 전체 번호와 조각 안의 위치를 연결한다. 리프, 경로, 기대한 루트와 계약의 검증 결과를 보관 증거로 남긴다.",
     canonicalHref: "/cs/blockchain/filecoin-pdp#challenge-proof",
   },
   "pdp-proving-period-fault-state": {
     id: "pdp-proving-period-fault-state",
     kind: "concept",
     domain: "distributed-systems",
-    label: "PDP proving-period fault state",
+    label: "PDP의 기간별 증명 누락 기록",
     definition:
-      "Previous/next challenge epoch·proof deadline·submission/finality와 success·miss·fault·listener event를 set revision별로 추적하는 contract schedule 상태입니다.",
+      "데이터 묶음의 버전별로 이전과 다음 검사 시점, 증명 기한, 거래 제출·확정, 성공·미제출·누락과 수신 이벤트를 추적한다.",
     canonicalHref: "/cs/blockchain/filecoin-pdp#period-state",
   },
   "pdp-contract-provider-release-gate": {
     id: "pdp-contract-provider-release-gate",
     kind: "method",
     domain: "distributed-systems",
-    label: "PDP contract-provider release gate",
+    label: "PDP 계약과 제공자 기록의 대조",
     definition:
-      "Provider upload/CommP/dataset artifact와 contract statement를 대조하고 malformed proof·deadline·reorg·retry를 재생해 compatible revisions를 채택하거나 rollback하는 절차입니다.",
+      "제공자의 업로드·CommP·데이터 묶음 기록을 계약의 기록과 대조한다. 형식이 맞지 않는 증명, 마감, 체인 재구성과 재시도를 확인한 뒤 호환되는 버전을 채택하거나 이전 버전으로 복구한다.",
     canonicalHref: "/cs/blockchain/filecoin-pdp#release-gate",
   },
   "pbft-preprepare-slot-admission": {
@@ -72025,42 +72025,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "drand-threshold-bls-round-signature",
     relation: "extends",
     reason:
-      "Single BLS verification을 threshold shares의 unique recovered round signature로 확장합니다.",
+      "여러 노드의 부분 서명을 합친 회차별 공동 서명도 BLS 서명 한 개로 검증한다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
     to: "drand-chain-hash-round-binding",
     relation: "prerequisite",
     reason:
-      "Chain info·round·previous signature를 모호하지 않은 signed message로 직렬화합니다.",
+      "체인이 정한 규칙에 맞춰 회차와 필요한 경우 직전 서명을 정해진 순서로 바이트로 바꾼다.",
   },
   {
     from: "drand-threshold-bls-round-signature",
     to: "drand-chain-hash-round-binding",
     relation: "constrains",
     reason:
-      "Recovered signature가 정확한 chain/round message에 속하도록 결속합니다.",
+      "공동 서명을 해당 체인의 공개 키와 그 회차의 메시지로 확인한다.",
   },
   {
     from: "vdf-sequential-evaluation-fast-verification",
     to: "drand-chain-hash-round-binding",
     relation: "contrasts",
     reason:
-      "Threshold beacon의 unpredictability/liveness와 sequential-delay beacon을 구분합니다.",
+      "필요한 수의 노드가 참여하기 전에는 결과를 알 수 없다는 전제와 순차 계산에 시간이 걸린다는 전제를 구별한다.",
   },
   {
     from: "drand-chain-hash-round-binding",
     to: "drand-randomness-consumer-release-gate",
     relation: "evaluates",
     reason:
-      "Wrong chain/round/previous signature/replay를 consumer admission에서 거절합니다.",
+      "앱은 체인, 회차 또는 필요한 직전 서명이 다르거나 지난 응답을 다시 받으면 그 값을 쓰지 않는다.",
   },
   {
     from: "drand-randomness-consumer-release-gate",
     to: "drand-future-round-commit-boundary",
     relation: "constrains",
     reason:
-      "유효한 beacon 검증 뒤에도 결과를 본 후 round를 고르는 편향을 막도록 미래 round 선택과 application domain을 먼저 고정합니다.",
+      "비콘의 서명이 유효해도 운영자가 나중에 회차를 고르면 결과가 한쪽에 유리해질 수 있다. 미리 사용할 회차와 앱의 용도 표지를 정한다.",
   },
   {
     from: "bit-byte",
@@ -74731,56 +74731,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "avalanche-snowflake-consecutive-confidence",
     relation: "produces",
     reason:
-      "AlphaPreference와 AlphaConfidence 판정이 preference와 consecutive streak를 서로 다르게 갱신합니다.",
+      "두 표 수 기준을 각각 적용하므로 선호가 바뀌어도 연속 횟수는 늘지 않을 수 있다.",
   },
   {
     from: "avalanche-snowflake-consecutive-confidence",
     to: "avalanche-snowball-cumulative-preference",
     relation: "extends",
     reason:
-      "연속 decision 상태 위에 choice별 cumulative successful-poll strength를 추가합니다.",
+      "연속으로 성공한 횟수와 함께 후보마다 선호 기준을 충족한 조사 횟수도 기록한다.",
   },
   {
     from: "avalanche-snowball-cumulative-preference",
     to: "avalanche-local-decision-network-boundary",
     relation: "constrains",
     reason:
-      "Local cumulative preference와 beta decision을 network-wide agreement로 확대하지 않게 합니다.",
+      "한 노드의 누적 선호와 beta에 따른 결정만으로 네트워크 전체의 합의를 판단할 수 없다.",
   },
   {
     from: "consensus-finality-semantics-boundary",
     to: "avalanche-local-decision-network-boundary",
     relation: "constrains",
     reason:
-      "표본을 조사한 노드의 결정을 전통적 BFT의 인증서나 번복할 수 없는 확정으로 해석하지 않는다.",
+      "표본에 근거한 한 노드의 결정과 인증서에 근거한 확정적 최종성을 구분한다.",
   },
   {
     from: "filecoin-ec-poisson-win-count",
     to: "filecoin-ec-compatible-tipset",
     relation: "produces",
     reason:
-      "같은 epoch에서 선출된 providers의 blocks 가운데 parent commitments가 맞는 것만 tipset 후보가 됩니다.",
+      "같은 에포크에 선출된 제공자들의 블록 중 부모를 가리키는 값이 맞는 것만 함께 묶을 수 있다.",
   },
   {
     from: "filecoin-ec-compatible-tipset",
     to: "filecoin-ec-block-validation-candidate",
     relation: "prerequisite",
     reason:
-      "같은 parent state에서 실행할 수 있어야 proof·header·messages full validation을 적용할 수 있습니다.",
+      "같은 부모 상태에서 실행할 수 있어야 블록 헤더와 증명, 메시지를 같은 기준으로 검증할 수 있다.",
   },
   {
     from: "filecoin-ec-block-validation-candidate",
     to: "filecoin-ec-weighted-head-selection",
     relation: "prerequisite",
     reason:
-      "Full validation을 통과한 branches만 chain-weight 경쟁에 참여합니다.",
+      "전체 검증을 통과한 갈래만 체인 무게를 비교할 수 있다.",
   },
   {
     from: "fork-choice-finality-separation",
     to: "filecoin-ec-weighted-head-selection",
     relation: "constrains",
     reason:
-      "더 무거운 EC head 선택을 irreversible checkpoint finality와 분리합니다.",
+      "더 무거운 체인을 선택하는 일과 특정 지점까지 되돌릴 수 없게 확정하는 일을 구분한다.",
   },
   {
     from: "bft-honest-quorum-intersection",
@@ -74822,7 +74822,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "filecoin-f3-ec-input-finalized-prefix",
     relation: "prerequisite",
     reason:
-      "EC는 가중치로 고른 현재 체인을 F3에 제안한다. 이 후보와 이전에 확정한 기준점은 구분한다.",
+      "EC가 가중치를 기준으로 고른 유효한 체인이 F3 제안의 바탕이 된다. 이 후보와 이전에 확정한 기준 체인을 구분한다.",
   },
   {
     from: "gpbft-phase-certificate-transition",
@@ -75869,14 +75869,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-fil-proofs-proof-type-api-router",
     relation: "prerequisite",
     reason:
-      "PoRep·WindowPoSt·WinningPoSt의 서로 다른 claim을 알아야 exact API profile을 선택할 수 있습니다.",
+      "PoRep·WindowPoSt·WinningPoSt가 각각 무엇을 확인하는지 알아야 맞는 API와 설정을 고를 수 있다.",
   },
   {
     from: "rust-fil-proofs-proof-type-api-router",
     to: "rust-fil-proofs-phase-output-envelope",
     relation: "produces",
     reason:
-      "승인된 proof profile이 phase output에 포함할 typed inputs·outputs와 cache identity를 정합니다.",
+      "승인한 증명 설정에 따라 단계별 결과에 기록할 입력과 출력의 자료형, 캐시 식별 정보가 정해진다.",
   },
   {
     from: "filecoin-proof-phase-artifact-chain",
@@ -75897,14 +75897,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-fil-proofs-verifier-proof-byte-router",
     relation: "prerequisite",
     reason:
-      "Expected statement와 proof profile을 재구성할 phase receipt가 있어야 proof를 안전하게 검증합니다.",
+      "단계별 작업 기록이 있어야 원래 검증하려던 공개 정보와 증명 설정을 다시 구성해 대조할 수 있다.",
   },
   {
     from: "rust-fil-proofs-verifier-proof-byte-router",
     to: "rust-fil-proofs-stack-release-gate",
     relation: "evaluates",
     reason:
-      "Claim별 independent verification 결과와 negative oracle이 stack revision의 release 여부를 결정합니다.",
+      "증명 종류마다 독립 검증 결과와 틀린 입력에 대해 예상한 판정을 대조해 새 버전을 운영에 쓸지 정한다.",
   },
   {
     from: "filecoin-proof-deadline-release-gate",
@@ -76016,14 +76016,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pdp-dataset-logical-array-artifact",
     relation: "prerequisite",
     reason:
-      "PDP possession claim을 PoRep·retrieval과 분리해야 dataset artifact의 완료 범위를 올바르게 정합니다.",
+      "PDP가 확인한 보관 상태를 PoRep과 파일 전달 결과에서 구분해야 데이터 묶음의 기록만으로 확인할 수 있는 범위를 알 수 있다.",
   },
   {
     from: "pdp-dataset-logical-array-artifact",
     to: "pdp-challenge-merkle-proof-receipt",
     relation: "produces",
     reason:
-      "Ordered pieces와 prefix ranges가 derived logical challenge를 piece-local Merkle opening으로 매핑합니다.",
+      "조각 순서와 누적 리프 번호 구간을 사용해 검사할 전체 번호를 조각 안의 머클 증명 위치로 바꾼다.",
   },
   {
     from: "por-sampling-detection",
@@ -76037,28 +76037,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pdp-proving-period-fault-state",
     relation: "produces",
     reason:
-      "해당 period의 verified proofs 또는 miss가 success·fault와 next challenge state를 만듭니다.",
+      "이번 기간의 증명 검증 결과와 누락 여부가 성공·누락 기록과 다음 검사 상태를 정한다.",
   },
   {
     from: "storage-proof-evidence-ledger",
     to: "pdp-proving-period-fault-state",
     relation: "extends",
     reason:
-      "일반 evidence ledger를 PDP contract의 epoch·deadline·listener·finality 상태로 구체화합니다.",
+      "PDP 원장에서는 계약의 검사 시점, 제출 마감, 통지 수신과 체인 확정 여부를 근거로 남긴다.",
   },
   {
     from: "pdp-proving-period-fault-state",
     to: "pdp-contract-provider-release-gate",
     relation: "evaluates",
     reason:
-      "Period success·fault·reorg와 provider artifact parity가 compatible deployment revision의 채택을 결정합니다.",
+      "기간별 성공과 누락, 체인 재구성과 제공자 기록의 일치 여부를 보고 배포할 버전을 정한다.",
   },
   {
     from: "storage-proof-service-boundary",
     to: "pdp-contract-provider-release-gate",
     relation: "constrains",
     reason:
-      "PDP possession receipt를 retrieval SLA나 future availability로 확대하지 않도록 release claim을 제한합니다.",
+      "PDP 보관 영수증만으로는 파일 전달 SLA를 지킬 수 있는지, 앞으로도 파일을 받을 수 있는지 알 수 없다.",
   },
   {
     from: "commonware-runtime-context-actor-lifecycle",
@@ -76177,7 +76177,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lotus-suite-process-responsibility-map",
     relation: "prerequisite",
     reason:
-      "저장 제공자의 서비스와 Lotus 데몬이 맡은 일을 비교해, Lotus가 체인 후보를 검증하고 실행하는 이유를 설명한다.",
+      "Lotus 데몬이 저장 제공자의 서비스와 별도로 체인 후보를 검증하고 메시지를 실행하는 이유를 설명한다.",
   },
   {
     from: "lotus-suite-process-responsibility-map",
@@ -76191,7 +76191,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lotus-chain-provider-artifact-handoff",
     relation: "extends",
     reason:
-      "증명 단계의 영수증을 저장 제공자의 작업에서 현재 체인의 메시지와 상태 영수증까지 연결한다.",
+      "증명 단계의 기록을 제공자의 작업과 연결하고 현재 체인에 남은 메시지와 상태 영수증까지 추적한다.",
   },
   {
     from: "lotus-chain-provider-artifact-handoff",
@@ -76205,7 +76205,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lotus-chainsync-header-message-receipt",
     relation: "prerequisite",
     reason:
-      "같은 parent context를 공유한다는 tipset 정의에 따라 수집할 header·message group의 검증 단위가 정해진다.",
+      "같은 부모 상태를 공유하는 팁셋을 기준으로 수집한 블록 헤더와 메시지를 묶어 검증한다.",
   },
   {
     from: "lotus-chainsync-header-message-receipt",
@@ -76219,7 +76219,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lotus-tipset-state-replay-receipt",
     relation: "constrains",
     reason:
-      "Consensus checks와 expected commitments를 통과한 candidate만 state replay 결과를 갖추고 head 경쟁에 들어간다.",
+      "합의 규칙과 헤더에 적힌 값을 대조하고 상태를 다시 실행한 결과가 있는 후보만 체인 선택에 참여한다.",
   },
   {
     from: "lotus-tipset-state-replay-receipt",
@@ -76233,7 +76233,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lotus-head-change-reorg-application",
     relation: "extends",
     reason:
-      "Protocol fork-choice 결과를 ChainStore의 common-ancestor revert/apply와 subscriber notification으로 구체화한다.",
+      "ChainStore는 갈래 선택 결과에 따라 공통 조상 뒤의 기록을 취소하고 새 기록을 적용한 뒤 구독자에게 알린다.",
   },
   {
     from: "lotus-chainsync-header-message-receipt",
