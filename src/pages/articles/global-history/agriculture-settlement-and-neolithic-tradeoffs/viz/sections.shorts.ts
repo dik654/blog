@@ -64,7 +64,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
 };
 
 const YIELD = N("yield", "생산 증가", "면적당 더 많이", 0, 0, "accent");
-const PEAK = N("peak", "일이 몰림", "파종·수확철", 1, 0, "warn");
+const PEAK = N("peak", "농사일", "파종·수확철", 1, 0, "warn");
 const FEED = N("feed", "더 많은 사람", "먹일 수 있음", 0, 1);
 const RISK = N("risk", "큰 손실", "날씨·병충해", 1, 1, "warn");
 const BASE = N("base", "생기는 기반", "기술·의례·교환", 0, 2, "store");
@@ -76,7 +76,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
   tag: "이익과 위험",
   question: "많으면 넉넉할까?",
   scenes: [
-    { label: "노동", title: "더 먹이지만 일이 몰린다", subtitle: "계절의 노동", diagram: { nodes: [YIELD, PEAK, FEED], edges: N_EDGES, highlight: ["peak"] }, takeaway: "**생산 증가**와 함께 **일이 몰림**도 온다", narration: "생산 증가는 더 많은 사람을 먹이지만 파종·제초·수확철에 일이 몰리는 부담도 낳는다.", mentions: ["생산 증가", "일이 몰림", "더 많은 사람"] },
+    { label: "노동", title: "파종철과 수확철에는 왜 바쁠까?", subtitle: "계절의 노동", diagram: { nodes: [YIELD, PEAK, FEED], edges: N_EDGES, highlight: ["peak"] }, takeaway: "더 많은 사람을 먹일 수 있어도 **농사일**은 특정 시기에 몰린다", narration: "생산 증가로 더 많은 사람이 먹고살 수 있다. 씨 뿌리기와 김매기, 수확은 각각 때를 맞춰야 해서 일손이 한꺼번에 필요하다.", mentions: ["생산 증가", "농사일", "더 많은 사람"] },
     { label: "위험", title: "몇 작물에 기대면 함께 잃는다", subtitle: "질병 경로도 열린다", diagram: { nodes: [YIELD, PEAK, FEED, RISK], edges: [...N_EDGES, tie("peak", "risk")], highlight: ["risk"] }, takeaway: "날씨와 병충해가 **큰 손실**을 낼 수 있다", narration: "몇 작물에 기대면 큰 손실이 한꺼번에 올 수 있다. 가축과 가까워지면 새 질병 경로도 열린다.", mentions: ["큰 손실"] },
     { label: "몫", title: "기반도 생기니 돌아간 곳을 본다", subtitle: "양쪽을 함께", diagram: { nodes: [YIELD, PEAK, FEED, RISK, BASE, WHO], edges: [...N_EDGES, tie("peak", "risk"), link("feed", "base"), tie("base", "who")], highlight: ["base", "who"] }, takeaway: "이익과 위험이 **누구에게?** 갔는지 본다", narration: "저장과 정착은 생기는 기반이 된다. 이익과 위험이 누구에게 돌아갔는지 함께 봐야 한다.", mentions: ["생기는 기반", "누구에게?"] },
   ],
@@ -104,8 +104,8 @@ export const NAMES_SPEC: ShortExplainerSpec = {
 const BAD = N("bad", "흉작 50", "(가정)", 0, 0, "warn");
 const STOCK = N("stock", "비축 20", "관리자가 확인", 1, 0, "store");
 const SUM = N("sum", "쓸 곡물 70", "50 + 20", 0, 1);
-const EAT_SEED = N("eatseed", "종자를 먹음", "내년 생산↓", 1, 1, "warn");
-const SAVE_SEED = N("save", "종자 15 지킴", "남은 몫 55", 0, 2, "accent");
+const EAT_SEED = N("eatseed", "종자까지 먹기", "내년 생산↓", 1, 1, "warn");
+const SAVE_SEED = N("save", "종자 15 보관", "남은 몫 55", 0, 2, "accent");
 const RULE = N("rule", "배급 규칙", "열쇠·순서", 0, 3);
 const K_EDGES = [link("bad", "stock"), link("bad", "sum")];
 const K_SPLIT = [...K_EDGES, tie("sum", "eatseed"), link("sum", "save")];
@@ -116,7 +116,7 @@ export const MECH_SPEC: ShortExplainerSpec = {
   question: "씨앗을 먹을까?",
   scenes: [
     { label: "확인", title: "창고에 남은 양부터 확인한다", subtitle: "흉작이 온 해", diagram: { nodes: [BAD, STOCK, SUM], edges: K_EDGES, highlight: ["stock", "sum"] }, takeaway: "**흉작 50**에 **비축 20**을 더해 본다", narration: "(가정) 흉작 50이 오면 관리자는 남은 비축 20을 확인한다. 합친 쓸 곡물 70이 출발점이다.", mentions: ["흉작 50", "비축 20", "쓸 곡물 70"] },
-    { label: "선택", title: "오늘의 부족과 내년의 생산", subtitle: "종자의 두 길", diagram: { nodes: [BAD, STOCK, SUM, EAT_SEED, SAVE_SEED], edges: K_SPLIT, highlight: ["eatseed", "save"] }, takeaway: "**종자를 먹음**은 내년 생산을 깎는다", narration: "종자를 먹으면 당장의 부족은 줄어든다. ‘종자 15 지킴’을 택하면 내년을 남기고 지금 몫을 55로 만든다.", mentions: ["종자를 먹음", "종자 15 지킴"] },
+    { label: "선택", title: "오늘의 부족과 내년의 생산", subtitle: "종자의 두 길", diagram: { nodes: [BAD, STOCK, SUM, EAT_SEED, SAVE_SEED], edges: K_SPLIT, highlight: ["eatseed", "save"] }, takeaway: "지금 **종자**까지 먹으면 내년에 뿌릴 씨앗이 줄어든다", narration: "종자까지 먹으면 당장 먹을 양은 늘어난다. 종자 15를 남겨 두면 내년에 씨를 뿌릴 수 있지만 지금 먹을 몫은 55다.", mentions: ["종자까지", "종자 15"] },
     { label: "권한", title: "나누는 순서가 정치가 된다", subtitle: "누가 정하나", diagram: { nodes: [BAD, STOCK, SUM, EAT_SEED, SAVE_SEED, RULE], edges: [...K_SPLIT, link("save", "rule")], pulses: [{ from: "save", to: "rule", kind: "request" }], highlight: ["rule"] }, takeaway: "**배급 규칙**에서 보이지 않던 권한이 드러난다", narration: "배급 규칙은 공동회의가 정할 수도, 특정 가구·사원·지도자가 쥘 수도 있다.", mentions: ["배급 규칙"] },
   ],
 };

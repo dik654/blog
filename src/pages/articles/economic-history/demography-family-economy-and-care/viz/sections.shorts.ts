@@ -89,9 +89,9 @@ export const NEED_SPEC: ShortExplainerSpec = {
       title: "가구를 한 명처럼 본 가정",
       subtitle: "소득 100 (가정)",
       diagram: draw([["inc", "가구 소득", "100", 0, 0, "store"], ["same", "똑같이 쓴다", "보장 없음", 1, 1, "warn"]], [["inc", "same"]], ["inc", "same"]),
-      takeaway: "**가구 소득** 100이 모두에게 똑같이 쓰인다는 **보장 없음**",
+      takeaway: "**가구 소득** 100이 모두에게 똑같이 쓰인다는 **보장**은 없다",
       narration: "(가정) 가구 소득 100이 있어도 모든 구성원에게 똑같이 쓰인다고 볼 수 없다.",
-      mentions: ["가구 소득", "보장 없음"],
+      mentions: ["가구 소득", "보장"],
     },
     {
       label: "통제",

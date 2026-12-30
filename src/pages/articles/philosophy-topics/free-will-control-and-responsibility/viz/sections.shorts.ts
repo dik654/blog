@@ -90,7 +90,7 @@ const WHY = N("why", "책임 묻기", "왜 통제를?", 0, 0, "accent");
 const HARM = N("harm", "피해 확인", "하는 구실", 1, 0, "store");
 const RULE = N("rule", "규칙과 관계", "지키고 고침", 1, 1, "store");
 const ALLB = N("allb", "모두 비난", "공정성 잃음", 0, 1, "warn");
-const GROW = N("grow", "못 키움", "반응하는 능력", 0, 2, "warn");
+const GROW = N("grow", "반응하는 능력", "키우지 못함", 0, 2, "warn");
 const NONE = N("none", "모두 면책", "원인만 보고", 1, 2, "warn");
 const LOST = N("lost", "흐려지는 차이", "숙고·약속·교육", 1, 3, "warn");
 
@@ -100,7 +100,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
   question: "통제가 왜 필요할까?",
   scenes: [
     { label: "구실", title: "책임을 묻는 일이 하는 것", subtitle: "피해·규칙·관계", diagram: { nodes: [WHY, HARM, RULE], edges: [link("why", "harm"), link("harm", "rule")], highlight: ["harm", "rule"] }, takeaway: "**책임 묻기**는 규칙과 관계를 지키는 구실을 한다", narration: "책임 묻기에는 피해 확인이라는 구실이 있고, 규칙을 지키게 하며 관계를 고치는 구실도 있다.", mentions: ["책임 묻기", "피해 확인"] },
-    { label: "과잉", title: "통제 밖까지 똑같이 비난하면", subtitle: "잃는 것 둘", diagram: { nodes: [WHY, HARM, RULE, ALLB, GROW], edges: [link("why", "harm"), link("harm", "rule"), link("why", "allb"), link("allb", "grow")], highlight: ["allb", "grow"] }, takeaway: "**모두 비난**은 공정성을 잃고 능력도 **못 키움**", narration: "어찌할 수 없던 결과까지 모두 비난하면 공정성을 잃고, 이유에 반응하는 능력은 키우지 못한다.", mentions: ["모두 비난", "못 키움"] },
+    { label: "과잉", title: "통제 밖까지 똑같이 비난하면", subtitle: "잃는 것 둘", diagram: { nodes: [WHY, HARM, RULE, ALLB, GROW], edges: [link("why", "harm"), link("harm", "rule"), link("why", "allb"), link("allb", "grow")], highlight: ["allb", "grow"] }, takeaway: "어쩔 수 없던 결과까지 **비난**하면 공정성을 잃는다", narration: "당사자가 어찌할 수 없던 결과까지 모두 비난하면 공정하지 않다. 이유에 반응하는 능력, 곧 이유를 듣고 행동을 바꾸는 능력도 기르기 어렵다.", mentions: ["모두 비난", "반응하는 능력"] },
     { label: "면책", title: "원인만 보고 책임을 없애면", subtitle: "반대쪽의 손실", diagram: { nodes: [WHY, HARM, RULE, ALLB, GROW, NONE, LOST], edges: [link("why", "harm"), link("harm", "rule"), link("why", "allb"), link("allb", "grow"), link("none", "lost")], highlight: ["none", "lost"] }, takeaway: "**모두 면책**하면 **흐려지는 차이**가 생긴다", narration: "원인이 있었다고 모두 면책하면 숙고·약속·교육·예방이 만드는 차이가 흐려져 설명하기 어렵다.", mentions: ["모두 면책", "흐려지는 차이"] },
   ],
 };

@@ -768,8 +768,8 @@ export const NEED_SPEC: ShortExplainerSpec = {
           },
           {
             "id": "dead",
-            "label": "살릴 수 없음",
-            "role": "손실·비용 증가",
+            "label": "회생 가능성",
+            "role": "없으면 손실↑",
             "x": 158,
             "y": 150,
             "tone": "warn"
@@ -790,10 +790,10 @@ export const NEED_SPEC: ShortExplainerSpec = {
           "dead"
         ]
       },
-      "takeaway": "**살릴 수 없음**이 분명하면 오래 끌수록 손해다",
-      "narration": "살릴 수 없음이 분명한 회사를 오래 붙잡으면 새 손실과 비용이 늘어난다.",
+      "takeaway": "**회생 가능성**이 없다면 결정을 미룰수록 손실이 커진다",
+      "narration": "사업을 다시 일으킬 수 없는 회사라면 결정을 미루는 동안에도 손실과 비용이 쌓인다.",
       "mentions": [
-        "살릴 수 없음"
+        "회생 가능성"
       ]
     },
     {

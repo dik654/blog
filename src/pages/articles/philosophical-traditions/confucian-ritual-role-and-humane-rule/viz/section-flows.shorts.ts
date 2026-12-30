@@ -105,7 +105,7 @@ export const CF_NAMES_SHORT: ShortExplainerSpec = {
 };
 
 const source = steps(
-  [N("law", "정령·형벌", "이끄는 방법", 0, 0), N("avoid", "벌을 피함", "부끄러움 없이", 1, 0, "warn"), N("li", "덕과 예", "이끄는 방법", 0, 1), N("shame", "부끄러움 앎", "스스로 바로잡음", 1, 1, "accent"), N("star", "북극성 비유", "별이 향한다", 0, 2, "store"), N("scope", "규범적 비교", "폐지 지침 아님", 1, 2)],
+  [N("law", "정령·형벌", "이끄는 방법", 0, 0), N("avoid", "벌 피하기", "부끄러움 없이", 1, 0, "warn"), N("li", "덕과 예", "이끄는 방법", 0, 1), N("shame", "부끄러움 앎", "스스로 바로잡음", 1, 1, "accent"), N("star", "북극성 비유", "별이 향한다", 0, 2, "store"), N("scope", "규범적 비교", "폐지 지침 아님", 1, 2)],
   [["law", "avoid"], ["law", "li"], ["li", "shame"], ["li", "star"], ["star", "scope"]],
 );
 
@@ -114,7 +114,7 @@ export const CF_SOURCE_SHORT: ShortExplainerSpec = {
   tag: "『논어』 위정",
   question: "형벌을 없애라는 말?",
   scenes: [
-    { label: "형벌", title: "두 가지 이끄는 방법", subtitle: "위정편의 대비", diagram: source(3), takeaway: "**벌을 피함**에 그치고 부끄러움은 없을 수 있다", narration: "위정편은 정령·형벌로 이끌면 사람들이 벌을 피하는 데 그치고 부끄러움을 갖지 않을 수 있다고 말하며, 덕과 예를 맞세운다.", mentions: ["정령·형벌", "벌을 피함", "덕과 예"] },
+    { label: "형벌", title: "두 가지 이끄는 방법", subtitle: "위정편의 대비", diagram: source(3), takeaway: "형벌로 이끌면 **벌 피하기**에 그치고 부끄러움은 없을 수 있다", narration: "위정편은 정령·형벌로 이끌면 사람들이 벌을 피하는 데 그치고 부끄러움을 갖지 않을 수 있다고 말하며, 덕과 예를 맞세운다.", mentions: ["정령·형벌", "벌 피하기", "덕과 예"] },
     { label: "덕과 예", title: "덕과 예로 이끌면", subtitle: "위정편의 다른 쪽", diagram: source(4), takeaway: "**덕과 예**는 **부끄러움 앎**으로 이어진다고 대비한다", narration: "덕과 예로 이끌면 부끄러움을 알게 되고 스스로 바로잡는다고 대비한다.", mentions: ["덕과 예", "부끄러움 앎"] },
     { label: "범위", title: "북극성 비유와 읽는 범위", subtitle: "이 글의 사용법", diagram: source(6), takeaway: "이 글은 **규범적 비교**로만 가져다 쓴다", narration: "같은 편의 북극성 비유는 덕으로 다스리는 사람이 제자리에 있고 다른 별들이 그를 향한다고 말한다. 이 글은 이를 행정 지침이 아닌 규범적 비교로 읽는다.", mentions: ["북극성 비유", "규범적 비교"] },
   ],

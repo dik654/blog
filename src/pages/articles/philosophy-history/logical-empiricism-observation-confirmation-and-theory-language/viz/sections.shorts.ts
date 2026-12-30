@@ -65,7 +65,7 @@ export const LE_NEED_SHORT: ShortExplainerSpec = {
   question: "다 못 보면 빈말?",
   scenes: grow("금속은 열에 팽창", [
     { box: ["모든 금속", "과거·미래까지"], from: 0, label: "문장", title: "모든 금속을 말한다", subtitle: "보편 문장", takeaway: "**모든 금속**은 **과거·미래까지** 가리킨다", narration: "금속은 열에 팽창한다는 문장은 모든 금속, 곧 과거·미래까지를 말한다.", mentions: ["금속은 열에 팽창", "모든 금속", "과거·미래까지"] },
-    { box: ["완전 검증", "법칙이 밀려남", "warn"], from: 1, label: "문제", title: "한 번에 다 볼 수 없다", subtitle: "완전 검증의 벽", takeaway: "**완전 검증**만 요구하면 **법칙이 밀려남**", narration: "뜻의 조건을 완전 검증에만 묶으면 과학 법칙이 밀려나는 문제를 피할 수 없다.", mentions: ["완전 검증", "법칙이 밀려남"] },
+    { box: ["완전 검증", "과학 법칙 제외", "warn"], from: 1, label: "문제", title: "한 번에 다 볼 수 없다", subtitle: "완전 검증의 벽", takeaway: "**완전 검증**만 요구하면 **과학 법칙**이 밀려난다", narration: "뜻의 조건을 완전 검증에만 묶으면 과학 법칙이 밀려나는 문제를 피할 수 없다.", mentions: ["완전 검증", "과학 법칙"] },
     { box: ["확인", "지지의 정도"], from: 0, label: "전환", title: "얼마나 지지하는가", subtitle: "카르납 등", takeaway: "**확인**은 **지지의 정도**를 따진다", narration: "그래서 카르납 등은 관찰이 이론을 어느 정도 지지하는지, 곧 확인과 지지의 정도를 따졌다.", mentions: ["확인", "지지의 정도"] },
     { box: ["보조 가정", "반증도 복잡"], from: 3, label: "한계", title: "한 번의 반증도", subtitle: "보조 가정", takeaway: "**보조 가정** 때문에 **반증도 복잡**하다", narration: "반증 한 번에 이론을 버리는 규칙도 보조 가정이 끼어 있어 반증도 복잡하다.", mentions: ["보조 가정", "반증도 복잡"] },
   ]),

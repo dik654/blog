@@ -43,7 +43,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
 
 const CHEAP = N("cheap", "낮은 단가", "한 곳 대량 생산", C[0], R[0], "accent");
 const ALT = N("alt", "대체 어려움", "항만·전력·정치", C[1], R[0], "warn");
-const STOCK = N("stock", "재고 줄임", "자금은 아낌", C[0], R[1]);
+const STOCK = N("stock", "재고 축소", "자금은 아낌", C[0], R[1]);
 const TIME = N("time", "짧은 시간", "지연을 버틸 여유", C[1], R[1], "warn");
 const WORK = N("work", "플랫폼 노동", "새 고객을 만남", C[0], R[2]);
 const SELF = N("self", "스스로 부담", "대기·장비·보험", C[1], R[2], "warn");
@@ -54,7 +54,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
   question: "가장 싸면 가장 좋을까?",
   scenes: [
     { label: "집중", title: "단가를 낮추면 대신할 곳이 준다", subtitle: "한 지역 생산", diagram: { nodes: [CHEAP, ALT], edges: [{ from: "cheap", to: "alt" }], highlight: ["alt"], marks: [{ x: 144, y: 110, text: "평균비용 밖의 위험" }] }, takeaway: "**낮은 단가** 뒤에 **대체 어려움**이 있을 수 있다", narration: "부품을 한 지역에서 대량 생산하면 낮은 단가를 얻을 수 있지만 충격이 오면 대체하기 어려워진다.", mentions: ["낮은 단가", "대체 어려움"] },
-    { label: "재고", title: "재고를 줄이면 버틸 시간도 준다", subtitle: "평소와 지연 때", diagram: { nodes: [CHEAP, ALT, STOCK, TIME], edges: [{ from: "cheap", to: "alt" }, { from: "stock", to: "time" }], highlight: ["stock", "time"] }, takeaway: "**재고 줄임**은 여유도 함께 줄인다", narration: "재고를 줄이면 평소 자금을 아끼지만 지연을 버틸 짧은 시간만 남는다.", mentions: ["재고 줄임", "짧은 시간"] },
+    { label: "재고", title: "배송이 늦어질 때 재고가 하는 일", subtitle: "평소와 지연 때", diagram: { nodes: [CHEAP, ALT, STOCK, TIME], edges: [{ from: "cheap", to: "alt" }, { from: "stock", to: "time" }], highlight: ["stock", "time"] }, takeaway: "**재고 축소**로 자금을 아끼면 배송 지연을 버틸 시간도 짧아진다", narration: "창고에 쌓아 둔 물건이 적으면 재고에 묶이는 돈도 적다. 다음 배가 늦게 오면 짧은 시간 안에 물건이 바닥날 수 있다.", mentions: ["재고 축소", "짧은 시간"] },
     { label: "노동", title: "낮은 가격 밖의 비용을 따로 본다", subtitle: "플랫폼과 공급자", diagram: { nodes: [CHEAP, ALT, STOCK, TIME, WORK, SELF], edges: [{ from: "cheap", to: "alt" }, { from: "stock", to: "time" }, { from: "work", to: "self" }], highlight: ["work", "self"] }, takeaway: "**플랫폼 노동**은 비용을 **스스로 부담**할 수 있다", narration: "플랫폼 노동은 새 고객을 만날 수 있지만 대기·장비·연료·사회보험 비용을 스스로 부담할 수 있다.", mentions: ["플랫폼 노동", "스스로 부담"] },
   ],
 };

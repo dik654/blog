@@ -734,11 +734,11 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
           "say"
         ]
       },
-      "takeaway": "**인도·배분** 기록일 **가능성 높음**",
+      "takeaway": "**인도·배분** 기록일 **가능성**이 높다",
       "narration": "미술관은 보리와 에머밀의 인도·배분을 기록했을 가능성이 높다고 설명한다.",
       "mentions": [
         "인도·배분",
-        "가능성 높음"
+        "가능성"
       ]
     },
     {
@@ -781,7 +781,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
           },
           {
             "id": "verb",
-            "label": "동사 없음",
+            "label": "동사 없는 기록",
             "role": "해석 불확실",
             "x": 2,
             "y": 150,
@@ -823,10 +823,10 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
           "no"
         ]
       },
-      "takeaway": "**동사 없음** 탓에 거래를 확정하기 어렵다",
+      "takeaway": "**동사 없는 기록**이라 거래를 확정하기 어렵다",
       "narration": "초기 문서에는 동사가 없어 해석이 불확실하다. 100가구의 납부나 왕의 세금에 대해서라면 이 유물은 ‘증거 아님’이다.",
       "mentions": [
-        "동사 없음",
+        "동사 없는 기록",
         "왕의 세금",
         "증거 아님"
       ]

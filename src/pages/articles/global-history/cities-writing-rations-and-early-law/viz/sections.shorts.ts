@@ -55,7 +55,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
 
 const OWE = N("owe", "서로 모름", "빚·품삯", C[0], R[0]);
 const NOTE = N("note", "남기는 것", "날짜·담보·증인", C[1], R[1], "accent");
-const BOUND = N("bound", "불리한 묶임", "글을 모를 때", C[1], R[2], "warn");
+const BOUND = N("bound", "불리한 기록", "글을 모를 때", C[1], R[2], "warn");
 
 export const NEED_SPEC: ShortExplainerSpec = {
   id: "hi-cw-need",
@@ -63,7 +63,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
   question: "기록만 있으면 될까?",
   scenes: [
     { label: "증거", title: "모르는 사이를 기록이 잇는다", subtitle: "분쟁의 범위를 줄인다", diagram: { nodes: [OWE, NOTE], edges: [{ from: "owe", to: "note" }], pulses: [{ from: "owe", to: "note", kind: "request" }], highlight: ["note"] }, takeaway: "**남기는 것**이 분쟁의 범위를 줄인다", narration: "도시에서는 ‘서로 모름’이 흔해 날짜·수량·담보·증인을 남긴다.", mentions: ["서로 모름", "남기는 것"] },
-    { label: "불리", title: "읽지 못하면 도리어 묶인다", subtitle: "기록의 반대쪽", diagram: { nodes: [OWE, NOTE, BOUND], edges: [{ from: "owe", to: "note" }, { from: "note", to: "bound", dashed: true }], highlight: ["bound"] }, takeaway: "**불리한 묶임**도 기록에서 생길 수 있다", narration: "글을 이해하지 못한 당사자에게 기록은 불리하게 옭아매는 것이 될 수 있다.", mentions: ["불리한 묶임"] },
+    { label: "불리", title: "읽지 못하면 도리어 묶인다", subtitle: "기록의 반대쪽", diagram: { nodes: [OWE, NOTE, BOUND], edges: [{ from: "owe", to: "note" }, { from: "note", to: "bound", dashed: true }], highlight: ["bound"] }, takeaway: "글을 모르면 **불리한 기록**에 묶일 수도 있다", narration: "글을 이해하지 못하는 당사자는 자기에게 불리한 기록에 묶일 수 있다.", mentions: ["불리한 기록"] },
     { label: "판단문", title: "새긴 글만으로는 다 모른다", subtitle: "재판 문서와 함께 읽는다", diagram: { nodes: [OWE, NOTE, BOUND, N("stone", "새긴 판단문", "지위와 손해", C[0], R[2], "store"), N("real", "재판 문서", "지역 관습도", C[0], R[3])], edges: [{ from: "owe", to: "note" }, { from: "note", to: "bound", dashed: true }, { from: "stone", to: "real", dir: "both" }], highlight: ["stone", "real"] }, takeaway: "**새긴 판단문**과 **재판 문서**를 견준다", narration: "새긴 판단문이 모든 사건에 적용됐다고 볼 수는 없어 재판 문서와 지역 관습을 함께 읽는다.", mentions: ["새긴 판단문", "재판 문서"] },
   ],
 };

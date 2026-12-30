@@ -48,7 +48,7 @@ export const TOTAL_OVERVIEW: ShortExplainerSpec = {
 };
 
 const plain = N("plain", "그대로 적힘", "배 1,207척", 0, 1);
-const rate = N("rate", "비율로 곱함", "한 척 200명", 1, 1);
+const rate = N("rate", "비율 곱셈", "한 척 200명", 1, 1);
 const guess = N("guess", "어림·가정", "여든 남짓", 1, 2, "warn");
 const use = N("use", "받는 근거", "수마다 다름", 0, 2, "store");
 
@@ -71,9 +71,9 @@ export const TOTAL_TAGS: ShortExplainerSpec = {
       title: "한 척당 200명은 비율이다",
       subtitle: "척수만큼 곱해진다",
       diagram: { nodes: [rec("수의 종류"), plain, rate], edges: [{ from: "record", to: "plain" }, { from: "plain", to: "rate" }], pulses: [{ from: "plain", to: "rate", kind: "payload" }], highlight: ["rate"] },
-      takeaway: "**비율로 곱함**이 틀리면 오차도 곱해진다",
+      takeaway: "**비율**이 틀리면 오차도 곱해진다",
       narration: "1,207척에 한 척 200명을 곱하면 비율로 계산한 수가 된다. 비율을 저자가 정했다는 것도 적혀 있다.",
-      mentions: ["비율로 곱함", "200명"],
+      mentions: ["비율", "200명"],
     },
     {
       label: "어림",
@@ -98,7 +98,7 @@ export const TOTAL_TAGS: ShortExplainerSpec = {
 
 const outside = N("outside", "총계 밖", "여자·첩·환관", 0, 1, "muted");
 const grain = N("grain", "하루 밀", "11만 340", 1, 0);
-const divide = N("divide", "48로 나눔", "11만 67+4", 1, 1, "store");
+const divide = N("divide", "48로 나누기", "11만 67+4", 1, 1, "store");
 const gap = N("gap", "어긋남", "찾을 수 있다", 1, 2, "warn");
 
 export const TOTAL_CHECK: ShortExplainerSpec = {
@@ -129,9 +129,9 @@ export const TOTAL_CHECK: ShortExplainerSpec = {
       title: "48로 나누면 값이 다르다",
       subtitle: "1 메딤노스는 48 코이닉스",
       diagram: { nodes: [rec("총계"), outside, grain, divide], edges: [{ from: "record", to: "outside", dir: "none", dashed: true }, { from: "record", to: "grain" }, { from: "grain", to: "divide", dir: "both" }], pulses: [{ from: "grain", to: "divide", kind: "request" }], highlight: ["divide"] },
-      takeaway: "**48로 나눔**의 답은 11만 67 메딤노이 남짓이다",
+      takeaway: "48로 나눠 보면 **11만 67** 메딤노이 남짓이다",
       narration: "5,283,220을 48로 나눈 결과는 11만 67 메딤노이와 4 코이닉스다. 영역자도 이 계산이 틀렸다고 적었다.",
-      mentions: ["48로 나눔", "11만 67"],
+      mentions: ["48", "11만 67"],
     },
     {
       label: "값어치",

@@ -66,7 +66,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
   ],
 };
 
-const COMPARE: Item[] = [["다섯 집합", "고정된 자아가 아니다"], ["행위의 결과", "뜻이 사라지지 않는다"], ["영원한 주인", "세우지 않으려 함"], ["해석 갈림", "부정의 범위는 어디?"]];
+const COMPARE: Item[] = [["다섯 집합", "고정된 자아가 아니다"], ["행위의 결과", "뜻이 사라지지 않는다"], ["영원한 주인", "세우지 않으려 함"], ["갈리는 해석", "부정의 범위는 어디?"]];
 
 export const COMPARE_SPEC: ShortExplainerSpec = {
   id: "ph-agg-nihil",
@@ -75,7 +75,7 @@ export const COMPARE_SPEC: ShortExplainerSpec = {
   scenes: [
     { label: "결과", title: "행위에는 결과가 있다", subtitle: "다른 두 주장", diagram: chain(COMPARE, 1), takeaway: "**행위의 결과**는 여전히 설명 대상이다", narration: "다섯 집합이 고정된 자아가 아니라는 말은 행위의 결과에 뜻이 없다는 말과 다르다.", mentions: ["행위의 결과", "다섯 집합"] },
     { label: "주인 없이", title: "이어지되 주인은 없다", subtitle: "초기 불교의 설명", diagram: chain(COMPARE, 2), takeaway: "**영원한 주인** 없이 이어짐을 말한다", narration: "원인에 따른 경험의 연속을 설명하면서 영원한 주인은 세우지 않으려 했다.", mentions: ["영원한 주인"] },
-    { label: "갈림", title: "연구자의 읽기도 갈린다", subtitle: "어느 쪽도 확정 아님", diagram: chain(COMPARE, 3), takeaway: "**해석 갈림**을 남겨 둔다", narration: "모든 자아를 범주적으로 부정한다는 읽기와 동일시의 집착을 겨냥한다는 읽기 사이에 해석이 갈린다.", mentions: ["해석 갈림"] },
+    { label: "갈림", title: "연구자의 읽기도 갈린다", subtitle: "어느 쪽도 확정 아님", diagram: chain(COMPARE, 3), takeaway: "**갈리는 해석**을 남겨 둔다", narration: "모든 자아를 범주적으로 부정한다는 읽기와 동일시의 집착을 겨냥한다는 읽기 사이에 해석이 갈린다.", mentions: ["갈리는 해석"] },
   ],
 };
 
