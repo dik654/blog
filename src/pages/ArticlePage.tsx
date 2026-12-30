@@ -183,10 +183,14 @@ export default function ArticlePage({ domain }: { domain: string }) {
   const canonicalDomain = result ? domainOf(result.category.slug) : undefined;
   const isWrongDomain = Boolean(canonicalDomain && canonicalDomain !== domain);
   const articleBodyRef = useRef<HTMLDivElement>(null);
+  const pendingChapterTab = useRef<string | null>(null);
   useLayoutEffect(() => {
     const body = articleBodyRef.current;
+    const advance = pendingChapterTab.current === entry.key && navigation === "PUSH";
+    pendingChapterTab.current = null;
     if (!body || entry.hash) return;
-    return keepArticlePosition(body, navigation === "POP", entry.state?.fromBookNeighbor === true);
+    const start = advance ? "chapter" : "title";
+    return keepArticlePosition(body, navigation === "POP", entry.state?.fromBookNeighbor === true ? start : undefined);
   }, [navigation, entry.key, entry.pathname, entry.search, entry.hash, entry.state]);
   useDenseTermFlow(articleBodyRef, `${category ?? ""}/${articleSlug ?? ""}`);
 
@@ -245,7 +249,23 @@ export default function ArticlePage({ domain }: { domain: string }) {
           paperReadings={learning?.papers}
         />
       )}
-      <BookSectionNav key={route} route={route} />
+      <BookSectionNav
+        key={route}
+        route={route}
+        onKeyDown={(event) => {
+          // 주소가 먼저 바뀌고 이전 글의 링크가 잠시 남는다. 이때 Tab을 누르면
+          // 브라우저 창이나 이전 글의 다른 링크로 초점이 빠질 수 있다.
+          const link = event.target;
+          if (!(link instanceof HTMLAnchorElement) || link !== document.activeElement || !link.hasAttribute("data-book-neighbor")) return;
+          if (event.defaultPrevented || event.nativeEvent.isComposing || event.shiftKey || event.metaKey || event.ctrlKey) return;
+          if (event.key !== "Tab" && (event.key !== "Enter" || event.altKey)) return;
+          const nextKey = history.state?.key;
+          if (typeof nextKey !== "string" || nextKey === entry.key || link.href !== location.href) return;
+          // Enter로 같은 주소를 두 번 열지 않는다. Tab은 그 방문에서만 한 번 잇는다.
+          event.preventDefault();
+          if (event.key === "Tab") pendingChapterTab.current = nextKey;
+        }}
+      />
     </ArticleLayout>
   );
 }

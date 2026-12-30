@@ -1,3 +1,4 @@
+import type { KeyboardEventHandler } from "react";
 import { Link } from "react-router-dom";
 import {
   bookVolumeHref,
@@ -40,13 +41,17 @@ function NeighborLink({
  * 글 하단의 "이전 절 / 다음 절". 책 목차(src/content/book-toc)의 순서를 그대로 따릅니다.
  * 목차 어디에도 없는 글에는 아무것도 그리지 않습니다.
  */
-export default function BookSectionNav({ route }: { route: string }) {
+export default function BookSectionNav({ route, onKeyDown }: {
+  route: string;
+  onKeyDown?: KeyboardEventHandler<HTMLElement>;
+}) {
   const found = findBookNeighbors(route);
   if (!found) return null;
   const { book, volume, chapter, section, previous, next } = found;
   return (
     <nav
       data-book-section-nav
+      onKeyDown={onKeyDown}
       aria-label="목차에서 이전·다음 글"
       className="not-prose mt-10 border-t border-border/60 pt-5"
     >

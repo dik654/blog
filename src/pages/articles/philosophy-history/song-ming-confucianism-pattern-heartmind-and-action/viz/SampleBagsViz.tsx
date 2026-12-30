@@ -6,6 +6,7 @@ import SceneShell from "./SceneShell";
  * 나머지 90자루는 검사 계획을 세운다. 표본 위치와 젖은 자루의 위치는 설명용 가정이다.
  */
 const COLS = 10;
+const NEUTRAL_FILL = "rgb(148 163 184 / 20%)";
 const CELLS: readonly number[] = Array.from({ length: 100 }, (_, cell) => cell);
 /** 표본 10자루: 창고 왼쪽 위 두 줄 다섯 칸씩(가정) */
 const SAMPLE: ReadonlySet<number> = new Set([
@@ -58,7 +59,7 @@ function cellLook(
   if (stage === "unknown" || !sampled) {
     const planned = stage === "act" && !sampled;
     return {
-      fill: "transparent",
+      fill: NEUTRAL_FILL,
       stroke: planned ? "#d97706" : "#94a3b8",
       mark: "",
       markColor: "#94a3b8",
@@ -83,7 +84,7 @@ function cellLook(
         };
   }
   return {
-    fill: "transparent",
+    fill: NEUTRAL_FILL,
     stroke: "#64748b",
     mark: "✓",
     markColor: "#64748b",
@@ -119,9 +120,11 @@ function Warehouse({ index }: { index: number }) {
   const corner = stage === "extrapolate";
   return (
     <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:gap-6">
-      <div className="relative mx-auto w-full max-w-[12.5rem] shrink-0 sm:mx-0 sm:w-[15rem] sm:max-w-none">
+      <div className="relative mx-auto w-full max-w-[clamp(140px,100svh-24rem,12.5rem)] shrink-0 sm:mx-0 sm:w-[15rem] sm:max-w-none">
         <div
-          className="grid gap-1"
+          role="img"
+          aria-label={`창고 ${CELLS.length}자루. ${LEGEND[stage].map(({ text }) => text).join(", ")}`}
+          className="grid gap-[2px] sm:gap-1"
           style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}
         >
           {CELLS.map((cell) => {
@@ -174,7 +177,7 @@ function Warehouse({ index }: { index: number }) {
                 className="inline-block h-3 w-3 rounded-[2px]"
                 style={{
                   border: `1px ${item.dashed ? "dashed" : "solid"} ${item.swatch}`,
-                  backgroundColor: item.filled ? item.swatch : "transparent",
+                  backgroundColor: item.filled ? item.swatch : NEUTRAL_FILL,
                 }}
               />
               {item.text}

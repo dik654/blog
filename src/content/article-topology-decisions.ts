@@ -3509,9 +3509,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "philosophy-topics/aesthetic-taste-judgment-and-context": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "미적 판단은 개인의 첫 반응을 출발점으로 삼되 작품의 확인 가능한 특징, 반복 비교로 기른 주의, 장르와 역사적 맥락을 이유로 제시하며 다수결과 전문가 권위를 함께 점검합니다. 세 개념이 하나의 생활 사례를 단계별로 엽니다.",
-    "sharedGate": "60대 40과 75명은 설명용이며 인기나 합의가 작품 가치를 자동으로 증명하지 않음을 밝힙니다."
+    "reviewedAt": "2026-12-31",
+    "rationale": "같은 곡을 처음 들었을 때의 호감과 다시 듣고 짚어 낸 리듬의 변화를 비교한다. 작품의 특징과 장르, 시대적 맥락을 근거로 삼는 과정에서 다수의 취향과 전문가의 판단에 각각 어떤 한계가 있는지도 함께 살핀다.",
+    "sharedGate": "호감 60명과 비호감 40명은 첫인상을 센 수다. 반복해서 들은 뒤 리듬의 변화를 설명한 75명은 다른 질문에 답했다. 모두 가정한 수치로, 득표만으로 작품의 가치를 정할 수 없다."
   },
   "philosophy-topics/meaning-in-life-attraction-worth-and-commitment": {
     "action": "keep",
@@ -3866,9 +3866,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "philosophy-history/song-ming-confucianism-pattern-heartmind-and-action": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "송명 유학은 불교·도가와의 논쟁 및 교육 제도 속에서 이치와 기, 사물 탐구와 마음의 수양, 도덕적 앎과 행동의 관계를 다시 세운 장기 전통입니다.",
-    "sharedGate": "곡물 100자루 중 10자루를 조사해 2자루의 습기를 발견한 뒤 추가 조사와 이미 확인된 위험의 조치를 구분합니다."
+    "reviewedAt": "2026-12-31",
+    "rationale": "송명 유학에서 사물을 살펴 알아낸 내용과 그에 따라 취할 행동의 관계를 묻는다. 곡물 창고의 한 사례를 따라 이치와 기, 사물 탐구와 마음의 수양, 앎과 실천을 함께 살핀다.",
+    "sharedGate": "곡물 100자루 중 한곳에 몰린 10자루를 조사해 젖은 2자루를 확인했다. 이 두 자루는 격리하고 아직 열지 않은 90자루는 따로 조사한다."
   },
   "philosophy-history/early-modern-india-new-nyaya-analysis-and-language": {
     "action": "keep",
@@ -3894,9 +3894,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "philosophy-history/indigenous-land-and-latin-american-liberation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "국가 지도의 빈 땅 분류는 계절 이용·공동체 법·의례·회복 시간을 지울 수 있으며, 원주민의 땅에 근거한 규범과 라틴아메리카 해방 철학은 서로 다른 전통으로서 식민 권력과 보편을 말하는 위치를 다시 묻습니다.",
-    "sharedGate": "국가가 미사용지라 부른 100헥타르를 공동체의 계절 이용 60, 물·의례 공간 20, 회복·재생 구역 20으로 다시 기록합니다."
+    "reviewedAt": "2026-12-31",
+    "rationale": "국가 지도의 빈 땅 분류는 계절 이용·공동체 법·의례·회복 시간을 지울 수 있으며, 원주민의 땅에 근거한 규범과 라틴아메리카 해방 철학은 서로 다른 전통으로서 식민 권력과 보편을 말하는 위치를 다시 묻는다.",
+    "sharedGate": "국가 장부에서 미이용지로 표시한 100ha를 공동체 지도에서는 순환 경작·채집 60ha, 물길·의례 장소 20ha, 회복 구역 20ha로 나눠 본다."
   },
   "markets/krx-derivatives-contract-orders-and-daily-settlement": {
     "action": "keep",
@@ -6116,10 +6116,10 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "philosophy-history/ordinary-language-use-context-and-speech-acts": "ed4f3f57d5111f17",
   "philosophy-history/early-modern-india-new-nyaya-analysis-and-language": "889677ef3bf8c69b",
   "philosophy-history/feminist-philosophy-standpoint-care-and-intersectionality": "36ddac94e1a2217c",
-  "philosophy-history/indigenous-land-and-latin-american-liberation": "7dd0d8c1b246afc2",
+  "philosophy-history/indigenous-land-and-latin-american-liberation": "ff5dcf69a7bdfeee",
   "philosophy-history/medieval-translation-reason-and-revelation": "bf8999a9cf3dab8b",
   "philosophy-history/modern-methods-pragmatism-analysis-and-phenomenology": "e2b3989523a058a4",
-  "philosophy-history/song-ming-confucianism-pattern-heartmind-and-action": "600da462d2514729",
+  "philosophy-history/song-ming-confucianism-pattern-heartmind-and-action": "ec39940f0a03dc0d",
   "markets/cross-border-netting-enforceability-and-regulatory-recognition": "0e21ef330da567a0",
   "markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance": "75a1dc2f499a8c79",
   "markets/japan-australia-retail-leverage-and-product-governance": "5f872f65cb1c5ed8",
@@ -6587,7 +6587,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "philosophical-traditions/gita-action-results-and-release":"99d692128b18455d",
 "philosophical-traditions/islamic-causation-reason-and-revelation":"43dfd60597f24266",
 "philosophical-traditions/akan-personhood-community-and-agency":"5eb105a28bbf4ca9",
-"philosophy-topics/aesthetic-taste-judgment-and-context":"710e1ac8b3515c71",
+"philosophy-topics/aesthetic-taste-judgment-and-context":"8209d1891123b493",
 "philosophy-topics/consciousness-pain-and-other-minds":"94bf24552c80f75a",
 "philosophy-topics/free-will-control-and-responsibility":"4ceea3b73d5d6887",
 "philosophy-topics/identity-through-change":"e770b1c537348d79",

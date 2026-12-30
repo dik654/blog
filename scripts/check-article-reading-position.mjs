@@ -12,7 +12,7 @@ const { values } = parseArgs({ options: {
   engine: { type: "string", default: "both" },
   widths: { type: "string", default: "390,1440" },
   depths: { type: "string", default: "2000,11200,33000" },
-  cases: { type: "string", default: "document,sidebar,spa,hash,cancel,drawer,rotate,quick,repeat,delayed" },
+  cases: { type: "string", default: "document,sidebar,spa,hash,cancel,drawer,rotate,quick,repeat,delayed,neighbor-keys" },
 } });
 const base = new URL(values.base);
 assert.ok(base.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(base.hostname) &&
@@ -22,8 +22,9 @@ assert.ok(engines.length, "--engine both, chromium, webkit 중 하나를 쓴다.
 const cases = values.cases.split(",");
 const widths = values.widths.split(",").map(Number);
 const depths = values.depths.split(",").map(Number);
-assert.ok(cases.every((c) => ["document", "sidebar", "spa", "hash", "cancel", "drawer", "rotate", "quick", "repeat", "delayed"].includes(c)));
-assert.ok(widths.every((width) => [390, 1440].includes(width)));
+assert.ok(cases.every((c) => ["document", "sidebar", "spa", "hash", "cancel", "drawer", "rotate", "quick", "repeat", "delayed", "neighbor-keys"].includes(c)));
+assert.ok(widths.every((width) => [390, 1440].includes(width) ||
+  (width === 320 && cases.every(c => c === "neighbor-keys"))));
 assert.ok(depths.every((depth) => [2000, 11200, 33000].includes(depth)));
 
 const first = "embedding-model-fine-tuning";
@@ -284,6 +285,71 @@ async function interruptedLoad(page, run) {
   await stable(page, run, "본문이 열리는 동안 Home", 0);
 }
 
+// Enter는 실제 키로 보낸다. 주소 변경 뒤, 이전 링크가 살아 있는 click 버블 단계에서만
+// 추가 키를 동기적으로 넣는다. 합성 Tab에는 기본 이동이 없으므로 취소 여부도 직접 검사한다.
+async function neighborKeys(page, run) {
+  const tab = run.engine === "webkit" ? "Alt+Tab" : "Tab";
+  const neighbor = dir => page.locator(`[data-book-section-nav] a[data-book-neighbor="${dir}"]`);
+  for (const [dir, key] of [["next", "Tab"], ["previous", "Tab"], ["next", "Enter"],
+    ["previous", "Shift+Tab"], ["previous", "normal"]]) {
+    const pair = ["bert", "bert-input-packing"];
+    const [from, to] = dir === "next" ? pair : pair.reverse();
+    const label = `${dir} ${key}`;
+    await page.goto(address(from), { waitUntil: "domcontentloaded" });
+    await ready(page, from);
+    const link = neighbor(dir);
+    assert.equal(await link.getAttribute("href"), prefix + to);
+    await link.focus();
+    // 주소가 바뀌지 않은 일반 입력은 두 하단 링크 사이를 양방향으로 이동한다.
+    if (key === "normal") {
+      await page.keyboard.press(tab);
+      assert.ok(await neighbor("next").evaluate(el => el === document.activeElement), "일반 Tab");
+      await page.keyboard.press("Shift+" + tab);
+      assert.ok(await link.evaluate(el => el === document.activeElement), "일반 Shift+Tab");
+    }
+    const probe = await link.evaluateHandle((old, { from, key, altKey }) => {
+      const onSource = () => document.querySelector("#root [data-article-head]")?.dataset.articleHead === "ai/" + from;
+      const state = { index: history.state?.idx, blur: false, other: false };
+      window.addEventListener("blur", () => { state.blur = true; }, { once: true });
+      document.addEventListener("focusin", e => {
+        if (onSource() && e.target !== old) state.other = true;
+      });
+      if (key !== "normal") window.addEventListener("click", () => {
+        state.pending = location.href === old.href && old.isConnected && onSource() && document.activeElement === old;
+        if (!state.pending) return;
+        const code = key === "Enter" ? "Enter" : "Tab";
+        state.prevented = !old.dispatchEvent(new KeyboardEvent("keydown", {
+          code, key: code, shiftKey: key === "Shift+Tab", altKey: altKey && code === "Tab",
+          bubbles: true, cancelable: true,
+        }));
+      }, { once: true });
+      return state;
+    }, { from, key, altKey: tab === "Alt+Tab" });
+    await page.keyboard.press("Enter");
+    await ready(page, to);
+    const read = () => probe.evaluate(async state => {
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      const el = document.activeElement, rect = el.getBoundingClientRect();
+      const bar = document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0;
+      const chapter = document.querySelector("[data-article-head-position] > div:first-child > a");
+      return { ...state, y: scrollY, doc: document.hasFocus(), delta: history.state?.idx - state.index,
+        title: el === document.querySelector("#root article h1"), chapter: el === chapter,
+        visible: rect.height > 0 && rect.top >= bar - 1 && rect.bottom <= innerHeight + 1 };
+    });
+    const arrival = await read();
+    if (key !== "Tab") await page.keyboard.press(tab);
+    const end = await read();
+    await probe.dispose();
+    run.checks.push({ label, expected: 0, arrival, end, peak: Math.max(arrival.y, end.y) });
+    if (key !== "normal" && !arrival.pending) run.failures.push(label + " 전환 전 입력 미재현");
+    if (key !== "normal" && arrival.prevented !== (key !== "Shift+Tab")) run.failures.push(label + " 입력 취소 오류");
+    const stable = s => !s.blur && !s.other && s.doc && s.visible && s.y === 0 && s.delta === 1;
+    if (!stable(arrival) || !(key === "Tab" ? arrival.chapter : arrival.title) || !stable(end) || !end.chapter) {
+      run.failures.push(label + " 문서 초점, 방문 횟수 또는 첫 목차 링크 확인 실패");
+    }
+  }
+}
+
 async function check(page, run) {
   page.setDefaultTimeout(15_000);
   page.on("pageerror", (error) => run.failures.push(error.message.slice(0, 240)));
@@ -294,6 +360,7 @@ async function check(page, run) {
     if (request.isNavigationRequest() && request.frame() === page.mainFrame()) run.documents.push(url.pathname);
     return route.continue();
   });
+  if (run.kind === "neighbor-keys") return neighborKeys(page, run);
   const start = await page.goto(address(first), { waitUntil: "domcontentloaded" });
   assert.ok(start?.ok(), "첫 번째 문서를 열지 못했다.");
   await ready(page, first);
@@ -339,6 +406,7 @@ async function check(page, run) {
 }
 
 const jobs = widths.flatMap((width) => cases.flatMap((kind) => {
+  if (kind === "neighbor-keys") return [{ width, height: width === 320 ? 568 : width === 390 ? 800 : 900, kind }];
   if (kind === "drawer" && width !== 390) return [];
   const positions = ["document", "sidebar", "spa"].includes(kind) ? depths : [11200];
   return positions.map((depth) => ({ width, height: 900, kind, depth }));

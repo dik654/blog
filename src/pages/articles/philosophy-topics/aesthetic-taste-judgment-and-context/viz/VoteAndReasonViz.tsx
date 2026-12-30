@@ -37,15 +37,21 @@ const SCENES = [
 function Grid({ mode }: { mode: "vote" | "reason" }) {
   return (
     <div className="space-y-3">
-      <div className="mx-auto grid w-full max-w-[16rem] grid-cols-10 gap-1" aria-hidden="true">
+      <div
+        role="img"
+        aria-label={mode === "vote"
+          ? `첫 감상에서 호감 ${LIKED}명, 비호감 ${CELLS.length - LIKED}명`
+          : `다시 들은 뒤 ${CELLS.length}명 중 ${CAN_EXPLAIN}명이 리듬 변화를 설명했다는 가정`}
+        className="mx-auto grid w-full max-w-[clamp(9rem,100svh-22.5rem,16rem)] grid-cols-10 gap-0.5 min-[22rem]:gap-1 sm:max-w-[16rem]"
+      >
         {CELLS.map((cell) => {
           if (mode === "vote") {
             const liked = cell < LIKED;
-            return <span key={cell} className={`aspect-square rounded-[3px] border ${liked ? "border-[#2563eb] bg-[#2563eb]" : "border-[#94a3b8] bg-transparent"}`} />;
+            return <span key={cell} className={`aspect-square rounded-[3px] border ${liked ? "border-[#2563eb] bg-[#2563eb]" : "border-[#94a3b8] bg-slate-400/20"}`} />;
           }
           const explains = cell < CAN_EXPLAIN;
           return (
-            <span key={cell} className="relative flex aspect-square items-center justify-center rounded-[3px] border border-[#94a3b8]">
+            <span key={cell} className="relative flex aspect-square items-center justify-center rounded-[3px] border border-[#94a3b8] bg-slate-400/20">
               {explains ? <span className="h-1/2 w-1/2 rounded-full bg-[#d97706]" /> : null}
             </span>
           );
@@ -55,7 +61,7 @@ function Grid({ mode }: { mode: "vote" | "reason" }) {
         {mode === "vote" ? (
           <>
             <span><span className="mr-1 inline-block h-3 w-3 rounded-[3px] bg-[#2563eb] align-middle" />호감 60</span>
-            <span><span className="mr-1 inline-block h-3 w-3 rounded-[3px] border border-[#94a3b8] align-middle" />비호감 40</span>
+            <span><span className="mr-1 inline-block h-3 w-3 rounded-[3px] border border-[#94a3b8] bg-slate-400/20 align-middle" />비호감 40</span>
           </>
         ) : (
           <>

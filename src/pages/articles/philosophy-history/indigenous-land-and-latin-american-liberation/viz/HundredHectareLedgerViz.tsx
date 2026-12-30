@@ -49,9 +49,15 @@ const LIMITS: readonly string[] = ["공동체의 법적 지위", "국가 조약�
 function Grid({ colored, dim = false }: { colored: boolean; dim?: boolean }) {
   return (
     <div className={`min-w-0 ${dim ? "opacity-35" : ""}`}>
-      <div className="grid grid-cols-10 gap-0.5" aria-hidden>
+      <div
+        role="img"
+        aria-label={colored
+          ? `공동체 계절 지도. ${ZONES.map(({ label, ha }) => `${label} ${ha}헥타르`).join(", ")}`
+          : `국가 지도. ${TOTAL}헥타르 모두 미이용지로 표시`}
+        className="grid grid-cols-10 gap-0.5"
+      >
         {CELLS.map((item) => (
-          <span key={item.id} className={`h-4 rounded-sm sm:h-5 ${colored ? item.cell : "border border-dashed border-border bg-muted/40"}`} />
+          <span key={item.id} className={`h-3.5 rounded-sm min-[22rem]:h-4 sm:h-5 ${colored ? item.cell : "border border-dashed border-slate-400 bg-slate-400/20"}`} />
         ))}
       </div>
       <p className="mt-1 text-xs text-muted-foreground">한 칸 = 1ha · 칸 위치는 설명용 배치(가정)이며 실제 지형이 아니다</p>
@@ -64,7 +70,7 @@ function Legend({ view }: { view: View }) {
     return (
       <ul className="space-y-2 text-sm">
         <li className="flex items-start gap-2">
-          <span className="mt-1 h-3 w-3 shrink-0 rounded-sm border border-dashed border-border bg-muted/40" />
+          <span className="mt-1 h-3 w-3 shrink-0 rounded-sm border border-dashed border-slate-400 bg-slate-400/20" />
           <span>
             <span className="font-semibold">미이용 100칸</span>
             <span className="block text-xs text-muted-foreground">이 지도가 센 것: 건물·고정 경작</span>

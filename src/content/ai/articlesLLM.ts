@@ -605,7 +605,7 @@ export const llmArticles: Article[] = [
     title: "Sampling 전략은 temperature로 분포를 바꾸고 top-k·top-p로 자른다",
     subcategory: "ai-llm-theory",
     sections: [
-      { id: "problem", title: "동점 처리와 확률 재정규화" },
+      { id: "problem", title: "다섯 후보 중 top-k가 두 개, top-p가 세 개를 남긴 이유" },
       { id: "temperature", title: "온도에 따른 확률 분포의 변화" },
       { id: "top-k", title: "Top-k로 후보 수 고정하기", subsections: [{ id: "paper-top-k-sampling", title: "Fan 외 top-k sampling 논문의 문제와 기여" }] },
       { id: "top-p", title: "Top-p로 누적 확률에 맞춰 고르기", subsections: [{ id: "paper-nucleus-sampling", title: "Holtzman 외 nucleus sampling 논문의 문제와 기여" }] },
@@ -886,7 +886,7 @@ export const llmArticles: Article[] = [
     title: "LLM 애플리케이션 캐시: exact-match·semantic·retrieval·staleness",
     subcategory: "ai-llm-applied",
     sections: [
-      { id: "problem", title: "무엇을 캐싱하느냐로 다섯 갈래로 나뉘는 application cache" },
+      { id: "problem", title: "유사도 0.97인 질문에 저장한 답을 다시 쓰는 이유" },
       { id: "cache-taxonomy", title: "Exact-match·semantic·retrieval·embedding·tool result cache" },
       { id: "semantic-threshold", title: "Semantic cache similarity threshold" },
       { id: "cache-key-ttl-staleness", title: "Cache key·invalidation·TTL·staleness" },

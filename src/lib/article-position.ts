@@ -37,7 +37,7 @@ function placeFor(body: HTMLElement): ReadingPlace {
   };
 }
 
-export function keepArticlePosition(body: HTMLElement, returning: boolean, fromBookNeighbor = false) {
+export function keepArticlePosition(body: HTMLElement, returning: boolean, fromBookNeighbor?: "title" | "chapter") {
   const path = location.pathname + location.search;
   const entry = history.state?.key ?? "default";
   const events = new AbortController();
@@ -124,8 +124,11 @@ export function keepArticlePosition(body: HTMLElement, returning: boolean, fromB
   // 하단 링크로 새 글을 열거나 기록에서 그 첫 화면으로 돌아왔다면 제목부터 읽는다.
   // 본문 중간에서 돌아온 경우에는 저장한 위치를 우선한다.
   if (fromBookNeighbor && !location.hash && (!returning || place?.path !== path || place.top <= 1)) {
-    const title = body.closest("article")?.querySelector("h1");
-    if (title) focusArticleSection(title);
+    const article = body.closest("article");
+    const chapter = article?.querySelector<HTMLAnchorElement>("[data-article-head-position] a[href]");
+    const title = article?.querySelector("h1");
+    if (fromBookNeighbor === "chapter" && chapter) chapter.focus({ preventScroll: true });
+    else if (title) focusArticleSection(title);
   }
   if (!returning || location.hash || place?.path !== path || !Number.isFinite(place.top)) {
     return detach;

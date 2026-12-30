@@ -92,7 +92,7 @@ export const vllmServingArticles: Article[] = [
   },
   {
     "id": "throughput",
-    "title": "8. 서버 전체의 400토큰과 한 사람의 간격을 구분한다"
+    "title": "8. 서버 전체의 초당 400토큰과 한 사람이 받는 토큰의 시간 간격"
   },
   {
     "id": "distribution",
