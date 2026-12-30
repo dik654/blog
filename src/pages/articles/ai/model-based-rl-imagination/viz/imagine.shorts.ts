@@ -3,7 +3,7 @@ import type { ShortExplainerSpec } from "@/components/viz/short-explainer-types"
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 본문 대응: transition(격자에서 3스텝 상상) → 숨은 벽(transition 끝) → compounding(오차 0.100·0.487·2.292)
+ * 본문 대응: transition(격자에서 3스텝 상상) → 숨은 벽(transition 끝) → compounding(오차 0.100·0.487·2.291)
  *   → latent-why(12,288개 대 수십 개) → two-paths(기억 h와 주사위 z) → short-imagine(5.39).
  * 숫자는 ../../model-based-rl-imagination.tsx 머리 주석의 공유 숫자표와 같다(모두 설명용 가정).
  */
@@ -57,7 +57,7 @@ export const IMAGINATION_SHORT: ShortExplainerSpec = {
     },
     {
       label: "오차",
-      title: "한 스텝 오차 0.1이 열 스텝에는 2.292가 된다",
+      title: "한 스텝 오차 0.1이 열 스텝에는 2.291이 된다",
       subtitle: "틀린 상태가 다음 입력이 되기 때문이다",
       diagram: {
         nodes: [
@@ -70,13 +70,13 @@ export const IMAGINATION_SHORT: ShortExplainerSpec = {
         marks: [
           { x: 144, y: 160, text: "1스텝 0.100", tone: "base", anchor: "middle" },
           { x: 144, y: 188, text: "3스텝 0.487", tone: "base", anchor: "middle" },
-          { x: 144, y: 216, text: "10스텝 2.292", tone: "warn", anchor: "middle" },
+          { x: 144, y: 216, text: "10스텝 2.291", tone: "warn", anchor: "middle" },
         ],
         highlight: ["gap"],
         zoom: { path: ["상상 계획", "오차가 불어남"], origin: { x: 144, y: 99 } },
       },
-      takeaway: "오차는 더해지지 않고 **불어난다**",
-      narration: "모델 위치와 실제 위치의 위치 간격이 1스텝에 0.100, 3스텝에 0.487, 10스텝에 2.292로 벌어진다.",
+      takeaway: "**위치 간격**은 매번 0.100씩 더한 값보다 빠르게 커진다",
+      narration: "그림에서 모델 위치와 실제 위치의 차이가 1스텝에 0.100, 3스텝에 0.487, 10스텝에 2.291로 벌어진다.",
       mentions: ["모델 위치", "실제 위치", "위치 간격"],
     },
     {

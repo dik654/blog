@@ -44,10 +44,10 @@ export const FAST_WEIGHT_MECHANISM_SHORT = {
   id: "fw-mech",
   ...chain({
     tag: "병렬화", question: "순서를 어떻게 묶나?",
-    nodes: [["dec", "decay 먼저", "α 적용"], ["u1", "u₁", "(2, 0)"], ["u2", "u₂", "(−1.2, 3)"], ["solve", "삼각 풀이", "(I+L)U"]],
+    nodes: [["dec", "감쇠", "α 적용"], ["u1", "u₁", "(2, 0)"], ["u2", "u₂", "(−1.2, 3)"], ["solve", "삼각 풀이", "(I+L)U"]],
     scenes: [
-      { label: "감쇠", title: "감쇠를 적용한 뒤 오차를 잰다", subtitle: "순서를 바꾸면 다른 식", show: 3, on: ["dec"], takeaway: "**decay 먼저** 곱하고 **u₁**부터 구한다", narration: "decay 먼저 곱한 상태에 대해 오차를 계산한다. 첫 correction이 u₁이다.", mentions: ["decay 먼저", "u₁"] },
-      { label: "의존", title: "u₂는 u₁이 정해져야 나온다", subtitle: "내적 0.6만큼 기댄다", show: 3, on: ["u2"], takeaway: "**u₂**는 **u₁**에 기댄다", narration: "u₂는 β₂v₂에서 0.6 곱하기 u₁을 뺀 값이다.", mentions: ["u₂", "u₁"] },
+      { label: "감쇠", title: "감쇠를 적용한 뒤 오차를 잰다", subtitle: "순서를 바꾸면 다른 식", show: 3, on: ["dec"], takeaway: "**감쇠**를 먼저 적용하고 **u₁**부터 구한다", narration: "먼저 기억에 감쇠 계수를 곱한 뒤 오차를 잰다. 여기서는 기억이 비어 있고 감쇠가 없으며 β₁=β₂=1이다. 첫 보정량 u₁은 첫 목표와 같은 (2, 0)이다.", mentions: ["감쇠", "u₁"] },
+      { label: "의존", title: "u₂는 u₁이 정해져야 나온다", subtitle: "두 주소의 내적은 0.6이다", show: 3, on: ["u2"], takeaway: "이 예에서는 **u₁**의 0.6배를 둘째 목표에서 빼면 **u₂**가 나온다", narration: "두 주소의 내적이 0.6이면 u₂=β₂v₂−β₂×0.6×u₁이다. 여기서는 β₂=1이므로 (0, 3)에서 (1.2, 0)을 뺀 (−1.2, 3)이 된다.", mentions: ["u₂", "u₁"] },
       { label: "풀이", title: "하삼각 연립식 하나로 적는다", subtitle: "앞 행부터 대입", show: 4, on: ["solve"], takeaway: "**삼각 풀이**로 묶음 안 correction을 구한다", narration: "(I+L)U=diag(β)V를 삼각 풀이로 위에서부터 푼다. 상태는 묶음 사이에서 넘긴다.", mentions: ["삼각 풀이"] },
     ],
   }),

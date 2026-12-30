@@ -22,7 +22,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 관측값 x(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 생성 경로는 사전 분포에서 시작한다. 관측 확률은 두 원인의 몫을 각각 구해 더한다. */
 function scene(
   label: string,
   title: string,
@@ -32,14 +32,28 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  layout: "chain" | "generate" | "marginal" = "chain",
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "관측값 x", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
-  const last = SLOTS[steps.length - 1].id;
+  let edges: { from: string; to: string }[] = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  let last: string = SLOTS[steps.length - 1].id;
+  if (layout === "generate") {
+    edges = [{ from: "s2", to: "s1" }, { from: "s1", to: "s3" }, { from: "s3", to: "req" }];
+    nodes[1] = { ...nodes[1], x: C[1], y: R[1] };
+    nodes[2] = { ...nodes[2], x: C[1], y: R[0] };
+    last = "req";
+  } else if (layout === "marginal") {
+    nodes[2].x = C[0];
+    nodes[3].x = C[1];
+    edges = [
+      { from: "req", to: "s1" }, { from: "req", to: "s2" },
+      { from: "s1", to: "s3" }, { from: "s2", to: "s3" }, { from: "s3", to: "s4" },
+    ];
+  }
   return {
     label,
     title,
@@ -47,7 +61,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: edges.filter(({ to }) => to === last).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -71,6 +85,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "원인 z를 **사전 분포**에서 뽑고 **디코더**가 x를 만든다",
       "관측값 x를 만들었다고 가정하는 숨은 원인 z는 dataset에 직접 기록되지 않는다. 먼저 사전 분포 p(z)에서 z를 뽑고, 디코더가 그 z에서 x의 조건부 분포를 만든다. 가능한 z를 모두 합한 주변 분포와 이미 본 x에서 z를 거꾸로 묻는 분포가 이어서 필요하다.",
       ["숨은 원인", "사전 분포", "디코더"],
+      "generate",
     ),
     scene(
       "주변화",
@@ -81,6 +96,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "어느 원인이었는지 모르므로 **몫을 모두 더한다**",
       "관측값 x를 만든 원인을 모르므로 원인마다 선택될 확률과 거기서 x가 나올 확률을 곱해 몫을 만든다. 원인 0의 몫은 .75×.2=.15이고 원인 1의 몫은 .25×.8=.20이며 둘을 더한 .35가 p(x)이다. x를 본 뒤의 사후 분포는 .15/.35와 .20/.35, 곧 3/7과 4/7이다.",
       ["관측값", "원인 0 몫", "원인 1 몫", "더하기", "사후 분포"],
+      "marginal",
     ),
     scene(
       "ELBO",
@@ -89,7 +105,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "p(x)는 어려움",
       [["사후 분포", "계산이 어려움"], ["대신 쓰는 q", "q(z|x)는 계산 가능"], ["ELBO", "log p(x) 이하"], ["차이 G", "q와 사후의 KL"]],
       "**ELBO**와 log p(x)의 차이는 q와 사후 분포의 KL이다",
-      "고차원 연속 원인에서는 사후 분포와 p(x)의 적분이 어려울 수 있어 계산 가능한 q(z|x)로 대신한다. ELBO는 q가 무엇이든 log p(x) 이하이고 차이 G는 q와 사후 분포의 KL이다. q=.25이면 G=.213이고, q가 사후 분포 4/7과 같으면 G=0이라 ELBO가 log p(x)=−1.050과 같아진다.",
+      "고차원 연속 원인에서는 사후 분포와 p(x)의 적분이 어려울 수 있어 계산 가능한 q(z|x)로 대신한다. ELBO는 q가 무엇이든 log p(x) 이하이고 차이 G는 q와 사후 분포의 KL이다. 앞의 두 원인 예에서 q(z=1|x)=.25이면 G≈.213이다. 이 확률이 사후 확률 4/7과 같으면 G=0이 되어 ELBO는 log p(x)≈−1.050이다.",
       ["관측값", "사후 분포", "대신 쓰는 q", "ELBO", "차이 G"],
     ),
     scene(

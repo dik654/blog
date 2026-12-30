@@ -17,8 +17,8 @@ const NLL = -ELL / 2;
 const SCENES = [
   {
     label: "두 sample의 probability",
-    summary: "p(x₁)=.8 · p(x₂)=.25",
-    note: "Model이 첫 observation에 .8, 둘째에 .25를 줬다. 막대 길이가 probability이고 오른쪽 끝이 1이다.",
+    summary: "p(x₁|c₁)=.8 · p(x₂|c₂)=.25",
+    note: "첫 조건에서 관측한 값의 확률은 .8이고, 다른 조건에서 관측한 값의 확률은 .25다. 각 막대의 오른쪽 끝은 1이다.",
   },
   {
     label: "곱하면 likelihood",
@@ -38,7 +38,7 @@ const SCENES = [
   {
     label: "같은 쌍을 반복하면 (가정)",
     summary: "L → 0 · NLL은 .805",
-    note: "같은 두 sample을 k번 반복했다고 가정하면 L은 0.2를 k번 곱해 금세 0에 가까워지지만, log 합은 −1.609씩 늘고 N으로 나눈 NLL은 그대로이다. 같은 NLL만으로 image가 더 자연스러운지는 알 수 없다.",
+    note: "같은 두 sample을 k번 반복했다고 가정하면 L은 0.2를 k번 곱해 금세 0에 가까워지지만, 로그 합은 약 1.609씩 줄고 평균 NLL은 그대로다. 같은 NLL만으로 image가 더 자연스러운지는 알 수 없다.",
   },
 ] as const;
 
@@ -113,7 +113,7 @@ export default function LikelihoodToNllViz() {
     <SceneShell
       eyebrow="likelihood → NLL"
       title="두 probability가 평균 NLL .805가 되기까지"
-      description="아래 공식 해석의 두 sample(probability .8과 .25)을 공식 세 줄의 순서대로 계산한다. 마지막 장면은 왜 곱 대신 log 합을 쓰는지 반복 가정으로 보여 준다."
+      description="서로 다른 조건에서 독립적으로 얻은 두 관측값을 평가한다. 막대의 p(x₁), p(x₂)는 각 조건을 생략한 표기다. 마지막 장면은 왜 곱 대신 log 합을 쓰는지 반복 가정으로 보여 준다."
       ariaLabel="probability .8과 .25에서 likelihood .2, log-likelihood −1.609, 평균 NLL .805까지 계산하는 과정"
       scenes={SCENES}
       render={(active) => (

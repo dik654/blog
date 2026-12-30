@@ -67,11 +67,11 @@ export default function Imagine() {
       </section>
 
       <section id="compounding" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 오차는 스텝마다 불어난다: 한 스텝 0.1이 열 스텝에 2.292가 된다</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 오차는 스텝마다 불어난다: 한 스텝 0.1이 열 스텝에 2.291이 된다</h2>
         <ShortExplainer spec={ERROR_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            물체가 속도 1에서 출발해 매 스텝 일정 비율로 느려진다고 하자. 실제 비율은 0.8인데 모델은 0.9로 배웠다. 한 스텝의 속도 오차 0.1은 작아 보인다.
+            물체가 속도 1에서 출발해 매 스텝 일정 비율로 느려진다고 하자. 실제 비율은 0.8인데 모델은 0.9로 배웠다. 위치 0에서 시작해 매번 속도에 이 비율을 곱한 뒤 그 속도를 위치에 더한다. 첫 스텝의 속도 차이와 위치 차이는 모두 0.1이다. 표의 위치와 오차는 계산을 마친 뒤 소수 셋째 자리까지 반올림했다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">
@@ -88,13 +88,13 @@ export default function Imagine() {
               <tr className="border-b"><td className="py-2 pr-3">1</td><td className="py-2 pr-3">0.900</td><td className="py-2 pr-3">0.800</td><td className="py-2">0.100</td></tr>
               <tr className="border-b"><td className="py-2 pr-3">2</td><td className="py-2 pr-3">1.710</td><td className="py-2 pr-3">1.440</td><td className="py-2">0.270</td></tr>
               <tr className="border-b"><td className="py-2 pr-3">3</td><td className="py-2 pr-3">2.439</td><td className="py-2 pr-3">1.952</td><td className="py-2">0.487</td></tr>
-              <tr className="border-b"><td className="py-2 pr-3">10</td><td className="py-2 pr-3">5.862</td><td className="py-2 pr-3">3.570</td><td className="py-2">2.292</td></tr>
+              <tr className="border-b"><td className="py-2 pr-3">10</td><td className="py-2 pr-3">5.862</td><td className="py-2 pr-3">3.571</td><td className="py-2">2.291</td></tr>
             </tbody>
           </table>
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            오차는 단순히 더해지지 않는다. 틀린 상태가 다음 예측의 입력이 되어 다음 오차를 키우기 때문이다. 한 스텝 0.100이 열 스텝 뒤에 2.292가 되며, 이 숫자는 모두 설명을 위한 가정이다.
+            오차는 단순히 더해지지 않는다. 틀린 상태가 다음 예측의 입력이 되어 다음 오차를 키우기 때문이다. 한 스텝 0.100이 열 스텝 뒤에 2.291이 되며, 이 숫자는 모두 설명을 위한 가정이다.
           </p>
           <p className="leading-7">
             두 번째 원인은 배울 때와 쓸 때의 입력이 다르다는 점이다. 학습 때 모델은 늘 진짜 이전 상태를 받고 다음을 맞힌다. 쓸 때는 자기가 낸 이전 상태를 받는데, 자기 출력에는 학습 때 못 본 흐림이나 찌그러짐이 있고 모델은 그런 입력에서 어떻게 할지 배운 적이 없다.
@@ -103,7 +103,7 @@ export default function Imagine() {
             줄이는 방법은 다섯 갈래다. 자주 다시 관측하기, 학습 때 여러 스텝을 굴린 결과에도 손실 걸기, 입력에 일부러 잡음을 넣고 그 양을 알려 주기, 자기 출력을 이어 먹게 학습하기, 짧게 상상하고 끝을 가치에 맡기기이다.
           </p>
           <p className="leading-7">
-            자주 다시 관측하기는 기존 글이, 짧은 상상과 끝 가치는 앞 절이 다룬다. 잡음 주입과 자기 출력 학습은 영상을 이어 그리는 모델의 방법이라 이 블로그에 아직 전용 글이 없다. <Link to="/cs/ai/world-model-five-meanings#who-fixes">닫힌 고리와 열린 줄</Link>도 같은 숫자를 쓴다.
+            앞 절에서는 짧게 예측한 뒤 마지막 상태의 가치를 따로 추정했다. 29.8절에서는 영상을 이어 그리는 모델이 잡음을 섞거나 자기 출력으로 학습하는 방법을 살펴본다. <Link to="/cs/ai/world-model-five-meanings#who-fixes">닫힌 고리와 열린 줄</Link>도 같은 숫자를 쓴다.
           </p>
         </div>
       </section>
@@ -118,8 +118,8 @@ export default function Imagine() {
         </div>
         <CalculationWalkthrough
           title="계산 장부 · 화면에서 굴릴 때와 잠재에서 굴릴 때"
-          question="후보 1,000개를 15스텝씩 상상할 때 만들어야 하는 숫자는 화면에서와 잠재 64개에서 각각 몇 개인가?"
-          scope="설명용 가정이다. 후보 1,000개, 15스텝, 화면 64×64×3, 잠재 64개. 연산 시간이 아니라 만들어야 하는 숫자 수만 비교한다."
+          question="후보 1,000개를 15스텝씩 상상할 때 만들어야 하는 숫자는 화면과 64차원 잠재 벡터에서 각각 몇 개인가?"
+          scope="설명용 가정이다. 후보 1,000개, 15스텝, 화면 64×64×3, 잠재 벡터 한 개에 숫자 64개. 연산 시간이 아니라 만들어야 하는 숫자 수만 비교한다."
           steps={[
             {
               label: "상상 스텝 수",

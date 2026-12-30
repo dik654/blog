@@ -19,9 +19,9 @@ const SCENES = [
 
 const NOTES = [
   "매 timestep마다 새로 예측하면 disturbance에는 빠르게 반응하지만, model 호출이 timestep 수만큼 필요하다.",
-  "Chunk 하나로 여러 timestep을 한 번에 예측하면 호출 수가 줄어든다. ACT의 k=100 ablation에서는 성공률이 1%(k=1)에서 44%(k=100)로 올랐다.",
-  "Chunk 실행 도중 물체가 움직여도 새 observation을 반영하지 못해, 이후 step은 이미 낡은(stale) 계획을 그대로 실행한다.",
-  "매 step마다 새 chunk를 다시 예측하고, 겹치는 여러 예측을 최근 것일수록 큰 가중치로 평균해 하나의 action만 실행한다.",
+  "여섯 단계씩 끝까지 실행하면 12단계에 두 번만 호출한다. 별도의 ACT 실험에서 성공률은 k=1일 때 1%, k=100일 때 44%였다.",
+  "t=3에 물체 위치가 달라진다. t=3~5에서는 낡은 계획을 쓰고 t=6에 새 관측으로 다음 묶음을 예측한다.",
+  "매 단계 새로 예측하면 같은 시점의 예측이 겹친다. 그림은 t=4를 예측한 묶음 중 세 개만 보여 준다. 여기서는 최근 예측에 더 큰 가중치를 준다.",
 ] as const;
 
 type Tone = "primary" | "muted" | "alert";
@@ -43,9 +43,10 @@ const TIMELINE_SCENES: Record<
 };
 
 function stepTone(step: number, config: { chunkStarts: number[]; staleFrom: number | null }): Tone {
-  if (config.staleFrom !== null) {
-    const nextBoundary = config.chunkStarts.find((start) => start > step) ?? STEP_COUNT;
-    if (step >= config.staleFrom && step < nextBoundary) return "alert";
+  const changedAt = config.staleFrom;
+  if (changedAt !== null) {
+    const nextBoundary = config.chunkStarts.find((start) => start > changedAt) ?? STEP_COUNT;
+    if (step >= changedAt && step < nextBoundary) return "alert";
   }
   const groupIndex = config.chunkStarts.filter((start) => start <= step).length - 1;
   return groupIndex % 2 === 0 ? "primary" : "muted";
@@ -74,7 +75,7 @@ export default function RobotActionRepresentationsViz() {
   return (
     <VizFrame
       eyebrow="Action chunking"
-      title="Chunk 길이는 model 호출 수와 open-loop 위험을 함께 정한다"
+      title="한 번에 몇 단계씩 예측하고 언제 다시 호출할까?"
       description="같은 12-timestep 구간을 k=1, k=6, disturbance, temporal ensembling 네 조건에서 본다."
       note="Chunk 길이·disturbance 시점·ensembling 가중치(m)는 mechanism을 보여 주기 위한 예시 값이다."
     >

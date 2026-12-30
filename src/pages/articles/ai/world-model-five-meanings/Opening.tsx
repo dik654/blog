@@ -35,14 +35,14 @@ export default function Opening() {
       </section>
 
       <section id="common-form" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 다섯 갈래에 공통인 것은 하나다: 본 것과 행동을 받아 아직 안 본 것을 낸다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 본 것에서 아직 보지 못한 것을 예측한다</h2>
         <ShortExplainer spec={COMMON_FORM_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            다섯 갈래를 한 줄로 합치면 이렇다. 지금까지 본 것과 앞으로 할 행동을 받아, 아직 보지 못한 무언가를 내놓는 모델이다. 이 식은 어느 갈래에서도 같고, 아직 보지 못한 무언가가 무엇이냐에서 갈린다.
+            다섯 갈래 모두 지금까지 본 것에서 아직 보지 못한 것을 예측한다. 다만 행동을 꼭 알려 줘야 하는 것은 아니다. 예를 들어 가린 부분의 표현을 맞히는 사전 학습에는 행동이 들어가지 않는다.
           </p>
           <p className="leading-7">
-            이 공통점이 중요한 이유는 월드 모델의 쓸모가 여기서 나오기 때문이다. 행동을 실제로 하기 전에 결과를 얻을 수 있으면 실패해도 비용이 없고, 후보를 여럿 비교할 수 있다.
+            행동까지 입력받는 모델이라면 컵을 왼쪽으로 밀었을 때와 오른쪽으로 밀었을 때를 미리 비교할 수 있다. 두 행동을 실제로 하나씩 시험할 필요가 없다.
           </p>
           <p className="leading-7">
             반대로 이 공통점만으로는 갈래를 구별할 수 없다. 그림을 그려 내는 모델도, 점수만 내는 모델도, 문장을 내는 언어 모델도 이 한 줄에 다 들어간다. 갈림은 세 축에서 생긴다.

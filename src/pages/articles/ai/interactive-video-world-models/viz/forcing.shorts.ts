@@ -26,7 +26,7 @@ export const FORCING_SHORT: ShortExplainerSpec = {
         highlight: ["use"],
       },
       takeaway: "학습 때 무엇을 봤느냐가 **갈림길**이다",
-      narration: "쓸 때 모델이 받는 쓸 때 과거는 자기가 만든 프레임이고, 만든 다음 프레임은 다시 과거가 된다. 학습 때 어떤 과거를 보여 주느냐로 세 방식이 갈린다.",
+      narration: "모델을 쓸 때 과거 프레임은 앞서 직접 그린 화면이다. 지금 만드는 다음 프레임도 한 단계 뒤에는 과거가 된다. 학습할 때 과거 프레임으로 무엇을 보여 주는지에 따라 세 방식이 갈린다.",
       mentions: ["쓸 때 과거", "모델", "다음 프레임"],
     },
     {
@@ -44,13 +44,13 @@ export const FORCING_SHORT: ShortExplainerSpec = {
         highlight: ["train", "res"],
       },
       takeaway: "배운 입력과 쓰는 입력이 **어긋난다**",
-      narration: "교사 강제는 학습 때 과거를 깨끗한 진짜 프레임으로 주므로, 쓸 때 과거인 자기 프레임과 입력이 다름이 생겨 뒤로 갈수록 뭉개진다.",
-      mentions: ["학습 때 과거", "쓸 때 과거", "입력이 다름"],
+      narration: "학습 때 과거 프레임으로 실제 영상을 준다. 쓸 때 과거 프레임은 앞에서 직접 그린 화면이다. 이렇게 입력이 다르면 뒤로 갈수록 화면이 뭉개질 수 있다.",
+      mentions: ["학습 때 과거", "쓸 때 과거"],
     },
     {
       label: "프레임별 잡음",
       title: "프레임마다 다른 세기의 잡음을 끼운다",
-      subtitle: "더러운 과거에 익숙해진다",
+      subtitle: "잡음이 섞인 과거 프레임도 보고 배운다",
       diagram: {
         nodes: [
           { id: "train", label: "학습 때 과거", role: "잡음 낀 진짜", x: C[0], y: R[0], tone: "accent" },
@@ -58,11 +58,11 @@ export const FORCING_SHORT: ShortExplainerSpec = {
           { id: "res", label: "남는 문제", role: "과거 자체는 여전히 진짜", x: C[0], y: R[1], w: 284, tone: "warn" },
         ],
         edges: [{ from: "train", to: "res" }, { from: "use", to: "res" }],
-        pulses: [{ from: "train", to: "use", kind: "payload" }],
+        pulses: [{ from: "train", to: "res", kind: "payload" }],
         highlight: ["train", "res"],
       },
       takeaway: "더 오래 버티지만 **진짜 과거**만 본 것이다",
-      narration: "프레임별 잡음 방식은 학습 때 과거에 프레임마다 다른 잡음을 끼워 더러운 입력에 익숙해진다. 그래도 남는 문제는 과거 자체가 여전히 진짜라는 점이다.",
+      narration: "학습 때 과거 프레임마다 다른 잡음을 섞어 불완전한 입력에도 익숙해지게 한다. 그래도 남는 문제는 잡음을 섞기 전의 화면이 여전히 실제 영상이라는 점이다.",
       mentions: ["학습 때 과거", "남는 문제"],
     },
     {

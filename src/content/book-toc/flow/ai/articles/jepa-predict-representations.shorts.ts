@@ -5,7 +5,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 글 머리 큰 그림: ai/jepa-predict-representations(1권 6부 29장 29.4절). 장 층(chapter:world-models)의 "표현 맞히기" 칸(C0·R1)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(8개, 순서 그대로): 위 주석의 목록과 같다. sources·prediction-questions는 공통 끝 절이라 뺐다.
- * 무대 틀: 주인공 "행동 하나"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에서 출발하고 이 글에서는 가린 조각 하나(잎 한 점)다.
+ * 무대 틀: 첫 칸 "예측 대상"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에서 출발하고 이 글에서는 가린 조각 하나(잎 한 점)다.
  * 숫자는 모두 글에 있는 값이다: 잎 한 점 밝기 0 또는 1 반반 → 손실 0.5·0.25·0, 가린 조각 둘의 예측 [0.8, 0.2]·[0.5, 0.5]와 정답 [1.0, 0.0]·[0.5, 0.5]
  * → 절댓값 평균 0.1·제곱 평균 0.02, 224 화면 14 패치 칸 256·목표 15~20%(38.4~51.2칸), 가림 실험 54.2 대 15.5,
  * 영상 토큰 시간 2프레임·공간 16×16, 8×196=1,568토큰, 가림 약 90%·보이는 약 157개.
@@ -22,7 +22,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 행동 하나(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 예측 대상(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
 function scene(
   label: string,
   title: string,
@@ -33,7 +33,7 @@ function scene(
   narration: string,
   mentions: readonly string[],
 ) {
-  const nodes: ShortNode[] = [{ id: "req", label: "행동 하나", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
+  const nodes: ShortNode[] = [{ id: "req", label: "예측 대상", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
@@ -116,7 +116,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "행동 없음",
       "사전학습의 입력에는 행동이 없다",
       "6절 · 세 축으로 읽기",
-      "행동 하나",
+      "영상 조각",
       [["영상만", "사전학습의 입력", "muted"], ["행동 입력", "자리가 없다", "warn"], ["표현 벡터", "출력의 자리"], ["행동 붙이기", "뒤 글에서 검증"]],
       "**행동 입력**이 없어 \"왼쪽으로 밀면?\"에 답할 자리가 없다",
       "사전학습의 입력은 영상 조각뿐이라 컵을 왼쪽으로 밀면 어떻게 되느냐는 물음에는 행동 입력 자리가 없다. 출력은 표현 벡터다. 표현이 좋다고 행동의 결과를 아는 것은 아니어서 행동 붙이기는 처음부터 검증해야 하며 뒤 글이 맡는다.",

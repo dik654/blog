@@ -26,7 +26,7 @@ export default function Training() {
         formula={String.raw`z_t=\frac{x_t-\mu_{\mathrm{tr}}}{\sigma_{\mathrm{tr}}}`}
         annotatedFormula={String.raw`z_t=\frac{x_t-\overbrace{\mu_{\mathrm{tr}}}^{\text{train 구간 평균}}}{\underbrace{\sigma_{\mathrm{tr}}}_{\text{train 구간 표준편차}}}`}
         operations={[
-          { expression: String.raw`\frac{x_t-\mu_{\mathrm{tr}}}{\sigma_{\mathrm{tr}}}`, annotation: ["관측값에서 forecast origin 이전 train 구간의","평균을 빼고 그 표준편차로 나눈다.","validation·test에도 이 train 통계를 고정해 쓴다"] },
+          { expression: String.raw`\frac{x_t-\mu_{\mathrm{tr}}}{\sigma_{\mathrm{tr}}}`, annotation: ["관측값에서 해당 학습 구간의","평균을 빼고 그 표준편차로 나눈다.","validation·test에도 이 train 통계를 고정해 쓴다"] },
         ]}
         terms={[
           { symbol: "x_t", name: "raw feature", description: "시간 t에 실제로 관측된 feature 값이다." },
@@ -43,12 +43,12 @@ export default function Training() {
       <PinballLossViz />
       <ExplainedFormula
         question="서로 다른 horizon과 비대칭 비용을 하나의 학습 objective로 어떻게 표현할까?"
-        idea={<>Horizon h마다 업무 중요도 wₕ를 두고, quantile τ보다 실제값이 큰지 작은지에 따라 다른 기울기의 pinball loss를 적용한다.</>}
+        idea={<>Horizon h마다 업무 중요도 wₕ를 두고, τ 분위수 예측값보다 실제값이 큰지 작은지에 따라 다른 기울기의 pinball loss를 적용한다.</>}
         formula={String.raw`\begin{aligned}\mathcal L_\tau&=\frac1H\sum_{h=1}^{H}w_h\rho_\tau(y_{t+h}-\hat q_{\tau,t+h})\\\rho_\tau(u)&=u\bigl(\tau-\mathbb 1[u<0]\bigr)\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}\mathcal L_\tau&=\frac1H\sum_{h=1}^{H}\underbrace{w_h}_{\text{horizon 중요도}}\rho_\tau(\underbrace{y_{t+h}-\hat q_{\tau,t+h}}_{\text{실제−quantile 예측}})\\\rho_\tau(u)&=\underbrace{u\bigl(\tau-\mathbb 1[u<0]\bigr)}_{\text{과소·과대에 다른 기울기}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}\mathcal L_\tau\\[8pt]=\frac1H\sum_{h=1}^{H}\underbrace{w_h}_{\substack{\text{horizon}\\[2pt]\text{중요도}}}\\[8pt]\rho_\tau(\underbrace{y_{t+h}-\hat q_{\tau,t+h}}_{\substack{\text{실제−quantile}\\[2pt]\text{예측}}})\\[8pt]\rho_\tau(u)=\underbrace{u\bigl(\tau-\mathbb 1[u<0]\bigr)}_{\text{과소·과대에 다른 기울기}}\end{gathered}`}
         operations={[
           { expression: String.raw`\frac1H\sum_{h=1}^{H}w_h\rho_\tau(y_{t+h}-\hat q_{\tau,t+h})`, annotation: ["horizon h마다 실제값과 τ-quantile 예측의 차이에","pinball loss를 매기고 업무 중요도 w_h로 가중해","H개 horizon 평균을 낸다."] },
-          { expression: String.raw`u\bigl(\tau-\mathbb 1[u<0]\bigr)`, annotation: ["실제가 예측보다 크면(u>0) 기울기 τ, 작으면","기울기 1−τ로 비용을 준다. τ=0.9면 과소 예측을","9배 비싸게 쳐 0.9 quantile(90번째 백분위수)로 끌어올린다"] },
+          { expression: String.raw`u\bigl(\tau-\mathbb 1[u<0]\bigr)`, annotation: ["잔차 u에 대한 기울기는 u>0이면 τ,", "u<0이면 τ−1이다. τ=0.9이면 같은 크기의", "과소 예측에 과대 예측의 9배 비용을 매긴다"] },
         ]}
         terms={[
           { symbol: "\\tau", name: "quantile level", description: "0.5는 조건부 median, 0.9는 0.9 quantile(90번째 백분위수)를 겨냥한다." },

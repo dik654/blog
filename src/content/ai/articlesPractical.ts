@@ -1228,7 +1228,7 @@ export const embeddingArticles: Article[] = [
         title: "정규화를 없애면 쌍마다 독립이 된다",
         subsections: [{ id: "logit-bias", title: "음성 쌍이 N−1배 많다는 사실을 편향이 흡수한다" }],
       },
-      { id: "batch-and-negatives", title: "배치 크기가 곧 음성 쌍의 개수다" },
+      { id: "batch-and-negatives", title: "N쌍을 비교하면 한 행에 음성이 N−1개다" },
       { id: "zero-shot", title: "범주 이름을 문장으로 바꾸면 분류기가 된다" },
       {
         id: "boundary",

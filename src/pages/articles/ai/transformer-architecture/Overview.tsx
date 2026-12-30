@@ -44,9 +44,9 @@ export default function Overview() {
           구조·next-token objective·범용 재사용 방식을 세 관점에서 가리킨 이름이다.
         </p>
         <p className="leading-8">
-          작은 예로 vocabulary가 128,000개이고 입력이 [BOS, 나는, 밥을] 세 token이라면, decoder-only model은 causal mask 아래에서 각 위치가 자기
-          이전 token만 보고 다음 token 확률분포를 낸다. 3번째 위치의 조건은 BOS·나는·밥을뿐이고, encoder가 미리 처리해 둔 별도 source sequence는
-          존재하지 않는다.
+          어휘가 128,000개이고 입력은 [BOS, 나는, 밥을] 세 토큰이라고 하자. 디코더만 쓰는 이 모델에서는 인과 마스크로 미래 위치를 가린다.
+          각 위치는 자기 자신과 앞선 토큰을 보고 다음 토큰의 확률분포를 낸다. 세 번째 위치에서 읽는 입력은 BOS, 나는, 밥을 세 개다.
+          인코더가 따로 처리한 입력은 없다.
         </p>
       </div>
 

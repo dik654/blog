@@ -12,17 +12,33 @@ const SERVER_Y = 128;
 const X0 = 62;
 
 const SCENES = [
-  { label: "첫 attempt timeout", summary: "id 3 → 응답 없이 timeout", note: "id 3 request를 보냈지만 deadline 안에 response가 오지 않았다. 이 상태는 “검색 결과 없음”과 다르다." },
-  { label: "Server 쪽은 모름", summary: "effect를 냈을 수도 있음", note: "Client가 timeout을 냈다고 server가 아무 일도 안 했다는 뜻은 아니다. Reset이나 retry를 해도 첫 attempt가 effect를 냈을 가능성은 지워지지 않는다." },
-  { label: "새 identity로 retry", summary: "id 4 (가정) · id 3은 늦게 도착", note: "Retry에는 새 request identity를 쓴다(여기서는 id 4로 가정). 그 뒤 id 3의 response가 늦게 와도 ID가 달라 retry 결과와 구분할 수 있다. Request ID·attempt를 잃으면 이 둘을 혼동한다." },
-  { label: "Write tool이라면", summary: "effect가 두 번 생길 수 있음", note: "아래 두 칸의 물음표는 effect가 생겼는지 client가 모른다는 뜻이다. Read-only search와 write tool은 같은 retry policy를 쓰면 안 된다. Write는 두 attempt가 모두 effect를 낼 수 있으므로 operation key·status lookup·effect receipt가 필요하고, release gate에서 duplicate effect가 0이어야 한다." },
+  {
+    label: "응답 대기 시간 초과",
+    summary: "ID 3의 응답을 기다리다 시간이 지났다",
+    note: "클라이언트가 ID 3으로 검색을 요청했다. 정해진 시간 안에 응답을 받지 못해 검색 결과가 몇 건인지 아직 모른다.",
+  },
+  {
+    label: "서버의 처리 여부",
+    summary: "서버는 이미 요청을 처리했을 수도 있다",
+    note: "아래쪽 물음표는 서버가 첫 요청을 처리했는지 클라이언트가 모른다는 뜻이다. 연결을 다시 맺어도 서버에서 이미 처리한 일은 그대로 남는다.",
+  },
+  {
+    label: "새 ID로 재시도",
+    summary: "ID 4로 다시 요청한 뒤 ID 3의 응답이 왔다",
+    note: "두 번째 요청에는 새 번호를 붙인다. 예를 들어 ID 4로 재시도했다면 뒤늦게 도착한 ID 3의 응답은 첫 번째 요청의 결과로 구별할 수 있다.",
+  },
+  {
+    label: "쓰기 작업의 중복",
+    summary: "요청이 두 번 도착하면 같은 변경이 두 번 일어날 수 있다",
+    note: "검색과 달리 쓰기는 같은 작업을 두 번 처리할 위험이 있다. 두 시도를 하나의 작업 키로 묶고 서버의 처리 상태와 기록을 확인한다. 배포 전에는 중복 적용이 0건인지 검사한다.",
+  },
 ] as const;
 
 const LEGEND = [
-  { mark: "1", text: "id 3 request", from: 0 },
-  { mark: "2", text: "timeout", from: 0 },
-  { mark: "3", text: "id 4 retry (가정)", from: 2 },
-  { mark: "4", text: "id 3 늦은 response", from: 2 },
+  { mark: "1", text: "ID 3 요청", from: 0 },
+  { mark: "2", text: "대기 시간 초과", from: 0 },
+  { mark: "3", text: "ID 4 재시도", from: 2 },
+  { mark: "4", text: "늦게 온 ID 3 응답", from: 2 },
 ] as const;
 
 function Badge({ x, y, mark, on }: { x: number; y: number; mark: string; on: boolean }) {
@@ -37,10 +53,10 @@ function Badge({ x, y, mark, on }: { x: number; y: number; mark: string; on: boo
 export default function RetryTimelineViz() {
   return (
     <SceneShell
-      eyebrow="Timeout과 retry"
-      title="Timeout 뒤에도 첫 요청은 효과를 냈을 수 있다"
-      description="위 줄은 Claw manager, 아래 줄은 docs server다. 가로는 일이 일어난 순서만 뜻하며 시간 눈금은 없다."
-      ariaLabel="첫 attempt timeout, server 쪽 불확실성, 새 ID로 retry와 늦은 response, write tool의 중복 effect를 순서대로 보여 주는 장면"
+      eyebrow="응답 지연과 재시도"
+      title="기다리던 응답이 재시도 뒤에 도착하면 어떻게 구별할까?"
+      description="위는 Claw의 요청 관리자, 아래는 docs 서버다. 왼쪽에서 오른쪽으로 사건의 순서만 표시했다."
+      ariaLabel="첫 요청이 시간을 넘겨 새 번호로 다시 요청한 뒤 늦은 응답을 구별하고 중복 처리 여부를 확인하는 과정"
       scenes={SCENES}
       render={(active) => {
         const retryOn = active >= 2;
@@ -55,16 +71,16 @@ export default function RetryTimelineViz() {
                 </marker>
               </defs>
               <text x={8} y={CLAW_Y + 4} fontSize={11} fontWeight={700} fill="#64748b">Claw</text>
-              <text x={8} y={SERVER_Y + 4} fontSize={11} fontWeight={700} fill="#64748b">server</text>
+              <text x={8} y={SERVER_Y + 4} fontSize={11} fontWeight={700} fill="#64748b">docs 서버</text>
               <line x1={X0} x2={W - 8} y1={CLAW_Y} y2={CLAW_Y} stroke="#94a3b8" strokeWidth={1} />
               <line x1={X0} x2={W - 8} y1={SERVER_Y} y2={SERVER_Y} stroke="#94a3b8" strokeWidth={1} />
 
               {/* 1: id 3 request */}
               <line x1={78} y1={CLAW_Y} x2={112} y2={SERVER_Y - 2} stroke="#64748b" strokeWidth={1} markerEnd={`url(#retry-arrow-${active})`} />
-              <Badge x={88} y={72} mark="1" on />
+              <Badge x={77} y={84} mark="1" on />
               {/* first attempt effect on server */}
               <rect x={112} y={SERVER_Y + 6} width={50} height={20} rx={4} fill="none" stroke={unknownOn ? "#d97706" : "#cbd5e1"} strokeWidth={1} strokeDasharray="3 3" />
-              <text x={137} y={SERVER_Y + 20} textAnchor="middle" fontSize={10} fill={unknownOn ? "#b45309" : "#94a3b8"}>effect?</text>
+              <text x={137} y={SERVER_Y + 20} textAnchor="middle" fontSize={10} fill={unknownOn ? "#b45309" : "#94a3b8"}>처리?</text>
               {/* 2: timeout */}
               <line x1={160} x2={160} y1={CLAW_Y - 12} y2={CLAW_Y + 12} stroke="#dc2626" strokeWidth={1.25} />
               <Badge x={160} y={CLAW_Y - 22} mark="2" on />
@@ -78,11 +94,11 @@ export default function RetryTimelineViz() {
               <g opacity={retryOn ? 1 : 0.12}>
                 <line x1={252} y1={SERVER_Y} x2={286} y2={CLAW_Y + 2} stroke="#64748b" strokeWidth={1} strokeDasharray="4 3" markerEnd={`url(#retry-arrow-${active})`} />
               </g>
-              <Badge x={278} y={84} mark="4" on={retryOn} />
+              <Badge x={287} y={84} mark="4" on={retryOn} />
               {/* second effect if write */}
               <rect x={236} y={SERVER_Y + 6} width={58} height={20} rx={4} fill="none" stroke={writeOn ? "#dc2626" : "#cbd5e1"} strokeWidth={1} strokeDasharray="3 3" opacity={retryOn ? 1 : 0.12} />
               <text x={265} y={SERVER_Y + 20} textAnchor="middle" fontSize={10} fill={writeOn ? "#b91c1c" : "#94a3b8"} opacity={retryOn ? 1 : 0.12}>
-                {writeOn ? "effect 2?" : "attempt 2"}
+                {writeOn ? "또 처리?" : "재시도"}
               </text>
               <text x={W - 8} y={H - 4} textAnchor="end" fontSize={10} fill="#64748b">순서 →</text>
             </svg>
@@ -95,7 +111,7 @@ export default function RetryTimelineViz() {
               ))}
             </ul>
             <p className={`mt-2 rounded-md border px-3 py-2 text-xs leading-5 ${writeOn ? "border-red-600 text-red-700 dark:text-red-400" : "border-dashed border-border text-muted-foreground"}`}>
-              Write tool에 필요한 것: operation key · status lookup · effect receipt
+              쓰기 작업은 같은 작업 키로 처리 상태와 실행 기록을 확인한다.
             </p>
           </div>
         );

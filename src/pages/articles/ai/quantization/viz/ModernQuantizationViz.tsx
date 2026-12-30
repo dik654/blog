@@ -174,17 +174,18 @@ export function QuantizerNumberLineViz() {
     "Scale을 곱해 근사값 복원",
   ] as const;
   const notes = [
-    "Quantization은 값을 지우는 일이 아니다. 연속적인 실수를 유한한 codebook의 눈금 하나에 대응시키는 일이다.",
-    "Scale s는 code 한 칸이 실수 축에서 차지하는 폭이고, zero-point z는 실수 0이 놓일 integer 위치다.",
-    "Range 안의 값은 가까운 눈금으로 옮겨 가지만 outlier는 끝 code에 붙어 버려서, 두 오차는 원인부터 다르다.",
-    "남는 것은 q와 metadata뿐이라, 계산할 때 s(q-z)로 되돌린 값은 원래 x와 대개 다르다.",
+    "실수 1.7을 네 눈금 가운데 하나로 나타낸다. 이 예에서는 눈금 간격 s가 1이고 영점 z는 0이다.",
+    "눈금 번호는 x/s + z로 구한다. 1.7을 1로 나눈 뒤 0을 더하면 1.7이다.",
+    "1.7을 반올림하면 2다. 가장 큰 코드가 1이어서 끝 눈금인 1로 옮긴다.",
+    "저장한 코드 q는 1이다. s(q−z)로 복원하면 1이 되므로 처음 넣은 1.7과 0.7 차이가 난다.",
   ] as const;
   const values = [-2, -1, 0, 1];
+  const point = (value: number) => 50 + (value + 2) * 88;
   return (
     <LessonScene
       id="quantizer-number-line"
-      title="실수 하나가 low-bit code가 되는 네 단계"
-      description="숫자축에서 scale·round·clip·dequantize가 하는 일을 한 단계씩 본다."
+      title="실수 1.7을 두 비트로 나타내는 네 단계"
+      description="간격은 1, 영점은 0이다. 반올림한 값이 가장 큰 눈금을 넘을 때 점이 어디로 움직이는지 본다."
       labels={labels}
       notes={notes}
       controlLabels={["실수", "Scale", "Round·clip", "복원"]}
@@ -197,15 +198,15 @@ export function QuantizerNumberLineViz() {
           className="block h-auto w-full"
         >
           <line
-            x1="46"
+            x1="30"
             y1="112"
-            x2="374"
+            x2="398"
             y2="112"
             stroke={border}
             strokeWidth="1.25"
           />
-          {values.map((value, index) => {
-            const x = 74 + index * 91;
+          {values.map((value) => {
+            const x = point(value);
             return (
               <g key={value}>
                 <line
@@ -236,29 +237,25 @@ export function QuantizerNumberLineViz() {
             );
           })}
           <motion.circle
-            cx="319"
-            cy="80"
-            r="8"
+            cx={point(1.7)}
+            cy={80}
+            r={7}
             fill={primary}
             initial={false}
             animate={{
-              cx: active >= 2 ? 347 : 319,
+              cx: point(active >= 2 ? 1 : 1.7),
               cy: active >= 2 ? 112 : 80,
             }}
           />
-          <motion.text
-            x="319"
-            y="63"
-            textAnchor="middle"
-            className="fill-foreground text-[10px] font-bold"
-            initial={false}
-            animate={{
-              x: active >= 2 ? 347 : 319,
-              opacity: active === 0 ? 1 : 0.45,
-            }}
-          >
+          <line x1={point(1.7)} x2={point(1.7)} y1={73} y2={112} stroke={muted} strokeDasharray="3 3" />
+          <text x={point(1.7)} y={63} textAnchor="middle" className="fill-foreground text-[10px] font-bold">
             x=1.7
-          </motion.text>
+          </text>
+          {active >= 2 && (
+            <text x={point(1)} y={87} textAnchor="middle" className="fill-primary text-[11px] font-bold">
+              q=1
+            </text>
+          )}
           <Node
             x={45}
             y={184}

@@ -11,22 +11,22 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "곁가지",
-      title: "Adam 칸에서 갈라진 물음이다",
-      subtitle: "1절 · AdamW 자리",
+      title: "한쪽으로 쏠린 갱신을 고르게 만들면 무엇이 바뀔까?",
+      subtitle: "1절 · 은닉층의 가중치 행렬에 쓰는 규칙을 비교한다",
       diagram: {
         nodes: [
-          { id: "n0", label: "Adam", role: "본 흐름", x: C[0], y: R[0], tone: "muted" },
-          { id: "n1", label: "행렬 직교화", role: "곁가지 글", x: C[1], y: R[0], tone: "base" },
-          { id: "n2", label: "바꿔 볼 것", role: "갱신 행렬", x: C[1], y: R[1], tone: "accent" },
+          { id: "n0", label: "기울기 행렬", role: "[[3,1],[1,0.5]]", x: C[0], y: R[0], tone: "muted" },
+          { id: "n1", label: "행렬 직교화", role: "큰 쪽과 작은 쪽", x: C[1], y: R[0], tone: "base" },
+          { id: "n2", label: "세기 비율", role: "약 22.5 → 1.15", x: C[1], y: R[1], tone: "accent" },
         ],
         edges: [{ from: "n0", to: "n1", dashed: true }, { from: "n1", to: "n2" }],
         highlight: ["n2"],
         pulses: [{ from: "n1", to: "n2", kind: "payload" }],
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 173 } },
       },
-      takeaway: "**행렬 직교화**는 AdamW 자리를 겨냥한 시도다",
-      narration: "8장 최적화의 Adam 칸에서 갈라지는 곁가지다. 행렬 직교화를 본다.",
-      mentions: ["Adam", "행렬 직교화"],
+      takeaway: "**행렬 직교화**를 다섯 번의 계산으로 근사하면 두 방향의 세기 비율은 약 1.15다",
+      narration: "앞에서 본 Adam은 좌표별로 기울기의 크기를 조절한다. 이번에는 기울기 행렬 전체를 보고 두 방향의 세기 비율을 비교한다. 작은 예의 처음 비율은 약 22.5다. 행렬 직교화를 다섯 번의 계산으로 근사하면 약 1.15가 된다. 실제 학습에서도 이득이 생기는지는 따로 확인한다.",
+      mentions: ["기울기 행렬", "행렬 직교화", "세기 비율"],
     },
     {
       label: "까닭",

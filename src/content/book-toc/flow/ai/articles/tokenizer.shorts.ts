@@ -20,8 +20,8 @@ export const TOKENIZER_FLOW_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "토큰 번호",
-      title: "‘Ａ각!’을 세 조각으로 나눠 각각의 번호를 찾는다",
-      subtitle: "1절 · 세 조각 앞뒤에 시작 번호 1과 끝 번호 2를 붙인다",
+      title: "‘Ａ각!’의 세 조각에 번호를 붙인다",
+      subtitle: "1절 · 앞뒤에 시작 번호 1과 끝 번호 2를 붙인다",
       diagram: {
         nodes: [SENT("Ａ각!"), N("norm", "NFKC 정규화", "Ａ → A, A각!", C[1], R[0]), N("ids", "토큰 번호", "1,10,20,30,2", C[1], R[1], "accent"), N("row", "임베딩 행", "차례로 5행 읽기", C[0], R[1], "store")],
         edges: [{ from: "req", to: "norm" }, { from: "norm", to: "ids" }, { from: "ids", to: "row" }],
@@ -35,7 +35,7 @@ export const TOKENIZER_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "BPE",
-      title: "‘안’의 세 바이트를 두 번에 걸쳐 합친다",
+      title: "‘안’의 세 바이트를 두 번 합친다",
       subtitle: "2절 · 바이트 단위 BPE의 병합 순서",
       diagram: {
         nodes: [SENT("‘안’ 한 글자"), N("byte", "바이트", "EC 95 88", C[1], R[0], "accent"), N("merge", "첫 병합", "EC95 · 88", C[1], R[1], "store"), N("last", "둘째 병합", "EC9588", C[0], R[1], "accent")],
@@ -50,8 +50,8 @@ export const TOKENIZER_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "WordPiece",
-      title: "WordPiece는 현재 위치에서 가장 긴 조각을 고른다",
-      subtitle: "3절 · unhappiness의 맨 앞에서 un을 찾는다",
+      title: "WordPiece는 최장 조각을 고른다",
+      subtitle: "3절 · unhappiness의 첫 조각은 un",
       diagram: {
         nodes: [SENT("unhappiness"), N("pick", "첫 조각", "un", C[1], R[0], "accent"), N("pieces", "이어지는 조각", "##happi·##ness", C[1], R[1], "accent"), N("unk", "[UNK]", "실패하면 단어 전체", C[0], R[1], "warn")],
         edges: [{ from: "req", to: "pick" }, { from: "pick", to: "pieces", label: "계속" }, { from: "pick", to: "unk", dashed: true }],
@@ -65,8 +65,8 @@ export const TOKENIZER_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "Unigram",
-      title: "Unigram은 여러 경로 중 점수가 큰 쪽을 고른다",
-      subtitle: "4절 · SentencePiece는 도구이고 Unigram은 분할 모델이다",
+      title: "Unigram은 점수가 큰 쪽을 고른다",
+      subtitle: "4절 · SentencePiece에 쓰는 분할 모델",
       diagram: {
         nodes: [SENT("▁안녕"), N("two", "두 조각", "▁안+녕 −8.52", C[0], R[1]), N("one", "한 조각", "▁안녕 −6.21", C[1], R[0], "accent"), N("vit", "Viterbi", "▁안녕 선택", C[1], R[1], "store")],
         edges: [{ from: "req", to: "two" }, { from: "req", to: "one" }, { from: "two", to: "vit" }, { from: "one", to: "vit" }],
@@ -80,11 +80,11 @@ export const TOKENIZER_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "평가",
-      title: "서비스에 들어온 글로 토큰 수를 비교한다",
+      title: "실제 입력으로 토큰 수를 비교한다",
       subtitle: "5절 · 한국어 토크나이저의 평가와 배포",
       diagram: {
-        nodes: [SENT("서비스 한국어"), N("sample", "층화 표본", "한·영·code·URL", C[1], R[0]), N("metric", "길이 지표", "p50·p95", C[1], R[1], "accent"), N("bundle", "모델 파일", "체크포인트와 한 벌", C[0], R[1], "store"), N("ids", "토큰 번호", "모델로 넘어감", C[0], R[2])],
-        edges: [{ from: "req", to: "sample" }, { from: "sample", to: "metric" }, { from: "metric", to: "bundle" }, { from: "bundle", to: "ids" }],
+        nodes: [SENT("서비스 한국어"), N("sample", "층화 표본", "한·영·code·URL", C[1], R[0]), N("metric", "길이 지표", "p50·p95", C[1], R[1], "accent"), N("bundle", "모델 파일", "토큰 번호 대조", C[0], R[1], "store")],
+        edges: [{ from: "req", to: "sample" }, { from: "sample", to: "metric" }, { from: "metric", to: "bundle" }],
         pulses: [{ from: "metric", to: "bundle", kind: "request" }],
         zoom: ZOOM,
         highlight: ["metric", "bundle"],

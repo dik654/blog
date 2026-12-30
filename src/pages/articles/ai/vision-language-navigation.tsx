@@ -45,7 +45,7 @@ export default function VisionLanguageNavigationArticle() {
 
       <section id="vln-taxonomy" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          VLN-CE는 연속 공간에서 다음 경유점을 예측한다
+          연속 공간에서 한 걸음씩 움직이는 방법과 경유점을 예측하는 방법을 비교한다
         </h2>
         <ActionSpaceMapViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

@@ -88,7 +88,7 @@ export default function HyperConnectionsResidualStreamsArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             Multiple residual streams는 layer 입력 h를 n번 복제해 만든 hyper hidden matrix H ∈ R^(n×d)다. n을
-            expansion rate(확장률)라 부르며, n=1이면 표준 residual connection과 정확히 같아진다. n이 커질수록 stream 사이에 정보를 나눠 옮길 여지가
+            expansion rate(확장률)라 부르며, n=1이고 읽기·섞기·쓰기 가중치가 모두 1이면 표준 residual connection과 같아진다. n이 커질수록 stream 사이에 정보를 나눠 옮길 여지가
             늘어난다.
           </p>
           <p>
@@ -107,7 +107,7 @@ export default function HyperConnectionsResidualStreamsArticle() {
           items={[
             {
               term: "n=1",
-              description: "표준 residual connection과 같다.",
+              description: "가중치 세 개를 모두 1로 두면 표준 residual connection과 같다.",
               example: "H 는 R^(1×d), Am=Ar=B=1",
               boundary: "Stream 사이에 나눠 옮길 정보 자체가 없다.",
             },
@@ -154,7 +154,7 @@ export default function HyperConnectionsResidualStreamsArticle() {
             { symbol: "T", name: "sublayer", description: "attention이나 FFN처럼 원래 있던 layer 계산이다." },
           ]}
           assumptions={["Static HC에서 Am, Ar, B는 학습되지만 입력에 의존하지 않는 고정 행렬이다.", "Dynamic HC(DHC)는 이 값들을 현재 H의 함수로 다시 계산해 층마다 다르게 만든다."]}
-          interpretation="n=1이면 세 행렬이 모두 스칼라 1이 되어 표준 residual connection과 같아진다. n>1에서는 이 세 행렬이 늘어난 자유도를 어떻게 쓰는지가 성능을 가른다."
+          interpretation="n=1에서 Am, Ar, B를 모두 스칼라 1로 두면 표준 residual connection과 같아진다. n>1에서는 이 세 행렬이 늘어난 자유도를 어떻게 쓰는지가 성능을 가른다."
         />
         <AlgorithmBlock
           title="한 layer의 stream 읽기 · 섞기 · 쓰기"
@@ -176,8 +176,8 @@ export default function HyperConnectionsResidualStreamsArticle() {
         <HyperConnectionsResidualStreamsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Ar을 제약 없이 학습하면 L개 층을 지나는 신호는 Ar을 L번 곱한 행렬을 통과한다. 이 곱이 항등에서 벗어나 있으면 신호는 특정 방향으로 커지거나 작아지기를
-            반복하고, 층이 깊어질수록 그 편차가 누적된다. mHC는 Ar에 doubly-stochastic 제약을 걸어 이 누적을 막는다.
+            Ar을 제약 없이 학습하면 L개 층을 지나는 신호는 Ar을 L번 곱한 행렬을 통과한다. 행렬에 따라 신호가 특정 방향으로 커지거나 작아질 수 있다.
+            mHC는 Ar에 doubly-stochastic 제약을 걸어 혼합 경로에서 신호가 커지는 일을 막는다.
           </p>
           <p>
             Doubly-stochastic 행렬은 원소가 모두 0 이상이고 모든 행과 열의 합이 1인 행렬이다. 이런 행렬은 spectral norm이 1을 넘지 않고 행렬곱에 대해
@@ -202,7 +202,7 @@ export default function HyperConnectionsResidualStreamsArticle() {
             { symbol: String.raw`\mathbf 1_n`, name: "n차원 전부 1 벡터", description: "행·열 합 제약을 표현하는 데 쓴다." },
           ]}
           assumptions={["Sinkhorn 반복은 t_max=20에서 실용적으로 수렴한다고 저자들이 보고한다.", "n=1이면 이 제약이 스칼라 1로 퇴화해 원래 identity mapping과 같아진다."]}
-          interpretation="행·열 합이 모두 1인 행렬은 여러 번 곱해도 그 성질이 유지되므로, L층을 지나도 신호가 항등에서 크게 벗어나지 않는다."
+          interpretation="원소가 0 이상이고 각 행과 열의 합이 1인 행렬은 여러 번 곱해도 이 성질을 유지한다. 이 혼합 경로에서 신호의 크기는 커지지 않지만, 통로 사이의 차이는 줄어들 수 있다."
         />
         <div id="paper-mhc" className="not-prose my-8 scroll-mt-24">
           <CitationBlock
@@ -257,7 +257,7 @@ export default function HyperConnectionsResidualStreamsArticle() {
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            mHC의 제약은 norm이 커지거나 작아지지 않는다는 것만 보장한다. 여러 층에 걸친 doubly-stochastic 행렬의 곱은 정보를 점점 고르게 섞는 방향으로도
+            mHC의 혼합 제약은 행렬의 스펙트럼 노름이 1을 넘지 않게 한다. 입력 신호의 크기는 줄어들 수 있다. 여러 층에 걸친 doubly-stochastic 행렬의 곱은 정보를 점점 고르게 섞는 방향으로도
             움직일 수 있어서, stream 사이 표현이 지나치게 비슷해지지 않는지는 별도로 확인해야 한다.
           </p>
           <p>

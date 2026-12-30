@@ -18,9 +18,9 @@ export default function InputEmbedding() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">
-          Position 정보가 없는 self-attention은 permutation-equivariant 연산이다.
-          입력 token을 함께 순열하면 같은 규칙 아래 출력 순서만 따라 바뀐다.
-          문장에서 순서와 거리를 구분하려면 별도 신호가 필요하다.
+          모든 위치가 서로를 볼 수 있고 위치 정보가 없는 셀프 어텐션을 생각해 보자.
+          같은 토큰의 순서만 바꾸면 출력도 같은 순서로 바뀐다. 이 성질을 순열 등변성(permutation equivariance)이라 한다.
+          어느 토큰이 먼저 나왔는지와 두 위치가 얼마나 떨어져 있는지를 직접 알려 주려면 위치 신호가 필요하다.
         </p>
         <p className="leading-8">
           원 논문의 sinusoidal encoding과 learned absolute embedding은 입력 embedding에
@@ -29,10 +29,10 @@ export default function InputEmbedding() {
         </p>
         <p>
           예를 들어 <code>개가 사람을 문다</code>와 <code>사람이 개를 문다</code>는
-          비슷한 token 집합을 갖지만 역할은 반대다. Position 신호가 없다면
-          self-attention은 입력 token과 출력을 함께 재배열하는 데 그쳐, 어느
-          token이 먼저 왔는지를 별도로 표시하지 못한다. Position 신호는 token의
-          의미를 대신하는 것이 아니라 이 순서 구분에 필요한 좌표를 추가한다.
+          누가 누구를 무는지가 반대다. 두 문장은 조사도 바뀌므로 같은 토큰을 재배열한 예로 쓸 수는 없다.
+          앞의 성질을 확인하려면 토큰은 그대로 두고 순서만 바꿔야 한다.
+          다음 절에서 첫 문장을 세 토큰으로 나눠 둘째 위치가 어디까지 읽을 수 있는지 살펴본다.
+          이때는 인과 마스크로 뒤쪽 위치를 가린다.
         </p>
       </div>
 

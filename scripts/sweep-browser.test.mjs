@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { chromium } from "playwright";
-import { createSweepBrowser, SweepCleanupError } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 
 const stuck = () => new Promise(() => {});
 const broken = async () => { throw new Error("context already disconnected"); };
@@ -155,7 +155,7 @@ test("새 창·새 탭·실측이 각각 멈춰도 실패를 남기고 새 브�
         },
         close: async () => events.push("browser " + id),
       };
-    }, assert.fail, { measureMs: 20 });
+    }, (event) => events.push(event.label + " retired"), { measureMs: 20 });
     await assert.rejects(runner.withPage("first", {}, async () => {
       events.push("measure");
       return stuck();
@@ -165,7 +165,7 @@ test("새 창·새 탭·실측이 각각 멈춰도 실패를 남기고 새 브�
     await runner.close();
     assert.equal(events.filter((s) => s === "measure").length, stop === "measure" ? 1 : 0);
     assert.equal(events.includes("page 1"), stop !== "context");
-    assert.deepEqual(events.slice(-4), ["browser 1", "page 2", "context 2", "browser 2"]);
+    assert.deepEqual(events.slice(-5), ["browser 1", "first retired", "page 2", "context 2", "browser 2"]);
   }
 });
 
@@ -177,8 +177,166 @@ test("측정이 멈추고 브라우저도 닫히지 않으면 종료 실패를 �
   await assert.rejects(runner.withPage("stalled", {}, stuck), (error) => {
     assert.ok(error instanceof SweepCleanupError);
     assert.match(error.message, /stalled browser close failed/);
+    assert.match(error.measurementError.message, /stalled measurement exceeded/);
     assert.match(error.cause.message, /close exceeded/);
     return true;
   });
   await runner.close();
+});
+
+test("탭과 브라우저가 함께 응답하지 않으면 직접 연 프로세스를 회수한 뒤 다음 폭을 잰다", async () => {
+  let launched = 0;
+  const events = [];
+  const runner = createSweepBrowser(async () => {
+    const first = ++launched === 1;
+    return {
+      newContext: async () => ({ newPage: async () => ({}), close: first ? stuck : async () => {} }),
+      close: first ? stuck : async () => {},
+      kill: async () => events.push("kill"),
+    };
+  }, ({ label }) => events.push(label), { contextMs: 10, browserMs: 15 });
+  await assert.rejects(runner.withPage("360", {}, async () => { throw Error("원래 측정 오류"); }), /원래 측정 오류/);
+  await runner.withPage("390", {}, async () => events.push("measured"));
+  await runner.close();
+  assert.equal(launched, 2);
+  assert.deepEqual(events, ["360", "kill", "360", "measured"]);
+});
+
+test("강제 종료까지 실패하면 계속 실행할 수 없다는 오류와 두 종료 원인이 남는다", async () => {
+  const runner = createSweepBrowser(async () => ({
+    close: stuck, kill: broken, newContext: async () => ({ close: stuck }),
+  }), () => {}, { contextMs: 10, browserMs: 15 });
+  await assert.rejects(runner.finishContext(await runner.newContext(), "320"), (err) =>
+    err instanceof SweepCleanupError && err.cause?.errors.length === 2 && err.message.includes("recovery"));
+  await runner.close();
+});
+
+test("실제 Chromium에서 종료 응답이 끊겨도 이전 탭을 닫고 다음 검사에 새 탭을 준다", { timeout: 90_000 }, async () => {
+  let open = 0;
+  let old;
+  const logs = [];
+  const runner = createSweepBrowser(async () => {
+    const engine = await launchSweepEngine(chromium);
+    if (++open === 1) engine.close = stuck;
+    return engine;
+  }, (event) => logs.push(event), { browserMs: 1800 });
+  try {
+    const context = await runner.newContext();
+    old = await context.newPage();
+    await old.setContent("<p>앞 화면</p>");
+    await runner.close();
+    await runner.withPage("second", {}, async (next) => {
+      await next.setContent("<p>다음 화면</p>");
+      assert.equal(await next.innerText("p"), "다음 화면");
+    });
+    assert(old.isClosed());
+    assert.equal(open, 2);
+    assert.equal(logs.length, 1);
+    assert.match(logs[0].reason, /process stopped/);
+  } finally {
+    await runner.close();
+  }
+});
+
+test("장면과 종료 처리가 함께 실패하면 세 원인을 모두 보존한다", { timeout: 5000 }, async () => {
+  const measurement = new Error("화면을 찾을 수 없다");
+  const shutdown = new Error("브라우저를 닫을 수 없다");
+  const recovery = new Error("프로세스 종료를 확인할 수 없다");
+  const runner = createSweepBrowser(async () => ({
+    newContext: async () => ({ newPage: async () => ({}), close: broken }),
+    close: async () => { throw shutdown; },
+    kill: async () => { throw recovery; },
+  }), () => {}, { measureMs: 1000 });
+  await assert.rejects(runner.withPage("그림 @390", {}, async () => { throw measurement; }), (error) => {
+    assert.ok(error instanceof SweepCleanupError);
+    assert.equal(error.measurementError, measurement);
+    assert.deepEqual(error.cause.errors, [shutdown, recovery]);
+    assert.match(error.message, /화면을 찾을 수 없다/);
+    return true;
+  });
+  await runner.close();
+});
+
+test("제한 시간 뒤에 생긴 탭은 다음 화면의 측정에 끼어들지 않는다", { timeout: 5000 }, async () => {
+  let created = 0;
+  let finishOldPage;
+  const latePage = new Promise((resolve) => { finishOldPage = resolve; });
+  const measured = [];
+  const runner = createSweepBrowser(async () => {
+    const id = ++created;
+    return {
+      newContext: async () => ({
+        newPage: async () => id === 1 ? latePage : id,
+        close: async () => {},
+      }),
+      close: async () => {},
+    };
+  }, (event) => assert.match(event.reason, /measurement exceeded/), { measureMs: 40 });
+  try {
+    await assert.rejects(runner.withPage("첫 화면", {}, (id) => measured.push(id)), /measurement exceeded/);
+    await runner.withPage("다음 화면", {}, async (id) => {
+      finishOldPage(1);
+      await new Promise((resolve) => setImmediate(resolve));
+      measured.push(id);
+    });
+    assert.deepEqual(measured, [2]);
+    assert.equal(created, 2);
+  } finally {
+    await runner.close();
+  }
+});
+
+test("창을 열기 전 연결이 끊기면 해당 화면의 오류를 남기고 다음 창은 새 브라우저에서 연다", async () => {
+  const closed = [];
+  const reports = [];
+  const failure = new Error("첫 창을 만들지 못했다");
+  let launched = 0;
+  const runner = createSweepBrowser(async () => {
+    const id = ++launched;
+    return {
+      newContext: async () => {
+        if (id === 1) throw failure;
+        return { newPage: async () => id, close: async () => {} };
+      },
+      close: async () => closed.push(id),
+    };
+  }, event => reports.push(event));
+  try {
+    await assert.rejects(runner.withPage("첫 글", {}, assert.fail), error => error === failure);
+    assert.equal(await runner.withPage("다음 글", {}, async id => id), 2);
+  } finally {
+    await runner.close();
+  }
+  assert.deepEqual(closed, [1, 2]);
+  assert.deepEqual(reports.map(event => event.label), ["첫 글"]);
+});
+
+test("실제 Chromium이 화면 사이와 측정 도중 종료돼도 다음 화면으로 이어진다", { timeout: 90_000 }, async () => {
+  const engines = [];
+  const reports = [];
+  const runner = createSweepBrowser(async () => {
+    const engine = await launchSweepEngine(chromium);
+    engines.push(engine);
+    return engine;
+  }, event => reports.push(event), { measureMs: 15_000 });
+  const inspect = (label) => runner.withPage(label, {}, async page => {
+    await page.setContent("<h1>" + label + "</h1>");
+    return page.innerText("h1");
+  });
+  try {
+    assert.equal(await inspect("처음"), "처음");
+    await engines[0].kill();
+    assert.equal(await inspect("재개"), "재개");
+    const failure = new Error("측정 중 종료");
+    await assert.rejects(runner.withPage("중단", {}, async () => {
+      await engines[1].kill();
+      throw failure;
+    }), error => error === failure);
+    assert.equal(await inspect("다음"), "다음");
+    assert.equal(await inspect("마지막"), "마지막");
+    assert.equal(engines.length, 3);
+    assert.deepEqual(reports.map(event => event.label), ["재개", "중단"]);
+  } finally {
+    await runner.close();
+  }
 });

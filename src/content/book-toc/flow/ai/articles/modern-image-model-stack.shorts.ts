@@ -21,7 +21,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 잡음 낀 그림(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 글 조건과 잡음은 따로 들어가며, 이미지 한 장 생성과 다음 상태 예측은 구분한다. */
 function scene(
   label: string,
   title: string,
@@ -31,14 +31,33 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  layout: "chain" | "system" | "sampling" | "compare" = "chain",
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "잡음 낀 그림", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  let edges: { from: string; to: string }[] = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const last = SLOTS[steps.length - 1].id;
+  if (layout === "system") {
+    // 글만 주어진 요청에서는 그림을 압축하는 경로를 거치지 않는다.
+    nodes[1].y = R[1];
+    nodes[2].y = R[0];
+    nodes[4].x = C[1];
+    nodes.push({ id: "solver", label: "풀이기", role: "잠재값 갱신", x: C[0], y: R[2] });
+    edges = [
+      { from: "req", to: "s3" }, { from: "s1", to: "s3" },
+      { from: "s3", to: "solver" }, { from: "solver", to: "s4" },
+    ];
+  } else if (layout === "sampling") {
+    edges = [
+      { from: "req", to: "s2" }, { from: "s1", to: "s2" },
+      { from: "s2", to: "s3" }, { from: "s3", to: "s4" },
+    ];
+  } else if (layout === "compare") {
+    edges = edges.filter(({ to }) => to !== "s2");
+  }
   return {
     label,
     title,
@@ -46,7 +65,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "request" as const }],
+      pulses: edges.filter(({ to }) => to === last).map((edge) => ({ ...edge, kind: "request" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -63,23 +82,25 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     scene(
       "부품 나누기",
-      "요청 하나가 네 부품으로 나뉘어 처리된다",
+      "글 조건과 잡음은 복원기에서 만나고 풀이기가 잠재값을 갱신한다",
       "1절 · 모델 하나가 아니라 시스템이다",
-      "요청 하나",
-      [["조건 인코더", "prompt → c", "muted"], ["격자 압축기", "image ↔ z", "muted"], ["복원기", "잡음 낀 z 갱신"], ["디코더", "z₀ → 그림"]],
+      "초기 잡음 z₁",
+      [["조건 인코더", "prompt → c", "muted"], ["격자 압축기", "그림 입력 → z", "muted"], ["복원기", "이동 방향 예측"], ["디코더", "z₀ → 그림"]],
       "prompt 하나가 들어가 그림 하나가 나와도 속에서는 **부품**마다 따로 일한다",
-      "사용자는 prompt 하나를 넣고 그림 하나를 받아 모델 하나가 전부 처리한다고 느끼기 쉽다. 실제로는 조건 인코더가 요청을 읽고, 격자 압축기가 그림을 줄이고, 복원기가 잡음 낀 z를 갱신하고, 디코더가 그림으로 되살린다. 글자 이해나 피부 detail이 좋아진 원인을 한 부품에 몰아주면 잘못된 평가로 이어진다.",
+      "글만 주어진 예에서 조건 인코더가 글을 읽고 복원기가 잡음 낀 잠재값의 이동 방향을 예측한다. 풀이기가 여러 번 갱신한 마지막 잠재값을 디코더가 그림으로 바꾼다. 격자 압축기는 그림을 입력할 때 쓴다. 글자나 세부 묘사가 좋아진 이유를 한 부품에만 돌리기 어렵다.",
       ["조건 인코더", "격자 압축기", "복원기", "디코더"],
+      "system",
     ),
     scene(
       "넘기는 값",
       "부품마다 넘기는 값의 계약이 따로 있다",
       "2절 · 부품 사이의 경계",
-      "조건 c 받음",
+      "현재 잠재값 zₜ",
       [["조건 c", "문자열 → token", "muted"], ["복원기", "(zₜ, t, c) → v̂", "muted"], ["풀이기", "z₁ → z₀ 적분"], ["디코더", "마지막 z₀만"]],
       "dz/dt = v_θ(z_t, t, c)를 **풀이기**가 적분하고 x̂ = D(z₀)가 마지막 z₀를 그림으로 바꾼다",
       "prompt 문자열은 먼저 condition token인 조건 c가 되고, 복원기는 zₜ와 시간 t와 c를 받아 이동 방향을 예측한다. 풀이기는 그 예측으로 z₁의 잡음에서 z₀까지 움직이고, 디코더는 반복이 끝난 z₀만 pixel로 복원한다. 부품은 따로 교체할 수 있지만 완전히 독립적이지는 않아서 압축기를 바꾸면 latent의 scale과 channel이 달라진다.",
       ["조건 c", "복원기", "풀이기", "디코더"],
+      "sampling",
     ),
     scene(
       "학습 단계",
@@ -100,6 +121,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "한 장의 사실감은 다음 장면의 일관성을 **보장하지** 않는다",
       "그림 생성은 조건에 맞는 x를 한 번 만들고 끝난다. 월드 모델은 상태 sₜ와 행동 aₜ에서 다음 상태 sₜ₊₁의 분포를 예측하고, 그 예측이 다음 입력이 되므로 1-step 오차와 32-step rollout 오차를 나눠 본다. 예측 지표가 좋아도 실제 controller가 성공하는지는 관측으로 닫힌 고리에서 따로 확인한다.",
       ["그림 한 장", "다음 상태", "rollout", "닫힌 고리"],
+      "compare",
     ),
   ],
 };

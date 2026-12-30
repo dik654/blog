@@ -4,7 +4,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 절 머리 그림 1개: 2절 conditioned-block. 1절(latent-patches), 3절(multimodal-streams), 4절(runtime-boundary)은
  * h2 바로 아래에 이미 절 전체를 보이는 장면형 Viz가 있어 새로 만들지 않았다.
- * 같은 길(왼쪽 위 → 오른쪽 위 → 오른쪽 아래 → 왼쪽 아래)에 상자를 하나씩 더해 가는 틀이고 장면은 3개다.
+ * 시간 임베딩에서 크기·이동과 게이트가 갈라진다. 장면은 3개다.
  * 본문 대응: #conditioned-block. 숫자는 쓰지 않는다. 시간 임베딩이 scale·shift와 residual 게이트를 조절하고,
  * AdaLN-Zero는 게이트를 0에 가깝게 초기화한다는 본문 내용만 옮겼다.
  */
@@ -37,8 +37,8 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
       }));
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
+        edges: nodes.slice(1).map((node, i) => ({ from: nodes[i === 0 ? 0 : 1].id, to: node.id })),
+        pulses: [{ from: nodes[1].id, to: nodes[use - 1].id, kind: "payload" }],
         highlight: nodes.slice(before).map((n) => n.id),
       };
       before = use;

@@ -40,7 +40,7 @@ export default function DifferentialAttentionArticle() {
             Ye 등은 긴 context 에서 정답을 찾는 실험에서 표준 Transformer 를 관찰했다. 정답 span 에는 아주 작은 점수만 주고 나머지를 무관한 문서에 흩뿌리고 있었다. 이렇게 새어 나가는 점수를 논문은 attention noise 라 부르며, 이것이 긴 context 에서 검색·환각·in-context learning 성능을 갉아먹는 원인이라고 진단한다.
           </p>
           <p>
-            두 map 을 만드는 절차(paired attention maps), 차를 만드는 계수 λ(differential attention coefficient), 그 결과로 보고된 selectivity·robustness 수치 순서로 따라가 보자. 다음 글에서는 이 mechanism 을 residual stream 여러 개로 확장하는 hyper-connection 이 이어진다.
+            두 map 을 만드는 절차(paired attention maps), 차를 만드는 계수 λ(differential attention coefficient), 그 결과로 보고된 selectivity·robustness 수치 순서로 따라가 보자. 이 글 다음에는 질의가 읽을 수 있는 키를 제한하는 희소 어텐션을 살펴본다.
           </p>
         </div>
         <div id="paper-differential-transformer" className="not-prose my-8 scroll-mt-24">
@@ -130,15 +130,15 @@ export default function DifferentialAttentionArticle() {
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            λ 를 직접 학습하면 초기 gradient 크기가 표준 attention 과 달라져 학습이 불안정해질 수 있다. 논문은 λ 를 두 벡터쌍의 내적차와 층별 상수 λinit 으로 다시 쓴다.
+            λ 를 직접 학습하면 초기 gradient 크기가 표준 attention 과 달라져 학습이 불안정해질 수 있다. 논문에서는 두 벡터 쌍의 내적을 각각 지수 함수에 넣는다. 첫 결과에서 둘째 결과를 뺀 뒤 층별 상수 λinit을 더하면 λ다.
           </p>
         </div>
         <ExplainedFormula
           question="λ 를 스칼라 하나로 직접 학습하지 않고 왜 벡터쌍으로 다시 쓸까?"
           idea="지수함수로 항상 양수인 두 항의 차를 만들고, 층 깊이에 따라 정해지는 상수를 더해 초기 gradient 크기를 표준 attention 과 맞춘다."
           formula={String.raw`\lambda=\exp(\lambda_{q1}\cdot\lambda_{k1})-\exp(\lambda_{q2}\cdot\lambda_{k2})+\lambda_{\text{init}}`}
-          annotatedFormula={String.raw`\lambda=\underbrace{\exp(\lambda_{q1}\cdot\lambda_{k1})-\exp(\lambda_{q2}\cdot\lambda_{k2})}_{\text{두 학습 벡터쌍의 내적차를 지수화}}+\underbrace{\lambda_{\text{init}}}_{\text{층 깊이 }l\text{ 에 따른 시작값}}`}
-          mobileFormula={String.raw`\begin{gathered}\lambda=\underbrace{\begin{gathered}\exp(\lambda_{q1}\cdot\lambda_{k1})\\[8pt]{}-\exp(\lambda_{q2}\cdot\lambda_{k2})\end{gathered}}_{\substack{\text{두 학습 벡터쌍의}\\[2pt]\text{내적차를 지수화}}}\\[8pt]{}+\underbrace{\lambda_{\text{init}}}_{\text{층 깊이 }l\text{ 에 따른 시작값}}\end{gathered}`}
+          annotatedFormula={String.raw`\lambda=\underbrace{\exp(\lambda_{q1}\cdot\lambda_{k1})-\exp(\lambda_{q2}\cdot\lambda_{k2})}_{\text{두 내적을 각각 지수화한 값의 차}}+\underbrace{\lambda_{\text{init}}}_{\text{층 깊이 }l\text{ 에 따른 시작값}}`}
+          mobileFormula={String.raw`\begin{gathered}\lambda=\underbrace{\begin{gathered}\exp(\lambda_{q1}\cdot\lambda_{k1})\\[8pt]{}-\exp(\lambda_{q2}\cdot\lambda_{k2})\end{gathered}}_{\substack{\text{두 내적을 각각}\\[2pt]\text{지수화한 값의 차}}}\\[8pt]{}+\underbrace{\lambda_{\text{init}}}_{\text{층 깊이 }l\text{ 에 따른 시작값}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\begin{gathered}\exp(\lambda_{q1}\cdot\lambda_{k1})\\[8pt]{}-\exp(\lambda_{q2}\cdot\lambda_{k2})\end{gathered}`,
@@ -230,7 +230,7 @@ export default function DifferentialAttentionArticle() {
             연산 비용도 공짜가 아니다. 식의 (A₁ − λA₂)V 는 A₁V − λA₂V 와 같아서, 실제 계산은 두 확률 분포에 각각 V 를 곱한 뒤 빼는 형태가 된다. Head 수는 절반이 되지만 head 마다 QKᵀ·softmax·PV 를 두 번 계산하므로 전체 FLOPs 는 표준 attention 과 비슷하게 맞춰질 뿐 줄지 않는다. 또한 <Link to="/cs/ai/flash-attention-io-aware-kernel#tiling">FlashAttention</Link> 커널 하나로 바로 감싸지지 않아, 저자들은 두 번의 FlashAttention 호출 결과를 조합하는 방식을 부록에서 제시한다.
           </p>
           <p>
-            Signal·noise 를 전기공학의 differential amplifier 나 노이즈 캔슬링 이어폰에 빗대는 설명은 두 신호를 빼서 공통 성분을 지운다는 직관을 여는 장치일 뿐이다. Noise map 이 실제 물리적 잡음의 원천이라거나 D 가 항상 더 해석 가능하다는 증명은 아니다. 다음 글은 이 attention 출력이 지나가는 residual stream 자체를 여러 갈래로 늘리는 <Link to="/cs/ai/hyper-connections-residual-streams">hyper-connection</Link>을 다룬다.
+            Signal·noise 를 전기공학의 differential amplifier 나 노이즈 캔슬링 이어폰에 빗대는 설명은 두 신호를 빼서 공통 성분을 지운다는 직관을 여는 장치일 뿐이다. Noise map 이 실제 물리적 잡음의 원천이라거나 D 가 항상 더 해석 가능하다는 증명은 아니다. 관련 글에서는 어텐션 출력이 지나가는 잔차 경로를 여러 갈래로 늘리는 <Link to="/cs/ai/hyper-connections-residual-streams">hyper-connection</Link>을 다룬다.
           </p>
         </div>
       </section>

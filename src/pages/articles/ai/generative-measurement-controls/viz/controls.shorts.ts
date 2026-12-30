@@ -79,7 +79,7 @@ export const MEASUREMENT_CONTROLS_SHORT: ShortExplainerSpec = {
         highlight: ["round"],
       },
       takeaway: "**무편집 왕복**의 변화량이 측정의 바닥이다",
-      narration: "편집 없이 오토인코더만 통과해도 픽셀은 조금 바뀐다. 이 무편집 왕복 값이 마스크 밖 변화량이 더 내려갈 수 없는 바닥이다.",
+      narration: "편집 없이 오토인코더만 통과해도 픽셀은 조금 바뀐다. 이 무편집 왕복 값을 마스크 밖 변화량의 비교 기준으로 삼는다.",
       mentions: ["무편집 왕복"],
     },
     {

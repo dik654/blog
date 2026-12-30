@@ -25,7 +25,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         link: [["site", "cup"]],
         focus: ["cup"],
         takeaway: "**컵 사진**에 찍힌 책상까지 함께 배운다",
-        narration: "26장의 붙일 자리 칸에서 갈라진 곁가지다. 어댑터에 넣을 컵 사진이 모두 같은 책상 위라면 책상까지 함께 묶여 배운다.",
+        narration: "26장의 붙일 자리 칸에서 갈라진 곁가지다. 학습에 쓴 컵 사진 20장의 배경이 모두 같은 책상이라면 모델은 책상까지 컵의 특징으로 배울 수 있다.",
       },
       {
         label: "장수",
@@ -42,7 +42,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         title: "40장을 거르고 배경을 맞춰 20장을 남긴다",
         subtitle: "3절 · 책상 40% 이하",
         add: [["pick", "거르기", "20장 남김", 0, 1]],
-        link: [["count", "pick"]],
+        link: [["cup", "pick"]],
         focus: ["pick"],
         takeaway: "**거르기** 뒤 책상 비율은 40%다",
         narration: "해상도·중복·글자 거르기로 26장이 남고, 책상 사진을 14장에서 8장으로 줄여 20장을 만든다.",
@@ -64,7 +64,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         roles: { cap: "초벌과 검수" },
         focus: ["cap"],
         takeaway: "**캡션** 값은 호출보다 검수 시간이 정한다",
-        narration: "캡션 300장 초벌 호출비는 $0.417인데 검수는 150분이다. 모두 가정한 값이다.",
+        narration: "사진 300장의 캡션 초안을 만드는 호출비는 $0.417이고, 한 장에 30초씩 검토하면 150분이 든다. 단가와 시간은 가정한 값이다.",
       },
       {
         label: "스텝",

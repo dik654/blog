@@ -7,7 +7,7 @@ import ChunkRingViz from "./viz/ChunkRingViz";
 export default function BatchAndNegatives() {
   return (
     <section id="batch-and-negatives" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">배치 크기가 곧 음성 쌍의 개수다</h2>
+      <h2 className="mb-6 text-2xl font-bold">N쌍을 비교하면 한 행에 음성이 N−1개다</h2>
       <BatchViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">

@@ -47,7 +47,7 @@ export default function ScheduleShapeViz() {
       ariaLabel="linear와 cosine 일정의 누적 신호 곡선 비교"
       scenes={SCENES}
       render={(active) => (
-        <svg viewBox="0 0 360 206" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
+        <svg viewBox="0 0 360 213" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
           {active === 3 && <rect x={px(800)} y={Y1} width={px(1000) - px(800)} height={Y0 - Y1} fill="#94a3b8" fillOpacity={0.16} />}
           {[0, 0.5, 1].map((v) => (
             <g key={v}>

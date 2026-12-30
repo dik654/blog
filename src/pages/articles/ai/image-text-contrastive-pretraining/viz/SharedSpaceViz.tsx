@@ -17,6 +17,82 @@ const TXT = "#8b5cf6";
 const OK = "#10b981";
 const MUTED = "#94a3b8";
 
+function CompactSharedSpace({
+  step,
+  pairs,
+}: {
+  step: number;
+  pairs: readonly { ix: number; iy: number; tx: number; ty: number }[];
+}) {
+  const captions = [
+    "이미지와 캡션을 따로 변환한다.",
+    "투영 후 L2 정규화로 길이를 1로 맞춘다.",
+    "서로 짝인 점끼리 선으로 이었다.",
+    "범주 벡터가 분류기의 가중치가 된다.",
+  ];
+  const description = [
+    "인코더 두 개가 이미지와 캡션을 각각 벡터로 바꾼다.",
+    "원 세 개와 네모 세 개를 같은 구면에 놓았다.",
+    "원과 네모가 한 쌍씩 가까워져 세 쌍을 이룬다.",
+    "학습을 마친 텍스트 인코더로 세 범주의 벡터를 하나씩 만든다.",
+  ][step];
+  return (
+    <div className="mx-auto w-full max-w-[296px] text-center text-xs leading-5">
+      <p>원은 이미지, 네모는 캡션</p>
+      <svg
+        viewBox="0 0 236 140"
+        className="h-auto w-full"
+        role="img"
+        aria-label={description}
+        fill="currentColor"
+        fontSize={13}
+        textAnchor="middle"
+      >
+        {step < 3 ? (
+          ["이미지 인코더", "텍스트 인코더"].map((label, i) => {
+            const y = 42 + i * 56;
+            const end = step === 0 ? 136 : 126;
+            const color = i === 0 ? IMG : TXT;
+            return (
+              <g key={label}>
+                <rect x={10} y={y - 16} width={90} height={32} rx={6} fill={color} fillOpacity={0.1} stroke={color} />
+                <text x={55} y={y + 5} fontWeight={600}>{label}</text>
+                <path d={`M100 ${y} H${end} m-5 -4 l5 4 -5 4`} fill="none" stroke="currentColor" />
+              </g>
+            );
+          })
+        ) : (
+          <g>
+            <text x={55} y={24} fontWeight={600}>범주 벡터</text>
+            {pairs.map((_, i) => (
+              <g key={i}>
+                <text x={24} y={52 + i * 30}>w{i + 1}</text>
+                <rect x={41} y={39 + i * 30} width={55} height={17} rx={3} fill={OK} fillOpacity={0.2} stroke={OK} />
+              </g>
+            ))}
+          </g>
+        )}
+        {step >= 1 && <circle cx={172} cy={70} r={54} fill="none" stroke={MUTED} />}
+        {pairs.map((p, i) => {
+          // 넓은 그림과 같은 세 쌍을 쓰고, 첫 장면에서만 인코더별로 나란히 둔다.
+          const tx = step === 0 ? 151 + i * 33 : p.tx - 140;
+          const ty = step === 0 ? 98 : p.ty - 26;
+          const ix = step === 0 ? tx : step === 1 ? p.ix - 140 : tx - 14;
+          const iy = step === 0 ? 42 : step === 1 ? p.iy - 26 : ty - 8;
+          return (
+            <g key={i}>
+              {step >= 2 && <line x1={ix} y1={iy} x2={tx} y2={ty} stroke={OK} strokeWidth={1.25} />}
+              <circle cx={ix} cy={iy} r={5.5} fill={IMG} />
+              <rect x={tx - 5} y={ty - 5} width={10} height={10} fill={TXT} />
+            </g>
+          );
+        })}
+      </svg>
+      <p className="font-semibold">{captions[step]}</p>
+    </div>
+  );
+}
+
 export default function SharedSpaceViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
   const step = scenes.active;
@@ -43,9 +119,9 @@ export default function SharedSpaceViz() {
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <div data-viz-live-only className="flex min-h-[23rem] flex-col justify-center">
-          <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
+          <p className="text-xs font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <WideSvgViewport>
+          <WideSvgViewport compact={<CompactSharedSpace step={step} pairs={pairs} />}>
           <svg viewBox="0 0 480 200" className="mobile-readable-svg w-full max-w-none sm:max-w-2xl">
             <rect x={20} y={46} width={84} height={36} fill={IMG} fillOpacity={0.12} stroke={IMG} strokeWidth={1.25} />
             <text x={62} y={68} textAnchor="middle" fontSize={9} fontWeight={700} fill={IMG}>

@@ -8,7 +8,7 @@ import { chromium, webkit } from "playwright";
 import { ARTICLE_FLOWS } from "../src/content/book-toc/flow/article-flows.ts";
 import { articleHref } from "./lib/route-href.mjs";
 import { loadPublicArticleCatalog } from "./lib/public-article-catalog.mjs";
-import { createSweepBrowser } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -31,7 +31,7 @@ if (values.file) {
   for (const name of fs.readFileSync(values.file, "utf8").split(/\s+/).filter(Boolean)) routes.add(name);
 }
 assert.ok(routes.size, "경로나 --all, --file 중 하나를 지정한다.");
-const browser = createSweepBrowser(() => (values.webkit ? webkit : chromium).launch());
+const browser = createSweepBrowser(() => launchSweepEngine(values.webkit ? webkit : chromium), undefined, { measureMs: 150_000 });
 const samples = [];
 const failures = [];
 const save = () => {
@@ -106,6 +106,7 @@ try {
       });
     } catch (error) {
       failures.push({ route, error: String(error).slice(0, 280) });
+      if (error instanceof SweepCleanupError) throw error;
     }
     count++;
     if (count % 10 === 0) {

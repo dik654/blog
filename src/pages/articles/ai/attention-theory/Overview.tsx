@@ -78,7 +78,7 @@ export default function Overview() {
           { symbol: "c", name: "context", description: "2v₁/3+v₂/3으로 얻은 query별 weighted sum이다." },
         ]}
         assumptions={["두 key 모두 mask로 허용됐다고 가정한다.", "log는 자연로그이며 exp와 서로 역함수이다."]}
-        interpretation="Weight가 더 큰 첫 slot은 context에 더 크게 기여하지만, 둘째 value도 1/3만큼 남는다. 이 점이 hard lookup과 다르다."
+        interpretation="첫 위치의 비중이 두 배지만 둘째 값의 길이도 첫째 값의 두 배다. 비중을 곱한 두 벡터 (2,0)과 (0,2)의 길이는 각각 2다. 한 위치만 고르면 두 방향이 모두 남은 (2,2)를 얻을 수 없다."
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">

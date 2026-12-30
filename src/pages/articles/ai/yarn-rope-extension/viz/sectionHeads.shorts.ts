@@ -69,7 +69,7 @@ export const OVERVIEW_HEAD_SHORT: ShortExplainerSpec = { id: "yre-head-overview"
   [5, "비용", "위치를 바꿔도 계산량과 KV cache는 그대로다", "1절 · 서빙은 따로", "**서빙 비용**은 RoPE scaling으로 줄지 않는다", "RoPE scaling은 위치 표현을 바꾸는 기술이지 attention 계산량이나 KV cache를 줄이는 기술이 아니다. full attention의 계산량은 길이에 따라 빠르게 늘고 KV cache도 길이에 비례해 커지므로 서빙 비용은 별도로 설계한다."],
 ]) };
 
-export const ROPE_HEAD_SHORT: ShortExplainerSpec = { id: "yre-head-rope", ...head("회전 위치", "위치를 어떻게 넣으면 내적에 거리만 남을까?", [
+export const ROPE_HEAD_SHORT: ShortExplainerSpec = { id: "yre-head-rope", ...head("회전 위치", "두 위치의 차이가 내적에 어떻게 반영될까?", [
   ["좌표 쌍", "두 차원씩 묶음"],
   ["회전 mθ", "위치×속도"],
   ["norm 유지", "방향만 바뀜"],
@@ -77,7 +77,7 @@ export const ROPE_HEAD_SHORT: ShortExplainerSpec = { id: "yre-head-rope", ...hea
   ["주파수 띠", "차원마다 속도"],
 ], [
   [3, "회전", "두 차원씩 묶어 위치 m만큼 돌린다", "2절 · query와 key", "**회전 mθ**는 길이를 두고 방향만 바꾼다", "head 차원을 좌표 쌍으로 나누고 위치 m의 query와 key를 각 쌍의 frequency θ에 따라 회전 mθ만큼 돌린다. 회전은 벡터의 길이를 바꾸지 않아 content의 norm 유지가 보장된다."],
-  [4, "상대 거리", "두 회전을 내적하면 거리만 남는다", "2절 · 절대 위치가 사라짐", "내적에는 **거리 n−m**의 회전만 남는다", "위치 m의 query와 위치 n의 key를 내적하면 한쪽 회전을 되돌리고 다른 쪽을 돌린 결과가 되어 거리 n−m의 회전만 남는다. 절대 위치는 attention score에 나타나지 않는다."],
+  [4, "상대 거리", "내적의 회전각은 상대 위치로 정해진다", "2절 · 절대 위치가 사라짐", "두 벡터의 내적에 **거리 n−m**에 따른 회전이 반영된다", "위치 m의 query와 위치 n의 key를 내적하면 한쪽 회전을 되돌리고 다른 쪽을 돌린 결과가 되어 거리 n−m의 회전만 남는다. 절대 위치는 attention score에 나타나지 않는다."],
   [5, "주파수", "차원마다 도는 속도가 다르다", "2절 · 짧은 파장과 긴 파장", "**주파수 띠**마다 가까운 거리와 먼 거리를 나눠 맡는다", "inverse frequency θ를 base의 거듭제곱으로 낮춰 가므로 한 head 안에 짧은 파장과 긴 파장이 함께 생긴다. 이 주파수 띠마다 학습 범위 밖에서 움직이는 방식이 달라서 뒤 절의 방법이 갈린다."],
 ]) };
 

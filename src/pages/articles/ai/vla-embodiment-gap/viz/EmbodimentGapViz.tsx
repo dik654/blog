@@ -47,7 +47,7 @@ export default function EmbodimentGapViz() {
   return (
     <VizFrame
       eyebrow="Embodiment boundary map"
-      title="의미가 맞은 결과도 다섯 개 실행 계약을 연속으로 통과해야 행동이 된다"
+      title="컵을 알아보고 집은 뒤 다시 확인하기까지 다섯 조건이 맞아야 한다"
       description="모든 단계를 한 화면에 남겨 전체 경로를 보여 주고, 재생 중에는 현재 실패 경계와 필요한 receipt만 확대한다."
       note="어느 한 단계가 정확해도 뒤 단계의 좌표·동역학·제어 계약을 대신 보장하지 않는다."
     >

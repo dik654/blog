@@ -11,15 +11,15 @@ const SCENES = ["Dense · 전체 과거", "Sliding-window · 최근 w 만", "Spa
 const CONTROL_LABELS = ["Dense", "Window", "+ global", "Hybrid"] as const;
 
 const NOTES = [
-  "Dense attention은 query i가 자기보다 앞선 key 전부를 본다. mask는 대각선 아래 전체이고 FLOP은 n의 제곱에 비례한다.",
-  "window w=3인 sliding-window attention은 대각선을 따라가는 좁은 띠만 보고, 띠 밖의 칸은 아예 읽지 않는다.",
-  "같은 window에 global token(0번)을 더하면 0번 행·열 전체가 열린다. global token은 window 밖 정보를 한 layer 만에 주고받는 지름길이다.",
-  "Hybrid는 attention 하나가 아니라 layer를 나눈다. local layer는 가까운 window만, global layer는 대각선 아래 전체를 본다.",
+  "각 위치는 자기 자신과 그 앞의 키를 모두 읽는다. 대각선까지 포함해 1부터 10까지 더하면 55칸이다. 계산량은 길이의 제곱에 비례한다.",
+  "창의 폭이 3이면 자기 위치와 바로 앞 두 위치까지 읽는다. 처음 두 줄은 한 칸과 두 칸만 읽으므로 1+2+8×3=27칸이다.",
+  "모든 위치가 0번을 읽을 수 있게 0번 열을 연다. 처음 세 줄은 이미 0번을 읽으므로 일곱 칸만 추가돼 34칸이다. 0번 행은 자기 자리만 읽는다.",
+  "층을 나눌 수도 있다. 가까운 창만 읽는 층에서는 27칸을, 과거를 모두 읽는 층에서는 대각선을 포함한 55칸을 읽는다.",
 ] as const;
 const MOBILE_NOTES = [
   "Dense는 causal 영역 55칸을 모두 계산한다.",
-  "window 3은 최근 27칸만 계산한다.",
-  "global token 하나를 더해 34칸을 계산한다.",
+  "자기 자리 포함 폭 3이면 1+2+8×3=27칸이다.",
+  "0번 열에 7칸을 더해 34칸을 읽는다.",
   "Hybrid는 local layer와 global layer를 번갈아 둔다.",
 ] as const;
 
@@ -99,9 +99,9 @@ function Grid({
 }
 
 const SUMMARY = [
-  { visible: "55/100 칸", flop: "O(n²d)", note: "모든 과거를 봄" },
+  { visible: "55/100 칸", flop: "O(n²d)", note: "자기 자리와 과거" },
   { visible: "27/100 칸", flop: "O(n·w·d)", note: "최근 w=3 개만" },
-  { visible: "≈ 34/100 칸", flop: "O(n·(w+g)·d)", note: "window + global 1개" },
+  { visible: "34/100 칸", flop: "O(n·(w+g)·d)", note: "window + global 1개" },
   { visible: "layer 마다 다름", flop: "local: O(n·w·d), global: O(n²d)", note: "layer 비율이 평균을 정함" },
 ] as const;
 

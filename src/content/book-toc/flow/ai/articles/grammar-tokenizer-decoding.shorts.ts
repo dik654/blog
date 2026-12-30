@@ -7,11 +7,20 @@ const positions = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 2], [1, 2]] as const;
 type Cell = readonly [label: string, role: string, tone?: ShortNode["tone"]];
 
 function follow(...cells: Cell[]): ShortDiagram {
+  return draw(cells);
+}
+
+function draw(cells: readonly Cell[], merge = false): ShortDiagram {
   const nodes = cells.map(([label, role, tone], i) => {
-    const [col, row] = positions[i];
+    // 모델 점수와 문법 마스크는 같은 접두사에서 따로 얻어 합친다.
+    const [col, row] = positions[merge ? [0, 1, 3, 2, 5, 4][i] : i];
     return { id: "n" + i, label, role, tone, x: C[col], y: R[row] };
   });
-  const edges = nodes.slice(1).map(({ id }, i) => ({ from: nodes[i].id, to: id }));
+  const edges = merge
+    ? [{ from: "n0", to: "n1" }, { from: "n0", to: "n2" },
+       { from: "n1", to: "n3" }, { from: "n2", to: "n3" },
+       { from: "n3", to: "n4" }, { from: "n4", to: "n5" }]
+    : nodes.slice(1).map(({ id }, i) => ({ from: nodes[i].id, to: id }));
   return {
     zoom, nodes, edges,
     pulses: edges.map((edge, i) => ({ ...edge, kind: "request", delay: i * 0.28 })),
@@ -34,7 +43,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · ␣는 공백 한 칸을 뜻한다",
       diagram: follow(prefix, candidate, ["첫 바이트", "␣ 허용"], ["남은 문자", "4 → 2 → }", "store"]),
       takeaway: "**첫 바이트**가 공백이면 뒤에 붙은 문자도 확인해야 한다",
-      narration: '지금까지 쓴 글자는 {"age": 이다. 여기서는 나이를 정수로 적기로 했다. 0번 토큰 ␣42}의 첫 바이트는 공백이다. 공백 뒤에 숫자가 올 수도, 따옴표가 올 수도 있다. 남은 문자까지 읽어 보자.',
+      narration: '앞 글에서 본 배열 대신 나이를 담은 객체를 써 보자. 지금까지 쓴 글자는 {"age": 이다. 여기서는 나이를 정수로 적기로 했다. 0번 토큰 ␣42}의 첫 바이트는 공백이다. 공백 다음에 4가 있는 후보는 정수를 시작할 수 있지만 따옴표가 있는 후보는 탈락한다. 남은 문자까지 읽어 보자.',
       mentions: ["쓴 글자", "0번 토큰", "␣42}", "첫 바이트", "남은 문자"],
     },
     {
@@ -50,9 +59,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "확률",
       title: "점수가 가장 높았던 3번도 확률이 0이 된다",
       subtitle: "3절 · 네 후보의 점수로 계산한 예",
-      diagram: follow(prefix, ["원래 점수", "[2, 1, 0, 3]"], mask, ["바꾼 점수", "[2, −∞, 0, −∞]", "warn"], ["0번과 2번", "지수값 합 8.389"], ["두 확률", "0.881 · 0.119", "store"]),
+      diagram: draw([prefix, ["원래 점수", "[2, 1, 0, 3]"], mask, ["바꾼 점수", "[2, −∞, 0, −∞]", "warn"], ["0번과 2번", "지수값 합 8.389"], ["두 확률", "0.881 · 0.119", "store"]], true),
       takeaway: "**토큰 마스크**에서 1로 표시한 0번과 2번만 남는다",
-      narration: "원래 점수가 가장 큰 3번도 정수가 될 수 없으면 탈락한다. 토큰 마스크에 따라 1번과 3번의 점수를 −∞로 바꾼다. 0번과 2번의 두 확률은 각각 0.881과 0.119다.",
+      narration: "원래 점수가 가장 높은 3번은 true다. 정수가 아니므로 탈락한다. 토큰 마스크에 따라 1번과 3번의 점수를 −∞로 바꾼다. 0번과 2번의 두 확률은 각각 약 0.881과 0.119다.",
       mentions: ["원래 점수", "토큰 마스크", "0번과 2번", "두 확률", "0.881", "0.119"],
     },
     {

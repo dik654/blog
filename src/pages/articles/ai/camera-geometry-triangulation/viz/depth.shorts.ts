@@ -33,7 +33,7 @@ export const DEPTH_LOST_SHORT: ShortExplainerSpec = {
     },
     {
       label: "둘째 점",
-      title: "두 배 멀고 두 배 큰 점도 같은 픽셀이다",
+      title: "세 좌표를 모두 두 배로 늘려도 같은 픽셀에 찍힌다",
       subtitle: "(1.0, −0.4, 10)m",
       diagram: {
         nodes: [

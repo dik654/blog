@@ -147,11 +147,11 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
   },
   "ai/differential-attention": {
     parent: "ai/linear-attention-and-state-space-models",
-    position: { input: "새어 나간 점수", label: "차분 어텐션", output: "잡음 뺀 분포" },
+    position: { input: "새어 나간 점수", label: "차분 어텐션", output: "음수도 되는 점수" },
   },
   "ai/multi-head-latent-attention-mechanics": {
     parent: "ai/linear-attention-and-state-space-models",
-    position: { input: "KV 32,768개", label: "잠재 KV 압축", output: "576개와 늘어난 곱셈" },
+    position: { input: "KV 원소 32,768개", label: "잠재 KV 압축", output: "저장 원소 576개" },
   },
   "ai/fast-weight-memory-and-chunkwise-recurrence": {
     parent: "ai/linear-attention-and-state-space-models",
@@ -159,7 +159,7 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
   },
   "ai/learned-sparse-attention": {
     parent: "ai/sparse-windowed-attention-patterns",
-    position: { input: "100만 칸 기록", label: "읽을 칸 고르기", output: "줄인 메모리와 한계" },
+    position: { input: "기록 약 100만 칸", label: "읽을 칸 고르기", output: "읽는 양과 저장량의 차이" },
   },
   "ai/moe-routing-and-load-balancing": {
     parent: "ai/mixture-of-experts",
@@ -195,11 +195,11 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
   },
   "ai/gru": {
     parent: "ai/lstm",
-    position: { input: "이전 상태 (2,−1)", label: "GRU", output: "36 대 48 매개변수" },
+    position: { input: "입력 3칸, 상태 (2,−1), 편향 한 벌", label: "GRU", output: "GRU 36개와 LSTM 48개" },
   },
   "ai/reconstruction-anomaly-detection": {
     parent: "ai/autoencoder",
-    position: { input: "복원 오차", label: "이상 탐지", output: "판정값 버전" },
+    position: { input: "센서 12개의 복원 오차", label: "이상 탐지", output: "점수 0.135와 판정값 0.1 비교" },
   },
   "ai/adversarial-density-ratios": {
     parent: "ai/generative-theory",

@@ -24,7 +24,7 @@ const SLOTS = [
   { id: "s5", x: C[1], y: R[2] },
 ] as const;
 
-/** 토큰 하나(req)에서 시작해 s1→s2→s3→… 로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 밀집 FFN과 MoE를 비교하고, 토큰 수를 바꾸는 부하 예시는 따로 그린다. */
 function scene(
   label: string,
   title: string,
@@ -34,13 +34,17 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  layout: "chain" | "compare" | "batches" = "chain",
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "토큰 하나", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  const edges = steps.flatMap((_, i) => {
+    if (layout === "batches" && i === 3) return [];
+    return [{ from: i === 0 || layout === "compare" ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }];
+  });
   const last = SLOTS[steps.length - 1].id;
   return {
     label,
@@ -49,7 +53,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: edges.filter(({ to }) => layout === "compare" || to === last).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -73,6 +77,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "**전문가 여럿**으로 나누면 계산 증가를 제한한다",
       "Dense Transformer에서는 토큰 하나마다 같은 큰 FFN을 통과하므로 FFN 폭을 두 배로 늘리면 모든 토큰의 계산량도 함께 늘어난다. MoE는 FFN branch를 전문가 여럿으로 나누고 작은 선택 장치가 토큰마다 일부만 고르게 해서 저장할 parameter는 늘리면서 토큰별 계산 증가는 제한한다.",
       ["토큰 하나", "큰 FFN", "전문가 여럿"],
+      "compare",
     ),
     scene(
       "routing",
@@ -81,25 +86,26 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "점수 4개를 받음",
       [["router", "logit 넷"], ["Top-2", "E₁과 E₃"], ["buffer", "expert별로 모음"], ["가중합", "0.60·0.40"]],
       "계산 경로를 정하는 것은 softmax가 아니라 **Top-2**다",
-      "router가 토큰 하나에 logit 1.6, 0.4, 1.2, −2.0을 매기고 softmax는 0.50, 0.15, 0.34, 0.01을 만든다. Top-2가 E₁과 E₃만 고르고 이 둘을 다시 정규화하면 0.60과 0.40이다. 같은 expert로 가는 토큰은 buffer에 모아 한 번에 계산한 뒤 원래 자리로 되돌려 가중합으로 더한다.",
+      "router가 토큰 하나에 logit 1.6, 0.4, 1.2, −2.0을 매기고 softmax로 확률을 구하면 각각 약 0.50, 0.15, 0.34, 0.01이다. Top-2가 E₁과 E₃만 고르고 이 둘을 다시 정규화하면 0.60과 0.40이다. 같은 expert로 가는 토큰은 buffer에 모아 한 번에 계산한 뒤 원래 자리로 되돌려 가중합으로 더한다.",
       ["토큰 하나", "router", "Top-2", "buffer", "가중합"],
     ),
     scene(
       "load",
-      "붐비는 expert는 buffer 40을 넘어 6개가 overflow된다",
+      "전문가 한 곳에 46건이 몰리면 상한 40건을 6건 초과한다",
       "3절 · 균등 목표, capacity, overflow",
       "Top-2를 고름",
       [["assignment", "8개면 16개"], ["균등 목표", "expert당 4"], ["최대 load", "7, 1.75배", "warn"], ["buffer 40", "128개·k=2·n=8"], ["overflow", "46−40=6", "warn"]],
       "점수가 큰 expert만 고르면 **load**가 쏠린다",
-      "토큰 8개가 Top-2를 고르면 assignment는 16개이고 expert 넷의 균등 목표는 4개다. 실제 최대 load가 7이면 기준의 1.75배라 가장 느린 expert가 step을 늦춘다. 토큰 128개, k=2, expert 8개에 capacity factor 1.25이면 buffer 40이고, load 46인 expert에서는 overflow 6개가 생긴다.",
+      "토큰 8개가 Top-2를 고르면 assignment는 16개이고 expert 넷의 균등 목표는 4개다. 실제 최대 load가 7이면 기준의 1.75배라 가장 느린 expert가 step을 늦춘다. 이번에는 토큰 128개와 전문가 8개로 바꾼다. k=2에 capacity factor 1.25이면 buffer 40이고, load 46인 expert에서는 overflow 6개가 생긴다.",
       ["assignment", "균등 목표", "최대 load", "buffer 40", "overflow"],
+      "batches",
     ),
     scene(
       "비용",
       "저장하는 총 용량과 토큰이 지나는 활성 경로는 따로 센다",
       "4절 · 네 장부",
       "고른 둘만 지남",
-      [["메모리 장부", "expert 전부 42B"], ["계산 장부", "고른 둘 14B"], ["통신 장부", "왕복 약 64 MiB"], ["router 장부", "expert 수만큼"]],
+      [["메모리 장부", "10B+32B=42B"], ["계산 장부", "10B+4B=14B"], ["통신 장부", "왕복 약 64 MiB"], ["router 장부", "expert 수만큼"]],
       "활성 parameter 한 숫자로는 **네 장부**를 못 센다",
       "shared 10B에 expert당 2B, n=16이면 expert를 모두 저장하는 메모리 장부는 42B이고, 토큰 하나가 k=2로 지나는 계산 장부는 14B다. dense 12B와 견주면 parameter는 3.5배지만 토큰별 expert 계산은 2배다. 여기에 통신 장부가 약 64 MiB의 payload 하한을 더하고 router 장부는 expert 수와 함께 늘어난다.",
       ["토큰 하나", "메모리 장부", "계산 장부", "통신 장부", "router 장부"],

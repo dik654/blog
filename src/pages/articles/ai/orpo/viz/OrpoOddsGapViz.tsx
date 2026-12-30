@@ -39,12 +39,12 @@ const SCENES = [
   {
     label: "확률을 odds로 바꾼다",
     summary: `${f3(odds(P_CHOSEN))} · ${f3(odds(P_REJECTED))}`,
-    note: "그 응답이 나올 확률(색칠한 칸)을 나머지 확률(회색 칸)로 나눈 값이 odds다. 0.20 / 0.80 = 0.25, 0.10 / 0.90 = 0.111.",
+    note: "그 응답이 나올 확률(색칠한 칸)을 나머지 확률(회색 칸)로 나눈 값이 odds다. 0.20 / 0.80 = 0.25, 0.10 / 0.90 = 1/9 ≈ 0.111이다.",
   },
   {
     label: "log odds의 차이가 간격이다",
     summary: `Δ = ${f3(DELTA)}`,
-    note: `Odds의 비 0.25 / 0.111 = 2.25에 log를 씌우면 두 log odds의 차이가 된다. 두 점 사이의 거리 Δ = ${f3(DELTA)}이고, Δ가 클수록 chosen이 rejected보다 앞서 있다.`,
+    note: `두 오즈의 비는 (1/4) ÷ (1/9) = 2.25다. 이 비율의 자연로그가 두 로그 오즈의 차이다. 두 점 사이의 거리 Δ = ${f3(DELTA)}이고, Δ가 클수록 chosen이 rejected보다 앞서 있다.`,
   },
   {
     label: "간격이 좁을수록 벌점이 크다",
@@ -54,7 +54,7 @@ const SCENES = [
   {
     label: "Chosen 모방만 할 때",
     summary: `Δ ${f3(DELTA)} → ${f3(DELTA_UP)}`,
-    note: `Chosen 모방 항은 rejected를 명시적으로 낮추지 않는다. Rejected도 함께 오르면(가정) odds 비 2.25가 그대로여서 Δ도 ${f3(DELTA_UP)}이다.`,
+    note: `선택 답을 모방해도 비선택 답의 확률이 같이 오를 수 있다. 두 확률이 각각 0.30과 0.16이 되면(가정) 오즈 비는 여전히 2.25여서 Δ도 ${f3(DELTA_UP)}이다.`,
   },
   {
     label: "한 objective로 더한다",
@@ -140,7 +140,7 @@ function LogOddsLine() {
       <line x1={a} x2={a} y1={56} y2={68} stroke="#334155" strokeWidth={1} />
       <line x1={b} x2={b} y1={56} y2={68} stroke="#334155" strokeWidth={1} />
       <text x={(a + b) / 2} y={50} textAnchor="middle" fontSize={13} fontWeight={700} fill="#334155">Δ = {f3(DELTA)}</text>
-      <text x={(a + b) / 2} y={176} textAnchor="middle" fontSize={11} fill={INK}>ln(0.25 / 0.111) = ln 2.25</text>
+      <text x={(a + b) / 2} y={176} textAnchor="middle" fontSize={11} fill={INK}>ln((1/4) ÷ (1/9)) = ln 2.25</text>
     </>
   );
 }
@@ -207,7 +207,7 @@ export default function OrpoOddsGapViz() {
   return (
     <SceneShell
       eyebrow="ORPO objective를 숫자로 따라가기"
-      title="두 응답의 odds 간격이 벌점이 되어 chosen 모방 항에 더해진다"
+      title="두 응답의 로그 오즈 차이로 벌점을 계산해 모방 손실에 더한다"
       description="Pair 하나를 확률 → odds → log odds 차이 → 벌점 → 전체 loss 순서로 계산한다. 0.20·0.10과 λ 값은 가정이고 로그는 자연로그다."
       note="실제 sequence 확률은 훨씬 작을 수 있어 구현에서는 log-space에서 계산한다. 숫자는 계산 순서를 보이려는 것이고 어느 model의 측정값도 아니다."
       ariaLabel="ORPO의 확률, odds, log odds 차이, 벌점, 전체 loss를 여섯 장면으로 계산"

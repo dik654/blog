@@ -3,7 +3,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 절 머리 그림 6개(본문 절 전부: overview, gdla, mhc, polynorm, post-training, evidence).
- * 같은 길(왼쪽 위 → 오른쪽 위 → 오른쪽 아래 → 왼쪽 아래 → …)에 상자를 하나씩 더해 가는 형식이다. 장면 하나가 앞 장면에 상자 1~2개를 더한다.
+ * 장면마다 상자를 1~2개 더한다. 같은 입력에서 갈라지거나 두 값이 합쳐지는 곳은 화살표를 나눠 그린다.
  * 값은 모두 본문에 있는 것이다: 314B와 13.2B, 53층(dense 2 + 희소 51), routed 384개 중 8개와 shared 1개, 합 9개,
  * query head 80 = signal 64 + noise 16(g=4), KV head 16, mHC 네 stream과 4×4 행렬의 행·열 합 1,
  * 1·2·3차 항과 계수 0~1, bias −0.5~0.5, 일곱 teacher(GRPO 여섯 + SFT 하나)와 ICE-POP 비율 0.5~5.0.
@@ -23,7 +23,7 @@ type Beat = readonly [use: number, label: string, title: string, subtitle: strin
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[]): Omit<ShortExplainerSpec, "id"> {
+function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[], layout: "chain" | "gdla" | "mhc" | "mopd" = "chain"): Omit<ShortExplainerSpec, "id"> {
   let before = 0;
   return {
     tag,
@@ -37,10 +37,25 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
         y: SLOTS[i].y,
         tone: tone ?? (i === use - 1 ? "accent" : "base"),
       }));
+      let links = nodes.slice(1).map((_, i) => [i, i + 1]);
+      if (layout === "gdla") {
+        links = [[0, 2], [1, 2], [2, 3], [3, 4]];
+      } else if (layout === "mhc") {
+        if (nodes[3]) nodes[3] = { ...nodes[3], x: C[1], y: R[2] };
+        if (nodes[4]) nodes[4].y = R[1];
+        if (nodes[5]) nodes[5].x = C[0];
+        links = [[0, 1], [1, 2], [2, 3], [0, 4], [3, 5], [4, 5]];
+      } else if (layout === "mopd") {
+        if (nodes[4]) nodes[4].x = C[1];
+        if (nodes[5]) nodes[5].x = C[0];
+        links = [[0, 2], [1, 2], [2, 3], [2, 4], [3, 5], [4, 5]];
+      }
+      const edges = links.filter(([, to]) => to < use).map(([from, to]) => ({ from: nodes[from].id, to: nodes[to].id }));
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
+        edges,
+        pulses: edges.filter(({ to }) => to === nodes[use - 1].id || (layout === "mopd" && use === 5 && to === "n3"))
+          .map((edge) => ({ ...edge, kind: "payload" })),
         highlight: nodes.slice(before).map((n) => n.id),
       };
       before = use;
@@ -80,7 +95,7 @@ export const GDLA_HEAD_SHORT: ShortExplainerSpec = { id: "m3-head-gdla", ...head
   [3, "결합", "MLA와 GDA가 두 query 경로로 한 latent를 읽는다", "1절 · 저장 폭과 선택성", "**GDLA**는 **MLA**의 압축 KV를 **GDA**의 두 경로가 함께 읽게 한 설계다", "MLA는 K·V를 작은 latent로 압축해 decode가 옮기는 기록 크기를 줄이고, GDA는 signal head를 더 많이 두고 noise head의 출력을 반복해 뺀다. GDLA에서는 두 query 경로가 같은 latent에서 펼친 KV head 16개를 읽으므로 noise용 KV cache를 따로 만들지 않는다."],
   [4, "차분", "noise 출력에 λ를 곱해 빼고 gate를 건다", "1절 · 토큰별 0~1", "**λ와 gate**로 토큰마다 빼는 양을 조절한다", "noise 출력을 signal 모양으로 반복한 뒤 signal head마다 현재 토큰에서 계산한 0~1의 λ를 곱해 뺀다. 차분한 값에는 output gate를 걸어 query에 따라 다시 조절한다."],
   [5, "비용", "더한 장치만큼 계산이 늘어난다", "1절 · MLA 상위호환은 아님", "**추가 비용**이 따르므로 MLA의 상위호환은 아니다", "latent 하나를 signal·noise 두 경로가 각각 복원해야 하고 토큰별 λ와 output gate 계산도 더해진다. 서로 다른 병목을 한 블록에서 조합한 설계이지 모든 면에서 앞선다는 뜻은 아니다."],
-]) };
+], "gdla") };
 
 export const MHC_HEAD_SHORT: ShortExplainerSpec = { id: "m3-head-mhc", ...head("mHC", "네 줄의 잔차는 층 하나를 지나며 어떻게 바뀔까?", [
   ["네 줄", "잔차 4줄"],
@@ -92,8 +107,8 @@ export const MHC_HEAD_SHORT: ShortExplainerSpec = { id: "m3-head-mhc", ...head("
 ], [
   [3, "읽기", "네 줄을 하나로 줄여 sublayer에 넣는다", "2절 · H_pre", "**H_pre**가 네 줄을 하나로 줄여 **계산 F**에 넣는다", "일반 residual은 줄 하나에 update를 더하지만 mHC는 네 줄을 둔다. H_pre가 네 줄을 토큰별 비중으로 하나로 줄이면 그것이 어텐션이나 FFN인 F의 입력이 된다."],
   [4, "쓰기", "F의 출력은 네 줄에 다시 나뉘어 쓰인다", "2절 · H_post", "**H_post**가 F의 출력을 네 줄에 나눠 쓴다", "F가 낸 update는 H_post의 비율에 따라 네 줄에 다시 쓰인다. 줄마다 받는 양이 다르다."],
-  [6, "섞기", "기존 네 줄도 합이 1인 행렬로 섞는다", "2절 · H_res와 합", "**H_res**로 섞은 값에 update를 더하면 **다음 층**의 네 줄이 된다", "기존 네 줄은 모든 행과 열의 합이 1인 4×4 행렬 H_res로 섞는다. 섞은 값에 H_post로 받은 update를 더한 값이 다음 층의 네 줄이다."],
-]) };
+  [6, "섞기", "기존 네 줄을 섞어 새 계산 결과와 더한다", "2절 · H_res와 합", "**H_res**로 섞은 값에 update를 더하면 **다음 층**의 네 줄이 된다", "기존 네 줄은 모든 행과 열의 합이 1인 4×4 행렬 H_res로 섞는다. 섞은 값에 H_post로 받은 값을 더하면 다음 층의 네 줄이 된다. 예시의 첫 줄은 1.60에 0.25를 더한 1.85다."],
+], "mhc") };
 
 export const POLYNORM_HEAD_SHORT: ShortExplainerSpec = { id: "m3-head-polynorm", ...head("PolyNorm", "전문가마다 활성 함수의 모양이 다르다면 무엇이 다를까?", [
   ["입력 z", "전문가의 입력"],
@@ -108,17 +123,17 @@ export const POLYNORM_HEAD_SHORT: ShortExplainerSpec = { id: "m3-head-polynorm",
 ]) };
 
 export const POST_TRAINING_HEAD_SHORT: ShortExplainerSpec = { id: "m3-head-posttrain", ...head("MOPD", "일곱 specialist의 능력은 어떻게 한 모델로 모일까?", [
-  ["teacher 7", "GRPO 6·SFT 1"],
-  ["student", "일반 SFT 모델"],
-  ["선택 토큰", "rollout에서 뽑힘"],
+  ["교사 모델 7개", "GRPO 6·SFT 1"],
+  ["학생 모델", "일반 SFT 모델"],
+  ["선택 토큰", "학생이 생성"],
   ["방향 d", "로그 비율"],
-  ["ICE-POP", "범위 밖 버림"],
-  ["update", "student가 갱신"],
+  ["ICE-POP", "정책 비율 검사"],
+  ["학습 반영", "남은 토큰 사용"],
 ], [
-  [3, "분업", "teacher가 일곱, student가 하나다", "4절 · specialist를 먼저 만듦", "**teacher 7**이 student의 **선택 토큰**을 평가한다", "여섯 domain teacher는 GRPO로, software-engineering teacher 하나는 SFT로 만든다. 그다음 일반 SFT 모델인 student가 rollout을 만들고, prompt의 domain에 맞는 teacher가 그 rollout에서 실제로 뽑힌 선택 토큰마다 log probability를 준다."],
-  [5, "방향", "teacher가 더 지지하면 올리고 덜 지지하면 내린다", "4절 · d = log(π_T / π_old)", "**방향 d**의 부호가 확률을 올릴지 내릴지 정한다", "teacher의 확률과 직전 student의 확률을 로그 비율로 비교한 값이 방향 d다. 양수면 그 토큰의 확률을 올리는 쪽으로, 음수면 내리는 쪽으로 student가 움직인다."],
-  [6, "필터", "비율이 범위 밖인 토큰은 update에서 뺀다", "4절 · 0.5~5.0", "**ICE-POP**은 비율이 0.5~5.0 밖인 토큰의 weight를 0으로 만든다", "생성할 때의 정책과 old 정책의 importance ratio가 0.5~5.0 밖이면 ICE-POP이 그 토큰을 버린다. 남은 토큰으로만 student의 update를 만든다."],
-]) };
+  [3, "분업", "질문 분야에 따라 교사 모델 하나를 고른다", "4절 · 분야별 교사와 학생", "**교사 모델 7개** 중 하나가 학생의 **선택 토큰**을 평가한다", "여섯 분야의 교사 모델은 GRPO로, 소프트웨어 공학을 맡은 교사 모델 하나는 SFT로 만든다. 일반 SFT 모델이 학생 역할을 맡아 답을 생성하면 해당 분야의 교사가 학생이 고른 토큰마다 로그 확률을 계산한다."],
+  [5, "방향", "확률을 바꿀 방향과 학습에 쓸지 여부를 따로 구한다", "4절 · d = log(π_T / π_old)", "**방향 d**는 교사와 이전 학생을 비교한 값이다", "교사와 이전 학생이 선택 토큰에 준 확률의 로그 비율이 방향 d다. 양수면 확률을 올리고 음수면 내리는 방향이다. ICE-POP은 이와 별개로 생성 정책과 이전 정책의 비율을 검사한다."],
+  [6, "필터", "방향이 양수여도 정책 비율이 범위를 벗어나면 제외한다", "4절 · 0.5~5.0", "**ICE-POP**이 가중치를 0으로 만든 토큰은 학습에 쓰지 않는다", "세 번째 토큰의 방향은 ln(0.5 ÷ 0.2) ≈ +0.92다. 하지만 생성 정책과 이전 정책의 비율은 7.0이다. 허용 범위 0.5~5.0을 벗어나므로 가중치가 0이 된다."],
+], "mopd") };
 export const EVIDENCE_HEAD_SHORT: ShortExplainerSpec = { id: "m3-head-evidence", ...head("근거", "어느 결과가 어느 모델에서 나온 것일까?", [
   ["공개 config", "구성 사실"],
   ["10B 비교", "부품 하나씩"],

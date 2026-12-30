@@ -25,7 +25,7 @@ export default function RobotActionRepresentationsArticle() {
       <EmbodiedVisionLocator
         current="action"
         question="같은 로봇 움직임을 연속값·토큰·행동 묶음 중 무엇으로 표현해야 할까?"
-        fixture="20cm 범위에서 +2cm 움직이는 예로 256개 구간과 6단계 행동 묶음을 쓸 때의 정보 손실과 호출 횟수를 계산한다."
+        fixture="20cm 범위에서 +2cm 움직이는 예로 256개 대표값과 6단계 행동 묶음을 쓸 때의 정보 손실과 호출 횟수를 계산한다."
         parentHref="/cs/ai/vla-embodiment-gap#action-interface"
         parentLabel="로봇이 받는 행동 값의 형식"
       />
@@ -62,12 +62,11 @@ export default function RobotActionRepresentationsArticle() {
           </p>
           <p>
             Discrete action space는 같은 실수 값을 미리 정한 개수의 bin으로 나눠 정수 index로 바꾼다. RT-2는 이렇게 만든 정수를 language
-            token처럼 예측해서, image-text 데이터로 미리 학습된 VLM의 next-token 예측 head를 그대로 action 예측에 쓴다. 그 대신 bin 폭보다
-            작은 움직임은 표현하지 못한다.
+            token처럼 예측해서, image-text 데이터로 미리 학습된 VLM의 next-token 예측 head를 그대로 action 예측에 쓴다. 같은 번호를 받은 값은 서로 구별할 수 없다.
           </p>
           <p>
-            예를 들어 값의 범위를 256개 bin으로 균등하게 나누면(아래 식 기준) bin 하나의 폭은 범위의 1/255(=1/(B−1))다. 범위가 20cm인 축이라면
-            bin 하나가 약 0.78mm이므로, 많은 manipulation task에는 충분해도 정교한 force control에는 거칠 수 있다.
+            아래 식에서는 양 끝을 포함해 대표값 256개를 같은 간격으로 놓는다. 이웃한 두 값의 간격은 전체 범위의 1/255(=1/(B−1))다.
+            20cm 범위에서는 약 0.78mm다. 일반적인 조작에는 충분해도 정교한 힘 제어에는 거칠 수 있다.
           </p>
         </div>
       </section>
@@ -106,20 +105,20 @@ export default function RobotActionRepresentationsArticle() {
           question="Continuous action 값을 어떻게 정수 bin으로 바꿔 text token으로 예측할까?"
           idea={
             <>
-              값의 범위를 <code>B</code>개 구간으로 균등하게 나누고, 값이 속한 구간의 index를 정수
-              token으로 쓴다.
+              양 끝을 포함한 <code>B</code>개 대표값에 0부터 B−1까지 번호를 붙인다.
+              값을 0~1로 바꾸고 B−1을 곱해 내림하면 최댓값에서만 마지막 번호가 나온다.
             </>
           }
           formula={String.raw`b=\left\lfloor \frac{a-a_{\min}}{a_{\max}-a_{\min}}(B-1) \right\rfloor`}
           annotatedFormula={String.raw`\begin{aligned}
 n&=\underbrace{a-a_{\min}}_{\text{action 값에서 최소값만큼 원점 이동}}\\
 r&=\underbrace{\frac{n}{a_{\max}-a_{\min}}}_{\text{범위로 나눠 0..1로 정규화}}\\
-b&=\underbrace{\left\lfloor r\,(B-1) \right\rfloor}_{\text{bin 개수를 곱하고 내림해 정수 token index로 변환}}
-\end{aligned}`} mobileFormula={String.raw`\begin{gathered}n=\underbrace{a-a_{\min}}_{\substack{\text{action 값에서 최소값만큼}\\[2pt]\text{원점 이동}}}\\[10pt]r=\underbrace{\frac{n}{a_{\max}-a_{\min}}}_{\substack{\text{범위로 나눠}\\[2pt]\text{0..1로 정규화}}}\\[10pt]b=\underbrace{\left\lfloor r\,(B-1) \right\rfloor}_{\substack{\text{bin 개수를 곱하고 내림해}\\[2pt]\text{정수 token index로 변환}}}\end{gathered}`}
+b&=\underbrace{\left\lfloor r\,(B-1) \right\rfloor}_{\text{B−1을 곱한 뒤 내림해 번호를 구함}}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}n=\underbrace{a-a_{\min}}_{\substack{\text{action 값에서 최소값만큼}\\[2pt]\text{원점 이동}}}\\[10pt]r=\underbrace{\frac{n}{a_{\max}-a_{\min}}}_{\substack{\text{범위로 나눠}\\[2pt]\text{0..1로 정규화}}}\\[10pt]b=\underbrace{\left\lfloor r\,(B-1) \right\rfloor}_{\substack{\text{B−1을 곱한 뒤}\\[2pt]\text{내림해 번호를 구함}}}\end{gathered}`}
           operations={[
             { expression: String.raw`a-a_{\min}`, annotation: ["action 값에서", "최소값만큼 원점을 이동"] },
             { expression: String.raw`\frac{a-a_{\min}}{a_{\max}-a_{\min}}`, annotation: ["값 범위로 나눠", "0~1 사이로 정규화"] },
-            { expression: String.raw`\left\lfloor r\,(B-1) \right\rfloor`, annotation: ["bin 개수를 곱한 뒤 내림해", "정수 token index로 변환"] },
+            { expression: String.raw`\left\lfloor r\,(B-1) \right\rfloor`, annotation: ["B−1을 곱하고 내림해", "0부터 B−1까지의 번호를 구한다"] },
           ]}
           terms={[
             { symbol: "a", name: "Continuous action 값", description: "한 action 차원의 실수 값이다(예: delta position 한 축)." },
@@ -214,9 +213,8 @@ b&=\underbrace{\left\lfloor r\,(B-1) \right\rfloor}_{\text{bin 개수를 곱하�
         <ShortExplainer spec={DIFFUSION_FLOW_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Action 값 하나를 regression으로 맞히는 policy는 두 가지 정답이 동시에 그럴듯할 때(컵을
-            왼쪽으로 돌아 잡을지 오른쪽으로 돌아 잡을지) 두 정답의 평균이라는 어색한 action을
-            낸다. Diffusion Policy와 π0의 flow-matching action head는 평균 대신 조건부 분포
+            컵을 왼쪽으로 돌아 잡는 시연과 오른쪽으로 돌아 잡는 시연이 같은 비율로 있다고 하자. 같은 관측에서
+            행동 하나를 예측해 평균제곱오차(MSE)를 최소화하면 두 행동의 평균이 나온다. 이 경로는 두 시연 어디에도 없다. Diffusion Policy와 π0의 flow-matching action head는 평균 대신 조건부 분포
             자체에서 표본을 뽑아 이 문제를 피한다.
           </p>
         </div>
@@ -327,13 +325,13 @@ L^{\tau}(\theta)&=\underbrace{\mathbb{E}\left\|v_\theta(A_t^{\tau},o_t)-u\right\
               term: "Discrete coordinate-as-text",
               description: "값을 bin으로 나눠 정수 token sequence로 예측한다.",
               example: "RT-2는 256 bin discretization으로 8차원 action을 문자열로 낸다.",
-              boundary: "Bin 폭보다 정밀한 움직임은 표현할 수 없다.",
+              boundary: "같은 번호를 받은 두 값은 구별할 수 없다.",
             },
             {
               term: "Action chunking",
               description: "여러 timestep의 action을 한 forward pass로 묶어 예측하는 별도의 축이다.",
               example: "k=100에서 성공률이 1%에서 44%로 올랐지만 k=200에서는 다시 떨어졌다.",
-              boundary: "Chunk가 길수록 새 observation을 반영하지 못하는 open-loop 구간이 늘어난다.",
+              boundary: "한 묶음을 끝까지 실행하면 다음 관측을 반영할 때까지 걸리는 시간이 길어진다.",
             },
             {
               term: "Diffusion·flow action head",
@@ -346,11 +344,11 @@ L^{\tau}(\theta)&=\underbrace{\mathbb{E}\left\|v_\theta(A_t^{\tau},o_t)-u\right\
 
         <ProgressiveDetail
           title="Bin 개수·chunk 길이를 바꾸면 생기는 실패 사례"
-          preview="Bin이 너무 크거나 chunk가 너무 길면 각각 정밀도와 반응성을 잃는다."
+          preview="대표값 사이 간격이 넓으면 정밀도가 떨어지고, 재예측 간격이 길면 변화에 늦게 반응한다."
         >
           <p>
             Bin 개수를 줄이면 tokenizer vocabulary 부담은 줄지만 fine manipulation에서 목표에 못 미치는 discretization error가 커진다.
-            Chunk 길이를 k=400까지 늘리면 ACT 실험에서 성공률이 k=100보다 낮아졌는데, 그만큼 긴 구간 동안 실제 environment 변화를 무시하기 때문이다.
+            ACT 실험에서 k=400의 성공률은 k=100보다 낮았다. 새 관측을 얼마나 빨리 반영하는지는 묶음의 길이와 별도로 언제 다시 예측하는지에도 달려 있다.
           </p>
           <p>
             두 축 모두 클수록 좋은 값이 아니고, task가 필요로 하는 정밀도와 disturbance 빈도에 맞춰 고르는 값이다. 같은 chunk 길이라도 정적인 pick-and-

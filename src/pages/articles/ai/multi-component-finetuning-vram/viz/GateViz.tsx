@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: BudgetGate.tsx — 어느 항이 넘치는지에 따라 손잡이가 다르다 */
 const SCENES = ["두 숫자 재기", "가중치 항 초과", "activation 항 초과", "학습 대상 항 초과"] as const;
 const NOTES = [
-  "모델만 올린 직후와 한 스텝 뒤를 각각 재면 두 항이 분리된다.",
+  "모델을 올린 직후와 한 스텝 중 최대 사용량을 비교한다. 증가분에서 학습 대상 항과 활성값을 구분하려면 추가 확인이 필요하다.",
   "배치를 1로 줄여도 해결되지 않는다. 사전계산이나 양자화로 부품을 줄여야 한다.",
-  "부품을 내려도 소용이 없다. checkpointing이나 배치·해상도 조정이 답이다.",
-  "전체 미세조정 중일 때만 나타나고, 어댑터 방식으로 바꾸면 사라진다.",
+  "활성값을 줄이려면 기울기 체크포인팅을 쓰거나 배치와 해상도를 줄인다.",
+  "전체 미세조정에서 어댑터 학습으로 전환하면 기울기와 옵티마이저 상태를 저장할 매개변수가 줄어든다.",
 ] as const;
 
 const W = "#6366f1";
@@ -31,8 +31,8 @@ export default function GateViz() {
   return (
     <VizFrame
       eyebrow="판단 게이트"
-      title="넘치는 항이 무엇이냐에 따라 손잡이가 다르다"
-      description="두 번 재면 세 항 중 어디가 문제인지 가려진다."
+      title="어느 항이 큰지에 따라 줄이는 방법이 다르다"
+      description="두 번 잰 사용량을 부품별 예산과 비교해 원인을 좁힌다."
       note="계산값은 하한이며 실제로 들어가는지는 한 스텝 돌려 확인해야 한다."
     >
       <div
@@ -47,19 +47,19 @@ export default function GateViz() {
         <div className="flex min-h-0 flex-1 flex-col justify-center">
           <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <svg viewBox="0 0 480 200" className="mt-4 w-full max-w-2xl">
+          <svg viewBox="0 0 480 200" role="img" aria-label={SCENES[step]} className="mt-4 w-full max-w-2xl">
             <rect x={20} y={36} width={200} height={30} fill={OKC} fillOpacity={0.08} stroke={OKC} strokeWidth={1.25} />
             <text x={120} y={55} textAnchor="middle" fontSize={9} fontWeight={700} fill={OKC}>
-              모델만 올린 직후 = 가중치 항
+              모델을 올린 직후의 사용량
             </text>
             <rect x={20} y={74} width={200} height={30} fill={OKC} fillOpacity={0.08} stroke={OKC} strokeWidth={1.25} />
             <text x={120} y={93} textAnchor="middle" fontSize={9} fontWeight={700} fill={OKC}>
-              한 스텝 뒤 증가분 = 나머지
+              한 스텝 중 최대 사용량
             </text>
 
             {step >= 1 && (
               <g>
-                <line x1={220} y1={70} x2={252} y2={70} stroke={MUTED} strokeWidth={1} />
+                <path d="M220 51 H252 M220 89 H236 V51" stroke={MUTED} fill="none" strokeWidth={1} />
                 <rect x={252} y={36} width={208} height={30} fill={colors[idx]} fillOpacity={0.14} stroke={colors[idx]} strokeWidth={1.25} />
                 <text x={356} y={55} textAnchor="middle" fontSize={9} fontWeight={700} fill={colors[idx]}>
                   {["가중치 항 초과", "activation 항 초과", "학습 대상 항 초과"][idx]}
@@ -79,7 +79,7 @@ export default function GateViz() {
               <g>
                 <rect x={20} y={150} width={440} height={26} fill="none" stroke={MUTED} strokeWidth={1} strokeDasharray="4 3" />
                 <text x={240} y={167} textAnchor="middle" fontSize={9} fill={MUTED}>
-                  {["배치를 줄여도 해결되지 않는다", "부품을 내려도 소용이 없다", "어댑터 학습에서는 나타나지 않는다"][idx]}
+                  {["배치를 줄여도 해결되지 않는다", "활성값 자체를 줄이는 방법을 고른다", "어댑터 학습에도 이 항은 남는다"][idx]}
                 </text>
               </g>
             )}

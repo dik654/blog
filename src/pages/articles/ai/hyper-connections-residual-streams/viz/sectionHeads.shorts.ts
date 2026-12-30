@@ -77,19 +77,19 @@ export const STREAMS_HEAD_SHORT: ShortExplainerSpec = { id: "hc-head-streams", .
   ["n=4 합계", "64MiB", "warn"],
   ["Am·Ar·B", "원소 몇십 개"],
 ], [
-  [3, "복제", "토큰 벡터 h를 n번 복제하면 stream 하나가 16MiB다", "2절 · hyper hidden matrix", "**stream 하나**는 2,048위치 × 4,096개 × 2바이트 = 16MiB다", "layer 입력 h를 n번 복제해 쌓은 n×d 행렬이 hyper hidden matrix H이고 n=1이면 표준 residual connection과 같다. batch 1에서 sequence 2,048위치마다 hidden 값 4,096개를 BF16 2바이트로 두면 stream 하나가 16MiB다."],
+  [3, "복제", "토큰 벡터 h를 n번 복제하면 stream 하나가 16MiB다", "2절 · hyper hidden matrix", "**stream 하나**는 2,048위치 × 4,096개 × 2바이트 = 16MiB다", "layer 입력 h를 n번 복제해 쌓은 n×d 행렬이 hyper hidden matrix H이고 n=1에서 Am, Ar, B를 모두 1로 두면 표준 residual connection과 같다. batch 1에서 sequence 2,048위치마다 hidden 값 4,096개를 BF16 2바이트로 두면 stream 하나가 16MiB다."],
   [4, "n=4", "n=4이면 층마다 64MiB가 든다", "2절 · 표준 residual의 네 배", "**n=4 합계**는 표준 residual의 네 배인 64MiB다", "n=4이면 stream 네 개가 층마다 64MiB를 차지해 표준 residual의 네 배를 메모리에 들고 있어야 한다. 늘어난 stream은 공짜가 아니다."],
   [5, "연산", "mixing 행렬의 연산은 작다", "2절 · Am, Ar, B의 크기", "비용은 **메모리**에 있고 **Am·Ar·B**의 연산은 작다", "Am, Ar, B는 각각 n×1, n×n, 1×n 크기라 n=4에서도 원소가 몇십 개 수준이다. 저자들은 이 추가 연산이 층 전체의 FLOPs에 비하면 무시할 만하다고 보고한다."],
 ]) };
 
 export const BOUNDARY_HEAD_SHORT: ShortExplainerSpec = { id: "hc-head-boundary", ...head("한계", "제약을 걸면 무엇이 보장되고 무엇이 남을까?", [
   ["항등 통로", "1001층 전달"],
-  ["norm 유지", "충분조건"],
+  ["혼합 제약", "신호 증폭 방지"],
   ["표현 쏠림", "따로 확인", "warn"],
   ["추가 비용", "학습 6.7%"],
   ["Motif 3", "post 2→1"],
 ], [
-  [3, "보장", "shortcut이 항등일 때만 신호가 전달되고 제약은 norm만 지킨다", "5절 · ResNet의 원칙과 제약의 범위", "**norm 유지**는 보장되지만 **표현 쏠림**은 따로 확인한다", "He 등은 shortcut을 순수 identity로 유지할 때만 1001-layer 규모에서도 신호가 깨끗이 전달된다는 것을 보였다. Doubly-stochastic 제약은 norm이 커지거나 작아지지 않는다는 것만 보장하고, 여러 층의 곱이 정보를 고르게 섞어 stream 사이 표현이 비슷해지는지는 별도로 확인해야 한다."],
+  [3, "보장", "항등 경로는 신호를 그대로 보내고 혼합 제약은 증폭을 막는다", "5절 · ResNet의 원칙과 제약의 범위", "**혼합 제약**을 걸어도 **표현 쏠림**은 따로 확인한다", "He 등은 shortcut을 순수 identity로 유지할 때만 1001-layer 규모에서도 신호가 깨끗이 전달된다는 것을 보였다. 이중 확률 행렬의 스펙트럼 노름은 1을 넘지 않는다. 신호가 줄어들 수 있으므로 여러 층을 거치면서 통로 사이 표현이 비슷해지는지는 별도로 확인해야 한다."],
   [4, "비용", "n배 메모리와 6.7%의 학습 비용이 남는다", "5절 · 추가 비용", "**추가 비용**은 n배의 활성값 메모리와 학습 6.7%다", "n배의 활성값 메모리는 그대로 남고, Sinkhorn 반복 20회가 층마다 추가되어 저자 보고 기준 6.7%의 학습 비용이 더 든다. Dynamic HC(DHC)를 쓰면 입력 의존 행렬을 계산하는 비용이 더 붙는다."],
   [5, "변형", "Motif 3는 원 mHC에 annealing을 더한 변형이다", "5절 · 원 제안의 범위", "**Motif 3**의 modified mHC는 post multiplier를 2에서 1로 낮춘다", "Motif 3의 modified mHC는 이 mechanism 위에 post multiplier를 학습 중 2에서 1로 낮추는 annealing을 더한 것이고, 원 mHC가 제안한 것은 doubly-stochastic 제약까지다."],
 ]) };

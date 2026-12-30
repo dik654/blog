@@ -13,15 +13,12 @@ const SLOTS = [
 ] as const;
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-/** 주인공에서 시작하는 한 길. 장면마다 그 장면의 상자만 끝에 더한다. */
+/** 같은 문제를 여러 학습 방법에 대입한다. 한 방법의 결과를 다른 방법의 입력으로 넘기지 않는다. */
 function chain(protagonist: string, scenes: readonly Scene[], zoom?: ShortDiagram["zoom"]) {
-  const boxes: Box[] = [];
-  return scenes.map(([label, title, subtitle, role, added, takeaway, narration]) => {
-    boxes.push(...added);
-    const nodes: ShortNode[] = [{ id: "n0", label: protagonist, role, x: C[0], y: R[0], tone: added.length ? "base" : "accent" }];
+  return scenes.map(([label, title, subtitle, role, boxes, takeaway, narration]) => {
+    const nodes: ShortNode[] = [{ id: "n0", label: protagonist, role, x: C[0], y: R[0], tone: "base" }];
     boxes.forEach(([boxLabel, boxRole], i) => {
-      const fresh = i >= boxes.length - added.length;
-      nodes.push({ id: `n${i + 1}`, label: boxLabel, role: boxRole, x: SLOTS[i][0], y: SLOTS[i][1], tone: fresh ? "accent" : "base" });
+      nodes.push({ id: `n${i + 1}`, label: boxLabel, role: boxRole, x: SLOTS[i][0], y: SLOTS[i][1], tone: i === boxes.length - 1 ? "accent" : "base" });
     });
     const edges = boxes.map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` }));
     const last = edges[edges.length - 1];
@@ -47,13 +44,13 @@ function chain(protagonist: string, scenes: readonly Scene[], zoom?: ShortDiagra
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-open-r1",
   tag: "Open-R1",
-  question: "무엇을 재현할까?",
+  question: "같은 수학 문제로 어떤 학습 과정을 재현할까?",
   scenes: chain("문제 P17", [
-    ["개요", "공개된 weight 대신 학습 과정을 다시 짠다", "1절 · RLHF 칸에서 갈라짐", "수학 문제 하나", [["RLHF", "점수로 갱신"], ["세 경로", "SFT·RL·혼합"]], "**문제 P17**은 **세 경로**에서 다르게 학습된다", "13장 정렬 흐름의 RLHF 칸에서 갈라진 글이다. 점수를 자동 채점이 주는 학습을 Open-R1로 다시 짠다. 문제 P17은 distillation, pure RL, multi-stage의 세 경로를 지난다."],
-    ["SFT", "teacher 풀이의 token을 따라 배운다", "2절 · 고정한 trace", "teacher가 풀이", [["SFT", "풀이 token 감독"]], "**SFT**는 **문제 P17**의 풀이를 따라 쓴다", "teacher의 풀이에서 풀이와 답 token에 mask를 켜고 SFT 한다. 맞는 답이라고 중간 설명이 모두 옳다는 보증은 아니다."],
-    ["GRPO", "같은 문제의 풀이끼리 견줘 갱신한다", "3절 · group 상대 신호", "풀이를 4번 뽑음", [["GRPO", "평균보다 나은가"]], "**GRPO**는 **문제 P17**의 풀이끼리 견준다", "현재 정책이 문제 P17에 풀이를 여러 번 뽑고, GRPO는 group 평균보다 나은 풀이를 강화한다."],
-    ["검증기", "자동 채점은 결과의 일부만 본다", "4절 · parser와 test의 version", "채점 대상", [["검증기", "parser·test"]], "**검증기**가 보는 것만 reward가 된다", "검증기는 문제 P17의 답을 parser와 test로 채점한다. 읽지 못한 정답은 0점이 될 수 있다."],
-    ["계보", "원본과 탈락 사유까지 남긴다", "5절 · 다시 채점할 수 있게", "후보 두 개", [["데이터 계보", "원본·사유"]], "**데이터 계보**가 있어야 다시 채점한다", "문제 P17의 원본 생성, parser 결과, 탈락 사유를 데이터 계보에 함께 남긴다."],
-    ["평가", "sampling 조건과 불확실성을 함께 적는다", "6절 · score의 계약", "K번 다시 풀기", [["평가 계약", "K·불확실성"]], "**평가 계약**이 score의 의미를 정한다", "같은 문제 P17도 몇 번 풀게 했는지에 따라 점수가 달라진다. 평가 계약은 K, temperature, 채점기를 함께 고정한다."],
+    ["개요", "같은 문제를 푸는 법을 가르치는 세 가지 방법을 비교한다", "1절 · 학습에 쓸 풀이를 어디서 얻을까?", "수학 문제 하나", [["학습 자료", "풀이 또는 점수"], ["세 경로", "모방·강화·혼합"]], "**문제 P17**에서 출발하는 **세 경로**는 학습 자료와 출발 모델이 다르다", "공개된 모델의 가중치를 받았다고 학습 과정까지 재현한 것은 아니다. 문제 P17로 세 경로를 비교해 보자. 교사가 쓴 풀이를 배울 수도 있고, 모델이 직접 쓴 풀이를 채점할 수도 있다. 두 방식을 여러 단계에 걸쳐 섞기도 한다."],
+    ["SFT", "교사가 미리 쓴 풀이를 따라 배운다", "2절 · 교사 풀이로 미세조정", "교사에게 제시", [["교사 풀이", "풀이와 답"], ["SFT", "풀이와 답을 모방"]], "**SFT**에서는 교사 풀이의 토큰을 따라 배운다", "문제 P17에 대한 교사 풀이를 미리 확보한다. 풀이와 답에 해당하는 토큰에 손실을 계산해 지도 미세조정(SFT)을 한다. 마지막 답이 맞아도 중간 설명에 오류가 있을 수 있다."],
+    ["GRPO", "현재 모델이 직접 쓴 풀이 네 개를 비교한다", "3절 · 같은 문제에 대한 점수의 평균을 구한다", "현재 정책에 제시", [["풀이 네 개", "1, 0, 1, 0"], ["평균 점수", "0.5"], ["GRPO", "상대 평가로 갱신"]], "**GRPO**는 같은 문제를 푼 결과끼리 견준다", "이번에는 현재 정책이 문제 P17을 네 번 푼다. 점수가 1, 0, 1, 0이라면 평균 점수는 0.5다(가정). GRPO는 이 그룹에서 상대적으로 좋은 첫째와 셋째 풀이를 더 자주 내도록 정책을 갱신한다."],
+    ["검증기", "자동 채점은 풀이의 일부만 확인한다", "4절 · 무엇을 어떻게 채점했을까?", "답을 제출", [["답 추출", "표기 확인"], ["검증기", "정답과 비교"]], "**검증기**는 읽어 낸 답을 정답과 비교한다", "문제 P17에서 수학적으로 맞는 답도 표기를 읽지 못하면 점수를 받지 못할 수 있다. 검증기가 무엇을 확인했는지 알 수 있게 답 추출 방법과 채점 규칙의 버전을 남긴다."],
+    ["계보", "나중에 다시 채점할 수 있도록 풀이 원본을 남긴다", "5절 · 생성 기록과 탈락 사유", "후보 두 개", [["풀이 원본", "생성 결과 보관"], ["데이터 계보", "판정과 사유"]], "**데이터 계보**를 남기면 같은 풀이를 다시 채점할 수 있다", "문제 P17의 원본 풀이와 추출한 답, 채점 결과, 탈락한 이유를 따로 기록한다. 이런 데이터 계보가 있으면 채점 도구가 달라져도 풀이부터 다시 만들 필요가 없다."],
+    ["평가", "몇 번 풀 기회를 줬는지에 따라 점수가 달라진다", "6절 · 평가 조건과 불확실성", "K번 다시 풀기", [["평가 조건", "K·온도·채점기"], ["평가 결과", "점수·불확실성"]], "**평가 조건**이 같아야 결과를 비교할 수 있다", "문제 P17을 한 번 풀 때와 K번 풀 기회가 있을 때는 점수의 의미가 다르다. 평가 조건에 시도 횟수 K, 답을 뽑을 때의 온도, 채점기를 기록하고 평가 결과에 불확실성도 함께 표시한다."],
   ], ZOOM),
 };

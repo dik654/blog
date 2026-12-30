@@ -58,8 +58,8 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
 }
 
 export const OVERVIEW_HEAD_SHORT: ShortExplainerSpec = { id: "lv-head-overview", ...head("숨은 원인", "기록에 없는 원인 z를 두면 어떤 분포가 생길까?", [
-  ["숨은 원인 z", "기록에 없음"],
   ["사전 분포", "p(z)에서 뽑음"],
+  ["숨은 원인 z", "기록에 없음"],
   ["디코더", "p(x|z)로 생성"],
   ["주변 분포", "p(x), z를 합함"],
   ["사후 분포", "p(z|x), 역추론"],

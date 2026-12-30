@@ -23,7 +23,7 @@ type Beat = readonly [use: number, label: string, title: string, subtitle: strin
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[]): Omit<ShortExplainerSpec, "id"> {
+function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[], splitBatches = false): Omit<ShortExplainerSpec, "id"> {
   let before = 0;
   return {
     tag,
@@ -39,8 +39,12 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
       }));
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
+        edges: nodes.slice(1)
+          .map((_, i) => ({ from: "n" + i, to: "n" + (i + 1) }))
+          .filter((edge) => !splitBatches || edge.to !== "n4"),
+        pulses: splitBatches && use === 5
+          ? [{ from: "n2", to: "n3", kind: "payload" }]
+          : [{ from: "n" + (use - 2), to: "n" + (use - 1), kind: "payload" }],
         highlight: nodes.slice(before).map((n) => n.id),
       };
       before = use;
@@ -76,13 +80,13 @@ export const LOAD_HEAD_SHORT: ShortExplainerSpec = { id: "moe-head-load", ...hea
   ["assignment", "8×2=16개"],
   ["균등 목표", "expert당 4"],
   ["최대 load", "7, 1.75배", "warn"],
-  ["buffer", "상한 40"],
+  ["토큰 128개", "상한 40"],
   ["overflow", "46−40=6", "warn"],
 ], [
   [3, "균등 목표", "assignment 16개를 expert 넷이 나누면 4개씩이다", "3절 · assignment", "**균등 목표**는 assignment를 expert 수로 나눈 값이다", "batch의 token이 8개이고 token마다 expert 2개를 고르면 assignment는 16개다. expert 4개가 똑같이 나누면 하나당 4개가 균등 목표다."],
-  [5, "상한", "가장 붐비는 expert가 step을 늦추고 buffer 상한이 필요해진다", "3절 · 쏠림과 capacity", "가장 붐비는 expert가 **step 전체**를 늦춘다", "실제 최대 load가 7이면 기준의 1.75배이고, 평균 계산량이 같아도 가장 느린 expert가 step을 끌 수 있다. 그래서 expert마다 받을 buffer를 미리 정하고, token 128개와 expert 8개에 capacity factor 1.25이면 상한은 40이다."],
+  [5, "상한", "토큰 수와 전문가 수를 바꾸면 상한도 다시 계산한다", "3절 · 쏠림과 capacity", "가장 붐비는 expert가 **step 전체**를 늦춘다", "실제 최대 load가 7이면 기준의 1.75배이고, 평균 계산량이 같아도 가장 느린 expert가 step을 끌 수 있다. 이번에는 토큰 128개를 각각 전문가 8개 중 2개에 보낸다. 평균 배정 32건에 1.25를 곱하면 상한은 40건이다."],
   [6, "overflow", "buffer 상한을 넘은 만큼이 overflow다", "3절 · overflow", "상한 40에 load 46이 오면 **6개**가 넘친다", "load가 46인 expert는 상한 40을 넘어 overflow 6개가 생긴다. 이를 drop할지 reroute할지 buffer를 키울지는 quality와 memory를 함께 보고 정한다."],
-]) };
+], true) };
 
 export const COST_HEAD_SHORT: ShortExplainerSpec = { id: "moe-head-cost", ...head("총량과 활성량", "저장하는 양과 token이 지나는 양은 어떻게 갈릴까?", [
   ["dense", "10+2=12B"],

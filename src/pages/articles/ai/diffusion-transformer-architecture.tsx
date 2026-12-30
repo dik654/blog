@@ -193,8 +193,8 @@ C_{\mathrm{attn}}&\propto\underbrace{N^2}_{\text{모든 token pair}}\underbrace{
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
             DiT forward 한 번의 비용은 token 수·width·depth·attention kernel에 좌우되는데,
-            이미지 한 장의 latency는 여기에 solver가 network를 부른 횟수(network function evaluation, NFE)를
-            곱해야 나온다. rectified flow가 더 곧은 path를 학습하도록 설계됐다는 말과
+            DiT 호출에 드는 시간의 합은 평균 호출 시간에 풀이기가 신경망을 부른 횟수(network function evaluation, NFE)를
+            곱해 구한다. 이미지 한 장의 전체 지연에는 조건 처리와 디코딩 시간도 들어간다. rectified flow가 더 곧은 path를 학습하도록 설계됐다는 말과
             특정 checkpoint가 몇 step에서 같은 품질을 내는지는 서로 다른 주장이다.
           </p>
           <p>

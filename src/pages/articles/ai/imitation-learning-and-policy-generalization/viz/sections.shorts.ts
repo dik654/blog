@@ -44,10 +44,10 @@ export const IL_COMPARE_SHORT = {
   id: "il-compare",
   ...chain({
     tag: "네 실패", question: "무엇이 무엇을 막나?",
-    nodes: [["clean", "깨끗한 시연", "목표 잡음↓"], ["scale", "규모 키우기", "조합 폭↑"], ["axis", "축 구분", "OOD는 축 추가"], ["rand", "무작위화", "환경 변화"]],
+    nodes: [["clean", "깨끗한 시연", "목표 잡음↓"], ["scale", "규모 키우기", "조합 폭↑"], ["axis", "축 구분", "조합과 새 물체"], ["rand", "무작위화", "환경 변화"]],
     scenes: [
       { label: "데이터", title: "품질과 규모가 줄이는 실패는 다르다", subtitle: "둘 다 상태 coverage는 미보장", show: 3, on: ["scale"], takeaway: "**깨끗한 시연**과 **규모 키우기**는 다른 일이다", narration: "깨끗한 시연은 목표의 잡음을, 규모 키우기는 조합의 폭을 다룬다.", mentions: ["깨끗한 시연", "규모 키우기"] },
-      { label: "축", title: "안 본 조합과 새 축을 나눠 본다", subtitle: "slice별 평가", show: 3, on: ["axis"], takeaway: "**축 구분**이 있어야 원인을 짚는다", narration: "축 구분을 하지 않으면 실패 원인을 잘못 진단한다.", mentions: ["축 구분"] },
+      { label: "축", title: "처음 보는 조합과 처음 보는 물체를 나눠 본다", subtitle: "slice별 평가", show: 3, on: ["axis"], takeaway: "**축 구분**이 있어야 원인을 짚는다", narration: "축 구분을 하지 않으면 실패 원인을 잘못 진단한다.", mentions: ["축 구분"] },
       { label: "환경", title: "섞지 않은 물리량은 그대로 남는다", subtitle: "범위가 좁으면 gap", show: 4, on: ["rand"], takeaway: "**무작위화**는 섞은 축에서만 듣는다", narration: "무작위화는 섞은 범위 안의 변화에만 대비한다.", mentions: ["무작위화"] },
     ],
   }),

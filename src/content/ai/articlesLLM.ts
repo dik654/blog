@@ -210,7 +210,7 @@ export const llmBaseArticles: Article[] = [
     title: "수억~수십억 파라미터 모델은 무엇을 다르게 하나",
     subcategory: "ai-llm-theory",
     sections: [
-      { id: "overview", title: "1. 1B 모델의 3분의 1이 단어표라면" },
+      { id: "overview", title: "1. 1B 모델에서 단어표가 약 30%를 차지한다" },
       { id: "budget", title: "2. 설정 파일 숫자로 모델 크기를 다시 세어 보면" },
       { id: "depth-width", title: "3. 깊게 쌓을까, 넓게 만들까" },
       { id: "vocab", title: "4. 어휘가 클수록 단어표가 몸집을 불린다" },

@@ -20,7 +20,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 숫자 묶음(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 계산 순서는 기본 화살표로 잇고, 같은 입력을 나눠 쓰거나 두 결과를 합칠 때는 연결을 명시한다. */
 function scene(
   label: string,
   title: string,
@@ -30,14 +30,17 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  links?: readonly (readonly [string, string])[],
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "숫자 묶음", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
-  const last = SLOTS[steps.length - 1].id;
+  const edges = links
+    ? links.map(([from, to]) => ({ from, to }))
+    : steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  const last = links?.[links.length - 1]?.[1] ?? SLOTS[steps.length - 1].id;
   return {
     label,
     title,
@@ -45,7 +48,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: edges.filter((edge) => edge.to === last).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -92,13 +95,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     ),
     scene(
       "손실",
-      "복원과 희소성이 서로 다른 실패를 막는다",
-      "4절 · 한 손실에 두 항",
+      "값을 잘 복원하면서 한 번에 켤 특징을 줄인다",
+      "4절 · L1 벌점과 Top-K 선택을 구별한다",
       "복원할 값",
-      [["복원 오차", "복사하면 줄어듦"], ["희소 벌점", "켜진 크기의 합"], ["켜는 방식", "L1·Top-K 등"]],
-      "두 항이 **서로 다른 실패**를 막는다",
-      "숫자 묶음을 복원 오차만으로 학습하면 사전을 전부 켜서 값을 복사해 버린다. 희소 벌점만 세우면 거의 다 0이 되어 정보를 잃는다. 그래서 한 손실에 두 항을 함께 넣고, 켜는 방식은 L1·JumpReLU·Top-K 중에서 조건을 맞춰 비교한다.",
-      ["숫자 묶음", "복원 오차", "희소 벌점", "켜는 방식"],
+      [["복원 오차", "입력과 비교"], ["L1 방식", "두 항의 합"], ["희소 벌점", "켜진 절댓값 합"]],
+      "**복원 오차**와 **희소 벌점**은 서로 다른 실패를 줄인다",
+      "숫자 묶음을 부호화한 뒤 복원 오차만 줄이면 많은 특징을 켜서 입력을 그대로 복사할 수 있다. 반대로 희소 벌점만 줄이면 정보가 사라질 수 있다. L1 방식은 두 항을 함께 쓴다. Top-K는 점수가 높은 K개만 남긴다. JumpReLU는 학습한 문턱을 넘긴 값만 통과시킨다. 이렇게 켜는 방식이 다르면 비슷한 수의 특징을 켰을 때의 복원 성능을 비교한다.",
+      ["숫자 묶음", "복원 오차", "희소 벌점", "L1 방식"],
+      [["req", "s1"], ["req", "s3"], ["s1", "s2"], ["s3", "s2"]],
     ),
     scene(
       "개입",

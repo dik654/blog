@@ -139,7 +139,7 @@ function Gauge({ scene }: { scene: Scene }) {
   const after = scene.shadowSquared * 1.5;
   const pass = after >= BAND[0] && after <= BAND[1];
   return (
-    <svg viewBox="0 0 340 62" className="mx-auto mt-2 h-auto w-full max-w-[560px]" role="img" aria-label="제곱 길이와 허용 띠 2.4에서 3.6">
+    <svg viewBox="0 -7 340 69" className="mx-auto mt-2 h-auto w-full max-w-[560px]" role="img" aria-label="제곱 길이와 허용 띠 2.4에서 3.6">
       <rect x={GX(BAND[0])} y={10} width={GX(BAND[1]) - GX(BAND[0])} height={26} fill={AMBER} opacity={0.16} />
       <line x1={GX(0)} x2={GX(5)} y1={23} y2={23} stroke="#94a3b8" strokeWidth={1} />
       {[0, 1, 2, 3, 4, 5].map((tick) => (

@@ -10,6 +10,7 @@ type Scene = {
   title: string;
   note: string;
   nodes: readonly Node[];
+  links?: readonly (readonly [from: number, to: number])[];
 };
 
 function BertFlow({
@@ -28,6 +29,7 @@ function BertFlow({
   const controls = useAnimatedScenes(scenes.length, 4200, { loop: false });
   const scene = scenes[controls.active];
   const count = scene.nodes.length;
+  const links = scene.links ?? scene.nodes.slice(1).map((_, i) => [i, i + 1] as const);
   return (
     <VizFrame eyebrow={eyebrow} title={title} description={description} className="my-8">
       <div
@@ -61,15 +63,16 @@ function BertFlow({
               <path d="M0 0 L8 4 L0 8 Z" fill="var(--muted-foreground)" />
             </marker>
           </defs>
-          {scene.nodes.slice(0, -1).map((_, i) => {
-            const x1 = 45 + i * (270 / Math.max(count - 1, 1));
-            const x2 = 45 + (i + 1) * (270 / Math.max(count - 1, 1));
+          {links.map(([from, to], i) => {
+            const edge = Math.sign(to - from) * 35;
+            const x1 = 45 + from * (270 / Math.max(count - 1, 1));
+            const x2 = 45 + to * (270 / Math.max(count - 1, 1));
             return (
               <motion.line
                 key={i}
-                x1={x1 + 35}
+                x1={x1 + edge}
                 y1="104"
-                x2={x2 - 35}
+                x2={x2 - edge}
                 y2="104"
                 stroke="var(--muted-foreground)"
                 strokeWidth="1.25"
@@ -179,6 +182,7 @@ export const BertVisibilityViz = () => (
         label: "가시성",
         title: "Query i는 왼쪽과 오른쪽 실제 token key를 모두 연다",
         note: "Causal triangle이 아니라 real-token rectangle이고 PAD column은 닫는다.",
+        links: [[1, 0], [1, 2]],
         nodes: [
           { label: "left key", sub: "visible", kind: "token" },
           { label: "query i", sub: "reads", kind: "gate" },

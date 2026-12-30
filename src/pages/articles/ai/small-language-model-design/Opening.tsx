@@ -14,7 +14,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 1B 모델의 3분의 1이 단어표라면</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 1B 모델에서 단어표가 약 30%를 차지한다</h2>
         <ShortExplainer spec={SMALL_BUDGET_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">

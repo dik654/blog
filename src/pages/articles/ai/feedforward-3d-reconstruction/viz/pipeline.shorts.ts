@@ -32,10 +32,10 @@ export const FEEDFORWARD_PIPELINE_SHORT: ShortExplainerSpec = {
     {
       label: "취약",
       title: "앞이 틀리면 뒤로 번진다",
-      subtitle: "사진이 두세 장뿐이면 시작도 못 한다",
+      subtitle: "사진이 거의 겹치지 않으면 매칭이 어렵다",
       diagram: { nodes: [M("warn", "겹침 적으면 실패"), P("warn"), T("warn"), B("base")], edges: [...CHAIN], highlight: ["m", "p", "t"] },
       takeaway: "**특징 매칭**이 실패하면 뒤의 공정이 모두 틀린다",
-      narration: "사진이 두세 장뿐이거나 겹침이 적으면 매칭이 실패한다. 포즈와 삼각측량은 그 틀린 점 짝을 그대로 받으므로 뒤의 공정이 모두 틀린다.",
+      narration: "사진 두세 장이 거의 겹치지 않으면 특징 매칭에서 엉뚱한 두 점을 짝지을 수 있다. 이 짝을 그대로 쓰면 카메라 포즈와 삼각측량으로 구한 점의 위치에도 오차가 생긴다.",
       mentions: ["특징 매칭"],
     },
     {

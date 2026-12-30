@@ -5,7 +5,7 @@ import { useRecurrentScenes } from "../../rnn/viz/useRecurrentScenes";
 const SCENES = [
   { label: "reset", note: "hprev=(2,−1)에 r=(0,.5)를 곱하면 candidate가 볼 과거는 (0,−.5)다." },
   { label: "candidate", note: "현재 입력 x와 reset-filtered history를 합치면 새 내용 후보 h̃가 나온다. 아직 최종 state는 아니다." },
-  { label: "update", note: "hprev=2, candidate=10, z=.25면 .75×2+.25×10=4다." },
+  { label: "update", note: "두 수를 섞는 계산만 보자. 2와 10을 z=.25로 섞으면 .75×2+.25×10=4다. 여기서 10은 산수 예시다. 실제 후보는 tanh를 거치므로 −1과 1 사이에 있다." },
   { label: "budget", note: "D와 H가 같으면 GRU는 affine block 3개에 state H, LSTM은 block 4개에 state 2H다." },
 ] as const;
 
@@ -40,7 +40,7 @@ function Candidate() {
 }
 
 function Update() {
-  return <div className="w-full max-w-2xl"><div className="grid grid-cols-2 gap-px bg-border p-px"><Box label="기존 state 유지" value=".75×2=1.5" note="(1−z)hprev"/><Box label="candidate 기록" value=".25×10=2.5" note="z·candidate"/></div><p className="mt-4 border-l-2 border-primary pl-4 font-mono text-sm font-bold">hₜ = 1.5 + 2.5 = <span className="text-primary">4</span></p></div>;
+  return <div className="w-full max-w-2xl"><div className="grid grid-cols-2 gap-px bg-border p-px"><Box label="이전 값의 몫" value=".75×2=1.5" note="(1−z) × 2"/><Box label="새 값의 몫" value=".25×10=2.5" note="z × 10"/></div><p className="mt-4 border-l-2 border-primary pl-4 font-mono text-sm font-bold">보간 예시 1.5 + 2.5 = <span className="text-primary">4</span></p></div>;
 }
 
 function Budget() {

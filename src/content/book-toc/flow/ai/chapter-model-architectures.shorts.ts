@@ -41,7 +41,7 @@ export const MODEL_ARCHITECTURES_FLOW_SHORT: ShortExplainerSpec = {
         highlight: ["kimi"],
       },
       takeaway: "**Kimi K3**는 과거·층·전문가를 서로 다른 축으로 나눠 읽는다",
-      narration: "이 글은 2.8T라는 크기보다 한 토큰이 과거 토큰, 이전 층, 전문가 사이를 어떻게 이동하는지를 먼저 나눈다. 공개 구성은 KDA 69층과 MLA 24층으로 총 93층이고, 문맥 길이에 따라 커지는 기록은 MLA 24층에만 쌓인다. 토큰 하나당 27KiB라 1M 토큰 문맥이면 27GiB다.",
+      narration: "이 글은 2.8T라는 크기보다 한 토큰이 과거 토큰, 이전 층, 전문가 사이를 어떻게 이동하는지를 먼저 나눈다. 공개 구성은 KDA 69층과 MLA 24층으로 총 93층이고, 문맥 길이에 따라 커지는 기록은 MLA 24층에만 쌓인다. BF16으로 계산하면 토큰당 27KiB다. 공개된 최대 길이 1,048,576토큰을 채우면 MLA 기록은 27GiB가 된다.",
       mentions: ["Kimi K3", "24층"],
     },
     {

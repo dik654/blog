@@ -41,7 +41,7 @@ export default function ContinuousDiffusionArticle() {
           name="역방향 SDE(reverse-time SDE)"
           shape="정방향 drift − 확산²×점수 + 역방향 브라운 증분"
           meaning="마지막 잡음에서 데이터 분포 쪽으로 돌아오도록, 정방향 drift를 점수로 고친 무작위 동역학이다."
-          example="f=0, g=1, score=−2이면 역방향 drift 계수 f−g²·score는 +2다. 다만 시간을 거꾸로(dt&lt;0) 적분하므로 표본은 점수가 가리키는 −x 방향, 곧 밀도가 높은 쪽으로 움직인다."
+          example="f=0, g=1, score=−2이면 역방향 drift 계수 f−g²·score는 +2다. 시간을 거꾸로(dt&lt;0) 적분하므로 평균 이동은 점수가 가리키는 −x 방향이다. 무작위 증분까지 더한 표본은 반대로 움직일 수도 있다."
           boundary="참 점수와 연속 적분을 가정한 이론이다. 신경망이 근사한 점수와 유한한 step에서는 정확한 표본이라는 보장이 사라진다."
         />
         <ExplainedFormula
@@ -163,11 +163,11 @@ v_t&=\underbrace{f(x_t,t)-c_t}_{\text{결정적인 흐름 속도장}}\\
           interpretation="SDE와 ODE는 각 시각의 분포를 공유할 수 있지만, SDE에는 무작위성이 계속 들어오므로 경로 하나하나가 같아지지는 않는다."
         />
         <LearningTerm
-          name="DDIM = 확률 흐름 ODE의 이산 Euler step"
+          name="결정적 DDIM으로 잡음 수준을 한 단계 낮추기"
           shape="x_{t-1} = sqrt(a_{t-1}) * x0_hat(x_t) + sqrt(1-a_{t-1}) * eps_theta(x_t,t)"
-          meaning="DDPM 논문 이후 나온 DDIM(Song et al. 2020)은 위의 확률 흐름 ODE를 유한한 step으로 이산화한 결정적 sampler이다. 매 step 같은 잡음 z를 다시 뽑지 않고, x0를 먼저 추정한 뒤 그 추정치를 다음 잡음 수준으로 옮긴다."
+          meaning="DDPM 논문 이후 나온 DDIM(Song et al. 2020)에서 여기서는 결정적으로 표본을 뽑는 경우를 본다. x₀를 먼저 추정한 뒤 그 추정치와 예측한 잡음을 다음 잡음 수준에 맞춰 다시 섞는다."
           example="x0_hat(x_t) = (x_t - sqrt(1-a_t) * eps_theta(x_t,t)) / sqrt(a_t)로 x0를 먼저 복원하고, 그 값을 t-1 시점의 정방향 식에 다시 대입해 x_{t-1}을 만든다."
-          boundary="DDPM의 확률적 샘플링(위 Sampling 알고리즘)은 매 step 새 잡음 z를 더하지만, DDIM은 z=0인 극한이라 같은 x_T에서 항상 같은 x0가 나온다. 그래서 step 수를 크게 줄여도(T=1000 대신 50) 품질이 덜 떨어진다."
+          boundary="이 식에서는 매 단계에 새 무작위 잡음을 더하지 않는다. 모델과 시간표를 고정하면 같은 x_T에서 같은 결과가 나온다. 이 예에서는 품질 저하를 줄이면서 T=1000 대신 50단계로 표본을 얻는 경우를 든다. 같은 품질이 필요한 단계 수는 모델마다 따로 확인한다."
         />
       </section>
 

@@ -87,7 +87,7 @@ export default function Opening() {
         <ShortExplainer spec={CAP_LEDGER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            새 모델이 같은 점수를 더 싼 단가로 내더라도 그 점수에 이르는 방식이 달라질 수 있다. 같은 점수를 내는 옛 모델과 새 모델을 과제 하나의 값으로 바꿔 보면, 출력 단가가 5배 내렸어도 생각을 두 배 길게 쓰면 이득이 절반으로 준다.
+            새 모델이 같은 점수를 더 싼 단가로 내더라도 그 점수에 이르는 방식이 달라질 수 있다. 아래 예에서 새 모델의 출력 단가는 옛 모델의 5분의 1이지만 출력 토큰은 두 배다. 입력비까지 더하면 옛 모델의 과제당 비용이 새 모델의 약 2.7배다.
           </p>
         </div>
         <CalculationWalkthrough

@@ -70,7 +70,7 @@ export default function Preprocessing({ onCodeRef }: { onCodeRef: (key: string, 
         items={[
           {
             term: "비율 무시 리사이즈",
-            description: "가로세로를 각각 목표 크기로 늘이거나 줄인다. 모든 픽셀이 남지만 형태가 왜곡된다.",
+            description: "가로세로를 각각 목표 크기로 늘이거나 줄인다. 사진 전체가 들어가지만 가로세로 비율이 바뀌면 모양이 달라진다.",
             example: "16:9 사진을 정사각형으로 만들면 사람이 옆으로 퍼져 보인다.",
             boundary: "형태가 판별 근거인 과제에서는 손해가 크다.",
           },

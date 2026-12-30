@@ -11,22 +11,22 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "함정",
-      title: "낮은 점수가 쓸 수 없는 답일 수 있다",
-      subtitle: "1절 · 경사하강 칸의 곁가지",
+      title: "가장 낮은 점수를 내는 x=3을 왜 고를 수 없을까?",
+      subtitle: "1절 · 점수와 허용 범위를 함께 본다",
       diagram: {
         nodes: [
-          { id: "n0", label: "경사하강", role: "본 흐름", x: C[0], y: R[0], tone: "muted" },
-          { id: "n1", label: "목적과 제약", role: "곁가지 글", x: C[1], y: R[0], tone: "base" },
-          { id: "n2", label: "낼 답", role: "위치와 값", x: C[1], y: R[1], tone: "accent" },
+          { id: "n0", label: "낮출 점수", role: "(x−3)²+2", x: C[0], y: R[0], tone: "muted" },
+          { id: "n1", label: "허용 범위", role: "0≤x≤2", x: C[1], y: R[0], tone: "base" },
+          { id: "n2", label: "최소점", role: "x=2, 점수 3", x: C[1], y: R[1], tone: "accent" },
         ],
         edges: [{ from: "n0", to: "n1", dashed: true }, { from: "n1", to: "n2" }],
         highlight: ["n2"],
         pulses: [{ from: "n1", to: "n2", kind: "payload" }],
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
-      takeaway: "**목적과 제약**을 정해야 낮출 대상이 생긴다",
-      narration: "8장 최적화의 경사하강 칸에서 갈라지는 곁가지다. 무엇을 낮출지 정하는 목적과 제약을 본다.",
-      mentions: ["경사하강", "목적과 제약"],
+      takeaway: "**허용 범위** 안에서 점수가 가장 낮은 위치는 2다. 그때 점수는 3이다",
+      narration: "낮출 점수는 (x−3)²+2다. 모든 실수 중에서 고르면 최소점은 x=3이고 점수는 2다. 허용 범위를 0부터 2까지로 좁히면 x=3은 빠진다. 남은 범위에서 가장 낮은 점수는 x=2에서 얻는 3이다.",
+      mentions: ["낮출 점수", "허용 범위", "최소점"],
     },
     {
       label: "두 답",
@@ -126,12 +126,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "벌점",
-      title: "벌점으로 바꾸면 2.5가 이긴다",
-      subtitle: "7절 · max(0,x−2)²",
+      title: "상한을 넘으면 벌점만 더할 때는 x=2.5가 유리하다",
+      subtitle: "7절 · x=2.5에서 원래 점수와 벌점을 더한다",
       diagram: {
         nodes: [
           { id: "n0", label: "강제 제약", role: "위반은 제외", x: C[0], y: R[0], tone: "base" },
-          { id: "n1", label: "벌점", role: "2.5 → 2.5", x: C[1], y: R[0], tone: "base" },
+          { id: "n1", label: "벌점", role: "2.25+0.25=2.5", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "새 최소점", role: "x=2.5", x: C[1], y: R[1], tone: "accent" },
         ],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -139,8 +139,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "n1", to: "n2", kind: "payload" }],
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
-      takeaway: "유한한 **벌점**은 강제 제약과 같지 않다",
-      narration: "강제 제약 대신 벌점을 쓰면 새 최소점이 2.5가 된다.",
+      takeaway: "**벌점**까지 더해도 x=2.5의 총점은 2.5다. x=2의 총점 3보다 낮다",
+      narration: "강제 제약을 적용하면 x=2.5는 범위 밖이라 제외한다. 대신 2를 초과한 만큼을 제곱해 벌점으로 더해 보자. x=2.5에서 원래 값 2.25에 벌점 0.25를 더하면 총점은 2.5다. 새 최소점은 x=2.5다.",
       mentions: ["강제 제약", "벌점", "새 최소점"],
     },
     {

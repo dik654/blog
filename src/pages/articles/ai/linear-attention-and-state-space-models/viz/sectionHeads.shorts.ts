@@ -124,7 +124,7 @@ export const HYBRID_HEAD_SHORT: ShortExplainerSpec = {
       subtitle: "6절 · 나머지 28층은 state",
       diagram: head(HYBRID_ALL.slice(0, 5), 2),
       takeaway: "**attention 4층**이 정확한 기록을, **state 28층**이 압축을 맡는다",
-      narration: "attention을 4층만 남기면 KV는 4×32 MiB = 128 MiB다. 나머지 28개 layer는 고정 state를 쓰므로 28×64 KiB, 곧 약 1.75 MiB가 든다.",
+      narration: "전체 32층 가운데 4층만 어텐션 KV를 남기면 4×32 MiB로 128 MiB를 쓴다. 나머지 28층은 고정 상태를 쓰므로 28×64 KiB로 1.75 MiB를 쓴다.",
       mentions: ["attention 4층", "state 28층"],
     },
     {
@@ -133,7 +133,7 @@ export const HYBRID_HEAD_SHORT: ShortExplainerSpec = {
       subtitle: "6절 · 1 GiB와 견주기",
       diagram: head(HYBRID_ALL.slice(0, 6), 1),
       takeaway: "**합계**는 전부 attention일 때보다 약 8배 작다",
-      narration: "128 MiB에 약 1.75 MiB를 더하면 합계는 약 130 MiB다. 전부 attention일 때의 1 GiB와 비교하면 약 8배 줄어든다.",
+      narration: "기록 128 MiB와 상태 1.75 MiB의 합계는 129.75 MiB다. 반올림하면 약 130 MiB다. 전부 어텐션으로 구성한 경우의 1 GiB와 비교하면 약 8분의 1이다.",
       mentions: ["합계"],
     },
     {

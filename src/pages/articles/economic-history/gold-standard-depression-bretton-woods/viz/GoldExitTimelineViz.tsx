@@ -15,7 +15,7 @@ const SCENES = [
 ] as const;
 
 const W = 320;
-const H = 196;
+const H = 204;
 const MUTED = "#64748b";
 const IDLE = "#94a3b8";
 const GOLD = "#d97706";

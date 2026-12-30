@@ -50,7 +50,7 @@ export const LEARNED_SPARSE_TRAIN_SHORT: ShortExplainerSpec = {
       subtitle: "선택 구간",
       diagram: {
         nodes: [{ id: "warm", label: "준비 구간", role: "약 21억 토큰", x: C[0], y: R[0], tone: "muted" }, { id: "pick", label: "선택 구간", role: "쿼리마다 2,048칸", x: C[1], y: R[0], tone: "accent" }, { id: "picktok", label: "약 9,437억 토큰", role: "학습률 7.3×10⁻⁶", x: C[1], y: R[1], tone: "accent" }],
-        edges: [{ from: "warm", to: "pick" }],
+        edges: [{ from: "warm", to: "pick" }, { from: "pick", to: "picktok", dir: "none" }],
         marks: [{ x: 144, y: R[2] + 24, text: "15,000스텝 × 480개 × 128K", tone: "muted", anchor: "middle" }, { x: 144, y: R[3] + 24, text: "준비 구간의 약 450배", tone: "warn", anchor: "middle" }],
         highlight: ["pick", "picktok"],
       },

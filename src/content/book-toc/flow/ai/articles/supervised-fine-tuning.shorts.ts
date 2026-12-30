@@ -20,7 +20,7 @@ const SLOTS = [
   { id: "s3", x: C[0], y: R[1] },
 ] as const;
 
-/** 코딩 요청(req)에서 시작해 s1→s2→s3으로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 학습과 생성의 조건은 같은 요청에서 두 갈래로 나누어 비교한다. */
 function scene(
   label: string,
   title: string,
@@ -30,13 +30,20 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  comparePrefixes = false,
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "코딩 요청", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  if (comparePrefixes) {
+    nodes[2].x = C[0];
+    nodes[3].x = C[1];
+  }
+  const edges = comparePrefixes
+    ? [{ from: "req", to: "s1" }, { from: "req", to: "s2" }, { from: "s1", to: "s3" }, { from: "s2", to: "s3" }]
+    : steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const last = SLOTS[steps.length - 1].id;
   return {
     label,
@@ -45,7 +52,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: edges.filter(({ to }) => to === last).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -65,9 +72,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "SFT는 구조보다 어느 token을 정답으로 삼는지부터 정한다",
       "1절 · data와 loss의 경계",
       "프롬프트+응답",
-      [["사전학습 모델", "다음 token 확률"], ["SFT", "응답 token을 높임"]],
+      [["사전학습 모델", "다음 token 확률"], ["SFT", "응답 토큰 채점"]],
       "핵심은 모델 구조가 아니라 **data와 loss의 경계**다",
-      "코딩 요청을 프롬프트와 원하는 응답으로 이은 열로 보여 주면, 사전학습 모델이 다음 token 확률을 낸다. SFT는 이 열에서 선택한 응답 token의 likelihood를 높인다. 어떤 token을 loss에 넣는지가 같은 SFT를 재현할 수 있게 한다.",
+      "코딩 요청을 프롬프트와 원하는 응답으로 이은 열로 보여 주면, 사전학습 모델이 다음 token 확률을 낸다. SFT는 이 열에서 선택한 응답 토큰의 음의 로그 우도를 줄인다. 어떤 token을 loss에 넣는지가 같은 SFT를 재현할 수 있게 한다.",
       ["코딩 요청", "사전학습 모델", "SFT"],
     ),
     scene(
@@ -82,23 +89,24 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     ),
     scene(
       "응답 손실",
-      "프롬프트는 mask 0으로 읽기만 하고 응답은 mask 1로 채점한다",
+      "손실 마스크에서 프롬프트는 0, 응답 토큰은 1이다",
       "3절 · response-only loss",
       "이은 열",
-      [["프롬프트", "mask 0, 읽기만"], ["응답 token", "mask 1, 채점"], ["평균 손실", "token 수로 나눔"]],
+      [["프롬프트", "mask 0, 읽기만"], ["응답 token", "mask 1, 채점"], ["평균 손실", "채점한 토큰 수로"]],
       "프롬프트도 **context**로 남지만 정답은 **응답 token**뿐이다",
-      "코딩 요청의 프롬프트 token은 attention context로 읽히지만 mask 0이라 정답으로 채점되지 않는다. 응답 token은 mask 1이고 그 NLL을 유효 target 수로 나눠 평균한다. 짧은 답과 긴 답을 묶으면 token 평균은 0.2, 답 평균은 1.0이라 평균 방식도 계약으로 고정한다.",
+      "코딩 요청의 프롬프트도 문맥으로 읽지만 손실 마스크는 0으로 둔다. 응답 token은 마스크가 1이다. 토큰 평균은 채점한 토큰의 손실 합을 그 개수로 나눈다. 짧은 답 한 토큰의 손실이 2이고 긴 답 아홉 토큰의 손실이 모두 0이면 토큰 평균은 2÷10=0.2다. 답별로 먼저 평균하면 두 답의 평균은 (2+0)÷2=1.0이다.",
       ["코딩 요청", "프롬프트", "응답 token", "평균 손실"],
     ),
     scene(
       "정답 prefix",
       "학습은 정답 prefix에서, 생성은 model이 만든 prefix에서 진행된다",
       "4절 · teacher forcing과 exposure bias",
-      "정답 응답",
+      "학습·생성 비교",
       [["정답 prefix", "학습 때의 조건"], ["생성 prefix", "추론 때의 조건", "warn"], ["exposure bias", "두 prefix의 차이"]],
       "학습과 생성의 **prefix 차이**를 따로 평가한다",
       "코딩 요청의 정답 응답을 학습할 때는 앞 token이 모두 dataset의 정답 prefix다. 추론에서는 model이 한 번 틀린 token이 생성 prefix에 남아 뒤 위치의 조건이 된다. 이 차이가 exposure bias이며, 그래서 실제 생성의 task success와 error recovery를 따로 평가한다.",
       ["코딩 요청", "정답 prefix", "생성 prefix", "exposure bias"],
+      true,
     ),
     scene(
       "packing",

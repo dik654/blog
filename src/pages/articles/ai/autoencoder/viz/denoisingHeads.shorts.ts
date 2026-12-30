@@ -21,7 +21,7 @@ type Beat = readonly [use: number, label: string, title: string, subtitle: strin
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[]): Omit<ShortExplainerSpec, "id"> {
+function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[], alternatives = false): Omit<ShortExplainerSpec, "id"> {
   let before = 0;
   return {
     tag,
@@ -35,10 +35,15 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
         y: SLOTS[i].y,
         tone: tone ?? (i === use - 1 ? "accent" : "base"),
       }));
+      if (alternatives) {
+        nodes[0] = { ...nodes[0], y: R[1] };
+        if (use >= 4) nodes[3] = { ...nodes[3], y: R[0] };
+      }
+      const edges = nodes.slice(1).map((node, i) => ({ from: alternatives ? "n0" : nodes[i].id, to: node.id }));
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
+        edges,
+        pulses: edges.slice(-1).map((edge) => ({ ...edge, kind: "payload" as const })),
         highlight: nodes.slice(before).map((n) => n.id),
       };
       before = use;
@@ -89,6 +94,6 @@ export const CHOICE_HEAD_SHORT: ShortExplainerSpec = { id: "dma-head-choice", ..
   ["VAE", "사후분포·사전"],
 ], [
   [3, "입력", "입력만 바꿀지 계산 범위까지 바꿀지 고른다", "4절 · Denoising과 Masked AE", "**Denoising**은 입력 손상만, **Masked AE**는 계산 범위까지 바꾼다", "Denoising은 encoder 입력의 손상 규칙을 바꾸고 깨끗한 정답은 유지한다. Masked AE는 구조를 가진 가려진 구역을 정하면서 encoder 계산 범위도 함께 바꾼다. 손상이 과제에 필요한 신호까지 지우면 도움이 되지 않는다."],
-  [4, "희소", "입력 대신 잠재 활성 수를 제한한다", "4절 · 희소 AE", "**희소 AE**는 입력을 건드리지 않고 잠재값을 제한한다", "Masked AE가 입력과 계산 범위를 바꾼다면 희소 AE는 입력을 건드리지 않고 잠재 활성의 수와 dictionary frontier를 제한한다. 자세한 내용은 희소 오토인코더 글에서 다룬다."],
+  [4, "희소", "입력 대신 잠재 활성 수를 제한한다", "4절 · 희소 AE", "**희소 AE**는 입력을 건드리지 않고 잠재값을 제한한다", "Masked AE는 어떤 조각을 입력으로 넣고 어디에서 복원 오차를 잴지 정한다. 희소 AE는 같은 입력을 복원할 때 한 번에 켜는 특징을 제한한다. 비슷한 수의 특징을 켰을 때 어느 쪽이 더 잘 복원하는지 비교할 수 있다."],
   [5, "확률", "정해진 코드 대신 분포를 쓴다", "4절 · VAE", "**VAE**는 희소 AE와 달리 코드를 분포로 바꾼다", "희소 AE가 활성 수를 제한한다면 VAE는 정해진 코드 대신 근사 사후분포와 사전분포를 도입한다. 입력·계산 범위·잠재값·분포 가운데 무엇을 바꾸는지가 방법을 고르는 기준이다."],
-]) };
+], true) };

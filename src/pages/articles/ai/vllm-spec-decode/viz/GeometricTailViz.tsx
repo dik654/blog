@@ -86,7 +86,7 @@ export default function GeometricTailViz() {
               </div>
               <div className="relative mt-1 h-4 font-mono text-[11px] text-muted-foreground">
                 <span className="absolute left-0">0</span>
-                <span className="absolute right-0">5.5</span>
+                <span className="absolute right-0" style={{ transform: "translateX(1ch)" }}>5.5</span>
                 {ceilingLeft !== null && scene.ceiling !== null && (
                   <span
                     className="absolute font-bold text-[#dc2626]"

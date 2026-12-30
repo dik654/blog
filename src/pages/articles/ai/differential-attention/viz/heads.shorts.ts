@@ -1,28 +1,69 @@
 import { chain } from "../../../../../content/book-toc/flow/ai/articles/branch-chain.ts";
+import type { ShortExplainerSpec, ShortNode } from "@/components/viz/short-explainer-types";
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
-/** 절 머리 그림: paired-maps, mechanism, properties, boundary. */
-export const DIFF_PAIRS_SHORT = {
+// 두 지도는 한 입력에서 따로 만든다. 차를 구한 뒤에만 값 V를 곱한다.
+const paired: ShortNode[] = [
+  { id: "qk", label: "질의와 키", role: "각각 반씩", x: C[0], y: R[0] },
+  { id: "a1", label: "신호 A1", role: "Q₁과 K₁", x: C[1], y: R[0] },
+  { id: "a2", label: "잡음 A2", role: "Q₂와 K₂", x: C[0], y: R[1] },
+  { id: "diff", label: "점수 차", role: "A1−λA2", x: C[1], y: R[1] },
+  { id: "v", label: "값 V", role: "폭 2d인 한 벌", x: C[0], y: R[2] },
+  { id: "output", label: "출력", role: "(A1−λA2)V", x: C[1], y: R[2] },
+];
+const pairEdges = [
+  { from: "qk", to: "a1" }, { from: "qk", to: "a2" },
+  { from: "a1", to: "diff" }, { from: "a2", to: "diff" },
+  { from: "v", to: "output" }, { from: "diff", to: "output" },
+];
+
+export const DIFF_PAIRS_SHORT: ShortExplainerSpec = {
   id: "diff-pairs",
-  ...chain({
-    tag: "두 지도", question: "지도를 왜 둘 만들까?",
-    nodes: [["qk", "query·key", "반으로 나눔"], ["a1", "신호 A1", "남기는 쪽"], ["a2", "잡음 A2", "빼는 쪽"], ["v", "값 V", "2d 폭"]],
-    scenes: [
-      { label: "나눔", title: "query와 key를 반으로 나눈다", subtitle: "Q1,K1과 Q2,K2", show: 3, on: ["qk"], takeaway: "**query·key**를 둘로 나눠 지도를 만든다", narration: "query·key를 반씩 나누면 지도 두 벌의 재료가 생긴다.", mentions: ["query·key"] },
-      { label: "역할", title: "하나는 남기고 하나는 뺀다", subtitle: "계산식은 같다", show: 3, on: ["a1", "a2"], takeaway: "**신호 A1**에서 **잡음 A2**를 뺀다", narration: "신호 A1과 잡음 A2는 표준 softmax와 같은 방식으로 만든다. 이름은 역할일 뿐이다.", mentions: ["신호 A1", "잡음 A2"] },
-      { label: "값", title: "차이를 같은 value에 곱한다", subtitle: "value는 2d 폭", show: 4, on: ["v"], takeaway: "**값 V** 하나를 두 지도가 함께 쓴다", narration: "뺀 결과를 값 V에 곱한다. V는 두 벌이 아니라 2d 폭 하나다.", mentions: ["값 V"] },
-    ],
-  }),
+  tag: "두 지도",
+  question: "두 분포는 언제 합칠까?",
+  scenes: [
+    {
+      label: "나눔", title: "질의와 키를 각각 반으로 나눈다", subtitle: "첫 절반은 Q₁과 K₁, 나머지는 Q₂와 K₂",
+      diagram: {
+        nodes: paired.slice(0, 3), edges: pairEdges.slice(0, 2), highlight: ["qk"],
+        pulses: [{ from: "qk", to: "a1", kind: "request" }, { from: "qk", to: "a2", kind: "request" }],
+      },
+      takeaway: "**질의와 키**를 나눠 두 확률 분포를 따로 구한다",
+      narration: "질의와 키를 각각 반으로 나눈다. 첫 절반으로 한 분포를, 나머지 절반으로 다른 분포를 만든다.",
+      mentions: ["질의와 키"],
+    },
+    {
+      label: "역할", title: "첫 분포에서 두 번째 분포의 λ배를 뺀다", subtitle: "두 분포 모두 소프트맥스로 구한다",
+      diagram: {
+        nodes: paired.slice(0, 4), edges: pairEdges.slice(0, 4), highlight: ["a1", "a2", "diff"],
+        pulses: [{ from: "a1", to: "diff", kind: "request" }, { from: "a2", to: "diff", kind: "request" }],
+      },
+      takeaway: "**신호 A1**에서 **잡음 A2**의 λ배를 뺀다",
+      narration: "신호 A1과 잡음 A2라는 이름은 두 분포가 맡은 역할을 가리킨다. 잡음 A2에도 답을 찾는 데 필요한 정보가 들어 있을 수 있다.",
+      mentions: ["신호 A1", "잡음 A2"],
+    },
+    {
+      label: "값", title: "두 분포의 차에 값 한 벌을 곱한다", subtitle: "값의 폭은 2d다",
+      diagram: {
+        nodes: paired, edges: pairEdges, highlight: ["v", "output"],
+        pulses: [{ from: "diff", to: "output", kind: "request" }, { from: "v", to: "output", kind: "request" }],
+      },
+      takeaway: "한 헤드에서 두 분포가 **값 V** 한 벌을 함께 쓴다",
+      narration: "점수 차에 값 V를 곱해 출력을 구한다. 질의와 키를 두 갈래로 나눠도 값 V는 폭이 2d인 한 벌 그대로다.",
+      mentions: ["값 V", "점수 차"],
+    },
+  ],
 };
 
 export const DIFF_MECHANISM_SHORT = {
   id: "diff-mech",
   ...chain({
     tag: "계산 순서", question: "뺀 뒤 무엇을 하나?",
-    nodes: [["sub", "A1−λA2", "음수 가능"], ["lam", "λ", "벡터 네 개"], ["norm", "GroupNorm", "head마다"], ["budget", "head 수", "절반"]],
+    nodes: [["lam", "λ", "벡터 네 개"], ["sub", "A1−λA2", "음수 가능"], ["norm", "GroupNorm", "head마다"], ["budget", "헤드 수", "절반"]],
     scenes: [
-      { label: "빼기", title: "점수 차가 value에 곱해진다", subtitle: "합은 1−λ", show: 3, on: ["sub", "lam"], takeaway: "**λ**는 층 안의 head가 함께 쓰는 스칼라다", narration: "A1−λA2를 value에 곱한다. λ는 벡터 네 개의 내적으로 다시 쓴다.", mentions: ["λ", "A1−λA2"] },
+      { label: "빼기", title: "두 분포의 차에 값을 곱한다", subtitle: "합은 1−λ", show: 3, on: ["sub", "lam"], takeaway: "**λ**는 층 안의 head가 함께 쓰는 스칼라다", narration: "두 벡터 쌍의 내적을 각각 지수 함수에 넣고 첫 결과에서 둘째 결과를 뺀다. 여기에 층별 초기값을 더하면 λ다. 이렇게 정한 λ를 써서 A1−λA2를 구한 뒤 값 한 벌을 곱한다.", mentions: ["λ", "A1−λA2"] },
       { label: "정규화", title: "head마다 통계를 맞춘다", subtitle: "고정 배율 스케일", show: 3, on: ["norm"], takeaway: "**GroupNorm**으로 head 사이 크기를 맞춘다", narration: "GroupNorm으로 head마다 정규화한 뒤 고정 배율을 곱한다.", mentions: ["GroupNorm"] },
-      { label: "예산", title: "head를 절반으로 줄여 예산을 맞춘다", subtitle: "24개 자리에 12개", show: 4, on: ["budget"], takeaway: "**head 수**를 줄여야 parameter가 같아진다", narration: "head 하나가 값 두 벌을 만들므로 head 수를 24에서 12로 줄인다.", mentions: ["head 수"] },
+      { label: "예산", title: "헤드 하나의 출력 폭을 두 배로 늘리고 헤드 수를 절반으로 줄인다", subtitle: "24개 자리에 12개", show: 4, on: ["budget"], takeaway: "이 예에서 **헤드 수**가 절반이어도 전체 폭은 같다", narration: "헤드 하나가 두 분포와 폭이 2d인 값 한 벌을 쓴다. 헤드 수를 24개에서 12개로 줄이면 전체 출력 폭은 24×d와 12×2d로 같다.", mentions: ["헤드 수"] },
     ],
   }),
 };

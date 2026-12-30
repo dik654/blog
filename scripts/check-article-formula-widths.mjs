@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { parseArgs } from "node:util";
 import { chromium, webkit } from "playwright";
 import { articleHref } from "./lib/route-href.mjs";
-import { createSweepBrowser } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -105,7 +105,7 @@ async function check(page, run) {
 }
 
 for (const engine of engines) {
-  const browser = createSweepBrowser(() => engine.launch());
+  const browser = createSweepBrowser(() => launchSweepEngine(engine), undefined, { measureMs: 180_000 });
   try {
     for (const route of routes) {
       const run = { route, engine: engine.name(), samples: 0, failures: [], errors: [] };
@@ -116,6 +116,7 @@ for (const engine of engines) {
         }, (page) => check(page, run));
       } catch (error) {
         run.errors.push(String(error.message).slice(0, 360));
+        if (error instanceof SweepCleanupError) throw error;
       }
       if (values.out) fs.writeFileSync(values.out, JSON.stringify({ widths, runs }) + "\n");
       console.log(run.engine, route, run.samples, run.failures.length || run.errors.length

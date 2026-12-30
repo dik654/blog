@@ -28,7 +28,7 @@ const SCENES = [
   { label: "write · B", summary: `[1×1, 0.5×1] = [${WRITE.map(fmt).join(", ")}]`, note: "쓰기 가중치 B가 층 출력 하나를 두 stream에 나눠 준다. stream마다 받는 몫이 다를 수 있다(1과 0.5는 가정)." },
   { label: "mix · Ar", summary: `[${MIX.map(fmt).join(", ")}]`, note: "층 T를 거치지 않는 길이다. Arᵀ가 기존 stream끼리 직접 섞어 위 stream은 0.9×2+0.1×4=2.2, 아래 stream은 0.1×2+0.9×4=3.8이 된다. 층 T를 거치지 않고 stream끼리 직접 섞는 길은 이것 하나다." },
   { label: "두 길을 더함", summary: `Ĥ = [${OUT.map(fmt).join(", ")}]`, note: "write로 받은 몫과 mix 결과를 stream마다 더한다. 2.2+1=3.2, 3.8+0.5=4.3이 다음 층의 두 stream이 된다." },
-  { label: "n = 1이면", summary: "Ĥ = h + T(h)", note: "stream이 하나면 Am, Ar, B가 모두 1이 되어 입력 h를 그대로 읽고, 그대로 남기고, 층 출력을 더한다. 표준 residual connection과 같다." },
+  { label: "n = 1이면", summary: "Ĥ = h + T(h)", note: "stream이 하나이고 Am, Ar, B가 모두 1이면 입력 h를 그대로 읽고, 그대로 남기고, 층 출력을 더한다. 표준 residual connection과 같다." },
 ] as const;
 
 const BLUE = "#2563eb";

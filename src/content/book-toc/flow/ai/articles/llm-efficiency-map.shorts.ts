@@ -22,7 +22,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 과제 하나(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 비교하는 두 구성은 과제를 각각 받아 토큰당 읽는 양과 출력 개수를 따로 계산한다. */
 function scene(
   label: string,
   title: string,
@@ -32,13 +32,20 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  compare = false,
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "과제 하나", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  if (compare) {
+    nodes[2].x = C[0];
+    nodes[3].x = C[1];
+  }
+  const edges = compare
+    ? [{ from: "req", to: "s1" }, { from: "req", to: "s2" }, { from: "s1", to: "s3" }, { from: "s2", to: "s3" }]
+    : steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const last = SLOTS[steps.length - 1].id;
   return {
     label,
@@ -47,7 +54,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: edges.filter(({ to }) => to === last).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -98,9 +105,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "4절 · 설명용 값(가정)으로 비교하기",
       "A와 B",
       [["구성 A", "140GB × 1,000"], ["구성 B", "6GB × 4,000"], ["과제당 읽기", "약 5.8배"]],
-      "토큰당 23.3배의 이득이 **생각 4배**에 깎여 약 5.8배가 남는다",
-      "구성 A는 토큰당 140GB를 1,000토큰 읽어 140,000GB이고, 구성 B는 토큰당 6GB를 생각까지 4,000토큰 읽어 24,000GB다. 140,000을 24,000으로 나누면 과제 하나의 과제당 읽기는 약 5.8배이고, 성공률 0.9와 0.7로 나누면 약 4.5배다.",
+      "B의 **출력 토큰 수**가 A의 4배여서 읽는 양의 비율은 23.3배에서 약 5.8배로 줄어든다",
+      "구성 A는 토큰당 140GB에 답 1,000토큰을 곱해 과제 하나에 140,000GB를 읽는다. 구성 B는 답 1,000토큰에 생각 3,000토큰을 더한다. 6GB에 4,000을 곱하면 24,000GB다. 과제당 읽기는 A가 B의 약 5.8배다. 성공률이 각각 0.9와 0.7이라고 가정을 바꾸면 성공당 읽는 양의 비율은 약 4.5배다.",
       ["과제 하나", "구성 A", "구성 B", "과제당 읽기"],
+      true,
     ),
     scene(
       "조합",

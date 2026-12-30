@@ -3,7 +3,7 @@
 // 글 머리 전수 검사(measure-article-head.mjs --ledger)에서도 같은 검사를 실행한다.
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
-import { createSweepBrowser } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 import { createServer } from "vite";
 import { articleHref } from "./lib/route-href.mjs";
 
@@ -140,7 +140,12 @@ export async function checkBookHeads(browser, base) {
   }
   for (const [width, height] of [[390, 800], [1440, 900], [320, 700]]) {
     const options = { viewport: { width, height }, reducedMotion: "reduce" };
-    await browser.withPage("목차 @" + width, options, (page) => inspectWidth(page, width));
+    try {
+      await browser.withPage("목차 @" + width, options, (page) => inspectWidth(page, width));
+    } catch (error) {
+      if (error instanceof SweepCleanupError) throw error;
+      failures.push(width + "px 목차 측정 실패 " + String(error).slice(0, 280));
+    }
   }
   for (const failure of failures) console.error(failure);
   return failures;
@@ -149,7 +154,7 @@ export async function checkBookHeads(browser, base) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const opt = process.argv.indexOf("--base");
   const base = (opt === -1 ? "http://127.0.0.1:4291/blog" : process.argv[opt + 1]).replace(/\/$/, "");
-  const browser = createSweepBrowser(() => chromium.launch());
+  const browser = createSweepBrowser(() => launchSweepEngine(chromium), undefined, { measureMs: 600_000 });
   try {
     if ((await checkBookHeads(browser, base)).length) process.exitCode = 1;
   } finally {

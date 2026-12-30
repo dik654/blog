@@ -6,10 +6,10 @@ import WideSvgViewport from "@/components/viz/WideSvgViewport";
 /** 본문 대응: SoftmaxLoss.tsx — 행 정규화와 대각선 정답 */
 const SCENES = ["유사도 행렬", "온도 적용", "행마다 정규화", "대각선이 정답"] as const;
 const NOTES = [
-  "배치 N개면 N×N 행렬이 나온다. 대각선이 진짜 짝이다.",
+  "배치에 이미지와 문장이 N쌍 있으면 N×N 표가 나온다. 대각선이 원래 짝이다.",
   "코사인 값 범위가 좁아 그대로 쓰면 분포가 평평하다. 학습되는 배율을 곱해 차이를 벌린다.",
-  "행 전체를 더해 1이 되도록 나눈다. 한 칸의 값이 같은 행의 다른 칸에 의존하게 된다.",
-  "정답 index가 순서대로이므로 교차 엔트로피 한 줄로 손실이 된다.",
+  "각 로짓에 지수 함수를 적용하고 같은 행의 합으로 나눈다. 한 칸의 확률이 다른 칸에도 달려 있다.",
+  "대각선이 정답이다. 이미지로 문장을 찾을 때와 문장으로 이미지를 찾을 때의 교차 엔트로피를 평균한다.",
 ] as const;
 
 const CELL = "#6366f1";
@@ -17,6 +17,65 @@ const DIAG = "#10b981";
 const MUTED = "#94a3b8";
 const N = 5;
 const raw = (i: number, j: number) => (i === j ? 0.62 : 0.12 + ((i * 3 + j * 7) % 5) * 0.05);
+
+function CompactSoftmax({
+  step,
+  scale,
+  value,
+}: {
+  step: number;
+  scale: number;
+  value: (i: number, j: number) => number;
+}) {
+  const indices = Array.from({ length: N }, (_, i) => i);
+  const caption = [
+    "대각선의 다섯 칸이 원래 짝이다.",
+    `${raw(0, 0)} × ${scale} = ${value(0, 0).toFixed(2)}`,
+    "반올림 전에는 각 행의 합이 1이다.",
+    "정답 열 번호는 0부터 4까지다.",
+  ][step];
+  return (
+    <div className="mx-auto w-full max-w-[296px] text-center text-xs leading-5">
+      <p>행은 이미지, 열은 문장</p>
+      <svg
+        viewBox="0 0 236 140"
+        className="h-auto w-full"
+        role="img"
+        aria-label={`${SCENES[step]}, ${N}행 ${N}열. 첫 이미지와 첫 문장의 값 ${value(0, 0).toFixed(2)}`}
+        fill="currentColor"
+        fontSize={13}
+        textAnchor="middle"
+      >
+        {indices.map((i) => (
+          <g key={i}>
+            <text x={43 + i * 41} y={16}>{i}</text>
+            <text x={12} y={38 + i * 23}>{i}</text>
+            {indices.map((j) => {
+              const v = value(i, j);
+              const selected = step === 3 && i === j;
+              const color = selected ? DIAG : CELL;
+              const intensity = step === 1 ? raw(i, j) : v;
+              return (
+                <g key={j}>
+                  <rect
+                    x={24 + j * 41} y={23 + i * 23} width={38} height={20} rx={3}
+                    fill={color} fillOpacity={0.04 + 0.3 * intensity}
+                    stroke={selected ? "currentColor" : color} strokeWidth={selected ? 1.25 : 0.5}
+                  />
+                  <text x={43 + j * 41} y={38 + i * 23} fontWeight={selected ? 700 : 400}>
+                    {v.toFixed(2)}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+        ))}
+        {step === 2 && <rect x={21} y={20} width={208} height={25} rx={4} fill="none" stroke="currentColor" />}
+      </svg>
+      <p className="font-semibold">{caption}</p>
+    </div>
+  );
+}
 
 export default function SoftmaxViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
@@ -33,7 +92,7 @@ export default function SoftmaxViz() {
     <VizFrame
       eyebrow="정규화 손실"
       title="한 칸의 손실이 같은 행 전체에 묶인다"
-      description="배치 5개로 줄인 유사도 행렬이다. 진할수록 큰 값이다."
+      description="이미지와 캡션 5쌍의 값을 소수 둘째 자리까지 반올림했다. 값이 클수록 진하다."
       note="값은 구조를 보여 주기 위한 예시이며 실제 학습 로그가 아니다."
     >
       <div
@@ -47,9 +106,9 @@ export default function SoftmaxViz() {
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <div data-viz-live-only className="flex min-h-[23rem] flex-col justify-center">
-          <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
+          <p className="text-xs font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <WideSvgViewport>
+          <WideSvgViewport compact={<CompactSoftmax step={step} scale={t} value={value} />}>
           <svg viewBox="0 0 480 200" className="mobile-readable-svg w-full max-w-none sm:max-w-2xl">
             <text x={24} y={30} fontSize={9} fill={MUTED}>
               행 = 이미지, 열 = 문장

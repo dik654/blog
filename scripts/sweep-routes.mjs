@@ -19,7 +19,7 @@ import path from "node:path";
 import { chromium } from "playwright";
 import { articlePositions, chapterChecks } from "./lib/book-positions.mjs";
 import { createArticleHeadChecks } from "./lib/article-head-dom.mjs";
-import { createSweepBrowser } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 import { CATEGORY_DOMAIN } from "../src/content/domains.ts";
 import { loadPublicArticleCatalog } from "./lib/public-article-catalog.mjs";
 import { STANDALONE_PAGES } from "../src/content/standalone-pages.ts";
@@ -282,27 +282,28 @@ async function measureViz(page) {
 }
 
 const summary = { base, stamp, routes: [], contextRestarts: [] };
-const browser = createSweepBrowser(() => chromium.launch(), (event) => {
+const browser = createSweepBrowser(() => launchSweepEngine(chromium), (event) => {
   summary.contextRestarts.push(event);
   console.warn("브라우저 재시작", event.label, event.reason);
-});
+}, { measureMs: 240_000 });
 let failures = 0;
 
-for (const route of routes) {
-  const entry = { route, viewports: {} };
-  for (const viewport of VIEWPORTS) {
-    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
-    const page = await context.newPage();
-    const consoleMessages = [];
-    page.on("console", (message) => {
-      if (["error", "warning"].includes(message.type())) {
-        const text = message.text();
-        if (!IGNORED_CONSOLE.some((pattern) => pattern.test(text))) consoleMessages.push(`${message.type()}: ${text.slice(0, 200)}`);
-      }
-    });
-    page.on("pageerror", (error) => consoleMessages.push(`pageerror: ${String(error).slice(0, 200)}`));
-    const result = { ok: true, issues: [] };
-    for (let attempt = 0; attempt < 3; attempt += 1) {
+function listenForErrors(page) {
+  const consoleMessages = [];
+  page.on("console", (message) => {
+    if (["error", "warning"].includes(message.type())) {
+      const text = message.text();
+      if (!IGNORED_CONSOLE.some((pattern) => pattern.test(text))) consoleMessages.push(`${message.type()}: ${text.slice(0, 200)}`);
+    }
+  });
+  page.on("pageerror", (error) => consoleMessages.push(`pageerror: ${String(error).slice(0, 200)}`));
+  return consoleMessages;
+}
+
+async function inspectArticle(page, route, viewport) {
+  const consoleMessages = listenForErrors(page);
+  const result = { ok: true, issues: [] };
+  for (let attempt = 0; attempt < 3; attempt += 1) {
     result.issues = [];
     try {
       const response = await page.goto(`${base}/${publicPathOf(route)}`, {
@@ -491,86 +492,88 @@ for (const route of routes) {
       result.issues.push(`exception: ${text.slice(0, 200)}`);
     }
     break;
+  }
+  return result;
+}
+
+async function inspectStandalone(page, pagePath, viewport) {
+  const consoleMessages = listenForErrors(page);
+  const result = { ok: true, issues: [] };
+  try {
+    const response = await page.goto(`${base}${pagePath}`, { waitUntil: "networkidle", timeout: 90_000 });
+    if (!response || response.status() >= 400) result.issues.push(`HTTP ${response?.status()}`);
+    await page.waitForSelector("[data-standalone-page]", { timeout: 60_000 });
+    await page.waitForTimeout(400);
+    const metrics = await page.evaluate(() => {
+      const doc = document.documentElement;
+      const root = document.querySelector("[data-standalone-page]");
+      const wideElements = [];
+      for (const el of root.querySelectorAll("*")) {
+        if (el instanceof SVGElement && el.tagName.toLowerCase() !== "svg") continue;
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.right > window.innerWidth + 1) {
+          wideElements.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ").slice(0, 2).join(".")} right=${Math.round(r.right)}`);
+          if (wideElements.length >= 5) break;
+        }
+      }
+      return {
+        documentOverflow: doc.scrollWidth > doc.clientWidth + 1,
+        scrollWidth: doc.scrollWidth,
+        clientWidth: doc.clientWidth,
+        katexErrors: document.querySelectorAll(".katex-error").length,
+        wideElements,
+      };
+    });
+    Object.assign(result, metrics);
+    if (metrics.documentOverflow) result.issues.push(`document horizontal overflow ${metrics.scrollWidth}>${metrics.clientWidth}`);
+    if (metrics.katexErrors) result.issues.push(`katex errors ${metrics.katexErrors}`);
+    if (metrics.wideElements.length) result.issues.push(`elements past viewport: ${metrics.wideElements.join(" | ")}`);
+    result.viz = entryOnly ? [] : await measureViz(page);
+    for (const viz of result.viz) {
+      const label = `viz#${viz.index}(${viz.name})`;
+      if (viz.maxFrameDelta > 2 || viz.maxButtonDelta > 2) result.issues.push(`${label} shifts frame ${viz.maxFrameDelta}px / buttons ${viz.maxButtonDelta}px`);
+      if (!viz.fitsViewport && !viz.documentFlow) result.issues.push(`${label} frame ${viz.frameHeight}px taller than viewport ${viewport.height}px`);
+      if (viz.canvasHorizontalOverflow) result.issues.push(`${label} canvas horizontal overflow`);
+    }
+    if (consoleMessages.length) result.issues.push(`console: ${consoleMessages.slice(0, 3).join(" || ")}`);
+    result.console = consoleMessages;
+    if (!noScreenshot) {
+      const file = path.join(outDir, `${pagePath.replace(/^\//, "").replaceAll("/", "--")}-${viewport.name}.png`);
+      await page.screenshot({ path: file, fullPage: true });
+      result.screenshot = file;
+    }
+  } catch (error) {
+    result.issues.push(`exception: ${String(error).slice(0, 200)}`);
+  }
+  return result;
+}
+
+async function inspectRoute(route, inspect, standalone = false) {
+  const entry = { route, viewports: {} };
+  if (standalone) entry.standalone = true;
+  for (const viewport of VIEWPORTS) {
+    const options = { viewport: { width: viewport.width, height: viewport.height } };
+    let result;
+    try {
+      result = await browser.withPage(route + " @" + viewport.name, options, (page) => inspect(page, route, viewport));
+    } catch (error) {
+      if (error instanceof SweepCleanupError) throw error;
+      result = { issues: ["exception: " + String(error).slice(0, 280)] };
     }
     result.ok = result.issues.length === 0;
     if (!result.ok) failures += 1;
     entry.viewports[viewport.name] = result;
-    await browser.finishContext(context, route + " @" + viewport.name);
     console.log(`${result.ok ? "ok  " : "FAIL"} ${route} @${viewport.name}${result.ok ? "" : "\n     - " + result.issues.join("\n     - ")}`);
   }
   summary.routes.push(entry);
 }
 
-for (const pagePath of standalonePaths) {
-  const entry = { route: pagePath, standalone: true, viewports: {} };
-  for (const viewport of VIEWPORTS) {
-    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
-    const page = await context.newPage();
-    const consoleMessages = [];
-    page.on("console", (message) => {
-      if (["error", "warning"].includes(message.type())) {
-        const text = message.text();
-        if (!IGNORED_CONSOLE.some((pattern) => pattern.test(text))) consoleMessages.push(`${message.type()}: ${text.slice(0, 200)}`);
-      }
-    });
-    page.on("pageerror", (error) => consoleMessages.push(`pageerror: ${String(error).slice(0, 200)}`));
-    const result = { ok: true, issues: [] };
-    try {
-      const response = await page.goto(`${base}${pagePath}`, { waitUntil: "networkidle", timeout: 90_000 });
-      if (!response || response.status() >= 400) result.issues.push(`HTTP ${response?.status()}`);
-      await page.waitForSelector("[data-standalone-page]", { timeout: 60_000 });
-      await page.waitForTimeout(400);
-      const metrics = await page.evaluate(() => {
-        const doc = document.documentElement;
-        const root = document.querySelector("[data-standalone-page]");
-        const wideElements = [];
-        for (const el of root.querySelectorAll("*")) {
-          if (el instanceof SVGElement && el.tagName.toLowerCase() !== "svg") continue;
-          const r = el.getBoundingClientRect();
-          if (r.width > 0 && r.right > window.innerWidth + 1) {
-            wideElements.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ").slice(0, 2).join(".")} right=${Math.round(r.right)}`);
-            if (wideElements.length >= 5) break;
-          }
-        }
-        return {
-          documentOverflow: doc.scrollWidth > doc.clientWidth + 1,
-          scrollWidth: doc.scrollWidth,
-          clientWidth: doc.clientWidth,
-          katexErrors: document.querySelectorAll(".katex-error").length,
-          wideElements,
-        };
-      });
-      Object.assign(result, metrics);
-      if (metrics.documentOverflow) result.issues.push(`document horizontal overflow ${metrics.scrollWidth}>${metrics.clientWidth}`);
-      if (metrics.katexErrors) result.issues.push(`katex errors ${metrics.katexErrors}`);
-      if (metrics.wideElements.length) result.issues.push(`elements past viewport: ${metrics.wideElements.join(" | ")}`);
-      result.viz = entryOnly ? [] : await measureViz(page);
-      for (const viz of result.viz) {
-        const label = `viz#${viz.index}(${viz.name})`;
-        if (viz.maxFrameDelta > 2 || viz.maxButtonDelta > 2) result.issues.push(`${label} shifts frame ${viz.maxFrameDelta}px / buttons ${viz.maxButtonDelta}px`);
-        if (!viz.fitsViewport && !viz.documentFlow) result.issues.push(`${label} frame ${viz.frameHeight}px taller than viewport ${viewport.height}px`);
-        if (viz.canvasHorizontalOverflow) result.issues.push(`${label} canvas horizontal overflow`);
-      }
-      if (consoleMessages.length) result.issues.push(`console: ${consoleMessages.slice(0, 3).join(" || ")}`);
-      result.console = consoleMessages;
-      if (!noScreenshot) {
-        const file = path.join(outDir, `${pagePath.replace(/^\//, "").replaceAll("/", "--")}-${viewport.name}.png`);
-        await page.screenshot({ path: file, fullPage: true });
-        result.screenshot = file;
-      }
-    } catch (error) {
-      result.issues.push(`exception: ${String(error).slice(0, 200)}`);
-    }
-    result.ok = result.issues.length === 0;
-    if (!result.ok) failures += 1;
-    entry.viewports[viewport.name] = result;
-    await browser.finishContext(context, pagePath + " @" + viewport.name);
-    console.log(`${result.ok ? "ok  " : "FAIL"} ${pagePath} @${viewport.name}${result.ok ? "" : "\n     - " + result.issues.join("\n     - ")}`);
-  }
-  summary.routes.push(entry);
+try {
+  for (const route of routes) await inspectRoute(route, inspectArticle);
+  for (const pagePath of standalonePaths) await inspectRoute(pagePath, inspectStandalone, true);
+} finally {
+  await browser.close();
 }
-
-await browser.close();
 fs.writeFileSync(path.join(outDir, "summary.json"), JSON.stringify(summary, null, 2));
 console.log(`\n요약: ${routes.length + standalonePaths.length} routes × ${VIEWPORTS.length} viewports · 실패 ${failures} · ${path.join(outDir, "summary.json")}`);
 process.exit(failures ? 1 : 0);

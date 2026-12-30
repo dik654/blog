@@ -19,6 +19,30 @@ const OUT = "#10b981";
 const BAD = "#ef4444";
 const MUTED = "#94a3b8";
 
+function CompactPooling({ step }: { step: number }) {
+  const sums = ["전체 16칸", "첫 칸 1개를 선택", "앞 5칸을 빼고 11개를 평균", "앞 5칸까지 포함해 16개를 평균"];
+  return (
+    <div>
+      <svg viewBox="0 0 256 79" role="img" aria-label={sums[step]} className="mx-auto h-auto w-full max-w-[20rem]">
+        {Array.from({ length: 16 }, (_, i) => {
+          const chosen = step === 0 || step === 3 || (step === 1 ? i === 0 : i >= 5);
+          const color = i === 0 ? CLS : i < 5 ? REG : PATCH;
+          return <rect key={i} x={2 + i * 16} y={10} width={12} height={24} fill={color} fillOpacity={chosen ? 0.55 : 0.05} stroke={step === 3 && i < 5 ? BAD : color} />;
+        })}
+        <path d="M2 40 V45 H14 V40 M18 40 V45 H78 V40 M82 40 V45 H254 V40" fill="none" stroke="currentColor" />
+        {step > 0 && (
+          <path d={step === 1 ? "M8 45 V64 H127" : step === 2 ? "M168 45 V64 H127" : "M8 45 V64 H168 V45 M48 45 V64"} stroke={step === 3 ? BAD : OUT} fill="none" />
+        )}
+        {step > 0 && <circle cx={127} cy={64} r={6} fill={step === 3 ? BAD : OUT} />}
+      </svg>
+      <div className="flex flex-wrap justify-center gap-x-3 text-xs">
+        <span>요약 1</span><span>보조 4</span><span>패치 11</span>
+      </div>
+      <p className="mt-3 text-center font-bold">{sums[step]}</p>
+    </div>
+  );
+}
+
 export default function PoolingViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
   const step = scenes.active;
@@ -42,7 +66,7 @@ export default function PoolingViz() {
         <div data-viz-live-only className="flex min-h-[23rem] flex-col justify-center">
           <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <WideSvgViewport>
+          <WideSvgViewport compact={<CompactPooling step={step} />}>
           <svg viewBox="0 0 480 200" className="mobile-readable-svg w-full max-w-none sm:max-w-2xl">
             {Array.from({ length: 16 }, (_, i) => i).map((i) => {
               const kind = i === 0 ? "cls" : i < 5 ? "reg" : "patch";

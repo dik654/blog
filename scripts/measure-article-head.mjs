@@ -17,7 +17,7 @@
 // --progress: .ops-logs/article_bigpicture_progress.md를 갱신한다(전 위치·커밋 칸은 기존 값을 유지).
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { createSweepBrowser } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 import { ARTICLE_FLOWS } from "../src/content/book-toc/flow/article-flows.ts";
 import { BOOK_FLOWS } from "../src/content/book-toc/flow/index.ts";
 import { BOOK_BRANCHES } from "../src/content/book-toc/flow/branches.ts";
@@ -119,7 +119,7 @@ function measureInPage({ checks, expected, chapter }) {
   return out;
 }
 
-const browser = createSweepBrowser(() => chromium.launch());
+const browser = createSweepBrowser(() => launchSweepEngine(chromium), undefined, { measureMs: 240_000 });
 const results = [];
 let failed = false;
 async function measureViewport(page, result, vp) {
@@ -222,13 +222,22 @@ try {
     const result = { route, processed: !!scenes, widths: {}, failures: [] };
     for (const vp of VIEWPORTS) {
       const options = { viewport: { width: vp.width, height: vp.height }, reducedMotion: "reduce" };
-      await browser.withPage(route + " @" + vp.name, options, (page) => measureViewport(page, result, vp));
+      // 한 화면의 실패가 나머지 글의 측정과 결과 저장을 막지 않도록 한다.
+      const sample = { route, processed: !!scenes, widths: {}, failures: [] };
+      try {
+        await browser.withPage(route + " @" + vp.name, options, (page) => measureViewport(page, sample, vp));
+        result.widths[vp.name] = sample.widths[vp.name];
+        result.failures.push(...sample.failures);
+      } catch (error) {
+        if (error instanceof SweepCleanupError) throw error;
+        result.failures.push("@" + vp.name + " 측정 실패 " + String(error).slice(0, 280));
+      }
     }
     if (result.failures.length) failed = true;
     results.push(result);
     const w1 = result.widths["1440"], w2 = result.widths["390"];
-    console.log(`${route}${result.processed ? " [처리]" : ""}: 1440 큰 그림 ${w1.stage ? `${w1.stage.top}-${w1.stage.bottom}` : "없음"}, 390 ${w2.stage ? `${w2.stage.top}-${w2.stage.bottom}` : "없음"}, 글자 구간 최장 ${w2.longestTextRunPx}px, 절 머리 그림 없는 절 ${w2.sectionsWithoutHeadViz}/${w2.sections}, 그림 svg ${w2.vizCount.svg}·HTML ${w2.vizCount.html}`);
-    for (const f of result.failures) console.log(`  실패 ${f}`);
+    if (w1 && w2) console.log(`${route}${result.processed ? " [처리]" : ""}: 1440 큰 그림 ${w1.stage ? `${w1.stage.top}-${w1.stage.bottom}` : "없음"}, 390 ${w2.stage ? `${w2.stage.top}-${w2.stage.bottom}` : "없음"}, 글자 구간 최장 ${w2.longestTextRunPx}px, 절 머리 그림 없는 절 ${w2.sectionsWithoutHeadViz}/${w2.sections}, 그림 svg ${w2.vizCount.svg}·HTML ${w2.vizCount.html}`);
+    for (const f of result.failures) console.log(`  실패 ${route} ${f}`);
   }
   if (args.includes("--ledger")) {
     const { checkBookHeads } = await import("./check-book-heads.mjs");
@@ -250,6 +259,7 @@ if (progress) {
     }
   }
   for (const r of results) {
+    if (!r.widths["1440"] || !r.widths["390"]) continue;
     const a = r.widths["1440"], b = r.widths["390"];
     const old = rows.get(r.route);
     const beforeOf = (cell) => (cell ? cell.split("→")[0].trim() : null);

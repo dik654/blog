@@ -42,7 +42,7 @@ export default function MultiHeadLatentAttentionMechanicsArticle() {
             <Link to="/cs/ai/kv-cache-fundamentals#kv-shape">KV cache</Link> 는 decode 마다 과거 token 의 key·value 를 다시 계산하지 않으려고 들고 있는 상태다. 표준 multi-head attention 은 head 마다 독립된 key·value 를 저장하므로 head 수와 head 차원에 비례해 cache 가 커진다. <Link to="/cs/ai/kv-cache-fundamentals#kv-shape-sharing">GQA</Link> 는 head 를 묶어 이 크기를 줄이는 대신 공유된 head 만큼 표현력을 나눠 쓰는 셈이다.
           </p>
           <p>
-            MLA는 다른 축을 택한다. head별로 key·value를 따로 두는 대신 모든 head가 공유하는 저차원 latent 벡터 하나만 캐시하고, 필요할 때 head별 up- projection으로 복원하는 방식이다. 그런데 decode에서 매 step마다 이 복원을 다시 하면 압축한 의미가 없어지므로, DeepSeek-V2는 복원 행렬을 query·output 쪽으로 옮겨 접어 두는 방법을 함께 제시했다.
+            MLA는 다른 축을 택한다. 내용을 나타내는 키와 값은 모든 헤드가 공유하는 저차원 잠재 벡터 하나에 담는다. 필요할 때 차원을 늘리는 행렬을 곱해 헤드별 키와 값을 복원한다. 위치를 나타내는 키는 따로 저장한다. 그런데 decode에서 매 step마다 이 복원을 다시 하면 압축한 의미가 없어지므로, DeepSeek-V2는 복원 행렬을 query·output 쪽으로 옮겨 접어 두는 방법을 함께 제시했다.
           </p>
         </div>
         <CacheCellCountViz />

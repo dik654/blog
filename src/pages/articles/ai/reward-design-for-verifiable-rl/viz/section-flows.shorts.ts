@@ -10,17 +10,22 @@ const SLOTS = [
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
 /** 주인공에서 시작하는 한 길. 장면마다 그 장면의 상자만 끝에 더한다. */
-function chain(protagonist: string, scenes: readonly Scene[], zoom?: ShortDiagram["zoom"]) {
+function chain(protagonist: string, scenes: readonly Scene[], zoom?: ShortDiagram["zoom"], split = false) {
   const boxes: Box[] = [];
   return scenes.map(([label, title, subtitle, role, added, takeaway, narration]) => {
     boxes.push(...added);
     const nodes: ShortNode[] = [{ id: "n0", label: protagonist, role, x: C[0], y: R[0], tone: added.length ? "base" : "accent" }];
     boxes.forEach(([boxLabel, boxRole], i) => {
       const fresh = i >= boxes.length - added.length;
-      nodes.push({ id: `n${i + 1}`, label: boxLabel, role: boxRole, x: SLOTS[i][0], y: SLOTS[i][1], tone: fresh ? "accent" : "base" });
+      nodes.push({ id: `n${i + 1}`, label: boxLabel, role: boxRole, x: split ? C[i === 1 ? 0 : 1] : SLOTS[i][0], y: SLOTS[i][1], tone: fresh ? "accent" : "base" });
     });
-    const edges = boxes.map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` }));
-    const last = edges[edges.length - 1];
+    // 정답과 오답은 같은 표본을 나눈 두 집합이다. 양쪽에서 통과한 수를 합친다.
+    const edges = split
+      ? [{ from: "n0", to: "n1" }, { from: "n0", to: "n2" }]
+      : boxes.map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` }));
+    if (split && nodes.length >= 4) edges.push({ from: "n1", to: "n3" }, { from: "n2", to: "n3" });
+    if (split && nodes.length === 5) edges.push({ from: "n3", to: "n4" });
+    const active = split && nodes.length === 3 ? ["n1", "n2"] : [nodes[nodes.length - 1].id];
     const text = norm(takeaway + narration);
     return {
       label,
@@ -29,8 +34,8 @@ function chain(protagonist: string, scenes: readonly Scene[], zoom?: ShortDiagra
       diagram: {
         nodes,
         edges,
-        pulses: last ? [{ ...last, kind: "request" as const }] : [],
-        highlight: [nodes[nodes.length - 1].id],
+        pulses: edges.filter((edge) => active.includes(edge.to)).map((edge) => ({ ...edge, kind: "request" as const })),
+        highlight: active,
         ...(zoom ? { zoom } : {}),
       },
       takeaway,
@@ -46,10 +51,10 @@ export const RWD_OVERVIEW: ShortExplainerSpec = {
   tag: "1절 개요",
   question: "무엇을 세나?",
   scenes: chain("답 100개", [
-    ["표본", "정답 여부를 따로 확인한 답이 있다", "정답 40·오답 60", "정답 40·오답 60", [["정답 40", "따로 확인"], ["오답 60", "따로 확인"]], "**답 100개**의 정답 라벨을 먼저 둔다", "답 100개는 실제 정답 40개와 오답 60개다(가정)."],
-    ["통과", "채점기가 50개를 통과시킨다", "38과 12", "통과 50", [["통과 50", "정답38+오답12"]], "**통과 50**에는 오답 12개가 섞인다", "정답 38개와 오답 12개가 통과 50을 이룬다."],
+    ["표본", "정답 여부를 따로 확인한 답이 있다", "정답 40·오답 60", "정답 40·오답 60", [["정답 40", "38개 통과"], ["오답 60", "12개 통과"]], "**답 100개**의 정답 라벨을 먼저 둔다", "답 100개는 실제 정답 40개와 오답 60개다(가정)."],
+    ["통과", "채점기가 50개를 통과시킨다", "38과 12", "통과 50", [["통과 50", "정답38+오답12"]], "**통과 50**에는 오답 12개가 섞인다", "정답 40개 중 38개와 오답 60개 중 12개가 통과했다. 두 집단에서 통과한 수를 더하면 통과 50개다. 정답 2개와 오답 48개가 탈락했다."],
     ["추적", "이 결과가 학습 신호가 되는 길을 본다", "점수에서 정책까지", "점수 1", [["학습 신호", "점수를 강화"]], "**학습 신호**는 점수를 따라 만들어진다", "점수 1인 답은 학습 신호에서 강화되는 쪽이 된다. 오답이 섞여도 그렇다."],
-  ]),
+  ], undefined, true),
 };
 
 /* black-box */

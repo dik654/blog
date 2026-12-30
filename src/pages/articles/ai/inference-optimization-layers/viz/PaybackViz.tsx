@@ -56,7 +56,7 @@ export default function PaybackViz() {
               <circle cx={px(scene.day)} cy={py(pointUsd)} r={4} fill={fast ? "#d97706" : "#2563eb"} />
               {fast && <text x={px(18) + 8} y={py(COST) + 16} fontSize={12} fontWeight={700} fill="#d97706">18일에 도달</text>}
             </svg>
-            <dl className="mt-2 flex justify-between gap-x-2 whitespace-nowrap font-mono text-xs">
+            <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 font-mono text-xs tabular-nums sm:flex sm:justify-between">
               <div>
                 <dt className="text-muted-foreground">경과</dt>
                 <dd className="mt-0.5 font-bold">{scene.days}</dd>

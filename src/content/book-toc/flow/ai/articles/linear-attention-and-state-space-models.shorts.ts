@@ -23,7 +23,7 @@ const SLOTS = [
   { id: "s7", x: C[0], y: R[3] },
 ] as const;
 
-/** 토큰 기록(req)에서 시작해 s1→s2→…로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 기록을 그대로 두는 방법과 상태를 갱신하는 방법은 대안이다. 선형 어텐션과 SSM도 상태에서 갈라진다. */
 function scene(
   label: string,
   title: string,
@@ -39,7 +39,8 @@ function scene(
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  const parents = ["req", "req", "s2", "s3", "s2", "s4", "s6"];
+  const edges = steps.map((_, i) => ({ from: parents[i], to: SLOTS[i].id }));
   const last = SLOTS[steps.length - 1].id;
   return {
     label,
@@ -48,7 +49,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: (steps.length === 2 ? edges : edges.slice(-1)).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
       highlight: steps.length === 2 ? [SLOTS[0].id, last] : [last],
     },
@@ -61,26 +62,26 @@ function scene(
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-linear-ssm",
   tag: "선형·SSM",
-  question: "긴 기록을 어떻게 state로 줄일까?",
+  question: "토큰이 늘어도 기록을 담는 공간을 일정하게 유지하려면?",
   scenes: [
     scene(
       "기록 대 state",
-      "토큰 기록 32 MiB를 고정 state 64 KiB로 바꾼다",
-      "1절 · 기록 대신 state",
+      "65,536개 토큰의 기록과 고정 크기의 상태를 비교한다",
+      "1절 · 같은 128차원 헤드 하나를 기준으로",
       "64K 토큰",
-      [["어텐션 KV", "32 MiB 자람", "muted"], ["고정 state", "64 KiB 고정"]],
-      "길이와 무관한 **고정 state**가 KV 기록을 대신한다",
-      "토큰 기록을 어텐션 KV로 그대로 남기면 d=128, 64K 토큰에서 32 MiB로 자란다. 같은 기록을 고정 state에 미리 눌러 담으면 64 KiB이고 문맥이 길어져도 변하지 않는다. 두 값의 비는 512배다.",
+      [["어텐션 KV", "16비트 32 MiB", "muted"], ["고정 state", "32비트 64 KiB"]],
+      "**어텐션 KV**는 32 MiB이고 선형 어텐션의 **고정 state**는 64 KiB다",
+      "토큰 기록을 키와 값으로 남길 때는 한 토큰에 128개씩 두 벌이 필요하다. 한 값에 2바이트를 쓰면 65,536개 토큰의 어텐션 KV는 32 MiB다. 선형 어텐션에서 갱신하는 고정 state는 128×128개에 각각 4바이트를 써서 64 KiB다. 이 예에서 두 저장량의 비는 512배다.",
       ["토큰 기록", "어텐션 KV", "고정 state"],
     ),
     scene(
       "묶는 순서",
-      "φ(K)ᵀV를 먼저 묶으면 O(n²)가 O(n)이 된다",
-      "2절 · kernel feature map",
+      "φ(K)ᵀV를 먼저 구하면 토큰 수에 비례해 계산이 늘어난다",
+      "2절 · 특징의 차원을 고정한 선형 어텐션",
       "key·value",
-      [["어텐션 KV", "32 MiB 자람", "muted"], ["고정 state", "64 KiB 고정", "muted"], ["φ(K)ᵀV", "128×128 묶음"]],
+      [["어텐션 KV", "16비트 32 MiB", "muted"], ["고정 state", "32비트 64 KiB", "muted"], ["φ(K)ᵀV", "128×128 묶음"]],
       "**φ(K)ᵀV**를 먼저 묶으면 query는 묶음 하나만 읽는다",
-      "key와 value를 먼저 묶은 φ(K)ᵀV는 128×128, 곧 원소 16,384개다. query는 이 묶음 하나만 읽으면 되므로 비용이 O(n²)에서 O(n)으로 줄고, 토큰이 늘어도 묶음의 크기는 같다.",
+      "키의 특징과 값을 먼저 묶어 φ(K)ᵀV를 만든다. 이 예에서 행렬의 크기는 128×128이고 원소는 16,384개다. 각 질의는 이 행렬을 읽는다. 특징과 값의 차원을 고정하면 길이 n의 전체 계산량이 일반적인 어텐션의 O(n²)에서 O(n)으로 줄어든다.",
       ["φ(K)ᵀV"],
     ),
     scene(
@@ -88,19 +89,19 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "토큰마다 rank-1 항 하나를 더해 state를 갱신한다",
       "3절 · recurrent state",
       "토큰 하나씩",
-      [["어텐션 KV", "32 MiB 자람", "muted"], ["고정 state", "64 KiB 고정", "muted"], ["φ(K)ᵀV", "128×128 묶음", "muted"], ["rank-1 항", "토큰마다 더함"]],
+      [["어텐션 KV", "16비트 32 MiB", "muted"], ["고정 state", "32비트 64 KiB", "muted"], ["φ(K)ᵀV", "128×128 묶음", "muted"], ["rank-1 항", "토큰마다 더함"]],
       "**rank-1 항**만 더하므로 state 크기가 그대로다",
       "토큰마다 rank-1 항 하나를 d×d state에 더해 누적하고, 현재 query로 그 state를 읽어 출력을 얻는다. state는 64 KiB로 그대로이고, 전체 시퀀스를 처리하는 시간은 토큰 수 n에 비례한다.",
       ["rank-1 항"],
     ),
     scene(
       "SSM",
-      "SSM은 같은 recurrence를 행렬-벡터 곱으로 일반화한다",
+      "상태 공간 모델도 새 입력을 받아 이전 상태를 갱신한다",
       "4절 · S4와 Mamba",
       "입력 u_t",
-      [["어텐션 KV", "32 MiB 자람", "muted"], ["고정 state", "64 KiB 고정", "muted"], ["φ(K)ᵀV", "128×128 묶음", "muted"], ["rank-1 항", "토큰마다 더함", "muted"], ["SSM·Mamba", "행렬-벡터 곱"]],
-      "**SSM**은 갱신을 행렬과 벡터의 곱으로 일반화한다",
-      "SSM·Mamba 계열은 같은 recurrence를 행렬과 벡터의 곱으로 일반화한다. S4는 A, B, C를 추론 중 고정해 convolution으로 계산하고, Mamba는 Δ를 입력의 함수로 만들어 중요한 토큰만 state에 강하게 반영한다.",
+      [["어텐션 KV", "16비트 32 MiB", "muted"], ["고정 state", "32비트 64 KiB", "muted"], ["φ(K)ᵀV", "128×128 묶음", "muted"], ["rank-1 항", "토큰마다 더함", "muted"], ["SSM·Mamba", "행렬-벡터 곱"]],
+      "**SSM**은 이전 상태와 새 입력으로 다음 상태를 구한다",
+      "앞에서는 키와 값의 곱을 더해 상태를 갱신했다. 이번에는 상태 공간 모델을 살펴본다. SSM·Mamba 계열에서는 행렬과 벡터의 곱으로 상태를 갱신한다. S4는 추론할 때 A, B, C가 고정돼 합성곱으로 계산할 수 있다. Mamba는 입력에 따라 Δ가 달라져 각 토큰을 상태에 반영하는 정도를 조절한다.",
       ["SSM·Mamba"],
     ),
     scene(
@@ -108,19 +109,19 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "사실이 용량 d를 넘으면 값이 겹쳐 써진다",
       "5절 · 검색과 압축의 교환",
       "사실이 많음",
-      [["어텐션 KV", "32 MiB 자람", "muted"], ["고정 state", "64 KiB 고정", "muted"], ["φ(K)ᵀV", "128×128 묶음", "muted"], ["rank-1 항", "토큰마다 더함", "muted"], ["SSM·Mamba", "행렬-벡터 곱", "muted"], ["용량 d", "연관 약 128개", "warn"]],
+      [["어텐션 KV", "16비트 32 MiB", "muted"], ["고정 state", "32비트 64 KiB", "muted"], ["φ(K)ᵀV", "128×128 묶음", "muted"], ["rank-1 항", "토큰마다 더함", "muted"], ["SSM·Mamba", "행렬-벡터 곱", "muted"], ["용량 d", "연관 약 128개", "warn"]],
       "**용량 d**를 넘는 사실은 서로 겹쳐 써진다",
       "d=128이면 간섭 없이 꺼낼 수 있는 연관은 대략 128개다. 16,384는 state가 담는 값의 개수이지 연관의 수가 아니다. 사실이 용량 d를 넘으면 값이 섞여 검색이 부정확해지고, full attention은 기록을 그대로 두어 이런 겹침이 없다.",
       ["용량 d"],
     ),
     scene(
       "hybrid",
-      "32층 중 4층만 attention으로 남기면 KV가 약 8배 줄어든다",
-      "6절 · 압축과 정확한 기록의 혼합",
+      "32층 가운데 4층에만 토큰별 기록을 남기면 총량이 약 130 MiB다",
+      "6절 · 토큰별 기록과 고정 크기 상태를 합친다",
       "32층",
-      [["어텐션 KV", "32 MiB 자람", "muted"], ["고정 state", "64 KiB 고정", "muted"], ["φ(K)ᵀV", "128×128 묶음", "muted"], ["rank-1 항", "토큰마다 더함", "muted"], ["SSM·Mamba", "행렬-벡터 곱", "muted"], ["용량 d", "연관 약 128개", "muted"], ["hybrid", "32층 중 4층"]],
-      "소수 층의 **hybrid**가 정확한 검색 통로를 남긴다",
-      "대부분의 층을 압축하고 attention을 8분의 1인 4층만 남기면, 전부 attention일 때 1 GiB인 KV가 약 130 MiB로 약 8배 줄어든다. 남은 attention 층이 정확한 검색 통로를 맡고, 검색 성능이 얼마나 유지되는지는 이 글에서 측정하지 않았다.",
+      [["어텐션 KV", "16비트 32 MiB", "muted"], ["고정 state", "32비트 64 KiB", "muted"], ["φ(K)ᵀV", "128×128 묶음", "muted"], ["rank-1 항", "토큰마다 더함", "muted"], ["SSM·Mamba", "행렬-벡터 곱", "muted"], ["용량 d", "연관 약 128개", "muted"], ["hybrid", "32층 중 4층"]],
+      "**hybrid** 구성은 기록 128 MiB와 상태 1.75 MiB를 함께 쓴다",
+      "각 층의 헤드 하나씩만 비교한다. 32층 모두 토큰별 기록을 남기면 1 GiB다. 4층에만 남기는 hybrid 구성의 기록은 4×32 MiB다. 나머지 28층에 드는 상태 28×64 KiB를 더하면 129.75 MiB다. 원래의 약 8분의 1이다. 남은 네 층은 토큰별 기록을 검색할 수 있다. 검색 성능이 얼마나 유지되는지는 이 예에서 측정하지 않았다.",
       ["hybrid"],
     ),
   ],

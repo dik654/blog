@@ -1343,7 +1343,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "trace",
-    "title": "7. 세 행렬에 같은 입력을 넣어 (2.268941,0)을 만든다"
+    "title": "7. 두 경로의 값을 곱하고 마지막 행렬로 섞어 (2.268941, 0)을 구한다"
   },
   {
     "id": "gelu-silu",

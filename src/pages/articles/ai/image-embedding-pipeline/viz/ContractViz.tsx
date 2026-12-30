@@ -19,6 +19,30 @@ const MUTED = "#94a3b8";
 
 const FIELDS = ["백본·체크포인트", "전처리 설정", "풀링 방식", "정규화 여부"];
 
+function CompactContract({ step, mismatch }: { step: number; mismatch: number }) {
+  return (
+    <div className="space-y-1">
+      <div className="grid grid-cols-[1fr_3rem_3rem] items-center text-center text-xs text-muted-foreground">
+        <span className="text-left">확인할 설정</span><span>색인</span><span>질의</span>
+      </div>
+      {FIELDS.map((name, i) => (
+        <div key={name} className="grid grid-cols-[1fr_3rem_3rem] items-center border-t border-border py-1 text-center">
+          <span className="break-keep text-left">{name}</span>
+          <svg viewBox="0 0 48 20" role="img" aria-label={name + " 기준값"} className="h-5 w-full">
+            {Array.from({ length: 5 }, (_, k) => (
+              <rect key={k} x={7 + 7 * k} y={3} width={5} height={14} fill={OKC} fillOpacity={((i + 2) * (k + 3)) % 7 < 3 ? 0.3 : 1} />
+            ))}
+          </svg>
+          <span className={i === mismatch ? "font-bold underline underline-offset-2" : "text-muted-foreground"}>
+            {!step ? "–" : i === mismatch ? "다름" : "같음"}
+          </span>
+        </div>
+      ))}
+      <p className="pt-2 text-center font-bold">{["색인에 네 설정을 기록", "모든 설정이 일치", "바뀐 항목을 다시 계산", "모든 벡터를 다시 계산"][step]}</p>
+    </div>
+  );
+}
+
 export default function ContractViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
   const step = scenes.active;
@@ -26,9 +50,9 @@ export default function ContractViz() {
   return (
     <VizFrame
       eyebrow="파이프라인 지문"
-      title="차원이 같다고 같은 공간은 아니다"
+      title="색인과 질의에 같은 설정을 썼는지 확인한다"
       description="색인 경로와 질의 경로의 네 항목을 나란히 놓고 비교한다."
-      note="지문이 어긋나도 코드는 오류를 내지 않으므로 검사를 따로 둬야 한다."
+      note="설정이 달라도 계산은 끝날 수 있다. 두 경로의 설정을 따로 비교한다."
     >
       <div
         id={scenes.playbackId}
@@ -43,7 +67,7 @@ export default function ContractViz() {
         <div data-viz-live-only className="flex min-h-[23rem] flex-col justify-center">
           <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <WideSvgViewport>
+          <WideSvgViewport compact={<CompactContract step={step} mismatch={mismatch} />}>
           <svg viewBox="0 0 480 200" className="mobile-readable-svg w-full max-w-none sm:max-w-2xl">
             <text x={24} y={30} fontSize={9} fontWeight={700} fill={MUTED}>
               색인 경로

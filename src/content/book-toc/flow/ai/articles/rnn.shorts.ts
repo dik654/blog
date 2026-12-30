@@ -48,7 +48,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "둘째 입력",
       title: "0을 넣어도 둘째 상태가 0으로 돌아가지는 않는다",
-      subtitle: "2절 · 첫 상태에 0.8을 곱한 값이 남는다",
+      subtitle: "2절 · 첫 상태에 0.8을 곱한 뒤 tanh를 적용한다",
       diagram: update(2),
       takeaway: "첫 상태가 남아 **둘째 상태**는 약 0.354가 된다",
       narration: "둘째 입력 0에 0.5를 곱하면 0이다. 첫 상태에 0.8을 곱한 값은 약 0.370이다. 이 값에 tanh를 적용하면 둘째 상태는 약 0.354다.",
@@ -60,7 +60,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "3절 · 세 시점의 계산을 순서대로 펼친다",
       diagram: update(3),
       takeaway: "**가중치 한 벌**로 세 번 계산해 셋째 상태를 얻는다",
-      narration: "셋째 입력 1은 첫 입력과 같다. 이번에는 둘째 상태에 0.8을 곱하고 0.5를 더해서 합이 약 0.783이다. 셋째 상태는 약 0.654가 된다.",
+      narration: "셋째 입력 1은 첫 입력과 같다. 이번에는 둘째 상태에 0.8을 곱하고 0.5를 더해 합이 약 0.783이다. 여기에 tanh를 적용해 약 0.654를 얻는다. 셀을 세 번 불러도 가중치 한 벌을 그대로 쓴다.",
       mentions: ["가중치 한 벌", "셋째 입력 1", "둘째 상태", "셋째 상태"],
     },
   ],

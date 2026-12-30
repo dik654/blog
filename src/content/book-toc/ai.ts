@@ -42,7 +42,7 @@ export const AI_BOOK: CategoryBook = {
   category: "ai",
   title: "AI 목차",
   description:
-    "네 권으로 나눴습니다. 권마다 처음부터 읽어도 되고, 장 머리의 ‘이 장을 읽기 전에’를 보고 필요한 장으로 바로 들어가도 됩니다.",
+    "AI 이론부터 모델을 만들고 서비스에서 쓰는 방법까지 네 권에 나눠 담았다. 각 권의 처음부터 읽거나 ‘이 장을 읽기 전에’에 나온 내용을 확인하고 필요한 장부터 읽을 수 있다.",
   goals: [
     { goal: "모델이 어떻게 계산하고 배우는지 잡고 싶다", volume: "theory" },
     { goal: "모델을 서버에 올려 돌리고 싶다", volume: "inference" },
@@ -55,10 +55,10 @@ export const AI_BOOK: CategoryBook = {
       title: "AI 이론",
       question: "모델은 어떻게 배우고, 토큰 하나를 어떻게 계산하나?",
       howToRead: [
-        "처음이면 1부부터 읽습니다. 모델이 하는 일을 먼저 보고, 그 계산이 왜 되는지는 2부에서 채웁니다.",
-        "수식이 익숙하면 2부는 건너뛰고 3부(트랜스포머)로 갑니다. 막히는 수식이 나오면 그때 2부의 해당 장만 봅니다.",
-        "서버에 올리는 일만 필요하면 1부 1장까지 읽고 2권으로 넘어가도 됩니다.",
-        "6부는 순서가 없습니다. 생성 모델·비전·순환 신경망처럼 필요한 주제만 골라 읽습니다.",
+        "처음에는 1부에서 모델이 어떤 계산을 하는지 본다. 그 계산이 왜 통하는지는 2부에서 살펴본다.",
+        "수식에 익숙하면 3부의 트랜스포머부터 읽고, 낯선 수식이 나올 때 2부의 해당 장을 찾아본다.",
+        "모델을 서버에서 실행하는 게 목적이라면 1부 1장을 읽은 뒤 2권으로 넘어가도 된다.",
+        "6부는 생성 모델이나 비전, 순환 신경망처럼 관심 있는 주제부터 골라 읽는다.",
       ],
       guides: [
         { kind: "article", route: "ai/llm-token-big-picture", label: "큰 그림: 토큰 하나가 나오기까지" },
@@ -68,14 +68,14 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "theory-what",
           title: "모델이 하는 일을 먼저 본다",
-          summary: "글자가 번호가 되고, 벡터가 되고, 다음 토큰 하나가 뽑히기까지를 한 번 따라갑니다.",
+          summary: "문장을 토큰 번호로 바꾸고 각 번호에 맞는 벡터를 찾는다. 모델은 이 벡터를 바탕으로 다음 토큰 하나를 고른다.",
           chapters: [
             {
               id: "token-to-next-token",
               title: "토큰 하나가 나오기까지",
               summary: "문장이 토큰 번호로 바뀌고 모델이 다음 토큰을 고르는 전체 흐름",
               opening: "big-picture",
-              skipIf: "토큰화, logit, temperature가 무엇을 바꾸는지 설명할 수 있다면 건너뜁니다.",
+              skipIf: "토큰화로 문장이 어떻게 나뉘고 로짓과 온도가 다음 토큰의 확률에 어떤 영향을 주는지 설명할 수 있으면 이 장을 건너뛰어도 된다.",
               source: list(
                 ["llm-token-big-picture", "tokenizer", "llm-sampling-strategies"],
                 ["text-unicode-encoding"],
@@ -86,7 +86,7 @@ export const AI_BOOK: CategoryBook = {
               title: "단어를 벡터로 바꾼다",
               summary: "토큰 번호가 의미를 담은 숫자 행이 되는 과정",
               requires: ["token-to-next-token"],
-              skipIf: "임베딩 표에서 행을 읽는다는 말과 벡터 사이 내적의 뜻을 안다면 건너뜁니다.",
+              skipIf: "임베딩 표에서 어느 행을 읽는지, 두 벡터의 내적이 무엇을 뜻하는지 알면 이 장을 건너뛰어도 된다.",
               source: list(
                 ["word2vec", "distributional-semantics"],
                 [
@@ -101,14 +101,14 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "theory-why",
           title: "그 계산이 왜 되는가",
-          summary: "학습 한 바퀴를 먼저 보고, 거기에 필요한 최소한의 수학과 신경망·최적화를 채웁니다.",
+          summary: "모델이 한 번 학습하는 과정을 먼저 본다. 이어서 신경망이 오차를 계산하고 가중치를 조정하는 데 필요한 수학을 익힌다.",
           chapters: [
             {
               id: "learning-loop",
               title: "학습 한 바퀴",
               summary: "예측하고, 틀린 만큼 재고, 매개변수를 고치는 한 스텝",
               opening: "big-picture",
-              skipIf: "손실, 기울기, 검증 데이터의 역할을 구분할 수 있다면 건너뜁니다.",
+              skipIf: "학습할 때 손실과 기울기를 어디에 쓰고 검증 데이터로 무엇을 확인하는지 알면 이 장을 건너뛰어도 된다.",
               source: list([
                 "deep-learning-overview",
                 "supervised-learning-loop",
@@ -119,7 +119,7 @@ export const AI_BOOK: CategoryBook = {
               id: "linear-algebra",
               title: "벡터와 행렬",
               summary: "내적·노름·행렬 곱처럼 수식을 읽는 데 필요한 최소 선형대수",
-              skipIf: "내적과 행렬 곱을 손으로 계산할 수 있다면 건너뜁니다.",
+              skipIf: "두 벡터의 내적과 행렬 곱을 손으로 계산할 수 있으면 이 장을 건너뛰어도 된다.",
               source: list(
                 ["math-vectors-inner-products", "math-matrices-svd"],
                 ["math-high-dimensional-geometry", "math-numerical-precision-stability"],
@@ -130,7 +130,7 @@ export const AI_BOOK: CategoryBook = {
               title: "변화율과 기울기",
               summary: "함수 합성, 미분, 여러 입력의 기울기를 한 줄로 잇기",
               requires: ["linear-algebra"],
-              skipIf: "연쇄 법칙과 gradient의 뜻을 안다면 건너뜁니다.",
+              skipIf: "연쇄 법칙과 기울기 벡터의 뜻을 알면 이 장을 건너뛰어도 된다.",
               source: list([
                 "math-functions-composition",
                 "math-functions-derivatives-gradients",
@@ -142,7 +142,7 @@ export const AI_BOOK: CategoryBook = {
               title: "확률과 로그",
               summary: "로그, 조건부 확률, 기댓값, 분산으로 손실 식을 읽기",
               requires: ["linear-algebra", "derivatives"],
-              skipIf: "기댓값과 분산, 로그 확률의 합을 다룰 수 있다면 건너뜁니다.",
+              skipIf: "기댓값과 분산을 구하고 로그 확률을 더하는 계산에 익숙하면 이 장을 건너뛰어도 된다.",
               source: list([
                 "math-exponents-logarithms",
                 "math-probability-expectation-variance",
@@ -155,7 +155,7 @@ export const AI_BOOK: CategoryBook = {
               title: "신경망과 역전파",
               summary: "층을 쌓아 예측을 만들고, 손실에서 거꾸로 기울기를 보내는 계산",
               requires: ["learning-loop", "derivatives", "probability"],
-              skipIf: "softmax와 교차 엔트로피, 역전파 한 스텝을 설명할 수 있다면 건너뜁니다.",
+              skipIf: "소프트맥스와 교차 엔트로피를 거쳐 역전파로 기울기를 구하는 과정을 설명할 수 있으면 이 장을 건너뛰어도 된다.",
               source: list(
                 [
                   "perceptron",
@@ -174,7 +174,7 @@ export const AI_BOOK: CategoryBook = {
               title: "최적화",
               summary: "기울기를 실제 갱신으로 바꾸는 규칙과 학습 메모리",
               requires: ["neural-networks"],
-              skipIf: "SGD와 Adam의 차이, 학습 때 메모리가 늘어나는 이유를 안다면 건너뜁니다.",
+              skipIf: "SGD와 Adam의 차이와 학습 중 메모리 사용량이 늘어나는 이유를 알면 이 장을 건너뛰어도 된다.",
               source: list(
                 ["optimizers", "momentum-optimizer", "adam-optimizer", "training-memory-budget"],
                 [
@@ -190,7 +190,7 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "theory-transformer",
           title: "트랜스포머를 뜯어 본다",
-          summary: "어텐션 한 층에서 시작해 블록을 이루는 부품을 하나씩 봅니다.",
+          summary: "어텐션 한 층의 계산부터 시작해 트랜스포머 블록을 이루는 각 부분의 역할을 살펴본다.",
           chapters: [
             {
               id: "attention-transformer",
@@ -198,7 +198,7 @@ export const AI_BOOK: CategoryBook = {
               summary: "각 토큰이 다른 토큰을 얼마나 볼지 정하는 계산과 그것을 쌓은 구조",
               opening: "big-picture",
               requires: ["word-vectors", "neural-networks"],
-              skipIf: "Query·Key·Value와 self-attention 한 층을 그릴 수 있다면 건너뜁니다.",
+              skipIf: "질의와 키로 가중치를 구하고 그 가중치로 값을 합치는 셀프 어텐션 한 층을 그릴 수 있으면 이 장을 건너뛰어도 된다.",
               source: list(["attention-theory", "transformer-architecture"]),
             },
             {
@@ -235,7 +235,7 @@ export const AI_BOOK: CategoryBook = {
               summary: "사전학습부터 미세조정까지 단계가 나뉘는 이유와 예시로 가르치는 법",
               opening: "big-picture",
               requires: ["learning-loop", "attention-transformer"],
-              skipIf: "사전학습과 미세조정이 무엇을 바꾸는지 구분할 수 있다면 건너뜁니다.",
+              skipIf: "사전학습과 미세조정이 각각 모델의 무엇을 바꾸는지 설명할 수 있으면 이 장을 건너뛰어도 된다.",
               source: list(
                 ["llm-training-stages", "supervised-fine-tuning"],
                 [
@@ -346,7 +346,7 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "theory-branches",
           title: "필요할 때 읽는 주제",
-          summary: "순서가 없습니다. 배경이 궁금하거나 다른 분야로 넓힐 때 골라 읽습니다.",
+          summary: "앞 장의 배경이 궁금하거나 다른 분야에 모델을 적용해 보고 싶을 때 필요한 장부터 골라 읽는다.",
           chapters: [
             {
               id: "recurrent-models",
@@ -471,7 +471,7 @@ export const AI_BOOK: CategoryBook = {
               summary: "사진 여러 장에서 카메라 자리와 깊이를 되찾고, 돌아다닐 수 있는 장면으로 저장하는 방법들",
               opening: "big-picture",
               requires: ["neural-networks", "vision"],
-              skipIf: "삼각측량으로 깊이가 나오는 이유와, NeRF와 가우시안 스플래팅이 무엇을 저장하는지 설명할 수 있다면 건너뜁니다.",
+              skipIf: "삼각측량으로 깊이를 구하는 원리와 NeRF, 가우시안 스플래팅이 각각 저장하는 정보를 설명할 수 있으면 이 장을 건너뛰어도 된다.",
               source: list([
                 "scene-3d-big-picture",
                 "camera-geometry-triangulation",
@@ -522,9 +522,9 @@ export const AI_BOOK: CategoryBook = {
       title: "추론 인프라",
       question: "만든 모델을 어떻게 돌려서 응답을 내보내나?",
       howToRead: [
-        "처음이면 지도에서 요청이 지나는 칸을 훑고 1장부터 읽습니다. 1장은 띄우고, 재고, 판단하는 실무 순서입니다.",
-        "모델 안쪽 계산이 낯설면 1권 1장(토큰 하나가 나오기까지)만 먼저 봅니다. 1권을 다 읽을 필요는 없습니다.",
-        "장비를 들이거나 클러스터를 짓는 일이면 3부로 바로 갑니다. 3부와 4부 일부는 GPU 카테고리의 글입니다.",
+        "먼저 지도에서 요청 하나가 지나가는 경로를 살펴본다. 1장에서는 모델을 실행하고 성능을 잰 뒤 그 결과로 서버가 감당할 부하를 판단한다.",
+        "모델 안에서 무슨 일이 일어나는지 낯설다면 1권 1장 ‘토큰 하나가 나오기까지’를 먼저 읽으면 된다.",
+        "장비를 고르거나 클러스터를 구축할 때는 3부부터 읽는다. 3부와 4부의 일부 장은 GPU 분야의 글로 이어진다.",
       ],
       guides: [
         { kind: "page", path: "/cs/ai/map", label: "지도: AI 추론 인프라 큰 그림" },
@@ -534,7 +534,7 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "inference-one-server",
           title: "서버 한 대에서 띄우고 잰다",
-          summary: "먼저 띄워서 재 보고, 그 숫자가 왜 그렇게 나오는지 안으로 들어갑니다.",
+          summary: "모델을 실행해 응답 시간을 재고, 서버 안에서 어느 작업이 그만큼의 시간을 썼는지 살펴본다.",
           chapters: [
             {
               id: "run-measure-size",
@@ -785,9 +785,9 @@ export const AI_BOOK: CategoryBook = {
       title: "에이전트",
       question: "모델에 도구와 실행 환경을 붙이면 무엇을 더 설계해야 하나?",
       howToRead: [
-        "처음이면 1장에서 도구 하나를 붙인 루프를 돌려 보고 2장까지 읽습니다. 모델 안쪽 계산은 몰라도 따라올 수 있습니다.",
-        "긴 작업에서 비용이 늘거나 품질이 떨어지면 2부(창 안에 무엇을 두나)로, 셸이나 외부 입력을 다루면 4부로 바로 갑니다.",
-        "장마다 붙은 사례는 실제 도구의 구현과 사용법입니다. 장의 본문을 읽은 뒤에 확인용으로 봅니다.",
+        "처음에는 1장에서 도구 하나를 연결해 에이전트가 작업을 반복하는 모습을 보고 2장까지 읽는다. 모델의 내부 계산은 몰라도 된다.",
+        "긴 작업에서 비용이 늘거나 품질이 떨어질 때는 2부에서 모델에 보여 줄 정보를 고르는 법을 본다. 셸이나 외부 입력을 다룬다면 4부부터 읽는다.",
+        "각 장의 본문을 읽은 뒤 실제 도구가 어떻게 작동하는지 사례에서 확인한다.",
       ],
       guides: [
         { kind: "article", route: "ai/agent-loop-foundations", label: "큰 그림: 에이전트 한 바퀴" },
@@ -803,7 +803,7 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "agents-loop",
           title: "루프를 돌려 본다",
-          summary: "도구 하나를 붙여 루프가 도는 것을 보고, 도구를 부르는 약속과 루프가 필요 없는 경우를 가립니다.",
+          summary: "에이전트가 도구를 호출해 결과를 받고 다음 행동을 정하는 과정을 따라간다. 한 번의 호출로 충분한 경우도 살펴본다.",
           chapters: [
             {
               id: "agent-loop",
@@ -892,7 +892,7 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "agents-capabilities",
           title: "능력을 붙인다",
-          summary: "남이 만든 도구를 연결하고, 절차를 꾸러미로 만들고, 일을 나눠 맡깁니다.",
+          summary: "외부 도구를 연결하고 자주 쓰는 절차를 다시 쓸 수 있게 정리한 뒤 여러 에이전트에게 일을 나눠 맡긴다.",
           chapters: [
             {
               id: "mcp",
@@ -967,7 +967,7 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "agents-operate",
           title: "오래 돌리고, 재고, 고친다",
-          summary: "긴 실행을 이어 붙이고, 좋아졌는지 재고, 실패를 증상에서 원인 층으로 좁힙니다.",
+          summary: "중간에 멈춘 작업을 이어 가고, 변경 전후의 결과를 비교한다. 실패했을 때는 증상을 단서로 어느 단계에서 문제가 생겼는지 찾는다.",
           chapters: [
             {
               id: "long-running",
@@ -1021,9 +1021,9 @@ export const AI_BOOK: CategoryBook = {
       title: "만들기·실전",
       question: "직접 만들고 데이터로 검증하면 무엇을 지켜야 하나?",
       howToRead: [
-        "처음이면 1부를 순서대로 읽습니다. 데이터를 읽고, 기준선을 세우고, 검증을 고정하는 순서입니다.",
-        "풀려는 과제가 정해져 있으면 2부에서 해당 장(표 데이터, 이미지, 임베딩)으로 바로 갑니다.",
-        "LLM을 제품에 붙이는 일이면 3부부터 읽어도 됩니다. 손실·최적화가 낯설면 1권 2부를 함께 봅니다.",
+        "1부에서는 데이터를 살펴보고 비교 기준을 정한 다음 검증 방법을 정한다. 처음이라면 장 순서대로 읽는다.",
+        "해결할 문제가 정해져 있으면 2부에서 표 데이터, 이미지, 임베딩 중 해당하는 장으로 바로 간다.",
+        "제품에 언어 모델을 붙이려면 3부부터 읽어도 된다. 손실과 최적화가 낯설면 1권 2부를 함께 본다.",
       ],
       guides: [
         { kind: "article", route: "ai/eda-workflow", label: "시작: 데이터를 처음 받았을 때" },
@@ -1033,7 +1033,7 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "build-data-to-model",
           title: "데이터에서 모델까지",
-          summary: "데이터를 읽고, 기준선을 세우고, 검증과 지표를 고정한 뒤 학습을 돌립니다.",
+          summary: "처음 받은 데이터를 살펴보고 기준 모델을 정한다. 검증 방법과 평가 지표를 고정한 뒤 학습을 시작한다.",
           chapters: [
             {
               id: "data-features",
@@ -1199,7 +1199,7 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "build-llm-product",
           title: "LLM을 제품에 붙인다",
-          summary: "문서를 찾아 답하게 하고, 작은 가중치로 맞추고, 호출을 운영합니다.",
+          summary: "모델이 문서를 찾아 근거를 붙여 답하도록 만든다. 이어서 가중치 일부를 조정하는 법과 서비스에서 모델을 호출하는 법을 살펴본다.",
           chapters: [
             {
               id: "rag",
@@ -1253,7 +1253,7 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "build-adapt",
           title: "공개 모델을 내 도메인에 맞춘다",
-          summary: "모델을 고르고, 자료를 모으고 걸러, 한 번 돌리고, 합격을 판정하는 절차를 한 사례로 따라갑니다.",
+          summary: "한 사례를 따라 모델을 고르고 학습 자료를 추린다. 한 차례 학습한 뒤 목표를 충족했는지 평가한다.",
           chapters: [
             {
               id: "adapt-decide",
@@ -1308,7 +1308,7 @@ export const AI_BOOK: CategoryBook = {
         {
           id: "build-ontology",
           title: "업무 데이터를 개체 모델로 올린다",
-          summary: "납기 지연 주문 하나로 결정에서 설계, 표에서 객체, 행위와 되쓰기까지 따라갑니다.",
+          summary: "납기가 늦어진 주문 한 건을 두고 어떤 결정을 내려야 하는지부터 정한다. 표의 행을 업무 객체로 바꾸고, 조치한 결과를 원래 시스템에 기록하는 과정까지 따라간다.",
           chapters: [
             {
               id: "ontology-walkthrough",

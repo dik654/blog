@@ -1,4 +1,4 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 import { withBranches } from "./chapter-branches.ts";
 
@@ -41,33 +41,38 @@ export const ALIGNMENT_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-alignment",
   tag: "13장 정렬",
   question: "사람이 남긴 비교 한 건을 어떻게 모델을 고치는 신호로 바꿀까?",
-  scenes: [
+  scenes: ([
     {
       label: "응답 쌍",
       title: "같은 질문의 두 응답 중 하나를 고른 비교가 학습 신호가 된다",
       subtitle: "장의 흐름: 비교에서 정책 갱신까지",
       diagram: scene(0, "A가 B보다 낫다"),
       takeaway: "**응답 쌍**의 비교가 모델을 고치는 신호로 바뀐다",
-      narration: "사전학습과 지도 미세조정만으로는 두 응답 중 어느 쪽이 나은지 정할 수 없다. 사람은 같은 질문에 대한 응답 A와 B를 보고 A가 낫다고 고른다. 이 장은 그 비교 한 건을 학습에 쓰는 두 길을 따라간다. RLHF는 비교를 점수로 압축한 뒤 정책을 고치고, DPO는 점수를 만들지 않고 정책의 확률 차이로 바로 손실을 만든다.",
+      narration: "같은 질문에 나온 두 답 가운데 사람이 A를 B보다 낫다고 골랐다. 이 응답 쌍을 학습에 쓰는 두 방법을 비교한다. 여기서 다룰 RLHF는 먼저 두 답에 점수를 매기는 법을 배운다. DPO는 별도 점수 모델을 훈련하지 않고, 각 답의 로그 확률이 기준 정책에 비해 얼마나 달라졌는지 비교한다.",
       mentions: ["응답 쌍", "RLHF", "DPO"],
     },
     {
       label: "RLHF",
-      title: "응답 쌍의 점수 차이 1.5가 선택 확률 0.82를 만들고 정책은 그 점수를 따라 고쳐진다",
+      title: "점수가 1.5 더 높은 답을 사람이 고를 확률을 약 0.82로 예측한다",
       subtitle: "13.1절 · 비교를 점수로 압축하고 정책을 반복 갱신하기",
       diagram: scene(1, "A가 B보다 낫다", "차이 1.5 → 0.82"),
       takeaway: "**RLHF**는 비교를 점수 모델로 압축한 뒤 정책을 반복해서 고친다",
-      narration: "응답마다 점수를 매기게 하기보다 두 응답 중 어느 쪽이 나은지 묻는 편이 기준을 맞추기 쉽다. 점수 모델은 선택된 응답 1.0과 밀려난 응답 −0.5의 차이 1.5를 시그모이드에 넣어 선택될 확률 0.82로 읽는다. 순서를 맞게 매기면 벌점이 0.20이고 거꾸로 매기면 1.70이다. 정책은 새로 만든 응답에 이 점수를 받되, 기준 정책에서 너무 멀어지면 감점을 받으며 갱신된다.",
+      narration: "사람이 고른 A에 1.0점, B에 −0.5점을 준다고 가정하자. 차이 1.5를 시그모이드에 넣으면 사람이 A를 더 좋게 볼 확률을 약 0.82로 예측한다. 이때 벌점은 약 0.20이고, 두 점수를 바꾸면 약 1.70이다. 여기서 다루는 RLHF는 이렇게 학습한 보상 모델로 새 응답을 채점한다. 기준 정책에서 멀어진 데 따른 감점도 반영해 정책을 고친다.",
       mentions: ["RLHF", "0.82"],
     },
     {
       label: "DPO",
-      title: "점수 모델 없이 선택·밀려난 응답의 확률 변화 차이 2.5로 손실 0.25를 만든다",
+      title: "두 답의 로그 확률 변화량이 2.5만큼 다르면 이 예의 손실은 약 0.25다",
       subtitle: "13.2절 · 정책과 기준 정책의 확률 비율에서 직접 학습하기",
       diagram: scene(2, "A가 B보다 낫다", "2.5 → 손실 0.25"),
-      takeaway: "**DPO**는 기준 정책 대비 확률 변화의 차이로 곧바로 손실을 만든다",
-      narration: "DPO는 점수 모델과 새 응답 생성을 빼고, 학습하는 정책이 두 응답에 준 확률을 고정한 기준 정책과 비교한다. 선택된 응답의 log-prob이 −42.0에서 −40.5로 1.5 올랐고 밀려난 응답은 −38.0에서 −39.0으로 1.0 내려갔으므로 차이는 2.5다. β 0.5를 곱한 1.25를 −log σ에 넣으면 손실은 0.25다. 비교에 담긴 오류는 점수 모델이 없어도 그대로 남아서 마지막에는 배포 행동을 다시 평가한다.",
+      takeaway: "**DPO**는 두 정책이 같은 응답 쌍에 부여한 로그 확률 네 개로 손실을 구한다",
+      narration: "기준 정책과 학습 중인 정책을 비교하자. 선택한 A의 로그 확률은 −42.0에서 −40.5로 1.5 올랐다. B는 −38.0에서 −39.0으로 1.0 내렸다. B의 로그 확률이 여전히 더 높지만 변화량을 비교하면 A가 2.5만큼 앞선다. DPO는 이 차이에 β=0.5를 곱한 1.25로 손실 −log σ(1.25)를 구한다. 약 0.25다. 비교에 오류가 섞일 수 있으므로 학습한 모델의 실제 응답도 평가한다.",
       mentions: ["DPO", "2.5", "0.25"],
     },
-  ].map(withBranches("alignment")),
+  ] satisfies ShortScene[]).map(withBranches("alignment")).map((scene) => {
+    // DPO를 볼 때는 응답 쌍에서 나온 점선 하나만 둔다. RLHF에서 내려온 점선과 DPO 화살표가 교차하지 않는다.
+    if (!scene.diagram.highlight?.includes("dpo")) return scene;
+    const edges = scene.diagram.edges?.filter((edge) => edge.from !== "rlhf" || edge.to !== "b1");
+    return { ...scene, diagram: { ...scene.diagram, edges } };
+  }),
 };

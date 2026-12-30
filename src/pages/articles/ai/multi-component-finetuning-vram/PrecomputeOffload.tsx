@@ -12,9 +12,8 @@ export default function PrecomputeOffload() {
       <ShortExplainer spec={PRECOMPUTE_HEAD_SHORT} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">
-          동결 부품의 출력은 학습이 진행돼도 변하지 않는다. 같은 이미지와 캡션이면 첫 스텝의 결과와 마지막
-          스텝의 결과가 같다. 그렇다면 학습을 시작하기 전에 전부 계산해 저장해 두고, 학습 중에는 그 부품을
-          아예 장치에서 내릴 수 있다.
+          같은 이미지와 캡션을 다시 넣을 때마다 동결한 부품의 출력이 같은지 확인한다. 전처리나 무작위 선택에 따라 결과가
+          달라지지 않는다면 학습 전에 출력을 계산해 저장하고, 학습 중에는 그 부품을 장치에서 내릴 수 있다.
         </p>
 
         <p className="leading-7">

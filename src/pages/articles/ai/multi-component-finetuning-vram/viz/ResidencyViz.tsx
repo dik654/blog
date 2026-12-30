@@ -3,12 +3,12 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: Overview.tsx — 추론과 학습의 상주 집합 차이 */
-const SCENES = ["추론: 순서대로 한 번", "추론: 내렸다 올리기 가능", "학습: 매 스텝 반복", "학습: 전부 상주"] as const;
+const SCENES = ["추론 순서", "잡음을 걷어 내는 동안", "매 학습 스텝의 계산", "세 부품을 함께 두는 경우"] as const;
 const NOTES = [
-  "부품을 차례로 한 번씩 쓰고 지나가며, 결과만 다음 부품으로 넘어간다.",
-  "필요할 때만 올리면 되므로 장치에 한 부품만 있어도 되고, 전송 시간은 한 번뿐이다.",
-  "학습은 같은 순서를 스텝마다 반복하므로 내렸다 올리면 그 비용이 스텝 수만큼 곱해진다.",
-  "그래서 전부 올려 둔 채 도는 것이 기본 구성이 되고, 학습하지 않는 부품도 여기에 포함된다.",
+  "문장 인코더가 조건을 만든다. 잡음 제거기를 여러 번 거친 잠재 표현을 디코더가 이미지로 바꾼다.",
+  "문장 임베딩을 보관하고 문장 인코더를 내린다. 잡음 제거기는 이 단계가 끝날 때까지 장치에 둔다.",
+  "학습에서는 문장 인코더와 오토인코더가 각각 조건과 잠재 표현을 만든다. 잡음 제거기는 이 조건과 잡음을 섞은 잠재 표현을 받는다.",
+  "매 스텝 부품을 내렸다 올리면 전송 비용이 쌓인다. 이 예에서는 학습하지 않는 두 부품까지 장치에 함께 둔다.",
 ] as const;
 
 const ENC = "#8b5cf6";
@@ -19,13 +19,14 @@ const WARN = "#ef4444";
 
 const PARTS = [
   { name: "문장 인코더", color: ENC },
-  { name: "이미지 압축·복원기", color: VAE },
-  { name: "잡음 복원기", color: DEN },
+  { name: "잡음 제거기", color: DEN },
+  { name: "오토인코더", color: VAE },
 ];
 
 export default function ResidencyViz() {
   const scenes = useAnimatedScenes(SCENES.length, 2600);
   const step = scenes.active;
+  const parts = step < 2 ? PARTS : [PARTS[0], PARTS[2], PARTS[1]];
   return (
     <VizFrame
       eyebrow="상주 집합"
@@ -47,17 +48,17 @@ export default function ResidencyViz() {
           <p className="text-[11px] font-black text-primary">장면 {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
           <div className="mt-4 space-y-2 sm:hidden">
-            {PARTS.map((part, index) => {
+            {parts.map((part, index) => {
               const resident = step < 2 ? (step === 0 ? true : index === 1) : true;
               return <div key={part.name} className="flex items-center justify-between border-b border-border py-2 text-sm"><strong>{part.name}</strong><span className={resident ? "text-primary" : "text-muted-foreground"}>{resident ? "장치에 상주" : "필요할 때 올림"}</span></div>;
             })}
-            <p className="pt-2 text-xs leading-5 text-muted-foreground">{step >= 2 ? "같은 순서를 매 학습 스텝마다 반복하므로 세 부품을 함께 둔다." : "추론은 부품을 차례로 한 번씩 사용한다."}</p>
+            <p className="pt-2 text-xs leading-5 text-muted-foreground">{step >= 2 ? "매 스텝 세 부품을 다시 쓰므로 장치에 함께 둔다." : "추론에서는 잡음을 여러 번 걷어 낸 뒤 이미지를 복원한다."}</p>
           </div>
-          <svg viewBox="0 0 480 200" className="mt-4 hidden w-full max-w-2xl sm:block">
+          <svg viewBox="0 0 480 200" role="img" aria-label={SCENES[step]} className="mt-4 hidden w-full max-w-2xl sm:block">
             <text x={20} y={30} fontSize={9} fontWeight={700} fill={step < 2 ? OFF : WARN}>
               {step < 2 ? "추론" : "학습 (매 스텝)"}
             </text>
-            {PARTS.map((p, i) => {
+            {parts.map((p, i) => {
               const resident = step < 2 ? (step === 0 ? true : i === 1) : true;
               return (
                 <g key={p.name}>
@@ -85,15 +86,15 @@ export default function ResidencyViz() {
 
             {step >= 2 && (
               <g>
-                <path d="M 420 88 L 440 88 L 440 112 L 40 112 L 40 88" fill="none" stroke={WARN} strokeWidth={1} strokeDasharray="4 3" />
+                <path d="M 380 88 L 380 112 L 40 112 L 40 88" fill="none" stroke={WARN} strokeWidth={1} strokeDasharray="4 3" />
                 <text x={240} y={128} textAnchor="middle" fontSize={9} fontWeight={700} fill={WARN}>
-                  같은 순서를 스텝마다 반복
+                  세 부품의 계산을 매 스텝 반복
                 </text>
               </g>
             )}
             {step === 1 && (
               <text x={24} y={116} fontSize={9} fill={OFF}>
-                한 번만 쓰므로 필요할 때 올리면 된다
+                잡음 제거기를 여러 번 쓰는 동안 다른 두 부품을 내릴 수 있다
               </text>
             )}
             {step === 3 && (

@@ -4,7 +4,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 절 머리 그림 4개(장면 3개씩): data-contract, response-loss, teacher-forcing, evaluation.
  * overview는 SftBoundaryViz, packing은 PackingAttentionViz가 h2 바로 아래에서 절 전체를 보인다.
- * 같은 길(왼쪽 위 → 오른쪽 위 → 오른쪽 아래 → 왼쪽 아래)에 상자를 하나씩 더해 가는 형식이다.
+ * 학습과 추론의 차이는 정답 prefix와 생성 prefix를 나란히 놓고 비교한다.
  * 값은 본문에 있는 것만 쓴다: mask 0·1, token 평균 0.2와 답 평균 1.0(짧은 답 loss 2 · 긴 답 token 9개 loss 0).
  */
 const SLOTS = [
@@ -22,7 +22,7 @@ type Beat = readonly [use: number, label: string, title: string, subtitle: strin
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[]): Omit<ShortExplainerSpec, "id"> {
+function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[], comparePrefixes = false): Omit<ShortExplainerSpec, "id"> {
   let before = 0;
   return {
     tag,
@@ -36,10 +36,14 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
         y: SLOTS[i].y,
         tone: tone ?? (i === use - 1 ? "accent" : "base"),
       }));
+      const links = comparePrefixes
+        ? [[0, 1], [0, 3], [2, 3], [3, 4]]
+        : nodes.slice(1).map((_, i) => [i, i + 1]);
+      const edges = links.filter(([, to]) => to < use).map(([from, to]) => ({ from: nodes[from].id, to: nodes[to].id }));
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
+        edges,
+        pulses: edges.filter(({ to }) => to === edges.at(-1)?.to).map((edge) => ({ ...edge, kind: "payload" })),
         highlight: nodes.slice(before).map((n) => n.id),
       };
       before = use;
@@ -73,10 +77,10 @@ export const LOSS_HEAD_SHORT: ShortExplainerSpec = { id: "sft-head-loss", ...hea
   ["이은 열", "프롬프트+응답"],
   ["프롬프트", "mask 0, 읽기만"],
   ["응답 token", "mask 1, 채점"],
-  ["평균 손실", "token 수로 나눔"],
+  ["평균 손실", "채점한 토큰 수로"],
   ["평균 방식", "token 대 답"],
 ], [
-  [3, "mask", "프롬프트는 읽고 응답만 채점한다", "mask 0과 mask 1", "프롬프트는 **context**로만 남고 **응답 token**이 정답이다", "이은 열에서 응답을 예측하려면 model이 프롬프트를 attention context로 읽어야 한다. 그래도 loss mask를 응답 위치에만 1로 두면 프롬프트를 재생하는 gradient는 나오지 않는다. 응답 token은 mask 1로 채점된다."],
+  [3, "mask", "프롬프트는 읽고 응답만 채점한다", "손실 마스크 0과 1", "프롬프트는 **context**로만 남고 **응답 token**이 정답이다", "이은 열에서 응답을 예측하려면 model이 프롬프트를 attention context로 읽어야 한다. 그래도 loss mask를 응답 위치에만 1로 두면 프롬프트를 재생하는 gradient는 나오지 않는다. 응답 token은 mask 1로 채점된다."],
   [4, "평균", "채점한 token 수로 나누어 평균한다", "유효 target 수 M", "합을 **평균 손실**로 바꿔 길이 scale을 맞춘다", "응답 token마다 정답 확률의 음의 log를 구해 더한 값을 유효 target 수로 나눈다. 이 평균 손실이 sample 길이에 따라 scale이 달라지는 것을 막는다."],
   [5, "방식", "같은 두 답도 평균 방식에 따라 0.2나 1.0이다", "token 평균 대 답 평균", "**평균 방식**이 어느 답에 weight를 줄지 정한다", "loss가 2인 token 1개의 짧은 답과 loss가 모두 0인 token 9개의 긴 답을 묶으면, token 평균은 0.2이고 답 평균은 1.0이다. 평균 방식은 dataset sampling과 함께 계약으로 고정한다."],
 ]) };
@@ -91,7 +95,7 @@ export const TF_HEAD_SHORT: ShortExplainerSpec = { id: "sft-head-tf", ...head("�
   [3, "학습", "정답 prefix를 조건으로 다음 token을 예측한다", "teacher forcing", "**정답 prefix**를 쓰면 **병렬 계산**이 되지만 추론의 **생성 prefix**는 다르다", "학습 때는 이전에 model이 틀렸더라도 dataset의 정답 token을 조건으로 다음 token을 예측한다. 그래서 병렬 계산이 가능하고 안정적인 supervised signal도 얻는다. 추론에서는 model이 한번 생성한 오답이 생성 prefix에 남는다."],
   [4, "차이", "두 prefix의 차이가 exposure bias다", "train과 inference 사이", "이 **prefix 차이**를 **exposure bias**라고 부른다", "학습 때의 정답 prefix와 추론 때의 생성 prefix가 다른 것, 이 prefix 차이를 exposure bias라고 부른다. 같은 위치라도 학습 때와 추론 때 model이 보는 조건이 다르다."],
   [5, "평가", "없앤다고 자동으로 좋아지지 않아 생성을 따로 잰다", "실제 생성 평가", "**생성 평가**로 실제 task success와 error recovery를 잰다", "teacher forcing을 없애면 자동으로 좋아지는 것은 아니다. On-policy sampling은 비용과 variance가 커지고 학습 target도 달라지므로 생성 평가에서 task success와 error recovery를 따로 잰다."],
-]) };
+], true) };
 
 export const EVAL_HEAD_SHORT: ShortExplainerSpec = { id: "sft-head-eval", ...head("평가 분리", "loss가 내려가면 제품 행동도 좋아졌을까?", [
   ["held-out NLL", "모방 정도"],

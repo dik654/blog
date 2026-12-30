@@ -21,7 +21,7 @@ const CONFIG = {
     scenes: [
       { label: "시연 기록", input: "o₀=컵이 중앙 · a₀=오른쪽 2cm", operation: "사람의 teleoperation을 (observation, action)으로 저장", output: "D에 (o₀,a₀) 추가", note: "Behavior cloning의 정답은 reward가 아니라 사람이 실제로 실행한 action이다." },
       { label: "행동 예측", input: "πθ(o₀)=오른쪽 1.7cm", operation: "같은 observation에서 사람 action과 비교", output: "|â₀−a₀|=0.3cm", note: "연속 action이면 MSE 같은 손실을, 토큰이면 cross-entropy를 사용할 수 있다." },
-      { label: "정책 갱신", input: "loss=0.3cm", operation: "gradient로 θ를 갱신해 â₀를 a₀ 쪽으로 이동", output: "πθ′(o₀)=오른쪽 1.9cm", note: "학습 데이터 안에서는 사람 action을 더 잘 모사하도록 바뀐다." },
+      { label: "정책 갱신", input: "절대 오차 0.3cm", operation: "제곱 오차를 줄이는 방향으로 θ를 갱신", output: "πθ′(o₀)=오른쪽 1.9cm", note: "표본 한 쌍의 제곱 오차는 0.3²=0.09cm²다. 예측이 1.9cm로 바뀐 이 예에서는 0.1²=0.01cm²로 줄었다." },
       { label: "배포 이탈", input: "오차 누적으로 컵이 왼쪽인 o₁", operation: "D에 없는 상태에서 다시 action을 예측", output: "오차가 다음 관측으로 누적", note: "훈련 손실이 낮아도 policy가 만든 새 상태의 분포까지 자동으로 배운 것은 아니다." },
     ],
   },

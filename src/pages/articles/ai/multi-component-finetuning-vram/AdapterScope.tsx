@@ -18,8 +18,8 @@ export default function AdapterScope() {
 
         <p className="leading-7">
           줄지 않는 것은 둘이다. base 가중치는 forward에 필요하므로 그대로 상주하고, activation은 역전파
-          경로가 base 블록을 지나가므로 여전히 저장돼야 한다. 어댑터가 중간에 끼어 있다는 것은 그 앞뒤 계산이
-          모두 역전파 경로에 있다는 뜻이다.
+          경로가 base 블록을 지나가므로 여전히 저장돼야 한다. 손실에서 학습할 어댑터까지 기울기를 전하려면
+          그 사이에 있는 동결 블록도 거쳐야 한다.
         </p>
 
         <p className="leading-7">
@@ -32,8 +32,8 @@ export default function AdapterScope() {
 
       <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
         <p className="leading-7">
-          어댑터를 어디에 붙일지도 메모리를 좌우한다. denoiser의 attention에만 붙이면 그 블록의 역전파
-          경로만 살아 있으면 되지만, 여러 부품에 걸쳐 붙이면 그 부품들의 activation이 모두 필요해진다. 어느
+          어댑터를 어디에 붙일지도 메모리를 좌우한다. denoiser의 attention만 학습해도 손실에서 그 층까지
+          이어지는 경로의 중간값이 필요하다. 여러 부품에 어댑터를 붙이면 기울기를 전달할 경로도 늘어난다. 어느
           모듈을 target으로 삼을지의 기준은{" "}
           <Link to="/cs/ai/image-video-lora-architecture#image-scope">이미지·영상 LoRA 구조</Link>에서 다룬다.
         </p>

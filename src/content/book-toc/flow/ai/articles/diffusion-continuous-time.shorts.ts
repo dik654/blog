@@ -23,7 +23,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 잡음 낀 그림(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** drift에 무작위 증분을 더한다. 같은 속도장의 세 풀이 방식을 나란히 비교한다. */
 function scene(
   label: string,
   title: string,
@@ -33,14 +33,31 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  layout: "chain" | "increment" | "solvers" = "chain",
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "잡음 낀 그림", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
-  const last = SLOTS[steps.length - 1].id;
+  let edges: { from: string; to: string }[] = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  let last: string = SLOTS[steps.length - 1].id;
+  if (layout === "increment") {
+    nodes.push({ id: "move", label: "한 걸음", role: "두 증분의 합", x: C[1], y: R[2], tone: "accent" });
+    edges = [
+      { from: "req", to: "s1" }, { from: "s1", to: "s2" }, { from: "s2", to: "s3" },
+      { from: "s3", to: "move" }, { from: "s4", to: "move" },
+    ];
+    last = "move";
+  } else if (layout === "solvers") {
+    nodes[3].y = R[2];
+    nodes[4].x = C[1];
+    nodes.push({ id: "solve", label: "풀이기 비교", role: "같은 속도장", x: C[0], y: R[1] });
+    edges = [
+      { from: "req", to: "s1" }, { from: "req", to: "solve" },
+      { from: "solve", to: "s2" }, { from: "solve", to: "s3" }, { from: "solve", to: "s4" },
+    ];
+  }
   return {
     label,
     title,
@@ -48,9 +65,9 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "request" as const }],
+      pulses: edges.filter(({ to }) => layout === "solvers" ? ["s2", "s3", "s4"].includes(to) : to === last).map((edge) => ({ ...edge, kind: "request" as const })),
       zoom: ZOOM,
-      highlight: [last],
+      highlight: layout === "solvers" ? ["s2", "s3", "s4"] : [last],
     },
     takeaway,
     narration,
@@ -68,10 +85,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "점수로 평균 방향을 고치고 무작위 항은 그대로 둔다",
       "00절 · 시간을 거꾸로 돌릴 때 필요한 것",
       "경로 위의 점",
-      [["정방향 확산", "밀도가 퍼짐", "muted"], ["점수 방향", "score=−2"], ["복원 drift", "계수 +2"], ["무작위 증분", "브라운 항 유지"]],
+      [["정방향 확산", "밀도가 퍼짐", "muted"], ["점수 방향", "score=−2"], ["복원 drift", "+2 × 음의 시간차"], ["무작위 증분", "브라운 항 유지"]],
       "시간을 뒤집는 것만으로는 부족하고 **점수 방향**이 있어야 한다",
-      "정방향 확산이 밀도를 퍼뜨렸으므로 거꾸로 모으려면 밀도가 높은 쪽을 가리키는 점수 방향이 필요하다. f=0, g=1, score=−2이면 복원 drift 계수는 +2이고, 시간을 거꾸로 적분하므로 점은 점수가 가리키는 쪽으로 움직인다. 무작위 증분은 그대로 남아 같은 점에서도 경로가 갈린다.",
+      "정방향 확산이 밀도를 퍼뜨렸으므로 거꾸로 모으려면 밀도가 높은 쪽을 가리키는 점수 방향이 필요하다. f=0, g=1, score=−2이면 복원 drift 계수는 +2이고, 여기에 음의 시간 간격을 곱하면 평균 이동은 음의 방향이다. 한 걸음의 실제 이동은 무작위 증분까지 더하므로 반대로 갈 수도 있다.",
       ["정방향 확산", "점수 방향", "복원 drift", "무작위 증분"],
+      "increment",
     ),
     scene(
       "확률 흐름",
@@ -80,7 +98,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "시작점 하나",
       [["역방향 SDE", "점수 계수 −g²", "muted"], ["점수 절반", "계수 −g²/2"], ["브라운 항 제거", "경로가 하나로"], ["같은 분포", "경로는 다름", "warn"]],
       "같은 시간별 분포를 만들 뿐 **경로까지 같지는** 않다",
-      "역방향 SDE의 점수 계수는 −g²이고 확률 흐름 ODE는 점수 절반인 −g²/2를 쓴다. 브라운 항 제거로 시작점 하나에서 경로가 하나로 정해진다. 각 시각의 분포는 같아도 같은 시작점에서 두 경로가 같은 곳에 닿는다는 뜻은 아니다. 이 ODE를 유한한 step으로 푼 것이 DDIM이다.",
+      "역방향 SDE의 점수 계수는 −g²이고 확률 흐름 ODE는 점수 절반인 −g²/2를 쓴다. 브라운 항 제거로 시작점 하나에서 경로가 하나로 정해진다. 각 시각의 분포는 같아도 같은 시작점에서 두 경로가 같은 곳에 닿는다는 뜻은 아니다. 본문의 결정적 DDIM 예에서는 원본을 추정한 뒤 다음 잡음 수준으로 옮긴다.",
       ["역방향 SDE", "점수 절반", "브라운 항 제거", "같은 분포"],
     ),
     scene(
@@ -95,13 +113,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     ),
     scene(
       "풀이기 예산",
-      "step을 늘려도 속도장 오차는 그대로이고 호출 수만 는다",
+      "Euler를 4걸음에서 20걸음으로 늘리면 풀이기 오차가 줄어든다",
       "03절 · 속도장 오차와 풀이기 오차",
       "경로 위의 점",
       [["속도장 오차", "0.067 남음", "warn"], ["Euler 4 step", "4 NFE, 0.061"], ["Euler 20 step", "20 NFE, 0.011"], ["Heun 10 step", "같은 20 NFE"]],
-      "step을 늘리면 **풀이기 오차**만 줄고 호출 수는 는다",
+      "이 예에서는 **풀이기 오차**가 0.061에서 0.011로 줄어도 속도장 오차 0.067은 남는다",
       "정답 끝값 0.368에 비해 학습한 속도장은 정확히 풀어도 0.301이라 속도장 오차 0.067이 남는다. Euler 4 step은 4 NFE에 풀이기 오차 0.061, Euler 20 step은 20 NFE에 0.011이다. Heun 10 step도 20 NFE지만 같은 NFE가 같은 오차나 시간을 뜻하지는 않는다.",
       ["속도장 오차", "Euler 4 step", "Euler 20 step", "Heun 10 step"],
+      "solvers",
     ),
   ],
 };

@@ -406,7 +406,7 @@ export const genArticles: Article[] = [
     subcategory: "ai-generative",
     sections: [
       { id: "overview", title: "1. 회의에서 세 사람이 월드 모델을 말하지만 서로 다른 것을 떠올린다" },
-      { id: "common-form", title: "2. 다섯 갈래에 공통인 것은 하나다: 본 것과 행동을 받아 아직 안 본 것을 낸다" },
+      { id: "common-form", title: "2. 본 것에서 아직 보지 못한 것을 예측한다" },
       { id: "output-place", title: "3. 첫째 축, 출력의 자리: 픽셀, 잠재 벡터, 점수, 3D, 그리고 출력이 아닌 내부 표현" },
       { id: "action-input", title: "4. 둘째 축은 행동이 입력에 있느냐다: 영상을 잘 만드는 것과 결과를 아는 것은 다르다" },
       { id: "who-fixes", title: "5. 셋째 축, 틀렸을 때 누가 고치나: 닫힌 고리와 열린 줄" },
@@ -428,7 +428,7 @@ export const genArticles: Article[] = [
       { id: "transition", title: "3. 격자에서 3스텝을 상상해 행동을 고르면 +7짜리 길이 보인다" },
       { id: "explosion", title: "4. 후보가 폭발하면 계획을 그만두고 정책을 배운다" },
       { id: "short-imagine", title: "5. 짧게 상상하고 끝은 가치망에 맡긴다: 5.39를 손으로 구해 보자" },
-      { id: "compounding", title: "6. 오차는 스텝마다 불어난다: 한 스텝 0.1이 열 스텝에 2.292가 된다" },
+      { id: "compounding", title: "6. 오차는 스텝마다 불어난다: 한 스텝 0.1이 열 스텝에 2.291이 된다" },
       { id: "latent-why", title: "7. 화면에서 굴리면 안 되는 이유: 12,288개 대 수십 개" },
       { id: "three-parts", title: "8. 첫 모델은 압축기, 순환망, 조종기 세 부품이었고 꿈속의 꼼수가 약점이었다" },
       { id: "two-paths", title: "9. 기억 경로를 둘로 나눈다: 끊기지 않는 줄과 매번 뽑는 줄" },

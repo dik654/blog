@@ -42,7 +42,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         nodes: [input("[0] · ][ · [01"), rule("문법", "배열 규칙"),
           { id: "fail", label: "거부", role: "][ · [01", x: C[0], y: R[1], tone: "warn" },
           { ...allowed, label: "통과", role: "[0] ∈ L" }],
-        edges: [path, descend, { from: "input", to: "fail", dashed: true }],
+        edges: [path, descend, { from: "rule", to: "fail", dashed: true }],
         pulses: [{ ...descend, kind: "request" }], highlight: ["fail", "allow"], zoom,
         marks: [
           { x: 144, y: 158, anchor: "middle", text: "][  →  맨 앞에서 닫음" },
@@ -76,7 +76,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       diagram: {
         nodes: [prefix, rule("문법", "다음 기호 검사"), allowed,
           { id: "fail", label: "거부", role: "1   [   0", x: C[0], y: R[1], tone: "warn" }],
-        edges: [path, descend, { from: "input", to: "fail", dashed: true }],
+        edges: [path, descend, { from: "rule", to: "fail", dashed: true }],
         pulses: [{ ...descend, kind: "request" }], highlight: ["allow", "fail"], zoom,
         marks: [
           { x: 144, y: 158, anchor: "middle", text: "후보 5개 → 허용 2개" },
@@ -115,7 +115,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         nodes: [prefix, rule("XGrammar", "스택 맨 위"),
           { ...allowed, label: "미리 판정", role: "36칸" },
           { id: "check", label: "다시 검사", role: "4칸", x: C[0], y: R[1], tone: "accent" }],
-        edges: [path, descend, { from: "input", to: "check" }],
+        edges: [path, descend, { from: "rule", to: "check" }],
         pulses: [travel], highlight: ["allow", "check"], zoom,
         marks: [
           { x: 144, y: 160, anchor: "middle", text: "40칸 중 4칸만 다시 검사" },

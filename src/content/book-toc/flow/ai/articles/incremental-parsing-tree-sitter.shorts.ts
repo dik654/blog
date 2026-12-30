@@ -13,15 +13,12 @@ const SLOTS = [
 ] as const;
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-/** 주인공에서 시작하는 한 길. 장면마다 그 장면의 상자만 끝에 더한다. */
+/** 각 절의 입력에서 시작한다. 편집 중 오류와 생성 중 후보 검사는 별도의 예다. */
 function chain(protagonist: string, scenes: readonly Scene[], zoom?: ShortDiagram["zoom"]) {
-  const boxes: Box[] = [];
-  return scenes.map(([label, title, subtitle, role, added, takeaway, narration]) => {
-    boxes.push(...added);
-    const nodes: ShortNode[] = [{ id: "n0", label: protagonist, role, x: C[0], y: R[0], tone: added.length ? "base" : "accent" }];
+  return scenes.map(([label, title, subtitle, role, boxes, takeaway, narration]) => {
+    const nodes: ShortNode[] = [{ id: "n0", label: protagonist, role, x: C[0], y: R[0], tone: "base" }];
     boxes.forEach(([boxLabel, boxRole], i) => {
-      const fresh = i >= boxes.length - added.length;
-      nodes.push({ id: `n${i + 1}`, label: boxLabel, role: boxRole, x: SLOTS[i][0], y: SLOTS[i][1], tone: fresh ? "accent" : "base" });
+      nodes.push({ id: `n${i + 1}`, label: boxLabel, role: boxRole, x: SLOTS[i][0], y: SLOTS[i][1], tone: i === boxes.length - 1 ? "accent" : "base" });
     });
     const edges = boxes.map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` }));
     const last = edges[edges.length - 1];
@@ -49,11 +46,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   tag: "Tree-sitter",
   question: "고친 곳만 다시 볼까?",
   scenes: chain("코드 한 줄", [
-    ["개요", "이미 쓴 코드를 tree로 바꾼다", "1절 · 문법 칸에서 갈라짐", "const x 한 줄", [["문법", "다음 기호"], ["syntax tree", "source의 구조"]], "**코드 한 줄**이 **syntax tree**가 된다", "14장 출력 형식 흐름의 문법 칸에서 갈라진 글이다. 거기서는 문법이 다음 기호를 정했지만, 여기서는 같은 문법으로 이미 쓴 코드 한 줄을 syntax tree로 바꾼다."],
-    ["token", "문자를 token 여덟 개로 묶는다", "2절 · DFA와 NFA", "16글자", [["lexer", "token 8개"]], "**lexer**가 **코드 한 줄**을 token으로 끊는다", "lexer는 state 전이로 코드 한 줄의 16글자를 token 8개로 묶는다. 두 패턴만 그린 가정이다."],
-    ["CST·AST", "CST는 괄호까지 남기고 AST는 지운다", "3절 · 1 + 2 * 3", "원문 위치 필요", [["CST", "원문 그대로"]], "**CST**가 원문 위치를 지킨다", "편집기는 원문 위치를 다시 가리켜야 하므로 코드 한 줄의 CST를 유지한다. 식 1 + 2 * 3은 AST라면 연산자와 피연산자만 남는다."],
-    ["편집", "바뀐 곳과 그 조상을 다시 본다", "4절 · 1을 10으로", "1을 10으로", [["재사용", "옛 subtree"]], "**재사용**하면 전체를 다시 읽지 않는다", "코드 한 줄에서 1을 10으로 바꾸면 바뀐 숫자와 조상을 합친 여섯 node를 다시 보고 나머지는 재사용 후보가 된다."],
-    ["오류", "깨진 구간만 ERROR로 감싼다", "5절 · 입력 중인 source", "{\"a\": 에서 끊김", [["ERROR node", "부분 tree"]], "**ERROR node**로 나머지를 살린다", "코드가 {\"a\": 에서 끊겨도 그 구간만 ERROR node로 두고 뒤를 계속 parsing한다."],
-    ["decoder", "같은 문법이어도 입출력이 다르다", "6절 · mask와 tree", "이미 쓴 코드", [["decoder", "다음 token mask"]], "**decoder**는 아직 쓰지 않은 token을 막는다", "Tree-sitter는 코드 한 줄을 받아 tree를 주고, decoder matcher는 prefix를 받아 다음 token mask를 준다."],
+    ["개요", "이미 쓴 코드에서 구문 트리를 만든다", "1절 · 문법으로 코드의 구조를 읽는다", "const x = {a: 1}", [["문법", "객체의 키와 값"], ["구문 트리", "코드의 구조"]], "**코드 한 줄**에서 키 a와 값 1이 어떻게 묶이는지 찾는다", "앞의 예에서는 문법으로 다음 기호를 제한했다. 이번에는 문법으로 이미 쓴 코드 한 줄을 분석한다. Tree-sitter는 코드에서 객체와 그 안의 키와 값을 찾아 구문 트리를 만든다."],
+    ["token", "문자 16개를 토큰 8개로 묶는다", "2절 · 단어와 기호의 경계", "const x = {a: 1}", [["어휘 분석기", "상태를 바꿔 읽기"], ["토큰 8개", "공백은 건너뜀"]], "**어휘 분석기**는 const 다섯 글자를 토큰 하나로 묶는다", "코드 한 줄의 16글자에서 공백을 건너뛰면 const, x, =, {, a, :, 1, }로 나뉜다. 이 예의 어휘 분석기는 키워드와 식별자를 구별한다. 2절의 첫 그림은 두 패턴을 예로 든다."],
+    ["CST·AST", "같은 식을 두 종류의 트리로 읽는다", "3절 · 식으로 바꿔 비교한다", "1 + 2 * 3", [["문법 규칙", "덧셈과 곱셈"], ["CST", "구문 트리와 위치"]], "편집기에서 원문 위치를 다시 찾을 때 **CST**를 쓴다", "이번 코드 한 줄은 1 + 2 * 3이다. 구체 구문 트리(CST)는 문법의 구조와 원문 위치를 남긴다. 추상 구문 트리(AST)는 +(1, *(2, 3))처럼 연산자와 피연산자의 관계를 보여 준다."],
+    ["편집", "숫자 1을 10으로 바꾸면 구간 끝이 한 칸 늘어난다", "4절 · 첫 코드로 돌아간다", "1을 10으로", [["구간 수정", "[14,15)→[14,16)"], ["재사용 후보", "13개 중 7개"]], "숫자와 그 위 다섯 노드를 다시 살피고 남은 일곱 개를 **재사용 후보**로 본다", "코드 한 줄에서 1을 10으로 고친 위치를 옛 트리에 반영한다. 이 그림의 노드 13개 중 숫자 하나와 조상 다섯 개를 다시 살펴본다. 나머지 일곱 개는 재사용 후보다. 닫는 중괄호의 위치는 한 칸 뒤로 밀린다."],
+    ["오류", "예시 파일에서 첫 줄만 쓰다 말았다", "5절 · 두 줄짜리 파일로 바꾼다", "첫 줄 끝은 {\"a\":", [["오류 표시", "깨진 구간"], ["둘째 줄", "const y = 2"]], "첫 줄에 **오류 표시**를 남겨도 둘째 줄은 분석할 수 있다", "이번에는 편집 중인 파일의 첫 줄이 객체의 키와 콜론에서 끊겨 있다. 이 예에서 파서는 깨진 구간을 ERROR 노드로 표시하고 온전한 둘째 줄의 구조를 남긴다."],
+    ["decoder", "이미 쓴 코드를 분석할까, 다음 토큰을 고를까?", "6절 · 구문 트리와 토큰 마스크", "생성 중인 접두사", [["문법 검사기", "후보 검사"], ["토큰 마스크", "허용한 번호"]], "생성 중에는 **토큰 마스크**로 후보를 제한한다", "Tree-sitter는 이미 쓴 코드 한 줄의 구조를 분석한다. 생성 중인 접두사를 받은 문법 검사기는 다음에 쓸 토큰을 제한하는 토큰 마스크를 만든다."],
   ], ZOOM),
 };

@@ -6,14 +6,14 @@ export default function Components() {
   return (
     <section id="components" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        p, d, q는 관측값과 새로운 충격을 어디까지 반영할지 정한다
+        d번 차분한 값에 과거 관측 p개와 과거 충격 q개를 반영한다
       </h2>
 
       <ArmaMemoryViz />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-          차분된 series Zt가 준비되면 ARMA(p,q)는 현재 값을 과거 p개 관측값과 현재·과거 q개 innovation으로 설명한다. Innovation εt는 rolling
+          차분된 series Zt가 준비되면 ARMA(p,q)는 현재 값을 과거 p개 관측값과 새 충격 하나, 과거 q개 충격으로 설명한다. Innovation εt는 rolling
           average가 아니라 t−1까지의 정보로 예측하지 못한 새 충격이다. AR은 series의 관성과 mean reversion을 맡고 MA는 관측된 충격이 이후 예측에 남기는
           흔적을 모델링한다.
         </p>

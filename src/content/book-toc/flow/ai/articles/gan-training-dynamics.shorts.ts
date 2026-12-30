@@ -22,7 +22,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 잠재 벡터 z(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 두 갱신의 기울기 경계와 동시 갱신 예를 구분한다. */
 function scene(
   label: string,
   title: string,
@@ -32,14 +32,25 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  layout: "chain" | "steps" | "game" = "chain",
 ): ShortScene {
   const nodes: ShortNode[] = [{ id: "req", label: "잠재 벡터 z", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges: ShortEdge[] = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  let edges: ShortEdge[] = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const last = SLOTS[steps.length - 1].id;
+  if (layout === "steps") {
+    edges = [{ from: "req", to: "s1" }, { from: "req", to: "s2" }, { from: "s2", to: "s3" }];
+  } else if (layout === "game") {
+    nodes[2].x = C[0];
+    nodes[3].x = C[1];
+    edges = [
+      { from: "req", to: "s1" }, { from: "req", to: "s2" },
+      { from: "s1", to: "s3" }, { from: "s2", to: "s3" },
+    ];
+  }
   return {
     label,
     title,
@@ -47,7 +58,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "request" }],
+      pulses: edges.filter(({ to }) => to === last).map((edge) => ({ ...edge, kind: "request" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -77,10 +88,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "detach는 이번 step에서 어느 parameter까지 기울기가 가는지 정한다",
       "01절 · detach와 Jacobian",
       "G(z) 64×3×64×64",
-      [["detach", "값만 쓰고 끊음"], ["D 입력 기울기", "∂loss/∂x̃ 유지"], ["Jᵀ", "θ로 당겨 옴", "accent"]],
+      [["detach", "D 갱신 때 끊음"], ["D 입력 기울기", "G 갱신 때 유지"], ["Jᵀ", "θ로 당겨 옴", "accent"]],
       "**Jᵀ**가 D의 방향을 generator parameter로 옮긴다",
       "D를 고칠 때는 G(z).detach()로 기울기를 끊어 D의 parameter까지만 보낸다. G를 고칠 때는 D 입력 기울기 ∂loss/∂x̃가 유지되고, generator Jacobian의 transpose Jᵀ가 그 방향을 θ로 당겨 온다. D output 전체를 detach하면 이 update가 사라진다.",
       ["detach", "D 입력 기울기", "Jᵀ"],
+      "steps",
     ),
     scene(
       "움직이는 상대",
@@ -89,8 +101,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "움직이는 상대",
       [["x 갱신", "x−ηy"], ["y 갱신", "y+ηx"], ["평형 주위 회전", "TTUR는 local"]],
       "**loss 감소**와 game 수렴은 다른 주장이다",
-      "bilinear game에서 x는 x−ηy로, y는 y+ηx로 움직인다. 두 갱신이 서로 엮여 joint state는 평형 주위를 회전한다. 그래서 한 player의 loss가 줄어도 game이 수렴했다고 말할 수 없고, TTUR의 결론도 감소 step-size 같은 조건 아래의 local 범위에 한정된다.",
+      "두 변수를 동시에 갱신하는 예시다. 갱신 전의 x와 y로 새 값 x−ηy와 y+ηx를 각각 계산한다. 두 갱신이 서로 엮여 joint state는 평형 주위를 회전한다. 그래서 한 player의 loss가 줄어도 game이 수렴했다고 말할 수 없고, TTUR의 결론도 감소 step-size 같은 조건 아래의 local 범위에 한정된다.",
       ["x 갱신", "y 갱신", "평형 주위 회전", "TTUR"],
+      "game",
     ),
     scene(
       "몰림 진단",

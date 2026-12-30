@@ -56,7 +56,7 @@ const SCENES = [
     label: "stride 8",
     stride: 8,
     gridLabel: "출력 칸 = 8×8 pixel",
-    note: "칸 하나가 64 pixel이다. 작은 물체는 한 칸의 14%뿐이다. Segmentation이 이 grid의 칸마다 class score 하나를 낸다면 3×3 모양과 대각선은 칸 안에서 구분되지 않고, head 이름을 바꿔도 이 grid보다 촘촘한 정보는 생기지 않는다.",
+    note: "한 칸은 64픽셀이고 작은 물체가 차지하는 면적은 그중 약 14%다. 분할 결과가 칸마다 클래스별 점수만 담는다면 칸 안에서 3×3 모양과 대각선을 구분할 수 없다. 헤드의 이름만 바꿔서는 격자보다 촘촘한 정보가 생기지 않는다.",
   },
   {
     label: "skip path로 stride 2 결합",

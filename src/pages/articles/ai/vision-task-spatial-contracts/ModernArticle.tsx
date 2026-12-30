@@ -27,15 +27,15 @@ export default function VisionTaskArticle() {
           </p>
         </div>
         <p className="font-semibold">아래 세 가지를 먼저 예측해 보자.</p>
-        <ol className="list-decimal space-y-2 pl-6"><li>Image classification은 공간축을 모으고 image마다 class score 하나를 남길까?</li><li>Segmentation은 output grid의 각 위치에 class score를 유지해야 할까?</li><li>Backbone이 작은 경계를 지웠어도 head 이름만 segmentation이면 원래 경계가 자동으로 복원될까?</li></ol>
-        <p>답은 <strong>예, 예, 아니요</strong>이다. Task 이름보다 prediction 단위와 보존해야 할 좌표축을 먼저 고정한다.</p>
+        <ol className="list-decimal space-y-2 pl-6"><li>이미지를 분류할 때는 공간 축을 모아 한 이미지에 클래스별로 점수를 하나씩 낼까?</li><li>영상을 분할할 때는 출력 격자의 각 위치에 클래스별 점수를 남겨야 할까?</li><li>백본에서 작은 물체의 경계가 사라져도 출력 헤드의 이름을 분할로 바꾸면 원래 경계가 자동으로 복원될까?</li></ol>
+        <p>답은 <strong>예, 예, 아니요</strong>이다. 무엇을 한 단위로 예측할지, 어느 좌표축을 보존할지 먼저 정한다.</p>
         <ContentBoundary article="vision-task-spatial-contracts" />
         <TermBreakdown
           title="Task별 답의 단위"
           items={[
             {
               term: "Classification",
-              description: "Image 하나에 class distribution 하나를 낸다.",
+              description: "이미지 한 장마다 클래스별 확률 분포를 하나씩 낸다.",
             },
             {
               term: "Detection",
@@ -66,15 +66,15 @@ export default function VisionTaskArticle() {
         </h2>
         <ShortExplainer spec={SHAPES_HEAD_SHORT} />
         <ExplainedFormula
-          question="같은 feature tensor가 task별로 어떤 output shape가 될까?"
+          question="같은 특징 텐서를 쓰더라도 과제에 따라 출력 모양이 어떻게 달라질까?"
           idea={
             <p>
-              Classification은 spatial axis를 모으고 class axis만 남긴다. 선택한 object 수 K에 class·box를 붙이는 것이
-              detection이고, H·W grid에 class axis를 유지하는 것이 segmentation이다.
+              분류에서는 공간 축을 모아 이미지마다 클래스별 점수를 낸다. 탐지에서는 물체 후보 K개에 각각
+              클래스별 점수와 상자 좌표 네 개를 붙인다. 분할에서는 출력 격자의 각 위치에 클래스별 점수를 남긴다.
             </p>
           }
           formula={String.raw`F\in\mathbb R^{B\times C\times H\times W}\longrightarrow Y_{task}`}
-          annotatedFormula={String.raw`\begin{aligned}Y_{cls}&\in\underbrace{\mathbb R^{B\times C_{cls}}}_{\text{image마다 class score 하나}}\\Y_{det}&\in\underbrace{\mathbb R^{B\times K\times(C_{cls}+4)}}_{\text{object마다 class와 box 좌표}}\\Y_{seg}&\in\underbrace{\mathbb R^{B\times C_{cls}\times H_o\times W_o}}_{\text{output pixel마다 class score}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}Y_{cls}&\in\underbrace{\mathbb R^{B\times C_{cls}}}_{\text{이미지마다 클래스별 점수}}\\Y_{det}&\in\underbrace{\mathbb R^{B\times K\times(C_{cls}+4)}}_{\text{후보별 점수와 상자 좌표}}\\Y_{seg}&\in\underbrace{\mathbb R^{B\times C_{cls}\times H_o\times W_o}}_{\text{출력 픽셀마다 클래스별 점수}}\end{aligned}`}
           operations={[
             {
               expression: String.raw`B\times C_{cls}`,
@@ -85,7 +85,7 @@ export default function VisionTaskArticle() {
             },
             {
               expression: String.raw`B\times K\times(C_{cls}+4)`,
-              annotation: ["선택한 object마다", "class와 네 box 좌표를 결합"],
+              annotation: ["물체 후보마다", "클래스별 점수와 상자 좌표 네 개를 결합"],
             },
             {
               expression: String.raw`B\times C_{cls}\times H_o\times W_o`,
@@ -99,7 +99,12 @@ export default function VisionTaskArticle() {
             {
               symbol: "B",
               name: "Batch",
-              description: "동시에 처리하는 image 수이다.",
+              description: "동시에 처리하는 이미지 수다.",
+            },
+            {
+              symbol: "C_{cls}",
+              name: "클래스 수",
+              description: "분류에서는 이미지 한 장에 이 수만큼 점수가 나온다.",
             },
             {
               symbol: "K",

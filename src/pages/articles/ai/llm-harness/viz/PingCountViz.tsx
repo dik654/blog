@@ -36,7 +36,7 @@ export default function PingCountViz() {
         const endX = tileX(COUNT - 1) + TILE;
         return (
           <div className="min-w-0">
-            <svg viewBox="0 0 480 56" role="img" aria-label={SCENES[active].summary} className="block h-auto w-full">
+            <svg viewBox="0 -7 480 63" role="img" aria-label={SCENES[active].summary} className="block h-auto w-full">
               {Array.from({ length: COUNT }, (_, i) => (
                 <rect key={i} x={tileX(i)} y={12} width={TILE} height={22} rx={2} fill="#e2e8f0" stroke="#64748b" strokeWidth={1} />
               ))}

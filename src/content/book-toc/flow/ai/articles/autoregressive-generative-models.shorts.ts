@@ -21,7 +21,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 관측값 x(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 네 칸을 병렬로 평가하는 학습과 순서대로 뽑는 생성을 구분한다. */
 function scene(
   label: string,
   title: string,
@@ -31,14 +31,18 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  layout: "chain" | "trainOrSample" = "chain",
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "관측값 x", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  let edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const last = SLOTS[steps.length - 1].id;
+  if (layout === "trainOrSample") {
+    edges = [{ from: "req", to: "s1" }, { from: "s1", to: "s2" }, { from: "req", to: "s3" }];
+  }
   return {
     label,
     title,
@@ -46,9 +50,9 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: edges.filter(({ to }) => to === last || (layout === "trainOrSample" && to === "s2")).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
-      highlight: [last],
+      highlight: layout === "trainOrSample" ? ["s2", "s3"] : [last],
     },
     takeaway,
     narration,
@@ -66,9 +70,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "열은 왼쪽부터 한 칸씩 만들고 한 칸의 확률은 앞부분이 정한다",
       "1절 · 앞부분과 조건부 확률",
       "열 (1, 0)",
-      [["앞부분", "t=4면 x₁~x₃"], ["조건부 확률", "다음 칸의 분포"]],
+      [["앞부분", "둘째 칸 앞은 1"], ["조건부 확률", "다음 칸의 분포"]],
       "다음 칸의 **조건부 확률**은 이미 본 앞부분이 정한다",
-      "관측값 x가 두 칸짜리 열 (1, 0)이라고 하면 이 모델은 열 전체의 확률을 한 번에 정의하지 않고 왼쪽부터 한 칸씩 만든다. 앞부분은 현재 위치보다 앞에서 이미 알려진 값이고, t=4이면 x₁, x₂, x₃이다. 다음 칸의 조건부 확률은 그 앞부분이 주어졌을 때 가능한 값 전체에 확률을 나누며 합이 1이다.",
+      "관측값 x가 두 칸짜리 열 (1, 0)이면 둘째 칸을 예측할 때 이미 아는 앞부분은 첫 값 1이다. 다음 칸의 조건부 확률은 이 앞부분이 주어졌을 때 가능한 값마다 매겨지며 합은 1이다. 더 긴 열에서 넷째 칸을 예측한다면 앞부분은 x₁, x₂, x₃이다.",
       ["관측값 x", "앞부분", "조건부 확률"],
     ),
     scene(
@@ -85,11 +89,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "학습과 생성",
       "학습은 정답 앞부분이 있어 함께 계산하고 생성은 한 칸씩 기다린다",
       "3절 · 병렬 학습과 순차 생성",
-      "열 (1, 0)",
+      "네 칸짜리 열",
       [["정답 앞부분", "학습 때 모두 있음"], ["병렬 계산", "위치 4개를 함께"], ["순서대로 생성", "T번의 결정"]],
       "정확한 확률이 있어도 **생성**은 순서를 건너뛰지 못한다",
-      "학습할 때는 데이터의 정답 앞부분이 이미 있어서 길이 T=4(가정)의 네 위치를 기다림 없이 병렬 계산으로 함께 처리한다. 생성할 때는 x₁을 뽑아야 x₂의 조건이 생기므로 네 번의 결정이 순서대로 생성된다. 이전 계산을 저장해 재계산을 줄이는 방법도 이 순서 자체를 없애지는 못한다.",
+      "이번에는 길이 T=4인 열을 가정한다. 학습할 때는 정답 앞부분이 이미 있어서 네 위치를 병렬 계산으로 함께 처리한다. 생성할 때는 x₁을 뽑아야 x₂의 조건이 생기므로 네 번의 결정이 순서대로 생성된다. 이전 계산을 저장해 재계산을 줄이는 방법도 이 순서 자체를 없애지는 못한다.",
       ["관측값 x", "정답 앞부분", "병렬 계산", "순서대로 생성"],
+      "trainOrSample",
     ),
     scene(
       "경계",

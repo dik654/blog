@@ -7,9 +7,9 @@ import WideSvgViewport from "@/components/viz/WideSvgViewport";
 const SCENES = ["부호 라벨", "칸마다 독립 계산", "편향의 역할", "장치별 조각"] as const;
 const NOTES = [
   "대각선은 +1, 나머지는 -1이다. 구현은 -ones + 2·eye 한 줄이다.",
-  "각 칸에 로지스틱 손실을 건다. 행의 합으로 나누는 정규화가 없다.",
-  "음성 칸이 N−1배 많아 그대로 두면 기울기가 음성에 쏠린다. 편향이 판정선을 옮겨 이를 흡수한다.",
-  "정규화가 없으니 전체 합이 부분 합의 합이다. 자기 장치 조각만 들고 계산할 수 있다.",
+  "양성은 로짓이 클수록, 음성은 작을수록 손실이 작아진다. 행의 합으로 나누지 않는다.",
+  "한 행에 음성이 N−1개라 초반 기울기가 음성에 쏠린다. 음수 편향은 순서를 유지하며 로짓을 낮춘다.",
+  "장치마다 한 번에 한 조각씩 계산한다. 모든 조각의 손실을 더하고 배치 크기로 나누면 된다.",
 ] as const;
 
 const POS = "#10b981";
@@ -17,6 +17,72 @@ const NEG = "#94a3b8";
 const BIAS = "#f59e0b";
 const DEV = "#6366f1";
 const N = 5;
+
+function CompactSigmoid({ step }: { step: number }) {
+  const indices = Array.from({ length: N }, (_, i) => i);
+  const details = [
+    ["양성", `${N}칸`, "음성", `${N * (N - 1)}칸`],
+    ["양성", "로짓 ↑", "음성", "로짓 ↓"],
+    ["N = 1,024", "한 행", "양성 1개", "음성 1,023개"],
+    ["한 조각", "3 × 3", "손실", "9칸의 합"],
+  ][step];
+  const description = [
+    "다섯 쌍의 부호 표에서 대각선 다섯 칸은 양성이고 나머지 스무 칸은 음성이다.",
+    "양성은 로짓이 클수록, 음성은 작을수록 손실이 작다.",
+    "왼쪽 표는 다섯 쌍이다. 오른쪽의 1,024쌍인 배치에는 한 행에 양성 한 칸과 음성 1,023칸이 있다.",
+    "부호 표의 왼쪽 위에서 세 행과 세 열이 만나는 아홉 칸이 한 조각이다.",
+  ][step];
+  const caption = [
+    "대각선만 +1, 나머지는 −1",
+    "한 칸의 손실 = −log σ(z · (t · s + b))",
+    "음수 편향은 모든 로짓을 낮춘다.",
+    "조각마다 구한 손실을 더한다.",
+  ][step];
+  return (
+    <div className="mx-auto w-full max-w-[296px] text-center text-xs leading-5">
+      <p>{step === 2 ? "왼쪽은 5쌍, 오른쪽은 1,024쌍" : "이미지 5장 × 문장 5개"}</p>
+      <svg
+        viewBox="0 0 236 140"
+        className="h-auto w-full"
+        role="img"
+        aria-label={description}
+        fill="currentColor"
+        fontSize={13}
+        textAnchor="middle"
+      >
+        {indices.map((i) =>
+          indices.map((j) => {
+            const paired = i === j;
+            const emphasis = step === 1 && i === 0 && j < 2;
+            const inChunk = step === 3 && i < 3 && j < 3;
+            const color = paired ? POS : NEG;
+            return (
+              <g key={`${i}-${j}`}>
+                <rect
+                  x={11 + j * 25} y={10 + i * 25} width={23} height={21} rx={3}
+                  fill={color} fillOpacity={paired ? 0.26 : 0.1}
+                  stroke={emphasis ? "currentColor" : inChunk ? DEV : color}
+                  strokeWidth={emphasis || inChunk ? 1.25 : 0.5}
+                />
+                <text x={22.5 + j * 25} y={25 + i * 25} fontWeight={paired || emphasis ? 700 : 400}>
+                  {paired ? "+1" : "−1"}
+                </text>
+              </g>
+            );
+          }),
+        )}
+        {step === 3 && <rect x={8} y={7} width={79} height={77} rx={5} fill="none" stroke={DEV} strokeWidth={1.25} />}
+        <line x1={153} x2={220} y1={70} y2={70} stroke={step === 2 ? BIAS : NEG} />
+        {details.map((part, i) => (
+          <text key={i} x={186} y={[32, 53, 96, 117][i]} fontWeight={i % 2 ? 700 : 400}>
+            {part}
+          </text>
+        ))}
+      </svg>
+      <p className="font-semibold">{caption}</p>
+    </div>
+  );
+}
 
 export default function SigmoidViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
@@ -39,9 +105,9 @@ export default function SigmoidViz() {
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <div data-viz-live-only className="flex min-h-[23rem] flex-col justify-center">
-          <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
+          <p className="text-xs font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <WideSvgViewport>
+          <WideSvgViewport compact={<CompactSigmoid step={step} />}>
           <svg viewBox="0 0 480 200" className="mobile-readable-svg w-full max-w-none sm:max-w-2xl">
             {Array.from({ length: N }, (_, i) => i).map((i) =>
               Array.from({ length: N }, (_, j) => j).map((j) => {
@@ -75,7 +141,7 @@ export default function SigmoidViz() {
               <g>
                 <rect x={200} y={40} width={256} height={44} fill="none" stroke={POS} strokeWidth={1.25} />
                 <text x={328} y={60} textAnchor="middle" fontSize={9} fontWeight={700} fill={POS}>
-                  logsigmoid(z · (t·s + b))
+                  한 칸의 손실 = −logsigmoid(z · (t·s + b))
                 </text>
                 <text x={328} y={76} textAnchor="middle" fontSize={8} fill={NEG}>
                   칸마다 독립 · 행 합으로 나누지 않음
@@ -88,13 +154,12 @@ export default function SigmoidViz() {
                 <text x={200} y={104} fontSize={9} fontWeight={700} fill={BIAS}>
                   배치 N=1024일 때 한 행의 구성
                 </text>
-                <rect x={200} y={112} width={4} height={14} fill={POS} fillOpacity={0.5} stroke={POS} strokeWidth={1} />
-                <rect x={206} y={112} width={250} height={14} fill={NEG} fillOpacity={0.25} stroke={NEG} strokeWidth={1} />
-                <text x={200} y={140} fontSize={8} fill={POS}>
-                  양성 1
-                </text>
-                <text x={250} y={140} fontSize={8} fill={NEG}>
-                  음성 1023 · 편향이 판정선을 음수 쪽으로 옮겨 흡수
+                <rect x={200} y={112} width={10} height={10} fill={POS} fillOpacity={0.5} stroke={POS} />
+                <text x={216} y={121} fontSize={9} fill="currentColor">양성 1개</text>
+                <rect x={294} y={112} width={10} height={10} fill={NEG} fillOpacity={0.25} stroke={NEG} />
+                <text x={310} y={121} fontSize={9} fill="currentColor">음성 1,023개</text>
+                <text x={200} y={140} fontSize={9} fill="currentColor">
+                  초기에 음수 편향을 더해 모든 로짓을 낮춘다.
                 </text>
               </g>
             )}

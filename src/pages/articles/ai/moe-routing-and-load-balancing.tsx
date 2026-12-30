@@ -62,21 +62,21 @@ export default function MoeRoutingAndLoadBalancingArticle() {
             문제는 실제 배정이 argmax나 top-k로 정해져 미분할 수 없다는 점이다. Load balancing loss는 그 배정 비율 f_i를 router의 softmax 확률 P_i와 곱해 더한 값을 language-model loss에 더한다. f_i가 큰 expert는 P_i도 함께 낮아지는 방향으로 gradient가 흐르므로, 미분 불가능한 배정을 미분 가능한 확률을 통해 간접적으로 누르는 셈이다.
           </p>
           <p>
-            Top-1만 고르던 GShard·Switch와 달리 top-k(k≥2)에서는 f_i를 argmax 하나가 아니라 token마다 만들어지는 k개 슬롯 전체에서 센다. Expert 수 n, token 수 T이면 슬롯은 kT개이고 f_i는 그 가운데 expert i가 차지한 비율, P_i는 전체 T개 token에 대한 평균 softmax 확률이다.
+            Switch는 토큰마다 전문가 하나를 고른다. GShard는 두 번째 전문가를 확률적으로 선택한다. 이 글의 top-k(k≥2) 예시에서는 토큰마다 전문가 k개를 고르고, 그 슬롯 전체에서 배정 비율 f_i를 센다. Expert 수 n, token 수 T이면 슬롯은 kT개이고 f_i는 그 가운데 expert i가 차지한 비율, P_i는 전체 T개 token에 대한 평균 softmax 확률이다.
           </p>
         </div>
         <ExplainedFormula
           question="Router가 expert 하나에 쏠릴 때 load balancing loss는 그 쏠림을 어떻게 수치로 벌점화할까?"
-          idea="배정 비율 f_i는 하드 카운트라 미분할 수 없지만 평균 확률 P_i는 미분 가능하다. 두 값을 곱해 더하면 완전히 균등할 때 최솟값을 가지므로, 이 항을 language-model loss에 더하면 쏠린 expert의 확률을 낮추는 gradient가 생긴다."
+          idea="배정 비율 f_i는 하드 카운트라 미분할 수 없지만 평균 확률 P_i는 미분 가능하다. 두 값을 곱해 더한 벌점에서 평균 확률 P_i에 곱하는 계수는 αNf_i다. 배정 비율이 큰 전문가일수록 이 계수가 크다."
           formula={String.raw`f_i=\frac{1}{kT}\sum_{x}\mathbf{1}[i\in T_k(x)],\quad P_i=\frac{1}{T}\sum_x p_i(x),\quad L_{\mathrm{aux}}=\alpha N\sum_{i=1}^{N}f_iP_i`}
           annotatedFormula={String.raw`\begin{aligned}
 f_i&=\underbrace{\frac{1}{kT}\sum_{x}\mathbf{1}[i\in T_k(x)]}_{\text{expert }i\text{가 차지한 slot 비율(hard, 미분 불가)}}\\
 P_i&=\underbrace{\frac{1}{T}\sum_x p_i(x)}_{\text{전체 token 평균 softmax 확률(soft, 미분 가능)}}\\
-L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균등할 때 }\alpha\text{로 최소가 되는 벌점}}
+L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균등할 때 }\alpha\text{가 되는 벌점}}
 \end{aligned}`}
-          mobileFormula={String.raw`\begin{gathered}f_i=\underbrace{\frac{1}{kT}\sum_{x}\mathbf{1}[i\in T_k(x)]}_{\substack{\text{expert }i\text{가 차지한 slot 비율}\\[2pt]\text{(hard, 미분 불가)}}}\\[9pt]P_i=\underbrace{\frac{1}{T}\sum_x p_i(x)}_{\substack{\text{전체 token 평균 softmax}\\[2pt]\text{확률(soft, 미분 가능)}}}\\[9pt]L_{\mathrm{aux}}=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\substack{\text{완전히 균등할 때}\\[2pt]\alpha\text{로 최소가 되는 벌점}}}\end{gathered}`}
+          mobileFormula={String.raw`\begin{gathered}f_i=\underbrace{\frac{1}{kT}\sum_{x}\mathbf{1}[i\in T_k(x)]}_{\substack{\text{expert }i\text{가 차지한 slot 비율}\\[2pt]\text{(hard, 미분 불가)}}}\\[9pt]P_i=\underbrace{\frac{1}{T}\sum_x p_i(x)}_{\substack{\text{전체 token 평균 softmax}\\[2pt]\text{확률(soft, 미분 가능)}}}\\[9pt]L_{\mathrm{aux}}=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\substack{\text{완전히 균등할 때}\\[2pt]\alpha\text{가 되는 벌점}}}\end{gathered}`}
           operations={[
-            { expression: String.raw`\frac{1}{kT}\sum_x\mathbf{1}[i\in T_k(x)]`, annotation: ["token마다 만들어지는 kT개 slot 가운데", "expert i가 받은 slot 비율 계산"] },
+            { expression: String.raw`\frac{1}{kT}\sum_x\mathbf{1}[i\in T_k(x)]`, annotation: ["토큰 T개가 만든 kT개 슬롯 가운데", "expert i가 받은 slot 비율 계산"] },
             { expression: String.raw`\frac{1}{T}\sum_x p_i(x)`, annotation: ["전체 T개 token의 softmax 확률을 평균해", "expert i가 받은 soft weight 계산"] },
             { expression: String.raw`\alpha N\sum_i f_iP_i`, annotation: ["hard 비율과 soft 확률을 곱해 더한 뒤", "language-model loss에 더할 벌점 확정"] },
           ]}
@@ -88,8 +88,8 @@ L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균
             { symbol: "P_i", name: "평균 routing 확률", description: "Top-k 여부와 무관하게 전체 token에 대해 평균한 softmax 확률이다." },
             { symbol: String.raw`\alpha`, name: "Loss 강도", description: "Switch Transformer는 0.01을 쓴다." },
           ]}
-          assumptions={["Top-k가 hard 연산이라 f_i에는 gradient가 흐르지 않고 P_i를 통해서만 학습 신호가 전달된다.", "N개 expert가 완전히 균등하면 f_i=P_i=1/N이고 Σf_iP_i=1/N이라 L_aux=α로 최솟값이 된다."]}
-          interpretation="N=8, k=2, T=1,024이면 slot은 2,048개다. 한 expert가 그 30%(614 slot, 이상적 비율의 2.4배)를 받고 그 expert의 평균 확률이 0.22면 Σf_iP_i≈0.144이고 L_aux≈0.0115로, 균등 상태의 최솟값 0.01보다 약 15% 크다."
+          assumptions={["Top-k가 hard 연산이라 f_i에는 gradient가 흐르지 않고 P_i를 통해서만 학습 신호가 전달된다.", "모든 전문가에서 f_i=P_i=1/N이면 Σf_iP_i=1/N이고 L_aux=α다. 두 분포가 다를 수 있으므로 이 값이 항상 최솟값인 것은 아니다."]}
+          interpretation="N=8, k=2, T=1,024이면 slot은 2,048개다. 전문가 하나가 약 30%(614건, 균등 배정의 약 2.4배)를 받고 평균 확률이 0.22라고 하자. 나머지 확률 0.78을 일곱 전문가가 똑같이 나눈다고 가정하면 Σf_iP_i≈0.144이고 L_aux≈0.0115로, 균등할 때의 값 0.01보다 약 15% 크다."
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
@@ -120,7 +120,7 @@ L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균
           mobileFormula={String.raw`\begin{gathered}b_i^{(t+1)}=\underbrace{b_i^{(t)}}_{\text{이전 step bias}}\\[8pt]{}+\underbrace{\gamma}_{\substack{\text{고정 step}\\[2pt]\text{크기}}}\cdot\underbrace{\operatorname{sign}\!\left(\bar{c}^{(t)}-c_i^{(t)}\right)}_{\substack{\text{과부하면 }-1\text{,}\\[2pt]\text{ 부족하면 }+1}}\end{gathered}`}
           operations={[
             { expression: String.raw`\bar{c}^{(t)}-c_i^{(t)}`, annotation: ["평균 부하에서 expert i의 실제 부하를 빼", "과부하·부족 방향 확인"] },
-            { expression: String.raw`\gamma\cdot\operatorname{sign}`, annotation: ["부하 크기와 무관하게 한 step에", "bias를 정확히 γ=0.001만 움직인다"] },
+            { expression: String.raw`\gamma\cdot\operatorname{sign}`, annotation: ["평균과 같으면 그대로 두고", "부하가 다르면 γ=0.001씩 조정"] },
             { expression: String.raw`b_i^{(t)}+\gamma\cdot\operatorname{sign}`, annotation: ["과부하 expert 0은 0 → −0.001 → −0.002", "다음 step top-k 선택 점수에만 쓴다"] },
           ]}
           terms={[
@@ -129,13 +129,13 @@ L_{\mathrm{aux}}&=\underbrace{\alpha N\sum_{i=1}^{N}f_iP_i}_{\text{완전히 균
             { symbol: String.raw`c_i^{(t)}`, name: "이번 step 실제 부하", description: "이번 step에서 expert i가 받은 token 수다." },
             { symbol: String.raw`\bar{c}^{(t)}`, name: "평균 부하", description: "이번 step 전체 배정을 expert 수로 나눈 값이다." },
           ]}
-          assumptions={["Combine 단계의 가중치는 bias 없는 원래 확률을 쓰므로 bias를 키워도 mixture weight 자체는 바뀌지 않는다.", "매 step 관측한 부하만 보는 갱신이라 이전 step의 gradient 계산과 독립적이다."]}
+          assumptions={["Bias로 선택한 전문가가 달라질 수 있다. 이 예에서 선택한 출력을 합칠 때는 bias를 더하기 전의 확률을 쓴다.", "매 step 관측한 부하만 보는 갱신이라 이전 step의 gradient 계산과 독립적이다."]}
           interpretation="γ=0.001일 때 과부하 expert 0은 0 → −0.001 → −0.002로 두 step 내려가다가, 세 번째 step에 부하가 평균과 정확히 같아지면 sign이 0이라 그 step은 갱신을 멈춘다. 부족한 expert 5는 0 → 0.001 → 0.002 → 0.003으로 세 step 모두 오른다."
         />
         <TermBreakdown
           title="Load balancing loss와 auxiliary-loss-free bias가 개입하는 지점"
           items={[
-            { term: "Load balancing loss", description: "Language-model loss에 벌점 항을 더해 router의 gradient 자체를 바꾼다.", example: "α=0.01, N=8이면 균등 상태의 최솟값은 0.01이고 쏠릴수록 커진다.", boundary: "원래 objective와 섞이므로 α가 크면 token 내용보다 균등을 우선하게 된다." },
+            { term: "Load balancing loss", description: "Language-model loss에 벌점 항을 더해 router의 gradient 자체를 바꾼다.", example: "α=0.01, N=8이면 균등할 때 0.01이고 앞서 계산한 쏠림 예시에서는 약 0.0115다.", boundary: "원래 objective와 섞이므로 α가 크면 token 내용보다 균등을 우선하게 된다." },
             { term: "Auxiliary-loss-free bias", description: "Loss는 그대로 두고 top-k 선택 점수에만 bias를 더해 배정만 조정한다.", example: "γ=0.001이면 bias는 step마다 0.001씩만 움직여 천천히 수렴한다.", boundary: "선택은 바뀌어도 combine weight는 원래 확률을 쓰므로 bias 자체가 model이 배운 표현은 아니다." },
           ]}
         />

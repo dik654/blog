@@ -201,9 +201,9 @@ export default function ReconstructionAnomalyArticle() {
           question="Sample의 점수를 어떻게 경보로 바꿀까?"
           idea={
             <p>
-              Coordinate residual을 평균해 점수를 만든 뒤, 검증 자료와 운영 비용으로 정한
-              τ보다 클 때만 경보 후보로 표시한다. 식을 두 줄로 나누면 model score와 운영
-              판정이 서로 다른 상태라는 것이 드러난다.
+              각 자리에서 원본과 복원의 차이를 제곱하고 그 평균으로 점수를 구한다. 검증 자료와 운영 비용으로 정한
+              판정값 τ보다 점수가 클 때만 경보 후보로 표시한다. 첫째 줄에서 모델의 복원 점수를 구하고,
+              둘째 줄에서 그 점수를 판정값과 비교한다.
             </p>
           }
           formula={String.raw`s(x)=\frac1n\lVert x-g_\phi(f_\theta(x))\rVert_2^2,\quad \hat y=\mathbf1[s(x)>\tau]`}
@@ -215,7 +215,7 @@ export default function ReconstructionAnomalyArticle() {
             },
             {
               expression: String.raw`\sum_j(x_j-\hat x_j)^2`,
-              annotation: ["부호를 없앤 feature 오차를", "sample마다 누적한다"],
+              annotation: ["각 자리에서 구한 차이를 제곱하고", "한 표본 안에서 모두 더한다"],
             },
             {
               expression: String.raw`\frac1n`,

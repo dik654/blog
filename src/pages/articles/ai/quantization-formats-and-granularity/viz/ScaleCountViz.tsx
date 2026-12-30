@@ -77,28 +77,28 @@ export default function ScaleCountViz() {
               </div>
               <p className="mt-1 break-keep font-mono text-xs font-semibold">{scene.formula}</p>
             </div>
-            <div className="space-y-2">
+            <div className="@container/scales space-y-2">
               {SCENES.map((item, index) => {
                 const width = Math.max(1, (Math.log10(item.count) / LOG_MAX) * 100);
                 const on = index === active;
                 return (
-                  <div key={item.label} className="grid grid-cols-[6.5rem_minmax(0,1fr)_5.5rem] items-center gap-2 text-xs">
+                  <div key={item.label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 text-xs @min-[21rem]/scales:grid-cols-[6.5rem_minmax(0,1fr)_5.5rem]">
                     <span className={on ? "font-bold" : "text-muted-foreground"}>{item.label}</span>
-                    <div className="h-3 min-w-0 rounded-sm bg-muted/40">
+                    <div className="col-span-2 row-start-2 h-3 min-w-0 rounded-sm bg-muted/40 @min-[21rem]/scales:col-span-1 @min-[21rem]/scales:row-auto">
                       <div className="h-full rounded-sm" style={{ width: `${width}%`, backgroundColor: on ? "#2563eb" : "#94a3b8" }} />
                     </div>
                     <span className={`text-right font-mono ${on ? "font-bold" : "text-muted-foreground"}`}>{item.count.toLocaleString("en-US")}</span>
                   </div>
                 );
               })}
-              <div className="grid grid-cols-[6.5rem_minmax(0,1fr)_5.5rem] gap-2 text-[11px] text-muted-foreground">
-                <span />
-                <div className="relative h-4 font-mono">
+              <div className="grid text-xs text-muted-foreground @min-[21rem]/scales:grid-cols-[6.5rem_minmax(0,1fr)_5.5rem] @min-[21rem]/scales:gap-x-2">
+                <span className="hidden @min-[21rem]/scales:block" />
+                <div className="relative h-5 font-mono">
                   <span className="absolute left-0">1</span>
                   <span className="absolute -translate-x-1/2" style={{ left: `${(3 / LOG_MAX) * 100}%` }}>10³</span>
                   <span className="absolute right-0">10⁷</span>
                 </div>
-                <span />
+                <span className="hidden @min-[21rem]/scales:block" />
               </div>
             </div>
           </div>

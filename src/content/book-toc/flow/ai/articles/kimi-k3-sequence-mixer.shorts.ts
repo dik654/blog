@@ -26,7 +26,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         link: [["kimi", "state", "dashed"]],
         focus: ["state"],
         takeaway: "**고정 state**는 틀린 만큼만 고쳐 쓴다",
-        narration: "19장의 Kimi K3 칸에서 갈라진 곁가지다. 토큰 하나가 오면 KDA는 token 목록을 늘리는 대신 고정 state를 고친다. 예측 2에 새 value 4가 오면 일부만 남기고 일부만 써서 1.5가 된다.",
+        narration: "19장의 Kimi K3 칸에서 갈라진 곁가지다. 토큰 하나가 오면 KDA는 token 목록을 늘리는 대신 고정 state를 고친다. 예시에서는 이전 상태 2의 절반을 남긴다. 새 값 4와 이전 예측 2의 차이에서 4분의 1만 더하므로 새 상태는 1 + 0.25 × (4 − 2) = 1.5다.",
       },
       {
         label: "남기는 비율",

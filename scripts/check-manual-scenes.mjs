@@ -6,7 +6,7 @@ import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { chromium, webkit } from "playwright";
 import { articleHref } from "./lib/route-href.mjs";
-import { createSweepBrowser, SweepCleanupError } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 
 const { values } = parseArgs({ options: {
   base: { type: "string", default: "http://127.0.0.1:4173/blog" },
@@ -77,7 +77,7 @@ async function check(page, { route, section, errors }) {
 
 const results = [];
 for (const engine of engines) {
-  const browser = createSweepBrowser(() => engine.launch(), undefined, { measureMs: 45_000 });
+  const browser = createSweepBrowser(() => launchSweepEngine(engine), undefined, { measureMs: 45_000 });
   try {
     for (const [route, section] of cases) {
       for (const width of [390, 1440]) {

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parseArgs } from "node:util";
 import { chromium, webkit } from "playwright";
-import { createSweepBrowser } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 
 const { values } = parseArgs({ options: {
   base: { type: "string", default: "http://127.0.0.1:4173/blog" },
@@ -163,7 +163,7 @@ async function navigation(page, run) {
   assert.ok(await button.evaluate((el) => el === document.activeElement), "같은 글의 절 이동 버튼 초점이 사라졌다.");
 }
 for (const engine of engines) {
-  const browser = createSweepBrowser(() => engine.launch());
+  const browser = createSweepBrowser(() => launchSweepEngine(engine), undefined, { measureMs: 90_000 });
   try {
     for (const [width, height] of [[320, 568], [360, 640], [390, 800], [1440, 900]]) {
       const run = { engine: engine.name(), width, height, rows: [], failures: [] };
@@ -174,9 +174,11 @@ for (const engine of engines) {
         }, (page) => navigation(page, run));
       } catch (error) {
         run.failures.push(String(error.message).slice(0, 520));
+        if (error instanceof SweepCleanupError) throw error;
+      } finally {
+        console.log(run.engine, run.width, run.tab, run.rows.length, run.failures.join(", ") || "ok");
+        if (values.out) fs.writeFileSync(values.out, JSON.stringify(runs, null, 2) + "\n");
       }
-      console.log(run.engine, run.width, run.tab, run.rows.length, run.failures.join(", ") || "ok");
-      if (values.out) fs.writeFileSync(values.out, JSON.stringify(runs, null, 2) + "\n");
     }
   } finally {
     await browser.close();

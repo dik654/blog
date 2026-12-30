@@ -23,7 +23,7 @@ type Beat = readonly [use: number, label: string, title: string, subtitle: strin
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[]): Omit<ShortExplainerSpec, "id"> {
+function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[], alternatives = false): Omit<ShortExplainerSpec, "id"> {
   let before = 0;
   return {
     tag,
@@ -37,10 +37,14 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
         y: SLOTS[i].y,
         tone: tone ?? (i === use - 1 ? "accent" : "base"),
       }));
+      // 토큰과 다른 행동 표현은 같은 행동 값에서 갈라진다.
+      const fork = alternatives && use === 5;
+      if (fork) nodes[4] = { ...nodes[4], x: SLOTS[5].x };
+      const edges = nodes.slice(1).map((n, i) => ({ from: fork && i === 3 ? "n2" : nodes[i].id, to: n.id }));
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
+        edges,
+        pulses: [{ ...edges[edges.length - 1], kind: "payload" }],
         highlight: nodes.slice(before).map((n) => n.id),
       };
       before = use;
@@ -68,7 +72,7 @@ export const ACTION_INTERFACE_HEAD_SHORT: ShortExplainerSpec = { id: "vla-gap-he
   [3, "세 연결", "‘컵’이라는 말은 좌표를 거쳐 행동 값이 되어야 한다", "2절 · 세 연결", "**컵의 좌표**를 지나야 행동 값이 나온다", "컵이라는 말을 실제 물체에 잇는 것이 언어, 그 물체를 3D 위치와 자세에 잇는 것이 공간, 그 좌표를 행동 값에 잇는 것이 행동이다. 세 연결은 순서대로 쌓이지만 자동으로 이어지지 않는다."],
   [4, "토큰", "RT-2는 한 차원을 256칸으로 나눠 토큰으로 냈다", "2절 · 256칸 토큰", "행동 하나는 **256칸 토큰** 8개다", "RT-2는 각 차원을 256개 bin으로 이산화하고, 6-DoF 자세 변화·그리퍼·episode 종료의 차원 8개를 언어 토큰 번호로 재사용했다. 문법이 맞는 토큰이 충돌과 접촉까지 맞다는 뜻은 아니다."],
   [5, "다른 표현", "묶음과 분포로 내는 길도 있고 세대 교체가 아니다", "2절 · 묶음과 분포", "**다른 표현**은 비용과 데이터를 함께 따진다", "ACT는 여러 미래 행동을 묶음으로 예측했고 Diffusion Policy와 π0는 확산과 flow matching으로 연속 궤적의 분포를 다룬다. 이 순서는 세대 교체가 아니어서 표본 추출 비용, 제어 주기, 시연 수가 함께 맞아야 한다."],
-]) };
+], true) };
 
 export const EMBODIMENT_ALIGNMENT_HEAD_SHORT: ShortExplainerSpec = { id: "vla-gap-head-align", ...head("사전학습과 적응", "여러 로봇으로 사전학습하면 새 로봇에서 무엇이 남을까?", [
   ["여러 로봇", "22개 로봇 데이터"],

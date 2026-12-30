@@ -11,22 +11,22 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "곁가지",
-      title: "방향이 맞아도 점수가 커질 수 있다",
-      subtitle: "1절 · 경사하강 칸의 곁가지",
+      title: "4에서 같은 방향으로 가도 보폭에 따라 점수는 2나 32가 된다",
+      subtitle: "1절 · 이번에는 x²/2를 낮춘다",
       diagram: {
         nodes: [
-          { id: "n0", label: "경사하강", role: "본 흐름", x: C[0], y: R[0], tone: "muted" },
-          { id: "n1", label: "보폭과 수렴", role: "곁가지 글", x: C[1], y: R[0], tone: "base" },
-          { id: "n2", label: "확인할 것", role: "경로와 배율", x: C[1], y: R[1], tone: "accent" },
+          { id: "n0", label: "출발점", role: "x=4, 기울기 4", x: C[0], y: R[0], tone: "muted" },
+          { id: "n1", label: "보폭 0.5", role: "x=2, 점수 2", x: C[1], y: R[0], tone: "base" },
+          { id: "n2", label: "보폭 3", role: "x=−8, 점수 32", x: C[0], y: R[1], tone: "accent" },
         ],
-        edges: [{ from: "n0", to: "n1", dashed: true }, { from: "n1", to: "n2" }],
-        highlight: ["n2"],
-        pulses: [{ from: "n1", to: "n2", kind: "payload" }],
+        edges: [{ from: "n0", to: "n1" }, { from: "n0", to: "n2" }],
+        highlight: ["n1", "n2"],
+        pulses: [{ from: "n0", to: "n1", kind: "payload" }, { from: "n0", to: "n2", kind: "payload" }],
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
-      takeaway: "**보폭과 수렴**은 반복이 도착하는지 따진다",
-      narration: "8장 최적화의 경사하강 칸에서 갈라지는 곁가지다. 보폭과 수렴을 본다.",
-      mentions: ["경사하강", "보폭과 수렴"],
+      takeaway: "같은 **출발점**에서 보폭 0.5를 쓰면 점수가 8에서 2로 줄고 보폭 3을 쓰면 32로 늘어난다",
+      narration: "출발점 x=4에서 점수는 8이고 기울기는 4다. 보폭 0.5를 쓰면 4−0.5×4=2가 되어 점수도 2다. 처음 위치 4로 돌아와 보폭 3을 쓰면 4−3×4=−8이 되고 점수는 32로 올라간다.",
+      mentions: ["출발점", "보폭 0.5", "보폭 3"],
     },
     {
       label: "규칙",
@@ -68,11 +68,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "반복 고리",
-      title: "새 위치에서 다시 평가한다",
-      subtitle: "4절 · 고정 기울기와 대비",
+      title: "4에서 2로 옮겼다면 이제 2에서 기울기를 구한다",
+      subtitle: "4절 · 보폭은 0.5로 고정한다",
       diagram: {
         nodes: [
-          { id: "n0", label: "평가", role: "기울기", x: C[0], y: R[0], tone: "base" },
+          { id: "n0", label: "평가", role: "기울기 4", x: C[0], y: R[0], tone: "base" },
           { id: "n1", label: "빼기", role: "x − ηg", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "다시 평가", role: "새 기울기", x: C[1], y: R[1], tone: "accent" },
         ],
@@ -81,8 +81,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "n1", to: "n2", kind: "payload" }],
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
-      takeaway: "**다시 평가**를 빼면 0을 지나친다",
-      narration: "평가하고 이동한 뒤 다시 평가하는 고리를 돈다.",
+      takeaway: "기울기를 **다시 평가**하면 4→2→1로 간다. 처음 기울기 4를 또 쓰면 2에서 0으로 간다",
+      narration: "처음 평가한 기울기 4에 0.5를 곱해 빼면 2다. 여기서 다시 평가한 기울기는 2이므로 2−0.5×2=1이다. 처음 기울기 4만 계속 쓰면 2에서 0에 닿은 뒤에도 2를 빼서 0을 지나친다.",
       mentions: ["평가", "다시 평가"],
     },
     {
@@ -163,12 +163,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "오차 경계",
-      title: "한 번의 감소를 쌓으면 경계가 된다",
-      subtitle: "9절 · μ=2, L=8",
+      title: "네 번 뒤 오차 비율의 상한과 실제 값을 비교한다",
+      subtitle: "9절 · x²+4y²에서 μ=2, L=8, 보폭 1/8",
       diagram: {
         nodes: [
-          { id: "n0", label: "한 번 감소", role: "‖g‖²/(2L)", x: C[0], y: R[0], tone: "base" },
-          { id: "n1", label: "오차 비율", role: "1−μ/L=3/4", x: C[1], y: R[0], tone: "base" },
+          { id: "n0", label: "감소량 하한", role: "‖g‖²/(2L)", x: C[0], y: R[0], tone: "base" },
+          { id: "n1", label: "오차 비율 상한", role: "1−μ/L=3/4", x: C[1], y: R[0], tone: "base" },
           { id: "n2", label: "네 번 뒤", role: "≤ 81/256배", x: C[1], y: R[1], tone: "accent" },
         ],
         edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
@@ -176,9 +176,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "n1", to: "n2", kind: "payload" }],
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
-      takeaway: "**네 번 뒤** 오차는 초기 오차의 81/256 이하다",
-      narration: "한 번 감소할 때마다 이전 오차의 3/4 이하가 남는다고 하자. 네 번 뒤에는 오차 비율의 상한이 (3/4)⁴, 곧 81/256이다.",
-      mentions: ["한 번 감소", "오차 비율", "네 번 뒤"],
+      takeaway: "**네 번 뒤** 오차는 처음의 81/256 이하다. (1,0)에서 시작하면 실제 비율은 (3/4)⁸이다",
+      narration: "감소량 하한과 강한 볼록성을 함께 쓰면 한 걸음 뒤 오차 비율 상한은 3/4다. 네 번 뒤에는 (3/4)⁴=81/256이다. 이번 예에서 (1,0)부터 시작하면 x는 매번 3/4배가 되고 y는 0을 유지한다. 오차는 x²이라 네 번 뒤 실제 비율은 (3/4)⁸로 더 작다.",
+      mentions: ["감소량 하한", "오차 비율 상한", "네 번 뒤"],
     },
     {
       label: "교재 대조",

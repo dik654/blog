@@ -1,6 +1,6 @@
 const paths = [
-  ["AR(p)", "과거 값 Y′", "관성·mean reversion", "φ"],
-  ["MA(q)", "과거 innovation ε", "충격의 잔여 효과", "θ"],
+  ["AR(p)", "과거 차분값 Z", "관성·mean reversion", "φ"],
+  ["MA(q)", "과거 충격 ε", "충격의 잔여 효과", "θ"],
 ] as const;
 
 export default function ArmaMemoryViz() {

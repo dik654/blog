@@ -19,8 +19,8 @@ function Glyph({ item, x }: { item: Item; x: number }) {
     {item.shape === "stack" && <g>{[0,1,2].map(i=><rect key={i} x={x-31+i*4} y={72+i*10} width="62" height="36" rx="3" fill="var(--background)" stroke={i===2?stroke:"var(--border)"}/>)}</g>}
     {item.shape === "compare" && <g><path d={`M${x-31} 79 H${x+7} V96 H${x-31} Z`} fill={fill} fillOpacity=".1" stroke={stroke}/><path d={`M${x-18} 106 H${x+31} V123 H${x-18} Z`} fill={fill} fillOpacity=".18" stroke={stroke}/></g>}
     {item.shape === "seal" && <g><circle cx={x} cy="100" r="31" fill="var(--background)" stroke={stroke} strokeWidth="1.25"/><path d={`M${x-14} 100 L${x-3} 112 L${x+18} 85`} fill="none" stroke={fill} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/></g>}
-    <text x={x} y="97" textAnchor="middle" className="fill-foreground text-[10px] font-bold">{item.label}</text>
-    <text x={x} y="112" textAnchor="middle" className="fill-muted-foreground text-[8px]">{item.note}</text>
+    <text x={x} y="34" textAnchor="middle" className="fill-foreground text-[10px] font-bold">{item.label}</text>
+    <text x={x} y="49" textAnchor="middle" className="fill-muted-foreground text-[8px]">{item.note}</text>
   </motion.g>;
 }
 

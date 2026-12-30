@@ -15,7 +15,7 @@ const SCENES = [
 ] as const;
 
 const W = 360;
-const H = 180;
+const H = 187;
 const LEFT = 40;
 const RIGHT = 16;
 const BASE = 148;

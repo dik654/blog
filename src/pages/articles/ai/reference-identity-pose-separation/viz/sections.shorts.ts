@@ -137,7 +137,7 @@ export const REF_GATE: ShortExplainerSpec = {
       subtitle: "실험 네 규칙",
             link: [["sus", "rule"]],
       focus: ["rule"],
-      takeaway: "**실험 규칙**: 반대 손잡이까지 훑고 결론",
+      takeaway: "**실험 규칙**에 따라 세기를 반대 방향으로도 바꿔 본다",
       narration: "실험 규칙은 네 가지다. 격리 결과를 실제 한계로 읽지 않는 것도 포함된다.",
     },
     {

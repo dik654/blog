@@ -283,7 +283,7 @@ e&=\underbrace{\lVert r\rVert_2^2}_{\text{잔차의 제곱 크기}}\\
         <ElboChainViz />
         <ExplainedFormula
           question="log p_θ(x₀)를 직접 최적화하지 못하면 어떤 대안을 쓸까?"
-          idea="고정된 정방향 분포 q를 중요도 분포(importance distribution)로 써서 log p_θ(x₀)의 하한을 만든다. 베이즈 규칙(Bayes rule)으로 q(xₜ|x_{t-1})을 q(x_{t-1}|xₜ,x₀)로 바꿔 쓰면 곱이 서로 상쇄되어(telescoping) T+1개의 독립 항으로 쪼개진다."
+          idea="고정된 정방향 분포 q를 중요도 분포(importance distribution)로 써서 log p_θ(x₀)의 하한을 만든다. 베이즈 규칙(Bayes rule)으로 q(xₜ|x_{t-1})을 q(x_{t-1}|xₜ,x₀)로 바꿔 쓰면 곱이 서로 상쇄되어(telescoping) 부호를 뒤집은 손실이 T+1개 항의 합으로 정리된다. 아래 식에서는 정방향 경로에 대한 기댓값 기호를 생략했다."
           formula={String.raw`L_{\mathrm{vlb}}=D_{\mathrm{KL}}(q(x_T\mid x_0)\Vert p(x_T))+\sum_{t=2}^{T}D_{\mathrm{KL}}(q(x_{t-1}\mid x_t,x_0)\Vert p_\theta(x_{t-1}\mid x_t))-\log p_\theta(x_0\mid x_1)`}
           annotatedFormula={String.raw`\begin{aligned}
 L_T&=\underbrace{D_{\mathrm{KL}}(q(x_T\mid x_0)\Vert p(x_T))}_{\text{학습 매개변수가 없는 사전분포 맞춤 항}}\\
@@ -294,8 +294,8 @@ L_0&=\underbrace{-\log p_\theta(x_0\mid x_1)}_{\text{마지막 이산 복원 항
             {
               expression: String.raw`D_{\mathrm{KL}}(q(x_T\mid x_0)\Vert p(x_T))`,
               annotation: [
-                "T가 크면 q(x_T|x0)가 사실상 N(0,I)라서",
-                "이 항은 학습과 거의 무관하다",
+                "정방향 q와 사전분포가 고정되어",
+                "이 항에는 학습 매개변수가 없다",
               ],
             },
             {
@@ -333,9 +333,9 @@ L_0&=\underbrace{-\log p_\theta(x_0\mid x_1)}_{\text{마지막 이산 복원 항
           ]}
           assumptions={[
             "정방향 q는 학습 매개변수가 없는 고정 가우시안 마르코프 사슬이다.",
-            "T가 충분히 크면 q(x_T|x0)는 사실상 N(0,I)라서 L_T는 상수에 가깝다.",
+            "T가 충분히 크고 잡음이 충분히 섞이면 q(x_T|x0)가 사전분포 N(0,I)에 가까워져 L_T가 작아진다.",
           ]}
-          interpretation="실제 학습은 L_T가 아니라 t=2..T의 L_{t-1} 항들에서 일어난다. 각 항은 역방향 한 step에서 정답 사후분포와 모델이 얼마나 잘 맞는지를 잰다."
+          interpretation="L_T에는 학습 매개변수 θ가 없다. t=2…T의 L_{t−1}은 역방향 한 걸음에서 정답 사후분포와 모델을 비교한다. x₁에서 x₀를 복원하는 마지막 항 L₀에도 θ가 들어간다."
         />
         <LearningTerm
           name="닫힌 형태의 역방향 사후분포(closed-form reverse posterior)"
@@ -347,19 +347,19 @@ L_0&=\underbrace{-\log p_\theta(x_0\mid x_1)}_{\text{마지막 이산 복원 항
         <NoiseReparamViz />
         <ExplainedFormula
           question="모델이 평균 μ_θ 대신 잡음 ε_θ를 예측하도록 바꿔 쓰는 이유는 무엇일까?"
-          idea="q(x_{t-1}|xₜ,x₀)와 p_θ(x_{t-1}|xₜ)를 같은 분산의 가우시안으로 두면 KL(KL 발산, 두 분포가 얼마나 다른지 재는 값)은 평균 차이의 제곱과 같아진다. 닫힌 형태의 사후분포 평균을 xₜ와 ε만의 식으로 바꾸고 모델도 같은 꼴로 다시 짜면, 남는 항이 정확히 잡음 예측 제곱 오차이다."
+          idea="q(x_{t-1}|xₜ,x₀)와 p_θ(x_{t-1}|xₜ)를 같은 분산의 가우시안으로 두면 KL(KL 발산, 두 분포가 얼마나 다른지 재는 값)은 평균 차이의 제곱을 공통 분산의 두 배로 나눈 값이다. 닫힌 형태의 사후분포 평균을 xₜ와 ε만의 식으로 바꾸고 모델도 같은 꼴로 다시 짜면, 시각별 가중치와 잡음 예측 제곱 오차의 곱이 남는다."
           formula={String.raw`D_{\mathrm{KL}}=\frac{1}{2\sigma_t^2}\lVert\tilde\mu_t(x_t,x_0)-\mu_\theta(x_t,t)\rVert^2`}
           annotatedFormula={String.raw`\begin{aligned}
-D_{\mathrm{KL}}&=\underbrace{\frac{1}{2\sigma_t^2}\lVert\tilde\mu_t-\mu_\theta\rVert^2}_{\text{같은 분산의 두 가우시안 KL은 평균 차이의 제곱}}\\
+D_{\mathrm{KL}}&=\underbrace{\frac{1}{2\sigma_t^2}\lVert\tilde\mu_t-\mu_\theta\rVert^2}_{\text{같은 분산의 두 가우시안 KL은 평균차 제곱에 비례}}\\
 \mu_\theta(x_t,t)&=\underbrace{\frac{1}{\sqrt{\alpha_t}}\Big(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(x_t,t)\Big)}_{\text{모델이 평균 대신 잡음 }\epsilon_\theta\text{를 내도록 다시 구성}}\\
 L_{t-1}&=\underbrace{w_t\,\mathbb E\big[\lVert\epsilon-\epsilon_\theta(x_t,t)\rVert^2\big]}_{\text{대입 뒤에 남는 항 — }w_t=1\text{로 두면 }L_\varepsilon}
-\end{aligned}`} mobileFormula={String.raw`\begin{gathered}D_{\mathrm{KL}}=\underbrace{\frac{1}{2\sigma_t^2}\lVert\tilde\mu_t-\mu_\theta\rVert^2}_{\substack{\text{같은 분산의 두 가우시안}\\[2pt]\text{KL은 평균 차이의 제곱}}}\\[12pt]\mu_\theta(x_t,t)\\[8pt]=\underbrace{\begin{gathered}\frac{1}{\sqrt{\alpha_t}}\Big(x_t\\[5pt]-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(x_t,t)\Big)\end{gathered}}_{\substack{\text{모델이 평균 대신 잡음 }\epsilon_\theta\\[2pt]\text{를 내도록 다시 구성}}}\\[12pt]L_{t-1}\\[8pt]=\underbrace{w_t\,\mathbb E\big[\lVert\epsilon-\epsilon_\theta(x_t,t)\rVert^2\big]}_{\substack{\text{대입 뒤에 남는 항 —}\\[2pt]w_t=1\text{로 두면 }L_\varepsilon}}\end{gathered}`}
+\end{aligned}`} mobileFormula={String.raw`\begin{gathered}D_{\mathrm{KL}}=\underbrace{\frac{1}{2\sigma_t^2}\lVert\tilde\mu_t-\mu_\theta\rVert^2}_{\substack{\text{같은 분산의 두 가우시안}\\[2pt]\text{KL은 평균차 제곱에 비례}}}\\[12pt]\mu_\theta(x_t,t)\\[8pt]=\underbrace{\begin{gathered}\frac{1}{\sqrt{\alpha_t}}\Big(x_t\\[5pt]-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(x_t,t)\Big)\end{gathered}}_{\substack{\text{모델이 평균 대신 잡음 }\epsilon_\theta\\[2pt]\text{를 내도록 다시 구성}}}\\[12pt]L_{t-1}\\[8pt]=\underbrace{w_t\,\mathbb E\big[\lVert\epsilon-\epsilon_\theta(x_t,t)\rVert^2\big]}_{\substack{\text{대입 뒤에 남는 항 —}\\[2pt]w_t=1\text{로 두면 }L_\varepsilon}}\end{gathered}`}
           operations={[
             {
               expression: String.raw`\frac{1}{2\sigma_t^2}\lVert\tilde\mu_t-\mu_\theta\rVert^2`,
               annotation: [
                 "같은 분산의 두 가우시안 KL을",
-                "평균 차이의 제곱으로 정리한다",
+                "평균 차이의 제곱을 2σₜ²로 나눠 구한다",
               ],
             },
             {

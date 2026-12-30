@@ -5,13 +5,13 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /**
  * 한 mechanism만 보여 준다: 같은 training coverage grid 위에서 compositional
- * generalization(알려진 축 안의 안 본 조합)과 OOD generalization(아예 새 축)이
+ * generalization(알려진 축 안의 안 본 조합)과 OOD generalization(여기서는 새 물체)이
  * 서로 다른 지점에서 실패한다는 것을 대비한다.
  */
 const OBJECTS = ["Cup", "Box", "Bottle", "Pan"] as const;
 const LOCATIONS = ["Left", "Center", "Right", "Shelf"] as const;
 // 학습 때 실제로 본 (object, location) 조합. Bottle-Shelf는 두 축 모두 알지만
-// 그 조합만 못 봤고, Pan은 행 전체가 학습에 아예 없던 새 축이다.
+// 그 조합만 못 봤고, Pan은 행 전체가 학습에 없던 새 물체다.
 const SEEN = new Set([
   "Cup|Left", "Cup|Center", "Cup|Right", "Cup|Shelf",
   "Box|Left", "Box|Center", "Box|Right", "Box|Shelf",
@@ -24,15 +24,15 @@ const OOD_TARGET_CELL = "Pan|Center";
 const SCENES = [
   "학습 데이터가 덮는 조합",
   "Compositional: 안 본 조합 하나",
-  "OOD: 아예 새로운 축 등장",
+  "OOD: 처음 보는 물체",
   "두 실패 지점을 함께 비교",
 ] as const;
 
 const NOTES = [
   "3개 object × 4개 location 중 대부분의 조합을 이미 학습에서 봤다. 아직 회색 칸(Bottle-Shelf)이 하나 남아 있다.",
   "Bottle과 Shelf는 각각 학습에서 본 값이지만 그 둘의 조합은 처음이다. 이미 아는 축들을 새로 조합하는 능력이 compositional generalization이다.",
-  "Pan은 object 축 자체가 학습에 없던 값이다. 조합이 아니라 분포 자체가 다른 상황에 대응하는 능력을 out-of-distribution(OOD) generalization이라 한다.",
-  "같은 policy라도 두 실패는 원인이 다르다. Compositional 실패는 조합 부족, OOD 실패는 분포 자체의 부재다.",
+  "Pan은 물체 축에서 새로 만난 값이다. 학습할 때 보지 못한 물체라 어느 위치에도 시연이 없다. 여기서는 분포 밖(OOD) 일반화의 예로 든다.",
+  "Bottle과 Shelf의 조합은 한 칸만 비어 있다. Pan은 물체 자체가 처음이라 행 전체가 비어 있다. 두 경우의 성공률을 나눠 본다.",
 ] as const;
 
 type Tone = "seen" | "empty" | "gap" | "ood-row" | "ood-target";
@@ -66,8 +66,8 @@ export default function ImitationLearningAndPolicyGeneralizationViz() {
     <VizFrame
       eyebrow="Policy generalization taxonomy"
       title="Compositional 실패와 OOD 실패는 같은 grid에서 다른 지점을 가리킨다"
-      description="Object × location 학습 coverage 위에서 안 본 조합과 아예 새로운 축을 같은 그림으로 대비한다."
-      note="Object·location 4×4 예시는 mechanism을 보여 주기 위한 단순화이며 실제 dataset의 축 개수가 아니다."
+      description="Object × location 학습 coverage 위에서 처음 보는 조합과 처음 보는 물체을 같은 그림으로 대비한다."
+      note="Object·location 4×4 예시는 mechanism을 보여 주기 위한 단순화이며 실제 자료의 물체와 위치 개수를 뜻하지 않는다."
     >
       <div
         id={scenes.playbackId}

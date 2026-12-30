@@ -43,7 +43,7 @@ export default function PointInTimeWindowViz() {
         const inCount: readonly number[] = cut === null ? (active === 3 ? EVENTS.map((e) => e.day) : []) : counted(cut).map((e) => e.day);
         return (
           <div className="min-w-0">
-            <svg viewBox="0 0 360 120" className="mx-auto block h-auto w-full max-w-[560px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
+            <svg viewBox="0 -7 360 127" className="mx-auto block h-auto w-full max-w-[560px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
               {cut !== null && (
                 <>
                   <rect x={x(Math.max(0, cut - W))} y={22} width={x(cut) - x(Math.max(0, cut - W))} height={58} fill="#2563eb" opacity={0.08} />

@@ -83,7 +83,7 @@ export default function QuantizationFormatsAndGranularityViz() {
         onKeyDown={scenes.onKeyDown}
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
-        <div data-viz-live-only className="flex min-h-0 flex-1 flex-col justify-center">
+        <div data-viz-live-only className="flex min-h-0 flex-1 flex-col justify-center pt-3">
           <p className="text-[11px] font-black text-primary">
             장면 · {String(active + 1).padStart(2, "0")}
           </p>

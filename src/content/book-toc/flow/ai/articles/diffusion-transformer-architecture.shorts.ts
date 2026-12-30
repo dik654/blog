@@ -22,7 +22,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 잡음 낀 그림(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 두 패치 크기와 세 결합 방식은 각각 대안이다. 호출당 시간과 호출 수는 따로 계산한다. */
 function scene(
   label: string,
   title: string,
@@ -32,14 +32,39 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  layout: "chain" | "patches" | "time" | "streams" | "runtime" = "chain",
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "잡음 낀 그림", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
-  const last = SLOTS[steps.length - 1].id;
+  let edges: { from: string; to: string }[] = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  let last: string = SLOTS[steps.length - 1].id;
+  if (layout === "patches" || layout === "runtime") {
+    edges = [
+      { from: "req", to: "s1" }, { from: "s1", to: "s2" },
+      { from: "req", to: "s3" }, { from: "s3", to: "s4" },
+    ];
+    if (layout === "runtime") {
+      nodes.push({ id: "total", label: "DiT 시간", role: "0.6 × 4 = 2.4", x: C[1], y: R[2], tone: "accent" });
+      edges.push({ from: "s2", to: "total" }, { from: "s4", to: "total" });
+      last = "total";
+    }
+  } else if (layout === "time") {
+    edges = [
+      { from: "req", to: "s1" }, { from: "s1", to: "s3" },
+      { from: "s2", to: "s3" }, { from: "s2", to: "s4" },
+    ];
+  } else if (layout === "streams") {
+    nodes[3].y = R[2];
+    nodes[4].x = C[1];
+    nodes.push({ id: "join", label: "결합 방식", role: "세 가지 예", x: C[0], y: R[1] });
+    edges = [
+      { from: "req", to: "join" }, { from: "s1", to: "join" },
+      { from: "join", to: "s2" }, { from: "join", to: "s3" }, { from: "join", to: "s4" },
+    ];
+  }
   return {
     label,
     title,
@@ -47,9 +72,9 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "request" as const }],
+      pulses: edges.filter(({ from, to }) => to === last || (layout === "patches" && to === "s2") || (layout === "streams" && from === "join")).map((edge) => ({ ...edge, kind: "request" as const })),
       zoom: ZOOM,
-      highlight: [last],
+      highlight: layout === "patches" ? ["s2", "s4"] : layout === "streams" ? ["s2", "s3", "s4"] : [last],
     },
     takeaway,
     narration,
@@ -67,10 +92,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "64×64 격자를 patch로 잘라 token 열로 읽는다",
       "1절 · patch가 token 수를 정한다",
       "작은 격자",
-      [["64×64 격자", "잠재 격자 한 장", "muted"], ["2×2 patch", "한 변이 2칸"], ["token 1024개", "32×32"], ["4×4 patch", "token 256개"]],
+      [["2×2 patch", "한 변이 2칸"], ["token 1024개", "32×32", "accent"], ["4×4 patch", "한 변이 4칸"], ["token 256개", "16×16"]],
       "**patch** 크기가 token 수와 attention 비용을 정한다",
       "64×64 latent를 2×2 patch로 자르면 32×32, 곧 1024개 token이 된다. 4×4 patch로 키우면 token은 256개로 줄지만 token 하나가 더 넓은 공간을 뭉친다. patch 한 변을 절반으로 줄이면 token은 4배, dense attention 쌍은 16배가 된다(dense global attention 가정).",
-      ["64×64 격자", "2×2 patch", "token 1024개", "4×4 patch"],
+      ["2×2 patch", "token 1024개", "4×4 patch", "token 256개"],
+      "patches",
     ),
     scene(
       "시간 조건",
@@ -81,6 +107,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "**시간 임베딩**은 token을 늘리지 않고 블록의 계산을 바꾼다",
       "같은 latent 무늬라도 잡음이 거의 없는 마지막 step과 순수한 잡음에 가까운 첫 step에서는 필요한 갱신이 다르다. 시간 임베딩이 블록마다 scale·shift와 residual 게이트를 조절하고, AdaLN-Zero는 게이트를 0에 가깝게 초기화해 학습 초기의 급한 변화를 막는다. 긴 prompt의 token별 의미는 이 식 하나로 풀리지 않는다.",
       ["시간 임베딩", "크기·이동", "게이트"],
+      "time",
     ),
     scene(
       "글과 그림",
@@ -91,16 +118,18 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "**stream** 설계는 weight 공유와 정보 교환을 따로 고른다",
       "긴 prompt의 token별 의미를 읽으려면 cross-attention이나 글·그림 token이 만나는 joint stream이 필요하다. 이중 stream은 modality별 weight로 먼저 처리한 뒤 attention에서 정보를 주고받고, 단일 stream은 한 열과 공통 블록으로 구현을 단순하게 만든다. Krea 2의 단일 stream 선택은 다른 데이터·규모의 결과라 MMDiT의 상위호환이라는 근거가 되지 않는다.",
       ["글 token", "교차 어텐션", "이중 stream", "단일 stream"],
+      "streams",
     ),
     scene(
       "호출 비용",
       "블록 한 번이 빨라져도 여러 번 부르는 비용은 따로 남는다",
       "4절 · 한 번의 시간과 호출 횟수",
       "같은 모양의 예측",
-      [["DiT 한 번", "forward 1회", "muted"], ["NFE", "호출 횟수"], ["한 번 빠르게", "kernel 최적화"], ["호출 줄이기", "solver·증류"]],
-      "총 latency는 **한 번의 시간**과 **호출 횟수**의 곱이다",
-      "복원기는 sampling step마다 잡음 낀 token 전체를 다시 읽으므로 LLM처럼 앞부분 K/V를 cache하는 구조가 기본이 아니다. FlashAttention·GQA·kernel fusion은 NFE 한 번의 시간을 줄이고, distillation과 solver 선택은 NFE 수를 줄인다. 두 축은 곱으로 만나지만 실패 원인이 달라 따로 기록한다.",
-      ["DiT 한 번", "NFE", "한 번 빠르게", "호출 줄이기"],
+      [["한 번 빠르게", "커널 최적화"], ["DiT 한 번", "1 → 0.6단위"], ["호출 줄이기", "풀이기·증류"], ["NFE", "8 → 4회", "base"]],
+      "**DiT 시간**은 한 번의 시간에 호출 횟수를 곱해 구한다",
+      "복원기는 매번 잡음 낀 토큰 전체를 읽어 이전 접두사의 K/V를 그대로 쓰기 어렵다. FlashAttention·GQA·커널 결합으로 DiT 한 번을 빠르게 하고, 증류와 풀이기 선택으로 NFE를 줄일 수 있다. 예시에서 두 개선을 합친 DiT 시간은 0.6 × 4 = 2.4단위다. 전체 지연은 따로 잰다.",
+      ["DiT 한 번", "NFE", "한 번 빠르게", "호출 줄이기", "DiT 시간"],
+      "runtime",
     ),
   ],
 };

@@ -31,9 +31,9 @@ function scene(index: number, gridRole: string, activeRole?: string) {
     if (index === 5 && slot.id === "task") return { ...slot, role: "256×1024", tone: "base" };
     return { ...slot, role: i === index && activeRole ? activeRole : ROLES[i - 1], tone: i === index ? "accent" : "muted" };
   });
-  // 픽셀을 패치로 나누고, 패치별 표현을 언어 모델의 입력으로 옮긴다.
+  // 패치 분할은 두 칸의 값으로 보인다. 합성곱 곁가지와 교차하지 않게 마지막 투영에만 화살표를 그린다.
   const edges = index === 5
-    ? [{ from: "grid", to: "rf" }, { from: "task", to: "vlm" }]
+    ? [{ from: "task", to: "vlm" }]
     : SLOTS.slice(1, index + 1).map((slot, i) => ({ from: SLOTS[i].id, to: slot.id }));
   const last = edges[edges.length - 1];
   return {
@@ -83,25 +83,25 @@ export const VISION_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "27.3절 · 입력을 보존하는 경로",
       diagram: scene(3, "5에서 4로", "x=5 → y=4"),
       takeaway: "**잔차 연결**은 입력을 그대로 더해 두 경로로 기울기를 보낸다",
-      narration: "깊은 plain CNN은 test 오차뿐 아니라 학습 오차도 나빠진다. ResNet은 전체 mapping 대신 입력에서 필요한 변화 F(x)만 배우게 한다. x=5에 F(x)=−1을 더하면 y=4이고, F가 0이면 block은 그대로 입력을 내보낸다. 역전파에서는 shortcut의 항과 residual branch의 항이 더해져 흐른다.",
+      narration: "ResNet 논문에서는 일반 합성곱 신경망의 깊이를 늘렸을 때 시험 오차와 학습 오차가 모두 커지는 사례를 보고했다. 입력을 그대로 더하는 잔차 연결에서는 변화량 F(x)를 학습한다. x=5에 F(x)=−1을 더하면 y=4다. 덧셈에서 F(x)가 0이면 입력이 그대로 남는다. 역전파에서는 shortcut의 항과 residual branch의 항이 더해져 흐른다.",
       mentions: ["잔차 연결", "y=4"],
     },
     {
       label: "출력 좌표",
-      title: "답의 단위는 분류는 이미지, 탐지는 box, 분할은 pixel",
+      title: "분류는 이미지, 탐지는 상자, 분할은 픽셀 단위로 답한다",
       subtitle: "27.4절 · 답의 단위가 보존할 공간 축을 정한다",
       diagram: scene(4, "feature 텐서", "답의 단위"),
       takeaway: "**출력 좌표**를 먼저 정해야 backbone이 남길 해상도가 정해진다",
-      narration: "같은 feature 텐서가 과제에 따라 다른 모양의 답이 된다. 분류는 공간 축을 모아 class score 하나만 남기고, 탐지는 물체 후보마다 class와 box 좌표를 붙이고, 분할은 출력 격자를 유지해 pixel마다 class를 낸다. 지나치게 줄인 downsampling이 지운 작은 물체와 경계는 head가 되살리지 못하므로, 분류 정확도 하나로 다른 과제를 판정하지 않는다.",
+      narration: "같은 feature 텐서가 과제에 따라 다른 모양의 답이 된다. 분류는 공간 축을 모아 이미지마다 클래스별 점수를 낸다. 탐지는 물체 후보마다 클래스별 점수와 상자 좌표를 붙인다. 분할은 격자의 픽셀마다 클래스별 점수를 남긴다. 해상도를 지나치게 낮추면 작은 물체와 경계가 사라질 수 있어 분류 정확도 하나로 다른 과제를 판정하지 않는다.",
       mentions: ["출력 좌표", "feature 텐서"],
     },
     {
       label: "시각 언어",
-      title: "224×224 이미지가 256×5120 visual token이 된다",
+      title: "224×224 이미지를 5120차원 토큰 256개로 바꾼다",
       subtitle: "27.5절 · 이미지 격자를 언어 모델의 입력 공간으로 옮기기",
       diagram: scene(5, "224×224×3", "256×5120"),
       takeaway: "**시각 언어** 모델은 이미지를 토큰 열로 만든다",
-      narration: "224×224 이미지를 14×14 크기의 패치로 나누면 16×16=256개이고, vision encoder가 각각을 1024차원 표현으로 바꿔 256×1024를 만든다. projector가 마지막 차원만 LLM hidden 크기 5120으로 옮겨 256×5120 visual token이 되고, 질문의 text token 앞에 이어 붙인다. 연결 부품과 삽입 위치는 모델마다 다르고, 답을 생성하는 경로는 후보를 검색하는 경로와 구분한다.",
+      narration: "이 예에서 224×224 이미지를 14×14 크기로 나누면 패치가 16×16=256개 나온다. 비전 인코더가 각 패치를 1024차원으로 표현해 256×1024를 만든다. 투영층이 마지막 차원을 언어 모델에 맞춰 5120으로 바꾸면 시각 토큰의 배열은 256×5120이 된다. 이 토큰을 질문의 텍스트 토큰 앞에 붙인다. 연결 부품과 삽입 위치는 모델마다 다르고, 답을 생성하는 경로는 후보를 검색하는 경로와 구분한다.",
       mentions: ["시각 언어", "256×5120"],
     },
   ].map(withBranches("vision")),

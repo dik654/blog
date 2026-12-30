@@ -34,7 +34,7 @@ export const CAP_LEDGER_SHORT = {
     nodes: [["price", "출력 단가", "5배 인하"], ["tok", "출력 토큰", "2배"], ["task", "과제당 값", "2.7배"], ["eval", "평가 세트", "내 것"]],
     scenes: [
       { label: "단가", title: "목록 가격은 5배 내렸다", subtitle: "설명용 가정", show: 3, on: ["price"], takeaway: "**출력 단가**만 보면 5분의 1이다", narration: "새 모델의 출력 단가는 5분의 1이다.", mentions: ["출력 단가"] },
-      { label: "토큰", title: "생각을 두 배 길게 쓴다", subtitle: "3,000 → 6,000토큰", show: 3, on: ["tok", "task"], takeaway: "**과제당 값**은 2.7배만 내려간다", narration: "출력 토큰이 두 배면 과제당 값은 2.7배 가까이만 싸진다.", mentions: ["출력 토큰", "과제당 값"] },
+      { label: "토큰", title: "출력 토큰을 두 배 쓴다", subtitle: "3,000 → 6,000토큰", show: 3, on: ["tok", "task"], takeaway: "**과제당 값**은 옛 모델이 새 모델의 약 2.7배다", narration: "입력은 두 모델 모두 2,000토큰이다. 출력 토큰은 3,000개에서 6,000개로 늘었다. 입력비까지 더한 과제당 값은 옛 모델이 0.034달러, 새 모델이 0.0128달러다.", mentions: ["출력 토큰", "과제당 값"] },
       { label: "측정", title: "내 평가 세트로 다시 잰다", subtitle: "노력 단계마다 다르다", show: 4, on: ["eval"], takeaway: "**평가 세트**로 재야 안다", narration: "토큰이 얼마나 늘지는 평가 세트로 확인한다.", mentions: ["평가 세트"] },
     ],
   }),

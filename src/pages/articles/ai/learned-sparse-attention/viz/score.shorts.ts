@@ -50,7 +50,7 @@ export const LEARNED_SPARSE_SCORE_SHORT: ShortExplainerSpec = {
       subtitle: "한 헤드의 반대가 다른 헤드를 못 지운다",
       diagram: {
         nodes: [HEAD_A("muted"), HEAD_B("muted"), RELU()],
-        edges: [{ from: "ha", to: "relu", dir: "none" }],
+        edges: [{ from: "ha", to: "relu" }, { from: "hb", to: "relu" }],
         marks: [{ x: 144, y: R[2] + 24, text: "A 뒤: 0.2 0 0.9 0.1 0 0.6 0 0.3", tone: "accent", anchor: "middle" }, { x: 144, y: R[3] + 24, text: "B 뒤: 0 0.4 0.25 0 0.05 0.35 0.1 0", tone: "accent", anchor: "middle" }],
         highlight: ["relu"],
       },
@@ -64,7 +64,7 @@ export const LEARNED_SPARSE_SCORE_SHORT: ShortExplainerSpec = {
       subtitle: "3번 1.15, 6번 0.95",
       diagram: {
         nodes: [HEAD_A("muted"), HEAD_B("muted"), RELU("muted"), SUM()],
-        edges: [{ from: "relu", to: "sum" }],
+        edges: [{ from: "ha", to: "relu" }, { from: "hb", to: "relu" }, { from: "relu", to: "sum" }],
         pulses: [{ from: "relu", to: "sum", kind: "payload" }],
         marks: [{ x: 144, y: R[2] + 24, text: "0.2 0.4 1.15 0.1 0.05 0.95 0.1 0.3", tone: "accent", anchor: "middle" }, { x: 144, y: R[3] + 24, text: "3번 1.15 · 6번 0.95", tone: "accent", anchor: "middle" }],
         highlight: ["sum"],

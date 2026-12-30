@@ -444,6 +444,33 @@ figure[data-viz="lesson-flow-v4"] [data-concept-step] {
     min-width: 2.75rem;
   }
 }
+/* 1024px에서 왼쪽 목차가 나타날 때, 본문 폭은 창보다 좁다.
+   큰 글씨로도 장 제목과 이웃 글의 링크가 겹치지 않게 한다. */
+@media (width >= 40rem) {
+  [data-article-head-position] > div:first-child {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  [data-article-head-position] > div:first-child > a {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  [data-article-head-position] ol {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  [data-article-head-position] ol li,
+  [data-article-head-position] ol li > * {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  [data-article-head-strip] > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* 폭이 좁은 기기에서는 양쪽 화살표를 줄여 현재 글과 옆 글의 링크가 겹치지 않게 한다. */
 @media (max-width: 22.499rem), (max-width: 39.999rem) and (max-height: 783px) {
   [data-article-head-strip] {
@@ -1091,17 +1118,21 @@ figure[data-viz="modern"][data-viz-document-flow="true"]:has([data-viz-controls]
     overflow: visible !important;
   }
 
-  /*
-   * 480단위로 작성된 구조 그림은 휴대전화 폭에 그대로 축소하면 내부 라벨이
-   * 6px 안팎까지 작아진다. 그림만 가로로 살펴보게 하고 문서 폭은 늘리지 않는다.
-   */
-  svg.mobile-readable-svg {
-    min-width: 40rem !important;
+  /* 목차가 열려 있으면 넓은 화면에서도 그림 칸은 좁아진다. */
+  [data-viz-responsive] {
+    container: diagram / inline-size;
   }
 
-  @media (min-width: 640px) {
-    svg.mobile-readable-svg {
-      min-width: 0 !important;
+  [data-viz-responsive] > [data-viz-wide] {
+    display: none;
+  }
+
+  @container diagram (min-width: 40rem) {
+    [data-viz-responsive] > [data-viz-wide] {
+      display: block;
+    }
+    [data-viz-responsive] > [data-viz-compact] {
+      display: none;
     }
   }
 
@@ -1256,6 +1287,19 @@ figure[data-viz="modern"][data-viz-document-flow="true"]:has([data-viz-controls]
 @media screen and (width < 40rem) and (height < 45rem) {
   /* 짧은 화면의 첫 초점은 장면 제목부터 맞춘다. 위쪽 참조 단추도 Tab으로 따로 찾을 수 있다. */
   [data-short-id="tokenizer-wordpiece"] [role="group"] { scroll-margin-block-start: -7rem; }
-  [data-short-id="flow-tokenizer"] [data-article-player] { scroll-margin-block-start: 3.125rem; }
-  [data-short-id="flow-tokenizer"] [data-viz-mobile-controls] button { scroll-margin-block-start: 55svh; }
+  /* 글 머리에서는 현재 위치와 그림을 함께 읽는다. 글자 크기와 조작부 높이는 유지한다. */
+  [data-short-id="flow-tokenizer"] {
+    & [data-article-player] { scroll-margin-block-start: 12rem; }
+    & [data-viz-mobile-controls] button { scroll-margin-block-start: min(24rem, 72svh); }
+    & [data-article-player] > [data-viz-live-only]:not([data-viz-controls]) {
+      row-gap: 0.1875rem;
+      padding-block: 0.25rem;
+    }
+    & [data-article-scene] > div { row-gap: 0.125rem; }
+    & [data-se-text="subtitle"] { margin-block-start: 0; }
+    & [data-se-text="takeaway"] {
+      padding-block: 0.25rem;
+      line-height: 1.35;
+    }
+  }
 }

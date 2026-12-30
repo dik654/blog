@@ -70,24 +70,24 @@ export default function SparseWindowedAttentionPatternsArticle() {
         <ReceptiveFieldStackViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Sliding-window attention(local attention)은 mask를 고정해 둔다. 위치 i의 query는 전체 과거 대신 직전 w개 key만
-            보고, 그 폭은 i가 커져도 w로 일정하다. 그래서 한 layer의 attention FLOP과 그 layer가 저장해야 하는 KV 폭이 모두 n
-            이 아니라 w에 비례한다.
+            슬라이딩 윈도 어텐션(sliding-window attention)은 가까운 위치만 보도록 마스크를 정한다. 앞 그림에서 창의 폭은 자기 자리까지 합쳐 3이다.
+            한 층에서 한 위치가 읽는 키는 최대 w개다. 토큰 하나를 더 만들 때 한 층의 어텐션 계산량과 보관하는 키·값의 양은 w에 비례한다.
+            토큰 n개를 모두 처리할 때는 이런 계산을 n번 한다.
           </p>
           <p>
-            Mistral 7B는 W=4096, layer 32개에 이 패턴을 쓴다. 한 layer는 4096개 밖의 token을 보지 못하지만 layer를 쌓으면 정보가 한
-            칸씩 더 멀리 전달된다. k번째 layer까지 쌓은 뒤의 이론적 수신 범위(receptive field)는 W×k이고, 32 layer 전부를 지나면 약 131,072
-            token으로 32K 문맥 전체보다 넓어진다.
+            Mistral 7B 논문의 예에서는 창의 폭 W=4,096에 층 32개를 쓴다. 수신 범위(receptive field)를 계산할 때는 한 층에서 과거로
+            W칸까지 닿는다고 두자. k층을 지나면 W×k칸까지 닿고, 32층이면 131,072칸이 된다.
+            이는 정보가 지날 수 있는 거리다. 먼 곳의 사실을 실제로 찾아냈다는 뜻은 아니다.
           </p>
           <p>
-            그렇다고 첫 layer부터 먼 정보가 보이는 것은 아니다. n=32,768, w=4096인 sequence는 8 layer를 지나야 W×8=32,768로 겨우 전체
-            길이를 덮는다. 그 전 layer에서는 멀리 있는 사실 하나를 찾는 task가 window 폭보다 먼 거리에서는 아예 신호를 받지 못한다. 이 한계가 다음 절의
-            global token을 부른다.
+            이 방식으로 세면 길이 32,768에서 8층을 거쳐야 앞까지 닿는다. 한편 아래 순환 버퍼처럼 현재 위치를 합쳐 W칸만 읽으면
+            한 층에서 과거로 닿는 거리는 W−1칸이다. 8층에서 자기 자리까지 포함하면 1+8×4,095=32,761칸이다.
+            두 경우 모두 첫 층부터 먼 정보를 볼 수는 없다. 다음 절에서는 먼 위치를 직접 연결한다.
           </p>
         </div>
         <ExplainedFormula
           question="window w로 attention FLOP과 layer를 쌓았을 때의 수신 범위는 각각 어떻게 바뀔까?"
-          idea="Dense attention은 query마다 key n개를 전부 보지만 window attention은 w개만 본다. 대신 한 layer의 수신 범위도 w로 줄어들기 때문에, 그 범위를 늘리려면 layer를 쌓아야 하고 k layer 뒤에는 W·k까지 정보가 전달된다."
+          idea="계산량을 비교할 때는 질의 n개가 각각 키 n개 또는 w개를 읽는다고 둔다. 수신 범위를 셀 때는 한 층에 과거로 최대 W칸을 이동할 수 있다고 두고 층 수를 곱한다."
           formula={String.raw`\mathrm{FLOP}_{\text{dense}} = 4n^2d,\qquad \mathrm{FLOP}_{\text{window}} = 4nwd,\qquad R_k = Wk`}
           annotatedFormula={String.raw`\mathrm{FLOP}_{\text{window}} = \underbrace{4nwd}_{\text{query } n\text{개} \times \text{key } w\text{개}},\qquad R_k = \underbrace{Wk}_{\text{layer } k\text{개가 쌓은 수신 범위}}`} mobileFormula={String.raw`\begin{gathered}\mathrm{FLOP}_{\text{window}} = \underbrace{4nwd}_{\substack{\text{query } n\text{개}\\[2pt]\times \text{key } w\text{개}}},\\[10pt]R_k = \underbrace{Wk}_{\text{layer } k\text{개가 쌓은 수신 범위}}\end{gathered}`}
           operations={[
@@ -97,12 +97,12 @@ export default function SparseWindowedAttentionPatternsArticle() {
           ]}
           terms={[
             { symbol: "n", name: "Sequence 길이", description: "지금까지 처리한 전체 token 수이다." },
-            { symbol: "w, W", name: "Window 폭", description: "query 하나가 보는 key의 개수이다. Mistral 7B는 4096을 쓴다." },
+            { symbol: "w, W", name: "창의 폭과 도달 거리", description: "w는 질의 하나가 읽는 키 수다. 수신 범위 식의 W는 한 층에서 과거로 닿는 최대 거리다. 이 예의 두 계산은 각각 4,096을 쓴다." },
             { symbol: "d", name: "Head dimension", description: "attention-kernel-anatomy 글과 같은 head당 차원 수이다." },
             { symbol: "R_k", name: "k layer 뒤의 수신 범위", description: "정보가 layer를 거쳐 전달될 수 있는 최대 거리이다." },
           ]}
-          assumptions={["Causal window(과거 w개만)를 기준으로 하며, dilation이나 layer별로 다른 w는 다음 절에서 따로 다룬다.", "FLOP은 QK·PV matmul만 세고 global token이나 random key는 다음 절에서 더한다."]}
-          interpretation="n=32,768, w=4096이면 FLOP은 dense 대비 8분의 1이고, 이는 Mistral 7B 논문이 보고한 32K sequence에서의 KV cache 8배 절감과 같은 비율이다. 수신 범위는 32 layer 뒤 131,072로 sequence 전체보다 넓지만, layer 8개를 지나야 그 32K를 겨우 덮는다."
+          assumptions={["계산량은 앞부분에 빈칸이 없는 직사각형을 기준으로 비교한다. 인과 마스크에서 실제로 열린 칸 수와 구분한다. 간격을 띄운 창이나 층마다 다른 폭은 별도로 다룬다.", "FLOP은 QK·PV matmul만 세고 global token이나 random key는 다음 절에서 더한다."]}
+          interpretation="n=32,768, w=4,096인 직사각형 계산에서는 연산량이 전체 어텐션의 8분의 1이다. Mistral 7B 논문이 보고한 32K의 KV 캐시 절감과 같은 비율이다. 한 층에서 과거로 W=4,096칸까지 닿는다고 두면 8층에서 32,768칸, 32층에서 131,072칸이다."
         />
         <RollingBufferViz />
         <AlgorithmBlock
@@ -112,7 +112,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
             { code: "idx ← i mod W", note: "위치 i를 버퍼 크기로 나눈 나머지가 덮어쓸 slot이다." },
             { code: "K_buf[idx] ← K_i;  V_buf[idx] ← V_i", note: "i ≥ W이면 그 slot에 있던 오래된 값이 그대로 사라진다. shift 연산은 없다." },
             { code: "valid ← min(i + 1, W)", note: "버퍼가 아직 다 차지 않은 초반에는 실제로 쓰인 slot 수만 센다." },
-            { code: "for j in (i − valid + 1) … i:  S_j ← Q_i · K_buf[j mod W] / √d", note: "causal이므로 자신보다 앞선 valid개 slot만 본다." },
+            { code: "for j in (i − valid + 1) … i:  S_j ← Q_i · K_buf[j mod W] / √d", note: "현재 위치 i를 포함해 최근 valid개 칸만 읽는다." },
             { code: "O_i ← softmax(S) · V_buf[해당 slot]", note: "다음 step도 같은 크기 W의 K_buf, V_buf를 그대로 재사용한다." },
           ]}
           output="O_i와 다음 step에서도 크기가 그대로인 K_buf, V_buf. 메모리는 i가 커져도 W로 고정된다."
@@ -138,13 +138,13 @@ export default function SparseWindowedAttentionPatternsArticle() {
         <ShortExplainer spec={SPARSE_GLOBAL_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            소수의 token g개만 window 제한을 벗겨 주는 예외가 global attention이다. 이 g개는 전체 n개 위치와 서로 attend하고, 나머지 보통
-            token은 여전히 window w 안만 본다.
+            10×10 인과 마스크에서 0번을 전역 토큰으로 지정하면 모든 위치가 0번을 볼 수 있다. 0번도 자기 자리만 본다는 규칙은 그대로다.
+            0번 열은 모두 열리지만 0번 행은 첫 칸만 열린다.
           </p>
           <p>
-            Global token은 자신이 본 것을 한 layer 만에 sequence 전체로 퍼뜨리고 전체로부터도
-            한 layer 만에 정보를 받는다. window를 layer 8개 쌓아야 닿는 거리를 global
-            token은 layer 1개로 잇는 셈이다.
+            양방향 어텐션에서는 전역 토큰 g개가 모든 위치를 읽고, 다른 위치도 가까운 창과 전역 토큰을 함께 읽을 수 있다.
+            서로 직접 연결된 두 위치는 한 층에서 상대의 이전 값을 읽는다. 한 위치에서 전역 토큰을 거쳐 다른 위치로
+            새 정보를 전달하려면 전역 토큰이 모으는 층과 그 결과를 읽는 층이 필요하다.
           </p>
           <p>
             Longformer는 이 global token을 task에 맞춰 고른다. 분류에는 [CLS] 하나,
@@ -185,7 +185,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
             { symbol: "n", name: "Sequence 길이", description: "attention이 다루는 전체 token 수이다." },
           ]}
           assumptions={["BigBird의 random key r개는 같은 형태로 (w+g+r)에 더해지지만 이 글은 w와 g만 센다.", "g가 n에 비례해 커지면(예: 모든 문장 시작 token) 선형성이 깨지므로 g는 상수로 취급한다."]}
-          interpretation="w=4096, g=2(CLS 하나 정도)이면 (w+g)/w ≈ 1.0005로 global token을 더한 비용은 사실상 공짜에 가깝다. n²d 항을 n(w+g)d로 낮췄다는 사실이 비용의 핵심이고, g의 정확한 값은 부차적이다."
+          interpretation="일반 위치 하나에서 w=4,096인 창 밖의 전역 토큰을 g=2개 더 읽으면 (w+g)/w ≈ 1.0005다. 전역 위치 자체가 전체를 읽는 양방향 방식에서는 그 계산도 별도로 더해야 한다. w와 g가 일정하면 이 항을 포함해도 계산량은 n에 비례한다."
         />
         <div id="paper-longformer" className="not-prose my-8 scroll-mt-24">
           <CitationBlock
@@ -304,7 +304,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
           items={[
             { term: "Sliding-window(local) attention", description: "모든 query가 최근 w개 key만 보도록 고정한다.", example: "Mistral 7B, W=4096", boundary: "한 layer만으로는 w 밖 정보를 전혀 보지 못한다." },
             { term: "Global attention", description: "소수 g개 token만 window 없이 전체를 본다.", example: "Longformer의 [CLS]·질문 token", boundary: "g가 n에 비례해 커지면 선형성이 깨진다." },
-            { term: "Hybrid attention", description: "token이 아니라 layer를 local·global로 나눈다.", example: "Gemma 3, local:global=5:1", boundary: "원거리 정보는 global layer를 지날 때만 전달된다." },
+            { term: "Hybrid attention", description: "token이 아니라 layer를 local·global로 나눈다.", example: "Gemma 3, local:global=5:1", boundary: "가까운 창으로 한 번에 닿지 않는 먼 위치도 전체를 읽는 층에서는 직접 연결된다." },
             { term: "Native Sparse Attention", description: "볼 block을 query마다 학습된 중요도로 고른다.", example: "block 64, 상위 16개 선택", boundary: "선택 자체가 추가 연산이고 고정 패턴보다 kernel이 복잡하다." },
           ]}
         />

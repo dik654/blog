@@ -32,17 +32,17 @@ export const LEARNED_SPARSE_SELECT_SHORT: ShortExplainerSpec = {
     },
     {
       label: "창",
-      title: "최근 2칸만 읽는 창은 싸다",
+      title: "최근 두 칸을 읽는 창은 7번과 8번을 고른다",
       subtitle: "규칙으로 정한 희소",
       diagram: {
         nodes: [Q("지금 만드는 토큰"), PAST("KV 8칸 전부", "muted"), { id: "win", label: "최근 2칸", role: "창", x: C[0], y: R[1], tone: "accent" }],
-        edges: [{ from: "q", to: "past", dashed: true }, { from: "q", to: "win", label: "2칸" }],
+        edges: [{ from: "q", to: "past", dashed: true }, { from: "q", to: "win", dir: "both", label: "2칸" }],
         pulses: [{ from: "win", to: "q", kind: "payload" }],
-        marks: [{ x: 144, y: R[2] + 24, text: "3번째 칸은 영영 못 봄", tone: "warn", anchor: "middle" }],
+        marks: [{ x: 144, y: R[2] + 24, text: "지금 읽는 칸은 7번과 8번", tone: "warn", anchor: "middle" }],
         highlight: ["win"],
       },
-      takeaway: "창은 싸지만 3번째 칸 같은 **먼 곳**을 못 본다",
-      narration: "최근 2칸만 읽는 창은 싸다. 그러나 입력과 무관하게 정해 둔 규칙이라, 답이 3번째 칸에 있어도 읽을 방법이 없다.",
+      takeaway: "이 위치의 **창**에서는 3번과 6번을 직접 읽을 수 없다",
+      narration: "과거 8칸 가운데 최근 2칸만 읽는 창을 쓴다고 하자. 이 위치에서 직접 읽는 칸은 7번과 8번이다. 필요한 내용이 3번에 있어도 이 창으로는 바로 읽을 수 없다.",
       mentions: ["최근 2칸", "창"],
     },
     {

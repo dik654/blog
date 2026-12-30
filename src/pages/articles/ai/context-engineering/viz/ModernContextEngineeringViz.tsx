@@ -193,35 +193,39 @@ export function ProvenanceFreshnessViz() {
   const mobile = useMobileDiagram();
   const labels = ["v7 fragment", "URI·revision", "8월 15일·HR ACL", "v7 선택·v6 제외"];
   const notes = [
-    "휴가 문장과 policy://leave/section-4@v7 receipt를 한 record로 넘긴다.",
-    "같은 leave policy라도 revision·digest가 다른 v6와 v7은 서로 다른 entity다.",
-    "2026-08-15에 유효하고 tenant A HR reader에게 허용된 fragment만 남긴다.",
-    "Similarity .92인 stale v6 대신 similarity .81인 canonical v7을 고른다.",
+    "휴가 승인 규정과 그 출처인 policy://leave/section-4@v7을 한 기록으로 묶는다.",
+    "규정의 주소가 같아도 판본과 내용의 지문이 다르다. v6와 v7을 구별해 저장한다.",
+    "2026년 8월 15일에 유효하고 A사의 인사 담당자가 읽을 수 있는 조항만 남긴다.",
+    "유사도가 0.92인 v6는 이미 효력이 끝났다. 지금 유효한 v7의 유사도는 0.81이다.",
   ];
   return (
-    <SceneFrame id="provenance-freshness-viz" eyebrow="2026-08-15 · TENANT A" title="Similarity가 더 높은 v6를 빼고 현재 정본 v7을 고른다" description="기록 한 건(receipt)에서 Text→identity→validity·ACL→canonical revision 순으로 값을 추적한다." labels={labels} notes={notes}>
+    <SceneFrame id="provenance-freshness-viz" eyebrow="2026-08-15 · TENANT A" title="휴가 규정의 두 판본 중 조회일에 유효한 v7을 고른다" description="조회일은 8월 15일이다. 문서의 출처와 판본, 유효 기간과 읽기 권한을 확인한다." labels={labels} notes={notes}>
       {(active) => (
         <svg viewBox={mobile ? ["25 25 355 260", "25 25 355 260", "25 25 355 260", "385 45 315 220"][active] : "0 0 720 310"} role="img" aria-label={labels[active]} className={mobile ? "block aspect-[355/260] h-auto w-full" : "block h-auto w-full"}>
-          <g opacity={active <= 2 ? 1 : 0.55}>
-            <path d="M40 34h276l42 42v190H40z" fill="var(--background)" stroke={active < 3 ? accent : border} strokeWidth="1.25" /><path d="M316 34v42h42" fill="none" stroke={border} />
-            <text x="62" y="70" className="fill-foreground text-[14px] font-bold">retrieved fragment</text>
-            {[
-              [98, "text", "휴가 승인 규정 …"],
-              [130, "source", "policy://leave/section-4"],
-              [162, "revision", "v7 · digest 9f2…"],
-              [194, "time", "updated 08-10 · read 08-15"],
-              [226, "scope", "tenant A · HR readers"],
-            ].map(([y, key, value], i) => <g key={String(key)} opacity={active === 0 || i < active + 1 ? 1 : 0.3}><text x="62" y={Number(y)} className="fill-primary text-[10px] font-bold">{key}</text><text x="125" y={Number(y)} className="fill-muted-foreground text-[10px]">{value}</text></g>)}
-          </g>
+          {(!mobile || active < 3) && (
+            <g opacity={active <= 2 ? 1 : 0.55}>
+              <path d="M40 34h276l42 42v190H40z" fill="var(--background)" stroke={active < 3 ? accent : border} strokeWidth="1.25" /><path d="M316 34v42h42" fill="none" stroke={border} />
+              <text x="62" y="70" className="fill-foreground text-[14px] font-bold">retrieved fragment</text>
+              {[
+                [98, "text", "휴가 승인 규정 …"],
+                [130, "source", "policy://leave/section-4"],
+                [162, "revision", "v7 · digest 9f2…"],
+                [194, "time", "updated 08-10 · read 08-15"],
+                [226, "scope", "tenant A · HR readers"],
+              ].map(([y, key, value], i) => <g key={String(key)} opacity={active === 0 || i < active + 1 ? 1 : 0.3}><text x="62" y={Number(y)} className="fill-primary text-[10px] font-bold">{key}</text><text x="125" y={Number(y)} className="fill-muted-foreground text-[10px]">{value}</text></g>)}
+            </g>
+          )}
           {!mobile && <Arrow x1={365} y1={150} x2={433} y2={150} id="provenance-a" />}
-          <motion.g animate={{ opacity: active === 3 ? 1 : 0.55 }}>
-            <path d="M472 92l52 58-52 58-52-58z" fill="var(--background)" stroke={active === 3 ? accent : border} strokeWidth="1.25" />
-            <text x="472" y="143" textAnchor="middle" className="fill-foreground text-[10px] font-bold">canonical?</text><text x="472" y="158" textAnchor="middle" className="fill-muted-foreground text-[9px]">fresh · allowed</text>
-            <path d="M560 64h118v62H560zM560 176h118v62H560z" fill="var(--background)" stroke={border} />
-            <text x="619" y="91" textAnchor="middle" className="fill-foreground text-[11px] font-bold">v7 accepted</text><text x="619" y="108" textAnchor="middle" className="fill-muted-foreground text-[9px]">current source</text>
-            <text x="619" y="203" textAnchor="middle" className="fill-foreground text-[11px] font-bold">v6 rejected</text><text x="619" y="220" textAnchor="middle" className="fill-muted-foreground text-[9px]">stale memory</text>
-            <Arrow x1={527} y1={131} x2={556} y2={103} id="provenance-b" /><line x1="527" y1="169" x2="556" y2="198" stroke={line} strokeWidth="1.25" />
-          </motion.g>
+          {(!mobile || active === 3) && (
+            <motion.g animate={{ opacity: active === 3 ? 1 : 0.55 }}>
+              <path d="M472 92l52 58-52 58-52-58z" fill="var(--background)" stroke={active === 3 ? accent : border} strokeWidth="1.25" />
+              <text x="472" y="143" textAnchor="middle" className="fill-foreground text-[10px] font-bold">canonical?</text><text x="472" y="158" textAnchor="middle" className="fill-muted-foreground text-[9px]">fresh · allowed</text>
+              <path d="M560 64h118v62H560zM560 176h118v62H560z" fill="var(--background)" stroke={border} />
+              <text x="619" y="91" textAnchor="middle" className="fill-foreground text-[11px] font-bold">v7 accepted</text><text x="619" y="108" textAnchor="middle" className="fill-muted-foreground text-[9px]">current source</text>
+              <text x="619" y="203" textAnchor="middle" className="fill-foreground text-[11px] font-bold">v6 rejected</text><text x="619" y="220" textAnchor="middle" className="fill-muted-foreground text-[9px]">stale memory</text>
+              <Arrow x1={527} y1={131} x2={556} y2={103} id="provenance-b" /><line x1="527" y1="169" x2="556" y2="198" stroke={line} strokeWidth="1.25" />
+            </motion.g>
+          )}
         </svg>
       )}
     </SceneFrame>

@@ -14,7 +14,7 @@ export const SMALL_BUDGET_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "단어표",
-      title: "1B 모델의 3분의 1이 단어표다",
+      title: "1B 모델에서 단어표가 차지하는 몫은 약 30%다",
       subtitle: "큰 모델에서는 5% 남짓이던 몫이다",
       diagram: {
         nodes: [
@@ -68,7 +68,7 @@ export const SMALL_BUDGET_SHORT: ShortExplainerSpec = {
     },
     {
       label: "유효",
-      title: "저장은 5.1B인데 곱셈에 쓰는 것은 2.3B다",
+      title: "유효 2.3B와 저장 5.1B의 차이는 어디서 생길까?",
       subtitle: "층별 표는 한 줄만 읽는다",
       diagram: {
         nodes: [
@@ -82,13 +82,13 @@ export const SMALL_BUDGET_SHORT: ShortExplainerSpec = {
         highlight: ["ple", "enc"],
       },
       takeaway: "층별 표 **2.35B**가 유효와 저장의 차이 대부분이다",
-      narration: "Gemma 4 E2B는 어휘 262,144에 35층, 층마다 256개 값을 둔 층별 표가 2.35B이다. 단어표 0.40B와 층 몸통, 인코더 0.45B까지 더하면 카드의 저장 5.1B와 맞고, 유효 2.3B는 몸통과 단어표 몫이다.",
+      narration: "Gemma 4 E2B는 어휘 262,144에 35층, 층마다 256개 값을 둔 층별 표가 2.35B이다. 유효 2.3B에 단어표 0.40B가 이미 들어 있다고 가정하면 층별 표와 인코더 0.45B를 더한 값이 카드의 저장 5.1B와 맞는다.",
       mentions: ["층별 표", "인코더", "유효 2.3B", "저장 5.1B"],
     },
     {
       label: "토큰",
       title: "같은 학습 연산이면 작게 오래, 크게 짧게",
-      subtitle: "서빙에서는 3B 쪽이 13.7배 가볍다",
+      subtitle: "토큰당 계산량이 모델 크기에 비례한다고 가정한다",
       diagram: {
         nodes: [
           { id: "table", label: "3B 모델", role: "11.2T 토큰", x: C[0], y: R[0], tone: "accent" },
@@ -99,7 +99,7 @@ export const SMALL_BUDGET_SHORT: ShortExplainerSpec = {
         edges: [{ from: "table", to: "cost", dir: "none" }, { from: "body", to: "serve", dir: "none" }],
         highlight: ["cost", "serve"],
       },
-      takeaway: "학습은 같아도 서빙은 **13.7배** 차이가 난다",
+      takeaway: "토큰당 계산량은 41B 쪽이 3B의 약 **13.7배**다",
       narration: "학습 연산은 6에 파라미터 수와 토큰 수를 곱해 어림하는데, 3B 모델에 11.2조 토큰이면 2.0×10²³이다. 파라미터당 20토큰으로 같은 연산을 쓰면 41B 모델이 되고, 토큰당 계산은 13.7배가 된다.",
       mentions: ["3B 모델", "41B 모델", "학습 연산", "토큰당 계산"],
     },

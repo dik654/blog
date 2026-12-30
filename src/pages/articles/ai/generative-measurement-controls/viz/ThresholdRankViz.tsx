@@ -2,13 +2,13 @@ import SceneFigure from "../../shared/SceneFigure";
 import { AMBER, BLUE, INK, MUTE, RED } from "../../shared/figure-colors";
 
 /**
- * 본문 대응: threshold-choice. 남남 쌍 1,000개(가정)에서 α = 1%면 10번째 점수가 임계값, 45쌍(가정)이면 0.45개라 최고점 하나가 임계값.
+ * 본문 대응: threshold-choice. 남남 쌍 1,000개(가정)에서 α = 1%면 10번째 점수가 임계값, 45쌍(가정)에서는 최고점 한 쌍만으로 1% 초과.
  * 점수 곡선의 모양은 설명용이고 실측이 아니다.
  */
 const SCENES = [
   { label: "1,000쌍", summary: "점수 내림차순", note: "서로 다른 사람 쌍 1,000개(가정)의 점수를 높은 쪽부터 세워 놓은 모양이다. 임계값은 이 줄의 맨 왼쪽 끝에서 정해진다." },
-  { label: "위쪽 확대", summary: "1,000 × 0.01 = 10번째", note: "맨 왼쪽 50쌍만 키운 것이다. α = 1%를 허용하면 위에서 10번째 점수가 임계값이고, 이보다 높은 쌍 10개가 우연히 넘는 몫이다." },
-  { label: "45쌍", summary: "45 × 0.01 = 0.45개", note: "쌍이 45개(가정)뿐이면 1%는 0.45개라 분위수가 정해지지 않는다. 가장 높은 쌍 하나가 곧 임계값이라, 쌍 하나에 결과가 흔들린다." },
+  { label: "위쪽 확대", summary: "1,000 × 0.01 = 10번째", note: "상위 50쌍을 확대했다. α = 1%이고 동점이 없다면 위에서 10번째 점수를 임계값으로 삼아 그 점수 이상인 10쌍을 센다." },
+  { label: "45쌍", summary: "45 × 0.01 = 0.45개", note: "45쌍(가정)의 1%는 0.45쌍이다. 맨 왼쪽의 한 쌍만 포함해도 약 2.22%이므로 이 표본에서 정확히 1%를 고를 수 없다." },
 ] as const;
 
 const X0 = 36;
@@ -41,10 +41,9 @@ export default function ThresholdRankViz() {
       eyebrow="임계값이 정해지는 자리"
       title="남남 쌍 점수를 세우면 임계값은 맨 왼쪽 끝에서 나온다"
       description="가로는 점수 순위이고 세로는 점수다. 곡선 모양과 개수는 모두 설명용 가정이다."
-      ariaLabel="남남 쌍 점수 내림차순과 α 분위수 임계값"
+      ariaLabel="서로 다른 사람 쌍의 점수를 높은 순으로 놓고 상위 α의 경계를 찾는다"
       scenes={SCENES}
       render={(a) => {
-        const thr = a === 1 ? 10 : 1;
         const step = W / 50;
         return (
           <svg viewBox="0 0 360 190" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={SCENES[a].label}>
@@ -54,8 +53,8 @@ export default function ThresholdRankViz() {
             {a === 0 && (
               <>
                 <polyline fill="none" stroke={BLUE} strokeWidth={1.25} points={Array.from({ length: 81 }, (_, i) => `${X0 + (i / 80) * W},${Y0 + H - score(i / 80) * H}`).join(" ")} />
-                <rect x={X0} y={Y0} width={4} height={H} fill={AMBER} opacity={0.5} />
-                <text x={X0 + 10} y={Y0 + 14} fontSize={12} fill={AMBER}>위 1% = 10쌍</text>
+                <rect x={X0} y={Y0} width={W * 0.01} height={H} fill={AMBER} opacity={0.5} />
+                <text x={X0 + 32} y={Y0 - 5} fontSize={12} fill={AMBER}>위 1% = 10쌍</text>
                 <text x={X0} y={Y0 + H + 18} fontSize={12} fill={INK}>1위</text>
                 <text x={X0 + W} y={Y0 + H + 18} textAnchor="end" fontSize={12} fill={INK}>1,000위</text>
               </>
@@ -71,8 +70,8 @@ export default function ThresholdRankViz() {
             )}
             {a === 2 && (
               <>
-                <Bars n={45} lo={0} hi={1} hot={thr} hotColor={RED} />
-                <text x={X0 + 18} y={Y0 + 14} fontSize={12} fill={RED}>최고점 하나 = 임계값</text>
+                <Bars n={45} lo={0} hi={1} hot={1} hotColor={RED} />
+                <text x={X0 + 18} y={Y0 + 14} fontSize={12} fill={RED}>한 쌍만으로 1% 초과</text>
                 <text x={X0} y={Y0 + H + 18} fontSize={12} fill={INK}>1위</text>
                 <text x={X0 + W} y={Y0 + H + 18} textAnchor="end" fontSize={12} fill={INK}>45위</text>
               </>

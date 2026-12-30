@@ -35,7 +35,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         link: [["req", "fill"]],
         focus: ["fill"],
         takeaway: "**확산 모델**은 비워 둔 채 끝나지 않는다",
-        narration: "확산 모델은 잡음을 걷어 낸 결과가 늘 무언가의 모양이다. 문구를 바꿔도 그리지 않게 만들지는 못한다.",
+        narration: "확산 모델은 잡음을 걷어 내며 마스크 안을 새로 채운다. 배경을 그려 달라고 해도 그 자리에 다른 물체가 나타날 수 있다.",
       },
       {
         label: "잇기",

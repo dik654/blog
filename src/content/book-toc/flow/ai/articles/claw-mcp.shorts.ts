@@ -38,12 +38,12 @@ function scene(label: string, title: string, subtitle: string, thingRole: string
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-claw-mcp",
   tag: "9장 갈라짐 · Claw",
-  question: "docs 서버는 언제?",
+  question: "어느 요청의 응답일까?",
   scenes: [
     {
       label: "갈라짐",
-      title: "MCP 연결에서 갈라져 Claw의 구현을 본다",
-      subtitle: "discovery와 호출",
+      title: "Claw는 문서에서 종료 코드를 어떻게 찾을까?",
+      subtitle: "도구 찾기와 호출",
       diagram: {
         nodes: [
           { id: "req", label: "요청 하나", role: "티켓 등록해 줘", x: C[0], y: R[0] },
@@ -56,12 +56,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["thing"],
       },
       takeaway: "**docs 서버**의 search 도구 하나를 끝까지 따라간다",
-      narration: "요청 하나가 MCP 연결까지 왔다. 여기서 갈라져 Claw가 docs 서버의 search 도구를 찾아 부르는 과정을 본다.",
+      narration: "앞에서는 티켓 등록 요청을 따라갔다. 이제 요청 하나를 “hook의 종료 코드를 찾아 줘”로 바꾼다. Claw는 MCP 연결을 거쳐 docs 서버에서 search 도구를 찾는다.",
       mentions: ["요청 하나", "MCP 연결", "docs 서버"],
     },
-    scene("준비", "설정을 읽었다고 Ready는 아니다", "01절 · lifecycle", "stdio 자식", ["initialize", "legacy 합의"], ["발견", "tools/list"], "**initialize** 뒤에야 **발견**할 수 있다", "docs 서버를 stdio 자식 process로 띄우고 initialize에 성공해야 발견으로 넘어간다. 최신 modern 경로는 다르다.", ["docs 서버", "initialize", "발견"]),
-    scene("응답", "ID가 다르면 답이 아니다", "02절 · frame과 ID", "request id 3", ["84 byte", "frame 읽기"], ["응답 id 3", "같아야 수용"], "**84 byte**를 읽어도 **응답 id 3**이어야 한다", "docs 서버의 frame 84 byte를 읽고 version을 본 뒤, 기다리던 request id 3과 같은 응답 id 3만 받는다.", ["docs 서버", "84 byte", "응답 id 3"]),
-    scene("이름", "model에는 qualified name으로", "03절 · bridge", "새 도구 이름", ["generation 7", "process 구분"], ["schema a91…", "계약 digest"], "**generation 7**을 남겨야 실행 주체를 안다", "docs 서버의 search는 mcp__docs__search가 된다. 호출 receipt에는 generation 7과 schema a91…를 남긴다.", ["docs 서버", "generation 7", "schema a91…"]),
-    scene("재시도", "timeout 뒤에도 효과는 남을 수 있다", "04절 · degraded", "timeout", ["id 4 retry", "새 식별자"], ["늦은 id 3", "구분해 처리"], "**늦은 id 3**은 **id 4 retry**와 구분한다", "docs 서버가 늦으면 id 4 retry를 보낸다. 뒤늦게 온 늦은 id 3은 다른 ID라 구분된다. write라면 effect receipt가 필요하다.", ["docs 서버", "id 4 retry", "늦은 id 3"]),
+    scene("준비", "도구 목록은 언제 읽을 수 있을까?", "01절 · 연결 준비", "자식 프로세스", ["initialize", "초기화"], ["tools/list", "목록 조회"], "**initialize**에 성공하면 **tools/list**로 목록을 읽는다", "이 글에서 살펴보는 Claw 버전은 docs 서버를 자식 프로세스로 띄운다. initialize에 성공한 뒤 tools/list로 도구를 찾는다.", ["docs 서버", "initialize", "tools/list"]),
+    scene("응답", "다 읽은 응답이 내 요청의 결과일까?", "02절 · 길이와 ID", "요청 ID 3", ["84바이트", "본문 읽기"], ["응답 ID 3", "요청과 대조"], "**84바이트**를 읽은 다음 **응답 ID 3**을 확인한다", "docs 서버의 응답 본문 84바이트를 읽고 버전을 확인한다. 응답 ID 3이 기다리던 요청 ID 3과 일치하면 결과를 받는다.", ["docs 서버", "84바이트", "응답 ID 3"]),
+    scene("이름", "누가 실제로 검색을 실행했을까?", "03절 · 도구 이름", "search 도구", ["서버 세대 7", "실행 주체"], ["스키마 a91…", "입력 규칙"], "호출 기록에 **서버 세대 7**과 **스키마 a91…**를 남긴다", "docs 서버의 search를 모델에 mcp__docs__search로 보여 준다. 서버 세대 7과 스키마 a91…를 함께 기록해야 어떤 설정으로 실행했는지 확인할 수 있다.", ["docs 서버", "서버 세대 7", "스키마 a91…"]),
+    scene("재시도", "늦게 온 응답은 어느 요청의 결과일까?", "04절 · 응답 지연", "시간 초과", ["ID 4 재시도", "새 요청 번호"], ["ID 3 응답", "첫 요청 결과"], "**ID 3 응답**은 **ID 4 재시도**와 구별한다", "docs 서버의 응답이 늦어 ID 4 재시도를 보냈다. 이후에 도착한 ID 3 응답은 첫 요청의 결과다. 쓰기 작업이라면 실제로 몇 번 처리됐는지도 확인한다.", ["docs 서버", "ID 4 재시도", "ID 3 응답"]),
   ],
 };

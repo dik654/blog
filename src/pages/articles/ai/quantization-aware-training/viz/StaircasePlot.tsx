@@ -27,7 +27,7 @@ export default function StaircasePlot({
   children: (px: (x: number) => number, py: (y: number) => number) => ReactNode;
 }) {
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel} className="mx-auto block h-auto w-full max-w-[400px]">
+    <svg viewBox={`0 -6 ${W} ${H + 6}`} role="img" aria-label={ariaLabel} className="mx-auto block h-auto w-full max-w-[400px]">
       <line x1={px(-3)} x2={px(3)} y1={CY} y2={CY} stroke="#94a3b8" strokeWidth={1} />
       <line x1={CX} x2={CX} y1={py(2.7)} y2={py(-2.6)} stroke="#94a3b8" strokeWidth={1} />
       <text x={px(3) - 2} y={CY + 14} textAnchor="end" fontSize={11} fill="#64748b">x</text>

@@ -251,7 +251,7 @@ export const dlVisionArticles: Article[] = [
     },
     {
       "id": "intrinsics",
-      "title": "4. 사진 한 장을 설명하는 숫자, 내부 값 K와 포즈 여섯 개"
+      "title": "4. 카메라의 내부 값 K와 포즈의 여섯 자유도"
     },
     {
       "id": "parallax",
@@ -291,7 +291,7 @@ export const dlVisionArticles: Article[] = [
   "sections": [
     {
       "id": "overview",
-      "title": "1. 유리잔과 수염은 삼각형으로 옮기면 사진 같지 않다"
+      "title": "1. 단순한 삼각형 메시에서 유리잔과 수염이 어색해지는 이유"
     },
     {
       "id": "question",
@@ -365,7 +365,7 @@ export const dlVisionArticles: Article[] = [
     title: "최적화 없이 한 번에: 점 지도, 깊이, 가우시안을 바로 낸다",
     subcategory: "ai-vision",
     sections: [
-      { id: "overview", title: "1. 사진 세 장만 찍은 방은 고전 파이프라인이 시작도 못 한다" },
+      { id: "overview", title: "1. 방 사진 세 장이 거의 겹치지 않으면 같은 점을 찾기 어렵다" },
       { id: "pointmap", title: "2. 출력 형식을 바꾼다: 픽셀마다 3D 좌표 세 개" },
       { id: "pairs", title: "3. 두 장짜리 망을 여러 장에 쓰면 쌍을 맞추는 비용이 든다" },
       { id: "alternating", title: "4. 전부 한 번에: 프레임 안 어텐션과 전체 어텐션을 번갈아 쌓는다" },

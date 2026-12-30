@@ -11,10 +11,10 @@ const NAMES = ["x₀", "x₁", "x₂", "x₃", "x₄"];
 type Focus = "none" | "prior" | "steps" | "recon";
 
 const SCENES: readonly { label: string; summary: string; focus: Focus; note: string }[] = [
-  { label: "두 방향", summary: "q는 고정 · p_θ는 학습", focus: "none", note: "위 화살표는 학습 전에 고정한 정방향 q, 아래 화살표는 신경망이 근사하는 역방향 p_θ이다. 로그 가능도를 직접 최적화하지 못해서, q를 이용한 하한(ELBO)을 칸마다 나눈다." },
-  { label: "오른쪽 끝 · L_T", summary: "학습 매개변수 없음", focus: "prior", note: "x_T의 분포와 사전분포 N(0,I)의 차이이다. T가 크면 q(x_T|x₀)가 사실상 N(0,I)라서 이 항은 상수에 가깝고 학습과 거의 무관하다. T=4는 그림용이라 이 조건을 뜻하지 않는다." },
-  { label: "가운데 · L_{t−1}", summary: "t=2…T, 역방향 step마다", focus: "steps", note: "x₀까지 알 때 계산되는 정답 사후분포와 모델의 역방향 step을 KL(두 분포의 차이를 재는 값)로 비교한다. 실제 학습은 이 항들에서 일어난다." },
-  { label: "왼쪽 끝 · L₀", summary: "x₁ → x₀ 복원", focus: "recon", note: "마지막에 연속값을 이산값으로 복원하는 단계는 KL이 아니라 별도의 복원 항으로 처리한다." },
+  { label: "두 방향", summary: "q는 고정 · p_θ는 학습", focus: "none", note: "위 화살표는 학습 전에 고정한 정방향 q, 아래 화살표는 신경망이 근사하는 역방향 p_θ이다. 로그 가능도를 직접 최적화하지 못해서, q를 이용해 하한(ELBO)을 구한 뒤 부호를 바꾼 손실을 칸마다 나눈다." },
+  { label: "오른쪽 끝 · L_T", summary: "학습 매개변수 없음", focus: "prior", note: "x_T의 분포와 사전분포 N(0,I)의 차이이다. 두 분포가 고정돼 이 항에는 학습 매개변수가 없다. 잡음이 충분히 섞여 두 분포가 가까워지면 이 값도 작아진다. T=4는 그림용이라 이 조건을 뜻하지 않는다." },
+  { label: "가운데 · L_{t−1}", summary: "t=2…T, 역방향 step마다", focus: "steps", note: "x₀까지 알 때 계산되는 정답 사후분포와 모델의 역방향 step을 KL(두 분포의 차이를 재는 값)로 비교한다. 그림에서 L₃, L₂, L₁ 세 항이 여기에 해당한다." },
+  { label: "왼쪽 끝 · L₀", summary: "x₁ → x₀ 복원", focus: "recon", note: "마지막에 연속값을 이산값으로 복원하는 비용은 −log pθ(x₀|x₁)이다. 이 항에도 학습 매개변수 θ가 들어간다." },
 ];
 
 const CHIPS: readonly { x: number; text: string; group: Focus }[] = [
@@ -36,8 +36,8 @@ function Chip({ x, y, text, on }: { x: number; y: number; text: string; on: bool
 export default function ElboChainViz() {
   return (
     <SceneShell
-      eyebrow="하한을 칸으로 나누기"
-      title="하나의 하한이 사슬의 칸마다 쪼개진다"
+      eyebrow="하한에 음수를 붙인 손실"
+      title="−ELBO를 사슬의 칸마다 나눠 본다"
       description="동그라미는 잡음 수준별 상태이다. T=4는 그림을 위한 값이며(가정), L 칩이 각 항이 걸린 자리이다."
       ariaLabel="정방향 q와 역방향 p 사슬에서 L_T, L_t-1, L_0 항의 위치"
       scenes={SCENES}

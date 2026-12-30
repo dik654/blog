@@ -286,7 +286,7 @@ function ChapterBlock({
       )}
       {chapter.skipIf && (
         <p data-chapter-skip className="break-keep">
-          이미 안다면: {chapter.skipIf}
+          {chapter.skipIf}
         </p>
       )}
     </div>

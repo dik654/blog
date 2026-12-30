@@ -23,7 +23,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 과제 하나(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 큰 모델과 작은 모델의 비용·지연은 같은 입력을 각각 처리하는 조건으로 비교한다. */
 function scene(
   label: string,
   title: string,
@@ -33,13 +33,24 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  layout: "chain" | "cost" | "latency" = "chain",
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "과제 하나", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  let edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  if (layout === "cost") {
+    nodes[2].x = C[0];
+    nodes[3].x = C[1];
+    edges = [
+      { from: "req", to: "s1" }, { from: "req", to: "s2" },
+      { from: "s1", to: "s3" }, { from: "s2", to: "s3" },
+    ];
+  } else if (layout === "latency") {
+    edges = [{ from: "req", to: "s1" }, { from: "s1", to: "s2" }, { from: "s1", to: "s3" }];
+  }
   const last = SLOTS[steps.length - 1].id;
   return {
     label,
@@ -48,7 +59,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: edges.filter(({ to }) => to === last || (layout === "latency" && to === "s2")).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -89,19 +100,21 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "3절 · 생각 22,750토큰이 문턱",
       "입력 2,000·답 500",
       [["큰 모델", "생각 1,000"], ["작은 모델", "생각 12,000"], ["손익분기", "생각 22,750", "warn"]],
-      "작은 모델의 여유는 생각 **22,750토큰**까지다",
-      "과제 하나를 큰 모델에 맡기면 생각 1,000토큰을 더한 한 건이 0.0475달러이고, 작은 모델은 생각 12,000토큰을 써도 0.026달러다. 큰 모델의 한 건 값에서 입력비를 빼 출력 단가로 나누고 답 500토큰을 빼면 손익분기는 생각 22,750토큰이다.",
+      "작은 모델의 생각이 **22,750토큰**일 때 두 모델의 시도당 비용이 같다",
+      "과제 하나를 큰 모델에 맡기면 생각 1,000토큰을 더한 한 건이 0.0475달러이고, 작은 모델은 생각 12,000토큰을 써도 0.026달러다. 큰 모델의 한 건 값에서 작은 모델의 입력비를 뺀 뒤 작은 모델의 출력 단가로 나누고 답 500토큰을 빼면 시도당 손익분기는 생각 22,750토큰이다.",
       ["과제 하나", "큰 모델", "작은 모델", "손익분기"],
+      "cost",
     ),
     scene(
       "성공률",
       "성공률로 나누면 0.0528달러 대 0.0371달러다",
-      "4절 · 풀지 못한 시도도 값을 낸다",
-      "입력 2,000·답 500",
-      [["큰 모델", "성공률 0.9"], ["작은 모델", "성공률 0.7"], ["성공률 0.6", "생각 약 14,840", "warn"]],
+      "4절 · 입력 2,000토큰, 답 500토큰",
+      "성공당 비용",
+      [["큰 모델", "성공률 0.9"], ["작은 모델", "성공률 0.7"], ["손익분기", "0.6일 때 14,840", "warn"]],
       "성공률이 내려가면 **문턱**도 같이 내려간다",
-      "한 건 값을 성공률로 나누면 큰 모델은 0.0475 ÷ 0.9로 0.0528달러, 작은 모델은 0.026 ÷ 0.7로 0.0371달러다. 작은 모델이 여전히 싸지만 격차가 좁아지고, 성공률이 0.6으로 내려가면 생각 약 14,840토큰에서 순서가 뒤집힌다.",
-      ["과제 하나", "큰 모델", "작은 모델", "성공률 0.6"],
+      "한 건 값을 성공률로 나누면 큰 모델은 0.0475 ÷ 0.9로 약 0.0528달러, 작은 모델은 0.026 ÷ 0.7로 약 0.0371달러다. 큰 모델의 성공당 비용을 반올림한 0.0528달러로 비교하면 작은 모델의 성공률이 0.6일 때 손익분기는 생각 약 14,840토큰이다.",
+      ["큰 모델", "작은 모델", "성공당 비용", "손익분기"],
+      "cost",
     ),
     scene(
       "지연",
@@ -112,6 +125,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "토큰 하나는 빨라도 **생각이 길면** 오래 걸린다",
       "큰 모델이 초당 60토큰, 작은 모델이 초당 100토큰을 만든다면 과제 하나에 큰 모델은 1,500 ÷ 60으로 25초, 작은 모델은 12,500 ÷ 100으로 125초가 걸린다. 사람이 기다리는 경로는 지연에 상한이 있어 값만 보고 고르면 문제가 된다.",
       ["과제 하나", "출력 속도", "큰 모델", "작은 모델"],
+      "latency",
     ),
     scene(
       "꼬리",

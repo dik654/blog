@@ -321,7 +321,7 @@ export default function ModernArticle() {
         <ComponentChainViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">
-            동시에 부품의 성공률을 곱하면 end-to-end 성공률이 급격히 낮아진다는 현실도 드러난다. 이는 CFD에서 AI가
+            그림처럼 세 단계가 서로 독립이라고 가정하면 각 단계의 성공률을 곱해 전체 성공률을 구한다. 실제로는 앞 단계를 통과한 시도에서 다음 단계가 성공할 확률을 확인해야 한다. 이는 CFD에서 AI가
             solver를 대체하기보다 알맞은 solver와 조건을 고르게 하는 경계와 닮았지만, 물리 실행에서는 오차 feedback이
             더 빠르다는 차이가 있다.
           </p>
@@ -370,7 +370,7 @@ export default function ModernArticle() {
 
         <ExplainedFormula
           question="선택한 이미지 픽셀과 깊이를 camera-frame 3D 점으로 어떻게 바꿀까?"
-          idea={<>픽셀 광선을 camera intrinsic의 역행렬로 정규화하고, 같은 픽셀에서 잰 깊이를 곱한 뒤 world frame으로 변환한다.</>}
+          idea={<>카메라 내부 행렬의 역행렬로 픽셀을 광선 방향으로 바꾼다. 이 방향의 세 번째 성분은 1이다. 여기에 광축 방향 깊이를 곱해 카메라 좌표를 구한 뒤 월드 좌표로 옮긴다.</>}
           formula={String.raw`p_w=T_{wc}\left(zK^{-1}[u,v,1]^{\mathsf T}\right)`}
           annotatedFormula={String.raw`\begin{aligned}
 r_c&=\underbrace{K^{-1}\begin{bmatrix}u\\v\\1\end{bmatrix}}_{\text{pixel을 camera ray로 역투영}}\\
@@ -385,7 +385,7 @@ p_w&=\underbrace{T_{wc}p_c}_{\text{world·map frame으로 변환}}
           terms={[
             { symbol: "u,v", name: "Image pixel", description: "VLM이 선택한 image plane의 픽셀 좌표다." },
             { symbol: "K", name: "Camera intrinsic", description: "focal length와 principal point를 담은 보정 행렬이다." },
-            { symbol: "z", name: "Depth", description: "픽셀 광선의 거리 또는 camera z축 깊이이며, 센서 규약과 단위를 고정해야 한다." },
+            { symbol: "z", name: "Depth", description: "이 식의 z는 카메라 광축 방향의 깊이다. 센서가 광선을 따라 잰 거리를 준다면 단위와 방향을 확인해 광축 방향 깊이로 바꿔야 한다." },
             { symbol: "T_{wc}", name: "Camera-to-world transform", description: "camera frame의 점을 map/world 기준 frame으로 옮기는 rigid transform이다." },
           ]}
           assumptions={["pinhole 카메라와 유효한 intrinsic·extrinsic 보정을 가정한다.", "depth 규약, 미터 단위와 camera/world 기준 frame이 timestamp까지 일치해야 한다.", "가림(occlusion)·반사면·움직이는 물체와 로봇 footprint 여유는 이 식 밖의 검사다."]}

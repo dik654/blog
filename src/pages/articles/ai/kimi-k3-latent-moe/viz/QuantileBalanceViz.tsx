@@ -42,7 +42,7 @@ function ExpertLine({ index, active }: { index: number; active: number }) {
           {active >= 3 ? ` · b = ${shift > 0 ? "+" : "−"}${Math.abs(shift)}` : ""}
         </span>
       </div>
-      <svg viewBox={`0 0 ${W} 72`} className="h-auto w-full" role="img" aria-label={`${expert.name}: ${active === 0 ? "margin 여덟 개" : `선택 ${selected}번`}`}>
+      <svg viewBox={`0 0 ${W} 80`} className="h-auto w-full" role="img" aria-label={`${expert.name}: ${active === 0 ? "margin 여덟 개" : `선택 ${selected}번`}`}>
         <line x1={LEFT} x2={RIGHT} y1={y} y2={y} stroke="#94a3b8" strokeWidth={1} />
         {active >= 1 && <rect x={sx(0)} y={y - 16} width={RIGHT - sx(0)} height={32} fill="#16a34a" opacity={0.08} />}
         <line x1={sx(0)} x2={sx(0)} y1={y - 18} y2={y + 18} stroke="#475569" strokeWidth={1.25} />

@@ -23,7 +23,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 센서 입력(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 센서 입력(req)에서 시작한다. XOR에서는 s1과 s3이 같은 입력을 받아 s2로 보낸다. 나머지는 순서대로 잇는다. */
 function scene(
   label: string,
   title: string,
@@ -38,7 +38,8 @@ function scene(
   const nodes: ShortNode[] = [{ id: "req", label: "센서 입력", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
-    nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
+    const output = parallel ? slot.id === "s2" : i === steps.length - 1;
+    nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (output ? "accent" : "base") });
   });
   const edges = parallel
     ? [{ from: "req", to: "s1" }, { from: "req", to: "s3" }, { from: "s1", to: "s2" }, { from: "s3", to: "s2" }]
@@ -141,7 +142,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "같은 두 입력을 OR과 NAND에 각각 넣고 두 결과를 AND로 묶는다",
       "8절 · 다음 글에서는 OR, NAND 순서로 좌표를 적는다",
       "XOR 네 점",
-      [["은닉 OR", "하나라도 켜졌나"], ["출력 AND", "두 결과가 모두 1"], ["은닉 NAND", "동시에 켜지면 0"]],
+      [["은닉 OR", "하나라도 켜지면 1"], ["출력 AND", "두 결과가 모두 1"], ["은닉 NAND", "동시에 켜지면 0"]],
       "아핀 층 사이에 **비선형**이 있어야 층이 의미를 가진다",
       "센서 입력 (1,0)을 은닉 OR과 은닉 NAND에 각각 넣으면 둘 다 1을 낸다. 두 결과를 받는 출력 AND도 1이다. 입력이 (1,1)이면 OR은 1, NAND는 0이라서 출력은 0이다. 이렇게 새 좌표에서 직선 하나로 XOR을 가른다. 두 아핀 층 사이에 비선형 계산이 없으면 한 층으로 합쳐져 이 일을 할 수 없다.",
       ["센서 입력", "은닉 NAND", "은닉 OR", "출력 AND"],

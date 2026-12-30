@@ -106,7 +106,7 @@ export default function GenerativeTheoryArticle() {
           question="여러 observation에 model이 준 probability를 하나의 학습 점수로 어떻게 모을까?"
           idea={
             <p>
-              독립 sample의 probability는 곱하고, 숫자가 너무 작아지는 것을 피하려고 log를 취한 뒤 sample 수로 나눈다.
+              독립인 관측값들의 확률을 곱한다. 작은 숫자를 계속 곱하는 대신 로그를 더하고, 부호를 바꾼 다음 관측 수로 나눈다.
             </p>
           }
           formula={String.raw`\begin{aligned}\mathcal L&=\prod_{i=1}^{N}p_\theta(x_i)\\\ell&=\log\mathcal L\\\operatorname{NLL}&=-\ell/N\end{aligned}`}
@@ -154,11 +154,11 @@ export default function GenerativeTheoryArticle() {
             },
           ]}
           assumptions={[
-            "Sample을 같은 data contract에서 독립적으로 평가한다.",
+            "같은 평가 기준으로 각 표본을 독립적으로 평가한다. 표본마다 조건 cᵢ가 주어진 예에서는 식의 pθ(xᵢ)를 pθ(xᵢ|cᵢ)로 읽는다.",
             "Continuous density 값은 probability mass와 단위가 다르다.",
             "NLL만으로 perceptual quality·coverage·condition fidelity를 결론내리지 않는다.",
           ]}
-          interpretation="Probability가 .8과 .25라면 likelihood=.2, log-likelihood≈−1.609, 평균 NLL≈.805이다. 같은 숫자만으로 image가 더 자연스러운지는 알 수 없다."
+          interpretation="서로 다른 조건에서 관측한 값의 확률이 각각 .8과 .25라면 likelihood=.2, log-likelihood≈−1.609, 평균 NLL≈.805이다. 같은 숫자만으로 image가 더 자연스러운지는 알 수 없다."
         />
       </section>
 

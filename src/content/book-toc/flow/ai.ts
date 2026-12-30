@@ -347,7 +347,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "rlhf", position: { input: "같은 질문의 응답 쌍과 선호 비교", label: "RLHF", output: "점수 차이 1.5와 정책 갱신" } },
-      { target: "dpo", position: { input: "응답 쌍과 기준 정책의 확률", label: "DPO", output: "확률 변화 차이 2.5와 손실 0.25" } },
+      { target: "dpo", position: { input: "응답별 로그 확률", label: "DPO", output: "변화량 차이 2.5" } },
     ],
   },
   {
@@ -357,7 +357,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "linear-attention-and-state-space-models", position: { input: "길게 쌓인 토큰 기록", label: "선형·SSM", output: "고정 크기 state와 검색 한계" } },
-      { target: "sparse-windowed-attention-patterns", position: { input: "state로 줄여도 남는 검색 한계", label: "창·희소", output: "미리 줄인 볼 범위와 hybrid 층" } },
+      { target: "sparse-windowed-attention-patterns", position: { input: "토큰 10개의 기록", label: "창·희소", output: "읽는 쌍 55·27·34개" } },
     ],
   },
   {
@@ -372,7 +372,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: MIXTURE_OF_EXPERTS_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "mixture-of-experts", position: { input: "FFN 앞의 토큰 하나", label: "전문가 여럿", output: "고른 전문가 둘의 가중합 0.60·0.40" } },
+      { target: "mixture-of-experts", position: { input: "FFN 앞의 토큰 하나", label: "전문가 여럿", output: "두 출력의 가중합" } },
       { target: null },
     ],
   },
@@ -383,8 +383,8 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "llm-efficiency-map", position: { input: "점수를 고정한 두 구성", label: "효율 지도", output: "과제당 140,000GB 대 24,000GB" } },
-      { target: "thinking-tokens-and-effort", position: { input: "생각을 길게 쓰는 구성", label: "생각 토큰", output: "풀이 163토큰과 청구 0.078달러, 노력 단계" } },
-      { target: "cost-per-solved-task", position: { input: "생각 길이와 청구 식", label: "과제당 비용", output: "성공당 0.0528 대 0.0371달러, 손익분기 22,750토큰" } },
+      { target: "thinking-tokens-and-effort", position: { input: "생각을 길게 쓰는 구성", label: "생각 토큰", output: "풀이 90~163토큰" } },
+      { target: "cost-per-solved-task", position: { input: "생각 길이와 청구 식", label: "과제당 비용", output: "성공 1건당 비용" } },
     ],
   },
   {
@@ -414,8 +414,8 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "autoencoder", position: { input: "숫자 네 개로 된 입력 한 묶음", label: "오토인코더", output: "두 숫자 통로와 복원 오차" } },
-      { target: "linear-autoencoder-pca", position: { input: "두 숫자 통로를 가진 복원 모델", label: "선형·PCA", output: "주성분 부분공간과 정리의 경계" } },
-      { target: "denoising-masked-autoencoders", position: { input: "입력과 정답이 같은 복원", label: "손상 복원", output: "손상본에서 원본으로" } },
+      { target: "linear-autoencoder-pca", position: { input: "네 숫자를 두 점으로 묶은 자료", label: "선형·PCA", output: "한 좌표로 두 점을 복원하는 조건" } },
+      { target: "denoising-masked-autoencoders", position: { input: "셋째 값 0.8을 가린 네 숫자", label: "손상 복원", output: "복원한 값과 원본의 차이" } },
       { target: "sparse-autoencoder", position: { input: "복원 목표와 희소 제약", label: "희소 AE", output: "언어 모델 내부를 소수 특징 방향으로" } },
     ],
   },
@@ -427,7 +427,7 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "math-complex-numbers-oscillations", position: { input: "점의 위치와 돌릴 양", label: "복소수 회전", output: "네 번 돌려 (3,4)로 복귀, 회전 성분 X₁=12+16i" } },
       { target: "fft", position: { input: "일정 간격으로 기록한 값 1, 2, 3, 4", label: "FFT", output: "회전별 합 (10,0), (−2,2), (−2,0), (−2,−2)" } },
-      { target: "math-differential-equations-numerical-solvers", position: { input: "현재 양과 변화율", label: "미분방정식", output: "1→0.5→0.25와 간격 조건" } },
+      { target: "math-differential-equations-numerical-solvers", position: { input: "남은 양 1과 초당 변화율 −x", label: "미분방정식", output: "0.5초씩 두 번 근사해 1→0.5→0.25" } },
     ],
   },
   {

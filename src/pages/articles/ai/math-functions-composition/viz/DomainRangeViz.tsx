@@ -45,7 +45,7 @@ const SCENES = [
 function Axis({ y, label, shadeFrom }: { y: number; label: string; shadeFrom: number | null }) {
   return (
     <g>
-      <text x={LEFT} y={y - 22} fontSize={11} fontWeight={700} fill={TEXT}>
+      <text x={LEFT} y={y === TOP_Y ? 14 : H - 8} fontSize={11} fontWeight={700} fill={TEXT}>
         {label}
       </text>
       <line x1={LEFT} x2={RIGHT} y1={y} y2={y} stroke={AXIS} strokeWidth={1} />
@@ -53,7 +53,7 @@ function Axis({ y, label, shadeFrom }: { y: number; label: string; shadeFrom: nu
       {TICKS.map((t) => (
         <g key={t}>
           <line x1={x(t)} x2={x(t)} y1={y - 3} y2={y + 3} stroke={AXIS} strokeWidth={1} />
-          <text x={x(t)} y={y + 15} fontSize={10} textAnchor="middle" fill={TEXT}>
+          <text x={x(t)} y={y === TOP_Y ? y - 24 : y + 15} fontSize={10} textAnchor="middle" fill={TEXT}>
             {t}
           </text>
         </g>

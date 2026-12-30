@@ -22,7 +22,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 토큰 줄(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 정렬 장면에서는 세 벡터의 합과 패딩 마스크의 쓰임을 두 갈래로 보여 준다. */
 function scene(
   label: string,
   title: string,
@@ -32,13 +32,16 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  separateMask = false,
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "토큰 줄", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  const edges = separateMask
+    ? [{ from: "req", to: "s1" }, { from: "req", to: "s2" }, { from: "s2", to: "s3" }]
+    : steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
   const last = SLOTS[steps.length - 1].id;
   return {
     label,
@@ -84,13 +87,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     ),
     scene(
       "정렬",
-      "세 row를 더한 e_i가 첫 층에 들어가고 PAD 열은 −∞로 닫힌다",
+      "세 벡터의 합 e_i는 첫 층에 들어가고 마스크는 PAD 키를 닫는다",
       "3절 · e_i = E_tok[x_i] + E_pos[i] + E_seg[s_i]",
       "네 줄",
-      [["세 row 합", "e_i로 더함"], ["mask 줄", "더하지 않음"], ["PAD 열", "logit −∞", "warn"]],
+      [["세 row 합", "첫 층 입력 e_i"], ["mask 줄", "더하지 않음"], ["PAD 열", "logit −∞", "warn"]],
       "**mask 줄**은 더하는 값이 아니라 PAD key를 닫는 값이다",
       "토큰 줄에 맞춘 토큰·위치·소속 번호로 칸마다 embedding row를 하나씩 조회하면 세 row 합 e_i가 첫 encoder layer로 들어간다. mask 줄은 이 합에 들어가지 않는다. attention score 단계에서 mask가 0인 PAD 열의 logit을 −∞로 닫아 weight를 0으로 만든다.",
       ["토큰 줄", "세 row 합", "mask 줄", "PAD 열"],
+      true,
     ),
     scene(
       "경계",

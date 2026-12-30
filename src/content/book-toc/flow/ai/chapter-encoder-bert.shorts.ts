@@ -8,8 +8,8 @@ import { withBranches } from "./chapter-branches.ts";
  * 숫자는 모두 해당 글에 있는 값이다: 11.1은 길이 5 문장에서 위치 2가 0…4를 보고 PAD가 둘이면 0…2만 남는 것, 11.2는 같은 길이의 네 tensor,
  * 11.3은 선택 가능한 token 10,000개에서 15%인 1,500개와 MASK 1,200·random 150·unchanged 150.
  * 주인공 ‘토큰 줄’은 앞 장에서 이어받은 분홍 원 점이고, 인코더에 넣을 문장을 나타낸다.
- * 무대 틀: 상자 4개를 시계 방향 한 길로 모두 처음부터 놓는다(토큰 줄 C0·R0 → BERT C1·R0 → 입력 포장 C1·R1 → MLM C0·R1).
- * 장면은 도입 1 + 글 3 = 4개로 장 그림 한도 9 안이고, 장면마다 켜지는 칸은 하나라 이전 칸은 흐리게 남고 이어진 선만 늘어난다.
+ * 본문의 글 순서와 입력이 흘러가는 순서를 구분한다. MLM 장면은 토큰 줄 → 입력 포장 → MLM 순이다.
+ * 도입과 글 3편의 장면마다 해당 칸 하나를 강조한다.
  */
 const ZOOM = { path: ["1권 이론", "트랜스포머", "인코더와 BERT"], origin: { x: 66, y: 99 } } as const;
 
@@ -53,7 +53,7 @@ export const ENCODER_BERT_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "장의 흐름: 양방향 읽기에서 가려 맞히기까지",
       diagram: scene(0, "문장 전체"),
       takeaway: "인코더는 **토큰 줄**의 양쪽 문맥을 읽고 가려진 토큰을 맞힌다",
-      narration: "앞 장에서 만든 트랜스포머 블록을 이번에는 문장 이해에 쓴다. BERT는 이미 주어진 입력의 모든 위치를 양쪽 문맥으로 다시 표현하고, 입력 포장이 그 입력을 같은 길이의 네 줄로 맞추며, MLM이 일부를 가려 놓고 맞히게 한다.",
+      narration: "앞 장에서 만든 트랜스포머 블록을 이번에는 문장 이해에 쓴다. 입력 포장은 토큰에 맞춰 네 줄을 만든다. MLM으로 학습할 때는 원래 정답을 남겨 두고 모델에 보여 줄 입력을 만든다. BERT는 이 입력의 양쪽 문맥을 읽어 선택한 위치의 원래 토큰을 맞힌다.",
       mentions: ["BERT", "MLM"],
     },
     {
@@ -71,17 +71,23 @@ export const ENCODER_BERT_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "11.2절 · 같은 칸을 네 가지 뜻으로 설명하기",
       diagram: scene(2, "여섯 칸", "네 줄·네 tensor"),
       takeaway: "**입력 포장**은 토큰 줄 하나를 같은 길이의 네 줄로 늘린다",
-      narration: "문장 쌍은 [CLS] A [SEP] B [SEP]로 이어 붙이고 길이를 맞추는 빈 칸으로 [PAD]를 채운다. 칸마다 네 tensor가 붙는다. 토큰 번호, 위치 번호, 어느 문장 소속인지, 실제 내용인지 PAD인지를 한 줄씩 나타낸다. 세 줄은 벡터로 바꿔 더하고, 마지막 줄은 PAD 칸을 attention에서 지우는 데 쓴다.",
+      narration: "문장 쌍은 [CLS] A [SEP] B [SEP]로 이어 붙이고 길이를 맞추는 빈 칸으로 [PAD]를 채운다. 네 tensor는 토큰 번호, 위치 번호, 문장 소속, 패딩 여부를 한 줄씩 담는다. 각 칸에서 앞의 세 번호로 찾은 벡터를 더한다. 마지막 줄은 어텐션이 PAD 키를 읽지 않도록 한다.",
       mentions: ["입력 포장", "네 tensor"],
     },
     {
       label: "MLM",
-      title: "10,000개 중 1,500개를 골라 MASK 1,200·무작위 150·유지 150",
+      title: "10,000개 중 평균 1,500개를 고르면 MASK 1,200·무작위 150·유지 150",
       subtitle: "11.3절 · 정답은 보존하고 모델이 보는 입력만 오염시키기",
-      diagram: scene(3, "토큰 10,000개", "1,500개 선택"),
+      diagram: scene(3, "토큰 10,000개", "평균 1,500개"),
       takeaway: "**MLM**은 선택한 위치의 원래 토큰을 오염된 전체 문맥에서 복원한다",
-      narration: "양쪽을 볼 수 있는 인코더가 정답 토큰을 그대로 보면 베끼기만 하면 된다. 그래서 선택 가능한 토큰 10,000개에서 15%인 1,500개를 먼저 고르고, 그 안에서 MASK 1,200개, 무작위 토큰 150개, 그대로 150개로 입력만 바꾼다. 손실은 선택한 위치에서만 원래 토큰의 확률로 계산한다.",
+      narration: "양쪽을 볼 수 있는 인코더가 정답 토큰을 그대로 보면 베끼기만 하면 된다. 선택 가능한 토큰 10,000개에서 각 위치를 15% 확률로 고르면 기대 개수는 1,500개다. 그중 MASK로 바꾸는 위치는 평균 1,200개, 무작위 토큰을 넣는 위치와 그대로 두는 위치는 평균 150개씩이다. 손실은 선택한 위치에서만 원래 토큰의 확률로 계산한다.",
       mentions: ["MLM", "1,500"],
     },
-  ].map(withBranches("encoder-bert")),
+  ].map(withBranches("encoder-bert")).map((step) => {
+    const { diagram } = step;
+    // 토큰 줄에서 입력 포장으로 가는 대각선과 교차하는 점선은 도입과 BERT 장면에서만 그린다.
+    if (!diagram.edges?.some((edge) => edge.from === "bundle" && edge.to === "packing")) return step;
+    const edges = diagram.edges.filter((edge) => !(edge.dashed && edge.from === "bert" && edge.to === "b1"));
+    return { ...step, diagram: { ...diagram, edges } };
+  }),
 };

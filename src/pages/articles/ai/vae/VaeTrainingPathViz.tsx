@@ -7,14 +7,14 @@ const NOTES = [
   "입력 x=[1,0]에서 encoder가 평균 μ=[1,−0.5]와 log σ²=[0,−1.386]을 낸다.",
   "ε=[0.5,−1]을 외부에서 뽑고 σ=[1,0.5]로 바꿔 z=μ+σ⊙ε=[1.5,−1]을 만든다.",
   "decoder가 Bernoulli 확률 π=[0.8,0.3]을 내면 x=[1,0]의 복원 음의 로그우도는 약 0.58이다.",
-  "posterior와 N(0,I)의 KL 약 0.94를 더해 loss 약 1.52를 만들고 encoder와 decoder를 함께 갱신한다.",
+  "표본 하나의 복원 비용에 근사 사후 분포와 N(0,I)의 KL 약 0.94를 더하면 −ELBO 추정값은 약 1.52다. 이 손실로 인코더와 디코더를 함께 갱신한다.",
 ] as const;
 
 const BLOCKS = [
   { label: "Encoder", value: "μ · log σ²", detail: "qφ(z|x)", tone: "border-sky-500" },
   { label: "Sampler", value: "μ + σ⊙ε", detail: "z=[1.5,−1]", tone: "border-violet-500" },
   { label: "Decoder", value: "π=[0.8,0.3]", detail: "pθ(x|z)", tone: "border-emerald-500" },
-  { label: "ELBO loss", value: "0.58 + 0.94", detail: "약 1.52", tone: "border-amber-500" },
+  { label: "−ELBO 추정값", value: "0.58 + 0.94", detail: "약 1.52", tone: "border-amber-500" },
 ] as const;
 
 export default function VaeTrainingPathViz() {
@@ -25,7 +25,7 @@ export default function VaeTrainingPathViz() {
     <VizFrame
       eyebrow="한 번의 학습"
       title="한 점으로 압축하지 않고 분포에서 뽑아 두 비용으로 학습한다"
-      description="같은 이진 관측 하나가 encoder·표본·decoder·ELBO를 지나는 과정을 먼저 본다."
+      description="하나의 이진 관측이 인코더와 표본 추출, 디코더를 거쳐 학습 손실을 내는 과정을 본다."
       note="숫자는 메커니즘을 검산하기 위한 가정이다. 실제 학습 결과나 특정 데이터셋의 측정값이 아니다."
     >
       <div

@@ -21,7 +21,7 @@ type Beat = readonly [use: number, label: string, title: string, subtitle: strin
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[]): Omit<ShortExplainerSpec, "id"> {
+function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[], paths?: { slots: number[]; links: [number, number][] }): Omit<ShortExplainerSpec, "id"> {
   let before = 0;
   return {
     tag,
@@ -31,14 +31,16 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
         id: `n${i}`,
         label: l,
         role,
-        x: SLOTS[i].x,
-        y: SLOTS[i].y,
+        ...SLOTS[paths?.slots[i] ?? i],
         tone: tone ?? (i === use - 1 ? "accent" : "base"),
       }));
+      const edges = paths
+        ? paths.links.filter(([a, b]) => a < use && b < use).map(([a, b]) => ({ from: `n${a}`, to: `n${b}` }))
+        : nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` }));
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
+        edges,
+        pulses: edges.filter(({ to }) => to === `n${use - 1}`).map((edge) => ({ ...edge, kind: "payload" as const })),
         highlight: nodes.slice(before).map((n) => n.id),
       };
       before = use;
@@ -83,14 +85,14 @@ export const POLY_HEAD_SHORT: ShortExplainerSpec = { id: "sae-head-poly", ...hea
 export const ARCH_HEAD_SHORT: ShortExplainerSpec = { id: "sae-head-arch", ...head("두 항의 손실", "복원과 희소성을 한 손실에서 어떻게 맞출까?", [
   ["복원 오차", "못 되살린 양"],
   ["희소 벌점", "켜진 크기의 합"],
-  ["켜는 방식", "L1·Top-K 등"],
+  ["두 항의 합", "L1 방식"],
   ["품질 지표", "FVE·L0 등"],
   ["죽은 latent", "한 번도 안 켜짐", "warn"],
 ], [
-  [3, "손실", "복원 오차와 희소 벌점이 한 손실에 들어간다", "4절 · 두 실패를 막는 항", "두 항이 **서로 다른 실패**를 막고 **켜는 방식**을 고른다", "복원 오차만 최적화하면 넓은 사전을 모두 켜서 activation을 복사할 수 있고, 희소 벌점만 세우면 대부분을 0으로 만들어 정보를 잃는다. 켜는 방식은 ReLU와 JumpReLU, Top-K처럼 같은 score에서도 남는 latent가 달라진다."],
-  [4, "지표", "한 숫자가 아니라 여러 지표를 함께 본다", "4절 · frontier", "**품질 지표**는 같은 조건에서 나란히 본다", "FVE는 복원한 분산의 비율이고 L0는 sample당 켜진 latent 수이다. 여기에 복원 뒤 언어 모델 loss가 얼마나 회복되는지를 더해 같은 sparsity 또는 같은 recovery 조건에서 비교한다."],
+  [3, "손실", "L1 방식은 복원 오차와 희소 벌점을 더한다", "4절 · 넓은 사전에서 켤 특징을 고르는 방법", "L1 방식의 손실은 **두 항의 합**이다", "복원 오차만 줄이면 많은 특징을 켜서 원래 값을 그대로 복사할 수 있다. 희소 벌점만 줄이면 대부분을 0으로 만들어 정보를 잃을 수 있다. L1 방식에서는 희소 벌점에 계수를 곱해 복원 오차에 더한다. JumpReLU는 학습한 문턱을 쓰고 Top-K는 점수가 높은 K개만 남긴다."],
+  [4, "지표", "특징을 얼마나 켜고 얼마나 잘 복원했는지 함께 본다", "4절 · 같은 조건에서 비교하기", "**품질 지표**는 같은 조건에서 나란히 본다", "품질 지표 중 FVE는 원래 값의 분산을 얼마나 되살렸는지, L0는 입력 하나에서 몇 개의 특징을 켰는지 나타낸다. 값을 복원한 뒤 언어 모델의 손실이 얼마나 회복되는지도 잰다. 켠 특징의 수나 복원 성능 중 하나를 맞추고 다른 쪽을 비교한다."],
   [5, "죽음", "한 번 죽은 latent는 스스로 되살아나지 않는다", "4절 · dead latent", "**죽은 latent**가 많으면 명시한 폭보다 유효 폭이 작다", "encoder가 어떤 activation에도 반응하지 않으면 그 latent의 decoder 열은 gradient를 받지 못한다. 재초기화하거나 auxiliary loss로 gradient를 되돌려 줄 수 있지만 되살린 latent가 해석 가능한 feature를 배웠는지는 따로 확인해야 한다."],
-]) };
+], { slots: [3, 1, 2, 5, 4], links: [[0, 2], [1, 2], [2, 3], [3, 4]] }) };
 
 export const STEER_HEAD_SHORT: ShortExplainerSpec = { id: "sae-head-steer", ...head("라벨 검증", "붙인 라벨을 어떻게 확인할까?", [
   ["예시 라벨", "상위 사례 가설"],

@@ -31,7 +31,7 @@ export default function ModernImageModelStackArticle() {
           </p>
           <p>
             실제 latent diffusion이나 flow 기반 제품은 여러 component로 나뉜다. 요청은 prompt encoder가 읽고, image의 압축과 복원은
-            autoencoder가 맡는다. noisy latent는 Transformer가 갱신하고, sampling path는 solver가 적분하며, 제품에 따라 prompt
+            autoencoder가 맡는다. Transformer는 잡음 낀 잠재값의 이동 방향을 예측하고, 풀이기(solver)는 그 방향을 따라 잠재값을 갱신한다. 제품에 따라 prompt
             expander와 reference encoder, upscaler가 더 붙기도 한다.
           </p>
           <p>

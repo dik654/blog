@@ -11,13 +11,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "곁가지",
-      title: "지금의 기울기만으로 다음 점수를 정확히 알 수 있을까?",
-      subtitle: "1절 · 경사하강 칸의 곁가지",
+      title: "제곱한 값을 두 직선으로 각각 예측하면 얼마나 다를까?",
+      subtitle: "1절 · 0과 2의 중간을 보고, 1에서 1.1로 움직인다",
       diagram: {
         nodes: [
-          { id: "n0", label: "경사하강", role: "본 흐름", x: C[0], y: R[0], tone: "muted" },
-          { id: "n1", label: "볼록성", role: "매끄러움", x: C[1], y: R[0], tone: "base" },
-          { id: "n2", label: "확인할 것", role: "선 두 개", x: C[1], y: R[1], tone: "accent" },
+          { id: "n0", label: "점수 x²", role: "0과 2에서 0과 4", x: C[0], y: R[0], tone: "muted" },
+          { id: "n1", label: "볼록성", role: "중간 점수 1 ≤ 2", x: C[1], y: R[0], tone: "base" },
+          { id: "n2", label: "매끄러움", role: "예측 오차 0.01", x: C[1], y: R[1], tone: "accent" },
         ],
         edges: [{ from: "n0", to: "n1", dashed: true }, { from: "n1", to: "n2" }],
         highlight: ["n2"],
@@ -25,8 +25,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
       takeaway: "**볼록성**은 함수의 모양을, **매끄러움**은 기울기의 변화를 제한한다",
-      narration: "경사하강에서 한 걸음 옮길 때 두 조건을 살핀다. 볼록성이 있으면 두 점 사이의 함수값은 두 점을 이은 선보다 높지 않다. 매끄러움은 기울기가 변하는 폭을 제한한다.",
-      mentions: ["경사하강", "볼록성", "매끄러움"],
+      narration: "점수 x²을 보자. 두 끝 0과 2에서 점수는 0과 4다. 중간인 1에서 얻은 1은 두 끝 점수의 평균 2보다 낮다. 이 비교가 볼록성을 보여 준다. 이번에는 1에서 1.1로 옮긴다. 1에서의 기울기로 예측한 1.2와 1.1²=1.21의 차이는 0.01이다. 매끄러움은 이 오차가 얼마나 커질 수 있는지를 알려 준다.",
+      mentions: ["점수 x²", "볼록성", "매끄러움"],
     },
     {
       label: "두 값",
@@ -87,8 +87,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "필요한 조건",
-      title: "한 점의 정보는 조건이 있어야 넓어진다",
-      subtitle: "5절 · −x² 반례",
+      title: "기울기가 0인 점에서 x²과 −x²은 어떻게 다를까?",
+      subtitle: "5절 · 둘 다 0에서 기울기가 0이다",
       diagram: {
         nodes: [
           { id: "n0", label: "기울기 0", role: "최저라 못 함", x: C[0], y: R[0], tone: "base" },
@@ -100,8 +100,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         pulses: [{ from: "n1", to: "n2", kind: "payload" }],
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
-      takeaway: "**볼록 조건**과 변화 상한이 둘 다 필요하다",
-      narration: "기울기 0만으로는 모른다. 볼록 조건과 변화 상한을 따로 둔다.",
+      takeaway: "**볼록 조건**으로 최소 여부를 판단하고 기울기의 변화 상한으로 예측 오차를 제한한다",
+      narration: "−x²은 원점에서 기울기 0을 가져도 옆으로 가면 점수가 낮아진다. x²은 볼록 조건을 만족하므로 기울기가 0인 점이 최소점이다. 기울기가 얼마나 빨리 바뀌는지는 별개다. x²의 기울기 변화 상한 2를 쓰면 이동에 따른 예측 오차를 제한할 수 있다.",
       mentions: ["기울기 0", "볼록 조건", "변화 상한"],
     },
     {
@@ -144,8 +144,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "상한",
-      title: "오차 여유 d²가 1.21을 덮는다",
-      subtitle: "8절 · L=2",
+      title: "1.2에 오차 여유 0.01을 더하면 상한은 1.21이다",
+      subtitle: "8절 · x²에서 이동 거리 0.1, 기울기 변화의 상한 L=2",
       diagram: {
         nodes: [
           { id: "n0", label: "직선 예측", role: "1.2", x: C[0], y: R[0], tone: "base" },
@@ -158,7 +158,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: { path: ["1권 이론", "왜 되나", "최적화"], origin: { x: 66, y: 25 } },
       },
       takeaway: "**직선 예측**에 여유를 더하면 상한이다",
-      narration: "직선 예측 1.2에 오차 여유 0.01을 더해 실제 상한 1.21을 얻는다.",
+      narration: "1에서 1.1로 옮길 때 직선 예측은 1.2다. 오차 여유는 2×0.1²/2=0.01이므로 점수는 1.21 이하다. 이 예에서는 1.1²이 실제 상한 1.21과 같다.",
       mentions: ["직선 예측", "오차 여유", "실제 상한"],
     },
     {

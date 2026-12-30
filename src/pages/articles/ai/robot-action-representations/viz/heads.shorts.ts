@@ -18,27 +18,38 @@ const SLOT = [
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Step = readonly [id: string, label: string, role: string, tone?: ShortNode["tone"]];
 
-/** 움직임 상자에서 steps를 한 길로 잇는다. 마지막 상자가 이번 장면의 새 요소다. */
-function chain(moveRole: string, steps: readonly Step[]) {
+/** 서로 다른 방법을 비교하는 장면에서는 입력이나 묶음으로 향하는 길을 나눈다. */
+type Path = "chain" | "choices" | "combine" | "limits";
+function chain(moveRole: string, steps: readonly Step[], path: Path = "chain") {
   const nodes: ShortNode[] = [MOVE(moveRole)];
   steps.forEach(([id, label, role, tone], i) => {
     nodes.push({ id, label, role, ...SLOT[i], tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
   const ids = ["m", ...steps.map((s) => s[0])];
-  const edges = steps.map((_, i) => ({ from: ids[i], to: ids[i + 1] }));
+  let edges = steps.map((_, i) => ({ from: ids[i], to: ids[i + 1] }));
+  if (path === "choices") {
+    edges = steps.map(([to]) => ({ from: "m", to }));
+  } else if (path === "combine") {
+    const sources = ["txt", "dist"];
+    nodes[2] = { ...nodes[2], ...SLOT[2] };
+    nodes[3] = { ...nodes[3], ...SLOT[1] };
+    edges = [...sources.map((to) => ({ from: "m", to })), ...sources.map((from) => ({ from, to: "chunk" }))];
+  } else if (path === "limits") {
+    edges = [{ from: "m", to: "chunk" }, { from: "chunk", to: "len" }, { from: "m", to: "bin" }];
+  }
   const last = steps[steps.length - 1][0];
   return {
     nodes,
     edges,
-    pulses: [{ from: ids[ids.length - 2], to: last, kind: "request" as const }],
+    pulses: edges.filter(({ to }) => to === last).map((edge) => ({ ...edge, kind: "request" as const })),
     highlight: [last],
   };
 }
 
-const scene = (s: Omit<ShortScene, "diagram"> & { move: string; steps: readonly Step[] }): ShortScene => {
-  const { move, steps, mentions, ...rest } = s;
+const scene = (s: Omit<ShortScene, "diagram"> & { move: string; steps: readonly Step[]; path?: Path }): ShortScene => {
+  const { move, steps, path, mentions, ...rest } = s;
   const text = norm(rest.takeaway + rest.narration);
-  return { ...rest, mentions: mentions.filter((m) => text.includes(norm(m))), diagram: chain(move, steps) };
+  return { ...rest, mentions: mentions.filter((m) => text.includes(norm(m))), diagram: chain(move, steps, path) };
 };
 
 export const CONTINUOUS_DISCRETE_SHORT: ShortExplainerSpec = {
@@ -58,23 +69,23 @@ export const CONTINUOUS_DISCRETE_SHORT: ShortExplainerSpec = {
     }),
     scene({
       label: "bin",
-      title: "같은 값을 256개 bin으로 나누면 정수 하나가 된다",
+      title: "한 축의 움직임을 0부터 255 중 한 번호로 나타낸다",
       subtitle: "RT-2는 이 정수를 token처럼 예측한다",
       move: "20cm 범위 한 축",
-      steps: [["cont", "연속값", "float 실수", "muted"], ["bins", "256 bin", "정수 index"], ["head", "next-token", "head 재사용"]],
+      steps: [["cont", "연속값", "float 실수", "muted"], ["bins", "256개 번호", "정수 index"], ["head", "next-token", "head 재사용"]],
       takeaway: "정수로 바꾸면 **언어모델의 head**를 재사용한다",
-      narration: "같은 실수 값을 미리 정한 개수의 256 bin으로 나눠 정수 index로 바꾼다. RT-2는 이 정수를 language token처럼 예측해 image-text 데이터로 미리 학습된 VLM의 next-token 예측 head를 그대로 쓴다.",
-      mentions: ["256 bin", "next-token"],
+      narration: "한 축의 움직임을 256개 번호 중 하나로 나타낸다. RT-2는 이 정수를 language token처럼 예측해 image-text 데이터로 미리 학습된 VLM의 next-token 예측 head를 그대로 쓴다.",
+      mentions: ["256개 번호", "next-token"],
     }),
     scene({
-      label: "bin 폭",
-      title: "bin 하나의 폭은 범위의 1/255다",
+      label: "간격",
+      title: "256개 대표값 사이에는 255개 간격이 있다",
       subtitle: "20cm ÷ 255 ≈ 0.78mm",
       move: "20cm 범위 한 축",
-      steps: [["bins", "256 bin", "정수 index", "muted"], ["width", "bin 폭", "1/255, 약 0.78mm"], ["lost", "더 작은 값", "표현하지 못함", "warn"]],
-      takeaway: "**bin 폭**보다 작은 움직임은 표현하지 못한다",
-      narration: "값의 범위를 256 bin으로 균등하게 나누면 bin 폭은 범위의 1/255, 20cm 축이라면 약 0.78mm다. 많은 조작 작업에는 충분하지만 정교한 힘 제어에는 거칠 수 있고, 이보다 더 작은 값은 표현하지 못한다.",
-      mentions: ["256 bin", "bin 폭", "더 작은 값"],
+      steps: [["bins", "256개 번호", "+2cm는 153번", "muted"], ["width", "대표값 간격", "1/255, 약 0.78mm"], ["lost", "같은 번호", "차이를 잃음", "warn"]],
+      takeaway: "**같은 번호**에 속한 두 값은 구별할 수 없다",
+      narration: "이 글의 식처럼 −10cm와 +10cm 사이에 양 끝을 포함해 256개 번호를 매긴다. 대표값 간격은 20cm의 1/255인 약 0.78mm다. +2cm에 해당하는 153번처럼 같은 번호를 받은 값들의 차이는 사라진다. 정교한 힘 제어에는 이 간격이 거칠 수 있다.",
+      mentions: ["256개 번호", "대표값 간격", "같은 번호"],
     }),
   ],
 };
@@ -135,11 +146,11 @@ export const DIFFUSION_FLOW_SHORT: ShortExplainerSpec = {
     scene({
       label: "평균",
       title: "컵을 왼쪽으로 돌지 오른쪽으로 돌지 둘 다 그럴듯하다",
-      subtitle: "값 하나를 맞히는 정책은 평균을 낸다",
+      subtitle: "두 시연의 비율이 같고 평균제곱오차를 줄이는 경우",
       move: "컵을 돌아 잡기",
-      steps: [["two", "두 갈래 정답", "왼쪽·오른쪽"], ["reg", "회귀 정책", "값 하나를 맞힘"], ["avg", "평균 행동", "어느 쪽도 아님", "warn"]],
+      steps: [["two", "두 갈래 정답", "왼쪽·오른쪽"], ["reg", "회귀 정책", "MSE 최소화"], ["avg", "평균 행동", "어느 쪽도 아님", "warn"]],
       takeaway: "두 정답의 **평균**은 어색한 행동이다",
-      narration: "행동 값 하나를 맞히는 회귀 정책은 컵을 왼쪽으로 돌아 잡을지 오른쪽으로 돌아 잡을지 둘 다 그럴듯한 두 갈래 정답 앞에서 둘의 평균 행동이라는 어색한 값을 낸다.",
+      narration: "컵을 왼쪽으로 돌아 잡는 시연과 오른쪽으로 돌아 잡는 시연이 같은 비율이라고 하자. 회귀 정책이 두 갈래 정답에 대해 평균제곱오차를 최소화하면 어느 시연과도 다른 평균 행동을 낸다.",
       mentions: ["두 갈래 정답", "회귀 정책", "평균 행동"],
     }),
     scene({
@@ -167,7 +178,7 @@ export const DIFFUSION_FLOW_SHORT: ShortExplainerSpec = {
       title: "π0는 flow matching으로 같은 일을 10 step에 한다",
       subtitle: "H=50, 50Hz에서 0.5초마다 새 chunk",
       move: "컵을 돌아 잡기",
-      steps: [["dif", "Denoising", "학습 100·추론 10", "muted"], ["flow", "π0 flow", "H=50, 10 step"], ["ms", "추론 시간", "약 73ms"]],
+      steps: [["dist", "조건부 분포", "같은 관측의 행동들", "muted"], ["flow", "π0 flow", "H=50, 10 step"], ["ms", "추론 시간", "약 73ms"]],
       takeaway: "**73ms**는 새 chunk를 내는 주기보다 짧다",
       narration: "π0 flow는 chunk 길이 H=50에서 순수 noise로 시작해 10 integration step을 밟는다. 50Hz 로봇은 0.5초, 20Hz 로봇은 0.8초마다 새 chunk를 추론하고, 저자 측정으로 RTX 4090에서 전체 추론 시간이 약 73ms다.",
       mentions: ["π0 flow", "추론 시간"],
@@ -192,16 +203,18 @@ export const COMPARE_SHORT: ShortExplainerSpec = {
   scenes: [
     scene({
       label: "네 방법",
+      path: "choices",
       title: "정밀도·재사용·다중 모드·추론 비용으로 네 방법을 비교한다",
       subtitle: "직접 회귀, 문자열, 분포",
       move: "한 축 +2cm",
       steps: [["reg", "직접 회귀", "한 번에 실수"], ["txt", "bin 문자열", "token으로 예측"], ["dist", "분포 head", "표본을 뽑음"]],
       takeaway: "각 방법은 **정밀도·재사용·추론 비용**이 서로 다르다",
-      narration: "직접 회귀는 한 번의 forward pass로 실수 벡터를 맞히지만 그럴듯한 행동이 여럿이면 평균으로 수렴한다. bin 문자열은 언어모델을 재사용하지만 bin 폭보다 정밀하지 못하다. 분포 head는 표본을 뽑지만 추론에 여러 step이 필요하다.",
+      narration: "직접 회귀로 한 번에 실수 벡터를 낼 수 있다. 평균제곱오차를 최소화하면 조건부 평균이 나온다. bin 문자열은 언어모델을 재사용하지만 bin 폭보다 정밀하지 못하다. 분포 head는 표본을 뽑지만 추론에 여러 step이 필요하다.",
       mentions: ["직접 회귀", "bin 문자열", "분포 head"],
     }),
     scene({
       label: "별도 축",
+      path: "combine",
       title: "chunking은 어느 방법과도 함께 쓰는 별도의 축이다",
       subtitle: "여러 timestep을 한 번에 예측",
       move: "한 축 +2cm",
@@ -212,13 +225,14 @@ export const COMPARE_SHORT: ShortExplainerSpec = {
     }),
     scene({
       label: "실패",
-      title: "bin을 줄이면 해상도를, chunk를 늘리면 반응성을 잃는다",
+      path: "limits",
+      title: "번호를 줄이면 정밀도가, 재예측을 늦추면 반응성이 떨어진다",
       subtitle: "ACT에서 chunk를 400 step까지 늘린 경우",
       move: "한 축 +2cm",
-      steps: [["chunk", "chunking", "k step을 묶음", "muted"], ["bin", "bin 줄임", "해상도 손실", "warn"], ["len", "chunk 늘림", "반응성 손실", "warn"]],
-      takeaway: "두 축 모두 **클수록 좋은 값이 아니다**",
-      narration: "bin 개수를 줄이면 vocabulary 부담은 줄지만 세밀한 조작에서 오차가 커진다. chunk 늘림도 400 step까지 가면 ACT 실험에서 100 step일 때보다 성공이 줄었다. 두 값 모두 task가 요구하는 정밀도와 방해가 생기는 빈도에 맞춰 고른다.",
-      mentions: ["bin 줄임", "chunk 늘림"],
+      steps: [["chunk", "묶음 실행", "끝까지 실행할 때", "muted"], ["len", "묶음 길이", "반응성 손실", "warn"], ["bin", "번호 개수", "해상도 손실", "warn"]],
+      takeaway: "묶음을 끝까지 실행하면 **재예측이 늦어진다**",
+      narration: "번호 개수를 줄이면 어휘 수는 줄지만 세밀한 움직임을 구별하기 어려워진다. 한 묶음을 끝까지 실행한다면 묶음 길이가 길수록 새 관측을 늦게 반영한다. ACT 실험에서 400단계 묶음은 100단계 묶음보다 성공률이 낮았다.",
+      mentions: ["번호 개수", "묶음 길이"],
     }),
   ],
 };

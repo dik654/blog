@@ -12,7 +12,7 @@ export default function AttentionTheoryArticle() {
 
   return (
     <div>
-      <RnnTrackLocator current="attention" question="디코더는 출력할 때마다 필요한 입력 위치를 다시 고를 수 있을까?" fixture="디코더의 질의 하나로 인코더 상태 세 개에 점수를 매긴다. 소프트맥스로 가중치를 구한 뒤 상태들을 가중합해 문맥 벡터를 만든다." parentHref="/cs/ai/seq2seq#limitations" parentLabel="입력 전체를 마지막 상태 하나에 담는 Seq2Seq의 한계" secondaryHref="/cs/ai/softmax" secondaryLabel="점수를 합이 1인 가중치로 바꾸는 소프트맥스" />
+      <RnnTrackLocator current="attention" question="디코더는 출력할 때마다 필요한 입력 위치를 다시 고를 수 있을까?" fixture="질의 하나로 두 키에 점수를 매긴다. 소프트맥스로 구한 비중 2/3과 1/3을 써서 두 위치의 값을 섞어 문맥 벡터 (2,2)를 만든다." parentHref="/cs/ai/seq2seq#limitations" parentLabel="입력 전체를 마지막 상태 하나에 담는 Seq2Seq의 한계" secondaryHref="/cs/ai/softmax" secondaryLabel="점수를 합이 1인 가중치로 바꾸는 소프트맥스" />
       <Overview />
       <Additive />
       <Multiplicative />

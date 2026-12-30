@@ -14,7 +14,7 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 사진 세 장만 찍은 방은 고전 파이프라인이 시작도 못 한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 방 사진 세 장이 거의 겹치지 않으면 같은 점을 찾기 어렵다</h2>
         <ShortExplainer spec={FEEDFORWARD_PIPELINE_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
@@ -53,7 +53,7 @@ export default function Opening() {
         <CalculationWalkthrough
           title="계산 장부 · 점 지도 한 칸에서 읽는 것"
           question="사진 A의 픽셀 (740, 320)의 점 지도 값이 (0.5, −0.2, 5.0)이고, 같은 점이 사진 B의 픽셀 (540, 320)에 찍혔을 때 무엇을 알 수 있을까?"
-          scope="설명용 가정이다. 두 카메라는 같은 내부 값을 갖고(초점 거리 f 픽셀, 사진 중심 (640, 360)) 같은 방향을 보며, 점 지도는 A의 카메라 좌표다. 모델 출력이 아니라 손으로 정한 값이다."
+          scope="설명용 가정이다. 두 카메라는 같은 내부 값을 갖고(초점 거리 f 픽셀, 사진 중심 (640, 360)) 같은 방향을 본다. B는 A에서 가로로만 이동했다. 두 점 지도 모두 A의 카메라 좌표로 적는다. 모델 출력이 아니라 손으로 정한 값이다."
           steps={[
             {
               label: "깊이",
@@ -80,7 +80,7 @@ export default function Opening() {
               reason: "같은 점이 A 기준 +0.5, B 기준 −0.5이므로 B가 A보다 오른쪽으로 1.0 단위 옮겨 있다.",
             },
           ]}
-          conclusion="점 지도 한 칸에서 깊이 5.0, 초점 거리 1000, B가 A의 오른쪽 1.0 단위라는 상대 위치까지 읽힌다."
+          conclusion="점 지도 한 칸과 A의 픽셀에서 깊이 5.0과 초점 거리 1000을 구한다. B에 찍힌 픽셀까지 대조하면 B가 A의 오른쪽으로 1.0 단위 떨어져 있음을 알 수 있다."
           caveats={[
             "회전이 없다고 둔 단순한 예다. 회전이 있으면 두 점 사이의 강체 변환(회전과 이동)을 풀어야 한다.",
             "실제 점 지도는 축척이 정규화되어 있어 1.0이 몇 미터인지는 알 수 없고 비율만 나온다.",

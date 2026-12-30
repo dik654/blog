@@ -49,7 +49,7 @@ export default function SinkhornStepsViz() {
     <SceneShell
       eyebrow="Sinkhorn-Knopp"
       title="행으로 나누고 열로 나누기를 반복하면 행·열 합이 함께 1로 모인다"
-      description="Doubly-stochastic 행렬은 원소가 모두 0 이상이고 모든 행과 열의 합이 1인 행렬이다. 2×2 시작값은 설명을 위한 가정이며, 표의 값은 소수 셋째 자리에서 반올림해 칸의 합과 끝자리가 다를 수 있다."
+      description="Doubly-stochastic 행렬은 원소가 모두 0 이상이고 모든 행과 열의 합이 1인 행렬이다. 2×2 시작값은 설명을 위한 가정이며, 각 칸과 합계를 따로 반올림해 소수 셋째 자리까지 표시하므로 끝자리가 다를 수 있다."
       ariaLabel="2×2 양수 행렬에 행 정규화와 열 정규화를 번갈아 적용할 때 행 합과 열 합의 변화"
       scenes={SCENES}
       render={(active) => {

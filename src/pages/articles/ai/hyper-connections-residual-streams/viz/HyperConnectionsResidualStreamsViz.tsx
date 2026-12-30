@@ -16,14 +16,14 @@ const DS_NORM = [1.2806, 1.014, 1.0004, 1.0];
 const BAD_NORM = [1.51, 5.26, 27.55, 758.75];
 
 const NOTES = [
-  "한 층만 지나면 두 mixing 행렬의 원소 크기가 비슷해서 차이가 아직 드러나지 않는다.",
-  "8 layer를 지나면 doubly-stochastic 행렬의 norm은 이미 1.01로 안정되지만, 제약 없는 행렬은 5.26으로 커진다.",
-  "16 layer에서 doubly-stochastic 행렬은 1.0004로 사실상 고정되고, 제약 없는 행렬은 27.55로 한 자리 더 커진다.",
-  "32 layer 뒤 doubly-stochastic 행렬의 norm은 1.0000이지만 제약 없는 행렬은 758.75배로 커진다. 실제 mHC 논문은 27B 모델에서 이와 같은 종류의 증폭이 최대 3000배까지 관측된다고 보고한다.",
+  "한 층에서 두 행렬의 프로베니우스 노름은 1.2806과 1.51이다.",
+  "8층 뒤 이중 확률 행렬의 노름은 1.0140으로 줄고, 제약 없는 행렬의 노름은 5.26으로 커진다.",
+  "16층 뒤 두 행렬의 노름은 각각 1.0004와 27.55다.",
+  "32층 뒤 두 행렬의 노름은 각각 1.0000과 758.75다. 실제 mHC 논문은 27B 모델에서 이와 같은 종류의 증폭이 최대 3000배까지 관측된다고 보고한다.",
 ] as const;
 const MOBILE_NOTES = [
   "한 층에서는 두 행렬의 차이가 작다.",
-  "8층 뒤 norm은 1.01과 5.26으로 벌어진다.",
+  "8층 뒤 norm은 1.0140과 5.26으로 벌어진다.",
   "16층 뒤 norm은 1.0004와 27.55다.",
   "32층 뒤 norm은 1.0000과 758.75다.",
 ] as const;
@@ -43,9 +43,9 @@ export default function HyperConnectionsResidualStreamsViz() {
   return (
     <VizFrame
       eyebrow="Residual mixing · doubly-stochastic constraint"
-      title="같은 2-stream mixing을 32번 반복하면 doubly-stochastic 행렬만 norm이 그대로 남는다"
-      description="행·열 합이 1인 mixing 행렬과 그렇지 않은 mixing 행렬을 같은 깊이만큼 반복해서 곱한 결과다."
-      note="M^L의 Frobenius norm을 직접 계산한 toy 값이다. 실제 model은 n>2 stream, 학습된 행렬, RMSNorm을 함께 쓴다."
+      title="두 통로를 32번 섞으면 행렬의 크기가 어떻게 달라질까?"
+      description="각 행과 열의 합이 1이고 원소가 모두 0 이상인 행렬과 제약 없는 행렬을 각각 반복해서 곱한다."
+      note="두 행렬을 가정해 M^L의 프로베니우스 노름을 계산한 예다. 실제 model은 n>2 stream, 학습된 행렬, RMSNorm을 함께 쓴다."
     >
       <div
         id={scenes.playbackId}
@@ -82,7 +82,7 @@ export default function HyperConnectionsResidualStreamsViz() {
               </div>
             </div>
             <p className="border-t border-dashed border-border pt-2 font-mono text-[10px] text-muted-foreground">
-              depth L = {depth} · 막대 길이는 log 축이다
+              depth L = {depth} · 막대 길이는 log₁₀(1 + 노름)에 비례한다
             </p>
           </div>
           <p className="mt-3 border-l border-primary/50 pl-3 text-sm leading-6 text-muted-foreground sm:mt-5 sm:pl-4 sm:leading-7">

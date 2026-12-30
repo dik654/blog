@@ -13,14 +13,14 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 유리잔과 수염은 삼각형으로 옮기면 사진 같지 않다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 단순한 삼각형 메시에서 유리잔과 수염이 어색해지는 이유</h2>
         <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             방을 사진 수십 장으로 찍어 3D로 만들었더니 유리잔은 불투명한 덩어리가 되고, 고양이 수염은 사라지고, 광택 있는 책상의 반사는 평평한 색으로 굳었다고 해 보자. 사진 같은 새 시점이 필요한데 결과는 모형처럼 보인다.
           </p>
           <p className="leading-7">
-            원인은 표현에 있다. 메시(삼각형 면의 모음)는 면이 아닌 것, 곧 반투명한 것과 가는 것을 담지 못하고, 한 점에 색 하나만 붙이기 때문에 보는 각도에 따른 광택도 담지 못한다.
+            이 예에서는 메시(삼각형 면의 모음)를 거칠게 만들고 불투명한 표면의 각 점에 색 하나만 붙였다. 가느다란 수염은 놓치기 쉽고 유리잔 너머의 모습은 보이지 않는다. 보는 방향이 달라져도 한 점의 색이 그대로라 광택도 표현하기 어렵다.
           </p>
           <p className="leading-7">
             NeRF(Neural Radiance Field)는 표현을 바꿔 이 문제를 푼다. 장면을 삼각형이 아니라 위치와 방향을 넣으면 밀도와 색을 내는 함수로 저장하고, 그 함수가 사진과 맞도록 학습한다.

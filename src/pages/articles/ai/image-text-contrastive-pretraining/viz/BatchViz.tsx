@@ -26,6 +26,78 @@ const POINTS = [
   { n: "1M", gain: 79, cost: 150 },
 ];
 
+// 두 막대를 같은 비율로 그려 256k와 1M의 비용 차이도 남긴다.
+const MAX_BAR = Math.max(...POINTS.flatMap(({ gain, cost }) => [gain, cost]));
+const barHeight = (value: number, height: number) => (value / MAX_BAR) * height;
+
+function CompactBatch({ step, visible }: { step: number; visible: number }) {
+  const caption = [
+    "양성 한 쌍마다 음성은 N−1개다.",
+    "비교할 쌍과 통신량이 함께 늘어난다.",
+    "32k부터 이득은 조금만 늘어난다.",
+    "같은 상품도 다른 쌍이면 음성이 된다.",
+  ][step];
+  const points = POINTS.slice(0, visible);
+  const sizes = points.map((p) => p.n).join(", ");
+  return (
+    <div className="mx-auto w-full max-w-[296px] text-center text-xs leading-5">
+      <p>왼쪽은 이득, 오른쪽은 비용</p>
+      <svg
+        viewBox="0 0 236 140"
+        className="h-auto w-full"
+        role="img"
+        aria-label={`배치 크기 ${sizes}에서 학습 신호의 이득과 메모리·통신 비용을 비교한다.`}
+        fill="currentColor"
+        fontSize={13}
+        textAnchor="middle"
+      >
+        <line x1={10} y1={110} x2={226} y2={110} stroke={MUTED} />
+        {points.map(({ n, gain, cost }, i) => {
+          const x = 28 + i * 36;
+          const a = barHeight(gain, 100);
+          const b = barHeight(cost, 100);
+          return (
+            <g key={n}>
+              <rect x={x - 12} y={110 - a} width={11} height={a} fill={GAIN} fillOpacity={0.68} stroke={GAIN} />
+              <rect x={x + 1} y={110 - b} width={11} height={b} fill={COST} fillOpacity={0.15} stroke={COST} />
+              <text x={x} y={130}>{n}</text>
+            </g>
+          );
+        })}
+        {step === 0 && (
+          <g>
+            <text x={152} y={42}>배치 N쌍</text>
+            <text x={152} y={65} fontWeight={600}>한 행에 양성 1개</text>
+          </g>
+        )}
+        {step === 1 && (
+          <g>
+            <text x={181} y={34}>유사도 표</text>
+            <text x={181} y={55} fontWeight={600}>N × N</text>
+          </g>
+        )}
+        {step === 2 && (
+          <polyline
+            points={points.slice(3).map((p, i) => `${129.5 + i * 36},${110 - barHeight(p.gain, 100)}`).join(" ")}
+            fill="none" stroke="currentColor" strokeDasharray="3 2"
+          />
+        )}
+        {step === 3 && (
+          <g>
+            <text x={74} y={20} fontWeight={600}>같은 상품의 사진</text>
+            <rect x={11} y={28} width={46} height={23} rx={4} fill={BAD} fillOpacity={0.08} stroke={BAD} />
+            <rect x={91} y={28} width={46} height={23} rx={4} fill={BAD} fillOpacity={0.08} stroke={BAD} />
+            <text x={34} y={44}>사진 A</text>
+            <text x={114} y={44}>사진 B</text>
+            <path d="M60 40 H88 M66 35 L60 40 L66 45 M82 35 L88 40 L82 45" fill="none" stroke={BAD} />
+          </g>
+        )}
+      </svg>
+      <p className="font-semibold">{caption}</p>
+    </div>
+  );
+}
+
 export default function BatchViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
   const step = scenes.active;
@@ -48,15 +120,15 @@ export default function BatchViz() {
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <div data-viz-live-only className="flex min-h-[23rem] flex-col justify-center">
-          <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
+          <p className="text-xs font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <WideSvgViewport>
+          <WideSvgViewport compact={<CompactBatch step={step} visible={visible} />}>
           <svg viewBox="0 0 480 200" className="mobile-readable-svg w-full max-w-none sm:max-w-2xl">
             <line x1={40} y1={150} x2={456} y2={150} stroke={MUTED} strokeWidth={1} />
             {POINTS.slice(0, visible).map((p, i) => (
               <g key={p.n}>
-                <rect x={52 + i * 68} y={150 - p.gain} width={24} height={p.gain} fill={GAIN} fillOpacity={0.3} stroke={GAIN} strokeWidth={1} />
-                <rect x={78 + i * 68} y={150 - Math.min(p.cost, 110)} width={24} height={Math.min(p.cost, 110)} fill={COST} fillOpacity={0.25} stroke={COST} strokeWidth={1} />
+                <rect x={52 + i * 68} y={150 - barHeight(p.gain, 110)} width={24} height={barHeight(p.gain, 110)} fill={GAIN} fillOpacity={0.3} stroke={GAIN} strokeWidth={1} />
+                <rect x={78 + i * 68} y={150 - barHeight(p.cost, 110)} width={24} height={barHeight(p.cost, 110)} fill={COST} fillOpacity={0.25} stroke={COST} strokeWidth={1} />
                 <text x={77 + i * 68} y={164} textAnchor="middle" fontSize={9} fill={MUTED}>
                   {p.n}
                 </text>
@@ -73,9 +145,12 @@ export default function BatchViz() {
 
             {step === 2 && (
               <g>
-                <line x1={256} y1={60} x2={456} y2={60} stroke={GAIN} strokeWidth={1} strokeDasharray="4 3" />
-                <text x={300} y={54} fontSize={9} fontWeight={700} fill={GAIN}>
-                  이득은 여기서부터 거의 평평
+                <polyline
+                  points={POINTS.slice(3).map((p, i) => `${268 + i * 68},${150 - barHeight(p.gain, 110)}`).join(" ")}
+                  fill="none" stroke="currentColor" strokeDasharray="4 3"
+                />
+                <text x={360} y={25} textAnchor="middle" fontSize={9} fontWeight={700} fill="currentColor">
+                  32k부터 이득은 조금만 늘어난다
                 </text>
               </g>
             )}

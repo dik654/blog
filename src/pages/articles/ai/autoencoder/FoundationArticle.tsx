@@ -122,10 +122,10 @@ export default function FoundationArticle() {
           },
         ]}
         assumptions={[
-          "예측 x̂ⱼ는 항상 (0,1) 구간 안에 있어야 하므로 decoder 마지막 층에 sigmoid가 필요하다 — MSE에는 이 제약이 없다.",
+          "이 예에서는 디코더 마지막에 시그모이드(sigmoid)를 적용해 예측 x̂ⱼ를 (0,1) 구간의 확률로 만든다. MSE에는 이런 제약이 없다.",
           "이진 label뿐 아니라 [0,1] 사이 continuous target(정규화된 pixel 밝기 등)에도 그대로 적용하는 관례이다.",
         ]}
-        interpretation="MSE는 residual 크기에 비례해 벌점을 주지만 BCE는 예측이 정답과 반대 극단일 때(0인데 예측이 1에 가깝거나 그 반대) log가 발산해 훨씬 크게 벌점을 준다. 이진에 가까운 데이터(binarized MNIST 등)에서는 BCE가 MSE보다 더 날카로운 gradient 신호를 만든다."
+        interpretation="MSE는 잔차를 제곱해 평균한다. BCE에서는 실제 값이 0인데 예측 확률이 1에 가까워지거나 그 반대일 때 로그 항 때문에 벌점이 끝없이 커진다. 이진화한 MNIST처럼 값이 0과 1에 가까운 자료에서는 이때 BCE가 MSE보다 더 큰 기울기를 낼 수 있다."
       />
     </section>
 

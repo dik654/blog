@@ -14,15 +14,20 @@ function show(
   active: string,
   roles: Record<string, string> = {},
   edges: ShortDiagram["edges"] = [],
+  example?: readonly [label: string, role: string],
 ): ShortDiagram {
+  // 입력열과 별개인 두 예는 LSTM에 들어갈 값을 바로 옆에 둔다.
+  const visible = example
+    ? [...nodes, { id: "caseInput", label: example[0], role: example[1], x: C[0], y: R[3] }]
+    : nodes;
   return {
-    nodes: nodes.map((node) => ({
+    nodes: visible.map((node) => ({
       ...node,
       role: roles[node.id] ?? node.role,
-      tone: node.id === active ? "accent" : roles[node.id] || node.id === "sequence" ? "base" : "muted",
+      tone: node.id === active ? "accent" : roles[node.id] || node.id === (example ? "caseInput" : "sequence") ? "base" : "muted",
     })),
     edges,
-    pulses: edges.map(({ from, to }) => ({ from, to, kind: to === "bptt" && from === "lstm" ? "payload" : "request" })),
+    pulses: edges.map(({ from, to }) => ({ from, to, kind: from === "caseInput" || from === "lstm" ? "payload" : "request" })),
     marks: active === "state" ? [{ x: 222, y: 62, text: "셋째 ≈ 0.654", tone: "accent" }] : undefined,
     highlight: [active],
     zoom: { path: ["1권 이론", "필요할 때 읽는 주제", "순환 신경망"], origin: { x: 222, y: 25 } },
@@ -31,7 +36,7 @@ function show(
 
 export const RECURRENT_MODELS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-recurrent", tag: "20장 순환 신경망",
-  question: "한 번에 한 글자씩 읽는 신경망은 앞에서 읽은 내용을 어디에 남길까?",
+  question: "입력을 하나씩 읽는 신경망은 앞에서 읽은 내용을 어디에 남길까?",
   scenes: [
     {
       label: "순서", title: "앞에서 읽은 값이 뒤의 계산에 들어간다",
@@ -66,26 +71,25 @@ export const RECURRENT_MODELS_FLOW_SHORT: ShortExplainerSpec = {
       label: "기억", title: "기억 2에서 1을 남기고 0.375를 더한다",
       subtitle: "20.3절 · 셀 하나의 계산",
       diagram: show("lstm", {
-        sequence: "이전 기억 2", state: "절반인 1을 남김", lstm: "1 + 0.375 = 1.375",
+        lstm: "1 + 0.375 = 1.375",
       }, [
-        { from: "sequence", to: "state" },
-        { from: "lstm", to: "bptt", label: "기울기" },
-      ]),
+        { from: "caseInput", to: "lstm" },
+      ], ["이전 셀", "2의 절반을 남김"]),
       takeaway: "**LSTM**은 무엇을 남기고 쓸지 조절한다",
-      narration: "LSTM 셀에 2가 있었다고 하자. 절반을 남긴 뒤 0.375를 더하면 1.375가 된다. 시간 역전파에서는 이 계산을 거슬러 앞 시점으로 기울기를 보낸다.",
-      mentions: ["시간 역전파", "LSTM", "1.375"],
+      narration: "이번에는 이전 셀의 값이 2인 LSTM 한 칸을 보자. 2의 절반인 1을 남기고 새로 0.375를 더하면 셀 값은 1.375다. 이 셀 값과 밖으로 내보내는 값은 다르다. 학습할 때는 시간 역전파로 이 계산을 거슬러 앞 시점의 기울기를 구한다.",
+      mentions: ["이전 셀", "시간 역전파", "LSTM", "1.375"],
     },
     {
       label: "번역", title: "Thank you를 읽고 고마워요를 만든다",
-      subtitle: "20.4절 · 길이가 다른 두 문장",
+      subtitle: "20.4절 · 같은 원문에서 두 가지 길이로 끝내기",
       diagram: show("translate", {
-        sequence: "Thank you", state: "인코더 끝 상태", lstm: "끝 상태 전달", translate: "고마워 → 요",
+        lstm: "인코더 끝 상태", translate: "고마워 → 요",
       }, [
-        { from: "sequence", to: "state" },
+        { from: "caseInput", to: "lstm" },
         { from: "lstm", to: "translate" },
-      ]),
+      ], ["원문", "Thank you"]),
       takeaway: "**번역**에서는 원문의 마지막 상태가 새 문장의 출발점이다",
-      narration: "LSTM을 쓰는 번역 예에서 인코더는 Thank you를 읽고 마지막 상태를 넘긴다. 디코더는 고마워, 요를 차례로 내고 종료 기호를 고른다. 긴 원문의 어느 부분을 다시 볼지가 어텐션으로 이어진다.",
+      narration: "원문 Thank you를 읽은 LSTM 인코더가 마지막 상태를 디코더에 넘긴다. 번역을 시작해 ‘고마워’ 다음에 종료 기호를 고르면 그대로 끝난다. ‘요’를 한 번 더 쓴 뒤 끝내면 ‘고마워요’가 된다. 긴 문장을 번역할 때는 원문의 어느 부분을 다시 볼지도 정해야 한다.",
       mentions: ["LSTM", "번역", "고마워", "요"],
     },
   ].map(withBranches("recurrent-models")),

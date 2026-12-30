@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parseArgs } from "node:util";
 import { chromium, webkit } from "playwright";
-import { createSweepBrowser, SweepCleanupError } from "./lib/sweep-browser.mjs";
+import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 
 const { values } = parseArgs({ options: {
   base: { type: "string", default: "http://127.0.0.1:47464/blog" },
@@ -345,7 +345,7 @@ const jobs = widths.flatMap((width) => cases.flatMap((kind) => {
 }));
 assert.ok(jobs.length, "실행할 검사 조합이 없다.");
 for (const engine of engines) {
-  const browser = createSweepBrowser(() => engine.launch(), undefined, { measureMs: 60_000 });
+  const browser = createSweepBrowser(() => launchSweepEngine(engine), undefined, { measureMs: 60_000 });
   try {
     for (const [index, job] of jobs.entries()) {
       const run = { engine: engine.name(), ...job, documents: [], checks: [], failures: [] };

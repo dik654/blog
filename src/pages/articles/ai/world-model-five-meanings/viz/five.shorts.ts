@@ -5,21 +5,21 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 본문 대응: overview(같은 요청, 다섯 답) → common-form(받는 것은 같다) → action-input(행동 입력)
  *   → who-fixes(닫힌 고리와 열린 줄) → frames-vs-3d(방을 한 바퀴) → three-questions(물을 세 가지).
- * 숫자(보상 0.2, 오차 0.487과 2.292)는 ../../world-model-five-meanings.tsx 머리 주석의 설명용 가정과 같다.
+ * 숫자(보상 0.2, 오차 0.487과 2.291)는 ../../world-model-five-meanings.tsx 머리 주석의 설명용 가정과 같다.
  */
 
 export const WORLD_MODEL_FIVE_SHORT: ShortExplainerSpec = {
   id: "world-model-five-meanings",
   tag: "월드 모델 · 말뜻",
-  question: "같은 요청을 받은 월드 모델 다섯 개가 왜 서로 다른 것을 내놓을까?",
+  question: "컵을 미는 장면에서 월드 모델 다섯 갈래는 무엇을 내놓을까?",
   scenes: [
     {
       label: "다섯 답",
-      title: "같은 요청에 다섯 가지 답이 나온다",
+      title: "같은 상황에서 다섯 가지 출력을 비교한다",
       subtitle: "컵을 왼쪽으로 민다",
       diagram: {
         nodes: [
-          { id: "req", label: "컵을 왼쪽으로 민다", role: "같은 요청", x: C[0], y: R[0], w: 284, tone: "accent" },
+          { id: "req", label: "컵을 왼쪽으로 민다", role: "같은 상황", x: C[0], y: R[0], w: 284, tone: "accent" },
           { id: "five", label: "월드 모델 다섯 개", x: C[0], y: R[1], w: 284, tone: "base" },
         ],
         edges: [{ from: "req", to: "five" }],
@@ -33,17 +33,17 @@ export const WORLD_MODEL_FIVE_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["five"],
       },
-      takeaway: "같은 요청도 **출력**은 다섯 가지다",
-      narration: "컵을 왼쪽으로 민다는 같은 요청을 다섯 모델에 주면 숫자 묶음과 보상, 표현 벡터, 영상, 3D 점 구름, 문장이 각각 나온다. 모두 월드 모델이라 불린다.",
+      takeaway: "같은 상황에서도 **출력**은 다섯 가지다",
+      narration: "컵을 왼쪽으로 민다는 한 상황에서 다섯 갈래의 출력을 비교하면 숫자 묶음과 보상, 표현 벡터, 영상, 3D 점 구름, 문장이 각각 나온다. 모두 월드 모델이라 불린다.",
       mentions: ["컵을 왼쪽으로 민다", "영상", "3D 점 구름", "문장"],
     },
     {
       label: "공통",
-      title: "받는 것은 같고 내놓는 것만 다르다",
-      subtitle: "본 것과 행동을 받아 아직 안 본 것을 낸다",
+      title: "행동까지 알려 줘야 할까?",
+      subtitle: "본 것에서 아직 안 본 것을 예측한다",
       diagram: {
         nodes: [
-          { id: "req", label: "컵을 왼쪽으로 민다", role: "같은 요청", x: C[0], y: R[0], w: 284, tone: "muted" },
+          { id: "req", label: "컵을 왼쪽으로 민다", role: "같은 상황", x: C[0], y: R[0], w: 284, tone: "muted" },
           { id: "model", label: "모델", role: "갈래마다 다름", x: C[0], y: R[1], w: 284, tone: "accent" },
           { id: "out", label: "안 본 것", role: "무엇인지가 갈림", x: C[0], y: R[2], w: 284, tone: "accent" },
         ],
@@ -56,31 +56,31 @@ export const WORLD_MODEL_FIVE_SHORT: ShortExplainerSpec = {
         highlight: ["out"],
       },
       takeaway: "다섯 갈래는 **출력**이 무엇이냐로 갈린다",
-      narration: "위쪽의 본 것 + 행동은 다섯 갈래에서 같다. 갈래를 가르는 것은 가운데 모델과 아래쪽의 안 본 것이 무엇이냐다.",
+      narration: "본 것 + 행동을 받는 모델은 컵을 밀었을 때의 결과를 미리 내놓는다. 모든 모델이 행동을 받지는 않는다. 아직 안 본 것을 어떤 형태로 내놓는지도 다르다.",
       mentions: ["본 것 + 행동", "모델", "안 본 것"],
     },
     {
       label: "행동",
-      title: "행동 입력을 끄면 결과가 같아진다",
+      title: "같은 장면에서 행동만 바꿔 본다",
       subtitle: "영상을 잘 만드는 것과는 다른 문제다",
       diagram: {
         nodes: [
-          { id: "start", label: "같은 시작 장면", x: C[0], y: R[0], tone: "base" },
-          { id: "act", label: "행동 입력", role: "켜짐", x: C[1], y: R[0], tone: "accent" },
-          { id: "left", label: "왼쪽 결과", role: "컵이 왼쪽에", x: C[0], y: R[1], tone: "store" },
-          { id: "right", label: "오른쪽 결과", role: "컵이 오른쪽에", x: C[1], y: R[1], tone: "store" },
-          { id: "off", label: "행동 입력을 끄면", role: "두 결과가 같은 그림", x: C[0], y: R[2], w: 284, tone: "warn" },
+          { id: "start", label: "같은 시작 장면", role: "같은 자리에 놓인 컵", x: C[0], y: R[0], w: 284, tone: "base" },
+          { id: "act", label: "행동 입력", role: "왼쪽 또는 오른쪽으로 밀기", x: C[0], y: R[1], w: 284, tone: "accent" },
+          { id: "left", label: "왼쪽 결과", role: "컵이 왼쪽에", x: C[0], y: R[2], tone: "store" },
+          { id: "right", label: "오른쪽 결과", role: "컵이 오른쪽에", x: C[1], y: R[2], tone: "store" },
+          { id: "off", label: "행동 입력을 끄면", role: "두 결과가 같은 그림", x: C[0], y: R[3], w: 284, tone: "warn" },
         ],
-        edges: [{ from: "start", to: "left" }, { from: "act", to: "right" }],
+        edges: [{ from: "start", to: "act" }, { from: "act", to: "left" }, { from: "act", to: "right" }],
         pulses: [
-          { from: "start", to: "left", kind: "payload" },
+          { from: "act", to: "left", kind: "payload" },
           { from: "act", to: "right", kind: "payload", delay: 0.6 },
         ],
         highlight: ["act", "off"],
         zoom: { path: ["월드 모델 다섯 개", "행동 입력"], origin: { x: 144, y: 99 } },
       },
       takeaway: "**행동**이 입력에 있어야 결과가 갈린다",
-      narration: "같은 시작 장면에서 행동 입력이 켜져 있으면 왼쪽 결과와 오른쪽 결과가 갈린다. 행동 입력을 끄면 두 결과가 같은 그림이 된다.",
+      narration: "같은 시작 장면에서 행동 입력만 바꾼다. 컵을 왼쪽으로 밀었을 때의 왼쪽 결과와 반대로 밀었을 때의 오른쪽 결과를 견준다. 이 예에서 행동 입력을 끄면 두 결과가 같은 그림이 된다.",
       mentions: ["행동 입력", "왼쪽 결과", "오른쪽 결과", "행동 입력을 끄면"],
     },
     {
@@ -110,7 +110,7 @@ export const WORLD_MODEL_FIVE_SHORT: ShortExplainerSpec = {
         highlight: ["obs", "p3"],
       },
       takeaway: "재관측이 있으면 **오차**가 매번 지워진다",
-      narration: "위의 닫힌 고리는 예측하고 실행한 뒤 다시 관측해 오차를 지운다. 아래의 열린 줄은 자기 예측을 다음 입력으로 먹기만 해서 뒤로 갈수록 흐려짐이 커진다.",
+      narration: "위의 닫힌 고리는 예측하고 실행한 뒤 다시 관측해 오차를 지운다. 아래의 열린 줄은 자기 예측을 다음 입력으로 써서 뒤로 갈수록 흐려짐이 심해진다.",
       mentions: ["닫힌 고리", "다시 관측", "열린 줄", "흐려짐"],
     },
     {
@@ -153,7 +153,7 @@ export const WORLD_MODEL_FIVE_SHORT: ShortExplainerSpec = {
         highlight: ["q1", "q2", "q3"],
       },
       takeaway: "세 질문이면 어느 **갈래**인지 가려진다",
-      narration: "월드 모델 됐다는 말을 들으면 출력을 누가 쓰나, 행동 입력이 있나, 틀렸을 때 누가 고치나를 묻는다.",
+      narration: "‘월드 모델 됐다’는 말을 들으면 세 가지를 묻는다. 출력을 누가 쓰나? 행동 입력을 받나? 결과가 틀리면 누가 고치나?",
       mentions: ["월드 모델 됐다", "누가 쓰나", "행동 입력", "누가 고치나"],
     },
   ],

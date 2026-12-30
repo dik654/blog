@@ -62,26 +62,25 @@ export default function ResidencySet({ onCodeRef }: { onCodeRef: (key: string, r
           },
           {
             term: "activation",
-            description: "역전파가 지나갈 경로의 중간 값이다. 배치 크기와 해상도, 영상이면 프레임 수에 비례한다.",
-            example: "해상도를 두 배로 올리면 픽셀 수가 네 배가 되어 이 항목이 가장 빠르게 커진다.",
+            description: "역전파에 쓸 중간값이다. 배치 크기와 해상도, 영상의 프레임 수에 따라 달라진다.",
+            example: "가로와 세로를 두 배씩 늘리면 픽셀 수가 네 배가 된다. 이때 중간값이 차지하는 공간도 커질 수 있다.",
             boundary: "gradient checkpointing으로 줄일 수 있지만 재계산 시간이 늘어난다.",
           },
         ]}
       />
 
       <h3 id="frozen-forward" className="mt-10 mb-3 scroll-mt-24 text-xl font-semibold">
-        매 스텝 호출되기 때문에 내릴 수 없다
+        매 스텝 다시 올리면 전송 비용이 든다
       </h3>
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-7">
-          학습 루프를 보면 이유가 분명해진다. 스텝마다 이미지를 autoencoder로 잠재 표현으로 바꾸고, 캡션을 text
-          encoder로 임베딩으로 바꾼 뒤, denoiser가 그 둘을 받는다. 세 호출이 한 스텝 안에 모두 들어 있으므로 어느
-          하나도 내려 둘 수 없다.
+          학습 스텝마다 오토인코더가 이미지를 잠재 표현으로 바꾸고 문장 인코더가 캡션을 임베딩으로 바꾼다.
+          잡음 제거기는 잡음을 섞은 잠재 표현과 문장 임베딩을 받는다. 이 구성에서는 전송을 반복하지 않으려고 세 부품을 모두 장치에 둔다.
         </p>
 
         <p className="leading-7">
-          여기서 눈에 띄는 점이 하나 있다. 이 두 호출의 입력은 학습이 진행돼도 변하지 않는다. 학습 대상이 아니라서 같은 이미지와 같은
-          캡션이면 언제 돌려도 같은 결과가 나온다. 그렇다면 매 스텝 다시 계산할 이유도 없다.
+          같은 이미지와 캡션을 다시 쓸 때는 두 인코더의 출력을 재사용할 수 있는지 확인한다. 두 인코더를 동결하고
+          전처리와 계산 결과까지 같게 유지할 수 있다면 매번 다시 계산할 필요가 없다.
         </p>
 
         <p className="leading-7">

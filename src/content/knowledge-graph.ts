@@ -46076,7 +46076,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "월드 모델이라는 말의 다섯 갈래",
     aliases: ["Five meanings of world model", "World model taxonomy"],
     definition:
-      "월드 모델이라는 이름이 붙은 모델을 강화학습의 전이 모델, 표현 예측, 조작할 수 있는 영상 생성, 3D 장면 생성, 언어 모델 속 암묵적 세계 표현의 다섯 갈래로 나눈 지도이다. 모두 본 것과 행동을 받아 아직 안 본 것을 내지만 그것이 무엇이냐가 갈래를 가른다.",
+      "월드 모델이라는 이름이 붙은 모델을 강화학습의 전이 모델, 표현 예측, 조작할 수 있는 영상 생성, 3D 장면 생성, 언어 모델 속 암묵적 세계 표현의 다섯 갈래로 나눈 지도이다. 모두 본 것에서 아직 안 본 것을 예측한다. 예측 대상과 행동을 입력받는지는 갈래마다 다르다.",
     canonicalHref: "/cs/ai/world-model-five-meanings#five-map",
   },
   "world-model-output-place": {
@@ -46096,7 +46096,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "행동 입력 시험",
     aliases: ["Action-conditioning test", "행동을 바꿔 결과가 갈리는지 보는 시험"],
     definition:
-      "같은 시작 장면에 서로 다른 행동을 넣었을 때 결과가 갈리는지로 그 모델이 행동의 결과를 아는지 가리는 방법이다. 두 결과가 같은 그림이면 영상이 좋아도 영상 예측기이지 행동 조건 모델이 아니다.",
+      "시작 장면과 다른 조건을 고정하고 행동만 바꿔 결과가 달라지는지 보는 방법이다. 방향에 따라 컵이 다르게 움직여야 하는데 같은 그림을 내면 그 차이를 보여 주지 못한 것이다. 이 결과만으로 행동 입력이 없다고 단정할 수는 없다.",
     canonicalHref: "/cs/ai/world-model-five-meanings#action-input",
   },
   "closed-loop-vs-open-loop-prediction": {
@@ -46106,7 +46106,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "닫힌 고리와 열린 줄",
     aliases: ["Closed-loop vs open-loop rollout"],
     definition:
-      "예측하고 실행한 뒤 다시 관측해 오차를 지우는 고리가 닫힌 구조와, 자기 출력을 다음 입력으로 계속 먹어 오차가 고쳐지지 않는 열린 구조의 차이이다. 속도 감쇠 비율 0.9 대 0.8 가정에서 3스텝마다 재관측하면 위치 오차 최대는 0.487이고 열린 채 10스텝이면 2.292이다.",
+      "예측하고 실행한 뒤 다시 관측해 오차를 지우는 고리가 닫힌 구조와, 자기 출력을 다음 입력으로 계속 써서 오차가 고쳐지지 않는 열린 구조의 차이이다. 속도 감쇠 비율 0.9 대 0.8 가정에서 3스텝마다 재관측하면 위치 오차 최대는 0.487이고 열린 채 10스텝이면 2.291이다.",
     canonicalHref: "/cs/ai/world-model-five-meanings#who-fixes",
   },
   "frame-generated-vs-stored-world": {
@@ -46166,7 +46166,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상상 속 오차 누적",
     aliases: ["Model rollout drift", "Exposure bias in world models"],
     definition:
-      "틀린 예측이 다음 예측의 입력이 되어 오차가 스텝마다 불어나는 현상이다. 학습 때는 진짜 이전 상태를 받고 쓸 때는 자기가 낸 상태를 받는 입력 차이도 한 원인이다. 속도 감쇠 0.9 대 0.8에서 위치 오차는 1스텝 0.100, 3스텝 0.487, 10스텝 2.292이다.",
+      "틀린 예측이 다음 예측의 입력이 되어 오차가 스텝마다 불어나는 현상이다. 학습 때는 진짜 이전 상태를 받고 쓸 때는 자기가 낸 상태를 받는 입력 차이도 한 원인이다. 속도 감쇠 0.9 대 0.8에서 위치 오차는 1스텝 0.100, 3스텝 0.487, 10스텝 2.291이다.",
     canonicalHref: "/cs/ai/model-based-rl-imagination#compounding",
   },
   "latent-imagination-cost": {
@@ -46176,7 +46176,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "잠재에서 상상하는 비용",
     aliases: ["Why imagine in latent space"],
     definition:
-      "화면을 그리는 일은 학습 때만 하고 상상은 작은 잠재 벡터에서만 굴려 스텝마다 만드는 숫자 수를 줄이는 설계이다. 64×64×3 화면 12,288개 대 잠재 64개이면 후보 1,000개 × 15스텝에서 184,320,000개 대 960,000개로 192배 차이가 난다.",
+      "화면을 그리는 일은 학습 때만 하고 상상은 작은 잠재 벡터에서만 굴려 스텝마다 만드는 숫자 수를 줄이는 설계이다. 64×64×3 화면 한 장의 숫자 12,288개를 64차원 잠재 벡터 하나로 줄이면 후보 1,000개 × 15스텝에서 184,320,000개 대 960,000개로 192배 차이가 난다.",
     canonicalHref: "/cs/ai/model-based-rl-imagination#latent-why",
   },
   "recurrent-state-space-prior-posterior": {
@@ -46455,9 +46455,9 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "label": "깊이 오차와 카메라 간격",
     "aliases": [
       "Depth error vs baseline",
-      "δZ ≈ Z²/(f·B)·δd"
+      "|δZ| ≈ Z²/(f·B)·|δd|"
     ],
-    "definition": "1픽셀 매칭 오차가 낳는 깊이 오차가 거리의 제곱에 비례하고 카메라 간격 B에 반비례한다는 근사 δZ ≈ Z²/(f·B)·δd이다. 제자리 회전은 B = 0이라 깊이를 되찾지 못한다.",
+    "definition": "1픽셀 매칭 오차가 낳는 깊이 오차가 거리의 제곱에 비례하고 카메라 간격 B에 반비례한다는 근사식이다. 오차의 크기로 쓰면 |δZ| ≈ Z²/(f·B)·|δd|다. 제자리 회전은 B = 0이라 깊이를 되찾지 못한다.",
     "canonicalHref": "/cs/ai/camera-geometry-triangulation#error"
   },
   "epipolar-constraint": {

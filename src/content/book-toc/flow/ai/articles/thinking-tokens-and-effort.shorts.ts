@@ -23,7 +23,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 과제 하나(req)에서 시작해 s1→s2→s3으로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소이다. */
+/** 서로 다른 질문과 서로 다른 비용 가정은 시작점에서 갈라진다. */
 function scene(
   label: string,
   title: string,
@@ -33,13 +33,17 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  alternatives = false,
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "과제 하나", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  const edges = steps.map((_, i) => ({
+    from: i === 0 || (alternatives && i === 1) ? "req" : SLOTS[i - 1].id,
+    to: SLOTS[i].id,
+  }));
   const last = SLOTS[steps.length - 1].id;
   return {
     label,
@@ -48,7 +52,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "payload" as const }],
+      pulses: edges.filter(({ to }) => to === last || (alternatives && to === "s1")).map((edge) => ({ ...edge, kind: "payload" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -72,6 +76,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "질문에 따라 **생각의 길이**가 달라진다",
       "과제 하나를 수도 질문으로 보내면 한 공급자 문서의 시험에서 생각이 0에서 6토큰이었고, 선택지 둘의 가격을 따지는 가격 문제로 보내면 90에서 163토큰이었다. 생각은 같은 모델이 답을 쓰기 전에 적는 중간 글이다.",
       ["과제 하나", "수도 질문", "가격 문제"],
+      true,
     ),
     scene(
       "과금",
@@ -80,18 +85,19 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "입력 2,000",
       [["생각 3,000", "출력 단가"], ["답 500", "같은 단가"], ["청구 0.078", "생각 77퍼센트", "warn"]],
       "생각이 청구서의 **77퍼센트**를 차지한다",
-      "문서의 예에서 과제 하나는 입력 2,000토큰, 생각 3,000토큰, 답 500토큰이다. 입력 4달러·출력 20달러(100만 토큰당)로 0.008과 0.06과 0.01을 더하면 청구 0.078달러이고, 읽지 않는 생각이 그중 약 77퍼센트이다.",
+      "앞의 길이 시험과 별개로, 문서의 과금 예에서 과제 하나는 입력 2,000토큰, 생각 3,000토큰, 답 500토큰이다. 입력 4달러·출력 20달러(100만 토큰당)로 0.008과 0.06과 0.01을 더하면 청구 0.078달러이고, 읽지 않는 생각이 그중 약 77퍼센트이다.",
       ["과제 하나", "생각 3,000", "답 500", "청구 0.078"],
     ),
     scene(
       "손계산",
-      "쉬운 질문이 90퍼센트면 요청별로 정하는 쪽이 7배 넘게 싸다",
+      "쉬운 질문이 90%일 때 요청별로 길이를 정하면 하루 생각 비용이 얼마나 줄까?",
       "3절 · 1,600달러 대 217달러",
       "하루 100만 건",
-      [["고정 160토큰", "1,600달러", "warn"], ["요청별 평균", "21.7토큰"], ["217달러", "약 7.4배 적음"]],
-      "쉬운 질문을 **건너뛰면** 하루 217달러이다",
-      "하루 100만 건 가운데 90퍼센트가 쉬운 질문이라는 가정에서, 모든 과제 하나에 160토큰씩 고정하면 1,600달러이다. 요청별 평균은 0.9 × 6 + 0.1 × 163으로 21.7토큰이라 217달러이고 약 7.4배 차이이다.",
+      [["고정 160토큰", "1,600달러", "warn"], ["요청별 평균", "21.7토큰"], ["217달러", "하루 생각 비용"]],
+      "쉬운 질문에 **6토큰**, 어려운 질문에 **163토큰**을 쓰면 하루 생각 비용은 217달러다",
+      "하루 100만 건이고 생각 토큰 100만 개당 10달러라고 가정한다. 모든 요청에 160토큰씩 쓰면 하루 1,600달러다. 요청별 평균이 0.9 × 6 + 0.1 × 163 = 21.7토큰이면 하루 217달러다. 고정 방식의 생각 비용이 약 7.4배다. 두 방식에 공통인 입력과 답의 비용은 뺐다.",
       ["과제 하나", "고정 160토큰", "요청별 평균", "217달러"],
+      true,
     ),
     scene(
       "손잡이",

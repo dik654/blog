@@ -66,7 +66,7 @@ export const VERB_HINT: ShortExplainerSpec = {
       label: "쌍",
       title: "힌트만 다른 두 장을 한 쌍으로 돌린다",
       subtitle: "시드 여러 개",
-      add: [["pair", "유무 한 쌍", "같은 시드", 1, 0]],
+      add: [["pair", "유무 한 쌍", "같은 시드", 1, 2]],
       link: [["port", "pair"]],
       focus: ["pair"],
       takeaway: "**유무 한 쌍**의 에지 겹침을 비교한다",

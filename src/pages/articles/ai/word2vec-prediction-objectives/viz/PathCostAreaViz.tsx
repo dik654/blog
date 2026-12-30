@@ -58,7 +58,7 @@ export default function PathCostAreaViz() {
       ariaLabel="Huffman 나무와 균형 비교 나무의 총 선택 수를 칸으로 비교하는 장면"
       scenes={SCENES}
       render={(active) => (
-        <svg viewBox="0 0 360 216" className="mx-auto block h-auto w-full max-w-[520px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
+        <svg viewBox="0 -7 360 223" className="mx-auto block h-auto w-full max-w-[520px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
           <Plot title="Huffman 길이 [1,2,3,4,4]" lengths={HUFFMAN} other={BALANCED} top={0} on={active !== 1} diff={active === 2} total={30} />
           <Plot title="균형 길이 [2,2,2,3,3]" lengths={BALANCED} other={HUFFMAN} top={110} on={active !== 0} diff={active === 2} total={34} />
         </svg>

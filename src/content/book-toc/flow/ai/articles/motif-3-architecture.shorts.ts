@@ -22,7 +22,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 토큰 하나(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** GDLA는 같은 KV를 두 번 읽고, mHC는 입력을 두 갈래로 보내며, MOPD는 방향과 반영 여부를 구분한다. */
 function scene(
   label: string,
   title: string,
@@ -32,14 +32,41 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  layout: "chain" | "gdla" | "mhc" | "mopd" = "chain",
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "토큰 하나", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
-  const last = SLOTS[steps.length - 1].id;
+  let edges: { from: string; to: string }[] = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  let last: string = SLOTS[steps.length - 1].id;
+  if (layout === "gdla") {
+    edges = [
+      { from: "req", to: "s1" },
+      { from: "s1", to: "s2" }, { from: "s1", to: "s3" },
+      { from: "s2", to: "s4" }, { from: "s3", to: "s4" },
+    ];
+  } else if (layout === "mhc") {
+    nodes[1] = { ...nodes[1], x: C[0], y: R[1] };
+    nodes[3] = { ...nodes[3], x: C[1], y: R[2] };
+    nodes[4] = { ...nodes[4], x: C[1], y: R[3], tone: "base" };
+    nodes.push(
+      { id: "mix", label: "H_res", role: "기존 네 줄 혼합", x: C[0], y: R[2] },
+      { id: "sum", label: "다음 층", role: "두 경로의 합", x: C[0], y: R[3], tone: "accent" },
+    );
+    edges.push({ from: "s1", to: "mix" }, { from: "mix", to: "sum" }, { from: "s4", to: "sum" });
+    last = "sum";
+  } else if (layout === "mopd") {
+    nodes[4] = { ...nodes[4], x: C[1], tone: "base" };
+    nodes.push({ id: "update", label: "학습 반영", role: "7.0이면 제외", x: C[0], y: R[2], tone: "accent" });
+    edges = [
+      { from: "req", to: "s2" }, { from: "s1", to: "s2" },
+      { from: "s2", to: "s3" }, { from: "s2", to: "s4" },
+      { from: "s3", to: "update" }, { from: "s4", to: "update" },
+    ];
+    last = "update";
+  }
   return {
     label,
     title,
@@ -47,7 +74,7 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "request" as const }],
+      pulses: edges.filter(({ to }) => to === last).map((edge) => ({ ...edge, kind: "request" as const })),
       zoom: ZOOM,
       highlight: [last],
     },
@@ -79,18 +106,20 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "과거 토큰을 봄",
       [["공유 KV", "압축 latent"], ["신호 64개", "주요 내용"], ["잡음 16개", "4번 반복"], ["λ로 뺌", "토큰별 0~1"]],
       "압축한 **공유 KV**를 두 경로가 함께 읽는다",
-      "토큰 하나가 과거 토큰을 볼 때 공유 KV 하나를 신호 64개와 잡음 16개가 함께 읽는다. 잡음 16개를 네 번 반복해 신호와 모양을 맞춘 다음 토큰별 λ를 곱해 빼므로, 잡음용 KV 기록을 따로 만들지 않는다.",
+      "토큰 하나가 과거 토큰을 볼 때 공유 KV 하나를 신호 64개와 잡음 16개가 함께 읽는다. 잡음 헤드의 출력을 네 번 반복해 신호와 모양을 맞춘다. 여기에 토큰별 λ를 곱해 신호에서 뺀 뒤 출력 게이트로 조절한다. 잡음용 KV를 따로 저장할 필요가 없다.",
       ["토큰 하나", "공유 KV", "신호 64개", "잡음 16개", "λ로 뺌"],
+      "gdla",
     ),
     scene(
       "mHC",
-      "잔차 하나가 네 줄이 되어 읽고, 쓰고, 섞인다",
+      "기존 네 줄을 섞은 값에 새 계산 결과를 나눠 더한다",
       "2절 · 층 사이로 정보가 흐르는 길",
       "이전 층을 지남",
       [["네 줄", "잔차 4줄"], ["줄여 읽기", "H_pre"], ["계산 F", "어텐션·FFN"], ["다시 쓰기", "H_post"]],
-      "잔차 **네 줄**을 하나로 읽고 다시 네 줄에 쓴다",
-      "토큰 하나가 이전 층을 지날 때 잔차 네 줄이 H_pre로 줄여 읽혀 F의 입력이 된다. F의 출력은 H_post로 네 줄에 다시 쓰이고, 기존 네 줄은 합이 1인 행렬 H_res로 따로 섞인다.",
-      ["토큰 하나", "네 줄", "줄여 읽기", "계산 F", "다시 쓰기"],
+      "**다음 층**에는 두 경로의 값을 더한 네 줄을 보낸다",
+      "토큰 하나의 잔차 네 줄을 H_pre로 줄여 읽고 계산 F의 결과를 H_post로 나눈다. 기존 네 줄은 각 행과 열의 합이 1인 행렬 H_res로 따로 섞는다. 예시의 첫 줄은 두 값을 더해 1.60 + 0.25 = 1.85가 된다.",
+      ["토큰 하나", "네 줄", "줄여 읽기", "계산 F", "다시 쓰기", "H_res", "다음 층"],
+      "mhc",
     ),
     scene(
       "PolyNorm",
@@ -104,13 +133,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     ),
     scene(
       "후처리",
-      "일곱 specialist가 학생이 만든 토큰마다 방향을 준다",
+      "질문 분야를 맡은 교사 모델 하나가 학생의 선택을 평가한다",
       "4절 · MOPD로 능력을 한 모델에 모으기",
       "학생이 생성",
-      [["teacher 7", "GRPO 6·SFT 1"], ["선택 토큰", "teacher가 평가"], ["방향 d", "로그 비율"], ["범위 밖", "0.5~5.0 밖 버림"]],
-      "범위 안의 **선택 토큰**만 update에 쓴다",
-      "학생 모델이 만든 토큰 하나마다 prompt의 domain에 맞는 teacher 7 중 하나가 선택 토큰의 확률을 평가한다. old student와 비교한 로그 비율이 방향 d가 되고, 비율이 0.5~5.0 밖이면 그 토큰은 버린다.",
-      ["토큰 하나", "teacher 7", "선택 토큰", "방향 d", "범위 밖"],
+      [["교사 모델 7개", "GRPO 6·SFT 1"], ["선택 토큰", "담당 교사가 평가"], ["방향 d", "로그 비율"], ["ICE-POP", "허용 0.5~5.0"]],
+      "**방향 d**가 양수여도 **ICE-POP**이 걸러 낼 수 있다",
+      "교사 모델 7개 중 질문 분야에 맞는 하나가 학생의 선택 토큰을 평가한다. 교사와 이전 학생의 확률을 비교한 방향 d는 예시에서 +0.92다. 한편 생성 정책과 이전 정책의 비율은 7.0이다. 허용 범위 0.5~5.0을 벗어나므로 이 토큰은 학습에 쓰지 않는다.",
+      ["토큰 하나", "교사 모델 7개", "선택 토큰", "방향 d", "ICE-POP", "학습 반영"],
+      "mopd",
     ),
     scene(
       "근거",

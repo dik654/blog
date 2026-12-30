@@ -107,7 +107,7 @@ L(\theta)&=\underbrace{\mathbb{E}\,\ell(\hat a,a)}_{\text{모든 쌍에서 예�
 
       <section id="embodied-data-scaling" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          21개 기관의 자료를 모아 로봇 행동 궤적 100만 개를 만든다
+          21개 기관의 자료를 모아 로봇 행동 궤적 100만 개 이상을 한 형식으로 맞춘다
         </h2>
         <ShortExplainer spec={IL_SCALE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -156,9 +156,8 @@ L(\theta)&=\underbrace{\mathbb{E}\,\ell(\hat a,a)}_{\text{모든 쌍에서 예�
             봤지만 "병을 왼쪽에서 집기"는 못 봤어도, object와 location이라는 같은 두 축 안의 새 조합이라면 맞힐 가능성이 있다.
           </p>
           <p>
-            Out-of-distribution(OOD) generalization은 축 자체가 다른 상황을 가리킨다. 학습에
-            없던 새 물체 종류, 새 조명, 새 robot처럼 관측·행동 분포 자체가 바뀌면 조합의 문제가
-            아니라 아예 본 적 없는 입력을 만나는 셈이다.
+            학습 때와 관측·행동의 분포가 달라졌을 때도 배운 정책이 통하는지를 분포 밖 일반화(OOD generalization)라고 한다.
+            그림의 프라이팬(Pan)은 물체라는 축에서 처음 보는 값이다. 새 조명이나 새 로봇도 분포를 바꿀 수 있다.
           </p>
           <p>
             Policy generalization이라는 말을 쓸 때는 이 둘 중 무엇을 측정했는지 밝혀야 한다. 평균 성공률 하나로는 어떤 축에서 강하고 약한지 구분할 수 없기 때문이다.
@@ -178,7 +177,7 @@ L(\theta)&=\underbrace{\mathbb{E}\,\ell(\hat a,a)}_{\text{모든 쌍에서 예�
               term: "Out-of-distribution(OOD) generalization",
               description: "관측·행동 분포 자체가 학습과 달라진 상황에 대응하는 능력이다.",
               example: "학습에 없던 새 object 종류나 새 로봇 embodiment가 등장한다.",
-              boundary: "Data를 더 모아도 그 축 자체가 없으면 여전히 처음 보는 입력이다.",
+              boundary: "시연이 늘어도 새 물체가 표본에 없으면 여전히 처음 보는 입력이다.",
             },
             {
               term: "Policy generalization",
@@ -272,7 +271,7 @@ L(\theta)&=\underbrace{\mathbb{E}\,\ell(\hat a,a)}_{\text{모든 쌍에서 예�
             },
             {
               term: "Generalization 축 구분",
-              description: "Compositional gap은 데이터로, OOD는 축 자체 추가로 줄어든다.",
+              description: "학습 때 본 물체와 위치의 새 조합인지, 물체 자체가 처음인지 나눠 본다.",
               example: "Release 평가에서 두 실패를 별도 slice로 보고한다.",
               boundary: "두 축을 구분하지 않으면 실패 원인을 잘못 진단한다.",
             },
@@ -289,11 +288,11 @@ L(\theta)&=\underbrace{\mathbb{E}\,\ell(\hat a,a)}_{\text{모든 쌍에서 예�
 
         <ProgressiveDetail
           title="데이터를 늘렸는데도 실패가 남는 두 사례"
-          preview="Scaling은 compositional gap을 줄이는 데는 잘 듣지만 새 축 자체를 만들어 주지는 않는다."
+          preview="시연 수를 늘려도 새 그리퍼나 모의 환경에서 바꾸지 않은 마찰 조건이 빠질 수 있다."
         >
           <p>
-            Open X-Embodiment 규모로 학습해도 평가 robot이 gripper 형태가 아예 다르면 이는
-            embodiment라는 새 축의 OOD이지 조합 부족이 아니다. 마찬가지로 domain randomization
+            Open X-Embodiment 규모로 학습해도 평가 로봇의 그리퍼 형태가 학습 때와 전혀 다르면
+            로봇의 몸체(embodiment) 조건이 달라진 분포 밖 사례다. 마찬가지로 domain randomization
             범위를 색상·조명까지만 넓히고 표면 마찰이나 조명 반사처럼 다른 물리량을 무작위화하지
             않으면, 그 축에서는 randomization을 하지 않은 것과 같은 결과가 나온다.
           </p>

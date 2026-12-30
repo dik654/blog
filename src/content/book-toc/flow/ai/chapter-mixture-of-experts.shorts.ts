@@ -51,7 +51,7 @@ export const MIXTURE_OF_EXPERTS_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "16.1절 · 길 고르기, 부하 맞추기, 비용 나누어 세기",
       diagram: scene(1, { 0: "전문가 넷 중 둘", 1: "E₁ 0.60 · E₃ 0.40" }),
       takeaway: "**전문가**는 고른 둘만 계산해 가중합으로 돌려준다",
-      narration: "작은 router가 전문가 넷에 점수를 매기면 E₁이 0.50, E₃이 0.34로 앞서고 이 둘만 계산한다. 합이 1이 되게 다시 나누면 0.60과 0.40이다. 한 전문가에 토큰이 몰려 buffer 상한 40을 넘으면 6개가 넘치므로 부하도 함께 맞춘다.",
+      narration: "전문가 넷의 점수를 확률로 바꾸면 E₁이 약 0.50, E₃이 약 0.34로 앞선다. 두 확률의 합이 1이 되도록 다시 나누면 가중치는 약 0.60과 0.40이다. 별도의 부하 예시에서는 전문가 8개 중 한 곳에 46건이 몰려 상한 40건을 6건 초과한다.",
       mentions: ["전문가", "0.60", "0.40"],
     },
     {
@@ -60,7 +60,7 @@ export const MIXTURE_OF_EXPERTS_FLOW_SHORT: ShortExplainerSpec = {
       subtitle: "16.1절 끝 · 총 parameter와 활성 parameter",
       diagram: scene(3, { 0: "전문가 넷 중 둘", 1: "E₁ 0.60 · E₃ 0.40", 2: "0.60과 0.40", 3: "총 용량, 활성" }),
       takeaway: "**비용 장부**는 총 용량과 활성 계산을 갈라 센다",
-      narration: "고른 둘의 출력을 가중합으로 돌려주면 한 토큰의 계산은 끝난다. 그 값을 모든 전문가를 저장하는 총 parameter와 고른 전문가만 지나는 활성 parameter로 나누어 세면 메모리와 계산이 같은 수가 아님을 읽을 수 있다.",
+      narration: "전문가 둘의 출력을 가중합으로 합치면 이 층의 결과가 나온다. 비용 장부에는 가중치를 모두 저장할 때의 총량과 토큰 하나가 거치는 활성량을 따로 적는다. 예를 들어 공통 부분이 10B이고 전문가 16개가 각각 2B라면 총량은 42B다. 둘씩 선택할 때 활성량은 14B다.",
       mentions: ["비용 장부", "가중합"],
     },
   ].map(withBranches("mixture-of-experts")),

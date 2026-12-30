@@ -3,7 +3,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 /**
  * 절 머리 그림 11개(gated-activations 본문 절 전부, 공통 끝 절은 없다). GatedArticle.tsx 전용이다.
- * 같은 길(왼쪽 위 → 오른쪽 위 → 오른쪽 아래 → 왼쪽 아래 → …)에 상자를 하나씩 더해 가는 형식이다. 장면 하나가 앞 장면에 상자 1~2개를 더한다.
+ * 두 경로가 곱셈에서 만나는 장면과 곡선의 값을 나란히 비교하는 장면을 구분한다.
  * 값은 모두 본문에 있는 것이다: 입력 (1,−1), 내용 (2,−3), 조절값 (0.731059,−0.268941), 곱 (1.462117,0.806824), 출력 (2.268941,0),
  * 비율 0.268941과 곱 −0.268941, 순서를 바꾼 (−1,1)의 합 2.731059, GELU(−1) −0.158655, 표 두 개 12와 세 개 18(50% 증가)·폭 2 세 표 12,
  * 원문 폭 3,072와 2,048(dmodel=768). 표의 값은 본문과 같이 가정이다.
@@ -23,7 +23,13 @@ type Beat = readonly [use: number, label: string, title: string, subtitle: strin
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[]): Omit<ShortExplainerSpec, "id"> {
+function head(
+  tag: string,
+  question: string,
+  items: readonly Item[],
+  beats: readonly Beat[],
+  layout: "chain" | "product" | "merge" | "curves" | "names" = "chain",
+): Omit<ShortExplainerSpec, "id"> {
   let before = 0;
   return {
     tag,
@@ -37,10 +43,27 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
         y: SLOTS[i].y,
         tone: tone ?? (i === use - 1 ? "accent" : "base"),
       }));
+      // 입력에서 나뉜 두 경로는 같은 칸을 곱하는 단계에서만 만난다.
+      let links = nodes.slice(1).map((_, i) => [i, i + 1]);
+      if (layout === "product") {
+        nodes[2].x = C[0];
+        if (nodes[3]) nodes[3].x = C[1];
+        if (nodes[4]) nodes[4].x = C[1];
+        links = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]];
+      } else if (layout === "merge") {
+        links = [[0, 2], [1, 2], [2, 3], [3, 4]];
+      } else if (layout === "curves") {
+        links = [[0, 1], [1, 2], [0, 3], [2, 4], [3, 4]];
+      } else if (layout === "names") {
+        links = [[0, 3], [2, 3], [3, 4]];
+      }
+      const edges = links.filter(([, to]) => to < use).map(([from, to]) => ({ from: nodes[from].id, to: nodes[to].id }));
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
+        edges,
+        pulses: edges
+          .filter(({ to }) => to === nodes[use - 1].id || (layout === "product" && use === 3 && to === "n1"))
+          .map((edge) => ({ ...edge, kind: "payload" })),
         highlight: nodes.slice(before).map((n) => n.id),
       };
       before = use;
@@ -68,7 +91,7 @@ export const OVERVIEW_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-overview",
   [3, "두 계산", "입력에서 내용과 조절값을 따로 만든다", "1절 · 두 경로", "**내용**과 **조절값**이 따로 나온다", "입력 두 칸에 1과 −1이 들어오면 한 계산은 보낼 내용을 (2, −3)으로 만든다. 다른 계산은 조절값을 약 (0.731059, −0.268941)로 만들며 (가정), 둘째 칸이 음수라서 조절값을 항상 0과 1 사이의 확률로 보면 설명이 맞지 않는다."],
   [4, "곱", "같은 위치끼리 곱하면 둘째 칸이 양수가 된다", "1절 · 같은 칸 곱", "**같은 칸 곱**은 약 (1.462117, 0.806824)이다", "두 경로를 같은 위치끼리 곱한 결과는 약 (1.462117, 0.806824)이다 (가정). 음수 둘이 곱해진 둘째 칸이 양수가 되는 이 사례를 글 끝까지 따라간다."],
   [5, "출력", "마지막 계산이 출력 두 칸을 낸다", "1절 · 끝까지 쓸 입력", "**마지막 계산**은 약 (2.268941, 0)을 낸다", "첫 출력에는 두 값의 합을 내고 둘째 출력에는 0을 내도록 마지막 계산을 정하면 (가정) 최종 출력은 약 (2.268941, 0)이 된다. 어느 값이 비율이고 어느 값이 이미 곱해진 것인지 가려서 읽어야 한다."],
-]) };
+], "product") };
 
 export const BLACKBOX_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-blackbox", ...head("전체 흐름", "두 경로는 어디서 갈라지고 어디서 만날까?", [
   ["입력", "(1, −1)"],
@@ -80,7 +103,7 @@ export const BLACKBOX_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-blackbox",
   [3, "갈라짐", "입력이 두 계산으로 갈라진다", "2절 · 갈라지는 곳", "**내용 경로**와 **조절 경로**는 따로 계산한다", "입력은 두 계산으로 갈라진다. 내용 경로는 전달할 내용의 크기를 만들고, 조절 경로는 그 내용을 조절할 값을 만든다."],
   [4, "곱", "두 경로를 같은 위치끼리 곱한다", "2절 · 만나는 곳", "곱셈이 **같은 칸 곱**을 만든다", "두 경로는 같은 위치끼리 곱해져 약 (1.4621, .8068)이 된다. 조절값을 만드는 방법은 이 절에서는 큰 상자로 두고, 다음 절에서 숫자 한 칸으로 열어 본다."],
   [5, "섞기", "마지막 계산이 출력 크기로 다시 섞는다", "2절 · 섞는 곳", "**마지막 계산**이 약 (2.2689, 0)을 낸다", "곱한 값은 마지막 계산에서 원하는 출력 크기로 다시 섞여 약 (2.2689, 0)이 된다. 갈라지는 곳, 곱하는 곳, 다시 섞는 곳의 역할을 구분하면 된다."],
-]) };
+], "product") };
 
 export const CASE_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-case", ...head("음수 사례", "비율이 0–1인데 곱한 값은 왜 음수일까?", [
   ["입력 −1", "두 칸 중 둘째"],
@@ -95,7 +118,7 @@ export const CASE_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-case", ...head
 ]) };
 
 export const PARTS_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-parts", ...head("두 변환", "두 경로의 표는 왜 달라도 될까?", [
-  ["조절 표", "입력을 그대로"],
+  ["조절 표", "그대로→SiLU"],
   ["내용 표", "2배·3배"],
   ["칸 수", "두 칸끼리 곱"],
   ["마지막 표", "출력 두 칸"],
@@ -104,7 +127,7 @@ export const PARTS_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-parts", ...he
   [3, "두 표", "조절 표와 내용 표는 따로 정하고 칸 수만 맞춘다", "4절 · 같을 이유가 없다", "**내용 표**는 조절 표와 달라도 되지만 **칸 수**는 같아야 한다", "조절 경로는 입력 (1, −1)을 그대로 두도록, 내용 경로는 첫 칸을 2배·둘째 칸을 3배 하도록 표를 정했다 (가정). 앞 경로는 어떤 조건에 반응할지, 뒤 경로는 무엇을 전달할지 따로 바꿀 수 있지만 곱하는 두 배열은 칸 수가 같아야 한다. 한쪽이 두 칸, 다른 쪽이 세 칸이면 어느 값과 곱할지 추가 규칙이 필요하다."],
   [4, "마지막", "마지막 표가 결합한 값을 출력으로 보낸다", "4절 · 출력 두 칸", "**마지막 표**는 곱한 값을 원래 출력 두 칸으로 보낸다", "마지막 숫자 표는 결합된 두 값을 원래 출력 두 칸으로 보낸다. 같은 입력에서 서로 다른 표를 쓰는 이유가 여기서 드러난다."],
   [5, "비용", "표가 늘면 비용 차이도 생긴다", "4절 · 다음 질문", "곡선 하나를 바꿀 때와 달리 **늘어난 비용**이 생긴다", "곡선 하나를 바꾸는 경우와 두 경로를 새로 만드는 경우 사이에는 비용 차이도 생긴다. 다음 절에서 늘어난 배울 숫자를 센다."],
-]) };
+], "merge") };
 
 export const WHY_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-why", ...head("늘어난 계산", "표가 하나 늘면 배울 숫자는 어떻게 될까?", [
   ["곡선만 변경", "칸 규칙만 바뀜"],
@@ -128,9 +151,9 @@ export const NAMES_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-names", ...he
   [3, "곡선", "SiLU와 GELU는 한 칸에 곡선을 적용하고 projection은 행렬로 섞는다", "6절 · 곡선과 행렬", "**SiLU**는 원래 값에 sigmoid 비율을, **GELU**는 정규분포의 누적 비율을 곱한다", "SiLU는 원래 값에 sigmoid 비율을 곱해 −1을 −0.268941로, GELU는 정규분포의 누적 비율을 곱해 −1을 −0.158655로 바꾼다. 둘 다 숫자 한 칸에 곡선을 적용하는 이름이다. 행렬로 입력을 다른 좌표로 섞는 계산은 projection이라 부르고, 이번 사례에서는 (1, −1)이 두 경로로 나뉜다."],
   [4, "구조", "SwiGLU는 두 경로 중 하나에 SiLU를 적용해 곱한다", "6절 · 구조의 이름", "**SwiGLU**의 조절값은 음수도 될 수 있다", "SwiGLU는 두 경로 중 하나에 SiLU를 적용해 위치별로 곱하는 구조이므로 조절값이 음수일 수 있다."],
   [5, "FFN", "결합한 값을 마지막 행렬로 돌려놓는 전체가 FFN이다", "6절 · 전체의 이름", "**FFN**의 출력은 (2.268941, 0)이다", "결합한 값을 마지막 행렬로 출력 폭에 돌려놓는 전체가 FFN(feed-forward network)이고 이번 사례의 출력은 (2.268941, 0)이다."],
-]) };
+], "names") };
 
-export const TRACE_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-trace", ...head("세 행렬 추적", "(1, −1)은 세 행렬을 지나 어떤 출력이 될까?", [
+export const TRACE_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-trace", ...head("세 행렬 추적", "입력 (1, −1)에서 두 경로를 합치면 어떤 출력이 나올까?", [
   ["입력 x", "(1, −1)"],
   ["내용 v", "xWv=(2, −3)"],
   ["조절 g", "SiLU(xWg)"],
@@ -140,7 +163,7 @@ export const TRACE_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-trace", ...he
   [3, "두 경로", "Wv가 내용 v를, Wg와 SiLU가 조절값 g를 만든다", "7절 · 내용 행렬과 조절 행렬", "**내용 v**는 (2, −3)이고 **조절 g**는 약 (0.731059, −0.268941)이다", "행 벡터 x=(1, −1)에 대각 원소 2와 3, 나머지 0인 내용 행렬 Wv를 곱하면 내용 v=(2, −3)이다 (가정). 조절 행렬 Wg는 단위행렬이라 xWg=(1, −1)이고, 여기에 SiLU를 적용하면 조절 g≈(0.731059, −0.268941)이다."],
   [4, "곱", "같은 칸끼리 곱한다", "7절 · g⊙v", "**곱 g⊙v**는 약 (1.462117, 0.806824)이다", "g와 v를 같은 칸끼리 곱하면 약 (1.462117, 0.806824)이다. 곱하는 두 값은 확률이 아니라 부호가 있는 학습된 신호이다."],
   [5, "출력", "Wo가 두 값을 합쳐 출력을 낸다", "7절 · 출력 행렬", "**출력 y**는 약 (2.268941, 0)이다", "출력 행렬 Wo의 두 행은 모두 (1, 0)이라서 첫 출력은 두 값의 합 약 2.268941이고 둘째 출력은 0이다 (가정)."],
-]) };
+], "product") };
 
 export const GELU_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-gelu", ...head("한 칸 정의", "원문의 정의에 −1을 넣으면 값은 얼마일까?", [
   ["입력 −1", "두 칸 중 둘째"],
@@ -152,19 +175,19 @@ export const GELU_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-gelu", ...head
   [3, "GELU", "Φ(−1)≈0.158655이므로 GELU(−1)은 약 −0.158655이다", "8절 · Gaussian Error Linear Units", "**GELU(−1)**은 입력 −1에 정규분포의 누적 비율 Φ를 곱한 값이다", "원문의 정의 GELU(x)=xΦ(x)에 같은 두 칸 중 −1을 넣으면 Φ(−1)≈0.158655이므로 출력은 약 −0.158655이다. 이 예에서는 정확한 누적분포 정의를 사용했다."],
   [4, "SiLU", "Swish에서 β=1이면 SiLU이고 −0.268941이다", "8절 · Searching for Activation Functions", "**SiLU(−1)**은 Swish xσ(βx)에서 β=1인 경우이다", "Swish 정의 xσ(βx)에서 β=1로 두면 SiLU와 같아져 −1×0.268941≈−0.268941이다. 같은 −1을 넣어도 서로 다른 비율 함수를 쓰므로 두 값은 다르다."],
   [5, "정의", "tanh 근사를 쓰는 구현도 있어 정의를 고정한다", "8절 · 수치 대조의 조건", "수치를 대조할 때는 **정의 고정**이 먼저이다", "GELU는 tanh 근사를 쓰는 구현도 있으므로 수치 대조에서는 정확한 누적분포 정의인지 근사인지 고정한다. 한 칸 계산이 확인되면 다음 절에서 이 함수의 출력을 내용 경로와 곱하는 전체 구조로 넘어간다."],
-]) };
+], "curves") };
 
 export const GATED_FFN_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-ffn", ...head("원문 식 (6)", "원문의 W, V, W₂는 이 글의 어떤 행렬일까?", [
   ["원문 W", "이 글의 Wg"],
   ["원문 V", "이 글의 Wv"],
-  ["원문 W₂", "이 글의 Wo"],
+  ["원문 W₂", "곱한 뒤 Wo"],
   ["대입 결과", "(2.268941, 0)"],
   ["한계", "원문 모델 값 아님", "warn"],
 ], [
   [3, "대응", "원문 2절 식 (6)의 세 행렬을 이 글에 대응한다", "9절 · (Swish₁(xW)⊗xV)W₂", "**원문 W·V·W₂**는 **Wg·Wv·Wo**에 각각 대응한다", "원문 2절 식 (6)은 FFN_SwiGLU(x,W,V,W₂)=(Swish₁(xW)⊗xV)W₂이다. 원문 W, 원문 V, 원문 W₂는 이 글의 Wg, Wv, Wo에 대응하고, ⊗는 같은 칸끼리 곱하는 연산이다. bias를 생략한 원문 조건도 이번 예와 같다."],
   [4, "대입", "단위행렬·대각 (2,3)·(1,0) 두 행을 넣으면 (2.268941, 0)이다", "9절 · 7절의 값과 같다", "**대입 결과**는 7절의 중간값과 같다", "W에 단위행렬, V에 대각 (2, 3), W₂의 두 행에 (1, 0)을 넣으면 7절과 같은 (2.268941, 0)을 얻는다. SiLU(−1)이 음수여서 −3과 곱해 양수가 되므로 조절 경로의 출력을 항상 0–1 확률로 해석하면 안 된다."],
   [5, "한계", "작은 행렬로 계산한 예일 뿐이다", "9절 · 원문 모델과의 거리", "이 예의 **한계**는 원문 모델의 가중치가 아니라는 점이다", "이 예의 한계는 분명하다. 원문 식을 작은 행렬로 계산했을 뿐이고, 논문의 실제 모델이 이 가중치나 입력을 사용했다는 뜻은 아니다."],
-]) };
+], "merge") };
 
 export const BUDGET_HEAD_SHORT: ShortExplainerSpec = { id: "ga-head-budget", ...head("숫자 예산", "표가 세 개일 때 중간 폭은 얼마여야 같은 숫자 수가 될까?", [
   ["표 둘, 폭 3", "2dm=12"],

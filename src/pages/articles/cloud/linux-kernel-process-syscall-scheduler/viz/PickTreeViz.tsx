@@ -67,7 +67,7 @@ export default function PickTreeViz() {
         const s = SCENES[active];
         return (
           <div className="min-w-0">
-            <svg viewBox="0 0 360 214" className="mx-auto h-auto w-full max-w-[400px]" role="img" aria-label={`${s.label}: ${s.summary}`}>
+            <svg viewBox="0 0 360 221" className="mx-auto h-auto w-full max-w-[400px]" role="img" aria-label={`${s.label}: ${s.summary}`}>
               {EDGES.map(([from, to]) => {
                 const a = nodeOf(from);
                 const b = nodeOf(to);

@@ -21,7 +21,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 토큰 하나(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 세 축은 한 토큰에서 갈라지고, 배치 비교는 같은 문맥 길이에서 시작한다. */
 function scene(
   label: string,
   title: string,
@@ -31,13 +31,30 @@ function scene(
   takeaway: string,
   narration: string,
   mentions: readonly string[],
+  layout: "chain" | "axes" | "counts" | "placement" = "chain",
 ) {
   const nodes: ShortNode[] = [{ id: "req", label: "토큰 하나", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
     nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
   });
-  const edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  let edges = steps.map((_, i) => ({ from: i === 0 ? "req" : SLOTS[i - 1].id, to: SLOTS[i].id }));
+  if (layout === "axes") {
+    edges = steps.map((_, i) => ({ from: "req", to: SLOTS[i].id }));
+  } else if (layout === "counts") {
+    nodes[2].x = C[0];
+    nodes[3].x = C[1];
+    edges = [
+      { from: "req", to: "s1" }, { from: "req", to: "s2" },
+      { from: "s1", to: "s3" }, { from: "s2", to: "s3" },
+    ];
+  } else if (layout === "placement") {
+    nodes[4].x = C[1];
+    edges = [
+      { from: "req", to: "s1" }, { from: "s1", to: "s2" },
+      { from: "s2", to: "s3" }, { from: "s2", to: "s4" },
+    ];
+  }
   const last = SLOTS[steps.length - 1].id;
   return {
     label,
@@ -46,9 +63,11 @@ function scene(
     diagram: {
       nodes,
       edges,
-      pulses: [{ from: steps.length > 1 ? SLOTS[steps.length - 2].id : "req", to: last, kind: "request" as const }],
+      pulses: edges
+        .filter(({ to }) => layout === "axes" || to === last || (layout === "placement" && to === "s3"))
+        .map((edge) => ({ ...edge, kind: "request" as const })),
       zoom: ZOOM,
-      highlight: [last],
+      highlight: layout === "axes" ? ["s1", "s2", "s3"] : layout === "placement" ? ["s3", "s4"] : [last],
     },
     takeaway,
     narration,
@@ -70,16 +89,18 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "크기 하나가 아니라 **세 축**을 따로 본다",
       "2.8T라는 숫자부터 외우면 구조가 보이지 않는다. 토큰 하나가 과거 토큰, 이전 층, 전문가 사이를 어떻게 이동하는지 나누면 K3의 세 축이 KDA와 MLA, Block AttnRes, LatentMoE로 나뉜다.",
       ["토큰 하나", "과거 축", "층 축", "전문가 축"],
+      "axes",
     ),
     scene(
       "세 축",
-      "세 축마다 질문 하나씩 던지고 독립 수업으로 배운다",
+      "과거 토큰을 읽는 방법, 이전 층을 고르는 방법, 전문가 계산 폭을 나눠 본다",
       "1절 · 저장 대 압축, 직전 대 선택",
       "질문의 입력",
       [["과거 질문", "저장 대 압축"], ["층 질문", "직전 대 선택"], ["폭 질문", "전체 대 축소"]],
-      "한 축씩 배운 **뒤에만** 전체 구조로 조합한다",
-      "토큰 하나가 던지는 질문은 셋이다. 과거 전체를 저장할지 고정 state로 압축할지, 직전 층만 받을지 이전 block을 고를지, 전문가 계산을 full width로 할지 routed path만 줄일지를 묻는다. 세 질문은 각각 독립 수업으로 나뉜다.",
+      "어디서 정보를 읽고 어느 폭으로 계산하는지 **세 질문**으로 나눈다",
+      "토큰 하나가 던지는 질문은 셋이다. 과거 전체를 저장할지 고정 state로 압축할지, 직전 층만 받을지 이전 block을 고를지, 전문가 계산을 full width로 할지 routed path만 줄일지를 묻는다. K3에서는 KDA와 MLA가 과거를 읽고 Block AttnRes가 층을 고른다. LatentMoE는 선택형 전문가의 계산 폭을 줄인다.",
       ["토큰 하나", "과거 질문", "층 질문", "폭 질문"],
+      "axes",
     ),
     scene(
       "구성",
@@ -90,6 +111,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "93개 block이 아니라 **93개 층**이다",
       "토큰 하나가 지나는 공개 구성은 3 KDA와 1 MLA 묶음 23개 뒤에 마지막 MLA 하나가 붙는다. KDA 69층과 MLA 24층을 더하면 합계 93층이고, 93개 block이 있다는 뜻이 아니다.",
       ["토큰 하나", "KDA 69층", "MLA 24층", "합계 93층"],
+      "counts",
     ),
     scene(
       "서빙",
@@ -98,8 +120,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "문맥에 기록",
       [["MLA 24층", "토큰당 27KiB"], ["1M 문맥", "27GiB"], ["TP16만", "rank마다 27GiB", "warn"], ["DCP16", "약 1.7GiB"]],
       "TP만 쓰면 **복제**되고 DCP가 나눈다",
-      "토큰 하나가 MLA 24층에 남기는 기록은 27KiB이고 1M 문맥이면 27GiB다(BF16 가정의 계산). TP16만 쓰면 rank마다 같은 27GiB가 복제되고, DCP16을 켜면 약 1.7GiB로 나뉜다.",
+      "토큰 하나가 MLA 24층에 남기는 기록은 BF16을 가정하면 27KiB다. 여기서 1M 문맥은 1,048,576토큰이므로 27GiB다. TP16만 쓰면 rank마다 같은 27GiB가 복제되고, DCP16을 켜면 약 1.7GiB로 나뉜다.",
       ["토큰 하나", "MLA 24층", "1M 문맥", "TP16만", "DCP16"],
+      "placement",
     ),
     scene(
       "근거",

@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parseArgs } from "node:util";
 import { chromium, webkit } from "playwright";
+import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 
 const { values } = parseArgs({ options: {
   base: { type: "string", default: "http://127.0.0.1:4173/blog" },
@@ -301,31 +302,33 @@ const cases = [
   ["autoplay", { ...tokenizer, width: 390, height: 800, section: "bpe" }],
 ];
 for (const engine of engines) {
-  const browser = await engine.launch();
+  const browser = createSweepBrowser(() => launchSweepEngine(engine), undefined, { measureMs: 120_000 });
   try {
     for (const [mode, fixture] of cases) {
       const { width, height } = fixture;
-      const context = await browser.newContext({
+      const options = {
         viewport: { width, height }, locale: "ko-KR", isMobile: mode === "touch", hasTouch: true,
         reducedMotion: mode === "autoplay" ? "no-preference" : "reduce", serviceWorkers: "block",
-      });
+      };
       const run = { ...fixture, mode, engine: engine.name(), trace: [], failures: [] };
       results.push(run);
       try {
-        await context.route("**/*", (r) => new URL(r.request().url()).origin === site.origin && r.request().method() === "GET" ? r.continue() : r.abort());
-        const page = await context.newPage();
-        page.setDefaultTimeout(10_000);
-        page.on("pageerror", (error) => run.failures.push(error.message));
-        if (mode !== "touch") run.tab = await tabKey(page);
-        await check(page, run);
-        if (mode === "keyboard") await checkSectionFocus(page, run);
+        const label = [run.engine, mode, fixture.slug, width].join(" ");
+        await browser.withPage(label, options, async (page) => {
+          await page.context().route("**/*", (r) => new URL(r.request().url()).origin === site.origin && r.request().method() === "GET" ? r.continue() : r.abort());
+          page.setDefaultTimeout(10_000);
+          page.on("pageerror", (error) => run.failures.push(error.message));
+          if (mode !== "touch") run.tab = await tabKey(page);
+          await check(page, run);
+          if (mode === "keyboard") await checkSectionFocus(page, run);
+        });
       } catch (error) {
         run.failures.push(String(error.message).slice(0, 300));
+        if (error instanceof SweepCleanupError) throw error;
       } finally {
-        await context.close();
+        console.log(engine.name(), mode, fixture.slug, run.trace.length, run.failures.join(", ") || "ok");
+        if (values.out) fs.writeFileSync(values.out, JSON.stringify(results) + "\n");
       }
-      console.log(engine.name(), mode, fixture.slug, run.trace.length, run.failures.join(", ") || "ok");
-      if (values.out) fs.writeFileSync(values.out, JSON.stringify(results) + "\n");
     }
   } finally {
     await browser.close();

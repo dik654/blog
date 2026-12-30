@@ -1,16 +1,26 @@
 import { chain } from "../../../../../content/book-toc/flow/ai/articles/branch-chain.ts";
 
 /** 절 머리 그림: slam(3절), comparison(6절). 다른 절은 각 절의 장면형 그림이 맡는다. */
+const decision = chain({
+  tag: "역할 나누기", question: "언제 다시 생각할까?",
+  nodes: [["obs", "새 관측", "지금 시야"], ["fork", "재판단?", "갈림길·새 표지물"], ["vlm", "VLM 추론", "목표 갱신"], ["slam", "SLAM 제어", "모터 명령"]],
+  scenes: [
+    { label: "확인", title: "관측이 판단할 지점인지 먼저 본다", subtitle: "분기점·새 landmark", show: 3, on: ["fork"], takeaway: "**새 관측**을 보고 목표를 바꿀지 정한다", narration: "‘재판단?’ 칸에서는 갈림길이나 새 표지물이 보이는지 살핀다.", mentions: ["새 관측", "재판단?"] },
+    { label: "추론", title: "필요한 곳에서만 목표를 다시 정한다", subtitle: "chain-of-thought", show: 3, on: ["vlm"], takeaway: "**VLM 추론**은 비싸서 가끔 한다", narration: "재판단이 필요하면 VLM 추론으로 다음 목표를 정한다. 필요 없으면 이전 목표를 유지한다.", mentions: ["VLM 추론"] },
+    { label: "이동", title: "제어기는 정해진 목표까지 이동을 맡는다", subtitle: "위치 추정·지도·장애물", show: 4, on: ["slam"], takeaway: "**SLAM 제어**가 항상 이동을 맡는다", narration: "어느 쪽을 택해도 이동은 SLAM 제어가 맡는다. 점선은 이전 목표를 유지하는 경우다.", mentions: ["SLAM 제어"] },
+  ],
+});
+
 export const VLN_SLAM_SHORT = {
   id: "vln-slam",
-  ...chain({
-    tag: "역할 나누기", question: "언제 다시 생각할까?",
-    nodes: [["obs", "새 관측", "지금 시야"], ["fork", "분기점?", "새 지표물"], ["vlm", "VLM 추론", "목표 갱신"], ["slam", "SLAM 제어", "모터 명령"]],
-    scenes: [
-      { label: "확인", title: "관측이 판단할 지점인지 먼저 본다", subtitle: "분기점·새 landmark", show: 3, on: ["fork"], takeaway: "**분기점?**일 때만 생각을 켠다", narration: "새 관측이 분기점인지 먼저 확인한다.", mentions: ["새 관측", "분기점?"] },
-      { label: "추론", title: "필요한 곳에서만 목표를 다시 정한다", subtitle: "chain-of-thought", show: 3, on: ["vlm"], takeaway: "**VLM 추론**은 비싸서 가끔 한다", narration: "분기점이면 VLM 추론으로 다음 waypoint를 다시 정하고, 아니면 이전 계획을 둔다.", mentions: ["VLM 추론"] },
-      { label: "이동", title: "목표까지는 controller가 간다", subtitle: "위치 추정·지도·장애물", show: 4, on: ["slam"], takeaway: "**SLAM 제어**가 항상 이동을 맡는다", narration: "저수준 motor command는 SLAM 제어가 낸다.", mentions: ["SLAM 제어"] },
-    ],
+  ...decision,
+  scenes: decision.scenes.map((scene) => {
+    if (!scene.diagram.nodes.some(({ id }) => id === "slam")) return scene;
+    const keep = { from: "fork", to: "slam", dashed: true };
+    return {
+      ...scene,
+      diagram: { ...scene.diagram, edges: [...(scene.diagram.edges ?? []), keep] },
+    };
   }),
 };
 

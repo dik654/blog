@@ -16,7 +16,7 @@ export const ROI_BUDGET_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "줄임",
-      title: "프레임은 먼저 작은 잠재 표현으로 줄어든다",
+      title: "먼저 프레임을 더 작은 잠재 표현으로 바꾼다",
       subtitle: "모델은 픽셀이 아니라 잠재를 본다",
       diagram: {
         nodes: [N("frame", "전신 프레임", "얼굴이 작음", 0, 0), N("latent", "잠재 표현", "가로세로 1/8", 1, 0, "store"), N("model", "편집 모델", "잠재에서 편집", 1, 1)],
@@ -25,7 +25,7 @@ export const ROI_BUDGET_SHORT: ShortExplainerSpec = {
         highlight: ["latent"],
       },
       takeaway: "모델이 보는 것은 **잠재 표현**이다",
-      narration: "전신 프레임은 오토인코더를 지나며 가로세로가 8분의 1(가정)로 줄어든 잠재 표현이 된다. 편집 모델의 편집은 이 줄어든 표현 위에서 일어난다.",
+      narration: "전신 프레임은 오토인코더를 지나며 가로세로가 8분의 1(가정)로 줄어든 잠재 표현이 된다. 편집 모델은 이 작은 표현을 바꾼다.",
       mentions: ["전신 프레임", "잠재 표현", "편집 모델"],
     },
     {
@@ -53,7 +53,7 @@ export const ROI_BUDGET_SHORT: ShortExplainerSpec = {
         highlight: ["model"],
       },
       takeaway: "모자란 정보는 모델이 **지어서** 채운다",
-      narration: "남길 원본이 토큰 36개뿐이면 노이즈 비율을 낮춰도 얼굴을 특정하지 못한다. 편집 모델은 학습에서 얻은 평균적인 얼굴로 얼굴 칸의 빈자리를 새로 그린다.",
+      narration: "얼굴 칸이 토큰 36개라는 값은 계산 예시다. 원래 정보가 부족하면 노이즈 비율을 낮춰도 모습이 달라질 수 있다. 편집 모델마다 어느 크기부터 얼굴을 보존하는지 직접 잰다.",
       mentions: ["얼굴 칸", "편집 모델"],
     },
     {

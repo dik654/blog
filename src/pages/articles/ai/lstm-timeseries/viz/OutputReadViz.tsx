@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #cell-architecture — output(모든 step)과 마지막 (h_n, c_n)을 구분하고,
- * bidirectional output은 sequence 뒤쪽까지 읽으므로 online forecasting에서는 leakage가 된다.
+ * 시점 k까지 관측한 온라인 예측에서 k 뒤의 정보가 섞일 때를 본다.
  * 강조한 step k=t−2는 설명용 가정.
  */
 const STEPS = ["t−5", "t−4", "t−3", "t−2", "t−1", "t"] as const;
@@ -11,8 +11,8 @@ const K = 3;
 const SCENES = [
   {
     label: "Many-to-one",
-    summary: "마지막 (h_n, c_n)만 head로",
-    note: "왼쪽에서 오른쪽으로 window를 끝까지 읽은 뒤 마지막 state 하나만 forecast head에 넘긴다. 중간 step의 output은 쓰지 않는다.",
+    summary: "마지막 은닉 상태 h_n을 예측에 사용",
+    note: "입력 구간을 끝까지 읽으면 마지막 은닉 상태 h_n과 셀 상태 c_n을 얻는다. 이 글의 직접 예측 식에서는 마지막 층의 은닉 상태만 예측 머리에 넘긴다.",
   },
   {
     label: "Sequence labeling",
@@ -105,7 +105,7 @@ export default function OutputReadViz() {
             {!perStep && (
               <>
                 <line x1={x(5) + CELL / 2} x2={x(5) + CELL / 2} y1={ROW_Y + 30} y2={ROW_Y + 64} stroke="#0f172a" strokeWidth={1} />
-                <text x={x(5) + CELL / 2} y={ROW_Y + 78} textAnchor="middle" fontSize={10} fontWeight={700} fill="#0f172a">(h_n, c_n) → head</text>
+                <text x={x(5) + CELL / 2} y={ROW_Y + 78} textAnchor="end" fontSize={10} fontWeight={700} fill="#0f172a">h_n → 예측</text>
               </>
             )}
             {perStep && (

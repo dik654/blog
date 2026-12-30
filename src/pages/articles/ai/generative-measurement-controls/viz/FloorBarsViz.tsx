@@ -2,12 +2,12 @@ import SceneFigure from "../../shared/SceneFigure";
 import { AMBER, BLUE, INK, MUTE } from "../../shared/figure-colors";
 
 /**
- * 본문 대응: roundtrip-floor. 모델 X: D 3.0·바닥 D₀ 2.9, 모델 Y: D 1.0·D₀ 0.5(모두 가정). 순수 효과 = D − D₀ = 0.1, 0.5.
+ * 본문 대응: roundtrip-floor. 모델 X: D 3.0·바닥 D₀ 2.9, 모델 Y: D 1.0·D₀ 0.5(모두 가정). 왕복 대비 차이 = D − D₀ = 0.1, 0.5.
  */
 const SCENES = [
   { label: "원값", summary: "X 3.0 · Y 1.0", note: "마스크 밖 평균 절대 픽셀 차 D만 놓고 보면 모델 X가 Y보다 세 배 커서, X가 더 많이 건드린 것처럼 읽힌다." },
-  { label: "바닥", summary: "D₀ = 2.9 · 0.5", note: "편집 없이 인코더와 디코더만 통과시킨 바닥 D₀를 아래에 깔았다. 오토인코더가 만든 몫이라 편집 탓이 아니다." },
-  { label: "순수 효과", summary: "D − D₀ = 0.1 · 0.5", note: "바닥 위에 남는 몫만 보면 X는 0.1이고 Y는 0.5다. 순서가 뒤집혀, 마스크 밖을 더 건드린 쪽은 Y다." },
+  { label: "바닥", summary: "D₀ = 2.9 · 0.5", note: "편집 없이 인코더와 디코더만 통과시킨 바닥 D₀를 아래에 깔았다. 각 모델에서 같은 입력을 편집 없이 압축하고 복원했을 때의 변화량이다." },
+  { label: "왕복 대비 차이", summary: "D − D₀ = 0.1 · 0.5", note: "모델별 왕복 값을 빼면 X는 0.1이고 Y는 0.5다. 전체 변화량은 X가 더 크지만, 왕복 값과 비교한 증가분은 Y가 더 크다." },
 ] as const;
 
 const BASE = 150;

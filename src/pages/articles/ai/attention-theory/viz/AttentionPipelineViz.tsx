@@ -1,31 +1,31 @@
 const stages = [
   {
     index: "01",
-    role: "Question",
+    role: "질의",
     name: "Query q",
-    body: "현재 token 또는 decoder state가 무엇을 찾는지 나타낸다.",
-    note: "shape · nq × dk",
+    body: "질의 하나로 두 위치를 읽는다. 두 위치 모두 읽을 수 있다고 하자.",
+    note: "질의 모양 · nq × dk",
   },
   {
     index: "02",
-    role: "Address",
+    role: "키",
     name: "Keys K",
-    body: "각 source 위치를 query와 비교할 수 있는 주소로 바꾼다.",
-    note: "score · QKᵀ",
+    body: "질의를 두 키와 각각 비교한다. 첫 점수는 ln 2, 둘째 점수는 0이다.",
+    note: "점수 · QKᵀ",
   },
   {
     index: "03",
-    role: "Selection",
+    role: "비중",
     name: "Weights A",
-    body: "mask와 softmax를 거쳐 query별로 합이 1인 분포를 만든다.",
-    note: "row-wise softmax",
+    body: "두 점수를 지수 함수에 넣으면 2와 1이다. 합 3으로 나누면 비중은 2/3과 1/3이다.",
+    note: "행별 소프트맥스",
   },
   {
     index: "04",
-    role: "Content",
+    role: "값",
     name: "Values V → Z",
-    body: "선택된 위치의 content를 weight로 섞어 새 representation을 만든다.",
-    note: "output · AV",
+    body: "(3,0)에 2/3를, (0,6)에 1/3을 곱한다. 두 결과 (2,0)과 (0,2)를 더하면 (2,2)다.",
+    note: "출력 · AV = (2,2)",
   },
 ];
 
@@ -36,8 +36,8 @@ export default function AttentionPipelineViz() {
       className="not-prose my-9 overflow-hidden rounded-xl border border-border/75 bg-card"
     >
       <figcaption className="border-b border-border/60 px-4 py-4 sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">Canonical computation</p>
-        <p className="mt-1 font-semibold">Attention은 score 함수 하나가 아니라 선택하고 읽는 전체 경로다</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">어텐션 계산</p>
+        <p className="mt-1 font-semibold">두 위치에 점수를 매긴 뒤 비중을 구해 값을 섞는다</p>
       </figcaption>
       <div className="grid gap-px bg-border/60 md:grid-cols-4">
         {stages.map((stage) => (

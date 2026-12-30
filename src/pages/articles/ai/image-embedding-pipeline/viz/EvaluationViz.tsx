@@ -9,7 +9,7 @@ const NOTES = [
   "색이 비슷한 사진이 먼저 올라온다. 사람 눈에는 가깝다.",
   "과제가 '같은 제품의 다른 각도'라면 색만 닮은 사진은 오답이다.",
   "같은 촬영 세션을 질의와 정답으로 나누면 배경으로 맞혀도 점수가 오른다.",
-  "세션이 겹치지 않게 나누면 점수는 내려가지만 실제 사용과 맞아진다.",
+  "촬영 세션이 겹치는 3번은 평가에서 뺀다. 남은 세 장 중 두 장이 정답이다.",
 ] as const;
 
 const HIT = "#10b981";
@@ -17,15 +17,37 @@ const MISS = "#ef4444";
 const LEAK = "#f59e0b";
 const MUTED = "#94a3b8";
 
+function CompactEvaluation({ grades }: { grades: { label: string; verdict: string }[] }) {
+  return (
+    <div>
+      <p className="mb-2 font-bold">같은 제품을 찾는 검색</p>
+      {grades.map(({ label, verdict }, i) => (
+        <div key={label} className="flex items-center gap-2 border-t border-border py-2">
+          <svg viewBox="0 0 24 24" role="img" aria-label={String(i + 1) + "위"} className="h-6 w-6 shrink-0">
+            <rect x={1} y={1} width={22} height={22} rx={2} fill="currentColor" fillOpacity={0.08} />
+            <text x={12} y={17} fontSize={13} textAnchor="middle" fill="currentColor">{i + 1}</text>
+          </svg>
+          <span className="min-w-0 flex-1 break-keep">{label}</span>
+          <strong className="shrink-0">{verdict}</strong>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function EvaluationViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200, { loop: false, autoPlay: false });
   const step = scenes.active;
   const results = [
     { label: "같은 제품 · 다른 각도", correct: true },
     { label: "색만 비슷한 다른 제품", correct: false },
-    { label: "같은 세션 · 같은 배경", correct: step < 3 },
+    { label: "같은 제품 · 같은 세션", correct: true },
     { label: "같은 제품 · 다른 조명", correct: true },
   ];
+  const grades = results.map(({ label, correct }, i) => ({
+    label,
+    verdict: step === 0 ? "" : step === 2 && i === 2 ? "누출" : step === 3 && i === 2 ? "제외" : correct ? "정답" : "오답",
+  }));
   return (
     <VizFrame
       eyebrow="평가"
@@ -46,7 +68,7 @@ export default function EvaluationViz() {
         <div data-viz-live-only className="flex min-h-[23rem] flex-col justify-center">
           <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <WideSvgViewport>
+          <WideSvgViewport compact={<CompactEvaluation grades={grades} />}>
           <svg viewBox="0 0 480 200" className="mobile-readable-svg w-full max-w-none sm:max-w-2xl">
             <rect x={24} y={44} width={72} height={60} fill="none" stroke={MUTED} strokeWidth={1.25} />
             <text x={60} y={78} textAnchor="middle" fontSize={9} fontWeight={700} fill={MUTED}>
@@ -60,7 +82,7 @@ export default function EvaluationViz() {
               const y = 40 + i * 34;
               const judged = step >= 1;
               const leak = step === 2 && i === 2;
-              const color = !judged ? MUTED : leak ? LEAK : r.correct ? HIT : MISS;
+              const color = !judged || grades[i].verdict === "제외" ? MUTED : leak ? LEAK : r.correct ? HIT : MISS;
               return (
                 <g key={r.label}>
                   <rect x={128} y={y} width={30} height={26} fill={color} fillOpacity={0.2} stroke={color} strokeWidth={1} />
@@ -69,7 +91,7 @@ export default function EvaluationViz() {
                   </text>
                   {judged && (
                     <text x={420} y={y + 17} fontSize={9} fontWeight={700} fill={color}>
-                      {leak ? "누출" : r.correct ? "정답" : "오답"}
+                      {grades[i].verdict}
                     </text>
                   )}
                 </g>
@@ -78,8 +100,8 @@ export default function EvaluationViz() {
             <text x={128} y={190} fontSize={9} fontWeight={700} fill={step === 3 ? HIT : step === 2 ? LEAK : MUTED}>
               {step === 0 && "순위만 보면 잘 동작하는 것처럼 보인다"}
               {step === 1 && "과제 기준으로 채점하면 2번이 오답이다"}
-              {step === 2 && "3번은 배경으로 맞힌 것이라 점수가 부풀려진다"}
-              {step === 3 && "세션 분할 후 점수는 낮지만 실제 사용과 맞는다"}
+              {step === 2 && "3번은 같은 배경만 보고도 맞힐 수 있다"}
+              {step === 3 && "3번을 빼면 세 장 중 두 장이 정답이다"}
             </text>
           </svg>
           </WideSvgViewport>

@@ -10,10 +10,10 @@ const W = 4096;
 const ROWS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
 const SCENES = [
-  { label: "Layer 1", summary: "4,096 token · n 의 1/8", k: 1, note: "첫 layer의 query는 직전 4,096개만 본다. 맨 앞 token의 사실(가정)은 window 밖이라 신호가 오지 않는다." },
-  { label: "Layer 2", summary: "4,096 × 2 = 8,192", k: 2, note: "다음 layer도 직전 4,096개만 보지만, 그 위치들이 앞 layer에서 이미 4,096개씩 본 결과를 담고 있어 범위가 window 하나만큼 더 뻗는다." },
+  { label: "Layer 1", summary: "4,096 token · n 의 1/8", k: 1, note: "첫 층에서 과거로 최대 4,096칸까지 읽는다. 맨 앞에 둔 사실은 이 범위 밖이다(가정)." },
+  { label: "Layer 2", summary: "4,096 × 2 = 8,192", k: 2, note: "다음 층은 이미 과거를 한 번 읽은 위치에서 정보를 받는다. 최대 거리는 4,096칸이 더 늘어난다." },
   { label: "Layer 4", summary: "4,096 × 4 = 16,384", k: 4, note: "4 layer를 지나도 sequence의 절반이다. 맨 앞 사실은 아직 닿지 않는다." },
-  { label: "Layer 8", summary: "4,096 × 8 = 32,768 = n", k: 8, note: "8 layer를 지나야 겨우 32,768 token 전체를 덮고 맨 앞 사실에 닿는다. 그 전 layer에서는 이 사실의 신호를 받지 못한다." },
+  { label: "Layer 8", summary: "4,096 × 8 = 32,768 = n", k: 8, note: "한 층에 과거로 4,096칸씩 닿는다는 가정에서는 8층에서 맨 앞까지 닿는다. 현재 자리까지 합쳐 4,096칸을 읽는 순환 버퍼 예와는 세는 기준이 다르다." },
   { label: "Layer 32", summary: "4,096 × 32 = 131,072", k: 32, note: "32 layer 전부를 지난 이론적 수신 범위는 131,072 token으로, 32K 문맥(32,768)의 4배이다. 그림의 축은 sequence 길이까지만 그렸다." },
 ] as const;
 
@@ -34,7 +34,7 @@ export default function ReceptiveFieldStackViz() {
     <SceneShell
       eyebrow="Sliding-window · layer 쌓기"
       title="layer를 하나 쌓을 때마다 window 하나만큼 더 멀리 닿는다"
-      description="가로축은 n=32,768 token sequence이고 오른쪽 끝이 지금 query이다. 줄 하나가 layer 하나이며, 색칠한 폭이 그 layer까지 쌓았을 때의 이론적 수신 범위(정보가 전달될 수 있는 최대 거리)이다. window는 W=4,096이다."
+      description="길이 32,768인 문맥에서 오른쪽 끝의 질의를 기준으로 삼는다. 한 층이 과거로 W=4,096칸까지 닿는다고 가정한다. 각 줄에서 색칠한 폭은 그 층까지 정보가 이동할 수 있는 최대 거리다."
       ariaLabel="Window 4096 을 layer 1, 2, 4, 8, 32 개 쌓았을 때 수신 범위가 늘어나는 모습"
       scenes={SCENES}
       render={(active) => {

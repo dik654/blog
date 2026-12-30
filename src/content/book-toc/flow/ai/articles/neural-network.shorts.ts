@@ -23,7 +23,7 @@ const SLOTS = [
   { id: "s4", x: C[0], y: R[2] },
 ] as const;
 
-/** 층의 입력(req)에서 시작해 s1→s2→s3→s4로 이어지는 같은 길. 마지막 상자가 이번 장면의 새 요소다. */
+/** 층의 입력(req)에서 시작한다. XOR에서는 s1과 s3이 같은 입력을 받아 s2로 보낸다. 나머지는 순서대로 잇는다. */
 function scene(
   label: string,
   title: string,
@@ -38,7 +38,8 @@ function scene(
   const nodes: ShortNode[] = [{ id: "req", label: "층의 입력", role: reqRole, x: C[0], y: R[0], tone: "accent" }];
   steps.forEach(([l, role, tone], i) => {
     const slot = SLOTS[i];
-    nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (i === steps.length - 1 ? "accent" : "base") });
+    const output = parallel ? slot.id === "s2" : i === steps.length - 1;
+    nodes.push({ id: slot.id, label: l, role, x: slot.x, y: slot.y, tone: tone ?? (output ? "accent" : "base") });
   });
   const edges = parallel
     ? [{ from: "req", to: "s1" }, { from: "req", to: "s3" }, { from: "s1", to: "s2" }, { from: "s3", to: "s2" }]

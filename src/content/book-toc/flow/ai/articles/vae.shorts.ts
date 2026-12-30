@@ -42,7 +42,9 @@ function scene(
     diagram: {
       nodes,
       edges: edges.map(([from, to, o]) => ({ from, to, ...(o?.label ? { label: o.label } : {}), ...(o?.dashed ? { dashed: true } : {}), ...(o?.dir ? { dir: o.dir } : {}) })),
-      pulses: [{ from: pulse[0], to: pulse[1], kind: "payload" as const }],
+      pulses: edges.some(([from, to, opts]) => from === pulse[0] && to === pulse[1] && opts?.dir !== "none")
+        ? [{ from: pulse[0], to: pulse[1], kind: "payload" as const }]
+        : [],
       zoom: ZOOM,
       highlight,
     },
@@ -116,14 +118,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       [
         ["s1", "복원 비용", "약 0.58", [1, 0]],
         ["s2", "KL 비용", "약 0.94", [0, 1]],
-        ["s3", "ELBO loss", "약 1.52", [1, 1], "accent"],
+        ["s3", "학습 손실", "약 1.52", [1, 1], "accent"],
       ],
       [["req", "s1"], ["req", "s2"], ["s1", "s3"], ["s2", "s3"]],
       ["s3"],
       ["s2", "s3"],
       "복원 항은 **설정**에 따라 KL과의 비중이 달라진다",
-      "복원 비용은 −log p(x|z)이고 KL 비용은 posterior가 기준 분포 N(0, I)에서 벗어난 만큼이다. 두 항을 더한 ELBO loss 약 1.52는 ELBO를 최대화하는 대신 그 음수를 최소화하는 값이다. Gaussian 분산 s²를 0.1로 두면 같은 제곱 오차 0.13의 복원 항이 0.65가 되므로 구현이 다르면 숫자를 그대로 비교할 수 없다.",
-      ["복원 비용", "KL 비용", "ELBO loss"],
+      "근사 사후 분포와 기준 분포 N(0, I) 사이의 KL 비용을 구한다. 표본 하나의 복원 비용 약 0.58에 KL 비용 약 0.94를 더한 학습 손실 약 1.52는 −ELBO의 추정값이다. 가우시안 분산을 0.1로 고정하면 상수항을 뺀 복원 비용은 0.13 ÷ (2 × 0.1) = 0.65다.",
+      ["복원 비용", "KL 비용", "학습 손실"],
     ),
     scene(
       "진단",
@@ -137,16 +139,16 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         ["s4", "collapse", "먼저 의심", [0, 2], "warn"],
         ["s5", "IWAE", "K=1이면 ELBO", [1, 2], "accent"],
       ],
-      [["req", "s1"], ["s1", "s2"], ["s2", "s3"], ["s3", "s4"], ["s4", "s5", { dashed: true }]],
+      [["req", "s1"], ["req", "s2"], ["s2", "s3"], ["s3", "s4"], ["s4", "s5", { dashed: true, dir: "none" }]],
       ["s4", "s5"],
       ["s3", "s4"],
       "평균 KL 하나로 확정하지 말고 **축별 값과 교체**를 본다",
-      "A의 KL은 두 축이 (0.40, 0.30)이고 B의 KL은 (0.001, 0.002)이다. B에서 z 교체, 곧 z를 prior sample로 바꿔도 복원이 거의 같다면 collapse를 먼저 의심한다. 작은 rate면 충분한 task도 있으므로 이것만으로 확정하지는 않는다. bound를 더 조이고 싶으면 K개 weight 평균을 쓰는 IWAE를 쓰고 K=1이면 ELBO와 같다.",
+      "A의 KL은 두 축이 (0.40, 0.30)이고 B의 KL은 (0.001, 0.002)이다. B에서 z 교체, 곧 z를 prior sample로 바꿔도 복원이 거의 같다면 collapse를 먼저 의심한다. 작은 rate면 충분한 task도 있으므로 이것만으로 확정하지는 않는다. 별도로 IWAE는 중요도 가중치 K개의 평균에 로그를 취한 뒤 그 기댓값을 하한으로 쓴다. K=1이면 ELBO와 같다.",
       ["A의 KL", "B의 KL", "z 교체", "collapse", "IWAE"],
     ),
     scene(
       "변형",
-      "변형은 prior·codebook·조건·계층 중 하나를 바꾼다",
+      "KL의 비중, 조건, 코드북, 잠재 변수의 계층을 바꾸는 방법을 비교한다",
       "6절 · β-VAE에서 VQ-VAE까지",
       "x=[1,0]",
       [

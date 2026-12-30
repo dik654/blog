@@ -14,7 +14,7 @@ const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "주파수�
 const BUNDLE = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "signal", label: "신호 값", role, x: C[0], y: R[0], tone });
 const ROT = (tone: ShortNode["tone"] = "muted", role = "돌리기를 곱셈으로"): ShortNode => ({ id: "rot", label: "복소수 회전", role, x: C[1], y: R[0], tone });
 const FFT = (tone: ShortNode["tone"] = "muted", role = "회전별 합을 빠르게"): ShortNode => ({ id: "fft", label: "FFT", role, x: C[1], y: R[1], tone });
-const ODE = (tone: ShortNode["tone"] = "muted", role = "변화율로 한 걸음씩"): ShortNode => ({ id: "ode", label: "미분방정식", role, x: C[0], y: R[1], tone });
+const ODE = (tone: ShortNode["tone"] = "muted", role = "변화율로 근사"): ShortNode => ({ id: "ode", label: "미분방정식", role, x: C[0], y: R[1], tone });
 
 export const SIGNAL_MATH_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-signal-math",
@@ -32,7 +32,7 @@ export const SIGNAL_MATH_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "복소수 회전",
-      title: "점 (3,4)를 네 번 돌리면 처음으로 돌아온다",
+      title: "점 (3,4)를 90도씩 네 번 돌리면 처음으로 돌아온다",
       subtitle: "22.1절 · 돌리는 일을 두 숫자의 계산으로 바꾸기",
       diagram: {
         nodes: [BUNDLE("점 (3,4)", "base"), ROT("accent", "X₁=12+16i"), FFT(), ODE()],
@@ -42,7 +42,7 @@ export const SIGNAL_MATH_FLOW_SHORT: ShortExplainerSpec = {
         highlight: ["rot"],
       },
       takeaway: "**복소수 회전**은 점을 돌리는 일을 곱셈 하나로 적는다",
-      narration: "원점에서 오른쪽으로 3, 위로 4인 점을 한 바퀴의 1/4씩 돌리면 (−4,3), (−3,−4), (4,−3)을 지나 네 번째에 (3,4)로 돌아온다. 원점까지 길이 5는 그대로다. 이 돌리기가 i를 곱하는 계산이고, 네 방향 규칙을 되감아 더하면 어느 회전이 얼마나 들어 있는지 X₁=12+16i처럼 골라낼 수 있다.",
+      narration: "점 (3,4)를 원점 주위로 반시계 방향으로 90도씩 돌리면 (−4,3), (−3,−4), (4,−3)을 지나 (3,4)로 돌아온다. 매번 복소수 i를 곱한 결과다. 원점까지의 길이는 5로 같다. 출발점부터 네 점의 방향을 처음에 맞춰 더하면 X₁=12+16i다.",
       mentions: ["복소수", "X₁=12+16i"],
     },
     {
@@ -59,13 +59,13 @@ export const SIGNAL_MATH_FLOW_SHORT: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["fft"],
       },
-      takeaway: "**FFT**는 같은 회전별 합을 짝수·홀수 두 묶음으로 나눠 덜 계산한다",
-      narration: "일정한 간격으로 기록한 네 값 1, 2, 3, 4에 아무것도 안 돌리는 규칙과 한 칸마다 90도, 180도, 270도 돌리는 규칙을 적용하면 (10,0), (−2,2), (−2,0), (−2,−2)가 나오고, 이 네 출력으로 원래 네 값을 되찾는다. 짝수 위치와 홀수 위치의 작은 변환 둘을 먼저 만들어 합과 차이로 합치면 같은 답을 더 적은 계산으로 얻는다.",
+      takeaway: "**FFT**는 짝수 위치와 홀수 위치에서 구한 중간값으로 여러 합을 구한다",
+      narration: "이번에는 일정한 간격으로 얻은 네 값 1, 2, 3, 4를 쓴다. 그대로 더하면 (10,0)이다. 한 칸마다 시계 방향으로 각각 90도, 180도, 270도씩 돌려 더하면 (−2,2), (−2,0), (−2,−2)다. 네 출력으로 원래 네 값을 되찾을 수 있다. FFT는 짝수 위치와 홀수 위치의 변환을 따로 구해 합과 차에 함께 쓴다.",
       mentions: ["FFT", "(10,0)"],
     },
     {
       label: "미분방정식",
-      title: "1에서 한 걸음씩 가면 0.5를 지나 0.25가 된다",
+      title: "0.5초씩 두 번 계산하면 1초 뒤의 근삿값은 0.25다",
       subtitle: "22.3절 · 지금의 변화율로 조금 뒤의 값을 구하기",
       diagram: {
         nodes: [BUNDLE("남은 양 1", "base"), ROT(), FFT(), ODE("accent", "1 → 0.5 → 0.25")],
@@ -74,8 +74,8 @@ export const SIGNAL_MATH_FLOW_SHORT: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["ode"],
       },
-      takeaway: "**미분방정식 풀이**는 변화율에 간격을 곱해 값에 더하는 걸음의 반복이다",
-      narration: "남은 양 1이 현재 양만큼의 속도로 줄어든다면, 0.5초 간격으로 한 걸음 가면 1에서 0.5가 되고 한 걸음 더 가면 0.25다. 1초를 네 걸음으로 나누면 끝값이 연속된 기준에 더 가까워진다. 간격이 너무 크면 줄어들어야 할 값이 오히려 커질 수 있어서 간격도 함께 정해야 한다.",
+      takeaway: "**미분방정식**을 오일러 방법으로 풀 때는 각 구간의 첫 변화율을 쓴다",
+      narration: "이제는 남은 양 1에서 출발한다. 초당 변화율이 현재 양에 마이너스를 붙인 값이라고 하자. 간격을 0.5초로 잡으면 1에서 0.5를 거쳐 0.25가 된다. 네 번으로 나누면 끝값이 약 0.3164로, 정확한 값 약 0.3679에 더 가깝다. 간격이 너무 크면 줄어들어야 할 값의 크기가 커지기도 한다.",
       mentions: ["미분방정식", "0.25"],
     },
   ],

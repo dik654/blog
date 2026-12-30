@@ -3,12 +3,12 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: ComponentBudget.tsx — 부품별 가중치와 나머지 항의 비중 */
-const SCENES = ["부품별 가중치", "학습 대상 항", "activation", "24GB 장치에 놓기"] as const;
+const SCENES = ["부품별 가중치", "학습 대상 항", "activation", "24 GB 장치에 놓기"] as const;
 const NOTES = [
   "예시 구성에서 가중치 합은 약 14.8 GB이고 text encoder 하나가 60%를 넘는다.",
   "어댑터에만 붙는 gradient·master·optimizer state는 약 0.12 GB로 1%가 되지 않는다.",
   "activation은 배치·해상도·프레임에 따라 달라져 계산보다 측정이 빠르다.",
-  "가중치가 먼저 자리를 차지하므로 activation에 남는 여유가 생각보다 적다.",
+  "24 GB에서 가중치 약 14.8 GB와 학습 대상 항 0.12 GB를 빼면 활성값과 작업 공간을 합쳐 약 9.1 GB가 남는다.",
 ] as const;
 
 const DEN = "#6366f1";
@@ -29,6 +29,10 @@ export default function BudgetViz() {
   const scenes = useAnimatedScenes(SCENES.length, 2600);
   const step = scenes.active;
   const scale = 26;
+  const weightGb = PARTS.reduce((sum, part) => sum + part.gb, 0);
+  const trainGb = 0.12;
+  const perGb = 440 / 24;
+  const freeStart = 20 + (weightGb + trainGb) * perGb;
   return (
     <VizFrame
       eyebrow="예산 분해"
@@ -48,7 +52,7 @@ export default function BudgetViz() {
         <div className="flex min-h-0 flex-1 flex-col justify-center">
           <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <svg viewBox="0 0 480 200" className="mt-4 w-full max-w-2xl">
+          <svg viewBox="0 0 480 200" role="img" aria-label={SCENES[step]} className="mt-4 w-full max-w-2xl">
             {step < 3 ? (
               <g>
                 {PARTS.map((p, i) => {
@@ -70,7 +74,7 @@ export default function BudgetViz() {
                     <text x={20} y={174} fontSize={9} fill={AD}>
                       학습 대상 항
                     </text>
-                    <rect x={132} y={160} width={Math.max(2, 0.12 * scale)} height={20} fill={AD} fillOpacity={0.4} stroke={AD} strokeWidth={1} />
+                    <rect x={132} y={160} width={Math.max(2, trainGb * scale)} height={20} fill={AD} fillOpacity={0.4} stroke={AD} strokeWidth={1} />
                     <text x={144} y={174} fontSize={8} fill={AD}>
                       0.12 GB (gradient + master + state)
                     </text>
@@ -90,24 +94,24 @@ export default function BudgetViz() {
                 <rect x={20} y={44} width={440} height={44} fill="none" stroke={MUTED} strokeWidth={1.25} />
                 {(() => {
                   let x = 20;
-                  const px = 440 / 24;
                   return PARTS.map((p) => {
-                    const w = p.gb * px;
+                    const w = p.gb * perGb;
                     const el = (
                       <g key={p.name}>
-                        <rect x={x} y={44} width={Math.max(1, w)} height={44} fill={p.color} fillOpacity={0.3} stroke={p.color} strokeWidth={1} />
+                        <rect x={x} y={44} width={w} height={44} fill={p.color} fillOpacity={0.3} stroke={p.color} strokeWidth={1} />
                       </g>
                     );
                     x += w;
                     return el;
                   });
                 })()}
-                <rect x={20 + 14.79 * (440 / 24)} y={44} width={440 - 14.79 * (440 / 24)} height={44} fill={ACT} fillOpacity={0.08} stroke={ACT} strokeWidth={1.25} strokeDasharray="4 3" />
-                <text x={20 + 14.79 * (440 / 24) + 10} y={70} fontSize={9} fontWeight={700} fill={ACT}>
-                  activation에 남는 여유 약 9 GB
+                <rect x={20 + weightGb * perGb} y={44} width={trainGb * perGb} height={44} fill={AD} />
+                <rect x={freeStart} y={44} width={460 - freeStart} height={44} fill={ACT} fillOpacity={0.08} stroke={ACT} strokeWidth={1.25} strokeDasharray="4 3" />
+                <text x={freeStart + 10} y={70} fontSize={9} fontWeight={700} fill={ACT}>
+                  활성값과 작업 공간 약 9.1 GB
                 </text>
                 <text x={20} y={110} fontSize={9} fill={MUTED}>
-                  가중치 14.8 GB가 먼저 자리를 차지한다
+                  가중치 약 14.8 GB + 학습 대상 항 0.12 GB
                 </text>
                 <text x={20} y={132} fontSize={9} fill={ACT}>
                   배치·해상도·프레임을 올리면 점선 영역부터 넘친다

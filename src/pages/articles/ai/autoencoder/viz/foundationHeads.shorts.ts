@@ -23,7 +23,7 @@ type Beat = readonly [use: number, label: string, title: string, subtitle: strin
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[]): Omit<ShortExplainerSpec, "id"> {
+function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[], separate?: "weights" | "loss"): Omit<ShortExplainerSpec, "id"> {
   let before = 0;
   return {
     tag,
@@ -33,15 +33,25 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
         id: `n${i}`,
         label: l,
         role,
-        x: SLOTS[i].x,
-        y: SLOTS[i].y,
+        x: separate === "weights" && i >= 3 ? C[4 - i] : SLOTS[i].x,
+        y: separate === "weights" && i >= 3 ? R[i - 1] : SLOTS[i].y,
         tone: tone ?? (i === use - 1 ? "accent" : "base"),
       }));
+      // 784→32는 별도 예다. BCE는 MSE를 거치지 않고 원본·예측에서 직접 계산한다.
+      const edges = nodes.slice(1).flatMap((node, i) => {
+        if (i >= 2 && separate === "weights") return [{ from: "size", to: node.id }];
+        const from = i === 2 && separate === "loss" ? "n0" : nodes[i].id;
+        return [{ from, to: node.id }];
+      });
+      if (separate === "weights" && use >= 4) {
+        nodes.push({ id: "size", label: "다른 예", role: "784개를 32개로", x: C[0], y: R[2], tone: "base" });
+      }
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
-        highlight: nodes.slice(before).map((n) => n.id),
+        edges,
+        pulses: edges.filter(({ to }) => to === nodes[use - 1].id)
+          .map((edge) => ({ ...edge, kind: "payload" as const })),
+        highlight: nodes.slice(before, use).map((n) => n.id),
       };
       before = use;
       const text = norm(takeaway + narration);
@@ -52,7 +62,7 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
         diagram,
         takeaway,
         narration,
-        mentions: nodes.slice(use > 2 ? use - 2 : 0).map((n) => n.label).filter((l) => text.includes(norm(l))),
+        mentions: nodes.slice(use > 2 ? use - 2 : 0, use).map((n) => n.label).filter((l) => text.includes(norm(l))),
       };
     }),
   };
@@ -65,10 +75,10 @@ export const BOTTLENECK_HEAD_SHORT: ShortExplainerSpec = { id: "ae-head-bottlene
   ["따로 학습", "2×784×32칸"],
   ["묶은 가중치", "25,088칸 학습"],
 ], [
-  [3, "통로", "128개 좌표 가운데 16개만 decoder에 넘긴다", "2절 · k<n", "**좁은 통로**는 넘기는 좌표를 입력보다 적게 둔다", "입력 좌표가 128개이고 통로가 16개 좌표이면 decoder는 16개만 보고 128개를 만들어야 한다. 좌표 비율은 1/8이다. 하지만 실수 하나의 정밀도와 네트워크의 용량이 남아 있어서 16비트 압축이라고 부르면 안 된다."],
-  [4, "따로", "n=784, k=32이면 두 가중치를 따로 배우는 데 50,176칸이 든다", "2절 · untied weights", "**따로 학습**하면 encoder와 decoder가 각자 784×32칸을 가진다", "n=784, k=32이면 encoder의 W_e와 decoder의 W_d가 각각 784×32칸이라 따로 학습하는 untied 방식은 2×784×32칸이 필요하다. 표현력은 더 크지만 identity로 collapse하거나 overfit할 여지도 커진다."],
-  [5, "묶기", "decoder 가중치를 encoder 가중치의 전치로 묶을 수 있다", "2절 · tied weights", "**묶은 가중치**는 학습할 칸을 절반으로 줄인다", "W_d=W_eᵀ로 묶으면 W_e의 25,088칸만 학습하고 decoder는 그것을 뒤집어 쓴다. 다만 중간에 비선형 활성함수가 있으면 정확한 역함수가 되지는 않는다."],
-]) };
+  [3, "통로", "입력 좌표 128개를 새 좌표 16개로 바꿔 보낸다", "2절 · k<n", "**좁은 통로**에는 입력에서 계산한 좌표 16개만 남는다", "입력 좌표 128개를 받아 인코더가 만든 중간 좌표 16개만 디코더에 보낸다. 좌표 비율은 1/8이다. 각 실수에 쓰는 비트 수는 정하지 않았으니 16비트 압축이라는 뜻은 아니다."],
+  [4, "따로", "n=784, k=32이면 두 가중치를 따로 배우는 데 50,176칸이 든다", "2절 · 별도 예에서 가중치 행렬 두 개를 센다", "**따로 학습**하면 encoder와 decoder가 각자 784×32칸을 가진다", "이번에는 입력 크기 n=784, 중간 크기 k=32로 바꾼다. 인코더의 W_e와 디코더의 W_d는 각각 784×32칸이다. 두 행렬을 따로 학습하면 모두 2×784×32=50,176칸이다. 표현할 수 있는 범위가 넓어지지만 입력을 그대로 베끼거나 훈련 자료에만 맞출 수도 있다."],
+  [5, "묶기", "두 행렬을 서로 전치한 형태로 묶으면 25,088개만 학습한다", "2절 · tied weights", "**묶은 가중치**는 이 예에서 따로 배울 때의 절반이다", "같은 784개와 32개를 잇는 두 행렬을 W_d=W_eᵀ로 묶는다. W_e의 25,088개만 학습하고 복원할 때는 행과 열을 바꿔 쓴다. 행렬을 전치했다고 원래 변환의 정확한 역함수가 되는 것은 아니다."],
+], "weights") };
 
 export const RECONSTRUCTION_HEAD_SHORT: ShortExplainerSpec = { id: "ae-head-reconstruction", ...head("복원 오차", "원본과 복원의 차이는 어떻게 한 점수가 될까?", [
   ["원본과 복원", "x와 x̂의 네 자리"],
@@ -78,9 +88,9 @@ export const RECONSTRUCTION_HEAD_SHORT: ShortExplainerSpec = { id: "ae-head-reco
   ["큰 벌점", "0.1이면 2.303", "warn"],
 ], [
   [3, "MSE", "같은 자리의 차이를 제곱해 평균하면 점수 하나가 된다", "3절 · [1.0, 0.0, 0.8, 0.2]와 [0.9, 0.1, 0.9, 0.1]", "**MSE**는 제곱 오차를 평균한 점수이다", "원본 [1.0, 0.0, 0.8, 0.2]와 복원 [0.9, 0.1, 0.9, 0.1]은 자리마다 0.1씩 어긋난다. 부호가 서로 지워지지 않게 제곱하면 제곱 오차는 네 자리 모두 0.01이고, 평균인 MSE도 0.01이다."],
-  [4, "BCE", "좌표를 0과 1 사이 확률로 읽으면 BCE를 쓴다", "3절 · MSE와 다른 가정", "**BCE**는 좌표 하나하나를 확률로 보고 벌점을 준다", "좌표를 0과 1 사이 확률로 읽으면 BCE를 쓴다. 이때 decoder의 예측이 항상 0과 1 사이에 있어야 하므로 마지막 층에 sigmoid가 필요하고, MSE에는 이런 제약이 없다."],
-  [5, "벌점", "정답이 1인데 0 쪽을 예측하면 BCE가 훨씬 크다", "3절 · 실제 값 1인 좌표 하나", "**큰 벌점**은 BCE가 반대 극단에서 끝없이 커지기 때문에 생긴다", "실제 값이 1인 좌표에서 예측이 0.9이면 제곱 오차는 0.01, BCE는 0.105이다. 예측이 0.1이면 제곱 오차는 0.81이고 BCE는 2.303이다. 제곱 오차는 예측이 0에 다가가도 1을 넘지 않지만 BCE는 끝없이 커진다."],
-]) };
+  [4, "BCE", "좌표를 0과 1 사이 확률로 읽으면 BCE를 쓴다", "3절 · MSE와 다른 가정", "**BCE**는 좌표 하나하나를 확률로 보고 벌점을 준다", "좌표의 값을 확률로 해석하는 예에서는 BCE로 오차를 잴 수 있다. 디코더 마지막에 시그모이드를 적용해 0과 1 사이의 예측 확률을 얻는다. MSE를 구할 때는 예측값을 이 구간으로 제한할 필요가 없다."],
+  [5, "벌점", "정답이 1인데 0 쪽을 예측하면 BCE가 훨씬 크다", "3절 · 실제 값 1인 좌표 하나", "**큰 벌점**은 BCE가 반대 극단에서 끝없이 커지기 때문에 생긴다", "실제 값이 1인 좌표 하나를 보자. 예측 확률이 0.9이면 제곱 오차는 0.01, BCE는 약 0.105다. 예측이 0.1이면 제곱 오차는 0.81이고 BCE는 약 2.303이다. 0과 1 사이의 예측이 0에 가까워질 때 제곱 오차는 1을 넘지 않지만 BCE는 끝없이 커진다."],
+], "loss") };
 
 export const EVALUATION_HEAD_SHORT: ShortExplainerSpec = { id: "ae-head-evaluation", ...head("복원과 표현", "복원이 잘 되면 표현도 쓸모 있을까?", [
   ["훈련 복원", "오차가 거의 0"],

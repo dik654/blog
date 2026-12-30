@@ -1,7 +1,7 @@
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 import { branchSteps } from "../../shared/branchShortSteps.ts";
 
-/** #depth-attention 절 머리: query·key 점수 → 비율 → value 합. 비율 [0.5, 0.3, 0.2]는 본문 예다. */
+/** #depth-attention 절 머리: query·key 점수 → 비율 → value 가중합. 비율 [0.5, 0.3, 0.2]는 본문 예다. */
 export const KDR_ATTENTION: ShortExplainerSpec = {
   id: "kdr-attention",
   tag: "2절 층 고르기",
@@ -31,7 +31,7 @@ export const KDR_ATTENTION: ShortExplainerSpec = {
       label: "합치기",
       title: "value를 비율대로 더해 이번 층의 입력을 만든다",
       subtitle: "직전 상태 하나를 대신한다",
-      add: [["mix", "층 입력", "value의 합", 1, 2, "store"]],
+      add: [["mix", "층 입력", "value의 가중합", 1, 2, "store"]],
       link: [["weight", "mix"]],
       focus: ["mix"],
       takeaway: "**층 입력**은 앞선 value의 가중합이다",

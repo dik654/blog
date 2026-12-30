@@ -19,7 +19,7 @@ export default function CellArchitecture() {
       </div>
       <OutputReadViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <p><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html" target="_blank" rel="noreferrer">PyTorch LSTM 공식 문서</a>는 output과 마지막 <code>(h_n, c_n)</code>을 별도로 반환한다. 모든 step의 output이 필요한 sequence labeling과 마지막 state만 forecast head에 넘기는 many-to-one 구성을 구분해야 한다. Bidirectional output은 sequence의 뒤쪽까지 읽으므로 미래가 없는 online forecasting에 그대로 쓰면 leakage가 된다.</p>
+        <p><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html" target="_blank" rel="noreferrer">PyTorch LSTM 공식 문서</a>는 output과 마지막 <code>(h_n, c_n)</code>을 별도로 반환한다. 모든 step의 output이 필요한 sequence labeling과 마지막 state만 forecast head에 넘기는 many-to-one 구성을 구분해야 한다. 양방향 LSTM으로 시점 k를 읽을 때 k 뒤의 관측까지 섞이면 k 시점의 온라인 예측에서 미래 정보가 샌다. 예측 시점까지 관측한 입력 구간 안에서만 양방향으로 읽는 경우와 구분한다.</p>
       </div>
       <div id="paper-pytorch-lstm" className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4">
         <p className="text-xs font-bold text-primary">공식 문서 읽기 · Tensor와 state shape</p>

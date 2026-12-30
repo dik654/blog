@@ -59,7 +59,7 @@ export default function ProbeWindowViz() {
         const sx = (sec: number) => LEFT + (sec / scene.max) * AXIS_W;
         const fine = scene.max > 100;
         return (
-          <svg viewBox={`0 0 ${W} 140`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
+          <svg viewBox={`0 0 ${W} 148`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
             <text x={0} y={CHECK_Y + 12} fontSize={11} fontWeight={700} className="fill-foreground">{scene.probe}</text>
             {scene.checks.map(([time, mark], index) => {
               const color = mark === "fail" ? "#b91c1c" : "#16a34a";

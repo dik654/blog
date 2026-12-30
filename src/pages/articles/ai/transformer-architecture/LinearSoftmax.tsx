@@ -27,11 +27,11 @@ export default function LinearSoftmax() {
           바꾸는 decoding policy이다.
         </p>
         <p>
-          Input IDs가 <code>[BOS, 나는, 간다]</code>라면 next-token target은 한 칸
-          이동한 <code>[나는, 간다, EOS]</code>다. Causal attention mask는 각 위치가
-          미래 input을 읽지 못하게 하고, loss mask는 prompt·padding처럼 채점하지
-          않을 target을 제외한다. 두 mask는 shape가 비슷해도 서로 다른 질문에
-          답한다.
+          이번에는 채점할 입력을 <code>[BOS, 나는, 간다]</code>로 바꾼다. 한 칸씩 옮긴 정답은{" "}
+          <code>[나는, 간다, EOS]</code>다. 인과 마스크는 각 위치가 미래의 입력을 읽지 못하게 한다.
+          손실 마스크는 프롬프트와 패딩처럼 채점할 필요가 없는 위치를 제외한다.
+          두 마스크의 모양이 비슷해도 어느 위치를 읽을지와
+          어느 위치에서 점수를 매길지는 따로 정한다.
         </p>
       </div>
 

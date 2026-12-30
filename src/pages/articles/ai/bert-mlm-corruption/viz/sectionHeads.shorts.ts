@@ -4,7 +4,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 절 머리 그림 2개: overview(1절)와 boundary(4절). corruption과 objective는 절 안의 NestedSplitViz·AlignedTensorsViz가
  * 이미 h2 바로 아래에서 절 전체의 흐름을 보인다.
- * 같은 길(왼쪽 위 → 오른쪽 위 → 오른쪽 아래 → 왼쪽 아래 → …)에 상자를 하나씩 더해 가는 형식이다.
+ * 개요는 모델이 읽는 입력과 원래 정답을 나눠 그린다.
  * 값은 모두 본문에 있는 것이다: 약 15%, 10,000 토큰에서 기대 1,500개, 80·10·10, 1,200·150·150.
  */
 const SLOTS = [
@@ -22,7 +22,7 @@ type Beat = readonly [use: number, label: string, title: string, subtitle: strin
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 
-function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[]): Omit<ShortExplainerSpec, "id"> {
+function head(tag: string, question: string, items: readonly Item[], beats: readonly Beat[], separate = false): Omit<ShortExplainerSpec, "id"> {
   let before = 0;
   return {
     tag,
@@ -36,10 +36,15 @@ function head(tag: string, question: string, items: readonly Item[], beats: read
         y: SLOTS[i].y,
         tone: tone ?? (i === use - 1 ? "accent" : "base"),
       }));
+      // 정답은 오염된 입력에서 추출하지 않고 원래 토큰 줄에서 가져온다.
+      const links = separate
+        ? [[0, 1], [1, 2], [0, 3], [2, 4], [3, 4]]
+        : nodes.slice(1).map((_, i) => [i, i + 1]);
+      const edges = links.filter(([, to]) => to < use).map(([from, to]) => ({ from: nodes[from].id, to: nodes[to].id }));
       const diagram: ShortDiagram = {
         nodes,
-        edges: nodes.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` })),
-        pulses: [{ from: `n${use - 2}`, to: `n${use - 1}`, kind: "payload" }],
+        edges,
+        pulses: edges.filter(({ to }) => to === nodes[use - 1].id).map((edge) => ({ ...edge, kind: "payload" })),
         highlight: nodes.slice(before).map((n) => n.id),
       };
       before = use;
@@ -64,10 +69,10 @@ export const OVERVIEW_HEAD_SHORT: ShortExplainerSpec = { id: "mlm-head-overview"
   ["원래 정답", "오염 전 ID"],
   ["손실 위치", "M에서만"],
 ], [
-  [3, "입력", "모델이 볼 입력은 선택된 위치만 바뀐다", "1절 · 선택 집합과 오염 입력", "**선택 집합 M**의 위치만 **오염 입력 x̃**로 바뀐다", "토큰 줄의 실제 토큰 위치 중 예측 문제로 낼 약 15%가 선택 집합 M이고, 10,000 토큰이면 기대 1,500개다. M의 위치를 80%는 MASK, 10%는 random, 10%는 그대로 보여 준 시퀀스가 오염 입력 x̃이다."],
+  [3, "입력", "선택된 위치에서만 입력을 바꿀 수 있다", "1절 · 선택 집합과 오염 입력", "**오염 입력 x̃**에서도 **선택 집합 M**의 일부는 그대로 둔다", "토큰 줄의 실제 토큰 위치 중 예측 문제로 낼 약 15%가 선택 집합 M이고, 10,000 토큰이면 기대 1,500개다. M의 위치를 80%는 MASK, 10%는 random, 10%는 그대로 보여 준 시퀀스가 오염 입력 x̃이다."],
   [4, "정답", "정답은 어느 방식이든 오염 전 ID이다", "1절 · 원래 정답", "**원래 정답**은 방식과 무관하게 오염 전 ID다", "입력이 random 토큰으로 바뀌어도 정답은 오염 전 어휘 ID다. 정답 토큰을 그대로 두면 양쪽 문맥이 그 위치를 복사할 수 있어서 오염 입력과 정답을 따로 둔다."],
   [5, "손실", "손실은 선택 위치에만 붙는다", "1절 · 손실 위치", "**손실 위치**는 선택된 M뿐이다", "모델은 오염 입력 전체를 읽지만 범주형 NLL은 선택된 위치에서만 계산한다. PAD와 특수 토큰은 선택과 손실에서 제외한다."],
-]) };
+], true) };
 
 export const BOUNDARY_HEAD_SHORT: ShortExplainerSpec = { id: "mlm-head-boundary", ...head("MLM 기록", "원 논문의 값과 실제 학습 recipe는 어디서 달라질까?", [
   ["원 BERT 값", "15%·80·10·10"],

@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #loss — L_aux = αN Σ f_i·P_i 의 worked example.
  * N=8, k=2, T=1,024 → slot 2,048. 균등: f=P=0.125, Σ=0.125, L=0.01.
- * 쏠림: e0 614 slot(f≈0.300), P0=0.22. 나머지 일곱은 남은 1,434 slot과 확률 0.78을
+ * 쏠림: e0 614 slot(f≈0.300), P0=0.22. 나머지 일곱은 1,434 slot의 평균을 그리고 확률 0.78을
  * 똑같이 나눈다고 가정 → f≈0.100, P≈0.111. Σ≈0.066+0.078=0.144, L≈0.0115.
  * 벌점을 P_i로 미분하면 αN·f_i → e0 0.024, 나머지 0.008.
  */
@@ -27,12 +27,12 @@ const SCENES = [
   {
     label: "완전히 균등할 때",
     summary: "L = 0.0100",
-    note: "f_i=P_i=0.125면 곱의 합은 1/N=0.125이고, L_aux=0.01이 이 벌점의 최솟값이다.",
+    note: "f_i=P_i=0.125면 곱의 합은 1/N=0.125이고, 비교 기준이 되는 벌점은 L_aux=0.01이다.",
   },
   {
     label: "e0이 614 slot을 받을 때",
     summary: "L ≈ 0.0115",
-    note: "e1~e7이 남은 slot과 확률을 똑같이 나누면(가정) L_aux≈0.0115로 최솟값보다 약 15% 크다.",
+    note: "e1~e7의 배정량을 평균으로 표시하고 남은 확률을 균등하게 나누면 L_aux≈0.0115로 균등할 때보다 약 15% 크다.",
   },
   {
     label: "벌점이 미는 방향",
@@ -57,7 +57,7 @@ export default function LossProductViz() {
       eyebrow="Load balancing loss · worked example"
       title="배정 비율 f와 평균 확률 P를 expert마다 곱해 더하면 쏠림이 숫자로 드러난다"
       description="기둥 하나가 expert 하나다. 짙은 막대는 slot 배정 비율 f_i(top-k로 센 몫), 옅은 막대는 전체 token에 대해 평균한 softmax 확률 P_i다. 벌점은 L_aux = α·N·Σ f_i·P_i이고, α는 벌점 강도다. N=8, k=2, T=1,024, α=0.01은 본문 예시 값이다."
-      note="쏠림 장면에서 e1~e7이 남은 slot과 확률을 똑같이 나눈다는 부분은 그림을 위한 가정이다. 본문은 e0의 f와 P만 정한다."
+      note="쏠림 장면에서 e1~e7의 막대는 남은 1,434건을 일곱 전문가로 나눈 평균 배정량을 나타낸다. 평균 확률은 각각 0.78 ÷ 7로 가정한다."
       ariaLabel="expert별 f와 P의 곱을 더해 load balancing loss를 계산하는 세 장면"
       scenes={SCENES}
       render={(active) => {
