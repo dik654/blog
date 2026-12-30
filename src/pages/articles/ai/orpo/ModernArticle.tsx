@@ -18,7 +18,7 @@ export default function ModernArticle() {
         parentLabel="선택한 응답의 토큰을 낼 확률을 높이는 SFT"
       />
       <section id="overview" className="scroll-mt-20 space-y-7">
-        <header className="space-y-3"><p className="text-sm font-semibold text-primary">Chosen을 따라가는 힘과 rejected에서 멀어지는 힘</p><h2 className="text-3xl font-bold tracking-tight">ORPO는 모범 응답을 따라 하면서 어떤 응답을 더 선호하는지도 배운다</h2></header>
+        <h2 className="text-xl font-bold tracking-tight sm:text-3xl">ORPO는 모범 응답을 따라 하면서 어떤 응답을 더 선호하는지도 배운다</h2>
         <AlignmentPipelineViz mode="orpo" />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8"><strong>SFT term</strong>은 chosen response의 token likelihood를 높인다. 그런데 chosen을 모방하기만 해서는 같은 prompt의 rejected response를 명시적으로 낮추지는 않는다. ORPO가 여기에 <strong>odds-ratio preference term</strong>을 더해 두 response의 상대 간격을 벌리는 이유다.</p>

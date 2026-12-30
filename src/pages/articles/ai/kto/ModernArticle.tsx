@@ -18,7 +18,7 @@ export default function ModernArticle() {
         parentLabel="같은 질문에 답한 두 응답을 비교하는 DPO"
       />
       <section id="overview" className="scroll-mt-20 space-y-7">
-        <header className="space-y-3"><p className="text-sm font-semibold text-primary">한 response에 붙은 좋아요 하나부터</p><h2 className="text-3xl font-bold tracking-tight">KTO는 응답을 짝짓지 않고 좋아요와 싫어요를 기준점 양쪽에서 학습한다</h2></header>
+        <h2 className="text-xl font-bold tracking-tight sm:text-3xl">KTO는 응답을 짝짓지 않고 좋아요와 싫어요를 기준점 양쪽에서 학습한다</h2>
         <AlignmentPipelineViz mode="kto" />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8"><strong>Binary feedback</strong>은 response 하나에 desirable이나 undesirable label을 붙인 기록이다. 같은 prompt의 두 답이 함께 있어야 하는 pairwise preference와는 생김새가 다르다.</p>

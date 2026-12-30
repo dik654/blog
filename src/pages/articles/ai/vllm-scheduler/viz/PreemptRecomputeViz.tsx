@@ -9,6 +9,7 @@ import VizFrame from "@/components/viz/VizFrame";
  * 위 줄은 P의 입력 12칸, 아래 줄은 GPU KV 칸 12개(설명용 크기)다.
  */
 const INPUT = 12;
+const TOKEN_GAP_REM = 0.25;
 const POOL = 12;
 
 type Tok = "todo" | "done" | "hit" | "redo" | "new";
@@ -104,6 +105,9 @@ export default function PreemptRecomputeViz() {
   const scenes = useAnimatedScenes(SCENES.length, 4400);
   const scene = SCENES[scenes.active];
   const reduced = scenes.reducedMotion;
+  // 안쪽 경계는 두 칸 사이의 중앙, 0과 12는 첫 칸과 끝 칸의 바깥선에 놓는다.
+  const fraction = scene.counter / INPUT;
+  const gapOffset = fraction === 0 || fraction === 1 ? 0 : (fraction - 0.5) * TOKEN_GAP_REM;
   const cells: Cell[] = [
     ...Array<Cell>(scene.pool.P).fill("P"),
     ...Array<Cell>(scene.pool.Q).fill("Q"),
@@ -135,7 +139,7 @@ export default function PreemptRecomputeViz() {
           </div>
 
           <p className="mt-3 text-[11px] font-bold text-muted-foreground">P의 입력 12 token</p>
-          <div className="mt-1 grid grid-cols-12 gap-1">
+          <div className="mt-1 grid grid-cols-12" style={{ gap: TOKEN_GAP_REM + "rem" }}>
             {scene.tokens.map((t, i) => (
               <motion.span
                 key={`${i}-${t}`}
@@ -151,12 +155,13 @@ export default function PreemptRecomputeViz() {
           {/* 계산 위치 표시줄: num_computed_tokens */}
           <div className="relative mt-1 h-5">
             <motion.span
-              className="absolute top-0 -translate-x-1/2 font-mono text-[10px] font-bold text-[#2563eb]"
+              className="absolute top-0 flex -translate-x-1/2 flex-col items-center font-mono text-[11px] font-bold leading-tight text-[#1d4ed8]"
               initial={false}
-              animate={{ left: `${(scene.counter / INPUT) * 100}%` }}
+              animate={{ left: `calc(${fraction * 100}% + ${gapOffset}rem)` }}
               transition={{ duration: reduced ? 0 : 0.5 }}
             >
-              ▲{scene.counter}
+              <span aria-hidden="true" className="size-0 border-x-[5px] border-b-[6px] border-x-transparent" />
+              <span>{scene.counter}</span>
             </motion.span>
           </div>
 

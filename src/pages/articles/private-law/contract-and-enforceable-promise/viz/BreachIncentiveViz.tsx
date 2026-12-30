@@ -18,9 +18,9 @@ const DAMAGES = [100, 60, 150] as const;
 const SAMPLE = [130, 80, 130] as const;
 const MAXC = 200;
 
-const OK = "#10b981";
-const WARN = "#ef4444";
-const ACCENT = "#6366f1";
+const OK = "#047857";
+const WARN = "#b91c1c";
+const ACCENT = "#4338ca";
 
 const NOTES = [
   `배상액을 상대의 이익과 같은 ${DAMAGES[0]}으로 두면, 파기하는 쪽은 이행 비용이 ${DAMAGES[0]}을 넘을 때만 파기한다. 사회적으로 파기가 나은 조건도 이행 비용이 ${V}을 넘는 것이어서 두 경계가 정확히 겹친다.`,
@@ -36,8 +36,8 @@ function Row({ label, from, color }: { label: string; from: number; color: strin
   return (
     <div>
       <p className="text-sm font-bold" style={{ color }}>{label}</p>
-      <div className="relative mt-1 h-4 rounded-sm bg-muted/40">
-        <div className="absolute inset-y-0 right-0 rounded-sm" style={{ left: pct(from), backgroundColor: color, opacity: 0.45 }} />
+      <div className="relative mt-0.5 h-3 rounded-sm bg-muted sm:mt-1 sm:h-4">
+        <div className="absolute inset-y-0 right-0 rounded-sm" style={{ left: pct(from), backgroundColor: color, opacity: 0.85 }} />
       </div>
     </div>
   );
@@ -50,21 +50,29 @@ function Case({ i }: { i: 0 | 1 | 2 }) {
   const shouldBreach = c > V;
   const aligned = breaches === shouldBreach;
   return (
-    <div className="min-w-0 space-y-3">
+    <div className="min-w-0 space-y-2 sm:space-y-3">
       <Row label={`어기는 쪽: 비용이 배상 ${d}을 넘으면 파기`} from={d} color={WARN} />
       <Row label={`사회: 비용이 상대 이익 ${V}을 넘으면 파기가 나음`} from={V} color={OK} />
       <div>
-        <div className="relative h-6">
-          <span className="absolute -translate-x-1/2 whitespace-nowrap text-sm font-bold" style={{ left: pct(c), color: ACCENT }}>
-            ▼ 사례 {c}
+        <div className="relative h-8">
+          <span
+            className="absolute bottom-0 flex -translate-x-1/2 flex-col items-center whitespace-nowrap text-sm font-bold leading-tight"
+            style={{ left: pct(c), color: ACCENT }}
+          >
+            사례 {c}
+            <span aria-hidden="true" className="size-0 border-x-[0.35rem] border-t-[0.4rem] border-x-transparent" />
           </span>
         </div>
-        <div className="flex justify-between border-t pt-1 text-xs text-muted-foreground">
-          <span>0</span>
-          <span>50</span>
-          <span>100</span>
-          <span>150</span>
-          <span>200</span>
+        <div className="relative h-6 border-t border-muted-foreground pt-1 text-xs tabular-nums text-muted-foreground">
+          {[0, 50, 100, 150, MAXC].map((cost) => (
+            <span
+              key={cost}
+              className="absolute -translate-x-1/2 first:translate-x-0 last:-translate-x-full"
+              style={{ left: pct(cost) }}
+            >
+              {cost}
+            </span>
+          ))}
         </div>
         <p className="mt-1 text-right text-xs text-muted-foreground">이행 비용</p>
       </div>
@@ -129,7 +137,7 @@ export default function BreachIncentiveViz() {
         />
         <StableSceneStack
           active={scenes.active}
-          className="mt-4"
+          className="mt-2 sm:mt-4"
           scenes={SCENES.map((title, i) =>
             i < 3 ? <Case key={title} i={i as 0 | 1 | 2} /> : <Summary key={title} />
           )}

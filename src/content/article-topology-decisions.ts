@@ -760,9 +760,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/vllm-scheduler": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-06",
-    "rationale": "한 번의 GPU 실행에 들어갈 후보를 같은 예산5 안에서 고르고 부족한 자원을 되돌리는 경로를 따라갑니다. 공정성과 CPU/GPU 중첩은 이 반복을 여러 번 운영할 때의 별도 측정 조건으로 붙어 있으므로 하나의 스케줄링 문제로 유지합니다.",
-    "sharedGate": "실행중출력1·1 뒤남은3을입력12에배정하여상한4라도실제4조각이되는것을검산하고선점재계산·큐재삽입·VTC절대차이한계의 단위를 구분합니다."
+    "reviewedAt": "2026-12-31",
+    "rationale": "한 번의 GPU 실행에 넣을 요청을 고르고, 공간이 모자라면 계산한 기록을 비우고, 다시 시작할 때 쓸 수 있는 기록을 확인한다. 공정성과 CPU·GPU 작업의 중첩도 같은 배정을 여러 번 반복할 때 측정하므로 한 글에서 다룬다.",
+    "sharedGate": "예산 5개에서 두 요청에 1개씩 배정하면 3개가 남는다. 입력 12개를 매번 3개씩 받으면 상한이 4개여도 네 번이 걸린다. 선점 뒤에는 이전에 계산한 8개에서 재사용한 3개를 빼서 5개를 다시 계산하는지 확인한다. 대기열에 돌아갈 때의 순서와 VTC 차이의 단위도 구분한다."
   },
   "ai/xml-prompting": {
     action: "keep",
@@ -6380,7 +6380,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/vae": "7f1837049a115e1d",
   "ai/vllm-paged-attention": "860ff550a249df63",
   "ai/vllm-spec-decode": "be5dc98899b5de29",
-  "ai/vllm-scheduler": "a375a79249675a7c",
+  "ai/vllm-scheduler": "c0214259c073436b",
   "ai/retrieval-ranking-funnel": "2963fedddaee188d",
   "ai/query-transformation-and-adaptive-retrieval": "5572eb498efc004c",
   "ai/rag-context-assembly-and-evaluation": "c9f3d3ab330d5cce",

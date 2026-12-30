@@ -18,10 +18,7 @@ export default function ModernArticle() {
         parentLabel="선택한 응답과 선택하지 않은 응답이 나타내는 것"
       />
       <section id="overview" className="scroll-mt-20 space-y-7">
-        <header className="space-y-3">
-          <p className="text-sm font-semibold text-primary">원칙 하나를 초안 하나에 적용하는 장면부터</p>
-          <h2 className="text-3xl font-bold tracking-tight">Constitutional AI에서 AI는 어떤 기준으로 응답을 판단할까?</h2>
-        </header>
+        <h2 className="text-xl font-bold tracking-tight sm:text-3xl">Constitutional AI에서 AI는 어떤 기준으로 응답을 판단할까?</h2>
         <AlignmentPipelineViz mode="cai" />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8"><strong>Constitution</strong>은 모델 응답을 critique·revise·judge할 때 들이대는 자연어 원칙 목록이다. 이를테면 “확실하지 않은 사실을 꾸미지 말 것”이라는 원칙은 초안의 위반을 찾는 질문이면서 고칠 방향이기도 하다.</p>

@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 
 type Mode = "dpo" | "cai" | "orpo" | "kto";
 
@@ -21,33 +22,33 @@ const FLOWS: Record<Mode, { eyebrow: string; question: string; stages: Stage[] }
     ],
   },
   cai: {
-    eyebrow: "Constitutional AI · 원칙에서 검증 가능한 feedback까지",
-    question: "자연어 원칙은 어떻게 critique와 preference signal로 이어질까?",
+    eyebrow: "Constitutional AI · 원칙 적용",
+    question: "원칙에 따라 초안을 어떻게 고치고 검증할까?",
     stages: [
-      { short: "RULE", title: "Constitution", detail: "허용·금지·충돌 우선순위를 기록", shape: "document" },
-      { short: "LOOK", title: "Critique", detail: "초안이 위반한 원칙과 이유를 찾음", shape: "gate" },
-      { short: "FIX", title: "Revision", detail: "지적한 위반을 고친 새 response", shape: "model" },
-      { short: "CHECK", title: "AI + human audit", detail: "Judge 편향과 원칙 누락을 독립 검증", shape: "pair" },
+      { short: "원칙", title: "기준 정하기", detail: "지킬 원칙과 충돌할 때의 우선순위를 정한다.", shape: "document" },
+      { short: "검토", title: "문제 찾기", detail: "초안에서 원칙을 어긴 부분과 그 이유를 짚는다.", shape: "gate" },
+      { short: "수정", title: "답 다시 쓰기", detail: "지적한 부분을 고쳐 새 응답을 만든다.", shape: "model" },
+      { short: "검증", title: "평가 대조", detail: "사람과 AI의 판단을 견줘 편향과 누락을 찾는다.", shape: "pair" },
     ],
   },
   orpo: {
-    eyebrow: "ORPO · imitation과 preference separation을 한 stage에",
-    question: "Chosen을 배우는 일과 rejected에서 멀어지는 일은 어떻게 함께 할까?",
+    eyebrow: "ORPO · 한 번의 학습",
+    question: "고른 답을 따라 쓰며 두 답의 차이를 어떻게 키울까?",
     stages: [
-      { short: "PAIR", title: "Chosen · rejected", detail: "같은 prompt의 preference pair", shape: "pair" },
-      { short: "IMITATE", title: "Chosen NLL", detail: "Chosen token likelihood를 높임", shape: "model" },
-      { short: "SEPARATE", title: "Odds ratio", detail: "Chosen odds와 rejected odds를 벌림", shape: "gate" },
-      { short: "VERIFY", title: "Single-stage audit", detail: "절감량과 quality regression을 함께 측정", shape: "document" },
+      { short: "응답 쌍", title: "두 답 비교", detail: "같은 질문에서 고른 답과 고르지 않은 답을 짝짓는다.", shape: "pair" },
+      { short: "모방", title: "고른 답 모방", detail: "고른 답의 토큰을 낼 확률을 높인다.", shape: "model" },
+      { short: "선호", title: "오즈 비교", detail: "고른 답의 오즈가 다른 답보다 더 커지도록 학습한다.", shape: "gate" },
+      { short: "검증", title: "비용과 품질", detail: "얼마나 절약했는지, 답의 품질이 떨어졌는지 살핀다.", shape: "document" },
     ],
   },
   kto: {
-    eyebrow: "KTO · 짝 없는 feedback에서 비대칭 utility까지",
-    question: "서로 짝지어지지 않은 좋아요·싫어요는 어떻게 학습할까?",
+    eyebrow: "KTO · 응답별 평가",
+    question: "응답을 짝짓지 않고 좋아요와 싫어요를 어떻게 배울까?",
     stages: [
-      { short: "+ / −", title: "Binary label", detail: "Response별 desirable·undesirable 기록", shape: "document" },
-      { short: "BASE", title: "KL reference point", detail: "Policy가 reference에서 이동한 기준점", shape: "model" },
-      { short: "GAIN", title: "Asymmetric utility", detail: "좋은 답은 위로, 나쁜 답은 아래로 이동", shape: "gate" },
-      { short: "BIAS", title: "Log audit", detail: "노출·무응답·class imbalance를 분리", shape: "pair" },
+      { short: "평가", title: "두 가지 평가", detail: "각 응답에 좋아요나 싫어요를 기록한다.", shape: "document" },
+      { short: "기준", title: "KL 기준점", detail: "학습 중인 모델이 기준 모델에서 얼마나 멀어졌는지 잰다.", shape: "model" },
+      { short: "학습", title: "평가 반영", detail: "좋은 답은 기준점 위로, 나쁜 답은 아래로 옮긴다.", shape: "gate" },
+      { short: "점검", title: "기록 점검", detail: "노출 횟수, 무응답, 평가별 표본 수를 따로 살핀다.", shape: "pair" },
     ],
   },
 };
@@ -86,62 +87,68 @@ function AlignmentPipeline({ mode }: { mode: Mode }) {
   const [active, setActive] = useState(0);
   const last = flow.stages.length - 1;
   const activeStage = flow.stages[active];
-  const instructions = useMemo(() => "좌우 방향키 또는 스페이스바로 다음 단계를 볼 수 있다.", []);
-
-  function move(delta: number) {
-    setActive((current) => (current + delta + flow.stages.length) % flow.stages.length);
-  }
+  const instructions = "단계를 누르거나 ← → 키로 이동한다.";
 
   return (
     <figure
       data-viz="alignment-method-pipeline"
-      className="not-prose my-8 overflow-hidden rounded-2xl border border-border bg-card"
+      className="not-prose my-4 sm:my-8 overflow-hidden rounded-2xl border border-border bg-card"
       tabIndex={0}
       onKeyDown={(event) => {
-        if (event.key === "ArrowRight" || event.key === " " || event.key === "Enter") {
-          event.preventDefault();
-          move(1);
-        }
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          move(-1);
-        }
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const button = event.target instanceof Element ? event.target.closest("button") : null;
+        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        // 단추의 Enter와 스페이스바는 브라우저의 기본 클릭 동작을 유지한다.
+        if (!step && (button || (event.key !== " " && event.key !== "Enter"))) return;
+        event.preventDefault();
+        const buttons = button?.closest("[data-stage-buttons]")?.querySelectorAll("button");
+        const from = button && buttons ? Array.from(buttons).indexOf(button) : active;
+        const next = (from + (step || 1) + flow.stages.length) % flow.stages.length;
+        setActive(next);
+        buttons?.[next]?.focus();
       }}
       aria-label={`${flow.eyebrow}. ${instructions}`}
     >
-      <figcaption className="border-b border-border px-4 py-4 sm:px-6">
-        <p className="text-xs font-bold tracking-[0.16em] text-primary">{flow.eyebrow}</p>
+      <figcaption className="border-b border-border px-3 py-3 sm:px-6 sm:py-4">
+        <p className="text-xs font-bold tracking-wide text-primary">{flow.eyebrow}</p>
         <p className="mt-2 text-sm font-semibold text-foreground">{flow.question}</p>
         <p className="mt-1 text-xs text-muted-foreground">{instructions}</p>
       </figcaption>
 
-      <div data-viz-canvas className="relative p-5 sm:p-7">
+      <div data-viz-canvas className="relative p-3 sm:p-7">
         <div className="md:hidden">
-          <div className="grid grid-cols-4 gap-1" aria-label="단계 선택">
+          <div data-stage-buttons className="grid grid-cols-4 gap-1" aria-label="단계 선택">
             {flow.stages.map((stage, index) => (
               <button
                 key={stage.title}
                 type="button"
                 onClick={() => setActive(index)}
+                aria-pressed={index === active}
                 aria-current={index === active ? "step" : undefined}
-                className={`min-h-11 border px-1 py-2 text-center ${index === active ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground"}`}
+                className={`min-h-11 min-w-0 border px-0.5 py-2 text-center ${index === active ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground"}`}
               >
                 <span className="block font-mono text-[9px]">0{index + 1}</span>
-                <span className="mt-0.5 block break-keep text-[10px] font-bold">{stage.short}</span>
+                <span className="mt-0.5 block text-xs font-bold">{stage.short}</span>
               </button>
             ))}
           </div>
-          <div className="mt-4 flex min-h-36 items-center gap-4 border border-primary/50 bg-primary/5 p-4">
-            <Shape stage={activeStage} active />
-            <div className="min-w-0">
-              <span className="font-mono text-[10px] font-black text-primary">0{active + 1}</span>
-              <strong className="mt-1 block break-keep text-base">{activeStage.title}</strong>
-              <span className="mt-2 block text-sm leading-6 text-muted-foreground">{activeStage.detail}</span>
-            </div>
-          </div>
+          <StableSceneStack
+            active={active}
+            className="mt-3"
+            scenes={flow.stages.map((stage, index) => (
+              <div key={stage.title} className="flex h-full min-h-36 items-center gap-3 border border-primary/50 bg-primary/5 p-3">
+                <div className="shrink-0" aria-hidden="true"><Shape stage={stage} active /></div>
+                <div className="min-w-0">
+                  <span className="font-mono text-[11px] font-black text-primary">0{index + 1}</span>
+                  <strong className="mt-1 block text-base">{stage.title}</strong>
+                  <span className="mt-2 block text-sm leading-6 text-muted-foreground">{stage.detail}</span>
+                </div>
+              </div>
+            ))}
+          />
         </div>
 
-        <div className="hidden gap-5 md:grid md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] md:items-start md:gap-3">
+        <div data-stage-buttons className="hidden gap-5 md:grid md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] md:items-start md:gap-3">
           {flow.stages.map((stage, index) => (
             <div className="contents" key={stage.title}>
               <button
@@ -150,6 +157,7 @@ function AlignmentPipeline({ mode }: { mode: Mode }) {
                   index === active ? "border-primary/50 bg-primary/5" : "border-border/70 bg-background/60 md:bg-transparent"
                 }`}
                 onClick={() => setActive(index)}
+                aria-pressed={index === active}
                 aria-current={index === active ? "step" : undefined}
               >
                 <Shape stage={stage} active={index <= active} />
@@ -170,19 +178,22 @@ function AlignmentPipeline({ mode }: { mode: Mode }) {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-3 border-t border-border pt-5 sm:grid-cols-[auto_1fr] sm:items-center">
-          <div className="flex gap-2" aria-label="단계 선택">
+        <div className="mt-3 grid gap-3 border-t border-border pt-2 md:grid-cols-[auto_1fr] md:items-center">
+          <div data-stage-buttons className="flex justify-center" aria-label="단계 선택">
             {flow.stages.map((stage, index) => (
               <button
                 key={stage.title}
                 type="button"
                 onClick={() => setActive(index)}
-                className={`h-2.5 rounded-full border transition-[width,background-color] motion-reduce:transition-none ${index === active ? "w-8 border-primary bg-primary" : "w-2.5 border-border bg-background"}`}
+                aria-pressed={index === active}
+                className="grid size-11 place-items-center"
                 aria-label={`${index + 1}단계 ${stage.title}`}
-              />
+              >
+                <span className={`h-2.5 rounded-full border transition-[width,background-color] motion-reduce:transition-none ${index === active ? "w-8 border-primary bg-primary" : "w-2.5 border-border bg-background"}`} />
+              </button>
             ))}
           </div>
-          <p aria-live="polite" className="text-sm leading-6 text-foreground/80">
+          <p aria-live="polite" className="sr-only md:not-sr-only md:text-sm md:leading-6 md:text-foreground/80">
             <strong>{active + 1}. {activeStage.title}</strong> — {activeStage.detail}
           </p>
         </div>
