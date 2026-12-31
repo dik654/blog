@@ -24506,7 +24506,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "직접 계산·예시", label: "네 조각 2차원 표와 VICReg·SIGReg·EMA 손계산", note: "이 글이 세운 설명용 가정에서 손으로 셌다: 오차 0.04과 0, 손실 4.0594와 49.5, 방향별 어긋남 0.0002·0.098·0.093·0.155, 교사 1.330과 173스텝." },
   ],
   "ai/jepa-action-conditioned-planning": [
-    { kind: "원 논문", label: "V-JEPA 2 (arXiv 2506.09985), 본문 HTML", href: "https://arxiv.org/html/2506.09985", note: "2-AC의 구조와 손실(식 2~4), 계획 에너지(식 5), 부록 B.1·B.2·B.4, 표 2·3, 4.3절 한계를 2026-12-25에 직접 열어 확인. 열람한 판의 머리에 2026-08-24가 적혀 있었다. 모든 성공률은 저자 평가" },
+    { kind: "원 논문", label: "V-JEPA 2 (arXiv 2506.09985), 본문 HTML", href: "https://arxiv.org/html/2506.09985", note: "2-AC의 구조와 손실(식 2~4), 계획 에너지(식 5), 부록 B.1·B.2·B.4, 표 2·3, 4.3절 한계를 2026-12-25에 직접 열어 확인. 2026-12-31에 1판 표 3에서 두 모델의 표본 수와 반복 횟수, 행동당 시간을 재확인했다. 후보당 시간은 이를 나눠 구한 값이다. 성공률은 저자 평가다." },
     { kind: "공식 코드", label: "V-JEPA 2 공개 저장소(MIT)", href: "https://github.com/facebookresearch/vjepa2", note: "2026-12-25에 main을 받아 app/vjepa_droid/train.py의 train_step, configs/train/vitg16/droid-256px-8f.yaml, notebooks/utils/mpc_utils.py의 cem과 compute_new_pose를 읽었다. 코드는 글에 옮기지 않았다" },
     { kind: "직접 계산·예시", label: "손으로 정한 표현 값의 두 손실과 후보당 비용 환산", href: "/cs/ai/jepa-action-conditioned-planning#losses", note: "z1=(1,0), z2=(2,1), z3=(3,3)과 예측값은 설명용 가정. 후보당 비용은 표 3의 800×10, 16초, 80×10, 4분에서 직접 나눈 환산" },
   ],
