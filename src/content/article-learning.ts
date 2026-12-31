@@ -279409,9 +279409,9 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/realtime-world-model-serving": {
     entryLevel: false,
     entryNote:
-      "키를 누르면 화면이 바뀌는 월드 모델을 서비스로 열 때, 초당 토큰으로 용량을 잡던 LLM 서빙 계산이 어디서 어긋나는지 같은 숫자(24장/초, 256 토큰, 4번, 192프레임)로 따라간다.",
+      "키를 누르면 화면이 바뀌는 월드 모델을 서비스로 열 때, 초당 토큰으로 용량을 잡던 LLM 서빙 계산이 어디서 어긋나는지 프레임당 256토큰과 순전파 4번, 맥락 192프레임을 예로 들어 살펴본다. 계산량과 캐시 예시에는 초당 20장, 묶음 반응 시간 예시에는 초당 24장을 가정한다.",
     coreIdea:
-      "실시간 영상 월드 모델 서빙은 마감이 프레임 간격이고, 프레임 하나가 토큰 수 × 잡음 제거 횟수만큼의 순전파를 쓰며, 캐시에는 끝난 프레임만 올라가 몇 초 만에 차고 앞을 버려야 한다. 그 결과 요청 묶기가 어렵고 사용자 한 명이 GPU를 세션 내내 쥐며, 기억은 긴 맥락이나 자세로 찾기로 캐시 밖에 둔다. 로봇 계획은 마감이 행동 묶음이라 계산이 느려도 실행과 겹치면 된다.",
+      "실시간 영상 월드 모델은 프레임 간격 안에 한 장을 만들어야 한다. 순전파를 할 때마다 한 프레임의 토큰을 모두 함께 처리한다. 캐시에는 완성된 프레임만 올리지만 몇 초 만에 차므로 앞부분을 버려야 한다. 그 결과 요청 묶기가 어렵고 사용자 한 명이 GPU를 세션 내내 쥐며, 기억은 긴 맥락이나 자세로 찾기로 캐시 밖에 둔다. 로봇 계획은 마감이 행동 묶음이라 계산이 느려도 실행과 겹치면 된다.",
     assumedKnowledge: [
       { id: "kv-cache-decode-state", role: "확정된 토큰의 K·V를 뒤에 붙이는 LLM 캐시를 영상 캐시와 견주는 출발점으로 재사용한다." },
       { id: "cyclic-kv-cache", role: "앞을 버리며 굴리는 캐시의 모양을 영상에서 버린 것이 곧 기억 손실이라는 점과 대조한다." },
@@ -279420,7 +279420,7 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     introducedHere: [
       { id: "frame-deadline-vs-control-latency", role: "프레임 마감과 묶음 때문에 늘어나는 조작 반응 지연을 같은 숫자로 구분한다." },
-      { id: "denoise-passes-per-frame-workload", role: "프레임당 순전파 수와 프레임당 시간을 손으로 계산하고 스텝을 줄이는 세 방법을 본다." },
+      { id: "denoise-passes-per-frame-workload", role: "프레임당 순전파 횟수와 누적 토큰 수를 구분해 계산 시간을 구하고 스텝을 줄이는 세 방법을 본다." },
       { id: "finished-frame-kv-rolling-cache", role: "끝난 프레임만 올리는 캐시가 몇 초에 차서 앞을 버리며 굴러가는 과정을 계산한다." },
       { id: "world-model-memory-outside-cache", role: "긴 맥락과 자세로 찾기의 서버 쪽 비용과 깨지는 곳을 비교한다." },
       { id: "session-pinned-gpu-per-stream", role: "GPU 한 장에 받는 스트림 수와 세션 이동·복제 비용을 계산한다." },
@@ -279438,7 +279438,7 @@ export const ARTICLE_LEARNING: Readonly<
         id: "denoise-passes-per-frame-workload",
         sectionId: "workload",
         intuition: "글자는 한 번 쓰면 끝이지만 프레임은 그림을 네 번 덧칠해야 완성된다. 덧칠 횟수가 일의 양을 정한다.",
-        workedExample: "256 토큰 × 4번 = 1,024번, 20장/초면 20,480번/초, 1.6B 모델은 2 × 1.6e9 × 1,024 = 3.28 TFLOP로 200 TFLOP/s에서 16.4ms이고 마감 50ms의 약 33%다.",
+        workedExample: "순전파 한 번에 256토큰을 함께 처리한다. 프레임당 4번이면 누적 256 × 4 = 1,024토큰이다. 초당 20장이면 순전파 80번에 누적 20,480토큰이다. 1.6B 모델의 프레임당 계산량은 2 × 1.6e9 × 1,024 ≈ 3.28 TFLOP다. 유효 200 TFLOP/s에서 약 16.4ms로 마감 50ms의 약 33%다.",
         boundary: "어텐션과 캐시 읽기를 뺀 어림이고 유효 연산 200 TFLOP/s는 가정이다. Dreamer 4의 초당 프레임 수는 열어 본 범위에서 확인하지 못했다.",
       },
       {
@@ -279478,7 +279478,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 일의 양",
-        relation: "프레임당 순전파 수와 시간을 계산하고 스텝을 줄이는 방법을 본다.",
+        relation: "프레임당 순전파 횟수와 누적 토큰 수로 계산 시간을 구하고 스텝을 줄이는 방법을 본다.",
         concepts: ["denoise-passes-per-frame-workload"],
       },
       {
@@ -279507,15 +279507,15 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "프레임당 256 토큰, 잡음 제거 4번, 초당 20장이면 프레임당과 초당 순전파는 몇 번일까?",
-        answerChecklist: ["256 × 4 = 1,024번", "1,024 × 20 = 20,480번/초", "LLM 디코딩은 토큰당 1번"],
+        question: "한 프레임의 256토큰을 한꺼번에 처리해 잡음을 4번 제거한다. 초당 20장을 만들 때 순전파 횟수와 누적 토큰 수는 프레임당, 초당 각각 얼마일까? LLM 디코딩과는 어떻게 다를까?",
+        answerChecklist: ["프레임당 순전파 4번, 누적 256 × 4 = 1,024토큰", "초당 순전파 4 × 20 = 80번, 누적 1,024 × 20 = 20,480토큰", "LLM 디코딩은 토큰당 1번"],
         sectionId: "workload",
         requiredConcepts: ["denoise-passes-per-frame-workload"],
       },
       {
         level: "basic",
-        question: "1.6B 모델이 프레임당 1,024번 순전파를 하고 유효 연산이 200 TFLOP/s라면 프레임당 시간과 마감 50ms 대비 비율은 얼마일까?",
-        answerChecklist: ["2 × 1.6e9 × 1,024 = 3.28 TFLOP", "3.28 ÷ 200 = 16.4ms", "16.4 ÷ 50 ≈ 33%"],
+        question: "1.6B 모델이 프레임당 256토큰씩 4번, 총 1,024토큰을 처리한다. 어텐션을 빼고 유효 연산이 200 TFLOP/s라면 프레임당 계산 시간과 마감 50ms 대비 비율은 얼마일까?",
+        answerChecklist: ["2 × 1.6e9 × 1,024 ≈ 3.28 TFLOP", "3.28 ÷ 200 = 0.0164초 = 16.4ms", "16.4 ÷ 50 ≈ 33%"],
         sectionId: "workload",
         requiredConcepts: ["denoise-passes-per-frame-workload"],
       },

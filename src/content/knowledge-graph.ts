@@ -46286,7 +46286,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "프레임 하나의 일의 양: 토큰 수 × 잡음 제거 횟수",
     aliases: ["Per-frame NFE budget", "Denoising steps per frame", "Frame compute budget"],
     definition:
-      "LLM 디코딩은 토큰 하나에 순전파 한 번이지만 영상 프레임은 프레임당 토큰 수에 잡음 제거 횟수를 곱한 만큼의 순전파가 든다(256 × 4 = 1,024번, 20장/초면 초당 20,480번). 1.6B 모델이면 프레임당 약 3.28 TFLOP로 유효 200 TFLOP/s에서 16.4ms(가정)이고, 실시간의 대부분은 스텝 수를 줄이는 증류·큰 걸음 학습·계산 재사용에서 나온다.",
+      "LLM 디코딩은 토큰 하나에 순전파 한 번이지만, 이 영상 모델은 순전파 한 번에 한 프레임의 256토큰을 모두 처리한다. 잡음을 4번 제거하면 누적 256 × 4 = 1,024토큰이다. 초당 20장이면 순전파 80번에 누적 20,480토큰이다. 1.6B 모델이면 프레임당 약 3.28 TFLOP로 유효 200 TFLOP/s에서 16.4ms(가정)이고, 실시간의 대부분은 스텝 수를 줄이는 증류·큰 걸음 학습·계산 재사용에서 나온다.",
     canonicalHref: "/cs/ai/realtime-world-model-serving#workload",
   },
   "finished-frame-kv-rolling-cache": {

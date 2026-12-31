@@ -23643,7 +23643,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "원 논문", label: "LingBot-World 2.0 (arXiv 2607.07534)", href: "https://arxiv.org/abs/2607.07534", note: "2026-12-24 초록과 HTML 본문 확인. 720p 60fps 구동 주장, 증류판, 창 밖 영역은 다시 만들어진다는 한계 문장" },
   ],
   "ai/realtime-world-model-serving": [
-    { kind: "원 논문", label: "Training Agents Inside of Scalable World Models, Dreamer 4 (arXiv 2509.24527)", href: "https://arxiv.org/abs/2509.24527", note: "2026-12-24 HTML 본문 일부 확인. 프레임당 256 토큰(Minecraft), 192프레임 맥락, 동역학 모델 1.6B, 프레임당 순전파 4번, 데이터 20 FPS. 초당 프레임 수와 속도 표는 확인하지 못함" },
+    { kind: "원 논문", label: "Training Agents Inside of Scalable World Models, Dreamer 4 (arXiv 2509.24527)", href: "https://arxiv.org/abs/2509.24527", note: "2026-12-31에 원문 1판의 Minecraft 설정과 프레임 생성 절을 재확인했다. 프레임당 공간 토큰 256개, 맥락 192프레임, 동역학 모델 1.6B, 프레임당 순전파 4회다. 20 FPS는 자료의 프레임률이다." },
     { kind: "원 논문", label: "Self Forcing (arXiv 2506.08009)", href: "https://arxiv.org/abs/2506.08009", note: "2026-12-24 앞 10만 자 확인. 굴러가는 KV 캐시, 어텐션 제한, 4스텝, H100 한 장 묶음 17.0장/초·0.69초, 한 장씩 8.9장/초·0.45초" },
     { kind: "원 논문", label: "From Slow Bidirectional to Fast Autoregressive Video Diffusion Models, CausVid (arXiv 2412.07772)", href: "https://arxiv.org/abs/2412.07772", note: "2026-12-24 초록 확인. 50→4스텝 분포 맞추기 증류, 단일 GPU 9.4장/초" },
     { kind: "원 논문", label: "DreamZero (arXiv 2602.15922)", href: "https://arxiv.org/abs/2602.15922", note: "2026-12-24 HTML 앞 10만 자 확인. 5.7초→150ms, GB200 두 장 7Hz, 표 1 배속, DiT 캐싱 16→4, 스텝 4→1 변형 350→150ms, VLA 20Hz 이상 서술" },

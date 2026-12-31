@@ -5137,11 +5137,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/realtime-world-model-serving": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-24",
+    reviewedAt: "2026-12-31",
     rationale:
-      "마감 한 줄에서 프레임당 일의 양, 캐시, 기억, GPU 점유, 로봇 계획까지 같은 24장/초·256 토큰·4번 숫자로 이어지는 글이라 나누면 사례를 다시 세워야 한다. 영상 월드 모델 학습은 글 E, KV 기초와 수용량은 기존 서빙 글이 소유한다.",
+      "마감 한 줄에서 프레임당 일의 양, 캐시, 기억, GPU 점유, 로봇 계획까지 초당 24장과 20장의 시간 예산, 프레임당 256토큰과 순전파 4회를 따라가는 글이라 나누면 사례를 다시 세워야 한다. 영상 월드 모델 학습은 글 E, KV 기초와 수용량은 기존 서빙 글이 소유한다.",
     sharedGate:
-      "본문·장면·연습문제가 41.7ms와 50ms, 256 × 4 = 1,024번, 3.28 TFLOP와 16.4ms, 192 × 256 = 49,152 토큰·9.6초·4.5 GiB, 묶음 167ms와 233ms 대 58ms, 3.05스트림과 2스트림 여유 17.2ms, 140억 143ms와 GPU 3장, 5.7초 대 150ms를 같은 값으로 쓰는지로 판정한다.",
+      "본문·장면·연습문제가 41.7ms와 50ms, 프레임당 순전파 4회와 누적 256 × 4 = 1,024토큰, 3.28 TFLOP와 16.4ms, 192 × 256 = 49,152 토큰·9.6초·4.5 GiB, 묶음 167ms와 233ms 대 58ms, 3.05스트림과 2스트림 여유 17.2ms, 140억 143ms와 GPU 3장, 5.7초 대 150ms를 같은 값으로 쓰는지로 판정한다.",
   },
   "ai/scene-3d-big-picture": {
     "action": "keep",
@@ -6695,7 +6695,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/model-based-rl-imagination": "31d7f1f92e823b8d",
   "ai/model-sleep-wake-and-load-time": "a4b33a03954a50e9",
   "ai/nerf-volume-rendering": "c3ee09abb6a5a509",
-  "ai/realtime-world-model-serving": "a0023058ec328ba6",
+  "ai/realtime-world-model-serving": "c9bc133fffc08fa4",
   "ai/scene-3d-big-picture": "07bf073288602afd",
   "ai/speculation-length-adaptation": "82efe4e4b25ae104",
   "ai/world-model-five-meanings": "f3dfa064af2cce71",

@@ -152,7 +152,7 @@ export default function Limits() {
               <tr className="border-b">
                 <td className="py-2 pr-3">출력 하나의 순전파</td>
                 <td className="py-2 pr-3">토큰당 1번</td>
-                <td className="py-2">프레임당 토큰 수 × 스텝 수</td>
+                <td className="py-2">한 프레임에 스텝 수만큼 순전파한다. 이 예에서는 256토큰씩 4번이다.</td>
               </tr>
               <tr className="border-b">
                 <td className="py-2 pr-3">캐시에 들어가는 것</td>
@@ -244,7 +244,7 @@ export default function Limits() {
             초당 30장이면 마감은 몇 ms일까? (답: 1,000 ÷ 30 = 33.3ms, 1절)
           </p>
           <p className="leading-7">
-            프레임당 512 토큰에 잡음 제거 4번이면 프레임당 순전파는 몇 번일까? (답: 512 × 4 = 2,048번, 2절)
+            한 프레임의 512토큰을 한꺼번에 처리하고 잡음을 4번 제거하면 순전파 횟수와 누적 토큰 수는 각각 얼마일까? (답: 순전파 4번, 512 × 4 = 2,048토큰, 2절)
           </p>
           <p className="leading-7">
             묶음을 8장으로 키우고 초당 24장이면 입력이 기다릴 수 있는 최대 시간은 얼마일까? (답: 8 ÷ 24 = 333ms, 4절)
