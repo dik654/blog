@@ -44,10 +44,10 @@ export default function EarlyStoppingArticle() {
       ]} />
     </section>
     <section id="state-machine" data-teach-level="mechanism" className="scroll-mt-20">
-      <h2 className="mb-5 text-2xl font-bold">Metric 비교 한 번에 best와 bad counter 중 하나만 갱신</h2>
+      <h2 className="mb-5 text-2xl font-bold">검증 손실이 충분히 줄면 최솟값을 저장하고 횟수를 0으로 돌린다</h2>
       <LossTrajectoryCounterViz />
       <ExplainedFormula question="Validation event마다 state는 어떻게 바뀔까?" idea={<p>
-            loss 최소화 기준에서는 새 metric이 best보다 δ 넘게 더 내려가야 개선이다. 개선이면 best를 저장하고 counter를 0으로 돌리고, 아니면 counter만 1 올린다.
+            검증 손실이 지금까지 기록한 최솟값(best)보다 δ를 초과해 줄어야 개선으로 본다. 개선되면 새 최솟값을 저장하고 연속으로 개선하지 못한 횟수(counter)를 0으로 돌린다. 그 밖의 경우에는 최솟값을 유지하고 횟수만 1 늘린다.
           </p>} formula={String.raw`I_j=[m_j<b_{j-1}-\delta]`} annotatedFormula={String.raw`\begin{aligned}I_j&=\underbrace{\mathbf 1[m_j<b_{j-1}-\delta]}_{\text{noise를 넘는 실제 개선인지 판정}}\\b_j&=\begin{cases}\underbrace{m_j}_{\text{새 best를 기록}},&I_j=1\\\underbrace{b_{j-1}}_{\text{이전 best 유지}},&I_j=0\end{cases}\\c_j&=\begin{cases}\underbrace{0}_{\text{개선했으므로 기다림 초기화}},&I_j=1\\\underbrace{c_{j-1}+1}_{\text{개선 없는 event를 누적}},&I_j=0\end{cases}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}I_j=\underbrace{\mathbf 1[m_j<b_{j-1}-\delta]}_{\substack{\text{noise를 넘는}\\[2pt]\text{실제 개선인지 판정}}}\\[9pt]b_j=\begin{cases}\underbrace{m_j}_{\text{새 best를 기록}},&I_j=1\\[7pt]\underbrace{b_{j-1}}_{\text{이전 best 유지}},&I_j=0\end{cases}\\[9pt]c_j=\begin{cases}\underbrace{0}_{\substack{\text{개선했으므로}\\[2pt]\text{기다림 초기화}}},&I_j=1\\[7pt]\underbrace{c_{j-1}+1}_{\substack{\text{개선 없는}\\[2pt]\text{event를 누적}}},&I_j=0\end{cases}\end{gathered}`} operations={[
         { expression: String.raw`m_j<b_{j-1}-\delta`, annotation: ["새 loss가 이전 best보다", "최소 개선폭 이상 낮은지 판정"] },
         { expression: String.raw`c_{j-1}+1`, annotation: ["연속 비개선 횟수를", "evaluation event마다 하나 누적"] },

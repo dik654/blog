@@ -17,7 +17,7 @@ const SLOTS = [
   { x: C[0], y: R[3] },
   { x: C[1], y: R[3] },
 ] as const;
-const BOXES: readonly Box[] = [["고정 mask", "0은 계속 0"], ["상태 소유", "쓰는 주체 분리"], ["W·U 다시 0", "update 뒤 곱함"], ["실행 기록", "상한 1.25배"], ["후보 비교", "목표 개선"], ["되돌리기", "트래픽 전환"]];
+const BOXES: readonly Box[] = [["고정 mask", "0은 계속 0"], ["상태 소유", "쓰는 주체 분리"], ["지운 자리", "W·U 모두 0"], ["실행 기록", "상한 1.25배"], ["후보 비교", "목표 개선"], ["되돌리기", "트래픽 전환"]];
 
 /** 첫 상자에서 시작해 절마다 상자 하나를 잇는다. 마지막 상자가 이번 장면의 새 요소다. */
 function diagram(count: number) {
@@ -53,12 +53,12 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "불변식",
-      title: "update 뒤 W와 U를 모두 0으로",
+      title: "갱신 뒤 W와 U에서 지운 자리만 다시 0으로 만든다",
       subtitle: "3절 · mask 재적용",
       diagram: diagram(3),
-      takeaway: "**W·U 다시 0**이어야 momentum이 되살리지 못한다",
-      narration: "optimizer 후보를 계산한 뒤 같은 mask를 weight와 state에 곱해 W·U 다시 0으로 만든다.",
-      mentions: ["W·U 다시 0"],
+      takeaway: "**지운 자리**를 다시 0으로 만들어야 모멘텀이 연결을 되살리지 못한다",
+      narration: "갱신할 가중치 W와 상태 U를 계산한 뒤 둘에 같은 마스크를 곱한다. 지운 자리는 0이 되고 남은 자리는 갱신한 값을 유지한다.",
+      mentions: ["지운 자리"],
     },
     {
       label: "실행 기록",

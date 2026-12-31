@@ -55,8 +55,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         edges: [{ from: "req", to: "wait" }, { from: "wait", to: "cb" }, { from: "cb", to: "try" }],
         highlight: ["cb", "try"],
       }),
-      takeaway: "**차단기**가 열리면 **시험 요청** 하나만 본다",
-      narration: "backend가 죽었다면 대기 시간을 늘려도 소용이 없다. 차단기가 open이 되어 바로 실패시키고, 시간이 지나면 시험 요청 하나를 통과시켜 본다.",
+      takeaway: "**차단기**가 half-open으로 바뀌면 **시험 요청** 하나만 보낸다",
+      narration: "차단기가 open 상태면 모든 요청을 즉시 실패로 처리한다. 대기 시간이 지나면 half-open 상태로 바뀌어 시험 요청 하나를 통과시킨다.",
       mentions: ["차단기", "시험 요청", "대기 시간"],
     },
     {

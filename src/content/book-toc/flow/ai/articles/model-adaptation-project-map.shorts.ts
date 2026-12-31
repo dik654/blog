@@ -27,7 +27,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       add: ["틀린 답", "46건"],
       label: "나누기",
-      title: "100문항을 풀려 틀린 46건을 먼저 센다",
+      title: "모델이 100문항 중 46문항을 틀렸다",
       subtitle: "프롬프트만 쓴 기준선은 54점(가정)",
       takeaway: "**틀린 답** 46건이 풀어야 할 문제의 전부다",
       narration: "공개 모델에 프롬프트만 주고 100문항을 풀게 해 54문항을 맞혔다고 가정한다. 남은 틀린 답 46건을 한 건씩 읽어 이유를 적는다.",

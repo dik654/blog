@@ -127,11 +127,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "경계",
-      title: "앞 norm이 없으면 s를 못 넣는다",
+      title: "앞 연산에 s를 흡수할 수 없으면 계산이 더 필요하다",
       subtitle: "12절 · o_proj",
       diagram: scene(SECOND, 5),
       takeaway: "**경계 입력**은 따로 봐야 한다",
-      narration: "o_proj 같은 경계 입력과 바뀐 분포는 smoothing이 덜 맞는다.",
+      narration: "이 예에서 o_proj 바로 앞에는 정규화 층이 없다. 이런 경계 입력은 따로 살핀다. 입력 분포가 바뀌면 기존 보정값도 덜 맞을 수 있다.",
       mentions: ["경계 입력"],
     },
     {

@@ -14,14 +14,14 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   question: "왜 답이 안 멈출까?",
   scenes: bigScenes(ZOOM, "자료가 필요", [
     {
-      add: ["답이 안 끝", "차례를 지어냄"],
+      add: ["사용자 차례", "모델이 지어냄"],
       label: "증상",
       title: "학습이 끝났는데 답이 멈추지 않는다",
       subtitle: "파일의 대화는 멀쩡하다(가정)",
-      takeaway: "**답이 안 끝** 나면 파일 밖을 본다",
-      narration: "공개 모델을 LoRA로 맞췄더니 답이 안 끝나고 사용자 차례를 지어낸다. 원인은 파일과 모델 사이의 변환에 있다.",
-      mentions: ["공개 모델", "답이 안 끝"],
-      notes: ["파일이 아니라 토큰을 배움", "손실이 걸린 칸이 정함"],
+      takeaway: "답을 마친 모델이 **사용자 차례**까지 쓴다",
+      narration: "공개 모델을 LoRA로 학습시킨 사례다. 종료 표지가 남았는지, 그 칸의 손실을 계산했는지 확인한다.",
+      mentions: ["공개 모델", "사용자 차례"],
+      notes: ["종료 표지가 남았나?", "그 칸에서도 손실을 계산했나?"],
     },
     {
       add: ["JSONL 한 줄", "역할·내용"],

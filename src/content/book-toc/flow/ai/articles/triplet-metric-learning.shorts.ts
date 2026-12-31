@@ -31,11 +31,11 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "세 장",
       title: "A₁에서 두 거리를 잰다",
-      subtitle: "1절 · anchor와 두 후보",
+      subtitle: "1절 · 기준 사진과 두 후보",
       diagram: flow("SKU-42 정면", [["A₂와 D₁", "d² 0.4와 0.5"]]),
-      takeaway: "**A₂와 D₁**의 거리를 견준다",
-      narration: "SKU-42 정면을 찍은 사진을 기준 사진으로 삼는다. 여기서 A₂와 D₁까지 거리를 재면 d² 0.4와 0.5가 나온다.",
-      mentions: ["SKU-42 정면", "A₂와 D₁", "d² 0.4와 0.5"],
+      takeaway: "A₁에서 **A₂와 D₁**까지 잰 거리의 제곱을 견준다",
+      narration: "SKU-42 정면 사진 A₁이 기준점이다. A₂와 D₁까지 잰 거리의 제곱은 각각 0.4와 0.5다.",
+      mentions: ["SKU-42 정면", "A₂와 D₁", "0.4와 0.5"],
     },
     {
       label: "거리",

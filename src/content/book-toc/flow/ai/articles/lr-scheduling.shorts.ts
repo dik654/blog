@@ -17,7 +17,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "총 갱신",
-      title: "sample 51,200개가 갱신 1,000회가 된다",
+      title: "표본 51,200개를 열 번 훑으면 1,000번 갱신한다",
       subtitle: "1절 · 세는 단위부터",
       diagram: {
         nodes: [N("req", "자료 한 행", "51,200개 중 하나", C[0], R[0], "accent"), N("per", "update 1회", "512개 소비", C[1], R[0], "accent"), N("tot", "total budget", "1,000 updates", C[1], R[1], "accent")],
@@ -27,7 +27,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["req", "per", "tot"],
       },
       takeaway: "**total budget**은 epoch가 아니라 **update 1회**를 센 수다",
-      narration: "자료 한 행은 rank마다 16개씩 4회 누적, rank 8개에 실려 update 1회를 만든다. 열 epoch의 total budget은 1,000 updates다.",
+      narration: "자료 한 행은 표본 하나다. 각 rank가 16개씩 4번 모은다. 8개 rank에서 모은 표본 512개를 쓰면 update 1회가 끝난다. 전체 자료를 열 번 훑으면 total budget은 1,000회다.",
       mentions: ["자료 한 행", "update 1회", "total budget"],
     },
     {

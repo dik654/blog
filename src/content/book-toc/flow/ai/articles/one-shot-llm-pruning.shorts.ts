@@ -31,7 +31,7 @@ function diagram(count: number) {
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-pr-oneshot",
   tag: "28.6 더 읽기",
-  question: "무엇을 남길까?",
+  question: "어떤 가중치를 남길까?",
   scenes: [
     {
       label: "개요",
