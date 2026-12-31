@@ -3,9 +3,9 @@
   "note": "이 파일은 전수 개편의 작업 목록입니다. 실제 import closure 안의 전용 viz 파일과 inline SVG·canvas, 코드 발췌, 외부 근거를 서로 나눠 셉니다. 각 신호는 검토 우선순위를 정할 뿐 설명 품질이나 애니메이션 필요 여부를 자동 판정하지 않습니다.",
   "summary": {
     "publicArticles": 1150,
-    "architectureCandidates": 180,
+    "architectureCandidates": 183,
     "dedicatedVisuals": 1150,
-    "inlineVisuals": 881,
+    "inlineVisuals": 882,
     "customVisuals": 1150,
     "animatedMechanisms": 1037,
     "architectureWithoutAnimation": 10,
@@ -2802,7 +2802,7 @@
     {
       "route": "ai/image-embedding-pipeline",
       "publicPath": "cs/ai/image-embedding-pipeline",
-      "title": "이미지 임베딩은 전처리와 풀링에서 대부분 갈립니다",
+      "title": "이미지 임베딩의 차이는 대부분 전처리와 풀링에서 생긴다",
       "sourcePath": "src/pages/articles/ai/image-embedding-pipeline.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -7346,7 +7346,7 @@
     {
       "route": "blockchain/aa-fundamentals",
       "publicPath": "cs/blockchain/aa-fundamentals",
-      "title": "Account Abstraction 기초",
+      "title": "계정 추상화로 30분 동안 100개까지만 보내려면?",
       "sourcePath": "src/pages/articles/blockchain/aa-fundamentals.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7362,7 +7362,7 @@
     {
       "route": "blockchain/aave-v3",
       "publicPath": "cs/blockchain/aave-v3",
-      "title": "Aave V3: utilization·index·health·liquidation",
+      "title": "Aave V3에서 이자를 반영한 잔액과 청산 기준을 계산하는 법",
       "sourcePath": "src/pages/articles/blockchain/aave-v3.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7378,10 +7378,10 @@
     {
       "route": "blockchain/autobahn-deep",
       "publicPath": "cs/blockchain/autobahn-deep",
-      "title": "Autobahn은 멈춘 동안 쌓인 거래를 어떻게 따라잡을까요?",
+      "title": "Autobahn은 합의가 멈춘 동안 밀린 거래를 어떻게 따라잡을까?",
       "sourcePath": "src/pages/articles/blockchain/autobahn-deep.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -7394,7 +7394,7 @@
     {
       "route": "blockchain/avalanche-consensus",
       "publicPath": "cs/blockchain/avalanche-consensus",
-      "title": "Avalanche는 작은 표본을 어떻게 한 노드의 결정으로 쌓을까요?",
+      "title": "Avalanche에서 한 노드는 언제 블록을 선택할까?",
       "sourcePath": "src/pages/articles/blockchain/avalanche-consensus.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -7426,7 +7426,7 @@
     {
       "route": "blockchain/bft-comparison",
       "publicPath": "cs/blockchain/bft-comparison",
-      "title": "PBFT·HotStuff·Autobahn은 같은 장애를 어떻게 다르게 넘길까요?",
+      "title": "PBFT·HotStuff·Autobahn은 같은 장애를 어떻게 다르게 넘길까?",
       "sourcePath": "src/pages/articles/blockchain/bft-comparison.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7458,7 +7458,7 @@
     {
       "route": "blockchain/bplus-index-validation",
       "publicPath": "cs/blockchain/bplus-index-validation",
-      "title": "B+ tree 검증: 복구 뒤 page 비용 비교",
+      "title": "B+ 트리를 다시 열어 조회 결과와 비용을 비교하는 법",
       "sourcePath": "src/pages/articles/ethereum/bplus-index-validation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7474,7 +7474,7 @@
     {
       "route": "blockchain/bplus-tree",
       "publicPath": "cs/blockchain/bplus-tree",
-      "title": "B+ tree: page에서 조회와 분할까지",
+      "title": "B+ 트리가 키를 찾고 페이지를 나누는 법",
       "sourcePath": "src/pages/articles/ethereum/bplus-tree.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7490,7 +7490,7 @@
     {
       "route": "blockchain/bullshark-deep",
       "publicPath": "cs/blockchain/bullshark-deep",
-      "title": "Bullshark는 인증서 DAG에서 어떻게 한 실행 순서를 고를까요?",
+      "title": "Bullshark는 인증서 DAG에서 한 가지 실행 순서를 어떻게 고를까?",
       "sourcePath": "src/pages/articles/blockchain/bullshark-deep.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -7650,7 +7650,7 @@
     {
       "route": "blockchain/commonware-broadcast",
       "publicPath": "cs/blockchain/commonware-broadcast",
-      "title": "Commonware buffered broadcast: digest·cache·delivery receipt",
+      "title": "Commonware Broadcast에서 요청이 접수되면 상대도 받았을까?",
       "sourcePath": "src/pages/articles/blockchain/commonware-broadcast.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7666,7 +7666,7 @@
     {
       "route": "blockchain/commonware-crypto-p2p",
       "publicPath": "cs/blockchain/commonware-crypto-p2p",
-      "title": "Commonware authenticated P2P: handshake · channel · quota",
+      "title": "Commonware에서 Alice가 보낸 메시지를 Bob은 언제 받을까?",
       "sourcePath": "src/pages/articles/blockchain/commonware-crypto-p2p.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7682,7 +7682,7 @@
     {
       "route": "blockchain/commonware-deep-dive",
       "publicPath": "cs/blockchain/commonware-deep-dive",
-      "title": "Commonware 전체 구조: 블록 원문에서 최종 확정 기록까지",
+      "title": "Commonware는 블록 원문을 어디에 보관하고 확정 사실을 어떻게 기록할까?",
       "sourcePath": "src/pages/articles/blockchain/commonware-deep-dive.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7698,7 +7698,7 @@
     {
       "route": "blockchain/commonware-simplex",
       "publicPath": "cs/blockchain/commonware-simplex",
-      "title": "Commonware Simplex: 인증·certification·finalization",
+      "title": "Commonware Simplex는 지지표를 모은 뒤 언제 블록을 확정할까?",
       "sourcePath": "src/pages/articles/blockchain/commonware-simplex.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7714,7 +7714,7 @@
     {
       "route": "blockchain/commonware-storage",
       "publicPath": "cs/blockchain/commonware-storage",
-      "title": "Commonware Storage: MMR · Any · Current · QMDB",
+      "title": "Commonware 저장소에서 다시 읽은 값이 최신인지 어떻게 확인할까?",
       "sourcePath": "src/pages/articles/blockchain/commonware-storage.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -7730,7 +7730,7 @@
     {
       "route": "blockchain/compound-v3",
       "publicPath": "cs/blockchain/compound-v3",
-      "title": "Compound III는 한 base 자산과 담보를 어떻게 따로 관리할까요?",
+      "title": "Compound III에서 기준 자산과 담보를 따로 관리하는 법",
       "sourcePath": "src/pages/articles/blockchain/compound-v3.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7746,7 +7746,7 @@
     {
       "route": "blockchain/consensus-comparison",
       "publicPath": "cs/blockchain/consensus-comparison",
-      "title": "합의 계열은 무엇부터 비교해야 할까?",
+      "title": "합의 방식마다 송금 완료를 어떻게 확인할까?",
       "sourcePath": "src/pages/articles/blockchain/consensus-comparison.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -7810,7 +7810,7 @@
     {
       "route": "blockchain/curve-stable",
       "publicPath": "cs/blockchain/curve-stable",
-      "title": "Curve StableSwap: 1,000 → 999.899666",
+      "title": "Curve StableSwap에서 1,000개를 넣고 약 999.899666개를 받는 과정",
       "sourcePath": "src/pages/articles/blockchain/curve-stable.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7826,7 +7826,7 @@
     {
       "route": "blockchain/da-theory",
       "publicPath": "cs/blockchain/da-theory",
-      "title": "데이터 가용성: 조각 검증에서 복원까지",
+      "title": "데이터 가용성은 받은 조각으로 어떻게 확인할까?",
       "sourcePath": "src/pages/articles/blockchain/da-theory.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7842,7 +7842,7 @@
     {
       "route": "blockchain/da-validation",
       "publicPath": "cs/blockchain/da-validation",
-      "title": "데이터 가용성 변경 검증: 장애·복구·Rollback",
+      "title": "자료가 빠졌을 때 가용성 검사는 어떻게 달라질까?",
       "sourcePath": "src/pages/articles/blockchain/da-validation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7858,7 +7858,7 @@
     {
       "route": "blockchain/dag-consensus",
       "publicPath": "cs/blockchain/dag-consensus",
-      "title": "Narwhal·Bullshark는 병렬 거래를 어떻게 한 실행 순서로 만들까요?",
+      "title": "Narwhal과 Bullshark는 병렬로 받은 거래의 실행 순서를 어떻게 정할까?",
       "sourcePath": "src/pages/articles/blockchain/dag-consensus.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -7874,7 +7874,7 @@
     {
       "route": "blockchain/dai-maker",
       "publicPath": "cs/blockchain/dai-maker",
-      "title": "DAI & MakerDAO — CDP 기반 암호 담보 스테이블",
+      "title": "담보를 맡기고 DAI를 꺼내면 금고에 얼마의 빚이 남을까?",
       "sourcePath": "src/pages/articles/blockchain/dai-maker.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7906,7 +7906,7 @@
     {
       "route": "blockchain/drand",
       "publicPath": "cs/blockchain/drand",
-      "title": "DRAND: 분산 랜덤 비콘",
+      "title": "drand로 추첨에 쓸 공개 난수 확인하기",
       "sourcePath": "src/pages/articles/blockchain/drand.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7938,7 +7938,7 @@
     {
       "route": "blockchain/eip4844-blob-fee",
       "publicPath": "cs/blockchain/eip4844-blob-fee",
-      "title": "EIP-4844 Blob 가격",
+      "title": "EIP-4844의 블롭 가격은 언제 오를까?",
       "sourcePath": "src/pages/articles/ethereum/eip4844-blob-fee.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7970,7 +7970,7 @@
     {
       "route": "blockchain/ethereum-future-roadmap",
       "publicPath": "cs/blockchain/ethereum-future-roadmap",
-      "title": "Ethereum 로드맵: 제안·시험·메인넷 적용 구분",
+      "title": "이더리움 로드맵에서 거래 규칙이 바뀌는 시점을 읽는 법",
       "sourcePath": "src/pages/articles/blockchain/ethereum-future-roadmap.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -7986,7 +7986,7 @@
     {
       "route": "blockchain/evm-advanced",
       "publicPath": "cs/blockchain/evm-advanced",
-      "title": "EVM 심화: Create · DelegateCall · StaticCall",
+      "title": "EVM의 중첩 호출과 계약 생성",
       "sourcePath": "src/pages/articles/blockchain/evm-advanced.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8002,10 +8002,10 @@
     {
       "route": "blockchain/evm-fundamentals",
       "publicPath": "cs/blockchain/evm-fundamentals",
-      "title": "EVM 완전 분석: 스택 머신에서 인터프리터까지",
+      "title": "EVM은 덧셈 명령을 어떻게 실행할까?",
       "sourcePath": "src/pages/articles/blockchain/evm-fundamentals.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -8018,7 +8018,7 @@
     {
       "route": "blockchain/evmos",
       "publicPath": "cs/blockchain/evmos",
-      "title": "Evmos v20: Ethereum hash부터 Cosmos block commit까지",
+      "title": "Evmos v20: Ethereum 해시에서 Cosmos 블록 commit까지",
       "sourcePath": "src/pages/articles/blockchain/evmos.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8034,12 +8034,12 @@
     {
       "route": "blockchain/expected-consensus",
       "publicPath": "cs/blockchain/expected-consensus",
-      "title": "Expected Consensus",
+      "title": "Filecoin은 어느 기록을 고를까? (Expected Consensus)",
       "sourcePath": "src/pages/articles/filecoin/expected-consensus.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": false,
+      "hasInlineVisual": true,
       "hasCustomVisual": true,
       "hasAnimatedMechanism": true,
       "hasRecursiveLocator": false,
@@ -8050,7 +8050,7 @@
     {
       "route": "blockchain/filecoin-f3",
       "publicPath": "cs/blockchain/filecoin-f3",
-      "title": "Filecoin F3: EC에서 fast finality까지",
+      "title": "Filecoin F3가 송금 기록을 확정하는 과정",
       "sourcePath": "src/pages/articles/blockchain/filecoin-f3.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8098,7 +8098,7 @@
     {
       "route": "blockchain/filecoin-lotus",
       "publicPath": "cs/blockchain/filecoin-lotus",
-      "title": "Lotus와 Curio: 파일 하나의 전체 경로",
+      "title": "Lotus와 Curio가 파일 D7을 보관하고 돌려주는 과정",
       "sourcePath": "src/pages/articles/blockchain/filecoin-lotus.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8130,7 +8130,7 @@
     {
       "route": "blockchain/filecoin-pdp",
       "publicPath": "cs/blockchain/filecoin-pdp",
-      "title": "PDP: Proof of Data Possession (핫스토리지 검증)",
+      "title": "PDP로 핫스토리지의 보관 기록을 확인하는 법",
       "sourcePath": "src/pages/articles/blockchain/filecoin-pdp.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8146,10 +8146,10 @@
     {
       "route": "blockchain/filecoin-proofs",
       "publicPath": "cs/blockchain/filecoin-proofs",
-      "title": "Filecoin 저장 증명 개요: PoRep & PoSt",
+      "title": "파일코인은 PoRep와 PoSt로 무엇을 확인할까?",
       "sourcePath": "src/pages/articles/blockchain/filecoin-proofs.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": false,
       "hasCustomVisual": true,
@@ -8178,10 +8178,10 @@
     {
       "route": "blockchain/fork-id",
       "publicPath": "cs/blockchain/fork-id",
-      "title": "Fork ID (EIP-2124) 분석",
+      "title": "두 노드가 Fork ID(EIP-2124)로 이더리움의 변경 이력을 대조하는 법",
       "sourcePath": "src/pages/articles/ethereum/fork-id.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -8210,7 +8210,7 @@
     {
       "route": "blockchain/glamsterdam-block-execution",
       "publicPath": "cs/blockchain/glamsterdam-block-execution",
-      "title": "Glamsterdam: ePBS와 블록 접근 목록의 실행 경로",
+      "title": "글램스터담의 ePBS와 블록 접근 목록을 두 거래로 읽기",
       "sourcePath": "src/pages/articles/blockchain/glamsterdam-block-execution.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -8242,7 +8242,7 @@
     {
       "route": "blockchain/helios",
       "publicPath": "cs/blockchain/helios",
-      "title": "Helios: 검증된 block에서 local RPC까지",
+      "title": "헬리오스는 지갑에 표시할 잔액을 어떻게 확인할까?",
       "sourcePath": "src/pages/articles/ethereum/helios.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8258,10 +8258,10 @@
     {
       "route": "blockchain/helios-bootstrap",
       "publicPath": "cs/blockchain/helios-bootstrap",
-      "title": "Helios 부트스트랩: Checkpoint C에서 Store S1까지",
+      "title": "헬리오스가 체크포인트 C에서 첫 저장 상태 S1을 만드는 법",
       "sourcePath": "src/pages/articles/ethereum/helios-bootstrap.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -8274,10 +8274,10 @@
     {
       "route": "blockchain/helios-config",
       "publicPath": "cs/blockchain/helios-config",
-      "title": "Helios 설정 · 캐싱 · 네트워크",
+      "title": "헬리오스에서 RPC 포트가 열리면 바로 요청을 보내도 될까?",
       "sourcePath": "src/pages/articles/ethereum/helios-config.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": false,
       "hasCustomVisual": true,
@@ -8290,7 +8290,7 @@
     {
       "route": "blockchain/helios-consensus",
       "publicPath": "cs/blockchain/helios-consensus",
-      "title": "Helios Consensus update는 어떻게 검증할까요?",
+      "title": "헬리오스가 갱신 자료 u-8193을 확인하는 순서",
       "sourcePath": "src/pages/articles/ethereum/helios-consensus.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -8306,7 +8306,7 @@
     {
       "route": "blockchain/helios-execution",
       "publicPath": "cs/blockchain/helios-execution",
-      "title": "Helios는 eth_call을 어떻게 검증할까요?",
+      "title": "헬리오스는 전체 상태 없이 eth_call을 어떻게 실행할까?",
       "sourcePath": "src/pages/articles/ethereum/helios-execution.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -8322,10 +8322,10 @@
     {
       "route": "blockchain/helios-state",
       "publicPath": "cs/blockchain/helios-state",
-      "title": "Helios는 원격 state 값을 어떻게 검증할까요?",
+      "title": "헬리오스는 블록 H에서 읽은 저장값 7을 어떻게 확인할까?",
       "sourcePath": "src/pages/articles/ethereum/helios-state.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -8338,7 +8338,7 @@
     {
       "route": "blockchain/helios-types",
       "publicPath": "cs/blockchain/helios-types",
-      "title": "Helios는 JSON update를 어떻게 검증 입력으로 바꿀까요?",
+      "title": "헬리오스는 JSON 한 건을 어떻게 읽고 검증할까?",
       "sourcePath": "src/pages/articles/ethereum/helios-types.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8354,10 +8354,10 @@
     {
       "route": "blockchain/helios-update",
       "publicPath": "cs/blockchain/helios-update",
-      "title": "검증된 Helios update는 Store를 어떻게 바꿀까요?",
+      "title": "헬리오스가 검증한 자료로 저장 상태를 갱신하는 법",
       "sourcePath": "src/pages/articles/ethereum/helios-update.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -8370,7 +8370,7 @@
     {
       "route": "blockchain/hotstuff-deep",
       "publicPath": "cs/blockchain/hotstuff-deep",
-      "title": "HotStuff는 QC 사슬로 어떻게 안전하게 주 노드를 바꿀까요?",
+      "title": "HotStuff는 QC 사슬로 어떻게 안전하게 주 노드를 바꿀까?",
       "sourcePath": "src/pages/articles/blockchain/hotstuff-deep.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -8386,10 +8386,10 @@
     {
       "route": "blockchain/hotstuff2",
       "publicPath": "cs/blockchain/hotstuff2",
-      "title": "HotStuff-2는 두 단계로 줄이고도 어떻게 안전하게 진행할까요?",
+      "title": "HotStuff-2는 합의를 두 단계로 줄이고도 어떻게 안전하게 진행할까?",
       "sourcePath": "src/pages/articles/blockchain/hotstuff2.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -8498,7 +8498,7 @@
     {
       "route": "blockchain/initia-evm",
       "publicPath": "cs/blockchain/initia-evm",
-      "title": "Initia MiniEVM: Ethereum transaction과 Cosmos state 경계",
+      "title": "Initia MiniEVM: Ethereum 거래와 Cosmos 상태의 경계",
       "sourcePath": "src/pages/articles/blockchain/initia-evm.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8530,7 +8530,7 @@
     {
       "route": "blockchain/jolteon-ditto",
       "publicPath": "cs/blockchain/jolteon-ditto",
-      "title": "Jolteon·Ditto는 멈춘 합의를 어떻게 비동기 경로로 전환할까요?",
+      "title": "Jolteon과 Ditto는 멈춘 합의를 어떻게 비동기 경로로 전환할까?",
       "sourcePath": "src/pages/articles/blockchain/jolteon-ditto.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -8546,7 +8546,7 @@
     {
       "route": "blockchain/kohaku-provider",
       "publicPath": "cs/blockchain/kohaku-provider",
-      "title": "Kohaku Provider는 같은 API 뒤의 신뢰 경로를 어떻게 드러낼까요?",
+      "title": "Kohaku Provider로 읽은 블록 17의 로그는 어디서 왔을까?",
       "sourcePath": "src/pages/articles/blockchain/kohaku-provider.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8562,7 +8562,7 @@
     {
       "route": "blockchain/kohaku-provider-validation",
       "publicPath": "cs/blockchain/kohaku-provider-validation",
-      "title": "Kohaku Provider 변경을 어떻게 검증하고 되돌릴까요?",
+      "title": "Kohaku Provider를 바꾼 뒤 두 응답을 어떻게 비교할까?",
       "sourcePath": "src/pages/articles/blockchain/kohaku-provider-validation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8674,7 +8674,7 @@
     {
       "route": "blockchain/lsm-engine-validation",
       "publicPath": "cs/blockchain/lsm-engine-validation",
-      "title": "LSM 엔진 검증: 복구 뒤 비용 비교",
+      "title": "LSM 설정을 바꾼 뒤 복구와 비용을 확인하는 순서",
       "sourcePath": "src/pages/articles/ethereum/lsm-engine-validation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8690,7 +8690,7 @@
     {
       "route": "blockchain/lsm-tree",
       "publicPath": "cs/blockchain/lsm-tree",
-      "title": "LSM 트리: 쓰고 읽고 합치는 과정",
+      "title": "LSM 트리에서 한 키를 쓰고 읽고 합치는 과정",
       "sourcePath": "src/pages/articles/ethereum/lsm-tree.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8706,7 +8706,7 @@
     {
       "route": "blockchain/mdbx-internals",
       "publicPath": "cs/blockchain/mdbx-internals",
-      "title": "MDBX: mmap·Copy-on-Write·MVCC generation",
+      "title": "MDBX에서 읽던 값을 유지하며 새 값을 쓰는 법",
       "sourcePath": "src/pages/articles/ethereum/mdbx-internals.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8722,7 +8722,7 @@
     {
       "route": "blockchain/mdbx-validation",
       "publicPath": "cs/blockchain/mdbx-validation",
-      "title": "MDBX 검증: commit 중단과 generation 복구",
+      "title": "MDBX를 중단한 뒤 어느 세대까지 복구됐는지 확인하는 법",
       "sourcePath": "src/pages/articles/ethereum/mdbx-validation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8738,7 +8738,7 @@
     {
       "route": "blockchain/merkle-patricia-trie",
       "publicPath": "cs/blockchain/merkle-patricia-trie",
-      "title": "Ethereum MPT: 주소에서 stateRoot까지",
+      "title": "이더리움 MPT에서 주소와 계정 잔액을 확인하는 법",
       "sourcePath": "src/pages/articles/ethereum/merkle-patricia-trie.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8770,7 +8770,7 @@
     {
       "route": "blockchain/narwhal-deep",
       "publicPath": "cs/blockchain/narwhal-deep",
-      "title": "Narwhal은 거래 원문을 다시 보내지 않고 어떻게 가용성을 증명할까요?",
+      "title": "Narwhal은 거래 원문을 다시 보내지 않고도 어떻게 나중에 되찾을 수 있음을 증명할까?",
       "sourcePath": "src/pages/articles/blockchain/narwhal-deep.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8786,7 +8786,7 @@
     {
       "route": "blockchain/node-architecture",
       "publicPath": "cs/blockchain/node-architecture",
-      "title": "이더리움 노드 한 대: 계산과 기록 선택이 만나는 과정",
+      "title": "이더리움 노드에서 거래를 계산하고 따를 블록을 고르는 과정",
       "sourcePath": "src/pages/articles/ethereum/node-architecture.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -8818,7 +8818,7 @@
     {
       "route": "blockchain/pbft-deep",
       "publicPath": "cs/blockchain/pbft-deep",
-      "title": "복제본 하나가 거짓말해도 PBFT는 어떻게 같은 결과를 만들까요?",
+      "title": "복제본 하나가 거짓말해도 PBFT는 어떻게 같은 결과를 만들까?",
       "sourcePath": "src/pages/articles/blockchain/pbft-deep.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -8850,7 +8850,7 @@
     {
       "route": "blockchain/pq-account",
       "publicPath": "cs/blockchain/pq-account",
-      "title": "양자내성 계정: 송금·검증·nonce·복구 이전",
+      "title": "양자내성 서명으로 계정을 옮길 때 대조할 송금 기록",
       "sourcePath": "src/pages/articles/blockchain/pq-account.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9106,7 +9106,7 @@
     {
       "route": "blockchain/prysm-gossipsub",
       "publicPath": "cs/blockchain/prysm-gossipsub",
-      "title": "Prysm Gossipsub: 토픽과 메시지 검증",
+      "title": "Prysm의 GossipSub는 어느 이웃에게 블록 소식을 전할까?",
       "sourcePath": "src/pages/articles/ethereum/prysm-gossipsub.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9266,10 +9266,10 @@
     {
       "route": "blockchain/reth",
       "publicPath": "cs/blockchain/reth",
-      "title": "Reth 아키텍처 개요",
+      "title": "Reth가 받은 블록을 검증하고 잔액을 읽기까지",
       "sourcePath": "src/pages/articles/ethereum/reth.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -9282,7 +9282,7 @@
     {
       "route": "blockchain/reth-alloy-primitives",
       "publicPath": "cs/blockchain/reth-alloy-primitives",
-      "title": "Reth 값과 바이트: Alloy·RLP",
+      "title": "앨로이로 계약 주소를 만들며 익히는 자료형과 RLP",
       "sourcePath": "src/pages/articles/ethereum/reth-alloy-primitives.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9298,7 +9298,7 @@
     {
       "route": "blockchain/reth-blob-admission",
       "publicPath": "cs/blockchain/reth-blob-admission",
-      "title": "Reth Blob Admission · 검증에서 Pool 삽입까지",
+      "title": "Reth는 검증을 마친 블롭 거래를 어떻게 대기열에 넣을까?",
       "sourcePath": "src/pages/articles/ethereum/reth-blob-admission.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9314,7 +9314,7 @@
     {
       "route": "blockchain/reth-blob-reorg-release",
       "publicPath": "cs/blockchain/reth-blob-reorg-release",
-      "title": "Reth Blob Reorg · 재주입과 정리",
+      "title": "기준 체인이 바뀌면 Reth는 빠진 블롭 거래를 어떻게 되돌릴까?",
       "sourcePath": "src/pages/articles/ethereum/reth-blob-reorg-release.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9330,7 +9330,7 @@
     {
       "route": "blockchain/reth-blob-storage",
       "publicPath": "cs/blockchain/reth-blob-storage",
-      "title": "Reth BlobStore · Sidecar 보관과 정리",
+      "title": "Reth는 블롭 자료를 어디에 보관하고 언제 지울까?",
       "sourcePath": "src/pages/articles/ethereum/reth-blob-storage.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -9346,7 +9346,7 @@
     {
       "route": "blockchain/reth-block-execution",
       "publicPath": "cs/blockchain/reth-block-execution",
-      "title": "Reth Block Execution: 순차 실행과 검증 경계",
+      "title": "Reth가 블록 안의 거래를 순서대로 실행하고 결과를 확인하는 법",
       "sourcePath": "src/pages/articles/ethereum/reth-block-execution.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -9362,7 +9362,7 @@
     {
       "route": "blockchain/reth-block-execution-validation",
       "publicPath": "cs/blockchain/reth-block-execution-validation",
-      "title": "Reth Block Execution 검증: 회귀·복구·rollback",
+      "title": "두 실행기로 같은 블록을 처리하고 복구 결과까지 비교하는 법",
       "sourcePath": "src/pages/articles/ethereum/reth-block-execution-validation/index.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -9378,7 +9378,7 @@
     {
       "route": "blockchain/reth-chainspec",
       "publicPath": "cs/blockchain/reth-chainspec",
-      "title": "Reth 체인 규칙과 첫 상태",
+      "title": "Reth가 첫 블록과 규칙을 정하는 법",
       "sourcePath": "src/pages/articles/ethereum/reth-chainspec.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9394,7 +9394,7 @@
     {
       "route": "blockchain/reth-cli",
       "publicPath": "cs/blockchain/reth-cli",
-      "title": "Reth CLI & 노드 빌더",
+      "title": "Reth가 명령줄의 설정으로 노드를 시작하는 법",
       "sourcePath": "src/pages/articles/ethereum/reth-cli.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -9410,7 +9410,7 @@
     {
       "route": "blockchain/reth-db",
       "publicPath": "cs/blockchain/reth-db",
-      "title": "Reth Storage V2: 세 저장소와 한 가시 지점",
+      "title": "Reth의 세 저장소에서 한 시점의 값을 읽는 법",
       "sourcePath": "src/pages/articles/ethereum/reth-db.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -9426,7 +9426,7 @@
     {
       "route": "blockchain/reth-db-validation",
       "publicPath": "cs/blockchain/reth-db-validation",
-      "title": "Reth Storage V2 검증: migration·crash·rollback",
+      "title": "Reth의 저장 방식을 V2로 옮기는 도중에 멈추면",
       "sourcePath": "src/pages/articles/ethereum/reth-db-validation/index.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -9442,7 +9442,7 @@
     {
       "route": "blockchain/reth-eip1559",
       "publicPath": "cs/blockchain/reth-eip1559",
-      "title": "Reth EIP-1559: 다음 가격과 수수료 정산",
+      "title": "Reth EIP-1559에서 다음 기본 수수료와 Alice의 지불액을 구한다",
       "sourcePath": "src/pages/articles/ethereum/reth-eip1559.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9458,7 +9458,7 @@
     {
       "route": "blockchain/reth-eip1559-validation",
       "publicPath": "cs/blockchain/reth-eip1559-validation",
-      "title": "Reth EIP-1559 검증: 정수 경계·경로 대조·복구",
+      "title": "Reth의 기본 수수료 계산을 바꾸기 전에 세 경로와 복구를 시험한다",
       "sourcePath": "src/pages/articles/ethereum/reth-eip1559-validation/index.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9474,7 +9474,7 @@
     {
       "route": "blockchain/reth-eip4844",
       "publicPath": "cs/blockchain/reth-eip4844",
-      "title": "EIP-4844 Blob · Transaction과 Sidecar",
+      "title": "EIP-4844 블롭 거래와 첨부 자료는 어디서 짝을 맞출까?",
       "sourcePath": "src/pages/articles/ethereum/reth-eip4844.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9490,7 +9490,7 @@
     {
       "route": "blockchain/reth-exex",
       "publicPath": "cs/blockchain/reth-exex",
-      "title": "Reth ExEx: canonical 변화와 파생 상태",
+      "title": "Reth의 기준 체인이 바뀌면 ExEx는 검색 결과를 어떻게 고칠까?",
       "sourcePath": "src/pages/articles/ethereum/reth-exex.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9506,7 +9506,7 @@
     {
       "route": "blockchain/reth-mev",
       "publicPath": "cs/blockchain/reth-mev",
-      "title": "Reth와 MEV: local payload와 external builder",
+      "title": "Reth와 MEV에서 로컬 후보와 외부 제안을 구분하는 법",
       "sourcePath": "src/pages/articles/ethereum/reth-mev.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9522,10 +9522,10 @@
     {
       "route": "blockchain/reth-net",
       "publicPath": "cs/blockchain/reth-net",
-      "title": "Reth P2P: 후보 주소에서 ETH 세션까지",
+      "title": "Reth는 이웃 노드와 언제부터 거래를 주고받을까?",
       "sourcePath": "src/pages/articles/ethereum/reth-net.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -9538,7 +9538,7 @@
     {
       "route": "blockchain/reth-net-validation",
       "publicPath": "cs/blockchain/reth-net-validation",
-      "title": "Reth P2P 검증: 세션·장애·Rollback",
+      "title": "Reth의 통신 기능을 바꾸면 연결과 복구 결과가 같을까?",
       "sourcePath": "src/pages/articles/ethereum/reth-net-validation/index.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9554,7 +9554,7 @@
     {
       "route": "blockchain/reth-payload-builder",
       "publicPath": "cs/blockchain/reth-payload-builder",
-      "title": "Reth Payload Builder: 요청에서 후보 Block까지",
+      "title": "Reth는 한 번 받은 조립 요청으로 어떻게 후보 블록을 개선할까?",
       "sourcePath": "src/pages/articles/ethereum/reth-payload-builder.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9570,7 +9570,7 @@
     {
       "route": "blockchain/reth-payload-builder-validation",
       "publicPath": "cs/blockchain/reth-payload-builder-validation",
-      "title": "Reth Payload Builder 검증: 장애·복구·결정",
+      "title": "Reth 블록 조립기를 바꾸기 전에 어떤 결과를 대조할까?",
       "sourcePath": "src/pages/articles/ethereum/reth-payload-builder-validation/index.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9586,7 +9586,7 @@
     {
       "route": "blockchain/reth-pipeline",
       "publicPath": "cs/blockchain/reth-pipeline",
-      "title": "Reth Pipeline: stage·checkpoint·unwind",
+      "title": "Reth가 과거 블록을 나눠 처리하고 멈춘 곳에서 이어가는 법",
       "sourcePath": "src/pages/articles/ethereum/reth-pipeline.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -9602,7 +9602,7 @@
     {
       "route": "blockchain/reth-pipeline-validation",
       "publicPath": "cs/blockchain/reth-pipeline-validation",
-      "title": "Reth Pipeline 검증: 중단·재시작·unwind",
+      "title": "Reth 동기화를 중단한 뒤 진행 지점과 결과를 대조하는 법",
       "sourcePath": "src/pages/articles/ethereum/reth-pipeline-validation/index.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -9618,7 +9618,7 @@
     {
       "route": "blockchain/reth-precompiles",
       "publicPath": "cs/blockchain/reth-precompiles",
-      "title": "Reth Precompile: Fork Registry와 Gas Gate",
+      "title": "Reth가 0x02에서 내장 함수를 찾고 가스 비용을 계산하는 법",
       "sourcePath": "src/pages/articles/ethereum/reth-precompiles.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9634,7 +9634,7 @@
     {
       "route": "blockchain/reth-precompiles-validation",
       "publicPath": "cs/blockchain/reth-precompiles-validation",
-      "title": "Reth Precompile 검증: Registry·Gas·Backend·Rollback",
+      "title": "Reth 내장 함수의 반환값과 가스 사용량을 비교하는 법",
       "sourcePath": "src/pages/articles/ethereum/reth-precompiles-validation/index.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9650,10 +9650,10 @@
     {
       "route": "blockchain/reth-provider",
       "publicPath": "cs/blockchain/reth-provider",
-      "title": "Reth 상태 조회: 한 블록을 고정해 읽기",
+      "title": "Reth가 한 블록의 잔액과 저장 칸을 읽는 순서",
       "sourcePath": "src/pages/articles/ethereum/reth-provider.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -9666,7 +9666,7 @@
     {
       "route": "blockchain/reth-provider-validation",
       "publicPath": "cs/blockchain/reth-provider-validation",
-      "title": "Reth Provider 검증: flush·reorg·prune",
+      "title": "Reth의 상태 조회를 바꾸기 전에 확인할 네 가지 요청",
       "sourcePath": "src/pages/articles/ethereum/reth-provider-validation/index.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9682,10 +9682,10 @@
     {
       "route": "blockchain/reth-rpc",
       "publicPath": "cs/blockchain/reth-rpc",
-      "title": "Reth RPC: 한 노드의 두 입구",
+      "title": "Reth에서 지갑의 잔액 조회와 후보 블록 검증은 어떻게 이어질까?",
       "sourcePath": "src/pages/articles/ethereum/reth-rpc.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": false,
       "hasCustomVisual": true,
@@ -9698,7 +9698,7 @@
     {
       "route": "blockchain/reth-sync",
       "publicPath": "cs/blockchain/reth-sync",
-      "title": "Reth 동기화: 모르는 head에서 live 복귀까지",
+      "title": "Reth는 빠진 부모 블록을 어떻게 채우고 실시간 처리로 돌아올까?",
       "sourcePath": "src/pages/articles/ethereum/reth-sync.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -9714,7 +9714,7 @@
     {
       "route": "blockchain/reth-trie",
       "publicPath": "cs/blockchain/reth-trie",
-      "title": "Reth Trie & 상태 루트 계산",
+      "title": "잔액이 바뀌면 Reth는 상태 루트를 어떻게 다시 계산할까?",
       "sourcePath": "src/pages/articles/ethereum/reth-trie.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9730,7 +9730,7 @@
     {
       "route": "blockchain/reth-txpool",
       "publicPath": "cs/blockchain/reth-txpool",
-      "title": "Reth TxPool: 검증·서브풀·거래 순서",
+      "title": "Reth가 거래 대기열에서 블록 후보를 고르는 순서",
       "sourcePath": "src/pages/articles/ethereum/reth-txpool.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9762,7 +9762,7 @@
     {
       "route": "blockchain/robinhood-chain-blob-demand",
       "publicPath": "cs/blockchain/robinhood-chain-blob-demand",
-      "title": "Robinhood Chain과 블롭 수요: 평균·기여·BPO 회계",
+      "title": "로빈후드 체인이 블롭 수요에 기여한 몫은 어떻게 잴까?",
       "sourcePath": "src/pages/articles/blockchain/robinhood-chain-blob-demand.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9778,7 +9778,7 @@
     {
       "route": "blockchain/robinhood-chain-settlement",
       "publicPath": "cs/blockchain/robinhood-chain-settlement",
-      "title": "Robinhood Chain: 전송 확정·브리지 인출·Stock Token 권리",
+      "title": "로빈후드 체인에서 전송을 확인한 뒤 인출과 권리를 읽는 법",
       "sourcePath": "src/pages/articles/blockchain/robinhood-chain-settlement.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9794,7 +9794,7 @@
     {
       "route": "blockchain/rollup-fundamentals",
       "publicPath": "cs/blockchain/rollup-fundamentals",
-      "title": "롤업 기초: Optimistic vs ZK Rollup",
+      "title": "롤업은 두 송금의 결과를 어떻게 확인할까?",
       "sourcePath": "src/pages/articles/blockchain/rollup-fundamentals.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9810,7 +9810,7 @@
     {
       "route": "blockchain/rwa-composition",
       "publicPath": "cs/blockchain/rwa-composition",
-      "title": "기관 토큰화: BUIDL의 권리·평가·매매·현금 회수",
+      "title": "BUIDL 펀드 지분의 권리와 평가액, 매매와 현금 회수",
       "sourcePath": "src/pages/articles/blockchain/rwa-composition.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9842,7 +9842,7 @@
     {
       "route": "blockchain/stablecoin-overview",
       "publicPath": "cs/blockchain/stablecoin-overview",
-      "title": "스테이블코인 개요 — 4가지 유형 & 안정성 메커니즘",
+      "title": "스테이블코인의 4가지 유형과 상환 경로",
       "sourcePath": "src/pages/articles/blockchain/stablecoin-overview.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9858,7 +9858,7 @@
     {
       "route": "blockchain/tendermint-bft",
       "publicPath": "cs/blockchain/tendermint-bft",
-      "title": "제안자가 바뀌어도 Tendermint는 어떻게 블록 하나만 결정할까요?",
+      "title": "제안자가 바뀌어도 Tendermint는 어떻게 블록 하나만 결정할까?",
       "sourcePath": "src/pages/articles/blockchain/tendermint-bft.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9938,7 +9938,7 @@
     {
       "route": "blockchain/usdc-circle",
       "publicPath": "cs/blockchain/usdc-circle",
-      "title": "USDC: 100달러가 토큰이 되고 돌아오는 법",
+      "title": "100달러로 발행한 USDC 중 40을 상환하는 과정",
       "sourcePath": "src/pages/articles/blockchain/usdc-circle.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -9970,7 +9970,7 @@
     {
       "route": "blockchain/webcat-frontend-integrity",
       "publicPath": "cs/blockchain/webcat-frontend-integrity",
-      "title": "WEBCAT: 서명 manifest와 frontend code transparency",
+      "title": "WEBCAT은 브라우저가 받은 app.js의 출처를 어떻게 확인할까?",
       "sourcePath": "src/pages/articles/blockchain/webcat-frontend-integrity.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -11634,10 +11634,10 @@
     {
       "route": "crypto/jolt",
       "publicPath": "cs/crypto/jolt",
-      "title": "Jolt: 명령 실행과 메모리 읽기·쓰기의 증명",
+      "title": "Jolt에서 명령과 메모리 기록을 함께 검증하는 법",
       "sourcePath": "src/pages/articles/blockchain/jolt.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -11858,7 +11858,7 @@
     {
       "route": "crypto/pq-certificates-and-signature-size",
       "publicPath": "cs/crypto/pq-certificates-and-signature-size",
-      "title": "인증서와 서명 크기: 인증 쪽 전환이 느린 이유",
+      "title": "인증서와 서명 크기로 살펴보는 인증 방식의 전환",
       "sourcePath": "src/pages/articles/crypto/pq-certificates-and-signature-size.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -11874,7 +11874,7 @@
     {
       "route": "crypto/pqc-migration-timelines-and-inventory",
       "publicPath": "cs/crypto/pqc-migration-timelines-and-inventory",
-      "title": "전환 일정과 암호 목록 조사",
+      "title": "설치한 제품을 조사하고 암호 전환 일정을 잡는 법",
       "sourcePath": "src/pages/articles/crypto/pqc-migration-timelines-and-inventory.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -11906,7 +11906,7 @@
     {
       "route": "crypto/proofofsql",
       "publicPath": "cs/crypto/proofofsql",
-      "title": "Proof of SQL: plan·result·열 commitment를 한 점에서 검증하기",
+      "title": "Proof of SQL로 합계 410과 행 수 4를 확인하는 법",
       "sourcePath": "src/pages/articles/blockchain/proofofsql.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -11922,7 +11922,7 @@
     {
       "route": "crypto/prover-memory-and-verifier-cost",
       "publicPath": "cs/crypto/prover-memory-and-verifier-cost",
-      "title": "증명기 메모리와 검증 비용",
+      "title": "증명자가 쓰는 메모리와 검증자가 쓰는 가스",
       "sourcePath": "src/pages/articles/blockchain/prover-memory-and-verifier-cost/index.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -12002,7 +12002,7 @@
     {
       "route": "crypto/risc0",
       "publicPath": "cs/crypto/risc0",
-      "title": "RISC Zero: guest 실행 claim과 receipt 검증",
+      "title": "RISC Zero에서 곱셈 프로그램의 실행 영수증을 확인하는 법",
       "sourcePath": "src/pages/articles/blockchain/risc0.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -12018,10 +12018,10 @@
     {
       "route": "crypto/scroll-zkevm",
       "publicPath": "cs/crypto/scroll-zkevm",
-      "title": "Scroll zkEVM: OpenVM 상태 전이에서 L1 bundle proof까지",
+      "title": "Scroll이 블록을 다시 실행해 L1에서 상태를 확정하는 과정",
       "sourcePath": "src/pages/articles/blockchain/scroll-zkevm.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": false,
       "hasCustomVisual": true,
@@ -13282,7 +13282,7 @@
     {
       "route": "gpu/cfd-finite-volume-gpu",
       "publicPath": "cs/gpu/cfd-finite-volume-gpu",
-      "title": "CFD: 네 cell의 보존 장부에서 GPU time-to-solution까지",
+      "title": "유한체적법으로 유체의 흐름을 계산할 때 GPU는 어디서 기다릴까",
       "sourcePath": "src/pages/articles/gpu/cfd-finite-volume-gpu.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13394,7 +13394,7 @@
     {
       "route": "gpu/cuda-persistent-kernels",
       "publicPath": "cs/gpu/cuda-persistent-kernels",
-      "title": "CUDA persistent kernel: queue, worker, work assignment, shutdown",
+      "title": "상주 커널은 남은 작업을 어떻게 나눠 맡을까",
       "sourcePath": "src/pages/articles/gpu/cuda-persistent-kernels.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13842,7 +13842,7 @@
     {
       "route": "gpu/ec-gpu-gen",
       "publicPath": "cs/gpu/ec-gpu-gen",
-      "title": "ec-gpu-gen: 커브별 CUDA/OpenCL 커널 자동 생성",
+      "title": "ec-gpu-gen이 CUDA와 OpenCL 커널을 만드는 과정",
       "sourcePath": "src/pages/articles/gpu/ec-gpu-gen.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13858,7 +13858,7 @@
     {
       "route": "gpu/ec-gpu-ops",
       "publicPath": "cs/gpu/ec-gpu-ops",
-      "title": "타원곡선 GPU 연산: Fp 곱셈, 점 덧셈 CUDA 커널",
+      "title": "GPU로 타원곡선의 점을 더하고 결과를 확인하는 법",
       "sourcePath": "src/pages/articles/gpu/ec-gpu-ops.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13890,7 +13890,7 @@
     {
       "route": "gpu/filecoin-gpu-proofs",
       "publicPath": "cs/gpu/filecoin-gpu-proofs",
-      "title": "Filecoin 증명 GPU: phase artifact와 검증 gate",
+      "title": "파일코인 증명을 GPU로 가속할 때 무엇을 확인할까",
       "sourcePath": "src/pages/articles/blockchain/filecoin-gpu-proofs.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13906,7 +13906,7 @@
     {
       "route": "gpu/gemmini-pe-mac-dataflow",
       "publicPath": "cs/gpu/gemmini-pe-mac-dataflow",
-      "title": "Gemmini PE 한 칸: OS는 출력, WS는 weight를 붙잡는다",
+      "title": "제미니 한 칸에서 중간 합을 남길 때와 가중치를 남길 때",
       "sourcePath": "src/pages/articles/gpu/gemmini-pe-mac-dataflow.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13970,7 +13970,7 @@
     {
       "route": "gpu/gpu-data-movement-optimization",
       "publicPath": "cs/gpu/gpu-data-movement-optimization",
-      "title": "Data movement 최적화: byte 절감과 overlap",
+      "title": "GPU가 값을 덜 옮기고 이동과 계산을 겹치는 방법",
       "sourcePath": "src/pages/articles/gpu/gpu-data-movement-optimization.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14050,7 +14050,7 @@
     {
       "route": "gpu/gpu-proof-pipeline",
       "publicPath": "cs/gpu/gpu-proof-pipeline",
-      "title": "GPU 증명 파이프라인: Groth16/PLONK 전체 흐름",
+      "title": "그로스16과 플롱크에서 GPU 작업을 잇는 순서",
       "sourcePath": "src/pages/articles/gpu/gpu-proof-pipeline.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -14066,7 +14066,7 @@
     {
       "route": "gpu/gpu-witness-gen",
       "publicPath": "cs/gpu/gpu-witness-gen",
-      "title": "GPU Witness 생성: dataflow frontier와 검증 gate",
+      "title": "증인 값을 GPU로 계산할 때 지켜야 할 순서",
       "sourcePath": "src/pages/articles/gpu/gpu-witness-gen.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14274,7 +14274,7 @@
     {
       "route": "gpu/kzg-gpu",
       "publicPath": "cs/gpu/kzg-gpu",
-      "title": "KZG 커밋먼트 GPU: SRS, MSM 기반 커밋, Batch Opening",
+      "title": "GPU의 KZG 커밋과 증명을 같은 요청에서 검증하는 법",
       "sourcePath": "src/pages/articles/gpu/kzg-gpu.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14290,10 +14290,10 @@
     {
       "route": "gpu/megakernel-design-tradeoffs",
       "publicPath": "cs/gpu/megakernel-design-tradeoffs",
-      "title": "Megakernel: 전역 scheduling 의 이득과 자원 공유 비용",
+      "title": "메가커널은 어디까지 합치는 편이 빠를까",
       "sourcePath": "src/pages/articles/gpu/megakernel-design-tradeoffs.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -14306,7 +14306,7 @@
     {
       "route": "gpu/msm-gpu-impl",
       "publicPath": "cs/gpu/msm-gpu-impl",
-      "title": "MSM GPU 구현: 버킷 누적과 커널 설계",
+      "title": "GPU에서 여러 점을 더할 때 통을 나누는 법",
       "sourcePath": "src/pages/articles/gpu/msm-gpu-impl.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14322,7 +14322,7 @@
     {
       "route": "gpu/msm-ntt",
       "publicPath": "cs/gpu/msm-ntt",
-      "title": "MSM·NTT GPU workload: bucket, stage, residency",
+      "title": "MSM과 NTT는 GPU에서 각각 무엇을 기다릴까",
       "sourcePath": "src/pages/articles/blockchain/msm-ntt.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14354,7 +14354,7 @@
     {
       "route": "gpu/ntt-gpu-impl",
       "publicPath": "cs/gpu/ntt-gpu-impl",
-      "title": "NTT GPU 구현: Butterfly 커널과 메모리 전략",
+      "title": "GPU에서 수론적 변환의 배열 순서를 맞추는 법",
       "sourcePath": "src/pages/articles/gpu/ntt-gpu-impl.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14434,7 +14434,7 @@
     {
       "route": "gpu/poly-ops-gpu",
       "publicPath": "cs/gpu/poly-ops-gpu",
-      "title": "다항식 연산 GPU: coset NTT, 나눗셈, 다점 평가",
+      "title": "GPU 다항식 연산에서 계수와 지점별 값을 구분하는 법",
       "sourcePath": "src/pages/articles/gpu/poly-ops-gpu.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14450,7 +14450,7 @@
     {
       "route": "gpu/poseidon-gpu",
       "publicPath": "cs/gpu/poseidon-gpu",
-      "title": "Poseidon GPU: parameter artifact와 batch kernel",
+      "title": "GPU에서 포세이돈 해시와 머클 트리의 결과를 확인하는 법",
       "sourcePath": "src/pages/articles/gpu/poseidon-gpu.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14466,7 +14466,7 @@
     {
       "route": "gpu/rapidsnark-gpu",
       "publicPath": "cs/gpu/rapidsnark-gpu",
-      "title": "rapidsnark: Groth16 GPU Prover 구현 분석",
+      "title": "래피드스나크의 CPU 계산과 GPU를 연결하는 제안",
       "sourcePath": "src/pages/articles/gpu/rapidsnark-gpu.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14578,10 +14578,10 @@
     {
       "route": "gpu/triton-kernel-programming-and-compiler",
       "publicPath": "cs/gpu/triton-kernel-programming-and-compiler",
-      "title": "Triton: block 프로그래밍 모델, autotune, MLIR 컴파일, specialization",
+      "title": "트라이튼에서 원소를 묶고 실행 설정을 고르는 방법",
       "sourcePath": "src/pages/articles/gpu/triton-kernel-programming-and-compiler.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -14930,7 +14930,7 @@
     {
       "route": "isms-aml/aml-cdd-deep",
       "publicPath": "cs/isms-aml/aml-cdd-deep",
-      "title": "고객확인제도 심층 — CDD·EDD·실제소유자·Travel Rule",
+      "title": "법인의 실제소유자와 거래 목적 확인",
       "sourcePath": "src/pages/articles/isms-aml/aml-cdd-deep.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14946,7 +14946,7 @@
     {
       "route": "isms-aml/aml-compliance",
       "publicPath": "cs/isms-aml/aml-compliance",
-      "title": "AML/CFT 컴플라이언스 — VASP 자금세탁방지 체계",
+      "title": "자금세탁방지 업무에서 누가 무엇을 결정할까",
       "sourcePath": "src/pages/articles/isms-aml/aml-compliance.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14962,7 +14962,7 @@
     {
       "route": "isms-aml/aml-fds-deep",
       "publicPath": "cs/isms-aml/aml-fds-deep",
-      "title": "이상거래 탐지 — Feature lineage·rule/model·case",
+      "title": "이상거래 경보의 근거와 검토 시간",
       "sourcePath": "src/pages/articles/isms-aml/aml-fds-deep.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14978,7 +14978,7 @@
     {
       "route": "isms-aml/aml-rba-deep",
       "publicPath": "cs/isms-aml/aml-rba-deep",
-      "title": "위험기반 접근법 — FATF 프레임워크와 전사 위험평가",
+      "title": "위험기반접근법과 조직 전체의 위험 평가",
       "sourcePath": "src/pages/articles/isms-aml/aml-rba-deep.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14994,7 +14994,7 @@
     {
       "route": "isms-aml/aml-str-reporting",
       "publicPath": "cs/isms-aml/aml-str-reporting",
-      "title": "의심거래 보고 — SAR 작성·FIU 보고·Tipping-off 금지",
+      "title": "의심거래보고의 판단 근거와 접수 확인",
       "sourcePath": "src/pages/articles/isms-aml/aml-str-reporting.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15058,7 +15058,7 @@
     {
       "route": "isms-aml/isms-backup-recovery",
       "publicPath": "cs/isms-aml/isms-backup-recovery",
-      "title": "백업 및 재해복구 — 정책 수립부터 복구 테스트까지",
+      "title": "급여 업무가 멈췄을 때 백업으로 어디까지 복구할 수 있을까?",
       "sourcePath": "src/pages/articles/isms-aml/isms-backup-recovery.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15074,7 +15074,7 @@
     {
       "route": "isms-aml/isms-dev-security",
       "publicPath": "cs/isms-aml/isms-dev-security",
-      "title": "개발 보안 — 시큐어코딩·배포·취약점 관리",
+      "title": "급여 조회 권한을 고친 코드가 실제로 배포되기까지",
       "sourcePath": "src/pages/articles/isms-aml/isms-dev-security.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15090,10 +15090,10 @@
     {
       "route": "isms-aml/isms-encryption",
       "publicPath": "cs/isms-aml/isms-encryption",
-      "title": "암호화 적용 — 데이터·비밀번호·키 수명주기",
+      "title": "급여 계좌번호와 비밀번호를 다르게 보관하는 이유",
       "sourcePath": "src/pages/articles/isms-aml/isms-encryption.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -15106,7 +15106,7 @@
     {
       "route": "isms-aml/isms-incident-response",
       "publicPath": "cs/isms-aml/isms-incident-response",
-      "title": "사고 예방 및 대응 — 탐지부터 재발방지까지",
+      "title": "급여 파일 반출 경보부터 정상 운영을 재개하기까지",
       "sourcePath": "src/pages/articles/isms-aml/isms-incident-response.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15154,7 +15154,7 @@
     {
       "route": "isms-aml/isms-privacy-lifecycle",
       "publicPath": "cs/isms-aml/isms-privacy-lifecycle",
-      "title": "개인정보 생명주기 — 목적·보유·파생물·검증된 파기",
+      "title": "개인정보를 언제 어디에서 파기해야 할까",
       "sourcePath": "src/pages/articles/isms-aml/isms-privacy-lifecycle.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -15170,10 +15170,10 @@
     {
       "route": "isms-aml/isms-privacy-policy",
       "publicPath": "cs/isms-aml/isms-privacy-policy",
-      "title": "개인정보 처리방침 — 공시·선택·runtime parity",
+      "title": "개인정보 처리방침과 실제 전송 내역 대조",
       "sourcePath": "src/pages/articles/isms-aml/isms-privacy-policy.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": false,
       "hasCustomVisual": true,
@@ -15186,7 +15186,7 @@
     {
       "route": "isms-aml/isms-security-infra",
       "publicPath": "cs/isms-aml/isms-security-infra",
-      "title": "보안 인프라 운영 — Zone Enforcement에서 Telemetry Release까지",
+      "title": "급여 조회 한 건으로 보는 방화벽과 침입 탐지, 보안 기록",
       "sourcePath": "src/pages/articles/isms-aml/isms-security-infra.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15218,7 +15218,7 @@
     {
       "route": "isms-aml/vasp-custody-management",
       "publicPath": "cs/isms-aml/vasp-custody-management",
-      "title": "가상자산 보관 관리 — 콜드월렛 80%·Proof of Reserves·수탁",
+      "title": "가상자산 보관과 고객 장부 대조",
       "sourcePath": "src/pages/articles/isms-aml/vasp-custody-management.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15234,7 +15234,7 @@
     {
       "route": "isms-aml/vasp-unfair-trading",
       "publicPath": "cs/isms-aml/vasp-unfair-trading",
-      "title": "불공정거래 방지 — 미공개정보·시세조종·내부자거래",
+      "title": "가상자산 이상거래 감시와 불공정거래 검토",
       "sourcePath": "src/pages/articles/isms-aml/vasp-unfair-trading.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15250,7 +15250,7 @@
     {
       "route": "isms-aml/vasp-wallet-security",
       "publicPath": "cs/isms-aml/vasp-wallet-security",
-      "title": "VASP 지갑 보안과 내부통제",
+      "title": "가상자산사업자의 지갑과 출금 승인",
       "sourcePath": "src/pages/articles/isms-aml/vasp-wallet-security.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -18130,7 +18130,7 @@
     {
       "route": "tee/amd-sev",
       "publicPath": "cs/tee/amd-sev",
-      "title": "AMD SEV: 기밀 VM 보호 메커니즘",
+      "title": "AMD SEV-SNP에서 가상 머신의 페이지 소유권을 확인하는 법",
       "sourcePath": "src/pages/articles/tee/amd-sev.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -18146,10 +18146,10 @@
     {
       "route": "tee/arm-cca",
       "publicPath": "cs/tee/arm-cca",
-      "title": "ARM CCA: Realm Management Architecture (심층 분석)",
+      "title": "Arm CCA에서 렐름이 전용 메모리를 넘겨받는 절차",
       "sourcePath": "src/pages/articles/tee/arm-cca.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": false,
       "hasCustomVisual": true,
@@ -18162,7 +18162,7 @@
     {
       "route": "tee/dstack",
       "publicPath": "cs/tee/dstack",
-      "title": "dStack: Intel TDX 기밀 VM 인프라",
+      "title": "dstack으로 배포한 급여 앱을 어떻게 확인할까?",
       "sourcePath": "src/pages/articles/tee/dstack.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -18178,7 +18178,7 @@
     {
       "route": "tee/hw-security",
       "publicPath": "cs/tee/hw-security",
-      "title": "하드웨어 보안 기초: TCB, 메모리 암호화, 원격 증명",
+      "title": "급여 파일을 지키려면 하드웨어를 어디까지 믿어야 할까?",
       "sourcePath": "src/pages/articles/tee/hw-security.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -18194,7 +18194,7 @@
     {
       "route": "tee/intel-sgx",
       "publicPath": "cs/tee/intel-sgx",
-      "title": "Intel SGX: linux-sgx SDK 구현 분석",
+      "title": "인텔 SGX로 급여 프로그램의 일부를 격리하는 법",
       "sourcePath": "src/pages/articles/tee/intel-sgx.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -18210,10 +18210,10 @@
     {
       "route": "tee/intel-tdx",
       "publicPath": "cs/tee/intel-tdx",
-      "title": "Intel TDX: Trust Domain 기밀 VM (심층 분석)",
+      "title": "인텔 TDX 가상 머신에서 급여 프로그램을 실행하는 법",
       "sourcePath": "src/pages/articles/tee/intel-tdx.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -18226,7 +18226,7 @@
     {
       "route": "tee/keylime",
       "publicPath": "cs/tee/keylime",
-      "title": "Keylime: TPM 증거에서 정책 기반 키 반출까지",
+      "title": "Keylime은 급여 컴퓨터의 어떤 기록을 확인할까?",
       "sourcePath": "src/pages/articles/tee/keylime.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -18242,7 +18242,7 @@
     {
       "route": "tee/oasis",
       "publicPath": "cs/tee/oasis",
-      "title": "Oasis Network: TEE 기반 기밀 스마트 컨트랙트",
+      "title": "Oasis가 급여 거래의 실행 결과를 대조하는 법",
       "sourcePath": "src/pages/articles/tee/oasis.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -18258,7 +18258,7 @@
     {
       "route": "tee/op-tee",
       "publicPath": "cs/tee/op-tee",
-      "title": "ARM OP-TEE: TrustZone TEE OS 구현 분석",
+      "title": "OP-TEE가 보안 영역에 들어온 요청을 검사하는 법",
       "sourcePath": "src/pages/articles/tee/op-tee.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -18274,10 +18274,10 @@
     {
       "route": "tee/phala",
       "publicPath": "cs/tee/phala",
-      "title": "Phala Network: TEE 기반 오프체인 컴퓨팅 프로토콜",
+      "title": "2024년 Phala에서 기밀 계약과 외부 요청을 처리한 방식",
       "sourcePath": "src/pages/articles/tee/phala.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": false,
       "hasCustomVisual": true,
@@ -18290,10 +18290,10 @@
     {
       "route": "tee/tee-attestation",
       "publicPath": "cs/tee/tee-attestation",
-      "title": "TEE 원격 증명: 로컬 → 원격 → DCAP",
+      "title": "원격 증명으로 급여 키를 받을 실행 환경을 확인하는 법",
       "sourcePath": "src/pages/articles/tee/tee-attestation.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -18306,7 +18306,7 @@
     {
       "route": "tee/tee-memory",
       "publicPath": "cs/tee/tee-memory",
-      "title": "메모리 격리 & 암호화: CPU 내부 메커니즘",
+      "title": "급여 계산에 쓰는 전용 메모리와 공유 메모리",
       "sourcePath": "src/pages/articles/tee/tee-memory.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -18322,7 +18322,7 @@
     {
       "route": "tee/tee-sealing",
       "publicPath": "cs/tee/tee-sealing",
-      "title": "TEE 데이터 봉인: Identity 정책에서 안전한 마이그레이션까지",
+      "title": "급여 서명 키를 봉인하고 새 버전으로 옮기는 법",
       "sourcePath": "src/pages/articles/tee/tee-sealing.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -18354,7 +18354,7 @@
     {
       "route": "tee/tee-tcb",
       "publicPath": "cs/tee/tee-tcb",
-      "title": "TCB & 측정 부팅: 신뢰 경계의 설계",
+      "title": "부팅 기록을 어디까지 믿을까",
       "sourcePath": "src/pages/articles/tee/tee-tcb.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,

@@ -403,8 +403,8 @@
     },
     {
       "route": "business/tips-program-flow",
-      "status": "pending-full-review",
-      "evidence": "docs/rewrite-status.md#회사-운영-흐름-시범-tips-흐름-2026-12-12"
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#tips-사례-재검토-2026-12-31"
     },
     {
       "route": "business/equity-round-dilution",
