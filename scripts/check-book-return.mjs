@@ -41,6 +41,9 @@ function inspect({ root, flow, selector }) {
 async function check(page, run, base) {
   const url = new URL(base);
   const toc = base + articleHref("ai?vol=theory&ch=" + chapter);
+  // 정적 서버는 목차 디렉터리에 /를 붙인다. 권과 장, 해시까지 같은 주소만 허용한다.
+  const directory = new URL(toc);
+  directory.pathname = directory.pathname.replace(/\/?$/, "/");
   const href = slug => url.pathname.replace(/\/$/, "") + articleHref("ai/" + slug);
   const link = (kind, slug) => {
     const key = kind === "scene" ? flow + " a[data-flow-target]"
@@ -54,7 +57,7 @@ async function check(page, run, base) {
   const ch = page.locator(root);
   const fig = ch.locator(flow);
   const ready = async () => {
-    await page.waitForURL(toc);
+    await page.waitForURL(actual => actual.href === toc || actual.href === directory.href);
     await ch.locator(":scope > button").waitFor();
     await page.evaluate(async () => { await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
   };
