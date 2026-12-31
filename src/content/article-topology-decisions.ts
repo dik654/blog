@@ -659,9 +659,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/tokenizer": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-30",
+    reviewedAt: "2026-12-31",
     rationale: "문자열을 토큰 번호로 바꾸고 임베딩 표에서 행을 찾기까지 한 과정을 따라간다. BPE, WordPiece, Unigram이 각 예시를 어떻게 나누는지 비교하려면 앞에서 정한 어휘와 토큰 번호의 관계를 함께 읽어야 한다.",
-    sharedGate: "처음 나온 예와 각 절에서 새로 쓰는 예를 구분한다. 바이트 병합 순서, 단어 일부를 읽지 못할 때의 처리, 학습과 서비스에서 경로를 고르는 기준을 다섯 절의 그림과 대조한다. 휴대폰에서도 병합 횟수와 분할 점수의 식을 순서대로 읽을 수 있어야 한다.",
+    sharedGate: "처음 나온 예와 각 절에서 새로 쓰는 예를 구분한다. 바이트 병합 순서, 단어 일부를 읽지 못할 때의 처리, 학습과 서비스에서 경로를 고르는 기준을 다섯 절의 그림과 대조한다. 휴대폰에서도 원문부터 토큰 번호까지 다섯 단계가 보이고 병합 횟수와 분할 점수의 식을 순서대로 읽을 수 있어야 한다.",
   },
   "ai/vae": {
     action: "keep",
@@ -6376,7 +6376,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/one-cycle-scheduling": "79d1099c4af60a46",
   "ai/warmup-scheduling": "3a2d41e98249e658",
   "ai/transformer-architecture": "ec0787e062c91c29",
-  "ai/tokenizer": "8fedfcacb51246ea",
+  "ai/tokenizer": "072adfa474cfb7f1",
   "ai/vae": "7f1837049a115e1d",
   "ai/vllm-paged-attention": "860ff550a249df63",
   "ai/vllm-spec-decode": "be5dc98899b5de29",
