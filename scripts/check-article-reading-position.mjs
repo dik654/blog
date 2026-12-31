@@ -102,6 +102,9 @@ async function openDrawer(page) {
 
 async function leave(page, run, method) {
   const count = run.documents.length;
+  // WebKit에서는 같은 문서에서 읽은 performance.timeOrigin도 약 1ms 차이 날 수 있다.
+  // 전환 전의 Document를 보관해 새 문서 요청과 실제 문서 교체를 따로 확인한다.
+  const original = await page.evaluateHandle(() => document);
   if (method === "document") {
     const response = await page.goto(address(second), { waitUntil: "domcontentloaded" });
     assert.ok(response?.ok(), "두 번째 문서를 열지 못했다.");
@@ -124,7 +127,9 @@ async function leave(page, run, method) {
   }
   await ready(page, second);
   run.next = await snapshot(page);
-  run.navigation = run.documents.length === count && run.next.documentStart === run.origin.documentStart ? "spa" : "document";
+  const sameDocument = run.documents.length === count && await original.evaluate(doc => doc === document);
+  await original.dispose();
+  run.navigation = sameDocument ? "spa" : "document";
   if (method === "document" || method === "spa" || run.width === 1440) {
     assert.equal(run.navigation, method === "document" ? "document" : "spa", "의도한 문서 전환 경로를 거치지 않았다.");
   }
@@ -274,10 +279,11 @@ async function interruptedLoad(page, run) {
     ]);
     await page.locator("#root [data-article-loading]").waitFor();
     const loading = await snapshot(page);
+    run.interrupted = { loading };
     assert.equal(loading.saved, run.origin.y, "출발 기록이 유지되지 않았다.");
     await page.keyboard.press("Home");
     await page.waitForFunction(() => scrollY < 1);
-    run.interrupted = { loading, after: await snapshot(page) };
+    run.interrupted.after = await snapshot(page);
   } finally {
     release();
   }
@@ -415,7 +421,7 @@ assert.ok(jobs.length, "실행할 검사 조합이 없다.");
 for (const engine of engines) {
   const browser = createSweepBrowser(() => launchSweepEngine(engine), undefined, { measureMs: 60_000 });
   try {
-    for (const [index, job] of jobs.entries()) {
+    for (const job of jobs) {
       const run = { engine: engine.name(), ...job, documents: [], checks: [], failures: [] };
       runs.push(run);
       const label = [run.engine, run.width, run.kind, run.depth].join(" ");
@@ -435,7 +441,9 @@ for (const engine of engines) {
         console.log(label, run.navigation ?? "-", run.checks.map((s) => [s.expected, s.end.y, s.peak].join("/")).join(" "),
           run.failures.join(" | ") || "ok");
       }
-      if (engine === webkit && jobs[index + 1]?.width !== job.width) await browser.close();
+      // WebKit에서 탭을 거듭 닫다 보면 다음 문서가 열리지 않을 때가 있다.
+      // 뒤로·앞으로 가기를 포함한 한 시나리오가 끝난 뒤에만 엔진을 교체한다.
+      if (engine === webkit) await browser.close();
     }
   } finally {
     await browser.close();
