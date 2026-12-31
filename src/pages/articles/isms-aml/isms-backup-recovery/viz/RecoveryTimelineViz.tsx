@@ -118,12 +118,19 @@ export default function RecoveryTimelineViz() {
           <div className="min-w-0 space-y-4">
             <div className="relative h-14">
               <div className="absolute inset-x-0 top-7 h-px bg-border" />
-              {TICKS.map((tick) => (
-                <div key={tick.t} className="absolute top-5 -translate-x-1/2 text-center" style={{ left: `${pct(tick.m)}%` }}>
-                  <div className="mx-auto h-4 w-px bg-[#94a3b8]" />
-                  <span className="mt-1 block font-mono text-[10px] text-muted-foreground">{tick.t}</span>
-                </div>
-              ))}
+              {TICKS.map((tick) => {
+                const last = tick.m === MIN + SPAN;
+                return (
+                  <div
+                    key={tick.t}
+                    className={last ? "absolute right-0 top-5" : "absolute top-5 -translate-x-1/2"}
+                    style={last ? undefined : { left: `${pct(tick.m)}%` }}
+                  >
+                    <div className={`${last ? "ml-auto" : "mx-auto"} h-4 w-px bg-[#94a3b8]`} />
+                    <span className="mt-1 block font-mono text-[10px] text-muted-foreground">{tick.t}</span>
+                  </div>
+                );
+              })}
               <div className="absolute top-0 -translate-x-1/2 text-[11px] font-bold text-[#b91c1c] dark:text-[#f87171]" style={{ left: `${pct(0)}%` }}>
                 장애
               </div>
@@ -134,7 +141,7 @@ export default function RecoveryTimelineViz() {
                   aria-label="검증된 마지막 복구 지점"
                 />
               )}
-              <div className="absolute top-4 h-10 w-px bg-[#dc2626]" style={{ left: `${pct(0)}%` }} />
+              <div className="absolute top-4 h-5 w-px bg-[#dc2626]" style={{ left: `${pct(0)}%` }} />
             </div>
 
             <Row
