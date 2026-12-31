@@ -1,5 +1,5 @@
 // 브라우저 안에서 실행하므로 함수 밖의 값은 참조하지 않는다.
-export async function readLayout(selector) {
+export async function readLayout({ selector, href, route, asset }) {
   const { scrollX, scrollY } = window;
   try {
     window.scrollTo({ left: 0, top: 0, behavior: "instant" });
@@ -147,6 +147,16 @@ export async function readLayout(selector) {
       }
     }
     if (overflow > 1) issues.push("가로 넘침");
-    return { width: innerWidth, height: innerHeight, navBottom: nav.bottom, bottom, overflow, scenes: boxes.length, issues };
+    // 응답을 받은 뒤에도 주소나 본문이 바뀔 수 있다. 화면을 잰 시점의 글과 실행 파일을 함께 남긴다.
+    const owners = root.querySelectorAll("[data-article-head], [data-book-position]");
+    const attr = article ? "data-article-head" : "data-book-position";
+    const measuredRoute = owners.length === 1 && owners[0].contains(svg) ? owners[0].getAttribute(attr) : null;
+    const entries = Array.from(document.scripts).filter(s => s.type === "module" && s.src);
+    const source = entries.length === 1 && new URL(entries[0].src).origin === location.origin
+      ? entries[0].getAttribute("src") : null;
+    if (route !== measuredRoute || location.href.replace(/\/$/, "") !== href) issues.push("화면에 열린 글 불일치");
+    if (asset != null && source !== asset) issues.push("배포 파일 불일치");
+    return { width: innerWidth, height: innerHeight, navBottom: nav.bottom, bottom, overflow, scenes: boxes.length,
+      measuredRoute, url: location.href, source, issues };
   }
 }

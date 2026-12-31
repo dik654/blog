@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // node scripts/check-compact-article-heads.mjs ai/tokenizer --base http://127.0.0.1:4173/blog
+// --asset은 확인할 배포본의 진입 스크립트 경로다. 생략하면 실제 화면의 파일명만 기록한다.
 // --all은 앱 목차 전체를, --file은 한 줄에 한 경로씩 적은 목록을 검사한다.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -16,7 +17,7 @@ const { values, positionals } = parseArgs({
   options: {
     base: { type: "string", default: "http://127.0.0.1:4173/blog" },
     all: { type: "boolean" }, file: { type: "string" }, out: { type: "string" },
-    webkit: { type: "boolean" },
+    webkit: { type: "boolean" }, asset: { type: "string" },
     sizes: { type: "string", default: "320x568,320x700,360x640,360x740,375x667,390x800,430x932,568x768,768x1024,1440x900" },
   },
 });
@@ -36,7 +37,7 @@ const browser = createSweepBrowser(() => launchSweepEngine(values.webkit ? webki
 const samples = [];
 const failures = [];
 const save = () => {
-  if (values.out) fs.writeFileSync(values.out, JSON.stringify({ samples, failures }) + "\n");
+  if (values.out) fs.writeFileSync(values.out, JSON.stringify({ engine: values.webkit ? "WebKit" : "Chromium", samples, failures }) + "\n");
 };
 
 try {
@@ -47,16 +48,19 @@ try {
     const selector = "#root " + (article ? "[data-article-big-picture]" : "[data-book-position-flow]") +
       ' figure[data-viz="short-explainer"] svg[role="img"]';
     try {
-      await browser.withPage(route, { viewport: sizes[0], reducedMotion: "reduce" }, async (page) => {
-        await page.goto(base + articleHref(route) + "/", { waitUntil: "domcontentloaded" });
+      await browser.withPage(route, { viewport: sizes[0], reducedMotion: "reduce", serviceWorkers: "block" }, async (page) => {
+        const href = base + articleHref(route);
+        const response = await page.goto(href + "/", { waitUntil: "domcontentloaded" });
+        assert.equal(response?.status(), 200, "글을 정상적으로 불러오지 못했다.");
+        assert.equal(response.url().replace(/\/$/, ""), href, "응답 주소가 요청한 글과 다르다.");
         await page.waitForSelector(selector + ":visible");
         // 일부 글은 본문 앞에 크기가 0인 보조 section을 둔다. 실제로 보이는 절을 기다린다.
         await page.waitForSelector("#root [data-article-content] section:visible");
         for (const viewport of sizes) {
           await page.setViewportSize(viewport);
-          const result = await page.evaluate(readLayout, selector);
+          const result = await page.evaluate(readLayout, { selector, href, route, asset: values.asset });
           if (article && result.scenes !== article.scenes.length) result.issues.push("장면 수 불일치");
-          const sample = { route, scope: article ? "article" : "chapter", ...result };
+          const sample = { route, status: response.status(), scope: article ? "article" : "chapter", ...result };
           samples.push(sample);
           if (result.issues.length) failures.push(sample);
         }

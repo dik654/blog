@@ -51,8 +51,14 @@ test("좁은 화면에서 위치와 활성 장면, 절 이동 버튼을 검사�
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: "reduce", offline: true });
+  const selector = '#root figure[data-viz="short-explainer"] svg[role="img"]';
+  const route = "ai/tokenizer";
+  const href = "about:blank";
   async function inspect(css = "", chapter = false, start = 0) {
     await page.setContent(html + "<style>" + css + "</style>");
+    await page.locator("#root > div").first().evaluate((node, { chapter, route }) => {
+      node.setAttribute(chapter ? "data-book-position" : "data-article-head", route);
+    }, { chapter, route });
     if (chapter) await page.evaluate(() => {
       const block = document.querySelector("[data-article-big-picture]");
       block.removeAttribute("data-article-big-picture");
@@ -60,7 +66,7 @@ test("좁은 화면에서 위치와 활성 장면, 절 이동 버튼을 검사�
       block.querySelector("[data-article-head-targets]").remove();
     });
     await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), start);
-    const result = await page.evaluate(readLayout, '#root figure[data-viz="short-explainer"] svg[role="img"]');
+    const result = await page.evaluate(readLayout, { selector, route, href });
     assert.equal(await page.evaluate(() => scrollY), start, "검사 전의 스크롤 위치를 복원해야 한다");
     return result.issues;
   }
@@ -71,6 +77,22 @@ test("좁은 화면에서 위치와 활성 장면, 절 이동 버튼을 검사�
   });
   await t.test("장 그림만 있으면 절 버튼이 필요 없다", async () => {
     assert.deepEqual(await inspect("", true), []);
+  });
+
+  await t.test("장면 수가 같아도 다른 글이나 주소, 다른 배포 파일은 통과하지 않는다", async () => {
+    for (const chapter of [false, true]) {
+      assert.deepEqual(await inspect("", chapter), []);
+      const run = (extra) => page.evaluate(readLayout, { selector, route, href, ...extra });
+      assert.deepEqual((await run({ route: "ai/bert" })).issues, ["화면에 열린 글 불일치"]);
+      assert.deepEqual((await run({ href: "about:blank#other" })).issues, ["화면에 열린 글 불일치"]);
+      assert.deepEqual((await run({ asset: "/blog/assets/index-current.js" })).issues, ["배포 파일 불일치"]);
+      await page.evaluate(() => {
+        const other = document.createElement("div");
+        other.dataset.articleHead = "ai/tokenizer";
+        document.querySelector("#root").append(other);
+      });
+      assert.deepEqual((await run({})).issues, ["화면에 열린 글 불일치"]);
+    }
   });
 
   // 그림은 y=116~244, 메뉴 하단은 48px이다. 버튼을 330px 띄우면 y=574~618에 놓인다.
