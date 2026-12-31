@@ -28,7 +28,7 @@ export function createArticleHeadChecks() {
     return true;
   };
   // 고정 머리글과 스크롤 영역을 뺀 뒤, 남은 부분을 다른 조작부가 덮는지도 확인한다.
-  function intersects(el, rect, stage) {
+  function intersects(el, rect, stage, whole = false) {
     const svg = el.closest("svg");
     const frame = stage ?? svg?.getBoundingClientRect();
     let clipped = false;
@@ -64,15 +64,21 @@ export function createArticleHeadChecks() {
       if (hit === surface || (svg && svg.contains(hit))) return true;
       return hit.contains(surface) && getComputedStyle(surface).pointerEvents === "none";
     };
+    // 글 머리의 상자와 글자는 가운데만 보여도 일부가 잘릴 수 있다.
+    // clip-path가 있을 때만 네 방향을 함께 확인한다. 절 그림은 첫 부분만 보여도 된다.
+    if (whole && clipped) {
+      return exposed(0.5, 0.5) && exposed(0.2, 0.5) && exposed(0.8, 0.5) &&
+        exposed(0.5, 0.2) && exposed(0.5, 0.8);
+    }
     if (!(exposed(0.5, 0.5) || exposed(0.2, 0.5) || exposed(0.8, 0.5) || exposed(0.5, 0.2) || exposed(0.5, 0.8))) return false;
     return !el.matches("canvas") || canvasInk(el, rect, left, top, right, bottom);
   }
 
   const ink = color => color && color !== "none" && color !== "transparent" && !/^rgba\(.+, 0\)$/.test(color);
-  function graphic(shape, stage) {
+  function graphic(shape, stage, whole = false) {
     if (!drawn(shape) || shape.closest("defs,marker,clipPath,mask,pattern,symbol")) return false;
     const rect = shape.getBoundingClientRect();
-    if (shape.matches("use,image")) return !!shape.href?.baseVal && intersects(shape, rect, stage);
+    if (shape.matches("use,image")) return !!shape.href?.baseVal && intersects(shape, rect, stage, whole);
     const style = getComputedStyle(shape);
     const filled = !shape.matches("line") && ink(style.fill) && Number(style.fillOpacity) > 0;
     const outlined = ink(style.stroke) && Number(style.strokeOpacity) > 0 && parseFloat(style.strokeWidth) > 0;
@@ -83,9 +89,9 @@ export function createArticleHeadChecks() {
       return intersects(shape, {
         left: rect.left - edge, right: rect.right + edge,
         top: rect.top - edge, bottom: rect.bottom + edge,
-      }, stage);
+      }, stage, whole);
     }
-    return intersects(shape, rect, stage);
+    return intersects(shape, rect, stage, whole);
   }
 
   function stageContent(svg, whole = false) {
@@ -103,7 +109,7 @@ export function createArticleHeadChecks() {
         return r.width > 0 && r.height > 0 &&
           r.left >= bounds.left - 0.5 && r.top >= bounds.top - 0.5 &&
           r.right <= bounds.right + 0.5 && r.bottom <= bounds.bottom + 0.5 &&
-          graphic(element, bounds);
+          graphic(element, bounds, true);
       };
       const ids = new Set(nodes.map(node => node.dataset.id));
       const values = all(svg, "text[data-se=role]");

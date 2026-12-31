@@ -224,7 +224,14 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
   });
   for (const [name, change] of [
     ["무대의 왼쪽만 남아 이름 중간이 잘리면 거절한다", () => {
-      document.querySelector(".stage g").style.clipPath = "inset(0 160px 0 0)";
+      document.querySelector(".stage svg").style.clipPath = "inset(0 160px 0 0)";
+    }],
+    ["상자를 가리지 않고 이름의 오른쪽만 잘라도 거절한다", () => {
+      document.querySelector(".stage text").style.clipPath = "inset(0 40% 0 0) fill-box";
+    }],
+    ["상자와 이름을 남기고 수치만 일부 잘라도 거절한다", () => {
+      document.querySelector(".stage g").insertAdjacentHTML("beforeend",
+        '<text data-se="role" data-owner="a" x="40" y="63" style="clip-path:inset(0 0 0 45%) fill-box">2500</text>');
     }],
     ["큰 그림의 SVG 안에서 상자와 이름이 모두 잘리면 거절한다", () => {
       document.querySelector(".stage g").style.clipPath = "inset(100%)";
