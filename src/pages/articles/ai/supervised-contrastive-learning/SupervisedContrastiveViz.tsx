@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 import { SUPCON_BATCH_FIXTURE } from "./calculations";
@@ -26,6 +27,7 @@ function Scene({
   const controls = useAnimatedScenes(labels.length, 7200, {
     loop: false,
     autoPlay: false,
+    scenesStacked: true,
   });
   const active = controls.active;
 
@@ -46,17 +48,24 @@ function Scene({
         onKeyDown={controls.onKeyDown}
         className="min-w-0 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
-        <div data-viz-live-only className="flex min-h-0 flex-col justify-center sm:min-h-[22rem]">
-          <p className="text-[11px] font-black text-primary">
-            장면 {String(active + 1).padStart(2, "0")} / {String(labels.length).padStart(2, "0")}
-          </p>
-          <h4 className="mt-1 break-keep text-sm font-bold leading-6 sm:mt-2 sm:text-base sm:leading-7">
-            {labels[active]}
-          </h4>
-          <div className="mt-3 min-w-0 sm:mt-5">{children(active)}</div>
-          <p className="mt-3 border-l border-primary/50 pl-3 text-xs leading-6 text-muted-foreground sm:mt-5 sm:pl-4 sm:text-sm sm:leading-7">
-            {notes[active]}
-          </p>
+        <div data-viz-live-only>
+          <StableSceneStack
+            active={active}
+            scenes={labels.map((label, index) => (
+              <div key={label} className="flex min-h-0 flex-col justify-center sm:min-h-[22rem]">
+                <p className="text-[11px] font-black text-primary">
+                  장면 {String(index + 1).padStart(2, "0")} / {String(labels.length).padStart(2, "0")}
+                </p>
+                <h4 className="mt-1 break-keep text-sm font-bold leading-6 sm:mt-2 sm:text-base sm:leading-7">
+                  {label}
+                </h4>
+                <div className="mt-3 min-w-0 sm:mt-5">{children(index)}</div>
+                <p className="mt-3 border-l border-primary/50 pl-3 text-xs leading-6 text-muted-foreground sm:mt-5 sm:pl-4 sm:text-sm sm:leading-7">
+                  {notes[index]}
+                </p>
+              </div>
+            ))}
+          />
         </div>
         <AnimatedSceneControls
           labels={labels}

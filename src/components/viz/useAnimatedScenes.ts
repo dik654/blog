@@ -126,11 +126,19 @@ export function useAnimatedScenes(
     let measured = false;
     let measuredWidth = 0;
     let disposed = false;
+    let pointer: number | null = null;
+    let deferred = false;
     const measureAllScenes = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        if (disposed) return;
+        // 누르고 있는 동안 높이를 늘리면 손을 뗄 때 버튼이 이미 손가락 밖으로 밀려난다.
+        if (pointer !== null) {
+          deferred = true;
+          return;
+        }
         const width = root.getBoundingClientRect().width;
-        if (disposed || width === 0) return;
+        if (width === 0) return;
         const reserved = { controlsTop: 0, height: 0 };
         // rAF 안의 동기 렌더라 그려지기 전에 원래 장면으로 돌아옵니다.
         for (let scene = 0; scene < length; scene += 1) {
@@ -146,6 +154,28 @@ export function useAnimatedScenes(
         measuredWidth = width;
       });
     };
+
+    // 버튼 밖에서 손을 떼거나 드래그를 취소해도 보류한 측정은 한 번만 다시 한다.
+    let press: AbortController | undefined;
+    const onPress = (event: PointerEvent) => {
+      if (event.button !== 0 || pointer !== null || !(event.target instanceof Element) || !event.target.closest("button")) return;
+      pointer = event.pointerId;
+      press = new AbortController();
+      const release = (end: Event) => {
+        if (end instanceof PointerEvent && end.pointerId !== pointer) return;
+        press?.abort();
+        pointer = null;
+        if (deferred) {
+          deferred = false;
+          measureAllScenes();
+        }
+      };
+      const options = { capture: true, signal: press.signal };
+      window.addEventListener("pointerup", release, options);
+      window.addEventListener("pointercancel", release, options);
+      window.addEventListener("blur", release, { signal: press.signal });
+    };
+    stage.controls.addEventListener("pointerdown", onPress, true);
 
     const nearViewport = new IntersectionObserver(
       ([entry]) => {
@@ -165,6 +195,8 @@ export function useAnimatedScenes(
     resize.observe(root);
     return () => {
       disposed = true;
+      press?.abort();
+      stage.controls.removeEventListener("pointerdown", onPress, true);
       cancelAnimationFrame(frame);
       nearViewport.disconnect();
       resize.disconnect();
