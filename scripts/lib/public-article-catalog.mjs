@@ -55,7 +55,7 @@ export async function loadPublicArticleCatalog({ root = process.cwd() } = {}) {
     root: repoRoot,
     appType: "custom",
     logLevel: "silent",
-    server: { middlewareMode: true },
+    server: { middlewareMode: true, watch: null },
   });
 
   try {
