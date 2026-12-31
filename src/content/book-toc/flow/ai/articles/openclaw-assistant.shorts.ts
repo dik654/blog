@@ -1,6 +1,6 @@
 // 장면 1 overview, 장면 2 routing-sessions, 장면 3 runtime-resources, 장면 4 security-reply, 장면 5 boundary
 /**
- * 글 머리 큰 그림: ai/openclaw-assistant(3권 1장 사례). 장 흐름(chapter:agent-loop)의 '요청 하나' 칸에서 갈라진다.
+ * 글 머리 큰 그림: ai/openclaw-assistant(3권 1장 사례). 장 흐름(chapter:agent-loop)의 '도구 루프'에서 이어진 곁가지다.
  * 주인공 '요청 하나'는 장 흐름과 같은 이름이며 여기서는 Telegram의 월말 보고서 요청이다.
  */
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
@@ -16,7 +16,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "갈라짐",
       title: "메시지 하나가 같은 대화로 돌아온다",
-      subtitle: "1장 요청 하나 칸에서 갈라짐",
+      subtitle: "1장 도구 루프 칸에서 갈라짐",
       diagram: {
         nodes: [
           { id: "a", label: "요청 하나", role: "보고서 초안", x: C[0], y: R[0], tone: "base" },
@@ -28,7 +28,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["b"], zoom: ZOOM,
       },
       takeaway: "**Gateway**가 요청과 답장의 길을 잇는다",
-      narration: "1장 흐름의 요청 하나 칸에서 갈라지는 글이다. 월말 보고서 요청 하나를 Gateway가 받아 실행에 넘기고 원래 대화로 답을 돌려준다.",
+      narration: "1장 흐름의 도구 루프 칸에서 갈라지는 글이다. 월말 보고서 요청 하나를 Gateway가 받아 실행에 넘기고 원래 대화로 답을 돌려준다.",
       mentions: ["요청 하나", "Gateway", "원래 대화"],
     },
     {

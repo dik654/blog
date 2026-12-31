@@ -146,7 +146,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "랙을 빌리면 전기요금을 누구에게 낼까?",
       subtitle: "9절 · 코로케이션",
       diagram: {
-        nodes: [REQ("8kW 가정"), N("a", "코로케이션", "운영사에 냄", "accent"), N("b", "가정값", "PUE 1.4 등", "warn")],
+        nodes: [REQ("대당 8kW 가정"), N("a", "코로케이션", "운영사에 냄", "accent"), N("b", "가정값", "PUE 1.4 등", "warn")],
         edges: [link("req", "a"), link("req", "b")],
         pulses: [{ from: "req", to: "a", kind: "request" }],
         zoom: ZOOM,

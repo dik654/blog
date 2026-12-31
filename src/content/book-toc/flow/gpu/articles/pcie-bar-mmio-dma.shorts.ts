@@ -49,7 +49,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "lspci의 size=32G는 장치를 부르는 창의 크기다",
       "1절 · 메모리 용량이 아니다",
       {
-        nodes: [BUF("옮길 데이터"), DEV("GPU·NIC 같은"), WIN("size=32G", "accent")],
+        nodes: [BUF("옮길 데이터"), DEV("GPU·NIC 등"), WIN("size=32G", "accent")],
         edges: [{ from: "win", to: "dev" }],
         pulses: [{ from: "win", to: "dev", kind: "request" }],
         highlight: ["win"],
@@ -63,7 +63,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "창은 설정 공간의 BAR 칸에 적힌다",
       "2절 · 칸은 최대 여섯 개",
       {
-        nodes: [BUF("옮길 데이터"), DEV("GPU·NIC 같은"), WIN("범위가 정해짐"), BAR("최대 여섯 칸", "accent")],
+        nodes: [BUF("옮길 데이터"), DEV("GPU·NIC 등"), WIN("범위가 정해짐"), BAR("최대 여섯 칸", "accent")],
         edges: [{ from: "bar", to: "win", label: "주소" }],
         pulses: [{ from: "bar", to: "win", kind: "payload" }],
         highlight: ["bar"],
@@ -77,7 +77,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "전부 1을 쓰고 되읽으면 크기가 나온다",
       "3절 · 되읽기와 계산",
       {
-        nodes: [BUF("옮길 데이터"), DEV("GPU·NIC 같은"), WIN("16GiB (예시)"), CALC("2의 34제곱", "accent"), BAR("전부 1 되읽기")],
+        nodes: [BUF("옮길 데이터"), DEV("GPU·NIC 등"), WIN("16GiB (예시)"), CALC("2의 34제곱", "accent"), BAR("전부 1 되읽기")],
         edges: [{ from: "bar", to: "calc" }],
         pulses: [{ from: "bar", to: "calc", kind: "payload" }],
         highlight: ["calc"],

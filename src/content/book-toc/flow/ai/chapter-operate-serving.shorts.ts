@@ -16,7 +16,7 @@ const CELLS = [
   { id: "c2", label: "부하 측정", role: "0.5→2.0초", before: "어디서 꺾이나", x: C[1], y: R[1] },
   { id: "c3", label: "비용·용량", role: "GPU 9장", before: "몇 장 필요한가", x: C[0], y: R[1] },
   { id: "c4", label: "장애 흡수", role: "전송 중이면 끊김", before: "다시 시도할까", x: C[0], y: R[2] },
-  { id: "c5", label: "배치 차선", role: "208 GPU-시간", before: "노는 GPU는", x: C[1], y: R[2] },
+  { id: "c5", label: "배치 차선", role: "208 GPU-시간", before: "얼마나 비나", x: C[1], y: R[2] },
   { id: "c6", label: "재우기", role: "0.64~16초", before: "안 쓰는 모델", x: C[1], y: R[3] },
 ] as const;
 

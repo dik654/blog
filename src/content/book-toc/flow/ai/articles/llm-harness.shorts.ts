@@ -1,6 +1,6 @@
 // 장면 1 overview, 장면 2 black-box, 장면 3 small-case, 장면 4 inside-harness, 장면 5 why-harness, 장면 6 agent-scaffold, 장면 7 proposal-runtime, 장면 8 artifact-repair, 장면 9 model-change
 /**
- * 글 머리 큰 그림: ai/llm-harness(3권 1장 사례). 장 흐름(chapter:agent-loop)의 '최종 답' 칸에서 갈라진다.
+ * 글 머리 큰 그림: ai/llm-harness(3권 1장 사례). 장 흐름(chapter:agent-loop)의 '도구 루프'에서 이어진 곁가지다.
  * 주인공 '요청 하나'는 장 흐름과 같은 이름이다. 숫자는 모두 글에 있는 값이며 작은·큰 모델 비교는 글의 설명용 가정이다.
  */
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
@@ -16,7 +16,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     {
       label: "갈라짐",
       title: "PING 32번, 한 번만 더 써도 실패다",
-      subtitle: "1장 최종 답 칸에서 갈라짐",
+      subtitle: "1장 도구 루프 칸에서 갈라짐",
       diagram: {
         nodes: [
           { id: "a", label: "요청 하나", role: "PING 32번", x: C[0], y: R[0], tone: "base" },
@@ -28,7 +28,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["c"], zoom: ZOOM,
       },
       takeaway: "**최종 답**만으로는 일이 끝났는지 모른다",
-      narration: "1장 흐름의 최종 답 칸에서 갈라지는 글이다. PING을 32번 쓰라는 요청 하나는 한 번만 더 써도 실패하므로, 모델의 말과 별개로 결과를 확인하는 실행 구조가 필요하다.",
+      narration: "1장 흐름의 도구 루프 칸에서 갈라진 글이다. PING을 32번 쓰라는 요청 하나는 한 번만 더 써도 실패하므로, 모델의 말과 별개로 결과를 확인하는 실행 구조가 필요하다.",
       mentions: ["최종 답", "요청 하나", "실행 구조"],
     },
     {
