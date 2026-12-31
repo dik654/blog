@@ -88,14 +88,30 @@ export function createArticleHeadChecks() {
     return intersects(shape, rect, stage);
   }
 
-  function stageContent(svg) {
+  function stageContent(svg, whole = false) {
     const bounds = svg.getBoundingClientRect();
     const nodes = all(svg, "[data-se=node]");
     const labels = all(svg, "text[data-se=label][data-owner]");
     if (!labels.length && !nodes.some(node => node.hasAttribute("data-id"))) {
       return nodes.some(node => graphic(node, bounds));
     }
-    // 쇼츠에서는 같은 ID로 연결된 상자와 이름이 적어도 한 쌍은 함께 보여야 한다.
+    // 글 머리는 입력만 보이고 결과 칸이 가려져도 흐름을 읽을 수 없다.
+    // 절로 이동한 직후에는 그 아래의 긴 그림이 화면 밖으로 이어질 수 있다.
+    if (whole) {
+      const inside = element => {
+        const r = element.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 &&
+          r.left >= bounds.left - 0.5 && r.top >= bounds.top - 0.5 &&
+          r.right <= bounds.right + 0.5 && r.bottom <= bounds.bottom + 0.5 &&
+          graphic(element, bounds);
+      };
+      const ids = new Set(nodes.map(node => node.dataset.id));
+      const values = all(svg, "text[data-se=role]");
+      return nodes.length > 0 && ids.size === nodes.length &&
+        nodes.every(node => node.dataset.id && inside(node) &&
+          labels.some(text => text.dataset.owner === node.dataset.id)) &&
+        [...labels, ...values].every(text => ids.has(text.dataset.owner) && clean(text.textContent) && inside(text));
+    }
     return nodes.some(node => node.dataset.id && graphic(node, bounds) && labels.some(text =>
       text.dataset.owner === node.dataset.id && clean(text.textContent) && graphic(text, bounds)));
   }
@@ -115,7 +131,7 @@ export function createArticleHeadChecks() {
   function readableScene(svg, index) {
     const inView = () => {
       const box = svg.getBoundingClientRect();
-      return box.top >= header() - 0.5 && box.bottom <= innerHeight + 0.5 && stageContent(svg);
+      return box.top >= header() - 0.5 && box.bottom <= innerHeight + 0.5 && stageContent(svg, true);
     };
     const box = svg.getBoundingClientRect();
     if (box.top >= header() - 0.5) return inView();
@@ -348,6 +364,17 @@ export function createArticleHeadChecks() {
     }
     // SceneShell은 첫 줄의 제목과 요약, 본그림, 마지막 주석을 각각 별도 칸에 놓는다.
     const group = body.querySelector(':scope > [data-viz-canvas][role="group"]');
+    // 토크나이저의 원문 한 줄이나 조작부만 남으면 다섯 단계의 변환을 볼 수 없다.
+    if (group?.matches('[data-viz="token-pipeline"]')) {
+      const steps = all(group, "[data-pipeline-stages] > button");
+      return steps.length === 5 && steps.every(step => {
+        const r = step.getBoundingClientRect();
+        const label = step.querySelector("strong"), value = step.lastElementChild;
+        return shown(step) && r.top >= header() && r.bottom <= innerHeight &&
+          label && label !== value && shown(label) && shown(value) &&
+          hasTextInk(label) && hasTextInk(value);
+      });
+    }
     const lead = group?.firstElementChild;
     const note = group?.querySelector(":scope > [data-viz-controls]")?.previousElementSibling;
     const shell = lead?.querySelector(":scope > [aria-hidden] > div > h4") && note?.querySelector(":scope > [aria-hidden] > p");

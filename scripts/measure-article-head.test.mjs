@@ -208,7 +208,24 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
     await page.evaluate(() => { document.querySelector(".stage g").style.clipPath = "inset(2px)"; });
     assert.equal((await scene(dom)).ref, "S-sample-1");
   });
+  await t.test("입력과 출력이 함께 보이면 통과하고 출력의 이름이나 수치만 숨으면 실패한다", async () => {
+    const dom = await labeledScene();
+    await page.locator(".stage g").evaluate(g => g.insertAdjacentHTML("beforeend", `
+      <rect data-se="node" data-id="b" x="140" y="10" width="76" height="66"/>
+      <text data-se="label" data-owner="b" x="148" y="34" fill="white">출력</text>
+      <text data-se="role" data-owner="b" x="148" y="58" fill="white">20</text>`));
+    assert.equal((await scene(dom)).ref, "S-sample-1");
+    for (const kind of ["label", "role"]) {
+      const text = page.locator(`.stage text[data-se="${kind}"][data-owner="b"]`);
+      await text.evaluate(el => el.style.opacity = "0");
+      await assert.rejects(scene(dom), /그림/);
+      await text.evaluate(el => el.style.opacity = "1");
+    }
+  });
   for (const [name, change] of [
+    ["무대의 왼쪽만 남아 이름 중간이 잘리면 거절한다", () => {
+      document.querySelector(".stage g").style.clipPath = "inset(0 160px 0 0)";
+    }],
     ["큰 그림의 SVG 안에서 상자와 이름이 모두 잘리면 거절한다", () => {
       document.querySelector(".stage g").style.clipPath = "inset(100%)";
     }],
@@ -217,6 +234,16 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
     }],
     ["큰 그림에서 이름이 사라지고 빈 상자만 남으면 거절한다", () => {
       document.querySelector(".stage text").style.opacity = "0";
+    }],
+    ["입력 칸만 보이고 출력 칸이 사라지면 거절한다", () => {
+      document.querySelector(".stage g").insertAdjacentHTML("beforeend", `
+        <rect data-se="node" data-id="b" x="140" y="10" width="70" height="60" opacity="0"/>
+        <text data-se="label" data-owner="b" x="145" y="45">출력</text>`);
+    }],
+    ["완전한 입력 칸 옆에서 다른 칸의 끝만 보이면 거절한다", () => {
+      document.querySelector(".stage g").insertAdjacentHTML("beforeend", `
+        <rect data-se="node" data-id="b" x="219" y="10" width="50" height="60"/>
+        <text data-se="label" data-owner="b" x="219" y="45">출력</text>`);
     }],
   ]) await t.test(name, async () => {
     const dom = await labeledScene();
@@ -405,6 +432,38 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
     } finally {
       await page.setViewportSize(size);
     }
+  });
+
+  await t.test("긴 절 그림은 첫 칸이 온전히 보이면 다음 칸이 화면 아래로 이어져도 된다", async () => {
+    const dom = await setup(() => {
+      const box = document.querySelector("#first [data-viz-canvas]");
+      box.closest("figure").dataset.viz = "short-explainer";
+      box.innerHTML = `<svg role="img" width="220" height="1800">
+        <rect data-se="node" data-id="a" x="5" y="5" width="120" height="56"/>
+        <text data-se="label" data-owner="a" x="24" y="43" fill="white">첫 칸</text>
+        <rect data-se="node" data-id="b" x="5" y="1680" width="120" height="56"/>
+        <text data-se="label" data-owner="b" x="24" y="1714" fill="white">다음 칸</text>
+      </svg>`;
+    });
+    assert.equal((await arrival(dom)).target, "first");
+    assert.ok(await page.locator("#first [data-id=b]").evaluate(el => el.getBoundingClientRect().top >= innerHeight));
+  });
+
+  await t.test("토크나이저의 다섯 단계를 휴대폰에서도 모두 읽을 수 있어야 한다", async () => {
+    const dom = await setup(() => {
+      document.querySelector("#first [data-viz-canvas]").innerHTML = `
+        <div data-viz-canvas role="group" data-viz="token-pipeline">
+          <div data-pipeline-stages>
+            ${Array.from({ length: 5 }, (_, i) => `<button><strong>단계 ${i + 1}</strong><span>값 ${i + 1}</span></button>`).join("")}
+          </div>
+          <p>이 장면에서 원문을 읽는다.</p>
+        </div>`;
+    });
+    assert.equal((await arrival(dom)).target, "first");
+    await page.locator("[data-pipeline-stages] button").last().evaluate(el => el.lastElementChild.style.opacity = "0");
+    assert.equal(await arrival(dom), null);
+    await page.locator("[data-pipeline-stages]").evaluate(el => el.hidden = true);
+    assert.equal(await arrival(dom), null);
   });
 
   await t.test("장면 이름과 아래 주석은 본그림을 대신하지 않는다", async () => {
