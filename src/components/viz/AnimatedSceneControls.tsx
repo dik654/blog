@@ -56,21 +56,36 @@ export function AnimatedSceneControls({
   useLayoutEffect(() => {
     let width = window.innerWidth;
     let frame = 0;
+    let pending: AbortController | undefined;
+    function cancel() {
+      pending?.abort();
+      pending = undefined;
+      cancelAnimationFrame(frame);
+    }
     function reveal() {
+      cancel();
       const button = focused.current;
       if (!button || button !== document.activeElement || !button.matches(":focus-visible")) return;
-      if (Math.abs(window.scrollY - focusY.current) > 1) return; // 이미 다른 곳을 읽고 있다.
       const bar = document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0;
       const box = button.getBoundingClientRect();
       if (box.top < bar || box.bottom > window.innerHeight) {
         window.scrollBy({ top: (box.top + box.bottom - bar - window.innerHeight) / 2, behavior: "instant" });
-        focusY.current = window.scrollY;
       }
+      focusY.current = window.scrollY;
     }
     function resize() {
       if (width === window.innerWidth) return;
       width = window.innerWidth;
       if (!focused.current) return;
+      // 줄바꿈 뒤에는 브라우저가 스크롤을 자동 보정한다. 폭이 바뀌기 전에
+      // 이미 다른 곳을 읽고 있었거나 새 입력이 들어오면 따라가지 않는다.
+      if (!pending) {
+        if (Math.abs(window.scrollY - focusY.current) > 1) return;
+        pending = new AbortController();
+        for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+          window.addEventListener(type, cancel, { capture: true, passive: true, signal: pending.signal });
+        }
+      }
       cancelAnimationFrame(frame);
       // 새 버튼 줄이 나타나고 그림 높이를 다시 잰 뒤에 맞춘다.
       frame = requestAnimationFrame(() => { frame = requestAnimationFrame(reveal); });
@@ -78,7 +93,7 @@ export function AnimatedSceneControls({
     window.addEventListener("resize", resize);
     return () => {
       window.removeEventListener("resize", resize);
-      cancelAnimationFrame(frame);
+      cancel();
     };
   }, []);
 
