@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { focusArticleSection } from "@/lib/article-focus";
 import ArticleLoadBoundary from "@/components/articles/article-load-boundary";
 import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
-import ShortExplainer from "@/components/viz/ShortExplainer";
+import ShortExplainer, { type ShortExplainerPlayback } from "@/components/viz/ShortExplainer";
 import type { ShortExplainerSpec } from "@/components/viz/short-explainer-types";
 import { getArticleFlow, loadArticleSpec } from "@/content/book-toc/flow/article-flow-loader";
 import ChapterPosition from "./ChapterPosition";
@@ -30,23 +30,47 @@ function BigPicture({ category, slug, route }: { category: string; slug: string;
   const [attempt, setAttempt] = useState(0);
   const restore = useRef<{ href: string; top: number } | null>(null);
   const [active, setActive] = useState(0);
-  const playback = useRef<{ pause: () => void }>(null);
-  const origin = useRef<{ key: string; button: HTMLButtonElement } | null>(null);
+  const playback = useRef<ShortExplainerPlayback>(null);
+  const origin = useRef<{ key: string; href: string; index: number; button: HTMLButtonElement } | null>(null);
+  const pending = useRef<HTMLButtonElement | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
   const navigation = useNavigationType();
   useLayoutEffect(() => {
-    // 같은 글에서 뒤로·앞으로를 반복해도 보이는 위치부터 탭으로 읽게 한다.
-    // 외부에서 연 주소나 목차를 따라간 절은 이 그림이 초점을 바꾸지 않는다.
-    if (navigation !== "POP") return;
+    // 주소가 반영되자마자 돌아오면 라우터가 중간 화면을 생략한다.
+    // 처음 떠난 방문 기록으로 돌아오는 순간을 브라우저에서 직접 확인한다.
+    const back = (event: PopStateEvent) => {
+      pending.current = null;
+      const from = origin.current;
+      if (!from || from.key !== (event.state?.key ?? "default") ||
+          from.href !== window.location.href || !from.button.isConnected) return;
+      if (from.button.closest("[inert]")) {
+        pending.current = from.button;
+        playback.current?.select(from.index);
+      } else {
+        from.button.focus({ preventScroll: true });
+      }
+    };
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
+  useLayoutEffect(() => {
+    // 도중에 다른 장면을 골랐다면 원래 단추가 다시 활성화된 뒤에 초점을 준다.
+    const button = pending.current;
+    if (!button || button.closest("[inert]")) return;
+    pending.current = null;
+    if (button.isConnected) button.focus({ preventScroll: true });
+  }, [active]);
+  useLayoutEffect(() => {
+    // 해시가 바뀌면 브라우저가 초점을 초기화할 수 있다. 직접 고른 절만 복원한다.
     const id: unknown = location.state?.articleHeadTarget;
-    if (typeof id === "string" && location.hash === `#${id}`) {
-      focusSection(id);
-      return;
-    }
-    const from = origin.current;
-    if (!from || from.key !== location.key || location.hash) return;
-    if (from.button.isConnected && !from.button.closest("[inert]")) from.button.focus({ preventScroll: true });
+    if (navigation !== "POP" || typeof id !== "string" || location.hash !== `#${id}`) return;
+    const previous = document.activeElement;
+    const frame = requestAnimationFrame(() => {
+      if (window.location.hash === location.hash &&
+          (document.activeElement === previous || document.activeElement === document.body)) focusSection(id);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [location.key, location.hash, location.state, navigation]);
   useEffect(() => {
     const controller = new AbortController();
@@ -109,10 +133,10 @@ function BigPicture({ category, slug, route }: { category: string; slug: string;
   const scenes = found.entry.scenes;
   const goTo = (id: string, button: HTMLButtonElement) => {
     playback.current?.pause();
-    // 직접 택한 절에만 초점을 보낸다. 스크롤과 기기별 머리글 높이는 ArticleHashAnchor가 처리한다.
+    // 바로 이어지는 Tab도 이 절에서 시작한다. 스크롤 위치는 ArticleHashAnchor가 맞춘다.
     focusSection(id);
     const hash = `#${id}`;
-    if (!location.hash) origin.current = { key: location.key, button };
+    if (!location.hash) origin.current = { key: location.key, href: window.location.href, index: active, button };
     navigate(
       { pathname: location.pathname, search: location.search, hash },
       { replace: window.location.hash === hash, state: { articleHeadTarget: id } },

@@ -86,7 +86,8 @@ function articleTarget(hash: string) {
 }
 
 function ArticleHashAnchor({ returning }: { returning: RefObject<boolean> }) {
-  const { hash, key } = useLocation();
+  const { hash, key, state } = useLocation();
+  const sceneReturn = useNavigationType() === "POP" && state?.articleHeadTarget != null;
 
   useLayoutEffect(() => {
     if (!hash) return;
@@ -118,7 +119,7 @@ function ArticleHashAnchor({ returning }: { returning: RefObject<boolean> }) {
       // 정적 본문이 앱으로 바뀌면 제목이 상단 메뉴 뒤로 밀리기도 한다.
       // 다른 글에서 돌아올 때는 WebKit이 이전 스크롤을 늦게 복원해 제목이
       // 화면 아래로 밀릴 수 있다. 이때에도 독자의 첫 입력 전까지만 보정한다.
-      const belowOnReturn = returning.current && y >= window.innerHeight;
+      const belowOnReturn = (returning.current || sceneReturn) && y >= window.innerHeight;
       if (top === previousTop && y > bar && !belowOnReturn) return;
       previousTop = top;
       window.scrollTo({ top, behavior: "instant" });
@@ -162,7 +163,7 @@ function ArticleHashAnchor({ returning }: { returning: RefObject<boolean> }) {
     void document.fonts.ready.then(align);
     return stop;
     // 같은 장면을 다시 눌러 해시가 그대로인 경우에도 새 위치에서 출발한다.
-  }, [hash, key, returning]);
+  }, [hash, key, returning, sceneReturn]);
 
   return null;
 }

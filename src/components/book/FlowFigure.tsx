@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import ShortExplainer from "@/components/viz/ShortExplainer";
+import ShortExplainer, { type ShortExplainerPlayback } from "@/components/viz/ShortExplainer";
 import type { BookFlowEntry } from "@/content/book-toc/flow";
 import { findBranchBox } from "@/content/book-toc/flow/article-origin";
 import { BOOK_BRANCHES } from "@/content/book-toc/flow/branches";
@@ -157,7 +157,7 @@ export default function FlowFigure({
   const targets = resolveFlowTargets(book, entry);
   const groups = inToc ? chapterChoices(book, entry) : undefined;
   const [active, setActive] = useState(initialScene);
-  const player = useRef<{ pause: () => void }>(null);
+  const player = useRef<ShortExplainerPlayback>(null);
   // 장면별 링크를 한 칸에 겹쳐 두면 긴 제목이 나와도 다음 단추의 위치가 같다.
   const links = (
     <div

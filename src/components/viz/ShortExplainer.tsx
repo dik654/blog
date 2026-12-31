@@ -522,6 +522,8 @@ function showKeyboardScene({ currentTarget, target }: FocusEvent<HTMLDivElement>
   });
 }
 
+export type ShortExplainerPlayback = { pause: () => void; select: (index: number) => void };
+
 export default function ShortExplainer({
   spec,
   autoPlay = true,
@@ -542,7 +544,7 @@ export default function ShortExplainer({
   /** 처음 보일 장면 번호(생략하면 첫 장면). 책 목차의 "지금 위치"가 쓴다. */
   initialScene?: number;
   /** 절로 가는 버튼이 가리키는 장면을 독자가 누르기 전에 바꾸지 않는다. */
-  playbackRef?: Ref<{ pause: () => void }>;
+  playbackRef?: Ref<ShortExplainerPlayback>;
   /** 좁은 화면의 목차는 장면 그림과 설명 사이에 다음 단계 링크를 배치한다. */
   bookTargets?: { links: ReactNode; hasTarget: boolean[] };
   /** 보이는 장면이 바뀔 때 부르는 알림. 카드 밖에서 장면마다 다른 줄(예: 이 장면의 글 링크)을 그릴 때 쓴다. */
@@ -558,7 +560,7 @@ export default function ShortExplainer({
   const durations = spec.scenes.map(sceneDurationMs);
   const [interval, setIntervalMs] = useState(durations[0]);
   const scene = useAnimatedScenes(spec.scenes.length, interval, { loop: false, initialActive: initialScene, scenesStacked: true });
-  const { active, playing, reducedMotion, setPlaying } = scene;
+  const { active, playing, reducedMotion, setPlaying, setActive } = scene;
   const prefersReduced = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { amount: 0.2 });
@@ -568,7 +570,8 @@ export default function ShortExplainer({
       startedRef.current = true;
       setPlaying(false);
     },
-  }), [setPlaying]);
+    select: setActive,
+  }), [setPlaying, setActive]);
   const [speak, setSpeak] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
 
