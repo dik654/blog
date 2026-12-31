@@ -286048,7 +286048,7 @@ export const ARTICLE_LEARNING: Readonly<
       { id: "pii-detection-and-data-minimization", role: "개인정보를 최소화한다는 원칙을 재사용하고 치환과 잔존 검사 절차를 더한다." },
     ],
     introducedHere: [
-      { id: "inter-annotator-kappa-start-condition", role: "두 검수자가 같은 100건에 붙인 라벨에서 단순 일치율 0.85를 카파 0.67로 바꾸는 계산과 시작 조건을 소개한다." },
+      { id: "inter-annotator-kappa-start-condition", role: "두 검수자가 같은 200건에 붙인 라벨에서 단순 일치율 0.85를 카파 0.67로 바꾸는 계산과 시작 조건을 소개한다." },
       { id: "source-level-split-before-augmentation", role: "문서 단위 분할, 분할 뒤 불리기, 사이 겹침 제거, 평가셋 잠금의 다섯 규칙을 소개한다." },
       { id: "short-text-shingle-jaccard-limit", role: "낱말 8개 문장에서 5-gram 1/7, 3-gram 3/9가 되는 계산으로 짧은 글의 한계를 소개한다." },
       { id: "pii-placeholder-substitution-residual-check", role: "정규식 치환의 실제 출력과 남는 이름·한글 번호, 표본 500건 잔존 검사를 소개한다." },
@@ -286060,7 +286060,7 @@ export const ARTICLE_LEARNING: Readonly<
         id: "inter-annotator-kappa-start-condition",
         sectionId: "labels",
         intuition: "두 사람이 아무렇게나 붙여도 어느 정도는 겹치니, 그 우연을 빼고 얼마나 더 맞았는지를 본다.",
-        workedExample: "일치 85건이면 0.85, 합격 비율이 0.7과 0.6이면 우연 일치 0.7×0.6 + 0.3×0.4 = 0.54, 카파는 (0.85 − 0.54) ÷ 0.46 ≈ 0.67이다.",
+        workedExample: "200건 중 170건이 일치하면 0.85, 합격 비율이 0.7과 0.6이면 우연 일치 0.7×0.6 + 0.3×0.4 = 0.54, 카파는 (0.85 − 0.54) ÷ 0.46 ≈ 0.67이다.",
         boundary: "해석 구간(0.6~0.8 등)은 관행이라 출처를 확인하지 못했고, 목표값 0.8은 설명용 가정이다.",
       },
       {
@@ -286124,7 +286124,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "두 검수자가 100건 중 85건에서 일치했고 합격 비율이 각각 70퍼센트와 60퍼센트일 때 카파를 구해 보자.",
+        question: "두 검수자가 200건 중 170건에서 일치했고 합격 비율이 각각 70퍼센트와 60퍼센트일 때 카파를 구해 보자.",
         answerChecklist: ["우연 일치 0.7 × 0.6 + 0.3 × 0.4 = 0.54", "(0.85 − 0.54) ÷ (1 − 0.54)", "약 0.67"],
         sectionId: "labels",
         requiredConcepts: ["inter-annotator-kappa-start-condition"],

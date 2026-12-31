@@ -49082,7 +49082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "검수자 일치도(카파)와 본 검수 시작 조건",
     aliases: ["Cohen's kappa for labeling", "Inter-annotator agreement before labeling"],
     definition:
-      "두 사람이 같은 100건을 서로의 결과를 보지 않고 따로 붙인 뒤 단순 일치율에서 우연 일치를 뺀 카파를 계산하고, 목표에 오르기 전에는 지침을 고쳐 다시 재면서 본 검수를 시작하지 않는 절차다. 합격이 한쪽으로 쏠릴수록 단순 일치율은 카파보다 크게 나온다.",
+      "두 사람이 같은 200건을 서로의 결과를 보지 않고 따로 붙인 뒤 (단순 일치율 − 우연 일치율) ÷ (1 − 우연 일치율)로 카파를 계산하고, 목표에 오르기 전에는 지침을 고쳐 다시 재면서 본 검수를 시작하지 않는 절차다. 합격이 한쪽으로 쏠릴수록 단순 일치율은 카파보다 크게 나온다.",
     canonicalHref: "/cs/ai/training-data-quality-gates#labels",
   },
   "source-level-split-before-augmentation": {

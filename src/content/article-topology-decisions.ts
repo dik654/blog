@@ -5518,11 +5518,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/training-data-quality-gates": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-25",
+    reviewedAt: "2026-12-31",
     rationale:
       "평가 94와 운영 71의 한 장면에서 라벨, 중복, 분할, 개인정보, 분포가 같은 2,400쌍의 줄어드는 건수로 이어지는 글이라 나누면 사례를 다시 세워야 한다. 자료의 출처와 건수는 ①, 합성은 ②, 파일 모양과 손실은 ④가 소유한다.",
     sharedGate:
-      "본문·장면·연습문제가 카파 0.67, 자카드 1/7과 3/9, 2,400에서 1,850과 1,457, 학습 길이 720과 운영 990을 같은 값으로 쓰는지로 판정한다.",
+      "본문·장면·연습문제가 200건 중 판정 일치 170건과 카파 0.67, 자카드 1/7과 3/9, 2,400에서 1,850과 1,457, 학습 길이 720과 운영 990을 같은 값으로 쓰는지로 판정한다.",
   },
   "ai/chat-format-and-loss-masking": {
     action: "keep",

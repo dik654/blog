@@ -1060,7 +1060,7 @@ export const embeddingArticles: Article[] = [
     subcategory: "ai-practical-embedding",
     sections: [
       { id: "overview", title: "1. 평가 94점, 운영 71점은 어디서 갈렸을까" },
-      { id: "labels", title: "2. 두 사람이 같은 100건에 따로 라벨을 붙여 본다" },
+      { id: "labels", title: "2. 두 사람이 같은 200건에 따로 라벨을 붙여 본다" },
       { id: "split", title: "3. 나누는 단위는 쌍이 아니라 출처다" },
       { id: "dedup", title: "4. 같은 글을 글자, 조각, 뜻의 세 겹으로 찾는다" },
       { id: "pii", title: "5. 개인정보: 찾고, 표지로 바꾸고, 남은 걸 읽어서 센다" },
