@@ -12,7 +12,7 @@ const { values } = parseArgs({ options: {
   engine: { type: "string", default: "both" },
   widths: { type: "string", default: "390,1440" },
   depths: { type: "string", default: "2000,11200,33000" },
-  cases: { type: "string", default: "document,sidebar,spa,hash,cancel,drawer,rotate,quick,repeat,delayed,neighbor-keys" },
+  cases: { type: "string", default: "document,sidebar,spa,hash,cancel,drawer,rotate,quick,repeat,delayed,delayed-link,delayed-wheel,neighbor-keys" },
 } });
 const base = new URL(values.base);
 assert.ok(base.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(base.hostname) &&
@@ -22,7 +22,7 @@ assert.ok(engines.length, "--engine both, chromium, webkit 중 하나를 쓴다.
 const cases = values.cases.split(",");
 const widths = values.widths.split(",").map(Number);
 const depths = values.depths.split(",").map(Number);
-assert.ok(cases.every((c) => ["document", "sidebar", "spa", "hash", "cancel", "drawer", "rotate", "quick", "repeat", "delayed", "neighbor-keys"].includes(c)));
+assert.ok(cases.every((c) => ["document", "sidebar", "spa", "hash", "cancel", "drawer", "rotate", "quick", "repeat", "delayed", "delayed-link", "delayed-wheel", "neighbor-keys"].includes(c)));
 assert.ok(widths.every((width) => [390, 1440].includes(width) ||
   (width === 320 && cases.every(c => c === "neighbor-keys"))));
 assert.ok(depths.every((depth) => [2000, 11200, 33000].includes(depth)));
@@ -36,7 +36,7 @@ const menu = "#root [data-mobile-sidebar-dialog]";
 const tolerance = 2;
 const runs = [];
 
-async function ready(page, slug, hash = "") {
+async function ready(page, slug, hash = "", restoredTop = null) {
   await page.waitForURL((u) => u.origin === base.origin && u.pathname.replace(/\/$/, "") === prefix + slug &&
     !u.search && u.hash === hash, { waitUntil: "domcontentloaded" });
   // 주소만 바뀌고 본문이 바뀌지 않은 경우와 정적 사본은 제외한다.
@@ -51,6 +51,11 @@ async function ready(page, slug, hash = "") {
     return !body?.querySelector("[data-article-loading]") && first?.id === section &&
       Boolean(first.querySelector("h2")?.getClientRects().length);
   }, { header, section });
+  if (restoredTop != null) {
+    // 휠 입력을 시험할 때는 복원한 위치가 보이는 즉시 조작한다.
+    await page.waitForFunction(({ y, tolerance }) => Math.abs(scrollY - y) <= tolerance, { y: restoredTop, tolerance });
+    return;
+  }
   await page.evaluate(async () => {
     await document.fonts.ready;
     for (let i = 0; i < 6; i++) await new Promise(requestAnimationFrame);
@@ -138,7 +143,7 @@ async function leave(page, run, method) {
 
 async function back(page, run) {
   await page.goBack({ waitUntil: "commit" });
-  await ready(page, first);
+  await ready(page, first, "", run.kind === "cancel" ? run.origin.y : null);
   run.returned = await snapshot(page);
   assert.equal(run.returned.key, run.origin.key, "처음 읽은 방문 기록과 다르다.");
 }
@@ -179,39 +184,63 @@ async function hashOrigin(page, run) {
 }
 
 async function cancelOnInput(page, run) {
-  // 복원 관찰이 끝나기 전에 실제 휠을 보내고 본문 아래쪽의 지연 렌더를 재현한다.
-  await page.evaluate(() => {
-    addEventListener("popstate", () => {
-      window.__readingBack = performance.now();
-      addEventListener("wheel", (event) => {
-        window.__readingWheel = { trusted: event.isTrusted, ms: performance.now() - window.__readingBack };
-      }, { once: true, passive: true, capture: true });
-    }, { once: true });
-  });
-  await back(page, run);
-  if (Math.abs(run.returned.y - run.origin.y) > tolerance) run.failures.push("휠 입력 전에 이미 원래 위치를 벗어났다.");
+  // 이동 전에 마우스를 본문 위에 놓는다. 뒤로 간 뒤에는 복원 관찰이 끝나기 전에 휠을 보내야 한다.
   const x = await page.locator("#root main").first().evaluate((el) => el.getBoundingClientRect().x + 4);
   await page.mouse.move(x, 240);
-  await page.mouse.wheel(0, 480);
-  await page.waitForFunction((before) => scrollY > before + 40, run.returned.y, { timeout: 1500 });
-  run.wheel = await page.evaluate(async () => {
-    let last = scrollY, stableFrames = 0;
+  const distance = 480;
+  await page.evaluate((top) => {
+    addEventListener("popstate", () => {
+      const start = performance.now();
+      // 실제 입력과 스크롤을 모두 확인한 시점에 본문 높이를 바꾼다. 브라우저 밖에서
+      // 여러 프레임을 더 기다리면 부하가 큰 환경에서 복원 관찰이 먼저 끝날 수 있다.
+      const resize = () => {
+        const wheel = window.__readingWheel;
+        if (!wheel?.trusted) return;
+        if (wheel.growth != null) {
+          wheel.drop = Math.max(wheel.drop, wheel.last - scrollY);
+          wheel.last = scrollY;
+          return;
+        }
+        if (scrollY <= top + 40) return;
+        const article = document.querySelector("#root [data-article-body]").closest("article");
+        const originalHeight = article.offsetHeight;
+        const extra = document.createElement("div");
+        extra.style.height = "180px";
+        extra.setAttribute("aria-hidden", "true");
+        wheel.first = wheel.last = scrollY;
+        wheel.drop = 0;
+        article.append(extra);
+        wheel.growth = article.offsetHeight - originalHeight;
+        wheel.resizeMs = performance.now() - start;
+      };
+      addEventListener("scroll", resize, { passive: true, capture: true });
+      addEventListener("wheel", (event) => {
+        window.__readingWheel = { trusted: event.isTrusted, ms: performance.now() - start };
+        resize();
+      }, { once: true, passive: true, capture: true });
+    }, { once: true });
+  }, run.origin.y);
+  await back(page, run);
+  if (Math.abs(run.returned.y - run.origin.y) > tolerance) run.failures.push("휠 입력 전에 이미 원래 위치를 벗어났다.");
+  await page.mouse.wheel(0, distance);
+  await page.waitForFunction((end) => window.__readingWheel?.growth != null && Math.abs(scrollY - end) <= 2,
+    run.returned.y + distance, { timeout: 1500 });
+  run.wheel = await page.evaluate(async (end) => {
+    const wheel = window.__readingWheel;
+    // WebKit은 마지막 1px을 다음 프레임에 그리기도 한다. 도착점에서 벗어났는지
+    // 계속 재면서 같은 좌표에 네 프레임 연속 머물 때까지 기다린다.
+    let last = scrollY, stableFrames = 0, peak = Math.abs(scrollY - end);
     for (let i = 0; i < 24 && stableFrames < 4; i++) {
       await new Promise(requestAnimationFrame);
-      stableFrames = last === scrollY ? stableFrames + 1 : 0;
+      peak = Math.max(peak, Math.abs(scrollY - end));
+      stableFrames = scrollY === last ? stableFrames + 1 : 0;
       last = scrollY;
     }
-    const article = document.querySelector("#root [data-article-body]").closest("article");
-    const originalHeight = article.offsetHeight;
-    const extra = document.createElement("div");
-    extra.style.height = "180px";
-    extra.setAttribute("aria-hidden", "true");
-    article.append(extra);
-    return { ...window.__readingWheel, y: last, stableFrames,
-      growth: article.offsetHeight - originalHeight, resizeMs: performance.now() - window.__readingBack };
-  });
-  assert.ok(run.wheel.trusted && run.wheel.stableFrames >= 4 && run.wheel.y > run.returned.y + 40, "실제 휠로 본문을 내리지 못했다.");
+    return { ...wheel, y: last, peak, stableFrames };
+  }, run.returned.y + distance);
+  assert.ok(run.wheel.trusted && Math.abs(run.wheel.y - run.returned.y - distance) <= tolerance, "실제 휠 이동량이 다르다.");
   assert.ok(run.wheel.growth > 0 && run.wheel.resizeMs < 850, "복원 대기 중에 본문 높이를 바꾸지 못했다.");
+  assert.ok(run.wheel.drop <= tolerance && run.wheel.peak <= tolerance && run.wheel.stableFrames === 4, "본문 높이가 바뀌자 휠로 이동한 위치를 벗어났다.");
   await stable(page, run, "휠 입력 뒤 높이 변경", run.wheel.y);
 }
 
@@ -260,35 +289,125 @@ async function secondVisit(page, run) {
   await stable(page, run, "같은 주소의 새 방문", again.y);
 }
 
+const delayedLink = (kind) => kind === "delayed-link" || kind === "delayed-wheel";
+
+async function wheelDuringLoad(page, run) {
+  // 임시 본문의 끝이나 맨 위를 피한다. 휠 이벤트가 올 때는 이미 스크롤됐을 수 있다.
+  const before = await position(page, 3200);
+  run.interrupted.before = before;
+  assert.equal(before.saved, run.origin.y, "휠 입력 전에 임시 위치가 저장됐다.");
+  const x = await page.evaluate(() => {
+    addEventListener("wheel", (event) => {
+      window.__readingWheel = { trusted: event.isTrusted, deltaY: event.deltaY, eventY: scrollY,
+        loading: !!document.querySelector("#root [data-article-loading]") };
+    }, { once: true, passive: true, capture: true });
+    return document.querySelector("#root main").getBoundingClientRect().left + 4;
+  });
+  await page.mouse.move(x, 240);
+  const target = before.y - 480;
+  await page.mouse.wheel(0, -480);
+  await page.waitForFunction(({ target, tolerance }) => window.__readingWheel && Math.abs(scrollY - target) <= tolerance,
+    { target, tolerance }, { timeout: 1500 });
+  run.wheel = await page.evaluate(() => ({ ...window.__readingWheel, y: scrollY }));
+  run.interrupted.after = await snapshot(page);
+  assert.ok(run.wheel.trusted && run.wheel.loading && run.wheel.deltaY < 0 &&
+    Math.abs(run.interrupted.after.y - target) <= tolerance, "본문이 뜨기 전에 실제 휠로 480px 올리지 못했다.");
+}
+
 // 브라우저가 짧은 정적 사본을 먼저 그리는 동안 독자가 복원을 취소한 경우다.
 // 네트워크를 흉내 낼 때도 이 글의 본문 청크 하나만 실제 요청에서 기다리게 한다.
 async function interruptedLoad(page, run) {
   await leave(page, run, "document");
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  const isChunk = (url) => url.origin === base.origin &&
-    /\/assets\/embedding-model-fine-tuning-[^/]+\.js$/.test(url.pathname);
-  await page.route(isChunk, async (route) => {
+  assert.ok(run.chunk, "첫 문서의 본문 파일을 찾지 못했다.");
+  // WebKit은 같은 모듈을 메모리에서 즉시 돌려주기도 한다. 돌아온 문서에서만
+  // 같은 파일에 쿼리를 붙여 실제 요청을 가로챈다. 응답 본문은 바꾸지 않는다.
+  const delayed = run.chunk + "?returning";
+  const imports = JSON.stringify({ imports: { [run.chunk]: delayed } });
+  await page.route(address(first), async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace("<head>", '<head><script type="importmap">' + imports + "</script>");
+    await route.fulfill({ response, body });
+  }, { times: 1 });
+  await page.route(delayed, async (route) => {
+    run.held = true;
     await gate;
     await route.fallback();
-  });
+  }, { times: 1 });
   try {
     await Promise.all([
-      page.waitForRequest(request => isChunk(new URL(request.url()))),
+      page.waitForRequest(delayed),
       page.goBack({ waitUntil: "commit" }),
     ]);
     await page.locator("#root [data-article-loading]").waitFor();
+    assert.ok(run.held, "본문을 지연시키지 못했다.");
     const loading = await snapshot(page);
     run.interrupted = { loading };
     assert.equal(loading.saved, run.origin.y, "출발 기록이 유지되지 않았다.");
-    await page.keyboard.press("Home");
-    await page.waitForFunction(() => scrollY < 1);
-    run.interrupted.after = await snapshot(page);
+    if (delayedLink(run.kind)) {
+      // 잠깐 보이는 본문이 짧아도 검색 링크를 누르는 동작만으로 읽던 곳이 바뀌면 안 된다.
+      assert.ok(loading.max < run.origin.y, "처음 읽던 위치보다 짧은 임시 화면이 필요하다.");
+      if (run.kind === "delayed-wheel") await wheelDuringLoad(page, run);
+      const panel = page.locator("#root header").first();
+      await panel.getByRole("button", { name: "아티클 검색 열기" }).click();
+      await panel.getByRole("textbox", { name: "아티클 제목이나 섹션 검색" }).fill("문장 임베딩");
+      const link = panel.locator(resultLink).filter({ visible: true }).first();
+      await link.waitFor();
+      if (run.kind === "delayed-wheel") {
+        assert.ok(await page.locator("#root [data-article-loading]").isVisible(), "검색 중에 본문이 먼저 열렸다.");
+        run.beforeClick = await snapshot(page);
+        assert.ok(Math.abs(run.beforeClick.y - run.interrupted.after.y) <= tolerance, "검색 중에 본문이 움직였다.");
+      }
+      await link.click();
+      await ready(page, second);
+    } else {
+      // 글 머리가 늦게 커지는 상황을 만든다. 스크롤 고정 기능이 Home의 도착점을
+      // 그만큼 아래로 밀거나, 이전 방문 위치가 다음 왕복 때 되살아나면 안 된다.
+      await page.evaluate(() => {
+        addEventListener("keydown", (event) => {
+          if (event.key !== "Home" || !event.isTrusted) return;
+          const grow = () => {
+            const pending = document.querySelector("#root [data-article-loading]");
+            const article = pending.closest("article");
+            const before = article.offsetHeight;
+            const extra = document.createElement("div");
+            extra.style.height = "105px";
+            extra.setAttribute("aria-hidden", "true");
+            pending.before(extra);
+            window.__readingGrowth = { y: scrollY, height: article.offsetHeight - before };
+          };
+          if (scrollY === 0) grow();
+          else window.addEventListener("scroll", grow, { once: true });
+        }, { once: true, capture: true });
+      });
+      await page.keyboard.press("Home");
+      await page.waitForFunction(() => scrollY < 1 && window.__readingGrowth);
+      run.interrupted.change = await page.evaluate(() => window.__readingGrowth);
+      assert.equal(run.interrupted.change.height, 105, "본문이 늦게 커지는 조건을 만들지 못했다.");
+      await page.waitForFunction(() => history.state?.articlePlace?.top === 0);
+      run.interrupted.after = await snapshot(page);
+    }
   } finally {
     release();
   }
+  if (delayedLink(run.kind)) {
+    await back(page, run);
+    const wheel = run.kind === "delayed-wheel";
+    await stable(page, run, wheel ? "로딩 중 휠로 옮긴 위치로 복귀" : "로딩 중 다른 글을 열었다가 복귀",
+      wheel ? run.interrupted.after.y : run.origin.y);
+    return;
+  }
   await ready(page, first);
   await stable(page, run, "본문이 열리는 동안 Home", 0);
+  assert.ok(await page.evaluate(() => {
+    const article = document.querySelector("#root [data-article-body]").closest("article");
+    return getComputedStyle(article).overflowAnchor !== "none";
+  }), "본문을 연 뒤에도 스크롤 고정이 꺼져 있다.");
+  await page.goForward({ waitUntil: "commit" });
+  await ready(page, second);
+  await back(page, run);
+  await stable(page, run, "Home을 누른 글로 다시 복귀", 0);
 }
 
 // Enter는 실제 키로 보낸다. 주소 변경 뒤, 이전 링크가 살아 있는 click 버블 단계에서만
@@ -367,13 +486,22 @@ async function check(page, run) {
     return route.continue();
   });
   if (run.kind === "neighbor-keys") return neighborKeys(page, run);
+  const delayed = run.kind === "delayed" || delayedLink(run.kind);
+  if (delayed) {
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (url.origin === base.origin && /\/assets\/embedding-model-fine-tuning-[^/]+\.js$/.test(url.pathname)) {
+        run.chunk ??= request.url();
+      }
+    });
+  }
   const start = await page.goto(address(first), { waitUntil: "domcontentloaded" });
   assert.ok(start?.ok(), "첫 번째 문서를 열지 못했다.");
   await ready(page, first);
   run.origin = await position(page, run.depth);
   if (run.kind === "hash") return hashOrigin(page, run);
   if (run.kind === "rotate") return rotate(page, run);
-  if (run.kind === "delayed") return interruptedLoad(page, run);
+  if (delayed) return interruptedLoad(page, run);
   if (run.kind === "repeat") return secondVisit(page, run);
   const method = ["drawer", "cancel", "quick"].includes(run.kind) ? "spa" : run.kind;
   await leave(page, run, method);
@@ -414,7 +542,7 @@ async function check(page, run) {
 const jobs = widths.flatMap((width) => cases.flatMap((kind) => {
   if (kind === "neighbor-keys") return [{ width, height: width === 320 ? 568 : width === 390 ? 800 : 900, kind }];
   if (kind === "drawer" && width !== 390) return [];
-  const positions = ["document", "sidebar", "spa"].includes(kind) ? depths : [11200];
+  const positions = ["document", "sidebar", "spa"].includes(kind) ? depths : [delayedLink(kind) ? 33000 : 11200];
   return positions.map((depth) => ({ width, height: 900, kind, depth }));
 }));
 assert.ok(jobs.length, "실행할 검사 조합이 없다.");

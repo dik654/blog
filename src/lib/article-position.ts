@@ -48,10 +48,15 @@ export function keepArticlePosition(body: HTMLElement, returning: boolean, fromB
     recent.set(entry, place);
     if (recent.size > 16) recent.delete(recent.keys().next().value!);
   };
+  // 본문이 뜨기 전에는 브라우저가 임시로 맞춘 높이를 저장하지 않는다.
+  // 복원을 직접 취소한 독자가 옮긴 위치만 다음 방문 기록에 남긴다.
+  let inputTop: number | undefined;
+  let movedDuringLoad = false;
   const remember = (link?: HTMLAnchorElement | null) => {
-    if (!sameEntry() ||
-        !body.querySelector("[data-article-content]") || body.querySelector("[data-article-loading]")) return;
-    const place = placeFor(body);
+    if (!sameEntry()) return;
+    const loading = body.querySelector("[data-article-loading]");
+    if (loading ? !movedDuringLoad : !body.querySelector("[data-article-content]")) return;
+    const place: ReadingPlace = loading ? { path, top: window.scrollY, width: window.innerWidth } : placeFor(body);
     if (link?.matches("[data-book-section-nav] a[data-book-neighbor]")) {
       place.bookNeighbor = link.href;
     }
@@ -67,7 +72,7 @@ export function keepArticlePosition(body: HTMLElement, returning: boolean, fromB
   // 다른 글을 열기 직전 또는 직접 읽던 화면이 멈췄을 때만 현재 기록을 갱신한다.
   let saving = 0;
   let restoring = false;
-  let lastTop = 0;
+  let lastTop = window.scrollY;
   let lastWidth = window.innerWidth;
   const clear = () => {
     window.clearTimeout(saving);
@@ -91,15 +96,17 @@ export function keepArticlePosition(body: HTMLElement, returning: boolean, fromB
   };
   window.addEventListener("scroll", () => {
     clear();
-    if (!restoring && sameEntry() &&
-        !body.querySelector("[data-article-loading]")) {
-      lastTop = window.scrollY;
-      lastWidth = window.innerWidth;
-      saving = window.setTimeout(() => {
-        saving = 0;
-        remember();
-      }, 300);
+    lastTop = window.scrollY;
+    if (restoring || !sameEntry()) return;
+    if (body.querySelector("[data-article-loading]")) {
+      if (inputTop === undefined || (!movedDuringLoad && lastTop === inputTop)) return;
+      movedDuringLoad = true;
     }
+    lastWidth = window.innerWidth;
+    saving = window.setTimeout(() => {
+      saving = 0;
+      remember();
+    }, 300);
   }, { passive: true, signal });
   window.addEventListener("pagehide", leaving, { capture: true, signal });
   window.addEventListener("popstate", leaving, { capture: true, signal });
@@ -138,6 +145,33 @@ export function keepArticlePosition(body: HTMLElement, returning: boolean, fromB
   const inputs = new AbortController();
   let frame = 0;
   let settle = 0;
+  // 검색창을 열면 복원은 중단되지만 그 뒤에 독자가 직접 옮긴 위치도 남겨야 한다.
+  // 검색이나 링크 클릭만으로는 짧은 임시 본문에 맞춰진 위치를 저장하지 않는다.
+  const pending = body.querySelector("[data-article-loading]");
+  if (pending) {
+    const track = (event: Event) => {
+      if (!event.isTrusted || !pending.isConnected || !sameEntry()) return;
+      if (event instanceof KeyboardEvent) {
+        if (!["Home", "End", "PageUp", "PageDown", "ArrowUp", "ArrowDown", " "].includes(event.key) ||
+            (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]"))) return;
+        inputTop = window.scrollY;
+        // 이미 맨 위라면 Home을 눌러도 scroll 이벤트가 오지 않는다.
+        if (event.key === "Home" && inputTop === 0) {
+          movedDuringLoad = true;
+          remember();
+        }
+      } else {
+        if (event instanceof WheelEvent && (event.ctrlKey || !event.deltaY)) return;
+        if (event instanceof PointerEvent && event.clientX < document.documentElement.clientWidth) return;
+        // wheel이 전달되기 전에 화면이 움직일 수 있어 직전 scroll을 기준으로 삼는다.
+        inputTop = lastTop;
+        if (window.scrollY !== inputTop) movedDuringLoad = true;
+      }
+    };
+    for (const type of ["keydown", "wheel", "touchmove", "pointerdown"]) {
+      window.addEventListener(type, track, { capture: true, passive: true, signal });
+    }
+  }
   const stop = () => {
     restoring = false;
     inputs.abort();
