@@ -38,6 +38,28 @@
   overflow-y: hidden;
 }
 
+/* 수식 상자, 수식 본체, 연산 설명의 위아래 여백을 한 번만 둔다.
+ * 분수와 중괄호에 필요한 Math의 안쪽 여백은 유지한다. */
+[data-formula-annotation-mode] [data-math-display="true"],
+[data-formula-annotation-mode] [data-math-display="true"] > .katex-display {
+  margin-block: 0;
+}
+[data-formula-annotation-mode] {
+  padding-top: 0.375rem;
+}
+[data-formula-operations] {
+  margin-top: 0.375rem;
+}
+[data-formula-operation] {
+  padding-block: 0.625rem 0.9375rem;
+}
+[data-formula-annotation-mode] [data-math-display="true"] > .katex-display {
+  padding-block: 0.875em 0.625em;
+}
+[data-formula-operation] [data-math-display="true"] > .katex-display {
+  padding-block: 0.7em 0.5em;
+}
+
 /*
  * 긴 덧셈이나 괄호 안의 나열만 카드 폭에 맞춰 줄을 바꾼다.
  * KaTeX가 만든 식과 아래 중괄호를 두 행에 놓고 첨자와 분수는 묶어서 옮긴다.

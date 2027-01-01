@@ -7,6 +7,8 @@ export interface FormulaOperationAnnotation {
   expression: string;
   /** Why this operation exists, not merely how its symbols are named. */
   annotation: string | readonly string[];
+  /** 방금 읽은 식에 그림의 값을 대입한 한 줄. 별도의 수식이나 자동 변환은 하지 않는다. */
+  calculation?: string;
 }
 
 interface ExplainedFormulaProps {
@@ -217,19 +219,23 @@ export default function ExplainedFormula({
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
             식을 계산 순서대로 펼치고, 각 단계가 무엇을 뜻하는지 확인한다.
           </p>
-          <div className="mt-3 grid min-w-0 gap-2 lg:grid-cols-2">
+          <div
+            className={operationAnnotations.length === 3 && operationAnnotations.every(op => op.calculation)
+              ? "mt-3 grid min-w-0 gap-2 @min-[756px]/formula:grid-cols-3"
+              : "mt-3 grid min-w-0 gap-2 lg:grid-cols-2"}
+          >
             {operationAnnotations.map((operation, index) => (
               <div
                 key={`${operation.expression}-${index}`}
                 data-formula-operation
-                className="min-w-0 rounded-md border border-border/50 bg-muted/10 px-3 py-4 sm:px-4"
+                className="flex min-w-0 flex-col rounded-md border border-border/50 bg-muted/10 px-3 sm:px-4"
               >
                 <div className="min-w-0 overflow-x-auto">
                   <Math display className="my-0 text-sm">
                     {bracedExpression(operation.expression)}
                   </Math>
                 </div>
-                <div className="mt-1 space-y-1 text-center">
+                <div className="mt-1 flex-1 space-y-1 text-center">
                   {annotationLines(operation.annotation).map((line, lineIndex) => (
                     <p
                       key={`${line}-${lineIndex}`}
@@ -239,6 +245,14 @@ export default function ExplainedFormula({
                     </p>
                   ))}
                 </div>
+                {operation.calculation && (
+                  <p
+                    data-formula-calculation
+                    className="mt-2 break-keep text-center text-sm font-semibold leading-6 tabular-nums text-foreground"
+                  >
+                    {operation.calculation}
+                  </p>
+                )}
               </div>
             ))}
           </div>

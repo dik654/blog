@@ -85,6 +85,22 @@ async function check(page, run) {
               failures.push({ section, index, part, error: "overlap", overlap: body.bottom - brace.top });
             }
           }
+          // KaTeX의 위첨자·분수·행렬은 가로 폭이 맞아도 세로로 잘릴 수 있다.
+          // 글자와 중괄호가 실제로 그려지는 범위를 안쪽 스크롤 상자와 비교한다.
+          const frame = math.querySelector(".katex-display").getBoundingClientRect();
+          const ink = Array.from(math.querySelectorAll(".katex-html :is(.mord,.mop,.vlist .stretchy,.mrel,.mover,.mtable,.sqrt,.munder,.symbol)"))
+            .map(el => el.getBoundingClientRect()).filter(r => r.height && r.width);
+          const top = Math.max(0, ...ink.map(r => frame.top - r.top));
+          const bottom = Math.max(0, ...ink.map(r => r.bottom - frame.bottom));
+          if (top > 1 || bottom > 1) failures.push({ section, index, part, error: "vertical-clip", top, bottom });
+          const example = parent.querySelector(":scope > [data-formula-calculation]");
+          if (example) {
+            const r = example.getBoundingClientRect();
+            const explanation = example.previousElementSibling.getBoundingClientRect();
+            if (!example.textContent.trim() || r.height <= 0 || over(example) > 1 || r.top < explanation.bottom - 1) {
+              failures.push({ section, index, part, error: "calculation" });
+            }
+          }
           const overflow = Math.max(...[parent, math, ...math.querySelectorAll(".katex-display, .katex, .katex-html")].map(over));
           if (overflow > 1) failures.push({ section, index, part, overflow, available: math.clientWidth });
         }
