@@ -55,6 +55,34 @@ function measureNaturalStage(root: HTMLElement, controls: HTMLElement) {
   return natural;
 }
 
+// 계산 도중 멈춘 경우에만 그림의 시계도 멈춘다. 단추에 초점을 옮기는 효과와
+// 보이지 않는 장면은 건드리지 않는다. 새 장면을 직접 고르면 이전 계산을 끝낸다.
+function usePausedEffects(playbackId: string, active: number, paused: boolean) {
+  const suspended = useRef<{ step: number; effects: Animation[] } | null>(null);
+  useLayoutEffect(() => {
+    const saved = suspended.current;
+    if (saved && !paused) {
+      for (const effect of saved.effects) {
+        if (effect.playState !== "paused") continue;
+        if (saved.step === active) effect.play();
+        else effect.finish();
+      }
+      suspended.current = null;
+    }
+    if (!paused || saved) return;
+    const root = document.getElementById(playbackId);
+    if (!root?.getAnimations) return;
+    const effects = root.getAnimations({ subtree: true }).filter(effect => {
+      const timing = effect.effect;
+      if (effect.playState !== "running" || !(timing instanceof KeyframeEffect)) return false;
+      return timing.target && !timing.target.closest("[data-viz-controls], [inert]") &&
+        Number.isFinite(timing.getComputedTiming().endTime) && effect.playbackRate !== 0;
+    });
+    for (const effect of effects) effect.pause();
+    suspended.current = { step: active, effects };
+  }, [active, paused, playbackId]);
+}
+
 export function useAnimatedScenes(
   length: number,
   interval: number | readonly number[] = 2400,
@@ -68,6 +96,8 @@ export function useAnimatedScenes(
     initialActive?: number;
     /** 모든 장면이 같은 격자에 있으면 가장 큰 장면이 높이를 정한다. */
     scenesStacked?: boolean;
+    /** 한 장면 안에서 숫자가 이동하는 그림은 남은 시간과 동작을 함께 보존한다. */
+    pauseWithinScene?: boolean;
   } = {},
 ) {
   const {
@@ -75,13 +105,16 @@ export function useAnimatedScenes(
     autoPlay = false,
     keyboardPlayback = true,
     scenesStacked = false,
+    pauseWithinScene = false,
   } = options;
   const [active, setActiveState] = useState(() =>
     Math.max(0, Math.min(length - 1, options.initialActive ?? 0)),
   );
   // 시간과 진행 막대가 같은 장면을 보도록, 새 장면을 그리는 시점에 재생 시간을 고른다.
   const intervalMs = typeof interval === "number" ? interval : (interval[active] ?? 2400);
-  const [playing, setPlayingState] = useState(autoPlay);
+  const [playback, setPlayback] = useState<"idle" | "playing" | "paused">(autoPlay ? "playing" : "idle");
+  const playing = playback === "playing";
+  const paused = playback === "paused";
   const [reducedMotion, setReducedMotion] = useState(false);
   const generatedPlaybackId = useId();
   const playbackId = options.playbackId ?? generatedPlaybackId;
@@ -205,16 +238,22 @@ export function useAnimatedScenes(
     };
   }, [length, playbackId, reserveStage, scenesStacked]);
 
+  usePausedEffects(playbackId, active, paused);
+  const pause = useCallback(() => {
+    setPlayback(state => pauseWithinScene && state !== "idle" ? "paused" : "idle");
+  }, [pauseWithinScene]);
+
   const setPlaying = useCallback((value: boolean) => {
-    if (value && !loop && active >= length - 1) setActiveState(0);
-    setPlayingState(value);
-  }, [active, length, loop]);
+    if (!value) return pause();
+    if (!paused && !loop && active >= length - 1) setActiveState(0);
+    setPlayback("playing");
+  }, [active, length, loop, pause, paused]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
       setReducedMotion(media.matches);
-      if (media.matches) setPlayingState(false);
+      if (media.matches) setPlayback("idle");
     };
     update();
     media.addEventListener("change", update);
@@ -226,38 +265,45 @@ export function useAnimatedScenes(
     if (!containerElement || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) setPlayingState(false);
+        if (!entry.isIntersecting) pause();
       },
       { threshold: 0.05 },
     );
     observer.observe(containerElement);
     return () => observer.disconnect();
-  }, [playbackId]);
+  }, [pause, playbackId]);
 
   useEffect(() => {
     const stopWhenHidden = () => {
-      if (document.hidden) setPlayingState(false);
+      if (document.hidden) pause();
     };
     document.addEventListener("visibilitychange", stopWhenHidden);
     return () => document.removeEventListener("visibilitychange", stopWhenHidden);
-  }, []);
+  }, [pause]);
 
+  const elapsed = useRef({ step: active, ms: 0 });
   useEffect(() => {
-    if (!playing || reducedMotion) return;
-    if (!loop && active >= length - 1) return;
-    const timer = window.setTimeout(
-      () => {
-        if (!loop && active >= length - 2) {
-          setActiveState(length - 1);
-          setPlayingState(false);
-          return;
-        }
-        setActiveState((value) => (value + 1) % length);
-      },
-      intervalMs,
-    );
-    return () => window.clearTimeout(timer);
-  }, [active, intervalMs, length, loop, playing, reducedMotion]);
+    if (paused) return;
+    if (!playing || reducedMotion || (!loop && !pauseWithinScene && active >= length - 1)) {
+      elapsed.current = { step: active, ms: 0 };
+      return;
+    }
+    const carried = elapsed.current.step === active ? elapsed.current.ms : 0;
+    const started = performance.now();
+    // 마지막 장면에도 계산이 남아 있으면 그 장면의 시간이 다 지난 뒤에 멈춘다.
+    const timer = window.setTimeout(() => {
+      if (!loop && active >= length - (pauseWithinScene ? 1 : 2)) {
+        setActiveState(length - 1);
+        setPlayback("idle");
+      } else {
+        setActiveState(value => (value + 1) % length);
+      }
+    }, Math.max(0, intervalMs - carried));
+    return () => {
+      window.clearTimeout(timer);
+      if (pauseWithinScene) elapsed.current = { step: active, ms: carried + performance.now() - started };
+    };
+  }, [active, intervalMs, length, loop, pauseWithinScene, paused, playing, reducedMotion]);
 
   useLayoutEffect(() => {
     const sceneRoot = document.getElementById(playbackId);
@@ -273,7 +319,7 @@ export function useAnimatedScenes(
         ? (value + length) % length
         : Math.max(0, Math.min(length - 1, value)),
     );
-    setPlayingState(false);
+    setPlayback("idle");
   };
 
   const move = (offset: number) => setActive(active + offset);
@@ -298,6 +344,7 @@ export function useAnimatedScenes(
     active: measuring ?? active,
     controlActive: measuring === null ? undefined : active,
     playing,
+    inProgress: playing || paused,
     reducedMotion,
     setActive,
     setPlaying,

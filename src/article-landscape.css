@@ -319,3 +319,31 @@
     }
   }
 }
+
+/* 절 제목과 계산 결과를 함께 보는 짧은 노트북 화면에서는 설명 사이의 여백을 줄인다. */
+@media screen and (width >= 40rem) and (33rem <= height < 50rem) {
+  #root :is(.token-pipeline-frame, .sparse-attention, .byte-merge-frame, .vector-addition, .product-figure) {
+    margin-top: .65rem;
+    > figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: .75rem;
+      margin-bottom: .5rem;
+    }
+    > figcaption > h3 { margin-top: 0; }
+    > figcaption > p:last-child { flex-basis: 100%; margin-top: .2rem; line-height: 1.35; }
+    > [data-viz-canvas] { padding-block-start: .5rem; }
+    [data-viz-controls] { padding-block: .45rem; }
+    [data-viz-desktop-controls] > button { min-width: 0; padding-inline: .2rem; }
+    [data-viz-desktop-controls] + p { margin-top: .4rem; }
+    [data-viz-desktop-controls] > button:last-child { width: 5rem; }
+  }
+  #root :is(#overview, #problem, #multiplication):has(> :is(.token-pipeline-frame, .sparse-attention, .product-figure)) > h2,
+  #root #byte-level-tokenization:has(+ .byte-merge-frame) { margin-bottom: .65rem; }
+  #root .token-pipeline-frame [data-viz-desktop-controls] > button:last-child { width: 6.25rem; }
+}
+@media screen and (width >= 40rem) {
+  #root .vector-addition { margin-top: .65rem; }
+  #root #vector-addition:has(+ .vector-addition) { margin-bottom: .65rem; }
+}
