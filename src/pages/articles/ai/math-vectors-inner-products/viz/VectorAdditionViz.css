@@ -1,0 +1,84 @@
+.vector-addition .addition-plane {
+  max-width: clamp(192px, 34svh, 16rem);
+}
+
+/* 같은 축의 첫 이동을 그린 뒤 두 번째 이동을 더한다. */
+@media (prefers-reduced-motion: no-preference) {
+  .vector-addition .addition-part {
+    animation: addition-draw 420ms ease-in-out both;
+  }
+
+  .vector-addition .addition-part ~ .addition-part {
+    animation-delay: 420ms;
+  }
+}
+
+@keyframes addition-draw {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@media (width >= 40rem) {
+  .vector-addition .addition-plane {
+    max-width: clamp(192px, 37svh, 19rem);
+  }
+
+  .vector-addition [data-viz-desktop-controls] button {
+    min-width: 0;
+    padding-inline: 0.25rem;
+  }
+
+  .vector-addition [data-viz-desktop-controls] button:last-child {
+    width: 5rem;
+  }
+}
+
+#root .vector-addition[data-viz-mobile-frame] .addition-stages {
+  margin-bottom: 0.5rem;
+}
+
+#root .vector-addition[data-viz-mobile-frame] .addition-controls {
+  padding-bottom: 0.25rem;
+}
+
+/* 휴대폰을 가로로 돌리면 설명과 단추를 모눈 오른쪽에 모은다. */
+@media (orientation: landscape) and (width >= 28rem) {
+  #root .vector-addition[data-viz-mobile-frame] > figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  #root .vector-addition[data-viz-mobile-frame] > [data-viz-canvas] {
+    padding-block-start: 0;
+  }
+
+  #root .vector-addition[data-viz-mobile-frame] [role="group"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+  }
+
+  #root .vector-addition[data-viz-mobile-frame] .addition-stages {
+    display: contents;
+  }
+
+  #root .vector-addition[data-viz-mobile-frame] .addition-stages > :nth-child(2) {
+    grid-area: 1 / 1 / 4 / 2;
+  }
+
+  #root .vector-addition[data-viz-mobile-frame] .addition-plane {
+    max-width: clamp(176px, 85svh - 96px, 16rem);
+  }
+
+  #root .vector-addition[data-viz-mobile-frame] .addition-plane text {
+    font-size: 17px;
+  }
+
+  #root .vector-addition[data-viz-mobile-frame] .addition-controls {
+    grid-area: 3 / 2;
+  }
+}

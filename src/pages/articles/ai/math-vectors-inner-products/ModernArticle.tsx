@@ -61,7 +61,9 @@ export default function VectorsInnerProductsArticle(){return <article className=
 <ShortExplainer spec={VECTORS_HEAD_SHORT} />
 <p>온도 20이나 학습률 0.01처럼 숫자 하나로 나타내는 양을 <strong>스칼라(scalar)</strong>라고 한다. 여러 좌표를 정해진 순서로 묶어 함께 계산하는 대상은 <strong>벡터(vector)</strong>이고, 좌표의 수가 <strong>차원(dimension)</strong>이다. (키, 몸무게, 나이)는 3차원이고 768개의 수로 표현한 문서도 768차원 벡터다. 숫자가 많아져도 순서와 의미를 보존해야 한다는 조건은 같다.</p>
 <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">앞에서 한 계산</th><th className="p-2">이름</th><th className="p-2">결과</th></tr></thead><tbody>{[["전체 길이를 잰다.","노름(norm)","길이 5"],["대응 좌표를 곱해 더한다.","내적(dot product)","숫자 하나"],["기준선에 평행한 부분만 남긴다.","투영(projection)","이동 (3,0)"]].map((row,index)=><tr key={index} className="border-t border-border">{row.map((cell,column)=><td key={column} className="p-2">{cell}</td>)}</tr>)}</tbody></table></div>
+<h3 id="vector-addition" className="scroll-mt-20 text-xl font-bold">두 번 움직이면 어디에 닿을까?</h3>
 <VectorAdditionViz/>
+<p>첫 이동을 마친 곳은 (3,4)다. 그곳에서 왼쪽으로 한 칸, 위로 두 칸 더 가면 (2,6)에 닿는다. 둘째 화살표의 양 끝을 같은 만큼 옮겨도 ‘왼쪽 한 칸, 위로 두 칸’은 그대로다. 원점에서 도착점까지 한 번에 가는 화살표로 두 이동의 합을 나타낼 수 있다.</p>
 <ExplainedFormula
         question="벡터를 더하거나 스칼라 배율로 늘리면 각 좌표는 어떻게 바뀔까?"
         idea={<>같은 위치의 좌표끼리 더한다. 양수인 스칼라 배율을 모든 좌표에 곱하면 방향을 유지하면서 크기를 바꿀 수 있다.</>}

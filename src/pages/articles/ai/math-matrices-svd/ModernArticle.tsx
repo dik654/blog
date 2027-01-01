@@ -8,6 +8,7 @@ import ShortExplainer from "@/components/viz/ShortExplainer";
 import { matrixCodeRefs } from "./codeRefs";
 import MatrixDirectionsViz from "./viz/MatrixDirectionsViz";
 import OutputCollapseViz from "./viz/OutputCollapseViz";
+import MatrixProductViz from "./viz/MatrixProductViz";
 import ChainOrderCostViz from "./viz/ChainOrderCostViz";
 import DroppedSquaresViz from "./viz/DroppedSquaresViz";
 import FactorStorageViz from "./viz/FactorStorageViz";
@@ -30,7 +31,7 @@ import {
 } from "./viz/section-heads.shorts";
 /**
  * 글 머리 큰 그림: src/content/book-toc/flow/ai/articles/math-matrices-svd.shorts.ts (장면 하나 = 절 하나).
- * 절 머리 그림: 4절은 MatrixDirectionsViz(절 전체의 이동 경로), 나머지 15개 절은 viz/section-heads.shorts.ts의 작은 흐름 그림이다.
+ * 절 머리 그림: 4절은 MatrixDirectionsViz, 8절은 MatrixProductViz, 나머지 14개 절은 viz/section-heads.shorts.ts의 작은 흐름 그림이다.
  */
 const SVD_DOC="https://docs.pytorch.org/docs/2.8/generated/torch.linalg.svd.html";
 const MIT_SVD="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/d273f75ee2552a5c3c35ccab37e5edce_MIT18_06SCF11_Ses3.5sum.pdf";
@@ -107,8 +108,11 @@ assumptions={["실수 좌표와 열벡터를 사용하며 입력 순서를 고�
 </section>
 <section id="multiplication" data-teach-level="4" className="space-y-6">
 <h2 className="text-2xl font-bold">8 · 두 규칙의 곱은 오른쪽부터 적용한다</h2>
+<MatrixProductViz />
+<p>행은 왼쪽부터, 열은 위부터 읽는다. AB의 윗줄을 채우려면 A의 첫 행 [2, 1]을 두 번 쓴다. B의 첫 열 [1, 0]과 곱해 더하면 2×1+1×0=2다. 둘째 열 [0, 2]로 옮기면 2×0+1×2=2다. 왼쪽 칸에서는 첫 항만, 오른쪽 칸에서는 둘째 항만 남는다.</p>
+<p>AB의 첫 행 [2, 2]에 입력 (4, 2)를 넣으면 2×4+2×2=12다. 두 규칙을 따로 적용해서 같은 12를 얻으려면 무엇을 먼저 해야 할까?</p>
 <ShortExplainer spec={MM_PRODUCT_SHORT} />
-<p>원래 A로 돌아와 입력의 둘째 칸만 두 배로 만드는 B=diag(1,2)를 먼저 적용하자. x=(4,2)는 B를 거쳐 (4,4), A를 거쳐 (12,12)가 된다. 순서를 바꾸면 먼저 Ax=(10,8)이 되고, 다음 B가 (10,16)을 만든다. 따라서 AB와 BA는 같지 않다.</p>
+<p>AB에서는 입력의 둘째 칸만 두 배로 만드는 B=diag(1,2)를 먼저 적용한다. x=(4,2)는 B를 거쳐 (4,4), A를 거쳐 (12,12)가 된다. 순서를 바꾸면 먼저 Ax=(10,8)이 되고, 다음 B가 (10,16)을 만든다. 따라서 AB와 BA는 같지 않다.</p>
 <ExplainedFormula question="왜 두 표의 가운데 크기가 맞아야 곱할 수 있을까?" idea="B가 만든 중간 좌표를 A가 빠짐없이 읽는다. AB의 한 칸은 A의 한 행과 B의 한 열이 중간 좌표를 통해 연결한 기여의 합이다."
 formula={String.raw`A\in\mathbb R^{p\times m},\ B\in\mathbb R^{m\times n}\quad\Longrightarrow\quad(AB)_{ij}=\sum_{r=1}^{m}A_{ir}B_{rj},\quad AB\in\mathbb R^{p\times n}`}
 annotatedFormula={String.raw`\underbrace{A}_{p\times m}\;\underbrace{B}_{m\times n}=\underbrace{AB}_{p\times n},\qquad(AB)_{ij}=\sum_{r=1}^{m}\underbrace{A_{ir}B_{rj}}_{\text{중간 칸 r을 거친 기여}}`}
