@@ -2,6 +2,7 @@ import {
   SHORT_NODE_H,
   SHORT_NODE_H_PLAIN,
   SHORT_NODE_W,
+  SHORT_ROW,
   SHORT_VIEW_HEIGHT,
   SHORT_VIEW_WIDTH,
   type ShortDiagram,
@@ -350,16 +351,59 @@ export function layoutShortDiagram(diagram: ShortDiagram): ShortLayout {
   return { nodes, lines, texts, pulses, content, view: { x: cx - vw / 2, y: cy - vh / 2, w: vw, h: vh }, fit };
 }
 
-/** 글 머리에서 가장 높은 그림에 맞춰 모든 장면의 위아래 빈 공간을 함께 줄인다.
- * 좌표와 배율은 그대로 둔다. 같은 높이로 잘라야 다음 장면을 눌러도 버튼이 움직이지 않는다. */
-export function layoutShortScenes(diagrams: readonly ShortDiagram[], trimMargins: boolean) {
-  const layouts = diagrams.map(layoutShortDiagram);
-  const height = trimMargins
+/** 높이 280px에서 머리글 45px과 카드 위 여백 2px을 뺀다. 아래에 1px을 남긴다. */
+const LANDSCAPE_HEIGHT = 232;
+const ROW_PITCH = SHORT_ROW[1] - SHORT_ROW[0];
+const TIGHT_NODE_H = 42;
+const TIGHT_PITCH = (LANDSCAPE_HEIGHT - PAD * 2 - TIGHT_NODE_H) / (SHORT_ROW.length - 1);
+
+/** 네 줄의 중심 간격을 74에서 62로 줄인다. 선과 이동하는 점은 새 상자의 테두리에서 다시 잇는다. */
+function packRows(diagram: ShortDiagram): ShortDiagram {
+  // 자유롭게 놓은 상자에는 네 줄 격자의 간격을 적용하지 않는다.
+  if (!diagram.nodes.every(node => SHORT_ROW.some(y => y === node.y) && nodeSize(node).h === SHORT_NODE_H)) {
+    return diagram;
+  }
+  const first = SHORT_ROW[0] + SHORT_NODE_H / 2;
+  const center = (y: number) => PAD + TIGHT_NODE_H / 2 + (y - first) * TIGHT_PITCH / ROW_PITCH;
+  const nodes = diagram.nodes.map(node => ({
+    ...node,
+    y: center(node.y + SHORT_NODE_H / 2) - TIGHT_NODE_H / 2,
+    h: TIGHT_NODE_H,
+  }));
+  // 28px 틈에서 4px 치우친 주석은 20px 틈의 가운데로 옮겨 두 상자와 떨어뜨린다.
+  const marks = diagram.marks?.map(mark => {
+    const gap = SHORT_ROW[0] + (SHORT_NODE_H + ROW_PITCH) / 2;
+    const middle = gap + Math.round((mark.y - gap) / ROW_PITCH) * ROW_PITCH;
+    return { ...mark, y: center(Math.abs(middle - mark.y) <= 4 ? middle : mark.y) };
+  });
+  return { ...diagram, nodes, marks };
+}
+
+/** 글 머리에서는 가장 높은 장면을 기준으로 위아래 여백을 함께 줄인다.
+ * 짧은 가로 화면에서도 한 좌표 단위를 1px 이상으로 유지한다. */
+export function layoutShortScenes(diagrams: readonly ShortDiagram[], trimMargins: boolean, shortLandscape = false) {
+  const layouts = diagrams.map(diagram => {
+    const layout = layoutShortDiagram(diagram);
+    if (!shortLandscape || layout.content.h <= LANDSCAPE_HEIGHT) return layout;
+    return layoutShortDiagram(packRows(diagram));
+  });
+  const regular = trimMargins
     ? Math.min(SHORT_VIEW_HEIGHT, Math.max(156, ...layouts.map(({ content, fit }) => Math.ceil(content.h * fit + 24))))
     : SHORT_VIEW_HEIGHT;
+  const height = shortLandscape
+    ? Math.min(regular, Math.max(LANDSCAPE_HEIGHT, ...layouts.map(l => Math.ceil(l.content.h))))
+    : regular;
   if (height < SHORT_VIEW_HEIGHT) {
-    for (const { view, fit } of layouts) {
-      const h = height / fit;
+    for (const layout of layouts) {
+      const { view, content } = layout;
+      // 확대된 그림은 남은 높이에 맞춰 확대율을 조절하되 원래 크기보다 작게 그리지 않는다.
+      if (shortLandscape && content.h * layout.fit > height) {
+        layout.fit = Math.max(1, height / content.h);
+        const w = SHORT_VIEW_WIDTH / layout.fit;
+        view.x += (view.w - w) / 2;
+        view.w = w;
+      }
+      const h = height / layout.fit;
       view.y += (view.h - h) / 2;
       view.h = h;
     }

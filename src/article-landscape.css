@@ -2,14 +2,19 @@
    그림에는 원래 폭 288px을 남긴다. 글씨와 조작부를 줄이지 않고 두 열로 배치한다. */
 @media screen and (orientation: landscape) and (35rem <= width < 64rem) {
   @supports (grid-template-rows: subgrid) {
-    #root:has(:is([data-article-head], [data-book-position-flow])) header:has([data-mobile-sidebar-trigger]) > div:first-child { height: 44px; }
-    #root:has(:is([data-article-head], [data-book-position-flow])) [data-site-header] > div:first-child > a,
-    #root:has(:is([data-article-head], [data-book-position-flow])) :is([data-mobile-sidebar-trigger], [data-site-search-trigger]) {
-      min-height: 44px;
-      height: 44px;
+    /* 기본 글씨를 두 배로 키우면 한 줄 높이가 44px을 넘는다. 메뉴의 시작점도 함께 옮긴다. */
+    #root:has(:is([data-article-head], [data-book-position-flow])) {
+      --landscape-header: max(44px, 1.5rem);
+
+      header:has([data-mobile-sidebar-trigger]) > div:first-child { height: var(--landscape-header); }
+      [data-site-header] > div:first-child > a,
+      :is([data-mobile-sidebar-trigger], [data-site-search-trigger]) {
+        min-height: 44px;
+        height: var(--landscape-header);
+      }
+      :is([data-mobile-sidebar-backdrop], [data-mobile-sidebar-dialog]) { top: calc(var(--landscape-header) + 1px); }
+      [data-site-header] { background: var(--background); }
     }
-    #root:has(:is([data-article-head], [data-book-position-flow])) :is([data-mobile-sidebar-backdrop], [data-mobile-sidebar-dialog]) { top: 45px; }
-    #root:has(:is([data-article-head], [data-book-position-flow])) [data-site-header] { background: var(--background); }
     main:has(:is([data-article-head], [data-book-position-flow])) { padding-top: 0; padding-inline: clamp(2px, 50vw - 278px, 12px); }
 
     /* 첫 두 행에 글 제목과 장 안내를 둔다. 질문, 재생 단추, 장면 제목까지가 왼쪽 열이다.
@@ -173,6 +178,67 @@
         > [data-viz-live-only]:not([data-viz-controls]) { row-gap: 2px; }
         > [data-viz-live-only] > div:first-child p { font-size: max(14.5px, .83rem); line-height: 1.18; }
         [data-article-scene] [data-se-text="title"] { font-size: max(16px, .9rem); line-height: 1.2; letter-spacing: -.02em; }
+      }
+    }
+
+    /* 주소 표시줄이 열려 높이가 320px보다 짧으면 입력과 출력의 이름을 값 옆에 둔다.
+       터치 영역과 그림의 글자 크기는 유지하고, 장 번호는 두 줄을 쓸 수 있다. */
+    @media (height < 320px) {
+      #root main:has(:is([data-article-head], [data-book-position-flow])) { padding-inline: 2px; }
+      #root article:has(:is([data-article-head], [data-book-position-flow])) {
+        grid-template-columns: minmax(0, 1fr) 294px;
+        column-gap: 2px;
+        > h1 { margin: 1px 0 0 5px; line-height: 1.08; text-wrap: wrap; }
+      }
+      #root [data-article-head-position] {
+        margin-inline-start: 5px;
+        > div:first-child > a {
+          flex: 0 0 max(44px, 3.85em);
+          line-height: 1.15;
+          justify-content: center;
+          text-align: center;
+          word-break: keep-all;
+        }
+        ol li > * { display: flex; text-wrap: wrap; }
+        [data-article-head-strip] {
+          grid-template-columns: minmax(0, 1fr) 10px fit-content(31%) 10px minmax(0, 1fr);
+          align-items: center;
+          padding: 0 2px;
+          svg { width: 10px; }
+        }
+        [data-article-head-strip] > span {
+          word-break: normal;
+          overflow-wrap: anywhere;
+          text-wrap: wrap;
+          line-height: 1.12;
+          letter-spacing: -.029em;
+          display: block;
+          text-align: center;
+          > span { line-height: 1.11; word-break: normal; display: inline; }
+          > span:first-child {
+            display: inline-flex;
+            vertical-align: baseline;
+            align-items: center;
+            gap: 3px;
+            margin-inline-end: 3px;
+          }
+          > span:last-child { white-space: normal; }
+          &[aria-current] { display: flex; }
+        }
+      }
+      #root :is([data-article-player], [data-position-player]) {
+        > [data-viz-live-only]:not([data-viz-controls]) {
+          padding: 1px 2px 6px 4px;
+          row-gap: 1px;
+          > div:first-child p {
+            font-size: max(14px, .78rem);
+            line-height: 1.12;
+            letter-spacing: -.025em;
+            text-wrap: wrap;
+            word-break: normal;
+          }
+        }
+        [data-article-scene] [data-se-text="title"] { line-height: 1.14; }
       }
     }
 

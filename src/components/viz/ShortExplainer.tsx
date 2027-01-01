@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode, type Ref } from "react";
+import { Fragment, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FocusEvent, type ReactNode, type Ref } from "react";
 import { useParams } from "react-router-dom";
 import { useReadingPath } from "./useReadingPath.ts";
 import { pulseLegend } from "./short-explainer-legend.ts";
@@ -553,6 +553,18 @@ function showKeyboardScene({ currentTarget, target }: FocusEvent<HTMLDivElement>
   });
 }
 
+// 절마다 창 크기를 구독하지 않는다. 글 첫 화면의 그림만 짧은 가로 화면에 맞춘다.
+const shortLandscapeQuery = "screen and (orientation: landscape) and (35rem <= width < 64rem) and (height < 22rem)";
+const regularSize = () => false;
+const isShortLandscape = () => window.matchMedia(shortLandscapeQuery).matches;
+const skipScreen = () => () => {};
+
+function watchLandscape(notify: () => void) {
+  const media = window.matchMedia(shortLandscapeQuery);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+}
+
 export type ShortExplainerPlayback = { pause: () => void; select: (index: number) => void };
 
 export default function ShortExplainer({
@@ -586,9 +598,15 @@ export default function ShortExplainer({
   // 장 그림을 글 머리에 펼친 경우에만 번호가 참조 단추와 같은 줄에 있다.
   const positionPlayer = articleHead && showZoomPath && bookTargets == null;
   const inlineControls = !positionPlayer;
+  const opening = articlePlayer || positionPlayer;
+  const shortLandscape = useSyncExternalStore(
+    opening ? watchLandscape : skipScreen,
+    opening ? isShortLandscape : regularSize,
+    regularSize,
+  );
   const { layouts, height } = useMemo(
-    () => layoutShortScenes(spec.scenes.map((item) => item.diagram), articlePlayer),
-    [spec.scenes, articlePlayer],
+    () => layoutShortScenes(spec.scenes.map((item) => item.diagram), articlePlayer, shortLandscape),
+    [spec.scenes, articlePlayer, shortLandscape],
   );
   const durations = spec.scenes.map(sceneDurationMs);
   const scene = useAnimatedScenes(spec.scenes.length, durations, { loop: false, initialActive: initialScene, scenesStacked: true });
