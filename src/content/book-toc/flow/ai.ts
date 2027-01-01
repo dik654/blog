@@ -244,11 +244,11 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "perceptron", position: { input: "문 센서 둘의 입력", label: "퍼셉트론", output: "점수 −0.7·0.3, 직선 하나의 한계" } },
       { target: "neural-network", position: { input: "층의 입력이 될 XOR 네 상태", label: "신경망", output: "은닉 계산 둘과 4×2·2×2·2×1 행렬" } },
-      { target: "activation-functions", position: { input: "층 사이 점수 2", label: "활성화 함수", output: "2→0.880797과 기울기 0.104994" } },
+      { target: "activation-functions", position: { input: "층 사이 점수 2", label: "활성화 함수", output: "함숫값과 기울기" } },
       { target: "softmax", position: { input: "마지막 층의 두 점수 ln 2와 0", label: "Softmax", output: "확률 2/3과 1/3" } },
       { target: "cross-entropy", position: { input: "확률표와 실제 기록", label: "교차 엔트로피", output: "평균 비용 1.5 대 1.75자리" } },
       { target: "reverse-mode-autodiff", position: { input: "계산 기록 3 → 6 → 42", label: "자동 미분", output: "되돌아오는 변화율 13·26·39" } },
-      { target: "backprop-optimization", position: { input: "학습 예시의 점수와 정답 차이", label: "역전파", output: "점수 변화율 (2/3, −2/3)과 가중치·편향 변화율" } },
+      { target: "backprop-optimization", position: { input: "예측 확률과 정답", label: "역전파", output: "변수별 손실 기울기" } },
     ],
   },
   {
@@ -308,8 +308,8 @@ const entries: readonly BookFlowEntry[] = [
     spec: BLOCK_PARTS_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "yarn-rope-extension", position: { input: "순서를 모르는 어텐션 블록", label: "위치 확장", output: "회전으로 넣은 위치와 L=4096→32768 확장" } },
-      { target: "gated-activations", position: { input: "위치가 들어간 층 입력", label: "게이트 활성화", output: "값 (2,−3)에 조절값을 곱한 (1.462117, 0.806824)" } },
+      { target: "yarn-rope-extension", position: { input: "학습 길이 4096", label: "위치 확장", output: "목표 길이 32768" } },
+      { target: "gated-activations", position: { input: "토큰 벡터 (1,−1)", label: "게이트 활성화", output: "내용과 조절값의 곱" } },
       { target: "hyper-connections-residual-streams", position: { input: "층이 낸 출력", label: "잔차 통로", output: "n개 stream과 섞는 행렬 제약" } },
     ],
   },
@@ -357,7 +357,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "linear-attention-and-state-space-models", position: { input: "길게 쌓인 토큰 기록", label: "선형·SSM", output: "고정 크기 state와 검색 한계" } },
-      { target: "sparse-windowed-attention-patterns", position: { input: "토큰 10개의 기록", label: "창·희소", output: "읽는 쌍 55·27·34개" } },
+      { target: "sparse-windowed-attention-patterns", position: { input: "토큰 10개", label: "창·희소", output: "읽는 쌍 55·27·34" } },
     ],
   },
   {
@@ -404,7 +404,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "kimi-k3-architecture", position: { input: "토큰 하나", label: "Kimi K3", output: "MLA 24층, 토큰당 27KiB 기록" } },
-      { target: "motif-3-architecture", position: { input: "토큰 하나", label: "Motif 3", output: "314B 중 13.2B 활성, 전문가 384개 중 8개" } },
+      { target: "motif-3-architecture", position: { input: "토큰 하나", label: "Motif 3", output: "매개변수 132억 개 활성" } },
     ],
   },
   {
@@ -425,8 +425,8 @@ const entries: readonly BookFlowEntry[] = [
     spec: SIGNAL_MATH_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "math-complex-numbers-oscillations", position: { input: "점의 위치와 돌릴 양", label: "복소수 회전", output: "네 번 돌려 (3,4)로 복귀, 회전 성분 X₁=12+16i" } },
-      { target: "fft", position: { input: "일정 간격으로 기록한 값 1, 2, 3, 4", label: "FFT", output: "회전별 합 (10,0), (−2,2), (−2,0), (−2,−2)" } },
+      { target: "math-complex-numbers-oscillations", position: { input: "처음 점 (3,4)", label: "복소수 회전", output: "네 번 돌려 제자리" } },
+      { target: "fft", position: { input: "표본 1, 2, 3, 4", label: "FFT", output: "회전별 합 네 개" } },
       { target: "math-differential-equations-numerical-solvers", position: { input: "남은 양 1과 초당 변화율 −x", label: "미분방정식", output: "0.5초씩 두 번 근사해 1→0.5→0.25" } },
     ],
   },
@@ -439,7 +439,7 @@ const entries: readonly BookFlowEntry[] = [
       { target: "generative-theory", position: { input: "관측값과 조건", label: "생성 모델 지도", output: "분포를 쓰는 규칙과 계산 가능성 기준" } },
       { target: "autoregressive-generative-models", position: { input: "앞 칸 정보가 주어진 열", label: "자기회귀", output: "열 확률 .3과 순서대로 뽑는 생성" } },
       { target: "latent-variable-generative-models", position: { input: "원인을 모르는 관측값", label: "숨은 원인", output: "p(x)=.35와 ELBO 하한" } },
-      { target: "vae", position: { input: "근사 사후 분포 q와 ELBO", label: "VAE", output: "인코더·디코더와 KL로 확인하는 잠재 변수" } },
+      { target: "vae", position: { input: "관측값 [1,0]", label: "VAE", output: "잠재 표본 [1.5,−1]" } },
     ],
   },
   {
@@ -448,7 +448,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: GAN_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "gan", position: { input: "잠재 벡터 z와 진짜 표본", label: "GAN", output: "표본을 만드는 쪽과 점수를 매기는 쪽의 겨루기" } },
+      { target: "gan", position: { input: "잠재 벡터와 진짜 표본", label: "GAN", output: "판별 점수 0.8·0.2" } },
       { target: "gan-training-dynamics", position: { input: "두 신경망의 손실", label: "학습 역학", output: "번갈아 갱신과 실패 진단" } },
     ],
   },
@@ -473,7 +473,7 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "image-video-lora-architecture", position: { input: "붙일 자리를 정할 이미지·영상 모델", label: "붙일 자리", output: "학습할 module 범위와 평가 항목" } },
       { target: "multi-component-finetuning-vram", position: { input: "붙일 자리가 정해진 어댑터", label: "VRAM 예산", output: "부품별 메모리 합과 줄이는 손잡이" } },
-      { target: "in-context-lora", position: { input: "어댑터를 올릴 메모리 예산", label: "IC-LoRA", output: "참고와 목표를 한 줄로 잇는 조건 넣기" } },
+      { target: "in-context-lora", position: { input: "참고와 목표 이미지", label: "IC-LoRA", output: "목표에만 잡음 추가" } },
     ],
   },
   {
@@ -484,7 +484,7 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "cnn", position: { input: "숫자 격자로 놓인 이미지", label: "합성곱", output: "kernel 하나가 만든 feature map" } },
       { target: "cnn-receptive-fields", position: { input: "층마다 쌓인 feature map", label: "수용 영역", output: "한 칸이 읽는 범위와 실제 영향의 구분" } },
-      { target: "resnet", position: { input: "깊이를 더하는 합성곱 층", label: "잔차 연결", output: "입력을 보존하는 block과 backbone feature" } },
+      { target: "resnet", position: { input: "깊이 쌓은 합성곱 층", label: "잔차 연결", output: "잔차를 더한 특징값" } },
       { target: "vision-task-spatial-contracts", position: { input: "backbone이 만든 feature 텐서", label: "출력 좌표", output: "과제별 답의 단위와 보존할 해상도" } },
       { target: "vision-language-model-architecture", position: { input: "과제별 출력과 patch 표현", label: "시각 언어", output: "LLM이 읽는 visual token" } },
     ],
@@ -510,12 +510,12 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "world-model-five-meanings", position: { input: "월드 모델이라는 말의 여러 쓰임", label: "다섯 갈래", output: "세 질문과 갈래 지도" } },
       { target: "model-based-rl-imagination", position: { input: "첫째 갈래인 전이 모델", label: "상상 속 학습", output: "짧은 상상, 오차 누적, Dreamer 계보" } },
-      { target: "world-model-latent-planning", position: { input: "모델 안에서 후보를 미리 굴린다는 생각", label: "표현 계획", output: "후보 비교와 재관측, 붕괴와 계획 범위의 점검" } },
-      { target: "jepa-predict-representations", position: { input: "표현 공간에서 예측하는 갈래", label: "표현 맞히기", output: "네 상자와 행동 없는 사전학습" } },
-      { target: "jepa-collapse-and-regularizers", position: { input: "표현을 맞히는 구조의 쉬운 해", label: "붕괴 방지", output: "네 가지 방지법과 증명의 경계" } },
-      { target: "jepa-action-conditioned-planning", position: { input: "붕괴를 피한 얼린 인코더", label: "행동 조건", output: "행동 예측기와 CEM 계획, 성공률의 조건" } },
-      { target: "jepa-followups-and-open-questions", position: { input: "행동 조건 계획의 결과와 한계", label: "후속 논문", output: "보인 것과 못 본 것의 장부, 계획 범위" } },
-      { target: "interactive-video-world-models", position: { input: "행동을 입력으로 받는 영상 갈래", label: "조작 영상", output: "프레임마다 키를 받는 모델과 공개 조건" } },
+      { target: "world-model-latent-planning", position: { input: "목표 2와 후보 넷", label: "표현 계획", output: "0.8에서 다시 계획" } },
+      { target: "jepa-predict-representations", position: { input: "일부를 가린 영상", label: "표현 맞히기", output: "가린 조각의 표현" } },
+      { target: "jepa-collapse-and-regularizers", position: { input: "모두 같아진 표현", label: "붕괴 방지", output: "붕괴를 막는 네 방법" } },
+      { target: "jepa-action-conditioned-planning", position: { input: "목표 사진 한 장", label: "행동 조건", output: "컵 집기 성공률과 조건" } },
+      { target: "jepa-followups-and-open-questions", position: { input: "컵 집기 성공률과 조건", label: "후속 논문", output: "같은 조건의 결과 비교" } },
+      { target: "interactive-video-world-models", position: { input: "방향키 한 번", label: "조작 영상", output: "키에 맞춰 바뀐 화면" } },
     ],
   },
   {
@@ -535,7 +535,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "arima", position: { input: "예측 시점과 범위가 정해진 시계열 한 줄", label: "ARIMA", output: "차분·잔차로 점검한 기준선 예측" } },
-      { target: "lstm-timeseries", position: { input: "ARIMA 기준선과 같은 예측 계약", label: "LSTM 예측", output: "같은 예측 시점에서 기준선과 견준 모델 선택" } },
+      { target: "lstm-timeseries", position: { input: "과거 관측값 6개", label: "LSTM 예측", output: "예측값 3개의 오차 비교" } },
     ],
   },
   {
@@ -740,7 +740,7 @@ const entries: readonly BookFlowEntry[] = [
       { target: "gpu/dc-grid-impact-assessment-korea", position: { input: "10MW 이상 쓸 센터 계획", label: "전력계통영향평가", output: "평가 통보서와 수전 일정" } },
       { target: "gpu/dc-colocation-due-diligence-ai", position: { input: "평가 통보서와 센터 소개서", label: "계약 전 되묻기", output: "문서로 받은 답과 빈칸" } },
       { target: "gpu/dc-korea-siting-permits-opposition", position: { input: "터의 민원·착공 상태", label: "인허가·주민 갈등 점검", output: "일정 위험과 입지 후보" } },
-      { target: "gpu/dc-korea-power-price-ppa-selfgen", position: { input: "40MW 센터의 입지와 전력 사용량", label: "요금·직접 구매 계산", output: "연 전기료와 조달 방법" } },
+      { target: "gpu/dc-korea-power-price-ppa-selfgen", position: { input: "40MW 센터 입지", label: "요금·직접 구매 계산", output: "연 전기료와 조달 방법" } },
     ],
   },
   {

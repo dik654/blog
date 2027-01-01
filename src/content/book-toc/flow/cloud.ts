@@ -168,8 +168,8 @@ const entries: readonly BookFlowEntry[] = [
     spec: CLOUD_CHAPTER_LINUX_KERNEL_BASICS_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "linux-kernel-process-syscall-scheduler", position: { input: "서버에 도착한 요청", label: "CPU 나누기", output: "상태가 매겨진 task와 CPU 몫" } },
-      { target: "linux-containers-cgroup-namespace", position: { input: "상태가 매겨진 task와 CPU 몫", label: "격리·한도", output: "cgroup 한도 안의 컨테이너" } },
+      { target: "linux-kernel-process-syscall-scheduler", position: { input: "서버에 도착한 요청", label: "CPU 나누기", output: "작업 상태와 CPU 몫" } },
+      { target: "linux-containers-cgroup-namespace", position: { input: "작업 상태와 CPU 몫", label: "격리·한도", output: "자원 한도를 둔 컨테이너" } },
       { target: "linux-vfs-mount-page-cache-fsync", position: { input: "컨테이너가 부른 write()", label: "파일 쓰기", output: "page cache를 거쳐 장치에 닿는 byte" } },
       { target: "linux-network-interface-route-netfilter-dns", position: { input: "이름으로 거는 바깥 호출", label: "패킷 경로", output: "route와 netfilter를 지난 패킷" } },
       { target: "linux-observability-proc-psi-perf-ebpf", position: { input: "네 자원이 남긴 누적 카운터", label: "관측", output: "사용률과 따로 센 대기 시간" } },
