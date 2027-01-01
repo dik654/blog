@@ -6173,7 +6173,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/kv-cache-fundamentals": "49a391ee800a71bf",
   "ai/math-exponents-logarithms": "b0745b2998e33aa6",
   "ai/math-high-dimensional-geometry": "8459270c7f82ea1c",
-  "ai/math-matrices-svd": "e9c25ea5324787d0",
+  "ai/math-matrices-svd": "c677cdd971d2e56e",
   "ai/serving-memory-admission-and-preemption": "308693abd24afe96",
   "crypto/fft": "f6500cd5a62e803b",
   "crypto/field-arithmetic": "a05e0de11caad929",

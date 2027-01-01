@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "katex/dist/katex.min.css";
 import "./index.css";
 import "./article-landscape.css";
+import "./article-portrait.css";
 import App from "./App.tsx";
 
 // 라우터가 첫 주소를 읽기 전에 복구용 값만 지운다. 절 이동과 뒤로가기에 값이 남지 않는다.

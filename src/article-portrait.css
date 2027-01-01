@@ -1,0 +1,51 @@
+/* 겹쳐 둔 장면 중 가장 긴 장면이 단추 위치를 정한다. 절 제목 높이까지 더해도 단추가 화면 안에 남는다. */
+@media screen and (orientation: portrait) and (width < 40rem) {
+  #root :is(.vector-addition, .sparse-attention)[data-viz-mobile-frame] {
+    height: auto !important;
+    max-height: none !important;
+  }
+  #root :is(.vector-addition, .sparse-attention)[data-viz-mobile-frame] > figcaption p,
+  #root .sparse-attention[data-viz-mobile-frame] :is(.mask-indexed, .text-xs) {
+    font-size: max(14px, .8rem);
+  }
+  #root :is(.token-pipeline-frame, .byte-merge-frame)[data-viz-mobile-frame] {
+    height: calc(100svh - 11rem) !important;
+  }
+}
+
+/* 세로가 짧으면 제목 둘레와 조작부 위의 빈 공간을 줄이고 격자의 행 간격은 확보한다. */
+@media screen and (orientation: portrait) and (width < 40rem) and (height < 48rem) {
+  #root #vector-addition:has(+ .vector-addition),
+  #root #problem:has(> .sparse-attention) > h2 {
+    margin-bottom: 0;
+    font-size: max(19px, 1.1rem);
+    line-height: 1.25;
+  }
+  #root :is(.vector-addition, .sparse-attention)[data-viz-mobile-frame] {
+    margin-top: 6px;
+    > figcaption { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .5rem; margin-bottom: 4px; }
+    > figcaption :is(p, h3) { margin: 0; line-height: 1.25; }
+    > [data-viz-canvas] { padding: 4px 8px 0; }
+    [data-viz-mobile-controls] { min-height: 44px; margin-top: 0; padding-top: 0; }
+  }
+  #root #problem:has(> .sparse-attention) { scroll-margin-top: 76px; }
+  #root .sparse-attention[data-viz-mobile-frame] .mask-plot { min-width: min(100%, 184px); }
+  #root .vector-addition[data-viz-mobile-frame] .addition-plane text { font-size: 16px; }
+
+  /* 375×667에서는 절 제목과 표가 서로 밀리지 않도록 위쪽 빈 줄을 줄인다. */
+  #root #overview:has(> .token-pipeline-frame), #root #byte-level-tokenization {
+    scroll-margin-top: 4rem;
+  }
+  #root #overview:has(> .token-pipeline-frame) > h2, #root #byte-level-tokenization {
+    margin-bottom: 0;
+    font-size: max(19px, 1.05rem);
+    line-height: 1.2;
+  }
+  #root :is(.token-pipeline-frame, .byte-merge-frame)[data-viz-mobile-frame] {
+    margin-top: 4px;
+    height: calc(100svh - 7rem) !important;
+    :is(.token-process, .byte-board) { margin-bottom: 4px; }
+    [data-viz-controls] { padding-bottom: 4px; }
+    [data-viz-mobile-controls] { margin-top: 2px; }
+  }
+}

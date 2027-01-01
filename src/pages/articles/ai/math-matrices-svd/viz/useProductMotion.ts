@@ -13,8 +13,8 @@ export function useProductMotion(step: string, playing: boolean, reduced: boolea
     if (was.step === step && (!playing || was.playing)) return;
 
     const effects: Animation[] = [];
-    const run = (el: HTMLElement, frames: Keyframe[], delay: number, duration: number) => {
-      effects.push(el.animate(frames, { duration, delay, easing: "cubic-bezier(.25,.65,.25,1)", fill: "backwards" }));
+    const run = (el: HTMLElement, frames: Keyframe[], delay: number, duration: number, easing = "cubic-bezier(.25,.65,.25,1)") => {
+      effects.push(el.animate(frames, { duration, delay, easing, fill: "backwards" }));
     };
     const find = (name: string) => root.querySelector<HTMLElement>(`[data-product-value="${name}"]`);
     // 움직일 요소의 원래 자리를 모두 먼저 읽는다. 배율과 화면 폭이 바뀌면 새 좌표를 쓴다.
@@ -37,9 +37,23 @@ export function useProductMotion(step: string, playing: boolean, reduced: boolea
       move("b", "factor-b", 70);
       move("c", "factor-c", 570);
       move("d", "factor-d", 570);
-      // 합을 표시하기 전에 도착 칸의 위치까지 읽어 둔다.
-      move("sum", "answer", 1520);
-      run(value, [{ opacity: 0 }, { opacity: 1 }], 1110, 260);
+      // 첫 줄의 답이 아랫줄의 빈칸을 가로지르면 두 곳에 같은 답을 쓴 것처럼 보인다.
+      // 합과 목적 칸을 같은 시간에 짚되, 숫자는 선택한 칸 안에서만 나타낸다.
+      const answer = find("answer");
+      const accent = { backgroundColor: "#8ce3ca", color: "#003e35" };
+      const idle = { backgroundColor: "#d6f6ed", color: "#006854" };
+      run(value, [
+        { ...accent, opacity: 0 },
+        { ...accent, opacity: 1, offset: .22 },
+        { ...accent, opacity: 1, offset: .76 },
+        { ...idle, opacity: 1 },
+      ], 1110, 1010, "linear");
+      if (answer) run(answer, [
+        { ...accent, opacity: 0, transform: "scale(.65)" },
+        { ...accent, opacity: 1, transform: "scale(1)", offset: .42 },
+        { ...accent, opacity: 1, transform: "scale(1)", offset: .72 },
+        { ...idle, opacity: 1, transform: "none" },
+      ], 1480, 640);
     } else {
       const trail = root.querySelectorAll<HTMLElement>("[data-product-path]");
       trail.forEach((el, i) => run(el, [{ opacity: 0, transform: "translateX(-6px)" }, { opacity: 1, transform: "none" }], 300 + i * 620, 380));

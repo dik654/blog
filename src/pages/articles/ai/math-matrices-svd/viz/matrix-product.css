@@ -22,6 +22,15 @@
     max-height: calc(100svh - 5rem) !important;
   }
 }
+/* 절 제목이 두 줄이어도 표와 재생 단추가 같은 화면 안에 남는다. */
+@media screen and (orientation: portrait) and (width < 40rem) and (height < 48rem) {
+  #root #multiplication:has(> .product-figure) > h2 {
+    margin-bottom: 0;
+    font-size: max(19px, 1.1rem);
+    line-height: 1.25;
+  }
+  #root .product-figure[data-viz-mobile-frame] { margin-top: 6px; }
+}
 .matrix-product {
   --row-color: #155bac;
   --row-fill: #e2efff;
