@@ -164,6 +164,34 @@ try {
     }
   }
 
+  // 식 아래에 대입한 수를 그림과 별도로 계산한다. 작은 화면에서도 설명 뒤에 그대로 보여야 한다.
+  const g = x => 3 * x + 1;
+  const f = x => x * x;
+  const after = g(2);
+  const factor = 2 * after;
+  const windowWidth = 4096;
+  const expected = new Map([
+    ["math-functions-composition", [
+      `3 × 2 + 1 = ${after}`, `${after} × ${after} = ${f(after)}`, `2 → ${after} → ${f(after)}`,
+    ]],
+    ["math-functions-derivatives-gradients", [
+      "(3 + h)² − 9 = 6h + h²", "(6h + h²) ÷ h = 6 + h", "h → 0일 때 6 + h → 6",
+      "6 × 0.1 = 0.6", "9 + 0.6 = 9.6", "3 × 0.01 = 0.03",
+      `${factor} × 0.03 = ${(factor * 0.03).toFixed(2)}`,
+      `(${factor} × 3) × 0.01 = ${(factor * 3 * 0.01).toFixed(2)}`,
+    ]],
+    ["math-gradients-jacobians", [
+      "2x = 2 × 2 = 4", "0.03 ÷ 0.01 = 3", "4 × 0.6 = 2.4, 3 × 0.8 = 2.4",
+      "2.4 + 2.4 = 4.8", "4.8 × 0.1 = 0.48", "첫 행 (1, 1), 둘째 행 (3, 2)",
+      "Δx = 0.01, Δy = −0.02", "0.03 − 0.04 = −0.01",
+    ]],
+    ["sparse-windowed-attention-patterns", [
+      "한 행에 키 32,768개", `4,096 ÷ 32,768 = 1/${32768 / windowWidth}`,
+      `4,095 × 8 = ${((windowWidth - 1) * 8).toLocaleString("en-US")}칸`,
+      "10 × 10 = 100칸", "10 × (3 + 1) = 40칸",
+    ]],
+  ]);
+  const seen = new Set();
   for (const [index, example] of examples.entries()) {
     const [slug, , selector, count] = example;
     await page.setViewportSize({ width: 320, height: 568 });
@@ -171,6 +199,12 @@ try {
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
       await render();
+      if (expected.has(slug) && !seen.has(slug)) {
+        const lines = await page.locator("#root [data-formula-operation] > [data-formula-calculation]").evaluateAll(items =>
+          items.map(p => p.clientHeight && p.scrollWidth - p.clientWidth <= 1 ? p.innerText.trim() : null),
+        );
+        assert.deepEqual(lines, expected.get(slug), slug + " " + width);
+      }
       await heading.evaluate(el => {
         const inset = (document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0) + 12;
         window.scrollBy({ top: (el.querySelector("h2") ?? el).getBoundingClientRect().top - inset, behavior: "instant" });
@@ -195,6 +229,7 @@ try {
       assert.equal((await positions(group)).selected, 0);
       await verify(board, selector, 0);
     }
+    if (expected.has(slug)) seen.add(slug);
     console.log(slug, sizes.length, "화면", sizes.length * count, "단계");
     if (index < 2) {
       const next = await open(examples[index + 1], section);
@@ -205,6 +240,7 @@ try {
       }, examples[index + 1][2]);
     }
   }
+  assert.deepEqual(seen, new Set(expected.keys()));
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
