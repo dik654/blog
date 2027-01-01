@@ -891,10 +891,10 @@ export function WarmupCompositionViz() {
     >
       {(active) => (
         <svg
-          viewBox="0 0 400 250"
+          viewBox="0 0 400 276" fontSize="clamp(15px, 36px - 4vw, 23px)"
           role="img"
           aria-label={labels[active]}
-          className="block h-auto w-full"
+          className="mx-auto block h-auto w-full max-w-[400px]"
         >
           <line
             x1="34"
@@ -936,7 +936,7 @@ export function WarmupCompositionViz() {
           />
           <line
             x1="126"
-            y1="28"
+            y1="36"
             x2="126"
             y2="148"
             stroke={primary}
@@ -946,25 +946,25 @@ export function WarmupCompositionViz() {
           />
           <text
             x="80"
-            y="162"
+            y="168"
             textAnchor="middle"
-            className="fill-muted-foreground text-[14px] sm:text-[9px]"
+            className="fill-muted-foreground"
           >
             warmup W
           </text>
           <text
-            x="246"
-            y="162"
+            x="255"
+            y="168"
             textAnchor="middle"
-            className="fill-muted-foreground text-[14px] sm:text-[9px]"
+            className="fill-muted-foreground"
           >
             main length T−W
           </text>
           <text
             x="126"
-            y="26"
+            y="29"
             textAnchor="middle"
-            className="fill-primary text-[14px] font-bold sm:text-[9px]"
+            className="fill-primary font-bold"
           >
             peak · k=0
           </text>
@@ -975,9 +975,9 @@ export function WarmupCompositionViz() {
             {[0.1, 0.35, 0.7, 0.28].map((height, index) => (
               <rect
                 key={index}
-                x={62 + index * 62}
-                y={222 - height * 54}
-                width="28"
+                x={34 + index * 38}
+                y={246 - height * 54}
+                width="22"
                 height={height * 54}
                 rx="5"
                 fill={
@@ -990,16 +990,16 @@ export function WarmupCompositionViz() {
               />
             ))}
             <text
-              x="308"
-              y="196"
-              className="fill-foreground text-[14px] font-bold sm:text-[10px]"
+              x="286" textAnchor="middle"
+              y="198"
+              className="fill-foreground font-bold"
             >
               relative update
             </text>
-            <text x="308" y="214" className="fill-muted-foreground text-[13px] sm:text-[9px]">
+            <text x="286" textAnchor="middle" y="227" className="fill-muted-foreground">
               ‖Δθ‖ / ‖θ‖
             </text>
-            <text x="308" y="230" className="fill-muted-foreground text-[13px] sm:text-[9px]">
+            <text x="286" textAnchor="middle" y="256" className="fill-muted-foreground">
               loss · overflow
             </text>
           </motion.g>

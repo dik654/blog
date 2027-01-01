@@ -19,7 +19,7 @@ const fmt = (value: number) => value.toLocaleString("en-US");
 const SCENES = [
   { label: "All-global", summary: `30 × 32,768 = ${fmt(ALL_GLOBAL)}`, note: "모든 layer가 global이면 30개 layer가 각자 32,768 token의 KV를 저장한다. 줄 하나의 길이가 그 layer가 저장하는 token 수이다." },
   { label: "5:1 hybrid", summary: `5n + 25w = ${fmt(MIXED)}`, note: "local layer 25개는 window 1,024 token만 저장해 줄이 아주 짧아진다. n에 비례해 길게 남는 줄은 global layer 5개뿐이다." },
-  { label: "총량 비교", summary: `${PERCENT}% · 약 ${FOLD}배 절감`, note: "줄을 모두 이어 붙이면 189,440 / 983,040 ≈ 19.3%이다. 이 글이 만든 산수 예이고, Gemma 3가 보고한 15% 미만이라는 수치와는 별개이다." },
+  { label: "총량 비교", summary: `${PERCENT}% · 약 ${FOLD}배 절감`, note: `전체 문맥을 보는 5개 층은 ${fmt(GLOBAL_PART)}개, 최근 구간만 보는 25개 층은 ${fmt(LOCAL_PART)}개를 저장한다. 합계 ${fmt(MIXED)}개는 ${fmt(ALL_GLOBAL)}개의 ${PERCENT}%다. 이 계산 예와 Gemma 3의 보고치인 15% 미만은 구분한다.` },
 ] as const;
 
 const VW = 360;
@@ -45,10 +45,10 @@ export default function HybridKvTotalViz() {
           const barY = [TOP + 20, TOP + 92];
           return (
             <svg viewBox={`0 0 ${VW} ${VH}`} className="mx-auto h-auto w-full max-w-[440px]" role="img" aria-label={`${SCENES[2].label}: ${SCENES[2].summary}`}>
-              <text x={LEFT - 6} y={barY[0] + 14} textAnchor="end" fontSize={11} fill="#334155">all-global</text>
+              <text x={LEFT} y={barY[0] - 5} fontSize={11} fill="#334155">all-global</text>
               <rect x={LEFT} y={barY[0]} width={RIGHT - LEFT} height={20} fill="#94a3b8" fillOpacity={0.35} stroke="#64748b" strokeWidth={1} />
               <text x={RIGHT} y={barY[0] - 5} textAnchor="end" fontSize={11} fill="#334155">30n = {fmt(ALL_GLOBAL)} token</text>
-              <text x={LEFT - 6} y={barY[1] + 14} textAnchor="end" fontSize={11} fill="#334155">5:1</text>
+              <text x={LEFT} y={barY[1] - 5} fontSize={11} fill="#334155">5:1</text>
               <rect x={LEFT} y={barY[1]} width={len(GLOBAL_PART, ALL_GLOBAL)} height={20} fill="#d97706" fillOpacity={0.45} stroke="#d97706" strokeWidth={1} />
               <rect x={LEFT + len(GLOBAL_PART, ALL_GLOBAL)} y={barY[1]} width={len(LOCAL_PART, ALL_GLOBAL)} height={20} fill="#2563eb" fillOpacity={0.45} stroke="#2563eb" strokeWidth={1} />
               <rect x={LEFT} y={barY[1]} width={RIGHT - LEFT} height={20} fill="none" stroke="#cbd5e1" strokeWidth={1} strokeDasharray="3 3" />

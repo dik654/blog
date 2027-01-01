@@ -5,14 +5,14 @@ import SceneShell from "./SceneShell";
  * 매번 400 µs 늦는다고 두면(가정) 이전 목표 기준은 10000→20000→30000, 깨어난 시각 기준은 10000→20400→30800이다.
  */
 const W = 360;
-const H = 168;
-const WINDOW_W = 112;
+const H = 222;
+const WINDOW_W = 90;
 const LATE = 400;
-const windowX = (period: number) => 8 + period * 116;
+const windowX = (period: number) => 36 + period * 99;
 const offsetX = (period: number, offset: number) => windowX(period) + ((offset + 100) / 1500) * WINDOW_W;
 const LANES = [
-  { name: "이전 목표 + 10000", color: "#2563eb", rowY: 62, offsets: [0, 0, 0] },
-  { name: "깨어난 시각 + 10000", color: "#d97706", rowY: 134, offsets: [0, LATE, 2 * LATE] },
+  { name: "이전 목표 + 10000", color: "#2563eb", rowY: 90, offsets: [0, 0, 0] },
+  { name: "깨어난 시각 + 10000", color: "#d97706", rowY: 186, offsets: [0, LATE, 2 * LATE] },
 ];
 const MUTED = "#64748b";
 
@@ -20,7 +20,7 @@ const SCENES = [
   { label: "첫 번째 늦음", summary: "목표 10000 · 실제 시작 10400", shown: [1, 1], note: "여기까지는 두 방식이 같다. 갈리는 것은 다음 목표를 어느 시각에서 재느냐다." },
   { label: "이전 목표에서 재면", summary: "10000 + 10000 = 20000", shown: [2, 1], note: "늦게 시작했어도 다음 목표는 원래 눈금 위의 20000 µs라서 간격이 유지된다." },
   { label: "깨어난 시각에서 재면", summary: "10400 + 10000 = 20400", shown: [2, 2], note: "다음 목표부터 원래 눈금에서 400 µs 벗어난다. 또 400 µs 늦으면 실제 시작은 20800 µs가 된다." },
-  { label: "세 번째까지 이어 보면", summary: "30000 ↔ 30800 · 목표 차이 800 µs", shown: [3, 3], note: "위 줄의 목표는 눈금에 남아 늦음이 매번 400 µs에 그친다. 아래 줄은 늦음이 다음 목표에 쌓여 400, 800 µs로 벌어진다." },
+  { label: "세 번째까지 이어 보면", summary: "30000 ↔ 30800 · 목표 차이 800 µs", shown: [3, 3], note: "위 줄은 목표가 30000 µs이고 실제 시작은 30400 µs다. 아래 줄은 늦음이 두 번 쌓여 목표가 30800 µs가 되고 31200 µs에 시작한다." },
 ] as const;
 
 export default function ScheduleDriftViz() {
@@ -35,16 +35,18 @@ export default function ScheduleDriftViz() {
       render={(active) => {
         const scene = SCENES[active];
         return (
-          <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[600px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto max-w-[420px]" width="100%" fontSize={18} role="img" aria-label={`${scene.label}: ${scene.summary}`}>
             {[0, 1, 2].map((period) => (
               <g key={period}>
-                <text x={offsetX(period, 0)} y={11} fontSize={10} fill={MUTED}>눈금 {(period + 1) * 10000}</text>
-                <line x1={offsetX(period, 0)} x2={offsetX(period, 0)} y1={16} y2={H - 6} stroke="#94a3b8" strokeWidth={1} strokeDasharray="2 3" />
+                <text x={((period + 0.5) * W) / 3} y={20} textAnchor="middle" fill={MUTED}>눈금 {(period + 1) * 10000}</text>
+                {LANES.map((lane) => (
+                  <line key={lane.name} x1={offsetX(period, 0)} x2={offsetX(period, 0)} y1={lane.rowY - 10} y2={lane.rowY + 8} stroke="#94a3b8" strokeWidth={1} strokeDasharray="2 3" />
+                ))}
               </g>
             ))}
             {LANES.map((lane, laneIndex) => (
               <g key={lane.name}>
-                <text x={8} y={lane.rowY - 26} fontSize={11} fontWeight={700} fill={lane.color}>{lane.name}</text>
+                <text x={16} y={lane.rowY - 43} fontWeight={700} fill={lane.color}>{lane.name}</text>
                 {[0, 1, 2].map((period) => {
                   const visible = period < scene.shown[laneIndex];
                   const offset = lane.offsets[period];
@@ -55,9 +57,9 @@ export default function ScheduleDriftViz() {
                       {visible && (
                         <>
                           <rect x={offsetX(period, offset) - 4} y={lane.rowY - 4} width={8} height={8} transform={`rotate(45 ${offsetX(period, offset)} ${lane.rowY})`} fill={lane.color} />
-                          <text x={offsetX(period, offset)} y={lane.rowY - 10} textAnchor="middle" fontSize={10} fontWeight={700} fill={lane.color}>{grid + offset}</text>
+                          <text x={offsetX(period, offset)} y={lane.rowY - 17} textAnchor="middle" fontWeight={700} fill={lane.color}>{grid + offset}</text>
                           <circle cx={offsetX(period, offset + LATE)} cy={lane.rowY} r={4} fill="#ffffff" stroke={lane.color} strokeWidth={1.25} />
-                          <text x={offsetX(period, offset + LATE)} y={lane.rowY + 16} textAnchor="middle" fontSize={10} fill={MUTED}>{grid + offset + LATE}</text>
+                          <text x={offsetX(period, offset + LATE)} y={lane.rowY + 28} textAnchor="middle" fill={MUTED}>{grid + offset + LATE}</text>
                         </>
                       )}
                     </g>

@@ -39,7 +39,7 @@ const SCENES = [
 
 const W = 420;
 const H = 146;
-const LEFT = 70;
+const LEFT = 98;
 const RIGHT = 14;
 const X_MAX = 24_000_000;
 const x = (value: number) => LEFT + (value / X_MAX) * (W - LEFT - RIGHT);

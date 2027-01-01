@@ -57,7 +57,7 @@ const SCENES = [
 const W = 400;
 const H = 250;
 const X0 = 40;
-const X1 = 388;
+const X1 = 378;
 const Y0 = 20;
 const Y1 = 206;
 const sx = (share: number) => X0 + ((share - 50) / 50) * (X1 - X0);
@@ -103,7 +103,7 @@ function PriceChart({ showDepeg }: { showDepeg: boolean }) {
         </g>
       ))}
       {[50, 60, 70, 80, 90, 100].map((tick) => (
-        <text key={tick} x={sx(tick)} y={Y1 + 16} textAnchor="middle" fontSize={12} fill="#64748b">{tick}%</text>
+        <text key={tick} x={sx(tick)} y={Y1 + 20} textAnchor="middle" fontSize={12} fill="#64748b">{tick}%</text>
       ))}
       <line x1={X0} x2={X1} y1={Y1} y2={Y1} stroke="#94a3b8" strokeWidth={1} />
       <line x1={X0} x2={X0} y1={Y0} y2={Y1} stroke="#94a3b8" strokeWidth={1} />
@@ -125,7 +125,7 @@ function PriceChart({ showDepeg }: { showDepeg: boolean }) {
           {CURVES.map((curve) => (
             <g key={curve.key}>
               <circle cx={sx(curve.depegShare)} cy={sy(0.8)} r={4.5} fill="#ffffff" stroke={curve.color} strokeWidth={1.25} />
-              <text x={sx(curve.depegShare)} y={sy(0.8) + 19} textAnchor={curve.depegShare > 95 ? "end" : "middle"} fontSize={13} fontWeight={700} fill={curve.color}>{curve.depegShare}%</text>
+              <text x={sx(curve.depegShare)} dx={curve.depegShare > 95 ? -4 : 7} y={sy(0.8) + 22} textAnchor="end" fontSize={13} fontWeight={700} fill={curve.color}>{curve.depegShare}%</text>
             </g>
           ))}
         </g>

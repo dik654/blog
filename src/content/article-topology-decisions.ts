@@ -1843,7 +1843,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "embedded/timers-and-sampling": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
+    "reviewedAt": "2026-12-31",
     "rationale": "정한 목표 시각과 실제 변환 시각을 나누고 aliasing의 두 입력을 같은 샘플에 대응했습니다. 실제 time.c의 부호 분기와 adc_read의 START_ONCE→READY→result에 같은 사례를 넣었습니다.",
     "sharedGate": "10 ms 간격, 중심1.65 V·진폭1 V의30/70 Hz가 같은 이상 샘플을 만듭니다. 목표10000 µs·시작10400·종료10420에서 다음 목표20000/20420을 비교합니다. PicoSDK2.2.0 a1438dff time.c500–509·171–191, adc.h175–182와 RP2040§4.6·4.9; 고정 원문3파일 및 LICENSE 동일. cos12값·전압6값·시각9계산·원문SHA4 동일 가정 수치와 실제 보드 실행은 구분합니다."
   },
@@ -2725,7 +2725,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/paired-experiment-design": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
+    "reviewedAt": "2026-12-31",
     "rationale": "같은 다섯 fold에서 표현 변경 한 축의 차이를 구하고 사전 비용 조건으로 채택하는 하나의 비교입니다. 가설·paired 차이·공식 코드·의존성 경계가 그 판단에 함께 필요합니다.",
     "sharedGate": "기존 [0.700,0.720,0.680,0.710,0.690], 새 [0.706,0.724,0.679,0.715,0.693], 차이 합 0.017·평균 0.0034를 맞춥니다. 지연 100→118ms=18%가 상한10%를 넘어 거절함을 유지합니다."
   },
@@ -6219,7 +6219,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/harness-failure-ablation": "b6c26a663050122e",
   "ai/math-functions-composition": "f29d9b583e3c0b69",
   "ai/model-selection-bias": "83303f8a4d102940",
-  "ai/paired-experiment-design": "1fbc13f5c9eae761",
+  "ai/paired-experiment-design": "0ad4318487b6089f",
   "blockchain/aa-fundamentals": "56f57bf30e44bb6c",
   "blockchain/eip4844-blob-fee": "cf1cb2d1a8a8dc5d",
   "ai/agent-changelog-evidence": "37461a101ce8716d",
@@ -6297,7 +6297,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "embedded/firmware-update-and-recovery": "5e1a94f3a503feb2",
   "embedded/scheduling-and-real-time": "189106b197729d00",
   "embedded/serial-buses-and-tradeoffs": "4e97adfc9344982b",
-  "embedded/timers-and-sampling": "34520fd996c54982",
+  "embedded/timers-and-sampling": "cbefec62ef189e2e",
   "embedded/interrupts-and-latency-budget": "ab512f2d87cb29b9",
   "embedded/mcu-memory-map-and-registers": "593289fc2f65a30f",
   "semiconductors/yield-defect-and-packaging": "a3ddea362ad738b9",

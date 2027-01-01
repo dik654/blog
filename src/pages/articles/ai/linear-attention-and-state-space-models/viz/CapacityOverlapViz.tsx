@@ -54,11 +54,11 @@ function Panel({ count }: { count: number }) {
             const y = 2 + slot * 22;
             return (
               <g key={slot}>
-                <text x={49} y={y + 16} fontSize={14} textAnchor="end" fill={facts.length ? ink : SLATE} fontWeight={clash ? 700 : 500}>
+                <text x={55} y={y + 16} fontSize={14} textAnchor="end" fill={facts.length ? ink : SLATE} fontWeight={clash ? 700 : 500}>
                   {facts.length ? `사실 ${facts.join("·")}` : "비움"}
                 </text>
                 {Array.from({ length: D }, (_, col) => (
-                  <rect key={col} x={55 + col * 22} y={y} width={22} height={22} fill={ink} fillOpacity={facts.length ? 0.1 : 0} stroke={facts.length ? ink : LINE} strokeDasharray={clash ? "3 2" : undefined} />
+                  <rect key={col} x={59 + col * 21} y={y} width={21} height={22} fill={ink} fillOpacity={facts.length ? 0.1 : 0} stroke={facts.length ? ink : LINE} strokeDasharray={clash ? "3 2" : undefined} />
                 ))}
               </g>
             );
