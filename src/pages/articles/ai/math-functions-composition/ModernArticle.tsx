@@ -100,21 +100,21 @@ export default function MathFunctionsCompositionArticle() {
         <p>f(g(2))는 가장 안쪽부터 읽는다. g가 원래 입력 2를 받아 7을 돌려주고, 남은 계산 f(7)에서 f가 7을 제곱해 49를 돌려준다.</p>
         <ExplainedFormula
           question="g(x)=3x+1의 출력을 f(u)=u²에 넘기면 x=2는 어떤 경로를 지날까?"
-          idea={<>안쪽 함수가 중간값을 먼저 만들고 바깥 함수는 그 중간값만 입력으로 받는다. 합성 기호는 이 실행 순서를 한 이름으로 묶는다.</>}
+          idea={<>g가 2를 받아 돌려준 값을 f의 괄호 안에 넣는다. 두 함수를 한 줄에 써도 g부터 계산하는 순서는 같다.</>}
           formula={String.raw`\begin{aligned}g(2)&=7\\(f\circ g)(2)&=f(7)=49\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}g(2)&=\underbrace{7}_{\substack{\text{안쪽 규칙이}\text{중간값 생성}}}\\[4pt]f(7)&=\underbrace{49}_{\substack{\text{바깥 규칙이}\text{중간값을 소비}}}\\[4pt](f\circ g)(2)&=\underbrace{f(g(2))}_{\substack{\text{두 실행을}\text{하나의 합성으로 표시}}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}g(2)&=\underbrace{7}_{\substack{\text{안쪽 규칙이}\\[2pt]\text{중간값 생성}}}\\[4pt]f(7)&=\underbrace{49}_{\substack{\text{바깥 규칙이}\\[2pt]\text{중간값을 소비}}}\\[4pt](f\circ g)(2)&=\underbrace{f(g(2))}_{\substack{\text{두 실행을}\\[2pt]\text{하나의 합성으로 표시}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}g(2)&=\underbrace{3\cdot2+1}_{\text{세 배 한 뒤 1을 더함}}=7\\[4pt]f(7)&=\underbrace{7^2}_{\text{앞에서 얻은 7을 제곱}}=49\\[4pt](f\circ g)(2)&=\underbrace{f(g(2))}_{\text{안쪽부터 계산}}=49\end{aligned}`} mobileFormula={String.raw`\begin{aligned}g(2)&=\underbrace{3\cdot2+1}_{\text{2에서 시작}}=7\\[6pt]f(7)&=\underbrace{7^2}_{\text{7을 제곱}}=49\\[6pt](f\circ g)(2)&=\underbrace{f(g(2))}_{\text{안쪽부터}}=49\end{aligned}`}
           operations={[
-            { expression: String.raw`g(2)`, annotation: ["원래 input을", "안쪽 함수에 먼저 적용"] },
-            { expression: String.raw`f(7)`, annotation: ["중간 output을", "바깥 함수의 input으로 전달"] },
-            { expression: String.raw`f\circ g`, annotation: ["g 다음 f라는", "실행 순서를 한 이름으로 묶음"] },
+            { expression: String.raw`g(2)`, annotation: ["2를 세 배 하고 1을 더한다."], calculation: "3 × 2 + 1 = 7" },
+            { expression: String.raw`f(7)`, annotation: ["앞에서 얻은 7을 제곱한다."], calculation: "7 × 7 = 49" },
+            { expression: String.raw`f\circ g`, annotation: ["오른쪽의 g부터 계산한다."], calculation: "2 → 7 → 49" },
           ]}
           terms={[
-            { symbol: "2", name: "원래 입력", description: "전체 pipeline이 처음 받는 값이다." },
-            { symbol: "7", name: "중간값", description: "g의 output이자 f의 input이다." },
+            { symbol: "2", name: "원래 입력", description: "안쪽 함수 g에 처음 넣은 수다." },
+            { symbol: "7", name: "중간값", description: "g에서 나와 f로 들어가는 수다." },
             { symbol: String.raw`f\circ g`, name: "합성 함수", description: "g를 먼저, f를 다음에 적용한다." },
           ]}
-          assumptions={["g의 output 7이 f의 domain에 속한다.", "이 예는 deterministic scalar function이며 stateful·random function은 추가 실행 상태를 기록해야 한다."]}
-          interpretation="함수 합성은 식을 붙이는 문법이 아니라 output 계약과 input 계약을 연결하는 실행이다."
+          assumptions={["2는 g의 정의역에, g가 돌려준 7은 f의 정의역에 속한다.", "이 예에서는 같은 수를 넣으면 항상 같은 값이 나온다. 계산이 이전 상태나 난수에 따라 달라진다면 그 조건도 함께 기록해야 한다."]}
+          interpretation="먼저 g를 거치면 7을 제곱해 49를 얻는다. 순서를 바꾸면 2를 먼저 제곱해 4를 얻고, g(4)는 13이다."
         />
         <AlgorithmBlock title="합성을 계산하는 순서 (의사코드)" input={['x=2, g(x)=3x+1, f(u)=u²']} steps={[{code:'x가 g의 정의역에 속하는지 확인한다',note:'2는 허용한 실수다.'},{code:'u ← g(x)',note:'3×2+1=7'},{code:'u가 f의 정의역에 속하는지 확인한다',note:'7도 허용한 실수다.'},{code:'y ← f(u)',note:'7²=49'}]} output="y=49" />
         <p>1절 그림(앞 출력이 다음 입력이 되는 순서)의 1·2·3은 허용 입력 중 고른 값이고 16·49·100도 가능한 출력 중 일부다. 집합 전체를 열거한 그림은 아니다. 같은 전달 규칙이 교재 원문에는 어떻게 적혀 있는지 확인하자.</p>
@@ -127,8 +127,8 @@ export default function MathFunctionsCompositionArticle() {
         <p><a href={CALCULUS} className="font-semibold text-primary underline">OpenStax Calculus Volume 1 §1.1의 Composition of Functions 도입</a>에는 f(x)=x², g(x)=3x+1이라는 같은 함수가 나온다. 원문은 f(g(x))=(3x+1)²와 g(f(x))=3x²+1을 나란히 계산한다. 여기에 2를 넣어 각각 49와 13을 얻었다. 같은 절의 식 (1.1)은 순서를 반대로 적은 <code>(g∘f)(x)=g(f(x))</code>이므로, 기호만 보고 49를 대입하면 안 된다.</p>
         <p><a href={DEEP_LEARNING_BOOK} className="font-semibold text-primary underline">Deep Learning Book 6장, 164쪽</a>의 번호 없는 연결식은 <code>f(x)=f⁽³⁾(f⁽²⁾(f⁽¹⁾(x)))</code>다. 여기서 위첨자 (1)·(2)·(3)은 거듭제곱이 아니라 계산 순서의 번호다.</p>
         <p>첫 규칙에 3x+1, 둘째에 제곱, 셋째에 받은 값을 그대로 돌려주는 규칙을 놓으면(가정) 같은 2가 7→49→49로 지나간다. 책의 식은 모델을 함수들의 연결로 읽는 근거이며, 이 숫자 예가 학습된 신경망이라는 뜻은 아니다.</p>
-        <div id="paper-function-composition"><CitationBlock source="OpenStax Precalculus 2e · Composition of Functions" citeKey={1} href={OPENSTAX}><Evidence problem="여러 함수의 input·output을 연결해 새 함수를 계산하는 문제" contribution="Composition 표기, 평가 순서와 domain 제약을 worked example로 설명" assumptions="교재가 선언한 real-valued function과 domain 조건" scope="Precalculus 수준의 function composition" notClaim="Neural network의 학습 가능성이나 모든 tensor shape를 보장하지 않는다" /></CitationBlock></div>
-        <div id="paper-network-composition"><CitationBlock source="Deep Learning Book · Deep Feedforward Networks" citeKey={2} href={DEEP_LEARNING_BOOK}><Evidence problem="여러 parameterized function을 연결해 prediction을 만드는 구조를 설명" contribution="Feedforward network를 함수 합성과 computational graph 관점으로 정리" assumptions="교재가 둔 model·objective·differentiability 조건" scope="Feedforward network의 구조적 설명" notClaim="깊은 모든 model의 optimization·generalization 우월성을 보장하지 않는다" /></CitationBlock></div>
+        <div id="paper-function-composition"><CitationBlock source="OpenStax Precalculus 2e · Composition of Functions" citeKey={1} href={OPENSTAX}><Evidence problem="한 함수의 출력을 다른 함수에 넣어 새 함수를 만드는 방법" contribution="예제에서 합성 기호를 읽는 순서와 정의역을 확인한다." assumptions="교재가 정한 실숫값 함수와 정의역 조건" scope="미적분에 앞서 배우는 함수의 합성" notClaim="신경망이 잘 학습되는지, 두 층이 주고받는 배열의 모양이 맞는지는 따로 확인해야 한다." /></CitationBlock></div>
+        <div id="paper-network-composition"><CitationBlock source="Deep Learning Book · Deep Feedforward Networks" citeKey={2} href={DEEP_LEARNING_BOOK}><Evidence problem="여러 함수가 이어져 하나의 예측값을 계산하는 구조" contribution="순방향 신경망을 함수의 합성과 계산 그래프로 설명한다." assumptions="교재에서 정한 모델과 학습 목표, 미분 가능성에 관한 조건" scope="순방향 신경망에서 층을 잇는 방식" notClaim="층을 더 쌓으면 학습이 더 잘되거나 처음 보는 입력에서도 더 정확하다는 결론은 낼 수 없다." /></CitationBlock></div>
 
         <p>원문의 이름과 표기가 바뀌어도 안쪽부터 값을 넘기는 순서는 같다. 끝으로 순서를 유지해도 연결이 실패하는 조건을 구별하자.</p>
       </section>

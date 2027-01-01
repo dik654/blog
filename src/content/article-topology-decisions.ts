@@ -2794,7 +2794,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "ai/math-gradients-jacobians": {
     "rationale": "입력이 여럿일 때 각 입력의 변화가 결과에 얼마나 반영되는지 묻는다. 한 결과의 변화율을 모아 방향을 비교한 뒤, 결과가 둘이면 같은 계산을 두 행에 쓴다. 좌표 단위, JVP와 VJP의 방향, 축별 미분만으로는 부족한 예를 함께 다룬다.",
-    "sharedGate": "f=x²+3y의 (2,−1)에서 변화율 4와 3을 구한다. 첫 방향에서 수선 길이 1.4와 방향미분 4.8을 구분하고 반대 방향의 −5도 본다. 변화 예측 0.48과 실제 0.4836을 대조한다. F=(x+y,xy)의 (2,3)에서 Jv=(−0.01,−0.01), 실제 곱의 변화 −0.0102와 차이 −0.0002를 검산한다. w=(2,−1)의 VJP=(−1,0), 등고선 식과 원문의 행 방향, 좌표 단위를 100배로 바꾼 뒤의 0.04, 축별 미분의 반례도 확인한다.",
+    "sharedGate": "f=x²+3y의 (2,−1)에서 변화율 4와 3을 구한다. 첫 방향에서 수선 길이 1.4와 방향미분 4.8을 구분하고 반대 방향의 −5도 본다. 변화 예측 0.48과 실제 0.4836을 대조한다. F=(x+y,xy)의 (2,3)에서 Jv=(−0.01,−0.01), 실제 곱의 변화 −0.0102와 차이 −0.0002를 검산한다. w=(2,−1)의 VJP=(−1,0), 등고선 식과 원문의 행 방향, 좌표 단위를 100배로 바꾼 뒤의 예측 0.04와 실제 변화 0.0401, 축별 미분의 반례도 확인한다.",
     "status": "implemented",
     "reviewedAt": "2027-01-01",
     "action": "keep"
@@ -6208,7 +6208,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/fold-local-validation": "ffb089c1659e635b",
   "ai/grouped-validation": "9e1e70b9b769310b",
   "ai/math-functions-derivatives-gradients": "4e9b0d66458dfe90",
-  "ai/math-gradients-jacobians": "2aa3ec282c2decc4",
+  "ai/math-gradients-jacobians": "549e0ab8ac71228d",
   "ai/math-optimization-objectives": "171f8db601795508",
   "ai/oof-risk-estimation": "2d9bf930c3d2b71a",
   "ai/validation-feedback-audit": "2025bb3ac3c5f1e1",

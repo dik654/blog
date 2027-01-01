@@ -93,15 +93,15 @@ export default function DerivativeChainRuleArticle() {
           6.01이 되고 h=−0.1, −0.01을 넣으면 5.9, 5.99가 된다. 양쪽 극한이 같은 6으로 모이니 f′(3)=6이다.
         </p>
         <ExplainedFormula
-          question="f(x)=x²의 한 점 x에서 국소 기울기를 어떻게 만들까?"
+          question="x=3에서 제곱 함수의 기울기가 왜 6일까?"
           idea={<>먼저 두 함숫값을 빼서 출력 변화만 남긴다. 그 값을 입력 간격 h로 나누어 입력 1단위당 변화율로 바꾸고, 마지막으로 h를 0에 가깝게 보내 한 점의 변화율을 얻는다.</>}
           formula={String.raw`f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}`}
-          annotatedFormula={String.raw`\begin{aligned}q_h(x)&=\frac{\overbrace{f(x+h)-f(x)}^{\text{출력 변화만 분리}}}{\underbrace{h}_{\text{입력 변화 기준}}}\\[4pt]f'(x)&=\underbrace{\lim_{h\to0}q_h(x)}_{\substack{\text{두 점의 간격을 줄여}\text{한 점의 local rate로}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}q_h(x)&=\frac{\overbrace{f(x+h)-f(x)}^{\text{출력 변화만 분리}}}{\underbrace{h}_{\text{입력 변화 기준}}}\\[4pt]f'(x)&=\underbrace{\lim_{h\to0}q_h(x)}_{\text{한 점에서의 변화율}}\end{aligned}`}
           mobileFormula={String.raw`\begin{aligned}q_h(x)&=\frac{\overbrace{f(x+h)-f(x)}^{\text{출력 변화만 분리}}}{\underbrace{h}_{\text{입력의 변화량}}}\\[4pt]f'(x)&=\underbrace{\lim_{h\to0}q_h(x)}_{\text{한 점에서의 변화율}}\end{aligned}`}
           operations={[
-            { expression: String.raw`f(x+h)-f(x)`, annotation: ["두 출력을 빼서", "입력 이동이 만든 변화만 분리"] },
-            { expression: String.raw`\frac{\Delta f}{h}`, annotation: ["출력 변화를 입력 변화로 나눠", "입력 1단위당 변화율로 환산"] },
-            { expression: String.raw`\lim_{h\to0}`, annotation: ["두 점 간격을 줄여", "한 점 주변의 변화율로 이동"] },
+            { expression: String.raw`f(x+h)-f(x)`, annotation: ["3에서 3+h로 옮긴 뒤 제곱값의 차를 구한다."], calculation: "(3 + h)² − 9 = 6h + h²" },
+            { expression: String.raw`\frac{f(x+h)-f(x)}{h}`, annotation: ["간격 h가 0이 아닐 때만 나눌 수 있다."], calculation: "(6h + h²) ÷ h = 6 + h" },
+            { expression: String.raw`\lim_{h\to0}`, annotation: ["왼쪽과 오른쪽에서 간격을 좁히면 같은 값에 다가간다."], calculation: "h → 0일 때 6 + h → 6" },
           ]}
           terms={[
             { symbol: "x", name: "기준 입력", description: "국소 변화율을 알고 싶은 위치다." },
@@ -110,7 +110,7 @@ export default function DerivativeChainRuleArticle() {
             { symbol: String.raw`f'(x)`, name: "미분계수", description: "h→0에서 남는 국소 변화율이다." },
           ]}
           assumptions={["해당 점의 양쪽 차분몫이 같은 유한값으로 가까워진다.", "입력과 출력에 단위가 있으면 미분계수의 단위는 출력 단위/입력 단위다."]}
-          interpretation="빼기는 변화량을 만들고, 나눗셈은 기준량당 변화율로 바꾸며, 극한은 두 점에서 잰 값을 한 점에 대한 진술로 바꾼다."
+          interpretation="3에서 3.01까지의 평균 변화율은 6.01이다. 간격을 0으로 좁혀 얻은 3에서의 미분계수는 6이다."
         />
         <p>
           한 점에서 함숫값이 정해지지 않아도 그 점에 다가갈 때의 극한은 있을 수 있다. 예를 들어 (x²−1)/(x−1)은 x=1에서 분모가 0이 된다.
@@ -131,15 +131,15 @@ export default function DerivativeChainRuleArticle() {
           question="x=3 근처의 x² 값을 접선으로 얼마나 잘 예측할까?"
           idea={<>현재 값 9를 출발점으로 두고, 국소 기울기 6에 실제 입력 이동 Δx를 곱한 변화 예측을 더한다.</>}
           formula={String.raw`\begin{aligned}\Delta f&\approx f'(x)\Delta x\\f(x+\Delta x)&\approx f(x)+\Delta f\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}\Delta f&\approx\underbrace{f'(x)\Delta x}_{\substack{\text{local rate}\times\text{실제 입력 이동}}}\\[4pt]f(x+\Delta x)&\approx\underbrace{f(x)}_{\text{현재 기준값}}+\underbrace{\Delta f}_{\text{예측 변화}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}\Delta f&\approx\underbrace{f'(x)\Delta x}_{\substack{\text{local rate}\\[2pt]\times\text{실제 입력 이동}}}\\[4pt]f(x+\Delta x)&\approx\underbrace{f(x)}_{\substack{\text{현재}\\[2pt]\text{기준값}}}+\underbrace{\Delta f}_{\substack{\text{예측}\\[2pt]\text{변화}}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\Delta f&\approx\underbrace{f'(x)\Delta x}_{\substack{\text{접선의 기울기}\times\text{실제 입력 이동}}}\\[4pt]f(x+\Delta x)&\approx\underbrace{f(x)}_{\text{현재 기준값}}+\underbrace{\Delta f}_{\text{예측 변화}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}\Delta f&\approx\underbrace{f'(x)\Delta x}_{\substack{\text{접선의 기울기}\\[2pt]\times\text{실제 입력 이동}}}\\[4pt]f(x+\Delta x)&\approx\underbrace{f(x)}_{\substack{\text{현재}\\[2pt]\text{기준값}}}+\underbrace{\Delta f}_{\substack{\text{예측}\\[2pt]\text{변화}}}\end{aligned}`}
           operations={[
-            { expression: String.raw`f'(x)\Delta x`, annotation: ["입력 1단위당 변화율에", "실제 이동량을 곱해 출력 변화 예측"] },
-            { expression: String.raw`f(x)+\Delta f`, annotation: ["현재 출력에", "예측한 작은 변화를 더함"] },
+            { expression: String.raw`f'(x)\Delta x`, annotation: ["접선의 기울기에 입력의 변화량을 곱한다."], calculation: "6 × 0.1 = 0.6" },
+            { expression: String.raw`f(x)+\Delta f`, annotation: ["처음 제곱값에 예상 증가량을 더한다."], calculation: "9 + 0.6 = 9.6" },
           ]}
           terms={[
             { symbol: String.raw`\Delta x`, name: "작은 입력 이동", description: "접선 근사가 유효하다고 보는 국소 이동이다." },
-            { symbol: String.raw`f'(x)\Delta x`, name: "1차 변화 예측", description: "곡률 이상의 항을 생략한 출력 변화다." },
-            { symbol: String.raw`\approx`, name: "근사", description: "정확한 등식이 아니라 국소 1차 예측이다." },
+            { symbol: String.raw`f'(x)\Delta x`, name: "1차 변화 예측", description: "접선만 따라갔을 때 예상하는 출력의 변화량이다." },
+            { symbol: String.raw`\approx`, name: "근사", description: "이동량이 충분히 작을 때 왼쪽 값을 오른쪽 식으로 어림한다." },
           ]}
           assumptions={["f가 x 근처에서 미분 가능하고 Δx가 충분히 작다.", "곡률이 크거나 Δx가 커지면 생략한 고차 항의 오차가 커진다."]}
           interpretation="f(x)=x², x=3, Δx=0.1이면 9.6을 예측하고 실제 9.61과는 0.01 차이가 난다."
@@ -153,15 +153,15 @@ export default function DerivativeChainRuleArticle() {
         <p><Link className="font-semibold text-primary underline" to="/cs/ai/math-functions-composition#overview">두 함수를 잇는 그림</Link>의 윗줄은 2 → 7 → 49였다. 이 세 수는 기준으로 남겨 두고, 새 입력 2.01을 같은 순서로 계산해 어느 구간에서 변화가 커지는지 보자.</p>
         <p>u=3x+1, y=u²에서 x=2이면 u=7, y=49다. 첫 계산은 입력 변화에 정확히 3을 곱하고, 둘째 계산은 u=7 주변에서 제곱하므로 미분계수가 2×7=14다. 전체 배율은 14×3=42가 된다.</p>
         <ExplainedFormula
-          question="y=(3x+1)²의 x=2에서 왜 국소 미분계수를 곱할까?"
-          idea={<>Δx가 먼저 Δu≈(du/dx)Δx가 되고, 그 Δu가 다시 Δy≈(dy/du)Δu가 된다. 같은 변화가 두 배율을 잇달아 지나므로 배율을 곱한다.</>}
+          question="x를 2에서 2.01로 바꾸면 y=(3x+1)²은 얼마나 늘어날까?"
+          idea={<>입력 변화 0.01이 먼저 세 배가 된다. 제곱하는 단계는 7 근처에서 그 변화를 약 14배로 키운다. 같은 변화가 두 단계를 차례로 지나므로 3과 14를 곱한다.</>}
           formula={String.raw`\begin{aligned}u&=3x+1,\quad y=u^2\\\frac{dy}{dx}&=\frac{dy}{du}\frac{du}{dx}\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}a&=\underbrace{\frac{dy}{du}}_{u\to y\text{ 배율}}\\[4pt]b&=\underbrace{\frac{du}{dx}}_{x\to u\text{ 배율}}\\[4pt]\frac{dy}{dx}&=\underbrace{a\cdot b}_{\substack{\text{같은 변화가 두 구간을 지나}\text{연속 배율을 곱함}}}\end{aligned}`}
-          mobileFormula={String.raw`\begin{aligned}a&=\underbrace{\frac{dy}{du}}_{u\to y\text{ 배율}}\\[8pt]b&=\underbrace{\frac{du}{dx}}_{x\to u\text{ 배율}}\\[8pt]\frac{dy}{dx}&=\underbrace{a\cdot b}_{\text{두 구간의 배율을 곱함}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\frac{du}{dx}&=\underbrace{3}_{x\to u\text{ 배율}}\\[6pt]\frac{dy}{du}&=\underbrace{2\times7}_{u=7\text{에서의 배율}}=14\\[6pt]\frac{dy}{dx}&=\underbrace{\frac{dy}{du}\cdot\frac{du}{dx}}_{\text{두 배율을 곱함}}=42\end{aligned}`}
+          mobileFormula={String.raw`\begin{aligned}\frac{du}{dx}&=\underbrace{3}_{x\to u\text{ 배율}}\\[6pt]\frac{dy}{du}&=\underbrace{2\times7}_{u=7\text{에서}}=14\\[6pt]\frac{dy}{dx}&=\underbrace{\frac{dy}{du}\cdot\frac{du}{dx}}_{\text{두 배율의 곱}}=42\end{aligned}`}
           operations={[
-            { expression: String.raw`\frac{du}{dx}`, annotation: ["x의 작은 이동을", "중간값 u의 이동으로 확대"] },
-            { expression: String.raw`\frac{dy}{du}`, annotation: ["중간값의 이동을", "최종 y의 이동으로 다시 확대"] },
-            { expression: String.raw`\frac{dy}{du}\cdot\frac{du}{dx}`, annotation: ["같은 변화가 연속 구간을 지나므로", "두 국소 배율을 곱해 전체 배율 계산"] },
+            { expression: String.raw`\frac{du}{dx}`, annotation: ["x의 변화량에 3을 곱하면 u의 변화량이 된다."], calculation: "3 × 0.01 = 0.03" },
+            { expression: String.raw`\frac{dy}{du}`, annotation: ["u가 7일 때의 기울기 14로 y의 증가량을 예측한다."], calculation: "14 × 0.03 = 0.42" },
+            { expression: String.raw`\frac{dy}{du}\cdot\frac{du}{dx}`, annotation: ["두 배율을 먼저 곱하면 한 번에 같은 예측값을 얻는다."], calculation: "(14 × 3) × 0.01 = 0.42" },
           ]}
           terms={[
             { symbol: "u", name: "중간값", description: "안쪽 함수의 출력이자 바깥 함수의 입력이다." },
@@ -169,7 +169,7 @@ export default function DerivativeChainRuleArticle() {
             { symbol: String.raw`dy/du`, name: "바깥 미분계수", description: "u의 변화가 y에 전달되는 배율이다." },
           ]}
           assumptions={["안쪽 함수는 x에서, 바깥 함수는 u에서 미분 가능하다.", "계산 그래프가 갈라졌다 합쳐지면 서로 다른 경로의 기여는 곱한 뒤 합산한다."]}
-          interpretation="x=2에서 u=7, du/dx=3, dy/du=14이므로 dy/dx=42다."
+          interpretation="x=2에서의 변화율은 42다. x가 0.01 늘면 y는 49에서 약 49.42로 늘어날 것으로 예상한다."
         />
         <p>앞서 정한 Δx=0.01을 넣으면 Δu=0.03, Δy≈14×0.03=0.42가 된다. 실제 변화는 49.4209−49=0.4209이니 차이는 0.0009인데, 둘째 계산에서 생략한 (0.03)²이 바로 이 차이다. 3+14를 더한 17로는 같은 변화가 연달아 확대되는 과정을 나타낼 수 없다.</p>
         <p>지금까지는 입력 하나를 0.01 늘렸다. 이번에는 두 수의 합과 곱을 구해 보자. (2, 3)에서 첫째 수를 0.01 늘리고 둘째 수를 0.02 줄이면 합과 곱은 각각 얼마나 달라질까? <Link className="font-semibold text-primary underline" to="/cs/ai/math-gradients-jacobians#jacobian">야코비안의 두 행</Link>에서 각 변화를 예측하고 실제 값과 비교한다.</p>
@@ -213,11 +213,11 @@ export default function DerivativeChainRuleArticle() {
           question="ReLU의 0에서 학습 코드는 어떤 값을 쓰고, 무엇을 주장하면 안 될까?"
           idea={<>왼쪽과 오른쪽의 서로 다른 기울기를 먼저 보존하고, 볼록 부분기울기 집합과 프레임워크가 고른 대표값을 구분한다.</>}
           formula={String.raw`\begin{aligned}\partial\operatorname{ReLU}(0)&=[0,1]\\\text{PyTorch choice}&=0\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}f'_{-}(0)&=\underbrace{0}_{\text{왼쪽 local slope}}\\[4pt]f'_{+}(0)&=\underbrace{1}_{\text{오른쪽 local slope}}\\[4pt]\partial\operatorname{ReLU}(0)&=\underbrace{[0,1]}_{\text{가능한 convex slope 집합}}\\[4pt]\operatorname{backward}(0)&=\underbrace{0}_{\text{implementation 대표값}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}f'_{-}(0)=\underbrace{0}_{\text{왼쪽 local slope}}\\[4pt]f'_{+}(0)=\underbrace{1}_{\text{오른쪽 local slope}}\\[4pt]\partial\operatorname{ReLU}(0)=\underbrace{[0,1]}_{\substack{\text{가능한 convex}\\[2pt]\text{slope 집합}}}\\[4pt]\operatorname{backward}(0)=\underbrace{0}_{\substack{\text{implementation}\\[2pt]\text{대표값}}}\end{gathered}`}
+          annotatedFormula={String.raw`\begin{aligned}f'_{-}(0)&=\underbrace{0}_{\text{왼쪽 기울기}}\\[4pt]f'_{+}(0)&=\underbrace{1}_{\text{오른쪽 기울기}}\\[4pt]\partial\operatorname{ReLU}(0)&=\underbrace{[0,1]}_{\text{가능한 부분기울기}}\\[4pt]\operatorname{backward}(0)&=\underbrace{0}_{\text{코드가 택한 값}}\end{aligned}`} mobileFormula={String.raw`\begin{gathered}f'_{-}(0)=\underbrace{0}_{\text{왼쪽 기울기}}\\[4pt]f'_{+}(0)=\underbrace{1}_{\text{오른쪽 기울기}}\\[4pt]\partial\operatorname{ReLU}(0)=\underbrace{[0,1]}_{\substack{\text{가능한}\\[2pt]\text{부분기울기}}}\\[4pt]\operatorname{backward}(0)=\underbrace{0}_{\text{코드가 택한 값}}\end{gathered}`}
           operations={[
-            { expression: String.raw`f'_{-}(0)\ne f'_{+}(0)`, annotation: ["좌우 극한이 다르므로", "표준 미분이 없다고 판정"] },
-            { expression: String.raw`\partial\operatorname{ReLU}(0)=[0,1]`, annotation: ["모서리를 받치는", "가능한 볼록 기울기를 집합으로 보존"] },
-            { expression: String.raw`[0,1]\to0`, annotation: ["PyTorch가 역전파를 실행하려고", "집합에서 규약 하나를 선택"] },
+            { expression: String.raw`f'_{-}(0)\ne f'_{+}(0)`, annotation: ["왼쪽 기울기 0과 오른쪽 기울기 1이 달라 미분계수가 없다."] },
+            { expression: String.raw`\partial\operatorname{ReLU}(0)=[0,1]`, annotation: ["원점에서 그래프를 아래쪽에서 받치는 직선의 기울기를 모은다."] },
+            { expression: String.raw`[0,1]\to0`, annotation: ["PyTorch는 역전파에서 이 구간 중 크기가 가장 작은 0을 쓴다."] },
           ]}
           terms={[
             { symbol: String.raw`f'_{-},f'_{+}`, name: "좌·우 미분", description: "각 방향에서 0으로 접근한 기울기다." },
@@ -225,7 +225,7 @@ export default function DerivativeChainRuleArticle() {
             { symbol: "0", name: "구현의 선택", description: "이 글에서는 PyTorch 2.8 문서의 최소 크기 선택 규칙을 적용한다." },
           ]}
           assumptions={["[0,1] 해석은 볼록한 ReLU에 대한 볼록 해석의 부분기울기다.", "비볼록 비매끄러운 함수나 전체 최적화기의 수렴에는 같은 결론을 자동으로 적용하지 않는다."]}
-          interpretation="표준 미분이 없다는 것, 가능한 볼록 기울기 집합, 실제 코드의 대표값 선택은 서로 다른 세 진술이다."
+          interpretation="코드가 기울기 0을 돌려줘도 원점에서 좌우 기울기는 여전히 다르다. 이때의 0은 역전파에 쓸 값으로 고른 부분기울기다."
         />
         </ProgressiveDetail>
         <p><a href={PYTORCH_AUTOGRAD} className="font-semibold text-primary underline">PyTorch 2.8 Autograd mechanics의 비미분 가능 함수 규칙 2</a>는 볼록 함수에서 크기가 가장 작은 부분기울기를 사용한다고 명시한다. ReLU의 0에 이를 적용하면 [0,1] 중 크기가 가장 작은 0을 고른다. 이는 문서 규칙을 적용한 결과이며, 모든 프로그램이 같은 경계값을 고른다는 주장은 아니다.</p>
