@@ -230,3 +230,22 @@
   .function-composition :is(.compose-head, .compose-reading, .compose-operation) { font-size: max(14px, .8rem); }
   .function-composition .compose-value { font-size: 1.1rem; }
 }
+
+/* 값 사이가 좁을 때는 화살표 위아래로 식이 놓일 자리를 넓힌다.
+   값은 가운데 칸에 남기고, 괄호 안으로 움직이는 숫자도 그 칸에서 출발한다. */
+.compose-paths { container: compose-paths / inline-size; }
+@container compose-paths (width < 12.5rem) {
+  .compose-row, .compose-head {
+    --slot: min(1.7rem, 21cqi);
+    --step: min(1.48rem, 18.5cqi);
+  }
+  .function-composition .compose-head { font-size: clamp(14px, 9.5cqi, .8rem); }
+  .function-composition .compose-value { font-size: min(12.6cqi, 1.1rem); }
+  .function-composition .compose-operation {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: clamp(14px, 10.6cqi, .85rem);
+  }
+  .compose-expression { justify-self: center; white-space: nowrap; }
+  .compose-call { justify-self: center; width: calc(100% + var(--slot)); }
+  .compose-call b { inset-inline: calc(var(--slot) / 2); }
+}

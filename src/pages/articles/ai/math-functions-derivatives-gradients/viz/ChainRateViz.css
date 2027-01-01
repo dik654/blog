@@ -266,3 +266,66 @@
   .chain-rate[data-viz-mobile-frame] .chain-details { border: 0; padding: 0; }
   .chain-rate[data-viz-mobile-frame] [data-viz-controls] { grid-area: 2 / 2; }
 }
+
+/* 확대할 때는 표를 위에서 아래로 읽는다. 기준값과 새 값은 나란히 비교한다. */
+@container chain-rate (width < 14rem) {
+  .chain-rate .chain-live .chain-values {
+    display: grid;
+    grid-template-columns: 35% 19% 46%;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    font-size: min(1em, 10.4cqi);
+    align-items: center;
+  }
+  .chain-rate .chain-values :is(thead, tbody, tr) { display: contents; }
+  .chain-rate .chain-values tr > :is(th, td) {
+    width: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .chain-rate .chain-values th { white-space: normal; }
+  .chain-rate .chain-values tbody tr:first-child td + td::before { content: none; }
+  .chain-rate .chain-flow {
+    grid-template-columns: 1fr;
+    font-size: min(1em, 11cqi, 30px);
+    border-top: 1px solid var(--chain-line);
+  }
+  .chain-rate :is(.chain-change, .chain-factor) {
+    grid-template: 1.4em / 40% 60%;
+  }
+  .chain-rate .chain-factor i { width: 1px; height: 80%; margin: auto; }
+  .chain-rate .chain-factor i::after { inset: auto -3px 0 auto; transform: rotate(135deg); }
+  .chain-rate .chain-change b { line-height: 1.4; }
+  .chain-rate .chain-change .chain-traveller { grid-column: 2; line-height: 1.4; animation-name: chain-down; }
+  .chain-rate .chain-traveller + b { animation-name: chain-down-in; }
+  .chain-rate .chain-sum :is(.chain-result, .chain-actual, .chain-rule) {
+    font-size: min(1em, 11cqi);
+    text-wrap: balance;
+  }
+  .chain-rate .chain-live { min-height: calc(100svh - 10rem); align-content: start; }
+  .chain-rate .chain-numbers[aria-hidden] { display: none; }
+  .chain-rate .chain-board .chain-square { position: static; height: auto; }
+}
+@keyframes chain-down {
+  from { opacity: 0; transform: translateY(-200%); }
+  20%, 75%, 93% { opacity: 1; }
+  75%, 93%, to { transform: translateY(-100%); }
+}
+@keyframes chain-down-in {
+  from { opacity: 0; transform: translateY(-100%); }
+  12%, 30% { opacity: 1; transform: translateY(-100%); }
+  to { transform: none; }
+}
+
+/* 긴 제목이 그림의 읽기 영역을 덮지 않게 하고, 조작부는 한 줄씩 넘기지 않는다. */
+#root .chain-rate[data-viz-mobile-frame] {
+  max-height: calc(100svh - min(8rem, 144px)) !important;
+  @media (width < 32rem) { width: auto; max-width: none; margin-inline: min(0px, 18px - 1rem); }
+  > [data-viz-canvas] { padding-inline: min(.5rem, 9px); }
+}
+@media (orientation: landscape) and (width >= 32rem) {
+  #root .chain-rate[data-viz-mobile-frame] { max-height: calc(100svh - 68px) !important; scroll-margin-top: 60px; }
+}
+#root .chain-rate:not([data-viz-mobile-frame]) {
+  max-height: min(35rem, 100svh - min(8.5rem, 160px)) !important;
+}

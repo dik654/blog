@@ -302,3 +302,43 @@ html.js-enabled .product-figure > [data-viz-canvas] {
   .product-figure .product-controls [data-viz-mobile-controls] { margin-top: 0; }
   .product-figure .product-controls::before { display: none; }
 }
+
+/* 좁은 칸에서 숫자의 높이를 먼저 확보하고 입력과 중간값, 결과를 세 줄로 놓는다. */
+@container matrix (width < 12rem) {
+  .product-order button { line-height: 1.25; }
+  .product-order b { display: block; }
+  .product-board { --entry-size: 12cqi; font-size: min(1rem, 8cqi); }
+  .product-grid { padding: 1.5cqi; }
+  .product-board > span { line-height: 27cqi; }
+  .product-table { font-size: min(1rem, 9.5cqi); }
+  .product-equation { gap: .06em; font-size: min(.95rem, 10.8cqi); }
+  .product-equation b { min-width: 1.04em; }
+  .product-pair { gap: .23em; font-size: min(.78rem, 8.5cqi); }
+  .product-route { grid-template-columns: 1fr; line-height: 1.3; }
+  .product-route div { display: flex; justify-content: space-between; align-items: baseline; }
+  .product-route b { order: 2; margin: 0; line-height: 1.25; }
+  .product-route div + div::before { position: static; transform: none; order: 1; }
+  .product-working { min-height: 3.95rem; }
+}
+#multiplication:has(> .product-figure) { container: matrix-space / inline-size; }
+@container matrix-space (width < 14rem) or (440px < width < 26rem) {
+  /* 그림의 sm:max-h 제한이 큰 글씨에서 재생 단추를 자르지 않게 한다. */
+  @layer utilities {
+    #root .product-figure:has([data-viz-controls]) { max-height: none !important; }
+  }
+  html.js-enabled #root .product-figure:has([data-viz-controls]) {
+    height: auto !important;
+    > [data-viz-canvas] { min-height: min(max(65svh, 12rem), 100svh - 4rem) !important; padding-inline: 8px; }
+  }
+  @media (orientation: landscape) and (width >= 28rem) {
+    html.js-enabled #root .product-figure[data-viz-mobile-frame] > [data-viz-canvas] {
+      min-height: calc(100svh - 64px) !important; padding-top: 2px;
+    }
+    #root .product-figure[data-viz-mobile-frame] {
+      .product-order button { line-height: 1.15; }
+      .product-stage { --entry-size: max(1.25rem, 7.25cqi); }
+      .product-board { margin-block: 4px; }
+      .product-table { gap: 2px; }
+    }
+  }
+}

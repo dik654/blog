@@ -82,3 +82,20 @@
     grid-area: 3 / 2;
   }
 }
+
+#vectors:has(> .vector-addition) { container: vector-space / inline-size; }
+@container vector-space (width < 14rem) or (440px < width < 26rem) {
+  html.js-enabled #root .vector-addition:has([data-viz-controls]) {
+    height: auto !important; max-height: none !important;
+    > [data-viz-canvas] { max-height: calc(100svh - 4rem) !important; padding: 6px 8px 0; }
+    .addition-stages { column-gap: .4rem; }
+  }
+  @media (orientation: landscape) and (width >= 28rem) {
+    #root .vector-addition[data-viz-mobile-frame] > [data-viz-canvas] {
+      min-height: calc(100svh - 86px) !important;
+    }
+    #root .vector-addition[data-viz-mobile-frame] .addition-stages > :nth-child(2) {
+      align-self: start; position: sticky; top: 0;
+    }
+  }
+}
