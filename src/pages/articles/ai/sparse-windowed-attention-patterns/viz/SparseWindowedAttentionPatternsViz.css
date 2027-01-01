@@ -1,13 +1,15 @@
 /* 번호는 격자의 칸과 맞추되 작은 화면에서도 본문 글꼴로 읽는다. */
 .sparse-attention .mask-plot {
+  container: mask-plot / inline-size;
+  min-width: min(100%, 184px);
   width: min(100%, clamp(10rem, 36svh, 18rem));
   margin-inline: auto;
 }
 
 .sparse-attention .mask-indexed {
   display: grid;
-  grid-template-columns: 1rem repeat(10, minmax(0, 1fr));
-  grid-template-rows: 1rem repeat(10, minmax(0, 1fr));
+  grid-template-columns: 1.25em repeat(10, minmax(0, 1fr));
+  grid-template-rows: 1.25em repeat(10, minmax(0, 1fr));
   align-items: center;
   font-size: 0.75rem;
   line-height: 1;
@@ -24,6 +26,20 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* 번호와 칸의 중심을 맞추고, 두 격자의 범례가 같은 높이에서 시작하게 한다. */
+@container mask-plot (width < 12rem) {
+  #root .sparse-attention[data-viz] .mask-plot :is(.mask-indexed, .mask-layers) {
+    font-size: clamp(14px, 7.8cqi, .8rem);
+  }
+  .mask-layers { column-gap: 6px; line-height: 1.42; white-space: nowrap; }
+}
+
+@container article (width < 16rem) {
+  #root .sparse-attention[data-viz-mobile-frame] {
+    max-height: calc(100svh - 3.75rem) !important;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,3 +1,4 @@
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import SceneShell from "./SceneShell";
 
 // #window. 위치는 0부터 센다. 층마다 이동할 수 있는 거리와 실제 문맥에서 닿는 위치를 구분한다.
@@ -13,11 +14,13 @@ function scene(layers: number, includesSelf: boolean, note: string) {
   const first = Math.max(0, LAST - distance);
   return {
     label: `${includesSelf ? "창 " : ""}${layers}층`,
-    summary: `${format(stride)}×${layers}=${format(distance)}`,
+    summary: `${format(stride)} × ${layers} = ${format(distance)}`,
     note,
     stride,
     first,
-    distance,
+    calculation: first === 0
+      ? `${format(distance)} ≥ ${format(LAST)} → 0번`
+      : `${format(LAST)} − ${format(distance)} = ${format(first)}번`,
   };
 }
 
@@ -33,16 +36,13 @@ const SCENES = [
 
 // 전체 축에서는 일곱 칸이 한 픽셀보다 좁다. 첫 여덟 자리는 별도의 눈금으로 펼친다.
 function Reach({ active }: { active: number }) {
-  const { label, stride, distance, first } = SCENES[active];
-  const calculation = first === 0
-    ? `${format(distance)} ≥ ${format(LAST)} → 0번`
-    : `${format(LAST)} − ${format(distance)} = ${format(first)}번`;
+  const { label, stride, first, calculation } = SCENES[active];
   const front = first === 0 ? "앞 여덟 자리에 모두 닿는다."
     : first >= FRONT.length ? "앞 여덟 자리에는 닿지 않는다." : "앞 여덟 자리 중 7번에만 닿는다.";
   return (
     <div className="reach-range mx-auto w-full max-w-[30rem] text-sm leading-5 tabular-nums sm:text-base">
       <div role="img" aria-label={`${label}, 한 층에 과거로 ${format(stride)}칸. ${format(LAST)}번에서 ${format(first)}번까지 닿는다. 확대 범위는 0번부터 7번까지다.`}>
-        <div className="grid grid-cols-3 font-semibold text-[#42566a]">
+        <div className="reach-ticks grid grid-cols-3 font-semibold text-[#42566a]">
           <span>0번</span><span className="text-center">16,384</span><span className="text-right">32,767번</span>
         </div>
         <svg viewBox={`0 0 ${LAST} 22`} width="100%" height="22" className="overflow-visible" preserveAspectRatio="none" aria-hidden="true">
@@ -60,8 +60,12 @@ function Reach({ active }: { active: number }) {
             <line key={position} x1={position} x2={position} y1={0} y2={4} stroke="#42566a" strokeWidth={1} vectorEffect="non-scaling-stroke" />
           ))}
         </svg>
-        <div className="mt-1 text-center font-bold text-[#155e93]">{calculation}</div>
-        <div className="mt-2 flex items-center gap-2">
+        <StableSceneStack
+          active={active}
+          className="mt-1 text-center font-bold text-[#155e93]"
+          scenes={SCENES.map(item => item.calculation)}
+        />
+        <div className="reach-front mt-2 flex items-center gap-2">
           <span className="shrink-0 font-semibold">앞쪽 확대</span>
           <div className="grid min-w-0 flex-1 grid-cols-8 gap-px text-center">
             {FRONT.map(position => (

@@ -88,7 +88,7 @@ function IndexedGrid({ mask }: { mask: Mask }) {
 
 function Layers() {
   return (
-    <div className="grid grid-cols-2 gap-x-2 text-center text-xs font-semibold leading-5 sm:text-sm">
+    <div className="mask-layers grid grid-cols-2 gap-x-2 text-center text-xs font-semibold leading-5 sm:text-sm">
       <div>
         <span lang="en" className="block">Local</span>창 27칸
         <Grid mask="Window" />

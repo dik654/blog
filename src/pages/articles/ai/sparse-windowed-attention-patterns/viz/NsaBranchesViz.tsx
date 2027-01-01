@@ -44,7 +44,7 @@ function Branches({ active }: { active: number }) {
   const dim = (row: number) => active === row || active === 3 ? 1 : 0.5;
   return (
     <div data-step={active} className="nsa-branches mx-auto grid w-full max-w-[28rem] grid-cols-1 gap-2 text-sm leading-5 tabular-nums">
-      <div className="flex items-center gap-2">
+      <div className="nsa-detail flex items-center gap-2">
         <span className="shrink-0">앞 128개 확대</span>
         <svg className="h-6 min-w-0 flex-1" viewBox="0 0 128 22" preserveAspectRatio="none"
           role="img" aria-label="32토큰씩 16칸 간격으로 겹치는 압축 블록 7개">
@@ -56,7 +56,7 @@ function Branches({ active }: { active: number }) {
         </svg>
       </div>
       <div className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-2">
-        <div className="relative col-start-2 flex justify-between">
+        <div className="nsa-scale relative col-start-2 flex justify-between">
           <span>0</span>
           <span className="absolute font-semibold" style={{ right: `${100 * (1 - length / SEQ)}%` }}>{count}개</span>
           {length < SEQ && <span>4,096</span>}
@@ -64,7 +64,7 @@ function Branches({ active }: { active: number }) {
         <div aria-hidden="true" className="nsa-tracks grid grid-rows-3 items-center">
           {ROWS.map((row, i) => <b key={row} className={i === active ? "text-primary" : "font-normal"}>{row}</b>)}
         </div>
-        <svg viewBox={`0 0 ${xOf(SEQ)} 96`} className="nsa-tracks w-full" preserveAspectRatio="none" role="img"
+        <svg viewBox={`0 0 ${xOf(SEQ)} 96`} className="nsa-tracks" preserveAspectRatio="none" role="img"
           aria-label={`현재까지 ${count}토큰을 요약 ${summaries(length)}개로 압축한다. 선택 줄은 블록 0번과 ${end - 2}번, ${end - 1}번을 고정하고 점수로 13개를 더 고른다. 창은 최근 ${WINDOW}토큰이다.`}>
           {ROWS.map((row, i) => (
             <g key={row} transform={`translate(0 ${32 * i + 6})`}>

@@ -175,3 +175,9 @@ html.js-enabled .rolling-buffer > [data-viz-canvas] { container: rb-space / size
   .rolling-buffer[data-viz-mobile-frame] .rb-board { grid-area: 1 / 1 / 4 / 2; }
   #root .rolling-buffer[data-viz-mobile-frame] .rb-controls { grid-area: 3 / 2; padding-block: 0; }
 }
+
+/* 일곱 개의 입력과 네 저장 칸을 잇는 선이 있으므로 두 줄의 시작점을 맞춘다. */
+@container rb-space (width < 14rem) {
+  .rb-board { font-size: clamp(14px, 6.85cqi, .86rem); }
+  .rb-cell { margin-inline: .21em; }
+}
