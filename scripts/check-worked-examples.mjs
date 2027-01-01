@@ -12,7 +12,7 @@ const root = values.base.replace(/\/$/, "");
 const browser = await (values.webkit ? webkit : chromium).launch();
 const examples = [
   ["math-functions-composition", "overview", ".compose-live", 5],
-  ["math-functions-derivatives-gradients", "chain-rule", ".chain-live", 4],
+  ["math-functions-derivatives-gradients", "chain-rule", ".chain-live", 7],
   ["math-gradients-jacobians", "jacobian", ".jr-live", 4],
   ["tokenizer", "overview", ".token-process", 5],
   ["sparse-windowed-attention-patterns", "problem", ".mask-stages", 4],
@@ -24,6 +24,7 @@ const examples = [
   ["math-gradients-jacobians", "gradient-direction", ".gp-live", 4],
   ["tokenizer", "viterbi", ".viterbi-live", 5],
   ["sparse-windowed-attention-patterns", "rolling-buffer", ".rb-live", 7],
+  ["sparse-windowed-attention-patterns", "boundary", ".nsa-branches", 4],
 ];
 const sizes = [[320, 568], [568, 320], [390, 800], [640, 800], [1024, 600], [1440, 900]];
 
@@ -83,16 +84,64 @@ try {
     });
   }
 
+  // SVG는 HTML의 scrollWidth에 나타나지 않는다. 최종 위치에서 숫자끼리 겹치거나
+  // 축과 치수가 그림 경계에 잘리는지 실제 글꼴로 확인한다.
+  async function checkLabels(board, selector, i) {
+    const errors = await board.evaluate(zone => {
+      const issues = [];
+      for (const svg of zone.querySelectorAll("svg")) {
+        const frame = svg.getBoundingClientRect();
+        const seen = [];
+        for (const text of svg.querySelectorAll("text")) {
+          if (!text.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+          const box = text.getBoundingClientRect();
+          if (!box.width || !box.height) continue;
+          const margin = Math.min(box.left - frame.left, frame.right - box.right, box.top - frame.top, frame.bottom - box.bottom);
+          if (margin < -1) issues.push({ text: text.textContent, margin });
+          for (const [label, r] of seen) {
+            const dx = Math.min(box.right, r.right) - Math.max(box.left, r.left);
+            const dy = Math.min(box.bottom, r.bottom) - Math.max(box.top, r.top);
+            if (dx > .5 && dy > .5) issues.push({ label, other: text.textContent, dx, dy });
+          }
+          seen.push([text.textContent, box]);
+        }
+      }
+      return issues;
+    });
+    assert.deepEqual(errors, [], selector + " " + (i + 1) + " " + JSON.stringify(errors));
+  }
+
   // 각 장면에서 아직 계산하지 않은 칸과 이미 구한 칸을 따로 확인한다.
   async function verify(board, selector, i) {
     const read = query => board.locator(query).evaluateAll(nodes => nodes.map(n => n.innerText.trim()));
+    if (selector === ".chain-live" || selector === ".addition-stages") await checkLabels(board, selector, i);
     if (selector === ".compose-live") {
       const values = [2, 7, 49, 2, 4, 13].map((n, k) => i >= [0, 1, 2, 0, 3, 4][k] ? String(n) : "");
       assert.deepEqual(await read(".compose-value"), values);
     } else if (selector === ".chain-live") {
-      assert.deepEqual(await read("tbody td"), ["2", "7", "49", "2.01", i ? "7.03" : "?", i === 3 ? "49.4209" : "?"]);
-      if (i === 3) assert.match(await board.locator(".visible .chain-actual").innerText(), /0\.4209/);
+      const table = board.locator(".chain-values");
+      const square = board.locator(".chain-square");
+      assert.equal(await table.isVisible(), i < 4);
+      assert.equal(await square.isVisible(), i >= 4);
+      if (i < 4) {
+        assert.deepEqual(await read("tbody td"), ["2", "7", "49", "2.01", i ? "7.03" : "?", i === 3 ? "49.4209" : "?"]);
+        if (i === 3) assert.match(await board.locator(".visible .chain-actual").innerText(), /0\.4209/);
+      } else {
+        const corner = square.locator("[data-corner]");
+        assert.equal(await corner.getAttribute("data-corner"), i === 4 ? "open" : "filled");
+        const [base, band, zoom] = await square.evaluate(svg => [
+          svg.querySelector("rect").width.baseVal.value,
+          svg.querySelector("rect.chain-top").height.baseVal.value,
+          svg.querySelector("[data-corner] rect").width.baseVal.value,
+        ]);
+        assert.ok(Math.abs(band / base - 0.03 / 7) < 1e-6);
+        assert.ok(Math.abs(zoom / band - 100) < 1e-4);
+        const answer = ["0.21 + 0.21 = 0.42", "0.03 × 0.03 = 0.0009", "7.03² = 49.4209"];
+        assert.ok((await board.locator(".visible .chain-result").innerText()).includes(answer[i - 4]));
+      }
     } else if (selector === ".jr-live") {
+      assert.equal(await board.getByRole("table").count(), 2);
+      assert.equal(await board.getByRole("row").count(), 6);
       const outputs = await read(".jr-outputs .jr-slot:not([data-empty]) b");
       assert.deepEqual(outputs, [[], ["4.99"], ["4.99", "5.99"], ["4.99", "4.99", "5.99", "5.9898"]][i]);
       if (i === 3) assert.match(await board.locator("[data-jacobian-cue=residual]").innerText(), /−0\.0002/);
@@ -106,6 +155,18 @@ try {
       assert.equal(Number(left), x);
       const first = await read(".grid-cols-8 span.font-bold");
       assert.deepEqual(first, Array.from({ length: 8 }, (_, k) => k).filter(k => k >= x).map(String));
+    } else if (selector === ".nsa-branches") {
+      const end = i === 3 ? 40 : 64;
+      assert.equal(await board.locator("[data-nsa-summary]").count(), 7);
+      assert.equal(await board.locator('[data-block-kind="score"]').count(), 13);
+      const chosen = await board.locator("[data-block-kind]").evaluateAll(blocks =>
+        blocks.map(b => [b.dataset.blockKind, Array.from(b.parentElement.children).indexOf(b)]));
+      assert.equal(chosen.length, 16);
+      assert.deepEqual(chosen.filter(([kind]) => kind === "fixed").map(([, j]) => j), [0, end - 2, end - 1]);
+      assert.ok(chosen.every(([, j]) => j < end));
+      const window = board.locator("[data-window]");
+      assert.equal(Number(await window.getAttribute("x")), (end - 8) * 5);
+      assert.equal(Number(await window.getAttribute("width")), 8 * 5);
     } else if (selector === ".kv-lengths") {
       const widths = await board.locator(".kv-track > div").evaluateAll(rows =>
         rows.map(row => row.getBoundingClientRect().width / row.parentElement.getBoundingClientRect().width));
@@ -152,6 +213,7 @@ try {
       assert.deepEqual(await read("[aria-current=step]"), [String(i % 4)]);
       if (i === 4) assert.deepEqual(await read("[data-trace]"), ["0"]);
     } else if (selector === ".rb-live") {
+      if (i === 6) await board.getByRole("img", { name: /4, 5, 6, 3.*3, 4, 5, 6/ }).waitFor({ timeout: 3000 });
       const slots = Array(4).fill("빈칸");
       for (let token = 0; token <= i; token++) slots[token % 4] = String(token);
       assert.deepEqual(await read("[data-store] b span:last-child"), slots);
@@ -199,12 +261,32 @@ try {
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
       await render();
+      if (selector === ".addition-stages") {
+        // 절 머리에 들어가 첫 Tab을 누르면 바로 보이는 장면 단추에 도착해야 한다.
+        const player = page.locator("#root #vectors [data-section-player]").first();
+        await player.focus();
+        await render();
+        await page.keyboard.press("Tab");
+        await render();
+        const focused = await player.evaluate(el => {
+          const button = document.activeElement;
+          if (!el.contains(button) || !button.matches("[data-viz-controls] button")) return false;
+          const r = button.getBoundingClientRect();
+          return r.height > 0 && r.top >= (document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0) - 1 &&
+            r.bottom <= innerHeight + 1 && button.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        });
+        assert.ok(focused, "절의 첫 단추 " + width + "×" + height);
+      }
       if (expected.has(slug) && !seen.has(slug)) {
         const lines = await page.locator("#root [data-formula-operation] > [data-formula-calculation]").evaluateAll(items =>
           items.map(p => p.clientHeight && p.scrollWidth - p.clientWidth <= 1 ? p.innerText.trim() : null),
         );
         assert.deepEqual(lines, expected.get(slug), slug + " " + width);
       }
+      // Tab으로 다른 그림을 본 뒤에는 계산판으로 초점을 돌려놓는다.
+      // 브라우저가 초점을 따라 스크롤한 뒤 제목을 맞춰, 같은 판에서 단계만 비교한다.
+      await group.focus();
+      await render();
       await heading.evaluate(el => {
         const inset = (document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0) + 12;
         window.scrollBy({ top: (el.querySelector("h2") ?? el).getBoundingClientRect().top - inset, behavior: "instant" });

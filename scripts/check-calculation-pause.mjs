@@ -24,6 +24,7 @@ const examples = [
   ["math-gradients-jacobians", "gradient-direction", ".gp-live"],
   ["tokenizer", "viterbi", ".viterbi-live"],
   ["sparse-windowed-attention-patterns", "rolling-buffer", ".rb-live"],
+  ["sparse-windowed-attention-patterns", "boundary", ".nsa-branches"],
 ];
 try {
   const page = await browser.newPage({
@@ -92,6 +93,31 @@ try {
     await group.press("ArrowLeft");
     const steps = group.locator("[data-viz-desktop-controls] button[aria-pressed]");
     assert.equal(await steps.first().getAttribute("aria-pressed"), "true");
+    // 가로로 돌리면 일부 그림의 바깥 틀이 display: contents가 된다.
+    // 화면에 남아 있는 계산이 실제로 다음 단계까지 재생되는지 터치로 확인한다.
+    const center = () => group.evaluate(async el => {
+      await document.fonts.ready;
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+    });
+    await page.setViewportSize({ width: 568, height: 320 });
+    await center();
+    await play.tap();
+    await page.waitForFunction(b => b.getAttribute("aria-pressed") === "true",
+      await steps.nth(1).elementHandle(), { timeout: 15000 });
+    assert.equal(await play.getAttribute("aria-label"), "일시정지", selector);
+    // 회전하면서 계산이 화면 밖으로 밀리면 멈출 수 있다. 같은 위치에서 이어 볼 수 있어야 한다.
+    await page.setViewportSize({ width: 390, height: 800 });
+    await center();
+    assert.equal(await steps.nth(1).getAttribute("aria-pressed"), "true", selector);
+    if (await play.getAttribute("aria-label") !== "일시정지") await play.tap();
+    await page.waitForFunction(b => b.getAttribute("aria-pressed") === "true",
+      await steps.nth(2).elementHandle(), { timeout: 15000 });
+    await play.tap();
+    await group.press("ArrowLeft");
+    await group.press("ArrowLeft");
+    assert.equal(await steps.first().getAttribute("aria-pressed"), "true", selector);
     if (selector === ".token-process") {
       const prompts = group.locator("[data-pipeline-stages] [data-pending]");
       const answer = "[1, 10, 20, 30, 2]";
@@ -121,11 +147,13 @@ try {
         await new Promise(requestAnimationFrame);
       }
       const alpha = s => root.querySelector(s) && +getComputedStyle(root.querySelector(s)).opacity;
-      return { playing: button.getAttribute("aria-label"), base: alpha(".chain-values tbody tr:first-child td:last-child"),
+      const original = root.querySelector(".chain-live [data-original-area]");
+      return { playing: button.getAttribute("aria-label"),
+        base: original?.textContent === "49" && original.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }),
         sequence: alpha("[data-pipeline-stages] output"), end: alpha(".token-end:last-child") };
     }, last);
     assert.equal(arrival.playing, "일시정지");
-    if (selector === ".chain-live") assert.equal(arrival.base, 1);
+    if (selector === ".chain-live") assert.equal(arrival.base, true);
     else assert.ok(arrival.sequence === 0 && arrival.end === 0);
     await page.waitForFunction(el => el.getAttribute("aria-label") !== "일시정지", await play.elementHandle());
     assert.equal(await steps.last().getAttribute("aria-pressed"), "true");
