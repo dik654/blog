@@ -16,6 +16,7 @@ const BY_DOMAIN: Record<DomainSlug, Legend> = {
 };
 
 export function pulseLegend(category?: string): Legend {
+  if (category === "ai") return { request: "입력·요청", payload: "전달되는 값" };
   if (category === "isms-aml") return { request: "확인 순서", payload: "대조할 기록" };
   if (category === "p2p") return { request: "요청", payload: "받은 조각" };
   if (category === "blockchain") return { request: "읽는 순서", payload: "확인할 값" };

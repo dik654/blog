@@ -2,7 +2,7 @@ import { Fragment, useEffect, useId, useImperativeHandle, useLayoutEffect, useMe
 import { useParams } from "react-router-dom";
 import { useReadingPath } from "./useReadingPath.ts";
 import { pulseLegend } from "./short-explainer-legend.ts";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
@@ -221,6 +221,12 @@ function Diagram({
           />
         );
       })}
+      {/* 계속 강조할 칸은 모서리로, 읽는 중인 칸은 아래 선으로 구별한다. */}
+      {layout.nodes.map(node => node.highlighted && (
+        <path key={node.id} data-emphasis={node.id} aria-hidden="true"
+          d={`M${node.x},${node.y + 7}a7,7 0 0 1 7,-7h2l-9,9Z`}
+          fill={COLOR.accent} />
+      ))}
       {path && animate && layout.nodes.map(node => (
         <line key={node.id} data-reading={node.id} aria-hidden="true" opacity={0}
           x1={node.x + 10} x2={node.x + node.w - 10}
@@ -536,7 +542,7 @@ function showKeyboardScene({ currentTarget, target }: FocusEvent<HTMLDivElement>
       return;
     }
     // 화면이 짧을수록 위치, 질문, 그림 순으로 시작점을 낮춘다.
-    const position = currentTarget.closest("[data-article-head]");
+    const position = currentTarget.closest("[data-article-head], [data-book-position]");
     for (const start of [position, currentTarget, image]) {
       if (!start) continue;
       const distance = Math.ceil(header + 2 - start.getBoundingClientRect().top);
@@ -577,16 +583,16 @@ export default function ShortExplainer({
 }) {
   const articlePlayer = articleHead && !showZoomPath;
   const sectionPlayer = !articleHead && bookTargets == null;
-  const inlineControls = articlePlayer || bookTargets != null || sectionPlayer;
+  // 장 그림을 글 머리에 펼친 경우에만 번호가 참조 단추와 같은 줄에 있다.
+  const positionPlayer = articleHead && showZoomPath && bookTargets == null;
+  const inlineControls = !positionPlayer;
   const { layouts, height } = useMemo(
     () => layoutShortScenes(spec.scenes.map((item) => item.diagram), articlePlayer),
     [spec.scenes, articlePlayer],
   );
   const durations = spec.scenes.map(sceneDurationMs);
-  const [interval, setIntervalMs] = useState(durations[0]);
-  const scene = useAnimatedScenes(spec.scenes.length, interval, { loop: false, initialActive: initialScene, scenesStacked: true });
+  const scene = useAnimatedScenes(spec.scenes.length, durations, { loop: false, initialActive: initialScene, scenesStacked: true });
   const { active, playing, reducedMotion, setPlaying, setActive } = scene;
-  const prefersReduced = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { amount: 0.2 });
   const startedRef = useRef(false);
@@ -599,12 +605,6 @@ export default function ShortExplainer({
   }), [setPlaying, setActive]);
   const [speak, setSpeak] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
-
-  useEffect(() => {
-    setIntervalMs(durations[active]);
-    // durations는 spec에서 매번 같은 값으로 계산됩니다.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active]);
 
   useLayoutEffect(() => {
     onSceneChange?.(active);
@@ -623,16 +623,16 @@ export default function ShortExplainer({
     }
   }, [spec, articleHead]);
 
-  // 처음 화면 안으로 들어올 때 한 번만 자동 재생합니다. 사용자가 멈춘 뒤에는 다시 켜지 않습니다.
+  // 처음 나타날 때 동작 줄이기가 켜져 있었다면 설정을 바꿔도 직접 재생할 때까지 기다린다.
   useEffect(() => {
-    if (!autoPlay || startedRef.current || !inView || reducedMotion || prefersReduced) return;
+    if (!autoPlay || startedRef.current || !inView) return;
     startedRef.current = true;
-    setPlaying(true);
-  }, [autoPlay, inView, reducedMotion, prefersReduced, setPlaying]);
+    if (!reducedMotion) setPlaying(true);
+  }, [autoPlay, inView, reducedMotion, setPlaying]);
 
   useSpeech(speak && speechSupported, spec.scenes[active].narration);
 
-  const animate = inView && !reducedMotion && !prefersReduced;
+  const animate = inView && !reducedMotion;
   const refCode = shortSceneRef(spec.id, active);
   // Linux에서 같은 자릿수인 1과 2도 폭이 달라질 수 있다. 두 곳에서 쓸 번호의 폭을
   // 마지막 번호의 자릿수로 고정해 1→2와 9→10 모두에서 도구 줄이 접히지 않게 한다.
@@ -694,13 +694,14 @@ export default function ShortExplainer({
         <div
           ref={rootRef}
           data-article-player={articlePlayer ? "" : undefined}
+          data-position-player={positionPlayer ? "" : undefined}
           data-section-player={sectionPlayer ? "" : undefined}
           data-inline-controls={inlineControls ? "" : undefined}
           data-book-player={bookTargets != null ? "" : undefined}
           id={scene.playbackId}
           role="group"
           tabIndex={0}
-          onFocus={articlePlayer || sectionPlayer ? showKeyboardScene : undefined}
+          onFocus={articlePlayer || positionPlayer || sectionPlayer ? showKeyboardScene : undefined}
           onKeyDown={scene.onKeyDown}
           aria-label={`쇼츠형 설명: ${spec.question}`}
           className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
@@ -721,7 +722,7 @@ export default function ShortExplainer({
               </p>
               {!articleHead && speechButton}
             </div>
-            <div data-article-progress={inlineControls ? "" : undefined} className="flex items-center gap-1" aria-hidden={!inlineControls}>
+            <div data-article-progress="" className="flex items-center gap-1">
               {inlineControls && count}
               {spec.scenes.map((_, i) => (
                 <div key={i} className="h-1 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: "#1e293b" }}>
@@ -734,7 +735,7 @@ export default function ShortExplainer({
                         style={{ backgroundColor: COLOR.accent }}
                         initial={{ width: "0%" }}
                         animate={{ width: "100%" }}
-                        transition={{ duration: interval / 1000, ease: "linear" }}
+                        transition={{ duration: durations[active] / 1000, ease: "linear" }}
                       />
                     ) : (
                       <div className="h-full w-full" style={{ backgroundColor: COLOR.accent, opacity: 0.7 }} />

@@ -57,7 +57,7 @@ function measureNaturalStage(root: HTMLElement, controls: HTMLElement) {
 
 export function useAnimatedScenes(
   length: number,
-  intervalMs = 2400,
+  interval: number | readonly number[] = 2400,
   options: {
     loop?: boolean;
     autoPlay?: boolean;
@@ -79,6 +79,8 @@ export function useAnimatedScenes(
   const [active, setActiveState] = useState(() =>
     Math.max(0, Math.min(length - 1, options.initialActive ?? 0)),
   );
+  // 시간과 진행 막대가 같은 장면을 보도록, 새 장면을 그리는 시점에 재생 시간을 고른다.
+  const intervalMs = typeof interval === "number" ? interval : (interval[active] ?? 2400);
   const [playing, setPlayingState] = useState(autoPlay);
   const [reducedMotion, setReducedMotion] = useState(false);
   const generatedPlaybackId = useId();
