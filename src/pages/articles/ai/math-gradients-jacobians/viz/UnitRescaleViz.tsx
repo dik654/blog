@@ -53,7 +53,7 @@ export default function UnitRescaleViz() {
       render={(index) => {
         const scene = SCENES[index];
         return (
-          <div className="min-w-0">
+          <div className="ur-scale min-w-0">
             <Ruler name="x" start="2" end="2.01" active={scene.activeRuler !== "z"} />
             <Ruler name="z" start="200" end="201" active={scene.activeRuler !== "x"} />
             <div className="mt-3 min-h-[5.75rem] space-y-2">

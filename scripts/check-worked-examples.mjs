@@ -80,7 +80,19 @@ try {
         const r = b.getBoundingClientRect();
         return [r.left, r.top, r.right, r.bottom];
       });
-      return { covered, overflow, selected, rects };
+      // 값이 바뀌어도 길이를 읽는 기준은 그대로여야 한다.
+      const axes = [...g.querySelectorAll(".kv-track, .reach-range svg, svg.nsa-tracks")].map(axis => {
+        const r = axis.getBoundingClientRect();
+        return [r.left, r.top, r.right, r.bottom];
+      });
+      const names = [...g.querySelectorAll("div.nsa-tracks b")];
+      const lanes = g.querySelectorAll("svg.nsa-tracks > g > rect:first-child");
+      const centers = names.map((name, index) => {
+        const a = name.getBoundingClientRect();
+        const b = lanes[index]?.getBoundingClientRect();
+        return b ? Math.abs(a.top + a.height / 2 - b.top - b.height / 2) : Infinity;
+      });
+      return { covered, overflow, selected, rects, axes, centers };
     });
   }
 
@@ -109,6 +121,29 @@ try {
       return issues;
     });
     assert.deepEqual(errors, [], selector + " " + (i + 1) + " " + JSON.stringify(errors));
+  }
+
+  // 현재까지 읽은 토큰 수의 오른쪽 끝이 경계 표시와 맞아야 한다.
+  // 글자를 확대해 숫자만 같은 줄에서 겹치는 경우는 그림 전체 너비로 알 수 없다.
+  async function checkScale(board, i) {
+    const scale = await board.evaluate(zone => {
+      const right = zone.querySelector("svg.nsa-tracks > path").getBoundingClientRect().right;
+      const spans = [...zone.querySelectorAll(".nsa-scale > span")];
+      const rects = spans.map(span => {
+        const range = document.createRange();
+        range.selectNodeContents(span);
+        return range.getBoundingClientRect();
+      });
+      const bounds = zone.getBoundingClientRect();
+      const clear = rects.every((a, j) =>
+        a.width > 0 && a.left >= bounds.left - 1 && a.right <= bounds.right + 1 &&
+        rects.slice(0, j).every(b =>
+          Math.min(a.right, b.right) - Math.max(a.left, b.left) <= .5 ||
+          Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) <= .5));
+      return { clear, offset: Math.abs(right - spans[1].getBoundingClientRect().right), labels: spans.map(n => n.textContent) };
+    });
+    assert.deepEqual(scale.labels, i === 3 ? ["0", "2,560개", "4,096"] : ["0", "4,096개"]);
+    assert.ok(scale.clear && scale.offset < 1, "토큰 수 눈금 " + JSON.stringify(scale));
   }
 
   // 각 장면에서 아직 계산하지 않은 칸과 이미 구한 칸을 따로 확인한다.
@@ -156,6 +191,7 @@ try {
       const first = await read(".grid-cols-8 span.font-bold");
       assert.deepEqual(first, Array.from({ length: 8 }, (_, k) => k).filter(k => k >= x).map(String));
     } else if (selector === ".nsa-branches") {
+      await checkScale(board, i);
       const end = i === 3 ? 40 : 64;
       assert.equal(await board.locator("[data-nsa-summary]").count(), 7);
       assert.equal(await board.locator('[data-block-kind="score"]').count(), 13);
@@ -300,11 +336,43 @@ try {
         const label = [slug, width, height, i + 1].join(" ");
         assert.equal(s.selected, i, label);
         assert.ok(s.overflow <= 2 && !s.covered && s.rects.length >= 3, label + " " + JSON.stringify(s));
-        origin ??= s.rects.flat();
-        assert.equal(s.rects.flat().length, origin.length);
-        assert.ok(s.rects.flat().every((n, k) => Math.abs(n - origin[k]) < 2), label);
+        const expectedAxes = selector === ".kv-lengths" ? 30 : [".reach-range", ".nsa-branches"].includes(selector) ? 1 : 0;
+        assert.equal(s.axes.length, expectedAxes, label);
+        assert.ok(s.axes.every(([x, y, right, bottom]) => right > x && bottom > y), label + " 눈금 크기");
+        assert.equal(s.centers.length, selector === ".nsa-branches" ? 3 : 0, label);
+        assert.ok(s.centers.every(d => d < 2), label + " 줄 이름과 도표의 중심 " + s.centers.join(", "));
+        const fixed = [...s.rects, ...s.axes].flat();
+        origin ??= fixed;
+        assert.equal(fixed.length, origin.length);
+        const shift = Math.max(...fixed.map((n, k) => Math.abs(n - origin[k])));
+        assert.ok(shift < 2, label + " 단추 또는 눈금 이동 " + shift + "px");
         assert.ok(s.rects.every(([x, y, right, bottom]) => x >= -1 && y >= -1 && right <= width + 1 && bottom <= height + 1), label);
         await verify(board, selector, i);
+        if (width === 320 && i === count - 1) {
+          // 글자를 키운 뒤 읽던 줄에서 앞뒤로 한 걸음씩 움직인다.
+          await group.focus();
+          const zoom = await page.addStyleTag({ content: "html { font-size: 36px !important }" });
+          await render();
+          if (selector === ".nsa-branches") await checkScale(board, i);
+          const canvas = group.locator("xpath=ancestor::figure[1]").locator(":scope > [data-viz-canvas]");
+          // 글자의 폭은 SVG와 달리 화면 바깥으로 새어도 본문 너비가 늘지 않을 수 있다.
+          const overflow = await canvas.evaluate(el => Math.max(
+            el.scrollWidth - el.clientWidth, document.documentElement.scrollWidth - innerWidth,
+          ));
+          assert.ok(overflow <= 2, label + " 확대 시 가로 넘침 " + overflow + "px");
+          await canvas.evaluate(el => { el.scrollTop = Math.floor((el.scrollHeight - el.clientHeight) / 2); });
+          await render();
+          const start = await canvas.evaluate(el => el.scrollTop);
+          if (selector === ".nsa-branches") assert.ok(start > 0, label + " 확대 시 안쪽 스크롤");
+          for (const [key, step] of [["ArrowLeft", i - 1], ["ArrowRight", i]]) {
+            await page.keyboard.press(key);
+            await render();
+            assert.equal((await positions(group)).selected, step, label + " " + key);
+            assert.equal(await canvas.evaluate(el => el.scrollTop), start, label + " 확대 시 읽던 위치");
+          }
+          await zoom.evaluate(node => node.remove());
+          await render();
+        }
       }
       for (let i = 1; i < count; i++) await group.press("ArrowLeft");
       await render();

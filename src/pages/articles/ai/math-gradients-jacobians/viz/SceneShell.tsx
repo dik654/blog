@@ -26,7 +26,7 @@ export default function SceneShell({
   note?: string;
   ariaLabel: string;
   scenes: readonly ShellScene[];
-  render: (index: number) => ReactNode;
+  render: (index: number, stop: () => void) => ReactNode;
 }) {
   const scenes = useAnimatedScenes(items.length, 4600);
   const labels = items.map((item) => item.label);
@@ -56,7 +56,7 @@ export default function SceneShell({
           className="mt-4"
           scenes={items.map((item, index) => (
             <div key={item.label} className="min-w-0">
-              {render(index)}
+              {render(index, () => scenes.setActive(index))}
             </div>
           ))}
         />

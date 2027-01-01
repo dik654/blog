@@ -220,3 +220,12 @@
   .gp-figure[data-viz-mobile-frame] .gp-plane { width: min(100%, 100cqb - 1rem); }
   .gp-product, .gp-normal { padding-top: .08em; }
 }
+
+/* 음수와 양수의 끝 눈금이 0에 닿을 때에는 변화율을 위에 둔다. */
+@container gp-space (width < 8rem) {
+  .gp-meter { grid-template-columns: 1fr; gap: 0; padding-inline: .9em; text-align: center; }
+}
+@container gp-space (width < 25rem) and (height < 13rem) {
+  #root .gp-figure[data-viz-mobile-frame] .gp-plane { width: min(100%, max(100px, 100cqb - 80px)); }
+  #root .gp-figure:not([data-viz-mobile-frame]) .gp-plane { max-width: max(128px, 100cqb - 6.9rem); }
+}
