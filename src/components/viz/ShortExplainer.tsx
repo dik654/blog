@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode, type Ref } from "react";
 import { useParams } from "react-router-dom";
+import { useReadingPath } from "./useReadingPath.ts";
 import { pulseLegend } from "./short-explainer-legend.ts";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
@@ -156,6 +157,8 @@ function Diagram({
   animate,
   active,
   zoomEnter,
+  playing,
+  pathDuration,
   title,
 }: {
   diagram: ShortDiagram;
@@ -165,8 +168,11 @@ function Diagram({
   active: boolean;
   /** 앞 장면과 확대 경로가 달라 이번 장면에서 확대해 들어가는가 */
   zoomEnter: boolean;
+  playing: boolean;
+  pathDuration?: number;
   title: string;
 }) {
+  const { ref, path } = useReadingPath(diagram, layout, active, animate, playing, pathDuration);
   const markerId = useId().replace(/:/g, "");
   const { view } = layout;
   const zoom = diagram.zoom;
@@ -191,6 +197,12 @@ function Diagram({
           markerStart={line.arrowStart ? `url(#${markerId}-s)` : undefined}
         />
       ))}
+      {path && animate && layout.lines.map((line, i) => (
+        <line key={i} data-trace="" aria-hidden="true" opacity={0}
+          x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2}
+          stroke="#edf6ff" strokeWidth={1.25}
+          strokeDasharray={Math.hypot(line.x2 - line.x1, line.y2 - line.y1)} />
+      ))}
       {layout.nodes.map((node) => {
         const stroke = node.highlighted ? COLOR.accent : TONE_STROKE[node.tone];
         return (
@@ -205,10 +217,16 @@ function Diagram({
             rx={7}
             fill={node.tone === "muted" ? "#0d1626" : COLOR.node}
             stroke={stroke}
-            strokeWidth={node.highlighted ? 1.5 : 1}
+            strokeWidth={node.highlighted ? 1.25 : 1}
           />
         );
       })}
+      {path && animate && layout.nodes.map(node => (
+        <line key={node.id} data-reading={node.id} aria-hidden="true" opacity={0}
+          x1={node.x + 10} x2={node.x + node.w - 10}
+          y1={node.y + node.h - 3.5} y2={node.y + node.h - 3.5}
+          stroke="#edf6ff" strokeWidth={1.25} strokeDasharray={node.w - 20} />
+      ))}
       {layout.texts.map((text, index) => (
         <text
           key={`t${index}`}
@@ -226,13 +244,14 @@ function Diagram({
         </text>
       ))}
       {layout.pulses.map((pulse, index) => (
-        <Pulse key={`p${index}`} {...pulse} animate={animate} />
+        <Pulse key={`p${index}`} {...pulse} animate={animate && !path && playing} />
       ))}
     </>
   );
 
   return (
     <svg
+      ref={ref}
       viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
       role="img"
       aria-label={title}
@@ -297,6 +316,8 @@ function SceneCard({
   index,
   animate,
   active,
+  playing,
+  pathDuration,
   legendKinds,
   hasZoom,
   zoomEnter,
@@ -313,6 +334,8 @@ function SceneCard({
   index: number;
   animate: boolean;
   active: boolean;
+  playing: boolean;
+  pathDuration?: number;
   legendKinds: ReadonlySet<ShortPulseKind>;
   hasZoom: boolean;
 }) {
@@ -324,6 +347,8 @@ function SceneCard({
       stageHeight={stageHeight}
       animate={animate}
       active={active}
+      playing={playing}
+      pathDuration={pathDuration}
       zoomEnter={zoomEnter}
       title={`${spec.question} — 장면 ${index + 1}: ${scene.title}`}
     />
@@ -730,6 +755,8 @@ export default function ShortExplainer({
                   index={i}
                   active={i === active}
                   animate={animate && i === active}
+                  playing={playing && i === active}
+                  pathDuration={articlePlayer ? durations[i] : undefined}
                   legendKinds={legendKinds}
                   hasZoom={hasZoom}
                   articleHead={articleHead}
