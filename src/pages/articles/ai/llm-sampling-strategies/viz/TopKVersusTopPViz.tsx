@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #top-p — 같은 top-k=2, top-p=0.8 을 T=0.5·원본·T=2 분포에 적용.
+ * 본문 대응: #top-p — 같은 top-k=2, top-p=0.8 을 T=0.5·T=1(원본)·T=2 분포에 적용.
  * 누적: T=0.5 [0.769, 0.892, …] → p 2개 · 원본 [0.50, 0.70, 0.85, …] → 3개 · T=2 [0.340, 0.555, 0.741, 0.893, …] → 4개.
  * Top-k=2 는 세 분포 모두 A·B.
  */
@@ -21,9 +21,9 @@ const fmtSum = (value: number) => value.toFixed(3).replace(/0$/, "");
 const keptByP = (dist: readonly number[]) => cumulative(dist).findIndex((sum) => sum >= P - 1e-9) + 1;
 
 const SCENES = [
-  { label: "T=0.5 · 뾰족", summary: "top-k 2개 · top-p 2개", note: "A+B=0.892가 이미 0.8을 넘어 top-p도 B에서 멈춘다. 뾰족한 분포에서는 두 규칙이 같은 A·B를 남긴다." },
-  { label: "원본", summary: "top-k 2개 · top-p 3개", note: "A+B=0.70은 0.8에 못 미쳐 top-p는 C까지 더한 0.85에서 멈춘다. Top-k=2는 C(0.15)가 B(0.20)와 큰 차이가 없어도 버린다." },
-  { label: "T=2 · 평평", summary: "top-k 2개 · top-p 4개", note: "평평해진 분포에서는 A+B+C=0.741로도 부족해 top-p가 D까지 더한 0.893에서 멈춘다. Top-k=2는 여전히 A·B만 남긴다." },
+  { label: "T=0.5 · 뾰족", summary: "top-k 2개 · top-p 2개", note: "온도 절에서 구한 T=0.5 분포를 넘겨받는다. A+B=0.892가 이미 0.8을 넘어 top-p도 B에서 멈춘다. 뾰족한 분포에서는 두 규칙이 같은 A·B를 남긴다." },
+  { label: "T=1 · 원본", summary: "top-k 2개 · top-p 3개", note: "막대를 T=1인 원본 분포로 바꿔도 top-k 줄은 A·B 두 칸만 색칠한다. Top-p 줄은 A+B=0.70이 0.8에 못 미쳐 C 칸까지 색칠하고 0.85에서 멈춘다. Top-k=2는 C(0.15)가 B(0.20)와 큰 차이가 없어도 버린다." },
+  { label: "T=2 · 평평", summary: "top-k 2개 · top-p 4개", note: "온도 절에서 구한 T=2 분포로 바꾸면 A+B+C=0.741로도 부족해 top-p 줄이 D 칸까지 색칠하고 0.893에서 멈춘다. Top-k=2는 여전히 A·B만 남긴다." },
 ] as const;
 
 const VW = 360;
@@ -79,7 +79,7 @@ export default function TopKVersusTopPViz() {
       eyebrow="Top-k · top-p · 분포 모양"
       title="Top-k=2는 늘 2개, top-p=0.8은 분포 모양에 따라 2·3·4개를 남긴다"
       description="확률이 큰 토큰부터 나란히 놓았다. 막대 전체는 확률 1이고 칸 너비는 각 토큰의 확률이다. 색칠한 칸은 남기고 점선 칸은 버린다. 세로선에서 누적 확률을 읽는다."
-      ariaLabel="T=0.5, 원본, T=2 분포에 top-k=2와 top-p=0.8을 적용했을 때 남는 토큰 수 비교"
+      ariaLabel="T=0.5, T=1(원본), T=2 분포에 top-k=2와 top-p=0.8을 적용했을 때 남는 토큰 수 비교"
       scenes={SCENES}
       render={(active) => {
         const dist = DISTS[active];

@@ -3,11 +3,11 @@ import type { ShortExplainerSpec, ShortNode } from "@/components/viz/short-expla
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 본문 대응: #top-k. 원본 분포 [0.50, 0.20, 0.15, 0.10, 0.05]에 k=2를 적용하면 합 0.7로 나눠 A=0.714, B=0.286이다.
+ * 본문 대응: #top-k. T=1인 원본 분포 [0.50, 0.20, 0.15, 0.10, 0.05]에 k=2를 적용하면 합 0.7로 나눠 A=0.714, B=0.286이다.
  * 격자: 왼쪽 열 [분포 | 버린 것 | 결과], 오른쪽 열 [자르기 | 남긴 것 | 재정규화].
  */
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
-const DIST = N("dist", "분포", "A 0.50 … E 0.05", C[0], R[0]);
+const DIST = N("dist", "분포", "T=1, A~E 확률", C[0], R[0]);
 const CUT = N("cut", "top-k", "k=2 고정", C[1], R[0], "accent");
 const KEEP = N("keep", "남긴 것", "A 0.50 · B 0.20", C[1], R[1], "accent");
 const DROP = N("drop", "버린 것", "C·D·E는 0", C[0], R[1], "warn");
@@ -34,7 +34,7 @@ export const TOPK_SHORT: ShortExplainerSpec = {
         highlight: ["cut"],
       },
       takeaway: "**top-k**는 k개를 정해 두고 시작한다",
-      narration: "top-k는 확률이 큰 순서로 k개 토큰만 남기는 규칙이다. k는 고정 값이라 아주 평평한 분포에서도 정확히 k개만 남는다.",
+      narration: "앞 절에서 온도로 바꾼 분포가 아니라 T=1인 원본 분포를 가져온다. top-k는 확률이 큰 순서로 k개 토큰만 남기는 규칙이다. k는 고정 값이라 아주 평평한 분포에서도 정확히 k개만 남는다.",
       mentions: ["분포", "top-k"],
     },
     {
@@ -48,7 +48,7 @@ export const TOPK_SHORT: ShortExplainerSpec = {
         highlight: ["keep", "drop"],
       },
       takeaway: "**버린 것**은 아슬아슬하게 밀려난 C까지 0이 된다",
-      narration: "원본 분포에 k=2를 적용하면 A와 B만 남긴 것이 되고 나머지 세 토큰은 0이 된다. 같은 규칙이라 동률이 있을 때는 구현마다 정렬 규칙이 다를 수 있다.",
+      narration: "앞 장면의 분포에 k=2를 적용하면 A와 B는 확률 그대로 남긴 것 칸에 들어가고, C·D·E는 버린 것 칸에서 0이 된다. 동률인 토큰 사이의 순서는 구현의 정렬 규칙에 따라 다를 수 있다.",
       mentions: ["남긴 것", "버린 것"],
     },
     {

@@ -14,7 +14,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 const ZOOM = { path: ["1권 이론", "토큰 하나", "샘플링"], origin: { x: 66, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 const SENT = (role: string): ShortNode => N("sent", "문장", role, C[0], R[0], "accent");
-const DIST = (tone: ShortNode["tone"] = "base"): ShortNode => N("dist", "분포", "A~E 다섯 개", C[1], R[0], tone);
+const DIST = (tone: ShortNode["tone"] = "base"): ShortNode => N("dist", "분포", "T=1, A~E 확률", C[1], R[0], tone);
 const TEMP = (tone: ShortNode["tone"] = "base"): ShortNode => N("temp", "온도 T", "logit ÷ T", C[1], R[1], tone);
 const ADJ = (role: string, tone: ShortNode["tone"] = "base"): ShortNode => N("adj", "조절된 분포", role, C[0], R[1], tone);
 const TOPK = (tone: ShortNode["tone"] = "base"): ShortNode => N("topk", "top-k", "k=2, A·B만", C[0], R[2], tone);
@@ -42,7 +42,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["dist"],
       },
       takeaway: "**분포** 하나에서 규칙마다 다른 후보가 남는다",
-      narration: "문장을 읽은 모델이 낸 확률 분포를 보자. 후보 A부터 E까지의 확률이 차례로 0.50, 0.20, 0.15, 0.10, 0.05다. top-k=2라면 앞의 두 개 A와 B가 남는다. top-p=0.8이라면 A와 B의 합이 0.70이라 C까지 더해 0.85에서 멈춘다.",
+      narration: "문장을 읽은 모델이 낸 확률 분포를 보자. 아직 온도로 조절하지 않은 T=1의 분포다. 후보 A부터 E까지의 확률이 차례로 0.50, 0.20, 0.15, 0.10, 0.05다. top-k=2라면 앞의 두 개 A와 B가 남는다. top-p=0.8이라면 A와 B의 합이 0.70이라 C까지 더해 0.85에서 멈춘다.",
       mentions: ["문장", "분포"],
     },
     {
@@ -50,20 +50,21 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       title: "온도는 자르기 전에 분포의 뾰족함을 먼저 바꾼다",
       subtitle: "온도 T를 0.5로 낮추면 A의 확률이 커진다",
       diagram: {
-        nodes: [SENT("분포 조절"), DIST(), TEMP("accent"), ADJ("T=0.5, A 0.769", "accent")],
+        nodes: [SENT("모델에 입력"), N("dist", "점수", "A~E의 logit", C[1], R[0]), TEMP("accent"), ADJ("T=0.5, A 0.769", "accent")],
         edges: [{ from: "sent", to: "dist" }, { from: "dist", to: "temp" }, { from: "temp", to: "adj" }],
         pulses: [{ from: "temp", to: "adj", kind: "payload" }],
+        marks: [{ x: 144, y: 136, text: "logit ÷ 0.5 → softmax → A 0.769", anchor: "middle" }],
         zoom: ZOOM,
         highlight: ["temp", "adj"],
       },
       takeaway: "**온도 T**가 1등 토큰 쪽으로 분포를 몰거나 편다",
-      narration: "토큰마다 받은 점수(logit)를 온도 T로 나눈 뒤 softmax로 확률을 다시 구한다. 조절된 분포는 T=0.5이면 [0.769, 0.123, 0.069, 0.031, 0.008]로 1등 A에 몰리고, T=2이면 [0.340, 0.215, 0.186, 0.152, 0.107]로 다섯 확률이 서로 가까워진다.",
-      mentions: ["분포", "온도 T", "조절된 분포"],
+      narration: "이번에는 앞 장면의 분포 칸에 확률로 바꾸기 전의 점수(logit)를 놓고 시작한다. 각 점수를 온도 T로 나눈 뒤 softmax를 적용한다. 조절된 분포는 T=0.5이면 [0.769, 0.123, 0.069, 0.031, 0.008]로 1등 A에 몰리고, T=2이면 [0.340, 0.215, 0.186, 0.152, 0.107]로 다섯 확률이 서로 가까워진다.",
+      mentions: ["점수", "온도 T", "조절된 분포"],
     },
     {
       label: "top-k",
       title: "top-k는 확률 순서로 정확히 k개만 남긴다",
-      subtitle: "처음 분포에서 확률이 가장 높은 두 후보는 A와 B다",
+      subtitle: "T=1인 처음 분포에서 상위 두 후보는 A와 B다",
       diagram: {
         nodes: [SENT("모델에 입력"), DIST(), N("count", "개수 기준", "상위 2개", C[0], R[1]), TOPK("accent")],
         edges: [{ from: "sent", to: "dist" }, { from: "dist", to: "count" }, { from: "count", to: "topk" }],
@@ -72,13 +73,13 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["topk"],
       },
       takeaway: "**top-k**로 남긴 두 확률을 합계 0.70으로 나누면 A는 0.714, B는 0.286이다",
-      narration: "처음 분포로 돌아가 top-k를 적용하자. k=2이면 A와 B만 남고 나머지 세 토큰의 확률은 0이 된다. C는 0.15로 B의 0.20과 차이가 작아도 빠진다. A와 B의 확률을 두 값의 합 0.70으로 나누면 A=0.714, B=0.286이 된다.",
+      narration: "앞 장면에서 온도로 조절한 결과는 두고, 첫 장면의 T=1 분포를 다시 가져온다. 개수 기준 칸에서 k=2를 적용하면 top-k 칸에는 A와 B만 남고 나머지 세 토큰의 확률은 0이 된다. C는 0.15로 B의 0.20과 차이가 작아도 빠진다. A와 B의 확률을 두 값의 합 0.70으로 나누면 A=0.714, B=0.286이 된다.",
       mentions: ["top-k"],
     },
     {
       label: "top-p",
       title: "top-p는 누적 확률로 남길 개수를 매번 다시 정한다",
-      subtitle: "같은 다섯 후보에서 A와 B에 C까지 더하면 0.85다",
+      subtitle: "T=1 분포에서 A와 B에 C까지 더하면 0.85다",
       diagram: {
         nodes: [
           SENT("모델에 입력"), DIST(),
@@ -95,7 +96,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["topp"],
       },
       takeaway: "**top-p**는 확률의 합이 기준에 처음 닿거나 넘을 때까지 고른다",
-      narration: "처음 분포에서 top-k=2는 A와 B를 남겼다. 같은 분포에 top-p를 적용하면 p=0.8일 때 C까지 남는다. 세 확률을 합계 0.85로 나누면 0.588·0.235·0.176이 된다. 온도를 T=2로 바꾼 예에서는 D까지 더해야 합이 0.893이 되어 네 개가 남는다.",
+      narration: "앞 장면의 top-k 칸에는 A와 B가 남아 있다. 같은 T=1 분포를 확률 기준 칸에 넣으면 p=0.8일 때 top-p 칸에는 C까지 남는다. 세 확률을 합계 0.85로 나누면 0.588·0.235·0.176이 된다. 이번에는 온도 장면에서 구한 T=2 분포를 가져와 같은 기준을 적용해 보자. A·B·C의 확률을 더해도 약 0.741이다. D까지 더해야 약 0.893으로 0.8을 넘어 네 개가 남는다.",
       mentions: ["top-p", "top-k"],
     },
     {

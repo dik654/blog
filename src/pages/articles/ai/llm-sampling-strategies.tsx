@@ -26,7 +26,7 @@ export default function LlmSamplingStrategiesArticle() {
       <LlmArchitectureLocator
         current="sampling"
         question="같은 점수에서 어떤 토큰을 후보로 남기고 다음 출력으로 고를까?"
-        fixture="토큰 다섯 개의 확률 분포를 온도로 조절한 뒤 top-k와 top-p가 남기는 후보를 비교한다."
+        fixture="토큰 다섯 개의 원래 분포에 온도, top-k, top-p를 각각 적용해 본다. 마지막에는 온도를 바꾼 뒤 top-p를 적용하면 몇 개가 남는지 비교한다."
         parentHref="/cs/ai/transformer-architecture#output-head"
         parentLabel="트랜스포머가 다음 토큰의 점수를 구하는 출력층"
       />
@@ -37,9 +37,10 @@ export default function LlmSamplingStrategiesArticle() {
         <LlmSamplingStrategiesViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            다음 token 분포가 [0.50, 0.20, 0.15, 0.10, 0.05]라고 하자. Temperature
+            Temperature T=1일 때 다음 token 분포가 [0.50, 0.20, 0.15, 0.10, 0.05]라고 하자. Temperature
             0.5는 이를 [0.769, 0.123, 0.069, 0.031, 0.008]로 더 뾰족하게 만든다.
-            원본에 top-k=2를 적용하면 A·B만, top-p=0.8을 적용하면 누적 0.85가 되는
+            자르는 예는 이 결과가 아니라 T=1인 원본에서 다시 시작한다. Top-k=2를 적용하면
+            A·B만, top-p=0.8을 적용하면 누적 0.85가 되는
             A·B·C까지 남는다.
           </p>
           <p className="font-semibold">그림을 넘기기 전에 세 가지를 예측해 보자.</p>
@@ -50,17 +51,17 @@ export default function LlmSamplingStrategiesArticle() {
           </ol>
           <p>
             순서대로 <strong>예, 예, 아니요</strong>가 답이다. Top-p는 누적 확률이 기준 이상이
-            되는 최소 집합이 필요하므로 C까지 포함해 0.85를 만든 뒤 재정규화한다.
+            될 때까지 확률이 큰 순서로 더하므로 C까지 포함해 0.85를 만든 뒤 재정규화한다.
           </p>
         </div>
         <ContentBoundary article="llm-sampling-strategies" />
         <AlgorithmBlock
           title="한 decode step: logits → temperature → truncation → renormalize → sample"
-          input={["logits z (vocab 크기)", "temperature T", "truncation 방식과 파라미터(k 또는 p)"]}
+          input={["logits z (vocab 크기)", "temperature T (T>0)", "truncation 방식과 파라미터(k 또는 p)"]}
           steps={[
             { code: "z' ← z / T", note: "Temperature로 logit 간격을 좁히거나 넓힌다. T<1이면 상위 token에 더 몰리고, T>1이면 평평해진다." },
             { code: "p ← softmax(z')", note: "조절된 logit을 softmax에 넣어 확률 분포로 바꾼다." },
-            { code: "V ← truncate(p, method, param)", note: "Top-k는 확률 상위 k개를, top-p는 누적 확률이 param 이상이 되는 최소 집합을 남긴다." },
+            { code: "V ← truncate(p, method, param)", note: "Top-k는 확률 상위 k개를, top-p는 확률이 큰 순서로 더한 합이 처음 param 이상이 되는 순위까지 남긴다." },
             { code: "p' ← renormalize(p, V)", note: "V 안의 확률만 합이 1이 되도록 다시 나눈다. V 밖은 0이다." },
             { code: "token ← sample(p')", note: "재정규화된 분포 p'에서 하나를 뽑아 다음 step의 조건에 더한다." },
           ]}
@@ -91,7 +92,7 @@ export default function LlmSamplingStrategiesArticle() {
         <ShortExplainer spec={TEMPERATURE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Temperature T는 logit을 T로 나눠 softmax에 넣는 변환이다. T&lt;1이면 상위 token에
+            Temperature는 logit을 0보다 큰 T로 나눈 뒤 softmax에 넣는 변환이다. T&lt;1이면 상위 token에
             확률이 더 몰리고 T&gt;1이면 token 사이 확률 차이가 줄어 분포가 평평해진다. 변환 자체는{" "}
             <Link to="/cs/ai/softmax#temperature">기존 글</Link>이 정의했으므로, 여기서는 그 결과가
             top-k·top-p의 입력으로 들어가는 모습만 따라간다.
@@ -102,8 +103,10 @@ export default function LlmSamplingStrategiesArticle() {
           </p>
           <p>
             Logit을 T로 나눈 뒤 다시 softmax하는 이 변환은 원래 확률 p_i를 p_i^(1/T)로 올리고
-            다시 정규화한 것과 같은 결과를 낸다. 뒤에 나오는 top-k와 top-p는 이렇게 조절된
-            분포 위에서 몇 개의 token을 남길지 정한다.
+            다시 정규화한 것과 같은 결과를 낸다. T=0.5이면 다섯 확률을 각각 제곱한 값의 합이
+            0.325이므로 A의 확률은 0.25 ÷ 0.325 ≈ 0.769다. 생성할 때는 이 분포를
+            top-k나 top-p로 자를 수 있다. 다음 top-k 절의 계산은 T=1인 원본 분포에서 다시 시작하고, 온도를
+            먼저 바꾼 분포는 top-p 절의 그림에서 비교한다.
           </p>
         </div>
       </section>
@@ -119,7 +122,7 @@ export default function LlmSamplingStrategiesArticle() {
             모양과 무관한 고정 값이라 아주 평평한 분포에서도 정확히 k개만 남는다.
           </p>
           <p>
-            원본 분포 [0.50, 0.20, 0.15, 0.10, 0.05]에 k=2를 적용하면 A, B만 남고 나머지 세 token은 확률 0이 된다. 남은 합 0.7로
+            T=1인 원본 분포 [0.50, 0.20, 0.15, 0.10, 0.05]에 k=2를 적용하면 A, B만 남고 나머지 세 token은 확률 0이 된다. 남은 합 0.7로
             나누면 A=0.714, B=0.286이 되는데, C의 0.15가 B의 0.2와 크게 다르지 않아도 그대로 버려진다.
           </p>
         </div>
@@ -136,7 +139,7 @@ export default function LlmSamplingStrategiesArticle() {
           ]}
           terms={[
             { symbol: "k", name: "Truncation 크기", description: "매 step 고정된 값으로, 분포 모양과 무관하게 정확히 k개를 남긴다." },
-            { symbol: "p_i", name: "원본 확률", description: "Temperature가 이미 적용된 softmax 출력이다." },
+            { symbol: "p_i", name: "자르기 전 확률", description: "점수를 온도 T(T>0)로 나누고 softmax를 적용해 얻은 확률이다. 아래 풀이는 T=1일 때의 원래 분포로 시작한다." },
             { symbol: String.raw`V^{(k)}`, name: "남기는 index 집합", description: "확률 상위 k개의 index로, 크기가 항상 k로 고정된다." },
           ]}
           assumptions={["Tie가 있으면 구현마다 처리 규칙(정렬 안정성 등)이 다르다.", "k는 분포 모양과 무관한 고정 값이라 아주 평평한 분포에서도 k개만 남는다."]}
@@ -170,33 +173,36 @@ export default function LlmSamplingStrategiesArticle() {
         <TopKVersusTopPViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Top-p sampling은 확률을 큰 순서로 누적하다가 그 합이 p를 넘는 순간까지의 token만
+            Top-p sampling은 확률을 큰 순서로 누적하다가 그 합이 처음 p 이상이 되는 token까지만
             남기고 재정규화하는 방법이다. 분포가 뾰족하면 적은 수만, 평평하면 많은 수를 남기므로
             top-k처럼 개수를 고정하지 않는다.
           </p>
           <p>
-            같은 분포 [0.50, 0.20, 0.15, 0.10, 0.05]에 p=0.8을 적용하면 A+B=0.70으로 아직 부족해 C까지 더한 0.85에서 넘는다. 남는 것은
-            A, B, C 세 개이고 0.588, 0.235, 0.176으로 재정규화되므로, 같은 분포에 top-k=2를 적용했을 때보다 하나 더 남는다.
+            T=1인 원본 분포 [0.50, 0.20, 0.15, 0.10, 0.05]에 p=0.8을 적용하면 A+B=0.70으로 아직 부족해 C까지 더한 0.85에서 넘는다. 남는 것은
+            A, B, C 세 개이고 0.588, 0.235, 0.176으로 재정규화되므로, 같은 분포에 top-k=2를 적용했을 때보다 하나 더 남는다. 세 값은 소수 셋째 자리까지
+            반올림한 것이라 더하면 0.999로 보이지만, 반올림하기 전의 합은 1이다.
           </p>
         </div>
         <ExplainedFormula
           question="Top-p(nucleus) truncation은 남길 token 수를 어떻게 정할까?"
-          idea="확률을 큰 순서로 누적하다가 합이 p를 넘는 순간까지의 token만 남기므로, 분포가 뾰족하면 적게, 평평하면 많이 남는다."
-          formula={String.raw`V^{(p)}=\min\Big\{S:\sum_{i\in S}p_i\ge p\Big\},\qquad p'_i=\frac{p_i\,[i\in V^{(p)}]}{\sum_{j\in V^{(p)}}p_j}`}
-          annotatedFormula={String.raw`V^{(p)}=\underbrace{\min\Big\{S:\sum_{i\in S}p_i\ge p\Big\}}_{\text{누적 확률이 }p\text{를 넘는 최소 상위 집합}},\qquad p'_i=\frac{\overbrace{p_i\,[i\in V^{(p)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(p)}}p_j}_{\text{남은 확률의 합으로 나눔}}}`}
-          mobileFormula={String.raw`\begin{gathered}V^{(p)}\\[2pt]=\underbrace{\min\Big\{S:\sum_{i\in S}p_i\ge p\Big\}}_{\substack{\text{확률순 합이 }p\text{ 이상인}\\\text{최소 집합}}}\\[17pt]p'_i=\frac{\overbrace{p_i\,[i\in V^{(p)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(p)}}p_j}_{\text{남긴 확률의 합}}}\end{gathered}`}
+          idea="확률을 큰 순서로 누적하다가 합이 처음 p 이상이 되는 token까지만 남기므로, 분포가 뾰족하면 적게, 평평하면 많이 남는다."
+          formula={String.raw`\begin{gathered}p_{(1)}\ge p_{(2)}\ge\cdots,\qquad m=\min\Big\{r:\sum_{j=1}^{r}p_{(j)}\ge p\Big\}\\[10pt]V^{(p)}=\{(1),\ldots,(m)\},\qquad p'_i=\frac{p_i\,[i\in V^{(p)}]}{\sum_{j\in V^{(p)}}p_j}\end{gathered}`}
+          annotatedFormula={String.raw`\begin{gathered}\underbrace{p_{(1)}\ge p_{(2)}\ge\cdots}_{\text{확률이 큰 순서}},\qquad m=\underbrace{\min\Big\{r:\sum_{j=1}^{r}p_{(j)}\ge p\Big\}}_{\text{합이 처음 }p\text{ 이상이 되는 순위}}\\[17pt]V^{(p)}=\underbrace{\{(1),\ldots,(m)\}}_{\text{1위부터 }m\text{위까지}},\qquad p'_i=\frac{\overbrace{p_i\,[i\in V^{(p)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(p)}}p_j}_{\text{남은 확률의 합으로 나눔}}}\end{gathered}`}
+          mobileFormula={String.raw`\begin{gathered}p_{(1)}\ge p_{(2)}\ge\cdots\\[12pt]m\\[2pt]=\underbrace{\min\Big\{r:\sum_{j=1}^{r}p_{(j)}\ge p\Big\}}_{\substack{\text{합이 처음 }p\text{ 이상이}\\\text{되는 순위}}}\\[17pt]V^{(p)}=\underbrace{\{(1),\ldots,(m)\}}_{\text{1위부터 }m\text{위까지}}\\[17pt]p'_i=\frac{\overbrace{p_i\,[i\in V^{(p)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(p)}}p_j}_{\text{남긴 확률의 합}}}\end{gathered}`}
           operations={[
-            { expression: String.raw`\sum_{i\in S}p_i\ge p`, annotation: ["확률을 큰 순서로 누적하다가", "합이 threshold p를 넘는 지점을 찾는다"] },
-            { expression: String.raw`V^{(p)}=\min\{S:\dots\}`, annotation: ["그 지점까지의 token만 남긴 집합을", "V^(p)로 둔다(크기는 매 step 다르다)"] },
+            { expression: String.raw`\sum_{j=1}^{r}p_{(j)}\ge p`, annotation: ["확률이 큰 순서로 r개를 더해", "합이 처음 p 이상이 되는 순위 m을 찾는다"] },
+            { expression: String.raw`V^{(p)}=\{(1),\ldots,(m)\}`, annotation: ["1위부터 m위까지의 token만 모아", "V^(p)로 둔다(m은 매 step 다르다)"] },
             { expression: String.raw`\sum_{j\in V^{(p)}}p_j`, annotation: ["남은 token 확률의 합으로 나눠", "다시 1이 되도록 재정규화한다"] },
           ]}
           terms={[
             { symbol: "p", name: "누적 확률 threshold", description: "0과 1 사이의 값으로, 논문은 실험적으로 0.95를 쓴다." },
-            { symbol: String.raw`V^{(p)}`, name: "남기는 index 집합", description: "누적 확률이 p를 처음 넘는 지점까지의 token으로, 크기가 매 step 달라진다." },
-            { symbol: "p_i", name: "원본 확률", description: "Temperature가 이미 적용된 softmax 출력이다." },
+            { symbol: String.raw`p_{(r)}`, name: "순위 r의 확률", description: "r번째로 큰 확률이다. 아래 첨자의 괄호는 token 번호가 아니라 순위를 뜻한다." },
+            { symbol: "m", name: "남기는 개수", description: "1위부터 더한 합이 처음 p 이상이 되는 순위다. 원본 분포에서 p=0.8이면 m=3이다." },
+            { symbol: String.raw`V^{(p)}`, name: "남기는 index 집합", description: "1위부터 m위까지의 token으로, 크기 m이 매 step 달라진다." },
+            { symbol: "p_i", name: "자르기 전 확률", description: "점수를 온도 T(T>0)로 나누고 softmax를 적용해 얻은 확률이다. 아래 풀이는 T=1일 때의 원래 분포로 시작한다." },
           ]}
-          assumptions={["항상 확률 내림차순으로 누적하며, 동률이면 top-k와 같은 정렬 안정성 문제가 남는다.", "Threshold p를 정하는 이론적 규칙은 없고 논문은 실험으로 0.95를 골랐다."]}
-          interpretation="분포 [0.5, 0.2, 0.15, 0.1, 0.05]에 p=0.8을 적용하면 A+B=0.7로 부족해 C까지 더해 0.85로 넘는다. 남는 것은 A, B, C 세 개이고 0.588, 0.235, 0.176으로 재정규화된다."
+          assumptions={["항상 확률 내림차순으로 누적하며, 동률인 token의 순서는 top-k처럼 구현의 정렬 규칙이 정한다. 누적합이 p와 같아도 멈추므로 p=0.7이면 A+B=0.70에서 A·B만 남는다.", "Threshold p를 정하는 이론적 규칙은 없고 논문은 실험으로 0.95를 골랐다."]}
+          interpretation="T=1인 원본 분포 [0.50, 0.20, 0.15, 0.10, 0.05]에 p=0.8을 적용하면 A+B=0.70으로는 부족하고 C까지 더한 0.85에서 처음 기준 이상이 되므로 m=3이다. A·B·D의 합도 0.80이지만 3위 C를 건너뛴 묶음이라 고르지 않는다. 남은 A, B, C는 0.588, 0.235, 0.176으로 재정규화된다."
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
@@ -243,7 +249,9 @@ export default function LlmSamplingStrategiesArticle() {
             </table>
           </div>
           <p>
-            Nucleus p=0.95는 이 세 지표 모두에서 사람 텍스트에 가장 가깝다. Top-k=40은
+            사람 텍스트와의 차이를 열마다 계산하면 Nucleus p=0.95는 perplexity가 0.75, self-BLEU가
+            0.01로 표의 세 방법 가운데 가장 작다. 반복률만은 순수 표본추출이 0.06%p 차이로, 0.08%p
+            차이인 Nucleus보다 사람에 조금 더 가깝다. Top-k=40은
             반복률이 사람의 세 배 가까이 높고, 순수 표본추출은 perplexity가 사람보다 훨씬 높아
             문장이 덜 일관된다. Holtzman 외(2020)가 GPT-2 large로 측정한 수치이다.
           </p>
@@ -255,8 +263,8 @@ export default function LlmSamplingStrategiesArticle() {
             href="https://arxiv.org/abs/1904.09751"
           >
             2020년 ICLR 논문은 우도가 높은 디코딩(greedy·beam search)이 오히려 반복적이고 이상한
-            텍스트를 만드는 neural text degeneration을 지적하고, 누적 확률이 threshold p를 넘는
-            최소 상위 집합에서만 표본을 뽑는 nucleus sampling을 제시했다. GPT-2 large로
+            텍스트를 만드는 neural text degeneration을 지적하고, 누적 확률이 threshold p 이상이 되는
+            가장 짧은 상위 구간에서만 표본을 뽑는 nucleus sampling을 제시했다. GPT-2 large로
             측정한 perplexity·self-BLEU·반복률 표는 저자 자기보고이며 p=0.95는 실험으로 고른
             값이다.
           </CitationBlock>
@@ -318,18 +326,18 @@ export default function LlmSamplingStrategiesArticle() {
           preview="Sampling을 쓰는 대화·생성형 서비스는 T=0.7~1.0에 top-p=0.9 안팎을 기본으로 두고 top-k는 극단적인 낮은 확률 token을 막는 안전망으로만 남겨 둔다. 평가나 재현성이 중요하면 greedy로 고정하고, 정확도가 더 필요하면 test-time compute를 늘린다."
         >
           <p>
-            네 값은 서로 다른 실패를 막는다. T가 너무 낮으면 반복이, 너무 높으면 문법이 깨지는 표본이 늘고, top-k가 너무 작으면 다양성이 죽고 top-p가 너무 크면
+            온도 T, top-k, top-p 세 값은 서로 다른 실패를 막는다. T가 너무 낮으면 반복이, 너무 높으면 문법이 깨지는 표본이 늘고, top-k가 너무 작으면 다양성이 죽고 top-p가 너무 크면
             저확률 token이 다시 섞인다. 자기 workload의 반복률과 문법 오류율을 재는 것이 기본값을 정하는 유일한 방법이다.
           </p>
           <p>
-            Test-time compute는 이 네 값과 독립적으로 조절할 수 있는 다섯 번째 축이다. 같은
+            Test-time compute는 이 세 값과 독립적으로 조절할 수 있는 네 번째 축이다. 같은
             top-p=0.9 설정으로 후보를 하나만 뽑을 수도, 여러 개 뽑아 그중 하나를 고를 수도
             있다. 한 단계에서 토큰을 고르는 일과 여러 단계에 걸쳐 답 후보를 고르는 일을 구분하자.
           </p>
         </ProgressiveDetail>
       </section>
       <LlmArchitectureMapReturn
-        title="Sampling은 모델의 logit을 바꾸지 않고, 그 분포에서 남길 후보와 다음 token을 정한다."
+        title="샘플링은 모델이 낸 점수를 온도로 조절해 확률로 바꾸고, 남길 후보를 추려 다음 토큰 하나를 고른다."
         detail="책의 다음 장에서는 Word2Vec이 단어 번호로 벡터를 읽는 과정을 살펴본다. 긴 입력에서 학습 범위를 넘어선 위치를 해석하는 방법은 YaRN 글에서 볼 수 있다."
         nextHref="/cs/ai/yarn-rope-extension"
         nextLabel="관련 글 · YaRN과 위치 확장"
