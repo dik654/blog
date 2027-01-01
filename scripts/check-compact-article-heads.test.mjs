@@ -129,4 +129,89 @@ test("좁은 화면에서 위치와 활성 장면, 절 이동 버튼을 검사�
     ["다른 장면의 절 버튼만 보임", "[data-flow-target] { visibility: hidden } button.off { visibility: visible }", /절 이동/],
     ["스크롤해도 절 버튼이 가려짐", "[data-article-head-targets]" + cover, /절 이동 버튼 잘림 또는 가림/],
   ]) await t.test(name, async () => assert.match((await inspect(css)).join(", "), problem));
+
+  await t.test("가로 폰의 두 열은 글에만 적용하고 장·세로·큰 화면은 기존 배치를 따른다", async () => {
+    await page.setViewportSize({ width: 568, height: 320 });
+    assert.deepEqual(await inspect("", true), []);
+    assert.match((await inspect()).join(", "), /배치 오류|글 제목/);
+    for (const [width, height] of [[559, 320], [568, 768], [1024, 700], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      assert.deepEqual(await inspect(), []);
+    }
+  });
+
+  // 위치 띠 위의 장 이름 일부는 데스크톱에서만 보인다. 장면 제목은 화면 아래로 이어져도 된다.
+  const landscape = `<!doctype html><meta charset="utf-8"><style>
+    body, h1, ol, p { margin: 0; list-style: none; padding: 0; font: 14px/20px sans-serif }
+    header { position: fixed; inset: 0 0 auto; height: 48px; background: white; z-index: 3 }
+    article { padding: 56px 8px 360px; width: 232px }
+    [data-article-head-strip], .links, .row, [data-viz-mobile-controls], [data-article-progress] {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .links > a, li span { display: block; line-height: 44px }
+    [data-article-head-strip] span { display: block }
+    [data-article-progress] { width: 90px }
+    [data-article-progress] > div { width: 24px; height: 4px; background: navy }
+    button { width: 44px; height: 44px }
+    [data-article-head-targets] { margin-top: 300px }
+    [data-article-head-targets] button { width: 100px }
+    [data-article-scene] svg { position: absolute; top: 58px; left: 252px; width: 292px; height: 210px }
+    [data-article-scene] p { margin-top: 85px }
+  </style><div id="root"><header>메뉴</header><article><h1>합을 구한다</h1>
+    <div data-article-head="ai/tokenizer">
+      <nav data-article-head-position>
+        <div class="links"><a href="#chapter">1권 1장<span hidden> · 더하기</span></a>
+          <ol><li><span aria-current="page">합계</span></li></ol></div>
+        <div data-article-head-strip>
+          <span><span>입력</span>1과 2</span><span aria-current="step"><span>지금</span><span data-article-head-label>합계</span></span>
+          <span><span>출력</span>3</span>
+        </div>
+      </nav>
+      <div data-article-big-picture><figure style="margin:0" data-viz="short-explainer" data-article-player>
+        <div data-viz-live-only><div><p>두 수를 더하면?</p></div></div>
+        <div class="row">
+          <div data-article-progress><span data-scene-count>1/1</span><div></div></div>
+          <div data-viz-mobile-controls><button disabled>이전</button><button>재생</button><button disabled>다음</button></div>
+        </div>
+        <div data-article-scene>
+          <svg role="img" viewBox="0 0 292 210"><rect data-se="node" data-id="a" x="5" y="15" width="200" height="65" fill="white"/>
+            <text data-se="label" data-owner="a" x="20" y="45">1 + 2 = 3</text></svg>
+          <p data-se-text="title">1에 2를 더한다<br>합은 3이다</p>
+        </div>
+      </figure><div data-article-head-targets><button data-flow-target>합계</button></div></div>
+    </div></article></div>`;
+  async function wide(css = "") {
+    await page.setContent(landscape + "<style>" + css + "</style>");
+    return (await page.evaluate(readLayout, { selector, route, href })).issues;
+  }
+  await t.test("640px 이상도 세 단추와 진행 번호가 같은 줄에 있다", async () => {
+    for (const width of [560, 568, 640, 844, 1023]) {
+      await page.setViewportSize({ width, height: 320 });
+      assert.deepEqual(await wide(), []);
+    }
+  });
+  await page.setViewportSize({ width: 667, height: 320 });
+  for (const [name, css, pattern] of [
+    ["고정 헤더 아래로 글 제목이 숨음", "h1 { transform: translateY(-12px) }", /글 제목/],
+    ["글 제목 끝이 오른쪽 그림을 침범함", "h1 { width: 252px }", /오른쪽 장면/],
+    ["장 링크와 현재 이름이 겹침", ".links a { transform: translateX(170px) }", /장 링크/],
+    ["질문이 위치 띠를 침범함", "[data-viz-live-only] p { transform: translateY(-3px) }", /왼쪽 열/],
+    ["장 링크와 위치 띠가 겹침", ".links { transform: translateY(2px) }", /왼쪽 열/],
+    ["조작부를 가로로 축소함", ".row { transform: scaleX(.9) }", /조작부 잘림/],
+    ["진행 번호만 투명함", "[data-scene-count] { opacity: 0 }", /장면 번호/],
+    ["진행 번호가 막대 위에 겹침", "[data-scene-count] { transform: translateX(60px) }", /장면 번호/],
+    ["번호와 단추가 다른 줄에 놓임", "[data-article-progress] { transform: translateY(33px) }", /장면 번호/],
+    ["막대 너비가 사라짐", "[data-article-progress] > div { width: 0 }", /진행 막대/],
+    ["단추가 오른쪽 그림에 살짝 겹침", "[data-viz-mobile-controls] { transform: translateX(14px) }", /오른쪽 장면/],
+    ["단추 아래가 잘림", "[data-viz-mobile-controls] { height: 40px; overflow: hidden }", /장면 조작부/],
+    ["실제 누를 자리를 다른 요소가 가림", ".row { position: relative } .row::after { content: ''; position: absolute; right: 44px; width: 44px; height: 44px }", /장면 조작부/],
+    ["재생 단추를 눌러도 입력되지 않음", "[data-viz-mobile-controls] button:nth-child(2) { pointer-events: none }", /장면 조작부/],
+    ["단추를 내려야 볼 수 있음", ".row { margin-top: 120px }", /장면 조작부/],
+    ["장면 제목만 오른쪽으로 밀림", "[data-article-scene] p { transform: translateX(16px) }", /오른쪽 장면/],
+    ["장면 제목과 단추가 겹침", "[data-article-scene] p { margin-top: -4px }", /겹침/],
+    ["오른쪽 그림이 아래로 밀림", "[data-article-scene] svg { top: 145px }", /장면 잘림/],
+    ["화면에 드러난 제목 첫 줄을 덮음", "body::after { content: ''; position: fixed; inset: 280px 50% 0 0; background: white }", /장면 제목/],
+    ["오른쪽 그림의 글자가 테두리 밖으로 잘림", "svg text { transform: translateX(-21px) }", /오른쪽 장면/],
+    ["오른쪽 그림의 글자만 사라짐", "svg text { opacity: 0 }", /오른쪽 장면/],
+  ]) await t.test(name, async () => assert.match((await wide(css)).join(", "), pattern));
 });

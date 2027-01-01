@@ -1,6 +1,7 @@
 // 글 머리 그림 측정. 실제 브라우저에서 잰다(코드에 있다고 세지 않는다).
 //
 //   node scripts/measure-article-head.mjs <route...> --base http://127.0.0.1:4291/blog [--progress] [--json out.json]
+//   --landscape: 글별 그림이 있는 글에서 가로 휴대폰 네 크기를 추가한다. 위치와 조작부는 왼쪽, 그림은 오른쪽이다.
 //   --narrow: 기본 두 화면에 320×568, 360×640을 더해 글의 모든 장면에서 실제 절로 이동한다.
 //   예) node scripts/measure-article-head.mjs ai/tokenizer --base http://127.0.0.1:4291/blog
 //
@@ -18,6 +19,7 @@
 // --progress: .ops-logs/article_bigpicture_progress.md를 갱신한다(전 위치·커밋 칸은 기존 값을 유지).
 import fs from "node:fs";
 import { chromium } from "playwright";
+import { readLayout } from "./lib/compact-article-head-dom.mjs";
 import { createSweepBrowser, launchSweepEngine, SweepCleanupError } from "./lib/sweep-browser.mjs";
 import { ARTICLE_FLOWS } from "../src/content/book-toc/flow/article-flows.ts";
 import { BOOK_FLOWS } from "../src/content/book-toc/flow/index.ts";
@@ -48,6 +50,12 @@ const VIEWPORTS = [
   ...(args.includes("--narrow") ? [
     { name: "320", width: 320, height: 568 },
     { name: "360", width: 360, height: 640 },
+  ] : []),
+  ...(args.includes("--landscape") ? [
+    { name: "568x320", width: 568, height: 320, landscape: true },
+    { name: "667x375", width: 667, height: 375, landscape: true },
+    { name: "812x375", width: 812, height: 375, landscape: true },
+    { name: "844x390", width: 844, height: 390, landscape: true },
   ] : []),
 ];
 
@@ -168,7 +176,7 @@ async function measureViewport(page, result, vp) {
       const id = targets[index];
       try {
         if (index > 0) {
-          const control = vp.width >= 640
+          const control = vp.width >= 640 && !vp.landscape
             ? fig.locator("[data-viz-desktop-controls] button[aria-pressed]").nth(index)
             : fig.locator('button[aria-label="다음 장면"]');
           await control.click({ timeout: 5000 });
@@ -178,6 +186,17 @@ async function measureViewport(page, result, vp) {
         const button = head.locator("[data-article-head-targets] [data-flow-target]").nth(index);
         await button.waitFor({ state: "visible", timeout: 5000 });
         const box = await checks.evaluate((dom, i) => dom.scene(i), index);
+        if (vp.landscape) {
+          const current = new URL(page.url());
+          if (current.origin + current.pathname.replace(/\/$/, "") !== base + articleHref(route) || current.search ||
+              decodeURIComponent(current.hash.slice(1)) !== (targets[index - 1] ?? "")) throw Error("장면을 넘기는 동안 주소가 바뀌었다");
+          const sample = await page.evaluate(readLayout, {
+            selector: '#root [data-article-big-picture] svg[role="img"]',
+            href: current.href.replace(/\/$/, ""),
+            route,
+          });
+          if (sample.issues.length) throw Error(sample.issues.join(", "));
+        }
         m.sceneStages.push(box);
         if (!id) throw Error("이동할 본문 절 id가 없다");
         await button.click({ timeout: 5000 });
@@ -211,8 +230,12 @@ async function measureViewport(page, result, vp) {
   if (processed && m.position && !m.current) {
     result.failures.push(`${tag} 현재 글 이름이 비었거나 위치 그림과 다르다(목록 "${m.pageLabel}", 그림 "${m.stepLabel}")`);
   }
-  if (processed && m.position && (m.position.top < m.headerBottom || m.position.bottom > (m.stage?.top ?? 0))) {
-    result.failures.push(`${tag} 현재 위치가 표시되지 않거나 위치 그림이 첫 화면의 큰 그림 위에 없다`);
+  const placed = m.position && m.stage && m.position.top >= m.headerBottom &&
+    (vp.landscape
+      ? m.position.right <= m.stage.left && m.position.bottom <= m.viewportHeight && m.stage.top < m.position.bottom
+      : m.position.bottom <= m.stage.top);
+  if (processed && m.position && !placed) {
+    result.failures.push(`${tag} 위치 그림이 첫 화면의 큰 그림 ${vp.landscape ? "왼쪽" : "위"}에 없다`);
   }
   if (processed && m.hasHead && !m.position) result.failures.push(`${tag} 위치 그림([data-article-head-position])이 없다(장 흐름 장면의 position 입력·일·출력이 있어야 그려진다)`);
   if (processed && m.sectionsWithoutHeadViz > 0) result.failures.push(`${tag} 절 머리 그림이 없는 절 ${m.sectionsWithoutHeadViz}/${m.sections}: ${m.sectionsWithoutHeadVizIds.join(", ")}`);
@@ -226,6 +249,7 @@ try {
     const scenes = ledger.get(route);
     const result = { route, processed: !!scenes, widths: {}, failures: [] };
     for (const vp of VIEWPORTS) {
+      if (vp.landscape && !scenes) continue;
       const options = { viewport: { width: vp.width, height: vp.height }, reducedMotion: "reduce" };
       // 한 화면의 실패가 나머지 글의 측정과 결과 저장을 막지 않도록 한다.
       const sample = { route, processed: !!scenes, widths: {}, failures: [] };

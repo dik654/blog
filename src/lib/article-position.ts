@@ -172,7 +172,15 @@ export function keepArticlePosition(body: HTMLElement, returning: boolean, fromB
       window.addEventListener(type, track, { capture: true, passive: true, signal });
     }
   }
-  const stop = () => {
+  const active = document.activeElement;
+  const originButton = !place.section && !place.bookNeighbor &&
+    active?.matches("[data-article-head-targets] button[data-flow-target]") &&
+    body.closest("article")?.contains(active) ? active : null;
+  const headButton = place.width !== window.innerWidth ? originButton : null;
+  const stop = (event?: Event) => {
+    // 원래 폭으로 돌아올 때도 브라우저가 직전 보정값을 적용할 수 있다.
+    // 같은 방문의 해시가 지워져도 원래 위치를 복원할 때까지 기다린다.
+    if (event?.type === "hashchange" && originButton && sameEntry()) return;
     restoring = false;
     inputs.abort();
     sizes.disconnect();
@@ -188,8 +196,17 @@ export function keepArticlePosition(body: HTMLElement, returning: boolean, fromB
     if (place.width !== window.innerWidth && section) {
       const rect = section.getBoundingClientRect();
       top = window.scrollY + rect.top - readingLine() + Math.min(place.offset ?? 0, Math.max(0, rect.height - 1));
+    } else if (headButton && document.activeElement === headButton) {
+      // 글 머리에는 절 위치가 없다. 폭이 바뀌어 가려진 버튼만 최소한으로 옮긴다.
+      const rect = headButton.getBoundingClientRect();
+      const bar = document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0;
+      const first = Math.ceil(window.scrollY + rect.bottom - window.innerHeight);
+      const last = Math.floor(window.scrollY + rect.top - bar);
+      if (rect.height > 0) top = Math.min(last, Math.max(first, top));
+      // 한 번 맞춘 뒤에는 주소창 높이만 달라져도 위치를 다시 바꾸지 않는다.
+      sizes.disconnect();
     }
-    if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: "instant" });
+    if (Math.abs(window.scrollY - top) > (headButton ? 0.5 : 1)) window.scrollTo({ top, behavior: "instant" });
     if (!body.closest("article")?.querySelector("[data-article-head-loading]")) {
       // 돌아온 뒤 같은 링크가 실제로 보일 때만 그 자리에서 탐색을 잇는다.
       const article = body.closest("article");
