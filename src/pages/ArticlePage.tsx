@@ -3,7 +3,7 @@ import { Suspense, createElement, useLayoutEffect, useRef, type RefObject } from
 import { categories, getArticle } from "@/content";
 import ArticleLayout from "@/components/ArticleLayout";
 import { keepArticlePosition } from "@/lib/article-position";
-import { focusArticleSection } from "@/lib/article-focus";
+import { articleAnchorPosition, focusArticleSection } from "@/lib/article-focus";
 import ArticleEvidenceRail from "@/components/articles/article-evidence-rail";
 import ArticleOnboarding from "@/components/ArticleOnboarding";
 import ArticleLearningContractView, {
@@ -87,10 +87,31 @@ function articleTarget(hash: string) {
 
 function ArticleHashAnchor({ returning }: { returning: RefObject<boolean> }) {
   const { hash, key, state } = useLocation();
-  const sceneReturn = useNavigationType() === "POP" && state?.articleHeadTarget != null;
+  const navigation = useNavigationType();
+  const fromHead = state?.articleHeadTarget != null;
+  const sceneReturn = navigation === "POP" && fromHead;
+  const openedFromHead = navigation !== "POP" && fromHead;
+  const touched = useRef<string | null>(null);
+  const stopAlignment = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => {
-    if (!hash) return;
+    // 주소는 바뀌었지만 화면에 반영되기 전인 입력도 새 방문의 입력으로 기억한다.
+    const inputs = new AbortController();
+    const touch = () => {
+      touched.current = history.state?.key ?? null;
+      stopAlignment.current?.();
+    };
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(event, touch, { capture: true, passive: true, signal: inputs.signal });
+    }
+    return () => inputs.abort();
+  }, []);
+
+  useLayoutEffect(() => {
+    // 글 머리 버튼은 클릭한 순간 이미 제목에 도착했다. 그 뒤 독자가 움직였다면 되돌리지 않는다.
+    const moved = openedFromHead && touched.current === key;
+    touched.current = null;
+    if (!hash || moved) return;
     // 본문이 나타난 뒤에만 실행한다. 정적 사본에도 같은 id가 있을 수 있다.
     const root = document.getElementById("root");
     const target = articleTarget(hash);
@@ -112,10 +133,7 @@ function ArticleHashAnchor({ returning }: { returning: RefObject<boolean> }) {
       if (timer === undefined && !(loading?.isConnected && loading.hasAttribute("data-article-head-loading"))) {
         timer = window.setTimeout(stop, 2500);
       }
-      const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      const bar = header?.getBoundingClientRect().height ?? 0;
-      const y = target.getBoundingClientRect().top;
-      const top = Math.round(window.scrollY + y - Math.max(margin, bar + 16));
+      const { bar, y, top } = articleAnchorPosition(target, header);
       // 정적 본문이 앱으로 바뀌면 제목이 상단 메뉴 뒤로 밀리기도 한다.
       // 다른 글에서 돌아올 때는 WebKit이 이전 스크롤을 늦게 복원해 제목이
       // 화면 아래로 밀릴 수 있다. 이때에도 독자의 첫 입력 전까지만 보정한다.
@@ -149,21 +167,20 @@ function ArticleHashAnchor({ returning }: { returning: RefObject<boolean> }) {
     const inputs = new AbortController();
     const stop = () => {
       stopped = true;
+      stopAlignment.current = null;
       sizes.disconnect();
       changes.disconnect();
       inputs.abort();
       window.clearTimeout(timer);
     };
 
-    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
-      window.addEventListener(event, stop, { capture: true, passive: true, signal: inputs.signal });
-    }
+    stopAlignment.current = stop;
     window.addEventListener("scroll", align, { passive: true, signal: inputs.signal });
     align();
     void document.fonts.ready.then(align);
     return stop;
     // 같은 장면을 다시 눌러 해시가 그대로인 경우에도 새 위치에서 출발한다.
-  }, [hash, key, returning, sceneReturn]);
+  }, [hash, key, returning, sceneReturn, openedFromHead]);
 
   return null;
 }

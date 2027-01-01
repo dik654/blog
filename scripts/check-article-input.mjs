@@ -444,7 +444,79 @@ async function checkSceneResize(page, run) {
   assert.ok(await left(), "폭을 바꾸자 이미 지나간 그림으로 돌아왔다.");
 }
 
+// 글 머리의 절 버튼을 누른 바로 그 click 안에서 주소, 제목 위치, 초점을 한꺼번에 읽는다.
+// React는 #root에서 클릭을 처리하므로 document 버블 단계는 goTo가 끝난 직후이며 다음 프레임보다 앞선다.
+// 나중에 ArticleHashAnchor가 위치를 맞춰도 이미 남긴 기록은 바뀌지 않는다.
+async function checkSectionArrival(page, run) {
+  const response = await page.goto(base + "/cs/ai/" + run.slug + "/", { waitUntil: "domcontentloaded" });
+  assert.ok(response?.ok(), "HTTP " + response?.status());
+  await page.locator("#root [data-article-content] h2").first().waitFor();
+  const button = page.locator(jump + ":visible");
+  await button.waitFor();
+  await button.scrollIntoViewIfNeeded();
+  await settle(page);
+  const probe = await button.evaluateHandle((button, motion) => {
+    const record = {};
+    const tops = new Map();
+    document.addEventListener("click", () => {
+      record.start = location.hash;
+      for (const h2 of document.querySelectorAll("#root [data-article-content] h2")) {
+        tops.set(h2, h2.getBoundingClientRect().top);
+      }
+    }, { capture: true, once: true });
+    document.addEventListener("click", (event) => {
+      const hash = location.hash;
+      const section = hash && document.querySelector(
+        "#root [data-article-content] #" + CSS.escape(decodeURIComponent(hash.slice(1))),
+      );
+      const title = section && (section.querySelector("h2") ?? section);
+      Object.assign(record, {
+        done: true, hash, found: !!title, pressed: event.isTrusted && button.contains(event.target),
+        vh: innerHeight, bar: document.querySelector("#root header").getBoundingClientRect().bottom,
+        ...(title ? {
+          from: tops.get(title), top: section.getBoundingClientRect().top,
+          bottom: title.getBoundingClientRect().bottom, focused: document.activeElement === title,
+        } : {}),
+      });
+      if (motion === "wheel" && section) {
+        // 합성 이벤트에는 브라우저 기본 이동이 없으므로 같은 처리 안에서 200px 움직인다.
+        window.dispatchEvent(new WheelEvent("wheel", { deltaY: 200, bubbles: true }));
+        window.scrollBy({ top: 200, behavior: "instant" });
+        record.moved = section.getBoundingClientRect().top;
+      }
+    }, { once: true });
+    return record;
+  }, run.motion);
+  await button.click();
+  const seen = await probe.jsonValue();
+  await probe.dispose();
+  assert.ok(seen.done, "클릭을 끝까지 관찰하지 못했다.");
+  run.trace.push({ ...seen, step: "arrival" });
+  assert.ok(seen.pressed, "절 버튼이 아닌 곳이 눌렸다.");
+  assert.equal(seen.start, "", "누르기 전부터 주소에 해시가 있었다.");
+  assert.ok(seen.hash, "클릭 처리가 끝났는데 주소가 그대로여서 제목 도착을 판정할 수 없다.");
+  assert.ok(seen.found, seen.hash + " 주소에 해당하는 절이 본문에 없다.");
+  assert.ok(seen.from >= seen.vh, "누르기 전 제목이 화면 아래에 있지 않아 이동을 확인할 수 없다.");
+  const place = ` (누르기 전 제목 ${seen.from}px, 지금 절 ${seen.top}px, 메뉴 아래 ${seen.bar}px)`;
+  assert.ok(seen.bottom > 0 && seen.bottom <= seen.vh, "주소는 바뀌었지만 제목이 아직 화면 밖에 있다." + place);
+  assert.ok(seen.top >= seen.bar - 0.5, "도착한 절의 윗부분이 상단 메뉴에 가려졌다." + place);
+  assert.ok(seen.focused, "제목은 도착했지만 초점이 제목에 없다.");
+  // 첫 몇 프레임이 같아도 렌더와 보정이 늦게 도착할 수 있다. 2.5초의 보정 구간을 지난 뒤 확인한다.
+  await page.waitForTimeout(2_800);
+  await settle(page);
+  const later = await page.evaluate((hash) => document.querySelector(
+    "#root [data-article-content] #" + CSS.escape(decodeURIComponent(hash.slice(1))),
+  ).getBoundingClientRect().top, seen.hash);
+  run.trace.push({ step: "arrival-settled", top: later });
+  const expected = seen.moved ?? seen.top;
+  if (run.motion === "wheel") assert.ok(Math.abs(seen.top - seen.moved - 200) <= 1, "휠 이동을 모사하지 못했다.");
+  assert.ok(Math.abs(later - expected) <= 2, `보던 위치가 바뀌었다. (기대 ${expected}px, 이후 ${later}px)`);
+}
+
 const cases = [
+  ["arrival", { slug: "vae", width: 390, height: 800 }],
+  ["arrival", { slug: "vae", width: 390, height: 800, motion: "wheel" }],
+  ["arrival", { slug: "transformer-architecture", width: 390, height: 800 }],
   ["scrolled", { slug: "dpo", width: 320, height: 568 }],
   ["scrolled", { slug: "dpo", width: 390, height: 800 }],
   ["title", { slug: "hw-memory", width: 1440, height: 900 }],
@@ -475,6 +547,7 @@ for (const engine of engines) {
           page.on("pageerror", (error) => run.failures.push(error.message));
           if (mode === "scrolled") return checkSectionFocus(page, run);
           if (mode === "title") return checkTitleFrames(page, run);
+          if (mode === "arrival") return checkSectionArrival(page, run);
           if (mode !== "touch") run.tab = await tabKey(page);
           if (mode === "resize") return checkSceneResize(page, run);
           await check(page, run);

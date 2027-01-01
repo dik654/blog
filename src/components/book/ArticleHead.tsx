@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { focusArticleSection } from "@/lib/article-focus";
+import { articleAnchorPosition, focusArticleSection } from "@/lib/article-focus";
 import ArticleLoadBoundary from "@/components/articles/article-load-boundary";
 import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import ShortExplainer, { type ShortExplainerPlayback } from "@/components/viz/ShortExplainer";
@@ -10,7 +10,7 @@ import BookPosition, { ChapterFlow } from "./BookPosition";
 
 /**
  * 글 머리: 제목 바로 아래에 두 그림을 접지 않고 기본으로 보인다.
- *  1. 위치 띠(낮은 한 줄): 장 흐름 그림에서 이 글이 맡은 칸이 켜져 있고, 앞 칸과 다음 칸이 양옆에 보인다.
+ *  1. 위치 띠의 위쪽 줄은 같은 장의 글을 목차 순서로 보여 준다. 아래쪽은 이 글의 입력, 지금 글, 출력을 잇는다.
  *  2. 이 글의 큰 그림: 켜진 칸을 확대한 ShortExplainer. 장면 하나가 본문 절 하나이고, 장면에서 그 절로 내려갈 수 있다.
  * 글 머리 원장에 없는 글은 위치와 장의 흐름을 보여 준다. 글 자체의 큰 그림과 구별한다.
  * 모든 장면의 "절로 내려가기" 줄을 한 칸에 겹쳐 가장 높은 줄 기준으로 높이를 잡으므로, 장면을 넘겨도 아래가 움직이지 않는다.
@@ -22,6 +22,7 @@ const LINK_CLASS =
 function focusSection(id: string) {
   const section = document.querySelector<HTMLElement>(`#root [data-article-content] #${CSS.escape(id)}`);
   if (section) focusArticleSection(section);
+  return section;
 }
 
 function BigPicture({ category, slug, route }: { category: string; slug: string; route: string }) {
@@ -133,14 +134,20 @@ function BigPicture({ category, slug, route }: { category: string; slug: string;
   const scenes = found.entry.scenes;
   const goTo = (id: string, button: HTMLButtonElement) => {
     playback.current?.pause();
-    // 바로 이어지는 Tab도 이 절에서 시작한다. 스크롤 위치는 ArticleHashAnchor가 맞춘다.
-    focusSection(id);
+    // 바로 이어지는 Tab도 이 절에서 시작한다.
+    const section = focusSection(id);
     const hash = `#${id}`;
     if (!location.hash) origin.current = { key: location.key, href: window.location.href, index: active, button };
     navigate(
       { pathname: location.pathname, search: location.search, hash },
       { replace: window.location.hash === hash, state: { articleHeadTarget: id } },
     );
+    // 떠나는 방문 기록의 위치를 보존하려고 주소가 바뀐 뒤에 움직인다.
+    // 다음 렌더가 늦어져도 클릭한 순간에 제목과 초점이 함께 도착한다.
+    if (section?.isConnected && window.location.hash === hash) {
+      const { top } = articleAnchorPosition(section, document.querySelector("#root header"));
+      window.scrollTo({ top, behavior: "instant" });
+    }
   };
   return (
     <div data-article-big-picture={spec.id} className="min-w-0 [&>figure]:mb-3 [&>figure]:mt-0">
