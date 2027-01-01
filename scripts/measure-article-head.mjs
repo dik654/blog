@@ -1,7 +1,7 @@
 // 글 머리 그림 측정. 실제 브라우저에서 잰다(코드에 있다고 세지 않는다).
 //
 //   node scripts/measure-article-head.mjs <route...> --base http://127.0.0.1:4291/blog [--progress] [--json out.json]
-//   --landscape: 글별 그림이 있는 글에서 가로 휴대폰 네 크기를 추가한다. 위치와 조작부는 왼쪽, 그림은 오른쪽이다.
+//   --landscape: 글별 그림과 장의 흐름 그림에 가로 휴대폰 네 크기를 추가한다. 위치와 조작부는 왼쪽, 그림은 오른쪽이다.
 //   --narrow: 기본 두 화면에 320×568, 360×640을 더해 글의 모든 장면에서 실제 절로 이동한다.
 //   예) node scripts/measure-article-head.mjs ai/tokenizer --base http://127.0.0.1:4291/blog
 //
@@ -153,6 +153,14 @@ async function measureViewport(page, result, vp) {
   const chapter = scenes ? undefined : chapterScenes.get(route);
   const m = await page.evaluate(measureInPage, { checks, expected, chapter });
   if (chapter && !m.hasHead) {
+    if (vp.landscape) {
+      const layout = await page.evaluate(readLayout, {
+        selector: '#root [data-book-position-flow] figure[data-viz="short-explainer"] svg[role="img"]',
+        href: base + articleHref(route),
+        route,
+      });
+      for (const issue of layout.issues) result.failures.push(tag + " " + issue);
+    }
     for (const issue of m.issues) result.failures.push(tag + " " + issue);
     if (m.beforeHead.length || !m.position || !m.current || m.position.top < m.headerBottom || m.horizontalOverflow) {
       result.failures.push(tag + " 위치 띠가 첫 화면에서 가려졌거나 그림 앞에 다른 내용이 있다");
@@ -249,7 +257,6 @@ try {
     const scenes = ledger.get(route);
     const result = { route, processed: !!scenes, widths: {}, failures: [] };
     for (const vp of VIEWPORTS) {
-      if (vp.landscape && !scenes) continue;
       const options = { viewport: { width: vp.width, height: vp.height }, reducedMotion: "reduce" };
       // 한 화면의 실패가 나머지 글의 측정과 결과 저장을 막지 않도록 한다.
       const sample = { route, processed: !!scenes, widths: {}, failures: [] };

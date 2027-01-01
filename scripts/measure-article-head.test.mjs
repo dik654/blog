@@ -156,6 +156,28 @@ test("글 머리와 절 이동을 실제 DOM에서 검사한다", async (t) => {
     assert.deepEqual(result.issues, []);
     assert.equal(result.current, true);
   });
+  await t.test("장 그림은 가로 화면의 위치 띠 옆에 완전히 들어와야 한다", async () => {
+    const size = page.viewportSize();
+    try {
+      await page.setViewportSize({ width: 667, height: 375 });
+      const sideways = () => {
+        document.querySelector("[data-article-head-position]").style.width = "350px";
+        document.querySelector("[data-book-position-flow]").style.cssText =
+          "position:absolute;left:375px;top:80px;width:260px;";
+      };
+      const beside = await chapterPosition(sideways);
+      assert.deepEqual(beside.issues, []);
+      assert.ok((await chapterPosition()).issues.some(s => s.includes("오른쪽")));
+      const overlapped = await chapterPosition(() => {
+        document.querySelector("[data-article-head-position]").style.width = "400px";
+        document.querySelector("[data-book-position-flow]").style.cssText =
+          "position:absolute;left:375px;top:80px;width:260px;";
+      });
+      assert.ok(overlapped.issues.some(s => s.includes("오른쪽")));
+    } finally {
+      await page.setViewportSize(size);
+    }
+  });
   for (const [name, change] of [
     ["고정 메뉴에 가린 위치 띠", () => document.querySelector("header").style.height = "210px"],
     ["위치 그림 앞의 본문", () => document.querySelector("h1").insertAdjacentHTML("afterend", "<p>먼저 읽으세요</p>")],

@@ -237,9 +237,16 @@ export function createArticleHeadChecks() {
       }
       const r = active?.getBoundingClientRect();
       if (beforeHead.length) issues.push("장의 위치 그림 앞에 글·접힌 상자가 남아 있다");
-      if (!nav || nav.getBoundingClientRect().top < header() ||
-          !r || r.top < nav.getBoundingClientRect().bottom || r.bottom > innerHeight) {
-        issues.push("장의 흐름 그림이 첫 화면의 위치 띠 아래에 다 들어오지 않는다");
+      const sideBySide = CSS.supports("grid-template-rows: subgrid") &&
+        matchMedia("screen and (orientation: landscape) and (35rem <= width < 64rem)").matches;
+      const band = nav?.getBoundingClientRect();
+      if (!band || band.top < header() || band.bottom > innerHeight || !r || r.bottom > innerHeight ||
+          (sideBySide
+            ? r.top < header() || r.top >= band.bottom || r.left < band.right
+            : r.top < band.bottom)) {
+        issues.push(sideBySide
+          ? "장의 흐름 그림이 첫 화면의 위치 띠 오른쪽에 다 들어오지 않는다"
+          : "장의 흐름 그림이 첫 화면의 위치 띠 아래에 다 들어오지 않는다");
       }
     } else if (all(head, "[data-article-big-picture]").length !== 1 || !big?.dataset.articleBigPicture ||
         big.dataset.articleBigPicture !== figure?.dataset.shortId || all(big, 'figure[data-viz="short-explainer"]').length !== 1) {

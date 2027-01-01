@@ -2,19 +2,20 @@
    그림에는 원래 폭 288px을 남긴다. 글씨와 조작부를 줄이지 않고 두 열로 배치한다. */
 @media screen and (orientation: landscape) and (35rem <= width < 64rem) {
   @supports (grid-template-rows: subgrid) {
-    #root:has([data-article-head]) header:has([data-mobile-sidebar-trigger]) > div:first-child { height: 44px; }
-    #root:has([data-article-head]) [data-site-header] > div:first-child > a,
-    #root:has([data-article-head]) :is([data-mobile-sidebar-trigger], [data-site-search-trigger]) {
+    #root:has(:is([data-article-head], [data-book-position-flow])) header:has([data-mobile-sidebar-trigger]) > div:first-child { height: 44px; }
+    #root:has(:is([data-article-head], [data-book-position-flow])) [data-site-header] > div:first-child > a,
+    #root:has(:is([data-article-head], [data-book-position-flow])) :is([data-mobile-sidebar-trigger], [data-site-search-trigger]) {
       min-height: 44px;
       height: 44px;
     }
-    #root:has([data-article-head]) :is([data-mobile-sidebar-backdrop], [data-mobile-sidebar-dialog]) { top: 45px; }
-    #root:has([data-article-head]) [data-site-header] { background: var(--background); }
-    main:has([data-article-head]) { padding-top: 0; padding-inline: clamp(2px, 50vw - 278px, 12px); }
+    #root:has(:is([data-article-head], [data-book-position-flow])) :is([data-mobile-sidebar-backdrop], [data-mobile-sidebar-dialog]) { top: 45px; }
+    #root:has(:is([data-article-head], [data-book-position-flow])) [data-site-header] { background: var(--background); }
+    main:has(:is([data-article-head], [data-book-position-flow])) { padding-top: 0; padding-inline: clamp(2px, 50vw - 278px, 12px); }
 
     /* 첫 두 행에 글 제목과 장 안내를 둔다. 질문, 재생 단추, 장면 제목까지가 왼쪽 열이다.
        범례, 결론, 주석, 읽기 도구와 본문으로 가는 단추는 아래에서 두 열을 다 쓴다. */
-    article:has(> div > [data-article-head] [data-article-player]) {
+    article:has(> div > [data-article-head] [data-article-player]),
+    article:has(> div > [data-book-position] [data-position-player]) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) clamp(298px, min(72svh, 100% - 258px), 370px);
       grid-template-rows: repeat(10, auto);
@@ -35,7 +36,8 @@
       > div > * { grid-column: 1 / -1; min-width: 0; }
     }
 
-    [data-article-head]:has([data-article-player]) {
+    [data-article-head]:has([data-article-player]),
+    [data-book-position]:has([data-position-player]) {
       grid-area: 1 / 1 / 11 / -1;
       display: grid;
       grid-template-columns: subgrid;
@@ -82,14 +84,20 @@
       [data-article-head-strip] > span > span { font-size: max(14px, .78rem); line-height: 1.18; }
     }
 
+    /* 글 그림 로딩이 실패하면 장 그림 아래에 재시도 안내가 뜬다.
+       그때는 이 두 열을 쓰지 않고 기존 세로 배치를 유지한다. */
     [data-article-big-picture],
+    :where([data-book-position]) [data-book-position-flow],
+    :where([data-book-position]) [data-book-position-flow] > [data-flow-figure],
+    :where([data-book-position]) [data-book-position-flow] > [data-flow-figure] > figure,
+    :where([data-book-position]) [data-book-position-flow] [data-viz-canvas],
     [data-article-big-picture] > figure,
     [data-article-big-picture] [data-viz-canvas],
-    [data-article-player],
-    [data-article-player] > [data-viz-live-only]:not([data-viz-controls]),
-    [data-article-player] .article-scenes,
-    [data-article-player] .article-scenes > div,
-    [data-article-player] [data-article-scene] {
+    :is([data-article-player], :where([data-book-position]) [data-position-player]),
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) > [data-viz-live-only]:not([data-viz-controls]),
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) .article-scenes,
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) .article-scenes > div,
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) [data-article-scene] {
       grid-area: 1 / 1 / -1 / -1;
       display: grid;
       grid-template-columns: subgrid;
@@ -99,33 +107,74 @@
     }
     [data-article-big-picture] > figure { grid-row-end: -2; }
     [data-article-head-targets] { grid-area: 10 / 1 / 11 / -1; }
-    [data-article-player] > [data-viz-live-only]:not([data-viz-controls]) {
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) > [data-viz-live-only]:not([data-viz-controls]) {
       padding: 1px 6px 6px 7px;
       row-gap: 3px;
     }
-    [data-article-player] [data-article-scene] > svg {
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) [data-article-scene] > svg {
       grid-area: 1 / 2 / 6 / 3;
       align-self: start;
       margin-block-start: clamp(0px, (100svh - 322px) / 3, 24px);
       max-width: clamp(288px, 64svh, 360px) !important;
     }
-    [data-article-player] .article-scenes {
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) .article-scenes {
       grid-row-end: -2;
       pointer-events: none;
     }
-    [data-article-player] [data-article-scene] > div { display: contents; }
-    [data-article-player] [data-article-scene] :is(svg, div, p) { pointer-events: auto; }
-    [data-article-player] [data-article-scene] > div > div:first-child { grid-area: 5 / 1; }
-    [data-article-player] [data-article-scene] [data-se-text="title"] {
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) [data-article-scene] > div { display: contents; }
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) [data-article-scene] :is(svg, div, p) { pointer-events: auto; }
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) [data-article-scene] > div > div:first-child { grid-area: 5 / 1; }
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) [data-article-scene] [data-se-text="title"] {
       font-size: max(17px, 1rem);
       line-height: 1.35;
     }
-    [data-article-player] [data-article-scene] > div > div[data-se-text] { grid-area: 6 / 1 / 7 / -1; }
-    [data-article-player] [data-article-scene] > div > p { grid-area: 7 / 1 / 8 / -1; }
-    [data-article-player] [data-article-scene] > div > p:last-child:not([data-se-text="takeaway"]) { grid-row: 8; }
-    [data-article-player] > [data-viz-live-only] > div:first-child { grid-area: 3 / 1; }
-    [data-article-player] > [data-viz-live-only] > div:first-child p { line-height: 1.22; }
-    [data-article-player] > [data-viz-live-only] > div:last-child { grid-area: 9 / 1 / 10 / -1; }
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) [data-article-scene] > div > div[data-se-text] { grid-area: 6 / 1 / 7 / -1; }
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) [data-article-scene] > div > p { grid-area: 7 / 1 / 8 / -1; }
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) [data-article-scene] > div > p:last-child:not([data-se-text="takeaway"]) { grid-row: 8; }
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) > [data-viz-live-only] > div:first-child { grid-area: 3 / 1; }
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) > [data-viz-live-only] > div:first-child p { line-height: 1.22; }
+    :is([data-article-player], :where([data-book-position]) [data-position-player]) > [data-viz-live-only] > div:last-child { grid-area: 9 / 1 / 10 / -1; }
+
+    /* 글별 그림이 없는 글은 장 흐름의 확대 경로와 범례도 보인다.
+       장면 번호는 낭독·참조 단추에서 분리해 진행 막대 옆에 놓는다. */
+    :where([data-book-position]) [data-book-position-flow] > [data-flow-figure] > figure {
+      grid-row-end: -2;
+      margin-block: 0;
+    }
+    :where([data-book-position]) [data-book-position-flow] [data-flow-targets] { grid-area: 10 / 1 / 11 / -1; margin-top: .5rem; }
+    :where([data-book-position]) [data-position-player] {
+      [data-article-scene] > div > p[data-se-text="small"]:not(:last-child) { grid-area: 6 / 1; }
+      [data-article-scene] > div > div[data-se-text] { grid-area: 6 / 2; }
+      > [data-viz-live-only] > div:last-child,
+      > [data-viz-live-only] > div:last-child > div { display: contents; }
+      [data-scene-count] { grid-area: 4 / 1; align-self: center; justify-self: start; }
+      [data-article-progress] { padding-left: 3rem; }
+      [data-speech-toggle] { grid-area: 9 / 1; justify-self: start; }
+      span:has(> [data-scene-ref]) { grid-area: 9 / 2; justify-self: end; }
+    }
+
+    /* 짧은 가로 화면에서도 제목의 첫 줄과 재생 단추를 함께 읽는다. */
+    @media (height < 22rem) {
+      #root article:has(> div > [data-article-head] [data-article-player]) > h1,
+      #root article:has(> div > [data-book-position] [data-position-player]) > h1 {
+        font-size: max(16px, .9rem); line-height: 1.14; letter-spacing: -.018em;
+      }
+      #root [data-article-head-position] [data-article-head-strip] {
+        letter-spacing: -.02em; padding-inline: 1px;
+        grid-template-columns: auto 12px fit-content(33%) 12px auto;
+      }
+      #root [data-article-head-position] ol li > * { line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+      #root [data-article-head-strip] > span > span { line-height: 1.14; letter-spacing: -.025em; }
+      #root [data-article-head-strip] > svg { width: 12px; }
+      #root [data-article-head-strip] > span { text-wrap: balance; word-break: keep-all; line-height: 1.15; }
+      #root [data-article-head-strip] > [aria-current="step"] { padding-inline: 2px; min-width: auto; }
+      #root [data-article-head-strip] [aria-current] > span:first-child { white-space: nowrap; }
+      #root :is([data-article-player], :where([data-book-position]) [data-position-player]) {
+        > [data-viz-live-only]:not([data-viz-controls]) { row-gap: 2px; }
+        > [data-viz-live-only] > div:first-child p { font-size: max(14.5px, .83rem); line-height: 1.18; }
+        [data-article-scene] [data-se-text="title"] { font-size: max(16px, .9rem); line-height: 1.2; letter-spacing: -.02em; }
+      }
+    }
 
     /* 절 제목 아래에서 도표에 쓰인 낱말까지 보이도록 빈 줄을 줄인다. */
     [data-article-content] :is(h2, h3):has(+ figure[data-viz]) {
@@ -221,20 +270,20 @@
       [data-section-player] [data-section-tools] { grid-area: 4 / 1 / 5 / -1; }
 
       /* 같은 모바일 조작부를 글 머리에서는 4행, 절에서는 2행에 둔다. */
-      :is([data-article-player], [data-section-player]) {
+      :is([data-article-player], :where([data-book-position]) [data-position-player], [data-section-player]) {
         --scene-button: 44px;
         --scene-gap: 4px;
         --controls-row: 4;
       }
       [data-section-player] { --controls-row: 2; }
-      :is([data-article-player], [data-section-player]) [data-article-progress] {
+      :is([data-article-player], :where([data-book-position]) [data-position-player], [data-section-player]) [data-article-progress] {
         grid-area: var(--controls-row) / 1;
         align-self: center;
         width: calc(100% - 3 * var(--scene-button) - 4 * var(--scene-gap));
         gap: 1px;
         min-width: 0;
       }
-      :is([data-article-player], [data-section-player]) > [data-viz-controls] {
+      :is([data-article-player], :where([data-book-position]) [data-position-player], [data-section-player]) > [data-viz-controls] {
         grid-area: var(--controls-row) / 1;
         min-height: 0;
         padding: 0;
@@ -242,9 +291,9 @@
         width: fit-content;
         justify-self: end;
       }
-      :is([data-article-player], [data-section-player]) [data-viz-desktop-controls],
-      :is([data-article-player], [data-section-player]) [data-viz-desktop-controls] + p { display: none; }
-      :is([data-article-player], [data-section-player]) [data-viz-mobile-controls] {
+      :is([data-article-player], :where([data-book-position]) [data-position-player], [data-section-player]) [data-viz-desktop-controls],
+      :is([data-article-player], :where([data-book-position]) [data-position-player], [data-section-player]) [data-viz-desktop-controls] + p { display: none; }
+      :is([data-article-player], :where([data-book-position]) [data-position-player], [data-section-player]) [data-viz-mobile-controls] {
         display: flex;
         min-height: 44px;
         margin: 0;
@@ -254,19 +303,19 @@
         color: #f1f5f9;
         background: transparent;
       }
-      :is([data-article-player], [data-section-player]) [data-viz-mobile-controls] button {
+      :is([data-article-player], :where([data-book-position]) [data-position-player], [data-section-player]) [data-viz-mobile-controls] button {
         width: var(--scene-button);
         height: var(--scene-button);
         color: inherit;
         background-color: #172338;
         border: 1px solid #7188a4;
       }
-      :is([data-article-player], [data-section-player]) [data-viz-mobile-controls] button:last-child:enabled {
+      :is([data-article-player], :where([data-book-position]) [data-position-player], [data-section-player]) [data-viz-mobile-controls] button:last-child:enabled {
         color: #0b1220;
         border-color: #fbbf24;
         background-color: #fbbf24;
       }
-      :is([data-article-player], [data-section-player]) [data-viz-mobile-controls] button:focus-visible { outline-color: #38bdf8; }
+      :is([data-article-player], :where([data-book-position]) [data-position-player], [data-section-player]) [data-viz-mobile-controls] button:focus-visible { outline-color: #38bdf8; }
     }
   }
 }

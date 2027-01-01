@@ -58,7 +58,7 @@ export async function readLayout({ selector, href, route, asset }) {
     const range = document.createRange();
     function showsText(el, prefix = "", { partial = false, direct = false } = {}) {
       if (!exposed(el)) return false;
-      // 장면 제목은 다음 줄이 화면 아래로 이어질 수 있다. 드러난 글자까지 가려져서는 안 된다.
+      // 장면 제목은 첫 줄 전체가 보여야 한다. 다음 줄도 온전한 픽셀이 있으면 가림을 검사한다.
       const part = (r) => partial && r.bottom > innerHeight
         ? { top: r.top, bottom: innerHeight, left: r.left, right: r.right, width: r.width, height: innerHeight - r.top } : r;
       if (!clearBox(el, part(el.getBoundingClientRect()))) return false;
@@ -68,14 +68,16 @@ export async function readLayout({ selector, href, route, asset }) {
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
         if (!n.textContent.trim() || (direct && n.parentElement !== el)) continue;
-        seen = true;
         if (!exposed(n.parentElement)) return false;
         range.selectNodeContents(n);
         const lines = Array.from(range.getClientRects()).filter((r) => r.width && r.height);
-        if (!lines.length) return false;
+        if (!lines.length || (partial && !seen && lines[0].bottom > innerHeight + 0.5)) return false;
+        seen = true;
         for (const line of lines) {
           const rect = part(line);
-          if (rect.height > 0 && (!clearBox(n.parentElement, rect) || !hit(n.parentElement, rect))) return false;
+          // 화면 경계에서 1px 미만만 남으면 elementFromPoint가 화면 밖 좌표로 반올림할 수 있다.
+          if (partial && rect.height < 1 && line.bottom > innerHeight) continue;
+          if (!clearBox(n.parentElement, rect) || !hit(n.parentElement, rect)) return false;
         }
       }
       return seen;
@@ -106,12 +108,13 @@ export async function readLayout({ selector, href, route, asset }) {
       if (!clearBox(svg, b) || probes.some(([x, y]) => !hit(svg, b, x, y))) issues.push("활성 장면 가림");
     }
     const article = root.querySelector("[data-article-big-picture]");
-    const subgrid = article && CSS.supports("grid-template-rows: subgrid");
+    const picture = article ?? root.querySelector("[data-book-position-flow]");
+    const subgrid = picture && CSS.supports("grid-template-rows: subgrid");
     const landscape = subgrid && matchMedia("screen and (orientation: landscape) and (35rem <= width < 64rem)").matches;
     if (!boxes.length || boxes.some((box) => !box.width || !box.height || box.left < -0.5 || box.right > innerWidth + 0.5 ||
         box.top < (landscape ? bar : nav.bottom) - 0.5 || box.bottom > innerHeight + 0.5)) issues.push("장면 잘림");
-    if (subgrid && (landscape || matchMedia("(width < 40rem)").matches)) {
-      const player = article.querySelector("[data-article-player]");
+    if (subgrid && (landscape || (article && matchMedia("(width < 40rem)").matches))) {
+      const player = picture.querySelector(article ? "[data-article-player]" : "[data-position-player]");
       const number = player?.querySelector("[data-scene-count]");
       const counter = number?.getBoundingClientRect();
       const track = player?.querySelector("[data-article-progress]");
@@ -128,7 +131,7 @@ export async function readLayout({ selector, href, route, asset }) {
             b.left < (controls[i - 1] ?? progress).right - 0.5)
             || last.right > innerWidth + 0.5 || titles.some((b) => b.top < last.bottom - 0.5)) issues.push("조작부 잘림 또는 겹침");
         if (landscape) {
-          const h1 = article.closest("article")?.querySelector(":scope > h1");
+          const h1 = picture.closest("article")?.querySelector(":scope > h1");
           const chapter = at?.querySelector(":scope > div:first-child > a[href]");
           const question = player.querySelector(":scope > [data-viz-live-only]:not([data-viz-controls]) > div:first-child > p");
           const index = stages.indexOf(svg);

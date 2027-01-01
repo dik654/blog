@@ -130,13 +130,14 @@ test("좁은 화면에서 위치와 활성 장면, 절 이동 버튼을 검사�
     ["스크롤해도 절 버튼이 가려짐", "[data-article-head-targets]" + cover, /절 이동 버튼 잘림 또는 가림/],
   ]) await t.test(name, async () => assert.match((await inspect(css)).join(", "), problem));
 
-  await t.test("가로 폰의 두 열은 글에만 적용하고 장·세로·큰 화면은 기존 배치를 따른다", async () => {
+  await t.test("가로 폰의 글과 장 그림은 두 열을 쓰고 세로·큰 화면은 기존 배치를 따른다", async () => {
     await page.setViewportSize({ width: 568, height: 320 });
-    assert.deepEqual(await inspect("", true), []);
+    assert.match((await inspect("", true)).join(", "), /장면 조작부/);
     assert.match((await inspect()).join(", "), /배치 오류|글 제목/);
     for (const [width, height] of [[559, 320], [568, 768], [1024, 700], [1440, 900]]) {
       await page.setViewportSize({ width, height });
       assert.deepEqual(await inspect(), []);
+      assert.deepEqual(await inspect("", true), []);
     }
   });
 
@@ -156,7 +157,7 @@ test("좁은 화면에서 위치와 활성 장면, 절 이동 버튼을 검사�
     [data-article-head-targets] { margin-top: 300px }
     [data-article-head-targets] button { width: 100px }
     [data-article-scene] svg { position: absolute; top: 58px; left: 252px; width: 292px; height: 210px }
-    [data-article-scene] p { margin-top: 85px }
+    [data-article-scene] p { margin-top: 64px }
   </style><div id="root"><header>메뉴</header><article><h1>합을 구한다</h1>
     <div data-article-head="ai/tokenizer">
       <nav data-article-head-position>
@@ -180,17 +181,36 @@ test("좁은 화면에서 위치와 활성 장면, 절 이동 버튼을 검사�
         </div>
       </figure><div data-article-head-targets><button data-flow-target>합계</button></div></div>
     </div></article></div>`;
-  async function wide(css = "") {
-    await page.setContent(landscape + "<style>" + css + "</style>");
+  async function wide(css = "", chapter = false) {
+    const source = chapter ? landscape
+      .replace('data-article-head="ai/tokenizer"', 'data-book-position="ai/tokenizer"')
+      .replace("data-article-big-picture", "data-book-position-flow")
+      .replace("data-article-player", "data-position-player")
+      .replace('<div data-article-progress><span data-scene-count>1/1</span>', '<span data-scene-count>1/1</span><div data-article-progress style="width:55px">')
+      .replace('<div data-article-head-targets><button data-flow-target>합계</button></div>', '<span data-flow-target aria-current="page">이 글</span>')
+      : landscape;
+    await page.setContent(source + "<style>" + css + "</style>");
     return (await page.evaluate(readLayout, { selector, route, href })).issues;
   }
   await t.test("640px 이상도 세 단추와 진행 번호가 같은 줄에 있다", async () => {
     for (const width of [560, 568, 640, 844, 1023]) {
       await page.setViewportSize({ width, height: 320 });
       assert.deepEqual(await wide(), []);
+      assert.deepEqual(await wide("", true), []);
     }
   });
   await page.setViewportSize({ width: 667, height: 320 });
+  await t.test("제목 둘째 줄이 화면 끝에 1px 미만만 걸쳐도 첫 줄은 온전히 보인다", async () => {
+    for (const chapter of [false, true]) {
+      assert.deepEqual(await wide("", chapter), []);
+      const delta = await page.locator("[data-se-text=title]").evaluate(el => {
+        const r = document.createRange();
+        r.selectNodeContents(el.lastChild);
+        return innerHeight - 0.25 - r.getBoundingClientRect().top;
+      });
+      assert.deepEqual(await wide(`[data-article-scene] p { transform: translateY(${delta}px) }`, chapter), []);
+    }
+  });
   for (const [name, css, pattern] of [
     ["고정 헤더 아래로 글 제목이 숨음", "h1 { transform: translateY(-12px) }", /글 제목/],
     ["글 제목 끝이 오른쪽 그림을 침범함", "h1 { width: 252px }", /오른쪽 장면/],
@@ -210,8 +230,18 @@ test("좁은 화면에서 위치와 활성 장면, 절 이동 버튼을 검사�
     ["장면 제목만 오른쪽으로 밀림", "[data-article-scene] p { transform: translateX(16px) }", /오른쪽 장면/],
     ["장면 제목과 단추가 겹침", "[data-article-scene] p { margin-top: -4px }", /겹침/],
     ["오른쪽 그림이 아래로 밀림", "[data-article-scene] svg { top: 145px }", /장면 잘림/],
+    ["장면 제목의 첫 줄이 반만 보임", "[data-article-scene] p { margin-top: 85px }", /장면 제목/],
+    ["장면 제목이 전부 화면 밖에 있음", "[data-article-scene] p { margin-top: 130px }", /장면 제목/],
+    ["제목 둘째 줄의 보이는 글자가 가려짐", "body::after { content: ''; position: fixed; inset: 310px 50% 0 0; background: white }", /장면 제목/],
     ["화면에 드러난 제목 첫 줄을 덮음", "body::after { content: ''; position: fixed; inset: 280px 50% 0 0; background: white }", /장면 제목/],
     ["오른쪽 그림의 글자가 테두리 밖으로 잘림", "svg text { transform: translateX(-21px) }", /오른쪽 장면/],
     ["오른쪽 그림의 글자만 사라짐", "svg text { opacity: 0 }", /오른쪽 장면/],
-  ]) await t.test(name, async () => assert.match((await wide(css)).join(", "), pattern));
+  ]) await t.test(name, async () => {
+    assert.match((await wide(css)).join(", "), pattern);
+    assert.match((await wide(css, true)).join(", "), pattern);
+  });
+  await t.test("장의 그림도 번호와 단추를 누를 공간이 필요하다", async () => {
+    assert.match((await wide("[data-scene-count] { visibility:hidden }", true)).join(", "), /진행 막대/);
+    assert.match((await wide("[data-position-player] { display:none }", true)).join(", "), /장면/);
+  });
 });
