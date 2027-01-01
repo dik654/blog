@@ -47,6 +47,12 @@
 [data-formula-annotation-mode] {
   padding-top: 0.375rem;
 }
+/* 가장 좁은 수식 상자에서는 바깥 테두리 안의 여백을 나눠 쓴다. */
+@container formula (width < 18rem) {
+  [data-formula-annotation-mode] [data-math-display="true"] {
+    padding-inline: 0.125rem;
+  }
+}
 [data-formula-operations] {
   margin-top: 0.375rem;
 }
