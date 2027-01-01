@@ -19,7 +19,7 @@ const scenes = [
     heading: "경계 0에서 시작한다",
     first: "best[0] = 0",
     second: "아직 읽은 조각이 없다.",
-    note: "‘▁’는 공백 표시다. 글자를 하나 읽을 때마다 경계 j가 1씩 커진다.",
+    note: "공백 표시 ‘▁’도 한 글자로 센다. 점수는 확률의 자연로그(ln)다.",
   },
   {
     label: "j = 1",
@@ -33,21 +33,21 @@ const scenes = [
     heading: "0에서 2까지 ‘▁안’을 읽는다",
     first: "0 + (−4.61) = −4.61",
     second: "best[2] = −4.61",
-    note: "best[0]에 ‘▁안’의 점수를 더한다. 출발점 0을 back[2]에 적는다.",
+    note: "‘▁안’은 ln(0.01) ≈ −4.61이다. back[2]에 0을 적는다.",
   },
   {
     label: "j = 3",
     heading: "경계 3에서 두 경로를 비교한다",
     first: "0 + (−6.21) = −6.21",
     second: "−4.61 + (−3.91) = −8.52",
-    note: "‘▁안’에 ‘녕’을 붙이면 −8.52다. 더 큰 값인 −6.21과 출발점 0을 적는다.",
+    note: "‘녕’은 ln(0.02) ≈ −3.91이다. 두 경로 중 점수가 더 큰 −6.21을 남긴다.",
   },
   {
     label: "역추적",
     heading: "경계 3에서 0으로 돌아간다",
     first: "back[3] = 0 → [▁안녕]",
     second: "0.002 ÷ 0.0002 = 10",
-    note: "한 번에 처음까지 왔다. ‘▁안녕’ 한 조각의 확률은 두 조각 경로의 10배다.",
+    note: "두 조각의 확률은 0.01 × 0.02 = 0.0002다. 한 조각은 그 10배다.",
   },
 ] as const;
 const labels = scenes.map(scene => scene.label);
@@ -121,7 +121,7 @@ export default function ViterbiTableViz() {
     <VizFrame
       eyebrow="비터비(Viterbi) 표 채우기"
       title="‘▁안녕’을 어디서 나눌까?"
-      description="경계 j까지 조각의 로그 확률을 더한다. 가장 큰 합은 best[j]에, 마지막 조각의 출발점은 back[j]에 적는다. 점수는 소수 둘째 자리까지 반올림했다."
+      description="‘▁안녕’ 한 조각의 점수는 ln(0.002) ≈ −6.21이다. 경계 j까지 읽은 조각의 점수를 더한다. 가장 큰 합은 best[j]에, 마지막 조각의 출발점은 back[j]에 적는다. 점수는 소수 둘째 자리까지 반올림했다."
       className="viterbi-frame viz-room-for-steps"
     >
       <div

@@ -74,54 +74,60 @@ export default function SparseWindowedAttentionPatternsArticle() {
         <ReceptiveFieldStackViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            슬라이딩 윈도 어텐션(sliding-window attention)은 가까운 위치만 보도록 마스크를 정한다. 앞 그림에서 창의 폭은 자기 자리까지 합쳐 3이다.
-            한 층에서 한 위치가 읽는 키는 최대 w개다. 토큰 하나를 더 만들 때 한 층의 어텐션 계산량과 보관하는 키·값의 양은 w에 비례한다.
-            토큰 n개를 모두 처리할 때는 이런 계산을 n번 한다.
+            슬라이딩 윈도 어텐션(sliding-window attention)에서는 각 질의가 최근 키를 최대 w개까지 읽는다.
+            앞 그림에서 창의 폭은 자기 자리까지 합쳐 3이다. 마지막 위치에서 키를 세 개 읽어도 과거로는 두 칸만 갈 수 있다.
+            이처럼 <strong>읽는 키 수</strong>와 <strong>과거로 닿는 거리</strong>를 구분해야 한다.
           </p>
           <p>
-            Mistral 7B 논문의 예에서는 창의 폭 W=4,096에 층 32개를 쓴다. 수신 범위(receptive field)를 계산할 때는 한 층에서 과거로
-            W칸까지 닿는다고 두자. k층을 지나면 W×k칸까지 닿고, 32층이면 131,072칸이 된다.
-            이는 정보가 지날 수 있는 거리다. 먼 곳의 사실을 실제로 찾아냈다는 뜻은 아니다.
+            토큰 하나를 더 만들 때 한 층의 어텐션 계산량과 보관할 키·값의 양은 창의 폭 w에 비례한다.
+            토큰 n개를 처리하면 이 계산을 n번 한다. 층을 쌓으면 한 층에서 읽은 위치를 거쳐 더 먼 곳에도 닿는다.
           </p>
           <p>
-            길이 32,768인 문맥의 마지막 위치는 32,767번이다. 한 층에 과거로 4,096칸씩 가면 8층에서 0번까지 닿는다.
-            아래 순환 버퍼처럼 <strong>현재 위치까지 합쳐</strong> 4,096개를 읽으면 한 층에 4,095칸씩만 갈 수 있다.
+            Mistral 7B 논문의 예에서는 창의 폭이 4,096이고 층이 32개다.
+            논문에서 수신 범위(receptive field)를 계산할 때는 한 층에서 과거로 최대 W=4,096칸까지 닿는다고 가정한다.
+            k개 층을 거치면 최대 거리는 W×k칸이고, 32층이면 131,072칸이다.
+            정보가 전달될 경로가 있어도 먼 곳의 사실을 실제로 찾아낸다는 보장은 없다.
+          </p>
+          <p>
+            길이 32,768인 문맥의 마지막 위치는 32,767번이다. 한 층씩 거슬러 갈 때마다 4,096칸을 이동하면 8층에서 0번까지 닿는다.
+            이번에는 아래 순환 버퍼처럼 <strong>현재 위치까지 합쳐</strong> w=4,096개의 키를 읽는다고 하자.
+            한 층에서 과거로 갈 수 있는 거리는 최대 W=4,095칸이다.
             8층을 거쳐 닿는 가장 먼 위치는 32,767 − 8×4,095 = 7번이다. 자기 자리까지 32,761개를 볼 수 있다.
-            0번까지 닿으려면 한 층이 더 필요하다. 다음 절에서는 먼 위치를 한 번에 연결하는 방법을 본다.
+            0번까지 닿으려면 한 층이 더 필요하다. 다음 절에서는 이렇게 먼 위치를 한 번에 연결하는 방법을 살펴본다.
           </p>
         </div>
         <ExplainedFormula
-          question="window w로 attention FLOP과 layer를 쌓았을 때의 수신 범위는 각각 어떻게 바뀔까?"
-          idea="계산량을 비교할 때는 질의 n개가 각각 키 n개 또는 w개를 읽는다고 둔다. 수신 범위를 셀 때는 한 층에 과거로 최대 W칸을 이동할 수 있다고 두고 층 수를 곱한다."
+          question="창의 폭 w는 어텐션 연산량에, 층 수 k는 수신 범위에 어떤 영향을 줄까?"
+          idea="계산량을 비교할 때는 질의 n개가 각각 키 n개 또는 w개를 읽는다고 둔다. 수신 범위를 구할 때는 한 층에서 과거로 닿는 최대 거리 W에 층 수 k를 곱한다."
           formula={String.raw`\mathrm{FLOP}_{\text{dense}} = 4n^2d,\qquad \mathrm{FLOP}_{\text{window}} = 4nwd,\qquad R_k = Wk`}
-          annotatedFormula={String.raw`\mathrm{FLOP}_{\text{window}} = \underbrace{4nwd}_{\text{query } n\text{개} \times \text{key } w\text{개}},\qquad R_k = \underbrace{Wk}_{\text{layer } k\text{개가 쌓은 수신 범위}}`} mobileFormula={String.raw`\begin{gathered}\mathrm{FLOP}_{\text{window}} = \underbrace{4nwd}_{\substack{\text{query } n\text{개}\\[2pt]\times \text{key } w\text{개}}},\\[10pt]R_k = \underbrace{Wk}_{\text{layer } k\text{개가 쌓은 수신 범위}}\end{gathered}`}
+          annotatedFormula={String.raw`\begin{aligned}\mathrm{FLOP}_{\text{dense}}&=\underbrace{4n^2d}_{\text{한 행에 키 }n\text{개}}\\[6pt]\mathrm{FLOP}_{\text{window}}&=\underbrace{4nwd}_{\text{한 행에 키 }w\text{개}}\\[6pt]R_k&=\underbrace{Wk}_{k\text{개 층을 거친 최대 거리}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}\mathrm{FLOP}_{\text{dense}}&=\underbrace{4n^2d}_{\text{키 }n\text{개씩}}\\[6pt]\mathrm{FLOP}_{\text{window}}&=\underbrace{4nwd}_{\text{키 }w\text{개씩}}\\[6pt]R_k&=\underbrace{Wk}_{k\text{층의 최대 거리}}\end{aligned}`}
           operations={[
-            { expression: String.raw`4n^2d`, annotation: ["query n개가 key n개를 모두 보는", "dense QK+PV의 FLOP"] },
-            { expression: String.raw`4nwd`, annotation: ["query n개가 key w개만 보도록", "mask를 고정했을 때의 FLOP"] },
-            { expression: String.raw`Wk`, annotation: ["window 폭 W에 layer 수 k를 곱해", "정보가 실제로 전달되는 최대 거리를 계산"] },
+            { expression: String.raw`4n^2d`, annotation: ["질의 n개가 키 n개씩 읽는다고 두고 두 행렬 곱의 연산량을 합한다."], calculation: "한 행에 키 32,768개" },
+            { expression: String.raw`4nwd`, annotation: ["한 행에 키 4,096개씩만 읽으면 계산량이 얼마나 줄어들까?"], calculation: "4,096 ÷ 32,768 = 1/8" },
+            { expression: String.raw`Wk`, annotation: ["현재를 포함해 4,096개를 읽으면 한 층에서 과거로 4,095칸 이동한다."], calculation: "4,095 × 8 = 32,760칸" },
           ]}
           terms={[
-            { symbol: "n", name: "Sequence 길이", description: "지금까지 처리한 전체 token 수이다." },
-            { symbol: "w, W", name: "창의 폭과 도달 거리", description: "w는 질의 하나가 읽는 키 수다. 수신 범위 식의 W는 한 층에서 과거로 닿는 최대 거리다. 이 예의 두 계산은 각각 4,096을 쓴다." },
-            { symbol: "d", name: "Head dimension", description: "attention-kernel-anatomy 글과 같은 head당 차원 수이다." },
-            { symbol: "R_k", name: "k layer 뒤의 수신 범위", description: "정보가 layer를 거쳐 전달될 수 있는 최대 거리이다." },
+            { symbol: "n", name: "문맥 길이", description: "지금까지 처리한 전체 토큰 수다." },
+            { symbol: "w, W", name: "창의 폭과 도달 거리", description: "w는 질의 하나가 읽는 키 수다. W는 한 층에서 과거로 닿는 최대 거리다. 현재 자리도 창에 포함하면 W는 w보다 한 칸 작다." },
+            { symbol: "d", name: "헤드 차원", description: "어텐션 헤드 하나에서 질의와 키 하나를 각각 이루는 수의 개수다. 여기서는 값 벡터의 차원도 d로 둔다." },
+            { symbol: "R_k", name: "k개 층을 거친 수신 범위", description: "정보가 k개 층을 거쳐 전달될 수 있는 이론상 최대 거리다." },
           ]}
-          assumptions={["계산량은 앞부분에 빈칸이 없는 직사각형을 기준으로 비교한다. 인과 마스크에서 실제로 열린 칸 수와 구분한다. 간격을 띄운 창이나 층마다 다른 폭은 별도로 다룬다.", "FLOP은 QK·PV matmul만 세고 global token이나 random key는 다음 절에서 더한다."]}
-          interpretation="n=32,768, w=4,096인 직사각형 계산에서는 연산량이 전체 어텐션의 8분의 1이다. Mistral 7B 논문이 보고한 32K의 KV 캐시 절감과 같은 비율이다. 한 층에서 과거로 W=4,096칸까지 닿는다고 두면 8층에서 32,768칸, 32층에서 131,072칸이다."
+          assumptions={["계산량은 앞부분에 빈칸이 없는 직사각형을 기준으로 비교한다. 인과 마스크에서 실제로 열린 칸 수와 구분한다. 간격을 띄운 창이나 층마다 다른 폭은 별도로 다룬다.", "연산량(FLOP)은 두 행렬 곱 QKᵀ와 PV만 센다. 내적에서 곱셈과 덧셈을 각각 한 번씩 세면 두 행렬 곱을 합쳐 칸마다 약 4d회다."]}
+          interpretation="n=32,768, w=4,096인 직사각형 계산에서는 연산량이 전체 어텐션의 8분의 1이다. Mistral 7B 논문이 보고한 32K의 KV 캐시 절감과 같은 비율이다. 현재까지 4,096개씩 읽으면 8층에서 최대 32,760칸을 거슬러 간다. 32,767번에서 출발하면 7번이다. 논문처럼 과거로 닿는 거리 자체를 W=4,096으로 두면 이론상 최대 거리는 8층에서 32,768칸, 32층에서 131,072칸이다."
         />
         <h3 id="rolling-buffer" className="scroll-mt-20 text-xl font-bold">최근 네 자리를 다시 쓰는 순환 버퍼</h3>
         <RollingBufferViz />
         <AlgorithmBlock
-          title="Rolling-buffer KV cache 갱신 (Mistral SWA)"
-          input={["새 token 위치 i의 K_i, V_i", "고정 크기 W인 순환 buffer K_buf, V_buf"]}
+          title="순환 버퍼에서 KV 캐시를 갱신하는 순서 (Mistral SWA)"
+          input={["새 토큰의 위치 i와 그 위치의 키 K_i, 값 V_i", "크기가 W로 고정된 순환 버퍼 K_buf, V_buf. 이 코드에서 W는 버퍼의 칸 수다. 앞 식에서는 이 값을 소문자 w로 썼다."]}
           steps={[
-            { code: "idx ← i mod W", note: "위치 i를 버퍼 크기로 나눈 나머지가 덮어쓸 slot이다." },
-            { code: "K_buf[idx] ← K_i;  V_buf[idx] ← V_i", note: "i ≥ W이면 그 slot에 있던 오래된 값이 그대로 사라진다. shift 연산은 없다." },
-            { code: "valid ← min(i + 1, W)", note: "버퍼가 아직 다 차지 않은 초반에는 실제로 쓰인 slot 수만 센다." },
-            { code: "for j in (i − valid + 1) … i:  S_j ← Q_i · K_buf[j mod W] / √d", note: "현재 위치 i를 포함해 최근 valid개 칸만 읽는다." },
-            { code: "O_i ← softmax(S) · V_buf[해당 slot]", note: "다음 step도 같은 크기 W의 K_buf, V_buf를 그대로 재사용한다." },
+            { code: "idx ← i mod W", note: "위치 i를 버퍼 크기로 나눈 나머지가 새 키와 값을 쓸 칸 번호다." },
+            { code: "K_buf[idx] ← K_i;  V_buf[idx] ← V_i", note: "i ≥ W이면 그 칸의 오래된 키와 값을 덮어쓴다. 다른 칸은 옮기지 않는다." },
+            { code: "valid ← min(i + 1, W)", note: "버퍼가 다 차기 전에는 실제로 채운 칸만 센다." },
+            { code: "for j in (i − valid + 1) … i:  S_j ← Q_i · K_buf[j mod W] / √d", note: "현재 위치 i까지 최근 valid개 토큰의 키를 시간순으로 읽고 질의와 짝지어 점수를 구한다." },
+            { code: "O_i ← softmax(S) · V_buf[해당 slot]", note: "키를 읽은 순서대로 값을 읽어 가중합을 구한다. 다음 토큰도 같은 K_buf와 V_buf에 쓴다." },
           ]}
-          output="O_i와 다음 step에서도 크기가 그대로인 K_buf, V_buf. 메모리는 i가 커져도 W로 고정된다."
+          output="출력 O_i와 갱신한 K_buf, V_buf가 남는다. i가 커져도 각 버퍼는 W칸만 쓴다."
         />
         <div id="paper-mistral" className="not-prose my-8 scroll-mt-24">
           <CitationBlock
@@ -177,18 +183,18 @@ export default function SparseWindowedAttentionPatternsArticle() {
           </p>
         </div>
         <ExplainedFormula
-          question="global token g개를 더하면 O(n) 성질을 유지하면서 비용은 얼마나 늘어날까?"
-          idea="보통 query는 window w개에 global token g개까지 더해서 본다. g가 n과 무관한 상수(BigBird는 O(1)개, 흔히 CLS 하나)로 남는 한 전체 비용은 여전히 n에 대해 선형이다."
+          question="전역 토큰 g개를 더해도 연산량이 O(n)일까? 비용은 얼마나 늘어날까?"
+          idea="일반 위치의 질의는 창 안에서 키 w개를 읽고 창 밖에서 전역 키 g개를 더 읽는다. BigBird에서는 문맥 길이 n과 무관하게 전역 토큰을 O(1)개만 쓴다. 흔히 CLS 하나를 쓴다. 창의 폭도 고정하면 전체 연산량은 n에 비례한다."
           formula={String.raw`\mathrm{FLOP}_{\text{dense}} = 4n^2d,\qquad \mathrm{FLOP}_{\text{sparse}} = 4n(w+g)d`}
-          annotatedFormula={String.raw`\mathrm{FLOP}_{\text{sparse}} = 4n\underbrace{(w+g)}_{\text{query 한 개가 보는 key 수}}d`} mobileFormula={String.raw`\begin{gathered}\mathrm{FLOP}_{\text{sparse}}\\[8pt]= 4n\underbrace{(w+g)}_{\substack{\text{query 한 개가}\\[2pt]\text{보는 key 수}}}d\end{gathered}`}
+          annotatedFormula={String.raw`\begin{aligned}\mathrm{FLOP}_{\text{dense}}&=\underbrace{4n^2d}_{\text{전체를 읽는 비용}}\\[6pt]\mathrm{FLOP}_{\text{sparse}}&=4n\underbrace{(w+g)}_{\text{질의 하나가 읽는 키 수}}d\end{aligned}`} mobileFormula={String.raw`\begin{aligned}\mathrm{FLOP}_{\text{dense}}&=\underbrace{4n^2d}_{\text{전체를 읽음}}\\[6pt]\mathrm{FLOP}_{\text{sparse}}&=4n\underbrace{(w+g)}_{\substack{\text{한 행의}\\[2pt]\text{키 수}}}d\end{aligned}`}
           operations={[
-            { expression: String.raw`4n^2d`, annotation: ["모든 query-key 쌍을 보는", "dense attention의 FLOP"] },
-            { expression: String.raw`4n(w+g)d`, annotation: ["query n개가 각자 window w개와", "global token g개, 총 (w+g)개만 보는 FLOP"] },
+            { expression: String.raw`4n^2d`, annotation: ["마스크를 씌우기 전에는 질의마다 모든 키를 읽는다."], calculation: "10 × 10 = 100칸" },
+            { expression: String.raw`4n(w+g)d`, annotation: ["키 3개에 전역 키 하나를 더한다. 빈칸과 중복은 아래에서 뺀다."], calculation: "10 × (3 + 1) = 40칸" },
           ]}
           terms={[
-            { symbol: "g", name: "Global token 수", description: "전체 n개와 예외적으로 attend하는 token 수이다." },
-            { symbol: "w", name: "Window 폭", description: "앞 절과 같은 local window 크기이다." },
-            { symbol: "n", name: "Sequence 길이", description: "attention이 다루는 전체 token 수이다." },
+            { symbol: "g", name: "전역 토큰 수", description: "모든 위치가 함께 읽는 전역 토큰의 수다." },
+            { symbol: "w", name: "창의 폭", description: "앞 절처럼 질의 하나가 창 안에서 읽는 키 수다." },
+            { symbol: "n", name: "문맥 길이", description: "어텐션에서 다루는 전체 토큰 수다." },
           ]}
           assumptions={["각 행에서 창 안의 키 w개와 창 밖의 전역 키 g개를 모두 읽는 직사각형을 가정한다. 그림에서는 10×(3+1)=40칸에서 첫 두 행의 빈자리 3칸과 0번 키를 두 번 센 3칸을 빼면 34칸이다.", "무작위로 더 고르는 키는 제외한다. 창의 폭과 전역 키 수를 고정하면 계산량은 길이 n에 비례한다. 전역 키 수가 n에 비례해 늘어나면 이 전제가 깨진다."]}
           interpretation="일반 위치 하나에서 w=4,096인 창 밖의 전역 토큰을 g=2개 더 읽으면 (w+g)/w ≈ 1.0005다. 전역 위치 자체가 전체를 읽는 양방향 방식에서는 그 계산도 별도로 더해야 한다. w와 g가 일정하면 이 항을 포함해도 계산량은 n에 비례한다."
