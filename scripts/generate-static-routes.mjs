@@ -479,6 +479,8 @@ const noScriptArticleRoutes = new Set([
   "ai/serving-architecture-matrix",
   "ai/agent-serving-slo-and-capacity",
   "gpu/pcie-blackwell-moe-node-build",
+  "ai/paired-experiment-design",
+  "embedded/timers-and-sampling",
 ]);
 const noScriptArticles = catalog.filter(
   (article) =>
