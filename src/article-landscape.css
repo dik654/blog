@@ -199,7 +199,8 @@
           text-align: center;
           word-break: keep-all;
         }
-        ol li > * { display: flex; text-wrap: wrap; }
+        /* 이웃 글과 입출력이 각각 세 줄이 되어도 장면 제목의 첫 줄이 보인다. */
+        ol li > * { display: flex; line-height: 1.06; text-wrap: wrap; }
         [data-article-head-strip] {
           grid-template-columns: minmax(0, 1fr) 10px fit-content(31%) 10px minmax(0, 1fr);
           align-items: center;
@@ -210,11 +211,11 @@
           word-break: normal;
           overflow-wrap: anywhere;
           text-wrap: wrap;
-          line-height: 1.12;
+          line-height: 1.06;
           letter-spacing: -.029em;
           display: block;
           text-align: center;
-          > span { line-height: 1.11; word-break: normal; display: inline; }
+          > span { line-height: inherit; word-break: normal; display: inline; }
           > span:first-child {
             display: inline-flex;
             vertical-align: baseline;
