@@ -161,6 +161,14 @@ export async function readLayout({ selector, href, route, asset }) {
             const named = new Set(labels.map(el => el.dataset.owner));
             const words = Array.from(svg.querySelectorAll("text[data-se]"));
             const frame = svg.getBoundingClientRect();
+            // SVG에 높이 상한이 걸리면 viewBox의 가로 비율과 실제 글자 배율이 달라질 수 있다.
+            if (words.some(el => {
+              const m = el.getScreenCTM();
+              if (!m) return true;
+              const scale = Math.min(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d));
+              const size = parseFloat(getComputedStyle(el).fontSize) * scale;
+              return !Number.isFinite(size) || size < (el.dataset.se === "label" ? 15 : 14) - 0.05;
+            })) issues.push("오른쪽 그림의 글자가 너무 작음");
             if (!nodes.length || nodes.some(el => !el.dataset.id || !named.has(el.dataset.id)) ||
                 words.some(el => !el.textContent.trim()) || [...nodes, ...words].some(el => {
                   const r = el.getBoundingClientRect();

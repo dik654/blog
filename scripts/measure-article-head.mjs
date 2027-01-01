@@ -1,7 +1,7 @@
 // 글 머리 그림 측정. 실제 브라우저에서 잰다(코드에 있다고 세지 않는다).
 //
 //   node scripts/measure-article-head.mjs <route...> --base http://127.0.0.1:4291/blog [--progress] [--json out.json]
-//   --landscape: 글별 그림과 장의 흐름 그림에 가로 휴대폰 네 크기를 추가한다. 위치와 조작부는 왼쪽, 그림은 오른쪽이다.
+//   --landscape: 글별 그림과 장의 흐름 그림에 높이 280px부터 가로 휴대폰 여덟 크기를 추가한다. 위치와 조작부는 왼쪽, 그림은 오른쪽이다.
 //   --narrow: 기본 두 화면에 320×568, 360×640을 더해 글의 모든 장면에서 실제 절로 이동한다.
 //   예) node scripts/measure-article-head.mjs ai/tokenizer --base http://127.0.0.1:4291/blog
 //
@@ -52,6 +52,10 @@ const VIEWPORTS = [
     { name: "360", width: 360, height: 640 },
   ] : []),
   ...(args.includes("--landscape") ? [
+    { name: "560x280", width: 560, height: 280, landscape: true },
+    { name: "568x280", width: 568, height: 280, landscape: true },
+    { name: "568x300", width: 568, height: 300, landscape: true },
+    { name: "568x312", width: 568, height: 312, landscape: true },
     { name: "568x320", width: 568, height: 320, landscape: true },
     { name: "667x375", width: 667, height: 375, landscape: true },
     { name: "812x375", width: 812, height: 375, landscape: true },

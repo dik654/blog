@@ -176,7 +176,7 @@ test("좁은 화면에서 위치와 활성 장면, 절 이동 버튼을 검사�
         </div>
         <div data-article-scene>
           <svg role="img" viewBox="0 0 292 210"><rect data-se="node" data-id="a" x="5" y="15" width="200" height="65" fill="white"/>
-            <text data-se="label" data-owner="a" x="20" y="45">1 + 2 = 3</text></svg>
+            <text data-se="label" data-owner="a" x="20" y="45" font-size="15">1 + 2 = 3</text></svg>
           <p data-se-text="title">1에 2를 더한다<br>합은 3이다</p>
         </div>
       </figure><div data-article-head-targets><button data-flow-target>합계</button></div></div>
@@ -229,6 +229,8 @@ test("좁은 화면에서 위치와 활성 장면, 절 이동 버튼을 검사�
     ["단추를 내려야 볼 수 있음", ".row { margin-top: 120px }", /장면 조작부/],
     ["장면 제목만 오른쪽으로 밀림", "[data-article-scene] p { transform: translateX(16px) }", /오른쪽 장면/],
     ["장면 제목과 단추가 겹침", "[data-article-scene] p { margin-top: -4px }", /겹침/],
+    ["넓이는 같지만 높이 때문에 그림 글씨가 축소됨", "[data-article-scene] svg { height: 180px }", /그림의 글자가 너무 작음/],
+    ["상자 이름만 14px로 축소됨", "[data-se=label] { font-size: 14px }", /그림의 글자가 너무 작음/],
     ["오른쪽 그림이 아래로 밀림", "[data-article-scene] svg { top: 145px }", /장면 잘림/],
     ["장면 제목의 첫 줄이 반만 보임", "[data-article-scene] p { margin-top: 85px }", /장면 제목/],
     ["장면 제목이 전부 화면 밖에 있음", "[data-article-scene] p { margin-top: 130px }", /장면 제목/],
