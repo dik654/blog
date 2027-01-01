@@ -659,7 +659,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/tokenizer": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-31",
+    reviewedAt: "2027-01-01",
     rationale: "문자열을 토큰 번호로 바꾸고 임베딩 표에서 행을 찾기까지 한 과정을 따라간다. BPE, WordPiece, Unigram이 각 예시를 어떻게 나누는지 비교하려면 앞에서 정한 어휘와 토큰 번호의 관계를 함께 읽어야 한다.",
     sharedGate: "처음 나온 예와 각 절에서 새로 쓰는 예를 구분한다. 바이트 병합 순서, 단어 일부를 읽지 못할 때의 처리, 학습과 서비스에서 경로를 고르는 기준을 다섯 절의 그림과 대조한다. 휴대폰에서도 원문부터 토큰 번호까지 다섯 단계가 보이고 병합 횟수와 분할 점수의 식을 순서대로 읽을 수 있어야 한다.",
   },
@@ -2965,7 +2965,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "rationale": "하나의 이동 (3,4)에서 좌표·길이·내적·투영을 차례로 계산하고 투영 길이의 제한으로 부등식을 얻습니다. 같은 벡터가 무엇을 남기고 버리는지 함께 보아야 내적을 의미 유사도나 투영을 원본 보존으로 잘못 읽지 않습니다. 퍼셉트론 증명은 이 관계의 실제 재사용을 펼침 영역으로 보존합니다.",
     "sharedGate": "길이 5, 차이 거리 5, 직각 내적 0, 가로 기준 (1,0)/(2,0)의 같은 투영 (3,0), 등호 50과 엄격한 상한 0<25를 검산합니다. 공식 문서의 tiny normalize 길이 .05와 cosine .03/.6, 정리의 R5·γ1 상한25까지 대조합니다.",
     "status": "implemented",
-    "reviewedAt": "2026-10-04"
+    "reviewedAt": "2027-01-01"
   },
   "crypto/reed-solomon": {
     "action": "keep",
@@ -2991,7 +2991,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/math-matrices-svd": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-12-30",
+    reviewedAt: "2027-01-01",
     rationale: "하나의 입력에 여러 행렬을 차례로 적용하며 크기와 방향이 바뀌는 과정을 살핀다. 곱의 순서와 작은 특잇값을 버린 결과를 같은 입력에서 대조한다.",
     sharedGate: "행렬의 각 차원과 곱셈 순서, 입력을 새 좌표로 옮긴 값과 복원한 값을 대조한다. 좁은 폭에서 줄을 바꾸어도 각 행과 열의 대응을 유지한다.",
   },
@@ -6173,7 +6173,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/kv-cache-fundamentals": "49a391ee800a71bf",
   "ai/math-exponents-logarithms": "b0745b2998e33aa6",
   "ai/math-high-dimensional-geometry": "8459270c7f82ea1c",
-  "ai/math-matrices-svd": "c4bbdea0be24f4b9",
+  "ai/math-matrices-svd": "e9c25ea5324787d0",
   "ai/serving-memory-admission-and-preemption": "308693abd24afe96",
   "crypto/fft": "f6500cd5a62e803b",
   "crypto/field-arithmetic": "a05e0de11caad929",
@@ -6182,7 +6182,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/cuda-shared-memory": "841318e44649b84c",
   "gpu/sm-warp-scheduling-and-issue": "dfb2afd3f14272ec",
   "ai/continuous-batching-step-anatomy": "2856ff6dc9176ca2",
-  "ai/math-vectors-inner-products": "545ccbbcfe2b0361",
+  "ai/math-vectors-inner-products": "3a9495583adb2f26",
   "ai/serving-latency-metrics-and-slo": "a2f87d514945a02a",
   "crypto/finite-field-theory": "bd06db513492c85b",
   "crypto/lagrange": "1716b498b30aba86",
@@ -6376,7 +6376,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/one-cycle-scheduling": "79d1099c4af60a46",
   "ai/warmup-scheduling": "3a2d41e98249e658",
   "ai/transformer-architecture": "ec0787e062c91c29",
-  "ai/tokenizer": "072adfa474cfb7f1",
+  "ai/tokenizer": "24bb3b88140c4f92",
   "ai/vae": "7f1837049a115e1d",
   "ai/vllm-paged-attention": "860ff550a249df63",
   "ai/vllm-spec-decode": "be5dc98899b5de29",

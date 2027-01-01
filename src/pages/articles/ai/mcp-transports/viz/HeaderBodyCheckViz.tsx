@@ -9,7 +9,7 @@ const SCENES = [
   {
     label: "POST 한 건의 도착",
     summary: "header + body",
-    note: "요청마다 POST 한 건을 보낸다. 앞쪽 header에는 MCP-Protocol-Version·Mcp-Method·Mcp-Name이, 뒤쪽 body에는 JSON-RPC id·method·params가 실린다.",
+    note: "요청마다 POST 한 건을 보낸다. 헤더에는 MCP-Protocol-Version, Mcp-Method, Mcp-Name을 적는다. 본문에는 JSON-RPC의 id, method, params를 넣는다.",
   },
   {
     label: "Gateway가 header로 고르는 route",

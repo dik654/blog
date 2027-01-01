@@ -4,7 +4,7 @@ export default function ConceptLadderViz({
   title,
   description,
   steps,
-  note = "각 상자는 앞 개념을 이해한 뒤에만 다음 상자로 넘어가는 학습 경계입니다.",
+  note = "앞 칸의 내용을 설명할 수 있으면 다음 칸으로 넘어간다.",
 }: {
   title: string;
   description: string;

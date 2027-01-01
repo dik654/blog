@@ -147,7 +147,7 @@ export default function OneCycleSchedulingArticle() {
             },
           ]}
           assumptions={[
-            "Optimizer·batch·augmentation·initialization은 실제 run과 맞춘다.",
+            "최적화 알고리즘, 배치 크기, 데이터 증강과 초기화 방법을 실제 학습과 맞춘다.",
             "Loss smoothing과 divergence rule은 미리 고정한다.",
             "Range test 뒤에는 model·optimizer state를 버리거나 초기 checkpoint로 rollback한다.",
           ]}

@@ -278,6 +278,8 @@ const noScriptArticleRoutes = new Set([
   "ai/gru",
   "ai/seq2seq",
   "ai/attention-theory",
+  "ai/math-vectors-inner-products",
+  "ai/math-matrices-svd",
   "ai/tokenizer",
   "ai/transformer-architecture",
   "ai/bert",
