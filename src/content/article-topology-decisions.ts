@@ -2773,7 +2773,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "ai/math-functions-derivatives-gradients": {
     "rationale": "입력 하나가 조금 변할 때 결과가 얼마나 변할지 예측한다. 제곱 함수의 평균 변화율에서 극한과 직선 근사로 넘어간다. 앞 글의 두 함수를 그대로 이어 연쇄법칙을 확인하고 모서리에서는 변화율을 정할 수 없는 이유를 살핀다. 입력이 둘인 예는 다음 글로 잇는다.",
-    "sharedGate": "제곱 함수의 x=3에서 간격 1, 0.1, 0.01과 음수 간격의 차분몫이 6에 가까워지는지 본다. 실제 변화 Δf=0.61과 접선으로 예측한 0.6을 구분한다. 2→7→49에서 0.01→0.03→약 0.42를 추적한다. 실제 0.4209와의 차이는 0.03²이다. Δu=0에서도 나눗셈 없는 증명을 유지한다. 분기 합산 7, ReLU의 부분기울기 [0,1]과 PyTorch의 선택 0을 구별한다.",
+    "sharedGate": "제곱 함수의 x=3에서 간격 1, 0.1, 0.01과 음수 간격의 차분몫이 6에 가까워지는지 본다. 실제 변화 Δf=0.61과 접선으로 예측한 0.6을 구분한다. 2→7→49에서 0.01→0.03→약 0.42를 추적한다. 예측한 변화 0.42는 두 띠의 넓이 0.21씩을 더한 값이다. 실제 변화 0.4209와의 차이가 모서리의 넓이 0.03²인지 원래 그림과 길이 100배 확대 그림에서 확인한다. Δu=0에서도 나눗셈 없는 증명을 유지한다. 분기 합산 7, ReLU의 부분기울기 [0,1]과 PyTorch의 선택 0을 구별한다.",
     "status": "implemented",
     "reviewedAt": "2027-01-01",
     "action": "keep"
@@ -2794,7 +2794,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "ai/math-gradients-jacobians": {
     "rationale": "입력이 여럿일 때 각 입력의 변화가 결과에 얼마나 반영되는지 묻는다. 한 결과의 변화율을 모아 방향을 비교한 뒤, 결과가 둘이면 같은 계산을 두 행에 쓴다. 좌표 단위, JVP와 VJP의 방향, 축별 미분만으로는 부족한 예를 함께 다룬다.",
-    "sharedGate": "f=x²+3y의 (2,−1)에서 변화율 4와 3을 구한다. 첫 방향에서 수선 길이 1.4와 방향미분 4.8을 구분하고 반대 방향의 −5도 본다. 변화 예측 0.48과 실제 0.4836을 대조한다. F=(x+y,xy)의 (2,3)에서 Jv=(−0.01,−0.01), 실제 곱의 변화 −0.0102와 차이 −0.0002를 검산한다. w=(2,−1)의 VJP=(−1,0), 등고선 식과 원문의 행 방향, 좌표 단위를 100배로 바꾼 뒤의 예측 0.04와 실제 변화 0.0401, 축별 미분의 반례도 확인한다.",
+    "sharedGate": "f=x²+3y의 (2,−1)에서 변화율 4와 3을 구한다. 첫 방향에서 수선 길이 1.4와 방향미분 4.8을 구분하고 반대 방향의 −5도 본다. 변화 예측 0.48과 실제 0.4836을 대조한다. F=(x+y,xy)의 (2,3)에서 Jv=(−0.01,−0.01), 실제 곱의 변화 −0.0102와 차이 −0.0002를 검산한다. 표의 각 행에서 입력별 기여를 먼저 읽고 두 출력의 예측값과 실제값을 숫자로도 확인한다. w=(2,−1)의 VJP=(−1,0), 등고선 식과 원문의 행 방향, 좌표 단위를 100배로 바꾼 뒤의 예측 0.04와 실제 변화 0.0401, 축별 미분의 반례도 확인한다.",
     "status": "implemented",
     "reviewedAt": "2027-01-01",
     "action": "keep"
@@ -2963,7 +2963,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/math-vectors-inner-products": {
     "action": "keep",
     "rationale": "하나의 이동 (3,4)에서 좌표, 길이, 내적, 투영을 계산하고 투영의 길이로 부등식을 얻는다. 두 이동을 이어 붙이고 같은 좌표를 투영해 보면 길이와 방향 중 무엇이 남는지 비교할 수 있다. 퍼셉트론 증명은 이 관계가 다시 쓰이는 예로 남긴다.",
-    "sharedGate": "(3,4)에 (−1,2)를 더할 때 두 번째 화살표의 길이와 방향이 그대로인지, 가로 2칸과 세로 6칸이 남는지 본다. 길이 5, 차이의 길이 5, 직각인 두 벡터의 내적 0, 가로 기준 (1,0)과 (2,0)의 같은 투영 (3,0), 등호 50과 엄격한 상한 0<25를 검산한다. 작은 입력의 정규화 결과 길이 0.05와 코사인 0.03 및 0.6, R=5와 γ=1일 때의 상한 25도 대조한다.",
+    "sharedGate": "(3,4)에 (−1,2)를 더할 때 두 번째 화살표의 길이와 방향이 그대로인지, 가로 2칸과 세로 6칸이 남는지 본다. 길이 5, 차이의 길이 5, 직각인 두 벡터의 내적 0을 확인한다. (3,4)의 길이 5와 (1,0)에 대한 내적 3을 구별하고 가로 기준 (1,0)과 (2,0)의 같은 투영 (3,0), 등호 50과 엄격한 상한 0<25를 검산한다. 작은 입력의 정규화 결과 길이 0.05와 코사인 0.03 및 0.6, R=5와 γ=1일 때의 상한 25도 대조한다.",
     "status": "implemented",
     "reviewedAt": "2027-01-01"
   },
@@ -6182,7 +6182,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/cuda-shared-memory": "841318e44649b84c",
   "gpu/sm-warp-scheduling-and-issue": "dfb2afd3f14272ec",
   "ai/continuous-batching-step-anatomy": "2856ff6dc9176ca2",
-  "ai/math-vectors-inner-products": "3d6b807fee5ace53",
+  "ai/math-vectors-inner-products": "b2a068f34f31c38d",
   "ai/serving-latency-metrics-and-slo": "a2f87d514945a02a",
   "crypto/finite-field-theory": "bd06db513492c85b",
   "crypto/lagrange": "1716b498b30aba86",
@@ -6207,8 +6207,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/reproducible-ml-execution": "30c4d9a0ddee6327",
   "ai/fold-local-validation": "ffb089c1659e635b",
   "ai/grouped-validation": "9e1e70b9b769310b",
-  "ai/math-functions-derivatives-gradients": "ccfc0351a1fe55c1",
-  "ai/math-gradients-jacobians": "549e0ab8ac71228d",
+  "ai/math-functions-derivatives-gradients": "6dac389dc7b2ab4c",
+  "ai/math-gradients-jacobians": "616504e3ffe86b87",
   "ai/math-optimization-objectives": "171f8db601795508",
   "ai/oof-risk-estimation": "2d9bf930c3d2b71a",
   "ai/validation-feedback-audit": "2025bb3ac3c5f1e1",

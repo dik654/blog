@@ -136,6 +136,34 @@
   }
 }
 
+:where(.chain-rate) {
+  .chain-board { position: relative; }
+  .chain-numbers[aria-hidden] { visibility: hidden; }
+  .chain-square {
+    display: block;
+    margin: auto;
+    width: 100%;
+    max-width: 24rem;
+    fill: var(--chain-ink, #173343);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .chain-board .chain-square { position: absolute; inset: 0; height: 100%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chain-live[data-chain-step="4"] {
+      .chain-top { animation: chain-rejoin .45s .45s backwards; }
+      .chain-side { animation: chain-rejoin .45s 1.2s backwards; }
+      .visible .chain-result { animation: chain-rejoin .35s 1.85s backwards; }
+    }
+    .chain-live[data-chain-step="5"] {
+      [data-corner] { animation: chain-rejoin .45s .6s backwards; }
+      .visible .chain-result { animation: chain-rejoin .35s 1.25s backwards; }
+    }
+    .chain-live[data-chain-step="6"] .visible .chain-result { animation: chain-rejoin .35s .75s backwards; }
+  }
+}
+
 @keyframes chain-carry {
   from { opacity: 0; transform: translateX(-160%); clip-path: inset(0 0 0 100%); }
   20% { opacity: 1; }
@@ -152,6 +180,10 @@
   to { opacity: 1; }
 }
 
+/* 가로 화면에서는 그림과 계산을 나란히 둔다. 일곱 단계가 모두 한 줄에 들어간다. */
+#root .chain-rate[data-viz="modern"] > [data-viz-canvas] {
+  min-height: min(11rem, 54svh) !important;
+}
 #root .chain-rate[data-viz="modern"] {
   height: auto !important;
   max-height: calc(100svh - 8rem) !important;

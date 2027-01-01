@@ -77,24 +77,24 @@ function useRowMotion(active: number, playing: boolean, reduced: boolean) {
 function Rates({ active }: { active: number }) {
   const computing = active === 1 || active === 2;
   return (
-    <div className="jr-rates">
-      <div className="jr-grid jr-input">
-        <span>입력<br />이동</span>
+    <div data-viz-playback-stage className="jr-rates" role="table" aria-label="입력별 변화율과 합과 곱의 변화 예측">
+      <div className="jr-grid jr-input" role="row">
+        <span role="columnheader">입력<br />이동</span>
         {["+0.01", "−0.02"].map((move, col) => (
-          <div key={move}>
+          <div key={move} role="columnheader">
             <span>{col === 0 ? "x = 2" : "y = 3"}</span>
             <b data-jacobian-cue={computing ? `pair-${col}` : "inputs"}>{move}</b>
           </div>
         ))}
-        <span>변화<br />예측</span>
+        <span role="columnheader">변화<br />예측</span>
       </div>
       {rows.map((row, i) => {
         const current = active === i + 1;
         return (
-          <div className="jr-grid jr-row" key={row.name} data-current={current || undefined}>
-            <span>{row.name}<br />{row.rule}</span>
+          <div className="jr-grid jr-row" role="row" key={row.name} data-current={current || undefined}>
+            <span role="rowheader">{row.name}<br />{row.rule}</span>
             {row.rates.map((rate, col) => (
-              <div key={col}>
+              <div key={col} role="cell" aria-label={active > i ? `변화율 ${rate}, 기여 ${row.parts[col]}` : `변화율 ${rate}`}>
                 <b data-jacobian-cue={current ? `pair-${col}` : `rates-${i}`}>
                   {i === 1 && (col === 0 ? "y = " : "x = ")}{rate}
                 </b>
@@ -103,7 +103,7 @@ function Rates({ active }: { active: number }) {
                 </span>
               </div>
             ))}
-            <span className="jr-slot jr-total" data-empty={active <= i || undefined}>
+            <span role="cell" className="jr-slot jr-total" data-empty={active <= i || undefined}>
               <b data-jacobian-cue={current ? "sum" : undefined}>−0.01</b>
             </span>
           </div>
@@ -156,12 +156,16 @@ function Working({ active }: { active: number }) {
 
 function Outputs({ active }: { active: number }) {
   return (
-    <div className="jr-outputs">
-      <div><span>결과</span><span>처음 → 1차 예측</span><span>실제</span></div>
+    <div className="jr-outputs" role="table" aria-label="예측값과 실제값 비교">
+      <div role="row">
+        <span role="columnheader">결과</span>
+        <span role="columnheader">처음 → 1차 예측</span>
+        <span role="columnheader">실제</span>
+      </div>
       {rows.map((row, i) => (
-        <div key={row.name}>
-          <span>{row.name}</span>
-          <span>
+        <div key={row.name} role="row">
+          <span role="rowheader">{row.name}</span>
+          <span role="cell">
             {row.initial}
             <span className="jr-slot" data-empty={active <= i || undefined}>
               <span data-jacobian-cue={active === i + 1 ? "prediction" : undefined}>
@@ -169,7 +173,7 @@ function Outputs({ active }: { active: number }) {
               </span>
             </span>
           </span>
-          <span className="jr-slot" data-empty={active < 3 || undefined}>
+          <span role="cell" className="jr-slot" data-empty={active < 3 || undefined}>
             <b data-jacobian-cue={i ? "actual-product" : "actual-sum"}>{row.actual}</b>
           </span>
         </div>
@@ -192,7 +196,7 @@ export default function JacobianRowsViz() {
         aria-label="야코비안의 두 행에서 합과 곱의 변화를 예측하고 실제 결과와 비교하는 과정"
         onKeyDown={scenes.onKeyDown}>
         <div ref={stage} data-viz-live-only className="jr-live">
-          <div className="jr-board" aria-hidden="true">
+          <div className="jr-board">
             <Rates active={active} />
             <Working active={active} />
             <Outputs active={active} />

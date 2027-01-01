@@ -44,7 +44,7 @@ function AdditionPlane({ step }: { step: number }) {
   const sum = step === 4;
   const scene = SCENES[step];
   return (
-    <div className="addition-plane mx-auto w-full">
+    <div data-viz-playback-stage className="addition-plane mx-auto w-full">
       <Plane
         minX={-2}
         maxX={5}

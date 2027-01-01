@@ -76,7 +76,7 @@ export default function MatrixProductViz() {
             ))}
           </div>
           <div className="product-stage" ref={stage} data-product-step={active} aria-hidden="true">
-            <div className="product-board">
+            <div data-viz-playback-stage className="product-board">
               <Matrix order={order} side="left" active={active} />
               <span>×</span>
               <Matrix order={order} side="right" active={active} />

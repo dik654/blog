@@ -46,7 +46,7 @@ function Operation({ name, value, stage, active }: {
 function Paths({ active }: { active: number }) {
   const input = 2;
   return (
-    <div className="compose-paths">
+    <div data-viz-playback-stage className="compose-paths">
       <div className="compose-head" aria-hidden="true">
         <span>입력</span><span>중간값</span><span>결과</span>
       </div>

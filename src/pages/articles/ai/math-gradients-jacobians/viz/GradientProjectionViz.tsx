@@ -47,7 +47,7 @@ function Plane({ step }: { step: Step }) {
   const py = distance ? -8 * dy / (distance * unit) : 0;
 
   return (
-    <svg className="gp-plane" viewBox="0 0 240 240" role="img"
+    <svg data-viz-playback-stage className="gp-plane" viewBox="0 0 240 240" role="img"
       aria-label={"기울기 (4, 3), 단위 방향 " + step.u + ". 수선 길이 " + distance + ", 발의 위치 " + step.location + ", 변화율 " + numberText(rate)}>
       <g transform="translate(120 120) scale(1 -1)" fill="none" strokeWidth="1.25">
         <path d="M-114 0H114M0 -114V114" stroke="#b6c5d0" strokeWidth="1" />
