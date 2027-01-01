@@ -15,8 +15,8 @@ import { SPARSE_GLOBAL_HEAD_SHORT } from "./sparse-windowed-attention-patterns/v
 import { LlmArchitectureLocator, LlmArchitectureMapReturn } from "./shared/LlmArchitectureLocator";
 
 /**
- * Sliding-window·sparse·hybrid attention은 mask가 어느 (query, key) 쌍을
- * 아예 계산하지 않을지 미리 정해 O(n²)을 O(n·w)로 낮추는 설계이다.
+ * 창 안의 키만 읽으면 한 층에서 계산할 쌍은 최대 n·w개다.
+ * 전체를 읽는 층이 일정 비율 남는 혼합 방식에는 n²에 비례하는 항이 남는다.
  *
  * 작성 규칙은 docs/coverage-batch-playbook.md를 따른다.
  * 절 머리 그림: problem·window·hybrid·boundary는 절 안 기존 Viz를 h2 바로 아래에 두고, sparse-global만 viz/sectionHeads.shorts.ts의 그림을 둔다.
@@ -280,61 +280,73 @@ export default function SparseWindowedAttentionPatternsArticle() {
 
       <section id="boundary" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          고정 패턴은 설계자가 정하고 Native Sparse Attention은 모델이 학습해 고른다
+          질의에 따라 읽을 블록이 달라진다
         </h2>
         <NsaBranchesViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            앞 세 패턴의 공통점은 어느 (query, key) 쌍을 볼지가 학습 전에 이미 정해진다는
-            것이다. window 폭, global token 위치, layer 비율은 모두 architecture 설정값이고
-            입력 내용과 무관하다. Native Sparse Attention(NSA)은 이 결정을 학습 가능한
-            연산으로 바꿔, 어떤 block을 볼지를 매 query마다 content 기반으로 고른다.
+            앞에서 미리 정한 것은 읽을 위치를 고르는 규칙이다. 창의 폭이 같아도 질의가 한 칸 옮겨 가면 창도 한 칸 옮겨 간다.
+            Longformer에서 질문 전체를 전역 토큰으로 쓰기로 해도 질문이 길어지면 전역 토큰 수가 늘어난다.
+            혼합 어텐션에서는 어느 층에 창을 쓸지 미리 정한다.
           </p>
           <p>
-            NSA는 branch 셋을 함께 돌린다. 첫째는 길이 32 token짜리 block을 stride 16으로 묶는 압축 branch, 둘째는 압축 단계의 attention score로 중요도를
-            매겨 크기 64인 block 16개를 고르는 선택 branch, 셋째는 최근 512 token을 보는 sliding-window branch이다.
+            긴 문서에서 지금 필요한 문장이 어디에 나올지 모른다면 어떻게 할까?
+            Native Sparse Attention(NSA)은 먼저 문맥을 압축해 훑는다. 그때 얻은 어텐션 점수로 어느 블록을 자세히 읽을지 고른다.
+            질의 위치가 같아도 입력 내용에 따라 점수 순위가 바뀌면 선택한 블록이 달라질 수 있다.
           </p>
           <p>
-            이 가운데 선택 branch만 놓고 보면 BigBird의 고정 random block 자리에 학습된 중요도 순위가 들어간 모습이다. 나머지 두 branch는 이 글의
-            window·global 아이디어와 겹친다.
+            그림은 논문의 실험 설정을 토큰 4,096개에 적용한 예다(가정).
+            <strong>압축</strong>할 때는 토큰 32개를 한 블록으로 묶고 시작점을 16칸씩 옮긴다.
+            첫 블록을 포함하면 요약이 (4,096 − 32) ÷ 16 + 1 = 255개다.
           </p>
           <p>
-            논문은 64K 길이에서 forward 9.0배, backward 6.0배, decoding 최대 11.6배 속도를 보고했다. 다만 이 수치는 저자가 고른
-            kernel·hardware·model 크기에서 잰 값이다. 고정 패턴과 달리 block 선택 자체가 추가 연산과 kernel 복잡도를 요구한다는 점은 이 글의
-            window·hybrid 패턴에는 없는 비용이다.
+            <strong>선택</strong>할 때는 원래 토큰을 64개씩 묶는다. 그림의 가운데 줄은 4,096 ÷ 64 = 64칸이다.
+            논문에서는 첫 블록 1개와 질의 근처 2개를 항상 읽는다. 그림에서는 맨 앞 칸과 현재까지 읽은 마지막 두 칸이 여기에 해당한다.
+            나머지 블록에서 점수가 높은 순으로 16 − 1 − 2 = 13개를 고른다. 이들을 합쳐 16개 블록에서 토큰 1,024개를 읽는다.
+          </p>
+          <p>
+            블록 번호는 0부터 센다. 토큰 4,096개를 읽은 시점에는 0번과 62번, 63번을 항상 읽는다.
+            마지막 장면처럼 2,560개를 읽은 시점에는 블록이 2,560 ÷ 64 = 40개이므로 0번과 38번, 39번을 항상 읽는다.
+          </p>
+          <p>
+            <strong>최근 창</strong>에서는 현재까지 512개를 따로 읽는다. 선택한 블록과 창에 같은 토큰이 들어갈 수도 있다.
+            NSA는 압축, 선택, 최근 창에서 얻은 세 결과에 각각 가중치를 곱해 더한다.
+            먼 위치와 연결을 추가할 때 BigBird는 무작위로 위치를 고르고 NSA는 블록별 점수를 쓴다.
+          </p>
+          <p>
+            블록을 고르는 계산이 더 들고 커널 구현도 복잡해진다. 그 비용을 감수하고도 얼마나 빨라졌을까?
+            논문 저자들은 A100 8장을 쓴 64K 문맥 실험에서 전체 어텐션보다 순전파는 최대 9.0배, 역전파는 최대 6.0배 빨랐다고 보고했다.
+            디코딩에서는 메모리 접근량이 속도를 좌우한다고 가정했다. 토큰 수로 환산한 접근량을 비교해 65,536 ÷ 5,632 ≈ 11.6배로 추정했다.
           </p>
         </div>
         <TermBreakdown
-          title="window·sparse·hybrid·NSA가 다르게 고정하는 축"
+          title="어디를 읽을지 정하는 네 가지 방법"
           description="네 방식은 읽을 위치를 고르는 기준이 다르다. 전체 문맥을 읽는 층이 있으면 그 층의 연산량은 길이의 제곱에 비례한다."
           items={[
-            { term: "Sliding-window(local) attention", description: "모든 query가 최근 w개 key만 보도록 고정한다.", example: "Mistral 7B, W=4096", boundary: "한 layer만으로는 w 밖 정보를 전혀 보지 못한다." },
-            { term: "Global attention", description: "소수 g개 token만 window 없이 전체를 본다.", example: "Longformer의 [CLS]·질문 token", boundary: "g가 n에 비례해 커지면 선형성이 깨진다." },
-            { term: "Hybrid attention", description: "token이 아니라 layer를 local·global로 나눈다.", example: "Gemma 3, local:global=5:1", boundary: "가까운 창으로 한 번에 닿지 않는 먼 위치도 전체를 읽는 층에서는 직접 연결된다." },
-            { term: "Native Sparse Attention", description: "볼 block을 query마다 학습된 중요도로 고른다.", example: "block 64, 상위 16개 선택", boundary: "선택 자체가 추가 연산이고 고정 패턴보다 kernel이 복잡하다." },
+            { term: "Sliding-window(local) attention", description: "질의마다 최근 키를 최대 w개까지 읽는다.", example: "Mistral 7B의 폭 4,096인 창", boundary: "한 층에서는 창 밖의 위치를 직접 읽을 수 없다." },
+            { term: "Global attention", description: "여러 위치에서 함께 읽을 전역 토큰 g개를 지정한다.", example: "Longformer의 [CLS]나 질문 토큰", boundary: "g가 n에 비례해 커지면 계산량도 더 이상 n에 비례하지 않는다." },
+            { term: "Hybrid attention", description: "최근 창을 읽는 층과 전체를 읽는 층을 섞는다.", example: "Gemma 3의 최근 창과 전체 문맥을 읽는 층의 비율은 5:1이다.", boundary: "전체를 읽는 층에서는 창 밖의 먼 위치에 바로 닿는다." },
+            { term: "Native Sparse Attention", description: "압축한 요약을 읽을 때 얻은 점수로 블록을 고른다.", example: "논문 실험에서는 64토큰짜리 블록 3개를 고정하고 13개를 점수로 고른다.", boundary: "선택에 추가 연산이 들고 커널 구현이 복잡해진다." },
           ]}
         />
         <ProgressiveDetail
-          title="고정 패턴을 그대로 써도 되는 경우와 학습된 sparsity가 필요한 경우"
-          preview="입력 분포가 안정적이고 원거리 정보의 위치를 미리 알거나 task가 정해 줄 수 있으면 고정 패턴으로 충분하고, 어느 과거 token이 중요한지가 입력마다 달라지면 NSA 같은 학습된 선택이 필요하다."
+          title="어떤 경우에 블록을 점수로 고를까?"
+          preview="멀리 있는 정보의 위치를 미리 짚을 수 있으면 고정 규칙으로 충분할 수 있다. 중요한 위치가 입력마다 달라지면 NSA처럼 점수를 써서 고르는 방법을 고려한다."
         >
           <p>
-            Longformer의 global token은 질문이 무엇인지 알기 때문에 사람이 정할 수 있는 경우이다. 반대로 어떤 과거 문장이 나중에 중요해질지 미리 알 수 없는
-            일반적인 긴 문서 생성이라면 고정된 window나 global 위치는 우연히 중요한 token을 놓칠 수 있다.
+            질문 답변에서는 질문이 어디까지인지 알 수 있어 Longformer처럼 그 구간을 전역 토큰으로 지정할 수 있다.
+            긴 문서를 생성할 때는 앞에서 쓴 어떤 문장이 나중에 중요해질지 몰라 창과 전역 토큰만으로는 필요한 정보를 놓칠 수 있다.
           </p>
           <p>
-            NSA의 선택 branch는 바로 이런 문서를 위해 매 query마다 다시 고른다. 대가로 압축·선택·window 세 branch를 함께 학습하고 서빙해야 하는 복잡도가
-            붙는다.
+            NSA는 질의마다 블록의 중요도를 다시 계산한다. 학습할 때도 서비스에서 실행할 때도 압축, 선택, 최근 창을 함께 처리해야 한다.
           </p>
           <p>
-            이 글이 다룬 mask가 정해진 뒤, 그 mask 안에 남은 tile을 GPU가 실제로 어떻게
-            빨리 계산하는지는{" "}
+            마스크에서 읽을 칸이 정해지면 GPU가 한 번에 계산할 칸 묶음인 타일을 살펴본다.{" "}
             <Link to="/cs/ai/attention-kernel-anatomy-and-backends#anatomy">
-              attention kernel 글
+              어텐션 커널 글
             </Link>
-            의 몫이다. window·sparse mask는 causal mask처럼 대각선을 잘라내는 것이 아니라
-            architecture가 정한 별도의 tile을 통째로 지우므로, 그 kernel이 이 mask 모양까지
-            받아들이는지가 다음 판단이다.
+            에서 다룬 인과 마스크는 미래의 키를 가린다. 여기에 최근 창을 적용하면 먼 과거도 가린다.
+            이때 커널이 창 밖의 타일을 통째로 건너뛸 수 있는지 확인해야 한다.
           </p>
         </ProgressiveDetail>
         <div id="paper-nsa" className="not-prose my-8 scroll-mt-24">
@@ -343,16 +355,14 @@ export default function SparseWindowedAttentionPatternsArticle() {
             citeKey={6}
             href="https://arxiv.org/abs/2502.11089"
           >
-            2025년 논문은 압축(block 32, stride 16), 선택(block 64, 상위 16개), 최근
-            512 token을 보는 sliding-window 세 branch를 hardware-aligned kernel로 함께
-            학습해, 고정 sparsity 패턴과 달리 어느 block을 볼지를 query마다 정한다. 64K
-            길이에서 forward 9.0배·backward 6.0배·decoding 최대 11.6배는 저자 자기보고
-            수치이다.
+            2025년 논문 10쪽의 실험에서는 압축 블록을 32토큰씩 16칸 간격으로 두고 최근 창은 512토큰으로 정했다.
+            선택 블록은 각각 64토큰이다. 총 16개에 첫 블록 1개와 질의 근처 2개가 포함되므로 점수로 고르는 수는 13개다.
+            그림 6은 64K에서 저자들이 측정한 순전파와 역전파 속도를, 표 4는 메모리 접근량으로 추정한 디코딩 속도를 보여 준다.
           </CitationBlock>
         </div>
       </section>
       <LlmArchitectureMapReturn
-        title="Sparse attention은 점수가 작은 칸을 사후에 지우는 방식이 아니라, 계산 전에 허용된 연결만 mask로 정한다."
+        title="희소 어텐션은 읽을 쌍을 추린 뒤 계산한다. NSA는 압축한 요약을 먼저 읽어 블록을 고를 점수를 얻는다."
         detail="다음 글은 token 사이 연결이 아니라 층 사이의 전달 통로를 하나에서 여러 residual stream으로 확장한다."
         nextHref="/cs/ai/hyper-connections-residual-streams"
         nextLabel="다음: Residual stream"

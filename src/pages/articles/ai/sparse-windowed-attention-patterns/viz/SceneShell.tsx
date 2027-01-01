@@ -22,7 +22,7 @@ export default function SceneShell({
   scenes: items,
   render,
 }: {
-  worked?: "reach" | "cache";
+  worked?: "reach" | "cache" | "blocks";
   eyebrow: string;
   title: string;
   description: string;
@@ -41,6 +41,7 @@ export default function SceneShell({
       <div
         id={scenes.playbackId}
         data-attention-example={worked}
+        data-attention-running={worked === "blocks" && scenes.inProgress ? true : undefined}
         data-viz-canvas
         tabIndex={0}
         role="group"
@@ -71,7 +72,7 @@ export default function SceneShell({
           ))}
         />
         <AnimatedSceneControls {...scenes} labels={labels} />
-        {worked === "cache" && (
+        {(worked === "cache" || worked === "blocks") && (
           <span className="sr-only" role="status" aria-atomic="true">
             {items[scenes.active].summary}. {items[scenes.active].note}
           </span>

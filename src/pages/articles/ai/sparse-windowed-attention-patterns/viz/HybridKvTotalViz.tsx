@@ -24,10 +24,10 @@ function LayerLengths({ active }: { active: number }) {
   const minimum = active === 3;
   const local = minimum ? 0 : mixed ? short : baseline - long;
   return (
-    <div className="kv-lengths" role="img" aria-label={
-      `전체를 저장하는 다섯 층은 ${fmt(long)}칸이다. 나머지 스물다섯 층은 ${fmt(local)}칸으로 계산한다.`
-    }>
-      <div className="kv-rows" aria-hidden="true">
+    <div className="kv-lengths">
+      <div className="kv-rows" role="img" aria-label={
+        `여섯 층마다 한 줄씩 전체 길이를 유지한다. 나머지 스물다섯 줄은 ${minimum ? "계산에서 뺀다" : mixed ? "각각 1,024칸으로 줄인다" : "아직 전체 길이다"}.`
+      }>
         {layers.map((keep, i) => (
           <div key={i} className="kv-track" style={{ transitionDelay: `${Math.floor(i / 6) * 120}ms` }}>
             <div data-whole={keep || undefined} style={{
@@ -36,7 +36,7 @@ function LayerLengths({ active }: { active: number }) {
           </div>
         ))}
       </div>
-      <div className="kv-ledger" aria-hidden="true">
+      <div className="kv-ledger">
         <div><b>긴 줄 5개</b><strong>{fmt(long)}</strong></div>
         <div><b>{minimum ? "제외한 25개" : mixed ? "짧은 줄 25개" : "나머지 25개"}</b><strong>{fmt(local)}</strong></div>
         {active >= 2 && <div><b>합계</b><strong>{fmt(long + local)}</strong></div>}

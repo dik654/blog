@@ -1,106 +1,125 @@
 import SceneShell from "./SceneShell";
 
-/**
- * 본문 대응: #boundary — NSA 의 세 branch. 압축(block 32, stride 16), 선택(크기 64 block 16 개),
- * 최근 512 token window. 그림 sequence 길이 n=4,096 과 query 위치, 고른 block 위치는 모두 가정.
- * 압축 요약 수 = (길이 − 32)/16 + 1 → 4,096: 255 · 2,560: 159. 선택 16 × 64 = 1,024 token.
- */
+// 논문 10쪽의 설정을 쓴다. 두 문맥 길이와 점수로 고른 블록 번호는 그림용 가정이다.
+// 길이는 현재까지 읽은 토큰 수다. 블록은 0번부터 세고 두 예 모두 블록 끝에 질의를 둔다.
 const SEQ = 4096;
 const BLOCK = 64;
 const BLOCKS = SEQ / BLOCK;
 const WINDOW = 512;
-const PICK_A = [0, 2, 5, 9, 10, 14, 21, 22, 27, 30, 33, 38, 41, 47, 50, 53] as const;
-const PICK_B = [0, 1, 4, 6, 8, 11, 13, 15, 17, 18, 20, 23, 25, 26, 29, 31] as const;
-const summaries = (length: number) => (length - 32) / 16 + 1;
+const PICK_A = [0, 2, 5, 9, 10, 14, 21, 22, 27, 30, 33, 38, 41, 47, 62, 63] as const;
+const PICK_B = [0, 1, 4, 6, 8, 11, 13, 15, 17, 18, 20, 23, 25, 26, 38, 39] as const;
+const summaries = (length: number) => Math.floor((length - 32) / 16) + 1;
 
 const SCENES = [
-  { label: "① 압축 branch", summary: `block 32 · stride 16 → 요약 ${summaries(SEQ)}개`, query: SEQ, focus: 0, note: "길이 32 token짜리 block을 16칸씩 밀며 겹치게 묶고, block 하나를 요약 하나로 줄인다. query는 sequence 전체를 이 거친 요약으로 훑는다." },
-  { label: "② 선택 branch", summary: "64-token block 중 16개 = 1,024 token", query: SEQ, focus: 1, note: "압축 단계의 attention score로 64-token block마다 중요도를 매기고 상위 16개 block 안의 token을 본다. 어느 block이 뽑히는지는 그림용 가정이다." },
-  { label: "③ Window branch", summary: `최근 ${WINDOW} token`, query: SEQ, focus: 2, note: "세 번째 branch는 앞 절들의 sliding window와 같은 모양으로, query 직전 512 token을 그대로 본다." },
-  { label: "④ 다른 query", summary: `query 위치 2,560(가정) · 요약 ${summaries(2560)}개`, query: 2560, focus: 1, note: "query가 바뀌면 선택 branch가 고르는 block도 다시 정해지고 window도 query를 따라 옮겨 간다. 고정 패턴과 달리 mask 모양이 query마다 다르다." },
+  {
+    label: "압축", summary: `4,096개 → 요약 ${summaries(SEQ)}개`, length: SEQ,
+    note: "앞 128개를 32개씩 묶는다. 시작점을 16칸씩 옮기면 묶음 7개가 들어간다.",
+  },
+  {
+    label: "선택", summary: "16개 × 64토큰 = 1,024토큰", length: SEQ,
+    note: "첫 블록과 최근 두 블록은 항상 읽는다. 요약을 읽을 때 얻은 점수로 13개를 더 고른다.",
+  },
+  {
+    label: "최근 창", summary: `최근 ${WINDOW}토큰`, length: SEQ,
+    note: "창은 현재 토큰까지 512개를 따로 읽는다. 선택한 블록과 겹치는 위치도 있다.",
+  },
+  {
+    label: "다른 질의", summary: `2,560개 → 요약 ${summaries(2560)}개`, length: 2560,
+    note: "창과 최근 두 블록이 왼쪽으로 옮겨 간다. 같은 위치에서도 점수가 바뀌면 다른 블록을 읽을 수 있다.",
+  },
 ] as const;
 
-const VW = 360;
-const LEFT = 58;
-const RIGHT = 344;
-const xOf = (pos: number) => LEFT + (pos / SEQ) * (RIGHT - LEFT);
-const ROW = [62, 104, 146] as const;
-const ROW_H = 18;
-const VH = 196;
-const BRANCH = ["압축", "선택", "window"] as const;
-const ZOOM_BLOCKS = [0, 1, 2, 3, 4, 5, 6] as const;
-const ZOOM_X = 148;
-const ZOOM_SCALE = 1.4;
+// 선택 줄 한 칸은 64토큰이다. 고정 블록은 가운데를 비워 색 없이도 구별한다.
+const BLOCK_WIDTH = 5;
+const xOf = (length: number) => length / BLOCK * BLOCK_WIDTH;
+const ROWS = ["압축", "선택", "창"] as const;
+const FIXED = "#92400e";
+const SCORED = "#155e93";
+
+function Branches({ active }: { active: number }) {
+  const { length } = SCENES[active];
+  const picks: readonly number[] = length === SEQ ? PICK_A : PICK_B;
+  const end = length / BLOCK;
+  const count = length.toLocaleString("ko-KR");
+  const dim = (row: number) => active === row || active === 3 ? 1 : 0.5;
+  return (
+    <div data-step={active} className="nsa-branches mx-auto grid w-full max-w-[28rem] grid-cols-1 gap-2 text-sm leading-5 tabular-nums">
+      <div className="flex items-center gap-2">
+        <span className="shrink-0">앞 128개 확대</span>
+        <svg className="h-6 min-w-0 flex-1" viewBox="0 0 128 22" preserveAspectRatio="none"
+          role="img" aria-label="32토큰씩 16칸 간격으로 겹치는 압축 블록 7개">
+          {Array.from({ length: summaries(128) }, (_, i) => (
+            <rect key={i} data-nsa-summary={i} style={{ animationDelay: `${i * 180}ms` }}
+              x={i * 16 + 0.5} y={1 + (i % 2) * 11} width={31} height={9}
+              fill="#e5def5" stroke="#6741a7" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+          ))}
+        </svg>
+      </div>
+      <div className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-2">
+        <div className="relative col-start-2 flex justify-between">
+          <span>0</span>
+          <span className="absolute font-semibold" style={{ right: `${100 * (1 - length / SEQ)}%` }}>{count}개</span>
+          {length < SEQ && <span>4,096</span>}
+        </div>
+        <div aria-hidden="true" className="nsa-tracks grid grid-rows-3 items-center">
+          {ROWS.map((row, i) => <b key={row} className={i === active ? "text-primary" : "font-normal"}>{row}</b>)}
+        </div>
+        <svg viewBox={`0 0 ${xOf(SEQ)} 96`} className="nsa-tracks w-full" preserveAspectRatio="none" role="img"
+          aria-label={`현재까지 ${count}토큰을 요약 ${summaries(length)}개로 압축한다. 선택 줄은 블록 0번과 ${end - 2}번, ${end - 1}번을 고정하고 점수로 13개를 더 고른다. 창은 최근 ${WINDOW}토큰이다.`}>
+          {ROWS.map((row, i) => (
+            <g key={row} transform={`translate(0 ${32 * i + 6})`}>
+              <rect width={xOf(SEQ)} height={20} fill="#eef2f6" />
+              {length < SEQ && <rect x={xOf(length)} width={xOf(SEQ - length)} height={20}
+                fill="white" stroke="#94a3b8" strokeDasharray="3 3" strokeWidth={1} />}
+            </g>
+          ))}
+          <rect y={6} width={xOf(length)} height={20} fill="#8262b5" opacity={dim(0)} />
+          <g opacity={dim(1)}>
+            {Array.from({ length: BLOCKS }, (_, block) => {
+              if (block >= end) return null;
+              const picked = picks.includes(block);
+              const fixed = picked && (block === 0 || block >= end - 2);
+              return (
+                <g key={block} transform={`translate(${block * BLOCK_WIDTH + 0.5} 38)`}
+                  data-block-kind={fixed ? "fixed" : picked ? "score" : undefined}
+                  style={{ animationDelay: `${500 + 75 * picks.indexOf(block)}ms` }}>
+                  <rect width={BLOCK_WIDTH - 1} height={20}
+                    fill={fixed ? FIXED : picked ? SCORED : "white"}
+                    stroke={picked ? "none" : "#94a3b8"} strokeWidth={0.5} />
+                  {fixed && <rect width={BLOCK_WIDTH - 1} y={8} height={4} fill="white" />}
+                </g>
+              );
+            })}
+          </g>
+          <rect data-window x={xOf(length - WINDOW)} y={70} width={xOf(WINDOW)} height={20} fill="#117664" opacity={dim(2)} />
+          <path d={`M${xOf(length) - 6} 0 h6 v6 Z`} fill="#17293e" />
+        </svg>
+      </div>
+      <div className="flex flex-wrap justify-center gap-x-4 font-semibold">
+        <span className="flex items-center gap-1.5">
+          <span aria-hidden="true" className="grid h-5 w-2 grid-rows-2 gap-1" style={{ color: FIXED }}>
+            <span className="bg-current" /><span className="bg-current" />
+          </span>
+          고정 3개
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span aria-hidden="true" className="h-5 w-2" style={{ backgroundColor: SCORED }} />점수로 선택 13개
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export default function NsaBranchesViz() {
   return (
     <SceneShell
-      eyebrow="Native Sparse Attention · 세 branch"
-      title="NSA는 같은 query로 굵기가 다른 세 범위를 함께 본다"
-      description="가로축은 sequence 위치이고 오른쪽 ▼가 query이다. 그림의 sequence는 4,096 token으로 잡았다(가정). 회색 점선 영역은 query 뒤의 아직 오지 않은 위치이다."
-      ariaLabel="NSA 의 압축, 선택, window branch 가 sequence 의 어느 부분을 보는지와 query 마다 선택이 달라지는 모습"
+      worked="blocks"
+      eyebrow="Native Sparse Attention"
+      title="점수로 고르는 블록은 몇 개일까?"
+      description="가로축은 토큰 수다. 삼각형은 현재까지 읽은 범위의 끝이고 점선은 아직 읽지 않은 부분이다. 문맥 길이와 점수로 고른 블록의 위치는 그림을 위한 가정이다."
+      ariaLabel="압축한 요약과 선택한 블록, 최근 창을 같은 축에서 비교한다."
       scenes={SCENES}
-      render={(active) => {
-        const scene = SCENES[active];
-        const q = scene.query;
-        const picks: readonly number[] = q === SEQ ? PICK_A : PICK_B;
-        const dim = (branch: number) => (scene.focus === branch || active === 3 ? 1 : 0.35);
-        return (
-          <svg viewBox={`0 0 ${VW} ${VH}`} className="mx-auto h-auto w-full max-w-[440px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
-            <g opacity={active === 0 ? 1 : 0}>
-              <text x={LEFT} y={14} fontSize={11} fill="#64748b">앞 128 token 확대</text>
-              {ZOOM_BLOCKS.map((block) => {
-                const start = block * 16;
-                const lane = block % 2;
-                return (
-                  <g key={block}>
-                    <rect x={ZOOM_X + start * ZOOM_SCALE} y={6 + lane * 12} width={32 * ZOOM_SCALE - 1} height={9} rx={2} fill="#7c3aed" fillOpacity={0.2} stroke="#7c3aed" strokeWidth={1} />
-                  </g>
-                );
-              })}
-              <text x={ZOOM_X} y={42} fontSize={10} fill="#6d28d9">32 token block 이 16 칸씩 겹쳐 이어짐</text>
-            </g>
-            <text x={xOf(q)} y={ROW[0] - 8} textAnchor="middle" fontSize={11} fontWeight={700} fill="#1e293b">▼</text>
-            {ROW.map((y, branch) => (
-              <g key={BRANCH[branch]} opacity={dim(branch)}>
-                <text x={LEFT - 6} y={y + 13} textAnchor="end" fontSize={11} fontWeight={scene.focus === branch ? 700 : 400} fill="#334155">
-                  {BRANCH[branch]}
-                </text>
-                <rect x={LEFT} y={y} width={RIGHT - LEFT} height={ROW_H} fill="none" stroke="#cbd5e1" strokeWidth={1} />
-                {q < SEQ && <rect x={xOf(q)} y={y} width={RIGHT - xOf(q)} height={ROW_H} fill="#94a3b8" fillOpacity={0.15} stroke="#94a3b8" strokeWidth={1} strokeDasharray="3 3" />}
-              </g>
-            ))}
-            <g opacity={dim(0)}>
-              <rect x={LEFT} y={ROW[0]} width={xOf(q) - LEFT} height={ROW_H} fill="#7c3aed" fillOpacity={0.18} stroke="#7c3aed" strokeWidth={1} />
-            </g>
-            <g opacity={dim(1)}>
-              {Array.from({ length: BLOCKS }, (_, block) => {
-                const available = (block + 1) * BLOCK <= q;
-                const picked = picks.includes(block);
-                return (
-                  <rect
-                    key={block}
-                    x={xOf(block * BLOCK) + 0.4}
-                    y={ROW[1] + 1}
-                    width={xOf(BLOCK) - LEFT - 0.8}
-                    height={ROW_H - 2}
-                    fill={picked ? "#2563eb" : "none"}
-                    fillOpacity={picked ? 0.7 : 0}
-                    stroke={available ? "#cbd5e1" : "none"}
-                    strokeWidth={0.5}
-                  />
-                );
-              })}
-            </g>
-            <g opacity={dim(2)}>
-              <rect x={xOf(q - WINDOW)} y={ROW[2]} width={xOf(q) - xOf(q - WINDOW)} height={ROW_H} fill="#16a34a" fillOpacity={0.45} stroke="#16a34a" strokeWidth={1} />
-            </g>
-            <text x={LEFT} y={VH - 10} fontSize={11} fill="#64748b">위치 0</text>
-            <text x={RIGHT} y={VH - 10} textAnchor="end" fontSize={11} fill="#64748b">4,096</text>
-            <text x={(LEFT + RIGHT) / 2} y={VH - 10} textAnchor="middle" fontSize={11} fill="#64748b">선택 칸 1개 = 64 token</text>
-          </svg>
-        );
-      }}
+      render={active => <Branches active={active} />}
     />
   );
 }

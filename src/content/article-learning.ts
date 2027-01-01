@@ -185216,7 +185216,7 @@ export const ARTICLE_LEARNING: Readonly<
         answerChecklist: [
           "global layer=5, local layer=35",
           "(5n+35w)/(40n)",
-          "약 12.9%",
+          "363,520 ÷ 2,621,440 = 0.138671875, 약 13.9%",
         ],
         requiredConcepts: ["windowed-global-hybrid-layer-schedule"],
         sectionId: "hybrid",
@@ -185338,13 +185338,13 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Native Sparse Attention",
         href: "https://arxiv.org/abs/2502.11089",
         problem:
-          "고정 sparsity 패턴은 입력 내용과 무관하게 정해져 있어, 어떤 과거 token이 실제로 중요한지 반영하지 못할 수 있다.",
+          "최근 몇 칸을 읽을지, 질문에 속한 토큰을 모두 읽을지 규칙을 정해도 지금 질의에 중요한 먼 구절이 그 밖에 남을 수 있다.",
         contribution:
-          "압축(block 32, stride 16), 선택(block 64, 상위 16개), 최근 512 token sliding-window 세 branch를 hardware-aligned kernel로 함께 학습해 어느 block을 볼지 query마다 정한다.",
+          "32토큰씩 16칸 간격으로 압축하고, 64토큰짜리 블록 16개와 최근 512토큰도 읽는다. 논문 실험에서는 첫 블록 1개와 가까운 2개를 고정하고 나머지 13개를 질의별로 압축 단계의 점수에 따라 고른다.",
         assumptions:
           "논문이 실험한 모델 크기, kernel 구현, 학습 데이터를 전제한다.",
         evidenceScope:
-          "64K 길이에서 forward 9.0배·backward 6.0배·decoding 최대 11.6배는 저자 자기보고이다.",
+          "길이 65,536에서 저자들이 측정한 속도 향상은 순전파 9.0배, 역전파 6.0배다(그림 6). 디코딩의 11.6배는 메모리 접근량의 비율 65,536 ÷ 5,632로 추정한 값이다(표 4).",
         notClaim:
           "이 속도 배율이 다른 kernel 구현이나 하드웨어에서 그대로 재현된다는 뜻은 아니다.",
         sectionId: "paper-nsa",

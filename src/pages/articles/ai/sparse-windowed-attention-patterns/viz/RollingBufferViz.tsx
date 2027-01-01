@@ -97,7 +97,8 @@ function Board({ i }: { i: number }) {
   const from = (i + .5) * 280 / steps.length;
   const to = (index + .5) * 280 / W;
   return (
-    <div className="rb-board" aria-hidden="true">
+    <div data-viz-playback-stage className="rb-board" role="img"
+      aria-label={`저장 순서는 ${stored.map(n => n ?? "빈칸").join(", ")}. 시간순으로 읽은 토큰은 ${read.map(pair => pair.token).join(", ")}.`}>
       <div className="rb-row">
         <span>도착순</span>
         <div className="rb-stream">

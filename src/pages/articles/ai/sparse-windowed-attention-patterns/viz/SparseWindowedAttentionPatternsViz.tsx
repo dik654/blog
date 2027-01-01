@@ -145,6 +145,7 @@ export default function SparseWindowedAttentionPatternsViz() {
             ))}
           />
           <StableSceneStack
+            playbackStage
             className="mask-plot items-center sm:col-start-1 sm:row-span-2 sm:row-start-1"
             active={mask === "Hybrid" ? 1 : 0}
             scenes={[
