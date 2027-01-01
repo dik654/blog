@@ -316,12 +316,14 @@ export function useAnimatedScenes(
   }, [active, intervalMs, length, loop, pauseWithinScene, paused, playing, reducedMotion]);
 
   useLayoutEffect(() => {
+    // 같은 판에서 계산만 진행할 때는 확대하거나 초점을 맞춘 위치에서 다음 값을 비교한다.
+    if (scenesStacked && pauseWithinScene) return;
     const sceneRoot = document.getElementById(playbackId);
     const scrollRegion = sceneRoot?.parentElement?.closest("[data-viz-canvas]");
     if (scrollRegion instanceof HTMLElement && scrollRegion !== sceneRoot) {
       scrollRegion.scrollTop = 0;
     }
-  }, [active, playbackId]);
+  }, [active, pauseWithinScene, playbackId, scenesStacked]);
 
   const setActive = (value: number) => {
     setActiveState(

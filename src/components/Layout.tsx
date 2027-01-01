@@ -116,7 +116,7 @@ export default function Layout() {
 
   return (
     <div ref={layoutRef} data-site-layout className="min-h-svh bg-background overscroll-none">
-      <header data-site-header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 @container/site-bar">
+      <header data-site-header className="sticky top-0 z-50 border-b bg-background @container/site-bar">
         <div className="flex h-14 items-center px-4 sm:px-6 lg:@max-[48rem]/site-bar:px-2 @max-[13rem]/site-bar:px-1">
           <button
             ref={mobileSidebarTriggerRef}

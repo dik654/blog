@@ -163,3 +163,10 @@
   .byte-example > :first-child { margin-bottom: .3rem; }
   .byte-strip { font-size: 1.21rem; line-height: 1.48; }
 }
+
+/* 병합 횟수와 관계없이 바이트 경계는 같은 자리에 둔다. */
+.byte-example, .byte-reference { container: byte-cell / inline-size; }
+@container byte-cell (width < 10.5rem) {
+  .byte-result { display: grid; justify-content: start; }
+  .byte-table { grid-template-columns: minmax(0,1fr); row-gap: .45rem; }
+}

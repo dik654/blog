@@ -229,3 +229,9 @@
   .vt-piece { padding-block: 0; }
   .vt-scores :is(th, td) { padding-block: 1px; }
 }
+
+/* 점수가 바뀌어도 마이너스 부호와 소수 둘째 자리를 같은 칸 안에 둔다. */
+@container viterbi (width < 13rem) {
+  .vt-board { font-size: max(14px, 6.25cqi); }
+  .vt-piece span, .vt-scores td { white-space: nowrap; letter-spacing: -.025em; }
+}

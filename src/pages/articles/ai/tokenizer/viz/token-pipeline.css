@@ -305,3 +305,23 @@
   [data-pipeline-stages] > button { min-height: 1.5rem; }
   [data-pipeline-stages] > button > :last-child { font-size: .82rem; }
 }
+
+/* 폭이 부족하면 번호와 단계 이름 아래에 값을 쓴다.
+   글자를 키울 때에도 표의 마지막 열에 한 글자씩 들어가는 일을 막는다. */
+@container token-pipeline (width < 26rem) {
+  #root .token-pipeline-frame .token-process {
+    grid-template-areas: "strip" "stages" "rule";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    flex-grow: 0;
+  }
+  [data-pipeline-stages] { grid-template-rows: none; }
+}
+@container token-pipeline (width < 12rem) {
+  [data-pipeline-stages] > button {
+    grid-template-columns: 1.15rem minmax(0,1fr);
+    row-gap: .1rem;
+    padding: .25rem .14rem;
+  }
+  [data-pipeline-stages] > button > :last-child { grid-column: 1 / -1; }
+}

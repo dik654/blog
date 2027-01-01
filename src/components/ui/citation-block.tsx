@@ -33,7 +33,7 @@ export function CitationBlock({
   const icon = type === "code" ? "</>" : type === "spec" ? "§" : "\u{1F4C4}";
 
   return (
-    <div className="not-prose my-3">
+    <div className="not-prose my-3" data-citation-block>
       <button
         type="button"
         aria-expanded={open}

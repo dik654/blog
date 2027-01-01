@@ -618,6 +618,12 @@ figure[data-viz="lesson-flow-v4"] [data-concept-step] {
 
 /* 확대된 경로는 한 줄에 한 단계씩 배치해 두 링크와 현재 글 제목을 모두 보여 준다. */
 @container article (width < 15.75rem) {
+  /* 출처가 배지와 화살표 사이에서 한 글자씩 잘리지 않게 한다. */
+  [data-citation-block] {
+    overflow-wrap: anywhere;
+    > button > .flex-1 { order: 1; flex-basis: 100%; }
+    > button > :last-child { margin-left: auto; }
+  }
   [data-article-scope-path] {
     @media (width < 40rem) {
       display: grid;
@@ -909,6 +915,37 @@ html.js-enabled figure[data-viz="modern"].viz-room-for-steps:has([data-viz-contr
 html.js-enabled figure[data-viz="modern"].viz-room-for-steps:has([data-viz-controls]) > [data-viz-canvas] {
   min-height: min(11rem, 54svh) !important;
   overscroll-behavior-y: auto;
+}
+
+/* 확대할 때 계산판과 재생 단추를 함께 볼 공간을 남긴다. */
+#root figure.viz-room-for-steps:is(:has([data-viz-playback-stage]), .token-pipeline-frame, .byte-merge-frame, .viterbi-frame) {
+  container: calculation / inline-size;
+  [data-viz-mobile-controls] {
+    min-height: 44px;
+    > button { max-height: 56px; max-width: 56px; }
+  }
+  &[data-viz-mobile-frame] {
+    min-height: min(17rem, 100svh - 3.75rem) !important;
+    > [data-viz-canvas] { min-height: min(13rem, 100svh - 3.75rem) !important; }
+    @media (orientation: landscape) {
+      min-height: min(9rem, 100svh - max(50px, 1.75rem)) !important;
+      > [data-viz-canvas] { min-height: min(6.5rem, 100svh - max(50px, 1.75rem)) !important; }
+    }
+  }
+  &:not([data-viz-mobile-frame]) {
+    min-height: min(20rem, 100svh - 3.75rem) !important;
+    > [data-viz-canvas] { min-height: min(15rem, 100svh - 4rem) !important; }
+  }
+}
+
+/* 글자가 커져 재생 줄이 여러 줄로 접히면 그림이 가려진다. 이때는 세 단추만 둔다. */
+@container calculation (width < 30rem) {
+  #root figure.viz-room-for-steps:not([data-viz-mobile-frame]) [data-viz-controls] {
+    min-height: 0;
+    padding-block: 4px;
+    &::before, [data-viz-desktop-controls], [data-viz-desktop-controls] + p { display: none; }
+    [data-viz-mobile-controls] { display: flex; margin-top: 0; padding-top: 0; }
+  }
 }
 
 /* 넓은 화면에서는 장면 선택 버튼이 여러 줄로 접힐 수 있다. */
