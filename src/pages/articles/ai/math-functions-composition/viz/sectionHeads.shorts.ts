@@ -62,7 +62,7 @@ export const BLACKBOX_HEAD_SHORT: ShortExplainerSpec = {
         ["mid"],
         ["out", "mid"],
       ),
-      takeaway: "**중간값**을 보면 안쪽의 계산 횟수를 알 수 있다",
+      takeaway: "첫 계산에서 나온 **중간값**을 다음 계산이 받았는지 확인한다",
       narration: "입구와 출구의 약속이 잡혔다. 이제 계산 장치 안에서 49가 우연한 답이 아닌지 중간값으로 확인할 차례다.",
       mentions: ["중간값", "계산 장치"],
     },

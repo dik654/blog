@@ -1,136 +1,166 @@
-import SceneShell from "./SceneShell";
+import { useLayoutEffect, useRef } from "react";
+import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
+import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
+import VizFrame from "@/components/viz/VizFrame";
+import "./GradientProjectionViz.css";
 
-/**
- * 본문 대응: #gradient-direction — 기울기 (4,3), 길이 5.
- * 단위 방향 u의 변화율 4u₁+3u₂는 기울기 끝에서 u의 선으로 내린 수선의 발까지 거리입니다.
- * (3/5,4/5) → 4.8, (4/5,3/5) → 5, (−4/5,−3/5) → −5, (3/5,−4/5) → 12/5−12/5 = 0(가정 방향).
- */
-interface Scene {
-  label: string;
-  summary: string;
-  ux: number;
-  uy: number;
-  rate: number;
-  note: string;
-  rateAt: readonly [number, number];
-}
+// 같은 점 (2,−1)에서 기울기 (4,3)은 고정한다. u의 두 성분은 모두 5분의 몇으로 쓴다.
+const directions = [
+  { name: "비스듬히", a: 3, b: 4,
+    note: "원점에서 수선의 발까지 u 쪽으로 잰 4.8이 방향미분이다. 기울기 끝에서 발까지 내린 점선의 길이는 √(5²−4.8²)=1.4다." },
+  { name: "나란히", a: 4, b: 3,
+    note: "기울기 끝이 이미 방향선 위에 있어 수선 길이는 0이다. 발은 원점에서 u 쪽으로 5만큼 떨어져 있다. 변화율은 기울기의 길이 √(4²+3²)=5와 같다." },
+  { name: "반대로", a: -4, b: -3,
+    note: "기울기와 수선의 발은 그대로 두고 방향 u만 뒤집었다. 원점에서 발까지의 거리는 여전히 5다. 발이 u의 반대쪽에 있어 변화율은 −5다." },
+  { name: "직각으로", a: 3, b: -4,
+    note: "기울기에 직각인 방향을 골랐다(가정). 수선 길이는 5이고 발은 원점에 놓인다. 두 성분의 기여가 서로 상쇄돼 1차 변화율은 0이다." },
+] as const;
 
-const SCENES: readonly Scene[] = [
-  {
-    label: "앞의 방향 (3/5, 4/5)",
-    summary: "4×3/5 + 3×4/5 = 4.8",
-    ux: 0.6,
-    uy: 0.8,
-    rate: 4.8,
-    rateAt: [2.05, 4.45],
-    note: "기울기 끝에서 방향선으로 수직선을 내린다. 원점에서 그 발까지 거리가 곧 내적이고 변화율이다. 방향이 기울기와 조금 어긋나 있어 4.8이다.",
-  },
-  {
-    label: "기울기와 나란한 (4/5, 3/5)",
-    summary: "4×4/5 + 3×3/5 = 5",
-    ux: 0.8,
-    uy: 0.6,
-    rate: 5,
-    rateAt: [4.75, 2.2],
-    note: "방향을 기울기에 맞추면 수직선의 발이 기울기 끝과 겹친다. 그래서 변화율이 기울기 길이 √(4²+3²) = 5가 된다.",
-  },
-  {
-    label: "반대 방향 (−4/5, −3/5)",
-    summary: "4×(−4/5) + 3×(−3/5) = −5",
-    ux: -0.8,
-    uy: -0.6,
-    rate: -5,
-    rateAt: [4.75, 2.2],
-    note: "발은 같은 자리에 있지만 방향 u의 반대쪽이다. 변화율은 −5이고 같은 길이의 방향 중 함숫값을 1차로 가장 빠르게 줄인다.",
-  },
-  {
-    label: "직각인 방향 (3/5, −4/5) (가정)",
-    summary: "4×3/5 + 3×(−4/5) = 0",
-    ux: 0.6,
-    uy: -0.8,
-    rate: 0,
-    rateAt: [-1.7, 0.8],
-    note: "본문에 없는 방향을 계산으로 하나 더해 보았다. 기울기와 직각이면 발이 원점에 놓여 1차 변화율이 0이다. 어느 방향을 골라도 발은 반지름 5인 원을 벗어나지 않는다.",
-  },
-];
+const numberText = (value: number) => String(value).replace("-", "−");
+const factor = (n: number) => n < 0 ? "(−" + Math.abs(n) + "/5)" : n + "/5";
 
-const X0 = 160;
-const Y0 = 150;
-const UNIT = 24;
-const sx = (x: number) => X0 + UNIT * x;
-const sy = (y: number) => Y0 - UNIT * y;
+const steps = directions.map(({ name, a, b, note }) => {
+  const rate = (4 * a + 3 * b) / 5;
+  const distance = Math.abs(4 * b - 3 * a) / 5;
+  const u = "(" + numberText(a) + "/5, " + numberText(b) + "/5)";
+  const product = "4×" + factor(a) + " + 3×" + factor(b);
+  const location = rate === 0 ? "원점" : (rate > 0 ? "u 쪽 " : "반대쪽 ") + Math.abs(rate);
+  return { name, x: a / 5, y: b / 5, u, product, rate, distance, location, note };
+});
+type Step = typeof steps[number];
+const labels = steps.map(step => step.name + " " + step.u);
+const readings = steps.map(step => step.product + " = " + numberText(step.rate) + ". " + step.note);
 
-function Arrow({ x, y, color }: { x: number; y: number; color: string }) {
-  const len = Math.hypot(x, y);
-  const dx = x / len;
-  const dy = y / len;
-  const size = 0.3;
-  const left = [x - size * dx - 0.5 * size * dy, y - size * dy + 0.5 * size * dx];
-  const right = [x - size * dx + 0.5 * size * dy, y - size * dy - 0.5 * size * dx];
+// 화면에 보이는 기울기와 단위 방향은 같은 눈금을 쓴다. 수선의 발은 (∇f·u)u다.
+const unit = 21;
+function Plane({ step }: { step: Step }) {
+  const { x, y, rate, distance } = step;
+  const hx = unit * rate * x;
+  const hy = unit * rate * y;
+  const dx = hx - 4 * unit;
+  const dy = hy - 3 * unit;
+  const direction = `matrix(${x} ${y} ${-y} ${x} 0 0)`;
+  // 직각은 두 선분이 만나는 쪽에 표시한다. 발이 원점이면 u 쪽에 표시한다.
+  const k = rate === 0 ? 8 : -8;
+  const px = distance ? -8 * dx / (distance * unit) : 0;
+  const py = distance ? -8 * dy / (distance * unit) : 0;
+
   return (
-    <g>
-      <path d={`M${sx(0)} ${sy(0)}L${sx(x)} ${sy(y)}`} fill="none" stroke={color} strokeWidth="1.25" />
-      <path d={`M${sx(left[0])} ${sy(left[1])}L${sx(x)} ${sy(y)}L${sx(right[0])} ${sy(right[1])}`} fill="none" stroke={color} strokeWidth="1.25" />
-    </g>
-  );
-}
-
-function Drawing({ scene }: { scene: Scene }) {
-  const footX = scene.rate * scene.ux;
-  const footY = scene.rate * scene.uy;
-  const uLabelX = scene.ux - 0.7 * scene.uy;
-  const uLabelY = scene.uy + 0.7 * scene.ux;
-  return (
-    <svg viewBox="0 0 320 300" className="mx-auto h-auto w-full max-w-[300px] sm:max-w-[380px]" role="img" aria-label={`방향 ${scene.label}, 변화율 ${scene.rate}`}>
-      <path d={`M${sx(-5.8)} ${sy(0)}H${sx(5.8)}M${sx(0)} ${sy(-5.8)}V${sy(5.8)}`} fill="none" stroke="#94a3b8" strokeWidth="1" />
-      <circle cx={X0} cy={Y0} r={UNIT * 5} fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 4" />
-      <text x={sx(-4.6)} y={sy(3.3)} textAnchor="middle" fontSize="11" fill="currentColor">반지름 5</text>
-      <path d={`M${sx(-5.8 * scene.ux)} ${sy(-5.8 * scene.uy)}L${sx(5.8 * scene.ux)} ${sy(5.8 * scene.uy)}`} fill="none" stroke="#d97706" strokeWidth="1" strokeDasharray="4 3" />
-      <path d={`M${sx(4)} ${sy(3)}L${sx(footX)} ${sy(footY)}`} fill="none" stroke="#64748b" strokeWidth="1" strokeDasharray="2 3" />
-      <Arrow x={4} y={3} color="#2563eb" />
-      <text x={sx(4.2)} y={sy(3.45)} textAnchor="middle" fontSize="12" fontWeight="700" fill="#2563eb">∇f=(4,3)</text>
-      {scene.rate !== 0 ? <path d={`M${sx(0)} ${sy(0)}L${sx(footX)} ${sy(footY)}`} fill="none" stroke="#16a34a" strokeWidth="1.25" transform="translate(2 2)" /> : null}
-      <circle cx={sx(footX)} cy={sy(footY)} r="3.5" fill="#16a34a" />
-      <Arrow x={scene.ux} y={scene.uy} color="#d97706" />
-      <text x={sx(uLabelX)} y={sy(uLabelY) + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#b45309">u</text>
-      <text x={sx(scene.rateAt[0])} y={sy(scene.rateAt[1])} textAnchor="middle" fontSize="12" fontWeight="700" fill="#15803d">변화율 {String(scene.rate).replace("-", "−")}</text>
+    <svg className="gp-plane" viewBox="0 0 240 240" role="img"
+      aria-label={"기울기 (4, 3), 단위 방향 " + step.u + ". 수선 길이 " + distance + ", 발의 위치 " + step.location + ", 변화율 " + numberText(rate)}>
+      <g transform="translate(120 120) scale(1 -1)" fill="none" strokeWidth="1.25">
+        <path d="M-114 0H114M0 -114V114" stroke="#b6c5d0" strokeWidth="1" />
+        <circle r={5 * unit} stroke="#98a9b9" strokeWidth="1" />
+        <path transform={direction} data-gp-cue="direction" d="M-115 0H115"
+          stroke="var(--gp-amber)" strokeDasharray="6 4" strokeWidth="1" />
+        <path d="M0 0L84 63" stroke="var(--gp-blue)" />
+        <path d="M84 63l-11 -2 6 -8Z" fill="var(--gp-blue)" />
+        <g transform={direction} data-gp-cue="direction">
+          <path d={`M0 0H${unit}`} stroke="var(--gp-amber)" />
+          <path d={`M${unit} 0l-10 5v-10Z`} fill="var(--gp-amber)" />
+        </g>
+        <circle r="2.75" fill="#1b3245" />
+        {distance > 0 && (
+          <g transform="translate(84 63)">
+            <path data-gp-cue="drop" d={`M0 0L${dx} ${dy}`} stroke="#354859" strokeDasharray="4 3" />
+          </g>
+        )}
+        <g data-gp-cue="foot" transform={`translate(${hx} ${hy})`} stroke="var(--gp-green)">
+          {distance > 0 && <path d={`M${k*x} ${k*y}l${px} ${py}l${-k*x} ${-k*y}`} />}
+          <circle r="6.5" />
+          <circle r="3.75" fill="var(--gp-green)" stroke="white" />
+        </g>
+      </g>
     </svg>
   );
 }
 
-function RateScale({ rate }: { rate: number }) {
-  const pct = ((rate + 5) / 10) * 100;
+function Reading({ step, index }: { step: Step; index: number }) {
   return (
-    <div className="mx-auto mt-3 max-w-[380px] px-1.5">
-      <div className="relative h-5 overflow-visible">
-        <span className="absolute inset-x-0 top-1/2 border-t border-[#94a3b8]" />
-        <span className="absolute top-1/2 h-3 w-px -translate-y-1/2 bg-[#94a3b8]" style={{ left: "50%" }} />
-        <span className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#16a34a]" style={{ left: `${pct}%` }} />
+    <div className="gp-reading">
+      <div className="gp-pair">
+        <b className="gp-gradient">기울기 (4, 3)</b>
+        <span>{index + 1}/4 · {step.name}{index === 3 && " (가정)"}</span>
       </div>
-      <div className="flex justify-between font-mono text-xs text-muted-foreground">
-        <span>−5 (하한)</span>
-        <span>0</span>
-        <span>+5 (상한)</span>
+      <b className="gp-direction" data-gp-cue="direction">단위 방향 u = {step.u}</b>
+      <div className="gp-pair gp-normal">
+        <span>수선 길이</span><b data-gp-cue="length">{step.distance}</b>
+      </div>
+      <div className="gp-pair gp-location">
+        <span>원점에서 발까지</span><b data-gp-cue="foot">{step.location}</b>
+      </div>
+      <div className="gp-product">
+        <span data-gp-cue="product">{step.product}</span> <strong data-gp-cue="rate">= {numberText(step.rate)}</strong>
+      </div>
+      <div className="gp-meter">
+        <b>변화율</b>
+        <div className="gp-axis">
+          <span>−5</span><span>0</span><span>+5</span>
+          <i data-gp-cue="rate" style={{ left: (50 + step.rate * 10) + "%" }} />
+        </div>
       </div>
     </div>
   );
 }
 
+// 정지 화면과 첫 화면에는 계산을 끝까지 보인다. 일시정지와 이어 재생은 공용 훅이 맡는다.
+function useProjection(active: number, inProgress: boolean, reduced: boolean) {
+  const stage = useRef<HTMLDivElement>(null);
+  const previous = useRef({ active, inProgress });
+  useLayoutEffect(() => {
+    const root = stage.current;
+    const was = previous.current;
+    previous.current = { active, inProgress };
+    if (!root?.animate || reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (was.active === active && (!inProgress || was.inProgress)) return;
+
+    const effects: Animation[] = [];
+    const speed = inProgress ? 1 : 0.65;
+    const cue = (name: string, delay: number, duration = 300) => {
+      for (const node of root.querySelectorAll(`[data-gp-cue="${name}"]`)) {
+        if (node.closest("[inert]")) continue;
+        const frames = name === "drop"
+          ? [{ transform: "scale(0)" }, { transform: "scale(1)" }]
+          : [{ opacity: 0 }, { opacity: 1 }];
+        effects.push(node.animate(frames, {
+          delay: delay * speed, duration: duration * speed, easing: "ease-out", fill: "backwards",
+        }));
+      }
+    };
+    cue("direction", 0);
+    cue("drop", 450, 650);
+    cue("length", 920);
+    cue("foot", 1160);
+    cue("product", 1610);
+    cue("rate", 2100);
+    return () => effects.forEach(effect => effect.cancel());
+  }, [active, inProgress, reduced]);
+  return stage;
+}
+
 export default function GradientProjectionViz() {
+  const scenes = useAnimatedScenes(steps.length, 5000, { loop: false, scenesStacked: true, pauseWithinScene: true });
+  const { active } = scenes;
+  const stage = useProjection(active, scenes.inProgress, scenes.reducedMotion);
   return (
-    <SceneShell
-      eyebrow="내적의 그림"
-      title="기울기 끝을 방향선으로 내린 거리가 그 방향의 변화율이다"
-      description="가정 f=x²+3y의 (2,−1)에서 기울기는 파란 화살표 (4,3)이다. 주황 화살표 u는 같은 눈금에서 길이 1인 방향이고, 초록 점이 기울기 끝에서 u의 선으로 수직으로 내린 자리다."
-      note="미분 가능한 점에서 보통의 유클리드 길이로 단위 방향을 비교한 국소 결과다. 유한한 한 걸음의 크기까지 정해 주지는 않는다."
-      ariaLabel="단위 방향별 변화율을 기울기 끝에서 방향선으로 내린 거리로 비교"
-      scenes={SCENES}
-      render={(index) => (
-        <div className="min-w-0">
-          <Drawing scene={SCENES[index]} />
-          <RateScale rate={SCENES[index].rate} />
+    <VizFrame eyebrow="방향미분" title="수선의 발로 변화율을 읽는다"
+      description="f=x²+3y의 (2,−1)에서 파란 화살표는 기울기 (4,3)이다(가정). 그 끝에서 짧은 주황 화살표 u가 놓인 직선에 수선을 내린다. 원점에서 초록 점까지의 거리를 잰다. 점이 u 쪽에 있으면 변화율은 양수, 반대쪽이면 음수다."
+      note="이 원의 반지름은 기울기의 길이 5다. 미분 가능한 점에서 유클리드 길이가 1인 방향끼리 비교했다. 국소 변화율만으로 실제 걸음의 크기까지 정할 수는 없다."
+      className="gp-figure viz-room-for-steps" canvasClassName="px-2 pt-1 sm:px-4">
+      <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group"
+        aria-label="네 방향에서 수선의 발과 변화율을 비교한다"
+        className="gp-stage focus-visible:outline-2 focus-visible:outline-ring" onKeyDown={scenes.onKeyDown}>
+        <div ref={stage} className="gp-live" data-viz-live-only>
+          <Plane step={steps[active]} />
+          <StableSceneStack className="gp-details" active={active}
+            scenes={steps.map((step, index) => <Reading key={step.name} step={step} index={index} />)} />
+          <p className="sr-only" role="status" aria-atomic="true">{readings[active]}</p>
         </div>
-      )}
-    />
+        <AnimatedSceneControls {...scenes} labels={labels} controlLabels={steps.map(step => step.name)} />
+        <div className="static-reading-only"><Plane step={steps[0]} /></div>
+        <StaticSceneList labels={labels} notes={readings} />
+      </div>
+    </VizFrame>
   );
 }

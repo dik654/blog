@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation-block";
 import ExplainedFormula from "@/components/ui/explained-formula";
@@ -112,8 +113,9 @@ export default function DerivativeChainRuleArticle() {
           interpretation="빼기는 변화량을 만들고, 나눗셈은 기준량당 변화율로 바꾸며, 극한은 두 점에서 잰 값을 한 점에 대한 진술로 바꾼다."
         />
         <p>
-          극한은 그 점의 함숫값과 다르다. 예를 들어 (x²−1)/(x−1)은 x=1에서 정의되지 않지만 x≠1인 주변에서는 (x−1)(x+1)/(x−1)=x+1로 정리된다.
-          x=0.99와 1.01에서 각각 1.99와 2.01이므로 극한은 2다(가정). 약분한 식이 원래 함수의 빠진 점을 자동으로 채운다고 해석하지는 않는다.
+          한 점에서 함숫값이 정해지지 않아도 그 점에 다가갈 때의 극한은 있을 수 있다. 예를 들어 (x²−1)/(x−1)은 x=1에서 분모가 0이 된다.
+          x=0.99와 1.01을 넣어 보면(가정) 각각 1.99와 2.01이 나온다. 두 값만으로는 극한을 정할 수 없다.
+          x≠1이면 식은 언제나 (x−1)(x+1)/(x−1)=x+1로 정리된다. 따라서 x가 어느 쪽에서 1에 가까워져도 x+1은 2에 가까워진다. 극한은 2이고 원래 식은 여전히 x=1에서 정의되지 않는다.
         </p>
         <p>
           물리량을 미분하면 단위도 함께 나뉜다. 위치를 m, 시간을 s로 재면 변화율은 m/s 단위가 되고, 1s 동안 3m 이동했다면 구간 평균은 3m/s다. 순간 변화율은 그 구간을 해당
@@ -148,6 +150,7 @@ export default function DerivativeChainRuleArticle() {
       <section id="chain-rule" data-teach-level="4" className="space-y-6">
         <h2 className="text-2xl font-bold">9 · 변화가 두 번 이어지면 배율은 어떻게 이어질까</h2>
         <ChainRateViz />
+        <p><Link className="font-semibold text-primary underline" to="/cs/ai/math-functions-composition#overview">두 함수를 잇는 그림</Link>의 윗줄은 2 → 7 → 49였다. 이 세 수는 기준으로 남겨 두고, 새 입력 2.01을 같은 순서로 계산해 어느 구간에서 변화가 커지는지 보자.</p>
         <p>u=3x+1, y=u²에서 x=2이면 u=7, y=49다. 첫 계산은 입력 변화에 정확히 3을 곱하고, 둘째 계산은 u=7 주변에서 제곱하므로 미분계수가 2×7=14다. 전체 배율은 14×3=42가 된다.</p>
         <ExplainedFormula
           question="y=(3x+1)²의 x=2에서 왜 국소 미분계수를 곱할까?"
@@ -169,6 +172,7 @@ export default function DerivativeChainRuleArticle() {
           interpretation="x=2에서 u=7, du/dx=3, dy/du=14이므로 dy/dx=42다."
         />
         <p>앞서 정한 Δx=0.01을 넣으면 Δu=0.03, Δy≈14×0.03=0.42가 된다. 실제 변화는 49.4209−49=0.4209이니 차이는 0.0009인데, 둘째 계산에서 생략한 (0.03)²이 바로 이 차이다. 3+14를 더한 17로는 같은 변화가 연달아 확대되는 과정을 나타낼 수 없다.</p>
+        <p>지금까지는 입력 하나를 0.01 늘렸다. 이번에는 두 수의 합과 곱을 구해 보자. (2, 3)에서 첫째 수를 0.01 늘리고 둘째 수를 0.02 줄이면 합과 곱은 각각 얼마나 달라질까? <Link className="font-semibold text-primary underline" to="/cs/ai/math-gradients-jacobians#jacobian">야코비안의 두 행</Link>에서 각 변화를 예측하고 실제 값과 비교한다.</p>
         <AlgorithmBlock title="한 경로의 변화율 계산 (의사코드)" input={['x=2, u=3x+1, y=u², 작은 변화 Δx=0.01']} steps={[{code:'u ← 3x+1 = 7; y ← u² = 49',note:'먼저 각 미분을 평가할 현재 위치를 구한다.'},{code:'b ← du/dx = 3; a ← dy/du = 2u = 14',note:'바깥 미분은 원래 입력 2가 아니라 중간값 7에서 계산한다.'},{code:'전체 미분 ← a×b = 42',note:'같은 변화가 두 구간을 차례로 지난다.'},{code:'예측 변화 ← 42×0.01 = 0.42'}]} output="미분계수 42, 변화 예측 0.42; 실제 변화 0.4209" />
         <p>왜 곱해지는지는 비율로도 확인할 수 있다. 중간 변화 Δu가 0이 아니면 Δy/Δx=(Δy/Δu)(Δu/Δx)이고, 두 함수가 해당 점에서 미분 가능할 때 각 비율의 극한을 취하면 배율의 곱이 남는다. Δu=0이 되는 입력까지 다루는 증명에서는 0으로 나누지 않도록 아래처럼 근사의 오차를 따로 둔다.</p>
         <ProgressiveDetail title="중간 변화가 0이어도 연쇄법칙이 성립하는 이유" preview="각 계산의 오차가 입력 변화보다 빠르게 줄어든다는 미분 가능성의 조건을 쓰면 0으로 나눌 필요가 없다.">

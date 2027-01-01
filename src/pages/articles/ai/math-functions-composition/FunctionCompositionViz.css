@@ -1,0 +1,232 @@
+[data-viz="function-composition"] {
+  container: composition / inline-size;
+  color: #193449;
+  font-variant-numeric: tabular-nums;
+}
+
+.compose-live {
+  flex: none;
+  display: grid;
+  gap: .6rem;
+  margin-block: auto;
+}
+
+.compose-paths {
+  --slot: clamp(2rem, 14cqi, 3.5rem);
+  --step: 1.16rem;
+  --ink: #086559;
+  width: min(100%, 32rem);
+  margin-inline: auto;
+}
+
+.compose-row, .compose-head {
+  display: grid;
+  grid-template-columns: var(--slot) minmax(0, 1fr) var(--slot) minmax(0, 1fr) var(--slot);
+  align-items: center;
+  text-align: center;
+}
+
+.compose-head {
+  margin-bottom: .28rem;
+  color: #41596a;
+  font-size: max(14px, .8rem);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.compose-head span:nth-child(2) { grid-column: 2 / 5; }
+.compose-row + .compose-row {
+  margin-top: .42rem;
+  padding-top: .42rem;
+  border-top: 1px solid #cbd5df;
+}
+
+.compose-value {
+  display: grid;
+  place-items: center;
+  min-height: var(--slot);
+  border: 1px solid #8398a6;
+  border-radius: .38rem;
+  font-size: 1.12rem;
+  line-height: 1.2;
+}
+
+.compose-value[data-empty]::after { content: "?"; }
+.compose-value[data-empty] span { position: absolute; opacity: 0; }
+.compose-value[data-empty] { border-style: dashed; color: #576e7a; }
+.compose-operation {
+  display: grid;
+  grid-template-rows: repeat(3, var(--step));
+  align-items: center;
+  font-size: max(14px, .85rem);
+  line-height: 1.15;
+  color: #536878;
+}
+
+.compose-call {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.28em 1fr;
+  font-weight: 600;
+}
+
+.compose-call > :first-child { text-align: right; }
+.compose-call > :last-child { grid-column: 3; text-align: left; }
+.compose-call b {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1;
+}
+
+.compose-arrow {
+  position: relative;
+  margin-inline: 5px;
+  border-top: 1px dashed currentColor;
+}
+.compose-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -.5px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: translateY(-50%) rotate(45deg);
+}
+.compose-operation[data-done] { color: #193449; }
+.compose-operation[data-done] .compose-arrow { border-top-style: solid; }
+.compose-operation[data-current] { color: var(--ink); font-weight: 700; }
+.compose-operation[data-current] + .compose-value {
+  color: var(--ink);
+  border-color: currentColor;
+  background-color: #ddf4ee;
+}
+
+.compose-reading {
+  color: #213c4d;
+  line-height: 1.4;
+  font-size: max(14px, .86rem);
+  word-break: keep-all;
+}
+.compose-reading h4 { font-weight: 700; color: #086559; }
+.compose-examples { display: grid; gap: .25rem; font-size: max(14px, .8rem); }
+.compose-examples b { margin-right: .35rem; }
+.compose-examples > div { display: flex; flex-wrap: wrap; column-gap: 2rem; }
+
+/* 괄호의 가운데와 이전 값의 가운데 사이 거리는 연산 칸 너비의 절반과 값 칸 너비의 절반을 더한 값이다. */
+@media (prefers-reduced-motion: no-preference) {
+  .compose-live [data-current] .compose-call b {
+    animation: compose-feed .75s ease-in-out both;
+  }
+  .compose-live [data-current] .compose-call b span {
+    background: #ddf4ee;
+    padding-inline: .18em;
+  }
+  .compose-live [data-current] .compose-expression {
+    animation: compose-show .23s .74s both;
+  }
+  .compose-live [data-current] .compose-arrow {
+    transform-origin: left;
+    animation: compose-link .38s .94s both;
+  }
+  .compose-live [data-current] + .compose-value span {
+    transition: opacity .22s 1.3s;
+  }
+}
+
+@keyframes compose-feed {
+  0% { transform: translate(calc(-50% - var(--slot) / 2), var(--step)); opacity: 0; }
+  16% { opacity: 1; }
+  62% { transform: translateY(var(--step)); }
+  100% { transform: none; }
+}
+@keyframes compose-link { from { transform: scaleX(0); } }
+@keyframes compose-show { from { opacity: 0; } }
+
+@container composition (width >= 24rem) {
+  .compose-paths { --step: 1.55rem; }
+  .compose-live { gap: .8rem; }
+  .compose-head, .compose-reading, .compose-operation { font-size: 1rem; }
+  .compose-value { font-size: 1.4rem; }
+  .compose-reading { max-width: 32rem; width: 100%; margin-inline: auto; }
+}
+
+#root .function-composition [data-viz-controls]::before { height: .35rem; }
+#root .function-composition:not([data-viz-mobile-frame]) {
+  max-height: min(35rem, 100svh - 8.5rem) !important;
+  margin-top: .65rem;
+}
+#root .function-composition:not([data-viz-mobile-frame]) > figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .7rem;
+  margin-bottom: .65rem;
+}
+#root .function-composition:not([data-viz-mobile-frame]) > figcaption h3 { margin-top: 0; }
+#root .function-composition:not([data-viz-mobile-frame]) > [data-viz-canvas] { padding-top: .7rem; }
+#root #overview > h2:has(+ .function-composition:not([data-viz-mobile-frame])) { margin-bottom: .65rem; }
+
+@media (width >= 64rem) and (height < 44rem) {
+  #root .function-composition .compose-live { gap: .55rem; }
+  #root .function-composition .compose-paths { --step: 1.29rem; --slot: 2.9rem; }
+  #root .function-composition .compose-row + .compose-row { margin-top: .22rem; padding-top: .22rem; }
+  #root .function-composition [data-viz-controls] { padding-block: .45rem; }
+  #root .function-composition [data-viz-desktop-controls] + p { margin-top: .45rem; }
+}
+#root .function-composition [data-viz-desktop-controls] button {
+  min-width: 0;
+  padding-inline: .2rem;
+}
+#root .function-composition [data-viz-desktop-controls] button:last-child { width: 5rem; }
+
+/* 320px에서 절 제목부터 단추까지 한 화면에 두고 장면별 설명은 같은 자리에 겹쳐 둔다. */
+#root #overview > h2:has(+ .function-composition[data-viz-mobile-frame]) {
+  font-size: max(19px, 1.1rem);
+  line-height: 1.25;
+  margin-bottom: .4rem;
+}
+#root .function-composition[data-viz-mobile-frame] {
+  margin-top: .4rem;
+  max-height: min(25rem, 100svh - 9.5rem) !important;
+}
+#root .function-composition[data-viz-mobile-frame] > figcaption {
+  margin-bottom: .3rem;
+  line-height: 1.25;
+}
+#root .function-composition[data-viz-mobile-frame] > figcaption > :is(p, h3) {
+  margin: 0;
+  line-height: 1.25;
+}
+#root .function-composition[data-viz-mobile-frame] > figcaption p { font-size: max(14px, .8rem); }
+#root .function-composition[data-viz-mobile-frame] > [data-viz-canvas] { padding: .34rem .44rem 0; }
+#root .function-composition[data-viz-mobile-frame] .compose-live { margin-bottom: .4rem; }
+#root .function-composition[data-viz-mobile-frame] [data-viz-controls] { padding-bottom: .2rem; }
+#root .function-composition[data-viz-mobile-frame] [data-viz-mobile-controls] {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* 가로 화면에서는 두 줄을 왼쪽에 붙여 두고 오른쪽에서 장면을 넘긴다. */
+@media (orientation: landscape) and (30rem <= width < 64rem) {
+  #root .function-composition[data-viz-mobile-frame] { max-height: calc(100svh - 6rem) !important; }
+  #root .function-composition[data-viz-mobile-frame] > figcaption { display: flex; align-items: baseline; gap: .65rem; }
+  #root .function-composition[data-viz-mobile-frame] > [data-viz-canvas] { padding-top: 0; }
+  #root [data-viz="function-composition"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    column-gap: 1rem;
+  }
+  #root .function-composition .compose-live { display: contents; }
+  .function-composition .compose-paths {
+    grid-area: 1 / 1 / 3 / 2;
+    --slot: 1.9rem;
+    --step: 1.04rem;
+  }
+  .function-composition :is(.compose-head, .compose-reading, .compose-operation) { font-size: max(14px, .8rem); }
+  .function-composition .compose-value { font-size: 1.1rem; }
+}

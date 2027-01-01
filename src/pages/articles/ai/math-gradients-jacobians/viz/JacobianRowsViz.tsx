@@ -1,67 +1,207 @@
-import SceneShell from "./SceneShell";
+import { useLayoutEffect, useRef } from "react";
+import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
+import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
+import VizFrame from "@/components/viz/VizFrame";
+import "./JacobianRowsViz.css";
 
-/**
- * 본문 대응: #jacobian — F(x,y)=(x+y,xy), 위치 (2,3), v=(0.01,−0.02).
- * 첫 행 1×0.01+1×(−0.02)=−0.01, 둘째 행 3×0.01+2×(−0.02)=−0.01.
- * 예측 (4.99,5.99), 실제 (4.99,5.9898).
- */
-const SCENES = [
-  { label: "표를 세운다", summary: "J = [[1,1],[3,2]]", note: "행은 어떤 결과를 계산하는지, 열은 어떤 입력을 움직이는지 정한다. 곱 xy의 칸은 위치에 달려 있어 (2,3)에서 3과 2다." },
-  { label: "첫 행 · 합 x+y", summary: "0.01 − 0.02 = −0.01", note: "각 칸의 비율에 그 열의 입력 변화를 곱한 뒤 같은 행 안에서 더한다. 합의 예측은 5에서 4.99다." },
-  { label: "둘째 행 · 곱 xy", summary: "0.03 − 0.04 = −0.01", note: "같은 입력 변화를 둘째 행에 다시 적용한다. 비율이 달라 기여도 +0.03과 −0.04로 달라지고, 곱의 예측은 6에서 5.99다." },
-  { label: "실제 결과와 비교", summary: "(4.99, 5.99) ↔ (4.99, 5.9898)", note: "합은 예측과 같고 곱만 −0.0002 차이가 난다. 야코비안은 작은 이동에 대한 1차 예측이라 이런 나머지가 남을 수 있다." },
+/** #jacobian. F(x,y)=(x+y,xy)의 (2,3)에서 두 행에 같은 v=(0.01,−0.02)를 적용한다. */
+const rows = [
+  { name: "합", rule: "x+y", rates: ["1", "1"], parts: ["+0.01", "−0.02"], initial: "5", predicted: "4.99", actual: "4.99" },
+  { name: "곱", rule: "xy", rates: ["3", "2"], parts: ["+0.03", "−0.04"], initial: "6", predicted: "5.99", actual: "5.9898" },
 ] as const;
 
-const ROWS: readonly { name: string; cells: readonly { rate: string; part: string }[]; sum: string; from: string; to: string; real: string }[] = [
-  { name: "F₁ = x+y", cells: [{ rate: "1", part: "1×0.01 = +0.01" }, { rate: "1", part: "1×(−0.02) = −0.02" }], sum: "−0.01", from: "5", to: "4.99", real: "4.99" },
-  { name: "F₂ = xy", cells: [{ rate: "y = 3", part: "3×0.01 = +0.03" }, { rate: "x = 2", part: "2×(−0.02) = −0.04" }], sum: "−0.01", from: "6", to: "5.99", real: "5.9898" },
+const labels = ["행과 열", "첫 행 · 합", "둘째 행 · 곱", "실제값 비교"];
+const notes = [
+  "입력 (2, 3)에서 합 x+y는 5, 곱 xy는 6이다. x를 0.01 늘리고 y를 0.02 줄인다. 야코비안의 두 행은 합과 곱, 두 열은 x와 y에 대응한다. 합의 변화율은 1과 1이다. 곱에서는 x가 변할 때 y=3, y가 변할 때 x=2가 변화율이다.",
+  "첫 행에서 x의 기여는 1×0.01=+0.01, y의 기여는 1×(−0.02)=−0.02다. 더하면 −0.01이므로 합은 5에서 4.99로 줄어들 것으로 예측한다.",
+  "같은 입력 변화를 둘째 행에 적용한다. 3×0.01=+0.03과 2×(−0.02)=−0.04를 더하면 −0.01이다. 곱은 6에서 5.99로 줄어들 것으로 예측한다.",
+  "입력 (2.01, 2.98)의 합은 예측한 대로 4.99다. 실제 곱은 2.01×2.98=5.9898이다. 곱의 1차 예측에서 빠진 항은 ΔxΔy=0.01×(−0.02)=−0.0002다. 이 항을 더하면 5.99−0.0002=5.9898이다.",
 ];
 
-const COLS = "grid grid-cols-[3.6rem_minmax(0,1fr)_minmax(0,1fr)_3.4rem] gap-1.5 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)_6rem] sm:gap-2";
+/** 같은 열의 두 수를 함께 짚고, 기여를 원래 칸에 쓴 뒤 행의 합을 예측에 반영한다. */
+function useRowMotion(active: number, playing: boolean, reduced: boolean) {
+  const stage = useRef<HTMLDivElement>(null);
+  const previous = useRef({ active, playing });
+  useLayoutEffect(() => {
+    const root = stage.current;
+    const was = previous.current;
+    previous.current = { active, playing };
+    if (!root?.animate || reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // 첫 화면과 일시정지 때는 모든 값이 제자리에 보인다.
+    if (was.active === active && (!playing || was.playing)) return;
 
-export default function JacobianRowsViz() {
+    const effects: Animation[] = [];
+    const cue = (name: string, delay: number, highlight = false) => {
+      const frames = highlight ? [
+        { backgroundColor: "transparent" },
+        { backgroundColor: "#b9dcff", offset: .2 },
+        { backgroundColor: "#b9dcff", offset: .75 },
+        { backgroundColor: "transparent" },
+      ] : [
+        { opacity: 0, transform: "translateY(-.32em)" },
+        { opacity: 1, transform: "none" },
+      ];
+      root.querySelectorAll<HTMLElement>(`[data-jacobian-cue="${name}"]`).forEach((node) => {
+        effects.push(node.animate(frames, { delay, duration: highlight ? 840 : 340, easing: "ease-out", fill: "backwards" }));
+      });
+    };
+    if (active === 0) {
+      cue("inputs", 0, true);
+      cue("rates-0", 620, true);
+      cue("rates-1", 1260, true);
+    } else if (active < 3) {
+      for (const col of [0, 1]) {
+        const start = col * 830;
+        cue(`pair-${col}`, start, true);
+        cue(`factor-${col}`, start + 150);
+        cue(`part-${col}`, start + 490);
+      }
+      cue("sum", 1770);
+      cue("prediction", 2260);
+    } else {
+      cue("same", 0, true);
+      cue("actual-sum", 220);
+      cue("inputs", 640, true);
+      cue("cross", 800);
+      cue("residual", 1300);
+      cue("estimate", 1530, true);
+      cue("correct", 1790);
+      cue("actual-product", 2240);
+    }
+    return () => effects.forEach((effect) => effect.cancel());
+  }, [active, playing, reduced]);
+  return stage;
+}
+
+function Rates({ active }: { active: number }) {
+  const computing = active === 1 || active === 2;
   return (
-    <SceneShell
-      eyebrow="행과 열"
-      title="입력 변화를 표의 행마다 따로 합친다"
-      description="가정 F(x,y)=(x+y, xy)의 (2,3)에서 v=(0.01, −0.02)를 표에 통과시킨다. 위 칸이 비율, 아래 칸이 그 입력의 기여다."
-      ariaLabel="야코비안 표의 행과 열에 입력 변화를 곱해 결과별로 합하는 과정"
-      scenes={SCENES}
-      render={(index) => (
-        <div className="min-w-0 space-y-1.5">
-          <div className={`${COLS} text-center text-xs font-bold`}>
-            <span />
-            <span>x 이동{index > 0 ? " +0.01" : ""}</span>
-            <span>y 이동{index > 0 ? " −0.02" : ""}</span>
-            <span>행의 합</span>
+    <div className="jr-rates">
+      <div className="jr-grid jr-input">
+        <span>입력<br />이동</span>
+        {["+0.01", "−0.02"].map((move, col) => (
+          <div key={move}>
+            <span>{col === 0 ? "x = 2" : "y = 3"}</span>
+            <b data-jacobian-cue={computing ? `pair-${col}` : "inputs"}>{move}</b>
           </div>
-          {ROWS.map((row, rowIndex) => {
-            const shown = index > rowIndex;
-            const focus = index === rowIndex + 1;
-            return (
-              <div key={row.name} className={COLS}>
-                <span className={`flex items-center text-xs font-bold ${focus ? "text-[#2563eb]" : ""}`}>{row.name}</span>
-                {row.cells.map((cell) => (
-                  <div key={cell.part} className={`min-h-[4.6rem] rounded-lg border px-1 py-2 text-center ${focus ? "border-[#2563eb]" : "border-border"} bg-background`}>
-                    <span className="block font-mono text-sm font-bold">{cell.rate}</span>
-                    <span className={`mt-1 block font-mono text-[11px] leading-4 sm:text-xs ${shown ? "text-muted-foreground" : "invisible"}`}>{cell.part}</span>
-                  </div>
-                ))}
-                <div className={`flex items-center justify-center rounded-lg border px-1 text-center font-mono text-sm font-bold ${shown ? "border-[#2563eb] text-[#2563eb]" : "border-dashed border-border/60 text-transparent"}`}>{row.sum}</div>
-              </div>
-            );
-          })}
-          <div className="grid grid-cols-2 gap-2 pt-2 font-mono text-xs">
-            {ROWS.map((row, rowIndex) => (
-              <div key={row.name} className="rounded-lg border border-border bg-background px-2 py-2 leading-5">
-                <span className="block font-bold">{row.name}</span>
-                <span className="block">예측 {index > rowIndex ? `${row.from} → ${row.to}` : "−"}</span>
-                <span className={`block ${index === 3 && row.real !== row.to ? "font-bold text-[#b45309]" : ""}`}>실제 {index === 3 ? row.real : "−"}</span>
+        ))}
+        <span>변화<br />예측</span>
+      </div>
+      {rows.map((row, i) => {
+        const current = active === i + 1;
+        return (
+          <div className="jr-grid jr-row" key={row.name} data-current={current || undefined}>
+            <span>{row.name}<br />{row.rule}</span>
+            {row.rates.map((rate, col) => (
+              <div key={col}>
+                <b data-jacobian-cue={current ? `pair-${col}` : `rates-${i}`}>
+                  {i === 1 && (col === 0 ? "y = " : "x = ")}{rate}
+                </b>
+                <span className="jr-slot" data-empty={active <= i || undefined}>
+                  <b data-jacobian-cue={current ? `part-${col}` : undefined}>{row.parts[col]}</b>
+                </span>
               </div>
             ))}
+            <span className="jr-slot jr-total" data-empty={active <= i || undefined}>
+              <b data-jacobian-cue={current ? "sum" : undefined}>−0.01</b>
+            </span>
           </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Working({ active }: { active: number }) {
+  // 같은 자리에 쌓고 활성 장면의 식만 움직인다. 앞서 구한 다른 행은 그대로 둔다.
+  return (
+    <StableSceneStack className="jr-working" active={active} scenes={labels.map((label, index) => {
+      const row = rows[index - 1];
+      const cue = (name: string) => active === index ? name : undefined;
+      return (
+        <div className="jr-step" key={label}>
+          <strong>{index + 1} / {labels.length} · {index === 3 ? "곱의 예측에서 빠진 ΔxΔy" : label}</strong>
+          {index === 0 ? (
+            <>
+              <b>(2, 3) → (2.01, 2.98)</b>
+              <span>윗줄은 변화율, 아랫줄은 기여다.</span>
+            </>
+          ) : row ? (
+            <>
+              <div>
+                <b data-jacobian-cue={cue("factor-0")}>{row.rates[0]} × 0.01</b>
+                <b data-jacobian-cue={cue("factor-1")}> + {row.rates[1]} × (−0.02)</b>
+              </div>
+              <div>
+                <span data-jacobian-cue={cue("part-0")}>{row.parts[0]}</span>
+                <span data-jacobian-cue={cue("part-1")}> {row.parts[1]}</span>
+                <b data-jacobian-cue={cue("sum")}> = −0.01</b>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <span data-jacobian-cue={cue("cross")}>0.01 × (−0.02)</span>
+                <b data-jacobian-cue={cue("residual")}> = −0.0002</b>
+              </div>
+              <div data-jacobian-cue={cue("correct")}>5.99 − 0.0002 = <b>5.9898</b></div>
+            </>
+          )}
         </div>
-      )}
-    />
+      );
+    })} />
+  );
+}
+
+function Outputs({ active }: { active: number }) {
+  return (
+    <div className="jr-outputs">
+      <div><span>결과</span><span>처음 → 1차 예측</span><span>실제</span></div>
+      {rows.map((row, i) => (
+        <div key={row.name}>
+          <span>{row.name}</span>
+          <span>
+            {row.initial}
+            <span className="jr-slot" data-empty={active <= i || undefined}>
+              <span data-jacobian-cue={active === i + 1 ? "prediction" : undefined}>
+                {" − 0.01 = "}<b data-jacobian-cue={i ? "estimate" : "same"}>{row.predicted}</b>
+              </span>
+            </span>
+          </span>
+          <span className="jr-slot" data-empty={active < 3 || undefined}>
+            <b data-jacobian-cue={i ? "actual-product" : "actual-sum"}>{row.actual}</b>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function JacobianRowsViz() {
+  const scenes = useAnimatedScenes(labels.length, 4600, { loop: false, scenesStacked: true, pauseWithinScene: true });
+  const { active } = scenes;
+  const stage = useRowMotion(active, scenes.inProgress, scenes.reducedMotion);
+
+  return (
+    <VizFrame eyebrow="야코비안 · 행과 열" title="합과 곱은 얼마나 변할까?"
+      description="입력 (2, 3)에서 x를 0.01 늘리고 y를 0.02 줄인다고 하자. 각 열의 변화율에 그 입력의 이동량을 곱한 뒤 같은 행에서 더한다."
+      className="viz-room-for-steps jr-figure" canvasClassName="px-3 pt-2 sm:px-5">
+      <div id={scenes.playbackId} data-viz-canvas role="group" tabIndex={0}
+        className="jr-stage focus-visible:outline-2 focus-visible:outline-ring"
+        aria-label="야코비안의 두 행에서 합과 곱의 변화를 예측하고 실제 결과와 비교하는 과정"
+        onKeyDown={scenes.onKeyDown}>
+        <div ref={stage} data-viz-live-only className="jr-live">
+          <div className="jr-board" aria-hidden="true">
+            <Rates active={active} />
+            <Working active={active} />
+            <Outputs active={active} />
+          </div>
+          <p className="sr-only" aria-live="polite" aria-atomic="true">{notes[active]}</p>
+        </div>
+        <AnimatedSceneControls {...scenes} labels={labels} className="jr-controls" />
+        <StaticSceneList labels={labels} notes={notes} />
+      </div>
+    </VizFrame>
   );
 }

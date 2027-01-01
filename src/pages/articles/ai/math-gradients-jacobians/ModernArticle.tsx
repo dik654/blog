@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation-block";
 import ExplainedFormula from "@/components/ui/explained-formula";
@@ -67,7 +68,7 @@ export default function GradientsJacobiansArticle() {
         <div className="grid gap-4 border-y border-border py-5 sm:grid-cols-3" aria-label="입력 변화의 기여를 합하는 흐름">
           <p><strong>어느 입력을 움직이나?</strong><br />첫째 0.06, 둘째 0.08</p>
           <p><strong>각각 몇 배로 전달되나?</strong><br />현재 위치에서 4배, 3배</p>
-          <p><strong>한 결과에 얼마나 모이나?</strong><br />0.24+0.24=0.48</p>
+          <p><strong>예상한 증가량은?</strong><br />0.24+0.24=0.48</p>
         </div>
         <p>전달 비율을 모으는 구조가 보인다. 이제 같은 표로 방향을 비교할 때 필요한 조건을 확인하자.</p>
       </section>
@@ -78,7 +79,7 @@ export default function GradientsJacobiansArticle() {
         <p>더 멀리 움직인 결과가 더 많이 변했다고 해서 그 방향이 더 민감하다고 말할 수도 없다. 0.06과 0.08을 각각 두 배 하면 방향은 같지만 이동 길이와 1차 변화 예측은 두 배다. 방향만 비교하려면 이동 길이를 같은 기준으로 맞춘다.</p>
         <p>현재 위치도 유지해야 한다. 첫째 입력을 제곱하므로 첫째 입력의 위치가 바뀌면 전달 비율이 달라진다. 표는 계산 장치에 영구히 붙은 상수가 아니라 특정 위치에서 만든 요약이다.</p>
         <p>결과마다 기여를 따로 모으는 이유도 있다. 합 5와 곱 6을 하나의 숫자로 더해 버리면 각각이 얼마나 변했는지 알 수 없다. 두 결과를 어떤 비중으로 합쳐 평가할지는 별도로 정하는 선택이다. 지금은 입력마다 두 결과를 어떻게 바꾸는지까지 남겨 두어야 나중에 그 선택에 맞춰 다시 계산할 수 있다.</p>
-        <p>한 결과 안에서 입력들의 기여를 더하는 일과 여러 결과를 하나의 점수로 합치는 일은 구별한다. 앞에서 구한 0.48은 첫 번째 계산의 결과 하나가 변하는 양이다. 합과 곱의 계산에서는 각 결과마다 그런 변화량을 하나씩 구한다.</p>
+        <p>한 결과 안에서 입력들의 기여를 더하는 일과 여러 결과를 하나의 점수로 합치는 일은 구별한다. 첫 번째 계산에서는 결과가 0.48만큼 늘어날 것으로 예측했고, 실제로는 0.4836만큼 늘었다. 합과 곱의 계산에서는 각 결과마다 그런 변화량을 하나씩 구한다.</p>
         <p>입력을 하나씩 움직이는 작업, 비율을 모은 표, 길이를 맞춘 방향에 이제 수학의 이름을 붙이자.</p>
       </section>
       <section id="names" data-teach-level="3" className="space-y-6">
@@ -151,28 +152,31 @@ export default function GradientsJacobiansArticle() {
       <section id="jacobian" data-teach-level="4" className="space-y-6">
         <h2 className="text-2xl font-bold">9 · 합과 곱의 변화는 서로 다른 행에서 계산한다</h2>
         <JacobianRowsViz />
+        <p><Link className="font-semibold text-primary underline" to="/cs/ai/math-functions-derivatives-gradients#chain-rule">연쇄법칙 그림</Link>에서는 한 입력의 변화가 두 함수를 차례로 지났다. 여기서는 x와 y가 모두 입력이고, 두 수의 합과 곱이 결과다. 두 입력을 동시에 바꿀 때 각 입력의 기여를 같은 행에서 더해 결과별 변화를 예측한다.</p>
         <p>F(x,y)=(x+y,xy)의 현재 위치는 (2,3)이고 결과는 (5,6)이다. 합 x+y의 두 편미분은 1과 1이다. 곱 xy는 y를 고정하고 x를 움직이면 비율이 y=3, x를 고정하고 y를 움직이면 비율이 x=2다. 결과 순서대로 행을 쌓으면 J=[[1,1],[3,2]]이다.</p>
         <ExplainedFormula
           question="두 입력 변화가 두 결과 변화로 어떻게 전달될까?"
-          idea={<>행은 어떤 결과를 계산하는지, 열은 어떤 입력 손잡이의 기여인지 고정한다. 행렬과 벡터의 곱이 입력별 기여를 결과마다 합한다.</>}
-          formula={String.raw`J_F(x,y)=\begin{bmatrix}1&1\\y&x\end{bmatrix},\qquad \Delta F\approx J_F\Delta x`}
-          annotatedFormula={String.raw`\begin{aligned}J_F(x,y)&=\underbrace{\begin{bmatrix}1&1\\y&x\end{bmatrix}}_{\substack{\text{row: output}\\\text{column: input}}}\\[7pt]\underbrace{\Delta F}_{\text{output move}}&\approx\underbrace{J_F}_{\text{slope map}}\underbrace{\Delta x}_{\text{input move}}\end{aligned}`}
+          idea={<>두 입력의 변화량을 x, y 순서로 모은 열벡터를 v라고 하자. 야코비안 J의 각 행과 v를 내적하면 합과 곱이 얼마나 변할지 각각 예측할 수 있다.</>}
+          formula={String.raw`\begin{aligned}J&=J_F(x,y)=\begin{bmatrix}1&1\\y&x\end{bmatrix}\\v&=\begin{bmatrix}\Delta x\\\Delta y\end{bmatrix}\\\Delta F&\approx Jv\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}J&=J_F(x,y)=\underbrace{\begin{bmatrix}1&1\\y&x\end{bmatrix}}_{\substack{j\text{행 }i\text{열}\\\partial F_j/\partial x_i}}\\[7pt]v&=\underbrace{\begin{bmatrix}\Delta x\\\Delta y\end{bmatrix}}_{\text{입력 변화}}\\[7pt]\underbrace{\Delta F}_{\text{실제 변화}}&\approx\underbrace{Jv}_{\text{1차 예측}}\end{aligned}`}
           operations={[
-            { expression: String.raw`\partial F_j/\partial x_i`, annotation: ["output j가", "input i에 가진 local slope를 cell에 기록"] },
-            { expression: String.raw`J_F\Delta x`, annotation: ["각 cell slope에 해당 input 이동을 곱하고", "같은 output 행 안에서 contribution을 합산"] },
+            { expression: String.raw`\partial F_j/\partial x_i`, annotation: ["결과 j를 입력 i에 대해 편미분해", "행렬의 j행 i열에 적는다."] },
+            { expression: String.raw`Jv`, annotation: ["각 열의 변화율에 그 입력의 이동량을 곱하고", "같은 행에서 두 기여를 더한다."] },
           ]}
           terms={[
-            { symbol: String.raw`J_F`, name: "Jacobian", description: "결과 × 입력 모양의 국소 변화율 행렬이다." },
-            { symbol: String.raw`\Delta x`, name: "Small input move", description: "입력 좌표 순서로 적은 작은 벡터다." },
-            { symbol: String.raw`\Delta F`, name: "Predicted output move", description: "야코비안이 1차로 예측한 결과 변화다." },
+            { symbol: "J", name: "야코비안", description: "첫 행에는 합의 변화율을, 둘째 행에는 곱의 변화율을 적는다. 두 열은 각각 입력 x와 y에 해당한다." },
+            { symbol: "v", name: "입력 변화 벡터", description: "x의 변화량 Δx와 y의 변화량 Δy를 순서대로 적은 열벡터다." },
+            { symbol: String.raw`\Delta F`, name: "실제 변화", description: "입력을 바꾼 뒤의 합과 곱에서 처음의 합과 곱을 각각 뺀 값이다." },
+            { symbol: "Jv", name: "변화 예측", description: "두 결과의 변화를 현재 위치의 변화율로 어림한 값이다." },
           ]}
-          assumptions={["이 글은 결과가 행이고 입력이 열인 야코비안 표기를 쓴다.", "Δx가 충분히 작고 F가 해당 점에서 미분 가능하다."]}
-          interpretation="야코비안은 숫자 표가 아니라 작은 입력 벡터를 작은 결과 벡터로 보내는 국소 함수다."
+          assumptions={["이 글은 결과가 행이고 입력이 열인 야코비안 표기를 쓴다.", "입력 변화 벡터 v의 길이가 충분히 작고 F가 해당 점에서 미분 가능하다."]}
+          interpretation="두 입력의 변화량을 더하면 합의 실제 변화와 정확히 맞는다. 곱에서는 두 입력의 변화량을 곱한 항이 1차 예측에서 빠진다."
         />
         <ProductResidualViz />
         <p>
-            같은 입력 변화 v=(0.01,−0.02)를 곱하면 첫 행은 0.01−0.02=−0.01, 둘째 행은 3×0.01+2×(−0.02)=−0.01이다. 예측 결과는
-            (4.99,5.99)가 된다. 실제 결과 (4.99,5.9898)와는 둘째 성분에서 −0.0002 차이가 나는데, 곱을 전개할 때 생략한 ΔxΔy=0.01×(−0.02)가 바로 그 몫이다.
+            같은 입력 변화 v=(0.01,−0.02)를 두 행에 적용하면 첫 행은 0.01−0.02=−0.01, 둘째 행은 3×0.01+2×(−0.02)=−0.01이다.
+            변화 예측 Jv=(−0.01,−0.01)을 처음의 (5,6)에 더하면 예상 결과는 (4.99,5.99)다.
+            실제 결과는 (4.99,5.9898)이므로 실제 변화는 ΔF=(−0.01,−0.0102)다. 곱의 실제 변화에서 예측값을 빼면 −0.0002가 남는다. 곱을 전개할 때 생략한 항 ΔxΔy=0.01×(−0.02)=−0.0002가 이 차이를 만든다.
           </p>
         <AlgorithmBlock title="입력 변화가 결과로 전달되는 한 번의 계산 (의사코드)" input={['현재 입력 (2,3), 작은 입력 변화 v=(0.01,−0.02)', 'F₁=x+y, F₂=xy']} steps={[{code:'현재 결과 ← (2+3, 2×3) = (5,6)'},{code:'J의 첫 행 ← (1,1); 둘째 행 ← (y,x) = (3,2)',note:'행은 결과, 열은 입력 순서다.'},{code:'Jv ← (1×0.01+1×(−0.02), 3×0.01+2×(−0.02))'},{code:'예측 결과 ← (5,6)+(−0.01,−0.01)'}]} output="예측 (4.99,5.99), 실제 (4.99,5.9898)" />
         <p>JVP가 필요한 경우에는 모든 편미분을 메모리에 표로 만들 필요가 없다. 계산을 앞으로 따라가며 주어진 변화 방향의 기여만 전달하면 Jv가 나온다. 여기의 작은 표는 방향과 행·열을 확인하려고 명시적으로 적었다.</p>

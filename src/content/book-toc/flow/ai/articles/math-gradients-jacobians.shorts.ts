@@ -15,7 +15,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 const ZOOM = { path: ["1권 이론", "변화율과 기울기", "기울기·야코비안"], origin: { x: 66, y: 99 } } as const;
 type Slot = "bundle" | "p" | "q" | "r";
 const POS: Record<Slot, readonly [number, number]> = { bundle: [C[0], R[0]], p: [C[1], R[0]], q: [C[1], R[1]], r: [C[0], R[1]] };
-const N = (slot: Slot, label: string, role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: slot, label, role, x: POS[slot][0], y: POS[slot][1], tone });
+const N = (id: Slot, label: string, role: string, tone: ShortNode["tone"] = "base", slot: Slot = id): ShortNode => ({ id, label, role, x: POS[slot][0], y: POS[slot][1], tone });
 const B = (role: string, tone: ShortNode["tone"] = "base") => N("bundle", "입력값", role, tone);
 const E = (spec: string): ShortEdge => {
   const [from, to] = spec.split(">");
@@ -114,9 +114,10 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       "편미분",
       "다른 입력을 고정하면 4와 3이 남는다",
       "7절 · 4h+h²과 3h",
-      [B("(2, −1)", "base"), N("p", "x만 h 이동", "4h+h²", "accent"), N("q", "y만 h 이동", "3h"), N("r", "기울기", "(4, 3)", "accent")],
-      ["bundle>p", "bundle>q", "p>r"],
-      ["p", "r"],
+      // 두 좌표에서 구한 비율이 선을 교차하지 않고 오른쪽 아래 기울기 칸에 함께 도착한다.
+      [B("(2, −1)", "base"), N("p", "x만 h 이동", "4h+h²", "accent"), N("q", "y만 h 이동", "3h", "accent", "r"), N("r", "기울기", "(4, 3)", "accent", "q")],
+      ["bundle>p", "bundle>q", "p>r", "q>r"],
+      ["p", "q", "r"],
       "h로 나누고 h를 줄이면 4와 3이 남아 **기울기**가 (4, 3)이다",
       "y=−1을 고정하고 x를 h만큼 늘리면 변화가 4h+h²이라 비율은 4로 간다. x=2를 고정하고 y를 h만큼 늘리면 변화가 3h이므로 비율은 3이다. 입력 순서대로 모으면 기울기가 (4, 3)이다.",
     ),

@@ -1,9 +1,10 @@
+import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation-block";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
 import ShortExplainer from "@/components/viz/ShortExplainer";
-import FunctionCompositionViz from "./FunctionCompositionViz";
+import FunctionCompositionViz, { OtherInputs } from "./FunctionCompositionViz";
 import { BLACKBOX_HEAD_SHORT, CASE_HEAD_SHORT, PICTURE_HEAD_SHORT, NEED_HEAD_SHORT, NAMES_HEAD_SHORT, COMPOSITION_HEAD_SHORT, SOURCE_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 import DomainRangeViz from "./viz/DomainRangeViz";
 import AssociativityViz from "./viz/AssociativityViz";
@@ -23,10 +24,12 @@ export default function MathFunctionsCompositionArticle() {
             계산의 연결로 읽을 수 있다.
           </p>
         <p>두 계산을 차례로 따라가면 중간에 전달되는 값과 허용 범위가 보인다. 이 연결을 이해하면 사진에서 점수를 만드는 모델도 같은 방식으로 읽기 시작할 수 있다. 다만 계산을 잇는다는 사실만으로 모델이 잘 학습되거나 정확해지는 것은 아니다.</p>
-        <p>먼저 밖에서 보이는 결과를 확인하고, 그 결과를 만드는 두 단계를 열어 보자.</p>
-        <p className="font-semibold">그림을 보기 전에 세 가지를 예측해 보자.</p>
+        <p>윗줄에서 7은 첫 함수의 결과이면서 둘째 함수의 입력이다. 아랫줄에서는 4가 그 역할을 한다.</p>
+        <p className="font-semibold">두 줄의 중간값을 보고 세 가지를 확인해 보자.</p>
         <ol className="list-decimal space-y-2 pl-6"><li>g(x)=3x+1 다음 f(u)=u²를 적용하면 x=2는 2→7→49를 지날까?</li><li>순서를 바꿔 f 다음 g를 적용하면 결과가 13일까?</li><li>같은 두 함수가 들어 있으면 적용 순서와 무관하게 결과도 같을까?</li></ol>
         <p>답은 <strong>예, 예, 아니요</strong>다. 합성에서는 함수 목록과 함께 중간값이 흐르는 순서와 다음 함수의 입력 범위를 기록해야 한다.</p>
+        <OtherInputs />
+        <p>윗줄의 2 → 7 → 49에서 맨 앞의 2만 2.01로 바꾸면 어떻게 될까? <Link className="font-semibold text-primary underline" to="/cs/ai/math-functions-derivatives-gradients#chain-rule">작은 변화가 두 함수를 통과하는 그림</Link>에서 같은 줄을 이어 볼 수 있다.</p>
         <ContentBoundary article="math-functions-composition" />
       </section>
       <section id="black-box" data-teach-level="B" className="space-y-6">

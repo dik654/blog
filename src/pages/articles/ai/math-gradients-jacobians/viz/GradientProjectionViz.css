@@ -1,0 +1,222 @@
+/* 원점과 눈금은 네 장면에서 같다. 숫자는 선이 지나지 않는 별도 칸에서 읽는다. */
+.gp-stage {
+  --gp-blue: #1d56ad;
+  --gp-green: #00694b;
+  --gp-amber: #a64b00;
+  --gp-ink: #24374d;
+  --gp-rule: #afbfcc;
+  color: var(--gp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.gp-live {
+  display: grid;
+  align-items: center;
+  gap: .4rem;
+  flex: none;
+  margin-block: auto;
+}
+.gp-plane {
+  display: block;
+  width: min(100%, 18rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.gp-plane :is(path, circle) { vector-effect: non-scaling-stroke; }
+.gp-plane [data-gp-cue="drop"] { transform-origin: 0 0; }
+.gp-reading {
+  display: grid;
+  gap: .25em;
+  max-width: 22rem;
+  margin-inline: auto;
+  font-size: clamp(.9rem, 3.25cqi, 1.1rem);
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.gp-pair, .gp-product {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: .35em;
+}
+.gp-gradient { color: var(--gp-blue); }
+.gp-direction { color: var(--gp-amber); }
+.gp-normal {
+  padding-top: .28em;
+  border-top: 1px solid var(--gp-rule);
+}
+.gp-normal span::before, .gp-location span::before {
+  content: "";
+  display: inline-block;
+  margin-right: .32em;
+  vertical-align: .22em;
+  width: .93em;
+  border-top: 1px dashed;
+}
+.gp-location, .gp-product strong, .gp-meter b { color: var(--gp-green); }
+.gp-location span::before {
+  border: 1px solid;
+  border-radius: 50%;
+  width: .6em;
+  height: .6em;
+  margin-inline: .15em .5em;
+  vertical-align: .03em;
+  background: currentColor;
+}
+.gp-product {
+  border-top: 1px solid var(--gp-rule);
+  padding-block-start: .3em;
+  font-weight: 650;
+}
+.gp-product strong { font-size: 1.1em; }
+.gp-meter {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.6em;
+  padding-right: .9em;
+}
+.gp-axis {
+  position: relative;
+  height: 2em;
+}
+.gp-axis::before {
+  content: "";
+  position: absolute;
+  inset: .42em 0 auto;
+  border-top: 1px solid #647589;
+}
+.gp-axis span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: .94em;
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.gp-axis span:nth-child(2) { left: 50%; }
+.gp-axis span:nth-child(3) { left: 100%; }
+.gp-axis i {
+  position: absolute;
+  top: .42em;
+  width: .68em;
+  height: .68em;
+  border-radius: 50%;
+  background: var(--gp-green);
+  transform: translate(-50%, -50%);
+}
+
+/* 간격과 단추를 뺀 공간에 정사각형을 맞춘다. 정적 읽기는 자연 높이를 쓴다. */
+#root #gradient-direction:has(> .gp-figure) > h2 { margin-bottom: 0; }
+#root .gp-figure[data-viz="modern"] {
+  height: min(36rem, calc(100svh - 7rem)) !important;
+  margin-top: .5rem;
+}
+#root .gp-figure > figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: .6rem;
+  margin-bottom: .42rem;
+}
+#root .gp-figure > figcaption > :is(h3, p) { margin: 0; line-height: 1.32; }
+#root .gp-figure > figcaption > p { font-size: max(14px, .875rem); }
+#root .gp-figure > figcaption > p:last-child { flex-basis: 100%; margin-top: .25rem; }
+#root .gp-figure > [data-viz-canvas] {
+  container: gp-space / size;
+  padding-top: .35rem;
+}
+#root .gp-figure .gp-live {
+  margin-bottom: auto;
+  padding-block: .25rem .45rem;
+}
+#root .gp-figure [data-viz-controls] {
+  min-height: 0;
+  padding-block: .4rem;
+}
+#root .gp-figure [data-viz-controls]::before { display: none; }
+.gp-figure [data-viz-desktop-controls] { gap: .32rem; }
+.gp-figure [data-viz-desktop-controls] button {
+  min-width: 0;
+  padding-inline: .13rem;
+  flex: 1 1 0;
+  line-height: 1.3;
+}
+.gp-figure [data-viz-desktop-controls] + p { margin-top: .15rem; }
+#root .gp-figure[data-viz-mobile-frame] {
+  height: min(34rem, calc(100svh - 8rem)) !important;
+  margin-top: .25rem;
+}
+#root .gp-figure[data-viz-mobile-frame] > figcaption { margin-bottom: .2rem; }
+#root .gp-figure[data-viz-mobile-frame] [data-viz-controls] { padding-block: 0 .2rem; }
+#root .gp-figure [data-viz-mobile-controls] {
+  margin-top: 0;
+  padding-top: 0;
+  min-height: 44px;
+  gap: .25rem;
+}
+#root .gp-figure [data-viz-mobile-controls] button {
+  width: max(44px, 2.75rem);
+  height: max(44px, 2.75rem);
+  border: 1px solid #75889d;
+}
+@media (width < 40rem) {
+  #root #gradient-direction:has(> .gp-figure) > h2 {
+    font-size: max(19px, 1.1rem);
+    line-height: 1.24;
+  }
+}
+@media (orientation: landscape) and (width >= 31rem) {
+  #root .gp-figure[data-viz-mobile-frame] {
+    height: min(32rem, calc(100svh - 5.25rem)) !important;
+  }
+}
+
+/* 320px에서는 계산을 그림 바로 아래에, 폭이 넉넉하면 그림 오른쪽에 놓는다. */
+@container gp-space (width > 0px) {
+  .gp-live .gp-plane { width: min(100%, 19rem, max(9rem, 100cqb - 15.25rem)); }
+  .gp-figure[data-viz-mobile-frame] .gp-plane { width: min(100%, 19rem, max(9rem, 100cqb - 14rem)); }
+}
+@container gp-space (width < 27rem) {
+  .gp-figure[data-viz-mobile-frame] .gp-plane { width: min(100%, 19rem, max(8rem, 100cqb - 15.3rem)); }
+}
+@container gp-space (min-width: 27rem) {
+  .gp-live {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: clamp(.75rem, 3cqi, 1.5rem);
+  }
+  .gp-live .gp-plane { width: min(100%, 21rem, max(10rem, 100cqb - 6.5rem)); }
+  .gp-reading { gap: .5em; }
+}
+@container gp-space (max-height: 23rem) {
+  .gp-reading { font-size: clamp(.875rem, 2.75cqi, 1rem); line-height: 1.2; gap: .19em; }
+  .gp-product, .gp-normal { padding-top: .16em; }
+  .gp-figure .gp-live { gap: .25rem; }
+}
+
+/* 가로 휴대폰에서는 왼쪽의 그림을 그대로 두고 오른쪽 계산 바로 아래에서 조작한다. */
+@container gp-space (min-width: 25rem) and (max-height: 25rem) {
+  #root .gp-figure[data-viz-mobile-frame] .gp-stage {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: .125rem .85rem;
+    align-items: center;
+    align-content: center;
+  }
+  .gp-figure[data-viz-mobile-frame] .gp-live { display: contents; }
+  .gp-figure[data-viz-mobile-frame] .gp-plane {
+    grid-area: 1 / 1 / 3 / 2;
+    width: min(100%, 100cqb - .5rem);
+  }
+  .gp-figure[data-viz-mobile-frame] .gp-details { grid-area: 1 / 2; }
+  .gp-figure[data-viz-mobile-frame] [data-viz-controls] { grid-area: 2 / 2; }
+}
+
+@container gp-space (min-width: 25rem) and (max-height: 13rem) {
+  .gp-reading { font-size: 14px; line-height: 1.15; gap: .07em; }
+  .gp-figure[data-viz-mobile-frame] .gp-plane { width: min(100%, 100cqb - 1rem); }
+  .gp-product, .gp-normal { padding-top: .08em; }
+}

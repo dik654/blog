@@ -1,0 +1,236 @@
+.chain-rate .chain-player {
+  container: chain-rate / inline-size;
+  --chain-ink: #173343;
+  --chain-blue: #17539c;
+  --chain-green: #006655;
+  --chain-line: #bfced6;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.chain-rate) {
+  .chain-live {
+    display: grid;
+    flex: none;
+    width: 100%;
+    max-width: 34rem;
+    margin: auto;
+    gap: clamp(8px, 2.4cqi, 16px);
+    color: var(--chain-ink);
+    line-height: 1.35;
+    font-size: clamp(1rem, 4cqi, 1.25rem);
+  }
+
+  .chain-player .chain-values {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+  }
+
+  .chain-values th {
+    font-size: .9em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .chain-values th:first-child { width: 17%; text-align: start; }
+  .chain-values th:nth-child(2) { width: 21%; }
+  .chain-values th, .chain-values td { padding-block: .1em; }
+  .chain-values tr { border-bottom: 1px solid var(--chain-line); }
+  .chain-values td { position: relative; font-weight: 700; white-space: nowrap; }
+  .chain-values tbody tr:first-child td { color: var(--chain-blue); }
+  .chain-values tbody tr:first-child td + td::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    transform: translateX(-50%);
+    color: #486375;
+    font-weight: 500;
+  }
+  .chain-live[data-chain-step="2"] .chain-values td span {
+    background: #dbeafe;
+    outline: 1px solid;
+    border-radius: .2em;
+    padding-inline: .3em;
+  }
+
+  /* 변화량 칸의 너비가 1이면 배율 칸은 0.6이다. 화면이 바뀌어도 두 중심은 1.6칸 떨어진다. */
+  .chain-flow {
+    display: grid;
+    grid-template-columns: 1fr .6fr 1fr .6fr 1fr;
+    margin-top: .5em;
+    text-align: center;
+  }
+  .chain-change, .chain-factor {
+    display: grid;
+    grid-template-rows: 1.35em 1.75em;
+    position: relative;
+    align-items: center;
+    min-width: 0;
+  }
+  .chain-change span { font-size: .9em; font-weight: 600; }
+  .chain-change b { position: relative; z-index: 1; color: var(--chain-green); }
+  .chain-change .chain-traveller {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    line-height: 1.75em;
+    opacity: 0;
+    color: var(--chain-ink);
+  }
+  .chain-factor b { color: var(--chain-blue); }
+  .chain-factor i {
+    position: relative;
+    height: 1px;
+    margin-inline: 8%;
+    background: #486375;
+  }
+  .chain-factor i::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -3px;
+    border-top: 1px solid #486375;
+    border-right: 1px solid #486375;
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+  }
+
+  .chain-details { border-top: 1px solid var(--chain-line); padding-top: .45em; }
+  .chain-sum { text-align: center; }
+  .chain-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: .9em;
+    margin-bottom: .2em;
+  }
+  .chain-heading span { color: #486375; font-weight: 600; }
+  .chain-rule { color: var(--chain-blue); font-weight: 650; }
+  .chain-result { color: var(--chain-green); font-weight: 750; }
+  .chain-actual { font-weight: 700; }
+  .chain-sum :is(.chain-result, .chain-actual) span { font-size: .9em; margin-right: .45em; }
+  .chain-sum p { margin: .4em 0 0; font-size: .9em; text-align: start; word-break: keep-all; }
+  .chain-sum p, .chain-heading { line-height: 1.4; }
+
+  /* 앞 칸의 숫자는 남겨 두고, 옮기는 사본만 원래 숫자와 겹치지 않도록 펼친다. 그 값이 배율 아래에 도착한 뒤 곱한 값으로 바뀌어 다음 칸에 들어간다. */
+  @media (prefers-reduced-motion: no-preference) {
+    .chain-traveller { animation: chain-carry .9s .65s ease-in-out both; }
+    .chain-traveller + b { animation: chain-arrive .8s 1.55s ease-in-out backwards; }
+    .chain-factor:has(+ .chain-change .chain-traveller) i { animation: chain-rejoin .3s 2.15s backwards; }
+    .chain-live:is([data-chain-step="1"], [data-chain-step="2"]) .visible .chain-result {
+      animation: chain-rejoin .3s 1.55s backwards;
+    }
+    .chain-live[data-chain-step="3"] .visible .chain-result,
+    .chain-live[data-chain-opening] .visible .chain-result {
+      animation: chain-rejoin .35s .6s backwards;
+    }
+    .chain-live[data-chain-step="3"] .visible .chain-actual,
+    .chain-live[data-chain-step="3"] .chain-values tbody tr:last-child td:last-child,
+    .chain-live[data-chain-opening] .chain-change:first-child b {
+      animation: chain-rejoin .35s 1.25s backwards;
+    }
+  }
+}
+
+@keyframes chain-carry {
+  from { opacity: 0; transform: translateX(-160%); clip-path: inset(0 0 0 100%); }
+  20% { opacity: 1; }
+  75%, 93% { opacity: 1; transform: translateX(-80%); clip-path: inset(0); }
+  to { opacity: 0; transform: translateX(-80%); }
+}
+@keyframes chain-arrive {
+  from { opacity: 0; transform: translateX(-80%); }
+  12%, 30% { opacity: 1; transform: translateX(-80%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes chain-rejoin {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#root .chain-rate[data-viz="modern"] {
+  height: auto !important;
+  max-height: calc(100svh - 8rem) !important;
+  margin-top: .75rem;
+}
+#root .chain-rate:not([data-viz-mobile-frame]) {
+  max-height: min(35rem, 100svh - 8.5rem) !important;
+  margin-top: .65rem;
+}
+#root .chain-rate:not([data-viz-mobile-frame]) > figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .7rem;
+  margin-bottom: .65rem;
+}
+#root .chain-rate:not([data-viz-mobile-frame]) > figcaption h3 { margin-top: 0; }
+#root .chain-rate:not([data-viz-mobile-frame]) > [data-viz-canvas] { padding-top: .7rem; }
+#root .chain-rate:not([data-viz-mobile-frame]) .chain-live { font-size: clamp(1rem, 3.7cqi, 1.2rem); }
+
+/* 세로가 짧은 노트북에서는 기준값과 변화량을 왼편에 남겨 두고 오른편에서 계산한다. */
+@media (width >= 64rem) and (height < 44rem) {
+  #root .chain-rate:not([data-viz-mobile-frame]) .chain-live {
+    display: grid;
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: center;
+    font-size: clamp(16px, 2.75cqi, 18px);
+  }
+  #root .chain-rate .chain-details { border: 0; padding: 0; }
+}
+#root .chain-rate [data-viz-desktop-controls] button { min-width: 0; padding-inline: .25rem; }
+#root .chain-rate [data-viz-desktop-controls] button:last-child { width: 5rem; }
+#root .chain-rate [data-viz-controls] { padding-bottom: .4rem; }
+#root .chain-rate [data-viz-canvas] .chain-live { margin-bottom: .6rem; }
+#root .chain-rate [data-viz-controls]::before { display: none; }
+
+#root .chain-rate[data-viz-mobile-frame] > figcaption {
+  display: flex;
+  align-items: baseline;
+  column-gap: .6rem;
+  flex-wrap: wrap;
+  margin-bottom: .3rem;
+}
+#root .chain-rate[data-viz-mobile-frame] > figcaption :is(h3, p) { margin: 0; line-height: 1.3; }
+#root .chain-rate[data-viz-mobile-frame] > figcaption p { font-size: .875rem; }
+#root .chain-rate [data-viz-mobile-controls] { margin-top: 0; padding-top: 0; min-height: 44px; }
+
+@media (width < 40rem) {
+  #root #chain-rule:has(> .chain-rate) > h2 {
+    margin-bottom: 0;
+    font-size: max(19px, 1.1rem);
+    line-height: 1.25;
+  }
+  #root .chain-rate[data-viz-mobile-frame] { margin-top: .375rem; }
+}
+
+@media (orientation: portrait) and (width < 40rem) {
+  #root .chain-rate[data-viz-mobile-frame] > [data-viz-canvas] { padding-top: 4px; }
+  #root .chain-rate .chain-sum p { margin-top: .25em; }
+}
+
+@media (orientation: landscape) and (width >= 32rem) {
+  #root .chain-rate[data-viz-mobile-frame] {
+    margin-top: .25rem;
+    max-height: calc(100svh - 6rem) !important;
+  }
+  #root .chain-rate[data-viz-mobile-frame] .chain-player {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+  #root .chain-rate[data-viz-mobile-frame] .chain-live { display: contents; font-size: 16px; line-height: 1.2; }
+  #root .chain-rate[data-viz-mobile-frame] .chain-sum p { font-size: 14px; margin-top: .14em; line-height: 1.3; }
+  #root .chain-rate[data-viz-mobile-frame] .chain-heading { font-size: 14px; margin-bottom: .1em; line-height: 1.2; }
+  #root .chain-rate[data-viz-mobile-frame] [data-viz-controls] { padding-bottom: 0; }
+  #root .chain-rate[data-viz-mobile-frame] > [data-viz-canvas] { padding: 4px 8px 0; }
+  .chain-rate[data-viz-mobile-frame] .chain-board { grid-area: 1 / 1 / 3 / 2; align-self: center; }
+  .chain-rate[data-viz-mobile-frame] .chain-details { border: 0; padding: 0; }
+  .chain-rate[data-viz-mobile-frame] [data-viz-controls] { grid-area: 2 / 2; }
+}
