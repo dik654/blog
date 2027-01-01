@@ -85,22 +85,19 @@ export default function SentencePiece() {
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
-        <h3>&quot;안녕&quot;을 한 조각으로 읽을 때 점수가 더 높아지는 경우</h3>
+        <h3>‘안녕’을 한 조각으로 읽을 때 점수가 더 높은 이유</h3>
         <p className="leading-7">
-          vocabulary에 <code>▁안녕</code>(log-probability −6.21, 즉
-          probability 0.002), <code>▁안</code>(−4.61, 0.01),{" "}
-          <code>녕</code>(−3.91, 0.02)이 있다고 하자. 두 조각 경로{" "}
-          <code>[▁안, 녕]</code>의 점수는 −4.61+(−3.91)=−8.52이고, 한 조각
-          경로 <code>[▁안녕]</code>의 점수는 −6.21이다.
+          전체 어휘표에서 <code>▁안녕</code>을 나눌 때 쓸 수 있는 조각이 세 개라고 가정한다. 각 조각의 확률은 <code>▁안녕</code>이 0.002, <code>▁안</code>이 0.01, <code>녕</code>이 0.02다. 나머지 조각에도 확률이 배정되므로 이 세 값만 더해서는 1이 되지 않는다.
         </p>
         <p className="leading-7">
-          경로의 로그 확률이 클수록(0에 가까울수록) 그 경로가 더 그럴듯하다. −6.21이
-          −8.52보다 크므로 한 조각으로 된 경로를 택한다. 말뭉치에 &quot;안녕&quot;이
-          통째로 자주 나와 모델이 그 조각에 높은 확률을 부여했기
-          때문이다.
+          한 조각으로 읽는 경로 <code>[▁안녕]</code>의 확률은 0.002다. 두 조각으로 읽는 경로 <code>[▁안, 녕]</code>에서는 두 확률을 곱한다. 0.01 × 0.02 = 0.0002다. 한 조각 경로의 확률은 두 조각 경로의 10배다.
+        </p>
+        <p className="leading-7">
+          그림에서는 확률에 자연로그를 취해 점수로 쓴다. 소수 둘째 자리까지 반올림하면 한 조각 경로의 점수는 −6.21이고 두 조각 경로의 점수는 −4.61 + (−3.91) = −8.52다. −6.21이 0에 더 가깝고 값도 더 크므로 한 조각 경로를 고른다.
         </p>
       </div>
 
+      <h3 id="viterbi" className="scroll-mt-20 text-xl font-bold">가장 높은 점수에서 거꾸로 읽기</h3>
       <ViterbiTableViz />
 
       <AlgorithmBlock

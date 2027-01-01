@@ -11,7 +11,7 @@ export default function TokenizerArticle() {
       <NlpFoundationLocator
         current="tokenizer"
         question="화면의 글자는 어떻게 모델이 읽는 번호가 될까? 토크나이저와 모델을 왜 함께 관리할까?"
-        fixture="‘Ａ각!’을 NFKC로 정규화하고 구두점을 분리한다. 어휘표에서 번호를 찾고 BOS와 EOS를 붙이면 [1,10,20,30,2]가 된다."
+        fixture="‘Ａ각!’을 NFKC로 정규화한다. 이 예에서는 ‘A’와 ‘각’ 사이, 느낌표 앞에서 나눈다. 세 조각의 번호에 BOS와 EOS를 붙이면 [1,10,20,30,2]가 된다."
         parentHref="/cs/ai/text-unicode-encoding"
         parentLabel="문자와 유니코드 번호, UTF-8 바이트의 관계"
         secondaryHref="/cs/ai/neural-network"

@@ -1,86 +1,167 @@
-import SceneShell from "./SceneShell";
+import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
+import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
+import VizFrame from "@/components/viz/VizFrame";
+import "./ViterbiTableViz.css";
 
-/**
- * 본문 대응: #sentencepiece "안녕" 예 + Viterbi AlgorithmBlock.
- * X = ▁ 안 녕 (n=3). 예시 vocabulary: ▁안 −4.61, 녕 −3.91, ▁안녕 −6.21 (이 셋만 있다고 가정).
- * best[0]=0, best[1]=−∞, best[2]=−4.61(back 0), best[3]=max(0−6.21, −4.61−3.91=−8.52)=−6.21(back 0).
- */
-const X = [70, 153, 236, 320] as const;
-const CHARS = ["▁", "안", "녕"] as const;
-
-type Piece = { id: string; text: string; from: number; to: number; logp: number; row: number };
-const PIECES: readonly Piece[] = [
-  { id: "whole", text: "▁안녕", from: 0, to: 3, logp: -6.21, row: 0 },
-  { id: "first", text: "▁안", from: 0, to: 2, logp: -4.61, row: 1 },
-  { id: "second", text: "녕", from: 2, to: 3, logp: -3.91, row: 1 },
-];
-
-const BEST = ["0", "−∞", "−4.61", "−6.21"] as const;
-const BACK = ["–", "없음", "0", "0"] as const;
-
-const SCENES = [
-  { label: "준비: best[0] = 0", summary: "빈 prefix의 점수 0", filled: 1, hot: [] as string[], lose: [] as string[], note: "위치 0~3은 글자 사이의 경계다. 막대 하나가 vocabulary piece 하나이고 막대 안 숫자는 log p이며, 예시 vocabulary에는 이 세 piece만 있다고 가정한다. 아직 아무것도 읽지 않은 위치 0의 점수는 0이다." },
-  { label: "j = 1", summary: "위치 1에서 끝나는 piece 없음 → −∞", filled: 2, hot: [], lose: [], note: "위치 1에서 끝나는 piece는 '▁' 하나뿐인데 예시 vocabulary에 없다. 그래서 위치 1까지를 빈틈없이 덮는 경로가 없고 best[1]은 −∞로 남는다." },
-  { label: "j = 2", summary: "0 + (−4.61) = −4.61", filled: 3, hot: ["first"], lose: [], note: "위치 2에서 끝나는 piece는 위치 0에서 시작하는 '▁안'이다. best[0] + log p(▁안) = −4.61을 best[2]에 적고, 시작점 0을 back[2]에 기록한다." },
-  { label: "j = 3: 두 후보 비교", summary: "max(−6.21, −8.52) = −6.21", filled: 4, hot: ["whole"], lose: ["first", "second"], note: "위치 3에서 끝나는 후보는 둘이다. 위치 0에서 '▁안녕' 한 조각이면 0 + (−6.21) = −6.21이고, 위치 2에서 '녕'을 붙이면 −4.61 + (−3.91) = −8.52다. 0에 가까운 −6.21이 더 크므로 best[3] = −6.21, back[3] = 0이 된다. 점선 막대가 진 경로다." },
-  { label: "거꾸로 따라가기", summary: "back[3] = 0 → [▁안녕]", filled: 4, hot: ["whole"], lose: [], note: "back[3]이 0이므로 위치 3에서 바로 위치 0으로 돌아간다. 거쳐 간 piece는 '▁안녕' 하나이고, 이것이 본문에서 계산한 한 조각 경로다." },
+// #sentencepiece와 같은 입력이다. 경계 j는 공백 표시까지 포함해 읽은 글자 수다.
+// 그림에는 점수를 소수 둘째 자리까지 반올림해 쓴다. 확률의 비는 원래 확률로 구한다.
+const columns = [
+  { j: 0, best: "0", back: "–" },
+  { j: 1, best: "−∞", back: "없음" },
+  { j: 2, best: "−4.61", back: "0" },
+  { j: 3, best: "−6.21", back: "0" },
 ] as const;
 
-export default function ViterbiTableViz() {
+const scenes = [
+  {
+    label: "시작",
+    heading: "경계 0에서 시작한다",
+    first: "best[0] = 0",
+    second: "아직 읽은 조각이 없다.",
+    note: "‘▁’는 공백 표시다. 글자를 하나 읽을 때마다 경계 j가 1씩 커진다.",
+  },
+  {
+    label: "j = 1",
+    heading: "‘▁’만 읽을 수 있을까?",
+    first: "경계 1에서 끝나는 조각이 없다.",
+    second: "best[1] = −∞",
+    note: "이 예에서 ‘▁’만으로 된 조각은 어휘표에 없다. 돌아갈 경계도 없다.",
+  },
+  {
+    label: "j = 2",
+    heading: "0에서 2까지 ‘▁안’을 읽는다",
+    first: "0 + (−4.61) = −4.61",
+    second: "best[2] = −4.61",
+    note: "best[0]에 ‘▁안’의 점수를 더한다. 출발점 0을 back[2]에 적는다.",
+  },
+  {
+    label: "j = 3",
+    heading: "경계 3에서 두 경로를 비교한다",
+    first: "0 + (−6.21) = −6.21",
+    second: "−4.61 + (−3.91) = −8.52",
+    note: "‘▁안’에 ‘녕’을 붙이면 −8.52다. 더 큰 값인 −6.21과 출발점 0을 적는다.",
+  },
+  {
+    label: "역추적",
+    heading: "경계 3에서 0으로 돌아간다",
+    first: "back[3] = 0 → [▁안녕]",
+    second: "0.002 ÷ 0.0002 = 10",
+    note: "한 번에 처음까지 왔다. ‘▁안녕’ 한 조각의 확률은 두 조각 경로의 10배다.",
+  },
+] as const;
+const labels = scenes.map(scene => scene.label);
+const candidates = "입력은 공백 표시, 안, 녕이다. 이 입력에 쓸 수 있는 세 조각의 점수는 ‘▁안녕’ −6.21, ‘▁안’ −4.61, ‘녕’ −3.91이다.";
+
+// 글자와 조각의 양 끝은 아래 표의 j 열 한가운데에 맞춘다.
+// 재생할 때도 이 세 후보와 앞에서 적은 값은 자리를 바꾸지 않는다.
+function Paths({ step }: { step: number }) {
   return (
-    <SceneShell
-      eyebrow="Viterbi 표 채우기"
-      title="'▁안녕'을 왼쪽부터 한 칸씩 읽으며 최고 점수만 남긴다"
-      description="best[j]는 위치 j까지를 덮는 경로 중 가장 큰 log-probability 합, back[j]는 그 경로의 마지막 piece가 시작한 위치다. 수치는 본문의 예시 값이다."
-      ariaLabel="Viterbi 알고리즘이 ▁안녕의 best와 back 표를 채우고 한 조각 경로를 고르는 과정"
-      scenes={SCENES}
-      render={(active) => {
-        const scene = SCENES[active];
-        const hot: readonly string[] = scene.hot;
-        const lose: readonly string[] = scene.lose;
-        return (
-          <svg viewBox="0 0 360 200" className="mx-auto h-auto w-full max-w-[540px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
-            {CHARS.map((c, i) => (
-              <g key={c}>
-                <rect x={X[i] + 2} y={10} width={X[i + 1] - X[i] - 4} height={24} rx={4} fill="#f1f5f9" stroke="#94a3b8" strokeWidth={1} />
-                <text x={(X[i] + X[i + 1]) / 2} y={27} textAnchor="middle" fontSize={13} fill="#0f172a">{c}</text>
-              </g>
+    <div className="vt-paths" role="img" aria-label={candidates}>
+      <strong>입력</strong>
+      <div className="vt-letters">
+        <b>▁</b><b>안</b><b>녕</b>
+      </div>
+      <strong>한 개</strong>
+      <div className="vt-piece vt-whole" data-used={step >= 3 || undefined}>
+        <b>▁안녕</b><span>−6.21</span>
+      </div>
+      <strong>두 개</strong>
+      <div className="vt-split" data-lower={step >= 3 || undefined}>
+        <div className="vt-piece" data-used={step === 2 || undefined}>
+          <b>▁안</b><span>−4.61</span>
+        </div>
+        <div className="vt-piece"><b>녕</b><span>−3.91</span></div>
+      </div>
+      <div className="vt-rail" aria-hidden="true" />
+    </div>
+  );
+}
+
+function ScoreTable({ step }: { step: number }) {
+  const boundary = step === 4 ? 0 : step;
+  return (
+    <table className="vt-scores" aria-label="경계별 최고 점수 best와 마지막 조각의 시작점 back">
+      <thead>
+        <tr>
+          <th scope="col">j</th>
+          {columns.map(({ j }) => (
+            <th key={j} scope="col" aria-current={j === boundary ? "step" : undefined}>{j}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {(["best", "back"] as const).map(field => (
+          <tr key={field}>
+            <th scope="row">{field}</th>
+            {columns.map(column => (
+              <td
+                key={column.j}
+                data-new={column.j === step || undefined}
+                data-trace={(step === 4 && field === "back" && column.j === 3) || undefined}
+                aria-label={column.j > step ? "미계산" : undefined}
+              >
+                <span>{column.j <= step ? column[field] : "?"}</span>
+              </td>
             ))}
-            {X.map((x, j) => (
-              <g key={x}>
-                <line x1={x} x2={x} y1={36} y2={132} stroke="#cbd5e1" strokeWidth={1} strokeDasharray="2 3" />
-                <text x={x} y={48} textAnchor="middle" fontSize={11} fill={j === scene.filled - 1 && active < 4 ? "#2563eb" : "#64748b"} fontWeight={700}>{j}</text>
-              </g>
-            ))}
-            {PIECES.map((p) => {
-              const isHot = hot.includes(p.id);
-              const isLose = lose.includes(p.id);
-              const stroke = isHot ? "#2563eb" : isLose ? "#b45309" : "#94a3b8";
-              const y = 58 + p.row * 36;
-              return (
-                <g key={p.id}>
-                  <rect x={X[p.from] + 3} y={y} width={X[p.to] - X[p.from] - 6} height={26} rx={4} fill={isHot ? "#dbeafe" : "#ffffff"} stroke={stroke} strokeWidth={isHot ? 1.25 : 1} strokeDasharray={isLose ? "4 3" : undefined} />
-                  <text x={(X[p.from] + X[p.to]) / 2} y={y + 17} textAnchor="middle" fontSize={12} fill="#0f172a">
-                    {p.text} <tspan fill="#64748b" fontFamily="ui-monospace, monospace">{p.logp.toFixed(2).replace("-", "−")}</tspan>
-                  </text>
-                </g>
-              );
-            })}
-            <text x={6} y={160} fontSize={11} fill="#334155" fontWeight={700}>best</text>
-            <text x={6} y={186} fontSize={11} fill="#334155" fontWeight={700}>back</text>
-            {X.map((x, j) => {
-              const shown = j < scene.filled;
-              return (
-                <g key={`cell-${x}`}>
-                  <rect x={x - 34} y={144} width={68} height={24} rx={3} fill={shown ? "#ffffff" : "#f8fafc"} stroke="#cbd5e1" strokeWidth={1} />
-                  <text x={x} y={160} textAnchor="middle" fontSize={12} fontFamily="ui-monospace, monospace" fill={shown ? "#0f172a" : "#cbd5e1"}>{shown ? BEST[j] : "?"}</text>
-                  <text x={x} y={186} textAnchor="middle" fontSize={11} fontFamily="ui-monospace, monospace" fill={shown ? "#0f172a" : "#cbd5e1"}>{shown ? BACK[j] : "?"}</text>
-                </g>
-              );
-            })}
-          </svg>
-        );
-      }}
-    />
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+export default function ViterbiTableViz() {
+  const controls = useAnimatedScenes(scenes.length, [4600, 4600, 5400, 6800, 5300], {
+    loop: false, scenesStacked: true, pauseWithinScene: true,
+  });
+  const step = controls.active;
+
+  return (
+    <VizFrame
+      eyebrow="비터비(Viterbi) 표 채우기"
+      title="‘▁안녕’을 어디서 나눌까?"
+      description="경계 j까지 조각의 로그 확률을 더한다. 가장 큰 합은 best[j]에, 마지막 조각의 출발점은 back[j]에 적는다. 점수는 소수 둘째 자리까지 반올림했다."
+      className="viterbi-frame viz-room-for-steps"
+    >
+      <div
+        id={controls.playbackId}
+        data-viz="viterbi"
+        data-viz-canvas
+        tabIndex={0}
+        role="group"
+        aria-label="‘▁안녕’의 두 경로를 비교하고 선택한 조각을 찾는 다섯 단계"
+        aria-keyshortcuts="ArrowLeft ArrowRight Space"
+        onKeyDown={controls.onKeyDown}
+        className="min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <div className="viterbi-live" data-viz-live-only data-step={step} data-running={controls.inProgress || undefined}>
+          <div className="vt-board">
+            <Paths step={step} />
+            <ScoreTable step={step} />
+          </div>
+          <div className="vt-work" aria-live="polite" aria-atomic="true">
+            <StableSceneStack
+              active={step}
+              scenes={scenes.map(scene => (
+                <div key={scene.label} className="vt-example">
+                  <h4>{scene.heading}</h4>
+                  <p className="vt-first">{scene.first}</p>
+                  <p className="vt-second">{scene.second}</p>
+                  <p className="vt-note">{scene.note}</p>
+                </div>
+              ))}
+            />
+          </div>
+        </div>
+        <AnimatedSceneControls labels={labels} {...controls} />
+        <StaticSceneList
+          labels={scenes.map(scene => scene.heading)}
+          notes={scenes.map((scene, index) => [
+            index === 0 ? candidates : "", scene.first, scene.second, scene.note,
+          ].filter(Boolean).join(" · "))}
+        />
+      </div>
+    </VizFrame>
   );
 }

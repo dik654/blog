@@ -1,0 +1,231 @@
+[data-viz="viterbi"] {
+  container: viterbi / inline-size;
+  font-variant-numeric: tabular-nums;
+}
+
+.viterbi-live {
+  --ink: #173443;
+  --accent: #075d54;
+  --wash: #d6f3ec;
+  --tick: 0%;
+  --write: .75s;
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin-block: auto;
+  font-size: .84rem;
+  line-height: 1.38;
+  color: var(--ink);
+}
+.viterbi-live[data-step="1"] { --tick: calc(100% / 3); --write: 1.35s; }
+.viterbi-live[data-step="2"] { --tick: calc(200% / 3); --write: 1.65s; }
+.viterbi-live[data-step="3"] { --tick: 100%; --write: 2.85s; }
+.viterbi-live[data-step="4"] { --write: 1.85s; }
+
+/* 맨 왼쪽 이름 칸 다음에 경계 네 개를 같은 너비로 놓는다.
+   양쪽 반 칸(12.5%)을 비우면 가운데 세 구간에 세 글자가 맞는다. */
+.vt-board {
+  --stub: 2.55em;
+  width: 100%;
+  max-width: 22rem;
+  margin-inline: auto;
+  font-size: clamp(.8rem, 3cqi, .95rem);
+  text-align: center;
+}
+.vt-paths {
+  display: grid;
+  grid-template-columns: var(--stub) minmax(0, 1fr);
+  align-items: center;
+  row-gap: .28em;
+}
+.vt-paths > strong {
+  font-weight: 650;
+  word-break: keep-all;
+}
+.vt-paths > div { margin-inline: 12.5%; }
+.vt-letters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #eef3f6;
+  font-size: 1.24em;
+}
+.vt-letters b { border-inline-start: 1px solid #94a9b3; }
+.vt-letters b:last-child { border-inline-end: 1px solid #94a9b3; }
+.vt-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.vt-piece {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: .42em;
+  border: 1px solid #9aadb7;
+  padding-block: .1em;
+  font-weight: 600;
+}
+.vt-split .vt-piece:first-child { margin-right: 2px; }
+.vt-piece::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+}
+.vt-piece > * { position: relative; }
+.vt-piece[data-used] { border-color: var(--accent); color: var(--accent); }
+.vt-piece[data-used]::before { background: var(--wash); }
+.vt-split[data-lower] .vt-piece { border-style: dashed; border-color: #a16a32; color: #7d491b; }
+.vt-split[data-lower] .vt-piece::before { background: #fff5e9; }
+
+/* 앞쪽 경계부터 읽은 길이는 실선으로, 역추적은 오른쪽 끝에서 돌아가는 화살표로 그린다. */
+.vt-rail {
+  grid-column: 2;
+  height: .85em;
+  position: relative;
+}
+.vt-rail::before, .vt-rail::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  background: var(--accent);
+}
+.vt-rail::before { left: 0; width: var(--tick); height: 1px; }
+.vt-rail::after {
+  left: var(--tick);
+  width: .59em;
+  height: .59em;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.viterbi-live[data-step="4"] .vt-rail::before { left: var(--tick); right: 0; width: auto; }
+.viterbi-live[data-step="4"] .vt-rail::after {
+  background: transparent;
+  border: solid var(--accent);
+  border-width: 0 0 1px 1px;
+  border-radius: 0;
+  transform: translate(-15%, -47%) rotate(45deg);
+}
+
+.vt-scores {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.vt-scores :is(th, td) { padding: .21em 0; text-align: center; }
+.vt-scores th:first-child { width: var(--stub); }
+.vt-scores tbody tr { border-top: 1px solid #c8d7dc; }
+.vt-scores [aria-current="step"] { color: white; background: var(--accent); }
+.vt-scores [data-new], .vt-scores [data-trace] {
+  color: var(--accent);
+  background: var(--wash);
+  font-weight: 750;
+}
+.vt-scores [data-trace] { outline: 1px solid var(--accent); outline-offset: -1px; }
+.vt-scores td span { display: inline-block; }
+.vt-scores td[aria-label] { color: #566d79; }
+
+.vt-example { overflow-wrap: anywhere; word-break: keep-all; }
+.vt-example :is(h4, p) { margin: 0; }
+.vt-example h4 { font-size: 1.04em; font-weight: 720; margin-bottom: .38em; }
+.vt-example .vt-note { margin-top: .42em; }
+.vt-first, .vt-second { font-weight: 650; }
+.viterbi-live:is([data-step="0"], [data-step="3"], [data-step="4"]) .vt-first,
+.viterbi-live:is([data-step="1"], [data-step="2"]) .vt-second { color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vt-rail::after { transition: left .42s ease; }
+  .vt-rail::before { transition: width .42s ease; }
+
+  /* 순방향으로 읽을 때에는 후보를 덮는 구간부터 칠한다. 한 조각과 두 조각의
+     계산을 차례로 보인 뒤, 이번 칸에만 점수와 출발점을 적는다. */
+  .viterbi-live[data-running][data-step="2"] .vt-piece[data-used]::before,
+  .viterbi-live[data-running][data-step="3"] .vt-whole::before {
+    animation: vt-cover .55s .42s ease backwards;
+  }
+  .viterbi-live[data-running][data-step="3"] .vt-split .vt-piece:last-child::before {
+    animation: vt-cover .45s 1.42s ease backwards;
+  }
+  .viterbi-live[data-running] [aria-hidden="false"] .vt-example {
+    .vt-first { animation: vt-enter .22s .48s backwards; }
+    .vt-second { animation: vt-enter .22s 1.05s backwards; }
+    .vt-note { animation: vt-enter .22s var(--write) backwards; }
+  }
+  .viterbi-live[data-running][data-step="3"] [aria-hidden="false"] .vt-example {
+    .vt-first { animation-delay: .95s; }
+    .vt-second { animation-delay: 1.9s; }
+  }
+  .viterbi-live[data-running] .vt-scores [data-new] span {
+    animation: vt-enter .26s var(--write) backwards;
+  }
+  .viterbi-live[data-running] .vt-scores tr:last-child [data-new] span {
+    animation-delay: calc(var(--write) + .38s);
+  }
+  .viterbi-live[data-running][data-step="4"] {
+    .vt-rail::before, .vt-rail::after { animation: vt-return .9s .5s ease-in-out backwards; transition: none; }
+    [aria-hidden="false"] .vt-example .vt-second { animation-delay: 1.5s; }
+  }
+}
+
+@keyframes vt-cover { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes vt-enter { from { opacity: 0; transform: translateY(-.22em); } to { opacity: 1; transform: translateY(0); } }
+@keyframes vt-return { from { left: 100%; } to { left: 0; } }
+
+@container viterbi (min-width: 26rem) {
+  .viterbi-live { grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: 1.25rem; }
+  .vt-example h4 { margin-bottom: .6em; }
+  .vt-example .vt-note { margin-top: .7em; }
+}
+
+#root #viterbi:has(+ .viterbi-frame) { margin-bottom: .45rem; }
+#root .viterbi-frame {
+  margin-top: .45rem;
+  max-height: min(29rem, calc(100svh - 5rem)) !important;
+}
+#root .viterbi-frame > figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: .7rem;
+  margin-bottom: .45rem;
+}
+#root .viterbi-frame > figcaption h3 { margin-top: 0; }
+#root .viterbi-frame > figcaption p:last-child { flex-basis: 100%; margin-top: .28rem; line-height: 1.42; }
+#root .viterbi-frame > [data-viz-canvas] { padding-top: .55rem; }
+#root .viterbi-frame .viterbi-live { margin-block: auto; }
+#root .viterbi-frame [data-viz-controls] { padding-block-end: .4rem; margin-top: 0; }
+#root .viterbi-frame [data-viz-controls]::before { height: .5rem; }
+#root .viterbi-frame [data-viz-desktop-controls] > button { min-width: 0; padding-inline: .12rem; }
+#root .viterbi-frame [data-viz-desktop-controls] > button:last-child { width: 4.5rem; }
+#root .viterbi-frame [data-viz-desktop-controls] + p { margin-top: .4rem; }
+
+@media (width < 40rem) {
+  #root .viterbi-frame > figcaption { margin-bottom: .2rem; }
+  .viterbi-live { line-height: 1.31; gap: .9rem; }
+  .vt-board { line-height: 1.26; }
+  .vt-scores :is(th, td) { padding-block: .14em; }
+}
+
+@media screen and (orientation: portrait) and (width < 40rem) {
+  #root #viterbi:has(+ .viterbi-frame) { font-size: 1rem; line-height: 1.25; }
+  #root .viterbi-frame { max-height: min(29rem, calc(100svh - 7rem)) !important; }
+  #root .viterbi-frame [data-viz-mobile-controls] { margin-top: 0; padding-top: 0; }
+}
+@media (orientation: landscape) and (30rem <= width < 64rem) {
+  #root .viterbi-frame > figcaption { margin-bottom: 2px; }
+  #root .viterbi-frame > figcaption h3 { line-height: 1.22; }
+  #root .viterbi-frame > [data-viz-canvas] { padding-top: 2px; }
+  #root .viterbi-frame [data-viz-controls] { padding-bottom: 2px; }
+  .viterbi-frame [data-viz-mobile-controls] { margin-top: 2px; padding-top: 0; min-height: 44px; }
+  .viterbi-frame [data-viz-mobile-controls] button { width: 44px; height: 44px; }
+  .viterbi-live { font-size: .8rem; line-height: 1.22; gap: .9rem; }
+  .vt-board { font-size: .78rem; line-height: 1.16; }
+  .vt-paths { row-gap: 2px; }
+  .vt-rail { height: .64em; }
+  .vt-piece { padding-block: 0; }
+  .vt-scores :is(th, td) { padding-block: 1px; }
+}

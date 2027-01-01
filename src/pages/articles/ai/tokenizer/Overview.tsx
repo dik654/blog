@@ -15,9 +15,10 @@ export default function Overview() {
       <TokenPipelineViz />
       <div className={PROSE}>
         <p className="text-lg leading-8">
-          Language model은 화면에 보이는 문자열을 직접 읽지 않는다. tokenizer가 문자열을 정규화하고 경계를 나눈 뒤 vocabulary에서 token을 골라 정수 ID로 바꾸면, model은 그 ID가 가리키는 embedding row부터 계산한다. tokenizer 파일과 model weight는 따로 바꿔 끼울 수 있는 부품처럼 보이지만 실제로는 버전까지 함께 맞아야 하는 하나의 계약이다.
+          그림에서 전각 Ａ를 보통 폭의 A로 바꾼 뒤, ‘A’와 ‘각’ 사이에서 한 번, 느낌표 앞에서 한 번 나눈다. 이 예의 어휘표에서 세 조각의 번호는 차례로 10, 20, 30이다. 앞에 시작 번호 1을 붙이고 뒤에 끝 번호 2를 붙인다. 언어 모델은 이제 임베딩 표에서 1번, 10번, 20번, 30번, 2번 행을 차례로 읽는다.
         </p>
-        <p>먼저 text를 세는 단위부터 구분해야 한다. 사람이 한 글자로 보는 grapheme, Unicode code point, UTF-8 byte는 개수가 서로 다를 수 있고, 같은 글자도 NFC와 NFD에서는 code point 열이 다르게 표현된다.</p>
+        <p>이 경계와 번호는 예시다. 토크나이저가 달라지면 같은 글자를 다른 조각으로 나누거나 다른 번호로 바꿀 수 있다. 10번이 가리키는 조각이 바뀌어도 모델은 여전히 10번 행을 읽는다. 그래서 모델을 학습할 때 쓴 토크나이저의 버전을 함께 보관한다.</p>
+        <p>한 글자를 세는 기준부터 구분해 보자. 눈에 보이는 글자 단위(grapheme), 유니코드 코드 포인트, UTF-8 바이트는 개수가 서로 다를 수 있다. 같은 글자도 정규화 방식(NFC, NFD)에 따라 코드 포인트의 나열이 달라진다.</p>
       </div>
       <ShortExplainer spec={UNITS_SHORT} />
       <div className={PROSE}>

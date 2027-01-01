@@ -19,6 +19,8 @@ const stages = [
   { label: "완성", rule: "맨 앞에 시작 번호 1(BOS), 맨 뒤에 끝 번호 2(EOS)를 붙인다.", value: `[${[bos, ...pieces.map(p => p.id), eos].join(", ")}]` },
 ] as const;
 const labels = stages.map(stage => stage.label);
+// 처음에는 전체 표를 읽을 수 있다. 재생을 누르면 아직 거치지 않은 단계에 질문을 놓는다.
+const prompts = ["", "Ａ는 어떻게 바뀔까?", "어디서 나눌까?", "몇 번일까?", "양 끝에는?"];
 
 // 각 조각의 글자와 번호는 같은 칸에 계속 둔다. 경계를 벌린 뒤 글자를 위로 올려
 // 번호를 놓고, 세 번호 사이의 간격만 좁혀 양 끝의 특수 토큰이 들어올 자리를 만든다.
@@ -42,7 +44,7 @@ function TokenStrip({ step, playing }: { step: number; playing: boolean }) {
 }
 
 export default function TokenPipelineViz() {
-  const controls = useAnimatedScenes(stages.length, 4200, { loop: false, scenesStacked: true });
+  const controls = useAnimatedScenes(stages.length, 4200, { loop: false, scenesStacked: true, pauseWithinScene: true });
 
   return (
     <VizFrame
@@ -74,22 +76,25 @@ export default function TokenPipelineViz() {
         className="min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <div className="token-process" data-viz-live-only>
-          <TokenStrip step={controls.active} playing={controls.playing} />
+          <TokenStrip step={controls.active} playing={controls.inProgress} />
           <div data-pipeline-stages>
             {stages.map((stage, index) => {
               const selected = index === controls.active;
+              const pending = controls.inProgress && index > controls.active;
+              const detail = pending ? prompts[index] : stage.value;
               const Value = selected ? "output" : "span";
               return (
                 <button
                   type="button"
                   key={stage.label}
                   onClick={() => controls.setActive(index)}
-                  aria-label={`${index + 1}단계 ${stage.label}, ${stage.value}`}
+                  aria-label={`${index + 1}단계 ${stage.label}, ${detail}`}
+                  data-pending={pending || undefined}
                   aria-pressed={selected}
                 >
                   <span>{index + 1}</span>
                   <strong>{stage.label}</strong>
-                  <Value>{stage.value}</Value>
+                  <Value>{detail}</Value>
                 </button>
               );
             })}

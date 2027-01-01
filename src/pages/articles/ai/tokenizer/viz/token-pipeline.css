@@ -208,6 +208,23 @@
   font-weight: 620;
   overflow-wrap: anywhere;
 }
+[data-pipeline-stages] > button[data-pending] > :last-child {
+  color: #4b6371;
+  font-weight: 480;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* 글자 밑에 번호를 먼저 놓고 그 번호를 표에 적는다. */
+  .token-strip[data-playing][data-step="3"] + [data-pipeline-stages] output {
+    animation: token-result-in .18s .93s backwards;
+  }
+  .token-strip[data-playing][data-step="4"] + [data-pipeline-stages] output {
+    animation: token-result-in .18s .87s backwards;
+  }
+}
+@keyframes token-result-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .token-explanation { grid-area: rule; font-size: .82rem; line-height: 1.48; align-self: start; }
 .token-explanation p { margin: 0; }
 

@@ -82,7 +82,7 @@ function ByteTable() {
 }
 
 export default function ByteMergeViz() {
-  const controls = useAnimatedScenes(scenes.length, 4200, { scenesStacked: true, loop: false });
+  const controls = useAnimatedScenes(scenes.length, 4200, { loop: false, scenesStacked: true, pauseWithinScene: true });
   const current = scenes[controls.active];
 
   return (
