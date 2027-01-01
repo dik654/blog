@@ -261,17 +261,25 @@ export function useAnimatedScenes(
   }, []);
 
   useEffect(() => {
-    const containerElement = document.getElementById(playbackId);
-    if (!containerElement || typeof IntersectionObserver === "undefined") return;
+    if (!playing || typeof IntersectionObserver === "undefined") return;
+    const root = document.getElementById(playbackId);
+    if (!root) return;
+    // 계산이 화면을 벗어나면 아래의 고정 조작부만 보여도 멈춘다.
+    // 시작할 때 다시 관찰해야 이미 가려진 채로 재생을 누른 경우도 잡힌다.
+    const stage = pauseWithinScene
+      ? root.querySelector("[data-viz-playback-stage], [data-viz-live-only]:not(.sr-only)")
+      : null;
+    const bar = stage ? document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0 : 0;
+    const threshold = stage ? 0.05 : 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) pause();
+        if (!entry.isIntersecting || entry.intersectionRatio < threshold) pause();
       },
-      { threshold: 0.05 },
+      { threshold, rootMargin: `-${Math.max(0, bar)}px 0px 0px 0px` },
     );
-    observer.observe(containerElement);
+    observer.observe(stage ?? root);
     return () => observer.disconnect();
-  }, [pause, playbackId]);
+  }, [pause, pauseWithinScene, playbackId, playing]);
 
   useEffect(() => {
     const stopWhenHidden = () => {

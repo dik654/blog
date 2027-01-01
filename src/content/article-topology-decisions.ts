@@ -661,7 +661,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     status: "reviewed",
     reviewedAt: "2027-01-01",
     rationale: "문자열을 토큰 번호로 바꾸고 임베딩 표에서 행을 찾기까지 한 과정을 따라간다. BPE, WordPiece, Unigram의 분할을 비교하려면 어휘와 토큰 번호의 관계를 함께 읽어야 한다.",
-    sharedGate: "‘Ａ각!’에서 다섯 번호를 얻는다. BPE 학습 예에서 단어 경계를 넘지 않고 다시 센 쌍의 빈도가 4, 3, 2인지 본다. ‘안’의 바이트 병합과 미등록 토큰 처리를 구별한다. ‘▁안녕’의 두 경로는 로그 점수와 원래 확률의 비를 모두 확인한다. 어휘표만 바꿔도 모델의 42107번 행은 유지된다.",
+    sharedGate: "‘Ａ각!’에서 다섯 번호를 얻는다. 재생을 시작한 뒤 직접 단계를 옮겨도 뒤에 남은 단계는 질문으로 보인다. BPE 학습 예에서 단어 경계를 넘지 않고 다시 센 쌍의 빈도가 4, 3, 2인지 본다. ‘안’의 바이트 병합과 미등록 토큰 처리를 구별한다. ‘▁안녕’의 두 경로는 로그 점수와 원래 확률의 비를 모두 확인한다. 어휘표만 바꿔도 모델의 42107번 행은 유지된다.",
   },
   "ai/vae": {
     action: "keep",
@@ -2773,7 +2773,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "ai/math-functions-derivatives-gradients": {
     "rationale": "입력 하나가 조금 변할 때 결과가 얼마나 변할지 예측한다. 제곱 함수의 평균 변화율에서 극한과 직선 근사로 넘어간다. 앞 글의 두 함수를 그대로 이어 연쇄법칙을 확인하고 모서리에서는 변화율을 정할 수 없는 이유를 살핀다. 입력이 둘인 예는 다음 글로 잇는다.",
-    "sharedGate": "제곱 함수의 x=3에서 간격 1, 0.1, 0.01과 음수 간격의 차분몫이 6에 가까워지는지 본다. 2→7→49에서 0.01→0.03→약 0.42를 추적한다. 실제 0.4209와의 차이는 0.03²이다. Δu=0에서도 나눗셈 없는 증명을 유지한다. 분기 합산 7, ReLU의 부분기울기 [0,1]과 PyTorch의 선택 0을 구별한다.",
+    "sharedGate": "제곱 함수의 x=3에서 간격 1, 0.1, 0.01과 음수 간격의 차분몫이 6에 가까워지는지 본다. 실제 변화 Δf=0.61과 접선으로 예측한 0.6을 구분한다. 2→7→49에서 0.01→0.03→약 0.42를 추적한다. 실제 0.4209와의 차이는 0.03²이다. Δu=0에서도 나눗셈 없는 증명을 유지한다. 분기 합산 7, ReLU의 부분기울기 [0,1]과 PyTorch의 선택 0을 구별한다.",
     "status": "implemented",
     "reviewedAt": "2027-01-01",
     "action": "keep"
@@ -6207,7 +6207,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/reproducible-ml-execution": "30c4d9a0ddee6327",
   "ai/fold-local-validation": "ffb089c1659e635b",
   "ai/grouped-validation": "9e1e70b9b769310b",
-  "ai/math-functions-derivatives-gradients": "4e9b0d66458dfe90",
+  "ai/math-functions-derivatives-gradients": "ccfc0351a1fe55c1",
   "ai/math-gradients-jacobians": "549e0ab8ac71228d",
   "ai/math-optimization-objectives": "171f8db601795508",
   "ai/oof-risk-estimation": "2d9bf930c3d2b71a",
@@ -6376,7 +6376,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/one-cycle-scheduling": "79d1099c4af60a46",
   "ai/warmup-scheduling": "3a2d41e98249e658",
   "ai/transformer-architecture": "ec0787e062c91c29",
-  "ai/tokenizer": "09c65b148199d3d9",
+  "ai/tokenizer": "bb7935dc08eb635e",
   "ai/vae": "7f1837049a115e1d",
   "ai/vllm-paged-attention": "860ff550a249df63",
   "ai/vllm-spec-decode": "be5dc98899b5de29",

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
@@ -19,7 +20,7 @@ const stages = [
   { label: "완성", rule: "맨 앞에 시작 번호 1(BOS), 맨 뒤에 끝 번호 2(EOS)를 붙인다.", value: `[${[bos, ...pieces.map(p => p.id), eos].join(", ")}]` },
 ] as const;
 const labels = stages.map(stage => stage.label);
-// 처음에는 전체 표를 읽을 수 있다. 재생을 누르면 아직 거치지 않은 단계에 질문을 놓는다.
+// 처음에는 표 전체를 보여 준다. 재생을 시작한 뒤에는 직접 단계를 옮겨도 다음 답을 가린다.
 const prompts = ["", "Ａ는 어떻게 바뀔까?", "어디서 나눌까?", "몇 번일까?", "양 끝에는?"];
 
 // 각 조각의 글자와 번호는 같은 칸에 계속 둔다. 경계를 벌린 뒤 글자를 위로 올려
@@ -46,12 +47,15 @@ function TokenStrip({ step, playing }: { step: number; playing: boolean }) {
 export default function TokenPipelineViz() {
   const controls = useAnimatedScenes(stages.length, 4200, { loop: false, scenesStacked: true, pauseWithinScene: true });
 
+  const [guided, setGuided] = useState(false);
+  if (controls.inProgress && !guided) setGuided(true);
+
   return (
     <VizFrame
       className="token-pipeline-frame viz-room-for-steps max-sm:max-h-[min(29rem,calc(100svh-5rem))]! sm:max-h-[min(36rem,calc(100svh-5rem))]!"
       eyebrow="하나의 입력을 끝까지 추적"
       title="‘Ａ각!’ → 토큰 번호 다섯 개"
-      description="입력을 세 조각으로 나누고 시작과 끝을 표시하면 [1, 10, 20, 30, 2]가 된다."
+      description="세 조각의 번호를 찾은 뒤 시작 번호와 끝 번호를 어느 자리에 붙일까?"
       note="번호와 규칙은 예시다. 배포할 때는 토크나이저와 모델 체크포인트의 버전을 함께 고정한다."
     >
       <div
@@ -80,7 +84,7 @@ export default function TokenPipelineViz() {
           <div data-pipeline-stages>
             {stages.map((stage, index) => {
               const selected = index === controls.active;
-              const pending = controls.inProgress && index > controls.active;
+              const pending = guided && index > controls.active;
               const detail = pending ? prompts[index] : stage.value;
               const Value = selected ? "output" : "span";
               return (

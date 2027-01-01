@@ -58,7 +58,9 @@ export default function SceneShell({
             </div>
           ))}
         />
-        <div className={worked ? "attention-plot" : "mt-4 min-w-0"}>{render(scenes.active)}</div>
+        <div className={worked ? "attention-plot" : "mt-4 min-w-0"} data-viz-playback-stage={worked || undefined}>
+          {render(scenes.active)}
+        </div>
         <StableSceneStack
           active={scenes.active}
           className={worked ? "attention-comment" : "mt-4"}

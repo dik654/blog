@@ -125,7 +125,7 @@ function Working({ active }: { active: number }) {
           {index === 0 ? (
             <>
               <b>(2, 3) → (2.01, 2.98)</b>
-              <span>윗줄은 변화율, 아랫줄은 기여다.</span>
+              <span>각 칸의 위는 변화율, 아래는 기여다.</span>
             </>
           ) : row ? (
             <>

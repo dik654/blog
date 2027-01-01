@@ -126,18 +126,20 @@ export default function DerivativeChainRuleArticle() {
       <section id="local-linearity" data-teach-level="4" className="space-y-6">
         <h2 className="text-2xl font-bold">8 · 9.6이라는 예측과 실제 9.61 사이에 남는 오차</h2>
         <SquareErrorViz />
-        <p>3에서 0.1만큼 움직이면 변화 예측은 6×0.1=0.6이다. 현재 값 9에 더하면 9.6이지만 실제 제곱값은 9.61이고, 입력을 제곱해 전개할 때 빠뜨린 항이 (0.1)²=0.01이다.</p>
+        <p>3에서 0.1만큼 움직이면 변화 예측은 6×0.1=0.6이다. 현재 값 9에 더하면 9.6이지만 실제 제곱값은 9.61이다. 실제 변화 Δf는 9.61−9=0.61로, 변화 예측 0.6보다 (0.1)²=0.01만큼 크다.</p>
         <ExplainedFormula
           question="x=3 근처의 x² 값을 접선으로 얼마나 잘 예측할까?"
           idea={<>현재 값 9를 출발점으로 두고, 국소 기울기 6에 실제 입력 이동 Δx를 곱한 변화 예측을 더한다.</>}
-          formula={String.raw`\begin{aligned}\Delta f&\approx f'(x)\Delta x\\f(x+\Delta x)&\approx f(x)+\Delta f\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}\Delta f&\approx\underbrace{f'(x)\Delta x}_{\substack{\text{접선의 기울기}\times\text{실제 입력 이동}}}\\[4pt]f(x+\Delta x)&\approx\underbrace{f(x)}_{\text{현재 기준값}}+\underbrace{\Delta f}_{\text{예측 변화}}\end{aligned}`} mobileFormula={String.raw`\begin{aligned}\Delta f&\approx\underbrace{f'(x)\Delta x}_{\substack{\text{접선의 기울기}\\[2pt]\times\text{실제 입력 이동}}}\\[4pt]f(x+\Delta x)&\approx\underbrace{f(x)}_{\substack{\text{현재}\\[2pt]\text{기준값}}}+\underbrace{\Delta f}_{\substack{\text{예측}\\[2pt]\text{변화}}}\end{aligned}`}
+          formula={String.raw`\begin{aligned}\Delta f&\approx f'(x)\Delta x\\f(x+\Delta x)&=f(x)+\Delta f\\&\approx f(x)+f'(x)\Delta x\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}\Delta f&\approx\underbrace{f'(x)\Delta x}_{\substack{\text{접선의 기울기}\times\text{입력 이동}}}\\[4pt]f(x+\Delta x)&=f(x)+\Delta f\\&\approx\underbrace{f(x)}_{\text{현재 값}}+\underbrace{f'(x)\Delta x}_{\text{변화 예측}}\end{aligned}`}
+          mobileFormula={String.raw`\begin{gathered}\Delta f\approx\underbrace{f'(x)\Delta x}_{\substack{\text{접선의 기울기}\\[2pt]\times\text{입력 이동}}}\\[5pt]f(x+\Delta x)=f(x)+\Delta f\\[2pt]\approx\underbrace{f(x)}_{\text{현재 값}}+\underbrace{f'(x)\Delta x}_{\text{변화 예측}}\end{gathered}`}
           operations={[
             { expression: String.raw`f'(x)\Delta x`, annotation: ["접선의 기울기에 입력의 변화량을 곱한다."], calculation: "6 × 0.1 = 0.6" },
-            { expression: String.raw`f(x)+\Delta f`, annotation: ["처음 제곱값에 예상 증가량을 더한다."], calculation: "9 + 0.6 = 9.6" },
+            { expression: String.raw`f(x)+f'(x)\Delta x`, annotation: ["처음 제곱값에 예상 증가량을 더한다."], calculation: "9 + 0.6 = 9.6" },
           ]}
           terms={[
             { symbol: String.raw`\Delta x`, name: "작은 입력 이동", description: "접선 근사가 유효하다고 보는 국소 이동이다." },
+            { symbol: String.raw`\Delta f`, name: "실제 변화", description: "입력을 옮긴 뒤의 함숫값에서 처음 값을 뺀 양이다. 이 예에서는 0.61이다." },
             { symbol: String.raw`f'(x)\Delta x`, name: "1차 변화 예측", description: "접선만 따라갔을 때 예상하는 출력의 변화량이다." },
             { symbol: String.raw`\approx`, name: "근사", description: "이동량이 충분히 작을 때 왼쪽 값을 오른쪽 식으로 어림한다." },
           ]}

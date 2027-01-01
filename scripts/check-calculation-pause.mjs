@@ -76,6 +76,15 @@ try {
     assert.equal(paused.step, 1);
     assert.ok(paused.count > 0 && paused.frozen && paused.resumed, selector);
     if (selector === ".token-process") assert.equal(paused.pending, 3);
+    // 버튼 일부만 남긴 상태에서 계산이 보이지 않으면 다음 장면으로 진행하지 않는다.
+    const edge = await group.evaluate((root, selector) => {
+      const stage = root.querySelector(".attention-plot") ?? root.querySelector(selector);
+      window.scrollBy({ top: stage.getBoundingClientRect().bottom - 2, behavior: "instant" });
+      return { end: stage.getBoundingClientRect().bottom, group: root.getBoundingClientRect().bottom };
+    }, selector);
+    assert.ok(edge.end >= 0 && edge.end < 4 && edge.group > edge.end, selector);
+    await page.waitForFunction(el => el.getAttribute("aria-label") !== "일시정지", await play.elementHandle());
+    assert.equal(await group.locator("[data-viz-desktop-controls] [aria-pressed]").nth(1).getAttribute("aria-pressed"), "true");
     // 화면 밖으로 나갔다 돌아와도 같은 계산을 보고 있어야 한다.
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForFunction(el => el.getAttribute("aria-label") !== "일시정지", await play.elementHandle());
@@ -83,6 +92,21 @@ try {
     await group.press("ArrowLeft");
     const steps = group.locator("[data-viz-desktop-controls] button[aria-pressed]");
     assert.equal(await steps.first().getAttribute("aria-pressed"), "true");
+    if (selector === ".token-process") {
+      const prompts = group.locator("[data-pipeline-stages] [data-pending]");
+      const answer = "[1, 10, 20, 30, 2]";
+      const description = await group.evaluate(root => {
+        const figure = root.closest("figure");
+        return (document.getElementById(figure.getAttribute("aria-describedby")) ?? figure.querySelector("figcaption")).innerText;
+      });
+      assert.ok(!description.includes(answer));
+      assert.equal(await prompts.count(), 4);
+      await group.press("ArrowRight");
+      assert.equal(await prompts.count(), 3);
+      assert.ok(!(await group.locator("[data-pipeline-stages]").innerText()).includes(answer));
+      await group.locator("[data-pipeline-stages] button").nth(2).tap();
+      assert.equal(await prompts.count(), 2);
+    }
     if (selector !== ".token-process" && selector !== ".chain-live") continue;
 
     // 끝 장면에 들어가자마자 멈추지 않는다. 기존 49가 사라지거나 EOS보다 목록이 먼저 나오면 실패다.
