@@ -660,8 +660,8 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     action: "keep",
     status: "reviewed",
     reviewedAt: "2027-01-01",
-    rationale: "문자열을 토큰 번호로 바꾸고 임베딩 표에서 행을 찾기까지 한 과정을 따라간다. BPE, WordPiece, Unigram이 각 예시를 어떻게 나누는지 비교하려면 앞에서 정한 어휘와 토큰 번호의 관계를 함께 읽어야 한다.",
-    sharedGate: "처음 나온 예와 각 절에서 새로 쓰는 예를 구분한다. 바이트 병합 순서, 단어 일부를 읽지 못할 때의 처리, 학습과 서비스에서 경로를 고르는 기준을 다섯 절의 그림과 대조한다. 휴대폰에서도 원문부터 토큰 번호까지 다섯 단계가 보이고 병합 횟수와 분할 점수의 식을 순서대로 읽을 수 있어야 한다.",
+    rationale: "문자열을 토큰 번호로 바꾸고 임베딩 표에서 행을 찾기까지 한 과정을 따라간다. BPE, WordPiece, Unigram의 분할을 비교하려면 어휘와 토큰 번호의 관계를 함께 읽어야 한다.",
+    sharedGate: "‘Ａ각!’에서 다섯 번호를 얻는다. BPE 학습 예에서 단어 경계를 넘지 않고 다시 센 쌍의 빈도가 4, 3, 2인지 본다. ‘안’의 바이트 병합과 미등록 토큰 처리를 구별한다. ‘▁안녕’의 두 경로는 로그 점수와 원래 확률의 비를 모두 확인한다. 어휘표만 바꿔도 모델의 42107번 행은 유지된다.",
   },
   "ai/vae": {
     action: "keep",
@@ -2688,10 +2688,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "0/5/12/명시삭제0의검사4개와사건postmortem021·run1842를연결하여잠정규칙의승격/재검토조건과비난없는원문postmortem원칙을대조합니다."
   },
   "ai/math-functions-composition": {
-    "rationale": "입력 하나가 두 규칙을 지나 결과를 만드는 한 경로에서 함수의 대응, 정의역과 공역, 합성을 차례로 설명합니다. 같은 2→7→49 사례의 연결 가능성과 역순 13을 함께 판단해야 순서와 허용 범위가 결합된다는 질문에 답할 수 있어 한 글로 유지합니다.",
-    "sharedGate": "g(x)=3x+1, f(u)=u²에서 2→7→49와 역순 2→4→13을 계산합니다. 공역 ℝ와 치역 [0,∞)를 구별하고, 같은 교재 정의에 x=2를 대입합니다. 결합법칙의 h→g→f 순서, 길이 3 벡터와 실수 하나의 불일치, 외부 상태를 포함하지 않은 입력의 한계를 함께 대조합니다.",
+    "rationale": "같은 입력에 두 함수를 차례로 적용한다. 두 번째 함수가 첫 번째 함수의 결과를 받을 수 있는지 확인하려면 정의역과 공역이 필요하다. 2에서 출발해 순서에 따라 49와 13이 나오는 과정을 한 자리에서 비교한다.",
+    "sharedGate": "g(x)=3x+1, f(u)=u²에서 2→7→49와 2→4→13을 계산한다. 두 번째 함수의 괄호에 앞에서 구한 7 또는 4가 들어가는지 본다. 공역 ℝ와 치역 [0,∞), 결합법칙의 h→g→f 순서, 길이 3인 벡터와 실수 하나가 맞지 않는 예, 외부 상태가 입력에서 빠진 예도 대조한다.",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
+    "reviewedAt": "2027-01-01",
     "action": "keep"
   },
   "blockchain/aa-fundamentals": {
@@ -2772,10 +2772,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "UTC2026-04-16 10:00부터 열린시작·닫힌끝24시간창, 다음날09:00사건 y1, 09:00측정·10:05도착값 입력제외, 다음날08:00미완결을 음성으로 확정하지 않는 조건을 맞춥니다."
   },
   "ai/math-functions-derivatives-gradients": {
-    "rationale": "하나의 실수 입력 변화가 계산 결과로 전달되는 비율을 구하는 질문입니다. 제곱 함수의 같은 변화 기록에서 평균 비율, 한 점의 극한, 직선 예측을 차례로 만들고 그 제곱을 앞 글의 연결에 넣어 연쇄법칙을 확장합니다. 마지막 모서리 사례는 이 비율이 존재하지 않을 때의 경계이며, 다변수와 최적화의 독립 문제는 다음 정본 글로 넘깁니다.",
-    "sharedGate": "제곱 함수의 x=3에서 h=1/.1/.01 및 음수 간격의 차분몫을 계산해 6으로 모이는지 확인합니다. 2→7→49에 Δx=.01을 넣어 예측 .42와 실제 .4209의 오차 .0009를 검산합니다. Δu=0에서도 나눗셈 없는 증명을 유지하고, 분기 합산 7과 ReLU 부분기울기 [0,1]의 PyTorch 선택 0을 구별합니다.",
+    "rationale": "입력 하나가 조금 변할 때 결과가 얼마나 변할지 예측한다. 제곱 함수의 평균 변화율에서 극한과 직선 근사로 넘어간다. 앞 글의 두 함수를 그대로 이어 연쇄법칙을 확인하고 모서리에서는 변화율을 정할 수 없는 이유를 살핀다. 입력이 둘인 예는 다음 글로 잇는다.",
+    "sharedGate": "제곱 함수의 x=3에서 간격 1, 0.1, 0.01과 음수 간격의 차분몫이 6에 가까워지는지 본다. 2→7→49에서 0.01→0.03→약 0.42를 추적한다. 실제 0.4209와의 차이는 0.03²이다. Δu=0에서도 나눗셈 없는 증명을 유지한다. 분기 합산 7, ReLU의 부분기울기 [0,1]과 PyTorch의 선택 0을 구별한다.",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
+    "reviewedAt": "2027-01-01",
     "action": "keep"
   },
   "crypto/diffie-hellman": {
@@ -2793,10 +2793,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "17⁶=12, 역원2, 복호10, 변조20, 재사용 비율5로 메시지4 복원, 암호문 곱(9,5)의 복호17을 mod23으로 검산합니다. 제곱 값 목록으로10·4가 구별됨을 확인하며 안전한 매개변수나 실제 배포의 증명으로 읽지 않습니다."
   },
   "ai/math-gradients-jacobians": {
-    "rationale": "여러 입력의 작은 변화가 결과로 얼마나 전달되는지를 묻는 하나의 학습 경로입니다. 결과 하나의 좌표별 비율을 모아 방향을 비교한 뒤, 결과가 둘일 때 같은 관계를 행으로 쌓습니다. 좌표 단위, JVP와 VJP의 방향, 축별 미분만으로 부족한 반례를 함께 확인해야 이 변화 표를 올바르게 사용할 수 있어 한 글로 유지합니다.",
-    "sharedGate": "f=x²+3y의 (2,−1)에서 비율 4와 3, 단위 방향 변화율 4.8과 최대 5를 계산합니다. F=(x+y,xy)의 (2,3)에서 Jv=(−.01,−.01), 실제 둘째 변화 −.0102, w=(2,−1)의 VJP=(−1,0)을 검산합니다. 실제 등고선 식과 원문 행 방향, 좌표 100배 재표기의 .04, 축별 미분 반례를 함께 대조합니다.",
+    "rationale": "입력이 여럿일 때 각 입력의 변화가 결과에 얼마나 반영되는지 묻는다. 한 결과의 변화율을 모아 방향을 비교한 뒤, 결과가 둘이면 같은 계산을 두 행에 쓴다. 좌표 단위, JVP와 VJP의 방향, 축별 미분만으로는 부족한 예를 함께 다룬다.",
+    "sharedGate": "f=x²+3y의 (2,−1)에서 변화율 4와 3을 구한다. 첫 방향에서 수선 길이 1.4와 방향미분 4.8을 구분하고 반대 방향의 −5도 본다. 변화 예측 0.48과 실제 0.4836을 대조한다. F=(x+y,xy)의 (2,3)에서 Jv=(−0.01,−0.01), 실제 곱의 변화 −0.0102와 차이 −0.0002를 검산한다. w=(2,−1)의 VJP=(−1,0), 등고선 식과 원문의 행 방향, 좌표 단위를 100배로 바꾼 뒤의 0.04, 축별 미분의 반례도 확인한다.",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
+    "reviewedAt": "2027-01-01",
     "action": "keep"
   },
   "ai/oof-risk-estimation": {
@@ -2962,8 +2962,8 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "ai/math-vectors-inner-products": {
     "action": "keep",
-    "rationale": "하나의 이동 (3,4)에서 좌표·길이·내적·투영을 차례로 계산하고 투영 길이의 제한으로 부등식을 얻습니다. 같은 벡터가 무엇을 남기고 버리는지 함께 보아야 내적을 의미 유사도나 투영을 원본 보존으로 잘못 읽지 않습니다. 퍼셉트론 증명은 이 관계의 실제 재사용을 펼침 영역으로 보존합니다.",
-    "sharedGate": "길이 5, 차이 거리 5, 직각 내적 0, 가로 기준 (1,0)/(2,0)의 같은 투영 (3,0), 등호 50과 엄격한 상한 0<25를 검산합니다. 공식 문서의 tiny normalize 길이 .05와 cosine .03/.6, 정리의 R5·γ1 상한25까지 대조합니다.",
+    "rationale": "하나의 이동 (3,4)에서 좌표, 길이, 내적, 투영을 계산하고 투영의 길이로 부등식을 얻는다. 두 이동을 이어 붙이고 같은 좌표를 투영해 보면 길이와 방향 중 무엇이 남는지 비교할 수 있다. 퍼셉트론 증명은 이 관계가 다시 쓰이는 예로 남긴다.",
+    "sharedGate": "(3,4)에 (−1,2)를 더할 때 두 번째 화살표의 길이와 방향이 그대로인지, 가로 2칸과 세로 6칸이 남는지 본다. 길이 5, 차이의 길이 5, 직각인 두 벡터의 내적 0, 가로 기준 (1,0)과 (2,0)의 같은 투영 (3,0), 등호 50과 엄격한 상한 0<25를 검산한다. 작은 입력의 정규화 결과 길이 0.05와 코사인 0.03 및 0.6, R=5와 γ=1일 때의 상한 25도 대조한다.",
     "status": "implemented",
     "reviewedAt": "2027-01-01"
   },
@@ -6182,7 +6182,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/cuda-shared-memory": "841318e44649b84c",
   "gpu/sm-warp-scheduling-and-issue": "dfb2afd3f14272ec",
   "ai/continuous-batching-step-anatomy": "2856ff6dc9176ca2",
-  "ai/math-vectors-inner-products": "3a9495583adb2f26",
+  "ai/math-vectors-inner-products": "3d6b807fee5ace53",
   "ai/serving-latency-metrics-and-slo": "a2f87d514945a02a",
   "crypto/finite-field-theory": "bd06db513492c85b",
   "crypto/lagrange": "1716b498b30aba86",
@@ -6207,8 +6207,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/reproducible-ml-execution": "30c4d9a0ddee6327",
   "ai/fold-local-validation": "ffb089c1659e635b",
   "ai/grouped-validation": "9e1e70b9b769310b",
-  "ai/math-functions-derivatives-gradients": "9a494373ceac339e",
-  "ai/math-gradients-jacobians": "7cb58f42de85f1f2",
+  "ai/math-functions-derivatives-gradients": "4e9b0d66458dfe90",
+  "ai/math-gradients-jacobians": "2aa3ec282c2decc4",
   "ai/math-optimization-objectives": "171f8db601795508",
   "ai/oof-risk-estimation": "2d9bf930c3d2b71a",
   "ai/validation-feedback-audit": "2025bb3ac3c5f1e1",
@@ -6217,7 +6217,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/elgamal": "cc5ca4baf61668ad",
   "ai/competition-baseline": "0e44fc179b4fab65",
   "ai/harness-failure-ablation": "b6c26a663050122e",
-  "ai/math-functions-composition": "f29d9b583e3c0b69",
+  "ai/math-functions-composition": "e720a2f4538ec04c",
   "ai/model-selection-bias": "83303f8a4d102940",
   "ai/paired-experiment-design": "0ad4318487b6089f",
   "blockchain/aa-fundamentals": "56f57bf30e44bb6c",
@@ -6376,7 +6376,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/one-cycle-scheduling": "79d1099c4af60a46",
   "ai/warmup-scheduling": "3a2d41e98249e658",
   "ai/transformer-architecture": "ec0787e062c91c29",
-  "ai/tokenizer": "24bb3b88140c4f92",
+  "ai/tokenizer": "09c65b148199d3d9",
   "ai/vae": "7f1837049a115e1d",
   "ai/vllm-paged-attention": "860ff550a249df63",
   "ai/vllm-spec-decode": "be5dc98899b5de29",
