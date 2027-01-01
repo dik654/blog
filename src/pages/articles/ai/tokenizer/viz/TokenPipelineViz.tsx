@@ -1,24 +1,54 @@
-import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
+import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
+import "./token-pipeline.css";
 
+const source = "Ａ각!";
+const normalized = source.normalize("NFKC");
+// 이 예에서만 정규화한 문자마다 경계를 둔다. 각 번호는 예시 어휘표에서 찾는다.
+const vocabulary: Record<string, number> = { A: 10, 각: 20, "!": 30 };
+const pieces = Array.from(normalized, (text) => ({ text, id: vocabulary[text] }));
+const bos = 1;
+const eos = 2;
 const stages = [
-  { label: "원문", rule: "입력한 문자열을 그대로 읽는다.", value: "Ａ각!" },
-  { label: "정규화", rule: "NFKC로 전각 Ａ를 A로 바꾼다.", value: "A각!" },
-  { label: "경계", rule: "이 예에서는 영문자와 한글 사이, 느낌표 앞에서 나눈다.", value: "[A] [각] [!]" },
-  { label: "번호 찾기", rule: "어휘표에서 세 조각의 토큰 번호를 찾는다.", value: "A:10 · 각:20 · !:30" },
-  { label: "완성", rule: "맨 앞에 시작 번호 1(BOS), 맨 뒤에 끝 번호 2(EOS)를 붙인다.", value: "[1, 10, 20, 30, 2]" },
+  { label: "원문", rule: "입력한 문자열을 그대로 읽는다.", value: source },
+  { label: "정규화", rule: "NFKC로 전각 Ａ를 A로 바꾼다.", value: normalized },
+  { label: "경계", rule: "이 예에서는 영문자와 한글 사이, 느낌표 앞에서 나눈다.", value: pieces.map(p => `[${p.text}]`).join(" ") },
+  { label: "번호 찾기", rule: "어휘표에서 세 조각의 토큰 번호를 찾는다.", value: pieces.map(p => `${p.text}:${p.id}`).join(" · ") },
+  { label: "완성", rule: "맨 앞에 시작 번호 1(BOS), 맨 뒤에 끝 번호 2(EOS)를 붙인다.", value: `[${[bos, ...pieces.map(p => p.id), eos].join(", ")}]` },
 ] as const;
+const labels = stages.map(stage => stage.label);
+
+// 각 조각의 글자와 번호는 같은 칸에 계속 둔다. 경계를 벌린 뒤 글자를 위로 올려
+// 번호를 놓고, 세 번호 사이의 간격만 좁혀 양 끝의 특수 토큰이 들어올 자리를 만든다.
+function TokenStrip({ step, playing }: { step: number; playing: boolean }) {
+  return (
+    <div className="token-strip" aria-hidden="true" data-step={step} data-playing={playing || undefined}>
+      <div className="token-strip-track">
+        <span className="token-end"><small>BOS</small><b>{bos}</b></span>
+        {pieces.map(({ text, id }, index) => (
+          <span className="token-piece" key={text}>
+            <span className="token-letter">
+              {index === 0 ? <><span>{source[0]}</span><span>{text}</span></> : text}
+            </span>
+            <b>{id}</b>
+          </span>
+        ))}
+        <span className="token-end"><small>EOS</small><b>{eos}</b></span>
+      </div>
+    </div>
+  );
+}
 
 export default function TokenPipelineViz() {
   const controls = useAnimatedScenes(stages.length, 4200, { loop: false, scenesStacked: true });
 
   return (
     <VizFrame
-      className="viz-room-for-steps max-sm:max-h-[min(29rem,calc(100svh-5rem))]! sm:max-h-[min(36rem,calc(100svh-5rem))]!"
+      className="token-pipeline-frame viz-room-for-steps max-sm:max-h-[min(29rem,calc(100svh-5rem))]! sm:max-h-[min(36rem,calc(100svh-5rem))]!"
       eyebrow="하나의 입력을 끝까지 추적"
-      title="‘Ａ각!’이 토큰 번호 다섯 개로 바뀐다"
+      title="‘Ａ각!’ → 토큰 번호 다섯 개"
       description="입력을 세 조각으로 나누고 시작과 끝을 표시하면 [1, 10, 20, 30, 2]가 된다."
       note="번호와 규칙은 예시다. 배포할 때는 토크나이저와 모델 체크포인트의 버전을 함께 고정한다."
     >
@@ -30,43 +60,52 @@ export default function TokenPipelineViz() {
         role="group"
         aria-label="입력 ‘Ａ각!’을 토큰 번호로 바꾸는 다섯 단계"
         onKeyDown={controls.onKeyDown}
-        className="min-w-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        onFocus={(event) => {
+          // Tab으로 조작부에 들어가면 브라우저가 버튼만 화면 중앙에 놓기도 한다.
+          // 그림 전체가 들어갈 때만 입력과 조작부를 함께 보여 준다.
+          if (!event.target.matches("[data-viz-mobile-controls] button:focus-visible")) return;
+          const canvas = event.currentTarget.parentElement?.getBoundingClientRect();
+          const bar = document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0;
+          if (!canvas || canvas.height > window.innerHeight - bar) return;
+          if (canvas.top < bar || canvas.bottom > window.innerHeight) {
+            window.scrollBy({ top: (canvas.top + canvas.bottom - bar - window.innerHeight) / 2, behavior: "instant" });
+          }
+        }}
+        className="min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
-        <div data-pipeline-stages className="grid gap-1 sm:grid-cols-5">
-          {stages.map((stage, index) => {
-            const selected = index === controls.active;
-            const Value = selected ? "output" : "span";
-            return (
-              <button
-                type="button"
-                key={stage.label}
-                onClick={() => controls.setActive(index)}
-                aria-pressed={selected}
-                className={`grid min-h-11 min-w-0 grid-cols-[1.25rem_4rem_minmax(0,1fr)] items-center gap-1 rounded-lg border px-2 py-1 text-left leading-5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary sm:flex sm:flex-col sm:items-start sm:gap-2 sm:py-3 ${selected ? "border-sky-700 bg-sky-50 text-sky-950" : "border-border bg-background text-foreground"}`}
-              >
-                <span className={`grid size-5 place-items-center rounded-full font-mono text-xs ${selected ? "bg-sky-800 text-white" : "bg-muted"}`}>
-                  {index + 1}
-                </span>
-                <strong className="break-keep text-xs">{stage.label}</strong>
-                <Value className="min-w-0 max-w-full wrap-anywhere font-mono text-xs font-semibold leading-5">
-                  {stage.value}
-                </Value>
-              </button>
-            );
-          })}
+        <div className="token-process" data-viz-live-only>
+          <TokenStrip step={controls.active} playing={controls.playing} />
+          <div data-pipeline-stages>
+            {stages.map((stage, index) => {
+              const selected = index === controls.active;
+              const Value = selected ? "output" : "span";
+              return (
+                <button
+                  type="button"
+                  key={stage.label}
+                  onClick={() => controls.setActive(index)}
+                  aria-label={`${index + 1}단계 ${stage.label}, ${stage.value}`}
+                  aria-pressed={selected}
+                >
+                  <span>{index + 1}</span>
+                  <strong>{stage.label}</strong>
+                  <Value>{stage.value}</Value>
+                </button>
+              );
+            })}
+          </div>
+          <StableSceneStack
+            active={controls.active}
+            className="token-explanation"
+            scenes={stages.map((stage, index) => (
+              <p key={stage.label} data-pipeline-rule={index === controls.active ? "" : undefined}>
+                {stage.rule}
+              </p>
+            ))}
+          />
         </div>
-
-        <StableSceneStack
-          active={controls.active}
-          className="mt-4 border-l-2 border-sky-700 pl-3"
-          scenes={stages.map((stage, index) => (
-            <p key={stage.label} data-pipeline-rule={index === controls.active ? "" : undefined} className="text-sm leading-5">
-              {stage.rule}
-            </p>
-          ))}
-        />
-
-        <AnimatedSceneControls labels={stages.map((stage) => stage.label)} {...controls} playLabel="과정 재생" />
+        <AnimatedSceneControls labels={labels} {...controls} playLabel="과정 재생" />
+        <StaticSceneList labels={labels} notes={stages.map(stage => `${stage.value} — ${stage.rule}`)} />
       </div>
     </VizFrame>
   );

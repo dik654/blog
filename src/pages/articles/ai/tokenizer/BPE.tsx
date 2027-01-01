@@ -38,14 +38,14 @@ export default function BPE() {
       />
       <div className={PROSE}>
         <h3 id="byte-level-tokenization" className="scroll-mt-20">바이트 단위 토큰화는 256가지 바이트에서 시작한다</h3>
-        <p className="leading-7">
-          byte-level tokenization은 character나 subword 대신 UTF-8 byte 값 0~255를 초기 alphabet으로 삼는다. 어떤 입력이든 결국 byte 열로 표현되므로, training vocabulary에 없던 문자열도 처음부터 알려진 256개 base token만으로 완전히 표현할 수 있다. unknown 문자를 위한 fallback 규칙이 따로 필요 없어 UNK 비율이 정확히 0이 된다.
-        </p>
       </div>
       <ByteMergeViz />
       <div className={PROSE}>
         <p className="leading-7">
-          한글 ‘안’을 UTF-8로 쓰면 <code>EC 95 88</code> 세 바이트가 나온다. 처음에는 각 바이트가 토큰 하나다. 위 그림처럼 병합표에 두 규칙이 있다고 가정하자. 먼저 <code>EC</code>와 <code>95</code>를 합치면 <code>EC95</code>와 <code>88</code> 두 토큰이 남는다. 다음 규칙으로 이 둘을 합쳐야 ‘안’이 토큰 하나가 된다. 학습용 글에서 드물게 등장한 문자는 이런 규칙을 충분히 배우지 못해 토큰 여러 개로 남을 수 있다.
+          바이트 단위 토큰화(byte-level tokenization)는 0부터 255까지의 바이트 값마다 토큰을 하나씩 둔다. 학습할 때 한 번도 보지 못한 글자라도 UTF-8로 적으면 이 표에 있는 값들로만 이뤄진다. 따라서 바이트 토큰을 모두 갖춘 이 예에서는 미등록 토큰(UNK)으로 바꿔야 하는 글자가 없다.
+        </p>
+        <p className="leading-7">
+          한글 ‘안’을 UTF-8로 쓰면 <code>EC 95 88</code> 세 바이트가 나온다. 처음에는 각 바이트가 토큰 하나다. 위 그림처럼 병합표에 두 규칙이 있다고 가정하자. 먼저 <code>EC</code>와 <code>95</code>를 합치면 <code>EC95</code>와 <code>88</code> 두 토큰이 남는다. 다음 규칙으로 이 둘을 합쳐야 ‘안’이 토큰 하나가 된다. 학습 자료에 드물게 등장한 글자는 병합 규칙이 적어 여러 토큰으로 남을 수 있다.
         </p>
         <p className="leading-7">
           OpenAI GPT-2는 이 byte-to-unicode 매핑 위에 BPE 병합을 적용해 <code>&lt;UNK&gt;</code> 없이 임의의 텍스트를 인코딩했고, 이후 <a href="https://github.com/openai/tiktoken" target="_blank" rel="noreferrer">tiktoken</a>처럼 되돌릴 수 있는 byte-level BPE 구현으로 이어졌다. 그러나 모든 BPE 구현이 byte 기반이거나 항상 lossless인 것은 아니므로 normalizer, regex pre-tokenizer, byte mapping, special-token policy를 함께 확인한다.

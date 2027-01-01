@@ -1,0 +1,290 @@
+[data-viz="token-pipeline"] {
+  container: token-pipeline / inline-size;
+  font-variant-numeric: tabular-nums;
+}
+
+.token-process {
+  display: grid;
+  grid-template-areas: "strip" "stages" "rule";
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: .35rem;
+  flex-shrink: 0;
+  color: #173343;
+}
+
+.token-strip {
+  grid-area: strip;
+  display: grid;
+  place-items: center;
+  min-height: 3.1rem;
+  border-radius: .45rem;
+  background: #eff6f7;
+}
+
+.token-strip-track {
+  position: relative;
+  width: min(100%, 18rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: min(9cqi, 1.25rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 첫 장면을 재생하면 입력을 읽는 커서가 실제 세 글자의 끝으로 차례로 옮겨 간다. */
+@media (prefers-reduced-motion: no-preference) {
+  .token-strip[data-step="0"][data-playing] .token-strip-track::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 1.5px;
+    height: 1em;
+    background: #087669;
+    animation: token-read-input 3.2s steps(1, end) forwards;
+  }
+}
+
+@keyframes token-read-input {
+  0% { transform: translateX(-1.24em); }
+  25% { transform: translateX(-.21em); }
+  50% { transform: translateX(.79em); }
+  75% { transform: translateX(1.2em); }
+  100% { opacity: 0; }
+}
+
+.token-piece, .token-end {
+  display: grid;
+  grid-template: 2em / minmax(0,1fr);
+  place-items: center;
+}
+
+.token-piece {
+  width: 1em;
+  transition: width 740ms cubic-bezier(.3,0,.15,1);
+}
+
+.token-piece:nth-child(4) { width: .37em; }
+.token-strip[data-step="1"] .token-piece:nth-child(2) { width: .7em; }
+.token-strip:is([data-step="2"], [data-step="3"]) .token-piece { width: 29%; }
+.token-strip[data-step="4"] .token-piece { width: 19%; }
+
+.token-letter {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition: transform 560ms cubic-bezier(.22,.61,.36,1);
+}
+
+.token-letter > span {
+  grid-area: 1 / 1;
+  transition: transform 680ms ease, opacity 220ms 200ms ease;
+}
+
+/* 전각과 반각의 폭 차이를 글자 아래 폭 눈금으로도 표시한다. */
+.token-piece:nth-child(2) .token-letter::after {
+  content: "";
+  position: absolute;
+  width: 1em;
+  height: .18em;
+  top: calc(100% + .08em);
+  border: 1px solid #087669;
+  border-top: 0;
+  transform: scaleX(.7);
+  transition: transform 680ms ease, opacity 200ms;
+}
+
+.token-strip[data-step="0"] .token-letter::after { transform: scaleX(1); }
+.token-strip:not([data-step="0"]) .token-letter > :first-child { transform: scaleX(.7); opacity: 0; }
+.token-strip[data-step="0"] .token-letter > :last-child { transform: scaleX(1.42); opacity: 0; }
+.token-strip:not([data-step="0"], [data-step="1"]) .token-piece .token-letter::after { opacity: 0; }
+
+/* 세 경계가 각 문자에 붙었다가, 번호를 읽을 때 같은 자리에서 글자를 위로 옮긴다. */
+.token-piece::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 1.8em;
+  height: 1.6em;
+  border: 1px solid #46928d;
+  border-radius: .24em;
+  background: white;
+  transform: scaleX(.5);
+  opacity: 0;
+  transition: transform 400ms ease, opacity 180ms;
+}
+.token-strip[data-step="2"] .token-piece::before {
+  transition-delay: 280ms;
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.token-strip:is([data-step="3"],[data-step="4"]) .token-letter {
+  transform: translateY(-.55em) scale(.68);
+  color: #365763;
+}
+
+.token-piece b, .token-end b {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  min-width: 1.82em;
+  height: 1.28em;
+  border-radius: .25em;
+  font-size: .82em;
+  color: white;
+  background: #07685f;
+  transform: translateY(.59em);
+}
+
+.token-piece b {
+  transform: translateY(.94em) scale(.72);
+  opacity: 0;
+  transition: transform 440ms ease, opacity 220ms;
+}
+.token-strip:is([data-step="3"],[data-step="4"]) .token-piece b {
+  opacity: 1;
+  transform: translateY(.59em);
+  transition-delay: 180ms;
+}
+.token-strip[data-step="3"] .token-piece:nth-child(3) b { transition-delay: 390ms; }
+.token-strip[data-step="3"] .token-piece:nth-child(4) b { transition-delay: 600ms; }
+
+.token-end {
+  position: absolute;
+  width: 19%;
+  opacity: 0;
+  color: #874412;
+  transform: translateY(-.25em) scale(.78);
+  transition: transform 380ms ease, opacity 190ms;
+}
+.token-end:first-child { left: 2.5%; }
+.token-end:last-child { right: 2.5%; }
+.token-end b { background: #91471b; }
+.token-end small { grid-area: 1 / 1; font-size: .67em; transform: translateY(-.81em); }
+.token-strip[data-step="4"] .token-end {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  transition-delay: 380ms;
+}
+.token-strip[data-step="4"] .token-end:last-child { transition-delay: 610ms; }
+
+[data-pipeline-stages] { grid-area: stages; }
+[data-pipeline-stages] > button {
+  display: grid;
+  grid-template-columns: 1.15rem 3.75rem minmax(0,1fr);
+  align-items: center;
+  gap: .28rem;
+  width: 100%;
+  min-height: max(44px, 2.44rem);
+  padding-inline: .28rem;
+  border-radius: .36rem;
+  text-align: left;
+  line-height: 1.38;
+  color: #243e4c;
+  cursor: pointer;
+}
+[data-pipeline-stages] > button:hover { background: #f3f7f8; }
+[data-pipeline-stages] > button:focus-visible { outline: 2px solid #12567b; outline-offset: -2px; }
+[data-pipeline-stages] > button[aria-pressed="true"] { background: #dbf3ed; color: #07554c; }
+[data-pipeline-stages] > button > :first-child {
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  color: #435a66;
+  background: #ecf1f3;
+  font-size: .72rem;
+  font-weight: 650;
+}
+[data-pipeline-stages] > button[aria-pressed="true"] > :first-child {
+  color: white;
+  background: #07685f;
+}
+[data-pipeline-stages] strong { font-size: .75rem; word-break: keep-all; }
+[data-pipeline-stages] > button > :last-child {
+  font-size: .82rem;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+.token-explanation { grid-area: rule; font-size: .82rem; line-height: 1.48; align-self: start; }
+.token-explanation p { margin: 0; }
+
+@container token-pipeline (min-width: 26rem) {
+  .token-process {
+    grid-template-areas: "strip stages" "rule stages";
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+    grid-template-rows: minmax(7.4rem, auto) 1fr;
+    gap: .7rem 1.25rem;
+    margin-block: auto;
+  }
+  .token-strip-track { font-size: min(4.5cqi, 1.62rem); }
+  [data-pipeline-stages] > button { min-height: 2.65rem; }
+  [data-pipeline-stages] > button > :last-child { font-size: .9rem; }
+  [data-pipeline-stages] strong { font-size: .8rem; }
+  .token-explanation { font-size: .88rem; }
+}
+
+/* 조작부와 스크롤 표시 위에 키보드 초점이 놓이도록 여백을 둔다. */
+.token-pipeline-frame > [data-viz-canvas] { scroll-padding-block-end: 7.25rem; }
+
+/* 재생을 누를 때 입력이 그림 위로 밀리지 않게, 좁은 화면에서는
+   머리말 대신 한 줄짜리 그림 제목으로 시작한다. */
+@media (width < 22rem) {
+  .token-pipeline-frame > figcaption { margin-bottom: .25rem; }
+  .token-pipeline-frame > figcaption > p:first-child { display: none; }
+  .token-pipeline-frame > figcaption > h3 { margin-top: 0; }
+  .token-pipeline-frame > [data-viz-canvas] { padding-block: .25rem; }
+  .token-process { row-gap: .2rem; }
+}
+
+/* 256px 폭이나 브라우저 기본 글자를 125%로 키운 320px 화면에서도
+   제목, 변화하는 입력과 다섯 줄이 함께 보인다. 재생 버튼 둘레의 여백만 줄인다. */
+@media (width < 18rem) {
+  .token-pipeline-frame { margin-top: -1rem; }
+  .token-pipeline-frame > figcaption > h3 { font-size: .92rem; line-height: 1.25; }
+  .token-pipeline-frame > [data-viz-canvas] { padding: .16rem .5rem; }
+  .token-process { row-gap: .16rem; }
+  .token-strip { min-height: 2.2rem; }
+  .token-explanation { line-height: 1.37; }
+  #root .token-pipeline-frame [data-viz-controls] { padding-bottom: .16rem; }
+  .token-pipeline-frame [data-viz-mobile-controls] { margin-top: .12rem; }
+  [data-pipeline-stages] > button {
+    min-height: 1.8rem;
+    grid-template-columns: 1rem 3.25rem minmax(0,1fr);
+    gap: .18rem;
+    padding-inline: .14rem;
+  }
+  [data-pipeline-stages] > button > :first-child { width: 1rem; height: 1rem; }
+  [data-pipeline-stages] > button > :last-child { font-size: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .token-strip *,.token-strip *::before,.token-strip *::after { transition: none !important; }
+}
+
+/* 가로로 쥔 휴대폰에서는 입력과 설명 옆에 다섯 줄을 놓는다.
+   조작부의 누르는 영역을 유지하고 남은 높이를 다섯 줄에 고르게 나눈다. */
+@media (orientation: landscape) and (30rem <= width < 64rem) {
+  .token-pipeline-frame { margin-top: -.6rem; }
+  .token-pipeline-frame > figcaption { margin-bottom: .16rem; }
+  .token-pipeline-frame > figcaption > p:first-child { display: none; }
+  .token-pipeline-frame > figcaption > h3 { margin-top: 0; font-size: .94rem; line-height: 1.25; }
+  .token-pipeline-frame > [data-viz-canvas] { padding-block: .16rem; }
+  #root .token-pipeline-frame [data-viz-controls] { padding-bottom: .14rem; }
+  .token-pipeline-frame [data-viz-mobile-controls] { margin-top: .12rem; }
+  #root .token-pipeline-frame .token-process {
+    flex-grow: 1;
+    margin-block: 0;
+    grid-template-areas: "strip stages" "rule stages";
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(3rem, 1fr) auto;
+    gap: .35rem .9rem;
+  }
+  .token-strip-track { font-size: min(4.35cqi, 1.42rem); }
+  .token-explanation { font-size: .82rem; line-height: 1.35; }
+  [data-pipeline-stages] { display: grid; grid-template-rows: repeat(5, 1fr); }
+  [data-pipeline-stages] > button { min-height: 1.5rem; }
+  [data-pipeline-stages] > button > :last-child { font-size: .82rem; }
+}

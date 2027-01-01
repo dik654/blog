@@ -1,119 +1,127 @@
 import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
+import "./SparseWindowedAttentionPatternsViz.css";
 
-/**
- * 한 mechanism: n×n attention mask에서 query 행(i)이 실제로 보는 key 열(j)이
- * dense·window·sparse+global·hybrid-layer 마다 어떻게 달라지는지. 격자는 10×10 으로 줄였다.
- * stage 높이는 네 장면의 최대 필요 크기로 고정한다.
- */
-const SCENES = ["Dense · 전체 과거", "Sliding-window · 최근 w 만", "Sparse · window + global token", "Hybrid · layer 마다 local/global"] as const;
-const CONTROL_LABELS = ["Dense", "Window", "+ global", "Hybrid"] as const;
-
-const NOTES = [
-  "각 위치는 자기 자신과 그 앞의 키를 모두 읽는다. 대각선까지 포함해 1부터 10까지 더하면 55칸이다. 계산량은 길이의 제곱에 비례한다.",
-  "창의 폭이 3이면 자기 위치와 바로 앞 두 위치까지 읽는다. 처음 두 줄은 한 칸과 두 칸만 읽으므로 1+2+8×3=27칸이다.",
-  "모든 위치가 0번을 읽을 수 있게 0번 열을 연다. 처음 세 줄은 이미 0번을 읽으므로 일곱 칸만 추가돼 34칸이다. 0번 행은 자기 자리만 읽는다.",
-  "층을 나눌 수도 있다. 가까운 창만 읽는 층에서는 27칸을, 과거를 모두 읽는 층에서는 대각선을 포함한 55칸을 읽는다.",
-] as const;
-const MOBILE_NOTES = [
-  "Dense는 causal 영역 55칸을 모두 계산한다.",
-  "자기 자리 포함 폭 3이면 1+2+8×3=27칸이다.",
-  "0번 열에 7칸을 더해 34칸을 읽는다.",
-  "Hybrid는 local layer와 global layer를 번갈아 둔다.",
+const SCENES = [
+  {
+    label: "Dense",
+    title: "모든 과거와 자기 자리",
+    result: "1 + … + 10 = 55칸",
+    note: "첫 열부터 대각선까지 읽는다. 미래에 해당하는 칸은 비어 있다.",
+    cost: "O(n²d)",
+  },
+  {
+    label: "Window",
+    title: "폭이 3인 창",
+    result: "1 + 2 + 8×3 = 27칸",
+    note: "자기 자리와 앞의 두 자리만 읽는다. 첫 두 행에는 한 칸과 두 칸만 남는다.",
+    cost: "O(n·w·d)",
+  },
+  {
+    label: "+ global",
+    title: "창에 0번 열을 더한다",
+    result: "27 + 7 = 34칸",
+    note: "0~2행은 이미 0번을 읽는다. 3~9행의 첫 칸(+)만 더 연다. 0번 행은 한 칸만 읽는다.",
+    cost: "O(n·(w+g)·d)",
+  },
+  {
+    label: "Hybrid",
+    title: "두 종류의 층",
+    result: "창 27칸과 전체 55칸",
+    note: "창만 보는 층과 전체를 보는 층의 비율에 따라 평균 계산량이 달라진다.",
+  },
 ] as const;
 
 const N = 10;
-const WINDOW = 3; // 대각선 포함 앞쪽 3칸
-const GLOBAL_IDX = 0;
+const WINDOW = 3;
+const POSITIONS = Array.from({ length: N }, (_, i) => i);
 
-type CellKind = "on" | "off" | "global";
-
-function denseKind(i: number, j: number): CellKind {
-  return j <= i ? "on" : "off";
+// 고정된 100칸과 대각선 띠 위에서 바뀌는 부분만 행별로 그린다.
+function cells(columns: number[]) {
+  return columns.map(j => `M${20 * j + 1.5} 1.5h17v17h-17Z`).join("");
 }
 
-function windowKind(i: number, j: number): CellKind {
-  if (j > i) return "off";
-  return i - j < WINDOW ? "on" : "off";
-}
+const ROW = cells(POSITIONS);
+const FIRST = cells([0]);
+const ROWS = POSITIONS.map(i => ({
+  i,
+  window: cells(POSITIONS.filter(j => j <= i && i - j < WINDOW)),
+  older: cells(POSITIONS.filter(j => i - j >= WINDOW)),
+}));
 
-function sparseKind(i: number, j: number): CellKind {
-  if (j > i) return "off";
-  if (j === GLOBAL_IDX || i === GLOBAL_IDX) return "global";
-  return i - j < WINDOW ? "on" : "off";
-}
+type Mask = Exclude<typeof SCENES[number]["label"], "Hybrid">;
 
-function hybridKind(i: number, j: number, isGlobalLayer: boolean): CellKind {
-  if (j > i) return "off";
-  if (isGlobalLayer) return "on";
-  return i - j < WINDOW ? "on" : "off";
-}
-
-const KIND_CLASS: Record<CellKind, string> = {
-  on: "fill-primary/25 stroke-primary",
-  off: "fill-transparent stroke-border",
-  global: "fill-amber-500/30 stroke-amber-600",
-};
-
-const CELL = 22;
-const GAP = 2;
-const ORIGIN = 22;
-const SIZE = ORIGIN + N * (CELL + GAP) + 6;
-const GRID_GAP_Y = 16;
-
-function Grid({
-  label,
-  kindOf,
-}: {
-  label: string;
-  kindOf: (i: number, j: number) => CellKind;
-}) {
+function Grid({ mask }: { mask: Mask }) {
+  const scene = SCENES.find(s => s.label === mask);
   return (
-    <div className="min-w-0">
-      <p className="mb-1 text-center text-[10px] font-bold text-muted-foreground">{label}</p>
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="mx-auto h-auto w-full max-w-[10rem] sm:max-w-[13rem]" role="img" aria-label={`${label} attention mask`}>
-        <text x={ORIGIN + (N * (CELL + GAP)) / 2 - GAP} y={12} textAnchor="middle" className="fill-muted-foreground text-[8px] font-bold">
-          key j
-        </text>
-        <text
-          x={8}
-          y={ORIGIN + (N * (CELL + GAP)) / 2 - GAP}
-          textAnchor="middle"
-          transform={`rotate(-90 8 ${ORIGIN + (N * (CELL + GAP)) / 2 - GAP})`}
-          className="fill-muted-foreground text-[8px] font-bold"
-        >
-          query i
-        </text>
-        {Array.from({ length: N }).flatMap((_, i) =>
-          Array.from({ length: N }).map((_, j) => {
-            const kind = kindOf(i, j);
-            const x = ORIGIN + j * (CELL + GAP);
-            const y = ORIGIN + i * (CELL + GAP);
-            return <rect key={`${i}-${j}`} x={x} y={y} width={CELL} height={CELL} strokeWidth={1} className={KIND_CLASS[kind]} />;
-          }),
-        )}
-      </svg>
+    <svg viewBox="0 0 200 200" role="img" aria-label={scene && `${scene.title} · ${scene.result}`} strokeWidth={1}>
+      {ROWS.map(({ i, window, older }) => (
+        <g key={i} transform={`translate(0 ${20 * i})`}>
+          <path d={ROW} fill="none" stroke="#adbaca" />
+          <path d={window} fill="#11648a" stroke="#11648a" />
+          {older && (
+            <g style={{ transitionDelay: `${i * 60}ms` }}>
+              <path d={older} fill="#11648a" stroke="#11648a" opacity={mask === "Dense" ? 1 : 0} />
+              <g opacity={mask === "+ global" ? 1 : 0}>
+                <path d={FIRST} fill="#a04708" stroke="#a04708" />
+                <path d="M4 9H9V4H11V9H16V11H11V16H9V11H4Z" fill="white" />
+              </g>
+            </g>
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function IndexedGrid({ mask }: { mask: Mask }) {
+  return (
+    <div className="mask-indexed">
+      {POSITIONS.map(j => <span aria-hidden key={j} style={{ gridRow: 1, gridColumn: j + 2 }}>{j}</span>)}
+      {POSITIONS.map(i => <span aria-hidden key={i + N} style={{ gridRow: i + 2, gridColumn: 1 }}>{i}</span>)}
+      <Grid mask={mask} />
     </div>
   );
 }
 
-const SUMMARY = [
-  { visible: "55/100 칸", flop: "O(n²d)", note: "자기 자리와 과거" },
-  { visible: "27/100 칸", flop: "O(n·w·d)", note: "최근 w=3 개만" },
-  { visible: "34/100 칸", flop: "O(n·(w+g)·d)", note: "window + global 1개" },
-  { visible: "layer 마다 다름", flop: "local: O(n·w·d), global: O(n²d)", note: "layer 비율이 평균을 정함" },
-] as const;
+function Layers() {
+  return (
+    <div className="grid grid-cols-2 gap-x-2 text-center text-xs font-semibold leading-5 sm:text-sm">
+      <div>
+        <span lang="en" className="block">Local</span>창 27칸
+        <Grid mask="Window" />
+        {SCENES[1].cost}
+      </div>
+      <div>
+        <span lang="en" className="block">Global</span>전체 55칸
+        <Grid mask="Dense" />
+        {SCENES[0].cost}
+      </div>
+    </div>
+  );
+}
+
+function Explanation({ scene }: { scene: typeof SCENES[number] }) {
+  return (
+    <div className="space-y-1 text-sm leading-5 sm:space-y-3 sm:text-base sm:leading-7">
+      <p className="break-keep">{scene.note}</p>
+      {"cost" in scene && <p className="text-xs font-semibold sm:text-sm">계산량 {scene.cost}</p>}
+    </div>
+  );
+}
 
 export default function SparseWindowedAttentionPatternsViz() {
-  const scenes = useAnimatedScenes(SCENES.length, 5200, { loop: false });
-  const summary = SUMMARY[scenes.active];
+  const scenes = useAnimatedScenes(SCENES.length, 5200, { loop: false, scenesStacked: true });
+  const mask = SCENES[scenes.active].label;
   return (
     <VizFrame
-      eyebrow="Attention mask · 패턴 비교"
-      title="같은 n×n mask라도 query가 실제로 보는 key의 모양은 패턴마다 다르다"
-      description="행은 query 위치 i, 열은 key 위치 j이다. 색이 있는 칸이 실제로 attention을 계산하는 (i, j) 쌍이고, 빈 칸은 읽지 않는 쌍이다."
-      note="실제 n은 32,768이고 window는 4,096이다. 그림은 10×10, window 3으로 줄였다."
+      eyebrow="어텐션 마스크 · 10×10"
+      title="행마다 읽을 키를 고른다"
+      description="행은 질의 위치 i, 열은 키 위치 j다. 번호는 0부터 센다. 각 행에서 색칠한 칸만 읽는다."
+      note="본문의 예는 길이 n=32,768, 창의 폭 w=4,096이다. 그림에서는 길이 10, 폭 3으로 줄였다. 3단계에서는 0번 키 하나를 전역 키로 쓴다(g=1)."
+      className="sparse-attention viz-room-for-steps"
     >
       <div
         id={scenes.playbackId}
@@ -121,63 +129,47 @@ export default function SparseWindowedAttentionPatternsViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Attention mask 패턴이 dense, window, sparse, hybrid 마다 달라지는 모습"
+        aria-label="네 가지 어텐션 패턴에서 각 행이 읽는 위치"
         onKeyDown={scenes.onKeyDown}
-        className="flex h-full max-h-full min-h-0 min-w-0 flex-col overflow-hidden outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
+        className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pr-1">
-          <p className="text-[11px] font-black text-primary">Scene · {String(scenes.active + 1).padStart(2, "0")}</p>
-          <h4 className="mt-2 text-base font-bold">{SCENES[scenes.active]}</h4>
-
-          <div className="mt-3 grid grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-2 md:mt-4 md:grid-cols-[minmax(0,1fr)_16rem] md:gap-4">
-            {scenes.active < 3 ? (
-              <Grid
-                label={scenes.active === 0 ? "Dense" : scenes.active === 1 ? "Sliding-window" : "Window + global"}
-                kindOf={scenes.active === 0 ? denseKind : scenes.active === 1 ? windowKind : sparseKind}
-              />
-            ) : (
-              <>
-                <div className="grid grid-cols-2 gap-1 sm:hidden">
-                  <div className="border border-primary/40 p-2 text-center">
-                    <p className="text-[9px] font-bold">Local layer</p>
-                    <p className="mt-1 text-[9px] text-muted-foreground">최근 key 3개</p>
-                  </div>
-                  <div className="border border-primary/40 p-2 text-center">
-                    <p className="text-[9px] font-bold">Global layer</p>
-                    <p className="mt-1 text-[9px] text-muted-foreground">과거 key 전체</p>
-                  </div>
-                </div>
-                <div className="hidden grid-cols-2 items-start sm:grid" style={{ gap: GRID_GAP_Y }}>
-                  <Grid label="Local layer" kindOf={(i, j) => hybridKind(i, j, false)} />
-                  <Grid label="Global layer" kindOf={(i, j) => hybridKind(i, j, true)} />
-                </div>
-              </>
-            )}
-            <div className="min-w-0 space-y-1">
-              {[
-                { label: "실제로 계산하는 칸", value: summary.visible },
-                { label: "Attention FLOP", value: summary.flop },
-                { label: "비고", value: summary.note },
-              ].map((row) => (
-                <div key={row.label} className="min-h-0 border border-border px-2 py-1 text-[9px] sm:grid sm:min-h-8 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:items-center sm:gap-3 sm:py-0 sm:text-xs">
-                  <span className="block text-muted-foreground sm:shrink-0">{row.label}</span>
-                  <span className="mt-0.5 block min-w-0 break-words font-mono sm:mt-0 sm:text-right">{row.value}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <p className="mt-3 border-l border-primary/50 pl-3 text-sm leading-6 text-muted-foreground sm:mt-4 sm:pl-4 sm:leading-7">
-            <span className="sm:hidden">{MOBILE_NOTES[scenes.active]}</span>
-            <span className="hidden sm:inline">{NOTES[scenes.active]}</span>
-          </p>
+        <div data-viz-live-only className="mask-stages my-auto grid shrink-0 items-center gap-y-1 sm:grid-cols-[1.2fr_1fr] sm:gap-x-5 sm:gap-y-3">
+          <StableSceneStack
+            active={scenes.active}
+            className="sm:col-start-2 sm:row-start-1 sm:self-end"
+            scenes={SCENES.map(({ label, title, result }, i) => (
+              <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm leading-5 sm:flex-col sm:gap-y-3 sm:text-base">
+                <h4 className="font-bold">{i + 1}/4 · {title}</h4>
+                <p className="font-semibold tabular-nums sm:text-lg">{result}</p>
+              </div>
+            ))}
+          />
+          <StableSceneStack
+            className="mask-plot items-center sm:col-start-1 sm:row-span-2 sm:row-start-1"
+            active={mask === "Hybrid" ? 1 : 0}
+            scenes={[
+              <IndexedGrid key="mask" mask={mask === "Hybrid" ? "Window" : mask} />,
+              <Layers key="layers" />,
+            ]}
+          />
+          <StableSceneStack
+            active={scenes.active}
+            className="sm:col-start-2 sm:row-start-2 sm:self-start"
+            scenes={SCENES.map(scene => <Explanation key={scene.label} scene={scene} />)}
+          />
         </div>
-        <noscript>
-          <ol className="space-y-2 text-sm leading-6">
-            {SCENES.map((label, index) => <li key={label}><strong>{label}:</strong> {NOTES[index]}</li>)}
-          </ol>
-        </noscript>
-        <AnimatedSceneControls {...scenes} labels={CONTROL_LABELS} />
+        <AnimatedSceneControls {...scenes} labels={SCENES.map(scene => scene.label)} className="mask-controls" />
+        <ol className="static-reading-only space-y-6">
+          {SCENES.map(scene => (
+            <li key={scene.label} className="grid gap-2">
+              <strong>{scene.label} · {scene.title} · {scene.result}</strong>
+              <div className="mask-plot">
+                {scene.label === "Hybrid" ? <Layers /> : <IndexedGrid mask={scene.label} />}
+              </div>
+              <Explanation scene={scene} />
+            </li>
+          ))}
+        </ol>
       </div>
     </VizFrame>
   );

@@ -1,79 +1,124 @@
-import SceneShell from "./SceneShell";
+import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
+import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
+import VizFrame from "@/components/viz/VizFrame";
+import "./byte-merge.css";
 
-/**
- * 본문 대응: #byte-level-tokenization — "안" = UTF-8 EC 95 88.
- * 학습 전에는 base byte-token 3개, 자주 나오면 병합을 거쳐 token 1개.
- * 병합 순서(EC 95가 먼저)는 그림을 위한 가정이다. 드문 script는 여러 byte-token으로 남을 수 있다.
- */
-const HIGHLIGHT = [0xec, 0x95, 0x88];
-const CELL = 10;
-const GX = 22;
-const GY = 20;
-
-const SCENES = [
-  { label: "출발점: byte 256개", summary: "'안' = EC 95 88 → token 3개", groups: [["EC"], ["95"], ["88"]], note: "왼쪽 16×16 칸이 byte 값 0~255 전체이고, 이것이 처음 alphabet이다. '안'은 UTF-8에서 EC·95·88 세 byte라서 학습 전에는 base byte-token 3개로 표현된다. 어떤 문자든 이 256칸 안의 byte로 쪼개지므로 UNK가 필요 없다." },
-  { label: "병합 한 번 (순서는 가정)", summary: "[EC 95] [88] → token 2개", groups: [["EC", "95"], ["88"]], note: "corpus에 '안'이 자주 나오면 EC 95나 95 88 같은 pair가 병합 대상이 된다. 어느 pair가 먼저 붙는지는 corpus에서 센 빈도가 정하고, 여기서는 EC 95가 먼저라고 가정했다." },
-  { label: "병합 두 번", summary: "[EC 95 88] → token 1개", groups: [["EC", "95", "88"]], note: "이미 붙은 [EC 95]와 88이 다시 병합되면 세 byte가 token 하나, 곧 '안'이 된다. '안'이 corpus에 자주 나와 반복해서 병합 대상이 된 경우다." },
-  { label: "드문 script는 길게 남음", summary: "병합 기회 적음 → token 여러 개", groups: [["EC", "95", "88"]], note: "학습 corpus에 드물게 나오는 script의 문자는 pair가 병합될 기회가 적어 여러 byte-token으로 쪼개진 채 남을 수 있다. 아래 줄의 byte 개수와 값은 그림을 위한 가정이다." },
+// #bpe > #byte-level-tokenization. 병합표가 달라도 ‘안’의 바이트와 표의 좌표는 같다.
+const bytes = ["EC", "95", "88"] as const;
+const values = bytes.map(byte => parseInt(byte, 16));
+const scenes = [
+  {
+    label: "출발",
+    joined: 0,
+    note: "‘안’을 UTF-8로 쓰면 EC 95 88이다. 처음에는 한 바이트가 한 토큰이다.",
+  },
+  {
+    label: "첫 병합",
+    joined: 1,
+    note: "이 예에서는 EC와 95를 먼저 합친다고 가정한다. EC95와 88이 남는다.",
+  },
+  {
+    label: "둘째 병합",
+    joined: 2,
+    note: "EC95와 88을 합치면 EC9588이 된다. 이 규칙이 없으면 두 토큰이다.",
+  },
+  {
+    label: "규칙 비교",
+    joined: 2,
+    note: "두 규칙이 있으면 ‘안’은 한 토큰이다. 적용할 규칙이 하나도 없으면 EC, 95, 88 세 토큰 그대로다.",
+  },
 ] as const;
+const labels = scenes.map(scene => scene.label);
 
-function Token({ x, y, bytes, color }: { x: number; y: number; bytes: readonly string[]; color: string }) {
-  const w = bytes.length * 28 + 8;
+// 앞에서부터 경계를 하나씩 없앤다. 각 글자와 두 경계 모두 같은 자리에 둔다.
+function ByteRow({ label, joined }: { label: string; joined: number }) {
+  const groups = [bytes.slice(0, joined + 1).join(""), ...bytes.slice(joined + 1)];
   return (
-    <g>
-      <rect x={x} y={y} width={w} height={26} rx={4} fill="#ffffff" stroke={color} strokeWidth={1.25} />
-      <text x={x + w / 2} y={y + 17} textAnchor="middle" fontSize={12} fontFamily="ui-monospace, monospace" fill="#0f172a">{bytes.join(" ")}</text>
-    </g>
+    <div className="byte-row" role="img" aria-label={`${label}, ${groups.length}개 토큰, ${groups.join(", ")}`}>
+      <div className="byte-result">
+        <strong>{label}</strong>
+        <span>토큰 {groups.length}개</span>
+      </div>
+      <div className="byte-strip" data-joined={joined}>
+        {bytes.map(byte => <b key={byte}>{byte}</b>)}
+        <i className="byte-seam" />
+        <i className="byte-seam" />
+      </div>
+    </div>
+  );
+}
+
+function ByteTable() {
+  const row = Math.floor(values[0] / 16);
+  const column = values[0] % 16;
+  return (
+    <div className="byte-reference">
+      <p>16 × 16 = 256칸 <span>00~FF</span></p>
+      <div className="byte-table">
+        <div className="byte-map" aria-hidden="true">
+          <span style={{ gridRow: row + 2, gridColumn: 1 }}>{bytes[0][0]}</span>
+          <span style={{ gridRow: 1, gridColumn: column + 2 }}>{bytes[0][1]}</span>
+          <div className="byte-grid">
+            {Array.from({ length: 256 }, (_, value) => {
+              const r = Math.floor(value / 16);
+              const c = value % 16;
+              const guide = (r === row && c < column) || (c === column && r < row);
+              return <i key={value} data-guide={guide || undefined} data-used={values.includes(value) || undefined} />;
+            })}
+          </div>
+        </div>
+        <table aria-label="16진수 바이트의 첫 자리는 행, 둘째 자리는 열">
+          <thead><tr><th scope="col">행</th><th scope="col">열</th><th scope="col">값</th></tr></thead>
+          <tbody>
+            {bytes.map(byte => (
+              <tr key={byte}><td>{byte[0]}</td><td>{byte[1]}</td><td>{byte}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
 
 export default function ByteMergeViz() {
+  const controls = useAnimatedScenes(scenes.length, 4200, { scenesStacked: true, loop: false });
+  const current = scenes[controls.active];
+
   return (
-    <SceneShell
-      eyebrow="Byte-level BPE"
-      title="'안'의 세 byte가 병합을 거쳐 token 하나가 된다"
-      description="왼쪽 격자의 칸 하나가 byte 값 하나(행=앞 hex 자리, 열=뒤 hex 자리)이고, 오른쪽 상자 하나가 token 하나다."
-      ariaLabel="한글 안의 UTF-8 byte EC 95 88이 byte-level BPE 병합으로 token 하나가 되는 과정"
-      scenes={SCENES}
-      render={(active) => {
-        const scene = SCENES[active];
-        const groups: readonly (readonly string[])[] = scene.groups;
-        const startOf = (i: number) => 212 + groups.slice(0, i).reduce<number>((sum, g) => sum + g.length * 28 + 16, 0);
-        return (
-          <svg viewBox="0 0 360 204" className="mx-auto h-auto w-full max-w-[520px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
-            <text x={GX + 8 * CELL} y={GY - 8} textAnchor="middle" fontSize={10} fill="#64748b">byte 0x00 ~ 0xFF (256칸)</text>
-            {Array.from({ length: 256 }, (_, b) => {
-              const on = HIGHLIGHT.includes(b);
-              return <rect key={b} x={GX + (b % 16) * CELL} y={GY + Math.floor(b / 16) * CELL} width={CELL - 1} height={CELL - 1} fill={on ? "#2563eb" : "#e2e8f0"} />;
-            })}
-            {HIGHLIGHT.map((b) => {
-              const cy = GY + Math.floor(b / 16) * CELL + (CELL - 1) / 2;
-              return (
-                <g key={b}>
-                  <line x1={GX + (b % 16) * CELL + CELL - 1} x2={GX + 16 * CELL + 3} y1={cy} y2={cy} stroke="#2563eb" strokeWidth={1} />
-                  <text x={GX + 16 * CELL + 5} y={cy + 3} fontSize={9} fill="#1e3a8a" fontFamily="ui-monospace, monospace">{b.toString(16).toUpperCase()}</text>
-                </g>
-              );
-            })}
-            <text x={GX + 8 * CELL} y={GY + 16 * CELL + 16} textAnchor="middle" fontSize={10} fill="#64748b">모든 입력이 이 칸들로 표현됨</text>
-            <text x={212} y={40} fontSize={11} fill="#334155" fontWeight={700}>&apos;안&apos;의 token</text>
-            {groups.map((g, i) => (
-              <Token key={g.join("")} x={startOf(i)} y={52} bytes={g} color="#2563eb" />
-            ))}
-            <text x={212} y={96} fontSize={11} fill="#1e3a8a">token {groups.length}개</text>
-            {active === 3 && (
-              <g>
-                <text x={212} y={124} fontSize={11} fill="#334155" fontWeight={700}>드문 문자 (가정)</text>
-                {[0, 1, 2].map((i) => (
-                  <Token key={i} x={212 + i * 44} y={134} bytes={["??"]} color="#b45309" />
-                ))}
-                <text x={212 + 3 * 44} y={152} fontSize={12} fill="#b45309">…</text>
-                <text x={212} y={178} fontSize={11} fill="#92400e">병합 없이 여러 개로 남음</text>
-              </g>
-            )}
-          </svg>
-        );
-      }}
-    />
+    <VizFrame
+      className="byte-merge-frame viz-room-for-steps max-h-[min(36rem,calc(100svh-5rem))]!"
+      eyebrow="바이트 단위 BPE"
+      title="‘안’은 몇 토큰일까?"
+      description="테두리 하나가 토큰 하나다. 16진수 표에서 앞자리는 행, 뒷자리는 열을 가리킨다."
+      note="바이트 값 0~255를 모두 갖추면 어떤 글자도 미등록 토큰(UNK) 없이 나타낼 수 있다. 병합 순서는 학습 자료에서 이웃한 쌍이 나오는 빈도에 따라 달라진다. 드문 글자는 여러 토큰으로 남을 수 있다."
+    >
+      <div
+        id={controls.playbackId}
+        data-viz="byte-merge"
+        data-viz-canvas
+        tabIndex={0}
+        role="group"
+        aria-label="‘안’의 UTF-8 바이트 EC 95 88을 묶는 과정과 병합 규칙이 없는 경우"
+        onKeyDown={controls.onKeyDown}
+        className="min-w-0 outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <div className="byte-board">
+          <div className="byte-example" data-viz-live-only aria-live="polite" aria-atomic="true">
+            <ByteRow label={controls.active === 3 ? "두 규칙 적용" : current.label} joined={current.joined} />
+            <StableSceneStack
+              active={controls.active}
+              scenes={scenes.map((scene, index) => index === 3
+                ? <ByteRow key={scene.label} label="규칙이 없다면" joined={0} />
+                : <p key={scene.label}>{scene.note}</p>
+              )}
+            />
+          </div>
+          <ByteTable />
+        </div>
+        <AnimatedSceneControls labels={labels} {...controls} />
+        <StaticSceneList labels={labels} notes={scenes.map(scene => scene.note)} />
+      </div>
+    </VizFrame>
   );
 }

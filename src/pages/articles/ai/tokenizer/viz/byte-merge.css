@@ -1,0 +1,165 @@
+[data-viz="byte-merge"] {
+  container: byte-merge / inline-size;
+  color: #173343;
+  font-variant-numeric: tabular-nums;
+}
+
+.byte-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: none;
+  align-items: center;
+  gap: 1rem;
+  margin-block: auto;
+  font-size: .86rem;
+  line-height: 1.4;
+}
+
+.byte-board p { margin: 0; }
+.byte-example, .byte-reference {
+  width: 100%;
+  max-width: 18rem;
+  margin-inline: auto;
+}
+.byte-example > :first-child { margin-bottom: .65rem; }
+.byte-example p { word-break: keep-all; overflow-wrap: anywhere; }
+.byte-result, .byte-reference > p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: .3rem;
+  flex-wrap: wrap;
+  margin-bottom: .28rem;
+}
+.byte-result strong { font-size: .95rem; }
+.byte-result span { font-weight: 700; color: #075c54; }
+
+.byte-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative;
+  border: 1px solid #126d64;
+  border-radius: .4rem;
+  background-color: #f0f8f7;
+  text-align: center;
+  font-size: 1.25rem;
+  line-height: 1.85;
+}
+.byte-strip b { position: relative; }
+
+/* 병합할 바이트를 먼저 짚고, 두 테두리가 만나면 가운데 선을 걷는다. */
+.byte-strip::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: inherit;
+  background: #c4ede5;
+  width: 0;
+}
+.byte-strip[data-joined="1"]::before { width: calc(200% / 3); }
+.byte-strip[data-joined="2"]::before { width: 100%; }
+
+.byte-seam {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: .72rem;
+  transform: translateX(-50%);
+  background: white;
+  border-inline: 1px solid #126d64;
+}
+.byte-seam:first-of-type { left: calc(100% / 3); }
+.byte-seam:last-of-type { left: calc(200% / 3); }
+.byte-strip[data-joined="1"] .byte-seam:first-of-type,
+.byte-strip[data-joined="2"] .byte-seam {
+  transform: translateX(-50%) scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .byte-strip::before { transition: width .46s ease; }
+  .byte-seam { transition: transform .45s ease; }
+  .byte-strip[data-joined="1"] .byte-seam:first-of-type,
+  .byte-strip[data-joined="2"] .byte-seam {
+    transition-delay: .36s;
+  }
+}
+
+.byte-reference { max-width: 15rem; }
+.byte-reference > p { font-size: .8rem; font-weight: 650; }
+.byte-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  column-gap: .65rem;
+}
+.byte-map {
+  display: grid;
+  grid-template-columns: .95rem repeat(16, minmax(0, 1fr));
+  grid-template-rows: .95rem repeat(16, minmax(0, 1fr));
+  aspect-ratio: 1;
+}
+.byte-map span {
+  place-self: center;
+  font-size: .76rem;
+  font-weight: 650;
+  line-height: 1;
+}
+.byte-grid {
+  grid-area: 2 / 2 / -1 / -1;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  grid-template-rows: repeat(16, minmax(0, 1fr));
+  gap: 1px;
+}
+.byte-grid i { background-color: #dce6ed; }
+.byte-grid [data-guide] { background-color: #84beb3; }
+.byte-grid [data-used] { background-color: #075c54; }
+.byte-table table { width: 100%; text-align: center; }
+.byte-table th { font-size: .78rem; font-weight: 600; }
+.byte-table td:last-child { font-weight: 750; color: #075c54; }
+
+@container byte-merge (min-width: 24rem) {
+  .byte-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+  .byte-strip { font-size: 1.5rem; }
+  .byte-table table { line-height: 1.7; }
+}
+
+@media (width < 22rem) {
+  .byte-merge-frame > figcaption { margin-bottom: .4rem; }
+  .byte-merge-frame > figcaption > p:first-child { display: none; }
+  .byte-merge-frame > figcaption > h3 { margin-top: 0; }
+  .byte-merge-frame > [data-viz-canvas] { padding: .45rem .55rem; }
+}
+
+/* 글자를 키운 작은 화면에도 두 묶음과 표가 함께 남도록 빈 공간을 줄인다. */
+@media (width < 18rem) {
+  .byte-merge-frame > [data-viz-canvas] { padding-block: .2rem; }
+  .byte-board { line-height: 1.32; }
+  .byte-result, .byte-reference > p { margin-bottom: .12rem; }
+  .byte-example > :first-child { margin-bottom: .3rem; }
+  .byte-strip { font-size: 1.1rem; line-height: 1.42; }
+  #root .byte-merge-frame .byte-board { margin-bottom: .22rem; }
+  #root .byte-merge-frame [data-viz-controls] { padding-bottom: .2rem; }
+  .byte-merge-frame [data-viz-mobile-controls] { margin-top: .1rem; }
+}
+
+/* 가로로 쥔 휴대폰에서도 두 병합표의 결과와 256칸을 나란히 비교한다. */
+@media (orientation: landscape) and (30rem <= width < 64rem) {
+  .byte-merge-frame > figcaption { margin-bottom: .16rem; }
+  .byte-merge-frame > figcaption > p:first-child { display: none; }
+  .byte-merge-frame > figcaption > h3 { margin-top: 0; font-size: .94rem; line-height: 1.25; }
+  .byte-merge-frame > [data-viz-canvas] { padding-block: .16rem; }
+  #root .byte-merge-frame [data-viz-controls] { padding-bottom: .14rem; }
+  .byte-merge-frame [data-viz-mobile-controls] { margin-top: .12rem; }
+  #root .byte-merge-frame .byte-board {
+    margin-block: auto;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: .9rem;
+    line-height: 1.32;
+  }
+  .byte-reference { max-width: 13.5rem; }
+  .byte-result, .byte-reference > p { margin-bottom: .15rem; }
+  .byte-example > :first-child { margin-bottom: .3rem; }
+  .byte-strip { font-size: 1.21rem; line-height: 1.48; }
+}

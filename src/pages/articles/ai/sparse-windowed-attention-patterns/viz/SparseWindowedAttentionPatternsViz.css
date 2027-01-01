@@ -1,0 +1,94 @@
+/* 번호는 격자의 칸과 맞추되 작은 화면에서도 본문 글꼴로 읽는다. */
+.sparse-attention .mask-plot {
+  width: min(100%, clamp(10rem, 36svh, 18rem));
+  margin-inline: auto;
+}
+
+.sparse-attention .mask-indexed {
+  display: grid;
+  grid-template-columns: 1rem repeat(10, minmax(0, 1fr));
+  grid-template-rows: 1rem repeat(10, minmax(0, 1fr));
+  align-items: center;
+  font-size: 0.75rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  aspect-ratio: 1;
+}
+
+.sparse-attention .mask-indexed svg {
+  grid-area: 2 / 2 / -1 / -1;
+}
+
+.sparse-attention .mask-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sparse-attention [data-viz-live-only] .mask-indexed [opacity] {
+    transition: opacity 300ms ease;
+    transition-delay: inherit;
+  }
+}
+
+#root .sparse-attention[data-viz-mobile-frame] .mask-stages {
+  margin-bottom: 0.5rem;
+}
+
+#root .sparse-attention[data-viz-mobile-frame] .mask-controls {
+  padding-bottom: 0.25rem;
+}
+
+@media (width >= 40rem) {
+  .sparse-attention [data-viz-desktop-controls] button {
+    min-width: 0;
+    padding-inline: 0.25rem;
+  }
+
+  .sparse-attention [data-viz-desktop-controls] button:last-child {
+    width: 5rem;
+  }
+}
+
+@media (width < 40rem) {
+  .sparse-attention .mask-plot {
+    width: min(100%, clamp(154px, 54svh - 8rem, 18rem));
+  }
+}
+
+/* 가로로 쥔 휴대폰에서는 격자를 왼쪽에 두고 오른쪽에서 장면을 바꾼다. */
+@media (orientation: landscape) and (width >= 28rem) {
+  #root .sparse-attention[data-viz-mobile-frame] > figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  #root .sparse-attention[data-viz-mobile-frame] > [data-viz-canvas] {
+    padding-block-start: 0;
+  }
+
+  #root .sparse-attention[data-viz-mobile-frame] [role="group"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+
+  #root .sparse-attention[data-viz-mobile-frame] .mask-stages {
+    display: contents;
+  }
+
+  #root .sparse-attention[data-viz-mobile-frame] .mask-plot {
+    grid-area: 1 / 1 / 4 / 2;
+    max-width: clamp(164px, 85svh - 6.5rem, 16rem);
+  }
+
+  #root .sparse-attention[data-viz-mobile-frame] .mask-controls {
+    grid-area: 3 / 2;
+  }
+}

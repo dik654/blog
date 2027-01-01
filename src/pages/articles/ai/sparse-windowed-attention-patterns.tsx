@@ -38,12 +38,16 @@ export default function SparseWindowedAttentionPatternsArticle() {
         <SparseWindowedAttentionPatternsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Full attention은 query 하나가 과거 n개 key 전부를 보므로 layer 하나의 attention FLOP이 n의 제곱에 비례한다. n이 수만
-            token을 넘으면 이 항이 나머지 계산을 누르고, KV cache도 n에 비례해 계속 커진다.
+            위 그림에서 첫 토큰은 자기 자리 한 칸만 읽는다. 두 번째는 앞 토큰과 자기 자리 두 칸을 읽고, 열 번째는 열 칸을 읽는다.
+            모두 더하면 55칸이다. 미래를 가리는 인과 마스크를 썼기 때문에 100칸 가운데 나머지 45칸은 처음부터 읽지 않는다.
           </p>
           <p>
-            Sliding-window, sparse, hybrid attention은 계산을 빨리 하는 대신 query가 애초에 볼 수 있는 key의 집합을 n보다 훨씬 작게 미리
-            정해 둔다.
+            길이가 n일 때 각 질의가 자기 자리까지 모든 키를 읽으면 한 층에서 계산할 쌍은 1부터 n까지의 합인 n(n+1)/2개다.
+            이처럼 전체 어텐션(full attention)의 계산량은 키의 차원이 같을 때 n의 제곱에 비례한다. 반면 이전 키와 값을 보관하는 KV 캐시의 크기는 n에 비례한다.
+          </p>
+          <p>
+            각 위치에서 최근 세 칸만 읽으면 어떻게 될까? 처음 두 줄은 한 칸과 두 칸, 나머지 여덟 줄은 세 칸씩 읽어 모두 27칸이다.
+            그런데 마지막 토큰은 첫 토큰을 직접 읽을 수 없다. 멀리 떨어진 정보를 어디에서 다시 연결할지가 다음 문제다.
           </p>
           <p>
             <Link to="/cs/ai/attention-kernel-anatomy-and-backends#anatomy">Attention kernel 글</Link>
@@ -52,8 +56,8 @@ export default function SparseWindowedAttentionPatternsArticle() {
             숫자로 표현되는지를 다뤘다. 그 앞 단계, 곧 n×n mask 가운데 어느 칸을 아예 비워 둘지가 여기서 풀 문제이다.
           </p>
           <p>
-            먼저 최근 w개 token만 보는 sliding-window(local) attention을 본다. window로는 닿지 않는 원거리 정보에는 global
-            token 몇 개를 더한 sparse attention(Longformer, BigBird)이 답이다.
+            최근 w개 토큰을 읽는 방식을 슬라이딩 윈도 어텐션(sliding-window attention)이라고 한다. 창 밖의 정보에 바로 닿으려면
+            여러 위치에서 함께 읽는 전역 토큰을 둘 수 있다. Longformer와 BigBird는 이런 연결을 쓰는 희소 어텐션(sparse attention)의 예다.
           </p>
           <p>
             이어서 token이 아니라 layer 단위로 local과 global을 나누는 hybrid attention(Gemma)을 보고, 끝으로 이 고정 패턴들을 학습된
