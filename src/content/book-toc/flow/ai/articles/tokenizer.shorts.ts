@@ -9,7 +9,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 숫자는 모두 글에 있는 값이다: Ａ각! → [1,10,20,30,2](overview), EC 95 88(bpe), unhappiness(wordpiece), −8.52 · −6.21(sentencepiece).
  * 장 계약의 "오늘 날씨 어때?"는 글이 따라가지 않는 문자열이라, 글이 실제로 추적하는 짧은 문자열 하나로 바꿔 쓴다.
  */
-const ZOOM = { path: ["1권", "1장", "토크나이저"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["1권 이론", "토큰 하나", "토크나이저"], origin: { x: 222, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 const SENT = (role: string): ShortNode => N("req", "문장", role, C[0], R[0], "accent");
 
