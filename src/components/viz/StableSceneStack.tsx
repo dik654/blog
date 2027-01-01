@@ -10,13 +10,15 @@ export function StableSceneStack({
   active,
   scenes,
   className,
+  playbackStage,
 }: {
   active: number;
   scenes: readonly ReactNode[];
   className?: string;
+  playbackStage?: boolean;
 }) {
   return (
-    <div className={cn("grid min-w-0", className)}>
+    <div className={cn("grid min-w-0", className)} data-viz-playback-stage={playbackStage || undefined}>
       {scenes.map((node, index) => (
         <div
           key={index}

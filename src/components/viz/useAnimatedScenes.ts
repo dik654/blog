@@ -266,8 +266,10 @@ export function useAnimatedScenes(
     if (!root) return;
     // 계산이 화면을 벗어나면 아래의 고정 조작부만 보여도 멈춘다.
     // 시작할 때 다시 관찰해야 이미 가려진 채로 재생을 누른 경우도 잡힌다.
+    // 가로 화면에서 display: contents로 나뉜 바깥 틀의 크기는 0이다.
+    // 두 선택자를 합치면 문서에서 먼저 나오는 바깥 틀이 잡히므로 실제 계산 칸을 먼저 찾는다.
     const stage = pauseWithinScene
-      ? root.querySelector("[data-viz-playback-stage], [data-viz-live-only]:not(.sr-only)")
+      ? root.querySelector("[data-viz-playback-stage]") ?? root.querySelector("[data-viz-live-only]:not(.sr-only)")
       : null;
     const bar = stage ? document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0 : 0;
     const threshold = stage ? 0.05 : 0;

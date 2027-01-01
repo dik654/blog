@@ -688,6 +688,20 @@ export default function ShortExplainer({
     </div>
   );
 
+  const question = (
+    <div data-section-question={sectionPlayer ? "" : undefined} className="flex min-w-0 items-start justify-between gap-2">
+      <p
+        data-se-text="small"
+        className={articleHead ? "min-w-0 text-base font-bold leading-6" : "min-w-0 text-[14px] leading-5"}
+        style={{ color: articleHead ? COLOR.text : COLOR.muted }}
+      >
+        {!articleHead && "Q. "}{spec.question}
+      </p>
+      {!articleHead && speechButton}
+    </div>
+  );
+  const controls = <AnimatedSceneControls {...scene} labels={labels} />;
+
   return (
     <figure data-viz="short-explainer" data-short-id={spec.id} data-viz-name={spec.question} className="not-prose my-10 min-w-0">
       <div data-viz-canvas className={articleHead ? "min-w-0" : "min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-1 sm:px-5 sm:py-3"}>
@@ -711,17 +725,8 @@ export default function ShortExplainer({
             className={articleHead ? "flex min-w-0 flex-col gap-2 rounded-lg border p-2.5 sm:p-4" : "flex min-w-0 flex-col gap-2.5 rounded-xl border p-2.5 sm:gap-3 sm:p-5"}
             style={{ backgroundColor: COLOR.card, borderColor: COLOR.cardBorder }}
           >
-            {!articleHead && toolbar}
-            <div data-section-question={sectionPlayer ? "" : undefined} className="flex min-w-0 items-start justify-between gap-2">
-              <p
-                data-se-text="small"
-                className={articleHead ? "min-w-0 text-base font-bold leading-6" : "min-w-0 text-[14px] leading-5"}
-                style={{ color: articleHead ? COLOR.text : COLOR.muted }}
-              >
-                {!articleHead && "Q. "}{spec.question}
-              </p>
-              {!articleHead && speechButton}
-            </div>
+            {!sectionPlayer && !articleHead && toolbar}
+            {!sectionPlayer && question}
             <div data-article-progress="" className="flex items-center gap-1">
               {inlineControls && count}
               {spec.scenes.map((_, i) => (
@@ -766,9 +771,12 @@ export default function ShortExplainer({
                 />
               ))}
             />
-            {articleHead && toolbar}
+            {/* 절의 제목이 먼저 질문을 던진다. 그림 다음에 보이는 단추부터 Tab으로도 이동한다. */}
+            {sectionPlayer && controls}
+            {sectionPlayer && question}
+            {(sectionPlayer || articleHead) && toolbar}
           </div>
-          <AnimatedSceneControls {...scene} labels={labels} />
+          {!sectionPlayer && controls}
           {bookTargets?.links}
           <StaticSceneList labels={labels} notes={notes} />
         </div>

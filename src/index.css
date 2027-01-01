@@ -1383,7 +1383,7 @@ figure[data-viz="modern"][data-viz-document-flow="true"]:has([data-viz-controls]
       outline: 2px solid #fbbf24;
     }
     /* 장면 번호와 진행 막대를 투명한 조작부가 덮지 않게 한다. */
-    [data-inline-controls] > [data-viz-controls] {
+    [data-inline-controls] [data-viz-controls] {
       grid-area: 3 / 1;
       justify-self: end;
       width: fit-content;
@@ -1427,7 +1427,8 @@ figure[data-viz="modern"][data-viz-document-flow="true"]:has([data-viz-controls]
       align-self: center;
       gap: 1px;
     }
-    [data-section-player] > [data-viz-controls],
+    [data-section-player] [data-viz-controls] { padding-right: 0; }
+    [data-section-player] [data-viz-controls],
     [data-section-player] [data-article-progress] { grid-row: 2; }
   }
 }
@@ -1471,6 +1472,78 @@ figure[data-viz="modern"][data-viz-document-flow="true"]:has([data-viz-controls]
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 0.5rem;
+  }
+}
+
+/* 작은 화면에서도 절 제목과 첫 그림의 재생 단추를 함께 보여 준다. */
+@media screen and (width < 400px) {
+  html.js-enabled #root [data-article-content] section > h2:has(+ figure [data-section-player]) {
+    margin-bottom: .5rem;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+  html.js-enabled #root [data-article-content] section > h2 + figure:has([data-section-player]) {
+    margin-top: .5rem;
+  }
+}
+
+/* 절은 제목 아래에서 그림을 보고 바로 조작한다. 같은 순서로 Tab이 움직인다. */
+@media screen and (width >= 40rem) {
+  html.js-enabled [data-section-player] {
+    & [data-viz-controls] {
+      position: relative;
+      min-height: 0;
+      padding: .3rem 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+    }
+    & [data-viz-controls]::before { display: none; }
+    & [data-viz-desktop-controls] { gap: .35rem; padding-bottom: 0; }
+    & [data-viz-desktop-controls] button {
+      min-width: 3.9rem;
+      padding: .2rem;
+      line-height: 1.3;
+      color: #e2e8f0;
+      background-color: #172338;
+      border-color: #7188a4;
+    }
+    & [data-viz-desktop-controls] button:last-child { width: 5rem; }
+    & [data-viz-desktop-controls] button:is(:focus-visible, :hover, [aria-pressed=true]) {
+      color: #fbbf24;
+      border-color: #fbbf24;
+    }
+    & [data-viz-desktop-controls] button:focus-visible {
+      outline: 2px solid #fbbf24;
+      outline-offset: 2px;
+    }
+    & [data-viz-desktop-controls] + p { margin-top: .4rem; color: #c4d3e2; }
+  }
+}
+
+/* 그림과 해설을 좌우에 둘 수 있을 때는 같은 줄에서 비교한다. */
+@media screen and (width >= 64rem) {
+  html.js-enabled #root [data-article-content] figure:has([data-section-player]) { margin-block: 1.25rem; }
+  html.js-enabled #root [data-article-content] figure > [data-viz-canvas]:has(> [data-section-player]) {
+    padding: .4rem;
+  }
+  html.js-enabled #root [data-article-content] [data-section-player] {
+    & > [data-viz-live-only] { padding: .5rem; gap: .35rem; }
+    & .article-scenes { container: section-scenes / inline-size; }
+  }
+  @container section-scenes (width >= 470px) and (width >= 26rem) {
+    [data-section-scene] {
+      display: grid;
+      grid-template-columns: clamp(280px, 56%, 360px) minmax(0, 1fr);
+      align-items: center;
+      gap: 1.1rem;
+    }
+    [data-section-scene] > div {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      min-width: 0;
+    }
   }
 }
 
