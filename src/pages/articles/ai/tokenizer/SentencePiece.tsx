@@ -15,30 +15,29 @@ export default function SentencePiece() {
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-          SentencePiece는 공백으로 먼저 단어를 나누지 않은 raw sentence에서
-          subword model을 학습하고 실행하는 toolkit이다. 그 안에서 BPE와
-          Unigram을 모두 고를 수 있어서 “SentencePiece와 BPE 중 무엇을
-          썼다”는 표현만으로는 model을 특정할 수 없다.
+          SentencePiece는 공백을 기준으로 단어를 미리 나누지 않고도 원문에서 조각을 학습하고 새 문장을 나눌 수 있는 도구다.
+          그 안에서 BPE도 Unigram도 고를 수 있다. 그래서 SentencePiece를 썼다는 말만으로는 어느 방식으로 글을 나눴는지 알 수 없다.
         </p>
         <p>
-          <code>▁</code> meta symbol은 공백 경계를 vocabulary 안에 드러내
-          detokenization을 돕는다. 그렇다고 normalization·unknown 처리·byte
-          fallback 설정까지 자동으로 한 값이 되지는 않는다.
+          공백을 <code>▁</code>로 표시해 어휘표에 넣으면 글을 다시 이어 붙일 때 공백 위치를 알 수 있다.
+          정규화 방식과 모르는 글자를 처리하는 규칙, 바이트 단위로 나눌지는 따로 정한다.
         </p>
         <p>
-          Unigram trainer는 넓은 seed vocabulary에서 출발해 EM(expectation-
-          maximization)을 반복한다. seed에는 suffix array 등으로 찾은 자주 나오는
-          substring이 들어갈 수 있다.
+          Unigram은 학습용 말뭉치에 나온 글자를 하나씩 어휘표에 넣는다. 접미사 배열(suffix array) 등으로 자주 나오는 문자열을 찾아 후보에 더한다. 처음에는 목표보다 많은 후보를 두고 조각마다 얼마나 자주 쓰일지 추정한다.
         </p>
         <p>
-          E-step은 현재 piece probability로 corpus의 문장을 여러 경로로 나누고
-          piece별 기대 등장 횟수를 계산하며, M-step은 그 기대 횟수로 probability를
-          다시 추정한다. 몇 round가 끝나면 corpus log-likelihood를 가장 덜 해치는
-          piece부터 잘라 내고, 이 pruning을 목표 vocabulary 크기까지 되풀이한다.
+          같은 문장도 여러 방식으로 나눌 수 있다. E단계에서는 각 분할의 확률을 반영해 조각마다 몇 번 쓰일지 계산한다.
+          M단계에서는 이 기대 횟수로 조각별 확률을 다시 추정한다. 두 단계를 번갈아 반복하는 방법을 기댓값 최대화(EM)라고 한다.
+        </p>
+        <p>
+          어떤 조각을 빼도 될까? <a href="https://arxiv.org/pdf/1804.10959#page=3" target="_blank" rel="noreferrer">Kudo가 논문 3쪽에서 제시한 방법</a>은 한 글자 조각을 모두 남긴다. 그래야 긴 조각이 없어도 학습 때 본 글자를 하나씩 읽을 수 있다.
+        </p>
+        <p>
+          나머지 후보는 말뭉치 전체의 점수로 비교한다. 문장마다 가능한 모든 분할의 확률을 합하고 그 값에 로그를 취한다. 이 값을 모든 문장에 걸쳐 더한 점수가 로그 우도다.
+          후보를 하나씩 뺐다고 가정하고 로그 우도가 얼마나 낮아지는지 계산한다. 이 손실이 작은 조각부터 덜어 낸다. 어휘표가 목표 크기에 이를 때까지 확률을 다시 추정하고 후보를 줄인다.
         </p>
         <p className="leading-7">
-          BPE가 병합 순서를 규칙으로 쌓는 것과 달리 Unigram의 encoding은 현재
-          vocabulary로 입력을 완전히 덮는 여러 경로를 비교한다.
+          BPE는 배운 순서대로 이웃한 조각을 합친다. Unigram은 학습을 마친 어휘표로 입력을 처음부터 끝까지 읽는 여러 경로를 비교한다.
         </p>
       </div>
 
@@ -87,7 +86,8 @@ export default function SentencePiece() {
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <h3>‘안녕’을 한 조각으로 읽을 때 점수가 더 높은 이유</h3>
         <p className="leading-7">
-          전체 어휘표에서 <code>▁안녕</code>을 나눌 때 쓸 수 있는 조각이 세 개라고 가정한다. 각 조각의 확률은 <code>▁안녕</code>이 0.002, <code>▁안</code>이 0.01, <code>녕</code>이 0.02다. 나머지 조각에도 확률이 배정되므로 이 세 값만 더해서는 1이 되지 않는다.
+          아래에서는 두 경로의 점수를 비교하려고 어휘표를 단순화한다. <code>▁안녕</code>을 읽을 때는 세 조각만 쓸 수 있고 공백 표시 <code>▁</code>만 따로 읽는 조각은 없다고 가정한다.
+          각 조각의 확률은 <code>▁안녕</code>이 0.002, <code>▁안</code>이 0.01, <code>녕</code>이 0.02다. 나머지 조각에도 확률이 배정되므로 이 세 값만 더해서는 1이 되지 않는다.
         </p>
         <p className="leading-7">
           한 조각으로 읽는 경로 <code>[▁안녕]</code>의 확률은 0.002다. 두 조각으로 읽는 경로 <code>[▁안, 녕]</code>에서는 두 확률을 곱한다. 0.01 × 0.02 = 0.0002다. 한 조각 경로의 확률은 두 조각 경로의 10배다.

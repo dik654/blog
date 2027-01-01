@@ -14,6 +14,8 @@ import { AI_ARTICLE_FLOW } from "../src/content/book-toc/flow/ai-articles.ts";
 import { ARTICLE_FLOW_SPEC as intro } from "../src/content/book-toc/flow/ai/articles/llm-token-big-picture.shorts.ts";
 import { TOKENIZER_FLOW_SHORT as tokenizer } from "../src/content/book-toc/flow/ai/articles/tokenizer.shorts.ts";
 import { ARTICLE_FLOW_SPEC as sampling } from "../src/content/book-toc/flow/ai/articles/llm-sampling-strategies.shorts.ts";
+import { COMPARE_SHORT as comparison } from "../src/pages/articles/ai/tokenizer/viz/compare.shorts.ts";
+import { UNIGRAM_SHORT as unigram } from "../src/pages/articles/ai/tokenizer/viz/unigram.shorts.ts";
 import { domainOf } from "../src/content/domains.ts";
 
 const entries = [
@@ -48,13 +50,54 @@ test("토크나이저의 절마다 맞는 그림과 이름이 붙는다", () => 
     ["bpe", "BPE", "바이트"],
     ["wordpiece", "WordPiece", "[UNK]"],
     ["sentencepiece", "Unigram", "Viterbi"],
-    ["comparison", "평가", "길이 지표"],
+    ["comparison", "평가", "바이트당 토큰 수"],
   ];
   assert.deepEqual(AI_ARTICLE_FLOW.tokenizer.scenes.map(s => s.target), expected.map(row => row[0]));
   for (const [i, [id, label, term]] of expected.entries()) {
     const scene = tokenizer.scenes[i];
     assert.equal(scene.label, label, id);
     assert.ok(scene.diagram.nodes.some(node => node.label === term), id + " 그림에 " + term + " 누락");
+  }
+});
+
+test("토크나이저의 평가 단위와 두 경로가 글 머리에서 절 그림까지 이어진다", () => {
+  const overview = label => tokenizer.scenes.find(scene => scene.label === label).diagram;
+  const node = (diagram, id) => diagram.nodes.find(item => item.id === id);
+  const metric = node(overview("평가"), "metric");
+  assert.equal(metric.role, "p50·p95");
+  const evaluation = ["traffic", "sample", "rule", "len", "keep", "cost", "bundle"];
+  assert.equal(comparison.scenes.length, 4);
+  for (const [index, scene] of comparison.scenes.entries()) {
+    const { diagram } = scene;
+    if (index >= 1) {
+      const detail = node(diagram, "len");
+      assert.equal(detail.label, metric.label);
+      assert.equal(detail.role, metric.role);
+    }
+    // 마지막 장면까지 같은 표본에서 출발한 길이와 비용을 거슬러 읽을 수 있어야 한다.
+    const path = evaluation.slice(0, [3, 4, 6, 7][index]);
+    for (const [i, to] of path.entries()) {
+      if (i) assert.ok(diagram.edges.some(edge => edge.from === path[i - 1] && edge.to === to), to);
+    }
+  }
+
+  const start = overview("Unigram");
+  const paths = unigram.scenes.find(scene => scene.label === "두 경로").diagram;
+  const choice = unigram.scenes.find(scene => scene.label === "Viterbi").diagram;
+  for (const id of ["two", "one"]) {
+    const { label, role, x, y } = node(start, id);
+    for (const diagram of [paths, choice]) {
+      const detail = node(diagram, id);
+      assert.deepEqual([detail.label, detail.role, detail.x, detail.y], [label, role, x, y], id);
+    }
+    for (const diagram of [start, choice]) {
+      assert.ok(diagram.edges.some(edge => edge.from === id && edge.to === "vit"), id);
+    }
+  }
+  assert.match(node(start, "two").role, /−8\.52$/u);
+  assert.match(node(start, "one").role, /−6\.21$/u);
+  for (const diagram of [start, choice]) {
+    assert.ok(diagram.pulses.some(pulse => pulse.from === "one" && pulse.to === "vit"));
   }
 });
 

@@ -68,7 +68,7 @@ export const TOKENIZER_FLOW_SHORT: ShortExplainerSpec = {
       title: "Unigram은 점수가 큰 쪽을 고른다",
       subtitle: "4절 · SentencePiece에 쓰는 분할 모델",
       diagram: {
-        nodes: [SENT("▁안녕"), N("two", "두 조각", "▁안+녕 −8.52", C[0], R[1]), N("one", "한 조각", "▁안녕 −6.21", C[1], R[0], "accent"), N("vit", "Viterbi", "▁안녕 선택", C[1], R[1], "store")],
+        nodes: [SENT("▁안녕"), N("two", "두 조각", "▁안+녕 −8.52", C[1], R[0]), N("one", "한 조각", "▁안녕 −6.21", C[0], R[1], "accent"), N("vit", "Viterbi", "▁안녕 선택", C[1], R[1], "store")],
         edges: [{ from: "req", to: "two" }, { from: "req", to: "one" }, { from: "two", to: "vit" }, { from: "one", to: "vit" }],
         pulses: [{ from: "one", to: "vit", kind: "payload" }],
         zoom: ZOOM,
@@ -80,18 +80,18 @@ export const TOKENIZER_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "평가",
-      title: "실제 입력으로 토큰 수를 비교한다",
+      title: "글의 종류별로 바이트당 토큰 수를 비교한다",
       subtitle: "5절 · 한국어 토크나이저의 평가와 배포",
       diagram: {
-        nodes: [SENT("서비스 한국어"), N("sample", "층화 표본", "한·영·code·URL", C[1], R[0]), N("metric", "길이 지표", "p50·p95", C[1], R[1], "accent"), N("bundle", "모델 파일", "토큰 번호 대조", C[0], R[1], "store")],
+        nodes: [SENT("서비스 입력"), N("sample", "층화 표본", "한·영·코드·URL", C[1], R[0]), N("metric", "바이트당 토큰 수", "p50·p95", C[1], R[1], "accent"), N("bundle", "모델 파일", "토큰 번호 대조", C[0], R[1], "store")],
         edges: [{ from: "req", to: "sample" }, { from: "sample", to: "metric" }, { from: "metric", to: "bundle" }],
         pulses: [{ from: "metric", to: "bundle", kind: "request" }],
         zoom: ZOOM,
         highlight: ["metric", "bundle"],
       },
       takeaway: "**토큰 번호**의 뜻이 같아야 **모델 파일**과 함께 쓸 수 있다",
-      narration: "서비스에 들어온 글에서 한국어, 영어, 코드, URL을 종류별로 뽑아 층화 표본을 만든다. 토큰 수의 중앙값과 95번째 백분위수를 길이 지표로 비교한다. 배포할 때는 각 토큰 번호가 학습 때와 같은 조각을 가리키도록 토크나이저와 모델 파일의 버전을 맞춘다.",
-      mentions: ["층화 표본", "길이 지표", "모델 파일", "토큰 번호"],
+      narration: "서비스에 들어온 글을 종류별로 뽑아 층화 표본을 만든다. 모든 후보에 같은 원문을 넣고 정규화 방식과 특수 토큰 처리, 잘림 기준을 맞춘다. 글마다 자르기 전의 토큰 수를 원문 바이트 수로 나눠 종류별로 중앙값(p50)과 95백분위수(p95)를 비교한다. 배포할 때는 각 토큰 번호가 학습 때와 같은 조각을 가리키도록 토크나이저와 모델 파일의 버전을 맞춘다.",
+      mentions: ["층화 표본", "바이트", "p50", "p95", "모델 파일", "토큰 번호"],
     },
   ],
 };

@@ -47,20 +47,20 @@ export default function Overview() {
       </div>
       <ShortExplainer spec={COMPAT_SHORT} />
       <ExplainedFormula
-        question="Tokenizer 효율을 길이가 다른 corpus와 언어 사이에서 어떻게 비교할까?"
-        idea={<>생성된 token 수를 원문 byte 수로 나누면 별도 word segmenter 없이 여러 script·code·URL을 같은 분모에서 비교할 수 있다. 반대로 bytes per token은 값이 클수록 더 압축됐다는 뜻이다.</>}
+        question="길이가 다른 글에 토큰을 얼마나 쓰는지 어떻게 비교할까?"
+        idea={<>글마다 토큰 수를 원문의 UTF-8 바이트 수로 나눈다. 그러면 단어 경계를 따로 정하지 않아도 여러 언어로 쓴 글과 코드, URL을 같은 단위로 비교할 수 있다. 거꾸로 나누면 토큰 하나가 평균 몇 바이트를 담는지 알 수 있다.</>}
         formula={String.raw`\begin{aligned}\operatorname{TPB}&=N_{\mathrm{tok}}/N_{\mathrm{byte}}\\\operatorname{BPT}&=N_{\mathrm{byte}}/N_{\mathrm{tok}}\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}\operatorname{TPB}&=\underbrace{N_{\mathrm{tok}}/N_{\mathrm{byte}}}_{\text{byte당 token, 작을수록 압축}}\\\operatorname{BPT}&=\underbrace{N_{\mathrm{byte}}/N_{\mathrm{tok}}}_{\text{token당 byte, 클수록 압축}}\end{aligned}`}
         operations={[
-          { expression: String.raw`N_{\mathrm{tok}}/N_{\mathrm{byte}}`, annotation: ["encode한 token 수를 원문 byte 수로 나눈다", "word segmenter 없이 script·code·URL을", "같은 byte 분모로 비교한다"] },
-          { expression: String.raw`N_{\mathrm{byte}}/N_{\mathrm{tok}}`, annotation: ["같은 비율의 역수로, token 하나가", "평균 몇 byte를 덮는지 센다", "token이 적다고 의미 단위가 더 좋은 것은 아니다"] },
+          { expression: String.raw`N_{\mathrm{tok}}/N_{\mathrm{byte}}`, annotation: ["토큰 수를 원문 바이트 수로 나눈다.", "바이트당 토큰 수(TPB)가 작을수록", "같은 원문을 더 적은 토큰으로 읽는다."] },
+          { expression: String.raw`N_{\mathrm{byte}}/N_{\mathrm{tok}}`, annotation: ["원문 바이트 수를 토큰 수로 나눈다.", "토큰당 바이트 수(BPT)가 클수록", "한 토큰에 더 많은 바이트를 담는다."] },
         ]}
         terms={[
-          { symbol: "N_{\\mathrm{tok}}", name: "encoded length", description: "special token을 포함할지 제외할지 미리 고정한 token 수다." },
-          { symbol: "N_{\\mathrm{byte}}", name: "raw byte length", description: "normalizer를 적용하기 전과 후 중 어느 text를 분모로 썼는지 밝혀 둔다." },
+          { symbol: "N_{\\mathrm{tok}}", name: "토큰 수", description: "글 한 편을 끝까지 읽어 얻은 토큰 수다. 길이 제한으로 자르기 전에 세고, 시작과 끝을 표시하는 특수 토큰을 셀지는 미리 정한다." },
+          { symbol: "N_{\\mathrm{byte}}", name: "원문 바이트 수", description: "같은 글을 정규화하기 전에 UTF-8로 썼을 때의 바이트 수다." },
         ]}
-        assumptions={["같은 production corpus slice와 truncation·special-token 규칙으로 비교한다.", "평균만 보지 않고 언어·domain별 p50/p95와 최악 사례를 함께 본다."]}
-        interpretation="token 수가 적으면 context와 attention 비용에는 유리할 수 있지만 의미 단위가 더 좋다는 보장은 없다. downstream 품질, fallback, vocabulary parameter 비용은 따로 평가해야 한다."
+        assumptions={["같은 원문 표본을 쓰고 정규화 방식과 특수 토큰을 넣는 규칙, 긴 글을 자르는 기준을 맞춘다.", "두 비율을 모두 구하려면 원문 바이트 수와 토큰 수가 모두 0보다 커야 한다."]}
+        interpretation="언어와 글의 종류별로 바이트당 토큰 수의 중앙값(p50)과 95백분위수(p95)를 비교하고 가장 높았던 사례도 살핀다. 토큰이 적으면 문맥에 여유가 생기고 어텐션 계산량도 줄어들 수 있다. 의미에 맞게 나눴는지, 모르는 글자를 어떻게 처리했는지, 실제 과제의 성능과 어휘표에 드는 비용은 따로 확인한다."
       />
     </section>
   );
