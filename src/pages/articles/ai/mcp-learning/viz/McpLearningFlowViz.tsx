@@ -1,159 +1,245 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useLayoutEffect } from "react";
+import { ArrowDown, ArrowRight, CornerDownRight } from "lucide-react";
 import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
+import "./mcp-learning-flow.css";
 
 type Mode = "core" | "primitives" | "transport" | "operations";
-const border = "var(--border)";
-const line = "var(--muted-foreground)";
-const accent = "var(--primary)";
 
 const FLOWS: Record<Mode, { id: string; eyebrow: string; title: string; description: string; labels: string[]; notes: string[] }> = {
   core: {
     id: "mcp-protocol-request-viz",
     eyebrow: "TICKET REQUEST · MCP 2026-07-28",
     title: "장애 티켓 한 건이 Host에서 Server까지 간다",
-    description: "연결 규약이 맞아도 승인·권한·업무 실행은 자동으로 생기지 않는다.",
-    labels: ["사용자 요청", "역할 분리", "요청 자체 설명", "응답"],
+    description: "메시지를 주고받을 수 있어도 승인과 권한 검사는 따로 거친다.",
+    labels: ["사용자 요청", "역할 분리", "요청 내용", "응답"],
     notes: [
-      "사용자는 ‘결제 오류를 장애 티켓으로 등록해 줘’라고 요청한다. 대화와 사용자 의도는 Host가 소유한다.",
-      "Host 안의 MCP client는 Ticket server와 메시지를 교환한다. 티켓 도메인의 기능과 권한은 Server가 집행한다.",
-      "tools/call에는 protocol version·client capabilities·tool 이름·인자가 함께 실린다. 2026-07-28 core는 숨은 연결 세션에 기대지 않는다.",
-      "Server는 resultType과 실행 결과를 돌려준다. 이 응답은 모델 제안과 실제 외부 효과를 구분해 다음 판단에 쓰인다.",
+      "사용자가 결제 오류를 장애 티켓으로 등록해 달라고 한다. Host가 의도를 파악한다.",
+      "MCP Client가 메시지를 주고받고 Ticket Server가 권한을 검사한다.",
+      "tools/call에 프로토콜 버전과 클라이언트의 지원 기능, 도구 이름과 인자를 싣는다.",
+      "서버가 resultType과 실행 결과를 돌려준다. 실제로 생성된 티켓의 번호는 91이다.",
     ],
   },
   primitives: {
     id: "mcp-primitives-ticket-viz",
-    eyebrow: "TICKET SERVER · CAPABILITY CONTRACT",
-    title: "세 기능 중 티켓 생성 Tool만 실행 후보가 된다",
-    description: "Resource와 Prompt는 Tool처럼 실행하지 않고, Schema와 권한도 따로 검사한다.",
-    labels: ["기능 목록", "Tool 선택", "Schema 검사", "결과 상태"],
+    eyebrow: "MCP · TICKET SERVER",
+    title: "티켓 생성은 Tool이 맡는다",
+    description: "정책을 읽을 때는 Resource, 지시문을 불러올 때는 Prompt, 티켓을 만들 때는 Tool을 쓴다.",
+    labels: ["기능 목록", "Tool 선택", "인자 검사", "결과 상태"],
     notes: [
-      "Server는 tickets.create Tool, ticket://policy Resource, incident-review Prompt를 서로 다른 primitive로 공개한다.",
-      "모델은 사용자의 요청에 맞춰 tickets.create를 제안한다. 목록에 보인다고 실행 권한이 증명되는 것은 아니다.",
-      "inputSchema가 검사하는 것은 project·title·operationId의 JSON 모양이고, 업무 권한과 사실성은 별도 gate가 판정한다.",
-      "성공은 complete, 추가 입력은 input_required, 업무 오류는 tool error로 구분하며, JSON-RPC protocol error와도 섞지 않는다.",
+      "서버는 정책 문서와 검토 지시문, 티켓 생성 도구를 제공한다.",
+      "모델이 tickets.create를 제안해도 실행 권한은 따로 확인한다.",
+      "project, title, operationId의 형식을 검사한다. 권한과 사실 여부는 따로 확인한다.",
+      "입력이 더 필요하면 input_required를 돌려준다. 업무 오류와 JSON-RPC 오류는 구분한다.",
     ],
   },
   transport: {
     id: "mcp-transport-ticket-viz",
-    eyebrow: "SAME JSON-RPC · TWO BINDINGS",
-    title: "같은 tools/call을 stdio 또는 HTTP로 운반한다",
-    description: "Transport가 정하는 것은 framing·전달·취소 신호이지 티켓 생성의 의미가 아니다.",
-    labels: ["같은 메시지", "stdio", "HTTP POST", "수명 분리"],
+    eyebrow: "JSON-RPC · stdio · HTTP",
+    title: "같은 호출을 보내는 두 경로",
+    description: "티켓 생성 요청은 같다. 메시지를 나누고 주고받는 방법이 달라진다.",
+    labels: ["같은 메시지", "stdio", "HTTP POST", "연결과 결과"],
     notes: [
-      "JSON-RPC body의 method·name·arguments는 어떤 transport를 타든 뜻이 같다.",
-      "로컬에서는 Host가 child process를 시작해 stdin으로 요청을 보내고 stdout으로 응답을 받으며, 진단은 stderr로 분리한다.",
-      "원격에서는 요청마다 POST하고 JSON 또는 요청 범위 SSE로 응답받는다. 이때 MCP-Protocol-Version·Mcp-Method·Mcp-Name 헤더와 body가 일치해야 한다.",
-      "응답 stream 종료, cancellation, 장기 subscription은 수명이 저마다 다르다. 연결이 끊겨도 이미 생긴 티켓이 자동으로 취소되지는 않는다.",
+      "어느 경로를 택해도 JSON-RPC 본문의 method, name, arguments는 같은 뜻이다.",
+      "Host가 자식 프로세스를 띄운다. stdin으로 요청을 보내고 stdout으로 응답을 받는다.",
+      "요청마다 POST로 보낸다. 버전과 메서드, 도구 이름은 헤더와 본문이 같아야 한다.",
+      "요청을 취소해도 이미 만든 티켓은 남을 수 있다. 장기 구독은 따로 관리한다.",
     ],
   },
   operations: {
     id: "mcp-operation-receipt-viz",
-    eyebrow: "WRITE TOOL · OPERATION CREATE-TICKET:TENANT7:REQUEST42",
-    title: "Timeout 뒤에는 새 티켓보다 기존 영수증을 먼저 찾는다",
-    description: "제안→권한 검사→한 번 실행→영수증 확인으로 중복 효과를 막는다.",
+    eyebrow: "WRITE TOOL · OPERATION ID",
+    title: "재시도 전에 영수증을 찾는다",
+    description: "같은 작업을 두 번 요청해도 티켓은 한 건만 만들어야 한다. 같은 작업 ID로 결과를 조회한다.",
     labels: ["실행 제안", "권한 검사", "한 번 실행", "영수증 확인"],
     notes: [
-      "모델의 tickets.create 호출은 후보일 뿐이다. 확인을 받을지는 Host가 사용자 의도와 위험도에 맞춰 결정한다.",
-      "Server는 token issuer·audience·scope·tenant와 project ACL을 실행 직전에 다시 검사한다.",
-      "operationId create-ticket:tenant7:request42로 effect와 receipt를 함께 기록한다. 첫 응답이 유실돼도 티켓은 이미 만들어졌을 수 있다.",
-      "재시도는 같은 operationId의 receipt를 조회해 ticketId 91을 돌려주므로, network attempt가 2번이어도 실제 티켓은 1건이다.",
+      "모델이 도구 호출을 제안한다. Host는 사용자 의도와 위험에 따라 승인을 받을지 정한다.",
+      "서버가 실행 직전에 토큰의 발급자와 대상, 권한 범위, 테넌트와 프로젝트 접근 권한을 확인한다.",
+      "서버는 티켓 91과 영수증을 함께 기록한다. 첫 응답이 사라져도 티켓은 이미 생겼다.",
+      "같은 operationId로 영수증을 찾아 91을 돌려준다. 요청은 두 번이지만 만든 티켓은 한 건이다.",
     ],
   },
 };
 
-function useMobileDiagram() {
-  const [mobile, setMobile] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 639px)");
-    const update = () => setMobile(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return mobile;
+// 정적 읽기에서는 그림이 숨겨지므로 그림에만 남은 이름과 값도 목록에 싣는다.
+const STATIC_DETAILS: Partial<Record<Mode, Partial<Record<number, string>>>> = {
+  primitives: {
+    0: "정책 문서는 ticket://policy, 검토 지시문은 incident-review다.",
+    2: "인자 형식은 inputSchema와 대조한다.",
+    3: "성공은 complete, 업무 오류는 tool error로 표시한다.",
+  },
+  transport: {
+    0: "tools/call로 tickets.create를 호출한다. 작업 ID는 create-ticket:tenant7:request42다.",
+    1: "로그는 stderr로 보낸다.",
+    2: "POST /mcp로 보내고 응답은 JSON 또는 요청별 SSE로 받는다.",
+    3: "응답 종료와 요청 취소는 다르다. 티켓 생성 여부는 영수증으로 확인한다.",
+  },
+  operations: {
+    0: "제안한 도구는 tickets.create다.",
+    1: "tenant7의 프로젝트 PAY에 티켓을 만들 수 있는지 확인한다.",
+    2: "이 작업의 ID는 create-ticket:tenant7:request42다.",
+  },
+};
+
+type Phase = { active: number };
+
+function CoreDiagram({ active }: Phase) {
+  return (
+    <>
+      <div className="mcp-line">
+        <div data-mcp-step={0} aria-current={active === 0 ? "step" : undefined}>
+          <b>Host</b><span>사용자 요청과 승인</span>
+        </div>
+        <ArrowRight />
+        <div data-mcp-step={1} aria-current={active === 1 ? "step" : undefined}>
+          <b>MCP Client</b><span>서버와 메시지 교환</span>
+        </div>
+      </div>
+      <ArrowDown />
+      <div data-mcp-step={2} aria-current={active === 2 ? "step" : undefined}>
+        <b>tools/call</b>
+        <span>2026-07-28 · 지원 기능</span><span>tickets.create · 인자</span>
+      </div>
+      <ArrowDown />
+      <div data-mcp-step={3} aria-current={active === 3 ? "step" : undefined} className="mcp-receipt">
+        <b>Ticket Server</b><span>complete · ticketId 91</span>
+      </div>
+    </>
+  );
 }
 
-function Arrow({ x1, y1, x2, y2, id, active = false, dashed = false }: { x1: number; y1: number; x2: number; y2: number; id: string; active?: boolean; dashed?: boolean }) {
-  return <g><defs><marker id={id} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill={active ? accent : line} /></marker></defs><line x1={x1} y1={y1} x2={x2} y2={y2} stroke={active ? accent : line} strokeWidth="1.2" strokeDasharray={dashed ? "5 5" : undefined} markerEnd={`url(#${id})`} /></g>;
+function PrimitiveDiagram({ active }: Phase) {
+  return (
+    <>
+      <div className="mcp-catalog" data-mcp-step={0} aria-current={active === 0 ? "step" : undefined}>
+        <b>Resource</b><span>ticket://policy</span>
+        <b>Prompt</b><span>incident-review</span>
+        <b>Tool</b><span>tickets.create</span>
+      </div>
+      <ArrowDown />
+      <div className="mcp-line">
+        <div data-mcp-step={1} aria-current={active === 1 ? "step" : undefined}>
+          <b>모델 제안</b><span>tickets.create</span>
+        </div>
+        <ArrowRight />
+        <div data-mcp-step={2} aria-current={active === 2 ? "step" : undefined}>
+          <b>inputSchema</b><span>인자 형식 확인</span>
+        </div>
+      </div>
+      <ArrowDown />
+      <div className="mcp-results" data-mcp-step={3} aria-current={active === 3 ? "step" : undefined}>
+        <b>성공</b><span>complete</span>
+        <b>추가 입력</b><span>input_required</span>
+        <b>업무 오류</b><span>tool error</span>
+      </div>
+    </>
+  );
 }
 
-function Box({ x, y, w, h, title, detail, active = false }: { x: number; y: number; w: number; h: number; title: string; detail: string; active?: boolean }) {
-  return <g><rect x={x} y={y} width={w} height={h} rx="8" fill={active ? "color-mix(in srgb, var(--primary) 9%, var(--background))" : "var(--background)"} stroke={active ? accent : border} strokeWidth="1.2" /><text x={x + 14} y={y + 25} className="fill-foreground text-[12px] font-bold">{title}</text><text x={x + 14} y={y + 45} className="fill-muted-foreground text-[9px]">{detail}</text></g>;
+function TransportDiagram({ active }: Phase) {
+  return (
+    <>
+      <div data-mcp-step={0} aria-current={active === 0 ? "step" : undefined}>
+        <b>JSON-RPC · tools/call</b><span>tickets.create · 작업 ID …42</span>
+      </div>
+      <div className="mcp-fork" aria-hidden="true"><span>또는</span></div>
+      <div className="mcp-lanes" role="group" aria-label="stdio 또는 HTTP POST 중 한 경로">
+        <div data-mcp-step={1} aria-current={active === 1 ? "step" : undefined}>
+          <b>stdio</b><span>stdin → stdout</span><span>로그는 stderr</span>
+        </div>
+        <div data-mcp-step={2} aria-current={active === 2 ? "step" : undefined}>
+          <b>HTTP POST</b><span>/mcp</span><span>JSON 또는 요청별 SSE</span>
+        </div>
+      </div>
+      <div className="mcp-lifetime" data-mcp-step={3} aria-current={active === 3 ? "step" : undefined}>
+        <span>응답 종료</span><span>요청 취소</span><span>장기 구독</span>
+        <b>티켓 생성 여부는 영수증으로 확인</b>
+      </div>
+    </>
+  );
 }
 
-function CoreDiagram({ active, mobile }: { active: number; mobile: boolean }) {
-  const viewBoxes = ["0 18 190 224", "155 18 210 224", "315 18 260 224", "560 18 160 224"];
-  return <svg viewBox={mobile ? viewBoxes[active] : "0 0 720 260"} role="img" aria-label={FLOWS.core.labels[active]} className={mobile ? "mx-auto block h-[12.5rem] w-auto max-w-full" : "block h-auto w-full"}>
-    <Box x={20} y={76} w={140} h={94} title="사용자 · Host" detail="대화 · 승인 정책" active={active === 0} />
-    <Box x={205} y={76} w={120} h={94} title="MCP Client" detail="한 server 연결" active={active === 1} />
-    <Box x={370} y={52} w={170} h={142} title="JSON-RPC request" detail="tools/call" active={active === 2} />
-    <text x="385" y="105" className="fill-muted-foreground text-[9px]">version 2026-07-28</text><text x="385" y="124" className="fill-muted-foreground text-[9px]">client capabilities</text><text x="385" y="143" className="fill-muted-foreground text-[9px]">tickets.create · args</text>
-    <Box x={585} y={76} w={115} h={94} title={active === 3 ? "complete result" : "Ticket Server"} detail={active === 3 ? "ticketId 91" : "권한 · 실행"} active={active === 3} />
-    <Arrow x1={162} y1={123} x2={201} y2={123} id="mcp-core-a" active={active >= 1} /><Arrow x1={327} y1={123} x2={366} y2={123} id="mcp-core-b" active={active >= 2} /><Arrow x1={542} y1={123} x2={581} y2={123} id="mcp-core-c" active={active >= 3} />
-    <circle cx={[82, 265, 455, 642][active]} cy="218" r="5" fill={accent} />
-    <text x="360" y="245" textAnchor="middle" className="fill-muted-foreground text-[9px]">Host 판단 → client 교환 → 요청 자체 설명 → server result</text>
-  </svg>;
+function OperationDiagram({ active }: Phase) {
+  return (
+    <>
+      <div className="mcp-line">
+        <div data-mcp-step={0} aria-current={active === 0 ? "step" : undefined}>
+          <b>모델 제안</b><span>tickets.create</span>
+        </div>
+        <ArrowRight />
+        <div data-mcp-step={1} aria-current={active === 1 ? "step" : undefined}>
+          <b>승인과 권한</b><span>tenant7 · PAY</span>
+        </div>
+      </div>
+      <ArrowDown />
+      <div data-mcp-step={2} aria-current={active === 2 ? "step" : undefined} className="mcp-receipt">
+        <b>Ticket API</b><span>티켓 91 생성</span>
+        <span>create-ticket:tenant7:request42</span>
+      </div>
+      <div className="mcp-retry"><CornerDownRight />응답이 없으면 같은 작업 ID로 조회</div>
+      <div data-mcp-step={3} aria-current={active === 3 ? "step" : undefined} className="mcp-receipt">
+        <b>기존 영수증</b><span>ticketId 91</span>
+        <span>요청 2회 · 생성 1건</span>
+      </div>
+    </>
+  );
 }
 
-function PrimitiveDiagram({ active, mobile }: { active: number; mobile: boolean }) {
-  const viewBoxes = ["0 0 225 260", "220 0 215 260", "425 0 220 260", "555 0 165 260"];
-  return <svg viewBox={mobile ? viewBoxes[active] : "0 0 720 270"} role="img" aria-label={FLOWS.primitives.labels[active]} className={mobile ? "mx-auto block h-[12.5rem] w-auto max-w-full" : "block h-auto w-full"}>
-    {[{ y: 38, t: "Tool", d: "tickets.create" }, { y: 102, t: "Resource", d: "ticket://policy" }, { y: 166, t: "Prompt", d: "incident-review" }].map((item, index) => <Box key={item.t} x={18} y={item.y} w={188} h={52} title={item.t} detail={item.d} active={active === 0 || (active === 1 && index === 0)} />)}
-    <Arrow x1={210} y1={64} x2={266} y2={64} id="mcp-primitive-a" active={active >= 1} />
-    <Box x={270} y={31} w={150} h={72} title="모델의 제안" detail="tickets.create" active={active === 1} />
-    <Arrow x1={423} y1={67} x2={468} y2={67} id="mcp-primitive-b" active={active >= 2} />
-    <g><path d="M476 29h119l31 72-31 72H476l-31-72z" fill={active === 2 ? "color-mix(in srgb, var(--primary) 9%, var(--background))" : "var(--background)"} stroke={active === 2 ? accent : border} strokeWidth="1.2" /><text x="535" y="76" textAnchor="middle" className="fill-foreground text-[11px] font-bold">inputSchema</text><text x="535" y="97" textAnchor="middle" className="fill-muted-foreground text-[9px]">project · title</text><text x="535" y="114" textAnchor="middle" className="fill-muted-foreground text-[9px]">operationId</text><text x="535" y="145" textAnchor="middle" className="fill-muted-foreground text-[9px]">형식 ✓ · 권한은 별도</text></g>
-    <Arrow x1={629} y1={101} x2={658} y2={101} id="mcp-primitive-c" active={active >= 3} />
-    <g opacity={active === 3 ? 1 : 0.48}><path d="M663 39h45v134h-45z" fill="var(--background)" stroke={active === 3 ? accent : border} /><text x="685" y="61" textAnchor="middle" className="fill-foreground text-[8px] font-bold">RESULT</text>{["complete", "input", "error"].map((t, i) => <text key={t} x="685" y={89 + i * 25} textAnchor="middle" className="fill-muted-foreground text-[7px]">{t}</text>)}</g>
-    <text x="360" y="252" textAnchor="middle" className="fill-muted-foreground text-[9px]">기능 종류 → 실행 후보 → 구조 검증 → 명시적 결과 상태</text>
-  </svg>;
-}
-
-function TransportDiagram({ active, mobile }: { active: number; mobile: boolean }) {
-  const viewBoxes = ["0 0 215 260", "265 0 205 260", "265 70 205 190", "475 0 245 260"];
-  return <svg viewBox={mobile ? viewBoxes[active] : "0 0 720 270"} role="img" aria-label={FLOWS.transport.labels[active]} className={mobile ? "mx-auto block h-[12.5rem] w-auto max-w-full" : "block h-auto w-full"}>
-    <Box x={18} y={72} w={175} h={112} title="JSON-RPC body" detail="tools/call" active={active === 0} /><text x="32" y="128" className="fill-muted-foreground text-[9px]">name: tickets.create</text><text x="32" y="147" className="fill-muted-foreground text-[9px]">operationId: …42</text>
-    <path d="M196 126h44" stroke={line} /><circle cx="254" cy="126" r="17" fill="var(--background)" stroke={border} /><text x="254" y="130" textAnchor="middle" className="fill-foreground text-[9px] font-bold">OR</text>
-    <g opacity={active === 1 ? 1 : 0.5}><Box x={292} y={29} w={155} h={86} title="stdio" detail="child process" active={active === 1} /><text x="306" y="93" className="fill-muted-foreground text-[8px]">stdin → stdout · log=stderr</text></g>
-    <g opacity={active >= 2 ? 1 : 0.5}><Box x={292} y={144} w={155} h={86} title="HTTP POST /mcp" detail="JSON 또는 SSE" active={active === 2} /><text x="306" y="208" className="fill-muted-foreground text-[8px]">version · method · name headers</text></g>
-    <Arrow x1={271} y1={116} x2={288} y2={82} id="mcp-transport-a" active={active === 1} /><Arrow x1={271} y1={137} x2={288} y2={177} id="mcp-transport-b" active={active >= 2} />
-    <g opacity={active === 3 ? 1 : 0.47}><path d="M497 31h202v198H497z" fill="var(--background)" stroke={active === 3 ? accent : border} strokeWidth="1.2" /><text x="515" y="58" className="fill-foreground text-[11px] font-bold">서로 다른 수명</text>{[[88,"요청 응답","JSON · request SSE"],[126,"취소","notification · stream close"],[164,"구독","subscriptions/listen"],[202,"업무 효과","ticket receipt로 확인"]].map(([y,t,d]) => <g key={String(t)}><text x="515" y={Number(y)} className="fill-primary text-[8px] font-bold">{t}</text><text x="580" y={Number(y)} className="fill-muted-foreground text-[8px]">{d}</text></g>)}</g>
-  </svg>;
-}
-
-function OperationsDiagram({ active, mobile }: { active: number; mobile: boolean }) {
-  const viewBoxes = ["0 0 185 260", "175 0 215 260", "395 0 175 260", "395 25 325 230"];
-  return <svg viewBox={mobile ? viewBoxes[active] : "0 0 720 270"} role="img" aria-label={FLOWS.operations.labels[active]} className={mobile ? "mx-auto block h-[12.5rem] w-auto max-w-full" : "block h-auto w-full"}>
-    <Box x={18} y={70} w={145} h={92} title="모델 제안" detail="tickets.create" active={active === 0} />
-    <Arrow x1={166} y1={116} x2={207} y2={116} id="mcp-op-a" active={active >= 1} />
-    <g><path d="M216 50h132l30 66-30 66H216l-30-66z" fill={active === 1 ? "color-mix(in srgb, var(--primary) 9%, var(--background))" : "var(--background)"} stroke={active === 1 ? accent : border} strokeWidth="1.2" /><text x="282" y="91" textAnchor="middle" className="fill-foreground text-[11px] font-bold">실행 gate</text><text x="282" y="116" textAnchor="middle" className="fill-muted-foreground text-[8px]">consent · scope · ACL</text><text x="282" y="137" textAnchor="middle" className="fill-muted-foreground text-[8px]">tenant7 · project PAY</text></g>
-    <Arrow x1={381} y1={116} x2={416} y2={116} id="mcp-op-b" active={active >= 2} />
-    <Box x={420} y={70} w={132} h={92} title="Ticket API" detail="ticketId 91" active={active === 2} /><text x="433" y="144" className="fill-muted-foreground text-[8px]">effect count = 1</text>
-    <Arrow x1={555} y1={116} x2={590} y2={116} id="mcp-op-c" active={active >= 3} />
-    <g opacity={active === 3 ? 1 : 0.48}><path d="M596 45h108v142H596z" fill="var(--background)" stroke={active === 3 ? accent : border} strokeWidth="1.2" /><text x="650" y="70" textAnchor="middle" className="fill-foreground text-[10px] font-bold">RECEIPT</text><text x="609" y="96" className="fill-muted-foreground text-[8px]">op: …42</text><text x="609" y="116" className="fill-muted-foreground text-[8px]">ticket: 91</text><text x="609" y="136" className="fill-muted-foreground text-[8px]">status: created</text><text x="609" y="156" className="fill-muted-foreground text-[8px]">attempts: 2</text><text x="609" y="176" className="fill-primary text-[8px] font-bold">effects: 1</text></g>
-    {active === 3 && <Arrow x1={646} y1={205} x2={475} y2={205} id="mcp-op-reconcile" active dashed />}
-    <text x="475" y="228" textAnchor="middle" className="fill-muted-foreground text-[8px]">timeout 뒤 새 effect 전에 기존 receipt 조회</text>
-  </svg>;
-}
-
-const DIAGRAMS: Record<Mode, (props: { active: number; mobile: boolean }) => ReactNode> = { core: CoreDiagram, primitives: PrimitiveDiagram, transport: TransportDiagram, operations: OperationsDiagram };
+const DIAGRAMS = { core: CoreDiagram, primitives: PrimitiveDiagram, transport: TransportDiagram, operations: OperationDiagram };
 
 export default function McpLearningFlowViz({ mode }: { mode: Mode }) {
   const flow = FLOWS[mode];
   const controls = useAnimatedScenes(flow.labels.length, 6200, { playbackId: flow.id });
-  const mobile = useMobileDiagram();
   const Diagram = DIAGRAMS[mode];
-  return <VizFrame eyebrow={flow.eyebrow} title={flow.title} description={flow.description} className="my-8">
-    <div id={flow.id} data-viz-canvas data-viz-scene={flow.id} data-story-index={controls.active} tabIndex={0} onKeyDown={controls.onKeyDown} className="flex h-[min(32rem,calc(100svh-15rem))] min-h-[27rem] min-w-0 flex-col overflow-y-auto border-y border-border/70 bg-background px-4 py-5 outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-6">
-      <div data-viz-live-only className="flex min-h-0 flex-1 flex-col justify-center">
-        <p className="text-[11px] font-black text-primary">장면 {String(controls.active + 1).padStart(2, "0")}</p><h3 className="mt-2 text-lg font-bold leading-7">{flow.labels[controls.active]}</h3>
-        <div className="mt-4 min-w-0 overflow-hidden"><Diagram active={controls.active} mobile={mobile} /></div>
-        <p className="mt-3 border-l border-primary/50 pl-3 text-[11px] leading-5 text-muted-foreground sm:mt-4 sm:text-sm sm:leading-6">{flow.notes[controls.active]}</p>
+  useLayoutEffect(() => {
+    // 공통 조작부가 맨 위로 돌린 뒤, 짧은 화면에서 가려진 현재 칸만 안쪽으로 올린다.
+    if (controls.controlActive !== undefined) return;
+    const root = document.getElementById(flow.id);
+    const canvas = root?.closest<HTMLElement>("[data-viz-canvas]");
+    const step = root?.querySelector('[aria-current="step"]')?.getBoundingClientRect();
+    const bar = root?.querySelector("[data-viz-controls]")?.getBoundingClientRect();
+    if (!canvas || !step || !bar || step.bottom <= bar.top) return;
+    const end = controls.active === flow.labels.length - 1
+      ? root?.querySelector(".mcp-ticket-notes")?.getBoundingClientRect().bottom ?? step.bottom
+      : step.bottom;
+    const top = canvas.getBoundingClientRect().top;
+    const gap = Math.max(0, Math.min(8, (bar.top - top - step.height) / 2));
+    canvas.scrollTop += Math.max(0, Math.min(step.top - top - gap, end - bar.top + gap));
+  }, [controls.active, controls.controlActive, flow.id, flow.labels.length]);
+  return (
+    <VizFrame eyebrow={flow.eyebrow} title={flow.title} description={flow.description}
+      className="my-8 viz-room-for-steps" canvasClassName="sm:p-4">
+      <div id={flow.id} data-viz-scene={flow.id} data-story-index={controls.active} tabIndex={0}
+        role="group" aria-label={flow.title} aria-describedby={`${flow.id}-heading`}
+        onKeyDown={controls.onKeyDown} className="mcp-ticket focus-visible:outline-2 focus-visible:outline-ring">
+        <div data-viz-live-only className="mcp-ticket-stage">
+          <div className="mcp-ticket-heading" id={`${flow.id}-heading`}>
+            <span>{String(controls.active + 1).padStart(2, "0")} / {String(flow.labels.length).padStart(2, "0")}</span>
+            <h3 data-toc-ignore>{flow.labels[controls.active]}</h3>
+          </div>
+          <div data-mcp-diagram={mode}>
+            <Diagram active={controls.active} />
+          </div>
+          {/* 설명 길이가 달라도 장면을 넘길 때 재생 버튼이 움직이지 않는다. */}
+          <div className="mcp-ticket-notes">
+            {flow.notes.map((note, index) => (
+              <p key={note} aria-hidden={index !== controls.active}>{note}</p>
+            ))}
+          </div>
+        </div>
+        <AnimatedSceneControls labels={flow.labels} {...controls} />
+        <ol className="static-reading-only mt-4 space-y-3 text-sm leading-6">
+          {flow.labels.map((label, index) => (
+            <li key={label}>
+              <strong>{String(index + 1).padStart(2, "0")} · {label}</strong>
+              <span className="mt-1 block text-muted-foreground">
+                {flow.notes[index]} {STATIC_DETAILS[mode]?.[index]}
+              </span>
+            </li>
+          ))}
+        </ol>
       </div>
-      <AnimatedSceneControls labels={flow.labels} {...controls} />
-      <ol className="static-reading-only mt-4 space-y-3 text-sm leading-6">{flow.labels.map((label, index) => <li key={label}><strong>{String(index + 1).padStart(2, "0")} · {label}</strong><span className="mt-1 block text-muted-foreground">{flow.notes[index]}</span></li>)}</ol>
-    </div>
-  </VizFrame>;
+    </VizFrame>
+  );
 }
