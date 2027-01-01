@@ -1,108 +1,189 @@
-import SceneShell from "./SceneShell";
+import { useLayoutEffect, useRef } from "react";
+import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
+import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
+import VizFrame from "@/components/viz/VizFrame";
+import "./RollingBufferViz.css";
 
-/**
- * 본문 대응: #window AlgorithmBlock — rolling-buffer KV cache. idx = i mod W, valid = min(i+1, W).
- * 실제 W=4096 을 W=4 로 줄였다(가정). i=1: slot 1, valid 2 · i=3: 가득 · i=4: slot 0 에 덮어써 token 0 사라짐 · i=6: slot 2.
- */
-const BUF = 4;
-const STREAM = 8;
+// #window. 현재 토큰까지 W개다. 한 칸에는 같은 위치의 키와 값을 함께 쓴다.
+const W = 4;
+const notes = [
+  "토큰 0의 키와 값을 0번 칸에 쓴다. 아직 한 개만 읽는다.",
+  "1번 칸을 채운다. 토큰 0부터 현재 토큰 1까지 읽는다.",
+  "2번 칸을 채운다. 마지막 칸은 아직 비어 있다.",
+  "3번 칸까지 쓰면 네 칸이 찬다. 다음에는 0번 칸으로 돌아간다.",
+  "토큰 4가 0번 칸을 덮어쓴다. 다른 세 칸은 그대로다.",
+  "1번 칸에 토큰 1 대신 5를 쓴다. 이제 토큰 2부터 읽는다.",
+  "2번 칸에 6을 쓴다. 시간순으로 읽으려면 토큰 3이 든 3번 칸에서 시작한다.",
+];
 
-const SCENES = [
-  { label: "i = 1", summary: "1 mod 4 = 1 · valid 2", i: 1, note: "초반에는 buffer가 다 차지 않았다. 위치 1은 slot 1에 쓰이고, 실제로 쓰인 slot 2개(token 0·1)만 본다." },
-  { label: "i = 3", summary: "3 mod 4 = 3 · 가득 참", i: 3, note: "token 0~3이 slot 0~3을 채웠고, 여기서부터 buffer는 더 커지지 않는다." },
-  { label: "i = 4", summary: "4 mod 4 = 0 · token 0 덮어씀", i: 4, note: "위치 4는 slot 0에 그대로 덮어쓴다. shift 없이 token 0의 K·V가 사라지고, query 4는 token 1~4를 본다." },
-  { label: "i = 6", summary: "6 mod 4 = 2 · token 2 덮어씀", i: 6, note: "slot 순서(4, 5, 6, 3)와 위치 순서는 다르지만 j mod 4로 찾아 읽으므로 token 3~6을 본다. 메모리는 계속 slot 4개이다." },
-] as const;
+function writes() {
+  const slots: (number | null)[] = Array(W).fill(null);
+  return notes.map((note, i) => {
+    const index = i % W;
+    slots[index] = i;
+    const valid = Math.min(i + 1, W);
+    const read = Array.from({ length: valid }, (_, offset) => {
+      const slot = (i - valid + 1 + offset) % W;
+      return { slot, token: slots[slot] };
+    });
+    return { i, index, valid, stored: [...slots], read, note };
+  });
+}
 
-const VW = 360;
-const CELL = 34;
-const STREAM_X = (VW - STREAM * CELL - (STREAM - 1) * 6) / 2;
-const sx = (pos: number) => STREAM_X + pos * (CELL + 6);
-const BUF_CELL = 56;
-const BUF_X = (VW - BUF * BUF_CELL - (BUF - 1) * 10) / 2;
-const bx = (slot: number) => BUF_X + slot * (BUF_CELL + 10);
-const STREAM_Y = 26;
-const BUF_Y = 116;
-const VH = 196;
+const steps = writes();
+const labels = steps.map(({ i }) => `토큰 ${i}`);
+const controlLabels = steps.map(({ i }) => `i=${i}`);
+const readings = steps.map(({ i, index, valid, note, stored, read }) => [
+  `${i} mod ${W} = ${index}. ${note}`,
+  `0번부터 3번까지 칸의 상태는 차례로 ${stored.map(n => n ?? "빈칸").join(", ")}이다.`,
+  `읽는 수는 min(${i} + 1, ${W}) = ${valid}개다.`,
+  `칸 번호 ${read.map(pair => pair.slot).join(", ")} 순으로 읽으면 시간순 토큰 번호는 ${read.map(pair => pair.token).join(", ")}이다.`,
+].join(" "));
+
+/** 연속해서 앞으로 갈 때만 한 칸을 덮는다. 이전·건너뛰기는 선택한 시점의 표를 바로 보여 준다. */
+function useWriteMotion(i: number, inProgress: boolean, reduced: boolean) {
+  const stage = useRef<HTMLDivElement>(null);
+  const previous = useRef({ i, inProgress });
+  useLayoutEffect(() => {
+    const root = stage.current;
+    const was = previous.current;
+    previous.current = { i, inProgress };
+    if (!root?.animate || reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const forward = i === was.i + 1 || (i === 0 && was.i === steps.length - 1 && inProgress);
+    // 재생을 누른 칸에 이미 적힌 값은 지우지 않고 읽는 순서만 다시 짚는다.
+    if (!forward && !(inProgress && !was.inProgress && i === was.i)) return;
+
+    const effects: Animation[] = [];
+    const pace = inProgress ? 1 : .5;
+    const run = (selector: string, frames: Keyframe[], delay: number, duration: number) => {
+      root.querySelectorAll<HTMLElement | SVGElement>(selector).forEach(node => {
+        effects.push(node.animate(frames, { delay: delay * pace, duration: duration * pace, fill: "backwards", easing: "ease-out" }));
+      });
+    };
+    const appear = [{ opacity: 0 }, { opacity: 1 }];
+    const enter = [{ opacity: 0, transform: "translateY(-.35em)" }, { opacity: 1, transform: "none" }];
+    if (forward) {
+      run("[data-incoming]", enter, 0, 250);
+      run("[data-remainder]", appear, 230, 230);
+      run("[data-route]", [{ clipPath: "inset(0 0 100%)" }, { clipPath: "inset(0)" }], 440, 390);
+      run("[data-tip]", appear, 770, 100);
+      run("[data-before]", [{ visibility: "visible", opacity: 1 }, { visibility: "visible", opacity: 0 }], 860, 140);
+      run("[data-cross]", appear, 940, 180);
+      run("[data-write]", enter, 1000, 300);
+      run("[data-result]", appear, 1230, 240);
+    }
+    // 아래 줄의 숫자는 읽는 순서다. 저장된 키와 값은 제자리에 남아 있다.
+    for (const [order, pair] of steps[i].read.entries()) {
+      const start = (forward ? 1430 : 480) + order * 480;
+      const target = `[data-read="${pair.slot}"]`;
+      if (forward && (i >= W || pair.token === i)) run(target, appear, start + 130, 200);
+      run(`[data-store="${pair.slot}"], ${target}`, [
+        { backgroundColor: "transparent" },
+        { backgroundColor: "#aed8ff", offset: .2 },
+        { backgroundColor: "#aed8ff", offset: .76 },
+        { backgroundColor: "transparent" },
+      ], start, 480);
+    }
+    return () => effects.forEach(effect => effect.cancel());
+  }, [i, inProgress, reduced]);
+  return stage;
+}
+
+function Board({ i }: { i: number }) {
+  const { index, valid, stored, read } = steps[i];
+  const before = steps[i - 1];
+  // 같은 폭에 위쪽은 일곱 칸, 아래쪽은 네 칸을 둔다. 두 줄의 칸 중심을 잇는다.
+  const from = (i + .5) * 280 / steps.length;
+  const to = (index + .5) * 280 / W;
+  return (
+    <div className="rb-board" aria-hidden="true">
+      <div className="rb-row">
+        <span>도착순</span>
+        <div className="rb-stream">
+          {steps.map(({ i: n }) => (
+            <b key={n} data-incoming={n === i || undefined} data-expired={n <= i - valid || undefined}>
+              {n <= i ? n : "·"}
+              {n <= i - valid && <i data-cross={n === i - W || undefined} />}
+            </b>
+          ))}
+        </div>
+      </div>
+      <div className="rb-row">
+        <svg data-route className="rb-wire" viewBox="0 0 280 22" preserveAspectRatio="none">
+          <path d={`M${from} 0 V3 L${to} 15 V20`} />
+          <path data-tip d={`M${to - 5} 15 L${to} 20 L${to + 5} 15`} />
+        </svg>
+      </div>
+      <div className="rb-row">
+        <span>저장 칸</span>
+        {stored.map((token, slot) => (
+          <div key={slot} className="rb-cell" data-store={slot} data-empty={token === null || undefined} data-target={slot === index || undefined}>
+            <span>{slot}번</span>
+            <b>
+              {slot === index && <span data-before>{before?.stored[slot] ?? "빈칸"}</span>}
+              <span data-write={slot === index || undefined}>{token ?? "빈칸"}</span>
+            </b>
+          </div>
+        ))}
+        <span>토큰</span>
+      </div>
+      <div className="rb-row rb-reading">
+        <span>읽는 칸</span>
+        {stored.map((_, order) => {
+          const pair = read[order];
+          const old = before?.read[order];
+          return (
+            <div key={order} className="rb-cell" data-empty={!pair || undefined}>
+              {old && old.slot !== pair?.slot && (
+                <div data-before><span>{old.slot}번</span><b>{old.token}</b></div>
+              )}
+              <div data-read={pair?.slot}>
+                <span>{pair ? `${pair.slot}번` : "·"}</span>
+                <b>{pair?.token ?? "·"}</b>
+              </div>
+            </div>
+          );
+        })}
+        <span>시간순</span>
+      </div>
+    </div>
+  );
+}
 
 export default function RollingBufferViz() {
+  const scenes = useAnimatedScenes(steps.length, 5100, { loop: false, scenesStacked: true, pauseWithinScene: true });
+  const { active, inProgress, reducedMotion } = scenes;
+  const { i, index, valid } = steps[active];
+  const stage = useWriteMotion(active, inProgress, reducedMotion);
+
   return (
-    <SceneShell
-      eyebrow="Rolling-buffer KV cache"
-      title="위치 i는 i mod W번 slot에 덮어쓰고, buffer 크기는 W로 고정된다"
-      description="위 줄은 지금까지 들어온 token 위치, 아래 칸은 KV를 담는 순환 buffer의 slot이다. 실제 W=4,096을 W=4로 줄였다(가정)."
-      ariaLabel="W=4 rolling buffer 에서 위치 i 가 i mod 4 slot 에 덮어써지는 모습"
-      scenes={SCENES}
-      render={(active) => {
-        const i = SCENES[active].i;
-        const idx = i % BUF;
-        const valid = Math.min(i + 1, BUF);
-        const slots = Array.from({ length: BUF }, (_, slot) => {
-          const latest = Math.floor((i - slot) / BUF) * BUF + slot;
-          return slot <= i ? latest : null;
-        });
-        return (
-          <svg viewBox={`0 0 ${VW} ${VH}`} className="mx-auto h-auto w-full max-w-[440px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-            <text x={sx(0)} y={STREAM_Y - 8} fontSize={11} fill="#64748b">token 위치</text>
-            {Array.from({ length: STREAM }, (_, pos) => {
-              const future = pos > i;
-              const seen = !future && pos > i - valid;
-              const dropped = !future && !seen;
-              const current = pos === i;
-              return (
-                <g key={pos}>
-                  <rect
-                    x={sx(pos)}
-                    y={STREAM_Y}
-                    width={CELL}
-                    height={28}
-                    rx={4}
-                    fill={seen ? "#2563eb" : "none"}
-                    fillOpacity={seen ? 0.2 : 0}
-                    stroke={current ? "#d97706" : seen ? "#2563eb" : "#cbd5e1"}
-                    strokeWidth={current ? 1.25 : 1}
-                    strokeDasharray={future ? "3 3" : undefined}
-                  />
-                  <text x={sx(pos) + CELL / 2} y={STREAM_Y + 18} textAnchor="middle" fontSize={11} fontWeight={current ? 700 : 400} fill={future || dropped ? "#94a3b8" : "#1e293b"} textDecoration={dropped ? "line-through" : undefined}>
-                    {pos}
-                  </text>
-                  {dropped && (
-                    <text x={sx(pos) + CELL / 2} y={STREAM_Y + 42} textAnchor="middle" fontSize={10} fill="#94a3b8">사라짐</text>
-                  )}
-                </g>
-              );
-            })}
-            <line x1={sx(i) + CELL / 2} y1={STREAM_Y + 30} x2={bx(idx) + BUF_CELL / 2} y2={BUF_Y - 4} stroke="#d97706" strokeWidth={1.25} />
-            <path d={`M ${bx(idx) + BUF_CELL / 2 - 4} ${BUF_Y - 9} L ${bx(idx) + BUF_CELL / 2} ${BUF_Y - 3} L ${bx(idx) + BUF_CELL / 2 + 4} ${BUF_Y - 9}`} fill="none" stroke="#d97706" strokeWidth={1.25} />
-            {slots.map((token, slot) => {
-              const written = slot === idx;
-              return (
-                <g key={slot}>
-                  <rect
-                    x={bx(slot)}
-                    y={BUF_Y}
-                    width={BUF_CELL}
-                    height={40}
-                    rx={6}
-                    fill={written ? "#d97706" : token === null ? "none" : "#2563eb"}
-                    fillOpacity={written ? 0.2 : token === null ? 0 : 0.12}
-                    stroke={written ? "#d97706" : token === null ? "#cbd5e1" : "#2563eb"}
-                    strokeWidth={written ? 1.25 : 1}
-                    strokeDasharray={token === null ? "3 3" : undefined}
-                  />
-                  <text x={bx(slot) + BUF_CELL / 2} y={BUF_Y + 25} textAnchor="middle" fontSize={12} fontWeight={700} fill={token === null ? "#94a3b8" : "#1e293b"}>
-                    {token === null ? "빈칸" : `K·V ${token}`}
-                  </text>
-                  <text x={bx(slot) + BUF_CELL / 2} y={BUF_Y + 54} textAnchor="middle" fontSize={11} fill="#64748b">slot {slot}</text>
-                </g>
-              );
-            })}
-            <text x={VW / 2} y={VH - 6} textAnchor="middle" fontSize={11} fill="#334155">
-              idx = {i} mod 4 = {idx} · valid = min({i + 1}, 4) = {valid} · buffer 4 칸 고정
-            </text>
-          </svg>
-        );
-      }}
-    />
+    <VizFrame
+      eyebrow="순환 버퍼"
+      title="네 칸이 차면 어디에 쓸까?"
+      description="한 칸에 토큰 하나의 키와 값(K·V)을 넣는다. 4,096칸을 4칸으로 줄인 예다(가정). 현재 토큰을 포함해 최근 네 개까지만 읽는다."
+      className="rolling-buffer viz-room-for-steps" canvasClassName="px-3 pt-2 sm:px-5"
+    >
+      <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group"
+        aria-label="순환 버퍼 네 칸에 토큰 0부터 6까지 차례로 쓰고 시간순으로 읽는 과정"
+        onKeyDown={scenes.onKeyDown} className="rb-stage focus-visible:outline-2 focus-visible:outline-ring">
+        <div data-viz-live-only className="rb-live" ref={stage}>
+          <div className="rb-heading" aria-hidden="true">
+            <strong>새 토큰 {i}</strong>
+            <span>{i} mod {W} <b data-remainder>= {index}</b></span>
+          </div>
+          <Board i={i} />
+          <div className="rb-explain" aria-hidden="true">
+            <div className="rb-count">읽는 수 <b>min({i} + 1, {W}) <span data-result>= {valid}개</span></b></div>
+            <StableSceneStack active={active} scenes={steps.map(step => (
+              <p key={step.i} data-result={step.i === active || undefined}>{step.note}</p>
+            ))} />
+          </div>
+          <p className="sr-only" role="status" aria-atomic="true">{readings[active]}</p>
+        </div>
+        <AnimatedSceneControls {...scenes} labels={labels} controlLabels={controlLabels} className="rb-controls" />
+        <StaticSceneList labels={labels} notes={readings} />
+      </div>
+    </VizFrame>
   );
 }

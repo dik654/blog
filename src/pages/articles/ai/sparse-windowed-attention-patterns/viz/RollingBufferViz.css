@@ -1,0 +1,177 @@
+/* 저장 칸과 읽는 칸을 같은 너비로 맞춘다. 바뀌는 값은 이전 값 위에 한 번만 쓴다. */
+#root figure.rolling-buffer[data-viz="modern"] {
+  margin-top: .45rem;
+  max-height: min(36rem, calc(100svh - 5rem)) !important;
+}
+#root #rolling-buffer:has(+ .rolling-buffer) { margin-bottom: .45rem; }
+#root figure.rolling-buffer > [data-viz-canvas] { min-height: min(17rem, 45svh) !important; }
+@media screen and (orientation: portrait) and (width < 40rem) {
+  #root #rolling-buffer:has(+ .rolling-buffer) { font-size: 1rem; line-height: 1.25; }
+  #root figure.rolling-buffer[data-viz="modern"] { max-height: min(29rem, calc(100svh - 7rem)) !important; }
+  #root .rolling-buffer [data-viz-mobile-controls] { margin-top: 0; padding-top: 0; }
+}
+#root .rolling-buffer > figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .75rem;
+  margin-bottom: .55rem;
+}
+#root .rolling-buffer > figcaption h3 { margin: 0; }
+#root .rolling-buffer > figcaption p:last-child {
+  flex-basis: 100%;
+  line-height: 1.4;
+  margin-top: .25rem;
+}
+#root .rolling-buffer[data-viz-mobile-frame] > figcaption { margin-bottom: .25rem; }
+#root .rolling-buffer[data-viz-mobile-frame] > figcaption p { display: none; }
+#root .rolling-buffer[data-viz-mobile-frame] > [data-viz-canvas] { padding: .3rem .6rem 0; }
+html.js-enabled .rolling-buffer > [data-viz-canvas] { container: rb-space / size; }
+.rb-stage {
+  --rb-ink: #0e578c;
+  --rb-fill: #e1f1fc;
+  --rb-rule: #b5c5d1;
+  color: #17354a;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+#root .rolling-buffer .rb-live {
+  margin: auto;
+  display: grid;
+  width: min(100%, 32rem);
+  flex: none;
+  gap: .85rem;
+  padding-block: .35rem .65rem;
+  font-size: clamp(.86rem, 4cqi, 1.02rem);
+  line-height: 1.4;
+}
+.rb-heading, .rb-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: .3em;
+}
+.rb-heading { font-size: 1.08em; font-weight: 650; }
+.rb-heading strong, .rb-count b, .rb-wire { color: var(--rb-ink); }
+.rb-count { margin-bottom: .3em; }
+.rb-explain p { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.rb-board {
+  --cell: 2.1em;
+  --slot: 1.55em;
+  text-align: center;
+}
+.rb-row {
+  display: grid;
+  grid-template-columns: 3.7em repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+.rb-row > span:first-child { grid-area: 1 / 1; }
+.rb-row > span:last-child { grid-area: 2 / 1; }
+.rb-row > span {
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.rb-stream, .rb-wire { grid-column: 2 / -1; }
+.rb-stream {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: center;
+}
+.rb-stream b {
+  position: relative;
+  width: min(100%, 1.75em);
+  justify-self: center;
+  line-height: 1.6;
+}
+.rb-stream [data-expired] { color: #596979; font-weight: 500; }
+.rb-stream i {
+  position: absolute;
+  border-top: 1px solid;
+  inset: 50% 13% auto;
+  transform: rotate(-31deg);
+}
+.rb-stream [data-incoming] {
+  background: var(--rb-ink);
+  color: white;
+  border-radius: .25em;
+}
+.rb-wire { display: block; height: 1.35em; width: 100%; }
+.rb-wire path { fill: none; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.rb-row:has(> .rb-cell) { grid-template-rows: var(--slot) var(--cell); }
+.rb-cell {
+  grid-row: 1 / span 2;
+  position: relative;
+  margin-inline: .28em;
+  min-width: 0;
+}
+.rb-cell > div, .rb-cell > span, .rb-cell > b, .rb-cell > div > * { display: block; }
+.rb-cell > span, .rb-cell > div > span { line-height: var(--slot); }
+.rb-cell b {
+  position: relative;
+  border: 1px solid var(--rb-rule);
+  line-height: calc(var(--cell) - 2px);
+}
+.rb-cell b > span { display: block; }
+.rb-cell [data-before] { position: absolute; inset: 0; visibility: hidden; }
+.rb-cell[data-empty] b { border-style: dashed; color: #526677; font-weight: 500; }
+.rb-cell[data-target] { color: var(--rb-ink); font-weight: 700; }
+.rb-cell[data-target] b { border-color: currentColor; background: var(--rb-fill); }
+.rb-reading {
+  margin-top: .64em;
+  padding-top: .48em;
+  border-top: 1px solid var(--rb-rule);
+}
+.rb-reading .rb-cell b { border-color: transparent; }
+.rb-reading .rb-cell:has(+ .rb-cell:not([data-empty]))::after {
+  content: "";
+  position: absolute;
+  width: .35em;
+  height: .35em;
+  right: -.35em;
+  bottom: calc(var(--cell) / 2);
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: translateY(50%) rotate(45deg);
+}
+#root .rolling-buffer .rb-controls {
+  min-height: 0;
+  padding-block: .35rem;
+}
+#root .rolling-buffer .rb-controls::before { display: none; }
+.rb-controls [data-viz-desktop-controls] { gap: .22rem; }
+.rb-controls [data-viz-desktop-controls] button {
+  min-width: 0;
+  flex: 1 1 0;
+  padding: .2rem .12rem;
+  line-height: 1.3;
+}
+.rb-controls [data-viz-desktop-controls] + p { margin-top: .4rem; }
+.rb-controls [data-viz-mobile-controls] { margin-top: 0; }
+
+/* 짧은 화면에서는 왼쪽에 네 칸을, 오른쪽에 계산을 둔다. 휴대폰은 계산 아래에서 넘긴다. */
+@container rb-space (max-height: 25rem) {
+  #root .rolling-buffer .rb-live { gap: .5rem; padding-block: .2rem .45rem; }
+  .rb-board { --cell: 1.85em; --slot: 1.4em; }
+}
+@container rb-space (max-height: 24rem) and (min-width: 24rem) {
+  #root .rolling-buffer .rb-stage {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    align-content: center;
+    gap: .32rem .9rem;
+  }
+  #root .rolling-buffer .rb-live {
+    display: contents;
+    font-size: clamp(.8rem, 2.9cqi, .98rem);
+    line-height: 1.3;
+  }
+  .rb-heading { grid-area: 1 / 2; font-size: 1em; align-self: end; }
+  .rb-board { grid-area: 1 / 1 / 3 / 2; }
+  .rb-explain { grid-area: 2 / 2; align-self: start; }
+  .rb-controls { grid-area: 3 / 1 / 4 / 3; }
+  .rolling-buffer[data-viz-mobile-frame] .rb-board { grid-area: 1 / 1 / 4 / 2; }
+  #root .rolling-buffer[data-viz-mobile-frame] .rb-controls { grid-area: 3 / 2; padding-block: 0; }
+}

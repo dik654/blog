@@ -69,7 +69,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
 
       <section id="window" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          최근 w개만 보는 슬라이딩 윈도 어텐션도 층을 쌓으면 더 멀리 본다
+          창이 좁아도 층을 쌓으면 멀리 본다
         </h2>
         <ReceptiveFieldStackViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -84,9 +84,10 @@ export default function SparseWindowedAttentionPatternsArticle() {
             이는 정보가 지날 수 있는 거리다. 먼 곳의 사실을 실제로 찾아냈다는 뜻은 아니다.
           </p>
           <p>
-            이 방식으로 세면 길이 32,768에서 8층을 거쳐야 앞까지 닿는다. 한편 아래 순환 버퍼처럼 현재 위치를 합쳐 W칸만 읽으면
-            한 층에서 과거로 닿는 거리는 W−1칸이다. 8층에서 자기 자리까지 포함하면 1+8×4,095=32,761칸이다.
-            두 경우 모두 첫 층부터 먼 정보를 볼 수는 없다. 다음 절에서는 먼 위치를 직접 연결한다.
+            길이 32,768인 문맥의 마지막 위치는 32,767번이다. 한 층에 과거로 4,096칸씩 가면 8층에서 0번까지 닿는다.
+            아래 순환 버퍼처럼 <strong>현재 위치까지 합쳐</strong> 4,096개를 읽으면 한 층에 4,095칸씩만 갈 수 있다.
+            8층을 거쳐 닿는 가장 먼 위치는 32,767 − 8×4,095 = 7번이다. 자기 자리까지 32,761개를 볼 수 있다.
+            0번까지 닿으려면 한 층이 더 필요하다. 다음 절에서는 먼 위치를 한 번에 연결하는 방법을 본다.
           </p>
         </div>
         <ExplainedFormula
@@ -108,6 +109,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
           assumptions={["계산량은 앞부분에 빈칸이 없는 직사각형을 기준으로 비교한다. 인과 마스크에서 실제로 열린 칸 수와 구분한다. 간격을 띄운 창이나 층마다 다른 폭은 별도로 다룬다.", "FLOP은 QK·PV matmul만 세고 global token이나 random key는 다음 절에서 더한다."]}
           interpretation="n=32,768, w=4,096인 직사각형 계산에서는 연산량이 전체 어텐션의 8분의 1이다. Mistral 7B 논문이 보고한 32K의 KV 캐시 절감과 같은 비율이다. 한 층에서 과거로 W=4,096칸까지 닿는다고 두면 8층에서 32,768칸, 32층에서 131,072칸이다."
         />
+        <h3 id="rolling-buffer" className="scroll-mt-20 text-xl font-bold">최근 네 자리를 다시 쓰는 순환 버퍼</h3>
         <RollingBufferViz />
         <AlgorithmBlock
           title="Rolling-buffer KV cache 갱신 (Mistral SWA)"
@@ -143,7 +145,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             10×10 인과 마스크에서 0번을 전역 토큰으로 지정하면 모든 위치가 0번을 볼 수 있다. 0번도 자기 자리만 본다는 규칙은 그대로다.
-            0번 열은 모두 열리지만 0번 행은 첫 칸만 열린다.
+            0번 열은 모두 열리지만 0번 행은 첫 칸만 열린다. 처음 세 행은 이미 0번을 읽는다. 그러므로 3번부터 9번까지 일곱 행에만 한 칸씩 더한다. 창으로 읽던 27칸에 7칸이 늘어 모두 34칸이다.
           </p>
           <p>
             양방향 어텐션에서는 전역 토큰 g개가 모든 위치를 읽고, 다른 위치도 가까운 창과 전역 토큰을 함께 읽을 수 있다.
@@ -188,7 +190,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
             { symbol: "w", name: "Window 폭", description: "앞 절과 같은 local window 크기이다." },
             { symbol: "n", name: "Sequence 길이", description: "attention이 다루는 전체 token 수이다." },
           ]}
-          assumptions={["BigBird의 random key r개는 같은 형태로 (w+g+r)에 더해지지만 이 글은 w와 g만 센다.", "g가 n에 비례해 커지면(예: 모든 문장 시작 token) 선형성이 깨지므로 g는 상수로 취급한다."]}
+          assumptions={["각 행에서 창 안의 키 w개와 창 밖의 전역 키 g개를 모두 읽는 직사각형을 가정한다. 그림에서는 10×(3+1)=40칸에서 첫 두 행의 빈자리 3칸과 0번 키를 두 번 센 3칸을 빼면 34칸이다.", "무작위로 더 고르는 키는 제외한다. 창의 폭과 전역 키 수를 고정하면 계산량은 길이 n에 비례한다. 전역 키 수가 n에 비례해 늘어나면 이 전제가 깨진다."]}
           interpretation="일반 위치 하나에서 w=4,096인 창 밖의 전역 토큰을 g=2개 더 읽으면 (w+g)/w ≈ 1.0005다. 전역 위치 자체가 전체를 읽는 양방향 방식에서는 그 계산도 별도로 더해야 한다. w와 g가 일정하면 이 항을 포함해도 계산량은 n에 비례한다."
         />
         <div id="paper-longformer" className="not-prose my-8 scroll-mt-24">
@@ -219,36 +221,33 @@ export default function SparseWindowedAttentionPatternsArticle() {
 
       <section id="hybrid" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          혼합 어텐션은 가까운 곳을 보는 층과 전체를 보는 층을 나눈다
+          층을 섞으면 얼마나 덜 저장할까?
         </h2>
         <HybridKvTotalViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            Hybrid attention은 한 attention 안에서 window·global mask를 섞지 않고 layer 자체를 두 종류로 나눈다. window만 보는 층이
-            local layer이고, 그 층이 다루는 전체 문맥을 보는 나머지 층이 global layer이다. KV cache 총량은 local layer
-            비율이 높을수록 줄어들고, 원거리 정보는 global layer를 지날 때만 한 번에 전달된다.
+            앞 절에서는 한 층 안에서 0번 열을 더 열었다. 이번에는 층마다 범위를 바꾼다. 첫 그림의 마지막 장면을 다시 보자.
+            최근 창만 보는 층은 27칸을 읽고, 전체 문맥을 보는 층은 55칸을 읽는다. 두 층을 한 번씩 쓰면 총 82칸, 한 층에 평균 41칸이다.
           </p>
           <p>
-            Gemma 2는 이 비율을 1:1로 둔다. layer 하나 걸러 하나가 window=4096인 local이고,
-            나머지는 span=8192인 global layer이다.
+            전체 문맥을 읽는 층에서는 멀리 떨어진 두 위치도 한 번에 연결된다. 이 층이 일정한 비율로 남아 있으면 입력 길이가 늘어날 때 계산량에는 여전히 길이의 제곱에 비례하는 항이 남는다. 최근 창만 보는 층의 비율을 높이면 저장할 키와 값의 총량도 줄어든다.
           </p>
           <p>
-            Gemma 3는 비율을 5:1(local layer 5개당 global layer 1개)로 늘리고 local
-            window도 1024로 좁힌다. 32K 문맥에서 KV cache 오버헤드를 all-global 기준
-            60%에서 15% 미만으로 낮췄다고 보고했다.
+            Gemma 2는 최근 4,096개를 보는 층과 최대 8,192개를 보는 층을 번갈아 쓴다.
+            Gemma 3는 최근 1,024개를 보는 층 다섯 개마다 전체 문맥을 보는 층 하나를 둔다.
+            이미 본 토큰의 키와 값을 보관하는 공간을 KV 캐시라고 한다. 최근 창만 보는 층에서는 창 밖으로 밀려난 토큰의 키와 값을 지울 수 있다.
           </p>
           <p>
-            128K 같은 긴 문맥에서 실제로 그 길이를 통째로 저장하는 layer는 global layer
-            뿐이다.
+            위 그림에서는 층마다 토큰 하나의 키와 값이 차지하는 바이트 수가 같다고 가정했다.
+            30개 층 모두 32,768개를 보관하면 30×32,768 = 983,040칸이 필요하다.
+            다섯 층만 전체를 보관하면 5×32,768 = 163,840칸, 나머지 스물다섯 층은 25×1,024 = 25,600칸이다.
+            합하면 189,440칸이다. 처음에 필요했던 <strong>KV 캐시</strong>를 분모에 놓으면{" "}
+            <code>189,440 / 983,040 ≈ 19.3%</code>다. 저장량을 약 80.7% 줄였다.
           </p>
           <p>
-            이 절감을 산수로 확인해 보자. layer 30개 중 5개가 global(n=32,768), 25개가
-            local(w=1024)인 5:1 구성의 KV 총량은 all-global 대비{" "}
-            <code>(5n+25w)/(30n) ≈ 19.3%</code>, 즉 약 5.2배 절감이다.
-          </p>
-          <p>
-            이는 이 글이 만든 산수 예일 뿐 Gemma 3가 보고한 15% 미만이라는 수치와는 별개이다. 두 계산이 비슷한 자리에 오는 이유는 같다. local layer가 많고
-            window가 좁을수록 global layer 몇 개의 KV만 n에 비례해 남기 때문이다.
+            창을 더 좁히면 15% 아래로도 내려갈까? 전체 문맥을 보관하는 다섯 층이 이미 처음 저장량의 5/30, 약 16.7%를 차지한다.
+            이 조건에서는 창만 줄여서는 15%에 닿을 수 없다. Gemma 3 보고서 그림 5의 ‘15% 미만’은
+            모델과 KV 캐시가 차지하는 추론 메모리를 비교한 별도 실험에서 나왔다.
           </p>
         </div>
         <div id="paper-gemma2" className="not-prose my-8 scroll-mt-24">
@@ -257,9 +256,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
             citeKey={4}
             href="https://arxiv.org/abs/2408.00118"
           >
-            2024년 기술 보고서는 local sliding-window(4096)와 global(span 8192) attention을
-            매 layer 번갈아 쓰는 1:1 구조를 채택했다고 밝혔다. KV cache 절감을 수치로
-            분해해 보고하지는 않았다.
+            표 1과 모델 구조 설명에서 최근 창의 폭을 4,096, 전체 어텐션의 범위를 8,192로 두고 두 종류의 층을 번갈아 쓴다고 설명한다.
           </CitationBlock>
         </div>
         <div id="paper-gemma3" className="not-prose my-8 scroll-mt-24">
@@ -268,10 +265,9 @@ export default function SparseWindowedAttentionPatternsArticle() {
             citeKey={5}
             href="https://arxiv.org/abs/2503.19786"
           >
-            2025년 기술 보고서는 local:global 비율을 5:1로 늘리고 local window를 1024로
-            좁혀, 32K 문맥에서 all-global 대비 KV cache 오버헤드를 60%에서 15% 미만으로
-            낮췄다고 보고했다(논문 Figure 5). global layer만 128K 급 긴 문맥의 실제 길이를
-            저장한다고 명시한다.
+            7쪽 그림 5는 20억 매개변수 모델에 32K 토큰을 넣고 모델과 KV 캐시의 메모리 사용량을 비교한다.
+            보고서는 추가 메모리 부담을 전체 어텐션만 쓸 때 60%, 그림의 ‘1:3 sw=1024’ 조건에서 15% 미만으로 기술한다.
+            그림 6은 최근 창을 쓰는 층과 전체 문맥을 보는 층의 비율을 5:1로 두고 문맥 길이에 따라 KV 캐시 용량이 어떻게 변하는지 보여 준다.
           </CitationBlock>
         </div>
       </section>
@@ -304,7 +300,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
         </div>
         <TermBreakdown
           title="window·sparse·hybrid·NSA가 다르게 고정하는 축"
-          description="네 패턴 모두 O(n²)을 피하지만, 무엇을 상수로 고정하고 무엇을 입력에 맞춰 바꾸는지가 다르다."
+          description="네 방식은 읽을 위치를 고르는 기준이 다르다. 전체 문맥을 읽는 층이 있으면 그 층의 연산량은 길이의 제곱에 비례한다."
           items={[
             { term: "Sliding-window(local) attention", description: "모든 query가 최근 w개 key만 보도록 고정한다.", example: "Mistral 7B, W=4096", boundary: "한 layer만으로는 w 밖 정보를 전혀 보지 못한다." },
             { term: "Global attention", description: "소수 g개 token만 window 없이 전체를 본다.", example: "Longformer의 [CLS]·질문 token", boundary: "g가 n에 비례해 커지면 선형성이 깨진다." },

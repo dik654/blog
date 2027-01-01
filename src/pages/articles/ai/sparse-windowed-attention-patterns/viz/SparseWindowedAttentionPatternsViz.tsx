@@ -30,7 +30,7 @@ const SCENES = [
     label: "Hybrid",
     title: "두 종류의 층",
     result: "창 27칸과 전체 55칸",
-    note: "창만 보는 층과 전체를 보는 층의 비율에 따라 평균 계산량이 달라진다.",
+    note: "이번에는 두 층을 번갈아 쓴다. 두 층에서 27 + 55 = 82칸, 한 층에 평균 41칸을 읽는다.",
   },
 ] as const;
 
@@ -113,8 +113,8 @@ function Explanation({ scene }: { scene: typeof SCENES[number] }) {
 }
 
 export default function SparseWindowedAttentionPatternsViz() {
-  const scenes = useAnimatedScenes(SCENES.length, 5200, { loop: false, scenesStacked: true });
-  const mask = SCENES[scenes.active].label;
+  const scenes = useAnimatedScenes(SCENES.length, 5200, { loop: false, scenesStacked: true, pauseWithinScene: true });
+  const { label: mask, title, result, note } = SCENES[scenes.active];
   return (
     <VizFrame
       eyebrow="어텐션 마스크 · 10×10"
@@ -158,6 +158,9 @@ export default function SparseWindowedAttentionPatternsViz() {
             scenes={SCENES.map(scene => <Explanation key={scene.label} scene={scene} />)}
           />
         </div>
+        <p className="sr-only" role="status" aria-atomic="true" data-viz-live-only>
+          {title}. {result}. {note}
+        </p>
         <AnimatedSceneControls {...scenes} labels={SCENES.map(scene => scene.label)} className="mask-controls" />
         <ol className="static-reading-only space-y-6">
           {SCENES.map(scene => (
