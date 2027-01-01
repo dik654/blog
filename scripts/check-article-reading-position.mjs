@@ -36,7 +36,7 @@ const menu = "#root [data-mobile-sidebar-dialog]";
 const tolerance = 2;
 const runs = [];
 
-async function ready(page, slug, hash = "", restoredTop = null) {
+async function waitForArticle(page, slug, hash = "") {
   await page.waitForURL((u) => u.origin === base.origin && u.pathname.replace(/\/$/, "") === prefix + slug &&
     !u.search && u.hash === hash, { waitUntil: "domcontentloaded" });
   // 주소만 바뀌고 본문이 바뀌지 않은 경우와 정적 사본은 제외한다.
@@ -51,11 +51,19 @@ async function ready(page, slug, hash = "", restoredTop = null) {
     return !body?.querySelector("[data-article-loading]") && first?.id === section &&
       Boolean(first.querySelector("h2")?.getClientRects().length);
   }, { header, section });
+}
+
+async function ready(page, slug, hash = "", restoredTop = null) {
+  await waitForArticle(page, slug, hash);
   if (restoredTop != null) {
     // 휠 입력을 시험할 때는 복원한 위치가 보이는 즉시 조작한다.
     await page.waitForFunction(({ y, tolerance }) => Math.abs(scrollY - y) <= tolerance, { y: restoredTop, tolerance });
     return;
   }
+  await waitForLayout(page);
+}
+
+async function waitForLayout(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
     for (let i = 0; i < 6; i++) await new Promise(requestAnimationFrame);
@@ -314,12 +322,49 @@ async function wheelDuringLoad(page, run) {
     Math.abs(run.interrupted.after.y - target) <= tolerance, "본문이 뜨기 전에 실제 휠로 480px 올리지 못했다.");
 }
 
+// 응답을 풀어도 본문 전송은 끝나지 않았을 수 있다. 헤더와 본문에 합쳐서 15초를 준다.
+async function waitForHeldResponse(page, request) {
+  let timer, onFailure;
+  const deadline = new Promise((_, reject) => {
+    // 응답 도중 연결이 끊기면 response.finished()가 끝나지 않을 수 있다.
+    onFailure = (failed) => {
+      if (failed === request) reject(new Error("보류한 본문의 전송이 중단됐다. " + (failed.failure()?.errorText ?? "")));
+    };
+    page.on("requestfailed", onFailure);
+    timer = setTimeout(() => reject(new Error("보류한 본문을 15초 안에 다 받지 못했다.")), 15_000);
+  });
+  try {
+    const response = await Promise.race([request.response(), deadline]);
+    assert.ok(response, "보류한 본문 요청이 응답 전에 중단됐다.");
+    assert.ok(response.ok(), "보류한 본문 요청이 실패했다. HTTP " + response.status());
+    const error = await Promise.race([response.finished(), deadline]);
+    assert.ok(!error && !request.failure(), "보류한 본문의 전송이 중단됐다.");
+    return response.status();
+  } finally {
+    clearTimeout(timer);
+    page.off("requestfailed", onFailure);
+  }
+}
+
+// 같은 절 ID로 다른 제목을 표시하거나 본문을 숨겨도 레이아웃 상자는 남는다.
+// 새 문서로 먼저 연 글의 첫 절 제목을 기준으로 같은 문서 안에서의 이동과 비교한다.
+async function openingTitle(page) {
+  const title = await page.evaluate(() => {
+    const heading = document.querySelector("#root article [data-article-body] [data-article-content] section[id] h2");
+    return heading?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) ? heading.innerText.trim() : "";
+  });
+  assert.ok(title, "새 글의 첫 절 제목이 보이지 않는다.");
+  return title;
+}
+
 // 브라우저가 짧은 정적 사본을 먼저 그리는 동안 독자가 복원을 취소한 경우다.
 // 네트워크를 흉내 낼 때도 이 글의 본문 청크 하나만 실제 요청에서 기다리게 한다.
 async function interruptedLoad(page, run) {
   await leave(page, run, "document");
+  const title = delayedLink(run.kind) ? await openingTitle(page) : null;
   let release;
   const gate = new Promise(resolve => { release = resolve; });
+  let priorDocument, priorCount;
   assert.ok(run.chunk, "첫 문서의 본문 파일을 찾지 못했다.");
   // WebKit은 같은 모듈을 메모리에서 즉시 돌려주기도 한다. 돌아온 문서에서만
   // 같은 파일에 쿼리를 붙여 실제 요청을 가로챈다. 응답 본문은 바꾸지 않는다.
@@ -336,7 +381,7 @@ async function interruptedLoad(page, run) {
     await route.fallback();
   }, { times: 1 });
   try {
-    await Promise.all([
+    const [heldRequest] = await Promise.all([
       page.waitForRequest(delayed),
       page.goBack({ waitUntil: "commit" }),
     ]);
@@ -359,8 +404,15 @@ async function interruptedLoad(page, run) {
         run.beforeClick = await snapshot(page);
         assert.ok(Math.abs(run.beforeClick.y - run.interrupted.after.y) <= tolerance, "검색 중에 본문이 움직였다.");
       }
+      priorCount = run.documents.length;
+      priorDocument = await page.evaluateHandle(() => document);
       await link.click();
-      await ready(page, second);
+      // 이전 응답을 막은 상태에서 새 글의 큰 그림과 첫 절 제목까지 확인한다.
+      await waitForArticle(page, second);
+      assert.equal(await openingTitle(page), title, "보류 중 새 글의 첫 절 제목이 바뀌었다.");
+      run.interrupted.destination = await snapshot(page);
+      run.interrupted.sameDocument = run.documents.length === priorCount && await priorDocument.evaluate(doc => doc === document);
+      assert.ok(run.interrupted.sameDocument, "이전 응답을 기다리다가 새 문서로 넘어갔다.");
     } else {
       // 글 머리가 늦게 커지는 상황을 만든다. 스크롤 고정 기능이 Home의 도착점을
       // 그만큼 아래로 밀거나, 이전 방문 위치가 다음 왕복 때 되살아나면 안 된다.
@@ -388,8 +440,24 @@ async function interruptedLoad(page, run) {
       await page.waitForFunction(() => history.state?.articlePlace?.top === 0);
       run.interrupted.after = await snapshot(page);
     }
-  } finally {
+    // WebKit에서는 이전 모듈의 응답이 와야 문서 로드와 fonts.ready가 끝날 수 있다.
     release();
+    release = undefined;
+    run.interrupted.moduleStatus = await waitForHeldResponse(page, heldRequest);
+    if (delayedLink(run.kind)) {
+      await waitForLayout(page);
+      // 이전 본문 응답이 새 글을 덮거나 읽기 위치를 바꾼 채로 돌아가지 않도록 한다.
+      await waitForArticle(page, second);
+      assert.ok(run.documents.length === priorCount && await priorDocument.evaluate(doc => doc === document),
+        "이전 응답을 푼 뒤 새 문서로 넘어갔다.");
+      assert.equal(await openingTitle(page), title, "응답 해제 후 새 글의 첫 절 제목이 바뀌었다.");
+      run.interrupted.settled = await snapshot(page);
+      assert.ok(Math.abs(run.interrupted.settled.y) <= tolerance, "새 글이 맨 위에서 벗어났다.");
+    }
+  } finally {
+    // 클릭이나 첫 도착 확인에서 실패해도 보류 요청과 문서 핸들을 남기지 않는다.
+    release?.();
+    await priorDocument?.dispose();
   }
   if (delayedLink(run.kind)) {
     await back(page, run);
@@ -501,7 +569,19 @@ async function check(page, run) {
   run.origin = await position(page, run.depth);
   if (run.kind === "hash") return hashOrigin(page, run);
   if (run.kind === "rotate") return rotate(page, run);
-  if (delayed) return interruptedLoad(page, run);
+  if (delayed) {
+    // 본문을 보류할 때는 먼저 저장된 방문 기록을 기준으로 삼는다. 스크롤 이벤트가
+    // 늦으면 450ms 뒤에도 300ms 저장 타이머가 실행되기 전일 수 있다.
+    if (run.origin.saved !== run.origin.y) {
+      run.beforeSave = run.origin;
+      await page.waitForFunction(y => scrollY === y && history.state?.articlePlace?.top === y,
+        run.origin.y, { timeout: 1500 });
+      run.origin = await snapshot(page);
+      assert.equal(run.origin.y, run.beforeSave.y, "기록이 저장되기 전에 출발 위치가 바뀌었다.");
+    }
+    assert.equal(run.origin.saved, run.origin.y, "보류 실험 전에 출발 위치를 저장하지 못했다.");
+    return interruptedLoad(page, run);
+  }
   if (run.kind === "repeat") return secondVisit(page, run);
   const method = ["drawer", "cancel", "quick"].includes(run.kind) ? "spa" : run.kind;
   await leave(page, run, method);
