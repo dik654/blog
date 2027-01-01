@@ -131,7 +131,7 @@ function AdditionPlane({ step }: { step: number }) {
 }
 
 export default function VectorAdditionViz() {
-  const scenes = useAnimatedScenes(SCENES.length, 4200, { scenesStacked: true, loop: false });
+  const scenes = useAnimatedScenes(SCENES.length, 4200, { loop: false, scenesStacked: true, pauseWithinScene: true });
   return (
     <VizFrame
       eyebrow="벡터의 덧셈"
@@ -170,6 +170,9 @@ export default function VectorAdditionViz() {
             ))}
           />
         </div>
+        <p className="sr-only" role="status" aria-atomic="true" data-viz-live-only>
+          {SCENES[scenes.active].summary}. {SCENES[scenes.active].note}
+        </p>
         <AnimatedSceneControls
           {...scenes}
           labels={labels}

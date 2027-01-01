@@ -45,9 +45,9 @@ function Matrix({ side, order, active }: {
 /** #multiplication. 같은 A와 B로 결과 칸을 왼쪽 위부터 채운 뒤 x를 적용한다. */
 export default function MatrixProductViz() {
   const [order, setOrder] = useState<Order>("AB");
-  const scenes = useAnimatedScenes(labels.length, 4500, { loop: false, scenesStacked: true });
+  const scenes = useAnimatedScenes(labels.length, 4500, { loop: false, scenesStacked: true, pauseWithinScene: true });
   const { active } = scenes;
-  const stage = useProductMotion(order + active, scenes.playing, scenes.reducedMotion);
+  const stage = useProductMotion(order + active, scenes.inProgress, scenes.reducedMotion);
   const { input, mid, output, cells } = products[order];
   const cell = cells[active];
   const path = `입력 ${coordinates(input)}. 먼저 ${order[1]} 적용 후 ${coordinates(mid)}. 다음 ${order[0]} 적용 후 ${coordinates(output)}.`;
@@ -70,7 +70,7 @@ export default function MatrixProductViz() {
           <div className="product-order" role="group" aria-label="두 행렬을 곱하는 순서">
             {(["AB", "BA"] as const).map(key => (
               <button key={key} type="button" aria-pressed={order === key}
-                onClick={() => { scenes.setPlaying(false); setOrder(key); }}>
+                onClick={() => { scenes.setActive(active); setOrder(key); }}>
                 <b>{key}</b> {key[1]} 먼저
               </button>
             ))}
