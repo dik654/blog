@@ -49,11 +49,32 @@ export function inspectShortContrast() {
     card.querySelectorAll("svg[role=img]").forEach((svg, i) => {
       const where = name + " 장면 " + (i + 1);
       const fills = new Map();
+      const corners = new Map();
+      for (const mark of svg.querySelectorAll("path[data-emphasis]")) {
+        const owner = mark.dataset.emphasis;
+        if (!owner || corners.has(owner)) issues.push(where + " 강조 모서리 중복 또는 대상 누락");
+        corners.set(owner, mark);
+      }
       for (const rect of svg.querySelectorAll('rect[data-se="node"]')) {
         const { fill, stroke } = getComputedStyle(rect);
         fills.set(rect.dataset.id, fill);
         check(where + " 상자 " + rect.dataset.id, "diagram", stroke, bg);
+        // 강조한 칸에는 모서리 표시와 굵기가 다른 테두리가 함께 있어야 한다.
+        const width = parseFloat(getComputedStyle(rect).strokeWidth);
+        const mark = corners.get(rect.dataset.id);
+        if (width !== (mark ? 1.25 : 1)) issues.push(where + " 강조 모서리와 테두리가 다르다 " + rect.dataset.id);
+        if (!mark) continue;
+        corners.delete(rect.dataset.id);
+        const style = getComputedStyle(mark);
+        check(where + " 강조 모서리 " + rect.dataset.id, "diagram", style.fill, fill);
+        const box = rect.getBBox(), spot = mark.getBBox();
+        if (style.display === "none" || style.opacity !== "1" || style.fillOpacity !== "1" || style.visibility !== getComputedStyle(rect).visibility ||
+            spot.width < 6 || spot.height < 6 || spot.width > 10 || spot.height > 10 ||
+            Math.abs(spot.x - box.x) > .1 || Math.abs(spot.y - box.y) > .1) {
+          issues.push(where + " 강조 모서리가 칸에서 벗어나거나 보이지 않는다 " + rect.dataset.id);
+        }
       }
+      if (corners.size) issues.push(where + " 대상 칸이 없는 강조 모서리");
       for (const line of svg.querySelectorAll('line[data-se="edge"]')) {
         check(where + " 연결선", "diagram", getComputedStyle(line).stroke, bg);
       }

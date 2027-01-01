@@ -35,7 +35,7 @@ async function readCatalog() {
 }
 
 // 부·장은 제목이 보이도록 정렬한 직후 잰다. 책·권은 주소를 열었을 때의 위치를 그대로 쓴다.
-function inspect({ key, index, sceneId, links, layer }) {
+function inspect({ key, index, sceneId, links, layer, highlight }) {
   const problems = [];
   const fig = document.querySelector('#root main [data-flow-figure="' + key + '"]');
   if (!fig) return ["그림이 없다"];
@@ -47,6 +47,18 @@ function inspect({ key, index, sceneId, links, layer }) {
   const header = document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0;
   if (drawings.length !== links.length || active.length !== 1 || drawings[index] !== active[0]) {
     problems.push("그림 수 또는 현재 장면이 다르다");
+  }
+  if (active[0]) {
+    const marks = Array.from(active[0].querySelectorAll("path[data-emphasis]"));
+    const cells = Array.from(active[0].querySelectorAll('rect[data-se="node"]'));
+    if (marks.length !== highlight.length || highlight.some(id => {
+      const mark = marks.find(el => el.dataset.emphasis === id);
+      const cell = cells.find(el => el.dataset.id === id);
+      if (!cell || !mark || !visible(mark)) return true;
+      const a = mark.getBoundingClientRect(), b = cell.getBoundingClientRect();
+      return Math.abs(a.x - b.x) > .5 || Math.abs(a.y - b.y) > .5 || a.width < 4 || a.height < 4 ||
+        getComputedStyle(mark).opacity !== "1" || getComputedStyle(mark).fill !== getComputedStyle(cell).stroke;
+    })) problems.push("강조한 칸의 모서리가 원장의 현재 위치와 다르다");
   }
   const bounds = active[0]?.getBoundingClientRect();
   if (!bounds || bounds.width <= 0 || bounds.top < header - 0.5 || bounds.bottom > innerHeight + 0.5 ||
@@ -105,7 +117,8 @@ export async function checkBookHeads(browser, base) {
         return prefix + articleHref(target.includes("/") ? target : owner + "/" + target);
       });
       const sceneId = "S-" + entry.spec.id + "-" + (index + 1);
-      const issues = await page.evaluate(inspect, { key, index, sceneId, links, layer });
+      const highlight = entry.spec.scenes[index].diagram.highlight ?? [];
+      const issues = await page.evaluate(inspect, { key, index, sceneId, links, layer, highlight });
       for (const issue of issues) failures.push(width + " " + page.url() + " " + key + " " + issue);
       checked++;
     };
