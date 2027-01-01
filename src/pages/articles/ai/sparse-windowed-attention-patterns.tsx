@@ -60,7 +60,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
             여러 위치에서 함께 읽는 전역 토큰을 둘 수 있다. Longformer와 BigBird는 이런 연결을 쓰는 희소 어텐션(sparse attention)의 예다.
           </p>
           <p>
-            이어서 token이 아니라 layer 단위로 local과 global을 나누는 hybrid attention(Gemma)을 보고, 끝으로 이 고정 패턴들을 학습된
+            이어서 최근 창을 보는 층과 전체를 보는 층을 섞는 혼합 어텐션(hybrid attention, Gemma)을 살펴보고, 끝으로 이 고정 패턴들을 학습된
             sparsity를 쓰는 Native Sparse Attention과 견준다.
           </p>
         </div>
@@ -75,7 +75,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             슬라이딩 윈도 어텐션(sliding-window attention)에서는 각 질의가 최근 키를 최대 w개까지 읽는다.
-            앞 그림에서 창의 폭은 자기 자리까지 합쳐 3이다. 마지막 위치에서 키를 세 개 읽어도 과거로는 두 칸만 갈 수 있다.
+            앞 절의 10×10 그림에서는 자기 자리까지 합쳐 3칸을 읽었다. 마지막 위치에서 키를 세 개 읽어도 과거로는 두 칸만 갈 수 있다.
             이처럼 <strong>읽는 키 수</strong>와 <strong>과거로 닿는 거리</strong>를 구분해야 한다.
           </p>
           <p>
@@ -251,8 +251,8 @@ export default function SparseWindowedAttentionPatternsArticle() {
             <code>189,440 / 983,040 ≈ 19.3%</code>다. 저장량을 약 80.7% 줄였다.
           </p>
           <p>
-            창을 더 좁히면 15% 아래로도 내려갈까? 전체 문맥을 보관하는 다섯 층이 이미 처음 저장량의 5/30, 약 16.7%를 차지한다.
-            이 조건에서는 창만 줄여서는 15%에 닿을 수 없다. Gemma 3 보고서 그림 5의 ‘15% 미만’은
+            창을 더 좁히면 어디까지 줄어들까? 다섯 층은 전체 문맥을 보관하므로 처음 저장량의 5/30, 약 16.7%가 남는다.
+            창의 폭만 줄여서는 15%에 닿을 수 없다. Gemma 3 보고서 그림 5의 ‘15% 미만’은
             모델과 KV 캐시가 차지하는 추론 메모리를 비교한 별도 실험에서 나왔다.
           </p>
         </div>
@@ -301,7 +301,7 @@ export default function SparseWindowedAttentionPatternsArticle() {
           </p>
           <p>
             <strong>선택</strong>할 때는 원래 토큰을 64개씩 묶는다. 그림의 가운데 줄은 4,096 ÷ 64 = 64칸이다.
-            논문에서는 첫 블록 1개와 질의 근처 2개를 항상 읽는다. 그림에서는 맨 앞 칸과 현재까지 읽은 마지막 두 칸이 여기에 해당한다.
+            논문에서는 첫 블록 1개와 질의 근처 2개를 항상 읽는다. 선택 장면에서는 맨 앞 칸과 현재까지 읽은 마지막 두 칸이 여기에 해당한다.
             나머지 블록에서 점수가 높은 순으로 16 − 1 − 2 = 13개를 고른다. 이들을 합쳐 16개 블록에서 토큰 1,024개를 읽는다.
           </p>
           <p>

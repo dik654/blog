@@ -115,7 +115,7 @@ export default function MatrixProductViz() {
             "첫 행은 그대로 두고 열만 바꾼다.",
             "둘째 행으로 내려와 첫 열부터 읽는다.",
             order === "AB" ? "A의 둘째 열이 두 배가 됐다. BA는?" : "A의 둘째 행이 두 배가 됐다. AB는?",
-            order === "AB" ? "BA로 바꾸면 (10, 16)이 된다." : "AB로 바꾸면 (12, 12)이 된다.",
+            order === "AB" ? "(12, 12)가 나왔다. BA의 출력은?" : "(10, 16)이 나왔다. AB의 출력은?",
           ].map(note => <p key={note}>{note}</p>)} />
         </div>
         <AnimatedSceneControls {...scenes} labels={labels} className="product-controls" />

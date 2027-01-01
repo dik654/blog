@@ -119,7 +119,7 @@ export default function GradientsJacobiansArticle() {
         <GradientProjectionViz />
         <p>앞의 이동 (0.06,0.08)은 길이가 √(0.06²+0.08²)=0.1이다. 두 성분을 각각 0.1로 나누면 길이가 1인 방향 벡터 u=(3/5,4/5)가 된다.</p>
         <p>이 방향의 변화율은 4×3/5+3×4/5=24/5=4.8이다. 여기에 이동 길이 0.1을 곱하면 앞서 예측한 증가량 0.48이 나온다.</p>
-        <p>그림의 첫 장면에서 초록 점은 수선의 발이다. 원점에서 이 점까지 u 방향으로 잰 거리가 4.8이다. 기울기 화살표 끝에서 이 점까지 내린 수선의 길이는 1.4다.</p>
+        <p>그림의 첫 장면에서 초록 점은 수선의 발이다. 원점에서 이 점까지 u 방향으로 잰 거리가 4.8이다. 기울기 화살표의 길이는 √(4²+3²)=5다. 원점과 초록 점, 화살표 끝을 이으면 빗변이 5이고 한 변이 4.8인 직각삼각형이 된다. 따라서 수선의 길이는 √(5²−4.8²)=1.4다.</p>
         <ExplainedFormula
           question="왜 기울기와 방향 벡터의 내적이 그 방향의 변화율일까?"
           idea={<>단위 방향 u의 각 성분은 한 단위 길이만큼 움직일 때 해당 좌표가 얼마나 변하는지를 나타낸다. 각 편미분에 같은 좌표의 성분을 곱해 더하면 그 방향의 변화율이 나온다.</>}
@@ -128,7 +128,7 @@ export default function GradientsJacobiansArticle() {
           operations={[
             { expression: String.raw`(\partial f/\partial x_i)u_i`, annotation: ["두 좌표의 편미분에 방향 벡터의 성분을 각각 곱한다."], calculation: "4 × 0.6 = 2.4, 3 × 0.8 = 2.4" },
             { expression: String.raw`\sum_i`, annotation: ["두 좌표의 기여를 더하면 그 방향의 변화율이 나온다."], calculation: "2.4 + 2.4 = 4.8" },
-            { expression: String.raw`\nabla f\cdot u`, annotation: ["이 방향으로 0.1만큼 가면 얼마나 늘어날까? 방향미분에 이동 거리를 곱한다."], calculation: "4.8 × 0.1 = 0.48" },
+            { expression: String.raw`(\nabla f\cdot u)\times0.1`, annotation: ["∇f·u는 u 방향의 변화율 4.8이다. 이동 길이 0.1을 곱하면 f의 예상 증가량이 된다."], calculation: "4.8 × 0.1 = 0.48" },
           ]}
           terms={[
             { symbol: "u", name: "단위 방향 벡터", description: "방향만 비교하려고 길이를 1로 맞춘 벡터다." },

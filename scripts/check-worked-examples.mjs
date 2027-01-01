@@ -33,6 +33,14 @@ try {
     viewport: { width: 320, height: 568 }, hasTouch: true, locale: "ko-KR",
     reducedMotion: "reduce", serviceWorkers: "block",
   });
+  // macOS 설정에 따라 WebKit은 일반 Tab으로 단추를 건너뛴다. 기본 단추로 먼저 판별한다.
+  let tab;
+  for (const key of ["Tab", "Alt+Tab"]) {
+    await page.setContent("<button>test</button>");
+    await page.keyboard.press(key);
+    if (await page.locator("button:focus").count()) { tab = key; break; }
+  }
+  assert.ok(tab, "기본 단추까지 키보드로 이동할 수 없다.");
   // 같은 글의 다른 예를 열 때도 문서를 새로 요청하므로 HTTP 상태와 본문을 함께 확인한다.
   await page.route("**/*", route => route.continue());
   const errors = [];
@@ -203,6 +211,25 @@ try {
       const window = board.locator("[data-window]");
       assert.equal(Number(await window.getAttribute("x")), (end - 8) * 5);
       assert.equal(Number(await window.getAttribute("width")), 8 * 5);
+      // 첫 단계는 빈칸만 보여 준다. 2단계에 선택한 칸과 범례가, 3단계에 최근 창이 더해진다.
+      const blocks = await board.locator("[data-block-kind]").first().evaluate(el =>
+        Array.from(el.parentElement.children, g => {
+          const { fill, stroke } = getComputedStyle(g.firstElementChild);
+          return [fill + " " + stroke, g.childElementCount];
+        }));
+      const tally = new Map();
+      for (const [paint] of blocks) tally.set(paint, (tally.get(paint) ?? 0) + 1);
+      assert.deepEqual([...tally.values()].sort((a, b) => a - b), i ? [3, 13, end - 16] : [end]);
+      assert.equal(blocks.filter(([, parts]) => parts > 1).length, i ? 3 : 0);
+      const legend = board.locator(":scope > div").last();
+      assert.equal(await legend.isVisible(), i > 0);
+      if (i) assert.deepEqual((await legend.innerText()).match(/\d+/g), ["3", "13"]);
+      else assert.equal(await legend.evaluate(el => getComputedStyle(el).visibility), "hidden");
+      const opacity = Number(await window.evaluate(el => getComputedStyle(el).opacity));
+      assert.equal(opacity > 0, i > 1, "최근 창 불투명도 " + opacity);
+      const names = await board.locator("svg[aria-label]").evaluateAll(nodes =>
+        nodes.map(n => n.getAttribute("aria-label")).join(" "));
+      assert.deepEqual([/고정/, /13개/, /512/].map(answer => answer.test(names)), [i > 0, i > 0, i > 1], names);
     } else if (selector === ".kv-lengths") {
       const widths = await board.locator(".kv-track > div").evaluateAll(rows =>
         rows.map(row => row.getBoundingClientRect().width / row.parentElement.getBoundingClientRect().width));
@@ -222,13 +249,43 @@ try {
     } else if (selector === ".product-live") {
       const cells = await read("[data-matrix=answer] .product-cell");
       assert.deepEqual(cells, ["2", "2", "1", "4"].map((v, k) => k <= i ? v : ""));
+      // 가로 화면에서는 바깥 판에 display: contents가 적용된다. WebKit의 innerText에는
+      // 숨긴 장면까지 들어갈 수 있어 각 해설의 표시 상태와 읽기 도구용 문구를 따로 본다.
+      const shown = async () => {
+        const notes = await board.locator(".product-notes > div").evaluateAll(items => items.map(el => ({
+          visible: getComputedStyle(el).visibility === "visible",
+          hidden: el.getAttribute("aria-hidden"),
+          inert: el.inert,
+          text: el.textContent,
+        })));
+        assert.equal(notes.length, 5);
+        notes.forEach(({ visible, hidden, inert }, j) => {
+          assert.deepEqual([visible, hidden, inert], [j === i, String(j !== i), j !== i]);
+        });
+        const text = await board.locator(".product-stage, [aria-live]").allTextContents();
+        text.push(notes[i].text);
+        return ["(12, 12)", "(10, 16)"].map(v => text.some(t => t.includes(v)));
+      };
+      assert.deepEqual(await shown(), [i === 4, false]);
+      if (i < 4) {
+        // 강조한 행과 열의 수가 식에 들어가고, 그 결과가 답 칸과 설명으로 이어져야 한다.
+        const [a, b, c, d, sum] = await read(".product-equation b");
+        assert.equal(Number(a) * Number(b) + Number(c) * Number(d), Number(sum));
+        assert.deepEqual(await read("[data-matrix=left] [data-selected]"), [a, c]);
+        assert.deepEqual(await read("[data-matrix=right] [data-selected]"), [b, d]);
+        assert.deepEqual(await read("[data-matrix=answer] [data-selected]"), [sum]);
+        const spoken = (await board.locator("[aria-live]").textContent()).match(/\d+/g);
+        assert.deepEqual([...spoken.slice(0, 2), spoken.at(-1)], [String((i >> 1) + 1), String(i % 2 + 1), sum]);
+      }
       if (i === 4) {
         assert.deepEqual(await read(".product-route b"), ["(4, 2)", "(4, 4)", "(12, 12)"]);
         const choices = board.locator(".product-order button");
         await choices.last().click();
         assert.deepEqual(await read("[data-matrix=answer] .product-cell"), ["2", "1", "2", "4"]);
         assert.deepEqual(await read(".product-route b"), ["(4, 2)", "(10, 8)", "(10, 16)"]);
+        assert.deepEqual(await shown(), [false, true]);
         await choices.first().click();
+        assert.deepEqual(await shown(), [true, false]);
       }
     } else if (selector === ".gp-live") {
       const [x, y] = [[.6, .8], [.8, .6], [-.8, -.6], [.6, -.8]][i];
@@ -302,7 +359,7 @@ try {
         const player = page.locator("#root #vectors [data-section-player]").first();
         await player.focus();
         await render();
-        await page.keyboard.press("Tab");
+        await page.keyboard.press(tab);
         await render();
         const focused = await player.evaluate(el => {
           const button = document.activeElement;
@@ -323,11 +380,19 @@ try {
       // 브라우저가 초점을 따라 스크롤한 뒤 제목을 맞춰, 같은 판에서 단계만 비교한다.
       await group.focus();
       await render();
-      await heading.evaluate(el => {
-        const inset = (document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0) + 12;
-        window.scrollBy({ top: (el.querySelector("h2") ?? el).getBoundingClientRect().top - inset, behavior: "instant" });
-      });
-      await render();
+      // WebKit은 폭이 바뀐 뒤 화면 밖에 있던 위쪽 그림의 높이를 스크롤할 때 다시 잰다.
+      // 그만큼 제목이 밀리므로 자리가 맞을 때까지 되풀이하고, 끝내 맞지 않으면 실패로 본다.
+      let gap = Infinity;
+      for (let pass = 0; pass < 4 && Math.abs(gap) > 1; pass++) {
+        await heading.evaluate(el => {
+          const inset = (document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0) + 12;
+          window.scrollBy({ top: (el.querySelector("h2") ?? el).getBoundingClientRect().top - inset, behavior: "instant" });
+        });
+        await render();
+        gap = await heading.evaluate(el => (el.querySelector("h2") ?? el).getBoundingClientRect().top -
+          (document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0) - 12);
+      }
+      assert.ok(Math.abs(gap) <= 1, slug + " " + width + "×" + height + " 제목을 맞추지 못했다 " + gap + "px");
       let origin;
       for (let i = 0; i < count; i++) {
         if (i) await group.press("ArrowRight");

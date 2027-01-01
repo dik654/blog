@@ -25,7 +25,7 @@ const SCENES = [
   },
   {
     label: "다른 질의", summary: `2,560개 → 요약 ${summaries(2560)}개`, length: 2560,
-    note: "창과 최근 두 블록이 왼쪽으로 옮겨 간다. 같은 위치에서도 점수가 바뀌면 다른 블록을 읽을 수 있다.",
+    note: "최근 두 블록은 62·63번에서 38·39번으로 옮겨 간다. 창도 따라간다. 점수로 고른 13개는 어떻게 바뀌었을까?",
   },
 ] as const;
 
@@ -42,6 +42,9 @@ function Branches({ active }: { active: number }) {
   const end = length / BLOCK;
   const count = length.toLocaleString("ko-KR");
   const dim = (row: number) => active === row || active === 3 ? 1 : 0.5;
+  // 선택 결과는 2단계, 창은 3단계부터 보인다. 숨긴 동안에도 도표와 범례의 자리는 유지한다.
+  const selected = active >= 1;
+  const windowed = active >= 2;
   return (
     <div data-step={active} className="nsa-branches mx-auto grid w-full max-w-[28rem] grid-cols-1 gap-2 text-sm leading-5 tabular-nums">
       <div className="nsa-detail flex items-center gap-2">
@@ -65,7 +68,9 @@ function Branches({ active }: { active: number }) {
           {ROWS.map((row, i) => <b key={row} className={i === active ? "text-primary" : "font-normal"}>{row}</b>)}
         </div>
         <svg viewBox={`0 0 ${xOf(SEQ)} 96`} className="nsa-tracks" preserveAspectRatio="none" role="img"
-          aria-label={`현재까지 ${count}토큰을 요약 ${summaries(length)}개로 압축한다. 선택 줄은 블록 0번과 ${end - 2}번, ${end - 1}번을 고정하고 점수로 13개를 더 고른다. 창은 최근 ${WINDOW}토큰이다.`}>
+          aria-label={`현재까지 ${count}토큰을 요약 ${summaries(length)}개로 압축한다. ${selected
+            ? `선택 줄은 블록 0번과 ${end - 2}번, ${end - 1}번을 고정하고 점수로 13개를 더 고른다.`
+            : `선택 줄의 빈칸 하나는 ${BLOCK}토큰이다.`}${windowed ? ` 창은 최근 ${WINDOW}토큰이다.` : ""}`}>
           {ROWS.map((row, i) => (
             <g key={row} transform={`translate(0 ${32 * i + 6})`}>
               <rect width={xOf(SEQ)} height={20} fill="#eef2f6" />
@@ -84,18 +89,19 @@ function Branches({ active }: { active: number }) {
                   data-block-kind={fixed ? "fixed" : picked ? "score" : undefined}
                   style={{ animationDelay: `${500 + 75 * picks.indexOf(block)}ms` }}>
                   <rect width={BLOCK_WIDTH - 1} height={20}
-                    fill={fixed ? FIXED : picked ? SCORED : "white"}
-                    stroke={picked ? "none" : "#94a3b8"} strokeWidth={0.5} />
-                  {fixed && <rect width={BLOCK_WIDTH - 1} y={8} height={4} fill="white" />}
+                    fill={!selected || !picked ? "white" : fixed ? FIXED : SCORED}
+                    stroke={selected && picked ? "none" : "#94a3b8"} strokeWidth={0.5} />
+                  {selected && fixed && <rect width={BLOCK_WIDTH - 1} y={8} height={4} fill="white" />}
                 </g>
               );
             })}
           </g>
-          <rect data-window x={xOf(length - WINDOW)} y={70} width={xOf(WINDOW)} height={20} fill="#117664" opacity={dim(2)} />
+          <rect data-window x={xOf(length - WINDOW)} y={70} width={xOf(WINDOW)} height={20} fill="#117664" opacity={windowed ? dim(2) : 0} />
           <path d={`M${xOf(length) - 6} 0 h6 v6 Z`} fill="#17293e" />
         </svg>
       </div>
-      <div className="flex flex-wrap justify-center gap-x-4 font-semibold">
+      <div className="flex flex-wrap justify-center gap-x-4 font-semibold"
+        style={{ visibility: selected ? undefined : "hidden" }}>
         <span className="flex items-center gap-1.5">
           <span aria-hidden="true" className="grid h-5 w-2 grid-rows-2 gap-1" style={{ color: FIXED }}>
             <span className="bg-current" /><span className="bg-current" />

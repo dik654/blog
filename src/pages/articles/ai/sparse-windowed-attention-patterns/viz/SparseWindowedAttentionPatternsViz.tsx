@@ -30,7 +30,7 @@ const SCENES = [
     label: "Hybrid",
     title: "두 종류의 층",
     result: "창 27칸과 전체 55칸",
-    note: "이번에는 두 층을 번갈아 쓴다. 두 층에서 27 + 55 = 82칸, 한 층에 평균 41칸을 읽는다.",
+    note: "2단계의 창과 1단계의 전체 범위를 층마다 번갈아 쓴다. 27 + 55 = 82칸, 한 층에 평균 41칸이다.",
   },
 ] as const;
 
@@ -90,12 +90,12 @@ function Layers() {
   return (
     <div className="mask-layers grid grid-cols-2 gap-x-2 text-center text-xs font-semibold leading-5 sm:text-sm">
       <div>
-        <span lang="en" className="block">Local</span>창 27칸
+        <span className="block">최근 창</span>27칸
         <Grid mask="Window" />
         {SCENES[1].cost}
       </div>
       <div>
-        <span lang="en" className="block">Global</span>전체 55칸
+        <span className="block">전체 문맥</span>55칸
         <Grid mask="Dense" />
         {SCENES[0].cost}
       </div>

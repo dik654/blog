@@ -13,10 +13,10 @@ const fmt = (n: number) => n.toLocaleString("ko-KR");
 const share = (n: number) => ((100 * n) / baseline).toFixed(1) + "%";
 
 const steps = [
-  { label: "전체 저장", summary: `30×${fmt(N)} = ${fmt(baseline)}`, note: "한 줄이 한 층이다. 모든 층에 32,768칸씩 남기면 총 983,040칸이 필요하다." },
+  { label: "전체 저장", summary: `30×${fmt(N)} = ${fmt(baseline)}`, note: "한 줄이 한 층이다. 지금은 30줄 모두 32,768칸이라 합하면 983,040칸이다." },
   { label: "창 적용", summary: `25×${fmt(WINDOW)} = ${fmt(short)}`, note: "파란 줄 25개를 줄인다. 각 줄은 최근 1,024칸만 남으므로 원래 길이의 1/32이다." },
   { label: "합계", summary: `${fmt(long + short)}칸 · ${share(long + short)}`, note: "긴 줄은 5개다. 163,840칸에 짧은 줄 25개의 25,600칸을 더하고 원래 983,040칸으로 나눈다." },
-  { label: "하한", summary: `5/30 ≈ ${share(long)}`, note: "짧은 줄을 아예 빼고 세어도 긴 줄 5개가 남는다. 창만 줄여서는 15%보다 작아지지 않는다." },
+  { label: "하한", summary: `5/30 ≈ ${share(long)}`, note: "짧은 줄 25개를 모두 빼도 긴 줄 5개에 163,840칸이 남는다. 하한은 약 16.7%다." },
 ] as const;
 
 function LayerLengths({ active }: { active: number }) {
@@ -37,8 +37,8 @@ function LayerLengths({ active }: { active: number }) {
         ))}
       </div>
       <div className="kv-ledger">
-        <div><b>긴 줄 5개</b><strong>{fmt(long)}</strong></div>
-        <div><b>{minimum ? "제외한 25개" : mixed ? "짧은 줄 25개" : "나머지 25개"}</b><strong>{fmt(local)}</strong></div>
+        <div><b>{mixed ? "긴 줄 5개" : "유지할 5개"}</b><strong>{fmt(long)}</strong></div>
+        <div><b>{minimum ? "제외한 25개" : mixed ? "짧은 줄 25개" : "줄일 25개"}</b><strong>{fmt(local)}</strong></div>
         {active >= 2 && <div><b>합계</b><strong>{fmt(long + local)}</strong></div>}
       </div>
     </div>
